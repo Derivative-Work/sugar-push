@@ -121,3 +121,19 @@ Append-only. Every human action: when, what, and why.
 - **Still open at the M3 gate:** the overlay and ballroom questions (decisions 9 and 10), the counts on screen
   against the dancers' count, the walk-round follow, the side camera's cleared foreground and the anchor distance
   (decisions 11).
+
+## 10. 2026-11-20 — M3 gate, the dance's second pass: the leads' signals are late
+
+- **Reviewed:** the second pass's previews (`renders/m3/dance/previews/`, the v1/v2 side-by-side, chorus 1 and verse 1
+  from the side and overhead, the class in chorus 1) and `review/m3_dance_v2_connection.png`,
+  `m3_dance_patterns.jpg`, `m3_dance_v2_timing.png` (production log 11), sent to the human's device.
+- **Note** (verbatim): "Much better, but the signals the leads are giving seem late, causing the follows to appear to
+  have to catch up. It's particularly bad for the tuck turns"
+- **What the agent measured on the solved joints** (verse 1's tuck turn at beat 48, chorus 1's at beat 84, the
+  Follow with Leads 1 and 2):
+  - the lead's tuck rotation (+8°) comes at the same time as her wind-up (+17°, counts 3.0–3.4), not before it;
+  - his left hand rises only from 3.45 to 3.9, so it is barely up when she starts turning at 4.0;
+  - she then turns 350° in about one count (4.0–5.2), peaking at 550–600°/s, with a single spike of 1,250°/s in
+    chorus 1;
+  - his hand starts down at about 4.7, when she is only half round.
+- **Still open at the M3 gate:** the questions in decisions 9–11 and 13.
