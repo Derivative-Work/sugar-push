@@ -111,3 +111,16 @@ Full reasoning in `log/drafts/m3_overlays.md` ("Proposed decisions"); the human'
   draft); the door sign is a Blender texture (`assets/gen/tex/door_sign.png`) and a corner-pinned overlay.
 - Invented wording: the modal's "Yes"/"No"; end-card credit lines ("Numbers on screen" cites F1 and F7, and F7 is
   still unverified); placeholders: the repo link, the intervention count, the audit line, the video credit.
+
+## 10. 2026-11-20 — M3 ballroom: the subagent's proposals (for the M3 gate)
+
+Full reasoning in `log/drafts/m3_ballroom.md` ("Proposed decisions").
+- The hall is upstairs: the street windows are on the +X wall, and the apartment window across the street sits level
+  with them.
+- The wall clock is on the −X upper wall, visible from both ends of the hall; the DJ booth is on the stage, house left.
+- When the hall's lights cut (S9.5–S9.8), the street and the battery EXIT sign stay on; in the break's darkness (S9.9)
+  only her phone, the apartment window and the camcorder's tally are lit.
+- The apartment window is dark in 2015, glows faintly and empty in 2025, and is lit blue with the still silhouette in
+  2026 (and stays lit).
+- Dead bulbs stay dead in later years and cold LED replacements fill some gaps, which is why the light cools.
+- Lead agent's fix: the door's "Cover +$3/mo" card is up from 2019 only (production log 9).
