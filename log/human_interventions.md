@@ -137,3 +137,22 @@ Append-only. Every human action: when, what, and why.
     chorus 1;
   - his hand starts down at about 4.7, when she is only half round.
 - **Still open at the M3 gate:** the questions in decisions 9–11 and 13.
+
+## 11. 2026-11-20 — M3 gate, the dance's third round: the tuck turn's signal is still too late
+
+- **Reviewed:** the third round (production log 12): chorus 1 and verse 1 from the side and overhead, chorus 1's tuck
+  turn every quarter beat (round 2 above round 3), and `review/m3_dance_signals.png`, sent to the human's device.
+- **Note** (verbatim): "Tuck turn signal is still too late. It should be visible at least on 3. As you go through
+  these it may be useful to consider the follow's perspective: they should be able to tell what they need to do
+  before they do it, especially if the motion is not led entirely by the connection (as it is in this case)"
+- **What the agent measured on the solved joints** (chorus 1's tuck turn at beat 84 and verse 1's at beat 48, the
+  Follow with Leads 2 and 1), counts relative to the pattern's 1:
+  - **The tuck can't be seen.** The joined hands don't move sideways at all before 3 (+0.01 m). His shoulders turn
+    only 2–9°.
+  - **Her wind-up comes with the raise, not with the tuck.** Before 3 her shoulders turn 4–6° the way she will
+    turn, not against it. Her wind-up (+10°) shows only at 3.25–3.5, as his hand goes up.
+  - **On 3 the hand is still at her waist.** It is at 1.09–1.11 m on 3.0, passes her shoulder height (about
+    1.25 m) at about 3.2, and is over her head at 3.5. Everything she could read happens in the half beat after 3.
+  - **Round 3 measured from the start of each signal, not from when a follow could read it,** so it scored these as
+    early enough.
+- **Still open at the M3 gate:** the questions in decisions 9–11, 13 and 14.
