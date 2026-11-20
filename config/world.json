@@ -1,0 +1,82 @@
+{
+ "_doc": "The shared world for every Blender part of Sugar Push (M3 on): the ballroom (blender/ballroom.py, config/ballroom.json), the dancers (blender/dance.py, config/dance.json) and any camera or guide render. Fixed by the lead agent at M3 (decisions 8); change it only through a logged decision, since both parts build on it.",
+ "units": "metres; Z up; +Y toward the stage (the proscenium arch), -Y toward the entrance door; X across the hall",
+ "fps": 30,
+ "time": "song time = video time (config/shot_cues.json lead_in_s 0); beats, bars and the dancers' count (count8, 1-8) from timing/timing_map.json",
+ "hall": {
+  "interior_x": [
+   -10.0,
+   10.0
+  ],
+  "interior_y": [
+   -16.0,
+   16.0
+  ],
+  "ceiling_z": 10.0,
+  "dance_floor": {
+   "x": [
+    -7.0,
+    7.0
+   ],
+   "y": [
+    -12.0,
+    13.0
+   ],
+   "z": 0.0,
+   "_what": "the wooden floor, top surface at z = 0"
+  },
+  "perimeter": {
+   "z": 0.18,
+   "_what": "the raised, carpeted surround with the tables: one step up from the floor on all sides but the stage end"
+  },
+  "stage": {
+   "y": [
+    16.0,
+    22.0
+   ],
+   "deck_z": 1.0,
+   "arch_opening_x": [
+    -5.0,
+    5.0
+   ],
+   "arch_top_z": 7.0,
+   "_what": "proscenium arch in the +Y wall"
+  },
+  "mezzanine": {
+   "walls": [
+    "-X",
+    "+X",
+    "-Y"
+   ],
+   "depth": 3.0,
+   "deck_z": 4.2,
+   "_what": "wraparound balcony with the ornate frieze on its front"
+  },
+  "entrance": {
+   "wall": "-Y",
+   "door_center_x": 6.0,
+   "_what": "the one door: entrance and exit, EXIT sign over it, the coat rack beside it (S1.3, S4.5, S5.3-S5.5, S6.7, S11.5)"
+  }
+ },
+ "class_line": {
+  "_what": "Couples dance West Coast Swing in parallel slots across the floor. Each slot runs along X, centred on x = 0. The leads stay in their lanes; on 'Rotate!' every follow moves one lane toward -Y (to the next lead), and the follow at the -Y end goes round to the +Y end.",
+  "slot_axis": "X",
+  "slot_half_length": 2.2,
+  "lane_y": [
+   -7.2,
+   -4.8,
+   -2.4,
+   0.0,
+   2.4,
+   4.8,
+   7.2
+  ],
+  "rotate_direction": -1,
+  "follow_start_lane_y": 0.0,
+  "instructor": {
+   "x": 0.0,
+   "y": 9.8,
+   "_what": "at the head of the line, on the floor, facing -Y"
+  }
+ }
+}

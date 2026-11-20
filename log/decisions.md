@@ -84,3 +84,15 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   `archive/audio/m2b/`.
 - Review audio from here on is the full-strength post-filtered draft (`audio/postfilter/sugar-push-draft-deslopped.wav`:
   0-sample lag to the draft, same length, so the timing map holds for it).
+
+## 8. 2026-11-20 — M3: one shared world, three parts in parallel (agent)
+
+- `config/world.json` fixes the hall's frame for every Blender part: a 20 × 32 m interior (ceiling 10 m), the wooden
+  dance floor's top at z = 0 with a raised carpeted surround (z = 0.18), the proscenium stage at +Y, the wraparound
+  mezzanine at 4.2 m on the other three walls, one door at the −Y end (entrance and exit, EXIT sign, coat rack). The
+  class dances in seven parallel slots along X, lanes 2.4 m apart in Y; the Follow starts in the middle lane with
+  Lead 1, and each "Rotate!" moves every follow one lane toward −Y. Sizes are a large ballroom of the reference's
+  kind, not its measurements (decisions 3).
+- M3 is built in three parts at once, each by a subagent working in its own files and reviewed by the lead agent
+  before anything is committed: the overlay kit (Remotion), the ballroom (Blender) and the dance rig (Blender). Each
+  writes its log draft in `log/drafts/`; the lead agent merges them into the logs.
