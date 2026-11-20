@@ -195,3 +195,41 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Proposed decisions"); production
   - whether the whip is right as built;
   - whether a tuck turn belongs in chorus 1;
   - whether the longer travel is worth the follows' lower walk: their hips drop 10–19 cm on long strides.
+
+## 14. 2026-11-20 — M3 dance, third round: the leads signal first (agent, from human interventions 10; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Third round"); production log 12.
+- **The leads signal first, as built (subagent's proposal 12, accepted).** Every signal is scheduled earlier; no
+  response was made later.
+  - His prep for every pattern starts on the & before 1.
+  - **Tuck turn:**
+    - the tuck from about 2&, her wind-up on 3;
+    - his hand up by 3&;
+    - her turn from 4, spread evenly over 4 & 5;
+    - the hand starting down when she is about three-quarters round.
+  - The underarm pass, the free spin, the sugar push's send and the whip follow the same order.
+  - Her response delay now applies to his own body moves, not only to the place his frame offers her.
+  - In the rotation the hands open before she walks.
+- **The signal audit is a standing check (subagent's proposal 13, accepted).** `checks.json` holds two sections:
+  - `signals`: every lead-to-follow pair, per pattern, in every span;
+  - `yaw`: everyone's turning rate and acceleration.
+
+  Thresholds for any later pass:
+  - no pair at or below +0.1 beats;
+  - no follow over 520°/s on the solved shoulders;
+  - no raised hand starting down before 70% of her turn.
+
+  Round 3 meets all three:
+  - the smallest lead is +0.21 beats;
+  - the follows peak at 488°/s;
+  - the earliest hand starts down at 75%.
+- **Her turns peak under 500°/s at the price of a quicker start (subagent's proposal 14, open).** Planned yaw
+  acceleration reaches about 6,300°/s², and the solved hips about 3,250°/s². The alternative is a softer start and
+  a slightly faster peak; with ramps of 22% at each end the peak is about 510°/s.
+- **The lead's own check:** an independent measurement on the solved joints agrees with the audit within about a
+  tenth of a beat (production log 12, lead agent's review). It covers all 14 tuck turns and 10 underarm passes in
+  the spans.
+- **Open for the human:**
+  - do the leads now read as leading, the tuck turns above all, or is any signal now too early? His prep shows about
+    a beat before her walk-in, and his raised hand about half a beat before her turn.
+  - is the quicker start to her turn smooth enough?

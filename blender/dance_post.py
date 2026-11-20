@@ -20,9 +20,13 @@ previews with sound, and the contact sheets. Reads what blender/dance.py wrote t
   counts marked (part of verse 1 and chorus 1).
 - timing: review/m3_dance_v2_timing.png, every step's landing against its count (ms), leads and follows, all spans.
 - ballroom: review/m3_dance_ballroom.jpg, the API test in the ballroom (three views).
+- signals: review/m3_dance_signals.png, one tuck turn (chorus 1, beat 84) and one underarm pass (verse 1, beat 20)
+  of the main couple, measured on the solved joints: his left wrist's height and his frame's rotation (the shoulder
+  line) against her facing (the hip line), her turning rate (the shoulder line) and her travel, counts marked;
+  before (round 2, renders/m3/dance_round2/) and after (this round).
 - versus: renders/m3/dance/previews/m3_dance_v1_v2_chorus1_side.mp4, chorus 1's first sugar pushes from the side
   camera, the first pass (renders/m3/dance_v1_previews/) beside the second.
-Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec|conn|timing|versus [--span chorus1]
+Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec|conn|timing|versus|signals [--span chorus1]
   [--panels side,overhead]
 """
 import argparse
@@ -558,6 +562,140 @@ def cmd_versus(a):
     print("versus", mp)
 
 
+def _signal_series(npz, grid, b0, follow):
+    """From a span's joints.npz: his (the nearest lead at count 3) left wrist height, his shoulder line's rotation,
+    her hip line's facing, her shoulder line's turning rate and her pelvis speed, against the count (1 = b0)."""
+    z = np.load(npz)
+    t = z["frames"] / 30.0
+    cnt = np.array([grid.beat_at(x) for x in t]) - b0 + 1
+    K = {str(n): z[f"kp_{n}"] for n in z["names"]}
+    F = K[follow]
+    i3 = int(np.argmin(np.abs(cnt - 3.0)))
+    pel = lambda k: (k[:, 8, :2] + k[:, 11, :2]) / 2
+    lead = min((n for n in K if n.startswith("lead")), key=lambda n: np.linalg.norm(pel(K[n])[i3] - pel(F)[i3]))
+    L = K[lead]
+    ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
+    ker /= ker.sum()
+
+    def yaw(k, a, b):
+        v = k[:, b, :2] - k[:, a, :2]
+        y = np.degrees(np.unwrap(np.arctan2(v[:, 1], v[:, 0])))
+        return np.convolve(np.pad(y, 3, mode="edge"), ker, "valid")
+    m = (cnt >= 0.5) & (cnt <= 6.6)
+    i1 = int(np.argmin(np.abs(cnt - 1.0)))
+    ysh, yhip, ylead = yaw(F, 2, 5), yaw(F, 8, 11), yaw(L, 2, 5)
+    rate = np.gradient(ysh, 1 / 30.0)
+    # her travel along the slot: her pelvis (smoothed over a step, so the hips' sway doesn't show) away from where
+    # he was at count 1
+    k2 = np.exp(-0.5 * (np.arange(-8, 9) / 3.0) ** 2)
+    k2 /= k2.sum()
+    pf = np.stack([np.convolve(np.pad(pel(F)[:, q], 8, mode="edge"), k2, "valid") for q in range(2)], 1)
+    u = pf[i1] - pel(L)[i1]
+    u = u / max(np.linalg.norm(u), 1e-6)
+    trav = (pf - pf[i1]) @ u
+    return {"c": cnt[m], "wrist": L[m, 7, 2], "lead_rot": (ylead - ylead[i1])[m], "her_yaw": (yhip - yhip[i1])[m],
+            "rate": rate[m], "travel": trav[m], "lead": lead}
+
+
+def _signal_marks(S):
+    """Joint-measured events: his hand up (the wrist 85% of the way up), her turn starting (|rate| past 45 deg/s after
+    count 3.5), his hand starting down (back below 85% after its top) and how much of her turn was done then."""
+    c, w, r, y = S["c"], S["wrist"], S["rate"], S["her_yaw"]
+    lo, hi = float(np.min(w[c < 2.0])), float(np.max(w))
+    lev = lo + 0.85 * (hi - lo)
+    iu = int(np.nonzero(w >= lev)[0][0])
+    # the hand starts down: the last time it leaves the raised level (a dip while she passes is not the end)
+    up = w >= lev
+    idn = int(np.nonzero(up)[0][-1]) + 1 if up.any() else len(w) - 1
+    idn = min(idn, len(w) - 1)
+    # her turn: from her wind-up's extreme to the end, 4% and 96% of the way
+    sgn = np.sign(y[-1] - y[int(np.argmin(np.abs(c - 2.5)))])
+    win = (c > 1.8) & (c < 4.8)
+    i_ext = int(np.nonzero(win)[0][np.argmax(-sgn * y[win])])
+    y0 = y[i_ext]
+    tot = abs(float(y[-1] - y0))
+    done = sgn * (y - y0) / max(tot, 1e-6)
+    it = i_ext + int(np.nonzero(done[i_ext:] > 0.04)[0][0])
+    ie = i_ext + int(np.nonzero(done[i_ext:] > 0.96)[0][0])
+    return {"up": float(c[iu]), "turn": float(c[it]), "end": float(c[ie]), "down": float(c[idn]),
+            "share": float(done[idn]), "peak": float(np.max(np.abs(r[(c > 2) & (c < 6.4)])))}
+
+
+def cmd_signals(a):
+    """review/m3_dance_signals.png (see the module docstring)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    sys.path.insert(0, str(ROOT / "blender"))
+    import dance_steps as DS
+    grid = DS.Grid(swing=DS.default_cfg()["swing"])
+    cases = [("chorus1", 84, "TUCK", "follow3", "Tuck turn (chorus 1, beat 84)"),
+             ("verse1", 20, "UAP", "follow3", "Underarm pass (verse 1, beat 20)")]
+    vers = [("before (round 2)", ROOT / "renders" / "m3" / "dance_round2", "#eb6834", (0, (4, 2))),
+            ("after (round 3)", OUT, "#2a78d6", "-")]
+    rows = [("wrist", "his left wrist (m)"), ("lead_rot", "his frame, rotation (°)"),
+            ("her_yaw", "her facing, hip line (°)"), ("rate", "her turning rate, shoulders (°/s)"),
+            ("travel", "her travel along the slot (m; − toward him)")]
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#8a8984", "axes.labelcolor": "#52514e",
+                         "xtick.color": "#52514e", "ytick.color": "#52514e", "axes.titlecolor": "#0b0b0b"})
+    fig, ax = plt.subplots(len(rows), 2, figsize=(15, 13), sharex="col", facecolor="#fcfcfb")
+    for j, (span, b0, kind, fol, title) in enumerate(cases):
+        notes = []
+        for lab, base, col, ls in vers:
+            f = base / span / "joints.npz"
+            if not f.exists():
+                continue
+            S = _signal_series(f, grid, b0, fol)
+            S["kind"] = kind
+            M = _signal_marks(S)
+            for i, (k, ylab) in enumerate(rows):
+                A = ax[i, j]
+                A.plot(S["c"], S[k], color=col, lw=2, ls=ls, label=lab)
+                if k == "wrist":
+                    A.plot([M["up"]], [np.interp(M["up"], S["c"], S["wrist"])], "o", ms=7, color=col, mec="#fcfcfb",
+                           mew=2)
+                    A.plot([M["down"]], [np.interp(M["down"], S["c"], S["wrist"])], "v", ms=8, color=col,
+                           mec="#fcfcfb", mew=2)
+                if k == "her_yaw":
+                    A.plot([M["turn"]], [np.interp(M["turn"], S["c"], S["her_yaw"])], "o", ms=7, color=col,
+                           mec="#fcfcfb", mew=2)
+            notes.append(f"{lab}: his hand up at {M['up']:.2f}; her turn {M['turn']:.2f} to {M['end']:.2f} "
+                         f"(starts {M['turn'] - M['up']:+.2f} beats after the hand is up); the hand starts down at "
+                         f"{M['down']:.2f}, {M['share'] * 100:.0f}% of her turn done; peak {M['peak']:.0f}°/s")
+        ax[0, j].set_title(title + f" — the main couple ({S['lead']} leads)", loc="left", fontsize=11)
+        import textwrap
+        fig.text(0.01 + 0.5 * j, 0.008, "\n".join(textwrap.fill(n_, 112, subsequent_indent="    ") for n_ in notes),
+                 va="bottom", ha="left", fontsize=8.0, color="#0b0b0b", linespacing=1.35)
+        for i, (k, ylab) in enumerate(rows):
+            A = ax[i, j]
+            A.set_facecolor("#fcfcfb")
+            for cc in range(1, 7):
+                A.axvline(cc, color="#cfcec9", lw=0.8, zorder=0)
+                A.axvline(cc + 0.5, color="#e6e5e0", lw=0.6, ls=":", zorder=0)
+            A.set_xlim(0.5, 6.6)
+            A.set_ylabel(ylab)
+            for sd in ("top", "right"):
+                A.spines[sd].set_visible(False)
+            if k == "rate":
+                for v in (500, -500):
+                    A.axhline(v, color="#8a8984", lw=0.8, ls="--")
+                A.text(6.55, 500 if kind == "TUCK" else -500, "500°/s", fontsize=7.5, color="#52514e", ha="right",
+                       va="bottom")
+        ax[-1, j].set_xticks(np.arange(1, 7))
+        ax[-1, j].set_xticks(np.arange(1.5, 7, 1.0), minor=True)
+        ax[-1, j].set_xticklabels([str(i) for i in range(1, 7)])
+        ax[-1, j].set_xticklabels(["&"] * 6, minor=True, color="#8a8984")
+        ax[-1, j].set_xlabel("count")
+    ax[0, 0].legend(loc="upper left", fontsize=8.5, frameon=False)
+    fig.suptitle("The lead's signals against her response, measured on the solved joints  (top: ● his hand up, "
+                 "▼ it starts down; her facing: ● her turn starts)", x=0.01, ha="left", fontsize=12,
+                 color="#0b0b0b")
+    fig.tight_layout(rect=(0, 0.085, 1, 0.97))
+    dst = ROOT / "review" / "m3_dance_signals.png"
+    fig.savefig(dst, dpi=110, facecolor="#fcfcfb")
+    print("signals ->", dst)
+
+
 def cmd_ballroom(a):
     """review/m3_dance_ballroom.jpg: the API test inside the ballroom (blender/dance_ballroom_test.py), its three
     views side by side."""
@@ -598,13 +736,14 @@ def cmd_rec(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["pose", "mp4", "sheet", "rec", "patterns", "conn", "timing", "versus",
-                                    "ballroom"])
+                                    "ballroom", "signals"])
     ap.add_argument("--span", default="chorus1")
     ap.add_argument("--cam", default="side")
     ap.add_argument("--panels", default="side,overhead")
     a = ap.parse_args()
     {"pose": cmd_pose, "mp4": cmd_mp4, "sheet": cmd_sheet, "rec": cmd_rec, "patterns": cmd_patterns,
-     "conn": cmd_conn, "timing": cmd_timing, "versus": cmd_versus, "ballroom": cmd_ballroom}[a.cmd](a)
+     "conn": cmd_conn, "timing": cmd_timing, "versus": cmd_versus, "ballroom": cmd_ballroom,
+     "signals": cmd_signals}[a.cmd](a)
 
 
 if __name__ == "__main__":

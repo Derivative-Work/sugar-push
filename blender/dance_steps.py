@@ -68,6 +68,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SIM_HZ = 480                 # the physics substep (Hz)
+PIVOT_AT, PIVOT_W = 0.6, 0.2  # a pivot foot: where on her path while it stands (share of the gap), and its stance share
 KAPPA = 0.08                 # a CoM key sits this long after its step (the weight arrives after the foot)
 
 
@@ -392,14 +393,18 @@ def _steps(first, rows):
 LEAD_BACK = 0.11      # how far the lead keeps easing back as she walks in (the couple travels the slot)
 
 
+def _rock(b, rock):
+    """His prep for 1: he settles back from the & before 1 (as far as her arms allow: the stretch), so his body leads
+    her in before she leaves her anchor (human interventions 10)."""
+    return ramp(b, 0.5, 1.3, 0.0, -rock)
+
+
 def _lead_rock(b, Lf, x_fwd, b_fwd, n_end, rock=0.12, b_hold=3.8):
-    """The lead's line along the slot in a sugar-push family pattern: rock back on 1 (as far as her arms allow: the
-    stretch), keep easing back while she walks in (LEAD_BACK by b_hold, so she travels further), forward to x_fwd by
-    b_fwd (he receives and sends), settle back to Lf by the end."""
-    if b < 1.2:
-        return ramp(b, 0.6, 1.2, 0.0, -rock)
+    """The lead's line along the slot in a sugar-push family pattern: his prep (the rock back from the & before 1, as
+    far as her arms allow: the stretch), easing on back while she walks in (LEAD_BACK by b_hold, so she travels
+    further) in one motion, forward to x_fwd by b_fwd (he receives and sends), settle back to Lf by the end."""
     if b < b_hold:
-        return ramp(b, 1.2, b_hold, -rock, -rock - LEAD_BACK)
+        return _rock(b, rock) + ramp(b, 0.9, b_hold, 0.0, -LEAD_BACK, lambda x: trap(x, 0.3, 0.45))
     if b < b_fwd:
         return ramp(b, b_hold, b_fwd, -rock - LEAD_BACK, x_fwd)
     return ramp(b, b_fwd, n_end, x_fwd, Lf)
@@ -409,7 +414,7 @@ def pat_SP(G):
     A, C = G["A"], G["C"]
     Lf = -0.01
 
-    Cp = C + _lead_rock(3.75, Lf, 0.03, 4.7, 6.0, G["rock"])      # her place at the compression
+    Cp = C + _lead_rock(3.75, Lf, 0.03, 4.6, 6.0, G["rock"], b_hold=3.45)      # her place at the compression
 
     def fol(b):
         if b < 3.75:
@@ -417,7 +422,7 @@ def pat_SP(G):
         return ramp(b, 3.75, 5.75, Cp, Lf + A, caught), 0.0, 180
     return dict(
         n=6, switch=False, hands=2, stretch="1", comp="4", anchor="5",
-        lead=keys(lambda b: (_lead_rock(b, Lf, 0.03, 4.7, 6.0, G["rock"]), 0.0, 0), 1.0, 6.0),
+        lead=keys(lambda b: (_lead_rock(b, Lf, 0.03, 4.6, 6.0, G["rock"], b_hold=3.45), 0.0, 0), 0.75, 6.0),
         follow=keys(fol, 1.0, 6.0),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6),
         fsteps=_steps("R", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6))
@@ -427,17 +432,18 @@ def pat_XSP(G):
     A, C = G["A"], G["C"]
     Lf = -0.02
 
-    lr = lambda b: _lead_rock(b, Lf, 0.04, 5.3, 8.0, G["rock"], b_hold=4.4)
+    lr = lambda b: _lead_rock(b, Lf, 0.04, 5.0, 8.0, G["rock"], b_hold=3.6)
 
     def fol(b):
         if b < 3.6:
             return ramp(b, 1.1, 3.6, A, C + 0.02 + lr(3.6), caught), 0.0, 180
         if b < 4.6:
-            return C + 0.02 + lr(b) - bump(b, 3.6, 4.6, 0.025), 0.0, 180
-        return ramp(b, 4.6, 7.7, C + 0.02 + lr(4.6), Lf + A, caught), 0.0, 180
+            # held in the compression: she gives way to his frame coming forward a fifth of a beat after it comes
+            return C + 0.02 + lr(max(3.6, b - 0.2)) - bump(b, 3.6, 4.6, 0.015), 0.0, 180
+        return ramp(b, 4.6, 7.7, C + 0.02 + lr(4.4), Lf + A, caught), 0.0, 180
     return dict(
         n=8, switch=False, hands=2, stretch="1", comp="4", anchor="7",
-        lead=keys(lambda b: (lr(b), 0.0, 0), 1.0, 8.0),
+        lead=keys(lambda b: (lr(b), 0.0, 0), 0.75, 8.0),
         follow=keys(fol, 1.0, 8.0),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "step"), ("&3", "step"), ("4", "step"),
                             ("5", "step"), ("6", "step")] + ANCHOR8),
@@ -446,32 +452,41 @@ def pat_XSP(G):
 
 
 def pat_TUCK(G):
+    """Tuck turn ('sugar tuck'). His signals come first (human interventions 10): the tuck (his frame and left hand
+    pressing in, a small counter-clockwise turn) from about 2&, which her wind-up answers on 3; his hand starts up on
+    3 and is fully up by 3&, before 4; she turns from 4, smoothly over 4 & 5 (a trapezoid of turning speed, about 1.5
+    beats), and the hand stays up until she is about three-quarters round, coming down as she finishes into her
+    anchor."""
     A, C = G["A"], G["C"]
     Lf = -0.02
-
-    Cp = C + 0.02 + _lead_rock(3.7, Lf, 0.04, 4.6, 6.0, G["rock"], b_hold=3.6)
+    lr = lambda b: _lead_rock(b, Lf, 0.04, 4.4, 6.0, G["rock"], b_hold=3.4)
+    Cp = C + 0.02 + lr(3.7)
 
     def fol(b):
         lat = -bump(b, 2.4, 5.6, 0.06)
         if b < 3.7:
             a_ = ramp(b, 1.1, 3.7, A, Cp, caught)
-            y_ = ramp(b, 2.6, 3.5, 180, 208)
         else:
             a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught)
-            y_ = ramp(b, 3.75, 5.3, 208, -180)
+        if b < 3.75:
+            y_ = ramp(b, 2.75, 3.4, 180, 196)
+        else:
+            # keyed a little before 4: her facing keys sit KAPPA after the count, like her weight, and her lag adds
+            # to that, so she is seen to start turning on 4
+            y_ = 196 - 376 * trap((b - 3.75) / 1.55, 0.15, 0.15)
         return a_, lat, y_
 
     def lead(b):
-        return _lead_rock(b, Lf, 0.04, 4.6, 6.0, G["rock"], b_hold=3.6), bump(b, 2.4, 4.6, 0.03), ramp(b, 2.5, 3.3, 0, 12) if b < 3.3 \
-            else ramp(b, 3.3, 4.4, 12, 0)
+        y_ = ramp(b, 2.35, 2.9, 0, 14) if b < 3.5 else ramp(b, 3.5, 4.5, 14, 0)
+        return lr(b), bump(b, 2.3, 4.6, 0.03), y_
     return dict(
         n=6, switch=False, hands=2, stretch="1", comp="3", anchor="5",
-        lead=keys(lead, 1.0, 6.0), follow=keys(fol, 1.0, 6.0),
+        lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0, step=0.125),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6),
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("4", "L", "pivot"), ("5", "R", "pivot"),
                 ("&5", "L", "anchor"), ("6", "R", "anchor")],
-        release=[("RL", "3.2", "3.6")],
-        raise_=[("3.4", 0.0), ("3.9", 0.85), ("4.3", 1.0), ("4.75", 0.9), ("5.1", 0.3), ("5.5", 0.0)])
+        release=[("RL", "3.0", "3.4")],
+        raise_=[("2.95", 0.0), ("3.45", 0.85), ("3.66", 1.0), ("5.0", 1.0), ("5.3", 0.45), ("5.65", 0.0)])
 
 
 def pat_SPIN(G):
@@ -488,21 +503,22 @@ def pat_SPIN(G):
             a_ = Cp
         else:
             a_ = ramp(b, 4.0, 7.2, Cp, Lf + A)
-        y_ = ramp(b, 2.7, 3.7, 180, 210) if b < 4.0 else ramp(b, 4.0, 6.7, 210, -180)
+        # her wind-up answers his (on 3); the spin starts on 4, after he sends her
+        y_ = ramp(b, 2.75, 3.4, 180, 205) if b < 4.05 else 205 - 385 * trap((b - 4.05) / 2.6, 0.2, 0.25)
         return a_, lat, y_
     return dict(
         n=8, switch=False, hands=2, stretch="1", comp="&3", anchor="7",
-        lead=keys(lambda b: (_lead_rock(b, Lf, 0.06, 4.4, 8.0, G["rock"], b_hold=3.5), bump(b, 2.5, 4.5, 0.02), 0),
-                  1.0, 8.0),
-        follow=keys(fol, 1.0, 8.0),
+        lead=keys(lambda b: (_lead_rock(b, Lf, 0.06, 4.4, 8.0, G["rock"], b_hold=3.3), bump(b, 2.3, 4.5, 0.02),
+                             ramp(b, 2.35, 2.9, 0, 12) if b < 3.6 else ramp(b, 3.6, 4.4, 12, 0)), 0.75, 8.0),
+        follow=keys(fol, 1.0, 8.0, step=0.125),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "step"), ("&3", "step"), ("4", "step"),
                             ("5", "step"), ("6", "step")] + ANCHOR8),
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("&3", "L", "step"), ("4", "R", "pivot"),
                 ("5", "L", "pivot"), ("6", "R", "pivot"), ("7", "L", "anchor"), ("&7", "R", "anchor"),
                 ("8", "L", "anchor")],
-        release=[("RL", "3.2", "3.6"), ("LR", "4.05", "4.6")],
+        release=[("RL", "3.0", "3.4"), ("LR", "4.1", "4.6")],
         take=[("LR", "6.3", "7.3")],
-        raise_=[("3.7", 0.0), ("4.05", 0.5), ("4.35", 0.0)],
+        raise_=[("3.35", 0.0), ("3.75", 0.5), ("4.3", 0.5), ("4.6", 0.0)],
         free=("4.3", "6.75"))
 
 
@@ -519,17 +535,14 @@ def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0):
 
     def fol(b):
         a_ = ramp(b, 1.1, t_end - 0.1, A, F, lambda x: trap(x, 0.25, 0.25))
-        l_ = side * bump(b, 1.3, mid + 1.9 * (t_end - 1.05) / 4.8, lat_f * W)
+        l_ = side * bump(b, 1.5, mid + 1.9 * (t_end - 1.05) / 4.8, lat_f * W)
         y_ = ramp(b, mid - 0.55, mid + 1.3, 180, 180 + turn)
         return a_, l_, y_
 
     def lead(b):
         rk = min(0.11, G["rock"])
-        if b < 1.2:
-            a_ = ramp(b, 0.6, 1.2, 0.0, -rk)
-        else:
-            a_ = ramp(b, 1.2, t_end - 0.4, -rk, Lf, smoother)
-        l_ = -side * bump(b, 1.4, mid + 1.7 * (t_end - 1.05) / 4.8, lat_l * W)
+        a_ = _rock(b, rk) + ramp(b, 1.0, t_end - 0.4, 0.0, Lf + rk, smoother)
+        l_ = -side * bump(b, 1.05, mid + 1.7 * (t_end - 1.05) / 4.8, lat_l * W)
         y_ = ramp(b, 1.6, mid + 1.2, 0, turn)
         return a_, l_, y_
     return lead, fol
@@ -539,7 +552,7 @@ def pat_LSP(G):
     lead, fol = _pass(G, 6, +1, 0.26, 0.42, 0.05, 0.0, 5.85)
     return dict(
         n=6, switch=True, hands=1, stretch="1", comp="3", anchor="5",
-        lead=keys(lead, 1.0, 6.0), follow=keys(fol, 1.0, 6.0),
+        lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
         lsteps=[("1", "L", "step"), ("2", "R", "step"), ("3", "L", "step"), ("&3", "R", "step"), ("4", "L", "step"),
                 ("5", "R", "anchor"), ("&5", "L", "anchor"), ("6", "R", "anchor")],
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("&3", "L", "step"), ("4", "R", "step"),
@@ -549,8 +562,8 @@ def pat_LSP(G):
 def pat_UAP(G):
     lead, fol = _pass(G, 6, -1, 0.20, 0.40, 0.05, 0.0, 5.85)
     d = pat_LSP(G)
-    d.update(lead=keys(lead, 1.0, 6.0), follow=keys(fol, 1.0, 6.0),
-             raise_=[("1.7", 0.0), ("2.4", 0.8), ("3", 1.0), ("&3", 1.0), ("4", 0.35), ("4.6", 0.0)])
+    d.update(lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
+             raise_=[("2.0", 0.0), ("2.65", 0.85), ("2.95", 1.0), ("4.2", 1.0), ("4.6", 0.4), ("5.0", 0.0)])
     return d
 
 
@@ -558,7 +571,7 @@ def pat_XLSP(G):
     lead, fol = _pass(G, 8, +1, 0.28, 0.45, 0.08, 0.03, 7.8, s_scale=0.5)
     return dict(
         n=8, switch=True, hands=1, stretch="1", comp="3", anchor="7",
-        lead=keys(lead, 1.0, 8.0), follow=keys(fol, 1.0, 8.0),
+        lead=keys(lead, 0.75, 8.0), follow=keys(fol, 1.0, 8.0),
         lsteps=[("1", "L", "step"), ("2", "R", "step"), ("3", "L", "step"), ("&3", "R", "step"), ("4", "L", "step"),
                 ("5", "R", "step"), ("6", "L", "step"), ("7", "R", "anchor"), ("&7", "L", "anchor"),
                 ("8", "R", "anchor")],
@@ -608,7 +621,7 @@ def pat_WHIP(G):
     def _lead(b):
         rk = min(0.11, G["rock"])
         if b < 1.2:
-            return ramp(b, 0.6, 1.2, 0.0, -rk), 0.0, 0
+            return ramp(b, 0.5, 1.2, 0.0, -rk), 0.0, 0
         if b < 3.0:
             return ramp(b, 1.2, 3.0, -rk, 0.185), ramp(b, 1.2, 3.0, 0.0, -0.045), ramp(b, 1.5, 3.0, 0, th0)
         if b < 5.0:
@@ -617,7 +630,7 @@ def pat_WHIP(G):
         return ramp(b, 5.0, 8.0, 0.105, Lf), ramp(b, 5.0, 7.0, -0.005, 0.0), ramp(b, 5.0, 7.3, th1, -360)
     return dict(
         n=8, switch=False, hands=1, stretch="1", comp="&3", anchor="7",
-        lead=keys(lead, 1.0, 8.0), follow=keys(fol, 1.0, 8.0),
+        lead=keys(lead, 0.75, 8.0), follow=keys(fol, 1.0, 8.0),
         lsteps=[("1", "L", "step"), ("2", "R", "pivot"), ("3", "L", "pivot"), ("&3", "R", "pivot"),
                 ("4", "L", "pivot"), ("5", "R", "pivot"), ("6", "L", "step"), ("7", "R", "anchor"),
                 ("&7", "L", "anchor"), ("8", "R", "anchor")],
@@ -1282,7 +1295,8 @@ class Plan:
 
     # the rotation -------------------------------------------------------------
     def _rotate(self, rb, k, call_t):
-        """Every follow lets go over the half beat before the release beat rb and walks one lane toward -Y on the
+        """Every lead lets go from the end of her anchor (the beat before the release beat rb) to just after its &,
+        so the hand has opened before she walks off (human interventions 10), and she walks one lane toward -Y on the
         beat (six steps), joining the next lead; the -Y end follow walks round the +X end of the slots to the +Y end.
         Walking alone, she is self-propelled. Returns each lane's start beat for the next segment."""
         cfg, g = self.cfg, self.grid
@@ -1294,8 +1308,8 @@ class Plan:
                         f"{g.bar[rb]}.{g.bib[rb]})")
         for c in cps:
             for L in c.links.values():
-                L.ramp(self.T(rb - 0.55), self.T(rb + 0.05), float(L.w(self.T(rb - 0.56))[0]), 0.0)
-                L.r.add(self.T(rb - 0.55), [0.0])
+                L.ramp(self.T(rb - 1.0), self.T(rb - 0.4), float(L.w(self.T(rb - 1.01))[0]), 0.0)
+                L.r.add(self.T(rb - 1.0), [0.0])
             c.follow.partners[-1][1] = self.T(rb + 0.05)
         new_follow = {}
         for i, c in enumerate(cps):
@@ -1314,6 +1328,8 @@ class Plan:
             target = self.world_pt(j, tgt_t, c.O + geo["A"] * c.u)
             fyaw = yaw_of(c.u) + 180
             start = np.array(max(fol.ck, key=lambda kv: kv[0])[1])
+            # she stays in her anchor's place while his hand opens, and leaves on the & before the walk's first step
+            fol.key(self.T(rb - 0.45), start, None)
             wrap = abs(self.lanes[j] - start[1]) > 3.0
             if not wrap:
                 path = [start, target]
@@ -1551,6 +1567,22 @@ class Plan:
         isf = np.zeros(n, bool)
         isf[fol_idx] = True
         ar = np.arange(n)
+        # her response delay applies to his own moves too: what his frame offers her follows his body, less what he
+        # set out to do in the last moment (his tracker's target over her response delay; the arm takes up the
+        # difference), so his body visibly moves first (human interventions 10). Open loop, so the coupling between
+        # the two bodies stays as stable as before.
+        kd = np.array([int(round(self.tracks[nm].style.get("response", 0.0) * SIM_HZ)) if self.tracks[nm].role ==
+                       "follow" else 0 for nm in names])
+        PaD = np.zeros((n, S, 2))
+        PadD = np.zeros((n, S, 2))
+        for i in fol_idx:
+            if kd[i] <= 0:
+                continue
+            ld = partner[i]
+            ldc = np.where(ld >= 0, ld, 0)
+            j = np.maximum(np.arange(S) - kd[i], 0)
+            PaD[i] = (Pa[ldc, np.arange(S)] - Pa[ldc, j]) * (ld >= 0)[:, None]
+            PadD[i] = (Pad[ldc, np.arange(S)] - Pad[ldc, j]) * (ld >= 0)[:, None]
         bv = Ph["brake_v"]
         bvisc = Ph["brake_visc"]
         kh = Ph["hard_k"]
@@ -1572,13 +1604,13 @@ class Plan:
             e = P[:, s] - X
             wpid = (w * (1.0 - np.clip(mu[:, s] / mu_ref, 0, 1)))[:, None]
             I = I * leak + h * e * wpid
-            Q = X[pc] + Rel[:, s] + Kp * e * wpid + Ki * I
+            Q = X[pc] - PaD[:, s] + Rel[:, s] + Kp * e * wpid + Ki * I
             # a hand retaken (after a free spin, a rotation) catches her where she is: the offset between her and
             # what the frame offers fades over catch_s instead of snapping
             weff = w * Kb[:, s] / max(Ph["K"], 1e-6)
             E = np.where((weff < 0.05)[:, None], X - Q, E * catch_decay)
             Q = Q + E
-            Qd = V[pc] + Reld[:, s]
+            Qd = V[pc] - PadD[:, s] + Reld[:, s]
             Fsp = (Kb[:, s][:, None] * (Q - X) + Cb[:, s][:, None] * (Qd - V)) * w[:, None]
             # hard limits: the arms' reach, the bodies
             dv = X - X[pc]
@@ -1704,9 +1736,15 @@ class Plan:
                 if ev.kind == "kick":
                     i = tr.steps.index(ev)
                     ev.t = 0.5 * (tr.steps[i - 1].t + tr.steps[i + 1].t)
-            lk = sorted([(ev.t_plan, ev.t - ev.t_plan) for ev in tr.steps if ev.conn and ev.kind != "start"])
+            # her facing moves by her smoothed lag and offset, not by the per-step jitter: a warp that changes from one
+            # step to the next squeezes a turn's keys together (it raised round 2's planned turn rates by up to about
+            # 10%; human interventions 10)
+            lk = sorted([(ev.t_plan, ev.extra["lag"] + tr.style["offset"]) for ev in tr.steps
+                         if ev.conn and ev.kind != "start"])
             lk_t = np.array([x[0] for x in lk]) if lk else np.zeros(1)
             lk_v = np.array([x[1] for x in lk]) if lk else np.zeros(1)
+            if len(lk_v) > 2:
+                lk_v = np.convolve(np.pad(lk_v, 2, mode="edge"), np.ones(5) / 5, "valid")
             keys = []
             for t, yaw, conn in tr.yk:
                 dt = float(np.interp(t, lk_t, lk_v)) if conn else 0.0
@@ -1796,6 +1834,11 @@ class Plan:
             fast = ev.kind == "walk" or (ev.kind == "step" and spd > 0.3)
             if fast:
                 ts_ = ev.t + 0.4 * min(gap, 1.0)        # travelling: the foot lands a little under half a stride ahead
+            elif ev.kind == "pivot":
+                # a turning step lands under the middle of her path while it stands (she travels as she turns; with
+                # the tuck turn spread over 4 & 5 the pivot foot on 4 was left 0.5 m behind her hip by 5, human
+                # interventions 10)
+                ts_ = ev.t + PIVOT_AT * min(gap, 0.8)
             else:
                 al = 0.42 if ev.kind in ("step", "pivot") else 0.25
                 ts_ = ev.t + al * min(gap, 0.55)
@@ -1828,7 +1871,7 @@ class Plan:
                         off = -0.01 * f + side * 0.4 * w * l
                         pitch = 18.0
             elif kind == "pivot":
-                off = side * 0.4 * w * l
+                off = side * PIVOT_W * w * l
             elif kind == "mark":
                 prev = lastpos.get(ev.foot)
                 cand = X + side * w * l
