@@ -68,3 +68,27 @@ Append-only. One entry per generation, render or analysis step.
 - Licences: `LICENSE` (MIT) and `LICENSE-media.md` with `LICENSES/CC-BY-NC-SA-4.0.txt` (decisions 2).
 - `config/seeds.json` (main 41); `scripts/manifest.sh` (this project's folders); `.gitignore`.
 - Plan: `docs/plan.md` (milestones M0–M8).
+
+## 4. 2026-11-20 — M1: transcripts and spot checks (GPU, WhisperX)
+
+- `cp -r ../all-systems-operational/.venv/nltk_data .venv/ && chmod -R go-w .venv/nltk_data`; then
+  `NLTK_DATA=$PWD/.venv/nltk_data .venv/bin/python scripts/transcribe_vocals.py "audio/stems/<stem>.aif" timing/whisper_<name>.json`
+  on the lead, backing and instructor stems → `timing/whisper_{lead,backing,instructor}.json` with logs beside them
+  (WhisperX 3.8.6, large-v3; the script is All Systems Operational's, default path changed).
+- `NLTK_DATA=… .venv/bin/python scripts/m1_spot_checks.py` (new) → `timing/m1_spot_checks.json`: eight short windows of
+  the lead and backing stems summed, transcribed alone (VAD onset 0.2), and the same windows cut from the draft as
+  listening clips, `audio/check/<window>.wav` (24-bit).
+- **Instructor (draft):** "five, six, five, six, seven, eight" at 5.13–10.27 s, over the intro; "Thank you(r) partner,
+  rotate" at 35.15–36.88 s; "Rotate" at 100.25 s and 251.23 s.
+- **Whispered partner lines:** all four are there. "Cancel anytime" at 67.19 s after chorus 1 and again at 73.18 s
+  (doubled in the backing stem); at 124.03 s after chorus 2; in the final chorus at about 227.5 s (backing, under
+  "Don't leave, don't leave anymore") and 234.58 s (lead). "They all come back" at 202.13 s.
+- **Words to check by ear** (Whisper mishears sung words; AI changes 3):
+  - 17.1–18.0 s: "All you wanted was the tapes" is heard as "…was a taste" in both passes.
+  - 165.7–167.9 s: "March, twelve strangers" is heard as "March 12" in both passes. The verdict (F9) was on March 25.
+  - 179.0–180.1 s: "A day, a night, no lights" is heard as "Late at night, no lights".
+  - 234–254 s: no "Sugar… push" in either stem; the outro is "The faces change / The faces change / The hands
+    don't" (241.9–248.2 s).
+- The rest reads as the brief's lyrics with ordinary mishearings ("code on, code off", "the hump past the fields").
+  `lyrics/as_sung.txt` waits for the human's listen and the forced alignment at M2.
+- GPU back to idle afterwards (309 MiB).

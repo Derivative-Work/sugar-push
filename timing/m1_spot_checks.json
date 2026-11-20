@@ -1,0 +1,460 @@
+{
+ "v1_tapes": {
+  "window_s": [
+   12.5,
+   19.5
+  ],
+  "brief": "Free little dance, free little dance, / All you wanted was the tapes.",
+  "heard": "Free little dance, free little dance All you wanted was a taste",
+  "words": [
+   {
+    "w": "Free",
+    "t": 13.29,
+    "score": 0.84
+   },
+   {
+    "w": "little",
+    "t": 13.69,
+    "score": 0.97
+   },
+   {
+    "w": "dance,",
+    "t": 14.04,
+    "score": 0.89
+   },
+   {
+    "w": "free",
+    "t": 14.66,
+    "score": 0.73
+   },
+   {
+    "w": "little",
+    "t": 15.04,
+    "score": 0.93
+   },
+   {
+    "w": "dance",
+    "t": 15.4,
+    "score": 0.69
+   },
+   {
+    "w": "All",
+    "t": 17.08,
+    "score": 0.47
+   },
+   {
+    "w": "you",
+    "t": 17.2,
+    "score": 0.92
+   },
+   {
+    "w": "wanted",
+    "t": 17.36,
+    "score": 0.66
+   },
+   {
+    "w": "was",
+    "t": 17.7,
+    "score": 0.72
+   },
+   {
+    "w": "a",
+    "t": 17.93,
+    "score": 0.31
+   },
+   {
+    "w": "taste",
+    "t": 17.97,
+    "score": 0.52
+   }
+  ],
+  "clip": "audio/check/v1_tapes.wav"
+ },
+ "ch1_whispers": {
+  "window_s": [
+   64.0,
+   79.0
+  ],
+  "brief": "I don't leave anymore. / [Low whisper] Cancel anytime. (once)",
+  "heard": "Cancel anytime Cancel anytime",
+  "words": [
+   {
+    "w": "Cancel",
+    "t": 67.19,
+    "score": 0.68
+   },
+   {
+    "w": "anytime",
+    "t": 67.89,
+    "score": 0.53
+   },
+   {
+    "w": "Cancel",
+    "t": 73.18,
+    "score": 0.62
+   },
+   {
+    "w": "anytime",
+    "t": 73.94,
+    "score": 0.7
+   }
+  ],
+  "clip": "audio/check/ch1_whispers.wav"
+ },
+ "ch2_whisper": {
+  "window_s": [
+   124.0,
+   134.0
+  ],
+  "brief": "I don't leave anymore. / [Low whisper] Cancel anytime.",
+  "heard": "Cancel anytime.",
+  "words": [
+   {
+    "w": "Cancel",
+    "t": 124.03,
+    "score": 0.65
+   },
+   {
+    "w": "anytime.",
+    "t": 124.67,
+    "score": 0.58
+   }
+  ],
+  "clip": "audio/check/ch2_whisper.wav"
+ },
+ "breakdown_march": {
+  "window_s": [
+   160.0,
+   168.0
+  ],
+  "brief": "Never had a name of its own. / March, twelve strangers in L.A.",
+  "heard": "Oh, he's never had a name of his own March 12, strange as an hour",
+  "words": [
+   {
+    "w": "Oh,",
+    "t": 160.45,
+    "score": 0.89
+   },
+   {
+    "w": "he's",
+    "t": 161.29,
+    "score": 0.63
+   },
+   {
+    "w": "never",
+    "t": 161.67,
+    "score": 0.94
+   },
+   {
+    "w": "had",
+    "t": 161.97,
+    "score": 0.9
+   },
+   {
+    "w": "a",
+    "t": 162.25,
+    "score": 0.49
+   },
+   {
+    "w": "name",
+    "t": 162.39,
+    "score": 0.96
+   },
+   {
+    "w": "of",
+    "t": 162.73,
+    "score": 0.96
+   },
+   {
+    "w": "his",
+    "t": 162.87,
+    "score": 0.72
+   },
+   {
+    "w": "own",
+    "t": 163.35,
+    "score": 0.78
+   },
+   {
+    "w": "March",
+    "t": 165.7,
+    "score": 0.83
+   },
+   {
+    "w": "12,",
+    "t": 166.48,
+    "score": 0.8
+   },
+   {
+    "w": "strange",
+    "t": 167.0,
+    "score": 0.94
+   },
+   {
+    "w": "as",
+    "t": 167.66,
+    "score": 0.88
+   },
+   {
+    "w": "an",
+    "t": 167.84,
+    "score": 0.41
+   },
+   {
+    "w": "hour",
+    "t": 167.9,
+    "score": 0.0
+   }
+  ],
+  "clip": "audio/check/breakdown_march.wav"
+ },
+ "breakdown_end": {
+  "window_s": [
+   179.0,
+   188.0
+  ],
+  "brief": "And we all held hands in the dark, / Nobody let go.",
+  "heard": "Late at night, no lights and we all held hands in the dark Nobody let go",
+  "words": [
+   {
+    "w": "Late",
+    "t": 179.03,
+    "score": 0.71
+   },
+   {
+    "w": "at",
+    "t": 179.49,
+    "score": 0.02
+   },
+   {
+    "w": "night,",
+    "t": 179.55,
+    "score": 0.74
+   },
+   {
+    "w": "no",
+    "t": 179.83,
+    "score": 0.98
+   },
+   {
+    "w": "lights",
+    "t": 180.05,
+    "score": 0.91
+   },
+   {
+    "w": "and",
+    "t": 180.41,
+    "score": 0.94
+   },
+   {
+    "w": "we",
+    "t": 180.53,
+    "score": 0.98
+   },
+   {
+    "w": "all",
+    "t": 180.79,
+    "score": 0.94
+   },
+   {
+    "w": "held",
+    "t": 180.99,
+    "score": 0.94
+   },
+   {
+    "w": "hands",
+    "t": 181.29,
+    "score": 0.93
+   },
+   {
+    "w": "in",
+    "t": 182.17,
+    "score": 0.42
+   },
+   {
+    "w": "the",
+    "t": 182.35,
+    "score": 0.89
+   },
+   {
+    "w": "dark",
+    "t": 182.61,
+    "score": 0.66
+   },
+   {
+    "w": "Nobody",
+    "t": 184.56,
+    "score": 0.82
+   },
+   {
+    "w": "let",
+    "t": 186.44,
+    "score": 0.87
+   },
+   {
+    "w": "go",
+    "t": 186.88,
+    "score": 0.48
+   }
+  ],
+  "clip": "audio/check/breakdown_end.wav"
+ },
+ "bridge_whisper": {
+  "window_s": [
+   202.0,
+   212.0
+  ],
+  "brief": "Foot going one, two... / [Low whisper] They all come back.",
+  "heard": "They all come back. One, two, grill me in sugar.",
+  "words": [
+   {
+    "w": "They",
+    "t": 202.13,
+    "score": 0.52
+   },
+   {
+    "w": "all",
+    "t": 202.73,
+    "score": 0.21
+   },
+   {
+    "w": "come",
+    "t": 202.85,
+    "score": 0.55
+   },
+   {
+    "w": "back.",
+    "t": 203.09,
+    "score": 0.38
+   },
+   {
+    "w": "One,",
+    "t": 203.35,
+    "score": 0.3
+   },
+   {
+    "w": "two,",
+    "t": 203.53,
+    "score": 0.38
+   },
+   {
+    "w": "grill",
+    "t": 203.71,
+    "score": 0.23
+   },
+   {
+    "w": "me",
+    "t": 203.9,
+    "score": 0.25
+   },
+   {
+    "w": "in",
+    "t": 204.38,
+    "score": 0.37
+   },
+   {
+    "w": "sugar.",
+    "t": 204.54,
+    "score": 0.71
+   }
+  ],
+  "clip": "audio/check/bridge_whisper.wav"
+ },
+ "final_whisper": {
+  "window_s": [
+   225.0,
+   238.0
+  ],
+  "brief": "Don't leave, don't leave anymore. / [Low whisper] Cancel anytime.",
+  "heard": "Cancel the time",
+  "words": [
+   {
+    "w": "Cancel",
+    "t": 227.47,
+    "score": 0.36
+   },
+   {
+    "w": "the",
+    "t": 227.85,
+    "score": 0.74
+   },
+   {
+    "w": "time",
+    "t": 228.86,
+    "score": 0.56
+   }
+  ],
+  "clip": "audio/check/final_whisper.wav"
+ },
+ "outro": {
+  "window_s": [
+   234.0,
+   254.0
+  ],
+  "brief": "Sugar... push. Sugar... push. / The faces change, the hands don't...",
+  "heard": "Cancel the time The faces change The faces change The hands don't",
+  "words": [
+   {
+    "w": "Cancel",
+    "t": 234.58,
+    "score": 0.73
+   },
+   {
+    "w": "the",
+    "t": 235.32,
+    "score": 0.4
+   },
+   {
+    "w": "time",
+    "t": 235.6,
+    "score": 0.71
+   },
+   {
+    "w": "The",
+    "t": 241.87,
+    "score": 0.8
+   },
+   {
+    "w": "faces",
+    "t": 242.03,
+    "score": 0.88
+   },
+   {
+    "w": "change",
+    "t": 243.08,
+    "score": 0.61
+   },
+   {
+    "w": "The",
+    "t": 244.56,
+    "score": 0.86
+   },
+   {
+    "w": "faces",
+    "t": 244.74,
+    "score": 0.86
+   },
+   {
+    "w": "change",
+    "t": 245.52,
+    "score": 0.78
+   },
+   {
+    "w": "The",
+    "t": 247.3,
+    "score": 0.85
+   },
+   {
+    "w": "hands",
+    "t": 247.48,
+    "score": 0.72
+   },
+   {
+    "w": "don't",
+    "t": 248.16,
+    "score": 0.36
+   }
+  ],
+  "clip": "audio/check/outro.wav"
+ }
+}

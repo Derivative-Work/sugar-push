@@ -1,0 +1,63 @@
+/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/pyannote/audio/core/io.py:48: UserWarning: 
+torchcodec is not installed correctly so built-in audio decoding will fail. Solutions are:
+* use audio preloaded in-memory as a {'waveform': (channel, time) torch.Tensor, 'sample_rate': int} dictionary;
+* fix torchcodec installation. Error message was:
+
+Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6 and 7.
+          2. The PyTorch version (2.8.0+cu128) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 7: libavutil.so.59: cannot open shared object file: No such file or directory
+FFmpeg version 6: libavutil.so.58: cannot open shared object file: No such file or directory
+FFmpeg version 5: libavutil.so.57: cannot open shared object file: No such file or directory
+FFmpeg version 4: libavutil.so.56: cannot open shared object file: No such file or directory
+[end of libtorchcodec loading traceback].
+  warnings.warn(
+2026-11-20 00:22:24 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.6. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint .venv/lib/python3.12/site-packages/whisperx/assets/pytorch_model.bin`
+/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/pyannote/audio/utils/reproducibility.py:74: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
+It can be re-enabled by calling
+   >>> import torch
+   >>> torch.backends.cuda.matmul.allow_tf32 = True
+   >>> torch.backends.cudnn.allow_tf32 = True
+See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
+
+  warnings.warn(
+[  13.28 -   18.54] Free little dance, free little dance All you wanted was a taste
+[  20.62 -   44.81] sugar in the wires glow my teeth you know the shape i make asleep you hunt my name before i do sticky fingers on the glass i'm stuck i'm stuck i'm stuck on you and it's sweet it's sweet like that the faces change the hands don't the faces change
+[  45.70 -   50.38] The hands don't want to build me in.
+[  50.44 -   53.02] Sugar on three, push on four.
+[  53.10 -   55.70] Five and six, I'm anchored, honey.
+[  56.14 -   58.38] Same slot, same floor.
+[  58.48 -   61.14] Know the door, know the door.
+[  61.38 -   66.80] I don't need anymore.
+[  67.18 -   68.44] Cancel any time.
+[  73.18 -   74.72] Cancel any time.
+[  79.55 -  108.89] Bought a stranger and I never asked him Put his name upon my bill Code on, code off, code on, code off Hand on the handle, standing still Then you hum the old price in my ear Only when I'm at the door Only, only, only when I'm at the door The face is changed The hand is gone The face is changed
+[ 110.97 -  128.07] One, two, reel me in Sugar on play, push on four Five and six, something good, honey Same side, same floor Know the door, know the door Don't leave anymore
+[ 133.16 -  137.71] Every whisper comes back with the price tags, where there's no one listening in.
+[ 138.13 -  140.79] Brother's got a cardboard box and a blue glow.
+[ 141.03 -  143.33] It's not you, it's the machine.
+[ 143.49 -  146.81] Now he's crawling, scrolling, scrolling, scrolling.
+[ 146.90 -  148.54] Blue light in that skin.
+[ 148.84 -  150.86] Same face, same face.
+[ 150.98 -  152.14] Everybody's earning.
+[ 152.52 -  154.26] Same sway, same sway.
+[ 154.28 -  158.81] Don't bother your home and the sweet voice in your head phone.
+[ 161.67 -  186.62] Never had a name of his own March 12th, strangers in L.A. Said you should've won the kiss town After town in November said no To the hump past the fields Nine days on the music star A day, a night, no lights And we all held hands in the door Nobody left
+[ 192.84 -  206.02] One sat out on the folding chair Shivering, sweating it out Taking all her calls back home But her shoes, her shoes are still on From going home to
+[ 215.80 -  216.76] Ain't good, honey.
+[ 217.34 -  219.58] Same slot, same floor.
+[ 219.66 -  222.30] Know the door, know the door.
+[ 222.70 -  227.40] I don't leave anymore.
+[ 227.48 -  233.52] Don't leave, don't leave anymore.
+[ 234.58 -  235.99] Cancel time.
+[ 239.29 -  242.91] Face has changed.
+[ 244.73 -  248.75] Faces chained, hands down

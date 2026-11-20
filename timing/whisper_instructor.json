@@ -1,0 +1,120 @@
+{
+ "model": "large-v3",
+ "stem": "audio/stems/Instructor (draft).aif",
+ "whisperx": null,
+ "segments": [
+  {
+   "start": 5.126,
+   "end": 10.273,
+   "text": "of five, six, five, six, seven, eight.",
+   "words": [
+    {
+     "w": "of",
+     "start": 5.126,
+     "end": 5.206,
+     "score": 0.633
+    },
+    {
+     "w": "five,",
+     "start": 5.366,
+     "end": 6.087,
+     "score": 0.903
+    },
+    {
+     "w": "six,",
+     "start": 6.628,
+     "end": 7.029,
+     "score": 0.929
+    },
+    {
+     "w": "five,",
+     "start": 8.05,
+     "end": 8.591,
+     "score": 0.899
+    },
+    {
+     "w": "six,",
+     "start": 8.731,
+     "end": 9.091,
+     "score": 0.986
+    },
+    {
+     "w": "seven,",
+     "start": 9.372,
+     "end": 9.952,
+     "score": 0.848
+    },
+    {
+     "w": "eight.",
+     "start": 10.092,
+     "end": 10.273,
+     "score": 0.907
+    }
+   ]
+  },
+  {
+   "start": 35.151,
+   "end": 35.774,
+   "text": "Thank you.",
+   "words": [
+    {
+     "w": "Thank",
+     "start": 35.151,
+     "end": 35.493,
+     "score": 0.835
+    },
+    {
+     "w": "you.",
+     "start": 35.533,
+     "end": 35.774,
+     "score": 0.839
+    }
+   ]
+  },
+  {
+   "start": 35.875,
+   "end": 36.88,
+   "text": "Partner rotate.",
+   "words": [
+    {
+     "w": "Partner",
+     "start": 35.875,
+     "end": 36.217,
+     "score": 0.918
+    },
+    {
+     "w": "rotate.",
+     "start": 36.317,
+     "end": 36.88,
+     "score": 0.892
+    }
+   ]
+  },
+  {
+   "start": 100.252,
+   "end": 100.963,
+   "text": "Rotate.",
+   "words": [
+    {
+     "w": "Rotate.",
+     "start": 100.252,
+     "end": 100.963,
+     "score": 0.942
+    }
+   ]
+  },
+  {
+   "start": 251.232,
+   "end": 251.918,
+   "text": "Rotate.",
+   "words": [
+    {
+     "w": "Rotate.",
+     "start": 251.232,
+     "end": 251.918,
+     "score": 0.968
+    }
+   ]
+  }
+ ]
+}

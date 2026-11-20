@@ -1,0 +1,1206 @@
+{
+ "model": "large-v3",
+ "stem": "audio/stems/1 Backing Vocals.aif",
+ "whisperx": null,
+ "segments": [
+  {
+   "start": 28.901,
+   "end": 30.521,
+   "text": "Sticky fingers on the glass.",
+   "words": [
+    {
+     "w": "Sticky",
+     "start": 28.901,
+     "end": 29.241,
+     "score": 0.773
+    },
+    {
+     "w": "fingers",
+     "start": 29.261,
+     "end": 29.641,
+     "score": 0.587
+    },
+    {
+     "w": "on",
+     "start": 29.721,
+     "end": 29.801,
+     "score": 0.582
+    },
+    {
+     "w": "the",
+     "start": 29.841,
+     "end": 29.961,
+     "score": 0.568
+    },
+    {
+     "w": "glass.",
+     "start": 29.981,
+     "end": 30.521,
+     "score": 0.973
+    }
+   ]
+  },
+  {
+   "start": 37.767,
+   "end": 63.926,
+   "text": "The faces change, the hands don't The faces change, the hands don't One, two, build me in Sugar on three, push on four Five and six, I'm ankle honey Same slot, same floor Know the door, know the door I don't leave anymore",
+   "words": [
+    {
+     "w": "The",
+     "start": 37.767,
+     "end": 37.867,
+     "score": 0.905
+    },
+    {
+     "w": "faces",
+     "start": 37.907,
+     "end": 38.508,
+     "score": 0.913
+    },
+    {
+     "w": "change,",
+     "start": 38.608,
+     "end": 39.328,
+     "score": 0.834
+    },
+    {
+     "w": "the",
+     "start": 40.409,
+     "end": 40.529,
+     "score": 0.937
+    },
+    {
+     "w": "hands",
+     "start": 40.569,
+     "end": 41.169,
+     "score": 0.819
+    },
+    {
+     "w": "don't",
+     "start": 41.229,
+     "end": 42.17,
+     "score": 0.617
+    },
+    {
+     "w": "The",
+     "start": 43.071,
+     "end": 43.171,
+     "score": 0.984
+    },
+    {
+     "w": "faces",
+     "start": 43.231,
+     "end": 43.831,
+     "score": 0.907
+    },
+    {
+     "w": "change,",
+     "start": 43.951,
+     "end": 44.992,
+     "score": 0.796
+    },
+    {
+     "w": "the",
+     "start": 45.913,
+     "end": 46.233,
+     "score": 0.553
+    },
+    {
+     "w": "hands",
+     "start": 46.293,
+     "end": 46.453,
+     "score": 0.273
+    },
+    {
+     "w": "don't",
+     "start": 46.573,
+     "end": 47.854,
+     "score": 0.583
+    },
+    {
+     "w": "One,",
+     "start": 47.994,
+     "end": 48.194,
+     "score": 0.771
+    },
+    {
+     "w": "two,",
+     "start": 48.515,
+     "end": 48.795,
+     "score": 0.927
+    },
+    {
+     "w": "build",
+     "start": 49.195,
+     "end": 49.495,
+     "score": 0.513
+    },
+    {
+     "w": "me",
+     "start": 49.515,
+     "end": 49.716,
+     "score": 0.845
+    },
+    {
+     "w": "in",
+     "start": 49.996,
+     "end": 50.476,
+     "score": 0.762
+    },
+    {
+     "w": "Sugar",
+     "start": 50.516,
+     "end": 50.776,
+     "score": 0.412
+    },
+    {
+     "w": "on",
+     "start": 50.956,
+     "end": 51.097,
+     "score": 0.863
+    },
+    {
+     "w": "three,",
+     "start": 51.177,
+     "end": 51.497,
+     "score": 0.712
+    },
+    {
+     "w": "push",
+     "start": 51.857,
+     "end": 52.197,
+     "score": 0.705
+    },
+    {
+     "w": "on",
+     "start": 52.277,
+     "end": 52.418,
+     "score": 0.866
+    },
+    {
+     "w": "four",
+     "start": 52.478,
+     "end": 53.018,
+     "score": 0.872
+    },
+    {
+     "w": "Five",
+     "start": 53.118,
+     "end": 53.578,
+     "score": 0.722
+    },
+    {
+     "w": "and",
+     "start": 53.638,
+     "end": 53.779,
+     "score": 0.702
+    },
+    {
+     "w": "six,",
+     "start": 53.819,
+     "end": 54.139,
+     "score": 0.702
+    },
+    {
+     "w": "I'm",
+     "start": 54.279,
+     "end": 54.439,
+     "score": 0.265
+    },
+    {
+     "w": "ankle",
+     "start": 54.599,
+     "end": 55.159,
+     "score": 0.75
+    },
+    {
+     "w": "honey",
+     "start": 55.2,
+     "end": 55.54,
+     "score": 0.736
+    },
+    {
+     "w": "Same",
+     "start": 56.14,
+     "end": 56.44,
+     "score": 0.846
+    },
+    {
+     "w": "slot,",
+     "start": 56.48,
+     "end": 56.881,
+     "score": 0.797
+    },
+    {
+     "w": "same",
+     "start": 57.481,
+     "end": 57.801,
+     "score": 0.791
+    },
+    {
+     "w": "floor",
+     "start": 57.841,
+     "end": 58.482,
+     "score": 0.806
+    },
+    {
+     "w": "Know",
+     "start": 58.522,
+     "end": 58.942,
+     "score": 0.44
+    },
+    {
+     "w": "the",
+     "start": 59.062,
+     "end": 59.182,
+     "score": 0.937
+    },
+    {
+     "w": "door,",
+     "start": 59.242,
+     "end": 59.823,
+     "score": 0.843
+    },
+    {
+     "w": "know",
+     "start": 59.863,
+     "end": 60.303,
+     "score": 0.675
+    },
+    {
+     "w": "the",
+     "start": 60.363,
+     "end": 60.523,
+     "score": 0.938
+    },
+    {
+     "w": "door",
+     "start": 60.563,
+     "end": 61.164,
+     "score": 0.878
+    },
+    {
+     "w": "I",
+     "start": 61.384,
+     "end": 61.504,
+     "score": 0.787
+    },
+    {
+     "w": "don't",
+     "start": 61.544,
+     "end": 61.884,
+     "score": 0.625
+    },
+    {
+     "w": "leave",
+     "start": 61.924,
+     "end": 62.845,
+     "score": 0.864
+    },
+    {
+     "w": "anymore",
+     "start": 62.865,
+     "end": 63.926,
+     "score": 0.607
+    }
+   ]
+  },
+  {
+   "start": 73.19,
+   "end": 83.899,
+   "text": "Cancel any time Made him up on my bill Code on, code off, and... Oh, oh, oh, oh",
+   "words": [
+    {
+     "w": "Cancel",
+     "start": 73.19,
+     "end": 73.811,
+     "score": 0.691
+    },
+    {
+     "w": "any",
+     "start": 73.971,
+     "end": 74.171,
+     "score": 0.885
+    },
+    {
+     "w": "time",
+     "start": 74.231,
+     "end": 74.691,
+     "score": 0.738
+    },
+    {
+     "w": "Made",
+     "start": 74.731,
+     "end": 74.911,
+     "score": 0.311
+    },
+    {
+     "w": "him",
+     "start": 74.972,
+     "end": 75.072,
+     "score": 0.239
+    },
+    {
+     "w": "up",
+     "start": 75.112,
+     "end": 75.512,
+     "score": 0.792
+    },
+    {
+     "w": "on",
+     "start": 75.652,
+     "end": 75.732,
+     "score": 0.406
+    },
+    {
+     "w": "my",
+     "start": 75.772,
+     "end": 75.932,
+     "score": 0.554
+    },
+    {
+     "w": "bill",
+     "start": 76.493,
+     "end": 76.793,
+     "score": 0.539
+    },
+    {
+     "w": "Code",
+     "start": 76.873,
+     "end": 78.595,
+     "score": 0.851
+    },
+    {
+     "w": "on,",
+     "start": 78.775,
+     "end": 79.175,
+     "score": 0.795
+    },
+    {
+     "w": "code",
+     "start": 79.535,
+     "end": 79.816,
+     "score": 0.435
+    },
+    {
+     "w": "off,",
+     "start": 79.876,
+     "end": 80.136,
+     "score": 0.509
+    },
+    {
+     "w": "and...",
+     "start": 80.236,
+     "end": 82.958,
+     "score": 0.766
+    },
+    {
+     "w": "Oh,",
+     "start": 83.038,
+     "end": 83.399,
+     "score": 0.696
+    },
+    {
+     "w": "oh,",
+     "start": 83.499,
+     "end": 83.619,
+     "score": 0.493
+    },
+    {
+     "w": "oh,",
+     "start": 83.659,
+     "end": 83.779,
+     "score": 0.583
+    },
+    {
+     "w": "oh",
+     "start": 83.839,
+     "end": 83.899,
+     "score": 0.255
+    }
+   ]
+  },
+  {
+   "start": 104.473,
+   "end": 125.25,
+   "text": "The hand is gone, the face is shamed One, two, reel me in, sugar on pay Push on four, five and six, something good, honey Since I, same floor, know the door, know the door",
+   "words": [
+    {
+     "w": "The",
+     "start": 104.473,
+     "end": 104.593,
+     "score": 0.426
+    },
+    {
+     "w": "hand",
+     "start": 104.653,
+     "end": 105.134,
+     "score": 0.857
+    },
+    {
+     "w": "is",
+     "start": 105.154,
+     "end": 105.214,
+     "score": 0.224
+    },
+    {
+     "w": "gone,",
+     "start": 105.314,
+     "end": 106.935,
+     "score": 0.722
+    },
+    {
+     "w": "the",
+     "start": 107.135,
+     "end": 107.255,
+     "score": 0.855
+    },
+    {
+     "w": "face",
+     "start": 107.315,
+     "end": 107.696,
+     "score": 0.861
+    },
+    {
+     "w": "is",
+     "start": 107.816,
+     "end": 107.976,
+     "score": 0.808
+    },
+    {
+     "w": "shamed",
+     "start": 108.136,
+     "end": 108.836,
+     "score": 0.667
+    },
+    {
+     "w": "One,",
+     "start": 112.139,
+     "end": 112.359,
+     "score": 0.695
+    },
+    {
+     "w": "two,",
+     "start": 112.64,
+     "end": 112.98,
+     "score": 0.959
+    },
+    {
+     "w": "reel",
+     "start": 113.36,
+     "end": 113.64,
+     "score": 0.76
+    },
+    {
+     "w": "me",
+     "start": 113.66,
+     "end": 113.861,
+     "score": 0.738
+    },
+    {
+     "w": "in,",
+     "start": 114.121,
+     "end": 114.461,
+     "score": 0.843
+    },
+    {
+     "w": "sugar",
+     "start": 114.621,
+     "end": 114.961,
+     "score": 0.976
+    },
+    {
+     "w": "on",
+     "start": 115.122,
+     "end": 115.262,
+     "score": 0.841
+    },
+    {
+     "w": "pay",
+     "start": 115.302,
+     "end": 115.622,
+     "score": 0.824
+    },
+    {
+     "w": "Push",
+     "start": 116.002,
+     "end": 116.322,
+     "score": 0.786
+    },
+    {
+     "w": "on",
+     "start": 116.403,
+     "end": 116.543,
+     "score": 0.914
+    },
+    {
+     "w": "four,",
+     "start": 116.643,
+     "end": 117.163,
+     "score": 0.783
+    },
+    {
+     "w": "five",
+     "start": 117.303,
+     "end": 117.704,
+     "score": 0.874
+    },
+    {
+     "w": "and",
+     "start": 117.784,
+     "end": 117.924,
+     "score": 0.83
+    },
+    {
+     "w": "six,",
+     "start": 117.984,
+     "end": 118.304,
+     "score": 0.876
+    },
+    {
+     "w": "something",
+     "start": 118.324,
+     "end": 118.965,
+     "score": 0.762
+    },
+    {
+     "w": "good,",
+     "start": 119.005,
+     "end": 119.245,
+     "score": 0.728
+    },
+    {
+     "w": "honey",
+     "start": 119.325,
+     "end": 119.665,
+     "score": 0.91
+    },
+    {
+     "w": "Since",
+     "start": 120.306,
+     "end": 120.706,
+     "score": 0.533
+    },
+    {
+     "w": "I,",
+     "start": 120.846,
+     "end": 121.046,
+     "score": 0.662
+    },
+    {
+     "w": "same",
+     "start": 121.647,
+     "end": 121.987,
+     "score": 0.698
+    },
+    {
+     "w": "floor,",
+     "start": 122.027,
+     "end": 122.607,
+     "score": 0.822
+    },
+    {
+     "w": "know",
+     "start": 122.708,
+     "end": 123.188,
+     "score": 0.672
+    },
+    {
+     "w": "the",
+     "start": 123.228,
+     "end": 123.408,
+     "score": 0.695
+    },
+    {
+     "w": "door,",
+     "start": 123.448,
+     "end": 124.009,
+     "score": 0.728
+    },
+    {
+     "w": "know",
+     "start": 124.029,
+     "end": 124.529,
+     "score": 0.682
+    },
+    {
+     "w": "the",
+     "start": 124.569,
+     "end": 124.749,
+     "score": 0.694
+    },
+    {
+     "w": "door",
+     "start": 124.809,
+     "end": 125.25,
+     "score": 0.677
+    }
+   ]
+  },
+  {
+   "start": 142.631,
+   "end": 168.598,
+   "text": "It's not you, it's the machine Now he's crawling, scrolling, scrolling, scrolling Blue light, another skin, same face Same face, everybody's learning Same sway, same sway, nobody Ooh, and the sweet voice in your headphones March close, strangers and at eights",
+   "words": [
+    {
+     "w": "It's",
+     "start": 142.631,
+     "end": 142.711,
+     "score": 0.023
+    },
+    {
+     "w": "not",
+     "start": 142.771,
+     "end": 142.831,
+     "score": 0.001
+    },
+    {
+     "w": "you,",
+     "start": 142.851,
+     "end": 142.972,
+     "score": 0.196
+    },
+    {
+     "w": "it's",
+     "start": 143.052,
+     "end": 143.132,
+     "score": 0.011
+    },
+    {
+     "w": "the",
+     "start": 143.152,
+     "end": 143.232,
+     "score": 0.149
+    },
+    {
+     "w": "machine",
+     "start": 143.372,
+     "end": 143.532,
+     "score": 0.134
+    },
+    {
+     "w": "Now",
+     "start": 143.552,
+     "end": 143.832,
+     "score": 0.838
+    },
+    {
+     "w": "he's",
+     "start": 143.892,
+     "end": 144.192,
+     "score": 0.716
+    },
+    {
+     "w": "crawling,",
+     "start": 144.512,
+     "end": 144.952,
+     "score": 0.497
+    },
+    {
+     "w": "scrolling,",
+     "start": 144.972,
+     "end": 145.452,
+     "score": 0.586
+    },
+    {
+     "w": "scrolling,",
+     "start": 145.472,
+     "end": 146.072,
+     "score": 0.634
+    },
+    {
+     "w": "scrolling",
+     "start": 146.112,
+     "end": 146.792,
+     "score": 0.704
+    },
+    {
+     "w": "Blue",
+     "start": 146.872,
+     "end": 147.133,
+     "score": 0.514
+    },
+    {
+     "w": "light,",
+     "start": 147.173,
+     "end": 147.473,
+     "score": 0.448
+    },
+    {
+     "w": "another",
+     "start": 147.753,
+     "end": 148.093,
+     "score": 0.43
+    },
+    {
+     "w": "skin,",
+     "start": 148.173,
+     "end": 148.473,
+     "score": 0.628
+    },
+    {
+     "w": "same",
+     "start": 149.833,
+     "end": 150.193,
+     "score": 0.699
+    },
+    {
+     "w": "face",
+     "start": 150.233,
+     "end": 150.573,
+     "score": 0.468
+    },
+    {
+     "w": "Same",
+     "start": 150.613,
+     "end": 150.713,
+     "score": 0.14
+    },
+    {
+     "w": "face,",
+     "start": 150.733,
+     "end": 150.914,
+     "score": 0.524
+    },
+    {
+     "w": "everybody's",
+     "start": 150.954,
+     "end": 151.554,
+     "score": 0.854
+    },
+    {
+     "w": "learning",
+     "start": 151.694,
+     "end": 152.134,
+     "score": 0.264
+    },
+    {
+     "w": "Same",
+     "start": 152.514,
+     "end": 152.854,
+     "score": 0.623
+    },
+    {
+     "w": "sway,",
+     "start": 152.894,
+     "end": 153.374,
+     "score": 0.895
+    },
+    {
+     "w": "same",
+     "start": 153.434,
+     "end": 153.774,
+     "score": 0.742
+    },
+    {
+     "w": "sway,",
+     "start": 153.834,
+     "end": 154.234,
+     "score": 0.874
+    },
+    {
+     "w": "nobody",
+     "start": 154.254,
+     "end": 154.774,
+     "score": 0.899
+    },
+    {
+     "w": "Ooh,",
+     "start": 155.435,
+     "end": 155.815,
+     "score": 0.546
+    },
+    {
+     "w": "and",
+     "start": 156.035,
+     "end": 156.095,
+     "score": 0.614
+    },
+    {
+     "w": "the",
+     "start": 156.115,
+     "end": 156.175,
+     "score": 0.001
+    },
+    {
+     "w": "sweet",
+     "start": 156.255,
+     "end": 156.655,
+     "score": 0.845
+    },
+    {
+     "w": "voice",
+     "start": 156.795,
+     "end": 157.275,
+     "score": 0.766
+    },
+    {
+     "w": "in",
+     "start": 157.375,
+     "end": 157.475,
+     "score": 0.428
+    },
+    {
+     "w": "your",
+     "start": 157.495,
+     "end": 157.655,
+     "score": 0.524
+    },
+    {
+     "w": "headphones",
+     "start": 157.795,
+     "end": 159.116,
+     "score": 0.635
+    },
+    {
+     "w": "March",
+     "start": 159.716,
+     "end": 166.177,
+     "score": 0.814
+    },
+    {
+     "w": "close,",
+     "start": 166.357,
+     "end": 166.797,
+     "score": 0.742
+    },
+    {
+     "w": "strangers",
+     "start": 166.978,
+     "end": 167.778,
+     "score": 0.75
+    },
+    {
+     "w": "and",
+     "start": 167.818,
+     "end": 167.958,
+     "score": 0.613
+    },
+    {
+     "w": "at",
+     "start": 167.998,
+     "end": 168.098,
+     "score": 0.877
+    },
+    {
+     "w": "eights",
+     "start": 168.278,
+     "end": 168.598,
+     "score": 0.54
+    }
+   ]
+  },
+  {
+   "start": 171.061,
+   "end": 173.983,
+   "text": "town after town in november said no",
+   "words": [
+    {
+     "w": "town",
+     "start": 171.061,
+     "end": 171.722,
+     "score": 0.925
+    },
+    {
+     "w": "after",
+     "start": 171.922,
+     "end": 172.302,
+     "score": 0.802
+    },
+    {
+     "w": "town",
+     "start": 172.442,
+     "end": 172.822,
+     "score": 0.879
+    },
+    {
+     "w": "in",
+     "start": 172.863,
+     "end": 172.903,
+     "score": 0.696
+    },
+    {
+     "w": "november",
+     "start": 172.983,
+     "end": 173.563,
+     "score": 0.829
+    },
+    {
+     "w": "said",
+     "start": 173.603,
+     "end": 173.803,
+     "score": 0.475
+    },
+    {
+     "w": "no",
+     "start": 173.823,
+     "end": 173.983,
+     "score": 0.888
+    }
+   ]
+  },
+  {
+   "start": 209.185,
+   "end": 216.787,
+   "text": "One, two, we'll meet in sugar on three, push on four, five and six, I'm anchored, honey.",
+   "words": [
+    {
+     "w": "One,",
+     "start": 209.185,
+     "end": 209.385,
+     "score": 0.669
+    },
+    {
+     "w": "two,",
+     "start": 209.645,
+     "end": 209.985,
+     "score": 0.898
+    },
+    {
+     "w": "we'll",
+     "start": 210.325,
+     "end": 210.645,
+     "score": 0.615
+    },
+    {
+     "w": "meet",
+     "start": 210.685,
+     "end": 211.006,
+     "score": 0.903
+    },
+    {
+     "w": "in",
+     "start": 211.146,
+     "end": 211.346,
+     "score": 0.874
+    },
+    {
+     "w": "sugar",
+     "start": 211.626,
+     "end": 211.966,
+     "score": 0.955
+    },
+    {
+     "w": "on",
+     "start": 212.126,
+     "end": 212.246,
+     "score": 0.834
+    },
+    {
+     "w": "three,",
+     "start": 212.326,
+     "end": 212.666,
+     "score": 0.656
+    },
+    {
+     "w": "push",
+     "start": 213.006,
+     "end": 213.326,
+     "score": 0.777
+    },
+    {
+     "w": "on",
+     "start": 213.426,
+     "end": 213.546,
+     "score": 0.632
+    },
+    {
+     "w": "four,",
+     "start": 213.646,
+     "end": 214.227,
+     "score": 0.845
+    },
+    {
+     "w": "five",
+     "start": 214.347,
+     "end": 214.847,
+     "score": 0.745
+    },
+    {
+     "w": "and",
+     "start": 214.887,
+     "end": 214.947,
+     "score": 0.019
+    },
+    {
+     "w": "six,",
+     "start": 215.007,
+     "end": 215.327,
+     "score": 0.716
+    },
+    {
+     "w": "I'm",
+     "start": 215.487,
+     "end": 215.627,
+     "score": 0.278
+    },
+    {
+     "w": "anchored,",
+     "start": 215.827,
+     "end": 216.267,
+     "score": 0.9
+    },
+    {
+     "w": "honey.",
+     "start": 216.367,
+     "end": 216.787,
+     "score": 0.918
+    }
+   ]
+  },
+  {
+   "start": 217.347,
+   "end": 222.629,
+   "text": "Same slot, same floor, I know the door, I know the door.",
+   "words": [
+    {
+     "w": "Same",
+     "start": 217.347,
+     "end": 217.628,
+     "score": 0.684
+    },
+    {
+     "w": "slot,",
+     "start": 217.688,
+     "end": 218.068,
+     "score": 0.82
+    },
+    {
+     "w": "same",
+     "start": 218.688,
+     "end": 218.988,
+     "score": 0.656
+    },
+    {
+     "w": "floor,",
+     "start": 219.068,
+     "end": 219.648,
+     "score": 0.839
+    },
+    {
+     "w": "I",
+     "start": 219.668,
+     "end": 219.688,
+     "score": 0.011
+    },
+    {
+     "w": "know",
+     "start": 219.728,
+     "end": 220.248,
+     "score": 0.763
+    },
+    {
+     "w": "the",
+     "start": 220.288,
+     "end": 220.408,
+     "score": 0.942
+    },
+    {
+     "w": "door,",
+     "start": 220.468,
+     "end": 221.009,
+     "score": 0.784
+    },
+    {
+     "w": "I",
+     "start": 221.029,
+     "end": 221.049,
+     "score": 0.007
+    },
+    {
+     "w": "know",
+     "start": 221.069,
+     "end": 221.569,
+     "score": 0.784
+    },
+    {
+     "w": "the",
+     "start": 221.609,
+     "end": 221.769,
+     "score": 0.941
+    },
+    {
+     "w": "door.",
+     "start": 221.829,
+     "end": 222.629,
+     "score": 0.786
+    }
+   ]
+  },
+  {
+   "start": 226.11,
+   "end": 230.251,
+   "text": "Cancel me time.",
+   "words": [
+    {
+     "w": "Cancel",
+     "start": 226.11,
+     "end": 227.41,
+     "score": 0.638
+    },
+    {
+     "w": "me",
+     "start": 227.43,
+     "end": 227.63,
+     "score": 0.738
+    },
+    {
+     "w": "time.",
+     "start": 228.851,
+     "end": 230.251,
+     "score": 0.785
+    }
+   ]
+  },
+  {
+   "start": 239.365,
+   "end": 243.696,
+   "text": "The faces change.",
+   "words": [
+    {
+     "w": "The",
+     "start": 239.365,
+     "end": 239.706,
+     "score": 0.472
+    },
+    {
+     "w": "faces",
+     "start": 242.032,
+     "end": 242.854,
+     "score": 0.854
+    },
+    {
+     "w": "change.",
+     "start": 243.055,
+     "end": 243.696,
+     "score": 0.684
+    }
+   ]
+  },
+  {
+   "start": 244.559,
+   "end": 247.246,
+   "text": "The faces change.",
+   "words": [
+    {
+     "w": "The",
+     "start": 244.559,
+     "end": 244.679,
+     "score": 0.423
+    },
+    {
+     "w": "faces",
+     "start": 244.739,
+     "end": 245.381,
+     "score": 0.882
+    },
+    {
+     "w": "change.",
+     "start": 245.521,
+     "end": 247.246,
+     "score": 0.638
+    }
+   ]
+  }
+ ]
+}
