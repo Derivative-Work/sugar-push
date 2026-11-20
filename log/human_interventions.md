@@ -93,3 +93,31 @@ Append-only. Every human action: when, what, and why.
   (decisions 7).
 - **Timing:** "Timing is good." M2 approved: the timing map and the 89 shot cues, inserts included, as in
   `config/shot_cues.json` at 9555b71.
+
+## 9. 2026-11-20 — M3 gate, the dance: a springy connection instead of rails; a new main couple
+
+- **Reviewed:** `review/m3_dance.jpg`, `m3_dance_ballroom.jpg`, `m3_dance_guides.jpg`, `m3_dance_rotation.jpg`,
+  `m3_dance_class.jpg` and the four previews in `renders/m3/dance/previews/` (production log 10), sent to the human's
+  device.
+- **On the dancing** (verbatim): "The dancing reads about as close to dancing as Waymo cars read as driving in 2018:
+  the fundamentals are all there, but it's following the textbook *way* too closely, like a beginner driver treating
+  road lines like rails, has a lead foot, but also follows speed limits exactly and comes to a complete stop exactly
+  at the line at stop signs. Everyone's timing is impeccable, and their slots are exact. I remember describing the
+  cars as needing PID."
+- **What experienced dancers do at this tempo** (verbatim): "this song is relatively slow for WCS. Experienced dancers
+  drag out their movements and fill in the space:
+  - The slot widens
+  - The connection becomes much more visibly springy, and stretches and compresses more on 1 and 4, respectively
+  - Make sure to keep the connection the main mechanism for keeping the follows' timing: leads may appear slightly
+    ahead and follows slightly behind. It may be useful to use the same physics analogy instructors did (and
+    potentially still do): the connection is a spring, the frame is steady under most circumstances (especially from
+    the follow's perspective), the follow is a point mass on a frictionless plane
+  - There is some room at this tempo for ornamentation."
+- **Patterns** (verbatim): "See about adding tucks, whips, and extensions and combinations of all of the other moves
+  -- the timing of each should make more sense once the connection is implemented more."
+- **Casting** (paraphrased by the agent): the human asked for any other pairing of people as the Follow and her main
+  lead than the one cast (figs 19 and 14), which evokes real people the video must not suggest (the brief's
+  guardrail: no real people). Recast in decisions 12.
+- **Still open at the M3 gate:** the overlay and ballroom questions (decisions 9 and 10), the counts on screen
+  against the dancers' count, the walk-round follow, the side camera's cleared foreground and the anchor distance
+  (decisions 11).

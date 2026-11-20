@@ -138,3 +138,20 @@ Full reasoning in `log/drafts/m3_dance.md` ("Proposed decisions").
 - Partners anchor about 0.8 m apart, closer than real dancers, because the library's arms are about 15% short.
 - Patterns so far: sugar push, left side pass, underarm pass; no whip yet. Guides at 1280×704: depth and OpenPose
   joints with hands and feet.
+
+## 12. 2026-11-20 — The dance, second pass: the connection drives it; the main couple recast (agent, from human interventions 9)
+
+- **Recast:** the Follow is fig 17, Lead 1 fig 26 and Lead 2 fig 34 (26 and 34 share build, outfit and hair, for S3's
+  "Lead 2 looks almost like Lead 1"). Figs 19, 14 and 46 leave the cast altogether, so the old pairing never dances
+  together, even at the back of the class. The instructor (fig 13) and the rest of the class keep their lanes. The
+  Follow's M4 reference image starts from the new figure.
+- **The model is the instructors' physics:** the connection is a spring (damped), the lead's frame is steady, the
+  follow is a point mass on a frictionless plane: she keeps travelling where she was sent until the connection
+  redirects her, and settles only in her anchor. The lead's body leads a little ahead of the beat and steers her
+  through the spring like a controller (the human's "PID"), so her timing comes from the connection and lands a
+  little behind. Nothing runs on rails: smooth acceleration, overshoot and settle, a stretch on 1 and a compression
+  on 4 that read from across the room, wider slots, and per-dancer timing and slot drift.
+- **Vocabulary:** tuck turns, whips, extended patterns and combinations of all of them with the sugar push and the
+  passes, and some ornamentation (styling, syncopated anchors) at this slow tempo. The chorus stays sugar-push led
+  (the brief: "the sugar push is the chorus").
+- Built by a subagent on the M3 rig; its proposals come back as decisions 13.
