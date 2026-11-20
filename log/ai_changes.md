@@ -23,3 +23,14 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   before "The hands don't". S12.1–S12.2 cue on those bars instead (M2).
 - Possible changes heard by Whisper, for the human to confirm (production log 4): "the tapes" as "a taste" (Verse 1),
   "A day, a night" as "Late at night" (breakdown), and "March, twelve strangers" sounding like the date "March 12".
+
+## 4. 2026-11-20 — Lyrics as sung, M2 (corrections to 3)
+
+- Correction: there is no whisper under "Don't leave, don't leave anymore" in the final chorus. The backing there
+  doubles "Don't leave" (heard as "Darling, darling" on its own); the final chorus has one whisper, at 234.58 s.
+- The chorus 2 whisper is at 131.42 s and the bridge whisper at 207.30 s, in gaps after the lines (M1's first pass
+  had put them at its windows' starts).
+- Verse 3: "scrolling" four times, not three (both stems).
+- Outro: "The faces change, / The faces change, the hands don't…" (one more "The faces change" than the brief).
+- Tempo: not 89.15 bpm throughout (AI changes 2) but a drift from about 92 bpm at the start to 89–90 in the middle and
+  89 after the break.

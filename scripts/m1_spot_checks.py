@@ -25,6 +25,12 @@ WINDOWS = {
     "bridge_whisper": (202.0, 212.0, "Foot going one, two... / [Low whisper] They all come back."),
     "final_whisper": (225.0, 238.0, "Don't leave, don't leave anymore. / [Low whisper] Cancel anytime."),
     "outro": (234.0, 254.0, "Sugar... push. Sugar... push. / The faces change, the hands don't..."),
+    # second pass (M2): the first pass clamped the chorus 2 and bridge whispers to their windows' starts, where the
+    # lead is singing other words; these windows are the gaps the stems' levels point to (production log 5)
+    "ch2_whisper_gap": (130.4, 133.3, "[Low whisper] Cancel anytime."),
+    "bridge_whisper_gap": (206.6, 209.1, "[Low whisper] They all come back."),
+    "final_backing_whisper": (225.6, 229.6, "(lead) Don't leave, don't leave anymore. (backing: a whisper?)"),
+    "outro_sugar_push": (235.8, 241.9, "Sugar... push. Sugar... push. (very quiet: human interventions 7)"),
 }
 
 

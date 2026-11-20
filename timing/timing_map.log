@@ -1,0 +1,91 @@
+segment [0.0, 187.6]: mean 89.775 bpm, local [88.57, 92.3] bpm; tracked [0.896, 183.923]; jitter around the smoothed grid sd 9.7 ms, max 34.5 ms (vs a straight line sd 134.8 ms); outliers [83.992]
+segment [192.6, 253.6]: mean 88.941 bpm, local [87.57, 89.41] bpm; tracked [193.411, 249.533]; jitter around the smoothed grid sd 12.2 ms, max 42.5 ms (vs a straight line sd 37.5 ms); outliers [238.501, 239.181, 239.853]
+gaps: [{'after_segment': 0, 'kind': 'interpolated', 'beats': 13, 'steps': 14.044, 'ibi_s': np.float64(0.67769)}] | anchors: {'0': {'beat_index': 72, 't': 47.88, 'word': 'Chorus 1|0|0'}, '1': {'beat_index': 312, 't': 208.994, 'word': 'Final Chorus|0|0'}}
+381 beats, 96 downbeats; mean frames per beat: {'segment 0': 20.05, 'segment 1': 20.238}
+events: {'break_drop': 187.16, 'music_back': np.float64(192.689), 'phone_on': np.float64(190.0), 'phone_off': np.float64(193.73), 'music_end': np.float64(253.6), 'drums_in': 0.885, 'thank_partner': 35.151, 'first_vocal': 13.36, 'last_vocal': 252.54, 'duration': 255.24}
+count-in: [('five', 5.366), ('six', 6.628), ('five', 8.05), ('six', 8.731), ('seven', 9.372), ('eight', 10.092)] rotate: [36.317, 100.252, 251.232]
+Intro             0.00-  13.36  2015      0 lines  starts at 1.1 c1  -233ms
+Verse 1          13.36-  37.75  2015      8 lines  starts at 6.1 c5   -17ms
+      13.36 6.1 c5   -17ms  [lead] Free little dance, free little dance,
+      17.08 7.3 c3  -275ms  [lead] All you wanted was the tapes.
+      20.61 8.4 c8   -68ms  [lead] Sugar in the wires, glow on my teeth,
+      23.52 9.4 c4  +186ms  [lead] You know the shape I make asleep.
+      25.82 10.4 c8  -171ms  [lead] You hum my name before I do,
+      28.98 12.1 c5  -331ms  [lead] Sticky fingers on the glass,
+      30.98 12.4 c8  -318ms  [lead] I'm stuck, I'm stuck, I'm stuck on you,
+      34.20 13.4 c4  +246ms  [lead] And it's sweet, it's sweet like that.
+Pre-Chorus 1     37.75-  47.84  2015      2 lines  starts at 15.2 c2  -189ms
+      37.75 15.2 c2  -189ms  [lead] The faces change, the hands don't,
+      43.07 17.2 c2  -172ms  [lead] The faces change, the hands don't.
+Chorus 1         47.84-  79.55  2015      8 lines  starts at 19.1 c1   -42ms
+      47.84 19.1 c1   -42ms  [lead] One, two, reel me in,
+      50.40 20.1 c5  -137ms  [lead] Sugar on three, push on four,
+      53.18 21.1 c1    -9ms  [lead] Five and six, I'm anchored, honey,
+      56.14 22.1 c5  +290ms  [lead] Same slot, same floor.
+      58.54 23.1 c1   +22ms  [lead] Know the door, know the door,
+      61.38 24.1 c5  +194ms  [lead] I don't leave anymore.
+      67.18 26.2 c6   -22ms  [vox] Cancel anytime.
+      73.18 28.3 c7   -43ms  [vox] Cancel anytime.
+Verse 2          79.55- 101.80  2019-2025 7 lines  starts at 30.4 c8  +301ms
+      79.55 30.4 c8  +301ms  [lead] Brought a stranger in, I never asked him,
+      82.28 32.1 c5  -309ms  [lead] Put his name upon my bill.
+      84.57 32.4 c8   -21ms  [lead] Coat on, coat off, coat on, coat off,
+      87.38 33.4 c4  +107ms  [lead] Hand on the handle, standing still.
+      89.92 34.4 c8   -28ms  [lead] Then you hum the old price in my ear,
+      93.36 36.1 c5   +77ms  [lead] Only when I'm at the door,
+      95.34 36.4 c8   +52ms  [lead] Only, only when I'm at the door.
+Pre-Chorus 2    101.80- 111.92  2025      2 lines  starts at 39.2 c2  -175ms
+     101.80 39.2 c2  -175ms  [lead] The faces change, the hands don't,
+     107.14 41.2 c2  -186ms  [lead] The faces change, the hands don't.
+Chorus 2        111.92- 133.20  2025      7 lines  starts at 43.1 c1   -81ms
+     111.92 43.1 c1   -81ms  [lead] One, two, reel me in,
+     114.60 44.1 c5   -74ms  [lead] Sugar on three, push on four,
+     117.31 45.1 c1   -39ms  [lead] Five and six, I'm anchored, honey,
+     120.30 46.1 c5  +266ms  [lead] Same slot, same floor.
+     122.71 47.1 c1    +2ms  [lead] Know the door, know the door,
+     125.51 48.1 c5  +121ms  [lead] I don't leave anymore.
+     131.43 50.2 c6    -5ms  [vox] Cancel anytime.
+Verse 3         133.20- 148.84  2026      6 lines  starts at 51.1 c1  -245ms
+     133.20 51.1 c1  -245ms  [lead] Every whisper comes back with a price tag,
+     135.71 51.4 c4  +249ms  [lead] Swear there's no one listening in.
+     138.14 52.4 c8    -8ms  [lead] Brother's got a cardboard box and a blue glow,
+     141.03 53.4 c4  +195ms  [lead] It's not you, it's the machine.
+     143.49 54.4 c8   -29ms  [lead] Now he's scrolling, scrolling, scrolling, scrolling,
+     146.90 56.1 c5   +16ms  [lead] Blue light licking at his skin.
+Verse 4         148.84- 165.70  2026      4 lines  starts at 56.4 c8   -55ms
+     148.84 56.4 c8   -55ms  [lead] Same face, same face, everybody's wearing it,
+     152.52 58.1 c5  +273ms  [lead] Same sway, same sway, nobody home,
+     155.98 59.3 c3  -301ms  [lead] And the sweet voice in your headphones
+     161.64 61.3 c3   -38ms  [lead] Never had a name of its own.
+Breakdown       165.70- 187.16  2026      8 lines  starts at 63.1 c1   -24ms
+     165.70 63.1 c1   -24ms  [lead] March, twelve strangers in L.A.
+     168.69 64.1 c5  +270ms  [lead] Said you should've warned the kids.
+     171.07 65.1 c1   -41ms  [lead] Town after town in November
+     173.61 66.1 c5  -194ms  [lead] Said no to the hum past the fields.
+     176.49 67.1 c1    -6ms  [lead] Nine days on, the music stopped,
+     178.29 67.4 c4  -228ms  [lead] A day, a night, no lights,
+     180.41 68.3 c7  -131ms  [lead] And we all held hands in the dark,
+     184.56 70.1 c5   -36ms  [lead] Nobody let go.
+Break           187.16- 192.85  2026      0 lines  starts at 71.1 c1  -149ms
+Bridge          192.85- 209.15  2026      6 lines  starts at 73.1 c1  +125ms
+     192.85 73.1 c1  +125ms  [lead] One sat out on a folding chair,
+     196.77 74.3 c7   -53ms  [lead] Shivering, sweating it out,
+     199.17 75.2 c2  +318ms  [lead] Taking all her calls back home,
+     201.55 76.2 c6    -9ms  [lead] But her shoes, her shoes are still on,
+     204.54 77.2 c2  +271ms  [lead] Foot going one, two...
+     207.28 78.2 c6  +318ms  [vox] They all come back.
+Final Chorus    209.15- 236.06  2026      8 lines  starts at 79.1 c1  +157ms
+     209.15 79.1 c1  +157ms  [vox] One, two, reel me in,
+     211.62 80.1 c5   -71ms  [vox] Sugar on three, push on four,
+     214.34 81.1 c1   -41ms  [lead] Five and six, I'm anchored, honey,
+     217.34 82.1 c5  +271ms  [lead] Same slot, same floor.
+     219.70 83.1 c1   -61ms  [lead] Know the door, know the door,
+     222.68 84.1 c5  +228ms  [lead] I don't leave anymore,
+     227.46 85.4 c4  +288ms  [lead] Don't leave, don't leave anymore.
+     234.58 88.3 c7   -14ms  [vox] Cancel anytime.
+Outro           236.06- 252.54  2026      3 lines  starts at 89.1 c1  +110ms
+     236.06 89.1 c1  +110ms  [vox] Sugar... push. Sugar... push.
+     242.04 91.2 c2    -1ms  [lead] The faces change,
+     244.64 92.2 c6  -120ms  [lead] The faces change, the hands don't...
+Tail            252.54- 255.24  2026      0 lines  starts at 95.1 c1  +307ms
+395 words; low score (<0.3): [('the', np.float64(18.026), np.float64(0.039)), ('the', np.float64(23.864), np.float64(0.193)), ("I'm", np.float64(31.709), np.float64(0.256)), ("I'm", np.float64(32.393), np.float64(0.262)), ("it's", np.float64(34.385), np.float64(0.294)), ('that.', np.float64(36.82), np.float64(0.2)), ('in,', np.float64(80.689), np.float64(0.287)), ('when', np.float64(95.922), np.float64(0.276)), ('a', np.float64(140.043), np.float64(0.121)), ('the', np.float64(156.104), np.float64(0.02)), ('her', np.float64(199.997), np.float64(0.165)), ('are', np.float64(203.133), np.float64(0.084)), ("I'm", np.float64(215.469), np.float64(0.281))]

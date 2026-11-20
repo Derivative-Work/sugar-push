@@ -1,0 +1,92 @@
+S1.1       0.00-   5.46 ( 5.46 s) 1.1~   c1 snap   +0ms 2015      t:0
+S1.2       5.46-   8.09 ( 2.63 s) 3.1    c1 snap   +0ms 2015      bar 3.1
+S1.3       8.09-  10.73 ( 2.64 s) 4.1    c5 snap   +0ms 2015      bar 4.1
+S1.4      10.73-  13.38 ( 2.65 s) 5.1    c1 snap   +0ms 2015      bar 5.1
+S2.1      13.38-  17.36 ( 3.98 s) 6.1    c5 snap  +17ms 2015      'Free' (Verse 1 0.0)
+S2.2      17.36-  20.68 ( 3.32 s) 7.3    c3 snap +275ms 2015      'All' (Verse 1 1.0)
+S2.3      20.68-  23.33 ( 2.66 s) 8.4    c8 snap  +68ms 2015      'Sugar' (Verse 1 2.0)
+S2.4      23.33-  25.99 ( 2.66 s) 9.4    c4 snap -186ms 2015      'You' (Verse 1 3.0)
+S2.5      25.99-  29.31 ( 3.32 s) 10.4   c8 snap +171ms 2015      'You' (Verse 1 4.0)
+S2.6      29.31-  31.30 ( 1.99 s) 12.1   c5 snap +331ms 2015      'Sticky' (Verse 1 5.0)
+S2.7      31.30-  33.96 ( 2.65 s) 12.4   c8 snap +318ms 2015      "I'm" (Verse 1 6.0)
+S2.8      33.96-  35.95 ( 1.99 s) 13.4   c4 snap -246ms 2015      'And' (Verse 1 7.0)
+S3.1      35.95-  40.59 ( 4.64 s) 14.3   c7 snap -367ms 2015      rotate 0
+S3.2      40.59-  43.24 ( 2.65 s) 16.2   c6 snap +149ms 2015      'the' (Pre-Chorus 1 0.3)
+S3.2a     43.24-  45.89 ( 2.65 s) 17.2   c2 snap +172ms 2015      INSERT 'The' (Pre-Chorus 1 1.0)
+S3.2b     45.89-  47.88 ( 1.99 s) 18.2   c6 snap +177ms 2015      INSERT 'the' (Pre-Chorus 1 1.3)
+S4.1      47.88-  50.54 ( 2.66 s) 19.1   c1 snap  +42ms 2015      'One,' (Chorus 1 0.0)
+S4.2      50.54-  53.19 ( 2.65 s) 20.1   c5 snap +137ms 2015      'Sugar' (Chorus 1 1.0)
+S4.3      53.19-  55.85 ( 2.66 s) 21.1   c1 snap   +9ms 2015      'Five' (Chorus 1 2.0)
+S4.4      55.85-  58.52 ( 2.67 s) 22.1   c5 snap -290ms 2015      'Same' (Chorus 1 3.0)
+S4.5      58.52-  61.19 ( 2.67 s) 23.1   c1 snap  -22ms 2015      'Know' (Chorus 1 4.0)
+S4.6      61.19-  63.86 ( 2.67 s) 24.1   c5 snap -194ms 2015      'I' (Chorus 1 5.0)
+S4.6a     63.86-  67.20 ( 3.34 s) 25.1   c1 snap   +0ms 2015      INSERT bar 25.1
+S4.7      67.20-  69.21 ( 2.01 s) 26.2   c6 snap  +22ms 2015      'Cancel' (Chorus 1 6.0)
+S4.7a     69.21-  73.22 ( 4.01 s) 27.1   c1 snap   +0ms 2015      INSERT bar 27.1
+S4.7b     73.22-  77.24 ( 4.01 s) 28.3   c7 snap  +43ms 2015      INSERT 'Cancel' (Chorus 1 7.0)
+S4.7c     77.24-  79.92 ( 2.68 s) 30.1   c5 snap   +0ms 2015      INSERT bar 30.1
+S5.1      79.92-  82.59 ( 2.67 s) 31.1   c1 snap +368ms 2019-2025 'Brought' (Verse 2 0.0)
+S5.2      82.59-  84.59 ( 2.01 s) 32.1   c5 snap +309ms 2019-2025 'Put' (Verse 2 1.0)
+S5.3      84.59-  85.93 ( 1.34 s) 32.4   c8 snap  +21ms 2019-2025 'Coat' (Verse 2 2.0)
+S5.4      85.93-  87.27 ( 1.34 s) 33.2   c2 snap  -12ms 2019-2025 'coat' (Verse 2 2.4)
+S5.5      87.27-  89.94 ( 2.67 s) 33.4   c4 snap -107ms 2019-2025 'Hand' (Verse 2 3.0)
+S5.6      89.94-  93.28 ( 3.34 s) 34.4   c8 snap  +28ms 2019-2025 'Then' (Verse 2 4.0)
+S5.7      93.28-  95.29 ( 2.01 s) 36.1   c5 snap  -77ms 2019-2025 'Only' (Verse 2 5.0)
+S5.8      95.29-  97.29 ( 2.01 s) 36.4   c8 snap  -52ms 2019-2025 'Only,' (Verse 2 6.0)
+S5.8a     97.29-  99.97 ( 2.68 s) 37.3   c3 snap   +0ms 2019-2025 INSERT bar 37.3
+S6.1      99.97- 104.65 ( 4.68 s) 38.3   c7 snap -282ms 2019-2025 rotate 1
+S6.2     104.65- 107.33 ( 2.67 s) 40.2   c6 snap +183ms 2025      'the' (Pre-Chorus 2 0.3)
+S6.2a    107.33- 109.33 ( 2.00 s) 41.2   c2 snap +186ms 2025      INSERT 'The' (Pre-Chorus 2 1.0)
+S6.2b    109.33- 112.00 ( 2.67 s) 42.1   c5 snap +401ms 2025      INSERT 'the' (Pre-Chorus 2 1.3)
+S6.3     112.00- 114.67 ( 2.67 s) 43.1   c1 snap  +81ms 2025      'One,' (Chorus 2 0.0)
+S6.4     114.67- 117.35 ( 2.68 s) 44.1   c5 snap  +74ms 2025      'Sugar' (Chorus 2 1.0)
+S6.5     117.35- 120.03 ( 2.68 s) 45.1   c1 snap  +39ms 2025      'Five' (Chorus 2 2.0)
+S6.6     120.03- 122.71 ( 2.68 s) 46.1   c5 snap -266ms 2025      'Same' (Chorus 2 3.0)
+S6.7     122.71- 125.39 ( 2.68 s) 47.1   c1 snap   -2ms 2025      'Know' (Chorus 2 4.0)
+S6.8     125.39- 128.08 ( 2.68 s) 48.1   c5 snap -121ms 2025      'I' (Chorus 2 5.0)
+S6.8a    128.08- 131.43 ( 3.35 s) 49.1   c1 snap   +0ms 2025      INSERT bar 49.1
+S6.9     131.43- 133.44 ( 2.02 s) 50.2   c6 snap   +5ms 2025      'Cancel' (Chorus 2 6.0)
+S7.1     133.44- 136.13 ( 2.69 s) 51.1   c1 snap +245ms 2026      'Every' (Verse 3 0.0)
+S7.2     136.13- 138.15 ( 2.02 s) 52.1   c5 snap +423ms 2026      'Swear' (Verse 3 1.0)
+S7.3     138.15- 140.84 ( 2.69 s) 52.4   c8 snap   +8ms 2026      "Brother's" (Verse 3 2.0)
+S7.4     140.84- 143.52 ( 2.69 s) 53.4   c4 snap -195ms 2026      "It's" (Verse 3 3.0)
+S7.5     143.52- 146.88 ( 3.36 s) 54.4   c8 snap  +29ms 2026      'Now' (Verse 3 4.0)
+S7.6     146.88- 148.89 ( 2.01 s) 56.1   c5 snap  -16ms 2026      'Blue' (Verse 3 5.0)
+S8.1     148.89- 152.25 ( 3.36 s) 56.4   c8 snap  +55ms 2026      'Same' (Verse 4 0.0)
+S8.2     152.25- 156.28 ( 4.03 s) 58.1   c5 snap -273ms 2026      'Same' (Verse 4 1.0)
+S8.3     156.28- 158.98 ( 2.69 s) 59.3   c3 snap +301ms 2026      'And' (Verse 4 2.0)
+S8.3a    158.98- 161.68 ( 2.70 s) 60.3   c7 snap   +0ms 2026      INSERT bar 60.3
+S8.4     161.68- 165.72 ( 4.04 s) 61.3   c3 snap  +38ms 2026      'Never' (Verse 4 3.0)
+S9.1     165.72- 168.42 ( 2.70 s) 63.1   c1 snap  +24ms 2026      'March,' (Breakdown 0.0)
+S9.2     168.42- 171.12 ( 2.69 s) 64.1   c5 snap -270ms 2026      'Said' (Breakdown 1.0)
+S9.3     171.12- 173.81 ( 2.69 s) 65.1   c1 snap  +41ms 2026      'Town' (Breakdown 2.0)
+S9.4     173.81- 176.50 ( 2.69 s) 66.1   c5 snap +194ms 2026      'Said' (Breakdown 3.0)
+S9.5     176.50- 178.52 ( 2.02 s) 67.1   c1 snap   +6ms 2026      'Nine' (Breakdown 4.0)
+S9.6     178.52- 180.54 ( 2.02 s) 67.4   c4 snap +228ms 2026      'A' (Breakdown 5.0)
+S9.7     180.54- 184.60 ( 4.05 s) 68.3   c7 snap +131ms 2026      'And' (Breakdown 6.0)
+S9.8     184.60- 187.16 ( 2.56 s) 70.1   c5 snap  +36ms 2026      'Nobody' (Breakdown 7.0)
+S9.9     187.16- 192.73 ( 5.57 s) 71.1~  c1 snap   +0ms 2026      event:break_drop
+S10.1    192.73- 196.82 ( 4.09 s) 73.1   c1 snap -125ms 2026      'One' (Bridge 0.0)
+S10.2    196.82- 198.85 ( 2.03 s) 74.3   c7 snap  +53ms 2026      'Shivering,' (Bridge 1.0)
+S10.3    198.85- 201.56 ( 2.71 s) 75.2   c2 snap -318ms 2026      'Taking' (Bridge 2.0)
+S10.4    201.56- 204.26 ( 2.71 s) 76.2   c6 snap   +9ms 2026      'But' (Bridge 3.0)
+S10.5    204.26- 206.97 ( 2.70 s) 77.2   c2 snap -271ms 2026      'Foot' (Bridge 4.0)
+S10.6    206.97- 208.99 ( 2.03 s) 78.2   c6 snap -318ms 2026      'They' (Bridge 5.0)
+S11.1    208.99- 211.69 ( 2.70 s) 79.1   c1 snap -157ms 2026      'One,' (Final Chorus 0.0)
+S11.2    211.69- 214.38 ( 2.69 s) 80.1   c5 snap  +71ms 2026      'Sugar' (Final Chorus 1.0)
+S11.3    214.38- 217.07 ( 2.69 s) 81.1   c1 snap  +41ms 2026      'Five' (Final Chorus 2.0)
+S11.4    217.07- 219.76 ( 2.69 s) 82.1   c5 snap -271ms 2026      'Same' (Final Chorus 3.0)
+S11.5    219.76- 222.45 ( 2.69 s) 83.1   c1 snap  +61ms 2026      'Know' (Final Chorus 4.0)
+S11.6    222.45- 225.15 ( 2.70 s) 84.1   c5 snap -228ms 2026      'I' (Final Chorus 5.0)
+S11.6a   225.15- 227.17 ( 2.02 s) 85.1   c1 snap   +0ms 2026      INSERT bar 85.1
+S11.7    227.17- 230.55 ( 3.37 s) 85.4   c4 snap -288ms 2026      "Don't" (Final Chorus 6.0)
+S11.7a   230.55- 233.92 ( 3.37 s) 87.1   c1 snap   +0ms 2026      INSERT bar 87.1
+S11.8    233.92- 235.95 ( 2.03 s) 88.2   c6 snap -661ms 2026      'Cancel' (Final Chorus 7.0)
+S12.1    235.95- 238.66 ( 2.71 s) 89.1   c1 snap -110ms 2026      'Sugar...' (Outro 0.0)
+S12.2    238.66- 242.04 ( 3.38 s) 90.1   c5 snap   +0ms 2026      bar 90.1
+S12.2a   242.04- 244.76 ( 2.72 s) 91.2   c2 snap   +1ms 2026      INSERT 'The' (Outro 1.0)
+S12.3    244.76- 253.60 ( 8.84 s) 92.2   c6 snap +120ms 2026      'The' (Outro 2.0)
+S12.4    253.60- 265.60 (12.00 s) 95.3   c3 snap   +0ms 2026      event:music_end
+89 shots (14 inserts); music ends 253.60 s; video 265.60 s; mean shot 2.88 s
+under 1.5 s: ['S5.3 1.34 s', 'S5.4 1.34 s']
+over 4.5 s: ['S1.1 5.46 s', 'S3.1 4.64 s', 'S6.1 4.68 s', 'S9.9 5.57 s', 'S12.3 8.84 s']

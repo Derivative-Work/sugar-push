@@ -1,0 +1,165 @@
+{
+ "_doc": "Inputs for scripts/timing_map.py that the transcripts can't give. Times in song time (s) on the draft's timeline (audio/track/sugar-push-draft.wav; the stems are on it too, production log 2). Timing is frozen (human interventions 4): the repaints and the re-recorded instructor (human interventions 7) replace audio in place, so rerun scripts/m2.sh when they arrive and check that nothing moved.",
+ "master": "audio/track/sugar-push-draft.wav",
+ "review_audio": "audio/track/sugar-push-draft.wav",
+ "_review_audio_why": "The draft is not post-filtered (human interventions 7); the post-filtered raw take is on the take's timeline, not the draft's.",
+ "stems": {
+  "lead": "audio/stems/0 Lead Vocals.aif",
+  "backing": "audio/stems/1 Backing Vocals.aif",
+  "drums": "audio/stems/2 Drums.aif",
+  "phone": "audio/stems/Phone.aif",
+  "instructor": "audio/stems/Instructor (draft).aif",
+  "vox": "timing/check/vox.wav"
+ },
+ "_vox": "The lead and backing stems summed (written by scripts/timing_map.py). Whispered lines ('~' in lyrics/as_sung.txt) and the lines in line_stems are aligned on it: the whispers fall on either stem, and the outro's 'Sugar... push' and the final chorus's first lines are mostly on the backing stem.",
+ "line_stems": {
+  "Outro|0": "vox",
+  "Final Chorus|0": "vox",
+  "Final Chorus|1": "vox"
+ },
+ "line_window_overrides": {
+  "_why": "Lines the lead transcript can't anchor (production logs 4 and 5). The whispers: the full-stem pass found the first two and the last; the chorus 2 and bridge whispers come from the second spot-check pass in the level gaps (131.4 s, 207.3 s). The final chorus's first three lines are on the backing transcript (209.19-216.37 s), not the lead's. Pre-chorus 2 is heard as 'The face is changed / The hand is gone', which matches only 'the'. The outro's 'Sugar... push' is very quiet on the backing stem (about -45 dB, 236-241 s), and its two 'The faces change' lines are heard as 'Face has changed / Faces chained, hands down'. Chorus 2's 'One' is at 112.1 s on the backing stem (as in chorus 1, half a beat before 'two'); the lead transcript's 'One' at 110.97 s pulled the aligner a beat and a half early. The aligner stretched two first words back over the held note before them: 'Never' (Verse 4) from 158.84 s and 'Nobody' (Breakdown) from 182.59 s, where Whisper hears them at 161.67 and 184.55 s.",
+  "Chorus 1|6": [
+   66.9,
+   69.6
+  ],
+  "Chorus 1|7": [
+   72.9,
+   75.3
+  ],
+  "Pre-Chorus 2|0": [
+   101.5,
+   106.9
+  ],
+  "Pre-Chorus 2|1": [
+   106.9,
+   110.8
+  ],
+  "Chorus 2|0": [
+   111.7,
+   114.5
+  ],
+  "Chorus 2|6": [
+   130.9,
+   133.1
+  ],
+  "Verse 4|3": [
+   161.4,
+   165.6
+  ],
+  "Breakdown|7": [
+   184.3,
+   187.1
+  ],
+  "Bridge|5": [
+   206.9,
+   209.0
+  ],
+  "Final Chorus|0": [
+   208.95,
+   211.5
+  ],
+  "Final Chorus|1": [
+   211.5,
+   214.2
+  ],
+  "Final Chorus|2": [
+   214.0,
+   217.2
+  ],
+  "Final Chorus|7": [
+   234.3,
+   236.1
+  ],
+  "Outro|0": [
+   235.9,
+   241.6
+  ],
+  "Outro|1": [
+   241.6,
+   244.4
+  ],
+  "Outro|2": [
+   244.4,
+   249.6
+  ]
+ },
+ "beats": {
+  "_why": "Tracked on the drums stem in two segments split at the [Break]: the edit took 5.44 s out of the take there (production log 2), so the bridge and final chorus keep their own phase. Smoothed (smooth_halfwidth, outlier_ms): the tempo drifts from about 92 bpm at the start to 89-90 in the middle and 89 after the break, so a straight line is up to 0.4 s off, while a local fit leaves about 10 ms of jitter before the break; the tracker slips for three beats under the outro's quiet 'Sugar... push' (production log 5).",
+  "segments": [
+   [
+    0.0,
+    187.6
+   ],
+   [
+    192.6,
+    253.6
+   ]
+  ],
+  "start_bpm": 90,
+  "hop": 128,
+  "smooth_halfwidth": 8,
+  "outlier_ms": 45,
+  "downbeat_anchors": {
+   "_why": "Bar 1 is where the chorus's 'One' lands (the dancer's count 1); checked against the other sections' first words in the log.",
+   "0": "Chorus 1|0|0",
+   "1": "Final Chorus|0|0"
+  },
+  "reliable_span": [
+   [
+    0.0,
+    187.6
+   ],
+   [
+    192.6,
+    253.6
+   ]
+  ]
+ },
+ "events": {
+  "_why": "The [Break] and the phone, measured on the draft and the stems. break_drop: the first 10 ms window from search_from that falls 3 dB below the median of the 0.3 s before it and stays there for 0.1 s, on the music (the stems less the instructor and phone). music_back: the first sample over -60 dBFS on the music after the break. phone_on/off: the phone stem's first and last 10 ms windows over -50 dB. music_end: the draft's last 10 ms window over -60 dB.",
+  "break_drop": {
+   "search_from": 186.6,
+   "search_to": 188.6
+  },
+  "music_back": {
+   "search_from": 190.0,
+   "search_to": 194.0
+  }
+ },
+ "instrumental_sections": [
+  {
+   "name": "Intro",
+   "note": "wooden percussion, xylophone, field ambience; the instructor's count-in",
+   "start": "t:0"
+  },
+  {
+   "name": "Break",
+   "note": "two bars cut to silence in the edit; only the phone buzzes",
+   "start": "event:break_drop"
+  },
+  {
+   "name": "Tail",
+   "note": "the ring-out after the held 'don't'; the last 'Rotate.' (251.2 s) falls under it",
+   "start": "event:last_vocal"
+  }
+ ],
+ "section_years": {
+  "_why": "The year on screen per section, from the brief's post-filter table and shot list (S1-S4 2015; S5 Verse 2 rolls 2019 to 2025; S6 Chorus 2 2025; S7 onwards 2026). Pre-Chorus 2 is not in the table: it opens S6 (2025). The same table's strengths drive the post-filter arc (decisions 5), kept in its own config.",
+  "Intro": "2015",
+  "Verse 1": "2015",
+  "Pre-Chorus 1": "2015",
+  "Chorus 1": "2015",
+  "Verse 2": "2019-2025",
+  "Pre-Chorus 2": "2025",
+  "Chorus 2": "2025",
+  "Verse 3": "2026",
+  "Verse 4": "2026",
+  "Breakdown": "2026",
+  "Break": "2026",
+  "Bridge": "2026",
+  "Final Chorus": "2026",
+  "Outro": "2026",
+  "Tail": "2026"
+ }
+}

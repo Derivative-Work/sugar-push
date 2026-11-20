@@ -55,3 +55,21 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   used in the mix). Strengths per section are the brief's table; boundaries come from the M2 timing map, with
   crossfades at phrase boundaries; every value is logged.
 - Decisions 2 (licences) is confirmed by the human.
+
+## 6. 2026-11-20 — M2: the cut list conformed to the take (agent; for the M2 gate)
+
+- **No lead-in.** The count-in is inside the intro (bars 3–4), not over black before it, so the song starts the video.
+  S1.1 is bars 1–2 (black, the opening card, the door opening, with the instructor's first "five… six…" from the dark),
+  S1.2–S1.4 one bar each, and S1.4's REC dot comes on with the dancers' first count 1.
+- **Cut rule.** A shot starts on its lyric line, moved onto the bar's 1 if one is within 0.45 s, else onto the nearest
+  beat; a sung pickup before the bar is heard over the previous shot. The "Rotate" shots and most whisper shots cut
+  on the beat before the voice, so the shot is up when it's heard. S9.9 cuts on the drop itself.
+- **Inserts.** The take is 4:15 against the cut list's 3:15, mostly held notes and instrumental bars. Rather than
+  stretch shots past the brief's 2–4 s, 14 inserts take the gaps: S3.2a–b and S6.2a–b (each pre-chorus's second
+  line), S4.6a, S6.8a, S11.6a, S11.7a (the held "anymore"s), S4.7a–c (chorus 1's 12 s instrumental and its doubled
+  whisper), S5.8a ("door" held into the rotation), S8.3a (the bars before "Never") and S12.2a (the outro's extra "The
+  faces change"). Each has a picture line in the config; none adds a motif appearance, so the undercurrent's counts
+  stay as the brief sets them.
+- **Outro.** Suno sings both "Sugar… push"s inside bar 89, so S12.1 takes both and S12.2 starts at bar 90.
+- **Counts on screen** (S4.1–S4.3 and their repeats) are marked on the sung words ("One", "two", "Sugar", "push",
+  "Five"), not on the dancers' beats; the M3 overlay design decides which the viewer sees.

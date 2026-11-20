@@ -92,3 +92,44 @@ Append-only. One entry per generation, render or analysis step.
 - The rest reads as the brief's lyrics with ordinary mishearings ("code on, code off", "the hump past the fields").
   `lyrics/as_sung.txt` waits for the human's listen and the forced alignment at M2.
 - GPU back to idle afterwards (309 MiB).
+
+## 5. 2026-11-20 — M2: timing map, shot cues, SRTs, review video
+
+- **Whisper positions, second pass.** The M1 spot checks had clamped the chorus 2 and bridge whispers to their windows'
+  starts, where the lead is singing other words. The stems' levels show gaps at 131.0–133.0 s and 207.1–209.0 s; four
+  windows added to `scripts/m1_spot_checks.py` and rerun (`ch2_whisper_gap`, `bridge_whisper_gap`,
+  `final_backing_whisper`, `outro_sugar_push`). Heard: "Cancel anytime" at 131.42 s, "They all come back" at
+  207.30 s, "Sugar…" at 236.25 s; the backing at 227.5 s is "Don't leave" doubled, not a whisper (AI changes 4).
+- **`lyrics/as_sung.txt`**: the brief's lyrics with the take's changes (a second "Cancel anytime" after chorus 1,
+  "scrolling" four times, the outro's extra "The faces change"); whispers marked "~ ". Words still to be repainted
+  ("the tapes", "March, twelve", "Sugar… push") are written as intended.
+- **`scripts/timing_map.py`** (All Systems Operational's, adapted; `config/timing.json`):
+  - Alignment: WhisperX wav2vec2 per line, lead lines on the lead stem, whispers and three backing-heavy lines on the
+    lead and backing stems summed (`timing/check/vox.wav`). Window overrides for 15 lines the lead transcript can't
+    anchor, each explained in the config; two of them fix first words the aligner stretched back over a held note
+    ("Never" from 158.84 to 161.64 s, "Nobody" from 182.59 to 184.56 s). 395 words; the 14 below score 0.3 are short
+    function words.
+  - **Tempo drifts.** The tracked beats sit up to 0.4 s off a straight line, smoothly: about 92 bpm at the start
+    (the prompt's tempo), 89.6 from about 40 s to 125 s, 88.6–89 by the breakdown, 89 after the break. A local fit
+    (±8 beats, two passes, outliers over 45 ms dropped) leaves 9.7 ms of jitter before the break and 12.2 ms after.
+    Outliers: one beat at 83.99 s and three under the outro's quiet "Sugar… push" (238.5–239.9 s), where the tracker
+    slips.
+  - Bars and counts: bar 1 and count 1 where the chorus's "One" lands (47.88 s; 208.99 s after the break). Every
+    chorus "One" is count 1; the breakdown, the bridge and the final chorus start on count 1; each chorus line is one
+    bar. The instructor's "five, six, seven, eight" (8.05–10.09 s) falls on counts 5–8, so the dancers' first 1 is at
+    10.73 s (bar 5) and Verse 1 comes in on count 5. The [Break] is exactly two bars (bars 71–72); the grid is
+    interpolated through it (14.04 steps of the edge tempo, so the edit kept the phase to within 0.04 beat).
+  - Events: break_drop 187.16 s, phone 190.00–193.73 s, music_back 192.69 s, music_end 253.60 s, drums in 0.89 s,
+    rotate 36.32, 100.25 and 251.23 s.
+  - Sections carry the year on screen (`section_years`, from the brief's table).
+- **`config/shot_cues.json`** and **`scripts/shot_times.py`**: the Cut list tab's 75 shots conformed to the draft,
+  plus 14 lettered inserts (decisions 6) → `timing/shot_times.json`. 89 shots, mean 2.88 s; video 265.6 s with a
+  12 s placeholder end card. Outside 1.5–4.5 s, all on purpose: S5.3 and S5.4 (1.34 s, the cut list's 2-count coat
+  cuts), S1.1 (5.46 s, the opening card), S3.1 and S6.1 (4.6–4.7 s, the rotations), S9.9 (5.57 s, the break) and
+  S12.3 (8.84 s, the final freeze).
+- `scripts/export_srt.py` → `lyrics/as_sung_lines.srt` (69 cues), `lyrics/as_sung_words.srt` (395 cues).
+- `scripts/m2_review.py` → `review/m2_timing.mp4` (960×540, 265.6 s, 7.1 MB): each shot's cut-list text, inserts in
+  orange, marks, the dancers' count large on every beat, the as-sung line word by word (whispers in violet), the
+  instructor and break events; the draft with a click (highest on count 1, higher on count 5). Frames checked at
+  10.8, 51.0, 74.0 and 190.5 s.
+- `scripts/m2.sh` runs all of M2 (about 20 s); rerun it when the repaints and the new instructor arrive.

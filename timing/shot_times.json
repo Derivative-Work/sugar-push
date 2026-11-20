@@ -1,0 +1,2217 @@
+{
+ "generated_by": "scripts/shot_times.py",
+ "fps": 30,
+ "lead_in_s": 0.0,
+ "music_end_song": 253.6,
+ "video_length_s": 265.6,
+ "video_frames": 7968,
+ "master_sha256": "7517090fd5e48e606b61f996c58b838d77a4e3f417ee7a60eb69a40341209efc",
+ "shots": {
+  "S1.1": {
+   "song_start": 0.0,
+   "song_end": 5.463,
+   "duration": 5.463,
+   "start_frame": 0,
+   "end_frame": 164,
+   "frames": 164,
+   "bar_beat": "1.1~",
+   "count": 1,
+   "year": "2015",
+   "cue": "t:0",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "Count-in \"5, 6, 7, 8\"",
+    "counts": "4",
+    "picture": "Black; a door opens on a warm hall under string lights",
+    "overlay": "\"Every glitch here is intended\" + repo link",
+    "undercurrent": "—"
+   },
+   "note": "bars 1-2: black, the card, the door starts to open. Conformed: the count-in is inside the intro (bars 3-4), not over black before it; 5.5 s, so the card can be read",
+   "marks": [
+    {
+     "what": "instructor from the dark: 'five... six...' as the door opens",
+     "song_t": 5.366,
+     "frame_in_shot": 161,
+     "cue": "count_in 0 'five'",
+     "bar_beat": "3.1~",
+     "count": 1
+    }
+   ]
+  },
+  "S1.2": {
+   "song_start": 5.463,
+   "song_end": 8.09,
+   "duration": 2.627,
+   "start_frame": 164,
+   "end_frame": 243,
+   "frames": 79,
+   "bar_beat": "3.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "bar 3.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "Intro",
+    "counts": "4",
+    "picture": "Wide: couples social dancing, warm faded 2015 grade",
+    "overlay": "Year counter 2015; slot line glows onto the floor",
+    "undercurrent": "Wall clock at 9:00"
+   },
+   "marks": [
+    {
+     "what": "year counter 2015; slot line glows onto the floor",
+     "song_t": 5.463,
+     "frame_in_shot": 0,
+     "cue": "bar 3.1",
+     "bar_beat": "3.1",
+     "count": 1
+    }
+   ]
+  },
+  "S1.3": {
+   "song_start": 8.09,
+   "song_end": 10.729,
+   "duration": 2.639,
+   "start_frame": 243,
+   "end_frame": 322,
+   "frames": 79,
+   "bar_beat": "4.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "bar 4.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "Intro",
+    "counts": "4",
+    "picture": "The Follow hangs her coat on the rack by the door",
+    "overlay": "—",
+    "undercurrent": "The coat stays there all film"
+   },
+   "marks": [
+    {
+     "what": "instructor: 'five, six, seven, eight' (counts 5-8)",
+     "song_t": 8.09,
+     "frame_in_shot": 0,
+     "cue": "bar 4.1",
+     "bar_beat": "4.1",
+     "count": 5
+    }
+   ]
+  },
+  "S1.4": {
+   "song_start": 10.729,
+   "song_end": 13.377,
+   "duration": 2.648,
+   "start_frame": 322,
+   "end_frame": 401,
+   "frames": 79,
+   "bar_beat": "5.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "bar 5.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "Intro",
+    "counts": "4",
+    "picture": "A camcorder on a tripod in the corner",
+    "overlay": "REC dot",
+    "undercurrent": "The camera"
+   },
+   "note": "count 1 after the count-in: the REC dot comes on as the floor starts dancing",
+   "marks": [
+    {
+     "what": "REC dot on",
+     "song_t": 10.729,
+     "frame_in_shot": 0,
+     "cue": "bar 5.1",
+     "bar_beat": "5.1",
+     "count": 1
+    }
+   ]
+  },
+  "S2.1": {
+   "song_start": 13.377,
+   "song_end": 17.357,
+   "duration": 3.98,
+   "start_frame": 401,
+   "end_frame": 521,
+   "frames": 120,
+   "bar_beat": "6.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "'Free' (Verse 1 0.0)",
+   "snapped_ms": 17,
+   "cut_list": {
+    "cue": "\"Free little dance, free little dance\"",
+    "counts": "4",
+    "picture": "Lead 1 offers his hand; she takes it",
+    "overlay": "—",
+    "undercurrent": "His plain signet ring beside her own thin ring"
+   }
+  },
+  "S2.2": {
+   "song_start": 17.357,
+   "song_end": 20.678,
+   "duration": 3.321,
+   "start_frame": 521,
+   "end_frame": 620,
+   "frames": 99,
+   "bar_beat": "7.3",
+   "count": 3,
+   "year": "2015",
+   "cue": "'All' (Verse 1 1.0)",
+   "snapped_ms": 275,
+   "cut_list": {
+    "cue": "\"All you wanted was the tapes\"",
+    "counts": "4",
+    "picture": "Clean sugar push, mid-shot",
+    "overlay": "REC dot tracks her",
+    "undercurrent": "Lead 1's eyes flick to the camera mid-push"
+   },
+   "marks": [
+    {
+     "what": "REC dot tracks her",
+     "song_t": 18.127,
+     "frame_in_shot": 23,
+     "cue": "'tapes.' (Verse 1 1.5)",
+     "bar_beat": "7.4~",
+     "count": 4
+    }
+   ]
+  },
+  "S2.3": {
+   "song_start": 20.678,
+   "song_end": 23.334,
+   "duration": 2.656,
+   "start_frame": 620,
+   "end_frame": 700,
+   "frames": 80,
+   "bar_beat": "8.4",
+   "count": 8,
+   "year": "2015",
+   "cue": "'Sugar' (Verse 1 2.0)",
+   "snapped_ms": 68,
+   "cut_list": {
+    "cue": "\"Sugar in the wires, glow on my teeth\"",
+    "counts": "4",
+    "picture": "Close: her smile under the string lights",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S2.4": {
+   "song_start": 23.334,
+   "song_end": 25.991,
+   "duration": 2.657,
+   "start_frame": 700,
+   "end_frame": 780,
+   "frames": 80,
+   "bar_beat": "9.4",
+   "count": 4,
+   "year": "2015",
+   "cue": "'You' (Verse 1 3.0)",
+   "snapped_ms": -186,
+   "cut_list": {
+    "cue": "\"You know the shape I make asleep\"",
+    "counts": "4",
+    "picture": "Overhead: the couple travels the slot",
+    "overlay": "\"71 / 100\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "'71 / 100'",
+     "song_t": 23.334,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "9.4",
+     "count": 4
+    }
+   ]
+  },
+  "S2.5": {
+   "song_start": 25.991,
+   "song_end": 29.311,
+   "duration": 3.32,
+   "start_frame": 780,
+   "end_frame": 879,
+   "frames": 99,
+   "bar_beat": "10.4",
+   "count": 8,
+   "year": "2015",
+   "cue": "'You' (Verse 1 4.0)",
+   "snapped_ms": 171,
+   "cut_list": {
+    "cue": "\"You hum my name before I do\"",
+    "counts": "4",
+    "picture": "Lead 1 murmurs in her ear; we never hear it",
+    "overlay": "—",
+    "undercurrent": "The DJ glances at a small monitor showing her"
+   }
+  },
+  "S2.6": {
+   "song_start": 29.311,
+   "song_end": 31.303,
+   "duration": 1.992,
+   "start_frame": 879,
+   "end_frame": 939,
+   "frames": 60,
+   "bar_beat": "12.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "'Sticky' (Verse 1 5.0)",
+   "snapped_ms": 331,
+   "cut_list": {
+    "cue": "\"Sticky fingers on the glass\"",
+    "counts": "4",
+    "picture": "Her fingertips on a fogged hall window",
+    "overlay": "—",
+    "undercurrent": "Across the street, a dark, empty apartment window"
+   }
+  },
+  "S2.7": {
+   "song_start": 31.303,
+   "song_end": 33.958,
+   "duration": 2.655,
+   "start_frame": 939,
+   "end_frame": 1019,
+   "frames": 80,
+   "bar_beat": "12.4",
+   "count": 8,
+   "year": "2015",
+   "cue": "\"I'm\" (Verse 1 6.0)",
+   "snapped_ms": 318,
+   "cut_list": {
+    "cue": "\"I'm stuck, I'm stuck, I'm stuck on you\"",
+    "counts": "4",
+    "picture": "Back on the floor: a turn",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S2.8": {
+   "song_start": 33.958,
+   "song_end": 35.95,
+   "duration": 1.992,
+   "start_frame": 1019,
+   "end_frame": 1078,
+   "frames": 59,
+   "bar_beat": "13.4",
+   "count": 4,
+   "year": "2015",
+   "cue": "'And' (Verse 1 7.0)",
+   "snapped_ms": -246,
+   "cut_list": {
+    "cue": "\"And it's sweet, it's sweet like that\"",
+    "counts": "4",
+    "picture": "Anchor; both laughing",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "on the beat before 'And' (bar 13.4), so the shot holds 2 s before the rotation; the instructor's 'Thank you(r) partner' falls at its end: the couple laughs at the anchor"
+  },
+  "S3.1": {
+   "song_start": 35.95,
+   "song_end": 40.589,
+   "duration": 4.639,
+   "start_frame": 1078,
+   "end_frame": 1218,
+   "frames": 140,
+   "bar_beat": "14.3",
+   "count": 7,
+   "year": "2015",
+   "cue": "rotate 0",
+   "snapped_ms": -367,
+   "cut_list": {
+    "cue": "\"The faces change\" + \"Rotate!\"",
+    "counts": "4",
+    "picture": "Instructor's raised hand; follows shift down the line",
+    "overlay": "ROTATE",
+    "undercurrent": "The outgoing lead passes the incoming one a folded note behind her back"
+   },
+   "note": "the rotation runs into the first 'The faces change': about 4.6 s, longer than the 2-4 s clips, so the follows can move down the line",
+   "marks": [
+    {
+     "what": "ROTATE",
+     "song_t": 36.317,
+     "frame_in_shot": 11,
+     "cue": "rotate 0",
+     "bar_beat": "14.4~",
+     "count": 8
+    }
+   ]
+  },
+  "S3.2": {
+   "song_start": 40.589,
+   "song_end": 43.241,
+   "duration": 2.652,
+   "start_frame": 1218,
+   "end_frame": 1297,
+   "frames": 79,
+   "bar_beat": "16.2",
+   "count": 6,
+   "year": "2015",
+   "cue": "'the' (Pre-Chorus 1 0.3)",
+   "snapped_ms": 149,
+   "cut_list": {
+    "cue": "\"the hands don't\"",
+    "counts": "4",
+    "picture": "Close: Lead 2 takes her hand",
+    "overlay": "—",
+    "undercurrent": "The same signet ring"
+   }
+  },
+  "S3.2a": {
+   "song_start": 43.241,
+   "song_end": 45.89,
+   "duration": 2.649,
+   "start_frame": 1297,
+   "end_frame": 1377,
+   "frames": 80,
+   "bar_beat": "17.2",
+   "count": 2,
+   "year": "2015",
+   "cue": "'The' (Pre-Chorus 1 1.0)",
+   "snapped_ms": 172,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Along the line of leads as the follows pass down it: each face a little like the last",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): the pre-chorus is two lines, twice the cut list's 4 counts; carries S3's artifact (Lead 2 looks almost like Lead 1)"
+  },
+  "S3.2b": {
+   "song_start": 45.89,
+   "song_end": 47.88,
+   "duration": 1.99,
+   "start_frame": 1377,
+   "end_frame": 1436,
+   "frames": 59,
+   "bar_beat": "18.2",
+   "count": 6,
+   "year": "2015",
+   "cue": "'the' (Pre-Chorus 1 1.3)",
+   "snapped_ms": 177,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Wide: every couple takes hands at once down the floor, the same grip repeated",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): the second 'the hands don't'"
+  },
+  "S4.1": {
+   "song_start": 47.88,
+   "song_end": 50.536,
+   "duration": 2.656,
+   "start_frame": 1436,
+   "end_frame": 1516,
+   "frames": 80,
+   "bar_beat": "19.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "'One,' (Chorus 1 0.0)",
+   "snapped_ms": 42,
+   "cut_list": {
+    "cue": "\"One, two, reel me in\"",
+    "counts": "4",
+    "picture": "Wide: the sugar push begins",
+    "overlay": "1, 2",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "count 1",
+     "song_t": 47.88,
+     "frame_in_shot": 0,
+     "cue": "'One,' (Chorus 1 0.0), clamped 42 ms to the cut",
+     "bar_beat": "19.1",
+     "count": 1
+    },
+    {
+     "what": "count 2",
+     "song_t": 48.524,
+     "frame_in_shot": 19,
+     "cue": "'two,' (Chorus 1 0.1)",
+     "bar_beat": "19.2",
+     "count": 2
+    }
+   ]
+  },
+  "S4.2": {
+   "song_start": 50.536,
+   "song_end": 53.189,
+   "duration": 2.653,
+   "start_frame": 1516,
+   "end_frame": 1596,
+   "frames": 80,
+   "bar_beat": "20.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "'Sugar' (Chorus 1 1.0)",
+   "snapped_ms": 137,
+   "cut_list": {
+    "cue": "\"Sugar on three, push on four\"",
+    "counts": "4",
+    "picture": "Close on the connection",
+    "overlay": "SUGAR on 3, PUSH on 4",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "SUGAR",
+     "song_t": 50.536,
+     "frame_in_shot": 0,
+     "cue": "'Sugar' (Chorus 1 1.0), clamped 137 ms to the cut",
+     "bar_beat": "20.1",
+     "count": 5
+    },
+    {
+     "what": "PUSH",
+     "song_t": 51.87,
+     "frame_in_shot": 40,
+     "cue": "'push' (Chorus 1 1.3)",
+     "bar_beat": "20.3",
+     "count": 7
+    }
+   ]
+  },
+  "S4.3": {
+   "song_start": 53.189,
+   "song_end": 55.853,
+   "duration": 2.664,
+   "start_frame": 1596,
+   "end_frame": 1676,
+   "frames": 80,
+   "bar_beat": "21.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "'Five' (Chorus 1 2.0)",
+   "snapped_ms": 9,
+   "cut_list": {
+    "cue": "\"Five and six, I'm anchored, honey\"",
+    "counts": "4",
+    "picture": "Feet: the anchor step",
+    "overlay": "5&6",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "5&6",
+     "song_t": 53.189,
+     "frame_in_shot": 0,
+     "cue": "'Five' (Chorus 1 2.0), clamped 9 ms to the cut",
+     "bar_beat": "21.1",
+     "count": 1
+    }
+   ]
+  },
+  "S4.4": {
+   "song_start": 55.853,
+   "song_end": 58.519,
+   "duration": 2.666,
+   "start_frame": 1676,
+   "end_frame": 1756,
+   "frames": 80,
+   "bar_beat": "22.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "'Same' (Chorus 1 3.0)",
+   "snapped_ms": -290,
+   "cut_list": {
+    "cue": "\"Same slot, same floor\"",
+    "counts": "4",
+    "picture": "Overhead: the slot line",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S4.5": {
+   "song_start": 58.519,
+   "song_end": 61.188,
+   "duration": 2.669,
+   "start_frame": 1756,
+   "end_frame": 1836,
+   "frames": 80,
+   "bar_beat": "23.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "'Know' (Chorus 1 4.0)",
+   "snapped_ms": -22,
+   "cut_list": {
+    "cue": "\"Know the door, know the door\"",
+    "counts": "4",
+    "picture": "Her glance toward the exit sign",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S4.6": {
+   "song_start": 61.188,
+   "song_end": 63.861,
+   "duration": 2.673,
+   "start_frame": 1836,
+   "end_frame": 1916,
+   "frames": 80,
+   "bar_beat": "24.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "'I' (Chorus 1 5.0)",
+   "snapped_ms": -194,
+   "cut_list": {
+    "cue": "\"I don't leave anymore\"",
+    "counts": "4",
+    "picture": "Back into the push",
+    "overlay": "\"1 new dance request\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "'1 new dance request'",
+     "song_t": 61.188,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "24.1",
+     "count": 5
+    }
+   ]
+  },
+  "S4.6a": {
+   "song_start": 63.861,
+   "song_end": 67.204,
+   "duration": 3.343,
+   "start_frame": 1916,
+   "end_frame": 2016,
+   "frames": 100,
+   "bar_beat": "25.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "bar 25.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "The couple travels the slot, wide from the mezzanine; 'anymore' still held",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): 'I don't leave anymore' is held for a bar and a half before the whisper"
+  },
+  "S4.7": {
+   "song_start": 67.204,
+   "song_end": 69.211,
+   "duration": 2.007,
+   "start_frame": 2016,
+   "end_frame": 2076,
+   "frames": 60,
+   "bar_beat": "26.2",
+   "count": 6,
+   "year": "2015",
+   "cue": "'Cancel' (Chorus 1 6.0)",
+   "snapped_ms": 22,
+   "cut_list": {
+    "cue": "Whisper \"Cancel anytime\"",
+    "counts": "4",
+    "picture": "Lead 2's lips at her ear, his face out of frame",
+    "overlay": "—",
+    "undercurrent": "The camera's red light blinks twice"
+   },
+   "note": "on the whisper's own beat (26.2)"
+  },
+  "S4.7a": {
+   "song_start": 69.211,
+   "song_end": 73.225,
+   "duration": 4.014,
+   "start_frame": 2076,
+   "end_frame": 2197,
+   "frames": 121,
+   "bar_beat": "27.1",
+   "count": 1,
+   "year": "2015",
+   "cue": "bar 27.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Wide from the mezzanine: the whole floor in sugar pushes under the string lights",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): the instrumental after chorus 1 (about 12 s, the cut list has 4 counts)"
+  },
+  "S4.7b": {
+   "song_start": 73.225,
+   "song_end": 77.237,
+   "duration": 4.012,
+   "start_frame": 2197,
+   "end_frame": 2317,
+   "frames": 120,
+   "bar_beat": "28.3",
+   "count": 7,
+   "year": "2015",
+   "cue": "'Cancel' (Chorus 1 7.0)",
+   "snapped_ms": 43,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Another lead's lips at her ear, his face out of frame: the whisper again",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): Suno whispers 'Cancel anytime' twice here (AI changes 3)"
+  },
+  "S4.7c": {
+   "song_start": 77.237,
+   "song_end": 79.915,
+   "duration": 2.678,
+   "start_frame": 2317,
+   "end_frame": 2397,
+   "frames": 80,
+   "bar_beat": "30.1",
+   "count": 5,
+   "year": "2015",
+   "cue": "bar 30.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "The string lights flicker once; the grade cools from 2015 toward 2019",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): the turn into Verse 2's years"
+  },
+  "S5.1": {
+   "song_start": 79.915,
+   "song_end": 82.589,
+   "duration": 2.674,
+   "start_frame": 2397,
+   "end_frame": 2478,
+   "frames": 81,
+   "bar_beat": "31.1",
+   "count": 1,
+   "year": "2019-2025",
+   "cue": "'Brought' (Verse 2 0.0)",
+   "snapped_ms": 368,
+   "cut_list": {
+    "cue": "\"Brought a stranger in, I never asked him\"",
+    "counts": "4",
+    "picture": "A half-transparent third dancer cuts in at her shoulder",
+    "overlay": "Counter 2019; \"50 / 100\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "counter 2019; '50 / 100'",
+     "song_t": 79.915,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "31.1",
+     "count": 1
+    }
+   ]
+  },
+  "S5.2": {
+   "song_start": 82.589,
+   "song_end": 84.595,
+   "duration": 2.006,
+   "start_frame": 2478,
+   "end_frame": 2538,
+   "frames": 60,
+   "bar_beat": "32.1",
+   "count": 5,
+   "year": "2019-2025",
+   "cue": "'Put' (Verse 2 1.0)",
+   "snapped_ms": 309,
+   "cut_list": {
+    "cue": "\"Put his name upon my bill\"",
+    "counts": "4",
+    "picture": "The door sign",
+    "overlay": "\"Cover +$3/mo\"; counter rolls to 2025",
+    "undercurrent": "The doorman's hand clicker ticks as she passes"
+   },
+   "marks": [
+    {
+     "what": "'Cover +$3/mo'; counter rolls to 2025",
+     "song_t": 82.938,
+     "frame_in_shot": 10,
+     "cue": "'name' (Verse 2 1.2)",
+     "bar_beat": "32.2~",
+     "count": 6
+    }
+   ]
+  },
+  "S5.3": {
+   "song_start": 84.595,
+   "song_end": 85.932,
+   "duration": 1.337,
+   "start_frame": 2538,
+   "end_frame": 2578,
+   "frames": 40,
+   "bar_beat": "32.4",
+   "count": 8,
+   "year": "2019-2025",
+   "cue": "'Coat' (Verse 2 2.0)",
+   "snapped_ms": 21,
+   "cut_list": {
+    "cue": "\"Coat on, coat off\"",
+    "counts": "2",
+    "picture": "She lifts her coat off the rack",
+    "overlay": "—",
+    "undercurrent": "An envelope corner in the pocket: \"…NAL NOTICE\""
+   },
+   "note": "2 counts, as the cut list has it: the quick coat on, coat off cuts are the joke"
+  },
+  "S5.4": {
+   "song_start": 85.932,
+   "song_end": 87.268,
+   "duration": 1.336,
+   "start_frame": 2578,
+   "end_frame": 2618,
+   "frames": 40,
+   "bar_beat": "33.2",
+   "count": 2,
+   "year": "2019-2025",
+   "cue": "'coat' (Verse 2 2.4)",
+   "snapped_ms": -12,
+   "cut_list": {
+    "cue": "\"coat on, coat off\"",
+    "counts": "2",
+    "picture": "She hangs it back",
+    "overlay": "—",
+    "undercurrent": "Dust on its shoulders"
+   },
+   "note": "2 counts, as S5.3"
+  },
+  "S5.5": {
+   "song_start": 87.268,
+   "song_end": 89.943,
+   "duration": 2.675,
+   "start_frame": 2618,
+   "end_frame": 2698,
+   "frames": 80,
+   "bar_beat": "33.4",
+   "count": 4,
+   "year": "2019-2025",
+   "cue": "'Hand' (Verse 2 3.0)",
+   "snapped_ms": -107,
+   "cut_list": {
+    "cue": "\"Hand on the handle, standing still\"",
+    "counts": "4",
+    "picture": "Her hand on the exit door handle",
+    "overlay": "—",
+    "undercurrent": "Her phone face-down in her other hand, buzzing"
+   }
+  },
+  "S5.6": {
+   "song_start": 89.943,
+   "song_end": 93.282,
+   "duration": 3.339,
+   "start_frame": 2698,
+   "end_frame": 2798,
+   "frames": 100,
+   "bar_beat": "34.4",
+   "count": 8,
+   "year": "2019-2025",
+   "cue": "'Then' (Verse 2 4.0)",
+   "snapped_ms": 28,
+   "cut_list": {
+    "cue": "\"Then you hum the old price in my ear\"",
+    "counts": "4",
+    "picture": "The third dancer at her ear",
+    "overlay": "\"Wait! Keep your old price?\"",
+    "undercurrent": "The DJ, eyes on his monitor, eases up a fader; the intro's mallets return"
+   },
+   "marks": [
+    {
+     "what": "'Wait! Keep your old price?'",
+     "song_t": 91.445,
+     "frame_in_shot": 45,
+     "cue": "'old' (Verse 2 4.4)",
+     "bar_beat": "35.2~",
+     "count": 2
+    },
+    {
+     "what": "the DJ eases up a fader: the intro's mallets return",
+     "song_t": 90.62,
+     "frame_in_shot": 20,
+     "cue": "'hum' (Verse 2 4.2)",
+     "bar_beat": "35.1",
+     "count": 1
+    }
+   ]
+  },
+  "S5.7": {
+   "song_start": 93.282,
+   "song_end": 95.288,
+   "duration": 2.006,
+   "start_frame": 2798,
+   "end_frame": 2859,
+   "frames": 61,
+   "bar_beat": "36.1",
+   "count": 5,
+   "year": "2019-2025",
+   "cue": "'Only' (Verse 2 5.0)",
+   "snapped_ms": -77,
+   "cut_list": {
+    "cue": "\"Only when I'm at the door\"",
+    "counts": "4",
+    "picture": "She turns back toward the floor",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S5.8": {
+   "song_start": 95.288,
+   "song_end": 97.294,
+   "duration": 2.006,
+   "start_frame": 2859,
+   "end_frame": 2919,
+   "frames": 60,
+   "bar_beat": "36.4",
+   "count": 8,
+   "year": "2019-2025",
+   "cue": "'Only,' (Verse 2 6.0)",
+   "snapped_ms": -52,
+   "cut_list": {
+    "cue": "\"Only, only when I'm at the door\"",
+    "counts": "4",
+    "picture": "She rejoins; hands begin to fuse",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S5.8a": {
+   "song_start": 97.294,
+   "song_end": 99.97,
+   "duration": 2.676,
+   "start_frame": 2919,
+   "end_frame": 2999,
+   "frames": 80,
+   "bar_beat": "37.3",
+   "count": 3,
+   "year": "2019-2025",
+   "cue": "bar 37.3",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Their hands, close, as she settles back into the push: the fingers start to run together",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): 'door' is held for two bars before the 'Rotate'; S5.8's fusing hands get their own close"
+  },
+  "S6.1": {
+   "song_start": 99.97,
+   "song_end": 104.654,
+   "duration": 4.684,
+   "start_frame": 2999,
+   "end_frame": 3140,
+   "frames": 141,
+   "bar_beat": "38.3",
+   "count": 7,
+   "year": "2019-2025",
+   "cue": "rotate 1",
+   "snapped_ms": -282,
+   "cut_list": {
+    "cue": "\"The faces change\" + \"Rotate!\"",
+    "counts": "4",
+    "picture": "Rotation; the first identity drift",
+    "overlay": "ROTATE",
+    "undercurrent": "The folded note again, thicker"
+   },
+   "note": "as S3.1: the rotation takes about 4.7 s",
+   "marks": [
+    {
+     "what": "ROTATE",
+     "song_t": 100.252,
+     "frame_in_shot": 8,
+     "cue": "rotate 1",
+     "bar_beat": "38.3~",
+     "count": 7
+    }
+   ]
+  },
+  "S6.2": {
+   "song_start": 104.654,
+   "song_end": 107.327,
+   "duration": 2.673,
+   "start_frame": 3140,
+   "end_frame": 3220,
+   "frames": 80,
+   "bar_beat": "40.2",
+   "count": 6,
+   "year": "2025",
+   "cue": "'the' (Pre-Chorus 2 0.3)",
+   "snapped_ms": 183,
+   "cut_list": {
+    "cue": "\"the hands don't\"",
+    "counts": "4",
+    "picture": "Close on her hand in a new lead's",
+    "overlay": "—",
+    "undercurrent": "Her ring is gone; a pale band where it was"
+   }
+  },
+  "S6.2a": {
+   "song_start": 107.327,
+   "song_end": 109.331,
+   "duration": 2.004,
+   "start_frame": 3220,
+   "end_frame": 3280,
+   "frames": 60,
+   "bar_beat": "41.2",
+   "count": 2,
+   "year": "2025",
+   "cue": "'The' (Pre-Chorus 2 1.0)",
+   "snapped_ms": 186,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Along the line of leads again: now the faces drift while the follows pass",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): pre-chorus 2's second line, as S3.2a, a year later"
+  },
+  "S6.2b": {
+   "song_start": 109.331,
+   "song_end": 112.003,
+   "duration": 2.672,
+   "start_frame": 3280,
+   "end_frame": 3360,
+   "frames": 80,
+   "bar_beat": "42.1",
+   "count": 5,
+   "year": "2025",
+   "cue": "'the' (Pre-Chorus 2 1.3)",
+   "snapped_ms": 401,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Every couple takes hands at once; the grips start to blur together",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): as S3.2b, worse"
+  },
+  "S6.3": {
+   "song_start": 112.003,
+   "song_end": 114.674,
+   "duration": 2.671,
+   "start_frame": 3360,
+   "end_frame": 3440,
+   "frames": 80,
+   "bar_beat": "43.1",
+   "count": 1,
+   "year": "2025",
+   "cue": "'One,' (Chorus 2 0.0)",
+   "snapped_ms": 81,
+   "cut_list": {
+    "cue": "\"One, two, reel me in\"",
+    "counts": "4",
+    "picture": "Sugar push; the lead's face drifts on the turn",
+    "overlay": "1, 2",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "count 1",
+     "song_t": 112.003,
+     "frame_in_shot": 0,
+     "cue": "'One,' (Chorus 2 0.0), clamped 81 ms to the cut",
+     "bar_beat": "43.1",
+     "count": 1
+    },
+    {
+     "what": "count 2",
+     "song_t": 112.627,
+     "frame_in_shot": 19,
+     "cue": "'two,' (Chorus 2 0.1)",
+     "bar_beat": "43.2~",
+     "count": 2
+    }
+   ]
+  },
+  "S6.4": {
+   "song_start": 114.674,
+   "song_end": 117.35,
+   "duration": 2.676,
+   "start_frame": 3440,
+   "end_frame": 3520,
+   "frames": 80,
+   "bar_beat": "44.1",
+   "count": 5,
+   "year": "2025",
+   "cue": "'Sugar' (Chorus 2 1.0)",
+   "snapped_ms": 74,
+   "cut_list": {
+    "cue": "\"Sugar on three, push on four\"",
+    "counts": "4",
+    "picture": "Close on the connection, fingers fusing",
+    "overlay": "SUGAR, PUSH",
+    "undercurrent": "The same signet ring"
+   },
+   "marks": [
+    {
+     "what": "SUGAR",
+     "song_t": 114.674,
+     "frame_in_shot": 0,
+     "cue": "'Sugar' (Chorus 2 1.0), clamped 74 ms to the cut",
+     "bar_beat": "44.1",
+     "count": 5
+    },
+    {
+     "what": "PUSH",
+     "song_t": 116.006,
+     "frame_in_shot": 40,
+     "cue": "'push' (Chorus 2 1.3)",
+     "bar_beat": "44.3",
+     "count": 7
+    }
+   ]
+  },
+  "S6.5": {
+   "song_start": 117.35,
+   "song_end": 120.03,
+   "duration": 2.68,
+   "start_frame": 3520,
+   "end_frame": 3601,
+   "frames": 81,
+   "bar_beat": "45.1",
+   "count": 1,
+   "year": "2025",
+   "cue": "'Five' (Chorus 2 2.0)",
+   "snapped_ms": 39,
+   "cut_list": {
+    "cue": "\"Five and six, I'm anchored, honey\"",
+    "counts": "4",
+    "picture": "Feet: the anchor",
+    "overlay": "5&6",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "5&6",
+     "song_t": 117.35,
+     "frame_in_shot": 0,
+     "cue": "'Five' (Chorus 2 2.0), clamped 39 ms to the cut",
+     "bar_beat": "45.1",
+     "count": 1
+    }
+   ]
+  },
+  "S6.6": {
+   "song_start": 120.03,
+   "song_end": 122.712,
+   "duration": 2.682,
+   "start_frame": 3601,
+   "end_frame": 3681,
+   "frames": 80,
+   "bar_beat": "46.1",
+   "count": 5,
+   "year": "2025",
+   "cue": "'Same' (Chorus 2 3.0)",
+   "snapped_ms": -266,
+   "cut_list": {
+    "cue": "\"Same slot, same floor\"",
+    "counts": "4",
+    "picture": "Overhead: couples drifting off the line",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S6.7": {
+   "song_start": 122.712,
+   "song_end": 125.393,
+   "duration": 2.681,
+   "start_frame": 3681,
+   "end_frame": 3762,
+   "frames": 81,
+   "bar_beat": "47.1",
+   "count": 1,
+   "year": "2025",
+   "cue": "'Know' (Chorus 2 4.0)",
+   "snapped_ms": -2,
+   "cut_list": {
+    "cue": "\"Know the door, know the door\"",
+    "counts": "4",
+    "picture": "The exit sign, flickering",
+    "overlay": "—",
+    "undercurrent": "The clock at 1:00 a.m."
+   }
+  },
+  "S6.8": {
+   "song_start": 125.393,
+   "song_end": 128.076,
+   "duration": 2.683,
+   "start_frame": 3762,
+   "end_frame": 3842,
+   "frames": 80,
+   "bar_beat": "48.1",
+   "count": 5,
+   "year": "2025",
+   "cue": "'I' (Chorus 2 5.0)",
+   "snapped_ms": -121,
+   "cut_list": {
+    "cue": "\"I don't leave anymore\"",
+    "counts": "4",
+    "picture": "Back into the push",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S6.8a": {
+   "song_start": 128.076,
+   "song_end": 131.43,
+   "duration": 3.354,
+   "start_frame": 3842,
+   "end_frame": 3943,
+   "frames": 101,
+   "bar_beat": "49.1",
+   "count": 1,
+   "year": "2025",
+   "cue": "bar 49.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "The sugar push from behind the lead: her face over his shoulder, a different shoulder each push",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): 'anymore' held before the whisper, as S4.6a"
+  },
+  "S6.9": {
+   "song_start": 131.43,
+   "song_end": 133.445,
+   "duration": 2.015,
+   "start_frame": 3943,
+   "end_frame": 4003,
+   "frames": 60,
+   "bar_beat": "50.2",
+   "count": 6,
+   "year": "2025",
+   "cue": "'Cancel' (Chorus 2 6.0)",
+   "snapped_ms": 5,
+   "cut_list": {
+    "cue": "Whisper \"Cancel anytime\"",
+    "counts": "4",
+    "picture": "A lead's lips at her ear",
+    "overlay": "—",
+    "undercurrent": "A door left ajar: shelves of labeled tapes, for one beat"
+   }
+  },
+  "S7.1": {
+   "song_start": 133.445,
+   "song_end": 136.132,
+   "duration": 2.687,
+   "start_frame": 4003,
+   "end_frame": 4084,
+   "frames": 81,
+   "bar_beat": "51.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'Every' (Verse 3 0.0)",
+   "snapped_ms": 245,
+   "cut_list": {
+    "cue": "\"Every whisper comes back with a price tag\"",
+    "counts": "4",
+    "picture": "A \"Sponsored\" banner unrolls across the slot",
+    "overlay": "Counter 2026; \"Partner 3: sponsored\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "counter 2026; 'Partner 3: sponsored'",
+     "song_t": 133.445,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "51.1",
+     "count": 1
+    }
+   ]
+  },
+  "S7.2": {
+   "song_start": 136.132,
+   "song_end": 138.148,
+   "duration": 2.016,
+   "start_frame": 4084,
+   "end_frame": 4144,
+   "frames": 60,
+   "bar_beat": "52.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Swear' (Verse 3 1.0)",
+   "snapped_ms": 423,
+   "cut_list": {
+    "cue": "\"Swear there's no one listening in\"",
+    "counts": "4",
+    "picture": "The lead leans to her ear",
+    "overlay": "—",
+    "undercurrent": "Out of focus at a corner table, a man writes in a notebook"
+   }
+  },
+  "S7.3": {
+   "song_start": 138.148,
+   "song_end": 140.837,
+   "duration": 2.689,
+   "start_frame": 4144,
+   "end_frame": 4225,
+   "frames": 81,
+   "bar_beat": "52.4",
+   "count": 8,
+   "year": "2026",
+   "cue": "\"Brother's\" (Verse 3 2.0)",
+   "snapped_ms": 8,
+   "cut_list": {
+    "cue": "\"Brother's got a cardboard box and a blue glow\"",
+    "counts": "4",
+    "picture": "A dancer walks off the floor carrying a box",
+    "overlay": "\"Partner 4: efficiency\"; \"7 in 10\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "'Partner 4: efficiency'; '7 in 10'",
+     "song_t": 138.148,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "52.4",
+     "count": 8
+    }
+   ]
+  },
+  "S7.4": {
+   "song_start": 140.837,
+   "song_end": 143.522,
+   "duration": 2.685,
+   "start_frame": 4225,
+   "end_frame": 4306,
+   "frames": 81,
+   "bar_beat": "53.4",
+   "count": 4,
+   "year": "2026",
+   "cue": "\"It's\" (Verse 3 3.0)",
+   "snapped_ms": -195,
+   "cut_list": {
+    "cue": "\"It's not you, it's the machine\"",
+    "counts": "4",
+    "picture": "Through the hall window, across the street",
+    "overlay": "—",
+    "undercurrent": "The apartment window, now lit blue; one silhouette, unmoving"
+   }
+  },
+  "S7.5": {
+   "song_start": 143.522,
+   "song_end": 146.88,
+   "duration": 3.358,
+   "start_frame": 4306,
+   "end_frame": 4406,
+   "frames": 100,
+   "bar_beat": "54.4",
+   "count": 8,
+   "year": "2026",
+   "cue": "'Now' (Verse 3 4.0)",
+   "snapped_ms": 29,
+   "cut_list": {
+    "cue": "\"Now he's scrolling, scrolling, scrolling\"",
+    "counts": "4",
+    "picture": "Back on the floor; a sugar push",
+    "overlay": "—",
+    "undercurrent": "Her phone buzzing on a chair; the caller's name blurred"
+   }
+  },
+  "S7.6": {
+   "song_start": 146.88,
+   "song_end": 148.893,
+   "duration": 2.013,
+   "start_frame": 4406,
+   "end_frame": 4467,
+   "frames": 61,
+   "bar_beat": "56.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Blue' (Verse 3 5.0)",
+   "snapped_ms": -16,
+   "cut_list": {
+    "cue": "\"Blue light licking at his skin\"",
+    "counts": "4",
+    "picture": "Close: her face, lit blue from below",
+    "overlay": "—",
+    "undercurrent": "The same blue as the window"
+   }
+  },
+  "S8.1": {
+   "song_start": 148.893,
+   "song_end": 152.251,
+   "duration": 3.358,
+   "start_frame": 4467,
+   "end_frame": 4568,
+   "frames": 101,
+   "bar_beat": "56.4",
+   "count": 8,
+   "year": "2026",
+   "cue": "'Same' (Verse 4 0.0)",
+   "snapped_ms": 55,
+   "cut_list": {
+    "cue": "\"Same face, same face, everybody's wearing it\"",
+    "counts": "4",
+    "picture": "Cloned couples fill the floor, one face",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S8.2": {
+   "song_start": 152.251,
+   "song_end": 156.284,
+   "duration": 4.033,
+   "start_frame": 4568,
+   "end_frame": 4689,
+   "frames": 121,
+   "bar_beat": "58.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Same' (Verse 4 1.0)",
+   "snapped_ms": -273,
+   "cut_list": {
+    "cue": "\"Same sway, same sway, nobody home\"",
+    "counts": "4",
+    "picture": "Wide: the floor warps",
+    "overlay": "Slot line stays crisp",
+    "undercurrent": "The clock at 4:00 a.m., hands drifting"
+   }
+  },
+  "S8.3": {
+   "song_start": 156.284,
+   "song_end": 158.978,
+   "duration": 2.694,
+   "start_frame": 4689,
+   "end_frame": 4769,
+   "frames": 80,
+   "bar_beat": "59.3",
+   "count": 3,
+   "year": "2026",
+   "cue": "'And' (Verse 4 2.0)",
+   "snapped_ms": 301,
+   "cut_list": {
+    "cue": "\"And the sweet voice in your headphones\"",
+    "counts": "4",
+    "picture": "Leads' faces melt into each other",
+    "overlay": "\"Partner 5: the one writing this song\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "'Partner 5: the one writing this song'",
+     "song_t": 156.284,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "59.3",
+     "count": 3
+    }
+   ]
+  },
+  "S8.3a": {
+   "song_start": 158.978,
+   "song_end": 161.679,
+   "duration": 2.701,
+   "start_frame": 4769,
+   "end_frame": 4850,
+   "frames": 81,
+   "bar_beat": "60.3",
+   "count": 7,
+   "year": "2026",
+   "cue": "bar 60.3",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "The mezzanine rail: rows of the same face looking down at the floor",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): the bars between 'headphones' and 'Never' (cloned crowd, S8's peak)"
+  },
+  "S8.4": {
+   "song_start": 161.679,
+   "song_end": 165.724,
+   "duration": 4.045,
+   "start_frame": 4850,
+   "end_frame": 4972,
+   "frames": 122,
+   "bar_beat": "61.3",
+   "count": 3,
+   "year": "2026",
+   "cue": "'Never' (Verse 4 3.0)",
+   "snapped_ms": 38,
+   "cut_list": {
+    "cue": "\"Never had a name of its own\"",
+    "counts": "4",
+    "picture": "The Follow, the only stable figure, mid-turn",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S9.1": {
+   "song_start": 165.724,
+   "song_end": 168.422,
+   "duration": 2.698,
+   "start_frame": 4972,
+   "end_frame": 5053,
+   "frames": 81,
+   "bar_beat": "63.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'March,' (Breakdown 0.0)",
+   "snapped_ms": 24,
+   "cut_list": {
+    "cue": "\"March, twelve strangers in L.A.\"",
+    "counts": "4",
+    "picture": "The hall from outside, rain on the windows",
+    "overlay": "\"Mar 2026: first social media addiction verdict\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "'Mar 2026: first social media addiction verdict'",
+     "song_t": 165.724,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "63.1",
+     "count": 1
+    }
+   ]
+  },
+  "S9.2": {
+   "song_start": 168.422,
+   "song_end": 171.115,
+   "duration": 2.693,
+   "start_frame": 5053,
+   "end_frame": 5133,
+   "frames": 80,
+   "bar_beat": "64.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Said' (Breakdown 1.0)",
+   "snapped_ms": -270,
+   "cut_list": {
+    "cue": "\"Said you should've warned the kids\"",
+    "counts": "4",
+    "picture": "Inside, the floor keeps dancing",
+    "overlay": "—",
+    "undercurrent": "The camera, still recording"
+   }
+  },
+  "S9.3": {
+   "song_start": 171.115,
+   "song_end": 173.805,
+   "duration": 2.69,
+   "start_frame": 5133,
+   "end_frame": 5214,
+   "frames": 81,
+   "bar_beat": "65.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'Town' (Breakdown 2.0)",
+   "snapped_ms": 41,
+   "cut_list": {
+    "cue": "\"Town after town in November\"",
+    "counts": "4",
+    "picture": "A windowless building on the horizon (Nine Hundred Acres callback)",
+    "overlay": "\"Nov 3: data center measures\"",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "'Nov 3: data center measures'",
+     "song_t": 171.115,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "65.1",
+     "count": 1
+    }
+   ]
+  },
+  "S9.4": {
+   "song_start": 173.805,
+   "song_end": 176.499,
+   "duration": 2.694,
+   "start_frame": 5214,
+   "end_frame": 5295,
+   "frames": 81,
+   "bar_beat": "66.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Said' (Breakdown 3.0)",
+   "snapped_ms": 194,
+   "cut_list": {
+    "cue": "\"Said no to the hum past the fields\"",
+    "counts": "4",
+    "picture": "The building's lights pulse with the bass",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S9.5": {
+   "song_start": 176.499,
+   "song_end": 178.522,
+   "duration": 2.023,
+   "start_frame": 5295,
+   "end_frame": 5356,
+   "frames": 61,
+   "bar_beat": "67.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'Nine' (Breakdown 4.0)",
+   "snapped_ms": 6,
+   "cut_list": {
+    "cue": "\"Nine days on, the music stopped\"",
+    "counts": "4",
+    "picture": "Lights cut; the floor freezes mid-push",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S9.6": {
+   "song_start": 178.522,
+   "song_end": 180.544,
+   "duration": 2.022,
+   "start_frame": 5356,
+   "end_frame": 5416,
+   "frames": 60,
+   "bar_beat": "67.4",
+   "count": 4,
+   "year": "2026",
+   "cue": "'A' (Breakdown 5.0)",
+   "snapped_ms": 228,
+   "cut_list": {
+    "cue": "\"A day, a night, no lights\"",
+    "counts": "4",
+    "picture": "A dark booth lit by the DJ laptop's green status page",
+    "overlay": "\"All Systems Operational\" (callback)",
+    "undercurrent": "The DJ's face, lit green, still watching her"
+   },
+   "marks": [
+    {
+     "what": "'All Systems Operational' (callback)",
+     "song_t": 178.522,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "67.4",
+     "count": 4
+    }
+   ]
+  },
+  "S9.7": {
+   "song_start": 180.544,
+   "song_end": 184.598,
+   "duration": 4.054,
+   "start_frame": 5416,
+   "end_frame": 5538,
+   "frames": 122,
+   "bar_beat": "68.3",
+   "count": 7,
+   "year": "2026",
+   "cue": "'And' (Breakdown 6.0)",
+   "snapped_ms": 131,
+   "cut_list": {
+    "cue": "\"And we all held hands in the dark\"",
+    "counts": "4",
+    "picture": "Silhouettes, frozen, hands joined",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S9.8": {
+   "song_start": 184.598,
+   "song_end": 187.16,
+   "duration": 2.562,
+   "start_frame": 5538,
+   "end_frame": 5615,
+   "frames": 77,
+   "bar_beat": "70.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Nobody' (Breakdown 7.0)",
+   "snapped_ms": 36,
+   "cut_list": {
+    "cue": "\"Nobody let go\"",
+    "counts": "4",
+    "picture": "Close: fused hands in the dark",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S9.9": {
+   "song_start": 187.16,
+   "song_end": 192.73,
+   "duration": 5.57,
+   "start_frame": 5615,
+   "end_frame": 5782,
+   "frames": 167,
+   "bar_beat": "71.1~",
+   "count": 1,
+   "year": "2026",
+   "cue": "event:break_drop",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "[Break], two bars of silence",
+    "counts": "8",
+    "picture": "Darkness",
+    "overlay": "—",
+    "undercurrent": "The only sound is her phone buzzing. Its glow lights her face. She doesn't move"
+   },
+   "note": "cut on the drop itself, not the grid: the music stops at break_drop; two bars of silence (5.6 s), as the brief plans",
+   "marks": [
+    {
+     "what": "her phone buzzes",
+     "song_t": 190.0,
+     "frame_in_shot": 85,
+     "cue": "event:phone_on",
+     "bar_beat": "72.1~",
+     "count": 5
+    }
+   ]
+  },
+  "S10.1": {
+   "song_start": 192.73,
+   "song_end": 196.819,
+   "duration": 4.089,
+   "start_frame": 5782,
+   "end_frame": 5905,
+   "frames": 123,
+   "bar_beat": "73.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'One' (Bridge 0.0)",
+   "snapped_ms": -125,
+   "cut_list": {
+    "cue": "\"One sat out on a folding chair\"",
+    "counts": "4",
+    "picture": "None",
+    "overlay": "A clean vector chair at the slot's edge; a rendered figure sits",
+    "undercurrent": "—"
+   }
+  },
+  "S10.2": {
+   "song_start": 196.819,
+   "song_end": 198.85,
+   "duration": 2.031,
+   "start_frame": 5905,
+   "end_frame": 5966,
+   "frames": 61,
+   "bar_beat": "74.3",
+   "count": 7,
+   "year": "2026",
+   "cue": "'Shivering,' (Bridge 1.0)",
+   "snapped_ms": 53,
+   "cut_list": {
+    "cue": "\"Shivering, sweating it out\"",
+    "counts": "4",
+    "picture": "None",
+    "overlay": "Her hands tremble slightly",
+    "undercurrent": "—"
+   }
+  },
+  "S10.3": {
+   "song_start": 198.85,
+   "song_end": 201.56,
+   "duration": 2.71,
+   "start_frame": 5966,
+   "end_frame": 6047,
+   "frames": 81,
+   "bar_beat": "75.2",
+   "count": 2,
+   "year": "2026",
+   "cue": "'Taking' (Bridge 2.0)",
+   "snapped_ms": -318,
+   "cut_list": {
+    "cue": "\"Taking all her calls back home\"",
+    "counts": "4",
+    "picture": "None",
+    "overlay": "She answers a ringing phone; \"Sitting out: France's civil service, off US meeting apps by 2027\"",
+    "undercurrent": "She picks up; the Follow never does"
+   },
+   "marks": [
+    {
+     "what": "'Sitting out: France's civil service, off US meeting apps by 2027'",
+     "song_t": 198.85,
+     "frame_in_shot": 0,
+     "cue": "the cut",
+     "bar_beat": "75.2",
+     "count": 2
+    }
+   ]
+  },
+  "S10.4": {
+   "song_start": 201.56,
+   "song_end": 204.265,
+   "duration": 2.705,
+   "start_frame": 6047,
+   "end_frame": 6128,
+   "frames": 81,
+   "bar_beat": "76.2",
+   "count": 6,
+   "year": "2026",
+   "cue": "'But' (Bridge 3.0)",
+   "snapped_ms": 9,
+   "cut_list": {
+    "cue": "\"But her shoes, her shoes are still on\"",
+    "counts": "4",
+    "picture": "None",
+    "overlay": "Close on her laced dance shoes",
+    "undercurrent": "—"
+   }
+  },
+  "S10.5": {
+   "song_start": 204.265,
+   "song_end": 206.966,
+   "duration": 2.701,
+   "start_frame": 6128,
+   "end_frame": 6209,
+   "frames": 81,
+   "bar_beat": "77.2",
+   "count": 2,
+   "year": "2026",
+   "cue": "'Foot' (Bridge 4.0)",
+   "snapped_ms": -271,
+   "cut_list": {
+    "cue": "\"Foot going one, two...\"",
+    "counts": "4",
+    "picture": "None",
+    "overlay": "Her foot taps; the count ticks 1, 2",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "her foot taps: count 1",
+     "song_t": 205.718,
+     "frame_in_shot": 44,
+     "cue": "'one,' (Bridge 4.2)",
+     "bar_beat": "77.4~",
+     "count": 4
+    },
+    {
+     "what": "count 2",
+     "song_t": 206.259,
+     "frame_in_shot": 60,
+     "cue": "'two...' (Bridge 4.3)",
+     "bar_beat": "78.1~",
+     "count": 5
+    }
+   ]
+  },
+  "S10.6": {
+   "song_start": 206.966,
+   "song_end": 208.994,
+   "duration": 2.028,
+   "start_frame": 6209,
+   "end_frame": 6270,
+   "frames": 61,
+   "bar_beat": "78.2",
+   "count": 6,
+   "year": "2026",
+   "cue": "'They' (Bridge 5.0)",
+   "snapped_ms": -318,
+   "cut_list": {
+    "cue": "Whisper \"They all come back\"",
+    "counts": "4",
+    "picture": "A generated hand reaches into the clean frame, palm up",
+    "overlay": "—",
+    "undercurrent": "The signet ring"
+   }
+  },
+  "S11.1": {
+   "song_start": 208.994,
+   "song_end": 211.692,
+   "duration": 2.698,
+   "start_frame": 6270,
+   "end_frame": 6351,
+   "frames": 81,
+   "bar_beat": "79.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'One,' (Final Chorus 0.0)",
+   "snapped_ms": -157,
+   "cut_list": {
+    "cue": "\"One, two, reel me in\"",
+    "counts": "4",
+    "picture": "Rotation montage: a new lead every 2 counts",
+    "overlay": "1, 2",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "count 1",
+     "song_t": 209.151,
+     "frame_in_shot": 5,
+     "cue": "'One,' (Final Chorus 0.0)",
+     "bar_beat": "79.1~",
+     "count": 1
+    },
+    {
+     "what": "count 2",
+     "song_t": 209.653,
+     "frame_in_shot": 20,
+     "cue": "'two,' (Final Chorus 0.1)",
+     "bar_beat": "79.2",
+     "count": 2
+    }
+   ]
+  },
+  "S11.2": {
+   "song_start": 211.692,
+   "song_end": 214.383,
+   "duration": 2.691,
+   "start_frame": 6351,
+   "end_frame": 6431,
+   "frames": 80,
+   "bar_beat": "80.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Sugar' (Final Chorus 1.0)",
+   "snapped_ms": 71,
+   "cut_list": {
+    "cue": "\"Sugar on three, push on four\"",
+    "counts": "4",
+    "picture": "The montage continues",
+    "overlay": "SUGAR, PUSH",
+    "undercurrent": "—"
+   },
+   "marks": [
+    {
+     "what": "SUGAR",
+     "song_t": 211.692,
+     "frame_in_shot": 0,
+     "cue": "'Sugar' (Final Chorus 1.0), clamped 71 ms to the cut",
+     "bar_beat": "80.1",
+     "count": 5
+    },
+    {
+     "what": "PUSH",
+     "song_t": 213.031,
+     "frame_in_shot": 40,
+     "cue": "'push' (Final Chorus 1.3)",
+     "bar_beat": "80.3",
+     "count": 7
+    }
+   ]
+  },
+  "S11.3": {
+   "song_start": 214.383,
+   "song_end": 217.07,
+   "duration": 2.687,
+   "start_frame": 6431,
+   "end_frame": 6512,
+   "frames": 81,
+   "bar_beat": "81.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'Five' (Final Chorus 2.0)",
+   "snapped_ms": 41,
+   "cut_list": {
+    "cue": "\"Five and six, I'm anchored, honey\"",
+    "counts": "4",
+    "picture": "A lead mid-drift",
+    "overlay": "5&6",
+    "undercurrent": "The same ring on every hand"
+   },
+   "marks": [
+    {
+     "what": "5&6",
+     "song_t": 214.383,
+     "frame_in_shot": 0,
+     "cue": "'Five' (Final Chorus 2.0), clamped 41 ms to the cut",
+     "bar_beat": "81.1",
+     "count": 1
+    }
+   ]
+  },
+  "S11.4": {
+   "song_start": 217.07,
+   "song_end": 219.761,
+   "duration": 2.691,
+   "start_frame": 6512,
+   "end_frame": 6593,
+   "frames": 81,
+   "bar_beat": "82.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'Same' (Final Chorus 3.0)",
+   "snapped_ms": -271,
+   "cut_list": {
+    "cue": "\"Same slot, same floor\"",
+    "counts": "4",
+    "picture": "Overhead: the slot",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S11.5": {
+   "song_start": 219.761,
+   "song_end": 222.454,
+   "duration": 2.693,
+   "start_frame": 6593,
+   "end_frame": 6674,
+   "frames": 81,
+   "bar_beat": "83.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'Know' (Final Chorus 4.0)",
+   "snapped_ms": 61,
+   "cut_list": {
+    "cue": "\"Know the door, know the door\"",
+    "counts": "4",
+    "picture": "The exit door, now at the end of a corridor that wasn't there",
+    "overlay": "—",
+    "undercurrent": "—"
+   }
+  },
+  "S11.6": {
+   "song_start": 222.454,
+   "song_end": 225.15,
+   "duration": 2.696,
+   "start_frame": 6674,
+   "end_frame": 6754,
+   "frames": 80,
+   "bar_beat": "84.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "'I' (Final Chorus 5.0)",
+   "snapped_ms": -228,
+   "cut_list": {
+    "cue": "\"I don't leave anymore\"",
+    "counts": "4",
+    "picture": "Her coat on the rack",
+    "overlay": "—",
+    "undercurrent": "Thick with dust; the envelope still unopened"
+   }
+  },
+  "S11.6a": {
+   "song_start": 225.15,
+   "song_end": 227.174,
+   "duration": 2.024,
+   "start_frame": 6754,
+   "end_frame": 6815,
+   "frames": 61,
+   "bar_beat": "85.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "bar 85.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "The montage again, a new lead every two counts, her hand the only thing that holds",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): 'anymore' held for a bar and a half"
+  },
+  "S11.7": {
+   "song_start": 227.174,
+   "song_end": 230.548,
+   "duration": 3.374,
+   "start_frame": 6815,
+   "end_frame": 6916,
+   "frames": 101,
+   "bar_beat": "85.4",
+   "count": 4,
+   "year": "2026",
+   "cue": "\"Don't\" (Final Chorus 6.0)",
+   "snapped_ms": -288,
+   "cut_list": {
+    "cue": "\"Don't leave, don't leave anymore\"",
+    "counts": "4",
+    "picture": "The whole floor in unison as the choir swells",
+    "overlay": "—",
+    "undercurrent": "The clock's hands spinning"
+   }
+  },
+  "S11.7a": {
+   "song_start": 230.548,
+   "song_end": 233.922,
+   "duration": 3.374,
+   "start_frame": 6916,
+   "end_frame": 7018,
+   "frames": 102,
+   "bar_beat": "87.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "bar 87.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Wide: the floor in unison, every couple the same couple, as the choir holds 'anymore'",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): the held 'anymore' before the last whisper"
+  },
+  "S11.8": {
+   "song_start": 233.922,
+   "song_end": 235.951,
+   "duration": 2.029,
+   "start_frame": 7018,
+   "end_frame": 7079,
+   "frames": 61,
+   "bar_beat": "88.2",
+   "count": 6,
+   "year": "2026",
+   "cue": "'Cancel' (Final Chorus 7.0)",
+   "snapped_ms": -661,
+   "cut_list": {
+    "cue": "Whisper \"Cancel anytime\"",
+    "counts": "4",
+    "picture": "A lead's lips at her ear",
+    "overlay": "—",
+    "undercurrent": "Folded notes spill from his pocket, all unopened"
+   }
+  },
+  "S12.1": {
+   "song_start": 235.951,
+   "song_end": 238.66,
+   "duration": 2.709,
+   "start_frame": 7079,
+   "end_frame": 7160,
+   "frames": 81,
+   "bar_beat": "89.1",
+   "count": 1,
+   "year": "2026",
+   "cue": "'Sugar...' (Outro 0.0)",
+   "snapped_ms": -110,
+   "cut_list": {
+    "cue": "\"Sugar... push.\"",
+    "counts": "4",
+    "picture": "A slow sugar push",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "conformed: Suno sings both 'Sugar... push's inside bar 89 (very quiet in the draft; the human is repainting them), so S12.1 takes both"
+  },
+  "S12.2": {
+   "song_start": 238.66,
+   "song_end": 242.044,
+   "duration": 3.384,
+   "start_frame": 7160,
+   "end_frame": 7261,
+   "frames": 101,
+   "bar_beat": "90.1",
+   "count": 5,
+   "year": "2026",
+   "cue": "bar 90.1",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "\"Sugar... push.\"",
+    "counts": "4",
+    "picture": "She anchors at the end of the slot",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "conformed: from bar 90, after the second 'push': she anchors at the end of the slot"
+  },
+  "S12.2a": {
+   "song_start": 242.044,
+   "song_end": 244.76,
+   "duration": 2.716,
+   "start_frame": 7261,
+   "end_frame": 7343,
+   "frames": 82,
+   "bar_beat": "91.2",
+   "count": 2,
+   "year": "2026",
+   "cue": "'The' (Outro 1.0)",
+   "snapped_ms": 1,
+   "cut_list": {
+    "cue": "(insert)",
+    "counts": "",
+    "picture": "Her hand in the lead's, close: his face changes on every beat above it",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "insert": true,
+   "note": "insert (M2): Suno sings 'The faces change' twice in the outro (AI changes 4)"
+  },
+  "S12.3": {
+   "song_start": 244.76,
+   "song_end": 253.6,
+   "duration": 8.84,
+   "start_frame": 7343,
+   "end_frame": 7608,
+   "frames": 265,
+   "bar_beat": "92.2",
+   "count": 6,
+   "year": "2026",
+   "cue": "'The' (Outro 2.0)",
+   "snapped_ms": 120,
+   "cut_list": {
+    "cue": "\"The faces change, the hands don't...\"",
+    "counts": "8",
+    "picture": "Freeze: her hand fused to whoever is there",
+    "overlay": "\"Rotate.\"",
+    "undercurrent": "Through the window, the blue light across the street is still on"
+   },
+   "note": "the freeze runs to the end of the music (8.8 s), with the last 'Rotate.' near its end",
+   "marks": [
+    {
+     "what": "'Rotate.'",
+     "song_t": 251.232,
+     "frame_in_shot": 194,
+     "cue": "rotate 2",
+     "bar_beat": "94.4~",
+     "count": 8
+    }
+   ]
+  },
+  "S12.4": {
+   "song_start": 253.6,
+   "song_end": 265.6,
+   "duration": 12.0,
+   "start_frame": 7608,
+   "end_frame": 7968,
+   "frames": 360,
+   "bar_beat": "95.3",
+   "count": 3,
+   "year": "2026",
+   "cue": "event:music_end",
+   "snapped_ms": 0,
+   "cut_list": {
+    "cue": "End",
+    "counts": "—",
+    "picture": "—",
+    "overlay": "End card: \"Derived from\" credits and the disclosure",
+    "undercurrent": "—"
+   },
+   "note": "end card after the music: 'Derived from' credits and the disclosure; its length is set by reading time at M7"
+  }
+ },
+ "short_shots": [
+  "S5.3 1.34 s",
+  "S5.4 1.34 s"
+ ],
+ "long_shots": [
+  "S1.1 5.46 s",
+  "S3.1 4.64 s",
+  "S6.1 4.68 s",
+  "S9.9 5.57 s",
+  "S12.3 8.84 s"
+ ]
+}

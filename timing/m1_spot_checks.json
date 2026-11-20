@@ -456,5 +456,99 @@
    }
   ],
   "clip": "audio/check/outro.wav"
+ },
+ "ch2_whisper_gap": {
+  "window_s": [
+   130.4,
+   133.3
+  ],
+  "brief": "[Low whisper] Cancel anytime.",
+  "heard": "Can't sue anytime",
+  "words": [
+   {
+    "w": "Can't",
+    "t": 131.42,
+    "score": 0.66
+   },
+   {
+    "w": "sue",
+    "t": 131.72,
+    "score": 0.65
+   },
+   {
+    "w": "anytime",
+    "t": 132.13,
+    "score": 0.81
+   }
+  ],
+  "clip": "audio/check/ch2_whisper_gap.wav"
+ },
+ "bridge_whisper_gap": {
+  "window_s": [
+   206.6,
+   209.1
+  ],
+  "brief": "[Low whisper] They all come back.",
+  "heard": "They all come back.",
+  "words": [
+   {
+    "w": "They",
+    "t": 207.3,
+    "score": 0.61
+   },
+   {
+    "w": "all",
+    "t": 207.78,
+    "score": 0.67
+   },
+   {
+    "w": "come",
+    "t": 207.96,
+    "score": 0.76
+   },
+   {
+    "w": "back.",
+    "t": 208.3,
+    "score": 0.64
+   }
+  ],
+  "clip": "audio/check/bridge_whisper_gap.wav"
+ },
+ "final_backing_whisper": {
+  "window_s": [
+   225.6,
+   229.6
+  ],
+  "brief": "(lead) Don't leave, don't leave anymore. (backing: a whisper?)",
+  "heard": "Darling, darling",
+  "words": [
+   {
+    "w": "Darling,",
+    "t": 227.49,
+    "score": 0.65
+   },
+   {
+    "w": "darling",
+    "t": 228.88,
+    "score": 0.46
+   }
+  ],
+  "clip": "audio/check/final_backing_whisper.wav"
+ },
+ "outro_sugar_push": {
+  "window_s": [
+   235.8,
+   241.9
+  ],
+  "brief": "Sugar... push. Sugar... push. (very quiet: human interventions 7)",
+  "heard": "Sure.",
+  "words": [
+   {
+    "w": "Sure.",
+    "t": 236.25,
+    "score": 0.53
+   }
+  ],
+  "clip": "audio/check/outro_sugar_push.wav"
  }
 }

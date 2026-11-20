@@ -1,0 +1,699 @@
+{
+ "_doc": "Start cue of every shot in the brief's Cut list tab (S1.1-S12.4, rev 2), conformed to the draft (M2), plus lettered inserts where a line runs past the cut list's counts; a shot ends where the next starts. Cues (scripts/shot_times.py): 'Section|line|word' = that word's start in timing/timing_map.json (indices from 0, as in lyrics/as_sung.txt, whispers included); 't:<s>' a song time; 'bar:<n>' or 'bar:<n>.<beat>' a beat of the grid; 'event:<name>' an event in the timing map ('event:rotate:<i>' the i-th 'Rotate', 'event:count_in:<i>' the i-th count-in word); 'beats_before:<cue>:<n>' n beats before the beat nearest that cue. 'snap' (default 'downbeat'): 'downbeat' moves the start onto the bar's 1 if one is within 0.45 s, else onto the nearest beat; 'beat' onto the nearest beat; 'beat_before' onto the last beat at or before the cue (for 'Rotate!' and the whispers, so the shot is up as they're heard); 'none' leaves it. 'marks': timed overlay events inside a shot, same cue syntax, plus 'cut' for the shot's own start (a card that comes up with the shot, whatever the singer's pickup does); a mark on a word sung up to 0.2 s before the cut lands on the cut. 'insert': the picture, overlay and undercurrent of a shot the cut list doesn't have (IDs: the shot before it plus a letter). Song time = video time: the song starts the video (no lead-in) and the end card follows the music.",
+ "fps": 30,
+ "lead_in_s": 0.0,
+ "post_roll": {
+  "end_card_s": 12.0,
+  "_why": "placeholder; the end card's reading time is set at M7"
+ },
+ "max_shot_s": 4.5,
+ "min_shot_s": 1.5,
+ "shots": [
+  {
+   "id": "S1.1",
+   "cue": "t:0",
+   "snap": "none",
+   "note": "bars 1-2: black, the card, the door starts to open. Conformed: the count-in is inside the intro (bars 3-4), not over black before it; 5.5 s, so the card can be read",
+   "marks": [
+    {
+     "what": "instructor from the dark: 'five... six...' as the door opens",
+     "cue": "event:count_in:0"
+    }
+   ]
+  },
+  {
+   "id": "S1.2",
+   "cue": "bar:3",
+   "marks": [
+    {
+     "what": "year counter 2015; slot line glows onto the floor",
+     "cue": "bar:3"
+    }
+   ]
+  },
+  {
+   "id": "S1.3",
+   "cue": "bar:4",
+   "marks": [
+    {
+     "what": "instructor: 'five, six, seven, eight' (counts 5-8)",
+     "cue": "bar:4"
+    }
+   ]
+  },
+  {
+   "id": "S1.4",
+   "cue": "bar:5",
+   "note": "count 1 after the count-in: the REC dot comes on as the floor starts dancing",
+   "marks": [
+    {
+     "what": "REC dot on",
+     "cue": "bar:5"
+    }
+   ]
+  },
+  {
+   "id": "S2.1",
+   "cue": "Verse 1|0|0"
+  },
+  {
+   "id": "S2.2",
+   "cue": "Verse 1|1|0",
+   "marks": [
+    {
+     "what": "REC dot tracks her",
+     "cue": "Verse 1|1|5"
+    }
+   ]
+  },
+  {
+   "id": "S2.3",
+   "cue": "Verse 1|2|0"
+  },
+  {
+   "id": "S2.4",
+   "cue": "Verse 1|3|0",
+   "marks": [
+    {
+     "what": "'71 / 100'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S2.5",
+   "cue": "Verse 1|4|0"
+  },
+  {
+   "id": "S2.6",
+   "cue": "Verse 1|5|0"
+  },
+  {
+   "id": "S2.7",
+   "cue": "Verse 1|6|0"
+  },
+  {
+   "id": "S2.8",
+   "cue": "Verse 1|7|0",
+   "note": "on the beat before 'And' (bar 13.4), so the shot holds 2 s before the rotation; the instructor's 'Thank you(r) partner' falls at its end: the couple laughs at the anchor",
+   "snap": "beat"
+  },
+  {
+   "id": "S3.1",
+   "cue": "event:rotate:0",
+   "snap": "beat_before",
+   "marks": [
+    {
+     "what": "ROTATE",
+     "cue": "event:rotate:0"
+    }
+   ],
+   "note": "the rotation runs into the first 'The faces change': about 4.6 s, longer than the 2-4 s clips, so the follows can move down the line"
+  },
+  {
+   "id": "S3.2",
+   "cue": "Pre-Chorus 1|0|3"
+  },
+  {
+   "id": "S3.2a",
+   "cue": "Pre-Chorus 1|1|0",
+   "insert": {
+    "picture": "Along the line of leads as the follows pass down it: each face a little like the last",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): the pre-chorus is two lines, twice the cut list's 4 counts; carries S3's artifact (Lead 2 looks almost like Lead 1)"
+  },
+  {
+   "id": "S3.2b",
+   "cue": "Pre-Chorus 1|1|3",
+   "insert": {
+    "picture": "Wide: every couple takes hands at once down the floor, the same grip repeated",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): the second 'the hands don't'"
+  },
+  {
+   "id": "S4.1",
+   "cue": "Chorus 1|0|0",
+   "marks": [
+    {
+     "what": "count 1",
+     "cue": "Chorus 1|0|0"
+    },
+    {
+     "what": "count 2",
+     "cue": "Chorus 1|0|1"
+    }
+   ]
+  },
+  {
+   "id": "S4.2",
+   "cue": "Chorus 1|1|0",
+   "marks": [
+    {
+     "what": "SUGAR",
+     "cue": "Chorus 1|1|0"
+    },
+    {
+     "what": "PUSH",
+     "cue": "Chorus 1|1|3"
+    }
+   ]
+  },
+  {
+   "id": "S4.3",
+   "cue": "Chorus 1|2|0",
+   "marks": [
+    {
+     "what": "5&6",
+     "cue": "Chorus 1|2|0"
+    }
+   ]
+  },
+  {
+   "id": "S4.4",
+   "cue": "Chorus 1|3|0"
+  },
+  {
+   "id": "S4.5",
+   "cue": "Chorus 1|4|0"
+  },
+  {
+   "id": "S4.6",
+   "cue": "Chorus 1|5|0",
+   "marks": [
+    {
+     "what": "'1 new dance request'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S4.6a",
+   "cue": "bar:25",
+   "insert": {
+    "picture": "The couple travels the slot, wide from the mezzanine; 'anymore' still held",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): 'I don't leave anymore' is held for a bar and a half before the whisper"
+  },
+  {
+   "id": "S4.7",
+   "cue": "Chorus 1|6|0",
+   "snap": "beat",
+   "note": "on the whisper's own beat (26.2)"
+  },
+  {
+   "id": "S4.7a",
+   "cue": "bar:27",
+   "insert": {
+    "picture": "Wide from the mezzanine: the whole floor in sugar pushes under the string lights",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): the instrumental after chorus 1 (about 12 s, the cut list has 4 counts)"
+  },
+  {
+   "id": "S4.7b",
+   "cue": "Chorus 1|7|0",
+   "snap": "beat",
+   "insert": {
+    "picture": "Another lead's lips at her ear, his face out of frame: the whisper again",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): Suno whispers 'Cancel anytime' twice here (AI changes 3)"
+  },
+  {
+   "id": "S4.7c",
+   "cue": "bar:30",
+   "insert": {
+    "picture": "The string lights flicker once; the grade cools from 2015 toward 2019",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): the turn into Verse 2's years"
+  },
+  {
+   "id": "S5.1",
+   "cue": "Verse 2|0|0",
+   "marks": [
+    {
+     "what": "counter 2019; '50 / 100'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S5.2",
+   "cue": "Verse 2|1|0",
+   "marks": [
+    {
+     "what": "'Cover +$3/mo'; counter rolls to 2025",
+     "cue": "Verse 2|1|2"
+    }
+   ]
+  },
+  {
+   "id": "S5.3",
+   "cue": "Verse 2|2|0",
+   "note": "2 counts, as the cut list has it: the quick coat on, coat off cuts are the joke"
+  },
+  {
+   "id": "S5.4",
+   "cue": "Verse 2|2|4",
+   "snap": "beat",
+   "note": "2 counts, as S5.3"
+  },
+  {
+   "id": "S5.5",
+   "cue": "Verse 2|3|0"
+  },
+  {
+   "id": "S5.6",
+   "cue": "Verse 2|4|0",
+   "marks": [
+    {
+     "what": "'Wait! Keep your old price?'",
+     "cue": "Verse 2|4|4"
+    },
+    {
+     "what": "the DJ eases up a fader: the intro's mallets return",
+     "cue": "Verse 2|4|2"
+    }
+   ]
+  },
+  {
+   "id": "S5.7",
+   "cue": "Verse 2|5|0"
+  },
+  {
+   "id": "S5.8",
+   "cue": "Verse 2|6|0"
+  },
+  {
+   "id": "S5.8a",
+   "cue": "bar:37.3",
+   "insert": {
+    "picture": "Their hands, close, as she settles back into the push: the fingers start to run together",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): 'door' is held for two bars before the 'Rotate'; S5.8's fusing hands get their own close"
+  },
+  {
+   "id": "S6.1",
+   "cue": "event:rotate:1",
+   "snap": "beat_before",
+   "marks": [
+    {
+     "what": "ROTATE",
+     "cue": "event:rotate:1"
+    }
+   ],
+   "note": "as S3.1: the rotation takes about 4.7 s"
+  },
+  {
+   "id": "S6.2",
+   "cue": "Pre-Chorus 2|0|3"
+  },
+  {
+   "id": "S6.2a",
+   "cue": "Pre-Chorus 2|1|0",
+   "insert": {
+    "picture": "Along the line of leads again: now the faces drift while the follows pass",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): pre-chorus 2's second line, as S3.2a, a year later"
+  },
+  {
+   "id": "S6.2b",
+   "cue": "Pre-Chorus 2|1|3",
+   "insert": {
+    "picture": "Every couple takes hands at once; the grips start to blur together",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): as S3.2b, worse"
+  },
+  {
+   "id": "S6.3",
+   "cue": "Chorus 2|0|0",
+   "marks": [
+    {
+     "what": "count 1",
+     "cue": "Chorus 2|0|0"
+    },
+    {
+     "what": "count 2",
+     "cue": "Chorus 2|0|1"
+    }
+   ]
+  },
+  {
+   "id": "S6.4",
+   "cue": "Chorus 2|1|0",
+   "marks": [
+    {
+     "what": "SUGAR",
+     "cue": "Chorus 2|1|0"
+    },
+    {
+     "what": "PUSH",
+     "cue": "Chorus 2|1|3"
+    }
+   ]
+  },
+  {
+   "id": "S6.5",
+   "cue": "Chorus 2|2|0",
+   "marks": [
+    {
+     "what": "5&6",
+     "cue": "Chorus 2|2|0"
+    }
+   ]
+  },
+  {
+   "id": "S6.6",
+   "cue": "Chorus 2|3|0"
+  },
+  {
+   "id": "S6.7",
+   "cue": "Chorus 2|4|0"
+  },
+  {
+   "id": "S6.8",
+   "cue": "Chorus 2|5|0"
+  },
+  {
+   "id": "S6.8a",
+   "cue": "bar:49",
+   "insert": {
+    "picture": "The sugar push from behind the lead: her face over his shoulder, a different shoulder each push",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): 'anymore' held before the whisper, as S4.6a"
+  },
+  {
+   "id": "S6.9",
+   "cue": "Chorus 2|6|0",
+   "snap": "beat_before"
+  },
+  {
+   "id": "S7.1",
+   "cue": "Verse 3|0|0",
+   "marks": [
+    {
+     "what": "counter 2026; 'Partner 3: sponsored'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S7.2",
+   "cue": "Verse 3|1|0"
+  },
+  {
+   "id": "S7.3",
+   "cue": "Verse 3|2|0",
+   "marks": [
+    {
+     "what": "'Partner 4: efficiency'; '7 in 10'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S7.4",
+   "cue": "Verse 3|3|0"
+  },
+  {
+   "id": "S7.5",
+   "cue": "Verse 3|4|0"
+  },
+  {
+   "id": "S7.6",
+   "cue": "Verse 3|5|0"
+  },
+  {
+   "id": "S8.1",
+   "cue": "Verse 4|0|0"
+  },
+  {
+   "id": "S8.2",
+   "cue": "Verse 4|1|0"
+  },
+  {
+   "id": "S8.3",
+   "cue": "Verse 4|2|0",
+   "marks": [
+    {
+     "what": "'Partner 5: the one writing this song'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S8.3a",
+   "cue": "bar:60.3",
+   "insert": {
+    "picture": "The mezzanine rail: rows of the same face looking down at the floor",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): the bars between 'headphones' and 'Never' (cloned crowd, S8's peak)"
+  },
+  {
+   "id": "S8.4",
+   "cue": "Verse 4|3|0"
+  },
+  {
+   "id": "S9.1",
+   "cue": "Breakdown|0|0",
+   "marks": [
+    {
+     "what": "'Mar 2026: first social media addiction verdict'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S9.2",
+   "cue": "Breakdown|1|0"
+  },
+  {
+   "id": "S9.3",
+   "cue": "Breakdown|2|0",
+   "marks": [
+    {
+     "what": "'Nov 3: data center measures'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S9.4",
+   "cue": "Breakdown|3|0"
+  },
+  {
+   "id": "S9.5",
+   "cue": "Breakdown|4|0"
+  },
+  {
+   "id": "S9.6",
+   "cue": "Breakdown|5|0",
+   "marks": [
+    {
+     "what": "'All Systems Operational' (callback)",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S9.7",
+   "cue": "Breakdown|6|0"
+  },
+  {
+   "id": "S9.8",
+   "cue": "Breakdown|7|0"
+  },
+  {
+   "id": "S9.9",
+   "cue": "event:break_drop",
+   "snap": "none",
+   "note": "cut on the drop itself, not the grid: the music stops at break_drop; two bars of silence (5.6 s), as the brief plans",
+   "marks": [
+    {
+     "what": "her phone buzzes",
+     "cue": "event:phone_on"
+    }
+   ]
+  },
+  {
+   "id": "S10.1",
+   "cue": "Bridge|0|0"
+  },
+  {
+   "id": "S10.2",
+   "cue": "Bridge|1|0"
+  },
+  {
+   "id": "S10.3",
+   "cue": "Bridge|2|0",
+   "marks": [
+    {
+     "what": "'Sitting out: France's civil service, off US meeting apps by 2027'",
+     "cue": "cut"
+    }
+   ]
+  },
+  {
+   "id": "S10.4",
+   "cue": "Bridge|3|0"
+  },
+  {
+   "id": "S10.5",
+   "cue": "Bridge|4|0",
+   "marks": [
+    {
+     "what": "her foot taps: count 1",
+     "cue": "Bridge|4|2"
+    },
+    {
+     "what": "count 2",
+     "cue": "Bridge|4|3"
+    }
+   ]
+  },
+  {
+   "id": "S10.6",
+   "cue": "Bridge|5|0",
+   "snap": "beat_before"
+  },
+  {
+   "id": "S11.1",
+   "cue": "Final Chorus|0|0",
+   "marks": [
+    {
+     "what": "count 1",
+     "cue": "Final Chorus|0|0"
+    },
+    {
+     "what": "count 2",
+     "cue": "Final Chorus|0|1"
+    }
+   ]
+  },
+  {
+   "id": "S11.2",
+   "cue": "Final Chorus|1|0",
+   "marks": [
+    {
+     "what": "SUGAR",
+     "cue": "Final Chorus|1|0"
+    },
+    {
+     "what": "PUSH",
+     "cue": "Final Chorus|1|3"
+    }
+   ]
+  },
+  {
+   "id": "S11.3",
+   "cue": "Final Chorus|2|0",
+   "marks": [
+    {
+     "what": "5&6",
+     "cue": "Final Chorus|2|0"
+    }
+   ]
+  },
+  {
+   "id": "S11.4",
+   "cue": "Final Chorus|3|0"
+  },
+  {
+   "id": "S11.5",
+   "cue": "Final Chorus|4|0"
+  },
+  {
+   "id": "S11.6",
+   "cue": "Final Chorus|5|0"
+  },
+  {
+   "id": "S11.6a",
+   "cue": "bar:85",
+   "insert": {
+    "picture": "The montage again, a new lead every two counts, her hand the only thing that holds",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): 'anymore' held for a bar and a half"
+  },
+  {
+   "id": "S11.7",
+   "cue": "Final Chorus|6|0",
+   "snap": "beat"
+  },
+  {
+   "id": "S11.7a",
+   "cue": "bar:87",
+   "insert": {
+    "picture": "Wide: the floor in unison, every couple the same couple, as the choir holds 'anymore'",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): the held 'anymore' before the last whisper"
+  },
+  {
+   "id": "S11.8",
+   "cue": "Final Chorus|7|0",
+   "snap": "beat_before"
+  },
+  {
+   "id": "S12.1",
+   "cue": "Outro|0|0",
+   "note": "conformed: Suno sings both 'Sugar... push's inside bar 89 (very quiet in the draft; the human is repainting them), so S12.1 takes both"
+  },
+  {
+   "id": "S12.2",
+   "cue": "bar:90",
+   "note": "conformed: from bar 90, after the second 'push': she anchors at the end of the slot"
+  },
+  {
+   "id": "S12.2a",
+   "cue": "Outro|1|0",
+   "snap": "beat",
+   "insert": {
+    "picture": "Her hand in the lead's, close: his face changes on every beat above it",
+    "overlay": "—",
+    "undercurrent": "—"
+   },
+   "note": "insert (M2): Suno sings 'The faces change' twice in the outro (AI changes 4)"
+  },
+  {
+   "id": "S12.3",
+   "cue": "Outro|2|0",
+   "snap": "beat",
+   "note": "the freeze runs to the end of the music (8.8 s), with the last 'Rotate.' near its end",
+   "marks": [
+    {
+     "what": "'Rotate.'",
+     "cue": "event:rotate:2"
+    }
+   ]
+  },
+  {
+   "id": "S12.4",
+   "cue": "event:music_end",
+   "snap": "none",
+   "note": "end card after the music: 'Derived from' credits and the disclosure; its length is set by reading time at M7"
+  }
+ ]
+}
