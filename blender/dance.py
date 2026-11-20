@@ -1,4 +1,6 @@
-"""M3 dance rig: West Coast Swing dancers on the beat grid, in config/world.json's frame (decisions 8).
+"""M3 dance rig: West Coast Swing dancers on the beat grid, in config/world.json's frame (decisions 8). Second pass
+(human interventions 9, decisions 12): the connection drives the dance (blender/dance_steps.py simulates it); this
+file poses the library rigs from the simulated centres of mass and the feet derived from them.
 
 API (for the lead agent, to put the dancers into the ballroom without resetting it):
     import sys; sys.path.insert(0, "blender"); import dance
@@ -8,16 +10,25 @@ API (for the lead agent, to put the dancers into the ballroom without resetting 
   into_current: add to the open scene (True) or a new empty one. Returns a dict: the collection, the frame range,
   each person's rig and role, the Follow's and her partner's track per frame (for cameras), the check numbers and
   the joints per frame (for pose guides). Frames are song frames at 30 fps (frame = round(seconds x 30); world.json
-  "time"); the scene's frame range is widened to cover them, nothing else in the scene is touched.
+  "time"); the scene's frame range is widened to cover them, nothing else in the scene is touched. Any frame can be
+  solved alone: the physics runs once per call over the whole plan (to bar 31 plus two bars, whatever the span), so
+  the same frame comes out the same from any span (deterministic: config/seeds.json through named streams).
 
 CLI (a plain floor with the lane marks, the cameras, previews, guides, checks):
     blender -b --factory-startup --python blender/dance.py -- --span chorus1 [--what solve,preview,guides,stills]
-  --span: a name in config/dance.json "spans" (rotation1, chorus1) or "bar_a:bar_b".
+  --span: a name in config/dance.json "spans" (verse1, rotation1, chorus1) or "bar_a:bar_b".
   Writes renders/m3/dance/<span>/: preview frames per camera, guides/<kind>/ (depth PNGs; pose joints and camera
-  as npz for blender/dance_post.py, which draws the OpenPose skeletons, makes the MP4s and the contact sheets),
-  checks.json, plan.txt.
-Choreography: blender/dance_steps.py; posing: blender/dance_body.py. Seeds: config/seeds.json main 41 through the
-named streams in dance_steps.py (m3_dance_style, m3_dance_class_lane<i>_seg<k>, m3_dance_restart_<k>).
+  as npz for blender/dance_post.py, which draws the OpenPose skeletons, makes the MP4s, the contact sheets and the
+  plots), checks.json, plan.txt, steps.json (every step's landing against its count), connection.npz (the main
+  couple's partner distance, rest distance and spring force over the whole plan).
+Posing per frame: the pelvis is the simulated CoM plus the hips' sway toward the standing foot and the hips' twist
+(contra-body in the chest); the lean is away from the partner, from the connection's stretch (counter-leaning in
+the stretch, into the compression); the hands meet where his steady frame (his arm a little less extended than hers
+until the full stretch) and her arm span the distance, or, in the whip's closed position, his right hand on her back
+and her left on his arm; turning steps pivot on the ball; free arms hang, swing or are styled (the follow's sweep,
+a hand at the hip; the lead's hand at his waist).
+Choreography and physics: blender/dance_steps.py; posing helpers: blender/dance_body.py. Seeds: config/seeds.json
+main 41 through the named streams listed in dance_steps.py.
 """
 import argparse
 import json
@@ -72,6 +83,7 @@ class Dancer:
         self.hip_rel = {s: self.body.rinv[DB.bn("Hips")] @ self.body.rest[DB.bn(f"{s}UpLeg")] for s in ("Left", "Right")}
         self.kp = []
         self.state = {}
+        self.plan = None
 
     # feet ----------------------------------------------------------------
     def foot_pose(self, side, ref, fyaw, pitch, lift):
@@ -102,17 +114,42 @@ class Dancer:
         lean = float(tr.lean(t)[0])
         pel = tr.pelvis(t)
         dip = tr.dip_at(t, tr.style["dip"], Bc["dip_tau"])
+        twist = float(tr.twist(t)) if hasattr(tr, "twist") else 0.0
         f = Vector((math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0))
         l = Vector((-f.y, f.x, 0))
+        # the lean is away from the partner (counter-balance in the stretch, into the compression); alone, back
+        # from the facing
+        away = -f
+        if partner_xy is not None:
+            dd = Vector((pel[0] - partner_xy[0], pel[1] - partner_xy[1], 0))
+            if dd.length > 0.05:
+                away = dd.normalized()
+        lax = Z.cross(away).normalized()
         feet = {}
         self.state["feet"] = {}
         for s, F in (("Left", "L"), ("Right", "R")):
             ref, fyaw, pitch, lift, planted, key = tr.foot_at(F, t)
+            if planted and getattr(key, "pivot", False):
+                # a turning step pivots on the ball: keep the ball where it landed
+                y0 = float(tr.yaw(key.t)[0]) + key.yaw_rel
+                Fd = self.dims["feet"][s]
+                bl = Fd["ball"] - Fd["ref"]
+                R0 = Matrix.Rotation(math.radians(y0 + 90.0), 3, "Z")
+                R1 = Matrix.Rotation(math.radians(fyaw + 90.0), 3, "Z")
+                ball = v3(ref) + R0 @ bl
+                q = ball - R1 @ bl
+                ref = (q.x, q.y)
+                pitch = max(pitch, 8.0)
             feet[s] = self.foot_pose(s, ref, fyaw, pitch, lift)
             self.state["feet"][s] = (planted, key, feet[s][0].copy())
-        # hips: the pelvis carries a third of the lean; as high as both legs reach (soft knees), dipping after steps
-        lp = 0.35 * lean
-        R3 = Quaternion(l, -math.radians(lp)).to_matrix() @ Matrix.Rotation(math.radians(yaw + 90.0), 3, "Z")
+        # hips: the pelvis carries a third of the lean and the hips' twist; as high as both legs reach (soft
+        # knees), dipping after steps
+        # the stretch's counter-lean is carried by the legs (the feet ahead of the hips) and the pelvis; the chest
+        # stays about over the hips (she sits back into it, the shoulders don't go back); into a compression, a
+        # little forward through the spine
+        lp = (0.4 if lean > 0 else 0.35) * lean
+        lsp = -0.55 * lean if lean > 0 else 0.65 * lean
+        R3 = Quaternion(lax, math.radians(lp)).to_matrix() @ Matrix.Rotation(math.radians(yaw + twist + 90.0), 3, "Z")
         rh = B.rest[DB.bn("Hips")]
         z0 = rh.translation.z - Bc["knee_drop"] - dip
         M = (R3 @ rh.to_3x3()).to_4x4()
@@ -138,7 +175,8 @@ class Dancer:
                 a = (a + 180) % 360 - 180
                 tw = clamp(a, -50, 50) * 0.45
         for b, kl, kt in (("Spine", 0.3, 0.3), ("Spine1", 0.35, 0.35), ("Spine2", 0.35, 0.35)):
-            q = Quaternion(Z, math.radians(tw * kt)) @ Quaternion(l, -math.radians(0.65 * lean * kl))
+            # the chest turns toward the partner and against the hips' twist (contra-body)
+            q = Quaternion(Z, math.radians(tw * kt - twist * kt * 1.25)) @ Quaternion(lax, math.radians(lsp * kl))
             B.turn(b, q)
         # legs
         for s in ("Left", "Right"):
@@ -176,18 +214,43 @@ class Dancer:
             n = low[2].lerp(hi[2], r).normalized()
             pole = S + sg * l * (0.15 + 0.3 * r) - Z * (0.4 - 0.45 * r) - f * 0.2 * (1 - r)
             return P, y, n, pole
+        style, amt = self.plan.arm_style_at(self.track, t) if self.plan is not None else (None, 0.0)
         if partnered and self.role == "follow":
-            # styled: forearm forward at the waist, palm down (the free arm in a pass)
-            P = Ph + sg * (hw + 0.02 * u) * l + (0.16 + 0.06 * u) * f + (0.05 + 0.05 * u) * Z
-            y = (f + sg * 0.3 * l - 0.15 * Z).normalized()
-            n = (-Z * 0.8 - sg * l * 0.3).normalized()
-            pole = S + sg * l * 0.28 - Z * 0.35 - f * 0.15
-            return P, y, n, pole
+            # the free arm in a pass or a turn: forearm forward at the waist, palm down; styled, it sweeps out to
+            # the side and up (the Follow's, highest)
+            P0 = Ph + sg * (hw + 0.02 * u) * l + (0.16 + 0.06 * u) * f + (0.05 + 0.05 * u) * Z
+            y0 = (f + sg * 0.3 * l - 0.15 * Z).normalized()
+            n0 = (-Z * 0.8 - sg * l * 0.3).normalized()
+            pole0 = S + sg * l * 0.28 - Z * 0.35 - f * 0.15
+            if style == "sweep" and amt > 0:
+                hgt = -0.24 + 0.16 * min(1.0, amt)
+                P1 = S + sg * 0.36 * l + 0.20 * f + hgt * Z
+                y1 = (sg * l * 0.9 + 0.25 * f + 0.25 * Z * min(1.0, amt)).normalized()
+                n1 = (-Z * 0.85 + 0.3 * f).normalized()
+                pole1 = S + sg * l * 0.15 - Z * 0.30 - f * 0.25
+                e = min(1.0, amt / max(amt, 1e-6)) * DS.smooth(amt / 0.6)
+                return P0.lerp(P1, e), y0.lerp(y1, e).normalized(), n0.lerp(n1, e).normalized(), pole0.lerp(pole1, e)
+            if style == "hip" and amt > 0:
+                P1 = Ph + sg * (hw - 0.03) * l + 0.02 * f + 0.06 * Z
+                y1 = (-Z * 0.6 - f * 0.5 + sg * 0.1 * l).normalized()
+                n1 = (-sg * l).normalized()
+                pole1 = S + sg * l * 0.35 - Z * 0.2 - f * 0.25
+                e = DS.smooth(amt)
+                return P0.lerp(P1, e), y0.lerp(y1, e).normalized(), n0.lerp(n1, e).normalized(), pole0.lerp(pole1, e)
+            return P0, y0, n0, pole0
         if partnered:
             P = Ph + sg * hw * l + 0.14 * f + 0.02 * Z
             y = (f * 0.6 - Z * 0.7 + sg * 0.15 * l).normalized()
             n = (-sg * l * 0.8 - Z * 0.2).normalized()
             pole = S + sg * l * 0.2 - Z * 0.4 - f * 0.25
+            if style == "waist" and amt > 0:
+                # the lead's free hand at his waist, in front, the elbow bent
+                P1 = Ph + sg * 0.15 * l + 0.25 * f + 0.15 * Z
+                y1 = (-sg * l * 0.8 + 0.3 * f).normalized()
+                n1 = (-f * 0.7 - Z * 0.3).normalized()
+                pole1 = S + sg * l * 0.25 - Z * 0.35 - f * 0.1
+                e = DS.smooth(amt)
+                return P.lerp(P1, e), y.lerp(y1, e).normalized(), n.lerp(n1, e).normalized(), pole.lerp(pole1, e)
             return P, y, n, pole
         # relaxed, swinging against the legs when walking
         sw = 0.0
@@ -211,11 +274,12 @@ class Dancer:
         ah = B.head(f"{side}Arm")
         Lm = self.dims["arm"]
         ratio = (P - ah).length / Lm
-        kx = clamp((ratio - 0.78) / 0.2, 0, 1)
+        # a far hand draws the shoulder blade (and the arm) forward toward it, up to 18 degrees
+        kx = clamp((ratio - 0.72) / 0.22, 0, 1)
         if kx > 0:
             v0, v1 = ah - shb, P - shb
             q = v0.rotation_difference(v1)
-            ang = min(q.angle * 0.35 * kx, math.radians(13))
+            ang = min(q.angle * 0.5 * kx, math.radians(18))
             if q.angle > 1e-4:
                 B.turn(f"{side}Shoulder", Quaternion(q.axis, ang))
         W = P - y * 0.05 - n * 0.018
@@ -276,11 +340,21 @@ class Floor:
         # local rigs first (their sizes set the couples' distances), then the plan
         tmp = {}
         dims = {}
+        self.arms = {}
         for p in people:
             c, rig = DB.local_copy(self.lib[p], f"fig{p:02d}", self.coll)
             tmp[p] = (c, rig)
+            # the library's arms are short: corrected to adult-average proportions on the local copy
+            b0 = DB.Body(rig)
+            before = (DB.arm_length(b0), b0.len[DB.bn("LeftArm")], b0.len[DB.bn("LeftForeArm")])
+            scale = DB.scale_arms(rig, b0, cfg["body"]["arm_proportions"])
             body = DB.Body(rig)
             dims[p] = DB.measure(c, rig, body)
+            self.arms[p] = {"height_m": round(dims[p]["height"], 3),
+                            "arm_before_m": round(before[0], 3), "arm_after_m": round(dims[p]["arm"], 3),
+                            "upper_before_m": round(before[1], 3), "upper_after_m": round(dims[p]["upper_arm"], 3),
+                            "forearm_before_m": round(before[2], 3), "forearm_after_m": round(dims[p]["forearm"], 3),
+                            "scale_upper": scale[DB.bn("LeftArm")], "scale_forearm": scale[DB.bn("LeftForeArm")]}
         self.plan = DS.Plan(cfg, self.grid, dims=dims, end_beat=self.b1 + 4)
         self.dancers = {}
         keep = self._who(lanes)
@@ -300,6 +374,10 @@ class Floor:
                 bpy.data.collections.remove(c)
         self.couple_of = {}
         self.report = {"frames": 0}
+        self._h = {}
+        self.closed_hands = set()
+        for d in self.dancers.values():
+            d.plan = self.plan
 
     def label(self, name):
         cast = self.cfg["cast"]
@@ -338,22 +416,72 @@ class Floor:
         tg = {}          # (dancer, side) -> list of (w, P, y, n, pole)
         conn = []
         both = {}
+        closed_w = {}
         for L in links:
-            both.setdefault((L.lead, L.follow), []).append(L)
+            if L.kind == "hand":
+                both.setdefault((L.lead, L.follow), []).append(L)
+            else:
+                closed_w[(L.lead, L.follow)] = DS.smoother(float(L.w(t)[0]))
         g = self.cfg["geometry"]
         Bc = self.cfg["body"]
+        closed_hands = set()
         for L in links:
             ld, fd = D[L.lead], D[L.follow]
             w = DS.smoother(float(L.w(t)[0]))
+            if L.kind == "closed":
+                # the hands go to the closed position once she is close (the physics closes from count 2)
+                w = DS.smoother((float(L.w(t)[0]) - 0.4) / 0.6)
+                if w <= 1e-3:
+                    continue
+                # the whip's closed position: his right hand on her back at the left shoulder blade, her left hand on
+                # his right upper arm
+                ff, fl = fd.state["f"], fd.state["l"]
+                lf, ll = ld.state["f"], ld.state["l"]
+                bk = fd.body.head("Spine2")
+                Pl = bk - ff * (0.115 + 0.02 * fd.dims.get("hip_w", 0.2)) + fl * 0.06 - Z * 0.03
+                yl = (fl * 0.75 + Z * 0.35 - ff * 0.1).normalized()
+                nl = ff.copy()
+                Sl = ld.body.head("RightArm")
+                poll = Sl - ll * 0.35 - Z * 0.25 + lf * 0.1
+                sh = ld.body.head("RightArm")
+                Pf = sh - ll * 0.06 - Z * 0.07 + lf * 0.02
+                yf = (-ll * 0.2 + Z * 0.5 + lf * 0.6).normalized()
+                nf = (sh - ll * 0.0 - Pf).normalized() if (sh - Pf).length > 1e-4 else -lf
+                nf = (-ll * 0.8 - lf * 0.2).normalized()
+                Sf = fd.body.head("LeftArm")
+                polf = Sf + fl * 0.3 - Z * 0.3 - ff * 0.05
+                for Sx, Rx, PP in ((Sl, ld.dims["arm"], "l"), (Sf, fd.dims["arm"], "f")):
+                    tgt = Pl if PP == "l" else Pf
+                    dd = tgt - Sx
+                    if dd.length > Bc["reach_clamp"] * Rx:
+                        tgt = Sx + dd * (Bc["reach_clamp"] * Rx / dd.length)
+                    if PP == "l":
+                        Pl = tgt
+                    else:
+                        Pf = tgt
+                tg.setdefault((L.lead, "Right"), []).append((w, Pl, yl, nl, poll))
+                tg.setdefault((L.follow, "Left"), []).append((w, Pf, yf, nf, polf))
+                if w > 0.3:
+                    closed_hands.add((L.lead, "Right"))
+                    closed_hands.add((L.follow, "Left"))
+                conn.append((L, w))
+                continue
             r = DS.smooth(float(L.r(t)[0]))
             Sl, Sf = ld.body.head(f"{L.lside}Arm"), fd.body.head(f"{L.fside}Arm")
-            h = 0.5 * (ld.dims["hips_z"] + fd.dims["hips_z"]) + g["conn_above_hips"]
+            key = (ld.track.person, fd.track.person)
+            if key not in self._h:
+                self._h[key] = DS.distances(ld.dims, fd.dims, self.cfg)["h"]
+            h = self._h[key]
             Rl, Rf = ld.dims["arm"], fd.dims["arm"]
+            # where the two arms meet: his frame steady (his arm a little less extended than hers), so her arm shows
+            # most of the stretch and the compression
+            dpl = math.hypot(Sf.x - Sl.x, Sf.y - Sl.y)
+            kap = Bc["lead_arm_share"] + (1 - Bc["lead_arm_share"]) * DS.smooth((dpl - 0.55) / 0.35)
             lo, hi = 0.0, 1.0
             for _ in range(24):
                 s = (lo + hi) / 2
                 C = Vector((Sl.x + s * (Sf.x - Sl.x), Sl.y + s * (Sf.y - Sl.y), h))
-                if (C - Sl).length / Rl > (C - Sf).length / Rf:
+                if (C - Sl).length / Rl > kap * (C - Sf).length / Rf:
                     hi = s
                 else:
                     lo = s
@@ -370,12 +498,24 @@ class Floor:
                     perp = off - ax * off.dot(ax)
                     if perp.length > 1e-6:
                         C = C - perp.normalized() * min(Bc["two_hand_inset"], perp.length)
+            cw = closed_w.get((L.lead, L.follow), 0.0) if L.lside == "Left" else 0.0
+            if cw > 0:
+                # closed position: the joined hands (his left, her right) up at her shoulder, out to his left
+                Cc = (Sl + Sf) / 2 + ld.state["l"] * 0.12
+                Cc.z = Sf.z - 0.02
+                C = C.lerp(Cc, cw)
             if r > 0:
                 top = fd.body.tail("Head")
                 hc = fd.body.mid("Head")
                 k = 0.22
                 Cr = Vector((hc.x + k * (Sl.x - hc.x), hc.y + k * (Sl.y - hc.y), top.z + 0.11))
                 C = C.lerp(Cr, r)
+            # within both arms' reach: a raised hand points toward her head as far as his arm goes while she is
+            # still on her way; when they are too far apart for both, the hands part (the checks count it)
+            for Sx, Rx in ((Sl, Rl), (Sf, Rf)):
+                dd = C - Sx
+                if dd.length > Bc["reach_clamp"] * Rx:
+                    C = Sx + dd * (Bc["reach_clamp"] * Rx / dd.length)
             po = Bc["palm_offset"]
             Pl, Pf = C - dvec * po, C + dvec * po
             nl = (Z + 0.35 * dvec).lerp(-Z + 0.2 * dvec, r).normalized()
@@ -384,8 +524,9 @@ class Floor:
             nf = (-nl).normalized()
             sgl = 1.0 if L.lside == "Left" else -1.0
             sgf = 1.0 if L.fside == "Left" else -1.0
-            poll = Sl + ld.state["l"] * sgl * (0.3 + 0.15 * r) - Z * (0.35 - 0.3 * r) - dvec * (0.06 - 0.12 * r)
-            polf = Sf + fd.state["l"] * sgf * (0.3 + 0.05 * r) - Z * (0.35 - 0.45 * r) + dvec * (0.06 - 0.1 * r)
+            # elbows down, a little out and in front of the body (an open frame); up and out under a raised hand
+            poll = Sl + ld.state["l"] * sgl * (0.22 + 0.2 * r) - Z * (0.35 - 0.3 * r) + dvec * (0.12 - 0.06 * r)
+            polf = Sf + fd.state["l"] * sgf * (0.22 + 0.1 * r) - Z * (0.35 - 0.45 * r) - dvec * (0.12 - 0.12 * r)
             tg.setdefault((L.lead, L.lside), []).append((w, Pl, yl, nl, poll))
             tg.setdefault((L.follow, L.fside), []).append((w, Pf, yf, nf, polf))
             conn.append((L, w))
@@ -408,7 +549,20 @@ class Floor:
                     pole = fpole.lerp(cpole, w)
                 else:
                     Pt, y, n, pole = fP, fy, fn, fpole
+                if w < 0.5 and partner.get(name) in D:
+                    # a free hand keeps clear of the partner's torso (styling through a turn, the free arm in a pass)
+                    pb = D[partner.get(name)].body
+                    a0, a1 = pb.head("Hips"), pb.head("Neck")
+                    ax = a1 - a0
+                    u_ = max(0.0, min(1.0, (Pt - a0).dot(ax) / max(ax.length_squared, 1e-9)))
+                    q = a0 + ax * u_
+                    dh = Vector((Pt.x - q.x, Pt.y - q.y, 0.0))
+                    clr = Bc["free_clear"]
+                    if dh.length < clr:
+                        dirn = dh.normalized() if dh.length > 1e-4 else d.state["l"] * (1 if s == "Left" else -1)
+                        Pt = Pt + dirn * (clr - dh.length)
                 ratios[(name, s)] = (d.arm(s, Pt, y, n, pole), w)
+        self.closed_hands = closed_hands
         # heads
         for name, d in D.items():
             tr = d.track
@@ -457,10 +611,14 @@ class Floor:
                     planted, key, _ = d.state["feet"][s]
                     ank = d.body.head(f"{s}Foot")
                     ball = d.body.head(f"{s}ToeBase")
+                    if getattr(key, "pivot", False):
+                        # a pivot turns on the ball's contact with the floor (the toe bone's head sits above it)
+                        Rr = d.body.M(f"{s}Foot").to_3x3() @ d.body.rest[DB.bn(f"{s}Foot")].to_3x3().inverted()
+                        ball = ball - Rr @ Vector((0.0, 0.0, d.body.rest[DB.bn(f"{s}ToeBase")].translation.z))
                     foot_hist[name][s].append((f, planted, id(key), key, ank.copy(), ball.copy()))
             # hands at the connection
             for L, w in conn:
-                if w < 0.999:
+                if w < 0.999 or L.kind == "closed":
                     continue
                 ld, fd = D[L.lead], D[L.follow]
                 dist = (ld.body.palm_point(L.lside) - fd.body.palm_point(L.fside)).length
@@ -508,7 +666,7 @@ class Floor:
                         T["clip"] += 1
                     if pen > T["max"]:
                         T["max"], T["at"] = round(pen, 4), f"{name} {s} {kind} frame {f}"
-                if pn:
+                if pn and (name, s) not in self.closed_hands:
                     hits = DB.sphere_hits(sph, parts[pn], D[pn].body)
                     for pt, (pen, kind) in hits.items():
                         T = R["contact"].setdefault(f"partner {pt}", {"n": 0, "clip": 0, "max": 0.0, "at": ""})
@@ -542,7 +700,7 @@ class Floor:
         for i, a in enumerate(names):
             ta = DB.capsules(D[a].body, D[a].dims)["torso"]
             for b in names[i + 1:]:
-                if partner.get(a) == b:
+                if partner.get(a) == b or self._couple(a, b, f / self.fps):
                     continue
                 tb = DB.capsules(D[b].body, D[b].dims)["torso"]
                 dist = DB.seg_dist(np.array(ta[0]), np.array(ta[1]), np.array(tb[0]), np.array(tb[1])) - 0.24
@@ -550,9 +708,21 @@ class Floor:
                     mind = (dist, f"{a}/{b} frame {f}")
         R["clearance"].append(mind)
 
+    def _couple(self, a, b, t):
+        """Are a and b partners at time t by the plan's schedule (hands held or not, e.g. in a free spin)?"""
+        P = self.plan
+        for x, y in ((a, b), (b, a)):
+            tr = P.tracks[x]
+            if tr.role == "follow":
+                for ta, tb, ld in tr.partners:
+                    if ta <= t < tb and ld == y:
+                        return True
+        return False
+
     def _feet_report(self, hist):
-        """Foot speed while planted (ankle and ball, horizontal, m/s, frame to frame on the same plant), and each
-        step's landing frame against its count (the frame where the solved ankle first reaches its plant)."""
+        """Foot speed while planted (ankle and ball, horizontal and vertical, m/s, frame to frame on the same plant;
+        on a pivoting step the ball only, since the foot turns on it), and the timing: every step's designed landing
+        against its count on the grid (ms, per role), and the solved landing frame against the designed time."""
         R = self.report
         sp = []
         worst = (0.0, "")
@@ -561,20 +731,20 @@ class Floor:
             for s, rows in H.items():
                 for (f0, p0, k0, key0, a0, b0), (f1, p1, k1, key1, a1, b1) in zip(rows, rows[1:]):
                     if p0 and p1 and k0 == k1:
-                        v = max(math.hypot(a1.x - a0.x, a1.y - a0.y), math.hypot(b1.x - b0.x, b1.y - b0.y)) * self.fps
-                        vz = abs(a1.z - a0.z) * self.fps
+                        vb = math.hypot(b1.x - b0.x, b1.y - b0.y) * self.fps
+                        va = math.hypot(a1.x - a0.x, a1.y - a0.y) * self.fps
+                        v = vb if getattr(key1, "pivot", False) else max(va, vb)
+                        vz = abs((b1.z if getattr(key1, "pivot", False) else a1.z) -
+                                 (b0.z if getattr(key1, "pivot", False) else a0.z)) * self.fps
                         sp.append(max(v, vz))
                         if max(v, vz) > worst[0]:
                             worst = (max(v, vz), f"{name} {s} frame {f1}")
-                # landings: per key that lands inside the span
                 seen = {}
                 for f, planted, kid, key, a, b in rows:
                     if planted and kid not in seen:
                         seen[kid] = (f, key)
                 for kid, (f, key) in seen.items():
-                    if key.kind in ("start", "hold") or not (self.t0 + 0.02 < key.t < self.t1 - 0.02):
-                        continue
-                    if key.kind == "mark" and key.lift == 0.0:
+                    if key.kind in ("start", "hold", "kick") or not (self.t0 + 0.02 < key.t < self.t1 - 0.02):
                         continue
                     land.append((f - key.t * self.fps, name, s, key.label, key.kind, f))
         sp = np.array(sp) if sp else np.zeros(1)
@@ -582,17 +752,134 @@ class Floor:
                       "p99_mm_s": round(float(np.percentile(sp, 99)) * 1000, 2),
                       "max_mm_s": round(float(sp.max()) * 1000, 2), "max_at": worst[1]}
         dl = np.array([x[0] for x in land]) if land else np.zeros(1)
-        R["land"] = {"steps": len(land), "max_abs_frames": round(float(np.abs(dl).max()), 3),
-                     "mean_frames": round(float(dl.mean()), 3),
-                     "within_1_frame": int((np.abs(dl) <= 1.0 + 1e-6).sum()),
-                     "worst": [list(map(str, x)) for x in sorted(land, key=lambda x: -abs(x[0]))[:3]]}
+        R["land_solved"] = {"steps": len(land), "min_frames": round(float(dl.min()), 3),
+                            "max_frames": round(float(dl.max()), 3),
+                            "_what": "solved landing frame minus the designed landing time x 30: the frame that first "
+                                     "shows the plant (0 to 1 by design)"}
+        R["timing"] = self._timing()
+
+    def _timing(self):
+        """Designed landing time minus the count's time on the grid (ms), for every step on a whole count in the span
+        (taps and kicks left out; the "&"s against config swing reported apart), per role and per dancer."""
+        P = self.plan
+        rows = []
+        for name, d in self.dancers.items():
+            tr = d.track
+            if tr.role not in ("lead", "follow"):
+                continue
+            for f in ("L", "R"):
+                for k in tr.feet[f]:
+                    if k.t_nom is None or k.kind in ("start", "kick", "tap") or not (self.t0 <= k.t < self.t1):
+                        continue
+                    rows.append({"dancer": name, "label": self.label(name), "role": tr.role, "count": k.label,
+                                 "kind": k.kind, "t": round(k.t, 4), "t_count": round(k.t_nom, 4),
+                                 "ms": round((k.t - k.t_nom) * 1000, 1), "and": k.label.startswith("&")})
+        self.steps_rows = rows
+        out = {}
+        for role in ("lead", "follow"):
+            v = np.array([r["ms"] for r in rows if r["role"] == role and not r["and"]])
+            if not len(v):
+                continue
+            out[role] = {"steps": int(len(v)), "median_ms": round(float(np.median(v)), 1),
+                         "iqr_ms": [round(float(x), 1) for x in np.percentile(v, [25, 75])],
+                         "p5_p95_ms": [round(float(x), 1) for x in np.percentile(v, [5, 95])],
+                         "sd_ms": round(float(v.std()), 1)}
+            va = np.array([r["ms"] for r in rows if r["role"] == role and r["and"]])
+            if len(va):
+                out[role]["and_median_ms_vs_config_swing"] = round(float(np.median(va)), 1)
+        per = {}
+        for r in rows:
+            if not r["and"]:
+                per.setdefault(r["dancer"], []).append(r["ms"])
+        out["per_dancer_median_ms"] = {f"{k} ({self.label(k)})": round(float(np.median(v)), 1) for k, v in per.items()}
+        return out
+
+    def dynamics_report(self):
+        """Per dancer in the span: the peak spring force on a follow (m/s², per unit of her mass), the peak CoM
+        acceleration (m/s²) and jerk (m/s³), with when and in what; the jerk is the check that nothing snaps (the
+        first pass's rails and the second pass's hard-limit spike would both show here)."""
+        P = self.plan
+        out = {}
+        worst = {"force": (0, ""), "acc": (0, ""), "jerk": (0, "")}
+        for name in self.dancers:
+            dy = P.dyn[name]
+            n = len(dy["acc"])
+            ts = P.dyn_t0 + P.dyn_dt * np.arange(n)
+            m = (ts >= self.t0) & (ts < self.t1)
+            if not m.any():
+                continue
+            row = {}
+            for k in ("force", "acc", "jerk"):
+                v = dy[k][m]
+                i = int(np.argmax(v))
+                t = float(ts[m][i])
+                tr = P.tracks[name]
+                pat = next((f"{DS.NAMES[nm]} beat {b0}" for b0, nm, nn in tr.patterns if P.T(b0) <= t < P.T(b0 + nn)),
+                           "between patterns")
+                row[k] = [round(float(v[i]), 2), round(float(np.percentile(v, 99)), 2)]
+                if v[i] > worst[k][0]:
+                    worst[k] = (round(float(v[i]), 2), f"{name} ({self.label(name)}) at {t:.2f} s, {pat}")
+            out[f"{name} ({self.label(name)})"] = row
+        return {"_what": "per dancer: [peak, p99] of the spring force on her (follows), the CoM acceleration and jerk; "
+                         "force and acceleration m/s², jerk m/s³",
+                "worst": {k: list(v) for k, v in worst.items()}, "per_dancer": out}
+
+    def connection_report(self):
+        """Per pattern danced in the span: the partner distance at its stretch point (count 1: the most in the half
+        beat around it) and at its compression point (count 4 in the sugar push family; the pass point in a pass;
+        closed position in the whip), against the pairing's rest distance N (m)."""
+        P = self.plan
+        sim = P.sim
+        ts = P.sim_t0 + P.sim_h * np.arange(P.sim_n)
+        rows = []
+        for c in P.couples:
+            for ins in c.instances:
+                if not (self.t0 - 0.05 <= ins["t0"] and ins["t1"] <= self.t1 + 2.0):
+                    continue
+                if ins["follow"] not in self.dancers or ins["lead"] not in self.dancers:
+                    continue
+                i = P.tracks[ins["follow"]].idx
+                m1 = (ts >= ins["t_stretch"] - 0.15) & (ts <= ins["t_stretch"] + 0.35)
+                m2 = (ts >= ins["t_comp"] - 0.35) & (ts <= ins["t_comp"] + 0.4)
+                d1 = sim["D"][i, m1]
+                d2 = sim["D"][i, m2]
+                d2 = d2[d2 > 0]
+                if not len(d1) or not len(d2):
+                    continue
+                Nn = float(sim["N"][i, m1].max())
+                rows.append({"pattern": ins["name"], "b0": ins["b0"], "follow": ins["follow"], "lead": ins["lead"],
+                             "main": ins["follow"] == P.main_follow, "N": round(Nn, 3),
+                             "d_stretch": round(float(d1.max()), 3), "stretch": round(float(d1.max()) - Nn, 3),
+                             "d_comp": round(float(d2.min()), 3), "compression": round(Nn - float(d2.min()), 3),
+                             "stretch_at": ins["stretch"], "comp_at": ins["comp"]})
+        out = {"_what": self.connection_report.__doc__.split("\n")[0], "instances": rows, "by_pattern": {}}
+        for nm in sorted({r["pattern"] for r in rows}):
+            v = [r for r in rows if r["pattern"] == nm]
+            st = np.array([r["stretch"] for r in v])
+            cp = np.array([r["compression"] for r in v])
+            out["by_pattern"][nm] = {"n": len(v), "stretch_median_m": round(float(np.median(st)), 3),
+                                     "stretch_range_m": [round(float(st.min()), 3), round(float(st.max()), 3)],
+                                     "compression_median_m": round(float(np.median(cp)), 3),
+                                     "compression_range_m": [round(float(cp.min()), 3), round(float(cp.max()), 3)],
+                                     "main_couple": [(r["b0"], r["stretch"], r["compression"]) for r in v if r["main"]]}
+        hard = sim["hard"]
+        span = (ts >= self.t0) & (ts < self.t1)
+        out["hard_limit_s"] = {"arms_reach": round(float((hard[:, span] == 1).sum()) / DS.SIM_HZ, 2),
+                               "bodies": round(float((hard[:, span] == 2).sum()) / DS.SIM_HZ, 2),
+                               "_what": "follow-seconds in the span with the arms at full reach or the bodies at their "
+                                        "closest (the stiff limits engaged), all couples"}
+        return out
 
     def summary(self):
         R = self.report
         out = {"frames": R["frames"], "people": R["people"], "solve_s": R.get("solve_s")}
         if R.get("skate"):
             out["feet_planted_speed"] = R["skate"]
-            out["steps_on_beat"] = R["land"]
+            out["timing"] = R["timing"]
+            out["landing_frames"] = R["land_solved"]
+        out["connection"] = self.connection_report()
+        out["dynamics"] = self.dynamics_report()
+        out["arms"] = {f"fig {p}": v for p, v in sorted(self.arms.items())}
         pal = {}
         allp = []
         for k, rows in R.get("palms", {}).items():
@@ -720,6 +1007,34 @@ def stage(world):
     fill.rotation_euler = (math.radians(-60), 0, math.radians(150))
     col.objects.link(fill)
     return col
+
+
+def write_connection(fl, path):
+    """The main couple's connection over the whole plan (120 Hz): partner distance, rest distance N, the spring
+    force along the line to her lead (+ pulls her in), connected weight, partner name, the beat grid and the
+    patterns, for the review plot (blender/dance_post.py conn)."""
+    P = fl.plan
+    sim = P.sim
+    F = P.tracks[P.main_follow]
+    i = F.idx
+    step = max(1, DS.SIM_HZ // 120)
+    sl = slice(0, P.sim_n, step)
+    ts = P.sim_t0 + P.sim_h * np.arange(P.sim_n)[sl]
+    j = sim["partner"][i, sl]
+    X = sim["X"][i, sl]
+    L = sim["X"][np.where(j >= 0, j, i), np.arange(P.sim_n)[sl]]
+    dv = L - X
+    dn = np.linalg.norm(dv, axis=1)
+    ehat = dv / np.maximum(dn, 1e-6)[:, None]
+    fr = np.sum(sim["F"][i, sl] * ehat, 1)
+    plan_d = np.linalg.norm(sim["P"][i, sl] - sim["P"][np.where(j >= 0, j, i), np.arange(P.sim_n)[sl]], axis=1)
+    names = [fl.label(sim["names"][k]) if k >= 0 else "" for k in j]
+    pats = [(b0, nm, n) for b0, nm, n in F.patterns]
+    np.savez_compressed(path, t=ts, d=sim["D"][i, sl], N=sim["N"][i, sl], force=fr, wc=sim["wc"][i, sl],
+                        plan_d=plan_d, partner=np.array(names), beats=P.grid.t, count8=P.grid.count8,
+                        bar=P.grid.bar, bib=P.grid.bib, pat_b0=np.array([p[0] for p in pats]),
+                        pat_name=np.array([p[1] for p in pats]), pat_n=np.array([p[2] for p in pats]),
+                        follow=fl.label(P.main_follow))
 
 
 def look_rot(loc, target):
@@ -911,10 +1226,10 @@ def labels(fl, cams, cfg, out):
         bi = int(math.floor(tb))
         frac = tb - bi
         lab = "walking" if P.partner_at(F, t) is None else ""
-        for b0, name in pats:
-            if b0 <= bi < b0 + 6:
+        for b0, name, nn in pats:
+            if b0 <= bi < b0 + nn:
                 c = bi - b0 + 1
-                amp = "&" if (c in (3, 5) and frac >= cfg["swing"]) else ""
+                amp = "&" if (c in (3, 5, 7) and frac >= cfg["swing"]) else ""
                 lab = f"{fl.label(F)} + {fl.label(P.partner_at(F, t) or F)}: {DS.NAMES[name]} {c}{amp}"
         if not lab or lab == "walking":
             pn = P.partner_at(F, t)
@@ -972,6 +1287,10 @@ def main():
     (out / "plan.txt").write_text("\n".join(plan_txt) + "\n")
     print("DANCE checks", json.dumps({k: v for k, v in summ.items() if k not in ("contacts", "capsules", "wrists")},
                                      default=str)[:3000], flush=True)
+    (out / "steps.json").write_text(json.dumps({"_what": "every step on a count in the span: designed landing t, the "
+                                                         "count's time on the grid, the difference (ms)",
+                                                 "rows": getattr(fl, "steps_rows", [])}))
+    write_connection(fl, out / "connection.npz")
     cams = cameras(fl, cfg, world)
     np.savez_compressed(out / "joints.npz", frames=np.array(fl.frames),
                         names=np.array(list(fl.kp)), **{f"kp_{k}": v for k, v in fl.kp.items()},

@@ -1,43 +1,98 @@
 {
- "_doc": "The dance rig (M3): who dances where, the patterns, the step geometry, the cameras and the renders. Read by blender/dance_steps.py (choreography), blender/dance_body.py (posing) and blender/dance.py (API and CLI). Frame: config/world.json. Times: timing/timing_map.json beats (count 1 = the chorus's 'One').",
+ "_doc": "The dance rig (M3, second pass): who dances where, the patterns, the connection's physics, the timing, the step geometry, the cameras and the renders. Read by blender/dance_steps.py (choreography and physics), blender/dance_body.py (posing) and blender/dance.py (API and CLI). Frame: config/world.json. Times: timing/timing_map.json beats (count 1 = the chorus's 'One').",
  "swing": 0.66,
- "_swing": "where the '&' of a triple (5&6, 3&4) falls, as a fraction of the beat: a lazy swung groove, about two thirds",
+ "_swing": "where the '&' of a triple (5&6, 3&4) falls, as a fraction of the beat: a lazy swung groove, about two thirds; each dancer's own swing is within +-0.03 of it",
  "cast": {
-  "_doc": "Library people (assets/figures/figures.blend, fig_<nn>_stand; odd numbers are women; all adults, MakeHuman age 0.57-0.85, about 34-64 y). Lane order is world.json lane_y (-Y to +Y). The Follow (one stable figure) is follows_by_lane[main_lane_start]; Lead 1 is the lead in her starting lane, Lead 2 the lead one lane toward -Y (the first rotation brings her to him). Lead 2 is close in build and clothes to Lead 1 (S3: 'Lead 2 looks almost like Lead 1').",
-  "leads_by_lane": [24, 20, 46, 14, 11, 16, 32],
-  "follows_by_lane": [3, 21, 9, 19, 37, 27, 15],
+  "_doc": "Library people (assets/figures/figures.blend, fig_<nn>_stand; odd numbers are women; all adults). Lane order is world.json lane_y (-Y to +Y). The Follow (one stable figure) is follows_by_lane[main_lane_start]; Lead 1 is the lead in her starting lane, Lead 2 the lead one lane toward -Y (the first rotation brings her to him). Recast at the human's request (human interventions 9), and again by the lead for height (decisions 13): the Follow fig 17, Lead 1 fig 18, Lead 2 fig 44.",
+  "leads_by_lane": [24, 20, 44, 18, 11, 16, 32],
+  "follows_by_lane": [3, 21, 9, 17, 37, 27, 15],
   "instructor": 13,
-  "names": {"19": "Follow", "14": "Lead 1", "46": "Lead 2", "13": "Instructor"}
+  "names": {"17": "Follow", "18": "Lead 1", "44": "Lead 2", "13": "Instructor"}
+ },
+ "levels": {
+  "_doc": "dancing level 0.45 (intermediate) to 1.0 (experienced): timing jitter, anchor stretch, ornaments, extended patterns. The class draws its own (stream m3_dance_style2); these are fixed.",
+  "follow": 1.0,
+  "lead1": 0.95,
+  "lead2": 0.92
  },
  "main_lane_start": 3,
  "rotate_direction": -1,
  "dance_start_bar": 5,
  "_dance_start_bar": "the dancers' first count 1 (10.73 s) after the instructor's '5, 6, 7, 8' (decisions 6)",
  "main_restart_beat": 60,
- "_main_restart_beat": "after the first rotation the Follow and Lead 2 start on beat 60 (bar 16.1, count 5): a left side pass and an underarm pass fill the 12 counts to the chorus, so chorus 1's count 1 is a sugar push's count 1",
+ "_main_restart_beat": "after the first rotation the Follow and Lead 2 start on beat 60 (bar 16.1, count 5): a tuck turn into a left side pass fills the 12 counts to the chorus, so chorus 1's count 1 is a sugar push's count 1",
  "sequence": {
-  "_doc": "Patterns: SP sugar push, LSP left side pass, UAP underarm pass (6 counts each). main_seg<k>: the main couple's patterns in segment k (k = 0 before the first rotation, 1 between the first and second); the class draws its own from class_patterns (stream m3_dance_class_lane<i>_seg<k>), with an even number of passes before a rotation so every follow ends at the +X end. class_start_offsets: beats after main_restart_beat that the other couples start on after a rotation (stream m3_dance_restart_<k>).",
-  "main_seg0": ["SP", "SP", "LSP", "SP", "UAP", "SP"],
-  "main_seg1": ["UAP", "LSP", "SP", "SP", "SP", "SP", "LSP", "SP", "UAP", "SP", "SP", "LSP", "SP", "UAP", "SP"],
-  "main_fill": ["SP", "LSP", "SP", "UAP"],
-  "class_patterns": {"SP": 0.45, "LSP": 0.3, "UAP": 0.25},
+  "_doc": "Patterns (dance_steps.PATTERNS): SP sugar push, LSP left side pass, UAP underarm pass, TUCK tuck turn (6 counts); WHIP basic whip, XSP extended sugar push, XLSP extended side pass, SPIN sugar push into a free spin (8 counts). main_seg<k>: the main couple's patterns in segment k (0 before the first rotation, after a 'starter' of in-place weight changes; 1 between the first and second), filled with main_fill to the next rotation. The class draws its own from class_patterns (stream m3_dance_class_lane<i>_seg<k>), phrase-aware (8-count patterns on a phrase's 1), with an even number of passes before a rotation. class_start_offsets: beats after main_restart_beat that the other couples start on after a rotation (stream m3_dance_restart_<k>).",
+  "starter": 4,
+  "main_seg0": ["UAP", "SP", "XLSP", "WHIP", "TUCK"],
+  "_main_seg0": "verse 1 (beats 16-53) against the cut list: starter 16-19, UAP 20 (S2.1 his hand, raised: danced while his left side is away from the side camera, so her turn shows), SP 26 (S2.2 the clean sugar push mid-shot), XLSP 32 (S2.4 overhead: travels the slot), WHIP 40 (S2.5: closed position, his lips near her ear), TUCK 48 (S2.7 the tuck and the turn under his hand, in front of him from the side camera; S2.8 the anchor on 52-53); two end switches, so she is at the +X end for the rotation",
+  "main_seg1": ["TUCK", "LSP", "SP", "SP", "TUCK", "SP", "WHIP", "XSP", "SPIN"],
+  "_main_seg1": "after the first rotation, with Lead 2 from beat 60: a tuck into a side pass (60-71); chorus 1 (72-95) sugar-push led: SP, SP, a sugar tuck, SP; then a whip, an extended sugar push and a free spin on the phrases from bar 25",
+  "main_fill": ["SP", "UAP", "SP", "LSP", "XSP", "WHIP"],
+  "class_patterns": {"SP": 0.3, "LSP": 0.17, "UAP": 0.14, "TUCK": 0.12, "WHIP": 0.1, "XSP": 0.07, "XLSP": 0.05, "SPIN": 0.05},
   "class_start_offsets": [0, 1, 2, 3]
  },
+ "physics": {
+  "_doc": "The connection (dance_steps._simulate), per unit of the follow's mass, at dance_steps.SIM_HZ. A damped spring (stiffness K s^-2, damping ratio zeta; K_closed in closed position; softer under a raised hand; none when released) pulls her toward the place the lead's frame offers her: his plan for her relative to his plan for himself, a little ahead (his tau), carried by his actual body; he corrects through his frame by a PI on her error against his plan (pid: Kp, Ki s^-1; integral leak pid_leak_s), not in her anchor. Leads (and anyone walking alone) track their own plan (smoothed over lead_smooth_s) with a second-order tracker at track_hz (per dancer) and track_zeta, aimed tau ahead; reaction: the share of the spring force the lead feels. Her braking in the anchor: Coulomb brake_mu (m s^-2) with a soft knee brake_v (m/s) plus brake_visc (s^-1); spin_mu in a free spin. Limits: the arms' reach (the pairing's Amax) and the bodies (d_min, d_min_closed), soft: a softplus ramp of width limit_soft_m (m) with stiffness hard_k (s^-2) and damping hard_c (s^-1), so no force steps. catch_s: when a hand is retaken the spring starts from where she is and the offset fades with this time constant (s).",
+  "K_closed": 90.0,
+  "track_hz": [1.5, 2.0],
+  "track_zeta": 1.0,
+  "lead_smooth_s": 0.05,
+  "pid": [0.3, 0.8],
+  "pid_leak_s": 1.0,
+  "reaction": 0.22,
+  "brake_mu": 0.8,
+  "brake_v": 0.05,
+  "brake_visc": 0.6,
+  "spin_mu": 0.15,
+  "hard_k": 120.0,
+  "hard_c": 12.0,
+  "d_min": 0.5,
+  "d_min_closed": 0.29,
+  "K": 28.0,
+  "zeta": 0.32,
+  "offer_ahead_s": 0.0,
+  "limit_soft_m": 0.02,
+  "catch_s": 0.35
+ },
+ "timing": {
+  "_doc": "Humanised timing (ms): each lead's personal offset ahead of the grid (lead_ahead_ms, drawn), his body's look-ahead by level (lead_anticipate_ms); each follow's response to the connection (follow_response_ms: experienced, intermediate; she answers what his frame offers this much later, in the physics) and her own offset on her steps on top of the lag the connection gives her (follow_extra_ms); the per-count jitter's standard deviation, smaller for experienced dancers (jitter_ms: experienced, intermediate).",
+  "lead_ahead_ms": [10, 40],
+  "lead_anticipate_ms": [30, 70],
+  "follow_extra_ms": [0, 20],
+  "jitter_ms": [9, 22],
+  "follow_response_ms": [50, 80]
+ },
+ "drift": {
+  "_doc": "each couple's slot drifts (stream m3_dance_slot_lane<i>): amplitude along and across the slot (m) and its angle (deg), slow sines of 7-28 s",
+  "along_m": 0.06,
+  "across_m": 0.04,
+  "angle_deg": 2.5
+ },
  "geometry": {
-  "_doc": "metres and degrees. lead_home_x: the leads' home on the slot at the start (follows at the +X end). Anchor distance A (pelvis to pelvis) comes from each pairing's arm reach at the connection height (anchor_ext of the arm's length, with the lean back); compression C = comp_frac A within [comp_min, comp_max]. conn_above_hips: connection height above the mean rest hip height (about the follow's waist). walk_round_x: the -Y end follow's path round the +X end of the slots (outside slot_half_length 2.2).",
-  "lead_home_x": -0.42,
-  "anchor_ext": 0.95,
+  "_doc": "metres and degrees. lead_home_x: the leads' home on the slot at the start (follows at the +X end), so her two ends sit about symmetrically on the slot. Per pairing (dance_steps.distances; the arms corrected to adult proportions): connection height h = her rest hip height + conn_above_hips (+ 0.45 of the lead's extra hip height); N, the open position's distance (pelvis to pelvis) with both arms at neutral_ext of their length and each shoulder carried shoulder_fwd forward; Amax, the hard limit, arms at 98% and each shoulder carried shoulder_fwd_stretch forward (the stretch's counter-lean, lean_stretch_lead and lean_stretch_follow, is in the legs and hips, the chest stays over the hips); A, her place in the anchor, N + anchor_stretch but at least rock_room short of Amax (the lead's rock step on 1 takes the rest); C = N - comp_depth, at least comp_min (forearms folded, the bodies clear). Per pattern: A varies by anchor_var (+ anchor_extra x level), the lead's home shifts by pass_shift on a pass (she covers 2A - S: about 2.1 m, as far as her walk carries her on the beat; the extended pass's lead moves half as far, so she covers more over two more counts), the passing lane's half-width scales by pass_width. walk_round_x: the -Y end follow's path round the +X end of the slots (outside slot_half_length 2.2).",
+  "lead_home_x": -0.05,
+  "neutral_ext": 0.85,
+  "lean_stretch_lead": 4.0,
+  "lean_stretch_follow": 10.0,
   "knee_drop": 0.03,
-  "conn_above_hips": 0.12,
-  "comp_frac": 0.6,
-  "comp_min": 0.52,
-  "comp_max": 0.62,
+  "conn_above_hips": 0.17,
+  "comp_min": 0.6,
+  "pass_shift": [0.05, 0.2],
+  "pass_width": [0.95, 1.15],
+  "anchor_var": 0.025,
+  "anchor_extra": 0.02,
   "rotate_stride": 0.52,
   "walk_round_stride": 0.62,
-  "walk_round_x": 3.1
+  "walk_round_x": 3.1,
+  "anchor_stretch": 0.15,
+  "rock_room": 0.09,
+  "comp_depth": 0.45,
+  "shoulder_fwd": 0.03,
+  "shoulder_fwd_stretch": 0.05
  },
  "body": {
-  "_doc": "Posing (blender/dance_body.py): soft knees, the dip after each weight step, the legs' reach limit, finger curls (degrees per joint) for free and connected hands, the connection's palm offsets.",
+  "_doc": "Posing (blender/dance_body.py): soft knees, the dip after each weight step, the legs' reach limit, finger curls (degrees per joint) for free and connected hands, the connection's palm offsets. lead_arm_share: the lead's arm extension over hers where the hands meet (his frame steady, her arm shows the stretch). reach_clamp: a hand target is kept within this share of each arm's length. free_clear: a free hand keeps this far (horizontally) from the partner's torso axis. arm_proportions: the arms corrected to adult-average proportions (local copies only).",
   "knee_drop": 0.03,
   "dip_tau": 0.09,
   "leg_reach": 0.985,
@@ -46,17 +101,30 @@
   "curl_lead_conn": [24.0, 10.0],
   "curl_follow_conn": [16.0, 6.0],
   "palm_offset": 0.02,
-  "two_hand_inset": 0.03
+  "two_hand_inset": 0.03,
+  "lead_arm_share": 0.85,
+  "reach_clamp": 0.965,
+  "free_clear": 0.24,
+  "arm_proportions": {
+   "upper": 0.186,
+   "fore": 0.146,
+   "_what": "upper arm and forearm as fractions of the person's height (Drillis and Contini's table; the hand, 0.108 H, is about right in the library already): blender/dance_body.py scale_arms() lengthens each local copy's bones to these"
+  }
  },
  "cameras": {
   "_doc": "side: floor-level side view of the main couple's slot from the -Y side, `dist` from the lane the Follow dances in (her lane at the span's end; a rotation span frames both lanes), tracking the couple's centre along X (smoothed). The one couple whose lane lies between this camera and the main couple is hidden from it (clear_foreground), as a crew would clear a foreground: at 2.4 m lane spacing nothing else gives a full-body side view. overhead: straight down over the main couple. line: straight down over the whole class line. wide: a raised view of the line from the -Y/+X corner.",
   "side": {"dist": 3.6, "z": 0.45, "aim_z": 0.95, "lens": 24.0, "clear_foreground": true, "track_smooth_s": 1.2},
   "overhead": {"z": 5.2, "lens": 24.0},
   "line": {"z": 9.6, "lens": 16.5},
-  "wide": {"loc": [5.2, -10.5, 3.0], "aim": [0.0, -1.0, 0.9], "lens": 24.0}
+  "wide": {
+   "loc": [5.2, -10.5, 3.0],
+   "aim": [0.0, -1.0, 0.9],
+   "lens": 24.0
+  }
  },
  "spans": {
   "_doc": "bar.beat; an integer end bar runs to the next bar's 1",
+  "verse1": ["5.1", "14.3"],
   "rotation1": ["14.3", "19.1"],
   "chorus1": [19, 24]
  },

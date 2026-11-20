@@ -14,8 +14,16 @@ previews with sound, and the contact sheets. Reads what blender/dance.py wrote t
   -> renders/m3/dance/<span>/rec_track_side.json
 - sheet: review/m3_dance.jpg, the main couple at counts 1-6 of one sugar push and one side pass, side and overhead
   views; review/m3_dance_rotation.jpg (the first rotation from above), review/m3_dance_class.jpg (the class line in
-  chorus 1), review/m3_dance_guides.jpg (depth and pose guide samples).
-Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec [--span chorus1] [--panels side,overhead]
+  chorus 1), review/m3_dance_guides.jpg (depth and pose guide samples), review/m3_dance_patterns.jpg (the new
+  patterns on their counts: tuck turn, whip, extended side pass, a tuck into a side pass).
+- conn: review/m3_dance_v2_connection.png, the main couple's partner distance against its rest and the spring force,
+  counts marked (part of verse 1 and chorus 1).
+- timing: review/m3_dance_v2_timing.png, every step's landing against its count (ms), leads and follows, all spans.
+- ballroom: review/m3_dance_ballroom.jpg, the API test in the ballroom (three views).
+- versus: renders/m3/dance/previews/m3_dance_v1_v2_chorus1_side.mp4, chorus 1's first sugar pushes from the side
+  camera, the first pass (renders/m3/dance_v1_previews/) beside the second.
+Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec|conn|timing|versus [--span chorus1]
+  [--panels side,overhead]
 """
 import argparse
 import json
@@ -222,8 +230,8 @@ def cmd_sheet(a):
     cw, ch = 400, 300
     head = 34
     sheet = Image.new("RGB", (cw * 6, (ch + head) * len(rows) + 40), (16, 17, 20))
-    label_bar(sheet, "M3 dance rig: the main couple on the counts (1-6) of one sugar push and one left side pass "
-                     "(Eevee grey-box, 640x360 renders cropped)", 8, fbig)
+    label_bar(sheet, "M3 dance rig, second pass: the main couple on the counts (1-6) of one sugar push (the stretch on "
+                     "1, the compression on 4) and one left side pass (Eevee grey-box, 640x360 renders cropped)", 8, fbig)
     words = {72: ["1", "2", "3 sugar", "4 push", "5 anchor", "6"], 66: ["1", "2", "3", "4", "5 anchor", "6"]}
     for r, (span, b0, cam, title) in enumerate(rows):
         d = OUT / span
@@ -330,6 +338,243 @@ def cmd_sheet(a):
         print("sheet", p, p.stat().st_size)
 
 
+def _cell(d, f, cam, L, cw, ch):
+    track = {row["frame"]: row for row in L["rows"]}
+    p = d / "stills" / cam / f"{f:04d}.png"
+    if not p.exists():
+        p = d / "preview" / cam / f"{f:04d}.png"
+    im = Image.open(p).convert("RGB")
+    W, H = im.size
+    px = track.get(f, {}).get("px_" + cam) or (W / 2, H / 2)
+    if px[0] is None:
+        px = (W / 2, H / 2)
+    return im.crop(crop_box(W, H, px[0], px[1] - (20 if cam == "side" else 0), cw, ch))
+
+
+def cmd_patterns(a):
+    """review/m3_dance_patterns.jpg: the new patterns, the main couple on each count, side over overhead."""
+    tm = json.loads((ROOT / "timing" / "timing_map.json").read_text())
+    B = tm["beats"]["beats"]
+    sw = json.loads((ROOT / "config" / "dance.json").read_text())["swing"]
+    fbig, fsm = font(22), font(15)
+
+    def fr(b):
+        return int(round(np.interp(b, np.arange(len(B)), B) * 30))
+    rows = [("rotation1", "Tuck turn ('sugar tuck', 6 counts), bar 16.1, the Follow and Lead 2: the tuck on 3, her turn "
+                          "on 4 under his left hand, the anchor on 5&6",
+             [(60, "1"), (61, "2"), (62, "3 tuck"), (63, "4 turn"), (63 + sw, "&"), (64, "5 anchor"), (65, "6")]),
+            ("verse1", "Whip (8 counts), bar 11.1, the Follow and Lead 1: in on 1, 2; closed position, turning, 3&4 "
+                       "(S2.5: his lips near her ear); out 5, 6; anchor 7&8",
+             [(40, "1"), (41, "2"), (42, "3"), (43, "4"), (44, "5"), (45, "6"), (46, "7 anchor"), (47, "8")]),
+            ("verse1", "Extended side pass (8 counts), bar 9.1, the Follow and Lead 1: she passes his left side on "
+                       "3&4, two more steps 5, 6 (S2.4: travels the slot), a longer anchor 7&8",
+             [(32, "1"), (33, "2"), (34, "3"), (35, "4"), (36, "5"), (37, "6"), (38, "7 anchor"), (39, "8")]),
+            ("rotation1", "A combination: the tuck turn's anchor flows into a left side pass (bars 17.2-18.4), "
+                          "the Follow and Lead 2",
+             [(64, "tuck 5"), (65, "tuck 6"), (66, "pass 1"), (67, "pass 2"), (68, "pass 3"), (69, "pass 4"),
+              (70, "pass 5"), (71, "pass 6")])]
+    cw, ch = 320, 270
+    head = 30
+    ncol = max(len(r[2]) for r in rows)
+    sheet = Image.new("RGB", (cw * ncol, (2 * ch + head) * len(rows) + 44), (16, 17, 20))
+    label_bar(sheet, "M3 dance, second pass: the new patterns on their counts (side camera above, overhead below; "
+                     "Eevee grey-box stills cropped)", 10, fbig)
+    for r, (span, title, cells) in enumerate(rows):
+        d = OUT / span
+        L = json.loads((d / "labels.json").read_text())
+        y0 = 44 + r * (2 * ch + head)
+        label_bar(sheet, title, y0 + 6, fsm)
+        for k, (b, word) in enumerate(cells):
+            f = fr(b)
+            for j, cam in enumerate(("side", "overhead")):
+                try:
+                    sheet.paste(_cell(d, f, cam, L, cw, ch), (k * cw, y0 + head + j * ch))
+                except FileNotFoundError:
+                    pass
+            ImageDraw.Draw(sheet).text((k * cw + 6, y0 + head + 4), f"{word}  ({f / 30:.2f} s)", font=fsm,
+                                       fill=(255, 230, 120))
+    p = ROOT / "review" / "m3_dance_patterns.jpg"
+    sheet = sheet.resize((sheet.width * 7 // 10, sheet.height * 7 // 10))
+    sheet.save(p, quality=84)
+    print("sheet", p, p.stat().st_size)
+
+
+def cmd_conn(a):
+    """review/m3_dance_v2_connection.png: the main couple's partner distance (pelvis to pelvis) against the
+    pairing's rest distance N, and the spring force on her along the line to her lead (+ pulls her in), with each
+    pattern's count 1 and 4 marked: part of verse 1 and chorus 1."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    Z = np.load(OUT / "chorus1" / "connection.npz")
+    t, d, N, force, wc = Z["t"], Z["d"], Z["N"], Z["force"], Z["wc"]
+    beats, c8 = Z["beats"], Z["count8"]
+    pats = list(zip(Z["pat_b0"], Z["pat_name"], Z["pat_n"]))
+    names = {"SP": "sugar push", "LSP": "left side pass", "UAP": "underarm pass", "TUCK": "tuck turn",
+             "WHIP": "whip", "XSP": "extended sugar push", "XLSP": "extended side pass", "SPIN": "free spin"}
+    comp_at = {"SP": 4, "XSP": 4, "TUCK": 3.5, "SPIN": 3.5, "WHIP": 3.5, "LSP": 3, "UAP": 3, "XLSP": 3}
+    rows = [(18, 40, "Verse 1 (bars 5.3-10.4), the Follow and Lead 1"), (70, 96, "Chorus 1 (bars 18.3-24.4), the "
+                                                                              "Follow and Lead 2")]
+    fig, axes = plt.subplots(4, 1, figsize=(15, 11.5), gridspec_kw={"height_ratios": [2.2, 1, 2.2, 1]})
+    for r, (b0, b1, title) in enumerate(rows):
+        ax, axf = axes[2 * r], axes[2 * r + 1]
+        ta, tb = beats[b0], beats[b1]
+        m = (t >= ta) & (t <= tb) & (wc > 0.05)
+        tt = t[m]
+        ax.plot(tt, d[m], color="#1f5fa8", lw=2, label="partner distance (pelvis to pelvis)")
+        ax.plot(tt, N[m], color="0.35", lw=1, ls="--", label="rest distance N (arms relaxed)")
+        ax.fill_between(tt, N[m], d[m], where=d[m] > N[m], color="#d9822b", alpha=0.25, label="stretch")
+        ax.fill_between(tt, N[m], d[m], where=d[m] < N[m], color="#2b9d8f", alpha=0.25, label="compression")
+        axf.plot(tt, force[m], color="#7a3e9d", lw=1.4)
+        axf.axhline(0, color="0.5", lw=0.6)
+        for b in range(b0, b1 + 1):
+            for a_ in (ax, axf):
+                a_.axvline(beats[b], color="0.88", lw=0.7, zorder=0)
+            ax.text(beats[b], 1.36, str(int(c8[b])), ha="center", fontsize=8, color="0.45")
+        for pb0, nm, n in pats:
+            if b0 <= pb0 < b1:
+                t1 = beats[pb0]
+                tc = np.interp(pb0 + comp_at[str(nm)] - 1, np.arange(len(beats)), beats)
+                ax.axvline(t1, color="#d9822b", lw=1.6)
+                ax.axvline(tc, color="#2b9d8f", lw=1.6)
+                ax.text(t1 + 0.04, 0.27, f"{names[str(nm)]}\n1", fontsize=9, color="#9a5414", va="bottom")
+                ax.text(tc + 0.04, 0.27, "3" if comp_at[str(nm)] == 3 else ("4" if comp_at[str(nm)] == 4 else "3&"),
+                        fontsize=9, color="#1d6f65", va="bottom")
+        ax.set_ylim(0.25, 1.4)
+        ax.set_xlim(ta, tb)
+        axf.set_xlim(ta, tb)
+        ax.set_ylabel("m")
+        axf.set_ylabel("m/s²")
+        ax.set_title(title + ": the counts above; orange lines = each pattern's 1 (the stretch), teal = its "
+                     "compression point (4 in a sugar push)", fontsize=10, loc="left")
+        axf.set_title("the spring's force on her along the line to him, per unit of her mass (+ pulls her in)",
+                      fontsize=9, loc="left")
+        if r == 0:
+            ax.legend(loc="upper right", fontsize=8, ncol=4)
+    axes[-1].set_xlabel("song time (s)")
+    fig.tight_layout()
+    p = ROOT / "review" / "m3_dance_v2_connection.png"
+    fig.savefig(p, dpi=80)
+    print("conn", p, p.stat().st_size)
+
+
+def cmd_timing(a):
+    """review/m3_dance_v2_timing.png: every step on a count in the three spans, its landing minus the count's time
+    on the grid (ms): leads and follows, and each dancer's median."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows = []
+    for span in ("verse1", "rotation1", "chorus1"):
+        f = OUT / span / "steps.json"
+        if f.exists():
+            rows += [dict(r, span=span) for r in json.loads(f.read_text())["rows"]]
+    seen = set()
+    uniq = []
+    for r in rows:
+        k = (r["dancer"], round(r["t"], 3))
+        if k not in seen:
+            seen.add(k)
+            uniq.append(r)
+    rows = [r for r in uniq if not r["and"]]
+    fig, ax = plt.subplots(1, 2, figsize=(15, 5.2), gridspec_kw={"width_ratios": [1.5, 1]})
+    bins = np.arange(-110, 160, 6)
+    for role, col in (("lead", "#1f5fa8"), ("follow", "#c2412d")):
+        v = np.array([r["ms"] for r in rows if r["role"] == role])
+        med = float(np.median(v))
+        ax[0].hist(v, bins=bins, alpha=0.55, color=col, label=f"{role}s: {len(v)} steps, median {med:+.0f} ms, "
+                   f"IQR {np.percentile(v, 25):+.0f} to {np.percentile(v, 75):+.0f} ms")
+        ax[0].axvline(med, color=col, lw=2)
+    ax[0].axvline(0, color="k", lw=1)
+    ax[0].axvspan(-1000 / 60, 1000 / 60, color="0.85", zorder=0, label="half a frame either side of the count")
+    ax[0].set_xlim(-110, 150)
+    ax[0].set_xlabel("landing minus the count on the grid (ms; + late)")
+    ax[0].set_title("Every step on a whole count (verse 1, the rotation, chorus 1; taps and the '&'s left out)",
+                    fontsize=10, loc="left")
+    ax[0].legend(fontsize=8.5, loc="upper right")
+    per = {}
+    for r in rows:
+        per.setdefault((r["role"], r["dancer"], r["label"]), []).append(r["ms"])
+    items = sorted(per.items(), key=lambda kv: (kv[0][0] != "lead", np.median(kv[1])))
+    for i, ((role, dn, lab), v) in enumerate(items):
+        col = "#1f5fa8" if role == "lead" else "#c2412d"
+        ax[1].scatter(v, np.full(len(v), i) + np.random.default_rng(i).uniform(-0.25, 0.25, len(v)), s=5,
+                      color=col, alpha=0.35)
+        ax[1].plot([np.median(v)] * 2, [i - 0.4, i + 0.4], color=col, lw=2.5)
+    ax[1].set_yticks(range(len(items)))
+    ax[1].set_yticklabels([lab if lab not in ("lead0",) and not lab.startswith(("lead", "follow")) else dn
+                           for (role, dn, lab), v in items], fontsize=8)
+    ax[1].axvline(0, color="k", lw=1)
+    ax[1].set_xlim(-110, 150)
+    ax[1].set_xlabel("ms")
+    ax[1].set_title("Each dancer's steps and median (leads blue, follows red)", fontsize=10, loc="left")
+    fig.tight_layout()
+    p = ROOT / "review" / "m3_dance_v2_timing.png"
+    fig.savefig(p, dpi=80)
+    print("timing", p, p.stat().st_size)
+
+
+def cmd_versus(a):
+    """Chorus 1's first two sugar pushes (bars 19.1-21.4) from the side camera: the first pass (its MP4's left
+    panel) beside the second (this span's side preview), with the span's audio."""
+    tm = json.loads((ROOT / "timing" / "timing_map.json").read_text())
+    B = tm["beats"]["beats"]
+    f0, f1 = int(round(B[72] * 30)), int(round(B[84] * 30))
+    v1 = ROOT / "renders" / "m3" / "dance_v1_previews" / "m3_dance_chorus1_side_overhead.mp4"
+    d = OUT / "chorus1"
+    L = json.loads((d / "labels.json").read_text())
+    start = L["frames"][0]
+    tmp = d / "versus_frames"
+    tmp.mkdir(exist_ok=True)
+    # v1: the side panel is the left 640x360 below the 34 px caption bar
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{(f0 - start) / 30:.4f}", "-i", str(v1), "-frames:v",
+                    str(f1 - f0), "-vf", "crop=640:360:0:34", str(tmp / "v1_%05d.png")], check=True)
+    fb = font(18)
+    lab = {row["frame"]: row for row in L["rows"]}
+    for i, f in enumerate(range(f0, f1)):
+        a1 = Image.open(tmp / f"v1_{i + 1:05d}.png").convert("RGB")
+        a2 = Image.open(d / "preview" / "side" / f"{f:04d}.png").convert("RGB")
+        c = Image.new("RGB", (1280, 394), (16, 17, 20))
+        c.paste(a1, (0, 34))
+        c.paste(a2, (640, 34))
+        dr = ImageDraw.Draw(c)
+        r = lab.get(f, {})
+        dr.text((10, 7), "first pass (v1)", font=fb, fill=(200, 200, 200))
+        dr.text((650, 7), "second pass (v2): the connection drives it", font=fb, fill=(255, 210, 120))
+        dr.text((330, 9), f"chorus 1, bar {r.get('bar')}.{r.get('beat')}, count {r.get('count8')}", font=font(13),
+                fill=(180, 180, 180))
+        c.save(tmp / f"{i:05d}.png")
+    wav = tmp / "audio.wav"
+    audio_segment(f0 / 30, f1 / 30, wav)
+    od = OUT / "previews"
+    od.mkdir(parents=True, exist_ok=True)
+    mp = od / "m3_dance_v1_v2_chorus1_side.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", str(tmp / "%05d.png"), "-i", str(wav),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                    "-b:a", "160k", "-shortest", str(mp)], check=True)
+    for p in tmp.glob("*"):
+        p.unlink()
+    tmp.rmdir()
+    print("versus", mp)
+
+
+def cmd_ballroom(a):
+    """review/m3_dance_ballroom.jpg: the API test inside the ballroom (blender/dance_ballroom_test.py), its three
+    views side by side."""
+    d = OUT / "ballroom_test"
+    names = ["wide_entrance", "slot_mid", "overhead"]
+    ims = [Image.open(d / f"ballroom_{n}_1456.png").convert("RGB").resize((640, 360)) for n in names
+           if (d / f"ballroom_{n}_1456.png").exists()]
+    sh = Image.new("RGB", (640 * len(ims), 382), (16, 17, 20))
+    for i, im in enumerate(ims):
+        sh.paste(im, (640 * i, 22))
+    label_bar(sh, "API test: dance.add_dancers(span=('19.1', '19.3')) inside ballroom.build(year='2015'), frame 1456 "
+                  "(chorus 1, count 2): wide_entrance, slot_mid, overhead", 3, font(14))
+    p = ROOT / "review" / "m3_dance_ballroom.jpg"
+    sh.save(p, quality=86)
+    print("ballroom", p, p.stat().st_size)
+
+
 def cmd_rec(a):
     """The Follow's face (nose and eyes) through a camera at 1920x1080, one [x, y] per frame, in the overlay kit's
     track format (remotion/src/components/Camcorder.tsx: {points: [[x, y], ...]})."""
@@ -352,12 +597,14 @@ def cmd_rec(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["pose", "mp4", "sheet", "rec"])
+    ap.add_argument("cmd", choices=["pose", "mp4", "sheet", "rec", "patterns", "conn", "timing", "versus",
+                                    "ballroom"])
     ap.add_argument("--span", default="chorus1")
     ap.add_argument("--cam", default="side")
     ap.add_argument("--panels", default="side,overhead")
     a = ap.parse_args()
-    {"pose": cmd_pose, "mp4": cmd_mp4, "sheet": cmd_sheet, "rec": cmd_rec}[a.cmd](a)
+    {"pose": cmd_pose, "mp4": cmd_mp4, "sheet": cmd_sheet, "rec": cmd_rec, "patterns": cmd_patterns,
+     "conn": cmd_conn, "timing": cmd_timing, "versus": cmd_versus, "ballroom": cmd_ballroom}[a.cmd](a)
 
 
 if __name__ == "__main__":

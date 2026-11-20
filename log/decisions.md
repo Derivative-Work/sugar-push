@@ -155,3 +155,43 @@ Full reasoning in `log/drafts/m3_dance.md` ("Proposed decisions").
   passes, and some ornamentation (styling, syncopated anchors) at this slow tempo. The chorus stays sugar-push led
   (the brief: "the sugar push is the chorus").
 - Built by a subagent on the M3 rig; its proposals come back as decisions 13.
+
+## 13. 2026-11-20 — M3 dance, second pass: the lead's corrections and the subagent's proposals (for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Proposed decisions"); production log 11.
+- **Leads recast again, for height (agent).** Decisions 12's leads were wrong on two counts:
+  - figs 26 and 34 stand 1.97 and 2.05 m on their rigs' head bones against the Follow's 1.62 m, so they hid her in
+    the passes and the whip;
+  - they don't share hair, as decisions 12 said.
+
+  Lead 1 is now fig 18 and Lead 2 fig 44:
+  - about 1.75 and 1.72 m;
+  - both in the dark suit, with dark hair (`afro01` and `short02`);
+  - MakeHuman weight 0.38 and 0.70, so close in height and outfit but not in build.
+
+  Fig 08 is nearer fig 44's build, but at 1.57 m he would be shorter than the Follow. Figs 26 and 34 leave the cast.
+  The leads' wardrobe on screen is set at M4.
+- **The arms corrected to adult-average proportions (agent, from the review).** Drillis and Contini give upper arm
+  0.186 H and forearm 0.146 H.
+  - The correction applies to every dancer, on local copies only; the library file is untouched.
+  - The upper arms were about 23% short: they are scaled ×1.26–1.33, and the forearms ×1.01–1.11.
+  - Couples now dance in open position at about 1.0 m pelvis to pelvis instead of 0.65 m.
+  - The guides show the corrected proportions.
+- **The subagent's proposals:**
+  - **The connection model as built.** It is not fully physical: the spring's rest length varies by phase, pulling her
+    toward where the lead's frame offers her. A version with a fixed rest length, where the lead's body was the
+    actuator, was tried and dropped: it flung her off course in passes.
+  - **Timing:** leads land about 22 ms ahead of the grid and follows about 25 ms behind; nobody is on the grid.
+  - **Stretch and compression** against a 1.0 m rest: +0.17 to +0.19 m on 1, −0.44 to −0.49 m on 4 in the sugar push.
+  - **Vocabulary:** eight patterns. "Extensions" are read as the 8-count extended patterns; there is no extended whip.
+  - **Sequences:** verse 1 runs UAP, SP, XLSP, WHIP, TUCK against S2.1–S2.8; chorus 1 is SP, SP, TUCK, SP.
+  - **No change to `config/world.json`:** the couples use about 2.4 m of the 4.4 m slot line. The leads' home is at
+    x −0.05.
+  - **Ornaments** stay sparse and seeded.
+  - **Closed-position contacts** in the whip are by design.
+- **Open for the human:**
+  - whether the springiness reads;
+  - whether the timing offsets are the right size;
+  - whether the whip is right as built;
+  - whether a tuck turn belongs in chorus 1;
+  - whether the longer travel is worth the follows' lower walk: their hips drop 10–19 cm on long strides.

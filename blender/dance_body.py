@@ -17,7 +17,12 @@ both partners (elastic: placed where both arms are equally extended), free-arm s
 joints for OpenPose-style guides (COCO-18 body, feet, hands; face points measured on each person's mesh).
 All solving is in each rig's armature space, and every rig sits at the world origin unrotated, so armature space is
 config/world.json's frame.
+Second pass: measurements on the meshes (face points, hip width, the contact parts) read each person's shape through
+rest_co() (the body mesh's shape keys applied). The first pass read the raw vertices, which hold MakeHuman's basis
+shape, so its contact meshes and hip widths were the basis body's for everyone, and the recast leads (figs 26 and
+34, 1.99 and 2.07 m) broke its face measurement.
 """
+import json
 import math
 from pathlib import Path
 
@@ -142,6 +147,15 @@ class Body:
         self.basis = dict(self.base)
         self.memo = {}
         self.memo_static = {}
+        # bones lengthened by a static pose scale along Y (the arms, scale_arms()), and bones that do not inherit
+        # their parent's scale (Blender's inherit_scale NONE: the head follows the parent's scaled tail, the
+        # orientation the parent's rotation only)
+        sc = json.loads(rig.get("dance_bone_scale", "{}"))
+        self.bscale = {bn(k): float(v) for k, v in sc.items()}
+        self.S = {b: Matrix.Diagonal((1.0, s, 1.0, 1.0)) for b, s in self.bscale.items()}
+        self.Sinv = {b: m.inverted() for b, m in self.S.items()}
+        self.noinh = {b.name for b in bones if b.inherit_scale == "NONE"}
+        self.slen = {b: L * self.bscale.get(b, 1.0) for b, L in self.len.items()}
 
     def reset(self, to=None):
         self.basis = dict(to if to is not None else self.base)
@@ -150,12 +164,33 @@ class Body:
     def keep(self):
         self.base = dict(self.basis)
 
+    def _par(self, b):
+        """The bone's parent space (Blender's BKE_bone_parent_transform for inherit_scale FULL or NONE)."""
+        p = self.par[b]
+        if p is None:
+            return self.rest[b]
+        offs = self.rinv[p] @ self.rest[b]
+        Mp = self.M(p)
+        if b in self.noinh:
+            R = Mp.to_3x3().normalized().to_4x4()
+            R.translation = Mp.translation
+            m = R @ offs
+            m.translation = (Mp @ offs).translation
+            return m
+        return Mp @ offs
+
     def M(self, b):
         b = bn(b)
         m = self.memo.get(b)
         if m is None:
-            p = self.par[b]
-            m = (self.rest[b] if p is None else self.M(p) @ self.rinv[p] @ self.rest[b]) @ self.basis[b]
+            par = self._par(b)
+            if b in self.noinh:
+                m = par.to_3x3().to_4x4() @ self.basis[b]
+                m.translation = par.translation
+            else:
+                m = par @ self.basis[b]
+            if b in self.S:
+                m = m @ self.S[b]
             self.memo[b] = m
         return m
 
@@ -188,9 +223,13 @@ class Body:
 
     def set_M(self, b, Mdes):
         b = bn(b)
-        p = self.par[b]
-        par = self.rest[b] if p is None else self.M(p) @ self.rinv[p] @ self.rest[b]
-        self.basis[b] = par.inverted() @ Mdes
+        par = self._par(b)
+        Md = Mdes @ self.Sinv[b] if b in self.S else Mdes
+        if b in self.noinh:
+            # the head is fixed by the parent: only the orientation is the bone's own
+            self.basis[b] = (par.to_3x3().inverted() @ Md.to_3x3()).to_4x4()
+        else:
+            self.basis[b] = par.inverted() @ Md
         self._dirty(b)
 
     def turn(self, b, q, about=None):
@@ -220,7 +259,7 @@ class Body:
         pole. Returns (middle joint, wanted distance / chain length)."""
         b1, b2 = bn(b1), bn(b2)
         S = self.head(b1)
-        L1, L2 = self.len[b1], self.len[b2]
+        L1, L2 = self.slen[b1], self.slen[b2]
         d = Vector(target) - S
         ratio = d.length / (L1 + L2)
         dl = min(max(d.length, abs(L1 - L2) + 1e-3), reach * (L1 + L2) - 1e-4)
@@ -269,7 +308,7 @@ class Body:
 
     def neutral(self, side):
         rel, nl, tl = self.hand_axes(side)
-        R = self.M(f"{side}ForeArm").to_3x3() @ rel
+        R = self.M(f"{side}ForeArm").to_3x3().normalized() @ rel
         return R.col[1].normalized(), (R @ nl).normalized(), (R @ tl).normalized(), R
 
     def palm(self, side):
@@ -395,11 +434,72 @@ FINGERS = [f"{s}Hand{f}{k}" for s in ("Left", "Right") for f in ("Index", "Middl
 
 # ---------------------------------------------------------------- measurements on the rest rig and mesh
 
+def rest_co(o):
+    """World rest coordinates of a mesh's vertices (n x 3, the mesh's own vertex order) with its shape keys applied
+    (relative keys at their stored values), not deformed by the rig. The library's body meshes keep the MakeHuman
+    basis shape in their raw vertices and each person's shape in shape keys (fig 26 is 1.9 m tall, its raw body
+    1.67 m), so raw coordinates are only right for the fitted proxies (clothes, eyes, hair)."""
+    me = o.data
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    sk = me.shape_keys
+    if sk is not None and len(sk.key_blocks) > 1 and sk.use_relative:
+        kco = {}
+
+        def get(kb):
+            if kb.name not in kco:
+                a = np.empty(n * 3)
+                kb.data.foreach_get("co", a)
+                kco[kb.name] = a
+            return kco[kb.name]
+        ref = sk.reference_key
+        out = get(ref).copy()
+        for kb in sk.key_blocks:
+            if kb == ref or kb.mute or abs(kb.value) < 1e-6:
+                continue
+            out += kb.value * (get(kb) - get(kb.relative_key))
+        co = out
+    co = co.reshape(-1, 3)
+    M = np.array(o.matrix_world)
+    return co @ M[:3, :3].T + M[:3, 3]
+
+
 def body_mesh(coll):
     for o in coll.objects:
         if o.type == "MESH" and any(m.type == "MASK" for m in o.modifiers):
             return o
     return None
+
+
+def arm_length(body):
+    """Shoulder joint to the palm's centre (m), the bones as they are (scaled or not)."""
+    R = body.rest
+    wrist_palm = (R[bn("LeftHand")].translation - 0.5 * (R[bn("LeftHand")].translation +
+                                                         R[bn("LeftHandMiddle1")].translation)).length
+    return body.slen[bn("LeftArm")] + body.slen[bn("LeftForeArm")] + wrist_palm
+
+
+def scale_arms(rig, body, prop):
+    """Correct the library's short arms to adult-average proportions on this local copy (the library file is not
+    touched): the upper arm and the forearm reach prop["upper"] and prop["fore"] of the person's height (Drillis and
+    Contini's table: 0.186 H and 0.146 H) by a static pose scale along each bone; the armature data becomes a local
+    copy so the forearm and the hand stop inheriting the scale (they move to the lengthened bone's tail, keep their
+    own size). Returns {bone: scale}, stored on the rig for Body()."""
+    H = body.tail("Head").z + 0.02
+    if rig.data.library is not None or rig.data.users > 1:
+        rig.data = rig.data.copy()
+    out = {}
+    for side in ("Left", "Right"):
+        for bone, key in (("Arm", "upper"), ("ForeArm", "fore")):
+            b = bn(side + bone)
+            s = prop[key] * H / body.len[b]
+            out[b] = round(float(s), 4)
+            rig.pose.bones[b].scale = (1.0, s, 1.0)
+        for child in ("ForeArm", "Hand"):
+            rig.data.bones[bn(side + child)].inherit_scale = "NONE"
+    rig["dance_bone_scale"] = json.dumps(out)
+    return out
 
 
 def measure(coll, rig, body):
@@ -409,9 +509,9 @@ def measure(coll, rig, body):
     d = {}
     d["hips_z"] = R[bn("Hips")].translation.z
     d["shoulder_z"] = 0.5 * (R[bn("LeftArm")].translation.z + R[bn("RightArm")].translation.z)
-    wrist_palm = (R[bn("LeftHand")].translation - 0.5 * (R[bn("LeftHand")].translation +
-                                                         R[bn("LeftHandMiddle1")].translation)).length
-    d["arm"] = body.len[bn("LeftArm")] + body.len[bn("LeftForeArm")] + wrist_palm
+    d["arm"] = arm_length(body)
+    d["upper_arm"] = body.slen[bn("LeftArm")]
+    d["forearm"] = body.slen[bn("LeftForeArm")]
     d["height"] = body.tail("Head").z + 0.02
     d["leg"] = body.len[bn("LeftUpLeg")] + body.len[bn("LeftLeg")]
     d["hip_w"] = hip_half_width(coll, d["hips_z"])
@@ -448,20 +548,22 @@ def measure(coll, rig, body):
         face["REye"] = Vector((-0.032, hd.y - 0.09, ez))
     if bm is not None:
         gi = bm.vertex_groups.get("body")
-        mw = bm.matrix_world
-        pts = []
+        wco = rest_co(bm)
+        keep = []
         for v in bm.data.vertices:
             if gi is not None and not any(g.group == gi.index and g.weight > 0.5 for g in v.groups):
                 continue
-            if v.co.z > ez - 0.12:
-                pts.append(tuple(mw @ v.co))
-        pts = np.array(pts)
-        band = pts[(pts[:, 2] > ez - 0.075) & (pts[:, 2] < ez - 0.01) & (np.abs(pts[:, 0]) < 0.02)]
-        face["Nose"] = Vector(band[np.argmin(band[:, 1])]) if len(band) else Vector((0, hd.y - 0.11, ez - 0.04))
-        ear = pts[(pts[:, 2] > ez - 0.045) & (pts[:, 2] < ez + 0.005) & (np.abs(pts[:, 1] - (hd.y + 0.0)) < 0.06)]
-        if len(ear):
-            face["LEar"] = Vector(ear[np.argmax(ear[:, 0])])
-            face["REar"] = Vector(ear[np.argmin(ear[:, 0])])
+            keep.append(v.index)
+        pts = wco[keep] if keep else np.zeros((0, 3))
+        pts = pts[pts[:, 2] > ez - 0.12] if len(pts) else pts
+        if len(pts):
+            band = pts[(pts[:, 2] > ez - 0.075) & (pts[:, 2] < ez - 0.01) & (np.abs(pts[:, 0]) < 0.02)]
+            if len(band):
+                face["Nose"] = Vector(band[np.argmin(band[:, 1])])
+            ear = pts[(pts[:, 2] > ez - 0.045) & (pts[:, 2] < ez + 0.005) & (np.abs(pts[:, 1] - (hd.y + 0.0)) < 0.06)]
+            if len(ear):
+                face["LEar"] = Vector(ear[np.argmax(ear[:, 0])])
+                face["REar"] = Vector(ear[np.argmin(ear[:, 0])])
     face.setdefault("Nose", Vector((0, hd.y - 0.11, ez - 0.04)))
     face.setdefault("LEar", Vector((0.075, hd.y, ez - 0.02)))
     face.setdefault("REar", Vector((-0.075, hd.y, ez - 0.02)))
@@ -480,14 +582,14 @@ def hip_half_width(coll, hz):
         gi = {g.index: g.name[len(P):] for g in o.vertex_groups if g.name.startswith(P)}
         if not gi:
             continue
-        mw = o.matrix_world
+        wco = rest_co(o)
         for v in o.data.vertices:
             gg = [g for g in v.groups if g.group in gi]
             if not gg or gi[max(gg, key=lambda g: g.weight).group] not in ("Hips", "LeftUpLeg", "RightUpLeg"):
                 continue
-            c = mw @ v.co
-            if hz - 0.15 < c.z < hz + 0.08:
-                w = max(w, abs(c.x))
+            c = wco[v.index]
+            if hz - 0.15 < c[2] < hz + 0.08:
+                w = max(w, abs(float(c[0])))
     return w
 
 
@@ -584,8 +686,7 @@ def body_parts(coll, body):
         if not gi:
             continue
         me = o.data
-        mw = o.matrix_world
-        co = np.array([tuple(mw @ v.co) for v in me.vertices])
+        co = rest_co(o)
         dom = []
         for v in me.vertices:
             gg = [g for g in v.groups if g.group in gi]
