@@ -352,3 +352,30 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Sixth round"); production log 15
     to 4 cm). Make it none.
 - **Open for the human:** open question 14, whether S2.5's whip needs a true cheek-by-cheek hold ("his lips near her
   ear"), which would put her to his right and change the whip's path.
+
+## 18. 2026-11-20 — M3 dance, seventh round: no lunge, his held hand at walking speed (agent, from decisions 17; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Seventh round"); production log 16.
+- **Toe-off, and where a travelling step lands, in every pattern (subagent's proposal 27, accepted).**
+  - A standing foot lifts its heel about the ball as the body passes it, up to 55°.
+  - A travelling step lands 0.4–0.6 of the way to the next one, whichever keeps the longer reach shortest.
+  - A swinging foot holds the hips down only as it leaves and as it lands.
+  - **As built:**
+    - the underarm pass's pelvis drop is 8.4 cm median (round 6: 24 cm);
+    - the left side pass's is 5.9 cm (13);
+    - no other pattern's drop is more than 0.5 cm deeper than in round 6.
+- **The pelvis drop is a standing check (subagent's proposal 28, accepted).**
+  - Recorded per pattern, for follows and leads, in `checks.json` `pelvis_drop`.
+  - The underarm pass stays at or under 13 cm.
+  - No pattern gets more than a centimetre deeper than in round 7.
+- **His held hand in the world (subagent's proposal 29, accepted).**
+  - A lead's hand holding hers is measured at the faster of its world speed and its speed against his unturned pelvis.
+  - The world speed is now 1.17–1.29 m/s in every pass.
+  - Against his pelvis it is 1.26–1.43 m/s, over 1.3 in six passes. That is accepted for now: the camera sees the
+    world speed, and slowing it further would move the passing distance. The target stays at 1.3.
+  - This answers the subagent's open question 17; it is not put to the human.
+- **His fingers clear of her head (subagent's proposal 30, accepted):** no contact in any span.
+- **Held for the human's notes, then the next round:**
+  - 157 frame jumps over 3 cm, most in the whip's closed-position turn;
+  - her own raised forearm into her own head mesh, up to 9 cm, worst in follow6's underarm pass and tuck turn. This
+    was there in rounds 5 and 6, but in more frames now.

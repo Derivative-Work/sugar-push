@@ -1121,6 +1121,196 @@ What they show:
   comes from the same scratch script as rounds 4 and 5.
 - **The chart:** `review/m3_dance_signals.png` was redrawn with round 5 as "before".
 
+### Seventh round: no lunge, his hand leading her through, fewer jumps (decisions 17)
+
+Decisions 17 accepted the underarm pass's geometry, `closeness`, `hand_speed` as the target and the anti-snap work. It
+sent back her lunge, the joined hand's speed and the frame jumps. What the lead measured on round 6's joints
+(`bob.py`, `uap_hand.py`):
+- in the underarm pass the follows' pelvis dropped a median 24 cm below standing (max 26), her head 26 (28). The
+  other patterns: sugar push 7 (9), tuck turn 4 (6), left side pass 13 (17), whip 8 (11). From the side, on 3 and 3e,
+  it was a deep fencing lunge;
+- his left wrist peaked at 1.34 to 1.73 m/s in the world about 3 to 3.3, and 1.29 to 1.76 against his unturned
+  pelvis. `hand_speed` found 1.38 at most, because his chest was turning;
+- 148 frame jumps over 3 cm were left, and his fingers touched the equal-height couple's heads in two passes.
+
+**The lunge, and where it came from.** At its deepest (count 3.1) her trailing foot was 0.58 to 0.62 m behind her
+pelvis and the front foot only 0.10 to 0.13 m ahead. Every travelling foot landed where the body would be 0.4 of the
+way to the next step, so on a long, fast step the body ran half a metre past it before it left the floor. The legs'
+reach then held the hips down. The left side pass had the same, at 0.47 to 0.55 m. With that fixed, the same thing
+showed at the underarm pass's anchor on 5: the foot of 4 was 0.5 m behind as she travelled into it.
+
+**What changed in the feet** (`dance_steps`: `_feet`, `Track.foot_at`, `Track.toe_pitch`; every pattern, every
+dancer):
+- **Toe-off.** A standing foot whose next step travels (0.2 m or more) lifts its heel about the ball as the body goes
+  on past it: from 0.22 to 0.55 of a leg length past it (minimum jerk), up to 55°. The swing then starts from that
+  pitch. The ankle rises about 7 cm and the leg reaches back further.
+- **Where a travelling step lands.** It lands under where the body will be between 0.40 and 0.60 of the way to the
+  next step, whichever keeps the longer of its two reaches the shortest. One reach is forward to the foot as it
+  lands; the other is back to it as the next step lands (0.1 s after, when it lifts), less the toe-off's help (0.15
+  of a leg length).
+  - Always 0.4 (round 6) put the body far past the foot by the next step.
+  - Always 0.5 reached too far forward where she speeds up after landing (the whip's walk-in, the extended pass's 5):
+    those got deeper.
+- **A swinging foot holds the hips down only as it leaves the floor and as it comes to land:** for 0.1 s after
+  lift-off and 0.2 s before landing, by time. In round 6 the hips stayed down while the trailing foot was in the air.
+- **The planted-feet check** measures a toe-off foot at the ball, like a pivot (the ball stays put while the heel
+  lifts).
+
+**What changed in the underarm pass** (`pat_UAP`, `_pass`):
+- his step out of the slot reaches the same width at the same count (0.52 W, was 0.50) but starts from rest 0.4 beats
+  sooner. A sine bump starts at full speed, and his hand, still at the stretch, moved 1.4 m/s against his stepping
+  body;
+- his own travel along the slot starts on 1.8 (was 1.0), so he isn't moving back along the slot while the hand
+  travels over her head with her on 2 to 3;
+- her walk eases in and out over a fifth of it each way (was a quarter): the same distance in the same counts, with
+  the peak 6% lower;
+- the arch (the hands going over to beyond her head) starts on 0.5 (was 1.0), so the hand's sideways travel is
+  spread over 2.2 beats;
+- a raised hand clears her head from 22 cm over her head top once the arch starts to let go (it was 16 cm, and only
+  after the arch was fully gone), moving toward him by the least that clears 24 cm from her head's axis. His fingers
+  touched the equal-height couple's crowns there.
+
+**`checks.json`:**
+- new `pelvis_drop`: per pattern, follows and leads apart, how far the pelvis drops below standing within the
+  pattern (the 90th percentile of its height over the span), median and max with the worst instance;
+- `hand_speed` amended as decisions 17 asks: a lead's hand while it holds hers (a hand link over half weight) is
+  taken at the faster of the world and his unturned pelvis, and reported apart ("leads L held (world)"). The other
+  hands are measured as before.
+
+**Every underarm pass, round 6 → round 7.** Columns:
+- pelvis and head drop: below standing (their 90th percentile over the span), the deepest on counts 1 to 6, as in
+  `bob.py`;
+- passing distance and crossing as `underarm`; noses as `closeness`;
+- the hand on 2.0: the joined hand above her head top (nose + 12 cm);
+- his left wrist's peak speed in the world and against his unturned pelvis, counts 1 to 6, as in `uap_hand.py`.
+
+| Pass (follow) | Pelvis drop (cm) | Head drop (cm) | Passing (m) | Noses (cm) | Crossing: share, clearance | Hand on 2.0 over her head top (cm) | His hand, world peak (m/s, at) | Against his pelvis (m/s, at) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Verse 1, 20 (follow3) | 19 → 10 | 22 → 9 | 0.41 → 0.42 | 36 → 32 | 0.92, 18 cm → 0.94, 14 cm | +3 → +7 | 1.47 (3.2) → 1.28 (1.2) | 1.49 (3.2) → 1.33 (2.3) |
+| Verse 1, 24 (follow2) | 23 → 8 | 25 → 7 | 0.41 → 0.40 | 35 → 32 | 0.90, 20 cm → 0.92, 17 cm | +1 → +4 | 1.43 (3.3) → 1.23 (5.0) | 1.49 (3.1) → 1.30 (4.6) |
+| Verse 1, 28 (follow5) | 24 → 8 | 25 → 9 | 0.43 → 0.44 | 35 → 31 | 0.91, 22 cm → 0.93, 15 cm | -2 → +3 | 1.37 (3.2) → 1.23 (4.6) | 1.36 (3.2) → 1.34 (4.1) |
+| Verse 1, 48 (follow2) | 16 → 7 | 18 → 6 | 0.45 → 0.43 | 37 → 32 | 0.92, 18 cm → 0.95, 14 cm | +3 → +4 | 1.24 (5.0) → 1.20 (5.0) | 1.22 (1.1) → 1.26 (4.6) |
+| Rotation 1, 60 (follow2) | 24 → 10 | 28 → 10 | 0.34 → 0.36 | 40 → 37 | 0.83, 27 cm → 0.80, 21 cm | +9 → +11 | 1.60 (3.3) → 1.29 (4.9) | 1.65 (3.3) → 1.43 (2.5) |
+| Rotation 1, 66 (follow1) | 22 → 8 | 22 → 11 | 0.47 → 0.46 | 36 → 32 | 0.91, 21 cm → 0.94, 14 cm | +5 → +8 | 1.46 (2.9) → 1.23 (4.6) | 1.52 (3.0) → 1.36 (1.1) |
+| Chorus 1, 76 (follow4) | 26 → 9 | 28 → 9 | 0.40 → 0.41 | 36 → 33 | 0.90, 19 cm → 0.90, 18 cm | +3 → +8 | 1.73 (3.3) → 1.17 (1.1) | 1.75 (3.3) → 1.30 (2.6) |
+| Chorus 1, 82 (follow4) | 25 → 9 | 27 → 10 | 0.45 → 0.45 | 37 → 34 | 0.93, 17 cm → 0.93, 16 cm | +3 → +7 | 1.73 (3.2) → 1.18 (1.2) | 1.76 (3.2) → 1.29 (1.1) |
+| Chorus 1, 86 (follow6) | 25 → 8 | 26 → 8 | 0.39 → 0.39 | 33 → 30 | 0.89, 24 cm → 0.95, 15 cm | +0 → +3 | 1.34 (3.0) → 1.26 (4.7) | 1.29 (3.0) → 1.32 (4.7) |
+| Chorus 1, 87 (follow5) | 24 → 9 | 27 → 12 | 0.41 → 0.40 | 40 → 37 | 0.91, 22 cm → 0.91, 20 cm | +4 → +8 | 1.64 (3.3) → 1.17 (1.2) | 1.66 (3.3) → 1.31 (2.7) |
+
+- **The lunge is gone.** Her pelvis drops 7 to 10 cm (median 8.5; was 16 to 26, median 24), her head 6 to 12 (was 18
+  to 28). The deepest is now on the anchor (5.1 to 5.2), not a lunge on 3. From the side on 3 and 3e she stands up
+  through the step, her back heel lifting, where round 6 was a deep fencing lunge.
+- **The geometry holds:**
+  - every pass is under the arm, at 80 to 95% of the way from his shoulder to the hands, with 14 to 21 cm clear (was
+    17 to 27);
+  - noses are 30 to 37 cm apart (was 33 to 40);
+  - eight passes are 0.40 to 0.46 m off his line, with 0.39 in chorus 1 beat 86 and 0.36 in rotation 1 beat 60 (was
+    0.39 and 0.34);
+  - the hand on 2.0 is 3 to 11 cm over her head top in every pass, the shortest lead's two included (was −2 to +9).
+- **His hand in the world is at or under 1.3 m/s in every pass** (1.17 to 1.29; was 1.24 to 1.73). Against his unturned
+  pelvis it peaks at 1.26 to 1.43 m/s (was 1.22 to 1.76), over 1.3 in six passes:
+  - 1.31 to 1.43 about 2.3 to 2.7 in three, as he steps out and back along the slot while the hand goes over with
+    her;
+  - 1.32 to 1.36 in the other three, at the start (1.1) and as the hands come down (4.1 to 4.7).
+
+  That is the target not met; below.
+- **Her right hand on 5.2** (1.29 to 1.64 m/s against her pelvis; was 1.63 to 2.08): in the world it moves 0.59 to 0.76
+  m/s, coming down at 0.55 to 0.69 m/s from 1.2 to 1.3 m high while her body travels into the anchor. That is the
+  hand lowering as her body carries on past it, not a whip down. The speed against her pelvis is mostly her own
+  travel.
+
+**The pelvis drop in every pattern, round 6 → round 7** (`checks.json` `pelvis_drop`, all spans together):
+
+| Pattern | Follows: median (max), cm | Leads: median (max), cm | Instances |
+| --- | --- | --- | --- |
+| Sugar push | 7.1 (9.4) → 7.1 (9.4) | 0.6 (0.7) → 0.6 (0.7) | 18 |
+| Tuck turn | 3.8 (5.9) → 3.7 (5.4) | 0.6 (0.7) → 0.6 (0.7) | 14 |
+| Whip | 8.2 (11.3) → 7.7 (9.1) | 0.6 (0.7) → 0.6 (0.7) | 11 |
+| Left side pass | 12.9 (17.0) → 5.9 (7.5) | 0.6 (0.7) → 0.6 (0.7) | 10 |
+| Underarm pass | 23.8 (25.8) → 8.5 (10.4) | 3.1 (3.5) → 3.6 (4.3) | 10 |
+| Extended side pass | 7.8 (7.8) → 8.1 (8.1) | 0.7 (0.7) → 0.7 (0.7) | 1 |
+| Free spin | 2.8 (2.8) → 2.7 (2.7) | 0.7 (0.7) → 0.7 (0.7) | 1 |
+| Extended sugar push | 5.4 (5.4) → 1.1 (1.1) | 0.7 (0.7) → 0.7 (0.7) | 1 |
+
+- **No pattern is deeper,** apart from the extended side pass's one instance, 7.8 → 8.1 cm, and the leads in the
+  underarm pass, 3.1 → 3.6 cm (his step out of the slot).
+- **The left side pass** comes down with the same fix, 12.9 (17.0) → 5.9 (7.5). So do the whip, 8.2 (11.3) → 7.7 (9.1),
+  and the extended sugar push.
+- **`hips_drop_for_reach`:** the worst hip drop for the legs' reach falls from 0.22 to 0.24 m to 0.09 to 0.10 m in
+  every span.
+
+**Hand speed** (`hand_speed` as amended, measured the same way on both rounds' joints, all spans):
+- **Leads' held hands** (the faster of world and unturned pelvis): 17 moves over 1.3 m/s, max 1.81 → 7, max 1.43.
+  - Five are in underarm passes: lead1's in rotation 1 at beat 61.2 (1.43); lead3's at 21.3 and 71.1 (1.33, 1.34);
+    lead1's at 62.7 (1.33); lead4's at 87.0 (1.31).
+  - One is lead5's at chorus 1 beat 89.3 (1.32) as the hands come down.
+  - One is lead0's in a tuck turn's lowering at 65.4 (1.36).
+- **All moves over 1.3:** 38 → 28.
+  - Besides the held hands above: 15 of her right hand in the underarm pass on 3& to 5, and 6 of his right hand
+    leaving her back in the whip.
+  - Her hand is measured against her own body, which turns and travels under the hands. On 5.2 it moves 0.6 to
+    0.8 m/s in the world (above).
+- **Frame jumps over 3 cm: 148 → 157** (verse 1 83 → 85, rotation 1 23 → 28, chorus 1 42 → 44): not brought down.
+  - The 9.4 cm one (follow5's left hand, verse 1 beat 36.15) is gone. The biggest left is 8.9 cm (lead3's left hand,
+    chorus 1 beat 91.1).
+  - Most are in the whip's closed-position turn on 2& to 4&, 3 to 4 cm, in his left hand (holding hers) and her left
+    hand on his arm. One cause, traced in follow1's whip at beat 35.0: her step on 4 lands 0.41 m ahead of her hip,
+    and over the swing's last frame the legs' reach drops her hips 7 cm. That carries both hands with it.
+  - I tried two fixes and dropped both:
+    - letting the hips anticipate the landing foot from where it will land made the whip and tuck turn drop deeper
+      (median 8 → 11 cm and 4 → 5);
+    - limiting each wrist's one-frame step against its own motion made the held hands run away (to 7.8 m/s).
+
+    The jumps need the whip's step on 4 to land nearer under her, a change to the whip's steps for the next round.
+- **His fingers on her head:** none in any span (was 4 and 3 frames, up to 4 cm). The keypoints keep at least 7 cm
+  clear of her head points, crown included.
+
+**Checks per span**
+
+| Check (round 6 → round 7) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Readable cues: rule failures; onset audit at or below 0 | 0; 0 (both rounds) | 0; 0 | 0; 0 |
+| Vertical moves over 1.3 m/s | 0 (both) | 0 (both) | 1 → 0 |
+| Underarm passes failing; noses under 25 cm | 0; 0 (both) | 0; 0 | 0; 0 |
+| Her turning rate, follows, shoulders (peak °/s) | 492 (unchanged) | 467 | 478 |
+| Tuck turn's hand on 3 (share up) | 92 to 99% (unchanged) | | |
+| Hips lowered for the legs' reach (max, m) | 0.22 → 0.09 | 0.22 → 0.10 | 0.24 → 0.09 |
+| Pelvis drop, underarm pass, follows (median; max, m) | 0.08; 0.10 | 0.09; 0.10 | 0.09; 0.09 |
+| Hand frames clamped at the arms' reach | 579 → 580 | 80 (unchanged) | 260 → 263 |
+| Palm gap, connected hands (median; p95; max, mm) | 40; 57; 154 (unchanged) | 40; 57 → 59; 152 | 40; 62 → 61; 152 |
+| Bodies at their limit (follow-seconds) | 12.3 (unchanged) | 2.3 → 2.5 | 6.8 (unchanged) |
+| Dynamics: peak acceleration, jerk (follows) | 5.6, 59 (unchanged) | 4.9, 48 | 5.1, 51 |
+| Capsules: thigh/thigh (max overlap, m; frames) | 0.12 (330) → 0.13 (333) | 0.10 (57) → 0.11 (52) | 0.12 (220) → 0.13 (209) |
+| Hands into the partner's head (clipped frames; max m) | 0 (both) | 4; 0.04 → 0 | 3; 0.04 → 0 |
+| Her own hand or forearm at her head (frames; max m) | 19; 0.09 (unchanged) | 17 → 23; 0.09 | 34 → 60; 0.09 |
+| Timing, leads/follows (median ms) | −24/+34 (unchanged) | −23/+17 | −21/+27 → +28 |
+| Feet planted (max mm/s) | 0.14 (unchanged) | 0.14 | 0.20 |
+
+**Looked at** (`renders/m3/dance/strips/`): `<span>_<beat>_couple_<side|overhead>_r6r7.jpg`, round 6 above round 7
+for verse 1 beat 20, chorus 1 beat 86 and rotation 1 beat 60, every quarter beat from 1& to 4&. Round 6's stills are
+the ones rendered in round 6. Also `eyes_uap_20.jpg`, round 6 above round 7 (the round 5 → 6 sheet kept as
+`eyes_uap_20_r5r6.jpg`).
+- **From the side:** on 3 and 3e round 6 is a long lunge, her back leg straight out behind her and her hips low. In
+  round 7 she steps through upright, her back heel up and the knee soft. The arch over her is the same.
+- **From above and from her eyes:** as in round 6 (the pass's geometry is unchanged).
+
+**Not fixed, or new:**
+- **His hand against his own pelvis** is still over 1.3 m/s in six underarm passes (1.31 to 1.43). It is under 1.3 in
+  the world in all of them. The rest is his body moving away from the hand: stepping out of the slot and travelling
+  back along it while she goes past. Slowing it further means a slower step out or less travel for him, which moves
+  the passing distance and her walk (open question 17).
+- **Frame jumps: 157**, not brought toward zero (above).
+- **Her own hand at her head:** 23 and 60 frames in rotation 1 and chorus 1 (was 17 and 34), at the same 9 cm worst.
+  The worst is follow6's right forearm, the equal-height couple's follow (not traced further).
+- **Passing distance:** two passes still under 0.40 (0.39 and 0.36), as in round 6.
+
+**Builds:** round 6's renders were copied first, whole, to `renders/m3/dance_round6/` (2.1 GB). GPU idle (309 MiB) and
+257 GB free before the run.
+- **Runs:** about a dozen three-span solves to a scratch folder while tuning (each about 4 min, three in parallel).
+- **The final run** of `bash scripts/m3_dance.sh`: 1422 s, exit 0. Its measures match the last scratch solve.
+- **Strips:** round 7's couple stills and the Follow's view come from the same scratch scripts as round 6.
+- **The chart:** `review/m3_dance_signals.png` was redrawn with round 6 as "before".
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -1397,6 +1587,28 @@ scratchpad, not kept:
     - the raised point stays softly under the arms' highest meeting height;
     - every wrist target passes a 35 ms low-pass between frames.
 
+### Seventh round (for decisions 18)
+
+27. **Toe-off and where a travelling step lands** (every pattern):
+    - a standing foot lifts its heel about the ball as the body goes on past it, up to 55°;
+    - a travelling step lands between 0.4 and 0.6 of the way to the next, balancing the reach forward as it lands
+      against the reach back as it lifts;
+    - a swinging foot holds the hips down only as it leaves and as it lands.
+
+    As built, the underarm pass's pelvis drop is 8.5 cm median (10.4 max), the left side pass's 5.9 (7.5), and no
+    pattern deeper than round 6 (the extended side pass +0.3 cm, the leads in the underarm pass +0.5 cm).
+28. **The pelvis drop as a standing check** (`checks.json` `pelvis_drop`), per pattern, follows and leads: the
+    underarm pass at or under the left side pass's round 6 median (13 cm), and no pattern deeper than its round 7
+    value by more than a centimetre.
+29. **The held hand in the world:**
+    - a lead's hand holding hers is measured at the faster of the world and his unturned pelvis (`hand_speed`, "held
+      (world)"), at most 1.3 m/s;
+    - in the underarm pass his step out starts from rest, his own travel starts on 1.8, her walk eases over a fifth
+      each way, and the arch starts on 0.5;
+    - as built: the world is at or under 1.29 m/s in every pass; against his pelvis 1.26 to 1.43.
+30. **His fingers clear of her head:** after the crossing, the raised hand clears 24 cm from her head's axis from 22
+    cm over her head top down (as built: no contact in any span).
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
@@ -1444,3 +1656,7 @@ scratchpad, not kept:
 16. (Sixth round) In the underarm pass his raised hand now travels over her head with her, at her walking speed
     against his body (up to 1.38 m/s), instead of waiting at a gate. That is how the arch keeps its room. Does his arm
     read as leading her through, or as being pulled along?
+17. (Seventh round) In the underarm pass his raised hand now moves at 1.29 m/s at most in the world, but up to 1.43
+    m/s against his own pelvis, because he steps out of the slot and travels back along it as she passes. The
+    camera sees the world speed. Is the hand's speed against his body worth slowing his step out or his travel for,
+    with the passing distance and her walk changing with them?

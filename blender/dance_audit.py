@@ -838,19 +838,55 @@ def _body_frame(k):
     return pel, yaw
 
 
-def hand_speed(kp, frames, fps, grid):
+def _segments(sp, v, pos, bt, nm, wn, frame, mask=None):
+    """Moves: runs of frames moving (over 0.05 m/s) in one direction (v), over 0.25 m (pos), with their peak speed."""
+    out = []
+    mov = sp > 0.05
+    if mask is not None:
+        mov &= mask
+    i = 0
+    while i < len(sp):
+        if not mov[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(sp) and mov[j] and np.dot(v[j], v[i]) > 0:
+            j += 1
+        dist = float(np.linalg.norm(pos[j - 1] - pos[i]))
+        if dist > 0.25:
+            out.append({"dancer": nm, "wrist": wn, "beat": round(float(bt[i]), 2), "m": round(dist, 3),
+                        "peak_mps": round(float(np.max(sp[i:j])), 2), "frame": frame})
+        i = j
+    return out
+
+
+def _lead_connected(P, nm, side, t):
+    """Per time: is the lead's hand on that side holding a partner's hand (a hand link at over half weight)?"""
+    m = np.zeros(len(t), bool)
+    if P is None:
+        return m
+    for L in P.links:
+        if L.lead == nm and L.kind == "hand" and L.lside == side:
+            m |= np.array([float(L.w(x)[0]) for x in t]) > 0.5
+    return m
+
+
+def hand_speed(kp, frames, fps, grid, P=None):
     """Per dancer and wrist, relative to the pelvis in the chest's frame: every move over 0.25 m (in any direction)
     with its peak speed (the slower of that and against the pelvis not turned), and every single-frame jump (a
-    frame's step more than JUMP_M off the mean of the steps either side)."""
+    frame's step more than JUMP_M off the mean of the steps either side). A lead's hand while it holds hers is taken
+    as the camera sees it as well (round 7, decisions 17): the faster of the world and against his pelvis not turned
+    (his chest turning under the arch hid the hand sweeping over her head)."""
     ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
     ker /= ker.sum()
     t = np.asarray(frames, float) / fps
     bt = np.array([grid.beat_at(x) for x in t])
+    sm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 3, mode="edge"), ker, "valid") for j in range(3)], 1)
     moves, jumps = [], []
     for nm, k in kp.items():
         pel, yaw = _body_frame(k)
         c, s = np.cos(-yaw), np.sin(-yaw)
-        for wi, wn in ((K_RWR, "R"), (K_LWR, "L")):
+        for wi, wn, side in ((K_RWR, "R", "Right"), (K_LWR, "L", "Left")):
             d = k[:, wi] - pel
             rel = np.stack([c * d[:, 0] - s * d[:, 1], s * d[:, 0] + c * d[:, 1], d[:, 2]], 1)
             # a jump: one frame's step off the steps either side of it (a smooth move, even a quick one, has its
@@ -861,27 +897,20 @@ def hand_speed(kp, frames, fps, grid):
             for i in np.nonzero(dev > JUMP_M)[0]:
                 jumps.append({"dancer": nm, "wrist": wn, "beat": round(float(bt[i + 1]), 2),
                               "m": round(float(dev[i]), 3)})
-            rs = np.stack([np.convolve(np.pad(rel[:, j], 3, mode="edge"), ker, "valid") for j in range(3)], 1)
-            ds = np.stack([np.convolve(np.pad(d[:, j], 3, mode="edge"), ker, "valid") for j in range(3)], 1)
+            rs, ds = sm(rel), sm(d)
             v = np.gradient(rs, 1.0 / fps, axis=0)
+            vd = np.gradient(ds, 1.0 / fps, axis=0)
             # the speed: the slower of the hand against the turning chest and against the pelvis not turned, so a
             # turn under a held hand (the hand still, the body turning) and a spin with the arms held (the hand
             # turning with the body) are not hand moves: their speed is the turn's, under its own limit
-            sp = np.minimum(np.linalg.norm(v, axis=1), np.linalg.norm(np.gradient(ds, 1.0 / fps, axis=0), axis=1))
-            mov = sp > 0.05
-            i = 0
-            while i < len(sp):
-                if not mov[i]:
-                    i += 1
-                    continue
-                j = i
-                while j < len(sp) and mov[j] and np.dot(v[j], v[i]) > 0:
-                    j += 1
-                dist = float(np.linalg.norm(rs[j - 1] - rs[i]))
-                if dist > 0.25:
-                    moves.append({"dancer": nm, "wrist": wn, "beat": round(float(bt[i]), 2), "m": round(dist, 3),
-                                  "peak_mps": round(float(np.max(sp[i:j])), 2)})
-                i = j
+            sp = np.minimum(np.linalg.norm(v, axis=1), np.linalg.norm(vd, axis=1))
+            conn = _lead_connected(P, nm, side, t) if nm.startswith("lead") else np.zeros(len(t), bool)
+            moves += _segments(sp, v, rs, bt, nm, wn, "body", ~conn)
+            if conn.any():
+                ws = sm(k[:, wi])
+                vw = np.gradient(ws, 1.0 / fps, axis=0)
+                spw = np.maximum(np.linalg.norm(vw, axis=1), np.linalg.norm(vd, axis=1))
+                moves += _segments(spw, vw, ws, bt, nm, wn, "world (holding her hand)", conn)
     return moves, jumps
 
 
@@ -889,9 +918,55 @@ def summarize_hand_speed(moves, jumps):
     g = {}
     for r in moves:
         who = "instructor" if r["dancer"] == "instructor" else r["dancer"].rstrip("0123456789") + "s"
-        g.setdefault(f"{who} {r['wrist']}", []).append(r["peak_mps"])
+        held = " held (world)" if r.get("frame", "body").startswith("world") else ""
+        g.setdefault(f"{who} {r['wrist']}{held}", []).append(r["peak_mps"])
     per = {k: {"n": len(v), "peak_median_mps": round(float(np.median(v)), 2), "peak_max_mps": round(float(max(v)), 2),
                "over": int(sum(x > HAND_VMAX_MPS for x in v))} for k, v in sorted(g.items())}
     return {"moves": per, "over": int(sum(r["peak_mps"] > HAND_VMAX_MPS for r in moves)), "jumps": len(jumps),
             "fastest": sorted(moves, key=lambda r: -r["peak_mps"])[:6],
             "biggest_jumps": sorted(jumps, key=lambda r: -r["m"])[:6]}
+
+
+# ---------------------------------------------------------------- the pelvis's drop per pattern (round 7; decisions 17)
+# How far each dancer's pelvis drops below standing within a pattern (counts 1 to n): standing is the 90th percentile of
+# the pelvis height over the span. Reported per pattern, follows and leads apart (median and max), with the worst
+# instance and when. A deep drop reads as a lunge or a crouch; the underarm pass's is to stay at or under the left
+# side pass's median (13 cm in round 6), ideally near a sugar push's (7 cm).
+
+def pelvis_drop(P, kp, frames, fps, t0=None, t1=None):
+    tf = np.asarray(frames, float) / fps
+    bt = np.array([P.grid.beat_at(x) for x in tf])
+    ref = {n: float(np.percentile((k[:, K_RHIP, 2] + k[:, K_LHIP, 2]) / 2, 90)) for n, k in kp.items()}
+    rows = []
+    for c in P.couples:
+        for ins in c.instances:
+            if t0 is not None and not (t0 - 0.05 <= ins["t0"] < t1):
+                continue
+            cnt = bt - ins["b0"] + 1
+            if cnt[0] > 1.0 or cnt[-1] < ins["n"]:
+                continue
+            m = (cnt >= 1.0) & (cnt <= ins["n"])
+            for role in ("lead", "follow"):
+                nm = ins[role]
+                if nm not in kp:
+                    continue
+                pz = (kp[nm][:, K_RHIP, 2] + kp[nm][:, K_LHIP, 2]) / 2
+                i = np.nonzero(m)[0][int(np.argmin(pz[m]))]
+                rows.append({"pattern": ins["name"], "b0": ins["b0"], "role": role, "dancer": nm,
+                             "drop_m": round(ref[nm] - float(pz[i]), 3), "at": round(float(cnt[i]), 2)})
+    return rows
+
+
+def summarize_pelvis_drop(rows):
+    out = {}
+    for r in rows:
+        out.setdefault(r["pattern"], {}).setdefault(r["role"], []).append(r)
+    res = {}
+    for p, d in out.items():
+        res[p] = {}
+        for role, rr in d.items():
+            v = [r["drop_m"] for r in rr]
+            w = max(rr, key=lambda r: r["drop_m"])
+            res[p][role] = {"n": len(v), "median_m": round(float(np.median(v)), 3), "max_m": round(float(max(v)), 3),
+                            "worst": f"beat {w['b0']} {w['dancer']} count {w['at']}"}
+    return res

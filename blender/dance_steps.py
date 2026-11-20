@@ -70,6 +70,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SIM_HZ = 480                 # the physics substep (Hz)
 PIVOT_AT, PIVOT_W = 0.6, 0.2  # a pivot foot: where on her path while it stands (share of the gap), and its stance share
 KAPPA = 0.08                 # a CoM key sits this long after its step (the weight arrives after the foot)
+# toe-off (round 7): a standing foot whose next step travels lifts its heel about the ball as the body goes on past it,
+# from TOE_FROM to TOE_FULL leg lengths past (along the way to its next step) up to TOE_MAX degrees; the swing starts
+# from there. Without it the trailing leg held the hips down: her lunge on 3 in the underarm pass (decisions 17)
+TOE_FROM, TOE_FULL, TOE_MAX, TOE_STRIDE = 0.22, 0.55, 55.0, 0.2
+TOE_HELP = 0.15              # how much longer (leg lengths) the trailing leg reaches back with its heel lifted
 
 
 def load_json(rel):
@@ -538,7 +543,7 @@ def pat_SPIN(G):
 
 
 def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_turn_from=1.6, lead_turn_extra=1.2,
-          step_in=0.0, her_ease=(0.25, 0.25), her_turn_lead=0.55):
+          step_in=0.0, her_ease=(0.25, 0.25), her_turn_lead=0.55, lead_travel_from=1.0, lat_soft=False):
     """A pass (left side pass: side +1, she passes his left; underarm: side -1, his right): she travels from her
     anchor past him to the other end; he rocks back, steps out of the slot the other way and back in, turned round,
     and travels back along the slot with her (S < 0), so she covers 2A - S of the slot. Her speed peaks as she passes
@@ -557,8 +562,16 @@ def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_
 
     def lead(b):
         rk = min(0.11, G["rock"])
-        a_ = _rock(b, rk) + ramp(b, 1.0, t_end - 0.4, 0.0, Lf + rk, smoother) + bump(b, 1.3, 3.6, step_in)
+        a_ = _rock(b, rk) + ramp(b, lead_travel_from, t_end - 0.4, 0.0, Lf + rk, smoother) + bump(b, 1.3, 3.6, step_in)
         l_ = -side * bump(b, 1.05, mid + 1.7 * (t_end - 1.05) / 4.8, lat_l * W)
+        if lat_soft:
+            # the same step out of the slot, out the same far at the same count, but starting from rest 0.4 beats
+            # sooner (a sine starts at full speed: his hand, still at the stretch, moved 1.4 m/s against his
+            # stepping body; round 7)
+            pk = 0.5 * (1.05 + mid + 1.7 * (t_end - 1.05) / 4.8)
+            s0 = 0.65
+            x_ = (b - s0) / (2 * (pk - s0))
+            l_ = -side * lat_l * W * (math.sin(math.pi * x_) ** 2 if 0.0 < x_ < 1.0 else 0.0)
         y_ = ramp(b, lead_turn_from, mid + lead_turn_extra, 0, turn)
         return a_, l_, y_
     return lead, fol
@@ -587,12 +600,12 @@ def pat_UAP(G):
     # over her head by 2), further out of the slot
     # than in round 5 (she passes 0.4 m off his line), and turns to his right early, his left side to her path by 3
     # (so she passes his side, not his front)
-    lead, fol = _pass(G, 6, -1, 0.0, 0.50, 0.05, 0.0, 5.85, lead_turn_from=1.0, lead_turn_extra=-0.1, step_in=0.12,
-                      her_turn_lead=0.35)
+    lead, fol = _pass(G, 6, -1, 0.0, 0.52, 0.05, 0.0, 5.85, lead_turn_from=1.0, lead_turn_extra=-0.1, step_in=0.12,
+                      her_turn_lead=0.35, her_ease=(0.2, 0.2), lead_travel_from=1.8, lat_soft=True)
     d = pat_LSP(G)
     d.update(lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
              raise_=ease_keys(0.3, 2.1, 0.0, 1.0) + ease_keys(4.0, 5.8, 1.0, 0.0)[1:],
-             arch=ease_keys(1.0, 2.7, 0.0, 1.0, 6) + ease_keys(3.9, 4.8, 1.0, 0.0, 6)[1:],
+             arch=ease_keys(0.5, 2.7, 0.0, 1.0, 6) + ease_keys(3.9, 4.8, 1.0, 0.0, 6)[1:],
              duck=ease_keys(2.4, 3.0, 0.0, 0.02, 6) + ease_keys(3.8, 4.5, 0.02, 0.0, 6)[1:])
     return d
 
@@ -686,7 +699,7 @@ HANDS = {"SP": 2, "LSP": 1, "UAP": 1, "TUCK": 2, "WHIP": 1, "XSP": 2, "XLSP": 1,
 
 class FootKey:
     __slots__ = ("t", "pos", "yaw", "pitch", "kind", "label", "lift", "t_off", "pivot", "yaw_rel", "t_nom",
-                 "role", "plan_t", "fast")
+                 "role", "plan_t", "fast", "toe")
 
     def __init__(self, t, pos, yaw, pitch=0.0, kind="step", label="", lift=None):
         self.t, self.pos, self.yaw, self.pitch = float(t), np.array(pos, float), float(yaw), float(pitch)
@@ -697,6 +710,7 @@ class FootKey:
         self.t_nom = None
         self.plan_t = None
         self.fast = False
+        self.toe = False        # lifts its heel to step off (toe-off) as the body goes on past it
 
 
 class StepEv:
@@ -789,7 +803,10 @@ class Track:
             yaw = k.yaw
             if k.pivot:
                 yaw = float(self.yaw(t)[0]) + k.yaw_rel
-            return k.pos.copy(), yaw, k.pitch, 0.0, True, k
+            pitch = k.pitch
+            if n is not None and getattr(k, "toe", False):
+                pitch = max(pitch, self.toe_pitch(k, n, t))
+            return k.pos.copy(), yaw, pitch, 0.0, True, k
         s = (t - n.t_off) / max(n.t - n.t_off, 1e-6)
         ss = smooth(s)
         d = np.linalg.norm(n.pos - k.pos)
@@ -804,10 +821,22 @@ class Track:
         dy = wrap180(y1 - y0)
         yaw = y0 + dy * ss
         p0 = k.pitch if k.kind != "kick" else -10.0
+        if getattr(k, "toe", False):
+            p0 = max(p0, self.toe_pitch(k, n, n.t_off))
         p1 = n.pitch if n.kind != "kick" else -10.0
         pitch = p0 + (p1 - p0) * ss + 10.0 * math.sin(math.pi * s) * (1 if d > 0.12 else 0.4)
         h = h0 * (1 - ss) + h1 * ss + lift * math.sin(math.pi * s) ** 0.9
         return pos, yaw, pitch, h, False, n
+
+    def toe_pitch(self, k, n, t):
+        """The standing foot k's heel lift (degrees, about the ball) at t: by how far the body (the CoM) has gone on
+        past it toward the foot's next place n, in leg lengths (TOE_FROM to TOE_FULL, minimum jerk, up to TOE_MAX)."""
+        dv = n.pos - k.pos
+        dn = float(np.linalg.norm(dv))
+        if dn < 1e-6:
+            return 0.0
+        past = float((self.X(t) - k.pos) @ (dv / dn)) / max(getattr(self, "leg", 0.85), 0.3)
+        return TOE_MAX * smoother((past - TOE_FROM) / (TOE_FULL - TOE_FROM))
 
     def dip_at(self, t, amp, tau):
         """Knee dip after each weight step: a bump peaking about tau after the landing."""
@@ -1912,7 +1941,23 @@ class Plan:
             spd = float(np.linalg.norm(tr.Vs(ev.t + 0.1)))
             fast = ev.kind == "walk" or (ev.kind == "step" and spd > 0.3)
             if fast:
-                ts_ = ev.t + 0.4 * min(gap, 1.0)        # travelling: the foot lands a little under half a stride ahead
+                # travelling: the foot lands under where the body will be between 0.4 and 0.5 of the way to the next
+                # step, whichever keeps the longer of its two reaches the shortest: forward to it as it lands, and
+                # back to it as the next step lands (less the toe-off's help, TOE_HELP leg lengths). Round 6 had 0.4
+                # always: on the long steps to 3 and 5 the body was 0.5 to 0.6 m past the foot by the next step, and
+                # the trailing leg held the hips down (her lunge in the underarm pass); 0.5 always reached too far
+                # forward where she sped up after landing (the whip's walk-in, the extended pass's 5)
+                X0_ = tr.X(ev.t)
+                X1_ = tr.X(ev.t + gap + 0.1)        # the foot leaves the floor a little after the next step lands
+                best_ = None
+                for j_ in range(21):
+                    tc_ = ev.t + (0.4 + 0.01 * j_) * min(gap, 1.0)
+                    Xc_ = tr.X(tc_)
+                    cost_ = max(float(np.linalg.norm(Xc_ - X0_)),
+                                float(np.linalg.norm(X1_ - Xc_)) - TOE_HELP * dims["leg"])
+                    if best_ is None or cost_ < best_[0] - 1e-9:
+                        best_ = (cost_, tc_)
+                ts_ = best_[1]
             elif ev.kind == "pivot":
                 # a turning step lands under the middle of her path while it stands (she travels as she turns; with
                 # the tuck turn spread over 4 & 5 the pivot foot on 4 was left 0.5 m behind her hip by 5, human
@@ -1985,6 +2030,14 @@ class Plan:
                 if k.kind in ("step", "anchor", "walk") and abs(float(tr.yaw(t_end)[0]) - float(tr.yaw(k.t)[0])) > 50:
                     k.pivot = True
                     k.yaw_rel = k.yaw - float(tr.yaw(k.t)[0])
+        # toe-off: a standing foot whose next step travels (TOE_STRIDE m or more) lifts its heel as the body goes on
+        for f, ks in feet.items():
+            for i, k in enumerate(ks[:-1]):
+                n = ks[i + 1]
+                if k.kind not in ("tap", "kick") and n.kind not in ("tap", "kick") and \
+                        float(np.linalg.norm(n.pos - k.pos)) >= TOE_STRIDE:
+                    k.toe = True
+        tr.leg = dims["leg"]
         tr.feet = feet
         tr._ft = {f: np.array([k.t for k in ks]) for f, ks in feet.items()}
         # lift-off times: after the other foot's last weight step before this one

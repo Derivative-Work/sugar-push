@@ -68,6 +68,7 @@ def clamp(x, a, b):
 # ---------------------------------------------------------------- one dancer
 
 HAND_TAU_S = 0.035
+ARCH_LEAD_M = 0.15
 
 class Dancer:
     def __init__(self, name, track, coll, rig, cfg, dims):
@@ -89,6 +90,7 @@ class Dancer:
         self.kp = []
         self.state = {}
         self.plan = None
+
 
     # feet ----------------------------------------------------------------
     def foot_pose(self, side, ref, fyaw, pitch, lift):
@@ -134,9 +136,15 @@ class Dancer:
                 away = away.normalized() if away.length > 1e-6 else -f
         lax = Z.cross(away).normalized()
         feet = {}
+        swing_w = {}
         self.state["feet"] = {}
         for s, F in (("Left", "L"), ("Right", "R")):
             ref, fyaw, pitch, lift, planted, key = tr.foot_at(F, t)
+            if not planted and key is not None and getattr(key, "t_off", None) is not None and key.t > key.t_off:
+                # (by time, not by the share of the swing: a quick step's swing is three frames, and the hips dropped
+                # 7 cm in one as the foot came to land; they let go over 0.1 s after the foot leaves, and take it
+                # again over the 0.2 s before it lands)
+                swing_w[s] = max(1.0 - smooth01((t - key.t_off) / 0.10), smooth01((t - (key.t - 0.20)) / 0.20))
             if planted and getattr(key, "pivot", False):
                 # a turning step pivots on the ball: keep the ball where it landed
                 y0 = float(tr.yaw(key.t)[0]) + key.yaw_rel
@@ -170,7 +178,12 @@ class Dancer:
             a = feet[s][0]
             dxy = math.hypot(hj.x - a.x, hj.y - a.y)
             if dxy < k * L:
-                z = min(z, a.z + math.sqrt((k * L) ** 2 - dxy ** 2) + (z0 - hj.z))
+                zs = a.z + math.sqrt((k * L) ** 2 - dxy ** 2) + (z0 - hj.z)
+                # a swinging foot holds the hips down only as it leaves the floor and as it comes to land, not in
+                # the air between (the knee bends to carry it; round 7: the trailing foot kept her low after it
+                # lifted)
+                ws = swing_w.get(s, 1.0)
+                z = min(z, z0 - (z0 - zs) * ws if zs < z0 else zs)
         M.translation.z = z
         self.state["hip_drop"] = z0 - z
         B.set_M("Hips", M)
@@ -287,7 +300,7 @@ class Dancer:
         pole = S + sg * l * 0.12 - f * 0.3 - Z * 0.4
         return P, y, n, pole
 
-    def arm(self, side, P, y, n, pole):
+    def arm(self, side, P, y, n, pole, t=None):
         """Shoulder blade toward a far target, the arm by two-bone IK so the palm point lands on P (two passes on
         the wrist target), the hand turned within the wrist limits. Returns the reach ratio (wanted distance from
         the shoulder over the arm's length; over the reach limit the arm stops short)."""
@@ -636,7 +649,7 @@ class Floor:
                     if away.dot(Vector((hc.x - Sl.x, hc.y - Sl.y, 0.0))) < 0:
                         away = -away
                     ah_ = Vector((Sl.x - hc.x, Sl.y - hc.y, 0.0)).dot(vh)
-                    Cg = Vector((hc.x, hc.y, 0.0)) + away * 0.06 + vh * (0.15 * DS.smoother(ah_ / 0.15))
+                    Cg = Vector((hc.x, hc.y, 0.0)) + away * 0.06 + vh * (ARCH_LEAD_M * DS.smoother(ah_ / ARCH_LEAD_M))
                     Cg.z = max(ld.dims["height"] + 0.03, top.z + 0.14)
                     # no higher than both arms reach over that spot (her shoulder drops as she steps): lower, rather
                     # than drawn back toward him, down to 10 cm over her head
@@ -678,8 +691,14 @@ class Floor:
                 hcen, htop = fd.body.mid("Head"), fd.body.tail("Head")
                 # (from 16 cm over her head top, fully by 4 cm over it: his palm and fingers reach below the joined
                 # point; not under the underarm pass's arch, where the hands sit over and beyond her head on purpose)
-                wv = DS.smoother((htop.z + 0.16 - C.z) / 0.12) * DS.smoother((C.z - (hcen.z - 0.35)) / 0.10) * \
-                    (1.0 - ar0)
+                # (once the arch starts to let go, after she has passed under, it applies: his fingers touched the
+                # equal-height couple's heads there; round 7)
+                # (in the underarm pass, from 22 cm over her head top, fully by 10: the equal-height couple's arch
+                # comes down only 5 to 10 cm over her crown, and his fingers touched it; round 7)
+                arched = hasattr(L, "ar") and max(float(L.ar(t - 0.7)[0]), float(L.ar(t - 1.4)[0]), ar0) > 0
+                hb_ = 0.22 if arched else 0.16
+                wv = DS.smoother((htop.z + hb_ - C.z) / 0.12) * DS.smoother((C.z - (hcen.z - 0.35)) / 0.10) * \
+                    (1.0 - DS.smoother((ar0 - 0.6) / 0.4))
                 dh_ = Vector((C.x - hcen.x, C.y - hcen.y, 0.0))
                 tl_ = Vector((Sl.x - hcen.x, Sl.y - hcen.y, 0.0))
                 if wv > 0 and dh_.length < 0.24 and tl_.length > 1e-6:
@@ -780,7 +799,7 @@ class Floor:
                 if pv is not None and 0.0 < t - pv[0] <= 0.05:
                     Pt = pv[1].lerp(Pt, 1.0 - math.exp(-(t - pv[0]) / HAND_TAU_S))
                 self._pt_prev[(name, s)] = (t, Pt.copy())
-                ratios[(name, s)] = (d.arm(s, Pt, y, n, pole), w)
+                ratios[(name, s)] = (d.arm(s, Pt, y, n, pole, t), w)
         self.closed_hands = closed_hands
         # heads
         for name, d in D.items():
@@ -977,8 +996,9 @@ class Floor:
                     planted, key, _ = d.state["feet"][s]
                     ank = d.body.head(f"{s}Foot")
                     ball = d.body.head(f"{s}ToeBase")
-                    if getattr(key, "pivot", False):
-                        # a pivot turns on the ball's contact with the floor (the toe bone's head sits above it)
+                    if getattr(key, "pivot", False) or getattr(key, "toe", False):
+                        # a pivot turns on the ball's contact with the floor, and a toe-off lifts the heel about it (the
+                        # toe bone's head sits above it)
                         Rr = d.body.M(f"{s}Foot").to_3x3() @ d.body.rest[DB.bn(f"{s}Foot")].to_3x3().inverted()
                         ball = ball - Rr @ Vector((0.0, 0.0, d.body.rest[DB.bn(f"{s}ToeBase")].translation.z))
                     foot_hist[name][s].append((f, planted, id(key), key, ank.copy(), ball.copy()))
@@ -1099,9 +1119,10 @@ class Floor:
                     if p0 and p1 and k0 == k1:
                         vb = math.hypot(b1.x - b0.x, b1.y - b0.y) * self.fps
                         va = math.hypot(a1.x - a0.x, a1.y - a0.y) * self.fps
-                        v = vb if getattr(key1, "pivot", False) else max(va, vb)
-                        vz = abs((b1.z if getattr(key1, "pivot", False) else a1.z) -
-                                 (b0.z if getattr(key1, "pivot", False) else a0.z)) * self.fps
+                        # a pivoting foot, or one lifting its heel to step off (toe-off), stands on the ball
+                        on_ball = getattr(key1, "pivot", False) or getattr(key1, "toe", False)
+                        v = vb if on_ball else max(va, vb)
+                        vz = abs((b1.z if on_ball else a1.z) - (b0.z if on_ball else a0.z)) * self.fps
                         sp.append(max(v, vz))
                         if max(v, vz) > worst[0]:
                             worst = (max(v, vz), f"{name} {s} frame {f1}")
@@ -1322,13 +1343,24 @@ class Floor:
         """Every wrist, every dancer in the span, relative to the pelvis in the chest's frame: deliberate moves (over
         0.25 m, any direction) and their peak speed, and single-frame jumps (dance_audit.hand_speed; round 6)."""
         import dance_audit as AU
-        moves, jumps = AU.hand_speed(self.kp, self.frames, self.fps, self.plan.grid)
+        moves, jumps = AU.hand_speed(self.kp, self.frames, self.fps, self.plan.grid, self.plan)
         out = AU.summarize_hand_speed(moves, jumps)
         out["_what"] = (f"peak speed of each move over 0.25 m relative to the pelvis, the slower of the chest's "
                         f"turning frame and the pelvis not turned (so a turn under a held hand, or a spin with the "
-                        f"arms held, is the turn's speed, not the hand's); over: peaks above {AU.HAND_VMAX_MPS} m/s; "
-                        f"jumps: frames whose step is more than {AU.JUMP_M} m off the mean of the steps either side")
+                        f"arms held, is the turn's speed, not the hand's); a lead's hand while it holds hers: the "
+                        f"faster of the world (what the camera sees) and the pelvis not turned; over: peaks above "
+                        f"{AU.HAND_VMAX_MPS} m/s; jumps: frames whose step is more than {AU.JUMP_M} m off the mean of "
+                        f"the steps either side")
         return out
+
+    def pelvis_drop_report(self):
+        """Per pattern, follows and leads apart: how far the pelvis drops below standing within the pattern
+        (dance_audit.pelvis_drop; round 7)."""
+        import dance_audit as AU
+        rows = AU.pelvis_drop(self.plan, self.kp, self.frames, self.fps, self.t0, self.t1)
+        return {"per_pattern": AU.summarize_pelvis_drop(rows),
+                "_what": "metres below standing (the pelvis's 90th percentile height over the span), the deepest "
+                         "within counts 1 to n of each pattern instance; median and max per pattern and role"}
 
     def yaw_report(self):
         """Per dancer in the span: the peak yaw rate (deg/s) and yaw acceleration (deg/s²) of the planned facing and
@@ -1379,6 +1411,7 @@ class Floor:
             out["underarm"] = self.underarm_report()
             out["closeness"] = self.closeness_report()
             out["hand_speed"] = self.hand_speed_report()
+            out["pelvis_drop"] = self.pelvis_drop_report()
         out["arms"] = {f"fig {p}": v for p, v in sorted(self.arms.items())}
         pal = {}
         allp = []
