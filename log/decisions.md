@@ -1,0 +1,48 @@
+# Decisions
+
+Append-only. Deviations from the brief and choices it leaves open, each with why and who decided.
+
+## 1. 2026-11-20 — Folder layout and vendored kit (agent)
+
+- All Systems Operational's layout (`audio/ timing/ assets/ blender/ remotion/ renders/ review/ edit/ log/ archive/
+  docs/ lyrics/ config/ scripts/`), its logs and its capture scripts.
+- The people kit is copied, not linked, so the sibling projects stay untouched: `blender/ep/` with the figure library
+  in `assets/figures/` and `assets/mpfb/`. It comes from All Systems Operational's copy, where its author published it
+  under MIT, rather than from Ever Present, which stays private and all rights reserved; the files are byte-identical
+  either way (`blender/ep/README.md`).
+- Same environment pins as All Systems Operational (`pyproject.toml`, `uv.lock`, `package.json`, `package-lock.json`,
+  names changed).
+
+## 2. 2026-11-20 — Licences: the series default (agent; for the human to confirm)
+
+- MIT for code (`LICENSE`, needed anyway for the vendored kit) and CC BY-NC-SA 4.0 for the video and assets
+  (`LICENSE-media.md`), as in All Systems Operational and Share the Shares. Set now so the vendored kit carries its
+  licence; the human can change the media licence before anything is published.
+
+## 3. 2026-11-20 — The reference photos are inspiration only (agent, from the human's "rough inspiration")
+
+- The ballroom is an original set that borrows the reference's vocabulary: a bulb-lit proscenium arch, a wraparound
+  mezzanine with a gilded plaster frieze, plum walls, tall windows with red drapes, a raised carpeted perimeter with
+  tables, a long wooden floor, a bar, a staircase, a chandelier. Its layout and details are its own, and it shows no
+  name, sign or identifier of the real venue.
+- The photos are not used as image inputs to any generator (no img2img, reference or style conditioning) and never
+  appear on screen: they show a real, recognisable place and are someone's photographs. They stay git-ignored and
+  out of the release (the manifest lists them by hash only). If a generator needs a picture of the hall, it gets a
+  render of our set.
+- Neglect: the brief's 2015 hall is already past its best (faded paint, water stains, missing bulbs in the arch,
+  dulled gilt, patched carpet, string lights added cheaply over the old fittings) and gets shabbier towards 2026,
+  alongside the artifacts.
+
+## 4. 2026-11-20 — Picture route: Blender guides, generated look (agent; proposed at the M0 gate, decided at M4)
+
+- The brief's "Generated" column needs a couple dancing West Coast Swing in a slot, on the counts, and a Follow who
+  stays the same person. Generators don't know the dance and won't hit the counts, so the working plan renders the
+  hall and the dancers in Blender (Ever Present's people, a sugar-push and rotation rig keyed to the beat grid) and
+  uses those renders as depth or pose guides for LTX-2.3 with the union-control IC-LoRA, conditioned on a reference
+  image of the Follow. Ever Present tested this route at its M6 look test: the layout and camera held and the result
+  looked photographic (its production log 30).
+- The decline is then a dial: guide strength and conditioning ease off as the year counter climbs (2015 tight, 2026
+  loose), so the drift, fused hands and cloned crowd come from the model, as the brief wants, but where the shot list
+  puts them. Chaining from last frames or an older model stays the fallback the brief names.
+- The M4 look test compares this with plain image-to-video from generated stills on the same shots before anything is
+  committed.

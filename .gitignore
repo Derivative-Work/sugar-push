@@ -1,0 +1,53 @@
+# Large files: excluded from git, listed in MANIFEST.sha256 (scripts/manifest.sh), published separately.
+audio/
+renders/
+assets/gen/
+# Ever Present's figure library and the MakeHuman assets it links (copied from All Systems Operational; production log 3)
+assets/figures/
+assets/mpfb/
+assets/textures/*/
+# The human's reference photos of a real ballroom: rough inspiration for the set only, never footage or a model input
+# without the human's say-so (decisions 3). Private; in MANIFEST.sha256.
+assets/reference/
+*.blend
+edit/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aif
+*.aiff
+*.zip
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.blend1
+
+# Regenerable: never archived; versions and regen commands are logged instead.
+frames/
+**/frames/
+cache/
+**/__pycache__/
+.venv/
+node_modules/
+models/
+*.pt
+*.safetensors
+*.gguf
+
+# Capture dumps: regenerate with scripts/fetch_*.mjs. The clip record and lyrics (suno_clip.py) and the chat
+# snapshot JSON and Markdown are kept; the raw page dumps and API responses are not.
+docs/suno/resp_*.json
+docs/suno/page.html
+docs/planning_chat/planning_chat.html
+
+# Review stills (large): in the manifest; the contact sheets (review/*.jpg) stay in git
+review/**/*.png
+archive/**/*.png
+# Remotion build output
+out/
+remotion/public/gen/
+
+# Release staging: hard links and tar parts of files in the manifest
+release/
