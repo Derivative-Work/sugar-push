@@ -183,3 +183,31 @@ Append-only. Every human action: when, what, and why.
     - Her head never crosses beneath his arm, between his shoulder and the hand. She walks past him holding the hand
       up; his arm makes no arch for her to pass through.
 - **Still open at the M3 gate:** the questions in decisions 9–11 and 13–15.
+
+## 13. 2026-11-20 — M3 gate, the dance's seventh round: the underarm pass still isn't under the arm
+
+- **Reviewed:** the seventh round (production log 16): verse 1's underarm pass (beat 20), round 6 above round 7 from
+  the side and overhead, and the verse 1 preview, sent to the human's device. Round 6's strips and the Follow's view
+  had been sent before it.
+- **Note** (verbatim): "Check the underarm pass again. It's still not under the arm"
+- **What the agent measured on the solved joints, in his own body frame** (his shoulder line; front and left as he
+  faces at that moment):
+  - **The defining geometry:** in an underarm pass she must cross his front from his left to his right under his raised
+    left arm. In none of the 10 passes, in rounds 4, 5 or 7, does she cross his front. Measured from where he is facing
+    at that moment, she stays on his left throughout.
+  - **Why:** he turns to his right ahead of her. Her angle around him is measured from where he faced on count 1:
+
+    | Round | His turn on count 3 | Her angle around him on 3 | When she is level with his shoulder line |
+    | --- | --- | --- | --- |
+    | 4 | 61–71° | 44–57° | on his left, 0.16–0.23 m out (her bearing +25 to +34°) |
+    | 5 | 54–66° | 30–43° | on his left, 0.06–0.08 m out: into his face |
+    | 7 | 161–166° | 65–74° | on his left, 0.44–0.70 m out, square beside him (bearing +90°) |
+
+    In round 7 he is side-on to her by 2a. His left arm reaches straight out from his near shoulder, and the joined
+    hands are directly over her head: she walks along his left side under his hand. That is a left side pass with the
+    hand raised.
+  - **Why the agent's check missed it:** the `underarm` check (and the agent's `uap_geom.py`) tested whether her head
+    crosses the vertical plane from his left shoulder to the joined hand. A hand travelling directly over her head
+    passes that test at the hand end (80–95% along the arm), whichever side of him she is on. The human's note on
+    round 4, recorded in human interventions 12, already said the hands stayed over her own head at the end of his arm.
+- **Still open at the M3 gate:** the questions in decisions 9–11 and 13–18.
