@@ -528,14 +528,17 @@ def pat_SPIN(G):
                 ("8", "L", "anchor")],
         release=[("RL", "0.9", "1.7"), ("LR", "4.1", "4.6")],
         take=[("LR", "6.3", "7.3")],
-        tuck=ease_keys(0.95, 1.75, 0.0, 1.0, 6) + ease_keys(2.15, 2.95, 1.0, 0.0, 6)[1:],
+        # (round 6: drawn across a tenth of a beat sooner than the tuck turn's, so her wind-up, which it carries,
+        # still follows it with the hands' light low-pass)
+        tuck=ease_keys(0.85, 1.65, 0.0, 1.0, 6) + ease_keys(2.15, 2.95, 1.0, 0.0, 6)[1:],
         raise_=ease_keys(1.1, 2.95, 0.0, 0.55) + ease_keys(4.2, 5.7, 0.55, 0.0)[1:],
         lframe=[("1.0", 0.0), ("1.6", 20.0), ("3.4", 20.0), ("4.2", 0.0)],
-        fframe=[("1.8", 0.0), ("2.45", 32.0), ("3.7", 32.0), ("4.3", 0.0)],
+        fframe=[("1.9", 0.0), ("2.55", 32.0), ("3.7", 32.0), ("4.3", 0.0)],
         free=("4.3", "6.75"))
 
 
-def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_turn_from=1.6, lead_turn_extra=1.2):
+def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_turn_from=1.6, lead_turn_extra=1.2,
+          step_in=0.0, her_ease=(0.25, 0.25), her_turn_lead=0.55):
     """A pass (left side pass: side +1, she passes his left; underarm: side -1, his right): she travels from her
     anchor past him to the other end; he rocks back, steps out of the slot the other way and back in, turned round,
     and travels back along the slot with her (S < 0), so she covers 2A - S of the slot. Her speed peaks as she passes
@@ -547,14 +550,14 @@ def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_
     mid = 1.05 + 0.48 * (t_end - 1.05)
 
     def fol(b):
-        a_ = ramp(b, 1.1, t_end - 0.1, A, F, lambda x: trap(x, 0.25, 0.25))
+        a_ = ramp(b, 1.1, t_end - 0.1, A, F, lambda x: trap(x, *her_ease))
         l_ = side * bump(b, 1.5, mid + 1.9 * (t_end - 1.05) / 4.8, lat_f * W)
-        y_ = ramp(b, mid - 0.55, mid + 1.3, 180, 180 + turn)
+        y_ = ramp(b, mid - her_turn_lead, mid + 1.3, 180, 180 + turn)
         return a_, l_, y_
 
     def lead(b):
         rk = min(0.11, G["rock"])
-        a_ = _rock(b, rk) + ramp(b, 1.0, t_end - 0.4, 0.0, Lf + rk, smoother)
+        a_ = _rock(b, rk) + ramp(b, 1.0, t_end - 0.4, 0.0, Lf + rk, smoother) + bump(b, 1.3, 3.6, step_in)
         l_ = -side * bump(b, 1.05, mid + 1.7 * (t_end - 1.05) / 4.8, lat_l * W)
         y_ = ramp(b, lead_turn_from, mid + lead_turn_extra, 0, turn)
         return a_, l_, y_
@@ -580,12 +583,17 @@ def pat_UAP(G):
     turns (to her right) under it; the hand comes down slowly as she finishes."""
     # he turns to his right through the pass, so his left shoulder comes round toward her path and his raised arm
     # reaches across it
-    lead, fol = _pass(G, 6, -1, 0.0, 0.33, 0.05, 0.0, 5.85)
+    # round 6: he steps toward her into the raise on 2 (after his rock back on 1, which takes her in; so the hand is
+    # over her head by 2), further out of the slot
+    # than in round 5 (she passes 0.4 m off his line), and turns to his right early, his left side to her path by 3
+    # (so she passes his side, not his front)
+    lead, fol = _pass(G, 6, -1, 0.0, 0.50, 0.05, 0.0, 5.85, lead_turn_from=1.0, lead_turn_extra=-0.1, step_in=0.12,
+                      her_turn_lead=0.35)
     d = pat_LSP(G)
     d.update(lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
-             raise_=ease_keys(0.6, 2.0, 0.0, 1.0) + ease_keys(4.0, 5.8, 1.0, 0.0)[1:],
-             arch=ease_keys(1.6, 2.6, 0.0, 1.0, 6) + ease_keys(4.0, 5.0, 1.0, 0.0, 6)[1:],
-             duck=ease_keys(2.4, 3.0, 0.0, 0.06, 6) + ease_keys(3.8, 4.5, 0.06, 0.0, 6)[1:])
+             raise_=ease_keys(0.3, 2.1, 0.0, 1.0) + ease_keys(4.0, 5.8, 1.0, 0.0)[1:],
+             arch=ease_keys(1.0, 2.7, 0.0, 1.0, 6) + ease_keys(3.9, 4.8, 1.0, 0.0, 6)[1:],
+             duck=ease_keys(2.4, 3.0, 0.0, 0.02, 6) + ease_keys(3.8, 4.5, 0.02, 0.0, 6)[1:])
     return d
 
 
@@ -1539,6 +1547,7 @@ class Plan:
         wc = np.zeros((n, S))
         closed = np.zeros((n, S))
         raise_ = np.zeros((n, S))
+        arch_ = np.zeros((n, S))
         sp = np.ones((n, S))
         mu = np.zeros((n, S))
         free = np.zeros((n, S))
@@ -1567,6 +1576,8 @@ class Plan:
                     wc[i] = np.maximum(wc[i], w)
                     if L.lside == "Left":
                         raise_[i] = np.maximum(raise_[i], np.where(m, L.r.sample(ts)[:, 0], 0.0))
+                        if hasattr(L, "ar"):
+                            arch_[i] = np.maximum(arch_[i], np.where(m, np.clip(L.ar.sample(ts)[:, 0], 0, 1), 0.0))
             wc[i] = np.maximum(wc[i], closed[i])
             for ta, tb in tr.free:
                 m = (ts >= ta) & (ts < tb)
@@ -1583,7 +1594,10 @@ class Plan:
         Kb = Kb * (1 - 0.25 * raise_) * (1 - free)
         Cb = 2.0 * Ph["zeta"] * np.sqrt(np.maximum(Kb, 1e-9))
         dmin = Ph["d_min"] * (1 - closed) + Ph["d_min_closed"] * closed
-        dmin = dmin * (1 - 0.35 * raise_)
+        # (it used to shrink a third under a raised hand, which let the tuck's compression and the underarm pass bring
+        # the partners' faces within a few centimetres; round 6, decisions 16); in the underarm pass's arch she passes
+        # his side, not his front (he has turned his left side to her path), so the bodies may pass nearer there
+        dmin = dmin * (1 - Ph["d_min_arch_cut"] * arch_)
         tau = np.array([self.tracks[nm].style["tau"] for nm in names])
         sh = np.round(tau * SIM_HZ).astype(int)
 

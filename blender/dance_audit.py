@@ -739,3 +739,159 @@ def underarm(P, kp, frames, fps, t0=None, t1=None):
                              (not under or min(under)[0] >= 0.0))
             out.append(row)
     return out
+
+
+# ---------------------------------------------------------------- room between partners, hands relative to the body
+# (round 6; decisions 16)
+#
+# closeness: every pattern instance, every couple: the partners' noses never under NOSE_MIN_M apart (closed position
+# included); and her hands and forearms (and his) kept HEAD_ARM_MIN_M from the partner's head (nose, eyes, ears,
+# crown), the rule applied in the underarm pass. hand_speed: each wrist relative to its own pelvis, at the slower of
+# the chest's turning frame (the shoulder line) and the pelvis not turned, so a turn under a held hand or a spin with
+# the arms held is not a hand move: deliberate moves (over 0.25 m) under HAND_VMAX_MPS at their peak, in every
+# direction, and no single-frame jump over JUMP_M (one frame's step off the mean of the steps either side, relative to
+# the pelvis).
+
+NOSE_MIN_M, HEAD_ARM_MIN_M, HAND_VMAX_MPS, JUMP_M = 0.25, 0.10, 1.3, 0.03
+K_HEADPTS = (0, 14, 15, 16, 17)
+K_RHAND, K_LHAND = range(45, 66), range(24, 45)
+
+
+def _seg_pts_dist(P, A, B):
+    """Per frame: the least distance from points P (n x k x 3) to the segment A-B (n x 3)."""
+    ab = B - A
+    den = np.maximum(np.sum(ab * ab, 1), 1e-9)
+    out = np.full(len(A), np.inf)
+    for j in range(P.shape[1]):
+        p = P[:, j]
+        s = np.clip(np.sum((p - A) * ab, 1) / den, 0, 1)
+        out = np.minimum(out, np.linalg.norm(p - (A + ab * s[:, None]), axis=1))
+    return out
+
+
+def _arm_to_head(arm, head):
+    """Least distance per frame from one person's forearms and hands to the other's head points (nose, eyes, ears, and
+    the crown: 11 cm over the ears' midpoint, which the face points miss)."""
+    crown = (head[:, 16] + head[:, 17]) / 2 + np.array([0.0, 0.0, 0.11])
+    hp = np.concatenate([head[:, list(K_HEADPTS)], crown[:, None]], 1)
+    d = np.full(len(arm), np.inf)
+    for el, wr, hand in ((3, 4, K_RHAND), (6, 7, K_LHAND)):
+        for j in range(hp.shape[1]):
+            p = hp[:, j:j + 1]
+            d = np.minimum(d, _seg_pts_dist(p, arm[:, el], arm[:, wr]))
+        hk = arm[:, list(hand)]
+        d = np.minimum(d, np.min(np.linalg.norm(hk[:, :, None, :] - hp[:, None, :, :], axis=3), axis=(1, 2)))
+    return d
+
+
+def closeness(P, kp, frames, fps, t0=None, t1=None):
+    """Per pattern instance starting in [t0, t1): the partners' least nose-to-nose distance and when; the least
+    distance from her forearms and hands to his head and from his to hers."""
+    tf = np.asarray(frames, float) / fps
+    bt = np.array([P.grid.beat_at(x) for x in tf])
+    rows = []
+    for c in P.couples:
+        for ins in c.instances:
+            if t0 is not None and not (t0 - 0.05 <= ins["t0"] < t1):
+                continue
+            ld, fo = ins["lead"], ins["follow"]
+            if ld not in kp or fo not in kp:
+                continue
+            cnt = bt - ins["b0"] + 1
+            m = (cnt >= 0.5) & (cnt <= ins["n"] + 0.5)
+            if m.sum() < 5:
+                continue
+            L, F = kp[ld][m], kp[fo][m]
+            dn = np.linalg.norm(L[:, 0] - F[:, 0], axis=1)
+            fa = _arm_to_head(F, L)
+            la = _arm_to_head(L, F)
+            i, j, k = int(np.argmin(dn)), int(np.argmin(fa)), int(np.argmin(la))
+            cc = cnt[m]
+            rows.append({"pattern": ins["name"], "b0": ins["b0"], "lead": ld, "follow": fo,
+                         "nose_min_m": round(float(dn[i]), 3), "nose_at": round(float(cc[i]), 2),
+                         "her_arm_to_his_head_m": round(float(fa[j]), 3), "her_arm_at": round(float(cc[j]), 2),
+                         "his_arm_to_her_head_m": round(float(la[k]), 3), "his_arm_at": round(float(cc[k]), 2),
+                         "ok": bool(dn[i] >= NOSE_MIN_M and (ins["name"] != "UAP" or fa[j] >= HEAD_ARM_MIN_M))})
+    return rows
+
+
+def summarize_closeness(rows):
+    out = {}
+    for r in rows:
+        d = out.setdefault(r["pattern"], {"n": 0, "nose_min_m": 9.0, "at": None, "her_arm_to_his_head_min_m": 9.0,
+                                           "his_arm_to_her_head_min_m": 9.0, "fail": 0})
+        d["n"] += 1
+        if r["nose_min_m"] < d["nose_min_m"]:
+            d["nose_min_m"], d["at"] = r["nose_min_m"], f"beat {r['b0']} {r['follow']} count {r['nose_at']}"
+        d["her_arm_to_his_head_min_m"] = min(d["her_arm_to_his_head_min_m"], r["her_arm_to_his_head_m"])
+        d["his_arm_to_her_head_min_m"] = min(d["his_arm_to_her_head_min_m"], r["his_arm_to_her_head_m"])
+        d["fail"] += 0 if r["ok"] else 1
+    return out
+
+
+def _body_frame(k):
+    """Pelvis (3D) and the shoulder line's angle per frame (the arms hang from the shoulders, so a turn of the chest
+    with the arms held is not a hand move; the hip line sways with every step)."""
+    pel = (k[:, K_RHIP] + k[:, K_LHIP]) / 2
+    v = k[:, K_LSH, :2] - k[:, K_RSH, :2]
+    yaw = np.unwrap(np.arctan2(v[:, 1], v[:, 0]))
+    return pel, yaw
+
+
+def hand_speed(kp, frames, fps, grid):
+    """Per dancer and wrist, relative to the pelvis in the chest's frame: every move over 0.25 m (in any direction)
+    with its peak speed (the slower of that and against the pelvis not turned), and every single-frame jump (a
+    frame's step more than JUMP_M off the mean of the steps either side)."""
+    ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
+    ker /= ker.sum()
+    t = np.asarray(frames, float) / fps
+    bt = np.array([grid.beat_at(x) for x in t])
+    moves, jumps = [], []
+    for nm, k in kp.items():
+        pel, yaw = _body_frame(k)
+        c, s = np.cos(-yaw), np.sin(-yaw)
+        for wi, wn in ((K_RWR, "R"), (K_LWR, "L")):
+            d = k[:, wi] - pel
+            rel = np.stack([c * d[:, 0] - s * d[:, 1], s * d[:, 0] + c * d[:, 1], d[:, 2]], 1)
+            # a jump: one frame's step off the steps either side of it (a smooth move, even a quick one, has its
+            # steps change gradually; relative to the pelvis, not turned with the chest, so a turn's own
+            # acceleration doesn't count)
+            st = np.diff(d, axis=0)
+            dev = np.linalg.norm(st[1:-1] - 0.5 * (st[:-2] + st[2:]), axis=1)
+            for i in np.nonzero(dev > JUMP_M)[0]:
+                jumps.append({"dancer": nm, "wrist": wn, "beat": round(float(bt[i + 1]), 2),
+                              "m": round(float(dev[i]), 3)})
+            rs = np.stack([np.convolve(np.pad(rel[:, j], 3, mode="edge"), ker, "valid") for j in range(3)], 1)
+            ds = np.stack([np.convolve(np.pad(d[:, j], 3, mode="edge"), ker, "valid") for j in range(3)], 1)
+            v = np.gradient(rs, 1.0 / fps, axis=0)
+            # the speed: the slower of the hand against the turning chest and against the pelvis not turned, so a
+            # turn under a held hand (the hand still, the body turning) and a spin with the arms held (the hand
+            # turning with the body) are not hand moves: their speed is the turn's, under its own limit
+            sp = np.minimum(np.linalg.norm(v, axis=1), np.linalg.norm(np.gradient(ds, 1.0 / fps, axis=0), axis=1))
+            mov = sp > 0.05
+            i = 0
+            while i < len(sp):
+                if not mov[i]:
+                    i += 1
+                    continue
+                j = i
+                while j < len(sp) and mov[j] and np.dot(v[j], v[i]) > 0:
+                    j += 1
+                dist = float(np.linalg.norm(rs[j - 1] - rs[i]))
+                if dist > 0.25:
+                    moves.append({"dancer": nm, "wrist": wn, "beat": round(float(bt[i]), 2), "m": round(dist, 3),
+                                  "peak_mps": round(float(np.max(sp[i:j])), 2)})
+                i = j
+    return moves, jumps
+
+
+def summarize_hand_speed(moves, jumps):
+    g = {}
+    for r in moves:
+        who = "instructor" if r["dancer"] == "instructor" else r["dancer"].rstrip("0123456789") + "s"
+        g.setdefault(f"{who} {r['wrist']}", []).append(r["peak_mps"])
+    per = {k: {"n": len(v), "peak_median_mps": round(float(np.median(v)), 2), "peak_max_mps": round(float(max(v)), 2),
+               "over": int(sum(x > HAND_VMAX_MPS for x in v))} for k, v in sorted(g.items())}
+    return {"moves": per, "over": int(sum(r["peak_mps"] > HAND_VMAX_MPS for r in moves)), "jumps": len(jumps),
+            "fastest": sorted(moves, key=lambda r: -r["peak_mps"])[:6],
+            "biggest_jumps": sorted(jumps, key=lambda r: -r["m"])[:6]}

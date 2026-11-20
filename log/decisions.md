@@ -305,3 +305,50 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Fifth round"); production log 14
   - **One free spin's start:** acceleration and jerk rose from 6.5 m/s² and 69 m/s³ to 7.8 and 83; bring it back.
 - **Open for the human:** is the slower hand speed unhurried, or now too slow (open question 13)? Open question 12
   (the underarm closeness) is answered by the rule above, not put to the human.
+
+## 17. 2026-11-20 — M3 dance, sixth round: room under the arm; her lunge and the joined hand's speed sent back (agent, from decisions 16; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Sixth round"); production log 15.
+- **The underarm pass's geometry as rebuilt (subagent's proposal 23, accepted; its lunge and hand speed not).**
+  - He steps out 0.5 W, turns his left side to her path by 3, and steps 12 cm into the raise after his rock back.
+  - She passes his side 0.34–0.47 m off his line, and goes under his arm at 83–103% of the way from his shoulder to
+    the hands.
+  - The joined hands travel over her head at his standing height + 3 cm where both arms reach. Both look along their
+    own paths.
+  - **The hand on 2** is at or above her head top, except with the shortest lead (1.68 m): level in one pass and 2 cm
+    under in another. That is accepted as the reach limit at 1.2 m apart, since it is 10 cm over her head by 2&.
+  - **Not accepted:** her lunge on 3 and the joined hand's speed (below).
+- **Room between partners is a standing rule (subagent's proposal 24, accepted).**
+  - Noses are at least 25 cm apart at all times, in every pattern, closed position included (`checks.json`
+    `closeness`).
+  - Her forearms and hand stay at least 10 cm from his head in the underarm pass.
+  - The bodies' limit is 0.58 m pelvis to pelvis, a quarter less under the arch. In the whip's closed position each
+    partner looks well to their own left.
+  - **Cost, for the human at the gate:** the sugar push's compression now stops at 0.55–0.56 m pelvis to pelvis (was
+    0.48–0.50). Open question 1 (does the compression on 4 read) covers it.
+- **Hand speed in every direction is a standing check (subagent's proposal 25, accepted with a change).**
+  - Deliberate moves over 0.25 m peak at most 1.3 m/s, and frame jumps over 3 cm are counted.
+  - **The change:** a lead's connected hand is also measured in the world (what the camera sees), not only against
+    his own body. The chest's turning frame hid his hand sweeping at 1.34–1.73 m/s in the underarm pass while his
+    chest turned.
+- **No snaps from switches (subagent's proposal 26, accepted).**
+  - Nothing that depends on a partner switches off with the last hand.
+  - Hands go round the partner, not through her.
+  - The raised point stays softly under the arms' highest meeting height.
+  - Every wrist target passes a 35 ms low-pass.
+- **For a seventh round:**
+  - **Her lunge in the underarm pass.** Her pelvis drops a median 24 cm below standing on 3 (head 26 cm), against 7 cm
+    in a sugar push and 13 in a left side pass; from the side it is a deep lunge. The subagent's open question 15 asked
+    whether it reads as a duck or a stumble. The agent answers it: neither is wanted. Her pelvis should drop no more
+    than in a left side pass (about 13 cm), and ideally about a sugar push's. The likely fix is a shorter step to 3 or
+    the trailing heel lifting, even though that touches the feet in every pattern. It must also not deepen any other
+    pattern.
+  - **The joined hand's speed in the underarm pass:** at most 1.3 m/s in the world and against his unturned pelvis.
+    This answers the subagent's open question 16 (leading her through, or pulled along?) the same way: his hand should
+    lead her through the pass, not chase her.
+  - **Frame jumps:** 148 are left over 3 cm, most in the whip's closed-position turn (3–5.5 cm) and 21 at the
+    underarm pass's end. Take them toward zero.
+  - **Fingers on her head:** his fingers touch her head mesh in the equal-height couple's two passes (3–4 frames, up
+    to 4 cm). Make it none.
+- **Open for the human:** open question 14, whether S2.5's whip needs a true cheek-by-cheek hold ("his lips near her
+  ear"), which would put her to his right and change the whip's path.

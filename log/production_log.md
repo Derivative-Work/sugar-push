@@ -1611,3 +1611,365 @@ Outputs:
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round4/`.
 - **Full draft:** with proposals 19–22 and open questions 12–13, in `log/drafts/m3_dance_v2.md` ("Fifth round").
+
+## 15. 2026-11-20 — M3: the dance rig, sixth round: room under the arm, the hand on 2, no snaps (built by a subagent, reviewed by the agent; Blender 5.2.4, Eevee)
+
+Decisions 16 sent the underarm pass back. What the lead measured on round 5's joints:
+- nose to nose 2.8 to 8.9 cm in nine passes (13 cm in the tenth) at 3.4 to 3.7; from the side camera she walked into
+  his face on 3e to 3&;
+- her forearm 11 to 17 cm from his nose;
+- the joined hand on 2.0 at 1.44 to 1.60 m against her head top at 1.57 to 1.65 m.
+
+The lead also asked for the tuck's sideways snap and the single-frame wrist jumps to be fixed, hand speed limited in
+every direction, the two vertical moves at 1.31 to 1.33 m/s brought under 1.3, and the free spin's start brought back
+to about round 4's 6.5 m/s² and 69 m/s³.
+
+**New standing checks** (`blender/dance_audit.py`; in `checks.json` for every span):
+- **`closeness`:** every pattern instance and every couple, closed position included, over counts 0.5 to n + 0.5:
+  - the partners' least nose-to-nose distance (keypoint 0 to keypoint 0). **Rule: at least 25 cm** (`NOSE_MIN_M`);
+  - the least distance from her forearms (elbow-to-wrist segments) and hand keypoints to his head points (nose, eyes,
+    ears, and the crown, 11 cm over the ears' midpoint). **Rule: at least 10 cm in the underarm pass**
+    (`HEAD_ARM_MIN_M`);
+  - the same from his arms to her head, reported (not ruled).
+
+  It gives the worst per pattern, the instances under the rules, and the arms near a head.
+- **`hand_speed`:** every wrist of every dancer, relative to the dancer's own pelvis.
+  - **Moves:** a move is a run of frames in one direction, over 0.25 m, in any direction. Its speed is the slower of
+    two measures: against the chest's turning frame (the shoulder line) and against the pelvis not turned. So a turn
+    under a held hand (the hand still, the body turning) and a spin with the arms held (the hand turning with the
+    body) count as the turn's speed, which the turn-rate rule already limits. **Rule: peak at most 1.3 m/s**
+    (`HAND_VMAX_MPS`), as for `vertical`.
+  - **Jumps:** a frame whose step (relative to the pelvis) is more than 3 cm off the mean of the steps either side
+    (`JUMP_M`). A step to a new place counts once, at its size; a one-frame spike counts at about 1.5 times its size.
+    Smooth motion, even fast, stays under a centimetre: a hand circling at 0.5 m and 480°/s gives 0.6 cm.
+
+  Measured against the chest's frame alone, round 5 had 158 moves over 1.3 m/s, most of them turns under a held hand.
+  With the slower of the two frames it had 82, the number used below.
+
+**What changed in the underarm pass** (`pat_UAP`, `_pass`, `Floor.solve_frame`):
+- **He steps further out and opens the way.**
+  - His lateral step goes from 0.33 W to 0.50 W. Level with her, the pelvises are 0.38 to 0.47 m apart sideways
+    (was 0.28 to 0.30).
+  - He turns to his right from count 1.0 to 3.25 (was 1.6 to 4.55), so his left side faces her path by 3, and
+    she passes his side, not his front.
+  - Under the arch his chest turns with his hips. The chest's usual twist toward the partner held his left shoulder
+    about 25° back toward her.
+- **He steps into the raise.** After his rock back on 1, which takes her in, he makes a 12 cm forward bump toward
+  her on 1.3 to 3.6 (the most on 2.4). The raise starts sooner (0.3 to 2.1, was 0.6 to 2.0), so the hand is over her
+  head by 2.
+  - She answers his own moves after her response delay, so his step changes her walk-in too. A larger step (24 cm),
+    or a quicker one (0.9 to 3.1), put the hand higher on 2, but they made her walk-in uneven. Her pelvis ran ahead
+    of her feet on the long step to 3, and her hips dropped further.
+  - Starting the step before his rock back masked the rock: the onset audit's take-in failed in one pass.
+  - Front-loading her walk did the same as a larger step, so her walk stays as it was.
+- **The arch** (`Link.ar`, from 1.0 to 2.7 and back over 3.9 to 4.8): the joined hands travel over her head. They sit
+  6 cm beyond it (away from him) and up to 15 cm ahead of it until she reaches his shoulder. Their height is his own
+  standing height + 3 cm (at least 14 cm over her head), lowered only to what both arms reach over that spot, down to
+  10 cm over her head. His elbow is up.
+  - As her head passes his shoulder it goes under his arm, between the shoulder and the hands.
+  - Round 5 held the hands at a gate by his shoulder, 32 cm beyond her path, which drew her face toward his.
+- **Her duck** goes from 6 cm to 2 cm, and her turn starts 0.2 beats later (from 3.0, was 2.8).
+- **Heads:** under the arch both look along their own paths at eye level (she where she walks, he where he faces),
+  not at each other.
+- **The bodies' limit** (`d_min`, pelvis to pelvis) goes from 0.50 m to 0.58 m. It no longer shrinks a third under a
+  raised hand, which had let the tuck's compression and the underarm pass bring faces within centimetres. Under the
+  arch it shortens by a quarter (`d_min_arch_cut`), since she passes his side.
+- **A raised hand keeps clear of her head:** from 16 cm over her head top down, it stays at least 24 cm from her
+  head's axis across the floor, moved toward him by the least that does it. Not under the arch, where the hands are
+  over and beyond her head on purpose. Coming down at the end of the pass, his fingers had brushed her ear.
+  - Pushed straight away from her head instead, the tuck's hand swung across as it passed over her head.
+
+**What changed against snaps and jumps** (`Floor.solve_frame`, `Dancer.lower`):
+- **The raised point near the full stretch:** the reaches are taken a little longer than the arms there, by half the
+  gap between them plus 4 cm. The 4 cm fades out once they are 20 cm within reach.
+  - The hands part a few centimetres at the stretch rather than the raised point appearing from nothing when the
+    reaches first touch.
+  - Round 5 eased onto the raised point over the first 6 cm of overlap, which she closes in two frames walking in.
+    That was the tuck's 10 cm sideways snap at about 2.2.
+- **A hand let go goes round the partner, not through her.** Between a hand on her (his on her back) or in her hand
+  and the free hand, the target blends by angle and distance about her torso's axis.
+  - The free hand's clearance from her torso eases in as the hand lets go, and out as the dance with that partner
+    ends. It switched on at half weight and off with the last hand.
+  - The hand's direction vectors are turned, not lerped. Two nearly opposite directions lerped pass through nothing,
+    and the hand flipped. The whip's closed position letting go had made 20 cm snaps this way.
+- **Nothing switches off with the last hand:** the chest's twist toward the partner, the lean's direction and the
+  free hand's clearance all ease with the hands' posing weight, or the dance partner's (eased over 0.8 s). The
+  twist used to go in one frame as the hands let go, and every hand in the class jumped 13 cm at the rotation.
+- **The whip's hand on her back** is at the lower edge of her shoulder blade (5 cm lower), the fingers across her
+  back. Coming round her side under her turned head, the fingers had reached her chin.
+- **A light low-pass on every wrist target** between consecutive frames (time constant 35 ms, `HAND_TAU_S`). A hand
+  moving at 1 m/s trails its target by 3.5 cm. Any step left in the targets (a reach projection changing sides, a
+  fade crossing) spreads over two or three frames.
+- **The two raises at 1.31 to 1.33 m/s** (round 5) are now 1.22 and 1.09 m/s:
+  - lead1's in rotation 1's underarm pass (beat 59.6): that raise now takes 1.8 beats;
+  - lead0's in a class tuck turn (beat 92.1): it no longer jumps onto the raised point as the reaches meet.
+- **The free spin's prep:** the tuck draws across 0.1 beats sooner, and her wind-up 0.1 beats later, so the carried
+  cue still comes first through the low-pass.
+
+**Every underarm pass, round 5 → round 6.** Columns:
+- passing distance: pelvis to pelvis, sideways, when level;
+- noses: the least nose-to-nose distance over the pattern;
+- her arm: her forearms and hand to his head;
+- his hand: his forearms and hand to her head;
+- on 2.0: the joined hand against her head top (nose + 12 cm);
+- on 2&: the hand above her head top, and across the floor from her nose;
+- crossing: the share along his arm where her head goes under, and the clearance;
+- ears lowered: the most her ears drop on 2a to 3a against counts 1 to 2, with her own left side passes in the same
+  span in brackets (the same steps, no arch).
+
+| Pass (follow) | Passing distance (m) | Noses (cm) | Her arm to his head (cm) | His hand to her head (cm) | On 2.0: hand / her top (m) | On 2&: above her top / from her nose (m) | Crossing: share, clearance | Ears lowered (cm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Verse 1, 20 (follow3) | 0.30 → 0.41 | 7 → 36 | 8 → 23 | 4 → 6 | 1.51/1.59 → 1.61/1.57 (+0.03) | +0.05 / 0.27 → +0.10 / 0.11 | 0.79, 16 cm → 0.92, 18 cm | 17 → 19 (–) |
+| Verse 1, 24 (follow2) | 0.28 → 0.41 | 5 → 35 | 11 → 22 | 4 → 5 | 1.49/1.61 → 1.61/1.60 (+0.01) | +0.07 / 0.32 → +0.10 / 0.17 | 0.89, 17 cm → 0.90, 20 cm | 20 → 23 (13) |
+| Verse 1, 28 (follow5) | 0.30 → 0.43 | 4 → 35 | 13 → 24 | 4 → 4 | 1.44/1.59 → 1.56/1.58 (-0.02) | +0.07 / 0.34 → +0.10 / 0.20 | 0.99, 19 cm → 0.91, 22 cm | 21 → 24 (13) |
+| Verse 1, 48 (follow2) | 0.29 → 0.45 | 5 → 37 | 10 → 23 | 4 → 5 | 1.53/1.61 → 1.63/1.60 (+0.03) | +0.06 / 0.31 → +0.10 / 0.17 | 0.83, 18 cm → 0.92, 18 cm | 17 → 16 (13) |
+| Rotation 1, 60 (follow2) | 0.29 → 0.34 | 13 → 40 | 6 → 20 | 8 → 8 | 1.60/1.63 → 1.70/1.60 (+0.09) | +0.08 / 0.22 → +0.14 / 0.04 | 0.90, 18 cm → 0.83, 27 cm | 22 → 24 (–) |
+| Rotation 1, 66 (follow1) | 0.30 → 0.47 | 6 → 36 | 8 → 24 | 4 → 7 | 1.57/1.65 → 1.68/1.63 (+0.05) | +0.06 / 0.28 → +0.11 / 0.09 | 0.83, 18 cm → 0.91, 21 cm | 21 → 19 (–) |
+| Chorus 1, 76 (follow4) | 0.29 → 0.40 | 8 → 36 | 6 → 20 | 4 → 6 | 1.47/1.57 → 1.58/1.55 (+0.03) | +0.05 / 0.25 → +0.10 / 0.06 | 0.83, 17 cm → 0.90, 19 cm | 22 → 26 (–) |
+| Chorus 1, 82 (follow4) | 0.30 → 0.45 | 8 → 37 | 6 → 24 | 4 → 7 | 1.48/1.57 → 1.58/1.55 (+0.03) | +0.05 / 0.26 → +0.10 / 0.09 | 0.84, 17 cm → 0.93, 17 cm | 20 → 25 (–) |
+| Chorus 1, 86 (follow6) | 0.29 → 0.39 | 3 → 33 | 13 → 20 | 3 → 5 | 1.49/1.61 → 1.61/1.61 (+0.00) | +0.07 / 0.32 → +0.10 / 0.18 | 0.96, 20 cm → 0.89, 24 cm | 21 → 25 (14) |
+| Chorus 1, 87 (follow5) | 0.30 → 0.41 | 9 → 40 | 7 → 20 | 5 → 6 | 1.51/1.60 → 1.63/1.58 (+0.04) | +0.05 / 0.27 → +0.10 / 0.07 | 0.80, 19 cm → 0.91, 22 cm | 20 → 24 (15) |
+
+- **Every pass is under the arm and has room.**
+  - Noses are 33 to 40 cm apart at the closest (was 3 to 13). The closest point is now as she comes out on 4.2, no
+    longer under the arm.
+  - Her arm stays 20 to 24 cm from his head (was 6 to 13).
+  - His hand stays 4 to 8 cm from her head points, crown included (was 3 to 8). The keypoints miss the hair: his
+    fingers still touch the head mesh in two passes (see the checks below).
+  - She crosses under at 83 to 93% along his arm, with 17 to 27 cm clear.
+- **Passing distance** (0.40 to 0.45 asked):
+  - 0.40 to 0.47 m in eight passes;
+  - 0.39 m in chorus 1 beat 86 (the equal-height couple);
+  - 0.34 m in rotation 1 beat 60, the tall lead (1.89 m), the first pattern after the rotation.
+- **The hand on 2.0 is at or above her head top in eight passes** (1 to 9 cm above; round 5 was 3 to 15 cm below).
+  - It is level in chorus 1 beat 86 and 2 cm under in verse 1 beat 28. Both pairings are with lead5 (1.68 m, the
+    shortest lead), whose arms don't reach higher at 1.2 m apart.
+  - On 2& it is 10 to 14 cm above her head top, and 4 to 20 cm across from her nose (was 22 to 34 cm across).
+- **Above his head?** The arch reaches his own head top in five passes (leads 1.68 to 1.81 m). It is 2 to 12 cm short
+  in the other five (leads 1.76 to 1.89 m):
+
+  | Pass | Heights, his / hers (m) | Hands on 2a to 3a, median (max) | His head top (nose + 12 cm) | Her shoulder + arm straight up |
+  | --- | --- | --- | --- | --- |
+  | Verse 1, 20 | 1.76 / 1.64 | 1.65 (1.72) | 1.67 | 1.80 |
+  | Verse 1, 24 | 1.72 / 1.67 | 1.67 (1.71) | 1.64 | 1.83 |
+  | Verse 1, 28 | 1.68 / 1.65 | 1.63 (1.70) | 1.59 | 1.80 |
+  | Verse 1, 48 | 1.72 / 1.67 | 1.67 (1.73) | 1.64 | 1.85 |
+  | Rotation 1, 60 | 1.89 / 1.67 | 1.67 (1.75) | 1.80 | 1.81 |
+  | Rotation 1, 66 | 1.81 / 1.70 | 1.72 (1.80) | 1.72 | 1.87 |
+  | Chorus 1, 76 | 1.76 / 1.61 | 1.61 (1.69) | 1.67 | 1.75 |
+  | Chorus 1, 82 | 1.76 / 1.61 | 1.62 (1.70) | 1.67 | 1.75 |
+  | Chorus 1, 86 | 1.68 / 1.68 | 1.66 (1.73) | 1.59 | 1.83 |
+  | Chorus 1, 87 | 1.80 / 1.65 | 1.67 (1.74) | 1.72 | 1.80 |
+
+
+  The cap is her arm. Her right hand reaches up from a shoulder 17 cm on his side of her head to a point 6 cm
+  beyond it and up to 15 cm ahead, so it can't reach as high as straight up. A taller arch for the tallest leads
+  would need the hands more nearly over her own shoulder: closer to him, which is what round 5 got wrong.
+- **Her duck:** the deliberate duck is 2 cm. Her head still lowers more under the arch than in her left side passes.
+  - Her ears drop 16 to 26 cm on 2a to 3a, against 13 to 15 in her left side passes. Round 5 was 17 to 22 cm,
+    including its 6 cm duck.
+  - The extra comes from her legs, not a duck: on the long step to 3, as she starts to turn, her trailing leg
+    reaches back, and the hips drop to keep both feet on the floor (`hips_drop_for_reach`: worst 0.22 to 0.24 m,
+    was 0.16 to 0.20).
+  - In chorus 1's passes with follow4 (1.61 m, the shortest follow) her head dips about 25 cm at 3.1 and comes back
+    up by 3.3. The raised hand dips with her shoulder and comes back.
+  - The fix is in the feet (her trailing heel lifting as the leg reaches back, or a shorter step to 3), not the arch.
+    It would change every pattern's steps, so it is not in this round (open question 15).
+
+**Noses across every pattern, round 5 → round 6** (`closeness`, worst instance per pattern, all three spans):
+
+| Pattern | Instances | Nose to nose, round 5 (cm, where) | Round 6 (cm, where) | Instances under 25 cm | His arm to her head, min (cm) | Her arm to his head, min (cm) |
+| --- | --- | --- | --- | --- | --- | --- |
+| SP | 21 | 20.2 (beat 62 follow6 count 4.04) | 25.8 (beat 62 follow6 count 4.04) | 14 → 0 | 30.7 → 34.6 | 34.1 → 36.9 |
+| TUCK | 17 | 16.4 (beat 48 follow6 count 4.06) | 25.8 (beat 48 follow6 count 3.91) | 14 → 0 | 8.8 → 9.0 | 17.8 → 16.8 |
+| WHIP | 12 | 4.5 (beat 40 follow3 count 4.93) | 28.5 (beat 34 follow5 count 2.8) | 11 → 0 | 9.7 → 11.3 | 21.2 → 18.9 |
+| LSP | 11 | 27.1 (beat 22 follow5 count 3.81) | 29.2 (beat 22 follow5 count 3.76) | 0 → 0 | 27.8 → 26.8 | 37.8 → 38.1 |
+| UAP | 12 | 2.8 (beat 86 follow6 count 3.42) | 33.1 (beat 86 follow6 count 4.22) | 11 → 0 | 3.3 → 4.3 | 5.9 → 19.8 |
+| XLSP | 1 | 41.5 (beat 32 follow3 count 4.05) | 41.5 (beat 32 follow3 count 4.05) | 0 → 0 | 39.8 → 39.3 | 40.4 → 40.4 |
+| SPIN | 1 | 21.9 (beat 46 follow4 count 4.3) | 30.1 (beat 46 follow4 count 3.85) | 1 → 0 | 12.7 → 13.1 | 10.6 → 11.5 |
+| XSP | 1 | 25.9 (beat 72 follow1 count 4.19) | 30.0 (beat 72 follow1 count 4.29) | 0 → 0 | 41.4 → 40.8 | 46.0 → 46.1 |
+
+- **The whip's closed position meets 25 cm** (28.5 cm at the closest, as it forms on 2a). Each partner looks well to
+  their own left (about 63°, past the other's right shoulder). The head turns half a beat before the closed position
+  takes hold and holds it half a beat after. Held (counts 3 to 5), the noses are 37 to 43 cm apart, median per whip
+  (round 5: 10 to 13). Open question 14.
+- **The tuck turn and the sugar push:** the closest point is the compression on 4 (25.8 cm). That comes from the
+  bodies' limit (0.58 m).
+
+**Hand speed, all directions, round 5 → round 6** (`hand_speed`, all three spans together):
+
+| Group | Moves over 0.25 m | Peak, median (m/s) | Peak, max (m/s) | Over 1.3 m/s |
+| --- | --- | --- | --- | --- |
+| follows L | 105 → 109 | 0.74 → 0.74 | 0.95 → 1.01 | 0 → 0 |
+| follows R | 141 → 141 | 0.92 → 0.86 | 2.63 → 2.08 | 45 → 15 |
+| instructor R | 2 → 2 | 0.98 → 0.99 | 0.98 → 0.99 | 0 → 0 |
+| leads L | 176 → 165 | 0.77 → 0.75 | 2.03 → 1.81 | 26 → 4 |
+| leads R | 107 → 100 | 0.65 → 0.64 | 2.39 → 1.69 | 11 → 6 |
+| All | | | | 82 → 25 |
+
+- **25 moves over 1.3 m/s are left** (82 in round 5):
+  - 15 are her right hand in the underarm pass on 3& to 5, as she turns under the hands and they come down (up to
+    2.1 m/s);
+  - 6 are his right hand leaving her back as the whip's closed position lets go on 4& to 5 (up to 1.69 m/s);
+  - 4 are his left hand in the underarm pass about 3 (up to 1.38 m/s). The hands travel over her head with her, so
+    his hand moves at her walking speed against his own body. Round 5's gate held it still against him, which is
+    what brought her into his face.
+- **Frame jumps over 3 cm: 653 → 148** (verse 1 237 → 83, rotation 1 236 → 23, chorus 1 180 → 42).
+  - The rotation's jumps are gone: every hand in the class had jumped 13 cm there.
+  - Most of the rest are in the whip, on 2& to 4&, at 3 to 5.5 cm: his left hand (holding her right) and her left
+    hand on his arm as the couple turns round together in closed position, and his right hand coming round to her
+    back.
+  - The underarm pass's end on 5 adds 21 (her right hand, about 3.3 cm), and its arch about 3 another 5.
+  - The biggest is 9.4 cm (follow5's left hand in verse 1's whip at beat 36.15).
+- **The tuck's scoop:** the most the joined hand moves sideways in 0.1 beat is 2.9 to 4.0 cm in every tuck turn and
+  the free spin (round 5: 4.9 to 13.4). Per frame it is at most 2.2 cm (round 5: 10.4), and 0.3 cm at 3.0 (round 5:
+  up to 4).
+  - The raised point now stays 2 cm under the arms' highest meeting height (a soft cap). Near that top the two
+    reaches' overlap is a sliver whose place swings across the floor with each centimetre of height: 9 cm in two
+    frames at 2.35.
+  - The scoop's sideways offset is scaled to at most 20 cm (the full draw is about 48 cm, most of it out of reach
+    once the hand is raised).
+- **Vertical moves over 1.3 m/s: 2 → 1.** Round 5's two (1.31 and 1.33 m/s, both in underarm passes) are under the
+  limit.
+  - The one left (1.33 m/s) is follow5's free left hand on 5 of chorus 1's last underarm pass (beat 91.2).
+  - It isn't a hand move: her whole body drops 20 cm for the legs' reach and comes back up (pelvis 0.82 → 0.62 →
+    0.79 m in 0.3 beats), and the hand doesn't move against her pelvis.
+  - The same hip drop is in round 5 (`hips_drop_for_reach`, 0.20 m in chorus 1).
+- **The free spin's start (follow4, beat 46): 7.8 m/s², 83 m/s³ → 5.6, 59** (round 4: 6.5, 69). The bodies' limit no
+  longer shrinks under her half-raised hand as he sends her.
+- **The tuck turn's hand on 3:** 92 to 99% up (round 5: 96 to 100%). The soft cap takes a centimetre or two off the
+  top.
+
+**Checks per span**
+
+| Check (round 5 → round 6) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Readable cues: rule failures; onset audit at or below 0 | 0; 0 (both rounds) | 0; 0 | 0; 0 |
+| Vertical moves over 1.3 m/s | 0 (both) | 1 → 0 | 1 → 1 (the hip drop above) |
+| Underarm passes failing | 0 (both) | 0 (both) | 0 (both) |
+| Noses under 25 cm (`closeness`, instances; round 5 measured on its joints) | 51 → 0, all spans together | | |
+| Hand moves over 1.3 m/s, any direction (`hand_speed`) | 8 | 6 | 11 |
+| Frame jumps over 3 cm (`hand_speed`) | 237 → 83 | 236 → 23 | 180 → 42 |
+| Her turning rate, follows, shoulders (peak °/s) | 480 → 492 | 447 → 467 | 471 → 478 |
+| Hand frames clamped at the arms' reach | 559 → 579 | 87 → 80 | 271 → 260 |
+| Palm gap, connected hands (median; p95; max, mm) | 40; 54; 143 → 40; 57; 154 | 40; 52; 154 → 40; 57; 152 | 40; 53; 140 → 40; 62; 152 |
+| Hips lowered for the legs' reach (max, m) | 0.16 → 0.22 | 0.18 → 0.22 | 0.20 → 0.24 |
+| Bodies at their limit (follow-seconds) | 4.2 → 12.3 | 1.1 → 2.3 | 2.4 → 6.8 |
+| Dynamics: peak acceleration, jerk (follows) | 7.8, 83 → 5.6, 59 (follow4's free spin) | 5.5, 50 → 4.9, 48 | 5.0, 51 → 5.1, 51 |
+| Capsules: forearm/head; head/head (max overlap, m) | −0.02 → −0.07; −0.08 (both) | +0.01 (1 frame) → −0.06; −0.07 → −0.09 | +0.01 (2 frames) → −0.06; −0.06 → −0.09 |
+| Capsules: thigh/thigh (max overlap, m; frames) | 0.14 (424) → 0.12 (330) | 0.13 (124) → 0.10 (57) | 0.14 (329) → 0.12 (220) |
+| Hands into the partner's head (clipped frames; max m) | 5; 0.09 → 0 | 12; 0.05 → 4; 0.04 | 33; 0.09 → 3; 0.04 |
+| Her own hand or forearm at her head (frames; max m) | 56 → 19; 0.09 | 23 → 17; 0.09 | 65 → 34; 0.09 |
+| Timing, leads/follows (median ms) | −24/+31 → −24/+34 | −23/+16 → −23/+17 | −21/+25 → −21/+27 |
+| Feet planted (max mm/s) | 0.14 (unchanged) | 0.14 | 0.20 |
+
+**Looked at** (`renders/m3/dance/strips/`):
+- `<span>_<beat>_couple_<side|overhead>_r5r6.jpg`, round 5 above round 6, every quarter beat from 1& to 4&. Each
+  shows one couple, the others hidden, from a camera on her side of the pass. The three passes are verse 1 beat 20
+  (Lead 1 and the Follow), chorus 1 beat 86 (lead5 and follow6, the equal-height couple) and rotation 1 beat 60
+  (lead1, 1.89 m, and follow2).
+  - Round 6 is from the final code. Round 5 is rendered from HEAD's code (extracted to the scratch folder) with the
+    same script.
+- `eyes_uap_20.jpg`: the Follow's view, round 5 above round 6 (the round 4 → 5 sheet is kept as
+  `eyes_uap_20_r4r5.jpg`).
+
+What they show:
+- **From above:** in round 5 his chest faced her across the slot on 2a to 3&, and her head went under his chin. In
+  round 6 he is side-on by 2a, his shoulders across the slot and his left side to her path. She passes along his left
+  side under the raised arm with the bodies apart. The tall lead's pass is the same shape, closer (0.34 m).
+- **From the side:** in round 6 the arm is up and over toward her path on 2e to 2&, and the hands stay over her head
+  from 2a to 3a as she goes under.
+- **From her eyes:** in round 5 his face and then his shirt collar filled her view on 3 to 3a: she walked into him. In
+  round 6, from 2a to 3& she sees the floor ahead, with him out of her view to the side and his arm over the top of
+  the frame on 2 to 2&. He comes back into view on 3a and 4 as she turns.
+
+**Not fixed, or new:**
+- **His fingers on her head** in the equal-height couple's two passes (rotation 1 beat 68, chorus 1 beat 86): 4 and 3
+  frames, up to 4 cm into the head mesh, as the hands come down on 4 to 4&. The keypoints keep 4 cm clear; the hair
+  and crown don't. Round 5 had 50 such frames, up to 9 cm, mostly her forearm by his face.
+- **The hand on 2 with the shortest lead:** level and 2 cm under her head top (above).
+- **The tallest leads' arches** are 2 to 12 cm under their own head tops, capped by her arm's reach (above).
+- **Her head dips at 3 under the arch:** 16 to 26 cm, 2 to 12 more than in a left side pass, from her hips dropping
+  for the trailing leg (above). It is the same in round 5 but deeper now: `hips_drop_for_reach` 0.22 to 0.24 m, was
+  0.16 to 0.20.
+- **Shallower compressions:** the bodies' limit at 0.58 m (was 0.50, shrinking to 0.33 under a raised hand) stops the
+  sugar push's compression at 0.55 to 0.56 m pelvis to pelvis (was 0.48 to 0.50). The free spin's prep stops at 0.56
+  m (was 0.47) and the cross sugar push at 0.58 (was 0.54). The tuck turn's (0.61 to 0.64) and the whip's are
+  unchanged. The bodies sit at their limit longer: 12.3, 2.3 and 6.8 follow-seconds, was 4.2, 1.1 and 2.4.
+- **Hands part a little more at the stretch:** palm gap p95 57 to 62 mm (was 52 to 54). The raised point's reach is
+  taken up to 4 cm longer there, so the raise doesn't snap.
+- **The hands' low-pass:** every wrist trails its target by 3.5 cm at 1 m/s. The tuck turn's hand is 92 to 99% up on
+  3 (was 96 to 100%), from the soft cap.
+- **Turning rates** rose a little (her shoulders 492, 467 and 478°/s at the peak; was 480, 447 and 471), still under
+  500.
+- **Hand speed is not clean:** 25 moves over 1.3 m/s and 148 frame jumps (above).
+
+**Builds:** round 5's data and previews were kept first in `renders/m3/dance_round5/` (24 MB). GPU idle (309 MiB) and
+259 GB free before each run.
+- **Runs:** solve-only runs while tuning, the last ones to a scratch folder (`--out`) so the full runs' outputs stayed
+  whole. Two full runs were stopped part way and one completed run was superseded: each time a measurement found
+  something to fix (his hand by her face in the whip, the tuck's swing at 2.35, then the take-in onset and her dip
+  at 3).
+- **The final run** of `bash scripts/m3_dance.sh`: 1427 s. Its joints match the last scratch solve exactly.
+- **Strips:** the couple stills come from a scratch script (`couple_cam.py`, Eevee, 480×400). The Follow's view
+  comes from the same scratch script as rounds 4 and 5.
+- **The chart:** `review/m3_dance_signals.png` was redrawn with round 5 as "before".
+
+#### Lead agent's review
+
+- **Looked at** round 5 above round 6, every quarter beat:
+  - verse 1 beat 20 and chorus 1 beat 86, from the side and overhead;
+  - the Follow's view of verse 1 beat 20.
+
+  What they show:
+  - **From above:** he turns side-on by 2a, and she passes along his left side under the raised arm with the bodies
+    apart. In round 5 her head went under his chin.
+  - **From her eyes:** his arm goes up and over from 1a to 2&, and from 2a to 3& she sees the floor ahead. In round 5
+    his face and collar filled her view.
+  - **From the side (not accepted):** on 3 and 3e she is in a deep lunge, her back leg far behind and her knees bent.
+    It was there in rounds 4 and 5, and it is deeper now.
+- **Measured again** on the solved joints, with the same scratch scripts as before and three new ones. `bob.py` gives
+  the follows' drop below standing per pattern, and `uap_hand.py` the joined hand's speed in each underarm pass.
+  - **Underarm passes (all 10):**
+    - she passes 0.34–0.47 m off his line;
+    - her head crosses under his arm at 83–103% of the way from his shoulder to the hands;
+    - noses are at least 33–40 cm apart, and her forearm at least 34–38 cm from his nose;
+    - the hand on 2.0 is 1 to 10 cm above her head top in eight passes, level in chorus 1 beat 86, and 2 cm under in
+      verse 1 beat 28. Both of the last two pairings are with the shortest lead (1.68 m).
+
+    This agrees with the subagent's table.
+  - **Tuck turns (all 14):**
+    - the hand starts up at 1.80–1.89 and is 85% up at 2.54–2.80;
+    - she turns from 3.76–3.85, peaking at 446–492°/s;
+    - her shoulders wind up 30–32°.
+
+    No regression.
+  - **Vertical hand moves:** every connected raise and lower peaks at 1.27 m/s or under. The only move over 1.3 m/s
+    (1.33) is the hip drop the subagent describes.
+  - **Her lunge in the underarm pass (not accepted):** the follows' pelvis drops below standing, per pattern:
+
+    | Pattern | Pelvis drop, median (max) | Head drop, median (max) |
+    | --- | --- | --- |
+    | Sugar push | 7 cm (9) | 6 cm (7) |
+    | Tuck turn | 4 cm (6) | 5 cm (8) |
+    | Left side pass | 13 cm (17) | 11 cm (17) |
+    | Whip | 8 cm (11) | 11 cm (16) |
+    | Underarm pass | 24 cm (26) | 26 cm (28) |
+
+    In rounds 4 and 5, the underarm pass's pelvis dropped 20 cm (median) and her head 17–18 cm. The subagent puts
+    this down to her hips dropping for her trailing leg's reach, and left it as open question 15. Whatever the cause,
+    it reads as a deep crouch under his arm, which decisions 16 ruled out.
+  - **The joined hand in the underarm pass (not accepted):** his left wrist peaks at 1.34–1.73 m/s in the world
+    about 3–3.3, and at 1.29–1.76 m/s against his unturned pelvis. The subagent's `hand_speed` check finds at most
+    1.38 m/s, because it takes the slower of the chest's frame and the pelvis, and his chest is turning then. The
+    camera sees the world speed.
+- **Accepted:** the underarm pass's geometry, the closeness rule, the hand-speed check as a target, and the work
+  against snaps (decisions 17).
+- **Sent back for a seventh round:**
+  - her lunge;
+  - the joined hand's speed;
+  - the remaining frame jumps in the whip.
+- **Sent to the human now,** with the lunge flagged: the underarm pass strips and the Follow's view.
+- **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
+- **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round5/`.
+- **Full draft:** with proposals 23–26 and open questions 14–16, in `log/drafts/m3_dance_v2.md` ("Sixth round").
