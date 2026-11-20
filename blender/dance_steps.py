@@ -355,6 +355,13 @@ def bump(b, b0, b1, amp):
     return amp * math.sin(math.pi * s) if 0 < s < 1 else 0.0
 
 
+def ease_keys(a, b, v0, v1, n=8):
+    """Keys (label, value) for an unhurried move from count a to count b: a minimum-jerk profile (no quick start; its
+    peak speed 1.875 times the mean), sampled n + 1 times so the curve through them keeps that shape (human
+    interventions 12: "all of the vertical hand movements are way too fast")."""
+    return [(f"{a + (b - a) * i / n:.4f}", v0 + (v1 - v0) * smoother(i / n)) for i in range(n + 1)]
+
+
 def keys(fn, b_from, b_to, step=0.25):
     """Dense plan keys from a profile fn(b) -> (a, b_lat, facing) at quarter beats (labels 'n.ff')."""
     out = []
@@ -452,44 +459,44 @@ def pat_XSP(G):
 
 
 def pat_TUCK(G):
-    """Tuck turn ('sugar tuck'), built from the follow's side (human interventions 10 and 11): what she will do is
-    readable before she does it. On 2 to 2& his left hand draws her right hand across toward her left hip and his
-    frame turns counter-clockwise (the tuck: she sees it and feels it); her hips and, more, her shoulders wind up
-    against the coming turn, answering it, by 3; the hand goes up out of the tucked position, at her shoulder by 3 and
-    over her head by 3&; she turns on 4, over 4 & 5 (a trapezoid of turning speed), and the hand stays up until she
-    is about three-quarters round, coming down as she finishes into her anchor."""
+    """Tuck turn ('sugar tuck'), built from the follow's side (human interventions 10 to 12): what she will do is
+    readable before she does it, and the hand is already up on 3. From 1 his left hand draws her right hand across
+    toward her left hip and his frame turns counter-clockwise (the tuck, readable by about 2), and from 1 the hand
+    starts rising out of it, one continuous scoop, unhurried (a minimum-jerk raise over 1.85 beats): it is up by 3. Her
+    hips and, more, her shoulders wind up against the coming turn, answering the tuck, by 2&. She turns on 4, over
+    4 & 5; the hand stays up until she is about three-quarters round and comes down slowly into her anchor."""
     A, C = G["A"], G["C"]
     Lf = -0.02
     lr = lambda b: _lead_rock(b, Lf, 0.04, 4.4, 6.0, G["rock"], b_hold=3.4)
     Cp = C + 0.02 + lr(3.7)
 
     def fol(b):
-        lat = -bump(b, 2.2, 5.6, 0.06)
+        lat = -bump(b, 1.6, 5.6, 0.06)
         if b < 3.7:
             a_ = ramp(b, 1.1, 3.7, A, Cp, caught)
         else:
             a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught)
         # her facing keys sit KAPPA after the count (with her weight) and her lag adds to that: keyed a little early
         if b < 3.75:
-            y_ = ramp(b, 2.3, 2.95, 180, 190)
+            y_ = ramp(b, 1.9, 2.6, 180, 190)
         else:
             y_ = 190 - 370 * trap((b - 3.75) / 1.55, 0.15, 0.15)
         return a_, lat, y_
 
     def lead(b):
-        y_ = ramp(b, 1.75, 2.35, 0, 10) if b < 3.5 else ramp(b, 3.5, 4.5, 10, 0)
-        return lr(b), bump(b, 1.8, 4.6, 0.03), y_
+        y_ = ramp(b, 1.0, 1.65, 0, 10) if b < 3.0 else ramp(b, 3.0, 4.0, 10, 0)
+        return lr(b), bump(b, 1.0, 4.6, 0.03), y_
     return dict(
         n=6, switch=False, hands=2, stretch="1", comp="3", anchor="5",
         lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0, step=0.125),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6),
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("4", "L", "pivot"), ("5", "R", "pivot"),
                 ("&5", "L", "anchor"), ("6", "R", "anchor")],
-        release=[("RL", "2.5", "2.9")],
-        tuck=[("1.75", 0.0), ("2.3", 1.0), ("2.8", 1.0), ("3.3", 0.0)],
-        raise_=[("2.6", 0.0), ("2.95", 0.6), ("3.4", 1.0), ("5.0", 1.0), ("5.3", 0.45), ("5.65", 0.0)],
-        lframe=[("1.75", 0.0), ("2.35", 20.0), ("3.2", 20.0), ("4.0", 0.0)],
-        fframe=[("2.05", 0.0), ("2.65", 32.0), ("3.45", 32.0), ("4.05", 0.0)])
+        release=[("RL", "0.9", "1.7")],
+        tuck=ease_keys(0.95, 1.75, 0.0, 1.0, 6) + ease_keys(2.15, 2.95, 1.0, 0.0, 6)[1:],
+        raise_=ease_keys(1.1, 2.95, 0.0, 1.0) + ease_keys(4.5, 6.3, 1.0, 0.0)[1:],
+        lframe=[("1.0", 0.0), ("1.6", 20.0), ("3.0", 20.0), ("4.0", 0.0)],
+        fframe=[("1.8", 0.0), ("2.45", 32.0), ("3.45", 32.0), ("4.05", 0.0)])
 
 
 def pat_SPIN(G):
@@ -506,29 +513,29 @@ def pat_SPIN(G):
             a_ = Cp
         else:
             a_ = ramp(b, 4.0, 7.2, Cp, Lf + A)
-        # her wind-up answers his tuck (by 3); the spin starts on 4, after he sends her
-        y_ = ramp(b, 2.3, 2.95, 180, 194) if b < 4.05 else 194 - 374 * trap((b - 4.05) / 2.6, 0.2, 0.25)
+        # her wind-up answers his tuck (by 2&); the spin starts on 4, after he sends her
+        y_ = ramp(b, 1.9, 2.6, 180, 194) if b < 4.05 else 194 - 374 * trap((b - 4.05) / 2.6, 0.2, 0.25)
         return a_, lat, y_
     return dict(
         n=8, switch=False, hands=2, stretch="1", comp="&3", anchor="7",
         lead=keys(lambda b: (_lead_rock(b, Lf, 0.06, 4.4, 8.0, G["rock"], b_hold=3.3), bump(b, 1.9, 4.5, 0.02),
-                             ramp(b, 1.75, 2.35, 0, 10) if b < 3.6 else ramp(b, 3.6, 4.4, 10, 0)), 0.75, 8.0),
+                             ramp(b, 1.0, 1.65, 0, 10) if b < 3.6 else ramp(b, 3.6, 4.4, 10, 0)), 0.75, 8.0),
         follow=keys(fol, 1.0, 8.0, step=0.125),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "step"), ("&3", "step"), ("4", "step"),
                             ("5", "step"), ("6", "step")] + ANCHOR8),
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("&3", "L", "step"), ("4", "R", "pivot"),
                 ("5", "L", "pivot"), ("6", "R", "pivot"), ("7", "L", "anchor"), ("&7", "R", "anchor"),
                 ("8", "L", "anchor")],
-        release=[("RL", "2.5", "2.9"), ("LR", "4.1", "4.6")],
+        release=[("RL", "0.9", "1.7"), ("LR", "4.1", "4.6")],
         take=[("LR", "6.3", "7.3")],
-        tuck=[("1.75", 0.0), ("2.3", 1.0), ("2.8", 1.0), ("3.3", 0.0)],
-        raise_=[("2.6", 0.0), ("3.0", 0.55), ("4.3", 0.55), ("4.6", 0.0)],
-        lframe=[("1.75", 0.0), ("2.35", 20.0), ("3.4", 20.0), ("4.2", 0.0)],
-        fframe=[("2.05", 0.0), ("2.65", 32.0), ("3.7", 32.0), ("4.3", 0.0)],
+        tuck=ease_keys(0.95, 1.75, 0.0, 1.0, 6) + ease_keys(2.15, 2.95, 1.0, 0.0, 6)[1:],
+        raise_=ease_keys(1.1, 2.95, 0.0, 0.55) + ease_keys(4.2, 5.7, 0.55, 0.0)[1:],
+        lframe=[("1.0", 0.0), ("1.6", 20.0), ("3.4", 20.0), ("4.2", 0.0)],
+        fframe=[("1.8", 0.0), ("2.45", 32.0), ("3.7", 32.0), ("4.3", 0.0)],
         free=("4.3", "6.75"))
 
 
-def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0):
+def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_turn_from=1.6, lead_turn_extra=1.2):
     """A pass (left side pass: side +1, she passes his left; underarm: side -1, his right): she travels from her
     anchor past him to the other end; he rocks back, steps out of the slot the other way and back in, turned round,
     and travels back along the slot with her (S < 0), so she covers 2A - S of the slot. Her speed peaks as she passes
@@ -549,7 +556,7 @@ def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0):
         rk = min(0.11, G["rock"])
         a_ = _rock(b, rk) + ramp(b, 1.0, t_end - 0.4, 0.0, Lf + rk, smoother)
         l_ = -side * bump(b, 1.05, mid + 1.7 * (t_end - 1.05) / 4.8, lat_l * W)
-        y_ = ramp(b, 1.6, mid + 1.2, 0, turn)
+        y_ = ramp(b, lead_turn_from, mid + lead_turn_extra, 0, turn)
         return a_, l_, y_
     return lead, fol
 
@@ -566,10 +573,19 @@ def pat_LSP(G):
 
 
 def pat_UAP(G):
-    lead, fol = _pass(G, 6, -1, 0.20, 0.40, 0.05, 0.0, 5.85)
+    """Underarm pass (human interventions 12: "it doesn't appear to be actually going under arm"): he steps only a
+    little out of the slot to his left, so she passes his right side close, about a third of a metre off his line;
+    his left hand is up by 2 (raised slowly from the stretch), and as she passes his raised arm makes an arch, the
+    joined hands carried over her head to beyond her path and the elbow up, so her head goes under his forearm; she
+    turns (to her right) under it; the hand comes down slowly as she finishes."""
+    # he turns to his right through the pass, so his left shoulder comes round toward her path and his raised arm
+    # reaches across it
+    lead, fol = _pass(G, 6, -1, 0.0, 0.33, 0.05, 0.0, 5.85)
     d = pat_LSP(G)
     d.update(lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
-             raise_=[("1.4", 0.0), ("1.95", 0.85), ("2.2", 1.0), ("4.2", 1.0), ("4.6", 0.4), ("5.0", 0.0)])
+             raise_=ease_keys(0.6, 2.0, 0.0, 1.0) + ease_keys(4.0, 5.8, 1.0, 0.0)[1:],
+             arch=ease_keys(1.6, 2.6, 0.0, 1.0, 6) + ease_keys(4.0, 5.0, 1.0, 0.0, 6)[1:],
+             duck=ease_keys(2.4, 3.0, 0.0, 0.06, 6) + ease_keys(3.8, 4.5, 0.06, 0.0, 6)[1:])
     return d
 
 
@@ -645,7 +661,7 @@ def pat_WHIP(G):
                 ("&7", "R", "anchor"), ("8", "L", "anchor")],
         release=[("RL", "0.9", "1.2")],      # his right hand free early, so it can open toward her
         closed=[("2.0", 0.0), ("2.6", 1.0), ("5.0", 1.0), ("6.0", 0.0)],
-        open_=[("0.75", 0.0), ("1.4", 1.0), ("3.0", 1.0), ("3.6", 0.0)])
+        open_=ease_keys(0.3, 1.55, 0.0, 1.0, 6) + ease_keys(3.0, 3.8, 1.0, 0.0, 6)[1:])
 
 
 PATTERNS = {"SP": pat_SP, "LSP": pat_LSP, "UAP": pat_UAP, "TUCK": pat_TUCK, "WHIP": pat_WHIP, "XSP": pat_XSP,
@@ -704,6 +720,8 @@ class Track:
         # the chest turned against the hips (degrees, + counter-clockwise): his frame in a tuck, her wind-up's upper
         # body (human interventions 11: a tuck she can see and feel)
         self.frame = Curve([(-1e9, [0.0])])
+        # her knees softening (m, the pelvis lower) as she goes under his arm in the underarm pass
+        self.duck = Curve([(-1e9, [0.0])])
         self.events = []
         self.patterns = []            # (start beat, pattern, length)
         self.partners = []            # (t0, t1, partner name): connected spans (follows)
@@ -806,6 +824,9 @@ class Link:
         # the tuck: his left hand draws her right hand across toward her left hip (0..1); for a closed link, r is
         # his right arm opening toward her before the closed position (she sees where she is going)
         self.tk = Curve([(-1e9, [0.0])])
+        # the underarm pass's arch: his raised left arm carries the joined hands over her head to beyond her path,
+        # the elbow up, so she passes under it (0..1)
+        self.ar = Curve([(-1e9, [0.0])])
         self.on = []
 
     def ramp(self, t0, t1, w0, w1):
@@ -1256,6 +1277,8 @@ class Plan:
             L.r.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [r])
         for lab, k_ in spec.get("tuck", []):
             L.tk.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [k_])
+        for lab, k_ in spec.get("arch", []):
+            L.ar.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [k_])
         for lab, r in spec.get("open_", []):
             Cl.r.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [r])
         # chests: his on his timing, hers answering it after her response delay
@@ -1266,6 +1289,8 @@ class Plan:
             lead.frame.add(tlab(lab) + KAPPA, [d_])
         for lab, d_ in spec.get("fframe", []):
             fol.frame.add(tlab(lab) + KAPPA + fol.style.get("response", 0.0), [d_])
+        for lab, d_ in spec.get("duck", []):
+            fol.duck.add(tlab(lab) + KAPPA, [d_])
         for lab, w in spec.get("closed", []):
             Cl.w.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [w])
         if "free" in spec:
@@ -1482,10 +1507,12 @@ class Plan:
         for _be, rb, call_t in self.rotations:
             # her arm goes up well before the word (the call itself is fixed in the audio, after the hands have
             # opened), so the class can see the rotation coming a count before it walks (human interventions 11)
-            ins.raise_r.add(min(call_t - 1.9, self.T(rb - 2.6)), [0.0])
-            ins.raise_r.add(min(call_t - 1.3, self.T(rb - 1.75)), [1.0])
-            ins.raise_r.add(call_t + 1.3, [1.0])
-            ins.raise_r.add(call_t + 2.1, [0.0])
+            bu = min(self.grid.beat_at(call_t - 1.3), rb - 1.75)
+            for x, v in ease_keys(bu - 2.2, bu, 0.0, 1.0):
+                ins.raise_r.add(self.T(float(x)), [v])
+            bd = self.grid.beat_at(call_t + 1.3)
+            for x, v in ease_keys(bd, bd + 2.2, 1.0, 0.0)[1:]:
+                ins.raise_r.add(self.T(float(x)), [v])
         ins.look.append((self.t0, "point", (0.0, 0.0)))
 
     # the physics ---------------------------------------------------------------
@@ -2046,13 +2073,14 @@ class Plan:
         return cur
 
     def arm_style_at(self, tr, t):
-        """(style, amount 0..1) of the free arm's styling at time t (eased in and out)."""
+        """(style, amount 0..1, ease 0..1) of the free arm's styling at time t: eased in and out over a second each
+        (minimum jerk), so the arm is never hurried (human interventions 12)."""
         for ta, tb, style, amt in tr.arm_style:
-            if ta - 0.3 <= t <= tb + 0.3:
-                e = smooth((t - ta + 0.3) / 0.6) * smooth((tb + 0.3 - t) / 0.6)
+            if ta - 0.5 <= t <= tb + 0.5:
+                e = smoother((t - ta + 0.5) / 1.0) * smoother((tb + 0.5 - t) / 1.0)
                 if e > 0:
-                    return style, float(amt * e)
-        return None, 0.0
+                    return style, float(amt), float(e)
+        return None, 0.0, 0.0
 
     def stretch_at(self, follow, t):
         """Partner distance minus the pairing's rest distance (m; + stretch, - compression) for a connected follow."""

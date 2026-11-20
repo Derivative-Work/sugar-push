@@ -271,3 +271,37 @@ pattern; production log 13.
   - is the tuck the right size from the side camera, or too big for social dancing? A smaller tuck is a one-line
     change.
   - from her eyes, can she see what is coming on the count before?
+
+## 16. 2026-11-20 — M3 dance, fifth round: unhurried hands, the hand up by 3; the underarm pass sent back (agent, from human interventions 12; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Fifth round"); production log 14.
+- **Unhurried hands are a standing rule (subagent's proposal 19, accepted).**
+  - No wrist moves more than 0.25 m up or down at a peak faster than 1.3 m/s (`checks.json` `vertical`).
+  - Connected raises take about 1.4–1.85 beats and lowers about 1.8, keyed minimum-jerk.
+  - Hands are taken and let go over about a second, and styling eases a second each way.
+  - Two moves at 1.31–1.33 m/s are to be brought under the limit.
+- **The tuck turn's hand is up on 3 (subagent's proposal 20, accepted).**
+  - It is at least 90% of its raised height on 3.0; as built, 96–100%.
+  - The tuck draws the hand across from 1, and the raise scoops up out of it.
+  - The free spin's prep and send work the same way.
+- **The underarm pass as built is not accepted (subagent's proposal 21; agent).** She goes under his arm, but passes
+  0.28–0.30 m off his line, and in 9 of 10 passes their noses come within 3–9 cm. From the side she walks into his
+  face. The sixth round must:
+  - keep the pass under the arm (the `underarm` check stands);
+  - keep every partner's nose at least 25 cm from the other's at all times, in every pattern;
+  - keep her raised forearm and hand off his head;
+  - limit her ducking to a few centimetres, with the arch high enough to pass under.
+- **The underarm pass's hand on 2: the agent's rule replaces the subagent's (subagent's proposal 22, not adopted).**
+  - The subagent proposed judging the hand as up and over her head by 2&.
+  - At 1.44–1.60 m on 2 it is at her eyes, no higher than in round 4. The human called that same height too late for
+    the tuck turn on 3.
+  - The rule: on 2, the joined hand is at or above the top of her head; on 2&, it is over her head. If the arms can't
+    reach that at the stretch, she is closer on 2 (her walk-in is carried by the connection) or he steps into the
+    raise.
+- **Also for the sixth round:**
+  - **Sideways snaps:** the tuck's scoop moves the hand 11–16 cm sideways in 0.1 beat, and 4 cm in a frame at 3.0.
+    Hand speed relative to the dancer's own body is to be limited in every direction, not only vertically.
+  - **Single-frame wrist jumps:** 31 in chorus 1, mostly where the whip's closed position lets go.
+  - **One free spin's start:** acceleration and jerk rose from 6.5 m/s² and 69 m/s³ to 7.8 and 83; bring it back.
+- **Open for the human:** is the slower hand speed unhurried, or now too slow (open question 13)? Open question 12
+  (the underarm closeness) is answered by the rule above, not put to the human.

@@ -23,8 +23,8 @@ previews with sound, and the contact sheets. Reads what blender/dance.py wrote t
 - signals: review/m3_dance_signals.png, one tuck turn (chorus 1, beat 84) and one underarm pass (verse 1, beat 20)
   of the main couple, measured on the solved joints, with each cue's readable time (blender/dance_audit.py
   readable()): his left wrist against her shoulders and head, the joined hand drawn across (the tuck) or his pelvis
-  out of the slot, his frame's rotation, her shoulders' and hips' wind-up, her turning rate; round 3
-  (renders/m3/dance_round3/) against this round.
+  out of the slot, his frame's rotation, her shoulders' and hips' wind-up, her turning rate; and the underarm pass
+  from above (her head's path, his arm at a few counts); round 4 (renders/m3/dance_round4/) against this round.
 - versus: renders/m3/dance/previews/m3_dance_v1_v2_chorus1_side.mp4, chorus 1's first sugar pushes from the side
   camera, the first pass (renders/m3/dance_v1_previews/) beside the second.
 Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec|conn|timing|versus|signals [--span chorus1]
@@ -579,7 +579,7 @@ def _signal_series(npz, grid, b0, follow, kind, n):
     lead = min((nm for nm in K if nm.startswith("lead")), key=lambda nm: np.linalg.norm(pel(K[nm])[i3] - pel(F)[i3]))
     L = K[lead]
     i1 = int(np.argmin(np.abs(cnt - 1.0)))
-    ib = int(np.argmin(np.abs(cnt - (1.5 if kind == "TUCK" else 1.25))))
+    ib = int(np.argmin(np.abs(cnt - (0.75 if kind == "TUCK" else 1.25))))
     u = pel(F)[i1] - pel(L)[i1]
     u = u / np.linalg.norm(u)
     lat = np.array([-u[1], u[0]])
@@ -604,6 +604,54 @@ def _signal_series(npz, grid, b0, follow, kind, n):
             "rate": np.gradient(sm(ysF), 1 / 30.0)[m], "lead": lead, "rows": rows}
 
 
+def _underarm_geometry(axs, grid, vers, span="verse1", b0=20, fol="follow3"):
+    """Overhead, in his frame on count 1 (x along the slot toward where she started, y to his left): her head's path
+    over counts 1.5 to 4.5, and his left arm (shoulder, elbow, wrist) with the joined hand at a few counts; one panel
+    per round."""
+    import dance_audit as AU
+    cols = {2.5: "#1baf7a", 2.75: "#eda100", 3.0: "#e87ba4", 3.25: "#6250d6", 3.5: "#2a78d6"}
+    for A, (lab, base, col, ls) in zip(axs, vers):
+        f = base / span / "joints.npz"
+        if not f.exists():
+            continue
+        z = np.load(f)
+        t = z["frames"] / 30.0
+        cnt = np.array([grid.beat_at(x) for x in t]) - b0 + 1
+        K = {str(nm): z[f"kp_{nm}"] for nm in z["names"]}
+        F = K[fol]
+        i3 = int(np.argmin(np.abs(cnt - 3.0)))
+        L = K[min((nm for nm in K if nm.startswith("lead")),
+                  key=lambda nm: np.linalg.norm(AU._pel(K[nm])[i3] - AU._pel(F)[i3]))]
+        i1 = int(np.argmin(np.abs(cnt - 1.0)))
+        o = AU._pel(L)[i1]
+        u = AU._pel(F)[i1] - o
+        u = u / np.linalg.norm(u)
+        v = np.array([-u[1], u[0]])
+        P2 = lambda p: np.stack([(p[..., :2] - o) @ u, (p[..., :2] - o) @ v], -1)
+        m = (cnt >= 1.5) & (cnt <= 4.5)
+        hp = P2(F[m, 0])
+        A.plot(hp[:, 0], hp[:, 1], color="#52514e", lw=2, label="her head's path, 1.5 to 4.5")
+        for cc, cl in cols.items():
+            i = int(np.argmin(np.abs(cnt - cc)))
+            arm = P2(np.stack([L[i, 5], L[i, 6], L[i, 7]]))
+            A.plot(arm[:, 0], arm[:, 1], "-o", color=cl, lw=2.2, ms=4, label=f"his left arm on {cc:g}")
+            h = P2(F[i, 0])
+            A.plot([h[0]], [h[1]], "o", ms=9, mfc="none", mec=cl, mew=2)
+        pl = P2(AU._pel(L)[m])
+        A.plot(pl[:, 0], pl[:, 1], color="#8a8984", lw=1, ls=":", label="his pelvis")
+        A.set_aspect("equal")
+        A.set_xlim(-0.9, 1.3)
+        A.set_ylim(-0.75, 0.55)
+        A.set_facecolor("#fcfcfb")
+        for sd in ("top", "right"):
+            A.spines[sd].set_visible(False)
+        A.set_title(f"Underarm pass from above, {lab} (verse 1, beat 20): his arm and her head (circles)",
+                    loc="left", fontsize=10)
+        A.set_xlabel("along the slot (m; she comes from +)")
+        A.set_ylabel("across (m; + his left)")
+        A.legend(fontsize=7, frameon=False, loc="lower left")
+
+
 def cmd_signals(a):
     """review/m3_dance_signals.png (see the module docstring)."""
     import matplotlib
@@ -615,14 +663,20 @@ def cmd_signals(a):
     grid = DS.Grid(swing=DS.default_cfg()["swing"])
     cases = [("chorus1", 84, "TUCK", 6, "follow3", "Tuck turn (chorus 1, beat 84)", 3.0),
              ("verse1", 20, "UAP", 6, "follow3", "Underarm pass (verse 1, beat 20)", 2.0)]
-    vers = [("before (round 3)", ROOT / "renders" / "m3" / "dance_round3", "#eb6834", (0, (4, 2))),
-            ("after (round 4)", OUT, "#2a78d6", "-")]
+    vers = [("before (round 4)", ROOT / "renders" / "m3" / "dance_round4", "#eb6834", (0, (4, 2))),
+            ("after (round 5)", OUT, "#2a78d6", "-")]
     rows = [("wrist", "his left wrist height (m)"), ("side", None), ("lead_rot", "his frame turned (°)"),
             ("wind_sh", "her shoulders, wound against\nthe turn (°, + against)"),
             ("wind_hip", "her hips (°, + against the turn)"), ("rate", "her turning rate,\nshoulders (°/s)")]
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#8a8984", "axes.labelcolor": "#52514e",
                          "xtick.color": "#52514e", "ytick.color": "#52514e", "axes.titlecolor": "#0b0b0b"})
-    fig, ax = plt.subplots(len(rows), 2, figsize=(15, 15.5), sharex="col", facecolor="#fcfcfb")
+    fig = plt.figure(figsize=(21, 15.5), facecolor="#fcfcfb")
+    gs = fig.add_gridspec(len(rows), 3, width_ratios=[1, 1, 0.85])
+    ax = np.empty((len(rows), 2), dtype=object)
+    for i in range(len(rows)):
+        for j in range(2):
+            ax[i, j] = fig.add_subplot(gs[i, j], sharex=ax[0, j] if i else None)
+    geo = [fig.add_subplot(gs[0:3, 2]), fig.add_subplot(gs[3:6, 2])]
     for j, (span, b0, kind, n, fol, title, deadline) in enumerate(cases):
         notes = []
         for lab, base, col, ls in vers:
@@ -655,12 +709,15 @@ def cmd_signals(a):
                 notes.append(f"{lab}: tuck readable (hand 15 cm across) {tk_}, "
                              f"his frame 10° {cue('tuck: his frame') or 'never'}, her wind-up 15° "
                              f"{(R.get('tuck → wind-up') or {}).get('response_count') or 'never'}; at 3: hand "
-                             f"{sh.get('hand_side_at_3_m', 0) * 100:.0f} cm across (max {sh.get('hand_side_max_by_3_m', 0) * 100:.0f}), "
+                             f"{sh.get('hand_side_at_3_m', 0) * 100:.0f} cm across "
+                             f"(max {sh.get('hand_side_max_by_3_m', 0) * 100:.0f}), "
                              f"his frame {sh.get('his_frame_at_3_deg')}°, her shoulders/hips "
-                             f"{sh.get('her_wind_at_3_deg')}°, hand {sh.get('hand_z_minus_her_shoulder_at_3_m', 0) * 100:+.0f} cm "
+                             f"{sh.get('her_wind_at_3_deg')}°, hand "
+                             f"{sh.get('hand_z_minus_her_shoulder_at_3_m', 0) * 100:+.0f} cm "
                              f"from her shoulders; raise readable {cue('raise')}, over her head "
                              f"{sh.get('over_her_head') and round(sh['over_her_head'], 2)}; her turn {turn}; hand down "
-                             f"{sh.get('hand_down_count')} at {(sh.get('hand_down_share') or 0) * 100:.0f}% of her turn")
+                             f"{sh.get('hand_down_count')} at {(sh.get('hand_down_share') or 0) * 100:.0f}% of "
+                             f"her turn")
             else:
                 notes.append(f"{lab}: raise readable {cue('raise')}, over her head "
                              f"{sh.get('over_her_head') and round(sh['over_her_head'], 2)}; his step out of the slot "
@@ -691,12 +748,13 @@ def cmd_signals(a):
         ax[-1, j].set_xticklabels([str(i) for i in range(1, 7)])
         ax[-1, j].set_xticklabels(["&"] * 6, minor=True, color="#8a8984")
         ax[-1, j].set_xlabel(f"count  (dashed: count {deadline:.0f}, by which her cue must be readable)")
-        fig.text(0.01 + 0.5 * j, 0.006, "\n".join(textwrap.fill(n_, 108, subsequent_indent="    ") for n_ in notes),
+        fig.text(0.01 + 0.36 * j, 0.006, "\n".join(textwrap.fill(n_, 108, subsequent_indent="    ") for n_ in notes),
                  va="bottom", ha="left", fontsize=7.8, color="#0b0b0b", linespacing=1.3)
     ax[0, 0].legend(loc="upper left", fontsize=8, frameon=False)
     fig.suptitle("Her cues, measured on the solved joints when big enough to read  (● readable cue, ◆ over her "
                  "head, ▼ the hand starts down, ■ her turn starts)", x=0.01, ha="left", fontsize=12,
                  color="#0b0b0b")
+    _underarm_geometry(geo, grid, vers)
     fig.tight_layout(rect=(0, 0.075, 1, 0.975))
     dst = ROOT / "review" / "m3_dance_signals.png"
     fig.savefig(dst, dpi=105, facecolor="#fcfcfb")

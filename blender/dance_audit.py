@@ -163,7 +163,7 @@ def audit_instance(P, ins):
     if name in ("TUCK", "SPIN"):
         yl = _yaw(P.tracks[ld], ts)
         yf = _yaw(P.tracks[fol], ts)
-        i0 = int(np.searchsorted(ts, P.T(b0 + 0.5)))          # count 1.5, before his tuck
+        i0 = int(np.searchsorted(ts, P.T(b0 - 0.25)))         # count 0.75, before his tuck (round 5: from 1)
         sl = _first(ts, (np.abs(yl - yl[i0]) > 3.0) & (ts > ts[i0]) & (ts < P.T(b0 + 2.8)))
         sf = _first(ts, ((yf - yf[i0]) > 3.0) & (ts > ts[i0]) & (ts < P.T(b0 + 2.9)))
         add("tuck → wind-up", sl, sf)
@@ -297,8 +297,9 @@ def yaw_peaks(P, names, t0, t1):
 # frame (shoulder line) turned 10°; his hand 20 cm above its level at waist height, or at her shoulder height,
 # whichever comes first (the raise); his pelvis 10 cm out of the slot; his right hand on her back (within 20 cm of her
 # spine, neck to mid-hip), and before that his right arm open toward her (the wrist 32 cm out from his own spine and
-# 10 cm above his hips, not holding her hand: a hanging arm is about 20 cm out); the connection's force up 1 m/s² (felt); for the rotation,
-# the instructor's "Rotate!" heard (its start plus 0.3 s) or her raised arm at her shoulder height, whichever first.
+# 10 cm above his hips, not holding her hand: a hanging arm is about 20 cm out); the connection's force up 1 m/s²
+# (felt); for the rotation, the instructor's "Rotate!" heard (its start plus 0.3 s) or her raised arm at her shoulder
+# height, whichever first.
 # The pelvis for the slot measures is averaged over half a beat (the hips sway 5 to 10 cm toward the standing foot).
 # Her responses: her wind-up 15° on the shoulders against the turn; her turn 15° past her wind-up on the hip line; her
 # walk 25 cm from where she stood.
@@ -423,7 +424,7 @@ def _readable_instance(name, b0, n, ld, fo, L, F, cnt, fz=None, u_slot=None, tse
                 "her body 5 cm back out", first(sF - sF[iF] >= READ["felt"], cnt[iF], comp + 2.5))
     if name in ("TUCK", "SPIN", "UAP", "WHIP"):
         # baselines before his prep: count 1.25 for the passes and the whip, 1.5 for the tuck and the spin's tuck
-        lo = 1.25 if name in ("UAP", "WHIP") else 1.5
+        lo = 1.25 if name in ("UAP", "WHIP") else 0.75      # round 5: the tuck starts on 1
         ib = at(lo)
         # her turn: the hip line 15° past its wind-up extreme, in the turn's direction
         sgn = np.sign(yhF[at(min(n, 6.0))] - yhF[at(3.5 if name in ("TUCK", "SPIN") else 2.0)]) or -1.0
@@ -483,9 +484,26 @@ def _readable_instance(name, b0, n, ld, fo, L, F, cnt, fz=None, u_slot=None, tse
             sr = np.gradient(np.convolve(np.pad(ysF, 3, mode="edge"), ker, "valid")) / dt_
             tw_ = (cnt >= 3.0) & (cnt <= n)
             peak = round(float(np.max(np.abs(sr[tw_]))), 1) if tw_.any() else None
+            # the joined hand's share of its raised height on the count before her response (round 5: already up
+            # on 3 in the tuck turn), and the raise itself: its start (10%), its duration (10-90% / 0.8) and its peak
+            # vertical speed, his left wrist
+            jz = (L[:, K_LWR, 2] + F[:, K_RWR, 2]) / 2
+            j0 = at(0.5)
+            topw = (cnt >= nom - 1.5) & (cnt <= nom)          # its height by the time she responds
+            jtop = float(np.max(jz[topw])) if topw.any() else float(jz[j0])
+            share_up = (float(jz[at(nom - 1)]) - float(jz[j0])) / max(jtop - float(jz[j0]), 1e-6)
+            lz0, lz1 = float(lz[j0]), float(lz[ip])
+            r10 = first(lz >= lz0 + 0.1 * (lz1 - lz0), 0.5, cnt[ip])
+            r90 = first(lz >= lz0 + 0.9 * (lz1 - lz0), 0.5, cnt[ip])
+            vz = np.gradient(np.convolve(np.pad(lz, 3, mode="edge"), ker, "valid")) / dt_
+            upw = (cnt >= 0.5) & (cnt <= cnt[ip])
             row("raise", "executed", "his hand 20 cm up or at her shoulder", raise_c, "her turn", t_turn, nom,
                 dict(extra, over_her_head=over_c, hand_down_count=None if not len(dn) else round(float(cnt[dn[0]]), 2),
-                     hand_down_share=share, turn_deg=round(tot, 1), turn_peak_dps=peak))
+                     hand_down_share=share, turn_deg=round(tot, 1), turn_peak_dps=peak,
+                     up_share_on_count_before=round(share_up, 3),
+                     raise_start=None if r10 is None else round(r10, 2),
+                     raise_beats=None if (r10 is None or r90 is None) else round((r90 - r10) / 0.8, 2),
+                     raise_peak_mps=round(float(np.max(vz[upw])), 2) if upw.any() else None))
         if name == "UAP":
             qL = _pel_smooth(L)
             out_c = first(np.abs((qL - qL[at(1.0)]) @ lat) >= READ["slot_out"], 0.5, nom)
@@ -581,3 +599,143 @@ def summarize_readable(rows):
                          cue_count_max=round(float(np.max(d["c"])), 2))
             res[p][it] = e
     return res
+
+
+# ---------------------------------------------------------------- hands moving up and down (round 5)
+#
+# Human interventions 12: "all of the vertical hand movements are way too fast". Every wrist movement of more than
+# VMOVE_M up or down, every dancer: its duration (the 10 to 90% time / 0.8, in beats) and its peak vertical speed, on
+# the solved keypoints (smoothed over about two frames). A move fails over VMAX_MPS; an unhurried arm at this tempo
+# (0.66 s a beat) lifting 0.6 m over 1.4 beats peaks at about 1.2 m/s.
+
+VMOVE_M, VMAX_MPS = 0.25, 1.3
+
+
+def vertical_moves(kp, frames, fps, grid):
+    """Rows (dancer, wrist, up/down, start beat, metres, beats, peak m/s) for every wrist move over VMOVE_M."""
+    ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
+    ker /= ker.sum()
+    t = np.asarray(frames, float) / fps
+    bt = np.array([grid.beat_at(x) for x in t])
+    rows = []
+    for nm, k in kp.items():
+        for wi, wn in ((K_RWR, "R"), (K_LWR, "L")):
+            zz = np.convolve(np.pad(k[:, wi, 2], 3, mode="edge"), ker, "valid")
+            v = np.gradient(zz, 1.0 / fps)
+            mov = np.abs(v) > 0.05
+            i = 0
+            while i < len(v):
+                if not mov[i]:
+                    i += 1
+                    continue
+                j, sg = i, np.sign(v[i])
+                while j < len(v) and mov[j] and np.sign(v[j]) == sg:
+                    j += 1
+                dz = zz[j - 1] - zz[i]
+                if abs(dz) > VMOVE_M:
+                    seg = zz[i:j]
+                    ia = i + int(np.nonzero((seg - (zz[i] + 0.1 * dz)) * sg >= 0)[0][0])
+                    ib = i + int(np.nonzero((seg - (zz[i] + 0.9 * dz)) * sg >= 0)[0][0])
+                    rows.append({"dancer": nm, "wrist": wn, "dir": "up" if sg > 0 else "down",
+                                 "beat": round(float(bt[i]), 2), "m": round(float(abs(dz)), 3),
+                                 "beats": round(float(bt[ib] - bt[ia]) / 0.8, 2),
+                                 "peak_mps": round(float(np.max(np.abs(v[i:j]))), 2)})
+                i = j
+    return rows
+
+
+def summarize_vertical(rows):
+    """Per group (leads/follows/instructor, wrist, up/down): n, median metres, median and shortest beats, median and
+    highest peak speed, moves over VMAX_MPS."""
+    g = {}
+    for r in rows:
+        who = "instructor" if r["dancer"] == "instructor" else r["dancer"].rstrip("0123456789") + "s"
+        g.setdefault(f"{who} {r['wrist']} {r['dir']}", []).append(r)
+    out = {}
+    for key, rs in sorted(g.items()):
+        d = np.array([r["beats"] for r in rs])
+        p = np.array([r["peak_mps"] for r in rs])
+        m = np.array([r["m"] for r in rs])
+        out[key] = {"n": len(rs), "m_median": round(float(np.median(m)), 2),
+                    "beats_median": round(float(np.median(d)), 2),
+                    "beats_min": round(float(d.min()), 2), "peak_median_mps": round(float(np.median(p)), 2),
+                    "peak_max_mps": round(float(p.max()), 2), "over": int((p > VMAX_MPS).sum())}
+    return out
+
+
+# ---------------------------------------------------------------- the underarm pass's arch (round 5)
+
+UNDER_CLEAR_M = 0.08
+
+
+def underarm(P, kp, frames, fps, t0=None, t1=None):
+    """Per underarm pass: does her head go under his raised left arm? Her head (nose + 12 cm) crossing the vertical
+    plane through his left shoulder and the joined hand (his left wrist with her right), between the two, while the
+    hand is raised (10 cm above her neck): the share along his arm (0 shoulder, 1 hand), the count, and the clearance
+    (his arm's height there, along shoulder, elbow and wrist, minus the top of her head). Also how far off his line
+    she passes (pelvis to pelvis, sideways, when level). A pass with no crossing, under UNDER_CLEAR_M clear at the
+    crossing, or with the arm on her head while she is under it, fails."""
+    tf = np.asarray(frames, float) / fps
+    bt = np.array([P.grid.beat_at(x) for x in tf])
+    out = []
+    for c in P.couples:
+        for ins in c.instances:
+            if ins["name"] != "UAP" or (t0 is not None and not (t0 - 0.05 <= ins["t0"] < t1)):
+                continue
+            ld, fo = ins["lead"], ins["follow"]
+            if ld not in kp or fo not in kp:
+                continue
+            cnt = bt - ins["b0"] + 1
+            if cnt[0] > 0.3 or cnt[-1] < 5.5:
+                continue
+            L, F = kp[ld], kp[fo]
+            u = np.array(ins.get("u") or (1.0, 0.0), float)
+            u /= np.linalg.norm(u)
+            lat = np.array([-u[1], u[0]])
+            rel = _pel(F) - _pel(L)
+            w = (cnt > 1.5) & (cnt < 5.0)
+            idx = np.nonzero(w)[0]
+            k = idx[np.argmin(np.abs((rel @ u)[idx]))]
+            row = {"b0": ins["b0"], "lead": ld, "follow": fo, "pass_m": round(float(abs((rel @ lat)[k])), 3),
+                   "level_count": round(float(cnt[k]), 2), "crossing": None}
+            sh = L[:, K_LSH]
+            hand = (L[:, K_LWR] + F[:, K_RWR]) / 2
+            head = F[:, K_NOSE].copy()
+            head[:, 2] += 0.12
+            a = hand[:, :2] - sh[:, :2]
+            alen = np.maximum(np.linalg.norm(a, axis=1), 1e-6)
+            ua = a / alen[:, None]
+            na = np.stack([-ua[:, 1], ua[:, 0]], 1)
+            hp = head[:, :2] - sh[:, :2]
+            side = np.einsum("ij,ij->i", hp, na)
+            s = np.einsum("ij,ij->i", hp, ua) / alen
+            raised = hand[:, 2] > F[:, K_NECK, 2] + 0.10
+            best = None
+            for j in idx[:-1]:
+                if raised[j] and np.sign(side[j]) != np.sign(side[j + 1]) and 0.0 <= s[j] <= 1.0:
+                    # his arm's height above her head: the arm (shoulder, elbow, wrist) sampled, the point nearest her
+                    # head across the floor
+                    pts = np.concatenate([np.linspace(L[j, K_LSH], L[j, 6], 12), np.linspace(L[j, 6], L[j, K_LWR], 12)])
+                    q = pts[np.argmin(np.linalg.norm(pts[:, :2] - head[j, :2], axis=1))]
+                    clr = float(q[2] - head[j, 2])
+                    if best is None or clr > best["clearance_m"]:
+                        best = {"share": round(float(s[j]), 2), "count": round(float(cnt[j]), 2),
+                                "clearance_m": round(clr, 3)}
+            row["crossing"] = best
+            # and all the while her head is under his arm (within 12 cm of its line across the floor, between his
+            # shoulder and the hand, the hand raised): the least clearance, with the arm's own thickness (4 cm)
+            under = []
+            for j in idx:
+                if raised[j] and 0.0 <= s[j] <= 1.0 and abs(side[j]) <= 0.12:
+                    pts = np.concatenate([np.linspace(L[j, K_LSH], L[j, 6], 12), np.linspace(L[j, 6], L[j, K_LWR], 12)])
+                    q = pts[np.argmin(np.linalg.norm(pts[:, :2] - head[j, :2], axis=1))]
+                    under.append((float(q[2] - head[j, 2]) - 0.04, float(cnt[j])))
+            if under:
+                mn = min(under)
+                row["under"] = {"from": round(min(u_[1] for u_ in under), 2),
+                                "to": round(max(u_[1] for u_ in under), 2),
+                                "least_clearance_m": round(mn[0], 3), "at": round(mn[1], 2)}
+            row["ok"] = bool(best is not None and best["clearance_m"] >= UNDER_CLEAR_M and
+                             (not under or min(under)[0] >= 0.0))
+            out.append(row)
+    return out

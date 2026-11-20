@@ -1,10 +1,11 @@
 #!/bin/bash
-# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), third and fourth rounds
-# (the leads signal first, readable by the count before; human interventions 10 and 11): every solve, render and
-# post step, in order. Three spans: verse 1 (bars 5.1-14.3, the Follow and Lead 1), the first rotation (14.3-19.1)
+# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 5 (the
+# leads signal first, readable by the count before, unhurried hands, under the arm; human interventions 10 to 12):
+# every solve, render and post step, in order. Three spans: verse 1 (bars 5.1-14.3, the Follow and Lead 1), the first rotation (14.3-19.1)
 # and chorus 1 (bars 19-24). About 25 min on the RTX 5090. renders/ is git-ignored and regenerable; the first pass's
 # previews are kept in renders/m3/dance_v1_previews/ (copied before this ran) for the side-by-side, round 2's data and
-# previews in renders/m3/dance_round2/, round 3's in renders/m3/dance_round3/ (review/m3_dance_signals.png's "before").
+# previews in renders/m3/dance_round2/, round 3's and 4's in renders/m3/dance_round3/ and dance_round4/ (round 4 is
+# review/m3_dance_signals.png's "before").
 set -e
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 mkdir -p renders/m3/dance/logs
