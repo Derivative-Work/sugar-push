@@ -96,3 +96,18 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - M3 is built in three parts at once, each by a subagent working in its own files and reviewed by the lead agent
   before anything is committed: the overlay kit (Remotion), the ballroom (Blender) and the dance rig (Blender). Each
   writes its log draft in `log/drafts/`; the lead agent merges them into the logs.
+
+## 9. 2026-11-20 — M3 overlay kit: the subagent's proposals (for the M3 gate)
+
+Full reasoning in `log/drafts/m3_overlays.md` ("Proposed decisions"); the human's answers decide them.
+- One look: Jost in ivory with a dark halo for what's said on the floor; a drawn 5×7 dot-matrix camcorder face for
+  the year and REC; one mint accent (the slot line, the lower-third rule, the banner glyph, the modal's "Yes"); hard
+  cuts on the beat, short fades for labels.
+- The year counter is a camcorder date stamp showing the year only (a time would caption the clock motif), on every
+  shot except the break's darkness and the bridge; the 2019→2025 roll lands on 2025 on the sung "name".
+- Counts follow the sung words, which settles decisions 6's open point (the dancers keep the real count); the final
+  chorus adds a row of eight beat pips for "counts speed up".
+- The slot line and the REC dot read per-frame JSON tracks to be exported from the Blender cameras (format in the
+  draft); the door sign is a Blender texture (`assets/gen/tex/door_sign.png`) and a corner-pinned overlay.
+- Invented wording: the modal's "Yes"/"No"; end-card credit lines ("Numbers on screen" cites F1 and F7, and F7 is
+  still unverified); placeholders: the repo link, the intervention count, the audit line, the video credit.

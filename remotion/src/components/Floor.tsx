@@ -1,0 +1,160 @@
+// What is said on the floor, in Jost: the counts, ROTATE, the stat lines, the lower thirds and the captions. Ivory with
+// the kit's halo, no boxes. Counts sit lower left with the lower thirds and captions (one type column, never at the same
+// time); stats top right; ROTATE alone in the centre.
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {Pip, Token} from '../config';
+import {FLOOR} from '../Fonts';
+import {FADE, HALO, HALO_BIG, M, T} from '../theme';
+import {BgProps, Frame, useFade} from './Common';
+
+/* ---------- counts ---------- */
+
+/** One count token, typeset: "SUGAR on 3" as the move in tracked caps, a small italic "on", the numeral; "5&6" with a
+ * light ampersand. The text is the token's, verbatim. */
+const CountText: React.FC<{text: string; size: number}> = ({text, size}) => {
+  const m = text.match(/^([A-Z]+) on (\d)$/);
+  const num: React.CSSProperties = {fontWeight: 500, fontFeatureSettings: '"tnum"'};
+  if (m) {
+    return (
+      <>
+        <span style={{fontWeight: 600, letterSpacing: '0.06em'}}>{m[1]}</span>
+        <span style={{fontStyle: 'italic', fontWeight: 400, fontSize: size * 0.42, margin: `0 ${size * 0.12}px 0 ${size * 0.08}px`}}>on</span>
+        <span style={num}>{m[2]}</span>
+      </>
+    );
+  }
+  return (
+    <>
+      {[...text].map((c, i) => c === '&'
+        ? <span key={i} style={{fontWeight: 300, fontSize: size * 0.78, margin: `0 ${size * 0.03}px`}}>&amp;</span>
+        : <span key={i} style={num}>{c}</span>)}
+    </>
+  );
+};
+
+export type CountsProps = BgProps & {
+  /** Each token from its frame until the next (one at a time, a hard cut on the sung word). */
+  tokens: Token[];
+  /** S11: the dancers' 8-count as pips under the token, one lit per beat (the count speeds up). */
+  pips?: Pip[];
+  size?: number;
+  /** 'top': top left instead of lower left (the bridge, where the slot line runs along the bottom). */
+  position?: 'bottom' | 'top';
+};
+
+export const PIP_Y = 1080 - M.y - 18;
+
+export const Counts: React.FC<CountsProps> = ({bg, tokens, pips, size = 150, position = 'bottom'}) => {
+  const f = useCurrentFrame();
+  const cur = [...tokens].reverse().find((t) => f >= t.at);
+  const beat = pips ? [...pips].reverse().find((p) => f >= p.at) : undefined;
+  return (
+    <Frame bg={bg}>
+      {cur && (
+        <div style={{position: 'absolute', left: M.x, ...(position === 'top' ? {top: M.y - 20} : {bottom: M.y + 44}), fontFamily: FLOOR, fontSize: size, lineHeight: 1,
+          color: T.ivory, textShadow: HALO_BIG, display: 'flex', alignItems: 'baseline', whiteSpace: 'nowrap'}}>
+          <CountText text={cur.text} size={size} />
+        </div>
+      )}
+      {pips && beat && (
+        <div style={{position: 'absolute', left: M.x + 6, top: PIP_Y, display: 'flex', gap: 14}}>
+          {Array.from({length: 8}, (_, i) => (
+            <div key={i} style={{width: 18, height: 18, background: i + 1 <= beat.count ? T.ivory : T.ivoryFaint,
+              boxShadow: '0 0 0 1px rgba(10,8,6,0.35), 0 0 10px rgba(10,8,6,0.5)'}} />
+          ))}
+        </div>
+      )}
+    </Frame>
+  );
+};
+
+/* ---------- ROTATE and the final "Rotate." ---------- */
+
+export type RotateProps = BgProps & {
+  text?: string;
+  /** The instructor's call (tracked caps) or the final, quiet "Rotate." on the freeze. */
+  variant?: 'call' | 'final';
+  at?: number;
+  /** Frames held after `at` before it fades (default: to the end of the composition). */
+  hold?: number;
+};
+
+export const Rotate: React.FC<RotateProps> = ({bg, text, variant = 'call', at = 0, hold}) => {
+  const call = variant === 'call';
+  const o = useFade(at, hold === undefined ? undefined : at + hold, call ? 3 : 10);
+  const size = call ? 128 : 104;
+  const track = call ? 0.32 : 0.01;
+  return (
+    <Frame bg={bg}>
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o}}>
+        <div style={{fontFamily: FLOOR, fontSize: size, fontWeight: call ? 500 : 400, letterSpacing: `${track}em`,
+          paddingLeft: `${track}em`, color: T.ivory, textShadow: HALO_BIG, lineHeight: 1}}>
+          {text ?? (call ? 'ROTATE' : 'Rotate.')}
+        </div>
+      </div>
+    </Frame>
+  );
+};
+
+/* ---------- stat lines: small, factual, unexplained ---------- */
+
+export type StatProps = BgProps & {text: string; at?: number};
+
+/** "71 / 100", "50 / 100", "7 in 10": the first number set heavier, the rest lighter; top right. */
+export const Stat: React.FC<StatProps> = ({bg, text, at = 0}) => {
+  const o = useFade(at);
+  const [head, ...rest] = text.split(' ');
+  return (
+    <Frame bg={bg}>
+      <div style={{position: 'absolute', right: M.x, top: M.y - 8, fontFamily: FLOOR, fontSize: 64, lineHeight: 1, color: T.ivory,
+        textShadow: HALO, opacity: o, fontFeatureSettings: '"tnum"', whiteSpace: 'nowrap'}}>
+        <span style={{fontWeight: 600}}>{head}</span>
+        <span style={{fontWeight: 300}}> {rest.join(' ')}</span>
+      </div>
+    </Frame>
+  );
+};
+
+/* ---------- lower thirds and captions ---------- */
+
+const splitColon = (text: string): [string, string] => {
+  const i = text.indexOf(':');
+  return i < 0 ? ['', text] : [text.slice(0, i + 1), text.slice(i + 1)];
+};
+
+export type LabelProps = BgProps & {text: string; at?: number; position?: 'bottom' | 'top'};
+
+/** A partner named by grievance: "Partner 3:" light, the grievance heavier, a short mint rule above. Lower left. */
+export const LowerThird: React.FC<LabelProps> = ({bg, text, at = 0}) => {
+  const f = useCurrentFrame();
+  const o = useFade(at);
+  const [label, rest] = splitColon(text);
+  const rule = Math.round(Math.min(1, Math.max(0, (f - at) / FADE)) * 64);
+  return (
+    <Frame bg={bg}>
+      <div style={{position: 'absolute', left: M.x, bottom: M.y + 30, fontFamily: FLOOR, color: T.ivory}}>
+        <div style={{width: rule, height: 5, background: T.slot, marginBottom: 22, boxShadow: '0 0 12px rgba(10,8,6,0.5)'}} />
+        <div style={{fontSize: 64, lineHeight: 1.1, textShadow: HALO, opacity: o, whiteSpace: 'nowrap'}}>
+          <span style={{fontWeight: 300}}>{label}</span>
+          <span style={{fontWeight: 600}}>{rest}</span>
+        </div>
+      </div>
+    </Frame>
+  );
+};
+
+/** A factual caption: the date or subject before the colon heavier, the claim after; wraps at maxWidth. Lower left. */
+export const Caption: React.FC<LabelProps & {maxWidth?: number}> = ({bg, text, at = 0, maxWidth = 1240, position = 'bottom'}) => {
+  const o = useFade(at);
+  const [label, rest] = splitColon(text);
+  return (
+    <Frame bg={bg}>
+      <div style={{position: 'absolute', left: M.x, ...(position === 'top' ? {top: M.y} : {bottom: M.y + 30}), maxWidth, fontFamily: FLOOR, fontSize: 50, lineHeight: 1.22,
+        color: T.ivory, textShadow: HALO, opacity: o, textWrap: 'balance'} as React.CSSProperties}>
+        <span style={{fontWeight: 600}}>{label}</span>
+        <span style={{fontWeight: 400}}>{rest}</span>
+      </div>
+    </Frame>
+  );
+};

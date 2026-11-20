@@ -163,3 +163,83 @@ Append-only. One entry per generation, render or analysis step.
   `config/timing.json` `review_audio` now points at it (decisions 7); it takes effect from the next review build, and
   `review/m2_timing.mp4` stays as approved.
 - `mv audio/postfilter/sugar-push-draft-arc.wav archive/audio/m2b/` (decisions 7).
+
+## 8. 2026-11-20 — M3: the overlay kit (Remotion; built by a subagent, reviewed by the agent)
+
+- **Setup**, after All Systems Operational at 701009f (MIT; each copied piece names its source file in a comment):
+  `remotion.config.ts` (entry `remotion/src/index.ts`, public dir `remotion/public`, concurrency 2, swangle GL, the
+  browser set to Puppeteer's `chrome-headless-shell` 148.0.7778.97 in `~/.cache/puppeteer`, so Remotion downloads
+  nothing), `tsconfig.json`, `remotion/src/{index.ts,Root.tsx,config.ts,theme.ts,Fonts.tsx}` and
+  `remotion/src/components/`: `Common.tsx` (Frame, fades, JSON loader), `PixelFont.tsx` (the camcorder's 5×7
+  dot-matrix face, drawn in code), `Camcorder.tsx` (year stamp, REC), `Floor.tsx` (counts, ROTATE, stats, lower
+  thirds, captions), `Prompts.tsx` (banner, modal), `StatusPage.tsx` (adapted from All Systems Operational's
+  `remotion/src/components/StatusPage.tsx`, all-green state only), `DoorSign.tsx`, `Cards.tsx` (opening and end
+  cards), `SlotLine.tsx`, `Bridge.tsx`. `remotion/render.mjs` bundles once and renders a job list through
+  `@remotion/renderer` (the CLI rebundles for every still).
+- **Fonts** (`remotion/public/fonts/SOURCES.md`, OFL 1.1 each): Jost 3.710 variable, roman and italic, downloaded from
+  github.com/google/fonts (`Jost-VF.ttf` `6343b709…`, `Jost-Italic-VF.ttf` `15a6f7e3…`, `OFL-jost.txt`); Inter copied
+  from All Systems Operational for the status page only (`Inter-VF.ttf` `29160a80…`, `OFL-inter.txt`). Nothing else.
+- **Cues:** `.venv/bin/python -I scripts/m3_overlay_cues.py` (new) reads `timing/shot_times.json` and
+  `timing/timing_map.json` → `remotion/src/data/overlay_cues.json` (counts, year ticks, per-shot stamp years, S11 beat
+  pips, the bridge's sit and answer frames) and three made-up demo tracks in `remotion/public/data/`:
+  `slot_demo_S1.2.json`, `slot_demo_S8.2.json` (a pinhole camera over `config/world.json`'s middle slot, x ±2.2 m at
+  y 0) and `rec_demo_S2.2.json`. Frames are `round(t × 30) − start_frame`, i.e. on the edit's own frame grid. Against
+  the M2 marks (which round `(t − shot start) × 30`): every cue on its mark, except "2" in S4.1 one frame later (20 vs
+  19). Counts on the sung words (frame in shot):
+
+  | Shot | Tokens |
+  | --- | --- |
+  | S4.1 / S6.3 / S11.1 | 1@0, 2@20 / 1@0, 2@19 / 1@5, 2@20 |
+  | S4.2 / S6.4 / S11.2 | SUGAR on 3@0, PUSH on 4@40 (all three) |
+  | S4.3 / S6.5 / S11.3 | 5@0, 5&@13, 5&6@18 / 5@0, 5&@12, 5&6@19 / 5@0, 5&@13, 5&6@19 |
+  | S10.5 | 1@44, 2@60 (the sung "one", "two") |
+
+  S11's beat pips at 0, 20, 40, 61 / 0, 20, 40, 60 / 0, 21, 41, 61. Year roll over S5.1–S5.2 (141 f): 2019@0, then
+  sixteenths (5.01 f) 2020@66, 2021@71, 2022@76, 2023@81 (the cut), 2024@86, 2025@91 (the sung "name", the S5.2 mark).
+  The bridge: she sits on "sat" (S10.1 f19), answers on "calls" (S10.3 f40).
+- **Test plate:** `.venv/bin/python -I scripts/m3_overlay_bg.py` (new; seed 41 × 1000 + 3 from `config/seeds.json`
+  main) → `renders/m3/remotion/bg/busy_dark.png` (warm dark gradient, blurred noise at three scales, dark
+  dancer-sized blobs, warm washes and bokeh, 40 near-white points; mean luma 55.6, p5 23.0, p95 115.6, max 254),
+  `renders/m3/remotion/bg/mid_grey.png` (#808080), and a copy at `remotion/public/gen/busy_dark.png` (git-ignored) for
+  the previews. No footage, no reference photos.
+- **Everything in one command:** `scripts/m3_remotion.sh` (new; about 60 s: cues, plate, `npx tsc`, then
+  `.venv/bin/python -I scripts/m3_overlay_sheet.py jobs` → `renders/m3/remotion/jobs.json`, then
+  `nice -n 10 node remotion/render.mjs renders/m3/remotion/jobs.json`, ffmpeg muxing the review audio
+  (`config/timing.json` review_audio) under the previews, then `… m3_overlay_sheet.py sheet`). Logs:
+  `renders/m3/remotion/{cues.log,render.log,m3_remotion.log}`. Outputs:
+  - `renders/m3/remotion/stills/*.png`: 47 stills (transparent overlays at 1920×1080; opaque cards; textures at their
+    own sizes). 58.6 s for the stills and MP4s, bundle 0.9 s.
+  - `renders/m3/remotion/mp4/`: `preview_S5.1-S5.2_year_roll.mp4` (141 f: stamp, "50 / 100", the pinned door sign),
+    `preview_S4.1-S4.3_chorus1_counts.mp4` (240 f), `preview_S8.2_slot_line_demo.mp4` (121 f); H.264 CRF 18 over the
+    busy plate, AAC 192k from the review audio at the first shot's start (79.90, 47.87, 152.27 s). Roll frames checked
+    at f60/66/71/81/91/120: 2019, 2020, 2021, 2023, 2025, 2025.
+  - `assets/gen/tex/door_sign.png` (1600×1200 RGB, sha256 `bbacd141…`), copied from
+    `renders/m3/remotion/stills/tex_door_sign_1600x1200.png`. **Run `scripts/manifest.sh`** (assets/gen is
+    git-ignored). The DJ laptop's 16:10 texture is `renders/m3/remotion/stills/tex_status_screen_1920x1200.png`; copy
+    it to `assets/gen/tex/` if the booth wants it.
+  - `review/m3_overlays.jpg` (2662×3753, 0.88 MB, sha256 `2112f1b2…`): every overlay over mid-grey and over the busy
+    plate, opaque pieces once, labelled with shot IDs. `review/m3_overlays_bridge.jpg` (2448×1570, 0.20 MB,
+    `d57bba03…`): the bridge's design stills.
+- **Compositions** (`remotion/src/Root.tsx`, 45, listed with their lengths by `getCompositions`): `<Piece>-<shot>` with the dot as a dash (Remotion IDs allow no dots
+  or underscores), each its shot's exact length from `timing/shot_times.json`, cue frames from the marks or the cue
+  file; text, timing and position as props; `bg` `none` (transparent, default), `grey`, `busy` or `black` for review.
+  YearStamp ×4 (2015, the roll, 2025, 2026), Counts ×10, Rotate ×3, Stat ×3, LowerThird ×3, Banner, Modal, Rec ×2,
+  Caption ×3, StatusPage + StatusScreen-texture, DoorSign-texture + DoorSign-S5-2, OpeningCard, EndCard (length from
+  `calculateMetadata`: the `seconds` prop, else reading time), SlotLine ×2, Bridge ×5, two previews.
+- **Review of the sheets** (looked at in full and at 1:1 crops over both plates), fixed before this draft:
+  - Lighter halves of the stats and lower thirds were ivory at 72% opacity: 2.60:1 against mid-grey (full ivory
+    3.51:1, about 10:1 over the busy plate). Now full ivory in Jost Light (300) beside SemiBold (600).
+  - End card page 1 overflowed its top margin (heading at y 68 px) and read "Derived from / Sugar Push" as if the song
+    were the source: now the title first, then "Derived from", 31 px rows; inside the 96 px margins.
+  - Bridge: the first chair read as a camp stool (its back hidden behind her) and the bag as a bucket: now a metal
+    folding chair seen empty first, her perched forward so the backrest shows, a duffel bag. The phone pose read as an
+    arm across her face: long sleeves now separate the forearm from the head. The far shoe read as a second heel: it now
+    sits a little forward, toe showing. The S10.3 caption and S10.5 counts sat on the glowing line: both moved to the
+    bridge's empty top left (the standalone S10.3 caption too).
+  - The S11 pips were 14 px and easy to miss: 18 px.
+- **Guardrails checked on every still:** no company logo, colour or UI layout (the banner and modal have no app name,
+  time, OS chrome or frosted glass; the status page is All Systems Operational's own invented page, unlabeled); company
+  names only in the captions and on the end card; no faces (the bridge figure's head has no features); nothing reads as
+  injury; no motif captioned (the stamp carries no time, so the clock motif stays uncaptioned); the reference photos
+  are not used anywhere.
+- **Lead agent's review:** both sheets read in full; the end card (page 1) and a lower third checked at full size: legible over both plates, facts as in the brief, invented lines and placeholders marked as the draft lists. Full draft with the subagent's proposals and open questions: `log/drafts/m3_overlays.md`.
