@@ -1,0 +1,268 @@
+{
+ "generated_by": "scripts/postfilter_arc.py",
+ "curve": [
+  [
+   0.0,
+   1.0
+  ],
+  [
+   79.246,
+   1.0
+  ],
+  [
+   79.915,
+   0.75
+  ],
+  [
+   132.773,
+   0.75
+  ],
+  [
+   133.445,
+   0.5
+  ],
+  [
+   148.893,
+   0.5
+  ],
+  [
+   149.565,
+   0.0
+  ],
+  [
+   165.05,
+   0.0
+  ],
+  [
+   165.724,
+   0.5
+  ],
+  [
+   192.053,
+   0.5
+  ],
+  [
+   192.73,
+   1.0
+  ],
+  [
+   208.318,
+   1.0
+  ],
+  [
+   208.994,
+   0.0
+  ],
+  [
+   255.24,
+   0.0
+  ]
+ ],
+ "transitions": [
+  {
+   "into": "Verse 2",
+   "from": 1.0,
+   "to": 0.75,
+   "ramp_s": [
+    79.246,
+    79.915
+   ]
+  },
+  {
+   "into": "Verse 3",
+   "from": 0.75,
+   "to": 0.5,
+   "ramp_s": [
+    132.773,
+    133.445
+   ]
+  },
+  {
+   "into": "Verse 4",
+   "from": 0.5,
+   "to": 0.0,
+   "ramp_s": [
+    148.893,
+    149.565
+   ]
+  },
+  {
+   "into": "Breakdown",
+   "from": 0.0,
+   "to": 0.5,
+   "ramp_s": [
+    165.05,
+    165.724
+   ]
+  },
+  {
+   "into": "Bridge",
+   "from": 0.5,
+   "to": 1.0,
+   "ramp_s": [
+    192.053,
+    192.73
+   ]
+  },
+  {
+   "into": "Final Chorus",
+   "from": 1.0,
+   "to": 0.0,
+   "ramp_s": [
+    208.318,
+    208.994
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "section": "Intro",
+   "strength": 1.0,
+   "change_at_full_db_rel": -33.5,
+   "change_as_mixed_db_rel": -33.5
+  },
+  {
+   "section": "Verse 1",
+   "strength": 1.0,
+   "change_at_full_db_rel": -33.3,
+   "change_as_mixed_db_rel": -33.3
+  },
+  {
+   "section": "Pre-Chorus 1",
+   "strength": 1.0,
+   "change_at_full_db_rel": -35.0,
+   "change_as_mixed_db_rel": -35.0
+  },
+  {
+   "section": "Chorus 1",
+   "strength": 1.0,
+   "change_at_full_db_rel": -32.5,
+   "change_as_mixed_db_rel": -32.5
+  },
+  {
+   "section": "Verse 2",
+   "strength": 0.75,
+   "change_at_full_db_rel": -33.4,
+   "change_as_mixed_db_rel": -35.9
+  },
+  {
+   "section": "Pre-Chorus 2",
+   "strength": 0.75,
+   "change_at_full_db_rel": -30.5,
+   "change_as_mixed_db_rel": -33.0
+  },
+  {
+   "section": "Chorus 2",
+   "strength": 0.75,
+   "change_at_full_db_rel": -31.2,
+   "change_as_mixed_db_rel": -33.7
+  },
+  {
+   "section": "Verse 3",
+   "strength": 0.5,
+   "change_at_full_db_rel": -28.6,
+   "change_as_mixed_db_rel": -34.6
+  },
+  {
+   "section": "Verse 4",
+   "strength": 0.0,
+   "change_at_full_db_rel": -30.6,
+   "change_as_mixed_db_rel": -55.0
+  },
+  {
+   "section": "Breakdown",
+   "strength": 0.5,
+   "change_at_full_db_rel": -33.1,
+   "change_as_mixed_db_rel": -39.1
+  },
+  {
+   "section": "Break",
+   "strength": 0.5,
+   "change_at_full_db_rel": -40.4,
+   "change_as_mixed_db_rel": -45.3
+  },
+  {
+   "section": "Bridge",
+   "strength": 1.0,
+   "change_at_full_db_rel": -33.9,
+   "change_as_mixed_db_rel": -35.0
+  },
+  {
+   "section": "Final Chorus",
+   "strength": 0.0,
+   "change_at_full_db_rel": -31.7,
+   "change_as_mixed_db_rel": -188.2
+  },
+  {
+   "section": "Outro",
+   "strength": 0.0,
+   "change_at_full_db_rel": -32.8,
+   "change_as_mixed_db_rel": -187.6
+  },
+  {
+   "section": "Tail",
+   "strength": 0.0,
+   "change_at_full_db_rel": -35.0,
+   "change_as_mixed_db_rel": -155.7
+  }
+ ],
+ "bands_full_strength": [
+  {
+   "band_hz": [
+    20,
+    250
+   ],
+   "change_db_rel": -37.8,
+   "music_db_rel_total": -1.5
+  },
+  {
+   "band_hz": [
+    250,
+    1000
+   ],
+   "change_db_rel": -37.9,
+   "music_db_rel_total": -7.2
+  },
+  {
+   "band_hz": [
+    1000,
+    4000
+   ],
+   "change_db_rel": -31.7,
+   "music_db_rel_total": -11.4
+  },
+  {
+   "band_hz": [
+    4000,
+    8000
+   ],
+   "change_db_rel": -24.3,
+   "music_db_rel_total": -17.9
+  },
+  {
+   "band_hz": [
+    8000,
+    12000
+   ],
+   "change_db_rel": -22.1,
+   "music_db_rel_total": -21.3
+  },
+  {
+   "band_hz": [
+    12000,
+    16000
+   ],
+   "change_db_rel": -20.7,
+   "music_db_rel_total": -28.9
+  },
+  {
+   "band_hz": [
+    16000,
+    20000
+   ],
+   "change_db_rel": -22.1,
+   "music_db_rel_total": -40.4
+  }
+ ],
+ "peak_dbfs": -0.44
+}

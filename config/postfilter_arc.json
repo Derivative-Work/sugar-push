@@ -1,0 +1,25 @@
+{
+ "_doc": "The post-filter arc (decisions 5): music-deslop's strength per section of the timing map, from the brief's table. music-deslop's --strength is linear (output = input + strength x (full - input), postfilter/infer.py), so scripts/postfilter_arc.py applies it as a curve to one full-strength run, which equals rendering each section at its strength and crossfading. Each change ramps over the beat before the downbeat nearest the section's start (a phrase boundary).",
+ "input": "audio/track/sugar-push-draft.wav",
+ "full": "audio/postfilter/sugar-push-draft-deslopped.wav",
+ "out": "audio/postfilter/sugar-push-draft-arc.wav",
+ "ramp_beats": 1,
+ "strength": {
+  "Intro": 1.0,
+  "Verse 1": 1.0,
+  "Pre-Chorus 1": 1.0,
+  "Chorus 1": 1.0,
+  "Verse 2": 0.75,
+  "Pre-Chorus 2": 0.75,
+  "Chorus 2": 0.75,
+  "Verse 3": 0.5,
+  "Verse 4": 0.0,
+  "Breakdown": 0.5,
+  "Break": 0.5,
+  "Bridge": 1.0,
+  "Final Chorus": 0.0,
+  "Outro": 0.0,
+  "Tail": 0.0
+ },
+ "_strength_why": "The brief's table: 1.0 for the 2015 sections; 0.75 for Verse 2 and Chorus 2 (Pre-Chorus 2 is not in the table; it opens S6, so it takes Chorus 2's); 0.5 for Verse 3 and the Breakdown (the Break is silence but the phone, so it keeps the Breakdown's); 0 for Verse 4, the Final Chorus and Outro; 1.0 for the Bridge, the only clean section."
+}

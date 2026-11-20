@@ -133,3 +133,25 @@ Append-only. One entry per generation, render or analysis step.
   instructor and break events; the draft with a click (highest on count 1, higher on count 5). Frames checked at
   10.8, 51.0, 74.0 and 190.5 s.
 - `scripts/m2.sh` runs all of M2 (about 20 s); rerun it when the repaints and the new instructor arrive.
+
+## 6. 2026-11-20 — M2b: the post-filter arc on the draft, for the human's listen (decisions 5)
+
+- **Post-filter, full strength:** in `~/Code/music-deslop` at 68441e2 (clean tree before and after; the checkpoint the
+  human used on the raw take): `/usr/bin/time -v uv run --frozen python -m postfilter.infer --in <repo>/audio/track/sugar-push-draft.wav --out <repo>/audio/postfilter/.new-draft-deslopped.wav --ckpt ../music-deslop-data/release/m6f_10k.safetensors --source suno`
+  (22.4 s, 7.0 GB peak RSS; `log/render_logs/m2b_postfilter.log`). The filter's own fallback eased its change in
+  three passages: 0.3–2.7 s (to 90%), 101.8–106.1 s (69%) and 233.3–238.7 s (82%). Renamed to
+  `audio/postfilter/sugar-push-draft-deslopped.wav`.
+- **The arc:** `.venv/bin/python -I scripts/postfilter_arc.py` (new; `config/postfilter_arc.json`) →
+  `audio/postfilter/sugar-push-draft-arc.wav` (s24, peak −0.44 dBFS) and `timing/postfilter_arc.json`. music-deslop's
+  strength is linear (its `infer.py`, step 6), so the arc is the draft plus a strength curve times the full run's
+  change, which equals per-section renders crossfaded. Strengths are the brief's; each change ramps over the beat
+  before the downbeat nearest the section's start (into Verse 2 at 79.9 s, Verse 3 133.4, Verse 4 149.6, Breakdown
+  165.7, Bridge 192.7, Final Chorus 209.0).
+- **How big the change is:** at full strength, 28.6–35.0 dB below the music by section (the Break 40.4). By band it
+  lives in the top end: 37.8 dB below the music under 1 kHz, 31.7 at 1–4 kHz, 24.3 at 4–8 kHz, 20.7–22.1 above
+  8 kHz. So the arc changes the air of the mix (shakers, guiro, hats, sibilance, reverb tails), not its body.
+- **Listening material** (`review/m2b/`, MP3 320k): `sugar-push-draft-arc.mp3` (the whole draft with the arc);
+  A/B pairs, the same four bars at full strength, a second of silence, then raw: `ab_chorus1_full_then_raw.mp3`
+  (bars 19–22), `ab_verse3_full_then_raw.mp3` (51–54), `ab_breakdown_full_then_raw.mp3` (63–66); and the arc's
+  steps as heard: `arc_verse3_into_verse4.mp3` (bars 54–58, 0.5 → 0) and `arc_breakdown_break_bridge_final.mp3`
+  (bars 69–80: 0.5, the break, the bridge at 1.0, the final chorus at 0).

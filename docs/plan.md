@@ -15,7 +15,7 @@ removals retire their ID.
 | M5 | Animatic | 540p animatic of every shot cut to the draft, overlays in place, artifacts at their planned level; agent review against the shot list's rules (one stable Follow, cuts on rotations and anchors, uncanny not injury, motifs never captioned) | Approve the cut | Blender, ComfyUI |
 | M6 | Concept audit and facts | The five "Verify" rows of the fact card checked against primary sources; the audit prompt for the cross-lab audit (Copilot and ChatGPT included, as the brief asks), each maker's stake beside its findings | Run the audits in each lab's app; rule on rejected findings | No |
 | M7 | Final picture | Generation section by section on the chosen route, props held steady across the artifacts (composited where the model won't keep them), 1080p cut, opening card, end card with "Derived from" credits and the disclosure; frame review for likeness, logos, injury-like artifacts and children | Review with sound | ComfyUI, Blender |
-| M8 | Final audio and release | The human's re-recorded instructor and final master swapped in (timing checked against the draft), the post-filter as the human decides (open question 2 below), captions, description, thumbnail, release | Final approval | Short re-renders |
+| M8 | Final audio and release | The human's re-recorded instructor and final master swapped in (timing checked against the draft), the post-filter arc by section (decisions 5; `scripts/postfilter_arc.py`, tried on the draft at M2b), captions, description, thumbnail, release | Final approval | Short re-renders |
 
 The fact-card checks (M6) and the outage report (M1) don't depend on any render, so they can run while M2–M5 proceed.
 
