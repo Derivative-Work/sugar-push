@@ -4,8 +4,10 @@ Written by the dance subagent, 2026-11-20, from human interventions 9 and decisi
 review (the section "After the lead's review" below: the leads recast for height, the arms corrected, the couples
 in open position, the force spike), and again after the human's note on the committed second pass (human
 interventions 10; the section "Third round" below: the leads signal first, the tuck turn rebuilt, the 1,248°/s spike,
-two new checks and a chart). Nothing committed; the lead reviews and merges into `log/production_log.md` and
-`log/decisions.md` (proposals for decisions 13). Proposed decisions and open questions are at the end.
+two new checks and a chart), and again after round 3's (human interventions 11; the section "Fourth round" below:
+the follow's view of every pattern, the tuck as a lead she can see and feel by 3, cues measured when readable on the
+solved joints). Nothing committed; the lead reviews and merges into `log/production_log.md` and `log/decisions.md`
+(proposals for decisions 13 to 15). Proposed decisions and open questions are at the end.
 
 ## Production log entry: M3 dance rig, second pass (Blender 5.2.4, Eevee; RTX 5090 idle before, 309 MiB)
 
@@ -388,6 +390,218 @@ audits for the table: `blender/dance_audit.py`'s `audit()` and `summarize()` on 
 preview MP4s with ffmpeg; scratch scripts, not in the repo). Outputs otherwise as in "Builds and renders" below
 (2.0 GB), with `review/m3_dance_signals.png` (340 KB) new; every review image was regenerated.
 
+### Fourth round: from the follow's side (human interventions 11)
+
+The human, on round 3: "Tuck turn signal is still too late. It should be visible at least on 3. As you go through
+these it may be useful to consider the follow's perspective: they should be able to tell what they need to do before
+they do it, especially if the motion is not led entirely by the connection (as it is in this case)". The lead measured
+round 3's tuck turns on the solved joints: the joined hands moved 1 cm sideways before 3 and his shoulders turned 2 to
+9°, so the planned tuck could be neither seen nor felt; her shoulders turned with the turn, not against it, before 3,
+and her wind-up came with the raise at 3.25 to 3.5; on 3 the hand was still at her waist. Round 3's audit had scored
+the tuck early because it timed each signal from its onset, which nobody can read.
+
+**The follow's view, pattern by pattern.** For each thing she does: whether the connection carries her through it
+(carried) or she does it herself on a cue (executed); her cues and their channel (felt in the hand or frame, or seen);
+the count by which each cue is unmistakable (big enough to read, not merely begun: the magnitudes below), measured on
+round 4's solved joints, median over all couples (verse 1 to chorus 1; round 3 in brackets where it changed); and when
+she responds. The rule: an executed response's cue is readable by the count before her response's count (the tuck
+turn on 4: by 3); a carried one only has to come first (a quarter to a half beat is normal).
+
+| Pattern | What she does | Carried or executed | Her cue (channel) | Unmistakable by (round 4; round 3) | She responds | Rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sugar push (and the extended one) | Walks in on 1, 2 | Carried | The stretch she holds at the end of her anchor, then his prep: he settles back from the & before 1 (felt) | The stretch is there before 1; his prep peaks on the a before 1 (onset audit +0.96 beat ahead of her walk) | 1 to 2 (her body 5 cm in at about 1.6) | First: holds |
+| | Compresses on 3, back out on 4 (5 in the extended) | Carried | His frame coming forward into her: the push out, felt (1 m/s²) | 3.66 (unchanged) | Her body 5 cm back out at about 4.2 | First, +0.55 beat |
+| | Anchors 5&6 | Her own, on the stretch | The connection reaching its stretch (felt) | — | 5&6 | — |
+| Tuck turn | Walks in on 1, 2 | Carried | As the sugar push | As the sugar push | As the sugar push | Holds |
+| | Winds up against the turn, 2& to 3 | Carried (the hand draws her round) | **The tuck:** his left hand draws her right hand across toward her left hip (felt and seen), his frame turns counter-clockwise (seen) | Hand 15 cm across: 2.26 median, 2.35 latest (round 3: never; 1 cm before 3); his frame 10°: 2.10 (round 3: 4.46, after her turn had started) | Her shoulders wound 15° at 2.55 to 2.61; on 3, shoulders 30 to 34°, hips 19 to 24° (round 3: −3 to −6° and +10 to +15°: shoulders with the turn) | First, +0.30 beat |
+| | Turns on 4 under his hand, over 4 & 5 | **Executed** | **The raise, out of the tuck** (seen; felt as the hand goes up) | At her shoulder (or 20 cm up): 2.86 median, 2.88 latest (round 3: 3.21, 3.23); over her head: 3.01 to 3.07 (round 3: 3.33 to 3.40); on 3, the hand 27 to 40 cm above her shoulders (round 3: 12 to 20 cm below) | Her turn 4.00 to 4.13 | **By 3: holds** (round 3: fails, all 14) |
+| | Comes out of the turn into her anchor | Carried | The hand coming down (felt and seen) | Starts down at 5.1 to 5.2, with 82 to 88% of her turn done | 5&6 | — |
+| Free spin | Walks in, winds up | As the tuck turn | The tuck | Hand across 2.35, frame 2.15 (round 3: never) | Wound by 2.6 (round 3: never) | First |
+| | Spins free on 4 | **Executed** | The send: his left hand lifted half way out of the tuck (seen, felt), then let go on 4 (felt) | 2.90 (round 3: 3.60) | Her spin, 4.5 | **By 3: holds** (round 3: fails) |
+| | Is caught for her anchor on 6–7 | Carried | His hand retaken (felt) | 6.3 to 7.3 | Settles about 0.6 beat after the catch | First |
+| Underarm pass | Walks in on 1 | Carried | As the sugar push | | | Holds |
+| | Goes under his arm and half-turns on 3 & 4 | **Executed** | **The raise** (seen, felt), and his step out of the slot (seen) | Raise: 1.67 median, 1.71 latest (round 3: 2.32, 2.36); over her head 2.1 to 2.4 (round 3: 2.5 to 2.6); his step out 1.39 (unchanged) | Her turn 3.2 to 3.3 | **By 2: holds** (round 3: the raise failed, all 10; the step-out held) |
+| | The hand stays over her | — | — | Starts down when she is about 90% round | — | — |
+| Left side pass (and extended) | Passes his left side, half-turns at the end | Carried (his hand leads her past and turns her) | His step out of the slot (seen); the hand leading her past (felt) | 1.62 median (1.84 extended; unchanged) | Her 10 cm across the slot at about 2.2 | First, +0.6 beat |
+| Whip | Walks in on 1, 2 | Carried | As the sugar push, with his step into her path | | | Holds |
+| | Into closed position, turns with him from 2& through 3&4 | **Executed** | **His right arm opening toward her** (seen); his right hand on her back (felt); he turns into her path (seen) | Arm open: 0.99 median, 1.02 latest (round 3: 2.29, 2.42); hand on her back 2.32 (round 3: 2.38); his frame 10° 2.12 | Her turn with him, 2.42 to 2.49 (her hips 15° round) | **By 1: holds** (round 3: fails, all 10) |
+| | Out on 5, 6 | Carried | The closed position released (felt) and the hand leading her out | About 5.5 | Her exit, about 1.2 beats later | First |
+| Rotation | Lets go and walks to the next lead | **Executed** | **The instructor's raised arm** (seen); the hand opening (felt); the call "Rotate!" (heard, fixed in the audio) | Arm at her shoulder by beat 51.9 (round 3: 53.8); the hand opens from 53.0; the call heard at about 55.0 | Her walk: 25 cm moved by 52.4 to 53.9, first walking step on 54 | **By 53: holds**, through the arm (round 3: fails, 6 of 7); the call still comes after she sets off (open question 9) |
+
+**Readable, measured.** `blender/dance_audit.py` `readable()` (checks.json `signals.readable`, every couple, on the
+solved keypoints; the onset audit stays as `signals.per_pattern`). Magnitudes, as the lead suggested except where
+noted:
+- the tuck: the joined hand (the midpoint of his left wrist and her right) 15 cm sideways from where it was on 1.5,
+  across the line between them;
+- his frame: his shoulder line turned 10° from 1.5 (1.25 in the passes and the whip);
+- the raise: his left wrist 20 cm above its height on 1.5, or at her shoulders' height, whichever first; "over her
+  head" is the wrist at her nose plus 12 cm;
+- out of the slot: his pelvis 10 cm sideways off the slot's line (from the plan), the pelvis averaged over 11 frames
+  (half a beat): the hips sway 5 to 10 cm toward the standing foot on every step, which on single frames read as
+  leaving the slot (refined, so a side pass's follow no longer seemed to cross before he moved);
+- closed position: his right arm open toward her (the wrist 32 cm out from his own spine, above his hips and no
+  longer holding her hand; a hanging arm is about 20 cm out), added because his hand can only reach her back once she
+  is there (2e to 2&, as she starts to turn: too late to be her cue); "his right hand on her back" (within 20 cm of
+  her spine) is reported as well;
+- felt (carried): the connection's force on her (the simulation) up to 1 m/s², the push out of the compression; the
+  take-in is reported, not ruled: at the end of her anchor she is already in the stretch, so the tension she holds
+  carries her in as her anchor ends, with his prep adding to it (the onset audit times his prep);
+- the rotation: the instructor's raised arm at her shoulder height, or the call heard (its start plus 0.3 s);
+- her responses: her wind-up, her shoulders 15° against the turn; her turn, her hip line 15° past its wind-up;
+  across the slot, her pelvis 10 cm; her walk, 25 cm from where she stood.
+
+**Every tuck turn, round 3 → round 4, on the joints** (counts of the pattern; the hand down = 15 cm under its top,
+with her turn's share done; peak = her shoulders' turning rate, °/s):
+
+| Beat | Follow | Hand 15 cm across | His frame 10° | Her wind-up 15° | On 3: hand across, his frame, her shoulders/hips | Raise readable | Over her head | Her turn | Hand down | Peak |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20 | follow1 | never → 2.19 | never → 2.09 | never → 2.54 | 2 cm, 9°, -3/10° → 22 cm, 19°, 33/19° | 3.20 → 2.85 | 3.40 → 3.05 | 4.15 → 4.10 | 5.21 (86%) → 5.21 (87%) | 472 → 461 |
+| 22 | follow6 | never → 2.25 | never → 2.10 | never → 2.56 | 1 cm, 7°, -6/14° → 22 cm, 17°, 30/23° | 3.21 → 2.86 | 3.36 → 3.06 | 4.16 → 4.06 | 5.17 (86%) → 5.17 (86%) | 480 → 472 |
+| 26 | follow1 | never → 2.22 | never → 2.12 | never → 2.57 | 1 cm, 9°, -3/10° → 22 cm, 19°, 33/19° | 3.17 → 2.87 | 3.37 → 3.02 | 4.18 → 4.13 | 5.18 (81%) → 5.18 (82%) | 456 → 447 |
+| 28 | follow6 | never → 2.33 | never → 2.13 | never → 2.58 | 1 cm, 6°, -6/14° → 21 cm, 17°, 30/22° | 3.23 → 2.88 | 3.33 → 3.03 | 4.13 → 4.03 | 5.14 (82%) → 5.19 (88%) | 488 → 480 |
+| 30 | follow0 | never → 2.33 | 4.49 → 2.08 | never → 2.54 | 1 cm, 8°, -3/12° → 21 cm, 19°, 32/20° | 3.19 → 2.84 | 3.34 → 3.04 | 4.14 → 4.04 | 5.14 (81%) → 5.14 (82%) | 451 → 441 |
+| 48 | follow0 | never → 2.15 | 4.46 → 2.10 | never → 2.55 | 1 cm, 9°, -4/12° → 22 cm, 19°, 32/20° | 3.16 → 2.86 | 3.36 → 3.01 | 4.11 → 4.01 | 5.17 (87%) → 5.17 (88%) | 470 → 449 |
+| 48 | follow3 | never → 2.35 | 4.46 → 2.10 | never → 2.55 | 1 cm, 6°, -2/10° → 21 cm, 19°, 32/19° | 3.21 → 2.86 | 3.36 → 3.06 | 4.06 → 4.01 | 5.17 (86%) → 5.17 (87%) | 448 → 444 |
+| 48 | follow6 | never → 2.15 | never → 2.10 | never → 2.55 | 1 cm, 7°, -6/14° → 22 cm, 17°, 30/23° | 3.21 → 2.86 | 3.36 → 3.06 | 4.11 → 4.01 | 5.17 (86%) → 5.17 (87%) | 463 → 449 |
+| 60 | follow1 | never → 2.27 | 4.43 → 2.12 | never → 2.57 | 1 cm, 9°, -4/11° → 22 cm, 19°, 32/19° | 3.17 → 2.87 | 3.37 → 3.02 | 4.08 → 4.02 | 5.13 (83%) → 5.18 (88%) | 454 → 448 |
+| 60 | follow3 | never → 2.32 | never → 2.12 | never → 2.57 | 1 cm, 6°, -4/10° → 21 cm, 17°, 31/19° | 3.22 → 2.87 | 3.37 → 3.07 | 4.13 → 4.08 | 5.18 (85%) → 5.18 (85%) | 455 → 448 |
+| 66 | follow2 | never → 2.20 | 4.42 → 2.10 | never → 2.61 | 1 cm, 7°, -3/13° → 22 cm, 18°, 31/21° | 3.21 → 2.86 | 3.36 → 3.01 | 4.12 → 4.07 | 5.17 (81%) → 5.17 (82%) | 440 → 447 |
+| 74 | follow6 | never → 2.29 | never → 2.09 | never → 2.54 | 1 cm, 8°, -5/15° → 21 cm, 19°, 30/23° | 3.20 → 2.85 | 3.35 → 3.05 | 4.10 → 4.00 | 5.16 (86%) → 5.16 (86%) | 478 → 470 |
+| 84 | follow3 | never → 2.32 | 4.47 → 2.12 | never → 2.57 | 1 cm, 6°, -6/10° → 21 cm, 17°, 30/19° | 3.22 → 2.87 | 3.37 → 3.07 | 4.12 → 4.07 | 5.17 (82%) → 5.22 (87%) | 443 → 435 |
+| 86 | follow2 | never → 2.22 | 4.42 → 2.12 | never → 2.57 | 1 cm, 8°, -4/14° → 22 cm, 18°, 31/22° | 3.17 → 2.87 | 3.37 → 3.02 | 4.12 → 4.07 | 5.17 (84%) → 5.17 (85%) | 458 → 449 |
+
+(Round 3's "his frame 10°" at 4.4 to 4.5 is his frame turning with her turn, not a tuck; "never" means not before 4.5.) The follow's name is the dancer's track (follow3 is the Follow).
+
+**The other patterns changed, round 3 → round 4, on the joints:**
+- **Free spin** (beat 46, follow4): hand across never → 2.35; his frame never → 2.15; her wind-up never → 2.60 (on 3: 1 cm, 6°, shoulders/hips −3/12° → 22 cm, 19°, 34/24°); the send readable 3.60 → 2.90; her spin 4.55 → 4.50; peak 288 → 281°/s.
+- **Underarm pass** (all 10): the raise readable 2.29 to 2.36 → 1.64 to 1.71; over her head 2.52 to 2.57 → 2.12 to 2.43; his step out of the slot 1.34 to 1.42 (unchanged); her turn 3.21 to 3.31 (unchanged); the hand down with 89 to 94% of her turn done (round 3: three instances at 2 to 3%, where the hand dipped with her head as she went under it, the rest 89 to 94%); peak 212 to 246°/s (unchanged).
+- **Whip** (all 10): his right arm open 2.25 to 2.42 → 0.97 to 1.02; his hand on her back 2.35 to 2.42 → 2.30 to 2.34; his frame 10° 2.14 to 2.18 → 2.12 to 2.23; her turn with him 2.42 to 2.49 (unchanged).
+- **Rotation** (all 7 follows): the instructor's arm readable at beat 53.8 → 51.9; their walks start 52.4 to 53.9 (unchanged); the call heard at about 55.0 (fixed).
+
+**What changed** (files: `blender/dance_steps.py`, `blender/dance.py`, `blender/dance_audit.py`, `blender/dance_post.py`,
+`scripts/m3_dance.sh` comment):
+
+- **The tuck turn, rebuilt as a lead she can see and feel** (`pat_TUCK`), on the lead's clock:
+  - his right hand lets go of her left at 2.5 to 2.9;
+  - a new channel on the hand link, `Link.tk`, carries the tuck: on 1.75 to 2.3 his left hand draws her right hand
+    across toward her left hip and a little in front of her (`Floor.solve_frame`: the joined point moves toward her
+    left hip 22 cm out and 30 cm in front of her pelvis, within both arms' reach). It holds to 2.8 and gives way to
+    the raise by 3.3. On the joints the hand moves 21 to 22 cm sideways by 3;
+  - a new channel per dancer, `Track.frame` (the chest turned against the hips, `Dancer.lower`): his frame turns 20°
+    counter-clockwise on 1.75 to 2.35 (17 to 19° on the solved shoulders on 3; his feet and hips turn 10°), holds
+    to 3.2 and comes back by 4;
+  - her wind-up answers the tuck: her hips 10° (2.3 to 2.95) and her chest 32° more (2.05 to 2.65, after her
+    response delay), so on 3 her shoulders are 30 to 34° against the turn and her hips 19 to 24°. Her chest unwinds
+    from 3.45 to 4.05, into the turn;
+  - the raise goes up out of the tucked position, on 2.6 to 3.4: at her shoulder by 2.85 to 2.88 and over her head
+    by 3.0 to 3.1;
+  - her turn and the hand coming down are as in round 3 (turn keyed from 3.75 over 1.55 beats; the hand down from
+    5.0).
+- **The free spin's prep:** the same tuck, frames and wind-up. The send is his left hand lifted half way out of the
+  tuck on 2.6 to 3.0 (was 3.35 to 3.75), let go from 4.1 as before.
+- **The underarm pass:** the raise starts on 1.4, is 85% up by 1.95 and full by 2.2 (was 2.0, 2.65 and 2.95), after
+  the stretch on 1, so the hand is up on 2, the count before she goes under. A raised hand also no longer dips when
+  she dips under it in her pivot: it holds at least his shoulder height plus 32 cm and her standing height plus 6 cm
+  (it dipped 12 to 15 cm on 3e before, which read as the hand coming down when she was 2% round).
+- **The whip:**
+  - his right hand lets go of her left by 1.2;
+  - his right arm opens toward her from 0.75 to 1.4 (a new use of the closed link's `r`: `Floor.solve_frame` poses
+    his right hand forward and out toward her before the closed position takes hold, and blends it onto her back as
+    it does). The solve now poses a closed link while its open arm is coming;
+  - the closed position itself (the physics) is unchanged.
+- **The rotation:** the instructor's arm goes up from 2.6 beats before the release (it was 0.9 s before the call, which
+  came after the release), so it is at her shoulder height by beat 51.9, a count before the hands open and two
+  before the walk. The call itself is fixed in the audio; releasing after it was tried and moves the main couple's
+  restart and chorus 1's alignment (the rotation's walk is six steps), so it is a proposal (decisions 15), with
+  `rotate_wait_beats` (default 0) built in `_rotation_beats` and `_build` for it.
+- **Posing fixes the tuck needed:**
+  - her free arm stays in while she turns fast (the sweep out to the side fades from 120 to 320°/s), because with her
+    chest wound her left arm swung through him on 4e (capsule overlap 14 cm);
+  - the free arm's frame follows her chest;
+  - a raised hand that the two arms cannot reach at any height no longer jumps (`_raised_reach` returns nothing and
+    the hand stays where the arms meet; it is also exact now, not iterative): a 4 to 5 frame 30 cm gap in class
+    underarm passes at the stretch.
+- **The checks:**
+  - `blender/dance_audit.py` `readable()` and `summarize_readable()` (the magnitudes above) go into `checks.json`
+    `signals.readable` (per pattern and item: readable count median and latest, margin median and minimum, the rule's
+    failures, cues never readable; the main couple's rows; every failure);
+  - the onset audit's tuck → wind-up window was measuring from 2.6, after the new tuck, and now measures from 1.5;
+  - instances carry the slot's direction (`u`).
+- **The chart** (`dance_post.py signals`), as described below.
+
+**Checks per span**
+
+| Check (round 3 → round 4) | verse1 (756 frames) | rotation1 (358) | chorus1 (480) |
+| --- | --- | --- | --- |
+| Readable cues: rule failures (decisive cues) | 28 → 0 (tuck turns 16, whips 6, underarm passes 4, free spin 2) | 9 → 0 (tucks 6, passes 2, whip 1) | 13 → 0 (tucks 6, passes 4, whips 3); the rotation, verse 1 and the rotation joined: 6 → 0 |
+| Onset audit: pairs at or below 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Her turning rate, follows, solved shoulders (peak °/s; °/s²) | 488, 3,669 → 480, 3,635 | 455, 3,919 → 448, 3,554 | 478, 3,736 → 470, 3,604 |
+| Solved hips | 501, 3,240 → 494, 3,195 | 484, 3,144 → 478, 3,099 | 483, 3,141 → 476, 3,096 |
+| The Follow, shoulders; hips | 448; 465 → 444; 458 | 455; 457 → 448; 450 | 443; 475 → 435; 468 |
+| Leads, shoulders | 193, 1,260 → 193, 1,247 | 182, 1,011 → 182, 1,110 | 193, 1,418 → 193, 1,256 |
+| Timing, leads and follows (median ms) | −24, +31 (unchanged) | −23, +17 (unchanged) | −21, +26 (unchanged) |
+| Dynamics: peak force, acceleration, jerk | 6.0, 6.5, 69 (unchanged) | 6.5, 5.5, 50 (unchanged) | 5.6, 5.0, 51 (unchanged) |
+| Limits engaged (follow-seconds): arms; bodies | 0; 4.31 → 0; 4.32 | 0; 0.95 (unchanged) | 0; 2.38 (unchanged) |
+| Hand frames clamped at the arms' reach in posing | 471 → 522 | 54 → 75 | 224 → 256 |
+| Palm gap, connected hands (median; p95; max, mm) | 40; 48; 161 (unchanged) | 40; 44 → 45; 98 | 40; 46 → 47; 142 |
+| Hips lowered for the legs' reach (max, m; the Follow) | 0.17 → 0.19; 0.13 → 0.15 | 0.18 → 0.20; 0.11 (unchanged) | 0.18 → 0.20; 0.10 (unchanged) |
+| Capsules: forearm/torso (frames over; max m); upper arm/torso; any | 358, 0.093 → 357, 0.093; 3, 0.059 → 0; 0.123 (unchanged) | unchanged; 0.103 | 235 → 238, 0.088; 0 → 0; 0.122 (unchanged) |
+| Contacts: hands into the partner (max m; clipped frames) | 0.089 → 0.054; 920 → 900 | 0.047; 124 (unchanged) | 0.056 → 0.054; 557 → 564 |
+| Feet planted (max mm/s) | 0.14 (unchanged) | 0.14 (unchanged) | 0.20 (unchanged) |
+
+**The follow's view** (`renders/m3/dance/strips/eyes_tuck_84.jpg`, `eyes_uap_20.jpg`; a 14 mm camera at her eyes
+looking along her facing, her own body hidden, every quarter beat from 1 to 4, round 3 above round 4; scratch script,
+not in the repo): in round 3's tuck turn he stands square with the hands low through 2a and 3; the hand comes into her view only on 3e, at her chest. In round 4 his shoulders are turned from 2e, her own view swings with her wind-up on 2a (he moves to the left of the frame), and his raised hand is in her view at the top of the frame on 3, over her by 3e. In the underarm pass his hand comes up in front of her from 1a and is above his head on 2e (round 3: first visible at 2e to 2&, at his chest). She can see what is coming on the count before.
+
+**Chart:** `review/m3_dance_signals.png` now shows the readable cues (round 3 dashed, round 4 solid; ● readable cue,
+◆ over her head, ▼ the hand starts down, ■ her turn starts; the dashed line is the count by which her cue must be
+readable): his left wrist against her shoulders and head, the joined hand drawn across (the tuck) or his pelvis out
+of the slot (the underarm pass), his frame, her shoulders' and hips' wind-up, her shoulders' turning rate.
+
+**Not fixed, or new:** - **The rotation's call** is still after the release: the instructor's line is fixed in the audio (beat 54.55),
+  and the hands open from 53.0, with her walk from about 53.5. Her raised arm is now the cue, readable by 51.9.
+  Releasing after the call (two beats later) moves the main couple's restart from 60 to 62 and the chorus with it
+  (her walk is six steps), so it needs a choreography decision (proposal 17, open question 9).
+- **Costs of the bigger tuck:**
+  - more hand frames clamped at the arms' reach (verse 1 471 → 522, chorus 1 224 → 256): the tuck draws the hands
+    across while they are still about a metre apart, so the arms are near full reach, and the clamp holds the
+    hands together (palms p95 under 50 mm, max unchanged);
+  - the hips drop up to 2 cm more for the legs' reach (max 0.19 to 0.20 m, the Follow 0.15 in verse 1).
+- **Her forearm against her torso and his:** checked as asked. Forearm/torso overlaps are unchanged (verse 1 357
+  frames, max 9.3 cm; chorus 1 238, 8.8 cm, the same pairs and frames as round 3); upper arm/torso went from 3
+  frames to 0; hands into the partner improved (verse 1 max 8.9 → 5.4 cm). One interim run had her free left arm
+  through his chest on 4e (14 cm), from her wound chest; her free arm now stays in while she turns fast.
+- **Measurement limits:**
+  - the take-in is reported, not ruled (above);
+  - the rotation's cue measured inside the rotation1 span alone starts at the span's first frame (53.97: the
+    instructor's arm is already up), so the rotation line in the table comes from verse 1 and the rotation span
+    joined;
+  - "readable" is a threshold on the solved joints, not a test with dancers (the Follow's-view stills are the eye
+    check).
+
+**Builds:** Round 3's data and previews kept first in `renders/m3/dance_round3/` (24 MB; `joints.npz`, `labels.json`,
+`checks.json`, `steps.json`, `connection.npz`, `plan.txt` per span, and the previews). GPU idle (309 MiB) and 259 GB
+free before each run.
+
+Runs:
+- solve-only runs of chorus 1 and verse 1 (`--what solve`, about a minute each) while tuning;
+- two full runs of `bash scripts/m3_dance.sh` superseded: the raised hand's floor and the whip's arm changed after
+  looking at them;
+- the final run: 25 min (verse1 503 s, rotation1 237 s, chorus1 317 s; solves 25, 15 and 19 s with every check;
+  peak RSS 2.7 GB);
+- after it, the three spans re-solved (`--what solve`) so `checks.json` carries the audit's last two refinements (the
+  hand down at 15 cm, the whip's rule by 1). The joints came out identical (checked) and `timings.json` was restored.
+
+Outputs:
+- the Follow's-view stills: `renders/m3/dance/strips/eyes/<round3|round4>/<tuck_84|uap_20>/<count>.png` and the
+  sheets `renders/m3/dance/strips/eyes_tuck_84.jpg`, `eyes_uap_20.jpg`, from a scratch Blender script
+  (`dance.add_dancers` on the pattern's bars, a 14 mm camera at the mean of her eye keypoints looking along her
+  planned facing 10° down, her body hidden, Eevee 640×360 at 16 samples). Round 3's were rendered before any change,
+  from HEAD;
+- close crops: `renders/m3/dance/strips/<span>_<beat>_close_side_r3r4.jpg`;
+- everything else as in round 3's builds; `review/m3_dance_signals.png` (410 KB) redrawn; every review image
+  regenerated.
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -584,6 +798,32 @@ scratchpad, not kept:
 14. **Turns: peak under 500°/s at the price of a quicker start** (planned yaw acceleration up to about 6,300°/s²,
     solved hips up to about 3,250°/s²); the alternative is a slightly faster, softer-started turn.
 
+### Fourth round (for decisions 15)
+
+15. **The follow's-view rule as the standing test:** for every move she executes on a cue (a turn, a spin, going under
+    the arm, closed position, walking to the next lead), its decisive cue is readable on the solved joints by the
+    count before her response's count; for what the connection carries, the cue only has to come first.
+    `checks.json` `signals.readable` reports it per pattern and per couple, with the magnitudes in
+    `dance_audit.READ`; the onset audit stays beside it. Proposed thresholds for later passes: no failures, and
+    keep the tuck's hand at least 15 cm across and her shoulders at least 25° wound on 3.
+16. **The tuck turn as built:**
+    - the tuck on 2 to 2& is his left hand drawing her right hand across toward her left hip (about 22 cm) with his
+      frame turned about 18°;
+    - she winds up against it, 30 to 34° at the shoulders and about 20° at the hips on 3;
+    - the raise comes out of the tuck: at her shoulder by 2.9 and over her head by 3.05;
+    - she turns on 4 over 4 & 5 at under 500°/s, and the hand comes down at about 85% of her turn.
+
+    The same prep is used in the free spin. Two new channels carry it, `Link.tk` (the tuck) and `Track.frame` (the
+    chest against the hips).
+17. **The rotation's release after the instructor's call** (rather than before it, as now): `rotate_wait_beats` 2
+    makes every couple mark time two beats while the call sounds and release on beat 56. It moves the main couple's
+    restart from beat 60 to 62, so the 12 counts before chorus 1 (a tuck turn into a left side pass) become 10. The
+    choreography would need, for example, an 8-count pattern from 64 (or a tuck turn and four counts in place), and
+    the class's restarts shift by up to two beats. Not built; until then the instructor's raised arm, readable by
+    beat 51.9, is the cue.
+18. **The whip's open arm and the underarm pass's earlier raise** as built: the whip's arm is readable on 1, the
+    pass's raise before 2. A raised hand holds at least her standing height plus 6 cm while she dips under it.
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
@@ -603,3 +843,12 @@ scratchpad, not kept:
    half a beat before her turn: too early anywhere?
 8. (Third round) The tuck turn now peaks under 500°/s but gets to speed in about a quarter of a beat: smooth enough,
    or would she rather start softer and turn a little faster at the peak?
+9. (Fourth round) The rotation: should the class release after the instructor's "Rotate!" (two beats later, which
+   reshapes the 12 counts before chorus 1, proposal 17), or is her raised arm a count ahead enough, with the word
+   arriving as they set off (a class that knows the rotation is coming would move on the phrase)?
+10. (Fourth round) The tuck now reads from about 2e to 2& (the hand 15 cm across), more than half a beat before the
+    raise reads, with her shoulders wound about 30° on 3. Is that the right size from the side camera, or too big for a social dancer (a smaller tuck is a
+    one-line change in `pat_TUCK`)?
+11. (Fourth round) From her eyes (`renders/m3/dance/strips/eyes_tuck_84.jpg`, `eyes_uap_20.jpg`): can she see what is
+    coming on the count before? The hands are low in her view until the raise, so the tuck itself is mostly felt and
+    seen in his shoulders.

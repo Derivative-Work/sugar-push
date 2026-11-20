@@ -19,6 +19,8 @@ Pairs (where the pattern has them):
 - release -> walk (the rotation): his hand starting to open against her walk starting.
 Also, per dancer, the peak yaw rate (deg/s) and yaw acceleration (deg/s²) of the planned facing.
 """
+import math
+
 import numpy as np
 
 HZ = 120
@@ -161,9 +163,9 @@ def audit_instance(P, ins):
     if name in ("TUCK", "SPIN"):
         yl = _yaw(P.tracks[ld], ts)
         yf = _yaw(P.tracks[fol], ts)
-        i0 = int(np.searchsorted(ts, P.T(b0 + 1.6)))
-        sl = _first(ts, (np.abs(yl - yl[i0]) > 3.0) & (ts > ts[i0]) & (ts < P.T(b0 + 3.8)))
-        sf = _first(ts, ((yf - yf[i0]) > 3.0) & (ts > ts[i0]) & (ts < P.T(b0 + 3.9)))
+        i0 = int(np.searchsorted(ts, P.T(b0 + 0.5)))          # count 1.5, before his tuck
+        sl = _first(ts, (np.abs(yl - yl[i0]) > 3.0) & (ts > ts[i0]) & (ts < P.T(b0 + 2.8)))
+        sf = _first(ts, ((yf - yf[i0]) > 3.0) & (ts > ts[i0]) & (ts < P.T(b0 + 2.9)))
         add("tuck → wind-up", sl, sf)
     if name in ("LSP", "UAP", "XLSP"):
         i0 = int(np.searchsorted(ts, P.T(b0)))
@@ -285,3 +287,297 @@ def yaw_peaks(P, names, t0, t1):
         out[nm] = {"peak_dps": round(float(abs(r[i])), 1), "at_s": round(float(ts[i]), 2),
                    "peak_dps2": round(float(abs(a[j])), 0)}
     return out
+
+
+# ---------------------------------------------------------------- readable cues, on the solved joints (round 4)
+#
+# Human interventions 11: "they should be able to tell what they need to do before they do it". A cue counts from when
+# it is big enough to read (seen or felt), not from its onset; measured on the solved keypoints (OpenPose order,
+# blender/dance_body.py keypoints), for every couple. Magnitudes (READ): the joined hand 15 cm sideways (the tuck); his
+# frame (shoulder line) turned 10°; his hand 20 cm above its level at waist height, or at her shoulder height,
+# whichever comes first (the raise); his pelvis 10 cm out of the slot; his right hand on her back (within 20 cm of her
+# spine, neck to mid-hip), and before that his right arm open toward her (the wrist 32 cm out from his own spine and
+# 10 cm above his hips, not holding her hand: a hanging arm is about 20 cm out); the connection's force up 1 m/s² (felt); for the rotation,
+# the instructor's "Rotate!" heard (its start plus 0.3 s) or her raised arm at her shoulder height, whichever first.
+# The pelvis for the slot measures is averaged over half a beat (the hips sway 5 to 10 cm toward the standing foot).
+# Her responses: her wind-up 15° on the shoulders against the turn; her turn 15° past her wind-up on the hip line; her
+# walk 25 cm from where she stood.
+# Rules: when she executes on a cue (a turn, a spin, going under the arm, closed position, walking to the next lead)
+# the cue is readable by the count before the response's count; when the connection carries her the cue only has to
+# come first (a quarter to half a beat is normal).
+
+READ = {"hand_side": 0.15, "frame_deg": 10.0, "raise_up": 0.20, "slot_out": 0.10, "back": 0.20, "arm_open": 0.32,
+        "felt": 0.05,
+        "wind_deg": 15.0, "turn_deg": 15.0, "walk": 0.25, "call_heard_s": 0.3}
+FELT_MS2 = 1.0
+# the count of her response, per pattern (executed on a cue), for the rule "readable by the count before"
+NOMINAL = {"TUCK": 4, "SPIN": 4, "UAP": 3, "WHIP": 2}       # the whip: she turns with him from 2&
+
+K_NOSE, K_NECK, K_RSH, K_RWR, K_LSH, K_LWR, K_RHIP, K_LHIP = 0, 1, 2, 4, 5, 7, 8, 11
+
+
+def _pel(k):
+    return (k[:, K_RHIP, :2] + k[:, K_LHIP, :2]) / 2
+
+
+def _pel_smooth(k, w=11):
+    """The pelvis over about half a beat (11 frames at 30 fps), so the hips' sway toward the standing foot (5 to 10
+    cm a step) doesn't read as travel out of the slot."""
+    p = _pel(k)
+    ker = np.ones(w) / w
+    return np.stack([np.convolve(np.pad(p[:, j], w // 2, mode="edge"), ker, "valid") for j in range(2)], 1)
+
+
+def _line_yaw(k, a, b):
+    v = k[:, b, :2] - k[:, a, :2]
+    return np.degrees(np.unwrap(np.arctan2(v[:, 1], v[:, 0])))
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = np.clip(np.sum((p - a) * ab, 1) / np.maximum(np.sum(ab * ab, 1), 1e-9), 0, 1)
+    return np.linalg.norm(p - (a + ab * t[:, None]), axis=1)
+
+
+def readable(P, kp, frames, fps=30, t0=None, t1=None):
+    """Rows: every cue and response of every pattern starting in [t0, t1) whose couple is in kp (name -> frames x 66 x
+    3), with the count each becomes readable, the response's count, the margin (beats) and whether the rule holds."""
+    tf = np.asarray(frames, float) / fps
+    bt = np.array([P.grid.beat_at(x) for x in tf])
+    rows = []
+    for c in P.couples:
+        for ins in c.instances:
+            if t0 is not None and not (t0 - 0.05 <= ins["t0"] < t1):
+                continue
+            ld, fo = ins["lead"], ins["follow"]
+            if ld not in kp or fo not in kp:
+                continue
+            b0, n, name = ins["b0"], ins["n"], ins["name"]
+            cnt = bt - b0 + 1
+            if cnt[0] > 0.3 or cnt[-1] < min(n, 5.5):
+                continue
+            # what she feels: the connection's force on her (the simulation), at the frames
+            fz = None
+            sim = getattr(P, "sim", None)
+            if sim is not None and fo in sim["names"]:
+                i = sim["names"].index(fo)
+                si = np.clip(((tf - P.sim_t0) / P.sim_h).astype(int), 0, P.sim_n - 1)
+                fz = sim["F"][i, si].astype(float)
+            rows += _readable_instance(name, b0, n, ld, fo, kp[ld], kp[fo], cnt, fz, ins.get("u"), tf)
+    rows += _readable_rotation(P, kp, bt, tf, t0, t1)
+    return rows
+
+
+def _readable_instance(name, b0, n, ld, fo, L, F, cnt, fz=None, u_slot=None, tsec=None):
+    rows = []
+    at = lambda cc: int(np.argmin(np.abs(cnt - cc)))
+
+    def first(mask, lo, hi):
+        m = mask & (cnt >= lo) & (cnt <= hi)
+        i = np.nonzero(m)[0]
+        return float(cnt[i[0]]) if len(i) else None
+
+    def row(item, kind, cue, cue_c, resp, resp_c, nominal=None, extra=None, decisive=True):
+        """kind executed: the rule is "readable by the count before her response's count" (for the decisive cue of
+        that action; other cues are reported only); carried: the cue comes first. A cue never readable fails."""
+        r = {"pattern": name, "b0": b0, "lead": ld, "follow": fo, "item": item, "kind": kind, "cue": cue,
+             "cue_count": None if cue_c is None else round(cue_c, 2), "response": resp,
+             "response_count": None if resp_c is None else round(resp_c, 2), "nominal": nominal,
+             "decisive": decisive, "margin": None, "ok": None}
+        if cue_c is not None and resp_c is not None:
+            r["margin"] = round(resp_c - cue_c, 2)
+        if decisive and resp_c is not None:
+            if cue_c is None:
+                r["ok"] = False
+            elif kind == "executed":
+                r["ok"] = bool(cue_c <= nominal - 1 + 0.05)
+            else:
+                r["ok"] = bool(resp_c > cue_c)
+        if extra:
+            r.update(extra)
+        rows.append(r)
+    pL, pF = _pel(L), _pel(F)
+    i1 = at(1.0)
+    # the slot's direction (from him to her) for this pattern, from the plan; else the line between them on 1
+    u = np.array(u_slot, float) if u_slot is not None else pF[i1] - pL[i1]
+    u = u / max(np.linalg.norm(u), 1e-6)
+    lat = np.array([-u[1], u[0]])
+    ysL, ysF, yhF = _line_yaw(L, K_RSH, K_LSH), _line_yaw(F, K_RSH, K_LSH), _line_yaw(F, K_RHIP, K_LHIP)
+    # the connection, felt: the pull toward him rising by FELT_MS2 (m/s² per unit of her mass) at the end of her
+    # anchor (the take-in), the push away from him rising by as much in the compression (the send), against her body
+    # moving 5 cm that way
+    i0 = at(0.25)
+    sF = (pF - pF[i0]) @ u
+    if fz is not None:
+        pull = -(fz @ u)
+        # (reported, not ruled: at the end of her anchor she is already in the stretch, so what carries her in is the
+        # tension she holds and her anchor ending, with his prep adding to it; the onset audit times his prep)
+        row("take-in", "carried", "the pull toward him up 1 m/s² (felt)", first(pull - pull[i0] >= FELT_MS2, 0.25,
+            2.5), "her body 5 cm toward him", first(-sF >= READ["felt"], 0.25, 2.5), decisive=False)
+        comp = {"SP": 3, "TUCK": 3, "SPIN": 3, "XSP": 4}.get(name)
+        if comp is not None:
+            w = (cnt >= comp - 1.2) & (cnt <= comp + 1.2)
+            iF = np.nonzero(w)[0][np.argmin(sF[w])]
+            row("send", "carried", "the push away from him up to 1 m/s² (felt)", first(-pull >= FELT_MS2, comp - 1.2,
+                comp + 2),
+                "her body 5 cm back out", first(sF - sF[iF] >= READ["felt"], cnt[iF], comp + 2.5))
+    if name in ("TUCK", "SPIN", "UAP", "WHIP"):
+        # baselines before his prep: count 1.25 for the passes and the whip, 1.5 for the tuck and the spin's tuck
+        lo = 1.25 if name in ("UAP", "WHIP") else 1.5
+        ib = at(lo)
+        # her turn: the hip line 15° past its wind-up extreme, in the turn's direction
+        sgn = np.sign(yhF[at(min(n, 6.0))] - yhF[at(3.5 if name in ("TUCK", "SPIN") else 2.0)]) or -1.0
+        wlo, whi = (1.5, 4.6) if name in ("TUCK", "SPIN") else (1.25, 3.6)
+        ww = (cnt >= wlo) & (cnt <= whi)
+        iext = np.nonzero(ww)[0][np.argmax(-sgn * yhF[ww])]
+        turned = sgn * (yhF - yhF[iext])
+        t_turn = first(turned >= READ["turn_deg"], cnt[iext], n)
+        tot = abs(float(yhF[at(min(n, 6.0))] - yhF[iext]))
+        nom = NOMINAL[name]
+        frame_c = first(np.abs(ysL - ysL[ib]) >= READ["frame_deg"], lo, nom + 0.5)
+        extra = {}
+        if name in ("TUCK", "SPIN"):
+            hand = (L[:, K_LWR] + F[:, K_RWR]) / 2
+            mid = (pL + pF) / 2
+            hl = (hand[:, :2] - mid) @ lat
+            side_c = first(np.abs(hl - hl[ib]) >= READ["hand_side"], lo, nom)
+            wind = -sgn * (ysF - ysF[ib])
+            wind_h = -sgn * (yhF - yhF[ib])
+            wind_c = first(wind >= READ["wind_deg"], lo, nom + 0.3)
+            i3 = at(3.0)
+            pre = (cnt >= lo) & (cnt <= 3.0)
+            extra = {"hand_side_at_3_m": round(float(abs(hl[i3] - hl[ib])), 3),
+                     "hand_side_max_by_3_m": round(float(np.max(np.abs(hl[pre] - hl[ib]))), 3),
+                     "his_frame_at_3_deg": round(float(abs(ysL[i3] - ysL[ib])), 1),
+                     "her_wind_at_3_deg": [round(float(wind[i3]), 1), round(float(wind_h[i3]), 1)],
+                     "hand_z_minus_her_shoulder_at_3_m": round(float(L[i3, K_LWR, 2] -
+                                                                     (F[i3, K_RSH, 2] + F[i3, K_LSH, 2]) / 2), 3)}
+            row("tuck: the hand drawn across", "executed", "joined hand 15 cm sideways", side_c,
+                "her turn", t_turn, nom)
+            row("tuck: his frame", "executed", "his shoulders turned 10°", frame_c, "her turn", t_turn, nom,
+                decisive=False)
+            row("tuck → wind-up", "carried", "joined hand 15 cm sideways", side_c,
+                "her shoulders wound 15° against the turn", wind_c)
+        else:
+            row("his frame", "executed", "his shoulders turned 10°", frame_c, "her turn", t_turn, nom,
+                decisive=False)
+        if name in ("TUCK", "SPIN", "UAP"):
+            lz = L[:, K_LWR, 2]
+            shz = (F[:, K_RSH, 2] + F[:, K_LSH, 2]) / 2
+            headz = F[:, K_NOSE, 2] + 0.12
+            raise_c = first((lz >= lz[ib] + READ["raise_up"]) | (lz >= shz), lo, nom + 0.5)
+            over_c = first(lz >= headz, lo, nom + 1.0)
+            # the hand starting down: 15 cm under its top after the raise (a dip of up to 10 or 12 cm where her arm
+            # can't reach higher as she dips under it in her pivot is not the hand coming down); how much of her turn
+            # was done
+            hi_i = np.nonzero((cnt >= lo) & (cnt <= n))[0]
+            ip = hi_i[np.argmax(lz[hi_i])]
+            dn = np.nonzero((lz < lz[ip] - 0.15) & (cnt > cnt[ip]))[0]
+            share = None
+            if len(dn) and tot > 1:
+                share = round(float(np.clip(turned[dn[0]] / tot, -1, 2)), 3)
+            # her shoulders' peak turning rate in the turn (deg/s; smoothed over ~2 frames as checks.json yaw)
+            ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
+            ker /= ker.sum()
+            dt_ = np.gradient(tsec) if tsec is not None else np.full(len(cnt), 1 / 30.0)
+            sr = np.gradient(np.convolve(np.pad(ysF, 3, mode="edge"), ker, "valid")) / dt_
+            tw_ = (cnt >= 3.0) & (cnt <= n)
+            peak = round(float(np.max(np.abs(sr[tw_]))), 1) if tw_.any() else None
+            row("raise", "executed", "his hand 20 cm up or at her shoulder", raise_c, "her turn", t_turn, nom,
+                dict(extra, over_her_head=over_c, hand_down_count=None if not len(dn) else round(float(cnt[dn[0]]), 2),
+                     hand_down_share=share, turn_deg=round(tot, 1), turn_peak_dps=peak))
+        if name == "UAP":
+            qL = _pel_smooth(L)
+            out_c = first(np.abs((qL - qL[at(1.0)]) @ lat) >= READ["slot_out"], 0.5, nom)
+            row("his step out of the slot", "executed", "his pelvis 10 cm out of the slot", out_c, "her turn",
+                t_turn, nom, decisive=False)
+        if name == "WHIP":
+            mid_hipF = np.concatenate([pF, ((F[:, K_RHIP, 2] + F[:, K_LHIP, 2]) / 2)[:, None]], 1)
+            dback = _seg_dist(L[:, K_RWR], F[:, K_NECK], mid_hipF)
+            back_c = first(dback <= READ["back"], 1.0, nom + 1)
+            # his right arm opening toward her (seen): the wrist out from his own torso and up off his side
+            mid_hipL = np.concatenate([pL, ((L[:, K_RHIP, 2] + L[:, K_LHIP, 2]) / 2)[:, None]], 1)
+            dself = _seg_dist(L[:, K_RWR], L[:, K_NECK], mid_hipL)
+            free = np.linalg.norm(L[:, K_RWR] - F[:, K_LWR], axis=1) >= 0.15      # not still holding her left hand
+            open_c = first((dself >= READ["arm_open"]) & (L[:, K_RWR, 2] >= mid_hipL[:, 2] + 0.10) & free, 0.75,
+                           nom + 1)
+            row("closed position: his right arm opens", "executed", "his right arm open toward her", open_c,
+                "her turn with him", t_turn, nom)
+            row("closed position: his right hand", "executed", "his right hand on her back", back_c,
+                "her turn with him", t_turn, nom, decisive=False)
+    if name in ("LSP", "XLSP", "UAP"):
+        qL, qF = _pel_smooth(L), _pel_smooth(F)
+        out_c = first(np.abs((qL - qL[at(1.0)]) @ lat) >= READ["slot_out"], 0.5, 3.5)
+        her_c = first(np.abs((qF - qF[at(1.0)]) @ lat) >= READ["slot_out"], 0.5, 4.0)
+        if name != "UAP":
+            row("his step out of the slot", "carried", "his pelvis 10 cm out of the slot", out_c,
+                "her 10 cm across the slot", her_c)
+    return rows
+
+
+def _readable_rotation(P, kp, bt, tf, t0, t1):
+    """The rotation: the instructor's call (heard, or her raised arm seen) against each follow's walk."""
+    import re
+    rows = []
+    calls = [float(m.group(1)) for l in P.log for m in [re.search(r"rotation \d+: call ([0-9.]+) s", l)] if m]
+    ins = kp.get("instructor")
+    for call in calls:
+        if not (tf[0] - 2.0 < call < tf[-1] - 1.0):
+            continue
+        cue_t = call + READ["call_heard_s"]
+        if ins is not None:
+            shz = (ins[:, K_RSH, 2] + ins[:, K_LSH, 2]) / 2
+            up = np.nonzero((np.maximum(ins[:, K_RWR, 2], ins[:, K_LWR, 2]) >= shz) & (tf > call - 2.0))[0]
+            if len(up):
+                cue_t = min(cue_t, float(tf[up[0]]))
+        cue_b = P.grid.beat_at(cue_t)
+        i0 = int(np.argmin(np.abs(tf - max(call - 1.5, tf[0]))))
+        for nm, k in kp.items():
+            if not nm.startswith("follow"):
+                continue
+            p = _pel(k)
+            moved = np.linalg.norm(p - p[i0], axis=1)
+            j = np.nonzero((moved >= READ["walk"]) & (tf > call - 1.5))[0]
+            if not len(j):
+                continue
+            # where her walk started: back from 25 cm to her last 5 cm
+            jj = int(j[0])
+            while jj > i0 and moved[jj - 1] >= READ["felt"]:
+                jj -= 1
+            wb = float(bt[jj])
+            nominal = math.ceil(wb + 0.4)
+            rows.append({"pattern": "rotation", "b0": None, "lead": None, "follow": nm, "item": "the call → her walk",
+                         "kind": "executed", "cue": "the instructor's call (heard) or raised arm",
+                         "cue_count": round(cue_b, 2), "response": "her walk starting",
+                         "response_count": round(wb, 2), "nominal": nominal, "margin": round(wb - cue_b, 2),
+                         "ok": bool(cue_b <= nominal - 1 + 0.05), "decisive": True, "absolute_beats": True})
+    return rows
+
+
+def summarize_readable(rows):
+    """{pattern: {item: {n, margin median, min, rule failures, cue count median}}}"""
+    out = {}
+    for r in rows:
+        d = out.setdefault(r["pattern"], {}).setdefault(r["item"], {"m": [], "c": [], "bad": 0, "never": 0, "n": 0,
+                                                                   "kind": r["kind"], "decisive": r["decisive"]})
+        d["n"] += 1
+        if r["margin"] is not None:
+            d["m"].append(r["margin"])
+        if r["cue_count"] is not None:
+            d["c"].append(r["cue_count"])
+        else:
+            d["never"] += 1
+        d["bad"] += 1 if r["ok"] is False else 0
+    res = {}
+    for p, items in out.items():
+        res[p] = {}
+        for it, d in items.items():
+            e = {"kind": d["kind"], "decisive": d["decisive"], "n": d["n"], "never_readable": d["never"],
+                 "fail": d["bad"]}
+            if d["m"]:
+                e.update(margin_median=round(float(np.median(d["m"])), 2), margin_min=round(float(np.min(d["m"])), 2))
+            if d["c"]:
+                e.update(cue_count_median=round(float(np.median(d["c"])), 2),
+                         cue_count_max=round(float(np.max(d["c"])), 2))
+            res[p][it] = e
+    return res

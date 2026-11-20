@@ -233,3 +233,41 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Third round"); production log 12
   - do the leads now read as leading, the tuck turns above all, or is any signal now too early? His prep shows about
     a beat before her walk-in, and his raised hand about half a beat before her turn.
   - is the quicker start to her turn smooth enough?
+
+## 15. 2026-11-20 — M3 dance, fourth round: from the follow's side (agent, from human interventions 11; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Fourth round"), including the follow's-view table for every
+pattern; production log 13.
+- **The follow's-view rule is the standing test (subagent's proposal 15, accepted).**
+  - **The rule:** if she executes a move herself on a cue (a turn, a spin, going under the arm, closed position,
+    walking to the next lead), that cue must be readable on the solved joints by the count before she responds. If
+    the connection carries her, the cue only has to come first.
+  - **Readable** means big enough to see or feel, not merely begun: the magnitudes in `dance_audit.READ`, results in
+    `checks.json` `signals.readable`. The onset audit (decisions 14) stays beside it.
+  - **Thresholds for later passes:** no failures. On 3 the tuck's hand is at least 15 cm across and her shoulders are
+    wound at least 25°.
+  - **Round 3 failed the rule** 34 times across the three spans, plus 6 at the rotation; round 4 never fails it.
+- **The tuck turn as built (subagent's proposal 16, accepted).**
+  - **The tuck,** on 2 to 2&: his left hand draws her right hand about 22 cm across, toward her left hip, and his
+    frame turns about 18°.
+  - **Her wind-up** answers the tuck: on 3 she is wound about 30° at the shoulders and 20° at the hips.
+  - **The raise** comes out of the tuck: at her shoulder by 2.9, over her head by 3.05.
+  - **Her turn** is on 4, over 4 & 5, under 500°/s. The hand comes down at about 85% of her turn.
+  - **The free spin** uses the same prep.
+- **The whip's open arm and the underarm pass's earlier raise (subagent's proposal 18, accepted).**
+  - The whip's open arm is readable on 1.
+  - The pass's raise is readable before 2.
+  - A raised hand stays at least 6 cm above her standing height while she dips under it.
+- **The rotation's release stays on beat 54, before the call (subagent's proposal 17, not adopted; agent).**
+  - **Her cues come first:** the instructor's raised arm (readable at beat 51.9) and "Thank your partner" (35.15 s,
+    beat 52.8). On the joints, the follows have moved 25 cm only at 54.3–54.5, as "Rotate!" starts (36.32 s, beat
+    54.55), so they move on the call, as a class that knows the rotation is coming would.
+  - **The cost of waiting:** releasing two beats after the call would cut the 12 counts before chorus 1 to 10 and
+    reshape them. It would also leave S3.1's opening second static; the cut list has the follows shifting down the
+    line through that shot.
+  - The switch `rotate_wait_beats` (default 0) stays in the code.
+- **Open for the human:**
+  - should the class wait for "Rotate!" before letting go (the agent recommends not)?
+  - is the tuck the right size from the side camera, or too big for social dancing? A smaller tuck is a one-line
+    change.
+  - from her eyes, can she see what is coming on the count before?

@@ -21,9 +21,10 @@ previews with sound, and the contact sheets. Reads what blender/dance.py wrote t
 - timing: review/m3_dance_v2_timing.png, every step's landing against its count (ms), leads and follows, all spans.
 - ballroom: review/m3_dance_ballroom.jpg, the API test in the ballroom (three views).
 - signals: review/m3_dance_signals.png, one tuck turn (chorus 1, beat 84) and one underarm pass (verse 1, beat 20)
-  of the main couple, measured on the solved joints: his left wrist's height and his frame's rotation (the shoulder
-  line) against her facing (the hip line), her turning rate (the shoulder line) and her travel, counts marked;
-  before (round 2, renders/m3/dance_round2/) and after (this round).
+  of the main couple, measured on the solved joints, with each cue's readable time (blender/dance_audit.py
+  readable()): his left wrist against her shoulders and head, the joined hand drawn across (the tuck) or his pelvis
+  out of the slot, his frame's rotation, her shoulders' and hips' wind-up, her turning rate; round 3
+  (renders/m3/dance_round3/) against this round.
 - versus: renders/m3/dance/previews/m3_dance_v1_v2_chorus1_side.mp4, chorus 1's first sugar pushes from the side
   camera, the first pass (renders/m3/dance_v1_previews/) beside the second.
 Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec|conn|timing|versus|signals [--span chorus1]
@@ -562,63 +563,45 @@ def cmd_versus(a):
     print("versus", mp)
 
 
-def _signal_series(npz, grid, b0, follow):
-    """From a span's joints.npz: his (the nearest lead at count 3) left wrist height, his shoulder line's rotation,
-    her hip line's facing, her shoulder line's turning rate and her pelvis speed, against the count (1 = b0)."""
+def _signal_series(npz, grid, b0, follow, kind, n):
+    """From a span's joints.npz, against the count (1 = b0): his left wrist and her shoulder and head heights, the
+    joined hand's sideways travel (or his pelvis out of the slot), his shoulder line's rotation, her shoulders' and
+    hips' rotation (from count 1.5) and her shoulders' turning rate; and the readable cues and her responses from
+    blender/dance_audit.py (the same code as checks.json's signals.readable)."""
+    import dance_audit as AU
     z = np.load(npz)
     t = z["frames"] / 30.0
     cnt = np.array([grid.beat_at(x) for x in t]) - b0 + 1
-    K = {str(n): z[f"kp_{n}"] for n in z["names"]}
+    K = {str(nm): z[f"kp_{nm}"] for nm in z["names"]}
     F = K[follow]
     i3 = int(np.argmin(np.abs(cnt - 3.0)))
-    pel = lambda k: (k[:, 8, :2] + k[:, 11, :2]) / 2
-    lead = min((n for n in K if n.startswith("lead")), key=lambda n: np.linalg.norm(pel(K[n])[i3] - pel(F)[i3]))
+    pel = AU._pel
+    lead = min((nm for nm in K if nm.startswith("lead")), key=lambda nm: np.linalg.norm(pel(K[nm])[i3] - pel(F)[i3]))
     L = K[lead]
+    i1 = int(np.argmin(np.abs(cnt - 1.0)))
+    ib = int(np.argmin(np.abs(cnt - (1.5 if kind == "TUCK" else 1.25))))
+    u = pel(F)[i1] - pel(L)[i1]
+    u = u / np.linalg.norm(u)
+    lat = np.array([-u[1], u[0]])
     ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
     ker /= ker.sum()
-
-    def yaw(k, a, b):
-        v = k[:, b, :2] - k[:, a, :2]
-        y = np.degrees(np.unwrap(np.arctan2(v[:, 1], v[:, 0])))
-        return np.convolve(np.pad(y, 3, mode="edge"), ker, "valid")
+    sm = lambda y: np.convolve(np.pad(y, 3, mode="edge"), ker, "valid")
+    ysL, ysF = AU._line_yaw(L, 2, 5), AU._line_yaw(F, 2, 5)
+    yhF = AU._line_yaw(F, 8, 11)
+    if kind == "TUCK":
+        hand = (L[:, 7] + F[:, 4]) / 2
+        side = (hand[:, :2] - (pel(F) + pel(L)) / 2) @ lat
+        side = np.abs(side - side[ib])
+    else:
+        q = AU._pel_smooth(L)
+        side = np.abs((q - q[i1]) @ lat)
+    sgn = -1.0
+    rows = AU._readable_instance(kind, b0, n, lead, follow, L, F, cnt, None, tuple(u))
     m = (cnt >= 0.5) & (cnt <= 6.6)
-    i1 = int(np.argmin(np.abs(cnt - 1.0)))
-    ysh, yhip, ylead = yaw(F, 2, 5), yaw(F, 8, 11), yaw(L, 2, 5)
-    rate = np.gradient(ysh, 1 / 30.0)
-    # her travel along the slot: her pelvis (smoothed over a step, so the hips' sway doesn't show) away from where
-    # he was at count 1
-    k2 = np.exp(-0.5 * (np.arange(-8, 9) / 3.0) ** 2)
-    k2 /= k2.sum()
-    pf = np.stack([np.convolve(np.pad(pel(F)[:, q], 8, mode="edge"), k2, "valid") for q in range(2)], 1)
-    u = pf[i1] - pel(L)[i1]
-    u = u / max(np.linalg.norm(u), 1e-6)
-    trav = (pf - pf[i1]) @ u
-    return {"c": cnt[m], "wrist": L[m, 7, 2], "lead_rot": (ylead - ylead[i1])[m], "her_yaw": (yhip - yhip[i1])[m],
-            "rate": rate[m], "travel": trav[m], "lead": lead}
-
-
-def _signal_marks(S):
-    """Joint-measured events: his hand up (the wrist 85% of the way up), her turn starting (|rate| past 45 deg/s after
-    count 3.5), his hand starting down (back below 85% after its top) and how much of her turn was done then."""
-    c, w, r, y = S["c"], S["wrist"], S["rate"], S["her_yaw"]
-    lo, hi = float(np.min(w[c < 2.0])), float(np.max(w))
-    lev = lo + 0.85 * (hi - lo)
-    iu = int(np.nonzero(w >= lev)[0][0])
-    # the hand starts down: the last time it leaves the raised level (a dip while she passes is not the end)
-    up = w >= lev
-    idn = int(np.nonzero(up)[0][-1]) + 1 if up.any() else len(w) - 1
-    idn = min(idn, len(w) - 1)
-    # her turn: from her wind-up's extreme to the end, 4% and 96% of the way
-    sgn = np.sign(y[-1] - y[int(np.argmin(np.abs(c - 2.5)))])
-    win = (c > 1.8) & (c < 4.8)
-    i_ext = int(np.nonzero(win)[0][np.argmax(-sgn * y[win])])
-    y0 = y[i_ext]
-    tot = abs(float(y[-1] - y0))
-    done = sgn * (y - y0) / max(tot, 1e-6)
-    it = i_ext + int(np.nonzero(done[i_ext:] > 0.04)[0][0])
-    ie = i_ext + int(np.nonzero(done[i_ext:] > 0.96)[0][0])
-    return {"up": float(c[iu]), "turn": float(c[it]), "end": float(c[ie]), "down": float(c[idn]),
-            "share": float(done[idn]), "peak": float(np.max(np.abs(r[(c > 2) & (c < 6.4)])))}
+    return {"c": cnt[m], "wrist": L[m, 7, 2], "her_sh": ((F[:, 2, 2] + F[:, 5, 2]) / 2)[m],
+            "her_head": (F[:, 0, 2] + 0.12)[m], "side": side[m], "lead_rot": np.abs(sm(ysL - ysL[ib]))[m],
+            "wind_sh": (-sgn * sm(ysF - ysF[ib]))[m], "wind_hip": (-sgn * sm(yhF - yhF[ib]))[m],
+            "rate": np.gradient(sm(ysF), 1 / 30.0)[m], "lead": lead, "rows": rows}
 
 
 def cmd_signals(a):
@@ -626,73 +609,97 @@ def cmd_signals(a):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import textwrap
     sys.path.insert(0, str(ROOT / "blender"))
     import dance_steps as DS
     grid = DS.Grid(swing=DS.default_cfg()["swing"])
-    cases = [("chorus1", 84, "TUCK", "follow3", "Tuck turn (chorus 1, beat 84)"),
-             ("verse1", 20, "UAP", "follow3", "Underarm pass (verse 1, beat 20)")]
-    vers = [("before (round 2)", ROOT / "renders" / "m3" / "dance_round2", "#eb6834", (0, (4, 2))),
-            ("after (round 3)", OUT, "#2a78d6", "-")]
-    rows = [("wrist", "his left wrist (m)"), ("lead_rot", "his frame, rotation (°)"),
-            ("her_yaw", "her facing, hip line (°)"), ("rate", "her turning rate, shoulders (°/s)"),
-            ("travel", "her travel along the slot (m; − toward him)")]
+    cases = [("chorus1", 84, "TUCK", 6, "follow3", "Tuck turn (chorus 1, beat 84)", 3.0),
+             ("verse1", 20, "UAP", 6, "follow3", "Underarm pass (verse 1, beat 20)", 2.0)]
+    vers = [("before (round 3)", ROOT / "renders" / "m3" / "dance_round3", "#eb6834", (0, (4, 2))),
+            ("after (round 4)", OUT, "#2a78d6", "-")]
+    rows = [("wrist", "his left wrist height (m)"), ("side", None), ("lead_rot", "his frame turned (°)"),
+            ("wind_sh", "her shoulders, wound against\nthe turn (°, + against)"),
+            ("wind_hip", "her hips (°, + against the turn)"), ("rate", "her turning rate,\nshoulders (°/s)")]
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#8a8984", "axes.labelcolor": "#52514e",
                          "xtick.color": "#52514e", "ytick.color": "#52514e", "axes.titlecolor": "#0b0b0b"})
-    fig, ax = plt.subplots(len(rows), 2, figsize=(15, 13), sharex="col", facecolor="#fcfcfb")
-    for j, (span, b0, kind, fol, title) in enumerate(cases):
+    fig, ax = plt.subplots(len(rows), 2, figsize=(15, 15.5), sharex="col", facecolor="#fcfcfb")
+    for j, (span, b0, kind, n, fol, title, deadline) in enumerate(cases):
         notes = []
         for lab, base, col, ls in vers:
             f = base / span / "joints.npz"
             if not f.exists():
                 continue
-            S = _signal_series(f, grid, b0, fol)
-            S["kind"] = kind
-            M = _signal_marks(S)
+            S = _signal_series(f, grid, b0, fol, kind, n)
+            R = {r["item"]: r for r in S["rows"]}
+            cue = lambda it: (R.get(it) or {}).get("cue_count")
+            turn = (R.get("raise") or {}).get("response_count")
+            marks = {"wrist": [(cue("raise"), "o"), ((R.get("raise") or {}).get("over_her_head"), "D"),
+                               ((R.get("raise") or {}).get("hand_down_count"), "v")],
+                     "side": [(cue("tuck: the hand drawn across") if kind == "TUCK" else
+                               cue("his step out of the slot"), "o")],
+                     "lead_rot": [(cue("tuck: his frame") if kind == "TUCK" else cue("his frame"), "o")],
+                     "wind_sh": [((R.get("tuck → wind-up") or {}).get("response_count"), "o")],
+                     "wind_hip": [(turn, "s")], "rate": [(turn, "s")]}
             for i, (k, ylab) in enumerate(rows):
                 A = ax[i, j]
                 A.plot(S["c"], S[k], color=col, lw=2, ls=ls, label=lab)
-                if k == "wrist":
-                    A.plot([M["up"]], [np.interp(M["up"], S["c"], S["wrist"])], "o", ms=7, color=col, mec="#fcfcfb",
-                           mew=2)
-                    A.plot([M["down"]], [np.interp(M["down"], S["c"], S["wrist"])], "v", ms=8, color=col,
-                           mec="#fcfcfb", mew=2)
-                if k == "her_yaw":
-                    A.plot([M["turn"]], [np.interp(M["turn"], S["c"], S["her_yaw"])], "o", ms=7, color=col,
-                           mec="#fcfcfb", mew=2)
-            notes.append(f"{lab}: his hand up at {M['up']:.2f}; her turn {M['turn']:.2f} to {M['end']:.2f} "
-                         f"(starts {M['turn'] - M['up']:+.2f} beats after the hand is up); the hand starts down at "
-                         f"{M['down']:.2f}, {M['share'] * 100:.0f}% of her turn done; peak {M['peak']:.0f}°/s")
+                if k == "wrist" and ls == "-":
+                    A.plot(S["c"], S["her_sh"], color="#8a8984", lw=1, ls=":", label="her shoulders")
+                    A.plot(S["c"], S["her_head"], color="#52514e", lw=1, ls=":", label="over her head")
+                for cc, mk in marks.get(k, []):
+                    if cc is not None:
+                        A.plot([cc], [np.interp(cc, S["c"], S[k])], mk, ms=7, color=col, mec="#fcfcfb", mew=1.5)
+            sh = (R.get("raise") or {})
+            if kind == "TUCK":
+                tk_ = cue('tuck: the hand drawn across') or 'never'
+                notes.append(f"{lab}: tuck readable (hand 15 cm across) {tk_}, "
+                             f"his frame 10° {cue('tuck: his frame') or 'never'}, her wind-up 15° "
+                             f"{(R.get('tuck → wind-up') or {}).get('response_count') or 'never'}; at 3: hand "
+                             f"{sh.get('hand_side_at_3_m', 0) * 100:.0f} cm across (max {sh.get('hand_side_max_by_3_m', 0) * 100:.0f}), "
+                             f"his frame {sh.get('his_frame_at_3_deg')}°, her shoulders/hips "
+                             f"{sh.get('her_wind_at_3_deg')}°, hand {sh.get('hand_z_minus_her_shoulder_at_3_m', 0) * 100:+.0f} cm "
+                             f"from her shoulders; raise readable {cue('raise')}, over her head "
+                             f"{sh.get('over_her_head') and round(sh['over_her_head'], 2)}; her turn {turn}; hand down "
+                             f"{sh.get('hand_down_count')} at {(sh.get('hand_down_share') or 0) * 100:.0f}% of her turn")
+            else:
+                notes.append(f"{lab}: raise readable {cue('raise')}, over her head "
+                             f"{sh.get('over_her_head') and round(sh['over_her_head'], 2)}; his step out of the slot "
+                             f"{cue('his step out of the slot')}, his frame 10° {cue('his frame')}; her turn {turn}; "
+                             f"hand down {sh.get('hand_down_count')} at {(sh.get('hand_down_share') or 0) * 100:.0f}%")
         ax[0, j].set_title(title + f" — the main couple ({S['lead']} leads)", loc="left", fontsize=11)
-        import textwrap
-        fig.text(0.01 + 0.5 * j, 0.008, "\n".join(textwrap.fill(n_, 112, subsequent_indent="    ") for n_ in notes),
-                 va="bottom", ha="left", fontsize=8.0, color="#0b0b0b", linespacing=1.35)
         for i, (k, ylab) in enumerate(rows):
             A = ax[i, j]
             A.set_facecolor("#fcfcfb")
             for cc in range(1, 7):
                 A.axvline(cc, color="#cfcec9", lw=0.8, zorder=0)
                 A.axvline(cc + 0.5, color="#e6e5e0", lw=0.6, ls=":", zorder=0)
+            A.axvline(deadline, color="#0b0b0b", lw=1.2, ls="--", zorder=0)
             A.set_xlim(0.5, 6.6)
+            if k == "side":
+                ylab = "the joined hand drawn\nacross (m)" if kind == "TUCK" else "his pelvis out of\nthe slot (m)"
             A.set_ylabel(ylab)
             for sd in ("top", "right"):
                 A.spines[sd].set_visible(False)
+            if k in ("wind_sh", "wind_hip"):
+                A.set_ylim(-60, 55)
+                A.axhline(0, color="#cfcec9", lw=0.8)
             if k == "rate":
                 for v in (500, -500):
                     A.axhline(v, color="#8a8984", lw=0.8, ls="--")
-                A.text(6.55, 500 if kind == "TUCK" else -500, "500°/s", fontsize=7.5, color="#52514e", ha="right",
-                       va="bottom")
         ax[-1, j].set_xticks(np.arange(1, 7))
         ax[-1, j].set_xticks(np.arange(1.5, 7, 1.0), minor=True)
         ax[-1, j].set_xticklabels([str(i) for i in range(1, 7)])
         ax[-1, j].set_xticklabels(["&"] * 6, minor=True, color="#8a8984")
-        ax[-1, j].set_xlabel("count")
-    ax[0, 0].legend(loc="upper left", fontsize=8.5, frameon=False)
-    fig.suptitle("The lead's signals against her response, measured on the solved joints  (top: ● his hand up, "
-                 "▼ it starts down; her facing: ● her turn starts)", x=0.01, ha="left", fontsize=12,
+        ax[-1, j].set_xlabel(f"count  (dashed: count {deadline:.0f}, by which her cue must be readable)")
+        fig.text(0.01 + 0.5 * j, 0.006, "\n".join(textwrap.fill(n_, 108, subsequent_indent="    ") for n_ in notes),
+                 va="bottom", ha="left", fontsize=7.8, color="#0b0b0b", linespacing=1.3)
+    ax[0, 0].legend(loc="upper left", fontsize=8, frameon=False)
+    fig.suptitle("Her cues, measured on the solved joints when big enough to read  (● readable cue, ◆ over her "
+                 "head, ▼ the hand starts down, ■ her turn starts)", x=0.01, ha="left", fontsize=12,
                  color="#0b0b0b")
-    fig.tight_layout(rect=(0, 0.085, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.075, 1, 0.975))
     dst = ROOT / "review" / "m3_dance_signals.png"
-    fig.savefig(dst, dpi=110, facecolor="#fcfcfb")
+    fig.savefig(dst, dpi=105, facecolor="#fcfcfb")
     print("signals ->", dst)
 
 

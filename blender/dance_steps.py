@@ -452,41 +452,44 @@ def pat_XSP(G):
 
 
 def pat_TUCK(G):
-    """Tuck turn ('sugar tuck'). His signals come first (human interventions 10): the tuck (his frame and left hand
-    pressing in, a small counter-clockwise turn) from about 2&, which her wind-up answers on 3; his hand starts up on
-    3 and is fully up by 3&, before 4; she turns from 4, smoothly over 4 & 5 (a trapezoid of turning speed, about 1.5
-    beats), and the hand stays up until she is about three-quarters round, coming down as she finishes into her
-    anchor."""
+    """Tuck turn ('sugar tuck'), built from the follow's side (human interventions 10 and 11): what she will do is
+    readable before she does it. On 2 to 2& his left hand draws her right hand across toward her left hip and his
+    frame turns counter-clockwise (the tuck: she sees it and feels it); her hips and, more, her shoulders wind up
+    against the coming turn, answering it, by 3; the hand goes up out of the tucked position, at her shoulder by 3 and
+    over her head by 3&; she turns on 4, over 4 & 5 (a trapezoid of turning speed), and the hand stays up until she
+    is about three-quarters round, coming down as she finishes into her anchor."""
     A, C = G["A"], G["C"]
     Lf = -0.02
     lr = lambda b: _lead_rock(b, Lf, 0.04, 4.4, 6.0, G["rock"], b_hold=3.4)
     Cp = C + 0.02 + lr(3.7)
 
     def fol(b):
-        lat = -bump(b, 2.4, 5.6, 0.06)
+        lat = -bump(b, 2.2, 5.6, 0.06)
         if b < 3.7:
             a_ = ramp(b, 1.1, 3.7, A, Cp, caught)
         else:
             a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught)
+        # her facing keys sit KAPPA after the count (with her weight) and her lag adds to that: keyed a little early
         if b < 3.75:
-            y_ = ramp(b, 2.75, 3.4, 180, 196)
+            y_ = ramp(b, 2.3, 2.95, 180, 190)
         else:
-            # keyed a little before 4: her facing keys sit KAPPA after the count, like her weight, and her lag adds
-            # to that, so she is seen to start turning on 4
-            y_ = 196 - 376 * trap((b - 3.75) / 1.55, 0.15, 0.15)
+            y_ = 190 - 370 * trap((b - 3.75) / 1.55, 0.15, 0.15)
         return a_, lat, y_
 
     def lead(b):
-        y_ = ramp(b, 2.35, 2.9, 0, 14) if b < 3.5 else ramp(b, 3.5, 4.5, 14, 0)
-        return lr(b), bump(b, 2.3, 4.6, 0.03), y_
+        y_ = ramp(b, 1.75, 2.35, 0, 10) if b < 3.5 else ramp(b, 3.5, 4.5, 10, 0)
+        return lr(b), bump(b, 1.8, 4.6, 0.03), y_
     return dict(
         n=6, switch=False, hands=2, stretch="1", comp="3", anchor="5",
         lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0, step=0.125),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6),
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("4", "L", "pivot"), ("5", "R", "pivot"),
                 ("&5", "L", "anchor"), ("6", "R", "anchor")],
-        release=[("RL", "3.0", "3.4")],
-        raise_=[("2.95", 0.0), ("3.45", 0.85), ("3.66", 1.0), ("5.0", 1.0), ("5.3", 0.45), ("5.65", 0.0)])
+        release=[("RL", "2.5", "2.9")],
+        tuck=[("1.75", 0.0), ("2.3", 1.0), ("2.8", 1.0), ("3.3", 0.0)],
+        raise_=[("2.6", 0.0), ("2.95", 0.6), ("3.4", 1.0), ("5.0", 1.0), ("5.3", 0.45), ("5.65", 0.0)],
+        lframe=[("1.75", 0.0), ("2.35", 20.0), ("3.2", 20.0), ("4.0", 0.0)],
+        fframe=[("2.05", 0.0), ("2.65", 32.0), ("3.45", 32.0), ("4.05", 0.0)])
 
 
 def pat_SPIN(G):
@@ -503,22 +506,25 @@ def pat_SPIN(G):
             a_ = Cp
         else:
             a_ = ramp(b, 4.0, 7.2, Cp, Lf + A)
-        # her wind-up answers his (on 3); the spin starts on 4, after he sends her
-        y_ = ramp(b, 2.75, 3.4, 180, 205) if b < 4.05 else 205 - 385 * trap((b - 4.05) / 2.6, 0.2, 0.25)
+        # her wind-up answers his tuck (by 3); the spin starts on 4, after he sends her
+        y_ = ramp(b, 2.3, 2.95, 180, 194) if b < 4.05 else 194 - 374 * trap((b - 4.05) / 2.6, 0.2, 0.25)
         return a_, lat, y_
     return dict(
         n=8, switch=False, hands=2, stretch="1", comp="&3", anchor="7",
-        lead=keys(lambda b: (_lead_rock(b, Lf, 0.06, 4.4, 8.0, G["rock"], b_hold=3.3), bump(b, 2.3, 4.5, 0.02),
-                             ramp(b, 2.35, 2.9, 0, 12) if b < 3.6 else ramp(b, 3.6, 4.4, 12, 0)), 0.75, 8.0),
+        lead=keys(lambda b: (_lead_rock(b, Lf, 0.06, 4.4, 8.0, G["rock"], b_hold=3.3), bump(b, 1.9, 4.5, 0.02),
+                             ramp(b, 1.75, 2.35, 0, 10) if b < 3.6 else ramp(b, 3.6, 4.4, 10, 0)), 0.75, 8.0),
         follow=keys(fol, 1.0, 8.0, step=0.125),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "step"), ("&3", "step"), ("4", "step"),
                             ("5", "step"), ("6", "step")] + ANCHOR8),
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "step"), ("&3", "L", "step"), ("4", "R", "pivot"),
                 ("5", "L", "pivot"), ("6", "R", "pivot"), ("7", "L", "anchor"), ("&7", "R", "anchor"),
                 ("8", "L", "anchor")],
-        release=[("RL", "3.0", "3.4"), ("LR", "4.1", "4.6")],
+        release=[("RL", "2.5", "2.9"), ("LR", "4.1", "4.6")],
         take=[("LR", "6.3", "7.3")],
-        raise_=[("3.35", 0.0), ("3.75", 0.5), ("4.3", 0.5), ("4.6", 0.0)],
+        tuck=[("1.75", 0.0), ("2.3", 1.0), ("2.8", 1.0), ("3.3", 0.0)],
+        raise_=[("2.6", 0.0), ("3.0", 0.55), ("4.3", 0.55), ("4.6", 0.0)],
+        lframe=[("1.75", 0.0), ("2.35", 20.0), ("3.4", 20.0), ("4.2", 0.0)],
+        fframe=[("2.05", 0.0), ("2.65", 32.0), ("3.7", 32.0), ("4.3", 0.0)],
         free=("4.3", "6.75"))
 
 
@@ -563,7 +569,7 @@ def pat_UAP(G):
     lead, fol = _pass(G, 6, -1, 0.20, 0.40, 0.05, 0.0, 5.85)
     d = pat_LSP(G)
     d.update(lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
-             raise_=[("2.0", 0.0), ("2.65", 0.85), ("2.95", 1.0), ("4.2", 1.0), ("4.6", 0.4), ("5.0", 0.0)])
+             raise_=[("1.4", 0.0), ("1.95", 0.85), ("2.2", 1.0), ("4.2", 1.0), ("4.6", 0.4), ("5.0", 0.0)])
     return d
 
 
@@ -637,7 +643,9 @@ def pat_WHIP(G):
         fsteps=[("1", "R", "step"), ("2", "L", "step"), ("3", "R", "pivot"), ("&3", "L", "pivot"),
                 ("4", "R", "pivot"), ("5", "L", "pivot"), ("6", "R", "step"), ("7", "L", "anchor"),
                 ("&7", "R", "anchor"), ("8", "L", "anchor")],
-        closed=[("2.0", 0.0), ("2.6", 1.0), ("5.0", 1.0), ("6.0", 0.0)])
+        release=[("RL", "0.9", "1.2")],      # his right hand free early, so it can open toward her
+        closed=[("2.0", 0.0), ("2.6", 1.0), ("5.0", 1.0), ("6.0", 0.0)],
+        open_=[("0.75", 0.0), ("1.4", 1.0), ("3.0", 1.0), ("3.6", 0.0)])
 
 
 PATTERNS = {"SP": pat_SP, "LSP": pat_LSP, "UAP": pat_UAP, "TUCK": pat_TUCK, "WHIP": pat_WHIP, "XSP": pat_XSP,
@@ -693,6 +701,9 @@ class Track:
         self.look = []                # (t, kind, data): 'partner' name | 'point' xy | 'dir' None
         self.arm_style = []           # (t, side, style, amount) free-arm styling keys
         self.raise_r = Curve([(-1e9, [0.0])])
+        # the chest turned against the hips (degrees, + counter-clockwise): his frame in a tuck, her wind-up's upper
+        # body (human interventions 11: a tuck she can see and feel)
+        self.frame = Curve([(-1e9, [0.0])])
         self.events = []
         self.patterns = []            # (start beat, pattern, length)
         self.partners = []            # (t0, t1, partner name): connected spans (follows)
@@ -792,6 +803,9 @@ class Link:
         self.lead, self.lside, self.follow, self.fside, self.kind = lead, lside, follow, fside, kind
         self.w = Curve([(-1e9, [0.0])])
         self.r = Curve([(-1e9, [0.0])])
+        # the tuck: his left hand draws her right hand across toward her left hip (0..1); for a closed link, r is
+        # his right arm opening toward her before the closed position (she sees where she is going)
+        self.tk = Curve([(-1e9, [0.0])])
         self.on = []
 
     def ramp(self, t0, t1, w0, w1):
@@ -948,12 +962,17 @@ class Plan:
         return q + np.array([dx, dy])
 
     def _rotation_beats(self):
-        """Release beats: the last beat at or before each instructor "Rotate" call (from the dancers' start)."""
+        """Per instructor "Rotate" call (from the dancers' start): the beat the patterns finish by (the last beat at or
+        before the call) and the release beat (the same beat, config "rotate_wait_beats" 0; with n > 0 the couples
+        mark time in place for n beats while she calls and the hands open after). Releasing after the call would move
+        the main couple's restart (and chorus 1's alignment), so it stays a proposal (decisions 15); the instructor's
+        raised arm comes earlier instead (_instructor). Returns (end beat, release beat, call s)."""
         out = []
+        wait = int(self.cfg.get("rotate_wait_beats", 0))
         for ev in self.grid.events["rotate"]:
             b = int(math.floor(self.grid.beat_at(ev["start"]) + 1e-6))
             if self.start_b < b:
-                out.append((b, ev["start"]))
+                out.append((b, b + wait, ev["start"]))
         return out
 
     def T(self, b):
@@ -986,13 +1005,18 @@ class Plan:
         rots = list(self.rotations)
         starts = {i: self.start_b for i in range(n)}
         for k in range(len(rots) + 1):
-            rb = rots[k][0] if k < len(rots) else None
-            seg_end = (rb - 1) if rb is not None else song_end
+            be = rots[k][0] if k < len(rots) else None
+            seg_end = (be - 1) if be is not None else song_end
             for c in cps:
-                self._dance_segment(c, starts[c.lane], seg_end, k, rb is not None)
-            if rb is None or rb > self.build_end:
+                self._dance_segment(c, starts[c.lane], seg_end, k, be is not None)
+            if be is None or be > self.build_end:
                 break
-            starts = self._rotate(rb, k, rots[k][1])
+            rb = rots[k][1]
+            if rb > be:
+                # the call: every couple marks time in place, connected, until the hands open
+                for c in cps:
+                    self._marks(c, be, rb - 1, "call")
+            starts = self._rotate(rb, k, rots[k][2])
         self._instructor(ins)
 
     def _start_pose(self, c, t):
@@ -1230,6 +1254,18 @@ class Plan:
             K.ramp(ta, tb, 0.0, 1.0)
         for lab, r in spec.get("raise_", []):
             L.r.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [r])
+        for lab, k_ in spec.get("tuck", []):
+            L.tk.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [k_])
+        for lab, r in spec.get("open_", []):
+            Cl.r.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [r])
+        # chests: his on his timing, hers answering it after her response delay
+        def tlab(lab):
+            off = lab_off(lab, swl)
+            return self.T(b0 + off) + lead.style["offset"] + warp(off)
+        for lab, d_ in spec.get("lframe", []):
+            lead.frame.add(tlab(lab) + KAPPA, [d_])
+        for lab, d_ in spec.get("fframe", []):
+            fol.frame.add(tlab(lab) + KAPPA + fol.style.get("response", 0.0), [d_])
         for lab, w in spec.get("closed", []):
             Cl.w.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [w])
         if "free" in spec:
@@ -1243,7 +1279,7 @@ class Plan:
                     full=self.T(b0 + n - 1 + 0.1) + lead.style["offset"])
         c.instances.append({"name": name, "b0": b0, "n": n, "stretch": spec["stretch"], "comp": spec["comp"],
                             "t_stretch": tl[spec["stretch"]], "t_comp": self.T(b0 + lab_off(spec["comp"], swl)),
-                            "lead": lead.name, "follow": fol.name, "N": c.geo["N"], "A": G["A"],
+                            "lead": lead.name, "follow": fol.name, "N": c.geo["N"], "A": G["A"], "u": tuple(u),
                             "t0": self.T(b0), "t1": self.T(b0 + n)})
         c.last_A = G["A"] + (0.03 if name == "XLSP" else 0.0)
         if spec["switch"]:
@@ -1443,9 +1479,11 @@ class Plan:
             f = "R" if f == "L" else "L"
             b += 2
         ins.key(self.T(self.build_end + 2), ins.start_xy, -90.0)
-        for rb, call_t in self.rotations:
-            ins.raise_r.add(call_t - 0.9, [0.0])
-            ins.raise_r.add(call_t - 0.2, [1.0])
+        for _be, rb, call_t in self.rotations:
+            # her arm goes up well before the word (the call itself is fixed in the audio, after the hands have
+            # opened), so the class can see the rotation coming a count before it walks (human interventions 11)
+            ins.raise_r.add(min(call_t - 1.9, self.T(rb - 2.6)), [0.0])
+            ins.raise_r.add(min(call_t - 1.3, self.T(rb - 1.75)), [1.0])
             ins.raise_r.add(call_t + 1.3, [1.0])
             ins.raise_r.add(call_t + 2.1, [0.0])
         ins.look.append((self.t0, "point", (0.0, 0.0)))
