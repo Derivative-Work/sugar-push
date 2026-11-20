@@ -46,3 +46,12 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   puts them. Chaining from last frames or an older model stays the fallback the brief names.
 - The M4 look test compares this with plain image-to-video from generated stills on the same shots before anything is
   committed.
+
+## 5. 2026-11-20 — The post-filter arc on a Suno take (human interventions 7)
+
+- The brief planned per-section strengths only for an ACE-Step take. The human asked for the arc on this Suno take
+  ("see if it's audible"): music-deslop's `--strength` with `--source suno`, run by the agent on the human's mixes
+  (the draft is not post-filtered; the post-filtered raw take, `audio/postfilter/sugar-push-deslopped.wav`, is not
+  used in the mix). Strengths per section are the brief's table; boundaries come from the M2 timing map, with
+  crossfades at phrase boundaries; every value is logged.
+- Decisions 2 (licences) is confirmed by the human.

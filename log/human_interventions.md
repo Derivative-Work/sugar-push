@@ -66,3 +66,21 @@ Append-only. Every human action: when, what, and why.
   are also examples of beat matching, video generation, etc. in the prior projects." Plus the ballroom note in 5.
 - **Note:** the planning chat snapshot was taken at 2026-11-20T05:02:41Z, so its last message (2026-11-20T02:08Z) is
   in the capture; if the chat continues, it is captured again later.
+
+## 7. 2026-11-20 — M0 gate: answers, and the human's audio fixes
+
+- **Audio fixes (human, to come with the re-recorded instructor):**
+  - "the tapes" heard as "a taste": "Yeah, I noticed that too. I'll repaint that line and get that to you with the
+    updated instructor."
+  - "March, twelve strangers" heard as "March 12": "I'll repaint or add a larger gap to make the intent clearer".
+  - "A day, a night": "I hear 'a day, a night' here. I can see how it might be unclear though -- I'll see about
+    boosting the sibilance there in the mix. The postfilter may also help with this (I intentionally did not run it so
+    you could see about adjusting the strength during the song)."
+  - The outro: "'Sugar... push' is *very* quiet in the outro. I'll repaint it."
+- **Picture route** (decisions 4): "Yeah, let's give that a shot." Blender guides into LTX-2.3, decided at the M4 look
+  test.
+- **Post-filter:** "Draft was mixed from Suno's stems (via their stem separation) so I could add the gap and
+  vibration cleanly. Let's try the section-by-section arc and see if it's audible." So the draft is not post-filtered,
+  and the agent runs the post-filter, by section (decisions 5).
+- **Licences:** "Licenses are right for this." (decisions 2 confirmed.)
+- **Next:** "Go ahead with the timing map" (M2).
