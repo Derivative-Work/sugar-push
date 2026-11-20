@@ -124,3 +124,17 @@ Full reasoning in `log/drafts/m3_ballroom.md` ("Proposed decisions").
   2026 (and stays lit).
 - Dead bulbs stay dead in later years and cold LED replacements fill some gaps, which is why the light cools.
 - Lead agent's fix: the door's "Cover +$3/mo" card is up from 2019 only (production log 9).
+
+## 11. 2026-11-20 — M3 dance: the subagent's proposals (for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance.md` ("Proposed decisions").
+- Chorus 1 is danced by the Follow and Lead 2 (the cut list's S3.2; the lead agent's brief had said Lead 1).
+- The dancers keep the real count: count 1 of the first sugar push is the chorus's "One"; the sung "sugar on three"
+  then falls on the dancers' 5. Chorus 1 is four sugar pushes.
+- The rotation: follows let go just before the release beat and walk six steps; the class starts again on bar 16.1
+  with each couple on its own pattern, so the floor is never in unison (uniformity is saved for the artifacts).
+- The follow at the −Y end walks round the slots' ends (18.6 m on the beat) and joins her new lead on bar 22.4.
+- The floor-level side camera hides the couple between it and the main lane in the guides.
+- Partners anchor about 0.8 m apart, closer than real dancers, because the library's arms are about 15% short.
+- Patterns so far: sugar push, left side pass, underarm pass; no whip yet. Guides at 1280×704: depth and OpenPose
+  joints with hands and feet.

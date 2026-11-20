@@ -1,0 +1,70 @@
+{
+ "_doc": "The dance rig (M3): who dances where, the patterns, the step geometry, the cameras and the renders. Read by blender/dance_steps.py (choreography), blender/dance_body.py (posing) and blender/dance.py (API and CLI). Frame: config/world.json. Times: timing/timing_map.json beats (count 1 = the chorus's 'One').",
+ "swing": 0.66,
+ "_swing": "where the '&' of a triple (5&6, 3&4) falls, as a fraction of the beat: a lazy swung groove, about two thirds",
+ "cast": {
+  "_doc": "Library people (assets/figures/figures.blend, fig_<nn>_stand; odd numbers are women; all adults, MakeHuman age 0.57-0.85, about 34-64 y). Lane order is world.json lane_y (-Y to +Y). The Follow (one stable figure) is follows_by_lane[main_lane_start]; Lead 1 is the lead in her starting lane, Lead 2 the lead one lane toward -Y (the first rotation brings her to him). Lead 2 is close in build and clothes to Lead 1 (S3: 'Lead 2 looks almost like Lead 1').",
+  "leads_by_lane": [24, 20, 46, 14, 11, 16, 32],
+  "follows_by_lane": [3, 21, 9, 19, 37, 27, 15],
+  "instructor": 13,
+  "names": {"19": "Follow", "14": "Lead 1", "46": "Lead 2", "13": "Instructor"}
+ },
+ "main_lane_start": 3,
+ "rotate_direction": -1,
+ "dance_start_bar": 5,
+ "_dance_start_bar": "the dancers' first count 1 (10.73 s) after the instructor's '5, 6, 7, 8' (decisions 6)",
+ "main_restart_beat": 60,
+ "_main_restart_beat": "after the first rotation the Follow and Lead 2 start on beat 60 (bar 16.1, count 5): a left side pass and an underarm pass fill the 12 counts to the chorus, so chorus 1's count 1 is a sugar push's count 1",
+ "sequence": {
+  "_doc": "Patterns: SP sugar push, LSP left side pass, UAP underarm pass (6 counts each). main_seg<k>: the main couple's patterns in segment k (k = 0 before the first rotation, 1 between the first and second); the class draws its own from class_patterns (stream m3_dance_class_lane<i>_seg<k>), with an even number of passes before a rotation so every follow ends at the +X end. class_start_offsets: beats after main_restart_beat that the other couples start on after a rotation (stream m3_dance_restart_<k>).",
+  "main_seg0": ["SP", "SP", "LSP", "SP", "UAP", "SP"],
+  "main_seg1": ["UAP", "LSP", "SP", "SP", "SP", "SP", "LSP", "SP", "UAP", "SP", "SP", "LSP", "SP", "UAP", "SP"],
+  "main_fill": ["SP", "LSP", "SP", "UAP"],
+  "class_patterns": {"SP": 0.45, "LSP": 0.3, "UAP": 0.25},
+  "class_start_offsets": [0, 1, 2, 3]
+ },
+ "geometry": {
+  "_doc": "metres and degrees. lead_home_x: the leads' home on the slot at the start (follows at the +X end). Anchor distance A (pelvis to pelvis) comes from each pairing's arm reach at the connection height (anchor_ext of the arm's length, with the lean back); compression C = comp_frac A within [comp_min, comp_max]. conn_above_hips: connection height above the mean rest hip height (about the follow's waist). walk_round_x: the -Y end follow's path round the +X end of the slots (outside slot_half_length 2.2).",
+  "lead_home_x": -0.42,
+  "anchor_ext": 0.95,
+  "knee_drop": 0.03,
+  "conn_above_hips": 0.12,
+  "comp_frac": 0.6,
+  "comp_min": 0.52,
+  "comp_max": 0.62,
+  "rotate_stride": 0.52,
+  "walk_round_stride": 0.62,
+  "walk_round_x": 3.1
+ },
+ "body": {
+  "_doc": "Posing (blender/dance_body.py): soft knees, the dip after each weight step, the legs' reach limit, finger curls (degrees per joint) for free and connected hands, the connection's palm offsets.",
+  "knee_drop": 0.03,
+  "dip_tau": 0.09,
+  "leg_reach": 0.985,
+  "arm_reach": 0.975,
+  "curl_free": [8.0, 4.0],
+  "curl_lead_conn": [24.0, 10.0],
+  "curl_follow_conn": [16.0, 6.0],
+  "palm_offset": 0.02,
+  "two_hand_inset": 0.03
+ },
+ "cameras": {
+  "_doc": "side: floor-level side view of the main couple's slot from the -Y side, `dist` from the lane the Follow dances in (her lane at the span's end; a rotation span frames both lanes), tracking the couple's centre along X (smoothed). The one couple whose lane lies between this camera and the main couple is hidden from it (clear_foreground), as a crew would clear a foreground: at 2.4 m lane spacing nothing else gives a full-body side view. overhead: straight down over the main couple. line: straight down over the whole class line. wide: a raised view of the line from the -Y/+X corner.",
+  "side": {"dist": 3.6, "z": 0.45, "aim_z": 0.95, "lens": 24.0, "clear_foreground": true, "track_smooth_s": 1.2},
+  "overhead": {"z": 5.2, "lens": 24.0},
+  "line": {"z": 9.6, "lens": 16.5},
+  "wide": {"loc": [5.2, -10.5, 3.0], "aim": [0.0, -1.0, 0.9], "lens": 24.0}
+ },
+ "spans": {
+  "_doc": "bar.beat; an integer end bar runs to the next bar's 1",
+  "rotation1": ["14.3", "19.1"],
+  "chorus1": [19, 24]
+ },
+ "render": {
+  "preview_size": [640, 360],
+  "preview_samples": 8,
+  "guide_size": [1280, 704],
+  "depth_near": 1.0,
+  "depth_far": 24.0
+ }
+}
