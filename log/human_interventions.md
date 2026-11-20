@@ -156,3 +156,30 @@ Append-only. Every human action: when, what, and why.
   - **Round 3 measured from the start of each signal, not from when a follow could read it,** so it scored these as
     early enough.
 - **Still open at the M3 gate:** the questions in decisions 9–11, 13 and 14.
+
+## 12. 2026-11-20 — M3 gate, the dance's fourth round: the hand must be up at 3, hand moves too fast, the underarm pass isn't under the arm
+
+- **Reviewed:** the fourth round (production log 13): chorus 1 and verse 1 from the side and overhead, chorus 1's tuck
+  turn every quarter beat, the Follow's-eye sheet and `review/m3_dance_signals.png`, sent to the human's device.
+- **Note** (verbatim): "It's still too late. The hand should already be up at 3. Also generally all of the vertical
+  hand movements are way too fast. Separately, double check the underarm pass; it doesn't appear to be actually going
+  under arm"
+- **What the agent measured on round 4's solved joints:**
+  - **Tuck turns (all 14):** on 3 the hand is part way up, past her shoulder (1.53–1.58 m against its top of about
+    1.7 m). The raise starts at 2.80–2.85 and is 85% up only at 3.05–3.12.
+  - **Vertical hand moves** (every wrist move of more than 0.25 m, every dancer, all three spans):
+
+    | Who | Move | Typical size | Time | Peak speed |
+    | --- | --- | --- | --- | --- |
+    | Leads (30 raises, 30 lowers) | raise or lower | 0.64 m | 0.44 beats (about 0.3 s), median | 2.8–3.0 m/s median, 3.4 max |
+    | Follows' connected right hands | raise | about 0.55 m | 0.8 beats | 1.8 m/s |
+    | Follows' connected right hands | lower | about 0.55 m | 0.5 beats | 2.2 m/s |
+    | Follows' free left arms | styling | — | — | 2.85 m/s median, 3.8 max |
+    | The instructor's raised arm (the rotation) | raise | — | — | 2.7 m/s |
+
+  - **Underarm passes (all 10): she never goes under his arm.**
+    - She passes his right side 0.46–0.61 m off his line.
+    - The joined hands stay over her own head, at the end of his arm.
+    - Her head never crosses beneath his arm, between his shoulder and the hand. She walks past him holding the hand
+      up; his arm makes no arch for her to pass through.
+- **Still open at the M3 gate:** the questions in decisions 9–11 and 13–15.
