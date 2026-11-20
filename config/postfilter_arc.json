@@ -1,8 +1,9 @@
 {
+ "_status": "Not used: the human chose full strength throughout (human interventions 8, decisions 7). Kept as the record of the M2b test; the arc mix is archive/audio/m2b/sugar-push-draft-arc.wav.",
  "_doc": "The post-filter arc (decisions 5): music-deslop's strength per section of the timing map, from the brief's table. music-deslop's --strength is linear (output = input + strength x (full - input), postfilter/infer.py), so scripts/postfilter_arc.py applies it as a curve to one full-strength run, which equals rendering each section at its strength and crossfading. Each change ramps over the beat before the downbeat nearest the section's start (a phrase boundary).",
  "input": "audio/track/sugar-push-draft.wav",
  "full": "audio/postfilter/sugar-push-draft-deslopped.wav",
- "out": "audio/postfilter/sugar-push-draft-arc.wav",
+ "out": "archive/audio/m2b/sugar-push-draft-arc.wav",
  "ramp_beats": 1,
  "strength": {
   "Intro": 1.0,

@@ -73,3 +73,14 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **Outro.** Suno sings both "Sugar… push"s inside bar 89, so S12.1 takes both and S12.2 starts at bar 90.
 - **Counts on screen** (S4.1–S4.3 and their repeats) are marked on the sung words ("One", "two", "Sugar", "push",
   "Five"), not on the dancers' beats; the M3 overlay design decides which the viewer sees.
+
+## 7. 2026-11-20 — No post-filter arc: full strength throughout (human interventions 8)
+
+- Replaces decisions 5 and the brief's "Audio filter arc" table: the final master gets one music-deslop pass at full
+  strength (`--source suno`, the m6f_10k checkpoint), as the raw take and the draft did. The decline is carried by the
+  picture alone; the human's reason is intelligibility ("The genre makes it hard enough to understand the lyrics
+  as-is").
+- `scripts/postfilter_arc.py` and `config/postfilter_arc.json` stay as the record of the M2b test; the arc mix is in
+  `archive/audio/m2b/`.
+- Review audio from here on is the full-strength post-filtered draft (`audio/postfilter/sugar-push-draft-deslopped.wav`:
+  0-sample lag to the draft, same length, so the timing map holds for it).

@@ -84,3 +84,12 @@ Append-only. Every human action: when, what, and why.
   and the agent runs the post-filter, by section (decisions 5).
 - **Licences:** "Licenses are right for this." (decisions 2 confirmed.)
 - **Next:** "Go ahead with the timing map" (M2).
+
+## 8. 2026-11-20 — M2 gate: timing approved; the post-filter at full strength throughout
+
+- **Reviewed:** `review/m2_timing.mp4` and the M2b listening clips (`review/m2b/`), sent to the human's device.
+- **Post-filter:** "Let's just keep the postfilter on the entire time at full strength and have the visuals carry the
+  slop/artifacts instead. The genre makes it hard enough to understand the lyrics as-is." The section arc is dropped
+  (decisions 7).
+- **Timing:** "Timing is good." M2 approved: the timing map and the 89 shot cues, inserts included, as in
+  `config/shot_cues.json` at 9555b71.

@@ -155,3 +155,11 @@ Append-only. One entry per generation, render or analysis step.
   (bars 19–22), `ab_verse3_full_then_raw.mp3` (51–54), `ab_breakdown_full_then_raw.mp3` (63–66); and the arc's
   steps as heard: `arc_verse3_into_verse4.mp3` (bars 54–58, 0.5 → 0) and `arc_breakdown_break_bridge_final.mp3`
   (bars 69–80: 0.5, the break, the bridge at 1.0, the final chorus at 0).
+
+## 7. 2026-11-20 — Post-filter at full strength for review; the arc archived
+
+- `audio/postfilter/sugar-push-draft-deslopped.wav` (production log 6) checked against the draft: same length
+  (12,251,519 samples), 0-sample lag at 60–70 s, sample peak −0.18 dBFS, −13.5 LUFS, sha256 `ff69abc4…`.
+  `config/timing.json` `review_audio` now points at it (decisions 7); it takes effect from the next review build, and
+  `review/m2_timing.mp4` stays as approved.
+- `mv audio/postfilter/sugar-push-draft-arc.wav archive/audio/m2b/` (decisions 7).
