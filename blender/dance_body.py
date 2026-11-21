@@ -712,6 +712,20 @@ def body_parts(coll, body):
     return out
 
 
+_ACROSS = [Vector(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0.71, 0, 0.71), (-0.71, 0, 0.71),
+                                (0.71, 0, -0.71), (-0.71, 0, -0.71))]
+
+
+def inside(bvh, q, reach=0.6):
+    """Is q (in the part's bone frame) inside the part's surface? Inside, every ray across the bone meets the surface;
+    outside, some leave freely. Across the bone only: each part is open where it was cut from the next (the neck, the
+    waist), and ray parity fails on the nested skin and hair shells."""
+    for v in _ACROSS:
+        if bvh.ray_cast(q, v, reach)[0] is None:
+            return False
+    return True
+
+
 def sphere_hits(spheres, parts, body):
     """Deepest penetration (m) of the spheres into any of body's parts (each part riding its bone): {part: (pen,
     sphere part)}."""
@@ -729,12 +743,21 @@ def sphere_hits(spheres, parts, body):
             if loc is None:
                 continue
             sd = d if (Vector(q[i]) - loc).dot(nrm) >= 0 else -d
+            if sd < 0 and not inside(pt.bvh, Vector(q[i])):
+                # the nearest face's normal said inside, but the point is outside the part (round 9: the hair's
+                # and head's faces near the crown face inward in places; a forearm 2 to 3 cm clear of her hair read
+                # as 8 to 9 cm into her head)
+                sd = d
             pen = rad[i] - sd
             if pen > worst:
                 worst, wk = pen, kinds[i]
         if worst > -1.0:
             out[pt.name] = (worst, wk)
     return out
+
+
+UPPER_ARM_R = 0.045    # the upper arm's capsule radius
+SLEEVE_M = 0.012       # a sleeve's thickness over it, for a hand resting on the arm
 
 
 # capsules: (bone, from, to, radius) for limb-vs-body checks between partners
@@ -745,7 +768,7 @@ def capsules(body, dims):
         "head": (H("Head") + Vector((0, 0, 0.04)), T("Head") - Vector((0, 0, 0.06)), 0.09),
     }
     for s in ("Left", "Right"):
-        c[f"{s}UpperArm"] = (H(f"{s}Arm"), H(f"{s}ForeArm"), 0.045)
+        c[f"{s}UpperArm"] = (H(f"{s}Arm"), H(f"{s}ForeArm"), UPPER_ARM_R)
         c[f"{s}ForeArm"] = (H(f"{s}ForeArm"), H(f"{s}Hand"), 0.035)
         c[f"{s}Thigh"] = (H(f"{s}UpLeg"), H(f"{s}Leg"), 0.07)
         c[f"{s}Shin"] = (H(f"{s}Leg"), H(f"{s}Foot"), 0.05)

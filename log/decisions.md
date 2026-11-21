@@ -409,3 +409,33 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Eighth round"); production log 1
   - 124 frame jumps over 3 cm, mostly in the whip;
   - his held hand against his unturned pelvis, 1.30–1.42 m/s in five passes (world speed under 1.31);
   - her own forearm into her own head mesh (decisions 18).
+
+## 20. 2026-11-20 — M3 dance, ninth round: nothing through the bodies; the whip's closed position to be offset (agent, from human interventions 14; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Ninth round"); production log 18.
+- **The subagent's proposals 35–40 are accepted.**
+  - **35, the mesh contact test:** "inside" is confirmed by rays. Round 8's "9 cm into her own head" was the old
+    test's error; her forearm lay on her hair.
+  - **36, `contact_audit` as a standing check:** a hand resting on a partner sits within about 1 cm of the surface by
+    the median, and nothing else goes into a body.
+  - **37, her free arm tucked in** through the underarm pass and her turn by his side. No limb is in his body outside
+    the closed hold, against 9–10 cm before.
+  - **38, a raised forearm clears its own head.** At most 2 cm remains, in two underarm passes.
+  - **39, landings without a snap:** frame jumps 124 → 64.
+  - **40, the closed hold rests on her:** his hand on her back's surface, her palm on his upper arm.
+- **The agent's answers to the subagent's open questions 19–22.** None is put to the human; these are how the moves
+  are danced or how the figures are built.
+  - **19, the whip's closed position is offset now.** She stands to his right, right hip to right hip, his right leg
+    between her feet, as the whip is danced. The legs no longer pass through each other: the thighs overlap 13–14 cm
+    now, square to each other. The whip's paths and footwork change to suit.
+    - The heads stay turned aside, with noses at least 25 cm apart.
+    - The cut list's S2.5 ("his lips near her ear", open question 14) is for the human to judge on the offset hold
+      once it is built.
+  - **20, his right hand goes further round her back,** toward her spine, in the offset hold, so his forearm clears
+    her side.
+  - **21, his free right hand stays clear of her** as she passes his right side in the underarm pass.
+  - **22, the shirt tear and neck patch at a shoulder raised past about 150°:** a fix in the figure (weights or a
+    corrective shape) before M5. Recorded for M5, not in the dance rounds.
+- **Also for the tenth round:**
+  - the 64 frame jumps left (most as the whip's hold forms and lets go, which the offset hold rework touches);
+  - his right hand letting go of her back at 1.47–1.67 m/s.

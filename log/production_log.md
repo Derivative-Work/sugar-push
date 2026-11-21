@@ -2409,3 +2409,259 @@ down the slot. Also the Follow's view, `eyes_uap_20.jpg`, round 7 above round 8 
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round7/`.
 - **Full draft:** with proposals 31–34 and open question 18, in `log/drafts/m3_dance_v2.md` ("Eighth round").
+
+## 18. 2026-11-20 — M3: the dance rig, ninth round: nothing through the bodies, fewer snaps (built by a subagent, reviewed by the agent; Blender 5.2.4, Eevee)
+
+Decisions 19 accepted the right side pass under the arm and her turn to her left. The lead's review of round 8
+(production log 17) sent back five things:
+- **A.** Her free left arm went into his body as she finished her turn by his right side.
+- **B.** Her raised forearm went into her own head.
+- **C.** 124 frame jumps over 3 cm, mostly in the whip's closed-position turn.
+- **D.** His held hand against his unturned pelvis was over 1.3 m/s in five underarm passes.
+- **E.** The contacts meant to be there needed an audit.
+
+**First, the measure.** The mesh test (`dance_body.sphere_hits`) took the normal of the nearest face to tell inside
+from outside. Near her crown, in the hair and on some clothes, faces point inward. A point outside the body then read
+as inside, by its distance to that face plus the sphere's radius. Her forearm was 2 to 3 cm clear of her hair at
+chorus 1 frame 1761 (rays across the bone met nothing on five sides of six), but it read as 9 cm in. An inside
+reading is now confirmed by eight rays across the bone in the part's own frame, and every ray must meet the part's
+surface. Across the bone only, because each part is open where it was cut from the next (the neck, the waist), and
+ray parity fails on nested skin and hair shells. Round 8's own code (the round's commit, extracted, poses unchanged)
+was solved again with the corrected test and the new audit (below). That is the "before" in the tables. The figures
+round 8 reported are given as well.
+
+**A. Her free arm.** At verse 1 frame 544 (UAP 24, count 4.17) the pelvises were 0.43 m apart, she faced 99° off
+him, and her free left elbow was 8 cm from his torso's axis. Round 8 held the arm out at her side through the pass,
+forearm forward at the waist. Now, from the arch until 0.6 s after it lets go (`arch_hold`), the free hand comes in
+front of her waist near her middle (7 cm to its side, 17 cm forward, 10 cm up from the pelvis), with the elbow down by
+her side (`Dancer.free_target`).
+
+| Limb in the partner's body, outside the closed hold (frames; deepest, cm) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Capsules: upper arm / torso | 9; 9.0 → 0 | 7; 10.2 → 0 | 10; 9.1 → 0 |
+| Capsules: forearm / torso | 8; 8.0 → 0 | 6; 9.2 → 0 | 9; 8.1 → 0 |
+| Capsules: thigh / upper arm, forearm / thigh | 0 | 1; 3.9 and 1; 2.9 → 0 | 0 |
+| Capsules: forearm / upper arm | 8; 7.8 → 9; 4.3 | 4; 6.0 → 2; 3.8 | 5; 7.6 → 1; 4.2 |
+| Capsules: upper arm / upper arm | 7; 3.8 → 9; 3.8 | 0 | 0 |
+| Her free forearm in his hips, spine or thighs (mesh, per class) | 7 and 1; 3.3 → 0 | 4, 2, 2 and 2; 3.2 → 0 | 4, 2 and 1; 3.8 → 0 |
+
+The capsules are a body-wide check: torso 12 cm, upper arm 4.5, forearm 3.5, thigh 7. Overlaps over 1 cm are counted.
+The forearm/upper arm overlaps left over are passes between arms, not limbs in a body:
+- verse 1, SPIN 46 count 3.85: his left forearm against her right upper arm, 4.3 cm;
+- UAP 68 count 4.18 and UAP 86 count 4.22: his right forearm against her left upper arm as she turns away by his
+  right side, 3.8 and 4.2 cm.
+
+Two forearm contacts in the mesh are left outside the hold, both under 2.5 cm:
+- his right forearm on her Spine1 at UAP 48 count 3.3, 0.6 cm;
+- her left forearm on his Spine2 in the left side passes (LSP 20 and 80, count 3.9 to 4.1), 1.8 and 2.4 cm.
+
+**B. Her forearm and her own head.** With the measure corrected, round 8 had 20, 11 and 40 frames, 3.0 to 3.2 cm deep.
+It reported 28, 22 and 56 frames at 9 cm. Two changes (`Dancer.arm`, `Floor.solve_frame`):
+- **The elbow turns away.** If a forearm or hand comes within 1 cm of its own head mesh (`OWN_HEAD_CLEAR_M`), the
+  elbow turns about the shoulder-to-wrist line toward the side away from the head and the arm is solved again; the
+  hand stays put. It turns by as much as the arm is in: a fixed swing switched on at the threshold would snap the
+  elbow. It never turns toward the partner's head. In the first version her elbow swung into the equal-height lead's
+  face: her arm was 9 cm from his head, and `closeness` failed.
+- **The heads turn before the arms are solved.** A forearm cleared of her head was then put through it as she turned
+  her head to look along her path.
+
+| Her own hand or forearm in her own head (frames; deepest, cm) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| As round 8 reported (old test) | 28; 9.0 | 22; 9.0 | 56; 8.9 |
+| Round 8, corrected test → round 9 | 20; 3.0 → 0 | 11; 2.9 → 2; 1.4 | 40; 3.2 → 7; 2.0 |
+
+- **What's left:** two underarm passes, with the joined hands straight over her head and her elbow beside it:
+  - follow6 at UAP 68 count 4.13, 1.4 cm;
+  - follow4 at UAP 70 count 3.43, 2.0 cm.
+- **The closest clearance** (`contact_audit` `own_head_closest`): no span is clear all through. The nearest reading
+  in verse 1 is 0.2 cm in (follow3's tuck turn at beat 48, count 4.4), under the 4 mm counting threshold. In rotation
+  1 and chorus 1 it is the two passes above, 1.4 and 2.0 cm in.
+- **The tuck turns are clear,** including follow6's at chorus 1 beat 74 (round 8: 3 cm at count 4.4).
+- **Tried and dropped:** turning the elbow up and out instead (or blending toward it where the head is near the
+  shoulder-to-wrist line). It cleared these two passes but put the tuck turns back at 11 to 16 frames, up to 3 cm.
+
+**C. Frame jumps.** 124 → 64 (verse 1 76 → 34, rotation 1 19 → 13, chorus 1 29 → 17). Three causes found:
+- **The whip's turning step on 4** (verse 1 WHIP 32, follow1) took off at 23.17 s and landed 0.17 s later, 0.57 m on,
+  36 cm from her hip. The legs' reach then took her hips down 4.5 cm in one frame. Her right hand was in his left, so
+  his wrist jumped 9 cm. Two changes (`dance_steps._feet`, `Dancer.lower`):
+  - a turning step lands no further on than balances its reach forward as it lands against its reach back as it
+    leaves (as the travelling steps have since round 7): between 0.30 and 0.60 of the way, and never past the old
+    point;
+  - over the 0.2 s before a foot lands, the hips take the height the leg will need where it lands, with the hips
+    where they will be then. Before, the hips took the height for where the foot was in its swing.
+- **His left elbow in the whip's closed position** flipped 40 cm across in a frame (lead1, WHIP 32 count 3.8). The
+  joined hands are low in front of his chest, on the line from his shoulder through the elbow's pole (down and toward
+  her), so the elbow's side was undefined. In the closed position the pole is now out to his side and a little back,
+  the frame's elbow.
+- **The closed hold's touch-ups** (E) at first moved his right arm after her hand had been placed on it, and the
+  shoulder blade turned again each time an arm was solved twice in a frame. Both were fixed before the final run;
+  her hand on his arm also goes through the hands' 35 ms low-pass.
+
+What's left (64, all 3.0 to 5.2 cm):
+- **The whip, 42:**
+  - his right hand as the closed hold forms on 2.5 (12), and on 4.5 (2);
+  - her left hand on his arm on 2.5 to 3.5 (12) and 5 to 5.5 (11), as the hold forms and lets go;
+  - her right hand on 7 to 7.5 (5).
+- **The underarm pass, 21:** her right hand on 2 to 3 (4), 4 (5) and 5 (7), and his left on 4 (5), as the hands go
+  over and come down.
+- **A left side pass, 1:** her right hand on 5.
+
+**D. His held hand against his unturned pelvis:** not changed. 1.21 to 1.42 m/s, over 1.3 in five passes (1.30 to
+1.42); the world is at most 1.31. The speed is his own turn under the hand on 4: the hand is nearly still in the
+world while his pelvis turns under it. Bringing it under means slowing his turn on 4 (`UAP_LEAD_YAW`). His turn then
+finishes later, after her, which costs the accepted lag and his travel into 5. I left it, as decisions 18 accepted.
+
+**E. The contacts meant to be there.** Round 8 never measured the whip's closed hold. The held hands were left out of
+the partner contacts, so a hand in her back counted nowhere. `checks.json` now has `contact_audit`: every class of
+contact with its frames, its depth (+ in, − clear of the surface) and where (dancer, frame, pattern, count). The
+classes:
+- the closed hold, measured on purpose:
+  - his right hand (palm and fingers) on her back's mesh;
+  - his right forearm on her back's mesh;
+  - her left palm's surface on his right upper arm (its 4.5 cm capsule plus 1.2 cm for the sleeve; the arms aren't in
+    the mesh parts);
+- hands and forearms in the partner's mesh outside the hold;
+- capsules between partners, split by whether the couple is in the closed hold;
+- a hand or forearm in the dancer's own head, with the closest it came.
+
+What changed in the hold (`Floor._closed_touch`, after the arms are solved, weighted by the hold so it eases in and
+out):
+- **his hand** goes to the nearest point of her back's surface (her Spine1 and Spine2 mesh, riding her spine). The
+  palm's middle sits 3 cm off it, so the curve of her back doesn't take the heel of the hand and the fingertips in;
+- **his elbow widens** to his right by as much as his forearm is in her side;
+- **her palm** goes on his upper arm's surface half way down it, on the side toward her. Nearer his shoulder, her
+  fingertips reached her own cheek;
+- **his left elbow** goes out and a little back (C).
+
+| Contact (frames; deepest, cm; median, cm; frames over 1 cm in) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Held: his right hand on her back | 218; 4.9; −1.1; 80 → 218; 4.8; −0.1; 65 | 60; 4.1; −1.7; 10 → 60; 4.6; −0.4; 10 | 239; 4.2; −0.9; 46 → 239; 4.7; −0.3; 44 |
+| Held: his right forearm on her back | 218; 7.4; +3.1; 337 → 218; 5.2; +2.8; 330 | 60; 5.6; +2.9; 56 → 60; 4.6; +2.9; 55 | 239; 6.9; +3.2; 223 → 239; 6.6; +2.7; 218 |
+| Held: her left hand on his upper arm | 218; 4.7; −1.2; 25 → 218; 2.6; −1.4; 35 | 60; 4.0; −1.2; 3 → 60; 2.4; −1.5; 7 | 239; 5.1; −1.2; 16 → 239; 2.6; −1.4; 23 |
+| Capsules in the hold: forearm / torso | 201; 8.7 → 190; 7.6 | 55; 7.5 → 52; 6.9 | 214; 8.0 → 202; 9.1 |
+| Capsules in the hold: upper arm / upper arm | 194; 8.9 → 193; 8.4 | 51; 8.5 → 51; 6.7 | 207; 9.0 → 204; 8.9 |
+| Capsules in the hold: forearm / upper arm | 209; 8.0 → 210; 8.0 | 58; 7.7 → 59; 7.8 | 229; 8.0 → 227; 8.0 |
+| Capsules in the hold: thigh / thigh | 138; 13.3 → 145; 13.8 | 32; 11.3 → 37; 13.4 | 121; 13.2 → 142; 13.8 |
+| Capsules in the hold: shin / thigh | 95; 11.3 → 119; 12.0 | 24; 9.7 → 30; 11.6 | 86; 11.2 → 107; 11.8 |
+| Capsules in the hold: shin / shin | 74; 9.8 → 85; 9.9 | 21; 7.9 → 21; 9.6 | 70; 9.6 → 83; 9.7 |
+| Capsules in the hold: foot / foot, foot / shin | 61; 7.8 and 10; 3.4 → 60; 7.7 and 8; 3.8 | 13; 7.1 and 2; 3.1 → 12; 6.2 and 2; 3.6 | 53; 7.6 and 7; 2.7 → 51; 7.6 and 8; 3.5 |
+| Capsules out of the hold: thigh / thigh, shin / thigh, shin / shin | 34; 8.2, 29; 6.4, 25; 8.4 → 36; 10.8, 28; 8.0, 29; 9.9 | 26; 6.4, 10; 4.4, 6; 4.4 → 26; 9.0, 11; 7.0, 7; 9.8 | 32; 7.7, 28; 5.6, 25; 7.0 → 35; 10.5, 27; 7.4, 28; 10.0 |
+| Partner: his free right fingers or palm on her hips (UAP, as she passes his right side) | 74 and 3; 2.5 → 71 and 3; 2.5 | 1; 0.4 → 1; 0.5 | 31; 1.9 (unchanged) |
+| Partner: fingers on the spine, Spine1, Spine2 (the whip, as the hold forms and lets go; UAP 60) | 113, 29, 14; 2.8, 4.3, 0.9 → 111, 30, 12; 2.3, 4.1, 0.9 | 26, 17, 3; 2.1, 3.0, 0.8 → 26, 16, 2; 2.1, 3.0, 0.7 | 92, 25, 3; 2.0, 2.8, 1.3 → 94, 21, 1; 1.7, 2.5, 0.8 |
+| Partner: palms on the spine, Spine1, Spine2 | 2, 10, 11; 1.3, 3.0, 1.5 → 1, 7, 11; 0.4, 2.9, 1.6 | 1, 2, 1; 1.0, 1.2, 0.5 → 1, 3, 0; 1.0, 1.1, — | 3, 5, 10; 1.1, 1.9, 1.5 → 3, 4, 9; 1.1, 1.5, 1.1 |
+| Partner: her forearm on his Spine2 (the left side passes, LSP 20 and 80, count 3.9 to 4.1) | 5; 0.9 → 7; 1.8 | 0 | 3; 2.2 → 3; 2.4 |
+| Partner: into the head | 0 (both rounds) | 0 | 0 |
+
+- **Within about 1 cm, by the median:**
+  - his hand on her back: −0.1 to −0.4 cm (round 8: 0.9 to 1.7 cm off it);
+  - her hand on his arm: 1.4 to 1.5 cm off it. That is slightly more than round 8's 1.2, from the low-pass lag; its
+    deepest went from 4.0 to 5.1 cm to 2.4 to 2.6.
+- **The deepest moments are as the hold forms** (count 2.5): his hand 4.6 to 4.8 cm, while it is still on its way
+  round her side.
+- **His forearm is still in her side,** a median 2.7 to 2.9 cm, at most 4.6 to 6.6 (round 8: 2.9 to 3.2, 5.6 to 7.4).
+  His hand is on her back at the shoulder blade, so his wrist is at her left side and the forearm lies along her
+  flank. Widening the elbow more moved his upper arm away from her hand. Turning it away from her middle sent his
+  upper arm into her head.
+- **The legs pass through each other in the whip's closed turn,** as in every round since the whip was built. The
+  thigh capsules overlap up to 13 to 14 cm (their axes about 1 cm apart) at counts 3.4 to 5.3, and the shins up to 10
+  cm. This round adds a few frames (the hips' new landing height). It is not meant to touch and is the largest overlap
+  left. It needs the whip's footwork itself (open question 19).
+- **His free right hand brushes her hip** as she passes his right side in the underarm pass: fingers 2.5 cm in at
+  UAP 24 count 3.4, and 1.9 to 2.1 cm in two other passes. Not meant to touch; not changed.
+
+**F. No regressions** (scratch solve and final run, round 8 → round 9):
+- `underarm`: 10/10 `under_ok`. His turn lags hers in every pass, as in round 8. Round 8's per-pass table is
+  unchanged to the centimetre and degree: bearing −44 to −50°, offset 0.30 to 0.35 m, wrist crossed 6 to 17 cm and 15
+  to 24 cm over her head top, his turn against her angle, passing 0.42 to 0.49 m, noses, his hand's speed. The
+  exceptions: her arm to his head (below), the hand on 2.0 (+1 cm in two passes) and one pelvis drop (+1 cm, chorus 1
+  beat 76).
+- `closeness`: 0 under 25 cm, noses 36 to 48 cm (unchanged). Her arm to his head is at least 12.7 cm (unchanged
+  minimum). It came nearer in three passes: verse 1 beat 20, 22 → 13 cm; chorus 1 beats 76 and 82, 19 → 15 and
+  22 → 16. Her raised elbow now turns away from her own head.
+- The hand on 2.0: 0 to +10 cm over her head top (unchanged range).
+- Vertical moves over 1.3 m/s: 0. His held hand in the underarm pass, in the world: at most 1.31 m/s (unchanged).
+  The leads' held hands over 1.3 m/s (the faster of the world and his unturned pelvis): 4 → 5. The new one is lead1
+  at UAP 66 count 4.8, 1.31 m/s.
+- `pelvis_drop`, follows, median (max): the underarm pass 5.0 (5.6) → 5.1 (5.6) cm; the tuck 3.7 (5.4) → 3.7 (4.5);
+  the whip 7.7 (9.1) → 7.9 (9.2); the others unchanged.
+- Readable cues: 0 failures; the onset audit: 0 at or below 0 (every span).
+- Tuck turns 92.5 to 99.3% up on 3 (unchanged); her turning rate peaks at 489, 462 and 475°/s (492, 467, 478).
+- No fingers in her head: `partner Head` 0 in every span.
+- Feet planted: at most 0.14, 0.14 and 0.20 mm/s (unchanged). Hips lowered for the legs' reach: at most 9.4, 7.3
+  and 8.8 cm (unchanged). Bodies at their limit: unchanged.
+- Palm gap of the connected hands, p95: 57, 59 and 61 mm → 46, 44 and 45; max 154, 152 and 152 → 128, 109 and 112. Timing: leads −24, −23 and −21 ms, follows +33, +18 and +31 (median, unchanged).
+
+**New costs:**
+- **Hand moves over 1.3 m/s: 24 → 27.** His right hand as the whip's closed hold lets go on about 4.9 (lead3 1.47 and
+  lead5 1.67 m/s), and lead1's held left hand at UAP 66 count 4.8 (1.31). Others came down: lead3 1.69 → 1.50, lead6
+  1.58 → 1.47 and 1.62 → 1.53, lead4 1.52 → 1.48.
+- **Her arm nearer his head** in three passes (13 to 16 cm, above).
+- **A few more frames of legs through legs in the whip** (above).
+
+**Looked at** (`renders/m3/dance/strips/`, round 8 above round 9, every quarter beat):
+- `<span>_<beat>_couple_<side|behind>_r8r9.jpg`: the three underarm passes (verse 1 beat 20, chorus 1 beat 86,
+  rotation 1 beat 60), from 1& to 4&;
+- `verse1_34_couple_<side|overhead>_r8r9.jpg`: the whip with the most jumps in round 8 (lead6 and follow6, 18), from
+  2 to 6;
+- `chorus1_74_couple_head_r8r9.jpg`: follow6's tuck turn, close on her head and raised arm, from 2& to 5&. A new
+  "head" view: 1.15 m off her head across the slot, 25 cm above, following her head.
+- **The underarm passes from behind him:** her free arm. In round 8 it is out at her side from 3& and, by 4&, reaches
+  back from her turned body toward his hips: well clear of her own body, into his. In round 9 it stays folded in
+  front of her through 4&. In chorus 1 beat 86 her raised elbow also sits higher at 4, the forearm framing her head.
+  His raised arm, her path and both turns look the same in both rows.
+- **The whip from the side:** in round 9 his left elbow is out to his side in the closed position from 3& to 4e (the
+  frame's elbow). In round 8 it hung down in front of him. Her steps on 4 look the same at this distance; the 4.5 cm
+  hip drop was one frame.
+- **The tuck turn, close:** from 3& to 4 both rows are the same, the arm straight up beside her head. At 4e and 4& her
+  forearm passes over her head. In round 8 it lies on her hair at 4&. In round 9 it is a little higher and clear of
+  it. In both rows her shirt tears at the raised shoulder (4a) and her neck shows a dark patch (4e): skinning at a
+  raised shoulder, not changed this round (open question 22).
+
+**Builds:** round 8's renders were copied whole to `renders/m3/dance_round8/` (2.1 GB) first. GPU idle (309 MiB) and
+253 GB free before the run.
+- About twenty three-span solves to a scratch folder while building it, and two of round 8's code with the new audit
+  (the "before").
+- The final `bash scripts/m3_dance.sh`: about 1440 s, exit 0. Its `contact_audit` and jumps match the last scratch
+  solve exactly.
+- The strips: round 8's underarm-pass stills are the ones rendered in round 8. Round 8's whip and tuck stills are
+  from round 8's code (the round's commit, extracted). Round 9's are from the final code.
+- `review/m3_dance_signals.png` was redrawn with round 8 as "before".
+
+#### Lead agent's review
+
+- **Looked at** round 8 above round 9:
+  - **The underarm pass, from behind him (verse 1 beat 20):** in round 9 her free left arm stays folded in front of
+    her as she turns by his side, on 3a–4. In round 8 it reached back into his hips.
+  - **Follow6's tuck turn, close on her head (chorus 1 beat 74):** on 4& her raised forearm passes just over her
+    hair. In round 8 it lay on it.
+    - The shirt tear at her raised shoulder and the dark patch on her neck show in both rounds (open question 22).
+  - **The whip (verse 1 beat 34), from the side:** the closed position on 3–4& is a square embrace in both rounds,
+    with the legs merged.
+- **Measured again** on the solved joints, with the same scratch scripts as before:
+  - underarm passes 10/10 under the arm, identical to round 8;
+  - noses at least 36–48 cm apart, and her forearm at least 27–33 cm from his nose;
+  - his held hand 1.15–1.31 m/s in the world;
+  - tuck turns unchanged;
+  - vertical moves at most 1.30 m/s;
+  - every span 0 under 25 cm nose to nose and 0 readable-cue failures.
+  - **Capsules:** `UpperArm/torso` has no overlap in any span (round 8: 7–10 frames, 9–10 cm). `Thigh/Thigh` is still
+    13.4–13.8 cm, the whip's legs.
+  - **Pelvis drop:** the follows' pelvis drop is unchanged. In the tuck turn her head drops a median 8.1 cm (round 8:
+    5.3), because her head now turns before the arms are solved and dips with it; it is not her hips.
+
+  This agrees with the subagent's report.
+- **The mesh contact test:** the subagent's finding that the old test read clear limbs as deep inside matches the
+  close strip. In round 8 follow6's forearm lay on her hair; it did not pass 9 cm into her head.
+- **Accepted:** the subagent's proposals 35–40 (decisions 20).
+- **The agent's answers to the subagent's open questions:**
+  - **19, the whip's legs:** fix them now, with the offset closed position. This is how the whip is danced: she is
+    offset to his right, right hip to right hip, his right leg between hers.
+  - **20, his forearm along her side:** his hand goes further round her back, toward her spine, in that offset hold.
+  - **21, his free hand at her hip:** it stays clear of her.
+  - **22, the shirt tear at a raised shoulder:** a figure fix before M5. Not in this round.
+
+  None of these needs the human's taste.
+- **Sent to the human:** the underarm pass from behind and the tuck turn close up.
+- **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
+- **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round8/`.
+- **Full draft:** with proposals 35–40 and open questions 19–22, in `log/drafts/m3_dance_v2.md` ("Ninth round").

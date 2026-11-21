@@ -1971,6 +1971,20 @@ class Plan:
                 # the tuck turn spread over 4 & 5 the pivot foot on 4 was left 0.5 m behind her hip by 5, human
                 # interventions 10)
                 ts_ = ev.t + PIVOT_AT * min(gap, 0.8)
+                # (round 9: and, like a travelling step, no further on than keeps its reach forward as it lands no
+                # longer than its reach back as it leaves: in the whip's turn in closed position the foot on 4 landed
+                # 0.41 m ahead of her hip, and the legs' reach dropped her hips 7 cm in a frame)
+                X0_ = tr.X(ev.t)
+                X1_ = tr.X(ev.t + gap + 0.1)
+                best_ = None
+                for j_ in range(13):
+                    tc_ = ev.t + (0.30 + 0.025 * j_) * min(gap, 0.8)
+                    Xc_ = tr.X(tc_)
+                    cost_ = max(float(np.linalg.norm(Xc_ - X0_)),
+                                float(np.linalg.norm(X1_ - Xc_)) - TOE_HELP * dims["leg"])
+                    if best_ is None or cost_ < best_[0] - 1e-9:
+                        best_ = (cost_, tc_)
+                ts_ = min(ts_, best_[1])
             else:
                 al = 0.42 if ev.kind in ("step", "pivot") else 0.25
                 ts_ = ev.t + al * min(gap, 0.55)
