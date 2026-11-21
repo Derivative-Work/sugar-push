@@ -776,6 +776,31 @@ def capsules(body, dims):
     return c
 
 
+def seg_closest(p1, q1, p2, q2):
+    """Closest distance between segments p1q1 and p2q2, and the closest points on each: (d, c1, c2)."""
+    d1, d2, r = q1 - p1, q2 - p2, p1 - p2
+    a, e, f = d1 @ d1, d2 @ d2, d2 @ r
+    if a < 1e-12 and e < 1e-12:
+        return float(np.linalg.norm(r)), p1, p2
+    if a < 1e-12:
+        s, t = 0.0, min(max(f / e, 0), 1)
+    else:
+        c = d1 @ r
+        if e < 1e-12:
+            t, s = 0.0, min(max(-c / a, 0), 1)
+        else:
+            b = d1 @ d2
+            den = a * e - b * b
+            s = min(max((b * f - c * e) / den, 0), 1) if den > 1e-12 else 0.0
+            t = (b * s + f) / e
+            if t < 0:
+                t, s = 0.0, min(max(-c / a, 0), 1)
+            elif t > 1:
+                t, s = 1.0, min(max((b - c) / a, 0), 1)
+    c1, c2 = p1 + d1 * s, p2 + d2 * t
+    return float(np.linalg.norm(c1 - c2)), c1, c2
+
+
 def seg_dist(p1, q1, p2, q2):
     """Closest distance between segments p1q1 and p2q2 (numpy 3-vectors)."""
     d1, d2, r = q1 - p1, q2 - p2, p1 - p2

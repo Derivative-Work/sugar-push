@@ -439,3 +439,35 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Ninth round"); production log 18
 - **Also for the tenth round:**
   - the 64 frame jumps left (most as the whip's hold forms and lets go, which the offset hold rework touches);
   - his right hand letting go of her back at 1.47–1.67 m/s.
+
+## 21. 2026-11-20 — M3 dance, tenth round: the whip's offset hold, no leg through a leg; the closed turn's footwork to be rebuilt (agent, from decisions 20; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Tenth round"); production log 19.
+- **The subagent's proposals 41–45 are accepted.**
+  - **41, the whip's offset closed position.** They hold 0.34 m apart, each facing 35° left of the line to the
+    other, and turn round a point between them, 0.12 m from him. She trails the turn, so the offset is a median 23°.
+    He turns to his right from 2, and she turns into the hold from 2.2.
+  - **42, no leg through a leg, as a standing rule.** The partners' thighs and shins stay 4 mm apart: the knees turn
+    away. Their feet stay 9.5 cm apart on the floor in the plan. Thigh, shin and foot overlaps went from up to 13.8 cm
+    to none, except 9 frames of feet in the Follow's whip at 5.5.
+  - **43, his right hand on her left shoulder blade,** 12 cm to her left of her spine. This departs from decisions
+    20, which asked for her spine: there his forearm crossed her back 3.9–5.7 cm in. The shoulder blade is the usual
+    closed hold.
+  - **44, the whip lets go over 5 to 6.4.** His hand comes off her back at no more than 1.01 m/s (was 1.47–1.67).
+  - **45, a lead's free hand keeps 8 cm further from her** than her free hand keeps from him. His fingers are off her
+    hip in the underarm pass.
+- **The agent's answers to the subagent's open questions 23–25.** None is put to the human; these are how the whip
+  is danced.
+  - **23, each right foot between the other's feet:** rebuild the closed turn's footwork in the couple's turning
+    frame, with the 3&4 triple stepped round the turn's centre. As built, his right foot is between hers 24% of the
+    closed turn and hers between his 1%. The legs must stay clear.
+  - **24, his forearm resting about 2.5 cm into her back:** accepted as the hold's pressure, and it must not get
+    worse. Clearing it would need her closer or his elbow higher: a ballroom frame, or no offset.
+  - **25, his left arm in the closed turn:** lowered and bent. The joined hands sit at about her waist to chest
+    height, closer in, as a social whip holds them, not straight out at her shoulder height.
+- **Also for the eleventh round:**
+  - his palm going 5.7–6.2 cm into her back as the hold forms on 2.5;
+  - her fingers up to 3.8 cm into his torso as she lets go;
+  - her left hand dropping off his arm at 1.16 m/s at the end of a whip, to be under about 1 m/s;
+  - the 58 frame jumps (36 in the whip, 21 in the underarm pass).
+- **Still open at the M3 gate:** S2.5's "his lips near her ear" on the offset hold (open question 14), for the human.

@@ -46,7 +46,8 @@ vocabulary only):
 - TUCK  tuck turn ("sugar tuck", 6): a sugar push whose compression on 3 is a tuck; on 4 she turns clockwise under
         his left hand going back to her end.
 - WHIP  basic whip (8): she comes in to his right side, they turn together in closed position on 3&4 (his right
-        hand on her back), she goes back out to the end she came from on 5, 6 and anchors 7&8.
+        hand on her back; offset, right hip to right hip, turning round a point between them), she goes back out
+        to the end she came from on 5, 6 and anchors 7&8.
 - XSP   extended sugar push (8): a triple in the compression (3&4), walk out 5, 6, anchor 7&8.
 - XLSP  extended left side pass (8): the pass on 3&4, two more walking steps (5, 6), a longer anchor (7&8).
 - SPIN  sugar push into a free spin (8): compression and wind-up on 3&4; on 4 he sends her and lets go; she spins
@@ -68,6 +69,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SIM_HZ = 480                 # the physics substep (Hz)
+# a foot on the floor for keeping partners' feet apart (round 10): from FOOT_ANK_M behind its reference point (the
+# ankle) to FOOT_TOE_M ahead (the toe), its ball FOOT_BALL_M ahead; partners' feet FOOT_GAP_M apart (the checks'
+# foot capsules are 4 cm round, so 8 cm, and 1.5 cm to spare)
+FOOT_ANK_M, FOOT_BALL_M, FOOT_TOE_M, FOOT_GAP_M = 0.05, 0.07, 0.15, 0.095
+FOOT_MOVE_MAX, FOOT_BOW_MAX = 0.10, 0.16   # a step moved at most this far, a swing curved at most this far
 PIVOT_AT, PIVOT_W = 0.6, 0.2  # a pivot foot: where on her path while it stands (share of the gap), and its stance share
 KAPPA = 0.08                 # a CoM key sits this long after its step (the weight arrives after the foot)
 # toe-off (round 7): a standing foot whose next step travels lifts its heel about the ball as the body goes on past it,
@@ -163,6 +169,11 @@ def rot2(v, deg):
 
 def yaw_of(v):
     return math.degrees(math.atan2(v[1], v[0]))
+
+
+def dirv(deg):
+    """The unit vector at an angle (degrees) in the pattern's (along, across) frame."""
+    return np.array([math.cos(math.radians(deg)), math.sin(math.radians(deg))])
 
 
 def left_of(yaw):
@@ -631,54 +642,83 @@ def pat_XLSP(G):
                 ("8", "L", "anchor")])
 
 
+# the whip's closed position (round 10, decisions 20): offset, right hip to right hip, turning round a point between
+# them. WHIP_D: pelvis to pelvis; WHIP_RL: his distance from the turn's centre (hers is the rest); WHIP_PSI: each faces
+# this far left of the line to the other, so she is at his front-right and he at hers. In rounds 2 to 9 he turned in
+# place with her square in front of him walking round him 0.37 m out: the legs passed through each other.
+# The feet turn under each body; `Plan._feet_apart` keeps the partners' feet clear. (Each right foot placed 15 cm out to
+# its own right, between the other's feet, swept into the partner's feet as the couple turned on a foot planted for up
+# to a beat: 633 frames of feet within 8 cm before the feet pass and 99 after, against 563 and 4.)
+WHIP_D, WHIP_RL, WHIP_PSI = 0.34, 0.12, 35.0
+
+
 def pat_WHIP(G):
     A = G["A"]
     Lf = -0.05
-    cx, cy, R = 0.18, -0.05, 0.37        # he steps forward into her path on 2: they turn round a point ahead of him
-    th0, th1 = -85.0, -258.0
+    th0, th1 = -85.0, -258.0                  # the line from him to her on 3 (to his right) and on 5 (to his left)
+    L3 = np.array([0.185, 0.08])              # where he is on 3: he steps forward into her path on 2
+    M = L3 + WHIP_RL * dirv(th0)              # the turn's centre, between them
+    RF = WHIP_D - WHIP_RL
 
-    def orb(th):
-        return np.array([cx + R * math.cos(math.radians(th)), cy + R * math.sin(math.radians(th))])
+    def lp(th):
+        return M - WHIP_RL * dirv(th)
 
-    def tang(th):           # clockwise (decreasing angle)
+    def fp(th):
+        return M + RF * dirv(th)
+
+    def cw(th):             # the way round when turning clockwise (decreasing angle), at the far end of the line
         return np.array([math.sin(math.radians(th)), -math.cos(math.radians(th))])
+
+    def off(b):             # the offset in their facings, held through the closed turn
+        return WHIP_PSI * rc((b - 2.2) / 0.8) * (1.0 - rc((b - 5.0) / 0.9))
+
+    def th_at(b):
+        return th0 + (th1 - th0) * (b - 3.0) / 2.0
 
     def fol(b):
         a_, l_, y_ = _fol(b)
-        # closed position is offset (right hip to right hip): both face about 28 degrees left of each other
-        return a_, l_, y_ + 28 * bump(b, 2.5, 5.5, 1.0)
+        return a_, l_, y_ + off(b)
 
     def _fol(b):
         if b < 3.0:
             x = min(max((b - 1.0) / 2.0, 0.0), 1.0)
-            s = trap(x, 0.2, 0.02)              # released from her anchor, walking in at about the orbit's speed
-            p = bez((A, 0.0), (-1, 0), orb(th0), tang(th0), min(max(s, 0), 1))
-            y_ = ramp(b, 1.9, 3.0, 180, th0 + 180)
+            s = trap(x, 0.2, 0.02)              # released from her anchor, walking in at about the turn's speed
+            p = bez((A, 0.0), (-1, 0), fp(th0), cw(th0), min(max(s, 0), 1))
+            # (her turn into the hold after his starts on 2: round 10 moved his to 2.0)
+            y_ = ramp(b, 2.2, 3.0, 180, th0 + 180)
         elif b < 5.0:
-            th = th0 + (th1 - th0) * (b - 3.0) / 2.0
-            p = orb(th)
+            th = th_at(b)
+            p = fp(th)
             y_ = th + 180
         else:
             s = (b - 5.0) / 2.75
             s = 0.4 * min(s, 1) + 0.6 * rc(s)
-            p = bez(orb(th1), tang(th1), (Lf + A, 0.0), (1, 0), min(max(s, 0), 1))
+            p = bez(fp(th1), cw(th1), (Lf + A, 0.0), (1, 0), min(max(s, 0), 1))
             y_ = ramp(b, 5.0, 7.2, th1 + 180, -180)
         return float(p[0]), float(p[1]), y_
 
     def lead(b):
         a_, l_, y_ = _lead(b)
-        return a_, l_, y_ + 28 * bump(b, 2.5, 5.5, 1.0)
+        return a_, l_, y_ + off(b)
 
     def _lead(b):
         rk = min(0.11, G["rock"])
         if b < 1.2:
             return ramp(b, 0.5, 1.2, 0.0, -rk), 0.0, 0
         if b < 3.0:
-            return ramp(b, 1.2, 3.0, -rk, 0.185), ramp(b, 1.2, 3.0, 0.0, -0.045), ramp(b, 1.5, 3.0, 0, th0)
+            # forward into her path, arriving at the turn's own speed and heading (he goes round the centre too)
+            s = trap((b - 1.2) / 1.8, 0.35, 0.02)
+            p = bez((-rk, 0.0), (1, 0), L3, -cw(th0), s)
+            # (his turn to his right from 2, not 1.5: turned early, she came in at his left, round 10)
+            return float(p[0]), float(p[1]), ramp(b, 2.0, 3.0, 0, th0)
         if b < 5.0:
-            th = th0 + (th1 - th0) * (b - 3.0) / 2.0
-            return 0.185 - 0.04 * (b - 3.0), -0.045 + 0.02 * (b - 3.0), th
-        return ramp(b, 5.0, 8.0, 0.105, Lf), ramp(b, 5.0, 7.0, -0.005, 0.0), ramp(b, 5.0, 7.3, th1, -360)
+            th = th_at(b)
+            p = lp(th)
+            return float(p[0]), float(p[1]), th
+        # back to his place in the slot by the anchor, facing down it again
+        s = trap((b - 5.0) / 2.5, 0.02, 0.45)
+        p = bez(lp(th1), -cw(th1), (Lf, 0.0), (-1, 0), s)
+        return float(p[0]), float(p[1]), ramp(b, 5.0, 7.3, th1, -360)
     return dict(
         n=8, switch=False, hands=1, stretch="1", comp="&3", anchor="7",
         lead=keys(lead, 0.75, 8.0), follow=keys(fol, 1.0, 8.0),
@@ -689,7 +729,7 @@ def pat_WHIP(G):
                 ("4", "R", "pivot"), ("5", "L", "pivot"), ("6", "R", "step"), ("7", "L", "anchor"),
                 ("&7", "R", "anchor"), ("8", "L", "anchor")],
         release=[("RL", "0.9", "1.2")],      # his right hand free early, so it can open toward her
-        closed=[("2.0", 0.0), ("2.6", 1.0), ("5.0", 1.0), ("6.0", 0.0)],
+        closed=[("2.0", 0.0), ("2.6", 1.0), ("5.0", 1.0), ("6.4", 0.0)],   # (round 10: let go over 5 to 6.4, not 6)
         open_=ease_keys(0.3, 1.55, 0.0, 1.0, 6) + ease_keys(3.0, 3.8, 1.0, 0.0, 6)[1:])
 
 
@@ -707,7 +747,7 @@ HANDS = {"SP": 2, "LSP": 1, "UAP": 1, "TUCK": 2, "WHIP": 1, "XSP": 2, "XLSP": 1,
 
 class FootKey:
     __slots__ = ("t", "pos", "yaw", "pitch", "kind", "label", "lift", "t_off", "pivot", "yaw_rel", "t_nom",
-                 "role", "plan_t", "fast", "toe")
+                 "role", "plan_t", "fast", "toe", "bow")
 
     def __init__(self, t, pos, yaw, pitch=0.0, kind="step", label="", lift=None):
         self.t, self.pos, self.yaw, self.pitch = float(t), np.array(pos, float), float(yaw), float(pitch)
@@ -719,6 +759,7 @@ class FootKey:
         self.plan_t = None
         self.fast = False
         self.toe = False        # lifts its heel to step off (toe-off) as the body goes on past it
+        self.bow = 0.0          # the swing into it curves this far to the left of its line (m, at the middle)
 
 
 class StepEv:
@@ -797,6 +838,18 @@ class Track:
     def com(self, t):
         return self.X(t)
 
+    def foot_seg(self, foot, t):
+        """The foot on the floor at t, ankle to toe (two xy points), turning about the ball while it pivots as
+        `Dancer.lower` poses it."""
+        ref, yaw, pitch, lift, planted, key = self.foot_at(foot, t)
+        ref = np.asarray(ref, float)
+        if planted and getattr(key, "pivot", False):
+            y0 = float(self.yaw(key.t)[0]) + key.yaw_rel
+            ball = ref + FOOT_BALL_M * fwd_of(y0)
+            ref = ball - FOOT_BALL_M * fwd_of(yaw)
+        f = fwd_of(yaw)
+        return ref - FOOT_ANK_M * f, ref + FOOT_TOE_M * f
+
     def foot_at(self, foot, t):
         """(floor reference point xy, yaw, pitch, lift height, planted, key) of one foot at time t."""
         ks = self.feet[foot]
@@ -824,6 +877,10 @@ class Track:
         h0 = k.lift if k.kind == "kick" else 0.0
         h1 = n.lift if n.kind == "kick" else 0.0
         pos = k.pos + (n.pos - k.pos) * ss
+        if n.bow and d > 1e-6:
+            # round the partner's foot (round 10)
+            dv_ = (n.pos - k.pos) / d
+            pos = pos + np.array([-dv_[1], dv_[0]]) * (n.bow * math.sin(math.pi * s))
         y0 = k.yaw if not k.pivot else float(self.yaw(n.t_off)[0]) + k.yaw_rel
         y1 = n.yaw if not n.pivot else float(self.yaw(n.t)[0]) + n.yaw_rel
         dy = wrap180(y1 - y0)
@@ -1818,6 +1875,95 @@ class Plan:
         for nm, tr in self.tracks.items():
             self._feet(tr)
             self._sway(tr)
+        self._feet_apart()
+
+    def _feet_apart(self):
+        """Partners' feet keep clear of each other (round 10: in the whip's offset closed position each right foot
+        steps between the other's feet while the couple turns, and a foot planted for a beat swept into the
+        partner's as they went round). Each foot is a segment on the floor from the ankle to the toe, turning about
+        the ball while it pivots (`Track.foot_seg`, as the pose does). For every step of either partner while they
+        are near each other, over its swing in and its whole stand, the nearest of the other's feet (planted or
+        swinging): the swing curves to whichever side keeps it clearest, and if the feet still come within
+        FOOT_GAP_M the step moves across the floor away from it by most of what is missing (at most FOOT_MOVE_MAX
+        from where it was planned). Repeated
+        until clear, at most sixteen passes."""
+        def seg2(p1, q1, p2, q2):
+            best = (9.0, None, None)
+            for a_ in np.linspace(0.0, 1.0, 9):
+                x = p1 + (q1 - p1) * a_
+                e = q2 - p2
+                t_ = float(np.clip((x - p2) @ e / max(e @ e, 1e-12), 0.0, 1.0))
+                y = p2 + e * t_
+                d_ = float(np.linalg.norm(x - y))
+                if d_ < best[0]:
+                    best = (d_, x, y)
+            return best
+        pairs = []
+        for tr in self.tracks.values():
+            if tr.role == "follow":
+                for ta, tb, nm in tr.partners:
+                    pairs.append((tr, self.tracks[nm], ta, tb))
+        pos0 = {id(k): k.pos.copy() for tr in self.tracks.values() for F in ("L", "R") for k in tr.feet[F]}
+        for _ in range(16):
+            moved = 0
+            for fo, ld, ta, tb in pairs:
+                for me, other in ((fo, ld), (ld, fo)):
+                    for F in ("L", "R"):
+                        ks = me.feet[F]
+                        for i, k in enumerate(ks):
+                            if k.kind in ("tap", "kick", "start") or not (ta <= k.t < tb):
+                                continue
+                            nx = ks[i + 1] if i + 1 < len(ks) else None
+                            t1 = nx.t_off if nx is not None and nx.t_off is not None else k.t + 0.5
+                            t0 = k.t_off if k.t_off is not None and k.t_off < k.t else k.t
+                            if t0 < k.t - 1e-3 and i > 0:
+                                # the swing into it goes round the partner's feet: the bow (curving it to one
+                                # side) that keeps it furthest from them, small bows preferred
+                                def clear(bw):
+                                    k.bow = bw
+                                    m_ = 9.0
+                                    for tq in np.linspace(t0, k.t, 8):
+                                        if np.linalg.norm(me.X(tq) - other.X(tq)) > 0.8:
+                                            continue
+                                        a0, a1 = me.foot_seg(F, tq)
+                                        for G in ("L", "R"):
+                                            m_ = min(m_, seg2(a0, a1, *other.foot_seg(G, tq))[0])
+                                    return min(m_, FOOT_GAP_M) - 0.05 * abs(bw)
+                                bw0 = k.bow
+                                if clear(bw0) < FOOT_GAP_M - 0.05 * abs(bw0) - 1e-6:
+                                    k.bow = max((float(np.clip(bw0 + db, -FOOT_BOW_MAX, FOOT_BOW_MAX))
+                                                 for db in (0.0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12, -0.16, 0.16)),
+                                                key=lambda bw: (clear(bw), -abs(bw)))
+                                    moved += 1
+                                else:
+                                    k.bow = bw0
+                            worst = None
+                            # (from the swing into it: two feet swinging at once crossed, round 10)
+                            for tq in np.linspace(t0, max(t1, k.t + 1e-3), 10):
+                                if np.linalg.norm(me.X(tq) - other.X(tq)) > 0.8:
+                                    continue
+                                a0, a1 = me.foot_seg(F, tq)
+                                for G in ("L", "R"):
+                                    b0_, b1_ = other.foot_seg(G, tq)
+                                    d_, x, y = seg2(a0, a1, b0_, b1_)
+                                    if d_ < FOOT_GAP_M and (worst is None or d_ < worst[0]):
+                                        v = x - y
+                                        if np.linalg.norm(v) < 1e-4:
+                                            v = me.X(tq) - other.X(tq)
+                                        worst = (d_, v / max(np.linalg.norm(v), 1e-9))
+                            if worst is None:
+                                continue
+                            np_ = k.pos + worst[1] * ((FOOT_GAP_M - worst[0]) * 0.7 + 0.002)
+                            dv_ = np_ - pos0[id(k)]
+                            if np.linalg.norm(dv_) > FOOT_MOVE_MAX:
+                                # (no further than this from where it was planned: moved 20 cm and more, the legs'
+                                # reach took her hips down 14 cm)
+                                np_ = pos0[id(k)] + dv_ * (FOOT_MOVE_MAX / np.linalg.norm(dv_))
+                            if np.linalg.norm(np_ - k.pos) > 1e-4:
+                                k.pos = np_
+                                moved += 1
+            if not moved:
+                break
 
     def _yaw_and_steps(self, tr):
         """Step times: the plan's for leads and anyone walking alone; for a connected follow, the plan plus her
