@@ -211,3 +211,18 @@ Append-only. Every human action: when, what, and why.
     passes that test at the hand end (80–95% along the arm), whichever side of him she is on. The human's note on
     round 4, recorded in human interventions 12, already said the hands stayed over her own head at the end of his arm.
 - **Still open at the M3 gate:** the questions in decisions 9–11 and 13–18.
+
+## 14. 2026-11-20 — M3 gate, the dance's eighth round: much better, keep going
+
+- **Reviewed:** the eighth round (production log 17): the underarm pass from behind him (verse 1 beat 20 and chorus 1
+  beat 86) and from above, round 7 above round 8, and the verse 1 preview, sent to the human's device.
+- **Note** (verbatim): "Much better, keep going"
+- **How the agent reads it:**
+  - The underarm pass as a right side pass under the arm is accepted.
+  - The agent goes on to the next round with the faults it had listed:
+    - her free arm in his body as she finishes her turn;
+    - the frame jumps in the whip;
+    - her own forearm into her own head.
+  - **Her turn's direction (open question 18) was not answered.** The direction as built, to her left, stays, since
+    it is what the human saw and called much better. If the human later says otherwise, it changes.
+- **Still open at the M3 gate:** the questions in decisions 9–11 and 13–19.
