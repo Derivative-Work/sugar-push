@@ -1832,6 +1832,145 @@ solve trees were deleted (the scratchpad went from 964 MB to 84 MB). GPU idle (3
   exactly.
 - `review/m3_dance_signals.png` was redrawn with round 9 as "before".
 
+### Eleventh round: the triple stepped round the couple, his left arm down (decisions 21)
+
+Decisions 21 accepted proposals 41–45 and his hand on her shoulder blade. It answered questions 23–25:
+- rebuild the closed turn's footwork now, with the right feet between;
+- the forearm's ~2.5 cm is the hold's pressure: keep it no worse;
+- lower his left arm.
+
+**A. The closed turn's footwork** (`dance_steps`: `WHIP_STEPS`, `Plan._whip_feet`, `WHIP_TURN_FRONT`; `_feet_apart`).
+- **The triple, 3&4, placed round the couple.** Each step of the triple lands where its foot belongs in the dancer's
+  own frame at the middle of the time it stands (the couple turning under it):
+  - each right foot 19 cm to its own right, between the partner's feet;
+  - each left foot under its hip.
+- The steps of 2 and 5 were placed too at first. Walking in and out, that put her feet half a metre ahead of where she
+  landed them and her hips 1.5 cm lower, so 2 and 5 are left to the walk.
+- **Most of the turn on the triple:** the turn runs 1.8 times its mean speed on 3, easing to 0.2 by 5, so 70% of it is
+  done by 4. The step of 4 stands for a beat, and turning at an even rate the couple went 86° round it, taking it out
+  from between the partner's feet.
+- **The feet pass, wider:**
+  - swings may curve up to 24 cm (was 16);
+  - 32 passes (was 16);
+  - the feet are kept 11 cm apart in the plan (was 9.5; the posed feet are larger than the plan's).
+  - In the plan this left 39 frames of feet within 8 cm, against 129 with round 10's settings.
+- **The knees:** the legs-apart pass runs up to eight times (was four), turning a little more each time.
+
+Each right foot between the other's feet, across the floor, in each dancer's frame, every frame 3 to 5 (`t_whip10b.py`):
+
+| | Round 10 | Round 11 |
+| --- | --- | --- |
+| His right foot between hers | 24% | 60% |
+| Hers between his | 1% | 67% |
+
+Per whip:
+- seven whips: 68 to 85%;
+- verse 1 beat 26: 50 and 70%;
+- about 30%, in three whips where the feet pass moved the right feet apart again:
+  - the Follow's (verse 1 beat 40, lead3 and follow3);
+  - verse 1 beat 34 (lead5 and follow5);
+  - chorus 1 beat 88 (lead3 and follow4).
+
+| Legs, partners, in the whip's hold (frames; deepest, cm) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Thigh / thigh | 0 → 1; 10.5 | 0 | 0 → 1; 2.4 |
+| Shin / thigh, shin / shin | 0 | 0 | 0 |
+| Foot / foot | 9; 7.4 → 4; 6.4 | 0 | 0 → 1; 4.5 |
+| Foot / shin | 1; 3.6 → 2; 3.9 | 0 | 0 → 2; 1.6 |
+| Outside the hold, any | 0 | 0 | 0 |
+
+- **What's left:** the Follow's whip has 4 frames of feet, at most 6.4 cm (round 10: 9 frames, 7.4). One frame of
+  thighs is 10.5 cm deep in verse 1 (lead1 and follow1, WHIP 40, count 3.83): a single frame the knee pass didn't
+  clear.
+- **The offset:** a median 23° (10th to 90th percentile 13 to 32°); 0.34 m apart (unchanged).
+- **Noses:** 33 to 37 cm at the closest in every whip (unchanged). The heads are turned aside as before.
+
+**B. His left arm** (`Floor.solve_frame`: `WHIP_HANDS_FWD`, `WHIP_HANDS_IN`, `WHIP_HANDS_DOWN`).
+- **The joined hands:** 24 cm forward of his left shoulder, 6 cm in toward his middle, 30 cm under her shoulder.
+- **His elbow** is down by his side, a little out and back.
+- **Her right arm** follows the joined hands.
+- **Both bodies kept clear:** the joined hands stay at least 26 cm across the floor from either torso's axis, from as
+  the hold forms to after it lets go (`WHIP_HANDS_CLEAR_M`). Lowered without it, his fingers went 4 cm into her side
+  as she came in.
+
+| His left hand on 3 to 4& (median; 10th to 90th percentile) | Round 10 | Round 11 |
+| --- | --- | --- |
+| Height (m) | 1.24 | 0.97 |
+| Between her pelvis (0) and her shoulders (1) | 0.95 (0.93 to 0.95) | 0.33 (0.32 to 0.36) |
+| His elbow's angle | 33° (18 to 42), folded, out at his side | 100° (77 to 106) |
+
+His turn to his right from 2 and hers from 2.2 are unchanged. Readable cues: 0 failures; onset audit: 0 at or below
+0.
+
+**C. The hold's contacts** (`Floor._round_her`).
+- **His palm as the hold forms:** it goes from his opening hand to her back round her left side, angle and distance
+  about her axis blended, not straight through her. Deepest 6.2, 5.7, 5.7 → 3.7, 2.9, 3.2 cm; median −0.5 to −0.6.
+  Still 2 to 3 cm over the ~1 cm asked: it is the heel of his hand as it turns onto her back at 2.5.
+- **Her fingers on his torso as she lets go** (`partner Spine (finger)`): 99, 12, 92 frames, 3.8, 1.8, 2.0 cm → 73, 0,
+  63 frames, 1.7, —, 1.4 cm. That is under round 9's 2.3.
+- **His forearm on her back:** median +2.5, +2.7, +2.5 → +2.5, +2.5, +2.4 cm. Deepest 5.1, 4.4, 4.7 → 5.4, 4.6, 5.0:
+  0.2 to 0.3 cm deeper at the deepest moment.
+- **Her hand on his arm:** median −1.1 to −1.3 cm, deepest 0.8 to 1.1 (round 10: 1.4 to 2.4).
+
+**D. Her left hand off his arm:** fastest drop 1.16 → 0.99 m/s (chorus 1 beat 88, count 5.6). It lets go over a beat
+(`wf` from 0.32 of the hold's weight, was 0.45).
+
+**E. Frame jumps: 58 → 85** (verse 1 28 → 43, rotation 1 8 → 14, chorus 1 22 → 28). This went the wrong way.
+- **New in the whip:**
+  - her right hand (the joined hand) on 3 to 4.5: 17. Her arm is folded close to her body now, with the hands low and
+    near her;
+  - her left hand on 3 (11) and 5.5 (11).
+- **Unchanged:**
+  - his right hand as the hold forms on 2.5: 12;
+  - the underarm pass: 21.
+- I didn't find the cause of her right hand's jumps in the time I had.
+
+**Hand moves over 1.3 m/s: 20 → 20.** The leads' held hands are at 6 (5 in round 10), the new one his left hand in
+a whip at 3.5 (1.32 m/s).
+
+**F. No regressions:**
+- `under_ok` 10/10, the pass table unchanged. `closeness`: clean. The hand on 2: unchanged.
+- Vertical moves: 0. Held hands: at most 1.32 m/s in the world (one whip, above), 1.42 against his pelvis
+  (unchanged).
+- `pelvis_drop`, the whip's follows (median; max, cm): 5.8; 11.3 / 6.0; 6.0 / 7.3; 9.6 → 5.9; 6.5 / 8.1; 8.1 / 5.5;
+  8.9. Rotation 1's single whip is 2.1 cm deeper by the median, so not within the brief there. The deepest is shallower
+  in two spans. Every other pattern is unchanged.
+- Tucks 92.5 to 99.3% up on 3. Turns peak at 489, 462 and 475°/s.
+- Feet planted: at most 0.14, 0.14 and 0.20 mm/s. Timing: leads −24, −23 and −21 ms, follows +37, +19 and +34 (round 10: +37, +19, +32).
+- `contact_audit`, outside the holds: new, small contacts:
+  - fingers on the partner's left thigh (`partner LeftUpLeg`): 12, 2 and 5 frames, at most 1.6 cm;
+  - a forearm on his lower torso (`partner Spine (forearm)`): 2, 0 and 2 frames, 2.2 cm;
+  - in the hold, his upper arm against her torso (capsules): 2 and 1 frames, 3.2 cm.
+  - Both come from the joined hands, now at their hips' height.
+
+**New costs:**
+- Frame jumps 58 → 85.
+- Rotation 1's whip is 2.1 cm deeper.
+- Small new finger contacts at the thighs.
+- His forearm 0.2 to 0.3 cm deeper at its deepest.
+- The plan takes longer (the feet pass, 32 passes).
+
+**Looked at** (`renders/m3/dance/strips/`, round 10 above round 11):
+- `verse1_40_couple_<side|overhead|behind>_r10r11.jpg`: the Follow's whip, every quarter beat, 1 to 8.
+- `verse1_40_couple_feet_r10r11.jpg`: the feet, low at the side, 2& to 5&. A new "feet" view: 1.7 m across the slot,
+  30 cm up, following their feet.
+
+What they show:
+- **His left arm** is down by his side from 3& to 4&, the joined hands at her waist, his elbow bent. Round 10 had it
+  up and out at her shoulder.
+- **The feet:**
+  - on 3 her feet no longer cross each other (round 10's do);
+  - from 3& to 4& both stand wider, his right foot out to his right;
+  - at 4& his stance is wide, with his knees bent, more than a social whip's;
+  - in this whip (one of the three at about 30%) the right feet sit beside each other more than between.
+
+**Builds:** round 10's renders were copied to `renders/m3/dance_round10/` (2.3 GB) first. Round 10's scratch solves
+were deleted. GPU idle, 248 GB free.
+- Six three-span scratch solves, two run side by side as variants; plan-only trials of the feet.
+- The final `bash scripts/m3_dance.sh`: 1813 s, exit 0. Its `contact_audit` and jumps match the last scratch solve
+  exactly.
+- `review/m3_dance_signals.png` was redrawn with round 10 as "before".
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -2185,6 +2324,20 @@ scratchpad, not kept:
 44. **The whip lets go over 5 to 6.4:** his hand off her back at most 1.01 m/s, her hand off his arm by about 5.8.
 45. **A lead's free hand keeps 8 cm further from her than her free hand does from him** (his fingers).
 
+### Eleventh round (for decisions 22)
+
+46. **The whip's triple stepped round the couple** (`WHIP_STEPS`, `Plan._whip_feet`): each step of 3&4 placed in the
+    dancer's own frame at the middle of its stand. Right feet 19 cm to their own right, between the partner's; left
+    feet under the hip. Most of the turn on the triple (`WHIP_TURN_FRONT` 1.8). As built, each right foot is between
+    the other's feet 60% and 67% of 3 to 5 (round 10: 24% and 1%).
+47. **The feet pass wider:** swings curve up to 24 cm, 32 passes, feet kept 11 cm apart in the plan. The knees' pass
+    runs up to eight times.
+48. **His left arm in the whip's closed turn lowered and bent:** the joined hands between her waist and chest (0.33 of
+    the way from her pelvis to her shoulders), his elbow at about 100° and down. Both bodies kept 26 cm clear of the
+    joined hands across the floor.
+49. **His hand forming the hold goes round her, not through her** (`Floor._round_her`): deepest 3.7 cm (was 6.2).
+50. **Her hand lets go of his arm over a beat:** fastest drop 0.99 m/s.
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
@@ -2271,3 +2424,13 @@ scratchpad, not kept:
 25. (Tenth round) **His left arm in the closed turn** is long and straight out to his left from 3& to 4, the joined hands
     at her shoulder height (round 6's closed position). It reads as a ballroom frame. A social WCS whip usually holds
     them lower and closer, his elbow bent at about waist to chest height. Lower it?
+26. (Eleventh round) **Frame jumps went up, 58 → 85,** mostly her right hand (the joined hand) on 3 to 4.5, now low
+    and close to her with her arm folded. I didn't find the cause in the time I had. Take it next round, or raise the
+    joined hands a little (between her waist and chest at 0.45 rather than 0.33) to unfold her arm?
+27. (Eleventh round) **Three whips still have the right feet between only about 30% of the time** (the Follow's among
+    them), where the feet pass moved them apart. The fix is shorter steps nearer the centre for those couples, or
+    letting the feet touch lightly (a few millimetres). Which do you prefer for the Follow's whip, which the camera sees
+    most?
+28. (Eleventh round) **Rotation 1's whip is 2.1 cm deeper by the median** (8.1 against 6.0, a single instance), past
+    the brief's 1 cm. Accept it with the triple's wider stance, or narrow its right foot there (16 cm was tried: the
+    legs touched more)?

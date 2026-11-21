@@ -68,6 +68,10 @@ def clamp(x, a, b):
 # ---------------------------------------------------------------- one dancer
 
 HAND_TAU_S = 0.035
+# the whip's joined hands in the closed turn (his left, her right): from his left shoulder this far forward, this far
+# in toward his middle, and this far under her shoulder (round 11)
+WHIP_HANDS_FWD, WHIP_HANDS_IN, WHIP_HANDS_DOWN = 0.24, 0.06, 0.30
+WHIP_HANDS_CLEAR_M = 0.26    # and at least this far across the floor from either's torso axis (their fingers)
 CLOSED_HAND_ACROSS = 0.12    # his right hand on her back (the whip's closed hold): this far to her left of her spine
 CLOSED_HAND_ON_ARM = 0.5     # where her left hand rests along his upper arm in the whip's closed hold (shoulder 0)
 LEAD_FREE_CLEAR_EXTRA_M = 0.08  # a lead's free hand keeps this much further from her than free_clear (his fingers)
@@ -534,6 +538,7 @@ class Floor:
         self.closed_hands = set()
         self._pt_prev = {}       # each wrist's last target (t, point): a light low-pass between consecutive frames
         self._parts_cache = {}   # each dancer's body surface (DB.body_parts), for hands resting on a partner
+        self._whip_pairs = None  # (lead, follow) -> the closed hold's weight curve
         self._hold_prev = {}     # her hand's last place on his arm in the closed hold (t, point)
         self._hold_pq = {}       # the point on his arm it rests on (t, point)
         for d in self.dancers.values():
@@ -563,6 +568,8 @@ class Floor:
     # per frame ------------------------------------------------------------
     def solve_frame(self, t, checks=True):
         P, D = self.plan, self.dancers
+        if self._whip_pairs is None:
+            self._whip_pairs = {(L.lead, L.follow): L.w for L in P.links if L.kind == "closed"}
         for d_ in D.values():
             d_.state["arch_hold"] = 0.0
         # connected links, and a closed link whose open arm is coming (his right arm opening toward her before the
@@ -627,14 +634,16 @@ class Floor:
                 pw0_ = self._pose_w(L.w, t)
                 if self._pose_w(L.w, t + 0.05) < pw0_:
                     # letting go, over the whole release (5 to 6.4), not its last 70%: his hand came off her back
-                    # and round her at up to 2.3 m/s (round 10). Her hand leaves his arm sooner, by about 5.8: kept
-                    # on it as she walked away, her arm stretched back to it and the hand shook 3 to 4 cm a frame
+                    # and round her at up to 2.3 m/s (round 10). Her hand leaves his arm sooner, by about 5.9: kept
+                    # on it as she walked away, her arm stretched back to it and the hand shook 3 to 4 cm a frame;
+                    # but not in under a beat (round 11: it dropped 0.30 m at 1.16 m/s)
                     w = DS.smoother(pw0_)
-                    wf_ = DS.smoother((pw0_ - 0.45) / 0.55)
+                    wf_ = DS.smoother((pw0_ - 0.32) / 0.68)
                 else:
                     w = DS.smoother((pw0_ - 0.3) / 0.7)
                     wf_ = w
                 ro = float(np.clip(L.r(t)[0], 0.0, 1.0)) * (1.0 - w)
+                po_at = None
                 if ro > 1e-3:
                     lf, ll = ld.state["f"], ld.state["l"]
                     Sl = ld.body.head("RightArm")
@@ -651,6 +660,7 @@ class Floor:
                     no = (-ll * 0.3 + to * 0.7).normalized()
                     polo = Sl - ll * 0.3 - Z * 0.25
                     tg.setdefault((L.lead, "Right"), []).append((ro, Po, yo, no, polo))
+                    po_at = (len(tg[(L.lead, "Right")]) - 1, Po, ro)
                     # her left hand comes up toward his right shoulder with it, so it has little rising left to do
                     # when the closed position takes it to his arm
                     Sfl = fd.body.head("LeftArm")
@@ -705,6 +715,13 @@ class Floor:
                         Pl = tgt
                     else:
                         Pf = tgt
+                if po_at is not None:
+                    # from his opening hand to her back round her left side, not through her (round 11: his palm went
+                    # 6 cm into her back as the hold formed, the two places mixed straight)
+                    i_, Po_, ro_ = po_at
+                    Pl = self._round_her(Po_, Pl, w / max(w + ro_, 1e-6), fd)
+                    e_ = tg[(L.lead, "Right")][i_]
+                    tg[(L.lead, "Right")][i_] = (e_[0], Pl.copy()) + tuple(e_[2:])
                 tg.setdefault((L.lead, "Right"), []).append((w, Pl, yl, nl, poll))
                 if wf_ > 1e-6:
                     tg.setdefault((L.follow, "Left"), []).append((wf_, Pf, yf, nf, polf))
@@ -750,10 +767,26 @@ class Floor:
                         C = C - perp.normalized() * min(Bc["two_hand_inset"], perp.length) * two
             cw = closed_w.get((L.lead, L.follow), 0.0) if L.lside == "Left" else 0.0
             if cw > 0:
-                # closed position: the joined hands (his left, her right) up at her shoulder, out to his left
-                Cc = (Sl + Sf) / 2 + ld.state["l"] * 0.12
-                Cc.z = Sf.z - 0.02
+                # closed position: the joined hands (his left, her right) low and in front of him, between her waist
+                # and chest, his elbow bent and down, as a social whip holds them (round 11, decisions 22; rounds 6
+                # to 10 had them up at her shoulder and out to his left, a ballroom frame)
+                Cc = Sl + ld.state["f"] * WHIP_HANDS_FWD - ld.state["l"] * WHIP_HANDS_IN
+                Cc.z = Sf.z - WHIP_HANDS_DOWN
                 C = C.lerp(Cc, cw)
+            if L.lside == "Left" and (L.lead, L.follow) in self._whip_pairs:
+                # the whip's joined hands keep clear of both bodies, from as the hold forms to after it lets go, so
+                # neither's fingers go into the other (round 11: lowered, his fingers went 4 cm into her side as she
+                # came in, hers into his as she left)
+                wj = DS.smoother(max(self._pose_w(self._whip_pairs[(L.lead, L.follow)], t + dt_)
+                                     for dt_ in (-1.0, -0.5, 0.0, 0.5)))
+                if wj > 0:
+                    for bd_ in (ld.body, fd.body):
+                        a0_, a1_ = bd_.head("Hips"), bd_.head("Neck")
+                        ax_ = a1_ - a0_
+                        q_ = a0_ + ax_ * max(0.0, min(1.0, (C - a0_).dot(ax_) / max(ax_.length_squared, 1e-9)))
+                        dh_ = Vector((C.x - q_.x, C.y - q_.y, 0.0))
+                        if 1e-4 < dh_.length < WHIP_HANDS_CLEAR_M:
+                            C = C + dh_.normalized() * ((WHIP_HANDS_CLEAR_M - dh_.length) * wj)
             tk = float(np.clip(L.tk(t)[0], 0.0, 1.0)) if hasattr(L, "tk") else 0.0
             if tk > 0:
                 # the tuck: his left hand draws her right hand across, toward her left hip and a little in front of
@@ -879,8 +912,9 @@ class Floor:
             if cw > 0:
                 # in the whip's closed position the joined hands are low in front of his chest, on the line from his
                 # shoulder through the elbow's pole (down and toward her): the elbow's side was undefined and it went
-                # 40 cm across in a frame (round 9). His elbow out to his side and a little back, the frame's elbow
-                poll = poll.lerp(Sl + ld.state["l"] * sgl * 0.35 - ld.state["f"] * 0.12 - Z * 0.15, cw)
+                # 40 cm across in a frame (round 9). His elbow down by his side, a little out and back (round 11:
+                # out to his side at shoulder height, the frame's elbow, was a ballroom frame)
+                poll = poll.lerp(Sl + ld.state["l"] * sgl * 0.14 - ld.state["f"] * 0.06 - Z * 0.40, cw)
             polf = Sf + fd.state["l"] * sgf * (0.22 + 0.1 * r) - Z * (0.35 - 0.45 * r) - dvec * (0.12 - 0.12 * r)
             if ar > 0:
                 # under the arch her raised elbow points ahead of her and up, not out to her side: that side is his,
@@ -1034,10 +1068,11 @@ class Floor:
     def _legs_apart(self, a, b):
         """A partner's legs don't pass through each other's (round 10): where a thigh or shin of one comes within
         LEG_CLEAR_M of one of the other's (capsules, dance_body's radii), both knees turn about their hip-to-ankle
-        lines away from the other leg, by as much as they are in, the feet staying put. Run until clear or four
-        times. Shins near the ankles, and the feet, can't be cleared this way: the steps must keep them apart."""
+        lines away from the other leg, by as much as they are in, the feet staying put. Run until clear or eight
+        times (round 11: four left thighs 7 cm into each other in the triple). Shins near the ankles, and the feet,
+        can't be cleared this way: the steps must keep them apart."""
         segs = (("Thigh", "UpLeg", "Leg", 0.07), ("Shin", "Leg", "Foot", 0.05))
-        for k_ in range(4):
+        for k_ in range(8):
             worst = []
             for sa in ("Left", "Right"):
                 for sb in ("Left", "Right"):
@@ -1053,7 +1088,7 @@ class Floor:
                 return
             moved = set()
             for need, sa, sb, qa, qb in sorted(worst, key=lambda x: -x[0]):
-                g = min(1.0, need / 0.06) * 0.6
+                g = min(1.0, need / 0.05) * 0.8
                 if (qa - qb).length < 1e-3:
                     # (crossing: apart across the floor, from one pelvis to the other)
                     pa_, pb_ = a.body.head("Hips"), b.body.head("Hips")
@@ -1127,6 +1162,28 @@ class Floor:
             pv = self._pt_prev.get(kf)
             if pv is not None:
                 self._pt_prev[kf] = (pv[0], P1.copy())
+
+    @staticmethod
+    def _round_her(P0, P1, a, fd):
+        """The point a (0..1) of the way from P0 to P1 going round the dancer fd's torso axis (angle and distance about
+        it, and height, blended), not straight through her."""
+        a0, a1 = fd.body.head("Hips"), fd.body.head("Neck")
+        ax = a1 - a0
+
+        def foot(X):
+            u_ = max(0.0, min(1.0, (X - a0).dot(ax) / max(ax.length_squared, 1e-9)))
+            q_ = a0 + ax * u_
+            return q_, Vector((X.x - q_.x, X.y - q_.y, 0.0))
+        q0, d0 = foot(P0)
+        q1, d1 = foot(P1)
+        if d0.length < 0.03 or d1.length < 0.03:
+            return P0.lerp(P1, a)
+        ang = math.atan2(d0.x * d1.y - d0.y * d1.x, d0.dot(d1))
+        ca, sa = math.cos(ang * a), math.sin(ang * a)
+        dn = d0.normalized()
+        dr = Vector((ca * dn.x - sa * dn.y, sa * dn.x + ca * dn.y, 0.0)) * (d0.length + (d1.length - d0.length) * a)
+        qq = q0.lerp(q1, a)
+        return Vector((qq.x + dr.x, qq.y + dr.y, P0.z + (P1.z - P0.z) * a))
 
     def _surface(self, name, P, bones):
         """The nearest point of the dancer's body surface (the meshes at rest riding their bones) to P among the given

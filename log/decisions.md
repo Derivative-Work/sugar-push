@@ -471,3 +471,34 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Tenth round"); production log 19
   - her left hand dropping off his arm at 1.16 m/s at the end of a whip, to be under about 1 m/s;
   - the 58 frame jumps (36 in the whip, 21 in the underarm pass).
 - **Still open at the M3 gate:** S2.5's "his lips near her ear" on the offset hold (open question 14), for the human.
+
+## 22. 2026-11-20 — M3 dance, eleventh round: the whip's triple stepped round the couple, his left arm down; frame jumps and one anchor sent back (agent, from decisions 21; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Eleventh round"); production log 20.
+- **The subagent's proposals 46–50 are accepted.**
+  - **46, the whip's triple stepped round the couple.** Each step of 3&4 lands in the dancer's own frame at the
+    middle of its stand: right feet 19 cm to their own right, between the partner's, and left feet under the hip.
+    Most of the turn is on the triple. Each right foot is between the other's feet 60% and 67% of 3 to 5 (was 24% and
+    1%).
+  - **47, a wider feet pass:** swings curve up to 24 cm, the feet are kept 11 cm apart in the plan, and the knees'
+    pass runs up to eight times.
+  - **48, his left arm lowered and bent in the closed turn.** The joined hands sit between her waist and chest, and
+    may rise to about 0.45 of the way from her pelvis to her shoulders. His elbow is bent at about 100° and down.
+  - **49, his hand goes round her to form the hold,** not through her. It now goes at most 3.7 cm in, against 6.2.
+  - **50, her hand lets go of his arm over a beat,** at no more than 0.99 m/s.
+- **Sent back for the twelfth round:**
+  - frame jumps up from 58 to 85: 17 new ones in the joined hand on 3–4.5, cause not found;
+  - rotation 1's whip anchor 2.1 cm deeper (8.1 cm at 7.16);
+  - one held hand at 1.32 m/s;
+  - new small contacts outside the holds (fingers on a thigh, a forearm on his lower torso), at most 2.2 cm.
+- **Not met yet:**
+  - his palm forming the hold, 3–4 cm in against about 1;
+  - one frame of thigh in thigh, 10.5 cm.
+- **The agent's answers to the subagent's open questions 26–28.** None is put to the human.
+  - **26:** find the cause of the new jumps. Raising the joined hands may help, but doesn't stand in for the cause.
+  - **27, the three whips with the right feet between only about 30% of the time** (the Follow's among them): shorter
+    steps nearer the centre. Feet that touch by a few millimetres are acceptable where that can't be done. Feet that
+    pass through each other are not.
+  - **28, rotation 1's anchor:** not accepted. It is at the anchor after the walk out, not in the triple.
+- **Also for the twelfth round:** his wide, bent-kneed stance on 4& narrowed to a social whip's, and his knees not
+  coming in on 5e–5&.

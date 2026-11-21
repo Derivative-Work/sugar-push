@@ -71,9 +71,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SIM_HZ = 480                 # the physics substep (Hz)
 # a foot on the floor for keeping partners' feet apart (round 10): from FOOT_ANK_M behind its reference point (the
 # ankle) to FOOT_TOE_M ahead (the toe), its ball FOOT_BALL_M ahead; partners' feet FOOT_GAP_M apart (the checks'
-# foot capsules are 4 cm round, so 8 cm, and 1.5 cm to spare)
-FOOT_ANK_M, FOOT_BALL_M, FOOT_TOE_M, FOOT_GAP_M = 0.05, 0.07, 0.15, 0.095
-FOOT_MOVE_MAX, FOOT_BOW_MAX = 0.10, 0.16   # a step moved at most this far, a swing curved at most this far
+# foot capsules are 4 cm round, so 8 cm, and 3 cm to spare)
+FOOT_ANK_M, FOOT_BALL_M, FOOT_TOE_M, FOOT_GAP_M = 0.05, 0.07, 0.15, 0.11
+# a step moved at most this far, a swing curved at most this far (round 11: 0.16, the closed turn's triple placed round
+# the couple left 129 frames of feet within 8 cm in the plan; with 0.24 and twice the passes, 39)
+FOOT_MOVE_MAX, FOOT_BOW_MAX = 0.10, 0.24
+FOOT_PASSES = 32
 PIVOT_AT, PIVOT_W = 0.6, 0.2  # a pivot foot: where on her path while it stands (share of the gap), and its stance share
 KAPPA = 0.08                 # a CoM key sits this long after its step (the weight arrives after the foot)
 # toe-off (round 7): a standing foot whose next step travels lifts its heel about the ball as the body goes on past it,
@@ -650,6 +653,13 @@ def pat_XLSP(G):
 # its own right, between the other's feet, swept into the partner's feet as the couple turned on a foot planted for up
 # to a beat: 633 frames of feet within 8 cm before the feet pass and 99 after, against 563 and 4.)
 WHIP_D, WHIP_RL, WHIP_PSI = 0.34, 0.12, 35.0
+WHIP_TURN_FRONT = 1.8        # the turn's speed on 3 against its mean (it eases to 2 - this by 5): 70% of it by 4
+# the closed turn's triple, 3&4 (round 11), by role and count: where the foot lands in the dancer's own frame at the
+# middle of its stand (forward, left; m). Each right foot between the partner's feet (19 cm to its own right), each
+# left foot under its hip. (The steps of 2 and 5 too put her feet half a metre ahead of where she landed them, walking
+# in and out, and her hips 1.5 cm lower.)
+WHIP_STEPS = {("lead", "3"): (0.0, 0.09), ("lead", "&3"): (0.0, -0.19), ("lead", "4"): (0.0, 0.09),
+              ("follow", "3"): (0.0, -0.19), ("follow", "&3"): (0.0, 0.09), ("follow", "4"): (0.0, -0.19)}
 
 
 def pat_WHIP(G):
@@ -673,7 +683,10 @@ def pat_WHIP(G):
         return WHIP_PSI * rc((b - 2.2) / 0.8) * (1.0 - rc((b - 5.0) / 0.9))
 
     def th_at(b):
-        return th0 + (th1 - th0) * (b - 3.0) / 2.0
+        # most of the turn on the triple, 3&4, less while the step of 4 stands to 5 (round 11: a foot planted
+        # between the partner's for a beat while the couple turned 86 degrees went out from between them)
+        x = (b - 3.0) / 2.0
+        return th0 + (th1 - th0) * (WHIP_TURN_FRONT * x - (WHIP_TURN_FRONT - 1.0) * x * x)
 
     def fol(b):
         a_, l_, y_ = _fol(b)
@@ -1875,7 +1888,36 @@ class Plan:
         for nm, tr in self.tracks.items():
             self._feet(tr)
             self._sway(tr)
+        self._whip_feet()
         self._feet_apart()
+
+    def _whip_feet(self):
+        """The whip's closed turn stepped round the couple (round 11, decisions 22): each step from his 2 and her 2
+        to 5 lands where its foot belongs in the dancer's own frame at the middle of the time it stands (the couple
+        turning under it), WHIP_STEPS: right hip to right hip, his right foot between hers and hers between his, as
+        the whip is danced; `_feet_apart` then keeps them from touching."""
+        for fo in self.tracks.values():
+            if fo.role != "follow":
+                continue
+            for b0, name, n in fo.patterns:
+                if name != "WHIP":
+                    continue
+                t_lo, t_hi = self.T(b0 + 0.6), self.T(b0 + 4.4)
+                ld = next((self.tracks[nm] for ta, tb, nm in fo.partners if ta <= self.T(b0 + 2) < tb), None)
+                if ld is None:
+                    continue
+                for tr in (fo, ld):
+                    for F in ("L", "R"):
+                        ks = tr.feet[F]
+                        for i, k in enumerate(ks):
+                            off = WHIP_STEPS.get((tr.role, k.label))
+                            if not (t_lo <= k.t <= t_hi) or off is None or k.kind in ("tap", "kick", "start"):
+                                continue
+                            nx = ks[i + 1] if i + 1 < len(ks) else None
+                            t1 = nx.t_off if nx is not None and nx.t_off is not None else k.t + 0.4
+                            tm = 0.5 * (k.t + max(t1, k.t))
+                            yaw = float(tr.yaw(tm)[0])
+                            k.pos = tr.X(tm) + off[0] * fwd_of(yaw) + off[1] * left_of(yaw)
 
     def _feet_apart(self):
         """Partners' feet keep clear of each other (round 10: in the whip's offset closed position each right foot
@@ -1886,7 +1928,7 @@ class Plan:
         swinging): the swing curves to whichever side keeps it clearest, and if the feet still come within
         FOOT_GAP_M the step moves across the floor away from it by most of what is missing (at most FOOT_MOVE_MAX
         from where it was planned). Repeated
-        until clear, at most sixteen passes."""
+        until clear, at most FOOT_PASSES passes."""
         def seg2(p1, q1, p2, q2):
             best = (9.0, None, None)
             for a_ in np.linspace(0.0, 1.0, 9):
@@ -1904,7 +1946,7 @@ class Plan:
                 for ta, tb, nm in tr.partners:
                     pairs.append((tr, self.tracks[nm], ta, tb))
         pos0 = {id(k): k.pos.copy() for tr in self.tracks.values() for F in ("L", "R") for k in tr.feet[F]}
-        for _ in range(16):
+        for _ in range(FOOT_PASSES):
             moved = 0
             for fo, ld, ta, tb in pairs:
                 for me, other in ((fo, ld), (ld, fo)):
