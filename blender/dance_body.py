@@ -133,6 +133,7 @@ def flex_matrix(side, finger, deg):
 # at most TWIST_MAX from the rig's rest, so the palm's facing comes from the forearm, not a twisted wrist.
 WRIST = {"flex": 25.0, "ext": 25.0, "uln": 15.0, "rad": 10.0}
 TWIST_MAX = 175.0
+TWIST_STEP = 24.0            # the most a forearm's twist changes from one frame to the next (degrees; 720 deg/s)
 
 
 class Body:
@@ -160,6 +161,8 @@ class Body:
     def reset(self, to=None):
         self.basis = dict(to if to is not None else self.base)
         self.memo = {}
+        # each forearm's twist as the last frame left it (`hand_to`)
+        self.twist_last = dict(getattr(self, "twist_now", {}))
 
     def keep(self):
         self.base = dict(self.basis)
@@ -358,7 +361,19 @@ class Body:
                 if p0.cross(p1).dot(a) < 0:
                     ang = -ang
                 cur = self.forearm_twist(side)
-                new = max(-tmax, min(tmax, cur + ang))
+                tgt = cur + ang
+                prev = getattr(self, "twist_last", {}).get(side)
+                if prev is not None:
+                    # the same palm direction the nearer way round from where the forearm was, and no faster than a
+                    # forearm turns: a palm direction passing behind the forearm flipped the twist from one end of
+                    # its range to the other in a frame, and the wrist with it (round 12: his hand coming onto her
+                    # back, 3 to 5 cm jumps)
+                    dt_ = (tgt - prev + 180.0) % 360.0 - 180.0
+                    tgt = prev + max(-TWIST_STEP, min(TWIST_STEP, dt_))
+                new = max(-tmax, min(tmax, tgt))
+                if not hasattr(self, "twist_now"):
+                    self.twist_now = {}
+                self.twist_now[side] = new
                 self.basis[fa] = self.basis[fa] @ Matrix.Rotation(math.radians(new - cur), 4, "Y")
                 self._dirty(fa)
         y0, n0, t0, R0 = self.neutral(side)

@@ -502,3 +502,28 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Eleventh round"); production log
   - **28, rotation 1's anchor:** not accepted. It is at the anchor after the walk out, not in the triple.
 - **Also for the twelfth round:** his wide, bent-kneed stance on 4& narrowed to a social whip's, and his knees not
   coming in on 5e–5&.
+
+## 23. 2026-11-21 — M3 dance, twelfth round: hand jumps halved; her raised elbow's snap and the bowed knees sent back (agent, from decisions 22; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Twelfth round"); production log 21.
+- **The subagent's proposals 51–56 are accepted.**
+  - **51, the arms' frame-to-frame causes fixed at the source:** damped palm passes, a limit on the forearm's twist per
+    frame, her whip elbow's pole, and his palm's direction. Hand jumps went from 85 to 40.
+  - **52, corrections onto her back low-passed in her chest's frame.** His palm goes at most 0.7–1.4 cm in.
+  - **53, the knees' turns planned over the whole span.** Knee jumps over 6 cm, every dancer: 989 → 213.
+  - **54, the whip's footwork searched per whip.** No foot passes through a foot, and each right foot is between the
+    other's 70% and 84% of 3 to 5.
+  - **55, the joined hands in the whip at 0.46** of the way from her pelvis to her shoulders, at most 1.24 m/s in the
+    world.
+  - **56, the underarm pass's arch height low-passed.**
+- **Sent back for the thirteenth round:**
+  - **Her raised elbow snaps across her head in one frame.** There are 23 jumps over 10 cm, up to 36.5 cm, in the tuck
+    turns and underarm passes. This was found in the agent's review; the standing jump check watched only the wrists.
+  - **The bowed knees** on 3& (hers), 5–5e (hers) and 5& (his), to be fixed by where the feet land.
+- **The agent's answers to the subagent's open questions 29–33.** None is put to the human.
+  - **29, the bowed knees:** not accepted (above).
+  - **30, rotation 1's anchor at 3.4 cm:** accepted.
+  - **31, the held hand at 1.55 m/s against his pelvis, 1.22 in the world:** accepted for now.
+  - **32, limb jumps as a standing check:** yes, for elbows, knees and ankles, with ankle landings counted apart.
+  - **33:** solve a few frames ahead of each span.
+- **Standing rule added:** frame-to-frame continuity is checked on every limb joint, not only the hands.
