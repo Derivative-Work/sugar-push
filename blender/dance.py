@@ -198,10 +198,7 @@ class Dancer:
                 a = (a + 180) % 360 - 180
                 yr = (float(tr.yaw(t + 0.02)[0]) - float(tr.yaw(t - 0.02)[0])) / 0.04
                 fade = (1 - smooth01((abs(a) - 90) / 60)) * (1 - smooth01((abs(yr) - 90) / 210))
-                # turning his side to her path under the arch, his chest goes round with his hips, not back toward
-                # her (it held his left shoulder 25 degrees short of her path)
-                aw = max([float(np.clip(L_.ar(t)[0], 0.0, 1.0)) for L_ in getattr(self, "arch_links", [])] or [0.0])
-                tw = clamp(a, -50, 50) * 0.45 * fade * (1.0 - aw) * partner_w
+                tw = clamp(a, -50, 50) * 0.45 * fade * partner_w
         # the chest turned against the hips on purpose: his frame in a tuck, her upper body's wind-up
         fr = float(tr.frame(t)[0]) if hasattr(tr, "frame") else 0.0
         for b, kl, kt in (("Spine", 0.3, 0.3), ("Spine1", 0.35, 0.35), ("Spine2", 0.35, 0.35)):
@@ -257,7 +254,7 @@ class Dancer:
             # her turning speed averaged over most of a second, so the arm comes in and goes out unhurried
             tr_ = self.track
             yr = abs(float(tr_.yaw(t + 0.6)[0]) - float(tr_.yaw(t - 0.6)[0])) / 1.2
-            ease = ease * (1.0 - DS.smoother((yr - 80.0) / 220.0))
+            ease = ease * (1.0 - DS.smoother((yr - 80.0) / 220.0)) * (1.0 - self.state.get("arch_hold", 0.0))
             if style == "sweep" and amt > 0 and ease > 0:
                 hgt = -0.24 + 0.16 * min(1.0, amt)
                 P1 = S + sg * 0.36 * l + 0.20 * f + hgt * Z
@@ -409,8 +406,6 @@ class Floor:
             rig.name = f"{c.name}_rig"
             c["dance_role"], c["dance_name"], c["dance_label"] = tr.role, name, nm
             self.dancers[name] = Dancer(name, tr, c, rig, cfg, dims[tr.person])
-            # the underarm pass's arch: he turns his chest with his hips there (it opens the way)
-            self.dancers[name].arch_links = [L for L in self.plan.links if L.lead == name and hasattr(L, "ar")]
         for p, (c, rig) in tmp.items():
             if not any(d.track.person == p for d in self.dancers.values()):
                 for o in list(c.objects):
@@ -448,6 +443,8 @@ class Floor:
     # per frame ------------------------------------------------------------
     def solve_frame(self, t, checks=True):
         P, D = self.plan, self.dancers
+        for d_ in D.values():
+            d_.state["arch_hold"] = 0.0
         # connected links, and a closed link whose open arm is coming (his right arm opening toward her before the
         # closed position takes hold)
         links = [L for L in P.links if L.lead in D and L.follow in D and
@@ -625,6 +622,12 @@ class Floor:
             if ar0 > 0:
                 arch_w[L.lead] = max(arch_w.get(L.lead, 0.0), ar0)
                 arch_w[L.follow] = max(arch_w.get(L.follow, 0.0), ar0)
+            if hasattr(L, "ar"):
+                # her free arm stays in through the underarm pass and its turn, held a little after the arch lets go
+                # (round 8: turning to her left past his right side, her free arm swept out through him)
+                ah_ = max(ar0, float(np.clip(L.ar(t - 0.6)[0], 0.0, 1.0)))
+                if ah_ > 0:
+                    D[L.follow].state["arch_hold"] = max(D[L.follow].state.get("arch_hold", 0.0), ah_)
             if r > 0:
                 top = fd.body.tail("Head")
                 hc = fd.body.mid("Head")
@@ -635,28 +638,28 @@ class Floor:
                 zr = max(top.z + 0.11, Sl.z + 0.32, fd.dims["height"] + 0.06)
                 Cr = Vector((hc.x + k * (Sl.x - hc.x), hc.y + k * (Sl.y - hc.y), zr)) + tuck_off
                 if ar > 0:
-                    # the underarm pass's arch (round 6): he has turned his left side to her path and stepped out, so
-                    # she passes his side about 0.4 m off his line; the joined hands travel over her head, a little
-                    # beyond it (6 cm, away from him) and up to 15 cm ahead of it until she reaches his shoulder, above
-                    # his own head height where both arms reach, his elbow up: as her head passes his shoulder it goes
-                    # under his arm, between the shoulder and the hands (round 5 held the hands at a gate by his
-                    # shoulder 32 cm beyond her path, which drew her face into his; human interventions 12, decisions
-                    # 16)
+                    # the underarm pass's arch (round 8, human interventions 13): he keeps facing her and she passes
+                    # his RIGHT side, so the joined hands carried over her head, just on his side of it (2 cm toward
+                    # him) and up to 15 cm ahead of it until she is level with him, put his raised left arm across his
+                    # own midline above his head to his right, elbow up; she goes under it by his right shoulder.
+                    # Above his own standing height where both arms reach, and 16 cm over her head (his wrist clears
+                    # her head top by 10). Rounds 6 and 7 carried the hands 6 cm beyond her head with him turned side
+                    # on: she was on his left, under his hand at the end of an arm out like a flagpole
                     v = P.tracks[L.follow].Vs(t)
                     vv = Vector((float(v[0]), float(v[1]), 0.0))
                     vh = vv.normalized() if vv.length > 0.15 else fd.state["f"].copy()
-                    away = Vector((-vh.y, vh.x, 0.0))
-                    if away.dot(Vector((hc.x - Sl.x, hc.y - Sl.y, 0.0))) < 0:
-                        away = -away
-                    ah_ = Vector((Sl.x - hc.x, Sl.y - hc.y, 0.0)).dot(vh)
-                    Cg = Vector((hc.x, hc.y, 0.0)) + away * 0.06 + vh * (ARCH_LEAD_M * DS.smoother(ah_ / ARCH_LEAD_M))
-                    Cg.z = max(ld.dims["height"] + 0.03, top.z + 0.14)
+                    tow = Vector((ld.state["pel"].x - hc.x, ld.state["pel"].y - hc.y, 0.0))
+                    tow = tow - vh * tow.dot(vh)
+                    tow = tow.normalized() if tow.length > 1e-6 else Vector((0.0, 0.0, 0.0))
+                    ah_ = Vector((ld.state["pel"].x - hc.x, ld.state["pel"].y - hc.y, 0.0)).dot(vh)
+                    Cg = Vector((hc.x, hc.y, 0.0)) + tow * 0.02 + vh * (ARCH_LEAD_M * DS.smoother(ah_ / ARCH_LEAD_M))
+                    Cg.z = max(ld.dims["height"] + 0.03, top.z + 0.16)
                     # no higher than both arms reach over that spot (her shoulder drops as she steps): lower, rather
                     # than drawn back toward him, down to 10 cm over her head
                     kc_ = Bc["reach_clamp"] * 0.995
                     zl = Sl.z + math.sqrt(max((kc_ * Rl) ** 2 - (Cg.x - Sl.x) ** 2 - (Cg.y - Sl.y) ** 2, 0.0))
                     zf = Sf.z + math.sqrt(max((kc_ * Rf) ** 2 - (Cg.x - Sf.x) ** 2 - (Cg.y - Sf.y) ** 2, 0.0))
-                    Cg.z = max(min(Cg.z, zl, zf), top.z + 0.10)
+                    Cg.z = max(min(Cg.z, zl, zf), top.z + 0.12)
                     Cr = Cr.lerp(Cg, ar)
                 C = C.lerp(Cr, r)
             # within both arms' reach: a raised hand points toward her head as far as his arm goes while she is
@@ -720,6 +723,11 @@ class Floor:
                 # the arch: his elbow up and out over her path
                 poll = poll.lerp(Sl + Z * 0.45 + (C - Sl).normalized() * 0.25, ar)
             polf = Sf + fd.state["l"] * sgf * (0.22 + 0.1 * r) - Z * (0.35 - 0.45 * r) - dvec * (0.12 - 0.12 * r)
+            if ar > 0:
+                # under the arch her raised elbow points ahead of her and up, not out to her side: that side is his,
+                # and her elbow came within 8 cm of the equal-height lead's face as she passed his right shoulder
+                # (round 8)
+                polf = polf.lerp(Sf + fd.state["f"] * 0.3 + Z * 0.35, ar)
 
             tg.setdefault((L.lead, L.lside), []).append((w, Pl, yl, nl, poll))
             tg.setdefault((L.follow, L.fside), []).append((w, Pf, yf, nf, polf))
@@ -817,15 +825,19 @@ class Floor:
             aw = arch_w.get(name, 0.0)
             if aw > 0:
                 # passing under the arm, both look along their own paths, not at each other: she where she is
-                # walking, he where he is facing
+                # walking, he to his left of where he faces and a little up, his face out of her way as she passes
+                # his right shoulder under his arm (round 8)
                 fwd = d.state["f"]
+                if d.role == "lead":
+                    fwd = (d.state["f"] * 0.71 + d.state["l"] * 0.71).normalized()
                 if d.role == "follow":
                     v_ = P.tracks[name].Vs(t)
                     vv_ = Vector((float(v_[0]), float(v_[1]), 0.0))
                     if vv_.length > 0.2:
                         fwd = vv_.normalized()
                 eye = d.body.mid("Head")
-                tgt = tgt.lerp(Vector((eye.x + fwd.x * 3.0, eye.y + fwd.y * 3.0, eye.z)), aw)
+                up_ = 0.6 if d.role == "lead" else 0.0
+                tgt = tgt.lerp(Vector((eye.x + fwd.x * 3.0, eye.y + fwd.y * 3.0, eye.z + up_)), aw)
             cw_ = max([v for (a_, b_), v in closed_look.items() if name in (a_, b_)] or [0.0])
             if cw_ > 0:
                 # closed position: each looks past the partner's right shoulder, well to the left (cheek by cheek,
@@ -1320,9 +1332,13 @@ class Floor:
         import dance_audit as AU
         rows = AU.underarm(self.plan, self.kp, self.frames, self.fps, self.t0, self.t1)
         return {"passes": rows, "fail": sum(1 for r in rows if not r["ok"]),
-                "_what": f"crossing: her head (nose + 12 cm) through the vertical plane of his left shoulder and the "
-                         f"joined hand, between them, under a raised hand; clearance = his arm over her head; fails "
-                         f"without a crossing or under {AU.UNDER_CLEAR_M} m"}
+                "_what": f"under_ok (round 8, decisions 18): in his body frame when she is level with him along the "
+                         f"slot, she is on his right, his left wrist has crossed his midline to his right (y < 0) and "
+                         f"is at least {AU.UNDER_WRIST_OVER_M} m over her head top (nose + 12 cm); his turn against "
+                         f"her angle round him (degrees from his facing on 1, - to his right) on 2, 3, level and 4. "
+                         f"crossing: her head through the vertical plane of his left shoulder and the joined hand, "
+                         f"between them, under a raised hand, at least {AU.UNDER_CLEAR_M} m clear (crossing_ok). ok: "
+                         f"both"}
 
     def closeness_report(self):
         """Every pattern instance starting in the span (closed position included): the partners' least nose-to-nose

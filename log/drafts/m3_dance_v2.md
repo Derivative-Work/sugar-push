@@ -1311,6 +1311,163 @@ the ones rendered in round 6. Also `eyes_uap_20.jpg`, round 6 above round 7 (the
 - **Strips:** round 7's couple stills and the Follow's view come from the same scratch scripts as round 6.
 - **The chart:** `review/m3_dance_signals.png` was redrawn with round 6 as "before".
 
+### Eighth round: a right side pass, under the arm (human interventions 13)
+
+The human, on round 7: "Check the underarm pass again. It's still not under the arm". The lead measured the solved
+joints in his own body frame (his shoulder line, at that moment). In rounds 4, 5 and 7 she never crossed his front:
+- he turned to his right ahead of her: 59 to 66° by 2, 161 to 166° by 3, 172 to 179° when she was level with him;
+- so she was on his LEFT, 0.35 to 0.51 m out, with his left wrist straight over her, also on his left. That is a left
+  side pass with the hand raised, his arm out like a flagpole;
+- rounds 4 and 5 had the same fault with less turn: she was on his left at 0.16 to 0.23 m, and 0.06 to 0.08 m.
+
+My `underarm` check, and the lead's `uap_geom.py`, tested her head crossing the vertical plane from his left shoulder
+to the joined hand. A hand carried straight over her head passes that at the hand end, whichever side of him she is
+on. My round 6 change ("he turns his left side to her path by 3") was the opposite of what the move needs.
+
+**The move** (the lead's description): she passes his RIGHT side, in his own frame as she goes by (front-right is
+fine). His raised left arm crosses his own midline above his head to his right, elbow up, the joined hands over her
+head or just on his side of it. She goes under it close by his right side and turns to her left under the hands on
+3&4. He steps to his left out of the slot, keeps facing her, and turns to his right after her: his turn lags her angle
+round him until she is past, then he completes his half turn on &4 to 5.
+
+**The standing check** (`dance_audit.underarm`, `checks.json` `underarm`; after the lead's `uap_under.py`, which it
+matches pass for pass on round 7's joints). At the moment she is level with him along the slot (her angle round him,
+from where he faced on 1, is −90°), in his body frame at that moment:
+1. she is on his right;
+2. his left wrist has crossed his midline to his right;
+3. his wrist is at least 10 cm over her head top (nose + 12 cm).
+
+A pass is `ok` on all three (`under_ok`). The check also reports his turn against her angle round him on 2, 3, level
+and 4. The old crossing test is kept as a report (`crossing`, `crossing_ok`), not ruled on. It fails the real move,
+whose hands sit just on his side of her head (beyond the end of the shoulder-to-hand line from her head). Round 7
+scores 0/10; round 8 10/10.
+
+**What changed** (`pat_UAP`, `_pass`, `Floor.solve_frame`, `Dancer.lower`, `Dancer.free_target`):
+- **His facing lags her** (`UAP_LEAD_YAW`, degrees from facing her, to his right): 8 on 2.4, 18 on 3, 32 on 3.45
+  (she is level at about 3.3, 90° round him), then 80 on 3.9, 140 on 4.4 and 180 on 4.9. Round 7 turned him 0 to 180
+  over 1.0 to 3.25.
+- **The hands:** over her head, 2 cm toward him and up to 15 cm ahead of her until she is level with him. Height: his
+  own standing height + 3 cm, or 16 cm over her head, where both arms reach; no lower than 12 cm over her head.
+  Round 7 carried them 6 cm beyond her head, away from him.
+- **His chest turns toward her** as she passes, as in every other pattern. Round 6 had turned it off under the arch,
+  so his chest went round with his hips. It brings his left shoulder forward for the reach across.
+- **His head** looks 45° to his left of where he faces and a little up, his face out of her way.
+- **Her turn on 3&4 is to her left (counter-clockwise)**, as the lead describes the move. It was to her right in
+  rounds 4 to 7. Turning to her right past his right side swung her face and raised elbow into him: her forearm came
+  within 2 cm of his face. Turning to her left, she turns her face and elbow away.
+- **Her raised elbow** points ahead of her and up under the arch, not out to her side (that side is his).
+- **Her free arm** stays in through the pass and her turn, held 0.6 s after the arch lets go. Turning to her left
+  past him, her free arm swept out through his body and jumped 20 cm.
+- **His step out of the slot:** 0.44 W (was 0.52). His step into the raise: 22 cm (was 12), so the hand is over her
+  head on 2 at 1.0 m apart.
+- **The lowering:** 4.3 to 6.0 (was 4.0 to 5.8), so his hand doesn't come down while she still walks away at speed.
+- **The onset audit** no longer pairs his turn before hers in the underarm pass. He turns after her now; the pair
+  encoded the wrong move.
+
+**Every underarm pass, round 7 → round 8.** Columns:
+- her side and bearing when level, in his frame (− = his right), and her offset off his line;
+- his left wrist across his midline (− = crossed to his right), and its height over her head top;
+- his turn / her angle round him (degrees from his facing on 1) on 2, 3, level and 4;
+- passing distance (pelvis to pelvis, sideways, when level along the slot);
+- noses, and her arm to his head, as `closeness`;
+- the hand on 2.0 over her head top;
+- his left wrist's peak speed in the world / against his unturned pelvis (counts 1 to 6);
+- her pelvis drop below standing.
+
+| Pass (follow) | Her side at level: bearing, offset | His left wrist across his midline (m) | His wrist over her head top (cm) | His turn / her angle on 2, 3, level, 4 | Passing (m) | Noses (cm) | Her arm to his head (cm) | Hand on 2.0 (cm) | His hand world / pelvis (m/s) | Pelvis drop (cm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Verse 1, 20 (follow3) | left +86°, 0.43 m → right -47°, 0.33 m | +0.44 → -0.14 | +20 → +15 | -61/-8 -161/-72 -175/-91 -174/-126 → -7/-3 -36/-74 -46/-90 -88/-110 | 0.42 → 0.47 | 32 → 43 | 20 → 22 | +7 → +6 | 1.28/1.33 → 1.29/1.33 | 10 → 4 |
+| Verse 1, 24 (follow2) | left +88°, 0.43 m → right -46°, 0.32 m | +0.44 → -0.09 | +19 → +15 | -59/-7 -162/-69 -176/-90 -175/-132 → -8/-4 -36/-72 -47/-90 -92/-118 | 0.40 → 0.42 | 32 → 42 | 22 → 19 | +4 → +1 | 1.23/1.30 → 1.29/1.33 | 8 → 4 |
+| Verse 1, 28 (follow5) | left +86°, 0.46 m → right -50°, 0.34 m | +0.46 → -0.08 | +17 → +15 | -59/-9 -161/-71 -174/-90 -174/-127 → -7/-5 -35/-74 -44/-91 -88/-115 | 0.44 → 0.46 | 31 → 39 | 23 → 18 | +3 → +0 | 1.23/1.34 → 1.26/1.30 | 8 → 5 |
+| Verse 1, 48 (follow2) | left +92°, 0.51 m → right -45°, 0.33 m | +0.52 → -0.13 | +18 → +15 | -64/-15 -166/-75 -179/-89 -180/-137 → -14/-12 -42/-77 -49/-91 -97/-124 | 0.43 → 0.44 | 32 → 43 | 23 → 22 | +4 → +2 | 1.20/1.26 → 1.24/1.27 | 7 → 3 |
+| Rotation 1, 60 (follow2) | left +88°, 0.35 m → right -44°, 0.30 m | +0.37 → -0.10 | +21 → +24 | -66/-4 -164/-68 -174/-90 -172/-131 → -6/+0 -34/-68 -50/-90 -94/-116 | 0.36 → 0.44 | 37 → 48 | 21 → 22 | +11 → +10 | 1.29/1.43 → 1.31/1.42 | 10 → 5 |
+| Rotation 1, 66 (follow1) | left +86°, 0.49 m → right -49°, 0.35 m | +0.49 → -0.17 | +21 → +15 | -64/-12 -165/-75 -175/-91 -174/-130 → -9/-8 -38/-78 -45/-90 -92/-117 | 0.46 → 0.48 | 32 → 41 | 19 → 20 | +8 → +5 | 1.23/1.36 → 1.20/1.33 | 8 → 5 |
+| Chorus 1, 76 (follow4) | left +86°, 0.44 m → right -49°, 0.33 m | +0.44 → -0.15 | +20 → +15 | -62/-8 -164/-74 -175/-91 -174/-132 → -7/-3 -38/-76 -45/-90 -94/-117 | 0.41 → 0.46 | 33 → 43 | 18 → 19 | +8 → +6 | 1.17/1.30 → 1.15/1.21 | 9 → 5 |
+| Chorus 1, 82 (follow4) | left +86°, 0.49 m → right -50°, 0.35 m | +0.49 → -0.17 | +19 → +15 | -62/-11 -164/-76 -174/-90 -174/-131 → -8/-5 -38/-78 -45/-91 -95/-118 | 0.45 → 0.49 | 34 → 43 | 18 → 22 | +7 → +6 | 1.18/1.29 → 1.15/1.23 | 9 → 5 |
+| Chorus 1, 86 (follow6) | left +86°, 0.41 m → right -50°, 0.33 m | +0.41 → -0.06 | +17 → +15 | -65/-7 -165/-74 -175/-90 -175/-130 → -6/-4 -36/-77 -43/-90 -91/-117 | 0.39 → 0.43 | 30 → 36 | 23 → 13 | +3 → +1 | 1.26/1.32 → 1.21/1.23 | 8 → 6 |
+| Chorus 1, 87 (follow5) | left +86°, 0.43 m → right -47°, 0.33 m | +0.44 → -0.15 | +22 → +19 | -62/-8 -163/-70 -174/-90 -174/-130 → -7/-4 -37/-74 -46/-90 -93/-118 | 0.40 → 0.45 | 37 → 46 | 20 → 20 | +8 → +7 | 1.17/1.31 → 1.18/1.21 | 9 → 5 |
+
+- **Under the arm, every pass.** She is on his right when level, at a bearing of −44 to −50° (front-right), 0.30 to
+  0.35 m off his line. His left wrist has crossed 6 to 17 cm to his right, 15 to 24 cm over her head top. He turns 43
+  to 50° by the time she is level, against her 90°, and 88 to 97° by 4, against her 110 to 124°.
+- **How far the arm crosses** depends on the lead's reach across his body. With the shortest lead (lead5, 1.68 m) it
+  crosses 6 and 8 cm; with the others 9 to 17. All are over his head on the right side, not out to his left.
+- **Room:**
+  - noses are 36 to 48 cm apart (was 30 to 37);
+  - her arm stays 13 to 22 cm from his head (was 18 to 23). The equal-height couple is the closest at 13 cm, with
+    her arm passing by his right shoulder;
+  - no hand or forearm touches the partner's head.
+- **Passing distance: 0.42 to 0.49 m.** The pelvises pass 0.42 to 0.49 m apart sideways as she comes level, her
+  head 0.30 to 0.35 m off his shoulder line at front-right. No contact: the thigh and forearm capsules don't touch
+  in the passes. It could be a little narrower; I left it so her arm keeps 13 cm or more from the equal-height lead's
+  face.
+- **The hand on 2.0** is 0 to 10 cm over her head top: level (0) with lead5, +1 to +10 otherwise. On 2& it is 9 to 15
+  cm over.
+- **His hand:**
+  - in the world, at most 1.31 m/s (rotation 1 beat 60, the tall lead, as the hands come down at 5.2), 1.15 to 1.29
+    elsewhere;
+  - against his unturned pelvis, 1.21 to 1.42 m/s: 1.42 in rotation 1 beat 60 (at 4.1, as he completes his turn) and
+    1.30 to 1.33 in four passes (at 1.1 or 5.1, his step out and his travel).
+- **Her pelvis drop:** 3 to 6 cm (was 7 to 10). Turning to her left she steps through under the hands without the long
+  step to 3.
+- **Her right hand on 5.2** comes down at 0.77 to 0.91 m/s in the world (from 1.32 to 1.43 m), 1.30 to 1.55 m/s
+  against her pelvis. That is the lowering as she walks into the anchor, not a whip down.
+
+**Checks per span** (round 7 → round 8): readable cues 0 failures and the onset audit 0 at or below 0 in every span
+(both rounds). Vertical moves over 1.3 m/s: 0. `closeness`: 0 under 25 cm. The tuck turn's hand: 92 to 99% up on 3
+(unchanged). Her turning rate: peak 492, 467 and 478°/s (unchanged).
+
+| Check (round 7 → round 8) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Underarm passes under the arm (body-frame test) | 0 → 4 of 4 | 0 → 2 of 2 | 0 → 4 of 4 |
+| Pelvis drop, underarm pass, follows (median; max, m) | 0.08; 0.10 → 0.04; 0.05 | 0.09; 0.10 → 0.05; 0.05 | 0.09; 0.09 → 0.05; 0.06 |
+| Hand moves over 1.3 m/s (all, any direction); leads' held hands | 10; 1 → 11; 2 | 8; 4 → 5; 2 | 10; 2 → 8; 0 |
+| Frame jumps over 3 cm | 85 → 76 | 28 → 19 | 44 → 29 |
+| Hips lowered for the legs' reach (max, m) | 0.09 (unchanged) | 0.10 → 0.07 | 0.09 (unchanged) |
+| Bodies at their limit (follow-seconds) | 12.3 → 12.5 | 2.5 → 2.9 | 6.8 → 8.0 |
+| Capsules: forearm/head (max overlap, m) | −0.08 → −0.09 | −0.06 → −0.09 | −0.06 → −0.07 |
+| Capsules: thigh/thigh (max overlap, m; frames) | 0.13 (333 → 336) | 0.11 (52 → 71) | 0.13 (209 → 212) |
+| Hands into the partner's head | 0 (both) | 0 | 0 |
+| Her own hand or forearm at her head (frames; max m) | 19 → 28; 0.09 | 23 → 22; 0.09 | 60 → 56; 0.09 |
+| Palm gap, connected hands (median; p95; max, mm) | 40; 57; 154 (unchanged) | 40; 59; 152 | 40; 61; 152 |
+| Timing, leads/follows (median ms) | −24/+34 → +33 | −23/+17 → +18 | −21/+28 → +31 |
+| Feet planted (max mm/s) | 0.14 (unchanged) | 0.14 | 0.20 |
+
+Hand speed, all spans: moves over 1.3 m/s 28 → 24 (leads' held hands 7 → 4), frame jumps 157 → 124. The 20 cm
+jumps of her free arm sweeping through him in an early version of this round are gone.
+
+**Looked at** (`renders/m3/dance/strips/`): `<span>_<beat>_couple_<side|overhead|behind>_r7r8.jpg`, round 7 above
+round 8, every quarter beat from 1& to 4&, for verse 1 beat 20, chorus 1 beat 86 (the equal-height couple) and
+rotation 1 beat 60 (the 1.89 m lead). "Behind" is a camera behind and above his right shoulder as he stands on count 1, looking
+down the slot. Also the Follow's view, `eyes_uap_20.jpg`, round 7 above round 8 (the round 6 → 7 sheet kept as
+`eyes_uap_20_r6r7.jpg`).
+- **From behind him:** in round 7 he has turned to face the camera by 2&, his arm out to his left over her. In round 8
+  his back is to the camera from 1 to 3. His left arm goes up and over his head to his right, she comes in at his
+  front-right, and on 3e to 3a she passes his right shoulder under the arm, turning away from him.
+- **From above:** round 8's arm crosses over his own body to her as she passes his right side. Round 7's reached out
+  from his left side.
+- **From her eyes:** he faces her as his arm goes up (1 to 2). From 2e to 2& he is close on her right, his raised arm
+  over the top of the frame. From 3& she has turned away to her left and sees the floor and the next couple.
+
+**Not fixed, or new:**
+- **His hand against his own pelvis** is over 1.3 m/s in five passes (1.30 to 1.42; the world is at most 1.31). The
+  highest is the tall lead finishing his turn on 4.1. Decisions 18 accepted this measure over 1.3 for now.
+- **His left wrist crosses only 6 to 8 cm** to his right with the shortest lead (lead5). His arm reaches across his
+  body to her head at full stretch. It passes the test; with a shorter arm it would not reach further.
+- **Frame jumps: 124** (157), mostly the whip's closed-position turn as before.
+- **Her own forearm at her own head:** 28, 22 and 56 frames (was 19, 23 and 60), the same 9 cm worst, follow6.
+- **Her turn direction changed** (to her left), on the lead's description of the move. If the move wants her turning
+  to her right, her face and raised elbow turn into him as she passes his right side: within 2 cm of his face as
+  built. It would need her further out, or the turn later, after she is past (open question 18).
+
+**Builds:** round 7's renders were copied whole to `renders/m3/dance_round7/` (2.1 GB) first. GPU idle (309 MiB) and
+255 GB free before the run.
+- Seven three-span solves to a scratch folder while building it.
+- The final `bash scripts/m3_dance.sh`: 1421 s, exit 0, matching the last scratch solve.
+- The strips: a new "behind" view in the scratch `couple_cam.py`. Round 7's is from round 7's code (HEAD, extracted),
+  and its side and overhead stills are the ones rendered in round 7.
+- `review/m3_dance_signals.png` was redrawn with round 7 as "before".
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -1609,6 +1766,23 @@ scratchpad, not kept:
 30. **His fingers clear of her head:** after the crossing, the raised hand clears 24 cm from her head's axis from 22
     cm over her head top down (as built: no contact in any span).
 
+### Eighth round (for decisions 19)
+
+31. **The underarm pass as a right side pass under the arm:**
+    - he keeps facing her and turns to his right after her (`UAP_LEAD_YAW`: 32° by the time she is level, 180° by
+      4.9);
+    - she passes his right side (bearing −44 to −50° in his frame when level, 0.30 to 0.35 m off his line);
+    - his raised left arm crosses his midline above his head to her (6 to 17 cm to his right), the hands 15 to 24 cm
+      over her head top;
+    - she turns to her left under the hands on 3&4;
+    - pelvises 0.42 to 0.49 m apart when level; noses 36 cm or more; her arm 13 cm or more from his head; her pelvis
+      drop 3 to 6 cm.
+32. **The underarm check judged in his body frame** (`checks.json` `underarm`, `under_ok`): she is on his right
+    when level, his left wrist has crossed his midline, and it is at least 10 cm over her head top. His turn
+    against her angle round him on 2, 3, level and 4 is reported. The old crossing test is reported, not ruled on.
+33. **The onset audit's "his turn → her turn" pair dropped from the underarm pass:** he turns after her by design.
+34. **Her raised elbow ahead and up under the arch, and her free arm in through the pass and her turn.**
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
@@ -1660,3 +1834,7 @@ scratchpad, not kept:
     m/s against his own pelvis, because he steps out of the slot and travels back along it as she passes. The
     camera sees the world speed. Is the hand's speed against his body worth slowing his step out or his travel for,
     with the passing distance and her walk changing with them?
+18. (Eighth round) The underarm pass now has her turning to her left (counter-clockwise) under the joined hands as
+    she passes his right side, as the agent described the move. Is that the turn you want? Turning to her right
+    instead, her face and raised elbow would turn into him as she passes his right shoulder. It could be done with
+    her further out or the turn begun after she is past.

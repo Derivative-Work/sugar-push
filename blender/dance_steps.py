@@ -543,7 +543,8 @@ def pat_SPIN(G):
 
 
 def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_turn_from=1.6, lead_turn_extra=1.2,
-          step_in=0.0, her_ease=(0.25, 0.25), her_turn_lead=0.55, lead_travel_from=1.0, lat_soft=False):
+          step_in=0.0, her_ease=(0.25, 0.25), her_turn_lead=0.55, lead_travel_from=1.0, lat_soft=False,
+          lead_yaw_keys=None, her_turn=None):
     """A pass (left side pass: side +1, she passes his left; underarm: side -1, his right): she travels from her
     anchor past him to the other end; he rocks back, steps out of the slot the other way and back in, turned round,
     and travels back along the slot with her (S < 0), so she covers 2A - S of the slot. Her speed peaks as she passes
@@ -551,13 +552,14 @@ def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_
     A, S, W = G["A"], G["S"] * s_scale, G["W"]
     Lf = S + Lf_extra
     F = Lf - (A + A_extra)
-    turn = 180 * side          # her half turn: counter-clockwise (+) past his left, clockwise (-) under his arm
+    turn = 180 * side          # his half turn: counter-clockwise (+) past his left, clockwise (-) under his arm
+    hturn = turn if her_turn is None else her_turn     # hers (the same, unless given)
     mid = 1.05 + 0.48 * (t_end - 1.05)
 
     def fol(b):
         a_ = ramp(b, 1.1, t_end - 0.1, A, F, lambda x: trap(x, *her_ease))
         l_ = side * bump(b, 1.5, mid + 1.9 * (t_end - 1.05) / 4.8, lat_f * W)
-        y_ = ramp(b, mid - her_turn_lead, mid + 1.3, 180, 180 + turn)
+        y_ = ramp(b, mid - her_turn_lead, mid + 1.3, 180, 180 + hturn)
         return a_, l_, y_
 
     def lead(b):
@@ -573,6 +575,8 @@ def _pass(G, n, side, lat_f, lat_l, Lf_extra, A_extra, t_end, s_scale=1.0, lead_
             x_ = (b - s0) / (2 * (pk - s0))
             l_ = -side * lat_l * W * (math.sin(math.pi * x_) ** 2 if 0.0 < x_ < 1.0 else 0.0)
         y_ = ramp(b, lead_turn_from, mid + lead_turn_extra, 0, turn)
+        if lead_yaw_keys is not None:
+            y_ = float(np.interp(b, [k_[0] for k_ in lead_yaw_keys], [k_[1] for k_ in lead_yaw_keys]))
         return a_, l_, y_
     return lead, fol
 
@@ -588,23 +592,27 @@ def pat_LSP(G):
                 ("5", "L", "anchor"), ("&5", "R", "anchor"), ("6", "L", "anchor")])
 
 
+# his facing in the underarm pass (degrees from facing her, - to his right) by count: it lags her angle round him
+UAP_LEAD_YAW = [(1.4, 0.0), (2.4, -8.0), (3.0, -18.0), (3.45, -32.0), (3.9, -80.0), (4.4, -140.0), (4.9, -180.0)]
+
+
 def pat_UAP(G):
-    """Underarm pass (human interventions 12: "it doesn't appear to be actually going under arm"): he steps only a
-    little out of the slot to his left, so she passes his right side close, about a third of a metre off his line;
-    his left hand is up by 2 (raised slowly from the stretch), and as she passes his raised arm makes an arch, the
-    joined hands carried over her head to beyond her path and the elbow up, so her head goes under his forearm; she
-    turns (to her right) under it; the hand comes down slowly as she finishes."""
-    # he turns to his right through the pass, so his left shoulder comes round toward her path and his raised arm
-    # reaches across it
+    """Underarm pass, a right side pass with her turn under the joined hands (human interventions 13): he steps to
+    his left out of the slot and keeps facing her, so she passes his RIGHT side; his raised left hand is up by 2 and
+    carried over her head, the arm crossing his own midline above his head to his right, elbow up; she goes under it
+    by his right shoulder and turns to her left (counter-clockwise, her face away from him) under the hands on 3&4;
+    he turns to his right after her (his turn lags her angle
+    round him until she is past) and completes his half turn on &4 to 5 to face her for the anchor. Rounds 4 to 7
+    turned him ahead of her, so she was on his left (a left side pass with the hand raised)."""
     # round 6: he steps toward her into the raise on 2 (after his rock back on 1, which takes her in; so the hand is
-    # over her head by 2), further out of the slot
-    # than in round 5 (she passes 0.4 m off his line), and turns to his right early, his left side to her path by 3
-    # (so she passes his side, not his front)
-    lead, fol = _pass(G, 6, -1, 0.0, 0.52, 0.05, 0.0, 5.85, lead_turn_from=1.0, lead_turn_extra=-0.1, step_in=0.12,
-                      her_turn_lead=0.35, her_ease=(0.2, 0.2), lead_travel_from=1.8, lat_soft=True)
+    # over her head by 2); round 8: his facing stays toward her (8 degrees on 2.4, 18 on 3, 32 on 3.45 as she comes
+    # level at about 90 round him) and then turns on to 180 by 4.9
+    lead, fol = _pass(G, 6, -1, 0.0, 0.44, 0.05, 0.0, 5.85, lead_turn_from=1.0, lead_turn_extra=-0.1, step_in=0.22,
+                      her_turn_lead=0.35, her_ease=(0.2, 0.2), lead_travel_from=1.8, lat_soft=True,
+                      lead_yaw_keys=UAP_LEAD_YAW, her_turn=180.0)
     d = pat_LSP(G)
     d.update(lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0),
-             raise_=ease_keys(0.3, 2.1, 0.0, 1.0) + ease_keys(4.0, 5.8, 1.0, 0.0)[1:],
+             raise_=ease_keys(0.3, 2.1, 0.0, 1.0) + ease_keys(4.3, 6.0, 1.0, 0.0)[1:],
              arch=ease_keys(0.5, 2.7, 0.0, 1.0, 6) + ease_keys(3.9, 4.8, 1.0, 0.0, 6)[1:],
              duck=ease_keys(2.4, 3.0, 0.0, 0.02, 6) + ease_keys(3.8, 4.5, 0.02, 0.0, 6)[1:])
     return d

@@ -379,3 +379,33 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Seventh round"); production log 
   - 157 frame jumps over 3 cm, most in the whip's closed-position turn;
   - her own raised forearm into her own head mesh, up to 9 cm, worst in follow6's underarm pass and tuck turn. This
     was there in rounds 5 and 6, but in more frames now.
+
+## 19. 2026-11-20 — M3 dance, eighth round: the underarm pass is a right side pass under the arm (agent, from human interventions 13; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Eighth round"); production log 17.
+- **The underarm pass as a right side pass under the arm (subagent's proposal 31, accepted).**
+  - He keeps facing her and turns to his right after her: 32–50° when she is level, 180° by 4.9.
+  - She passes his right side. His raised left arm crosses his midline above his head to her, and she turns to her
+    left under the hands on 3&4.
+  - As built, 10/10 passes are under the arm, with noses at least 36 cm apart and her pelvis drop 3–6 cm.
+  - **Open for the human:** the direction of her turn (open question 18). Rounds 4–7 had her turn to her right. The
+    agent's brief described a turn to her left, and turning to her right as she passes his right shoulder brought her
+    forearm within 2 cm of his face.
+- **The underarm check is judged in his body frame (subagent's proposal 32, accepted).**
+  - It is a standing rule in `checks.json` `underarm` `under_ok`: when she is level with him, she is on his right, his
+    left wrist has crossed his midline, and it is at least 10 cm over her head top.
+  - His turn against her angle round him is reported.
+  - The old test, her head crossing the plane from his shoulder to the hand, is reported only. It passed a wrong move
+    for four rounds (human interventions 13).
+- **The onset audit drops "his turn → her turn" from the underarm pass (subagent's proposal 33, accepted).** He turns
+  after her by design. His raise and his step out still lead her.
+- **Her arms in the pass (subagent's proposal 34, accepted as a goal; not yet met).**
+  - Her raised elbow points ahead and up under the arch, and her free arm stays in.
+  - **Not met:** her left upper arm still goes 9–10 cm into his torso at about 4.1–4.2, as she finishes her turn by
+    his right side (7–10 frames per span). It is to be fixed with the next round.
+- **Held for the human's notes, then the next round:**
+  - her turn's direction (open question 18);
+  - her free arm in his body;
+  - 124 frame jumps over 3 cm, mostly in the whip;
+  - his held hand against his unturned pelvis, 1.30–1.42 m/s in five passes (world speed under 1.31);
+  - her own forearm into her own head mesh (decisions 18).

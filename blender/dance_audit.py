@@ -177,7 +177,9 @@ def audit_instance(P, ins):
         sl = _onset(ts, latL, 0.15, P.T(b0 + 0.5), P.T(b0 + 3.0))
         sf = _onset(ts, latF, 0.15, P.T(b0 + 0.5), P.T(b0 + 3.0))
         add("step-out → pass", sl, sf)
-        if tw is not None:
+        # (not in the underarm pass since round 8: there he turns after her, his turn lagging her angle round him
+        # until she is past; the pair encoded the wrong move, him turning ahead of her; human interventions 13)
+        if tw is not None and name != "UAP":
             yl = _yaw(P.tracks[ld], ts)
             rl = np.abs(_rate(yl, dt))
             add("his turn → her turn", _first(ts, (rl > 60) & (ts > P.T(b0 + 0.8))), tw["start"])
@@ -735,10 +737,49 @@ def underarm(P, kp, frames, fps, t0=None, t1=None):
                 row["under"] = {"from": round(min(u_[1] for u_ in under), 2),
                                 "to": round(max(u_[1] for u_ in under), 2),
                                 "least_clearance_m": round(mn[0], 3), "at": round(mn[1], 2)}
-            row["ok"] = bool(best is not None and best["clearance_m"] >= UNDER_CLEAR_M and
-                             (not under or min(under)[0] >= 0.0))
+            row["crossing_ok"] = bool(best is not None and best["clearance_m"] >= UNDER_CLEAR_M and
+                                      (not under or min(under)[0] >= 0.0))
+            # the move's defining geometry, in HIS body frame at that moment (round 8; human interventions 13): when
+            # she is level with him along the slot (her angle round him, from where he faced on 1, is -90), she is
+            # on his RIGHT, his left wrist has crossed his midline to his right, and it is at least 10 cm over her
+            # head top. The crossing test above passes a hand carried straight over her head whichever side of him
+            # she is on (rounds 4 to 7 passed it with her on his left)
+            row.update(_under_frame(L, F, cnt))
+            # ruled on the body-frame test alone: the crossing passes a hand carried straight over her head whichever
+            # side she is on, and fails one held just on his side of her head as the real move has it (reported)
+            row["ok"] = bool(row["under_ok"])
             out.append(row)
     return out
+
+
+UNDER_WRIST_OVER_M = 0.10
+
+
+def _under_frame(L, F, cnt):
+    sl = L[:, K_LSH, :2] - L[:, K_RSH, :2]
+    sl = sl / np.maximum(np.linalg.norm(sl, axis=1), 1e-9)[:, None]
+    fwd = np.stack([sl[:, 1], -sl[:, 0]], 1)
+    o = (L[:, K_RSH, :2] + L[:, K_LSH, :2]) / 2
+    i1 = int(np.argmin(np.abs(cnt - 1)))
+    yaw = np.degrees(np.unwrap(np.arctan2(fwd[:, 1], fwd[:, 0])))
+    yaw = yaw - yaw[i1]
+    rel = F[:, K_NOSE, :2] - _pel(L)
+    ang = np.degrees(np.unwrap(np.arctan2(rel[:, 1], rel[:, 0]))) - np.degrees(np.arctan2(fwd[i1, 1], fwd[i1, 0]))
+    ang = (ang + 180) % 360 - 180
+    w = np.nonzero((cnt >= 2) & (cnt <= 5))[0]
+    k = int(w[np.argmin(np.abs(ang[w] + 90))])
+    hx = float((F[k, K_NOSE, :2] - o[k]) @ fwd[k])
+    hy = float((F[k, K_NOSE, :2] - o[k]) @ sl[k])
+    wy = float((L[k, K_LWR, :2] - o[k]) @ sl[k])
+    over = float(L[k, K_LWR, 2] - (F[k, K_NOSE, 2] + 0.12))
+    at = lambda q: int(np.argmin(np.abs(cnt - q)))
+    turns = {lab: [round(float(yaw[i]), 1), round(float(ang[i]), 1)]
+             for lab, i in (("2", at(2)), ("3", at(3)), ("level", k), ("4", at(4)))}
+    return {"level_at": round(float(cnt[k]), 2), "her_side": "right" if hy < 0 else "left",
+            "her_bearing_deg": round(float(np.degrees(np.arctan2(hy, hx))), 1), "her_offset_m": round(abs(hy), 3),
+            "his_wrist_y_m": round(wy, 3), "his_wrist_over_her_head_m": round(over, 3),
+            "his_turn_vs_her_angle_deg": turns,
+            "under_ok": bool(hy < 0 and wy < 0 and over >= UNDER_WRIST_OVER_M)}
 
 
 # ---------------------------------------------------------------- room between partners, hands relative to the body
