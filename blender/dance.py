@@ -75,8 +75,16 @@ WHIP_HANDS_FWD, WHIP_HANDS_IN, WHIP_HANDS_DOWN = 0.25, 0.06, 0.25
 HELD_MAX_MS = 1.24            # the joined hands' point, in the world, frame to frame (held hands stay under 1.3 m/s)
 CLOSED_PALM_DEEP = 0.007      # how far his palm and fingers may press into her back in the hold
 CLOSED_PALM_RISE = 0.018      # how much further out his hand may be taken from one frame to the next
+CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his in the hold; the push on her elbow, a frame
 CLOSED_PALM_KEEP = 0.85       # how much of last frame's push is kept
 WHIP_ELBOW_OUT, WHIP_ELBOW_BACK, WHIP_ELBOW_DOWN = 0.16, 0.30, 0.10   # her right elbow's pole in the whip (m)
+SWIVEL_N, SWIVEL_CLEAR_M, SWIVEL_W_STEP = 36, 0.01, 0.25   # the raised elbow's plan: grid, room off the head, smoothness
+SWIVEL_PAD, LEAD_IN_FRAMES = 20, 12    # frames either side of a stretch near the head; frames solved ahead of a span
+SWIVEL_MIN_REACH, SWIVEL_RAISED_M, SWIVEL_JUMP_DEG = 0.45, 0.05, 25.0   # an arm the plan takes; where the elbow would jump
+KNEE_PLAN_PASSES = 1          # the plan refined from itself this many times
+KNEE_TURN_WIDE = 120.0        # outside the whips' closed turns, and in a whip whose steps can't clear the legs
+KNEE_TURN_MAX = 35.0          # the most a knee is turned off the way its foot points in a whip's closed turn (deg)
+HIP_RISE_M = 0.008            # the most the planned hip height changes from one frame to the next
 KNEE_PLAN_STEP = 16.0         # most a knee's planned turn off its own line changes from one frame to the next (deg)
 KNEE_RESID = 12.0             # and how far from that plan a frame's own clearing may take it (deg)
 ARCH_Z_TAU_S = 0.05           # the arch's height, low-passed: under the edge of both arms' reach it falls steeply
@@ -91,11 +99,71 @@ WHIP_LEAD_KNEE_CUT = 0.35    # and of his soft knees' drop (more raised him abov
 LEG_CLEAR_M = 0.004           # a partner's legs kept this far apart (their capsules; round 10)
 ARCH_LEAD_M = 0.15
 
-def knee_curve(A, step):
+def swivel_path(tab):
+    """The elbow's angle round the shoulder-to-wrist line through a stretch of frames (radians, in each frame's carried
+    reference), from `_scan_swivel`'s rows: the cheapest path from where the elbow would be at the stretch's start to
+    where it would be at its end, changing by at most two grid steps a frame, staying near where it would be, out of
+    her head, away from the partner's head and off her torso. So it takes one way round her head, and where the angle
+    it would have jumps (the pole near the arm's line), it goes across at that rate."""
+    n, N = len(tab), SWIVEL_N
+    th = np.arange(N) * 2.0 * math.pi / N
+    phi = np.array([r[2] for r in tab])
+    U = np.zeros((n, N))
+    for i, r in enumerate(tab):
+        row = r[3]
+        pen = np.array([x[0] for x in row])
+        dp = np.array([x[1] for x in row])
+        tor = np.array([x[2] for x in row])
+        dv = (th - phi[i] + math.pi) % (2.0 * math.pi) - math.pi
+        U[i] = 0.4 * (dv / math.pi) ** 2 + np.where(pen > -SWIVEL_CLEAR_M, 40.0 + 400.0 * (pen + SWIVEL_CLEAR_M) / 0.01, 0.0)
+        U[i] += 30.0 * np.maximum(0.0, (0.20 - dp) / 0.05) ** 2 + 20.0 * np.maximum(0.0, (0.14 - tor) / 0.04) ** 2
+        U[i] += 40.0 * np.maximum(0.0, (0.10 - np.array([x[3] for x in row])) / 0.03) ** 2     # (her upper arm off his arms)
+    for i in (0, n - 1):
+        k0 = int(round(phi[i] / (2.0 * math.pi / N))) % N
+        keep = U[i, k0]
+        U[i, :] = 1e9
+        U[i, k0] = keep
+    C, B_ = U[0].copy(), np.zeros((n, N), int)
+    for i in range(1, n):
+        cand = np.stack([C[(np.arange(N) - d) % N] + SWIVEL_W_STEP * d * d for d in range(-2, 3)])
+        b = np.argmin(cand, axis=0)
+        C = cand[b, np.arange(N)] + U[i]
+        B_[i] = (np.arange(N) - (b - 2)) % N
+    k = int(np.argmin(C))
+    path = [k]
+    for i in range(n - 1, 0, -1):
+        k = int(B_[i, k])
+        path.append(k)
+    a = th[np.array(path[::-1])]
+    y = a[0] + np.r_[0.0, np.cumsum((np.diff(a) + math.pi) % (2.0 * math.pi) - math.pi)]
+    y = np.convolve(np.pad(y, 2, mode="edge"), np.array([1, 4, 6, 4, 1]) / 16.0, "valid")
+    # (ending exactly where the elbow would be either side of the stretch)
+    d0 = (phi[0] - y[0] + math.pi) % (2.0 * math.pi) - math.pi
+    d1 = (phi[-1] - y[-1] + math.pi) % (2.0 * math.pi) - math.pi
+    return y + d0 + (d1 - d0) * np.linspace(0.0, 1.0, n)
+
+
+def hip_curve(Z, rise):
+    """The hips' height over a span (m, per frame) from the height each frame's legs allow: never higher, going down
+    ahead of a low point and coming back after it at most `rise` a frame, with the corners rounded. (As a height, not
+    as a drop from the standing height: that moves with the dip after each step, and carried across frames it took her
+    anchor 2 cm deeper; round 13.)"""
+    Z = np.asarray(Z, float)
+    y = Z.copy()
+    for k in range(1, len(y)):
+        y[k] = min(y[k], y[k - 1] + rise)
+    for k in range(len(y) - 2, -1, -1):
+        y[k] = min(y[k], y[k + 1] + rise)
+    y = np.convolve(np.pad(y, 2, mode="edge"), np.array([1, 4, 6, 4, 1]) / 16.0, "valid")
+    return np.minimum(y, Z)
+
+
+def knee_curve(A, step, cap=None):
     """A knee's turn over a span (radians, per frame) from what each frame needs alone: one direction for each stretch
     of contact (gaps up to 3 frames), rising to it ahead of the contact and coming back after, at most `step` a frame,
     with the corners rounded."""
-    A = np.asarray(A, float).copy()
+    cap = math.radians(KNEE_TURN_MAX) if cap is None else cap
+    A = np.clip(np.asarray(A, float), -cap, cap)
     on, n, i = np.abs(A) > math.radians(1.0), len(A), 0
     while i < n:
         if not on[i]:
@@ -139,6 +207,10 @@ class Dancer:
         self.kp = []
         self.state = {}
         self.plan = None
+        self.swv_mode, self.fps_, self.hip_plan = None, 30, {}
+        self.swv_flag, self.swv_want, self.swv_tab = {"Left": {}, "Right": {}}, {"Left": set(), "Right": set()}, {"Left": {}, "Right": {}}
+        self._swv_e = {}
+        self.swv_plan = {"Left": {}, "Right": {}}
         self._shb_pre = {}      # each shoulder blade before this frame's first arm solve (t, matrix)
 
 
@@ -266,6 +338,11 @@ class Dancer:
                     zq = aq.z + math.sqrt((k * L) ** 2 - dq ** 2) + (z0 - hq.z)
                     if zq < z0:
                         z = min(z, z0 - (z0 - zq) * wa)
+        # (the hips at the height planned over the span, `Floor._plan_knees`: as a far foot lifted, what it had been
+        # holding down let go in one frame, the hips popping up to 4.6 cm; round 13)
+        pz_ = self.hip_plan.get(int(round(t * self.fps_)))
+        if pz_ is not None:
+            z = min(z, pz_)
         M.translation.z = z
         self.state["hip_drop"] = z0 - z
         B.set_M("Hips", M)
@@ -425,13 +502,36 @@ class Dancer:
             if e.length < 0.0015:
                 break
             W = W + e * (1.0 if it_ == 0 else 0.6)
-        # a raised forearm passes beside or over the dancer's own head, not through it or the hair: if the forearm or
-        # hand comes within OWN_HEAD_CLEAR_M of the head's mesh, the elbow turns about the shoulder-to-wrist line
-        # toward the side away from the head (the hand stays put), by as much as it is in (a fixed swing switched on
-        # at the threshold would snap the elbow), and the arm is solved again; never toward the partner's head (her
-        # elbow swung into the equal-height lead's face). Round 9: her forearm was up to 3 cm into her hair in her
-        # tuck turns and under the underarm pass's arch. (Up and out instead, or blended with it where the head is
-        # near the line, cleared the underarm pass but not the tuck turns: 11 to 16 frames up to 3 cm.)
+        # a raised arm goes beside or over the dancer's own head along a path planned over the span (`Floor._plan_elbows`,
+        # round 13). Round 9 turned the elbow away from the head frame by frame; as the shoulder-to-wrist line swept
+        # across her head, "away" changed sides in one frame and her elbow crossed her head with it, up to 36 cm
+        fk = None if t is None else int(round(t * self.fps_))
+        if self.swv_mode == "flag":
+            if fk is not None:
+                self.swv_flag[side][fk] = self._swivel_flag(side, W, pole)
+            return r
+        if self.swv_mode == "scan":
+            if fk in self.swv_want[side]:
+                self.swv_tab[side][fk] = self._scan_swivel(side, W, y, n, pole, fk)
+            return r
+        nd = self.swv_plan[side].get(fk) if fk is not None else None
+        if nd is not None:
+            S_ = B.head(f"{side}Arm")
+            ax_ = W - S_
+            u_ = ax_.normalized()
+            cur = nd - u_ * nd.dot(u_)
+            if ax_.length > 1e-4 and cur.length > 1e-4:
+                pole = S_ + u_ * (0.5 * ax_.length) + cur.normalized() * 0.4
+                for _ in range(3):
+                    _, r = B.two_bone(f"{side}Arm", f"{side}ForeArm", W, pole, reach=Bc["arm_reach"])
+                    B.hand_to(side, y, n)
+                    e = P - B.palm_point(side)
+                    if e.length < 0.0015:
+                        break
+                    W = W + e * 0.6
+            return r
+        # (an arm the plan doesn't take: folded on the partner in the hold, with its hand by the shoulder, the elbow
+        # turned from the head as it is needed)
         hc = B.mid("Head")
         S_ = B.head(f"{side}Arm")
         for k_ in range(4):
@@ -469,6 +569,79 @@ class Dancer:
             _, r = B.two_bone(f"{side}Arm", f"{side}ForeArm", W, pole, reach=Bc["arm_reach"])
             B.hand_to(side, y, n)
         return r
+
+    def _arm_head_pen(self, side):
+        """How far the whole arm (the upper arm too) is into the dancer's own head mesh (m; -1 when not within 3 cm)."""
+        B = self.body
+        if not hasattr(self, "_head_parts"):
+            self._head_parts = [pt for pt in DB.body_parts(self.coll, B) if pt.name == "Head"]
+        S, E = B.head(f"{side}Arm"), B.head(f"{side}ForeArm")
+        sph = DB.arm_spheres(B, side) + [(S.lerp(E, u), DB.UPPER_ARM_R, "upper") for u in (0.45, 0.7, 1.0)]
+        hits = DB.sphere_hits(sph, self._head_parts, B)
+        return max([v[0] for v in hits.values()] or [-1.0])
+
+    def _swivel_flag(self, side, W, pole):
+        """For `_plan_elbows`: is this arm raised and open enough for its elbow to have a place round the
+        shoulder-to-wrist line, how near its head, and where the elbow would go: (raised, head pen, direction) or
+        None."""
+        B = self.body
+        S = B.head(f"{side}Arm")
+        ax = W - S
+        if ax.length < SWIVEL_MIN_REACH * self.dims["arm"]:
+            return None
+        u = ax.normalized()
+        base = pole - S
+        base = base - u * base.dot(u)
+        if base.length < 1e-5:
+            return None
+        return ax.z > SWIVEL_RAISED_M, self._arm_head_pen(side), base.normalized()
+
+    def _scan_swivel(self, side, W, y, n, pole, fk):
+        """The elbow tried all the way round the shoulder-to-wrist line, in a frame carried from the last frame along
+        the moving arm (so that its angles mean the same from frame to frame): how far the arm is into her head, how
+        near the partner's head and how near her own torso at each angle, and the angle it would have had. The arm is
+        left as it was. Returns (reference direction, the angle it would have, rows)."""
+        B, Bc = self.body, self.cfg["body"]
+        S = B.head(f"{side}Arm")
+        ax = W - S
+        u = ax.normalized()
+        base = pole - S
+        base = base - u * base.dot(u)
+        if ax.length < 1e-4 or base.length < 1e-6:
+            return None
+        base.normalize()
+        pv = self._swv_e.get(side)
+        e_ = base
+        if pv is not None and pv[0] == fk - 1:
+            q_ = pv[1] - u * pv[1].dot(u)
+            if q_.length > 1e-3:
+                e_ = q_.normalized()
+        self._swv_e[side] = (fk, e_.copy())
+        phi = math.atan2(u.dot(e_.cross(base)), e_.dot(base))
+        av = self.state.get("avoid_pt")
+        ab = self.state.get("avoid_body")
+        arms_ = [] if ab is None else [(np.array(ab.head(f"{x_}{j0}")), np.array(ab.head(f"{x_}{j1}")))
+                                       for x_ in ("Left", "Right") for j0, j1 in (("Arm", "ForeArm"), ("ForeArm", "Hand"))]
+        h0, n0 = B.head("Hips"), B.head("Neck")
+        rows = []
+        for k in range(SWIVEL_N):
+            nd = Quaternion(u, 2.0 * math.pi * k / SWIVEL_N) @ e_
+            B.two_bone(f"{side}Arm", f"{side}ForeArm", W, S + u * (0.5 * ax.length) + nd * 0.4, reach=Bc["arm_reach"])
+            B.hand_to(side, y, n)
+            E, Wr = B.head(f"{side}ForeArm"), B.head(f"{side}Hand")
+            dp = 9.0
+            if av is not None:
+                for A0, A1 in ((S, E), (E, Wr)):
+                    v_ = A1 - A0
+                    q_ = A0 + v_ * max(0.0, min(1.0, (av - A0).dot(v_) / max(v_.length_squared, 1e-9)))
+                    dp = min(dp, (av - q_).length)
+            at_ = n0 - h0
+            q_ = h0 + at_ * max(0.0, min(1.0, (E - h0).dot(at_) / max(at_.length_squared, 1e-9)))
+            da = min([9.0] + [DB.seg_closest(np.array(S), np.array(E), a0_, a1_)[0] for a0_, a1_ in arms_])
+            rows.append((self._arm_head_pen(side), dp, (E - q_).length, da))
+        B.two_bone(f"{side}Arm", f"{side}ForeArm", W, pole, reach=Bc["arm_reach"])
+        B.hand_to(side, y, n)
+        return e_.copy(), u.copy(), phi, rows
 
     def whip_w(self, t):
         """How much t is in a whip's closed turn (0..1: up over 2 to 2.6, down over 5 to 5.6)."""
@@ -667,7 +840,7 @@ class Floor:
         self._parts_cache = {}   # each dancer's body surface (DB.body_parts), for hands resting on a partner
         self._whip_pairs = None  # (lead, follow) -> the closed hold's weight curve
         self._held_prev, self._palm_push, self._srf_c = {}, {}, {}
-        self._knee_plan, self._frame_i, self._cg_z = {}, {}, {}
+        self._knee_plan, self._frame_i, self._cg_z, self._ua_push = {}, {}, {}, {}
         self._hold_prev = {}     # her hand's last place on his arm in the closed hold (t, point)
         self._hold_pq = {}       # the point on his arm it rests on (t, point)
         for d in self.dancers.values():
@@ -1235,6 +1408,7 @@ class Floor:
                         Pt = Pt + self._steady((name, "guard"), t, D[pn_], c_)
                         self._pt_prev[(name, s)] = (t, Pt.copy())
                 d.state["avoid_pt"] = D[pn_].body.mid("Head") if pn_ in D else None
+                d.state["avoid_body"] = D[pn_].body if pn_ in D else None
                 arm_in[(name, s)] = (Pt, y, n, pole)
                 ratios[(name, s)] = (d.arm(s, Pt, y, n, pole, t), w)
         for L, w, wf_ in closed_links:
@@ -1290,9 +1464,19 @@ class Floor:
         limited to a rate looking only backward, it came too late and the thighs went through each other. So: what
         each frame needs alone, one direction per stretch of contact, and a curve that rises to it ahead of the
         contact and comes back after it, at most KNEE_PLAN_STEP a frame."""
-        D, n = self.dancers, len(self.frames)
+        D, n = self.dancers, len(self._all_frames)
+        # the hips first: what each frame's legs need, then a curve through it
+        hd = {nm: np.zeros(n) for nm in D}
+        for d in D.values():
+            d.fps_, d.hip_plan = self.fps, {}
+        for i, f in enumerate(self._all_frames):
+            self._lower_all(f / self.fps)
+            for nm, d in D.items():
+                hd[nm][i] = float(d.state["pel"].z)
+        for nm, d in D.items():
+            d.hip_plan = {int(f): float(v_) for f, v_ in zip(self._all_frames, hip_curve(hd[nm], HIP_RISE_M))}
         raw = {(nm, s): np.zeros(n) for nm in D for s in ("Left", "Right")}
-        for i, f in enumerate(self.frames):
+        for i, f in enumerate(self._all_frames):
             links, partner = self._lower_all(f / self.fps)
             done = set()
             for L in links:
@@ -1307,9 +1491,97 @@ class Floor:
                     if ax_ is not None and now is not None:
                         u, b_ = ax_
                         raw[(nm, s)][i] = math.atan2(u.dot(b_.cross(now[1])), b_.dot(now[1]))
-        self._frame_i = {int(f): i for i, f in enumerate(self.frames)}
-        self._knee_plan = {k_: knee_curve(v_, math.radians(KNEE_PLAN_STEP)) for k_, v_ in raw.items()
+        self._frame_i = {int(f): i for i, f in enumerate(self._all_frames)}
+        # (the usual limit on the turn, but for a whip whose steps can't clear the legs: `Plan.whip_wide`)
+        tf_ = np.array(self._all_frames, float) / self.fps
+        caps = {nm: np.full(n, math.radians(KNEE_TURN_WIDE)) for nm in D}
+        for nm, d in D.items():
+            for b0_, pn_, _n in d.track.patterns:
+                if pn_ == "WHIP":
+                    caps[nm][(tf_ >= self.plan.T(b0_ + 0.8)) & (tf_ <= self.plan.T(b0_ + 5.4))] = \
+                        math.radians(KNEE_TURN_MAX)
+        for fo_, ld_, ta_, tb_ in getattr(self.plan, "whip_wide", []):
+            for nm in (fo_, ld_):
+                if nm in caps:
+                    caps[nm][(tf_ >= ta_) & (tf_ <= tb_)] = math.radians(KNEE_TURN_WIDE)
+        self._knee_plan = {k_: knee_curve(v_, math.radians(KNEE_PLAN_STEP), caps[k_[0]]) for k_, v_ in raw.items()
                            if np.any(np.abs(v_) > math.radians(1.0))}
+        # again from that plan: the curve rounds its peaks, and what still touches is put back into the plan (rise and
+        # fall at the plan's rate) rather than left to a frame's own clearing, where it would flick (round 13)
+        for _ in range(KNEE_PLAN_PASSES):
+            raw = {(nm, s): np.zeros(n) for nm in D for s in ("Left", "Right")}
+            for i, f in enumerate(self._all_frames):
+                links, partner = self._lower_all(f / self.fps)
+                for nm, d in D.items():
+                    d.knee_begin({s: float(self._knee_plan[(nm, s)][i]) if (nm, s) in self._knee_plan else 0.0
+                                  for s in ("Left", "Right")})
+                done = set()
+                for L in links:
+                    k_ = (L.lead, L.follow)
+                    if partner.get(L.lead) == L.follow and k_ not in done:
+                        done.add(k_)
+                        self._legs_clear(D[L.lead], D[L.follow])
+                for nm, d in D.items():
+                    for s, (b_, a0) in d._knee_base.items():
+                        ax_ = d._leg_axis(s)
+                        raw[(nm, s)][i] = a0
+                        if ax_ is not None:
+                            u, nd = ax_
+                            q_ = (b_ - u * b_.dot(u)).normalized()
+                            raw[(nm, s)][i] = math.atan2(u.dot(q_.cross(nd)), q_.dot(nd))
+            self._knee_plan = {k_: knee_curve(v_, math.radians(KNEE_PLAN_STEP), caps[k_[0]]) for k_, v_ in raw.items()
+                               if np.any(np.abs(v_) > math.radians(1.0))}
+
+    def _plan_elbows(self):
+        """Each raised arm's elbow over the span (round 13), before the span is posed. One solve finds the frames where
+        an arm comes within 3 cm of its own head or where the elbow's place would jump. A second tries the elbow all
+        the way round the shoulder-to-wrist line at those frames and SWIVEL_PAD either side, and `swivel_path` takes one
+        continuous way round."""
+        D, t0_ = self.dancers, time.time()
+        for d in D.values():
+            d.fps_ = self.fps
+            # (hers: his arms have no such jumps, and planned at the same time as hers they moved into her raised arm)
+            d.swv_mode = "flag" if d.role == "follow" else None
+            d.swv_flag, d.swv_plan = {"Left": {}, "Right": {}}, {"Left": {}, "Right": {}}
+            d._swv_e = {}
+        for f in self._all_frames:
+            self.solve_frame(f / self.fps)
+        f0, f1 = self._all_frames[0], self._all_frames[-1]
+        for d in D.values():
+            d.swv_want, d.swv_tab = {"Left": set(), "Right": set()}, {"Left": {}, "Right": {}}
+            for s in ("Left", "Right"):
+                fl = d.swv_flag[s]
+                for f in sorted(fl):
+                    v = fl[f]
+                    if v is None:
+                        continue
+                    pv = fl.get(f - 1)
+                    jump = pv is not None and v[2].dot(pv[2]) < math.cos(math.radians(SWIVEL_JUMP_DEG))
+                    if (v[0] and v[1] > -1.0) or jump:
+                        d.swv_want[s].update(g_ for g_ in range(max(f0, f - SWIVEL_PAD), min(f1, f + SWIVEL_PAD) + 1)
+                                             if fl.get(g_) is not None)
+            d.swv_mode = "scan" if d.role == "follow" else None
+        for f in self._all_frames:
+            self.solve_frame(f / self.fps)
+        n_ = 0
+        for d in D.values():
+            d.swv_mode = None
+            for s in ("Left", "Right"):
+                fs = [f for f in sorted(d.swv_want[s]) if d.swv_tab[s].get(f) is not None]
+                d.swv_want[s] = set(fs)
+                n_ += len(fs)
+                i = 0
+                while i < len(fs):
+                    j = i
+                    while j + 1 < len(fs) and fs[j + 1] == fs[j] + 1:
+                        j += 1
+                    run = [d.swv_tab[s][f] for f in fs[i:j + 1]]
+                    if len(run) >= 3:
+                        for f, r_, a_ in zip(fs[i:j + 1], run, swivel_path(run)):
+                            d.swv_plan[s][f] = Quaternion(r_[1], float(a_)) @ r_[0]
+                    i = j + 1
+            d.swv_tab = {"Left": {}, "Right": {}}
+        print(f"elbows planned: {n_} arm-frames, {time.time() - t0_:.0f} s", flush=True)
 
     def _legs_planned(self, links, partner, t):
         """This frame's knees: each at its planned turn, then whatever still touches cleared, a little."""
@@ -1447,6 +1719,35 @@ class Floor:
             y0, n0 = y1, n1
             fd.state["avoid_pt"] = None
             ratios[kf] = (fd.arm("Left", P1, y0, n0, po0, t), ratios[kf][1])
+            # her upper arm kept off his as her hand comes onto it, a small push on her elbow carried from frame to frame
+            # and rising slowly (round 13: on 2.8 to 2.95 the two upper arms' lines came within 2 mm. Her arm is folded
+            # there, so a larger or planned push swung her elbow 7 to 13 cm in a frame)
+            if fd.swv_mode is None:
+                pp_ = self._ua_push.get(kf)
+                off_ = pp_[1] * CLOSED_PALM_KEEP if pp_ is not None and 0.0 < t - pp_[0] <= 0.05 else Vector()
+                if off_.length > 1e-4:
+                    ratios[kf] = (fd.arm("Left", P1, y0, n0, po0 + off_, t), ratios[kf][1])
+                added_ = 0.0
+                for _ in range(4):
+                    sa_, ea_ = fd.body.head("LeftArm"), fd.body.head("LeftForeArm")
+                    dd_, qa_, qb_ = DB.seg_closest(np.array(sa_), np.array(ea_), np.array(ld.body.head("RightArm")),
+                                                   np.array(ld.body.head("RightForeArm")))
+                    need_ = CLOSED_UA_MIN_M - dd_
+                    if need_ <= 0.0 or added_ >= CLOSED_UA_RISE_M:
+                        break
+                    away_ = Vector(qa_) - Vector(qb_)
+                    away_ = away_.normalized() if away_.length > 1e-4 else -ld.state["l"]
+                    st_ = min(need_ * 6.0 + 0.01, CLOSED_UA_RISE_M - added_)
+                    off_ = off_ + away_ * st_
+                    added_ += st_
+                    ratios[kf] = (fd.arm("Left", P1, y0, n0, po0 + off_, t), ratios[kf][1])
+                # (not at the price of her hand in her own face: her arm is folded close to it here)
+                for _ in range(3):
+                    if off_.length < 1e-4 or fd.own_head_pen("Left") <= 0.0:
+                        break
+                    off_ = off_ * 0.5
+                    ratios[kf] = (fd.arm("Left", P1, y0, n0, po0 + off_, t), ratios[kf][1])
+                self._ua_push[kf] = (t, off_.copy())
             pv = self._pt_prev.get(kf)
             if pv is not None:
                 self._pt_prev[kf] = (pv[0], P1.copy())
@@ -1637,7 +1938,13 @@ class Floor:
             for name, d in D.items():
                 parts[name] = DB.body_parts(d.coll, d.body)
         kp = {name: [] for name in D}
+        # (a few frames ahead of the span, so its first frames have something to follow: round 13)
+        lead_ = list(range(max(0, self.frames[0] - LEAD_IN_FRAMES), self.frames[0]))
+        self._all_frames = lead_ + list(self.frames)
         self._plan_knees()
+        self._plan_elbows()
+        for f in lead_:
+            self.solve_frame(f / self.fps)
         landed = {}
         foot_hist = {name: {"Left": [], "Right": []} for name in D}
         for i, f in enumerate(self.frames):
@@ -2090,6 +2397,16 @@ class Floor:
                         f"the steps either side")
         return out
 
+    def limb_continuity_report(self):
+        """Frame jumps on every elbow, wrist, knee and ankle of every dancer (dance_audit.limb_continuity; round 13)."""
+        import dance_audit as AU
+        out = AU.limb_continuity(self.plan, self.kp, self.frames, self.fps)
+        out["_what"] = ("a frame's step in the world more than 3, 6 or 10 cm off the mean of the steps either side, per "
+                        "joint class, every dancer; the first and last three frames of the span aren't counted; an "
+                        "ankle's are split by whether that foot is in a step (lift to landing, two frames either side) "
+                        "or meant to be standing")
+        return out
+
     def pelvis_drop_report(self):
         """Per pattern, follows and leads apart: how far the pelvis drops below standing within the pattern
         (dance_audit.pelvis_drop; round 7)."""
@@ -2148,6 +2465,7 @@ class Floor:
             out["underarm"] = self.underarm_report()
             out["closeness"] = self.closeness_report()
             out["hand_speed"] = self.hand_speed_report()
+            out["limb_continuity"] = self.limb_continuity_report()
             out["pelvis_drop"] = self.pelvis_drop_report()
         out["arms"] = {f"fig {p}": v for p, v in sorted(self.arms.items())}
         pal = {}

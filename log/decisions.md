@@ -527,3 +527,33 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Twelfth round"); production log 
   - **32, limb jumps as a standing check:** yes, for elbows, knees and ankles, with ankle landings counted apart.
   - **33:** solve a few frames ahead of each span.
 - **Standing rule added:** frame-to-frame continuity is checked on every limb joint, not only the hands.
+
+## 24. 2026-11-21 — M3 dance, thirteenth round: her elbow continuous, limb continuity standing; a dancer's own legs through each other sent back (agent, from decisions 23; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Thirteenth round"); production log 22.
+- **The subagent's proposals 57–63 are accepted.**
+  - **57, her raised elbow planned over the span,** one continuous way round her head. Elbow jumps over 10 cm 23 → 0,
+    over 6 cm 86 → 0.
+  - **58, the whip's closed-turn steps relaxed** so the knees stay nearer over the feet. Median knee offset 8.7 → 3.1 cm
+    (his), 6.3 → 2.8 (hers).
+  - **59, chorus 1 beat 72 keeps round 12's steps** for now (see 34 below).
+  - **60, the hips' height planned over the span.** Hip jumps over 3 cm 24 → 0.
+  - **61, a standing limb-continuity check** in `checks.json`.
+  - **62, a step of 30 cm or more takes at least 0.2 s.**
+  - **63, each span solved 12 frames ahead,** and her upper arm kept off his by a small push that rises slowly.
+- **Sent back for the fourteenth round:**
+  - **A dancer's own legs pass through each other.** Own shin lines are under 6 cm apart on 854 of 23,910 dancer-frames,
+    in 160 moments, including the Follow's whip on 3. This was found in the agent's review; every leg check compared
+    partners only.
+  - **The knees at 5.25 to 5.75 of the whip,** where most of the remaining bow is.
+  - **Her held hand in the world,** 1.31–1.36 m/s in three passes, which the standing check doesn't measure.
+  - **Her forearm near his nose,** at least 21.8 cm in one pass (round 12: 27.2). To go back to at least 25 cm.
+- **The agent's answers to the subagent's open questions 34–38.** None is put to the human.
+  - **34, chorus 1 beat 72's bowed knees:** not accepted. Rethink that couple's way out.
+  - **35, one frame of upper arms at 8.0 cm:** accepted.
+  - **36, rotation 1's anchor at 5.9 cm:** accepted, inside the other whips' range and round 10's 6.0.
+  - **37, the long step on 4 at up to 5.7 m/s:** not accepted. Spread the travel over the triple, keeping the pass's
+    timing.
+  - **38, his stance at 30 cm:** accepted for now.
+- **Standing rule added:** no dancer's leg passes through their own other leg. A crossing step goes in front of or
+  behind the other leg.

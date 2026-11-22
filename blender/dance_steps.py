@@ -196,6 +196,21 @@ def seg2d(p1, q1, p2, q2):
     return math.hypot(x[0] - y[0], x[1] - y[1]), np.array(x), np.array(y)
 
 
+def seg3d(p1, q1, p2, q2):
+    """The distance between two segments in 3D."""
+    d1, d2, r = q1 - p1, q2 - p2, p1 - p2
+    a, e, f = float(d1 @ d1), float(d2 @ d2), float(d2 @ r)
+    c, b = float(d1 @ r), float(d1 @ d2)
+    den = a * e - b * b
+    s_ = min(1.0, max(0.0, (b * f - c * e) / den)) if den > 1e-9 else 0.0
+    t_ = (b * s_ + f) / e if e > 1e-9 else 0.0
+    if t_ < 0.0:
+        t_, s_ = 0.0, (min(1.0, max(0.0, -c / a)) if a > 1e-9 else 0.0)
+    elif t_ > 1.0:
+        t_, s_ = 1.0, (min(1.0, max(0.0, (b - c) / a)) if a > 1e-9 else 0.0)
+    return float(np.linalg.norm(p1 + d1 * s_ - p2 - d2 * t_))
+
+
 def dirv(deg):
     """The unit vector at an angle (degrees) in the pattern's (along, across) frame."""
     return np.array([math.cos(math.radians(deg)), math.sin(math.radians(deg))])
@@ -688,6 +703,10 @@ WHIP_CANDS = [(h_, r_, l_, f_) for h_ in (0.09, 0.11, 0.13) for r_ in (0.11, 0.1
               for l_ in (0.09, 0.13) for f_ in (0.4, 0.6)]
 WHIP_TOUCH = 2.0
 WHIP_REACH, WHIP_REACH_DROP_M = 1.5, 0.015   # a frame his hips must drop over this for a standing foot's reach counts
+WHIP_RELAX_STEPS, WHIP_RELAX_MOVE_M, WHIP_RELAX_BETWEEN = (0.04, 0.03, 0.02, 0.02), 0.09, 0.35   # the closed turn's steps
+WHIP_STUCK_LEGS_M = 0.02      # legs still this far into each other after the steps are relaxed: see `_whip_feet`
+WHIP_RELAX_LEG_ROOM_M = 0.025  # how clear of each other the plan's legs are kept (the posed ones sit a little differently)
+STEP_LONG_M, STEP_SWING_MIN_S = 0.30, 0.20   # a step this long takes at least this long in the air
 WHIP_REACH_MOVE_M = 0.09     # the most such a foot is brought in toward him
 WHIP_LEG_REACH, WHIP_HIP_JOINT_M = 0.985, 0.084  # (config's leg_reach; his hip joint under `hips_z`)
 WHIP_CANDS_KEPT, WHIP_BETWEEN = 20, 0.65     # how many go on to the feet pass; the share of 3 to 5 each foot is to be between
@@ -793,12 +812,13 @@ HANDS = {"SP": 2, "LSP": 1, "UAP": 1, "TUCK": 2, "WHIP": 1, "XSP": 2, "XLSP": 1,
 
 class FootKey:
     __slots__ = ("t", "pos", "yaw", "pitch", "kind", "label", "lift", "t_off", "pivot", "yaw_rel", "t_nom",
-                 "role", "plan_t", "fast", "toe", "bow")
+                 "role", "plan_t", "fast", "toe", "bow", "t_off0")
 
     def __init__(self, t, pos, yaw, pitch=0.0, kind="step", label="", lift=None):
         self.t, self.pos, self.yaw, self.pitch = float(t), np.array(pos, float), float(yaw), float(pitch)
         self.kind, self.label, self.lift = kind, label, lift
         self.t_off = None
+        self.t_off0 = None      # its lift-off before a long step's is brought forward
         self.pivot = False
         self.yaw_rel = 0.0
         self.t_nom = None
@@ -1913,7 +1933,8 @@ class Plan:
 
     def _derive(self):
         ws = self.cfg["timing"]
-        self._whip_keys, self._whip_triple = set(), set()
+        self._whip_keys, self._whip_triple, self._body_memo = set(), set(), {}
+        self.whip_wide = []
         for nm, tr in self.tracks.items():
             # facing (plan time; a follow's connected keys move by her lag)
             self._yaw_and_steps(tr)
@@ -1930,7 +1951,8 @@ class Plan:
         to 5 lands where its foot belongs in the dancer's own frame at the middle of the time it stands (the couple
         turning under it), WHIP_STEPS: right hip to right hip, his right foot between hers and hers between his, as
         the whip is danced; `_feet_apart` then keeps them from touching."""
-        self._whip_keys, self._whip_triple = set(), set()
+        self._whip_keys, self._whip_triple, self._body_memo = set(), set(), {}
+        self.whip_wide = []
         for fo in self.tracks.values():
             if fo.role != "follow":
                 continue
@@ -1951,45 +1973,174 @@ class Plan:
                     return (WHIP_TOUCH * sc_[0] + WHIP_REACH * sc_[3] +
                             100.0 * max(0.0, WHIP_BETWEEN - min(sc_[1], sc_[2])),
                             -min(sc_[1], sc_[2]), ci_)
-                ranked = []
-                for ci, cand in enumerate(WHIP_CANDS):
-                    for k, p_, bw_ in saved:
-                        k.pos, k.bow = p_.copy(), bw_
-                    self._place_whip(fo, ld, t_lo, t_hi, cand)
-                    ranked.append((key_of(self._whip_score(fo, ld, b0, step=2), ci), ci))
-                best = None
-                for _, ci in sorted(ranked)[:WHIP_CANDS_KEPT]:
-                    for k, p_, bw_ in saved:
-                        k.pos, k.bow = p_.copy(), bw_
-                    self._place_whip(fo, ld, t_lo, t_hi, WHIP_CANDS[ci])
-                    self._feet_apart(only=(fo, ld), window=win, passes=12)
-                    key_ = key_of(self._whip_score(fo, ld, b0), ci)
-                    if best is None or key_ < best[0]:
-                        best = (key_, [(k, k.pos.copy(), k.bow) for k in keys])
-                for k, p_, bw_ in best[1]:
-                    k.pos, k.bow = p_, bw_
-                # the best one given the feet pass's full length, kept if that leaves it better
-                self._feet_apart(only=(fo, ld), window=win)
-                if key_of(self._whip_score(fo, ld, b0), best[0][2]) > best[0]:
+                def search():
+                    ranked = []
+                    for ci, cand in enumerate(WHIP_CANDS):
+                        for k, p_, bw_ in saved:
+                            k.pos, k.bow = p_.copy(), bw_
+                        self._place_whip(fo, ld, t_lo, t_hi, cand)
+                        ranked.append((key_of(self._whip_score(fo, ld, b0, step=2), ci), ci))
+                    best = None
+                    for _, ci in sorted(ranked)[:WHIP_CANDS_KEPT]:
+                        for k, p_, bw_ in saved:
+                            k.pos, k.bow = p_.copy(), bw_
+                        self._place_whip(fo, ld, t_lo, t_hi, WHIP_CANDS[ci])
+                        self._feet_apart(only=(fo, ld), window=win, passes=12)
+                        key_ = key_of(self._whip_score(fo, ld, b0), ci)
+                        if best is None or key_ < best[0]:
+                            best = (key_, [(k, k.pos.copy(), k.bow) for k in keys])
                     for k, p_, bw_ in best[1]:
                         k.pos, k.bow = p_, bw_
-                # what still touches, moved a little further, if that leaves the right feet between
-                for _ in range(3):
-                    sc0 = self._whip_score(fo, ld, b0)
-                    if sc0[0] == 0:
-                        break
-                    kept = [(k, k.pos.copy(), k.bow) for k in keys]
-                    self._feet_apart(only=(fo, ld), window=win, passes=8, triple_cap=FOOT_MOVE_REPAIR,
-                                     walk_cap=FOOT_MOVE_REPAIR_WALK, walk_until=self.T(b0 + 5.2))
-                    sc1 = self._whip_score(fo, ld, b0)
-                    if sc1[0] >= sc0[0] or min(sc1[1], sc1[2]) < min(sc0[1], sc0[2]) - 0.06:
-                        for k, p_, bw_ in kept:
+                    # the best one given the feet pass's full length, kept if that leaves it better
+                    self._feet_apart(only=(fo, ld), window=win)
+                    if key_of(self._whip_score(fo, ld, b0), best[0][2]) > best[0]:
+                        for k, p_, bw_ in best[1]:
                             k.pos, k.bow = p_, bw_
-                        break
+                    # what still touches, moved a little further, if that leaves the right feet between
+                    for _ in range(3):
+                        sc0 = self._whip_score(fo, ld, b0)
+                        if sc0[0] == 0:
+                            break
+                        kept = [(k, k.pos.copy(), k.bow) for k in keys]
+                        self._feet_apart(only=(fo, ld), window=win, passes=8, triple_cap=FOOT_MOVE_REPAIR,
+                                         walk_cap=FOOT_MOVE_REPAIR_WALK, walk_until=self.T(b0 + 5.2))
+                        sc1 = self._whip_score(fo, ld, b0)
+                        if sc1[0] >= sc0[0] or min(sc1[1], sc1[2]) < min(sc0[1], sc0[2]) - 0.06:
+                            for k, p_, bw_ in kept:
+                                k.pos, k.bow = p_, bw_
+                            break
+                search()
                 self._whip_reach(fo, ld, b0)
+                self._whip_relax(fo, ld, b0)
                 self._whip_bows(fo, ld, b0)
+                # (one whip, chorus 1 at beat 72, where his left leg and her right cross on the way out, has no footwork
+                # within reach that clears them without the feet touching or a hip dropping: it is searched again as
+                # round 12 stepped it, with its swings timed as they were, and its knees alone may turn past the usual
+                # limit; round 13)
+                if max(self._legs_into(fo, ld, t) for t in np.arange(self.T(b0 + 1.0), self.T(b0 + 5.0), 1.0 / 30.0)) \
+                        > WHIP_STUCK_LEGS_M:
+                    for k, p_, bw_ in saved:
+                        k.pos, k.bow = p_.copy(), bw_
+                        if k.t_off0 is not None:
+                            k.t_off = k.t_off0
+                    search()
+                    self._whip_reach(fo, ld, b0)
+                    self._whip_bows(fo, ld, b0)
+                    self.whip_wide.append((fo.name, ld.name, self.T(b0 + 0.8), self.T(b0 + 5.4)))
                 for k in keys:
                     self._whip_keys.add(id(k))    # settled: the general feet pass leaves them as they are
+
+    def _body_at(self, tr, t):
+        """(pelvis xy, its left) at t, kept: neither depends on where the whip's steps go, and the search asks often."""
+        key = (id(tr), round(float(t), 5))
+        v = self._body_memo.get(key)
+        if v is None:
+            yh = float(tr.yaw(t)[0]) + (float(tr.twist(t)) if hasattr(tr, "twist") else 0.0)
+            v = self._body_memo[key] = (np.asarray(tr.pelvis(t))[:2], left_of(yh))
+        return v
+
+    def _leg_line(self, tr, F, t):
+        """The leg as the pose would have it with its knee over its own foot: (hip, knee, ankle), 3D."""
+        d_ = self.dims[tr.person]
+        pe, le = self._body_at(tr, t)
+        h = np.r_[pe + (0.09 if F == "L" else -0.09) * le, d_["hips_z"] - WHIP_HIP_JOINT_M]
+        a0, a1 = tr.foot_seg(F, t)
+        a = np.r_[a0, 0.08 + tr.foot_at(F, t)[3]]
+        f = (a1 - a0) / max(float(np.linalg.norm(a1 - a0)), 1e-6)
+        L = d_["leg"] * 0.5
+        v = a - h
+        n = float(np.linalg.norm(v))
+        if n >= 2.0 * L * 0.999:
+            a = h + v / n * (2.0 * L * 0.999)
+            v = a - h
+            n = float(np.linalg.norm(v))
+        u = v / n
+        pole = np.r_[f * 0.6 + le * (0.06 if F == "L" else -0.06), 0.0]
+        pole = pole - u * float(pole @ u)
+        pole = pole / max(float(np.linalg.norm(pole)), 1e-6)
+        return h, h + v * 0.5 + pole * math.sqrt(max(L * L - n * n * 0.25, 0.0)), a
+
+    def _legs_into(self, fo, ld, t):
+        """How far a couple's thighs and shins would be into each other with each knee over its own foot (m)."""
+        worst = -9.0
+        his = [self._leg_line(ld, F, t) for F in ("L", "R")]
+        hers = [self._leg_line(fo, F, t) for F in ("L", "R")]
+        for h1, k1, a1 in his:
+            for p_, q_, r_ in ((h1, k1, 0.07), (k1, a1, 0.05)):
+                for h2, k2, a2 in hers:
+                    for u_, v_, w_ in ((h2, k2, 0.07), (k2, a2, 0.05)):
+                        worst = max(worst, r_ + w_ - seg3d(p_, q_, u_, v_))
+        return worst
+
+    def _whip_relax(self, fo, ld, b0):
+        """The steps of the closed turn moved a few centimetres so the legs clear each other with the knees over their
+        feet (round 13: left to the knees, the clearing bowed them up to 23 cm to the side of the way the feet point).
+        Each step in turn, a few tries round where it is: what it costs, over the frames it stands and swings, in legs
+        into each other, feet touching, his hips pulled down and the right feet not between."""
+        t_lo, t_hi = self.T(b0 + 1.0), self.T(b0 + 5.2)
+        t3, t5 = self.T(b0 + 2.0), self.T(b0 + 4.0)
+        # (every frame where two swings cross on 3a to 4 and as she leaves on 5 to 5a; every other frame elsewhere)
+        grid = np.arange(self.T(b0 + 1.0), self.T(b0 + 6.6), 1.0 / 30.0)
+        keep_ = np.zeros(len(grid), bool)
+        keep_[::2] = True
+        keep_ |= ((grid >= self.T(b0 + 2.6)) & (grid <= self.T(b0 + 3.1))) | \
+            ((grid >= self.T(b0 + 4.0)) & (grid <= self.T(b0 + 4.8)))
+        grid = grid[keep_]
+        # (how far each one's reach takes the hips down as the steps stand: moved, a step may not ask for more. Round 13:
+        # her walk out of the turn, moved, took her down to 12 cm at the anchor)
+        drop0 = {id(tr): [self._lead_reach_drop(tr, t) for t in grid] for tr in (fo, ld)}
+        def at(i):
+            t = grid[i]
+            c_ = 100.0 * max(0.0, self._legs_into(fo, ld, t) + WHIP_RELAX_LEG_ROOM_M)
+            segs = {(tr.role, F): tr.foot_seg(F, t) for tr in (fo, ld) for F in ("L", "R")}
+            c_ += 200.0 * max(0.0, 0.09 - min(seg2d(*segs[("lead", a)], *segs[("follow", b)])[0]
+                                              for a in "LR" for b in "LR"))
+            c_ += 100.0 * max(0.0, self._lead_reach_drop(ld, t) - max(WHIP_REACH_DROP_M, drop0[id(ld)][i]))
+            over_ = self._lead_reach_drop(fo, t) - drop0[id(fo)][i] - 0.003
+            c_ += 1000.0 if over_ > 0.0 else 0.0
+            if t3 <= t <= t5:
+                ph, lh = self._body_at(ld, t)
+                hr, hl = float((segs[("lead", "R")][0] - ph) @ lh), float((segs[("lead", "L")][0] - ph) @ lh)
+                sr, sl = float((segs[("follow", "R")][0] - ph) @ lh), float((segs[("follow", "L")][0] - ph) @ lh)
+                c_ += WHIP_RELAX_BETWEEN * (not (min(sr, sl) < hr < max(sr, sl)))
+                c_ += WHIP_RELAX_BETWEEN * (not (min(hr, hl) < sr < max(hr, hl)))
+            return c_
+        keys = []
+        for tr in (fo, ld):
+            for F in ("L", "R"):
+                ks = tr.feet[F]
+                for i, k in enumerate(ks):
+                    if t_lo <= k.t <= t_hi and k.kind not in ("tap", "kick", "start", "anchor"):
+                        nx = ks[i + 1] if i + 1 < len(ks) else None
+                        keys.append((k.t, k, nx))
+        keys.sort(key=lambda x: x[0])
+        start = {id(k): k.pos.copy() for _, k, _ in keys}
+        for step in WHIP_RELAX_STEPS:
+            for _, k, nx in keys:
+                t0 = k.t_off if k.t_off is not None and k.t_off < k.t else k.t
+                t1 = nx.t if nx is not None else k.t + 0.5
+                ts = np.nonzero((grid >= t0) & (grid <= t1))[0]
+                total = lambda: sum(at(i_) for i_ in ts) + 0.02 * (100.0 * float(np.linalg.norm(k.pos - start[id(k)]))) ** 2
+                p0, best = k.pos.copy(), total()
+                bp = p0
+                for a_ in range(8):
+                    q_ = p0 + step * np.array([math.cos(a_ * math.pi / 4.0), math.sin(a_ * math.pi / 4.0)])
+                    if float(np.linalg.norm(q_ - start[id(k)])) > WHIP_RELAX_MOVE_M:
+                        continue
+                    k.pos = q_
+                    c_ = total()
+                    if c_ < best - 1e-3:
+                        best, bp = c_, q_
+                k.pos = bp.copy()
+                # and the swing into it, curved to go round the partner's leg
+                if k.t_off is not None and k.t_off < k.t:
+                    b0_ = bb = k.bow
+                    for db in (-0.12, -0.08, -0.04, 0.04, 0.08, 0.12):
+                        k.bow = float(np.clip(b0_ + db, -FOOT_BOW_MAX, FOOT_BOW_MAX))
+                        c_ = total()
+                        if c_ < best - 1e-3:
+                            best, bb = c_, k.bow
+                    k.bow = bb
 
     def _whip_reach(self, fo, ld, b0):
         """A foot he stands on that his leg can't reach without taking his hips down comes in toward him, 3 cm at a
@@ -2140,8 +2291,8 @@ class Plan:
         2 cm and let them up 3 cm in a frame)."""
         d_ = self.dims[ld.person]
         kL, hz = WHIP_LEG_REACH * d_["leg"], d_["hips_z"] - WHIP_HIP_JOINT_M
-        yh = float(ld.yaw(t)[0]) + (float(ld.twist(t)) if hasattr(ld, "twist") else 0.0)
-        pe, le, drop = np.asarray(ld.pelvis(t))[:2], left_of(yh), 0.0
+        pe, le = self._body_at(ld, t)
+        drop = 0.0
         for F, sg in (("L", 0.09), ("R", -0.09)):
             if ld.foot_at(F, t)[4]:
                 # (the ankle: the back of the foot's line, within a centimetre of where the pose puts it)
@@ -2502,6 +2653,11 @@ class Plan:
                     k.t_off = base + min(0.08 * gap, 0.04)
                 if k.kind == "kick":
                     k.t_off = base + min(0.15 * gap, 0.06)
+                # a long step isn't squeezed into a few frames when the other foot lands late (round 13: 54 cm in 3.6
+                # frames on a whip's 4, peaking at 6.7 m/s): it lifts as the other foot comes down
+                k.t_off0 = k.t_off
+                if k.kind not in ("tap", "kick") and float(np.linalg.norm(k.pos - prev.pos)) >= STEP_LONG_M:
+                    k.t_off = max(min(k.t_off, k.t - STEP_SWING_MIN_S), prev.t + 0.01)
         tr.dips = sorted(k.t for f in ("L", "R") for k in feet[f] if k.kind not in ("tap", "kick", "start"))
 
     def _partner_dir(self, tr, t, f):

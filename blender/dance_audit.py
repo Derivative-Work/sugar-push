@@ -968,6 +968,63 @@ def summarize_hand_speed(moves, jumps):
             "biggest_jumps": sorted(jumps, key=lambda r: -r["m"])[:6]}
 
 
+# ---------------------------------------------------------------- limb continuity (round 13; decisions 23)
+# The hand-jump check looked only at wrists, and missed knees flicking up to 77 cm between frames (rounds 10 and 11) and a
+# raised elbow crossing her head in one frame (rounds 9 to 12). The same measure, on every limb joint of every dancer:
+# a frame's step (world) off the mean of the steps either side. A foot's own steps are fast by design (a triple's swing
+# is a few frames), so an ankle's jumps are counted apart: during a step of that foot (lift to landing, two frames
+# either side) or while it is meant to stand.
+
+LIMB_JOINTS = (("elbow", (("R", 3), ("L", 6))), ("wrist", (("R", K_RWR), ("L", K_LWR))), ("knee", (("R", 9), ("L", 12))),
+               ("ankle", (("R", 10), ("L", 13))))
+LIMB_JUMP_M = (0.03, 0.06, 0.10)
+
+
+def limb_jump(p):
+    """Each frame's step off the mean of the steps either side (m), 0 in the first and last three frames."""
+    n = len(p)
+    if n < 7:
+        return np.zeros(n)
+    d = np.diff(p, axis=0)
+    o = np.r_[0.0, np.linalg.norm(d[1:-1] - (d[:-2] + d[2:]) / 2, axis=1), 0.0, 0.0][:n]
+    o[:3] = 0.0
+    o[-3:] = 0.0
+    return o
+
+
+def limb_continuity(P, kp, frames, fps):
+    """{joint class: counts over 3, 6 and 10 cm, the biggest, the worst few}; "ankle in a step" and "ankle standing"
+    apart."""
+    fr = np.asarray(frames)
+    bt = np.array([P.grid.beat_at(f / fps) for f in fr])
+    rows = {}
+    for nm, k in kp.items():
+        tr = P.tracks.get(nm)
+        for joint, ids in LIMB_JOINTS:
+            for side, j in ids:
+                o = limb_jump(k[:, j])
+                cls = np.full(len(o), joint, dtype=object)
+                if joint == "ankle":
+                    in_step = np.zeros(len(o), bool)
+                    if tr is not None:
+                        for ky in tr.feet[side]:
+                            if ky.t_off is not None and ky.t_off < ky.t:
+                                in_step |= (fr >= ky.t_off * fps - 2) & (fr <= ky.t * fps + 2)
+                    cls = np.where(in_step, "ankle in a step", "ankle standing")
+                for c_ in set(cls.tolist()):
+                    m = cls == c_
+                    for i in np.nonzero(m & (o > LIMB_JUMP_M[0]))[0]:
+                        rows.setdefault(c_, []).append({"dancer": nm, "joint": f"{side} {joint}", "frame": int(fr[i]),
+                                                        "beat": round(float(bt[i]), 2), "m": float(o[i])})
+    out = {}
+    for c_ in ("elbow", "wrist", "knee", "ankle in a step", "ankle standing"):
+        v = rows.get(c_, [])
+        out[c_] = {"over_3cm": sum(r["m"] > 0.03 for r in v), "over_6cm": sum(r["m"] > 0.06 for r in v),
+                   "over_10cm": sum(r["m"] > 0.10 for r in v), "max_m": round(max([r["m"] for r in v] or [0.0]), 3),
+                   "worst": [dict(r, m=round(r["m"], 3)) for r in sorted(v, key=lambda r: -r["m"])[:5]]}
+    return out
+
+
 # ---------------------------------------------------------------- the pelvis's drop per pattern (round 7; decisions 17)
 # How far each dancer's pelvis drops below standing within a pattern (counts 1 to n): standing is the 90th percentile of
 # the pelvis height over the span. Reported per pattern, follows and leads apart (median and max), with the worst

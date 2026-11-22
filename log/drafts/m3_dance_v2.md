@@ -2110,6 +2110,141 @@ three-span scratch solves and plan-only trials. The final `bash scripts/m3_dance
 the last scratch solve exactly. `review/m3_dance_signals.png` was redrawn with round 11 as "before". The scratch solves
 of rounds 11 and 12 were deleted.
 
+### Thirteenth round: her raised elbow, the knees over the feet, limb continuity (decisions 23)
+
+Decisions 23 accepted proposals 51–56 and answered questions 29–33:
+- the bowed knees are not accepted: fix them with where the feet land and how the swings travel, not more knee turn;
+- rotation 1's 3.4 cm anchor is accepted;
+- the 1.55 m/s against his pelvis (1.22 in the world) is accepted for now;
+- limb continuity becomes a standing check on every limb joint;
+- solve a few frames ahead of each span.
+
+**A. Her raised elbow: jumps over 10 cm 23 → 0, over 6 cm 86 → 0, biggest 33.6 → 5.7 cm.**
+
+*The cause*, frame by frame (verse 1 follow6, tuck turn at beat 22, frames 507 to 513). Round 9's head clearing turned the
+elbow "away from the head" about the shoulder-to-wrist line, each frame on its own. As that line swept across her head
+(2.6 and 2.9 cm from the head's centre on frames 510 and 511), the head changed sides of it, "away" changed sides with it,
+and her elbow went from +98° to −50° round the line in one frame. In the underarm pass the same push ran between two
+stable answers (−65° to +71° on frame 1565). So the coordinator's suspicion about round 9 was right.
+
+*The fix* (`Floor._plan_elbows`, `swivel_path`, `Dancer._scan_swivel`). Her raised arm's elbow is planned over the span
+before it is posed: one solve finds the frames near her head or where the elbow's place would jump; a second tries the
+elbow all the way round the arm's line at those frames, in a reference carried along the moving arm; the cheapest
+continuous path then goes one way round, out of her head, off his head and arms and her torso, at most 20° a frame.
+- Her forearm in her own head: deepest 2.1 → 1.8 cm.
+- **His arms** have no elbow jumps over 6 cm, in round 12 or now. They stay on the frame-by-frame clearing: planned at the
+  same time as hers, they moved into her raised arm.
+- Arms folded in the whip's hold keep the frame-by-frame clearing too: with the hand beside the shoulder the line is too
+  short for the plan to be steady.
+
+**B. The knees over the feet.** The measure: how far the knee stands off the hip-to-ankle line, to the side of the way its
+foot points, 2.5 to 5.75 of every whip, in cm (`t_knee13.py`). Round 9, before the legs were cleared at all: at most 4.0
+(his) and 5.5 (hers).
+
+| Whip | His, round 12 (median / p90 / max) | His, round 13 | Hers, round 12 | Hers, round 13 |
+| --- | --- | --- | --- | --- |
+| Verse 1 beat 32 | 5.6 / 16.6 / 20.0 | 2.8 / 11.0 / 15.5 | 3.4 / 19.9 / 22.2 | 2.8 / 5.5 / 16.7 |
+| Verse 1 beat 40, lead1 | 9.5 / 18.9 / 21.8 | 3.0 / 10.5 / 15.4 | 3.7 / 19.0 / 22.7 | 2.9 / 9.6 / 16.3 |
+| **The Follow's (verse 1 beat 40)** | 8.3 / 16.0 / 20.5 | **2.9 / 10.8 / 14.5** | 6.7 / 16.1 / 21.9 | **2.8 / 8.1 / 15.8** |
+| Verse 1 beat 26 | 8.8 / 17.2 / 20.6 | 3.4 / 9.5 / 15.2 | 7.3 / 19.5 / 21.5 | 2.8 / 10.0 / 15.7 |
+| Verse 1 beat 34, lead5 | 7.2 / 18.4 / 19.7 | 2.5 / 9.6 / 14.2 | 3.7 / 17.8 / 22.7 | 2.7 / 6.2 / 16.1 |
+| Verse 1 beat 34, lead6 | 8.6 / 16.2 / 19.7 | 2.7 / 9.9 / 14.0 | 7.6 / 18.4 / 22.4 | 3.2 / 9.3 / 16.9 |
+| Rotation 1 beat 62 | 8.2 / 15.6 / 20.9 | 2.9 / 8.3 / 12.8 | 4.9 / 17.5 / 21.5 | 2.7 / 4.3 / 10.2 |
+| **Chorus 1 beat 72** | 10.2 / 19.1 / 21.9 | **10.4 / 19.5 / 21.9** | 9.4 / 19.4 / 22.0 | **7.5 / 19.5 / 22.0** |
+| Chorus 1 beat 88 | 8.9 / 18.2 / 21.2 | 2.9 / 9.7 / 14.8 | 6.5 / 18.9 / 22.0 | 2.7 / 5.6 / 12.5 |
+| Chorus 1 beat 79 | 9.7 / 16.9 / 20.5 | 2.9 / 10.5 / 15.0 | 9.4 / 18.7 / 21.9 | 2.8 / 9.7 / 16.0 |
+| Chorus 1 beat 85 | 8.1 / 16.0 / 20.3 | 3.3 / 10.8 / 15.4 | 6.2 / 17.1 / 21.4 | 2.7 / 11.3 / 16.2 |
+| **All** | **8.7 / 17.3 / 21.9** | **3.1 / 11.8 / 21.9** | **6.3 / 18.6 / 22.7** | **2.8 / 11.0 / 22.0** |
+
+Leg-frames over 15 cm: his 243 → 40, hers 302 → 81 (of 1,424 each), most of what's left in the one whip below.
+
+*How* (`Plan._whip_relax`). With each knee over its foot, the plan's legs ran into each other on 260 frames of the 11 whips:
+the knees had been bowing to make up for where the feet land. Each step of the closed turn now moves up to 9 cm, and its
+swing curves, to clear the legs with the knees over their feet, without feet touching, a hip pulled down or the right feet
+leaving from between. The knee's turn is capped at 35° in the closed turn (`KNEE_TURN_MAX`).
+
+**Not fixed: chorus 1 beat 72 (lead1 and follow2).** Her right leg and his left cross on the way out. Moved steps, other
+placements, wider curves, a joint search of the five steps and more knee turn all failed to clear them, or cleared them
+only by making the feet touch or a hip drop. That one whip keeps round 12's steps and swing timing and its bowed knees,
+with its legs clear. Question 34.
+
+| Legs, partners, in the whip's hold (frames; deepest, cm) | verse1 | rotation1 | chorus1 |
+| --- | --- | --- | --- |
+| Thigh / thigh | 2; 2.1 → 0 | 0 | 1; 1.5 → 0 |
+| Foot / foot, foot / shin, shin / thigh, shin / shin | 0 | 0 | 0 |
+
+From the joints, frames of legs into legs over 0.5 cm across all 11 whips: 4 (deepest 2.5) → 1 (0.8).
+
+Right feet between, his / hers: **70% / 84% → 76% / 85%**. Per whip (round 13): verse 1 beat 32 79/82, beat 40 lead1 82/90,
+the Follow's 78/75 (round 12: 80/88), beat 26 82/88, beat 34 lead5 85/88, lead6 68/90; rotation 1 70/82; chorus 1 beat 72
+65/90, beat 88 78/82, beat 79 85/80, beat 85 62/85.
+
+**C. Limb continuity, now standing** (`dance_audit.limb_continuity`, `checks.json` → `limb_continuity`: every elbow, wrist,
+knee and ankle of every dancer, counts over 3, 6 and 10 cm, the worst five, ankles split by whether that foot is in a step).
+
+| Jumps over 3 / 6 / 10 cm; biggest | Round 9 | Round 12 | Round 13 |
+| --- | --- | --- | --- |
+| Elbow | 189 / 94 / 54; 33.7 | 175 / 86 / 53; 33.6 | **35 / 0 / 0; 5.7** |
+| Wrist | 51 / 4 / 0; 7.0 | 27 / 0 / 0; 4.8 | 29 / 0 / 0; 4.8 |
+| Knee | 1,124 / 158 / 3; 12.9 | 1,166 / 213 / 22; 14.4 | **1,006 / 147 / 14; 13.4** |
+| Ankle, in a step | 1,018 / 436 / 187; 17.1 | 1,057 / 484 / 204; 16.9 | 1,044 / 476 / 201; 16.7 |
+| Ankle, meant to be standing | 25 / 6 / 0; 7.6 | 0 | 0 |
+
+- **The ankle jumps are ordinary steps, with one defect.** None is on a foot meant to stand. The large ones are the long
+  step on 4 of a triple: the side passes and underarm passes travel 0.6 to 0.76 m there, in the 6 frames the rhythm
+  leaves after "&" lands (36 of 2,013 swings peak over 4 m/s, 9 over 5). That is the choreography's travel, so I left it
+  (question 37). The defect was a long step squeezed further when the other foot landed late (54 cm in 3.6 frames, 6.7
+  m/s, on a whip's 4): a step of 30 cm or more now takes at least 0.2 s (`STEP_SWING_MIN_S`). Fastest swing 6.7 → 5.7 m/s.
+- **Knees:** over 6 cm 213 → 147, better than round 9's 158. Over 10 cm is 14 (round 9: 3): the swinging leg on the triple.
+- **A defect the check's neighbours showed: her hips popped.** As a far foot lifted, what it had been holding down let go
+  in one frame, up to 4.6 cm. Hip jumps over 3 cm: 24 → 0, biggest 1.4 cm (`Floor._plan_knees`, `hip_curve`: the height
+  planned over the span, never higher than the legs allow).
+
+**D. Smaller items.**
+- **Solved ahead:** each span is solved 12 frames early (`LEAD_IN_FRAMES`). **A correction to question 33:** round 12's
+  biggest jump (5.7 cm, chorus 1, follow6) wasn't the span's start. It was one of those hip pops. It is gone.
+- **Upper arm against upper arm in the hold: 8.8 → 8.0** (verse 1), 7.8 → 7.2 (rotation 1), 8.0 → 7.3 (chorus 1). Frames
+  over 7.4: 11 → 1. **The target of 7.4 is missed by that frame** (verse 1 beat 40, lead1 and follow1, count 2.82). A
+  stronger push on her folded elbow, or resting her hand further along his arm, brought back 7 to 13 cm elbow jumps.
+  Question 35.
+
+**E. No regressions:**
+- `under_ok` 10/10; the pass table unchanged. `closeness`: clean. The hand on 2: within 1 cm.
+- Hand jumps: **40 → 33** (14, 3, 16), biggest 5.7 → 4.8 cm. Hand moves over 1.3 m/s: 14 → 6.
+- Vertical moves: 0 over. Follows' fastest up 1.04 (unchanged), down 0.90. Held hands in the world: at most 1.24 m/s. The
+  pass's reading against his pelvis: 1.55 → 1.54.
+- `pelvis_drop`: no pattern more than 1 cm deeper than round 12 (the whip's follows, deepest 8.8 → 8.9). **Rotation 1's
+  single whip is 3.4 → 5.9 cm at the anchor**, within the pattern's range and round 10's 6.0, but deeper than the 3.4 you
+  accepted. Question 36.
+- Tucks at least 92.4% up on 3. Turns peak at 491, 469 and 474°/s. Feet planted: at most 0.14 mm/s.
+- Timing unchanged: leads −23.5, −23.4, −21.1 ms; follows +37.0, +19.3, +33.5.
+- Readable cues: 0 failures. Onset audit: 0.
+- The hold's contacts: his palm 0.9, 0.7, 1.3 cm deepest; his forearm unchanged; her hand on his arm 0.8, −0.2, 0.3.
+- `contact_audit`, outside the holds: nothing new. Forearm in her own head at most 1.8 cm (round 12: 2.1).
+
+**New costs:**
+- Chorus 1 beat 72 keeps its bowed knees.
+- His stance in the triple is wider: 26 → 30 cm median, 90th percentile 35 → 39 (round 11: 29, 42). The steps moved out to
+  give the knees room. Knee bend 36° → 35°. Question 38.
+- The Follow's whip: her right foot between his 88% → 75% (his between hers 80% → 78%).
+- Rotation 1's anchor, above.
+- The pipeline takes 3,118 s (was 2,285): the elbow, hip and knee plans and the step search.
+
+**Looked at** (`renders/m3/dance/strips/`, round 12 above round 13):
+- `verse1_22_arm_everyframe_round12_round13.jpg`, `chorus1_76_arm_everyframe_round12_round13.jpg`: every frame close on
+  her head and arm, the tuck turn 4.2 to 4.8 and the underarm pass 3.2 to 3.6, each tile with her elbow's step. Round 12's
+  red tiles (28.9 cm; 14.6 and 35.9 cm) are gone: the elbow goes out and round beside her head in even steps of 2 to 7 cm.
+  At 4.46 to 4.56 of the tuck her raised shoulder bunches a little as the elbow passes behind it.
+- `verse1_40_couple_feet_r12r13.jpg`: the Follow's whip, the feet, low at the side, 2.5 to 5.75. Her knees no longer bow on
+  3&, her leg no longer bends out sideways on 5 to 5e. On 5& his knees are nearer over his feet, and still a little outside
+  them. On 3e her legs read close together from this side.
+
+**Builds:** round 12's renders were copied to `renders/m3/dance_round12/` (2.3 GB) first. GPU idle, 246 GB free. About 35
+three-span scratch solves and plan-only trials. The final `bash scripts/m3_dance.sh`: 3,118 s, exit 0.
+`review/m3_dance_signals.png` was redrawn with round 12 as "before". After that run I corrected a rounding in the new
+check's count (values just over a threshold were rounded down to it) and rewrote `limb_continuity` in the three
+`checks.json` from the same solved joints; the poses didn't change. The scratch solves of rounds 12 and 13 were deleted.
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -2493,6 +2628,21 @@ scratchpad, not kept:
     axis, at most 1.24 m/s in the world (`WHIP_HANDS_*`, `HELD_MAX_MS`).
 56. **The underarm pass's arch height low-passed** (`ARCH_Z_TAU_S`), its lowering 4.3 to 6.1. The tuck's draw 24 cm.
 
+### Thirteenth round (for decisions 24)
+
+57. **Her raised elbow planned over the span** (`Floor._plan_elbows`, `swivel_path`): one continuous way round her head, at
+    most 20° a frame. Elbow jumps over 10 cm 23 → 0, over 6 cm 86 → 0. His arms and arms folded in the hold stay on the
+    frame-by-frame clearing.
+58. **The whip's closed-turn steps relaxed so the knees stay over the feet** (`Plan._whip_relax`): each step up to 9 cm and
+    its swing's curve; knee turn capped at 35° in the closed turn. Median knee offset 8.7 → 3.1 cm (his), 6.3 → 2.8 (hers).
+59. **One whip keeps round 12's steps** (chorus 1 beat 72, `Plan.whip_wide`), its legs clear and its knees bowed, until its
+    way out is rethought.
+60. **The hips' height planned over the span** (`hip_curve`): hip jumps over 3 cm 24 → 0.
+61. **A standing limb-continuity check** in `checks.json`: elbows, wrists, knees, ankles (in a step or standing).
+62. **A step of 30 cm or more takes at least 0.2 s** (`STEP_SWING_MIN_S`).
+63. **Each span solved 12 frames ahead** (`LEAD_IN_FRAMES`), and her upper arm kept off his by a small push that rises
+    slowly (`CLOSED_UA_*`).
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
@@ -2604,3 +2754,16 @@ scratchpad, not kept:
 33. (Twelfth round) **The first frames of a span have nothing to follow:** the biggest jump left, 5.7 cm, is at the start
     of the chorus 1 solve (3.7 before). Solving a few frames ahead of each span would remove it. Do that next round, or
     leave it if the edit doesn't use those frames?
+34. (Thirteenth round) **Chorus 1's whip at beat 72 keeps its bowed knees** (his p90 19.5 cm, hers 19.5; the other ten
+    8 to 11 for him, 4 to 11 for her). Her right leg and his left cross on the way out, and no footwork within reach clears them. It would need
+    that couple's way out rethought, for example her exit a little wider or his step on 5 held back. Worth a round, or
+    acceptable for one background couple?
+35. (Thirteenth round) **One frame of upper arms is 8.0 cm in** (verse 1 beat 40, lead1 and follow1, count 2.82), against
+    7.4. Clearing it costs an elbow jump, which I judged worse. Accept the one frame?
+36. (Thirteenth round) **Rotation 1's anchor is 5.9 cm** (round 12: 3.4, which you accepted; round 10: 6.0). It comes with
+    the step placement that clears the legs. Accept it, or hold it nearer 3.4?
+37. (Thirteenth round) **The long step on 4 of the side and underarm passes** travels 0.6 to 0.76 m in about 6 frames
+    (peak 5 to 5.7 m/s). It is the triple's rhythm with the pass's travel, not a glitch, but it is the largest ankle
+    movement in the dance. Leave it, or shorten her travel in the pass?
+38. (Thirteenth round) **His stance in the triple went back up to 30 cm** (26 in round 12, 29 in round 11), which is what
+    gives the knees room over the feet. Round 12 asked for it narrower. Keep the knees, or trade some back?
