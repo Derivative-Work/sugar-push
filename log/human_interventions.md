@@ -239,3 +239,19 @@ Append-only. Every human action: when, what, and why.
   - The agent asked the subagent to bring this round to a close rather than keep widening its search, and to report
     whatever isn't met.
 - **Still open at the M3 gate:** the questions in decisions 9–11 and 13–24.
+
+## 16. 2026-11-23 — M3 gate: the repository on GitHub, and the working material kept, while the human works on another song
+
+- **Note** (verbatim): "I created https://github.com/Derivative-Work/sugar-push and gave you access. Push what you have, making sure that anything that is currently in the scratchpad is either committed or stored somewhere in a .gitignored directory so it is not lost while I work on a different song"
+- **Done by the agent:**
+  - Checked before pushing: the repository is private and was empty; the tracked files and history hold no credentials, no
+    email addresses in file contents, no reference photos and no file over 10 MB.
+  - Copied the session scratchpad (1,564 files, 145 MB) to `scratch/m3_dance/`, git-ignored and outside the manifest, and
+    compared it with the original. Its 107 scripts now point at the new folder. Its `ref/` holds the human's private
+    reference photos, so the folder is not to be committed or published.
+  - Pushed `main` to `origin`.
+- **Only on this machine:** `scratch/`, `renders/` (22 GB), `audio/` and the other git-ignored large files. GitHub has the code,
+  logs, docs and contact sheets, with `MANIFEST.sha256` listing the large files.
+- **Where the work stands:** the dance is at round 14, sent to the human for evaluation (production log 23). The next round
+  waits for the human's notes.
+- **Still open at the M3 gate:** the questions in decisions 9–11 and 13–25.
