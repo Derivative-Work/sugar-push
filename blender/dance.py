@@ -35,6 +35,7 @@ main 41 through the named streams listed in dance_steps.py.
 """
 import argparse
 import json
+import os
 import math
 import sys
 import time
@@ -842,6 +843,13 @@ class Floor:
                             "upper_before_m": round(before[1], 3), "upper_after_m": round(dims[p]["upper_arm"], 3),
                             "forearm_before_m": round(before[2], 3), "forearm_after_m": round(dims[p]["forearm"], 3),
                             "scale_upper": scale[DB.bn("LeftArm")], "scale_forearm": scale[DB.bn("LeftForeArm")]}
+        if os.environ.get("DANCE_SIZES_TO"):
+            # (only the bodies' sizes, for scripts/m3_dance_plan.py to build the plan outside Blender)
+            Path(os.environ["DANCE_SIZES_TO"]).write_text(json.dumps({
+                "end_beat": self.b1 + 4,
+                "dims": {str(p): {k: float(v) for k, v in d.items() if isinstance(v, (int, float))} for p, d in dims.items()}}))
+            sys.stdout.flush()
+            os._exit(0)
         self.plan = DS.Plan(cfg, self.grid, dims=dims, end_beat=self.b1 + 4)
         self.dancers = {}
         keep = self._who(lanes)

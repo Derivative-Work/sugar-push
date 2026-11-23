@@ -3650,3 +3650,38 @@ from 3,118 s in round 13.
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round13/`.
 - **Full draft:** with proposals 64–71 and open questions 39–42, in `log/drafts/m3_dance_v2.md` ("Fourteenth round").
+
+## 24. 2026-11-23 — M3: the dance pipeline made parallel, 10,020 s → 1,467 s, the output unchanged (agent; human interventions 15)
+
+- **Why:** the human saw round 14 run for many hours on one core with the GPU idle, and asked for a faster process before
+  the next round.
+- **Where the time went:** the whip step search ran on one core, about 1,800 s, once in every Blender start, so three times
+  per pipeline. The spans and post steps ran one after another.
+- **Changed:**
+  - **The whips are searched at once,** each in its own process (`Plan._whip_parallel`). A whip waits for any earlier whip
+    that shares a dancer within 16 beats, so the result is the one they give in turn.
+  - **The settled footwork is computed once** (`scripts/m3_dance_plan.py`, in Blender's own Python so the numbers match) and
+    restored by each span from `cache/dance_plan/`. The cache key covers `blender/dance_steps.py`, the config, seeds, timing,
+    body sizes, horizon and numpy version, so any change to those rebuilds it.
+  - **The three spans and the post steps run at once,** with one BLAS thread per process (`scripts/m3_dance.sh`).
+  - **Each run ends with one continuous review video** (`scripts/m3_dance_review_video.py`,
+    `renders/m3/dance/previews/m3_dance_review.mp4`).
+- **Command:** `bash scripts/m3_dance.sh`.
+- **Time:**
+
+| Step | Round 14, in series | Now |
+|---|---|---|
+| Footwork | about 1,800 s, three times | 610 s, once (whips 472, feet apart 16, own legs 92, last pass 21) |
+| Three spans, solve and renders | 7,548 s including the footwork | 658 s (the longest span) |
+| Videos, sheets, ballroom test | about 2,470 s | 199 s |
+| **Whole pipeline** | **10,020 s** | **1,467 s** |
+
+- **Checked against round 14** (archived in `renders/m3/dance_round14/`):
+  - every joint of every dancer in all three spans is bit-for-bit identical (4.7 million values);
+  - `checks.json` is identical in all three spans, apart from the solve time;
+  - five preview frames sampled across the spans and cameras are pixel-identical.
+- **The GPU:** it still does only the preview renders (peak 53%, mean 8% over the run). The footwork search and per-frame solve
+  are branching Python with state carried between steps, so they were spread across CPU cores and not moved to the GPU.
+- **Still serial:** the solve within a span, because each frame depends on the one before. After a change to
+  `dance_steps.py` the footwork takes about 10 minutes again; with it cached, a full run should take about 14 minutes (not
+  timed).

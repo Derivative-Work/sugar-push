@@ -61,8 +61,15 @@ order), m3_dance_jitter_<dancer> (per-count timing jitter, in time order), m3_da
 m3_dance_var_lane<i> (per-pattern geometry), m3_dance_orn_<dancer> (ornaments), m3_dance_class_lane<i>_seg<k>
 (the class's patterns per segment) and m3_dance_restart_<k> (restart offsets after a rotation).
 """
+import hashlib
 import json
 import math
+import os
+import pickle
+import selectors
+import signal
+import time
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -717,6 +724,7 @@ WHIP_RELAX_OWN = 0.3
 WHIP_HOLD_6 = 5.45           # his step of 6 leaves the floor at this count, once her right leg has gone by him (round 14)
 WHIP_WIDE_LEGS_M = 0.08       # legs still this far in after the retries: round 12's steps tried, and its knees may turn wider
 FEET_FINAL_M = 0.088          # partners' feet (centre lines on the floor) kept this far apart by the last pass
+WHIP_DEP_BEATS = 16            # whips sharing a dancer this near run in order, in the parallel search
 WHIP_RETRY = 19                # placements tried, next best first, for a whip whose legs stay in each other after the relaxing
 WHIP_RELAX_LEG_ROOM_M = 0.025  # how clear of each other the plan's legs are kept (the posed ones sit a little differently)
 STEP_SWING_FACTOR = 1.7       # a swing's peak speed against its mean
@@ -844,6 +852,30 @@ class FootKey:
         self.fast = False
         self.toe = False        # lifts its heel to step off (toe-off) as the body goes on past it
         self.bow = 0.0          # the swing into it curves this far to the left of its line (m, at the middle)
+
+
+def fk_state(k):
+    """A foot key's whole state (the slots that are set), for the whip search's processes and the plan cache."""
+    st = {}
+    for a in FootKey.__slots__:
+        if hasattr(k, a):
+            v = getattr(k, a)
+            st[a] = v.copy() if isinstance(v, np.ndarray) else v
+    return st
+
+
+def fk_same(a, b):
+    return a.keys() == b.keys() and all(np.array_equal(a[n], b[n]) if isinstance(a[n], np.ndarray) else a[n] == b[n]
+                                        for n in a)
+
+
+def fk_restore(k, st):
+    for a in FootKey.__slots__:
+        if a in st:
+            v = st[a]
+            setattr(k, a, v.copy() if isinstance(v, np.ndarray) else v)
+        elif hasattr(k, a):
+            delattr(k, a)
 
 
 class StepEv:
@@ -1989,10 +2021,52 @@ class Plan:
                                     for k in tr_.feet[F_]:
                                         if self.T(b0 + 1.6) <= k.t <= self.T(b0 + 4.1):
                                             k.toe = False
-        self._whip_feet()
-        self._feet_apart()
-        self._own_legs()
-        self._feet_final()
+        self._settle_feet()
+
+    def _feet_cache_path(self):
+        """Where this plan's settled footwork is kept: by everything it depends on (this file, the config, the seeds, the
+        timing, the bodies' sizes, the horizon, numpy)."""
+        h = hashlib.sha256()
+        h.update(Path(__file__).read_bytes())
+        for rel in ("config/seeds.json", "timing/timing_map.json"):
+            h.update((ROOT / rel).read_bytes())
+        sizes = {str(p): {k: float(v) for k, v in d.items() if isinstance(v, (int, float))} for p, d in self.dims.items()}
+        h.update(json.dumps([self.cfg, self.world, sizes, self.end_b, np.__version__], sort_keys=True).encode())
+        return ROOT / "cache" / "dance_plan" / f"{h.hexdigest()[:24]}.pkl"
+
+    def _settle_feet(self):
+        """The whips' steps, the feet apart, the dancer's own legs and the last feet pass: the slow part of the plan (about
+        30 min on one core), and the same for every span, so it is computed once (`scripts/m3_dance_plan.py`, the whips in
+        parallel) and restored from cache/dance_plan/. With no cached result it runs here. DANCE_PLAN_CACHE=0 skips it."""
+        use = os.environ.get("DANCE_PLAN_CACHE", "1") != "0"
+        path = self._feet_cache_path() if use else None
+        if use and path.exists():
+            saved = pickle.loads(path.read_bytes())
+            for (nm, F), rows in saved["keys"].items():
+                ks = self.tracks[nm].feet[F]
+                if len(ks) != len(rows):
+                    raise RuntimeError(f"cached plan does not fit {nm} {F}: {len(rows)} keys, {len(ks)} here")
+                for k, st in zip(ks, rows):
+                    fk_restore(k, st)
+            self._whip_keys = {id(self.tracks[nm].feet[F][i]) for nm, F, i in saved["settled"]}
+            self.whip_wide = saved["whip_wide"]
+            self._body_memo = {}
+            self.log.append(f"footwork restored from {path.name}")
+            return
+        tick = [("start", time.time())]
+        for name_, step_ in (("whips", self._whip_feet), ("feet apart", self._feet_apart), ("own legs", self._own_legs),
+                             ("last feet pass", self._feet_final)):
+            step_()
+            tick.append((name_, time.time()))
+        print("[plan] " + ", ".join(f"{tick[i][0]} {tick[i][1] - tick[i - 1][1]:.0f} s" for i in range(1, len(tick))), flush=True)
+        if use:
+            where = {id(k): (nm, F, i) for nm, tr in self.tracks.items() for F in "LR" for i, k in enumerate(tr.feet[F])}
+            saved = {"keys": {(nm, F): [fk_state(k) for k in tr.feet[F]] for nm, tr in self.tracks.items() for F in "LR"},
+                     "settled": [where[i] for i in self._whip_keys if i in where], "whip_wide": self.whip_wide}
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_bytes(pickle.dumps(saved, protocol=4))
+            os.replace(tmp, path)
 
     def _feet_final(self):
         """The last few frames of partners' feet too near, after every other pass has moved its steps (round 14): the swing
@@ -2262,124 +2336,207 @@ class Plan:
         the whip is danced; `_feet_apart` then keeps them from touching."""
         self._whip_keys, self._whip_triple, self._body_memo = set(), set(), {}
         self.whip_wide = []
+        tasks = []
         for fo in self.tracks.values():
             if fo.role != "follow":
                 continue
             for b0, name, n in fo.patterns:
                 if name != "WHIP":
                     continue
-                t_lo, t_hi = self.T(b0 + 0.6), self.T(b0 + 4.4)
                 ld = next((self.tracks[nm] for ta, tb, nm in fo.partners if ta <= self.T(b0 + 2) < tb), None)
-                if ld is None:
+                if ld is not None:
+                    tasks.append((fo, ld, b0))
+        jobs = int(os.environ.get("DANCE_PLAN_JOBS", "1"))
+        if jobs > 1 and len(tasks) > 1:
+            self._whip_parallel(tasks, jobs)
+        else:
+            for fo, ld, b0 in tasks:
+                self._whip_one(fo, ld, b0)
+
+    def _whip_parallel(self, tasks, jobs):
+        """The whips at once, each in a forked process that sends back the foot keys it changed. A whip waits for any
+        earlier whip that shares a dancer within WHIP_DEP_BEATS (one's last step is where the other's first swing starts),
+        so the result is the one the whips give in turn."""
+        who = lambda t_: {t_[0].name, t_[1].name}
+        deps = {j: {i for i in range(j) if who(tasks[i]) & who(tasks[j]) and abs(tasks[i][2] - tasks[j][2]) < WHIP_DEP_BEATS}
+                for j in range(len(tasks))}
+        done, running, wide, sel = set(), {}, {}, selectors.DefaultSelector()
+        todo = list(range(len(tasks)))
+        while len(done) < len(tasks):
+            for j in list(todo):
+                if len(running) >= jobs:
+                    break
+                if not deps[j] <= done:
                     continue
-                win = (self.T(b0 + 0.6), self.T(b0 + 7.0))
-                keys = [k for tr in (fo, ld) for F in ("L", "R") for k in tr.feet[F] if win[0] <= k.t <= win[1]]
-                # (his left foot stands until her right leg has passed it: lifted on 5 with hers, the two knees came forward
-                # into each other in the air on 5 to 5.75, in every whip. Round 14)
-                for k in ld.feet["L"]:
-                    if k.label == "6" and self.T(b0 + 4.6) < k.t < self.T(b0 + 5.4) and k.t_off is not None:
-                        k.t_off = max(k.t_off, min(self.T(b0 + WHIP_HOLD_6 - 1.0), k.t - STEP_SWING_MIN_S))
-                saved = [(k, k.pos.copy(), k.bow) for k in keys]
-                # every placement scored as it stands, the best few then kept apart by the feet pass and scored again
-                def key_of(sc_, ci_):
-                    # each right foot between for at least WHIP_BETWEEN of 3 to 5, and the fewest frames of feet
-                    # within 8 cm; a frame of feet touching counts as much as WHIP_TOUCH percent short
-                    return (WHIP_TOUCH * sc_[0] + WHIP_REACH * sc_[3] +
-                            100.0 * max(0.0, WHIP_BETWEEN - min(sc_[1], sc_[2])),
-                            -min(sc_[1], sc_[2]), ci_)
-                order_ = []
-                def search():
-                    ranked = []
-                    for ci, cand in enumerate(WHIP_CANDS):
-                        for k, p_, bw_ in saved:
-                            k.pos, k.bow = p_.copy(), bw_
-                        self._place_whip(fo, ld, t_lo, t_hi, cand)
-                        ranked.append((key_of(self._whip_score(fo, ld, b0, step=2), ci), ci))
-                    best = None
-                    order_[:] = [ci for _, ci in sorted(ranked)[:WHIP_CANDS_KEPT]]
-                    for ci in order_:
-                        for k, p_, bw_ in saved:
-                            k.pos, k.bow = p_.copy(), bw_
-                        self._place_whip(fo, ld, t_lo, t_hi, WHIP_CANDS[ci])
-                        self._feet_apart(only=(fo, ld), window=win, passes=12)
-                        key_ = key_of(self._whip_score(fo, ld, b0), ci)
-                        if best is None or key_ < best[0]:
-                            best = (key_, [(k, k.pos.copy(), k.bow) for k in keys])
-                    for k, p_, bw_ in best[1]:
+                todo.remove(j)
+                r, w = os.pipe()
+                pid = os.fork()
+                if pid == 0:
+                    code = 1
+                    try:
+                        os.close(r)
+                        sel.close()
+                        fo, ld, b0 = tasks[j]
+                        names = (fo.name, ld.name)
+                        before = {(nm, F, i): fk_state(k) for nm in names for F in "LR"
+                                  for i, k in enumerate(self.tracks[nm].feet[F])}
+                        settled0, wide0 = set(self._whip_keys), len(self.whip_wide)
+                        self._whip_one(fo, ld, b0)
+                        changed, added = {}, []
+                        for nm in names:
+                            for F in "LR":
+                                for i, k in enumerate(self.tracks[nm].feet[F]):
+                                    st = fk_state(k)
+                                    if not fk_same(st, before[(nm, F, i)]):
+                                        changed[(nm, F, i)] = st
+                                    if id(k) in self._whip_keys and id(k) not in settled0:
+                                        added.append((nm, F, i))
+                        with os.fdopen(w, "wb") as fh:
+                            pickle.dump((changed, added, self.whip_wide[wide0:]), fh, protocol=4)
+                        code = 0
+                    except BaseException:
+                        traceback.print_exc()
+                    finally:
+                        os._exit(code)
+                os.close(w)
+                running[r] = (pid, j, bytearray())
+                sel.register(r, selectors.EVENT_READ)
+            for ev, _ in sel.select():
+                r = ev.fd
+                pid, j, buf = running[r]
+                chunk = os.read(r, 1 << 20)
+                if chunk:
+                    buf.extend(chunk)
+                    continue
+                sel.unregister(r)
+                os.close(r)
+                del running[r]
+                _, status = os.waitpid(pid, 0)
+                if status != 0:
+                    for p_, _j, _b in running.values():      # (none left running behind a failed search)
+                        os.kill(p_, signal.SIGTERM)
+                        os.waitpid(p_, 0)
+                    raise RuntimeError(f"whip search failed: {tasks[j][0].name} beat {tasks[j][2]} (status {status})")
+                changed, added, wide[j] = pickle.loads(bytes(buf))
+                for (nm, F, i), st in changed.items():
+                    fk_restore(self.tracks[nm].feet[F][i], st)
+                for nm, F, i in added:
+                    self._whip_keys.add(id(self.tracks[nm].feet[F][i]))
+                done.add(j)
+        sel.close()
+        self.whip_wide = [w_ for j in range(len(tasks)) for w_ in wide[j]]
+
+    def _whip_one(self, fo, ld, b0):
+        """One whip's closed turn: see `_whip_feet`."""
+        t_lo, t_hi = self.T(b0 + 0.6), self.T(b0 + 4.4)
+        win = (self.T(b0 + 0.6), self.T(b0 + 7.0))
+        keys = [k for tr in (fo, ld) for F in ("L", "R") for k in tr.feet[F] if win[0] <= k.t <= win[1]]
+        # (his left foot stands until her right leg has passed it: lifted on 5 with hers, the two knees came forward
+        # into each other in the air on 5 to 5.75, in every whip. Round 14)
+        for k in ld.feet["L"]:
+            if k.label == "6" and self.T(b0 + 4.6) < k.t < self.T(b0 + 5.4) and k.t_off is not None:
+                k.t_off = max(k.t_off, min(self.T(b0 + WHIP_HOLD_6 - 1.0), k.t - STEP_SWING_MIN_S))
+        saved = [(k, k.pos.copy(), k.bow) for k in keys]
+        # every placement scored as it stands, the best few then kept apart by the feet pass and scored again
+        def key_of(sc_, ci_):
+            # each right foot between for at least WHIP_BETWEEN of 3 to 5, and the fewest frames of feet
+            # within 8 cm; a frame of feet touching counts as much as WHIP_TOUCH percent short
+            return (WHIP_TOUCH * sc_[0] + WHIP_REACH * sc_[3] +
+                    100.0 * max(0.0, WHIP_BETWEEN - min(sc_[1], sc_[2])),
+                    -min(sc_[1], sc_[2]), ci_)
+        order_ = []
+        def search():
+            ranked = []
+            for ci, cand in enumerate(WHIP_CANDS):
+                for k, p_, bw_ in saved:
+                    k.pos, k.bow = p_.copy(), bw_
+                self._place_whip(fo, ld, t_lo, t_hi, cand)
+                ranked.append((key_of(self._whip_score(fo, ld, b0, step=2), ci), ci))
+            best = None
+            order_[:] = [ci for _, ci in sorted(ranked)[:WHIP_CANDS_KEPT]]
+            for ci in order_:
+                for k, p_, bw_ in saved:
+                    k.pos, k.bow = p_.copy(), bw_
+                self._place_whip(fo, ld, t_lo, t_hi, WHIP_CANDS[ci])
+                self._feet_apart(only=(fo, ld), window=win, passes=12)
+                key_ = key_of(self._whip_score(fo, ld, b0), ci)
+                if best is None or key_ < best[0]:
+                    best = (key_, [(k, k.pos.copy(), k.bow) for k in keys])
+            for k, p_, bw_ in best[1]:
+                k.pos, k.bow = p_, bw_
+            # the best one given the feet pass's full length, kept if that leaves it better
+            self._feet_apart(only=(fo, ld), window=win)
+            if key_of(self._whip_score(fo, ld, b0), best[0][2]) > best[0]:
+                for k, p_, bw_ in best[1]:
+                    k.pos, k.bow = p_, bw_
+            # what still touches, moved a little further, if that leaves the right feet between
+            for _ in range(3):
+                sc0 = self._whip_score(fo, ld, b0)
+                if sc0[0] == 0:
+                    break
+                kept = [(k, k.pos.copy(), k.bow) for k in keys]
+                self._feet_apart(only=(fo, ld), window=win, passes=8, triple_cap=FOOT_MOVE_REPAIR,
+                                 walk_cap=FOOT_MOVE_REPAIR_WALK, walk_until=self.T(b0 + 5.2))
+                sc1 = self._whip_score(fo, ld, b0)
+                if sc1[0] >= sc0[0] or min(sc1[1], sc1[2]) < min(sc0[1], sc0[2]) - 0.06:
+                    for k, p_, bw_ in kept:
                         k.pos, k.bow = p_, bw_
-                    # the best one given the feet pass's full length, kept if that leaves it better
-                    self._feet_apart(only=(fo, ld), window=win)
-                    if key_of(self._whip_score(fo, ld, b0), best[0][2]) > best[0]:
-                        for k, p_, bw_ in best[1]:
-                            k.pos, k.bow = p_, bw_
-                    # what still touches, moved a little further, if that leaves the right feet between
-                    for _ in range(3):
-                        sc0 = self._whip_score(fo, ld, b0)
-                        if sc0[0] == 0:
-                            break
-                        kept = [(k, k.pos.copy(), k.bow) for k in keys]
-                        self._feet_apart(only=(fo, ld), window=win, passes=8, triple_cap=FOOT_MOVE_REPAIR,
-                                         walk_cap=FOOT_MOVE_REPAIR_WALK, walk_until=self.T(b0 + 5.2))
-                        sc1 = self._whip_score(fo, ld, b0)
-                        if sc1[0] >= sc0[0] or min(sc1[1], sc1[2]) < min(sc0[1], sc0[2]) - 0.06:
-                            for k, p_, bw_ in kept:
-                                k.pos, k.bow = p_, bw_
-                            break
-                    return best[0][2]
-                def legs_in():
-                    return max(self._legs_into(fo, ld, t) for t in np.arange(self.T(b0 + 1.0), self.T(b0 + 5.0), 1.0 / 30.0))
-                chosen = search()
+                    break
+            return best[0][2]
+        def legs_in():
+            return max(self._legs_into(fo, ld, t) for t in np.arange(self.T(b0 + 1.0), self.T(b0 + 5.0), 1.0 / 30.0))
+        chosen = search()
+        self._whip_reach(fo, ld, b0)
+        self._whip_relax(fo, ld, b0)
+        self._whip_bows(fo, ld, b0)
+        # (a whip whose legs stay in each other: the next best placements through the same passes, before giving
+        # up on the steps; the relaxing is local, and one start in a few ends in a corner. Round 14)
+        if legs_in() > WHIP_STUCK_LEGS_M:
+            # (by how much and for how many frames: one frame at 4 cm is better than twelve at 3.6)
+            def legs_area():
+                sc_ = self._whip_score(fo, ld, b0)
+                return sum(max(0.0, self._legs_into(fo, ld, t) + 0.004)
+                           for t in np.arange(self.T(b0 + 1.0), self.T(b0 + 5.0), 1.0 / 30.0)) + \
+                    0.5 * max(0.0, WHIP_BETWEEN - min(sc_[1], sc_[2]))
+            kept_ = (legs_area(), [(k, k.pos.copy(), k.bow) for k in keys])
+            for ci in [c_ for c_ in order_ if c_ != chosen][:WHIP_RETRY]:
+                for k, p_, bw_ in saved:
+                    k.pos, k.bow = p_.copy(), bw_
+                self._place_whip(fo, ld, t_lo, t_hi, WHIP_CANDS[ci])
+                self._feet_apart(only=(fo, ld), window=win, passes=12)
                 self._whip_reach(fo, ld, b0)
                 self._whip_relax(fo, ld, b0)
                 self._whip_bows(fo, ld, b0)
-                # (a whip whose legs stay in each other: the next best placements through the same passes, before giving
-                # up on the steps; the relaxing is local, and one start in a few ends in a corner. Round 14)
-                if legs_in() > WHIP_STUCK_LEGS_M:
-                    # (by how much and for how many frames: one frame at 4 cm is better than twelve at 3.6)
-                    def legs_area():
-                        sc_ = self._whip_score(fo, ld, b0)
-                        return sum(max(0.0, self._legs_into(fo, ld, t) + 0.004)
-                                   for t in np.arange(self.T(b0 + 1.0), self.T(b0 + 5.0), 1.0 / 30.0)) + \
-                            0.5 * max(0.0, WHIP_BETWEEN - min(sc_[1], sc_[2]))
-                    kept_ = (legs_area(), [(k, k.pos.copy(), k.bow) for k in keys])
-                    for ci in [c_ for c_ in order_ if c_ != chosen][:WHIP_RETRY]:
-                        for k, p_, bw_ in saved:
-                            k.pos, k.bow = p_.copy(), bw_
-                        self._place_whip(fo, ld, t_lo, t_hi, WHIP_CANDS[ci])
-                        self._feet_apart(only=(fo, ld), window=win, passes=12)
-                        self._whip_reach(fo, ld, b0)
-                        self._whip_relax(fo, ld, b0)
-                        self._whip_bows(fo, ld, b0)
-                        v_ = legs_area()
-                        if v_ < kept_[0]:
-                            kept_ = (v_, [(k, k.pos.copy(), k.bow) for k in keys])
-                        sc_ = self._whip_score(fo, ld, b0)
-                        if legs_in() <= 0.0 and min(sc_[1], sc_[2]) >= WHIP_BETWEEN - 0.05:
-                            kept_ = (v_, [(k, k.pos.copy(), k.bow) for k in keys])
-                            break
-                    for k, p_, bw_ in kept_[1]:
-                        k.pos, k.bow = p_.copy(), bw_
-                # (still in: as round 12 stepped it, if that is any better, and its knees may turn past the usual limit)
-                # (one whip, chorus 1 at beat 72, where his left leg and her right cross on the way out, has no footwork
-                # within reach that clears them without the feet touching or a hip dropping: it is searched again as
-                # round 12 stepped it, with its swings timed as they were, and its knees alone may turn past the usual
-                # limit; round 13)
-                if legs_in() > WHIP_WIDE_LEGS_M:
-                    v0_ = legs_in()
-                    kept2 = [(k, k.pos.copy(), k.bow, k.t_off) for k in keys]
-                    for k, p_, bw_ in saved:
-                        k.pos, k.bow = p_.copy(), bw_
-                        if k.t_off0 is not None:
-                            k.t_off = k.t_off0
-                    search()
-                    self._whip_reach(fo, ld, b0)
-                    self._whip_bows(fo, ld, b0)
-                    if legs_in() >= v0_:
-                        for k, p_, bw_, to_ in kept2:
-                            k.pos, k.bow, k.t_off = p_, bw_, to_
-                    self.whip_wide.append((fo.name, ld.name, self.T(b0 + 0.8), self.T(b0 + 5.4)))
-                for k in keys:
-                    self._whip_keys.add(id(k))    # settled: the general feet pass leaves them as they are
+                v_ = legs_area()
+                if v_ < kept_[0]:
+                    kept_ = (v_, [(k, k.pos.copy(), k.bow) for k in keys])
+                sc_ = self._whip_score(fo, ld, b0)
+                if legs_in() <= 0.0 and min(sc_[1], sc_[2]) >= WHIP_BETWEEN - 0.05:
+                    kept_ = (v_, [(k, k.pos.copy(), k.bow) for k in keys])
+                    break
+            for k, p_, bw_ in kept_[1]:
+                k.pos, k.bow = p_.copy(), bw_
+        # (still in: as round 12 stepped it, if that is any better, and its knees may turn past the usual limit)
+        # (one whip, chorus 1 at beat 72, where his left leg and her right cross on the way out, has no footwork
+        # within reach that clears them without the feet touching or a hip dropping: it is searched again as
+        # round 12 stepped it, with its swings timed as they were, and its knees alone may turn past the usual
+        # limit; round 13)
+        if legs_in() > WHIP_WIDE_LEGS_M:
+            v0_ = legs_in()
+            kept2 = [(k, k.pos.copy(), k.bow, k.t_off) for k in keys]
+            for k, p_, bw_ in saved:
+                k.pos, k.bow = p_.copy(), bw_
+                if k.t_off0 is not None:
+                    k.t_off = k.t_off0
+            search()
+            self._whip_reach(fo, ld, b0)
+            self._whip_bows(fo, ld, b0)
+            if legs_in() >= v0_:
+                for k, p_, bw_, to_ in kept2:
+                    k.pos, k.bow, k.t_off = p_, bw_, to_
+            self.whip_wide.append((fo.name, ld.name, self.T(b0 + 0.8), self.T(b0 + 5.4)))
+        for k in keys:
+            self._whip_keys.add(id(k))    # settled: the general feet pass leaves them as they are
 
     def _body_at(self, tr, t):
         """(pelvis xy, its left) at t, kept: neither depends on where the whip's steps go, and the search asks often."""
