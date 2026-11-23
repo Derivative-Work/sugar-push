@@ -226,3 +226,16 @@ Append-only. Every human action: when, what, and why.
   - **Her turn's direction (open question 18) was not answered.** The direction as built, to her left, stays, since
     it is what the human saw and called much better. If the human later says otherwise, it changes.
 - **Still open at the M3 gate:** the questions in decisions 9–11 and 13–19.
+
+## 15. 2026-11-23 — M3 gate, during the dance's fourteenth round: a video when this round ends, and a faster process before the next
+
+- **Note** (verbatim): "After this round finishes, send me a video of what you currently have so I can evaluate it. Before you start the next one (if you decide you need one), optimize the process - it seems that this one spent significant time using only one core and no GPU so there's room for parallelism if the problem allows"
+- **Seen when the note arrived:** the round had been running about 32 hours. One of the machine's 24 cores was busy
+  (load average about 1), on a single trial script, and the GPU was close to idle.
+- **How the agent reads it:**
+  - When the fourteenth round ends, the human gets a video of the current dance to evaluate.
+  - Any further round waits until the process has been made faster, using more cores and the GPU where the problem
+    allows.
+  - The agent asked the subagent to bring this round to a close rather than keep widening its search, and to report
+    whatever isn't met.
+- **Still open at the M3 gate:** the questions in decisions 9–11 and 13–24.
