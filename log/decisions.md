@@ -557,3 +557,28 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Thirteenth round"); production l
   - **38, his stance at 30 cm:** accepted for now.
 - **Standing rule added:** no dancer's leg passes through their own other leg. A crossing step goes in front of or
   behind the other leg.
+
+## 25. 2026-11-23 — M3 dance, fourteenth round: a dancer's legs through each other 1,304 → 152 frames, the whip's knees over the feet; what remains sent back (agent, from decisions 24; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Fourteenth round"); production log 23.
+- **The subagent's proposals 64–71 are accepted.**
+  - **64, a standing own-leg check** in `checks.json`, by joint lines and the skin mesh.
+  - **65, a swing during a turn rides round with the body,** and closing steps stop beside each other.
+  - **66, the plan's leg model pitches a foot in the air** as the pose does.
+  - **67, the whip's way out** rebuilt. Knee offsets over 10 cm 213 → 2 (his), 164 → 28 (hers).
+  - **68, a long step lifts early.** Fastest foot swing 5.7 → 4.27 m/s.
+  - **69, her held hand in the standing check** and limited in the world, 1.36 → 1.28 m/s.
+  - **70, the elbow plan keeps her forearm off his nose.** Closest pass 21.8 → 24.8 cm.
+  - **71, a last feet pass that only curves swings.**
+- **Sent back for the next round:**
+  - **Her legs crossing** at count 5 of the tuck turn (63 of 70 frames) and at 3 to 3.25 of the whip (36 of 39).
+  - **The regressions:** three elbow frames over 6 cm, knee jumps 152 against 147, hand moves over 1.3 m/s 9 against 6
+    (one at 1.86), four frames of partners' feet, the hold slightly deeper in chorus 1.
+  - **Her right foot between his** in the whips at 65–72%.
+  - **Lead 1's held hand at 1.49 m/s** in rotation 1.
+- **The agent's answers to the subagent's open questions 39–42.** None is put to the human.
+  - **39, her legs crossing at 5 of the tuck turn:** not accepted. Change the turn itself.
+  - **40, her legs crossing at 3 to 3.25 of the whip:** not accepted.
+  - **41, the regressions:** all go back, her hand at 1.86 m/s first.
+  - **42, her right foot between his:** 78% overall accepted, the whips at 65–72% not.
+- **The next round waits** for the human's evaluation of the video and for a faster pipeline (human interventions 15).

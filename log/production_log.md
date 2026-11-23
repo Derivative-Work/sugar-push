@@ -3431,3 +3431,222 @@ check's count (values just over a threshold were rounded down to it) and rewrote
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round12/`.
 - **Full draft:** with proposals 57–63 and open questions 34–38, in `log/drafts/m3_dance_v2.md` ("Thirteenth round").
+
+## 23. 2026-11-23 — M3: the dance rig, fourteenth round: a dancer's own legs, the whip's way out (built by a subagent, reviewed by the agent; Blender 5.2.4, Eevee)
+
+Decisions 24 accepted proposals 57–63. Of the questions: the one upper-arm frame (35), rotation 1's anchor (36) and his
+30 cm stance (38, not to widen) were accepted; c72's knees (34) and the long step on 4 (37) were not. The round was
+closed by the coordinator's time-box (human interventions 15), so **what is still unmet is listed as unmet below**, with
+its numbers. It was not iterated further.
+
+**Where it landed.** Met: B (whip knees), C (foot swings), her held hand. Much reduced but unmet: A (own legs, 1,304 → 152
+frames through). Just missed: one forearm-to-nose pass (24.8 cm against 25). Regressions against E: three elbow frames
+over 6 cm, knee jumps 152 against 147, hand moves over 1.3 m/s 9 against 6, four frames of partners' feet, and slightly
+deeper hold contacts in chorus 1.
+
+**A. Own legs: mesh "through" frames 1,304 → 152, deepest 8.1 → 6.6 cm. Target (none) not met.**
+
+*The check* (`own_legs` in `checks.json`; `dance_audit.own_legs`, `Floor._own_legs`, `dance_body.mesh_into`). Per dancer:
+shin/shin, thigh/thigh and shin/thigh, by the joint lines and then by the skin mesh, with frames, deepest and worst
+instances. Skin only (clothes and shoes overlap by design, and the generator's helper geometry reads as skin), the top
+16 cm of each thigh left out (thighs meet there whatever the legs do). "Touching" is over 0.5 cm, "through" over 1 cm. Feet
+are judged by heel-to-toe lines, because the foot mesh gave false readings. The 6 cm joint-line estimate undercounts: shin
+skin starts to meet at about 9 cm between the lines, so the mesh finds 1,304 frames through where the lines found 888.
+
+| Role, pattern | Lines under 6 cm | Skin touching | Skin through | Deepest (cm) |
+|---|---|---|---|---|
+| Follow, tuck turn | 185 → 37 | 327 → 71 | **308 → 70** | 8.1 → 6.6 |
+| Lead, underarm pass | 52 → 0 | 311 → 18 | 259 → 8 | 6.3 → 2.6 |
+| Follow, whip | 183 → 17 | 251 → 62 | **233 → 39** | 7.8 → 4.8 |
+| Follow, between patterns | 54 → 0 | 155 → 13 | 144 → 13 | 7.6 → 6.4 |
+| Lead, left side pass | 255 → 0 | 163 → 2 | 142 → 2 | 3.5 → 2.6 |
+| Follow, left side pass | 20 → 5 | 144 → 9 | 101 → 9 | 4.4 → 4.8 |
+| Lead, whip | 73 → 1 | 61 → 0 | 44 → 0 | 5.9 → 0 |
+| Follow, free spin | 27 → 9 | 38 → 10 | 36 → 8 | 5.1 → 4.4 |
+| Lead, extended side pass | 26 → 0 | 19 → 0 | 19 → 0 | 5.3 → 0 |
+| Follow, extended side pass | 5 → 2 | 12 → 3 | 9 → 3 | 7.5 → 4.1 |
+| Follow, underarm pass | 3 → 0 | 14 → 0 | 8 → 0 | 4.3 → 0 |
+| Follow, sugar push | 5 → 0 | 3 → 0 | 1 → 0 | 1.2 → 0 |
+| **All** | **888 → 71** | **1,498 → 188** | **1,304 → 152** | **8.1 → 6.6** |
+
+The coordinator's own measure (closest distance between a dancer's two knee-to-ankle lines): under 6 cm 854 → 71, under
+4 cm 499 → 42, separate moments 160 → 32.
+
+*The cause, per pattern.* Of round 13's 854 close-shin frames, about 514 were a swing passing or landing beside the other
+leg, 170 a swing landing crossed, and about 130 both feet standing, swapped under a pelvis that had turned on over them.
+- **Turning steps land almost on the centre line** (`PIVOT_W`, about 1.5 cm off it), so the next swing has no room to pass.
+  This is the general cause in the passes and the walks.
+- **Feet left behind by a turn.** A free foot was drawn in a straight line across the floor while the body turned, and a
+  planted foot stayed put as the body went round over it. This is the tuck, the spin and the whip.
+- **No real crossing step:** the pattern tables have no crossing step (their kinds are step, pivot, anchor, walk, tap and
+  kick), so none of these frames is a deliberate cross.
+
+*The fix, in the footwork and turns.*
+- A swing during a turn of over 60° lifts as the other foot takes the weight and **rides round with the body, under its
+  own hip** (`TURN_CARRY_*`, `FootKey.carry`). Inside the whip this applies only to her left foot on the closed turn:
+  carried, each right foot was pulled out from between the partner's.
+- Steps that close stop beside each other, and swings curve round the standing foot (`Plan._own_feet`, `_own_relax`),
+  guarded so that no step asks more of the reach or comes onto a partner.
+- What is left is cleared by turning the knees apart, in the knee plan over the span (`Floor._own_near`), less in the
+  whip so the knees stay over the feet.
+
+*What is left, and why.*
+- **Tuck turn, 70 frames, 63 of them at count 5.** She turns about 210° on her standing left foot between 4.5 and 5.2 while
+  her pelvis travels. By the time her right foot lands on 5 the standing foot has gone round to her other side, so the legs
+  are in a true X for 4 to 5 frames. Moving the landing did not help (the standing foot is the one on the wrong side).
+  Removing it needs a change to the turn itself: less travel during it, or the hips turning later than the chest.
+- **Her whip, 39 frames, 36 of them at 3 to 3.25.** Still visible in the strip: her legs cross at 3.0 to 3.2 and are clean
+  from 3.3. Shins up to 4.8 cm, thighs up to 2.4.
+- **Between patterns 13, side pass 9, spin 8, his underarm pass 8, extended pass 3, his side pass 2.** The same turning
+  mechanism in short moments; I did not diagnose each one.
+
+**B. The whip's knees: leg-frames over 10 cm 213 → 2 (his), 164 → 28 (hers). Target (under 40 each) met, c72 included.**
+
+*The cause.* The footwork search modelled a swinging foot as flat on the floor. A foot in the air is pitched about its ball,
+which carries the ankle up to 14 cm from where the search thought it was. So the search scored his left leg clear of her
+right on 5 to 6 while it was up to 14 cm in, and the knee turn had to clear it.
+
+*The fix.*
+- The plan's leg now puts the ankle where the pose does (`Plan._leg_line`).
+- **Her way out is 4 cm wider** around 5.5, back on her line by about 6.1 (`WHIP_EXIT_*`).
+- **His step of 6 is held** until 5.45, once her right leg has gone by (`WHIP_HOLD_6`).
+- The closed turn's steps stay flat: a heel coming up as the foot lifted threw that knee 10 cm into the partner's leg.
+- A whip whose legs stay in tries its other placements before giving up (`WHIP_RETRY`). **No whip needs round 12's steps or
+  the wide knee turn any more**, c72 included.
+- Her heel stays down as she backs off her step of 6 (`FootKey.toe_along`): raised, it rolled her ankle away from her and
+  took her hips down. With all of this her deepest anchor is 8.3 cm (was 8.9), and rotation 1's 4.2 (was 5.9).
+
+| Whip | His median / p90 / max (cm) | Hers median / p90 / max (cm) |
+|---|---|---|
+| Verse 1 beat 32 | 2.8/11.0/15.5 → 2.6/5.0/8.9 | 2.8/5.5/16.7 → 2.8/4.3/6.0 |
+| Verse 1 beat 40, Lead 1 | 3.0/10.5/15.4 → 2.6/3.5/11.3 | 2.9/9.6/16.3 → 2.7/5.8/11.0 |
+| The Follow's (v40) | 2.9/10.8/14.5 → 2.4/3.3/4.1 | 2.8/8.1/15.8 → 2.9/5.2/11.4 |
+| Verse 1 beat 26 | 3.4/9.5/15.2 → 2.5/3.5/4.3 | 2.8/10.0/15.7 → 3.2/7.7/12.3 |
+| Verse 1 beat 34, lead5 | 2.5/9.6/14.2 → 2.4/3.5/8.2 | 2.7/6.2/16.1 → 2.8/4.2/10.5 |
+| Verse 1 beat 34, lead6 | 2.7/9.9/14.0 → 2.4/3.5/3.9 | 3.2/9.3/16.9 → 3.1/4.6/7.5 |
+| Rotation 1 beat 62 | 2.9/8.3/12.8 → 2.4/3.6/4.1 | 2.7/4.3/10.2 → 2.9/5.9/13.8 |
+| **Chorus 1 beat 72 (c72)** | **10.4/19.5/21.9 → 2.5/3.6/4.3** | **7.5/19.5/22.0 → 2.8/5.3/12.8** |
+| Chorus 1 beat 88 | 2.9/9.7/14.8 → 2.2/3.5/4.2 | 2.7/5.6/12.5 → 2.9/5.6/9.0 |
+| Chorus 1 beat 79 | 2.9/10.5/15.0 → 2.6/3.8/7.6 | 2.8/9.7/16.0 → 3.0/7.1/8.9 |
+| Chorus 1 beat 85 | 3.3/10.8/15.4 → 2.8/6.2/9.4 | 2.7/11.3/16.2 → 2.7/5.2/12.2 |
+| **All** | **3.1/11.8/21.9 → 2.5/3.7/11.3** | **2.8/11.0/22.0 → 2.9/5.6/13.8** |
+
+**C. The long step on 4: fastest foot swing 5.7 → 4.27 m/s. Target (4.5) met.** A step of 30 cm or more now lifts early
+enough to peak at about 4.4 m/s (`STEP_SWING_*`). None of 2,013 swings is over 5 m/s, and 9 are over 4. The passes' timing,
+`under_ok` and the pass table are unchanged (largest change in her offset 1 mm).
+
+**D. Two small ones.**
+- **Her held hand in the world: 1.36 → 1.28 m/s. Met.** The standing check now measures it (`hand_speed`, "follows held
+  (world)"). The joined point is limited to 1.14 m/s in a raised pass and 1.18 in the whip, because her wrist swings round
+  that point and runs a little faster.
+- **Her forearm to his nose: 21.8 → 24.8 cm at the closest. One pass short of 25.** The elbow plan keeps it off his face in
+  a stretch that would otherwise come near (`SWIVEL_NOSE_*`).
+
+| Pass | v20 | v24 | v28 | v48 | r60 | r66 | r68 | r70 | c76 | c82 | c86 | c87 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Round 13 (cm) | 29.3 | 29.9 | 25.1 | 30.5 | 29.6 | 29.8 | 27.4 | 29.3 | 24.8 | 27.0 | **21.8** | 30.0 |
+| Round 14 (cm) | 30.0 | 30.1 | 28.2 | 31.0 | 28.9 | 29.9 | 27.3 | 29.5 | **24.8** | 27.0 | 27.1 | 29.8 |
+
+**E. No regressions against round 13.**
+
+| Check | Limit | Round 13 | Round 14 | |
+|---|---|---|---|---|
+| Elbow jumps over 6 cm | 0 | 0 (max 5.7) | **3 (max 6.5)** | **missed** |
+| Knee jumps over 6 cm | ≤ 147 | 147 | **152** | **missed** |
+| Hand jumps | ≤ 33 | 33 | 23 | met |
+| Hand moves over 1.3 m/s | ≤ 6 | 6 | **9** | **missed** |
+| Hip jumps over 3 cm | 0 | 0 | 0 | met |
+| `under_ok` | 10/10 | 10/10 | 10/10 | met |
+| `pelvis_drop`, any pattern deeper | ≤ 1 cm | | largest +1.0 (leads' extended pass, 0.7 → 1.7) | met, at the limit |
+| Tucks up on 3 | ≥ 90% | 92.4% | 92.4% | met |
+| Turns | < 500°/s | 491/469/474 | 491/469/475 | met |
+| Timing, leads (ms) | unchanged | −23.5/−23.4/−21.1 | the same | met |
+| Timing, follows (ms) | unchanged | 37.0/19.3/33.5 | 36.2/19.3/32.9 | within 0.8 |
+| Readable cues, onset audit | unchanged | 0 fails | 0 fails | met |
+| A partner's leg in a leg | none | 1 frame, 0.8 cm | 0 | met |
+| Right feet between | about 76% / 85% | 76 / 85 | 82 / 78 | his up, hers down 7 |
+| His stance | not over 30 cm | 30 | 28 | met |
+| Rotation 1's anchor | not over 5.9 cm | 5.9 | 4.2 | met |
+| Hold: his hand, deepest (cm) | no worse | 0.9/0.7/1.3 | 1.0/0.6/**1.6** | **chorus 0.3 worse** |
+| Hold: forearm, deepest (cm) | no worse | 4.3/3.2/4.5 | 4.4/3.2/4.6 | 0.1 worse |
+| Hold: forearm, median (cm) | no worse | 1.1/1.4/1.5 | 1.2/1.5/**2.0** | **chorus 0.5 worse** |
+| Hold: her hand, deepest (cm) | no worse | 0.8/−0.2/0.3 | 0.8/−0.2/**1.2** | **chorus 0.9 worse** |
+| Upper arm in the hold, deepest (cm) | as accepted | 8.0/7.2/7.3 | 8.0/7.1/7.3 | met (chorus 209 → 221 frames) |
+| Partners' feet (capsules) | nothing new | 0 | **2/1/1 frames, up to 2.4 cm** | **missed** |
+| Own head, palm | nothing new | 0 | **2 frames, 0.4 cm** | **missed** |
+| Own head, forearm (frames; cm) | nothing new | 2/3/2; 1.6/1.8/1.6 | 2/3/4; 1.6/2.0/1.7 | slightly worse |
+
+The misses, with what I know of each:
+- **Elbows:** follow6's right at frames 641 and 642 (6.3, 6.5 cm, verse 1 beat 32), and the Follow's left at frame 842
+  (6.2), where her arm folds to 7 to 8 cm between hand and shoulder and the elbow swings about 40° in 3 frames. That move was
+  already there in round 13, just under the limit. I did not establish the cause of follow6's.
+- **Hand moves:** the three new ones are follow4's right at beat 84.82 (1.86 m/s), follow6's right at 88.87 (1.32, was 1.30)
+  and Lead 3's held left at 64.13 (1.31). Cause not established.
+- **Knee jumps:** 5 over. Fewer in her underarm pass (35 → 25), more in his (13 → 24).
+- **Partners' feet:** verse 1's whip at beat 32 on 6.46 (2 frames, 1.5 cm), rotation 1's underarm pass at beat 60 on 3.52
+  (1 frame, 1.0 cm) and chorus 1's side pass at beat 80 on 3.47 (1 frame, 2.4 cm). Moving steps in the last feet pass put a
+  thigh 11 cm into the partner's in rotation 1, so that pass only curves swings and these remain.
+
+*Strips, round 13 above round 14:* `renders/m3/dance/strips/verse1_40_own_legs_r13r14.jpg` (the Follow's whip, 3 to 3.5 and
+5 to 5.75), `renders/m3/dance/strips/verse1_34_lsp_his_side_r13r14.jpg` (Lead 4's left side pass at his worst frames, from his
+side) and `verse1_34_lsp_own_legs_r13r14.jpg` (the same from hers). Seen: his bow on 5 to 5& is gone and his feet at 3.8 of the
+side pass no longer stand on each other. **Her legs in the whip are still crossed at 3.0 to 3.2**, as A says.
+
+*Where the time went* (for the speed-up before the next round). `bash scripts/m3_dance.sh` took 10,020 s (2 h 47 min), up
+from 3,118 s in round 13.
+- **The whip step search** (`Plan._whip_feet`, in `Plan.__init__`) is pure Python on one core: about 1,800 s per plan now,
+  about 450 s when the round started. It runs again in **every** Blender start and every script that builds a `Plan`. In
+  the pipeline that is 3 × 1,800 s of the 7,548 s the three span solves took. Over the round: 33 searches, 14.7 core-hours.
+  It is independent **by whip** (each touches only its couple's keys in its window) and **by candidate placement**, and
+  its result is deterministic, so it can be cached by a hash of the code and config and computed once.
+- **The spans run one after another** in `m3_dance.sh`, on one core each. They are independent, so they can run at once. In
+  my scratch runs three spans from cached footwork took 12 to 15 min together.
+- **The per-frame solve** (`solve_frame`, plus the knee and elbow plan passes, which pose each span two or three more times)
+  carries state from frame to frame, so it is serial within a span but independent **by span**. Frames could be chunked
+  only with overlap.
+- **Check scripts** such as `t_swing13.py` rebuilt the whole plan, so one check cost as much as the search, until I pointed
+  it at the cache.
+- **The trials ran in series** for most of the round, each a 10 to 45 minute rebuild plus a 12 to 15 minute solve. 28 scratch
+  solves. The GPU is used only by the previews and stills, a few minutes per span.
+- A bug in my fast path also cost several trials: the cached plan let the own-leg pass move the whip's settled steps, which
+  the real plan never does, so those results were misleading until I found it.
+
+#### Lead agent's review
+
+- **Video sent to the human:** one continuous 53 s take of verse 1, rotation 1 and chorus 1 in four views, with the draft
+  audio and a click on each count 1 (`renders/m3/dance/previews/m3_dance_round14_review.mp4`, built from the rendered
+  previews by `.venv/bin/python scripts/m3_dance_review_video.py --out renders/m3/dance/previews/m3_dance_round14_review.mp4`,
+  8 s on 20 processes).
+- **Looked at** round 13 above round 14:
+  - **The Follow's whip, low at the side, 3 to 3.5:** her legs are still crossed at 3.0 to 3.2 and clean from 3.3.
+  - **The same, 5 to 5.75:** his knees no longer bow out, and his legs stay over his feet.
+  - **Lead 4's left side pass, 3.8 to 4.3:** his feet no longer stand on each other at 3.8.
+- **Measured again** on the solved joints, with the same scratch scripts as before:
+  - **own shin lines:** under 6 cm 854 → 71, under 4 cm 499 → 42, separate moments 160 → 32;
+  - **whip knees over 10 cm from the foot:** his 213 → 2, hers 164 → 28, c72 included;
+  - **limb jumps over 6 cm:** elbow 0 → 3 (max 6.5), wrist 0, knee 147 → 152, hip 0, shoulder 0, ankle 476 → 501;
+  - underarm passes 10/10 under the arm; her forearm at least 24.8 cm from his nose (round 13: 21.8);
+  - **`checks.json`:** hand jumps 12 / 2 / 9, 23 in all (33); hand moves over 1.3 m/s 3 / 4 / 2, 9 in all (6);
+  - vertical moves: the follows' at most 0.97 m/s, the leads' at most 1.22; turns under 500°/s.
+
+  This agrees with the subagent's report.
+- **Found in review, not in the subagent's report:**
+  - **Her right foot between his fell further in some whips than the 85 → 78% it reports:** verse 1 beat 40, Lead 1's,
+    90 → 65%; chorus 1 beat 72, 90 → 70%; rotation 1 beat 62, 82 → 72%; the Follow's, 75 → 70%.
+  - **Lead 1's held hand in rotation 1 is at 1.49 m/s in the world** (round 13: 1.54), over the 1.3 rule. It is not a new
+    miss, so it was not on the list of regressions, but it is the largest held-hand speed left.
+  - **Three moves of her right hand against her body reach 1.81–1.86 m/s,** the new one being follow4's at chorus 1 beat
+    84.82. Two were already there in round 13 at 1.84 and 1.75.
+- **Accepted:** the subagent's proposals 64–71 (decisions 25).
+- **The agent's answers to the subagent's open questions:**
+  - **39, her legs crossing at 5 of the tuck turn:** not accepted. Change the turn itself.
+  - **40, her legs crossing at 3 to 3.25 of the whip:** not accepted. This is what the round set out to remove.
+  - **41, the regressions:** all go back, her hand at 1.86 m/s first.
+  - **42, her right foot between his:** 78% overall is accepted, the whips at 65–72% are not.
+
+  None of these needs the human's taste, but the next round waits for the human's evaluation of the video.
+- **Process:** this round's pipeline took 10,020 s (round 13: 3,118 s), most of it the whip step search repeated on one
+  core in every Blender start. It is to be cached and parallelized before the next round (human interventions 15).
+- **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
+- **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round13/`.
+- **Full draft:** with proposals 64–71 and open questions 39–42, in `log/drafts/m3_dance_v2.md` ("Fourteenth round").

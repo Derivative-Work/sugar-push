@@ -902,12 +902,12 @@ def _segments(sp, v, pos, bt, nm, wn, frame, mask=None):
 
 
 def _lead_connected(P, nm, side, t):
-    """Per time: is the lead's hand on that side holding a partner's hand (a hand link at over half weight)?"""
+    """Per time: is this dancer's hand on that side holding a partner's hand (a hand link at over half weight)?"""
     m = np.zeros(len(t), bool)
     if P is None:
         return m
     for L in P.links:
-        if L.lead == nm and L.kind == "hand" and L.lside == side:
+        if L.kind == "hand" and ((L.lead == nm and L.lside == side) or (L.follow == nm and L.fside == side)):
             m |= np.array([float(L.w(x)[0]) for x in t]) > 0.5
     return m
 
@@ -917,7 +917,8 @@ def hand_speed(kp, frames, fps, grid, P=None):
     with its peak speed (the slower of that and against the pelvis not turned), and every single-frame jump (a
     frame's step more than JUMP_M off the mean of the steps either side). A lead's hand while it holds hers is taken
     as the camera sees it as well (round 7, decisions 17): the faster of the world and against his pelvis not turned
-    (his chest turning under the arch hid the hand sweeping over her head)."""
+    (his chest turning under the arch hid the hand sweeping over her head). Hers while it holds his, in the world (round
+    14), so a pass's hand is measured from both ends."""
     ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.0) ** 2)
     ker /= ker.sum()
     t = np.asarray(frames, float) / fps
@@ -945,13 +946,14 @@ def hand_speed(kp, frames, fps, grid, P=None):
             # turn under a held hand (the hand still, the body turning) and a spin with the arms held (the hand
             # turning with the body) are not hand moves: their speed is the turn's, under its own limit
             sp = np.minimum(np.linalg.norm(v, axis=1), np.linalg.norm(vd, axis=1))
-            conn = _lead_connected(P, nm, side, t) if nm.startswith("lead") else np.zeros(len(t), bool)
-            moves += _segments(sp, v, rs, bt, nm, wn, "body", ~conn)
+            lead_ = nm.startswith("lead")
+            conn = _lead_connected(P, nm, side, t) if lead_ or nm.startswith("follow") else np.zeros(len(t), bool)
+            moves += _segments(sp, v, rs, bt, nm, wn, "body", ~conn if lead_ else None)
             if conn.any():
                 ws = sm(k[:, wi])
                 vw = np.gradient(ws, 1.0 / fps, axis=0)
-                spw = np.maximum(np.linalg.norm(vw, axis=1), np.linalg.norm(vd, axis=1))
-                moves += _segments(spw, vw, ws, bt, nm, wn, "world (holding her hand)", conn)
+                spw = np.maximum(np.linalg.norm(vw, axis=1), np.linalg.norm(vd, axis=1)) if lead_ else np.linalg.norm(vw, axis=1)
+                moves += _segments(spw, vw, ws, bt, nm, wn, "world (holding her hand)" if lead_ else "world (holding his hand)", conn)
     return moves, jumps
 
 
@@ -1023,6 +1025,88 @@ def limb_continuity(P, kp, frames, fps):
                    "over_10cm": sum(r["m"] > 0.10 for r in v), "max_m": round(max([r["m"] for r in v] or [0.0]), 3),
                    "worst": [dict(r, m=round(r["m"], 3)) for r in sorted(v, key=lambda r: -r["m"])[:5]]}
     return out
+
+
+# ---------------------------------------------------------------- a dancer's own legs (round 14; decisions 24)
+# Every earlier leg check compared partners. The joint-line estimate: the closest distance between a dancer's two shins
+# (knee to ankle), thighs (the lower two thirds, the tops always being close), and a shin and the other thigh. The mesh
+# test (`dance_body.mesh_into`, on the frames the lines bring near) is what says a leg is through.
+
+OWN_LINE_NEAR_M, OWN_FEET_NEAR_M, OWN_THROUGH_M = 0.06, 0.07, 0.01
+
+
+def _seg_min(a, b, c, d, n=25):
+    s = np.linspace(0, 1, n)[None, :, None]
+    P_ = a[:, None] + (b - a)[:, None] * s
+    Q_ = c[:, None] + (d - c)[:, None] * s
+    return np.sqrt(((P_[:, :, None] - Q_[:, None, :]) ** 2).sum(-1)).reshape(len(a), -1).min(1)
+
+
+def own_leg_lines(k):
+    """{class: closest distance per frame (m)} for one dancer's keypoints."""
+    hR, kR, aR, hL, kL, aL = k[:, 8], k[:, 9], k[:, 10], k[:, 11], k[:, 12], k[:, 13]
+    return {"shin/shin": _seg_min(kL, aL, kR, aR),
+            "thigh/thigh": _seg_min(hL + (kL - hL) / 3, kL, hR + (kR - hR) / 3, kR),
+            "shin/thigh": np.minimum(_seg_min(kL, aL, hR + (kR - hR) / 3, kR), _seg_min(kR, aR, hL + (kL - hL) / 3, kL))}
+
+
+def own_legs(P, kp, frames, fps, mesh_rows):
+    """Per (role, pattern): frames with a dancer's legs nearer than OWN_LINE_NEAR_M by the joint lines, frames with one
+    leg's skin inside the other (over 0.5 cm: touching; over OWN_THROUGH_M: through) and how deep per class, the feet's
+    heel-to-toe lines nearer than OWN_FEET_NEAR_M, and the worst instances. mesh_rows: (frame, dancer, class, depth m)."""
+    fr = np.asarray(frames)
+    bt = np.array([P.grid.beat_at(f / fps) for f in fr])
+    idx = {int(f): i for i, f in enumerate(fr)}
+    def pattern(nm, i):
+        tr = P.tracks.get(nm)
+        if tr is None:
+            return "-", None
+        for b0, name, n in reversed(tr.patterns):
+            if b0 - 0.5 <= bt[i] < b0 + n - 0.5:
+                return name, round(float(bt[i] - b0 + 1), 2)
+        return "-", None
+    def row(role, pn):
+        return out.setdefault(f"{role} {pn}", {"line_frames": 0, "feet_line_frames": 0, "touch": set(), "through": set(),
+                                               "mesh_max_m": 0.0, "classes": {}})
+    role_of = lambda nm: "follow" if nm.startswith("follow") else "lead" if nm.startswith("lead") else "other"
+    out = {}
+    totals = {"dancer_frames": 0, "line_frames": 0, "feet_line_frames": 0}
+    for nm, k in kp.items():
+        L = own_leg_lines(k)
+        near = np.minimum.reduce(list(L.values())) < OWN_LINE_NEAR_M
+        ft = _seg_min(k[:, 20], (k[:, 18] + k[:, 19]) / 2, k[:, 23], (k[:, 21] + k[:, 22]) / 2) < OWN_FEET_NEAR_M
+        totals["dancer_frames"] += len(fr)
+        totals["line_frames"] += int(near.sum())
+        totals["feet_line_frames"] += int(ft.sum())
+        for i in np.nonzero(near)[0]:
+            row(role_of(nm), pattern(nm, i)[0])["line_frames"] += 1
+        for i in np.nonzero(ft)[0]:
+            row(role_of(nm), pattern(nm, i)[0])["feet_line_frames"] += 1
+    worst, touch, through = [], set(), set()
+    for f, nm, cls, dp in mesh_rows:
+        i = idx.get(int(f))
+        if i is None:
+            continue
+        pn, cnt = pattern(nm, i)
+        r = row(role_of(nm), pn)
+        r["touch"].add((int(f), nm))
+        touch.add((int(f), nm))
+        if dp > OWN_THROUGH_M:
+            r["through"].add((int(f), nm))
+            through.add((int(f), nm))
+        r["mesh_max_m"] = max(r["mesh_max_m"], dp)
+        c_ = r["classes"].setdefault(cls, [0, 0, 0.0])
+        c_[0] += 1
+        c_[1] += int(dp > OWN_THROUGH_M)
+        c_[2] = max(c_[2], dp)
+        worst.append({"dancer": nm, "frame": int(f), "pattern": pn, "count": cnt, "class": cls, "m": round(float(dp), 4)})
+    totals.update(mesh_touch_frames=len(touch), mesh_through_frames=len(through),
+                  mesh_max_m=round(max([w["m"] for w in worst] or [0.0]), 4))
+    res = {k_: {"line_frames": v["line_frames"], "feet_line_frames": v["feet_line_frames"], "mesh_touch_frames": len(v["touch"]),
+                "mesh_through_frames": len(v["through"]), "mesh_max_m": round(v["mesh_max_m"], 4),
+                "classes": {c_: {"touch": x[0], "through": x[1], "max_m": round(x[2], 4)} for c_, x in sorted(v["classes"].items())}}
+           for k_, v in sorted(out.items(), key=lambda kv: -len(kv[1]["through"]))}
+    return {"totals": totals, "per_pattern": res, "worst": sorted(worst, key=lambda w: -w["m"])[:10]}
 
 
 # ---------------------------------------------------------------- the pelvis's drop per pattern (round 7; decisions 17)

@@ -72,20 +72,27 @@ ARM_PASSES = 8               # the arm's passes to put the palm on its target (D
 # the whip's joined hands in the closed turn (his left, her right): from his left shoulder this far forward, this far
 # in toward his middle, and this far under her shoulder (round 11)
 WHIP_HANDS_FWD, WHIP_HANDS_IN, WHIP_HANDS_DOWN = 0.25, 0.06, 0.25
-HELD_MAX_MS = 1.24            # the joined hands' point, in the world, frame to frame (held hands stay under 1.3 m/s)
+HELD_RAISED_MS = 1.14         # the same for a raised hand in a pass: her wrist swings round the joined point, so it runs faster
+HELD_MAX_MS = 1.18            # the joined hands' point, in the world, frame to frame (held hands stay under 1.3 m/s)
 CLOSED_PALM_DEEP = 0.007      # how far his palm and fingers may press into her back in the hold
 CLOSED_PALM_RISE = 0.018      # how much further out his hand may be taken from one frame to the next
 CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his in the hold; the push on her elbow, a frame
 CLOSED_PALM_KEEP = 0.85       # how much of last frame's push is kept
 WHIP_ELBOW_OUT, WHIP_ELBOW_BACK, WHIP_ELBOW_DOWN = 0.16, 0.30, 0.10   # her right elbow's pole in the whip (m)
 SWIVEL_N, SWIVEL_CLEAR_M, SWIVEL_W_STEP = 36, 0.01, 0.25   # the raised elbow's plan: grid, room off the head, smoothness
+OWN_POSE_THIGH_M, OWN_POSE_SHIN_M, OWN_POSE_CROSS_M = 0.16, 0.095, 0.105   # a dancer's own legs, joint lines: where the skin starts to meet (lower thighs; shins; a shin and the other thigh)
+OWN_POSE_WHIP_CUT = 0.2
+SWIVEL_NOSE_NEED = 0.26       # the plan keeps her forearm off his nose only in a stretch that would come nearer than this
+SWIVEL_NOSE_EASE = 12.0       # frames
+SWIVEL_NOSE_M = 0.29         # her raised forearm from his nose
 SWIVEL_PAD, LEAD_IN_FRAMES = 20, 12    # frames either side of a stretch near the head; frames solved ahead of a span
 SWIVEL_MIN_REACH, SWIVEL_RAISED_M, SWIVEL_JUMP_DEG = 0.45, 0.05, 25.0   # an arm the plan takes; where the elbow would jump
+DB_OWN_CLIP_M, OWN_MESH_NEAR_M, OWN_THIGH_SKIP_M = 0.005, 0.15, 0.16   # own legs: mesh depth that counts; lines near; thigh top
 KNEE_PLAN_PASSES = 1          # the plan refined from itself this many times
 KNEE_TURN_WIDE = 120.0        # outside the whips' closed turns, and in a whip whose steps can't clear the legs
 KNEE_TURN_MAX = 35.0          # the most a knee is turned off the way its foot points in a whip's closed turn (deg)
 HIP_RISE_M = 0.008            # the most the planned hip height changes from one frame to the next
-KNEE_PLAN_STEP = 16.0         # most a knee's planned turn off its own line changes from one frame to the next (deg)
+KNEE_PLAN_STEP = 8.0          # most a knee's planned turn off its own line changes from one frame to the next (deg)
 KNEE_RESID = 12.0             # and how far from that plan a frame's own clearing may take it (deg)
 ARCH_Z_TAU_S = 0.05           # the arch's height, low-passed: under the edge of both arms' reach it falls steeply
 SURFACE_TAU_S = 0.08          # a correction onto her back's surface, low-passed in her chest's frame
@@ -109,6 +116,7 @@ def swivel_path(tab):
     th = np.arange(N) * 2.0 * math.pi / N
     phi = np.array([r[2] for r in tab])
     U = np.zeros((n, N))
+    Un = np.zeros((n, N))
     for i, r in enumerate(tab):
         row = r[3]
         pen = np.array([x[0] for x in row])
@@ -118,23 +126,34 @@ def swivel_path(tab):
         U[i] = 0.4 * (dv / math.pi) ** 2 + np.where(pen > -SWIVEL_CLEAR_M, 40.0 + 400.0 * (pen + SWIVEL_CLEAR_M) / 0.01, 0.0)
         U[i] += 30.0 * np.maximum(0.0, (0.20 - dp) / 0.05) ** 2 + 20.0 * np.maximum(0.0, (0.14 - tor) / 0.04) ** 2
         U[i] += 40.0 * np.maximum(0.0, (0.10 - np.array([x[3] for x in row])) / 0.03) ** 2     # (her upper arm off his arms)
-    for i in (0, n - 1):
-        k0 = int(round(phi[i] / (2.0 * math.pi / N))) % N
-        keep = U[i, k0]
-        U[i, :] = 1e9
-        U[i, k0] = keep
-    C, B_ = U[0].copy(), np.zeros((n, N), int)
-    for i in range(1, n):
-        cand = np.stack([C[(np.arange(N) - d) % N] + SWIVEL_W_STEP * d * d for d in range(-2, 3)])
-        b = np.argmin(cand, axis=0)
-        C = cand[b, np.arange(N)] + U[i]
-        B_[i] = (np.arange(N) - (b - 2)) % N
-    k = int(np.argmin(C))
-    path = [k]
-    for i in range(n - 1, 0, -1):
-        k = int(B_[i, k])
-        path.append(k)
-    a = th[np.array(path[::-1])]
+        # (her forearm off his face, eased in from the stretch's ends so the elbow isn't held out and let go in a few frames)
+        Un[i] = 40.0 * DS.smoother(min(i, n - 1 - i) / SWIVEL_NOSE_EASE) * \
+            np.maximum(0.0, (SWIVEL_NOSE_M - np.array([x[4] for x in row])) / 0.04) ** 2
+    def way(V):
+        V = V.copy()
+        for i in (0, n - 1):
+            k0 = int(round(phi[i] / (2.0 * math.pi / N))) % N
+            keep = V[i, k0]
+            V[i, :] = 1e9
+            V[i, k0] = keep
+        C, B_ = V[0].copy(), np.zeros((n, N), int)
+        for i in range(1, n):
+            cand = np.stack([C[(np.arange(N) - d) % N] + SWIVEL_W_STEP * d * d for d in range(-2, 3)])
+            b = np.argmin(cand, axis=0)
+            C = cand[b, np.arange(N)] + V[i]
+            B_[i] = (np.arange(N) - (b - 2)) % N
+        k = int(np.argmin(C))
+        path = [k]
+        for i in range(n - 1, 0, -1):
+            k = int(B_[i, k])
+            path.append(k)
+        return np.array(path[::-1])
+    p_ = way(U)
+    # (only a stretch that would otherwise bring her forearm within SWIVEL_NOSE_NEED of his nose: the others are clear, and
+    # held out for nothing the elbow had to catch up in a few frames as the stretch ended; round 14)
+    if min(tab[i][3][int(k_)][4] for i, k_ in enumerate(p_)) < SWIVEL_NOSE_NEED:
+        p_ = way(U + Un)
+    a = th[p_]
     y = a[0] + np.r_[0.0, np.cumsum((np.diff(a) + math.pi) % (2.0 * math.pi) - math.pi)]
     y = np.convolve(np.pad(y, 2, mode="edge"), np.array([1, 4, 6, 4, 1]) / 16.0, "valid")
     # (ending exactly where the elbow would be either side of the stretch)
@@ -184,7 +203,10 @@ def knee_curve(A, step, cap=None):
         for k in range(n - 2, -1, -1):
             x[k] = max(x[k], x[k + 1] - step)
     y = up - dn
-    return np.convolve(np.pad(y, 2, mode="edge"), np.array([1, 4, 6, 4, 1]) / 16.0, "valid")
+    # (rounded twice: a knee's turn starting and stopping at the full rate was a frame jump at each corner; round 14)
+    for _ in range(2):
+        y = np.convolve(np.pad(y, 2, mode="edge"), np.array([1, 4, 6, 4, 1]) / 16.0, "valid")
+    return y
 
 
 class Dancer:
@@ -638,7 +660,12 @@ class Dancer:
             at_ = n0 - h0
             q_ = h0 + at_ * max(0.0, min(1.0, (E - h0).dot(at_) / max(at_.length_squared, 1e-9)))
             da = min([9.0] + [DB.seg_closest(np.array(S), np.array(E), a0_, a1_)[0] for a0_, a1_ in arms_])
-            rows.append((self._arm_head_pen(side), dp, (E - q_).length, da))
+            nz_ = self.state.get("avoid_nose")
+            dn = 9.0
+            if nz_ is not None:
+                v_ = Wr - E
+                dn = (nz_ - (E + v_ * max(0.0, min(1.0, (nz_ - E).dot(v_) / max(v_.length_squared, 1e-9))))).length
+            rows.append((self._arm_head_pen(side), dp, (E - q_).length, da, dn))
         B.two_bone(f"{side}Arm", f"{side}ForeArm", W, pole, reach=Bc["arm_reach"])
         B.hand_to(side, y, n)
         return e_.copy(), u.copy(), phi, rows
@@ -841,6 +868,7 @@ class Floor:
         self._whip_pairs = None  # (lead, follow) -> the closed hold's weight curve
         self._held_prev, self._palm_push, self._srf_c = {}, {}, {}
         self._knee_plan, self._frame_i, self._cg_z, self._ua_push = {}, {}, {}, {}
+        self._leg_parts = {}
         self._hold_prev = {}     # her hand's last place on his arm in the closed hold (t, point)
         self._hold_pq = {}       # the point on his arm it rests on (t, point)
         for d in self.dancers.values():
@@ -1226,12 +1254,12 @@ class Floor:
                     b_ = dh_.dot(tn_)
                     s_ = -b_ + math.sqrt(max(b_ * b_ - dh_.length_squared + 0.24 ** 2, 0.0))
                     C = C + tn_ * (s_ * wv)
-            if cwh > 0:
-                # the whip's joined hands go no faster than HELD_MAX_MS in the world (round 12: 1.32 m/s as they came
+            if cwh > 0 or r > 0.3:
+                # (and a raised hand in the passes, hers measured too: round 14) the whip's joined hands go no faster than HELD_MAX_MS in the world (round 12: 1.32 m/s as they came
                 # down into the hold)
                 hp_ = self._held_prev.get(id(L))
                 if hp_ is not None and 0.0 < t - hp_[0] <= 0.05:
-                    dC_, mC_ = C - hp_[1], HELD_MAX_MS * (t - hp_[0])
+                    dC_, mC_ = C - hp_[1], (HELD_MAX_MS if cwh > 0 else HELD_RAISED_MS) * (t - hp_[0])
                     if dC_.length > mC_:
                         C = hp_[1] + dC_ * (mC_ / dC_.length)
                 self._held_prev[id(L)] = (t, C.copy())
@@ -1409,6 +1437,7 @@ class Floor:
                         self._pt_prev[(name, s)] = (t, Pt.copy())
                 d.state["avoid_pt"] = D[pn_].body.mid("Head") if pn_ in D else None
                 d.state["avoid_body"] = D[pn_].body if pn_ in D else None
+                d.state["avoid_nose"] = (D[pn_].body.M("Head") @ D[pn_].dims["face"]["Nose"]) if pn_ in D else None
                 arm_in[(name, s)] = (Pt, y, n, pole)
                 ratios[(name, s)] = (d.arm(s, Pt, y, n, pole, t), w)
         for L, w, wf_ in closed_links:
@@ -1478,19 +1507,13 @@ class Floor:
         raw = {(nm, s): np.zeros(n) for nm in D for s in ("Left", "Right")}
         for i, f in enumerate(self._all_frames):
             links, partner = self._lower_all(f / self.fps)
-            done = set()
-            for L in links:
-                k_ = (L.lead, L.follow)
-                if partner.get(L.lead) != L.follow or k_ in done:
-                    continue
-                done.add(k_)
-                base = {(nm, s): D[nm]._leg_axis(s) for nm in k_ for s in ("Left", "Right")}
-                self._legs_clear(D[L.lead], D[L.follow])
-                for (nm, s), ax_ in base.items():
-                    now = D[nm]._leg_axis(s)
-                    if ax_ is not None and now is not None:
-                        u, b_ = ax_
-                        raw[(nm, s)][i] = math.atan2(u.dot(b_.cross(now[1])), b_.dot(now[1]))
+            base = {(nm, s): D[nm]._leg_axis(s) for nm in D for s in ("Left", "Right")}
+            self._clear_all_legs(links, partner)
+            for (nm, s), ax_ in base.items():
+                now = D[nm]._leg_axis(s)
+                if ax_ is not None and now is not None:
+                    u, b_ = ax_
+                    raw[(nm, s)][i] = math.atan2(u.dot(b_.cross(now[1])), b_.dot(now[1]))
         self._frame_i = {int(f): i for i, f in enumerate(self._all_frames)}
         # (the usual limit on the turn, but for a whip whose steps can't clear the legs: `Plan.whip_wide`)
         tf_ = np.array(self._all_frames, float) / self.fps
@@ -1515,12 +1538,7 @@ class Floor:
                 for nm, d in D.items():
                     d.knee_begin({s: float(self._knee_plan[(nm, s)][i]) if (nm, s) in self._knee_plan else 0.0
                                   for s in ("Left", "Right")})
-                done = set()
-                for L in links:
-                    k_ = (L.lead, L.follow)
-                    if partner.get(L.lead) == L.follow and k_ not in done:
-                        done.add(k_)
-                        self._legs_clear(D[L.lead], D[L.follow])
+                self._clear_all_legs(links, partner)
                 for nm, d in D.items():
                     for s, (b_, a0) in d._knee_base.items():
                         ax_ = d._leg_axis(s)
@@ -1590,16 +1608,43 @@ class Floor:
         for nm, d in D.items():
             d.knee_begin({s: float(self._knee_plan[(nm, s)][i]) if i is not None and (nm, s) in self._knee_plan
                           else 0.0 for s in ("Left", "Right")})
-        done = set()
+        self._clear_all_legs(links, partner, own=False)
+        for d in D.values():
+            d.knee_end(None if i is None else math.radians(KNEE_RESID))
+
+    def _clear_all_legs(self, links, partner, own=True):
+        """Each couple's legs off each other and each dancer's off their own; a dancer without a partner just their own.
+        (`own` False: the frame's own clearing after the plan; a dancer's own legs are planned, or they flicker.)"""
+        D, done, seen = self.dancers, set(), set()
         for L in links:
             k_ = (L.lead, L.follow)
             if partner.get(L.lead) == L.follow and k_ not in done:
                 done.add(k_)
-                self._legs_clear(D[L.lead], D[L.follow])
-        for d in D.values():
-            d.knee_end(None if i is None else math.radians(KNEE_RESID))
+                seen.update(k_)
+                self._legs_clear(D[L.lead], D[L.follow], own)
+        for nm, d in D.items():
+            if own and nm not in seen:
+                self._legs_clear(d, None)
 
-    def _legs_clear(self, a, b):
+    @staticmethod
+    def _own_near(d):
+        """Where a dancer's own legs are nearer than their skin allows (round 14): (need m, point on the left leg, point
+        on the right), by the joint lines, the thighs' lower two thirds only (they meet at the top whatever the legs do)."""
+        B, out = d.body, []
+        P_ = {s: (np.array(B.head(f"{s}UpLeg")), np.array(B.head(f"{s}Leg")), np.array(B.head(f"{s}Foot"))) for s in ("Left", "Right")}
+        low = {s: P_[s][0] + (P_[s][1] - P_[s][0]) / 3.0 for s in P_}
+        # (less in the whip's closed turn, where the knees are to stay over the feet and the steps have made the room)
+        k_ = 1.0 - OWN_POSE_WHIP_CUT * d.whip_w(getattr(d, "_t_low", -1.0))
+        for a0, a1, b0, b1, room in ((low["Left"], P_["Left"][1], low["Right"], P_["Right"][1], OWN_POSE_THIGH_M),
+                                     (P_["Left"][1], P_["Left"][2], P_["Right"][1], P_["Right"][2], OWN_POSE_SHIN_M),
+                                     (P_["Left"][1], P_["Left"][2], low["Right"], P_["Right"][1], OWN_POSE_CROSS_M),
+                                     (low["Left"], P_["Left"][1], P_["Right"][1], P_["Right"][2], OWN_POSE_CROSS_M)):
+            dd, qa, qb = DB.seg_closest(a0, a1, b0, b1)
+            if room * k_ - dd > 0:
+                out.append((room * k_ - dd, Vector(qa), Vector(qb)))
+        return out
+
+    def _legs_clear(self, a, b, own_=True):
         """A partner's legs don't pass through each other's (round 10): where a thigh or shin of one comes within
         LEG_CLEAR_M of one of the other's (capsules, dance_body's radii), both knees turn about their hip-to-ankle
         lines away from the other leg, by as much as they are in, the feet staying put. Run until clear or eight
@@ -1608,7 +1653,9 @@ class Floor:
         segs = (("Thigh", "UpLeg", "Leg", 0.07), ("Shin", "Leg", "Foot", 0.05))
         for k_ in range(8):
             worst = []
-            for sa in ("Left", "Right"):
+            # (and each one's own two legs, after the partner's: round 14. `b` None: a dancer without a partner)
+            own = [(nd_, d_, qa_, qb_) for d_ in (a, b) if d_ is not None and own_ for nd_, qa_, qb_ in self._own_near(d_)]
+            for sa in (("Left", "Right") if b is not None else ()):
                 for sb in ("Left", "Right"):
                     for na, a0, a1, ra in segs:
                         for nb, b0, b1, rb in segs:
@@ -1618,7 +1665,7 @@ class Floor:
                             need = ra + rb + LEG_CLEAR_M - dd
                             if need > 0:
                                 worst.append((need, sa, sb, Vector(qa), Vector(qb)))
-            if not worst:
+            if not worst and not own:
                 return
             moved = set()
             for need, sa, sb, qa, qb in sorted(worst, key=lambda x: -x[0]):
@@ -1633,6 +1680,14 @@ class Floor:
                 if (b.name, sb) not in moved:
                     b.knee_turn(sb, qb - qa, g, need)
                     moved.add((b.name, sb))
+            for need, d_, ql_, qr_ in sorted(own, key=lambda x: -x[0]):
+                g = min(1.0, need / 0.05) * 0.6
+                if (ql_ - qr_).length < 1e-3:
+                    ql_, qr_ = d_.state["l"] * 0.01, -d_.state["l"] * 0.01
+                for s_, away_ in (("Left", ql_ - qr_), ("Right", qr_ - ql_)):
+                    if (d_.name, s_) not in moved:
+                        d_.knee_turn(s_, away_, g, need)
+                        moved.add((d_.name, s_))
 
     def _closed_touch(self, L, w, wf, t, arm_in, ratios):
         """The whip's closed hold resting on her, not in, after the arms are solved: his right forearm off her side,
@@ -1991,6 +2046,7 @@ class Floor:
                     W[4] += 1
             if contacts:
                 self._contacts(f, parts, partner)
+                self._own_legs(f)
             if i % log_every == 0:
                 print(f"DANCE solve {i + 1}/{len(self.frames)} frame {f} ({time.time() - t_start:.1f} s)", flush=True)
         for name, d in D.items():
@@ -2397,6 +2453,47 @@ class Floor:
                         f"the steps either side")
         return out
 
+    def own_legs_report(self):
+        """A dancer's own legs through each other, by the joint lines and the mesh (dance_audit.own_legs; round 14)."""
+        import dance_audit as AU
+        out = AU.own_legs(self.plan, self.kp, self.frames, self.fps, self.report.get("own_leg_rows", []))
+        out["_what"] = (f"line_frames: a dancer's shins, lower thighs, or a shin and the other thigh within "
+                        f"{AU.OWN_LINE_NEAR_M} m by the joint lines; feet_line_frames: the heel-to-toe lines within "
+                        f"{AU.OWN_FEET_NEAR_M} m; mesh_touch_frames and mesh_through_frames: a vertex of one leg's skin "
+                        f"inside the other's by more than {DB_OWN_CLIP_M} m and {AU.OWN_THROUGH_M} m (the body mesh "
+                        f"without its helper geometry, each part riding its bone); a thigh's top {OWN_THIGH_SKIP_M} m, "
+                        f"where the thighs always meet, is left out")
+        return out
+
+    def _own_legs(self, f):
+        """This frame: each dancer's legs against each other by the mesh, where the joint lines bring them near."""
+        import dance_audit as AU
+        R = self.report
+        for name, d in self.dancers.items():
+            B = d.body
+            pt = lambda b: np.array(B.head(b))[None]
+            L = {s: (pt(f"{s}UpLeg"), pt(f"{s}Leg"), pt(f"{s}Foot")) for s in ("Left", "Right")}
+            near = min(float(AU._seg_min(L["Left"][1], L["Left"][2], L["Right"][1], L["Right"][2], 9)[0]),
+                       float(AU._seg_min(L["Left"][0], L["Left"][1], L["Right"][0], L["Right"][1], 9)[0]),
+                       float(AU._seg_min(L["Left"][1], L["Left"][2], L["Right"][0], L["Right"][1], 9)[0]),
+                       float(AU._seg_min(L["Right"][1], L["Right"][2], L["Left"][0], L["Left"][1], 9)[0]))
+            if near > OWN_MESH_NEAR_M:
+                continue
+            parts = self._leg_parts.get(name)
+            if parts is None:
+                parts = self._leg_parts[name] = {p_.name: p_ for p_ in DB.body_parts(d.coll, B, DB.LEG_PARTS, skin_only=True)}
+            for cls, a_, b_ in DB.OWN_LEG_PAIRS:
+                if a_ not in parts or b_ not in parts:
+                    continue
+                skip = OWN_THIGH_SKIP_M if cls == "thigh/thigh" else 0.0
+                dp = DB.mesh_into(parts[a_], parts[b_], B, skip_from_head=skip)
+                if cls in ("thigh/thigh", "shin/shin"):
+                    dq = DB.mesh_into(parts[b_], parts[a_], B, skip_from_head=skip)
+                    dp = max([x for x in (dp, dq) if x is not None] or [-1.0])
+                    dp = None if dp < 0 else dp
+                if dp is not None and dp > DB_OWN_CLIP_M:
+                    R.setdefault("own_leg_rows", []).append((f, name, cls, float(dp)))
+
     def limb_continuity_report(self):
         """Frame jumps on every elbow, wrist, knee and ankle of every dancer (dance_audit.limb_continuity; round 13)."""
         import dance_audit as AU
@@ -2466,6 +2563,7 @@ class Floor:
             out["closeness"] = self.closeness_report()
             out["hand_speed"] = self.hand_speed_report()
             out["limb_continuity"] = self.limb_continuity_report()
+            out["own_legs"] = self.own_legs_report()
             out["pelvis_drop"] = self.pelvis_drop_report()
         out["arms"] = {f"fig {p}": v for p, v in sorted(self.arms.items())}
         pal = {}

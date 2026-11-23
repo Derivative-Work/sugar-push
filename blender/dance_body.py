@@ -686,16 +686,22 @@ class Part:
     def __init__(self, name, bone, verts, polys):
         self.name, self.bone = name, bn(bone)
         self.bvh = BVHTree.FromPolygons([tuple(v) for v in verts], polys)
+        self.V = np.asarray(verts, float)
         self.lo = np.asarray(verts).min(0) - 0.06
         self.hi = np.asarray(verts).max(0) + 0.06
 
 
-def body_parts(coll, body):
-    """The person's torso, head and thighs from the meshes at rest (the clothes' masks off, so the skin under the
-    clothes counts too), split by each vertex's strongest bone weight (contact.py body_obstacles)."""
+def body_parts(coll, body, table=None, skin_only=False):
+    """The person's torso, head and thighs (or the parts of `table`) from the meshes at rest (the clothes' masks off, so
+    the skin under the clothes counts too), split by each vertex's strongest bone weight (contact.py body_obstacles).
+    skin_only: the body mesh alone (a dancer's own legs, round 14: trousers and shoes overlap when the legs are merely
+    close, and a shoe's vertices are weighted to the shin)."""
+    table = BODY_PARTS if table is None else table
     parts = {}
     for o in coll.objects:
         if o.type != "MESH" or o.hide_render:
+            continue
+        if skin_only and not any(m is not None and ".body" in m.name for m in o.data.materials):
             continue
         gi = {g.index: g.name[len(P):] for g in o.vertex_groups if g.name.startswith(P)}
         if not gi:
@@ -703,11 +709,16 @@ def body_parts(coll, body):
         me = o.data
         co = rest_co(o)
         dom = []
+        # (the body mesh carries the generator's helper geometry, tights and a skirt round the legs, masked out at render:
+        # it read as skin between two legs that are 15 cm apart; round 14)
+        hg_ = o.vertex_groups.get("HelperGeometry") if skin_only else None
         for v in me.vertices:
             gg = [g for g in v.groups if g.group in gi]
-            dom.append(BODY_PARTS.get(gi[max(gg, key=lambda g: g.weight).group]) if gg else None)
+            if hg_ is not None and any(g.group == hg_.index and g.weight > 0.0 for g in v.groups):
+                gg = []
+            dom.append(table.get(gi[max(gg, key=lambda g: g.weight).group]) if gg else None)
         polys = [tuple(p.vertices) for p in me.polygons]
-        for part in set(BODY_PARTS.values()):
+        for part in set(table.values()):
             ps = [p for p in polys if all(dom[i] == part for i in p)]
             if not ps:
                 continue
@@ -769,6 +780,35 @@ def sphere_hits(spheres, parts, body):
         if worst > -1.0:
             out[pt.name] = (worst, wk)
     return out
+
+
+# ---- a dancer's own legs, by the mesh (round 14)
+LEG_PARTS = {"LeftUpLeg": "LeftUpLeg", "RightUpLeg": "RightUpLeg", "LeftLeg": "LeftLeg", "RightLeg": "RightLeg"}
+# (class, this side's part, the other side's part). Not the feet: the foot's skin is cut open at the ankle and hidden in the
+# shoe, and it read as in at 11 to 16 cm apart; the feet are checked by their heel-to-toe lines (`dance_audit.own_legs`)
+OWN_LEG_PAIRS = (("shin/shin", "LeftLeg", "RightLeg"), ("thigh/thigh", "LeftUpLeg", "RightUpLeg"),
+                 ("shin/thigh", "LeftLeg", "RightUpLeg"), ("shin/thigh", "RightLeg", "LeftUpLeg"))
+
+
+def mesh_into(A, B, body, step=3, reach=0.10, skip_from_head=0.0):
+    """How deep part A's vertices go inside part B, both riding their bones (m), or None if none is inside. Vertices of
+    A within `skip_from_head` (m) of its bone's head are left out: a thigh's top, where the two thighs meet at the
+    crotch whatever the legs do."""
+    Ma, Mbi = np.array(body.M(A.bone)), np.array(body.M(B.bone).inverted())
+    V = A.V[::step]
+    if skip_from_head > 0:
+        V = V[np.linalg.norm(V, axis=1) >= skip_from_head]
+    if not len(V):
+        return None
+    W = V @ Ma[:3, :3].T + Ma[:3, 3]
+    Q = W @ Mbi[:3, :3].T + Mbi[:3, 3]
+    worst = None
+    for q in Q[np.all((Q > B.lo) & (Q < B.hi), axis=1)]:
+        v = Vector(q)
+        loc, _, _, d = B.bvh.find_nearest(v, reach)
+        if loc is not None and (worst is None or d > worst) and inside(B.bvh, v):
+            worst = d
+    return worst
 
 
 UPPER_ARM_R = 0.045    # the upper arm's capsule radius
