@@ -621,8 +621,8 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Sixteenth round"); production lo
   - **82, more room between the thighs in the pose:** the leads' side pass 12 → 7 frames, her underarm pass 3 → 0.
 - **80, the tuck turn back on 4, is kept for now and put to the human.** Her hips are half round at 4.73 and done by 5.40
   (round 14: 4.77 and 5.38), but her legs go through each other again, 0 → 45 frames, 1 to 5 per tuck at 4.8 to 5.1, up to
-  5.2 cm. Round 15's turn is 0.4 beat late with none through. Eight other ways of placing and travelling the turn's steps
-  got neither both. The human chooses between the two (open question 47), with the round 15 and round 16 videos.
+  5.2 cm. Round 15's turn is 0.4 beat late with none through. None of eight other ways of placing and travelling the
+  turn's steps got both. The human chooses between the two (open question 47), with the round 15 and round 16 videos.
 - **Sent back for the next round:**
   - **The whip's dip at 2, first.** Her pelvis is down 4.9 to 8.7 cm at count 2 in 10 of 11 whips (round 15: 1.2 to 3.4),
     her head up to 13.8 cm. Back to round 15's in each whip, keeping the entry's uncrossed feet.
