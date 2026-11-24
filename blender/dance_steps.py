@@ -533,19 +533,45 @@ def pat_XSP(G):
                             ("5", "step"), ("6", "step")] + ANCHOR8))
 
 
-# the tuck turn (round 15): her turn from this count, over this many beats, easing in and out over this share of it, so she is
-# half round as her right foot lands on 5 and it steps along her way (370 degrees over 3.75 to 5.3 had her 280 round by 5,
-# with her way back to her anchor on her left, and the right foot landed across the left)
-TUCK_TURN = (3.91, 1.94, 0.25)
-# where her steps of the turn land against where the plan puts them, in her own frame as each lands (forward, left; m): 4
-# further along her way (it was 40 cm behind her as 5 landed, and took her hips down 8 cm), 5 behind her right hip and &5
-# wide to her left, so the legs stay apart as she turns on over them
-TUCK_STEPS = {"4": (-0.10, 0.0), "5": (-0.10, -0.08), "&5": (-0.06, 0.14)}
-# the joined hands start down when she is about three-quarters round (decisions 14; from, to; counts)
-TUCK_DOWN = (5.0, 6.75)
+# the tuck turn: her turn from this count, over this many beats, easing in and out over this share of it. Round 16 has it back
+# on 4 as in round 14 (3.75, 1.55, 0.15; round 15's 3.91, 1.94, 0.25 had her half round only at 5.1), a little longer for the
+# turning rate: half round by about 4.8, all round by 5.5
+TUCK_TURN = (3.7, 1.62, 0.15)
+# her way back to her anchor in the tuck turn, as knots (count, share of the way): most of it before she pivots on 4 and after
+# her right foot lands on 5, less while she turns on 4, so the foot she pivots on stays nearer under her (round 16). Before a
+# rotation's release it stays even over the turn, 3.7 to 5.75, as in round 15: sent on after 5, she was still going at
+# 0.9 m/s as the hands opened, and read as walking off before he let go
+TUCK_TRAVEL = ((3.7, 0), (4.3, 0.35), (5.0, 0.45), (5.75, 1))
+# her right foot on 5 as a small step under her as it lands, not along her way: (forward, left) of her pelvis then, in her
+# frame (round 16: along her way, about 260 degrees round, it landed across her left)
+TUCK_STEP5_UNDER = (-0.04, -0.14)
+TUCK_LAG_KEPT = ("3", "4", "5", "&5", "6")   # her steps of the tuck turn that keep the lag she had before it
+# where her steps of 4 and &5 land against where the plan puts them, in her own frame as each lands (forward, left; m): 4 a
+# little along her way and out to her left, &5 wide to her left, so the legs stay apart as she turns on over them
+TUCK_STEPS = {'4': (-0.05, 0.04), '&5': (-0.06, 0.14)}
+# the joined hands start down when she is about three-quarters round (decisions 14; from, to; counts): with the turn back on
+# 4, round 14's timing again
+TUCK_DOWN = (4.6, 6.4)
 # (sooner where the next thing needs the hand: the hands open for a rotation a beat before its release, and an underarm
 # pass starts its raise on the 0.3 before its 1; cut short there, the hand came down at 1.1 to 1.5 m/s)
-TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.7, 6.45), (4.55, 6.3)
+TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.45, 6.2), (4.5, 6.3)
+
+
+def mono_path(b, knots):
+    """0..1 along monotone knots [(count, share)], a monotone cubic through them, still at both ends."""
+    xs = np.array([k[0] for k in knots], float); ys = np.array([k[1] for k in knots], float)
+    if b <= xs[0]:
+        return float(ys[0])
+    if b >= xs[-1]:
+        return float(ys[-1])
+    h = np.diff(xs); dl = np.diff(ys) / h
+    m = np.zeros(len(xs))
+    for i in range(1, len(xs) - 1):
+        m[i] = 0.0 if dl[i - 1] * dl[i] <= 0 else 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / dl[i - 1] + (h[i] + 2 * h[i - 1]) / dl[i])
+    i = int(np.searchsorted(xs, b)) - 1
+    t = (b - xs[i]) / h[i]
+    h00, h10, h01, h11 = 2 * t ** 3 - 3 * t ** 2 + 1, t ** 3 - 2 * t ** 2 + t, -2 * t ** 3 + 3 * t ** 2, t ** 3 - t ** 2
+    return float(h00 * ys[i] + h10 * h[i] * m[i] + h01 * ys[i + 1] + h11 * h[i] * m[i + 1])
 
 
 def pat_TUCK(G):
@@ -565,7 +591,8 @@ def pat_TUCK(G):
         if b < 3.7:
             a_ = ramp(b, 1.1, 3.7, A, Cp, caught)
         else:
-            a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught)
+            a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught) if G.get("to_release") else \
+                Cp + (Lf + A - Cp) * mono_path(b, TUCK_TRAVEL)
         # her facing keys sit KAPPA after the count (with her weight) and her lag adds to that: keyed a little early
         if b < TUCK_TURN[0]:
             y_ = ramp(b, 1.9, 2.6, 180, 190)
@@ -762,6 +789,17 @@ STEP_LONG_M, STEP_SWING_MIN_S, STEP_SWING_PEAK = 0.30, 0.20, 4.4   # a step this
 WHIP_REACH_MOVE_M = 0.09     # the most such a foot is brought in toward him
 WHIP_LEG_REACH, WHIP_HIP_JOINT_M = 0.985, 0.084  # (config's leg_reach; his hip joint under `hips_z`)
 WHIP_CANDS_KEPT, WHIP_BETWEEN = 20, 0.65     # how many go on to the feet pass; the share of 3 to 5 each foot is to be between
+# her right foot on the left of her left as she comes into the turn, 2.9 to 3.4 (round 16: in all 11 whips, up to 22 cm): a cost
+# in the relaxing for each frame of it (per cm, its weight against legs into each other at 100 a metre), with room to spare,
+# and her steps of 2 and 3 allowed further (and longer tries) for it
+WHIP_CROSS_W, WHIP_CROSS_ROOM_M, WHIP_CROSS_MOVE_M = 1.0, 0.04, 0.15
+WHIP_RELAX_STEPS_CROSS = (0.06, 0.04, 0.03, 0.02, 0.02)
+# and her walk-in step of 2 tried this much further on and to her left (in her frame as it lands; m), kept where her right foot
+# then stays on her right of her left and nothing between them is worse
+WHIP_ENTRY_TRIES = ((0.0, 0.16), (0.05, 0.10), (0.0, 0.20), (0.03, 0.14), (0.08, 0.14), (0.0, 0.10), (0.05, 0.05))
+# (and where it takes either one's hips down to reach a foot, no more than this further than before: round 16, her hips
+# down 15 cm at 2 without it, against round 14's 8.3, and 7.0 in rotation 1's whip, against 4.2, with 6.5 in the plan allowed)
+WHIP_ENTRY_DROP_M = 0.01
 WHIP_STEPS = {("lead", "3"): (0.0, 0.08), ("lead", "&3"): (0.0, -0.13), ("lead", "4"): (0.0, 0.08),
               ("follow", "3"): (0.0, -0.19), ("follow", "&3"): (0.0, 0.09), ("follow", "4"): (0.0, -0.19)}
 
@@ -1475,6 +1513,9 @@ class Plan:
 
     def _pattern(self, c, name, b0):
         G = self._geometry(c, name)
+        if name == "TUCK":
+            # (before a rotation's release her way back is evened out over the turn: TUCK_TRAVEL)
+            G["to_release"] = any(rb_ == b0 + LENGTH[name] for _be, rb_, _c in self.rotations)
         spec = PATTERNS[name](G)
         n = spec["n"]
         if name == "TUCK":
@@ -2606,8 +2647,54 @@ class Plan:
                 for k, p_, bw_, to_ in kept2:
                     k.pos, k.bow, k.t_off = p_, bw_, to_
             self.whip_wide.append((fo.name, ld.name, self.T(b0 + 0.8), self.T(b0 + 5.4)))
+        self._whip_entry(fo, ld, b0, keys)
         for k in keys:
             self._whip_keys.add(id(k))    # settled: the general feet pass leaves them as they are
+
+    def _whip_crossed(self, fo, b0):
+        """Frames from 2.9 to 3.4 with her right foot on the left of her left in her own frame, and by how much in all (m)."""
+        n_, s_ = 0, 0.0
+        for t in np.arange(self.T(b0 + 1.9), self.T(b0 + 2.4), 1.0 / 30.0):
+            pf_, lf_ = self._body_at(fo, t)
+            x_ = float((fo.foot_seg("R", t)[0] - pf_) @ lf_) - float((fo.foot_seg("L", t)[0] - pf_) @ lf_)
+            n_ += x_ > 0.0
+            s_ += max(0.0, x_)
+        return n_, s_
+
+    def _whip_entry(self, fo, ld, b0, keys):
+        """Her walk-in step of 2 tried further forward and to her left (WHIP_ENTRY_TRIES, in her frame as it lands) with the
+        turn's steps relaxed again, kept where her right foot then stays on her right of her left from 2.9 to 3.4 more than
+        before and nothing between them is worse (round 16: her left foot of 2 ends behind her as she turns into the hold
+        over it, and her right foot of 3, landing as she travels to her left, landed to its left; 11 whips of 11)."""
+        k2 = next((k for k in fo.feet["L"] if k.label == "2" and self.T(b0 + 0.6) <= k.t <= self.T(b0 + 1.6)), None)
+        if k2 is None:
+            return
+        tl = np.arange(self.T(b0 + 1.0), self.T(b0 + 5.0), 1.0 / 30.0)
+        def state():
+            # (and how far either one's reach takes the hips down over the turn)
+            return (self._whip_crossed(fo, b0), max(self._legs_into(fo, ld, t) for t in tl), self._whip_score(fo, ld, b0),
+                    max(self._lead_reach_drop(fo, t) for t in tl), max(self._lead_reach_drop(ld, t) for t in tl))
+        drop_ok = lambda st, base: st[3] <= base[3] + WHIP_ENTRY_DROP_M and st[4] <= base[4] + WHIP_ENTRY_DROP_M
+        base = state()
+        if base[0][0] == 0:
+            return
+        y2 = float(fo.yaw(k2.t)[0])
+        best = (base, [(k, k.pos.copy(), k.bow) for k in keys])
+        p2 = k2.pos.copy()
+        for f_, l_ in WHIP_ENTRY_TRIES:
+            for k, p_, bw_ in best[1]:
+                k.pos, k.bow = p_.copy(), bw_
+            k2.pos = p2 + f_ * fwd_of(y2) + l_ * left_of(y2)
+            self._whip_relax(fo, ld, b0)
+            self._whip_bows(fo, ld, b0)
+            st = state()
+            ok = ((st[0][0], st[0][1]) < (best[0][0][0], best[0][0][1] - 1e-4) and st[1] <= max(base[1], -0.004) + 0.002 and
+                  min(st[2][1], st[2][2]) >= min(base[2][1], base[2][2]) - 0.05 and st[2][0] <= base[2][0] and
+                  st[2][3] <= base[2][3] + 1 and drop_ok(st, base))
+            if ok:
+                best = (st, [(k, k.pos.copy(), k.bow) for k in keys])
+        for k, p_, bw_ in best[1]:
+            k.pos, k.bow = p_.copy(), bw_
 
 
     def _body_at(self, tr, t):
@@ -2665,12 +2752,13 @@ class Plan:
         into each other, feet touching, his hips pulled down and the right feet not between."""
         t_lo, t_hi = self.T(b0 + 1.0), self.T(b0 + 5.2)
         t3, t5 = self.T(b0 + 2.0), self.T(b0 + 4.0)
+        tx0, tx1 = self.T(b0 + 1.85), self.T(b0 + 2.45)
         # (every frame where two swings cross on 3a to 4 and as she leaves on 5 to 5a; every other frame elsewhere)
         grid = np.arange(self.T(b0 + 1.0), self.T(b0 + 6.6), 1.0 / 30.0)
         keep_ = np.zeros(len(grid), bool)
         keep_[::2] = True
         keep_ |= ((grid >= self.T(b0 + 2.6)) & (grid <= self.T(b0 + 3.1))) | \
-            ((grid >= self.T(b0 + 4.0)) & (grid <= self.T(b0 + 4.8)))
+            ((grid >= self.T(b0 + 4.0)) & (grid <= self.T(b0 + 4.8))) | ((grid >= tx0) & (grid <= tx1))
         grid = grid[keep_]
         # (how far each one's reach takes the hips down as the steps stand: moved, a step may not ask for more. Round 13:
         # her walk out of the turn, moved, took her down to 12 cm at the anchor)
@@ -2695,6 +2783,11 @@ class Plan:
                 c_ += WHIP_RELAX_BETWEEN * (not (min(hr, hl) < sr < max(hr, hl)))
                 # (his stance no wider for it: round 14)
                 c_ += 100.0 * max(0.0, float(np.linalg.norm(segs[("lead", "L")][0] - segs[("lead", "R")][0])) - WHIP_STANCE_ROOM_M)
+            if tx0 <= t <= tx1:
+                # (her right foot on her right of her left, in her own frame, as she comes into the turn: round 16)
+                pf_, lf_ = self._body_at(fo, t)
+                c_ += WHIP_CROSS_W * 100.0 * max(0.0, float((segs[("follow", "R")][0] - pf_) @ lf_) -
+                                                 float((segs[("follow", "L")][0] - pf_) @ lf_) + WHIP_CROSS_ROOM_M)
             return c_
         keys = []
         for tr in (fo, ld):
@@ -2706,8 +2799,10 @@ class Plan:
                         keys.append((k.t, k, nx))
         keys.sort(key=lambda x: x[0])
         start = {id(k): k.pos.copy() for _, k, _ in keys}
-        for step in WHIP_RELAX_STEPS:
+        for step in WHIP_RELAX_STEPS_CROSS:
             for _, k, nx in keys:
+                if step > 0.045 and not (k.role == "follow" and k.label in ("2", "3")):
+                    continue    # (the longer tries for her steps of 2 and 3 only: his stance stays as it was; round 16)
                 t0 = k.t_off if k.t_off is not None and k.t_off < k.t else k.t
                 t1 = nx.t if nx is not None else k.t + 0.5
                 ts = np.nonzero((grid >= t0) & (grid <= t1))[0]
@@ -2716,7 +2811,7 @@ class Plan:
                 bp = p0
                 for a_ in range(8):
                     q_ = p0 + step * np.array([math.cos(a_ * math.pi / 4.0), math.sin(a_ * math.pi / 4.0)])
-                    if float(np.linalg.norm(q_ - start[id(k)])) > WHIP_RELAX_MOVE_M:
+                    if float(np.linalg.norm(q_ - start[id(k)])) > (WHIP_CROSS_MOVE_M if (k.role == "follow" and k.label in ("2", "3")) else WHIP_RELAX_MOVE_M):
                         continue
                     k.pos = q_
                     c_ = total()
@@ -2993,7 +3088,9 @@ class Plan:
         with them."""
         if tr.role == "follow":
             conn = [ev for ev in tr.steps if ev.conn and ev.kind != "start"]
-            raw = [self._lag(tr, ev.t_plan) for ev in conn]
+            # (in a tuck turn from 3 she keeps the lag she had before it: her way back held while she pivots read as her
+            # running further behind, and her steps came 0.1 beat late, round 16)
+            raw = [None if (ev.pattern == "TUCK" and ev.label in TUCK_LAG_KEPT) else self._lag(tr, ev.t_plan) for ev in conn]
             last = 0.05
             for i, lg in enumerate(raw):
                 if lg is None:
@@ -3202,7 +3299,12 @@ class Plan:
                 pdir = self._partner_dir(tr, ts_, f)
                 off = off + pdir * dims["hips_z"] * math.sin(math.radians(0.85 * lean)) * 0.9
             pos = X + off
-            if ev.pattern == "TUCK" and tr.role == "follow" and ev.label in TUCK_STEPS:
+            if ev.pattern == "TUCK" and tr.role == "follow" and ev.label == "5":
+                # (a small step under her as it lands, not along her way: she turns on over it, round 16)
+                yl_ = float(tr.yaw(ev.t)[0])
+                pos = np.asarray(tr.pelvis(ev.t) if hasattr(tr, "sway") else tr.X(ev.t))[:2] + TUCK_STEP5_UNDER[0] * fwd_of(yl_) + \
+                    TUCK_STEP5_UNDER[1] * left_of(yl_)
+            elif ev.pattern == "TUCK" and tr.role == "follow" and ev.label in TUCK_STEPS:
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = pos + TUCK_STEPS[ev.label][0] * fwd_of(yl_) + TUCK_STEPS[ev.label][1] * left_of(yl_)
             fy = yaw + side * st["turnout"] * (0.5 if kind == "walk" else 1.0)

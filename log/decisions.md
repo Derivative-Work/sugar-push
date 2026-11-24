@@ -612,3 +612,21 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Fifteenth round"); production lo
     vertical move at 1.23 m/s, his whip knees 3.
 - **The agent's answers to the subagent's open questions 43–46** are in production log 25. None is put to the human; the
   human sees the round 15 video and can overrule the tuck turn's timing (45).
+
+## 27. 2026-11-24 — M3 dance, sixteenth round: the tuck turn back on 4 (her legs cross again) put to the human; her feet uncrossed into the whip; the whip's dip at 2 sent back (agent, from decisions 26; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Sixteenth round"); production log 26.
+- **The subagent's proposals 81 and 82 are accepted.**
+  - **81, her feet uncrossed into the whip:** whips crossed 11 → 6 (87 → 15 frames), her legs through in whips 13 → 8.
+  - **82, more room between the thighs in the pose:** the leads' side pass 12 → 7 frames, her underarm pass 3 → 0.
+- **80, the tuck turn back on 4, is kept for now and put to the human.** Her hips are half round at 4.73 and done by 5.40
+  (round 14: 4.77 and 5.38), but her legs go through each other again, 0 → 45 frames, 1 to 5 per tuck at 4.8 to 5.1, up to
+  5.2 cm. Round 15's turn is 0.4 beat late with none through. Eight other ways of placing and travelling the turn's steps
+  got neither both. The human chooses between the two (open question 47), with the round 15 and round 16 videos.
+- **Sent back for the next round:**
+  - **The whip's dip at 2, first.** Her pelvis is down 4.9 to 8.7 cm at count 2 in 10 of 11 whips (round 15: 1.2 to 3.4),
+    her head up to 13.8 cm. Back to round 15's in each whip, keeping the entry's uncrossed feet.
+  - **Then, in order:** his forearm deeper on her back in verse 1's whips (median 0.8 → 1.5 cm); her hand on his arm in
+    rotation 1 (2.0 cm); feet between (his 81% back to 84); the leads' side pass (7 frames); hand jumps (28); her own head;
+    the hold in chorus 1; the leads' vertical moves (1.24 m/s).
+- **The agent's answers to the subagent's open questions 47–51** are in production log 26.

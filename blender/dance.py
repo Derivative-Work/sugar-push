@@ -81,8 +81,9 @@ CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his
 CLOSED_PALM_KEEP = 0.85       # how much of last frame's push is kept
 WHIP_ELBOW_OUT, WHIP_ELBOW_BACK, WHIP_ELBOW_DOWN = 0.16, 0.30, 0.10   # her right elbow's pole in the whip (m)
 SWIVEL_N, SWIVEL_CLEAR_M, SWIVEL_W_STEP = 36, 0.01, 0.25   # the raised elbow's plan: grid, room off the head, smoothness
-OWN_POSE_THIGH_M, OWN_POSE_SHIN_M, OWN_POSE_CROSS_M = 0.175, 0.095, 0.105   # a dancer's own legs, joint lines: where the skin starts to meet (lower thighs; shins; a shin and the other thigh)
+OWN_POSE_THIGH_M, OWN_POSE_SHIN_M, OWN_POSE_CROSS_M = 0.19, 0.095, 0.105   # a dancer's own legs, joint lines: where the skin starts to meet (lower thighs; shins; a shin and the other thigh)
 # (round 15: thighs 0.16 left hers through by up to 3 cm in the whip's turn: 42 -> 33 frames at 0.175)
+# (round 16: 0.175 left the leads' thighs through on 3 of the side pass, 12 frames, and hers in the underarm pass, 3; 0.19)
 OWN_POSE_WHIP_CUT = 0.05      # the share of that room not given in the whip's closed turn, where the knees are to stay over the feet
 # (round 14: 0.2; at 0.05 her legs through in the whips 33 -> 13 frames, her knees over 10 cm off the foot 17 -> 26; round 15)
 SWIVEL_NOSE_NEED = 0.28       # the plan keeps her forearm off his nose only in a stretch that would come nearer than this
