@@ -255,3 +255,12 @@ Append-only. Every human action: when, what, and why.
 - **Where the work stands:** the dance is at round 14, sent to the human for evaluation (production log 23). The next round
   waits for the human's notes.
 - **Still open at the M3 gate:** the questions in decisions 9–11 and 13–25.
+
+## 17. 2026-11-24 — M3 gate: the dance's fifteenth round, on the crossing legs and the other items sent back
+
+- **Note** (verbatim): "Okay now keep going on the crossing legs and any other flagged issues"
+- **Read as:** go ahead with round 15 without further notes on the round 14 video. The round takes the items sent back in
+  decisions 25: her legs crossing at 5 of the tuck turn and at 3 to 3.25 of the whip, the regressions against round 13
+  (her hand at 1.86 m/s first), her right foot between his in the whips at 65–72%, and Lead 1's held hand at 1.49 m/s.
+- **Done by the agent:** the round is built by a subagent on the parallel pipeline (production log 24), time-boxed, with
+  trials run side by side, and reviewed by the agent against round 14 before a video goes to the human.
