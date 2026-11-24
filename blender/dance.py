@@ -81,9 +81,12 @@ CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his
 CLOSED_PALM_KEEP = 0.85       # how much of last frame's push is kept
 WHIP_ELBOW_OUT, WHIP_ELBOW_BACK, WHIP_ELBOW_DOWN = 0.16, 0.30, 0.10   # her right elbow's pole in the whip (m)
 SWIVEL_N, SWIVEL_CLEAR_M, SWIVEL_W_STEP = 36, 0.01, 0.25   # the raised elbow's plan: grid, room off the head, smoothness
-OWN_POSE_THIGH_M, OWN_POSE_SHIN_M, OWN_POSE_CROSS_M = 0.16, 0.095, 0.105   # a dancer's own legs, joint lines: where the skin starts to meet (lower thighs; shins; a shin and the other thigh)
-OWN_POSE_WHIP_CUT = 0.2
-SWIVEL_NOSE_NEED = 0.26       # the plan keeps her forearm off his nose only in a stretch that would come nearer than this
+OWN_POSE_THIGH_M, OWN_POSE_SHIN_M, OWN_POSE_CROSS_M = 0.175, 0.095, 0.105   # a dancer's own legs, joint lines: where the skin starts to meet (lower thighs; shins; a shin and the other thigh)
+# (round 15: thighs 0.16 left hers through by up to 3 cm in the whip's turn: 42 -> 33 frames at 0.175)
+OWN_POSE_WHIP_CUT = 0.05      # the share of that room not given in the whip's closed turn, where the knees are to stay over the feet
+# (round 14: 0.2; at 0.05 her legs through in the whips 33 -> 13 frames, her knees over 10 cm off the foot 17 -> 26; round 15)
+SWIVEL_NOSE_NEED = 0.28       # the plan keeps her forearm off his nose only in a stretch that would come nearer than this
+# (round 15: at 0.26 chorus 1's pass at beat 76 was planned clear and came to 24.8 cm)
 SWIVEL_NOSE_EASE = 12.0       # frames
 SWIVEL_NOSE_M = 0.29         # her raised forearm from his nose
 SWIVEL_PAD, LEAD_IN_FRAMES = 20, 12    # frames either side of a stretch near the head; frames solved ahead of a span
@@ -2470,7 +2473,8 @@ class Floor:
                         f"{AU.OWN_FEET_NEAR_M} m; mesh_touch_frames and mesh_through_frames: a vertex of one leg's skin "
                         f"inside the other's by more than {DB_OWN_CLIP_M} m and {AU.OWN_THROUGH_M} m (the body mesh "
                         f"without its helper geometry, each part riding its bone); a thigh's top {OWN_THIGH_SKIP_M} m, "
-                        f"where the thighs always meet, is left out")
+                        f"where the thighs always meet, is left out; through: every frame through, as [frame, dancer, pattern, "
+                        f"count, class, depth m], the deepest class of the frame")
         return out
 
     def _own_legs(self, f):

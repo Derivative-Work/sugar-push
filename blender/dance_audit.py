@@ -1106,7 +1106,11 @@ def own_legs(P, kp, frames, fps, mesh_rows):
                 "mesh_through_frames": len(v["through"]), "mesh_max_m": round(v["mesh_max_m"], 4),
                 "classes": {c_: {"touch": x[0], "through": x[1], "max_m": round(x[2], 4)} for c_, x in sorted(v["classes"].items())}}
            for k_, v in sorted(out.items(), key=lambda kv: -len(kv[1]["through"]))}
-    return {"totals": totals, "per_pattern": res, "worst": sorted(worst, key=lambda w: -w["m"])[:10]}
+    # (every frame through, so a review can find each one; round 15)
+    rows_ = sorted({(w["frame"], w["dancer"]): w for w in sorted(worst, key=lambda w: w["m"]) if w["m"] > OWN_THROUGH_M}.values(),
+                   key=lambda w: (w["dancer"], w["frame"]))
+    return {"totals": totals, "per_pattern": res, "worst": sorted(worst, key=lambda w: -w["m"])[:10],
+            "through": [[w["frame"], w["dancer"], w["pattern"], w["count"], w["class"], w["m"]] for w in rows_]}
 
 
 # ---------------------------------------------------------------- the pelvis's drop per pattern (round 7; decisions 17)

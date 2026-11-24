@@ -88,6 +88,7 @@ FOOT_MOVE_MAX_TRIPLE = 0.05  # a step of the whip's triple, placed between the p
 FOOT_MOVE_REPAIR = 0.08      # and on a last pass over what still touches, if the right feet stay between
 FOOT_MOVE_REPAIR_WALK = 0.06  # and the steps out of the turn up to 6, in that repair (not the anchor)
 FOOT_PASSES = 32
+SWAY_VMAX = 0.45            # the hips' sway toward the standing foot: its fastest (m/s; round 15)
 PIVOT_AT, PIVOT_W = 0.6, 0.2  # a pivot foot: where on her path while it stands (share of the gap), and its stance share
 KAPPA = 0.08                 # a CoM key sits this long after its step (the weight arrives after the foot)
 # toe-off (round 7): a standing foot whose next step travels lifts its heel about the ball as the body goes on past it,
@@ -245,6 +246,17 @@ def smoother(s):
 
 def wrap180(a):
     return (a + 180.0) % 360.0 - 180.0
+
+
+def slew_limit(x, step):
+    """x (n, d) with each sample's change from the last at most `step` long (a forward pass)."""
+    y = np.array(x, float)
+    for i in range(1, len(y)):
+        d = y[i] - y[i - 1]
+        n = float(np.linalg.norm(d))
+        if n > step:
+            y[i] = y[i - 1] + d * (step / n)
+    return y
 
 
 def gauss_smooth(x, sigma_samples):
@@ -521,6 +533,21 @@ def pat_XSP(G):
                             ("5", "step"), ("6", "step")] + ANCHOR8))
 
 
+# the tuck turn (round 15): her turn from this count, over this many beats, easing in and out over this share of it, so she is
+# half round as her right foot lands on 5 and it steps along her way (370 degrees over 3.75 to 5.3 had her 280 round by 5,
+# with her way back to her anchor on her left, and the right foot landed across the left)
+TUCK_TURN = (3.91, 1.94, 0.25)
+# where her steps of the turn land against where the plan puts them, in her own frame as each lands (forward, left; m): 4
+# further along her way (it was 40 cm behind her as 5 landed, and took her hips down 8 cm), 5 behind her right hip and &5
+# wide to her left, so the legs stay apart as she turns on over them
+TUCK_STEPS = {"4": (-0.10, 0.0), "5": (-0.10, -0.08), "&5": (-0.06, 0.14)}
+# the joined hands start down when she is about three-quarters round (decisions 14; from, to; counts)
+TUCK_DOWN = (5.0, 6.75)
+# (sooner where the next thing needs the hand: the hands open for a rotation a beat before its release, and an underarm
+# pass starts its raise on the 0.3 before its 1; cut short there, the hand came down at 1.1 to 1.5 m/s)
+TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.7, 6.45), (4.55, 6.3)
+
+
 def pat_TUCK(G):
     """Tuck turn ('sugar tuck'), built from the follow's side (human interventions 10 to 12): what she will do is
     readable before she does it, and the hand is already up on 3. From 1 his left hand draws her right hand across
@@ -540,10 +567,10 @@ def pat_TUCK(G):
         else:
             a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught)
         # her facing keys sit KAPPA after the count (with her weight) and her lag adds to that: keyed a little early
-        if b < 3.75:
+        if b < TUCK_TURN[0]:
             y_ = ramp(b, 1.9, 2.6, 180, 190)
         else:
-            y_ = 190 - 370 * trap((b - 3.75) / 1.55, 0.15, 0.15)
+            y_ = 190 - 370 * trap((b - TUCK_TURN[0]) / TUCK_TURN[1], TUCK_TURN[2], TUCK_TURN[2])
         return a_, lat, y_
 
     def lead(b):
@@ -557,7 +584,7 @@ def pat_TUCK(G):
                 ("&5", "L", "anchor"), ("6", "R", "anchor")],
         release=[("RL", "0.9", "1.7")],
         tuck=ease_keys(0.95, 1.75, 0.0, 1.0, 6) + ease_keys(2.15, 2.95, 1.0, 0.0, 6)[1:],
-        raise_=ease_keys(1.1, 2.95, 0.0, 1.0) + ease_keys(4.5, 6.3, 1.0, 0.0)[1:],
+        raise_=ease_keys(1.1, 2.95, 0.0, 1.0) + ease_keys(TUCK_DOWN[0], TUCK_DOWN[1], 1.0, 0.0)[1:],
         lframe=[("1.0", 0.0), ("1.6", 20.0), ("3.0", 20.0), ("4.0", 0.0)],
         fframe=[("1.8", 0.0), ("2.45", 32.0), ("3.45", 32.0), ("4.05", 0.0)])
 
@@ -715,8 +742,10 @@ WHIP_CANDS = [(h_, r_, l_, f_) for h_ in (0.09, 0.11, 0.13) for r_ in (0.11, 0.1
 WHIP_TOUCH = 2.0
 WHIP_REACH, WHIP_REACH_DROP_M = 1.5, 0.015   # a frame his hips must drop over this for a standing foot's reach counts
 WHIP_RELAX_STEPS, WHIP_RELAX_MOVE_M, WHIP_RELAX_BETWEEN = (0.04, 0.03, 0.02, 0.02), 0.09, 4.0   # the closed turn's steps
-OWN_SHIN_M, OWN_CROSS_M, OWN_THIGH_M, OWN_FOOT_M = 0.10, 0.105, 0.155, 0.09   # a dancer's own legs: the room they need
+OWN_SHIN_M, OWN_CROSS_M, OWN_THIGH_M, OWN_FOOT_M = 0.115, 0.115, 0.165, 0.09   # a dancer's own legs: the room they need
+# (round 15: at 10, 10.5 and 15.5 cm her legs still went through each other in the whip's turn, 50 -> 42 frames)
 OWN_MOVE_M, OWN_STEPS, OWN_ROUNDS = 0.08, (0.04, 0.02), 1
+TURN_CARRY_EASE_TUCK = 0.5
 TURN_CARRY_FROM, TURN_CARRY_SPAN, TURN_CARRY_W, TURN_CARRY_EASE = 60.0, 60.0, 0.10, 0.35   # a swing while the body turns (deg, m)
 OWN_FEET_GAP_M, OWN_FEET_MOVE_M, OWN_FEET_PASSES = 0.095, 0.06, 5   # feet beside each other: centre lines this far apart
 WHIP_STUCK_LEGS_M = 0.02      # legs still this far into each other after the steps are relaxed: see `_whip_feet`
@@ -836,14 +865,16 @@ HANDS = {"SP": 2, "LSP": 1, "UAP": 1, "TUCK": 2, "WHIP": 1, "XSP": 2, "XLSP": 1,
 
 class FootKey:
     __slots__ = ("t", "pos", "yaw", "pitch", "kind", "label", "lift", "t_off", "pivot", "yaw_rel", "t_nom",
-                 "role", "plan_t", "fast", "toe", "bow", "t_off0", "carry", "toe_along")
+                 "role", "plan_t", "fast", "toe", "bow", "t_off0", "carry", "toe_along", "in_whip", "carry_ease")
 
     def __init__(self, t, pos, yaw, pitch=0.0, kind="step", label="", lift=None):
         self.t, self.pos, self.yaw, self.pitch = float(t), np.array(pos, float), float(yaw), float(pitch)
         self.kind, self.label, self.lift = kind, label, lift
         self.t_off = None
         self.t_off0 = None      # its lift-off before a long step's is brought forward
+        self.in_whip = False    # lands in a whip, from just before its 1 to its anchor (round 15)
         self.toe_along = False  # its heel comes up only as far as the foot points the way the body is going (round 14)
+        self.carry_ease = TURN_CARRY_EASE   # the share of the swing over which it takes up and lets go of that
         self.carry = 0.0        # how much the swing into it rides round with a turning body, on its own side (round 14)
         self.pivot = False
         self.yaw_rel = 0.0
@@ -992,10 +1023,20 @@ class Track:
             lift = min(lift, 0.03)
         h0 = k.lift if k.kind == "kick" else 0.0
         h1 = n.lift if n.kind == "kick" else 0.0
-        pos = k.pos + (n.pos - k.pos) * ss
+        p0 = k.pos
+        if k.pivot and k.kind != "kick" and not getattr(k, "in_whip", False):
+            # (a pivot foot leaves from where its turn about the ball has taken it, not from where it landed: turned half
+            # round on 4 of the tuck turn, its ankle jumped 14 cm in a frame as it lifted on 5; round 15. Not yet in the
+            # whip: there each right foot stands between the partner's, leaving from where it had turned it met them in
+            # the swing, and the footwork search parted the feet instead, the right feet between 82/78% -> 72/60%)
+            yk_ = float(self.yaw(k.t)[0]) + k.yaw_rel
+            yl_ = float(self.yaw(n.t_off)[0]) + k.yaw_rel
+            p0 = k.pos + FOOT_BALL_M * (fwd_of(yk_) - fwd_of(yl_))
+            d = np.linalg.norm(n.pos - p0)
+        pos = p0 + (n.pos - p0) * ss
         if n.bow and d > 1e-6:
             # round the partner's foot (round 10)
-            dv_ = (n.pos - k.pos) / d
+            dv_ = (n.pos - p0) / d
             pos = pos + np.array([-dv_[1], dv_[0]]) * (n.bow * math.sin(math.pi * s))
         y0 = k.yaw if not k.pivot else float(self.yaw(n.t_off)[0]) + k.yaw_rel
         y1 = n.yaw if not n.pivot else float(self.yaw(n.t)[0]) + n.yaw_rel
@@ -1004,7 +1045,7 @@ class Track:
         if n.carry > 0.0:
             # in a turn the free foot goes round with the body, under its own hip, and comes away to land (round 14: drawn
             # straight across while the body turned over the standing foot, the free leg went through the other)
-            w_ = n.carry * smoother(min(s, 1.0 - s) / TURN_CARRY_EASE)
+            w_ = n.carry * smoother(min(s, 1.0 - s) / n.carry_ease)
             yb_ = float(self.yaw(t)[0])
             pos = pos + (self.X(t) + left_of(yb_) * (TURN_CARRY_W if foot == "L" else -TURN_CARRY_W) - pos) * w_
             yaw = yaw + wrap180(yb_ - yaw) * w_
@@ -1369,9 +1410,10 @@ class Plan:
             c.links["LR"].ramp(ts0, ts1, 0.0, 1.0)
             if HANDS[seq[0]] == 2:
                 c.links["RL"].ramp(ts0, ts1, 0.0, 1.0)
-        for name in seq:
+        for i_, name in enumerate(seq):
             if b > self.build_end:
                 return
+            c.next_name = seq[i_ + 1] if i_ + 1 < len(seq) else None
             self._pattern(c, name, b)
             b += LENGTH[name]
         if spare and b <= self.build_end:
@@ -1435,6 +1477,13 @@ class Plan:
         G = self._geometry(c, name)
         spec = PATTERNS[name](G)
         n = spec["n"]
+        if name == "TUCK":
+            # (the hand down sooner before a rotation's release or an underarm pass: TUCK_DOWN_*)
+            dn_ = TUCK_DOWN_RELEASE if any(rb_ == b0 + n for _be, rb_, _c in self.rotations) else \
+                TUCK_DOWN_UAP if getattr(c, "next_name", None) == "UAP" else None
+            if dn_ is not None:
+                up_ = [kv for kv in spec["raise_"] if float(kv[0]) <= 2.95 + 1e-6]
+                spec["raise_"] = up_ + ease_keys(dn_[0], dn_[1], 1.0, 0.0)[1:]
         lead, fol = c.lead, c.follow
         O, u = c.O.copy() + G["along"] * c.u, c.u.copy()
         v = np.array([-u[1], u[0]])
@@ -1503,8 +1552,14 @@ class Plan:
             ta, tb = self.T(b0 + lab_off(a, swl)) + lead.style["offset"], self.T(b0 + lab_off(b, swl)) + \
                 lead.style["offset"]
             K.ramp(ta, tb, 0.0, 1.0)
-        for lab, r in spec.get("raise_", []):
-            L.r.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [r])
+        rk_ = [(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], r) for lab, r in spec.get("raise_", [])]
+        if rk_ and L.r.k:
+            # (a pattern's raise takes over from the last one's where its own keys begin: the tuck's hand comes down to
+            # 6.55, and an underarm pass after it starts its raise on the 0.3 before its 1; round 15)
+            L.r.k = [kv for kv in L.r.k if kv[0] < min(t_ for t_, _r in rk_) - 1e-6]
+            L.r._ready = False
+        for t_, r in rk_:
+            L.r.add(t_, [r])
         for lab, k_ in spec.get("tuck", []):
             L.tk.add(self.T(b0 + lab_off(lab, swl)) + lead.style["offset"], [k_])
         for lab, k_ in spec.get("arch", []):
@@ -1555,6 +1610,10 @@ class Plan:
             evs = [e for e in tr.steps[-12:] if e.b0 == b0 and e.label in (a0, a1, a2)]
             if len(evs) == 3 and u < rate * 0.55:
                 kind = "coaster" if (tr.role == "lead" or float(r.random()) < 0.5) else "kbc"
+                if kind == "kbc" and name in ("TUCK", "SPIN"):
+                    # (the anchor's first step is the turn's last: kicked, the free foot went out while she was still
+                    # turning on the other, and her legs crossed; round 15)
+                    kind = "coaster"
                 for e in evs:
                     e.extra["synco"] = kind
                 if kind == "kbc":
@@ -1600,7 +1659,15 @@ class Plan:
         for c in cps:
             for L in c.links.values():
                 L.ramp(self.T(rb - 1.0), self.T(rb - 0.4), float(L.w(self.T(rb - 1.01))[0]), 0.0)
-                L.r.add(self.T(rb - 1.0), [0.0])
+                t_r, t_z = self.T(rb - 1.0), self.T(rb - 0.3)
+                if any(t_ > t_r for t_, _v in L.r.k):
+                    # (a raised hand still coming down as the hands open finishes coming down, by the time they have let
+                    # go: cut at the release, the tuck turn's hand before rotation 1 fell at 1.4 m/s; round 15)
+                    L.r.k = [kv for kv in L.r.k if kv[0] <= t_z]
+                    L.r._ready = False
+                    L.r.add(t_z, [0.0])
+                else:
+                    L.r.add(t_r, [0.0])
             c.follow.partners[-1][1] = self.T(rb + 0.05)
         new_follow = {}
         for i, c in enumerate(cps):
@@ -1711,7 +1778,11 @@ class Plan:
             yaw = yaw_of(d)
             if i == 1:
                 cur = tr.cur_yaw
-                yaw = cur + 0.5 * wrap180(yaw - cur)
+                # (turning toward the free foot's side, she steps out half turned; away from it, the free foot would cross
+                # in front of the standing one, so she turns all the way over the standing foot first; round 15)
+                tw_ = wrap180(yaw - cur)
+                outside_ = (tw_ < -45.0 and foot == "L") or (tw_ > 45.0 and foot == "R")
+                yaw = cur + (1.0 if outside_ else 0.5) * tw_
             if i == nsteps:
                 yaw = end_yaw
             elif i == nsteps - 1:
@@ -2538,6 +2609,7 @@ class Plan:
         for k in keys:
             self._whip_keys.add(id(k))    # settled: the general feet pass leaves them as they are
 
+
     def _body_at(self, tr, t):
         """(pelvis xy, its left) at t, kept: neither depends on where the whip's steps go, and the search asks often."""
         key = (id(tr), round(float(t), 5))
@@ -3130,6 +3202,9 @@ class Plan:
                 pdir = self._partner_dir(tr, ts_, f)
                 off = off + pdir * dims["hips_z"] * math.sin(math.radians(0.85 * lean)) * 0.9
             pos = X + off
+            if ev.pattern == "TUCK" and tr.role == "follow" and ev.label in TUCK_STEPS:
+                yl_ = float(tr.yaw(ev.t)[0])
+                pos = pos + TUCK_STEPS[ev.label][0] * fwd_of(yl_) + TUCK_STEPS[ev.label][1] * left_of(yl_)
             fy = yaw + side * st["turnout"] * (0.5 if kind == "walk" else 1.0)
             fk = FootKey(ev.t, pos, fy, pitch=pitch, kind=kind, label=ev.label, lift=lift)
             fk.t_nom = ev.t_nom
@@ -3186,6 +3261,7 @@ class Plan:
                 # it runs into them)
                 # (her left foot in the turn itself is not one of those: it stands outside his, and goes round with her;
                 # round 14. On her way out it is his foot it would run into)
+                k.in_whip = any(n_ == "WHIP" and self.T(b_ + 0.6) <= k.t <= self.T(b_ + 7.0) for b_, n_, _l in tr.patterns)
                 in_whip_ = any(n_ == "WHIP" and self.T(b_ + 0.6) <= k.t <= self.T(b_ + 7.0) and
                                not (tr.role == "follow" and f == "L" and k.t <= self.T(b_ + 4.3))
                                for b_, n_, _l in tr.patterns)
@@ -3194,6 +3270,10 @@ class Plan:
                     k.t_off = min(k.t_off, base + min(0.05 * gap, 0.03))
                     k.carry = smoother((abs(float(tr.yaw(k.t)[0]) - float(tr.yaw(k.t_off)[0])) - TURN_CARRY_FROM) /
                                        TURN_CARRY_SPAN)
+                    if any(n_ == "TUCK" and self.T(b_ + 2.5) <= k.t <= self.T(b_ + 6.0) for b_, n_, _l in tr.patterns):
+                        # (in the tuck turn her left foot leaves the pivot of 4 a third of a metre behind her: taken up over
+                        # the first third of its swing, it flicked in at 5 to 6.5 m/s; round 15)
+                        k.carry_ease = TURN_CARRY_EASE_TUCK
                 k.t_off0 = k.t_off
                 if k.kind not in ("tap", "kick") and float(np.linalg.norm(k.pos - prev.pos)) >= STEP_LONG_M:
                     # (at least long enough for its length at STEP_SWING_PEAK, a smooth step peaking at 1.5 x its mean)
@@ -3253,6 +3333,10 @@ class Plan:
             off = float(np.dot(sup - X, l))
             out[jj:jj + 3] = hip * np.clip(off, -0.12, 0.12) * l
             tw[jj:jj + 3] = (2 * w[jj] - 1)
+        # (no faster than SWAY_VMAX: on a pass's long step on 4 the support foot is half a metre along her path, across her
+        # facing as she turns, and the hips swung that way at up to 1.8 m/s on top of her travel, so her hips lurched and
+        # her raised hand moved 1.8 m/s against them; round 15)
+        out = 0.5 * (slew_limit(out, SWAY_VMAX * dt) + slew_limit(out[::-1], SWAY_VMAX * dt)[::-1])
         out = gauss_smooth(out, 2.0)
         tr.sway = Samples(t0, dt, out)
         tr.twist = Samples(t0, dt, gauss_smooth(tw, 3.0) * tr.style["twist"])

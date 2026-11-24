@@ -582,3 +582,33 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Fourteenth round"); production l
   - **41, the regressions:** all go back, her hand at 1.86 m/s first.
   - **42, her right foot between his:** 78% overall accepted, the whips at 65–72% not.
 - **The next round waits** for the human's evaluation of the video and for a faster pipeline (human interventions 15).
+
+## 26. 2026-11-24 — M3 dance, fifteenth round: her legs apart in the tuck turn, the hips' sway capped; the tuck turn put back on 4 and the whip's entry sent back (agent, from decisions 25; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Fifteenth round"); production log 25.
+- **The subagent's proposals 73–79 are accepted.**
+  - **73, the tuck's hand starts down at about three-quarters round,** sooner before a rotation or an underarm pass.
+  - **74, the hips' sway no faster than 0.45 m/s.** Hand moves over 1.3 m/s 9 → 1, Lead 1's held hand 1.49 → 1.30.
+  - **75, a pivot foot lifts from where its turn took it,** outside the whip. Knee jumps over 6 cm 152 → 88, partners'
+    feet 4 → 0 frames.
+  - **76, more room between a dancer's own legs,** in the plan and the pose. Her legs through in the whips 39 → 13 frames.
+  - **77, her first step out of a rotation's walk turns all the way over the standing foot,** and no kick-ball-change in a
+    tuck turn or a spin.
+  - **78, her forearm kept off his nose within 28 cm.** Closest pass 24.8 → 25.8 cm.
+  - **79, `own_legs` lists every frame through.**
+- **72, the tuck turn, is accepted for its legs and not for its timing.** Its steps of 4, 5 and &5 in her own frame and the
+  carried foot's take-up stay; her legs through in tuck turns went 70 → 0 frames. Spread over 3.91 to 5.85, her hips turn
+  about 0.4 beat later than round 14 (half round at 5.12 against 4.77, done at 5.82 against 5.38), so she turns through her
+  anchor. The turn goes back on 4, within 0.1 beat of round 14, with the legs kept apart. If that can't be done, both
+  versions go to the human.
+- **Sent back for the next round:**
+  - **The whip's entry,** where her legs still read as crossed from 3.0 to about 3.3 (13 frames through, none in the
+    Follow's): a shorter walk-in step on 2 and his left foot of 3 further back first, her turn into the hold later by at
+    most 0.2 beat. With it, a pivot foot's lift in the whip (open questions 43 and 44).
+  - **Found in review:** follow1's left elbow stepping 10.6 cm in one frame as the hold forms (verse 1 beat 32), and her
+    hand on his upper arm 2.5 cm in there and 2.0 cm in rotation 1.
+  - **The regressions,** in order: the leads' side pass 2 → 12 frames and her underarm pass 0 → 3 (own legs), chorus 1's
+    whip at beat 85 (right feet between 65/65), hand jumps 23 → 30, her own head, the hold's single frames, the leads'
+    vertical move at 1.23 m/s, his whip knees 3.
+- **The agent's answers to the subagent's open questions 43–46** are in production log 25. None is put to the human; the
+  human sees the round 15 video and can overrule the tuck turn's timing (45).
