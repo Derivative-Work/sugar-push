@@ -264,3 +264,26 @@ Append-only. Every human action: when, what, and why.
   (her hand at 1.86 m/s first), her right foot between his in the whips at 65–72%, and Lead 1's held hand at 1.49 m/s.
 - **Done by the agent:** the round is built by a subagent on the parallel pipeline (production log 24), time-boxed, with
   trials run side by side, and reviewed by the agent against round 14 before a video goes to the human.
+
+## 18. 2026-11-24 — M3 gate: notes on the dance's round 16 video, the whip's closed position and her shoulders
+
+- **Note** (verbatim): "Looking at round 16:
+
+  * Closed position doesn't feel open enough: in the video it appears that the partners are up next to each other. The partners should still be pulling away from each other -- the connection point just happens to be hand-to-back.
+  * Check the frame, particularly wrt shoulders. I'm seeing the follow overrotating in a way that would result in a dislocated shoulder."
+- **Checked by the agent on round 16** (`scratch/m3_dance/hi18/`):
+  - **The closed position:** from the side, in the Follow's whip (verse 1 beat 40, 2.5 to 5), the two stand chest to chest
+    like a hug, and from above the bodies overlap. The hold as built (decisions 21 onward) is about 0.33 m pelvis to
+    pelvis, with nothing pulling the two apart.
+  - **Her shoulders:** a new range-of-motion measure (`shoulder_rom.py`, `behind_by_count.py`) takes each upper arm's angle
+    behind the chest's side line. In every whip, her right (held) upper arm is a median 54–57° behind it through the
+    whole closed turn, 3 to 5, with the elbow bent about 130° (up to 63°). In the tuck turns at about 4.5, the held arm
+    is only shoulder-high as she turns past it, up to 72° behind (73 frames over 40° at 4.5–5; round 14: 32). Round 14
+    has the whip's the same, so it dates from the whip's lowered hands (decisions 21–22), not from this round.
+- **Done by the agent:** round 17, then under way on the whip's dip at 2, was redirected to an open closed position with
+  the partners pulling away from each other through his hand on her back, and to a shoulder range-of-motion standing check
+  with her arms kept inside it.
+- **Not yet answered:** open question 47 (the tuck turn on time with her legs crossing, or late with them apart). Round 16's
+  on-time turn stays meanwhile.
+- **For later:** the cut list's S2.5 asks for "his lips near her ear" in the whip, which an open closed position rules out. It
+  will need its own staging.
