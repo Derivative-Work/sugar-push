@@ -287,3 +287,19 @@ Append-only. Every human action: when, what, and why.
   on-time turn stays meanwhile.
 - **For later:** the cut list's S2.5 asks for "his lips near her ear" in the whip, which an open closed position rules out. It
   will need its own staging.
+
+## 19. 2026-11-25 — M3 gate: notes on the round 18 video (the whip led by connection, the "J" entry), and a pause after round 19
+
+- **Note** (verbatim): "From round 18: the whip looks much better now once the partners are in it. That said, it looks like it is being led more by the visual cue than by the connection though: once the frame/overrotation checks from round 19 are in, see about using the \"J\" technique to enter the whip (from the lead's perspective: straight back on 1, indicate a turn on 2 by pulling the connection to the left while exiting the slot).
+
+  Finish what you're doing, but I'd like to pause work on this to free the machine for work on another song before proceeding to round 20."
+- **Read as:**
+  - the open closed position (decisions 28–29) reads right once the partners are in it;
+  - the whip's entry should be led through the connection, not by his visible cue. For round 20, after round 19's frame and
+    shoulder fixes: the "J" entry. He steps straight back on 1. On 2 he indicates the turn by drawing the joined hands (his
+    left, her right) to his left while he steps out of the slot, so her path runs straight and then curves round him into
+    the closed turn. As built, he steps into her path on 2 (decisions 13 onward), so the entry's footwork and paths change;
+  - round 19 runs to its end as briefed; then the work pauses and the machine is left free until the human says to go on
+    with round 20.
+- **Done by the agent:** round 19 left as briefed, told to leave nothing running when it ends; the J entry recorded for
+  round 20.
