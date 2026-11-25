@@ -672,3 +672,21 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Eighteenth round"); production l
     back after.
   - **Partners' feet at verse 1's whip at 32** (2 frames, 1.9 cm), if cheap.
 - **Accepted:** knee jumps 88 against 74, the cost of the open hold's longer swings (open question 59).
+
+## 30. 2026-11-25 — M3 dance, nineteenth round: his hand on the edge of her shoulder blade, her arm in the tuck turn halved; paused before round 20 (agent, from decisions 29 and human interventions 19; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Nineteenth round"); production log 30.
+- **The subagent's proposals 91–95 are accepted.**
+  - **91, his hand on the edge of her left shoulder blade, the wrist bent round it,** the hold kept at 0.42 m: his forearm a
+    median 0.0 to 0.9 cm in. Accepted for now; the hold's distance is revisited with round 20's entry.
+  - **92, the whip's joined hands higher and nearer the line between them:** her held arm in the whip 6 → 0 over.
+  - **93, the tuck turn** (his step in, B11; her raised shoulder blade; her way back for partners of near-equal height; his
+    raised arm kept off hers): her arm 117 → 59 arm-frames over, furthest behind 71 → 54°, her legs through 45 → 29.
+  - **94, two anchor steps passing each other moved apart.**
+  - **95, `shoulder_rom`'s gate back to round 17's measure,** the twist from straight up kept as a diagnostic.
+- **Accepted for now and sent back for round 20:** the tuck turn's new costs (his arm into hers up to 4.8 cm, her arm on his
+  chest 2.8 cm, her palm on his hips 1.9 cm, his held hand at 1.34 m/s, the leads' vertical move at 1.26 m/s, the side pass's
+  leg frames 7 → 10), and the last 59 arm-frames, in follow6's tuck turns.
+- **Paused** at the human's request (human interventions 19). Round 20, when the human says to go on: the whip's entry
+  rebuilt as a "J" led through the connection, then the items above. Open question 47 (the tuck turn on time or late) is
+  still the human's.

@@ -4960,3 +4960,254 @@ Made with `scratch/m3_dance/r18/run_strips_r18.sh` and `couple_cam18.py` (a copy
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round18/`.
 - **Full draft:** with proposals 88–90 and open questions 57–61, in `log/drafts/m3_dance_v2.md` ("Eighteenth round").
+
+## 30. 2026-11-25 — M3: the dance rig, nineteenth round: his hand on the edge of her shoulder blade, her arm in the tuck turn halved (built by a subagent, reviewed by the agent; Blender 5.2.5, Eevee)
+
+Decisions 29 accepted proposals 89 (her way out of the whip through the pass for her own legs) and 90 (the twist from straight
+up), and 88 for his frame (his shoulder blade forward, the elbow's pole, her hand on his arm) but not for his hand's place: from
+behind her, round 18's hand sat at her side with the fingers past her outline, a hand beside her waist, not the hand-to-back
+connection the human named (question 57). Question 60 took B11 as the base for her arm in the tuck turn, its costs allowed
+meanwhile, then on to none over. The gate went back to round 17's measure (question 58). Round 19's order: A, his hand on her
+shoulder blade; B, her arm in the tuck turn; C, the gate; D, knee jumps (accepted at 88) and the two anchor steps at verse 1's
+32. The final run was to start by about 07:05.
+
+**Where it landed.**
+- **A, partly.** His hand is on the outer part of her shoulder blade, his wrist bent round the edge of her back and his fingers
+  across it (strips): more on her back than round 18's, but still at its edge. His forearm rests: a median 0.3, 0.0 and 0.9
+  cm in by span (target 1), the deepest 3.1, 2.3 and 3.0 (1.5); his hand on her back a median 0.5 cm in, at most 1.4. The
+  capsules 2.9 → 3.7 cm (target: no deeper than 2.9). `WHIP_D` stays 0.42: 0.40 crossed two whips' ways out. Chests 10.7 →
+  9.9 cm apart, leans 6.3° and 5.6 → 5.9°.
+- **B, 117 → 59 arm-frames over by the gate, not none.** What's left is follow6's three tuck turns, with the two near-equal-height
+  leads. B11's costs are still there, and stepping him in brought his raised arm into hers as the hand comes down, kept to
+  4.8 to 5.4 cm (B).
+- **C:** the gate is round 17's measure again; round 18's twist from straight up is a diagnostic in `checks.json`.
+- **D:** knee jumps 88 → 91 (accepted at 88). The anchor steps at verse 1's 32 are left as they were (2 frames, 2.1 cm in);
+  the separation clears the new pair at chorus 1's 72.
+- **E, not all kept:** the arm contacts and the leads' vertical moves (B), knee jumps (D), and one whip's dip at 2 (verse 1's
+  34 with Lead 6, 2.8 → 3.0 cm against 2.5). The rest is as round 18 or better.
+
+**A. His hand back onto her shoulder blade.** *What stood in the way.*
+- **The hold's distance alone doesn't do it.** With round 17's hand place (12 cm to her left of her spine, 11.5 behind it),
+  his forearm was a median 2.3 to 2.6 cm into her side at every `WHIP_D` tried, 0.42 down to 0.36 (where the chests are 4.6
+  cm apart). The straight line from his shoulder, which is in front of her spine, to her left shoulder blade goes through
+  her body; his elbow can only come round her side if his arm is bent, and at these distances it is near straight.
+- **His fingers couldn't turn onto her back.** With the hand anywhere near her side, his forearm runs front to back along
+  her side, and within the wrist's usual limits (25° each way) the hand goes on straight past her back: round 18's fingers past
+  her outline.
+- **0.40 was tried and dropped.** Chests 8.7 cm apart (8.0, 9.0, 9.4 by span), but its plan crossed two whips' ways out
+  (verse 1 at 26, follow4, 9 frames up to 4.7 cm; verse 1 at 40, Lead 1's follow, 4 frames), which neither the way-out pass
+  nor heavier own-legs costs cleared (plans P1, P4, P5); and her held arm in the whip went 40 to 48° behind her side line as
+  the hold formed (58 arm-frames). 0.41 crossed 19 frames; 0.38 and 0.36 put the chests under 8 cm.
+
+*What changed, all in the pose (`dance.py`), with `WHIP_D` at 0.42:*
+- **His wrist bends round the edge of her back** in the hold, up to 75° of flexion and 30° of ulnar deviation
+  (`WRIST_HOLD`; 25 and 15 elsewhere), and **his fingers point across her back toward her spine** (`CLOSED_FINGERS_SPINE`).
+- **His hand on the outer part of her shoulder blade:** planned 14 cm to her left of her spine (round 18: 20), 6 behind it (2)
+  and 4 below Spine2's head (3).
+- **His chest turned 20° to his left in the hold** (`WHIP_FRAME_DEG`), his right shoulder toward her.
+- **His elbow's pole 25 cm toward her** (10) and **the forearm passes stronger:** 8 instead of 4, pushing the elbow out 0.4
+  instead of 0.25 and half as much up (`FA_PASSES`).
+- **The joined hands (his left, her right) higher and nearer the line between them:** 34 cm over her pelvis (22) and 14 cm
+  off the line (18; `WHIP_HANDS_UP`, `WHIP_HANDS_SIDE`). With his chest turned, her arm went 40 to 48° behind her side line as
+  the hold formed (58 to 89 arm-frames); now none, and the whip's 6 by the gate are gone too.
+
+*His forearm and hand on her back, round 18 → round 19 (the audit's mesh measure, median / deepest, cm):*
+
+| Span | His forearm | His hand |
+|---|---|---|
+| verse 1 | -0.9 / 2.3 → 0.3 / 3.1 | 0.5 / 0.8 → 0.5 / 1.0 |
+| rotation 1 | -0.9 / 1.9 → 0.0 / 2.3 | 0.4 / 1.0 → 0.5 / 1.0 |
+| chorus 1 | -0.3 / 2.8 → 0.9 / 3.0 | 0.4 / 1.6 → 0.5 / 1.4 |
+
+The capsules, forearm against torso in the hold, 2.9 → 3.7 cm (158 frames; 71). His wrist is 13.8 cm to her left of her spine
+(16.1; her shoulders are 15.5 from it), 8.0 behind her neck (5.0) and 11.6 below it; his elbow 20.2 cm to her left, 13.8
+ahead of her neck (19.0), level with it (3.3 below). The forearm's deepest is in the first half of the hold, where the couple
+turns fastest (a per-frame trace of trial G4, at 0.40: 2 to 3 cm from 3.3 to 4.2, under 1.5 after about 4.3 in most whips).
+
+From behind her (strips), his palm is on the outer part of her shoulder blade with the fingers across her back, wrapped round
+its edge: on her back in follow6's whip, still mostly at her side in the Follow's from 3 to 3.75 (question 62).
+
+*`whip_hold`, round 18 → round 19:*
+
+| Whip | Chests' gap, median (closest), cm | Pelvis to pelvis, m | Her lean back, ° | His lean back, ° |
+|---|---|---|---|---|
+| verse 1, 26 (Lead 4) | 14.6 (9.9) → 11.4 (9.0) | 0.42 → 0.42 | +6.2 → +6.2 | +7.0 → +6.9 |
+| verse 1, 32 (Lead 1) | 9.3 (7.9) → 8.9 (7.5) | 0.39 → 0.39 | +6.3 → +6.3 | +5.6 → +5.8 |
+| verse 1, 34 (Lead 5) | 10.0 (8.3) → 9.4 (7.8) | 0.40 → 0.40 | +6.8 → +6.8 | +5.4 → +5.8 |
+| verse 1, 34 (Lead 6) | 11.5 (7.8) → 10.6 (7.3) | 0.42 → 0.41 | +5.1 → +5.1 | +5.5 → +5.9 |
+| verse 1, 40 (Lead 1) | 9.0 (7.4) → 8.7 (7.1) | 0.39 → 0.39 | +6.3 → +6.3 | +5.5 → +5.8 |
+| verse 1, 40 (Lead 3) | 9.2 (5.6) → 8.3 (5.6) | 0.39 → 0.39 | +6.7 → +6.7 | +5.6 → +6.0 |
+| rotation 1, 62 (Lead 3) | 11.2 (7.3) → 10.0 (7.0) | 0.41 → 0.41 | +6.2 → +6.2 | +5.6 → +6.0 |
+| chorus 1, 72 (Lead 1) | 10.5 (8.1) → 9.9 (8.0) | 0.39 → 0.39 | +7.2 → +7.2 | +5.6 → +5.8 |
+| chorus 1, 79 (Lead 4) | 14.1 (9.8) → 11.0 (7.7) | 0.42 → 0.42 | +6.8 → +6.8 | +7.0 → +6.9 |
+| chorus 1, 85 (Lead 6) | 12.4 (8.9) → 9.9 (6.6) | 0.42 → 0.42 | +7.1 → +7.1 | +5.5 → +5.9 |
+| chorus 1, 88 (Lead 3) | 10.7 (6.8) → 9.6 (6.6) | 0.40 → 0.40 | +6.2 → +6.2 | +5.6 → +6.0 |
+| **All (median of whips; closest)** | **10.7 (5.6) → 9.9 (5.6)** | **0.40 → 0.40** | **+6.3 → +6.3** | **+5.6 → +5.9** |
+
+Tried and dropped, besides the distances above: the place alone (R3: fingers still past her outline), the elbow's pole further
+out or forward with the hand on the blade (R5 to R8, W5 to W8: the elbow didn't move, the arm being straight), her chest
+turned either way 15° (F3, F4), his 25° (F2, at 0.40: chests 7.3 to 8.1 cm by span), more forearm passes alone (Z3), and his
+shoulder blade to 36° (Z2): none changed the deepest or the capsules.
+
+**B. Her held arm in the tuck turn: 117 → 59 arm-frames over by the gate, not none.**
+- **B11 as the base** (his step in through her turn, 25 cm by 4.3, held to 5.3, out by 6.5; the hand down to 6.8 instead of
+  6.4; `TUCK_LEAD_IN`, `TUCK_DOWN` in `dance_steps.py`): 117 → 72.
+- **Her raised shoulder blade reaching up to 30° in the tuck turn** (`TUCK_SHB_DEG`; 18 elsewhere): 72 → 62.
+- **For a couple whose lead is less than 6 cm taller than her, less of her way back before and during the turn** (20% by 4.3
+  and 30% by 5.0, against 35 and 45; `TUCK_TRAVEL_EQ`, `TUCK_EQ_DH_M`): 62 → 59, her legs through in the tuck 36 → 29, the
+  tuck's timing unchanged in every one of them.
+- **His raised arm kept off hers as the joined hands come down** (`Floor._tuck_arms_apart`, `TUCK_ARMS_*`): with him stepped
+  in, his left arm went up to 7.5 cm into her right upper arm at 5 to 5.3 (follow6 at verse 1's 48, follow1 at rotation 1's
+  60). His elbow's pole is pushed away from her arm, at most 6 cm more in a frame and carried on: 7.5 → 4.8 cm (forearm in her
+  upper arm, 8 frames) and 6.2 → 5.4 (upper arms, 7). Pushed as far as it took in one frame, it cleared them but his elbow
+  stepped 8.9 cm (TA2); her elbow pushed off his chest as well, 15 elbow jumps (TA3).
+- **What's left is follow6's three tuck turns** (verse 1 at 22 and 28 with Lead 6, chorus 1 at 74 with Lead 5), at 4.85 to
+  5.1: her arm at 115 to 132° of elevation, 42 to 52° behind her side line, its twist 140 to 176° from neutral. These two
+  couples are the near-equal heights (1.68 m with 1.72 and 1.675). His shoulder is at 1.32 m and the hand over her head
+  at 1.79, 0.47 m above it, so his hand can be at most 0.35 m out from his shoulder there. She is 0.55 to 0.66 m from him, so
+  the hand is held back toward him, behind her head.
+
+*Tried and dropped (pose trials on B11's plan unless marked):*
+- **the halo, his hand nearer her head top and less far over his shoulder** (H1 to H3; his shoulder blade 30°): 77 to 82.
+  Lower still (H4 to H7): 175 to 203, because every other couple's arm came down under 140° of elevation, where the twist
+  counts;
+- **her raised elbow up and ahead** (H11 to H14): 123 to 190;
+- **her hand turning in his with her** (RP1, RP2): 59 and 64, with 6 readable fails, hand jumps 33 and 42, and the follows'
+  vertical moves 1.08 m/s;
+- **a further step in for the near-equal heights** (plans Bq1, Bq2 and P2, up to 25 cm more): 53, but follow6's turn reached
+  543°/s (500);
+- **the hand coming down later** (plans P6, P7, from 4.8 and 5.0): 61 and 64.
+
+*B11's costs* (the first two allowed meanwhile):
+- his held hand 1.34 m/s in verse 1 (1.30);
+- the leads' legs in the side pass 7 → 10 frames;
+- the arm contacts above, and new ones of her raised arm against his chest (2.8 cm, 3 frames; 1.8, 1) and her left palm on his
+  hips at 4.3 (1.9 cm, 2 frames);
+- the leads' vertical moves 1.24 → 1.26 m/s, from the arm pass (the first final run, without it, had 1.22);
+- the tuck turn's pelvis drop deeper, his 1.5 → 2.6 cm and hers 5.0 → 6.2;
+- knee jumps 88 → 91 (D).
+
+**C. The gate.** `shoulder_rom` counts again by round 17's measure: the twist from hanging, in the arm's own plane of
+elevation, up to 140° of elevation; above 140 only the angle behind the side line (25° limit). Round 18's twist from straight
+up (the scapular plane's neutral) stays in `checks.json` as a diagnostic: `scap_twist_over`, and per pattern
+`scap_twist_over`, `scap_er_max` and `scap_ir_max`, not in `over`. Round 18 by the gate (its final code re-solved with round
+17's check): 176 arm-frames, her arm in the tuck turn 117 of them.
+
+**D.**
+- **Knee jumps,** accepted at 88: 88 → 91. The three more are the plan's: B11's step in moves the whole plan's later passes a
+  little, and the whips' triple swings with it (her whip at 3.5 4 → 5; trials at other step-in shapes gave 90).
+- **The two anchor steps at verse 1's whip at 32:** a separation in the last feet pass, for two anchor steps swung in at once
+  and still passing each other: both landings moved apart along the line between the feet, a centimetre at a time up to 8 cm
+  each, to 7.5 cm on the floor, if no other feet, legs or own legs come nearer (`FEET_ANCHOR_SEP_M`, `FEET_ANCHOR_GAP_M`). It
+  clears the new pair B11 brought in at chorus 1's 72 (2 frames, 2.5 cm in), but not verse 1's 32, where no move up to 8 cm
+  passed those checks. Left as round 18: 2 frames, 2.1 cm in (1.9).
+
+**E, against round 18** (the final run):
+- `shoulder_rom` by the gate outside the tuck turn: 59 → 52 (his left arm in the underarm pass 24, his right 9 and her right
+  19, as round 18; her held arm in the whip 6 → 0). The diagnostic: 170 arm-frames past the rotation limits measured from
+  straight up (89, 41, 40 by span);
+- own legs: whips 4 → 4, tuck turns 45 → 29;
+- elbow jumps 0 → 0; hand jumps 20 → 14; knee jumps 88 → 91 (D);
+- the dip at 2: every whip as round 18 within 0.2 cm, but verse 1's 34 (Lead 6) 2.8 → 3.0 cm against 2.5;
+- the tuck turn's timing: `tuck_prog` medians 4.13, 4.73, 5.27, 5.40; under the arm 10/10; signals: none at or below 0, no
+  readable fails;
+- turns: at most 489°/s;
+- vertical moves: follows 0.98 m/s, leads 1.26 (1.24, B);
+- held hands: at most 1.34 m/s, in B's allowance;
+- forearm to his nose: at least 25.9 cm; her hand on his arm: at most 0.0 cm (0.2);
+- fastest foot swing: 4.28 m/s; rotation 1's anchor: 4.7 cm;
+- `contact_audit`: new classes, all from B11's tuck turn (B): her raised arm against his chest (ForeArm/torso 1.8 cm,
+  UpperArm/torso 2.8), her left palm on his hips (1.9), her fingers on his right thigh (0.8); deeper, the arm against arm
+  (4.8 and 5.4 against 1.5 and 1.9) and the forearm against her in the hold (3.7 against 2.9, A). Her fingers on his back in
+  the whip, 119 → 271 frames at the same 1.7 cm, come with the joined hands nearer the line between them (A);
+- the timing: median landings -23.5/36.2, -23.4/19.4 and -21.1/32.3 ms (leads/follows, per span; round 18: rotation 1's
+  follows 20.1).
+
+**Costs and where the time went.** From 02:05: about 1 hour 20 minutes on A (D at 0.42 to 0.36, then the hand: about 40 pose
+trials), and B alongside (16 pose trials and 9 plans), then 1 hour on the plan side of both (0.40's crossings, the anchors,
+the near-equal heights). About 100 trial solves, 24 of them new plans (12 to 23 minutes each, 2 to 7 at a time). A first
+final run at 04:18 had his arm going into hers in the tuck (found in its `contact_audit`); the arm pass took four pose
+trials, and the final ran again at 05:01.
+
+The final run (`renders/m3/dance/logs/pipeline.log`, 05:01; the plan restored from the first final's cache):
+
+| Stage | Seconds |
+|---|---|
+| footwork, restored | 10 |
+| the spans, at once (verse 1 348, rotation 1 314, chorus 1 319) | 349 |
+| videos | 159 |
+| sheets | 13 |
+| the ballroom test and the review video (53.13 s) | 27 |
+| **All** | **558** |
+
+The first final (04:18), with the footwork built: 663 (whips 491, feet apart 21, own legs 129, last feet pass 12), 348, 159,
+12 and 28, 1210 s.
+
+**Strips**, round 18 above round 19 (`renders/m3/dance/strips/`):
+- `verse1_40_couple_herback_r18_r19.jpg`: the Follow's whip from behind her, 3 to 5 by quarters;
+- `verse1_34_couple_herback_r18_r19.jpg`: follow6's whip with Lead 6, the same;
+- `verse1_40_couple_tall_r18_r19.jpg`: the Follow's whip from the side at full height, 2.5 to 5 by quarters;
+- `chorus1_84_couple_head_r18_r19.jpg`: the main couple's tuck turn, close on her arm, 4 to 5.25 by quarters;
+- `chorus1_74_couple_head_r18_r19.jpg`: follow6's tuck turn with Lead 5, 4.6 to 5.1 by tenths (her hand now over her head,
+  not out behind it).
+
+Made with `scratch/m3_dance/r19/run_strips_r19.sh` and round 18's `couple_cam18.py`, from round 18's code (`r19/code_r18`,
+git HEAD) and the repository.
+
+**Proposals for decisions 30** (listed under "Nineteenth round (for decisions 30)" below):
+- 91, his hand on the edge of her shoulder blade, the wrist bent round it;
+- 92, the whip's joined hands higher and nearer the line between them;
+- 93, the tuck turn: B11 and her shoulder blade, her way back for near-equal heights, his arm kept off hers;
+- 94, the anchor steps apart;
+- 95, the gate back to round 17's measure, the twist from straight up as a diagnostic.
+
+**Open questions for the coordinator, from 62.**
+- **62. His hand on her shoulder blade, against reach.** At 0.42 his arm is at full length to her back; the palm now sits on
+  the outer part of her shoulder blade, at its edge, the forearm resting (median 0.0 to 0.9 cm) but the capsules 3.7 cm and the
+  deepest about 3 cm. Further onto the blade (12 cm across), the forearm goes 2 cm into her side. 0.40 crosses two whips' ways
+  out in the plan. Is the edge enough, or should a closer hold (and its whips) be the next step?
+- **63. Follow6's tuck turns,** the last 59 arm-frames: near-equal heights, where his hand can't be over her head from where
+  she is. Next would be her way back held further for those couples, or her hand lower with her upper arm kept up.
+- **64. B11's new contacts and speeds** (B): accept them for now, or take B11 back out until the tuck turn is rebuilt?
+- **65. A note, not a question:** round 20 rebuilds the whip's entry as a "J" led through the connection (human interventions
+  19).
+
+#### Lead agent's review
+
+- **Video sent to the human:** one continuous 53 s take of verse 1, rotation 1 and chorus 1 in four views, with the draft
+  audio and a click on each count 1 (`renders/m3/dance_round19/previews/m3_dance_round19_review.mp4`, a copy of the
+  pipeline's `m3_dance_review.mp4`). The round's renders are archived in `renders/m3/dance_round19/`. This is the last round
+  before the pause the human asked for (human interventions 19).
+- **Looked at** round 18 above round 19:
+  - **follow6's tuck turn (chorus 1 beat 74), close on her arm, 4.6 to 5.1:** her hand now stays above her head as she turns
+    away, the arm near upright at 5.0, where round 18's went out and behind her;
+  - **the Follow's whip from behind her, 3 to 5:** his hand sits at the edge of her back with the wrist bent round it, the
+    fingers on her back. Better than round 18's hand at her side, but not squarely on her shoulder blade.
+- **Measured again** on the solved joints (`scratch/m3_dance/r19rev/`):
+  - **her held arm in the tuck turn** (`hi18/behind_by_count.py`): frames over 40° behind at 4.5, 53 → 18; furthest behind
+    72.5 → 54°. My swing-twist flags overhead are unreliable, so the gate's count (117 → 59) is the subagent's;
+  - **his forearm on her back:** median −0.9 → +0.3 cm in verse 1, deepest 2.3 / 1.9 / 2.8 → 3.1 / 2.3 / 3.0 cm; forearm/torso
+    capsules in the hold 2.9 → 3.7 cm; his hand on her back at most 1.4 cm;
+  - **new arm contacts in the tuck turn:** forearm/upper arm capsules up to 4.8 cm (verse 1) and 3.9 (rotation 1), and her
+    palm on his hips 1.9 cm, as the subagent reports;
+  - **own shin lines:** under 6 cm 43 → 41; tuck turns 32 → 27; whips 0 → 3 (closest 3.2 cm);
+  - **limb jumps over 6 cm:** elbow 0, wrist 0, knee 88 → 91, ankle 241 → 244; `elbow_flips .06` 0;
+  - **the tuck turn's pelvis drop:** median 4.1 → 5.3 cm, max 5.0 → 6.2 (within round 14 + 1 cm by the gate's measure);
+  - tuck timing unchanged; underarm passes 10/10 under the arm; feet between in the whips 76/73%.
+
+  This agrees with the subagent's report.
+- **Process:** the subagent found my GPU sampler from production log 28's test still running (its stop condition matched
+  itself) and left it to me; I stopped it. The final run (plan restored from cache) took 558 s.
+- **Accepted:** the subagent's proposals 91–95 (decisions 30).
+- **The agent's answers to the subagent's open questions:**
+  - **62, his hand on the edge of her shoulder blade:** accepted for now. The human said the round 18 whip "looks much
+    better now once the partners are in it". The hold's distance is revisited with round 20's J entry, which reworks the
+    whips anyway.
+  - **63, follow6's tuck turns:** after the pause, with the tuck turn's timing question (47).
+  - **64, B11's new contacts and speeds:** accepted for now, since the human's shoulder note comes first. His arm into hers
+    (up to 4.8 cm), her arm on his chest (2.8 cm), her palm on his hips (1.9 cm), his held hand at 1.34 m/s, the leads'
+    vertical move at 1.26 m/s and the side pass's leg frames go back in round 20.
+  - **65:** noted; round 20 rebuilds the whip's entry as a "J", when the human says to go on.
+- **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
+- **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round19/`.
+- **Full draft:** with proposals 91–95 and open questions 62–65, in `log/drafts/m3_dance_v2.md` ("Nineteenth round").

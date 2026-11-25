@@ -542,6 +542,9 @@ TUCK_TURN = (3.7, 1.62, 0.15)
 # rotation's release it stays even over the turn, 3.7 to 5.75, as in round 15: sent on after 5, she was still going at
 # 0.9 m/s as the hands opened, and read as walking off before he let go
 TUCK_TRAVEL = ((3.7, 0), (4.3, 0.35), (5.0, 0.45), (5.75, 1))
+# (a couple whose lead is less than TUCK_EQ_DH_M taller than her: less of her way back before she pivots on 4 and while she
+# turns, so she is nearer him with her back to him, where his hand can't reach over her head from further; round 19)
+TUCK_TRAVEL_EQ, TUCK_EQ_DH_M = ((3.7, 0), (4.3, 0.2), (5.0, 0.3), (5.75, 1)), 0.06
 # her right foot on 5 as a small step under her as it lands, not along her way: (forward, left) of her pelvis then, in her
 # frame (round 16: along her way, about 260 degrees round, it landed across her left)
 TUCK_STEP5_UNDER = (-0.04, -0.14)
@@ -551,7 +554,11 @@ TUCK_LAG_KEPT = ("3", "4", "5", "&5", "6")   # her steps of the tuck turn that k
 TUCK_STEPS = {'4': (-0.05, 0.04), '&5': (-0.06, 0.14)}
 # the joined hands start down when she is about three-quarters round (decisions 14; from, to; counts): with the turn back on
 # 4, round 14's timing again
-TUCK_DOWN = (4.6, 6.4)
+TUCK_DOWN = (4.6, 6.8)
+# (round 19: to 6.8, was 6.4: with him stepped in, the hand is higher at 4.6 and came down at 1.26 to 1.43 m/s)
+# his step in toward her through her turn, held until she is round (m; in from, in by, out from, out by; counts): so his hand
+# can be over her head rather than behind it (round 19, decisions 29: her arm 117 -> 72 arm-frames over by the gate)
+TUCK_LEAD_IN = (0.25, 3.7, 4.3, 5.3, 6.5)
 # (sooner where the next thing needs the hand: the hands open for a rotation a beat before its release, and an underarm
 # pass starts its raise on the 0.3 before its 1; cut short there, the hand came down at 1.1 to 1.5 m/s)
 TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.45, 6.2), (4.5, 6.3)
@@ -592,7 +599,7 @@ def pat_TUCK(G):
             a_ = ramp(b, 1.1, 3.7, A, Cp, caught)
         else:
             a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught) if G.get("to_release") else \
-                Cp + (Lf + A - Cp) * mono_path(b, TUCK_TRAVEL)
+                Cp + (Lf + A - Cp) * mono_path(b, TUCK_TRAVEL_EQ if G.get("dh", 1.0) < TUCK_EQ_DH_M else TUCK_TRAVEL)
         # her facing keys sit KAPPA after the count (with her weight) and her lag adds to that: keyed a little early
         if b < TUCK_TURN[0]:
             y_ = ramp(b, 1.9, 2.6, 180, 190)
@@ -602,7 +609,9 @@ def pat_TUCK(G):
 
     def lead(b):
         y_ = ramp(b, 1.0, 1.65, 0, 10) if b < 3.0 else ramp(b, 3.0, 4.0, 10, 0)
-        return lr(b), bump(b, 1.0, 4.6, 0.03), y_
+        m_, b0_, b1_, b2_, b3_ = TUCK_LEAD_IN
+        a_ = lr(b) + m_ * smoother((b - b0_) / (b1_ - b0_)) * (1.0 - smoother((b - b2_) / (b3_ - b2_)))
+        return a_, bump(b, 1.0, 4.6, 0.03), y_
     return dict(
         n=6, switch=False, hands=2, stretch="1", comp="3", anchor="5",
         lead=keys(lead, 0.75, 6.0), follow=keys(fol, 1.0, 6.0, step=0.125),
@@ -788,6 +797,7 @@ WHIP_STUCK_LEGS_M = 0.02      # legs still this far into each other after the st
 WHIP_RELAX_OWN = 0.3
 WHIP_HOLD_6 = 5.45           # his step of 6 leaves the floor at this count, once her right leg has gone by him (round 14)
 WHIP_WIDE_LEGS_M = 0.08       # legs still this far in after the retries: round 12's steps tried, and its knees may turn wider
+FEET_ANCHOR_SEP_M, FEET_ANCHOR_GAP_M = 0.08, 0.075   # two anchor steps passing each other: moved apart up to this each, to this gap
 FEET_FINAL_M = 0.088          # partners' feet (centre lines on the floor) kept this far apart by the last pass
 WHIP_DEP_BEATS = 16            # whips sharing a dancer this near run in order, in the parallel search
 WHIP_RETRY = 19                # placements tried, next best first, for a whip whose legs stay in each other after the relaxing
@@ -1523,6 +1533,8 @@ class Plan:
         # his rock step on 1 takes her from where she anchored to straight arms (the stretch), no further
         last = getattr(c, "last_A", c.geo["A"])
         g["rock"] = float(np.clip(c.geo["Amax"] - 0.015 - max(last, g["A"]), 0.03, 0.13))
+        # (his height over hers: the tuck turn's way back for near-equal heights, TUCK_TRAVEL_EQ)
+        g["dh"] = float(self.dims[c.lead.person]["height"] - self.dims[c.follow.person]["height"])
         return g
 
     def _pattern(self, c, name, b0):
@@ -2249,6 +2261,21 @@ class Plan:
                                     legs_() <= max(b0_[1], -0.004) + 0.001 and own_() <= b0_[2] + 0.002:
                                 best = (g_, ka.bow, kb.bow)
                     ka.bow, kb.bow = best[1], best[2]
+                    if ka.kind == "anchor" and kb.kind == "anchor" and gap() < FEET_FINAL_M:
+                        # (two anchor steps swung in at once still passing each other: the two landings moved apart along the
+                        # line between the feet where they pass, a centimetre at a time up to FEET_ANCHOR_SEP_M each, if
+                        # nothing else comes nearer; round 19, decisions 29: chorus 1's whip at 72, his right foot and her
+                        # left into the anchor on 7, 2.5 cm in)
+                        pa0, pb0 = ka.pos.copy(), kb.pos.copy()
+                        u_ = np.asarray(ld.foot_seg(a, t0)[0] - fo.foot_seg(b, t0)[0], float)
+                        u_ = u_ / max(float(np.linalg.norm(u_)), 1e-6)
+                        for m_ in np.arange(0.01, FEET_ANCHOR_SEP_M + 1e-6, 0.01):
+                            ka.pos, kb.pos = pa0 + u_ * m_, pb0 - u_ * m_
+                            if gap() >= FEET_ANCHOR_GAP_M and all_() >= min(b0_[0], FEET_ANCHOR_GAP_M) and \
+                                    legs_() <= max(b0_[1], -0.004) + 0.001 and own_() <= b0_[2] + 0.002:
+                                break
+                        else:
+                            ka.pos, kb.pos = pa0, pb0
 
     def _own_gaps(self, tr, t, fixed=None, F_moving=None):
         """How far a dancer's own legs are from each other at t (m): shins, a shin and the other thigh's lower two

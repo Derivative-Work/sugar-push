@@ -1163,19 +1163,20 @@ def summarize_pelvis_drop(rows):
 # carried by the bone), from the solved shoulder, elbow and wrist (the bone heads):
 #   elev    the upper arm from hanging (0) to straight up (180)
 #   behind  its angle behind the chest's coronal plane, past the side line (horizontal abduction or extension)
-#   twist   humeral rotation, swing-twist from neutral (+ external), with the elbow bent over 30 degrees: below 110 of
-#           elevation from the arm hanging with the forearm forward; above 130 from the arm straight up, raised there in
-#           the scapular plane (30 degrees in front of the side) without turning, which leaves the forearm pointing
-#           forward and 60 degrees in toward the head (round 18, decisions 28: from hanging, the reference swings round
-#           with the plane the arm is raised in, by twice its angle, and near overhead a few degrees of it moved the twist
-#           by tens; overhead, neutral depends on the path the arm took up, Codman's paradox, and the scapular plane is
-#           the one arms are usually raised in); between, the two blended
+#   twist   humeral rotation, swing-twist from neutral (hanging, forearm forward; + external), in the arm's own plane of
+#           elevation, with the elbow bent over 30 degrees and the arm at most 140 of elevation: the gate (decisions 29).
+#           Above 140 only the angle behind counts
+#   twist_scap  a diagnostic, not in the gate (round 18): below 110 of elevation as twist; above 130 from the arm straight
+#           up, raised there in the scapular plane (30 degrees in front of the side) without turning, which leaves the
+#           forearm pointing forward and 60 degrees in toward the head; between, the two blended. Overhead, neutral depends
+#           on the path the arm took up (Codman's paradox)
 # Limits (the coordinator's, human interventions 18): behind 40 at mid elevation, 55 with the arm low (under 45), 25
 # overhead (over 150); external rotation 100, internal 90. For comparison, the AAOS normal ranges are 50 of extension,
 # 90 of external and 70 of internal rotation (at 90 of abduction); dancers' ranges run a little wider.
 SHOULDER_BEHIND = ((45.0, 55.0), (150.0, 40.0), (181.0, 25.0))     # (elevation up to, limit)
 SHOULDER_ER, SHOULDER_IR = 100.0, 90.0
-SHOULDER_TWIST_UP = (110.0, 130.0)     # elevations over which the twist's reference goes from hanging to straight up
+SHOULDER_TWIST_GATE_MAX = 140.0        # the gate's twist only up to this elevation (decisions 29)
+SHOULDER_TWIST_UP = (110.0, 130.0)     # the diagnostic's: elevations over which its reference goes from hanging to straight up
 SHOULDER_TWIST_PLANE = 30.0            # the plane the arm is taken up in for the neutral overhead, degrees in front of the side
 
 
@@ -1222,9 +1223,11 @@ def shoulder_angles(k, chest):
         lat_u = np.cross(Lc, ref_u)
         tw_u = np.arctan2(np.sum(fp * lat_u, -1), np.sum(fp * ref_u, -1))
         wu = np.clip((elev - SHOULDER_TWIST_UP[0]) / (SHOULDER_TWIST_UP[1] - SHOULDER_TWIST_UP[0]), 0.0, 1.0)
-        twist = np.degrees(np.arctan2((1 - wu) * np.sin(tw_h) + wu * np.sin(tw_u), (1 - wu) * np.cos(tw_h) + wu * np.cos(tw_u)))
-        twist[flex < 30] = np.nan
-        out[side] = dict(elev=elev, behind=behind, twist=twist, flex=flex)
+        twist_scap = np.degrees(np.arctan2((1 - wu) * np.sin(tw_h) + wu * np.sin(tw_u), (1 - wu) * np.cos(tw_h) + wu * np.cos(tw_u)))
+        twist_scap[flex < 30] = np.nan
+        twist = np.degrees(tw_h)
+        twist[(flex < 30) | (elev > SHOULDER_TWIST_GATE_MAX)] = np.nan
+        out[side] = dict(elev=elev, behind=behind, twist=twist, flex=flex, twist_scap=twist_scap)
     return out
 
 
@@ -1253,6 +1256,7 @@ def shoulder_rom(P, kp, chest, frames, fps, t0=None, t1=None):
         for side, a in A.items():
             for i in range(len(tf)):
                 e, b, tw = float(a["elev"][i]), float(a["behind"][i]), float(a["twist"][i])
+                ts_ = float(a["twist_scap"][i])
                 lim = next(l for top, l in SHOULDER_BEHIND if e <= top)
                 why = []
                 if b > lim:
@@ -1264,8 +1268,14 @@ def shoulder_rom(P, kp, chest, frames, fps, t0=None, t1=None):
                 pat = L_[i][0]
                 S = summ.setdefault(f"{role} {pat} {side}", {"arm_frames": 0, "over": 0, "behind_max": -90.0,
                                                                "behind_over_limit_max": -999.0, "er_max": None, "ir_max": None,
-                                                               "worst": ""})
+                                                               "worst": "", "scap_twist_over": 0, "scap_er_max": None,
+                                                               "scap_ir_max": None})
                 S["arm_frames"] += 1
+                if ts_ == ts_:
+                    # (the diagnostic, not the gate)
+                    S["scap_twist_over"] += int(ts_ > SHOULDER_ER or ts_ < -SHOULDER_IR)
+                    S["scap_er_max"] = round(max(S["scap_er_max"] if S["scap_er_max"] is not None else -999, ts_), 1)
+                    S["scap_ir_max"] = round(max(S["scap_ir_max"] if S["scap_ir_max"] is not None else -999, -ts_), 1)
                 S["behind_max"] = max(S["behind_max"], round(b, 1))
                 S["behind_over_limit_max"] = max(S["behind_over_limit_max"], round(b - lim, 1))
                 if tw == tw:
