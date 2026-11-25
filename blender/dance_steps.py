@@ -750,7 +750,10 @@ def pat_XLSP(G):
 # The feet turn under each body; `Plan._feet_apart` keeps the partners' feet clear. (Each right foot placed 15 cm out to
 # its own right, between the other's feet, swept into the partner's feet as the couple turned on a foot planted for up
 # to a beat: 633 frames of feet within 8 cm before the feet pass and 99 after, against 563 and 4.)
-WHIP_D, WHIP_RL, WHIP_PSI = 0.34, 0.12, 35.0
+# (round 17, human interventions 18: "the partners should still be pulling away from each other". At 0.34 the chests touched,
+# a median 0.0 cm apart and up to 2.9 cm in; at 0.42, with both leaning back from the other in the closed turn (`dance.py`),
+# they are about 11 cm apart. Wider than that, his right arm was at its full reach round her to her shoulder blade)
+WHIP_D, WHIP_RL, WHIP_PSI = 0.42, 0.12, 35.0
 WHIP_EXIT_BACK, WHIP_EXIT_FALL = 5.5, 0.6   # (from this count, over this many, back on her line)
 WHIP_STANCE_ROOM_M = 0.30     # his feet apart on 3 to 5: the relaxing doesn't widen them past this
 WHIP_OFF_END, WHIP_EXIT_WIDE_M = 5.0, 0.04   # the way out on 5: the offset in their facings held to this count; her path
@@ -797,8 +800,13 @@ WHIP_RELAX_STEPS_CROSS = (0.06, 0.04, 0.03, 0.02, 0.02)
 # and her walk-in step of 2 tried this much further on and to her left (in her frame as it lands; m), kept where her right foot
 # then stays on her right of her left and nothing between them is worse
 WHIP_ENTRY_TRIES = ((0.0, 0.16), (0.05, 0.10), (0.0, 0.20), (0.03, 0.14), (0.08, 0.14), (0.0, 0.10), (0.05, 0.05))
-# (and where it takes either one's hips down to reach a foot, no more than this further than before: round 16, her hips
-# down 15 cm at 2 without it, against round 14's 8.3, and 7.0 in rotation 1's whip, against 4.2, with 6.5 in the plan allowed)
+# (and no deeper hips for it. Round 16 compared the deepest the plan's reach took her hips over the turn, before and after; that
+# was her trailing right foot at 2.25, which her toe-off reaches anyway, so the moved step's own reach as it landed, 30 to 45
+# cm from her hip, never showed, and her pelvis dipped up to 8.7 cm at 2 in 10 whips of 11. Round 17: her hips go toward the
+# moved step from 1.5 until she is over it by 2.5, at most WHIP_ENTRY_SHIFT_M, and the step's own reach as it lands, with
+# them there, may take her hips no more than WHIP_ENTRY_LAND_M further down than before; his reach over the turn no more
+# than WHIP_ENTRY_DROP_M)
+WHIP_ENTRY_LAND_M, WHIP_ENTRY_SHIFT_M, WHIP_ENTRY_SHIFT_FROM, WHIP_ENTRY_SHIFT_UNTIL = 0.005, 0.20, 1.5, 2.5
 WHIP_ENTRY_DROP_M = 0.01
 WHIP_STEPS = {("lead", "3"): (0.0, 0.08), ("lead", "&3"): (0.0, -0.13), ("lead", "4"): (0.0, 0.08),
               ("follow", "3"): (0.0, -0.19), ("follow", "&3"): (0.0, 0.09), ("follow", "4"): (0.0, -0.19)}
@@ -2162,6 +2170,11 @@ class Plan:
                     fk_restore(k, st)
             self._whip_keys = {id(self.tracks[nm].feet[F][i]) for nm, F, i in saved["settled"]}
             self.whip_wide = saved["whip_wide"]
+            for nm, lst in saved.get("sway_delta", {}).items():
+                tr_ = self.tracks[nm]
+                tr_.sway.v = tr_.sway.v.copy()
+                for di_, dv_ in lst:
+                    tr_.sway.v[np.asarray(di_, int)] += np.asarray(dv_, float)
             self._body_memo = {}
             self.log.append(f"footwork restored from {path.name}")
             return
@@ -2174,7 +2187,9 @@ class Plan:
         if use:
             where = {id(k): (nm, F, i) for nm, tr in self.tracks.items() for F in "LR" for i, k in enumerate(tr.feet[F])}
             saved = {"keys": {(nm, F): [fk_state(k) for k in tr.feet[F]] for nm, tr in self.tracks.items() for F in "LR"},
-                     "settled": [where[i] for i in self._whip_keys if i in where], "whip_wide": self.whip_wide}
+                     "settled": [where[i] for i in self._whip_keys if i in where], "whip_wide": self.whip_wide,
+                     "sway_delta": {nm: [(np.asarray(a).tolist(), np.asarray(b).tolist()) for a, b in lst]
+                                    for nm, lst in getattr(self, "_sway_delta", {}).items()}}
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{os.getpid()}.tmp")
             tmp.write_bytes(pickle.dumps(saved, protocol=4))
@@ -2448,6 +2463,7 @@ class Plan:
         the whip is danced; `_feet_apart` then keeps them from touching."""
         self._whip_keys, self._whip_triple, self._body_memo = set(), set(), {}
         self.whip_wide = []
+        self._sway_delta = {}
         tasks = []
         for fo in self.tracks.values():
             if fo.role != "follow":
@@ -2493,7 +2509,10 @@ class Plan:
                         before = {(nm, F, i): fk_state(k) for nm in names for F in "LR"
                                   for i, k in enumerate(self.tracks[nm].feet[F])}
                         settled0, wide0 = set(self._whip_keys), len(self.whip_wide)
+                        sw_before = fo.sway.v.copy()
                         self._whip_one(fo, ld, b0)
+                        dsw_ = np.nonzero(np.any(fo.sway.v != sw_before, axis=1))[0]
+                        dsw = (fo.name, dsw_, fo.sway.v[dsw_] - sw_before[dsw_])
                         changed, added = {}, []
                         for nm in names:
                             for F in "LR":
@@ -2504,7 +2523,7 @@ class Plan:
                                     if id(k) in self._whip_keys and id(k) not in settled0:
                                         added.append((nm, F, i))
                         with os.fdopen(w, "wb") as fh:
-                            pickle.dump((changed, added, self.whip_wide[wide0:]), fh, protocol=4)
+                            pickle.dump((changed, added, self.whip_wide[wide0:], dsw), fh, protocol=4)
                         code = 0
                     except BaseException:
                         traceback.print_exc()
@@ -2529,9 +2548,15 @@ class Plan:
                         os.kill(p_, signal.SIGTERM)
                         os.waitpid(p_, 0)
                     raise RuntimeError(f"whip search failed: {tasks[j][0].name} beat {tasks[j][2]} (status {status})")
-                changed, added, wide[j] = pickle.loads(bytes(buf))
+                changed, added, wide[j], dsw = pickle.loads(bytes(buf))
                 for (nm, F, i), st in changed.items():
                     fk_restore(self.tracks[nm].feet[F][i], st)
+                if len(dsw[1]):
+                    tr_ = self.tracks[dsw[0]]
+                    tr_.sway.v = tr_.sway.v.copy()
+                    tr_.sway.v[dsw[1]] += dsw[2]
+                    self._sway_delta.setdefault(dsw[0], []).append((dsw[1], dsw[2]))
+                    self._body_memo = {}
                 for nm, F, i in added:
                     self._whip_keys.add(id(self.tracks[nm].feet[F][i]))
                 done.add(j)
@@ -2674,17 +2699,37 @@ class Plan:
             # (and how far either one's reach takes the hips down over the turn)
             return (self._whip_crossed(fo, b0), max(self._legs_into(fo, ld, t) for t in tl), self._whip_score(fo, ld, b0),
                     max(self._lead_reach_drop(fo, t) for t in tl), max(self._lead_reach_drop(ld, t) for t in tl))
-        drop_ok = lambda st, base: st[3] <= base[3] + WHIP_ENTRY_DROP_M and st[4] <= base[4] + WHIP_ENTRY_DROP_M
+        land = lambda: max(self._foot_drop(fo, "L", k2, t) for t in np.arange(k2.t - 0.2, k2.t + 0.35, 1.0 / 60.0))
+        land0 = land()
+        drop_ok = lambda st, base: st[4] <= base[4] + WHIP_ENTRY_DROP_M and land() <= max(land0, -0.01) + WHIP_ENTRY_LAND_M
         base = state()
         if base[0][0] == 0:
             return
         y2 = float(fo.yaw(k2.t)[0])
-        best = (base, [(k, k.pos.copy(), k.bow) for k in keys])
+        best = (base, [(k, k.pos.copy(), k.bow) for k in keys], np.zeros(2))
         p2 = k2.pos.copy()
+        sw0 = fo.sway.v.copy()
+        tg_ = fo.sway.t0 + fo.sway.dt * np.arange(len(sw0))
+        t_d = max(self.T(b0 + WHIP_ENTRY_SHIFT_UNTIL - 1), k2.t + 0.25)
+        ta_ = self.T(b0 + WHIP_ENTRY_SHIFT_FROM - 1)
+        g_ = np.clip((tg_ - ta_) / max(k2.t - 0.02 - ta_, 0.05), 0.0, 1.0)
+        h_ = np.clip((t_d - tg_) / (t_d - k2.t - 0.10), 0.0, 1.0)
+        gw_ = np.minimum(g_ * g_ * (3 - 2 * g_), h_ * h_ * (3 - 2 * h_))
+        def shift(mv):
+            # (her hips toward the moved step as it lands and until she is over it: the sway, `_sway`, is set before
+            # the whips' search, so a step moved here took her hips down to reach it instead; round 17)
+            m_ = np.asarray(mv, float)
+            n_ = float(np.linalg.norm(m_))
+            if n_ > WHIP_ENTRY_SHIFT_M:
+                m_ = m_ * (WHIP_ENTRY_SHIFT_M / n_)
+            fo.sway.v = sw0 + gw_[:, None] * m_[None, :]
+            self._body_memo = {}
         for f_, l_ in WHIP_ENTRY_TRIES:
             for k, p_, bw_ in best[1]:
                 k.pos, k.bow = p_.copy(), bw_
-            k2.pos = p2 + f_ * fwd_of(y2) + l_ * left_of(y2)
+            mv_ = f_ * fwd_of(y2) + l_ * left_of(y2)
+            k2.pos = p2 + mv_
+            shift(mv_)
             self._whip_relax(fo, ld, b0)
             self._whip_bows(fo, ld, b0)
             st = state()
@@ -2692,9 +2737,13 @@ class Plan:
                   min(st[2][1], st[2][2]) >= min(base[2][1], base[2][2]) - 0.05 and st[2][0] <= base[2][0] and
                   st[2][3] <= base[2][3] + 1 and drop_ok(st, base))
             if ok:
-                best = (st, [(k, k.pos.copy(), k.bow) for k in keys])
+                best = (st, [(k, k.pos.copy(), k.bow) for k in keys], mv_)
         for k, p_, bw_ in best[1]:
             k.pos, k.bow = p_.copy(), bw_
+        shift(best[2])
+        di_ = np.nonzero(np.any(fo.sway.v != sw0, axis=1))[0]
+        if len(di_):
+            self.__dict__.setdefault("_sway_delta", {}).setdefault(fo.name, []).append((di_, fo.sway.v[di_] - sw0[di_]))
 
 
     def _body_at(self, tr, t):
@@ -2970,6 +3019,18 @@ class Plan:
                 bs += min(hr, hl) < sr < max(hr, hl)
                 nb += 1
         return n_close, bh / max(nb, 1), bs / max(nb, 1), n_reach
+
+    def _foot_drop(self, tr, F, k, t):
+        """How far one foot's key k would take the hips down at t for the leg to reach it (m; below 0, the room left), as
+        `_lead_reach_drop` has it for a standing foot, and as the foot comes to land."""
+        d_ = self.dims[tr.person]
+        kL, hz = WHIP_LEG_REACH * d_["leg"], d_["hips_z"] - WHIP_HIP_JOINT_M
+        sg = 0.09 if F == "L" else -0.09
+        tb = max(float(t), float(k.t))
+        pe, le = self._body_at(tr, tb)
+        dxy = float(np.linalg.norm(pe + sg * le - tr.foot_seg(F, tb)[0]))
+        dr = hz - 0.08 - math.sqrt(max(kL * kL - dxy * dxy, 0.0))
+        return dr * (smoother((t - k.t + 0.20) / 0.20) if t < k.t else 1.0)
 
     def _lead_reach_drop(self, ld, t):
         """How far a foot he is standing on would take his hips down at t, for his leg to reach it (m), as

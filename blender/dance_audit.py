@@ -1156,3 +1156,104 @@ def summarize_pelvis_drop(rows):
             res[p][role] = {"n": len(v), "median_m": round(float(np.median(v)), 3), "max_m": round(float(max(v)), 3),
                             "worst": f"beat {w['b0']} {w['dancer']} count {w['at']}"}
     return res
+
+
+# the shoulders' range (round 17, human interventions 18: "the follow overrotating in a way that would result in a
+# dislocated shoulder"). Each upper arm against the chest (the rig's Spine2: its rest shoulder line and hips-to-neck axis
+# carried by the bone), from the solved shoulder, elbow and wrist (the bone heads):
+#   elev    the upper arm from hanging (0) to straight up (180)
+#   behind  its angle behind the chest's coronal plane, past the side line (horizontal abduction or extension)
+#   twist   humeral rotation, swing-twist from neutral (hanging, forearm forward; + external), with the elbow bent over
+#           30 degrees and the arm below 140 of elevation (near overhead the decomposition is unreliable)
+# Limits (the coordinator's, human interventions 18): behind 40 at mid elevation, 55 with the arm low (under 45), 25
+# overhead (over 150); external rotation 100, internal 90. For comparison, the AAOS normal ranges are 50 of extension,
+# 90 of external and 70 of internal rotation (at 90 of abduction); dancers' ranges run a little wider.
+SHOULDER_BEHIND = ((45.0, 55.0), (150.0, 40.0), (181.0, 25.0))     # (elevation up to, limit)
+SHOULDER_ER, SHOULDER_IR = 100.0, 90.0
+
+
+def _rodrigues(a, b):
+    v = np.cross(a, b); c = np.sum(a * b, -1); s = np.linalg.norm(v, axis=-1)
+    K = np.zeros(v.shape[:-1] + (3, 3))
+    K[..., 0, 1], K[..., 0, 2], K[..., 1, 2] = -v[..., 2], v[..., 1], -v[..., 0]
+    K[..., 1, 0], K[..., 2, 0], K[..., 2, 1] = v[..., 2], -v[..., 1], v[..., 0]
+    f = np.where(s > 1e-6, (1 - c) / np.maximum(s, 1e-9) ** 2, 0.5)
+    return np.eye(3) + K + K @ K * f[..., None, None]
+
+
+def shoulder_angles(k, chest):
+    """Per frame and arm: elev, behind, twist, flex (degrees) from keypoints k (n x 18 x 3) and chest axes (n x 3 x 3:
+    up, right, forward)."""
+    up, right, fwd = chest[:, 0], chest[:, 1], chest[:, 2]
+    nz = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+    out = {}
+    for side, (s, e, w, lat) in {"R": (2, 3, 4, right), "L": (5, 6, 7, -right)}.items():
+        u = nz(k[:, e] - k[:, s]); f = nz(k[:, w] - k[:, e])
+        Lc = np.stack([np.sum(u * lat, -1), np.sum(u * fwd, -1), np.sum(u * up, -1)], -1)
+        Fl = np.stack([np.sum(f * lat, -1), np.sum(f * fwd, -1), np.sum(f * up, -1)], -1)
+        elev = np.degrees(np.arccos(np.clip(-Lc[:, 2], -1, 1)))
+        behind = np.degrees(np.arcsin(np.clip(-Lc[:, 1], -1, 1)))
+        flex = 180 - np.degrees(np.arccos(np.clip(np.sum(-u * f, -1), -1, 1)))
+        Rm = _rodrigues(np.tile([0, 0, -1.0], (len(Lc), 1)), Lc)
+        ref = Rm @ np.array([0, 1.0, 0]); lat_ref = Rm @ np.array([1.0, 0, 0])
+        fp = Fl - np.sum(Fl * Lc, -1, keepdims=True) * Lc
+        twist = np.degrees(np.arctan2(np.sum(fp * lat_ref, -1), np.sum(fp * ref, -1)))
+        twist[(flex < 30) | (elev > 140)] = np.nan
+        out[side] = dict(elev=elev, behind=behind, twist=twist, flex=flex)
+    return out
+
+
+def shoulder_rom(P, kp, chest, frames, fps, t0=None, t1=None):
+    """Every dancer's arms over the span against the limits, by pattern and role: (summary, worst rows)."""
+    tf = np.asarray(frames, float) / fps
+    bt = np.array([P.grid.beat_at(x) for x in tf])
+    lab = {}
+    for c in P.couples:
+        for ins in c.instances:
+            cnt = bt - ins["b0"] + 1
+            m = (cnt >= 1.0) & (cnt <= ins["n"])
+            for role in ("lead", "follow"):
+                nm = ins[role]
+                if nm in kp:
+                    L_ = lab.setdefault(nm, [("-", 0, 0.0)] * len(tf))
+                    for i in np.nonzero(m)[0]:
+                        L_[i] = (ins["name"], ins["b0"], round(float(cnt[i]), 2))
+    summ, worst = {}, []
+    for nm, k in kp.items():
+        if nm not in chest or not nm.startswith(("lead", "follow")):
+            continue
+        role = "lead" if nm.startswith("lead") else "follow"
+        A = shoulder_angles(np.asarray(k, float), np.asarray(chest[nm], float))
+        L_ = lab.get(nm, [("-", 0, 0.0)] * len(tf))
+        for side, a in A.items():
+            for i in range(len(tf)):
+                e, b, tw = float(a["elev"][i]), float(a["behind"][i]), float(a["twist"][i])
+                lim = next(l for top, l in SHOULDER_BEHIND if e <= top)
+                why = []
+                if b > lim:
+                    why.append("behind")
+                if tw == tw and tw > SHOULDER_ER:
+                    why.append("ER")
+                if tw == tw and tw < -SHOULDER_IR:
+                    why.append("IR")
+                pat = L_[i][0]
+                S = summ.setdefault(f"{role} {pat} {side}", {"arm_frames": 0, "over": 0, "behind_max": -90.0,
+                                                               "behind_over_limit_max": -999.0, "er_max": None, "ir_max": None,
+                                                               "worst": ""})
+                S["arm_frames"] += 1
+                S["behind_max"] = max(S["behind_max"], round(b, 1))
+                S["behind_over_limit_max"] = max(S["behind_over_limit_max"], round(b - lim, 1))
+                if tw == tw:
+                    S["er_max"] = round(max(S["er_max"] if S["er_max"] is not None else -999, tw), 1)
+                    S["ir_max"] = round(max(S["ir_max"] if S["ir_max"] is not None else -999, -tw), 1)
+                if why:
+                    S["over"] += 1
+                    worst.append((round(b - lim, 1), nm, side, int(frames[i]), pat, L_[i][1], L_[i][2], round(e), round(b),
+                                  None if tw != tw else round(tw), round(float(a["flex"][i])), ",".join(why)))
+                    if not S["worst"] or b - lim > S.get("_w", -999):
+                        S["_w"] = b - lim
+                        S["worst"] = f"{nm} {side} frame {int(frames[i])} ({pat} beat {L_[i][1]} count {L_[i][2]}): elev {e:.0f} behind {b:.0f} twist {'-' if tw != tw else round(tw)} ({','.join(why)})"
+    for S in summ.values():
+        S.pop("_w", None)
+    worst.sort(reverse=True)
+    return summ, worst[:12]

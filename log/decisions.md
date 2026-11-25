@@ -630,3 +630,26 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Sixteenth round"); production lo
     rotation 1 (2.0 cm); feet between (his 81% back to 84); the leads' side pass (7 frames); hand jumps (28); her own head;
     the hold in chorus 1; the leads' vertical moves (1.24 m/s).
 - **The agent's answers to the subagent's open questions 47–51** are in production log 26.
+
+## 28. 2026-11-24 — M3 dance, seventeenth round: the whip's closed position opened, pulling away; the shoulders inside their range; his forearm in her back and her arm in the tuck turn sent back (agent, from decisions 27 and human interventions 18; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Seventeenth round"); production log 27.
+- **The subagent's proposals 83–87 are accepted.**
+  - **83, the closed position opened** (human interventions 18): pelvis to pelvis 0.32 → 0.40 m, the chests 0.0 → 10.7 cm
+    apart at the median, each leaning back from the other (+6.3° hers, +5.6° his), the joined hands between them. Whether
+    it reads open enough is the human's to judge on the video.
+  - **84, `shoulder_rom`, a standing check of every arm,** and the arms kept inside it: 1,234 → 176 arm-frames over. Her
+    held arm in the whip 535 → 6.
+  - **85, her hips go with her moved walk-in step:** the whip's dip at 2 back within round 15's + 1 cm in 8 of 11 whips,
+    the rest within 0.7 cm (accepted: leaning back lowers her head about 1 cm).
+  - **86, `whip_hold`, a standing check of the closed hold.**
+  - **87, her hand on his arm** kept out of it: rotation 1's 2.0 → −0.1 cm.
+- **Sent back for the next round:**
+  - **His forearm in her back:** up to 8.4 cm in (10.7 by the capsules), median 2.7 cm in verse 1. His hand comes less far
+    round her and his elbow out and up, so the forearm rests within about 1 cm.
+  - **Her held arm in the tuck turn:** 117 arm-frames over, up to 71° behind her side line at 4.5 to 5. Out whatever the
+    turn's timing; his hand over her head first (his reach, or a short step in on 4).
+  - **The wider hold's regressions,** in order: legs through in the whips 8 → 17, elbow jumps 0 → 4, partners' feet 0 → 2,
+    hand jumps 28 → 36, knee jumps 74 → 89.
+- **The agent's answers to the subagent's open questions 52–56** are in production log 27. Open question 47 (the tuck
+  turn on time or late) is still the human's.

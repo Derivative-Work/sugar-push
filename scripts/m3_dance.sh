@@ -1,14 +1,15 @@
 #!/bin/bash
-# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 16 (the
+# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 17 (the
 # leads signal first, readable by the count before, unhurried hands, under the arm with room, no snaps, no lunge, a
 # right side pass under the arm, nothing through the bodies, the whip's offset hold and its triple stepped round
 # the couple, the knees, hips and raised elbows planned over the span, no leg through the dancer's own, the tuck turn
 # on 4 with its right foot of 5 under her, the hips' sway unhurried, a pivot foot lifting from where it turned, her feet
-# uncrossed into the whip; human interventions 10 to 14 and 17, decisions 16 to 26):
+# uncrossed into the whip without a dip at 2, the whip's closed position open with each leaning back, the shoulders kept in
+# their range; human interventions 10 to 14, 17 and 18, decisions 16 to 27):
 # every solve, render and post step, in order. Three spans: verse 1 (bars 5.1-14.3, the Follow and Lead 1), the first rotation (14.3-19.1)
 # and chorus 1 (bars 19-24). The footwork is computed once, the whips in parallel (cached in cache/dance_plan/ by a hash of the code and config), and the spans and post steps run at once. renders/ is git-ignored and regenerable; the first pass's
 # previews are kept in renders/m3/dance_v1_previews/ (copied before this ran) for the side-by-side, round 2's data and
-# previews in renders/m3/dance_round2/, round 3's to 15's in renders/m3/dance_round3/ to dance_round15/ (round 15 is
+# previews in renders/m3/dance_round2/, round 3's to 16's in renders/m3/dance_round3/ to dance_round16/ (round 16 is
 # review/m3_dance_signals.png's "before").
 set -e
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
