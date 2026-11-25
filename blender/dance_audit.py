@@ -1163,13 +1163,20 @@ def summarize_pelvis_drop(rows):
 # carried by the bone), from the solved shoulder, elbow and wrist (the bone heads):
 #   elev    the upper arm from hanging (0) to straight up (180)
 #   behind  its angle behind the chest's coronal plane, past the side line (horizontal abduction or extension)
-#   twist   humeral rotation, swing-twist from neutral (hanging, forearm forward; + external), with the elbow bent over
-#           30 degrees and the arm below 140 of elevation (near overhead the decomposition is unreliable)
+#   twist   humeral rotation, swing-twist from neutral (+ external), with the elbow bent over 30 degrees: below 110 of
+#           elevation from the arm hanging with the forearm forward; above 130 from the arm straight up, raised there in
+#           the scapular plane (30 degrees in front of the side) without turning, which leaves the forearm pointing
+#           forward and 60 degrees in toward the head (round 18, decisions 28: from hanging, the reference swings round
+#           with the plane the arm is raised in, by twice its angle, and near overhead a few degrees of it moved the twist
+#           by tens; overhead, neutral depends on the path the arm took up, Codman's paradox, and the scapular plane is
+#           the one arms are usually raised in); between, the two blended
 # Limits (the coordinator's, human interventions 18): behind 40 at mid elevation, 55 with the arm low (under 45), 25
 # overhead (over 150); external rotation 100, internal 90. For comparison, the AAOS normal ranges are 50 of extension,
 # 90 of external and 70 of internal rotation (at 90 of abduction); dancers' ranges run a little wider.
 SHOULDER_BEHIND = ((45.0, 55.0), (150.0, 40.0), (181.0, 25.0))     # (elevation up to, limit)
 SHOULDER_ER, SHOULDER_IR = 100.0, 90.0
+SHOULDER_TWIST_UP = (110.0, 130.0)     # elevations over which the twist's reference goes from hanging to straight up
+SHOULDER_TWIST_PLANE = 30.0            # the plane the arm is taken up in for the neutral overhead, degrees in front of the side
 
 
 def _rodrigues(a, b):
@@ -1179,6 +1186,16 @@ def _rodrigues(a, b):
     K[..., 1, 0], K[..., 2, 0], K[..., 2, 1] = v[..., 2], -v[..., 1], v[..., 0]
     f = np.where(s > 1e-6, (1 - c) / np.maximum(s, 1e-9) ** 2, 0.5)
     return np.eye(3) + K + K @ K * f[..., None, None]
+
+
+def _twist_top():
+    """The forearm's neutral direction with the arm straight up (lateral, forward, up), carried up from hanging (forearm
+    forward) in the plane SHOULDER_TWIST_PLANE degrees in front of the side, without turning."""
+    e, p = np.radians(179.99), np.radians(SHOULDER_TWIST_PLANE)
+    d = np.array([np.sin(e) * np.cos(p), np.sin(e) * np.sin(p), -np.cos(e)])
+    v = _rodrigues(np.array([[0, 0, -1.0]]), d[None])[0] @ np.array([0, 1.0, 0])
+    v[2] = 0.0
+    return v / np.linalg.norm(v)
 
 
 def shoulder_angles(k, chest):
@@ -1197,8 +1214,16 @@ def shoulder_angles(k, chest):
         Rm = _rodrigues(np.tile([0, 0, -1.0], (len(Lc), 1)), Lc)
         ref = Rm @ np.array([0, 1.0, 0]); lat_ref = Rm @ np.array([1.0, 0, 0])
         fp = Fl - np.sum(Fl * Lc, -1, keepdims=True) * Lc
-        twist = np.degrees(np.arctan2(np.sum(fp * lat_ref, -1), np.sum(fp * ref, -1)))
-        twist[(flex < 30) | (elev > 140)] = np.nan
+        tw_h = np.arctan2(np.sum(fp * lat_ref, -1), np.sum(fp * ref, -1))
+        # (from straight up: the neutral there carried up the scapular plane, then the least rotation from straight up
+        # to the arm; external still a turn about the arm's own axis, which overhead takes the forearm toward the head)
+        Ru = _rodrigues(np.tile([0, 0, 1.0], (len(Lc), 1)), Lc)
+        ref_u = Ru @ _TWIST_TOP
+        lat_u = np.cross(Lc, ref_u)
+        tw_u = np.arctan2(np.sum(fp * lat_u, -1), np.sum(fp * ref_u, -1))
+        wu = np.clip((elev - SHOULDER_TWIST_UP[0]) / (SHOULDER_TWIST_UP[1] - SHOULDER_TWIST_UP[0]), 0.0, 1.0)
+        twist = np.degrees(np.arctan2((1 - wu) * np.sin(tw_h) + wu * np.sin(tw_u), (1 - wu) * np.cos(tw_h) + wu * np.cos(tw_u)))
+        twist[flex < 30] = np.nan
         out[side] = dict(elev=elev, behind=behind, twist=twist, flex=flex)
     return out
 
@@ -1257,3 +1282,6 @@ def shoulder_rom(P, kp, chest, frames, fps, t0=None, t1=None):
         S.pop("_w", None)
     worst.sort(reverse=True)
     return summ, worst[:12]
+
+
+_TWIST_TOP = _twist_top()

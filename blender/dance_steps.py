@@ -775,6 +775,12 @@ WHIP_RELAX_STEPS, WHIP_RELAX_MOVE_M, WHIP_RELAX_BETWEEN = (0.04, 0.03, 0.02, 0.0
 OWN_SHIN_M, OWN_CROSS_M, OWN_THIGH_M, OWN_FOOT_M = 0.115, 0.115, 0.165, 0.09   # a dancer's own legs: the room they need
 # (round 15: at 10, 10.5 and 15.5 cm her legs still went through each other in the whip's turn, 50 -> 42 frames)
 OWN_MOVE_M, OWN_STEPS, OWN_ROUNDS = 0.08, (0.04, 0.02), 1
+# her steps from this count of a whip on (her pivot of 5 and her way out) go through the pass for her own legs too, where her
+# legs come within this of each other (shins, a shin and the other thigh, or the thighs), moved at most this far (m; round 18:
+# the pass left the whip's steps alone, and the closed turn's search, which scores her own legs only to 5.2, left her right
+# foot of 6 crossed in front of her left at chorus 1's 88, the shins 4.9 cm through each other for 13 frames as the left
+# went round it)
+WHIP_OUT_OWN_FROM, WHIP_OUT_OWN_NEAR_M, WHIP_OUT_OWN_MOVE_M = 5.0, 0.06, 0.12
 TURN_CARRY_EASE_TUCK = 0.5
 TURN_CARRY_FROM, TURN_CARRY_SPAN, TURN_CARRY_W, TURN_CARRY_EASE = 60.0, 60.0, 0.10, 0.35   # a swing while the body turns (deg, m)
 OWN_FEET_GAP_M, OWN_FEET_MOVE_M, OWN_FEET_PASSES = 0.095, 0.06, 5   # feet beside each other: centre lines this far apart
@@ -2377,11 +2383,15 @@ class Plan:
         if not short.any():
             return
         keys = {}
-        for t in grid[short]:
+        for i_s, t in zip(np.nonzero(short)[0], grid[short]):
             for F in ("L", "R"):
                 k = tr.foot_at(F, t)[5]
+                # (a whip's way-out step only where the legs are really near: moved for the usual room, her anchors went
+                # 2.4 cm deeper and rotation 1's 1.7)
+                if id(k) in self._whip_keys and min(gaps[i_s][0], gaps[i_s][1], gaps[i_s][2]) >= WHIP_OUT_OWN_NEAR_M:
+                    continue
                 # (the whip's steps have had this in their own search, with the partner's feet and the right feet between)
-                if k.kind not in ("tap", "kick", "start") and id(k) not in self._whip_keys:
+                if k.kind not in ("tap", "kick", "start") and (id(k) not in self._whip_keys or self._whip_way_out(tr, k)):
                     keys[id(k)] = (F, k)
         if not keys:
             return
@@ -2440,7 +2450,7 @@ class Plan:
                 p0, best, bp = k.pos.copy(), total(), k.pos.copy()
                 for a_ in range(8):
                     q_ = p0 + st * np.array([math.cos(a_ * math.pi / 4.0), math.sin(a_ * math.pi / 4.0)])
-                    if float(np.linalg.norm(q_ - p00)) > OWN_MOVE_M:
+                    if float(np.linalg.norm(q_ - p00)) > (WHIP_OUT_OWN_MOVE_M if id(k) in self._whip_keys else OWN_MOVE_M):
                         continue
                     k.pos = q_
                     c_ = total()
@@ -2455,6 +2465,16 @@ class Plan:
                         if c_ < best - 1e-5:
                             best, bb = c_, bw
                     k.bow = bb
+
+    def _whip_way_out(self, tr, k):
+        """Her step from WHIP_OUT_OWN_FROM of a whip to the end of its footwork (her pivot of 5 and her way out): the pass
+        for her own legs may still move it."""
+        if tr.role != "follow":
+            return False
+        for b0, name, _n in tr.patterns:
+            if name == "WHIP" and self.T(b0 + WHIP_OUT_OWN_FROM - 1.0) <= k.t <= self.T(b0 + 7.0):
+                return True
+        return False
 
     def _whip_feet(self):
         """The whip's closed turn stepped round the couple (round 11, decisions 22): each step from his 2 and her 2

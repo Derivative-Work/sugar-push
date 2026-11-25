@@ -114,13 +114,18 @@ KNEE_RESID = 12.0             # and how far from that plan a frame's own clearin
 ARCH_Z_TAU_S = 0.05           # the arch's height, low-passed: under the edge of both arms' reach it falls steeply
 SURFACE_TAU_S = 0.08          # a correction onto her back's surface, low-passed in her chest's frame
 WHIP_HANDS_CLEAR_M = 0.28    # and at least this far across the floor from either's torso axis (their fingers; 0.29 in the close hold)
-CLOSED_HAND_ACROSS = 0.12    # his right hand on her back (the whip's closed hold): this far to her left of her spine
+CLOSED_HAND_ACROSS = 0.20    # his right hand on her back (the whip's closed hold): this far to her left of her spine,
+CLOSED_HAND_BEHIND = 0.02    # this far behind it (and 2 cm for each 1 m of hip width), and this far below Spine2's head, before
+CLOSED_HAND_DOWN = 0.03      # it goes to her back's surface. Round 18: at the edge of her left shoulder blade by her side (in
+# the open hold his arm was at its full reach to the middle of her shoulder blade, and his forearm went through her side)
+SHB_HOLD_DEG = 30.0          # his right shoulder blade drawn forward round her in the closed hold, at most (degrees; 18 elsewhere)
 HOLD_LETGO_W = 0.0      # her hand leaves his arm over the whole release (round 17: by 0.24 of the weight, as round 11 had it in
 # the close hold, it came down at 1.14 m/s from the open hold's wider reach)
 HOLD_HAND_KEEP, HOLD_HAND_RISE_M = 0.8, 0.015   # (that push kept from the last frame, and its rise in one)
 HOLD_HAND_DEEP_M = 0.004      # her palm at most this far into his upper arm in the hold, as the audit measures
-CLOSED_HAND_ON_ARM = 0.35     # where her left hand rests along his upper arm in the whip's closed hold (shoulder 0; 0.5 in the
-# close hold. Round 17: in the open hold, halfway down, her elbow jumped 6 cm and her hand 36 cm more often)
+CLOSED_HAND_ON_ARM = 0.45     # where her left hand rests along his upper arm in the whip's closed hold (shoulder 0; 0.5 in the
+# close hold. Round 17: in the open hold, halfway down, her elbow jumped 6 cm and her hand 36 cm more often. Round 18: with his
+# elbow up, at 0.35 her hand came up by her face and jumped 3 to 6 cm as its push off her face came and went)
 LEAD_FREE_CLEAR_EXTRA_M = 0.08  # a lead's free hand keeps this much further from her than free_clear (his fingers)
 OWN_HEAD_CLEAR_M = 0.01       # a forearm or hand at least this clear of the dancer's own head mesh (hair included)
 WHIP_LEAD_DIP_CUT = 0.7      # the share of his dip taken out in the whip's closed turn (he stands taller)
@@ -427,7 +432,7 @@ class Dancer:
             B.orient(f"{s}Foot", Rf)
             B.orient(f"{s}ToeBase", Rt)
             self.state.setdefault("leg", {})[s] = (ank.copy(), pole.copy(), Rf.copy(), Rt.copy())
-        self.state.update(yaw=yaw, f=f, l=l, tw=tw, fr=fr, pel=B.head("Hips"))
+        self.state.update(yaw=yaw, f=f, l=l, tw=tw, fr=fr, pel=B.head("Hips"), shb_max_Right=18.0, shb_max_Left=18.0)
         return self.state
 
     # arms ----------------------------------------------------------------
@@ -530,12 +535,13 @@ class Dancer:
         ah = B.head(f"{side}Arm")
         Lm = self.dims["arm"]
         ratio = (P - ah).length / Lm
-        # a far hand draws the shoulder blade (and the arm) forward toward it, up to 18 degrees
+        # a far hand draws the shoulder blade (and the arm) forward toward it, up to 18 degrees (his right in the whip's
+        # closed hold up to SHB_HOLD_DEG)
         kx = clamp((ratio - 0.72) / 0.22, 0, 1)
         if kx > 0:
             v0, v1 = ah - shb, P - shb
             q = v0.rotation_difference(v1)
-            ang = min(q.angle * 0.5 * kx, math.radians(18))
+            ang = min(q.angle * 0.5 * kx, math.radians(self.state.get(f"shb_max_{side}", 18.0)))
             if q.angle > 1e-4:
                 B.turn(f"{side}Shoulder", Quaternion(q.axis, ang))
         W = P - y * 0.05 - n * 0.018
@@ -1033,7 +1039,10 @@ class Floor:
                 # (round 10, in the offset hold: 12 cm to her left of her spine, nearer her side than round 9's 6.
                 # At her spine, as decisions 20 asked, his forearm went across her back from her left side, a median
                 # 3.9 to 5.7 cm into it; at 12 cm, 2.3 to 2.6)
-                Pl = bk - ff * (0.115 + 0.02 * fd.dims.get("hip_w", 0.2)) + fl * CLOSED_HAND_ACROSS - Z * 0.08
+                # (round 18, the open hold: his arm was at its full reach to 12 cm, 11.5 behind her spine and 8 below, and
+                # his forearm went through her side, up to 8.4 cm; now at the edge of her shoulder blade by her side and
+                # higher, the hand less far round her, the elbow out and up)
+                Pl = bk - ff * (CLOSED_HAND_BEHIND + 0.02 * fd.dims.get("hip_w", 0.2)) + fl * CLOSED_HAND_ACROSS - Z * CLOSED_HAND_DOWN
                 # resting on her back, not in it: the planned point taken to the nearest point of her back's surface
                 # (her mesh, riding her spine), the palm's middle 3 cm off it so the curve of her back doesn't take
                 # the heel of the hand and the fingertips in (round 9: it sat a median 6 to 7 cm in)
@@ -1051,7 +1060,9 @@ class Floor:
                 yl = Z.cross(rd_) + Z * 0.12
                 yl = (yl - nl * yl.dot(nl)).normalized()
                 Sl = ld.body.head("RightArm")
-                poll = Sl - ll * 0.35 - Z * 0.25 + lf * 0.1
+                # (his shoulder blade drawn further forward round her, and his elbow less low: a frame; round 18)
+                ld.state["shb_max_Right"] = 18.0 + (SHB_HOLD_DEG - 18.0) * w
+                poll = Sl - ll * 0.35 - Z * 0.10 + lf * 0.1
                 sh = ld.body.head("RightArm")
                 Pf = sh - ll * 0.06 - Z * 0.07 + lf * 0.02
                 hq_ = self._hold_pq.get((L.follow, "Left"))
@@ -2701,7 +2712,7 @@ class Floor:
         summ, worst = AU.shoulder_rom(self.plan, self.kp, ch, self.frames, self.fps, self.t0, self.t1)
         return {"over": int(sum(v["over"] for v in summ.values())), "per_pattern": summ, "worst": [list(w) for w in worst],
                 "_what": "per arm-frame against the chest (the rig's Spine2): elev from hanging, behind the coronal plane, "
-                         "humeral twist (+ external; elbow bent over 30, elevation under 140); over = behind past "
+                         "humeral twist (+ external; elbow bent over 30; from hanging below 110 of elevation, from straight up above 130, raised in the scapular plane, blended between); over = behind past "
                          "55/40/25 (elevation under 45 / to 150 / over), external rotation past 100 or internal past "
                          "90; worst rows: (over the limit, dancer, side, frame, pattern, b0, count, elev, behind, "
                          "twist, elbow flex, why)"}

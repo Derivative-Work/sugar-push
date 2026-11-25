@@ -653,3 +653,22 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Seventeenth round"); production 
     hand jumps 28 → 36, knee jumps 74 → 89.
 - **The agent's answers to the subagent's open questions 52–56** are in production log 27. Open question 47 (the tuck
   turn on time or late) is still the human's.
+
+## 29. 2026-11-25 — M3 dance, eighteenth round: his forearm out of her back, her way out of the whip clear; his hand back onto her shoulder blade and the tuck turn's arm sent back (agent, from decisions 28; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Eighteenth round"); production log 29.
+- **The subagent's proposals 89 and 90 are accepted.**
+  - **89, her pivot of 5 and her way out of the whip through the own-legs pass:** legs through in the whips 17 → 4.
+  - **90, `shoulder_rom`'s twist overhead from straight up**, as a diagnostic. The gate stays round 17's measure below
+    140° of elevation and the angle behind the side line above it (open question 58).
+- **88, his arm as a frame, is accepted for his shoulder blade, his elbow's pole and her hand on his arm, not for his
+  hand's place.** His forearm went out of her back (deepest 8.4 → 2.8 cm, the capsules 10.7 → 2.9), but his hand now sits
+  at her side, fingers past her outline. The human named the connection as hand-to-back (human interventions 18), so it
+  goes back onto her left shoulder blade, with some of the hold's distance given back and both leans kept.
+- **Sent back for the next round:**
+  - **His hand on her shoulder blade,** forearm resting within about 1.5 cm, chest gap at least about 8 cm, leans kept.
+  - **Her held arm in the tuck turn:** from trial B11 (117 → 72 arm-frames, furthest behind 71 → 51°), on to none over.
+    The human's note outranks the held hand's 1.30 m/s limit by 0.05 and three side-pass frames meanwhile; those are won
+    back after.
+  - **Partners' feet at verse 1's whip at 32** (2 frames, 1.9 cm), if cheap.
+- **Accepted:** knee jumps 88 against 74, the cost of the open hold's longer swings (open question 59).
