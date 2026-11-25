@@ -3054,6 +3054,57 @@ def render_cam(fl, cam, hidden, out, frames=None):
     return time.time() - t0
 
 
+RENDER_THREADS = 2   # threads per render process: 17 processes on Blender's default all-core threads ran the load past 100
+                     # on 24 cores (round 17)
+
+
+def render_parallel(fl, cams, prev_cams, depth, cfg, out, jobs):
+    """The previews and the depth guide rendered by `jobs` separate Blender processes (blender/dance_render.py), each a
+    contiguous share of the span's frames and every camera, from the posed scene saved once. Rendering was most of a
+    span's time, one frame after another on one core while the GPU waited (human interventions 18); the frames are the
+    same as `render_cam`'s. The stills stay in this process."""
+    import subprocess
+    t0 = time.time()
+    R = cfg["render"]
+    blend = out / "_render.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend), copy=True, compress=False, relative_remap=False)
+    colls = {n: d.coll.name for n, d in fl.dancers.items()}
+    tasks = []
+    for k in prev_cams:
+        cam, hid, _ = cams[k]
+        tasks.append(dict(kind="preview", cam=cam.name, out=str(out / "preview" / k), size=R["preview_size"],
+                          samples=R["preview_samples"], hidden=[colls[h] for h in hid]))
+    if depth:
+        cam, hid, _ = cams["side"]
+        tasks.append(dict(kind="depth", cam=cam.name, out=str(out / "guides" / "depth"), size=R["guide_size"],
+                          samples=4, hidden=[colls[h] for h in hid]))
+    fr = list(fl.frames)
+    n = max(1, min(jobs, len(fr)))
+    procs = []
+    for i in range(n):
+        jf = out / f"_render_{i}.json"
+        jf.write_text(json.dumps(dict(cfg=cfg, colls=list(colls.values()), tasks=tasks,
+                                      frames=fr[i * len(fr) // n:(i + 1) * len(fr) // n])))
+        log = open(out / f"_render_{i}.log", "w")
+        procs.append((subprocess.Popen([bpy.app.binary_path, "-b", "--factory-startup", "-t", str(RENDER_THREADS), str(blend), "--python",
+                                        str(HERE / "dance_render.py"), "--", str(jf)],
+                                       stdout=log, stderr=subprocess.STDOUT), log, jf))
+    bad = []
+    for i, (p, log, jf) in enumerate(procs):
+        if p.wait() != 0:
+            bad.append(i)
+        log.close()
+    if bad:
+        raise RuntimeError(f"render_parallel: jobs {bad} failed; see {out}/_render_<i>.log")
+    for i, (p, log, jf) in enumerate(procs):
+        jf.unlink()
+        (out / f"_render_{i}.log").unlink()
+    blend.unlink()
+    dt = time.time() - t0
+    print(f"DANCE render_parallel: {len(fr)} frames x {len(tasks)} renders in {n} processes, {dt:.1f} s", flush=True)
+    return {"render_parallel_s": round(dt, 1), "render_jobs": n}
+
+
 def depth_setup(cfg):
     """Mist pass: near bright, far dark (1 - mist^0.6), as ../ever-present/blender/depth_guide.py draws it."""
     sc = bpy.context.scene
@@ -3151,6 +3202,8 @@ def main():
     ap.add_argument("--out", default="renders/m3/dance")
     ap.add_argument("--no-contacts", action="store_true")
     ap.add_argument("--stills", default=None, help="frames for stills (comma list); default: the contact sheet's")
+    ap.add_argument("--render-jobs", type=int, default=int(os.environ.get("DANCE_RENDER_JOBS", "1")),
+                    help="render the previews and the depth guide in this many Blender processes (render_parallel)")
     a = ap.parse_args(argv)
     cfg = cfg_load()
     world = DS.load_json("config/world.json")
@@ -3204,7 +3257,11 @@ def main():
     if a.cams:
         prev_cams = a.cams.split(",")
     R = cfg["render"]
-    if "preview" in what:
+    par = a.render_jobs > 1 and ("preview" in what or "guides" in what)
+    if par:
+        T.update(render_parallel(fl, cams, prev_cams if "preview" in what else [], "guides" in what, cfg, out,
+                                 a.render_jobs))
+    if "preview" in what and not par:
         render_settings(R["preview_size"], R["preview_samples"])
         for k in prev_cams:
             cam, hid, _ = cams[k]
@@ -3218,7 +3275,7 @@ def main():
             cam, hid, _ = cams[k]
             dt = render_cam(fl, cam, hid, out / "stills" / k, frames=fr)
             T[f"stills_{k}_s"] = round(dt, 1)
-    if "guides" in what:
+    if "guides" in what and not par:
         render_settings(R["guide_size"], 4)
         depth_setup(cfg)
         cam, hid, _ = cams["side"]

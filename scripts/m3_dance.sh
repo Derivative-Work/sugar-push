@@ -31,18 +31,20 @@ BLENDER_PY=$(blender -b --factory-startup --python-expr "import sys; print('BLEN
 DANCE_PLAN_JOBS=$JOBS "$BLENDER_PY" scripts/m3_dance_plan.py cache/dance_plan/sizes.json 2>&1 | tee "$LOGS/plan.log"
 stamp "footwork"
 
-# the three spans at once
+# the three spans at once; each renders its previews and depth guide in several Blender processes (--render-jobs:
+# 10 in all, two threads and about 1.8 GB of the GPU's memory each; 17 took the GPU to 30 of its 32 GB), since a
+# render was mostly CPU work with the GPU waiting
 pids=()
 /usr/bin/time -f "verse1 %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span verse1 \
-    --what solve,preview,stills,guides --cams side,overhead,wide,line \
+    --what solve,preview,stills,guides --render-jobs 5 --cams side,overhead,wide,line \
     --stills 401,421,441,461,481,501,521,541,561,580,600,620,640,660,680,700,720,740,760,780,800,820,840,859,879,899,919,939,959,979,999,1019,1039,1059 \
     > "$LOGS/verse1.log" 2>&1 & pids+=($!)
 /usr/bin/time -f "rotation1 %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span rotation1 \
-    --what solve,preview,stills,guides --cams side,overhead,line,wide \
+    --what solve,preview,stills,guides --render-jobs 2 --cams side,overhead,line,wide \
     --stills 1118,1158,1198,1218,1238,1258,1271,1277,1297,1317,1337,1357,1377,1397,1416 \
     > "$LOGS/rotation1.log" 2>&1 & pids+=($!)
 /usr/bin/time -f "chorus1 %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span chorus1 \
-    --what solve,preview,stills,guides --stills 1436,1456,1476,1496,1516,1536,1676,1696,1716,1736,1756,1776 \
+    --what solve,preview,stills,guides --render-jobs 3 --stills 1436,1456,1476,1496,1516,1536,1676,1696,1716,1736,1756,1776 \
     > "$LOGS/chorus1.log" 2>&1 & pids+=($!)
 wait_all "${pids[@]}"
 stamp "spans"

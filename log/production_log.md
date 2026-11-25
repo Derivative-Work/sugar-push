@@ -4677,3 +4677,25 @@ Made with `scratch/m3_dance/r17/run_strips_r17.sh` and `couple_cam17.py` (a copy
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round17/`.
 - **Full draft:** with proposals 83–87 and open questions 52–56, in `log/drafts/m3_dance_v2.md` ("Seventeenth round").
+
+## 28. 2026-11-24 — M3: the dance's renders split across Blender processes, the full pipeline 898 → 668 s (agent; the human asked why renders ran on the CPU)
+
+- **The question:** the human saw Blender busy on the CPU with the GPU free. Checked: Eevee renders on the RTX 5090 in
+  background mode (OpenGL, NVIDIA 595.99; a test frame). The trials' busy Blender processes are pose solves and footwork
+  searches, which use no GPU. The pipeline's renders are mostly CPU work per frame (posing and deforming 15 figures,
+  uploading them, writing the PNG), done one frame after another in one process per span, with the GPU mostly waiting.
+  Rendering was 575 of verse 1's 668 s in round 16.
+- **The change:** `blender/dance.py` `render_parallel` (`--render-jobs`, or `DANCE_RENDER_JOBS`) saves the posed scene
+  after the solve. `blender/dance_render.py`, run that many times, renders a contiguous share of the frames for every
+  preview camera and the depth guide, as one animation render each. The stills stay in the span's own process.
+  `scripts/m3_dance.sh` passes 5 / 2 / 3 jobs for verse 1 / rotation 1 / chorus 1, each with 2 threads (`RENDER_THREADS`).
+- **Measured, on round 17's code** (`scratch/m3_dance/render_par/`):
+  - rotation 1 alone, 4 jobs: renders 294 → 90 s;
+  - the full pipeline with 17 jobs on Blender's default threads: 898 → 668 s (spans 694 → 461 s). But the load went past
+    100 on 24 cores and the GPU's memory to 30 of 32 GB, so the jobs were cut to 10 with 2 threads each. That setting is
+    first timed by round 18's final run;
+  - **the output:** joints bit-identical in all three spans. Of 8,092 images, 8,014 are pixel-identical to round 17's, and
+    78 differ by one level of 255 in one pixel. A plain one-process rerun is pixel-identical, so the difference comes from
+    rendering the saved and reloaded scene; it is not visible.
+- **Commands:** `bash scripts/m3_dance.sh` (outputs as before, in `renders/m3/dance/`); the test renders in
+  `scratch/m3_dance/render_par/` and `render_par2/`.
