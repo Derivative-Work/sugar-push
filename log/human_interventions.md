@@ -303,3 +303,13 @@ Append-only. Every human action: when, what, and why.
     with round 20.
 - **Done by the agent:** round 19 left as briefed, told to leave nothing running when it ends; the J entry recorded for
   round 20.
+
+## 20. 2026-11-26 — M3 gate: the dance resumed with round 20
+
+- **Note** (verbatim): "keep going"
+- **Read as:** the pause after round 19 (human interventions 19) is over; round 20 goes ahead as planned in decisions 30: the
+  whip's entry rebuilt as a "J" led through the connection, then the tuck turn's costs sent back. No answer yet on open
+  question 47 (the tuck turn on 4 with a brief leg crossing, or late with clean legs) or on the open hold, so round 19's
+  versions stay.
+- **Checked by the agent before starting:** the machine idle (load 0.0, the GPU at the desktop's 311 MB), 166 GB free. The
+  round 15–19 builder ended with the last session, so round 20 is briefed to a new one.
