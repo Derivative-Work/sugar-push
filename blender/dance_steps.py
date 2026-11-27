@@ -2337,12 +2337,14 @@ class Plan:
         self._settle_feet()
 
     def _feet_cache_path(self):
-        """Where this plan's settled footwork is kept: by everything it depends on (this file, the config, the seeds, the
-        timing, the bodies' sizes, the horizon, numpy)."""
+        """Where this plan's settled footwork is kept: by everything it depends on (this file, the config, the seed it
+        reads, the timing, the bodies' sizes, the horizon, numpy). Only the seed entry the plan reads (rng(): "main")
+        is in the key, not the whole of config/seeds.json, so seed names added for other steps (M4 on) don't force a
+        rebuild (M4, from the lead's review of its phase 1)."""
         h = hashlib.sha256()
         h.update(Path(__file__).read_bytes())
-        for rel in ("config/seeds.json", "timing/timing_map.json"):
-            h.update((ROOT / rel).read_bytes())
+        h.update(json.dumps({"main": load_json("config/seeds.json")["main"]}).encode())
+        h.update((ROOT / "timing/timing_map.json").read_bytes())
         sizes = {str(p): {k: float(v) for k, v in d.items() if isinstance(v, (int, float))} for p, d in self.dims.items()}
         h.update(json.dumps([self.cfg, self.world, sizes, self.end_b, np.__version__], sort_keys=True).encode())
         return ROOT / "cache" / "dance_plan" / f"{h.hexdigest()[:24]}.pkl"

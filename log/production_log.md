@@ -6266,3 +6266,376 @@ Made with `scratch/m3_dance/r23/run_strips_r23.sh`, `couple_cam23.py` (a view lo
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round23/`.
 - **Full draft:** with proposals 119–125 and open questions 82–84, in `log/drafts/m3_dance_v2.md` ("Twenty-third round").
+
+## 35. 2026-11-27 — M4: the look test set up, CPU only (built by a subagent, reviewed by the agent; human interventions 21)
+
+- **Checks first:** load 0.7 to 1.3, 34 GB of RAM available, 146 GB free on disk, the GPU at the desktop's 311 MiB, no
+  ComfyUI running. It stayed that way: every run below was CPU-only and under 1.2 GB of RAM.
+- **New files:**
+  - `config/m4_look.json`: the three shots (time ranges, rig span or stand-in, camera), the hidden-dancer rule, the
+    Blender passes, the models, the Follow's description and prompts, the year looks, the stills and video prompts,
+    and the artifact dial.
+  - `scripts/m4_camera.py` (numpy only): each shot's camera path from the accepted rig's joints
+    (`renders/m3/dance_round23/<span>/joints.npz`), the hidden dancers, a framing check and the pose guides (blender/dance_post.py's
+    OpenPose renderer, imported) → `renders/m4/shots/<shot>/camera.npz`, `hidden.json`, `framing.json`,
+    `guides/pose/`; the sheet `renders/m4/review/framing.jpg`.
+  - `blender/m4_shots.py`: one shot in the ballroom (`ballroom.build()` for the year, its scale people off) with the
+    dancers (`dance.add_dancers()` from the accepted span's start), the camera keyed from `camera.npz`. Passes: `depth`
+    (the rig's mist encoding with the hall in it, haze off), `mask` (the Follow's visible silhouette as alpha, everyone
+    and everything else a holdout), `final` (route (a): the ballroom's look, Eevee 64 samples, motion blur, depth of
+    field on the favoured dancer's head). `--dry` sets up and checks; `--settings-only` runs every pass's settings and
+    renders nothing.
+  - `scripts/m4_look.py`: this project's ComfyUI client (upload, queue, wait, fetch, `/free`) and graph builders: FLUX.2
+    [dev] text to image with reference latents, FLUX.2 restyle (start from a render, split sigmas), LTX-2.3 with the
+    union-control IC-LoRA (first frame in place, depth guide, attention mask, last keyframe), LTX-2.3 image to video.
+    Jobs `ref`, `face`, `frames`, `stills`, `b`, `c`, `dial`; `graphs`, `validate`, `prep`; `--dry-run` on every job.
+    Each take's prompt and seed go verbatim to `log/prompts/m4_look.md` as it is queued, and every take to
+    `renders/m4/takes.jsonl`.
+  - `scripts/comfy_schema.py`: dumps ComfyUI's node schemas with ComfyUI's Python in CPU mode, the GPU hidden, no
+    server and no model (`CUDA_VISIBLE_DEVICES= ~/ComfyUI/.venv/bin/python -I scripts/comfy_schema.py
+    cache/comfy_schema.json`: 986 node classes, ComfyUI 0.42.1, 5.7 s, 1.17 GB peak RAM).
+  - `comfy/api/m4/*.api.json`: the six graph shapes with placeholder inputs (`flux_t2i`, `flux_t2i_refs`,
+    `flux_restyle`, `ltx_ic_guide`, `ltx_ic_guide_mask`, `ltx_i2v`).
+  - `scripts/m4_look.sh`: the phase 2 driver, by stage: `check`, `blender`, `ref`, (the pick), `gen`, `review`.
+  - `scripts/m4_review.py`: the per-shot routes side by side with the draft audio, the dial in a row, the contact
+    sheet `review/m4_look.jpg`.
+- **Changed:** `config/seeds.json` gains `m4_ref` (41–46), `m4_face` (41), `m4_frames` (41), `m4_stills` (41–43), `m4_b`
+  (41, 42), `m4_c` (41), `m4_dial` (41). This invalidates the dance's footwork cache (finding below).
+- **Graphs:** built from the node chains of ComfyUI's own templates (Comfy Org, MIT; `comfyui_workflow_templates`
+  0.11.89: `video_ltx2_3_ic_lora`, `video_ltx2_3_i2v`, `image_flux2_fp8`), not from Ever Present or All Systems
+  Operational. The IC-LoRA graph is the template's: `ltx-2.3-22b-distilled-fp8`, the IC-LoRA through
+  `LoraLoaderModelOnly` and `GetICLoRAParameters` into `LTXVAddGuide`, the first frame through
+  `LTXVImgToVideoInplace`, KSampler 8 steps, CFG 1, euler_ancestral, linear_quadratic, single stage at 1280×704,
+  `LTXVCropGuides`, tiled decode. Route (c) uses the same checkpoint and sampler without the LoRA and guide, plus the
+  i2v template's `LTXVPreprocess` (18), so the two routes differ only in the guide. Installed custom nodes:
+  ComfyUI-LTXVideo, ComfyUI-KJNodes, ComfyUI-VideoHelperSuite; the graphs use core nodes only.
+- **Commands run (all CPU):**
+  - `.venv/bin/python -I scripts/m4_camera.py --pose --sheet` (0.6 s, 93 MB): cameras, framing and 315 pose-guide frames.
+  - `blender -b --factory-startup --python blender/m4_shots.py -- --shot <S> --dry` for each shot (25 to 43 s,
+    0.98 to 1.08 GB): the solved joints match round 23's `joints.npz` exactly over each window (max deviation 0.0 m
+    for the Follow and her lead in all three) and the keyed camera matches `camera.npz` (0.0).
+  - `blender ... --shot S6.3 --settings-only` (32 s, 0.98 GB): the depth, mask and final passes set up without error
+    (1280×704; 4, 4 and 64 samples; BW, RGBA and RGB; motion blur only in the final). Run against the committed
+    `config/seeds.json` so the footwork cache applied, then the M4 seeds put back (finding below).
+  - `.venv/bin/python -I scripts/m4_look.py graphs`, `validate`, and every job with `--dry-run`: all graphs valid
+    against the schema dump (every class present, every required input given, every link to an output of the right
+    type, every model file installed). The filled prompts are in `renders/m4/dry/*.api.json`.
+  - `scripts/m4_review.py --dry-run`, and one side by side for real into the scratchpad (three grey panels and the
+    draft's audio: 1920×352, 2.67 s); `bash -n scripts/m4_look.sh`.
+- **Outputs (git-ignored, 9.7 MB):** `renders/m4/shots/<shot>/` (camera, hidden, framing, pose guides),
+  `renders/m4/review/framing.jpg`, `renders/m4/dry/`, `renders/m4/logs/`, `cache/comfy_schema.json`. Nothing left
+  running.
+
+### The three shots
+
+| Shot | Year | Shot's time (song) | Rig source | Frames rendered | Camera |
+| --- | --- | --- | --- | --- | --- |
+| S2.2 "Clean sugar push, mid-shot" | 2015 | 17.357–20.678 s (99 frames) | verse1: the Follow and Lead 1's sugar push at beat 26, designed for this shot | 521–625 (105 = 8×13+1) | mid-shot, 50 mm, 3.2 m, 25° round toward his back so her face reads, chest height, tracking the couple |
+| S6.3 "Sugar push; the lead's face drifts on the turn" | 2025 | 112.003–114.674 s (80) | **stand-in:** S4.1, chorus 1's first sugar push (beat 72, 47.88 s), the same line one chorus earlier, the Follow and Lead 2 | 1436–1516 (81) | mid two-shot over her shoulder onto his face, 50 mm, 3.0 m, 30° |
+| S8.4 "The Follow, the only stable figure, mid-turn" | 2026 | 161.679–165.724 s (122) | **stand-in:** chorus 1's tuck turn (beat 84, 55.85 s), the Follow and Lead 2, the class dancing behind | 1676–1804 (129) | medium-wide, full figures, 36 mm, 4.0 m, 30° round toward his back, tracking her (reframed after the lead's review, below) |
+
+- The shots' lengths are the timing map's (2.67 to 4.05 s, not 2.6 s each); the windows are padded to LTX's 8k+1
+  frames and the edit trims them.
+- **Why stand-ins:** the rig's accepted dance is bars 5–24. Chorus 2 would need rotation 2 and a designed
+  `main_seg2` (without one the Follow's patterns there are drawn at random) and a new footwork build over 19 unreviewed
+  bars; verse 4 has nothing. A look test compares routes, not choreography. The solve starts where the accepted span
+  starts (frame-to-frame filters carry state), so the windows' poses are round 23's exactly.
+- **Hidden** (a crew clearing the foreground, as the rig's side camera does): anyone with a joint in frame nearer the
+  camera than the couple by over 0.6 m, or within 1.2 m of the lens. S2.2: lane 2's couple; S6.3: one follow; S8.4:
+  lanes 0 and 1.
+- **Framing** (`framing.json`): heads 40–140 px from the top in the two mid-shots, feet out of frame as a mid-shot
+  should be, hands in frame throughout; S8.4 full figures, feet 590–620 px of 704. A first pass at 40 mm left a
+  third of the frame above their heads, and at 15° the S8.4 class bunched to one side of her; both retuned.
+- **Review audio:** each shot's own time in the draft. The stand-ins start on a beat as the shots do, so the steps
+  land on the shot's beats (S8.4's dance count 1 falls on the music's 3, as the shot starts on bar 61.3).
+
+### Prompts drafted (all in `config/m4_look.json`; written verbatim to `log/prompts/m4_look.md` when used)
+
+- **The Follow's reference** (FLUX.2 [dev], 1152×1728, six seeds, one picked): a full-length woman of about 45 in front
+  of a plain warm-grey backdrop, matched to fig 17 as cast (decisions 12–13; looked at in the round 23 stills): average
+  height, medium, slightly full build, fair skin, long straight dark-brown hair, a fitted navy long-sleeved shirt,
+  mid-blue straight jeans, navy sneakers with white soles. "An original, fictional person … does not resemble any
+  celebrity, actor or known dancer"; no jewellery, text, logos or brand marks. Then a head-and-shoulders of the picked
+  woman (her face at a usable size), made with the pick as its reference.
+- **Route (b) keyframes:** the Blender final-look frame restyled into a photograph (the render as image 1 and the
+  starting latent at denoise 0.8; the Follow's reference and face as images 2 and 3), "keep image 1's camera, framing,
+  room layout … every person in exactly the same pose and position".
+- **Route (c) stills:** per shot, the scene from words alone with the Follow's references, three seeds.
+- **Video prompts (b) and (c), the same text per shot:** each describes the move along one line and carries the
+  brief's slot sentence: "West Coast Swing in a slot: she walks straight past him and back along one line on the
+  floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line".
+  The year's hall look follows (warm tungsten 2015; dead bulbs and cold LEDs 2025; cold blue-grey 2026), then the
+  dial's line.
+- No band, album or song names, no real people, labels not logos, no children, nothing that reads as a wound; FLUX.2
+  takes no negative prompt, so the guardrails are written into every FLUX prompt.
+
+### The artifact dial (route (b), on S6.3, one seed, one set of inputs, so only the dial moves)
+
+| Setting | Shots | Depth guide strength | Guide off the Follow (attention mask) | First frame | Last keyframe | Lead at the end | Prompt adds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2015 | S1–S4 | 1.0 | 1.0 (no mask) | 1.0 | 1.0 | the same man | everyone keeps the same face and clothes |
+| 2019–2025 | S5 | 0.85 | 0.7 | 1.0 | none | — | joined fingers soften and blur together |
+| 2025 | S6 | 0.7 | 0.45 | 0.85 | 0.6 | a different man (restyled keyframe) | his face becomes another man's as he turns; hers stays |
+| 2026 melt | S8 | 0.55 | 0.2 | 0.7 | 0.5 | a different man | every face the same, hands merge, the floor ripples; she alone stays sharp |
+
+- **The Follow held:** the attention mask is 1 on her silhouette (Blender's mask pass) and the "off her" value
+  elsewhere, multiplied by the guide's strength (`LTXVAddGuide`'s optional pixel-space mask), so the guide lets go of
+  the leads and the class before it lets go of her.
+- **The drift placed:** from 2025 the last keyframe is restyled with the lead as "a different man … with a different
+  face and short fair hair", so the face change lands inside the shot, where the shot list puts it, instead of
+  wherever the model drifts.
+- The route comparison runs (b) and (c) at each shot's own year setting (S2.2 2015, S6.3 2025, S8.4 2026 melt).
+
+### Phase 2: the run order, times and memory
+
+| # | Stage (`scripts/m4_look.sh …`) | What | GPU or CPU | Time (estimate) | Peak RAM / VRAM (estimate) |
+| --- | --- | --- | --- | --- | --- |
+| 0 | `check` | refuses to start if the GPU has over 1.5 GB in use, RAM under 30 GB, disk under 40 GB, or a ComfyUI is already on 8188 | — | seconds | — |
+| 1 | `blender` | the footwork cache rebuilt (CPU, 20 processes), cameras and pose guides (CPU), then three Blender processes at once: depth, mask, final for 315 frames | CPU, then GPU (Eevee) | 5 min footwork (CPU); 8–15 min renders (about 1–3 s a final frame at 1280×704, 64 samples, 140 lights; 0.3 s a depth or mask frame) | about 3–4 GB RAM and 2 GB VRAM a process; 12 GB / 6 GB in all |
+| 2 | `ref` | ComfyUI up; six reference seeds (FLUX.2 [dev], 1152×1728); ComfyUI down | GPU | 1 min load + 6 × 50 s ≈ 6 min | ASO's FLUX runs: 35.7 GB RAM, 32 GB VRAM |
+| — | the pick | the agent reviews the six, writes `follow.pick`; the human can overrule at the gate | — | — | — |
+| 3 | `gen` (FLUX) | her face (1), the keyframes (6: three firsts, S2.2 and S6.3 lasts, two swapped lasts), the stills (9) | GPU | 16 × 30–50 s ≈ 10 min | as above |
+| 4 | `gen` (LTX, after `/free`) | route (b): 3 shots × 2 seeds; route (c): 9 stills × 1 seed; the dial: 4 | GPU | 19 takes × 25–45 s + load ≈ 12–15 min | ASO's LTX runs: 37.0 GB RAM (2 GB free), +3 GB swap, 31.9 GB VRAM |
+| 5 | `review` | three side by sides with the draft audio, the dial row, the contact sheet | CPU | 1–2 min | small |
+
+GPU total about 40–50 minutes, an hour with model loads; wall time about 1.5 hours including the pick.
+
+- **Keeping within 38 GB of RAM** (All Systems Operational's settings on this machine, its production log 11 and 46):
+  ComfyUI started with the same command and no extra flags, one job at a time from one client process (its one
+  low-memory kill came from two clients queuing at once), FLUX freed (`/free`) before LTX, ComfyUI stopped after each
+  stage, and never alongside Blender. Added here: the `check` gate, a sampler logging RAM, swap and VRAM every 2 s
+  (`renders/m4/logs/mem_<stage>.log`), and a guard that interrupts the queue and frees the models if available RAM
+  stays under 1 GB for 10 s. If the first LTX run peaks over 36 GB, `M4_COMFY_FLAGS=--disable-pinned-memory` (ComfyUI
+  pins up to 35 GB by default) is the next step (question 4).
+- **Disk:** about 2 GB in all (315 frames × 3 passes of PNG, about 40 MP4s, 25 PNG stills). 146 GB free.
+
+### Review outputs (phase 2)
+
+- `renders/m4/review/<shot>_routes.mp4`: routes (a), (b) and (c) side by side, 640×352 each, captioned, the shot's
+  own length with its time in the draft (`audio/track/sugar-push-draft.wav`).
+- `renders/m4/review/dial.mp4`: the four dial settings in a row, 480×264 each, with S6.3's audio.
+- `review/m4_look.jpg` (in git, as the M3 sheets): the reference takes; per shot three frames of each route; the dial's
+  middle frames. Plus `renders/m4/review/framing.jpg`, the framing check (already made).
+
+### Findings
+
+- **The production log in HEAD has lost entries 1–33.** Commit 0ddfa5f (round 23) replaced `log/production_log.md`
+  (6,001 lines in 938ff2f) with entry 34 alone (268 lines). Entries 8–11 were read here from
+  `git show 938ff2f:log/production_log.md`. Not touched; for the lead to restore (CLAUDE.md: nothing is deleted).
+- **New seed names invalidate the dance's footwork cache.** `dance_steps._feet_cache_path` hashes the whole of
+  `config/seeds.json`, so adding the `m4_*` names forces the footwork to be rebuilt: about 30 min on one core if a
+  solve meets it first, minutes with `scripts/m3_dance_plan.py`'s 20 processes. A settings check that met it was
+  stopped after 3 minutes (no output, nothing written). Phase 2's `blender` stage rebuilds it first, as
+  `scripts/m3_dance.sh` does; the window check proves the rebuilt footwork is the same.
+- **Doubled people in the hall:** the ballroom's scale people include fig 44 (Lead 2, at a table) and fig 17 (the
+  Follow, the 2026 silhouette in the apartment window, from before the recast). `m4_shots.py` builds the hall with
+  its people off; the apartment figure is outside every M4 camera (question 6).
+
+**After the agent's review of the set-up:**
+
+The lead's answers: the stand-ins are fine for the gate, with the review captions saying so; the dial keeps the 2025
+hall at every setting; the agent picks the reference, then stops after `ref` for the lead's check; ComfyUI unpinned
+from the first run; 30 fps kept, with one 24 fps take to compare if route (b) looks bad; the scale people (figs 44 and
+17) and her ring left for M5. The production log was restored in 6b8647b.
+
+- **S8.4 reframed.** Straight off the slot's side (azimuth 0) the class stood stacked behind her: in the depth guide
+  she was a tangle among four or five figures. A scratch search (azimuth −45° to 45°, height 1.45 to 3 m, 4 or 5 m)
+  scored her silhouette (limbs drawn about 13 cm thick from the joints, her torso filled, dilated) against everyone
+  else's but her lead's, per frame. Her silhouette covered by others:
+
+  | Azimuth | Mean cover | Frames over 2% | Others in frame |
+  | --- | --- | --- | --- |
+  | 0° (phase 1) | 26% | 100% | 9.0 |
+  | 15° | 5.9% | 40% | 9.0 |
+  | 25° | 0.5% | 10% | 8.7 |
+  | **30° (taken)** | **0** | **0** | **7.1** |
+  | 35° | 0 | 0 | 3.0 |
+
+  At 30°, 1.45 m, 4.0 m, 36 mm, aim 0.7 m: full figures (her head 92–108 px from the top, feet at 546–582 of 704),
+  her face toward the camera as at S2.2, the class to one side of her and still in frame for the cloned crowd. Hidden:
+  lane 1's couple. Framing sheet: `renders/m4/review/framing.jpg`.
+- **S2.2 kept at 25°:** her silhouette is clear of the class at frames 547–599 at 25° (0 cover; the class behind
+  overlaps the lead, not her); 20° would bring 0.6%, 15° 3.6%.
+- **The footwork cache key** (`blender/dance_steps.py` `_feet_cache_path`): the seed entry the plan reads
+  (`rng()`: `"main"`) instead of the whole of `config/seeds.json`, so seed names added for M4, M5 and on don't force a
+  rebuild. No change to the dance. The key also hashes `dance_steps.py` itself, so this edit forces one rebuild, made
+  at the start of phase 2.
+- **The driver:** ComfyUI starts with `--disable-pinned-memory` by default (`M4_COMFY_FLAGS` overrides); the
+  `blender` stage rebuilds the footwork, then gates on round 23: all three shots set up with `--dry` and the run stops
+  unless the window's joints and the camera match exactly; a memory sampler runs through the Blender renders too.
+- **Review captions:** S6.3's and S8.4's panels and sheet rows say "[dance: chorus 1's sugar push (S4.1) / tuck
+  turn, a stand-in]"; the dial's row says the 2025 hall is at every setting.
+
+
+**M5 items** (from the lead's answers)
+
+- The ballroom's scale people: fig 44 (Lead 2) sits at a table and fig 17 (the Follow) is the 2026 apartment
+  silhouette (`config/ballroom.json` `people`, `exterior`): swap both for figures outside the cast.
+- Her 2015 ring (the motif): composited as a rendered prop, not generated.
+- The rig extended over chorus 2 and verse 4 (S6.3's and S8.4's real choreography).
+
+## 36. 2026-11-27 — M4: the look test's Blender passes and the Follow's reference (built by a subagent, reviewed by the agent; Blender 5.2.5, Eevee; ComfyUI 0.42.1, FLUX.2 [dev]; RTX 5090)
+
+- **Checks first** (`scripts/m4_look.sh check`, 14:07): GPU 311 MiB (desktop only), 34 GB RAM available, 145 GB
+  free; Ration Your RAM's session idle since 14:05 (the lead's "go").
+- **Footwork rebuilt** for the new cache key (`scripts/m4_look.sh blender`, its first step, as `scripts/m3_dance.sh`):
+  752 s on 20 processes (whips 566 s, feet apart 20 s, own legs 140 s) →
+  `cache/dance_plan/7e7ad35c89d288dc49ee4765.pkl`. Longer than the 5 min estimated.
+- **Gate:** all three shots set up with `--dry` from the rebuilt plan: the Follow's and her lead's joints match round
+  23's `joints.npz` exactly over every window (max deviation 0.0 m: S2.2 follow3/lead3, S6.3 and S8.4 follow3/lead2),
+  and the cameras match `camera.npz` (0.0). Solves 23.6–42.6 s.
+- **Renders** (three Blender processes at once, `-t 4`, `blender/m4_shots.py --what depth,mask,final`):
+
+  | Shot | Frames | Depth | Mask | Final (64 samples) | Process peak RSS |
+  | --- | --- | --- | --- | --- | --- |
+  | S2.2 | 521–625 (105) | 25.1 s | 26.6 s | 171.5 s (1.63 s a frame) | 2.6 GB |
+  | S6.3 | 1436–1516 (81) | 18.4 s | 19.1 s | 151.2 s (1.87 s) | 2.6 GB |
+  | S8.4 | 1676–1804 (129) | 35.8 s | 32.0 s | 174.6 s (1.35 s) | 3.1 GB |
+
+  The stage took 1,116 s in all (752 footwork, 52 gate, about 300 renders and `prep`). Memory over the renders
+  (sampled every 2 s, `renders/m4/logs/mem_blender.log`): lowest available RAM 27.9 GB, VRAM peak 8,992 MiB, swap
+  unchanged (8.8 GB, there before). `prep`: `guides/depth.mp4` and three mask videos (weights 0.20, 0.45, 0.70) per
+  shot.
+  → `renders/m4/shots/<shot>/final/`, `guides/depth/`, `guides/mask/`, `guides/*.mp4`; one final and one depth
+  frame per shot side by side: `renders/m4/review/blender_frames.jpg` (S2.2 frame 573, S6.3 1476, S8.4 1740).
+- **Looked at:** the depth guides carry the hall (the stair, tables, chairs, the window) and the class at its
+  distance; S8.4's Follow stands clear of the class in the guide. S8.4's final look is dark (the 2026 hall's cold, dim
+  state at this angle). Lead 2 (fig 44) wears a tie, and the elegant suit gives Lead 1 one too: the `people`
+  descriptions said "no tie" and now say "a dark tie" / "a dark patterned tie" (`config/m4_look.json`), before any
+  prompt that uses them ran.
+- **The Follow's reference** (`scripts/m4_look.sh ref`): ComfyUI started with `--disable-pinned-memory` (log
+  `renders/m4/logs/comfy_ref.log`), six seeds of FLUX.2 [dev] at 1152×1728, 28 steps, euler, guidance 4: 66 s for the
+  first (loading), 57 s each after; the stage 359 s. Memory (`mem_ref.log`): lowest available RAM 31.9 GB (about
+  6 GB in use at the peak; the weights stayed in the file cache instead of pinned memory), VRAM peak 32,025 MiB,
+  swap unchanged, the guard never tripped. ComfyUI stopped afterwards (35 GB available).
+  → `assets/gen/m4/ref/follow_ref_s41.png` … `_s46.png`; sheet `renders/m4/review/follow_refs.jpg`, crops
+  `follow_refs_faces.jpg`, `follow_refs_shoes.jpg`. Prompts and seeds verbatim: `log/prompts/m4_look.md`.
+- **Review of the six** (full size, with face and shoe crops):
+  - All six: a woman of about 45–55 with long straight dark-brown hair, a navy long-sleeved button top, mid-blue
+    jeans and navy canvas sneakers, in front of a plain backdrop. No text, logos or other people in any; hands have
+    five fingers.
+  - **Earrings:** small studs in s41, s43 and s45 despite "no jewellery"; none visible in s42 (her ears are under her
+    hair), s44 and s46.
+  - **Build against fig 17** (medium, slightly full): s42 and s43 match; s41, s45 and s46 are slimmer.
+  - **Shirt:** henleys (a button placket, no collar) in five; s45's is a collared button shirt, as fig 17's.
+  - **Shoes:** every take drew low-top canvas sneakers with a white rubber toe cap and a striped sole, close to one
+    well-known canvas sneaker's design. No logo patch or wordmark at full size (s42 checked closely).
+  - **Pick: s42** (`config/m4_look.json` `follow.pick`): the build and hair closest to fig 17, no jewellery visible, a
+    natural, unretouched face, clean hands. Runner-up s43 (closest build too, but stud earrings).
+- **Not run:** `gen` waits for the lead's check of the reference.
+
+### The lead's check of the reference, and the sneakers
+
+- **s42 approved** by the lead (no earrings, clean hands, the build closest to fig 17; the henley close enough to the
+  Blender shirt at video scale).
+- **Sneakers:** the toe cap and striped sole are too close to a well-known canvas sneaker's trade dress (labels, not
+  logos), and route (b)'s restyle copies her clothes from the references. s42 is kept; every prompt that draws her
+  now carries `config/m4_look.json` `shoes`: "Her shoes are plain navy low-top sneakers with a plain white sole: no toe
+  cap, no stripe, no logo." (her face, the keyframe restyle, the three stills prompts, the three video prompts, so the
+  dial too; filled as `{shoes}`; checked in all 26 dry-run graphs before `gen`).
+
+## 37. 2026-11-27 — M4: the look test's three routes and first dial (built by a subagent, reviewed by the agent; ComfyUI 0.42.1, FLUX.2 [dev], LTX-2.3 22B distilled with the union-control IC-LoRA; RTX 5090)
+
+- **Checks first** (14:35): GPU 311 MiB, 34 GB RAM available, 145 GB free, no other GPU job (none appeared during the
+  run; watched every 5 s).
+- **Run in two parts.** `scripts/m4_look.sh gen` started 14:35. After the first keyframe I stopped the driver
+  (its client killed after the second keyframe; the driver itself killed with SIGKILL so ComfyUI and the stills
+  client ran on) because the restyle didn't work (below); the stills finished on the same ComfyUI; the keyframe fix
+  was tested on it; the rest ran from `renders/m4/logs/gen_rest.sh` (the driver's remaining steps: frames, `/free`,
+  b, c, dial) and then stopped ComfyUI. 14:35:41–15:10:12, 34.5 min wall.
+- **Her face** (`follow_face_s41.png`, 73 s): FLUX.2 drew the picked woman again at three-quarter length rather than
+  head-and-shoulders: the same person, the face a little larger than in the full-length reference. Used as the
+  second reference as planned.
+- **Route (b)'s keyframes, three versions:**
+  - v1 (the render as image 1 and the starting latent, denoise 0.8; 92–95 s): FLUX.2 kept the render as it was (CG
+    skin and cloth, the Blender figure's face). → `archive/m4/frames_v1/`.
+  - v2 at 0.8 (the render only the starting latent; the references images 1 and 2; a prompt asking for a real
+    photograph; 71 s): photographic and her likeness, but the layout gone (the couple apart, the class gone).
+    → `archive/m4/frames_v2_d080/`.
+  - **v2 at 0.6 (taken; 52–56 s each, 7 keyframes):** the layout, the joined hands and the class held; a
+    photograph; her likeness. The unswapped S6.3 last frame drew a different-looking man from the first frame anyway;
+    the swapped ones (S6.3, S8.4) drew a young fair-haired man as intended.
+  → `assets/gen/m4/frames/`, sheet `renders/m4/review/keyframes.jpg`.
+- **Route (c)'s stills** (9, 86–89 s each) → `assets/gen/m4/stills/`, sheet `renders/m4/review/stills.jpg`.
+- **LTX-2.3:** route (b) 6 takes (23–45 s each), route (c) 9 takes (14–26 s), the dial 4 (27–28 s), all 1280×704 at
+  30 fps; 105, 81 and 129 frames.
+- **A fetch bug, found and fixed:** ComfyUI's history lists LoadVideo's preview of its input (type "input") beside
+  the saved video, and `fetch()` took the first file, so the three route (b) seed-41 takes came back as the depth
+  guide or the mask video. Not the model: the right files were in `~/ComfyUI/output/m4/` (counters in queue order,
+  checked against `/history`). `fetch()` now takes only type "output"; `renders/m4/logs/recover_takes.py` re-copied
+  every LTX take from ComfyUI's output folder by counter (16 matched, 3 replaced; the wrong files in
+  `archive/m4/wrong_fetch/`). Stills and keyframes were unaffected (no LoadVideo).
+- **Memory** (`renders/m4/logs/mem_gen.log`, 1,025 samples): lowest available RAM 25.2 GB (about 13 GB in use, during
+  LTX), VRAM peak 31,999 MiB, swap unchanged (8.8 GB, there before), the guard never tripped. ComfyUI stopped
+  afterwards: 34 GB available, GPU back to 311 MiB.
+- **Review** (`scripts/m4_look.sh review`, 7 s): `renders/m4/review/S2.2_routes.mp4`, `S6.3_routes.mp4`,
+  `S8.4_routes.mp4` (routes a | b seed 41 | c still 41, 640×352 each, the shot's own length and draft audio),
+  `renders/m4/review/dial.mp4` (four settings in a row with S6.3's audio), `review/m4_look.jpg` (the contact sheet, in
+  git). Extra sheets: `dial_frames.jpg` (each setting at frames 10, 50 and 80), `mid_frames.jpg`, `stills_shoes.jpg`.
+
+### What the routes look like
+
+- **(a) Blender alone:** the poses, counts, slot and cameras exactly; it reads as CG (the library's faces, skin and
+  cloth), and S8.4 is dark.
+- **(b) depth guide + IC-LoRA + restyled keyframes:** photographic, and it follows the guide closely: the sugar push
+  and the tuck turn on the rig's counts, the slot, the camera, the class in its lanes. The Follow matches her reference
+  through each shot; the lead holds where the setting says he should and changes where the swapped keyframe puts it.
+- **(c) plain image-to-video from stills:** the prettiest frames (the hall's gilded balcony and string lights), but the
+  motion is the model's: S2.2 came out wide, not mid, with a generic sway rather than a sugar push; S6.3's camera
+  swings to a new viewpoint mid-shot; S8.4 put her in a dress in all three stills, so she isn't the stable figure.
+- **The dial (b on S6.3):** the Follow stays the same at every setting. The lead stays the same at 2015 and
+  2019–2025 and becomes another man by the end at 2025 and 2026 (the swapped keyframe). But nothing else moves:
+  at guide 0.55 and 0.2 off her, with the prompt asking for clones, merged hands and a rippling floor, the model
+  still drew a normal class, separate hands and a flat floor. The four settings look nearly alike until the last
+  second.
+
+### Recommendation: route (b)
+
+1. It keeps the choreography: West Coast Swing on the counts and in the slot, which no prompt got from (c).
+2. It reads as photographic, which (a) doesn't.
+3. It keeps the Follow stable through the reference keyframes and the mask, and it can place the drift (the
+   swapped keyframe put the lead's change inside the shot).
+4. Its costs: the Blender rig and renders per shot (about 5 min a shot here) and a keyframe restyle each.
+5. **The dial needs a wider range** before the artifact arc can be judged: at these settings the model only drifts
+   where a keyframe tells it to. Next to try: guide strength 0.2–0.4 for 2026, the IC-LoRA's own strength below 1,
+   no last keyframe for the class, a cloned-crowd keyframe (the class restyled with one face) as the brief's
+   "provoke drift" step, then the brief's fallback (chaining from last frames).
+
+### Guardrail check (every route, frames at full size)
+
+- **Real people:** ordinary, generic faces throughout; none I recognise. I can't rule a resemblance out.
+- **Uncanny, not injury:** no blood, wounds or broken bodies anywhere. S8.4 (c) drew the cloned crowd as rows of
+  bald, white, mask-like faces: uncanny, not injury, but it leans to horror (the brief keeps horror out of the sound
+  and wants the decline sweet on top).
+- **Text and logos:** no legible text or logo. A small red sign over a door in S6.3 (b) is illegible (the set's
+  EXIT sign).
+- **Sneakers:** the "no toe cap" line helped in some frames, not most: S2.2 still s41 drew plain slip-ons, but S2.2
+  stills s42 and s43 and S8.4 stills s41 and s42 have the toe cap and striped sole, and so do her shoes in S8.4's (b)
+  keyframes and several class dancers' in (b), which come from the Blender figures' own shoes (the library's
+  canvas sneakers). Not regenerated, as the lead asked. The Blender shoe mesh is a set fix for M5.
+- **No children** anywhere.
+
+#### Lead agent's review
+
+- **Sent to the human:** the three shots' route side-by-sides (`renders/m4/review/S2.2_routes.mp4`, `S6.3_routes.mp4`,
+  `S8.4_routes.mp4`; (a) Blender | (b) depth guide into LTX-2.3 | (c) LTX-2.3 from a still, each with the draft audio)
+  and the contact sheet (`review/m4_look.jpg`, with the six reference takes).
+- **Looked at:** the reference takes and face crops before `gen`; the Blender depth and final-look frames per shot; the
+  contact sheet; the dial's frames (`renders/m4/review/dial_frames.jpg`).
+  - **Route (b)** reads as photographs of a real hall. It keeps the rig's poses, the joined hands, the slot, the cameras
+    and the class in its lanes, and the Follow keeps s42's face, hair and clothes through every shot. This agrees with
+    the subagent.
+  - **Route (c)** drops the dance. S2.2 is a wide with a generic sway, S6.3's camera swings away partway, and S8.4 puts
+    her in a dress among rows of mask-like clones. That's too far toward horror for "uncanny, not injury".
+  - **Route (a)** is exact but reads as CG, and S8.4 is dark.
+  - **The dial:** the four settings look almost the same apart from the lead's face changing at the end, from 2025 on.
+    It doesn't show the arc yet, so a wider dial v2 was briefed straight after this review.
+- **Guardrails:** checked the reference takes myself before `gen`. They are ordinary faces I wouldn't flag; s42 has no
+  jewellery. I saw no legible text, logos or children in the sheets. The canvas-sneaker toe cap survives in some stills
+  and in route (b), from the Blender figures' own shoes; it's an M5 set fix.
+- **Found by the subagent and fixed during the run:** the keyframe restyle (v1 copied the CG render; v2 at denoise 0.8
+  lost the layout; v2 at 0.6 used), and a download bug that saved three route (b) takes as their guide or mask videos.
+  The takes were re-copied by save counter; the rejects are in `archive/m4/`. The two one-off scripts are kept as
+  `scripts/m4/gen_rest.sh` and `scripts/m4/recover_takes.py`.
+- **Recommended to the human:** route (b), with the artifact arc to be judged on dial v2.
+- **Manifest refreshed:** `scripts/manifest.sh` reran for `renders/m4/`, `assets/gen/m4/` and `archive/m4/`.

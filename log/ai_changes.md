@@ -34,3 +34,17 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - Outro: "The faces change, / The faces change, the hands don't…" (one more "The faces change" than the brief).
 - Tempo: not 89.15 bpm throughout (AI changes 2) but a drift from about 92 bpm at the start to 89–90 in the middle and
   89 after the break.
+
+## 5. 2026-11-27 — M4 look test: what the generators changed (production log 36–37)
+
+- **FLUX.2 [dev], the Follow's reference:** three of six takes (s41, s43, s45) have stud earrings despite "no
+  jewellery"; five of six wear a henley rather than fig 17's collared shirt; every take has canvas sneakers with a white
+  toe cap and striped sole, close to a well-known design, which the "plain sneakers" line removed only in some later
+  stills. Her second reference image came out three-quarter length instead of head-and-shoulders.
+- **FLUX.2 [dev], route (b)'s keyframes:** given the Blender frame as a reference image (v1), it copied the render (CG
+  skin, the Blender figure's face); as a start image at denoise 0.8 it moved the couple apart and dropped the class. At
+  0.6 (used) it kept the layout.
+- **LTX-2.3, route (c):** S2.2 became a wide with a generic sway instead of a sugar push; S6.3's camera swings to a new
+  viewpoint partway through; S8.4's stills put her in a dress, among rows of bald, mask-like cloned faces.
+- **LTX-2.3, route (b) and the dial:** the S6.3 last keyframe meant to keep the same lead drew a different-looking man;
+  at the first dial's weakest setting (guide 0.55) the model still drew no clones, merged hands or warping floor.

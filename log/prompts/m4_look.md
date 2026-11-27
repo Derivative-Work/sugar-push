@@ -1,0 +1,574 @@
+# M4 look test: prompts and seeds
+
+Verbatim, in the order queued (scripts/m4_look.py). Models and settings: config/m4_look.json `models`; graphs: comfy/api/m4/.
+
+## assets/gen/m4/ref/follow_ref_s41.png
+
+- job: ref; seed 41; 2026-11-27T14:27:01
+- size: [1152, 1728]
+- model: {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors", "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"}
+
+```
+Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.
+```
+
+## assets/gen/m4/ref/follow_ref_s42.png
+
+- job: ref; seed 42; 2026-11-27T14:28:07
+- size: [1152, 1728]
+- model: {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors", "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"}
+
+```
+Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.
+```
+
+## assets/gen/m4/ref/follow_ref_s43.png
+
+- job: ref; seed 43; 2026-11-27T14:29:04
+- size: [1152, 1728]
+- model: {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors", "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"}
+
+```
+Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.
+```
+
+## assets/gen/m4/ref/follow_ref_s44.png
+
+- job: ref; seed 44; 2026-11-27T14:30:01
+- size: [1152, 1728]
+- model: {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors", "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"}
+
+```
+Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.
+```
+
+## assets/gen/m4/ref/follow_ref_s45.png
+
+- job: ref; seed 45; 2026-11-27T14:30:58
+- size: [1152, 1728]
+- model: {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors", "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"}
+
+```
+Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.
+```
+
+## assets/gen/m4/ref/follow_ref_s46.png
+
+- job: ref; seed 46; 2026-11-27T14:31:55
+- size: [1152, 1728]
+- model: {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors", "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"}
+
+```
+Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.
+```
+
+## assets/gen/m4/ref/follow_face_s41.png
+
+- job: face; seed 41; 2026-11-27T14:35:47
+- refs: ["assets/gen/m4/ref/follow_ref_s42.png"]
+
+```
+Head-and-shoulders portrait of the woman in the image, the same person with the same face, hair and navy shirt, looking just past the camera with a calm, warm expression, in front of the same plain warm-grey backdrop, soft even light, 85 mm lens, sharp focus on her eyes, true-to-life colour, unretouched. No jewellery, no text, no logos. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo.
+```
+
+## assets/gen/m4/frames/S2.2_first_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:37:00
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.8
+- init: "renders/m4/shots/S2.2/final/0521.png"
+- refs: ["render", "follow_ref", "follow_face"]
+
+```
+Turn image 1, a 3D render of a dance hall, into a photograph taken in a real faded ballroom. Keep image 1's camera, framing, room layout and lighting direction exactly, and keep every person in exactly the same pose and position. The dancing woman with long dark hair in the navy shirt and blue jeans is the woman in images 2 and 3: her face, hair, build and clothes. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Natural skin, real fabric, photographic depth of field. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S2.2_last_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:38:35
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.8
+- init: "renders/m4/shots/S2.2/final/0625.png"
+- refs: ["render", "follow_ref", "follow_face"]
+
+```
+Turn image 1, a 3D render of a dance hall, into a photograph taken in a real faded ballroom. Keep image 1's camera, framing, room layout and lighting direction exactly, and keep every person in exactly the same pose and position. The dancing woman with long dark hair in the navy shirt and blue jeans is the woman in images 2 and 3: her face, hair, build and clothes. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Natural skin, real fabric, photographic depth of field. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S6.3_first_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:40:08
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.8
+- init: "renders/m4/shots/S6.3/final/1436.png"
+- refs: ["render", "follow_ref", "follow_face"]
+
+```
+Turn image 1, a 3D render of a dance hall, into a photograph taken in a real faded ballroom. Keep image 1's camera, framing, room layout and lighting direction exactly, and keep every person in exactly the same pose and position. The dancing woman with long dark hair in the navy shirt and blue jeans is the woman in images 2 and 3: her face, hair, build and clothes. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Natural skin, real fabric, photographic depth of field. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S2.2_s41.png
+
+- job: stills; seed 41; 2026-11-27T14:40:37
+- shot: "S2.2"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, mid-shot from the side of a dance floor at chest height. A West Coast Swing couple in the middle of a sugar push: the woman from image 1 stands a little more than an arm's length from her partner along a straight line on the wooden floor, both their hands joined at waist height, arms softly bent, about to walk in toward him. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other couples dance in parallel lines. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S2.2_s42.png
+
+- job: stills; seed 42; 2026-11-27T14:42:06
+- shot: "S2.2"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, mid-shot from the side of a dance floor at chest height. A West Coast Swing couple in the middle of a sugar push: the woman from image 1 stands a little more than an arm's length from her partner along a straight line on the wooden floor, both their hands joined at waist height, arms softly bent, about to walk in toward him. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other couples dance in parallel lines. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S2.2_s43.png
+
+- job: stills; seed 43; 2026-11-27T14:43:32
+- shot: "S2.2"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, mid-shot from the side of a dance floor at chest height. A West Coast Swing couple in the middle of a sugar push: the woman from image 1 stands a little more than an arm's length from her partner along a straight line on the wooden floor, both their hands joined at waist height, arms softly bent, about to walk in toward him. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other couples dance in parallel lines. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S6.3_s41.png
+
+- job: stills; seed 41; 2026-11-27T14:44:58
+- shot: "S6.3"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, a mid two-shot over the shoulder of the woman from image 1, whose back and long dark hair fill the left edge of the frame, onto her dance partner's face as they start a West Coast Swing sugar push on a wooden floor, both hands joined at waist height. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind him, other couples dance in parallel lines. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S6.3_s42.png
+
+- job: stills; seed 42; 2026-11-27T14:46:27
+- shot: "S6.3"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, a mid two-shot over the shoulder of the woman from image 1, whose back and long dark hair fill the left edge of the frame, onto her dance partner's face as they start a West Coast Swing sugar push on a wooden floor, both hands joined at waist height. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind him, other couples dance in parallel lines. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S6.3_s43.png
+
+- job: stills; seed 43; 2026-11-27T14:47:54
+- shot: "S6.3"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, a mid two-shot over the shoulder of the woman from image 1, whose back and long dark hair fill the left edge of the frame, onto her dance partner's face as they start a West Coast Swing sugar push on a wooden floor, both hands joined at waist height. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind him, other couples dance in parallel lines. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S8.4_s41.png
+
+- job: stills; seed 41; 2026-11-27T14:49:20
+- shot: "S8.4"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, medium-wide, full figures. The woman from image 1 turns under her partner's raised right hand on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S8.4_s42.png
+
+- job: stills; seed 42; 2026-11-27T14:50:49
+- shot: "S8.4"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, medium-wide, full figures. The woman from image 1 turns under her partner's raised right hand on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/stills/S8.4_s43.png
+
+- job: stills; seed 43; 2026-11-27T14:52:15
+- shot: "S8.4"
+- refs: ["follow_ref", "follow_face"]
+
+```
+Photograph, medium-wide, full figures. The woman from image 1 turns under her partner's raised right hand on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S2.2_first_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:53:49
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.8
+- init: "renders/m4/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S2.2_first_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:55:13
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m4/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S2.2_last_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:56:24
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m4/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S6.3_first_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:57:16
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m4/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S6.3_last_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:58:13
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m4/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S6.3_last_swap_s41.png
+
+- job: frames; seed 41; 2026-11-27T14:59:06
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m4/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S8.4_first_s41.png
+
+- job: frames; seed 41; 2026-11-27T15:00:01
+- shot: "S8.4"
+- frame: 1676
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m4/shots/S8.4/final/1676.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/frames/S8.4_last_swap_s41.png
+
+- job: frames; seed 41; 2026-11-27T15:00:57
+- shot: "S8.4"
+- frame: 1804
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m4/shots/S8.4/final/1804.png"
+- refs: ["follow_ref", "follow_face"]
+- version: "v2"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m4/shots/S2.2/b_s41.mp4
+
+- job: b; seed 41; 2026-11-27T15:01:53
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/shots/S2.2/b_s42.mp4
+
+- job: b; seed 42; 2026-11-27T15:02:33
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/shots/S6.3/b_s41.mp4
+
+- job: b; seed 41; 2026-11-27T15:03:01
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2025", "shots": "S6 (identity drift on every turn)", "guide_strength": 0.7, "others_weight": 0.45, "first_frame": 0.85, "last_frame": 0.6, "lead_swap": true, "prompt": "As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same."}
+- guide: "depth"
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
+
+## renders/m4/shots/S6.3/b_s42.mp4
+
+- job: b; seed 42; 2026-11-27T15:03:30
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2025", "shots": "S6 (identity drift on every turn)", "guide_strength": 0.7, "others_weight": 0.45, "first_frame": 0.85, "last_frame": 0.6, "lead_swap": true, "prompt": "As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same."}
+- guide: "depth"
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
+
+## renders/m4/shots/S8.4/b_s41.mp4
+
+- job: b; seed 41; 2026-11-27T15:03:53
+- shot: "S8.4"
+- frames: 129
+- fps: 30
+- dial: {"name": "2026 melt", "shots": "S8 (peak: merged limbs, cloned crowd, warping floor)", "guide_strength": 0.55, "others_weight": 0.2, "first_frame": 0.7, "last_frame": 0.5, "lead_swap": true, "prompt": "Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged."}
+- guide: "depth"
+
+```
+In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Photographic, natural skin; her face stays exactly the same throughout. Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.
+```
+
+## renders/m4/shots/S8.4/b_s42.mp4
+
+- job: b; seed 42; 2026-11-27T15:04:38
+- shot: "S8.4"
+- frames: 129
+- fps: 30
+- dial: {"name": "2026 melt", "shots": "S8 (peak: merged limbs, cloned crowd, warping floor)", "guide_strength": 0.55, "others_weight": 0.2, "first_frame": 0.7, "last_frame": 0.5, "lead_swap": true, "prompt": "Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged."}
+- guide: "depth"
+
+```
+In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Photographic, natural skin; her face stays exactly the same throughout. Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.
+```
+
+## renders/m4/shots/S2.2/c_still41_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:05:17
+- shot: "S2.2"
+- still: "assets/gen/m4/stills/S2.2_s41.png"
+- frames: 105
+- fps: 30
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/shots/S2.2/c_still42_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:05:43
+- shot: "S2.2"
+- still: "assets/gen/m4/stills/S2.2_s42.png"
+- frames: 105
+- fps: 30
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/shots/S2.2/c_still43_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:06:03
+- shot: "S2.2"
+- still: "assets/gen/m4/stills/S2.2_s43.png"
+- frames: 105
+- fps: 30
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/shots/S6.3/c_still41_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:06:22
+- shot: "S6.3"
+- still: "assets/gen/m4/stills/S6.3_s41.png"
+- frames: 81
+- fps: 30
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
+
+## renders/m4/shots/S6.3/c_still42_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:06:39
+- shot: "S6.3"
+- still: "assets/gen/m4/stills/S6.3_s42.png"
+- frames: 81
+- fps: 30
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
+
+## renders/m4/shots/S6.3/c_still43_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:06:53
+- shot: "S6.3"
+- still: "assets/gen/m4/stills/S6.3_s43.png"
+- frames: 81
+- fps: 30
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
+
+## renders/m4/shots/S8.4/c_still41_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:07:07
+- shot: "S8.4"
+- still: "assets/gen/m4/stills/S8.4_s41.png"
+- frames: 129
+- fps: 30
+
+```
+In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Photographic, natural skin; her face stays exactly the same throughout. Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.
+```
+
+## renders/m4/shots/S8.4/c_still42_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:07:34
+- shot: "S8.4"
+- still: "assets/gen/m4/stills/S8.4_s42.png"
+- frames: 129
+- fps: 30
+
+```
+In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Photographic, natural skin; her face stays exactly the same throughout. Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.
+```
+
+## renders/m4/shots/S8.4/c_still43_s41.mp4
+
+- job: c; seed 41; 2026-11-27T15:07:58
+- shot: "S8.4"
+- still: "assets/gen/m4/stills/S8.4_s43.png"
+- frames: 129
+- fps: 30
+
+```
+In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. The same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull. Photographic, natural skin; her face stays exactly the same throughout. Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.
+```
+
+## renders/m4/dial/S6.3_2015_s41.mp4
+
+- job: dial; seed 41; 2026-11-27T15:08:22
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/dial/S6.3_2019-2025_s41.mp4
+
+- job: dial; seed 41; 2026-11-27T15:08:49
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2019-2025", "shots": "S5 (hands start to fuse; the third dancer half transparent)", "guide_strength": 0.85, "others_weight": 0.7, "first_frame": 1.0, "last_frame": null, "lead_swap": false, "prompt": "Where their hands are joined, the fingers soften and blur together into one shape."}
+- guide: "depth"
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. Where their hands are joined, the fingers soften and blur together into one shape.
+```
+
+## renders/m4/dial/S6.3_2025_s41.mp4
+
+- job: dial; seed 41; 2026-11-27T15:09:17
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2025", "shots": "S6 (identity drift on every turn)", "guide_strength": 0.7, "others_weight": 0.45, "first_frame": 0.85, "last_frame": 0.6, "lead_swap": true, "prompt": "As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same."}
+- guide: "depth"
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
+
+## renders/m4/dial/S6.3_2026_melt_s41.mp4
+
+- job: dial; seed 41; 2026-11-27T15:09:45
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2026 melt", "shots": "S8 (peak: merged limbs, cloned crowd, warping floor)", "guide_strength": 0.55, "others_weight": 0.2, "first_frame": 0.7, "last_frame": 0.5, "lead_swap": true, "prompt": "Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged."}
+- guide: "depth"
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.
+```
+
+## assets/gen/m4/frames/S6.3_last_clone_s41.png
+
+- job: clone; seed 41; 2026-11-27T15:14:38
+- shot: "S6.3"
+- edit_of: "assets/gen/m4/frames/S6.3_last_swap_s41.png"
+- refs: ["keyframe", "follow_ref"]
+- denoise: 1.0
+
+```
+Edit image 1 and keep everything about it: the camera, the framing, the room, the light, and every person's pose, position, clothes and hair. Change only two things. First, every dancer except the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans now has the same face: one ordinary, natural face of a man of about forty-five with short dark hair, repeated on every other man and woman on the floor, each with their own hair and clothes. The woman with long dark-brown hair is the woman in image 2 and stays exactly as she is. Second, where each couple's hands are joined, the hands blur softly together into a single shape. Real skin and natural expressions; no masks, no make-up effects, no bald or featureless heads, nothing frightening. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

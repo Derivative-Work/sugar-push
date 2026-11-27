@@ -793,3 +793,32 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Twenty-third round"); production
   - **84:** the small misses from the new way out are accepted: 0.1 to 0.2 cm over a line, or a frame or three.
 - **No further round is briefed for now.** What's left is below what the cameras show. The next changes wait on the
   human's notes on the J, the tuck turn's timing (open question 47) and the hold's openness.
+
+## 35. 2026-11-27 — M4 look test: three shots, three routes, route (b) recommended; the dial widened (agent, from decisions 4 and human interventions 21; for the M4 gate)
+
+Full reasoning in `log/drafts/m4_look.md`; production log 35–37.
+- **The subagent's proposals 1–9 are accepted:**
+  - **the shots:** S2.2 (2015) from the rig as designed; S6.3 (2025) and S8.4 (2026) with chorus 1's sugar push and tuck
+    turn standing in, and captioned as stand-ins. The rig is extended over chorus 2 and verse 4 at M5;
+  - **one camera per shot,** computed from the accepted joints, shared by the depth guide, the mask and the final look;
+  - **route (b):** a depth guide with the hall in it; the Follow's reference enters through FLUX.2 keyframes restyled
+    from the Blender frame (denoise 0.6), since no reference-image input or ID-LoRA is installed for LTX-2.3;
+  - **LTX-2.3 at 30 fps,** the timeline's rate; the distilled checkpoint, single stage at 1280×704, with 1080p left to M7;
+  - **the dial on S6.3 with one seed,** the Follow held by an attention mask, the lead's drift placed by a swapped last
+    keyframe; **route (a)** with the ballroom's existing look; **each shot's own draft audio** in the review.
+- **The Follow's reference: s42** of six FLUX.2 [dev] takes (`assets/gen/m4/ref/`), checked by the agent for
+  resemblance and guardrails before any video was generated. The human sees all six at the gate and can swap.
+- **Recommended to the human: route (b).** It is the only route that keeps the dance, the slot and the cameras while
+  looking photographic, with a stable Follow. Route (c) loses the choreography and the Follow's clothes, and route (a)
+  reads as CG. The route is the human's to pick at the gate (decisions 4).
+- **The dial is widened before the gate.** The first dial (guide 1.0 down to 0.55) shows little but the lead's face
+  changing, so a second runs with the guide down to about 0.25 off a stable Follow, the IC-LoRA weakened, a cloned-crowd
+  keyframe and a chained take.
+- **The subagent's open questions 9–12, answered by the agent:**
+  - **9, the canvas-sneaker toe cap:** accepted at video scale for M4; at M5 the Blender figures' sneakers are retextured
+    plain, and the plain-shoes line stays in every prompt;
+  - **10:** a second, wider dial before the gate (above);
+  - **11, S8.4 (c)'s mask-like clones:** too far toward horror. Clones stay ordinary people sharing one face;
+  - **12:** the two one-off scripts kept in `scripts/m4/`.
+- **M5 items:** the ballroom's scale people that reuse the cast (figs 44 and 17) swapped; her ring composited as a prop;
+  the sneakers retextured; the rig extended over chorus 2 and verse 4.

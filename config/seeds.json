@@ -1,4 +1,12 @@
 {
   "_doc": "Every random process reads its seed from here by name (series rule). Main video seed 41, the series default.",
-  "main": 41
+  "main": 41,
+  "_m4": "M4 look test (config/m4_look.json, scripts/m4_look.py): the main seed and the ones after it. m4_ref: the Follow's reference candidates (one picked); m4_face: her head-and-shoulders from the pick; m4_frames: route (b)'s restyled keyframes; m4_stills: route (c)'s first frames per shot; m4_b: route (b) per shot; m4_c: route (c) per still; m4_dial: the dial, one seed for all four settings so only the dial moves",
+  "m4_ref": [41, 42, 43, 44, 45, 46],
+  "m4_face": [41],
+  "m4_frames": [41],
+  "m4_stills": [41, 42, 43],
+  "m4_b": [41, 42],
+  "m4_c": [41],
+  "m4_dial": [41]
 }

@@ -1,0 +1,346 @@
+{
+  "_doc": "M4 look test (docs/plan.md M4, decisions 4): the Follow's reference image (FLUX.2 [dev]), three routes on the same three shots (a: the Blender final look alone; b: a Blender depth guide into LTX-2.3 with the union-control IC-LoRA and the Follow's reference; c: plain LTX-2.3 image-to-video from FLUX.2 stills), then the artifact dial at four settings on route (b). Read by scripts/m4_camera.py, blender/m4_shots.py, scripts/m4_look.py and scripts/m4_review.py. Seeds by name from config/seeds.json (m4_*). Times are song seconds (timing/shot_times.json); frames are song frames at 30 fps.",
+  "fps": 30,
+  "size": [
+    1280,
+    704
+  ],
+  "_size": "LTX-2.3's 1280x704 (multiples of 32), the rig's guide size; route (a) renders at the same size so the three routes compare 1:1",
+  "dance_source": "renders/m3/dance_round23",
+  "_dance_source": "the accepted rig (human interventions 21, decisions 34): joints.npz per span; blender/m4_shots.py re-solves the same frames (deterministic, the cached footwork) to pose the bodies",
+  "out": "renders/m4",
+  "gen_out": "assets/gen/m4",
+  "shots": {
+    "S2.2": {
+      "year": "2015",
+      "cut_list": "Clean sugar push, mid-shot (\"All you wanted was the tapes\"); REC dot tracks her; Lead 1's eyes flick to the camera mid-push",
+      "song": [
+        17.357,
+        20.678
+      ],
+      "song_frames": [
+        521,
+        620
+      ],
+      "span": "verse1",
+      "bars": [
+        "5.1",
+        8
+      ],
+      "_bars": "the solve starts where the accepted span starts (frame-to-frame filters carry state), so the window's poses are the accepted ones; an integer end bar runs to the next bar's 1",
+      "window": [
+        521,
+        625
+      ],
+      "_window": "first and last song frame rendered, inclusive: the shot's 99 frames padded to 105 = 8 x 13 + 1 for LTX; the edit trims to the shot",
+      "stand_in": null,
+      "pattern": "the Follow and Lead 1's sugar push at beat 26 (bar 7.3, 17.36 s), designed for this shot (config/dance.json _main_seg0)",
+      "couple": [
+        "follow3",
+        "lead3"
+      ],
+      "camera": {
+        "framing": "mid",
+        "favour": "follow",
+        "dist": 3.2,
+        "azimuth_deg": 25,
+        "height": 1.3,
+        "aim_z": 1.06,
+        "lens": 50,
+        "track": "couple",
+        "smooth_s": 1.2
+      },
+      "_camera": "a mid-shot from the thighs up, chest height, 25 degrees round from the slot's side toward the lead's back so her face reads; tracks the couple's centre along the slot"
+    },
+    "S6.3": {
+      "year": "2025",
+      "cut_list": "Sugar push; the lead's face drifts on the turn (\"One, two, reel me in\", chorus 2)",
+      "song": [
+        112.003,
+        114.674
+      ],
+      "song_frames": [
+        3360,
+        3440
+      ],
+      "span": "chorus1",
+      "bars": [
+        "19.1",
+        20
+      ],
+      "window": [
+        1436,
+        1516
+      ],
+      "stand_in": {
+        "shot": "S4.1",
+        "song": [
+          47.88,
+          50.536
+        ],
+        "why": "the rig has no chorus 2 span (its accepted dance is bars 5-24; a chorus 2 span needs rotation 2 and a designed main_seg2, an unreviewed footwork build over 19 new bars). S4.1 is the same lyric line (\"One, two, reel me in\") one chorus earlier: the Follow and Lead 2's first sugar push of chorus 1, beat 72"
+      },
+      "pattern": "the Follow and Lead 2's sugar push at beat 72 (bar 19.1, 47.88 s)",
+      "couple": [
+        "follow3",
+        "lead2"
+      ],
+      "camera": {
+        "framing": "mid two-shot over her shoulder",
+        "favour": "lead",
+        "dist": 3.0,
+        "azimuth_deg": 30,
+        "height": 1.45,
+        "aim_z": 1.05,
+        "lens": 50,
+        "track": "couple",
+        "smooth_s": 1.2
+      },
+      "_camera": "over the Follow's shoulder onto the lead's face (his face is what drifts), mid two-shot"
+    },
+    "S8.4": {
+      "year": "2026",
+      "cut_list": "The Follow, the only stable figure, mid-turn (\"Never had a name of its own\", the melt)",
+      "song": [
+        161.679,
+        165.724
+      ],
+      "song_frames": [
+        4850,
+        4972
+      ],
+      "span": "chorus1",
+      "bars": [
+        "19.1",
+        23
+      ],
+      "window": [
+        1676,
+        1804
+      ],
+      "stand_in": {
+        "shot": null,
+        "song": [
+          55.85,
+          60.15
+        ],
+        "why": "no rig span covers verse 4. Chorus 1's tuck turn (beat 84, bar 22.1, the Follow and Lead 2) is the rig's one turn inside an accepted span with the whole class dancing behind, which S8 needs for the cloned couples; its 6 counts (3.99 s) fit the shot's 4.05 s"
+      },
+      "pattern": "the Follow and Lead 2's tuck turn at beat 84 (bar 22.1, 55.85 s)",
+      "couple": [
+        "follow3",
+        "lead2"
+      ],
+      "camera": {
+        "framing": "medium-wide on her",
+        "favour": "follow",
+        "dist": 4.0,
+        "azimuth_deg": 30,
+        "height": 1.45,
+        "aim_z": 0.7,
+        "lens": 36,
+        "track": "follow",
+        "smooth_s": 1.0
+      },
+      "_camera": "full figures, 30 degrees round toward the lead's back so her face reads, the Follow kept near the centre through her turn. Chosen by her silhouette against everyone but her lead (scratch search over azimuth -45 to 45, height 1.45 to 3 m, 4 or 5 m): straight off the side (0 degrees) her silhouette overlapped the class behind by 26% in every frame; at 15 by 6% in 40% of frames; at 25 by 0.5% in 10%; at 30 by none, with about 7 of the class still in frame for the cloned crowd (at 35 and over, 3 or fewer)"
+    }
+  },
+  "_audio": "Review audio is each shot's own time in the draft (audio/track/sugar-push-draft.wav), from its first frame; the stand-ins' dance starts on a beat as the shot does, so the steps fall on the shot's beats (S8.4's dance count 1 lands on the music's 3, as the shot starts on bar 61.3).",
+  "hidden_rule": "anyone whose pelvis comes between the camera and the main couple (nearer the camera than the couple by over 0.6 m, within the frame's width plus 0.5 m) at any frame of the window is hidden for that shot, as the rig's side camera clears its foreground (config/dance.json cameras._doc)",
+  "blender": {
+    "final": {
+      "samples": 64,
+      "motion_blur": true,
+      "shutter": 0.5,
+      "dof": true,
+      "fstop": 2.8,
+      "_what": "the ballroom's own look (config/ballroom.json look: AgX Base Contrast, exposure, bloom), the year's state 'lit', its scale people off (they include figs 44 and 17, Lead 2 and the Follow), focus on the favoured dancer"
+    },
+    "depth": {
+      "near": 1.0,
+      "far": 24.0,
+      "samples": 4,
+      "haze": false,
+      "_what": "the rig's mist encoding (1 - mist^0.6, near bright) with the hall in it, so the guide carries the room as well as the dancers"
+    },
+    "mask": {
+      "what": "the Follow alone, everything else a holdout: her visible silhouette as alpha, for the dial's attention mask"
+    }
+  },
+  "models": {
+    "flux": {
+      "unet": "flux2_dev_fp8mixed.safetensors",
+      "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
+      "vae": "flux2-vae.safetensors",
+      "steps": 28,
+      "guidance": 4.0,
+      "sampler": "euler"
+    },
+    "ltx": {
+      "ckpt": "ltx-2.3-22b-distilled-fp8.safetensors",
+      "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
+      "ic_lora": "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler": "euler_ancestral",
+      "scheduler": "linear_quadratic",
+      "_what": "ComfyUI's video_ltx2_3_ic_lora template's graph (Comfy Org, MIT), rebuilt in scripts/m4_look.py: the distilled checkpoint, single stage at 1280x704, KSampler 8 steps, CFG 1. Route (c) uses the same checkpoint and sampler without the IC-LoRA, so the two routes differ only in the guide"
+    },
+    "ltx_fps": 30,
+    "_ltx_fps": "30 fps, the timeline's rate, so each guide frame is one song frame (All Systems Operational and Ever Present ran LTX at 24); if LTX-2.3 makes poor motion at 30, the fallback is 24 fps with the guide resampled (open question)"
+  },
+  "follow": {
+    "figure": 17,
+    "matches": "the Blender Follow (assets/figures fig 17, decisions 12-13): a woman of about 45, 1.64 m, a medium, slightly full build, fair skin, long straight dark-brown hair past the shoulders, a fitted navy long-sleeved shirt, mid-blue straight jeans, navy sneakers with white soles",
+    "ref_size": [
+      1152,
+      1728
+    ],
+    "ref_prompt": "Full-length photograph of an ordinary woman of about forty-five standing alone in front of a plain warm-grey studio backdrop, soft even light from the front and a little to the left. She faces the camera in a relaxed three-quarter stance, weight on one foot, arms loose at her sides, a calm, warm, slightly amused expression. She is of average height with a medium, slightly full build. Fair skin with natural texture and fine lines around the eyes, very little make-up. Long, straight, dark-brown hair falling past her shoulders, parted a little off-centre. She wears a fitted navy-blue long-sleeved cotton shirt with small buttons, untucked; mid-blue straight-leg jeans; navy canvas sneakers with white rubber soles. Shot on a 50 mm lens at eye level, sharp focus on her face, true-to-life colour, unretouched. She is an original, fictional person and does not resemble any celebrity, actor or known dancer. No jewellery, no text, no logos, no brand marks on the clothes or shoes, no other people, no props.",
+    "face_prompt": "Head-and-shoulders portrait of the woman in the image, the same person with the same face, hair and navy shirt, looking just past the camera with a calm, warm expression, in front of the same plain warm-grey backdrop, soft even light, 85 mm lens, sharp focus on her eyes, true-to-life colour, unretouched. No jewellery, no text, no logos. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo.",
+    "_face": "after the pick: a head-and-shoulders of the picked woman (FLUX.2 [dev] with the picked reference as its reference latent), a second reference for the face at a usable size",
+    "pick": "follow_ref_s42.png",
+    "_pick": "set in phase 2 after the reference seeds are reviewed (the file name of the picked take)"
+  },
+  "looks": {
+    "2015": "a faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour",
+    "2025": "the same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer",
+    "2026": "the same ballroom, shabby and cold: most bulbs dead or cold white LEDs, cold blue-grey light, dust and stains, the floor dull"
+  },
+  "people": {
+    "follow": "the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans",
+    "lead1": "a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie",
+    "lead2": "a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie"
+  },
+  "slot": "West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line",
+  "guardrails": "No text, no logos, no signs, no brand marks, no children, no blood, no wounds.",
+  "negative": "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs",
+  "_negative": "LTX at CFG 1 doesn't use the negative; it is kept in the graph and the log for the record. FLUX.2 [dev] takes none: the guardrails are written into each prompt",
+  "frames": {
+    "_doc": "route (b)'s keyframes: the Blender final-look frame restyled by FLUX.2 [dev] with the Follow's reference (decisions 4: the reference image conditions the Follow). The render is the first reference and the starting latent; the Follow's reference (full length, then face) the next.",
+    "denoise": 0.6,
+    "prompt": "Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. {shoes} {people} {look} {guardrails}",
+    "at": [
+      "first",
+      "last"
+    ],
+    "prompt_v1": "Turn image 1, a 3D render of a dance hall, into a photograph taken in a real faded ballroom. Keep image 1's camera, framing, room layout and lighting direction exactly, and keep every person in exactly the same pose and position. The dancing woman with long dark hair in the navy shirt and blue jeans is the woman in images 2 and 3: her face, hair, build and clothes. {shoes} {people} {look} Natural skin, real fabric, photographic depth of field. {guardrails}",
+    "_v1": "v1 (archived: archive/m4/frames_v1/): the render as image 1 and the starting latent, the references as images 2 and 3. FLUX.2 kept the render as it was (CG skin and cloth, the Blender figure's face, not s42's): the render as a reference latent is an edit's source and won the instruction. v2: the render is only the starting latent; the references are images 1 and 2",
+    "refs": "follow_ref, follow_face (the render is the starting latent only)",
+    "_denoise": "0.8 (v2's first try, archive/m4/frames_v2_d080/): photographic and her likeness, but the layout gone (the couple apart, the class gone). 0.6 (taken): the layout, hands and class held, photographic, her likeness"
+  },
+  "stills": {
+    "_doc": "route (c)'s first frames, FLUX.2 [dev] text to image with the Follow's reference: no Blender in them",
+    "S2.2": "Photograph, mid-shot from the side of a dance floor at chest height. A West Coast Swing couple in the middle of a sugar push: the woman from image 1 stands a little more than an arm's length from her partner along a straight line on the wooden floor, both their hands joined at waist height, arms softly bent, about to walk in toward him. Her partner is {lead1}. Behind them, other couples dance in parallel lines. {look} {shoes} {guardrails}",
+    "S6.3": "Photograph, a mid two-shot over the shoulder of the woman from image 1, whose back and long dark hair fill the left edge of the frame, onto her dance partner's face as they start a West Coast Swing sugar push on a wooden floor, both hands joined at waist height. Her partner is {lead2}. Behind him, other couples dance in parallel lines. {look} {shoes} {guardrails}",
+    "S8.4": "Photograph, medium-wide, full figures. The woman from image 1 turns under her partner's raised right hand on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is {lead2}. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. {look} {shoes} {guardrails}"
+  },
+  "video": {
+    "_doc": "LTX-2.3 prompts: routes (b) and (c) take the same shot text, so the routes differ only in the guide. The dial appends its own line (dial.settings[].prompt).",
+    "S2.2": "A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. {slot}. {follow}. {shoes} Her partner is {lead1}. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. {look} Photographic, natural skin, faces steady and the same from start to end.",
+    "S6.3": "A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. {slot}. {follow}. {shoes} Her partner is {lead2}. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. {look} Photographic, natural skin.",
+    "S8.4": "In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. {slot}. {follow}. {shoes} Her partner is {lead2}. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. {look} Photographic, natural skin; her face stays exactly the same throughout."
+  },
+  "dial": {
+    "_doc": "Route (b) at four settings, 2015 to 2026 (decisions 4: guide strength and conditioning ease off as the year counter climbs, so the drift, fused hands and cloned crowd come from the model, where the shot list puts them), on one shot with one seed and one set of inputs, so only the dial moves. The Follow is held at full strength at every setting through the attention mask on her silhouette (brief: one stable figure; let the leads drift).",
+    "shot": "S6.3",
+    "seed_key": "m4_dial",
+    "settings": [
+      {
+        "name": "2015",
+        "shots": "S1-S4 (artifacts: none, 'barely any')",
+        "guide_strength": 1.0,
+        "others_weight": 1.0,
+        "first_frame": 1.0,
+        "last_frame": 1.0,
+        "lead_swap": false,
+        "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."
+      },
+      {
+        "name": "2019-2025",
+        "shots": "S5 (hands start to fuse; the third dancer half transparent)",
+        "guide_strength": 0.85,
+        "others_weight": 0.7,
+        "first_frame": 1.0,
+        "last_frame": null,
+        "lead_swap": false,
+        "prompt": "Where their hands are joined, the fingers soften and blur together into one shape."
+      },
+      {
+        "name": "2025",
+        "shots": "S6 (identity drift on every turn)",
+        "guide_strength": 0.7,
+        "others_weight": 0.45,
+        "first_frame": 0.85,
+        "last_frame": 0.6,
+        "lead_swap": true,
+        "prompt": "As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same."
+      },
+      {
+        "name": "2026 melt",
+        "shots": "S8 (peak: merged limbs, cloned crowd, warping floor)",
+        "guide_strength": 0.55,
+        "others_weight": 0.2,
+        "first_frame": 0.7,
+        "last_frame": 0.5,
+        "lead_swap": true,
+        "prompt": "Every man on the floor has the same face, and so does every other woman; the dancers' joined hands merge into single shapes; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged."
+      }
+    ],
+    "_fields": "guide_strength: the depth guide's LTXVAddGuide strength. others_weight: the attention mask's value off the Follow (1 on her silhouette), multiplied by the strength, so the guide lets go of the leads and the class before it lets go of her. first_frame: LTXVImgToVideoInplace strength of the restyled first frame. last_frame: an LTXVAddGuide keyframe at the last frame (null: none). lead_swap: the last keyframe is restyled with the lead as a different man (the FLUX prompt's {lead} swapped for lead_swap_text), so the drift lands where the dial puts it. prompt: appended to the shot's video prompt.",
+    "lead_swap_text": "a different man of about the same height and build, in the same dark suit, with a different face and short fair hair"
+  },
+  "shoes": "Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo.",
+  "_shoes": "the lead's guardrail check of the reference (labels, not logos): every take drew a white toe cap and a striped sole, too close to one well-known canvas sneaker's trade dress; s42 is kept and every prompt that draws her says this (filled as {shoes})",
+  "dial_v2": {
+    "_doc": "The lead's wider dial (after v1's four settings looked alike until the last second): the same shot (S6.3), seed (m4_dial), first frame and 2025 hall; the Follow's mask 1.0 on her at every setting; 2015 is v1's take. ic_strength: the IC-LoRA's own strength (LoraLoaderModelOnly). last: none, 'swap' (the different lead) or 'clone' (the cloned-crowd edit). The fifth take is the brief's fallback: 2026 chained, LTX-2.3 image to video (no guide) from the 2025 take's last frame.",
+    "out": "renders/m4/dial_v2",
+    "settings": [
+      {
+        "name": "2015",
+        "reuse_v1": true,
+        "guide_strength": 1.0,
+        "others_weight": 1.0,
+        "ic_strength": 1.0,
+        "first_frame": 1.0,
+        "last": "same",
+        "last_strength": 1.0
+      },
+      {
+        "name": "2019-2025",
+        "guide_strength": 0.7,
+        "others_weight": 0.4,
+        "ic_strength": 1.0,
+        "first_frame": 1.0,
+        "last": null,
+        "last_strength": 0.0
+      },
+      {
+        "name": "2025",
+        "guide_strength": 0.45,
+        "others_weight": 0.2,
+        "ic_strength": 0.8,
+        "first_frame": 0.85,
+        "last": "swap",
+        "last_strength": 0.6
+      },
+      {
+        "name": "2026 melt",
+        "guide_strength": 0.25,
+        "others_weight": 0.05,
+        "ic_strength": 0.6,
+        "first_frame": 0.7,
+        "last": "clone",
+        "last_strength": 0.6
+      },
+      {
+        "name": "2026 chained",
+        "chained_from": "2025",
+        "first_frame": 1.0
+      }
+    ],
+    "clone_prompt": "Edit image 1 and keep everything about it: the camera, the framing, the room, the light, and every person's pose, position, clothes and hair. Change only two things. First, every dancer except the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans now has the same face: one ordinary, natural face of a man of about forty-five with short dark hair, repeated on every other man and woman on the floor, each with their own hair and clothes. The woman with long dark-brown hair is the woman in image 2 and stays exactly as she is. Second, where each couple's hands are joined, the hands blur softly together into a single shape. Real skin and natural expressions; no masks, no make-up effects, no bald or featureless heads, nothing frightening. {shoes} {guardrails}",
+    "melt_prompt": "Every man on the floor has the same ordinary face, and so does every other woman; each couple's joined hands blur together into a single shape; the floorboards ripple slowly like water; the woman alone stays sharp and unchanged.",
+    "chained_prompt": "The dance goes on from this moment: every man on the floor has the same ordinary face, and so does every other woman; each couple's joined hands blur together into a single shape; the floorboards ripple slowly like water; the woman with long dark-brown hair stays sharp and unchanged."
+  }
+}
