@@ -772,6 +772,23 @@ def pat_XLSP(G):
 # a median 0.0 cm apart and up to 2.9 cm in; at 0.42, with both leaning back from the other in the closed turn (`dance.py`),
 # they are about 11 cm apart. Wider than that, his right arm was at its full reach round her to her shoulder blade)
 WHIP_D, WHIP_RL, WHIP_PSI = 0.42, 0.12, 35.0
+# her way out of the whip: her path back to her end over this many counts from 5, and her facing turning to him over
+# these counts (round 23: she walks the slot's length back, 108 to 118 cm in three steps, the fastest walk in the dance, 0.9
+# to 1.0 m/s at 6.2; her strides of 6 and 7 are 40 to 52 cm and the hips drop as each lands, the whip's anchor 5.6 cm at the
+# median against about 1 for the other anchors. Over 2.25 counts the anchor went 8.6, over 3.0 3.7 but her legs through 10
+# to 11 frames; her facing turned by 6.25 or 6.75, she turned through her own legs)
+WHIP_EXIT_LEN = 2.9
+WHIP_EXIT_TURN = (5.0, 7.2)
+# her way out's first direction turned this share from round him to along the slot (round 23: turning to him while her path
+# left round him, she travelled sideways and her right foot of 6 crossed 28 cm to the left of her left; at 0.5 with 2.9
+# counts her legs through in the whips 6 -> 1 frames, the anchor's median 5.6 -> 4.4)
+WHIP_EXIT_D0_SLOT = 0.5
+# per "lead/follow": (WHIP_EXIT_LEN, WHIP_EXIT_D0_SLOT) for that couple's whips (round 23: chorus 1's whip at 85, Lead 6
+# with follow0, their only one, over 3.0 counts: her stride into 7 there landed later and her anchor dipped 3.7 -> 5.3 cm
+# with 2.9, -> 3.5 with 3.0, and her legs through there 1 -> 0 frames; 3.0 for every whip put her legs through in others)
+WHIP_EXIT_PAIR = {"lead6/follow0": (3.0, 0.5)}
+WHIP_EXIT_SHORT_M = 0.0       # and her anchor this much short of the end she came from (m)
+WHIP_EXIT_SHAPE = (0.6, 0.0)   # her progress along it: shares eased in and out, and eased out only (the rest even)
 WHIP_EXIT_BACK, WHIP_EXIT_FALL = 5.5, 0.6   # (from this count, over this many, back on her line)
 WHIP_STANCE_ROOM_M = 0.30     # his feet apart on 3 to 5: the relaxing doesn't widen them past this
 WHIP_OFF_END, WHIP_EXIT_WIDE_M = 5.0, 0.04   # the way out on 5: the offset in their facings held to this count; her path
@@ -865,8 +882,7 @@ WHIP_J_BACK_M = 0.10            # his step back on 1, at least this far (m; 0: a
 # for one of their whips (round 22: on her way out her right foot of 6 crossed over to the left of her left as she turned, and
 # her legs went through each other at 5.8 to 6.4; 5 cm to her right, verse 1's whip at 26 went 11 -> 0 frames. At 8 cm her
 # hips dropped 11 to 12 cm on the anchor, at 7.2; at 5, 7.5 to 10.9, round 21's 5.7 to 9.0)
-WHIP_FOL_FEET_PAIR = {"lead4/follow4": {"6": (0.0, -0.05)}, "lead1/follow1@32": {"6": (0.0, -0.05)},
-                      "lead1/follow2@72": {"6": (0.0, -0.04)}}
+WHIP_FOL_FEET_PAIR = {}         # (round 23: off; her way out along the slot sooner clears her legs at 26, 32 and 72)
 WHIP_J_BACK_PAIR = {}           # a couple's own, by "lead/follow" (round 22)
 WHIP_J_BACK_IN = (0.6, 1.3)     # and from, to (counts)
 # his steps of the J by count label: (forward, left) of his centre of mass as each lands (m). Round 21: his left foot of 1
@@ -1010,11 +1026,16 @@ def pat_WHIP(G):
             p = fp(th, b)
             y_ = th + 180 if b >= WHIP_J_FOL_TURN_END else _fol_turn_in(b)
         else:
-            s = (b - 5.0) / 2.75
-            s = 0.4 * min(s, 1) + 0.6 * rc(s)
-            p = bez(fp(th1, 5.0), cw(th1), (Lf + A, 0.0), (1, 0), min(max(s, 0), 1))
+            len_, d0s_ = WHIP_EXIT_PAIR.get(G.get("pair"), (WHIP_EXIT_LEN, WHIP_EXIT_D0_SLOT))
+            s = (b - 5.0) / len_
+            s_ = min(max(s, 0.0), 1.0)
+            s = (1.0 - WHIP_EXIT_SHAPE[0] - WHIP_EXIT_SHAPE[1]) * min(s, 1) + WHIP_EXIT_SHAPE[0] * rc(s) + \
+                WHIP_EXIT_SHAPE[1] * (1.0 - (1.0 - s_) ** 2)
+            d0_ = cw(th1) * (1.0 - d0s_) + np.array([1.0, 0.0]) * d0s_
+            p = bez(fp(th1, 5.0), d0_ / max(float(np.linalg.norm(d0_)), 1e-6), (Lf + A - WHIP_EXIT_SHORT_M, 0.0), (1, 0),
+                    min(max(s, 0), 1))
             p = p + dirv(th1) * (WHIP_EXIT_WIDE_M * rc((b - 5.0) / 0.5) * (1.0 - rc((b - WHIP_EXIT_BACK) / WHIP_EXIT_FALL)))
-            y_ = ramp(b, 5.0, 7.2, th1 + 180, -180)
+            y_ = ramp(b, WHIP_EXIT_TURN[0], WHIP_EXIT_TURN[1], th1 + 180, -180)
         return float(p[0]), float(p[1]), y_
 
     def lead(b):

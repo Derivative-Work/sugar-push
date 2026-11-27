@@ -99,7 +99,15 @@ WHIP_HANDS_CLEAR_AFTER_LIMIT = 0.255 # the whip's joined hands this far from eit
 CLOSED_PALM_DEEP = 0.007      # how far his palm and fingers may press into her back in the hold
 CLOSED_PALM_RISE = 0.03       # how much further out his hand may be taken from one frame to the next (round 21: 0.018; his
 # fingers went 2.1 cm into her back as the hold let go at 5.5, 1.6 at 0.03)
-CLOSED_UA_FA_MIN_M = 0.0       # her upper arm's line this far off his forearm's in the hold (m; 0: off. Round 22 tried 0.07:
+# her elbow turned off his forearm as one smooth turn round her shoulder-to-wrist line, low-passed over this (s; 0: off), keeping
+# the two lines CLOSED_UA_FA_MIN_M apart (`Floor._ua_fa_smooth`; round 23, question 80: his forearm in her upper arm's mesh
+# 2.4 -> 2.0 cm at the median, 5.4 -> 3.5 at most, her elbow steady. By her armpit the closest point is her shoulder joint,
+# which her elbow's turn can't move: his hand 13 cm across her back took the median to 1.2-1.9 but his forearm 6.3 cm into her
+# torso's capsule, and less lift on his forearm's push put his upper arm into hers)
+CLOSED_UA_FA_TAU_S = 0.15
+CLOSED_UA_FA_MAX_DEG = 60.0    # the most it turns her elbow round her shoulder-to-wrist line (degrees)
+CLOSED_UA_FA_MIN_M = 0.08      # her upper arm's line this far off his forearm's in the hold (m; 0: off. Round 22 tried 0.07
+# as a push a frame at a time:
 # his forearm in her upper arm's mesh 2.4 -> 1.7 to 2.2 cm at the median, but her elbow stepped over 6 cm in 12 frames)
 CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his in the hold; the push on her elbow, a frame
 CLOSED_PALM_AFTER_FA = 1       # 1: his palm and fingers checked again after the forearm's push (round 21)
@@ -131,9 +139,11 @@ WHIP_J_DRAW = (1.57, 2.42, 2.6, 3.6)   # and when: in from, in by, out from, out
 # a couple's own size of draw (m) and its timing (counts later; - sooner), by "lead/follow". Round 22: chorus 1's whip at 72,
 # Lead 1 with follow2 (22 cm shorter): his wrist went out to his left sooner and his centre of mass later than in the other
 # whips, and the draw read 0.6 ahead of her curve; later alone (+0.15) took his held hand to 1.4-1.5 m/s as he turned into the
-# hold, smaller alone (0.20) read at 1.83
-WHIP_J_DRAW_M_PAIR = {"lead1/follow2": 0.23}
-WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2": 0.09}
+# hold, smaller alone (0.20) read at 1.83. Round 23: "lead/follow@beat" for one whip; with her way out changed, verse 1's
+# whips at 40 (Lead 1) and 34 (Lead 5) and chorus 1's at 88 read 0.45 to 0.5 ahead, her curve late there; later alone their
+# held hands went 1.34 to 1.58 m/s, smaller alone (0.25) never read)
+WHIP_J_DRAW_M_PAIR = {"lead1/follow2": 0.23, "lead1/follow1@40": 0.25, "lead5/follow5@34": 0.28, "lead3/follow4@88": 0.28}
+WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2": 0.09, "lead1/follow1@40": 0.06, "lead5/follow5@34": 0.04, "lead3/follow4@88": 0.04}
 WHIP_J_DRAW_CARRY = 0.0       # and carried with this share of his centre of mass's move across the slot (round 21)
 WHIP_J_DRAW_COM = 0.0         # the joined hands across the slot against his centre of mass, by this share of his sway (round 21)
 WHIP_J_DRAW_FIT = 0.12        # his draw up to this much sooner (counts) where her path curves sooner than WHIP_J_CURVE_REF
@@ -974,6 +984,8 @@ class Floor:
         self.closed_hands = set()
         self._pt_prev = {}       # each wrist's last target (t, point): a light low-pass between consecutive frames
         self._parts_cache = {}   # each dancer's body surface (DB.body_parts), for hands resting on a partner
+        self._ua_fa_ang = {}     # (and its angle round her shoulder-to-wrist line)
+        self._ua_fa = {}         # her elbow's smooth push off his forearm, carried frame to frame (round 23)
         self._uarm_parts = {}    # her left upper arm's mesh, for his forearm in the whip's closed hold (round 22)
         self._whip_pairs = None  # (lead, follow) -> the closed hold's weight curve
         self._held_prev, self._palm_push, self._srf_c = {}, {}, {}
@@ -1290,16 +1302,18 @@ class Floor:
                 # turns with him and by 3.2 drew her hand behind her)
                 lj_ = ld.state["l"]
                 if WHIP_J_DRAW_SLOT:
-                    vv_ = next((Vector((vx_, vy_, 0.0)) for ta_, tb_, vx_, vy_ in self._jdraw[id(L)][1] if ta_ <= t <= tb_), None)
+                    vv_ = next((Vector((vx_, vy_, 0.0)) for ta_, tb_, vx_, vy_, *_ in self._jdraw[id(L)][1] if ta_ <= t <= tb_), None)
                     if vv_ is not None:
                         lj_ = vv_
                 # (a couple's own size of draw, by "lead/follow": a tall lead's reads sooner; round 22)
-                C = C + lj_ * (WHIP_J_DRAW_M_PAIR.get(f"{L.lead}/{L.follow}", WHIP_J_DRAW_M) * jd_)
+                b0w_ = next((w_[4] for w_ in self._jdraw[id(L)][1] if w_[0] <= t <= w_[1]), None)
+                C = C + lj_ * (WHIP_J_DRAW_M_PAIR.get(f"{L.lead}/{L.follow}@{b0w_}",
+                                                      WHIP_J_DRAW_M_PAIR.get(f"{L.lead}/{L.follow}", WHIP_J_DRAW_M)) * jd_)
             if WHIP_J_DRAW_COM > 0 and id(L) in self._jdraw:
                 # (the joined hands across the slot against his centre of mass, not his hips' sway, from before the draw
                 # to after it: `whip_entry` reads the draw so, and with his steps changed, his sway moved a whip's draw by up
                 # to 0.3 beat either way; round 21)
-                for ta_, tb_, vx_, vy_ in self._jdraw[id(L)][1]:
+                for ta_, tb_, vx_, vy_, *_ in self._jdraw[id(L)][1]:
                     if ta_ <= t <= tb_:
                         e_ = DS.smoother(min(1.0, (t - ta_) / 0.25, (tb_ - t) / 0.25))
                         X_ = np.asarray(self.plan.tracks[L.lead].X(t), float).ravel()
@@ -1309,7 +1323,7 @@ class Floor:
             if WHIP_J_DRAW_CARRY > 0 and id(L) in self._jdraw:
                 # (and carried across the slot with his centre of mass as it goes out to his left: half his move was lost
                 # from the draw as `whip_entry` reads it, against his centre of mass; round 21)
-                for ta_, tb_, vx_, vy_ in self._jdraw[id(L)][1]:
+                for ta_, tb_, vx_, vy_, *_ in self._jdraw[id(L)][1]:
                     if ta_ <= t <= tb_:
                         e_ = DS.smoother(min(1.0, (t - ta_) / 0.25, (tb_ - t) / 0.25))
                         tr_ = self.plan.tracks[L.lead]
@@ -1726,7 +1740,8 @@ class Floor:
                     continue
                 off_ = P.tracks[ins["lead"]].style["offset"]
                 a0, a1, b0_, b1_ = WHIP_J_DRAW
-                dp_ = WHIP_J_DRAW_SHIFT_PAIR.get(f"{ins['lead']}/{ins['follow']}", 0.0)
+                dp_ = WHIP_J_DRAW_SHIFT_PAIR.get(f"{ins['lead']}/{ins['follow']}@{ins['b0']}",
+                                                 WHIP_J_DRAW_SHIFT_PAIR.get(f"{ins['lead']}/{ins['follow']}", 0.0))
                 if dp_:
                     # (a couple's draw later or sooner than the rest: chorus 1's whip at 72, Lead 1 with follow2, read 0.6
                     # ahead of her curve, which comes late for that small follow; round 22)
@@ -1741,7 +1756,7 @@ class Floor:
                     ks.setdefault(id(L), []).append((P.T(ins["b0"] + float(lab) - 1.0) + off_, [v]))
                 u_ = ins["u"]
                 win.setdefault(id(L), []).append((P.T(ins["b0"] + a0 - 1.2) + off_, P.T(ins["b0"] + b1_ - 0.8) + off_,
-                                                  -float(u_[1]), float(u_[0])))
+                                                  -float(u_[1]), float(u_[0]), ins["b0"]))
         return {k: (DS.Curve([(-1e9, [0.0])] + sorted(v)), win.get(k, [])) for k, v in ks.items()}
 
     def _tuck_arms_apart(self, links, t, arm_in, ratios):
@@ -2271,7 +2286,7 @@ class Floor:
                     dd_, qa_, qb_ = DB.seg_closest(np.array(sa_), np.array(ea_), np.array(ld.body.head("RightArm")),
                                                    np.array(ld.body.head("RightForeArm")))
                     need_ = CLOSED_UA_MIN_M - dd_
-                    if CLOSED_UA_FA_MIN_M > 0:
+                    if CLOSED_UA_FA_MIN_M > 0 and CLOSED_UA_FA_TAU_S <= 0:
                         # (and off his right forearm under it: on the mesh his forearm went a median 2.4 cm into her
                         # upper arm by her armpit; round 22)
                         df_, qa2_, qb2_ = DB.seg_closest(np.array(sa_), np.array(ea_), np.array(ld.body.head("RightForeArm")),
@@ -2292,13 +2307,16 @@ class Floor:
                         break
                     off_ = off_ * 0.5
                     ratios[kf] = (fd.arm("Left", P1, y0, n0, po0 + off_, t), ratios[kf][1])
+                v_ua_ = self._ua_fa_smooth(kf, fd, ld, P1, y0, n0, po0 + off_, t, ratios) if CLOSED_UA_FA_TAU_S > 0 else Vector()
                 self._ua_push[kf] = (t, off_.copy())
+                self._ua_fa[kf] = (t, v_ua_.copy(), self._ua_fa_ang.get(kf, (0, 0, 0.0))[2])
             # her palm resting on his upper arm, not in it, as the arms stand after all of the above (what the hold's
             # audit measures), and as she lets go: round 16, 2 cm in at 5.5 of rotation 1's whip, her hand easing back
             # to her own path through his arm
             # (the push carried from frame to frame, easing out, and rising by at most HOLD_HAND_RISE_M a frame: put on
             # and taken off in one frame, the wrist stepped 6 cm)
-            off2_ = self._ua_push.get(kf, (0, Vector()))[1] if fd.swv_mode is None else Vector()
+            off2_ = (self._ua_push.get(kf, (0, Vector()))[1] + self._ua_fa.get(kf, (0, Vector()))[1]) if fd.swv_mode is None \
+                else Vector()
             ho_ = self._hand_out.get(kf)
             add_ = ho_[1] * HOLD_HAND_KEEP if ho_ is not None and 0.0 < t - ho_[0] <= 0.05 else Vector()
             if add_.length > 1e-4:
@@ -2327,6 +2345,57 @@ class Floor:
             pv = self._pt_prev.get(kf)
             if pv is not None:
                 self._pt_prev[kf] = (pv[0], P1.copy())
+
+    def _ua_fa_smooth(self, kf, fd, ld, P1, y0, n0, pole0, t, ratios):
+        """Her left upper arm eased off his right forearm in the closed hold (round 23, question 80: on the mesh his forearm was a
+        median 2.4 cm into her upper arm by her armpit): her elbow turned round her shoulder-to-wrist line by the least angle,
+        either way, that keeps her upper arm's line CLOSED_UA_FA_MIN_M off his forearm's, then that angle low-passed in time
+        (CLOSED_UA_FA_TAU_S), as his forearm's own push off her back is (`_fa_smooth`). Pushed a frame at a time her elbow
+        stepped over 6 cm in 12 frames (round 22); its pole pushed as a vector, her folded arm's elbow flipped 40 cm (round 23).
+        Returns the pole offset used (from pole0)."""
+        hb = ld.body
+        B = fd.body
+
+        def gap():
+            return DB.seg_closest(np.array(B.head("LeftArm")), np.array(B.head("LeftForeArm")),
+                                  np.array(hb.head("RightForeArm")), np.array(hb.head("RightHand")))[0]
+        S_, W_, E_ = B.head("LeftArm"), B.head("LeftHand"), B.head("LeftForeArm")
+        ax_ = W_ - S_
+        if ax_.length < 1e-4:
+            return Vector()
+        u_ = ax_.normalized()
+        r0_ = (E_ - S_) - u_ * (E_ - S_).dot(u_)
+        if r0_.length < 1e-4:
+            return Vector()
+        r0_.normalize()
+        mid_ = S_ + u_ * (0.5 * ax_.length)
+
+        def pole_at(a_):
+            return mid_ + (Quaternion(u_, math.radians(a_)) @ r0_) * 0.4
+
+        def offset(a_):
+            return pole_at(a_) - pole0 if abs(a_) > 1e-6 else Vector()
+        a_need = 0.0
+        if CLOSED_UA_FA_MIN_M - gap() > 0.0:
+            best_ = None
+            for sg_ in (1.0, -1.0):
+                for a_ in range(5, int(CLOSED_UA_FA_MAX_DEG) + 1, 5):
+                    fd.state["avoid_pt"] = None
+                    fd.arm("Left", P1, y0, n0, pole_at(sg_ * a_), t)
+                    if gap() >= CLOSED_UA_FA_MIN_M:
+                        if best_ is None or a_ < abs(best_):
+                            best_ = sg_ * a_
+                        break
+            a_need = best_ if best_ is not None else 0.0
+        prev_ = self._ua_fa.get(kf)
+        ap_ = prev_[2] if prev_ is not None and 0.0 < t - prev_[0] <= 0.05 else 0.0
+        k_ = 1.0 - math.exp(-(1.0 / self.fps) / CLOSED_UA_FA_TAU_S)
+        a_ = ap_ + (a_need - ap_) * k_
+        fd.state["avoid_pt"] = None
+        v_ = offset(a_) if abs(a_) > 0.05 else Vector()
+        ratios[kf] = (fd.arm("Left", P1, y0, n0, pole0 + v_, t), ratios[kf][1])
+        self._ua_fa_ang[kf] = (t, v_.copy(), a_)
+        return v_
 
     def _steady(self, key, t, d, c):
         """A correction onto a dancer's surface, low-passed in the frame of her chest (SURFACE_TAU_S), so it rides her
@@ -2679,9 +2748,17 @@ class Floor:
                         a0_, a1_ = pb_.head("RightArm"), pb_.head("RightForeArm")
                         pp_ = d.body.palm_point(s)
                         dd_ = DB.seg_dist(np.array(pp_), np.array(pp_), np.array(a0_), np.array(a1_))
+                        # (and where along his upper arm her palm is, 0 at his shoulder joint to 1 at his elbow, by thirds: the
+                        # close-ups showed it by his collar as the hold formed; round 23)
+                        ax_ = a1_ - a0_
+                        u_ = (pp_ - a0_).dot(ax_) / max(ax_.length_squared, 1e-9)
+                        third_ = "his shoulder's third" if u_ < 1 / 3 else ("its middle third" if u_ < 2 / 3 else "his elbow's third")
                         R.setdefault("contact_detail", []).append(
                             (f, "held: her left hand on his upper arm",
-                             round(float(DB.UPPER_ARM_R + DB.SLEEVE_M - dd_), 4), f"{name} palm -> {pn}"))
+                             round(float(DB.UPPER_ARM_R + DB.SLEEVE_M - dd_), 4), f"{name} palm -> {pn} at {u_:.2f} of it"))
+                        R.setdefault("contact_detail", []).append(
+                            (f, f"held: her left hand on his upper arm, {third_}",
+                             round(float(DB.UPPER_ARM_R + DB.SLEEVE_M - dd_), 4), f"{name} palm -> {pn} at {u_:.2f} of it"))
                 if pn and (name, s) not in self.closed_hands:
                     hits = DB.sphere_hits(sph, parts[pn], D[pn].body)
                     for pt, (pen, kind) in hits.items():

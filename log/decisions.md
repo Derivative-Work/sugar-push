@@ -770,3 +770,26 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Twenty-second round"); productio
     + 1 cm, and the reason the whip's anchor sinks;
   - his forearm out of her armpit (median 1.5 cm or less, deepest 3 cm or less) without elbow jumps;
   - where her left hand lands on his arm in the hold.
+
+## 34. 2026-11-27 — M3 dance, twenty-third round: her way out of the whip clean for every whip and the anchor shallower; the rounds now wait on the human (agent, from decisions 33; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Twenty-third round"); production log 34.
+- **The subagent's proposals 119–124 are accepted.**
+  - **119, her way out of the whip along the slot sooner and over 2.9 counts, for every whip:** her legs through each
+    other in the whips 6 → 0 frames; the whip's anchor 5.6 → 4.3 cm at the median and 10.9 → 7.5 at the deepest, every
+    whip within round 21's + 1 cm.
+  - **120, one couple's way out over 3.0 counts** (chorus 1's whip at 85); **121, proposal 113 (her step of 6 per
+    couple) withdrawn.**
+  - **122, her elbow turned off his forearm in the hold, smoothed:** his forearm in her upper arm 2.4 → 2.1 cm at the
+    median, deepest 5.4 → 4.1.
+  - **123, the draw per whip where the new footwork moved it:** every draw 0.1 to 0.35 beat ahead of her curve.
+  - **124, her left hand on his upper arm checked by thirds of his arm:** it rests on the middle third, 0.2 cm off his
+    sleeve.
+- **125, the pieces tried and switched off, is recorded.**
+- **Open questions 82–84, answered by the agent:**
+  - **82:** his forearm against her armpit, 2 cm into the mesh as the hold forms, is left. It doesn't read at the cameras'
+    distance, and at M4 the video model draws the people anew from the depth guide.
+  - **83:** the whip's anchor at 4.3 cm is accepted as the landing of a 1.1 m walk back in three steps.
+  - **84:** the small misses from the new way out are accepted: 0.1 to 0.2 cm over a line, or a frame or three.
+- **No further round is briefed for now.** What's left is below what the cameras show. The next changes wait on the
+  human's notes on the J, the tuck turn's timing (open question 47) and the hold's openness.
