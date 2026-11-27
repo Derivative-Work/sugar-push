@@ -565,6 +565,9 @@ TUCK_LEAD_IN = (0.25, 3.7, 4.3, 5.3, 6.5)
 # body stepping in under the raised hand took it to 1.34 m/s and the hand coming down to 1.26; round 21, open question 71)
 TUCK_LEAD_IN_TALL = (0.12, 3.7, 4.3, 5.3, 6.5)
 TUCK_TALL_DH_M = 0.15
+# and his steps of the tuck placed by label, (forward, left) of where they land (round 22: his left foot of 4 back 9 cm, as
+# her right foot swings into 5 past it: Lead 1's was 5.4 cm from follow1's in verse 1's tuck at 20, 2.75 cm in on the feet)
+TUCK_LEAD_STEPS_TALL = {"4": (-0.09, 0.0)}
 # (sooner where the next thing needs the hand: the hands open for a rotation a beat before its release, and an underarm
 # pass starts its raise on the 0.3 before its 1; cut short there, the hand came down at 1.1 to 1.5 m/s)
 TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.45, 6.2), (4.5, 6.3)
@@ -858,17 +861,31 @@ WHIP_L3_L = 0.38                # and across it, to his left (round 19: 0.08)
 WHIP_M_DRIFT_L = -0.29          # the turn's centre moves this far across the slot over 3 to 5 (eased): her way out as round 19's
 WHIP_J_STEM = 1.3               # his path straight back until this count, then out of the slot
 WHIP_J_BACK_M = 0.10            # his step back on 1, at least this far (m; 0: as far as her arms allow, 2 to 5 cm; round 21)
+# her steps in a couple's whip moved by label, (forward, left) in her frame as each lands, by "lead/follow" or "lead/follow@beat"
+# for one of their whips (round 22: on her way out her right foot of 6 crossed over to the left of her left as she turned, and
+# her legs went through each other at 5.8 to 6.4; 5 cm to her right, verse 1's whip at 26 went 11 -> 0 frames. At 8 cm her
+# hips dropped 11 to 12 cm on the anchor, at 7.2; at 5, 7.5 to 10.9, round 21's 5.7 to 9.0)
+WHIP_FOL_FEET_PAIR = {"lead4/follow4": {"6": (0.0, -0.05)}, "lead1/follow1@32": {"6": (0.0, -0.05)},
+                      "lead1/follow2@72": {"6": (0.0, -0.04)}}
+WHIP_J_BACK_PAIR = {}           # a couple's own, by "lead/follow" (round 22)
 WHIP_J_BACK_IN = (0.6, 1.3)     # and from, to (counts)
 # his steps of the J by count label: (forward, left) of his centre of mass as each lands (m). Round 21: his left foot of 1
 # back and to his left, so his right of 2 steps out of the slot in front of it, not behind (round 20: his shins through
 # each other at 1.95 to 2.3 in three whips); his right of 2 placed too (K2), her knees bowed round her own legs at 3.2
 WHIP_J_LEAD_FEET = {"1": (-0.10, 0.06)}
+# a couple's own places over those, by "lead/follow" (None: as the pattern places it). Round 22: Lead 1 with follow2 (22 cm
+# shorter, chorus 1's whip at 72), his right foot of 2 placed forward of his left (it had landed beside and behind it, his legs
+# through each other for 8 frames and his pelvis 5.5 cm down at 2); Lead 4's left foot of 1 as the pattern places it with
+# follow5 (her knee bowed and her feet crossed into the hold at 79) and with follow4 (his pelvis at 2 at 26)
+WHIP_J_LEAD_FEET_PAIR = {"lead1/follow2": {"2": (0.07, 0.03)}, "lead4/follow5": {"1": None}, "lead4/follow4": {"1": None}}
 # a swing in the whip curved round the dancer's own standing foot (1) or leg (2) (`Plan._whip_own_bows`; 0: off; round 21, tried
 # and left off: her knees bowed less, but the curves changed which placements the whip's search kept, and her legs went through
 # each other more)
 WHIP_OWN_BOWS = 0
 WHIP_OWN_BOWS_LAST = 0          # 1: those curves chosen once, after the whip's search, not with every candidate in it
-WHIP_OWN_BOWS_TO, WHIP_OWN_BOWS_ANCHOR = 5.0, 0   # (to this count; 1: the anchor's swing too: her left foot swings into 7
+WHIP_OWN_BOWS_FROM = 2.0          # (the swings landing from this count; round 22: counts, as TO is)
+WHIP_OWN_BOWS_PART_M = 1.0        # a curve may bring the swing this near the partner's feet (m; 1.0: no nearer than before)
+WHIP_OWN_BOWS_TO, WHIP_OWN_BOWS_ANCHOR = 6.0, 0   # (to this count; 1: the anchor's swing too: her left foot swings into 7
 # past her right of 6 and her legs go through each other at 5.9 to 6.3 in verse 1's whip at 26)
 WHIP_J_HOOK = 1.75              # her walk in straight until this count, then turning into the hold
 WHIP_J_FOL_TURN = 2.3           # and her body turning into it from this count, after the draw reads and the hold is taken
@@ -1006,12 +1023,13 @@ def pat_WHIP(G):
 
     def _lead(b):
         rk = min(0.11, G["rock"])
-        if WHIP_J_BACK_M > 0:
-            rk = max(rk, WHIP_J_BACK_M)
+        back_ = WHIP_J_BACK_PAIR.get(G.get("pair"), WHIP_J_BACK_M)
+        if back_ > 0:
+            rk = max(rk, back_)
         if b < WHIP_J_STEM:
             # the J's stem: straight back on 1, as far as her arms allow (the stretch); with WHIP_J_BACK_M, a step back
             # that reads, as she starts in
-            if WHIP_J_BACK_M > 0:
+            if back_ > 0:
                 return ramp(b, WHIP_J_BACK_IN[0], WHIP_J_BACK_IN[1], 0.0, -rk), 0.0, 0
             return ramp(b, 0.5, 1.2, 0.0, -rk), 0.0, 0
         if b < 3.0:
@@ -1670,6 +1688,7 @@ class Plan:
         g["rock"] = float(np.clip(c.geo["Amax"] - 0.015 - max(last, g["A"]), 0.03, 0.13))
         # (his height over hers: the tuck turn's way back for near-equal heights, TUCK_TRAVEL_EQ)
         g["dh"] = float(self.dims[c.lead.person]["height"] - self.dims[c.follow.person]["height"])
+        g["pair"] = f"{c.lead.name}/{c.follow.name}"
         return g
 
     def _pattern(self, c, name, b0):
@@ -3193,7 +3212,7 @@ class Plan:
         curve that clears it best without coming nearer the partner's feet (round 21: with his J steps crossing in front,
         `_whip_bows` took the curve off her left foot's swing into &3, 0.24 -> 0, and her knee bowed 10 to 15 cm out
         round her own leg at 3.15 to 3.45 in 9 of 11 whips). The steps stay where they are."""
-        lo, hi = self.T(b0 + 1.0), self.T(b0 + WHIP_OWN_BOWS_TO)
+        lo, hi = self.T(b0 + WHIP_OWN_BOWS_FROM - 1.0), self.T(b0 + WHIP_OWN_BOWS_TO - 1.0)
         skip_ = ("tap", "kick", "start") if WHIP_OWN_BOWS_ANCHOR else ("tap", "kick", "start", "anchor")
         for tr, o_ in ((fo, ld), (ld, fo)):
             for F, G in (("L", "R"), ("R", "L")):
@@ -3224,7 +3243,7 @@ class Plan:
                     pf0 = part(bw0)
                     def score(bw):
                         v_ = (-legs(bw) - 0.01 * abs(bw)) if WHIP_OWN_BOWS == 2 else min(own(bw), OWN_FEET_GAP_M) - 0.05 * abs(bw)
-                        if part(bw) < min(pf0, FOOT_GAP_M) - 1e-4:
+                        if part(bw) < min(pf0, FOOT_GAP_M, WHIP_OWN_BOWS_PART_M) - 1e-4:
                             v_ -= 1.0
                         return v_
                     best = max((j_ * 0.04 for j_ in range(-6, 7)), key=lambda b_: (score(b_), -abs(b_ - bw0)))
@@ -3518,6 +3537,28 @@ class Plan:
         tr.stretch_s = Samples(t0, dt, gauss_smooth(np.clip(stretch if tr.role in ("lead", "follow") else
                                                             np.zeros(n), -0.4, 0.4), 3))
 
+    def _fol_feet_pair(self, tr, t, b0=None):
+        """Her steps in a whip moved by label for the couple she dances it with at t (`WHIP_FOL_FEET_PAIR`, "lead/follow", or
+        "lead/follow@beat" for one of their whips)."""
+        ld = next((nm for ta, tb, nm in tr.partners if ta <= t + 0.5 < tb), None)
+        return WHIP_FOL_FEET_PAIR.get(f"{ld}/{tr.name}@{b0}", WHIP_FOL_FEET_PAIR.get(f"{ld}/{tr.name}", {}))
+
+    def _partner_dh(self, tr, t):
+        """How much taller the lead is than the follow he dances with at t (m; 0 if none)."""
+        fo = next((f_ for f_ in self.tracks.values() if f_.role == "follow" and
+                   any(nm == tr.name and ta <= t + 0.5 < tb for ta, tb, nm in f_.partners)), None)
+        return 0.0 if fo is None else float(self.dims[tr.person]["height"] - self.dims[fo.person]["height"])
+
+    def _j_lead_feet(self, tr, t):
+        """His steps of the J placed by label (`WHIP_J_LEAD_FEET`), with a couple's own places over them
+        (`WHIP_J_LEAD_FEET_PAIR`, by "lead/follow" as they dance the whip at t)."""
+        if not WHIP_J_LEAD_FEET_PAIR:
+            return WHIP_J_LEAD_FEET
+        fo = next((f_.name for f_ in self.tracks.values() if f_.role == "follow" and
+                   any(nm == tr.name and ta <= t + 0.5 < tb for ta, tb, nm in f_.partners)), None)
+        jf_ = {**WHIP_J_LEAD_FEET, **WHIP_J_LEAD_FEET_PAIR.get(f"{tr.name}/{fo}", {})}
+        return {k_: v_ for k_, v_ in jf_.items() if v_ is not None}     # (None: that step as the pattern places it)
+
     def _feet(self, tr):
         """Each step lands at its time, under or around the CoM where the weight will be, within leg reach; feet stay
         planted between steps; taps and kicks touch or swing without weight; a turning step pivots on the ball."""
@@ -3633,13 +3674,26 @@ class Plan:
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = np.asarray(tr.pelvis(ev.t) if hasattr(tr, "sway") else tr.X(ev.t))[:2] + TUCK_STEP5_UNDER[0] * fwd_of(yl_) + \
                     TUCK_STEP5_UNDER[1] * left_of(yl_)
-            elif ev.pattern == "WHIP" and tr.role == "lead" and ev.label in WHIP_J_LEAD_FEET:
+            elif ev.pattern == "WHIP" and tr.role == "lead" and ev.label in self._j_lead_feet(tr, ev.t):
                 # (his steps of the J, placed in his own frame against his centre of mass as each lands: his left foot back
                 # on 1, a step that reads, and his right foot of 2 forward of it, so his legs don't pass through each other
-                # as he leaves the slot; round 21)
+                # as he leaves the slot; round 21. Per couple where their sizes need another place: round 22)
+                jf_ = self._j_lead_feet(tr, ev.t)
                 yl_ = float(tr.yaw(ev.t)[0])
-                pos = np.asarray(tr.X(ev.t))[:2] + WHIP_J_LEAD_FEET[ev.label][0] * fwd_of(yl_) + \
-                    WHIP_J_LEAD_FEET[ev.label][1] * left_of(yl_)
+                pos = np.asarray(tr.X(ev.t))[:2] + jf_[ev.label][0] * fwd_of(yl_) + jf_[ev.label][1] * left_of(yl_)
+            elif ev.pattern == "WHIP" and tr.role == "follow" and WHIP_FOL_FEET_PAIR and \
+                    ev.label in self._fol_feet_pair(tr, ev.t, ev.b0):
+                # (a couple's own place for one of her steps in the whip, against where the pattern puts it, in her frame as
+                # it lands; round 22)
+                ff_ = self._fol_feet_pair(tr, ev.t, ev.b0)
+                yl_ = float(tr.yaw(ev.t)[0])
+                pos = pos + ff_[ev.label][0] * fwd_of(yl_) + ff_[ev.label][1] * left_of(yl_)
+            elif ev.pattern == "TUCK" and tr.role == "lead" and ev.label in TUCK_LEAD_STEPS_TALL and \
+                    self._partner_dh(tr, ev.t) >= TUCK_TALL_DH_M:
+                # (a tall lead's shorter step in: his left foot of 4 a little back, clear of her right foot's swing into
+                # 5; round 21's step put it 5.4 cm from it in verse 1's tuck at 20; round 22)
+                yl_ = float(tr.yaw(ev.t)[0])
+                pos = pos + TUCK_LEAD_STEPS_TALL[ev.label][0] * fwd_of(yl_) + TUCK_LEAD_STEPS_TALL[ev.label][1] * left_of(yl_)
             elif ev.pattern == "TUCK" and tr.role == "follow" and ev.label in TUCK_STEPS:
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = pos + TUCK_STEPS[ev.label][0] * fwd_of(yl_) + TUCK_STEPS[ev.label][1] * left_of(yl_)

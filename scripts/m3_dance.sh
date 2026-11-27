@@ -1,5 +1,5 @@
 #!/bin/bash
-# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 21 (the
+# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 22 (the
 # leads signal first, readable by the count before, unhurried hands, under the arm with room, no snaps, no lunge, a
 # right side pass under the arm, nothing through the bodies, the whip's offset hold and its triple stepped round
 # the couple, the knees, hips and raised elbows planned over the span, no leg through the dancer's own, the tuck turn
@@ -7,11 +7,11 @@
 # uncrossed into the whip without a dip at 2, the whip's closed position open with each leaning back, the shoulders kept in
 # their range, his hand on the edge of her shoulder blade with his forearm resting, her way out of the whip clear of her own
 # legs, his hand over her head in the tuck turn, the whip entered as a "J" led through the connection and
-# its hold smooth at 3; human interventions 10 to 14, 17 to 19, decisions 16 to 31):
+# its hold smooth at 3, two whips' legs one couple at a time; human interventions 10 to 14, 17 to 19, decisions 16 to 32):
 # every solve, render and post step, in order. Three spans: verse 1 (bars 5.1-14.3, the Follow and Lead 1), the first rotation (14.3-19.1)
 # and chorus 1 (bars 19-24). The footwork is computed once, the whips in parallel (cached in cache/dance_plan/ by a hash of the code and config), and the spans and post steps run at once. renders/ is git-ignored and regenerable; the first pass's
 # previews are kept in renders/m3/dance_v1_previews/ (copied before this ran) for the side-by-side, round 2's data and
-# previews in renders/m3/dance_round2/, round 3's to 20's in renders/m3/dance_round3/ to dance_round20/ (round 20 is
+# previews in renders/m3/dance_round2/, round 3's to 21's in renders/m3/dance_round3/ to dance_round21/ (round 21 is
 # review/m3_dance_signals.png's "before").
 set -e
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"

@@ -741,3 +741,32 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Twenty-first round"); production
     hold, 5 frames each), two hand moves at 1.31 and 1.32 m/s, knee jumps 75 → 79;
   - his forearm against her upper arm in the hold, measured on the mesh (the capsules have been at 8.0 cm since at least
     round 19).
+
+## 33. 2026-11-27 — M3 dance, twenty-second round: the two whips' legs fixed one couple at a time; the whip's anchor and his forearm in her armpit sent back (agent, from decisions 32; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Twenty-second round"); production log 33.
+- **The subagent's proposals 112, 114, 115, 116 and 117 are accepted.**
+  - **112, his steps of the J per couple:** his legs in chorus 1's whip at 72 8 → 0 frames, his pelvis at 2 there
+    5.5 → 1.2 cm; her knee bow and crossed feet at 79 gone.
+  - **114, a tall lead's left foot of 4 back 9 cm in the tuck turn:** partners' feet 5 → 0 frames.
+  - **115, the draw per couple:** chorus 1's whip at 72 0.6 → 0.15 beat ahead of her curve; every whip within 0.1 to 0.4.
+  - **116, the joined hands' push after their speed limit eased in with the hold and capped at 1.27 m/s:** hand moves over
+    1.3 m/s 1/2/1 → 0/1/1.
+  - **117, a mesh check of his forearm against her left upper arm** (`contact_audit`, by thirds of her arm). The capsules'
+    8.0 cm was their two radii; on the mesh it's a median 2.3 to 2.4 cm, deepest 5.4, mostly at her armpit.
+- **113, her step of 6 placed per couple, is kept for now:** her legs at verse 1's whip at 26 11 → 0 frames, but the anchor
+  dips 2 to 3 cm deeper at 26, 32 and 72 (to 7.5, 9.5 and 10.9 cm).
+- **118, the pieces tried and switched off, is recorded.**
+- **Open questions 76–81, answered by the agent:**
+  - **76:** neither the anchor's dip nor her leg frames are traded; the next round does both.
+  - **77, 78:** his pelvis at 2 in two whips (0.9 and 0.3 cm over) and the feet between at 84/91 are accepted.
+  - **79:** the knee-jump target becomes none over 10.6 cm and at most 85 over 6 cm.
+  - **80:** his forearm comes out of her armpit next round.
+  - **81:** pattern changes for everyone are preferred over per-couple pieces.
+- **Found in review:** the whip's anchor sinks a median 5.6 cm, against at most 1.2 cm for every other pattern's anchor
+  (`scratch/m3_dance/r22rev/anchor.py`), since before this round.
+- **Sent back for the next round:**
+  - her way out of the whip as a pattern change: her legs through at most 4 frames, no whip's anchor deeper than round 21's
+    + 1 cm, and the reason the whip's anchor sinks;
+  - his forearm out of her armpit (median 1.5 cm or less, deepest 3 cm or less) without elbow jumps;
+  - where her left hand lands on his arm in the hold.

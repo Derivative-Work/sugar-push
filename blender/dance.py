@@ -87,6 +87,11 @@ UAP_ELBOW_AHEAD = 0.42        # her raised elbow this far ahead under the arch (
 LEAD_RAISED_POLE_UP = 0.1     # his elbow's pole under a raised hand: up this much of 0.35 below his shoulder (round 17; 0.3)
 HELD_RAISED_MS = 1.14         # the same for a raised hand in a pass: her wrist swings round the joined point, so it runs faster
 HELD_MAX_MS = 1.05            # the joined hands' point, in the world, frame to frame (held hands stay under 1.3 m/s)
+WHIP_HANDS_CLEAR_AFTER_PAIR = {}  # a couple's own, by "lead/follow" (m; round 22)
+WHIP_HANDS_CLEAR_AFTER_LAG_S = 0.2   # that push weighted by the hold this long after (s; None: from a second before it.
+# Round 22: from a second before, it took the held hands to 1.31 m/s as the hold formed)
+WHIP_HANDS_CLEAR_MAX_MS = 1.27  # and the hands' point no faster than this after that push (m/s; 0: off. Round 22: 1.2 and 1.25
+# pressed her fingers 0.4 to 0.5 cm further into his chest in verse 1; 1.3, a held hand still 1.31 m/s)
 WHIP_HANDS_CLEAR_AFTER_LIMIT = 0.255 # the whip's joined hands this far from either torso's axis again after that limit (m; 0: off;
 # round 21: held back by the limit as he turned into the J's hold, the hands came 18 to 21 cm from his axis and her fingers
 # went 4 to 5 cm into his chest; at 0.28 again, the held hands 1.6 m/s, at 0.24 her fingers still 3.9 cm)
@@ -94,6 +99,8 @@ WHIP_HANDS_CLEAR_AFTER_LIMIT = 0.255 # the whip's joined hands this far from eit
 CLOSED_PALM_DEEP = 0.007      # how far his palm and fingers may press into her back in the hold
 CLOSED_PALM_RISE = 0.03       # how much further out his hand may be taken from one frame to the next (round 21: 0.018; his
 # fingers went 2.1 cm into her back as the hold let go at 5.5, 1.6 at 0.03)
+CLOSED_UA_FA_MIN_M = 0.0       # her upper arm's line this far off his forearm's in the hold (m; 0: off. Round 22 tried 0.07:
+# his forearm in her upper arm's mesh 2.4 -> 1.7 to 2.2 cm at the median, but her elbow stepped over 6 cm in 12 frames)
 CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his in the hold; the push on her elbow, a frame
 CLOSED_PALM_AFTER_FA = 1       # 1: his palm and fingers checked again after the forearm's push (round 21)
 CLOSED_PALM_KEEP = 0.85       # how much of last frame's push is kept
@@ -121,6 +128,12 @@ ARCH_Z_TAU_S = 0.05           # the arch's height, low-passed: under the edge of
 SURFACE_TAU_S = 0.08          # a correction onto her back's surface, low-passed in her chest's frame
 WHIP_J_DRAW_M = 0.33          # the whip's J: his left hand drawn this far to his left on 2 (round 20)
 WHIP_J_DRAW = (1.57, 2.42, 2.6, 3.6)   # and when: in from, in by, out from, out by (counts, his timing; minimum jerk)
+# a couple's own size of draw (m) and its timing (counts later; - sooner), by "lead/follow". Round 22: chorus 1's whip at 72,
+# Lead 1 with follow2 (22 cm shorter): his wrist went out to his left sooner and his centre of mass later than in the other
+# whips, and the draw read 0.6 ahead of her curve; later alone (+0.15) took his held hand to 1.4-1.5 m/s as he turned into the
+# hold, smaller alone (0.20) read at 1.83
+WHIP_J_DRAW_M_PAIR = {"lead1/follow2": 0.23}
+WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2": 0.09}
 WHIP_J_DRAW_CARRY = 0.0       # and carried with this share of his centre of mass's move across the slot (round 21)
 WHIP_J_DRAW_COM = 0.0         # the joined hands across the slot against his centre of mass, by this share of his sway (round 21)
 WHIP_J_DRAW_FIT = 0.12        # his draw up to this much sooner (counts) where her path curves sooner than WHIP_J_CURVE_REF
@@ -961,6 +974,7 @@ class Floor:
         self.closed_hands = set()
         self._pt_prev = {}       # each wrist's last target (t, point): a light low-pass between consecutive frames
         self._parts_cache = {}   # each dancer's body surface (DB.body_parts), for hands resting on a partner
+        self._uarm_parts = {}    # her left upper arm's mesh, for his forearm in the whip's closed hold (round 22)
         self._whip_pairs = None  # (lead, follow) -> the closed hold's weight curve
         self._held_prev, self._palm_push, self._srf_c = {}, {}, {}
         self._fa_push = {}       # his elbow's push off her back in the hold, carried (t, offset; round 20)
@@ -1279,7 +1293,8 @@ class Floor:
                     vv_ = next((Vector((vx_, vy_, 0.0)) for ta_, tb_, vx_, vy_ in self._jdraw[id(L)][1] if ta_ <= t <= tb_), None)
                     if vv_ is not None:
                         lj_ = vv_
-                C = C + lj_ * (WHIP_J_DRAW_M * jd_)
+                # (a couple's own size of draw, by "lead/follow": a tall lead's reads sooner; round 22)
+                C = C + lj_ * (WHIP_J_DRAW_M_PAIR.get(f"{L.lead}/{L.follow}", WHIP_J_DRAW_M) * jd_)
             if WHIP_J_DRAW_COM > 0 and id(L) in self._jdraw:
                 # (the joined hands across the slot against his centre of mass, not his hips' sway, from before the draw
                 # to after it: `whip_entry` reads the draw so, and with his steps changed, his sway moved a whip's draw by up
@@ -1456,16 +1471,28 @@ class Floor:
                     # (the whip's joined hands clear of both bodies again after the speed limit: held back by it as he
                     # turned into the hold, the hands' point came 18 to 21 cm from his axis at 3.2 to 3.8 and her fingers
                     # went 4 to 5 cm into his chest; round 21)
-                    wj_ = DS.smoother(max(self._pose_w(self._whip_pairs[(L.lead, L.follow)], t + dt_)
-                                          for dt_ in (-1.0, -0.5, 0.0, 0.5)))
-                    if wj_ > 0:
-                        for bd_, cl_ in ((ld.body, WHIP_HANDS_CLEAR_AFTER_LIMIT), (fd.body, WHIP_HANDS_CLEAR_AFTER_LIMIT)):
+                    if WHIP_HANDS_CLEAR_AFTER_LAG_S is None:
+                        wj_ = DS.smoother(max(self._pose_w(self._whip_pairs[(L.lead, L.follow)], t + dt_)
+                                              for dt_ in (-1.0, -0.5, 0.0, 0.5)))
+                    else:
+                        # (as the hold itself is taken, this long after: from a second before it, the push took the held
+                        # hands to 1.31 m/s as the hold formed at 2.5; round 22)
+                        wj_ = DS.smoother(self._pose_w(self._whip_pairs[(L.lead, L.follow)], t - WHIP_HANDS_CLEAR_AFTER_LAG_S))
+                    ca_ = WHIP_HANDS_CLEAR_AFTER_PAIR.get(f"{L.lead}/{L.follow}", WHIP_HANDS_CLEAR_AFTER_LIMIT)
+                    if wj_ > 0 and ca_ > 0:
+                        for bd_, cl_ in ((ld.body, ca_), (fd.body, ca_)):
                             a0_, a1_ = bd_.head("Hips"), bd_.head("Neck")
                             ax_ = a1_ - a0_
                             q_ = a0_ + ax_ * max(0.0, min(1.0, (C - a0_).dot(ax_) / max(ax_.length_squared, 1e-9)))
                             dh_ = Vector((C.x - q_.x, C.y - q_.y, 0.0))
                             if 1e-4 < dh_.length < cl_:
                                 C = C + dh_.normalized() * ((cl_ - dh_.length) * wj_)
+                        if WHIP_HANDS_CLEAR_MAX_MS > 0 and hp_ is not None and 0.0 < t - hp_[0] <= 0.05:
+                            # (that push itself no faster than this from the last frame: alone it took the held hands to
+                            # 1.31 m/s in two whips; round 22)
+                            dC_, mC_ = C - hp_[1], WHIP_HANDS_CLEAR_MAX_MS * (t - hp_[0])
+                            if dC_.length > mC_:
+                                C = hp_[1] + dC_ * (mC_ / dC_.length)
                 self._held_prev[id(L)] = (t, C.copy())
             po = Bc["palm_offset"]
             Pl, Pf = C - dvec * po, C + dvec * po
@@ -1699,6 +1726,11 @@ class Floor:
                     continue
                 off_ = P.tracks[ins["lead"]].style["offset"]
                 a0, a1, b0_, b1_ = WHIP_J_DRAW
+                dp_ = WHIP_J_DRAW_SHIFT_PAIR.get(f"{ins['lead']}/{ins['follow']}", 0.0)
+                if dp_:
+                    # (a couple's draw later or sooner than the rest: chorus 1's whip at 72, Lead 1 with follow2, read 0.6
+                    # ahead of her curve, which comes late for that small follow; round 22)
+                    a0, a1, b0_, b1_ = a0 + dp_, a1 + dp_, b0_ + dp_, b1_ + dp_
                 if WHIP_J_DRAW_FIT:
                     # (his draw that much sooner where her path, as the simulation carries her, starts to curve sooner than
                     # WHIP_J_CURVE_REF: he leads that follow earlier. Round 20: chorus 1's whip at 79 curved at 1.97 and its
@@ -2239,6 +2271,13 @@ class Floor:
                     dd_, qa_, qb_ = DB.seg_closest(np.array(sa_), np.array(ea_), np.array(ld.body.head("RightArm")),
                                                    np.array(ld.body.head("RightForeArm")))
                     need_ = CLOSED_UA_MIN_M - dd_
+                    if CLOSED_UA_FA_MIN_M > 0:
+                        # (and off his right forearm under it: on the mesh his forearm went a median 2.4 cm into her
+                        # upper arm by her armpit; round 22)
+                        df_, qa2_, qb2_ = DB.seg_closest(np.array(sa_), np.array(ea_), np.array(ld.body.head("RightForeArm")),
+                                                         np.array(ld.body.head("RightHand")))
+                        if CLOSED_UA_FA_MIN_M - df_ > need_:
+                            need_, qa_, qb_ = CLOSED_UA_FA_MIN_M - df_, qa2_, qb2_
                     if need_ <= 0.0 or added_ >= CLOSED_UA_RISE_M:
                         break
                     away_ = Vector(qa_) - Vector(qb_)
@@ -2607,6 +2646,34 @@ class Floor:
                             R.setdefault("contact_detail", []).append(
                                 (f, f"held: his right {lab} on her back", round(float(pen), 4),
                                  f"{name} {kind} -> {pn}"))
+                        # (and his right forearm against her left upper arm's mesh, sleeve and all, with where along her
+                        # arm the deepest is, 0 at her shoulder to 1 at her elbow: the capsules there read 8 cm, their two
+                        # radii, in every round since 19; round 22)
+                        ua_ = self._uarm_parts.get(pn)
+                        if ua_ is None:
+                            ua_ = self._uarm_parts[pn] = DB.body_parts(D[pn].coll, D[pn].body, {"LeftArm": "LeftArm"})
+                        fs_ = [x for x in sph if x[2] == "forearm"]
+                        best_ = (-0.05, None)
+                        for sp_ in fs_:
+                            h_ = DB.sphere_hits([sp_], ua_, D[pn].body)
+                            if h_:
+                                pv_ = max(v_[0] for v_ in h_.values())
+                                if pv_ > best_[0]:
+                                    best_ = (pv_, sp_[0])
+                        where_, third_ = "none within 3 cm", None
+                        if best_[1] is not None:
+                            a0_, a1_ = D[pn].body.head("LeftArm"), D[pn].body.head("LeftForeArm")
+                            ax_ = a1_ - a0_
+                            u_ = (Vector(best_[1]) - a0_).dot(ax_) / max(ax_.length_squared, 1e-9)
+                            where_ = f"at {u_:.2f} of her upper arm"
+                            third_ = "her armpit's third" if u_ < 1 / 3 else ("its middle third" if u_ < 2 / 3 else "her elbow's third")
+                        R.setdefault("contact_detail", []).append(
+                            (f, "held: his right forearm on her left upper arm", round(float(best_[0]), 4),
+                             f"{name} forearm -> {pn} {where_}"))
+                        if third_ is not None and best_[0] > 0.0:
+                            R.setdefault("contact_detail", []).append(
+                                (f, f"held: his right forearm on her left upper arm, {third_}", round(float(best_[0]), 4),
+                                 f"{name} forearm -> {pn} {where_}"))
                     else:
                         pb_ = D[pn].body
                         a0_, a1_ = pb_.head("RightArm"), pb_.head("RightForeArm")

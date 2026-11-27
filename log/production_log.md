@@ -5769,3 +5769,233 @@ Made with `scratch/m3_dance/r21/run_strips_r21.sh`, `couple_cam21.py`, `make_she
 - **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round21/`.
 - **Full draft:** with proposals 103–111 and open questions 72–75, in `log/drafts/m3_dance_v2.md` ("Twenty-first round").
+
+## 33. 2026-11-27 — M3: the dance rig, twenty-second round: two whips' legs, one couple at a time (built by a subagent, reviewed by the agent; human interventions 20; Blender 5.2.5, Eevee)
+Decisions 32 accepted proposals 103 to 110 and recorded 111 as tried and off. Round 22's order: A, verse 1's whip at 26 (Lead 4
+with follow4), her way out; B, chorus 1's whip at 72 (Lead 1 with follow2): his legs, his pelvis at 2, the J's draw; C, round
+21's small regressions back to round 20's; D, a diagnostic: his right forearm against her left upper arm, on the mesh. The
+answers to questions 72 to 75: this round takes the two whips (72); the forearm wins over his hand on her back (73); the draw
+stays read against his centre of mass, with every whip within 0.05 to 0.4 after any footwork change (74); the tuck turn's arms
+wait for question 47 (75).
+
+**Where it landed** (round 21 -> round 22; the table is in the report):
+- **A, her way out at 26: fixed there, not in all whips.** Her legs through each other at 26 went 11 -> 0 frames, with her right
+  foot of 6 placed 5 cm to her right for that couple. In all whips hers went 14 -> 6 frames (target 4): verse 1's whip at 32,
+  follow1, 3 frames at 6.24 to 6.34 (2.9 cm, as in round 21) and chorus 1's at 72, follow2, 3 frames at 6.30 to 6.40 (3.0 cm).
+  `own_shins`: her shins under 6 cm in the whips 6 -> 3 (closest 1.1 -> 2.4 cm). The cost: her hips dip deeper on the anchor
+  where her step of 6 moved (her pelvis at 7.2 below standing: 26 5.7 -> 7.5 cm, 32 6.7 -> 9.5, 72 9.0 -> 10.9; at 8 cm, 11 to
+  12).
+- **B, the whip at 72: met.** His legs 8 -> 0 frames there, his pelvis at 2 5.5 -> 1.2 cm (round 19 + 1: 2.2), the draw 0.6 ->
+  0.15 beat ahead of her curve, his right foot of 2 placed for that couple. His pelvis at 2 within round 19 + 1 cm in 7 -> 9
+  whips (26 2.3 -> 1.4 with Lead 4's left foot of 1 as the pattern places it); still over: verse 1's at 34 with Lead 5 (2.3
+  against 1.4) and chorus 1's at 85 (2.5 against 2.2). Elsewhere his legs went through each other for one frame, new, at 26
+  (2.17, 2.5 cm): his legs in the whips 8 -> 1.
+- **C:** partners' feet 5 -> 0 frames outside the hold (the tuck at 20: his left foot of 4 back 9 cm for a tall lead; chorus 1's
+  whip at 79: his left foot of 1 as the pattern places it), in the hold 1 frame at 1.0 cm as round 21; at 79 her knee and her
+  feet crossing into the hold gone (5 and 5 frames -> 0); hand moves over 1.3 m/s 1/2/1 -> 0/1/1; knee jumps over 6 cm 79 -> 81
+  (target 75: missed).
+- **D:** on the mesh his right forearm is in her left upper arm by a median 2.4 cm, at most 5.4, mostly by her armpit; over 1.5
+  cm, so a fix is proposed (question 80), not made.
+- **Kept from round 21:** hand, wrist and elbow jumps 0; the hold's contacts (his forearm in her torso's capsule 2.5/1.6/3.0 ->
+  2.5/1.6/2.6, his hand on her back 1.5/0.7/1.8, her fingers on his chest 2.4/1.8/2.1 -> 2.5/2.0/2.0); the J's path and timing
+  (the draw readable at a median 2.12, every whip 0.1 to 0.4 ahead of her curve, his step back on 1 5.7 to 10.0 cm, 0.1 to 1.3
+  cm off his line); the dip at 2 within target 10 -> 11 of 11; shoulder gate 94; signals clean. Missed: the feet between 86/91
+  -> 84/91 (chorus 1's at 72 88/100 -> 72/88 with his right foot of 2 placed, verse 1's at 26 85/90 -> 80/82).
+
+**A. Verse 1's whip at 26 (Lead 4, follow4), her way out.** *As round 21 had it,* her legs went through each other for 11 frames
+at 5.83 to 6.33 (4.7 cm), since round 20. Her body turns about 180 degrees between 5 and 7.2, and in her own frame her right
+foot of 6 lands about 26 cm across to the left of her left foot of 5 before her left swings past it into the anchor. A curved
+swing can't take either one round: curving her right foot of 6 away from her left brings it within 0 to 2 cm of his feet, and
+her left into the anchor within 4 to 7 cm, which the passes refuse (`scratch/m3_dance/r22/bowscan2.py`; R3, own-leg curves on
+the way out allowed nearer his feet, 6.5 cm: 11 -> 10 frames).
+
+*What changed* (`dance_steps.py`): **her steps in a couple's whip placed by label** (`WHIP_FOL_FEET_PAIR`,
+`Plan._fol_feet_pair`, by "lead/follow" or "lead/follow@beat" for one of their whips), in her frame as each lands: her right
+foot of 6 5 cm to her right at 26 and 32 and 4 cm at 72. At 26 her legs 11 -> 0 frames. At 8 cm the same (S1, Z1), but her hips
+dropped 11 to 12 cm on the anchor; moving her left foot of 7 with it (AA1) or by half (AA3) left the anchor's dip as it was.
+Placed for the couple at 32 and 40 together (X1, X2), her legs at 32 cleared but at 40 his legs went through for a frame and her
+feet between his fell 98 -> 78%; for 32 alone (Y1, Z1), the frames at 32 stayed (the settle passes run over all the steps, so
+one whip's change moves its neighbours').
+
+**B. Chorus 1's whip at 72 (Lead 1, follow2).** *As round 21 had it,* his legs went through each other for 8 frames at 1.99 to
+2.34 (4.6 cm), his pelvis 5.5 cm down at 2, and the draw read at 1.73, 0.6 beat ahead of her curve at 2.34. Lead 1 is 22 cm
+taller than follow2. His left foot of 1 is placed 10 cm back and 6 to his left, as in every whip, but here the own-legs pass
+moves it 13 cm forward and to his left (it isn't one of the whip's settled steps), and the whip's relaxing drags his right foot
+of 2 14 cm to his left: it landed 5 cm behind his left foot and 23 cm to its left, a side cross. In the other whips it lands
+about 20 cm in front (`footlook2.py`, `l1probe.py`).
+
+*What changed:*
+- **His steps of the J placed per couple** (`dance_steps.py`, `WHIP_J_LEAD_FEET_PAIR`, `Plan._j_lead_feet`; None for a step as
+  the pattern places it): Lead 1's right foot of 2 with follow2 7 cm forward and 3 cm to his left of his centre as it lands
+  (R1): his legs at 72 8 -> 0 frames, his pelvis at 2 5.5 -> 1.2 cm. At (0.06, 0.06) his legs went through again (Y2); at (0.08,
+  0.05) her knee bowed (Y3). Lead 4's left foot of 1 as the pattern places it with follow5 (C) and with follow4 (his pelvis at 2
+  at 26, 2.3 -> 1.4). For Lead 5 at 34 and Lead 6 at 85, his left foot as the pattern places it (V1: 34 1.7, 85 3.0), his right
+  foot nearer (V2) or forward (X3: their follows' knees bowed), or a shorter step back (V3, 7 cm) left them over.
+- **That couple's draw smaller and a little later** (`dance.py`, `WHIP_J_DRAW_M_PAIR` 0.23 m, `WHIP_J_DRAW_SHIFT_PAIR` +0.09
+  count): read at 2.19, 0.15 ahead of her curve. Traced (`dtrace.py`), his wrist went out to his left sooner than at 32 (8.3
+  against 4.8 cm by 1.73) and his centre of mass later (3.0 against 4.6), so the draw read early. Later alone (+0.15, T1, T4)
+  read 0.2 ahead but his held hand reached 1.41 to 1.51 m/s as he turned into the hold; smaller alone (0.20) still read at 1.83;
+  without the joined hands' push after the speed limit for this couple (W1) her fingers went 4.8 cm into his chest.
+
+**C. Round 21's regressions.**
+- **Partners' feet outside the hold, 5 -> 0 frames.** Verse 1's tuck at 20: a tall lead's left foot of 4 now lands 9 cm back
+  (`TUCK_LEAD_STEPS_TALL`, `Plan._partner_dh`); it stood 5.4 cm from follow1's right foot as she swung it into 5 (6 cm: the tuck
+  clear but the couple's next whip, at 32, 3 frames at 6.46, S1). Chorus 1's whip at 79: Lead 4's left foot of 1 as the pattern
+  places it with follow5, which also takes her bowed knee (5 -> 0 frames over 10 cm) and her feet crossing into the hold (1
+  whip, 5 frames -> none) away: with his left foot back her left of 2 landed 16 cm less to her left and her right foot's swing
+  into 3 lost its curve. In the hold, 1 frame at 1.0 cm, as round 21.
+- **Hand moves over 1.3 m/s, 1/2/1 -> 0/1/1.** The joined hands' push after their speed limit (round 21) now comes in with the
+  hold 0.2 s after it rather than from a second before (`WHIP_HANDS_CLEAR_AFTER_LAG_S`), and no faster than 1.27 m/s
+  (`WHIP_HANDS_CLEAR_MAX_MS`): her fingers on his chest 2.5/2.0/2.0 cm. At 1.2 and 1.25 m/s the fingers went 0.4 to 0.5 cm
+  deeper in verse 1; at 1.3, Lead 3's held hand at rotation 1's whip stayed at 1.31. The one left in rotation 1 is follow2's
+  right hand against her body in the underarm pass at 60 (1.32 m/s at 4.28; round 20 1.30): the plan's, untouched here. Chorus
+  1's is follow4's 1.72 against her body at 84.77, as in round 20.
+- **Knee jumps over 6 cm: 79 -> 81, missed.** They move with every plan (round 21: 12 new and 8 gone against round 20, none
+  above 10.6 cm), and no trial this round got under 78.
+
+**D. His right forearm against her left upper arm, on the mesh.** A new class in `contact_audit`, "held: his right forearm on
+her left upper arm" (`dance.py`): his forearm's spheres against her upper arm's mesh, sleeve and all, and where along her arm
+the deepest is (0 at her shoulder, 1 at her elbow), split by thirds. Per span (couple-frames; frames over 1 cm; median;
+deepest):
+
+| Span | All | Her armpit's third | Middle third | Her elbow's third |
+|---|---|---|---|---|
+| verse 1 | 316 over 1 cm, median 2.4, deepest 5.4 | 260, 2.5, 5.2 | 36, 2.6, 4.3 | 20, 3.0, 5.4 (at the release, 5.6 to 5.75) |
+| rotation 1 | 56, 2.4, 3.8 | 48, 2.6, 3.8 | 7, 2.4, 3.3 | 1, 1.2, 1.2 |
+| chorus 1 | 215, 2.3, 5.2 | 174, 2.4, 5.2 | 29, 2.5, 4.4 | 12, 3.0, 4.4 |
+
+The capsules' 8.0 cm is their two radii: the axes cross, but on the mesh it is 2.4 cm at the median, deepest 5.2 to 5.4. Through
+the hold it is his forearm under her armpit (the worst at 2.9 to 3.0, as the hold forms); at the release (5.6 to 5.75) it moves
+to her elbow's third as her arm comes off his. Over 1.5 cm, so a fix to propose: her elbow eased out over his forearm, in the
+push that already keeps her upper arm off his (`CLOSED_UA_FA_MIN_M`, tried, off): at 7 cm between the lines (U1) his forearm in
+her arm went 2.4 -> 1.7 to 2.2 cm at the median and 5.4 -> 3.6 to 3.8 at most, but her elbow stepped over 6 cm in 12 frames and
+the upper arms went 1.8 -> 2.8 cm into each other. A carried, slowly rising push, as his forearm's (proposal 104), is the next
+step (question 80). Strip: `verse1_34_couple_herleft_r21_r22.jpg`, verse 1's whip at 34 (Lead 6, follow6), the capsules' worst
+frame (721, 3.05) and the mesh's (5.66), from her left side.
+
+**Against round 21** (the final run):
+- `shoulder_rom` by the gate: 94 arm-frames over, as round 21; none in the whip;
+- own legs (mesh, through): the whips 8 -> 1 his and 14 -> 6 hers (A, B), the tuck turns 24 -> 22, the free spin 8, the leads'
+  side pass 7; all 64 -> 47 (round 19: 55); `own_shins`, her shins under 6 cm in the whips 6 -> 3;
+- hand, wrist and elbow jumps 0, as round 21; knee jumps 79 -> 81 (C, missed); ankle jumps in a step 232;
+- the tuck turn's timing: `tuck_prog` medians 4.13, 4.73, 5.27, 5.40, as round 21; under the arm 10/10;
+- signals: none at or below 0, no readable fails; "closed entry -> her turn with him" (reported) at least 0.24 beat;
+  `whip_entry` marks 8 of its 10 whips `ok`, as round 21;
+- turns: at most 485 degrees/s; vertical moves: follows 0.98 m/s, leads 1.22, as round 21;
+- held hands: at most 1.31 -> 1.30 m/s; hand moves over 1.3 m/s 1/2/1 -> 0/1/1 (C);
+- her forearm to his nose: at least 25.9 cm; her hand on his arm: at most 0.0 cm, as round 21;
+- fastest foot swing: 4.39 m/s, as round 21 (follow6's right foot of 4 in a left side pass);
+- `contact_audit`: partners' feet outside the hold 5 -> 0 frames, in the hold 1 frame at 1.0 cm, as round 21 (C); in the hold
+  his forearm against her torso 3.0 -> 2.6 cm, upper arms 1.8, his hand on her back 1.8, his forearm on her back 3.1, her
+  fingers on his chest 2.4 -> 2.5 (Spine1 1.2 -> 1.25); new class, his forearm on her upper arm (D);
+- the timing: median landings -23.5/36.4, -23.4/19.4 and -21.1/32.3 ms (leads/follows, per span), as round 21;
+- `whip_hold`: chests 9.2 cm apart at the median, pelvis to pelvis 0.40 m, leans 6.3 and 5.9 degrees, as round 21;
+- the dip at 2: within round 15 + 1 cm in 10 -> 11 whips of 11, the head in 11;
+- her right foot between his 91%, his between hers 86 -> 84% (B, A); her feet crossed into the hold 1 whip, 5 frames -> none
+  (C);
+- rotation 1's anchor 4.8 cm, as round 21;
+- the knees over the feet (`t_knee13`): his p90 3.8 -> 3.9 cm, max 10.1 -> 9.6; hers p90 4.3 -> 4.2, max 14.6 -> 7.5; legs over
+  10 cm 1 and 5 frames -> 0 and 0;
+- his pelvis at 2 within round 19 + 1 cm in 7 -> 9 whips of 11 (B); her pelvis on the anchor (`pelvis_drop`, the whips, follows)
+  9.0 -> 10.9 cm at most (A, question 76).
+
+**Costs and where the time went.** From 01:36: the harness (round 21's, re-baselined on `dance_round21`) and the two whips
+traced by 02:00 (`footlook2.py`, `l1probe.py`, `bowscan2.py`, `feetprobe.py`); seven rounds of full plans, three at a time with
+7 jobs, 18 to 24 minutes a plan (R1 to R3, S1 to S3, V1 to V3, X1 to X3, Y1 to Y3, Z1 to Z3, AA1 to AA3: 21 plans); 33 pose-only
+trials on their plans (D0, D1, H1 to H7, T1 to T9, U1, U2, W1 to W12, X2p; 1.5 to 3 minutes each, at most two at a time beside
+the plans). Most of the time went on the per-couple changes' neighbours: each placement in one whip moved that couple's tuck or
+other whip. A first final at 04:15 (Z1's steps) was stopped after 40 s, when her anchor's dip turned up; the final ran at 04:41
+on AA2's steps (`renders/m3/dance/logs/pipeline.log`), its checks and joints identical to AA2's:
+
+| Stage | Seconds |
+|---|---|
+| footwork, built (whips in parallel 705, feet apart 20, own legs 140, last feet pass 12, whip lifts 0) | 887 |
+| the spans, at once | 346 |
+| videos | 161 |
+| sheets | 13 |
+| the ballroom test and the review video (53.13 s) | 28 |
+| **All** | **1435** |
+
+The signals chart (`review/m3_dance_signals.png`) now draws round 21 against round 22 (`dance_post.cmd_signals`).
+
+**Strips**, round 21 above round 22 (`renders/m3/dance/strips/`):
+- `chorus1_72_couple_feet_r21_r22.jpg` and `chorus1_72_couple_overhead_r21_r22.jpg`: chorus 1's whip at 72 (Lead 1, follow2) low
+  at the side and from above, 0.5 to 3 by eighths, his legs;
+- `verse1_26_couple_feet_r21_r22.jpg`: verse 1's whip at 26 (Lead 4, follow4) low at the side, 4 to 7 by eighths, her way out;
+- `chorus1_79_couple_feet_r21_r22.jpg`: chorus 1's whip at 79 (Lead 4, follow5), her feet, 2.5 to 4 by eighths;
+- `verse1_34_couple_herleft_r21_r22.jpg`: verse 1's whip at 34 from her left side (D);
+- `chorus1_72_whip_entry_paths_r21_r22.png` and `verse1_26_whip_entry_paths_r21_r22.png`: those whips' paths from above.
+
+Made with `scratch/m3_dance/r22/run_strips_r22.sh`, `couple_cam22.py` (a view from her left side added), `make_sheets22.sh` and
+`jpath.py`, from round 21's code (`r22/code_r21`) and the repository.
+
+**Proposals for decisions 33** (listed under "Twenty-second round (for decisions 33)" below):
+- 112, his steps of the J per couple;
+- 113, her steps in a couple's whip, by label;
+- 114, a tall lead's left foot of 4 back in the tuck turn;
+- 115, the draw per couple: chorus 1's whip at 72;
+- 116, the joined hands' push after their limit, with the hold and capped;
+- 117, the forearm-on-upper-arm class in the audit;
+- 118, the pieces tried, in the code and off.
+
+**Open questions for the coordinator, from 76.**
+- **76. Her legs in the whips 14 -> 6, not 4.** The two left are her way out at 32 and 72, where her right foot of 6 crosses her
+  left as at 26. Moving it as at 26 clears them, but her hips dip 2 to 3 cm deeper on the anchor there (9.5 and 10.9 cm, against
+  round 21's 6.7 and 9.0), and at 26 too (5.7 -> 7.5). Is the anchor's dip worth those frames, or the other way round?
+- **77. His pelvis at 2 in verse 1's whip at 34 (Lead 5) and chorus 1's at 85 (Lead 6)** stays 0.9 and 0.3 cm over round 19 + 1
+  cm. Each placement of his steps tried for those couples bowed their follows' knees or took their pelvis lower. Leave them?
+- **78. The feet between 86/91 -> 84/91:** 72 88/100 -> 72/88 with his right foot of 2 placed forward (his legs clear), 26 85/90
+  -> 80/82 with her step of 6 moved. Acceptable, or a target over the legs?
+- **79. Knee jumps 81 (round 20 75, round 21 79):** they move by a few with any plan change, scattered (none over 10.6 cm). Keep
+  the target, or replace it with the deepest?
+- **80. His forearm under her armpit, median 2.4 cm on the mesh** (D): a round for her elbow eased out over it with a carried
+  push, or leave it at the camera's distance?
+- **81. Per couple is not local:** the settle passes run over all the steps, so a couple's placement in one whip moves their
+  tuck before it and their other whips (the tuck at 20 and the whip at 32; 32 and 40). Should the per-couple pieces stay, or
+  would you rather the next round take the whip's way out as a pattern change for everyone?
+
+#### Lead agent's review
+
+- **Video sent to the human:** one continuous 53 s take of verse 1, rotation 1 and chorus 1 in four views, with the draft
+  audio and a click on each count 1 (`renders/m3/dance_round22/previews/m3_dance_round22_review.mp4`, a copy of the
+  pipeline's `m3_dance_review.mp4`). The round's renders are archived in `renders/m3/dance_round22/`.
+- **Looked at** the close-up from her left side, verse 1's whip at 34 (`verse1_34_couple_herleft_r21_r22.jpg`): his right
+  arm goes under her left arm into the hold. The overlap the mesh check finds isn't plain at this size, but her left hand
+  seems to sit near his collar rather than on his upper arm at 2.95 to 3.05, so round 23 checks where it lands.
+- **Measured again** (`scratch/m3_dance/r22rev/`, against `renders/m3/dance_round21/`):
+  - **own shin lines under 6 cm:** all 40 → 35 frames; hers in the whips 6 → 3 (closest 1.1 → 2.4 cm); the tuck turn
+    25 → 23;
+  - **limb jumps over 6 cm:** hand, wrist and elbow 0 (unchanged), knee 79 → 81 (largest 10.0 cm), ankle 232 → 232;
+    `elbow_flips .06` 0;
+  - **the J** (`r20/jcheck.py`): the draw readable at a median 2.12, every whip's draw 0.1 to 0.4 beat ahead of her curve
+    (chorus 1's at 72 0.6 → 0.15); his step back on 1 unchanged;
+  - **feet between in the whips:** his 86 → 84%, hers 91%;
+  - **the anchor** (new, `r22rev/anchor.py`: the follows' pelvis drop over counts 6.5 to 8): the whip's anchor dipped 5.6
+    cm median already in round 21, against at most 1.2 cm median for every other pattern's anchor. Round 22 deepens it at
+    verse 1's 26 and 32 and chorus 1's 72: 5.7/6.7/9.0 → 7.5/9.5/10.9 cm;
+  - **unchanged:** underarm passes 10/10 under the arm, hand and vertical speeds, tuck timing, her arms against the shoulder
+    gate, the whip's dip at 2.
+
+  This agrees with the subagent's report, which raised the anchor's dip itself (question 76).
+- **Found in review, not in the subagent's report:** the whip's anchor sinks about five times as far as any other anchor.
+  This predates round 22, which only deepened it at three whips.
+- **Accepted:** the subagent's proposals 112, 114, 115, 116 and 117 (decisions 33). 113, her step of 6 placed per couple,
+  is kept for now, with its anchor cost sent back. 118, the pieces tried and switched off, is recorded.
+- **The agent's answers to the subagent's open questions:**
+  - **76, the anchor's dip against two leg frames:** neither trade. Round 23 takes her way out as a pattern change, with
+    her legs clean and no whip's anchor deeper than round 21's + 1 cm.
+  - **77, his pelvis at 2 in two whips:** accepted (0.9 and 0.3 cm over).
+  - **78, the feet between at 84/91:** accepted.
+  - **79, the knee jumps:** the target becomes none over 10.6 cm and at most 85 over 6 cm.
+  - **80, his forearm under her armpit:** fixed in round 23 with a carried, slowly rising push. The target is median 1.5 cm
+    or less and deepest 3 cm or less, with no elbow jumps.
+  - **81, per-couple pieces aren't local:** prefer a pattern change for everyone. Per-couple pieces stay only where they
+    still help.
+
+  None of these needs the human's taste.
+- **Sent back for round 23:** her way out of the whip for every whip, with the anchor no deeper and the reason the whip's
+  anchor sinks; his forearm out of her armpit; her left hand's place on his arm.
+- **Process:** the final run took 1,435 s. Round 23 was briefed as soon as the measures were in, before this write-up.
+- **Charts added to git with `git add -f`:** `review/m3_dance_signals.png`.
+- **Manifest refreshed:** `scripts/manifest.sh` reran for the new renders and `renders/m3/dance_round22/`.
+- **Full draft:** with proposals 112–118 and open questions 76–81, in `log/drafts/m3_dance_v2.md` ("Twenty-second round").
