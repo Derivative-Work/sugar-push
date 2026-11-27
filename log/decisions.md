@@ -690,3 +690,25 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Nineteenth round"); production l
 - **Paused** at the human's request (human interventions 19). Round 20, when the human says to go on: the whip's entry
   rebuilt as a "J" led through the connection, then the items above. Open question 47 (the tuck turn on time or late) is
   still the human's.
+
+## 31. 2026-11-26 — M3 dance, twentieth round: the whip entered as a "J", led through the connection; the hold's hitch and the legs on his step out sent back (agent, from decisions 30 and human interventions 19; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Twentieth round"); production log 31.
+- **The subagent's proposals 96–98 and 100–102 are accepted.**
+  - **96, the J:** his path straight back on 1 and out of the slot to his left on 2 (0.38 m across by 3); her walk straight
+    and then curving into the turn. Her feet between his 73 → 90%; her feet crossed into the hold 4 → 1 whips.
+  - **97, the draw:** his left hand draws the joined hands 0.33 m to his left over 1.57 to 2.42, the joined hands at most
+    1.05 m/s in the world. It reads at a median 2.08 and leads her curve by a median 0.3 beat.
+  - **98, `whip_entry`, a standing check,** and from now on the whip's gate for her turn's signal (open question 69).
+  - **100, his steps of the J through the own-legs pass, and a whip's long steps lifted again after every pass.**
+  - **101, her free hand off his hips in the tuck turn; 102, her way back held further for partners of near-equal height**
+    (her arm 59 → 43 arm-frames over the gate).
+- **99, her body into the hold by 3.3 and the hold taken 2.15 to 2.75, is kept for now** with its costs sent back.
+- **Sent back for the next round:**
+  - **the hold's hitch at 3:** hand jumps 14 → 53, wrist jumps over 6 cm 0 → 6, elbow jumps 0 → 5, his hand 2.0 cm into her
+    back, his upper arm into her torso (new, 5.0 cm), her fingers on his chest. A smooth push instead of per-frame forearm
+    passes, and the hold over 2.2 to 2.8;
+  - **his own legs on the step out** (20 frames through, up to 4.5 cm) and hers (4 → 17): a clean cross in front or the
+    other footwork; his pelvis at 2 within round 19's + 1 cm; his step back on 1 reading as a step;
+  - **chorus 1's whip at 79,** where her curve starts 0.15 beat before the draw;
+  - then the tuck turn's leftovers (open question 71).

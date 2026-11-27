@@ -86,7 +86,8 @@ RAISED_TOWARD, RAISED_OVER_M = 0.05, 0.11
 UAP_ELBOW_AHEAD = 0.42        # her raised elbow this far ahead under the arch (round 17; 0.3, her arm went 42 degrees behind)
 LEAD_RAISED_POLE_UP = 0.1     # his elbow's pole under a raised hand: up this much of 0.35 below his shoulder (round 17; 0.3)
 HELD_RAISED_MS = 1.14         # the same for a raised hand in a pass: her wrist swings round the joined point, so it runs faster
-HELD_MAX_MS = 1.18            # the joined hands' point, in the world, frame to frame (held hands stay under 1.3 m/s)
+HELD_MAX_MS = 1.05            # the joined hands' point, in the world, frame to frame (held hands stay under 1.3 m/s)
+# (round 20: 1.18, was; the J's draw and the hands' way back between them on 2.6 to 3 took the wrists to 1.31-1.44 m/s)
 CLOSED_PALM_DEEP = 0.007      # how far his palm and fingers may press into her back in the hold
 CLOSED_PALM_RISE = 0.018      # how much further out his hand may be taken from one frame to the next
 CLOSED_UA_MIN_M, CLOSED_UA_RISE_M = 0.018, 0.05   # her upper arm's line off his in the hold; the push on her elbow, a frame
@@ -113,6 +114,16 @@ KNEE_PLAN_STEP = 8.0          # most a knee's planned turn off its own line chan
 KNEE_RESID = 12.0             # and how far from that plan a frame's own clearing may take it (deg)
 ARCH_Z_TAU_S = 0.05           # the arch's height, low-passed: under the edge of both arms' reach it falls steeply
 SURFACE_TAU_S = 0.08          # a correction onto her back's surface, low-passed in her chest's frame
+WHIP_J_DRAW_M = 0.33          # the whip's J: his left hand drawn this far to his left on 2 (round 20)
+WHIP_J_DRAW = (1.57, 2.42, 2.6, 3.6)   # and when: in from, in by, out from, out by (counts, his timing; minimum jerk)
+WHIP_J_DRAW_SLOT = 0          # 1: drawn to his left as he faced her on 1 (across the slot), not his body's turning left (round
+# 20 tried it: his own left arm went behind his side line as he turned, 59 arm-frames)
+WHIP_OPEN_CLOSE_LAG_S = 0.0    # his open right arm closes onto her back this much later (s; 0: as the plan keys it. Round 20
+# tried 0.1 and 0.2 s with the hold taken later: no change)
+WHIP_HANDS_AHEAD_NOT_TO_HIM = 0   # 1: that push taken off the line toward him (round 20 tried it: her arm 20 arm-frames over the
+# gate and her fingers 4 cm into his chest at 3.4 all the same. With the push along her facing, her arm 0 over, her fingers on
+# his chest 3.0 -> 4.5 cm; at 0.15 her arm 8 over; with the hands kept 0.33 m from his axis, 17 over and 2.6 cm)
+WHIP_HANDS_AHEAD_M = 0.2       # the whip's joined hands at least this far ahead of her shoulder line in the hold (0: off; round 20)
 WHIP_HANDS_CLEAR_M = 0.28    # and at least this far across the floor from either's torso axis (their fingers; 0.29 in the close hold)
 CLOSED_HAND_ACROSS = 0.14    # his right hand on her back (the whip's closed hold): this far to her left of her spine,
 CLOSED_HAND_BEHIND = 0.06    # this far behind it (and 2 cm for each 1 m of hip width), and this far below Spine2's head, before
@@ -124,10 +135,20 @@ CLOSED_FINGERS_SPINE = 1.0   # his fingers turned this share toward her spine, a
 WRIST_HOLD = {"flex": 75.0, "ext": 40.0, "uln": 30.0, "rad": 20.0}   # his right wrist's limits in the hold (dance_body.WRIST
 # elsewhere, 25/25/15/10: within them the hand went on straight past her back)
 WHIP_FRAME_DEG = 20.0        # his chest turned to his left in the whip's closed hold, his right shoulder toward her (round 19)
+FA_POLE_DEG_STEP = 0.0        # his elbow's pole in the hold turns by at most this a frame, as a direction (0: off. Round 20
+# tried 4 and 8 degrees for the hand jumps at 3: no fewer; at 4 his right arm went past the shoulder gate, 253 arm-frames)
+FA_POLE_STEP_M = 0.0          # the forearm passes' push on his elbow's pole changes by at most this a frame (0: off. Round 20
+# tried 0.03 and 0.06 for the hand jumps at 3: no fewer, and his right arm past the shoulder gate, 68 to 104 arm-frames)
 FA_PASSES = (8, 0.4, 0.5)    # his forearm off her back: passes, the elbow's pole pushed out by this much at 3 cm in, and up by
 # this share of it (round 19; 4, 0.25 and none before)
 SHB_HOLD_DEG = 30.0          # his right shoulder blade drawn forward round her in the closed hold, at most (degrees; 18 elsewhere)
-TUCK_ARMS_ROOM_M, TUCK_ARMS_STEP_M, TUCK_ARMS_KEEP = 0.01, 0.06, 0.92   # his raised arm off hers in the tuck: room, push added in a frame at most, share kept a frame on (round 19)
+# his raised arm off hers in the tuck (round 19): the room kept, the push added in a frame at most, the share kept a frame on
+TUCK_ARMS_ROOM_M = 0.01
+TUCK_ARMS_STEP_M = 0.06
+TUCK_ARMS_KEEP = 0.92
+TUCK_HER_TORSO_STEP_M = 0.0     # her raised arm off his chest in the tuck: the push added in a frame at most (0: off. Round 20
+# tried 0.06: her arm 2.8 -> 1.5 cm into his chest, but his forearm 4.8 -> 7.3 cm into her arm and 16 elbow jumps)
+TUCK_FREE_CLEAR_EXTRA_M = 0.03  # her free hand this much further from his torso than free_clear in the tuck turn
 TUCK_SHB_DEG = 30.0          # her raised shoulder blade's reach in the tuck turn, at most (degrees; round 19)
 HOLD_LETGO_W = 0.0      # her hand leaves his arm over the whole release (round 17: by 0.24 of the weight, as round 11 had it in
 # the close hold, it came down at 1.14 m/s from the open hold's wider reach)
@@ -922,6 +943,7 @@ class Floor:
         self._parts_cache = {}   # each dancer's body surface (DB.body_parts), for hands resting on a partner
         self._whip_pairs = None  # (lead, follow) -> the closed hold's weight curve
         self._held_prev, self._palm_push, self._srf_c = {}, {}, {}
+        self._fa_push = {}       # his elbow's push off her back in the hold, carried (t, offset; round 20)
         self._knee_plan, self._frame_i, self._cg_z, self._ua_push = {}, {}, {}, {}
         self._hand_out = {}
         self._leg_parts = {}
@@ -957,6 +979,7 @@ class Floor:
         P, D = self.plan, self.dancers
         if self._whip_pairs is None:
             self._whip_pairs = {(L.lead, L.follow): L.w for L in P.links if L.kind == "closed"}
+            self._jdraw = self._jdraw_curves()
         for d_ in D.values():
             d_.state["arch_hold"] = 0.0
         links, partner = self._lower_all(t)
@@ -1004,7 +1027,11 @@ class Floor:
                 else:
                     w = DS.smoother((pw0_ - 0.3) / 0.7)
                     wf_ = w
-                ro = float(np.clip(L.r(t)[0], 0.0, 1.0)) * (1.0 - w)
+                ro = float(np.clip(L.r(t)[0], 0.0, 1.0))
+                if WHIP_OPEN_CLOSE_LAG_S > 0:
+                    # (his open arm closes onto her back that much later, with the hold taken later; round 20)
+                    ro = max(ro, float(np.clip(L.r(t - WHIP_OPEN_CLOSE_LAG_S)[0], 0.0, 1.0)))
+                ro *= (1.0 - w)
                 po_at = None
                 if ro > 1e-3:
                     lf, ll = ld.state["f"], ld.state["l"]
@@ -1201,7 +1228,38 @@ class Floor:
                     ul_.normalize()
                     Cc = Cc + Vector((-ul_.y, ul_.x, 0.0)) * WHIP_HANDS_SIDE
                 Cc.z = fd.state["pel"].z + WHIP_HANDS_UP
+                if WHIP_HANDS_AHEAD_M > 0:
+                    # (in front of her shoulder line, her held hand: with her body still turning into the hold to 3.3, the
+                    # hold's place on its open side was behind her, her arm 47 to 56 degrees behind her side line; round 20)
+                    sf_ = fd.body.head(f"{L.fside}Arm")
+                    fw_ = fd.state["f"].copy()
+                    ah_ = (Cc - sf_).dot(fw_)
+                    if ah_ < WHIP_HANDS_AHEAD_M:
+                        dr_ = fw_
+                        if WHIP_HANDS_AHEAD_NOT_TO_HIM:
+                            # (not toward him: pushed along her facing, the joined hands' fingers went 4.5 cm into his
+                            # chest at 3.4)
+                            tw_ = Vector((ld.state["pel"].x - fd.state["pel"].x, ld.state["pel"].y - fd.state["pel"].y, 0.0))
+                            if tw_.length > 1e-6:
+                                tw_.normalize()
+                                if dr_.dot(tw_) > 0:
+                                    dr_ = dr_ - tw_ * dr_.dot(tw_)
+                            k_ = dr_.dot(fw_)
+                            dr_ = dr_ / k_ if k_ > 0.2 else fw_
+                        Cc = Cc + dr_ * (WHIP_HANDS_AHEAD_M - ah_)
                 C = C.lerp(Cc, cwh)
+            jd_ = float(np.clip(self._jdraw[id(L)][0](t)[0], 0.0, 1.0)) if id(L) in self._jdraw else 0.0
+            if jd_ > 0:
+                # the whip's "J" (round 20, human interventions 19): on 2 his left hand draws the joined hands to his left
+                # as he goes out of the slot, before his body turns; her turn into the hold follows it through her arm.
+                # (WHIP_J_DRAW_SLOT: to his left as he faced her on 1, across the slot, rather than his body's left, which
+                # turns with him and by 3.2 drew her hand behind her)
+                lj_ = ld.state["l"]
+                if WHIP_J_DRAW_SLOT:
+                    vv_ = next((Vector((vx_, vy_, 0.0)) for ta_, tb_, vx_, vy_ in self._jdraw[id(L)][1] if ta_ <= t <= tb_), None)
+                    if vv_ is not None:
+                        lj_ = vv_
+                C = C + lj_ * (WHIP_J_DRAW_M * jd_)
             if L.lside == "Left" and (L.lead, L.follow) in self._whip_pairs:
                 # the whip's joined hands keep clear of both bodies, from as the hold forms to after it lets go, so
                 # neither's fingers go into the other (round 11: lowered, his fingers went 4 cm into her side as she
@@ -1506,6 +1564,14 @@ class Floor:
                         # (his free hand's fingers too: at his side, clear of her as she passes his right side in
                         # the underarm pass; round 10, decisions 20: they were 2.5 cm into her hip)
                         clr += LEAD_FREE_CLEAR_EXTRA_M
+                    elif TUCK_FREE_CLEAR_EXTRA_M > 0:
+                        # (her free hand in the tuck turn, with him stepped in: her palm went 1.9 cm into his hips at 4.3;
+                        # eased in over 3.2 to 3.8 and out over 5.2 to 5.8; round 20)
+                        bt_ = P.grid.beat_at(t)
+                        tk_ = max([DS.smoother((bt_ - b0_ - 2.2) / 0.6) * (1.0 - DS.smoother((bt_ - b0_ - 4.2) / 0.6))
+                                   for b0_, nm_, _n in P.tracks[name].patterns if nm_ == "TUCK" and b0_ <= bt_ <= b0_ + 6]
+                                  or [0.0])
+                        clr += TUCK_FREE_CLEAR_EXTRA_M * tk_
                     if dh.length < clr:
                         dirn = dh.normalized() if dh.length > 1e-4 else d.state["l"] * (1 if s == "Left" else -1)
                         Pt = Pt + dirn * ((clr - dh.length) * kc)
@@ -1542,6 +1608,31 @@ class Floor:
             self._closed_touch(L, w, wf_, t, arm_in, ratios)
         self.closed_hands = closed_hands
         return conn, ratios, partner
+
+    def _jdraw_curves(self):
+        """The whip's "J" (round 20): per hand link (his left, her right), a 0..1 curve of his left hand's draw to his left on
+        2, keyed on every whip on his timing (WHIP_J_DRAW, minimum jerk in and out). Posing only: the plan's simulation
+        carries her curve into the turn."""
+        P = self.plan
+        ks, win = {}, {}
+        for c in P.couples:
+            for ins in c.instances:
+                if ins["name"] != "WHIP":
+                    continue
+                # (the hand link of this partnership: a rotation gives each lead a new one)
+                t1_ = P.T(ins["b0"])
+                L = next((x for x in P.links if x.kind == "hand" and x.lside == "Left" and x.lead == ins["lead"] and
+                          x.follow == ins["follow"] and float(x.w(t1_)[0]) > 0.5), None)
+                if L is None:
+                    continue
+                off_ = P.tracks[ins["lead"]].style["offset"]
+                a0, a1, b0_, b1_ = WHIP_J_DRAW
+                for lab, v in DS.ease_keys(a0, a1, 0.0, 1.0, 6) + DS.ease_keys(b0_, b1_, 1.0, 0.0, 6)[1:]:
+                    ks.setdefault(id(L), []).append((P.T(ins["b0"] + float(lab) - 1.0) + off_, [v]))
+                u_ = ins["u"]
+                win.setdefault(id(L), []).append((P.T(ins["b0"] + a0 - 1.2) + off_, P.T(ins["b0"] + b1_ - 0.8) + off_,
+                                                  -float(u_[1]), float(u_[0])))
+        return {k: (DS.Curve([(-1e9, [0.0])] + sorted(v)), win.get(k, [])) for k, v in ks.items()}
 
     def _tuck_arms_apart(self, links, t, arm_in, ratios):
         """In the tuck turn, his raised arm kept off hers as the joined hands come down: his elbow's pole pushed away from
@@ -1584,6 +1675,36 @@ class Floor:
                 ld.state["avoid_pt"] = None
                 ratios[key] = (ld.arm(L.lside, P0, y0, n0, po0 + off_, t), ratios[key][1])
             self._tuck_push[key] = (t, off_.copy())
+            # (and her raised arm kept off his chest the same way, her elbow's pole pushed away from his torso's axis: with
+            # him stepped in, her upper arm went 2.8 cm and her forearm 1.8 cm into his torso at 5; round 20)
+            kf_ = (L.follow, L.fside)
+            if TUCK_HER_TORSO_STEP_M <= 0.0 or kf_ not in arm_in:
+                continue
+            pf_ = self._tuck_push.get(kf_)
+            offf_ = pf_[1] * TUCK_ARMS_KEEP if pf_ is not None and 0.0 < t - pf_[0] <= 0.05 else Vector()
+            Pf0, yf0, nf0, pof0 = arm_in[kf_]
+            if offf_.length > 1e-4:
+                fd.state["avoid_pt"] = None
+                ratios[kf_] = (fd.arm(L.fside, Pf0, yf0, nf0, pof0 + offf_, t), ratios[kf_][1])
+            ta_, tb_ = np.array(ld.body.head("Hips")), np.array(ld.body.head("Neck"))
+            addf_ = 0.0
+            for _ in range(4):
+                best = None
+                for a_, b_, r_ in ((f"{L.fside}Arm", f"{L.fside}ForeArm", DB.UPPER_ARM_R), (f"{L.fside}ForeArm", f"{L.fside}Hand", 0.035)):
+                    dd_, qa_, qb_ = DB.seg_closest(np.array(fd.body.head(a_)), np.array(fd.body.head(b_)), ta_, tb_)
+                    need_ = r_ + 0.12 + TUCK_ARMS_ROOM_M - dd_
+                    if best is None or need_ > best[0]:
+                        best = (need_, Vector(qa_) - Vector(qb_))
+                if best[0] <= 0.0 or addf_ >= TUCK_HER_TORSO_STEP_M:
+                    break
+                away_ = Vector((best[1].x, best[1].y, 0.0))
+                away_ = away_.normalized() if away_.length > 1e-4 else fd.state["l"] * (1 if L.fside == "Left" else -1)
+                st_ = min(best[0] * 4.0 + 0.01, TUCK_HER_TORSO_STEP_M - addf_)
+                offf_ = offf_ + away_ * st_
+                addf_ += st_
+                fd.state["avoid_pt"] = None
+                ratios[kf_] = (fd.arm(L.fside, Pf0, yf0, nf0, pof0 + offf_, t), ratios[kf_][1])
+            self._tuck_push[kf_] = (t, offf_.copy())
 
     def _dancing_with(self, name, t):
         """How much a dancer has a dance partner at t (0..1; the follows' partner spans, hands joined or not), eased
@@ -1866,6 +1987,7 @@ class Floor:
                 ratios[kl] = (ld.arm("Right", P0 + off_, y0, n0, po0, t), ratios[kl][1])
             self._palm_push[kl] = (t, off_.copy())
             P0 = P0 + off_
+            po_in_ = po0.copy()
             for k_ in range(FA_PASSES[0]):
                 sph = [x for x in DB.arm_spheres(ld.body, "Right") if x[2] == "forearm"]
                 hits = DB.sphere_hits(sph, parts, fd.body)
@@ -1882,6 +2004,39 @@ class Floor:
                 po0 = po0 + (out_ + Z * FA_PASSES[2]).normalized() * (FA_PASSES[1] * min(1.0, need / 0.03) * w)
                 ld.state["avoid_pt"] = None
                 ratios[kl] = (ld.arm("Right", P0, y0, n0, po0, t), ratios[kl][1])
+            if FA_POLE_DEG_STEP > 0:
+                # (the elbow's pole, as a direction from his shoulder, turns by at most FA_POLE_DEG_STEP degrees a frame: the
+                # passes push it out by up to 0.4 m each, a different number of them from frame to frame as her side meets
+                # his forearm, and the pole swung round, his elbow and wrist with it, 5 to 8 cm in a frame at 3; round 20)
+                sh_ = ld.body.head("RightArm")
+                dn_ = po0 - sh_
+                fa_ = self._fa_push.get(kl)
+                if dn_.length > 1e-6:
+                    dn_ = dn_.normalized()
+                    if fa_ is not None and 0.0 < t - fa_[0] <= 0.05:
+                        ang_ = math.degrees(fa_[1].angle(dn_)) if fa_[1].length > 1e-6 else 0.0
+                        if ang_ > FA_POLE_DEG_STEP:
+                            dn_ = fa_[1].slerp(dn_, FA_POLE_DEG_STEP / ang_).normalized()
+                            po0 = sh_ + dn_ * (po0 - sh_).length
+                            ld.state["avoid_pt"] = None
+                            ratios[kl] = (ld.arm("Right", P0, y0, n0, po0, t), ratios[kl][1])
+                    self._fa_push[kl] = (t, dn_.copy())
+            if FA_POLE_STEP_M > 0:
+                # (the elbow's push carried from frame to frame, changing by at most FA_POLE_STEP_M a frame: pushed from
+                # scratch each frame, it stepped as her side came onto his forearm at 3, with the hold taken later, and his
+                # wrist jumped 5 to 8 cm; round 20)
+                fa_ = self._fa_push.get(kl)
+                prev_ = fa_[1] if fa_ is not None and 0.0 < t - fa_[0] <= 0.05 else None
+                want_ = po0 - po_in_
+                if prev_ is not None:
+                    d_ = want_ - prev_
+                    if d_.length > FA_POLE_STEP_M:
+                        want_ = prev_ + d_ * (FA_POLE_STEP_M / d_.length)
+                    if (want_ - (po0 - po_in_)).length > 1e-4:
+                        po0 = po_in_ + want_
+                        ld.state["avoid_pt"] = None
+                        ratios[kl] = (ld.arm("Right", P0, y0, n0, po0, t), ratios[kl][1])
+                self._fa_push[kl] = (t, want_.copy())
             arm_in[kl] = (P0, y0, n0, po0)
         a0, e1 = ld.body.head("RightArm"), ld.body.head("RightForeArm")
         ua = e1 - a0
@@ -2777,6 +2932,24 @@ class Floor:
                         "over hips along the line between the pelvises (degrees, + away)")
         return res
 
+    def whip_entry_report(self):
+        """The whip's entry as a "J" (dance_audit.whip_entry; round 20, human interventions 19): per whip, his path on 1, when
+        his left hand's draw to his left reads, when her path starts to curve into the turn and when his body starts to
+        turn."""
+        import dance_audit as AU
+        rows = AU.whip_entry(self.plan, self.kp, self.frames, self.fps, self.t0, self.t1)
+        out = AU.summarize_whip_entry(rows)
+        out["per_whip"] = rows
+        out["_what"] = (f"counts are the pattern's; CoMs as the plan simulates them (the posed pelvis adds the hips' sway); in "
+                        f"the slot frame. his_stem: his CoM across the slot 0.75 to 1.5 (at most, m) and along it at 1.5 (- "
+                        f"back); draw_readable: his left wrist {AU.J_DRAW_M} m to his left of where it was at 1.25, against "
+                        f"his CoM, across the slot; her_curve: her CoM's heading {AU.J_CURVE_DEG} degrees clockwise of her "
+                        f"walk in (its chord 1.4 to 1.9); his_turn: his shoulder or hip line {AU.J_TURN_DEG} degrees "
+                        f"clockwise of 1.25; her_stem_deg: her walk in against the slot (+ toward his right); ok: the draw "
+                        f"leads her curve by {AU.J_LEAD_BEATS[0]} to {AU.J_LEAD_BEATS[1]} beat (0.05 either way), his turn "
+                        f"not ahead of the draw, his stem within {AU.J_STEM_LAT_M} m")
+        return out
+
     def shoulder_rom_report(self):
         """Every dancer's shoulders against the limits, by role, pattern and side (dance_audit.shoulder_rom; round 17)."""
         import dance_audit as AU
@@ -2858,6 +3031,7 @@ class Floor:
                 out["shoulder_rom"] = self.shoulder_rom_report()
             if R.get("hold"):
                 out["whip_hold"] = self.hold_report()
+            out["whip_entry"] = self.whip_entry_report()
         out["arms"] = {f"fig {p}": v for p, v in sorted(self.arms.items())}
         pal = {}
         allp = []

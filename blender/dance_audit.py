@@ -1158,6 +1158,101 @@ def summarize_pelvis_drop(rows):
     return res
 
 
+# the whip's entry as a "J" (round 20, human interventions 19: "it looks like it is being led more by the visual cue than by
+# the connection though ... see about using the "J" technique to enter the whip (from the lead's perspective: straight back
+# on 1, indicate a turn on 2 by pulling the connection to the left while exiting the slot)"). Per whip, in its slot frame (u
+# from him to her, his left +):
+#   his stem   his CoM across the slot from 0.75 to 1.5 (straight back: within J_STEM_LAT_M) and along it at 1.5 (back: -)
+#   the draw   his left wrist against his CoM, across the slot, from where it was at 1.25: readable at J_DRAW_M to his left
+#   her curve  her CoM's heading turned J_CURVE_DEG clockwise (to her right, into the turn) from her walk in (its chord
+#              1.4 to 1.9), where she moves over 0.25 m/s
+#   his turn   his shoulder or hip line, the earlier, turned J_TURN_DEG clockwise from 1.25 (his body turning)
+# Paths are the simulated centres of mass: the posed pelvis adds the hips' sway (5 to 9 cm a step), which reads as a curve or
+# a draw. Targets (the coordinator's): the draw leads her curve by J_LEAD_BEATS; his turn not ahead of the draw.
+J_DRAW_M, J_CURVE_DEG, J_TURN_DEG, J_STEM_LAT_M, J_LEAD_BEATS = 0.05, 5.0, 5.0, 0.03, (0.1, 0.3)
+
+
+def whip_entry(P, kp, frames, fps, t0=None, t1=None):
+    """Rows per whip starting in [t0, t1) whose couple is in kp: the J's measures above (counts are the pattern's)."""
+    tf = np.asarray(frames, float) / fps
+    bt = np.array([P.grid.beat_at(x) for x in tf])
+    rows = []
+    for c in P.couples:
+        for ins in c.instances:
+            if ins["name"] != "WHIP" or (t0 is not None and not (t0 - 0.05 <= ins["t0"] < t1)):
+                continue
+            ld, fo, b0 = ins["lead"], ins["follow"], ins["b0"]
+            if ld not in kp or fo not in kp:
+                continue
+            cnt_all = bt - b0 + 1
+            m = (cnt_all >= 0.0) & (cnt_all <= 4.0)
+            if not m.any() or cnt_all[m][0] > 0.6 or cnt_all[m][-1] < 3.5:
+                continue
+            cnt, ts = cnt_all[m], tf[m]
+            L = kp[ld][m]
+            XL, XF, VF = P.tracks[ld].X.many(ts), P.tracks[fo].X.many(ts), P.tracks[fo].Vs.many(ts)
+            at = lambda cc: int(np.argmin(np.abs(cnt - cc)))
+
+            def first(mask, lo, hi):
+                i = np.nonzero(mask & (cnt >= lo) & (cnt <= hi))[0]
+                return round(float(cnt[i[0]]), 2) if len(i) else None
+            u = np.array(ins["u"], float)
+            u = u / max(np.linalg.norm(u), 1e-9)
+            v = np.array([-u[1], u[0]])
+            i0, ib = at(0.75), at(1.25)
+            O = XL[i0]
+            aL, lL = (XL - O) @ u, (XL - O) @ v
+            stem = (cnt >= 0.75) & (cnt <= 1.5)
+            dr = (L[:, K_LWR, :2] - XL) @ v
+            d = dr - dr[ib]
+            spd = np.linalg.norm(VF, axis=1)
+            ch = XF[at(1.9)] - XF[at(1.4)]
+            h0 = math.degrees(math.atan2(ch[1], ch[0]))
+            hF = np.degrees(np.arctan2(VF[:, 1], VF[:, 0]))
+            turned = np.where(spd > 0.25, -((hF - h0 + 180.0) % 360.0 - 180.0), 0.0)
+            tl = None
+            for a_, b_ in ((K_RSH, K_LSH), (K_RHIP, K_LHIP)):
+                y_ = _line_yaw(L, a_, b_)
+                x_ = -(y_ - y_[ib])
+                tl = x_ if tl is None else np.maximum(tl, x_)
+            r = {"b0": b0, "lead": ld, "follow": fo,
+                 "his_stem_lat_max_m": round(float(np.max(np.abs(lL[stem] - lL[i0]))), 3),
+                 "his_stem_back_m": round(float(aL[at(1.5)] - aL[i0]), 3),
+                 "draw_readable": first(d >= J_DRAW_M, 1.25, 3.0),
+                 "draw_max_m": round(float(np.max(d[(cnt >= 1.25) & (cnt <= 3.0)])), 3),
+                 "her_curve": first(turned >= J_CURVE_DEG, 1.9, 3.5),
+                 "her_stem_deg": round(float((h0 - math.degrees(math.atan2(-u[1], -u[0])) + 180) % 360 - 180), 1),
+                 "her_turned_at_3_deg": round(float(turned[at(3.0)]), 1),
+                 "his_turn": first(tl >= J_TURN_DEG, 1.25, 3.5),
+                 "his_out_at_3_m": round(float(lL[at(3.0)]), 3),
+                 "her_across_at_3_m": round(float((XF[at(3.0)] - O) @ v), 3)}
+            r["draw_leads_curve"] = None if r["draw_readable"] is None or r["her_curve"] is None else \
+                round(r["her_curve"] - r["draw_readable"], 2)
+            r["turn_after_draw"] = None if r["draw_readable"] is None or r["his_turn"] is None else \
+                round(r["his_turn"] - r["draw_readable"], 2)
+            lo_, hi_ = J_LEAD_BEATS
+            r["ok"] = bool(r["draw_leads_curve"] is not None and lo_ - 0.05 <= r["draw_leads_curve"] <= hi_ + 0.05 and
+                           r["turn_after_draw"] is not None and r["turn_after_draw"] >= 0.0 and
+                           r["his_stem_lat_max_m"] <= J_STEM_LAT_M)
+            rows.append(r)
+    return rows
+
+
+def summarize_whip_entry(rows):
+    if not rows:
+        return {}
+    med = lambda k: (round(float(np.median([r[k] for r in rows if r[k] is not None])), 3)
+                     if any(r[k] is not None for r in rows) else None)
+    rng_ = lambda k: ([round(float(min(x)), 3), round(float(max(x)), 3)]
+                      if (x := [r[k] for r in rows if r[k] is not None]) else None)
+    return {"n": len(rows), "ok": sum(r["ok"] for r in rows),
+            "draw_never_readable": sum(r["draw_readable"] is None for r in rows),
+            "median": {k: med(k) for k in ("draw_readable", "her_curve", "his_turn", "draw_leads_curve", "turn_after_draw",
+                                          "his_stem_lat_max_m", "his_stem_back_m", "draw_max_m", "her_stem_deg",
+                                          "his_out_at_3_m")},
+            "range": {k: rng_(k) for k in ("draw_leads_curve", "turn_after_draw", "his_stem_lat_max_m")}}
+
+
 # the shoulders' range (round 17, human interventions 18: "the follow overrotating in a way that would result in a
 # dislocated shoulder"). Each upper arm against the chest (the rig's Spine2: its rest shoulder line and hips-to-neck axis
 # carried by the bone), from the solved shoulder, elbow and wrist (the bone heads):

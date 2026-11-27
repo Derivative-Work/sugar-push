@@ -45,9 +45,10 @@ vocabulary only):
 - UAP   underarm pass (6): she passes his right side turning clockwise under his raised left hand.
 - TUCK  tuck turn ("sugar tuck", 6): a sugar push whose compression on 3 is a tuck; on 4 she turns clockwise under
         his left hand going back to her end.
-- WHIP  basic whip (8): she comes in to his right side, they turn together in closed position on 3&4 (his right
-        hand on her back; offset, right hip to right hip, turning round a point between them), she goes back out
-        to the end she came from on 5, 6 and anchors 7&8.
+- WHIP  basic whip (8): entered as a "J" (round 20): he goes straight back on 1 and out of the slot to his left on 2,
+        drawing the joined hands to his left, and she walks in straight and curves after the draw to his right side;
+        they turn together in closed position on 3&4 (his right hand on her back; offset, right hip to right hip,
+        turning round a point between them), she goes back out to the end she came from on 5, 6 and anchors 7&8.
 - XSP   extended sugar push (8): a triple in the compression (3&4), walk out 5, 6, anchor 7&8.
 - XLSP  extended left side pass (8): the pass on 3&4, two more walking steps (5, 6), a longer anchor (7&8).
 - SPIN  sugar push into a free spin (8): compression and wind-up on 3&4; on 4 he sends her and lets go; she spins
@@ -544,7 +545,8 @@ TUCK_TURN = (3.7, 1.62, 0.15)
 TUCK_TRAVEL = ((3.7, 0), (4.3, 0.35), (5.0, 0.45), (5.75, 1))
 # (a couple whose lead is less than TUCK_EQ_DH_M taller than her: less of her way back before she pivots on 4 and while she
 # turns, so she is nearer him with her back to him, where his hand can't reach over her head from further; round 19)
-TUCK_TRAVEL_EQ, TUCK_EQ_DH_M = ((3.7, 0), (4.3, 0.2), (5.0, 0.3), (5.75, 1)), 0.06
+TUCK_TRAVEL_EQ = ((3.7, 0), (4.3, 0.12), (5.0, 0.2), (5.75, 1))   # (round 20: 0.2 and 0.3; her arm 59 -> 43 arm-frames over)
+TUCK_EQ_DH_M = 0.06
 # her right foot on 5 as a small step under her as it lands, not along her way: (forward, left) of her pelvis then, in her
 # frame (round 16: along her way, about 260 degrees round, it landed across her left)
 TUCK_STEP5_UNDER = (-0.04, -0.14)
@@ -790,6 +792,11 @@ OWN_MOVE_M, OWN_STEPS, OWN_ROUNDS = 0.08, (0.04, 0.02), 1
 # foot of 6 crossed in front of her left at chorus 1's 88, the shins 4.9 cm through each other for 13 frames as the left
 # went round it)
 WHIP_OUT_OWN_FROM, WHIP_OUT_OWN_NEAR_M, WHIP_OUT_OWN_MOVE_M = 5.0, 0.06, 0.12
+# and his steps of the J's hook, landing from and to these counts (round 20: stepping out of the slot to his left on 2, his
+# right shin went up to 5.2 cm through his left at 1.6 to 2.45, in every whip, 45 to 61 frames; with these in the pass, 20):
+# () leaves them to the whip's search
+WHIP_IN_OWN = (1.9, 3.1)
+WHIP_RELIFT = 1                # a long whip step's lift timed again after every pass has placed it (`_whip_lifts`; round 20)
 TURN_CARRY_EASE_TUCK = 0.5
 TURN_CARRY_FROM, TURN_CARRY_SPAN, TURN_CARRY_W, TURN_CARRY_EASE = 60.0, 60.0, 0.10, 0.35   # a swing while the body turns (deg, m)
 OWN_FEET_GAP_M, OWN_FEET_MOVE_M, OWN_FEET_PASSES = 0.095, 0.06, 5   # feet beside each other: centre lines this far apart
@@ -815,7 +822,8 @@ WHIP_CROSS_W, WHIP_CROSS_ROOM_M, WHIP_CROSS_MOVE_M = 1.0, 0.04, 0.15
 WHIP_RELAX_STEPS_CROSS = (0.06, 0.04, 0.03, 0.02, 0.02)
 # and her walk-in step of 2 tried this much further on and to her left (in her frame as it lands; m), kept where her right foot
 # then stays on her right of her left and nothing between them is worse
-WHIP_ENTRY_TRIES = ((0.0, 0.16), (0.05, 0.10), (0.0, 0.20), (0.03, 0.14), (0.08, 0.14), (0.0, 0.10), (0.05, 0.05))
+WHIP_ENTRY_TRIES = ((0.0, 0.16), (0.05, 0.10), (0.0, 0.20), (0.03, 0.14), (0.08, 0.14), (0.0, 0.10), (0.05, 0.05), (0.0, 0.26),
+                    (0.04, 0.24), (0.08, 0.20))   # (round 20: and three further to her left, for the J's walk in)
 # (and no deeper hips for it. Round 16 compared the deepest the plan's reach took her hips over the turn, before and after; that
 # was her trailing right foot at 2.25, which her toe-off reaches anyway, so the moved step's own reach as it landed, 30 to 45
 # cm from her hip, never showed, and her pelvis dipped up to 8.7 cm at 2 in 10 whips of 11. Round 17: her hips go toward the
@@ -828,19 +836,99 @@ WHIP_STEPS = {("lead", "3"): (0.0, 0.08), ("lead", "&3"): (0.0, -0.13), ("lead",
               ("follow", "3"): (0.0, -0.19), ("follow", "&3"): (0.0, 0.09), ("follow", "4"): (0.0, -0.19)}
 
 
+# the whip's entry as a "J", led through the connection (round 20, human interventions 19: "straight back on 1, indicate a
+# turn on 2 by pulling the connection to the left while exiting the slot"). Rounds 10 to 19 had him step forward into her
+# path on 2 and turn to his right from 2.0, and her swerve to his right from 1.5: she was shown where to go. Now:
+# - his path goes straight back on 1 (the J's stem, to WHIP_J_STEM) and then curves out of the slot to his left on 2 (its
+#   hook), to WHIP_L3_A along and WHIP_L3_L across the slot by 3, so her straight path in comes to his right side;
+# - on 2 his left hand draws the joined hands to his left (WHIP_J_DRAW in `dance.py`, posing only), and his body turns after it;
+# - her walk in is a straight line from her anchor and then a circular arc turning to her right into the closed turn, from
+#   WHIP_J_HOOK (the draw's pull, through her arm); she is at WHIP_TH0 round him on 3 (round 19: -85, a little in front of
+#   his shoulder line; now beside it, so her path into the turn already curves her way);
+# - the closed turn's centre moves back toward the slot over 3 to 5 (WHIP_M_DRIFT), so she goes back out from about where
+#   she did before.
+WHIP_TH0 = -100.0               # the line from him to her on 3, degrees in the slot frame (- to his right)
+WHIP_TH1 = -258.0               # and on 5 (to his left, the far side of him)
+WHIP_L3_A = 0.22                # where he is on 3: along the slot (m; round 19: 0.185, forward into her path)
+WHIP_L3_L = 0.38                # and across it, to his left (round 19: 0.08)
+WHIP_M_DRIFT_L = -0.29          # the turn's centre moves this far across the slot over 3 to 5 (eased): her way out as round 19's
+WHIP_J_STEM = 1.3               # his path straight back until this count, then out of the slot
+WHIP_J_HOOK = 1.75              # her walk in straight until this count, then turning into the hold
+WHIP_J_FOL_TURN = 2.3           # and her body turning into it from this count, after the draw reads and the hold is taken
+WHIP_J_FACE_STEM = 0.0          # the share of her straight walk's angle to the slot her body turns to face along it (1: her
+# feet crossed into the hold in 9 whips of 11)
+WHIP_J_FOL_TURN_END = 3.3       # her body all the way into the hold's facing by this count (on 3, her feet crossed into the hold
+# in 8 to 10 whips of 11: with her right foot of 3 landing and her left of 2 still down she faced 55 degrees round from where
+# she was going)
+WHIP_CLOSED_IN = (2.15, 2.75)   # the closed hold taken from, all by (counts; rounds 10 to 19: 2.0, 2.6. Taken by 2.6 with her
+# body still turning into it to 3.3, her held right arm went 47 to 56 degrees behind her side line at 3.13 to 3.3 and his hand
+# jumped as it came onto her back)
+WHIP_J_LEAD_HERMITE = 0         # 1: his facing eases from still on 2 to the turn's own rate on 3 (0: eased to a stop on 3)
+WHIP_J_FOL_HERMITE = 1          # her facing eases from still to the turn's own rate as she joins it (0: eased to a stop on
+# the hold's facing and on again with the turn, a stall at 3)
+
+
+def _j_walk(p0, p1, d1, s_hook):
+    """Her walk in as a "J" (round 20): a straight line from p0, then a circular arc turning clockwise into p1 heading d1,
+    the arc starting where she is s_hook of the way along. The line's direction is what makes the two meet: scanned from
+    along the slot toward his right side. Returns (points, cumulative lengths), finely sampled."""
+    p0, p1, d1 = (np.asarray(v, float) for v in (p0, p1, d1))
+    d1 = unit(d1)
+    dp = p1 - p0
+    best = None
+    for psi in np.arange(-10.0, 40.0, 0.05):
+        ds = np.array([-math.cos(math.radians(psi)), -math.sin(math.radians(psi))])
+        phi = math.atan2(ds[0] * d1[1] - ds[1] * d1[0], float(ds @ d1))      # signed, - clockwise
+        if phi > -1e-3:
+            continue
+        e = unit(ds + d1)
+        den = ds[0] * e[1] - ds[1] * e[0]
+        if abs(den) < 1e-9:
+            continue
+        S = (dp[0] * e[1] - dp[1] * e[0]) / den
+        c = (ds[0] * dp[1] - ds[1] * dp[0]) / den
+        if S < 0 or c <= 0:
+            continue
+        arc = c * abs(phi) / (2.0 * math.sin(abs(phi) / 2.0))
+        err = abs(arc / (S + arc) - (1.0 - s_hook))
+        if best is None or err < best[0]:
+            best = (err, ds, phi, S, arc)
+    if best is None:
+        # (no line and right-turning arc meet: a smooth curve instead, as rounds 10 to 19 had it)
+        pts = np.array([bez(p0, (-1, 0), p1, d1, x) for x in np.linspace(0.0, 1.0, 121)])
+        return pts, np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+    _, ds, phi, S, arc = best
+    ph = p0 + S * ds
+    n = 120
+    pts = [p0, ph]
+    h0 = math.atan2(ds[1], ds[0])
+    q = ph.copy()
+    for i in range(n):
+        h_ = h0 + phi * (i + 0.5) / n
+        q = q + (2.0 * arc / n * math.sin(abs(phi) / (2 * n)) / max(abs(phi) / n, 1e-12)) * np.array([math.cos(h_), math.sin(h_)])
+        pts.append(q.copy())
+    pts = np.array(pts)
+    cum = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+    return pts, cum
+
+
 def pat_WHIP(G):
     A = G["A"]
     Lf = -0.05
-    th0, th1 = -85.0, -258.0                  # the line from him to her on 3 (to his right) and on 5 (to his left)
-    L3 = np.array([0.185, 0.08])              # where he is on 3: he steps forward into her path on 2
-    M = L3 + WHIP_RL * dirv(th0)              # the turn's centre, between them
+    th0, th1 = WHIP_TH0, WHIP_TH1                  # the line from him to her on 3 (to his right) and on 5 (to his left)
+    L3 = np.array([WHIP_L3_A, WHIP_L3_L])          # where he is on 3: out of the slot to his left (the J)
+    M0 = L3 + WHIP_RL * dirv(th0)                  # the turn's centre on 3, between them
+    dM = np.array([0.0, WHIP_M_DRIFT_L])
     RF = WHIP_D - WHIP_RL
 
-    def lp(th):
-        return M - WHIP_RL * dirv(th)
+    def Mc(b):
+        return M0 + dM * rc((b - 3.0) / 2.0)
 
-    def fp(th):
-        return M + RF * dirv(th)
+    def lp(th, b):
+        return Mc(b) - WHIP_RL * dirv(th)
+
+    def fp(th, b):
+        return Mc(b) + RF * dirv(th)
 
     def cw(th):             # the way round when turning clockwise (decreasing angle), at the far end of the line
         return np.array([math.sin(math.radians(th)), -math.cos(math.radians(th))])
@@ -854,25 +942,43 @@ def pat_WHIP(G):
         x = (b - 3.0) / 2.0
         return th0 + (th1 - th0) * (WHIP_TURN_FRONT * x - (WHIP_TURN_FRONT - 1.0) * x * x)
 
+    sprog = lambda b: trap(min(max((b - 1.0) / 2.0, 0.0), 1.0), 0.2, 0.02)   # released from her anchor, walking in
+    walk, wcum = _j_walk((A, 0.0), fp(th0, 3.0), cw(th0), sprog(WHIP_J_HOOK))
+    ystem = math.degrees(math.atan2(walk[1, 1] - walk[0, 1], walk[1, 0] - walk[0, 0])) % 360.0   # her straight walk's heading
+
     def fol(b):
         a_, l_, y_ = _fol(b)
         return a_, l_, y_ + off(b)
 
+    def _fol_turn_in(b):
+        # her facing (before the hold's offset): along her straight walk in, then turning into the hold's from
+        # WHIP_J_FOL_TURN, all the way by WHIP_J_FOL_TURN_END (on 3 or a little after, joining the turn's own facing)
+        y0_ = 180.0 + (ystem - 180.0) * WHIP_J_FACE_STEM * rc((b - 1.0) / 0.7)
+        if WHIP_J_FOL_HERMITE:
+            # (from still to the turn's own rate as she joins it, with no stall between: round 20)
+            h_ = WHIP_J_FOL_TURN_END - WHIP_J_FOL_TURN
+            s_ = min(max((b - WHIP_J_FOL_TURN) / h_, 0.0), 1.0)
+            x_ = (WHIP_J_FOL_TURN_END - 3.0) / 2.0
+            p1_ = th_at(WHIP_J_FOL_TURN_END) + 180
+            m1_ = (th1 - th0) * (WHIP_TURN_FRONT - 2.0 * (WHIP_TURN_FRONT - 1.0) * x_) / 2.0 * h_
+            return (2 * s_ ** 3 - 3 * s_ ** 2 + 1) * y0_ + (-2 * s_ ** 3 + 3 * s_ ** 2) * p1_ + (s_ ** 3 - s_ ** 2) * m1_
+        tgt_ = th0 + 180 if b < 3.0 else th_at(b) + 180
+        return y0_ + (tgt_ - y0_) * rc((b - WHIP_J_FOL_TURN) / (WHIP_J_FOL_TURN_END - WHIP_J_FOL_TURN))
+
     def _fol(b):
         if b < 3.0:
-            x = min(max((b - 1.0) / 2.0, 0.0), 1.0)
-            s = trap(x, 0.2, 0.02)              # released from her anchor, walking in at about the turn's speed
-            p = bez((A, 0.0), (-1, 0), fp(th0), cw(th0), min(max(s, 0), 1))
-            # (her turn into the hold after his starts on 2: round 10 moved his to 2.0)
-            y_ = ramp(b, 2.2, 3.0, 180, th0 + 180)
+            d_ = sprog(b) * wcum[-1]
+            p = np.array([np.interp(d_, wcum, walk[:, 0]), np.interp(d_, wcum, walk[:, 1])])
+            # (she faces along her straight walk in, and her turn into the hold follows the draw, from WHIP_J_FOL_TURN)
+            y_ = _fol_turn_in(b)
         elif b < 5.0:
             th = th_at(b)
-            p = fp(th)
-            y_ = th + 180
+            p = fp(th, b)
+            y_ = th + 180 if b >= WHIP_J_FOL_TURN_END else _fol_turn_in(b)
         else:
             s = (b - 5.0) / 2.75
             s = 0.4 * min(s, 1) + 0.6 * rc(s)
-            p = bez(fp(th1), cw(th1), (Lf + A, 0.0), (1, 0), min(max(s, 0), 1))
+            p = bez(fp(th1, 5.0), cw(th1), (Lf + A, 0.0), (1, 0), min(max(s, 0), 1))
             p = p + dirv(th1) * (WHIP_EXIT_WIDE_M * rc((b - 5.0) / 0.5) * (1.0 - rc((b - WHIP_EXIT_BACK) / WHIP_EXIT_FALL)))
             y_ = ramp(b, 5.0, 7.2, th1 + 180, -180)
         return float(p[0]), float(p[1]), y_
@@ -883,25 +989,32 @@ def pat_WHIP(G):
 
     def _lead(b):
         rk = min(0.11, G["rock"])
-        if b < 1.2:
+        if b < WHIP_J_STEM:
+            # the J's stem: straight back on 1, as far as her arms allow (the stretch)
             return ramp(b, 0.5, 1.2, 0.0, -rk), 0.0, 0
         if b < 3.0:
-            # forward into her path, arriving at the turn's own speed and heading (he goes round the centre too)
-            s = trap((b - 1.2) / 1.8, 0.35, 0.02)
-            p = bez((-rk, 0.0), (1, 0), L3, -cw(th0), s)
-            # (his turn to his right from 2, not 1.5: turned early, she came in at his left, round 10)
+            # the hook: out of the slot to his left on 2, arriving at the turn's own speed and heading (he goes round
+            # the centre too); his turn to his right after the draw, from 2.0
+            s = trap((b - WHIP_J_STEM) / (3.0 - WHIP_J_STEM), 0.35, 0.02)
+            p = bez((-rk, 0.0), (0.25, 1.0), L3, -cw(th0), s)
+            if WHIP_J_LEAD_HERMITE:
+                # (from still to the turn's own rate on 3, with no stall there: his hand on her back, whose turn into the hold
+                # is smooth, jumped 5 cm in a frame on 3; round 20)
+                s_ = min(max(b - 2.0, 0.0), 1.0)
+                m1_ = (th1 - th0) * WHIP_TURN_FRONT / 2.0
+                return float(p[0]), float(p[1]), (-2 * s_ ** 3 + 3 * s_ ** 2) * th0 + (s_ ** 3 - s_ ** 2) * m1_
             return float(p[0]), float(p[1]), ramp(b, 2.0, 3.0, 0, th0)
         if b < 5.0:
             th = th_at(b)
-            p = lp(th)
+            p = lp(th, b)
             return float(p[0]), float(p[1]), th
         # back to his place in the slot by the anchor, facing down it again
         s = trap((b - 5.0) / 2.5, 0.02, 0.45)
-        p = bez(lp(th1), -cw(th1), (Lf, 0.0), (-1, 0), s)
+        p = bez(lp(th1, 5.0), -cw(th1), (Lf, 0.0), (-1, 0), s)
         return float(p[0]), float(p[1]), ramp(b, 5.0, 7.3, th1, -360)
     return dict(
         n=8, switch=False, hands=1, stretch="1", comp="&3", anchor="7",
-        lead=keys(lead, 0.75, 8.0), follow=keys(fol, 1.0, 8.0),
+        lead=keys(lead, 0.75, 8.0, step=0.125), follow=keys(fol, 1.0, 8.0, step=0.125),
         lsteps=[("1", "L", "step"), ("2", "R", "pivot"), ("3", "L", "pivot"), ("&3", "R", "pivot"),
                 ("4", "L", "pivot"), ("5", "R", "pivot"), ("6", "L", "step"), ("7", "R", "anchor"),
                 ("&7", "L", "anchor"), ("8", "R", "anchor")],
@@ -909,7 +1022,7 @@ def pat_WHIP(G):
                 ("4", "R", "pivot"), ("5", "L", "pivot"), ("6", "R", "step"), ("7", "L", "anchor"),
                 ("&7", "R", "anchor"), ("8", "L", "anchor")],
         release=[("RL", "0.9", "1.2")],      # his right hand free early, so it can open toward her
-        closed=[("2.0", 0.0), ("2.6", 1.0), ("5.0", 1.0), ("6.4", 0.0)],   # (round 10: let go over 5 to 6.4, not 6)
+        closed=[(f"{WHIP_CLOSED_IN[0]:.2f}", 0.0), (f"{WHIP_CLOSED_IN[1]:.2f}", 1.0), ("5.0", 1.0), ("6.4", 0.0)],   # (round 10: let go over 5 to 6.4, not 6)
         open_=ease_keys(0.3, 1.55, 0.0, 1.0, 6) + ease_keys(3.0, 3.8, 1.0, 0.0, 6)[1:])
 
 
@@ -2198,7 +2311,7 @@ class Plan:
             return
         tick = [("start", time.time())]
         for name_, step_ in (("whips", self._whip_feet), ("feet apart", self._feet_apart), ("own legs", self._own_legs),
-                             ("last feet pass", self._feet_final)):
+                             ("last feet pass", self._feet_final), ("whip lifts", self._whip_lifts)):
             step_()
             tick.append((name_, time.time()))
         print("[plan] " + ", ".join(f"{tick[i][0]} {tick[i][1] - tick[i - 1][1]:.0f} s" for i in range(1, len(tick))), flush=True)
@@ -2212,6 +2325,32 @@ class Plan:
             tmp = path.with_suffix(f".{os.getpid()}.tmp")
             tmp.write_bytes(pickle.dumps(saved, protocol=4))
             os.replace(tmp, path)
+
+    def _whip_lifts(self):
+        """A long step in a whip lifts early enough again once every pass has placed it (round 20: the J's turn centre moving
+        over 3 to 5 took her right foot of 4 0.43 to 0.49 m from her right of 3, swung in 0.12 to 0.14 s, at 5.1 to 5.4 m/s
+        by the review's measure): as `_feet` times it, at STEP_SWING_PEAK, but not before the other foot has landed."""
+        if not WHIP_RELIFT:
+            return
+        for tr in self.tracks.values():
+            if tr.role not in ("lead", "follow"):
+                continue
+            for F in ("L", "R"):
+                ks = tr.feet[F]
+                other = tr.feet["R" if F == "L" else "L"]
+                for i_ in range(1, len(ks)):
+                    k, prev = ks[i_], ks[i_ - 1]
+                    if not getattr(k, "in_whip", False) or k.t_off is None or k.kind in ("tap", "kick", "start"):
+                        continue
+                    p0_ = tr.foot_at(F, k.t_off + 1e-4)[0]
+                    d_ = float(np.linalg.norm(k.pos - p0_))
+                    if d_ < STEP_LONG_M:
+                        continue
+                    want_ = k.t - max(STEP_SWING_MIN_S, STEP_SWING_FACTOR * d_ / STEP_SWING_PEAK)
+                    if want_ >= k.t_off:
+                        continue
+                    down_ = max([o.t for o in other if o.t < k.t] or [prev.t])
+                    k.t_off = min(k.t_off, max(want_, prev.t + 0.01, down_))
 
     def _feet_final(self):
         """The last few frames of partners' feet too near, after every other pass has moved its steps (round 14): the swing
@@ -2494,8 +2633,20 @@ class Plan:
                     k.bow = bb
 
     def _whip_way_out(self, tr, k):
-        """Her step from WHIP_OUT_OWN_FROM of a whip to the end of its footwork (her pivot of 5 and her way out): the pass
-        for her own legs may still move it."""
+        """Her step from WHIP_OUT_OWN_FROM of a whip to the end of its footwork (her pivot of 5 and her way out), and his
+        steps of the J's hook, landing from WHIP_IN_OWN[0] to WHIP_IN_OWN[1]: the pass for a dancer's own legs may still
+        move them."""
+        if tr.role == "lead":
+            if not WHIP_IN_OWN:
+                return False
+            for fo in self.tracks.values():
+                if fo.role != "follow":
+                    continue
+                for b0, name, _n in fo.patterns:
+                    if name == "WHIP" and self.T(b0 + WHIP_IN_OWN[0] - 1.0) <= k.t <= self.T(b0 + WHIP_IN_OWN[1] - 1.0) and \
+                            any(nm == tr.name and ta <= self.T(b0 + 1) < tb for ta, tb, nm in fo.partners):
+                        return True
+            return False
         if tr.role != "follow":
             return False
         for b0, name, _n in tr.patterns:
