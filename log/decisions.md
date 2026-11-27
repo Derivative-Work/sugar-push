@@ -712,3 +712,32 @@ Full reasoning in `log/drafts/m3_dance_v2.md` ("Twentieth round"); production lo
     other footwork; his pelvis at 2 within round 19's + 1 cm; his step back on 1 reading as a step;
   - **chorus 1's whip at 79,** where her curve starts 0.15 beat before the draw;
   - then the tuck turn's leftovers (open question 71).
+
+## 32. 2026-11-27 — M3 dance, twenty-first round: the J's hold smooth at 3 and his step back on 1 visible; the legs in two whips and small regressions sent back (agent, from decisions 31; for the M3 gate)
+
+Full reasoning in `log/drafts/m3_dance_v2.md` ("Twenty-first round"); production log 32.
+- **The subagent's proposals 103–110 are accepted.**
+  - **103, the wrist carried from frame to frame** (at most 15° a frame, the nearer way round): the hold's hitch at 3 was
+    his wrist flipping from full extension to full flexion. Hand jumps 53 → 0, wrist and elbow jumps over 6 cm 6 and 5 → 0.
+  - **104, his forearm off her back as one smooth push; 105, his hand further round her side, his fingers checked after the
+    push:** his forearm in her torso's capsule 5.4 → 3.0 cm at most, his upper arm out of her torso.
+  - **106, the whip's joined hands cleared of both bodies after their speed limit, held 0.24 m ahead:** her fingers on his
+    chest 4.5 → 2.4 cm.
+  - **107, the draw sooner for a follow whose path curves sooner:** chorus 1's whip at 79 from −0.15 to 0.25 beat ahead.
+  - **108, "closed entry → her turn with him" reported, not gated,** as decisions 31 asked (open question 69).
+  - **109, his left foot of 1 back, his step back on 1 at least 10 cm:** his step back 5.7 to 10.0 cm, straight; his legs
+    in the whips 20 → 8 frames.
+  - **110, the tall leads' shorter step into the tuck turn:** her legs in the tuck turns 28 → 24 frames.
+- **111, the pieces tried and switched off, is recorded** as a starting point.
+- **Open questions 72–75, answered by the agent:**
+  - **72:** the legs are partly fixed; the next round takes verse 1's whip at 26 and chorus 1's whip at 72 one at a time.
+  - **73:** of his hand on her back and his forearm in her torso, the forearm wins. His hand stays 1.5/0.7/1.8 cm in.
+  - **74:** the draw is still read against his centre of mass, and `whip_entry` is re-run after every footwork change.
+  - **75:** the tuck turn's arms wait for the human's answer to open question 47.
+- **Sent back for the next round:**
+  - her way out of verse 1's whip at 26 (11 of her 14 leg-through frames);
+  - chorus 1's whip at 72: his legs through (8 frames), his pelvis at 2 (5.5 cm), the draw 0.6 beat ahead;
+  - round 21's regressions: partners' feet 0 → 5 frames, chorus 1's whip at 79 (her knee bowed and feet crossed into the
+    hold, 5 frames each), two hand moves at 1.31 and 1.32 m/s, knee jumps 75 → 79;
+  - his forearm against her upper arm in the hold, measured on the mesh (the capsules have been at 8.0 cm since at least
+    round 19).

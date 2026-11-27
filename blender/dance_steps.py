@@ -561,6 +561,10 @@ TUCK_DOWN = (4.6, 6.8)
 # his step in toward her through her turn, held until she is round (m; in from, in by, out from, out by; counts): so his hand
 # can be over her head rather than behind it (round 19, decisions 29: her arm 117 -> 72 arm-frames over by the gate)
 TUCK_LEAD_IN = (0.25, 3.7, 4.3, 5.3, 6.5)
+# (for a lead at least TUCK_TALL_DH_M taller than her a shorter step in: his hand reaches over her head from further, and his
+# body stepping in under the raised hand took it to 1.34 m/s and the hand coming down to 1.26; round 21, open question 71)
+TUCK_LEAD_IN_TALL = (0.12, 3.7, 4.3, 5.3, 6.5)
+TUCK_TALL_DH_M = 0.15
 # (sooner where the next thing needs the hand: the hands open for a rotation a beat before its release, and an underarm
 # pass starts its raise on the 0.3 before its 1; cut short there, the hand came down at 1.1 to 1.5 m/s)
 TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.45, 6.2), (4.5, 6.3)
@@ -611,7 +615,7 @@ def pat_TUCK(G):
 
     def lead(b):
         y_ = ramp(b, 1.0, 1.65, 0, 10) if b < 3.0 else ramp(b, 3.0, 4.0, 10, 0)
-        m_, b0_, b1_, b2_, b3_ = TUCK_LEAD_IN
+        m_, b0_, b1_, b2_, b3_ = TUCK_LEAD_IN_TALL if G.get("dh", 0.0) >= TUCK_TALL_DH_M else TUCK_LEAD_IN
         a_ = lr(b) + m_ * smoother((b - b0_) / (b1_ - b0_)) * (1.0 - smoother((b - b2_) / (b3_ - b2_)))
         return a_, bump(b, 1.0, 4.6, 0.03), y_
     return dict(
@@ -853,6 +857,19 @@ WHIP_L3_A = 0.22                # where he is on 3: along the slot (m; round 19:
 WHIP_L3_L = 0.38                # and across it, to his left (round 19: 0.08)
 WHIP_M_DRIFT_L = -0.29          # the turn's centre moves this far across the slot over 3 to 5 (eased): her way out as round 19's
 WHIP_J_STEM = 1.3               # his path straight back until this count, then out of the slot
+WHIP_J_BACK_M = 0.10            # his step back on 1, at least this far (m; 0: as far as her arms allow, 2 to 5 cm; round 21)
+WHIP_J_BACK_IN = (0.6, 1.3)     # and from, to (counts)
+# his steps of the J by count label: (forward, left) of his centre of mass as each lands (m). Round 21: his left foot of 1
+# back and to his left, so his right of 2 steps out of the slot in front of it, not behind (round 20: his shins through
+# each other at 1.95 to 2.3 in three whips); his right of 2 placed too (K2), her knees bowed round her own legs at 3.2
+WHIP_J_LEAD_FEET = {"1": (-0.10, 0.06)}
+# a swing in the whip curved round the dancer's own standing foot (1) or leg (2) (`Plan._whip_own_bows`; 0: off; round 21, tried
+# and left off: her knees bowed less, but the curves changed which placements the whip's search kept, and her legs went through
+# each other more)
+WHIP_OWN_BOWS = 0
+WHIP_OWN_BOWS_LAST = 0          # 1: those curves chosen once, after the whip's search, not with every candidate in it
+WHIP_OWN_BOWS_TO, WHIP_OWN_BOWS_ANCHOR = 5.0, 0   # (to this count; 1: the anchor's swing too: her left foot swings into 7
+# past her right of 6 and her legs go through each other at 5.9 to 6.3 in verse 1's whip at 26)
 WHIP_J_HOOK = 1.75              # her walk in straight until this count, then turning into the hold
 WHIP_J_FOL_TURN = 2.3           # and her body turning into it from this count, after the draw reads and the hold is taken
 WHIP_J_FACE_STEM = 0.0          # the share of her straight walk's angle to the slot her body turns to face along it (1: her
@@ -989,8 +1006,13 @@ def pat_WHIP(G):
 
     def _lead(b):
         rk = min(0.11, G["rock"])
+        if WHIP_J_BACK_M > 0:
+            rk = max(rk, WHIP_J_BACK_M)
         if b < WHIP_J_STEM:
-            # the J's stem: straight back on 1, as far as her arms allow (the stretch)
+            # the J's stem: straight back on 1, as far as her arms allow (the stretch); with WHIP_J_BACK_M, a step back
+            # that reads, as she starts in
+            if WHIP_J_BACK_M > 0:
+                return ramp(b, WHIP_J_BACK_IN[0], WHIP_J_BACK_IN[1], 0.0, -rk), 0.0, 0
             return ramp(b, 0.5, 1.2, 0.0, -rk), 0.0, 0
         if b < 3.0:
             # the hook: out of the slot to his left on 2, arriving at the turn's own speed and heading (he goes round
@@ -2870,6 +2892,9 @@ class Plan:
                 for k, p_, bw_, to_ in kept2:
                     k.pos, k.bow, k.t_off = p_, bw_, to_
             self.whip_wide.append((fo.name, ld.name, self.T(b0 + 0.8), self.T(b0 + 5.4)))
+        if WHIP_OWN_BOWS and WHIP_OWN_BOWS_LAST:
+            # (once, after the search: inside it, every candidate's curves changed which placement won; round 21)
+            self._whip_own_bows(fo, ld, b0)
         self._whip_entry(fo, ld, b0, keys)
         for k in keys:
             self._whip_keys.add(id(k))    # settled: the general feet pass leaves them as they are
@@ -3159,6 +3184,51 @@ class Plan:
                     if kept[0] >= 0.085:
                         break
                 ka.pos, kb.pos, ka.bow, kb.bow = kept[1], kept[2], kept[3], kept[4]
+        if WHIP_OWN_BOWS and not WHIP_OWN_BOWS_LAST:
+            self._whip_own_bows(fo, ld, b0)
+
+    def _whip_own_bows(self, fo, ld, b0):
+        """A swing in the whip round the dancer's own standing foot, as `_own_feet` curves it outside the whips (which it
+        leaves alone once they are settled): where a swing from 1 to 5 passes within OWN_FEET_GAP_M of the other foot, the
+        curve that clears it best without coming nearer the partner's feet (round 21: with his J steps crossing in front,
+        `_whip_bows` took the curve off her left foot's swing into &3, 0.24 -> 0, and her knee bowed 10 to 15 cm out
+        round her own leg at 3.15 to 3.45 in 9 of 11 whips). The steps stay where they are."""
+        lo, hi = self.T(b0 + 1.0), self.T(b0 + WHIP_OWN_BOWS_TO)
+        skip_ = ("tap", "kick", "start") if WHIP_OWN_BOWS_ANCHOR else ("tap", "kick", "start", "anchor")
+        for tr, o_ in ((fo, ld), (ld, fo)):
+            for F, G in (("L", "R"), ("R", "L")):
+                for i, k in enumerate(tr.feet[F]):
+                    if i == 0 or k.t_off is None or not (k.t_off < k.t) or not (lo <= k.t <= hi) \
+                            or k.kind in skip_:
+                        continue
+                    qs = np.linspace(k.t_off, k.t, 9)
+                    def own(bw):
+                        k.bow = bw
+                        return min(seg2d(*tr.foot_seg(F, q_), *tr.foot_seg(G, q_))[0] for q_ in qs)
+                    def part(bw):
+                        k.bow = bw
+                        return min(seg2d(*tr.foot_seg(F, q_), *o_.foot_seg(b_, q_))[0] for q_ in qs for b_ in "LR")
+                    def legs(bw):
+                        # (the plan's own measure of the legs' room, `_own_gaps`, summed over the swing: the feet alone
+                        # passed 9.5 cm apart with the shins still through each other at 2.7 and 3.2; round 21)
+                        k.bow = bw
+                        return sum(self._own_short(self._own_gaps(tr, q_, F_moving=F)) for q_ in qs)
+                    bw0 = k.bow
+                    if WHIP_OWN_BOWS == 2:
+                        if legs(bw0) <= 0.0:
+                            k.bow = bw0
+                            continue
+                    elif own(bw0) >= OWN_FEET_GAP_M:
+                        k.bow = bw0
+                        continue
+                    pf0 = part(bw0)
+                    def score(bw):
+                        v_ = (-legs(bw) - 0.01 * abs(bw)) if WHIP_OWN_BOWS == 2 else min(own(bw), OWN_FEET_GAP_M) - 0.05 * abs(bw)
+                        if part(bw) < min(pf0, FOOT_GAP_M) - 1e-4:
+                            v_ -= 1.0
+                        return v_
+                    best = max((j_ * 0.04 for j_ in range(-6, 7)), key=lambda b_: (score(b_), -abs(b_ - bw0)))
+                    k.bow = best if score(best) > score(bw0) + 1e-4 else bw0
 
     def _place_whip(self, fo, ld, t_lo, t_hi, cand):
         """Each step of the whip's triple where its foot belongs in the dancer's own frame at a share of its stand.
@@ -3563,6 +3633,13 @@ class Plan:
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = np.asarray(tr.pelvis(ev.t) if hasattr(tr, "sway") else tr.X(ev.t))[:2] + TUCK_STEP5_UNDER[0] * fwd_of(yl_) + \
                     TUCK_STEP5_UNDER[1] * left_of(yl_)
+            elif ev.pattern == "WHIP" and tr.role == "lead" and ev.label in WHIP_J_LEAD_FEET:
+                # (his steps of the J, placed in his own frame against his centre of mass as each lands: his left foot back
+                # on 1, a step that reads, and his right foot of 2 forward of it, so his legs don't pass through each other
+                # as he leaves the slot; round 21)
+                yl_ = float(tr.yaw(ev.t)[0])
+                pos = np.asarray(tr.X(ev.t))[:2] + WHIP_J_LEAD_FEET[ev.label][0] * fwd_of(yl_) + \
+                    WHIP_J_LEAD_FEET[ev.label][1] * left_of(yl_)
             elif ev.pattern == "TUCK" and tr.role == "follow" and ev.label in TUCK_STEPS:
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = pos + TUCK_STEPS[ev.label][0] * fwd_of(yl_) + TUCK_STEPS[ev.label][1] * left_of(yl_)

@@ -133,6 +133,9 @@ def flex_matrix(side, finger, deg):
 # at most TWIST_MAX from the rig's rest, so the palm's facing comes from the forearm, not a twisted wrist.
 WRIST = {"flex": 25.0, "ext": 25.0, "uln": 15.0, "rad": 10.0}
 TWIST_MAX = 175.0
+WRIST_STEP_DEG = 15.0       # the most a wrist's flexion or deviation changes from one frame to the next, the nearer way round
+# (degrees; 0: no limit. Round 21: a hand asked to point past the back of the wrist flipped from full extension to full
+# flexion in a frame, his hand on her back as the whip's hold formed, the wrist 5 to 8 cm)
 TWIST_STEP = 24.0            # the most a forearm's twist changes from one frame to the next (degrees; 720 deg/s)
 
 
@@ -163,6 +166,7 @@ class Body:
         self.memo = {}
         # each forearm's twist as the last frame left it (`hand_to`)
         self.twist_last = dict(getattr(self, "twist_now", {}))
+        self.wrist_last = dict(getattr(self, "wrist_now", {}))
 
     def keep(self):
         self.base = dict(self.basis)
@@ -379,8 +383,17 @@ class Body:
         y0, n0, t0, R0 = self.neutral(side)
         f = math.degrees(math.atan2(y_des.dot(n0), y_des.dot(y0)))
         d = math.degrees(math.atan2(y_des.dot(t0), y_des.dot(y0)))
+        if WRIST_STEP_DEG > 0:
+            pw_ = getattr(self, "wrist_last", {}).get(side)
+            if pw_ is not None:
+                # (from where the wrist was last frame, the nearer way round, by at most WRIST_STEP_DEG)
+                f = pw_[0] + max(-WRIST_STEP_DEG, min(WRIST_STEP_DEG, (f - pw_[0] + 180.0) % 360.0 - 180.0))
+                d = pw_[1] + max(-WRIST_STEP_DEG, min(WRIST_STEP_DEG, (d - pw_[1] + 180.0) % 360.0 - 180.0))
         f = max(-lim["ext"], min(lim["flex"], f))
         d = max(-lim["uln"], min(lim["rad"], d))
+        if not hasattr(self, "wrist_now"):
+            self.wrist_now = {}
+        self.wrist_now[side] = (f, d)
         y = (y0 + n0 * math.tan(math.radians(f)) + t0 * math.tan(math.radians(d))).normalized()
         R = y0.rotation_difference(y).to_matrix() @ R0
         self.orient(f"{side}Hand", R)
