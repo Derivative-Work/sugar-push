@@ -822,3 +822,21 @@ Full reasoning in `log/drafts/m4_look.md`; production log 35–37.
   - **12:** the two one-off scripts kept in `scripts/m4/`.
 - **M5 items:** the ballroom's scale people that reuse the cast (figs 44 and 17) swapped; her ring composited as a prop;
   the sneakers retextured; the rig extended over chorus 2 and verse 4.
+
+## 36. 2026-11-27 — M4: the second dial shows the drift but not the clones; how to make the late years' artifacts is put to the human (agent; for the M4 gate)
+
+Production log 38.
+- **The second dial is kept as the one shown at the gate.** The guide goes 1.0 → 0.7 → 0.45 → 0.25 off a Follow held at
+  full strength, and the IC-LoRA 1.0 → 0.6. The lead's face now drifts sooner each step and the hall loosens by 2026,
+  while she stays the same woman.
+- **LTX-2.3 and FLUX.2 won't make the brief's peak artifacts on their own** (S8: the cloned crowd, merged limbs, a warping
+  floor). Decisions 4 expected them "from the model". The options, for the human:
+  1. **Stage them in Blender and let route (b) make them photographic:** the 2026 class rendered as one figure (one
+     face on everyone but her), the joined hands' meshes merged at the connection, the floor deformed. Controllable and
+     on the counts, but the artifacts are designed rather than generated. **The agent's recommendation,** as a
+     deviation from decisions 4.
+  2. **The brief's other fallback, an older or weaker video model** for the late years, so the artifacts are the
+     model's own. Not installed. It costs a download and a new route, and it may lose the slot as the chained take did.
+  3. **A masked FLUX.2 inpaint** of each face from one reference face, keyframe by keyframe, for the clones only.
+- **The chained fallback** (image-to-video from the last frame) loses the slot and the counts. It's kept only for the
+  breakdown's freeze or the final chorus montage, if at all (the subagent's open question 14).

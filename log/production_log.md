@@ -6639,3 +6639,64 @@ from the first run; 30 fps kept, with one 24 fps take to compare if route (b) lo
   `scripts/m4/gen_rest.sh` and `scripts/m4/recover_takes.py`.
 - **Recommended to the human:** route (b), with the artifact arc to be judged on dial v2.
 - **Manifest refreshed:** `scripts/manifest.sh` reran for `renders/m4/`, `assets/gen/m4/` and `archive/m4/`.
+
+## 38. 2026-11-27 — M4: the look test's second, wider dial (built by a subagent, reviewed by the agent; ComfyUI 0.42.1, FLUX.2 [dev], LTX-2.3 22B distilled with the union-control IC-LoRA; RTX 5090)
+
+- **Checks first** (15:13): GPU 311 MiB, 34 GB RAM available, Ration Your RAM's session at its shell.
+- **Set-up** (`config/m4_look.json` `dial_v2`; `scripts/m4_look.py clone` and `dial2`; the IC-LoRA's strength now a
+  graph input; `prep --shots S6.3` added masks at 0.40 and 0.05): the same shot (S6.3), seed 41, first frame and
+  2025 hall; the Follow's mask 1.0 on her at every setting. Run by `renders/m4/logs/dial2_run.sh` (ComfyUI, the 2 s
+  sampler and RAM guard, the clone keyframe, a pause for the agent's look, `/free`, the LTX takes, ComfyUI stopped).
+
+  | Setting | Guide | Off her | IC-LoRA | First frame | Last keyframe | Prompt |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 2015 | v1's take (1.0, 1.0, 1.0, 1.0, the same lead) | | | | | v1's |
+  | 2019–2025 | 0.7 | 0.4 | 1.0 | 1.0 | none | hands soften together |
+  | 2025 | 0.45 | 0.2 | 0.8 | 0.85 | the different lead, 0.6 | his face becomes another's |
+  | 2026 melt | 0.25 | 0.05 | 0.6 | 0.7 | the cloned-crowd edit, 0.6 | the merge prompt |
+  | 2026 chained (the brief's fallback) | — | — | — | the 2025 take's last frame, 1.0 | — | i2v, no guide; the merge prompt |
+
+- **The cloned-crowd keyframe didn't clone.** Two FLUX.2 [dev] edits of the restyled S6.3 last keyframe (the
+  keyframe as image 1, her reference as image 2, full denoise): v1 asked for "one ordinary face" on every other
+  dancer, v2 for the fair-haired lead's face on every one (95 s and 89 s). Both came back nearly unchanged: the class
+  kept its own faces, the hands stayed apart. No masks or anything frightening. v1 is in `archive/m4/clone_v1/`;
+  v2 was used, so the 2026 melt's last keyframe is in effect the different-lead keyframe. Both prompts are in
+  `log/prompts/m4_look.md` (two entries under `assets/gen/m4/frames/S6.3_last_clone_s41.png`).
+- **Takes** (1280×704, 30 fps, 81 frames): 2019–2025 33 s, 2025 31 s, 2026 melt 31 s, 2026 chained 21 s; the run
+  331 s from ComfyUI's start to its stop, the clone pause included. → `renders/m4/dial_v2/` (2015 copied from v1).
+- **Memory** (`mem_dial2.log`): lowest available RAM 27.2 GB (about 11 GB in use), VRAM peak 31,935 MiB, swap
+  unchanged, the guard never tripped; afterwards 34 GB available, GPU 311 MiB.
+- **Review:** `scripts/m4_review.py --dial2` → `renders/m4/review/dial_v2.mp4` (five settings in a row, 384×212 each,
+  S6.3's audio) and `renders/m4/review/dial_v2_frames.jpg` (frames 1446, 1476, 1516).
+
+### What changed between settings
+
+- **2015:** one lead throughout, clean.
+- **2019–2025:** the lead's face shifts a little by the end; hands and class normal.
+- **2025:** the lead becomes the fair-haired man by the last frame; mid-shot her arm stretches long toward his
+  hands (uncanny, not a wound).
+- **2026 melt:** the drift comes mid-shot: by frame 1476 the lead is already another man and the hall itself shifts
+  (brighter, the stage and chairs move in), then the fair-haired man at the end. The Follow holds.
+- **2026 chained:** the model's own motion from the 2025 take's last frame: the couple turns out of the slot, the
+  lead changes again, she walks off on her own. Drift, but the dance and the slot are gone.
+- **The arc reads in part:** the lead's identity drifts sooner and the frame loosens from 2015 to 2026, and the
+  Follow is the one stable figure at every setting. The brief's other artifacts still don't appear: no cloned crowd,
+  no fused hands, no warping floor. LTX-2.3 with the IC-LoRA keeps the class and hands intact even at a guide of 0.25
+  and an IC-LoRA strength of 0.6, and FLUX.2's edit won't re-face the class.
+- **Guardrails:** ordinary faces, no masks or bald or featureless heads, nothing that reads as horror or a wound, no
+  legible text (the red sign over the door is illegible), no logos, no children. No setting over the line.
+
+#### Lead agent's review
+
+- **Sent to the human:** `renders/m4/review/dial_v2.mp4` (five settings in a row with S6.3's audio).
+- **Looked at** `renders/m4/review/dial_v2_frames.jpg`: the drift now reads as a progression. One lead throughout in
+  2015; a slight change by the end in 2019–2025; the fair-haired man by the last frame in 2025, with her arm stretched
+  long mid-shot (uncanny, not a wound); in the 2026 melt another man by mid-shot and the hall itself shifting. The Follow
+  is the same woman at every setting. The chained 2026 take loses the slot and the dance.
+- **What's still missing:** the cloned crowd, the fused hands and the warping floor. At guide 0.25 and IC-LoRA 0.6
+  LTX-2.3 still keeps the class's faces and the hands apart, and two FLUX.2 edits for a cloned crowd came back almost
+  unchanged. This agrees with the subagent's report.
+- **Guardrails:** no masks or featureless faces, nothing that reads as horror or a wound, no legible text, logos or
+  children.
+- **Put to the human** (decisions 36): how the late years' clones and fused hands are made.
+- **The run script** is kept as `scripts/m4/dial2_run.sh`.

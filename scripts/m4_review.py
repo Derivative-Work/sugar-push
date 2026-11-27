@@ -150,6 +150,43 @@ def sheet(b_seed, c_still, dry):
     print("->", out.relative_to(ROOT))
 
 
+def dial2(dry):
+    """Dial v2 (config dial_v2): its settings in a row (384x212 each) with the dial shot's audio
+    -> renders/m4/review/dial_v2.mp4; each setting at frames 10, 40 and 80 -> renders/m4/review/dial_v2_frames.jpg."""
+    from PIL import Image, ImageDraw, ImageFont
+    D2 = CFG["dial_v2"]
+    sid = CFG["dial"]["shot"]
+    S = CFG["shots"][sid]
+    n = S["song_frames"][1] - S["song_frames"][0]
+    seed = SEEDS[CFG["dial"]["seed_key"]][0]
+    def lab(st):
+        if st.get("chained_from"):
+            return f"{st['name']}: i2v from {st['chained_from']}'s last frame (fallback)"
+        if st.get("reuse_v1"):
+            return f"{st['name']}: v1's take"
+        return f"{st['name']}: guide {st['guide_strength']}, off her {st['others_weight']}, IC {st['ic_strength']}"
+    panels = [(lab(st), ROOT / D2["out"] / f"{sid}_{st['name'].replace(' ', '_')}_s{seed}.mp4", None)
+              for st in D2["settings"]]
+    side_by_side(panels, n, S["song"][0], OUT / "review" / "dial_v2.mp4", 384, 212, dry)
+    if dry:
+        return
+    f = ImageFont.truetype(FONT, 15)
+    tw, th = 480, 264
+    ks = [10, 40, 80]
+    im = Image.new("RGB", (tw * len(ks) + 260, th * len(panels)), (20, 20, 20))
+    d = ImageDraw.Draw(im)
+    for r, (label, src, _) in enumerate(panels):
+        d.multiline_text((8, r * th + 8), label.replace(": ", ":\n").replace(", ", ",\n"), fill=(235, 235, 235), font=f)
+        for c, k in enumerate(ks):
+            fr = grab(src, k)
+            if fr is None:
+                fr = Image.new("RGB", (tw, th), (64, 64, 64))
+            im.paste(fr.resize((tw, th)), (260 + c * tw, r * th))
+            d.text((260 + c * tw + 6, r * th + th - 20), f"frame {S['window'][0] + k}", fill=(255, 255, 255), font=f)
+    im.save(OUT / "review" / "dial_v2_frames.jpg", quality=88)
+    print("->", OUT / "review" / "dial_v2_frames.jpg")
+
+
 def refs_sheet(path):
     """The Follow's reference takes side by side at 384x576, each with its seed, for the pick
     -> renders/m4/review/follow_refs.jpg."""
@@ -174,7 +211,11 @@ def main():
     ap.add_argument("--c-still", type=int, default=SEEDS["m4_stills"][0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--refs", action="store_true", help="only the reference takes' sheet")
+    ap.add_argument("--dial2", action="store_true", help="only dial v2's row and frames")
     a = ap.parse_args()
+    if a.dial2:
+        dial2(a.dry_run)
+        return
     if a.refs:
         refs_sheet(OUT / "review" / "follow_refs.jpg")
         return
