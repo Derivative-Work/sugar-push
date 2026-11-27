@@ -313,3 +313,21 @@ Append-only. Every human action: when, what, and why.
   versions stay.
 - **Checked by the agent before starting:** the machine idle (load 0.0, the GPU at the desktop's 311 MB), 166 GB free. The
   round 15–19 builder ended with the last session, so round 20 is briefed to a new one.
+
+## 21. 2026-11-27 — M3 gate: the dance close enough; the M4 look test to start after another project's renders
+
+- **Note** (verbatim): "It's probably close enough at this point. Go ahead with the look test once Ration Your RAM's agent
+  is done with its renders and research"
+- **Reviewed:** the round 21–23 videos (`renders/m3/dance_round21/` to `dance_round23/previews/`), sent to the human's
+  device with production log 32–34.
+- **Read as:**
+  - the dance rig is accepted as it stands after round 23 (decisions 34). The open questions on it stay as built: the tuck
+    turn on 4 (open question 47), the J entry, the open hold;
+  - the M4 look test goes ahead (docs/plan.md). The Follow's reference image, three routes on three shots, then the
+    artifact dial;
+  - nothing goes on the GPU, and no heavy runs start, until Ration Your RAM's session has finished its renders and research.
+    Preparation that only reads and writes files can go ahead now;
+  - the M3 gate's other open items (the overlay and ballroom questions, decisions 9 and 10, and decisions 11) aren't
+    answered by this note. They stay open, and the look test uses the hall as built.
+- **Done by the agent:** no further dance round briefed; subscribed to Ration Your RAM's session's next idle notice; the
+  look test's preparation briefed to a subagent with the GPU held back.
