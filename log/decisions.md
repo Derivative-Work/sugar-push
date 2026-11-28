@@ -1107,3 +1107,25 @@ Production log 46.
   layout and the hands' shapes, so the keyframes can let the crowd go: the bodies at about 0.85–0.9 in the keys, the
   room's landmarks and the main couple still protected, and the near third restaged. Checked as before, and for the
   crowd's look against the Blender frame.
+
+## 50. 2026-11-28 — Route (b) can't make the packed crowd photographic; a skin-tone check; the restaged floor at b_s46's settings as the human's decision aid (agent, from production log 47; for the M4 gate)
+
+Production log 47.
+- **Seven S1.2 takes.** Protecting the bodies in the keyframes keeps the render's game-like look; freeing them makes
+  the crowd blurrier, melts overlapping figures and lightens dark skin. Route (b) as built can't make a photographic
+  packed crowd at this size (people 50–250 px tall).
+- **A standing skin-tone check** for every generated take from now on: each visible person's face and hands against
+  the Blender frame, flagged where the skin lightens or darkens past a threshold, checked by eye. A take that changes
+  anyone's skin tone fails. Logged as an AI change wherever seen.
+- **Kept:** the near-third rule for every packed wide (no raised or fast joined hands within about 8 m of the camera);
+  the canny guide and two stages for packed wides.
+- **Put to the human:** whether the packed wides may have a crowd that looks like a good render rather than a
+  photograph, which decides between:
+  - **(a + c)** `b_s46`'s settings on the restaged floor: the crowd render-like, the near hands clean, the far holds
+    softly smeared;
+  - **(d)** the wides as Blender shots graded to match, with no generation artifacts at all;
+  - **a longer search for a photographic crowd** (higher-resolution keyframes in tiles, a different crowd model),
+    which would be M5 work.
+- **Meanwhile, the (a + c) take is made** (the machine otherwise idle), and goes to the human as a decision aid with
+  its defects marked, not as a passing take: the human can't judge a render-like crowd in motion from stills. It must
+  pass the skin-tone check.

@@ -40,7 +40,7 @@ import crowd_layout as CL  # noqa: E402
 
 CFG = LK.CFG
 TK = CFG["crowd"]["take"]
-TD = ROOT / "renders" / "m4" / "crowd" / "take"
+TD = ROOT / "renders" / "m4" / "crowd" / CFG["crowd"]["take"].get("dir", "take")   # (B4: take_b4)
 SEEDS = LK.SEEDS["m4_crowd"]
 
 
@@ -214,7 +214,10 @@ def job_keys(a):
     seed = a.seed
     F = CFG["frames"]
     prompt = flux_prompt()
+    only = set(a.only.split(",")) if a.only else None
     for which, f in key_frames().items():
+        if only and which not in only:
+            continue
         src = TD / "final" / f"{f:04d}.png"
         r0 = LK.up(src, f"m4_crowd_take_final_{f:04d}.png", a.dry_run)
         dmap = TD / "masks" / f"dmap_{f:04d}.png"
@@ -227,7 +230,8 @@ def job_keys(a):
                  "denoise_map": str(dmap.relative_to(ROOT)), "dmap_values": TK["dmap"]}, a.dry_run)
     if not a.dry_run:
         for which in TK.get("raw_keys", ["front"]):
-            composite_raw(which, seed)
+            if (not only or which in only) and key_path(which, seed).exists():
+                composite_raw(which, seed)
 
 
 def composite_raw(which, seed):
@@ -298,7 +302,7 @@ def job_b(a):
                          prefix="m4/crowd_take_b", mids=mids)
     LK.take("crowd_b", g, TD / f"b_s{seed}.mp4",
             {"seed": seed, "prompt": prompt, "shot": "S1.2c", "frames": n, "fps": CFG["models"]["ltx_fps"],
-             "dial": st, "guide": f"{gname} (renders/m4/crowd/take/guides/{gname}.mp4)",
+             "dial": st, "guide": f"{gname} ({(TD / 'guides' / f'{gname}.mp4').relative_to(ROOT)})",
              "guide_settings": TK.get(gname) if gname != "depth" else TK.get("depth_knee"),
              "mids": [(m[1], m[2]) for m in mids],
              "keys": {k: str(key_path(k, ks, "_raw" if (k in TK.get("raw_keys", []) and k not in ("first", "last"))
@@ -411,7 +415,7 @@ def job_review(a):
     rv = ROOT / CFG["out"] / "review"
     rv.mkdir(parents=True, exist_ok=True)
     s0 = L["window"]["s0"]
-    out = rv / "S1.2_crowd.mp4"
+    out = rv / f"S1.2_crowd{a.suffix}.mp4"          # (--suffix: a take that did not pass keeps its own name)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(CFG["fps"]), "-start_number", str(fr[0]),
                     "-i", str(TD / "final" / "%04d.png"), "-i", str(take), "-ss", f"{s0 / CFG['fps']:.4f}",
                     "-i", str(ROOT / "audio" / "track" / "sugar-push-draft.wav"),
@@ -433,7 +437,7 @@ def job_review(a):
         sh.paste(tk, (960, y + 26))
         d.text((8, y + 4), f"frame {fr[i]} (index {i}): Blender", fill=(255, 225, 120), font=small)
         d.text((968, y + 4), "take", fill=(255, 225, 120), font=small)
-    p = ROOT / "review" / "m4_crowd_take.jpg"
+    p = TD / f"m4_crowd_take{a.suffix}.jpg" if a.suffix else ROOT / "review" / "m4_crowd_take.jpg"
     sh.save(p, quality=86)
     print("->", p.relative_to(ROOT))
     # the roles sheet: each mixed-role couple tall enough to read, Blender beside the take, at a few frames
@@ -489,7 +493,7 @@ def job_review(a):
                 sheet.paste(tk.resize((w_, th)), (x + w_, y + 24))
                 d.text((x + 4, y + 26), f"{fr[i]}", fill=(255, 255, 255), font=small)
                 x += 2 * w_ + 16
-        p = ROOT / "review" / "m4_crowd_take_roles.jpg"
+        p = TD / f"m4_crowd_take_roles{a.suffix}.jpg" if a.suffix else ROOT / "review" / "m4_crowd_take_roles.jpg"
         sheet.save(p, quality=86)
         print("->", p.relative_to(ROOT), [(c, p_) for c, p_, _ in rows])
 
@@ -507,12 +511,13 @@ def job_check(a):
                         "-i", str(TD / "final" / "%04d.png"), "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p",
                         str(TD / "final.mp4")], check=True)
     tid = f"S1.2c_b_s{a.seed}"
-    res = HC.run(f"{tid},S1.2c_blender", force=True, make_sheet=False, quiet=True)
+    ctl = "S1.2c_b4_blender" if TD.name == "take_b4" else "S1.2c_blender"     # the control: this floor's own render
+    res = HC.run(f"{tid},{ctl}", force=True, make_sheet=False, quiet=True)
     for r in res:
         print(HC.line(r[4]))
     T = {int(r["frame"]): r for r in csv.DictReader(open(HC.OUT / f"{tid}.csv"))}
-    C = {int(r["frame"]): r for r in csv.DictReader(open(HC.OUT / "S1.2c_blender.csv"))}
-    out = {"take": tid, "control": "S1.2c_blender (the Blender render)"}
+    C = {int(r["frame"]): r for r in csv.DictReader(open(HC.OUT / f"{ctl}.csv"))}
+    out = {"take": tid, "control": f"{ctl} (the Blender render)"}
     only_frames = set()
     for key in ("her_hand_ok", "her_facing_ok", "her_head_ok", "lead_hand_ok", "lead_facing_ok"):
         wrong = [f for f in sorted(T) if T[f][key] == "0"]
@@ -742,6 +747,22 @@ def job_takecheck(a):
           [(r["couple"], r["frame"], r["score"]) for r in worst[:8]])
 
 
+def vs_dir(seed):
+    """Where the reference take lives: this floor's directory, else parts B-B3's (renders/m4/crowd/take)."""
+    return TD if (TD / f"b_s{seed}.mp4").exists() else ROOT / "renders" / "m4" / "crowd" / "take"
+
+
+def changed_couples():
+    """The couples whose motion differs from parts B-B3's floor (part B4's restaging), when on another floor."""
+    old = ROOT / "renders" / "m4" / "crowd" / "take" / "layout.json"
+    if TD.name == "take" or not old.exists():
+        return set()
+    O = {c["id"]: c for c in json.loads(old.read_text())["couples"]}
+    N = json.loads((TD / "layout.json").read_text())["couples"]
+    keys = ("src", "k", "turned", "theta_deg", "cx", "cy", "d_frames")
+    return {c["id"] for c in N if c["id"] not in O or any(O[c["id"]].get(q) != c.get(q) for q in keys)}
+
+
 def job_holdvideo(a):
     """The worst holds in motion (decisions 48: the smears flicker between keys): the take's 4 worst couples by
     takecheck, each a crop following the joined hands through the clip, the take beside the reference take
@@ -754,7 +775,7 @@ def job_holdvideo(a):
     if a.couples:          # the holds named by eye (the score ranks occlusions by pinstripes high too)
         top = [(c, R["per_couple_max"].get(c, {"score": "-", "frame": "-"})) for c in a.couples.split(",")]
     tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
-    vf = frames_of(TD / f"b_s{a.vs}.mp4", len(fr))
+    vf = frames_of(vs_dir(a.vs) / f"b_s{a.vs}.mp4", len(fr))     # (on another floor: changed couples differ)
     J = np.load(TD / "joints.npz")
     names = [str(x) for x in J["names"]]
     B = CL.BALL["cameras"][TK["camera"]]
@@ -797,22 +818,94 @@ def job_holdvideo(a):
 def job_compare(a):
     """takecheck's worst score per couple, this take against the reference take (--vs), as a table."""
     A = json.loads((TD / f"takecheck_s{a.seed}.json").read_text())["per_couple_max"]
-    V = json.loads((TD / f"takecheck_s{a.vs}.json").read_text())["per_couple_max"]
+    V = json.loads((vs_dir(a.vs) / f"takecheck_s{a.vs}.json").read_text())["per_couple_max"]
+    ch = changed_couples()
     rows = sorted(set(A) | set(V), key=lambda c: -max(A.get(c, {}).get("score", 0), V.get(c, {}).get("score", 0)))
     lines = [f"| couple | s{a.seed} worst (frame) | s{a.vs} worst (frame) |", "|---|---|---|"]
     for c in rows:
         fa = A.get(c)
         fv = V.get(c)
-        lines.append(f"| {c} | {fa['score'] if fa else '-'} ({fa['frame'] if fa else '-'}) | "
+        lines.append(f"| {c}{' (restaged)' if c in ch else ''} | {fa['score'] if fa else '-'} ({fa['frame'] if fa else '-'}) | "
                      f"{fv['score'] if fv else '-'} ({fv['frame'] if fv else '-'}) |")
     t = "\n".join(lines) + "\n"
     (TD / f"compare_s{a.seed}_vs_s{a.vs}.md").write_text(t)
     print(t)
 
 
+def job_overlay(a):
+    """The keys against the guide (decisions 49: with the bodies freer in the keys, FLUX must not move people out of
+    the canny outlines the video follows): per key, the guide's edges drawn over the restyled key, and the share of
+    the guide's edge pixels on people with a key edge within 3 px (the same edge detector on the key), beside the
+    Blender frame's own share. -> overlay_s<seed>.jpg"""
+    import cv2
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
+    C = TK["canny"]
+    cl = cv2.createCLAHE(clipLimit=C["clahe_clip"], tileGridSize=(C["clahe_tiles"], C["clahe_tiles"]))
+    ks = a.keyseed or a.seed
+    tiles, rows = [], []
+    for which, f in key_frames().items():
+        kp_ = key_path(which, ks)
+        if not kp_.exists():
+            continue
+        guide = cv2.imread(str(TD / "guides" / "canny" / f"{f:04d}.png"), 0) > 0
+        ppl = cv2.imread(str(TD / "masks" / f"people_{f:04d}.png"), 0) > 127
+        gp = guide & ppl
+
+        def edges(path):
+            g = cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2GRAY)
+            return cv2.Canny(cv2.GaussianBlur(cl.apply(g), (0, 0), C["image_sigma"]), C["image_low"], C["image_high"],
+                             L2gradient=True) > 0
+
+        def near(e):
+            d = cv2.distanceTransform((~e).astype(np.uint8), cv2.DIST_L2, 3)
+            return float((d[gp] <= 3).mean()) if gp.any() else 0.0
+        rk, rb = near(edges(kp_)), near(edges(TD / "final" / f"{f:04d}.png"))
+        rows.append({"key": which, "frame": f, "key_on_guide": round(rk, 3), "blender_on_guide": round(rb, 3)})
+        im = cv2.cvtColor(cv2.imread(str(kp_)), cv2.COLOR_BGR2RGB)
+        im[guide] = (0.4 * im[guide] + 0.6 * np.array([0, 255, 255])).astype(np.uint8)
+        t = Image.fromarray(im).resize((640, 352))
+        ImageDraw.Draw(t).text((6, 4), f"{which} {f}: guide edges near a key edge {rk:.0%} (Blender {rb:.0%})",
+                               fill=(255, 255, 0), font=font)
+        tiles.append(t)
+    sh = Image.new("RGB", (2 * 640, ((len(tiles) + 1) // 2) * 352))
+    for i, t in enumerate(tiles):
+        sh.paste(t, ((i % 2) * 640, (i // 2) * 352))
+    sh.save(TD / f"overlay_s{ks}.jpg", quality=86)
+    (TD / f"overlay_s{ks}.json").write_text(json.dumps(rows, indent=1))
+    print(json.dumps(rows))
+
+
+def job_look(a):
+    """decisions 49's look check: the crop (x 320-960, y 352-704) at indices 30, 60, 90 as Blender | the reference take
+    (--vs, from part B3's directory) | this take. -> review/m4_crowd_take_look.jpg"""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+    _, fr = window()
+    old = ROOT / "renders" / "m4" / "crowd" / "take"
+    tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
+    vf = frames_of(old / f"b_s{a.vs}.mp4", len(fr))
+    box = (320, 352, 960, 704)
+    im = Image.new("RGB", (3 * 640, 3 * (352 + 24)), (12, 12, 12))
+    d = ImageDraw.Draw(im)
+    for r, i in enumerate((30, 60, 90)):
+        y = r * (352 + 24)
+        tiles = [(Image.open(TD / "final" / f"{fr[i]:04d}.png").convert("RGB"), "Blender (this floor)"),
+                 (Image.fromarray(vf[i]), f"b_s{a.vs}"), (Image.fromarray(tf[i]), f"b_s{a.seed}")]
+        for c, (t, lab) in enumerate(tiles):
+            im.paste(t.crop(box), (c * 640, y + 24))
+            d.text((c * 640 + 6, y + 3), f"index {i} (frame {fr[i]}): {lab}", fill=(255, 225, 120), font=font)
+    p = ROOT / "review" / "m4_crowd_take_look.jpg"
+    im.save(p, quality=88)
+    print("->", p.relative_to(ROOT))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("job", choices=["prep", "canny", "keys", "b", "check", "takecheck", "holdvideo", "compare", "review"])
+    ap.add_argument("job", choices=["prep", "canny", "keys", "overlay", "b", "check", "takecheck", "holdvideo", "compare",
+                                    "look", "review"])
+    ap.add_argument("--only", default="", help="keys: only these keys (a test)")
+    ap.add_argument("--suffix", default="", help="review: write the sheets beside the take and the video under this suffix")
     ap.add_argument("--vs", type=int, default=44, help="holdvideo, compare: the reference take's seed")
     ap.add_argument("--keyseed", type=int, default=0, help="b: the keyframes' seed (default the take's)")
     ap.add_argument("--couples", default="", help="holdvideo: these couples instead of the 4 worst scores")
@@ -822,8 +915,9 @@ def main():
     a = ap.parse_args()
     if a.seed not in SEEDS or (a.keyseed and a.keyseed not in SEEDS):
         raise SystemExit(f"seed {a.seed} isn't in config/seeds.json m4_crowd {SEEDS}")
-    {"prep": job_prep, "canny": job_canny, "keys": job_keys, "b": job_b, "check": job_check,
-     "takecheck": job_takecheck, "holdvideo": job_holdvideo, "compare": job_compare, "review": job_review}[a.job](a)
+    {"prep": job_prep, "canny": job_canny, "keys": job_keys, "overlay": job_overlay, "b": job_b, "check": job_check,
+     "takecheck": job_takecheck, "holdvideo": job_holdvideo, "compare": job_compare, "look": job_look,
+     "review": job_review}[a.job](a)
 
 
 if __name__ == "__main__":

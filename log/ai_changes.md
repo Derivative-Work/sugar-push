@@ -108,3 +108,23 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - Neither changed the room, her facing or the mixed roles.
 - **FLUX.2 with every body at 0.6 (parts B2–B3, found in the agent's review):** left the crowd's faces, hair and
   clothes close to the Blender render, so the takes keep its game-like look.
+
+## 12. 2026-11-28 — M4: the packed floor through route (b), fourth round (production log 47)
+
+- **The near-third rule** (our layout code, decisions 49's option (c)):
+  - Eight couples redrawn, so no couple within 8 m of the entrance camera raises a joined hand above the shoulders
+    or moves one faster than 1.5 m/s.
+  - Slow, low two-hand holds remain.
+  - The casting re-ran, so every couple's people changed.
+- **FLUX.2 [dev] with the bodies at 0.85** (about 0.51 in effect):
+  - redraws faces and skin tones and adds a little skin and fabric detail;
+  - **lightens dark-skinned men's skin** (C0's follow, E02b's lead, likely E03b);
+  - keeps people inside the guide's outlines (71% of edges);
+  - at 0.9 it swaps people.
+- **LTX-2.3 in two stages on these keys:**
+  - softens the keys' detail into a blurrier CG look;
+  - melts overlapping mid-floor figures into pink, white and purple masses;
+  - turns C0's follow's face into a pink smear for about ten frames;
+  - fast holds beyond 8 m still smear.
+- **Confirmed in the agent's review:** at index 72, FLUX and LTX turned a dark-skinned man in a shirt into a pale,
+  bald, bare-shouldered figure.

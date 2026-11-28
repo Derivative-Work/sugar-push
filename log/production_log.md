@@ -8415,3 +8415,237 @@ Her face 0% everywhere. Median confidence on her: hands about 2.5, facing about 
   - **44, what next:** put to the human with the look finding (decisions 49);
   - **45, stage 2 at a lower sigma, or without the IC-LoRA:** not yet; the look comes first;
   - **46, canny or depth:** canny for packed wides, since its edges hold the layout and the hands' shapes.
+
+## 47. 2026-11-28 — M4: the packed floor, part B4 (the near third restaged, the keyframes freed for a photographic crowd; one take, failed; built by a subagent, reviewed by the agent; decisions 49)
+
+One take, **b_s48**, on a restaged floor in its own directory (`renders/m4/crowd/take_b4/`; parts B–B3 stay in
+`renders/m4/crowd/take/`). **It fails.**
+- The restaging works: no raised or fast hold within 8 m, and the near holds read clean.
+- The crowd doesn't become photographic. The freer keys are a step towards it, but LTX softens them back into a
+  blurrier CG look than b_s46's.
+- The freedom brings new artifacts: overlapping mid-floor figures melt together, faces and skin tones change
+  (two dark-skinned men come out pale), and one face in the mixed-role couple C0 turns into a pink smear.
+- Fast hands beyond 8 m still smear.
+
+### Stage 1: the near third restaged
+
+**The rule** (`crowd_layout.py` `calm_holds`, in `layout_take`; config `crowd.take.near` {m 8.0, fast_mps 1.5}):
+- **Which couples:** any couple whose pelvis comes within 8 m of `wide_entrance` at any frame of the clip.
+- **Joined hands:** hand centres (each hand's 21 points) within 12 cm.
+- **What it rejects:** a joined hand that goes above the lower partner's shoulders (a turn) or moves faster than
+  1.5 m/s, on any frame.
+- **Slow, low two-hand holds stay allowed.** None of the B3 smears were one, and forbidding every two-hand hold
+  leaves 10 of the 89 source draws (3 sources). The rule as built leaves 38 (6 sources).
+
+**The layout** (`.venv/bin/python -I scripts/m4/crowd_layout.py --take`, 36 s → `take_b4/layout.json`):
+- **Density as before:** 64 couples, 5.47 m² each, nearest neighbour median 1.67 m (minimum 1.51); 57 social
+  couples placed, 3 slots dropped, 0 slid.
+- **The near third:** 12 slots within 8 m, all calm now. On part B's floor, five failed the rule: W00a, W01a,
+  W02a, E01b, E02a.
+- **Eight couples redrawn:** those five, plus E02b, E06b and W03a moved by the knock-on.
+- **The casting re-ran:** every couple's people differ from part B's, so b_s46 and b_s48 show different people in
+  the same slots. Only the class and her are the same.
+- **Roles 2015:** C0 WM (still a woman leading a man large in frame: 4.2 m, 98% seen), C3 WW, E04a MM, E06b WM,
+  E08a MM, E11a MM, W02b WW, W05a WM, W09a WW (three of each pattern, as before).
+
+**Blender** (`OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python blender/m4_crowd_take.py -- --render`):
+- **Time:** 964 s in all (solve 40 s, depth 127 s, final 631 s, masks 82 s); peak 7.3 GB.
+- **Every-frame clearance:** 0 pairs under 2 cm; 8 near misses of 11–15 cm (closest W07a/W07b, 11.1 cm at 1771).
+- **Feet:** 900 stances, 0 flagged.
+- **Targets:** wrists within 0.45 cm, ankles within 0.82 cm.
+- **Limb jumps:** as on part B's floor (the source motion's own steps; ankles up to 15 cm a frame in the steps).
+- **Masks:** the mixed-role couples in the key masks are C0, W02b and E04a.
+- **A first start was stopped by me** before it rendered anything (its log is
+  `archive/m4/crowd_take_b4_blender_stopped.log`).
+
+**The guide** (`crowd_take.py prep`, `canny`): as b_s46's settings, 7.5–7.9% edge pixels.
+
+### Stage 2: keys that let the crowd go
+
+**The map** (config `crowd.take.dmap`; B3's is kept as `dmap_b3`):
+
+| region | B4 | B3 |
+|---|---|---|
+| bodies | 0.85 | 0.6 |
+| joined hands | 0.85 | 0.3 |
+| mixed-role couples ≥ 100 px | 0.7 | 0.5 |
+| room landmarks | 0.6 | 0.6 |
+| main couple (with Blender's frame in her region in every mid key, as before) | 0.35 | 0.35 |
+| the rest | 0.9 | 0.8 |
+
+- **Why the rest went up:** the map is the minimum over its groups, so at 0.8 it would have capped the bodies.
+- **The map scales the keys' denoise** (`frames.denoise` 0.6, DifferentialDiffusion). So 0.85 on the bodies is
+  about 0.51 in effect, against B3's 0.36.
+
+**The test key, k64 (1760), at 0.85 and then 0.9:**
+- **Measure:** the share of the guide's edge pixels on people with a key edge within 3 px (`crowd_take.py overlay`).
+- **At 0.85:** 71%. For comparison: b_s44's keys 80%, the Blender frame 86.5%, the same key shifted 4 px 62%,
+  shifted 16 px 49%.
+- **At 0.9:** 67%. It swaps a man in a suit for another figure and draws a patterned blouse, and looks no more
+  photographic.
+- **Set at 0.85.** Both tests are in `archive/m4/crowd_take_b4_test/`. The kept k64 is the 0.85 one. The prompt
+  log has two `S1.2c_k64_s48.png` entries; the first is the 0.85 key, the second the archived 0.9.
+
+**All eleven keys** (seed 48, 52–53 s each):
+- Against the guide: 70–75% (Blender 85–89%).
+- People stay inside their outlines by eye (`overlay_s48.jpg`).
+- The keys look a step more natural than B3's: some skin and face detail, less game-like near figures. But they
+  still read as a cleaner render, not a photograph.
+
+**The prompts** (B3's kept as `flux_prompt_b3`, `video_prompt_b3`):
+- **Both:** a real, unretouched documentary photograph (or film) of a crowded dance hall; natural skin, real hair,
+  real fabric; ordinary adults of many ages and builds in everyday clothes; couples dancing close; some women
+  leading men and some same-sex couples.
+- **Nothing about her turn.**
+- **The keys keep her identity line** (images 1 and 2).
+- Verbatim in `log/prompts/m4_look.md`.
+
+### The take (seed 48, `b_s48`; two stages, the canny guide)
+
+`crowd_take.py b --seed 48 --two-stage`. LTX took 53 s, with stage 2's noise on seed 49.
+
+**The look: not photographic.** Sheet: `review/m4_crowd_take_look.jpg`, the crop x 320–960, y 352–704 at indices
+30, 60 and 90, laid out as Blender | b_s46 | b_s48.
+- **Softer, not truer.** The keys' detail is lost in the video: faces soften, and fabric stays smooth. The near
+  dancers look like a blurred render rather than a photograph. At native size b_s48 is mushier than b_s46.
+- **The mid-floor melts.** Where figures overlap in the middle distance (the centre around E04a and E03a, 1760–1790),
+  they melt into pink, white and purple masses. The keys there redraw faces and clothes a little differently from
+  Blender, and LTX blends the two.
+
+**Identity and skin tone:**
+- **The freer keys redraw faces, and the video follows them.**
+- **E02b's lead** is a dark-skinned man in Blender and a pale, bald man for most of the take.
+- **C0's follow** is a dark-skinned man in Blender. In the take he is pale at 1766–1776, and at 1796–1806 his face
+  is a pink smear with no clear features. That smear is the most uncanny thing in the take; it isn't a wound, but in
+  a still it comes close to reading as one.
+- **E03b:** the hold crops show a pale bearded man where Blender has a dark-skinned one.
+- **FLUX at this strength lightens dark skin.**
+
+**Hands** (`takecheck_s48_hands.jpg`, `_strips.jpg`, `holds_s48_vs_s46.mp4` with E04a, E03a, W04b and class:lead0):
+- **The near third is clean.** E01a, E01b, C0 and E02b hold low, slow hands that read as hands through the clip.
+- **Beyond 8 m the fast holds still smear:**
+  - E04a at 1784–1800: a pink, textured blob;
+  - W04a and W04b at 1721–1760: pink, fingerless smears;
+  - class:lead0 at 1812 (the class isn't restaged);
+  - E05a at 1808.
+
+**The rest:**
+- **Room:** holds: the arch and its bulbs, the screen, the clock at 9:00, the friezes and the string lights
+  (`takecheck_s48_room.jpg`).
+- **Her facing** by eye: right. Side-on and away before the turn, the turn at 1744–1752, side-on after; at
+  1784–1808 she matches Blender, dark and side-on.
+- **Mixed roles:** at six frames (`m4_crowd_take_roles_s48.jpg`), E04a keeps two men. C0 keeps a woman (ponytail,
+  green stripes) leading a man, until his face smears.
+
+### takecheck's worst score per couple, against b_s46
+
+Most couples here are different people from b_s46's, and the restaged ones also move differently, so this is only
+a rough guide. The by-eye crops decide.
+
+| couple | s48 (frame) | s46 (frame) |
+|---|---|---|
+| E04b | 0.86 (1767) | 2.40 (1768) |
+| E02a (restaged) | 1.86 (1768) | 1.44 (1784) |
+| W03a (restaged) | 0.46 (1814) | 1.56 (1709) |
+| C0 | 1.17 (1731) | 1.44 (1798) |
+| E04a | 1.36 (1800) | 0.79 (1794) |
+| E03b | 1.26 (1812) | 0.45 (1734) |
+| E01a | 1.25 (1784) | 0.41 (1804) |
+| E03a | 1.20 (1740) | 1.02 (1716) |
+| E02b (restaged) | 1.18 (1712) | 0.33 (1804) |
+| class:lead0 | 0.74 (1812) | 1.02 (1767) |
+
+E02a's top score is a torso crossing its hold, not a smear. Full table: `compare_s48_vs_s46.md`.
+
+### hand_check, take against this floor's Blender control
+
+| check | s48 | control |
+|---|---|---|
+| her hands | 100% | 90% |
+| her facing | 38% | 53% |
+| his hands | 93% | 61% |
+| his facing | 65% | 84% |
+
+- Her face is seen in 17% of the take's frames and 12% of the control's.
+- Her facing's take-only runs (1782–1802, 1806–1812) are where her soft region gives the detector little to read;
+  by eye she matches Blender there.
+
+### ComfyUI
+
+- **Up after the Blender render:** GPU 291 MiB, 35.0 GB available, no other process.
+- **During the run:** lowest available RAM 25.9 GB, VRAM peak 32.0 GB, the guard never tripped.
+- **Stopped:** 35.1 GB available, GPU 291 MiB.
+
+### Outputs
+
+- **Take:** `renders/m4/crowd/take_b4/b_s48.mp4`.
+- **Its floor:**
+  - `take_b4/layout.json`, `checks.json`, `blender.json`, `joints.npz`;
+  - `final/`, `final.mp4`, `guides/{depth,canny}/`, `canny.mp4`, `masks/`, `pad/`;
+  - about 260 MB, regenerable with the commands above.
+- **Keys:** `assets/gen/m4/crowd_take/S1.2c_*_s48.png` (with `_raw`); the k64 tests in
+  `archive/m4/crowd_take_b4_test/`.
+- **Checks:**
+  - `overlay_s48.jpg`/`.json`;
+  - `takecheck_s48_*.jpg`/`.json`;
+  - `handcheck_S1.2c_b_s48.json`/`.jpg`;
+  - `compare_s48_vs_s46.md`;
+  - `holds_s48_vs_s46.mp4`.
+- **Sheets:** `m4_crowd_take_s48.jpg` and `m4_crowd_take_roles_s48.jpg`, kept beside the take (it didn't pass).
+- **Review video:** `renders/m4/review/S1.2_crowd_s48.mp4`.
+- **`review/m4_crowd_take_look.jpg` (new):** the look check, Blender | b_s46 | b_s48.
+- **Scripts:**
+  - **The take's directory comes from config** (`crowd.take.dir`, now `take_b4`) in
+    `crowd_layout.py`, `blender/m4_crowd_take.py` and `crowd_take.py`.
+  - **`crowd_take.py`:**
+    - `keys --only` (a one-key test);
+    - `overlay` (the keys against the guide);
+    - `look` (the look sheet);
+    - `review --suffix` (a take that doesn't pass keeps its own names);
+    - `compare` and `holdvideo` read the reference take from parts B–B3's directory and mark restaged couples;
+    - the check's control is this floor's own render.
+  - **`hand_check.py`:** entries `S1.2c_b_s48` and `S1.2c_b4_blender`.
+- **A logging slip, fixed after the take:** the take's prompt-log row names its guide as
+  `renders/m4/crowd/take/guides/canny.mp4`, a hard-coded path. The guide actually used was
+  `take_b4/pad/canny.mp4`, made from this floor's guide (the take lines up with it, checked by overlay). The row now
+  names the take's own directory.
+- **Seeds:** `m4_crowd` [41, …, 49]. Seed 48 made the keys and the take, and 49 was stage 2's noise.
+
+### Open questions (part B4)
+
+47. **The photographic crowd through route (b).**
+    - **The keys can't carry it alone.** At 0.85 (about 0.51 in effect) FLUX starts redrawing who people are, and
+      LTX softens the result back towards a blurred render.
+    - **Pushing harder moves people out of the guide** (0.9: 67% of the edges).
+    - **Untested:** a lower stage-2 start (question 45), or a separate restyle of the finished take.
+    - **For decisions 49:** with (b) not delivering, does the wide go to (a) b_s46, or to (d) Blender graded?
+48. **Skin tone under a freer restyle.**
+    - FLUX lightened at least two dark-skinned men's skin at 0.85.
+    - Whatever route the crowd takes, should a restyle above B3's strength get a standing check: each near
+      dancer's skin tone against their Blender casting?
+49. **The near-third rule.**
+    - It costs no density and the near holds read clean in every look.
+    - Keep it for the packed wides whatever the route, including the Blender stills and route (a)?
+    - It also re-ran the casting, so the 2015 floor's people differ from part A2's review.
+50. **The mid-floor melt** is new at this strength.
+    - If (b) continues, keep the bodies at B3's 0.6 past about 8 m, and free only the near third?
+    - That would give a photographic foreground over a CG back floor; whether that reads as one photograph is
+      untested.
+
+#### Lead agent's review
+
+- **Looked at** `review/m4_crowd_take_look.jpg`, `m4_crowd_take_roles_s48.jpg`, and crops of the near right and near
+  left of the floor at indices 20, 72 and 104, Blender beside `b_s48`:
+  - **the crowd isn't photographic:** a step more natural in the keys, a blurrier render in the take, as reported;
+  - **skin lightened, confirmed:** dark-skinned men in the Blender frame come out pale in the take at all three
+    indices on the near right; at 72 one becomes a pale, bald, bare-shouldered figure where the render has a
+    dark-skinned man in a shirt. The nearest man in the beige jacket keeps his skin. A generator lightening dark skin is
+    a bias the video must not carry, at any strength;
+  - **the near third's hands read as hands,** so the restaging works.
+- **Agreed:** the take fails, on the look, the skin, the melting mid-floor figures and the far holds.
+- **The agent's answers to the subagent's open questions:**
+  - **47, photographic from the keys alone:** no; put to the human (decisions 50);
+  - **48, a skin-tone check:** yes, standing, for every generated take: each person's face and hands in the take
+    against the Blender frame, flagged where the skin lightens or darkens past a threshold, checked by eye;
+  - **49, the near-third rule:** kept for every packed wide;
+  - **50, freeing only the near third:** no: the near third is where the lightening showed.

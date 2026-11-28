@@ -49,7 +49,7 @@ CL = MCR.CL
 CFG = MCR.CFG
 CR = MCR.CR
 TK = CR["take"]
-OUT = ROOT / "renders" / "m4" / "crowd" / "take"
+OUT = ROOT / "renders" / "m4" / "crowd" / TK.get("dir", "take")
 BN = lambda k: "mixamorig:" + k                       # noqa: E731  (the library's bone names)
 
 

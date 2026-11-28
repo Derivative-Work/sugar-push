@@ -873,6 +873,23 @@ def main_occluder(cam):
     return M, C["lens"], LIMBS
 
 
+def calm_holds(pair, NR):
+    """True when the couple's joined hands (hand centres within 12 cm: the mean of each hand's 21 points) stay below
+    both dancers' shoulders and slower than NR["fast_mps"] on every frame (no turn, no fast hold)."""
+    A, B_ = pair
+    hands = lambda P: (P[:, 24:45].mean(1), P[:, 45:66].mean(1))
+    la, ra = hands(A)
+    lb, rb = hands(B_)
+    sh = np.minimum((A[:, 2, 2] + A[:, 5, 2]) / 2, (B_[:, 2, 2] + B_[:, 5, 2]) / 2)
+    for x, y in ((la, lb), (la, rb), (ra, lb), (ra, rb)):
+        j = np.linalg.norm(x - y, axis=1) < 0.12
+        m = (x + y) / 2
+        v = np.r_[0.0, np.linalg.norm(np.diff(m, axis=0), axis=1) * FPS]
+        if (j & (m[:, 2] > sh)).any() or (j & (v > NR["fast_mps"])).any():
+            return False
+    return True
+
+
 def layout_take(report=print, patterns=None):
     """The S1.2 take's floor (decisions 46): the A2 slots and rules with every draw scored over the clip's frames: on
     the floor, out of the take camera's clear space (crowd.clear_cams; the other shots' crew spaces don't apply), off
@@ -945,9 +962,17 @@ def layout_take(report=print, patterns=None):
             return None
         if np.linalg.norm(xy - ins, axis=1).min() < CR["instructor_clear_m"]:
             return None
+        # the near third (decisions 49, option c): a couple within near.m of the camera may not raise a joined hand
+        # above the shoulders (a turn) or move one faster than near.fast_mps, at any frame
+        NR = T.get("near")
+        if NR:
+            pel = np.concatenate([(P[:, 8, :2] + P[:, 11, :2]) / 2 for P in pair])
+            if np.linalg.norm(pel - cam_xy, axis=1).min() < NR["m"] and not calm_holds(pair, NR):
+                return None
         cl = win_clear(pair, others, boxes)
         return pair, cl, ly
 
+    cam_xy = np.array(BALL["cameras"][T["camera"]]["loc"][:2])
     for sid_, cx0, cy0, kind in slots():
         r = rng(f"take:{sid_}")
         jx, jy = CR["pos_jitter_m"]
@@ -1022,7 +1047,7 @@ def layout_take(report=print, patterns=None):
 
 def main_take():
     """The S1.2 take's layout, roles and casting (decisions 46) -> renders/m4/crowd/take/layout.json."""
-    out = OUT / "take"
+    out = OUT / CR["take"].get("dir", "take")
     out.mkdir(parents=True, exist_ok=True)
     lines = []
     rep = lambda s: (print(s), lines.append(s))
