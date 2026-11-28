@@ -884,3 +884,21 @@ Production log 39.
   the "they all look alike" trope. Put to the human with the takes.
 - **The second pass:** S6.3 "held" and "melt" with the rebuilt hands and the head pass, and S8.4 "held" for the clothes
   fix. At most 8 FLUX.2 images and 5 LTX-2.3 takes.
+
+## 39. 2026-11-27 — M4: the generated tuck turn mirrored; the facing carried into route (b) (agent, from human interventions 23)
+
+- **The rig stays as accepted.** Its tuck turns are clockwise from above (to her right), as the pattern is danced.
+- **The generated turn must turn the way the rig does.** Route (b)'s depth guide carries her silhouette but not which
+  way she faces, and LTX-2.3 drew her back where her front is, mirroring the turn in every S8.4 take. Fixes tested on S8.4
+  at the "held" settings, one take each:
+  1. the video prompt corrected (his left hand, her right; a full turn to her right, clockwise, facing the camera as it
+     starts), the depth guide as before;
+  2. the corrected prompt with the pose guide (OpenPose-style, already rendered: its left/right colours and face points
+     carry the facing) through the union-control IC-LoRA, instead of or alongside depth;
+  3. the corrected prompt with depth plus mid-turn keyframes: restyled Blender frames at her front and back (about 1744
+     and 1756) as image guides at those frames.
+- **The check:** her facing every 3 frames through the turn against route (a), and the class's visible turns. Whichever
+  fix gets it right goes into route (b) for every shot with a turn. Every shot's turns are checked against the rig before
+  any take goes to the human.
+- **Prompts name the lead's hand and the turn's direction** wherever a turn is led, since the model follows the text when
+  the guide is ambiguous.

@@ -348,3 +348,25 @@ Append-only. Every human action: when, what, and why.
 - **Done by the agent:** the staging and its route (b) takes on S8.4 and S6.3's 2026 melt step briefed to the look test's
   builder (decisions 37). Checked first: the GPU at the desktop's 291 MiB, 35 GB of RAM available, 141 GB free on disk,
   Ration Your RAM's session idle at its shell.
+
+## 23. 2026-11-27 — M4: the generated tuck turns go the wrong way
+
+- **Note** (verbatim): "check the motion in the generated output: the tucks are going the wrong direction..."
+- **Reviewed:** the staged first pass (`renders/m4/review/S8.4_staged.mp4`, `dial_v2_staged.mp4`, production log 39), sent
+  to the human's device.
+- **Read as:** check the generated takes' motion against the rig; S8.4's tuck turn (the Follow and Lead 2, chorus 1
+  beat 84) turns the wrong way in the generated takes.
+- **Checked by the agent** (dense frame strips, every 3 frames, frames 1738–1783, against route (a)):
+  - **the rig is right:** every tuck turn in the accepted dance turns the follow to her right, clockwise from above
+    (hips −371°). In S8.4's Blender render she faces the camera at 1738–1747, faces screen-left at 1750, shows her back
+    at 1753–1759 and faces screen-right from 1762;
+  - **every route (b) take on S8.4 is wrong** (b_s41, b_s42, staged held, staged melt). The model draws her back to the
+    camera where the rig has her facing it, so the turn reads mirrored. In s41 and staged melt she turns from
+    screen-right to her back and back again (to her left, then unwinding); in s42 and staged held she barely turns;
+  - **why:** the depth guide can't tell her front from her back, and a front/back flip mirrors the turn's direction.
+    The S8.4 video prompt also had the lead's hand wrong ("he raises his right hand"; a tuck turn is led with his left,
+    her right), the agent's error;
+  - S2.2's and S6.3's sugar pushes match the rig at the main couple; the class's turns are too small to judge on these
+    strips and are checked with the fix.
+- **Done by the agent:** three fixes briefed to the look test's builder for S8.4 (decisions 39); production log entry
+  with the results.
