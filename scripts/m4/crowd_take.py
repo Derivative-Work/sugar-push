@@ -17,7 +17,9 @@ Blender frames blender/m4_crowd_take.py rendered (renders/m4/crowd/take/).
   (every mixed-role couple big enough to read, Blender beside the take, a few frames each).
 Every prompt and seed goes verbatim to log/prompts/m4_look.md (scripts/m4_look.py take()).
 - check (CPU): the hand and facing check on the take and on the Blender render as its control (job_check).
-- takecheck (CPU): the joined hands, the hall's landmarks and her region, Blender | take, for a check by eye.
+- takecheck (CPU): the joined hands, the hall's landmarks and her region, Blender | take, for a check by eye;
+  compare: its worst score per couple against another take's; holdvideo: the 4 worst holds in motion beside it.
+- canny (CPU): the canny-edge guide (decisions 48), crowd.take.guide "canny".
 Usage: .venv/bin/python -I scripts/m4/crowd_take.py prep|keys|b|check|review [--seed 41] [--dry-run]
 """
 import argparse
@@ -173,6 +175,31 @@ def job_prep(a):
     print(f"prep: depth.mp4, {len(fr)} frames")
 
 
+def job_canny(a):
+    """The canny-edge guide (decisions 48) from the Blender frames: the depth guide's edges (the figures' and arms'
+    silhouettes against what's behind them) and the final frame's, its contrast evened out first (CLAHE: the crowd is
+    dark on a dark floor) and blurred (so the pinstripes and floorboards don't edge), white on black.
+    -> guides/canny/<frame>.png, guides/canny.mp4."""
+    import cv2
+    _, fr = window()
+    C = TK["canny"]
+    out = TD / "guides" / "canny"
+    out.mkdir(parents=True, exist_ok=True)
+    cl = cv2.createCLAHE(clipLimit=C["clahe_clip"], tileGridSize=(C["clahe_tiles"], C["clahe_tiles"]))
+    share = []
+    for f in fr:
+        g = cv2.cvtColor(cv2.imread(str(TD / "final" / f"{f:04d}.png")), cv2.COLOR_BGR2GRAY)
+        d = cv2.imread(str(TD / "guides" / "depth" / f"{f:04d}.png"), 0)
+        e1 = cv2.Canny(cv2.GaussianBlur(d, (0, 0), C["depth_sigma"]), C["depth_low"], C["depth_high"], L2gradient=True)
+        e2 = cv2.Canny(cv2.GaussianBlur(cl.apply(g), (0, 0), C["image_sigma"]), C["image_low"], C["image_high"],
+                       L2gradient=True)
+        e = np.maximum(e1, e2)
+        share.append(float(e.mean() / 255))
+        cv2.imwrite(str(out / f"{f:04d}.png"), cv2.cvtColor(e, cv2.COLOR_GRAY2BGR))
+    LK.enc(out, fr[0], TD / "guides" / "canny.mp4")
+    print(f"canny: {len(fr)} frames, edge pixels {min(share):.1%}-{max(share):.1%} -> guides/canny.mp4")
+
+
 def flux_prompt():
     return LK.fill(TK["flux_prompt"], "2015", "lead2")
 
@@ -221,30 +248,141 @@ def job_b(a):
     _, fr = window()
     n = len(fr)
     seed = a.seed
+    ks = a.keyseed or seed                     # the keyframes' seed (B3: b_s44's keys, so only the guide changes)
     st = LK.dial_setting(LK.YEAR_SETTING["2015"])
-    first = LK.up(key_path("first", seed), f"m4_crowd_take_first_s{seed}.png", a.dry_run)
-    last = LK.up(key_path("last", seed), f"m4_crowd_take_last_s{seed}.png", a.dry_run)
-    guide = LK.up(TD / "guides" / "depth.mp4", "m4_crowd_take_depth.mp4", a.dry_run)
+    # the first and last frames are the restyled keys as b_s44 had them (her raw region only in the mid keys)
+    first = LK.up(key_path("first", ks), f"m4_crowd_take_first_s{ks}.png", a.dry_run)
+    last = LK.up(key_path("last", ks), f"m4_crowd_take_last_s{ks}.png", a.dry_run)
+    gname = TK.get("guide", "depth")
+    guide = LK.up(TD / "guides" / f"{gname}.mp4", f"m4_crowd_take_{gname}.mp4", a.dry_run)
     mids = []
     for which in [w_ for w_ in TK["keys"] if w_ not in ("first", "last")]:
-        src_tag = "_raw" if which in TK.get("raw_keys", ["front"]) else ""
-        p = key_path(which, seed, src_tag)
-        mids.append((LK.up(p, f"m4_crowd_take_{which}{src_tag}_s{seed}.png", a.dry_run), TK["keys"][which],
+        src_tag = "_raw" if which in TK.get("raw_keys", ["front"]) else ""     # (all of b_s44's mid keys)
+        p = key_path(which, ks, src_tag)
+        mids.append((LK.up(p, f"m4_crowd_take_{which}{src_tag}_s{ks}.png", a.dry_run), TK["keys"][which],
                      TK["mid_strength"][which]))
     prompt = video_prompt()
+    S2 = TK.get("two_stage") if a.two_stage else None
+    if S2:
+        # every input reflected out to the two-stage canvas (pad rows top and bottom)
+        pd = TD / "pad"
+        pd.mkdir(exist_ok=True)
+        gname = TK.get("guide", "depth")
+        gdir = TD / "guides" / gname
+        pgd = pd / gname
+        pgd.mkdir(exist_ok=True)
+        for f in fr:
+            pad_img(gdir / f"{f:04d}.png", pgd / f"{f:04d}.png", S2["pad"])
+        LK.enc(pgd, fr[0], pd / f"{gname}.mp4")
+        guide = LK.up(pd / f"{gname}.mp4", f"m4_crowd_take_{gname}_pad.mp4", a.dry_run)
+
+        def padded(which, tag):
+            src = key_path(which, ks, tag)
+            dst = pd / src.name.replace(".png", "_pad.png")
+            pad_img(src, dst, S2["pad"])
+            return LK.up(dst, dst.name, a.dry_run)
+
+        first = padded("first", "")
+        last = padded("last", "")
+        mids = [(padded(w_, "_raw" if w_ in TK.get("raw_keys", ["front"]) else ""), TK["keys"][w_], TK["mid_strength"][w_])
+                for w_ in TK["keys"] if w_ not in ("first", "last")]
     base_neg = CFG["negative"]
     if TK.get("negative_extra"):
         LK.CFG["negative"] = base_neg + ", " + TK["negative_extra"]
-    g = LK.ltx_graph(prompt, seed, n, first=first, first_strength=st["first_frame"], guide=guide,
-                     guide_strength=st["guide_strength"], last=last, last_strength=st["last_frame"],
-                     prefix="m4/crowd_take_b", mids=mids)
+    if S2:
+        g = ltx_graph_2stage(prompt, seed, n, first, guide, st["guide_strength"], last, st["last_frame"], mids,
+                             "m4/crowd_take_b2s", S2)
+    else:
+        g = LK.ltx_graph(prompt, seed, n, first=first, first_strength=st["first_frame"], guide=guide,
+                         guide_strength=st["guide_strength"], last=last, last_strength=st["last_frame"],
+                         prefix="m4/crowd_take_b", mids=mids)
     LK.take("crowd_b", g, TD / f"b_s{seed}.mp4",
             {"seed": seed, "prompt": prompt, "shot": "S1.2c", "frames": n, "fps": CFG["models"]["ltx_fps"],
-             "dial": st, "guide": "depth (renders/m4/crowd/take/guides/depth.mp4)",
-             "mids": [(m[1], m[2]) for m in mids], "keys": {k: str(key_path(k, seed).relative_to(ROOT)) for k in TK["keys"]},
-             "negative": LK.CFG["negative"]},
+             "dial": st, "guide": f"{gname} (renders/m4/crowd/take/guides/{gname}.mp4)",
+             "guide_settings": TK.get(gname) if gname != "depth" else TK.get("depth_knee"),
+             "mids": [(m[1], m[2]) for m in mids],
+             "keys": {k: str(key_path(k, ks, "_raw" if (k in TK.get("raw_keys", []) and k not in ("first", "last"))
+                                       else "").relative_to(ROOT)) for k in TK["keys"]},
+             "negative": LK.CFG["negative"], "two_stage": S2},
             a.dry_run)
     LK.CFG["negative"] = base_neg
+
+
+def pad_img(src, dst, pad):
+    """An image reflected out by pad rows top and bottom (the two-stage canvas: decisions 48)."""
+    import cv2
+    im = cv2.imread(str(src))
+    cv2.imwrite(str(dst), cv2.copyMakeBorder(im, pad, pad, 0, 0, cv2.BORDER_REFLECT_101))
+
+
+def ltx_graph_2stage(prompt, seed, n, first, guide, guide_strength, last, last_strength, mids, prefix, S2):
+    """LTX-2.3 in two stages (decisions 48; Lightricks' LTX-2.3_T2V_I2V_Two_Stage_Distilled example's chain, rebuilt):
+    stage 1 at half the canvas with the first frame in place, the IC-LoRA guide and the keys (our single-stage
+    KSampler, 8 steps); the guides cropped; the latent doubled by the spatial upscaler (LTXVLatentUpsampler); stage 2 at
+    the full canvas with the first frame, the guide and the keys added again, refined from sigma S2.sigmas[0]
+    (SamplerCustomAdvanced, CFGGuider at 1, the example's last three sigmas); cropped back to 1280 x 704. The canvas is
+    1280 x 768 (inputs reflected out 32 rows top and bottom): the union IC-LoRA's reference_downscale_factor 2 needs an
+    even latent at half size, and 352 rows make 11 latent rows."""
+    M = CFG["models"]["ltx"]
+    G, o = LK.G, LK.G.o
+    fps = CFG["models"]["ltx_fps"]
+    Wc, Hc = S2["canvas"]
+    g = G()
+    ck = g.add("CheckpointLoaderSimple", ckpt_name=M["ckpt"])
+    te = g.add("LTXAVTextEncoderLoader", text_encoder=M["text_encoder"], ckpt_name=M["ckpt"], device="default")
+    ic = g.add("LoraLoaderModelOnly", model=o(ck), lora_name=M["ic_lora"], strength_model=1.0)
+    icp = g.add("GetICLoRAParameters", iclora_model=o(ic))
+    model = o(ic)
+    vae = o(ck, 2)
+    pos = g.add("CLIPTextEncode", text=prompt, clip=o(te))
+    neg = g.add("CLIPTextEncode", text=CFG["negative"], clip=o(te))
+    cond = g.add("LTXVConditioning", positive=o(pos), negative=o(neg), frame_rate=float(fps))
+    frames = o(g.add("GetVideoComponents", video=o(g.add("LoadVideo", file=guide))))
+    first_img = o(g.add("LoadImage", image=first))
+    last_img = o(g.add("LoadImage", image=last))
+    mid_imgs = [(o(g.add("LoadImage", image=nm)), idx, st) for nm, idx, st in mids]
+
+    def guided(p, ng, lat):
+        lat = o(g.add("LTXVImgToVideoInplace", vae=vae, image=first_img, latent=lat, strength=1.0, bypass=False))
+        ag = g.add("LTXVAddGuide", positive=p, negative=ng, vae=vae, latent=lat, image=frames, frame_idx=0,
+                   strength=guide_strength, iclora_parameters=o(icp))
+        p, ng, lat = o(ag, 0), o(ag, 1), o(ag, 2)
+        for im, idx, st in mid_imgs:
+            ag = g.add("LTXVAddGuide", positive=p, negative=ng, vae=vae, latent=lat, image=im, frame_idx=int(idx),
+                       strength=float(st))
+            p, ng, lat = o(ag, 0), o(ag, 1), o(ag, 2)
+        ag = g.add("LTXVAddGuide", positive=p, negative=ng, vae=vae, latent=lat, image=last_img, frame_idx=-1,
+                   strength=last_strength)
+        return o(ag, 0), o(ag, 1), o(ag, 2)
+
+    # stage 1: half size
+    lat1 = o(g.add("EmptyLTXVLatentVideo", width=Wc // 2, height=Hc // 2, length=n, batch_size=1))
+    p1, n1, lat1 = guided(o(cond, 0), o(cond, 1), lat1)
+    avae = g.add("LTXVAudioVAELoader", ckpt_name=M["ckpt"])
+    alat = g.add("LTXVEmptyLatentAudio", frames_number=n, frame_rate=int(fps), batch_size=1, audio_vae=o(avae))
+    av1 = g.add("LTXVConcatAVLatent", video_latent=lat1, audio_latent=o(alat))
+    ks1 = g.add("KSampler", model=model, seed=seed, steps=M["steps"], cfg=M["cfg"], sampler_name=M["sampler"],
+                scheduler=M["scheduler"], positive=p1, negative=n1, latent_image=o(av1), denoise=1.0)
+    sep1 = g.add("LTXVSeparateAVLatent", av_latent=o(ks1))
+    crop1 = g.add("LTXVCropGuides", positive=p1, negative=n1, latent=o(sep1, 0))
+    # the spatial upscaler
+    um = g.add("LatentUpscaleModelLoader", model_name=S2["upscaler"])
+    up_ = g.add("LTXVLatentUpsampler", samples=o(crop1, 2), upscale_model=o(um), vae=vae)
+    # stage 2: the full canvas, guides again, refined
+    p2, n2, lat2 = guided(o(crop1, 0), o(crop1, 1), o(up_))
+    av2 = g.add("LTXVConcatAVLatent", video_latent=lat2, audio_latent=o(sep1, 1))
+    guider = g.add("CFGGuider", model=model, positive=p2, negative=n2, cfg=1.0)
+    s2 = g.add("SamplerCustomAdvanced", noise=o(g.add("RandomNoise", noise_seed=seed + 1)), guider=o(guider),
+               sampler=o(g.add("KSamplerSelect", sampler_name=S2["sampler"])),
+               sigmas=o(g.add("ManualSigmas", sigmas=S2["sigmas"])), latent_image=o(av2))
+    sep2 = g.add("LTXVSeparateAVLatent", av_latent=o(s2, 0))
+    crop2 = g.add("LTXVCropGuides", positive=p2, negative=n2, latent=o(sep2, 0))
+    dec = g.add("VAEDecodeTiled", samples=o(crop2, 2), vae=vae, tile_size=768, overlap=64, temporal_size=4096,
+                temporal_overlap=64)
+    cut = g.add("ImageCrop", image=o(dec), width=Wc, height=Hc - 2 * S2["pad"], x=0, y=S2["pad"])
+    vid = g.add("CreateVideo", images=o(cut), fps=float(fps))
+    g.add("SaveVideo", video=o(vid), filename_prefix=prefix, format="auto", codec="auto")
+    return g.g
 
 
 def frames_of(path, n):
@@ -593,22 +731,99 @@ def job_takecheck(a):
     for i, t in enumerate(tiles):
         im.paste(t, ((i % 4) * cw, (i // 4) * 276))
     im.save(TD / f"takecheck_s{seed}_her.jpg", quality=86)
+    per_max = {}
+    for r in rows:
+        if r["couple"] not in per_max or r["score"] > per_max[r["couple"]]["score"]:
+            per_max[r["couple"]] = {"score": r["score"], "frame": r["frame"]}
     (TD / f"takecheck_s{seed}.json").write_text(json.dumps({"hand_frames": len(rows), "couples": couples,
-                                                            "worst": worst[:40]}, indent=1, default=int))
+                                                            "per_couple_max": per_max, "worst": worst[:40]},
+                                                           indent=1, default=int))
     print(f"takecheck s{seed}: {len(rows)} joined-hand frames of {len(couples)} couples; worst",
           [(r["couple"], r["frame"], r["score"]) for r in worst[:8]])
 
 
+def job_holdvideo(a):
+    """The worst holds in motion (decisions 48: the smears flicker between keys): the take's 4 worst couples by
+    takecheck, each a crop following the joined hands through the clip, the take beside the reference take
+    (--vs, the best so far) and the Blender frame. -> renders/m4/crowd/take/holds_s<seed>_vs_s<vs>.mp4"""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+    _, fr = window()
+    R = json.loads((TD / f"takecheck_s{a.seed}.json").read_text())
+    top = sorted(R["per_couple_max"].items(), key=lambda kv: -kv[1]["score"])[:4]
+    if a.couples:          # the holds named by eye (the score ranks occlusions by pinstripes high too)
+        top = [(c, R["per_couple_max"].get(c, {"score": "-", "frame": "-"})) for c in a.couples.split(",")]
+    tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
+    vf = frames_of(TD / f"b_s{a.vs}.mp4", len(fr))
+    J = np.load(TD / "joints.npz")
+    names = [str(x) for x in J["names"]]
+    B = CL.BALL["cameras"][TK["camera"]]
+    M = CL.cam_matrix(B)
+    W, H = CFG["size"]
+    tmp = TD / f"_holds_s{a.seed}"
+    tmp.mkdir(exist_ok=True)
+    pairs = dict(couple_pairs(names))
+    last = {}
+    for k, f in enumerate(fr):
+        canvas = Image.new("RGB", (3 * 200, 4 * 216), (12, 12, 12))
+        d = ImageDraw.Draw(canvas)
+        for r_, (cpl, mx) in enumerate(top):
+            lead_k = f"{cpl}:lead" if not cpl.startswith("class:") else cpl
+            fol_k = pairs[lead_k]
+            pa, pb = J[f"kp_{names.index(lead_k)}"][k], J[f"kp_{names.index(fol_k)}"][k]
+            js = joined(pa, pb, TK["dmap"]["hands_join_m"])
+            if js:
+                px, z = MC.project(np.array(js[:1]), M, B["lens"], (W, H))
+                rr = max(25, int(B["lens"] / 36 * W * 0.25 / z[0]))
+                last[cpl] = (int(px[0, 0]), int(px[0, 1]), rr)
+            if cpl not in last:
+                continue
+            x, y, rr = last[cpl]
+            box = (x - rr, y - rr, x + rr, y + rr)
+            for c_, im in enumerate((Image.fromarray(tf[k]), Image.fromarray(vf[k]),
+                                     Image.open(TD / "final" / f"{f:04d}.png").convert("RGB"))):
+                canvas.paste(im.crop(box).resize((200, 200)), (c_ * 200, r_ * 216 + 16))
+            d.text((3, r_ * 216 + 1), f"{cpl} (worst {mx['score']} at {mx['frame']}) {f}: s{a.seed} | s{a.vs} | Blender",
+                   fill=(255, 225, 120), font=font)
+        canvas.save(tmp / f"{f:04d}.png")
+    out = TD / f"holds_s{a.seed}_vs_s{a.vs}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(CFG["fps"]), "-start_number", str(fr[0]),
+                    "-i", str(tmp / "%04d.png"), "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(out)],
+                   check=True)
+    shutil.rmtree(tmp)
+    print("->", out.relative_to(ROOT), [c for c, _ in top])
+
+
+def job_compare(a):
+    """takecheck's worst score per couple, this take against the reference take (--vs), as a table."""
+    A = json.loads((TD / f"takecheck_s{a.seed}.json").read_text())["per_couple_max"]
+    V = json.loads((TD / f"takecheck_s{a.vs}.json").read_text())["per_couple_max"]
+    rows = sorted(set(A) | set(V), key=lambda c: -max(A.get(c, {}).get("score", 0), V.get(c, {}).get("score", 0)))
+    lines = [f"| couple | s{a.seed} worst (frame) | s{a.vs} worst (frame) |", "|---|---|---|"]
+    for c in rows:
+        fa = A.get(c)
+        fv = V.get(c)
+        lines.append(f"| {c} | {fa['score'] if fa else '-'} ({fa['frame'] if fa else '-'}) | "
+                     f"{fv['score'] if fv else '-'} ({fv['frame'] if fv else '-'}) |")
+    t = "\n".join(lines) + "\n"
+    (TD / f"compare_s{a.seed}_vs_s{a.vs}.md").write_text(t)
+    print(t)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("job", choices=["prep", "keys", "b", "check", "takecheck", "review"])
+    ap.add_argument("job", choices=["prep", "canny", "keys", "b", "check", "takecheck", "holdvideo", "compare", "review"])
+    ap.add_argument("--vs", type=int, default=44, help="holdvideo, compare: the reference take's seed")
+    ap.add_argument("--keyseed", type=int, default=0, help="b: the keyframes' seed (default the take's)")
+    ap.add_argument("--couples", default="", help="holdvideo: these couples instead of the 4 worst scores")
+    ap.add_argument("--two-stage", action="store_true", help="b: half size, the spatial upscaler, refined at full size")
     ap.add_argument("--seed", type=int, default=SEEDS[0])
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    if a.seed not in SEEDS:
+    if a.seed not in SEEDS or (a.keyseed and a.keyseed not in SEEDS):
         raise SystemExit(f"seed {a.seed} isn't in config/seeds.json m4_crowd {SEEDS}")
-    {"prep": job_prep, "keys": job_keys, "b": job_b, "check": job_check, "takecheck": job_takecheck,
-     "review": job_review}[a.job](a)
+    {"prep": job_prep, "canny": job_canny, "keys": job_keys, "b": job_b, "check": job_check,
+     "takecheck": job_takecheck, "holdvideo": job_holdvideo, "compare": job_compare, "review": job_review}[a.job](a)
 
 
 if __name__ == "__main__":

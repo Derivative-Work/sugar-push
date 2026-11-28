@@ -1029,6 +1029,30 @@
         "video_prompt": "A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {follow} turns once under her partner's raised hand. {slot}. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. {look} Photographic, natural skin.",
         "seed": 43,
         "_what": "part B2's first attempt (b_s43): her face turned to the camera at 1706-1728 between the first key and the 1720 key (the keys right); a lace-patterned patch on E02a's raised hold at 1708-1724 spreading onto a face behind"
+      },
+      "canny": {
+        "depth_sigma": 1.0,
+        "depth_low": 6,
+        "depth_high": 18,
+        "clahe_clip": 2.5,
+        "clahe_tiles": 8,
+        "image_sigma": 2.0,
+        "image_low": 45,
+        "image_high": 110,
+        "_what": "decisions 48: the canny-edge guide for the union-control IC-LoRA, white on black: the depth guide's edges (the figures', arms' and hands' silhouettes against what's behind them) and the final frame's after CLAHE (the crowd is dark on a dark floor: plain canny at 100/200 found almost nothing on the figures) and a 2 px blur (no pinstripe or floorboard texture); about 7-8% edge pixels"
+      },
+      "guide": "canny",
+      "_guide": "part B3: the canny guide in place of depth, not beside it. The union IC-LoRA takes one control video a pass (it was trained one control at a time; two guides in one pass is untried here), and this canny guide carries the depth guide's silhouettes as its own edges, plus the hands' outlines against the bodies",
+      "two_stage": {
+        "canvas": [
+          1280,
+          768
+        ],
+        "pad": 32,
+        "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
+        "sampler": "euler",
+        "sigmas": "0.85, 0.7250, 0.4219, 0.0",
+        "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"
       }
     },
     "outfit_values": [

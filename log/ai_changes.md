@@ -98,3 +98,13 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   dropped from the prompt and her Blender region in every key, didn't.
 - **FLUX.2:** with the landmarks at 0.6, the room held: no change to the arch, screen, frieze, clock or lights. The
   people's lighter outfits survived.
+
+## 11. 2026-11-28 — M4: the packed floor through route (b), third round (production log 46)
+
+- **LTX-2.3 with the canny guide:** the lace patterns in fast holds turned into plainer smudges (grey, a ring-shaped
+  highlight). The figures read harder-edged.
+- **LTX-2.3 in two stages:** no lace patterns. The fast holds become pink fingerless smears (E02a, W02a over a
+  face, E03a), fewer and shorter than single-stage.
+- Neither changed the room, her facing or the mixed roles.
+- **FLUX.2 with every body at 0.6 (parts B2–B3, found in the agent's review):** left the crowd's faces, hair and
+  clothes close to the Blender render, so the takes keep its game-like look.

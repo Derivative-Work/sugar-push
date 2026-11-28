@@ -1088,3 +1088,22 @@ Production log 45.
 - **Not done:** compositing Blender hands into the take (CG hands in a photographic frame are their own artifact).
 - **If both fail,** the packed floor goes to the human as Blender stills and the best take's sheet with the hand
   smears shown, and how far route (b) carries a packed wide becomes a question for the M4 gate.
+
+## 49. 2026-11-28 — The packed wide through route (b) goes to the human; one test for a photographic crowd meanwhile (agent, from production log 46; for the M4 gate)
+
+Production log 46.
+- **Six S1.2 takes, none passing.** Route (b) holds the packed floor's layout, the room, the mixed roles and her
+  facing, but:
+  - fast joined hands, about 10 px, smear in every take (least in `b_s46`, canny and two stages);
+  - the crowd keeps the Blender render's game-like look wherever the keyframes protect the bodies, and a freer
+    restyle moves the crowd (part B's v1 keys).
+- **Put to the human (decisions 48),** with the sheets and the options:
+  - **(a)** accept a `b_s46`-like wide for 2015: the crowd's CG look and small hand smears;
+  - **(b)** keep trying for a photographic crowd (below);
+  - **(c)** restage so no raised or fast two-hand hold falls in the near third of the frame (the layout keeps turn
+    patterns out of slots within about 8 m of the camera), alone or with (b);
+  - **(d)** S1.2 as a Blender shot graded to match (route (a)'s look), the generated look starting closer in.
+- **Meanwhile, one test (the machine otherwise idle; the human can stop it):** (b) with (c). The canny guide holds the
+  layout and the hands' shapes, so the keyframes can let the crowd go: the bodies at about 0.85–0.9 in the keys, the
+  room's landmarks and the main couple still protected, and the near third restaged. Checked as before, and for the
+  crowd's look against the Blender frame.

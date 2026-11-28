@@ -8258,3 +8258,160 @@ Median confidence on her: hands 2.7–3.0, facing 4.0–4.5. The take-only runs 
   - **42, patching the holds:** no compositing of Blender hands into a generated take: CG hands in a photographic
     frame would be their own artifact. The whole take is regenerated;
   - **43, S1.2's main couple:** by eye, as decisions 47 has it.
+
+## 46. 2026-11-28 — M4: the packed floor, part B3 (S1.2's take with a canny guide, then in two stages; both failed on fast joined hands, and the crowd found to keep the Blender render's look; built by a subagent, reviewed by the agent; decisions 48)
+
+Two attempts, both on b_s44's own keyframes (seed 44: the same eleven keys, her region and spacing, the room
+protection, the outfits), so only the guide and the pipeline change. Neither take's hands pass. **The best take is
+b_s46** (canny guide, two stages), and its worst holds are on `review/m4_crowd_take_holds.jpg`.
+
+### Attempt 1: the canny guide (seed 45, `b_s45`)
+
+**The guide** (`crowd_take.py canny`; `guides/canny/`, `canny.mp4`; config `crowd.take.canny`). White edges on
+black, 7.5–8.0% edge pixels, from two sources:
+- the depth guide's edges (Gaussian σ 1.0, Canny 6/18): the figures', arms' and hands' silhouettes against what's
+  behind them;
+- the final frame's edges, after CLAHE (clip 2.5, 8 tiles) and a σ 2.0 blur (Canny 45/110). Plain Canny at 100/200
+  on the dark final frame found almost nothing on the figures; the blur keeps the pinstripes and floorboards out.
+
+Arms, hands and bodies come out in clean outlines. The guide frames were checked before generating; a strip,
+Blender beside its guide, is `renders/m4/crowd/take/canny_strip.jpg`.
+
+**Used in place of depth, not beside it.** The union IC-LoRA takes one control video a pass (trained one control at
+a time; two guides in one pass is untried here), and this guide carries the depth guide's silhouettes as its own
+edges.
+
+**Results:**
+- LTX 74 s.
+- **Hands:** better in places. W02a's hold at 1703 is clean, and E02a's raised hold loses its pink lace. But E02a
+  at 1718–1724 becomes a grey patterned smudge, W02a at 1761 a bright ring-shaped blob at the hands before a face,
+  and E04b still carries patterned texture. Fails.
+- **Her facing** by eye: right (side-on and away before the turn).
+- **Room:** holds.
+- The outlines read a little harder, more CG, than the depth takes.
+
+### Attempt 2: two stages, canny (seed 46, `b_s46`)
+
+**The graph** (`crowd_take.py` `ltx_graph_2stage`; config `crowd.take.two_stage`), Lightricks'
+LTX-2.3_T2V_I2V_Two_Stage_Distilled example's chain rebuilt:
+- **Stage 1** at half size: first frame in place, the canny guide, the eleven keys, our KSampler with 8 steps.
+- **Then:** the guides cropped, and the latent doubled by `ltx-2.3-spatial-upscaler-x2-1.1` (`LTXVLatentUpsampler`).
+- **Stage 2** at full size: the first frame, the guide and the keys added again, refined from sigma 0.85
+  (`SamplerCustomAdvanced`, `CFGGuider` 1, `euler`, ManualSigmas "0.85, 0.7250, 0.4219, 0.0").
+- **The canvas is 1280×768,** every input reflected out 32 rows top and bottom, and the output cropped back to
+  1280×704. The union IC-LoRA's `reference_downscale_factor` is 2, so the half-size latent must be even, and 352
+  rows make 11.
+
+LTX took 42 s (faster than single-stage).
+
+**Hands:** the best of the six takes, still failing:
+- **Clean now:** W02a at 1703, E01a at 1803 and E04a at 1727–1735; no lace pattern anywhere.
+- **E02a's raised hold at 1712–1722:** a pink, fingerless smear.
+- **W02a at 1755–1763:** a pink blob where the hand crosses the face.
+- **E03a at 1789–1805:** a pale arm-and-hand smear.
+- **E04b at 1740:** a dark smudge.
+- In motion (`holds_s46_vs_s44.mp4`) the smears are shorter and softer than b_s44's but visible.
+
+**The rest passes:**
+- **Her facing** by eye: side-on and away at 1704–1728, arm up through the turn (`herhead`).
+- **Room:** the arch and its bulbs, the screen, the frieze, the clock at 9:00 and the string lights hold
+  (`takecheck_s46_room.jpg`).
+- **Mixed roles:** C0 and E02b keep their people at six frames (`m4_crowd_take_roles_s46.jpg`).
+- **Nobody merges, appears or vanishes** (`m4_crowd_take_s46.jpg`).
+
+### takecheck's worst score per couple
+
+Each take against b_s44 (the score is fine texture and colour over Blender's; pinstriped torsos across a hold also
+score high, so the by-eye crops decide).
+
+| couple | s46 | s45 | s44 |
+|---|---|---|---|
+| E04b | 2.40 | 2.32 | 2.42 |
+| C0 | 1.44 | 2.20 | 2.35 |
+| E02a | 1.44 | 1.73 | 1.61 |
+| W03a | 1.56 | 0.90 | 1.17 |
+| E03a | 1.02 | 0.91 | 0.78 |
+| class:lead0 | 1.02 | 0.71 | 0.88 |
+| E04a | 0.79 | 0.86 | 0.99 |
+| E01a | 0.41 | 0.84 | 0.99 |
+| E05b | 0.86 | 1.11 | 0.90 |
+| W03b | 0.68 | 0.91 | 0.89 |
+| W02a | 0.56 | 0.69 | 0.81 |
+| W04b | 0.74 | 0.23 | 0.50 |
+| W04a | 0.55 | 0.58 | 0.72 |
+| E03b | 0.45 | 0.96 | 0.59 |
+| E02b | 0.33 | 0.80 | 0.59 |
+| E01b | 0.53 | 0.54 | 0.25 |
+| class:lead1 | 0.41 | 1.09 | 0.32 |
+| E05a | −0.10 | 0.76 | −0.24 |
+
+Full tables: `compare_s4{5,6}_vs_s44.md`.
+
+### hand_check, take against the Blender control
+
+By decisions 47 the by-eye check decides for her in this wide; these are its numbers.
+
+| check | s44 | s45 | s46 | control |
+|---|---|---|---|---|
+| her hands | 52% | 64% | 51% | 85% |
+| her facing | 18% | 32% | 27% | 42% |
+| his hands | 96% | 100% | 74% | 54% |
+| his facing | 94% | 73% | 88% | 85% |
+
+Her face 0% everywhere. Median confidence on her: hands about 2.5, facing about 4.2.
+
+### ComfyUI
+
+- Up after the check: GPU 291 MiB, 35 GB available, no other process.
+- Lowest available RAM 26.0 GB, VRAM peak 31.8 GB, the guard never tripped.
+- Stopped: 34 GB available, GPU 291 MiB.
+
+### Outputs
+
+- **Takes:** `renders/m4/crowd/take/b_s45.mp4` and `b_s46.mp4`.
+- **The guide:** `guides/canny/`, `canny.mp4`; the two-stage canvas inputs in `pad/` (36 MB, regenerable).
+- **Checks:**
+  - `takecheck_s4{5,6}_*.jpg` and `handcheck_S1.2c_b_s4{5,6}.json`/`.jpg`;
+  - `compare_s4{5,6}_vs_s44.md`;
+  - `holds_s45_vs_s44.mp4` and `holds_s46_vs_s44.mp4` (E02a, W02a, E04b, E03a in motion, take | b_s44 | Blender).
+- **Sheets:** `m4_crowd_take_s46.jpg` and `m4_crowd_take_roles_s46.jpg`, kept under `renders/m4/crowd/take/`.
+- **Review video:** `renders/m4/review/S1.2_crowd_s46.mp4`.
+- **`review/m4_crowd_take_holds.jpg` (new):** the best take's four worst holds at three frames each, s46 | s44 |
+  Blender, for the human's question.
+- **Scripts:** `scripts/m4/crowd_holds.py` (named holds side by side); `crowd_take.py` jobs `canny`, `holdvideo`,
+  `compare`, the two-stage graph, and `--keyseed`; hand_check entries for s45 and s46.
+- **Seeds:** `m4_crowd` [41, 42, 43, 44, 45, 46, 47]. LTX's seeds were 45 and 46, and 47 for stage 2's noise (the
+  graph uses the take's seed + 1, now listed); the keys are seed 44's.
+
+### Open questions (part B3)
+
+44. **Route (b) at this size.** Six takes in, route (b) draws the packed wide's room, crowd, roles and her facing
+    right, but not fast hands about 10 px across. The best take (b_s46) has four visible smears in four seconds. Per
+    decisions 48 this goes to the human:
+    - (a) accept b_s46 as the 2015 floor's "barely any" artifacts;
+    - (b) S1.2 from the Blender stills or route (a) frames for this shot;
+    - (c) restage S1.2 so no raised two-hand hold falls in the near third of the frame (the layout can exclude the
+      turn patterns from the slots under about 8 m).
+45. **Stage 2 at a lower start sigma** (0.725 instead of 0.85) to keep stage 1's hands, or the IC-LoRA dropped from
+    stage 2? One more two-stage take would test it, if the human wants route (b) pushed further.
+46. **The canny guide's harder outlines:** keep canny for the packed wides, or go back to depth where hands aren't in
+    the near frame?
+
+#### Lead agent's review
+
+- **Looked at** `review/m4_crowd_take_holds.jpg`, `renders/m4/crowd/take/m4_crowd_take_s46.jpg`, and the same crop
+  (index 60, the floor's middle) from the Blender frame, `b_s42`, `b_s44` and `b_s46`:
+  - **the hands, confirmed:** `b_s46` has no lace, and its four worst holds are softer, shorter pink or pale smears
+    (E02a 1710–1718, W02a 1751–1767, E03a 1789–1805, E04b 1734–1742). Visible in the crops;
+  - **found in review, not in the subagent's report: the crowd keeps the Blender render's look.** In `b_s44` and
+    `b_s46` the crowd is the Blender render made softer: the same smooth, game-like faces, hair and clothes, nearly
+    pixel for pixel. Part B's `b_s42` was not much more photographic in the crowd. With every body at 0.6 in the
+    keyframes (needed since part B's v1 keys, where a freer restyle moved the crowd), FLUX leaves the bodies close to
+    the render, and the guide and keys hold LTX to them. So the fixes that kept the layout, the room and the roles also
+    kept the CG look. Route (b)'s point is to make the render photographic, so none of the six takes does what S1.2
+    needs, hands apart.
+- **Agreed:** both attempts rejected; the canny guide and two stages are better for hands than depth alone.
+- **The agent's answers to the subagent's open questions:**
+  - **44, what next:** put to the human with the look finding (decisions 49);
+  - **45, stage 2 at a lower sigma, or without the IC-LoRA:** not yet; the look comes first;
+  - **46, canny or depth:** canny for packed wides, since its edges hold the layout and the hands' shapes.
