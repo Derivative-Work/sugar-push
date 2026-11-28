@@ -9303,3 +9303,192 @@ s53).
   - **The same people from key to key:** eleven keys drawn from noise draw eleven crowds, and LTX would morph between
     them;
   - **Skin:** V1's tiles changed 12–18 people's skin per tile, even with each person named.
+
+## 52. 2026-11-28 — M4: the packed floor, part D (FLUX.2 from noise under the Fun ControlNet Union: photographs with people in our places, but every person recast; built by a subagent, reviewed by the agent; decisions 57)
+
+Stills at 1720, part C2's ten tiles (wide_entrance and balcony_28 at 2×, 704 px tiles run at 1216 px).
+`scripts/m4/probe_d.py`; config `crowd.probe_d`; seeds `m4_probe_d` [55, 56]. The node pack loaded on ComfyUI v0.42.1
+and patched only within its own runs, with no refusal. Neither ComfyUI nor the pack was edited.
+
+**Plainly: no variant passes, so there is no composited key and no identity probe at 1736.**
+- **Depth, edges, and pose with depth (D2, D3, D4)** give tiles that read as photographs of a social dance in an old
+  ballroom. The people stand where the Blender people stand, in open West Coast Swing holds with joined hands.
+- **But everyone is recast.** The per-person list doesn't bind to positions, so each place gets someone else, with a
+  different sex, age, hair, clothes and skin tone, differently on each seed:
+  - About half of the dark-skinned people in the two tiles checked by eye come out light-skinned; light-skinned
+    people come out dark too.
+  - The skin check flags 62–67% of faces (b_s46: none).
+- **Pose alone (D1)** isn't followed: it draws its own crowd, framing and embraces.
+
+### The control images (from the Blender build, never from a generated key)
+
+- **Sources:** `blender/m4_crowd_take.py --render --what pose` (`render_pose`), 140 s:
+  - every person's OpenPose points at 1720 and 1736 (`renders/m4/crowd/probe_d/keypoints_<frame>.json`): COCO-18
+    from the bones, the face points from the head bone's frame oriented by the shoulders (so facing reads), and
+    21-point hands from the finger bones;
+  - mist depth at 2× per camera, near 0.5 m to far 45 m, 16-bit (`<camera>/depth_2x_<frame>.png`).
+- **pose:** skeletons in OpenPose's colours and stick style, far to near.
+  - Each joint is drawn only where the person shows in part C's whole-person ID render, so hidden limbs aren't drawn.
+  - Hands are drawn only for people at least 140 px tall.
+- **depth:** relative inverse depth (MiDaS's kind: the near spread, the room compressed), normalised in the tile
+  (1st–97th percentile, so a near bulb strand can't take the range).
+- **edges:** white on black, from renders with no CG texture: the whole-person and skin ID boundaries, the depth's
+  edges, and the flat-lit colour render's boundaries blurred first (so stripes and knit don't draw).
+- `controls/t<NN>_{pose,depth,edges}.png` per camera; `_pose_nomain` for her tile (b).
+
+### The runs
+
+- **The graph:** FLUX.2 [dev] fp8 from EmptyFlux2LatentImage at the run size, full denoise, 28 steps, guidance 4.
+  `Flux2FunControlNetLoader` (the 2602 checkpoint) feeds `Flux2FunControlNetApply`, chained twice for D4.
+- **Strength 0.75,** the middle of the pack's README and the model card's 0.65–0.80.
+- **Prompt:** "A photograph taken at a crowded social dance night in a faded old ballroom, with a real camera in the
+  hall's own light: real skin with pores and sheen, real hair, real fabric with creases and folds, nothing
+  computer-generated. In this part of the picture:" part C's per-person list (skin tone, hair, clothes, roles), the
+  room's line and the guardrails.
+- **Her tile:**
+  - (a) her line, and the Follow's references as ReferenceLatent;
+  - (b) her couple left out of the pose image and the list, then pasted whole from part C's 0.35 key.
+- **Counts:** 86 runs, every one verbatim in `log/prompts/m4_look.md`:
+  - D1: 12 at 0.75 on seed 55, and 2 at 1.0 (the step up, since people drifted);
+  - D2, D3, D4: 24 each, two seeds.
+- **Speed:** 50–65 s a tile, 120 s with her references.
+- **Machine:** ComfyUI up 1 h 39 min. Lowest available RAM 21.5 GB, VRAM peak 32.0 GB, the guard never tripped; the
+  8 GB control model fit without the low-VRAM mode.
+- **Not run (no variant passed):** D1's second seed, the composite, and the 1736 identity probe.
+
+### Placement
+
+`probe_d.py people`:
+- **The measure:** rtmlib's YOLOX finds people in each output, as `hand_check`. Each Blender person at least 120 px
+  tall is matched by IoU, and RTMW's shoulders, hips, knees and ankles are compared with the rig's projected joints.
+  A person is in place at IoU ≥ 0.5 and joints within 15% of their height.
+- **Its own ceiling:** on the Blender tiles themselves the detector finds only 40% of people that way (dense,
+  overlapping crowds), so 40% is the baseline, not 100%. Part C2's gradient correlation can't match a render to a
+  photograph; it is kept in `measure.json` for its edge distances only.
+
+| variant | outputs | in place | Blender tiles' own rate | extra people found |
+|---|---|---|---|---|
+| D1 pose, 0.75 | 12 | 9% | 40% | 255 |
+| D1 pose, 1.0 | 2 | 42% | 45% | 11 |
+| D2 depth | 24 | 46% | 40% | 58 |
+| D3 edges | 24 | 42% | 40% | 89 |
+| D4 pose + depth | 24 | 51% | 40% | 60 |
+
+- **D2–D4 hold the layout** as well as the measure can tell: people where the Blender people are, the dance's open
+  holds and joined hands drawn. The table per tile and seed is `renders/m4/crowd/probe_d/people.json`.
+- **D1 at 0.75** draws its own crowd in closed embraces, with a new framing (on wide_entrance t11, a balcony and a
+  crowd seen from below).
+- **D1 at 1.0** follows the skeletons on `balcony_28` t12 (21 of 43 in place) but not on wide_entrance t14.
+- **The room** is redrawn in every variant as another, more ornate ballroom: gilded balconies, arched windows, peeling
+  plaster, chandeliers. The control holds its masses, not its look.
+- **On the far tiles** some far people are drawn as balcony wall (`m4_probe_d_wide_entrance_dark_t12.jpg`, the far
+  rows).
+
+### Who they are, and skin
+
+**The skin check (decisions 50's bars, on each face at its Blender place):** flags 62% (D1), 67% (D2), 65% (D3) and
+66% (D4) of measured faces.
+
+**By eye**, on every dark-skinned face in wide_entrance t12 and balcony_28 t12, D2 and D4 at both seeds
+(`review/m4_probe_d_{wide_entrance,balcony_28}_dark_t12.jpg`):
+- **Balcony_28:**
+  - W09a's follow, W09a's lead and W10a's follow come out light-skinned in all four.
+  - W09b's lead and W10a's lead in three.
+  - W05a's follow, W06b's follow and W07a's follow in two (a bald older white man where a dark-skinned woman
+    stands, in two of them).
+- **Wide_entrance:**
+  - E04a's lead and E06a's follow are drawn light in two of four.
+  - E02a's follow in two.
+  - The far rows are partly architecture.
+- **Light-skinned people drawn dark-skinned** occur too: E04a's follow, a light-skinned man in Blender, is a
+  dark-skinned man in D2.
+- **Sex, age, hair and clothes** follow the list loosely, not by position.
+- **The skin rule fails in every D variant.**
+
+**Roles** (`review/m4_probe_d_roles.jpg`):
+- **wide_entrance E04a** (two men): two men in five of six D2–D4 outputs, but the follow, light-skinned in Blender, is
+  dark-skinned in most.
+- **balcony_28 E04a:** behind the bulb in Blender, and a man with a woman in most outputs.
+- **C0** isn't in the picked tiles.
+
+**Her** (`review/m4_probe_d_her.jpg`):
+- **(a) with her references:**
+  - Part C2's failure (the reference pasted in as a large woman) doesn't recur.
+  - But the woman at her place isn't her. On wide_entrance she is a woman with a blonde ponytail in pink. On
+    balcony_28 she has long dark-brown hair in a maroon top, with a grey-haired partner, not Lead 2.
+  - Her facing (away and side-on at 1720) is kept.
+- **(b) pasted from part C's key:** the pasted couple stays a render, dull and grey in a bright photograph, and as hazy
+  grey ghosts on balcony_28. It reads as two composited figures.
+
+**Hands:** plain hands in every crop checked, no objects. The joined holds read as hands.
+
+### Verdict, per variant
+
+| variant | photograph? | in place? | people the same? | skin |
+|---|---|---|---|---|
+| D1 pose | yes | no | no | fails |
+| D2 depth | yes | yes | no: recast by position, differently per seed | fails |
+| D3 edges | yes | yes | no | fails |
+| D4 pose + depth | yes | yes (the best, 51%) | no | fails |
+
+Her tile: (a) not her; (b) a render pasted into a photograph.
+
+### Outputs
+
+- **Controls:** `renders/m4/crowd/probe_d/keypoints_{1720,1736}.json`, `<camera>/depth_2x_{1720,1736}.png`,
+  `<camera>/controls/`.
+- **Tiles:**
+  - `assets/gen/m4/probe_d/<camera>/t<NN>_<variant>[a|b]_st<strength>_s<seed>.png`, with `_comp` for her tile (b);
+  - `baseline/`: the Blender tiles as the measure's control;
+  - 228 MB, regenerable.
+- **Measures:** `renders/m4/crowd/probe_d/people.json` (placement), `people_baseline.json`, `measure.json` (skin and
+  edges).
+- **Sheets:**
+  - `review/m4_probe_d_<camera>_t<NN>.jpg`: Blender, the three controls, and each output raw and with the pose
+    skeleton over it, at half the run size;
+  - `review/m4_probe_d_<camera>_faces.jpg`: every dark-skinned face and the near faces, 2×, with skin numbers;
+  - `review/m4_probe_d_{wide_entrance,balcony_28}_dark_t12.jpg`: the by-eye skin pass;
+  - `review/m4_probe_d_her.jpg`, `review/m4_probe_d_roles.jpg`.
+- **Scripts:**
+  - `scripts/m4/probe_d.py` (controls, gen, measure, people, sheets);
+  - `blender/m4_crowd_take.py` (`--what pose`: `pose_points`, `render_pose`, `probe_camera`).
+- **The local node schema** (`cache/comfy_schema.json`, git-ignored) was regenerated with
+  `CUDA_VISIBLE_DEVICES= ~/ComfyUI/.venv/bin/python -I scripts/comfy_schema.py cache/comfy_schema.json`, so the new
+  nodes validate.
+- **Config:** `crowd.probe_d`; seeds `m4_probe_d` [55, 56].
+
+### Open questions (part D)
+
+62. **Structure control solves placement, not identity.**
+    - FLUX.2 under depth and edges draws a photographic packed floor in our layout, but who stands where is the
+      model's choice, and skin tone moves freely.
+    - Binding each person's description to their place would need regional prompting or per-person masks in the
+      control (not in this node pack), or each person drawn in their own small tile (part C's people-whole tiling,
+      each a single person under the control). Both are untested, and the identity across 121 frames would remain.
+    - Does the human want that tried, or decisions 56's option 1 (a camera-real Blender wide with render-like
+      people)?
+63. **Her, in any generated wide,** needs her own handling. Under the control with her references the model draws
+    another woman, and pasting part C's render-like couple into a photograph doesn't match. A photographic her would
+    need the same per-person binding.
+
+#### Lead agent's review
+
+- **Moved out of git:** the two faces sheets (6 and 3 MB) went to `renders/m4/crowd/probe_d/sheets/`.
+- **Looked at** `review/m4_probe_d_wide_entrance_t12.jpg` (Blender, the three controls, every output with the
+  skeleton over it) and `review/m4_probe_d_balcony_28_dark_t12.jpg`.
+- **Agreed: D2–D4 read as photographs, and the people stand in our places.** This is the first route in the project
+  that gives both. The near couple's open hold and joined hands follow the Blender hold, and the rows of couples
+  are in slots.
+- **Agreed: every person is recast:**
+  - **Skin:** tones flip both ways. On balcony_28 t12, W09a, W09b and W10a are dark-skinned in Blender and
+    light-skinned in most outputs, and W05a's follow becomes a bald older white man in one.
+  - **Sex, age and clothes** fall at random.
+- **Two failures the report doesn't put first:**
+  - **The hall is someone else's.** On wide_entrance t12 the screen and the arch go, and an ornate balcony room takes
+    their place.
+  - **The light is bright event-photo light,** not the hall's dim, warm 2015 light. Some of the photographic look may
+    come from that brightness.
+- **Why:** depth, edges and pose carry shape only. Nothing ties a colour to a place, and the per-person list doesn't
+  bind to positions.
+- **D1 (pose alone) failing at 0.75:** with 40 or more skeletons per tile, the pose image is too dense to steer the
+  model.

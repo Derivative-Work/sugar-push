@@ -1270,3 +1270,21 @@ Production log 51.
   - her facing, and plain hands.
 
   About half a day; the camera-real Blender wide is the fallback.
+
+## 58. 2026-11-28 — Structure control gives photographs in place; colour tied to place next, inside part D's time box (agent, from production log 52; for the M4 gate)
+
+Production log 52.
+- **What works:** FLUX.2 from noise under depth or edges (with pose) draws photographic people in our places and
+  holds.
+- **What fails:** who they are (skin tones flip both ways), the hall, and the light. Nothing ties colour to a place.
+- **Part D2,** in the hour left of part D's three: tie colour to place without carrying the render's CG texture.
+  - **E1:** start from the Blender tile low-passed so faces and clothes are patches of colour, with no CG detail. Use
+    high denoise (about 0.85 and 0.92) under depth (D2's control), or pose with depth (D4's).
+  - **E2:** from empty noise under the node pack's tile mode, with the same blurred colour tile, chained with depth.
+  - Measured as part D. Skin tone, the hall and the light should now hold. The question is whether the render's look
+    comes back with its colours.
+- **Then:**
+  - **If E1 or E2 holds people, skin and hall and still reads as a photograph:** the full key and the identity probe at
+    1736, as part D's brief.
+  - **If not:** the human chooses between per-person generation (regional prompts, or one-person tiles) and decisions
+    56's option 1.

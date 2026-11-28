@@ -178,3 +178,15 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - redrew some faces as other people and lightened or darkened many;
   - in both of her tiles, pasted the Follow's reference in as a new, large woman facing the camera, replacing a
     dancer on `wide_entrance`.
+
+## 17. 2026-11-28 — M4: the packed floor, FLUX.2 from noise under the Fun ControlNet Union (production log 52)
+
+- **FLUX.2 [dev] with the Fun ControlNet Union (2602) from empty noise:**
+  - **Depth, edges, and pose with depth (strength 0.75)** drew photographs of a dance in an old ballroom with people in
+    the Blender people's places and holds. Each person was recast: sex, age, hair, clothes and skin tone taken from
+    the prompt's list in no fixed order, lightening about half the dark-skinned dancers checked and darkening some
+    light-skinned ones.
+  - **The hall** was redrawn as a different, more ornate ballroom, and some far dancers as wall.
+  - **Pose alone (0.75)** was ignored: its own crowd in closed embraces and its own framing. At 1.0 it was followed on
+    one balcony tile.
+  - **With the Follow's references** it drew a different woman at her place (not pasted in large, as in C2).

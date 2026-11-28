@@ -628,6 +628,124 @@ def render_probe(sc, info_b, frames, body, K, keys, a):
     return rep
 
 
+def probe_camera(sc, cw, name):
+    """A part C camera (crowd.probe_c.cameras) as an object, made once."""
+    o = bpy.data.objects.get(f"probe_{name}")
+    if o is not None:
+        return o
+    C = CR["probe_c"]["cameras"][name]
+    cd = cw.data.copy()
+    cd.name = f"probe_{name}"
+    cd.lens = C["lens"]
+    o = bpy.data.objects.new(f"probe_{name}", cd)
+    sc.collection.objects.link(o)
+    o.location = Vector(C["loc"])
+    o.rotation_mode = "QUATERNION"
+    o.rotation_quaternion = (Vector(C["target"]) - Vector(C["loc"])).to_track_quat("-Z", "Y")
+    bpy.context.view_layer.update()
+    return o
+
+
+def pose_points(rig):
+    """OpenPose's COCO-18 body (0 nose, 1 neck, shoulders, elbows, wrists, hips, knees, ankles, 14-17 the eyes and
+    ears) and two 21-point hands (wrist, then each finger's three joints and tip, thumb to little finger), world, from
+    the rig's bones: the face points from the head bone's frame, oriented by the shoulders (so facing is encoded)."""
+    P = rig.pose.bones
+    W = rig.matrix_world
+    bn = {pb.name.split(":")[-1]: pb for pb in P}
+    h = lambda k: W @ bn[k].head
+    t = lambda k: W @ bn[k].tail
+    kp = [None] * 18
+    kp[2], kp[3], kp[4] = h("RightArm"), h("RightForeArm"), h("RightHand")
+    kp[5], kp[6], kp[7] = h("LeftArm"), h("LeftForeArm"), h("LeftHand")
+    kp[1] = (kp[2] + kp[5]) / 2
+    kp[8], kp[9], kp[10] = h("RightUpLeg"), h("RightLeg"), h("RightFoot")
+    kp[11], kp[12], kp[13] = h("LeftUpLeg"), h("LeftLeg"), h("LeftFoot")
+    hd = bn["Head"]
+    c = W @ (hd.head + 0.45 * (hd.tail - hd.head))
+    up = (W @ hd.tail - W @ hd.head).normalized()
+    R3 = (W.to_3x3() @ hd.matrix.to_3x3())
+    right = R3.col[0].normalized()
+    if right.dot(kp[2] - kp[5]) < 0:
+        right = -right
+    fwd = up.cross(right).normalized()
+    kp[0] = c + 0.095 * fwd - 0.025 * up
+    kp[14] = c + 0.075 * fwd + 0.03 * up + 0.033 * right
+    kp[15] = c + 0.075 * fwd + 0.03 * up - 0.033 * right
+    kp[16] = c + 0.075 * right
+    kp[17] = c - 0.075 * right
+    hands = {}
+    for sd in ("Left", "Right"):
+        pts = [h(sd + "Hand")]
+        for fg in ("Thumb", "Index", "Middle", "Ring", "Pinky"):
+            names = [f"{sd}Hand{fg}{i}" for i in (1, 2, 3)]
+            if not all(n in bn for n in names):
+                pts = None
+                break
+            pts += [h(names[0]), h(names[1]), h(names[2]), t(names[2])]
+        hands[sd] = [list(v) for v in pts] if pts else None
+    return {"body": [list(v) for v in kp], "lhand": hands["Left"], "rhand": hands["Right"]}
+
+
+def render_pose(sc, info_b, frames, body, a):
+    """Part D (decisions 57): the control images' sources -> renders/m4/crowd/probe_d/:
+    keypoints_<frame>.json (every person with a code, as part C's ID renders: OpenPose body and hands, world) and
+    <camera>/depth_2x_<frame>.png (16-bit, 1 - mist from crowd.probe_d.depth near to far: near white) for each of
+    crowd.probe_d.cameras at crowd.probe_d.frames."""
+    Dd = CR["probe_d"]
+    PDd = ROOT / "renders" / "m4" / "crowd" / "probe_d"
+    PDd.mkdir(parents=True, exist_ok=True)
+    cw = info_b["cameras"][TK["camera"]]
+    S = ids_setup(sc, body)
+    for f in Dd["frames"]:
+        sc.frame_set(f)
+        out = {}
+        for r_, i in S["ids"].items():
+            try:
+                pp = pose_points(S["rig_obj"][r_])
+            except KeyError:
+                continue
+            out[str(i)] = {"who": S["name_of"].get(r_, f"other:{r_}"), **pp}
+        (PDd / f"keypoints_{f}.json").write_text(json.dumps(out))
+        print(f"M4POSE keypoints {f}: {len(out)} people", flush=True)
+    # the depth: mist linear from near to far, near white, 16 bit
+    haze = BR.OBJ.get("haze")
+    if haze is not None:
+        haze.hide_render = True
+    vl = sc.view_layers[0]
+    vl.use_pass_mist = True
+    ms = sc.world.mist_settings
+    ms.start, ms.depth, ms.falloff = Dd["depth"]["near"], Dd["depth"]["far"] - Dd["depth"]["near"], "LINEAR"
+    tree = bpy.data.node_groups.new("depth_linear", "CompositorNodeTree")
+    rl = tree.nodes.new("CompositorNodeRLayers")
+    inv = tree.nodes.new("ShaderNodeMath")
+    inv.operation, inv.inputs[0].default_value = "SUBTRACT", 1.0
+    tree.links.new(rl.outputs["Mist"], inv.inputs[1])
+    o_ = tree.nodes.new("NodeGroupOutput")
+    tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    tree.links.new(inv.outputs[0], o_.inputs[0])
+    for name in Dd["cameras"]:
+        cam = cw if name == "wide_entrance" else probe_camera(sc, cw, name)
+        D.render_settings((2 * CR["size"][0], 2 * CR["size"][1]), 4)
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.view_settings.exposure = 0.0
+        sc.compositing_node_group = tree
+        sc.render.use_motion_blur = False
+        cam.data.dof.use_dof = False
+        sc.render.image_settings.color_mode = "BW"
+        sc.render.image_settings.color_depth = "16"
+        sc.camera = cam
+        (PDd / name).mkdir(parents=True, exist_ok=True)
+        for f in Dd["frames"]:
+            sc.frame_set(f)
+            sc.render.filepath = str(PDd / name / f"depth_2x_{f}.png")
+            bpy.ops.render.render(write_still=True)
+            print(f"M4POSE depth {name} {f}", flush=True)
+    sc.compositing_node_group = None
+    return {"frames": Dd["frames"], "cameras": Dd["cameras"]}
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -860,7 +978,7 @@ def main():
                        for c, v in ew.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe"}    # (a check's render: the floor's own outputs stay)
+    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe", "pose"}    # (a check's render: the floor's own outputs stay)
     jdir = OUT / "skin" if skin_only else OUT
     jdir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(jdir / "joints.npz", frames=np.array(frames), names=np.array(keys),
@@ -970,6 +1088,10 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "pose" in what:
+            t = time.time()
+            rep["renders"]["pose"] = render_pose(sc, info_b, frames, body, a)
+            print(f"M4TAKE pose {time.time() - t:.1f} s", flush=True)
         if "probe" in what:
             t = time.time()
             rep["renders"]["probe"] = render_probe(sc, info_b, frames, body, K, keys, a)

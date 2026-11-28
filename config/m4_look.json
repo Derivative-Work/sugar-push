@@ -1407,6 +1407,26 @@
       "min_corr": 0.08,
       "max_shift_px": 200,
       "_measure": "placement per person: phase correlation of gradient magnitude in the person's box (+24 px) between the Blender tile and the output; a shift counts only with a peak of at least min_corr and under max_shift_px, else the person is 'not found' in place; edge px: the median distance from the person's matte edge to the output's nearest Canny edge"
+    },
+    "probe_d": {
+      "_what": "part D (decisions 57): FLUX.2 [dev] from empty noise under the Fun ControlNet Union (bryanmcguire/comfyui-flux2fun-controlnet; FLUX.2-dev-Fun-Controlnet-Union-2602) on part C2's tiles (scripts/m4/probe_d.py); the control images from the Blender build (blender/m4_crowd_take.py --what pose)",
+      "cameras": [
+        "wide_entrance",
+        "balcony_28"
+      ],
+      "frames": [
+        1720,
+        1736
+      ],
+      "depth": {
+        "near": 0.5,
+        "far": 45.0
+      },
+      "controlnet": "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors",
+      "strength": 0.75,
+      "prompt": "A photograph taken at a crowded social dance night in a faded old ballroom, with a real camera in the hall's own light: real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: {people}. {her}{look} {guardrails}",
+      "_strength": "the pack's README and the model card: 0.65-0.80 for control; started at 0.75 (the node's default)",
+      "people_min_px": 120
     }
   }
 }
