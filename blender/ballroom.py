@@ -1655,8 +1655,9 @@ def people():
     lst = [p for p in CFG["people"]["list"] if str(YEAR["_year"]) in p["years"]]
     names = [f"fig_{p['who']:02d}_{p['pose']}" for p in lst]
     figure = OBJ.get("apartment_figure_spot")
+    apt = f"fig_{CFG['people'].get('apartment_who', 17):02d}_seated_phone"   # M5: swapped off the Follow's fig 17
     if figure:
-        names.append("fig_17_seated_phone")
+        names.append(apt)
     if not K.FIGS.exists():
         return
     lib = K.load_people(names)
@@ -1670,10 +1671,10 @@ def people():
         else:
             o = K.person(p["name"], lib[nm], tuple(p["pos"]), K.facing(p["pos"], p["face"]))
         OBJ["person_" + p["name"]] = o
-    if figure and "fig_17_seated_phone" in lib:
+    if figure and apt in lib:
         K.into(C["exterior"])
         rz = 0.35                     # in profile to the street (facing +Y), turned a little toward the window
-        o = K.person("apartment_figure", lib["fig_17_seated_phone"], figure, rz)
+        o = K.person("apartment_figure", lib[apt], figure, rz)
         OBJ["apartment_figure"] = o
         ch = K.B([K.mat("apt_chair", "#18161a", 0.6)])
         ch.box((0, -0.05, 0.45), (0.45, 0.42, 0.05))

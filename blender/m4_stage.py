@@ -16,8 +16,11 @@ shot camera); the joints don't move (the solve and its check are m4_shots.setup'
   displaced only downward (up to staged.floor.depth_m), concentric ripples spreading slowly from a moving centre, the
   amplitude ramped in over the window; so no foot sinks through it.
 Passes as m4_shots (depth, mask, final; skin, the skin check's ID render, part G) into renders/m4/staged/<shot>/.
+- cast (`--cast config/m5_cast.json`, M5): the class recast, each named dancer in a donor's look by the same transfer
+  (stage_cast), before any staging.
 Usage: blender -b --factory-startup --python blender/m4_stage.py -- --shot S8.4 [--what depth,mask,final]
        [--frames a-b] [--dry] [--save] [--settings-only] [--no-clones] [--no-hands] [--no-floor] [--follow-face own]
+       [--cast config/m5_cast.json]
 """
 import argparse
 import json
@@ -249,6 +252,42 @@ def stage_clones(st, follow_face="lead"):
                     place_mesh(o, co, rig_c, d.coll, f"clone_{name}_{o.name}")
         done.append(name)
     print(f"M4STAGE clones: {len(done)} dancers in {time.time() - t0:.1f} s: {done}", flush=True)
+    return done
+
+
+def stage_cast(fl, cast, hidden=()):
+    """M5 casting (config/m5_cast.json, decisions 68): each class dancer with a donor in cast["dancers"] wears the
+    donor's look (body with face and skin, hair, eyes, brows, lashes, clothes, shoes) on its own rig, by the clones'
+    transfer: the donor's rest shape carried to the dancer's skeleton with each bone's length matched, so the pose,
+    the joints and the dance stay the dancer's own. The dancer's own meshes are hidden. Returns {dancer: [donor,
+    bones, the worst bone's length ratio]}."""
+    rows = {k: v for k, v in cast["dancers"].items() if v.get("donor") is not None}
+    if not rows:
+        return {}
+    lib = DB.link_people(sorted({v["donor"] for v in rows.values()}))
+    t0 = time.time()
+    done = {}
+    for name, row in rows.items():
+        d = fl.dancers.get(name)
+        if d is None or name in hidden:
+            continue
+        rig_d, meshes, body = donor_parts(lib[row["donor"]])
+        names = bone_names(rig_d)
+        miss = [n for n in names if n not in d.rig.data.bones]
+        if miss:
+            raise RuntimeError(f"{name}: the donor's bones {miss[:5]} aren't on the dancer's rig")
+        for o in list(d.coll.objects):
+            if o.type == "MESH":
+                o.hide_render = True
+                o.hide_viewport = True
+        T = bone_maps(rig_d, d.rig, names)
+        ratios = [d.rig.data.bones[n].length / max(rig_d.data.bones[n].length, 1e-6) for n in names]
+        for o in meshes:
+            co = lbs(rest_coords(o, rig_d), weights(o, names), T)
+            place_mesh(o, co, d.rig, d.coll, f"cast_{name}_{o.name}")
+        worst = max(ratios, key=lambda r: abs(r - 1))
+        done[name] = [row["donor"], len(names), round(worst, 3)]
+    print(f"M4STAGE cast: {len(done)} dancers in {time.time() - t0:.1f} s: {done}", flush=True)
     return done
 
 
@@ -558,6 +597,8 @@ def main():
     ap.add_argument("--no-floor", action="store_true")
     ap.add_argument("--follow-face", default=ST["follow_face"], choices=["lead", "own"])
     ap.add_argument("--tag", default="", help="a sub-folder name for a variant (e.g. a test of follow-face own)")
+    ap.add_argument("--cast", default="", help="M5: a casting config (config/m5_cast.json): the class dressed by "
+                                               "stage_cast before any staging")
     a = ap.parse_args(argv)
     MS.NO_RENDER = a.settings_only
     st = MS.setup(a.shot, a.dry)
@@ -565,6 +606,8 @@ def main():
     st["sd"].mkdir(parents=True, exist_ok=True)
     T = dict(st["report"])
     t = time.time()
+    if a.cast:
+        T["cast"] = stage_cast(st["info"]["floor"], json.loads((ROOT / a.cast).read_text()), st["hidden"])
     if not a.no_clones:
         T["clones"] = stage_clones(st, a.follow_face)
     if not a.no_hands:

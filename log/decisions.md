@@ -1525,3 +1525,32 @@ Production log 59.
      packed wides stay camera-real Blender.
   5. **Alongside, the photographic crowd's research** on the M5 floor (decisions 63).
   Then the M5 gate: the human approves the cut.
+
+## 69. 2026-11-28 — The class recast with new library people built to fit; Lead 1 and Lead 2 kept (agent, from production log 61; for M5)
+
+Production log 61.
+- **Lead 1 and Lead 2 stay as they are** (figs 18 and 44, in their suits). S3.4's likeness, the M4 references and the
+  route (b) prompts are unchanged.
+  - **Why:** they carry the partner's most sinister beats: the camera, the ring, the murmur in her ear. Casting only
+    that pair dark-skinned, opposite the white Follow, would play into an old trope.
+  - The human can overrule.
+- **The mix goes across the other partners and the class:**
+  - three of the other five leads dark-skinned, lane 4's woman leading among them, spread over Partners 3–5 and the
+    S11 montage so no grievance maps to one look;
+  - one or two more dark-skinned follows besides 21 and 9;
+  - about 6–7 of the 14 in all.
+- **New library people, not old donors:**
+  - each recast dancer is a new MPFB person (`blender/ep/make_figures.py`'s `build_person`) built on the recast body's
+    own measures, so the bones fit within a percent or two and the rig's solve stands;
+  - African (or mixed) race and skin;
+  - ages spread from about 25 to 60;
+  - the body's own outfit, so the class keeps its look;
+  - MakeHuman's generic faces, as the rest of the library;
+  - added to the library as new figures, used only in the class (left out of the crowd's pool), each checked by eye
+    for a distorted body.
+- **In view:** every shot keeps a dark-skinned dancer in view (decisions 67), except where everyone but the Follow is a
+  clone (S8 on). The white clone floor is the artifact, and the human kept its donors (human interventions 33).
+- **Part 1's other open questions:**
+  - 3: the partners stay provisional until the sequence plan;
+  - 4: a new figure rather than fig 41;
+  - 7: the M5 crowd's pool leaves out the class's people and the swapped-in scale people.

@@ -1,0 +1,214 @@
+{
+  "_doc": "M5 casting, part 1 (decisions 68, human interventions 33): the class recast more mixed by blender/m4_stage.py's dressing transfer (stage_cast; the clones' transfer: each donor's meshes, body with face and skin, hair, eyes, brows, clothes and shoes, carried onto the dancer's own rig with each bone's length matched). The bodies, the joints and the dance don't change. A PROPOSAL for the human: review/m5_cast.jpg. Read by blender/m4_stage.py --cast and blender/m5_cast.py.",
+  "rules": {
+    "donor_tol": 0.075,
+    "_donor_tol": "the crowd's transfer tolerance (crowd.roles.lbs_tol) is 0.05 on every bone's length; no dark-skinned man in the library fits a class lead's body within it, so the dark donors here are taken up to 7.5% on one or two bones (the thigh/shin split for the men, the spine and neck for fig 47), each checked by eye on the casting sheet's whole-figure stills",
+    "same_sex": true,
+    "no_copy_in_view": "a donor is used once in the class and is kept out of the hall's scale people (and of the M5 crowd: exclude_from_crowd)",
+    "rotated_never_mirrored": true
+  },
+  "dancers": {
+    "lead0": {
+      "lane": 0,
+      "role": "lead",
+      "fig": 24,
+      "partner": "Partner 4 'efficiency' (provisional)",
+      "skin_now": "light",
+      "donor": 22,
+      "skin": "dark",
+      "look": "short hair, a casual suit, about 60",
+      "fit": {
+        "dev": 0.069,
+        "worst": "LeftUpLeg",
+        "over_5pct": {
+          "LeftUpLeg": 0.931
+        }
+      }
+    },
+    "lead1": {
+      "lane": 1,
+      "role": "lead",
+      "fig": 20,
+      "partner": "Partner 3 'sponsored' (provisional: after the second rotation, S6.1-S10)",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "lead2": {
+      "lane": 2,
+      "role": "lead",
+      "fig": 44,
+      "partner": "Lead 2 (Partner 2): from the first rotation, S3-S4 (S6.3's and S8.4's stand-in couple)",
+      "skin_now": "light",
+      "donor": 30,
+      "skin": "dark",
+      "look": "bald, a casual suit (the same garments as Lead 1's in another colour), mid-50s",
+      "fit": {
+        "dev": 0.071,
+        "worst": "LeftLeg",
+        "over_5pct": {
+          "LeftUpLeg": 0.94,
+          "LeftLeg": 1.071
+        }
+      }
+    },
+    "lead3": {
+      "lane": 3,
+      "role": "lead",
+      "fig": 18,
+      "partner": "Lead 1 (Partner 1): verse 1, S2",
+      "skin_now": "light",
+      "donor": 40,
+      "skin": "dark",
+      "look": "bald, a casual suit (the same garments as Lead 2's in another colour), mid-60s",
+      "fit": {
+        "dev": 0.073,
+        "worst": "LeftLeg",
+        "over_5pct": {
+          "LeftLeg": 1.073,
+          "LeftForeArm": 1.058
+        }
+      },
+      "_v1": {
+        "donor": 28,
+        "_why": "first try: fig 28 (bald, a striped shirt and khaki trousers) fits fig 18's body best (6.2%), but beside Lead 2's fig 30 (bald, a T-shirt) the two read as different men; fig 40 wears the same casual suit model as fig 30, so the two leads read alike (S3.4)"
+      }
+    },
+    "lead4": {
+      "lane": 4,
+      "role": "lead",
+      "fig": 11,
+      "partner": "S11's rotation montage (provisional); a woman leading (decisions 44)",
+      "skin_now": "light",
+      "donor": 47,
+      "skin": "dark",
+      "look": "long hair, a casual shirt and trousers, about 60",
+      "fit": {
+        "dev": 0.057,
+        "worst": "Spine",
+        "over_5pct": {
+          "Spine": 1.057,
+          "Neck": 1.055
+        }
+      }
+    },
+    "lead5": {
+      "lane": 5,
+      "role": "lead",
+      "fig": 16,
+      "partner": "S11's rotation montage (provisional)",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "lead6": {
+      "lane": 6,
+      "role": "lead",
+      "fig": 32,
+      "partner": "Partner 5 'the one writing this song' (provisional)",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "follow0": {
+      "lane": 0,
+      "role": "follow",
+      "fig": 3,
+      "partner": "a class follow",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "follow1": {
+      "lane": 1,
+      "role": "follow",
+      "fig": 21,
+      "partner": "a class follow",
+      "skin_now": "dark",
+      "donor": null,
+      "skin": "dark"
+    },
+    "follow2": {
+      "lane": 2,
+      "role": "follow",
+      "fig": 9,
+      "partner": "a class follow",
+      "skin_now": "dark",
+      "donor": null,
+      "skin": "dark"
+    },
+    "follow3": {
+      "lane": 3,
+      "role": "follow",
+      "fig": 17,
+      "partner": "the Follow (unchanged: the one stable figure, s42)",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "follow4": {
+      "lane": 4,
+      "role": "follow",
+      "fig": 37,
+      "partner": "a class follow",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "follow5": {
+      "lane": 5,
+      "role": "follow",
+      "fig": 27,
+      "partner": "a class follow",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "follow6": {
+      "lane": 6,
+      "role": "follow",
+      "fig": 15,
+      "partner": "a class follow",
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    },
+    "instructor": {
+      "role": "instructor",
+      "fig": 13,
+      "skin_now": "light",
+      "donor": null,
+      "skin": "light"
+    }
+  },
+  "lead1_lead2": "Lead 1 (fig 18's body) and Lead 2 (fig 44's) get two donors who look alike, as S3.4 asks ('Lead 2 looks almost like Lead 1'): figs 40 and 30, both dark-skinned and bald, in the same casual suit model in different colours. One donor for both would put a copy within sight of itself in every shot of the rotation",
+  "scale_people": {
+    "_what": "the hall's people who reused the cast (decisions 35's M5 item), swapped in the same pass; read by blender/m5_cast.py (and the M5 builds) into ballroom.build's people",
+    "table_s1": {
+      "now": 44,
+      "new": 46,
+      "_why": "fig 44 is Lead 2's body; fig 46 (recast out of the dance in decisions 12-13) is what the crowd takes already swapped in (crowd.perimeter.swap_44)"
+    },
+    "apartment": {
+      "now": 17,
+      "new": 2,
+      "_why": "fig 17 is the Follow; the 2026 window across the street is a man scrolling (S7.4-S7.6: 'Now he's scrolling'), seen as a silhouette: fig 2"
+    }
+  },
+  "exclude_from_crowd": [
+    40,
+    30,
+    22,
+    47,
+    46,
+    2
+  ],
+  "_exclude_from_crowd": "the donors and the swapped-in scale people, kept out of the M5 crowd's casting so no copy shares a shot with them (to be read by scripts/m4/crowd_layout.py's pool at M5)",
+  "counts": {
+    "dark_now": 2,
+    "dark_proposed": 6,
+    "of": 14,
+    "dark_leads": 4,
+    "dark_follows": 2
+  }
+}
