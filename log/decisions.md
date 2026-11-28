@@ -1411,3 +1411,36 @@ Production log 56; parts C–E2 (production log 50–56).
   final outage report against F11's "a day, a night" (M1). The plan runs these alongside M2–M5. A finding that
   changes a lyric or a caption goes to the human.
 - **Then:** the M4 gate put together for the human, with the stand-in.
+
+## 65. 2026-11-28 — The fact card's open rows checked; the changes the human decides (agent, from production log 57; for the M6 gate)
+
+Production log 57.
+- **Decided by the agent:**
+  - **The wording changes** proposed for F4, F7, F9, F10, F11, F14 and F15 are accepted. Their primary sources replace
+    the brief's secondary ones (open question 7): Microsoft's archived support page, Challenger's own reports, INTOO's
+    release, AP, NPR and Reuters, Ballotpedia, Forrester and Verasight. They go into the brief's fact card once the
+    human answers the questions below. Until then the brief is unchanged.
+  - **F11 is ready on the preliminary report.** Its window and "nine days on" hold, and the card says the outage was
+    mostly email. The card cites Microsoft's report by its IDs, never the third-party repost (open question 8).
+  - **"A day, a night" is what the take sings** (human interventions 7). That isn't a lyric question. It gets a
+    listen in the final master (M8).
+  - **The audit prompt** is filed as `log/audits/prompt.md`. It names the influence, because it quotes the end card.
+    The rule against band names covers what goes into generation and the lyrics, not a review of the finished plan.
+  - **F10's count is unofficial.** It is rechecked before release (open question 6). Nothing on screen depends on it.
+- **For the human:**
+  1. **F9's "March, twelve strangers in L.A. / Said you should've warned the kids":** the jury had 12, and the vote was
+     10–2.
+     - **Recommended: keep the line.** A verdict is the jury's, and the card says 10–2.
+     - The line is due a repaint anyway ("March, twelve" is heard as a date; human interventions 7). The other
+       wordings were "ten strangers" (also heard as a date) and "a jury".
+  2. **The disclosure (end card and description):** add that Microsoft committed up to $5 billion to Anthropic in
+     November 2025, that Claude is offered in Microsoft's Copilot products (Verse 2's "stranger"), and that Google and
+     Amazon invest in Anthropic. **Recommended:** the series discloses who has a stake, and Microsoft and Google are
+     both in the song.
+  3. **F7 on the end card:** "The Harris Poll with INTOO, 2026 (7 in 10)" becomes "The Harris Poll for INTOO, Nov 2025
+     (7 in 10)". The survey was fielded in November 2025. "7 in 10" stays: it is the usual rounding of 69%.
+  4. **The auditors:** Copilot, ChatGPT, Gemini, Grok and an open-weights model, as in the series. **Recommended:**
+     add Meta AI, since Meta is F9's main defendant.
+  5. **F11:** read Microsoft's final report (Nov 20) in the admin center and confirm the window (Nov 12, 4:20 PM UTC to
+     Nov 13, 4:10 PM UTC).
+  6. **F15:** the poll is verified. Keep the optional "I want half" tag? (The brief's checklist.)
