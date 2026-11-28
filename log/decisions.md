@@ -1307,3 +1307,27 @@ Production log 53.
   - **If the tiles pass:** a full key for wide_entrance, and the identity probe at 1736.
   - **If not:** the human chooses between per-person generation and decisions 56's option 1. Option 1 now has a
     third choice beside it: this method on the near and middle floor only, with the far rows soft or render-like.
+
+## 60. 2026-11-28 — Part D's three hours are spent; the route's state and the next decision go to the human (agent, from production log 54; for the M4 gate)
+
+Production log 54. Parts D–D3 used about 2 h 40 of the 3 h box.
+- **Solved in stills:**
+  - photographic people in our places and holds (depth control from noise);
+  - the hall's dim, warm light (a blurred colour source);
+  - our own room (held landmarks);
+  - the same people from key to key (the previous key as a reference).
+- **Not solved:**
+  - **The right person at each place.** Tone and sex follow the seed for most people beyond the front row.
+  - **The far rows.**
+  - **Video.** The photographs come from tiles at 3.5 times the take's scale, and LTX-2.3 draws the whole frame at
+    1280 × 704.
+- **Options put to the human:**
+  1. **Go on,** with the decisive test first: LTX-2.3 between two chained photographic keys on one tile, about a second
+     of video. If it holds the look and the people, build the tiled key chain:
+     - per-person seed choice or a skin hold for the first key;
+     - LTX per tile;
+     - the far rows soft.
+     About 1–2 GPU hours for the test; days for the build, with real risk.
+  2. **The camera-real Blender wide** (decisions 56's option 1), render-like people soft in the haze. Optionally with the
+     generated stage end, if it can be matched without the people looking pasted in.
+- **Recommended:** the one-tile LTX test, because it decides whether the build is worth starting.

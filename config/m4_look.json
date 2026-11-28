@@ -1438,6 +1438,36 @@
       "prompt": "A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: {people}. {her}{look} {guardrails}",
       "hall_map": 0.5,
       "_hall": "E1H, a diagnostic beyond the brief (the hall failed in every E variant): the hall's landmarks (part C's ID landmark code) sharp from the Blender tile in the init and held at hall_map in a denoise map (effective 0.46 at denoise 0.92)"
+    },
+    "probe_d3": {
+      "_what": "part D3 (decisions 59): a clean colour source (blender/m4_crowd_take.py --what clean: no haze, no depth of field), each person's visible skin painted flat with their own tone, blurred at sigma; the hall's landmarks held (E1H) wherever a tile has them; the far tile (wide_entrance t07) rendered at far.scale times the take's size as a border render and generated in 2x2 sub-tiles; balcony_28's haze and defocus added back after generation (scripts/m4/probe_d3.py)",
+      "frame": 1720,
+      "frames_wide": [
+        1720,
+        1736
+      ],
+      "far": {
+        "camera": "wide_entrance",
+        "tile": 7,
+        "box2x": [
+          928,
+          352,
+          1632,
+          1056
+        ],
+        "scale": 4
+      },
+      "sigma": 18,
+      "denoise": 0.92,
+      "hall_map": 0.5,
+      "skin_min_L": 15.0,
+      "skin_min_px": 30,
+      "tiles": [
+        "wide_entrance:12",
+        "balcony_28:12"
+      ],
+      "nolist_people": "couples of many ages and skin tones dancing West Coast Swing, each person exactly as the colours under them show: their own skin tone, hair and clothes",
+      "_diagnostics": "beyond the brief: E1d85 (denoise 0.85) on balcony_28 t12 and wide_entrance t07q2, seed 57; E1N (E1 at 0.92 without the per-person list, crowd.probe_d3.nolist_people in its place) on the same, seed 57"
     }
   }
 }

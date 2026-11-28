@@ -746,6 +746,153 @@ def render_pose(sc, info_b, frames, body, a):
     return {"frames": Dd["frames"], "cameras": Dd["cameras"]}
 
 
+def render_clean(sc, info_b, frames, body, K, keys, a):
+    """Part D3 (decisions 59): the colour sources' renders -> renders/m4/crowd/probe_d3/:
+    - <camera>/clean_2x_<frame>.png: the same camera and lights with no haze and no depth of field (motion blur kept):
+      wide_entrance with the take's look at crowd.probe_d3.frames_wide, balcony_28 with part C's camera-real look at
+      1720;
+    - for crowd.probe_d3.far ({camera, box2x, scale}): a border render of that 2x box at scale times the take's size:
+      far_clean, far_skin (ID), far_ids (ID with the landmarks), far_depth (mist, 16 bit), far_albedo (flat-lit);
+    - wide_entrance's skin and whole-person ID renders at 2x for the frames after 1720 (the identity probe).
+    The ID renders recolour the scene, so they come last."""
+    P3 = CR["probe_d3"]
+    PD3 = ROOT / "renders" / "m4" / "crowd" / "probe_d3"
+    W1, H1 = CR["size"]
+    F = CFG["blender"]["final"]
+    cw = info_b["cameras"][TK["camera"]]
+    haze = BR.OBJ.get("haze")
+    if haze is not None:
+        haze.hide_render = True
+    rep = {}
+
+    def final(cam, size, exposure, bloom, path, f, border=None):
+        BR.K.render_settings(tuple(size), a.samples, exposure)
+        sc.eevee.shadow_pool_size = "2048"
+        BR.K.bloom(**bloom)
+        sc.render.image_settings.color_mode = "RGB"
+        sc.render.image_settings.color_depth = "8"
+        sc.camera = cam
+        sc.render.use_motion_blur = True
+        sc.render.motion_blur_shutter = F["shutter"]
+        cam.data.dof.use_dof = False
+        set_border(border)
+        sc.frame_set(f)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        sc.render.filepath = str(path)
+        t = time.time()
+        bpy.ops.render.render(write_still=True)
+        print(f"M4CLEAN {path.relative_to(ROOT)} {time.time() - t:.0f} s", flush=True)
+
+    def set_border(border):
+        if border is None:
+            sc.render.use_border = False
+            sc.render.use_crop_to_border = False
+            return
+        x0, y0, x1, y1, Wf, Hf = border
+        sc.render.use_border = True
+        sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_max_x = x0 / Wf, x1 / Wf
+        sc.render.border_min_y, sc.render.border_max_y = 1 - y1 / Hf, 1 - y0 / Hf
+
+    FA = P3["far"]
+    sF = FA["scale"]
+    bx = [v * sF / 2 for v in FA["box2x"]]
+    border = (*bx, W1 * sF, H1 * sF)
+    # the take's look: wide_entrance
+    for f in P3["frames_wide"]:
+        final(cw, (2 * W1, 2 * H1), BR.YEAR["exposure"], BR.CFG["look"]["bloom"],
+              PD3 / "wide_entrance" / f"clean_2x_{f}.png", f)
+    final(cw, (W1 * sF, H1 * sF), BR.YEAR["exposure"], BR.CFG["look"]["bloom"],
+          PD3 / "wide_entrance" / f"far_clean_{sF}x_{P3['frame']}.png", P3["frame"], border)
+    # the camera-real look: balcony_28
+    L = CR["probe_c"]["look"]
+    for o in bpy.data.objects:
+        if o.type != "LIGHT" or o.library is not None:
+            continue
+        for part, g in L["lights"].items():
+            if part in o.name:
+                o.data.energy *= g
+                break
+    bc = probe_camera(sc, cw, "balcony_28")
+    final(bc, (2 * W1, 2 * H1), BR.YEAR["exposure"] + L["exposure"], L["bloom"],
+          PD3 / "balcony_28" / f"clean_2x_{P3['frame']}.png", P3["frame"])
+    for o in bpy.data.objects:          # the take's lights back (the far render's albedo and IDs ignore them)
+        if o.type != "LIGHT" or o.library is not None:
+            continue
+        for part, g in L["lights"].items():
+            if part in o.name:
+                o.data.energy /= g
+                break
+    # the far region's depth (mist, near white, 16 bit)
+    Dd = CR["probe_d"]["depth"]
+    vl = sc.view_layers[0]
+    vl.use_pass_mist = True
+    ms = sc.world.mist_settings
+    ms.start, ms.depth, ms.falloff = Dd["near"], Dd["far"] - Dd["near"], "LINEAR"
+    tree = bpy.data.node_groups.new("depth_linear3", "CompositorNodeTree")
+    rl = tree.nodes.new("CompositorNodeRLayers")
+    inv = tree.nodes.new("ShaderNodeMath")
+    inv.operation, inv.inputs[0].default_value = "SUBTRACT", 1.0
+    tree.links.new(rl.outputs["Mist"], inv.inputs[1])
+    o_ = tree.nodes.new("NodeGroupOutput")
+    tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    tree.links.new(inv.outputs[0], o_.inputs[0])
+    D.render_settings((W1 * sF, H1 * sF), 4)
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = 0.0
+    sc.compositing_node_group = tree
+    sc.render.use_motion_blur = False
+    cw.data.dof.use_dof = False
+    sc.render.image_settings.color_mode = "BW"
+    sc.render.image_settings.color_depth = "16"
+    sc.camera = cw
+    set_border(border)
+    sc.frame_set(P3["frame"])
+    sc.render.filepath = str(PD3 / "wide_entrance" / f"far_depth_{sF}x_{P3['frame']}.png")
+    bpy.ops.render.render(write_still=True)
+    sc.compositing_node_group = None
+    vl.use_pass_mist = False
+    print("M4CLEAN far depth", flush=True)
+    # the far region's flat-lit colours
+    for o in bpy.data.objects:
+        if o.type == "LIGHT":
+            o.hide_render = True
+    if sc.world is not None and sc.world.node_tree is not None:
+        for nd in sc.world.node_tree.nodes:
+            if nd.type == "BACKGROUND":
+                nd.inputs["Color"].default_value = (1, 1, 1, 1)
+                nd.inputs["Strength"].default_value = 1.0
+    BR.K.render_settings((W1 * sF, H1 * sF), 16, 0.0)
+    sc.compositing_node_group = None
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = 0.0
+    sc.render.use_motion_blur = False
+    sc.render.image_settings.color_mode = "RGB"
+    sc.render.image_settings.color_depth = "8"
+    set_border(border)
+    sc.frame_set(P3["frame"])
+    sc.render.filepath = str(PD3 / "wide_entrance" / f"far_albedo_{sF}x_{P3['frame']}.png")
+    bpy.ops.render.render(write_still=True)
+    print("M4CLEAN far albedo", flush=True)
+    # the ID renders (last)
+    set_border(border)
+    od = PD3 / "wide_entrance"
+    render_skin(sc, cw, frames, body, at=[P3["frame"]], size=(W1 * sF, H1 * sF), od=od, tag=f"far_skin_{sF}x_")
+    render_skin(sc, cw, frames, body, full=True, at=[P3["frame"]], size=(W1 * sF, H1 * sF), od=od,
+                room_prefixes=tuple(TK["room_objects"]), tag=f"far_ids_{sF}x_")
+    set_border(None)
+    later = [f for f in P3["frames_wide"] if f != P3["frame"]]
+    if later:
+        render_skin(sc, cw, frames, body, at=later, size=(2 * W1, 2 * H1), od=od, tag="skin_2x_")
+        render_skin(sc, cw, frames, body, full=True, at=later, size=(2 * W1, 2 * H1), od=od,
+                    room_prefixes=tuple(TK["room_objects"]), tag="ids_2x_")
+    rep["border_4x"] = bx
+    (PD3 / "blender_clean.json").write_text(json.dumps(rep, indent=1))
+    return rep
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -978,7 +1125,7 @@ def main():
                        for c, v in ew.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe", "pose"}    # (a check's render: the floor's own outputs stay)
+    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe", "pose", "clean"}    # (a check's render: the floor's own outputs stay)
     jdir = OUT / "skin" if skin_only else OUT
     jdir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(jdir / "joints.npz", frames=np.array(frames), names=np.array(keys),
@@ -1088,6 +1235,10 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "clean" in what:
+            t = time.time()
+            rep["renders"]["clean"] = render_clean(sc, info_b, frames, body, K, keys, a)
+            print(f"M4TAKE clean {time.time() - t:.1f} s", flush=True)
         if "pose" in what:
             t = time.time()
             rep["renders"]["pose"] = render_pose(sc, info_b, frames, body, a)

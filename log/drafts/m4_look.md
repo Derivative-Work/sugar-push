@@ -3176,3 +3176,256 @@ output):
       and decisions 56's option 1?
 65. **The far rows turning into strings of bulbs** comes from the blurred arch and screen. With the landmarks held
     (E1H) the far crowd is drawn, but recast. The far third would still need its own colour source.
+
+## Packed floor, part D3 (decisions 59: a clean colour source, the hall held, the far rows closer up)
+
+Frame 1720, seeds 57 and 58 (`m4_probe_d3`, the same as D2's by the brief). Tiles: `wide_entrance` t12,
+`balcony_28` t12, and the far tile `wide_entrance` t07 rendered at 4×. `scripts/m4/probe_d3.py`; config
+`crowd.probe_d3`.
+
+**Plainly: no tile passes, so there is no full key.** The 1736 identity probe was run afterwards, on the
+coordinator's request (below).
+
+- **The clean colour source changes little at denoise 0.92.** Each D3 output on the same seed is close to D2's E1 0.92
+  (on `balcony_28` near-identical). The seed's noise, not the low-passed colour, decides most people's tone and look.
+  - **Seed 57:** on `wide_entrance` t12 the near dancers are themselves as in D2, and the far rows are again strings of
+    bulbs (no landmark hold) or another hall's wall.
+  - **Seed 58:** on the same tile, two near-middle dark-skinned dancers (E04a's lead, E06a's follow) come out as
+    light-skinned men.
+- **The hall holds wherever the landmarks are held (E1H).** In the 4× far quarters it is a photograph of our hall:
+  - the arch with its bulbs;
+  - the screen under it;
+  - the string lights;
+  - a chandelier.
+  It is the first photographic version of the room. In the dancers' quarters FLUX still adds windows, curtains and
+  sconces round the held landmarks.
+- **The far rows at 4×:**
+  - People there are now big enough to be drawn as photographs: about the size of t12's middle rows.
+  - **They are recast:** most far dark-skinned dancers come out light-skinned or as other people (W09a's lead, W10a's
+    lead, W11a's lead, W12b's follow and others; `review/m4_probe_d3_wide_entrance_t07q2_dark.jpg`).
+  - **One quarter's light misses on seed 57,** much brighter than Blender: L* 17.3 against 9.9.
+- **`balcony_28`:** about half the dark-skinned dancers still come out light on seed 57; seed 58 changes which ones
+  (W05a's lead light on 57, dark on 58; W09a's follow the reverse). The haze and defocus put back after generation
+  match the camera-real frame's look, but don't change who anyone is.
+
+### The colour source (`probe_d3.py source`; every stage in `renders/m4/crowd/probe_d3/source/`)
+
+**1. Clean renders** (`blender/m4_crowd_take.py --render --what clean`, `render_clean`, 176 s):
+- the same cameras and lights, no haze, no depth of field, motion blur kept;
+- `wide_entrance` at 2× with the take's look, at 1720 and 1736;
+- `balcony_28` at 2× with part C's camera-real look.
+
+**2. The far tile at 4×:** a border render of t07's area: clean, skin ID, whole-person ID with the landmarks, depth
+and flat-lit colour. It is cut into four 704 px sub-tiles of the 4× frame, run at 1216 px, so people are twice part
+D2's size there.
+
+**3. Skin painted flat** with each person's own tone:
+- **Source of the tone:** their median colour in the clean render, if at least 30 px of skin with median L* ≥ 15;
+  otherwise their flat-lit texture tone times the region's hall grade (the median ratio clean ÷ flat-lit over the
+  well-lit skin, about R 0.6, G 0.45, B 0.22).
+- **Split:** from the clean render for 31 of 68 people (`wide_entrance` t12), 21 of 40 (`balcony_28`), 20 of 38 and
+  14 of 36 (the far quarters with people); the rest from the graded texture tone.
+- **Per person:** `_paint.json` per spec gives the source used and the colour.
+
+**4. Blurred** at σ 18 px at the run size.
+
+**5. For E1H:** the landmarks sharp from the clean render in the init, held at 0.5 in a map.
+
+**6. The depth control:** part D's normalisation, from the 2× depth (or the 4× border depth for the far tile).
+
+### The runs
+
+- **E1** (the blurred source as the init at 0.92, depth 0.75) and **E1H**, seeds 57 and 58:
+  - on `wide_entrance` t12, `balcony_28` t12, and the far quarters with people (t07 q2, q3);
+  - the far quarters without people (q0, q1, the hall): E1H, seed 57.
+- **Prompt:** D2's (the hall's dim, warm light); in the far quarters, the per-person list of the people whose 2× box
+  falls in the quarter.
+- **Two diagnostics beyond the brief, seed 57,** on `balcony_28` t12 and the far quarter q2:
+  - **E1d85:** denoise 0.85;
+  - **E1N:** the per-person list replaced by "couples of many ages and skin tones…, each person exactly as the colours
+    under them show".
+- **Counts:** 22 runs, each verbatim in `log/prompts/m4_look.md`.
+- **Machine:** ComfyUI up 18 min, then 3 min for the diagnostic. Lowest available RAM 19.9 GB, VRAM peak 31.7 GB,
+  the guard never tripped.
+
+**`balcony_28` haze back** (`probe_d3.py haze`): per depth bin, a fit of the camera-real frame against the clean one
+(low-passed; `haze_fit.json`), and a depth blur from the lens (28 mm, f/1.4, focus 12.0 m). Applied to each
+generated tile (`*_haze.png`).
+
+### Results
+
+**Skin check against the clean render, flags of measured faces (dark-skinned flagged):**
+
+| tile | D2 E1 0.92 s57 | E1 s57 | E1 s58 | E1H s57 | E1H s58 | E1d85 s57 | E1N s57 |
+|---|---|---|---|---|---|---|---|
+| `wide_entrance` t12 | 27/40 (16/21) | 29/40 (16/21) | 29/40 (16/21) | 26/40 (13/21) | 28/40 (17/21) | – | – |
+| `balcony_28` t12 | 16/30 (10/18) | 16/30 (9/18) | 17/30 (9/18) | 16/30 (8/18) | 17/30 (9/18) | 10/30 (3/18) | 14/30 (8/18) |
+| `balcony_28` t12 + haze | – | 13/30 (7/18) | 18/30 (10/18) | 13/30 (6/18) | 17/30 (9/18) | 5/30 (0/18) | 17/30 (9/18) |
+| far t07 q2 (4×) | – | 19/26 (10/12) | 21/26 (11/12) | 18/26 (10/12) | 20/26 (11/12) | 16/26 (9/12) | 20/26 (11/12) |
+| far t07 q3 (4×) | – | 21/28 (11/15) | 15/28 (6/15) | 19/28 (10/15) | 15/28 (6/15) | – | – |
+
+The check counts far heads drawn as bulbs or wall as flags. By eye is the decision.
+
+**By eye, every dark-skinned face** (`review/m4_probe_d3_<spec>_dark.jpg`: Blender clean | D2 E1 0.92 s57 | each D3
+output):
+- **`wide_entrance` t12:**
+  - **Near rows:** E01a, E02a's follow and lead, E03a and E04a are kept on seed 57, as in D2. On seed 58, E04a's
+    lead and E06a's follow are light-skinned men.
+  - **Far rows:** bulbs (57) or recast (58).
+- **`balcony_28` t12:**
+  - **Kept dark on both seeds:** W05a's follow, W07a's follow and lead, W09b's lead, W10a's follow.
+  - **Light on one seed or both:** W05a's lead (57), W06b's follow and lead (57), W09a's follow (58), W09a's lead
+    (57), W10a's lead (both).
+  - **E1d85 (0.85)** keeps nearly all of them dark (0 of 18 flagged after the haze), but it is a smeared, soft image:
+    people's outlines bleed, and it reads less as a photograph.
+- **Far t07 q2/q3 at 4×:** recast. Most far dark-skinned dancers come out as light-skinned older people, or as other
+  people, on both seeds.
+  - **Light:** W09a's lead, W10a's lead, W11a's lead, W12b's follow, W13b's follow.
+  - **Kept:** a few, e.g. W12a's lead on E1H s57 and s58.
+- **E1N (without the list)** made no difference: tone still follows the seed.
+
+**Placement:**
+
+| tile | in place (Blender tile's own rate) |
+|---|---|
+| `wide_entrance` t12 | 14–19/53 (17) |
+| `balcony_28` t12 | 23–26/43 (16); E1d85 19–20 |
+| far q2 at 4× | 12–17/35 |
+| far q3 at 4× | 9–12/33 |
+
+**The light,** median L* (Blender clean):
+
+| tile | outputs | Blender clean |
+|---|---|---|
+| `wide_entrance` t12 | 14.0–20.0 | 15.5 |
+| `balcony_28` t12 | 20.7–21.5 (24 after the haze) | 18.1 (the camera-real frame: 21.9) |
+| far q2 | s57 15.4–17.3, s58 9.1–10.3 | 9.9 |
+| far q3 | 9.4–13.9 | 13.5 |
+
+All read warm and dim, except far q2 on seed 57, which is brighter.
+
+**The hall:**
+- **E1H holds the screen and the arch** on `wide_entrance` t12 and in the 4× far quarters.
+- **In q0 and q1 (the room above the far floor)** it is a photograph of our hall's stage end: the arch's bulb ring,
+  the screen, string lights, a chandelier (`review/m4_probe_d3_wide_entrance_t07q{0,1}.jpg`).
+- **E1 without the hold** puts in another hall's chandeliers, windows and drapes, and on t12 strings of bulbs over
+  the far floor.
+- The clock isn't in these tiles.
+
+**The look:**
+- **Every E1 and E1H output** reads as a dim, warm photograph; no CG look comes back.
+- **The 4× far quarters** are as photographic as t12's near rows.
+- **Against D2's E1 0.92 on the same tile and seed:**
+  - nearly the same picture on `balcony_28`;
+  - on `wide_entrance` t12 the near dancers are as D2's, with small differences in the middle rows.
+- **E1d85** is softer and smeared.
+- **The haze put back on `balcony_28`** matches the camera-real Blender frame's warm haze and focus falloff (L* 24
+  against 21.9).
+
+**Roles and her:**
+- **E04a** reads as two men on `wide_entrance` seed 57, but on seed 58 the lead is a light-skinned man.
+- **C0 and her tile** weren't in this round.
+- **Hands:** plain, no objects.
+
+### The 1736 identity probe (wide_entrance t12, on the coordinator's request)
+
+**The source at 1736** (`probe_d3.py probe_source`): t12's colour source built as at 1720 from the clean 1736 render
+and its own skin and whole-person ID renders, then σ 18, the landmarks held and the 1736 depth.
+- **Where a person's skin is too dark or small to read** at 1736, they get the colour their 1720 source painted them
+  (the flat-lit render exists only at 1720).
+- **Split:** from the clean 1736 render for 30 people, their 1720 colour for 34, and 6 dark at both.
+
+**Runs** (`probe_d3.py probe_gen`):
+- **E1H at 1736,** seeds 57 and 58, with the same prompt as 1720.
+- **E1Hr:** seed 57 with the 1720 E1H s57 output tile as a reference image (ReferenceLatent, scaled to about 1 MP,
+  as the Follow's references).
+- **Counts:** 3 runs, verbatim in the prompt log.
+- **Machine:** ComfyUI about 5 min. Lowest available RAM 22.6 GB, VRAM peak 31.1 GB, the guard never tripped.
+
+**The sheet:** `review/m4_probe_d3_identity_t12.jpg`. Each near person is cropped round their head at each frame's
+own position, under a marker, in the columns Blender 1720 | 1720 s57 | 1736 s57 | 1736 s57 + ref | 1720 s58 |
+1736 s58. E01a's follow is off the tile's edge.
+
+**By eye, 16 frames on:**
+
+| person | 1736 s57 (no reference) | 1736 s57 + the 1720 tile as reference | 1736 s58 |
+|---|---|---|---|
+| E01a's lead | same: an older dark-skinned man, grey hair, dark top | same | same |
+| E02a's lead | same: a dark-skinned man, grey hair, teal top | same | same |
+| E02a's follow | same: a dark-skinned woman, hair tied back, grey top | same (looks older) | same, but at 1720 and 1736 a lighter woman than Blender |
+| E03a's lead | **different**: an older man becomes a grey-haired white woman | same older man | **different** (a man becomes a woman) |
+| E03a's follow | **different**: a dark-skinned man becomes a white woman | same older man | **different** |
+| E04a's lead | **lighter**: a dark-skinned bald man becomes a light-skinned one | same dark-skinned man | same, but light-skinned at both frames (Blender: dark) |
+| E04a's follow | same (a dark bald head from behind) | same | **different** (a grey-haired woman becomes a brown-haired one) |
+| E06a's lead | **different**: a dark-skinned man becomes a light-skinned man with dark hair | same | same light man (Blender: light) |
+| E06a's follow | **different**: a dark-skinned man becomes a light-skinned bald man | same, but the face is waxy and lumpy (uncanny) | same light man (Blender: dark) |
+| class:follow2 | **different**: a grey-haired woman becomes a dark-skinned woman with a bun | same | **different** |
+
+**What the probe shows:**
+- **Without a reference, the people at the front keep their look** (sex, age, hair, clothes and tone; faces similar,
+  not identical). The middle rows don't: 6 of 10 change into different people at seed 57, 5 of 10 at seed 58, with
+  sex and skin tone changing.
+- **With the 1720 tile as a reference, all 10 keep their look 16 frames on,** the middle rows included.
+  - **The faces are close,** not pixel-identical.
+  - **One face is waxy and lumpy:** E06a's follow, a dark-skinned man, at the reference run's 1736.
+  - **The tone is the 1720 tile's own:** its dark-skinned people stay dark, its light-skinned people stay light. So
+    the reference fixes identity across keys, but only after the first key gets the tone right.
+
+### For `ai_changes`
+
+- **FLUX.2 [dev] under the depth control, from a clean colour source** (no haze, each person's skin painted with
+  their own tone, blurred) at denoise 0.92:
+  - drew nearly the same pictures as from D2's hazy source on the same seed;
+  - tone held for the near, lit dancers on one seed of two;
+  - on the other seed, two near-middle dark-skinned dancers were drawn as light-skinned men;
+  - on the hazy balcony and the 4× far rows, about half the dark-skinned dancers were drawn light-skinned, which ones
+    depending on the seed.
+- **With the landmarks held (E1H):** drew our hall's arch, screen and string lights photographically.
+- **At denoise 0.85:** tone held better (no dark-skinned face flagged on the balcony after the haze), but a smeared,
+  soft image.
+- **At 1736 with the 1720 output as a reference image,** FLUX kept every near person's sex, age, hair, clothes and tone
+  16 frames on. One dark-skinned man's face (E06a's follow) came out waxy and lumpy.
+- **At 1736 without the reference,** 5–6 of the 10 near people became different people, with sex and skin tone
+  changing.
+
+### Outputs
+
+- **Blender:** `renders/m4/crowd/probe_d3/<camera>/`:
+  - `clean_2x_<frame>.png`;
+  - the far border renders `far_{clean,skin,ids,depth,albedo}_4x_1720`;
+  - `skin_2x_1736`, `ids_2x_1736` (for a 1736 probe, unused).
+  - Regenerate with `M4_TAKE_DIR=take_b4 OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python
+    blender/m4_crowd_take.py -- --render --what clean --samples 96`.
+- **Colour sources:** `renders/m4/crowd/probe_d3/source/<spec>_{clean,painted,blur,blur_hall,hallmap,depthctrl}.png`
+  and `_paint.json`.
+- **Tiles:** `assets/gen/m4/probe_d3/<spec>_<variant>_s{57,58}.png`, with `_haze` for `balcony_28` (44 MB).
+- **Measures:** `renders/m4/crowd/probe_d3/measure.json`, `haze_fit.json`.
+- **The identity probe:**
+  - `renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1736_*`;
+  - `assets/gen/m4/probe_d3/wide_entrance_t12_f1736_{E1H_s57,E1H_s58,E1Hr_s57}.png`;
+  - `review/m4_probe_d3_identity_t12.jpg`;
+  - `probe_d3.py probe_source`, `probe_gen`, `probe_sheet`.
+- **Sheets, each under 1 MB:**
+  - `review/m4_probe_d3_<spec>.jpg`: the source stages, D2's best, every output;
+  - `review/m4_probe_d3_<spec>_dark.jpg`: every dark-skinned face.
+- **Scripts:**
+  - `blender/m4_crowd_take.py` (`--what clean`: `render_clean`);
+  - `scripts/m4/probe_d3.py` (source, gen, measure, haze, sheets).
+- **Config:** `crowd.probe_d3`; seeds `m4_probe_d3` [57, 58].
+
+### Open questions (part D3)
+
+66. **At denoise 0.92 the colour source barely matters; the seed decides who people are.**
+    - Holding tone needs a lower denoise. At 0.85 it holds, but the image smears.
+    - Or it needs a per-person hold: each person's skin region at a lower value in the map, e.g. 0.6, which keeps
+      tone but may bring back the render's look on faces. Untested.
+    - Both trade the photograph against the people. One short round could try the per-person skin hold. Or does the
+      human now choose between per-person generation and decisions 56's option 1 (or its third choice: this method
+      for the room and the near floor, the far rows soft)?
+67. **The hall:** E1H at 4× gives a photographic stage end with our arch, screen and lights. Worth keeping for any
+    route that uses generated wides.
+68. **Identity across keys:** with the previous key as a reference image, the near people keep their look 16 frames
+    on; without it, half become other people.
+    - So a key chain (each key referencing the one before) is the route to video identity.
+    - The first key's skin tones still have to be right, which question 66 hasn't solved.
+    - The waxy face (E06a's follow) is a risk to watch.

@@ -201,3 +201,20 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - on the hazy `balcony_28` tiles, still lightened about half the dark-skinned dancers.
 - **With the landmarks held in the init and a map (E1H):** kept the screen and the arch's bulb columns; the far crowd
   under them was redrawn with light-skinned faces where Blender's are dark.
+
+## 19. 2026-11-28 — M4: the packed floor, a clean colour source, held landmarks and a reference across keys (production log 54)
+
+- **FLUX.2 [dev] under the depth control, from a clean colour source** (no haze, each person's skin painted with
+  their own tone, blurred) at denoise 0.92:
+  - drew nearly the same pictures as from D2's hazy source on the same seed;
+  - tone held for the near, lit dancers on one seed of two;
+  - on the other seed, two near-middle dark-skinned dancers were drawn as light-skinned men;
+  - on the hazy balcony and the 4× far rows, about half the dark-skinned dancers were drawn light-skinned, which ones
+    depending on the seed.
+- **With the landmarks held (E1H):** drew our hall's arch, screen and string lights photographically.
+- **At denoise 0.85:** tone held better (no dark-skinned face flagged on the balcony after the haze), but a smeared,
+  soft image.
+- **At 1736 with the 1720 output as a reference image,** FLUX kept every near person's sex, age, hair, clothes and tone
+  16 frames on. One dark-skinned man's face (E06a's follow) came out waxy and lumpy.
+- **At 1736 without the reference,** 5–6 of the 10 near people became different people, with sex and skin tone
+  changing.
