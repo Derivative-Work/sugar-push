@@ -1615,5 +1615,202 @@
       ],
       "_readable": "the mixed-role couples counted as readable in this view (decisions 44): W05a a woman leading a man, W04a two men"
     }
+  },
+  "gate": {
+    "_what": "part G (decisions 66): the M4 gate's reel (scripts/m4_review.py --gate): the takes the human chooses on, in year order, each with its shot's draft audio and short captions; a title card first. The skin lines come from renders/m4/checks/skin/summary.json (scripts/m4/gate_check.py) with skin_eye's verdict by eye; the hand lines from renders/m4/checks/<take>.json (scripts/m4/hand_check.py).",
+    "title": "Sugar Push, M4 gate: the look test",
+    "title_s": 3.0,
+    "floor_note": "made on the 7-couple floor; redone on the full floor at M5",
+    "skin_eye": {
+      "_what": "the eye's verdict on each take's flagged faces and the faces under the bar (part G): 'unchanged' (no one's skin tone changes; the flags measured hair, another dancer or an arm over the face, or a light-skinned face lit differently), or 'fails' with who (a confirmed change: then the caption reads 'fails the skin check: <who>')",
+      "S2.2_b_s41": {
+        "verdict": "unchanged",
+        "why": "another dancer over the face"
+      },
+      "S6.3_b_s41": {
+        "verdict": "unchanged",
+        "why": "her hair from behind, others in the way, a lit face"
+      },
+      "S6.3_dial2_2015": {
+        "verdict": "unchanged",
+        "why": "her hair over the face behind her"
+      },
+      "S6.3_dial2_2019-2025": {
+        "verdict": "unchanged",
+        "why": "hair, the drift's new faces, lit faces"
+      },
+      "S6.3_dial2_2025": {
+        "verdict": "unchanged",
+        "why": "hair, the drift's new faces, lit faces"
+      },
+      "S6.3_dial2_2026_melt": {
+        "verdict": "unchanged",
+        "why": "hair, others in the way, lit faces"
+      },
+      "S6.3_staged_v3_held": {
+        "verdict": "unchanged",
+        "why": "her hair and others over the faces"
+      },
+      "S6.3_staged_v3_melt": {
+        "verdict": "unchanged",
+        "why": "the clone's face lit, her hair"
+      },
+      "S8.4_v3_T3_mids": {
+        "verdict": "unchanged",
+        "why": "faces at the frame's edge, others in the way"
+      }
+    },
+    "segments": [
+      {
+        "id": "S1.2",
+        "kind": "single",
+        "year": "2015",
+        "panels": [
+          [
+            "renders/m4/crowd/take_f/take_f.mp4",
+            "S1.2's stand-in: Blender, take_f"
+          ]
+        ],
+        "lines": [
+          "S1.2, 2015: the packed floor from the balcony (the stand-in)",
+          "Blender render: balcony_28b, 28 mm f/1.4, part C's look and grain"
+        ],
+        "checks": [
+          "no generated pixels: the hands and skin are Blender's own"
+        ],
+        "floor_note": false
+      },
+      {
+        "id": "S2.2",
+        "kind": "pair",
+        "year": "2015",
+        "shot": "S2.2",
+        "panels": [
+          [
+            "renders/m4/shots/S2.2/final",
+            "(a) Blender final look"
+          ],
+          [
+            "renders/m4/shots/S2.2/b_s41.mp4",
+            "(b) depth guide + IC-LoRA, seed 41"
+          ]
+        ],
+        "lines": [
+          "S2.2, 2015: route (a) and route (b) b_s41",
+          "(b): depth guide 1.0, IC-LoRA 1.0, the Follow's reference, first and last frames 1.0"
+        ],
+        "hand": "S2.2_b_s41",
+        "skin": "S2.2_b_s41"
+      },
+      {
+        "id": "S6.3",
+        "kind": "single",
+        "year": "2025",
+        "shot": "S6.3",
+        "panels": [
+          [
+            "renders/m4/shots/S6.3/b_s41.mp4",
+            "(b) b_s41"
+          ]
+        ],
+        "lines": [
+          "S6.3, 2025: route (b) b_s41",
+          "depth guide 0.7, 0.45 off her, first frame 0.85, last 0.6 (the lead swapped)"
+        ],
+        "hand": "S6.3_b_s41",
+        "skin": "S6.3_b_s41"
+      },
+      {
+        "id": "dial",
+        "kind": "sequence",
+        "year": "2015-2026",
+        "shot": "S6.3",
+        "steps": [
+          {
+            "src": "renders/m4/dial_v2/S6.3_2015_s41.mp4",
+            "lines": [
+              "S6.3, dial v2, step 1 of 4: 2015",
+              "guide 1.0, off her 1.0, IC 1.0 (v1's take)"
+            ],
+            "hand": "S6.3_dial1_2015",
+            "skin": "S6.3_dial2_2015"
+          },
+          {
+            "src": "renders/m4/dial_v2/S6.3_2019-2025_s41.mp4",
+            "lines": [
+              "S6.3, dial v2, step 2 of 4: 2019-2025",
+              "guide 0.7, off her 0.4, IC 1.0"
+            ],
+            "hand": "S6.3_dial2_2019-2025",
+            "skin": "S6.3_dial2_2019-2025"
+          },
+          {
+            "src": "renders/m4/dial_v2/S6.3_2025_s41.mp4",
+            "lines": [
+              "S6.3, dial v2, step 3 of 4: 2025",
+              "guide 0.45, off her 0.2, IC 0.8, the lead swapped"
+            ],
+            "hand": "S6.3_dial2_2025",
+            "skin": "S6.3_dial2_2025",
+            "hand_fail": "hand check: fails, her hold breaks at 1481-1492 (decisions 42: not the arc's 2025 step)"
+          },
+          {
+            "src": "renders/m4/dial_v2/S6.3_2026_melt_s41.mp4",
+            "lines": [
+              "S6.3, dial v2, step 4 of 4: 2026 melt",
+              "guide 0.25, off her 0.05, IC 0.6, the last frame cloned"
+            ],
+            "hand": "S6.3_dial2_2026_melt",
+            "skin": "S6.3_dial2_2026_melt"
+          }
+        ]
+      },
+      {
+        "id": "S6.3_staged",
+        "kind": "pair",
+        "year": "2025",
+        "shot": "S6.3",
+        "panels": [
+          [
+            "renders/m4/staged/S6.3_v3/b_held_heads_v3_s41.mp4",
+            "staged v3, held"
+          ],
+          [
+            "renders/m4/staged/S6.3_v3/b_melt_heads_v3_s41.mp4",
+            "staged v3, melt"
+          ]
+        ],
+        "lines": [
+          "S6.3, staged in Blender (clones, fused hands, warping floor): v3 held | melt",
+          "held: guide 1.0, IC 1.0 | melt: guide 0.6, 0.4 off her, IC 0.6; the clones' heads restyled"
+        ],
+        "hand": [
+          "S6.3_staged_v3_held",
+          "S6.3_staged_v3_melt"
+        ],
+        "skin": [
+          "S6.3_staged_v3_held",
+          "S6.3_staged_v3_melt"
+        ]
+      },
+      {
+        "id": "S8.4",
+        "kind": "single",
+        "year": "2026",
+        "shot": "S8.4",
+        "panels": [
+          [
+            "renders/m4/staged/S8.4/b_held_v3_mids_s41.mp4",
+            "staged, held, T3"
+          ]
+        ],
+        "lines": [
+          "S8.4, 2026: staged, held, T3",
+          "depth guide 1.0 with mid-turn keys (1740 Blender at 0.6, 1756 restyled at 0.8)"
+        ],
+        "hand": "S8.4_v3_T3_mids",
+        "skin": "S8.4_v3_T3_mids"
+      }
+    ]
   }
 }

@@ -5,8 +5,10 @@
 - the dial: its four settings in a row (480x264 each), with the dial shot's audio -> renders/m4/review/dial.mp4;
 - a contact sheet: the Follow's reference takes; per shot, three frames of each route; the dial at its middle frame
   -> review/m4_look.jpg (in git, as the M3 sheets).
+- the M4 gate's reel (--gate, part G): the takes the human chooses on in year order, each with its draft audio and
+  captions -> renders/m4/review/m4_gate.mp4, review/m4_gate.jpg.
 A missing take shows as a grey panel named "missing". Usage: .venv/bin/python -I scripts/m4_review.py [--b-seed 41]
-[--c-still 41] [--dry-run] (--dry-run prints the ffmpeg commands and writes nothing)
+[--c-still 41] [--dry-run] [--gate] (--dry-run prints the ffmpeg commands and writes nothing)
 """
 import argparse
 import json
@@ -343,6 +345,174 @@ def staged3(dry):
     print("->", OUT / "review" / "staged_v3_crops.jpg", "and review/m4_staged_v3.jpg")
 
 
+def gate_checks(seg_or_step):
+    """The check lines for a gate segment (or a dial step): the hand check's verdict per take (renders/m4/checks/<take>.json)
+    and the skin check's (renders/m4/checks/skin/summary.json, with config gate.skin_eye's verdict by eye)."""
+    G = CFG["gate"]
+    if "checks" in seg_or_step:
+        return list(seg_or_step["checks"])
+    hands = seg_or_step["hand"] if isinstance(seg_or_step["hand"], list) else [seg_or_step["hand"]]
+    skins = seg_or_step["skin"] if isinstance(seg_or_step["skin"], list) else [seg_or_step["skin"]]
+    hv = [json.loads((OUT / "checks" / f"{h}.json").read_text())["verdict"] for h in hands]
+    if all(v == "agrees" for v in hv):
+        hand = "hand check: passes"
+    else:
+        hand = seg_or_step.get("hand_fail") or "hand check: fails"
+    SM = json.loads((OUT / "checks" / "skin" / "summary.json").read_text())
+    nf = sum(len(SM[k]["flagged"]) for k in skins)
+    nm = sum(SM[k]["faces_measured"] for k in skins)
+    eye = [G["skin_eye"][k] for k in skins]
+    fails = [w for e in eye if e["verdict"] == "fails" for w in e.get("who", [])]
+    if fails:
+        skin = "fails the skin check: " + ", ".join(fails)
+    elif nf:
+        skin = f"skin check: passes by eye ({nf} of {nm} faces flagged: {eye[0]['why']}; no skin tone changed)"
+    else:
+        skin = f"skin check: passes (none flagged of {nm} faces)"
+    return [hand, skin]
+
+
+def gate_segment(lines, checks, panels, n, t0, out, floor_note, dry):
+    """One reel segment at 1280x704: one panel full frame, or two side by side at 640x352 in the middle band; the
+    captions (shot and year, route and settings) at the top, the checks and the floor at the bottom; the draft audio
+    from t0 for n frames."""
+    args, filt = [], []
+    k = len(panels)
+    for i, (src, start, label) in enumerate(panels):
+        a, ok = panel_inputs(ROOT / src if not Path(src).is_absolute() else src, n, start)
+        args += a
+        if k == 1:
+            filt.append(f"[{i}:v]fps={FPS},scale=1280:704,trim=end_frame={n},setpts=PTS-STARTPTS[p{i}]")
+        else:
+            filt.append(f"[{i}:v]fps={FPS},scale=640:352,trim=end_frame={n},setpts=PTS-STARTPTS,"
+                        f"drawtext=fontfile={FONT}:expansion=none:text='{esc(label)}':x=8:y=6:fontsize=16:"
+                        f"fontcolor=white:box=1:boxcolor=black@0.55[p{i}]")
+    if k == 1:
+        filt.append("[p0]copy[base]")
+    else:
+        filt.append(f"color=c=black:s=1280x704:r={FPS}:d={n / FPS:.3f}[bg];[p0][p1]hstack=inputs=2[row];"
+                    "[bg][row]overlay=0:176:shortest=1[base]")
+    dt = []
+    y = 10
+    for j, t in enumerate(lines):
+        fs = 24 if j == 0 else 18
+        dt.append(f"drawtext=fontfile={FONT}:expansion=none:text='{esc(t)}':x=14:y={y}:fontsize={fs}:fontcolor=white:"
+                  f"box=1:boxcolor=black@0.6:boxborderw=5")
+        y += fs + 14
+    bottom = list(checks) + ([CFG["gate"]["floor_note"]] if floor_note else [])
+    y = 704 - 14 - len(bottom) * 32
+    for t in bottom:
+        col = "0xff8080" if t.startswith("fails") or "fails" in t.split(":")[0] or t.startswith("hand check: fails") else "white"
+        dt.append(f"drawtext=fontfile={FONT}:expansion=none:text='{esc(t)}':x=14:y={y}:fontsize=18:fontcolor={col}:"
+                  f"box=1:boxcolor=black@0.6:boxborderw=5")
+        y += 32
+    filt.append("[base]" + ",".join(dt) + "[v]")
+    # exactly n frames and n / FPS of audio (sample-exact), so the parts join without drift
+    filt.append(f"[{k}:a]atrim=duration={n / FPS:.6f},asetpts=PTS-STARTPTS[a]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *args, "-ss", f"{t0:.3f}", "-i", str(AUDIO),
+           "-filter_complex", ";".join(filt), "-map", "[v]", "-map", "[a]", "-frames:v", str(n), "-c:v", "libx264",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+           str(out)]
+    if dry:
+        print(" ".join(cmd))
+        return
+    subprocess.run(cmd, check=True)
+
+
+def grab_at(src, k):
+    """Frame k of a video by seeking to its time (the concatenated reel: select's frame count misreads it)."""
+    import io
+    from PIL import Image
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{(k + 0.5) / FPS:.4f}", "-i", str(src), "-frames:v", "1",
+                        "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
+    return Image.open(io.BytesIO(r.stdout)).convert("RGB") if r.returncode == 0 and r.stdout else None
+
+
+def gate(dry):
+    """Part G (decisions 66): the M4 gate's reel, one video in year order (config gate.segments): a title card, then
+    S1.2's stand-in, S2.2's routes (a) | (b), S6.3 route (b), dial v2's four steps one after another, S6.3 staged v3
+    held | melt and S8.4 T3, each with its shot's draft audio and its captions (the route and settings, the hand and
+    skin checks, the 7-couple floor note) -> renders/m4/review/m4_gate.mp4; three frames of each segment (one per dial
+    step) -> review/m4_gate.jpg."""
+    from PIL import Image, ImageDraw, ImageFont
+    G = CFG["gate"]
+    tmp = OUT / "review" / "gate_parts"
+    tmp.mkdir(parents=True, exist_ok=True)
+    parts, marks = [], []          # marks: (label, first frame in the reel, n) for the sheet
+    tn = int(round(G["title_s"] * FPS))
+    title = tmp / "00_title.mp4"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=black:s=1280x704:r={FPS}:d={G['title_s']}",
+           "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex",
+           f"[0:v]drawtext=fontfile={FONT}:expansion=none:text='{esc(G['title'])}':x=(w-tw)/2:y=(h-th)/2:fontsize=44:"
+           f"fontcolor=white[v];[1:a]atrim=duration={tn / FPS:.6f}[a]", "-map", "[v]", "-map", "[a]", "-frames:v", str(tn),
+           "-c:v", "libx264", "-crf", "18",
+           "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(title)]
+    if dry:
+        print(" ".join(cmd))
+    else:
+        subprocess.run(cmd, check=True)
+    parts.append(title)
+    pos = tn
+    take_f_win = json.loads((ROOT / "renders" / "m4" / "crowd" / "take_f" / "layout.json").read_text())["window"]
+    for i, sg in enumerate(G["segments"], 1):
+        if sg["id"] == "S1.2":
+            n, t0 = len(take_f_win["chorus"]), take_f_win["s0"] / FPS
+        else:
+            S = CFG["shots"][sg["shot"]]
+            n, t0 = S["song_frames"][1] - S["song_frames"][0], S["song"][0]
+        start = (lambda src: CFG["shots"][sg["shot"]]["window"][0] if (ROOT / src).is_dir() else None)
+        if sg["kind"] == "sequence":
+            for j, stp in enumerate(sg["steps"], 1):
+                out = tmp / f"{i:02d}_{sg['id']}_{j}.mp4"
+                gate_segment(stp["lines"], gate_checks(stp), [(stp["src"], None, "")], n, t0, out, True, dry)
+                parts.append(out)
+                marks.append((stp["lines"][0], pos, n))
+                pos += n
+            continue
+        out = tmp / f"{i:02d}_{sg['id']}.mp4"
+        panels = [(src, start(src), lab) for src, lab in sg["panels"]]
+        gate_segment(sg["lines"], gate_checks(sg), panels, n, t0, out, sg.get("floor_note", True), dry)
+        parts.append(out)
+        marks.append((sg["lines"][0], pos, n))
+        pos += n
+    lst = tmp / "list.txt"
+    reel = OUT / "review" / "m4_gate.mp4"
+    if dry:
+        print("concat", [p.name for p in parts], "->", reel)
+        return
+    lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    "-movflags", "+faststart", str(reel)], check=True)
+    print("->", reel.relative_to(ROOT), f"{pos} frames, {pos / FPS:.2f} s")
+    # the contact sheet: three frames of each segment (first, middle, last; one per dial step, its middle)
+    f = ImageFont.truetype(FONT, 15)
+    tw, th = 480, 264
+    rows, dial = [], []
+    for lab, p0, n in marks:
+        if "dial v2" in lab:
+            dial.append((lab.split(": ", 1)[1], p0 + n // 2))
+            continue
+        rows.append((lab, [(f"reel frame {p0 + k}", p0 + k) for k in (0, n // 2, n - 1)]))
+    if dial:
+        di = next(i for i, (lab, _) in enumerate(rows) if lab.startswith("S6.3, 2025: route (b)")) + 1
+        rows.insert(di, ("S6.3, dial v2: each step at its middle frame", dial))
+    cols = max(len(r[1]) for r in rows)
+    im = Image.new("RGB", (tw * cols, (th + 22) * len(rows)), (20, 20, 20))
+    d = ImageDraw.Draw(im)
+    for r, (lab, cells) in enumerate(rows):
+        y = r * (th + 22)
+        d.text((6, y + 3), lab, fill=(235, 235, 235), font=f)
+        for c, (cl, k) in enumerate(cells):
+            fr = grab_at(reel, k)
+            if fr is None:
+                continue
+            im.paste(fr.resize((tw, th), Image.LANCZOS), (c * tw, y + 22))
+            d.text((c * tw + tw - 150, y + 24), cl, fill=(255, 225, 120), font=f)
+    out = ROOT / "review" / "m4_gate.jpg"
+    im.save(out, quality=86)
+    print("->", out.relative_to(ROOT), f"{out.stat().st_size / 1e6:.2f} MB")
+
+
 def refs_sheet(path):
     """The Follow's reference takes side by side at 384x576, each with its seed, for the pick
     -> renders/m4/review/follow_refs.jpg."""
@@ -370,6 +540,7 @@ def main():
     ap.add_argument("--dial2", action="store_true", help="only dial v2's row and frames")
     ap.add_argument("--staged", action="store_true", help="only the staged artifacts' review (decisions 37)")
     ap.add_argument("--staged3", action="store_true", help="only the staged second pass's review (decisions 38)")
+    ap.add_argument("--gate", action="store_true", help="only the M4 gate's reel and its sheet (part G, decisions 66)")
     ap.add_argument("--no-check", action="store_true", help="skip the hand and facing check (scripts/m4/hand_check.py)")
     a = ap.parse_args()
     if not a.no_check and not a.dry_run and not a.refs:
@@ -379,6 +550,9 @@ def main():
         _s.path.insert(0, str(ROOT / "scripts" / "m4"))
         import hand_check
         hand_check.run(quiet=False)
+    if a.gate:
+        gate(a.dry_run)
+        return
     if a.staged3:
         staged3(a.dry_run)
         return

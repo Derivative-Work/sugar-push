@@ -15,7 +15,7 @@ shot camera); the joints don't move (the solve and its check are m4_shots.setup'
 - warping floor (`--floor`): the dance floor's top as a fine grid with the floor's own (world-coordinate) material,
   displaced only downward (up to staged.floor.depth_m), concentric ripples spreading slowly from a moving centre, the
   amplitude ramped in over the window; so no foot sinks through it.
-Passes as m4_shots (depth, mask, final) into renders/m4/staged/<shot>/.
+Passes as m4_shots (depth, mask, final; skin, the skin check's ID render, part G) into renders/m4/staged/<shot>/.
 Usage: blender -b --factory-startup --python blender/m4_stage.py -- --shot S8.4 [--what depth,mask,final]
        [--frames a-b] [--dry] [--save] [--settings-only] [--no-clones] [--no-hands] [--no-floor] [--follow-face own]
 """
@@ -579,13 +579,14 @@ def main():
         fr = MS.frames_arg(st, a.frames)
         what = a.what.split(",")
         for k, fn in (("depth", lambda: MS.do_depth(st, fr)), ("mask", lambda: MS.do_mask(st, fr)),
-                      ("final", lambda: MS.do_final(st, fr, a.samples))):
+                      ("final", lambda: MS.do_final(st, fr, a.samples)), ("skin", lambda: MS.do_skin(st, fr))):
             if k in what:
                 t = time.time()
                 T[f"{k}_s"] = fn()
                 print(f"M4STAGE {k}: {time.time() - t:.1f} s", flush=True)
         T["frames"] = [fr[0], fr[-1]]
-    tag = "dry" if a.dry else "settings" if a.settings_only else (a.frames or "all")
+    # a skin-only run (part G: the clones' skin IDs) keeps the build's own report (blender_all.json) as it is
+    tag = "dry" if a.dry else "settings" if a.settings_only else "skin" if a.what == "skin" else (a.frames or "all")
     (st["sd"] / f"blender_{tag}.json").write_text(json.dumps(T, indent=1, default=str))
     print("M4STAGE done", json.dumps(T, default=str)[:3000], flush=True)
 

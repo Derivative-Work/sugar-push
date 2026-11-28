@@ -917,12 +917,13 @@ def job_look(a):
     print("->", p.relative_to(ROOT))
 
 
-def skin_ids(f, sub="skin"):
+def skin_ids(f, sub="skin", base=None):
     """The skin render's person map at frame f (0 where no one's skin shows) and its codes; sub "people_ids": the
-    whole-person render's."""
+    whole-person render's. base: the folder holding sub (default the take's, TD; part G: a shot's)."""
     from PIL import Image
-    M = json.loads((TD / sub / ("ids.json" if sub == "people_ids" else "skin.json")).read_text())
-    im = np.asarray(Image.open(TD / sub / f"{f:04d}.png").convert("RGB")).astype(np.int16)
+    base = TD if base is None else base
+    M = json.loads((base / sub / ("ids.json" if sub == "people_ids" else "skin.json")).read_text())
+    im = np.asarray(Image.open(base / sub / f"{f:04d}.png").convert("RGB")).astype(np.int16)
     ids = np.zeros(im.shape[:2], np.int32)
     q = im // 16                                   # the codes sit mid-step on a 16-level grid
     near = (np.abs(im - (q * 16 + 8)).max(-1) <= 3) & (im.max(-1) >= 4)
@@ -934,7 +935,15 @@ def skin_ids(f, sub="skin"):
 
 
 def job_skincheck(a):
-    """decisions 50's standing skin-tone check, on the Blender ID render of everyone's visible skin
+    """decisions 50's standing skin-tone check on the take b_s<seed> (see skincheck)."""
+    _, fr = window()
+    skincheck(TD / f"b_s{a.seed}{VAR}.mp4", TD / "final", TD, fr, TD / f"skincheck_s{a.seed}{VAR}", f"b_s{a.seed}{VAR}")
+
+
+def skincheck(take, final, base, fr, out_stem, name):
+    """decisions 50's standing skin-tone check of a take (an MP4 whose frame k is the Blender frame fr[k]) against
+    its own Blender frames (final/<frame>.png), with base/skin (the ID render) for who is where; part G generalised it
+    from the crowd take to any shot (its take, its Blender frames, its skin render). The check: on the Blender ID render of everyone's visible skin
     (blender/m4_crowd_take.py --what skin: the body mesh's skin with whatever is in front of it, every 4th frame).
     For every person at least skincheck.min_px tall (their bones' box): the face (skin in a disc 13 cm round the
     head bone's middle, less their own forearms and hands; at least skincheck.min_face_px pixels, so the face is big
@@ -946,14 +955,13 @@ def job_skincheck(a):
     light every dark face reads near -85 degrees, so it can't tell them apart). A person is flagged on the face: a
     median shift of at least skincheck.median_stops and skincheck.dL L* over at least skincheck.min_samples samples,
     or at least both on skincheck.run consecutive samples the same way. The arms are reported, not flagged (fast
-    hands smear, and a smear isn't a skin tone). -> skincheck_s<seed>.json, skincheck_s<seed>.jpg (flagged faces,
+    hands smear, and a smear isn't a skin tone). -> <out_stem>.json, <out_stem>.jpg (flagged faces,
     Blender | take, their three largest shifts; with none flagged, the six largest)."""
     import cv2
     from PIL import Image, ImageDraw, ImageFont
     SK = TK["skincheck"]
-    _, fr = window()
-    tf = frames_of(TD / f"b_s{a.seed}{VAR}.mp4", len(fr))
-    M = json.loads((TD / "skin" / "skin.json").read_text())
+    tf = frames_of(take, len(fr))
+    M = json.loads((base / "skin" / "skin.json").read_text())
     ker = np.ones((2 * SK["erode_px"] + 1,) * 2, np.uint8)
     lab = lambda x: cv2.cvtColor(x.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     Y = lambda L: ((L + 16) / 116) ** 3 if L > 8 else L / 903.3
@@ -963,8 +971,8 @@ def job_skincheck(a):
     for fs in sorted([k for k in M["frames"]], key=int):
         f = int(fs)
         k = fr.index(f)
-        ids, _ = skin_ids(f)
-        Lb = lab(np.asarray(Image.open(TD / "final" / f"{f:04d}.png").convert("RGB")))
+        ids, _ = skin_ids(f, base=base)
+        Lb = lab(np.asarray(Image.open(final / f"{f:04d}.png").convert("RGB")))
         Lt = lab(tf[k])
         H_, W_ = ids.shape
         for i in np.unique(ids):
@@ -1035,18 +1043,19 @@ def job_skincheck(a):
             flagged.append(who)
     flagged.sort(key=lambda w: -abs(people[w]["face"]["median_stops"]))
     faces = [w for w in people if "face" in people[w]]
-    res = {"take": f"b_s{a.seed}{VAR}", "dir": str(TD.relative_to(ROOT)),
+    res = {"take": name, "take_path": str(take.relative_to(ROOT)), "blender": str(final.relative_to(ROOT)),
+           "dir": str(base.relative_to(ROOT)),
            "settings": {k: v for k, v in SK.items()}, "people_measured": len(people), "faces_measured": len(faces),
            "frame_offsets_stops": {str(k): round(v, 2) for k, v in off.items()}, "flagged": flagged, "people": people,
            "rows": rows}
-    (TD / f"skincheck_s{a.seed}{VAR}.json").write_text(json.dumps(res, indent=1))
+    out_stem.with_name(out_stem.name + ".json").write_text(json.dumps(res, indent=1))   # (a shot's name has a dot)
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 11)
     show = flagged or sorted(faces, key=lambda w: -abs(people[w]["face"]["median_stops"]))[:6]
     T_ = 120
     sheet = Image.new("RGB", (3 * (2 * T_ + 8), 30 + len(show) * (T_ + 30)), (12, 12, 12))
     dr = ImageDraw.Draw(sheet)
-    head = (f"b_s{a.seed}{VAR} skin check: {len(flagged)} flagged of {len(faces)} faces measured" if flagged else
-            f"b_s{a.seed}{VAR} skin check: none flagged of {len(faces)} faces measured; the six largest median shifts")
+    head = (f"{name} skin check: {len(flagged)} flagged of {len(faces)} faces measured" if flagged else
+            f"{name} skin check: none flagged of {len(faces)} faces measured; the six largest median shifts")
     dr.text((4, 3), head, fill=(255, 225, 120), font=font)
     dr.text((4, 16), f"face median >= {SK['median_stops']} stops and {SK['dL']} L* over >= {SK['min_samples']} samples, or both "
                      f"on {SK['run']} running; Blender | take, the largest shifts", fill=(200, 200, 200), font=font)
@@ -1063,15 +1072,16 @@ def job_skincheck(a):
             k = fr.index(r["frame"])
             pad = lambda im: Image.fromarray(np.pad(np.asarray(im), ((200, 200), (200, 200), (0, 0))))
             bb = tuple(v + 200 for v in box)
-            bl = pad(Image.open(TD / "final" / f"{r['frame']:04d}.png").convert("RGB")).crop(bb).resize((T_, T_))
+            bl = pad(Image.open(final / f"{r['frame']:04d}.png").convert("RGB")).crop(bb).resize((T_, T_))
             tk = pad(Image.fromarray(tf[k])).crop(bb).resize((T_, T_))
             x = c * (2 * T_ + 8)
             sheet.paste(bl, (x, y + 14))
             sheet.paste(tk, (x + T_, y + 14))
             dr.text((x + 2, y + 15), f"{r['frame']} {r['rel']:+.1f}", fill=(255, 255, 0), font=font)
-    sheet.save(TD / f"skincheck_s{a.seed}{VAR}.jpg", quality=88)
+    sheet.save(out_stem.with_name(out_stem.name + ".jpg"), quality=88)
     print(json.dumps({"take": res["take"], "faces_measured": len(faces), "flagged": flagged,
                       "flagged_detail": {w: people[w] for w in flagged}}, indent=1))
+    return res
 
 
 def main():

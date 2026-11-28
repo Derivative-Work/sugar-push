@@ -3943,3 +3943,179 @@ pixels), so the skincheck and hand_check don't apply.
     has none near E07a), or more light on the west side of the floor, where W05b is unreadable.
 75. **The west floor is dark** in part C's look (under the balcony's shadow), so a third of the visible floor reads as
     silhouettes. Raise the under-balcony light for the stand-in, or keep it as the look?
+
+## Gate check and reel, part G (decisions 66: the skin check on the gate's earlier takes; the gate reel)
+
+These are the takes the M4 gate rests on, all made before decisions 50's skin check. Each take was checked against its
+own Blender frames, and the reel was built in year order. No model was run, and nothing was fixed.
+
+**Plainly:** none of the nine takes changes anyone's skin tone.
+- **The measure flags 24 faces** across the 9 takes (69 measured), and 14 more sit under the bar but near it.
+- **By eye, every one is the measure, not the skin:**
+  - the Follow seen from behind, whose hair covers the bit of cheek the Blender frame shows;
+  - another dancer, an arm or her hair crossing a face in the take where Blender has the face clear;
+  - the dial's drift putting a new person where a Blender person stood;
+  - a light-skinned face lit more brightly in the take than in Blender's dim render.
+- **The check couldn't test dark skin here.** No dark-skinned person is in view in any of these shots:
+  - the 7-couple class has two (follow1, follow2), with the MakeHuman darkskinned textures;
+  - follow1 is outside every shot's frame;
+  - follow2 is hidden in all three shots (the cleared foreground lanes);
+  - in the staged builds both are clones of the white donors (decisions 37).
+- **The hand check:** dial v2's 2025 step still fails (her hold breaks at 1481–1492; decisions 42), so its reel
+  caption says so. Every other generated take passes.
+- **The reel:** `renders/m4/review/m4_gate.mp4`, 30.4 s.
+
+### The skin ID renders (Blender, from each shot's camera)
+
+- **The pass:** `blender/m4_shots.py --what skin` and `blender/m4_stage.py --what skin`. Both are new passes that call
+  `blender/m4_crowd_take.py`'s `render_skin` (decisions 50's ID render, as part C) with the floor's dancers named.
+  - The render runs every 4th frame of the window, from the shot camera keyed from `camera.npz`.
+  - Its report goes to `blender_skin.json`, so each build's `blender_all.json` stays as it was.
+- **The builds:**
+  - shots S2.2 (2015) and S6.3 (2025): the 7-couple floor as route (a) rendered it;
+  - the staged S6.3 build (`--tag v3`, the build S6.3 staged v3's takes were made on);
+  - the staged S8.4 build (the one T3 was made on), both with the clones.
+- **Each setup's check:** joints 0.0 m from round 23 and camera 0.0 m from `camera.npz`, as the original renders were.
+  The ID overlays line up with each `final/` frame (checked by eye at one frame each).
+- **Left out:** the staged builds ran `--no-hands --no-floor`. The fused hands and the warping floor carry no face.
+  S8.4's final has v2's metaball hands, and the current config builds mesh hands. The arms are only reported, not
+  flagged.
+- **Time:** 41, 29, 35 and 56 s, 1.5–1.6 GB each, two at a time: about 3 Blender-minutes in all.
+
+### The check
+
+- **Generalised:** `scripts/m4/crowd_take.py` `skincheck(take, final, base, frames, out_stem, name)` (any take against
+  any Blender frames and ID render). `job_skincheck` calls it unchanged.
+  - Re-run on b_s50p into the scratchpad, it gives the same rows, people and flags as part B5's
+    `skincheck_s50p.json`.
+  - Its outputs are named `<stem>.json`/`.jpg` (a shot's name has a dot). The first run's outputs were misnamed and
+    overwrote one another; they are in `archive/m4/gate_skin_misnamed/`.
+- **Settings:** decisions 50's own (`crowd.take.skincheck`):
+  - people at least 80 px tall, faces of at least 40 px of skin, every 4th frame;
+  - each face's median L* against Blender's, less the frame's own shift;
+  - flagged at 0.75 stops and 5 L* over at least 6 samples, or on a run of 5.
+- **`scripts/m4/gate_check.py`:**
+  - `check`: the nine takes, `renders/m4/checks/skin/<take>.json/.jpg` and `summary.json`;
+  - `sheets`: per take, a faces sheet, `review/m4_gate_skin_<take>.jpg`. It covers every dark-skinned face in view (none
+    here; the header says where each one is), every flagged face and every face under the bar but near it (0.5 stops and
+    4 L* the same way, or the bar on too few samples). Each is shown at up to six samples, Blender | take, with the shift
+    on each;
+  - `zoom`: the same faces at their four largest shifts in 180 px cells, `renders/m4/checks/skin/zoom_<take>.jpg`, for
+    the eye.
+
+| take | against | faces | flagged (median stops, L*) | under the bar | by eye |
+|---|---|---|---|---|---|
+| S2.2 b_s41 | shots/S2.2/final | 7 | lead5 (+0.30, +3.8; a run of 8 from 581, where another dancer crosses his face in the take) | follow4 | unchanged |
+| S6.3 b_s41 | shots/S6.3/final | 7 | follow3 (−1.71, −22.6: the Follow from behind, her hair over the cheek); lead3 (+1.08, +8.1: the Follow's hair over him early, then his face lit by the bulbs); lead2 (0.00, run 6: the Lead's face swings with the frame's offset) | follow0, follow4 | unchanged |
+| dial v2 2015 | shots/S6.3/final | 7 | follow4 (−1.82, −20.6: behind the Follow's hair in the take) | follow0, lead3 | unchanged |
+| dial v2 2019–2025 | shots/S6.3/final | 7 | follow4 (−1.61, −16.9); follow3 (−1.37, −19.6); lead4 (+0.97, +9.7: the drift puts a new, lit man where lead4's back of the head is); lead2 (+0.92, +10.6: the Lead lit) | follow0 | unchanged |
+| dial v2 2025 | shots/S6.3/final | 7 | follow4 (−1.27, −5.9); lead5 (+0.81, +9.4); follow3 (−0.72, −10.6); lead4 (+0.65, +7.2); lead2 (+0.12, +2.5, run 9) | follow0 | unchanged |
+| dial v2 2026 melt | shots/S6.3/final | 7 | follow3 (−1.32, −18.4); follow4 (−1.01, −12.2); lead2 (+0.33, run 7); lead3 (+0.28, run 6) | follow0, lead5 | unchanged |
+| S6.3 staged v3 held | staged/S6.3_v3/final | 8 | follow4 (−2.49, −26.8: behind the Follow's hair); follow5 (−2.05, −19.3: a clone at the back, another head in front) | follow0, lead4 | unchanged |
+| S6.3 staged v3 melt | staged/S6.3_v3/final | 8 | lead4 (+1.54, +14.6, run 12: the clone's restyled face, lit); follow3 (−0.92, −14.2) | lead3 | unchanged |
+| S8.4 T3 | staged/S8.4/final | 11 | follow6 (−2.31, −13.6); lead6 (−0.84, −7.0): both at the frame's right edge, with others crossing | follow0, lead5 | unchanged |
+
+- **"Unchanged"** means every light-skinned person in Blender is a light-skinned person in the take. The flagged shifts
+  are hair, occluders and light, not tone.
+- **Nothing is "under the bar but drifting".**
+  - follow0 is under the bar in seven takes:
+    - in S6.3 and the dial (−1.3 to −1.9 stops on 4 samples), she is the braided woman with her back to the camera
+      behind the Lead's shoulder, and the Lead's head crosses her in the take;
+    - in the staged held take and S8.4, she is a clone at the back or at the frame's edge.
+  - The others under the bar are the same cases as the flags.
+- **Confirmed: none.** No take fails the skin check.
+- **Why the measure is noisy here:**
+  - these shots are mid two-shots with 5–11 faces a frame, so the frame's own offset (the median face) is weak;
+  - route (b) moves people a little off their Blender places, so the Blender face region often lands on hair or a
+    passing arm in the take (question 78).
+
+### The reel (`scripts/m4_review.py --gate`; config `gate`)
+
+- **Order:**
+  1. a 3 s title card ("Sugar Push, M4 gate: the look test");
+  2. S1.2's stand-in (take_f, 121 frames);
+  3. S2.2, route (a) | route (b) b_s41 (99 frames);
+  4. S6.3 route (b) b_s41 (80);
+  5. dial v2's four steps one after another (4 × 80);
+  6. S6.3 staged v3 held | melt (80);
+  7. S8.4 T3 (122).
+  - Total: 912 frames, 30.4 s, 1280×704, 30 fps.
+- **Audio:** each segment has its shot's own draft audio, from the shot's song time (S1.2 from its clip's s0, 5.47 s).
+  The dial's steps each replay S6.3's. The title card is silent.
+  - Each part is cut to exactly its frames and its audio to the same length (sample-exact), so the joins don't drift.
+    A first build lost a frame on S1.2 (cut at the audio's end); it is in `archive/m4/gate_reel_v0/`.
+- **Captions:**
+  - at the top: the shot and its year, then the route and its settings;
+  - at the bottom: the hand check, the skin check and "made on the 7-couple floor; redone on the full floor at M5"
+    (every segment but S1.2).
+  - The hand line reads each take's `renders/m4/checks/<take>.json`:
+    - dial v2's 2015 step is v1's take (`S6.3_dial1_2015`);
+    - the 2025 step is captioned in red: "hand check: fails, her hold breaks at 1481-1492 (decisions 42: not the arc's
+      2025 step)".
+  - The skin line reads `summary.json` with config `gate.skin_eye`'s verdict by eye: "skin check: passes by eye (N of M
+    faces flagged: <why>; no skin tone changed)". A confirmed failure would read "fails the skin check: <who>".
+  - S1.2 reads "no generated pixels: the hands and skin are Blender's own".
+- **The dial, "in a row":** I read it as one after another, each step full size with its own caption and the audio
+  replayed. The side-by-side row is `renders/m4/review/dial_v2.mp4` (question 79).
+- **The contact sheet:** `review/m4_gate.jpg` (0.54 MB): three frames of each segment (first, middle, last), and the
+  dial as one frame per step at its middle. The frames are grabbed from the reel by time; select's frame count misread
+  the concatenated file.
+- **Checked:**
+  - each part's frames and audio length;
+  - the reel's 912 frames;
+  - each segment's audio level (−14 to −20 dB mean; the title silent);
+  - the order and captions at full size by eye.
+- **The standing hand check** ran first, as `m4_review.py` does. Every take was read back from its CSV; none was
+  re-estimated.
+
+### Commands
+
+```
+blender -b --factory-startup -t 4 --python blender/m4_shots.py -- --shot S2.2 --what skin    # and S6.3
+blender -b --factory-startup -t 4 --python blender/m4_stage.py -- --shot S6.3 --tag v3 --what skin --no-hands --no-floor
+blender -b --factory-startup -t 4 --python blender/m4_stage.py -- --shot S8.4 --what skin --no-hands --no-floor
+.venv/bin/python -I scripts/m4/gate_check.py check
+.venv/bin/python -I scripts/m4/gate_check.py sheets
+.venv/bin/python -I scripts/m4/gate_check.py zoom
+.venv/bin/python -I scripts/m4_review.py --gate
+```
+
+### For `ai_changes`
+
+- Nothing generated: no model ran in this part. The takes are checked as they were.
+
+### Outputs
+
+- **The reel:** `renders/m4/review/m4_gate.mp4` (30.4 s), its parts in `renders/m4/review/gate_parts/`, and the
+  sheet `review/m4_gate.jpg`.
+- **The skin check:**
+  - `renders/m4/checks/skin/` (`<take>.json/.jpg`, `summary.json`, `faces_<take>.jpg`, `zoom_<take>.jpg`);
+  - `review/m4_gate_skin_<take>.jpg`, nine sheets of 0.14–0.31 MB.
+- **ID renders:** `renders/m4/shots/{S2.2,S6.3}/skin/`, `renders/m4/staged/{S6.3_v3,S8.4}/skin/`, each with
+  `blender_skin.json`. Logs are in `renders/m4/logs/gate_skin_*.log`.
+- **Scripts:**
+  - `scripts/m4/gate_check.py` (new);
+  - `scripts/m4/crowd_take.py` (`skincheck`, `skin_ids(base=)`);
+  - `scripts/m4_review.py` (`gate`, `gate_segment`, `gate_checks`, `grab_at`, `--gate`);
+  - `blender/m4_shots.py` (`do_skin`, the skin pass);
+  - `blender/m4_stage.py` (the skin pass).
+- **Config:** `gate` (segments, captions, `skin_eye`).
+- **Archived:**
+  - `archive/m4/gate_skin_misnamed/` (the first run's overwritten outputs);
+  - `archive/m4/gate_reel_v0/` (the reel one frame short, and its sheet grabbed by frame count).
+
+### Open questions (part G)
+
+76. **Dial v2's 2025 step fails the hand check** (decisions 42 kept it as the faces' drift reference only). It's in the
+    reel because the brief lists the four steps, captioned as failing. Keep it there so the human sees the dial whole,
+    or drop it from the reel?
+77. **No dark-skinned person is in view in any of the gate's 7-couple takes**, so their skin check passes without
+    testing the failure it was made for (part B4's lightened dark skin). The packed floor's casting is diverse; the
+    class's framing isn't. Should M5's shots on the full floor be framed so dark-skinned dancers are near the camera
+    in each year, both for the cast's own sake and so the check is tested where it matters?
+78. **The measure on mid shots:** 24 flags, none real. They come from hair, occluders, the drift's new people and
+    lighting, with only 5–11 faces a frame to set the frame's offset. For M5, measure the take's own face (detected in
+    the take and matched to the Blender person by place) instead of Blender's face region? Or require the region to be
+    skin in the take too? Until then, the eye is the judge on every flag.
+79. **The dial in the reel** plays its four steps one after another, full size. If "in a row" meant side by side, the
+    row exists as `renders/m4/review/dial_v2.mp4`, or the reel can take a 2×2 grid.

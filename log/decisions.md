@@ -1466,3 +1466,30 @@ Production log 58.
   - S8.4 T3.
   The packed floor came later than these takes: S2.2, S6.3 and S8.4 were made on the 7-couple floor and are redone on
   the full floor at M5.
+
+## 67. 2026-11-28 — The M4 gate goes to the human; dark skin in view in every shot from M5 (agent, from production log 59; for the M4 gate)
+
+Production log 59.
+- **The gate's takes pass the skin check,** with no skin tone changed. But the check could not test dark skin: no
+  dark-skinned dancer is in view in S2.2, S6.3 or S8.4 (open question 77).
+  - **From M5, every shot with dancers keeps at least one dark-skinned dancer in view,** staged or framed for it, so
+    the screen shows a mixed floor and the check is tested.
+  - **Put to the human: recast the class (7 couples) more mixed, leads included.** Only two of its 14 dancers are
+    dark-skinned, and every lead seen so far is white. It's a dressing change through m4_stage's transfer, and the
+    dance doesn't change. **Recommended.**
+- **Dial v2's 2025 step** stays in the reel, captioned as failing the hand check (open question 76). It is decisions
+  42's reference for how far the faces drift at that setting, not the arc's 2025 step. That step is remade at M5 with
+  the hold kept.
+- **The measure on mid shots** (open question 78): at M5, the faces' offset is taken against the take's own nearby
+  faces rather than the whole frame, and faces covered in the take are skipped. The by-eye pass stays.
+- **The dial in the reel** plays one step after another (open question 79). The side-by-side version is
+  `renders/m4/review/dial_v2.mp4`.
+- **The M4 gate goes to the human now,** with the reel (`renders/m4/review/m4_gate.mp4`) and the choices still open:
+  - the route;
+  - the artifact arc;
+  - the stand-in;
+  - one clone face or two;
+  - the white donors;
+  - the class's casting;
+  - the tuck turn's timing (open question 47);
+  - the Follow's reference (s42).

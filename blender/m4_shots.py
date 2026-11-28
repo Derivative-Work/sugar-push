@@ -12,10 +12,12 @@ shot camera scripts/m4_camera.py computed (renders/m4/shots/<shot>/camera.npz, k
   the hall in it, haze off. -> guides/depth/<frame>.png
 - mask: the Follow's visible silhouette (everything else a holdout, transparent film): alpha is her coverage, for the
   dial's attention mask. -> guides/mask/<frame>.png (RGBA)
+- skin: the skin check's ID render (part G, decisions 66; blender/m4_crowd_take.py render_skin) every 4th frame
+  -> skin/<frame>.png, skin.json; its report is blender_skin.json.
 --dry: setup only, no render: prints the frame range, the hidden dancers, the deviation of the solved joints from
 joints.npz over the window, the camera's first matrix against camera.npz, and the scene's size. --save writes the
 set-up scene (renders/m4/shots/<shot>/_setup.blend, git-ignored).
-Usage: blender -b --factory-startup --python blender/m4_shots.py -- --shot S2.2 --what final,depth,mask
+Usage: blender -b --factory-startup --python blender/m4_shots.py -- --shot S2.2 --what final,depth,mask[,skin]
        [--frames 521-560] [--samples 64] [--dry] [--save]
 """
 import argparse
@@ -194,6 +196,22 @@ def do_mask(st, frames):
     return dt
 
 
+def do_skin(st, frames):
+    """Part G (decisions 66): the skin check's ID render (blender/m4_crowd_take.py render_skin, decisions 50) of this
+    shot from its own camera, every 4th frame of the window: each person's visible skin as a flat colour coding them,
+    everything else black and still in front -> <sd>/skin/<frame>.png, skin.json (each code's person by the floor's
+    dancer names, their bones' box, head and forearms per frame). Run last: it swaps every material."""
+    import m4_crowd_take as MCT
+    body = {n: d_.rig for n, d_ in st["info"]["floor"].dancers.items()}
+    if NO_RENDER:
+        print(f"M4SHOT would render the skin IDs of {len(body)} dancers at {len(frames[::4])} frames", flush=True)
+        return 0.0
+    t0 = time.time()
+    rep = MCT.render_skin(bpy.context.scene, st["cam"], frames, body, od=st["sd"] / "skin")
+    print("M4SHOT skin", json.dumps(rep), flush=True)
+    return round(time.time() - t0, 1)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -216,13 +234,14 @@ def main():
         what = a.what.split(",")
         # the depth and mask passes first: the final look's compositor and DOF keys don't touch them
         for k, fn in (("depth", lambda: do_depth(st, fr)), ("mask", lambda: do_mask(st, fr)),
-                      ("final", lambda: do_final(st, fr, a.samples))):
+                      ("final", lambda: do_final(st, fr, a.samples)), ("skin", lambda: do_skin(st, fr))):
             if k in what:
                 t = time.time()
                 T[f"{k}_s"] = fn()
                 print(f"M4SHOT {k}: {time.time() - t:.1f} s", flush=True)
         T["frames"] = [fr[0], fr[-1]]
-    tag = "dry" if a.dry else "settings" if a.settings_only else (a.frames or "all")
+    # a skin-only run (part G) keeps the passes' own report (blender_all.json) as it is
+    tag = "dry" if a.dry else "settings" if a.settings_only else "skin" if a.what == "skin" else (a.frames or "all")
     (st["sd"] / f"blender_{tag}.json").write_text(json.dumps(T, indent=1))
     print("M4SHOT done", json.dumps(T), flush=True)
 
