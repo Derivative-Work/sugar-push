@@ -391,3 +391,18 @@ Append-only. Every human action: when, what, and why.
   up. Production log 40's review and decisions 40 called T2 "right"; that judged her turn only.
 - **Done by the agent:** the hand-and-facing check briefed to the look test's builder, with T2 as a known failure it must
   flag (decisions 41).
+
+## 25. 2026-11-28 — How full the dance floor will be; the real venue was very crowded in its heyday
+
+- **Note** (verbatim): "How populated is the dance floor going to be in the final version? I distinctly remember this
+  venue getting *very* crowded in its heyday despite its size"
+- **Read as:** a question, with a memory of the venue the ballroom is after: the 2015 floor should be crowded, not a
+  class line in an empty hall.
+- **Answered by the agent, from the build:** the floor holds the M3 class only, 7 couples in one line of lanes 2.4 m apart
+  (`config/world.json` `class_line`) down the middle of a 14 × 25 m floor, the instructor at its head, the same in every
+  year; off the floor, 7 seated and standing people at the tables, bar and mezzanine, down to 3 by 2026
+  (`config/ballroom.json` `people`). Route (b) draws what the depth guide holds, so the generated floor is as full as
+  the Blender one (`review/m3_dance_ballroom.jpg`). The brief asks for "couples social dancing" in S1 and a floor that
+  "cloned couples fill" in S8.1, which the build doesn't give.
+- **Proposed by the agent, for the human:** a crowd that follows the year: packed in 2015, thinning through 2019–2025,
+  the floor full again in 2026 only with clones; a still of a packed 2015 wide offered first. Not started.
