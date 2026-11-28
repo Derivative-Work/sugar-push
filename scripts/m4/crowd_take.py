@@ -55,8 +55,13 @@ def key_frames():
     return {k: fr[0] + i for k, i in TK["keys"].items()}
 
 
+# a variant of a take on the same seeds (decisions 51: b_s50p, the people round the floor in the keys' mask): a suffix
+# on every name built from the seed (keys, take, checks); M4_TAKE_VARIANT, e.g. "p"
+VAR = __import__("os").environ.get("M4_TAKE_VARIANT", "")
+
+
 def key_path(which, seed, tag=""):
-    return LK.GEN / "crowd_take" / f"S1.2c_{which}{tag}_s{seed}.png"
+    return LK.GEN / "crowd_take" / f"S1.2c_{which}{tag}_s{seed}{VAR}.png"
 
 
 def hand_centres(P):
@@ -161,12 +166,23 @@ def job_prep(a):
             if have:
                 near = min(have, key=lambda g: abs(g - f))
                 shutil.copy(TD / "masks" / f"room_{near:04d}.png", TD / "masks" / f"room_{f:04d}.png")
+        # the people round the floor (decisions 51): the seated and standing figures, from their own masks (the
+        # whole-person ID render, blender/m4_crowd_take.py --what people), when crowd.take.dmap has "around"
+        if "around" in V:
+            pid = TD / "people_ids" / f"{f:04d}.png"
+            if not pid.exists():
+                raise SystemExit(f"missing {pid}: run blender/m4_crowd_take.py --render --what people")
+            ids_, Mi = skin_ids(f, sub="people_ids")
+            room_ids = [int(i) for i, c in Mi["codes"].items() if c["who"].startswith("room:")]
+            ar = np.isin(ids_, room_ids)
+            Image.fromarray((ar * 255).astype(np.uint8)).save(TD / "masks" / f"around_{f:04d}.png")
+            print(f"prep: around {which} {f}: {len(set(np.unique(ids_[ar])))} people round the floor, {int(ar.sum())} px")
         out = np.full((CFG["size"][1], CFG["size"][0]), V.get("rest", 1.0), np.float32)
-        for group in ("people", "room", "mixed", "main", "hands"):
+        for group in ("people", "around", "room", "mixed", "main", "hands"):
             p = TD / "masks" / f"{group}_{f:04d}.png"
             if not p.exists() or group not in V:
                 continue
-            al = Image.open(p).convert("L") if group in ("people", "hands") else Image.open(p).split()[-1]
+            al = Image.open(p).convert("L") if group in ("people", "hands", "around") else Image.open(p).split()[-1]
             al = al.point(lambda v: 255 if v > 8 else 0).filter(ImageFilter.MaxFilter(V["grow_px"] * 2 + 1))
             al = al.filter(ImageFilter.GaussianBlur(V["feather_px"]))
             m = np.asarray(al, np.float32) / 255
@@ -256,15 +272,15 @@ def job_b(a):
     ks = a.keyseed or seed                     # the keyframes' seed (B3: b_s44's keys, so only the guide changes)
     st = LK.dial_setting(LK.YEAR_SETTING["2015"])
     # the first and last frames are the restyled keys as b_s44 had them (her raw region only in the mid keys)
-    first = LK.up(key_path("first", ks), f"m4_crowd_take_first_s{ks}.png", a.dry_run)
-    last = LK.up(key_path("last", ks), f"m4_crowd_take_last_s{ks}.png", a.dry_run)
+    first = LK.up(key_path("first", ks), f"m4_crowd_take_first_s{ks}{VAR}.png", a.dry_run)
+    last = LK.up(key_path("last", ks), f"m4_crowd_take_last_s{ks}{VAR}.png", a.dry_run)
     gname = TK.get("guide", "depth")
     guide = LK.up(TD / "guides" / f"{gname}.mp4", f"m4_crowd_take_{gname}.mp4", a.dry_run)
     mids = []
     for which in [w_ for w_ in TK["keys"] if w_ not in ("first", "last")]:
         src_tag = "_raw" if which in TK.get("raw_keys", ["front"]) else ""     # (all of b_s44's mid keys)
         p = key_path(which, ks, src_tag)
-        mids.append((LK.up(p, f"m4_crowd_take_{which}{src_tag}_s{ks}.png", a.dry_run), TK["keys"][which],
+        mids.append((LK.up(p, f"m4_crowd_take_{which}{src_tag}_s{ks}{VAR}.png", a.dry_run), TK["keys"][which],
                      TK["mid_strength"][which]))
     prompt = video_prompt()
     S2 = TK.get("two_stage") if a.two_stage else None
@@ -301,7 +317,7 @@ def job_b(a):
         g = LK.ltx_graph(prompt, seed, n, first=first, first_strength=st["first_frame"], guide=guide,
                          guide_strength=st["guide_strength"], last=last, last_strength=st["last_frame"],
                          prefix="m4/crowd_take_b", mids=mids)
-    LK.take("crowd_b", g, TD / f"b_s{seed}.mp4",
+    LK.take("crowd_b", g, TD / f"b_s{seed}{VAR}.mp4",
             {"seed": seed, "prompt": prompt, "shot": "S1.2c", "frames": n, "fps": CFG["models"]["ltx_fps"],
              "dial": st, "guide": f"{gname} ({(TD / 'guides' / f'{gname}.mp4').relative_to(ROOT)})",
              "guide_settings": TK.get(gname) if gname != "depth" else TK.get("depth_knee"),
@@ -409,7 +425,7 @@ def job_review(a):
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
     L, fr = window()
     seed = a.seed
-    take = TD / f"b_s{seed}.mp4"
+    take = TD / f"b_s{seed}{VAR}.mp4"
     tf = frames_of(take, len(fr))
     W, H = CFG["size"]
     # the review video: Blender's final look | the take, the draft audio from the clip's song time
@@ -428,7 +444,7 @@ def job_review(a):
     idx = [int(round(x)) for x in np.linspace(0, len(tf) - 1, TK["sheet_frames"])]
     sh = Image.new("RGB", (2 * 960, 40 + len(idx) * (528 + 26)), (16, 16, 16))
     d = ImageDraw.Draw(sh)
-    d.text((10, 10), f"S1.2 packed floor, take b_s{seed}: Blender (route (a) look) beside the take, frames "
+    d.text((10, 10), f"S1.2 packed floor, take b_s{seed}{VAR}: Blender (route (a) look) beside the take, frames "
                      f"{fr[0]}-{fr[-1]} (song {s0}-{s0 + len(fr) - 1})", fill=(240, 240, 240), font=font)
     for r_, i in enumerate(idx):
         y = 40 + r_ * (528 + 26)
@@ -479,7 +495,7 @@ def job_review(a):
             cw.append(sum(2 * int(c[1].width * th / c[1].height) + 16 for c in cells))
         sheet = Image.new("RGB", (max(cw) + 20, 40 + len(rows) * (th + 30)), (16, 16, 16))
         d = ImageDraw.Draw(sheet)
-        d.text((10, 10), f"S1.2 take b_s{seed}: the couples that aren't a man leading a woman, Blender (L the lead, F the "
+        d.text((10, 10), f"S1.2 take b_s{seed}{VAR}: the couples that aren't a man leading a woman, Blender (L the lead, F the "
                          f"follow) | take, at {TK['roles_frames']} frames (couples under {TK['roles_min_px']} px left out)",
                 fill=(240, 240, 240), font=font)
         for r_, (cid, pat, cells) in enumerate(rows):
@@ -511,7 +527,7 @@ def job_check(a):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(CFG["fps"]), "-start_number", str(fr[0]),
                         "-i", str(TD / "final" / "%04d.png"), "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p",
                         str(TD / "final.mp4")], check=True)
-    tid = f"S1.2c_b_s{a.seed}"
+    tid = f"S1.2c_b_s{a.seed}{VAR}"
     ctl = "S1.2c_b4_blender" if TD.name == "take_b4" else "S1.2c_blender"     # the control: this floor's own render
     res = HC.run(f"{tid},{ctl}", force=True, make_sheet=False, quiet=True)
     for r in res:
@@ -549,7 +565,7 @@ def job_check(a):
     B = CL.BALL["cameras"][TK["camera"]]
     M = CL.cam_matrix(B)
     W, H = CFG["size"]
-    tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
+    tf = frames_of(TD / f"b_s{a.seed}{VAR}.mp4", len(fr))
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
     tiles = []
     for f in sorted(only_frames):
@@ -592,7 +608,7 @@ def job_takecheck(a):
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
     L, fr = window()
     seed = a.seed
-    tf = frames_of(TD / f"b_s{seed}.mp4", len(fr))
+    tf = frames_of(TD / f"b_s{seed}{VAR}.mp4", len(fr))
     bf = [np.asarray(Image.open(TD / "final" / f"{f:04d}.png").convert("RGB")) for f in fr]
     J = np.load(TD / "joints.npz")
     names = [str(x) for x in J["names"]]
@@ -655,12 +671,12 @@ def job_takecheck(a):
         tiles.append(t)
     cols = 6
     sh = Image.new("RGB", (cols * 360, 24 + ((len(tiles) + cols - 1) // cols) * 198), (10, 10, 10))
-    ImageDraw.Draw(sh).text((6, 4), f"S1.2 take b_s{seed}: the joined hands most changed from the Blender frame (Blender "
+    ImageDraw.Draw(sh).text((6, 4), f"S1.2 take b_s{seed}{VAR}: the joined hands most changed from the Blender frame (Blender "
                                     f"| take), {len(rows)} hand-frames of {len(couples)} couples at least {TC['min_px']} px "
                                     f"tall, at most {TC['per_couple']} a couple", fill=(240, 240, 240), font=font)
     for i, t in enumerate(tiles):
         sh.paste(t, ((i % cols) * 360, 24 + (i // cols) * 198))
-    sh.save(TD / f"takecheck_s{seed}_hands.jpg", quality=86)
+    sh.save(TD / f"takecheck_s{seed}{VAR}_hands.jpg", quality=86)
     # strips: the couples with the highest scores, every 4th frame through the clip, take above Blender
     top = []
     for r in rows:
@@ -687,7 +703,7 @@ def job_takecheck(a):
         for s_ in strips:
             im.paste(s_, (0, y))
             y += s_.height + 6
-        im.save(TD / f"takecheck_s{seed}_strips.jpg", quality=86)
+        im.save(TD / f"takecheck_s{seed}{VAR}_strips.jpg", quality=86)
     # the hall's landmarks
     boxes = TC["room_boxes"]
     rows_ = []
@@ -710,7 +726,7 @@ def job_takecheck(a):
         for i, t in enumerate(tiles):
             im.paste(t, (i * 600, y))
         y += tiles[0].height + 4
-    im.save(TD / f"takecheck_s{seed}_room.jpg", quality=86)
+    im.save(TD / f"takecheck_s{seed}{VAR}_room.jpg", quality=86)
     # her, every 8th frame
     sh_ = MC.shot_camera(TK["id"])
     tiles = []
@@ -736,15 +752,15 @@ def job_takecheck(a):
     im = Image.new("RGB", (4 * cw, ((len(tiles) + 3) // 4) * 276), (10, 10, 10))
     for i, t in enumerate(tiles):
         im.paste(t, ((i % 4) * cw, (i // 4) * 276))
-    im.save(TD / f"takecheck_s{seed}_her.jpg", quality=86)
+    im.save(TD / f"takecheck_s{seed}{VAR}_her.jpg", quality=86)
     per_max = {}
     for r in rows:
         if r["couple"] not in per_max or r["score"] > per_max[r["couple"]]["score"]:
             per_max[r["couple"]] = {"score": r["score"], "frame": r["frame"]}
-    (TD / f"takecheck_s{seed}.json").write_text(json.dumps({"hand_frames": len(rows), "couples": couples,
+    (TD / f"takecheck_s{seed}{VAR}.json").write_text(json.dumps({"hand_frames": len(rows), "couples": couples,
                                                             "per_couple_max": per_max, "worst": worst[:40]},
                                                            indent=1, default=int))
-    print(f"takecheck s{seed}: {len(rows)} joined-hand frames of {len(couples)} couples; worst",
+    print(f"takecheck s{seed}{VAR}: {len(rows)} joined-hand frames of {len(couples)} couples; worst",
           [(r["couple"], r["frame"], r["score"]) for r in worst[:8]])
 
 
@@ -771,18 +787,18 @@ def job_holdvideo(a):
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
     _, fr = window()
-    R = json.loads((TD / f"takecheck_s{a.seed}.json").read_text())
+    R = json.loads((TD / f"takecheck_s{a.seed}{VAR}.json").read_text())
     top = sorted(R["per_couple_max"].items(), key=lambda kv: -kv[1]["score"])[:4]
     if a.couples:          # the holds named by eye (the score ranks occlusions by pinstripes high too)
         top = [(c, R["per_couple_max"].get(c, {"score": "-", "frame": "-"})) for c in a.couples.split(",")]
-    tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
+    tf = frames_of(TD / f"b_s{a.seed}{VAR}.mp4", len(fr))
     vf = frames_of(vs_dir(a.vs) / f"b_s{a.vs}.mp4", len(fr))     # (on another floor: changed couples differ)
     J = np.load(TD / "joints.npz")
     names = [str(x) for x in J["names"]]
     B = CL.BALL["cameras"][TK["camera"]]
     M = CL.cam_matrix(B)
     W, H = CFG["size"]
-    tmp = TD / f"_holds_s{a.seed}"
+    tmp = TD / f"_holds_s{a.seed}{VAR}"
     tmp.mkdir(exist_ok=True)
     pairs = dict(couple_pairs(names))
     last = {}
@@ -805,10 +821,10 @@ def job_holdvideo(a):
             for c_, im in enumerate((Image.fromarray(tf[k]), Image.fromarray(vf[k]),
                                      Image.open(TD / "final" / f"{f:04d}.png").convert("RGB"))):
                 canvas.paste(im.crop(box).resize((200, 200)), (c_ * 200, r_ * 216 + 16))
-            d.text((3, r_ * 216 + 1), f"{cpl} (worst {mx['score']} at {mx['frame']}) {f}: s{a.seed} | s{a.vs} | Blender",
+            d.text((3, r_ * 216 + 1), f"{cpl} (worst {mx['score']} at {mx['frame']}) {f}: s{a.seed}{VAR} | s{a.vs} | Blender",
                    fill=(255, 225, 120), font=font)
         canvas.save(tmp / f"{f:04d}.png")
-    out = TD / f"holds_s{a.seed}_vs_s{a.vs}.mp4"
+    out = TD / f"holds_s{a.seed}{VAR}_vs_s{a.vs}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(CFG["fps"]), "-start_number", str(fr[0]),
                     "-i", str(tmp / "%04d.png"), "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(out)],
                    check=True)
@@ -818,18 +834,18 @@ def job_holdvideo(a):
 
 def job_compare(a):
     """takecheck's worst score per couple, this take against the reference take (--vs), as a table."""
-    A = json.loads((TD / f"takecheck_s{a.seed}.json").read_text())["per_couple_max"]
+    A = json.loads((TD / f"takecheck_s{a.seed}{VAR}.json").read_text())["per_couple_max"]
     V = json.loads((vs_dir(a.vs) / f"takecheck_s{a.vs}.json").read_text())["per_couple_max"]
     ch = changed_couples()
     rows = sorted(set(A) | set(V), key=lambda c: -max(A.get(c, {}).get("score", 0), V.get(c, {}).get("score", 0)))
-    lines = [f"| couple | s{a.seed} worst (frame) | s{a.vs} worst (frame) |", "|---|---|---|"]
+    lines = [f"| couple | s{a.seed}{VAR} worst (frame) | s{a.vs} worst (frame) |", "|---|---|---|"]
     for c in rows:
         fa = A.get(c)
         fv = V.get(c)
         lines.append(f"| {c}{' (restaged)' if c in ch else ''} | {fa['score'] if fa else '-'} ({fa['frame'] if fa else '-'}) | "
                      f"{fv['score'] if fv else '-'} ({fv['frame'] if fv else '-'}) |")
     t = "\n".join(lines) + "\n"
-    (TD / f"compare_s{a.seed}_vs_s{a.vs}.md").write_text(t)
+    (TD / f"compare_s{a.seed}{VAR}_vs_s{a.vs}.md").write_text(t)
     print(t)
 
 
@@ -872,8 +888,8 @@ def job_overlay(a):
     sh = Image.new("RGB", (2 * 640, ((len(tiles) + 1) // 2) * 352))
     for i, t in enumerate(tiles):
         sh.paste(t, ((i % 2) * 640, (i // 2) * 352))
-    sh.save(TD / f"overlay_s{ks}.jpg", quality=86)
-    (TD / f"overlay_s{ks}.json").write_text(json.dumps(rows, indent=1))
+    sh.save(TD / f"overlay_s{ks}{VAR}.jpg", quality=86)
+    (TD / f"overlay_s{ks}{VAR}.json").write_text(json.dumps(rows, indent=1))
     print(json.dumps(rows))
 
 
@@ -884,7 +900,7 @@ def job_look(a):
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
     _, fr = window()
     old = ROOT / "renders" / "m4" / "crowd" / "take"
-    tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
+    tf = frames_of(TD / f"b_s{a.seed}{VAR}.mp4", len(fr))
     vf = frames_of(old / f"b_s{a.vs}.mp4", len(fr))
     box = (320, 352, 960, 704)
     im = Image.new("RGB", (3 * 640, 3 * (352 + 24)), (12, 12, 12))
@@ -892,7 +908,7 @@ def job_look(a):
     for r, i in enumerate((30, 60, 90)):
         y = r * (352 + 24)
         tiles = [(Image.open(TD / "final" / f"{fr[i]:04d}.png").convert("RGB"), "Blender (this floor)"),
-                 (Image.fromarray(vf[i]), f"b_s{a.vs}"), (Image.fromarray(tf[i]), f"b_s{a.seed}")]
+                 (Image.fromarray(vf[i]), f"b_s{a.vs}"), (Image.fromarray(tf[i]), f"b_s{a.seed}{VAR}")]
         for c, (t, lab) in enumerate(tiles):
             im.paste(t.crop(box), (c * 640, y + 24))
             d.text((c * 640 + 6, y + 3), f"index {i} (frame {fr[i]}): {lab}", fill=(255, 225, 120), font=font)
@@ -901,11 +917,12 @@ def job_look(a):
     print("->", p.relative_to(ROOT))
 
 
-def skin_ids(f):
-    """The skin render's person map at frame f (0 where no one's skin shows) and its codes."""
+def skin_ids(f, sub="skin"):
+    """The skin render's person map at frame f (0 where no one's skin shows) and its codes; sub "people_ids": the
+    whole-person render's."""
     from PIL import Image
-    M = json.loads((TD / "skin" / "skin.json").read_text())
-    im = np.asarray(Image.open(TD / "skin" / f"{f:04d}.png").convert("RGB")).astype(np.int16)
+    M = json.loads((TD / sub / ("ids.json" if sub == "people_ids" else "skin.json")).read_text())
+    im = np.asarray(Image.open(TD / sub / f"{f:04d}.png").convert("RGB")).astype(np.int16)
     ids = np.zeros(im.shape[:2], np.int32)
     q = im // 16                                   # the codes sit mid-step on a 16-level grid
     near = (np.abs(im - (q * 16 + 8)).max(-1) <= 3) & (im.max(-1) >= 4)
@@ -935,7 +952,7 @@ def job_skincheck(a):
     from PIL import Image, ImageDraw, ImageFont
     SK = TK["skincheck"]
     _, fr = window()
-    tf = frames_of(TD / f"b_s{a.seed}.mp4", len(fr))
+    tf = frames_of(TD / f"b_s{a.seed}{VAR}.mp4", len(fr))
     M = json.loads((TD / "skin" / "skin.json").read_text())
     ker = np.ones((2 * SK["erode_px"] + 1,) * 2, np.uint8)
     lab = lambda x: cv2.cvtColor(x.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
@@ -1018,18 +1035,18 @@ def job_skincheck(a):
             flagged.append(who)
     flagged.sort(key=lambda w: -abs(people[w]["face"]["median_stops"]))
     faces = [w for w in people if "face" in people[w]]
-    res = {"take": f"b_s{a.seed}", "dir": str(TD.relative_to(ROOT)),
+    res = {"take": f"b_s{a.seed}{VAR}", "dir": str(TD.relative_to(ROOT)),
            "settings": {k: v for k, v in SK.items()}, "people_measured": len(people), "faces_measured": len(faces),
            "frame_offsets_stops": {str(k): round(v, 2) for k, v in off.items()}, "flagged": flagged, "people": people,
            "rows": rows}
-    (TD / f"skincheck_s{a.seed}.json").write_text(json.dumps(res, indent=1))
+    (TD / f"skincheck_s{a.seed}{VAR}.json").write_text(json.dumps(res, indent=1))
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 11)
     show = flagged or sorted(faces, key=lambda w: -abs(people[w]["face"]["median_stops"]))[:6]
     T_ = 120
     sheet = Image.new("RGB", (3 * (2 * T_ + 8), 30 + len(show) * (T_ + 30)), (12, 12, 12))
     dr = ImageDraw.Draw(sheet)
-    head = (f"b_s{a.seed} skin check: {len(flagged)} flagged of {len(faces)} faces measured" if flagged else
-            f"b_s{a.seed} skin check: none flagged of {len(faces)} faces measured; the six largest median shifts")
+    head = (f"b_s{a.seed}{VAR} skin check: {len(flagged)} flagged of {len(faces)} faces measured" if flagged else
+            f"b_s{a.seed}{VAR} skin check: none flagged of {len(faces)} faces measured; the six largest median shifts")
     dr.text((4, 3), head, fill=(255, 225, 120), font=font)
     dr.text((4, 16), f"face median >= {SK['median_stops']} stops and {SK['dL']} L* over >= {SK['min_samples']} samples, or both "
                      f"on {SK['run']} running; Blender | take, the largest shifts", fill=(200, 200, 200), font=font)
@@ -1052,7 +1069,7 @@ def job_skincheck(a):
             sheet.paste(bl, (x, y + 14))
             sheet.paste(tk, (x + T_, y + 14))
             dr.text((x + 2, y + 15), f"{r['frame']} {r['rel']:+.1f}", fill=(255, 255, 0), font=font)
-    sheet.save(TD / f"skincheck_s{a.seed}.jpg", quality=88)
+    sheet.save(TD / f"skincheck_s{a.seed}{VAR}.jpg", quality=88)
     print(json.dumps({"take": res["take"], "faces_measured": len(faces), "flagged": flagged,
                       "flagged_detail": {w: people[w] for w in flagged}}, indent=1))
 

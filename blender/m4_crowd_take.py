@@ -290,11 +290,13 @@ def skin_code(i):
     return ((i >> 8 & 15) * 16 + 8, (i >> 4 & 15) * 16 + 8, (i & 15) * 16 + 8)
 
 
-def render_skin(sc, cam, frames, body):
+def render_skin(sc, cam, frames, body, full=False, at=None):
     """The skin check's ID render (decisions 50): every person's visible skin (the MakeHuman body mesh's body and
     ears materials) as a flat colour coding the person, everything else flat black and still in front where it is
     (clothes, hair, eyes, the room), no lights, no blur, one sample, the Raw view: skin/<frame>.png every 4th frame,
-    skin/skin.json (each code's person and, per frame, the box round their bones in pixels)."""
+    skin/skin.json (each code's person and, per frame, the box round their bones in pixels).
+    full: the whole person (every mesh on their rig: body, clothes, hair) instead of their skin, at the frames `at`
+    -> people_ids/<frame>.png, people_ids/ids.json (decisions 51: the people round the floor in the keys' mask)."""
     import bpy_extras
     W, H = CFG["size"]
     # the room's and the perimeter's people are instances of the linked library figures (their meshes can't take
@@ -325,14 +327,15 @@ def render_skin(sc, cam, frames, body):
     bpy.context.view_layer.update()
     # each local mesh with skin slots, by its Armature modifier's rig (objects, not names: local copies and the
     # library's linked figures can share names)
-    owner = {}
+    owner, owner_all = {}, {}
     for o in bpy.data.objects:
         if o.type != "MESH" or o.library is not None:
             continue
         for m in o.modifiers:
-            if m.type == "ARMATURE" and m.object is not None and \
-                    any(sl.material and SKIN_SLOT.search(sl.material.name.lower()) for sl in o.material_slots):
-                owner[o.as_pointer()] = m.object
+            if m.type == "ARMATURE" and m.object is not None:
+                owner_all[o.as_pointer()] = m.object
+                if any(sl.material and SKIN_SLOT.search(sl.material.name.lower()) for sl in o.material_slots):
+                    owner[o.as_pointer()] = m.object
     name_of = {r_.name_full: k_ for k_, r_ in body.items()}
     name_of.update(extra)
     rig_obj = {r_.name_full: r_ for r_ in owner.values()}
@@ -364,10 +367,12 @@ def render_skin(sc, cam, frames, body):
         if o.library is not None:
             n_linked += 1
             continue
-        r_ = owner.get(o.as_pointer())
+        r_ = (owner_all if full else owner).get(o.as_pointer())
+        if r_ is not None and r_.name_full not in mats:
+            r_ = None
         for sl in o.material_slots:
             is_skin = r_ is not None and sl.material is not None and \
-                SKIN_SLOT.search(sl.material.name.lower()) is not None
+                (full or SKIN_SLOT.search(sl.material.name.lower()) is not None)
             sl.link = "OBJECT"
             sl.material = mats[r_.name_full] if is_skin else black
             n_skin += is_skin
@@ -395,10 +400,11 @@ def render_skin(sc, cam, frames, body):
     sc.render.filter_size = 0.0
     sc.render.image_settings.color_mode = "RGB"
     sc.render.image_settings.color_depth = "8"
-    (OUT / "skin").mkdir(parents=True, exist_ok=True)
+    od = OUT / ("people_ids" if full else "skin")
+    od.mkdir(parents=True, exist_ok=True)
     meta = {"codes": {str(i): {"rig": r_, "who": name_of.get(r_, f"other:{r_}"), "rgb": skin_code(i)}
                       for r_, i in ids.items()}, "frames": {}}
-    for f in frames[::4]:
+    for f in (at if at is not None else frames[::4]):
         sc.frame_set(f)
         boxes = {}
         for r_, i in ids.items():
@@ -441,10 +447,10 @@ def render_skin(sc, cam, frames, body):
                 if arms:
                     boxes[f"{i}_arms"] = arms
         meta["frames"][str(f)] = boxes
-        sc.render.filepath = str(OUT / "skin" / f"{f:04d}.png")
+        sc.render.filepath = str(od / f"{f:04d}.png")
         bpy.ops.render.render(write_still=True)
-    (OUT / "skin" / "skin.json").write_text(json.dumps(meta))
-    return {"people": len(ids), "skin_slots": n_skin, "linked_objects_left": n_linked, "frames": len(frames[::4])}
+    (od / ("ids.json" if full else "skin.json")).write_text(json.dumps(meta))
+    return {"people": len(ids), "slots": n_skin, "linked_objects_left": n_linked, "frames": len(meta["frames"])}
 
 
 def main():
@@ -678,7 +684,7 @@ def main():
                        for c, v in ew.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    skin_only = a.render and a.what == "skin"     # (a later check's render: the floor's own outputs stay as they are)
+    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people"}    # (a check's render: the floor's own outputs stay)
     jdir = OUT / "skin" if skin_only else OUT
     jdir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(jdir / "joints.npz", frames=np.array(frames), names=np.array(keys),
@@ -788,6 +794,12 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "people" in what:          # before the skin render: both recolour the scene
+            t = time.time()
+            at = [frames[0] + i for i in TK["keys"].values() if frames[0] + i <= frames[-1]]
+            rep["renders"]["people"] = render_skin(sc, cam, frames, body, full=True, at=at)
+            rep["renders"]["people_s"] = round(time.time() - t, 1)
+            print(f"M4TAKE people {rep['renders']['people_s']} s: {rep['renders']['people']}", flush=True)
         if "skin" in what:
             t = time.time()
             rep["renders"]["skin"] = render_skin(sc, cam, frames, body)

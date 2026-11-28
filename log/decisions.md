@@ -1141,3 +1141,16 @@ Production log 48.
 - **Fix:** the seated and standing people round the floor join the keyframes' people mask at the bodies' value
   (0.6). The take is remade on the same seeds, and goes to the human as decision 50's aid only if the skin check
   passes.
+
+## 52. 2026-11-28 — b_s50p goes to the human as the decision aid, its defects named; the skin check judged by eye too (agent, from production log 49; for the M4 gate)
+
+Production log 49.
+- **Sent to the human** (decisions 50): `renders/m4/review/S1.2_crowd_s50p.mp4` (Blender beside the take), its sheet
+  and the worst holds, as what route (b) gives a packed wide when the crowd is held in place: render-like, the near
+  hands clean, the far holds softly smeared. Not a passing take. Named defects: the man by the wall a shade lighter,
+  E03a's follow's head turned away with a smudge, the far holds.
+- **The skin check's bar is a screen, not the verdict:** a final take must show nobody's skin lighter or darker by
+  eye against the Blender frame, whatever the measure says. The people round the floor go to about 0.45 in the keys
+  if that's needed.
+- **The question for the human stands** (decisions 50): a render-like crowd in the packed wides ((a + c), or (d)
+  Blender graded), or a longer search for a photographic one at M5.

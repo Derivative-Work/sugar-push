@@ -871,7 +871,9 @@
         "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)",
         "rest": 0.8,
         "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other",
-        "_b5": "part B5 (decisions 50): b_s46's map again (dmap_b3) on the restaged floor; part B4's is dmap_b4"
+        "_b5": "part B5 (decisions 50): b_s46's map again (dmap_b3) on the restaged floor; part B4's is dmap_b4",
+        "around": 0.6,
+        "_b5b": "part B5b (decisions 51): the people round the floor (the seated and standing figures, from their own masks: blender/m4_crowd_take.py --what people) at the bodies' value; b_s50 had them at the rest value (0.8), and FLUX redrew two of them"
       },
       "mid_strength": {
         "k16": 0.8,

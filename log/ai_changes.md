@@ -140,3 +140,13 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **b_s48, measured by the new skin check:** five dark-skinned dancers' faces lightened by 0.86–1.37 stops
   (6–9 L*).
 - **b_s46:** no face past the bar; the darkest is a shade lighter.
+
+## 14. 2026-11-28 — M4: the packed floor through route (b), the decision aid (production log 49)
+
+- **With the people round the floor protected in the keys (b_s50p):**
+  - FLUX.2 keeps the seated bald man's scalp and the man by the wall close to Blender. That man is no longer
+    redrawn as a different man in a cap.
+  - LTX-2.3 still makes the man by the wall a shade lighter and pinker (+0.69 stops median, up to +0.9 at
+    1748–1788), under the skin check's bar.
+  - The rest as b_s50: E03a's follow's head turned away with a smudge at 1748–1756; fast holds beyond 8 m softly
+    smeared, W04a's partner's sleeve into a mauve pattern.

@@ -8824,3 +8824,146 @@ and the holds video. Each is one command (`review --seed 50 --suffix _s50`; `hol
   - **53, the check:** a screen checked by eye, as built; occlusions are cleared by eye;
   - **54, `b_s46`'s darkest face (+0.78 stops, +4.1 L*):** `b_s46` isn't used; the darkest faces are watched in
     every take.
+
+## 49. 2026-11-28 — M4: the packed floor, part B5b (the people round the floor protected in the keys; take b_s50p, the decision aid; built by a subagent, reviewed by the agent; decisions 51)
+
+b_s50 remade on the same seeds (50 for the keys and the take, 51 for stage 2's noise) with one change: the people
+round the floor join the keys' people mask at the bodies' value (0.6).
+- **The take is `b_s50p`:** "p" is a name suffix (`M4_TAKE_VARIANT=p`) on its keys and checks too.
+- **The skin check passes.** Its two flags are E03a's follow turning her head and E03a's lead hidden behind
+  another head, both cleared by eye.
+- **The seated bald man is fixed**: his scalp shift went from −0.97 to 0.0 stops.
+- **The man by the wall is under the bar but not fixed** (+0.69 stops, +5.9 L*; question 55): by eye he is still a
+  shade lighter than in Blender, though no longer a different man in a cap. The keys hold him; the lightening
+  comes in the video.
+- **The review video, the sheet and the holds video are made.**
+
+### The mask
+
+- **Their own masks:** `blender/m4_crowd_take.py --render --what people` renders each person whole (body, clothes,
+  hair), at the eleven key frames, as a flat code (`render_skin` with `full`). The 40 people round the room are
+  local copies of their library figures, as in the skin render.
+  - Output: `people_ids/<frame>.png` and `people_ids/ids.json`.
+  - Run: 145 s, 19 s of it rendering.
+- **Into the map:** `crowd_take.py prep` writes `masks/around_<frame>.png` from those codes: everyone whose code is
+  a room person, 19–20 people a key, 9.4–12.6k px. It joins the denoise map at `crowd.take.dmap.around` 0.6.
+- **Checked:**
+  - the masks sit on the figures at 1760 (overlay);
+  - the map changes only inside the grown masks (18–24k px a key, 0.80 → 0.60), against b_s50's maps, which are
+    archived in `archive/m4/crowd_take_b5_dmaps/`.
+
+### The take (`b_s50p`)
+
+- **Keys:** 52–59 s each, 79–82% on the guide (`overlay_s50p.jpg`).
+- **LTX:** 52 s in two stages.
+- **Commands:** `M4_TAKE_VARIANT=p crowd_take.py keys --seed 50`, then `overlay`, `b --seed 50 --two-stage`,
+  `skincheck`, `takecheck`, `compare --vs 46`, `check`, `holdvideo --vs 46 --couples E04a,W04b,W03a,class:lead1`,
+  `review --suffix _s50p`.
+
+**The skin check** (`skincheck_s50p.jpg`): 28 faces measured, two flagged, both cleared by eye.
+- **E03a's follow** (−2.16 stops over 6 samples, 1748–1756): in Blender she faces the camera; in the take her head
+  is turned away, a pinkish smudge on her hair at 1752. A head turn and a smear, not tone. As in b_s50.
+- **E03a's lead** (a 6-sample run, median −0.16): another head drawn in front of his. Occlusion.
+- **Near misses under the bar:**
+  - **room: bal_crowdp_26**, the man by the wall: +0.69 stops, +5.9 L* (b_s50: +0.77, +6.5).
+    - No cap now, and the keys keep his face close to Blender's.
+    - The video makes it a shade lighter and pinker, most at 1748–1788 (+0.8 to +0.9 stops). The keys hold
+      him; the change comes in the video.
+  - **W03b's lead:** +0.66, +4.0, the same tendency as b_s46's darkest face.
+  - **E02b's follow:** −0.71, −5.9; her head turned away in the take.
+- **The seated bald man** (room: bal_table_w1b): 0.0 stops, −2.0 L*. Fixed.
+
+**The rest:**
+- **Hands** (`takecheck_s50p_hands.jpg`, `holds_s50p_vs_s46.mp4`):
+  - near third clean: E01a, E01b;
+  - far holds softly smeared, as in b_s50:
+    - E04a at 1800: a pale lump at the hold;
+    - W04b at 1722–1723: a pink fist;
+    - W03a at 1763–1766: a pink smear;
+    - class lead1 at 1744 and 1814: a pink blob;
+    - W04a at 1732–1740: the partner's lilac sleeve becomes a mauve patterned smear. It reads as fabric, not a
+      wound.
+- **Room:** holds (`takecheck_s50p_room.jpg`).
+- **Her facing** by eye: right, matching Blender through the turn.
+- **Roles:** C0 (a woman leading a man) and E04a (two men) held at six frames (`m4_crowd_take_roles_s50p.jpg`).
+- **Nobody merges, appears or vanishes** (`m4_crowd_take_s50p.jpg`, six frames).
+- **The look:** render-like, as b_s46.
+
+**takecheck's worst per couple against b_s46** (most couples are different people; `compare_s50p_vs_s46.md`):
+
+| couple | s50p | s46 |
+|---|---|---|
+| E02a (restaged) | 2.40 | 1.44 |
+| E04b | 1.12 | 2.40 |
+| C0 | 1.20 | 1.44 |
+| W03a (restaged) | 1.13 | 1.56 |
+| E03b | 1.29 | 0.45 |
+| W04b | 1.17 | 0.74 |
+| E04a | 1.14 | 0.79 |
+| class:lead0 | 0.52 | 1.02 |
+
+E02a's top score is a torso crossing its hold, not a smear.
+
+**hand_check, take against this floor's Blender control:**
+
+| check | b_s50p | control |
+|---|---|---|
+| her hands | 71% | 90% |
+| her facing | 42% | 53% |
+| his hands | 91% | 61% |
+| his facing | 78% | 84% |
+
+Her face is seen in 12% of frames in both. By eye she is right; she is about 100 px tall and soft in the take.
+
+### ComfyUI
+
+- **Up after the Blender render:** GPU 291 MiB, 35.0 GB available, no other process.
+- **During the run:** lowest available RAM 26.5 GB, VRAM peak 31.9 GB, the guard never tripped.
+- **Stopped:** 35 GB available, GPU 291 MiB.
+
+### Outputs
+
+- **Take:** `renders/m4/crowd/take_b4/b_s50p.mp4`; keys `assets/gen/m4/crowd_take/S1.2c_*_s50p.png`.
+- **For the human (decision 50's aid):**
+  - `renders/m4/review/S1.2_crowd_s50p.mp4`: Blender beside the take, with the draft audio;
+  - `renders/m4/crowd/take_b4/m4_crowd_take_s50p.jpg`;
+  - `m4_crowd_take_roles_s50p.jpg`;
+  - `holds_s50p_vs_s46.mp4`: E04a, W04b, W03a and class lead1, take | b_s46 | Blender.
+- **Checks:** `skincheck_s50p.*`, `overlay_s50p.*`, `takecheck_s50p_*`, `compare_s50p_vs_s46.md`,
+  `handcheck_S1.2c_b_s50p.*`.
+- **Masks:** `people_ids/` (11 frames) and `masks/around_*.png`.
+- **Scripts:**
+  - `blender/m4_crowd_take.py`: `--what people`;
+  - `crowd_take.py`: the `around` group in prep, and `M4_TAKE_VARIANT`;
+  - `hand_check.py`: `S1.2c_b_s50p`.
+- **Config:** `crowd.take.dmap.around` 0.6, kept for later takes.
+- **Seeds:** unchanged (50, 51).
+
+### Open questions (part B5b)
+
+55. **The man by the wall in b_s50p** is +0.69 stops and +5.9 L*, under the bar only on the ratio.
+    - By eye he is a shade lighter and pinker in the video than in Blender, while the keys hold him.
+    - Accept it, as b_s46's darkest face was accepted, or treat it as a tone change and hold the take back from the
+      human?
+    - If held back: a higher key strength on the people round the floor in the video (more mid keys), or
+      protecting them below the bodies' 0.6?
+56. **E03a's follow turns her head away** under a smudge at 1748–1756, in b_s50 and b_s50p alike.
+    - It is a crowd dancer's facing, not hers.
+    - Note it on the aid for the human as a known defect?
+
+#### Lead agent's review
+
+- **Looked at** `skincheck_s50p.jpg` (E03a's two flags: a head turned away and an occlusion, cleared), a frame of
+  `renders/m4/review/S1.2_crowd_s50p.mp4`, and the man by the wall (`room:bal_crowdp_26`, fig 34) at 1712, 1752,
+  1768 and 1784, Blender | `b_s50p` | `b_s50`:
+  - **the man by the wall** stays himself now (no cap, no new face), but his face is a shade lighter and pinker than
+    in Blender, most at 1748–1788 (+0.8 to +0.9 stops there; +0.69 stops, +5.9 L* over the take). His head is about
+    14 px across. Under the bar, but a lightening by eye;
+  - **the seated man's scalp** is fixed;
+  - **the take** reads as the render made softer, as decided: room, her facing, roles and near hands right, far
+    holds softly smeared.
+- **The agent's answers to the subagent's open questions:**
+  - **55, the man by the wall:** the take goes to the human as decisions 50's decision aid with his lightening named
+    as a defect. It would fail as a final take: a final take protects the people round the floor harder (about 0.45)
+    and must show no lightening by eye, whatever the measure says;
+  - **56, E03a's follow:** marked as a known defect on the aid.
