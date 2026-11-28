@@ -1178,3 +1178,21 @@ out.
   5. let the model invent the crowd. Not recommended: the dancing, roles and skin tones would be out of control.
 - **Recommended:** 1 + 2, tested first as stills at the turn key (1720) beside b_s50p, then one take. The motion fix
   stays at M5 whatever is chosen.
+
+## 54. 2026-11-28 — Part C: stills of a camera-real shot and tiled keyframes at the turn key (agent, from human interventions 29; for the M4 gate)
+
+Briefed to the look test's builder, on the restaged floor (take_b4), at S1.2's turn key (frame 1720). Stills only,
+about 3 GPU hours.
+- **The camera (option 1):** one or two framings that a crew would shoot on a dim floor:
+  - a longer lens (24–35 mm), from the entrance or a corner, or down from the mezzanine;
+  - focus on the main couple at a fast aperture (about f/1.4–2), with motion blur;
+  - haze in the hall's light, practical light with falloff, grain added last.
+  The shot must keep the brief's S1.2 (a wide of couples social dancing; the clock at 9:00), the arch, a full floor,
+  and the main couple in view (occlusion ≤ 0.1).
+- **Tiled keys (option 2):** FLUX.2 restyles the Blender frame rendered at twice the size, in overlapping tiles, freer on
+  bodies. Each tile's prompt names its people's skin tone, hair and clothes, and their roles. Seams run between people,
+  never through one.
+- **The comparison:** the cells that separate the two effects, beside Blender and b_s50p's key, with close crops of near,
+  middle and far faces and of joined hands. The skin check runs on every person, judged by eye too.
+- **Not in this test:** video, and keeping faces the same from one key to the next (FLUX.2's reference images, if the
+  stills pass).

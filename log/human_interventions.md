@@ -437,3 +437,10 @@ Append-only. Every human action: when, what, and why.
   Blender render isn't acceptable in the packed wides, so (a + c) b_s46's settings and (d) Blender graded are out; the
   search for a photographic crowd goes on, and the human asks what the options are.
 - **Done by the agent:** decisions 53; the options put to the human.
+
+## 29. 2026-11-28 — Try the recommended stills test
+
+- **Note** (verbatim): "Yes try it"
+- **Read as:** go ahead with decisions 53's recommendation: options 1 (the shot filmed as a real camera would) and 2
+  (keyframes made in tiles), tested as stills at the turn key beside b_s50p before any video.
+- **Done by the agent:** decisions 54; the stills test (part C) briefed to the look test's builder.
