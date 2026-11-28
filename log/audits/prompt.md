@@ -227,8 +227,7 @@ HOW TO ANSWER
 
 The brief asks for "the usual cross-lab audit, including Microsoft Copilot and ChatGPT, since both companies appear".
 The usual others in the series are Gemini, Grok and an open-weights model (All Systems Operational's audit plan). Meta
-is the main defendant in F9, so by the brief's own reasoning, Meta AI is proposed as an addition, for the human to
-decide.
+is the main defendant in F9, so Meta AI joins the line-up (human interventions 33; the brief, rev 43).
 
 | Auditor | Maker | Maker's stake in this song |
 | --- | --- | --- |
