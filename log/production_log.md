@@ -11072,3 +11072,27 @@ blender -b --factory-startup -t 4 --python blender/m4_stage.py -- --shot S8.4 --
 - **My brief's error:** I asked for every segment to be captioned "hand check: passes". Dial v2's 2025 step fails it
   (decisions 42), and the subagent was right to caption it in red.
 - **Open questions 76, 78 and 79,** answered in decisions 67.
+
+## 60. 2026-11-28 — M6: the brief's fact card and disclosure updated (rev 43), and the end card (agent; decisions 65, human interventions 33)
+
+- **The Claude Doc brief, main tab, rev 17 → 43** (docs tools, edited in place):
+  - **The fact card:** F4, F7, F9, F10, F11, F14 and F15 have production log 57's wording, shortened for the card.
+    F4, F6, F7, F9, F10, F14 and F15 cite their primary sources. F11 cites Microsoft's report by its IDs.
+  - **The statuses:** F4, F6, F7, F9, F10 and F14 are Ready. F11 is Ready on the preliminary report, with the window
+    still to be confirmed in the final. F15 is optional and verified, with the tag still to be decided.
+  - **The fact card's lead:** "five rows still need a primary-source check" is now "the open rows were checked
+    against primary sources on Nov 28, 2026, and only F11's final report is still to be read".
+  - **The disclosure:** a new point, that Anthropic has money ties to companies in the song: Microsoft's commitment of
+    up to $5 billion (Nov 2025, linked), Claude in Copilot, and Google's and Amazon's investments.
+  - **The audit line:** Meta AI added.
+- **The mirror:** `docs/brief.md` patched to rev 43 to match the same edits, since a full read of the tab is long.
+  `scripts/mirror_brief.py` regenerates it from a read.
+- **The end card** (`remotion/src/components/Cards.tsx`):
+  - "Numbers on screen" now reads "The Harris Poll for INTOO, Nov 2025 (7 in 10)";
+  - the disclosure gains "Anthropic has money ties to companies in the song: Microsoft committed up to $5 billion to
+    it in 2025 and offers Claude in Copilot, and Google and Amazon invest in it too.";
+  - the audit placeholder names Meta AI.
+  Both pages were rendered as stills (`node remotion/render.mjs`, EndCard-S12-4, pages 0 and 1). The disclosure page
+  fits, at five points.
+- **The audit prompt** (`log/audits/prompt.md`): Meta AI is in the line-up.
+- **Still open:** F11's final report (the human reads it in the admin center) and F15's tag.

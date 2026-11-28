@@ -38,7 +38,7 @@ export const CREDITS: Credit[] = [
   ['Instructor’s voice', 'the creator'], // TASK
   ['Partner’s whispers', 'Suno v6, in the take'], // INVENTED (planning chat: "credit the instructor and whisper voices")
   ['Callbacks', 'the hum from Nine Hundred Acres, the status page from All Systems Operational, the cloned couples from Ghost in the Machine'], // BRIEF ("Callbacks.")
-  ['Numbers on screen', 'Pew Research Center, 2015 and 2019 (71 / 100, 50 / 100); The Harris Poll with INTOO, 2026 (7 in 10)'], // INVENTED from fact card F1, F7 (F7 still to verify)
+  ['Numbers on screen', 'Pew Research Center, 2015 and 2019 (71 / 100, 50 / 100); The Harris Poll for INTOO, Nov 2025 (7 in 10)'], // INVENTED from fact card F1, F7 (F7 verified at M6: fielded Nov 4-6, 2025; decisions 65)
   ['Video', 'Claude Code, with Blender and Remotion'], // PLACEHOLDER (the route is chosen at M4)
   ['Human interventions', '{interventions}, each logged'], // INVENTED, after the series' end cards; the count at M7
   ['Production log', '{repo}'], // PLACEHOLDER link
@@ -52,7 +52,9 @@ export const DISCLOSURE: string[] = [
   'Anthropic’s Microsoft 365 connector broke during the November outage, and Claude had its own outages in 2026.',
   // BRIEF, trimmed: the brief's "so the All Systems Operational disclosure carries over" is a note to us, not to viewers
   'The creator worked on Outlook and Word at Microsoft from 2014 to 2017. Microsoft appears in Verse 2 and the breakdown.',
-  // PLACEHOLDER (M6): the cross-lab audit, including Microsoft Copilot and ChatGPT (brief)
+  // BRIEF (rev 43, decisions 65 and human interventions 33), trimmed for the card
+  'Anthropic has money ties to companies in the song: Microsoft committed up to $5 billion to it in 2025 and offers Claude in Copilot, and Google and Amazon invest in it too.',
+  // PLACEHOLDER (M6): the cross-lab audit, including Microsoft Copilot, ChatGPT and Meta AI (brief rev 43)
   'Before release, [labs] audited the lyrics and captions ([date]).',
 ];
 
