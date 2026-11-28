@@ -128,3 +128,15 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - fast holds beyond 8 m still smear.
 - **Confirmed in the agent's review:** at index 72, FLUX and LTX turned a dark-skinned man in a shirt into a pale,
   bald, bare-shouldered figure.
+
+## 13. 2026-11-28 — M4: the packed floor through route (b), fifth round, and the skin check (production log 48)
+
+- **b_s50** (FLUX.2 and LTX-2.3 at b_s46's settings on the restaged floor):
+  - the crowd stays render-like and in its outlines;
+  - fast holds beyond 8 m smear softly, and the near holds are clean;
+  - one dancer's face (E03a's follow) is drawn turned away under her hair at 1748–1756;
+  - two unprotected people round the floor are redrawn: the perimeter man bal_crowdp_26 as a different man in a
+    cap, a shade lighter, and the seated bald man's scalp darker.
+- **b_s48, measured by the new skin check:** five dark-skinned dancers' faces lightened by 0.86–1.37 stops
+  (6–9 L*).
+- **b_s46:** no face past the bar; the darkest is a shade lighter.

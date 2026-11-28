@@ -82,6 +82,7 @@ TAKES = [
     ("S1.2c_b_s45", "S1.2c", R / "crowd/take/b_s45.mp4", "crowd/take"),     # part B3 (decisions 48)
     ("S1.2c_b_s46", "S1.2c", R / "crowd/take/b_s46.mp4", "crowd/take"),
     ("S1.2c_b_s48", "S1.2c", R / "crowd/take_b4/b_s48.mp4", "crowd/take_b4"),   # part B4 (decisions 49)
+    ("S1.2c_b_s50", "S1.2c", R / "crowd/take_b4/b_s50.mp4", "crowd/take_b4"),   # part B5 (decisions 50)
     ("S1.2c_b4_blender", "S1.2c", R / "crowd/take_b4/final.mp4", "crowd/take_b4"),
     # its control: the Blender render itself (the rig's own picture), to tell the estimator's errors from the take's
     ("S1.2c_blender", "S1.2c", R / "crowd/take/final.mp4", "crowd/take"),

@@ -1129,3 +1129,15 @@ Production log 47.
 - **Meanwhile, the (a + c) take is made** (the machine otherwise idle), and goes to the human as a decision aid with
   its defects marked, not as a passing take: the human can't judge a render-like crowd in motion from stills. It must
   pass the skin-tone check.
+
+## 51. 2026-11-28 — The people round the floor protected in the keyframes; the decision aid remade (agent, from production log 48; for the M4 gate)
+
+Production log 48.
+- **The skin check stands as built:** each person's face (at least 80 px tall, every 4th frame) against the Blender
+  frame, flagged past 0.75 stops and 5 L* (calibrated on `b_s48`'s five lightened faces and `b_s46`'s none), a
+  screen whose flags are cleared or confirmed by eye.
+- **`b_s50` fails it:** a dark-skinned man by the wall redrawn lighter, a seated man's scalp darker. Both are people
+  round the floor whom the keyframes didn't protect.
+- **Fix:** the seated and standing people round the floor join the keyframes' people mask at the bodies' value
+  (0.6). The take is remade on the same seeds, and goes to the human as decision 50's aid only if the skin check
+  passes.

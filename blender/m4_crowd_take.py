@@ -28,6 +28,7 @@ Usage: blender -b --factory-startup --python blender/m4_crowd_take.py -- [--fram
 import argparse
 import json
 import math
+import re
 import sys
 import time
 from pathlib import Path
@@ -49,7 +50,8 @@ CL = MCR.CL
 CFG = MCR.CFG
 CR = MCR.CR
 TK = CR["take"]
-OUT = ROOT / "renders" / "m4" / "crowd" / TK.get("dir", "take")
+# the take's directory (config crowd.take.dir); M4_TAKE_DIR overrides it (the skin check's render of an older floor)
+OUT = ROOT / "renders" / "m4" / "crowd" / (__import__("os").environ.get("M4_TAKE_DIR") or TK.get("dir", "take"))
 BN = lambda k: "mixamorig:" + k                       # noqa: E731  (the library's bone names)
 
 
@@ -278,6 +280,171 @@ def depth_setup_knee(K):
     tree.links.new(v, out.inputs[0])
     sc.render.image_settings.color_mode = "BW"
     sc.eevee.taa_render_samples = 4
+
+
+SKIN_SLOT = re.compile(r"(^|\.)(body|ears)(\.|_|$)")
+
+
+def skin_code(i):
+    """Person i (from 1) as an emission colour on a 16-level grid per channel (decoded with a tolerance)."""
+    return ((i >> 8 & 15) * 16 + 8, (i >> 4 & 15) * 16 + 8, (i & 15) * 16 + 8)
+
+
+def render_skin(sc, cam, frames, body):
+    """The skin check's ID render (decisions 50): every person's visible skin (the MakeHuman body mesh's body and
+    ears materials) as a flat colour coding the person, everything else flat black and still in front where it is
+    (clothes, hair, eyes, the room), no lights, no blur, one sample, the Raw view: skin/<frame>.png every 4th frame,
+    skin/skin.json (each code's person and, per frame, the box round their bones in pixels)."""
+    import bpy_extras
+    W, H = CFG["size"]
+    # the room's and the perimeter's people are instances of the linked library figures (their meshes can't take
+    # other materials): each becomes a local copy in the instance's place, its rig keeping the library's pose and
+    # motion, and the instance is hidden
+    extra = {}
+    for e in [o for o in bpy.data.objects if o.library is None and o.instance_type == "COLLECTION" and
+              o.instance_collection is not None and o.instance_collection.name.startswith("fig_") and not o.hide_render]:
+        src = e.instance_collection
+        coll = bpy.data.collections.new(f"m4skin_{e.name}")
+        sc.collection.children.link(coll)
+        m = {o: o.copy() for o in src.all_objects}
+        off = Matrix.Translation(-Vector(src.instance_offset))
+        for o, c in m.items():
+            coll.objects.link(c)
+            if o.parent in m:
+                c.parent = m[o.parent]
+            for md in getattr(c, "modifiers", []):
+                if md.type == "ARMATURE" and md.object in m:
+                    md.object = m[md.object]
+        for o, c in m.items():
+            if o.parent not in m:
+                c.matrix_world = e.matrix_world @ off @ o.matrix_world
+        for c in m.values():
+            if c.type == "ARMATURE":
+                extra[c.name_full] = f"room:{e.name}"
+        e.hide_render = True
+    bpy.context.view_layer.update()
+    # each local mesh with skin slots, by its Armature modifier's rig (objects, not names: local copies and the
+    # library's linked figures can share names)
+    owner = {}
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.library is not None:
+            continue
+        for m in o.modifiers:
+            if m.type == "ARMATURE" and m.object is not None and \
+                    any(sl.material and SKIN_SLOT.search(sl.material.name.lower()) for sl in o.material_slots):
+                owner[o.as_pointer()] = m.object
+    name_of = {r_.name_full: k_ for k_, r_ in body.items()}
+    name_of.update(extra)
+    rig_obj = {r_.name_full: r_ for r_ in owner.values()}
+    rigs = sorted(rig_obj)
+    ids = {r_: i + 1 for i, r_ in enumerate(rigs)}
+
+    def emit(name, rgb):
+        m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+        try:
+            m.use_nodes = True
+        except (AttributeError, TypeError):
+            pass
+        nt = m.node_tree
+        nt.nodes.clear()
+        e = nt.nodes.new("ShaderNodeEmission")
+        e.inputs["Color"].default_value = (*[c / 255 for c in rgb], 1.0)
+        e.inputs["Strength"].default_value = 1.0
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        nt.links.new(e.outputs[0], out.inputs[0])
+        return m
+    black = emit("m4skin_black", (0, 0, 0))
+    mats = {r_: emit(f"m4skin_{i:03d}", skin_code(i)) for r_, i in ids.items()}
+    n_skin = n_linked = 0
+    for o in bpy.data.objects:
+        if o.type not in ("MESH", "CURVE", "SURFACE", "META", "FONT"):
+            continue
+        if not o.material_slots and o.type == "MESH" and o.data.library is None:
+            o.data.materials.append(black)
+        if o.library is not None:
+            n_linked += 1
+            continue
+        r_ = owner.get(o.as_pointer())
+        for sl in o.material_slots:
+            is_skin = r_ is not None and sl.material is not None and \
+                SKIN_SLOT.search(sl.material.name.lower()) is not None
+            sl.link = "OBJECT"
+            sl.material = mats[r_.name_full] if is_skin else black
+            n_skin += is_skin
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" or o.name == "haze" or o.type == "VOLUME":
+            o.hide_render = True
+    haze = BR.OBJ.get("haze")
+    if haze is not None:
+        haze.hide_render = True
+    if sc.world is not None:
+        sc.world.color = (0, 0, 0)
+        if sc.world.node_tree is not None:
+            for nd in sc.world.node_tree.nodes:
+                if nd.type == "BACKGROUND":
+                    nd.inputs["Strength"].default_value = 0.0
+    sc.compositing_node_group = None
+    sc.render.use_motion_blur = False
+    cam.data.dof.use_dof = False
+    D.render_settings(tuple(CFG["size"]), 1)
+    sc.view_settings.view_transform = "Raw"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = 0.0
+    sc.view_settings.gamma = 1.0
+    sc.render.dither_intensity = 0.0
+    sc.render.filter_size = 0.0
+    sc.render.image_settings.color_mode = "RGB"
+    sc.render.image_settings.color_depth = "8"
+    (OUT / "skin").mkdir(parents=True, exist_ok=True)
+    meta = {"codes": {str(i): {"rig": r_, "who": name_of.get(r_, f"other:{r_}"), "rgb": skin_code(i)}
+                      for r_, i in ids.items()}, "frames": {}}
+    for f in frames[::4]:
+        sc.frame_set(f)
+        boxes = {}
+        for r_, i in ids.items():
+            rig = rig_obj[r_]
+            pts = []
+            for pb in rig.pose.bones:
+                for co in (pb.head, pb.tail):
+                    v = bpy_extras.object_utils.world_to_camera_view(sc, cam, rig.matrix_world @ co)
+                    if v.z > 0.2:
+                        pts.append((v.x * W, (1 - v.y) * H))
+            if pts:
+                P = np.array(pts)
+                row = [round(float(x), 1) for x in (*P.min(0), *P.max(0))]
+                # the head (its bone's midpoint, 13 cm round it) and the forearms and hands as image segments
+                # (elbow, wrist, the hand's end; 7 cm round them): the face is skin in the head's disc, the arms skin
+                # along the segments (legs and the rest left out: a skirt's bare legs can be drawn as tights)
+                bn = {pb.name.split(":")[-1]: pb for pb in rig.pose.bones}
+                right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
+
+                def px_of(co):
+                    v = bpy_extras.object_utils.world_to_camera_view(sc, cam, co)
+                    return (v.x * W, (1 - v.y) * H, v.z)
+                hb = bn.get("Head")
+                if hb is not None:
+                    c = rig.matrix_world @ ((hb.head + hb.tail) / 2)
+                    a_, b_ = px_of(c), px_of(c + 0.13 * right)
+                    if a_[2] > 0.2:
+                        row += [round(a_[0], 1), round(a_[1], 1), round(math.hypot(b_[0] - a_[0], b_[1] - a_[1]), 1)]
+                arms = []
+                for sd in ("Left", "Right"):
+                    fa, hd = bn.get(sd + "ForeArm"), bn.get(sd + "Hand")
+                    if fa is None or hd is None:
+                        continue
+                    e_, w_, t_ = (px_of(rig.matrix_world @ v) for v in (fa.head, fa.tail, hd.tail))
+                    r_ = px_of(rig.matrix_world @ fa.tail + 0.07 * right)
+                    if min(e_[2], w_[2], t_[2]) > 0.2:
+                        arms.append([round(v, 1) for v in (e_[0], e_[1], w_[0], w_[1], t_[0], t_[1],
+                                                           math.hypot(r_[0] - w_[0], r_[1] - w_[1]))])
+                boxes[str(i)] = row
+                if arms:
+                    boxes[f"{i}_arms"] = arms
+        meta["frames"][str(f)] = boxes
+        sc.render.filepath = str(OUT / "skin" / f"{f:04d}.png")
+        bpy.ops.render.render(write_still=True)
+    (OUT / "skin" / "skin.json").write_text(json.dumps(meta))
+    return {"people": len(ids), "skin_slots": n_skin, "linked_objects_left": n_linked, "frames": len(frames[::4])}
 
 
 def main():
@@ -511,9 +678,12 @@ def main():
                        for c, v in ew.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(OUT / "joints.npz", frames=np.array(frames), names=np.array(keys),
+    skin_only = a.render and a.what == "skin"     # (a later check's render: the floor's own outputs stay as they are)
+    jdir = OUT / "skin" if skin_only else OUT
+    jdir.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(jdir / "joints.npz", frames=np.array(frames), names=np.array(keys),
                         **{f"kp_{i}": K[k_] for i, k_ in enumerate(keys)})
-    (OUT / "checks.json").write_text(json.dumps(checks, indent=1))
+    (jdir / "checks.json").write_text(json.dumps(checks, indent=1))
     print("M4TAKE checks", json.dumps({k_: v for k_, v in checks.items() if k_ != "feet"}), flush=True)
     print("M4TAKE feet", json.dumps({"stances": len(feet), "flagged": len(flagged), "worst": feet[:4]}), flush=True)
     rep = {"frames": [frames[0], frames[-1]], "build_s": round(t1 - t0, 1), "crowd_s": round(t2 - t1, 1),
@@ -618,8 +788,14 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "skin" in what:
+            t = time.time()
+            rep["renders"]["skin"] = render_skin(sc, cam, frames, body)
+            rep["renders"]["skin_s"] = round(time.time() - t, 1)
+            print(f"M4TAKE skin {rep['renders']['skin_s']} s: {rep['renders']['skin']}", flush=True)
     rep["total_s"] = round(time.time() - t0, 1)
-    (OUT / ("blender.json" if a.render else "blender_solve.json")).write_text(json.dumps(rep, indent=1))
+    (jdir / ("blender_skin.json" if skin_only else "blender.json" if a.render else "blender_solve.json")).write_text(
+        json.dumps(rep, indent=1))
     print("M4TAKE done", json.dumps({k_: v for k_, v in rep.items() if k_ != "dancers"}), flush=True)
 
 

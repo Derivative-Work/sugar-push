@@ -2231,3 +2231,171 @@ E02a's top score is a torso crossing its hold, not a smear. Full table: `compare
     - If (b) continues, keep the bodies at B3's 0.6 past about 8 m, and free only the near third?
     - That would give a photographic foreground over a CG back floor; whether that reads as one photograph is
       untested.
+
+## Packed floor, part B5 (decisions 50: the restaged floor at b_s46's settings, and a standing skin-tone check)
+
+One take, **b_s50**, on part B4's restaged floor (`renders/m4/crowd/take_b4/`).
+- **The new skin check flags four people in it,** so per the brief I stopped before the review video, the sheet and
+  the holds video.
+- **By eye,** two of the four are occlusion and facing changes, not skin tone. The other two are people round the
+  floor, whom the keys leave unprotected (question 52): one a shade lighter, one darker.
+- **The rest of b_s50 is what decisions 50 expected:** the crowd render-like with no melts, the near holds clean,
+  the far holds softly smeared, and the room, her facing and the roles held.
+
+### The skin check (`crowd_take.py skincheck`; config `crowd.take.skincheck`)
+
+**The ID render** (`blender/m4_crowd_take.py --render --what skin`, `render_skin`):
+- **What it draws:** every person's visible skin (the MakeHuman body mesh's body and ears materials) as a flat
+  colour coding the person; everything else flat black and still in front where it is; no lights, no blur, one
+  sample, the Raw view.
+- **Output:** every 4th frame, `skin/<frame>.png`, plus `skin/skin.json`. The json holds each code's person and,
+  per frame, the box round their bones, the head (its bone's middle, 13 cm round it) and the forearms and hands as
+  image segments.
+- **169 people:** the 129 dancers, plus 40 people round the room and the floor. Those 40 are instances of the
+  linked library figures, so each becomes a local copy in its instance's place, keeping the library's pose.
+- **A skin-only run keeps the floor's own outputs.** Its joints go to `skin/joints.npz`, and they match each
+  floor's to 0.0 m, so the masks sit on the rendered frames (checked by overlay).
+- **Two runs, one per floor** (`M4_TAKE_DIR` picks parts B–B3's floor): 196–199 s each, in parallel, peak 5.9 GB
+  each.
+- **The first version is archived** (`archive/m4/skin_v1_*`). It keyed people by name, which mislabelled people
+  where local copies and library figures share a name, and it measured all skin. Bare legs drawn as tights, and
+  hands, swamped it.
+
+**The measure:**
+- **Who:** every person at least 80 px tall.
+- **Where:** the face, which is skin in the head disc less the person's own forearms and hands, at least 40 px, so
+  the face is big enough to judge; and the forearms and hands. Both eroded a pixel.
+- **What:**
+  - the median L* in the Blender frame and in the take, as a luminance ratio in stops: log2 (Y_take + 0.003) /
+    (Y_blender + 0.003). The 0.003 keeps near-black noise down: the hall is dark, and most faces sit under L* 20;
+  - the L* difference as well, which says whether the change can be seen at all;
+  - both less the frame's own median (a grade isn't a skin change).
+- **ITA is kept for reference only:** in this light every dark face reads near −85°.
+- **What flags a person:** a face's median shift of at least 0.75 stops (×1.7 luminance) and 5 L* over at least 6
+  samples, or both on 5 samples running (17 frames).
+- **The arms are reported, not flagged:** fast hands smear, and a smear isn't a skin tone.
+
+**Positive control, b_s48** (28 faces measured; `take_b4/skincheck_s48.jpg`). Nine flagged:
+- **Five dark faces lightened** (confirmed by eye):
+
+  | dancer | stops | L* |
+  |---|---|---|
+  | E02a's follow | +1.37 | +8.9 |
+  | E02b's lead | +1.23 | +6.3 |
+  | E04a's lead | +0.96 | +6.9 |
+  | W03b's lead | +0.86 | +6.3 |
+  | W04a's lead | +0.86 | +7.9 |
+
+  E02b's lead is your near-right case. In Blender he wears a mauve short-sleeved T-shirt. The take paints the shirt
+  the same pale tone as his lightened skin, which is why he reads bare-shouldered.
+- **Four occlusions, not tone:** in the melted mid-floor a figure or an arm is drawn across E04a's follow's face
+  (−1.32 stops, −16 L*) and W03a's lead's (−0.97, −12.3). W05a's follow and class follow1 are flagged on short
+  runs.
+- **The coarse whole-skin measure** showed b_s48 pulling every tone towards the middle: the dark faces lighter, the
+  light ones darker.
+
+**Negative control, b_s46** (30 faces measured; `take/skincheck_s46.jpg`): **none flagged.**
+- The largest is W03b's lead: +0.78 stops but only +4.1 L*, a very dark face (L* 3.7) a shade lighter side by side
+  at 1784–1788. It passes on the L* bar alone.
+- So b_s46 nearly holds tone, with a slight drift on the darkest face.
+
+**The thresholds** sit between the two: under every confirmed b_s48 lightening, and over b_s46's largest on L*.
+
+### The take (seed 50, `b_s50`)
+
+**Settings:** b_s46's exactly:
+- the canny guide and two stages;
+- `dmap_b3` (bodies 0.6, mixed 0.5, main 0.35, room 0.6, joined hands 0.3, the rest 0.8);
+- b_s46's eleven keys (0, 16, 24, 32, 48, 56, 64, 80, 96, 112 and 120, which includes 1720 and 1752), with her
+  Blender region in the mid keys;
+- b_s46's prompts (B4's are kept as `flux_prompt_b4`, `video_prompt_b4`).
+
+**Run:**
+- **Keys:** seed 50, 52–59 s each, 79–83% on the guide (`overlay_s50.jpg`).
+- **Take:** LTX 53 s, with stage 2's noise on seed 51.
+- **Commands:** `crowd_take.py prep`, `keys --seed 50`, `overlay --seed 50`, `b --seed 50 --two-stage`,
+  `skincheck --seed 50`, `takecheck`, `compare --vs 46`, `check`.
+
+**The skin check** (`skincheck_s50.jpg`). Four flagged:
+- **E03a's follow** (−1.62 stops, −21.5 L*, 6 samples at 1748–1756): her face is drawn turned away under her hair.
+  That's a facing change, not tone.
+- **E03a's lead** (a 5-sample run, median 0.0): occlusion.
+- **room: bal_crowdp_26**, the perimeter man by the wall, 113 px (+0.77 stops, +6.5 L*). Redrawn as a different man
+  in a flat cap, a shade lighter. He is a different man in b_s48 too.
+- **room: bal_table_w1b**, the seated bald man at the left table, 83 px, seen from behind (−0.97, −12.4). His scalp
+  is darker and mauve where Blender's is tan; b_s46 kept it.
+
+**The rest:**
+- **Hands** (`takecheck_s50_hands.jpg`):
+  - near third clean: E01a and E01b;
+  - far holds softly smeared: E04a at 1800 (a cream blob), W04b at 1722–1724, W03a at 1762–1766, class lead0
+    and lead1 at 1812–1815, E05b at 1764;
+  - per couple against b_s46: `compare_s50_vs_s46.md`.
+- **The middle floor** reads like b_s46: render-like, no melts (checked against b_s48 at indices 30, 60, 90).
+- **Room:** holds (`takecheck_s50_room.jpg`).
+- **Her facing** by eye: right.
+- **Roles:** C0 (a woman leading a man) and E04a (two men) held at six frames (`roles_s50.jpg`).
+- **hand_check**, take against control:
+
+  | check | b_s50 | control |
+  |---|---|---|
+  | her hands | 86% | 90% |
+  | her facing | 55% | 53% |
+  | his hands | 100% | 61% |
+  | his facing | 78% | 84% |
+
+  Her face is seen in 12% of frames in both.
+
+**Not made** (stopped on the skin check's flags): `renders/m4/review/S1.2_crowd_s50.mp4`, `m4_crowd_take_s50.jpg`
+and the holds video. Each is one command (`review --seed 50 --suffix _s50`; `holdvideo --seed 50 --vs 46`).
+
+### ComfyUI
+
+- **Up after the skin renders:** GPU 291 MiB, 35.0 GB available, no other process.
+- **During the run:** lowest available RAM 26.3 GB, VRAM peak 31.9 GB, the guard never tripped.
+- **Stopped:** 34 GB available, GPU 291 MiB.
+
+### For `ai_changes`
+
+- **b_s50** (FLUX.2 and LTX-2.3 at b_s46's settings on the restaged floor):
+  - the crowd stays render-like and in its outlines;
+  - fast holds beyond 8 m smear softly, and the near holds are clean;
+  - one dancer's face (E03a's follow) is drawn turned away under her hair at 1748–1756;
+  - two unprotected people round the floor are redrawn: the perimeter man bal_crowdp_26 as a different man in a
+    cap, a shade lighter, and the seated bald man's scalp darker.
+- **b_s48, measured by the new skin check:** five dark-skinned dancers' faces lightened by 0.86–1.37 stops
+  (6–9 L*).
+- **b_s46:** no face past the bar; the darkest is a shade lighter.
+
+### Outputs
+
+- **Take:** `renders/m4/crowd/take_b4/b_s50.mp4`; keys `assets/gen/m4/crowd_take/S1.2c_*_s50.png`.
+- **Skin renders:** `renders/m4/crowd/{take_b4,take}/skin/` (4.4 MB each, regenerable with the command above).
+- **Checks:**
+  - `skincheck_s{48,50}.json`/`.jpg` (in `take_b4/`) and `take/skincheck_s46.json`/`.jpg`;
+  - `overlay_s50.*`, `takecheck_s50_*`, `compare_s50_vs_s46.md`, `handcheck_S1.2c_b_s50.*`, `roles_s50.jpg`.
+- **Scripts:**
+  - `blender/m4_crowd_take.py`: `--what skin` (`render_skin`), `M4_TAKE_DIR`, and skin-only runs keeping the
+    floor's outputs;
+  - `crowd_take.py`: `skincheck`, and `M4_TAKE_DIR`;
+  - `hand_check.py`: `S1.2c_b_s50`.
+- **Config:** `crowd.take.skincheck`; the map back to `dmap_b3` (B4's kept as `dmap_b4`); the prompts back to b_s46's.
+- **Seeds:** `m4_crowd` [41, …, 51].
+- **Archive:** `archive/m4/skin_v1_take_b4/` and `skin_v1_take/` (the first skin check, including `skin.json` at
+  1.2 MB and 0.8 MB).
+
+### Open questions (part B5)
+
+51. **b_s50's two room people:** are they skin-tone changes that fail the take?
+    - One perimeter man is a shade lighter (+0.77 stops, +6.5 L*) and also a different man.
+    - One seated man, seen only from behind, has a darker scalp.
+    - If not, the review video, sheet and holds video are one command each.
+52. **The people round the floor aren't protected in the keys.**
+    - The people mask comes from the dancers' joints, so the seated and standing figures sit at the map's rest
+      value (0.8), and FLUX redraws them: bal_crowdp_26 is a different man in b_s48 and b_s50.
+    - Add them to the people mask (from the skin render's boxes, or a Blender mask) for any later take?
+53. **The skin check also flags occlusion and facing changes:** four of b_s48's nine flags, two of b_s50's four.
+    - Keep it as a screen checked by eye (decisions 50)?
+    - Or tighten it, e.g. require the take's face pixels to still read as skin?
+54. **b_s46's darkest face** (W03b's lead: +0.78 stops, +4.1 L*) passes only on the L* bar. Is a shade lighter on a
+    near-black face acceptable, or should the bar be the ratio alone (which would fail b_s46)?

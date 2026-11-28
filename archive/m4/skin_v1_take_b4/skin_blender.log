@@ -1,0 +1,51 @@
+DANCE warning: scene fps 24; the dancers are keyed on song frames at 30 fps
+elbows planned: 542 arm-frames, 20 s
+M4TAKE solved frame 1696 (1/121), 1 s
+M4TAKE solved frame 1716 (21/121), 9 s
+M4TAKE solved frame 1736 (41/121), 17 s
+M4TAKE solved frame 1756 (61/121), 25 s
+M4TAKE solved frame 1776 (81/121), 34 s
+M4TAKE solved frame 1796 (101/121), 42 s
+M4TAKE solved frame 1816 (121/121), 51 s
+M4TAKE checks {"frames": [1696, 1816], "bodies": 129, "clearance": {"pairs_under_2cm": 0, "pair_frames_under": 0, "near_misses_5_20cm": 8, "closest": [[0.111, 1771, "W07a:follow", "W07b:follow"], [0.114, 1713, "class:follow6", "E09a:follow"], [0.125, 1746, "W06a:follow", "W06b:follow"], [0.128, 1731, "W10a:follow", "W10b:follow"], [0.133, 1790, "W12a:follow", "W12b:follow"], [0.137, 1718, "W05a:follow", "W05b:follow"], [0.15, 1809, "E02a:follow", "E02b:follow"], [0.161, 1816, "E01a:follow", "E01b:follow"], [0.263, 1726, "class:follow2", "E04a:follow"], [0.268, 1705, "E07a:lead", "E08a:lead"], [0.292, 1753, "E03b:lead", "E04b:lead"], [0.354, 1811, "W03a:follow", "W03b:follow"], [0.363, 1816, "class:follow1", "W02a:follow"], [0.401, 1767, "E01a:lead", "E02a:lead"], [0.403, 1816, "W08a:follow", "W08b:follow"]]}, "limb_jumps": {"copies (the solve's motion)": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0406}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 688, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0895}, "ankle": {"over_3cm": 751, "over_6cm": 259, "over_10cm": 102, "max_m": 0.1523}}, "retargeted bodies": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0423}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 694, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0878}, "ankle": {"over_3cm": 757, "over_6cm": 262, "over_10cm": 100, "max_m": 0.1523}}}, "targets_cm": {"wrist": {"max": 0.452, "p99": 0.0}, "ankle": {"max": 0.824, "p99": 0.0}}}
+M4TAKE feet {"stances": 900, "flagged": 0, "worst": [{"dancer": "W00a:lead", "foot": "L", "frames": [1696, 1698], "drift_cm": 0.0, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1716, 1728], "drift_cm": 0.43, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1736, 1764], "drift_cm": 0.52, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1776, 1797], "drift_cm": 0.42, "added_cm": 0.0, "off_floor_cm": 0.0}]}
+/home/antiai-aiclub/Projects/sugar-push/blender/m4_crowd_take.py:345: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+02:20.415  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1696.png'
+02:22.130  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1700.png'
+02:23.881  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1704.png'
+02:25.676  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1708.png'
+02:27.437  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1712.png'
+02:29.214  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1716.png'
+02:30.976  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1720.png'
+02:32.754  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1724.png'
+02:34.551  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1728.png'
+02:36.319  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1732.png'
+02:38.116  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1736.png'
+02:39.891  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1740.png'
+02:41.685  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1744.png'
+02:43.470  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1748.png'
+02:45.267  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1752.png'
+02:47.091  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1756.png'
+02:48.899  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1760.png'
+02:50.735  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1764.png'
+02:52.548  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1768.png'
+02:54.357  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1772.png'
+02:56.155  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1776.png'
+02:57.960  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1780.png'
+02:59.763  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1784.png'
+03:01.581  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1788.png'
+03:03.394  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1792.png'
+03:05.194  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1796.png'
+03:07.037  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1800.png'
+03:08.840  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1804.png'
+03:10.640  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1808.png'
+03:12.458  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1812.png'
+03:14.295  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_b4/skin/1816.png'
+M4TAKE skin 57.5 s: {'people': 169, 'skin_slots': 338, 'linked_objects_left': 412, 'frames': 31}
+M4TAKE done {"frames": [1696, 1816], "build_s": 47.4, "crowd_s": 28.7, "solve_s": 50.6, "key_s": 0.7, "export_s": 7.9, "perimeter_added": 33, "objects": 1990, "renders": {"skin": {"people": 169, "skin_slots": 338, "linked_objects_left": 412, "frames": 31}, "skin_s": 57.5}, "total_s": 193.7}
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+skin 196.94 s, 5929260 KB
+exit 0

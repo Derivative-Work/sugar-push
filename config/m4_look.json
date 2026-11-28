@@ -859,20 +859,19 @@
       "depth_far": 18.0,
       "_depth": "decisions 47 asked for the guide's range fitted to the crowd (near 3 m, far 18 m). A 3-18 m ramp (depth_v2) blacked out the floor beyond 18 m (about 20 couples and the instructor) and the arch and the screen; this guide falls steeply from 3 m (1) to 16 m (0.25), as steep as the 3-18 m ramp at the crowd's distances (0.058 a metre, 1.7-1.9 times v1's), then shallowly to 0.03 at 32 m (blender/m4_crowd_take.py depth_setup_knee)",
       "dmap": {
-        "people": 0.85,
+        "people": 0.6,
         "room": 0.6,
-        "mixed": 0.7,
+        "mixed": 0.5,
         "main": 0.35,
-        "hands": 0.85,
+        "hands": 0.3,
         "hands_join_m": 0.12,
         "hands_radius_m": 0.1,
         "grow_px": 6,
         "feather_px": 4,
         "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)",
-        "rest": 0.9,
+        "rest": 0.8,
         "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other",
-        "_b4": "part B4 (decisions 49): the bodies freer (0.85, tried first on one key) so the crowd can become photographic, the canny guide holding the layout; the mixed-role couples at least 100 px 0.7; the room's landmarks 0.6 and the main couple 0.35 as before; the joined hands no longer held below the bodies (0.85: the keys never carried the smears, and the guide carries the hands' outlines); the rest of the frame (floor, walls, tables) 0.9, so the bodies' 0.85 isn't capped by it (the map is the minimum over the groups). The map scales the keys' denoise (frames.denoise 0.6, DifferentialDiffusion): 0.85 is about 0.51 effective",
-        "_b4_test": "k64 (1760) tried at people 0.85 and 0.9 (archive/m4/crowd_take_b4_test): 0.85 keeps 71% of the guide's edges on people within 3 px of a key edge (b_s44's keys 80%, the Blender frame 86%, the key shifted 4 px 62%); 0.9 keeps 67%, swaps a man in a suit for a different figure and draws a patterned blouse, without looking more photographic. Set at 0.85"
+        "_b5": "part B5 (decisions 50): b_s46's map again (dmap_b3) on the restaged floor; part B4's is dmap_b4"
       },
       "mid_strength": {
         "k16": 0.8,
@@ -885,8 +884,8 @@
         "k96": 0.8,
         "k112": 0.8
       },
-      "flux_prompt": "A real, unretouched documentary photograph of a crowded dance hall on a social dance night: a faded old ballroom seen wide from the door across the whole floor, shot on a wide lens in warm low light, with natural skin, real hair, real fabric with creases and folds, photographic grain, depth and light, nothing computer-generated. The floor is packed with ordinary people, adults of many ages from their twenties to their seventies and of every build, in their own everyday clothes. Couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; some couples have a woman leading a man, and some are two women or two men. Every dancer keeps their build and the colours of their clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. {look} {guardrails}",
-      "video_prompt": "A real, unretouched documentary film of a crowded dance hall on a social dance night, a still wide shot from the door of a faded old ballroom. The floor is packed with ordinary people, adults of many ages and builds in everyday clothes, with natural skin, real hair and real fabric that creases and swings as they move. Couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it; some couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {slot}. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. {look} Photographic, natural skin.",
+      "flux_prompt": "Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. {look} {guardrails}",
+      "video_prompt": "A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {slot}. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. {look} Photographic, natural skin.",
       "sheet_frames": 6,
       "roles_frames": 6,
       "roles_min_px": 110,
@@ -1077,7 +1076,39 @@
       },
       "flux_prompt_b3": "Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. {look} {guardrails}",
       "video_prompt_b3": "A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {slot}. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. {look} Photographic, natural skin.",
-      "_prompts_b4": "part B4 (decisions 49; the coordinator's wording): a photograph of a real crowded dance hall, natural skin, real fabric, ordinary people of many ages and builds, couples dancing close, some women leading men and some same-sex couples; nothing about her turn (as b_s44); her identity line (images 1 and 2) stays in the keys. Part B3's are flux_prompt_b3, video_prompt_b3"
+      "_prompts_b4": "part B4 (decisions 49; the coordinator's wording): a photograph of a real crowded dance hall, natural skin, real fabric, ordinary people of many ages and builds, couples dancing close, some women leading men and some same-sex couples; nothing about her turn (as b_s44); her identity line (images 1 and 2) stays in the keys. Part B3's are flux_prompt_b3, video_prompt_b3 Part B5 (decisions 50) is back on part B3's (b_s46's) prompts; part B4's are flux_prompt_b4, video_prompt_b4",
+      "dmap_b4": {
+        "people": 0.85,
+        "room": 0.6,
+        "mixed": 0.7,
+        "main": 0.35,
+        "hands": 0.85,
+        "hands_join_m": 0.12,
+        "hands_radius_m": 0.1,
+        "grow_px": 6,
+        "feather_px": 4,
+        "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)",
+        "rest": 0.9,
+        "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other",
+        "_b4": "part B4 (decisions 49): the bodies freer (0.85, tried first on one key) so the crowd can become photographic, the canny guide holding the layout; the mixed-role couples at least 100 px 0.7; the room's landmarks 0.6 and the main couple 0.35 as before; the joined hands no longer held below the bodies (0.85: the keys never carried the smears, and the guide carries the hands' outlines); the rest of the frame (floor, walls, tables) 0.9, so the bodies' 0.85 isn't capped by it (the map is the minimum over the groups). The map scales the keys' denoise (frames.denoise 0.6, DifferentialDiffusion): 0.85 is about 0.51 effective",
+        "_b4_test": "k64 (1760) tried at people 0.85 and 0.9 (archive/m4/crowd_take_b4_test): 0.85 keeps 71% of the guide's edges on people within 3 px of a key edge (b_s44's keys 80%, the Blender frame 86%, the key shifted 4 px 62%); 0.9 keeps 67%, swaps a man in a suit for a different figure and draws a patterned blouse, without looking more photographic. Set at 0.85"
+      },
+      "flux_prompt_b4": "A real, unretouched documentary photograph of a crowded dance hall on a social dance night: a faded old ballroom seen wide from the door across the whole floor, shot on a wide lens in warm low light, with natural skin, real hair, real fabric with creases and folds, photographic grain, depth and light, nothing computer-generated. The floor is packed with ordinary people, adults of many ages from their twenties to their seventies and of every build, in their own everyday clothes. Couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; some couples have a woman leading a man, and some are two women or two men. Every dancer keeps their build and the colours of their clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. {look} {guardrails}",
+      "video_prompt_b4": "A real, unretouched documentary film of a crowded dance hall on a social dance night, a still wide shot from the door of a faded old ballroom. The floor is packed with ordinary people, adults of many ages and builds in everyday clothes, with natural skin, real hair and real fabric that creases and swings as they move. Couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it; some couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {slot}. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. {look} Photographic, natural skin.",
+      "skincheck": {
+        "min_px": 80,
+        "every": 4,
+        "erode_px": 1,
+        "min_skin_px": 12,
+        "eps": 0.003,
+        "median_stops": 0.75,
+        "min_samples": 6,
+        "run_stops": 1.0,
+        "run": 5,
+        "_what": "decisions 50's standing skin-tone check (crowd_take.py skincheck, on blender/m4_crowd_take.py --what skin: every person's visible skin as an ID render, every 4th frame). Flags a face whose median shift against the Blender frame (less the frame's own) is at least median_stops (x1.7 luminance) and dL L* over at least min_samples samples, or both on run consecutive samples. Set on the two controls (part B5): b_s48, where the lightening is known, flags E02a's follow (+1.37 stops, +8.9 L*), E02b's lead (+1.23, +6.3), E04a's lead (+0.96, +6.9) and darkens light faces (E04a's follow -1.32, -16; W03a's lead -0.97, -12.3); b_s46's largest is W03b's lead (+0.78 stops but +4.1 L*: a very dark face, L* 3.7, a shade lighter side by side), under it. min_face_px 40: smaller faces (the far floor) can't be judged by eye either",
+        "min_face_px": 40,
+        "dL": 5.0
+      }
     },
     "outfit_values": [
       2.4,
