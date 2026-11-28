@@ -7928,3 +7928,141 @@ A photograph taken without flash at a crowded social dance night in a dim old ba
 ```
 A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
 ```
+
+## renders/m4/crowd/probe_e2/E2a_s63.mp4
+
+- job: probe_e2_ltx; seed 63; 2026-11-28T15:16:26
+- stage2_noise_seed: 64
+- run: "E2a"
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 33
+- span: [1720, 1752]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e2/guide_33.mp4: relative inverse depth, one range over 1720-1784, reflected out 32 px)"
+- guide_strength: 1.0
+- first: "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"
+- first_strength: 1.0
+- mid_keys: null
+- last: null
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/crowd/probe_e2/E2a_s65.mp4
+
+- job: probe_e2_ltx; seed 65; 2026-11-28T15:16:50
+- stage2_noise_seed: 66
+- run: "E2a"
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 33
+- span: [1720, 1752]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e2/guide_33.mp4: relative inverse depth, one range over 1720-1784, reflected out 32 px)"
+- guide_strength: 1.0
+- first: "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"
+- first_strength: 1.0
+- mid_keys: null
+- last: null
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/crowd/probe_e2/E2b_s63.mp4
+
+- job: probe_e2_ltx; seed 63; 2026-11-28T15:17:00
+- stage2_noise_seed: 64
+- run: "E2b"
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 65
+- span: [1720, 1784]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e2/guide_65.mp4: relative inverse depth, one range over 1720-1784, reflected out 32 px)"
+- guide_strength: 1.0
+- first: "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"
+- first_strength: 1.0
+- mid_keys: null
+- last: null
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/crowd/probe_e2/E2b_s65.mp4
+
+- job: probe_e2_ltx; seed 65; 2026-11-28T15:17:22
+- stage2_noise_seed: 66
+- run: "E2b"
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 65
+- span: [1720, 1784]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e2/guide_65.mp4: relative inverse depth, one range over 1720-1784, reflected out 32 px)"
+- guide_strength: 1.0
+- first: "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"
+- first_strength: 1.0
+- mid_keys: null
+- last: null
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/crowd/probe_e2/E2c_s63.mp4
+
+- job: probe_e2_ltx; seed 63; 2026-11-28T15:17:42
+- stage2_noise_seed: 64
+- run: "E2c"
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 65
+- span: [1720, 1784]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e2/guide_65.mp4: relative inverse depth, one range over 1720-1784, reflected out 32 px)"
+- guide_strength: 1.0
+- first: "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"
+- first_strength: 1.0
+- mid_keys: {"16": "assets/gen/m4/probe_d3/wide_entrance_t12_f1736_E1Hr_s57.png", "strength": 1.0}
+- last: null
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/crowd/probe_e2/E2c_s65.mp4
+
+- job: probe_e2_ltx; seed 65; 2026-11-28T15:18:08
+- stage2_noise_seed: 66
+- run: "E2c"
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 65
+- span: [1720, 1784]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e2/guide_65.mp4: relative inverse depth, one range over 1720-1784, reflected out 32 px)"
+- guide_strength: 1.0
+- first: "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"
+- first_strength: 1.0
+- mid_keys: {"16": "assets/gen/m4/probe_d3/wide_entrance_t12_f1736_E1Hr_s57.png", "strength": 1.0}
+- last: null
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```

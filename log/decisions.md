@@ -1364,3 +1364,21 @@ Production log 55.
     - seams between tiles in motion;
     - the Follow's own tile.
   - **If it doesn't,** the key-chain fixes are research for M5, and the packed wides take decisions 56's option 1 now.
+
+## 63. 2026-11-28 — The photographic crowd is research, not production yet; the packed wides' choice goes to the human (agent, from production log 56; for the M4 gate)
+
+Production log 56; parts C–E2 (production log 50–56).
+- **Shown:** FLUX.2 under depth control, with a blurred colour source and held landmarks, then LTX-2.3 at tile scale,
+  makes photographic footage of our near dancers in the hall's light.
+- **Not solved:**
+  - the right person at each place beyond the front row;
+  - the middle rows past about 16 frames (the key chain ghosts or recasts);
+  - tile seams in motion.
+- **Options put to the human:**
+  1. **At the M4 gate, the packed wides as the camera-real Blender shot,** a stand-in and not the final look (decisions
+     56's option 1). The photographic crowd goes on as M5 research on the M5 floor:
+     - a key chain that doesn't ghost (a reference warped to the new positions, or per-person reference crops);
+     - a seed screen for the first key;
+     - a tighter, one-tile framing of S1.2, about 50 mm, keeping the clock, the screen and the arch.
+     **Recommended:** M5 re-solves the crowd and re-chooses the cameras, so a take built now would be redone.
+  2. **Keep searching now on S1.2:** the key-chain fix and the one-tile framing next. Days, with real risk.

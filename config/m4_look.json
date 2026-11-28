@@ -1493,6 +1493,34 @@
       "pad": 32,
       "key_strength": 1.0,
       "prompt": "A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last."
+    },
+    "probe_e2": {
+      "_what": "part E2 (decisions 62): how long LTX-2.3 carries the people from one key on wide_entrance t12: E2a 1720-1752 with the 1720 E1H s57 key as the first frame only; E2b 1720-1784 the same; E2c 1720-1784 with the 1736 key (E1Hr s57) as a mid key at 16; part E's canvas, two stages, depth guide at 1.0 and prompt (scripts/m4/probe_e2.py). Blender: the depth to 1784 and the skin and ID renders at 1736-1784 every 16 frames (render_probe_e with M4_PROBE_E_CFG=probe_e2)",
+      "frames": [
+        1720,
+        1784
+      ],
+      "new_keys": [],
+      "id_frames": [
+        1736,
+        1752,
+        1768,
+        1784
+      ],
+      "runs": {
+        "E2a": {
+          "n": 33,
+          "mid": null
+        },
+        "E2b": {
+          "n": 65,
+          "mid": null
+        },
+        "E2c": {
+          "n": 65,
+          "mid": 16
+        }
+      }
     }
   }
 }

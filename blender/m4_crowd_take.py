@@ -898,7 +898,7 @@ def render_probe_e(sc, info_b, frames, body, K, keys, a):
     probe_d3/: the clean frame (no haze, no defocus) at crowd.probe_e.new_keys; the skin and whole-person ID renders
     at crowd.probe_e.id_frames (all in one json, as part D3's 1736); the mist depth (near white, 16 bit) at every frame
     of crowd.probe_e.frames into probe_e/depth/, and at the new keys into probe_d/ as part D's."""
-    PE = CR["probe_e"]
+    PE = CR[__import__("os").environ.get("M4_PROBE_E_CFG", "probe_e")]     # (part E2: probe_e2)
     W1, H1 = CR["size"]
     cw = info_b["cameras"][TK["camera"]]
     F = CFG["blender"]["final"]

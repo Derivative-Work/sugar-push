@@ -10087,3 +10087,137 @@ stops on any take. `measure.json`, `measure_anchor.json`.
 - **Untested and cheap:** whether the key chain is needed at all. LTX ran in 14–29 s, and between 1720 and 1736 it
   held everyone. A take from the 1720 key alone under the depth guide, over 33 and 65 frames, shows how long LTX
   carries people by itself (decisions 62).
+
+## 56. 2026-11-28 — M4: the packed floor, part E2 (LTX-2.3 from one photographic key on one tile: the front row held for 33–65 frames, the middle rows recast within half a second; built by a subagent, reviewed by the agent; decisions 62)
+
+`wide_entrance` t12, part E's canvas (the 1216 tile reflected out to 1280²), two stages, the depth guide at 1.0 and
+part E's prompt. `scripts/m4/probe_e2.py`; config `crowd.probe_e2`; seeds `m4_probe_e2` [63, 64, 65, 66] (takes 63 and
+65, their stage-2 noise 64 and 66).
+
+**Plainly:** from the 1720 key alone, LTX holds the clearly visible near people for the whole 33 frames on both seeds,
+and for the whole 65 frames on one seed of two. On the other seed (63) the 65-frame take abandons the key within about
+8 frames: the scene brightens and the front dancers become other, lighter-skinned people. People who are partly
+hidden or turn away are redrawn as different people within 4–16 frames on every take, with or without a mid key. A
+good mid key at 1736 extends the partly hidden ones only to that key.
+
+### The runs
+
+- **Blender** (`render_probe_e` with `M4_PROBE_E_CFG=probe_e2`, 294 s): the depth at every frame 1720–1784, and the
+  skin and ID renders at 1736, 1752, 1768 and 1784 for the face masks.
+- **The guide:** one range over all 65 frames (`guide_65.mp4`); its first 33 frames are `guide_33.mp4`.
+- **The takes:**
+  - **E2a:** 1720–1752 (33), the 1720 E1H s57 key as the first frame only;
+  - **E2b:** 1720–1784 (65), the same;
+  - **E2c:** 1720–1784 (65), with the 1736 key (E1Hr s57) as a mid key at frame 16.
+  - Two seeds each. 65 frames at 1280² fit easily: 10–24 s a take, VRAM peak 31.9 GB, lowest available RAM
+    24.5 GB, the guard never tripped.
+- **Runs:** 6, verbatim in the prompt log.
+- **Machine:** ComfyUI up 10 min; GPU 291 MiB after.
+
+### Measures
+
+**Identity** (`review/m4_probe_e2_identity_<run>_s<seed>.jpg`, by eye: each near person's head every 2nd or 4th
+frame, Blender above the take, the keys outlined):
+
+| person | E2a s63 / s65 (33 f) | E2b s65 (65 f) | E2b s63 (65 f) | E2c s63 / s65 (65 f, mid key at 1736) |
+|---|---|---|---|---|
+| E01a's lead | holds | holds to 1784 | another, light-skinned man in blue from about 1728 | holds to 1784 |
+| E02a's lead | holds | holds to about 1784 (dim late) | another man from about 1728 | holds to 1784 |
+| E02a's follow | holds | holds (crossed by others from 1744) | a light-skinned woman in white from about 1728 | holds to 1784 |
+| E04a's lead | holds | holds | changes | holds to 1784 |
+| E06a's lead | holds | holds | holds | holds |
+| class:follow2 | holds | holds | holds | holds |
+| E03a's lead | changes about 1740–1749 | changes from about 1724 | changes | holds to the key (1736), then changes |
+| E03a's follow | partly hidden, changes | changes | changes | the key's older man from 1736 to about 1764, then changes |
+| E04a's follow | from behind, holds | a different face from about 1752 | changes | changes from about 1752 |
+| E06a's follow | changes from about 1732 | changes from about 1730 | changes | holds to about 1744, then morphs |
+
+**Skin** (each near face's median L* every frame against frame 0, with Blender's own change over the same frames taken
+off; the skin check's bars; `measure.json`):
+- **E2a, both seeds:** one flash, E03a's lead at 1745, where it changes person. No drift on anyone who holds.
+- **E2b s63:** flashes on seven of the near people from 1727–1732: the scene brightens and the people are recast.
+- **E2b s65:** flashes only on people who change or are crossed by others (E02a's follow at 1762, E04a's follow at
+  1761, class:follow2 at 1759, E02a's lead at 1776). The worst on a person who holds is E01a's lead, +0.69 stops at
+  1783.
+- **E2c:** flashes near the start on the people the 1736 key draws differently from 1720 (it is a little brighter),
+  and late flashes on the ones that change.
+- The measure also counts occlusions as flashes; the strips decide.
+
+**Footage:** every take reads as photographic footage: no melting or CG. Except:
+- **E2b s63:** its jump to a brighter, re-cast scene at about 1728 is a cut-like change.
+- **E2a s65:** a faint picture appears on the screen at about 1736–1752.
+
+Side-by-side MP4s (Blender | take) are in `renders/m4/crowd/probe_e2/sbs_<run>_s<seed>[_half_speed].mp4`.
+
+**Hands** (`review/m4_probe_e2_holds_{E2b,E2c}_s{63,65}.jpg`):
+- **E01a's hold,** the nearest: plain joined hands through 1784 on E2b s65 and E2c, regripping as the rig does near
+  the end.
+- **The class couple's hold:** plain.
+- **The others:** mostly hidden behind bodies, as in Blender. No objects, no fusing.
+
+**Motion** (part E's pose match every 2nd frame): 13–15 of 66 people in place on average on every take, about as at
+the first frame (11–12). It follows the rig through 65 frames. By eye nobody swaps place.
+
+**The hall** (`review/m4_probe_e2_hall.jpg`, the top of the tile every 8th frame):
+- The screen and the arch's bulb column hold through 65 frames on every take.
+- The left wall stays the same other hall (gilt, drapes, a chandelier) throughout, without drifting.
+
+### What it means for S1.2c (121 frames)
+
+- **One key isn't enough:**
+  - one take in four of 65 frames abandoned the key within 8 frames;
+  - the partly hidden middle rows change person within 4–16 frames on every take.
+- **Keys every 16 frames** (as part E) hold the front rows and, up to each key, the middle rows. But part E showed the
+  keys themselves can't yet be made consistent: they ghost with a reference, and recast without one.
+- **A practical reading:** LTX carries the clearly visible people for 33–65 frames from one good key, but which seed
+  does so isn't predictable. The middle rows need a key at least every 16 frames, and the key chain is unsolved.
+
+### Outputs
+
+- **Blender:** `renders/m4/crowd/probe_e/depth/` (to 1784); the skin and ID renders at 1736–1784 in
+  `renders/m4/crowd/probe_d3/wide_entrance/` (one json; part E's two-frame json saved as
+  `renders/m4/crowd/probe_e/{skin,ids}_2x_ids_1736_1752.json`).
+- **Takes:** `renders/m4/crowd/probe_e2/E2{a,b,c}_s{63,65}.mp4`.
+- **Videos:** `sbs_*.mp4` and `_half_speed.mp4`.
+- **Guides:** `guide_33.mp4`, `guide_65.mp4`, `guide/`.
+- **Measures:** `renders/m4/crowd/probe_e2/measure.json`.
+- **Sheets, each under 1 MB:**
+  - `review/m4_probe_e2_identity_E2{a,b,c}_s{63,65}.jpg`;
+  - `review/m4_probe_e2_holds_E2{b,c}_s{63,65}.jpg`;
+  - `review/m4_probe_e2_hall.jpg`.
+- **Scripts:**
+  - `scripts/m4/probe_e2.py` (guide, ltx, measure, sheets, videos, holds);
+  - `blender/m4_crowd_take.py` (`render_probe_e` reads its config from `M4_PROBE_E_CFG`);
+  - `scripts/m4/probe_d3.py` (`maps_at` without a clean render at later frames).
+- **Config:** `crowd.probe_e2`; seeds `m4_probe_e2`.
+
+### Open questions (part E2)
+
+71. **The route's state, for the human:**
+    - LTX can carry a good photographic key for 33–65 frames for the clearly visible people, though not on every
+      seed.
+    - The partly hidden people change within half a second whatever the keys.
+    - A 121-frame packed wide would need consistent keys every 16 frames (unsolved), a seed screen per tile, and
+      tile seams in motion (untested).
+    - Research for M5, or decisions 56's option 1 for the packed wides now?
+
+#### Lead agent's review
+
+- **Looked at** frames 4, 12 and 48 of `sbs_E2b_s63.mp4` and `sbs_E2b_s65.mp4` (Blender | take). Both bear out the
+  report:
+  - **s65:** the near dark-skinned lead, in his dark top, holds through 1768, and the take stays a dim, warm
+    photograph;
+  - **s63:** jumps at about 1728 to a brighter scene, where the same lead is a light-skinned grey-haired man in a blue
+    shirt. That skin change fails the take outright.
+- **Agreed: one key can't carry 121 frames, and the key chain isn't solved.**
+- **What the whole search (parts C–E2) has found:**
+  - **The look can be made:** photographic people in our places, in the hall's light, with our landmarks, in motion.
+  - **Three things are unsolved:**
+    - the right person at each place in the first key, beyond the front row;
+    - keeping the middle rows the same past about 16 frames;
+    - tile seams in motion.
+- **M5 changes the floor anyway.** M5 solves the crowd in the rig with floorcraft and re-chooses the cameras on it
+  (decisions 43, 46), so any packed-wide take built now would be redone on the M5 floor.
+- **A framing to try then:** a tighter view from the entrance, about what tile t12 shows (roughly 50 mm). It would
+  make the shot one tile, with no seams and people big enough to draw, if the clock, the screen and the arch can stay
+  in it.

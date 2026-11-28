@@ -476,13 +476,17 @@ def maps_at(name, row, fr):
         sp = {"camera": name, "s": 2, "box": row["box"]}
         return load_maps(sp)
     x0, y0, x1, y1 = row["box"]
-    clean = np.asarray(Image.open(OUT / name / f"clean_2x_{fr}.png").convert("RGB"))
+    cp = OUT / name / f"clean_2x_{fr}.png"
+    clean = np.asarray(Image.open(cp).convert("RGB")) if cp.exists() else None      # (part E2's later frames: IDs only)
     S_, MS = U.load(OUT / name / f"skin_2x_{fr:04d}.png", OUT / name / "skin_2x_ids.json")
     I, M = U.load(OUT / name / f"ids_2x_{fr:04d}.png", OUT / name / "ids_2x_ids.json")
-    d = np.asarray(Image.open(PD_.PDd / name / f"depth_2x_{fr}.png")).astype(np.float32)
+    dp = PD_.PDd / name / f"depth_2x_{fr}.png"
+    if not dp.exists():
+        dp = ROOT / "renders" / "m4" / "crowd" / "probe_e" / "depth" / f"{fr:04d}.png"
+    d = np.asarray(Image.open(dp)).astype(np.float32)
     d = d / (65535.0 if d.max() > 255 else 255.0)
     sl = (slice(y0, y1), slice(x0, x1))
-    return {"clean": clean[sl], "skin": S_[sl], "ids": I[sl], "alb": None, "depth": d[sl], "MS": MS, "M": M,
+    return {"clean": clean[sl] if clean is not None else None, "skin": S_[sl], "ids": I[sl], "alb": None, "depth": d[sl], "MS": MS, "M": M,
             "origin": (x0, y0), "size": x1 - x0}
 
 

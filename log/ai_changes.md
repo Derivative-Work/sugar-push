@@ -229,3 +229,12 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - from 1720 to 1736, photographic footage with the people kept and their motion following the rig;
   - from 1736 to 1752, the middle rows ghosted and morphed into the faulty last key, with two skin flashes on one
     seed.
+
+## 21. 2026-11-28 — M4: the packed floor, LTX-2.3 from one photographic key (production log 56)
+
+- **LTX-2.3** in two stages on one 1216 px tile, under the Blender depth, from one photographic key:
+  - kept the clearly visible near dancers the same people with steady skin for 33 frames (both seeds) and 65 frames
+    (one seed of two);
+  - on the other seed, abandoned the key within 8 frames for a brighter scene of other, lighter-skinned people;
+  - redrew partly hidden dancers as different people within 4–16 frames on every take;
+  - kept the held hall (screen, arch) and the invented left wall unchanged over 65 frames.
