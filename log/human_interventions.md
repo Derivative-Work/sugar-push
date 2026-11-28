@@ -417,3 +417,14 @@ Append-only. Every human action: when, what, and why.
   - the crowd follows the year as proposed: packed in 2015, thinning through 2019–2025, the floor full again in 2026
     only with clones.
 - **Done by the agent:** decisions 43; a packed-floor look test briefed to the look test's builder.
+
+## 27. 2026-11-28 — The packed crowd isn't all men leading women
+
+- **Note** (verbatim): "oh for the packed crowd: this is far too heteronormative for a typical dance floor. there's
+  usually at least one female lead and male follow -- make sure to include this for all except the 2026 one"
+- **Read as:** every crowded floor except 2026's clones has women leading and men following, as a real floor does:
+  at least one woman leading a man, visible, and the other pairings that follow from mixed roles (women leading women,
+  men leading men). The 2026 clone floor stays one couple's look.
+- **Checked by the agent:** the class as built has one woman leading (fig 11, lane y 2.4, with a woman following) and
+  every follow a woman (`config/dance.json` cast).
+- **Done by the agent:** decisions 44; sent to the look test's builder while it builds part A.

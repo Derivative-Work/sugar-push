@@ -987,3 +987,21 @@ Production log 41.
 - **Costs carried to M5:** the shot cameras on the floor (`slot_mid` and the M4 shots S2.2, S6.3, S8.4) stand where
   the crowd now dances, so each keeps a crew's space or moves, and the Follow's silhouette is re-chosen against a full
   floor; the route (b) takes so far were made on the 7-couple floor and are redone on the crowd.
+
+## 44. 2026-11-28 — The crowd's roles are mixed: women lead, men follow (human, from human interventions 27; for the M4 gate and M5)
+
+- **Every crowded floor but 2026's clones** (2015, the S5 thinning, 2025) casts the social couples' roles by person,
+  not by sex:
+  - at least one woman leading a man on each floor, placed where S1.2's wide (`wide_entrance`) and the mezzanine view
+    see them clearly, not lost at the back;
+  - women leading women and men leading men as well, a few of each on the 2015 floor; in all, about one couple in
+    six or seven not a man leading a woman, as a starting point;
+  - on the 2025 floor (about 10 couples) at least one woman leading a man among the few beside the class.
+- **The 2026 clone floor** keeps one couple's look on every lead and every follow (decisions 38): the sameness is the
+  artifact.
+- **The class stays as accepted at M3** (fig 11 already leads; every follow is a woman). A man following in the class
+  means recasting a follow and re-solving the rig, so it's left for the human to ask for.
+- **In the look test** the crowd is copies of the class's solved rigs dressed as other library people, carrying the
+  source dancer's proportions: a woman leading is dressed onto a lead's rig and a man following onto a follow's, so
+  each is matched to a source dancer of similar height and build (bone lengths within about 5%) and checked by eye that
+  the body isn't distorted. At M5 the rig solves each pairing on its own figures, so any pairing works there.
