@@ -4165,3 +4165,525 @@ A close section of a photograph of a crowded social dance night in a real, faded
 ```
 A close section of a photograph of a crowded social dance night in a real, faded old ballroom, taken with a real camera at night: real skin with pores and sheen, real hair, real fabric with creases and folds, photographic light and depth, nothing computer-generated. Every person stays exactly where they are and in the pose they have, and keeps their skin tone, build, hair and the colours of their clothes. In this section: the hall, no one close. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+## assets/gen/m4/probe_c2/wide_entrance/t14_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:45:54
+- variant: "V1"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["nearest faces"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a young man with dark brown skin and short dark hair, in a green top and grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a purple top and purple trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t06_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:47:25
+- variant: "V1"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 6
+- tile_box_2x: [464, 352, 1168, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_06.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["middle group"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and green trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a grey top and pale blue trousers; following, a middle-aged woman with light skin and a dark bob; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a maroon top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a light grey top and grey trousers; following, a middle-aged woman with light skin and a grey bob, in a pink top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a pale purple top and pale purple trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a brown top and grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a pale green top and pale green trousers; following, an older woman with dark brown skin and long dark hair, in a pale teal top and pale green trousers; a middle-aged man with dark brown skin and short dark hair, in a brown top and brown trousers, at the edge of the floor; a young man with dark brown skin and short dark hair, in a green top and green trousers, at the edge of the floor; an older man with dark brown skin and short dark hair, in a dark pink top and dark pink trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t07_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:48:52
+- variant: "V1"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["far group"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t14_V1L_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:49:00
+- variant: "V1L"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["nearest faces"]
+
+```
+Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t11_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:50:23
+- variant: "V1"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 11
+- tile_box_2x: [464, 704, 1168, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_11.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "empty, full denoise"
+- why: ["main couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and mustard trousers; following, an older woman with dark brown skin and long grey hair, in a purple top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and brown trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and a shaved head, in a dark grey top and mustard trousers; following, a middle-aged woman with dark brown skin and dark braids, in a dark grey top and maroon trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark blue top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t14_V1L_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:51:51
+- variant: "V1L"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["mixed-role couple"]
+
+```
+Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t12_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:54:32
+- variant: "V1"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t12_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:57:27
+- variant: "V1"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["nearest faces"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t06_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T09:58:53
+- variant: "V1"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 6
+- tile_box_2x: [464, 352, 1168, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_06.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["middle group"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a middle-aged man with dark brown skin and short dark hair, in a brown top and brown trousers, at the edge of the floor; a young man with dark brown skin and short dark hair, in a green top and grey trousers, at the edge of the floor; an older man with dark brown skin and short dark hair, in a dark pink top and dark green trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t07_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:00:20
+- variant: "V1"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_07.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["far group", "dark-skinned people"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a grey top and pale blue trousers; following, a middle-aged woman with light skin and a dark bob, in a mustard top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a dark grey top and dark blue trousers; following, a middle-aged woman with light skin and long brown hair, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale green top and green trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a green top and grey trousers; following, a middle-aged woman with light skin and a grey bob, in a pink top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and blue trousers; following, an older woman with light skin and close-cropped hair, in a light grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a pale purple top and pale purple trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a grey top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark pink top and a dark grey skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a pale green top and pale green trousers; following, an older woman with dark brown skin and long dark hair, in a pale green top and pale green trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t13_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:01:46
+- variant: "V1"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 13
+- tile_box_2x: [1392, 704, 2096, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_13.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "empty, full denoise"
+- why: ["main couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark blue top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and dark pink trousers; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t14_V1_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:04:28
+- variant: "V1"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["mixed-role couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and brown trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head, in a white top and pale green trousers; following, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark green trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pink top and grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark teal top and a dark grey skirt; a couple dancing, a man leading a woman: leading, a young man with light skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and dark braids, in a dark grey top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t14_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:05:54
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["nearest faces"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a young man with dark brown skin and short dark hair, in a green top and grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a purple top and purple trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t14_V2_s54.png
+
+- job: probe_c2_edit; seed 54; 2026-11-28T10:07:00
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["nearest faces"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a young man with dark brown skin and short dark hair, in a green top and grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a purple top and purple trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t06_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:08:06
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 6
+- tile_box_2x: [464, 352, 1168, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_06.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["middle group"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and green trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a grey top and pale blue trousers; following, a middle-aged woman with light skin and a dark bob; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a maroon top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a light grey top and grey trousers; following, a middle-aged woman with light skin and a grey bob, in a pink top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a pale purple top and pale purple trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a brown top and grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a pale green top and pale green trousers; following, an older woman with dark brown skin and long dark hair, in a pale teal top and pale green trousers; a middle-aged man with dark brown skin and short dark hair, in a brown top and brown trousers, at the edge of the floor; a young man with dark brown skin and short dark hair, in a green top and green trousers, at the edge of the floor; an older man with dark brown skin and short dark hair, in a dark pink top and dark pink trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t07_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:09:11
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["far group"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t11_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:10:20
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 11
+- tile_box_2x: [464, 704, 1168, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_11.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "render, denoise 0.75, no map"
+- why: ["main couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and mustard trousers; following, an older woman with dark brown skin and long grey hair, in a purple top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and brown trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and a shaved head, in a dark grey top and mustard trousers; following, a middle-aged woman with dark brown skin and dark braids, in a dark grey top and maroon trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark blue top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t12_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:12:23
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t12_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:13:30
+- variant: "V2"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["nearest faces"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t06_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:14:34
+- variant: "V2"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 6
+- tile_box_2x: [464, 352, 1168, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_06.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["middle group"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a middle-aged man with dark brown skin and short dark hair, in a brown top and brown trousers, at the edge of the floor; a young man with dark brown skin and short dark hair, in a green top and grey trousers, at the edge of the floor; an older man with dark brown skin and short dark hair, in a dark pink top and dark green trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t07_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:15:40
+- variant: "V2"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_07.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["far group", "dark-skinned people"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a grey top and pale blue trousers; following, a middle-aged woman with light skin and a dark bob, in a mustard top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a dark grey top and dark blue trousers; following, a middle-aged woman with light skin and long brown hair, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale green top and green trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a green top and grey trousers; following, a middle-aged woman with light skin and a grey bob, in a pink top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and blue trousers; following, an older woman with light skin and close-cropped hair, in a light grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a pale purple top and pale purple trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a grey top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark pink top and a dark grey skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a pale green top and pale green trousers; following, an older woman with dark brown skin and long dark hair, in a pale green top and pale green trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t13_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:16:46
+- variant: "V2"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 13
+- tile_box_2x: [1392, 704, 2096, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_13.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "render, denoise 0.75, no map"
+- why: ["main couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark blue top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and dark pink trousers; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t14_V2_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:18:48
+- variant: "V2"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["mixed-role couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and brown trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head, in a white top and pale green trousers; following, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark green trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pink top and grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark teal top and a dark grey skirt; a couple dancing, a man leading a woman: leading, a young man with light skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and dark braids, in a dark grey top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t06_V1L_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:19:53
+- variant: "V1L"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 6
+- tile_box_2x: [464, 352, 1168, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_06.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["middle group"]
+
+```
+Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t07_V1L_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:21:21
+- variant: "V1L"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png"
+- refs: ["blender_tile"]
+- latent: "empty, full denoise"
+- why: ["far group"]
+
+```
+Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t11_V1L_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:22:48
+- variant: "V1L"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 11
+- tile_box_2x: [464, 704, 1168, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_11.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "empty, full denoise"
+- why: ["main couple"]
+
+```
+Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/balcony_28/t13_V1L_s53.png
+
+- job: probe_c2_edit; seed 53; 2026-11-28T10:25:30
+- variant: "V1L"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 13
+- tile_box_2x: [1392, 704, 2096, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_13.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "empty, full denoise"
+- why: ["main couple"]
+
+```
+Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t14_V2_s54.png
+
+- job: probe_c2_edit; seed 54; 2026-11-28T10:28:10
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 14
+- tile_box_2x: [1856, 704, 2560, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_14.png"
+- refs: ["blender_tile"]
+- latent: "render, denoise 0.75, no map"
+- why: ["nearest faces"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a young man with dark brown skin and short dark hair, in a green top and grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers, at the edge of the floor; a middle-aged man with light skin and big curly dark hair, in a purple top and purple trousers, at the edge of the floor. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_c2/wide_entrance/t11_V2_s54.png
+
+- job: probe_c2_edit; seed 54; 2026-11-28T10:29:17
+- variant: "V2"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 11
+- tile_box_2x: [464, 704, 1168, 1408]
+- run_px: 1216
+- image1: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_11.png"
+- refs: ["blender_tile", "follow_ref", "follow_face"]
+- latent: "render, denoise 0.75, no map"
+- why: ["main couple"]
+
+```
+Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and mustard trousers; following, an older woman with dark brown skin and long grey hair, in a purple top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and brown trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and a shaved head, in a dark grey top and mustard trousers; following, a middle-aged woman with dark brown skin and dark braids, in a dark grey top and maroon trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark blue top and dark grey trousers. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 2 and 3; nobody else on the floor looks like her. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

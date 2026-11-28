@@ -1392,6 +1392,21 @@
           "_note": "too strong in this dark hall: at 2x crops it swamped the faces"
         }
       }
+    },
+    "probe_c2": {
+      "_what": "part C2 (decisions 55): FLUX.2 [dev] as an editor on a few of part C's small tiles (scripts/m4/probe_c2.py): the Blender tile as reference image 1 at its run size, her references as images 2 and 3 in her tile, an edit instruction; V1 from empty noise, V2 with the render's latent at v2_denoise (no map), V1L with the lighter instruction",
+      "cameras": [
+        "wide_entrance",
+        "balcony_28"
+      ],
+      "v2_denoise": 0.75,
+      "prompts": {
+        "edit": "Turn image 1 into a real photograph taken with a camera at a crowded social dance: exactly the same people in exactly the same places, poses, framing and light; each person keeps their skin tone, hair, build and clothes: {people}. Real skin with pores and sheen, real hair, fabric with creases and weight, nothing computer-generated. {her}{guardrails}",
+        "light": "Make image 1 look like a real photograph taken with a camera; change nothing else: the same people in the same places, poses, framing and light, each keeping their skin tone, hair, build and clothes. {her}{guardrails}"
+      },
+      "min_corr": 0.08,
+      "max_shift_px": 200,
+      "_measure": "placement per person: phase correlation of gradient magnitude in the person's box (+24 px) between the Blender tile and the output; a shift counts only with a peak of at least min_corr and under max_shift_px, else the person is 'not found' in place; edge px: the median distance from the person's matte edge to the output's nearest Canny edge"
     }
   }
 }

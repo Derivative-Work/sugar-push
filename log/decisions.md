@@ -1222,3 +1222,22 @@ Production log 50.
 - **Then:** if C2's tiles read as photographs and hold the people, a composited key goes to the human with the
   camera-real look. If not, open question 57 goes to the human: a different model, or a camera-real Blender wide with
   render-like people.
+
+## 56. 2026-11-28 — FLUX.2 can draw a photographic floor but not ours; open question 57 goes to the human with a structure-controlled FLUX.2 as the recommended test (agent, from production log 51; for the M4 gate)
+
+Production log 51.
+- **What FLUX.2 does:** from noise (V1) it draws a photograph of someone else's dance; from the render (V2) it returns
+  the render; told to change nothing (V1L) it gives clean CG and pastes in the reference person. Nothing installed
+  draws our crowd photographically.
+- **Options to the human (open question 57):**
+  1. **A camera-real Blender wide,** render-like people, available now:
+     - `balcony_28`'s room look, the people soft and dim in the haze;
+     - mixed-role couples restaged into its view.
+  2. **FLUX.2 drawing from noise under a structure control** (FLUX.2-dev-Fun-Controlnet-Union: depth, edges and pose
+     from the Blender build):
+     - **Install:** the checkpoint and a community node pack in the shared `~/ComfyUI`, its code read first;
+     - **Test:** stills on part C's tiles, the per-person list, the skin check and by eye, about half a day;
+     - **Risks:** skin (V1 changed 12–18 people a tile), and the same people from key to key;
+     - **Recommended:** time-boxed, with 1 as the fallback.
+  3. **The model's own crowd round a controlled main couple:** photographic, but the crowd won't dance West Coast
+     Swing, and the roles and skin tones would be out of control. Not recommended.

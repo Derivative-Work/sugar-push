@@ -164,3 +164,17 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - began to fuse a raised hand.
 - **FLUX.2 one pass at b_s50p's settings on the camera-real frames (E):** close to the Blender frame, as on
   wide_entrance.
+
+## 16. 2026-11-28 — M4: the packed floor, FLUX.2 [dev] as an editor on the tiles (production log 51)
+
+- **FLUX.2 [dev] edit, the Blender tile as reference from empty noise (V1):**
+  - on `wide_entrance` tiles, drew a new crowd: a flash-lit photograph of other, mostly older people, in the colours
+    the prompt named, nobody in place;
+  - in her tile, moved the camera to floor level;
+  - on `balcony_28` tiles, kept positions but relit and recoloured everyone, with faces redrawn.
+- **FLUX.2 edit with the render's latent at 0.75 (V2):** returned the render, everyone in place, slightly brighter.
+- **FLUX.2 edit with "change nothing else" (V1L):**
+  - kept positions, but relit everything flat and bright, saturated colour and dropped the haze;
+  - redrew some faces as other people and lightened or darkened many;
+  - in both of her tiles, pasted the Follow's reference in as a new, large woman facing the camera, replacing a
+    dancer on `wide_entrance`.

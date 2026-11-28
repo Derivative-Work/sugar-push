@@ -9169,3 +9169,137 @@ the Follow's references go in her tile.
   untested whether the people stay in place closely enough to composite, and whether skin tones hold.
 - **For any camera-real framing:** `balcony_28` and `floor_28` both lose C0 and E04a. A camera-real wide needs
   mixed-role couples restaged into its view (decisions 44: at least one woman leading a man, visible).
+
+## 51. 2026-11-28 — M4: the packed floor, part C2 (FLUX.2 [dev] as an editor on part C's tiles: from noise a photograph of other people, from the render the render; built by a subagent, reviewed by the agent; decisions 55)
+
+Frame 1720, the 2× Blender renders of `wide_entrance` and `balcony_28`, five of part C's small tiles per camera (704 px
+of the 2× frame run at 1216 px). `scripts/m4/probe_c2.py`; config `crowd.probe_c2`; seeds `m4_probe_c2` [53, 54].
+
+**Plainly: no variant gives a photograph of the same people.** I stopped after the tiles; there is no composited
+key. Each variant fails a different way:
+
+| variant | photograph? | people in place? | people the same? | skin |
+|---|---|---|---|---|
+| V1, from empty noise | Yes: a bright flash photograph of an older crowd | Not on wide_entrance; partly on balcony_28 | No: a new crowd from the per-person list, at its words | Not measurable on wide_entrance (people moved); on balcony_28, faces relit and recoloured |
+| V2, render latent at 0.75 | No: the render, slightly brighter | Exactly | Yes | Mostly held |
+| V1L, lighter instruction | No: a bright, saturated, clean CG image | Exactly | No: some faces redrawn, and her references pasted in as a new person | Many faces relit, lighter or darker |
+
+**V1** (the instruction from empty noise):
+- **On `wide_entrance`** it draws a new picture from the prompt's list of people: a bright, flash-lit, saturated
+  photograph of an older crowd in the colours the list names. Nobody stays in place (0–1 of 10–63 people per tile
+  found within 4 px). In her tile the camera even moves to floor level.
+- **On `balcony_28`'s high, floor-filled tiles** it keeps most positions (36–39 of 38–43 within 4 px). It relights
+  and recolours everyone, though: the haze and bulbs are gone, the clothes are the list's colours, and faces and
+  hair are redrawn (12–18 skin flags a tile).
+
+**V2** (the same reference and instruction, with the render's own latent at denoise 0.75 and no map):
+- **Placement:** every person in place (median shift 0.1 px, edges within 1 px).
+- **Look:** the render with slightly brighter faces. In 10 tiles and 2 second seeds, no tile reads as a photograph.
+- **Skin flags:** 0–2 a tile, except `balcony_28` t07 with 9: small, dim, hazy faces where the measure is noisy. By
+  eye that tile is the render.
+
+**V1L** (the lighter instruction, "make it look like a photograph, change nothing else", from empty noise):
+- **Placement:** every person kept in place (median 0.2–0.4 px).
+- **Look:** relit flat and bright, with saturated colour and the haze gone. It looks more like a clean CG image than
+  a photograph.
+- **Faces:** some are redrawn as other people (`room:bal_table_e3`, `bal_crowdp_11`), and many are lighter or
+  darker (12–23 flags a tile).
+- **In both of her tiles,** the Follow's references (images 2 and 3) are pasted in as a new, large woman facing the
+  camera. On `wide_entrance` she replaces a dancer in the foreground; on `balcony_28` she stands among the dancers.
+  Her facing, her place and the dance are all lost.
+
+### The runs, and what they measure
+
+Placement: phase correlation of gradients in each person's box (+24 px), Blender tile against output; a person counts
+as found with a peak ≥ 0.08 and a shift under 200 px. Skin: the skin check on each face, shifted by that placement
+(`renders/m4/crowd/probe_c2/measure.json`).
+
+| tile | why | V1 s53 placed / flags | V2 s53 placed / flags | V2 s54 placed / flags | V1L s53 placed / flags |
+|---|---|---|---|---|---|
+| wide t14 | nearest faces | 0/10 / 8 | 10/10 / 1 | 10/10 / 2 | 10/10 / 2 |
+| wide t06 | middle group | 0/55 / – | 55/55 / 1 | | 55/55 / 12 |
+| wide t07 | far group | 1/62 / – | 62/62 / 0 | | |
+| wide t11 | main couple | 0/56 / 22 | 56/56 / 0 | 56/56 / 1 | 56/56 / 23 |
+| wide t12 | mixed-role couple, dark-skinned people (C0, E02a's follow) | 0/63 / – | 63/63 / 0 | | |
+| balcony t12 | nearest faces | 39/43 / 14 | 43/43 / 0 | | |
+| balcony t06 | middle group | 0/14 / 6 | 14/14 / 1 | | |
+| balcony t07 | far group, dark-skinned people | 36/38 / 18 | 38/38 / 9 | | |
+| balcony t13 | main couple | 0/43 / 0 | 43/43 / 0 | | 43/43 / 17 |
+| balcony t14 | mixed-role couple (E04a) | 37/43 / 12 | 43/43 / 2 | | 42/43 / 19 |
+
+"–": no face could be measured, the people having moved.
+
+**Not run, against the hour:** the second seed for V1 and V1L, and V2's second seed on all but two tiles. I cut the
+queue twice when the pattern was clear:
+- V1 replaced or relit everyone on every tile;
+- V2 copied the render on every tile;
+- V1L relit and redrew, and put her in as a new person.
+
+The 27 runs are V1 ×10, V2 ×12 and V1L ×5. The prompt log has 29 entries: two are runs I interrupted in ComfyUI
+during the reshuffle and that left no output (`wide_entrance` t14 V2 s54's first try, made again later, and t07 V1L
+s53).
+
+**Her facing and the roles:**
+- **V2:** her facing, C0 (a woman leading a man), E02a's follow and E04a (two men) as in Blender.
+- **V1:** none of them survives.
+- **V1L:** they hold where she isn't pasted in, but her own tile fails (above).
+
+**Hands:**
+- **V2:** the render's hands.
+- **V1:** new, plausible hands on new people.
+- **V1L:** cleaner, CG-like hands. No objects in any.
+
+### ComfyUI
+
+- **Before:** GPU 291 MiB, 35.5 GB available, no other process.
+- **During:** up 46 min. Lowest available RAM 32.0 GB, VRAM peak 31.6 GB, the guard never tripped.
+- **Each run:** about 85 s; 120–160 s with her references.
+- **Stopped:** 35 GB, GPU 291 MiB.
+
+### Outputs
+
+- **Tiles:** `assets/gen/m4/probe_c2/<camera>/t<NN>_{V1,V2,V1L}_s{53,54}.png`.
+- **The picks and measures:** `renders/m4/crowd/probe_c2/tiles.json`, `measure.json`.
+- **Sheets:**
+  - `review/m4_probe_c2_<camera>_t<NN>.jpg`: the Blender tile and every output at full run size, with placement and
+    skin flags;
+  - `review/m4_probe_c2_<camera>_faces.jpg`: 2× crops of every dark-skinned face and every near face, Blender | each
+    output, with the skin numbers.
+- **Script:** `scripts/m4/probe_c2.py` (pick, gen, measure, sheets).
+- **Config:** `crowd.probe_c2`; seeds `m4_probe_c2` [53, 54].
+- **Prompts:** each prompt and seed verbatim in `log/prompts/m4_look.md` (29 entries, two of them the interrupted
+  runs).
+
+### Open questions (part C2)
+
+60. **FLUX.2 [dev] can't do this edit on our tiles.**
+    - From noise it makes a photograph of someone else's dance.
+    - From the render it returns the render.
+    - Told to change nothing, it relights, redraws faces and pastes the reference person in.
+    - That closes FLUX.2 as the crowd's restyler. Question 57 (a different crowd or video model, or a camera-real
+      Blender wide with render-like people) goes to the human as decisions 55 planned.
+61. **An open sub-question, if a model is tried next:** V1's photographs came from the per-person list. A model that
+    follows a layout (depth or pose control from scratch, with a list like that) might give real people in our
+    places; the brief's identity and skin rules would still need checking per person.
+
+#### Lead agent's review
+
+- **Looked at** `review/m4_probe_c2_wide_entrance_t11.jpg` (the main couple's tile, every variant) and
+  `review/m4_probe_c2_balcony_28_t06.jpg`:
+  - **Agreed: no variant gives a photograph of our people.**
+  - **V1 is the first generated packed floor in this project that reads as a photograph:** real faces, hair, fabric
+    and light. It isn't our floor:
+    - on t11 the camera drops, and an older crowd in close holds, not slots, stands where our couples were;
+    - on balcony_28 t06, mostly the mezzanine wall and seated people in Blender, V1 draws a full dance floor (39 px
+      shift). The builder's "36–39 of 38–43 people within 4 px" is for balcony_28's floor-filled tiles only.
+  - **V2 is the render, and V1L clean CG.** V1L also pastes the Follow's reference in as a large woman facing the
+    camera; references don't go into an edit that is told to change nothing.
+- **So FLUX.2 has the look but no control over the people.** A key drawn from noise to a layout needs a structure
+  control (depth, edges, pose) at full strength. One exists for the installed model: Alibaba PAI's
+  FLUX.2-dev-Fun-Controlnet-Union (canny, HED, depth, pose, MLSD), run in ComfyUI through a community node pack (JLC
+  Flux2 ControlNet, or comfyui-flux2fun-controlnet). Its licence is non-commercial, as FLUX.2 [dev]'s is. Installing it
+  puts third-party code into the shared `~/ComfyUI`, so the human decides; the code is read before it runs.
+- **Even if it works, two problems remain:**
+  - **The same people from key to key:** eleven keys drawn from noise draw eleven crowds, and LTX would morph between
+    them;
+  - **Skin:** V1's tiles changed 12–18 people's skin per tile, even with each person named.
