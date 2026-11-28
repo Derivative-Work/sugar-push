@@ -1331,3 +1331,20 @@ Production log 54. Parts D–D3 used about 2 h 40 of the 3 h box.
   2. **The camera-real Blender wide** (decisions 56's option 1), render-like people soft in the haze. Optionally with the
      generated stage end, if it can be matched without the people looking pasted in.
 - **Recommended:** the one-tile LTX test, because it decides whether the build is worth starting.
+
+## 61. 2026-11-28 — Part E: LTX-2.3 between chained photographic keys on one tile (agent, from human interventions 31; for the M4 gate)
+
+- **The tile:** wide_entrance t12 (the near dancers), frames 1720–1752 (33 frames, about 1.4 s).
+- **The keys:** part D3's E1H keys, seed 57:
+  - 1720;
+  - 1736, with 1720 as its reference;
+  - 1752, a new key with 1736 as its reference.
+- **The video:** LTX-2.3 at the tile's own scale (two stages, as route (b)), under the tile's Blender depth (or edges)
+  through the union IC-LoRA, two seeds.
+- **Judged against the keys, not Blender.** Getting the first key's people right is a separate problem (decisions 60):
+  - does the clip read as photographic footage between the keys?
+  - does each near person stay the same person, with the same skin tone, frame by frame?
+  - are the joined hands plain?
+  - does the motion follow the rig?
+- **Then:** if it holds, the tiled build is planned for the human. If not, decisions 56's option 1. About 1–2 GPU
+  hours.

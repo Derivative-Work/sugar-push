@@ -452,3 +452,10 @@ Append-only. Every human action: when, what, and why.
   pose from the Blender build). This allows the community node pack and the checkpoint to be installed in the shared
   `~/ComfyUI`, the pack's code read first; stills on part C's tiles, the camera-real Blender wide as the fallback.
 - **Done by the agent:** decisions 57; the node pack read and installed; part D briefed to the look test's builder.
+
+## 31. 2026-11-28 — Try the one-tile video test
+
+- **Note** (verbatim): "Yes try it"
+- **Read as:** decisions 60's option 1: the deciding test first, LTX-2.3 between chained photographic keys on one
+  tile, about a second of video. The tiled build waits on its result.
+- **Done by the agent:** decisions 61; part E briefed to the look test's builder.
