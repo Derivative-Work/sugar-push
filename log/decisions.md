@@ -922,3 +922,20 @@ Production log 40.
 - **The fused hands** (open question 21): the merged-mesh clasp is kept. At two-shot distance it's subtle, which suits
   S8, where the clones carry the melt. The brief's peak for hands is S11–S12 ("hand fused to whoever is there"). There,
   at M5, the merge grows further late in the shot, framed so the hands read.
+
+## 41. 2026-11-27 — M4: every generated take checked for the rig's hands and both dancers' facing; the pose guide rejected for turns (agent, from human interventions 24)
+
+- **A standing check before any generated take goes to the human:** `scripts/m4/hand_check.py`, hooked into
+  `scripts/m4_review.py`.
+  - A 2D whole-body pose estimator with left and right labels reads each take.
+  - Its people are matched to the rig's projected skeletons.
+  - For the Follow and her lead, the hands at the joined point must be the rig's pair, with no swap partway through a
+    pattern.
+  - Each dancer's facing must match the rig's (computed from the shoulder line and the shot camera).
+  - Disagreements are reported as runs of 4 frames or more, then spot-checked by eye.
+  - The two checks go together, because a front/back flip of either dancer swaps his or her left and right.
+- **Correction to decisions 40 and production log 40:** the pose guide (T2) turned her the right way but flipped the lead
+  to face the camera, so he leads with his right hand. T2 is rejected. **T3 (the depth guide with mid-turn keys) is the
+  only fix so far that matches the rig for both dancers;** it stays the default for every turn. Its keys are set for
+  both dancers' facing.
+- **The estimator** is a new dependency (open-licensed, weights under `models/`, the download logged).

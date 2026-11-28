@@ -370,3 +370,24 @@ Append-only. Every human action: when, what, and why.
     strips and are checked with the fix.
 - **Done by the agent:** three fixes briefed to the look test's builder for S8.4 (decisions 39); production log entry
   with the results.
+
+## 24. 2026-11-27 — M4: a check that the generated takes use the rig's hands; the pose-guide take's lead uses the wrong hand
+
+- **Notes** (verbatim, two messages):
+  - "also add a check for making sure that the used hand is the same..."
+  - "(v3 with pose guide has the lead using his right hand instead of the left; not what's asked for here, even if it
+    *is* done correctly)"
+- **Reviewed:** `renders/m4/review/S8.4_staged_v3.mp4` and `S6.3_staged_v3.mp4` (production log 40), sent to the human's
+  device.
+- **Read as:**
+  - every generated take is checked to use the same hands as the rig: the same joined pair (in S8.4's tuck turn his
+    left holding her right), with no swap to the other hand partway through;
+  - S8.4's pose-guide take (T2) fails it. The lead leads the tuck turn with his right hand, where the rig has his left.
+    A tuck turn can be led from that hand too ("done correctly"), but the take must dance what the rig dances.
+- **Checked by the agent:** in the rig, Lead 2 faces 103–132° from the camera (his back three-quarters to it, toward
+  screen-left) through 1716–1776, his left wrist joined to her right (10–14 cm) and raised to 1.65–1.70 m. In T2 the model
+  turned him to face the camera (his face and tie visible), so the raised arm is his right: the pose guide fixed her
+  facing and flipped his. T1 (depth) and T3 (depth with the mid-turn keys) keep his back to the camera and his left hand
+  up. Production log 40's review and decisions 40 called T2 "right"; that judged her turn only.
+- **Done by the agent:** the hand-and-facing check briefed to the look test's builder, with T2 as a known failure it must
+  flag (decisions 41).
