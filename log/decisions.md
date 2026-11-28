@@ -1382,3 +1382,32 @@ Production log 56; parts C–E2 (production log 50–56).
      - a tighter, one-tile framing of S1.2, about 50 mm, keeping the clock, the screen and the arch.
      **Recommended:** M5 re-solves the crowd and re-chooses the cameras, so a take built now would be redone.
   2. **Keep searching now on S1.2:** the key-chain fix and the one-tile framing next. Days, with real risk.
+
+## 64. 2026-11-28 — S1.2's packed wide as a camera-real Blender take, a stand-in; the fact checks alongside (agent, from human interventions 32; for the M4 gate)
+
+- **The stand-in:** S1.2's packed wide rendered in Blender as a real camera would film it (decisions 56's option 1;
+  part C's look). It stands in at the M4 gate and in the M5 animatic until the photographic crowd works.
+- **The framing: `balcony_28`** (open question 58).
+  - **Why:** from the balcony the people are small, soft and dim in the haze, so they read least like a render. The
+    hall is at its best: haze, haloed bulbs, dark corners, the floor falling out of focus.
+  - **Its fault fixed:** the camera nudged so no near bulb sits on the main couple or a mixed-role couple at any frame
+    of the take. The near strand may stay as foreground.
+  - **Left out:** `floor_28` brings the near people up close, where they read as figures, and needs W00a moved.
+    `wide_entrance`, the cut list's camera, keeps everything sharp at 17 mm.
+- **Roles (decisions 44):** at least one woman leading a man and one same-sex couple clearly readable in this view.
+  Couples already in view are re-dressed (heights checked; rotated, never mirrored).
+- **The take:**
+  - S1.2c's window, 1696–1816, at 1280×704, the same as the other takes;
+  - part C's look (`crowd.probe_c.look`), motion blur at shutter 0.5, grain after the render.
+- **The checks:**
+  - the main couple not hidden at any frame (measured from the skeletons);
+  - the clock reads 9:00;
+  - no body through another in view;
+  - the mixed-role couples readable;
+  - by eye at full and half speed.
+  Skin and hands are Blender's own, since nothing is generated, so the skin and hand checks don't apply.
+- **The other packed wides** (S8.2, S11.7) take the same look in the M5 animatic, on the M5 floor.
+- **Alongside, on the CPU:** the five "Verify" rows of the fact card against primary sources (M6), and Microsoft's
+  final outage report against F11's "a day, a night" (M1). The plan runs these alongside M2–M5. A finding that
+  changes a lyric or a caption goes to the human.
+- **Then:** the M4 gate put together for the human, with the stand-in.

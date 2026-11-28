@@ -459,3 +459,12 @@ Append-only. Every human action: when, what, and why.
 - **Read as:** decisions 60's option 1: the deciding test first, LTX-2.3 between chained photographic keys on one
   tile, about a second of video. The tiled build waits on its result.
 - **Done by the agent:** decisions 61; part E briefed to the look test's builder.
+
+## 32. 2026-11-28 — Make the stand-in and keep going
+
+- **Note** (verbatim): "Makes sense to me, make the stand-in and keep going"
+- **Read as:** decisions 63's option 1. At the M4 gate the packed wides are the camera-real Blender shot, a stand-in
+  and not the final look, and the photographic crowd goes on as M5 research on the M5 floor. "Keep going": carry on
+  with the work that doesn't wait on the human: the stand-in, the M4 gate put together, and the fact checks (M6) and
+  the outage report (M1), which the plan runs alongside.
+- **Done by the agent:** decisions 64; the stand-in briefed to the look test's builder; the fact checks briefed.
