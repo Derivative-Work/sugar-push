@@ -69,3 +69,11 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - the head pass gave the cloned follows women's own faces rather than the one face.
 - **LTX-2.3:** with the depth guide it still re-dressed one or two cloned follows in blue, despite the class's clothes
   in the prompt.
+
+## 8. 2026-11-27 — M4: hands and facing against the rig (production log 41)
+
+- **LTX-2.3 with the pose guide (S8.4 T2):** turned Lead 2 to face the camera, where the rig has his back
+  three-quarters to it, so he leads the tuck turn with his right hand instead of his left (human interventions 24).
+- **LTX-2.3, dial v2's 2025 step (S6.3):** stretched her arm out past him and broke the hold at 1481–1492.
+- **LTX-2.3 with the depth guide (S8.4 staged v2 held, T1):** turned her body the rig's way but kept her face turned
+  away, with hair and arm over it, through 1738–1747, where the rig shows her face.

@@ -16,10 +16,17 @@ dependencies = [
     "opencv-python-headless==4.10.*",
     "espeakng-loader>=0.2.4",
     "piper-tts>=1.8.0",
+    "rtmlib>=0.0.16",
 ]
 
 [tool.uv]
 package = false
+# rtmlib (the M4 hand and facing check) asks for opencv-python and opencv-contrib-python; they would shadow the pinned
+# opencv-python-headless 4.10 (one cv2 module, three packages). rtmlib needs only cv2 basics, so the two are kept out.
+override-dependencies = [
+    "opencv-python; sys_platform == 'never'",
+    "opencv-contrib-python; sys_platform == 'never'",
+]
 
 # Same pins as The Distillation Job and Folks Like Us: whisperx 3.8.6 pins torch 2.8, and
 # cu128 is the first build with the RTX 5090's sm_120 kernels. ComfyUI has its own venv (scripts/setup_env.sh).

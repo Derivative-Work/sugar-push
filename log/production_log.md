@@ -7042,3 +7042,137 @@ The human then noted "the tucks are going the wrong direction". Same rules as be
     Uncanny, not a wound, nothing head-like. Subtle at two-shot distance.
 - **Guardrails:** as the subagent's report; the toe-capped sneakers stay an M5 set fix.
 - **The open questions** (19–21) are answered in decisions 40.
+
+## 41. 2026-11-27 — M4: the hand and facing check on every route (b) take (built by a subagent, reviewed by the agent; rtmlib 0.0.16 with YOLOX-m and RTMW-x on the CPU)
+
+A standing check of every route (b) take against the rig, for the Follow and her lead, per frame:
+- **hands:** the joined hands are the rig's pair, e.g. his left holding her right, or both in a two-hand hold, and the
+  take doesn't move the connection to the other hand partway through;
+- **facing:** each dancer's body faces the way the rig's does. A front/back flip swaps left and right, so the two
+  checks go together;
+- **face seen:** where the rig's face is toward the camera, the take shows it. This was added when the body check
+  passed takes whose turn still reads wrong by eye (below).
+
+### How
+
+- **`scripts/m4/hand_check.py`** (new).
+- **The rig side:** `joints.npz` and the shot camera (`scripts/m4_camera.py`).
+  - Joined hands are a lead hand and a follow hand whose centres are under 12 cm apart.
+  - Facing is the body's forward (up × the left-to-right shoulder line) in camera space: 0 facing the camera, +90
+    toward the right of the frame, −90 the left, 180 the back. The head's angle is taken from the ears' midpoint to
+    the nose.
+- **The take side:** rtmlib 0.0.16 (Apache-2.0), on the CPU (onnxruntime), about 0.12 s a frame.
+  - YOLOX-m (HumanArt) finds the people, and the boxes matching the rig's projected skeletons go to RTMW-x
+    whole-body (COCO-WholeBody, 133 points with left and right labels).
+  - **Hands:** the detected wrists nearest each of the rig's joined points (projected). In a two-hand hold, the order
+    of the take's two wrists along the line between the rig's two points.
+  - **Facing:** the shoulders' screen order over the torso's length (the right shoulder left of the left by over 0.35
+    torso lengths is front, right of it back, between them a side, its direction from the nose). Agree if it's the
+    rig's category (front under 60°, back over 120°), with 15° of give at each edge.
+  - **Face seen:** RTMW's nose score of 5 or more, judged only where the rig's head is within 50° of the camera.
+- **Disagreements** are reported as runs of 4 frames or more, with RTMW's confidence (its SimCC scores run about
+  1–8, not 0–1). Every flagged run is on a sheet, rig beside take, for a check by eye.
+- **The models:** `models/rtmlib/` (git-ignored), from OpenMMLab's download server (Apache-2.0), unzipped:
+  - `curl -sSL -o models/rtmlib/yolox_m_8xb8-300e_humanart-c2c7a14a.zip https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip`
+    (sha256 `a000224f…93adde`);
+  - `curl -sSL -o models/rtmlib/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.zip https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.zip`
+    (sha256 `a87e1af4…96ffd`);
+  - then `unzip` each into a folder of its own name.
+- **The environment:** `uv add rtmlib`.
+  - rtmlib asks for opencv-python and opencv-contrib-python 5.1, which shadowed the pinned
+    opencv-python-headless 4.10, so `cv2` changed under the rest of the code.
+  - `pyproject.toml` `[tool.uv] override-dependencies` now keeps the two out, and
+    `uv sync --reinstall-package opencv-python-headless` restored 4.10. rtmlib runs on it. `uv.lock` changed.
+- **The review hook:** `scripts/m4_review.py` runs the check before any review output (`--no-check` skips it). Takes
+  already checked (their CSV newer than the take) are read back, so it costs seconds.
+
+### Fixes to the check itself, each found by looking at what it flagged
+
+1. **RTMW's scores** are SimCC confidences (about 1–8), not 0–1. RTMW also reports a face, at a score near 4, on
+   back views, so face visibility can't decide front from back; the shoulders' screen order does.
+2. **A two-hand hold seen side on** (S2.2): the two joined points nearly overlap on screen. The generated couple also
+   stands about 80 px off the rig's projection, so nearest-point matching read a swap. Fixed by comparing the order
+   of the two hands along the line between the points.
+3. **The hand's 21 points:** in a clasped hold they slide onto the partner's hand (S2.2's "her right hand" landed on
+   his), so the check uses the wrists, which RTMW labelled right there.
+4. **"Face seen" added:** the body check passed S8.4's staged held v2 and T1, whose turns read wrong by eye. At full
+   size, their body does turn the rig's way (in staged held v2 her belt buckle faces the camera at 1744, her back
+   pockets by 1753). But her head is turned away, hair and arm over her face, through 1738–1747, where the rig shows
+   her face. That is what reads as "the wrong direction". RTMW's nose score separates the two cases cleanly there:
+   3.2–5.1 with the face hidden, 6.4–7.8 shown (T3).
+
+### Results (`renders/m4/checks/summary.txt`, `review/m4_hand_check.txt`)
+
+| Take | Hands | Facing | Face seen | Verdict |
+| --- | --- | --- | --- | --- |
+| S2.2 b_s41 | agree | agree | — | agrees |
+| S2.2 b_s42 | agree | lead 522–525 (the estimator's error, below) | — | agrees once read by eye |
+| S6.3 b_s41, b_s42 | agree | agree | — | agree |
+| S6.3 dial v1 (all four) | agree | agree | — | agree |
+| S6.3 dial v2 2019–2025, 2026 melt | agree | agree | — | agree |
+| S6.3 dial v2 2025 | her 1481–1492 (real: her arm stretches out past him and the hold breaks) | agree | — | disagrees |
+| S6.3 staged v2 and v3, held and melt | agree | agree | — | agree |
+| S8.4 b_s41 | her 1679–1692 | her 1708–1744, 1761–1774 | her 1740–1744 | disagrees |
+| S8.4 b_s42 | both, 1679–1694 and 1774–1780 | her 1717–1748, his 1726–1744 | her 1740–1750 | disagrees |
+| S8.4 staged v2 held | agree | agree | her 1745–1750 | disagrees |
+| S8.4 staged v2 melt | his 1682–1777 (24%) | both through the turn | — | disagrees |
+| S8.4 v3 T1 (fixed prompt, depth) | agree | agree | her 1744–1750 | disagrees |
+| S8.4 v3 T2 (pose guide) | his 1680–1755, 1767–1787 (14%) | his 1697–1781 (34%) | — | disagrees: his hand and facing flipped, as the human saw |
+| S8.4 v3 T3 (depth and mid-turn keys) | agree | agree | agree | **agrees: the only S8.4 take that does, both dancers, all three checks** |
+
+- **Skipped:** route (c)'s takes (plain image-to-video, no rig behind them) and dial v2's 2026 chained take
+  (image-to-video from the 2025 take's last frame, no guide). Dial v2's 2015 is v1's take, checked once.
+- **The opening frames of the pre-fix S8.4 takes** (her hands at 1679–1694 in b_s41 and b_s42): the hold is forming
+  at the window's start, and the model's hands reach for the other hand. Seen on the sheet, not checked frame by
+  frame.
+
+### How reliable the estimator looked
+
+- **Facing by the shoulders' order:** reliable through the turns once read as the body's facing. Every S8.4 flag
+  checked by eye was right.
+- **The one false facing run:** S2.2 b_s42's lead at 522–525. In the take he's in profile, turned toward her as the
+  rig has him, half out of frame in the shot's first frames; the estimator called it "right".
+- **Wrist labels:** reliable once only the wrists are used. Hand points in a clasped hold are not.
+- **Two-hand holds side on** need the order comparison. With nearest points, every S2.2 and S6.3 take "failed".
+- **RTMW reports faces on back views,** so "face seen" is judged only where the rig's face is toward the camera.
+  There it separates cleanly.
+- **Flagged runs checked by eye:** S2.2 b_s42 lead facing (the estimator's error); S6.3 dial v2 2025 her hands (real);
+  S8.4 staged held v2 and T1 at full size (body right, face hidden); T2's lead (real; the human's note).
+
+### Outputs
+
+- `scripts/m4/hand_check.py` (new) and the hook in `scripts/m4_review.py`.
+- Per take, `renders/m4/checks/<take>.csv` (per frame: the rig's joins, facing and head angle; the take's sides,
+  categories and scores; each check's result) and `<take>.json` (the summary and the runs).
+- `renders/m4/checks/flagged.jpg` and `review/m4_hand_check.jpg` (in git): every flagged run's middle frame, rig
+  (Blender, the rig's hands ringed: green left, red right) beside take, captioned.
+- `renders/m4/checks/summary.txt` and `review/m4_hand_check.txt`.
+
+### Open questions (the check)
+
+22. **The check is S8.4's reason to pick T3** (depth plus Blender keys at the turn). Brief the next takes with Blender
+    keys at every turn and whip, and fail any take the check flags before review?
+23. **S6.3's dial v2 2025** broke the hold with her stretched arm. Keep it as the arc's 2025 step (drift is wanted
+    there), or treat a broken hold as over the line, since the hands are the brief's "the hands don't" motif?
+
+#### Lead agent's review
+
+- **Looked at:**
+  - `renders/m4/checks/summary.txt` and the flagged-runs sheet `renders/m4/checks/flagged.jpg`;
+  - the agent's own crops of the lead's raised hand through S8.4's turn (every 6 frames, 1716–1776) in the Blender
+    render, T1, T2 and T3;
+  - the rig's numbers: Lead 2 faces 103–132° from the camera, his left wrist joined to her right and raised to
+    1.65–1.70 m.
+- **The check reproduces the human's note:**
+  - T2 fails on the lead, his hands agreeing 14% of frames and his facing 34%;
+  - T3 passes every check for both dancers, which agrees with the agent's crops (his back to the camera, his left hand
+    up);
+  - the pre-fix S8.4 takes fail in the turn, as expected.
+- **The subagent's correction to T1 holds:** its body turns the rig's way, but her face is hidden where the rig shows
+  it, which is what read as the wrong direction. "Face seen" now catches it.
+- **The environment:**
+  - rtmlib's opencv-python and opencv-contrib-python are kept out by `override-dependencies`;
+  - `cv2` is opencv-python-headless 4.10.0 as pinned, onnxruntime 1.31.1;
+  - WhisperX still imports (torch 2.8.0+cu128);
+  - the lock records the two overridden packages without installing them.
+- **The open questions** (22–23) are answered in decisions 42.

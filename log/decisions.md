@@ -939,3 +939,19 @@ Production log 40.
   only fix so far that matches the rig for both dancers;** it stays the default for every turn. Its keys are set for
   both dancers' facing.
 - **The estimator** is a new dependency (open-licensed, weights under `models/`, the download logged).
+
+## 42. 2026-11-27 — M4: no take reaches review without passing the hand and facing check; the hands never drift (agent, from decisions 41)
+
+Production log 41.
+- **Every turn and whip in route (b) gets Blender facing keys,** as S8.4's T3 had (the subagent's open question 22):
+  - at each turn, the Blender frame where she faces the camera as an image guide (about 0.6, unrestyled, since the
+    restyle can flip her);
+  - a restyled key with her back to the camera;
+  - the keys chosen so both dancers' facing is pinned, not hers alone.
+- **`scripts/m4/hand_check.py` must pass before any take is reviewed or sent.** A flagged run is checked by eye. If
+  it's real, the take is fixed (keys, guide) or retaken, never sent as it is. An estimator error is noted in the
+  production log with the frame.
+- **A broken hold is over the line, even in the late years** (open question 23). The refrain is "The faces change, the
+  hands don't": the drift goes on the faces, and the hands keep the rig's connection, merging at most (S12.3, "her hand
+  fused to whoever is there"). Dial v2's 2025 step (her arm stretched out past him, the hold broken at 1481–1492) isn't
+  used as the arc's 2025 step. The faces' drift at that setting is kept as the reference.

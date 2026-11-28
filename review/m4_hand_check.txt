@@ -1,0 +1,23 @@
+S2.2_b_s41                 agrees    hands: her 100%, lead 100% | facing: her 100%, lead 98% | face seen: her -, lead -
+S2.2_b_s42                 disagrees hands: her 100%, lead 99% | facing: her 100%, lead 96% runs [[522, 525]] (conf 3.83) | face seen: her -, lead -
+S6.3_b_s41                 agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_b_s42                 agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_dial1_2015            agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_dial1_2019-2025       agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_dial1_2025            agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_dial1_2026_melt       agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_dial2_2019-2025       agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_dial2_2025            disagrees hands: her 84% runs [[1481, 1492]] (conf 3.55), lead 100% | facing: her 96%, lead 100% | face seen: her -, lead -
+S6.3_dial2_2026_melt       agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_staged_v2_held        agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_staged_v2_melt        agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_staged_v3_held        agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S6.3_staged_v3_melt        agrees    hands: her 100%, lead 100% | facing: her 100%, lead 100% | face seen: her -, lead -
+S8.4_b_s41                 disagrees hands: her 74% runs [[1679, 1692]] (conf 4.62), lead 100% | facing: her 60% runs [[1708, 1744], [1761, 1774]] (conf 4.31), lead 100% | face seen: her 43% runs [[1740, 1744]] (conf 4.56), lead -
+S8.4_b_s42                 disagrees hands: her 81% runs [[1679, 1692], [1774, 1780]] (conf 5.27), lead 87% runs [[1687, 1694], [1775, 1780]] (conf 4.53) | facing: her 74% runs [[1717, 1748]] (conf 4.68), lead 85% runs [[1726, 1744]] (conf 3.64) | face seen: her 21% runs [[1740, 1750]] (conf 3.56), lead -
+S8.4_staged_v2_held        disagrees hands: her 97%, lead 99% | facing: her 99%, lead 100% | face seen: her 14% runs [[1745, 1750]] (conf 3.63), lead -
+S8.4_staged_v2_melt        disagrees hands: her 83% runs [[1680, 1689], [1753, 1758]] (conf 3.79), lead 24% runs [[1682, 1735], [1748, 1777]] (conf 4.22) | facing: her 46% runs [[1705, 1744], [1747, 1776]] (conf 4.38), lead 33% runs [[1686, 1772]] (conf 4.03) | face seen: her 79%, lead -
+S8.4_v3_T1_depth           disagrees hands: her 95%, lead 98% | facing: her 96%, lead 100% | face seen: her 7% runs [[1744, 1750]] (conf 4.05), lead -
+S8.4_v3_T2_pose            disagrees hands: her 96%, lead 14% runs [[1680, 1755], [1767, 1787]] (conf 4.58) | facing: her 99%, lead 34% runs [[1697, 1781]] (conf 3.87) | face seen: her 64%, lead -
+S8.4_v3_T3_mids            agrees    hands: her 98%, lead 98% | facing: her 99%, lead 100% | face seen: her 64%, lead -
+(skipped: route (c) takes (plain image-to-video: no rig behind them) and dial v2's 2026 chained take (image-to-video from the 2025 take's last frame, no guide); dial v2's 2015 is v1's take)

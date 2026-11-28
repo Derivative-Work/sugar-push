@@ -370,7 +370,15 @@ def main():
     ap.add_argument("--dial2", action="store_true", help="only dial v2's row and frames")
     ap.add_argument("--staged", action="store_true", help="only the staged artifacts' review (decisions 37)")
     ap.add_argument("--staged3", action="store_true", help="only the staged second pass's review (decisions 38)")
+    ap.add_argument("--no-check", action="store_true", help="skip the hand and facing check (scripts/m4/hand_check.py)")
     a = ap.parse_args()
+    if not a.no_check and not a.dry_run and not a.refs:
+        # the standing check (the human's "the used hand is the same"): every route (b) take against the rig's hands
+        # and facing, before any review; takes already checked (CSV newer than the take) are read back, not rerun
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "scripts" / "m4"))
+        import hand_check
+        hand_check.run(quiet=False)
     if a.staged3:
         staged3(a.dry_run)
         return

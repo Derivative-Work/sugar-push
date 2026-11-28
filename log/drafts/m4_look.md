@@ -649,7 +649,7 @@ The human then noted "the tucks are going the wrong direction". Same rules as be
    red trousers; only the woman with long dark-brown hair wears navy and blue jeans." It helps in part:
    - S6.3's cloned follows stay in red-brown tops;
    - in S8.4, the depth take still has one or two in blue, the mid-keyframe take fewer, and the pose take has them in
-     maroon tops throughout.
+     maroon tops throughout (not a reason to prefer the pose guide: it flips her lead).
 4. **The tuck turn's direction.** The rig turns her to her right (clockwise from above, hips −371°). Every route (b)
    take on S8.4 had her back to the camera where the rig has her facing it (1738–1747), which mirrors the turn.
    - **The S8.4 prompt fixed** (`config/m4_look.json` `video.S8.4`; v1 kept as `video.S8.4_v1`; the stills prompt
@@ -661,17 +661,18 @@ The human then noted "the tucks are going the wrong direction". Same rules as be
      | Take | 1738–1747 | 1747–1750 | 1750/53–1759 | 1762 on | Verdict |
      | --- | --- | --- | --- | --- | --- |
      | Blender (the rig) | facing the camera | toward the left | her back | toward the right | — |
-     | T1: fixed prompt, depth | face hidden, her back from 1744 | back | back | toward the right | **still wrong** |
-     | T2: fixed prompt, pose guide | facing the camera | left profile at 1747 | back from 1750 | toward the right | **right**, about 3 frames early |
+     | T1: fixed prompt, depth | her body toward the camera, her face hidden (hair and arm) | toward the left, then back | back | toward the right | **her body turns right, her face hidden through the front** (corrected by the hand and facing check below: the strip read the hidden face as her back) |
+     | T2: fixed prompt, pose guide | facing the camera | left profile at 1747 | back from 1750 | toward the right | **her turn right, his facing and hand wrong:** the model turned Lead 2 to face the camera (tie and face visible about 1716–1770) where the rig has him facing away (−103° to −132°), so his raised arm is his right where the rig has his left (the human's note, confirmed by the lead) |
      | T3: fixed prompt, depth and mid-turn keys | facing the camera | left profile at 1747 | back from 1750 | toward the right | **right** |
 
-   - **The prompt alone doesn't fix it;** a facing cue does. The pose guide carries her front through its face points
-     and left/right colours. The mid-turn keyframe carries it in the picture.
+   - **The prompt alone doesn't show her face through the turn's front;** a facing cue does. The pose guide carries her front through its face points
+     and left/right colours, but it flipped her lead the other way round. The mid-turn keyframe carries her facing in
+     the picture and keeps his: **T3 is the only S8.4 take that agrees with the rig for both dancers.**
    - **The keys:** 1740 is the Blender frame at 0.6, and 1756 (her back) the restyle at 0.8. FLUX's restyle of 1740 had
      flipped her too (back to the camera; `archive/m4/staged_turn/S8.4_mid1740_s41_flipped.png`), so the Blender frame
      itself is the front key.
-   - **T3 keeps the staged depth** (the clones' bodies, the fused hands, the floor); T2 trades them for the pose
-     skeletons. For the staged route, T3 is the fix.
+   - **T3 also keeps the staged depth** (the clones' bodies, the fused hands, the floor), which T2 trades for the pose
+     skeletons. T3 is the fix.
    - **Background turns:** follow2, whose tuck turn starts at 1756, is hidden in S8.4 (the cleared foreground lane),
      so no other tuck is in this window. No background whip's direction could be read at this size.
 
@@ -702,8 +703,9 @@ The human then noted "the tucks are going the wrong direction". Same rules as be
   - the class's men share his look, the women their red-brown tops;
   - "held" and "melt" stay close.
   - At this two-shot's distance the fused hands are subtle; they read as hands clasped too tightly.
-- **S8.4 v3** (`renders/m4/staged/S8.4/b_held_v3_s41.mp4`, `_pose_`, `_mids_`): the turn's direction is right with the
-  pose guide or the mid-turn keys. The clothes fix helps most with the pose guide.
+- **S8.4 v3** (`renders/m4/staged/S8.4/b_held_v3_s41.mp4`, `_pose_`, `_mids_`): her turn's direction is right with the
+  pose guide or the mid-turn keys; only the mid-turn keys keep her lead's facing and hand (the pose guide turns him to
+  face the camera and raise his right hand).
 
 ### Guardrails (every v3 take at full size)
 
@@ -742,10 +744,122 @@ The human then noted "the tucks are going the wrong direction". Same rules as be
 
 ### Open questions (second pass)
 
-19. **The turn fix for the remaining shots:** depth with a Blender front key at each turn (T3, keeps the staging), or
-    the pose guide (T2, the turn and the clothes right, the hall's depth lost)? Or both guides at once (untested: two
-    IC-LoRA guides in one graph)?
+19. **The turn fix for the remaining shots:** depth with Blender keys at each turn (T3, the only take that agrees with
+    the rig for both dancers, and it keeps the staging). The pose guide (T2) turned her right but flipped her lead.
+    Both guides at once stays untested (two IC-LoRA guides in one graph).
 20. **The cloned follows' faces:** they keep women's own faces after the head pass. Accept two faces, the brief's
     fallback, or push the follows' heads at full strength?
 21. **The fused hands at two-shot distance** read as hands clasped too tightly. Enough, or grow the web further late
     in the shot?
+
+## Hand and facing check (the human's "also add a check for making sure that the used hand is the same")
+
+A standing check of every route (b) take against the rig, for the Follow and her lead, per frame:
+- **hands:** the joined hands are the rig's pair, e.g. his left holding her right, or both in a two-hand hold, and the
+  take doesn't move the connection to the other hand partway through;
+- **facing:** each dancer's body faces the way the rig's does. A front/back flip swaps left and right, so the two
+  checks go together;
+- **face seen:** where the rig's face is toward the camera, the take shows it. This was added when the body check
+  passed takes whose turn still reads wrong by eye (below).
+
+### How
+
+- **`scripts/m4/hand_check.py`** (new).
+- **The rig side:** `joints.npz` and the shot camera (`scripts/m4_camera.py`).
+  - Joined hands are a lead hand and a follow hand whose centres are under 12 cm apart.
+  - Facing is the body's forward (up × the left-to-right shoulder line) in camera space: 0 facing the camera, +90
+    toward the right of the frame, −90 the left, 180 the back. The head's angle is taken from the ears' midpoint to
+    the nose.
+- **The take side:** rtmlib 0.0.16 (Apache-2.0), on the CPU (onnxruntime), about 0.12 s a frame.
+  - YOLOX-m (HumanArt) finds the people, and the boxes matching the rig's projected skeletons go to RTMW-x
+    whole-body (COCO-WholeBody, 133 points with left and right labels).
+  - **Hands:** the detected wrists nearest each of the rig's joined points (projected). In a two-hand hold, the order
+    of the take's two wrists along the line between the rig's two points.
+  - **Facing:** the shoulders' screen order over the torso's length (the right shoulder left of the left by over 0.35
+    torso lengths is front, right of it back, between them a side, its direction from the nose). Agree if it's the
+    rig's category (front under 60°, back over 120°), with 15° of give at each edge.
+  - **Face seen:** RTMW's nose score of 5 or more, judged only where the rig's head is within 50° of the camera.
+- **Disagreements** are reported as runs of 4 frames or more, with RTMW's confidence (its SimCC scores run about
+  1–8, not 0–1). Every flagged run is on a sheet, rig beside take, for a check by eye.
+- **The models:** `models/rtmlib/` (git-ignored), from OpenMMLab's download server (Apache-2.0), unzipped:
+  - `curl -sSL -o models/rtmlib/yolox_m_8xb8-300e_humanart-c2c7a14a.zip https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip`
+    (sha256 `a000224f…93adde`);
+  - `curl -sSL -o models/rtmlib/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.zip https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.zip`
+    (sha256 `a87e1af4…96ffd`);
+  - then `unzip` each into a folder of its own name.
+- **The environment:** `uv add rtmlib`.
+  - rtmlib asks for opencv-python and opencv-contrib-python 5.1, which shadowed the pinned
+    opencv-python-headless 4.10, so `cv2` changed under the rest of the code.
+  - `pyproject.toml` `[tool.uv] override-dependencies` now keeps the two out, and
+    `uv sync --reinstall-package opencv-python-headless` restored 4.10. rtmlib runs on it. `uv.lock` changed.
+- **The review hook:** `scripts/m4_review.py` runs the check before any review output (`--no-check` skips it). Takes
+  already checked (their CSV newer than the take) are read back, so it costs seconds.
+
+### Fixes to the check itself, each found by looking at what it flagged
+
+1. **RTMW's scores** are SimCC confidences (about 1–8), not 0–1. RTMW also reports a face, at a score near 4, on
+   back views, so face visibility can't decide front from back; the shoulders' screen order does.
+2. **A two-hand hold seen side on** (S2.2): the two joined points nearly overlap on screen. The generated couple also
+   stands about 80 px off the rig's projection, so nearest-point matching read a swap. Fixed by comparing the order
+   of the two hands along the line between the points.
+3. **The hand's 21 points:** in a clasped hold they slide onto the partner's hand (S2.2's "her right hand" landed on
+   his), so the check uses the wrists, which RTMW labelled right there.
+4. **"Face seen" added:** the body check passed S8.4's staged held v2 and T1, whose turns read wrong by eye. At full
+   size, their body does turn the rig's way (in staged held v2 her belt buckle faces the camera at 1744, her back
+   pockets by 1753). But her head is turned away, hair and arm over her face, through 1738–1747, where the rig shows
+   her face. That is what reads as "the wrong direction". RTMW's nose score separates the two cases cleanly there:
+   3.2–5.1 with the face hidden, 6.4–7.8 shown (T3).
+
+### Results (`renders/m4/checks/summary.txt`, `review/m4_hand_check.txt`)
+
+| Take | Hands | Facing | Face seen | Verdict |
+| --- | --- | --- | --- | --- |
+| S2.2 b_s41 | agree | agree | — | agrees |
+| S2.2 b_s42 | agree | lead 522–525 (the estimator's error, below) | — | agrees once read by eye |
+| S6.3 b_s41, b_s42 | agree | agree | — | agree |
+| S6.3 dial v1 (all four) | agree | agree | — | agree |
+| S6.3 dial v2 2019–2025, 2026 melt | agree | agree | — | agree |
+| S6.3 dial v2 2025 | her 1481–1492 (real: her arm stretches out past him and the hold breaks) | agree | — | disagrees |
+| S6.3 staged v2 and v3, held and melt | agree | agree | — | agree |
+| S8.4 b_s41 | her 1679–1692 | her 1708–1744, 1761–1774 | her 1740–1744 | disagrees |
+| S8.4 b_s42 | both, 1679–1694 and 1774–1780 | her 1717–1748, his 1726–1744 | her 1740–1750 | disagrees |
+| S8.4 staged v2 held | agree | agree | her 1745–1750 | disagrees |
+| S8.4 staged v2 melt | his 1682–1777 (24%) | both through the turn | — | disagrees |
+| S8.4 v3 T1 (fixed prompt, depth) | agree | agree | her 1744–1750 | disagrees |
+| S8.4 v3 T2 (pose guide) | his 1680–1755, 1767–1787 (14%) | his 1697–1781 (34%) | — | disagrees: his hand and facing flipped, as the human saw |
+| S8.4 v3 T3 (depth and mid-turn keys) | agree | agree | agree | **agrees: the only S8.4 take that does, both dancers, all three checks** |
+
+- **Skipped:** route (c)'s takes (plain image-to-video, no rig behind them) and dial v2's 2026 chained take
+  (image-to-video from the 2025 take's last frame, no guide). Dial v2's 2015 is v1's take, checked once.
+- **The opening frames of the pre-fix S8.4 takes** (her hands at 1679–1694 in b_s41 and b_s42): the hold is forming
+  at the window's start, and the model's hands reach for the other hand. Seen on the sheet, not checked frame by
+  frame.
+
+### How reliable the estimator looked
+
+- **Facing by the shoulders' order:** reliable through the turns once read as the body's facing. Every S8.4 flag
+  checked by eye was right.
+- **The one false facing run:** S2.2 b_s42's lead at 522–525. In the take he's in profile, turned toward her as the
+  rig has him, half out of frame in the shot's first frames; the estimator called it "right".
+- **Wrist labels:** reliable once only the wrists are used. Hand points in a clasped hold are not.
+- **Two-hand holds side on** need the order comparison. With nearest points, every S2.2 and S6.3 take "failed".
+- **RTMW reports faces on back views,** so "face seen" is judged only where the rig's face is toward the camera.
+  There it separates cleanly.
+- **Flagged runs checked by eye:** S2.2 b_s42 lead facing (the estimator's error); S6.3 dial v2 2025 her hands (real);
+  S8.4 staged held v2 and T1 at full size (body right, face hidden); T2's lead (real; the human's note).
+
+### Outputs
+
+- `scripts/m4/hand_check.py` (new) and the hook in `scripts/m4_review.py`.
+- Per take, `renders/m4/checks/<take>.csv` (per frame: the rig's joins, facing and head angle; the take's sides,
+  categories and scores; each check's result) and `<take>.json` (the summary and the runs).
+- `renders/m4/checks/flagged.jpg` and `review/m4_hand_check.jpg` (in git): every flagged run's middle frame, rig
+  (Blender, the rig's hands ringed: green left, red right) beside take, captioned.
+- `renders/m4/checks/summary.txt` and `review/m4_hand_check.txt`.
+
+### Open questions (the check)
+
+22. **The check is S8.4's reason to pick T3** (depth plus Blender keys at the turn). Brief the next takes with Blender
+    keys at every turn and whip, and fail any take the check flags before review?
+23. **S6.3's dial v2 2025** broke the hold with her stretched arm. Keep it as the arc's 2025 step (drift is wanted
+    there), or treat a broken hold as over the line, since the hands are the brief's "the hands don't" motif?
