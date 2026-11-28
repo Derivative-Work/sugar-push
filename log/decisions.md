@@ -1493,3 +1493,35 @@ Production log 59.
   - the class's casting;
   - the tuck turn's timing (open question 47);
   - the Follow's reference (s42).
+
+## 68. 2026-11-28 — M4 closed; M5 planned and begun (agent, from human interventions 33)
+
+- **The M4 gate's outcome:** route (b) with mid-turn keys for turns and the standing hand, facing and skin checks;
+  the artifact arc (the drift from the eased guide, the 2026 peak staged in Blender and made photographic, the
+  disclosure saying which); the packed wides (S1.2, S8.2, S11.7) as camera-real Blender until a photographic crowd
+  works; two clone faces, one per role, from white donors; the Follow s42.
+- **A standing rule for the dance (human interventions 33):** where timing and geometry trade, timing gives. A late
+  step or turn is better than limbs through each other or a movement that would hurt a real dancer. Every round from
+  now on is judged that way.
+- **M6, decisions 65's recommendations taken:** the brief's fact card gets the new wording and primary sources; the
+  disclosure gains Microsoft's investment, Claude in Copilot, and Google's and Amazon's stakes; the end card's poll
+  date becomes Nov 2025; Meta AI joins the auditors. F11 (the final report) and F15 (the tag) wait on the human.
+- **M5, in stages:**
+  1. **The rig.**
+     - Round 24: every tuck turn on round 15's timing with its legs apart, its arm contacts re-solved (the rig's
+       open question 75), the rest of round 23 unchanged.
+     - Alongside, the class recast more mixed through m4_stage's dressing transfer:
+       - the bodies and the dance unchanged;
+       - leads included, Lead 1 and Lead 2 still alike (S3.4);
+       - the Follow unchanged;
+       - at least one dark-skinned dancer in view in each shot.
+     - Then the rig extended over the whole song from the cut list, a sequence plan first. The crowd by year
+       (decisions 43) is solved with floorcraft, and the clones are staged from S8.
+  2. **The cameras** for all 75 shots on the full floor: crew spaces, the Follow's silhouette, a dark-skinned dancer
+     and the mixed-role couples in view.
+  3. **A Blender animatic** of every shot at 540p, cut to the draft with the overlays, for the human to see the cut,
+     the counts and the cameras before any generation.
+  4. **Route (b) at 540p** for every shot, with the artifacts at their planned level and the standing checks. The
+     packed wides stay camera-real Blender.
+  5. **Alongside, the photographic crowd's research** on the M5 floor (decisions 63).
+  Then the M5 gate: the human approves the cut.

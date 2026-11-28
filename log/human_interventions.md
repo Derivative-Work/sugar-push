@@ -468,3 +468,21 @@ Append-only. Every human action: when, what, and why.
   with the work that doesn't wait on the human: the stand-in, the M4 gate put together, and the fact checks (M6) and
   the outage report (M1), which the plan runs alongside.
 - **Done by the agent:** decisions 64; the stand-in briefed to the look test's builder; the fact checks briefed.
+
+## 33. 2026-11-28 — The M4 gate passed
+
+- **Note** (verbatim): "Recommendations make sense. Clone donors are fine (and representative of the average of the
+  dance scene...). Follow's look is fine. For the tuck turn: I prefer late timing over impossible geometry or dangerous
+  movements"
+- **Read as:**
+  - the M4 gate passed on decisions 67's recommendations: route (b); the artifact arc; the packed wides as camera-real
+    Blender stand-ins; two clone faces, one per role; the class recast more mixed, leads included;
+  - the clone donors stay white;
+  - the Follow's reference stays s42;
+  - open question 47 answered: the tuck turn takes round 15's timing (about 0.4 beat late, legs apart), not round
+    16's on-4 turn with her legs through each other. As a standing rule for the dance: late timing over impossible
+    geometry or dangerous movements;
+  - "Recommendations" also taken to cover decisions 65's recommendations (1–4), which the gate's message pointed back
+    to: F9's line kept, the disclosure gaining Anthropic's investment ties, F7's date on the end card, Meta AI added
+    to the audit. F11's final report and F15's tag stay open.
+- **Done by the agent:** decisions 68; M5 begun.
