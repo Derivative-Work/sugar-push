@@ -955,3 +955,35 @@ Production log 41.
   hands don't": the drift goes on the faces, and the hands keep the rig's connection, merging at most (S12.3, "her hand
   fused to whoever is there"). Dial v2's 2025 step (her arm stretched out past him, the hold broken at 1481–1492) isn't
   used as the arc's 2025 step. The faces' drift at that setting is kept as the reference.
+
+## 43. 2026-11-28 — The floor's crowd follows the year: packed in 2015, thinning, refilled by clones (human, from human interventions 25–26; for the M4 gate and M5)
+
+- **A deviation from the M3 floor the human accepted** (decisions 8 and 13: the 7-couple class line in every year), at
+  the human's direction.
+- **The crowd by section**, a starting point to be tuned on the look test:
+  - **2015 (S1–S4):** packed. The class line stays as built (7 couples, lanes 2.4 m apart, the rotation unchanged).
+    Social couples fill the rest of the floor: slots beside the class's slot ends and in both ends of the hall, lanes
+    about 1.6–1.8 m apart, slot ends nearly touching. About 35–40 couples in all. The perimeter busy too: people at the
+    tables, at the bar, waiting at the floor's edge and along the mezzanine rail;
+  - **S5 (the counter rolls 2019 to 2025):** thinning through the verse, about 35 → 20 → 12 couples;
+  - **S6 (2025):** the class and a few others, about 10;
+  - **S7 (2026):** the class alone, people leaving (S7.3's dancer with a box);
+  - **S8 (melt):** the floor full again, every couple a clone with one face (S8.1, "Cloned couples fill the floor");
+  - **S9 and S11:** the clones dance on, freeze (S9.5) and move in unison (S11.7, "the whole floor in unison");
+  - **S10 and S12:** later.
+- **Floorcraft, from the human's note** ("I had to constantly redirect my partners to avoid collisions"): on the packed
+  floor the social couples' slots sit a few degrees off parallel and some run short, and their leads steer: a shorter
+  anchor, her sent at an angle, a pattern cut short when the next couple comes close. No body passes through another;
+  near misses are part of the look. In the rig this is an M5 item, with the crowd's couples solved and checked like
+  the class's. The main couple's accepted dance is left as it is.
+- **The look test first** (decisions 37's builder, the M4 subagent):
+  - **A, Blender stills:** the 2015 packed floor through S1.2's camera (`wide_entrance`), `mezzanine_down`, `overhead`
+    and `slot_mid`, and a year sheet from `wide_entrance` (2015 packed, 2025, 2026 class alone, 2026 clones). The
+    crowd is the class's own solved motion copied into the new slots with whole-beat time offsets, some slots turned
+    round (rotated, never mirrored, so every hold keeps its hands), dressed as other library people by m4_stage.py's
+    transfer. Checked for bodies through bodies across couples. Sent to the human before any GPU time;
+  - **B, after A is reviewed:** a 4 s S1.2 clip of the packed floor through route (b), to see whether the model keeps
+    40 small couples "nearly clean" in 2015.
+- **Costs carried to M5:** the shot cameras on the floor (`slot_mid` and the M4 shots S2.2, S6.3, S8.4) stand where
+  the crowd now dances, so each keeps a crew's space or moves, and the Follow's silhouette is re-chosen against a full
+  floor; the route (b) takes so far were made on the 7-couple floor and are redone on the crowd.

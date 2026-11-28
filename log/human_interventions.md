@@ -406,3 +406,14 @@ Append-only. Every human action: when, what, and why.
   "cloned couples fill" in S8.1, which the build doesn't give.
 - **Proposed by the agent, for the human:** a crowd that follows the year: packed in 2015, thinning through 2019–2025,
   the floor full again in 2026 only with clones; a still of a packed 2015 wide offered first. Not started.
+
+## 26. 2026-11-28 — A packed floor in the heyday, thinning with the years
+
+- **Note** (verbatim): "*Packed*. I had to constantly redirect my partners to avoid collisions. The thinning strategy
+  makes sense."
+- **Read as:** the answer to human interventions 25's two questions:
+  - the 2015 floor is packed, slot ends nearly touching, couples close enough that the leads steer their partners
+    around the next couple all the time (floorcraft);
+  - the crowd follows the year as proposed: packed in 2015, thinning through 2019–2025, the floor full again in 2026
+    only with clones.
+- **Done by the agent:** decisions 43; a packed-floor look test briefed to the look test's builder.
