@@ -23,6 +23,12 @@ import m4_camera as MC  # noqa: E402
 
 CFG = MC.CFG
 ST = CFG["staged"]
+import os  # noqa: E402
+TAG = os.environ.get("STAGE_TAG", "")      # a staged version's folder suffix (v3: renders/m4/staged/<shot>_v3)
+
+
+def sdir(sid):
+    return ROOT / ST["out"] / (sid + (f"_{TAG}" if TAG else ""))
 W, H = CFG["size"]
 HEADPTS = [0, 14, 15, 16, 17]
 LH, RH = slice(24, 45), slice(45, 66)
@@ -77,7 +83,7 @@ def cmd_heads(sid, frame):
     sh = MC.shot_camera(sid)
     k = sh["frames"].index(int(frame))
     hs = heads(sh, k)
-    out = ROOT / ST["out"] / sid / "masks" / f"heads_{int(frame):04d}.png"
+    out = sdir(sid) / "masks" / f"heads_{int(frame):04d}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     ellipse_mask(hs).save(out)
     print(f"heads {sid} {frame}: {len(hs)} clones -> {out.relative_to(ROOT)}", json.dumps([h[4] for h in hs]))
@@ -87,7 +93,7 @@ def cmd_heads(sid, frame):
 def cmd_attn(sid, weight):
     w = float(weight)
     sh = MC.shot_camera(sid)
-    sd = ROOT / ST["out"] / sid
+    sd = sdir(sid)
     tmp = sd / "guides" / f"_attn_w{w:.2f}"
     tmp.mkdir(parents=True, exist_ok=True)
     for k, f in enumerate(sh["frames"]):
@@ -119,7 +125,7 @@ def cmd_dmap(sid, frame):
     gm = np.asarray(ellipse_mask(hands, soft=4)).astype(np.float32) / 255
     v = 1.0 - hm * (1.0 - D["heads"])
     v = np.minimum(v, 1.0 - gm * (1.0 - D["hands"]))
-    out = ROOT / ST["out"] / sid / "masks" / f"dmap_{int(frame):04d}.png"
+    out = sdir(sid) / "masks" / f"dmap_{int(frame):04d}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray((v * 255 + 0.5).astype(np.uint8)).save(out)
     print(f"dmap {sid} {frame} -> {out.relative_to(ROOT)}")
@@ -145,6 +151,21 @@ def cmd_faces(sid, frame, img, out):
     print(f"faces {sid} {frame}: {[n for n, _ in tiles]} -> {out}")
 
 
+def cmd_donor(sid, frame, img, out):
+    """The largest clone's face cropped from a restyled keyframe (1.3 x its head box), 512 px tall: the head pass's
+    reference, the one face every clone head is redrawn as."""
+    sh = MC.shot_camera(sid)
+    k = sh["frames"].index(int(frame))
+    cx, cy, rx, ry, n = heads(sh, k)[0]
+    im = Image.open(img).convert("RGB")
+    box = (int(cx - rx * 1.3), int(cy - ry * 1.3), int(cx + rx * 1.3), int(cy + ry * 1.3))
+    box = (max(0, box[0]), max(0, box[1]), min(im.width, box[2]), min(im.height, box[3]))   # no black margins
+    c = im.crop(box)
+    c = c.resize((int(512 * c.width / c.height), 512), Image.LANCZOS)
+    c.save(out)
+    print(f"donor face {sid} {frame}: {n}, box {box} -> {out}")
+
+
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:]
-    {"heads": cmd_heads, "attn": cmd_attn, "faces": cmd_faces, "dmap": cmd_dmap}[cmd](*args)
+    {"heads": cmd_heads, "attn": cmd_attn, "faces": cmd_faces, "dmap": cmd_dmap, "donor": cmd_donor}[cmd](*args)

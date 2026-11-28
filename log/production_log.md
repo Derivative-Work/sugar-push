@@ -6877,3 +6877,168 @@ ComfyUI.
   text; the toe-capped sneakers stay an M5 set fix.
 - **The open questions** (15–18) are answered in decisions 38. The subagent's choice of white donors (so the repeated
   face doesn't play on the "they all look alike" trope) is kept and put to the human.
+
+## 40. 2026-11-27 — M4: the staged artifacts' second pass (the fused hands from the hands' own meshes, the clones' head pass, the class's clothes) and the tuck turn's direction (built by a subagent, reviewed by the agent; Blender 5.2.5, ComfyUI 0.42.1, FLUX.2 [dev], LTX-2.3 22B distilled with the union-control IC-LoRA; RTX 5090)
+
+The lead's review found two things the first pass hadn't reported:
+- the fused shape read as a ball held between them, and close up its two lobes and seam as a bald doll's head; the
+  metaball's 16–18 cm was larger than the hands;
+- the clone lead read as a CG figure: waxy skin, hair like a cap.
+
+The human then noted "the tucks are going the wrong direction". Same rules as before: one GPU job at a time, the
+2 s sampler and RAM guard, ComfyUI stopped at the end. Floor, S8.4's framing and the donors untouched.
+
+### What changed
+
+1. **Fused hands from the hands' own meshes** (`blender/m4_stage.py` `fuse_group`, `stage_hands_mesh`;
+   `config/m4_look.json` `staged.hands.mode` "mesh"; the v2 metaball path kept).
+   - **How:** per couple and joined pair, a geometry-nodes object takes both dancers' evaluated bodies. It keeps the
+     skin within `select` of the contact point, turns those vertices into 8 mm points plus one 1.6 cm point at the
+     contact (the web), and makes one volume (3 mm voxels) and then one mesh, smoothed, in the plain skin tone.
+   - **Growth:** the selection grows from 3 cm (the touching fingers) to 12 cm (both hands) over the first 40% of the
+     window, so the fingers fuse first and then the hands.
+   - **Result:** the fingers stay and interleave, the skin runs on across the contact at the hands' own size. Nothing
+     round or head-like; no gaps, no red.
+   - **Tests:** 5 mm points barely read as fused (`archive/m4/staged_tests/S6.3_v3test_p5mm`); 8 mm with the web is
+     used (`..._p8mm`).
+   - **Blender 5.2 note:** a geometry-nodes modifier's inputs are now `md.properties.inputs.<Socket_n>.value` (keyed
+     by that path); assigning `md["Socket_n"]` fails.
+   - **S6.3 re-rendered as v3** (`--tag v3`, beside v2): 184 s (depth 18, mask 18, final 108); joints 0.0 m from
+     round 23, camera 0.0.
+2. **The head pass** (`scripts/m4_look.py` `sheads`, `sdonor`; `scripts/m4/stage_masks.py donor`):
+   - **v3a, the restyled clone's face as reference at 0.75** (`archive/m4/staged_v3_heads1/`): the main clone stayed
+     as waxy as its reference, and the background heads came out photographic but different, women's on the women.
+   - **The reference made a photograph:**
+     - with the face as both starting image and reference, FLUX copied it (`archive/m4/staged_v3_donor1/`);
+     - as the starting image only, at 0.75, it became a photograph of the same man (real skin, real curly hair; an
+       ordinary face I don't recognise): `assets/gen/m4/staged/S6.3_first_v3_s41_donorphoto.png`.
+   - **v3b, that photograph as reference, the heads at 0.85, "men and women alike":**
+     - the main clone is photographic and the same man in both keyframes;
+     - the nearer background leads are close to him;
+     - the cloned follows mostly keep women's own faces, so "one face" holds for the men and not for the women.
+3. **The class's clothes in the video prompt** (`staged.class_clothes`, added for the `_v3` takes): "Every other man on
+   the floor wears the same dark suit, white shirt and striped tie; every other woman wears a red-brown top and dark
+   red trousers; only the woman with long dark-brown hair wears navy and blue jeans." It helps in part:
+   - S6.3's cloned follows stay in red-brown tops;
+   - in S8.4, the depth take still has one or two in blue, the mid-keyframe take fewer, and the pose take has them in
+     maroon tops throughout.
+4. **The tuck turn's direction.** The rig turns her to her right (clockwise from above, hips −371°). Every route (b)
+   take on S8.4 had her back to the camera where the rig has her facing it (1738–1747), which mirrors the turn.
+   - **The S8.4 prompt fixed** (`config/m4_look.json` `video.S8.4`; v1 kept as `video.S8.4_v1`; the stills prompt
+     too): his left hand holds her right; she turns to her right, a full clockwise turn: facing the camera, then
+     toward the left of the frame, her back, then toward the right. v1's "he raises his right hand" was wrong.
+   - **Three takes at "held",** each measured with `scripts/m4/turn_strip.py` (her facing every 3 frames, 1738–1783,
+     against the Blender render) → `renders/m4/review/S8.4_turn_strip_v3.jpg`:
+
+     | Take | 1738–1747 | 1747–1750 | 1750/53–1759 | 1762 on | Verdict |
+     | --- | --- | --- | --- | --- | --- |
+     | Blender (the rig) | facing the camera | toward the left | her back | toward the right | — |
+     | T1: fixed prompt, depth | face hidden, her back from 1744 | back | back | toward the right | **still wrong** |
+     | T2: fixed prompt, pose guide | facing the camera | left profile at 1747 | back from 1750 | toward the right | **right**, about 3 frames early |
+     | T3: fixed prompt, depth and mid-turn keys | facing the camera | left profile at 1747 | back from 1750 | toward the right | **right** |
+
+   - **The prompt alone doesn't fix it;** a facing cue does. The pose guide carries her front through its face points
+     and left/right colours. The mid-turn keyframe carries it in the picture.
+   - **The keys:** 1740 is the Blender frame at 0.6, and 1756 (her back) the restyle at 0.8. FLUX's restyle of 1740 had
+     flipped her too (back to the camera; `archive/m4/staged_turn/S8.4_mid1740_s41_flipped.png`), so the Blender frame
+     itself is the front key.
+   - **T3 keeps the staged depth** (the clones' bodies, the fused hands, the floor); T2 trades them for the pose
+     skeletons. For the staged route, T3 is the fix.
+   - **Background turns:** follow2, whose tuck turn starts at 1756, is hidden in S8.4 (the cleared foreground lane),
+     so no other tuck is in this window. No background whip's direction could be read at this size.
+
+### Commands, timings, memory
+
+- `blender -b ... blender/m4_stage.py -- --shot S6.3 --what depth,mask,final --tag v3`: 184 s.
+- `STAGE_TAG=v3 scripts/m4/stage_masks.py heads|dmap S6.3 1436|1516`, `attn S6.3 0.40`; `donor S6.3 1436 ...`.
+- `scripts/m4/comfy_up.sh staged3`, then the `scripts/m4_look.py` jobs, each about 45–60 s, except the donor photo
+  (11–26 s):
+  - `sframes --shots S6.3 --vtag v3`;
+  - `sheads --vtag v3` (twice);
+  - `sdonor --vtag v3` (twice);
+  - `sframes --shots S8.4 --frames-list 1740,1756`.
+- Then `/free` and `scripts/m4_look.py staged`: S6.3 `--vtag v3 --keytag _heads --otag _v3` held and melt (33 and 32
+  s); S8.4 `--only held --otag _v3` (45 s), `--guide pose` (37 s), `--mids` (48 s). Then `scripts/m4/comfy_down.sh`.
+- **Budget:**
+  - FLUX.2: 10 images, the second pass's 8 plus 2 for the turn;
+  - LTX-2.3: 5 takes, the second pass's 3 plus 2 for the turn;
+  - both within the lead's limits.
+- **Memory:** lowest available RAM 26.0 GB (about 12 GB in use), VRAM 32.0 GB, swap unchanged, the guard never
+  tripped.
+
+### What the takes show
+
+- **S6.3 v3** (`renders/m4/staged/S6.3_v3/b_held_heads_v3_s41.mp4`, `b_melt_heads_v3_s41.mp4`):
+  - the lead clone is a photographic man, the same through both takes;
+  - her joined hands are merged fingers rather than a ball;
+  - the class's men share his look, the women their red-brown tops;
+  - "held" and "melt" stay close.
+  - At this two-shot's distance the fused hands are subtle; they read as hands clasped too tightly.
+- **S8.4 v3** (`renders/m4/staged/S8.4/b_held_v3_s41.mp4`, `_pose_`, `_mids_`): the turn's direction is right with the
+  pose guide or the mid-turn keys. The clothes fix helps most with the pose guide.
+
+### Guardrails (every v3 take at full size)
+
+- **Real people:** ordinary, generic faces; the donor photograph's face isn't one I recognise.
+- **Heads:** no masks, bald or featureless heads. The doll-head ball is gone.
+- **Wounds and horror:** the fused hands are smooth skin; nothing reads as a wound or as horror.
+- **Children, logos, legible text:** none.
+- **Sneakers:** toe-capped canvas sneakers persist on her and some of the class, from the people kit's meshes
+  (open question 9).
+
+### Outputs
+
+- **Review:**
+  - `renders/m4/review/S8.4_staged_v3.mp4`: model only | staged held v2 | v3 with depth | with the pose guide | with
+    depth and the mid-turn keys; draft audio;
+  - `renders/m4/review/S6.3_staged_v3.mp4`: held v2 | held v3 | melt v2 | melt v3;
+  - `renders/m4/review/dial_v2_staged_v3.mp4`: dial v2's five settings and the staged melt v2 and v3;
+  - `renders/m4/review/staged_v3_crops.jpg` and `review/m4_staged_v3.jpg` (in git): her hands and the clones' faces,
+    v2 against v3;
+  - `renders/m4/review/S8.4_turn_strip_v3.jpg`.
+- **Keyframes:** `assets/gen/m4/staged/S6.3_{first,last}_v3_s41.png`, `..._v3_heads_s41.png`, the donor face and
+  photograph, `S8.4_mid1756_s41.png`.
+- **Code:**
+  - new: `scripts/m4/turn_strip.py`;
+  - changed: `blender/m4_stage.py`, `scripts/m4_look.py` (`--vtag`, `--otag`, `--guide`, `--mids`, `--frames-list`,
+    `sdonor`), `scripts/m4/stage_masks.py` (`STAGE_TAG`, `donor`), `scripts/m4_review.py` (`--staged3`),
+    `config/m4_look.json`.
+- **Prompts:** all verbatim in `log/prompts/m4_look.md`.
+
+### Open questions (second pass)
+
+19. **The turn fix for the remaining shots:** depth with a Blender front key at each turn (T3, keeps the staging), or
+    the pose guide (T2, the turn and the clothes right, the hall's depth lost)? Or both guides at once (untested: two
+    IC-LoRA guides in one graph)?
+20. **The cloned follows' faces:** they keep women's own faces after the head pass. Accept two faces, the brief's
+    fallback, or push the follows' heads at full strength?
+21. **The fused hands at two-shot distance** read as hands clasped too tightly. Enough, or grow the web further late
+    in the shot?
+
+#### Lead agent's review
+
+- **Sent to the human:** `renders/m4/review/S8.4_staged_v3.mp4` (the turn tests) and `renders/m4/review/S6.3_staged_v3.mp4`
+  (v2 against v3).
+- **Her facing from the rig, not by eye:** from `joints.npz` (her shoulder line) and `camera.npz`, relative to the S8.4
+  camera:
+
+  | Frames | 1735 | 1741–1744 | 1747–1750 | 1753–1756 | 1759 on |
+  | --- | --- | --- | --- | --- | --- |
+  | Facing | screen-right | the camera | screen-left | her back | screen-right |
+
+  About 377° clockwise in all. Reading the Blender frames by eye, the agent once took her screen-left profile at 1750
+  for screen-right. The rig's numbers are the reference for every turn check.
+- **Looked at:**
+  - the agent's own strips of the three turn takes (every 3 frames, 1735–1783, and every 2 frames, 1738–1750);
+  - `staged_v3_crops.jpg`;
+  - close crops of her joined hands in S6.3 v3 "held" at take frames 40, 60 and 78.
+- **Agrees with the subagent's report:**
+  - **T2 (pose guide) and T3 (depth with the mid-turn keys) turn her to her right**, facing the camera, then her left
+    profile at about 1746–1747, her back by 1748–1750, then screen-right: a few frames early.
+  - **T1 (the corrected prompt alone) doesn't:** her back by 1744 with no left profile between. So the prompt alone
+    doesn't fix the direction.
+  - **The clone lead is now a photographic man,** the same in both S6.3 takes.
+  - **The fused hands are no longer a ball:** a knotted, knuckly clasp of merged fingers at the hands' own size.
+    Uncanny, not a wound, nothing head-like. Subtle at two-shot distance.
+- **Guardrails:** as the subagent's report; the toe-capped sneakers stay an M5 set fix.
+- **The open questions** (19–21) are answered in decisions 40.

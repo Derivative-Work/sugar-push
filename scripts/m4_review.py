@@ -270,6 +270,79 @@ def staged(dry):
     print("->", OUT / "review" / "staged_sheet.jpg", "and review/m4_staged.jpg")
 
 
+def staged3(dry):
+    """The staged artifacts' second pass (decisions 38): v2 beside v3 and the turn tests.
+    -> renders/m4/review/S8.4_staged_v3.mp4 (model only | staged held v2 | v3: the fixed prompt with depth | with the
+    pose guide | with depth and the mid-turn keyframes), S6.3_staged_v3.mp4 (held v2 | held v3 | melt v2 | melt v3),
+    dial_v2_staged_v3.mp4 (dial v2, the staged melt v2 and v3), and staged_v3_crops.jpg / review/m4_staged_v3.jpg
+    (the hands and the clones' faces, v2 against v3)."""
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts" / "m4"))
+    import os as _os
+    from PIL import Image, ImageDraw, ImageFont
+    sd = ROOT / CFG["staged"]["out"]
+    S = CFG["shots"]["S8.4"]
+    n = S["song_frames"][1] - S["song_frames"][0]
+    p84 = [("(b) model only, s41", OUT / "shots" / "S8.4" / "b_s41.mp4", None),
+           ("staged held v2", sd / "S8.4" / "b_held_s41.mp4", None),
+           ("v3: fixed prompt, depth", sd / "S8.4" / "b_held_v3_s41.mp4", None),
+           ("v3: fixed prompt, pose guide", sd / "S8.4" / "b_held_v3_pose_s41.mp4", None),
+           ("v3: depth + mid-turn keys", sd / "S8.4" / "b_held_v3_mids_s41.mp4", None)]
+    side_by_side(p84, n, S["song"][0], OUT / "review" / "S8.4_staged_v3.mp4", 384, 212, dry)
+    S6 = CFG["shots"]["S6.3"]
+    n6 = S6["song_frames"][1] - S6["song_frames"][0]
+    p63 = [("S6.3 staged held v2", sd / "S6.3" / "b_held_s41.mp4", None),
+           ("held v3 (hands, heads, clothes)", sd / "S6.3_v3" / "b_held_heads_v3_s41.mp4", None),
+           ("staged melt v2", sd / "S6.3" / "b_melt_s41.mp4", None),
+           ("melt v3", sd / "S6.3_v3" / "b_melt_heads_v3_s41.mp4", None)]
+    side_by_side(p63, n6, S6["song"][0], OUT / "review" / "S6.3_staged_v3.mp4", 480, 264, dry)
+    D2 = CFG["dial_v2"]
+    ds = SEEDS[CFG["dial"]["seed_key"]][0]
+    row = [(st["name"], ROOT / D2["out"] / f"S6.3_{st['name'].replace(' ', '_')}_s{ds}.mp4", None) for st in D2["settings"]]
+    row += [("staged melt v2", sd / "S6.3" / "b_melt_s41.mp4", None),
+            ("staged melt v3", sd / "S6.3_v3" / "b_melt_heads_v3_s41.mp4", None)]
+    side_by_side(row, n6, S6["song"][0], OUT / "review" / "dial_v2_staged_v3.mp4", 274, 150, dry)
+    if dry:
+        return
+    _os.environ["STAGE_TAG"] = ""
+    import stage_masks as SM
+    sh = SM.MC.shot_camera("S6.3")
+    f = ImageFont.truetype(FONT, 14)
+    rows = []
+    for k in (40, 79):
+        srcs = [("held v2", sd / "S6.3" / "b_held_s41.mp4"), ("held v3", sd / "S6.3_v3" / "b_held_heads_v3_s41.mp4"),
+                ("melt v2", sd / "S6.3" / "b_melt_s41.mp4"), ("melt v3", sd / "S6.3_v3" / "b_melt_heads_v3_s41.mp4")]
+        ims = [(lab, grab(src, k)) for lab, src in srcs]
+        hs = SM.joined_hands(sh, k)
+        x, y, r = min(hs, key=lambda h: abs(h[0] - 700))
+        hb = (int(x - 2.4 * r), int(y - 1.8 * r), int(x + 2.4 * r), int(y + 1.8 * r))
+        rows.append((f"frame {S6['window'][0] + k}: her joined hands", [(lab, im.crop(hb)) for lab, im in ims if im]))
+        heads = SM.heads(sh, k)[:3]
+        cells = []
+        for lab, im in ims:
+            if im is None:
+                continue
+            for cx, cy, rx, ry, nm in heads:
+                box = (max(0, int(cx - rx * 1.2)), max(0, int(cy - ry * 1.2)), int(cx + rx * 1.2), int(cy + ry * 1.2))
+                cells.append((f"{lab}: {nm}", im.crop(box)))
+        rows.append((f"frame {S6['window'][0] + k}: the clones' faces (the three biggest), v2 against v3", cells))
+    cols = max(len(r[1]) for r in rows)
+    cw, chh = 200, 200
+    im = Image.new("RGB", (cw * cols, (chh + 20) * len(rows)), (20, 20, 20))
+    d = ImageDraw.Draw(im)
+    for r, (lab, cells) in enumerate(rows):
+        y0 = r * (chh + 20)
+        d.text((6, y0 + 3), lab, fill=(235, 235, 235), font=f)
+        for c, (cl, ci) in enumerate(cells):
+            ci = ci.copy()
+            ci.thumbnail((cw, chh))
+            im.paste(ci, (c * cw, y0 + 20))
+            d.text((c * cw + 4, y0 + 20 + chh - 16), cl, fill=(255, 255, 255), font=f)
+    im.save(OUT / "review" / "staged_v3_crops.jpg", quality=90)
+    im.save(ROOT / "review" / "m4_staged_v3.jpg", quality=85)
+    print("->", OUT / "review" / "staged_v3_crops.jpg", "and review/m4_staged_v3.jpg")
+
+
 def refs_sheet(path):
     """The Follow's reference takes side by side at 384x576, each with its seed, for the pick
     -> renders/m4/review/follow_refs.jpg."""
@@ -296,7 +369,11 @@ def main():
     ap.add_argument("--refs", action="store_true", help="only the reference takes' sheet")
     ap.add_argument("--dial2", action="store_true", help="only dial v2's row and frames")
     ap.add_argument("--staged", action="store_true", help="only the staged artifacts' review (decisions 37)")
+    ap.add_argument("--staged3", action="store_true", help="only the staged second pass's review (decisions 38)")
     a = ap.parse_args()
+    if a.staged3:
+        staged3(a.dry_run)
+        return
     if a.staged:
         staged(a.dry_run)
         return

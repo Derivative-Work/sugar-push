@@ -162,7 +162,7 @@ def flux_graph(prompt, seed, w, h, refs=(), init=None, denoise=1.0, prefix="m4/f
 
 
 def ltx_graph(prompt, seed, n, first=None, first_strength=1.0, guide=None, guide_strength=1.0, mask=None,
-              last=None, last_strength=1.0, fps=None, prefix="m4/ltx", preprocess=False, ic_strength=1.0):
+              last=None, last_strength=1.0, fps=None, prefix="m4/ltx", preprocess=False, ic_strength=1.0, mids=()):
     """LTX-2.3 single stage at 1280x704 (video_ltx2_3_ic_lora's chain): the distilled checkpoint, the Gemma encoder,
     LTXVConditioning, an empty video latent of n = 8k+1 frames, the first frame in place (LTXVImgToVideoInplace),
     the guide video through the union-control IC-LoRA (LTXVAddGuide with GetICLoRAParameters, optional attention mask
@@ -198,6 +198,11 @@ def ltx_graph(prompt, seed, n, first=None, first_strength=1.0, guide=None, guide
             mframes = G.o(g.add("GetVideoComponents", video=G.o(g.add("LoadVideo", file=mask))))
             kw["attention_mask"] = G.o(g.add("ImageToMask", image=mframes, channel="red"))
         ag = g.add("LTXVAddGuide", **kw)
+        p, ng, lat = G.o(ag, 0), G.o(ag, 1), G.o(ag, 2)
+    for name, idx, strength in mids:      # mid-shot image guides (the turn test: her front and back mid-turn)
+        mi = G.o(g.add("LoadImage", image=name))
+        ag = g.add("LTXVAddGuide", positive=p, negative=ng, vae=vae, latent=lat, image=mi, frame_idx=int(idx),
+                   strength=float(strength))
         p, ng, lat = G.o(ag, 0), G.o(ag, 1), G.o(ag, 2)
     if last:
         li = G.o(g.add("LoadImage", image=last))
@@ -612,12 +617,15 @@ def job_dial2(a):
 
 # ---------------------------------------------------------------- staged artifacts (decisions 37)
 
+VTAG = ""    # a staged version's inputs (--vtag v3: renders/m4/staged/<shot>_v3, keyframes <shot>_<which>_v3...)
+
+
 def staged_dir(sid):
-    return ROOT / CFG["staged"]["out"] / sid
+    return ROOT / CFG["staged"]["out"] / (sid + (f"_{VTAG}" if VTAG else ""))
 
 
 def staged_key(sid, which, tag=""):
-    return GEN / "staged" / f"{sid}_{which}{tag}_s{SEEDS['m4_staged'][0]}.png"
+    return GEN / "staged" / f"{sid}_{which}{'_' + VTAG if VTAG else ''}{tag}_s{SEEDS['m4_staged'][0]}.png"
 
 
 def job_sframes(a):
@@ -629,7 +637,9 @@ def job_sframes(a):
     for sid in (a.shots or list(STG["shots"])):
         y = STG["shots"][sid]["year"]
         a_, b_ = CFG["shots"][sid]["window"]
-        for which, f in (("first", a_), ("last", b_)):
+        pairs = [(f"mid{int(x)}", int(x)) for x in a.frames_list.split(",")] if a.frames_list else \
+            [("first", a_), ("last", b_)]
+        for which, f in pairs:
             src = staged_dir(sid) / "final" / f"{f:04d}.png"
             r0 = up(src, f"m4_staged_{sid}_final_{f:04d}.png", a.dry_run)
             prompt = fill(CFG["frames"]["prompt"].replace("{people}", STG["clone_people"]), y, lead_of(sid))
@@ -653,7 +663,10 @@ def job_sheads(a):
         a_, b_ = CFG["shots"][sid]["window"]
         for which, f in (("first", a_), ("last", b_)):
             key = staged_key(sid, which)
-            donor = key.with_name(key.stem + "_donorface.png")
+            k1 = staged_key(sid, "first")
+            donor = k1.with_name(k1.stem + "_donorphoto.png")     # one face for both keyframes (job_sdonor)
+            if not donor.exists() and not a.dry_run:
+                donor = k1.with_name(k1.stem + "_donorface.png")
             mask = staged_dir(sid) / "masks" / f"heads_{f:04d}.png"
             r_init = up(key, f"m4_staged_{sid}_{which}_key.png", a.dry_run)
             r_face = up(donor, f"m4_staged_{sid}_{which}_donorface.png", a.dry_run)
@@ -667,6 +680,26 @@ def job_sheads(a):
                   "refs": [str(donor.relative_to(ROOT))]}, a.dry_run)
 
 
+def job_sdonor(a):
+    """The head pass's reference made a photograph: the restyled clone face (stage_masks.py donor) redrawn at
+    staged.donor_denoise with itself as reference, so the clones' one face gets real skin and hair."""
+    STG = CFG["staged"]
+    seed = SEEDS["m4_staged"][0]
+    for sid in (a.shots or list(STG["shots"])):
+        k1 = staged_key(sid, "first")
+        src = k1.with_name(k1.stem + "_donorface.png")
+        out = k1.with_name(k1.stem + "_donorphoto.png")
+        r = up(src, f"m4_staged_{sid}_donorface{VTAG}.png", a.dry_run)
+        from PIL import Image
+        w, h = Image.open(src).size if src.exists() else (416, 512)
+        w, h = 16 * round(w * 2 / 16), 16 * round(h * 2 / 16)
+        g = flux_graph(STG["donor_prompt"], seed, w, h, refs=[r] if STG.get("donor_refs", True) else [], init=r,
+                       denoise=STG["donor_denoise"],
+                       prefix=f"m4/staged_{sid}_donorphoto")
+        take("sdonor", g, out, {"seed": seed, "prompt": STG["donor_prompt"], "shot": sid, "init": str(src.relative_to(ROOT)),
+                                "denoise": STG["donor_denoise"]}, a.dry_run)
+
+
 def job_staged(a):
     """LTX-2.3 route (b) on the staged scene: 'held' and 'melt' per shot (config staged.settings)."""
     STG = CFG["staged"]
@@ -677,7 +710,16 @@ def job_staged(a):
         sd = staged_dir(sid)
         first = up(staged_key(sid, "first", keytag), f"m4_staged_{sid}_first{keytag}.png", a.dry_run)
         last = up(staged_key(sid, "last", keytag), f"m4_staged_{sid}_last{keytag}.png", a.dry_run)
-        guide = up(sd / "guides" / "depth.mp4", f"m4_staged_{sid}_depth.mp4", a.dry_run)
+        gname = "pose" if a.guide == "pose" else "depth"
+        guide = up(sd / "guides" / f"{gname}.mp4", f"m4_staged_{sid}_{gname}.mp4", a.dry_run)
+        mids = []
+        if a.mids:
+            a0 = CFG["shots"][sid]["window"][0]
+            for fm in STG["turn"]["mids"]:
+                ms = STG["turn"].get("mid_sources", {}).get(str(fm), {"src": "restyle", "strength": STG["turn"]["mid_strength"]})
+                src = sd / "final" / f"{fm:04d}.png" if ms["src"] == "blender" else staged_key(sid, f"mid{fm}")
+                mids.append((up(src, f"m4_staged_{sid}_mid{fm}_{ms['src']}.png", a.dry_run), fm - a0, ms["strength"]))
+        extra = ("_pose" if a.guide == "pose" else "") + ("_mids" if a.mids else "")
         for name in (a.only.split(",") if a.only else list(STG["settings"])):
             st = STG["settings"][name]
             mask = None
@@ -685,12 +727,14 @@ def job_staged(a):
                 mask = up(sd / "guides" / f"attn_w{st['attn_others']:.2f}.mp4",
                           f"m4_staged_{sid}_attn_w{st['attn_others']:.2f}.mp4", a.dry_run)
             prompt = fill(CFG["video"][sid], STG["shots"][sid]["year"], lead_of(sid)) + " " + STG["video_line"][name]
+            if a.otag:
+                prompt += " " + STG["class_clothes"]
             g = ltx_graph(prompt, seed, n, first=first, first_strength=st["first_frame"], guide=guide,
                           guide_strength=st["guide_strength"], mask=mask, last=last, last_strength=st["last_strength"],
-                          ic_strength=st["ic_strength"], prefix=f"m4/staged_{sid}_{name}")
-            take("staged", g, sd / f"b_{name}{keytag}_s{seed}.mp4",
+                          ic_strength=st["ic_strength"], prefix=f"m4/staged_{sid}_{name}", mids=mids)
+            take("staged", g, sd / f"b_{name}{keytag}{a.otag}{extra}_s{seed}.mp4",
                  {"seed": seed, "prompt": prompt, "shot": sid, "frames": n, "setting": st, "keyframes": keytag or "restyle",
-                  "guide": "staged depth"}, a.dry_run)
+                  "guide": f"staged {gname}", "mids": [(m[1], m[2]) for m in mids]}, a.dry_run)
 
 
 def job_graphs(a):
@@ -717,14 +761,21 @@ def job_graphs(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("job", choices=["graphs", "validate", "prep", "ref", "face", "frames", "stills", "b", "c", "dial",
-                                    "clone", "dial2", "sframes", "sheads", "staged"])
+                                    "clone", "dial2", "sframes", "sheads", "staged", "sdonor"])
     ap.add_argument("--shots", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--fps", type=int, default=0, help="prep and b: the 24 fps comparison (guides resampled)")
     ap.add_argument("--first", type=int, default=0, help="b: only the first N of config/seeds.json m4_b")
     ap.add_argument("--only", default="", help="frames: only these keyframes, e.g. S2.2_first; staged: held,melt")
     ap.add_argument("--keytag", default="", help="staged: which keyframes ('' restyled, '_heads' the masked pass)")
+    ap.add_argument("--vtag", default="", help="staged jobs: a staged version's inputs (v3)")
+    ap.add_argument("--frames-list", default="", help="sframes: restyle these frames as mid keyframes (mid<frame>)")
+    ap.add_argument("--guide", default="depth", choices=["depth", "pose"], help="staged: the IC-LoRA's guide")
+    ap.add_argument("--mids", action="store_true", help="staged: add the turn test's mid keyframes (staged.turn)")
+    ap.add_argument("--otag", default="", help="staged: the takes' name suffix (_v3: the class's clothes in the prompt)")
     a = ap.parse_args()
+    global VTAG
+    VTAG = a.vtag
     a.shots = [s for s in a.shots.split(",") if s]
     OUT.mkdir(parents=True, exist_ok=True)
     if a.job == "validate":
@@ -734,7 +785,8 @@ def main():
         return
     {"graphs": job_graphs, "prep": job_prep, "ref": job_ref, "face": job_face, "frames": job_frames,
      "stills": job_stills, "b": job_b, "c": job_c, "dial": job_dial, "clone": job_clone, "dial2": job_dial2,
-     "sframes": job_sframes, "sheads": job_sheads, "staged": job_staged}[a.job](a)
+     "sframes": job_sframes, "sheads": job_sheads, "staged": job_staged,
+     "sdonor": job_sdonor}[a.job](a)
 
 
 if __name__ == "__main__":

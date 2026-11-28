@@ -57,3 +57,15 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **LTX-2.3, S8.4:** re-dressed the cloned follows toward the Follow's clothes (blue tops and jeans) mid-shot, and in
   "melt" drew the lead as another, photographic man mid-shot before the clone's last keyframe.
 - **Both:** toe-capped sneakers from the people kit's shoe meshes, despite the plain-sneakers line (an M5 set fix).
+
+## 7. 2026-11-27 — M4 staged artifacts, second pass, and the turn's direction (production log 39–40)
+
+- **LTX-2.3, route (b) on S8.4 (every take before the fix):** drew the Follow's back where the rig has her front at the
+  start of her tuck turn, so the turn ran mirrored (to her left or barely at all) instead of to her right (human
+  interventions 23). With the corrected prompt and the depth guide alone it still did.
+- **FLUX.2:**
+  - the restyle of S8.4's frame 1740 also turned her back to the camera (the Blender frame is used as that key instead);
+  - given one image as both the starting image and the reference, it copied it;
+  - the head pass gave the cloned follows women's own faces rather than the one face.
+- **LTX-2.3:** with the depth guide it still re-dressed one or two cloned follows in blue, despite the class's clothes
+  in the prompt.

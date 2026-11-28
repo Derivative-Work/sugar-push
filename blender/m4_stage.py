@@ -343,6 +343,153 @@ def stage_hands(st):
     return made
 
 
+# ---------------------------------------------------------------- fused hands, v3: the hands' own meshes
+
+def body_mesh(coll):
+    """A dancer's rendered body mesh: the largest visible mesh in its collection (the clone's copy, or the Follow's)."""
+    ms = [o for o in coll.objects if o.type == "MESH" and not o.hide_render]
+    return max(ms, key=lambda o: len(o.data.vertices))
+
+
+def fuse_group(mat):
+    """Geometry nodes: both dancers' evaluated bodies, the skin within `Select` m of `Center` (the joined hands'
+    contact), as points of radius `Point`, a volume, one mesh (voxel `Voxel`), smoothed, in the skin material. The two
+    hands keep their own shape and size (inflated by about Point); where they touch the volumes join."""
+    ng = bpy.data.node_groups.new("m4_fuse_hands", "GeometryNodeTree")
+    it = ng.interface
+    it.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    for nm, t in (("Body A", "NodeSocketObject"), ("Body B", "NodeSocketObject"), ("Center", "NodeSocketVector"),
+                  ("Select", "NodeSocketFloat"), ("Point", "NodeSocketFloat"), ("Voxel", "NodeSocketFloat"),
+                  ("Bridge", "NodeSocketFloat")):
+        it.new_socket(nm, in_out="INPUT", socket_type=t)
+    it.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    N, L = ng.nodes, ng.links
+    gi, go = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
+    join = N.new("GeometryNodeJoinGeometry")
+    for key in ("Body A", "Body B"):
+        oi = N.new("GeometryNodeObjectInfo")
+        oi.transform_space = "RELATIVE"
+        L.new(gi.outputs[key], oi.inputs["Object"])
+        pos = N.new("GeometryNodeInputPosition")
+        dist = N.new("ShaderNodeVectorMath")
+        dist.operation = "DISTANCE"
+        L.new(pos.outputs[0], dist.inputs[0])
+        L.new(gi.outputs["Center"], dist.inputs[1])
+        far = N.new("ShaderNodeMath")
+        far.operation = "GREATER_THAN"
+        L.new(dist.outputs["Value"], far.inputs[0])
+        L.new(gi.outputs["Select"], far.inputs[1])
+        dele = N.new("GeometryNodeDeleteGeometry")
+        dele.domain = "POINT"
+        L.new(oi.outputs["Geometry"], dele.inputs["Geometry"])
+        L.new(far.outputs[0], dele.inputs["Selection"])
+        m2p = N.new("GeometryNodeMeshToPoints")
+        m2p.mode = "VERTICES"
+        L.new(dele.outputs["Geometry"], m2p.inputs["Mesh"])
+        L.new(gi.outputs["Point"], m2p.inputs["Radius"])
+        L.new(m2p.outputs["Points"], join.inputs["Geometry"])
+    # the web at the contact: one point at Center, radius Bridge (0 until the hands join), so the skin runs on across
+    bridge = N.new("GeometryNodePoints")
+    bridge.inputs["Count"].default_value = 1
+    L.new(gi.outputs["Center"], bridge.inputs["Position"])
+    L.new(gi.outputs["Bridge"], bridge.inputs["Radius"])
+    L.new(bridge.outputs["Geometry"], join.inputs["Geometry"])
+    p2v = N.new("GeometryNodePointsToVolume")
+    try:
+        p2v.inputs["Resolution Mode"].default_value = "Size"     # a menu socket in Blender 5
+    except Exception:
+        p2v.resolution_mode = "VOXEL_SIZE"
+    L.new(join.outputs["Geometry"], p2v.inputs["Points"])
+    L.new(gi.outputs["Voxel"], p2v.inputs["Voxel Size"])
+    L.new(N.new("GeometryNodeInputRadius").outputs[0], p2v.inputs["Radius"])    # each point's own radius
+    v2m = N.new("GeometryNodeVolumeToMesh")
+    L.new(p2v.outputs["Volume"], v2m.inputs["Volume"])
+    blur = N.new("GeometryNodeBlurAttribute")
+    blur.data_type = "FLOAT_VECTOR"
+    L.new(N.new("GeometryNodeInputPosition").outputs[0], blur.inputs[0])
+    blur.inputs["Iterations"].default_value = 3
+    setp = N.new("GeometryNodeSetPosition")
+    L.new(v2m.outputs["Mesh"], setp.inputs["Geometry"])
+    L.new(blur.outputs[0], setp.inputs["Position"])
+    smooth = N.new("GeometryNodeSetShadeSmooth")
+    L.new(setp.outputs["Geometry"], smooth.inputs[0])
+    sm = N.new("GeometryNodeSetMaterial")
+    sm.inputs["Material"].default_value = mat
+    L.new(smooth.outputs[0], sm.inputs["Geometry"])
+    L.new(sm.outputs["Geometry"], go.inputs["Geometry"])
+    return ng
+
+
+def stage_hands_mesh(st):
+    """v3 (the lead's review of v2: the metaball read as a ball, close up like a bald doll's head): per couple and
+    joined pair, the two hands' own skin merged where they touch (fuse_group), the selection growing from the contact
+    outward over the window (staged.hands.grow), so the touching fingers fuse first and then both hands."""
+    H = ST["hands"]
+    J, jf = st["J"], st["jf"]
+    a, b = st["S"]["window"]
+    frames = list(range(a, b + 1))
+    fl = st["info"]["floor"]
+    names = [str(n) for n in J["names"]]
+    sc = bpy.context.scene
+    ng = fuse_group(skin_material())
+    coll = bpy.data.collections.new("m4_fused_hands")
+    sc.collection.children.link(coll)
+    LH, RH = slice(24, 45), slice(45, 66)
+    made = []
+    for lead in [n for n in names if n.startswith("lead") or n == "instructor"]:
+        if lead in st["hidden"] or lead not in fl.dancers:
+            continue
+        best = None
+        for fol in [n for n in names if n.startswith("follow")]:
+            if fol in st["hidden"] or fol not in fl.dancers:
+                continue
+            dmin = min(np.linalg.norm(J[f"kp_{lead}"][jf.index(f)][hs].mean(0) - J[f"kp_{fol}"][jf.index(f)][hf].mean(0))
+                       for f in frames[::8] for hs in (LH, RH) for hf in (LH, RH))
+            if best is None or dmin < best[0]:
+                best = (dmin, fol)
+        if best is None or best[0] > 0.15:
+            continue
+        fol = best[1]
+        A, B = body_mesh(fl.dancers[lead].coll), body_mesh(fl.dancers[fol].coll)
+        for hs_name, hs in (("L", LH), ("R", RH)):
+            for hf_name, hf in (("L", LH), ("R", RH)):
+                P = np.array([J[f"kp_{lead}"][jf.index(f)][hs] for f in frames])
+                Q = np.array([J[f"kp_{fol}"][jf.index(f)][hf] for f in frames])
+                dist = np.linalg.norm(P.mean(1) - Q.mean(1), axis=1)
+                joined = (dist < H["joined_m"]).astype(float)
+                if joined.sum() < 3:
+                    continue
+                k = max(1, int(H["smooth_frames"]))
+                joined = np.convolve(np.pad(joined, k, mode="edge"), np.ones(2 * k + 1) / (2 * k + 1), "valid")
+                grow = np.clip((np.arange(len(frames)) / max(1, len(frames) - 1)) / H["grow"], 0, 1)
+                grow = grow * grow * (3 - 2 * grow)
+                nm = f"fuse_{lead}_{hs_name}{hf_name}"
+                me = bpy.data.meshes.new(nm)
+                me.from_pydata([(0, 0, 0)], [], [])
+                ob = bpy.data.objects.new(nm, me)
+                coll.objects.link(ob)
+                md = ob.modifiers.new("fuse", "NODES")
+                md.node_group = ng
+                ids = {sk.name: sk.identifier for sk in ng.interface.items_tree if getattr(sk, "in_out", "") == "INPUT"}
+                # Blender 5: a geometry-nodes modifier's inputs are md.properties.inputs.<Socket_n>.value
+                sock = lambda key: getattr(md.properties.inputs, ids[key])
+                sock("Body A").value = A
+                sock("Body B").value = B
+                sock("Point").value = H["point_m"]
+                sock("Voxel").value = H["voxel_m"]
+                for i, f in enumerate(frames):
+                    j = joined[i] > 0.5
+                    sock("Center").value = ((P[i].mean(0) + Q[i].mean(0)) / 2).tolist()
+                    sock("Select").value = float(H["select_min"] + (H["select_max"] - H["select_min"]) * grow[i]) if j else 0.0
+                    sock("Bridge").value = float(H["bridge_m"] * grow[i]) if j else 0.0
+                    ob.keyframe_insert(sock("Center").path_from_id("value"), frame=f)
+                    ob.keyframe_insert(sock("Select").path_from_id("value"), frame=f)
+                    ob.keyframe_insert(sock("Bridge").path_from_id("value"), frame=f)
+                made.append((nm, fol, round(float(dist.min()), 3), int((joined > 0.5).sum())))
+    print(f"M4STAGE fused hands (mesh): {made}", flush=True)
+    return made
+
+
 # ---------------------------------------------------------------- floor
 
 def stage_floor(st):
@@ -421,7 +568,7 @@ def main():
     if not a.no_clones:
         T["clones"] = stage_clones(st, a.follow_face)
     if not a.no_hands:
-        T["fused_hands"] = stage_hands(st)
+        T["fused_hands"] = stage_hands_mesh(st) if ST["hands"].get("mode") == "mesh" else stage_hands(st)
     if not a.no_floor:
         T["floor"] = stage_floor(st)
     T["stage_s"] = round(time.time() - t, 1)

@@ -902,3 +902,23 @@ Production log 39.
   any take goes to the human.
 - **Prompts name the lead's hand and the turn's direction** wherever a turn is led, since the model follows the text when
   the guide is ambiguous.
+
+## 40. 2026-11-27 — M4: route (b)'s turn fix, the clones' faces, the fused hands (agent, from decisions 38–39; for the M4 gate)
+
+Production log 40.
+- **Every turn in route (b) gets a facing cue** (the subagent's open question 19). The corrected prompt alone left S8.4's
+  tuck turn mirrored; the pose guide (T2) and the depth guide with mid-turn keys (T3) both turn her the rig's way.
+  - **T3 is the default,** since it keeps the hall's depth and the staging (the clones' bodies, the fused hands):
+    - at each turn, the Blender frame where she faces the camera as an image guide at about 0.6. FLUX.2's restyle can
+      flip her, as it did at 1740;
+    - a restyled key where her back is to the camera;
+    - both at those frames.
+  - **Two guides at once** (depth and pose) are tried at M5 only if T3 misses a turn.
+  - **Every turn is checked** against her facing computed from the rig and camera, before any take goes to the human.
+- **The clones' faces** (open question 20): the head pass made the lead clone photographic and one face across the men.
+  The cloned follows keep their own faces. Proposed for M5: a second donor photograph, one woman's face for every
+  cloned follow, the head pass run on the women as on the men. That makes two faces, one per role, the brief's
+  "cloned couples". Put to the human, who may prefer one face on everyone.
+- **The fused hands** (open question 21): the merged-mesh clasp is kept. At two-shot distance it's subtle, which suits
+  S8, where the clones carry the melt. The brief's peak for hands is S11–S12 ("hand fused to whoever is there"). There,
+  at M5, the merge grows further late in the shot, framed so the hands read.

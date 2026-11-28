@@ -233,13 +233,16 @@
     "_doc": "route (c)'s first frames, FLUX.2 [dev] text to image with the Follow's reference: no Blender in them",
     "S2.2": "Photograph, mid-shot from the side of a dance floor at chest height. A West Coast Swing couple in the middle of a sugar push: the woman from image 1 stands a little more than an arm's length from her partner along a straight line on the wooden floor, both their hands joined at waist height, arms softly bent, about to walk in toward him. Her partner is {lead1}. Behind them, other couples dance in parallel lines. {look} {shoes} {guardrails}",
     "S6.3": "Photograph, a mid two-shot over the shoulder of the woman from image 1, whose back and long dark hair fill the left edge of the frame, onto her dance partner's face as they start a West Coast Swing sugar push on a wooden floor, both hands joined at waist height. Her partner is {lead2}. Behind him, other couples dance in parallel lines. {look} {shoes} {guardrails}",
-    "S8.4": "Photograph, medium-wide, full figures. The woman from image 1 turns under her partner's raised right hand on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is {lead2}. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. {look} {shoes} {guardrails}"
+    "S8.4": "Photograph, medium-wide, full figures. The woman from image 1 turns to her right under the joined hands, his left hand holding her right on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is {lead2}. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. {look} {shoes} {guardrails}",
+    "S8.4_v1": "Photograph, medium-wide, full figures. The woman from image 1 turns under her partner's raised right hand on a wooden dance floor, mid-turn, her hair swinging, her eyes level; her partner is {lead2}. Around them, other couples dance in parallel lines, and every man and every woman among them has the same face. {look} {shoes} {guardrails}"
   },
   "video": {
     "_doc": "LTX-2.3 prompts: routes (b) and (c) take the same shot text, so the routes differ only in the guide. The dial appends its own line (dial.settings[].prompt).",
     "S2.2": "A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. {slot}. {follow}. {shoes} Her partner is {lead1}. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. {look} Photographic, natural skin, faces steady and the same from start to end.",
     "S6.3": "A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. {slot}. {follow}. {shoes} Her partner is {lead2}. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. {look} Photographic, natural skin.",
-    "S8.4": "In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. {slot}. {follow}. {shoes} Her partner is {lead2}. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. {look} Photographic, natural skin; her face stays exactly the same throughout."
+    "S8.4": "In a faded ballroom, a West Coast Swing couple dances a tuck turn. She walks straight in toward him along one line, facing the camera; he holds her right hand in his left hand, raises the joined hands over her head, and she turns to her right under them, one full clockwise turn: first facing the camera, then turned toward the left of the frame, then her back to the camera, then turned toward the right of the frame, then facing him again; then she walks straight back along the same line to the end of the slot. {slot}. {follow}. {shoes} Her partner is {lead2}. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. {look} Photographic, natural skin; her face stays exactly the same throughout.",
+    "S8.4_v1": "In a faded ballroom, a West Coast Swing couple dances a tuck turn: she walks straight in toward him along one line, he raises his right hand, and she turns under it, her hair swinging, then walks straight back along the same line to the end of the slot. {slot}. {follow}. {shoes} Her partner is {lead2}. The camera follows her smoothly at chest height, medium-wide, full figures; other couples dance in parallel lines around them. {look} Photographic, natural skin; her face stays exactly the same throughout.",
+    "_S8.4": "fixed after the human's note \"the tucks are going the wrong direction\" (the lead's review of decisions 38's takes): v1 said \"he raises his right hand, and she turns under it\". In a tuck turn he leads with his left hand (her right) and she turns to her right, clockwise from above, as the rig has it (hips -371 degrees); every route (b) take had her back to the camera where the rig has her facing it, which mirrors the turn"
   },
   "dial": {
     "_doc": "Route (b) at four settings, 2015 to 2026 (decisions 4: guide strength and conditioning ease off as the year counter climbs, so the drift, fused hands and cloned crowd come from the model, where the shot list puts them), on one shot with one seed and one set of inputs, so only the dial moves. The Follow is held at full strength at every setting through the attention mask on her silhouette (brief: one stable figure; let the leads drift).",
@@ -362,7 +365,17 @@
       "finger_r": 0.08,
       "bridge_r": 0.08,
       "skin": "#c99a82",
-      "_radii": "metaball radii; at stiffness 2 and threshold 0.6 the surface sits at about 0.67 r, so 0.09 gives about 6 cm round each palm (0.05 stayed inside the hands)"
+      "_radii": "metaball radii; at stiffness 2 and threshold 0.6 the surface sits at about 0.67 r, so 0.09 gives about 6 cm round each palm (0.05 stayed inside the hands)",
+      "mode_v2": "metaball",
+      "mode": "mesh",
+      "point_m": 0.008,
+      "voxel_m": 0.003,
+      "select_min": 0.03,
+      "select_max": 0.12,
+      "_mesh": "v3, from the lead's review (the v2 metaball read as a ball held between them, close up like a bald doll's head, and at 16-18 cm across larger than the hands): the two hands' own evaluated skin within `select` of the contact, as points of point_m radius, one volume at voxel_m, smoothed, so the fingers stay and interleave and the skin runs on across the contact; the selection grows from select_min (the touching fingers) to select_max (both hands) over the first `grow` of the window",
+      "point_m_first": 0.005,
+      "bridge_m": 0.016,
+      "_point": "5 mm (the first v3 test) kept the hands so close to their own shape that the fusion barely read; 8 mm and a 1.6 cm web at the contact, grown in"
     },
     "floor": {
       "grid_m": 0.06,
@@ -395,9 +408,13 @@
     "clone_people": "Every other dancer on the floor, men and women alike, has one and the same face: the face of her partner, a man of about sixty-five with short dark curly hair, in a dark suit, a white shirt and a striped tie. Where each couple's hands are joined, the hands are one smooth shape of skin. Real skin and ordinary, natural expressions; no masks, no bald or featureless heads.",
     "frames_denoise": 0.6,
     "heads": {
-      "denoise": 0.75,
-      "prompt": "Inpaint only the masked heads: every masked head has exactly the face of the man in image 1, the same features, each with its own hair, turned the way the head already faces. Keep everything outside the masks exactly as it is. Real skin, ordinary natural expressions; no masks, no make-up effects, no bald or featureless heads. {shoes} {guardrails}",
-      "_what": "the fallback if the restyle re-diversifies the clones: a masked FLUX.2 pass (SetLatentNoiseMask, DifferentialDiffusion) on the restyled keyframe's clone heads, one clone's face (the largest) as image 1"
+      "denoise": 0.85,
+      "prompt": "Inpaint only the masked heads: every masked head, men and women alike, has exactly the face of the man in image 1, a photograph: the same features, real skin with pores, real short dark curly hair, each turned the way the head already faces. Keep everything outside the masks exactly as it is. Ordinary natural expressions; not a 3D render, not a mannequin; no masks, no make-up effects, no bald or featureless heads. {shoes} {guardrails}",
+      "_what": "the fallback if the restyle re-diversifies the clones: a masked FLUX.2 pass (SetLatentNoiseMask, DifferentialDiffusion) on the restyled keyframe's clone heads, one clone's face (the largest) as image 1",
+      "_v3": "v3: run, the lead clone's face from the restyled first keyframe (cropped, scripts/m4/stage_masks.py donor) as image 1 for both keyframes, so the clones get skin and hair while staying one face",
+      "denoise_v3a": 0.75,
+      "_v3a": "the first v3 head pass (0.75, the restyled clone face as reference; archive/m4/staged_v3_heads1/) left the main clone as waxy as its reference and gave the background heads photographic but different faces, women's on the women. v3b: the reference made a photograph first (donor_prompt), the heads at 0.85, the prompt saying men and women alike",
+      "prompt_v3a": "Inpaint only the masked heads: every masked head has exactly the face of the man in image 1, the same features, each with its own hair, turned the way the head already faces. Keep everything outside the masks exactly as it is. Real skin, ordinary natural expressions; no masks, no make-up effects, no bald or featureless heads. {shoes} {guardrails}"
     },
     "video_line": {
       "held": "Everyone keeps the same face and the same clothes from start to end.",
@@ -431,6 +448,33 @@
     "follow_donor_v1": 39,
     "_follow_donor_v1": "fig 39's top and jeans came out dark top and jeans after the restyle, close to the Follow's own navy shirt and jeans, so the cloned follows could be taken for her; fig 25 (a woman of about 45, the female casual suit, short curly hair) tried next",
     "follow_tint": 0.42,
-    "_follow_tint": "the cloned follows' clothes turned by this much hue (fig 25's blue tee and jeans to a warm red), so nobody in the class reads as the Follow in navy and denim"
+    "_follow_tint": "the cloned follows' clothes turned by this much hue (fig 25's blue tee and jeans to a warm red), so nobody in the class reads as the Follow in navy and denim",
+    "class_clothes": "Every other man on the floor wears the same dark suit, white shirt and striped tie; every other woman wears a red-brown top and dark red trousers; only the woman with long dark-brown hair wears navy and blue jeans.",
+    "_class_clothes": "v3, from the lead's review: in v2's S8.4 takes the cloned follows drifted into her blue top and jeans mid-shot, the video prompt naming only her clothes; v3's video prompts name the class's too",
+    "donor_prompt": "A photograph of this man's head and shoulders, the same man with the same features, age and expression: real skin with pores and fine lines, real short dark curly hair, a dark suit and striped tie, warm low light in an old ballroom, sharp focus on his face. Not a 3D render, not a mannequin, not a wax figure; no masks. No text, no logos.",
+    "donor_denoise": 0.75,
+    "donor_denoise_v1": 0.65,
+    "donor_refs": false,
+    "_donor_v1": "v1 (archive/m4/staged_v3_donor1/): the face as both the starting image and the reference at 0.65 came back unchanged (FLUX copies its reference); v2: starting image only, 0.75",
+    "turn": {
+      "mids": [
+        1740,
+        1756
+      ],
+      "mid_strength": 0.8,
+      "_what": "the turn-direction test: restyled staged frames at the turn's front (1740, facing the camera) and back (1756), on LTX's 8-frame alignment (window indices 64 and 80), added as image guides at those indices",
+      "pose_guide": "renders/m4/shots/S8.4/guides/pose (the same camera and joints; its left/right colours and face points carry her facing)",
+      "mid_sources": {
+        "1740": {
+          "src": "blender",
+          "strength": 0.6
+        },
+        "1756": {
+          "src": "restyle",
+          "strength": 0.8
+        }
+      },
+      "_mid_sources": "FLUX.2's restyle of 1740 drew her with her back to the camera where the Blender frame has her facing it (the same flip; archive/m4/staged_turn/S8.4_mid1740_s41_flipped.png), so 1740's guide is the Blender frame itself at 0.6; 1756 (her back) is the restyle at 0.8"
+    }
   }
 }
