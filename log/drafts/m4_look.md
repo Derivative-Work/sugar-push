@@ -454,3 +454,154 @@ from the first run; 30 fps kept, with one 24 fps take to compare if route (b) lo
     (`SetLatentNoiseMask` and `DifferentialDiffusion`, as All Systems Operational outpainted)?
 14. **The chained fallback** loses the slot and the counts. Keep it only for the breakdown's freeze or the final
     chorus montage, if at all?
+
+## Staged artifacts (decisions 37, from human interventions 22)
+
+The 2026 peak artifacts designed in Blender and made photographic by route (b): S8.4 (the main test) and S6.3's
+2026 dial step, each "held" and "melt", plus route (a) of the staged scene. The machine was free throughout (GPU
+291 MiB before each GPU step, Ration Your RAM idle at its shell); one GPU job at a time, Blender never alongside
+ComfyUI.
+
+### What was built
+
+- **`blender/m4_stage.py`** (new), on `blender/m4_shots.py`'s shot (the hall, the accepted dance, the shot camera).
+  The joints never move: the solve and its check are `m4_shots.setup`'s. Every staged render reports the Follow's
+  and her lead's joints against round 23's `joints.npz` (0.0 m in every run) and the camera against `camera.npz`
+  (0.0).
+  - **Clones:** every visible dancer but the Follow (12 in S8.4, 13 in S6.3, her lead included) wears one couple's
+    look from the people kit, on its own rig. The donor's meshes (body, clothes, hair, brows, lashes, eyes, shoes)
+    are carried from the donor's skeleton to the dancer's by linear blend skinning, with each bone's length matched.
+  - **The donors:**
+    - lead: fig 36, a man of about 65 in the elegant suit with short dark curly hair;
+    - follow: fig 25, a woman of about 45 in the female casual suit with short curly hair, her clothes' hue turned
+      to a warm red;
+    - both outside the cast, the hall's scale people and the M3 recasts. Both are white, as the main cast is, so the
+      repeated face doesn't play on the "they all look alike" trope.
+  - **One face for the follows too:** the cloned follows wear the lead's face (his head region blended in by the
+    head bone's weight, and his brows, lashes and eyes). In Blender it doesn't read as a mask: a man's face under
+    the woman's hair.
+  - **Fused hands:** per couple and joined pair (hand centres under 9 cm apart, smoothed), a metaball of five
+    elements: each palm, each hand's fingers, and a bridge. Radii 9, 8 and 8 cm, growing in over the first 40% of the
+    window, in a plain skin tone (#c99a82). One smooth, continuous shape round both hands, hers included; no gaps,
+    edges or red.
+  - **Warping floor:** the dance floor's top as a 6 cm grid with the floor's own world-coordinate material, displaced
+    only downward (to 6 cm) by concentric rings from a slowly drifting centre, ramped in over the first half. The
+    original floor box is hidden from render; no slot line drawn.
+- **Fixes on the way, from test frames** (`archive/m4/staged_tests/`):
+  - the library's bodies carry shape keys, so the first copies ignored the transplanted vertices: the face floated
+    above a headless body, and the hair and eyes sat at the neck. Rest coordinates now mix the keys in, and the copies
+    drop them;
+  - the fused shapes first used the donor's UV-textured skin, which rendered invisible on a metaball, so they now use
+    a plain material;
+  - one element per joint (42 balls) read as clawed finger chains, and 5 cm elements stayed inside the hands.
+- **`scripts/m4/stage_masks.py`** (new; numpy): from the shot camera and the joints, the clones' head ellipses, the
+  joined hands, the keyframe restyle's denoise map and the LTX attention-mask videos.
+- **`scripts/m4_look.py`:**
+  - `flux_graph` takes an optional soft mask (`SetLatentNoiseMask` and `DifferentialDiffusion`);
+  - new jobs: `sframes` (the staged keyframes), `sheads` (a masked head pass, written but not needed) and `staged`
+    (the LTX takes).
+- **Config and seeds:**
+  - `config/m4_look.json` gains `staged`: donors, tint, hands, floor, denoise map, prompts and settings;
+  - `config/seeds.json` gains `m4_staged` (41).
+- **Run scripts** in `scripts/m4/`: `stage_render.sh` (both shots' depth, mask and final, two Blender processes and a
+  sampler), `comfy_up.sh` and `comfy_down.sh` (ComfyUI with `--disable-pinned-memory`, the 2 s sampler and the RAM
+  guard).
+- **`blender/m4_shots.py`:** the mask pass makes metaballs holdouts too, so the fused shapes stay out of her mask.
+- **`scripts/m4_review.py --staged`:** the review outputs below.
+
+### Commands, timings, memory
+
+- `scripts/m4/stage_render.sh`: S8.4 depth 27.5 s, mask 25.5 s, final 130.1 s (1.0 s a frame); S6.3 16.1, 15.9 and
+  120.9 s. 249 s for both, run twice (v1, then with the tinted follows and the deeper floor).
+- `scripts/m4/stage_masks.py heads|dmap <shot> <frame>`; `attn <shot> 0.40`.
+- `scripts/m4/comfy_up.sh`, then:
+  - `scripts/m4_look.py sframes`: about 55 s a keyframe;
+  - `/free`;
+  - `scripts/m4_look.py staged`: 30–66 s a take;
+  - then `scripts/m4/comfy_down.sh`.
+- **Budget used:** 12 FLUX.2 images (4 keyframes in each of three versions) and 8 LTX-2.3 takes (two rounds of four).
+- **Memory:**
+  - Blender: lowest available RAM 30.9 GB, VRAM 5.0 GB;
+  - ComfyUI: lowest available RAM 26.5 GB (about 12 GB in use), VRAM 32.0 GB;
+  - swap unchanged, the guard never tripped, nothing left running.
+
+### The keyframes: the crux
+
+- **v1, the restyle at 0.6 as route (b)'s** (`archive/m4/staged_v1/gen/`):
+  - it re-diversified the clones' faces, as feared;
+  - the prompt's "bob" line turned Lead 2's clone into a woman in S6.3 and cut the Follow's hair in S8.4;
+  - the fused shapes were redrawn as ordinary hands.
+- **v2, a per-region restyle (the first fallback):** a soft denoise map (DifferentialDiffusion), 1 over the frame, 0.55
+  on the clones' heads and 0.4 on the joined hands, at the restyle's 0.6. The clones keep the Blender render's one
+  face and the fused shapes survive. The cost: the clone heads keep some of the render's look, a little waxy, with
+  the curly hair like a knitted cap. The masked head pass (`sheads`) wasn't needed.
+- **The first staged takes** (`archive/m4/staged_v1/renders/`): fig 39's top and jeans came out as a dark top and
+  jeans, close to the Follow's own, so the follow donor was changed to fig 25 with its clothes tinted red, and the
+  floor deepened from 3 to 6 cm. Then everything was re-rendered and re-keyed.
+
+### What the takes show (v2)
+
+- **S6.3 (2025 hall, mid two-shot):**
+  - the fused shape at her joined hands holds through both takes;
+  - the lead clone keeps one face from first frame to last;
+  - the class behind are men in the same suit and hair and women in red-brown tops;
+  - "held" and "melt" look nearly alike: the staging carries the shot.
+- **S8.4 (2026, medium-wide, the main test):** the staging reads only in part.
+  - **The faces are small and the hall is dark.**
+  - **"held"** keeps the clone's face on the lead.
+  - **"melt"** draws him as another, photographic man mid-shot and returns to the clone at the last keyframe.
+  - **LTX drew the cloned follows back into blue tops and jeans mid-shot.** The video prompt describes her clothes,
+    so the class drifts toward her look.
+  - **The fused shape** is too small at this distance to read.
+- **The floor:** the ripple doesn't read in either shot. 6 cm under dim, low-contrast 2026 light barely shades, and
+  the depth guide (1–24 m) can't carry it.
+- **Route (a), staged:** the clones, fused shapes and the Follow alone in her own look read clearly, but as CG.
+
+### Guardrails (every take checked at full size)
+
+- **Real people:** ordinary, generic faces, none I recognise.
+- **Masks, bald or featureless heads:** none. The clone lead's face is waxy and doll-like with knitted-cap hair:
+  uncanny, not a mask and not horror, but the closest thing to the line in this run.
+- **Wounds and horror:** the fused shapes are smooth skin, no red, no edges, no gaps. Nothing reads as a wound.
+- **Children, logos, legible text:** none. The red EXIT sign over the door is illegible.
+- **Sneakers:** the plain-sneakers line was in every prompt. Her shoes still came out toe-capped in S8.4, as in route
+  (b) before, and so did some cloned follows' in S6.3. Both come from the people kit's sneaker meshes, a set fix for
+  M5 (open question 9).
+
+### For `ai_changes`
+
+What the generators changed against the staged inputs:
+- FLUX.2 redrew the clones' faces apart and changed a lead clone's sex at 0.6 (v1, rejected);
+- LTX-2.3 re-dressed the cloned follows toward the Follow's clothes mid-shot (S8.4);
+- LTX-2.3 drew S8.4's lead as another man mid-shot in "melt";
+- both drew toe-capped sneakers from the library's shoes.
+
+### Outputs
+
+- **Takes:**
+  - `renders/m4/staged/S8.4/b_held_s41.mp4`, `b_melt_s41.mp4`;
+  - `renders/m4/staged/S6.3/b_held_s41.mp4`, `b_melt_s41.mp4`;
+  - route (a) frames in `renders/m4/staged/<shot>/final/`.
+- **Keyframes:** `assets/gen/m4/staged/<shot>_{first,last}_s41.png`.
+- **Review:**
+  - `renders/m4/review/S8.4_staged.mp4`: (a) staged | (b) model only | (b) staged held | (b) staged melt, with the
+    draft audio;
+  - `renders/m4/review/dial_v2_staged.mp4`: dial v2's five settings and the staged 2026 melt;
+  - `renders/m4/review/staged_sheet.jpg` and `review/m4_staged.jpg` (in git): frames and close crops of the clones'
+    faces and her joined hands;
+  - `renders/m4/review/S8.4_staged_frames.jpg`, `S6.3_staged_frames.jpg`, `staged_keyframes.jpg`.
+- **Prompts:** verbatim in `log/prompts/m4_look.md`. The v1 entries name paths since moved to `archive/m4/staged_v1/`.
+- `scripts/manifest.sh` rerun.
+
+### Open questions (staged)
+
+15. **S8.4's framing for the melt:** at medium-wide in the dark 2026 hall, the clones and the fused hands don't
+    read. Stage the melt's clones in the shots that are about them (S8.1 "Cloned couples fill the floor, one face",
+    S8.3 the leads' faces), and keep S8.4 on her?
+16. **The clone face:** keep the restyle's light hand on the heads (one face, a little waxy), or a second pass on the
+    heads only at higher strength with one restyled clone's face as reference (`sheads`, written but not run), trading
+    some sameness for skin?
+17. **The cloned follows drifting toward her clothes in LTX:** state the class's clothes in the video prompt (red
+    tops), or move her clothes out of the video prompt and leave them to her keyframes?
+18. **The floor:** a few cm doesn't read. A larger warp in the wides only (S8.2), with the feet's area kept flat, or a
+    2D warp of the floor region in the edit?

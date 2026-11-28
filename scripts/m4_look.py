@@ -122,7 +122,7 @@ class G:
         return [k, i]
 
 
-def flux_graph(prompt, seed, w, h, refs=(), init=None, denoise=1.0, prefix="m4/flux"):
+def flux_graph(prompt, seed, w, h, refs=(), init=None, denoise=1.0, prefix="m4/flux", mask=None):
     """FLUX.2 [dev] (image_flux2_fp8's chain): text, guidance, a reference latent per image in `refs` (uploaded names,
     each scaled to about 1 MP), the latent empty or `init` encoded, Flux2Scheduler's sigmas (split at `denoise` when
     starting from `init`), euler, SamplerCustomAdvanced, decode, save."""
@@ -139,16 +139,21 @@ def flux_graph(prompt, seed, w, h, refs=(), init=None, denoise=1.0, prefix="m4/f
         enc = g.add("VAEEncode", pixels=G.o(sc), vae=G.o(vae))
         cond = g.add("ReferenceLatent", conditioning=G.o(cond), latent=G.o(enc))
     sig = g.add("Flux2Scheduler", steps=M["steps"], width=w, height=h)
+    model = G.o(unet)
     if init:
         li = g.add("LoadImage", image=init)
         enc = g.add("VAEEncode", pixels=G.o(li), vae=G.o(vae))
         lat = G.o(enc)
+        if mask:     # only the masked region is redrawn (a soft mask: DifferentialDiffusion reads it as local denoise)
+            mk = g.add("ImageToMask", image=G.o(g.add("LoadImage", image=mask)), channel="red")
+            lat = G.o(g.add("SetLatentNoiseMask", samples=lat, mask=G.o(mk)))
+            model = G.o(g.add("DifferentialDiffusion", model=model))
         sp = g.add("SplitSigmasDenoise", sigmas=G.o(sig), denoise=denoise)
         sigmas = G.o(sp, 1)
     else:
         lat = G.o(g.add("EmptyFlux2LatentImage", width=w, height=h, batch_size=1))
         sigmas = G.o(sig)
-    guider = g.add("BasicGuider", model=G.o(unet), conditioning=G.o(cond))
+    guider = g.add("BasicGuider", model=model, conditioning=G.o(cond))
     s = g.add("SamplerCustomAdvanced", noise=G.o(g.add("RandomNoise", noise_seed=seed)), guider=G.o(guider),
               sampler=G.o(g.add("KSamplerSelect", sampler_name=M["sampler"])), sigmas=sigmas, latent_image=lat)
     dec = g.add("VAEDecode", samples=G.o(s), vae=G.o(vae))
@@ -605,6 +610,89 @@ def job_dial2(a):
                                "guide": "depth"}, a.dry_run)
 
 
+# ---------------------------------------------------------------- staged artifacts (decisions 37)
+
+def staged_dir(sid):
+    return ROOT / CFG["staged"]["out"] / sid
+
+
+def staged_key(sid, which, tag=""):
+    return GEN / "staged" / f"{sid}_{which}{tag}_s{SEEDS['m4_staged'][0]}.png"
+
+
+def job_sframes(a):
+    """The staged keyframes: the staged Blender frames restyled as route (b)'s (v2 at the staged denoise), the people
+    line saying the class is one man's face."""
+    STG = CFG["staged"]
+    refs = refs_for(a.dry_run)
+    seed = SEEDS["m4_staged"][0]
+    for sid in (a.shots or list(STG["shots"])):
+        y = STG["shots"][sid]["year"]
+        a_, b_ = CFG["shots"][sid]["window"]
+        for which, f in (("first", a_), ("last", b_)):
+            src = staged_dir(sid) / "final" / f"{f:04d}.png"
+            r0 = up(src, f"m4_staged_{sid}_final_{f:04d}.png", a.dry_run)
+            prompt = fill(CFG["frames"]["prompt"].replace("{people}", STG["clone_people"]), y, lead_of(sid))
+            dmap = staged_dir(sid) / "masks" / f"dmap_{f:04d}.png"
+            rm = up(dmap, f"m4_staged_{sid}_dmap_{f:04d}.png", a.dry_run) if (dmap.exists() or a.dry_run) else None
+            g = flux_graph(prompt, seed, W, H, refs=refs, init=r0, denoise=STG["frames_denoise"], mask=rm,
+                           prefix=f"m4/staged_{sid}_{which}")
+            take("sframes", g, staged_key(sid, which),
+                 {"seed": seed, "prompt": prompt, "shot": sid, "frame": f, "denoise": STG["frames_denoise"],
+                  "init": str(src.relative_to(ROOT)), "refs": ["follow_ref", "follow_face"][:len(refs)],
+                  "denoise_map": str(dmap.relative_to(ROOT)) if rm else None, "version": "v2"}, a.dry_run)
+
+
+def job_sheads(a):
+    """The fallback: the restyled staged keyframe's clone heads redrawn as one face (masked FLUX.2, the largest clone's
+    face as image 1). Needs renders/m4/staged/<shot>/masks/heads_<frame>.png and <key>_donorface.png
+    (scripts/m4/stage_masks.py; the face cropped by the agent)."""
+    STG = CFG["staged"]
+    seed = SEEDS["m4_staged"][0]
+    for sid in (a.shots or list(STG["shots"])):
+        a_, b_ = CFG["shots"][sid]["window"]
+        for which, f in (("first", a_), ("last", b_)):
+            key = staged_key(sid, which)
+            donor = key.with_name(key.stem + "_donorface.png")
+            mask = staged_dir(sid) / "masks" / f"heads_{f:04d}.png"
+            r_init = up(key, f"m4_staged_{sid}_{which}_key.png", a.dry_run)
+            r_face = up(donor, f"m4_staged_{sid}_{which}_donorface.png", a.dry_run)
+            r_mask = up(mask, f"m4_staged_{sid}_heads_{f:04d}.png", a.dry_run)
+            prompt = fill(STG["heads"]["prompt"], STG["shots"][sid]["year"], lead_of(sid))
+            g = flux_graph(prompt, seed, W, H, refs=[r_face], init=r_init, denoise=STG["heads"]["denoise"],
+                           mask=r_mask, prefix=f"m4/staged_{sid}_{which}_heads")
+            take("sheads", g, staged_key(sid, which, "_heads"),
+                 {"seed": seed, "prompt": prompt, "shot": sid, "frame": f, "denoise": STG["heads"]["denoise"],
+                  "init": str(key.relative_to(ROOT)), "mask": str(mask.relative_to(ROOT)),
+                  "refs": [str(donor.relative_to(ROOT))]}, a.dry_run)
+
+
+def job_staged(a):
+    """LTX-2.3 route (b) on the staged scene: 'held' and 'melt' per shot (config staged.settings)."""
+    STG = CFG["staged"]
+    seed = SEEDS["m4_staged"][0]
+    keytag = a.keytag
+    for sid in (a.shots or list(STG["shots"])):
+        _, _, n = window(sid)
+        sd = staged_dir(sid)
+        first = up(staged_key(sid, "first", keytag), f"m4_staged_{sid}_first{keytag}.png", a.dry_run)
+        last = up(staged_key(sid, "last", keytag), f"m4_staged_{sid}_last{keytag}.png", a.dry_run)
+        guide = up(sd / "guides" / "depth.mp4", f"m4_staged_{sid}_depth.mp4", a.dry_run)
+        for name in (a.only.split(",") if a.only else list(STG["settings"])):
+            st = STG["settings"][name]
+            mask = None
+            if st["attn_others"] is not None:
+                mask = up(sd / "guides" / f"attn_w{st['attn_others']:.2f}.mp4",
+                          f"m4_staged_{sid}_attn_w{st['attn_others']:.2f}.mp4", a.dry_run)
+            prompt = fill(CFG["video"][sid], STG["shots"][sid]["year"], lead_of(sid)) + " " + STG["video_line"][name]
+            g = ltx_graph(prompt, seed, n, first=first, first_strength=st["first_frame"], guide=guide,
+                          guide_strength=st["guide_strength"], mask=mask, last=last, last_strength=st["last_strength"],
+                          ic_strength=st["ic_strength"], prefix=f"m4/staged_{sid}_{name}")
+            take("staged", g, sd / f"b_{name}{keytag}_s{seed}.mp4",
+                 {"seed": seed, "prompt": prompt, "shot": sid, "frames": n, "setting": st, "keyframes": keytag or "restyle",
+                  "guide": "staged depth"}, a.dry_run)
+
+
 def job_graphs(a):
     """Every graph shape with placeholder inputs, for review and validation without the server."""
     API.mkdir(parents=True, exist_ok=True)
@@ -629,12 +717,13 @@ def job_graphs(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("job", choices=["graphs", "validate", "prep", "ref", "face", "frames", "stills", "b", "c", "dial",
-                                    "clone", "dial2"])
+                                    "clone", "dial2", "sframes", "sheads", "staged"])
     ap.add_argument("--shots", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--fps", type=int, default=0, help="prep and b: the 24 fps comparison (guides resampled)")
     ap.add_argument("--first", type=int, default=0, help="b: only the first N of config/seeds.json m4_b")
-    ap.add_argument("--only", default="", help="frames: only these keyframes, e.g. S2.2_first")
+    ap.add_argument("--only", default="", help="frames: only these keyframes, e.g. S2.2_first; staged: held,melt")
+    ap.add_argument("--keytag", default="", help="staged: which keyframes ('' restyled, '_heads' the masked pass)")
     a = ap.parse_args()
     a.shots = [s for s in a.shots.split(",") if s]
     OUT.mkdir(parents=True, exist_ok=True)
@@ -644,7 +733,8 @@ def main():
             print("valid", p.name)
         return
     {"graphs": job_graphs, "prep": job_prep, "ref": job_ref, "face": job_face, "frames": job_frames,
-     "stills": job_stills, "b": job_b, "c": job_c, "dial": job_dial, "clone": job_clone, "dial2": job_dial2}[a.job](a)
+     "stills": job_stills, "b": job_b, "c": job_c, "dial": job_dial, "clone": job_clone, "dial2": job_dial2,
+     "sframes": job_sframes, "sheads": job_sheads, "staged": job_staged}[a.job](a)
 
 
 if __name__ == "__main__":

@@ -861,3 +861,26 @@ Production log 38.
   clone composited, the guide held on the clones' heads.
 - **The test:** S8.4 (2026) and S6.3's 2026 melt dial step, each "held" (full guide) and "melt" (the 2026 dial off her),
   plus route (a) of the staged S8.4; at most about 20 FLUX.2 images and 10 LTX-2.3 takes before reporting back.
+
+## 38. 2026-11-27 — M4: the staged artifacts' first pass; a second pass on the hands and the clones' faces (agent, from decisions 37; for the M4 gate)
+
+Production log 39.
+- **The staging is kept as the way to the late years' peak artifacts,** pending the human. In S6.3's two-shot it does
+  what the model alone wouldn't: one face on the lead clone and a fused shape at her hands, through the whole take.
+- **The fused hands are rebuilt.** The 16–18 cm metaball reads as a ball, and close up like a bald doll's head. Next:
+  the two hands' own meshes merged where they touch (fingers kept and interleaved, the skin continuous across the
+  contact, at the hands' own size), so it reads as hands grown together. Nothing round or head-like.
+- **The clones' faces get the head pass** (the subagent's open question 16): one restyled clone face as reference, at
+  a higher strength on the heads only. It trades a little sameness for skin, since the waxy CG lead reads as a render
+  rather than as generated drift.
+- **The video prompt names the class's clothes as well as hers** (open question 17), so the cloned follows stop
+  drifting into her blue top and jeans.
+- **S8.4 stays on her**, as the cut list has it ("The Follow, the only stable figure, mid-turn") (open question 15).
+  The clones are judged on S6.3's two-shot for now. At M5 they're staged in the shots about them (S8.1, S8.3), framed
+  close enough for faces to read.
+- **The floor is left out of the look test** (open question 18). At M5, a larger warp in the wides (S8.2) with the
+  feet's area flat is tried against a 2D warp of the floor in the edit.
+- **The donors stay white** (fig 36, and fig 25 tinted red), the subagent's choice so the repeated face doesn't play on
+  the "they all look alike" trope. Put to the human with the takes.
+- **The second pass:** S6.3 "held" and "melt" with the rebuilt hands and the head pass, and S8.4 "held" for the clothes
+  fix. At most 8 FLUX.2 images and 5 LTX-2.3 takes.

@@ -1,0 +1,97 @@
+{
+ "shot": "S8.4",
+ "year": "2026",
+ "window": [
+  1676,
+  1804
+ ],
+ "solve_frames": [
+  1436,
+  1835
+ ],
+ "hidden": [
+  "lead1",
+  "follow2"
+ ],
+ "build_s": 0.4,
+ "solve_s": 39.4,
+ "joints_max_dev_m": {
+  "follow3": 0.0,
+  "lead2": 0.0
+ },
+ "camera_dev_m": 0.0,
+ "objects": 605,
+ "lights": 128,
+ "clones": [
+  "lead0",
+  "lead2",
+  "lead3",
+  "lead4",
+  "lead5",
+  "lead6",
+  "follow0",
+  "follow1",
+  "follow4",
+  "follow5",
+  "follow6",
+  "instructor"
+ ],
+ "fused_hands": [
+  [
+   "fuse_lead0_LR",
+   "follow1",
+   0.048,
+   129
+  ],
+  [
+   "fuse_lead0_RL",
+   "follow1",
+   0.045,
+   129
+  ],
+  [
+   "fuse_lead2_LR",
+   "follow3",
+   0.025,
+   129
+  ],
+  [
+   "fuse_lead2_RL",
+   "follow3",
+   0.017,
+   25
+  ],
+  [
+   "fuse_lead3_LR",
+   "follow4",
+   0.045,
+   129
+  ],
+  [
+   "fuse_lead4_LR",
+   "follow5",
+   0.034,
+   129
+  ],
+  [
+   "fuse_lead5_LR",
+   "follow6",
+   0.052,
+   129
+  ],
+  [
+   "fuse_lead6_LR",
+   "follow0",
+   0.017,
+   125
+  ]
+ ],
+ "floor": "m4_floor_warp",
+ "stage_s": 19.3,
+ "follow_face": "lead",
+ "final_s": 2.0,
+ "frames": [
+  1790,
+  1790
+ ]
+}

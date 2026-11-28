@@ -48,3 +48,12 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   viewpoint partway through; S8.4's stills put her in a dress, among rows of bald, mask-like cloned faces.
 - **LTX-2.3, route (b) and the dial:** the S6.3 last keyframe meant to keep the same lead drew a different-looking man;
   at the first dial's weakest setting (guide 0.55) the model still drew no clones, merged hands or warping floor.
+
+## 6. 2026-11-27 — M4 staged artifacts: what the generators changed (production log 39)
+
+- **FLUX.2, the keyframe restyle at 0.6 (v1, rejected):** redrew the clones' faces apart, turned Lead 2's clone into
+  a woman (the prompt's "bob" line) in S6.3, cut the Follow's hair in S8.4, and redrew the fused shapes as ordinary
+  hands. The per-region restyle (v2: 0.55 on the clones' heads, 0.4 on the joined hands) kept them.
+- **LTX-2.3, S8.4:** re-dressed the cloned follows toward the Follow's clothes (blue tops and jeans) mid-shot, and in
+  "melt" drew the lead as another, photographic man mid-shot before the clone's last keyframe.
+- **Both:** toe-capped sneakers from the people kit's shoe meshes, despite the plain-sneakers line (an M5 set fix).

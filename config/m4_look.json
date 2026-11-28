@@ -344,5 +344,93 @@
     "chained_prompt": "The dance goes on from this moment: every man on the floor has the same ordinary face, and so does every other woman; each couple's joined hands blur together into a single shape; the floorboards ripple slowly like water; the woman with long dark-brown hair stays sharp and unchanged.",
     "clone_prompt_v1": "Edit image 1 and keep everything about it: the camera, the framing, the room, the light, and every person's pose, position, clothes and hair. Change only two things. First, every dancer except the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans now has the same face: one ordinary, natural face of a man of about forty-five with short dark hair, repeated on every other man and woman on the floor, each with their own hair and clothes. The woman with long dark-brown hair is the woman in image 2 and stays exactly as she is. Second, where each couple's hands are joined, the hands blur softly together into a single shape. Real skin and natural expressions; no masks, no make-up effects, no bald or featureless heads, nothing frightening. {shoes} {guardrails}",
     "_clone_v1": "v1 (archive/m4/clone_v1/): FLUX.2 returned image 1 nearly unchanged: the other dancers kept their own faces, the hands stayed apart. v2 names a concrete face to copy (the fair-haired lead already in the frame)"
+  },
+  "staged": {
+    "_doc": "decisions 37 (human interventions 22): the 2026 artifacts staged in Blender (blender/m4_stage.py), made photographic by route (b). Donors from the people kit outside the cast, the ballroom's scale people and the M3 recasts (not 44, 17, 18, 34 or 26): fig 36 (lead: a man of about 65, elegant suit, short curly hair) and fig 39 (follow: a woman of about 70, bob). Both donors are white, as the main cast is, so the one repeated face doesn't play on the 'they all look alike' trope.",
+    "out": "renders/m4/staged",
+    "lead_donor": 36,
+    "follow_donor": 25,
+    "follow_face": "lead",
+    "_follow_face": "'lead': the cloned follows wear the lead donor's face too (the brief's 'Same face, same face, everybody's wearing it'); 'own': two faces, one per role",
+    "hands": {
+      "joined_m": 0.09,
+      "smooth_frames": 3,
+      "grow": 0.4,
+      "resolution": 0.01,
+      "_what": "hand centres under joined_m apart count as joined (smoothed over +-smooth_frames); five metaball elements per joined pair (each palm, each hand's fingers, a bridge), their radii growing in over the first `grow` of the window",
+      "palm_r": 0.09,
+      "finger_r": 0.08,
+      "bridge_r": 0.08,
+      "skin": "#c99a82",
+      "_radii": "metaball radii; at stiffness 2 and threshold 0.6 the surface sits at about 0.67 r, so 0.09 gives about 6 cm round each palm (0.05 stayed inside the hands)"
+    },
+    "floor": {
+      "grid_m": 0.06,
+      "depth_m": 0.06,
+      "turbulence": 2.0,
+      "ramp": 0.5,
+      "centre": [
+        1.5,
+        0.5
+      ],
+      "drift_mps": [
+        0.12,
+        0.06
+      ],
+      "ring_m": 4.8,
+      "spread": 0.5,
+      "_what": "rings about 1.5 m apart (the wood texture's ring period 0.31 x ring_m), down to depth_m below the boards, ramped in over the first `ramp` of the window; only downward, so no foot sinks",
+      "depth_m_v1": 0.03,
+      "_depth_v1": "3 cm didn't read in the first staged takes (nor in the depth guide's 1-24 m range); 6 cm, still only downward"
+    },
+    "shots": {
+      "S8.4": {
+        "year": "2026"
+      },
+      "S6.3": {
+        "year": "2025",
+        "_why": "the dial's 2025 hall, so the staged 2026 melt sits in the dial row with the rest"
+      }
+    },
+    "clone_people": "Every other dancer on the floor, men and women alike, has one and the same face: the face of her partner, a man of about sixty-five with short dark curly hair, in a dark suit, a white shirt and a striped tie. Where each couple's hands are joined, the hands are one smooth shape of skin. Real skin and ordinary, natural expressions; no masks, no bald or featureless heads.",
+    "frames_denoise": 0.6,
+    "heads": {
+      "denoise": 0.75,
+      "prompt": "Inpaint only the masked heads: every masked head has exactly the face of the man in image 1, the same features, each with its own hair, turned the way the head already faces. Keep everything outside the masks exactly as it is. Real skin, ordinary natural expressions; no masks, no make-up effects, no bald or featureless heads. {shoes} {guardrails}",
+      "_what": "the fallback if the restyle re-diversifies the clones: a masked FLUX.2 pass (SetLatentNoiseMask, DifferentialDiffusion) on the restyled keyframe's clone heads, one clone's face (the largest) as image 1"
+    },
+    "video_line": {
+      "held": "Everyone keeps the same face and the same clothes from start to end.",
+      "melt": "Every man on the floor is the same man with the same face, and every other woman wears that same face too; each couple's joined hands are one smooth shape; the floorboards ripple slowly like water; the woman with long dark-brown hair alone stays herself."
+    },
+    "settings": {
+      "held": {
+        "guide_strength": 1.0,
+        "attn_others": null,
+        "ic_strength": 1.0,
+        "first_frame": 1.0,
+        "last_strength": 1.0
+      },
+      "melt": {
+        "guide_strength": 0.6,
+        "attn_others": 0.4,
+        "ic_strength": 0.6,
+        "first_frame": 0.7,
+        "last_strength": 0.6,
+        "_what": "the 2026 dial's looseness off her (0.6 x 0.4 = 0.24 of the guide on the class's bodies and the floor, near dial v2's 0.25), while her silhouette, the clones' heads and the fused hands keep the guide at 0.6 through the attention mask (1 there)"
+      }
+    },
+    "clone_people_v1": "Her partner and every other man on the floor are the same man, with one and the same face: a man of about sixty-five with short dark curly hair, in a dark suit, a white shirt and a striped tie. Every other woman on the floor has that same face too, under her own short dark bob. Where each couple's hands are joined they are one smooth shape. Real skin and ordinary, natural expressions; no masks, no bald or featureless heads.",
+    "_clone_people_v1": "v1 (archive/m4/staged_frames_v1/): the restyle at 0.6 gave the clones different faces, turned Lead 2's clone into a woman with a bob in S6.3, cut the Follow's hair in S8.4 and redrew the fused hands as hands. v2: no bob in the prompt, and the denoise map below",
+    "dmap": {
+      "heads": 0.55,
+      "hands": 0.4,
+      "_what": "the restyle's local strength (DifferentialDiffusion) on the clones' heads and the joined hands, against 1 elsewhere, at the restyle's denoise (0.6): the heads and hands keep the Blender render's one face and fused shapes, lightly redrawn",
+      "_tried": "heads 0.45 (S6.3, kept): one face and the fused shapes survive, the clone heads a little waxy; 0.55 for S8.4, the main test, where the heads are smaller in frame"
+    },
+    "follow_donor_v1": 39,
+    "_follow_donor_v1": "fig 39's top and jeans came out dark top and jeans after the restyle, close to the Follow's own navy shirt and jeans, so the cloned follows could be taken for her; fig 25 (a woman of about 45, the female casual suit, short curly hair) tried next",
+    "follow_tint": 0.42,
+    "_follow_tint": "the cloned follows' clothes turned by this much hue (fig 25's blue tee and jeans to a warm red), so nobody in the class reads as the Follow in navy and denim"
   }
 }

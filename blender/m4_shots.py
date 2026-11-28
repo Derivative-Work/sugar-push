@@ -176,7 +176,7 @@ def do_mask(st, frames):
     fol = st["S"]["couple"][0]
     keep = {o.name for o in bpy.data.collections[st["info"]["people"][fol]["collection"]].all_objects}
     for o in bpy.data.objects:
-        if o.type == "MESH" and o.name not in keep:
+        if o.type in ("MESH", "META") and o.name not in keep:     # META: the staged fused hands (m4_stage.py)
             o.is_holdout = True
     haze = BR.OBJ.get("haze")
     if haze is not None:
