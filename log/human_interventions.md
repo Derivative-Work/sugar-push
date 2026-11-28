@@ -428,3 +428,12 @@ Append-only. Every human action: when, what, and why.
 - **Checked by the agent:** the class as built has one woman leading (fig 11, lane y 2.4, with a woman following) and
   every follow a woman (`config/dance.json` cast).
 - **Done by the agent:** decisions 44; sent to the look test's builder while it builds part A.
+
+## 28. 2026-11-28 — The packed wide still looks like the render
+
+- **Note** (verbatim): "This still looks too much like the render to me. What are the options to make it look more
+  realistic"
+- **Read as:** the answer to decisions 50/52's question, after the decision aid b_s50p: a crowd that looks like the
+  Blender render isn't acceptable in the packed wides, so (a + c) b_s46's settings and (d) Blender graded are out; the
+  search for a photographic crowd goes on, and the human asks what the options are.
+- **Done by the agent:** decisions 53; the options put to the human.

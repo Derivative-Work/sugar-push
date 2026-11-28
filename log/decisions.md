@@ -1154,3 +1154,27 @@ Production log 49.
   if that's needed.
 - **The question for the human stands** (decisions 50): a render-like crowd in the packed wides ((a + c), or (d)
   Blender graded), or a longer search for a photographic one at M5.
+
+## 53. 2026-11-28 — A render-like packed crowd is out; the options for a photographic one (agent, from human interventions 28; for the M4 gate)
+
+Human interventions 28 answers decisions 50/52: the packed wides may not look like the render. (a + c) and (d) are
+out.
+- **Why it reads as a render** (the agent, from `renders/m4/crowd/take_b4/m4_crowd_take_s50p.jpg`):
+  - the camera: `wide_entrance` is a 17 mm lens (`config/ballroom.json`). At f/2.8 that is in focus from about 1.7 m to
+    the stage, so all 128 dancers are sharp, as in a game camera. A real night-time hall shot has a longer lens, a
+    shallow focus, haze round the bulbs, and grain;
+  - the light and surfaces: even fill, matte skin and knits, hair like a helmet;
+  - the people are small: most heads are 10–25 px in the 1280 × 704 take. The models can't draw a believable face or
+    hand that small. Held in place (keys at 0.6) they copy the render; freed (0.85) they melt and lighten dark skin
+    (decisions 50);
+  - the motion: 64 couples copy 7 class couples' motion, so the same patterns repeat around the floor (M5 solves the
+    crowd in the rig).
+- **Options put to the human:**
+  1. shoot it like a camera would, in Blender: a longer lens, the focus on the main couple, haze, directional light,
+     grain;
+  2. keyframes made in tiles, so FLUX draws people 3–4 times larger, freer, each person's skin tone named;
+  3. video in tiles as well;
+  4. a different video model for the crowd;
+  5. let the model invent the crowd. Not recommended: the dancing, roles and skin tones would be out of control.
+- **Recommended:** 1 + 2, tested first as stills at the turn key (1720) beside b_s50p, then one take. The motion fix
+  stays at M5 whatever is chosen.
