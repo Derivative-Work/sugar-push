@@ -840,3 +840,24 @@ Production log 38.
   3. **A masked FLUX.2 inpaint** of each face from one reference face, keyframe by keyframe, for the clones only.
 - **The chained fallback** (image-to-video from the last frame) loses the slot and the counts. It's kept only for the
   breakdown's freeze or the final chorus montage, if at all (the subagent's open question 14).
+
+## 37. 2026-11-27 — M4: route (b) carried on; the late years' artifacts staged in Blender, as a test (agent, from human interventions 22; for the M4 gate)
+
+- **Route (b) is the working route** for the look test's next step, on the human's note. The M4 gate stays open: the
+  human judges the route and the artifacts on the staged takes.
+- **A deviation from decisions 4, being tried:** decisions 4 expected the drift, fused hands and cloned crowd to come
+  from the model as the guide eases off. The second dial got the drift that way but not the rest (decisions 36), so
+  the peak artifacts are designed in Blender and the model only makes them photographic:
+  - **cloned couples with one face** (brief S8): every dancer but the Follow, her lead included, as copies of one couple
+    from the people kit (not fig 44, fig 17, Lead 2's own figure or the Follow); whether the cloned follows can share
+    the leads' one face without reading as a mask is tested, else two faces;
+  - **fused hands at the connection:** each couple's joined hands, hers included, merged into one smooth skin-coloured
+    shape over the frames they're joined, nothing that reads as a wound;
+  - **a warping floor:** the boards ripple slowly, a few cm, small near the feet. The slot line stays Remotion's and crisp.
+- **The drift stays the model's own** (the dial's eased guide and swapped last keyframe, decisions 36), so the arc is
+  part generated, part staged. The disclosure will say which (M8).
+- **The open risk:** LTX-2.3 keeps the faces its keyframes give it, so the clones have to survive the FLUX.2 restyle of
+  the keyframes. Fallbacks tried in order if they don't: a masked restyle at lower denoise on the clones, one restyled
+  clone composited, the guide held on the clones' heads.
+- **The test:** S8.4 (2026) and S6.3's 2026 melt dial step, each "held" (full guide) and "melt" (the 2026 dial off her),
+  plus route (a) of the staged S8.4; at most about 20 FLUX.2 images and 10 LTX-2.3 takes before reporting back.

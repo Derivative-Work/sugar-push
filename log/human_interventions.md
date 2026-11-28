@@ -331,3 +331,20 @@ Append-only. Every human action: when, what, and why.
     answered by this note. They stay open, and the look test uses the hall as built.
 - **Done by the agent:** no further dance round briefed; subscribed to Ration Your RAM's session's next idle notice; the
   look test's preparation briefed to a subagent with the GPU held back.
+
+## 22. 2026-11-27 — M4 gate: try the recommendations
+
+- **Note** (verbatim): "Try your recommendations"
+- **Reviewed:** the three route side-by-sides (`renders/m4/review/S2.2_routes.mp4`, `S6.3_routes.mp4`, `S8.4_routes.mp4`),
+  `review/m4_look.jpg` and the second dial (`renders/m4/review/dial_v2.mp4`), sent to the human's device with production
+  log 35–38 and decisions 35–36.
+- **Read as:**
+  - route (b) (the Blender depth guide into LTX-2.3 with the union-control IC-LoRA, the Follow's FLUX.2 reference and
+    keyframes, her attention mask) is the route to carry on with;
+  - the late years' artifacts are tried as decisions 36's option 1: the cloned couples, fused hands and warping floor
+    staged in Blender, then made photographic by route (b);
+  - "try" asks for a test, not a final pick, so the M4 gate stays open until the human has seen the staged takes.
+    Decisions 36's options 2 (an older video model) and 3 (a masked FLUX.2 inpaint of the faces) are held back.
+- **Done by the agent:** the staging and its route (b) takes on S8.4 and S6.3's 2026 melt step briefed to the look test's
+  builder (decisions 37). Checked first: the GPU at the desktop's 291 MiB, 35 GB of RAM available, 141 GB free on disk,
+  Ration Your RAM's session idle at its shell.
