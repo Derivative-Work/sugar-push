@@ -9898,3 +9898,192 @@ own position, under a marker, in the columns Blender 1720 | 1720 s57 | 1736 s57 
   - **Keeping them right through the clip:** a chain of keys, each with the one before as a reference.
 - **The untested step that decides the route:** whether LTX-2.3 carries photographic people between two such keys. It
   draws at 1280 × 704, where the people are back to 10–25 px heads.
+
+## 55. 2026-11-28 — M4: the packed floor, part E (LTX-2.3 between chained photographic keys on one tile: footage between two good keys; the third key ghosts; built by a subagent, reviewed by the agent; decisions 61)
+
+`wide_entrance` t12 (the near dancers), 1720–1752 (33 frames). `scripts/m4/probe_e.py`; config `crowd.probe_e`; seeds
+`m4_probe_e` [59, 60, 61, 62]: takes 59 and 61, their stage-2 noise 60 and 62. Judged against the keys, not Blender.
+
+**Plainly: the route makes footage between two good keys, but the key chain breaks at its third key.**
+- **From 1720 to 1736** the clip reads as photographic footage of a dim, warm dance floor:
+  - the people move with the rig;
+  - nothing melts or flickers;
+  - the front and middle rows keep their faces, hair, clothes and skin from key to key;
+  - the nearest joined hands stay plain.
+- **From 1736 to 1752** the front row still holds, but the middle rows ghost and melt into the last key. The 1752 key
+  itself is faulty:
+  - **built with the previous key as its reference** (as briefed, or anchored to 1720), people are drawn
+    semi-transparent where the reference had them 16 or 32 frames earlier;
+  - **built without a reference,** the key is clean but its people are different people from 1720 and 1736.
+- So reference-chained keys don't carry identity across a 4 s shot, and the route can't make S1.2 as it stands. A
+  full tiled build also has an unsolved problem: the seams between tiles in motion (below).
+
+### The keys (`review/m4_probe_e_keys.jpg`)
+
+**1720 and 1736:** part D3's E1H s57 and its 1736 + 1720-reference key. Their near people match:
+- E01a's lead;
+- E02a's lead and follow;
+- E04a's lead;
+- E06a's lead and follow;
+- class:follow2.
+
+The 1736 key is a little brighter and grainier. E06a's follow's waxy face from part D3 is there.
+
+**1752:** a new key, E1H at seed 57 with t12's clean colour source at 1752.
+- **Its inputs** were rendered first (`blender/m4_crowd_take.py --what probe_e`, `render_probe_e`, 225 s): the clean
+  frame, skin and ID renders, and the mist depth at every frame 1720–1752.
+- **Colour source:** people too dark or small to read in the clean render take their 1720 colour (38 of 73).
+- **Three versions:**
+  - **With 1736 as its reference (as briefed):** the near-middle people are ghosted (E02a's lead semi-transparent,
+    E03a doubled), with colour noise and grain building up. The front man and E02a's follow are kept. E06a's follow
+    keeps the waxy face.
+  - **With 1720 as its reference (a diagnostic, "anchor"):** the same ghosting.
+  - **With no reference (a diagnostic):** a clean, photographic key, but the people are recast (the front man in
+    green, E02a's follow in maroon and pink).
+
+### The video
+
+- **The graph:** two stages as route (b) (`crowd_take.py ltx_graph_2stage`).
+- **The canvas:** 1280 × 1280: the 1216 tile reflected out 32 px on every side, because the union IC-LoRA needs an
+  even latent at half size and 1216 gives 19. Cropped back to 1216 after.
+- **Fit and speed:** 33 frames at 1280² fit easily: VRAM peak 32.0 GB, lowest available RAM 18.8 GB, the guard never
+  tripped. Each take took 14–29 s.
+- **The guide:** the tile's Blender depth per frame, as relative inverse depth on one range over the clip, through
+  the union IC-LoRA at the 2015 setting's 1.0.
+- **Keys:** 1720 first, 1736 at frame 16 and 1752 last, all at 1.0.
+- **Prompt:** "A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm
+  bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close
+  together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are
+  plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage,
+  nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first
+  frame to the last." No per-person list: LTX has no regional binding, so it would only add noise.
+- **Takes:**
+  - `e_s59.mp4` and `e_s61.mp4` (the briefed chain);
+  - `e_s59_anchor.mp4` (the anchored 1752 key, as a comparison).
+- **Not run:** the edges take. The smears come from the faulty last key, not from the guide, and the nearest hold
+  stays plain under depth.
+- **Runs:** 6 in all (3 keys, 3 takes), verbatim in the prompt log.
+
+### Measures
+
+**Footage?** Yes between 1720 and 1736: photographic, coherent, no flicker or melting, on both seeds. From about 1742
+to 1752 the middle-left of the tile ghosts and dissolves toward the faulty last key. See
+`renders/m4/crowd/probe_e/sbs_s{59,61}[_anchor].mp4` (Blender tile | generated at 1216) and `_half_speed`.
+
+**Identity** (`review/m4_probe_e_identity_s{59,61}[_anchor].jpg`: each near person's head every 2nd frame, Blender
+above, the take below, the keys outlined):
+
+| person | 1720 → 1736 | 1736 → 1752 |
+|---|---|---|
+| E01a's lead | same person | same person |
+| E02a's lead | same | same until about 1746, then fading toward the ghosted key |
+| E02a's follow | same | same |
+| E04a's lead | same | same |
+| E06a's lead | same | same |
+| E06a's follow | same (the waxy face from the 1736 key on) | same, waxy |
+| E03a's lead | same | morphs through different faces |
+| E03a's follow | same | morphs through different faces |
+| class:follow2 | same | doubles and ghosts from about 1740 |
+
+E04a's follow is seen from behind throughout.
+
+**Skin** (each near face's median L* every frame, against the line between the take's own values at the keys; the
+skin check's bars):
+
+| take | flashes |
+|---|---|
+| s59 | none; worst E03a's lead +0.55 stops at 1748 |
+| s61 | E03a's lead (+1.32 stops, +12.5 L* at 1750), class:follow2 (+0.78, +8.5 at 1742) |
+| s59 anchor | class:follow2 (+0.98, +10.1 at 1744) |
+
+Every flash is in the second half, on the people the last key ghosts. Between 1720 and 1736 no face drifts past 0.46
+stops on any take. `measure.json`, `measure_anchor.json`.
+
+**Hands** (`review/m4_probe_e_holds_s59.jpg`):
+- **E01a's hold,** the nearest and largest: plain joined hands through all 33 frames, no objects, no fusing.
+- **The class couple's hold:** plain to 1736, then covered by a ghosted figure.
+- **E02a's, E03a's and E04a's holds:** mostly hidden behind bodies, as in Blender.
+- hand_check wasn't run: only E01a's hold is large enough.
+
+**Motion** (YOLOX + RTMW on every 2nd frame against the rig's projected joints; in place at IoU ≥ 0.3, joints within
+15% of height):
+- **Between the keys:** about 11–12 of the 66 people checked are in place on average.
+- **At the keys:** 8–13.
+- So the motion between keys follows the rig as well as the keys themselves do. The measure's ceiling here is low:
+  dense, overlapping, dark figures.
+- By eye, nobody swaps place or role.
+
+### What a full tiled build would need
+
+- **Tiles:** part C's grid of 704 px tiles on the 2× frame is 15 a frame (5 × 3), plus overlap.
+- **GPU time,** from this test: each key 50–100 s, plus LTX's 14–29 s per 33 frames.
+  - About 3–4 GPU min per tile-second with a key every 16 frames.
+  - About 3–4 GPU hours for one 4 s packed wide, before any retries. LTX over 121 frames is unmeasured; it scales
+    worse than linearly.
+- **Seams in motion,** not tested and the harder problem: each tile draws its own people, so anyone crossing a tile's
+  edge would be two different people. Part C's people-whole compositing would need per-frame mattes and the same
+  person agreed between neighbouring tiles.
+- **Before any of that,** a key chain that keeps people without ghosting across the shot's eight keys. This test shows
+  the third key already fails.
+
+### Outputs
+
+- **Blender:**
+  - `renders/m4/crowd/probe_e/depth/` (33 frames, 2×);
+  - `renders/m4/crowd/probe_d3/wide_entrance/clean_2x_1752.png` and `skin_2x`/`ids_2x` at 1736 and 1752 (one json);
+  - `renders/m4/crowd/probe_d/wide_entrance/depth_2x_1752.png`.
+  - Regenerate with `M4_TAKE_DIR=take_b4 OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python
+    blender/m4_crowd_take.py -- --render --what probe_e --samples 96`.
+  - The rerun rewrote `skin_2x_1736.png` with the same content; the 1736 source built from it is byte-identical.
+- **Keys:**
+  - `assets/gen/m4/probe_d3/wide_entrance_t12_f1752_{E1Hr,E1Ha,E1H}_s57.png` (chained, anchored, no reference);
+  - their source in `renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_*`.
+- **Takes:** `renders/m4/crowd/probe_e/e_s59.mp4`, `e_s61.mp4`, `e_s59_anchor.mp4`.
+- **Videos:** `sbs_*.mp4` and `sbs_*_half_speed.mp4` (Blender tile | take at 1216).
+- **Guide:** `guide_depth.mp4`, `guide/`; padded keys in `keys_pad/`, `keys_pad_anchor/`.
+- **Measures:** `renders/m4/crowd/probe_e/measure.json`, `measure_anchor.json`.
+- **Sheets, each under 1 MB:**
+  - `review/m4_probe_e_keys.jpg`;
+  - `review/m4_probe_e_identity_s{59,61}.jpg`, `_s59_anchor.jpg`;
+  - `review/m4_probe_e_holds_s{59,61}.jpg`, `_s59_anchor.jpg`.
+- **Scripts:**
+  - `scripts/m4/probe_e.py` (key, keys_sheet, guide, ltx, measure, sheets, videos);
+  - `blender/m4_crowd_take.py` (`render_probe_e`);
+  - `scripts/m4/probe_d3.py` (`probe_source` and `probe_gen` at any frame, with a given reference).
+- **Config:** `crowd.probe_e`; seeds `m4_probe_e`.
+
+### Open questions (part E)
+
+69. **The route makes footage between good keys; the keys are the problem.**
+    - Every key so far either recasts people (no reference) or ghosts them (a reference from a different frame).
+    - Possible fixes, untested:
+      - a reference warped to the new frame's positions (the previous key moved by the rig's motion before it's
+        given);
+      - per-person references (each near person's crop from the first key);
+      - or longer LTX spans with fewer keys, letting the video carry identity.
+    - Each is a research step, not a production step. With the human: keep searching (M5 time), or decisions 56's
+      option 1 for the packed wides now?
+70. **If the search goes on,** the seams between tiles in motion need their own test before a full build. A person
+    crossing a tile edge is the case to try.
+
+#### Lead agent's review
+
+- **Looked at:**
+  - `review/m4_probe_e_keys.jpg`;
+  - frames 8, 24 and 30 of `renders/m4/crowd/probe_e/sbs_s59.mp4` (Blender | take).
+- **Agreed: frame 8 (between 1720 and 1736) is photographic footage** of a dim, warm floor:
+  - the near couple's hold plain;
+  - the front row the keys' people;
+  - nothing melting.
+- **Agreed: the 1752 key ghosts.**
+  - **In the key:** semi-transparent people in the middle rows and grain building up.
+  - **In the take:** by frame 30 the people behind the near couple are doubled.
+- **Also seen:**
+  - **The left of the tile is another hall** (gilt, drapes, chandeliers). Only the held landmarks (screen, arch
+    columns) are ours.
+  - **The crowd skews older** than our cast. That's the model's idea of a social dance; the colour source doesn't set
+    age.
+  - **The near lead is recast against Blender** (an older grey-haired man for a young one), as decisions 60 found.
+- **Untested and cheap:** whether the key chain is needed at all. LTX ran in 14–29 s, and between 1720 and 1736 it
+  held everyone. A take from the 1720 key alone under the depth guide, over 33 and 65 frames, shows how long LTX
+  carries people by itself (decisions 62).

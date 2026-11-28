@@ -1468,6 +1468,31 @@
       ],
       "nolist_people": "couples of many ages and skin tones dancing West Coast Swing, each person exactly as the colours under them show: their own skin tone, hair and clothes",
       "_diagnostics": "beyond the brief: E1d85 (denoise 0.85) on balcony_28 t12 and wide_entrance t07q2, seed 57; E1N (E1 at 0.92 without the per-person list, crowd.probe_d3.nolist_people in its place) on the same, seed 57"
+    },
+    "probe_e": {
+      "_what": "part E (decisions 61): LTX-2.3 between chained photographic keys on one tile (wide_entrance t12, 1720-1752): keys E1H seed 57 at 1720, 1736 (+1720 as reference) and 1752 (+1736 as reference); two stages on a 1280 canvas (the 1216 tile reflected out 32 px on every side: the IC-LoRA needs an even half-size latent); the tile's Blender depth video as the guide (scripts/m4/probe_e.py)",
+      "frames": [
+        1720,
+        1752
+      ],
+      "new_keys": [
+        1752
+      ],
+      "id_frames": [
+        1736,
+        1752
+      ],
+      "keys": {
+        "1720": 0,
+        "1736": 16,
+        "1752": 32
+      },
+      "camera": "wide_entrance",
+      "tile": 12,
+      "canvas": 1280,
+      "pad": 32,
+      "key_strength": 1.0,
+      "prompt": "A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last."
     }
   }
 }

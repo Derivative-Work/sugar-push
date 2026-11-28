@@ -218,3 +218,14 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   16 frames on. One dark-skinned man's face (E06a's follow) came out waxy and lumpy.
 - **At 1736 without the reference,** 5–6 of the 10 near people became different people, with sex and skin tone
   changing.
+
+## 20. 2026-11-28 — M4: the packed floor, LTX-2.3 between chained photographic keys on one tile (production log 55)
+
+- **FLUX.2 [dev] keys chained by reference** (each key given the previous key, or the first, as a reference image):
+  - the third key, 32 frames on, drew semi-transparent ghosts where the reference had people, and built up grain and
+    colour noise;
+  - without a reference, the same key was clean but every person was recast.
+- **LTX-2.3 in two stages** between those keys on one 1216 px tile, under the Blender depth:
+  - from 1720 to 1736, photographic footage with the people kept and their motion following the rig;
+  - from 1736 to 1752, the middle rows ghosted and morphed into the faulty last key, with two skin flashes on one
+    seed.

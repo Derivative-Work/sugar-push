@@ -1348,3 +1348,19 @@ Production log 54. Parts D–D3 used about 2 h 40 of the 3 h box.
   - does the motion follow the rig?
 - **Then:** if it holds, the tiled build is planned for the human. If not, decisions 56's option 1. About 1–2 GPU
   hours.
+
+## 62. 2026-11-28 — Part E2: how long LTX carries the people from one key, before the question goes to the human (agent, from production log 55; for the M4 gate)
+
+Production log 55.
+- **What part E showed:** between two good keys, LTX-2.3 makes photographic footage of our near dancers. The third key
+  ghosts when drawn with a reference and recasts people without one.
+- **The question left:** does LTX need a key chain at all? Part E2 inside part E's two hours (part E used about 10
+  ComfyUI minutes):
+  - takes from the 1720 key alone, under the tile's depth guide, over 33 frames (1720–1752) and 65 frames (1720–1784);
+  - two seeds each.
+- **Then the human chooses:**
+  - **If LTX holds the people for 65 frames from one key,** the remaining problems for a build are:
+    - the right person at each place in that first key;
+    - seams between tiles in motion;
+    - the Follow's own tile.
+  - **If it doesn't,** the key-chain fixes are research for M5, and the packed wides take decisions 56's option 1 now.

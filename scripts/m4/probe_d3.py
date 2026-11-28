@@ -493,7 +493,7 @@ def job_probe_source(a):
     import cv2
     from PIL import Image
     lab = lambda x: cv2.cvtColor(x.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
-    fr = Q["frames_wide"][1]
+    fr = getattr(a, "frame", None) or Q["frames_wide"][1]
     name, t = "wide_entrance", 12
     row = next(r for r in PD_.tiles()[name] if r["tile"] == t)
     key = f"{name}_t{t:02d}_f{fr}"
@@ -508,11 +508,11 @@ def job_probe_source(a):
         who = mp["MS"]["codes"].get(str(c), {}).get("who", str(c))
         Lm = float(np.median(Lc[m]))
         if m.sum() >= Q["skin_min_px"] and Lm >= Q["skin_min_L"]:
-            col, how = np.median(clean[m], 0), "clean (1736)"
+            col, how = np.median(clean[m], 0), f"clean ({fr})"
         elif who in p1720:
             col, how = np.array(p1720[who]["rgb"]), "its 1720 colour"
         else:
-            col, how = np.median(clean[m], 0), "clean (1736, dark)"
+            col, how = np.median(clean[m], 0), f"clean ({fr}, dark)"
         painted[m] = col
         rows[who] = {"px": int(m.sum()), "clean_L": round(Lm, 1), "source": how, "rgb": [round(float(v), 1) for v in col]}
     cr = to_run(np.clip(clean + 0.5, 0, 255).astype(np.uint8), "lanczos")
@@ -539,7 +539,7 @@ def job_probe_source(a):
 def job_probe_gen(a):
     """E1H at 1736 on t12, the same prompt as 1720 (seeds 57, 58); and E1Hr (seed 57): the 1720 E1H s57 output as a
     reference image (ReferenceLatent, as the Follow's references)."""
-    fr = Q["frames_wide"][1]
+    fr = getattr(a, "frame", None) or Q["frames_wide"][1]
     name, t = "wide_entrance", 12
     row = next(r for r in PD_.tiles()[name] if r["tile"] == t)
     key = f"{name}_t{t:02d}_f{fr}"
@@ -548,12 +548,17 @@ def job_probe_gen(a):
     dep = LK.up(src_path(key, "depthctrl"), f"probe_d3_{key}_depth.png", a.dry_run)
     init = LK.up(src_path(key, "blur_hall"), f"probe_d3_{key}_blur_hall.png", a.dry_run)
     mask = LK.up(src_path(key, "hallmap"), f"probe_d3_{key}_hallmap.png", a.dry_run)
-    ref_p = out_path(f"{name}_t{t:02d}", "E1H", SEEDS[0])
-    runs = [("E1H", s_, ()) for s_ in SEEDS] + [("E1Hr", SEEDS[0], (LK.up(ref_p, f"probe_d3_ref_{ref_p.name}", a.dry_run),))]
+    ref_p = getattr(a, "ref", None) or out_path(f"{name}_t{t:02d}", "E1H", SEEDS[0])
+    runs = [("E1H", s_, ()) for s_ in SEEDS] + [(getattr(a, "ref_variant", None) or "E1Hr", SEEDS[0],
+                                                 (LK.up(ref_p, f"probe_d3_ref_{ref_p.name}", a.dry_run),))]
+    if getattr(a, "ref_only", False):           # part E's chained key: only the run with the previous key as reference
+        runs = runs[-1:]
+    if getattr(a, "plain_only", False):         # part E's diagnostic: the key at seed 57 with no reference
+        runs = runs[:1]
     for v, seed, refs in runs:
         out = out_path(key, v, seed)
         g = D2.graph(prompt, seed, R, init, Q["denoise"], [(dep, st)], refs, prefix=f"m4/probe_d3_{key}_{v}", mask=mask)
-        LK.take("probe_d3_identity", g, out, {
+        LK.take(getattr(a, "job_name", None) or "probe_d3_identity", g, out, {
             "seed": seed, "prompt": prompt, "variant": v, "spec": key, "camera": name, "frame": fr, "run_px": R,
             "tile_box_2x": row["box"], "init": str(src_path(key, "blur_hall").relative_to(ROOT)), "denoise": Q["denoise"],
             "denoise_map": f"{src_path(key, 'hallmap').relative_to(ROOT)} (the hall's landmarks at {Q['hall_map']})",

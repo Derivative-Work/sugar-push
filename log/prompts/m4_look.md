@@ -7801,3 +7801,130 @@ A photograph taken without flash at a crowded social dance night in a dim old ba
 ```
 A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+## assets/gen/m4/probe_d3/wide_entrance_t12_f1752_E1Hr_s57.png
+
+- job: probe_e_key; seed 57; 2026-11-28T14:57:37
+- variant: "E1Hr"
+- spec: "wide_entrance_t12_f1752"
+- camera: "wide_entrance"
+- frame: 1752
+- run_px: 1216
+- tile_box_2x: [928, 704, 1632, 1408]
+- init: "renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_blur_hall.png"
+- denoise: 0.92
+- denoise_map: "renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_hallmap.png (the hall's landmarks at 0.5)"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_depthctrl.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: ["assets/gen/m4/probe_d3/wide_entrance_t12_f1736_E1Hr_s57.png"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m4/crowd/probe_e/e_s59.mp4
+
+- job: probe_e_ltx; seed 59; 2026-11-28T14:59:35
+- stage2_noise_seed: 60
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 33
+- span: [1720, 1752]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e/guide_depth.mp4: relative inverse depth, one range over the clip, reflected out 32 px)"
+- guide_strength: 1.0
+- keys: {"1720": "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png", "1736": "assets/gen/m4/probe_d3/wide_entrance_t12_f1736_E1Hr_s57.png", "1752": "assets/gen/m4/probe_d3/wide_entrance_t12_f1752_E1Hr_s57.png"}
+- key_frames: {"1720": 0, "1736": 16, "1752": 32}
+- key_strength: 1.0
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m4/crowd/probe_e/e_s61.mp4
+
+- job: probe_e_ltx; seed 61; 2026-11-28T15:00:13
+- stage2_noise_seed: 62
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 33
+- span: [1720, 1752]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e/guide_depth.mp4: relative inverse depth, one range over the clip, reflected out 32 px)"
+- guide_strength: 1.0
+- keys: {"1720": "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png", "1736": "assets/gen/m4/probe_d3/wide_entrance_t12_f1736_E1Hr_s57.png", "1752": "assets/gen/m4/probe_d3/wide_entrance_t12_f1752_E1Hr_s57.png"}
+- key_frames: {"1720": 0, "1736": 16, "1752": 32}
+- key_strength: 1.0
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## assets/gen/m4/probe_d3/wide_entrance_t12_f1752_E1Ha_s57.png
+
+- job: probe_e_key; seed 57; 2026-11-28T15:01:12
+- variant: "E1Ha"
+- spec: "wide_entrance_t12_f1752"
+- camera: "wide_entrance"
+- frame: 1752
+- run_px: 1216
+- tile_box_2x: [928, 704, 1632, 1408]
+- init: "renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_blur_hall.png"
+- denoise: 0.92
+- denoise_map: "renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_hallmap.png (the hall's landmarks at 0.5)"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_depthctrl.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: ["assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d3/wide_entrance_t12_f1752_E1H_s57.png
+
+- job: probe_e_key; seed 57; 2026-11-28T15:03:17
+- variant: "E1H"
+- spec: "wide_entrance_t12_f1752"
+- camera: "wide_entrance"
+- frame: 1752
+- run_px: 1216
+- tile_box_2x: [928, 704, 1632, 1408]
+- init: "renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_blur_hall.png"
+- denoise: 0.92
+- denoise_map: "renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_hallmap.png (the hall's landmarks at 0.5)"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d3/source/wide_entrance_t12_f1752_depthctrl.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m4/crowd/probe_e/e_s59_anchor.mp4
+
+- job: probe_e_ltx; seed 59; 2026-11-28T15:04:17
+- chain: "anchor"
+- stage2_noise_seed: 60
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs"
+- frames: 33
+- span: [1720, 1752]
+- tile: "wide_entrance t12 2x box [928, 704, 1632, 1408]"
+- canvas: [1280, 1280]
+- pad: 32
+- guide: "the tile's Blender depth (renders/m4/crowd/probe_e/guide_depth.mp4: relative inverse depth, one range over the clip, reflected out 32 px)"
+- guide_strength: 1.0
+- keys: {"1720": "assets/gen/m4/probe_d3/wide_entrance_t12_E1H_s57.png", "1736": "assets/gen/m4/probe_d3/wide_entrance_t12_f1736_E1Hr_s57.png", "1752": "assets/gen/m4/probe_d3/wide_entrance_t12_f1752_E1Ha_s57.png"}
+- key_frames: {"1720": 0, "1736": 16, "1752": 32}
+- key_strength: 1.0
+- two_stage: {"canvas": [1280, 768], "pad": 32, "upscaler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "sampler": "euler", "sigmas": "0.85, 0.7250, 0.4219, 0.0", "_what": "decisions 48's second lever: stage 1 at 640x384 (the IC-LoRA's reference_downscale_factor 2 needs an even latent at half size: 352 rows make 11), the spatial upscaler x2, stage 2 at 1280x768 from sigma 0.85 with the first frame, the guide and the keys added again (Lightricks' LTX-2.3 two-stage distilled example's stage-2 sigmas), cropped to the 1280x704 frame; every input reflected out 32 rows top and bottom"}
+
+```
+A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.
+```

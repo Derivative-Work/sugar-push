@@ -893,6 +893,74 @@ def render_clean(sc, info_b, frames, body, K, keys, a):
     return rep
 
 
+def render_probe_e(sc, info_b, frames, body, K, keys, a):
+    """Part E (decisions 61): wide_entrance at 2x for the one-tile video test -> renders/m4/crowd/probe_e/ and
+    probe_d3/: the clean frame (no haze, no defocus) at crowd.probe_e.new_keys; the skin and whole-person ID renders
+    at crowd.probe_e.id_frames (all in one json, as part D3's 1736); the mist depth (near white, 16 bit) at every frame
+    of crowd.probe_e.frames into probe_e/depth/, and at the new keys into probe_d/ as part D's."""
+    PE = CR["probe_e"]
+    W1, H1 = CR["size"]
+    cw = info_b["cameras"][TK["camera"]]
+    F = CFG["blender"]["final"]
+    PD3 = ROOT / "renders" / "m4" / "crowd" / "probe_d3" / "wide_entrance"
+    PDd = ROOT / "renders" / "m4" / "crowd" / "probe_d" / "wide_entrance"
+    PE_ = ROOT / "renders" / "m4" / "crowd" / "probe_e"
+    haze = BR.OBJ.get("haze")
+    if haze is not None:
+        haze.hide_render = True
+    for f in PE["new_keys"]:
+        BR.K.render_settings((2 * W1, 2 * H1), a.samples, BR.YEAR["exposure"])
+        sc.eevee.shadow_pool_size = "2048"
+        BR.K.bloom(**BR.CFG["look"]["bloom"])
+        sc.render.image_settings.color_mode = "RGB"
+        sc.render.image_settings.color_depth = "8"
+        sc.camera = cw
+        sc.render.use_motion_blur = True
+        sc.render.motion_blur_shutter = F["shutter"]
+        cw.data.dof.use_dof = False
+        sc.frame_set(f)
+        sc.render.filepath = str(PD3 / f"clean_2x_{f}.png")
+        bpy.ops.render.render(write_still=True)
+        print(f"M4E clean {f}", flush=True)
+    Dd = CR["probe_d"]["depth"]
+    vl = sc.view_layers[0]
+    vl.use_pass_mist = True
+    ms = sc.world.mist_settings
+    ms.start, ms.depth, ms.falloff = Dd["near"], Dd["far"] - Dd["near"], "LINEAR"
+    tree = bpy.data.node_groups.new("depth_linear_e", "CompositorNodeTree")
+    rl = tree.nodes.new("CompositorNodeRLayers")
+    inv = tree.nodes.new("ShaderNodeMath")
+    inv.operation, inv.inputs[0].default_value = "SUBTRACT", 1.0
+    tree.links.new(rl.outputs["Mist"], inv.inputs[1])
+    o_ = tree.nodes.new("NodeGroupOutput")
+    tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    tree.links.new(inv.outputs[0], o_.inputs[0])
+    D.render_settings((2 * W1, 2 * H1), 4)
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = 0.0
+    sc.compositing_node_group = tree
+    sc.render.use_motion_blur = False
+    sc.render.image_settings.color_mode = "BW"
+    sc.render.image_settings.color_depth = "16"
+    sc.camera = cw
+    (PE_ / "depth").mkdir(parents=True, exist_ok=True)
+    for f in range(PE["frames"][0], PE["frames"][1] + 1):
+        sc.frame_set(f)
+        sc.render.filepath = str(PE_ / "depth" / f"{f:04d}.png")
+        bpy.ops.render.render(write_still=True)
+        if f in PE["new_keys"]:
+            sc.render.filepath = str(PDd / f"depth_2x_{f}.png")
+            bpy.ops.render.render(write_still=True)
+    sc.compositing_node_group = None
+    vl.use_pass_mist = False
+    print("M4E depth", flush=True)
+    render_skin(sc, cw, frames, body, at=PE["id_frames"], size=(2 * W1, 2 * H1), od=PD3, tag="skin_2x_")
+    render_skin(sc, cw, frames, body, full=True, at=PE["id_frames"], size=(2 * W1, 2 * H1), od=PD3,
+                room_prefixes=tuple(TK["room_objects"]), tag="ids_2x_")
+    return {"new_keys": PE["new_keys"], "depth_frames": PE["frames"]}
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -1125,7 +1193,7 @@ def main():
                        for c, v in ew.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe", "pose", "clean"}    # (a check's render: the floor's own outputs stay)
+    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe", "pose", "clean", "probe_e"}    # (a check's render: the floor's own outputs stay)
     jdir = OUT / "skin" if skin_only else OUT
     jdir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(jdir / "joints.npz", frames=np.array(frames), names=np.array(keys),
@@ -1235,6 +1303,10 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "probe_e" in what:
+            t = time.time()
+            rep["renders"]["probe_e"] = render_probe_e(sc, info_b, frames, body, K, keys, a)
+            print(f"M4TAKE probe_e {time.time() - t:.1f} s", flush=True)
         if "clean" in what:
             t = time.time()
             rep["renders"]["clean"] = render_clean(sc, info_b, frames, body, K, keys, a)
