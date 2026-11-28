@@ -74,6 +74,11 @@ TAKES = [
     ("S8.4_v3_T1_depth", "S8.4", R / "staged/S8.4/b_held_v3_s41.mp4", "staged/S8.4"),
     ("S8.4_v3_T2_pose", "S8.4", R / "staged/S8.4/b_held_v3_pose_s41.mp4", "staged/S8.4"),
     ("S8.4_v3_T3_mids", "S8.4", R / "staged/S8.4/b_held_v3_mids_s41.mp4", "staged/S8.4"),
+    # part B (decisions 46): the packed floor's S1.2 take, from the ballroom's still wide_entrance camera
+    ("S1.2c_b_s41", "S1.2c", R / "crowd/take/b_s41.mp4", "crowd/take"),
+    ("S1.2c_b_s42", "S1.2c", R / "crowd/take/b_s42.mp4", "crowd/take"),
+    # its control: the Blender render itself (the rig's own picture), to tell the estimator's errors from the take's
+    ("S1.2c_blender", "S1.2c", R / "crowd/take/final.mp4", "crowd/take"),
 ]
 SKIPPED = "route (c) takes (plain image-to-video: no rig behind them) and dial v2's 2026 chained take (image-to-video " \
           "from the 2025 take's last frame, no guide); dial v2's 2015 is v1's take"

@@ -1055,3 +1055,22 @@ Production log 43.
   - **2015 "nearly clean":** the take is checked for merged bodies, swapped hands and drifting faces in the crowd, by
     region, with the striped suit watched for a uniform look.
 - **The GPU is shared:** checked free of other projects before each run.
+
+## 47. 2026-11-28 — S1.2's packed take: hands, her facing and the room fixed before a third attempt (agent, from production log 44; for the M4 gate)
+
+Production log 44.
+- **Both S1.2 takes rejected** (decisions 42): objects in joined hands (lace, a sash, a clutch) in both; her facing
+  wrong before the turn in attempt 2. Neither goes to the human.
+- **For the next attempts (at most two):**
+  - **hands:** the depth guide's range fitted to the crowd (near 3 m, far 18 m), a keyframe every 24 frames, the
+    joined hands at 0.4 in the keyframes' denoise map; a pose guide on the hands only if these fail;
+  - **her facing:** a turn key at 1720, the Blender frame in her region at 0.6, with the keys at 1744 and 1752;
+  - **the room:** the hall's landmarks (the arch and its bulbs, the screen, the frieze, the sconces, the clock, the
+    string lights) at about 0.6 in the map, checked against the Blender frame. The hall is the same place in every
+    shot;
+  - **outfits:** their lightness varied as well as their hue.
+- **The main couple in a wide:** where she is under about 120 px and mostly hidden, the hand and facing check gives
+  way to a check by eye of what can be seen, with the Blender control beside it. Anything visible that's wrong fails
+  the take. In shots where she is the subject the check stands as decisions 42 has it.
+- **What part B showed works:** the packed floor holds through generation (couples in place, nobody merging,
+  appearing or vanishing), and the two readable mixed-role couples kept their people and who leads.

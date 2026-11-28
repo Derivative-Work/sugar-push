@@ -76,7 +76,31 @@ def pelvis(kp):
     return (kp[:, 8] + kp[:, 11]) / 2
 
 
+def take_camera(sid):
+    """The packed floor's take (config crowd.take, decisions 46): the ballroom's still camera preset over the chorus 1
+    frames that play on the clip (scripts/m4/crowd_layout.py take_window), the main couple from joints.npz, nobody
+    hidden (the crowd's layout keeps the camera's own clear space)."""
+    T = CFG["crowd"]["take"]
+    B = json.loads((ROOT / "config" / "ballroom.json").read_text())["cameras"][T["camera"]]
+    beats = json.loads((ROOT / "timing" / "timing_map.json").read_text())["beats"]["beats"]
+    a = int(round(beats[T["clip_beat"] + T["beats_into_span"]] * CFG["fps"]))
+    b = a + T["n"] - 1
+    span = CFG["crowd"]["span"]
+    J, names, frames = load_joints(span)
+    i0, i1 = frames.index(a), frames.index(b) + 1
+    kp = {n: J[f"kp_{n}"][i0:i1].astype(np.float64) for n in names}
+    fol, lead = T["couple"]
+    M = look_at(np.array(B["loc"], float), B["target"])
+    mats = np.repeat(M[None], b - a + 1, 0)
+    S = {"span": span, "window": [a, b], "couple": [fol, lead], "year": "2015",
+         "camera": {"lens": B["lens"], "preset": T["camera"]}}
+    return dict(sid=sid, S=S, C=S["camera"], names=names, kp=kp, frames=list(range(a, b + 1)), mats=mats,
+                size=tuple(CFG["size"]), hidden=[], side=1, fol=fol, lead=lead)
+
+
 def shot_camera(sid):
+    if sid == CFG.get("crowd", {}).get("take", {}).get("id"):
+        return take_camera(sid)
     S = CFG["shots"][sid]
     C = S["camera"]
     J, names, frames = load_joints(S["span"])

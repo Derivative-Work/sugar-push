@@ -7834,3 +7834,249 @@ memory was 25.5 GB of 38 GB. The GPU was checked free first.
 - **Accepted:** the five deviations, with crew spaces kept per shot from now on (above).
 - **Next:** part B (decisions 46).
 - **Charts in git:** the three sheets, redone in place.
+
+## 44. 2026-11-28 — M4: the packed floor, part B (S1.2's 2015 packed floor through route (b), two attempts, both failed; built by a subagent, reviewed by the agent; decisions 46)
+
+A 4 s S1.2 take of the 2015 packed floor, from `wide_entrance`, the crowd moving. Blender builds and checks the floor;
+route (b) makes it photographic.
+
+### The window
+
+- **The clip:** S1.2 starts on beat 8 (bar 3.1, song frame 164). The take is 121 frames (8 × 15 + 1 for LTX), song
+  frames 164–284; the edit trims it to the shot's 79.
+- **The motion:** chorus 1 from beat 85 (bar 22.2, frame 1696) plays on it, 77 whole beats on: frames 1696–1816 at
+  the span's own rate. The two beat grids drift by 1.7 frames over 6 beats.
+- **Why that window:** the main couple's tuck turn (1736–1764) falls inside it. The main couple is the Follow and
+  Lead 2 in lane 2.
+- **The crowd's lag:** each couple's whole-beat lag at the window's start is held as a constant number of frames
+  (`d_frames`, −219 to +80). Each copy therefore plays its source's motion frame for frame; `shift_frame` per frame
+  would have stepped a frame at beat boundaries.
+- **Everything is numbered by chorus frame** (the class's keys). Song frame = frame − 1696 + 164.
+
+### The floor for the take (`scripts/m4/crowd_layout.py --take` → `renders/m4/crowd/take/layout.json`)
+
+The A2 slots and rules, with every draw scored over all 121 frames (`layout_take`):
+- **Rules at every frame:** each couple stays on the floor and off the instructor's patch.
+- **Crew space:** only `wide_entrance`'s own 2 m clear space applies (decisions 46: crew spaces per shot).
+- **Clearance:** at least 2 cm from everyone (the class as solved, the couples placed) at every frame. This is a
+  vectorised capsule test, `win_clear`.
+- **Near misses:** about a quarter of the slots seek one on the window's minimum.
+- **Where nothing clears:** the best draw slides along its axis, else the slot drops. No slide was needed and no
+  splice was used.
+- **The main couple:** no crowd couple may hide more than 10% of the main couple's silhouette from the camera at
+  any 4th frame (the hand check has to see her). The worst single couple hides 0.4%.
+
+**Result:**
+- 64 couples: the class 7, west 28, east 26, ends 3. That is 5.47 m² each, nearest neighbour median 1.67 m, minimum
+  1.51 m.
+- Dropped: E00a and E00b (the camera's clear space), and C2 (nothing cleared every frame).
+- 24 of 57 turned. Sources: lead1+follow2, lead3+follow4 and lead5+follow6 ×13 each, lead4+follow5 ×9,
+  lead0+follow1 ×7, lead6+follow0 ×2.
+- **Roles:** 9 of 57 social couples aren't a man leading a woman; with the class's fig 11, 10 of 64.
+  - Women leading men: C0 (98% seen in `wide_entrance`, 4.2 m, front left) and E02b (97/89/79% at first, middle and
+    last frames, 4.1 m, front right), plus W05a.
+  - Women leading women: C3, W02b, W09a. Men leading men: E06b, E08a, E11b.
+- **Repeats:** none closer than 15% of the frame's width in any camera where both copies are big enough to tell.
+  Nearest on the floor 5.9 m.
+
+### Blender (`blender/m4_crowd_take.py --render`)
+
+**Every frame, each person is retargeted from the copy:**
+- rotations from rest;
+- the hips scaled by the rest hips, the foot offset fixed once per dancer at the first frame;
+- two-bone solves bring each wrist to the copy's wrist, and each foot's ball to the copy's ball (raised or lowered
+  by the two balls' rest heights), the foot at the copy's angle.
+
+The solved poses are keyed. The 5 transfer-dressed dancers ride the copied rig.
+
+**Two fixes found on the way:**
+- **Blender's `PoseBone.matrix` setter drifts a scaled bone's scale frame on frame.** The arms' static lengthening
+  collapsed to 1e-5 by frame 1740. Each bone's own pose scale is now held through every set.
+- **Ankle targets lifted a longer foot's ball by up to 1.5 cm as the heel came up.** The ball is now the anchor.
+
+**Checks on the keyed bodies, every frame** (`renders/m4/crowd/take/checks.json`, `joints.npz`: 129 bodies × 121
+frames):
+- **Clearance:** 0 pairs across couples under 2 cm on any frame. 7 near misses, 11.1–13.7 cm (class follow6 to
+  E09a's follow at 1713; W07a/b at 1771; E02a/b at 1772; W10a/b; W06a/b; W12a/b; W05a/b). Everyone else is 26 cm or
+  more apart.
+- **Feet:** 910 stances (the copy's ball under 3 cm over its rest height and slower than 0.1 m/s). Nothing flagged.
+  The retarget adds 0.00 cm of slide, and the ball is never more than 0.01 cm off the copy's height over rest. The
+  copies' own feet creep over 1 cm in 51 stances (up to 3.9 cm, pivots on the ball): the solve's, not the
+  retarget's.
+- **Targets:** wrists 0.00 cm, ankles at most 0.49 cm (p99 0.00).
+- **Limb jumps** (dance_audit's limb_jump), retargeted bodies against the copies they're posed from:
+
+| joint | over 6 cm, retargeted | over 6 cm, copies | max, retargeted | max, copies |
+|---|---|---|---|---|
+| elbow | 0 | 0 | 4.2 cm | 4.1 cm |
+| wrist | 0 | 0 | 2.3 cm | 2.3 cm |
+| knee | 64 | 68 | 9.1 cm | 9.0 cm |
+| ankle | 249 | 246 | 15.2 cm | 15.2 cm |
+
+  The retarget adds no jumps. The knee and ankle counts are the choreography's own steps (M3's standing numbers:
+  ankle in a step 476 over 6 cm on the class).
+
+**Renders:**
+- depth 128 s, with far 32 m (the hall is about 30 m long);
+- final 635 s (121 frames, 64 samples, motion blur, focus on her head);
+- keyframe masks 20 s.
+- In all 907 s, peak 7.3 GB, lowest available 28.2 GB, VRAM 4.3 GB.
+- The masks put C0, E02b and W02b in the mixed-role group.
+
+### Route (b) (`scripts/m4/crowd_take.py`)
+
+- **The settings:** the 2015 dial setting S2.2 used (guide 1.0, first and last frames 1.0, no attention mask), the
+  union-control IC-LoRA on the depth guide.
+- **The keyframes:** FLUX.2 [dev] at denoise 0.6 with the Follow's reference and face, the turn's keys as T3.
+  - Front: index 48, frame 1744, her facing −16° to the camera. It is the Blender frame in the main couple's region
+    over the restyle, at strength 0.6. A whole raw frame would have pulled all 128 dancers back toward the render.
+  - Back: index 56, frame 1752, −129°, restyled, at 0.8.
+- **The keyframes' denoise map:**
+  - 1 on the room;
+  - 0.6 on every body (rasterised from the built joints);
+  - 0.5 on the mixed-role couples at least 100 px tall (C0, E02b, W02b);
+  - 0.35 on the main couple.
+
+**Keys v1, rejected** (`archive/m4/crowd_take_keys_v1`). Only the mixed and main couples were protected (0.55), and
+the prompt carried the partner line. FLUX redrew the crowd's layout: smaller people in new places. It also put the
+prompt's Follow and her grey-suited Lead 2 on the nearest couple. The v2 map and prompt keep everyone where they
+stand: her place is named, and the partner line is dropped.
+
+**Attempt 1 (seed 41):** keys first, front (composite), back, last; LTX 54 s.
+
+**Attempt 2 (seed 42, `m4_crowd` now [41, 42]):**
+- a fifth key, "hold", at index 88 (1784, restyled, 0.8), where attempt 1 drew a blob into the nearest couple's hold;
+- "Every couple's joined hands are plain bare hands." in the video prompt;
+- new keys at seed 42; LTX 54 s.
+
+**ComfyUI:** started after the Ration Your RAM check (no render running, 34 GB available, GPU 291 MiB, no other
+ComfyUI). FLUX was freed before LTX each time. Lowest available RAM 26.4 GB, VRAM peak 31.8 GB, swap unchanged, the
+guard never tripped. Stopped afterwards: 34 GB available, GPU 291 MiB.
+
+Prompts, seeds, maps and keys are verbatim in `log/prompts/m4_look.md` (S1.2c entries).
+
+### What the takes show (`review/m4_crowd_take.jpg`, `renders/m4/review/S1.2_crowd.mp4`; attempt 1's as `*_s41`)
+
+Both takes are coherent. The camera holds, the crowd moves as the guide does, nobody appears or vanishes in the
+sampled frames, and faces near the camera hold.
+
+**Problems in both:**
+
+1. **Objects in joined hands.**
+   - The class couple in lane 1 (the bald lead1 and follow2, mid-floor centre-left, about 150 px tall) gets a
+     patterned sash or ribbon between their joined hands at 1712–1729, in both takes.
+   - The nearest centre couple, at the front: attempt 1 has a lace-patterned blob in the hold at 1768–1780,
+     prominent. Attempt 2 has a small lace patch at 1770–1776 and a dark rectangle like a clutch at 1780–1784.
+   - The blobs carry the women's lace-sleeve texture, and come where fast arms meet. In the depth guide those hands
+     are faint: at 5–15 m the mist encoding puts bodies, hands and floor within a few grey levels.
+2. **Her facing before the turn** (attempt 2, 1716–1729). The take shows her face toward the camera where the rig
+   has her side-on, turning away (about 116°). The check flags it and the control agrees with the rig, so it's real.
+3. **FLUX's room.** Both seeds drop the projection screen and the arch's bulb ring, and redraw the frieze as a
+   figurative relief. Seed 42 also brightens the ceiling and turns a sconce into a round medallion. The clock holds
+   at 9:00.
+4. **The striped suit** reads as many near-black pinstripes. The outfit tints don't survive the restyle at this
+   size: monotone rather than a uniform.
+
+### The hand and facing check (`scripts/m4/hand_check.py`; `renders/m4/crowd/take/handcheck_<take>.json` and `.jpg`)
+
+**Size and occlusion:**
+- She is about 85 px tall.
+- 37% of her is hidden on average, 81% at worst (1764–1788). Almost all of it is the class's lane-1 couple: lead1
+  hides up to 69%, follow2 up to 75%. From 1782 she stands right behind lead1.
+- The crowd hides at most 2.5%.
+
+**The control:** the same check on the Blender render itself (`final.mp4`, the rig's own picture) agrees on her
+facing only 37%, her face 0%, his hands 59%. The estimator can't certify this shot. RTMW's median confidence on her is
+hands 2.6–2.8 and facing 4.1–4.2 (its SimCC scores run about 1–8).
+
+| check | attempt 1 (s41) | attempt 2 (s42) | the Blender control |
+|---|---|---|---|
+| her hands | 60% | 90% | 90% |
+| her facing | 34% | 20% | 37% |
+| her face | 0% | 12% | 0% |
+| his hands | 79% | 100% | 59% |
+| his facing | 80% | 68% | 83% |
+
+**Take-only runs** (the take wrong where the control is right), checked by eye on the crops:
+- **Attempt 1:** her hands 1783–1784 and 1795–1802; her facing 1784–1811; his facing 1737–1739, 1803–1808 and
+  1815–1816. All but his 1737–1739 fall where she is 50–81% hidden behind lead1 and follow2, and the estimator
+  reads them as her. Estimator errors. His 1737–1739 is 3 frames, under the check's 4-frame run.
+- **Attempt 2:** her facing 1716–1729 is real (problem 2). Her runs after 1784 are estimator errors, as in
+  attempt 1. His facing run (1782–1810 in the check's summary) is the same occlusion. His other take-only frames
+  (1696–1703, 1733, 1813–1814) are 1–3 frame runs.
+
+### Mixed roles (`review/m4_crowd_take_roles.jpg`, and `_s41`)
+
+Only C0 and E02b, the two women leading men at the front, are big enough to read (at least 110 px). In both takes,
+at all six frames, both of their people keep the Blender figures' hair, build and clothes:
+- C0: fig 19 leading fig 8, the young man in the black suit and tie;
+- E02b: fig 5 leading fig 30.
+
+The leading follows the rig's motion, which the guide keeps. No sex change was seen. The other seven mixed-role
+couples are under 110 px or mostly hidden, unreadable either way.
+
+### The verdict
+
+Two attempts, both failed:
+- **Hands:** objects in joined hands in the 2015 crowd, in the foreground and mid-floor.
+- **Her facing:** attempt 2 flips her toward the camera before the turn (a real take-only run).
+
+Attempt 1 has the worse foreground blob; attempt 2 the worse facing. Neither is sent.
+
+### Commands, timings, memory
+
+- `.venv/bin/python -I scripts/m4/crowd_layout.py --take`: 44 s.
+- `OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python blender/m4_crowd_take.py -- --render`: 907 s,
+  7.3 GB.
+- `.venv/bin/python -I scripts/m4/crowd_take.py prep`, then:
+  - `scripts/m4/comfy_up.sh crowd`;
+  - `crowd_take.py keys [--seed 42]` (4–5 keys, 52–62 s each);
+  - `crowd_take.py b [--seed 42]` (54 s);
+  - `scripts/m4/comfy_down.sh`.
+- `crowd_take.py check --seed N` (16 s), `crowd_take.py review --seed N`, then `scripts/manifest.sh`.
+
+### Open questions (part B)
+
+36. **Hands in a wide.** Which fix next?
+    - (a) A depth guide fitted to the crowd (near 3 m, far 18 m: the hands and arms out of the grey);
+    - (b) the joined hands at 0.4 in the keyframes' map (as staged.dmap) and a key every 24 frames;
+    - (c) a pose guide on the hands only.
+    I'd try (a) with (b)'s key spacing first.
+37. **Her facing before the turn:** a fourth turn key at index 24 (frame 1720), Blender in her region at 0.6, as the
+    front key. Agreed?
+38. **The hand check can't certify S1.2:** she is about 85 px and stands behind the class's lane-1 couple (37% hidden
+    on average, 81% at worst). Its control fails on the rig's own picture. Accept a by-eye check of the main couple
+    for this wide (the crops sheet), or move the take's window to one where lane 1 isn't in front of her? The turn
+    pins the window to chorus 1 bars 22–23.
+39. **FLUX's room changes** (no screen, no arch bulbs): lower the map on the room's landmarks (0.7) so the set
+    survives, or let the restyle have the room?
+40. **The tints:** they don't survive at this size. Vary the outfits' value (lighter and darker), not only the hue?
+
+#### Lead agent's review
+
+- **Looked at** `review/m4_crowd_take.jpg`, both review videos' takes at indices 20, 76 and 86 against the Blender
+  frames, and `handcheck_S1.2c_b_s42.jpg`:
+  - **the packed floor survives generation:** a photographic, crowded 2015 floor, every couple in its place, nobody
+    merging, appearing or vanishing in the frames I looked at; the two readable mixed-role couples (C0 and E02b) keep
+    their people and who leads;
+  - **objects in joined hands, confirmed:** attempt 1 has a lace-patterned blob in the front centre couple's hold at
+    index 76 (1772), plain at full size; attempt 2 shrinks it to a patch, still visible. In the hand-check strips a
+    dark patterned shape sits between the lane-1 couple's hands at 1791–1813. In 2015, "nearly clean", that's out;
+  - **her facing at 1716–1729 in attempt 2,** confirmed as the check has it;
+  - **the room drifts from the hall:** the arch's bulb ring and the stage screen are gone, the frieze is figurative,
+    a sconce is a medallion, the whole room washes yellow. The hall is one place across 75 shots, and its props carry
+    the motifs (the clock at 9:00 here held), so the room is protected in the keyframes (question 39);
+  - **she is small and mostly hidden** behind the class's lane-1 couple (85 px, 37% hidden on average): S1.2 is the
+    floor's shot, not hers.
+- **Agreed:** the Blender side's numbers (clearance on every frame, feet, limb jumps) as reported; the rejection of
+  both takes under decisions 42; nothing sent to the human.
+- **The agent's answers to the subagent's open questions:**
+  - **36, the hands:** all three cheap ones together: the depth range fitted to the crowd (near 3 m, far 18 m), a
+    key every 24 frames, the joined hands at 0.4 in the keyframes' map. A pose guide on the hands only if those fail;
+  - **37, a turn key at 1720:** yes;
+  - **38, the main couple in a wide:** where she is under about 120 px and mostly hidden, the hand check is replaced
+    by a check by eye of what can be seen, with the Blender control beside it; anything visible that's wrong (her
+    facing at 1716–1729) still fails the take. The window stays;
+  - **39, the room:** protected, the hall's landmarks (the arch and its bulbs, the screen, the frieze, the sconces,
+    the clock, the string lights) at about 0.6 in the map, and checked against the Blender frame;
+  - **40, the outfits' lightness:** yes.

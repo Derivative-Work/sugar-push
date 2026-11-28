@@ -26,7 +26,9 @@ its output).
 - Occlusion: per M4 shot camera, the share of the main couple's silhouette the class and crowd hide (nearer people
   only), over the shot's window, with the crowd's motion mapped onto that window by whole beats.
 Writes renders/m4/crowd/layout.json.
-Usage: .venv/bin/python -I scripts/m4/crowd_layout.py [--report]
+Part B (decisions 46): --take lays out the S1.2 take's floor over the clip's frames (layout_take, main_take)
+-> renders/m4/crowd/take/layout.json.
+Usage: .venv/bin/python -I scripts/m4/crowd_layout.py [--report] [--take]
 """
 import hashlib
 import json
@@ -769,13 +771,14 @@ def caps_v(P):
     return np.stack(A, 1), np.stack(B, 1), np.array(rad)
 
 
-def window_check(placed, half=60, report=print):
+def window_check(placed, half=60, report=print, fr=None):
     """For part B: the crowd as it moves (each couple at its own whole-beat offset) over the frames frame - half to
     frame + half - 1, every pair of dancers in different couples: the closest approach and the frames under
     min_clear_m (from the layout's joints, the class as solved)."""
     F = CR["frame"]
     kp, frames = load_span(CR["span"])
-    fr = [f for f in range(F - half, F + half) if frames[0] <= f <= frames[-1]]
+    const = fr is not None                      # the take: each couple's lag a constant number of frames
+    fr = fr or [f for f in range(F - half, F + half) if frames[0] <= f <= frames[-1]]
     lane_y = WORLD["class_line"]["lane_y"]
     P = {}
     for ld, fo in class_couples(F, kp, frames):
@@ -786,7 +789,7 @@ def window_check(placed, half=60, report=print):
         for n in s["src"]:
             rows = []
             for f in fr:
-                f2 = min(max(shift_frame(f, s["k"]), frames[0]), frames[-1])
+                f2 = f + s["d_frames"] if const else min(max(shift_frame(f, s["k"]), frames[0]), frames[-1])
                 rows.append(place(kp[n][frames.index(f2)], s["src_lane_y"], s))
             P[(s["id"], n)] = np.stack(rows)
     keys = list(P)
@@ -812,6 +815,252 @@ def window_check(placed, half=60, report=print):
     return {"frames": [fr[0], fr[-1]], "pairs_under": len(bad), "couples_involved": couples_bad,
             "pair_frames_under": int(sum(x[2] for x in bad)),
             "closest": [(round(x[0], 3), x[1], x[3][0], x[3][1], x[4][0], x[4][1]) for x in res[:20]]}
+
+
+# ---------------------------------------------------------------- part B: the S1.2 take (decisions 46)
+
+def take_window():
+    """The take's frames: the clip's song frames (crowd.take.clip_beat: S1.2's first beat) and the chorus 1 frames
+    that play on them, crowd.take.beats_into_span whole beats later (the window starts on a beat in both), run on at
+    the span's own rate for crowd.take.n frames (the two grids drift by under 2 frames over the clip)."""
+    T = CR["take"]
+    b0, K, n = T["clip_beat"], T["beats_into_span"], T["n"]
+    c0 = int(round(BEATS[b0 + K] * FPS))
+    s0 = int(round(BEATS[b0] * FPS))
+    drift = ((BEATS[b0 + K + 6] - BEATS[b0 + K]) - (BEATS[b0 + 6] - BEATS[b0])) * FPS
+    return {"chorus": list(range(c0, c0 + n)), "clip": list(range(s0, s0 + n)), "c0": c0, "s0": s0, "K": K,
+            "drift_frames_6_beats": round(float(drift), 2)}
+
+
+def offset_frames(k, c0):
+    """A crowd couple's lag behind the class: k whole beats at the window's start, held as a constant number of frames
+    over the clip (so its motion is the source's, frame for frame)."""
+    return shift_frame(c0, k) - c0
+
+
+def motion(kp, frames, name, fr, d, ly, slot):
+    idx = [frames.index(f + d) for f in fr]
+    P = kp[name][idx]
+    return np.stack([place(P[i], ly, slot) for i in range(len(idx))])
+
+
+def win_clear(pair, others, boxes):
+    """The smallest clearance between the couple's two dancers (T x n x 3 each) and everyone in others (key -> list of
+    T x n x 3) over every frame; boxes: each other dancer's xy box over the window (a quick reject 1.2 m out)."""
+    best = 9.0
+    caps_a = [caps_v(P) for P in pair]
+    for P, (A0, A1, ra) in zip(pair, caps_a):
+        lo_, hi_ = P[:, :14, :2].reshape(-1, 2).min(0) - 1.2, P[:, :14, :2].reshape(-1, 2).max(0) + 1.2
+        for key, lst in others.items():
+            for j, Q in enumerate(lst):
+                bl, bh = boxes[key][j]
+                if (bh < lo_).any() or (bl > hi_).any():
+                    continue
+                B0, B1, rb = caps_v(Q)
+                d = seg_dist_v(A0[:, :, None], A1[:, :, None], B0[:, None], B1[:, None]) - ra[None, :, None] - rb[None, None, :]
+                best = min(best, float(d.min()))
+    return best
+
+
+def main_occluder(cam):
+    """The take's main couple (crowd.take.couple) as seen from the take's camera on every 4th frame: silhouettes
+    (quarter size) and depths, to test how much of them a crowd couple would hide."""
+    T = CR["take"]
+    C = BALL["cameras"][T["camera"]]
+    M = cam_matrix(C)
+    W, H = CR["size"]
+    LIMBS = [(1, 2), (1, 5), (2, 3), (3, 4), (5, 6), (6, 7), (1, 8), (8, 9), (9, 10), (1, 11), (11, 12), (12, 13), (0, 1)]
+    return M, C["lens"], LIMBS
+
+
+def layout_take(report=print, patterns=None):
+    """The S1.2 take's floor (decisions 46): the A2 slots and rules with every draw scored over the clip's frames: on
+    the floor, out of the take camera's clear space (crowd.clear_cams; the other shots' crew spaces don't apply), off
+    the instructor's patch, and clear of everyone at every frame (the class as solved, the couples placed). Near-miss
+    seekers keep the draw whose closest approach over the clip is nearest the range's middle. Where nothing clears in
+    crowd.tries draws, the best draw slides along its own axis until it clears, else the slot is dropped. No couple
+    may hide more than take.occlusion_max of the main couple's silhouette at any 4th frame (its own share)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import m4_camera as MC
+    patterns = patterns or {}
+    T = CR["take"]
+    tw = take_window()
+    fr = tw["chorus"]
+    c0 = tw["c0"]
+    kp, frames = load_span(CR["span"])
+    lane_y = WORLD["class_line"]["lane_y"]
+    src = CR["source_couples"]
+    src_lane = {tuple(c): lane for c, lane in zip([tuple(x) for x in src], CR["source_lanes"])}
+    lo = dict(CR.get("source_min_frame", {}))
+    ii = [frames.index(f) for f in fr]
+    others = {}
+    for ld, fo in class_couples(CR["frame"], kp, frames):
+        others[f"class_{ld}"] = [kp[ld][ii], kp[fo][ii]]
+    others["instructor"] = [kp["instructor"][ii]]
+    boxes = {k: [(Q[:, :14, :2].reshape(-1, 2).min(0), Q[:, :14, :2].reshape(-1, 2).max(0)) for Q in v]
+             for k, v in others.items()}
+    crew = np.array([BALL["cameras"][c_]["loc"][:2] for c_ in CR["clear_cams"]])
+    crew_r = np.array(list(CR["clear_cams"].values()))
+    ins = np.array([WORLD["class_line"]["instructor"]["x"], WORLD["class_line"]["instructor"]["y"]])
+    df = WORLD["hall"]["dance_floor"]
+    NM = CR["near_miss"]
+    # the main couple from the take camera, every 4th frame
+    M, lens, LIMBS = main_occluder(T["camera"])
+    W, H = CR["size"]
+    sub = list(range(0, len(fr), 4))
+    main_sil, main_z = [], []
+    for i in sub:
+        sil = np.zeros((H // 4, W // 4), np.uint8)
+        zs = []
+        for n_ in T["couple"]:
+            px, z = MC.project(kp[n_][ii[i]][:18], M, lens, (W, H))
+            zs.append(float(np.median(z[:14])))
+            draw(sil, px, z, lens, W, LIMBS)
+        main_sil.append(sil)
+        main_z.append(min(zs))
+
+    def hides(pair):
+        worst = 0.0
+        for q, i in enumerate(sub):
+            occ = np.zeros_like(main_sil[q])
+            for P in pair:
+                px, z = MC.project(P[i][:18], M, lens, (W, H))
+                if (z[:14] <= 0.1).any() or np.median(z[:14]) >= main_z[q] - 0.3:
+                    continue
+                draw(occ, px, z, lens, W, LIMBS)
+            if occ.any():
+                worst = max(worst, float((main_sil[q] & occ).sum()) / max(1, main_sil[q].sum()))
+        return worst
+
+    placed, log = [], []
+
+    def trial(slot, c, d):
+        ly = lane_y[src_lane[tuple(c)]]
+        pair = [motion(kp, frames, n_, fr, d, ly, slot) for n_ in c]
+        xy = np.concatenate([P[:, :14, :2].reshape(-1, 2) for P in pair])
+        if xy[:, 0].min() < df["x"][0] + 0.15 or xy[:, 0].max() > df["x"][1] - 0.15 or \
+           xy[:, 1].min() < df["y"][0] + 0.15 or xy[:, 1].max() > df["y"][1] - 0.15:
+            return None
+        if (np.linalg.norm(xy[:, None] - crew[None], axis=-1) < crew_r[None]).any():
+            return None
+        if np.linalg.norm(xy - ins, axis=1).min() < CR["instructor_clear_m"]:
+            return None
+        cl = win_clear(pair, others, boxes)
+        return pair, cl, ly
+
+    for sid_, cx0, cy0, kind in slots():
+        r = rng(f"take:{sid_}")
+        jx, jy = CR["pos_jitter_m"]
+        cx = cx0 + float(r.uniform(-jx, jx))
+        cy = cy0 + float(r.uniform(-jy, jy))
+        seek = bool(r.random() < NM["share"])
+        best, best_any = None, None
+        for attempt in range(CR["tries"]):
+            ok_src = [c_ for c_ in src if sid_ not in patterns or feasible(patterns[sid_], c_)]
+            c = list(ok_src[int(r.integers(len(ok_src)))])
+            k = int(r.integers(CR["offset_beats"][0], CR["offset_beats"][1] + 1))
+            d = offset_frames(k, c0)
+            if fr[0] + d < max(frames[0] + 2, lo.get(c[0], 0), lo.get(c[1], 0)) or fr[-1] + d > frames[-1] - 2:
+                continue
+            ang = float(r.uniform(*CR["jitter_deg"])) * (1 if r.random() < 0.5 else -1)
+            turned = bool(r.random() < CR["turned_share"])
+            slot = {"id": sid_, "cx": cx, "cy": cy, "theta_deg": ang, "turned": turned, "kind": kind}
+            near = [p for p in placed if math.hypot(p["cx"] - cx, p["cy"] - cy) < 3.2]
+            if any(p["src"] == c and (p["k"] - k) % 6 == 0 for p in near):
+                continue
+            t_ = trial(slot, c, d)
+            if t_ is None:
+                continue
+            pair, cl, ly = t_
+            slot.update({"src": c, "src_lane_y": ly, "k": k, "d_frames": d, "src_frame": CR["frame"] + d,
+                         "clear_m": round(cl, 3), "seek_near_miss": seek})
+            if best_any is None or cl > best_any[2]:
+                best_any = (slot, pair, cl)
+            if cl < CR["min_clear_m"]:
+                continue
+            occ = hides(pair)
+            if occ > T["occlusion_max"]:
+                continue
+            slot["hides_main"] = round(occ, 3)
+            if not seek:
+                best = (slot, pair, 0.0)
+                break
+            miss = abs(cl - sum(NM["range"]) / 2)
+            if best is None or miss < best[2]:
+                best = (slot, pair, miss)
+        if best is None and best_any is not None:
+            # nothing cleared: the best draw slides along its own axis, a few cm at a time
+            slot0 = best_any[0]
+            th = math.radians(slot0["theta_deg"])
+            for dd in np.arange(NM["step_m"], T["slide_m"] + 1e-6, NM["step_m"]):
+                hit = None
+                for sg in (1, -1):
+                    sl2 = dict(slot0, cx=cx + sg * dd * math.cos(th), cy=cy + sg * dd * math.sin(th))
+                    t2 = trial(sl2, slot0["src"], slot0["d_frames"])
+                    if t2 is not None and t2[1] >= CR["min_clear_m"]:
+                        occ = hides(t2[0])
+                        if occ <= T["occlusion_max"]:
+                            hit = (dict(sl2, clear_m=round(t2[1], 3), slid_m=round(float(sg * dd), 2),
+                                        hides_main=round(occ, 3)), t2[0], 0.0)
+                            break
+                if hit:
+                    best = hit
+                    break
+        if best is None:
+            log.append(f"slot {sid_} dropped: no draw or slide cleared every frame of the clip")
+            continue
+        slot, pair, _ = best
+        placed.append(slot)
+        others[sid_] = pair
+        boxes[sid_] = [(P[:, :14, :2].reshape(-1, 2).min(0), P[:, :14, :2].reshape(-1, 2).max(0)) for P in pair]
+    report(f"layout take: {len(placed)} social couples placed, {len(log)} slots dropped; "
+           f"{sum(1 for s in placed if s.get('slid_m'))} slid")
+    for l_ in log:
+        report("  " + l_)
+    return placed, others, kp, frames, tw
+
+
+def main_take():
+    """The S1.2 take's layout, roles and casting (decisions 46) -> renders/m4/crowd/take/layout.json."""
+    out = OUT / "take"
+    out.mkdir(parents=True, exist_ok=True)
+    lines = []
+    rep = lambda s: (print(s), lines.append(s))
+    R = CR["roles"]
+    cams = R["front"]["cams"]
+    tw = take_window()
+    mid = CR["take"]["n"] // 2
+    placed0, others0, kp, frames, tw = layout_take(lambda *_: None)
+    om = {k: [P[mid] for P in v] for k, v in others0.items()}
+    for s in placed0:
+        s["_cx"], s["_cy"] = s["cx"], s["cy"]
+    wm = choose_wm(placed0, om, rep)
+    placed, others, kp, frames, tw = layout_take(rep, patterns=wm)
+    lost = [k for k in wm if k not in {s["id"] for s in placed}]
+    if lost:
+        raise SystemExit(f"layout take: the slots {lost} didn't clear with a source a woman can lead on")
+    om = {k: [P[mid] for P in v] for k, v in others.items()}
+    pat = choose_roles(placed, om, wm, rep)
+    pool, uses, rep_ = cast(placed, pat, rep, "take")
+    vis = {}
+    for i, tag_ in ((0, "first"), (mid, "middle"), (CR["take"]["n"] - 1, "last")):
+        o_ = {k: [P[i] for P in v] for k, v in others.items()}
+        vis[tag_] = visibility(placed, o_, cams, ids=[k for k, v in pat.items() if v != "MW"])
+    for k, v in sorted(pat.items(), key=lambda kv: (kv[1], kv[0])):
+        rep(f"  take {k} {v}: seen in {cams[0]} " + ", ".join(f"{t} {vis[t][k][cams[0]]['seen']:.0%}" for t in vis) +
+            f" ({vis['middle'][k][cams[0]]['depth_m']} m)")
+    den = density(placed)
+    rep(f"density take: {den}")
+    win = window_check(placed, report=rep, fr=tw["chorus"])
+    counts = {"class": 7, "side_W": sum(s["id"].startswith("W") for s in placed),
+              "side_E": sum(s["id"].startswith("E") for s in placed), "ends": sum(s["id"].startswith("C") for s in placed)}
+    counts["total"] = sum(counts.values())
+    (out / "layout.json").write_text(json.dumps({
+        "window": tw, "couples": placed, "views": {"2015": {"couples": placed, "patterns": pat, "visibility": vis,
+                                                            "repeats": rep_, "density": den}},
+        "counts": counts, "window_check": win, "log": lines}, indent=1,
+        default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
+    print("->", (out / "layout.json").relative_to(ROOT))
 
 
 def main():
@@ -847,4 +1096,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main_take() if "--take" in sys.argv else main()

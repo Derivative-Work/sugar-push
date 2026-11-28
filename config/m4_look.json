@@ -822,6 +822,64 @@
     "clear_cams": {
       "wide_entrance": 2.0
     },
-    "_clear_cams": "ballroom cameras with a clear space round them (m, on the floor): wide_entrance stands at the floor's south edge, and dancers within about 2 m of it showed as a head and a hand cut by the frame's bottom edge"
+    "_clear_cams": "ballroom cameras with a clear space round them (m, on the floor): wide_entrance stands at the floor's south edge, and dancers within about 2 m of it showed as a head and a hand cut by the frame's bottom edge",
+    "take": {
+      "id": "S1.2c",
+      "_what": "part B (decisions 46): a 4 s S1.2 take of the 2015 packed floor through route (b), from wide_entrance, the crowd moving",
+      "camera": "wide_entrance",
+      "clip_beat": 8,
+      "beats_into_span": 77,
+      "n": 121,
+      "_clip": "S1.2 starts on beat 8 (bar 3.1, song frame 164; timing/shot_times.json); chorus 1 plays on it from beat 85 (bar 22.2, frame 1696), so the main couple's tuck turn (1736-1764) falls inside; 121 frames = 8 x 15 + 1 for LTX, the edit trims to the shot",
+      "couple": [
+        "follow3",
+        "lead2"
+      ],
+      "_couple": "the main couple at chorus 1 bar 22: the Follow and Lead 2 (fig 44) in lane 2",
+      "occlusion_max": 0.1,
+      "_occlusion_max": "no crowd couple may hide more than this share of the main couple's silhouette from the take camera at any 4th frame (the hand check has to see her)",
+      "slide_m": 0.9,
+      "keys": {
+        "first": 0,
+        "front": 48,
+        "back": 56,
+        "last": 120,
+        "hold": 88
+      },
+      "_keys": "the take's keyframes by window index (LTX's 8-frame grid): first and last restyled; at the tuck turn (her facing toward wide_entrance: -16 deg at 48, -129 deg at 56) the front key is the Blender frame in the main couple's region (strength 0.6) and the back key restyled (0.8), as S8.4's T3 (decisions 42)",
+      "mask_min_px": 100,
+      "_mask_min_px": "a mixed-role couple gets the keyframes' lower denoise where one of them stands at least this tall in the frame",
+      "depth_near": 1.0,
+      "depth_far": 32.0,
+      "_depth": "the mist guide's planes: the hall runs about 30 m from wide_entrance to the stage, past the shots' 24 m far plane",
+      "dmap": {
+        "people": 0.6,
+        "mixed": 0.5,
+        "main": 0.35,
+        "grow_px": 6,
+        "feather_px": 4,
+        "_what": "the keyframes' restyle strength (DifferentialDiffusion, as staged.dmap for the clone heads) against 1 on the room, at the keyframes' denoise (0.6): every body on the floor 0.6 (the v1 keys, with only the mixed couples and the main couple protected, redrew the crowd's layout: smaller people, new places, and the prompt's Follow and Lead 2 put on the nearest couple; archive/m4/crowd_take_keys_v1), the mixed-role couples at least mask_min_px tall 0.5 (decisions 46: FLUX and LTX have changed a person's sex before, AI changes 6), the main couple 0.35 (she is 90 px tall: the restyle kept neither her clothes nor her place)",
+        "v1": {
+          "mixed": 0.55,
+          "main": 0.55
+        }
+      },
+      "mid_strength": {
+        "front": 0.6,
+        "back": 0.8,
+        "hold": 0.8
+      },
+      "flux_prompt": "Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. {look} {guardrails}",
+      "video_prompt": "A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {follow} turns once under her partner's raised hand. {slot}. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. {look} Photographic, natural skin.",
+      "sheet_frames": 6,
+      "roles_frames": 6,
+      "roles_min_px": 110,
+      "flux_prompt_v1": "Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. In the middle of the floor, the dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. {shoes} {people} {look} {guardrails}",
+      "_flux_prompt": "v2: the partner's line ({people}: a man in a dark grey suit) and her shoes dropped and her place given (the v1 keys put her and him on the nearest couple); every dancer kept where they stand",
+      "_keys_hold": "attempt 2: a restyled key at index 88 (frame 1784, strength 0.8), where take b_s41 drew a patterned blob into the nearest centre couple's joined hands (1769-1784) with no key between 56 and 120",
+      "video_prompt_v1": "A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. {follow} turns once under her partner's raised hand. {slot}. People sit at the tables round the floor. The camera does not move. {look} Photographic, natural skin.",
+      "_video_prompt": "attempt 2 adds the bare-hands line (b_s41 drew patterned blobs into joined hands)",
+      "_roles": "the roles sheet: each mixed-role couple where one of them stands at least roles_min_px tall (readable), at roles_frames evenly spaced frames"
+    }
   }
 }

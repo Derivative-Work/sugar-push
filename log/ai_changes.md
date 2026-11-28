@@ -77,3 +77,15 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **LTX-2.3, dial v2's 2025 step (S6.3):** stretched her arm out past him and broke the hold at 1481–1492.
 - **LTX-2.3 with the depth guide (S8.4 staged v2 held, T1):** turned her body the rig's way but kept her face turned
   away, with hair and arm over it, through 1738–1747, where the rig shows her face.
+
+## 9. 2026-11-28 — M4: the packed floor through route (b) (production log 44)
+
+- **FLUX.2, the take's keyframes:**
+  - v1 (only the mixed and main couples protected) redrew the crowd's layout and put the prompt's Follow and Lead 2
+    on the nearest couple. v2's per-body map kept everyone.
+  - Both seeds removed the projection screen and the arch's bulbs, redrew the frieze as a figurative relief, and
+    darkened the outfits' tints toward black.
+  - Seed 42 turned a frieze sconce into a round medallion.
+- **LTX-2.3:**
+  - drew patterned objects (lace, sash, a clutch) into joined hands, in both takes;
+  - attempt 2 turned her to face the camera at 1716–1729, before the turn.
