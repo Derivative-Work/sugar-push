@@ -1121,6 +1121,277 @@
       0.85,
       2.0
     ],
-    "_outfit_values": "decisions 47: each later wearer of an outfit gets a lightness turn (the Hue/Saturation node's Value) as well as a hue turn, cycling at a different length from outfit_hues; the dark library suits needed the lighter values to show at a wide's distance"
+    "_outfit_values": "decisions 47: each later wearer of an outfit gets a lightness turn (the Hue/Saturation node's Value) as well as a hue turn, cycling at a different length from outfit_hues; the dark library suits needed the lighter values to show at a wide's distance",
+    "probe_c": {
+      "_what": "part C (decisions 54): stills at S1.2's turn key on the restaged floor (take_b4's build) that test two ways to a photographic packed crowd: (1) the shot filmed as a real camera would (blender/m4_crowd_take.py --what probe), (2) keyframes restyled in tiles at twice the size (scripts/m4/probe_c.py). Outputs renders/m4/crowd/probe_c/",
+      "frame": 1720,
+      "cameras": {
+        "balcony_28": {
+          "loc": [
+            -1.75,
+            -13.4,
+            5.8
+          ],
+          "target": [
+            -4.99,
+            5.97,
+            2.02
+          ],
+          "lens": 28,
+          "fstop": 1.4,
+          "aim_deg": [
+            99.5,
+            -10.9
+          ],
+          "_why": "from the south (entrance-end) mezzanine rail, at a standing operator's eye height, between two of the wash's lamp cans: a crew's balcony shot of a packed floor (heads overlapping, rows of couples receding to the stage), the clock on the -X wall at the left, the arch and its bulbs at the centre, the main couple in the lower middle, not hidden by anyone (no dancer comes near the camera). 28 mm is the longest lens that holds the clock, the arch and the couple from here (a 32 mm crops the clock or the couple)"
+        },
+        "floor_28": {
+          "loc": [
+            -3.2,
+            -12.6,
+            3.6
+          ],
+          "target": [
+            -5.19,
+            7.29,
+            2.9
+          ],
+          "lens": 28,
+          "fstop": 1.6,
+          "aim_deg": [
+            95.7,
+            -2.0
+          ],
+          "_why": "from the floor's south-west corner at the entrance end, on a stand at 3.6 m (high enough to see the clock over the -X mezzanine's rail) just in front of the mezzanine's edge: the brief's S1.2 view from the door end across the floor to the arch, the clock on the left wall, the main couple in the middle third; the one spot along that end where the couple isn't hidden (lower or further right, the near couples cover them). Its nearest dancer (W00a) comes within 1.5 m of the camera over the clip, inside the 2 m crew space the takes keep: a take from here would move W00a"
+        }
+      },
+      "look": {
+        "lights": {
+          "house": 0.2,
+          "ceiling_bounce": 0.35,
+          "under_mezz": 0.5,
+          "wash": 0.85,
+          "wall_sconce": 1.6,
+          "string": 1.6,
+          "chandelier": 1.4,
+          "arch": 1.2,
+          "sconce": 1.6
+        },
+        "haze": 0.012,
+        "bloom": {
+          "threshold": 1.0,
+          "size": 0.6,
+          "strength": 0.45
+        },
+        "exposure": 0.3,
+        "shutter": 0.5,
+        "_what": "the camera-real look: the even fill (house areas, ceiling bounce, under-mezzanine) turned down and the practicals (string lights, sconces, chandelier, arch) up, so faces take light from the fittings with falloff; three times the 2015 haze (0.004) so the bulbs halo and the far floor lifts; a stronger bloom; the year's warm faded 2015 grade kept (BR.YEAR exposure + this offset); motion blur at shutter 0.5; grain only after generation (probe_c.py)"
+      },
+      "_cameras_v1": {
+        "entrance_35": {
+          "loc": [
+            3.6,
+            -12.2,
+            1.85
+          ],
+          "target": [
+            -4.54,
+            6.08,
+            3.25
+          ],
+          "lens": 35,
+          "fstop": 1.6,
+          "_why": "the brief's S1.2 from the door, as a crew would stand at the floor's edge by the entrance (inside wide_entrance's crew space): 35 mm compresses the floor so it reads packed, the clock (left, above the mezzanine) and the arch (right) both in frame, the main couple at about 10.6 m in the middle third"
+        },
+        "mezz_28": {
+          "loc": [
+            7.6,
+            -12.5,
+            5.8
+          ],
+          "target": [
+            -4.7,
+            3.3,
+            2.6
+          ],
+          "lens": 28,
+          "fstop": 1.4,
+          "_why": "from the +X mezzanine near its -Y corner, at a standing operator's eye height over the rail: the packed floor from above (heads overlapping into a crowd), the clock across the hall on the -X wall, the arch at the right, the main couple at about 13.6 m"
+        }
+      },
+      "_candidates_v2": {
+        "e32a": {
+          "loc": [
+            3.6,
+            -12.2,
+            2.3
+          ],
+          "target": [
+            -4.53,
+            6.06,
+            2.82
+          ],
+          "lens": 32,
+          "fstop": 1.6
+        },
+        "e32b": {
+          "loc": [
+            2.4,
+            -12.4,
+            2.3
+          ],
+          "target": [
+            -4.76,
+            6.27,
+            2.82
+          ],
+          "lens": 32,
+          "fstop": 1.6
+        },
+        "e35c": {
+          "loc": [
+            4.6,
+            -12.0,
+            2.3
+          ],
+          "target": [
+            -4.47,
+            5.81,
+            3.0
+          ],
+          "lens": 35,
+          "fstop": 1.6
+        },
+        "ms28": {
+          "loc": [
+            1.5,
+            -13.6,
+            5.8
+          ],
+          "target": [
+            -5.56,
+            4.79,
+            2.33
+          ],
+          "lens": 28,
+          "fstop": 1.4
+        },
+        "me28": {
+          "loc": [
+            7.2,
+            -12.0,
+            5.8
+          ],
+          "target": [
+            -5.58,
+            2.71,
+            1.3
+          ],
+          "lens": 28,
+          "fstop": 1.4
+        }
+      },
+      "_candidates_v3": {
+        "door_32": {
+          "loc": [
+            -3.6,
+            -13.5,
+            3.2
+          ],
+          "target": [
+            -4.96,
+            6.45,
+            3.27
+          ],
+          "lens": 32,
+          "fstop": 1.6
+        },
+        "door_32b": {
+          "loc": [
+            -4.0,
+            -14.5,
+            3.5
+          ],
+          "target": [
+            -4.8,
+            5.48,
+            3.26
+          ],
+          "lens": 32,
+          "fstop": 1.6
+        },
+        "balcony_32": {
+          "loc": [
+            -3.6,
+            -13.4,
+            5.8
+          ],
+          "target": [
+            -4.98,
+            6.27,
+            2.43
+          ],
+          "lens": 32,
+          "fstop": 1.4
+        },
+        "balcony_32b": {
+          "loc": [
+            -3.6,
+            -14.4,
+            5.8
+          ],
+          "target": [
+            -4.91,
+            5.27,
+            2.43
+          ],
+          "lens": 32,
+          "fstop": 1.4
+        }
+      },
+      "tiles": {
+        "bodies": [
+          0.75,
+          0.85
+        ],
+        "mixed": {
+          "0.75": 0.6,
+          "0.85": 0.7
+        },
+        "rest": 0.9,
+        "small": {
+          "size": 704,
+          "nx": 5,
+          "ny": 3,
+          "run": 1216
+        },
+        "large": {
+          "size": 1408,
+          "nx": 3,
+          "ny": 1,
+          "run": 1216
+        },
+        "margin_px": 12,
+        "bg_feather_px": 160,
+        "person_grow_px": 4,
+        "person_feather_px": 2.0,
+        "prompt": "A close section of a photograph of a crowded social dance night in a real, faded old ballroom, taken with a real camera at night: real skin with pores and sheen, real hair, real fabric with creases and folds, photographic light and depth, nothing computer-generated. Every person stays exactly where they are and in the pose they have, and keeps their skin tone, build, hair and the colours of their clothes. In this section: {people}. {her}{look} {guardrails}",
+        "_what": "cells C and F (decisions 54): the 2x Blender frame (2560x1408) in overlapping tiles: small ones (704 px of the 2x frame, run at 1216 px: people 3.5 times the take's size) for the people who fit wholly in one (margin_px clear of its edges, a couple together where they fit), large ones (1408 px run at 1216) for the rest and the background; the map as dmap but the bodies (and joined hands) at each of bodies, the mixed-role couples at mixed, the rest of the frame at rest; the people round the floor and the hall's landmarks 0.6 and the main couple 0.35 as before; each person pasted whole from their tile (grown person_grow_px into the background, feathered person_feather_px), the large tiles feathered together over bg_feather_px; FLUX at frames.denoise; seed m4_probe_c"
+      },
+      "grain": {
+        "sigma": 0.012,
+        "shadow_boost": 0.4,
+        "chroma": 0.2,
+        "clump_px": 0.7,
+        "_what": "film grain on the camera-real cells after generation (probe_c.py grain): luminance-weighted (more in the shadows), mostly monochrome, clumped by a small blur; at 2x the clump scales",
+        "_v1": {
+          "sigma": 0.022,
+          "shadow_boost": 0.8,
+          "chroma": 0.25,
+          "clump_px": 0.7,
+          "_note": "too strong in this dark hall: at 2x crops it swamped the faces"
+        }
+      }
+    }
   }
 }

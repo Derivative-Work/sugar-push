@@ -290,18 +290,17 @@ def skin_code(i):
     return ((i >> 8 & 15) * 16 + 8, (i >> 4 & 15) * 16 + 8, (i & 15) * 16 + 8)
 
 
-def render_skin(sc, cam, frames, body, full=False, at=None):
-    """The skin check's ID render (decisions 50): every person's visible skin (the MakeHuman body mesh's body and
-    ears materials) as a flat colour coding the person, everything else flat black and still in front where it is
-    (clothes, hair, eyes, the room), no lights, no blur, one sample, the Raw view: skin/<frame>.png every 4th frame,
-    skin/skin.json (each code's person and, per frame, the box round their bones in pixels).
-    full: the whole person (every mesh on their rig: body, clothes, hair) instead of their skin, at the frames `at`
-    -> people_ids/<frame>.png, people_ids/ids.json (decisions 51: the people round the floor in the keys' mask)."""
-    import bpy_extras
-    W, H = CFG["size"]
-    # the room's and the perimeter's people are instances of the linked library figures (their meshes can't take
-    # other materials): each becomes a local copy in the instance's place, its rig keeping the library's pose and
-    # motion, and the instance is hidden
+_IDS = {}            # the ID renders' one-time setup (people, codes, the slots' own materials)
+ROOM_CODE = 4095     # the hall's landmarks in a whole-person render (skin_code(4095): 248, 248, 248)
+
+
+def ids_setup(sc, body):
+    """The ID renders' one-time setup: the room's and the perimeter's people (instances of the linked library
+    figures, whose meshes can't take other materials) become local copies in their instances' places, their rigs
+    keeping the library's pose and motion, the instances hidden; each person (a rig with a skin mesh) gets a code;
+    every slot's own material is kept (a later mode reads the skin slots by their names)."""
+    if _IDS:
+        return _IDS
     extra = {}
     for e in [o for o in bpy.data.objects if o.library is None and o.instance_type == "COLLECTION" and
               o.instance_collection is not None and o.instance_collection.name.startswith("fig_") and not o.hide_render]:
@@ -325,10 +324,13 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
                 extra[c.name_full] = f"room:{e.name}"
         e.hide_render = True
     bpy.context.view_layer.update()
-    # each local mesh with skin slots, by its Armature modifier's rig (objects, not names: local copies and the
-    # library's linked figures can share names)
+    # each local mesh by its Armature modifier's rig (objects, not names: local copies and the library's linked
+    # figures can share names); a person is a rig with a skin mesh
+    orig = {}
     owner, owner_all = {}, {}
     for o in bpy.data.objects:
+        if o.type in ("MESH", "CURVE", "SURFACE", "META", "FONT") and o.library is None:
+            orig[o.as_pointer()] = [sl.material for sl in o.material_slots]
         if o.type != "MESH" or o.library is not None:
             continue
         for m in o.modifiers:
@@ -339,8 +341,25 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
     name_of = {r_.name_full: k_ for k_, r_ in body.items()}
     name_of.update(extra)
     rig_obj = {r_.name_full: r_ for r_ in owner.values()}
-    rigs = sorted(rig_obj)
-    ids = {r_: i + 1 for i, r_ in enumerate(rigs)}
+    ids = {r_: i + 1 for i, r_ in enumerate(sorted(rig_obj))}
+    # what each person is made of (part C's tile prompts): the body's skin texture (the library's
+    # <age>_<light|dark>skinned_<sex> MakeHuman skins), the hair and clothes meshes by their proxy names
+    desc = {}
+    by_rig = {}
+    for o in bpy.data.objects:
+        r_ = owner_all.get(o.as_pointer())
+        if r_ is not None:
+            by_rig.setdefault(r_.name_full, []).append(o)
+    for r_, objs in by_rig.items():
+        d = {"meshes": sorted({o.name.split(".")[1] if o.name.startswith("Human.") and "." in o.name else o.name
+                               for o in objs})}
+        for o in objs:
+            for m in orig.get(o.as_pointer(), []):
+                if m is not None and SKIN_SLOT.search(m.name.lower()) and m.node_tree:
+                    tex = [n.image.name for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image]
+                    if tex:
+                        d["skin_tex"] = tex[0]
+        desc[r_] = d
 
     def emit(name, rgb):
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
@@ -356,9 +375,28 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
         out = nt.nodes.new("ShaderNodeOutputMaterial")
         nt.links.new(e.outputs[0], out.inputs[0])
         return m
-    black = emit("m4skin_black", (0, 0, 0))
-    mats = {r_: emit(f"m4skin_{i:03d}", skin_code(i)) for r_, i in ids.items()}
+    _IDS.update(orig=orig, owner=owner, owner_all=owner_all, name_of=name_of, rig_obj=rig_obj, ids=ids, desc=desc,
+                black=emit("m4skin_black", (0, 0, 0)), room=emit("m4skin_room", skin_code(ROOM_CODE)),
+                mats={r_: emit(f"m4skin_{i:03d}", skin_code(i)) for r_, i in ids.items()})
+    return _IDS
+
+
+def render_skin(sc, cam, frames, body, full=False, at=None, size=None, od=None, room_prefixes=(), only=None, tag=""):
+    """The skin check's ID render (decisions 50): every person's visible skin (the MakeHuman body mesh's body and
+    ears materials) as a flat colour coding the person, everything else flat black and still in front where it is
+    (clothes, hair, eyes, the room), no lights, no blur, one sample, the Raw view: skin/<frame>.png every 4th frame,
+    skin/skin.json (each code's person and, per frame, the box round their bones in pixels, the head and forearms).
+    full: the whole person (every mesh on their rig: body, clothes, hair) instead of their skin, at the frames `at`
+    -> people_ids/<frame>.png, people_ids/ids.json (decisions 51: the people round the floor in the keys' mask).
+    Part C (decisions 54) adds: size, od (the output folder), room_prefixes (the hall's landmarks in their own code,
+    ROOM_CODE), only (rig names: everyone else hidden, e.g. the main couple alone, for their occlusion), tag (a file
+    name prefix)."""
+    import bpy_extras
+    W, H = size or CFG["size"]
+    S = ids_setup(sc, body)
+    ids, mats, black = S["ids"], S["mats"], S["black"]
     n_skin = n_linked = 0
+    hid = {}
     for o in bpy.data.objects:
         if o.type not in ("MESH", "CURVE", "SURFACE", "META", "FONT"):
             continue
@@ -367,14 +405,19 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
         if o.library is not None:
             n_linked += 1
             continue
-        r_ = (owner_all if full else owner).get(o.as_pointer())
+        r_ = (S["owner_all"] if full else S["owner"]).get(o.as_pointer())
         if r_ is not None and r_.name_full not in mats:
             r_ = None
-        for sl in o.material_slots:
-            is_skin = r_ is not None and sl.material is not None and \
-                (full or SKIN_SLOT.search(sl.material.name.lower()) is not None)
+        own = S["orig"].get(o.as_pointer(), [])
+        is_room = bool(room_prefixes) and r_ is None and any(o.name.startswith(p_) for p_ in room_prefixes)
+        if only is not None and o.type == "MESH" and S["owner_all"].get(o.as_pointer()) is not None:
+            hid.setdefault(o.as_pointer(), (o, o.hide_render))
+            o.hide_render = o.hide_render or S["owner_all"][o.as_pointer()].name_full not in only
+        for j, sl in enumerate(o.material_slots):
+            m0 = own[j] if j < len(own) else sl.material
+            is_skin = r_ is not None and m0 is not None and (full or SKIN_SLOT.search(m0.name.lower()) is not None)
             sl.link = "OBJECT"
-            sl.material = mats[r_.name_full] if is_skin else black
+            sl.material = mats[r_.name_full] if is_skin else S["room"] if is_room else black
             n_skin += is_skin
     for o in bpy.data.objects:
         if o.type == "LIGHT" or o.name == "haze" or o.type == "VOLUME":
@@ -388,10 +431,11 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
             for nd in sc.world.node_tree.nodes:
                 if nd.type == "BACKGROUND":
                     nd.inputs["Strength"].default_value = 0.0
+    sc.camera = cam
     sc.compositing_node_group = None
     sc.render.use_motion_blur = False
     cam.data.dof.use_dof = False
-    D.render_settings(tuple(CFG["size"]), 1)
+    D.render_settings((W, H), 1)
     sc.view_settings.view_transform = "Raw"
     sc.view_settings.look = "None"
     sc.view_settings.exposure = 0.0
@@ -400,15 +444,16 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
     sc.render.filter_size = 0.0
     sc.render.image_settings.color_mode = "RGB"
     sc.render.image_settings.color_depth = "8"
-    od = OUT / ("people_ids" if full else "skin")
+    od = od or OUT / ("people_ids" if full else "skin")
     od.mkdir(parents=True, exist_ok=True)
-    meta = {"codes": {str(i): {"rig": r_, "who": name_of.get(r_, f"other:{r_}"), "rgb": skin_code(i)}
-                      for r_, i in ids.items()}, "frames": {}}
+    meta = {"codes": {str(i): {"rig": r_, "who": S["name_of"].get(r_, f"other:{r_}"), "rgb": skin_code(i),
+                               "desc": S["desc"].get(r_, {})}
+                      for r_, i in ids.items()}, "frames": {}, "size": [W, H], "room_code": ROOM_CODE if room_prefixes else None}
     for f in (at if at is not None else frames[::4]):
         sc.frame_set(f)
         boxes = {}
         for r_, i in ids.items():
-            rig = rig_obj[r_]
+            rig = S["rig_obj"][r_]
             pts = []
             for pb in rig.pose.bones:
                 for co in (pb.head, pb.tail):
@@ -439,18 +484,148 @@ def render_skin(sc, cam, frames, body, full=False, at=None):
                     if fa is None or hd is None:
                         continue
                     e_, w_, t_ = (px_of(rig.matrix_world @ v) for v in (fa.head, fa.tail, hd.tail))
-                    r_ = px_of(rig.matrix_world @ fa.tail + 0.07 * right)
+                    r2 = px_of(rig.matrix_world @ fa.tail + 0.07 * right)
                     if min(e_[2], w_[2], t_[2]) > 0.2:
                         arms.append([round(v, 1) for v in (e_[0], e_[1], w_[0], w_[1], t_[0], t_[1],
-                                                           math.hypot(r_[0] - w_[0], r_[1] - w_[1]))])
+                                                           math.hypot(r2[0] - w_[0], r2[1] - w_[1]))])
                 boxes[str(i)] = row
                 if arms:
                     boxes[f"{i}_arms"] = arms
         meta["frames"][str(f)] = boxes
-        sc.render.filepath = str(od / f"{f:04d}.png")
+        sc.render.filepath = str(od / f"{tag}{f:04d}.png")
         bpy.ops.render.render(write_still=True)
-    (od / ("ids.json" if full else "skin.json")).write_text(json.dumps(meta))
+    for o, h in hid.values():
+        o.hide_render = h
+    (od / (f"{tag}ids.json" if (full or tag) else "skin.json")).write_text(json.dumps(meta))
     return {"people": len(ids), "slots": n_skin, "linked_objects_left": n_linked, "frames": len(meta["frames"])}
+
+
+def render_probe(sc, info_b, frames, body, K, keys, a):
+    """Part C (decisions 54): stills at S1.2's turn key (crowd.probe_c.frame) -> renders/m4/crowd/probe_c/:
+    - wide_entrance/final_2x.png: the take's own camera and look at twice the take's size (rendered, not upscaled);
+    - <camera>/final_{1x,2x}.png for each crowd.probe_c.cameras entry, "filmed as a real camera would": its lens,
+      position and aim, a fast aperture focused on the Follow's head, motion blur, and crowd.probe_c.look (the hall's
+      fill turned down and its practicals up, thicker haze, stronger bloom);
+    - for every camera, wide_entrance included, at 1x and 2x: the whole-person ID render with the hall's landmarks
+      in their own code (ids_{1x,2x}.png, .json), the skin ID render (skin_{1x,2x}.png, .json), and at 1x the main
+      couple alone (main_1x.png: their occlusion is 1 - their pixels in ids / here).
+    The ID renders recolour the scene, so they come last. --samples sets the finals' samples; --probe-preview
+    renders the probe cameras' 1x finals only, at the samples given, into probe_c/preview/."""
+    P = CR["probe_c"]
+    f = P["frame"]
+    k = frames.index(f)
+    PD = ROOT / "renders" / "m4" / "crowd" / "probe_c"
+    F = CFG["blender"]["final"]
+    W1, H1 = CR["size"]
+    her = Vector(K[f"class:{TK['couple'][0]}"][k][0])
+    rep = {"frame": f, "cameras": {}}
+    cw = info_b["cameras"][TK["camera"]]
+
+    def final(cam, size, fstop, shutter, exposure, bloom, path, samples):
+        BR.K.render_settings(tuple(size), samples, exposure)
+        sc.eevee.shadow_pool_size = "2048"      # (1024 overflows at 2x and with the practicals up)
+        BR.K.bloom(**bloom)
+        sc.render.image_settings.color_mode = "RGB"
+        sc.render.image_settings.color_depth = "8"
+        sc.camera = cam
+        sc.render.use_motion_blur = True
+        sc.render.motion_blur_shutter = shutter
+        cd = cam.data
+        cd.dof.use_dof = True
+        cd.dof.aperture_fstop = fstop
+        if cd.animation_data:
+            cd.animation_data_clear()
+        cd.dof.focus_distance = float((cam.matrix_world.translation - her).length)
+        sc.frame_set(f)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        sc.render.filepath = str(path)
+        t = time.time()
+        bpy.ops.render.render(write_still=True)
+        print(f"M4PROBE {path.relative_to(ROOT)} {time.time() - t:.0f} s", flush=True)
+        return round(cd.dof.focus_distance, 2)
+    if not a.probe_preview:
+        fd = final(cw, (2 * W1, 2 * H1), F["fstop"], F["shutter"], BR.YEAR["exposure"], BR.CFG["look"]["bloom"],
+                   PD / "wide_entrance" / "final_2x.png", a.samples)
+        rep["cameras"]["wide_entrance"] = {"lens": cw.data.lens, "fstop": F["fstop"], "shutter": F["shutter"],
+                                           "focus_m": fd, "loc": list(cw.matrix_world.translation)}
+    # the camera-real look: the fill down, the practicals up (crowd.probe_c.look.lights: name part -> gain), haze
+    L = P["look"]
+    scaled = {}
+    for o in bpy.data.objects:
+        if o.type != "LIGHT" or o.library is not None:
+            continue
+        for part, g in L["lights"].items():
+            if part in o.name:
+                o.data.energy *= g
+                scaled[part] = scaled.get(part, 0) + 1
+                break
+    haze = BR.OBJ.get("haze")
+    if haze is not None and L.get("haze"):
+        for nd in haze.active_material.node_tree.nodes:
+            if nd.type == "PRINCIPLED_VOLUME":
+                nd.inputs["Density"].default_value = L["haze"]
+    rep["look"] = {"lights_scaled": scaled, "haze": L.get("haze")}
+    cams = {}
+    for name, C in P["cameras"].items():
+        cd = cw.data.copy()
+        cd.name = f"probe_{name}"
+        cd.lens = C["lens"]
+        cam = bpy.data.objects.new(f"probe_{name}", cd)
+        sc.collection.objects.link(cam)
+        cam.location = Vector(C["loc"])
+        d = Vector(C["target"]) - Vector(C["loc"])
+        cam.rotation_mode = "QUATERNION"
+        cam.rotation_quaternion = d.to_track_quat("-Z", "Y")
+        bpy.context.view_layer.update()
+        cams[name] = cam
+        for sc_ in ((1,) if a.probe_preview else (1, 2)):
+            out = (PD / "preview" / f"{name}_1x.png") if a.probe_preview else (PD / name / f"final_{sc_}x.png")
+            fd = final(cam, (sc_ * W1, sc_ * H1), C["fstop"], L["shutter"], BR.YEAR["exposure"] + L["exposure"],
+                       L["bloom"], out, a.samples)
+        rep["cameras"][name] = {"lens": C["lens"], "fstop": C["fstop"], "shutter": L["shutter"], "focus_m": fd,
+                                "loc": C["loc"], "target": C["target"]}
+    # a flat-lit colour render (no lights, a white world, no haze, no bloom, the Standard view): each person's
+    # clothes and hair colours for the tile prompts, not lit by the hall's warm bulbs
+    allc = ({} if a.probe_preview else {"wide_entrance": cw}) | cams
+    if not a.probe_preview:
+        for o in bpy.data.objects:
+            if o.type == "LIGHT":
+                o.hide_render = True
+        if haze is not None:
+            haze.hide_render = True
+        if sc.world is not None and sc.world.node_tree is not None:
+            for nd in sc.world.node_tree.nodes:
+                if nd.type == "BACKGROUND":
+                    nd.inputs["Color"].default_value = (1, 1, 1, 1)
+                    nd.inputs["Strength"].default_value = 1.0
+        for name, cam in allc.items():
+            BR.K.render_settings((2 * W1, 2 * H1), 16, 0.0)
+            sc.compositing_node_group = None
+            sc.view_settings.view_transform = "Standard"
+            sc.view_settings.look = "None"
+            sc.view_settings.exposure = 0.0
+            sc.render.use_motion_blur = False
+            cam.data.dof.use_dof = False
+            sc.camera = cam
+            sc.frame_set(f)
+            sc.render.filepath = str(PD / name / "albedo_2x.png")
+            bpy.ops.render.render(write_still=True)
+            print(f"M4PROBE albedo {name}", flush=True)
+    # the ID renders (last: they recolour the scene)
+    main_rigs = {body[f"class:{n}"].name_full for n in TK["couple"]}
+    for name, cam in allc.items():
+        for sc_ in ((1,) if a.probe_preview else (1, 2)):
+            size = (sc_ * W1, sc_ * H1)
+            od = PD / ("preview" if a.probe_preview else name)
+            render_skin(sc, cam, frames, body, full=True, at=[f], size=size, od=od, room_prefixes=tuple(TK["room_objects"]),
+                tag=f"{name}_ids_{sc_}x_" if a.probe_preview else f"ids_{sc_}x_")
+            if not a.probe_preview:
+                render_skin(sc, cam, frames, body, at=[f], size=size, od=od, tag=f"skin_{sc_}x_")
+            if sc_ == 1:
+                render_skin(sc, cam, frames, body, full=True, at=[f], size=size, od=od, only=main_rigs,
+                            tag=f"{name}_main_1x_" if a.probe_preview else "main_1x_")
+    (PD / ("preview" if a.probe_preview else ".") / "blender_probe.json").write_text(json.dumps(rep, indent=1, default=str))
+    return rep
 
 
 def main():
@@ -460,6 +635,7 @@ def main():
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--samples", type=int, default=CFG["blender"]["final"]["samples"])
     ap.add_argument("--what", default="depth,final,masks")
+    ap.add_argument("--probe-preview", action="store_true", help="probe: the probe cameras' 1x finals only, low samples")
     a = ap.parse_args(argv)
     L = json.loads((OUT / "layout.json").read_text())
     tw = L["window"]
@@ -684,7 +860,7 @@ def main():
                        for c, v in ew.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people"}    # (a check's render: the floor's own outputs stay)
+    skin_only = a.render and set(a.what.split(",")) <= {"skin", "people", "probe"}    # (a check's render: the floor's own outputs stay)
     jdir = OUT / "skin" if skin_only else OUT
     jdir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(jdir / "joints.npz", frames=np.array(frames), names=np.array(keys),
@@ -794,6 +970,11 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "probe" in what:
+            t = time.time()
+            rep["renders"]["probe"] = render_probe(sc, info_b, frames, body, K, keys, a)
+            rep["renders"]["probe_s"] = round(time.time() - t, 1)
+            print(f"M4TAKE probe {rep['renders']['probe_s']} s", flush=True)
         if "people" in what:          # before the skin render: both recolour the scene
             t = time.time()
             at = [frames[0] + i for i in TK["keys"].values() if frames[0] + i <= frames[-1]]

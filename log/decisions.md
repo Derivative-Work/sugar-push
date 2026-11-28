@@ -1196,3 +1196,29 @@ about 3 GPU hours.
   middle and far faces and of joined hands. The skin check runs on every person, judged by eye too.
 - **Not in this test:** video, and keeping faces the same from one key to the next (FLUX.2's reference images, if the
   stills pass).
+
+## 55. 2026-11-28 — Part C reviewed; one more stills test, FLUX.2's edit mode, before the question goes back to the human (agent, from production log 50; for the M4 gate)
+
+Production log 50.
+- **Neither of decisions 53's two options makes the people photographic.** The camera-real shot fixes the room, not
+  the people. Tiled keys started from the render copy it up to about 0.5 effective, and by 0.75 they replace people
+  and their skin tones.
+- **Kept from part C:**
+  - the camera-real look for the hall (`crowd.probe_c.look`), `balcony_28` the better framing;
+  - the per-tile prompts that name each person;
+  - the people-whole compositing.
+- **Part C2:** FLUX.2 in edit mode on a few tiles, on `wide_entrance` and `balcony_28` at 2×. The Blender tile goes in
+  as a reference image, with the instruction to make it a real photograph of the same people in the same places.
+  Two variants:
+  - drawn from empty noise;
+  - the reference and the render's own picture together, at an effective 0.75.
+
+  The test checks three things:
+  - whether it reads as a photograph;
+  - whether every person stays in place (measured against the people mattes) and stays themselves;
+  - whether skin tones hold, by the skin check and by eye.
+
+  About 45 GPU minutes, the tiles looked at raw before any compositing.
+- **Then:** if C2's tiles read as photographs and hold the people, a composited key goes to the human with the
+  camera-real look. If not, open question 57 goes to the human: a different model, or a camera-real Blender wide with
+  render-like people.

@@ -1,0 +1,142 @@
+DANCE warning: scene fps 24; the dancers are keyed on song frames at 30 fps
+elbows planned: 542 arm-frames, 20 s
+M4TAKE solved frame 1696 (1/121), 0 s
+M4TAKE solved frame 1716 (21/121), 7 s
+M4TAKE solved frame 1736 (41/121), 14 s
+M4TAKE solved frame 1756 (61/121), 20 s
+M4TAKE solved frame 1776 (81/121), 27 s
+M4TAKE solved frame 1796 (101/121), 34 s
+M4TAKE solved frame 1816 (121/121), 40 s
+M4TAKE checks {"frames": [1696, 1816], "bodies": 129, "clearance": {"pairs_under_2cm": 0, "pair_frames_under": 0, "near_misses_5_20cm": 8, "closest": [[0.111, 1771, "W07a:follow", "W07b:follow"], [0.114, 1713, "class:follow6", "E09a:follow"], [0.125, 1746, "W06a:follow", "W06b:follow"], [0.128, 1731, "W10a:follow", "W10b:follow"], [0.133, 1790, "W12a:follow", "W12b:follow"], [0.137, 1718, "W05a:follow", "W05b:follow"], [0.15, 1809, "E02a:follow", "E02b:follow"], [0.161, 1816, "E01a:follow", "E01b:follow"], [0.263, 1726, "class:follow2", "E04a:follow"], [0.268, 1705, "E07a:lead", "E08a:lead"], [0.292, 1753, "E03b:lead", "E04b:lead"], [0.354, 1811, "W03a:follow", "W03b:follow"], [0.363, 1816, "class:follow1", "W02a:follow"], [0.401, 1767, "E01a:lead", "E02a:lead"], [0.403, 1816, "W08a:follow", "W08b:follow"]]}, "limb_jumps": {"copies (the solve's motion)": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0406}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 688, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0895}, "ankle": {"over_3cm": 751, "over_6cm": 259, "over_10cm": 102, "max_m": 0.1523}}, "retargeted bodies": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0423}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 694, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0878}, "ankle": {"over_3cm": 757, "over_6cm": 262, "over_10cm": 100, "max_m": 0.1523}}}, "targets_cm": {"wrist": {"max": 0.452, "p99": 0.0}, "ankle": {"max": 0.824, "p99": 0.0}}}
+M4TAKE feet {"stances": 900, "flagged": 0, "worst": [{"dancer": "W00a:lead", "foot": "L", "frames": [1696, 1698], "drift_cm": 0.0, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1716, 1728], "drift_cm": 0.43, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1736, 1764], "drift_cm": 0.52, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1776, 1797], "drift_cm": 0.42, "added_cm": 0.0, "off_floor_cm": 0.0}]}
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4238 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4247 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4246 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4252 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4247 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4243 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4257 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4239 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4253 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4250 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4253 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4248 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4250 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4243 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4253 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4248 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4257 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4248 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4251 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4246 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4257 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4229 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4253 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4239 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4251 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4250 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4259 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4236 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4260 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4244 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4248 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4230 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4256 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4245 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4247 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4246 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4229 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4254 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4253 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4254 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4240 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4250 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4246 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4245 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4247 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4235 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4252 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4250 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4246 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4251 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4235 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4256 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4269 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4245 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4229 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4255 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4244 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4270 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4259 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4245 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4249 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4240 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4250 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4264 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4252 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4251 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4261 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4233 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4246 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4251 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4254 / 4096)
+Error: Shadow buffer full, may result in mis02:14.064  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/final_2x.png'
+M4PROBE renders/m4/crowd/probe_c/wide_entrance/final_2x.png 10 s
+02:20.666  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/final_1x.png'
+M4PROBE renders/m4/crowd/probe_c/balcony_28/final_1x.png 6 s
+02:28.726  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/final_2x.png'
+M4PROBE renders/m4/crowd/probe_c/balcony_28/final_2x.png 8 s
+02:35.146  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/final_1x.png'
+M4PROBE renders/m4/crowd/probe_c/floor_28/final_1x.png 6 s
+02:42.960  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/final_2x.png'
+M4PROBE renders/m4/crowd/probe_c/floor_28/final_2x.png 7 s
+02:45.368  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/albedo_2x.png'
+M4PROBE albedo wide_entrance
+02:47.719  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/albedo_2x.png'
+M4PROBE albedo balcony_28
+02:50.063  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/albedo_2x.png'
+M4PROBE albedo floor_28
+/home/antiai-aiclub/Projects/sugar-push/blender/m4_crowd_take.py:367: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+02:52.351  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/ids_1x_1720.png'
+02:54.203  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/skin_1x_1720.png'
+02:55.456  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/main_1x_1720.png'
+02:57.467  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/ids_2x_1720.png'
+02:59.334  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/wide_entrance/skin_2x_1720.png'
+03:01.172  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/ids_1x_1720.png'
+03:03.059  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/skin_1x_1720.png'
+03:04.289  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/main_1x_1720.png'
+03:06.196  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/ids_2x_1720.png'
+03:08.095  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/balcony_28/skin_2x_1720.png'
+03:09.903  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/ids_1x_1720.png'
+03:11.790  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/skin_1x_1720.png'
+03:13.035  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/main_1x_1720.png'
+03:15.005  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/ids_2x_1720.png'
+03:16.972  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/probe_c/floor_28/skin_2x_1720.png'
+M4TAKE probe 73.9 s
+M4TAKE done {"frames": [1696, 1816], "build_s": 46.9, "crowd_s": 26.8, "solve_s": 40.2, "key_s": 0.6, "export_s": 6.9, "perimeter_added": 33, "objects": 1990, "renders": {"probe": {"frame": 1720, "cameras": {"wide_entrance": {"lens": 17.0, "fstop": 2.8, "shutter": 0.5, "focus_m": 11.02, "loc": [4.0, -12.300000190734863, 2.25]}, "balcony_28": {"lens": 28, "fstop": 1.4, "shutter": 0.5, "focus_m": 11.98, "loc": [-1.75, -13.4, 5.8], "target": [-4.99, 5.97, 2.02]}, "floor_28": {"lens": 28, "fstop": 1.6, "shutter": 0.5, "focus_m": 10.73, "loc": [-3.2, -12.6, 2.9], "target": [-5.19, 7.3, 3.32]}}, "look": {"lights_scaled": {"arch": 26, "ceiling_bounce": 1, "chandelier": 1, "house": 4, "sconce": 31, "string": 31, "under_mezz": 5, "wall_sconce": 17, "wash": 7}, "haze": 0.012}}, "probe_s": 73.9}, "total_s": 196.3}
+sing shadows and lower performance. (4226 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4258 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4241 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4267 / 4096)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (4247 / 4096)
+
+Blender quit
+probe 198.00 s, 7376996 KB
+exit 0

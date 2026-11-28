@@ -150,3 +150,17 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
     1748–1788), under the skin check's bar.
   - The rest as b_s50: E03a's follow's head turned away with a smudge at 1748–1756; fast holds beyond 8 m softly
     smeared, W04a's partner's sleeve into a mauve pattern.
+
+## 15. 2026-11-28 — M4: the packed floor, stills at the turn key: tiled FLUX keyframes on the render and on a camera-real shot (production log 50)
+
+- **FLUX.2 [dev] tiled keys, bodies at 0.75 and 0.85** (effective 0.45 and 0.51, people 3.5 times the key's size):
+  - **Layout:** held, and every person in place.
+  - **Look:** kept the render's.
+  - **Skin:** on wide_entrance at 0.85, lightened one dark-skinned woman's face (E02a's follow).
+  - **Focus:** sharpened faces the camera-real shot had defocused.
+- **FLUX.2 tiled keys at an effective 0.75 on the bodies (F\*):**
+  - redrew a light-skinned woman as a different, paler, red-haired woman (W04b's follow);
+  - turned a man in shadow into a different, older, lit man (W07a's lead);
+  - began to fuse a raised hand.
+- **FLUX.2 one pass at b_s50p's settings on the camera-real frames (E):** close to the Blender frame, as on
+  wide_entrance.

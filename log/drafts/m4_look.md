@@ -2535,3 +2535,199 @@ Her face is seen in 12% of frames in both. By eye she is right; she is about 100
 56. **E03a's follow turns her head away** under a smudge at 1748–1756, in b_s50 and b_s50p alike.
     - It is a crowd dancer's facing, not hers.
     - Note it on the aid for the human as a known defect?
+
+## Packed floor, part C (decisions 54: stills at the turn key testing a camera-real shot and tiled keyframes)
+
+S1.2's turn key (1720) on the restaged floor (take_b4's build). Outputs are in `renders/m4/crowd/probe_c/`, the
+generated stills in `assets/gen/m4/probe_c/`, and the sheets copied to `review/m4_probe_c_*.jpg`.
+
+**Plainly: no cell reads as a photograph.**
+- **The camera-real Blender frames (D)** make the hall read like a photographed room: haze, bulb halos, falloff and
+  shallow focus. The people in them are still game figures.
+- **Tiled keys (C, F) at the strengths briefed** (bodies 0.75 and 0.85) keep everyone in place and in tone, but copy
+  the render, as b_s50p did. At 2× they add light rims round some people and sharpen faces the focus had blurred.
+- **One diagnostic tiled cell at a higher strength (F\*)** is where FLUX starts redrawing people: a different woman
+  with paler skin, a different older man. The crowd still looks like a render.
+
+### Option 1: the camera-real shot (`blender/m4_crowd_take.py --what probe`; config `crowd.probe_c`)
+
+**The look** (`crowd.probe_c.look`):
+- **Fill down:** house areas ×0.2, ceiling bounce ×0.35, under-mezzanine ×0.5, wash ×0.85.
+- **Practicals up:** string lights, sconces and wall sconces ×1.6, chandelier ×1.4, arch ×1.2.
+- **Haze** 0.012, three times 2015's.
+- **Bloom:** threshold 1.0, size 0.6, strength 0.45.
+- **Exposure:** +0.3 on the year's warm, faded 2015 grade.
+- **Motion blur** at shutter 0.5.
+- **Shadow pool** 2048 MB (1024 overflowed at 2× with the practicals up; the first render is in
+  `archive/m4/probe_c_v1/`).
+- **Grain** after generation only (`probe_c.py grain`; σ 0.012, +40% in the shadows, 20% chroma). The first,
+  stronger grain swamped the crops and is in `archive/m4/probe_c_grain_v1/`.
+
+**The framings.** Each is 1280×704 and 2560×1408, focused on the Follow's head, with the clock at 9:00, the arch and
+the main couple in frame. Chosen from five previews and two scans of the main couple's occlusion from the
+skeletons; the 35 and 32 mm framings from the floor and the balcony left out are archived as `_cameras_v1`,
+`_candidates_v2` and `_candidates_v3` in config.
+
+| framing | position, aim | lens | f-stop | focus | main couple occlusion |
+|---|---|---|---|---|---|
+| `balcony_28` | (−1.75, −13.4, 5.8), az 99.5°, −10.9° | 28 mm | f/1.4 | 12.0 m | 0.0 |
+| `floor_28` | (−3.2, −12.6, 3.6), az 95.7°, −2.0° | 28 mm | f/1.6 | 10.9 m | 0.0 |
+| `wide_entrance` (the take's camera, for reference) | (4.0, −12.3, 2.25) | 17 mm | f/2.8 | — | 0.445 at 1720 |
+
+- **`balcony_28`:**
+  - **Where:** from the south (entrance-end) mezzanine rail at an operator's eye height, between two lamp cans.
+  - **Why:** the packed floor from above, rows of couples receding to the arch, the clock top left.
+  - **The lens:** 28 mm is the longest that holds the clock, the arch and the couple from there.
+  - **Its fault:** the string-light strand nearest the camera crosses the frame, and a blurred bulb sits on the main
+    couple and on E04a. C0 is out of frame.
+- **`floor_28`:**
+  - **Where:** from the floor's south-west corner, on a 3.6 m stand just in front of the mezzanine's edge (high
+    enough to see the clock over the −X rail).
+  - **Why:** the brief's view from the door end, compressed onto the floor.
+  - **Why this spot:** it is the only place along that end from which the couple isn't hidden. Lower or further
+    right, the near couples cover them; the scan found none clear with a 2 m crew space.
+  - **Its fault:** W00a comes within 1.5 m of the camera over the clip, inside the 2 m crew space the takes keep. A
+    take from here would move W00a. Neither C0 nor E04a is in frame.
+- **The take's own camera** (`wide_entrance`) hides 44.5% of the main couple at 1720. The take's rule limits each
+  couple's share, not their sum.
+
+### Option 2: tiled keyframes (`scripts/m4/probe_c.py tiles`; config `crowd.probe_c.tiles`)
+
+- **Inputs:** the Blender frame rendered at 2× (2560×1408), with its whole-person and skin ID renders at 1× and 2×,
+  and a flat-lit colour render (`albedo_2x.png`).
+- **Small tiles:** 704 px of the 2× frame, run at 1216 px, so people are 3.5 times their size in the take's key.
+  Every person who fits wholly in one (12 px clear of its inner edges; couples together where they fit) goes to
+  one: 124–129 of 137 on wide_entrance, 85–101 on the others.
+- **Large tiles** (1408 px run at 1216) take the rest and the background.
+- **Composite:** each person is taken whole from their own tile (their matte grown 4 px into the background and
+  feathered 2 px). The large tiles are feathered together over 160 px. Then downscaled to 1×; the 2× is kept.
+- **Per-tile prompts:** each names its people and its couples' roles (a woman leading a man, two men, two women).
+  - **Skin, age and sex:** from the figure library's skin texture (the library has only light and dark brown skins).
+  - **Hair:** the style from the hair proxy, its colour from the flat-lit render.
+  - **Clothes:** colours from the flat-lit render.
+  - **Her line and the Follow's references** go only in her tile.
+- **The map:** the bodies and joined hands at 0.75 or 0.85; the mixed-role couples 0.6 or 0.7; the people round the
+  floor and the hall's landmarks 0.6; the main couple 0.35; the rest 0.9.
+- **Strength in effect:** the map scales the keys' denoise of 0.6, so these are 0.45 and 0.51 on the bodies.
+- **The diagnostic F\*** raised the denoise to 0.88, putting the bodies at an effective 0.75.
+- **Cost:** 90 tiles at about 27 s each (41 s at 0.88), 102 s for the tile with her references.
+
+### The cells (`review/m4_probe_c_cells.jpg`, `m4_probe_c_sheet_<camera>.jpg`, `m4_probe_c_dark_faces_<camera>.jpg`)
+
+- **A, Blender, wide_entrance:** a render. Even fill; smooth skin, knit-like clothes, helmet hair; everything sharp
+  from 2 m to the stage.
+- **B, b_s50p's key at 1720:** a render. A, softened.
+- **C, tiled on wide_entrance (0.75, 0.85):** a render.
+  - At 2× the people are A's, slightly smoother. No seams show.
+  - The clock's numerals are lightly redrawn; it still reads 9:00.
+  - At 0.85 one dark-skinned face is lighter (E02a's follow, below).
+- **D, Blender camera-real:** the room reads as a photograph's room; the people don't.
+  - **The room:** warm haze in the air, halos on the bulbs, dark corners, faces lit from the side by the fittings,
+    the near and far floor out of focus.
+  - **The people:** still game figures (smooth skin and clothes, identical hair), now smaller and dimmer.
+  - **Grain** helps the whole frame read as a camera image at 1×. In the crops it doesn't change what the people
+    are.
+- **E, one pass on D at b_s50p's settings:** a render; near-identical to D.
+- **F, tiled on D (0.75, 0.85):** a render.
+  - The people are D's.
+  - **Light rims** round some people at 2× where each is pasted from their own tile over the large tiles' background
+    (`floor_28`, e.g. the woman in maroon at the centre).
+  - **Lost focus:** FLUX sharpens faces the focus had blurred, losing some of D's depth of field.
+- **F\*, diagnostic, `floor_28`, bodies at an effective 0.75:** still a render, and FLUX begins to change who people
+  are.
+  - W04b's follow becomes a paler, red-haired, smiling woman.
+  - W07a's lead becomes an older, lit man.
+  - The raised hand at W03a's hold starts to fuse.
+
+### The skin check on the stills (`probe_c.py skin`; decisions 50's bars on one frame; `probe_c/skin.json`)
+
+| cell | faces measured | flagged |
+|---|---|---|
+| B | 19 | 0 |
+| C 0.75 | 19 | 0 |
+| C 0.85 | 19 | E02a's follow (+0.81 stops, +6.2 L*) |
+| E balcony_28 | 20 | 0 |
+| F balcony_28 0.75, 0.85 | 20 | 0 |
+| E floor_28 | 27 | 0 |
+| F floor_28 0.75, 0.85 | 27 | 0 |
+| F\* floor_28 | 27 | W04b's follow (+0.86, +9.5) |
+
+**By eye, every dark-skinned face** (13 on wide_entrance, 11 on balcony_28, 18 on floor_28; the dark-faces sheets):
+- **Confirmed lighter:** C 0.85's E02a's follow, a dark-skinned woman a shade lighter.
+- **Under the bar but drifting:** C 0.75's E02a's follow (+0.62, +4), the same direction. F\*'s W07a's lead (+0.66,
+  +5) is a different, lit man.
+- **Unchanged:** the rest.
+- **The flagged light-skinned face, F\*'s W04b's follow:** a different, paler woman. A tone change.
+
+**Her facing at the turn key:** as Blender in every cell. She is at 0.35 without Blender's region pasted back, and
+the Follow's references go in her tile.
+
+**Roles:**
+- **wide_entrance:** C0 (a woman leading a man) and E04a (two men) read in A, B and both C cells.
+- **balcony_28:** E04a is half behind a foreground bulb; C0 is out of frame.
+- **floor_28:** neither is in frame.
+
+### ComfyUI and the machine
+
+- **Before each GPU run:** GPU 291 MiB, 35 GB available, no other project.
+- **ComfyUI** was up 55 min: lowest available RAM 31.7 GB, VRAM peak 32.0 GB, the guard never tripped. Stopped
+  after: 35 GB, GPU 291 MiB.
+- **Blender:** three previews and three probe renders (each about 3.3 min: the scene, the solve, then the renders).
+- **GPU time in all:** about 1 h 15 min.
+
+### For `ai_changes`
+
+- **FLUX.2 [dev] tiled keys, bodies at 0.75 and 0.85** (effective 0.45 and 0.51, people 3.5 times the key's size):
+  - **Layout:** held, and every person in place.
+  - **Look:** kept the render's.
+  - **Skin:** on wide_entrance at 0.85, lightened one dark-skinned woman's face (E02a's follow).
+  - **Focus:** sharpened faces the camera-real shot had defocused.
+- **FLUX.2 tiled keys at an effective 0.75 on the bodies (F\*):**
+  - redrew a light-skinned woman as a different, paler, red-haired woman (W04b's follow);
+  - turned a man in shadow into a different, older, lit man (W07a's lead);
+  - began to fuse a raised hand.
+- **FLUX.2 one pass at b_s50p's settings on the camera-real frames (E):** close to the Blender frame, as on
+  wide_entrance.
+
+### Outputs
+
+- **Blender:**
+  - `renders/m4/crowd/probe_c/<camera>/`: `final_{1x,2x}.png` (+ `_grain` on the camera-real ones),
+    `albedo_2x.png`, `ids_{1x,2x}_*`, `skin_{1x,2x}_*`, `main_1x_*`, `people.json`, the tiles' maps and reports;
+  - `blender_probe.json`, `occlusion.json`, `skin.json`;
+  - `preview/` (the candidate framings).
+  - Regenerate with `M4_TAKE_DIR=take_b4 OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python
+    blender/m4_crowd_take.py -- --render --what probe --samples 96`.
+- **Generated:**
+  - `assets/gen/m4/probe_c/<camera>_onepass_s52.png`;
+  - `<camera>_tiles_b{75,85}[_d88]_s52_{1x,2x}.png` (+ `_grain`);
+  - every tile's input, map and output in `tiles/` (300 MB).
+- **Sheets:** `review/m4_probe_c_cells.jpg`, `review/m4_probe_c_sheet_{wide_entrance,balcony_28,floor_28}.jpg`,
+  `review/m4_probe_c_dark_faces_{...}.jpg`.
+- **Scripts:**
+  - `blender/m4_crowd_take.py`:
+    - the ID renders generalised (`ids_setup`, `render_skin` with sizes, folders, the hall's landmarks' code, one
+      couple alone);
+    - each person's skin texture, hair and clothes meshes;
+    - `render_probe` (`--what probe`, `--probe-preview`).
+  - `scripts/m4/probe_c.py` (occlusion, people, onepass, tiles, grain, skin, sheets) and `scripts/m4/probe_c_util.py`.
+- **Config:** `crowd.probe_c` (cameras, look, tiles, grain); seeds `m4_probe_c` [52].
+- **Prompts:** every key and tile prompt, seed and map, 92 entries in `log/prompts/m4_look.md`.
+
+### Open questions (part C)
+
+57. **Neither option makes the crowd photographic.**
+    - The camera-real shot fixes the room's look, not the people's.
+    - Tiles hold everyone but copy the render up to 0.51 effective. Freed further (0.75 effective), FLUX starts
+      replacing people and their skin tones, even with each person named in the prompt.
+    - What's left from decisions 53:
+      - (3) video in tiles, which wouldn't help: the keys are the limit;
+      - (4) a different video or crowd model;
+      - or accept a camera-real Blender shot with render-like people for the packed wides.
+    - Which does the human want?
+58. **If the camera-real look is kept for any wide,** which framing?
+    - `floor_28` is the brief's view but needs W00a moved for a 2 m crew space.
+    - `balcony_28` has bulbs across the main couple.
+    - The take's own camera hides 44.5% of the couple at the turn.
+59. **The tiled composite's light rims** round pasted people, and FLUX sharpening defocused faces: worth fixing (a
+    wider feather; masking the tiles' maps by the depth of field) only if tiles go on.
