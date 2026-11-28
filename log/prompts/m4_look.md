@@ -6579,3 +6579,678 @@ A photograph taken at a crowded social dance night in a faded old ballroom, with
 ```
 A photograph taken at a crowded social dance night in a faded old ballroom, with a real camera in the hall's own light: real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and brown trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head, in a white top and pale green trousers; following, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark green trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pink top and grey trousers; following, a middle-aged woman with light skin and long brown hair, in a dark teal top and a dark grey skirt; a couple dancing, a man leading a woman: leading, a young man with light skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and dark braids, in a dark grey top and dark grey trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Dd85g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:52:02
+- variant: "E1Dd85g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- denoise: 0.85
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Dd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:53:09
+- variant: "E1Dd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- denoise: 0.92
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Dd85g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:53:58
+- variant: "E1Dd85g36"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g36.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g36.png"
+- denoise: 0.85
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Dd92g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:54:43
+- variant: "E1Dd92g36"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g36.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g36.png"
+- denoise: 0.92
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Pd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:55:32
+- variant: "E1Pd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- denoise: 0.92
+- controls: [["pose", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_pose.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E2g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:56:26
+- variant: "E2g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- init: "empty"
+- denoise: 1.0
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E2g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:57:24
+- variant: "E2g36"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g36.png"
+- init: "empty"
+- denoise: 1.0
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g36.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E1Dd85g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:58:22
+- variant: "E1Dd85g18"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- denoise: 0.85
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E1Dd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T12:59:11
+- variant: "E1Dd92g18"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- denoise: 0.92
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E1Dd85g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:00:00
+- variant: "E1Dd85g36"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g36.png"
+- init: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g36.png"
+- denoise: 0.85
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E1Dd92g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:00:45
+- variant: "E1Dd92g36"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g36.png"
+- init: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g36.png"
+- denoise: 0.92
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E1Pd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:01:35
+- variant: "E1Pd92g18"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- denoise: 0.92
+- controls: [["pose", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/balcony_28/controls/t12_pose.png", "renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E2g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:02:29
+- variant: "E2g18"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- init: "empty"
+- denoise: 1.0
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png", "renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E2g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:03:27
+- variant: "E2g36"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g36.png"
+- init: "empty"
+- denoise: 1.0
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/balcony_28_t12_g36.png", "renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E1Dd85g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:04:25
+- variant: "E1Dd85g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- denoise: 0.85
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E1Dd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:05:16
+- variant: "E1Dd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- denoise: 0.92
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E1Dd85g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:06:05
+- variant: "E1Dd85g36"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g36.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g36.png"
+- denoise: 0.85
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E1Dd92g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:06:50
+- variant: "E1Dd92g36"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g36.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g36.png"
+- denoise: 0.92
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E1Pd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:07:39
+- variant: "E1Pd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- denoise: 0.92
+- controls: [["pose", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t07_pose.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E2g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:08:34
+- variant: "E2g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- init: "empty"
+- denoise: 1.0
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E2g36_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:09:33
+- variant: "E2g36"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 36 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g36.png"
+- init: "empty"
+- denoise: 1.0
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g36.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Hd92g18_st75_s57.png
+
+- job: probe_d2_colour; seed 57; 2026-11-28T13:12:29
+- variant: "E1Hd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18_hall.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18_hall.png"
+- denoise: 0.92
+- denoise_map: "the hall's landmarks at 0.5, 1 elsewhere"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Hd92g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:13:21
+- variant: "E1Hd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18_hall.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18_hall.png"
+- denoise: 0.92
+- denoise_map: "the hall's landmarks at 0.5, 1 elsewhere"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E1Dd92g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:14:10
+- variant: "E1Dd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- denoise: 0.92
+- denoise_map: "none"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t12_E2g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:14:59
+- variant: "E2g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png"
+- init: "empty"
+- denoise: 1.0
+- denoise_map: "none"
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/wide_entrance_t12_g18.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["mixed-role couple", "dark-skinned people"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short grey hair, in a teal top and mustard trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and pale purple trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark pink top and dark grey trousers; following, a middle-aged woman with light skin and long brown hair, in a green top and a grey skirt; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head, in a pale purple top and pale purple trousers; following, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a brown top and blue trousers; following, an older woman with dark brown skin and long grey hair, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a brown top and grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and a pink skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and big curly dark hair, in a dark grey top and dark grey trousers; following, a middle-aged woman with light skin and a dark bob, in a maroon top and maroon trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E1Dd92g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:15:58
+- variant: "E1Dd92g18"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- denoise: 0.92
+- denoise_map: "none"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/balcony_28/t12_E2g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:16:51
+- variant: "E2g18"
+- camera: "balcony_28"
+- frame: 1720
+- tile: 12
+- tile_box_2x: [928, 704, 1632, 1408]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/balcony_28/tiles_b75/in_12.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png"
+- init: "empty"
+- denoise: 1.0
+- denoise_map: "none"
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/balcony_28_t12_g18.png", "renders/m4/crowd/probe_d/balcony_28/controls/t12_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["nearest faces"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a grey top and grey trousers; following, an older woman with light skin and close-cropped hair; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and short dark hair, in a green top and green trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and purple trousers; a couple dancing, a woman leading a man: leading, an older woman with dark brown skin and long grey hair, in a mustard top and orange trousers; following, a middle-aged man with dark brown skin and a shaved head, in a pale green top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a pale mustard top and purple trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark mustard top and dark pink trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and blue trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a white top and white trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a light grey top and white trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and a dark bob, in a pink top and teal trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair, in a dark grey top and dark grey trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark green top and brown trousers; following, a middle-aged woman with light skin and big curly dark hair, in a grey top and pale red trousers. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E1Dd92g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:17:52
+- variant: "E1Dd92g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- init: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- denoise: 0.92
+- denoise_map: "none"
+- controls: [["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/probe_d2/wide_entrance/t07_E2g18_st75_s58.png
+
+- job: probe_d2_colour; seed 58; 2026-11-28T13:18:45
+- variant: "E2g18"
+- camera: "wide_entrance"
+- frame: 1720
+- tile: 7
+- tile_box_2x: [928, 352, 1632, 1056]
+- run_px: 1216
+- colour_source: "assets/gen/m4/probe_c/tiles/wide_entrance/tiles_b75/in_07.png (final_2x's tile) Gaussian sigma 18 px"
+- colour_image: "renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png"
+- init: "empty"
+- denoise: 1.0
+- denoise_map: "none"
+- controls: [["tile (the blurred colour)", 0.75], ["depth", 0.75]]
+- control_images: ["renders/m4/crowd/probe_d2/blur/wide_entrance_t07_g18.png", "renders/m4/crowd/probe_d/wide_entrance/controls/t07_depth.png"]
+- controlnet: "FLUX.2-dev-Fun-Controlnet-Union-2602.safetensors"
+- refs: []
+- why: ["far group"]
+
+```
+A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: a couple dancing, two women, one leading the other: leading, a middle-aged woman with dark brown skin and brown hair tied back; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and a dark grey skirt; a couple dancing, two men, one leading the other: leading, a middle-aged man with dark brown skin and a shaved head; following, a middle-aged man with light skin and short brown hair, in a grey top and red trousers; a couple dancing, a man leading a woman: leading, a young man with light skin and short brown hair; following, a middle-aged woman with dark brown skin and brown hair tied back, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair; following, an older woman with dark brown skin and long grey hair, in a dark purple top and dark purple trousers; a couple dancing, two men, one leading the other: leading, an older man with dark brown skin and a shaved head; following, an older man with light skin and big curly dark hair, in a orange top and brown trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a light grey top and light grey trousers; following, a middle-aged woman with light skin and a dark bob, in a blue top and a blue skirt; a couple dancing, a man leading a woman: leading, a middle-aged man with dark brown skin and a shaved head, in a pale blue top and pale blue trousers; following, a middle-aged woman with dark brown skin and brown hair tied back; a couple dancing, two women, one leading the other: leading, an older woman with dark brown skin and long grey hair, in a brown top and pale purple trousers; following, an older woman with dark brown skin and long grey hair, in a pink top and pink trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a dark grey top and dark grey trousers; following, a middle-aged woman with dark brown skin and brown hair tied back, in a purple top and pale green trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and short dark hair, in a green top and grey trousers; following, an older woman with light skin and a dark bob, in a dark grey top and dark mustard trousers; a couple dancing, a man leading a woman: leading, an older man with dark brown skin and a shaved head, in a blue top and green trousers; following, an older woman with light skin and close-cropped hair, in a grey top and a light grey skirt; a couple dancing, a man leading a woman: leading, an older man with light skin and short dark hair, in a dark teal top and dark mustard trousers; following, a middle-aged woman with light skin and a dark bob, in a dark grey top and a dark grey skirt; a couple dancing, two women, one leading the other: leading, a middle-aged woman with light skin and a dark bob, in a dark green top and dark green trousers; following, a middle-aged woman with light skin and a grey bob, in a dark grey top and dark grey trousers; a couple dancing, a man leading a woman: leading, a middle-aged man with light skin and short brown hair, in a dark grey top and dark pink trousers; following, an older woman with light skin and big curly dark hair, in a blue top and grey trousers; a couple dancing, a man leading a woman: leading, an older man with light skin and big curly dark hair, in a pink top and dark grey trousers; following, a middle-aged woman with light skin and dark braids, in a blue top and teal trousers; an older woman with light skin and a dark bob, in a dark grey top and brown trousers, dancing. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

@@ -32,7 +32,8 @@ CFG = LK.CFG
 TK = CFG["crowd"]["take"]
 QD = CFG["crowd"]["probe_d"]
 PDd = ROOT / "renders" / "m4" / "crowd" / "probe_d"
-GEN = LK.GEN / "probe_d"
+GEN = LK.GEN / __import__("os").environ.get("PROBE_D_GEN", "probe_d")       # (part D2: probe_d2)
+OUTD = ROOT / "renders" / "m4" / "crowd" / __import__("os").environ.get("PROBE_D_GEN", "probe_d")   # its measures
 SEEDS = json.loads((ROOT / "config" / "seeds.json").read_text())["m4_probe_d"]
 FR = PC.FR
 
@@ -386,7 +387,8 @@ def job_measure(a):
                     "skin_flagged": [r["who"] for r in faces if r.get("flag")]}
         print(f"{key}: {res[key]['within_4px']}/{len(people)} within 4 px, {res[key]['within_8px']} within 8, "
               f"edge {res[key]['median_edge_px']}, skin flagged {res[key]['skin_flagged']}")
-    (PDd / "measure.json").write_text(json.dumps(res, indent=1))
+    OUTD.mkdir(parents=True, exist_ok=True)
+    (OUTD / "measure.json").write_text(json.dumps(res, indent=1))
 
 
 def job_people(a):
@@ -459,7 +461,8 @@ def job_people(a):
         res[key] = {"people": people, "checked": len(people), "in_place": sum(r["in_place"] for r in people),
                     "detections": len(dets), "extra": extra}
         print(f"{key}: {res[key]['in_place']}/{len(people)} in place (IoU>=0.5, joints<=15%), {extra} extra people")
-    (PDd / ("people_baseline.json" if __import__("os").environ.get("PROBE_D_BASELINE") else "people.json")).write_text(json.dumps(res, indent=1))
+    OUTD.mkdir(parents=True, exist_ok=True)
+    (OUTD / ("people_baseline.json" if __import__("os").environ.get("PROBE_D_BASELINE") else "people.json")).write_text(json.dumps(res, indent=1))
 
 
 def job_sheets(a):
@@ -469,7 +472,7 @@ def job_sheets(a):
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 28)
     fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
-    MR = json.loads((PDd / "measure.json").read_text()) if (PDd / "measure.json").exists() else {}
+    MR = json.loads((OUTD / "measure.json").read_text()) if (OUTD / "measure.json").exists() else {}
     for name, rows in tiles().items():
         crops = []
         for row in rows:

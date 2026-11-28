@@ -1427,6 +1427,17 @@
       "prompt": "A photograph taken at a crowded social dance night in a faded old ballroom, with a real camera in the hall's own light: real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: {people}. {her}{look} {guardrails}",
       "_strength": "the pack's README and the model card: 0.65-0.80 for control; started at 0.75 (the node's default)",
       "people_min_px": 120
+    },
+    "probe_d2": {
+      "_what": "part D2 (decisions 58): part D's controlled FLUX.2 with colour tied to place: the 2x Blender tile (final_2x's tile) blurred (Gaussian sigma px at the run size 1216: 18 and 36, about 1.5% and 3%) as the init latent at high denoise (E1) or as the union model's tile-mode control from empty noise (E2), under part D's depth (or pose then depth); scripts/m4/probe_d2.py",
+      "sigmas": [
+        18,
+        36
+      ],
+      "tile_strength": 0.75,
+      "prompt": "A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In this part of the picture: {people}. {her}{look} {guardrails}",
+      "hall_map": 0.5,
+      "_hall": "E1H, a diagnostic beyond the brief (the hall failed in every E variant): the hall's landmarks (part C's ID landmark code) sharp from the Blender tile in the init and held at hall_map in a denoise map (effective 0.46 at denoise 0.92)"
     }
   }
 }

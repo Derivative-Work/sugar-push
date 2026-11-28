@@ -1288,3 +1288,22 @@ Production log 52.
     1736, as part D's brief.
   - **If not:** the human chooses between per-person generation (regional prompts, or one-person tiles) and decisions
     56's option 1.
+
+## 59. 2026-11-28 — The blurred colour source works where it can be read; part D3 fixes the source, inside part D's three hours (agent, from production log 53; for the M4 gate)
+
+Production log 53.
+- **Under depth control, a blurred Blender tile as the init at 0.92 gives:**
+  - a dim, warm photograph;
+  - the near dancers as themselves;
+  - with the landmarks held (E1H), the screen.
+- **What still fails:** the hazed balcony view, the far rows and the room are recast, because the source there is a
+  brown wash.
+- **Part D3, about 45 GPU minutes** (part D and D2 used about 2 h 10 of the 3 h box):
+  - **A clean colour source:** the same camera rendered without haze or defocus, each person's face and skin painted
+    with their own tone from the skin ID render, then blurred.
+  - **The hall:** E1H's held landmarks on every tile that has them.
+  - **The far rows:** rendered closer up (a 4× region), so far heads are big enough to keep their colour.
+  - **balcony_28's haze and defocus** go back after generation, from Blender's depth, if the stills pass.
+  - **If the tiles pass:** a full key for wide_entrance, and the identity probe at 1736.
+  - **If not:** the human chooses between per-person generation and decisions 56's option 1. Option 1 now has a
+    third choice beside it: this method on the near and middle floor only, with the far rows soft or render-like.

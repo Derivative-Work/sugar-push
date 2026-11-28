@@ -3036,3 +3036,143 @@ Her tile: (a) not her; (b) a render pasted into a photograph.
 63. **Her, in any generated wide,** needs her own handling. Under the control with her references the model draws
     another woman, and pasting part C's render-like couple into a photograph doesn't match. A photographic her would
     need the same per-person binding.
+
+## Packed floor, part D2 (decisions 58: part D's controlled FLUX.2 with colour tied to place)
+
+Frame 1720. Three of part D's tiles: `wide_entrance` t12 (the mixed-role and dark-skinned tile, with the screen and
+arch), `balcony_28` t12 (the nearest faces) and `wide_entrance` t07 (the far group). `scripts/m4/probe_d2.py`; config
+`crowd.probe_d2`; seeds `m4_probe_d2` [57, 58].
+
+**Plainly: no variant passes, so there is no full key and no 1736 probe.** The blurred colour does three things:
+- **It ties tone, sex, hair and clothes to place for the near, well-lit people on `wide_entrance`:**
+  - the older dark-skinned man in teal with grey hair;
+  - the dark-skinned woman with her hair tied back, in a grey top and lilac trousers;
+  - the dark-skinned man in a dark top nearest the camera.
+  Each stands where Blender has them, in the same tone and clothes, in every E variant and both seeds.
+- **It brings back the hall's light,** with no return of the render's CG look:
+  - E1 at denoise 0.92 matches the Blender tile's brightness (median L* 17.1 against 15.5 on `wide_entrance` t12;
+    part D's D2 was 23.9);
+  - warm (b* 18 against 18);
+  - it reads as a dim, warm photograph lit by string lights and sconces.
+- **It doesn't hold the far crowd, the hazy balcony, or the hall:**
+  - **On `wide_entrance`** the far rows' heads become string lights and wall (the blurred arch bulbs and screen read
+    as a field of bulbs). Where far people are drawn, light-skinned faces appear where Blender's are dark (W09a's
+    lead, W10a, E10a's lead).
+  - **On `balcony_28`** the camera-real haze and dark make the colour source a brown wash. About half the
+    dark-skinned dancers still come out light-skinned: W05a's lead, W06b's follow and lead, W09a's lead and W10a's
+    lead in most outputs.
+  - **The screen and the arch** are replaced by windows, curtains and chandeliers in every briefed variant.
+  - **One diagnostic beyond the brief (E1H),** with the landmarks held, keeps the screen and the arch's bulb columns.
+
+### The colour source and the variants
+
+**Source:** each tile's input from part C (final_2x cropped and scaled to the 1216 px run size; final_2x for both
+cameras, as briefed), with a Gaussian blur of σ 18 and 36 px (1.5% and 3% of the run size). Saved as
+`renders/m4/crowd/probe_d2/blur/<camera>_t<NN>_g{18,36}.png`.
+
+**E1** (the blurred tile as the init latent, no map; part D's depth control at 0.75, or pose then depth):
+- depth: denoise 0.85 and 0.92 × σ 18 and 36;
+- pose with depth: denoise 0.92, σ 18.
+
+**E2** (empty noise; the blurred tile as a second control image, the union model's tile mode, at 0.75, chained with
+depth at 0.75): σ 18 and 36.
+
+**E1H** (the diagnostic): E1 depth at 0.92, σ 18, with the hall's landmarks taken sharp from the Blender tile in the
+init and held at 0.5 in a denoise map (`crowd.probe_d2.hall_map`), which is 0.46 in effect.
+
+**Prompt:** part D's, the light as the hall's own: "A photograph taken without flash at a crowded social dance night in
+a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep
+soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin…", then part D's
+per-person list, the room's line and the guardrails.
+
+**Runs:**
+- Round one: all seven variants, seed 57, on the three tiles.
+- Round two: seed 58 for E1 (depth, 0.92, σ 18) and E2 (σ 18) on the three tiles, and E1H on `wide_entrance` t12 at
+  both seeds.
+- 29 runs in all, each verbatim in `log/prompts/m4_look.md`.
+- ComfyUI up 29 min: lowest available RAM 18.4 GB, VRAM peak 31.9 GB, the guard never tripped.
+
+### Results
+
+| | `wide_entrance` t12 | `balcony_28` t12 | `wide_entrance` t07 (far) |
+|---|---|---|---|
+| **In place** (Blender tile's own: 17 / 16 / 17) | E1 0.92: 14–18/53; E2: 19–21; E1 pose: 23; E1H: 14–16; part D D4: 22–30 | E1 0.92: 24–25/43; E2: 26–28; part D: 27–32 | E1 0.92: 15–16/52; E2: 16–21; part D: 19–24 |
+| **Skin flags, all faces** | 25–32 of 39 (part D 26–29) | E1 0.85: 7–10 of 30; E1 0.92: 14–19; E2: 20–22 (part D 23–26) | 20–28 of 39 (part D 25–32) |
+| **Light: median L*, b*** (Blender 15.5, 17.7 / 21.9, 21.3 / 12.9, 13.8) | E1 0.92: 17.1, 18.3; E1H: 14.0, 17.6; E2: 9.0, 10.8 (part D D2: 23.9, 25.8) | E1 0.92: 21.7, 26.9; E2: 17.9, 23.7 (D2: 26.2, 28.7) | E1 0.92: 13.9, 18.2; E2: 8.0, 10.9 (D2: 21.2, 23.5) |
+
+**Placement:**
+- E1 at 0.85 is soft, like a defocused photograph, and the detector misses people in it.
+- E1 at 0.92 and E2 are about part D's level.
+- On `wide_entrance` t12 the far rows are missing (bulbs).
+
+**The skin check's counts mislead here:**
+- **On `wide_entrance` t12** most of the flagged dark faces are far heads replaced by bulbs and wall.
+- **On `balcony_28`** the Blender faces are all much the same brown in the haze, so the check is weak there. By eye
+  about half the dark-skinned dancers come out light (`review/m4_probe_d2_balcony_28_t12_dark.jpg`).
+
+**By eye on every dark-skinned face** (`review/m4_probe_d2_<camera>_t<NN>_dark.jpg`, Blender | part D D4 | each
+output):
+- **`wide_entrance` near rows** (E01a, E02a's follow and lead, E03a, E04a): kept dark-skinned in E1 0.92, E1H and E2
+  at both seeds.
+- **The far rows** (C3, E07a to E13a, W09a to W13b): mostly bulbs or wall. Where faces are drawn, several are light
+  (W09a's lead, W10a's follow, E10a's lead).
+- **`balcony_28`:**
+  - kept: W05a's follow, W07a's follow and lead, W09b's lead (most outputs);
+  - lightened: W05a's lead, W06b's follow and lead, W09a's lead, W10a's lead.
+
+**Who they are and the roles:**
+- **Near on `wide_entrance`:** sex, hair, clothes and tone as Blender. E04a reads as two men in the near outputs.
+- **Elsewhere:** recast as in part D.
+
+**The hall:**
+- **Every briefed variant** replaces the screen and the arch on `wide_entrance` t12 with a wall of windows, curtains,
+  sconces and a chandelier, and strings of bulbs across the far floor.
+- **E1H keeps the screen and the arch's bulb columns where they belong,** with the far crowd under them. The clock
+  isn't in these tiles.
+
+**The look:**
+- **E1 at 0.92, E2 and E1H** read as dim, warm photographs. The render's CG look doesn't come back.
+- **E1 at 0.85** is a soft, smeared photograph.
+- **Against part D's same tiles,** the faces are fewer and softer in the dark, and the light is the hall's, not an
+  event photographer's.
+
+**Her and hands:**
+- Her tile wasn't in this round.
+- Plain hands in the crops checked, no objects.
+
+### For `ai_changes`
+
+- **FLUX.2 [dev] under the Fun ControlNet Union with a blurred Blender tile as the init at denoise 0.92 (E1),** or as
+  a tile-mode control (E2):
+  - kept the near, well-lit dancers' tone, hair and clothes in place on `wide_entrance`;
+  - drew the hall's dim, warm light;
+  - replaced the far dancers' heads with strings of bulbs, and the screen and arch with another hall's wall;
+  - on the hazy `balcony_28` tiles, still lightened about half the dark-skinned dancers.
+- **With the landmarks held in the init and a map (E1H):** kept the screen and the arch's bulb columns; the far crowd
+  under them was redrawn with light-skinned faces where Blender's are dark.
+
+### Outputs
+
+- **Tiles:** `assets/gen/m4/probe_d2/<camera>/t<NN>_<variant>_st75_s{57,58}.png` (29, 50 MB).
+- **Colour sources:** `renders/m4/crowd/probe_d2/blur/`, including E1H's init and map.
+- **Measures:** `renders/m4/crowd/probe_d2/measure.json`, `people.json`, `light.json`.
+- **Sheets, each under 1 MB:**
+  - `review/m4_probe_d2_<camera>_t<NN>.jpg`: Blender, the two colour sources, part D's D2 and D4 at seed 55, and every
+    output with its placement, skin flags and L*;
+  - `review/m4_probe_d2_<camera>_t<NN>_dark.jpg`: every dark-skinned face, Blender | part D D4 | each output.
+- **Scripts:**
+  - `scripts/m4/probe_d2.py` (blur, gen, light, sheets);
+  - `scripts/m4/probe_d.py`'s measures, now reading and writing another run's folders (`PROBE_D_GEN`).
+- **Config:** `crowd.probe_d2`; seeds `m4_probe_d2` [57, 58].
+
+### Open questions (part D2)
+
+64. **Colour tied to place works where the colour is legible:** near, lit dancers on `wide_entrance`. It fails where
+    the source is dim, hazy or far, which is most of a packed wide.
+    - A clearer colour source than final_2x might carry the tone into the haze and the far rows: the flat-lit render
+      (`albedo_2x`) graded to the hall's light, or the skin ID render's tones.
+    - Holding the landmarks (E1H) keeps the hall.
+    - Both together are untested. Worth one more short round before the human decides between per-person generation
+      and decisions 56's option 1?
+65. **The far rows turning into strings of bulbs** comes from the blurred arch and screen. With the landmarks held
+    (E1H) the far crowd is drawn, but recast. The far third would still need its own colour source.

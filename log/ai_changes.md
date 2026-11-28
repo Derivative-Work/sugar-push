@@ -190,3 +190,14 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - **Pose alone (0.75)** was ignored: its own crowd in closed embraces and its own framing. At 1.0 it was followed on
     one balcony tile.
   - **With the Follow's references** it drew a different woman at her place (not pasted in large, as in C2).
+
+## 18. 2026-11-28 — M4: the packed floor, FLUX.2 under depth from a blurred colour source (production log 53)
+
+- **FLUX.2 [dev] under the Fun ControlNet Union with a blurred Blender tile as the init at denoise 0.92 (E1),** or as
+  a tile-mode control (E2):
+  - kept the near, well-lit dancers' tone, hair and clothes in place on `wide_entrance`;
+  - drew the hall's dim, warm light;
+  - replaced the far dancers' heads with strings of bulbs, and the screen and arch with another hall's wall;
+  - on the hazy `balcony_28` tiles, still lightened about half the dark-skinned dancers.
+- **With the landmarks held in the init and a map (E1H):** kept the screen and the arch's bulb columns; the far crowd
+  under them was redrawn with light-skinned faces where Blender's are dark.
