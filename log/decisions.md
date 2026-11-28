@@ -1241,3 +1241,32 @@ Production log 51.
      - **Recommended:** time-boxed, with 1 as the fallback.
   3. **The model's own crowd round a controlled main couple:** photographic, but the crowd won't dance West Coast
      Swing, and the roles and skin tones would be out of control. Not recommended.
+
+## 57. 2026-11-28 — Part D: FLUX.2 under the Fun ControlNet Union on the tiles (agent, from human interventions 30; for the M4 gate)
+
+- **No native support:** ComfyUI v0.42.1 has native Fun ControlNets for Qwen-Image, Z-Image and Wan, not for FLUX.2.
+- **Of the two community node packs, the smaller one is chosen:**
+  - **Which:** `bryanmcguire/comfyui-flux2fun-controlnet`, pinned at commit bb99208 (2026-08-29): 1,173 lines of
+    Python, no dependencies beyond ComfyUI.
+  - **Read in quarantine before install:**
+    - no network, shell, eval or pickle calls;
+    - the weights load through `comfy.utils.load_torch_file` (safetensors);
+    - it patches `Flux.forward_orig` only while one of its own sampling runs lasts, restores it after, and refuses to
+      patch if ComfyUI's signature has drifted.
+  - **Not chosen:** `Damkohler/JLC-Flux2-ControlNet` is about 11,000 lines with front-end scripts, too much to read for a
+    test.
+- **The weights:** `alibaba-pai/FLUX.2-dev-Fun-Controlnet-Union`, the 2602 checkpoint (8.2 GB, the later of the two),
+  into `~/ComfyUI/models/controlnet/`. The licence is non-commercial, as FLUX.2 [dev]'s is (decisions 2: the video is
+  CC BY-NC-SA).
+- **Part D:** stills on part C's tiles, `wide_entrance` and `balcony_28` at 2×:
+  - drawn from empty noise under depth, edges and pose from the Blender build;
+  - the per-person prompts;
+  - the main couple and the room's landmarks handled as the builder finds safest.
+
+  Judged by:
+  - does it read as a photograph?
+  - is every person in place and themselves, and are the roles kept?
+  - skin, by the check and by eye on every dark-skinned face;
+  - her facing, and plain hands.
+
+  About half a day; the camera-real Blender wide is the fallback.

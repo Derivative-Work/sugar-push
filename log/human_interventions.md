@@ -444,3 +444,11 @@ Append-only. Every human action: when, what, and why.
 - **Read as:** go ahead with decisions 53's recommendation: options 1 (the shot filmed as a real camera would) and 2
   (keyframes made in tiles), tested as stills at the turn key beside b_s50p before any video.
 - **Done by the agent:** decisions 54; the stills test (part C) briefed to the look test's builder.
+
+## 30. 2026-11-28 — Try the structure-controlled FLUX.2
+
+- **Note** (verbatim): "Yes, try option 2"
+- **Read as:** decisions 56's option 2: FLUX.2 [dev] drawing from noise under the Fun ControlNet Union (depth, edges and
+  pose from the Blender build). This allows the community node pack and the checkpoint to be installed in the shared
+  `~/ComfyUI`, the pack's code read first; stills on part C's tiles, the camera-real Blender wide as the fallback.
+- **Done by the agent:** decisions 57; the node pack read and installed; part D briefed to the look test's builder.
