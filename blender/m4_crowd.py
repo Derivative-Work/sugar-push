@@ -8,7 +8,9 @@ scripts/m4/crowd_layout.py (renders/m4/crowd/layout.json), rendered as stills th
   mirrored). Each dancer is dressed per the casting (crowd_layout.fit): "lbs", the person's meshes on the copied rig
   by blender/m4_stage.py's transfer (same-sex skeleton, every bone within roles.lbs_tol), or "retarget", the person's
   own rig and meshes posed from the copy (Retarget: no mesh stretched; human interventions 27, a man following can't
-  wear a woman's rig). Clothes re-tinted where a person repeats. The 2026 clones all by transfer (config staged).
+  wear a woman's rig; decisions 45: scaled uniformly to a plausible height near the rig's). Clothes re-tinted by
+  outfit (Outfits: the class's outfits count as worn). The 2026 clones, the class's included (all but the Follow),
+  retargeted onto the donors' own bodies at one build each (crowd.clone_heights; config staged).
 - The perimeter: config/ballroom.json's people, with fig 44 (Lead 2's figure, at table S1) swapped out for this test,
   and in 2015 more people at the tables, at the bar, waiting at the floor's edge and along the mezzanine rail
   (config/m4_look.json crowd.perimeter), thinned by year.
@@ -189,25 +191,28 @@ class Retarget:
         self.items = []
         self.prop = D.cfg_load()["body"]["arm_proportions"]
 
-    def add(self, fig, rig_s, parent, tag, tint=0.0):
+    def add(self, fig, rig_s, parent, tag, scale=1.0, height=None, wardrobe=None, face_of=None, tint=0.0):
+        """fig's own rig and meshes (a local copy, arms corrected as in the dance), scaled uniformly by `scale`
+        (decisions 45: a plausible height), to be posed from rig_s. wardrobe with face_of: the meshes made by
+        Wardrobe.dress instead (the clone follows: the follow donor's body with the lead donor's head)."""
         if fig not in self.lib:
             self.lib.update(DB.link_people([fig]))
         coll, rig = DB.local_copy(self.lib[fig], tag, parent)
         DB.scale_arms(rig, DB.Body(rig), self.prop)
-        rig.matrix_world = rig_s.matrix_world.copy()
+        H = rig.data.bones[CL_bone(rig, "Head")].tail_local.z + 0.02
+        if height is not None:
+            scale = height / H
+        rig.matrix_world = rig_s.matrix_world @ Matrix.Scale(scale, 4)
         for pb in rig.pose.bones:
             pb.location = (0, 0, 0)
             pb.rotation_mode = "QUATERNION"
             pb.rotation_quaternion = (1, 0, 0, 0)
-        if tint:
-            for o in coll.objects:
-                if o.type == "MESH" and STG.is_clothes(o):
-                    for sl in o.material_slots:
-                        if sl.material is not None:
-                            m = STG.tinted(sl.material, tint)
-                            sl.link = "OBJECT"
-                            sl.material = m
-        self.items.append({"rig_s": rig_s, "rig": rig, "coll": coll, "tag": tag})
+        if wardrobe is not None:
+            for o in [o for o in coll.objects if o.type == "MESH"]:
+                bpy.data.objects.remove(o)
+            wardrobe.dress(fig, rig, coll, tag, tint=tint, face_of=face_of)
+        self.items.append({"rig_s": rig_s, "rig": rig, "coll": coll, "tag": tag, "scale": scale,
+                           "height_m": round(H * scale, 3)})
         return coll, rig
 
     def solve(self):
@@ -228,9 +233,10 @@ class Retarget:
                     Rs0 = rs.data.bones[b.name].matrix_local.to_3x3().normalized()
                     Rp = Rs @ Rs0.transposed() @ b.matrix_local.to_3x3().normalized()
                     if b.name == hips:
+                        # (the person's armature space is the copy's scaled by 1 / scale: same origin and turn)
                         h = pbs.head
                         k = b.head_local.z / max(1e-6, rs.data.bones[b.name].head_local.z)
-                        loc = Vector((h.x, h.y, h.z * k))
+                        loc = Vector((h.x / it["scale"], h.y / it["scale"], h.z * k))
                     else:
                         loc = pbp.head.copy()
                     pbp.matrix = Matrix.LocRotScale(loc, Rp.to_quaternion(), Vector(pbp.scale))
@@ -240,7 +246,7 @@ class Retarget:
             rs, rp = it["rig_s"], it["rig"]
             dz = foot_low(rs) - foot_low(rp)
             pb = rp.pose.bones[hips]
-            pb.matrix = Matrix.Translation((0, 0, dz)) @ pb.matrix
+            pb.matrix = Matrix.Translation((0, 0, dz / it["scale"])) @ pb.matrix
             it["foot_dz_m"] = round(dz, 3)
         vl.update()
         # the wrists to the copy's wrists
@@ -251,7 +257,7 @@ class Retarget:
                 ua, fa, ha = (CL_bone(rp, side + n) for n in ("Arm", "ForeArm", "Hand"))
                 P = rp.pose.bones
                 S, E, Wr = P[ua].head.copy(), P[fa].head.copy(), P[ha].head.copy()
-                T = rs.pose.bones[ha].head.copy()
+                T = rs.pose.bones[ha].head.copy() / it["scale"]
                 a, b_ = (E - S).length, (Wr - E).length
                 dt = min(max((T - S).length, abs(a - b_) + 1e-4), a + b_ - 1e-4)
                 n = (E - S).cross(Wr - E)
@@ -274,7 +280,48 @@ class Retarget:
             vl.update()
         for it, side, T, mats in plans:
             ha = mats[2][0]
-            it.setdefault("wrist_err_cm", {})[side] = round((it["rig"].pose.bones[ha].head - T).length * 100, 2)
+            it.setdefault("wrist_err_cm", {})[side] = round((it["rig"].pose.bones[ha].head - T).length * it["scale"] * 100, 2)
+
+
+class Outfits:
+    """Clothes re-tinted by outfit, not only by person (decisions 45: the green-striped top on several library
+    people): the first wearer of an outfit on the floor keeps its colour (the class's outfits counted as worn), every
+    later wearer gets the next hue turn in crowd.outfit_hues."""
+
+    def __init__(self):
+        self.n = {}
+
+    @staticmethod
+    def key(o):
+        n = o.name.split("Human.", 1)[-1]
+        return n.split(".")[0]
+
+    def worn(self, objs):
+        for o in objs:
+            if o.type == "MESH" and STG.is_clothes(o):
+                self.n[self.key(o)] = self.n.get(self.key(o), 0) + 1
+
+    def tint(self, objs):
+        """Turn the clothes of objs (one dancer's meshes) to their outfit's next hue; returns the turns used."""
+        out = []
+        for o in objs:
+            if o.type != "MESH" or not STG.is_clothes(o):
+                continue
+            k = self.key(o)
+            i = self.n.get(k, 0)
+            self.n[k] = i + 1
+            if i == 0:
+                out.append((k, 0.0))
+                continue
+            hues = CR["outfit_hues"]
+            h = hues[(i - 1) % len(hues)]
+            for sl in o.material_slots:
+                if sl.material is not None:
+                    base = sl.material
+                    sl.link = "OBJECT"
+                    sl.material = STG.tinted(base, h)
+            out.append((k, h))
+        return out
 
 
 def CL_bone(rig, key):
@@ -310,7 +357,7 @@ def rig_kp(rig):
 def closeups(sc, out, couples, rigs, colls, ids, samples):
     """Each mixed-role couple close: two three-quarter views (each dancer's front once), everyone else hidden."""
     made = {}
-    hide_all = list(colls.values())
+    hide_all = list(colls.values()) + [BR.C["people"]]     # the hall's people too: one stood in front of a close view
     for s in couples:
         if s["id"] not in ids:
             continue
@@ -374,8 +421,20 @@ def perimeter(view, layout, used_figs):
     lib = None
     for j, (kind, loc, look) in enumerate(chosen):
         # a figure whose floor copies are all far from this spot
-        cands = [f for f in pool if len(used_figs.get(f, [])) < P["max_total"] and all(
-            math.hypot(loc[0] - x, loc[1] - y) >= CR["repeat_apart_m"] for (x, y) in used_figs.get(f, []))]
+        def apart(f):
+            if len(used_figs.get(f, [])) >= P["max_total"]:
+                return False
+            if any(math.hypot(loc[0] - x, loc[1] - y) < CR["repeat_apart_m"] for (x, y) in used_figs.get(f, [])):
+                return False
+            # and apart in every repeat camera where both are big enough to tell (crowd_layout.screen_xy)
+            pts = [(loc[0], loc[1], 1.0)] + [(x, y, 1.3) for (x, y) in used_figs.get(f, [])]
+            if len(pts) > 1:
+                for cname, (px, inside) in CL.screen_xy(pts).items():
+                    if inside[0] and any(inside[1:][q] and np.linalg.norm(px[0] - px[1 + q]) < CR["repeat_tiers"][0][1] * CR["size"][0]
+                                         for q in range(len(pts) - 1)):
+                        return False
+            return True
+        cands = [f for f in pool if apart(f)]
         if not cands:
             continue                  # a spot left empty rather than a figure past its uses
         fig = min(cands, key=lambda f_: (len(used_figs.get(f_, [])), pool.index(f_)))
@@ -432,41 +491,74 @@ def main():
     clones = V.get("clones", False)
     couples = [] if V["social"] == "none" else L["views"]["2025" if a.view == "2025" else "2015"]["couples"]
     rigs, colls, dancers = {}, {}, []
+    outf = Outfits()
+    for d_ in fl.dancers.values():
+        outf.worn(d_.coll.objects)                     # the class's outfits count as worn
+    CH = CR["clone_heights"]
     for s in couples:
         T = slot_matrix(s)
         for role, src in zip(("lead", "follow"), s["src"]):
             tag = f"crowd_{s['id']}_{role}"
-            method = "lbs" if clones else s[f"{role}_method"]
+            method = "retarget" if clones else s[f"{role}_method"]
             sub = bpy.data.collections.new(tag)
             (coll if method == "lbs" else src_coll).children.link(sub)
             rig = copy_rig(fl.dancers[src].rig, sub, f"{tag}_rig", T, s["src_frame"])
             row = {"id": s["id"], "role": role, "src": src, "method": method}
             if clones:
+                # decisions 45: every clone the donors' own body, one build (crowd.clone_heights)
                 fig = ST["lead_donor"] if role == "lead" else ST["follow_donor"]
-                tint = 0.0 if role == "lead" else ST.get("follow_tint") or 0.0
                 face = ST["lead_donor"] if (role == "follow" and ST["follow_face"] == "lead") else None
-                wr.dress(fig, rig, sub, tag, tint=tint, face_of=face)
-                rigs[(s["id"], role)], colls[(s["id"], role)] = rig, sub
+                tint = 0.0 if role == "lead" else ST.get("follow_tint") or 0.0
+                c_p, r_p = rt.add(fig, rig, coll, f"{tag}_clone", height=CH[role],
+                                  wardrobe=wr if (face or tint) else None, face_of=face, tint=tint)
+                rigs[(s["id"], role)], colls[(s["id"], role)] = r_p, c_p
                 row["fig"] = fig
+                row["item"] = rt.items[-1]
             elif method == "lbs":
-                wr.dress(s[f"{role}_fig"], rig, sub, tag, tint=s[f"{role}_tint"])
+                wr.dress(s[f"{role}_fig"], rig, sub, tag)
+                row["outfit_hues"] = outf.tint(list(sub.objects))
                 rigs[(s["id"], role)], colls[(s["id"], role)] = rig, sub
             else:
-                c_p, r_p = rt.add(s[f"{role}_fig"], rig, coll, f"{tag}_own", tint=s[f"{role}_tint"])
+                c_p, r_p = rt.add(s[f"{role}_fig"], rig, coll, f"{tag}_own", scale=s[f"{role}_scale"])
+                row["outfit_hues"] = outf.tint(list(c_p.objects))
                 rigs[(s["id"], role)], colls[(s["id"], role)] = r_p, c_p
                 row["item"] = rt.items[-1]
             if not clones:
                 row.update({"fig": s[f"{role}_fig"], "rig_fig": s[f"{role}_rig_fig"], "fit": s[f"{role}_fit"]})
                 used_figs.setdefault(s[f"{role}_fig"], []).append((s["cx"], s["cy"]))
             dancers.append(row)
+    # the class as clones too (every dancer but the Follow), on the donors' own bodies
+    body_rig = {n: d_.rig for n, d_ in fl.dancers.items()}
+    if clones:
+        for n, d_ in fl.dancers.items():
+            if n == fl.plan.main_follow:
+                continue
+            role = "follow" if d_.track.role == "follow" else "lead"
+            for o in d_.coll.objects:
+                if o.type == "MESH":
+                    o.hide_render = True
+            fig = ST["lead_donor"] if role == "lead" else ST["follow_donor"]
+            face = ST["lead_donor"] if (role == "follow" and ST["follow_face"] == "lead") else None
+            tint = 0.0 if role == "lead" else ST.get("follow_tint") or 0.0
+            c_p, r_p = rt.add(fig, d_.rig, coll, f"clone_{n}", height=CH[role],
+                              wardrobe=wr if (face or tint) else None, face_of=face, tint=tint)
+            body_rig[n] = r_p
+            colls[("classclone", n)] = c_p
+            dancers.append({"id": "class", "role": role, "src": n, "method": "retarget", "fig": fig,
+                            "item": rt.items[-1]})
+    sc.frame_set(F)                                    # the class's rigs at the frame, for the clones' poses
     rt.solve()
     for row in dancers:
         it = row.pop("item", None)
         if it is not None:
             row["wrist_err_cm"], row["foot_dz_m"] = it.get("wrist_err_cm"), it.get("foot_dz_m")
+            row["scale"], row["height_m"] = round(it["scale"], 4), it["height_m"]
     t3 = time.time()
-    if clones:
-        STG.stage_clones({"S": {"couple": [fl.plan.main_follow]}, "hidden": [], "info": info}, ST["follow_face"])
+    # the hall's scale person swapped in at table S1 counts as a use of that figure
+    for p in BR.CFG["people"]["list"]:
+        if p["who"] == CR["perimeter"]["swap_44"] and "table" in p:
+            loc_ = BR.SEATS[(p["table"][0], p["table"][1], p["seat"])][0]
+            used_figs.setdefault(p["who"], []).append((loc_[0], loc_[1]))
     per = perimeter(a.view, L, used_figs)
     t4 = time.time()
     sc.frame_set(F)
@@ -489,7 +581,7 @@ def main():
     sc.frame_set(F)
     # the check on the bodies as built (class, instructor and crowd; the retargeted dancers' own skeletons)
     others = {}
-    kps = {n: rig_kp(d.rig) for n, d in fl.dancers.items()}
+    kps = {n: rig_kp(body_rig[n]) for n in fl.dancers}
     for ld in [n for n in kps if n.startswith("lead")]:
         fo = min([n for n in kps if n.startswith("follow")], key=lambda f_: np.linalg.norm(kps[f_][1][:2] - kps[ld][1][:2]))
         others[f"class_{ld}"] = [kps[ld], kps[fo]]

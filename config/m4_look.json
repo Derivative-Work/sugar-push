@@ -533,13 +533,13 @@
       "y0": -11.0,
       "step": 1.7,
       "lanes": 14,
-      "_what": "one slot per lane each side, inner (|x| 3.0) and outer (5.6) on alternate lanes, so slot ends nearly touch across lanes; the class couples reach only |x| 1.3, so the inner column starts about 0.4 m off them"
+      "_what": "decisions 45: every side lane has a slot at both x (inner a at |x| 3.0, outer b at 5.6: the slot ends nearly touch), lanes 1.7 m apart from y -11.0 to +11.1; the class couples reach only |x| 1.3, so the inner column starts about 0.4 m off them"
     },
     "end_lanes_y": [
-      -9.2,
-      -10.9,
+      -8.85,
+      -10.5,
       11.2,
-      12.3
+      12.4
     ],
     "end_x": 0.0,
     "jitter_deg": [
@@ -551,7 +551,7 @@
       -12,
       9
     ],
-    "tries": 60,
+    "tries": 150,
     "min_clear_m": 0.02,
     "instructor_clear_m": 1.2,
     "camera_clear_m": 1.0,
@@ -559,13 +559,12 @@
     "cast_exclude": [
       36,
       25,
-      19,
       14,
       46,
       34,
       26
     ],
-    "_cast_exclude": "the staged clone donors (36, 25), so the clones' face isn't in the 2015 crowd, and the figures recast out of the dance in decisions 12-13 (19, 14, 46, 34, 26)",
+    "_cast_exclude": "the staged clone donors (36, 25), so the clones' face isn't in the 2015 crowd, and the figures recast out of the dance in decisions 12-13 (14, 46, 34, 26); fig 19 let into the crowd (decisions 45)",
     "size": [
       1280,
       704
@@ -580,9 +579,9 @@
         "year": "2025",
         "social": "few",
         "keep": [
-          "W06",
-          "E06",
-          "W08"
+          "W06a",
+          "E07a",
+          "W09a"
         ],
         "_what": "the class and three social couples near the middle of the floor (decisions 43: S6 about 10 couples)"
       },
@@ -702,26 +701,22 @@
         39,
         5
       ],
-      "swap_44": 47,
-      "_what": "2015: about half the free chairs taken, people waiting at the floor's edge, at the bar and along the mezzanine rail (keep: the share of these spots filled per view); figures from the crowd's pool, never within crowd.repeat_apart_m of their own floor copies; swap_44: the hall's scale person at table S1 is fig 44, Lead 2's figure, swapped out for this test (the M5 item from human interventions 23)",
+      "swap_44": 46,
+      "_what": "2015: about half the free chairs taken, people waiting at the floor's edge, at the bar and along the mezzanine rail (keep: the share of these spots filled per view); figures from the crowd's pool, never within crowd.repeat_apart_m of their own floor copies; swap_44: the hall's scale person at table S1 is fig 44, Lead 2's figure, swapped out for this test for fig 46 (decisions 45; the M5 item from human interventions 23)",
       "_figs": "first the figures recast out of the dance (decisions 12-13: off the floor, so the old pairing never dances), then the crowd's pool at a distance from their floor copies",
-      "max_total": 4,
-      "_max_total": "each figure at most this many times in a frame, floor and perimeter together (the first 2015 render had fig 42 six times); a spot stays empty rather than go past it"
+      "max_total": 8,
+      "_max_total": "each figure at most this many times in a frame, floor and perimeter together; a spot stays empty rather than go past it (the floor alone now takes figures up to 7 times)"
     },
     "roles": {
-      "_doc": "Human interventions 27, decisions 44: the crowd cast by person, not by sex, on every floor but the 2026 clones. views[\"2015\"]: how many couples of each pattern besides a man leading a woman (WM a woman leading a man, WW, MM; with the class's own woman lead, fig 11 with a woman, about one couple in six or seven on the floor); the WM couples in the front half where front.cams see them best. views[\"2025\"]: {slot: pattern} among views.2025.keep. A woman leads on w_lead_source (the class's woman lead's motion, her rig the women's skeleton). max_uses per sex: the pool has 9 women and 12 men, so a woman may be on the floor 4 times (re-tinted, at least repeat_apart_m apart). height_tol: a dancer in a mixed role within this of the rig's height. lbs_tol: dressed by blender/m4_stage.py's transfer only on a same-sex rig with every bone within this (else retargeted onto the person's own skeleton, blender/m4_crowd.py).",
-      "w_lead_source": [
-        "lead4",
-        "follow5"
-      ],
+      "_doc": "Human interventions 27, decisions 44-45: the crowd cast by person, not by sex, on every floor but the 2026 clones. views[\"2015\"]: how many couples of each pattern besides a man leading a woman (WM a woman leading a man, WW, MM; with the class's own woman lead, about one couple in six or seven on the floor); the WM couples where front.cams see them (at least two in wide_entrance). views[\"2025\"]: {slot: pattern} among views.2025.keep. A patterned couple only on source rigs its people fit at a plausible height (crowd_layout.feasible: each within height_tol of the rig's height after crowd.heights; a woman can't lead on fig 20's 1.89 m rig). max_uses per sex: the pool has 10 women and 12 men for about 116 dancers. lbs_tol: dressed by blender/m4_stage.py's transfer only on a same-sex rig with every bone within this (else retargeted onto the person's own skeleton, scaled: blender/m4_crowd.py).",
       "views": {
         "2015": {
-          "WM": 2,
-          "WW": 1,
-          "MM": 2
+          "WM": 3,
+          "WW": 3,
+          "MM": 3
         },
         "2025": {
-          "W06": "WM"
+          "W06a": "WM"
         }
       },
       "front": {
@@ -729,17 +724,104 @@
           "wide_entrance",
           "mezzanine_down"
         ],
-        "seen": 0.95,
+        "seen": 0.85,
         "_what": "the women leading men: the first where both cameras see the couple whole (in frame, nobody nearer over it; the mezzanine's frame reaches only about y > -4.5), the next the nearest the wide sees whole"
       },
       "max_uses": {
-        "F": 4,
-        "M": 3
+        "F": 7,
+        "M": 6
       },
-      "height_tol": 0.05,
+      "height_tol": 0.03,
       "lbs_tol": 0.05
     },
     "closeup_ev": 1.0,
-    "_closeup_ev": "the mixed-role couples' close checks (blender/m4_crowd.py --closeups) are rendered this many stops brighter than the year's look, to see the bodies"
+    "_closeup_ev": "the mixed-role couples' close checks (blender/m4_crowd.py --closeups) are rendered this many stops brighter than the year's look, to see the bodies",
+    "_end_lanes_y": "the centre column's ends: two lanes south of the class (its last lane at y -7.2), two behind the instructor (y 9.8, facing -Y; the floor in front of him stays clear)",
+    "heights": {
+      "F": [
+        1.55,
+        1.78
+      ],
+      "M": [
+        1.65,
+        1.92
+      ],
+      "_what": "decisions 45: every retargeted crowd person scaled uniformly to their rig's height, kept inside a plausible adult range for their sex (a woman on fig 11's 1.80 m lead rig at 1.78, a man on a 1.62 m follow rig at 1.65); people dressed by the transfer take the rig's own size"
+    },
+    "repeat_cams": [
+      "wide_entrance",
+      "mezzanine_down",
+      "overhead",
+      "slot_mid"
+    ],
+    "crew_cams": [
+      "slot_mid"
+    ],
+    "repeat_tiers": [
+      [
+        6.0,
+        0.15
+      ],
+      [
+        5.0,
+        0.12
+      ],
+      [
+        4.0,
+        0.08
+      ],
+      [
+        3.0,
+        0.05
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "_repeat_tiers": "decisions 45 (repeats with tints, kept apart in every camera): [floor m, share of the frame's width between the two copies' chests in each of repeat_cams where both are in it], tried in order for each dancer; the tier used is kept in layout.json",
+    "pos_jitter_m": [
+      0.25,
+      0.12
+    ],
+    "_pos_jitter_m": "each slot's centre moved up to this (x, y) at random, so the floor isn't a grid",
+    "near_miss": {
+      "share": 0.25,
+      "range": [
+        0.05,
+        0.2
+      ],
+      "_what": "decisions 45: a few near misses welcome. This share of slots tries every draw (offset, angle, turn) and keeps the one whose nearest body comes closest to the middle of range (m), then if it's still outside range slides along its own axis up to slide_m, step_m at a time, until it's inside; else keeps the draw",
+      "slide_m": 0.9,
+      "step_m": 0.04
+    },
+    "cast_swaps": 20000,
+    "_cast_swaps": "after the greedy casting, this many tries at swapping two same-sex dancers' people, kept where they space the repeats out further (floor and every repeat camera) or scale people less",
+    "repeat_min_px": 80,
+    "_repeat_min_px": "a repeat is judged in a camera only where both copies are at least this tall in the frame (a 1.7 m figure, 704 px high): far down the hall in the wide (beyond about 13 m) faces and clothes can't be told apart",
+    "outfit_hues": [
+      0.18,
+      -0.22,
+      0.33,
+      -0.38,
+      0.1,
+      -0.12,
+      0.45,
+      0.27,
+      -0.3,
+      -0.45,
+      0.4,
+      -0.06
+    ],
+    "_outfit_hues": "decisions 45 (tint by outfit as well): the hue turns given to each later wearer of an outfit (the first wearer, the class's counted, keeps its colour), in order, round again after the last",
+    "clone_heights": {
+      "lead": 1.82,
+      "follow": 1.68
+    },
+    "_clone_heights": "decisions 45: the 2026 clones retargeted onto the donors' own bodies (lead fig 36, 1.93 m; follow fig 25, 1.87 m), one build each, scaled to these heights (m)",
+    "clear_cams": {
+      "wide_entrance": 2.0
+    },
+    "_clear_cams": "ballroom cameras with a clear space round them (m, on the floor): wide_entrance stands at the floor's south edge, and dancers within about 2 m of it showed as a head and a hand cut by the frame's bottom edge"
   }
 }

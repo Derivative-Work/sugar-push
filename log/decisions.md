@@ -1031,3 +1031,27 @@ Production log 42.
   they meant.
 - **Part B** (a 4 s S1.2 clip through route (b)) follows the denser pass's review. Its copies are checked for
   clearance on every frame of the clip, and their feet for sliding.
+
+## 46. 2026-11-28 — The denser floor accepted; part B, S1.2's packed floor through route (b) (agent, from production log 43; for the M4 gate)
+
+Production log 43.
+- **Accepted:** part A2's floor (64 couples, 5.5 m² each, neighbours a median 1.67 m apart, five near misses and
+  nothing closer), the heights, the clones on one build, and the subagent's five deviations.
+- **Crew spaces are per shot:** each shot keeps only its own camera's space clear (part A2 cleared every shot
+  camera's at once, which emptied the floor round the main couple in the overhead).
+- **Part B:** a 4 s S1.2 take of the 2015 packed floor through route (b), from `wide_entrance`, the crowd moving:
+  - **clearance on every frame:** layout draws scored on their minimum over the clip's 120 frames; where nothing
+    clears, a slot slides along its axis or is dropped. A splice into other motion (the subagent's "in-place pattern")
+    only if it passes the standing limb-continuity check (no joint jumping more than 6 cm in a frame). The built,
+    scaled skeletons are exported for every frame and checked again: 0 pairs under 2 cm;
+  - **feet:** a two-bone leg solve each frame to the copy's ankle, the hips' height set once per couple; no planted
+    foot sliding more than 1 cm;
+  - **route (b) as decisions 42 has it:** Blender facing keys at the main couple's turn in the window, the hand and
+    facing check passed before review;
+  - **the mixed roles must survive generation.** FLUX and LTX have changed a person's sex before (AI changes 6). The
+    prompt names a crowded social floor with women leading men and same-sex couples among the couples, the
+    keyframes' denoise is lowered on the mixed-role couples nearest the camera (C0 and the next ones in frame), and the
+    take is checked couple by couple for who leads;
+  - **2015 "nearly clean":** the take is checked for merged bodies, swapped hands and drifting faces in the crowd, by
+    region, with the striped suit watched for a uniform look.
+- **The GPU is shared:** checked free of other projects before each run.

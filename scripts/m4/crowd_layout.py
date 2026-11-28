@@ -2,23 +2,27 @@
 their motion, casting and checks. Numpy only: runs in the repo's .venv and inside Blender (blender/m4_crowd.py reads
 its output).
 
-- Slots (config/m4_look.json crowd): side columns either side of the class line, one slot per lane, lanes
-  crowd.side.step apart, alternately inner and outer (a brick pattern, slot ends nearly touching across lanes), and
-  lanes at both ends of the hall's centre column, the instructor's patch kept clear. Each slot a few degrees off
-  parallel, some turned round 180 degrees (ROTATED, never mirrored: a mirror would swap the hands).
+- Slots (config/m4_look.json crowd): side columns either side of the class line, lanes crowd.side.step apart, each
+  lane a slot at both x (inner and outer: slot ends nearly touching; decisions 45), centres jittered, and lanes at
+  both ends of the hall's centre column, the instructor's patch kept clear. Each slot a few degrees off parallel, some
+  turned round 180 degrees (ROTATED, never mirrored: a mirror would swap the hands). No body within camera_clear_m of
+  a floor camera (slot_mid, the M4 shot cameras) or within crowd.clear_cams of those cameras (a crew's space). A share
+  of slots seeks a near miss with a neighbour (crowd.near_miss).
 - Motion: a class couple's own solved motion (renders/m3/dance_round23/<span>/joints.npz; not the main couple),
   moved rigidly into the slot and shifted by whole beats on the music's own grid (timing/timing_map.json), inside the
   span where that couple dances (no rotation in it). Neighbours never share a source couple and phase.
 - Roles (human interventions 27, decisions 44): cast by person, not by sex. On the 2015 floor a few couples aren't a
   man leading a woman (config roles.views: women leading men where wide_entrance and mezzanine_down see them, women
-  leading women, men leading men); on the 2025 floor a woman leads a man among the few. Women lead on the class's
-  woman lead's own motion (lead4 with follow5, her rig the women's skeleton).
+  leading women, men leading men); on the 2025 floor a woman leads a man among the few. A patterned couple only on
+  source rigs its people fit at a plausible height (feasible(): a woman leads on any lead rig but fig 20's).
 - Casting: other library people (figs 0-47, the cast, the hall's scale people and the staged clone donors left out),
-  by sex per role, each at most roles.max_uses[sex] times, repeats at least crowd.repeat_apart_m apart, re-tinted;
-  the build fit to the rig and the dressing (lbs or retarget) per dancer (fit()).
+  by sex per role, each at most roles.max_uses[sex] times, repeats apart on the floor and in every repeat camera
+  (cast(), then swaps); the dressing (lbs or retarget) and each retargeted person's scale to a plausible height near
+  the rig's (fit(), target_height(); decisions 45). Clothes are re-tinted by outfit in blender/m4_crowd.py.
+- Density (the coordinator's measure: m² per couple, nearest couple centre to centre) and, for part B, window_check():
+  every pair across couples over 120 frames as the copies move.
 - Checks at the frame: no body through another across couples (torso, head and limb capsules, clearance >= 2 cm;
   the closest approaches listed), and each slot that collides is re-drawn (offset, angle, turn) or dropped.
-- Cameras: anyone within crowd.camera_clear_m of a floor camera is left out of that camera (a crew's space).
 - Occlusion: per M4 shot camera, the share of the main couple's silhouette the class and crowd hide (nearer people
   only), over the shot's window, with the crowd's motion mapped onto that window by whole beats.
 Writes renders/m4/crowd/layout.json.
@@ -140,14 +144,15 @@ def class_couples(frame, kp, frames):
 
 
 def slots():
-    """The candidate slots: (id, cx, cy, kind)."""
+    """The candidate slots: (id, cx, cy, kind). Side lanes crowd.side.step apart, each with a slot at every x in
+    crowd.side.x (inner "a", outer "b": slot ends nearly touching), then the ends of the centre column."""
     S = CR["side"]
     out = []
     for side in (-1, 1):
         for i in range(S["lanes"]):
-            y = S["y0"] + S["step"] * i
-            x = S["x"][(i + (0 if side < 0 else 1)) % 2] * side
-            out.append((f"{'W' if side < 0 else 'E'}{i:02d}", x, y, "side"))
+            y = round(S["y0"] + S["step"] * i, 3)
+            for j, x in enumerate(S["x"]):
+                out.append((f"{'W' if side < 0 else 'E'}{i:02d}{'ab'[j]}", x * side, y, "side"))
     for i, y in enumerate(CR["end_lanes_y"]):
         out.append((f"C{i}", CR["end_x"], y, "end"))
     return out
@@ -164,11 +169,10 @@ def floor_cameras():
     return cams
 
 
-def layout(report=print, forced=None, only=None, tag="2015"):
-    """The social couples in their slots. forced: {slot id: source couple} (the women-led couples dance the class's
-    woman lead's own motion, lead4 with follow5: her rig is the women's skeleton); other slots draw from the source
-    couples but those reserved (roles.w_lead_source); only: the slots to fill (a thinner floor's few)."""
-    forced = forced or {}
+def layout(report=print, patterns=None, only=None, tag="2015"):
+    """The social couples in their slots. patterns: {slot id: "WM"...}: those slots draw only source couples whose rigs
+    the pattern's people fit at a plausible height (feasible()); only: the slots to fill (a thinner floor's few)."""
+    patterns = patterns or {}
     F = CR["frame"]
     kp, frames = load_span(CR["span"])
     lane_y = WORLD["class_line"]["lane_y"]
@@ -181,18 +185,48 @@ def layout(report=print, forced=None, only=None, tag="2015"):
     for ld, fo in class_couples(F, kp, frames):
         others[f"class_{ld}"] = [kp[ld][fi], kp[fo][fi]]
     others["instructor"] = [kp["instructor"][fi]]
-    wsrc = list(CR["roles"]["w_lead_source"])
-    free_src = [c for c in src if list(c) != wsrc]
     placed = []
     log = []
     cams = floor_cameras()
-    for sid_, cx, cy, kind in slots():
+    crew = np.array([np.asarray(p)[:2] for ps in cams.values() for p in ps] +
+                    [BALL["cameras"][c_]["loc"][:2] for c_ in CR["clear_cams"]])
+    crew_r = np.array([CR["camera_clear_m"]] * (len(crew) - len(CR["clear_cams"])) + list(CR["clear_cams"].values()))
+    NM = CR["near_miss"]
+    for sid_, cx0, cy0, kind in slots():
         if only is not None and sid_ not in only:
             continue
         r = rng(f"layout:{tag}:{sid_}")
-        ok = False
+        jx, jy = CR["pos_jitter_m"]
+        cx = cx0 + float(r.uniform(-jx, jx))
+        cy = cy0 + float(r.uniform(-jy, jy))
+        seek = bool(r.random() < NM["share"])          # this slot looks for a near miss with a neighbour
+
+        def trial(slot, c, f2):
+            """The couple's bodies in the slot, and their clearance to everyone placed, or None where the slot's
+            rules fail (the floor's edge, a crew's space, the instructor's patch, a body through another)."""
+            ly = lane_y[src_lane[tuple(c)]]
+            pair = [place(kp[n][frames.index(f2)], ly, slot) for n in c]
+            xy = np.concatenate([p[:, :2] for p in pair])
+            df = WORLD["hall"]["dance_floor"]
+            if xy[:, 0].min() < df["x"][0] + 0.15 or xy[:, 0].max() > df["x"][1] - 0.15 or \
+               xy[:, 1].min() < df["y"][0] + 0.15 or xy[:, 1].max() > df["y"][1] - 0.15:
+                return None
+            # a crew's space: nobody within camera_clear_m of where a floor camera stands (slot_mid, and the M4 shot
+            # cameras over their windows), nor within crowd.clear_cams' radius of those cameras
+            if (np.linalg.norm(xy[:, None] - crew[None], axis=-1) < crew_r[None]).any():
+                return None
+            ins = np.array([WORLD["class_line"]["instructor"]["x"], WORLD["class_line"]["instructor"]["y"]])
+            if np.linalg.norm(xy - ins, axis=1).min() < CR["instructor_clear_m"]:
+                return None
+            cl = min([clearance(a, b) for o in list(others.values()) for a in o for b in pair] + [9.0])
+            if cl < CR["min_clear_m"]:
+                return None
+            return pair, cl, ly
+
+        first = None
         for attempt in range(CR["tries"]):
-            c = list(forced[sid_]) if sid_ in forced else list(free_src[int(r.integers(len(free_src)))])
+            ok_src = [c_ for c_ in src if sid_ not in patterns or feasible(patterns[sid_], c_)]
+            c = list(ok_src[int(r.integers(len(ok_src)))])
             k = int(r.integers(CR["offset_beats"][0], CR["offset_beats"][1] + 1))
             f2 = shift_frame(F, k)
             if f2 < max(frames[0] + 2, lo.get(c[0], 0), lo.get(c[1], 0)) or f2 > frames[-1] - 2:
@@ -200,33 +234,48 @@ def layout(report=print, forced=None, only=None, tag="2015"):
             ang = float(r.uniform(*CR["jitter_deg"])) * (1 if r.random() < 0.5 else -1)
             turned = bool(r.random() < CR["turned_share"])
             slot = {"id": sid_, "cx": cx, "cy": cy, "theta_deg": ang, "turned": turned, "kind": kind}
-            ly = lane_y[src_lane[tuple(c)]]
-            pair = [place(kp[n][frames.index(f2)], ly, slot) for n in c]
-            # on the floor, with the slot's dancers inside it
-            xy = np.concatenate([p[:, :2] for p in pair])
-            df = WORLD["hall"]["dance_floor"]
-            if xy[:, 0].min() < df["x"][0] + 0.15 or xy[:, 0].max() > df["x"][1] - 0.15 or \
-               xy[:, 1].min() < df["y"][0] + 0.15 or xy[:, 1].max() > df["y"][1] - 0.15:
-                continue
-            # the instructor's patch
-            ins = np.array([WORLD["class_line"]["instructor"]["x"], WORLD["class_line"]["instructor"]["y"]])
-            if np.linalg.norm(xy - ins, axis=1).min() < CR["instructor_clear_m"]:
-                continue
             # neighbours: a different source couple or phase
             near = [p for p in placed if math.hypot(p["cx"] - cx, p["cy"] - cy) < 3.2]
             if any(p["src"] == c and (p["k"] - k) % 6 == 0 for p in near):
                 continue
-            cl = min([clearance(a, b) for o in list(others.values()) for a in o for b in pair] + [9.0])
-            if cl < CR["min_clear_m"]:
+            t_ = trial(slot, c, f2)
+            if t_ is None:
                 continue
-            slot.update({"src": c, "src_lane_y": ly, "k": k, "src_frame": f2, "clear_m": round(cl, 3)})
-            placed.append(slot)
-            others[sid_] = pair
-            ok = True
-            break
-        if not ok:
-            log.append(f"slot {sid_} dropped: no draw cleared the floor's edge, the instructor's patch or the others in "
-                       f"{CR['tries']} tries")
+            pair, cl, ly = t_
+            slot.update({"src": c, "src_lane_y": ly, "k": k, "src_frame": f2, "clear_m": round(cl, 3),
+                         "seek_near_miss": seek})
+            if not seek:
+                first = (slot, pair)
+                break
+            # a near miss sought: every draw is tried, the one nearest the range's middle kept
+            miss = abs(cl - sum(NM["range"]) / 2)
+            if first is None or miss < first[2]:
+                first = (slot, pair, miss)
+        if first is not None and seek:
+            slot, pair, _ = first
+            first = (slot, pair)
+            if not NM["range"][0] <= slot["clear_m"] <= NM["range"][1]:
+                # then slid along its own axis toward a neighbour, a few cm at a time
+                th = math.radians(slot["theta_deg"])
+                hit = None
+                for d in np.arange(NM["step_m"], NM["slide_m"] + 1e-6, NM["step_m"]):
+                    for sg in (1, -1):
+                        sl2 = dict(slot, cx=cx + sg * d * math.cos(th), cy=cy + sg * d * math.sin(th))
+                        t2 = trial(sl2, slot["src"], slot["src_frame"])
+                        if t2 is not None and NM["range"][0] <= t2[1] <= NM["range"][1]:
+                            hit = (dict(sl2, clear_m=round(t2[1], 3), slid_m=round(float(sg * d), 2)), t2[0])
+                            break
+                    if hit:
+                        break
+                if hit:
+                    first = hit
+        if first is None:
+            log.append(f"slot {sid_} dropped: no draw cleared the floor's edge, a crew's space, the instructor's patch "
+                       f"or the others in {CR['tries']} tries")
+            continue
+        slot, pair = first
+        placed.append(slot)
+        others[sid_] = pair
     report(f"layout {tag}: {len(placed)} social couples placed, {len(log)} slots dropped")
     for l_ in log:
         report("  " + l_)
@@ -257,21 +306,45 @@ def sex(fig):
     return "F" if fig % 2 == 1 else "M"
 
 
+def target_height(fig, rig_fig, S):
+    """The height a crowd person is scaled to (decisions 45): the rig's, kept inside a plausible adult range for the
+    person's sex (crowd.heights)."""
+    lo, hi = CR["heights"][sex(fig)]
+    return min(max(S[rig_fig]["height"], lo), hi)
+
+
+def feasible(pattern, couple, S=None):
+    """Whether a role pattern's people fit a source couple's rigs at a plausible height (each within
+    roles.height_tol of the rig's): a woman can't lead on a 1.89 m lead rig."""
+    S = S or sizes()
+    for want, name in zip(pattern, couple):
+        rf = src_fig(name)
+        lo, hi = CR["heights"]["F" if want == "W" else "M"]
+        t = min(max(S[rf]["height"], lo), hi)
+        if abs(t / S[rf]["height"] - 1) > CR["roles"]["height_tol"]:
+            return False
+    return True
+
+
 def fit(fig, rig_fig, S):
     """How a person sits on a class dancer's rig: the bone-length ratios (person / rig) over SIZE_KEYS, the worst
-    deviation, and the dressing that keeps the person's own build: "lbs" (blender/m4_stage.py's transfer onto the
-    copied rig) when the skeletons are the same template (the library's men's and women's rigs differ: men's Spine2
-    0.20-0.25 m, women's 0.13-0.18 m; the neck and the thigh-to-shin split differ too) and no bone is more than
-    roles.lbs_tol off, else "retarget" (the person's own skeleton posed from the copied rig: blender/m4_crowd.py)."""
+    deviation, the dressing and the scale. "lbs" (blender/m4_stage.py's transfer onto the copied rig, the person at
+    the rig's proportions) when the skeletons are the same template (the library's men's and women's rigs differ:
+    men's Spine2 0.20-0.25 m, women's 0.13-0.18 m; the neck and the thigh-to-shin split differ too) and no bone is
+    more than roles.lbs_tol off; else "retarget" (the person's own skeleton, scaled uniformly by `scale` to
+    target_height(), posed from the copied rig: blender/m4_crowd.py)."""
     a, b = S[fig], S[rig_fig]
     ratios = {k: round(a[k] / b[k], 3) for k in SIZE_KEYS}
     dev = max(abs(v - 1) for v in ratios.values())
     method = "lbs" if sex(fig) == sex(rig_fig) and dev <= CR["roles"]["lbs_tol"] else "retarget"
-    # the casting's preference: a fit for the transfer first, then the closest height (a retargeted dancer keeps their
-    # own bones; their height sets how far the copy's pose and hand-holds are stretched)
-    cost = dev if method == "lbs" else 0.05 + abs(ratios["height"] - 1)
+    t = target_height(fig, rig_fig, S)
+    scale = 1.0 if method == "lbs" else t / a["height"]
+    shown = b["height"] if method == "lbs" else t
+    # the casting's preference: a fit for the transfer first, then the least scaling
+    cost = dev if method == "lbs" else 0.05 + abs(scale - 1)
     return {"ratios": ratios, "dev": round(dev, 3), "worst": max(ratios, key=lambda k: abs(ratios[k] - 1)),
-            "height": ratios["height"], "method": method, "cost": round(cost, 3)}
+            "height": ratios["height"], "method": method, "scale": round(scale, 4), "height_m": round(shown, 3),
+            "height_vs_rig": round(shown / b["height"], 3), "cost": round(cost, 3)}
 
 
 def pool_figs():
@@ -282,31 +355,81 @@ def pool_figs():
     return [p for p in range(48) if p not in skip]
 
 
+def cam_matrix(C):
+    """A ballroom camera preset's 4x4 (config/ballroom.json: loc with target, or rot_deg)."""
+    if "target" in C:
+        return look_at(C["loc"], C["target"])
+    M = np.eye(4)
+    a, b, c = (math.radians(v) for v in C.get("rot_deg", [0, 0, 0]))
+    Rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+    Ry = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]])
+    Rz = np.array([[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]])
+    M[:3, :3] = Rz @ Ry @ Rx
+    M[:3, 3] = C["loc"]
+    return M
+
+
+def screen_xy(pts, cams=None):
+    """{camera: (n x 2 pixel positions, n in-frame flags)} for world points through the ballroom cameras (the stills'
+    size)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import m4_camera as MC
+    W, H = CR["size"]
+    out = {}
+    for cname in cams or CR["repeat_cams"]:
+        C = BALL["cameras"][cname]
+        px, z = MC.project(np.asarray(pts, float), cam_matrix(C), C["lens"], (W, H))
+        inside = (z > 0.2) & (px[:, 0] >= 0) & (px[:, 0] < W) & (px[:, 1] >= 0) & (px[:, 1] < H)
+        # a repeat counts only where both copies are big enough to tell apart (a 1.7 m figure repeat_min_px tall)
+        tall = C["lens"] / 36.0 * W * 1.7 / np.maximum(z, 0.2)
+        inside &= tall >= CR["repeat_min_px"]
+        if cname in CR.get("crew_cams", []):
+            inside &= np.linalg.norm(np.asarray(pts)[:, :2] - np.array(C["loc"][:2]), axis=1) >= CR["camera_clear_m"]
+        out[cname] = (px, inside)
+    return out
+
+
 def cast(placed, patterns, report=print, tag="2015"):
     """Library people for the crowd's leads and follows by each couple's role pattern ("MW" a man leading a woman, "WM"
-    a woman leading a man, "WW", "MM"): each fig at most roles.max_uses[sex] times, repeats at least
-    crowd.repeat_apart_m apart and re-tinted, the least used first, then the closest build to the rig. A dancer in a
-    mixed role (a woman leading, a man following) is within roles.height_tol of the rig's height."""
+    a woman leading a man, "WW", "MM"; decisions 44): each fig at most roles.max_uses[sex] times, the least used
+    first, then the closest fit (fit()). Repeats kept apart on the floor (repeat_apart_m) and in every camera in
+    crowd.repeat_cams (screen_apart: the two copies' chests at least that share of the frame's width apart where
+    both are in it); where nobody fits, the spacing steps down through crowd.repeat_tiers (the tier used is kept)."""
     S = sizes()
     R = CR["roles"]
+    W = CR["size"][0]
     pool = pool_figs()
     uses = {p: [] for p in pool}
     r = rng(f"cast:{tag}")
-    # the mixed-role couples first (the few people who fit them), then the rest in a shuffled order
+    scr = screen_xy([(s["cx"], s["cy"], 1.3) for s in placed])
+    where = {s["id"]: i for i, s in enumerate(placed)}
+
+    def apart(p, i, world_m, screen_share):
+        for j in uses[p]:
+            a, b = placed[i], placed[j]
+            if math.hypot(a["cx"] - b["cx"], a["cy"] - b["cy"]) < world_m:
+                return False
+            for cname, (px, inside) in scr.items():
+                if inside[i] and inside[j] and np.linalg.norm(px[i] - px[j]) < screen_share * W:
+                    return False
+        return True
+
     order = sorted(range(len(placed)), key=lambda i: (patterns.get(placed[i]["id"], "MW") == "MW", r.random()))
+    tiers_used = {}
     for i in order:
         s = placed[i]
         pat = patterns.get(s["id"], "MW")
         s["pattern"] = pat
         for role, want in zip(("lead", "follow"), pat):
             rig_fig = src_fig(s["src"][0 if role == "lead" else 1])
-            mixed = (role == "lead") != (want == "M")
-            cands = [p for p in pool if sex(p) == ("F" if want == "W" else "M")
-                     and len(uses[p]) < R["max_uses"][sex(p)]
-                     and all(math.hypot(s["cx"] - x, s["cy"] - y) >= CR["repeat_apart_m"] for x, y in uses[p])
-                     and (role == "lead" or p != s.get("lead_fig"))]
-            if mixed:
-                cands = [p for p in cands if abs(S[p]["height"] / S[rig_fig]["height"] - 1) <= R["height_tol"]] or cands
+            base = [p for p in pool if sex(p) == ("F" if want == "W" else "M") and len(uses[p]) < R["max_uses"][sex(p)]
+                    and (role == "lead" or p != s.get("lead_fig"))]
+            cands, tier = [], None
+            for t_, (wm, ss) in enumerate(CR["repeat_tiers"]):
+                cands = [p for p in base if apart(p, i, wm, ss)]
+                if cands:
+                    tier = t_
+                    break
             if not cands:
                 raise SystemExit(f"casting {tag}: no {want} for {s['id']} {role} (pool spent)")
             fig = min(cands, key=lambda p: (len(uses[p]), fit(p, rig_fig, S)["cost"]))
@@ -315,17 +438,80 @@ def cast(placed, patterns, report=print, tag="2015"):
             s[f"{role}_rig_fig"] = int(rig_fig)
             s[f"{role}_fit"] = f_
             s[f"{role}_method"] = f_["method"]
-            s[f"{role}_tint"] = 0.0 if not uses[fig] else float(r.choice([-1, 1]) * r.uniform(0.12, 0.35))
-            uses[fig].append((s["cx"], s["cy"]))
+            s[f"{role}_scale"] = f_["scale"]
+            s[f"{role}_repeat_tier"] = tier
+            tiers_used[tier] = tiers_used.get(tier, 0) + 1
+            uses[fig].append(i)
+    # then swaps between dancers of the same sex (the counts unchanged) while they space the repeats out further:
+    # floor gaps under repeat_tiers[0][0] m and screen gaps under repeat_tiers[0][1] of the width cost, so does scaling
+    wm0, ss0 = CR["repeat_tiers"][0]
+    slots_ = [(i, role) for i in range(len(placed)) for role in ("lead", "follow")]
+    fig_of = {(i, role): placed[i][f"{role}_fig"] for i, role in slots_}
+    rigf = {(i, role): src_fig(placed[i]["src"][0 if role == "lead" else 1]) for i, role in slots_}
+
+    def pen(a, b):
+        A, B = placed[a[0]], placed[b[0]]
+        v = max(0.0, wm0 - math.hypot(A["cx"] - B["cx"], A["cy"] - B["cy"])) / wm0
+        for cname, (px, inside) in scr.items():
+            if inside[a[0]] and inside[b[0]]:
+                v += max(0.0, ss0 * W - float(np.linalg.norm(px[a[0]] - px[b[0]]))) / (ss0 * W)
+        return v
+
+    def cost_of(d, fig):
+        c = sum(pen(d, e) for e in slots_ if e != d and fig_of[e] == fig)
+        if fig_of[(d[0], "follow" if d[1] == "lead" else "lead")] == fig:
+            c += 100.0
+        return c + 0.5 * abs(fit(fig, rigf[d], S)["scale"] - 1)
+
+    for it in range(CR["cast_swaps"]):
+        a, b = slots_[int(r.integers(len(slots_)))], slots_[int(r.integers(len(slots_)))]
+        fa, fb = fig_of[a], fig_of[b]
+        if a[0] == b[0] or fa == fb or sex(fa) != sex(fb):
+            continue
+        before = cost_of(a, fa) + cost_of(b, fb)
+        fig_of[a], fig_of[b] = fb, fa
+        after = cost_of(a, fb) + cost_of(b, fa)
+        if after >= before - 1e-9:
+            fig_of[a], fig_of[b] = fa, fb
+    uses = {p: [] for p in pool}
+    for (i, role), fig in fig_of.items():
+        s = placed[i]
+        f_ = fit(fig, rigf[(i, role)], S)
+        s[f"{role}_fig"] = int(fig)
+        s[f"{role}_fit"] = f_
+        s[f"{role}_method"] = f_["method"]
+        s[f"{role}_scale"] = f_["scale"]
+        s.pop(f"{role}_repeat_tier", None)
+        uses[fig].append(i)
     n_by = {}
     for p, v in uses.items():
         if v:
             n_by.setdefault(len(v), []).append(p)
+    # the nearest repeats, on the floor and per camera
+    near_w, near_s = 99.0, {c: 9999.0 for c in scr}
+    for p, v in uses.items():
+        for a_ in range(len(v)):
+            for b_ in range(a_ + 1, len(v)):
+                A, B = placed[v[a_]], placed[v[b_]]
+                near_w = min(near_w, math.hypot(A["cx"] - B["cx"], A["cy"] - B["cy"]))
+                for cname, (px, inside) in scr.items():
+                    if inside[v[a_]] and inside[v[b_]]:
+                        near_s[cname] = min(near_s[cname], float(np.linalg.norm(px[v[a_]] - px[v[b_]])))
     report(f"casting {tag}: {len(pool)} library people in the pool; figs by uses {dict(sorted(n_by.items()))}; "
            f"patterns {dict(sorted(((k, list(patterns.values()).count(k)) for k in set(patterns.values()))))}; "
            f"dressing {sum(s[r_ + '_method'] == 'lbs' for s in placed for r_ in ('lead', 'follow'))} lbs, "
-           f"{sum(s[r_ + '_method'] == 'retarget' for s in placed for r_ in ('lead', 'follow'))} retarget")
-    return pool, uses
+           f"{sum(s[r_ + '_method'] == 'retarget' for s in placed for r_ in ('lead', 'follow'))} retarget; "
+           f"greedy spacing tiers {dict(sorted(tiers_used.items()))}, then {CR['cast_swaps']} swap tries; nearest repeat {near_w:.1f} m on the floor, "
+           + ", ".join(f"{c} {v:.0f} px" for c, v in near_s.items()))
+    close = {"floor_under_m": sum(1 for p, v in uses.items() for a_ in range(len(v)) for b_ in range(a_ + 1, len(v))
+                                  if math.hypot(placed[v[a_]]["cx"] - placed[v[b_]]["cx"],
+                                                placed[v[a_]]["cy"] - placed[v[b_]]["cy"]) < wm0)}
+    for cname, (px, inside) in scr.items():
+        close[cname] = sum(1 for p, v in uses.items() for a_ in range(len(v)) for b_ in range(a_ + 1, len(v))
+                           if inside[v[a_]] and inside[v[b_]] and np.linalg.norm(px[v[a_]] - px[v[b_]]) < ss0 * W)
+    report(f"  repeats closer than {wm0} m on the floor or {ss0:.0%} of the width in a camera (pairs): {close}")
+    return pool, uses, {"close_pairs": close, "nearest_repeat_m": round(near_w, 2), "nearest_repeat_px": {c: round(v) for c, v in near_s.items()},
+                        "tiers": tiers_used, "uses": {str(p): len(v) for p, v in uses.items()}}
 
 
 def look_at(loc, target):
@@ -478,65 +664,154 @@ def draw(img, px, z, lens, W, limbs):
         cv2.fillConvexPoly(img, torso.astype(np.int32), 1)
 
 
-def choose_roles(placed, others, report=print):
-    """The 2015 floor's role patterns (config roles.views["2015"]): the women leading men in the front half where both
-    roles.front.cams see them best; the women leading women and the men leading men spread over the rest."""
+def choose_wm(placed, others, report=print):
+    """The women leading men (decisions 44-45: at least two seen in S1.2's wide): the nearest couples wide_entrance
+    sees nearly whole, more than 4 m apart, and one more that both roles.front cameras see; chosen on a first layout,
+    then laid out again on source rigs a woman can lead on."""
     R = CR["roles"]
-    want = R["views"]["2015"]
-    vis = visibility(placed, others, R["front"]["cams"])
+    want = R["views"]["2015"].get("WM", 0)
     cams = R["front"]["cams"]
-    front = [s for s in placed if s["cy"] < 0 and s["id"] in vis]
+    vis = visibility(placed, others, cams)
     pat = {}
-    # the first in both cameras' frames, unhidden, nearest overall; the next the nearest the wide sees whole (a large
-    # figure in S1.2's frame), more than 4 m from the first
-    both = [s for s in front if all(vis[s["id"]][c]["seen"] >= R["front"]["seen"] for c in cams)]
-    both.sort(key=lambda s: sum(vis[s["id"]][c]["depth_m"] for c in cams))
-    wide = [s for s in front if vis[s["id"]][cams[0]]["seen"] >= R["front"]["seen"]]
-    wide.sort(key=lambda s: vis[s["id"]][cams[0]]["depth_m"])
-    for lst in (both, wide):
+    far = lambda s: all(math.hypot(s["cx"] - p["cx"], s["cy"] - p["cy"]) > 4.0 for p in placed if p["id"] in pat)
+    wide = sorted([s for s in placed if vis[s["id"]][cams[0]]["seen"] >= R["front"]["seen"]],
+                  key=lambda s: vis[s["id"]][cams[0]]["depth_m"])
+    both = sorted([s for s in placed if min(vis[s["id"]][c]["seen"] for c in cams) >= 0.5],
+                  key=lambda s: -min(vis[s["id"]][c]["seen"] for c in cams))
+    for lst, n in ((wide, min(2, want)), (both, want)):
         for s in lst:
-            if sum(v == "WM" for v in pat.values()) >= want.get("WM", 0):
+            if len(pat) >= n:
                 break
-            if s["id"] not in pat and all(math.hypot(s["cx"] - p["cx"], s["cy"] - p["cy"]) > 4.0
-                                          for p in placed if p["id"] in pat):
+            if s["id"] not in pat and far(s):
                 pat[s["id"]] = "WM"
-                break
+    return pat
+
+
+def choose_roles(placed, others, pat, report=print):
+    """The rest of the 2015 floor's role patterns (config roles.views["2015"]): the women leading women and the men
+    leading men spread over the floor, each on a slot whose source rigs its people fit (feasible()), more than 4 m
+    from the other patterned couples."""
+    want = CR["roles"]["views"]["2015"]
+    pat = dict(pat)
+    far = lambda s: all(math.hypot(s["cx"] - p["cx"], s["cy"] - p["cy"]) > 4.0 for p in placed if p["id"] in pat)
     r = rng("roles:2015")
-    rest = [s for s in placed if s["id"] not in pat]
     for kind in ("WW", "MM"):
         for _ in range(want.get(kind, 0)):
-            far = [s for s in rest if s["id"] not in pat and
-                   all(math.hypot(s["cx"] - p["cx"], s["cy"] - p["cy"]) > 4.0 for p in placed if p["id"] in pat)]
-            pick = far[int(r.integers(len(far)))] if far else rest[int(r.integers(len(rest)))]
+            cands = [s for s in placed if s["id"] not in pat and feasible(kind, s["src"]) and far(s)]
+            cands = cands or [s for s in placed if s["id"] not in pat and feasible(kind, s["src"])]
+            pick = cands[int(r.integers(len(cands)))]
             pat[pick["id"]] = kind
-    report("roles 2015: " + ", ".join(f"{k} {v}" for k, v in sorted(pat.items())) + "; the women leading men seen by "
-           + ", ".join(f"{k} {vis[k]}" for k, v in pat.items() if v == "WM"))
+    report("roles 2015: " + ", ".join(f"{k} {v}" for k, v in sorted(pat.items())))
     return pat
 
 
 def build_view(tag, report):
     """One floor's layout, roles and casting: "2015" every slot; "2025" the few in config views["2025"].keep."""
     R = CR["roles"]
-    wsrc = list(R["w_lead_source"])
     if tag == "2015":
         placed0, others0, kp, frames = layout(lambda *_: None, tag=tag)
-        pat = choose_roles(placed0, others0, report)
-        forced = {k: wsrc for k, v in pat.items() if v[0] == "W"}
-        placed, others, kp, frames = layout(report, forced=forced, tag=tag)
-        lost = [k for k in pat if k not in {s["id"] for s in placed}]
+        wm = choose_wm(placed0, others0, report)
+        placed, others, kp, frames = layout(report, patterns=wm, tag=tag)
+        lost = [k for k in wm if k not in {s["id"] for s in placed}]
         if lost:
-            raise SystemExit(f"layout 2015: the role slots {lost} didn't clear with the women's source couple")
+            raise SystemExit(f"layout 2015: the slots {lost} didn't clear with a source a woman can lead on")
+        pat = choose_roles(placed, others, wm, report)
     else:
         V = CR["views"][tag]
         pat = dict(R["views"][tag])
-        forced = {k: wsrc for k, v in pat.items() if v[0] == "W"}
-        placed, others, kp, frames = layout(report, forced=forced, only=set(V["keep"]), tag=tag)
-    pool, uses = cast(placed, pat, report, tag)
+        placed, others, kp, frames = layout(report, patterns=pat, only=set(V["keep"]), tag=tag)
+    pool, uses, rep_ = cast(placed, pat, report, tag)
     vis = visibility(placed, others, R["front"]["cams"], ids=[k for k, v in pat.items() if v != "MW"])
-    for k, v in pat.items():
+    for k, v in sorted(pat.items(), key=lambda kv: (kv[1], kv[0])):
         report(f"  {tag} {k} {v}: seen " + ", ".join(f"{c} {vis[k][c]['seen']:.0%} (in frame {vis[k][c]['in_frame']:.0%}, "
                                                     f"{vis[k][c]['depth_m']} m)" for c in R["front"]["cams"]))
-    return placed, others, pat, vis
+    return placed, others, pat, vis, rep_
+
+
+def density(placed):
+    """The coordinator's measure (decisions 45): the floor's area per couple, and each couple's nearest neighbour,
+    centre to centre (the slots' centres; the class at x 0 on its lanes)."""
+    df = WORLD["hall"]["dance_floor"]
+    area = (df["x"][1] - df["x"][0]) * (df["y"][1] - df["y"][0])
+    c = np.array([(0.0, y) for y in WORLD["class_line"]["lane_y"]] + [(s["cx"], s["cy"]) for s in placed])
+    d = np.linalg.norm(c[:, None] - c[None], axis=-1)
+    np.fill_diagonal(d, 99)
+    nn = d.min(1)
+    return {"couples": len(c), "m2_per_couple": round(area / len(c), 2), "nearest_median_m": round(float(np.median(nn)), 2),
+            "nearest_min_m": round(float(nn.min()), 2), "nearest_max_m": round(float(nn.max()), 2)}
+
+
+def seg_dist_v(p1, q1, p2, q2):
+    """seg_dist over broadcast arrays (..., 3)."""
+    d1, d2, r = q1 - p1, q2 - p2, p1 - p2
+    a, e = (d1 * d1).sum(-1), (d2 * d2).sum(-1)
+    b, c, f = (d1 * d2).sum(-1), (d1 * r).sum(-1), (d2 * r).sum(-1)
+    a_, e_ = np.maximum(a, 1e-12), np.maximum(e, 1e-12)
+    den = a * e - b * b
+    s = np.where(den > 1e-12, np.clip((b * f - c * e) / np.maximum(den, 1e-12), 0, 1), 0.0)
+    t = (b * s + f) / e_
+    s = np.where(t < 0, np.clip(-c / a_, 0, 1), np.where(t > 1, np.clip((b - c) / a_, 0, 1), s))
+    t = np.clip(t, 0, 1)
+    pa, pe = a < 1e-9, e < 1e-9
+    s = np.where(pa, 0.0, np.where(pe, np.clip(-c / a_, 0, 1), s))
+    t = np.where(pe, 0.0, np.where(pa, np.clip(f / e_, 0, 1), t))
+    return np.linalg.norm((p1 + d1 * s[..., None]) - (p2 + d2 * t[..., None]), axis=-1)
+
+
+def caps_v(P):
+    """Capsules for a dancer's points over frames (T x n x 3): (T x 10 x 3) ends a, b and the radii."""
+    hip = (P[:, 8] + P[:, 11]) / 2
+    A, B, rad = [], [], []
+    for (i, j), r_ in CAPS:
+        A.append(P[:, i])
+        B.append(hip if j == "hip" else P[:, j])
+        rad.append(r_)
+    return np.stack(A, 1), np.stack(B, 1), np.array(rad)
+
+
+def window_check(placed, half=60, report=print):
+    """For part B: the crowd as it moves (each couple at its own whole-beat offset) over the frames frame - half to
+    frame + half - 1, every pair of dancers in different couples: the closest approach and the frames under
+    min_clear_m (from the layout's joints, the class as solved)."""
+    F = CR["frame"]
+    kp, frames = load_span(CR["span"])
+    fr = [f for f in range(F - half, F + half) if frames[0] <= f <= frames[-1]]
+    lane_y = WORLD["class_line"]["lane_y"]
+    P = {}
+    for ld, fo in class_couples(F, kp, frames):
+        for n in (ld, fo):
+            P[(f"class_{ld}", n)] = np.stack([kp[n][frames.index(f)] for f in fr])
+    P[("instructor", "instructor")] = np.stack([kp["instructor"][frames.index(f)] for f in fr])
+    for s in placed:
+        for n in s["src"]:
+            rows = []
+            for f in fr:
+                f2 = min(max(shift_frame(f, s["k"]), frames[0]), frames[-1])
+                rows.append(place(kp[n][frames.index(f2)], s["src_lane_y"], s))
+            P[(s["id"], n)] = np.stack(rows)
+    keys = list(P)
+    caps = {k: caps_v(P[k]) for k in keys}
+    res = []
+    for a in range(len(keys)):
+        for b in range(a + 1, len(keys)):
+            if keys[a][0] == keys[b][0]:
+                continue
+            if np.linalg.norm(P[keys[a]][:, 1, :2] - P[keys[b]][:, 1, :2], axis=1).min() > 2.6:
+                continue
+            A0, A1, ra = caps[keys[a]]
+            B0, B1, rb = caps[keys[b]]
+            d = seg_dist_v(A0[:, :, None], A1[:, :, None], B0[:, None], B1[:, None]) - ra[None, :, None] - rb[None, None, :]
+            m = d.reshape(len(fr), -1).min(1)
+            res.append((float(m.min()), int(fr[int(m.argmin())]), int((m < CR["min_clear_m"]).sum()), keys[a], keys[b]))
+    res.sort()
+    bad = [x for x in res if x[0] < CR["min_clear_m"]]
+    couples_bad = sorted({x[3][0] for x in bad} | {x[4][0] for x in bad})
+    report(f"window {fr[0]}-{fr[-1]} ({len(fr)} frames): {len(bad)} pairs of dancers under {CR['min_clear_m'] * 100:.0f} cm "
+           f"at some frame ({len(couples_bad)} couples involved), {sum(x[2] for x in bad)} pair-frames; closest "
+           + str([(round(x[0], 3), x[1], x[3][0], x[4][0]) for x in res[:5]]))
+    return {"frames": [fr[0], fr[-1]], "pairs_under": len(bad), "couples_involved": couples_bad,
+            "pair_frames_under": int(sum(x[2] for x in bad)),
+            "closest": [(round(x[0], 3), x[1], x[3][0], x[3][1], x[4][0], x[4][1]) for x in res[:20]]}
 
 
 def main():
@@ -545,17 +820,20 @@ def main():
     rep = lambda s: (print(s), lines.append(s))
     views = {}
     for tag in ("2015", "2025"):
-        placed, others, pat, vis = build_view(tag, rep)
+        placed, others, pat, vis, rep_ = build_view(tag, rep)
         res, bad = check(others, rep)
-        views[tag] = {"couples": placed, "patterns": pat, "visibility": vis, "closest": res[:20], "under_min": bad}
+        views[tag] = {"couples": placed, "patterns": pat, "visibility": vis, "closest": res[:20], "under_min": bad,
+                      "repeats": rep_, "density": density(placed)}
+        rep(f"density {tag}: {views[tag]['density']}")
         if tag == "2015":
             placed15, others15 = placed, others
     cams = floor_cameras()
     hid = {c: sorted(set(sum((hidden_for(p, {k: v for k, v in others15.items()}, CR["camera_clear_m"]) for p in ps[:: max(1, len(ps) // 10)]), [])))
            for c, ps in cams.items()}
     for c, h in hid.items():
-        rep(f"crew's space round {c}: {len(h)} dancers left out of it at frame {CR['frame']}: {h[:8]}")
+        rep(f"crew's space round {c}: {len(h)} dancers left out of it at frame {CR['frame']}: {h[:10]}")
     occ = occlusion(placed15, rep) if "--occlusion" in sys.argv or "--report" in sys.argv else {}
+    win = window_check(placed15, report=rep) if "--window" in sys.argv or "--report" in sys.argv else {}
     counts = {"class": 7, "side_W": sum(s["id"].startswith("W") for s in placed15),
               "side_E": sum(s["id"].startswith("E") for s in placed15), "ends": sum(s["id"].startswith("C") for s in placed15)}
     counts["total"] = sum(counts.values())
@@ -563,7 +841,7 @@ def main():
     (OUT / "layout.json").write_text(json.dumps({"frame": CR["frame"], "span": CR["span"], "couples": placed15,
                                                  "views": views, "counts": counts, "closest": views["2015"]["closest"],
                                                  "under_min": views["2015"]["under_min"], "camera_hidden": hid,
-                                                 "occlusion": occ, "log": lines}, indent=1,
+                                                 "occlusion": occ, "window": win, "log": lines}, indent=1,
                                                 default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
     print("->", (OUT / "layout.json").relative_to(ROOT))
 

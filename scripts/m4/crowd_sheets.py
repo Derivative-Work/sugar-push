@@ -64,17 +64,16 @@ def ringed(view, cam, pats):
 
 
 def cast_table():
-    rows = ["| floor | couple | roles | lead: fig (sex) on rig (sex), height, worst bone, dressing | "
-            "follow: fig (sex) on rig (sex), height, worst bone, dressing | source |", "|" + "---|" * 6]
+    rows = ["| floor | couple | roles | lead: fig (sex) on rig fig (sex): height m (over the rig's), scale, dressing | "
+            "follow: the same | source @ frame |", "|" + "---|" * 6]
     for view in ("2015", "2025"):
         for s in L["views"][view]["couples"]:
             cells = []
             for role in ("lead", "follow"):
                 f = s[f"{role}_fit"]
                 fig, rf = s[f"{role}_fig"], s[f"{role}_rig_fig"]
-                w = f["worst"]
-                cells.append(f"{fig} ({CL.sex(fig)}) on {rf} ({CL.sex(rf)}), h {f['height']:.3f}, "
-                             f"{w} {f['ratios'][w]:.2f}, {f['method']}")
+                cells.append(f"{fig} ({CL.sex(fig)}) on {rf} ({CL.sex(rf)}): {f['height_m']:.2f} ({f['height_vs_rig']:.3f}), "
+                             f"×{f['scale']:.3f}, {f['method']}")
             rows.append(f"| {view} | {s['id']} | {s['pattern']} | {cells[0]} | {cells[1]} | "
                         f"{s['src'][0]}+{s['src'][1]} @ {s['src_frame']} |")
     t = "\n".join(rows) + "\n"
@@ -87,27 +86,28 @@ def caption(view, k):
     s = next(c for c in L["views"][view]["couples"] if c["id"] == k)
     lf, ff = s["lead_fit"], s["follow_fit"]
     return (f"{view} {k} {s['pattern']}: lead fig {s['lead_fig']} ({CL.sex(s['lead_fig'])}) on {s['src'][0]} "
-            f"(fig {s['lead_rig_fig']}), h {lf['height']:.2f}; follow fig {s['follow_fig']} ({CL.sex(s['follow_fig'])})"
-            f" on {s['src'][1]} (fig {s['follow_rig_fig']}), h {ff['height']:.2f}")
+            f"(fig {s['lead_rig_fig']}), {lf['height_m']:.2f} m; follow fig {s['follow_fig']} ({CL.sex(s['follow_fig'])})"
+            f" on {s['src'][1]} (fig {s['follow_rig_fig']}), {ff['height_m']:.2f} m")
 
 
 n = L["counts"]
+DEN = L["views"]["2015"]["density"]
 p15 = L["views"]["2015"]["patterns"]
 p25 = L["views"]["2025"]["patterns"]
 mix15 = ", ".join(f"{k} {v}" for k, v in sorted(p15.items()))
-sheet([(C / "2015" / f"{c}.png", f"2015 packed, {c}" + (" (a crew's space: the couple within 1 m hidden)" if c == "slot_mid" else ""))
+sheet([(C / "2015" / f"{c}.png", f"2015 packed, {c}" + (" (its crew space, 1 m round the camera, kept empty)" if c == "slot_mid" else ""))
        for c in ("wide_entrance", "mezzanine_down", "overhead", "slot_mid")], ROOT / "review" / "m4_crowd.jpg",
-      f"Packed floor, part A: 2015, chorus 1 frame {L['frame']}: {n['total']} couples (class {n['class']}, sides "
-      f"{n['side_W']} + {n['side_E']}, ends {n['ends']}; not a man leading a woman: {mix15}, the class's fig 11), "
+      f"Packed floor, part A2: 2015, frame {L['frame']}: {n['total']} couples, {DEN['m2_per_couple']} m² each, nearest "
+      f"{DEN['nearest_median_m']} m (class {n['class']}, sides {n['side_W']} + {n['side_E']}, ends {n['ends']}); "
       f"+{INFO['2015']['perimeter_added']} round the floor")
-sheet([(C / "2015" / "wide_entrance.png", f"2015: packed, {n['total']} couples ({mix15})"),
+sheet([(C / "2015" / "wide_entrance.png", f"2015: packed, {n['total']} couples, {DEN['m2_per_couple']} m² each"),
        (C / "2025" / "wide_entrance.png", f"2025: the class and {INFO['2025']['social_couples']} more "
         f"({7 + INFO['2025']['social_couples']} couples; " + ", ".join(f"{k} {v}" for k, v in p25.items()) + "), the perimeter thinned"),
        (C / "2026" / "wide_entrance.png", "2026: the class alone"),
-       (C / "2026c" / "wide_entrance.png", f"2026, S8: the floor refilled by clones ({n['total']} couples, one face)")],
+       (C / "2026c" / "wide_entrance.png", f"2026, S8: the floor refilled by clones ({n['total']} couples, one build, one face)")],
       ROOT / "review" / "m4_crowd_years.jpg", f"The crowd by year, wide_entrance (S1.2's camera), chorus 1 frame {L['frame']}")
 cells = [(ringed("2015", "wide_entrance", p15), "2015 wide_entrance: the couples that aren't a man leading a woman"),
-         (ringed("2015", "mezzanine_down", p15), "2015 mezzanine_down (W02, C3 out of this frame)"),
+         (ringed("2015", "mezzanine_down", p15), "2015 mezzanine_down"),
          (ringed("2025", "wide_entrance", p25), "2025 wide_entrance"), (None, "")]
 for view, pats in (("2015", p15), ("2025", p25)):
     for k in sorted(pats, key=lambda k_: (pats[k_] != "WM", k_)):
@@ -115,6 +115,6 @@ for view, pats in (("2015", p15), ("2025", p25)):
             cells.append((C / view / f"close_{k}_{t}.png", caption(view, k) if t == "a" else
                           f"{view} {k} {pats[k]} ({NAMES[pats[k]]}): the other side (both three-quarter, +1 stop)"))
 sheet(cells, ROOT / "review" / "m4_crowd_roles.jpg",
-      "The crowd's roles (human interventions 27): ringed on the wides, then each close (h: the person's height over the rig's;"
-      " every one of these on their own skeleton, retargeted)", th=600)
+      f"The crowd's roles (human interventions 27): {mix15}; ringed on the wides, then each close (each person's height "
+      "as scaled; on their own skeleton unless marked)", th=600)
 print(cast_table())

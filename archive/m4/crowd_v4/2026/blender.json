@@ -1,0 +1,20 @@
+{
+ "view": "2026",
+ "year": "2026",
+ "frame": 1716,
+ "social_couples": 0,
+ "perimeter_added": 0,
+ "perimeter": [],
+ "build_s": 1.5,
+ "solve_s": 47.7,
+ "crowd_s": 0.0,
+ "extras_s": 0.0,
+ "objects": 643,
+ "renders": {
+  "wide_entrance": {
+   "s": 2.2,
+   "hidden": []
+  }
+ },
+ "total_s": 51.6
+}

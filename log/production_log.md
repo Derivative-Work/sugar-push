@@ -7486,3 +7486,351 @@ whole beats.
 - **Sent back, before part B:** a denser floor (decisions 45).
 - **Charts added to git with `git add -f`:** `review/m4_crowd.jpg`, `review/m4_crowd_years.jpg`,
   `review/m4_crowd_roles.jpg`.
+
+## 43. 2026-11-28 — M4: the packed floor, part A2 (64 couples at 5.5 m² each, every crowd dancer at a plausible adult height, the clones on one build; built by a subagent, reviewed by the agent; decisions 45)
+
+Stills only, Blender (Eevee), no generation. The part A renders, `layout.json` and `cast_table.md` are archived in
+`archive/m4/crowd_v4`; the part A sheets are in git.
+
+### Density
+
+**2015: 64 couples, 5.47 m² each, nearest neighbour 1.67 m.**
+
+| area | couples |
+|---|---|
+| the class line, as built | 7 |
+| west column | 27 |
+| east column | 26 |
+| the ends of the centre column (two south of the class, two behind the instructor) | 4 |
+
+**The layout:**
+- **Lanes:** 14 side lanes, 1.7 m apart from y −11.0 to +11.1. Each has a slot at both x (inner a at |x| 3.0,
+  outer b at 5.6: the slot ends nearly touch), so the columns are no longer alternating.
+- **Jitter:** each slot's centre moves up to ±0.25 m in x and ±0.12 m in y, so the floor isn't a grid.
+- **Floorcraft:** slots are 3–10° off parallel, 20 of 57 turned 180° (rotated, never mirrored), at offsets of −12
+  to +9 beats. Neighbours within 3.2 m never share a source couple and phase.
+- **Sources:** lead3+follow4 ×15, lead0+follow1 ×12, lead4+follow5 ×9, and lead1+follow2, lead5+follow6,
+  lead6+follow0 ×7 each.
+- **Dropped:** 3 of the 60 slots.
+  - W07b: slot_mid's camera stands there.
+  - E00a and E00b: they sat within 2 m of the entrance camera, `crowd.clear_cams`. At 1.2–1.7 m from it they had
+    shown as a head and a hand cut by the bottom of S1.2's frame.
+- **Crew spaces are now kept empty in the layout.** No couple has a body within 1 m of where slot_mid or the M4 shot
+  cameras stand. Part A left the couples there and hid them per camera.
+
+**Density, measured the coordinator's way.** The floor is 14 × 25 m = 350 m². Couple centres are the slots' centres,
+with the class at x 0 on its lanes.
+
+| | part A | part A2 |
+|---|---|---|
+| couples | 39 | 64 |
+| m² per couple | 9.0 | 5.47 |
+| nearest neighbour, median | 3.06 m | 1.67 m |
+| nearest neighbour, min / max | | 1.02 m / 2.4 m |
+
+**Near misses:** 18 slots (25%, `crowd.near_miss`) try every draw and keep the one whose nearest body comes closest
+to 12.5 cm. If it's still outside 5–20 cm, the slot slides along its own axis, up to 0.9 m in 4 cm steps.
+- Four slid: E03b 0.52 m, E01b 0.28 m, W05b and E07b 0.08 m.
+- The result is five near misses at the frame.
+
+**The closest bodies, as built** (Blender, every dancer on their own scaled skeleton, frame 1716): 0 pairs across
+couples under 2 cm.
+
+| clearance | pair |
+|---|---|
+| 16.6 cm | E07a–E07b follows |
+| 16.8 cm | E01a–E01b |
+| 17.5 cm | C2–C3 |
+| 18.2 cm | W04b–W05b |
+| 18.7 cm | E03a–E03b |
+| 43 cm, then 49 cm and over | everyone else |
+
+The 2026 clones' floor (the same slots) has the same five, from 16.5 cm.
+
+**Roles** (decisions 44, scaled up). 9 of the 57 social couples aren't a man leading a woman. With the class's
+fig 11 leading a woman, that's 10 of 64 on the floor, one in 6.4.
+
+| floor | slot | pattern | seen in `wide_entrance` | seen in `mezzanine_down` |
+|---|---|---|---|---|
+| 2015 | C0 | woman leading a man | 97%, 4.1 m (front left, large) | out of frame |
+| 2015 | E04b | woman leading a man | 69%, 7.5 m | 83% |
+| 2015 | W06a | woman leading a man | 64%, 12.5 m | 100% |
+| 2015 | C3, W03b, W09a | women leading women | | |
+| 2015 | E06a, E08b, E11b | men leading men | | |
+| 2025 | W06a | woman leading a man (beside the class) | 100% | 99% |
+
+- **How the slots were chosen:** the women-led slots are picked on a first layout: the two nearest the wide sees
+  whole (85% or more), then one both cameras see. The floor is then laid out again, with those slots drawing only
+  source couples a woman can lead on.
+- **Which rigs a woman can lead on:** with heights scaled, any lead rig she fits within 3% at no more than 1.78 m.
+  That's every lead rig but lead1 (fig 20, 1.89 m). Part A used lead4 only.
+- **Same-sex couples** go on slots whose rigs fit them, spread more than 4 m from each other.
+
+### Heights
+
+Every retargeted crowd person is scaled uniformly to their rig's height, kept within a plausible adult range for their
+sex (`crowd.heights`: women 1.55–1.78 m, men 1.65–1.92 m). The transfer dancers (same-sex, within 5%) take the rig's
+own size.
+
+**2015, the 114 crowd dancers:**
+- 109 are retargeted, 5 by transfer.
+- Scale factors run 0.82 to 1.09.
+- Women are 1.615–1.78 m, men 1.65–1.89 m.
+- **Height over the rig's: 0.988–1.022.** 108 are within 1%. The 6 that aren't are the clamped mixed roles:
+  - women leading at 1.78 m on fig 11's 1.80 m rig (0.988) or fig 24's 1.81 m rig (0.985, in 2025);
+  - a man following at 1.65 m on fig 37's 1.615 m rig (1.022).
+- None is outside the ranges; no "few just outside" was needed.
+- **Wrists:** all 218 retargeted wrists in 2015 are within 0.04 cm of the copy's, as are all 12 in 2025 and all 256
+  on the 2026 clones' floor. Part A's 2–5 cm misses are gone.
+- **Feet:** the floor correction is at most 0.8 cm.
+
+**The retarget with a scale.** The person's rig object is the copy's transform times a uniform scale. The hips take
+the copy's x, y over the scale and its height times the rest-hips ratio. The foot correction and the wrist targets
+are divided by the scale (`blender/m4_crowd.py` `Retarget`). Copied rigs still match the solve within 0.001 mm at
+their source frames.
+
+### Casting, tints, repeats (decisions 45: questions 25, 27, 31)
+
+- **Pool:** 22 people, fig 19 now in (10 women, 12 men) for 114 dancers.
+  - Women up to 7 uses (fig 1), the rest 5–6.
+  - Men 4–6.
+- **Kept apart in every camera:**
+  - **The greedy pass:** each dancer takes the least-used person who is at least 6 m from their other copies on the
+    floor. In each of `wide_entrance`, `mezzanine_down`, `overhead` and `slot_mid`, the two copies' chests must
+    also be at least 15% of the frame's width apart wherever both are at least 80 px tall (`crowd.repeat_min_px`;
+    farther than about 13 m in the wide, faces and clothes can't be told apart). Where nobody fits, the spacing
+    steps down (`crowd.repeat_tiers`). 109 dancers fit at the first tier, 5 at the second.
+  - **Then 20,000 swap tries** between same-sex dancers, kept where they space repeats further or scale people less.
+  - **Result:** no repeat pair under 6 m on the floor (nearest 6.04 m). In the cameras, the nearest recognisable
+    repeat pairs are 206 px apart in the wide, 342 in the mezzanine, 731 overhead and 517 in slot_mid. All are over
+    the 192 px line.
+- **Tints by outfit** (`Outfits` in `blender/m4_crowd.py`, `crowd.outfit_hues`):
+  - The key is the clothes asset; the green-striped top is `male_casualsuit03`, worn by figs 2, 5, 19, 22, 28, 39
+    and 47.
+  - The class's outfits count as worn. Every later wearer gets the next of 12 hue turns.
+  - On the 2015 floor: casualsuit03 ×36, female_elegantsuit01 ×25, male_casualsuit05 ×20, and 5–10 each of the
+    rest.
+- **Fig 46** replaces fig 47 as the hall's scale person at table S1, and counts as a use of fig 46 when the perimeter
+  is spaced.
+- **The perimeter** keeps its repeats 6 m from the same figure's floor copies and 15% of the width apart in the
+  cameras, at most 8 uses in the frame. 2015 adds 32 people (24 at tables, 4 at the floor's edge, 2 at the bar,
+  2 at the rail); 2025 adds 13 (9, 2, 1, 1).
+
+### The 2026 clones (decisions 45: question 28)
+
+Every clone is now retargeted onto the donors' own bodies, one build each (`crowd.clone_heights`):
+- leads are fig 36 scaled to 1.82 m;
+- follows are fig 25 scaled to 1.68 m, wearing fig 36's head (`Wardrobe.dress` onto fig 25's own skeleton) and
+  tinted 0.42 as before.
+
+This covers the class (every dancer but the Follow, the instructor included, as `stage_clones` did) and all 57 crowd
+couples. The class dancers' own meshes are hidden. No clone wrist is further than 0.04 cm off.
+
+### By eye (`review/m4_crowd_roles.jpg`)
+
+All nine 2015 mixed-role couples and 2025's W06a are seen close from two sides, everyone else hidden (the hall's
+people too, after one stood in front of E11b's first view).
+- No stretching anywhere. These are their own skeletons.
+- Each pair's heights look natural: women leading at 1.68–1.78 m, men following at 1.65–1.70 m.
+- The holds meet. W06a's woman leads a turn, her arm over the man.
+
+### The M4 shot cameras
+
+| camera | main couple hidden (mean / worst / frames over 10%) | crowd dancers in frame (mean / max) | nearest crowd dancer |
+|---|---|---|---|
+| S2.2 | 0% / 0% / 0 of 105 | 20.6 / 25 | 4.9 m |
+| S6.3 | 0% / 0% / 0 of 81 | 26.3 / 29 | 5.8 m |
+| S8.4 | 0% / 0% / 0 of 129 | 30.8 / 36 | 3.2 m |
+
+No crowd dancer is in any shot camera's 1 m space at 1716. S2.2's and S8.4's paths still pass class dancers (the
+shots' own staging).
+
+### Looking ahead to part B (measured, not started)
+
+**`crowd_layout.py` `window_check`** moves the crowd as part B will. Each couple runs on at its own whole-beat
+offset over the 120 frames 1656–1775, the class as solved, every pair of dancers across couples checked with
+vectorised capsules (3 s for the floor).
+- 4 pairs come under 2 cm at some frame, involving 6 couples, 56 pair-frames in all.
+- The worst is E03a–E03b, 19 cm through each other at 1673.
+- Then C2–C3 at −3 cm and E07a–E07b at +1 cm.
+- These are mostly the slots slid for near misses at the still's frame: a near miss at one frame turns into a
+  collision a beat later.
+
+### Commands, timings, memory
+
+- `.venv/bin/python -I scripts/m4/crowd_layout.py --report`: 32 s, 0.11 GB. Two layouts, 20,000 swap tries,
+  occlusion and the window check. It reproduces from the seeds.
+- The renders, one Blender process per view: `OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python blender/m4_crowd.py -- --view {2015 --cams wide_entrance,mezzanine_down,overhead,slot_mid --closeups | 2025 --cams wide_entrance --closeups | 2026 --cams wide_entrance | 2026c --cams wide_entrance}`.
+- `.venv/bin/python -I scripts/m4/crowd_sheets.py`, then `scripts/manifest.sh`.
+
+**Per 2015 process** (measured alone first): about 104–119 s and 5.1 GB peak.
+- build 1.3 s;
+- the solve 44 s;
+- the crowd 19–22 s (114 dancers);
+- the perimeter 11 s;
+- renders 2.6–4.8 s each;
+- 18 close-ups 11 s.
+
+**All four in parallel:** 2025 75 s / 3.5 GB, 2026 55 s / 2.7 GB, 2026 clones 73 s / 3.7 GB. The lowest free
+memory was 25.5 GB of 38 GB. The GPU was checked free first.
+
+2026 was re-rendered too, for fig 46 at table S1.
+
+### Outputs
+
+- `review/m4_crowd.jpg`, `review/m4_crowd_years.jpg` and `review/m4_crowd_roles.jpg`: the same names, redone.
+- `renders/m4/crowd/<view>/` (pngs, close-ups, `blender.json`, `joints.json`).
+- `renders/m4/crowd/layout.json`: views with couples, patterns, visibility, density and repeats; `window`; occlusion.
+- `renders/m4/crowd/cast_table.md`, below.
+- `archive/m4/crowd_v4` (part A).
+
+### Deviations (for `decisions`)
+
+1. **64 couples,** inside 55–65.
+2. **Crew spaces kept empty in the layout,** not hidden per camera. `wide_entrance` gets a 2 m clear space, which
+   drops two front-right slots.
+3. **Women may lead on any lead rig they fit at a plausible height** (all but lead1), not only lead4.
+4. **Women up to 7 uses, men up to 6** (decisions 45 accepted repeats with tints).
+5. **Repeats are judged in a camera only where both copies are at least 80 px tall.**
+6. **Slot positions jittered,** and near-miss slides of up to 0.52 m.
+
+### Open questions (packed floor, A2)
+
+32. **Near misses:** five at the still's frame (16.6–18.7 cm). Four come from sliding a slot toward a neighbour, and
+    C2–C3 from the draw alone. Enough
+    for "constantly redirecting", or should more couples be closer? Over a 4 s window those slides become the
+    collisions above.
+33. **S1.2's women leading men:** C0 is large but at the left edge of the frame (97% in it), and E04b and W06a are
+    mid-floor. The front right is now clear for the camera's 2 m space. Is that right for S1.2, or move a women-led
+    couple to the front centre-right?
+34. **The camera repeat check** ignores copies under 80 px tall (beyond about 13 m in the wide). Is that the right
+    line? At 0 px every far repeat would count, and the 10 women can't be spread that far.
+35. **The clones' one build:** leads 1.82 m and follows 1.68 m. Right heights for S8's uncanny floor?
+
+### Part B: how I'd do it
+
+1. **Clearance on every frame of the 120.**
+   - **The window:** S1.2's clip is at the song's start, and its crowd motion comes from chorus 1 by whole beats.
+     The window check runs on exactly that mapping.
+   - **The layout draws against the whole window,** not one frame. Each draw (source, offset, angle, turn) is
+     scored by its minimum clearance over all 120 frames against the placed neighbours (vectorised: about 10 ms a
+     draw, about 90 s for the floor).
+   - **Near misses** are sought on the window minimum (5–20 cm at the closest frame) instead of at one frame.
+   - **Where no draw clears:** first a slide along the slot axis, checked on the window. Then floorcraft, as the
+     human describes it: for the beats where two couples would meet, one of them dances an in-place pattern (a
+     sugar push or a left side pass from its own source at another offset), cut on whole beats. Last, the slot
+     drops.
+   - **Then the built bodies:** every frame of the scaled, retargeted skeletons is exported from Blender (`rig_kp`
+     per frame), and the same check runs on them. Part B ships only with 0 pairs under 2 cm on every frame.
+2. **Feet on the scaled bodies.**
+   - **Plant the feet by construction:** the retarget gets a two-bone leg solve, as the arms have, from the hip to
+     the copy's ankle every frame, with the toe taking the copy's foot rotation. Each planted foot then sits exactly
+     where the solve put the copy's. With heights within −1.2/+2.2% of the rigs, the legs always reach.
+   - **Steady the hips:** the hips' height is set once per couple from the rest ratio, not by a per-frame floor
+     correction that could jitter.
+   - **The check:** stance frames come from the copy's feet (the solve's contacts: foot under 3 cm and under
+     0.1 m/s). On the retargeted foot over each stance, measure the horizontal drift (max − min) and the height
+     against the floor. Flag drift over 1 cm, or float or sink over 1 cm, per dancer and foot, with a sheet of the
+     worst.
+   - **Cost:** per-frame posing for about 118 dancers × 120 frames, done in numpy rather than by depsgraph updates,
+     a few minutes.
+
+### The casting table (`renders/m4/crowd/cast_table.md`; height m, its ratio to the rig's, the scale, the dressing)
+
+| floor | couple | roles | lead: fig (sex) on rig fig (sex): height m (over the rig's), scale, dressing | follow: the same | source @ frame |
+|---|---|---|---|---|---|
+| 2015 | W00a | MW | 28 (M) on 11 (F): 1.80 (1.000), ×1.018, retarget | 43 (F) on 27 (F): 1.65 (1.000), ×1.080, retarget | lead4+follow5 @ 1836 |
+| 2015 | W00b | MW | 4 (M) on 24 (M): 1.81 (1.000), ×1.046, retarget | 23 (F) on 21 (F): 1.70 (1.000), ×0.906, retarget | lead0+follow1 @ 1696 |
+| 2015 | W01a | MW | 2 (M) on 20 (M): 1.89 (1.000), ×0.958, retarget | 1 (F) on 9 (F): 1.67 (1.000), ×1.005, retarget | lead1+follow2 @ 1517 |
+| 2015 | W01b | MW | 8 (M) on 16 (M): 1.68 (1.000), ×1.050, retarget | 33 (F) on 15 (F): 1.68 (1.000), ×0.852, retarget | lead5+follow6 @ 1836 |
+| 2015 | W02a | MW | 30 (M) on 18 (M): 1.75 (1.000), ×1.009, retarget | 39 (F) on 37 (F): 1.61 (1.000), ×0.835, retarget | lead3+follow4 @ 1736 |
+| 2015 | W02b | MW | 6 (M) on 20 (M): 1.89 (1.000), ×0.855, retarget | 45 (F) on 9 (F): 1.67 (1.000), ×0.895, retarget | lead1+follow2 @ 1736 |
+| 2015 | W03a | MW | 42 (M) on 18 (M): 1.75 (1.000), ×1.001, retarget | 7 (F) on 37 (F): 1.61 (1.000), ×1.057, retarget | lead3+follow4 @ 1836 |
+| 2015 | W03b | WW | 47 (F) on 11 (F): 1.78 (0.988), ×0.976, retarget | 5 (F) on 27 (F): 1.65 (1.000), ×0.880, retarget | lead4+follow5 @ 1636 |
+| 2015 | W04a | MW | 10 (M) on 16 (M): 1.68 (1.000), ×1.000, lbs | 19 (F) on 15 (F): 1.68 (1.000), ×0.955, retarget | lead5+follow6 @ 1736 |
+| 2015 | W04b | MW | 12 (M) on 20 (M): 1.89 (1.000), ×0.942, retarget | 43 (F) on 9 (F): 1.67 (1.000), ×1.092, retarget | lead1+follow2 @ 1676 |
+| 2015 | W05a | MW | 0 (M) on 16 (M): 1.68 (1.000), ×0.998, retarget | 33 (F) on 15 (F): 1.68 (1.000), ×0.852, retarget | lead5+follow6 @ 1636 |
+| 2015 | W05b | MW | 4 (M) on 18 (M): 1.75 (1.000), ×1.017, retarget | 1 (F) on 37 (F): 1.61 (1.000), ×0.972, retarget | lead3+follow4 @ 1796 |
+| 2015 | W06a | WM | 23 (F) on 11 (F): 1.78 (0.988), ×0.948, retarget | 8 (M) on 27 (F): 1.65 (1.000), ×1.035, retarget | lead4+follow5 @ 1756 |
+| 2015 | W06b | MW | 22 (M) on 24 (M): 1.81 (1.000), ×1.005, retarget | 39 (F) on 21 (F): 1.70 (1.000), ×0.879, retarget | lead0+follow1 @ 1736 |
+| 2015 | W07a | MW | 28 (M) on 18 (M): 1.75 (1.000), ×0.992, retarget | 7 (F) on 37 (F): 1.61 (1.000), ×1.057, retarget | lead3+follow4 @ 1556 |
+| 2015 | W08a | MW | 42 (M) on 32 (M): 1.72 (1.000), ×0.979, retarget | 45 (F) on 3 (F): 1.61 (1.000), ×0.866, retarget | lead6+follow0 @ 1716 |
+| 2015 | W08b | MW | 6 (M) on 24 (M): 1.81 (1.000), ×0.818, retarget | 19 (F) on 21 (F): 1.70 (1.000), ×0.967, retarget | lead0+follow1 @ 1736 |
+| 2015 | W09a | WW | 47 (F) on 11 (F): 1.78 (0.988), ×0.976, retarget | 1 (F) on 27 (F): 1.65 (1.000), ×1.000, lbs | lead4+follow5 @ 1556 |
+| 2015 | W09b | MW | 30 (M) on 18 (M): 1.75 (1.000), ×1.009, retarget | 43 (F) on 37 (F): 1.61 (1.000), ×1.056, retarget | lead3+follow4 @ 1796 |
+| 2015 | W10a | MW | 22 (M) on 18 (M): 1.75 (1.000), ×0.976, retarget | 5 (F) on 37 (F): 1.61 (1.000), ×0.861, retarget | lead3+follow4 @ 1796 |
+| 2015 | W10b | MW | 2 (M) on 20 (M): 1.89 (1.000), ×0.958, retarget | 23 (F) on 9 (F): 1.67 (1.000), ×0.890, retarget | lead1+follow2 @ 1477 |
+| 2015 | W11a | MW | 28 (M) on 11 (F): 1.80 (1.000), ×1.018, retarget | 39 (F) on 27 (F): 1.65 (1.000), ×0.854, retarget | lead4+follow5 @ 1616 |
+| 2015 | W11b | MW | 0 (M) on 32 (M): 1.72 (1.000), ×1.023, retarget | 33 (F) on 3 (F): 1.61 (1.000), ×0.819, retarget | lead6+follow0 @ 1816 |
+| 2015 | W12a | MW | 4 (M) on 18 (M): 1.75 (1.000), ×1.017, retarget | 7 (F) on 37 (F): 1.61 (1.000), ×1.057, retarget | lead3+follow4 @ 1836 |
+| 2015 | W12b | MW | 40 (M) on 24 (M): 1.81 (1.000), ×1.004, retarget | 19 (F) on 21 (F): 1.70 (1.000), ×0.967, retarget | lead0+follow1 @ 1876 |
+| 2015 | W13a | MW | 12 (M) on 24 (M): 1.81 (1.000), ×0.901, retarget | 47 (F) on 21 (F): 1.70 (1.000), ×0.932, retarget | lead0+follow1 @ 1816 |
+| 2015 | W13b | MW | 10 (M) on 16 (M): 1.68 (1.000), ×1.000, lbs | 45 (F) on 15 (F): 1.68 (1.000), ×0.901, retarget | lead5+follow6 @ 1696 |
+| 2015 | E01a | MW | 30 (M) on 18 (M): 1.75 (1.000), ×1.009, retarget | 7 (F) on 37 (F): 1.61 (1.000), ×1.057, retarget | lead3+follow4 @ 1756 |
+| 2015 | E01b | MW | 22 (M) on 24 (M): 1.81 (1.000), ×1.005, retarget | 19 (F) on 21 (F): 1.70 (1.000), ×0.967, retarget | lead0+follow1 @ 1716 |
+| 2015 | E02a | MW | 8 (M) on 32 (M): 1.72 (1.000), ×1.077, retarget | 1 (F) on 3 (F): 1.61 (1.000), ×0.972, retarget | lead6+follow0 @ 1816 |
+| 2015 | E02b | MW | 12 (M) on 24 (M): 1.81 (1.000), ×0.901, retarget | 47 (F) on 21 (F): 1.70 (1.000), ×0.932, retarget | lead0+follow1 @ 1816 |
+| 2015 | E03a | MW | 42 (M) on 32 (M): 1.72 (1.000), ×0.979, retarget | 33 (F) on 3 (F): 1.61 (1.000), ×0.819, retarget | lead6+follow0 @ 1896 |
+| 2015 | E03b | MW | 2 (M) on 20 (M): 1.89 (1.000), ×0.958, retarget | 39 (F) on 9 (F): 1.67 (1.000), ×0.863, retarget | lead1+follow2 @ 1716 |
+| 2015 | E04a | MW | 4 (M) on 32 (M): 1.72 (1.000), ×0.995, retarget | 43 (F) on 3 (F): 1.61 (1.000), ×1.057, retarget | lead6+follow0 @ 1756 |
+| 2015 | E04b | WM | 45 (F) on 16 (M): 1.68 (1.000), ×0.898, retarget | 28 (M) on 15 (F): 1.68 (1.000), ×0.950, retarget | lead5+follow6 @ 1536 |
+| 2015 | E05a | MW | 22 (M) on 18 (M): 1.75 (1.000), ×0.976, retarget | 7 (F) on 37 (F): 1.61 (1.000), ×1.057, retarget | lead3+follow4 @ 1576 |
+| 2015 | E05b | MW | 6 (M) on 24 (M): 1.81 (1.000), ×0.818, retarget | 19 (F) on 21 (F): 1.70 (1.000), ×0.967, retarget | lead0+follow1 @ 1636 |
+| 2015 | E06a | MM | 10 (M) on 16 (M): 1.68 (1.000), ×1.000, lbs | 0 (M) on 15 (F): 1.68 (1.000), ×1.001, retarget | lead5+follow6 @ 1836 |
+| 2015 | E06b | MW | 30 (M) on 32 (M): 1.72 (1.000), ×0.988, retarget | 23 (F) on 3 (F): 1.61 (1.000), ×0.861, retarget | lead6+follow0 @ 1896 |
+| 2015 | E07a | MW | 2 (M) on 20 (M): 1.89 (1.000), ×0.958, retarget | 1 (F) on 9 (F): 1.67 (1.000), ×1.005, retarget | lead1+follow2 @ 1756 |
+| 2015 | E07b | MW | 40 (M) on 24 (M): 1.81 (1.000), ×1.004, retarget | 5 (F) on 21 (F): 1.70 (1.000), ×0.907, retarget | lead0+follow1 @ 1696 |
+| 2015 | E08a | MW | 12 (M) on 24 (M): 1.81 (1.000), ×0.901, retarget | 47 (F) on 21 (F): 1.70 (1.000), ×0.932, retarget | lead0+follow1 @ 1876 |
+| 2015 | E08b | MM | 4 (M) on 18 (M): 1.75 (1.000), ×1.017, retarget | 8 (M) on 37 (F): 1.65 (1.022), ×1.035, retarget | lead3+follow4 @ 1536 |
+| 2015 | E09a | MW | 22 (M) on 11 (F): 1.80 (1.000), ×1.002, retarget | 39 (F) on 27 (F): 1.65 (1.000), ×0.854, retarget | lead4+follow5 @ 1796 |
+| 2015 | E09b | MW | 42 (M) on 18 (M): 1.75 (1.000), ×1.001, retarget | 43 (F) on 37 (F): 1.61 (1.000), ×1.056, retarget | lead3+follow4 @ 1556 |
+| 2015 | E10a | MW | 0 (M) on 16 (M): 1.68 (1.000), ×0.998, retarget | 23 (F) on 15 (F): 1.68 (1.000), ×0.895, retarget | lead5+follow6 @ 1756 |
+| 2015 | E10b | MW | 6 (M) on 24 (M): 1.81 (1.000), ×0.818, retarget | 45 (F) on 21 (F): 1.70 (1.000), ×0.912, retarget | lead0+follow1 @ 1696 |
+| 2015 | E11a | MW | 28 (M) on 18 (M): 1.75 (1.000), ×0.992, retarget | 33 (F) on 37 (F): 1.61 (1.000), ×0.818, retarget | lead3+follow4 @ 1816 |
+| 2015 | E11b | MM | 40 (M) on 11 (F): 1.80 (1.000), ×1.001, retarget | 10 (M) on 27 (F): 1.65 (1.000), ×0.992, retarget | lead4+follow5 @ 1556 |
+| 2015 | E12a | MW | 4 (M) on 18 (M): 1.75 (1.000), ×1.017, retarget | 7 (F) on 37 (F): 1.61 (1.000), ×1.057, retarget | lead3+follow4 @ 1796 |
+| 2015 | E12b | MW | 8 (M) on 32 (M): 1.72 (1.000), ×1.077, retarget | 1 (F) on 3 (F): 1.61 (1.000), ×0.972, retarget | lead6+follow0 @ 1716 |
+| 2015 | E13a | MW | 30 (M) on 18 (M): 1.75 (1.000), ×1.009, retarget | 39 (F) on 37 (F): 1.61 (1.000), ×0.835, retarget | lead3+follow4 @ 1656 |
+| 2015 | E13b | MW | 2 (M) on 20 (M): 1.89 (1.000), ×0.958, retarget | 47 (F) on 9 (F): 1.67 (1.000), ×0.915, retarget | lead1+follow2 @ 1896 |
+| 2015 | C0 | WM | 23 (F) on 11 (F): 1.78 (0.988), ×0.948, retarget | 0 (M) on 27 (F): 1.65 (1.000), ×0.983, retarget | lead4+follow5 @ 1536 |
+| 2015 | C1 | MW | 40 (M) on 24 (M): 1.81 (1.000), ×1.004, retarget | 45 (F) on 21 (F): 1.70 (1.000), ×0.912, retarget | lead0+follow1 @ 1716 |
+| 2015 | C2 | MW | 42 (M) on 18 (M): 1.75 (1.000), ×1.001, retarget | 43 (F) on 37 (F): 1.61 (1.000), ×1.056, retarget | lead3+follow4 @ 1517 |
+| 2015 | C3 | WW | 5 (F) on 11 (F): 1.78 (0.988), ×0.949, retarget | 1 (F) on 27 (F): 1.65 (1.000), ×1.000, lbs | lead4+follow5 @ 1576 |
+| 2025 | W06a | WM | 19 (F) on 24 (M): 1.78 (0.985), ×1.012, retarget | 0 (M) on 21 (F): 1.70 (1.000), ×1.013, retarget | lead0+follow1 @ 1796 |
+| 2025 | W09a | MW | 42 (M) on 18 (M): 1.75 (1.000), ×1.001, retarget | 43 (F) on 37 (F): 1.61 (1.000), ×1.056, retarget | lead3+follow4 @ 1896 |
+| 2025 | E07a | MW | 2 (M) on 20 (M): 1.89 (1.000), ×0.958, retarget | 1 (F) on 9 (F): 1.67 (1.000), ×1.005, retarget | lead1+follow2 @ 1736 |
+
+#### Lead agent's review
+
+- **Looked at** the redone `review/m4_crowd.jpg`, `m4_crowd_years.jpg` and `m4_crowd_roles.jpg`:
+  - **S1.2's wide and the mezzanine view now read packed:** the floor full to both walls, couples overlapping in
+    depth, the front rows close to the camera. The year sheet goes from that to 10 couples, the class alone and the
+    clones, who now read as one couple repeated across the whole floor;
+  - **the overhead still shows bare floor round the main couple,** because the layout keeps every shot camera's crew
+    space empty at once (slot_mid, S2.2, S6.3, S8.4). A crew space belongs to its own shot: in part B and at M5 each
+    shot keeps only its own camera's clear;
+  - **the striped suit** (male_casualsuit03) is on 36 of the 114 crowd dancers, a third of them, and three wear it
+    in the front right of S1.2's wide. Hue turns don't hide the stripes, so it reads as a uniform. Route (b) redraws the
+    clothes, so it's a watch item for part B rather than a blocker;
+  - **the ten mixed-role couples** hold together close up; C0 (a woman leading a man) is large at the front left of
+    S1.2.
+- **Measured again:**
+  - **density** (`layout.json`): 64 couples, 5.47 m² each, the nearest couple a median 1.67 m away (1.02–2.40), as
+    reported;
+  - **clearance** (`renders/m4/crowd/2015/joints.json`, bone axes sampled every 1/11 of a limb, couples within 4 m):
+    the five closest pairs are the subagent's five near misses, 27–39 cm between bone axes (W04b–W05b, C2–C3,
+    E07a–E07b, E03a–E03b, E01a–E01b), which fits its 16.6–18.7 cm between surfaces. The next is 58 cm;
+  - **heights:** 11 heights in the crowd, 1.61–1.89 m, the class's own: every crowd dancer takes their rig's height
+    within the plausible range. So every woman who leads is 1.78 m (on fig 11's 1.80 m rig) and every man who follows
+    1.65 m. That's acceptable for the look test; at M5 each couple solves on its own bodies;
+  - **roles:** 48 of the 57 social couples a man leading a woman, 3 women leading men, 3 women leading women, 3 men
+    leading men.
+- **The agent's answers to the subagent's open questions:**
+  - **32, near misses:** enough at one frame. Over part B's clip, a quarter of the slots keep looking for one, scored
+    on the clip's own minimum;
+  - **33, C0 at the left edge of S1.2:** left there; the human can move it;
+  - **34, 80 px for a recognisable repeat:** accepted for now;
+  - **35, the clones at 1.82 and 1.68 m:** accepted.
+- **Accepted:** the five deviations, with crew spaces kept per shot from now on (above).
+- **Next:** part B (decisions 46).
+- **Charts in git:** the three sheets, redone in place.

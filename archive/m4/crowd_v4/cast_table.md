@@ -1,0 +1,37 @@
+| floor | couple | roles | lead: fig (sex) on rig (sex), height, worst bone, dressing | follow: fig (sex) on rig (sex), height, worst bone, dressing | source |
+|---|---|---|---|---|---|
+| 2015 | W00 | MW | 12 (M) on 20 (M), h 1.062, LeftLeg 1.11, retarget | 45 (F) on 9 (F), h 1.117, LeftUpLeg 1.27, retarget | lead1+follow2 @ 1896 |
+| 2015 | W01 | MW | 8 (M) on 24 (M), h 0.883, LeftUpLeg 0.85, retarget | 47 (F) on 21 (F), h 1.072, LeftUpLeg 1.13, retarget | lead0+follow1 @ 1497 |
+| 2015 | W02 | WW | 5 (F) on 11 (F), h 1.041, Neck 1.07, retarget | 1 (F) on 27 (F), h 1.007, Spine1 0.96, lbs | lead4+follow5 @ 1536 |
+| 2015 | W03 | MW | 40 (M) on 20 (M), h 0.953, LeftUpLeg 0.85, retarget | 7 (F) on 9 (F), h 0.915, Neck 0.84, retarget | lead1+follow2 @ 1736 |
+| 2015 | W04 | MW | 28 (M) on 18 (M), h 1.008, LeftUpLeg 0.94, retarget | 39 (F) on 37 (F), h 1.198, LeftUpLeg 1.36, retarget | lead3+follow4 @ 1776 |
+| 2015 | W05 | MW | 22 (M) on 20 (M), h 0.952, LeftUpLeg 0.85, retarget | 43 (F) on 9 (F), h 0.915, Neck 0.86, retarget | lead1+follow2 @ 1876 |
+| 2015 | W06 | WM | 45 (F) on 11 (F), h 1.035, LeftUpLeg 1.09, retarget | 4 (M) on 27 (F), h 1.046, Spine2 1.53, retarget | lead4+follow5 @ 1776 |
+| 2015 | W07 | MW | 42 (M) on 32 (M), h 1.021, LeftLeg 1.11, retarget | 33 (F) on 3 (F), h 1.221, LeftUpLeg 1.37, retarget | lead6+follow0 @ 1776 |
+| 2015 | W08 | MW | 30 (M) on 16 (M), h 1.038, LeftForeArm 1.11, retarget | 5 (F) on 15 (F), h 1.116, Spine1 1.20, retarget | lead5+follow6 @ 1896 |
+| 2015 | W09 | MW | 0 (M) on 16 (M), h 1.002, Neck 1.06, retarget | 23 (F) on 15 (F), h 1.117, LeftUpLeg 1.19, retarget | lead5+follow6 @ 1756 |
+| 2015 | W10 | MM | 2 (M) on 20 (M), h 1.044, hips 1.07, retarget | 10 (M) on 9 (F), h 0.996, Spine2 1.42, retarget | lead1+follow2 @ 1836 |
+| 2015 | W11 | MW | 6 (M) on 24 (M), h 1.223, LeftUpLeg 1.31, retarget | 1 (F) on 21 (F), h 0.977, Neck 0.90, retarget | lead0+follow1 @ 1616 |
+| 2015 | W12 | MW | 22 (M) on 32 (M), h 1.047, LeftLeg 1.12, retarget | 39 (F) on 3 (F), h 1.197, LeftUpLeg 1.36, retarget | lead6+follow0 @ 1716 |
+| 2015 | W13 | MW | 12 (M) on 20 (M), h 1.062, LeftLeg 1.11, retarget | 7 (F) on 9 (F), h 0.915, Neck 0.84, retarget | lead1+follow2 @ 1497 |
+| 2015 | E00 | MW | 40 (M) on 24 (M), h 0.996, LeftUpLeg 0.93, retarget | 45 (F) on 21 (F), h 1.096, LeftUpLeg 1.23, retarget | lead0+follow1 @ 1536 |
+| 2015 | E01 | MW | 2 (M) on 20 (M), h 1.044, hips 1.07, retarget | 1 (F) on 9 (F), h 0.995, Neck 0.91, retarget | lead1+follow2 @ 1776 |
+| 2015 | E02 | WM | 47 (F) on 11 (F), h 1.012, Spine 1.06, retarget | 0 (M) on 27 (F), h 1.017, Spine2 1.48, retarget | lead4+follow5 @ 1876 |
+| 2015 | E03 | MW | 10 (M) on 16 (M), h 0.993, LeftUpLeg 0.98, lbs | 39 (F) on 15 (F), h 1.151, Spine 1.25, retarget | lead5+follow6 @ 1636 |
+| 2015 | E04 | MW | 28 (M) on 24 (M), h 0.979, LeftUpLeg 0.90, retarget | 43 (F) on 21 (F), h 0.899, Spine 0.82, retarget | lead0+follow1 @ 1896 |
+| 2015 | E05 | MW | 2 (M) on 20 (M), h 1.044, hips 1.07, retarget | 45 (F) on 9 (F), h 1.117, LeftUpLeg 1.27, retarget | lead1+follow2 @ 1796 |
+| 2015 | E06 | MW | 12 (M) on 16 (M), h 1.197, LeftUpLeg 1.32, retarget | 33 (F) on 15 (F), h 1.174, Neck 1.24, retarget | lead5+follow6 @ 1477 |
+| 2015 | E07 | MW | 22 (M) on 20 (M), h 0.952, LeftUpLeg 0.85, retarget | 5 (F) on 9 (F), h 1.123, LeftUpLeg 1.22, retarget | lead1+follow2 @ 1716 |
+| 2015 | E08 | MW | 42 (M) on 24 (M), h 0.971, LeftUpLeg 0.87, retarget | 23 (F) on 21 (F), h 1.104, LeftUpLeg 1.25, retarget | lead0+follow1 @ 1517 |
+| 2015 | E09 | MW | 4 (M) on 32 (M), h 1.006, LeftLeg 1.11, retarget | 7 (F) on 3 (F), h 0.946, Neck 0.92, retarget | lead6+follow0 @ 1856 |
+| 2015 | E10 | MW | 40 (M) on 24 (M), h 0.996, LeftUpLeg 0.93, retarget | 47 (F) on 21 (F), h 1.072, LeftUpLeg 1.13, retarget | lead0+follow1 @ 1736 |
+| 2015 | E11 | MW | 28 (M) on 32 (M), h 1.030, LeftLeg 1.11, retarget | 1 (F) on 3 (F), h 1.029, LeftUpLeg 1.10, retarget | lead6+follow0 @ 1776 |
+| 2015 | E12 | MW | 6 (M) on 32 (M), h 1.286, LeftUpLeg 1.39, retarget | 43 (F) on 3 (F), h 0.946, Spine 0.89, retarget | lead6+follow0 @ 1716 |
+| 2015 | E13 | MW | 0 (M) on 18 (M), h 0.956, LeftUpLeg 0.92, retarget | 7 (F) on 37 (F), h 0.946, Spine 0.91, retarget | lead3+follow4 @ 1736 |
+| 2015 | C0 | MW | 4 (M) on 32 (M), h 1.006, LeftLeg 1.11, retarget | 33 (F) on 3 (F), h 1.221, LeftUpLeg 1.37, retarget | lead6+follow0 @ 1716 |
+| 2015 | C1 | MW | 30 (M) on 32 (M), h 1.013, LeftLeg 1.10, retarget | 43 (F) on 3 (F), h 0.946, Spine 0.89, retarget | lead6+follow0 @ 1876 |
+| 2015 | C2 | MW | 30 (M) on 16 (M), h 1.038, LeftForeArm 1.11, retarget | 23 (F) on 15 (F), h 1.117, LeftUpLeg 1.19, retarget | lead5+follow6 @ 1576 |
+| 2015 | C3 | MM | 42 (M) on 18 (M), h 0.999, LeftUpLeg 0.91, retarget | 8 (M) on 37 (F), h 0.988, Spine2 1.41, retarget | lead3+follow4 @ 1596 |
+| 2025 | W06 | WM | 47 (F) on 11 (F), h 1.012, Spine 1.06, retarget | 10 (M) on 27 (F), h 1.008, Spine2 1.48, retarget | lead4+follow5 @ 1796 |
+| 2025 | W08 | MW | 0 (M) on 16 (M), h 1.002, Neck 1.06, retarget | 43 (F) on 15 (F), h 0.910, LeftUpLeg 0.84, retarget | lead5+follow6 @ 1636 |
+| 2025 | E06 | MW | 40 (M) on 24 (M), h 0.996, LeftUpLeg 0.93, retarget | 1 (F) on 21 (F), h 0.977, Neck 0.90, retarget | lead0+follow1 @ 1716 |
