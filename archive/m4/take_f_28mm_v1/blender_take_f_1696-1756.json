@@ -1,0 +1,4490 @@
+{
+ "frames": [
+  1696,
+  1816
+ ],
+ "build_s": 47.1,
+ "crowd_s": 26.8,
+ "solve_s": 41.4,
+ "key_s": 0.6,
+ "export_s": 7.0,
+ "perimeter_added": 33,
+ "objects": 1990,
+ "dancers": [
+  {
+   "id": "W00a",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.006,
+     "LeftUpLeg": 0.895,
+     "LeftLeg": 1.106,
+     "LeftArm": 0.988,
+     "LeftForeArm": 1.047,
+     "Spine": 0.989,
+     "Spine1": 1.036,
+     "Spine2": 1.037,
+     "Neck": 0.979,
+     "shoulders": 1.04,
+     "hips": 1.051
+    },
+    "dev": 0.106,
+    "worst": "LeftLeg",
+    "height": 1.006,
+    "method": "retarget",
+    "scale": 0.9945,
+    "height_m": 1.717,
+    "height_vs_rig": 1.0,
+    "cost": 0.056
+   },
+   "copy": "crowd_W00a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W00a",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.949,
+     "LeftLeg": 0.952,
+     "LeftArm": 0.946,
+     "LeftForeArm": 0.938,
+     "Spine": 0.887,
+     "Spine1": 0.955,
+     "Spine2": 0.933,
+     "Neck": 0.931,
+     "shoulders": 0.938,
+     "hips": 0.965
+    },
+    "dev": 0.113,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "scale": 1.0569,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.107
+   },
+   "copy": "crowd_W00a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "W00b",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.982,
+     "LeftUpLeg": 0.858,
+     "LeftLeg": 1.145,
+     "LeftArm": 0.927,
+     "LeftForeArm": 1.084,
+     "Spine": 0.861,
+     "Spine1": 1.091,
+     "Spine2": 1.402,
+     "Neck": 0.718,
+     "shoulders": 1.112,
+     "hips": 1.135
+    },
+    "dev": 0.402,
+    "worst": "Spine2",
+    "height": 0.982,
+    "method": "retarget",
+    "scale": 1.0185,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.069
+   },
+   "copy": "crowd_W00b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.22,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W00b",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.105,
+     "LeftUpLeg": 1.117,
+     "LeftLeg": 1.091,
+     "LeftArm": 1.095,
+     "LeftForeArm": 1.128,
+     "Spine": 1.172,
+     "Spine1": 1.08,
+     "Spine2": 1.12,
+     "Neck": 1.18,
+     "shoulders": 1.131,
+     "hips": 1.069
+    },
+    "dev": 0.18,
+    "worst": "Neck",
+    "height": 1.105,
+    "method": "retarget",
+    "scale": 0.905,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.145
+   },
+   "copy": "crowd_W00b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.33,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W01a",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.092,
+     "LeftUpLeg": 1.146,
+     "LeftLeg": 1.073,
+     "LeftArm": 1.12,
+     "LeftForeArm": 1.078,
+     "Spine": 1.099,
+     "Spine1": 1.071,
+     "Spine2": 1.061,
+     "Neck": 1.076,
+     "shoulders": 1.059,
+     "hips": 1.067
+    },
+    "dev": 0.146,
+    "worst": "LeftUpLeg",
+    "height": 1.092,
+    "method": "retarget",
+    "scale": 0.9161,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.134
+   },
+   "copy": "crowd_W01a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W01a",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.16,
+     "LeftUpLeg": 1.279,
+     "LeftLeg": 1.127,
+     "LeftArm": 1.211,
+     "LeftForeArm": 1.169,
+     "Spine": 1.166,
+     "Spine1": 1.117,
+     "Spine2": 1.134,
+     "Neck": 1.099,
+     "shoulders": 1.122,
+     "hips": 1.093
+    },
+    "dev": 0.279,
+    "worst": "LeftUpLeg",
+    "height": 1.16,
+    "method": "retarget",
+    "scale": 0.8621,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.188
+   },
+   "copy": "crowd_W01a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_casualsuit01",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W01b",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.991,
+     "LeftUpLeg": 0.908,
+     "LeftLeg": 1.049,
+     "LeftArm": 0.991,
+     "LeftForeArm": 1.04,
+     "Spine": 0.971,
+     "Spine1": 1.017,
+     "Spine2": 1.018,
+     "Neck": 1.015,
+     "shoulders": 1.012,
+     "hips": 1.016
+    },
+    "dev": 0.092,
+    "worst": "LeftUpLeg",
+    "height": 0.991,
+    "method": "retarget",
+    "scale": 1.0094,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.059
+   },
+   "copy": "crowd_W01b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     0.18,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W01b",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.955,
+     "LeftLeg": 0.955,
+     "LeftArm": 0.943,
+     "LeftForeArm": 0.932,
+     "Spine": 0.907,
+     "Spine1": 0.949,
+     "Spine2": 0.93,
+     "Neck": 0.91,
+     "shoulders": 0.939,
+     "hips": 0.932
+    },
+    "dev": 0.093,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "scale": 1.057,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.107
+   },
+   "copy": "crowd_W01b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.18,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W02a",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.047,
+     "LeftArm": 0.977,
+     "LeftForeArm": 1.035,
+     "Spine": 0.964,
+     "Spine1": 1.003,
+     "Spine2": 1.019,
+     "Neck": 0.984,
+     "shoulders": 1.005,
+     "hips": 1.021
+    },
+    "dev": 0.07,
+    "worst": "LeftUpLeg",
+    "height": 0.996,
+    "method": "retarget",
+    "scale": 1.0041,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.054
+   },
+   "copy": "crowd_W02a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     -0.22,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W02a",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.104,
+     "LeftUpLeg": 1.254,
+     "LeftLeg": 1.076,
+     "LeftArm": 1.175,
+     "LeftForeArm": 1.094,
+     "Spine": 1.09,
+     "Spine1": 1.039,
+     "Spine2": 1.051,
+     "Neck": 0.946,
+     "shoulders": 1.03,
+     "hips": 1.025
+    },
+    "dev": 0.254,
+    "worst": "LeftUpLeg",
+    "height": 1.104,
+    "method": "retarget",
+    "scale": 0.9061,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.144
+   },
+   "copy": "crowd_W02a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.22,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W02b",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.032,
+     "LeftUpLeg": 1.142,
+     "LeftLeg": 0.927,
+     "LeftArm": 1.111,
+     "LeftForeArm": 0.971,
+     "Spine": 1.2,
+     "Spine1": 0.911,
+     "Spine2": 0.723,
+     "Neck": 1.296,
+     "shoulders": 0.902,
+     "hips": 0.938
+    },
+    "dev": 0.296,
+    "worst": "Neck",
+    "height": 1.032,
+    "method": "retarget",
+    "scale": 0.9546,
+    "height_m": 1.78,
+    "height_vs_rig": 0.985,
+    "cost": 0.095
+   },
+   "copy": "crowd_W02b_lead_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.22,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W02b",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 19,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.034,
+     "LeftUpLeg": 1.059,
+     "LeftLeg": 1.028,
+     "LeftArm": 1.054,
+     "LeftForeArm": 1.028,
+     "Spine": 1.001,
+     "Spine1": 1.062,
+     "Spine2": 1.027,
+     "Neck": 1.022,
+     "shoulders": 1.018,
+     "hips": 0.987
+    },
+    "dev": 0.062,
+    "worst": "Spine1",
+    "height": 1.034,
+    "method": "retarget",
+    "scale": 0.967,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.083
+   },
+   "copy": "crowd_W02b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W03a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.002,
+     "LeftUpLeg": 1.022,
+     "LeftLeg": 0.984,
+     "LeftArm": 1.018,
+     "LeftForeArm": 1.04,
+     "Spine": 0.996,
+     "Spine1": 0.998,
+     "Spine2": 1.002,
+     "Neck": 1.058,
+     "shoulders": 1.013,
+     "hips": 0.973
+    },
+    "dev": 0.058,
+    "worst": "Neck",
+    "height": 1.002,
+    "method": "retarget",
+    "scale": 0.9979,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.052
+   },
+   "copy": "crowd_W03a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.33,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W03a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 1,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 0.989,
+     "LeftUpLeg": 0.975,
+     "LeftLeg": 0.991,
+     "LeftArm": 0.988,
+     "LeftForeArm": 0.988,
+     "Spine": 0.965,
+     "Spine1": 1.02,
+     "Spine2": 0.992,
+     "Neck": 1.01,
+     "shoulders": 0.993,
+     "hips": 1.018
+    },
+    "dev": 0.035,
+    "worst": "Spine",
+    "height": 0.989,
+    "method": "lbs",
+    "scale": 1.0,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.035
+   },
+   "copy": "crowd_W03a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.33,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W03b",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.973,
+     "LeftUpLeg": 0.834,
+     "LeftLeg": 1.143,
+     "LeftArm": 0.917,
+     "LeftForeArm": 1.065,
+     "Spine": 0.839,
+     "Spine1": 1.08,
+     "Spine2": 1.397,
+     "Neck": 0.712,
+     "shoulders": 1.105,
+     "hips": 1.13
+    },
+    "dev": 0.397,
+    "worst": "Spine2",
+    "height": 0.973,
+    "method": "retarget",
+    "scale": 1.0274,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.077
+   },
+   "copy": "crowd_W03b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W03b",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.172,
+     "LeftUpLeg": 1.253,
+     "LeftLeg": 1.135,
+     "LeftArm": 1.205,
+     "LeftForeArm": 1.201,
+     "Spine": 1.282,
+     "Spine1": 1.09,
+     "Spine2": 1.169,
+     "Neck": 1.167,
+     "shoulders": 1.146,
+     "hips": 1.129
+    },
+    "dev": 0.282,
+    "worst": "Spine",
+    "height": 1.172,
+    "method": "retarget",
+    "scale": 0.8536,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.196
+   },
+   "copy": "crowd_W03b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W04a",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.11,
+     "LeftUpLeg": 1.13,
+     "LeftLeg": 1.124,
+     "LeftArm": 1.139,
+     "LeftForeArm": 1.174,
+     "Spine": 1.152,
+     "Spine1": 1.09,
+     "Spine2": 1.08,
+     "Neck": 1.093,
+     "shoulders": 1.088,
+     "hips": 1.083
+    },
+    "dev": 0.174,
+    "worst": "LeftForeArm",
+    "height": 1.11,
+    "method": "retarget",
+    "scale": 0.9013,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.149
+   },
+   "copy": "crowd_W04a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W04a",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.072,
+     "LeftUpLeg": 1.131,
+     "LeftLeg": 1.056,
+     "LeftArm": 1.093,
+     "LeftForeArm": 1.08,
+     "Spine": 1.099,
+     "Spine1": 1.042,
+     "Spine2": 1.061,
+     "Neck": 1.035,
+     "shoulders": 1.058,
+     "hips": 1.014
+    },
+    "dev": 0.131,
+    "worst": "LeftUpLeg",
+    "height": 1.072,
+    "method": "retarget",
+    "scale": 0.9325,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.117
+   },
+   "copy": "crowd_W04a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "W04b",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 10,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.993,
+     "LeftUpLeg": 0.984,
+     "LeftLeg": 0.998,
+     "LeftArm": 0.992,
+     "LeftForeArm": 0.988,
+     "Spine": 1.0,
+     "Spine1": 1.004,
+     "Spine2": 1.0,
+     "Neck": 0.987,
+     "shoulders": 0.996,
+     "hips": 1.0
+    },
+    "dev": 0.016,
+    "worst": "LeftUpLeg",
+    "height": 0.993,
+    "method": "lbs",
+    "scale": 1.0,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.016
+   },
+   "copy": "crowd_W04b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W04b",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 0.91,
+     "LeftUpLeg": 0.838,
+     "LeftLeg": 0.921,
+     "LeftArm": 0.899,
+     "LeftForeArm": 0.905,
+     "Spine": 0.852,
+     "Spine1": 1.028,
+     "Spine2": 0.933,
+     "Neck": 0.959,
+     "shoulders": 0.933,
+     "hips": 0.945
+    },
+    "dev": 0.162,
+    "worst": "LeftUpLeg",
+    "height": 0.91,
+    "method": "retarget",
+    "scale": 1.0991,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.149
+   },
+   "copy": "crowd_W04b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W05a",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 1.124,
+     "LeftUpLeg": 1.245,
+     "LeftLeg": 1.003,
+     "LeftArm": 1.188,
+     "LeftForeArm": 1.07,
+     "Spine": 1.296,
+     "Spine1": 0.985,
+     "Spine2": 0.795,
+     "Neck": 1.577,
+     "shoulders": 1.004,
+     "hips": 0.999
+    },
+    "dev": 0.577,
+    "worst": "Neck",
+    "height": 1.124,
+    "method": "retarget",
+    "scale": 0.8896,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.16
+   },
+   "copy": "crowd_W05a_lead_rig",
+   "outfit_hues": [
+    [
+     "female_casualsuit01",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W05a",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.077,
+     "LeftUpLeg": 0.999,
+     "LeftLeg": 1.236,
+     "LeftArm": 1.068,
+     "LeftForeArm": 1.198,
+     "Spine": 0.925,
+     "Spine1": 1.214,
+     "Spine2": 1.521,
+     "Neck": 0.768,
+     "shoulders": 1.197,
+     "hips": 1.186
+    },
+    "dev": 0.521,
+    "worst": "Spine2",
+    "height": 1.077,
+    "method": "retarget",
+    "scale": 0.949,
+    "height_m": 1.65,
+    "height_vs_rig": 1.022,
+    "cost": 0.101
+   },
+   "copy": "crowd_W05a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     0.33,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W05b",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.912,
+     "LeftUpLeg": 0.966,
+     "LeftLeg": 0.828,
+     "LeftArm": 0.917,
+     "LeftForeArm": 0.864,
+     "Spine": 1.015,
+     "Spine1": 0.813,
+     "Spine2": 0.633,
+     "Neck": 1.235,
+     "shoulders": 0.814,
+     "hips": 0.814
+    },
+    "dev": 0.367,
+    "worst": "Spine2",
+    "height": 0.912,
+    "method": "retarget",
+    "scale": 1.0966,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.147
+   },
+   "copy": "crowd_W05b_lead_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W05b",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.028,
+     "LeftUpLeg": 0.857,
+     "LeftLeg": 1.198,
+     "LeftArm": 0.99,
+     "LeftForeArm": 1.124,
+     "Spine": 0.91,
+     "Spine1": 1.263,
+     "Spine2": 1.516,
+     "Neck": 0.77,
+     "shoulders": 1.18,
+     "hips": 1.185
+    },
+    "dev": 0.516,
+    "worst": "Spine2",
+    "height": 1.028,
+    "method": "retarget",
+    "scale": 0.973,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.077
+   },
+   "copy": "crowd_W05b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W06a",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.998,
+     "LeftUpLeg": 0.89,
+     "LeftLeg": 1.155,
+     "LeftArm": 0.941,
+     "LeftForeArm": 1.104,
+     "Spine": 0.873,
+     "Spine1": 1.099,
+     "Spine2": 1.41,
+     "Neck": 0.726,
+     "shoulders": 1.121,
+     "hips": 1.145
+    },
+    "dev": 0.41,
+    "worst": "Spine2",
+    "height": 0.998,
+    "method": "retarget",
+    "scale": 1.0019,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.052
+   },
+   "copy": "crowd_W06a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W06a",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.13,
+     "LeftUpLeg": 1.21,
+     "LeftLeg": 1.103,
+     "LeftArm": 1.176,
+     "LeftForeArm": 1.133,
+     "Spine": 1.166,
+     "Spine1": 1.112,
+     "Spine2": 1.109,
+     "Neck": 1.073,
+     "shoulders": 1.095,
+     "hips": 1.107
+    },
+    "dev": 0.21,
+    "worst": "LeftUpLeg",
+    "height": 1.13,
+    "method": "retarget",
+    "scale": 0.8853,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.165
+   },
+   "copy": "crowd_W06a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W06b",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 1.008,
+     "LeftUpLeg": 0.938,
+     "LeftLeg": 1.062,
+     "LeftArm": 1.002,
+     "LeftForeArm": 1.047,
+     "Spine": 0.995,
+     "Spine1": 1.034,
+     "Spine2": 1.025,
+     "Neck": 1.01,
+     "shoulders": 1.017,
+     "hips": 1.034
+    },
+    "dev": 0.062,
+    "worst": "LeftUpLeg",
+    "height": 1.008,
+    "method": "retarget",
+    "scale": 0.9923,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.058
+   },
+   "copy": "crowd_W06b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W06b",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.161,
+     "LeftUpLeg": 1.262,
+     "LeftLeg": 1.134,
+     "LeftArm": 1.209,
+     "LeftForeArm": 1.16,
+     "Spine": 1.169,
+     "Spine1": 1.152,
+     "Spine2": 1.134,
+     "Neck": 1.144,
+     "shoulders": 1.132,
+     "hips": 1.13
+    },
+    "dev": 0.262,
+    "worst": "LeftUpLeg",
+    "height": 1.161,
+    "method": "retarget",
+    "scale": 0.8612,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.189
+   },
+   "copy": "crowd_W06b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.45,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W07a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.074,
+     "LeftUpLeg": 1.082,
+     "LeftLeg": 1.095,
+     "LeftArm": 1.062,
+     "LeftForeArm": 1.128,
+     "Spine": 1.042,
+     "Spine1": 1.065,
+     "Spine2": 1.056,
+     "Neck": 1.054,
+     "shoulders": 1.049,
+     "hips": 1.066
+    },
+    "dev": 0.128,
+    "worst": "LeftForeArm",
+    "height": 1.074,
+    "method": "retarget",
+    "scale": 0.9309,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.119
+   },
+   "copy": "crowd_W07a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W07a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 19,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.047,
+     "LeftUpLeg": 1.0,
+     "LeftLeg": 1.041,
+     "LeftArm": 1.05,
+     "LeftForeArm": 1.051,
+     "Spine": 1.044,
+     "Spine1": 1.166,
+     "Spine2": 1.076,
+     "Neck": 1.15,
+     "shoulders": 1.073,
+     "hips": 1.04
+    },
+    "dev": 0.166,
+    "worst": "Spine1",
+    "height": 1.047,
+    "method": "retarget",
+    "scale": 0.9551,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.095
+   },
+   "copy": "crowd_W07a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.4,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W07b",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.002,
+     "LeftUpLeg": 1.022,
+     "LeftLeg": 0.984,
+     "LeftArm": 1.018,
+     "LeftForeArm": 1.04,
+     "Spine": 0.996,
+     "Spine1": 0.998,
+     "Spine2": 1.002,
+     "Neck": 1.058,
+     "shoulders": 1.013,
+     "hips": 0.973
+    },
+    "dev": 0.058,
+    "worst": "Neck",
+    "height": 1.002,
+    "method": "retarget",
+    "scale": 0.9979,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.052
+   },
+   "copy": "crowd_W07b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W07b",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.151,
+     "LeftUpLeg": 1.2,
+     "LeftLeg": 1.112,
+     "LeftArm": 1.198,
+     "LeftForeArm": 1.176,
+     "Spine": 1.255,
+     "Spine1": 1.154,
+     "Spine2": 1.16,
+     "Neck": 1.151,
+     "shoulders": 1.13,
+     "hips": 1.129
+    },
+    "dev": 0.255,
+    "worst": "Spine",
+    "height": 1.151,
+    "method": "retarget",
+    "scale": 0.8687,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.181
+   },
+   "copy": "crowd_W07b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.06,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W08a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.952,
+     "LeftUpLeg": 0.992,
+     "LeftLeg": 0.897,
+     "LeftArm": 0.972,
+     "LeftForeArm": 1.001,
+     "Spine": 0.962,
+     "Spine1": 0.949,
+     "Spine2": 0.958,
+     "Neck": 1.009,
+     "shoulders": 0.962,
+     "hips": 0.919
+    },
+    "dev": 0.103,
+    "worst": "LeftLeg",
+    "height": 0.952,
+    "method": "retarget",
+    "scale": 1.0504,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.1
+   },
+   "copy": "crowd_W08a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     -0.22,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W08a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 1,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 0.989,
+     "LeftUpLeg": 0.975,
+     "LeftLeg": 0.991,
+     "LeftArm": 0.988,
+     "LeftForeArm": 0.988,
+     "Spine": 0.965,
+     "Spine1": 1.02,
+     "Spine2": 0.992,
+     "Neck": 1.01,
+     "shoulders": 0.993,
+     "hips": 1.018
+    },
+    "dev": 0.035,
+    "worst": "Spine",
+    "height": 0.989,
+    "method": "lbs",
+    "scale": 1.0,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.035
+   },
+   "copy": "crowd_W08a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "W08b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "scale": 0.9575,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.093
+   },
+   "copy": "crowd_W08b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.18,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W08b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.124,
+     "LeftUpLeg": 1.295,
+     "LeftLeg": 1.09,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.123,
+     "Spine": 1.153,
+     "Spine1": 1.023,
+     "Spine2": 1.067,
+     "Neck": 0.954,
+     "shoulders": 1.049,
+     "hips": 1.077
+    },
+    "dev": 0.295,
+    "worst": "LeftUpLeg",
+    "height": 1.124,
+    "method": "retarget",
+    "scale": 0.8896,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.16
+   },
+   "copy": "crowd_W08b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "W09a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.089,
+     "LeftUpLeg": 1.227,
+     "LeftLeg": 0.959,
+     "LeftArm": 1.123,
+     "LeftForeArm": 1.054,
+     "Spine": 1.302,
+     "Spine1": 0.94,
+     "Spine2": 0.757,
+     "Neck": 1.526,
+     "shoulders": 0.972,
+     "hips": 0.946
+    },
+    "dev": 0.526,
+    "worst": "Neck",
+    "height": 1.089,
+    "method": "retarget",
+    "scale": 0.9184,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.132
+   },
+   "copy": "crowd_W09a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.22,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "W09a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.174,
+     "LeftUpLeg": 1.208,
+     "LeftLeg": 1.141,
+     "LeftArm": 1.206,
+     "LeftForeArm": 1.195,
+     "Spine": 1.217,
+     "Spine1": 1.226,
+     "Spine2": 1.187,
+     "Neck": 1.237,
+     "shoulders": 1.182,
+     "hips": 1.152
+    },
+    "dev": 0.237,
+    "worst": "Neck",
+    "height": 1.174,
+    "method": "retarget",
+    "scale": 0.8515,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.198
+   },
+   "copy": "crowd_W09a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_casualsuit01",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W09b",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.999,
+     "LeftUpLeg": 0.912,
+     "LeftLeg": 1.06,
+     "LeftArm": 0.991,
+     "LeftForeArm": 1.028,
+     "Spine": 0.97,
+     "Spine1": 1.024,
+     "Spine2": 1.021,
+     "Neck": 1.002,
+     "shoulders": 1.011,
+     "hips": 1.029
+    },
+    "dev": 0.088,
+    "worst": "LeftUpLeg",
+    "height": 0.999,
+    "method": "retarget",
+    "scale": 1.0009,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.051
+   },
+   "copy": "crowd_W09b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W09b",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.955,
+     "LeftLeg": 0.955,
+     "LeftArm": 0.943,
+     "LeftForeArm": 0.932,
+     "Spine": 0.907,
+     "Spine1": 0.949,
+     "Spine2": 0.93,
+     "Neck": 0.91,
+     "shoulders": 0.939,
+     "hips": 0.932
+    },
+    "dev": 0.093,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "scale": 1.057,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.107
+   },
+   "copy": "crowd_W09b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W10a",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 6,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 1.226,
+     "LeftUpLeg": 1.252,
+     "LeftLeg": 1.341,
+     "LeftArm": 1.233,
+     "LeftForeArm": 1.336,
+     "Spine": 1.132,
+     "Spine1": 1.284,
+     "Spine2": 1.603,
+     "Neck": 0.864,
+     "shoulders": 1.292,
+     "hips": 1.318
+    },
+    "dev": 0.603,
+    "worst": "Spine2",
+    "height": 1.226,
+    "method": "retarget",
+    "scale": 0.8157,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.234
+   },
+   "copy": "crowd_W10a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     0.33,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W10a",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.136,
+     "LeftUpLeg": 1.162,
+     "LeftLeg": 1.118,
+     "LeftArm": 1.146,
+     "LeftForeArm": 1.15,
+     "Spine": 1.177,
+     "Spine1": 1.134,
+     "Spine2": 1.143,
+     "Neck": 1.202,
+     "shoulders": 1.142,
+     "hips": 1.117
+    },
+    "dev": 0.202,
+    "worst": "Neck",
+    "height": 1.136,
+    "method": "retarget",
+    "scale": 0.8805,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.17
+   },
+   "copy": "crowd_W10a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.33,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W10b",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 10,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.948,
+     "LeftUpLeg": 0.884,
+     "LeftLeg": 0.978,
+     "LeftArm": 0.948,
+     "LeftForeArm": 0.927,
+     "Spine": 0.938,
+     "Spine1": 0.981,
+     "Spine2": 0.982,
+     "Neck": 0.96,
+     "shoulders": 0.971,
+     "hips": 0.98
+    },
+    "dev": 0.116,
+    "worst": "LeftUpLeg",
+    "height": 0.948,
+    "method": "retarget",
+    "scale": 1.055,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.105
+   },
+   "copy": "crowd_W10b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W10b",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.947,
+     "LeftUpLeg": 0.951,
+     "LeftLeg": 0.953,
+     "LeftArm": 0.954,
+     "LeftForeArm": 0.932,
+     "Spine": 0.865,
+     "Spine1": 0.986,
+     "Spine2": 0.933,
+     "Neck": 0.925,
+     "shoulders": 0.937,
+     "hips": 0.956
+    },
+    "dev": 0.135,
+    "worst": "Spine",
+    "height": 0.947,
+    "method": "retarget",
+    "scale": 1.0563,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.106
+   },
+   "copy": "crowd_W10b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W11a",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.984,
+     "LeftUpLeg": 0.883,
+     "LeftLeg": 1.053,
+     "LeftArm": 0.975,
+     "LeftForeArm": 1.006,
+     "Spine": 0.97,
+     "Spine1": 1.014,
+     "Spine2": 1.015,
+     "Neck": 0.981,
+     "shoulders": 1.002,
+     "hips": 1.028
+    },
+    "dev": 0.117,
+    "worst": "LeftUpLeg",
+    "height": 0.984,
+    "method": "retarget",
+    "scale": 1.0166,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.067
+   },
+   "copy": "crowd_W11a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "W11a",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.198,
+     "LeftUpLeg": 1.361,
+     "LeftLeg": 1.151,
+     "LeftArm": 1.271,
+     "LeftForeArm": 1.212,
+     "Spine": 1.274,
+     "Spine1": 1.107,
+     "Spine2": 1.16,
+     "Neck": 1.111,
+     "shoulders": 1.136,
+     "hips": 1.143
+    },
+    "dev": 0.361,
+    "worst": "LeftUpLeg",
+    "height": 1.198,
+    "method": "retarget",
+    "scale": 0.8349,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.215
+   },
+   "copy": "crowd_W11a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.38,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "W11b",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.047,
+     "LeftArm": 0.977,
+     "LeftForeArm": 1.035,
+     "Spine": 0.964,
+     "Spine1": 1.003,
+     "Spine2": 1.019,
+     "Neck": 0.984,
+     "shoulders": 1.005,
+     "hips": 1.021
+    },
+    "dev": 0.07,
+    "worst": "LeftUpLeg",
+    "height": 0.996,
+    "method": "retarget",
+    "scale": 1.0041,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.054
+   },
+   "copy": "crowd_W11b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W11b",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.096,
+     "LeftUpLeg": 1.226,
+     "LeftLeg": 1.067,
+     "LeftArm": 1.175,
+     "LeftForeArm": 1.085,
+     "Spine": 1.094,
+     "Spine1": 1.073,
+     "Spine2": 1.05,
+     "Neck": 0.942,
+     "shoulders": 1.025,
+     "hips": 1.05
+    },
+    "dev": 0.226,
+    "worst": "LeftUpLeg",
+    "height": 1.096,
+    "method": "retarget",
+    "scale": 0.9122,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.138
+   },
+   "copy": "crowd_W11b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.45,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W12a",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.982,
+     "LeftUpLeg": 0.858,
+     "LeftLeg": 1.145,
+     "LeftArm": 0.927,
+     "LeftForeArm": 1.084,
+     "Spine": 0.861,
+     "Spine1": 1.091,
+     "Spine2": 1.402,
+     "Neck": 0.718,
+     "shoulders": 1.112,
+     "hips": 1.135
+    },
+    "dev": 0.402,
+    "worst": "Spine2",
+    "height": 0.982,
+    "method": "retarget",
+    "scale": 1.0185,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.069
+   },
+   "copy": "crowd_W12a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.1,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "W12a",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 1,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.007,
+     "LeftUpLeg": 1.018,
+     "LeftLeg": 1.011,
+     "LeftArm": 0.993,
+     "LeftForeArm": 1.009,
+     "Spine": 0.986,
+     "Spine1": 0.963,
+     "Spine2": 1.001,
+     "Neck": 1.023,
+     "shoulders": 1.006,
+     "hips": 1.019
+    },
+    "dev": 0.037,
+    "worst": "Spine1",
+    "height": 1.007,
+    "method": "lbs",
+    "scale": 1.0,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.037
+   },
+   "copy": "crowd_W12a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.4,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W12b",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.995,
+     "LeftUpLeg": 0.931,
+     "LeftLeg": 1.045,
+     "LeftArm": 0.98,
+     "LeftForeArm": 1.043,
+     "Spine": 0.996,
+     "Spine1": 1.004,
+     "Spine2": 1.011,
+     "Neck": 0.98,
+     "shoulders": 1.007,
+     "hips": 1.019
+    },
+    "dev": 0.069,
+    "worst": "LeftUpLeg",
+    "height": 0.995,
+    "method": "retarget",
+    "scale": 1.0047,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.055
+   },
+   "copy": "crowd_W12b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.12,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "W12b",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 19,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.034,
+     "LeftUpLeg": 1.059,
+     "LeftLeg": 1.028,
+     "LeftArm": 1.054,
+     "LeftForeArm": 1.028,
+     "Spine": 1.001,
+     "Spine1": 1.062,
+     "Spine2": 1.027,
+     "Neck": 1.022,
+     "shoulders": 1.018,
+     "hips": 0.987
+    },
+    "dev": 0.062,
+    "worst": "Spine1",
+    "height": 1.034,
+    "method": "retarget",
+    "scale": 0.967,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.083
+   },
+   "copy": "crowd_W12b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.45,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W13a",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "scale": 0.9575,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.093
+   },
+   "copy": "crowd_W13a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.27,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "W13a",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 0.915,
+     "LeftUpLeg": 0.921,
+     "LeftLeg": 0.923,
+     "LeftArm": 0.908,
+     "LeftForeArm": 0.908,
+     "Spine": 0.906,
+     "Spine1": 0.886,
+     "Spine2": 0.901,
+     "Neck": 0.845,
+     "shoulders": 0.904,
+     "hips": 0.918
+    },
+    "dev": 0.155,
+    "worst": "Neck",
+    "height": 0.915,
+    "method": "retarget",
+    "scale": 1.0931,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.143
+   },
+   "copy": "crowd_W13a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.06,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "W13b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.062,
+     "LeftUpLeg": 1.033,
+     "LeftLeg": 1.111,
+     "LeftArm": 1.059,
+     "LeftForeArm": 1.084,
+     "Spine": 1.092,
+     "Spine1": 1.069,
+     "Spine2": 1.056,
+     "Neck": 0.998,
+     "shoulders": 1.045,
+     "hips": 1.087
+    },
+    "dev": 0.111,
+    "worst": "LeftLeg",
+    "height": 1.062,
+    "method": "retarget",
+    "scale": 0.942,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.108
+   },
+   "copy": "crowd_W13b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "W13b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.182,
+     "LeftUpLeg": 1.321,
+     "LeftLeg": 1.141,
+     "LeftArm": 1.232,
+     "LeftForeArm": 1.2,
+     "Spine": 1.233,
+     "Spine1": 1.099,
+     "Spine2": 1.151,
+     "Neck": 1.109,
+     "shoulders": 1.143,
+     "hips": 1.149
+    },
+    "dev": 0.321,
+    "worst": "LeftUpLeg",
+    "height": 1.182,
+    "method": "retarget",
+    "scale": 0.8464,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.204
+   },
+   "copy": "crowd_W13b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_casualsuit01",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E01a",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.062,
+     "LeftUpLeg": 1.033,
+     "LeftLeg": 1.111,
+     "LeftArm": 1.059,
+     "LeftForeArm": 1.084,
+     "Spine": 1.092,
+     "Spine1": 1.069,
+     "Spine2": 1.056,
+     "Neck": 0.998,
+     "shoulders": 1.045,
+     "hips": 1.087
+    },
+    "dev": 0.111,
+    "worst": "LeftLeg",
+    "height": 1.062,
+    "method": "retarget",
+    "scale": 0.942,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.108
+   },
+   "copy": "crowd_E01a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E01a",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.124,
+     "LeftUpLeg": 1.295,
+     "LeftLeg": 1.09,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.123,
+     "Spine": 1.153,
+     "Spine1": 1.023,
+     "Spine2": 1.067,
+     "Neck": 0.954,
+     "shoulders": 1.049,
+     "hips": 1.077
+    },
+    "dev": 0.295,
+    "worst": "LeftUpLeg",
+    "height": 1.124,
+    "method": "retarget",
+    "scale": 0.8896,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.16
+   },
+   "copy": "crowd_E01a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.45,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E01b",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.971,
+     "LeftUpLeg": 0.872,
+     "LeftLeg": 1.035,
+     "LeftArm": 0.955,
+     "LeftForeArm": 1.006,
+     "Spine": 0.957,
+     "Spine1": 0.987,
+     "Spine2": 1.002,
+     "Neck": 0.962,
+     "shoulders": 0.993,
+     "hips": 1.005
+    },
+    "dev": 0.128,
+    "worst": "LeftUpLeg",
+    "height": 0.971,
+    "method": "retarget",
+    "scale": 1.0302,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.08
+   },
+   "copy": "crowd_E01b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.4,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E01b",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.096,
+     "LeftUpLeg": 1.226,
+     "LeftLeg": 1.067,
+     "LeftArm": 1.175,
+     "LeftForeArm": 1.085,
+     "Spine": 1.094,
+     "Spine1": 1.073,
+     "Spine2": 1.05,
+     "Neck": 0.942,
+     "shoulders": 1.025,
+     "hips": 1.05
+    },
+    "dev": 0.226,
+    "worst": "LeftUpLeg",
+    "height": 1.096,
+    "method": "retarget",
+    "scale": 0.9122,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.138
+   },
+   "copy": "crowd_E01b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.18,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E02a",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.995,
+     "LeftUpLeg": 0.931,
+     "LeftLeg": 1.045,
+     "LeftArm": 0.98,
+     "LeftForeArm": 1.043,
+     "Spine": 0.996,
+     "Spine1": 1.004,
+     "Spine2": 1.011,
+     "Neck": 0.98,
+     "shoulders": 1.007,
+     "hips": 1.019
+    },
+    "dev": 0.069,
+    "worst": "LeftUpLeg",
+    "height": 0.995,
+    "method": "retarget",
+    "scale": 1.0047,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.055
+   },
+   "copy": "crowd_E02a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.3,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E02a",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 19,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.034,
+     "LeftUpLeg": 1.059,
+     "LeftLeg": 1.028,
+     "LeftArm": 1.054,
+     "LeftForeArm": 1.028,
+     "Spine": 1.001,
+     "Spine1": 1.062,
+     "Spine2": 1.027,
+     "Neck": 1.022,
+     "shoulders": 1.018,
+     "hips": 0.987
+    },
+    "dev": 0.062,
+    "worst": "Spine1",
+    "height": 1.034,
+    "method": "retarget",
+    "scale": 0.967,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.083
+   },
+   "copy": "crowd_E02a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.45,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E02b",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.013,
+     "LeftUpLeg": 0.92,
+     "LeftLeg": 1.102,
+     "LeftArm": 1.005,
+     "LeftForeArm": 1.083,
+     "Spine": 0.99,
+     "Spine1": 1.039,
+     "Spine2": 1.04,
+     "Neck": 1.013,
+     "shoulders": 1.05,
+     "hips": 1.039
+    },
+    "dev": 0.102,
+    "worst": "LeftLeg",
+    "height": 1.013,
+    "method": "retarget",
+    "scale": 0.9875,
+    "height_m": 1.717,
+    "height_vs_rig": 1.0,
+    "cost": 0.062
+   },
+   "copy": "crowd_E02b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E02b",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.954,
+     "LeftLeg": 0.954,
+     "LeftArm": 0.935,
+     "LeftForeArm": 0.939,
+     "Spine": 0.93,
+     "Spine1": 0.918,
+     "Spine2": 0.93,
+     "Neck": 0.915,
+     "shoulders": 0.941,
+     "hips": 0.94
+    },
+    "dev": 0.085,
+    "worst": "Neck",
+    "height": 0.946,
+    "method": "retarget",
+    "scale": 1.0575,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.107
+   },
+   "copy": "crowd_E02b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.22,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E03a",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 1.008,
+     "LeftUpLeg": 0.938,
+     "LeftLeg": 1.062,
+     "LeftArm": 1.002,
+     "LeftForeArm": 1.047,
+     "Spine": 0.995,
+     "Spine1": 1.034,
+     "Spine2": 1.025,
+     "Neck": 1.01,
+     "shoulders": 1.017,
+     "hips": 1.034
+    },
+    "dev": 0.062,
+    "worst": "LeftUpLeg",
+    "height": 1.008,
+    "method": "retarget",
+    "scale": 0.9923,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.058
+   },
+   "copy": "crowd_E03a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.4,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E03a",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.947,
+     "LeftUpLeg": 0.951,
+     "LeftLeg": 0.953,
+     "LeftArm": 0.954,
+     "LeftForeArm": 0.932,
+     "Spine": 0.865,
+     "Spine1": 0.986,
+     "Spine2": 0.933,
+     "Neck": 0.925,
+     "shoulders": 0.937,
+     "hips": 0.956
+    },
+    "dev": 0.135,
+    "worst": "Spine",
+    "height": 0.947,
+    "method": "retarget",
+    "scale": 1.0563,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.106
+   },
+   "copy": "crowd_E03a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.33,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E03b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 6,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.17,
+     "LeftUpLeg": 1.197,
+     "LeftLeg": 1.201,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.165,
+     "Spine": 1.224,
+     "Spine1": 1.15,
+     "Spine2": 1.124,
+     "Neck": 1.066,
+     "shoulders": 1.114,
+     "hips": 1.177
+    },
+    "dev": 0.224,
+    "worst": "Spine",
+    "height": 1.17,
+    "method": "retarget",
+    "scale": 0.8549,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.195
+   },
+   "copy": "crowd_E03b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     -0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E03b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.092,
+     "LeftUpLeg": 1.169,
+     "LeftLeg": 1.07,
+     "LeftArm": 1.112,
+     "LeftForeArm": 1.108,
+     "Spine": 1.163,
+     "Spine1": 1.025,
+     "Spine2": 1.077,
+     "Neck": 1.044,
+     "shoulders": 1.078,
+     "hips": 1.066
+    },
+    "dev": 0.169,
+    "worst": "LeftUpLeg",
+    "height": 1.092,
+    "method": "retarget",
+    "scale": 0.9155,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.135
+   },
+   "copy": "crowd_E03b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.06,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E04a",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.047,
+     "LeftArm": 0.977,
+     "LeftForeArm": 1.035,
+     "Spine": 0.964,
+     "Spine1": 1.003,
+     "Spine2": 1.019,
+     "Neck": 0.984,
+     "shoulders": 1.005,
+     "hips": 1.021
+    },
+    "dev": 0.07,
+    "worst": "LeftUpLeg",
+    "height": 0.996,
+    "method": "retarget",
+    "scale": 1.0041,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.054
+   },
+   "copy": "crowd_E04a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E04a",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 0.987,
+     "LeftUpLeg": 0.943,
+     "LeftLeg": 1.083,
+     "LeftArm": 0.991,
+     "LeftForeArm": 1.065,
+     "Spine": 0.841,
+     "Spine1": 1.107,
+     "Spine2": 1.405,
+     "Neck": 0.718,
+     "shoulders": 1.103,
+     "hips": 1.043
+    },
+    "dev": 0.405,
+    "worst": "Spine2",
+    "height": 0.987,
+    "method": "retarget",
+    "scale": 1.0132,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.063
+   },
+   "copy": "crowd_E04a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.06,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E04b",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.958,
+     "LeftUpLeg": 0.807,
+     "LeftLeg": 1.135,
+     "LeftArm": 0.902,
+     "LeftForeArm": 1.042,
+     "Spine": 0.839,
+     "Spine1": 1.07,
+     "Spine2": 1.389,
+     "Neck": 0.697,
+     "shoulders": 1.096,
+     "hips": 1.129
+    },
+    "dev": 0.389,
+    "worst": "Spine2",
+    "height": 0.958,
+    "method": "retarget",
+    "scale": 1.0435,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.093
+   },
+   "copy": "crowd_E04b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     -0.45,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E04b",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.136,
+     "LeftUpLeg": 1.162,
+     "LeftLeg": 1.118,
+     "LeftArm": 1.146,
+     "LeftForeArm": 1.15,
+     "Spine": 1.177,
+     "Spine1": 1.134,
+     "Spine2": 1.143,
+     "Neck": 1.202,
+     "shoulders": 1.142,
+     "hips": 1.117
+    },
+    "dev": 0.202,
+    "worst": "Neck",
+    "height": 1.136,
+    "method": "retarget",
+    "scale": 0.8805,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.17
+   },
+   "copy": "crowd_E04b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.18,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E05a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.952,
+     "LeftUpLeg": 0.992,
+     "LeftLeg": 0.897,
+     "LeftArm": 0.972,
+     "LeftForeArm": 1.001,
+     "Spine": 0.962,
+     "Spine1": 0.949,
+     "Spine2": 0.958,
+     "Neck": 1.009,
+     "shoulders": 0.962,
+     "hips": 0.919
+    },
+    "dev": 0.103,
+    "worst": "LeftLeg",
+    "height": 0.952,
+    "method": "retarget",
+    "scale": 1.0504,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.1
+   },
+   "copy": "crowd_E05a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     0.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E05a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.11,
+     "LeftUpLeg": 1.159,
+     "LeftLeg": 1.081,
+     "LeftArm": 1.17,
+     "LeftForeArm": 1.109,
+     "Spine": 1.141,
+     "Spine1": 1.177,
+     "Spine2": 1.1,
+     "Neck": 1.059,
+     "shoulders": 1.08,
+     "hips": 1.106
+    },
+    "dev": 0.177,
+    "worst": "Spine1",
+    "height": 1.11,
+    "method": "retarget",
+    "scale": 0.9009,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.149
+   },
+   "copy": "crowd_E05a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.38,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E05b",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.11,
+     "LeftUpLeg": 1.13,
+     "LeftLeg": 1.124,
+     "LeftArm": 1.139,
+     "LeftForeArm": 1.174,
+     "Spine": 1.152,
+     "Spine1": 1.09,
+     "Spine2": 1.08,
+     "Neck": 1.093,
+     "shoulders": 1.088,
+     "hips": 1.083
+    },
+    "dev": 0.174,
+    "worst": "LeftForeArm",
+    "height": 1.11,
+    "method": "retarget",
+    "scale": 0.9013,
+    "height_m": 1.807,
+    "height_vs_rig": 1.0,
+    "cost": 0.149
+   },
+   "copy": "crowd_E05b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     0.4,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E05b",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.104,
+     "LeftUpLeg": 1.254,
+     "LeftLeg": 1.076,
+     "LeftArm": 1.175,
+     "LeftForeArm": 1.094,
+     "Spine": 1.09,
+     "Spine1": 1.039,
+     "Spine2": 1.051,
+     "Neck": 0.946,
+     "shoulders": 1.03,
+     "hips": 1.025
+    },
+    "dev": 0.254,
+    "worst": "LeftUpLeg",
+    "height": 1.104,
+    "method": "retarget",
+    "scale": 0.9061,
+    "height_m": 1.701,
+    "height_vs_rig": 1.0,
+    "cost": 0.144
+   },
+   "copy": "crowd_E05b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.18,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E06a",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "scale": 0.9575,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.093
+   },
+   "copy": "crowd_E06a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.22,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E06a",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.182,
+     "LeftUpLeg": 1.321,
+     "LeftLeg": 1.141,
+     "LeftArm": 1.232,
+     "LeftForeArm": 1.2,
+     "Spine": 1.233,
+     "Spine1": 1.099,
+     "Spine2": 1.151,
+     "Neck": 1.109,
+     "shoulders": 1.143,
+     "hips": 1.149
+    },
+    "dev": 0.321,
+    "worst": "LeftUpLeg",
+    "height": 1.182,
+    "method": "retarget",
+    "scale": 0.8464,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.204
+   },
+   "copy": "crowd_E06a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_casualsuit01",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E06b",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 19,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 1.002,
+     "LeftUpLeg": 1.031,
+     "LeftLeg": 0.915,
+     "LeftArm": 1.034,
+     "LeftForeArm": 0.94,
+     "Spine": 1.112,
+     "Spine1": 0.937,
+     "Spine2": 0.72,
+     "Neck": 1.465,
+     "shoulders": 0.912,
+     "hips": 0.902
+    },
+    "dev": 0.465,
+    "worst": "Neck",
+    "height": 1.002,
+    "method": "retarget",
+    "scale": 0.9978,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.052
+   },
+   "copy": "crowd_E06b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.33,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E06b",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 10,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.03,
+     "LeftUpLeg": 0.973,
+     "LeftLeg": 1.151,
+     "LeftArm": 1.021,
+     "LeftForeArm": 1.067,
+     "Spine": 0.894,
+     "Spine1": 1.172,
+     "Spine2": 1.468,
+     "Neck": 0.727,
+     "shoulders": 1.148,
+     "hips": 1.143
+    },
+    "dev": 0.468,
+    "worst": "Spine2",
+    "height": 1.03,
+    "method": "retarget",
+    "scale": 0.9918,
+    "height_m": 1.65,
+    "height_vs_rig": 1.022,
+    "cost": 0.058
+   },
+   "copy": "crowd_E06b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.22,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E07a",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.87,
+     "LeftUpLeg": 0.868,
+     "LeftLeg": 0.811,
+     "LeftArm": 0.876,
+     "LeftForeArm": 0.81,
+     "Spine": 0.952,
+     "Spine1": 0.794,
+     "Spine2": 0.622,
+     "Neck": 1.201,
+     "shoulders": 0.794,
+     "hips": 0.798
+    },
+    "dev": 0.378,
+    "worst": "Spine2",
+    "height": 0.87,
+    "method": "retarget",
+    "scale": 1.149,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.199
+   },
+   "copy": "crowd_E07a_lead_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.1,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E07a",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.947,
+     "LeftUpLeg": 0.951,
+     "LeftLeg": 0.953,
+     "LeftArm": 0.954,
+     "LeftForeArm": 0.932,
+     "Spine": 0.865,
+     "Spine1": 0.986,
+     "Spine2": 0.933,
+     "Neck": 0.925,
+     "shoulders": 0.937,
+     "hips": 0.956
+    },
+    "dev": 0.135,
+    "worst": "Spine",
+    "height": 0.947,
+    "method": "retarget",
+    "scale": 1.0563,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.106
+   },
+   "copy": "crowd_E07a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.12,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E07b",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.998,
+     "LeftUpLeg": 0.89,
+     "LeftLeg": 1.155,
+     "LeftArm": 0.941,
+     "LeftForeArm": 1.104,
+     "Spine": 0.873,
+     "Spine1": 1.099,
+     "Spine2": 1.41,
+     "Neck": 0.726,
+     "shoulders": 1.121,
+     "hips": 1.145
+    },
+    "dev": 0.41,
+    "worst": "Spine2",
+    "height": 0.998,
+    "method": "retarget",
+    "scale": 1.0019,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.052
+   },
+   "copy": "crowd_E07b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.38,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E07b",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 1,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.007,
+     "LeftUpLeg": 1.018,
+     "LeftLeg": 1.011,
+     "LeftArm": 0.993,
+     "LeftForeArm": 1.009,
+     "Spine": 0.986,
+     "Spine1": 0.963,
+     "Spine2": 1.001,
+     "Neck": 1.023,
+     "shoulders": 1.006,
+     "hips": 1.019
+    },
+    "dev": 0.037,
+    "worst": "Spine1",
+    "height": 1.007,
+    "method": "lbs",
+    "scale": 1.0,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.037
+   },
+   "copy": "crowd_E07b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.45,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E08a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.038,
+     "LeftUpLeg": 1.011,
+     "LeftLeg": 1.071,
+     "LeftArm": 1.038,
+     "LeftForeArm": 1.109,
+     "Spine": 1.034,
+     "Spine1": 1.04,
+     "Spine2": 1.036,
+     "Neck": 1.043,
+     "shoulders": 1.038,
+     "hips": 1.037
+    },
+    "dev": 0.109,
+    "worst": "LeftForeArm",
+    "height": 1.038,
+    "method": "retarget",
+    "scale": 0.9634,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.087
+   },
+   "copy": "crowd_E08a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E08a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 0.999,
+     "LeftUpLeg": 0.891,
+     "LeftLeg": 1.097,
+     "LeftArm": 0.987,
+     "LeftForeArm": 1.09,
+     "Spine": 0.877,
+     "Spine1": 1.215,
+     "Spine2": 1.471,
+     "Neck": 0.808,
+     "shoulders": 1.162,
+     "hips": 1.099
+    },
+    "dev": 0.471,
+    "worst": "Spine2",
+    "height": 0.999,
+    "method": "retarget",
+    "scale": 1.0008,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.051
+   },
+   "copy": "crowd_E08a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.33,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E08b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 6,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.17,
+     "LeftUpLeg": 1.197,
+     "LeftLeg": 1.201,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.165,
+     "Spine": 1.224,
+     "Spine1": 1.15,
+     "Spine2": 1.124,
+     "Neck": 1.066,
+     "shoulders": 1.114,
+     "hips": 1.177
+    },
+    "dev": 0.224,
+    "worst": "Spine",
+    "height": 1.17,
+    "method": "retarget",
+    "scale": 0.8549,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.195
+   },
+   "copy": "crowd_E08b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     -0.12,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E08b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.158,
+     "LeftUpLeg": 1.312,
+     "LeftLeg": 1.113,
+     "LeftArm": 1.223,
+     "LeftForeArm": 1.18,
+     "Spine": 1.273,
+     "Spine1": 1.035,
+     "Spine2": 1.124,
+     "Neck": 1.032,
+     "shoulders": 1.093,
+     "hips": 1.126
+    },
+    "dev": 0.312,
+    "worst": "LeftUpLeg",
+    "height": 1.158,
+    "method": "retarget",
+    "scale": 0.8634,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.187
+   },
+   "copy": "crowd_E08b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.1,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E09a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.952,
+     "LeftUpLeg": 0.992,
+     "LeftLeg": 0.897,
+     "LeftArm": 0.972,
+     "LeftForeArm": 1.001,
+     "Spine": 0.962,
+     "Spine1": 0.949,
+     "Spine2": 0.958,
+     "Neck": 1.009,
+     "shoulders": 0.962,
+     "hips": 0.919
+    },
+    "dev": 0.103,
+    "worst": "LeftLeg",
+    "height": 0.952,
+    "method": "retarget",
+    "scale": 1.0504,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.1
+   },
+   "copy": "crowd_E09a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     0.45,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E09a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.116,
+     "LeftUpLeg": 1.113,
+     "LeftLeg": 1.095,
+     "LeftArm": 1.14,
+     "LeftForeArm": 1.126,
+     "Spine": 1.152,
+     "Spine1": 1.201,
+     "Spine2": 1.133,
+     "Neck": 1.186,
+     "shoulders": 1.127,
+     "hips": 1.116
+    },
+    "dev": 0.201,
+    "worst": "Spine1",
+    "height": 1.116,
+    "method": "retarget",
+    "scale": 0.896,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.154
+   },
+   "copy": "crowd_E09a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.12,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E09b",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.006,
+     "LeftUpLeg": 0.895,
+     "LeftLeg": 1.106,
+     "LeftArm": 0.988,
+     "LeftForeArm": 1.047,
+     "Spine": 0.989,
+     "Spine1": 1.036,
+     "Spine2": 1.037,
+     "Neck": 0.979,
+     "shoulders": 1.04,
+     "hips": 1.051
+    },
+    "dev": 0.106,
+    "worst": "LeftLeg",
+    "height": 1.006,
+    "method": "retarget",
+    "scale": 0.9945,
+    "height_m": 1.717,
+    "height_vs_rig": 1.0,
+    "cost": 0.056
+   },
+   "copy": "crowd_E09b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     -0.06,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E09b",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.949,
+     "LeftLeg": 0.952,
+     "LeftArm": 0.946,
+     "LeftForeArm": 0.938,
+     "Spine": 0.887,
+     "Spine1": 0.955,
+     "Spine2": 0.933,
+     "Neck": 0.931,
+     "shoulders": 0.938,
+     "hips": 0.965
+    },
+    "dev": 0.113,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "scale": 1.0569,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.107
+   },
+   "copy": "crowd_E09b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.27,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E10a",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.999,
+     "LeftUpLeg": 0.912,
+     "LeftLeg": 1.06,
+     "LeftArm": 0.991,
+     "LeftForeArm": 1.028,
+     "Spine": 0.97,
+     "Spine1": 1.024,
+     "Spine2": 1.021,
+     "Neck": 1.002,
+     "shoulders": 1.011,
+     "hips": 1.029
+    },
+    "dev": 0.088,
+    "worst": "LeftUpLeg",
+    "height": 0.999,
+    "method": "retarget",
+    "scale": 1.0009,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.051
+   },
+   "copy": "crowd_E10a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.38,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E10a",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.222,
+     "LeftUpLeg": 1.37,
+     "LeftLeg": 1.181,
+     "LeftArm": 1.28,
+     "LeftForeArm": 1.232,
+     "Spine": 1.235,
+     "Spine1": 1.177,
+     "Spine2": 1.188,
+     "Neck": 1.194,
+     "shoulders": 1.188,
+     "hips": 1.166
+    },
+    "dev": 0.37,
+    "worst": "LeftUpLeg",
+    "height": 1.222,
+    "method": "retarget",
+    "scale": 0.8184,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.232
+   },
+   "copy": "crowd_E10a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_casualsuit01",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E10b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "scale": 0.9575,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.093
+   },
+   "copy": "crowd_E10b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.45,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E10b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.117,
+     "LeftUpLeg": 1.267,
+     "LeftLeg": 1.081,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.113,
+     "Spine": 1.157,
+     "Spine1": 1.056,
+     "Spine2": 1.066,
+     "Neck": 0.95,
+     "shoulders": 1.045,
+     "hips": 1.104
+    },
+    "dev": 0.267,
+    "worst": "LeftUpLeg",
+    "height": 1.117,
+    "method": "retarget",
+    "scale": 0.8955,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.155
+   },
+   "copy": "crowd_E10b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.3,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "E11a",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.999,
+     "LeftUpLeg": 0.889,
+     "LeftLeg": 1.157,
+     "LeftArm": 0.938,
+     "LeftForeArm": 1.096,
+     "Spine": 0.845,
+     "Spine1": 1.098,
+     "Spine2": 1.42,
+     "Neck": 0.729,
+     "shoulders": 1.119,
+     "hips": 1.148
+    },
+    "dev": 0.42,
+    "worst": "Spine2",
+    "height": 0.999,
+    "method": "retarget",
+    "scale": 1.0013,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.051
+   },
+   "copy": "crowd_E11a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "E11a",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 10,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.008,
+     "LeftUpLeg": 0.896,
+     "LeftLeg": 1.135,
+     "LeftArm": 0.967,
+     "LeftForeArm": 1.058,
+     "Spine": 0.9,
+     "Spine1": 1.153,
+     "Spine2": 1.479,
+     "Neck": 0.763,
+     "shoulders": 1.158,
+     "hips": 1.13
+    },
+    "dev": 0.479,
+    "worst": "Spine2",
+    "height": 1.008,
+    "method": "retarget",
+    "scale": 0.9922,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.058
+   },
+   "copy": "crowd_E11a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.1,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E11b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.062,
+     "LeftUpLeg": 1.033,
+     "LeftLeg": 1.111,
+     "LeftArm": 1.059,
+     "LeftForeArm": 1.084,
+     "Spine": 1.092,
+     "Spine1": 1.069,
+     "Spine2": 1.056,
+     "Neck": 0.998,
+     "shoulders": 1.045,
+     "hips": 1.087
+    },
+    "dev": 0.111,
+    "worst": "LeftLeg",
+    "height": 1.062,
+    "method": "retarget",
+    "scale": 0.942,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.108
+   },
+   "copy": "crowd_E11b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit01",
+     0.18,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E11b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.092,
+     "LeftUpLeg": 1.169,
+     "LeftLeg": 1.07,
+     "LeftArm": 1.112,
+     "LeftForeArm": 1.108,
+     "Spine": 1.163,
+     "Spine1": 1.025,
+     "Spine2": 1.077,
+     "Neck": 1.044,
+     "shoulders": 1.078,
+     "hips": 1.066
+    },
+    "dev": 0.169,
+    "worst": "LeftUpLeg",
+    "height": 1.092,
+    "method": "retarget",
+    "scale": 0.9155,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.135
+   },
+   "copy": "crowd_E11b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.27,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E12a",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 0.978,
+     "LeftUpLeg": 0.931,
+     "LeftLeg": 1.012,
+     "LeftArm": 0.985,
+     "LeftForeArm": 1.015,
+     "Spine": 0.953,
+     "Spine1": 0.997,
+     "Spine2": 1.007,
+     "Neck": 1.027,
+     "shoulders": 1.025,
+     "hips": 0.975
+    },
+    "dev": 0.069,
+    "worst": "LeftUpLeg",
+    "height": 0.978,
+    "method": "retarget",
+    "scale": 1.0229,
+    "height_m": 1.717,
+    "height_vs_rig": 1.0,
+    "cost": 0.073
+   },
+   "copy": "crowd_E12a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     -0.12,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "E12a",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.954,
+     "LeftLeg": 0.954,
+     "LeftArm": 0.935,
+     "LeftForeArm": 0.939,
+     "Spine": 0.93,
+     "Spine1": 0.918,
+     "Spine2": 0.93,
+     "Neck": 0.915,
+     "shoulders": 0.941,
+     "hips": 0.94
+    },
+    "dev": 0.085,
+    "worst": "Neck",
+    "height": 0.946,
+    "method": "retarget",
+    "scale": 1.0575,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.107
+   },
+   "copy": "crowd_E12a_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.45,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E12b",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 6,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.17,
+     "LeftUpLeg": 1.197,
+     "LeftLeg": 1.201,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.165,
+     "Spine": 1.224,
+     "Spine1": 1.15,
+     "Spine2": 1.124,
+     "Neck": 1.066,
+     "shoulders": 1.114,
+     "hips": 1.177
+    },
+    "dev": 0.224,
+    "worst": "Spine",
+    "height": 1.17,
+    "method": "retarget",
+    "scale": 0.8549,
+    "height_m": 1.888,
+    "height_vs_rig": 1.0,
+    "cost": 0.195
+   },
+   "copy": "crowd_E12b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     0.27,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "E12b",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.124,
+     "LeftUpLeg": 1.295,
+     "LeftLeg": 1.09,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.123,
+     "Spine": 1.153,
+     "Spine1": 1.023,
+     "Spine2": 1.067,
+     "Neck": 0.954,
+     "shoulders": 1.049,
+     "hips": 1.077
+    },
+    "dev": 0.295,
+    "worst": "LeftUpLeg",
+    "height": 1.124,
+    "method": "retarget",
+    "scale": 0.8896,
+    "height_m": 1.67,
+    "height_vs_rig": 1.0,
+    "cost": 0.16
+   },
+   "copy": "crowd_E12b_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.45,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E13a",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.038,
+     "LeftUpLeg": 1.011,
+     "LeftLeg": 1.071,
+     "LeftArm": 1.038,
+     "LeftForeArm": 1.109,
+     "Spine": 1.034,
+     "Spine1": 1.04,
+     "Spine2": 1.036,
+     "Neck": 1.043,
+     "shoulders": 1.038,
+     "hips": 1.037
+    },
+    "dev": 0.109,
+    "worst": "LeftForeArm",
+    "height": 1.038,
+    "method": "retarget",
+    "scale": 0.9634,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.087
+   },
+   "copy": "crowd_E13a_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit04",
+     -0.45,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "E13a",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 19,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.047,
+     "LeftUpLeg": 1.0,
+     "LeftLeg": 1.041,
+     "LeftArm": 1.05,
+     "LeftForeArm": 1.051,
+     "Spine": 1.044,
+     "Spine1": 1.166,
+     "Spine2": 1.076,
+     "Neck": 1.15,
+     "shoulders": 1.073,
+     "hips": 1.04
+    },
+    "dev": 0.166,
+    "worst": "Spine1",
+    "height": 1.047,
+    "method": "retarget",
+    "scale": 0.9551,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.095
+   },
+   "copy": "crowd_E13a_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.3,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "E13b",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 0.982,
+     "LeftUpLeg": 0.858,
+     "LeftLeg": 1.145,
+     "LeftArm": 0.927,
+     "LeftForeArm": 1.084,
+     "Spine": 0.861,
+     "Spine1": 1.091,
+     "Spine2": 1.402,
+     "Neck": 0.718,
+     "shoulders": 1.112,
+     "hips": 1.135
+    },
+    "dev": 0.402,
+    "worst": "Spine2",
+    "height": 0.982,
+    "method": "retarget",
+    "scale": 1.0185,
+    "height_m": 1.802,
+    "height_vs_rig": 1.0,
+    "cost": 0.069
+   },
+   "copy": "crowd_E13b_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.45,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "E13b",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 1,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.007,
+     "LeftUpLeg": 1.018,
+     "LeftLeg": 1.011,
+     "LeftArm": 0.993,
+     "LeftForeArm": 1.009,
+     "Spine": 0.986,
+     "Spine1": 0.963,
+     "Spine2": 1.001,
+     "Neck": 1.023,
+     "shoulders": 1.006,
+     "hips": 1.019
+    },
+    "dev": 0.037,
+    "worst": "Spine1",
+    "height": 1.007,
+    "method": "lbs",
+    "scale": 1.0,
+    "height_m": 1.651,
+    "height_vs_rig": 1.0,
+    "cost": 0.037
+   },
+   "copy": "crowd_E13b_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     0.4,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "C0",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 1.068,
+     "LeftUpLeg": 1.147,
+     "LeftLeg": 0.963,
+     "LeftArm": 1.123,
+     "LeftForeArm": 1.008,
+     "Spine": 1.228,
+     "Spine1": 0.965,
+     "Spine2": 0.759,
+     "Neck": 1.512,
+     "shoulders": 0.957,
+     "hips": 0.968
+    },
+    "dev": 0.512,
+    "worst": "Neck",
+    "height": 1.068,
+    "method": "retarget",
+    "scale": 0.9362,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.114
+   },
+   "copy": "crowd_C0_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.4,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "C0",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.988,
+     "LeftUpLeg": 0.98,
+     "LeftLeg": 1.035,
+     "LeftArm": 1.0,
+     "LeftForeArm": 1.081,
+     "Spine": 0.86,
+     "Spine1": 1.108,
+     "Spine2": 1.407,
+     "Neck": 0.743,
+     "shoulders": 1.11,
+     "hips": 1.05
+    },
+    "dev": 0.407,
+    "worst": "Spine2",
+    "height": 0.988,
+    "method": "retarget",
+    "scale": 1.0347,
+    "height_m": 1.65,
+    "height_vs_rig": 1.022,
+    "cost": 0.085
+   },
+   "copy": "crowd_C0_follow_rig",
+   "outfit_hues": [
+    [
+     "male_elegantsuit01",
+     -0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "C1",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.999,
+     "LeftUpLeg": 0.912,
+     "LeftLeg": 1.06,
+     "LeftArm": 0.991,
+     "LeftForeArm": 1.028,
+     "Spine": 0.97,
+     "Spine1": 1.024,
+     "Spine2": 1.021,
+     "Neck": 1.002,
+     "shoulders": 1.011,
+     "hips": 1.029
+    },
+    "dev": 0.088,
+    "worst": "LeftUpLeg",
+    "height": 0.999,
+    "method": "retarget",
+    "scale": 1.0009,
+    "height_m": 1.755,
+    "height_vs_rig": 1.0,
+    "cost": 0.051
+   },
+   "copy": "crowd_C1_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit05",
+     0.27,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "C1",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.198,
+     "LeftUpLeg": 1.361,
+     "LeftLeg": 1.151,
+     "LeftArm": 1.271,
+     "LeftForeArm": 1.212,
+     "Spine": 1.274,
+     "Spine1": 1.107,
+     "Spine2": 1.16,
+     "Neck": 1.111,
+     "shoulders": 1.136,
+     "hips": 1.143
+    },
+    "dev": 0.361,
+    "worst": "LeftUpLeg",
+    "height": 1.198,
+    "method": "retarget",
+    "scale": 0.8349,
+    "height_m": 1.615,
+    "height_vs_rig": 1.0,
+    "cost": 0.215
+   },
+   "copy": "crowd_C1_follow_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     -0.06,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.119,
+     "LeftUpLeg": 1.277,
+     "LeftLeg": 0.982,
+     "LeftArm": 1.176,
+     "LeftForeArm": 1.075,
+     "Spine": 1.308,
+     "Spine1": 0.987,
+     "Spine2": 0.772,
+     "Neck": 1.554,
+     "shoulders": 0.982,
+     "hips": 0.988
+    },
+    "dev": 0.554,
+    "worst": "Neck",
+    "height": 1.119,
+    "method": "retarget",
+    "scale": 0.8934,
+    "height_m": 1.675,
+    "height_vs_rig": 1.0,
+    "cost": 0.157
+   },
+   "copy": "crowd_C3_lead_rig",
+   "outfit_hues": [
+    [
+     "male_casualsuit03",
+     0.18,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.11,
+     "LeftUpLeg": 1.159,
+     "LeftLeg": 1.081,
+     "LeftArm": 1.17,
+     "LeftForeArm": 1.109,
+     "Spine": 1.141,
+     "Spine1": 1.177,
+     "Spine2": 1.1,
+     "Neck": 1.059,
+     "shoulders": 1.08,
+     "hips": 1.106
+    },
+    "dev": 0.177,
+    "worst": "Spine1",
+    "height": 1.11,
+    "method": "retarget",
+    "scale": 0.9009,
+    "height_m": 1.68,
+    "height_vs_rig": 1.0,
+    "cost": 0.149
+   },
+   "copy": "crowd_C3_follow_rig",
+   "outfit_hues": [
+    [
+     "female_elegantsuit01",
+     -0.06,
+     1.7
+    ]
+   ]
+  }
+ ],
+ "renders": {
+  "take_f": {
+   "camera": {
+    "loc": [
+     -1.75,
+     -13.1,
+     6.3
+    ],
+    "target": [
+     -4.452,
+     6.125,
+     1.495
+    ],
+    "lens": 28,
+    "fstop": 1.4,
+    "aim_deg": [
+     98.0,
+     -13.9
+    ],
+    "name": "balcony_28b",
+    "_why": "balcony_28 nudged (part F, decisions 64): raised from 5.8 to 6.3 m (2.1 m over the deck: a camera held up on a monopod at the rail) and 0.3 m nearer the rail, so the near string-light strand across y -10.2 falls below the main couple's feet instead of across their legs (it stays as foreground bokeh in the lower left); aimed 1.5 degrees left and 3 degrees down; 28 mm, f/1.4, focused on the Follow's head. From 2,700 nudges scored over the take's frames (take_f/search2.json): no bulb glow on the main couple or the role couples at any frame, the main couple's occlusion under 0.1; the 28 mm keeps the clock's rim (14 px from the top) and the couple's feet (40 px from the bottom) in frame"
+   },
+   "range": [
+    1696,
+    1756
+   ],
+   "s": 395.3
+  }
+ },
+ "total_s": 519.5
+}

@@ -10634,3 +10634,243 @@ social media addiction verdict" (F9) and S9's "Nov 3: data center measures" (F10
   - Microsoft's final report is in the admin center only, so the human reads it, as for All Systems Operational;
   - the card cites the report by its IDs, not the third-party repost (open question 8).
 - **The rulings and the questions for the human** are decisions 65.
+
+## 58. 2026-11-28 — M4: the packed floor, part F (S1.2's packed wide as a camera-real Blender take from the balcony, the stand-in at the M4 gate; built by a subagent, reviewed by the agent; decisions 64)
+
+S1.2c's window (1696–1816, 121 frames) from the balcony, on take_b4's restaged floor, in part C's look with part C's
+grain. Blender only: no FLUX, no LTX, no prompts. `scripts/m4/take_f.py` (calib, search, redress, checks, grain,
+encode, sheets), `scripts/m4/take_f_search2.py` (the camera search) and `blender/m4_crowd_take.py --what take_f`. Config
+`crowd.take_f`; seed `m4_take_f` [67] (the grain).
+
+**Plainly:** the take is a 4-second balcony wide of the packed 2015 floor at 1280×704. The main couple is never behind
+anyone (at most 1.6% of their silhouette, 0.2% on average) and no string-light bulb crosses them. The clock (9:00), the
+arch, the screen and the chandelier are in frame. Two mixed-role couples read mid-frame near the main couple:
+- W05a, a woman with long hair leading a man (take_b4's, unchanged);
+- W04a, two men (re-dressed here: one dancer changed).
+
+No body passes through another. The camera had to rise 0.5 m (to 2.1 m over the balcony deck) to get the near strand
+off the main couple.
+
+### The camera (`balcony_28b`)
+
+- **The bulbs:** each string-light bulb's centre comes from `ballroom.py`'s `string_lights()`:
+  - the four cross strands at y −10.2, −5.4, 3.6 and 8.4, and the rail swags;
+  - each bulb's glow radius on screen is 6 px + 3.6 px × lens / distance, measured from part C's balcony render
+    (`take_f/glow_calib.json`).
+  - A couple counts as "behind a bulb" when a nearer bulb's glow disc covers any of its silhouette. Silhouettes are
+    capsules round each dancer's skeleton, at quarter resolution, as for the occlusion.
+- **balcony_28 as it is** (5.8 m, 28 mm): the near strand (y −10.2) crosses the main couple's legs at every frame
+  tested (glow on up to 29% of their silhouette). Their occlusion by other dancers is already low (max 0.024).
+  - A first grid at the balcony's own height (`search` job, `take_f/search.json`) found no nudge that clears the
+    strand.
+- **The search** (`take_f_search2.py`, 628 s on one core):
+  - 1,350 nudges: dx ±1 m, dy 0/+0.3 m, z 6.1/6.3/6.5 m, 28/30/32 mm, aim ±3°, pitch 0 to −3°, scored every 8th frame
+    on take_b4's skeletons.
+  - 345 pass: the clock, the arch top and the screen in frame, and the main couple fully in frame with no glow and
+    occlusion ≤ 0.1 at every frame tested.
+  - They're ranked by the least occluded glow-free mid-frame couples that could be re-dressed.
+  - Raising the camera is what works: from 6.1 m up, the near strand falls below the couple's feet.
+- **The first render** (30 mm, z 6.3, aim 3° right; `archive/m4/take_f_30mm/`):
+  - the clock's rim was cut by the top edge (its top 12 px above the frame);
+  - the main couple's feet came within 22 px of the bottom.
+- **balcony_28b** (third of the search's list, scoring as well as the top one):
+  - loc (−1.75, −13.1, 6.3), target (−4.452, 6.125, 1.495), 28 mm, f/1.4, aim 98.0° / −13.9°: 0.3 m nearer the rail,
+    0.5 m higher, 1.5° right and 3° down from balcony_28;
+  - focus keyed every frame to the Follow's head (11.7–11.9 m).
+  - The clock's rim is 14 px from the top and the couple's feet are 40 px from the bottom.
+  - The near strand stays in the lower left as foreground bokeh.
+  - `crowd.take_f.camera` and `crowd.probe_c.cameras.balcony_28b`; balcony_28 is unchanged.
+  - **Realism:** 6.3 m is 2.1 m above the mezzanine deck (4.2 m): a camera held overhead or on a short monopod at the
+    rail, not at eye height (question 73).
+
+### The roles (decisions 44)
+
+**First try, by fit cost (dropped):**
+- The re-dress job picks each new person from the pool by fit cost under the casting's rules: the pattern's sex,
+  `roles.max_uses`, the spacing tiers between copies on the floor and on screen, and part A2's heights. It made
+  W05b a woman leading a man and E07a two women.
+- Rendered at 30 mm and again at 28 mm (`archive/m4/take_f_28mm_v1/`), neither read:
+  - W05b dances in the floor's dark west side, under the balcony's shadow (its box averages 32 of 255);
+  - both new leads were fig 7, a woman in the dark skirt suit, who reads as a dark shape from up here;
+  - at E07a she was behind her follow.
+- **A second plan, dropped before rendering:** W04a as a woman leading a man (its two dancers' roles swapped) with
+  E07a as two women in skirts (fig 1 leading fig 43).
+  - Fig 1 has a copy 2.7 m away (E07b), and fig 43 one 4.5 m away (E09b).
+  - The other women who read clearly from the balcony (long hair or a skirt: figs 33, 45, 47) each have a copy
+    within 3.4 m of E07a or within a tenth of the frame of it.
+
+**Final:**
+- The re-dress job now takes named people (`{pattern, lead, follow}`), still held to the same rules. It records the
+  spacing tier each person passes at.
+- **W04a: two men.** Its lead, fig 12 (short hair, olive shirt; unchanged, 1.81 m), now leads fig 8 (short hair, dark
+  suit; 1.70 m, retargeted ×1.067 on the couple's follow rig) in place of fig 47.
+  - Fig 8's nearest other copy is 5.4 m away and half the frame across (the casting's second spacing tier).
+  - W04a is the floor's best-lit mid-frame spot, beside the main couple.
+  - It is the only couple changed: `take_f/layout.json` differs from take_b4's only in W04a's pattern, its follow and
+    the tiers. Rotated with its slot as before, never mirrored.
+- **W05a: a woman leading a man**, as take_b4 cast it: fig 33 (long hair, yellow top) leads fig 30 (mint T-shirt).
+  W05a is unchanged.
+- **W05b and E07a** are back as take_b4 had them.
+
+### The take
+
+- **Render:** two Blender jobs, 1696–1756 and 1757–1816, started 75 s apart:
+  - 96 samples, 1280×704, Eevee;
+  - part C's look (`crowd.probe_c.look`: the lights rescaled, haze 0.012, bloom 1.0/0.6/0.45);
+  - the 2015 floor's own grade (warm tungsten, fade 0.35, AgX Base Contrast at the year's exposure +0.3, as part C);
+  - motion blur at shutter 0.5; depth of field at f/1.4.
+  - 520 and 523 s wall (394 and 382 s of rendering), 7.1 GB each.
+  - The three renders of this part used about 52 Blender-minutes (about 30 minutes wall).
+- **Grain:** part C's grain on every frame (`crowd.probe_c.grain`: σ 0.012, shadow boost 0.4, chroma 0.2, clump
+  0.7 px), seed 67.
+- **Encode:** H.264 CRF 14 at 30 fps, 121 frames, the same timing as b_s50p and the other takes.
+  - The brief said 24 fps, but the project's timeline (`config/m4_look.json`, `shot_cues.json`, `world.json`) and every
+    take so far are 30 fps (question 72).
+  - The half-speed copy is at 15 fps.
+  - The side-by-side is against `take_b4/b_s50p.mp4` (wide_entrance), for the record.
+- **Commands:**
+  ```
+  .venv/bin/python -I scripts/m4/take_f.py calib
+  .venv/bin/python -I scripts/m4/take_f_search2.py 8
+  .venv/bin/python -I scripts/m4/take_f.py redress
+  cd renders/m4/crowd/take_f
+  M4_TAKE_DIR=take_f OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python ../../../../blender/m4_crowd_take.py -- --render --what take_f --samples 96 --range 1696:1756
+  M4_TAKE_DIR=take_f OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python ../../../../blender/m4_crowd_take.py -- --render --what take_f --samples 96 --range 1757:1816
+  cd -
+  .venv/bin/python -I scripts/m4/take_f.py checks
+  .venv/bin/python -I scripts/m4/take_f.py grain
+  .venv/bin/python -I scripts/m4/take_f.py encode
+  .venv/bin/python -I scripts/m4/take_f.py sheets
+  ```
+
+### Checks (`renders/m4/crowd/take_f/checks_f.json`, from take_f's own skeletons and this camera, every frame)
+
+**The main couple:**
+- occlusion max 0.016, mean 0.002;
+- no bulb glow at any of the 121 frames;
+- fully in frame throughout, 117–140 px tall (128 at 1720).
+
+**The mixed-role couples counted as readable** (`review/m4_take_f_roles_1720.jpg`):
+
+| couple | roles | at 1720: occlusion, height, x, distance | over the take: occlusion max / mean | bulb glow |
+|---|---|---|---|---|
+| W05a | a woman leads a man (take_b4's) | 0.10, 123 px, x 638, 11.6 m | 0.47 / 0.26 | none at any frame |
+| W04a | two men (re-dressed) | 0.16, 163 px, x 684, 9.7 m | 0.19 / 0.07 | none at any frame |
+
+- **W04a** sits low in the frame, and its feet are below the bottom edge throughout. Its knees are in frame part of
+  the time, and its heads, shoulders, hands and hips at every frame: 75–79% of its joints.
+- **W05a** passes behind its neighbours at times (up to 47% hidden), but is clear at 1720 and through most of the
+  take.
+
+**The other mixed-role couples in view, not counted:**
+- E04a (two men): half out of the right edge.
+- E06b (a woman leading a man): enters at the right edge for 25 frames.
+- E08a (two men): 60% hidden at 1720.
+- W09a (two women): 53% hidden, and under a bulb's glow.
+- E11a (two men): 54% hidden, and under a bulb's glow.
+- C3 (two women): 66 px at 25 m, in the far haze.
+- C0 and W02b are out of view.
+
+**The clock** reads 9:00 by eye: the hour hand at IX, the minute hand at XII. The clock, the arch top and both sides,
+and the screen are in frame (projected).
+
+**No bodies through bodies** (part A2's check, the solve's report over all 129 bodies):
+- no pair under 2 cm at any frame;
+- 8 near misses at 5–20 cm, the closest 11.1 cm (W07a's and W07b's follows at 1771), as in take_b4;
+- W04a's new follow comes within 20 cm of nobody;
+- feet: 900 stances, none flagged, at most 0.15 cm added and 0.32 cm off the floor;
+- limb jumps identical to take_b4's.
+
+**By eye** (the frames, not the playing video: every 12th frame on the contact sheet, 12 consecutive frames 1740–1751
+of the main couple and of W05a and W04a, and W04a every 24th frame):
+- motion is continuous;
+- nobody pops, and nothing changes at the two jobs' seam (1756/1757);
+- the frame-to-frame change is even (mean absolute change 0.49 levels median, 0.57 max);
+- the level is steady (mean 40.3–40.5 of 255);
+- the grain doesn't crawl in the stills.
+
+The human should watch `take_f.mp4` and the half-speed copy.
+
+**Not applicable:** skin and hands are Blender's own (the figure library's skins, retargeted bodies, no generated
+pixels), so the skincheck and hand_check don't apply.
+
+### What changed in the build (no generative model; nothing for `ai_changes`)
+
+- No generative model touched this take: it is a Blender render with a seeded grain.
+- The camera is a new nudge of balcony_28 (`balcony_28b`); balcony_28 is unchanged.
+- One dancer re-dressed on take_b4's floor: W04a's follow, fig 47 (a woman), is now fig 8 (a man), so W04a is two men.
+
+### Outputs
+
+- **The take:** `renders/m4/crowd/take_f/take_f.mp4` (1280×704, 30 fps, 121 frames).
+- **Copies:** `take_f_half_speed.mp4` (15 fps); `take_f_vs_b_s50p.mp4` (side by side, 2560×704).
+- **Frames:** `final_f/` (the render) and `graded/` (with grain), 1696–1816.
+- **Checks:**
+  - `checks_f.json` (part F's checks, every frame);
+  - `checks.json` and `joints.npz` (the solve on take_f's layout);
+  - `blender_take_f_{1696-1756,1757-1816}.json` and `render_{A,B}.log`.
+- **Layout:** `layout.json` and `redress.json`.
+- **Camera:** `glow_calib.json`, `search.json` and `search2.json`.
+- **Sheets** (also in `renders/m4/crowd/take_f/sheets/`):
+  - `review/m4_take_f_contact.jpg` (every 12th frame, 0.5 MB);
+  - `review/m4_take_f_roles_1720.jpg` (0.3 MB). On this sheet:
+    - the counted couples are in green, with each dancer's role and sex;
+    - the main couple is in yellow;
+    - the other mixed-role couples are in magenta.
+- **Archived:**
+  - `archive/m4/take_f_30mm/` (the 30 mm render, its re-dress and sheets);
+  - `archive/m4/take_f_28mm_v1/` (the 28 mm render with the first re-dress, its solve, checks and sheets).
+    `joints.npz` there is 2.6 MB and not git-ignored.
+  - The frames and MP4s are in the manifest.
+- **Scripts:**
+  - `scripts/m4/take_f.py`;
+  - `scripts/m4/take_f_search2.py`;
+  - `blender/m4_crowd_take.py`:
+    - `render_take_f` and `--range`;
+    - `M4_TAKE_DIR` picks the take directory;
+    - the per-person description in the ID render.
+- **Config:**
+  - `crowd.take_f`: the camera, the re-dress (with the superseded versions under `_camera_30mm` and `_redress_v1`)
+    and the counted couples;
+  - `crowd.probe_c.cameras.balcony_28b`;
+  - seeds `m4_take_f`.
+
+### Open questions (part F)
+
+72. **Frame rate:** the brief asked for 24 fps "the timing as the other takes". The takes and the project timeline are
+    30 fps, so the take is 30 fps, 121 frames (4.03 s). A 24 fps master would be a conform at M8, not a re-render.
+73. **The camera's height:** the near strand only clears the main couple with the camera 2.1 m over the balcony deck.
+    Is a raised, overhead hold acceptable for S1.2's stand-in, or should the strand move (a set change) so the camera
+    can stay at eye height?
+74. **The woman-led couple** is take_b4's W05a: clear at 1720 but up to 47% hidden at times. The well-lit mid-frame
+    spots near the main couple are few (W04a, W05a). Making both of them the counted couples meant W04a goes
+    same-sex. A second woman-led couple would need either a woman who reads clearly without a nearby copy (the pool
+    has none near E07a), or more light on the west side of the floor, where W05b is unreadable.
+75. **The west floor is dark** in part C's look (under the balcony's shadow), so a third of the visible floor reads as
+    silhouettes. Raise the under-balcony light for the stand-in, or keep it as the look?
+
+#### Lead agent's review
+
+- **My brief's error:** I asked for 24 fps. The project's timeline and every take are 30 fps, and the subagent was
+  right to keep 30 (open question 72, closed).
+- **What I looked at:**
+  - five frames of my own, whole (0, 24, 60, 96 and 120 of the take);
+  - crops of the main couple and of W04a and W05a at the same frames;
+  - the roles sheet at 1720;
+  - the change from frame to frame over the whole take. It is even, at 3.6–3.75 levels over the frame (mostly the
+    grain) and 4.1–5.1 on the main couple. Nothing steps at the seam between the two render jobs (frames 60–61).
+- **Agreed: it's the stand-in decisions 64 asked for.**
+  - The hall reads as a photographed room: haze, haloed bulbs, the near strand as soft foreground light, the floor
+    falling out of focus.
+  - The main couple (the Follow in her blue top and jeans, her lead in a dark suit) is in the lower middle and never
+    hidden.
+  - The people are still figures, small and soft in the haze. That is what the human accepted for a stand-in.
+- **The mixed roles read as couples, not as roles.** From the balcony you see a woman dancing with a man, and two men
+  together, but not who leads. That meets decisions 44 for a stand-in. On the M5 floor the mixed-role couples are
+  staged nearer the camera.
+- **Open questions 73–75, answered for the stand-in:**
+  - 73, the raised camera: kept. A crew can shoot from a riser or a monopod on the balcony, and M5 re-chooses the
+    cameras anyway.
+  - 74, one woman-led couple: kept.
+  - 75, the dark west floor: kept. It's the look, with the light coming from the fittings.
+- **The archived joints** (`archive/**/*.npz`) are git-ignored and in the manifest; they can be regenerated.

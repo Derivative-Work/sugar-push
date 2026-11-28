@@ -1,0 +1,310 @@
+{
+ "frames": [
+  1696,
+  1816
+ ],
+ "bodies": 129,
+ "clearance": {
+  "pairs_under_2cm": 0,
+  "pair_frames_under": 0,
+  "near_misses_5_20cm": 8,
+  "closest": [
+   [
+    0.111,
+    1771,
+    "W07a:follow",
+    "W07b:follow"
+   ],
+   [
+    0.114,
+    1713,
+    "class:follow6",
+    "E09a:follow"
+   ],
+   [
+    0.125,
+    1746,
+    "W06a:follow",
+    "W06b:follow"
+   ],
+   [
+    0.128,
+    1731,
+    "W10a:follow",
+    "W10b:follow"
+   ],
+   [
+    0.133,
+    1790,
+    "W12a:follow",
+    "W12b:follow"
+   ],
+   [
+    0.137,
+    1718,
+    "W05a:follow",
+    "W05b:follow"
+   ],
+   [
+    0.15,
+    1809,
+    "E02a:follow",
+    "E02b:follow"
+   ],
+   [
+    0.161,
+    1816,
+    "E01a:follow",
+    "E01b:follow"
+   ],
+   [
+    0.263,
+    1726,
+    "class:follow2",
+    "E04a:follow"
+   ],
+   [
+    0.292,
+    1753,
+    "E03b:lead",
+    "E04b:lead"
+   ],
+   [
+    0.292,
+    1705,
+    "E07a:lead",
+    "E08a:lead"
+   ],
+   [
+    0.354,
+    1811,
+    "W03a:follow",
+    "W03b:follow"
+   ],
+   [
+    0.363,
+    1816,
+    "class:follow1",
+    "W02a:follow"
+   ],
+   [
+    0.401,
+    1767,
+    "E01a:lead",
+    "E02a:lead"
+   ],
+   [
+    0.403,
+    1816,
+    "W08a:follow",
+    "W08b:follow"
+   ]
+  ]
+ },
+ "limb_jumps": {
+  "copies (the solve's motion)": {
+   "elbow": {
+    "over_3cm": 23,
+    "over_6cm": 0,
+    "over_10cm": 0,
+    "max_m": 0.0406
+   },
+   "wrist": {
+    "over_3cm": 0,
+    "over_6cm": 0,
+    "over_10cm": 0,
+    "max_m": 0.0229
+   },
+   "knee": {
+    "over_3cm": 688,
+    "over_6cm": 73,
+    "over_10cm": 0,
+    "max_m": 0.0895
+   },
+   "ankle": {
+    "over_3cm": 751,
+    "over_6cm": 259,
+    "over_10cm": 102,
+    "max_m": 0.1523
+   }
+  },
+  "retargeted bodies": {
+   "elbow": {
+    "over_3cm": 23,
+    "over_6cm": 0,
+    "over_10cm": 0,
+    "max_m": 0.0423
+   },
+   "wrist": {
+    "over_3cm": 0,
+    "over_6cm": 0,
+    "over_10cm": 0,
+    "max_m": 0.0229
+   },
+   "knee": {
+    "over_3cm": 698,
+    "over_6cm": 72,
+    "over_10cm": 1,
+    "max_m": 0.102
+   },
+   "ankle": {
+    "over_3cm": 757,
+    "over_6cm": 262,
+    "over_10cm": 100,
+    "max_m": 0.1523
+   }
+  }
+ },
+ "feet": {
+  "stances": 900,
+  "flagged": 0,
+  "worst": [
+   {
+    "dancer": "W05b:follow",
+    "foot": "L",
+    "frames": [
+     1755,
+     1771
+    ],
+    "drift_cm": 0.21,
+    "added_cm": 0.14,
+    "off_floor_cm": 0.39
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "L",
+    "frames": [
+     1696,
+     1698
+    ],
+    "drift_cm": 0.0,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "L",
+    "frames": [
+     1716,
+     1728
+    ],
+    "drift_cm": 0.43,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "L",
+    "frames": [
+     1736,
+     1764
+    ],
+    "drift_cm": 0.52,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "L",
+    "frames": [
+     1776,
+     1797
+    ],
+    "drift_cm": 0.42,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "L",
+    "frames": [
+     1799,
+     1816
+    ],
+    "drift_cm": 1.24,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "R",
+    "frames": [
+     1696,
+     1717
+    ],
+    "drift_cm": 0.45,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "R",
+    "frames": [
+     1729,
+     1737
+    ],
+    "drift_cm": 0.25,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "R",
+    "frames": [
+     1756,
+     1778
+    ],
+    "drift_cm": 0.53,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:lead",
+    "foot": "R",
+    "frames": [
+     1796,
+     1810
+    ],
+    "drift_cm": 0.33,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:follow",
+    "foot": "L",
+    "frames": [
+     1698,
+     1717
+    ],
+    "drift_cm": 1.71,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   },
+   {
+    "dancer": "W00a:follow",
+    "foot": "L",
+    "frames": [
+     1732,
+     1739
+    ],
+    "drift_cm": 0.18,
+    "added_cm": 0.0,
+    "off_floor_cm": 0.0
+   }
+  ],
+  "absolute_drift_over_1cm": 53,
+  "max_drift_cm": 3.91,
+  "max_added_cm": 0.14,
+  "max_off_floor_cm": 0.39
+ },
+ "targets_cm": {
+  "wrist": {
+   "max": 0.452,
+   "p99": 0.0
+  },
+  "ankle": {
+   "max": 0.824,
+   "p99": 0.0
+  }
+ }
+}

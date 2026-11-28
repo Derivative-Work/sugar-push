@@ -961,6 +961,62 @@ def render_probe_e(sc, info_b, frames, body, K, keys, a):
     return {"new_keys": PE["new_keys"], "depth_frames": PE["frames"]}
 
 
+def render_take_f(sc, info_b, frames, body, K, keys, a):
+    """Part F (decisions 64): S1.2's packed wide as a camera-real Blender take: crowd.take_f.camera (a nudged
+    balcony_28), part C's look (crowd.probe_c.look: the fill down and the practicals up, haze, bloom, exposure),
+    motion blur at the look's shutter, the depth of field on the Follow's head (keyed per frame), at the take's size,
+    frames --range (default the whole window) -> <take dir>/final_f/<frame>.png."""
+    QF = CR["take_f"]
+    C = QF["camera"]
+    L = CR["probe_c"]["look"]
+    W1, H1 = CR["size"]
+    cw = info_b["cameras"][TK["camera"]]
+    cd = cw.data.copy()
+    cd.name = "take_f_cam"
+    cd.lens = C["lens"]
+    cam = bpy.data.objects.new("take_f_cam", cd)
+    sc.collection.objects.link(cam)
+    cam.location = Vector(C["loc"])
+    cam.rotation_mode = "QUATERNION"
+    cam.rotation_quaternion = (Vector(C["target"]) - Vector(C["loc"])).to_track_quat("-Z", "Y")
+    bpy.context.view_layer.update()
+    for o in bpy.data.objects:
+        if o.type != "LIGHT" or o.library is not None:
+            continue
+        for part, g in L["lights"].items():
+            if part in o.name:
+                o.data.energy *= g
+                break
+    haze = BR.OBJ.get("haze")
+    if haze is not None and L.get("haze"):
+        for nd in haze.active_material.node_tree.nodes:
+            if nd.type == "PRINCIPLED_VOLUME":
+                nd.inputs["Density"].default_value = L["haze"]
+    BR.K.render_settings((W1, H1), a.samples, BR.YEAR["exposure"] + L["exposure"])
+    sc.eevee.shadow_pool_size = "2048"
+    BR.K.bloom(**L["bloom"])
+    sc.render.image_settings.color_mode = "RGB"
+    sc.render.image_settings.color_depth = "8"
+    sc.camera = cam
+    sc.render.use_motion_blur = True
+    sc.render.motion_blur_shutter = L["shutter"]
+    cd.dof.use_dof = True
+    cd.dof.aperture_fstop = C["fstop"]
+    ki = keys.index(f"class:{TK['couple'][0]}")
+    for k, f in enumerate(frames):
+        cd.dof.focus_distance = float((cam.matrix_world.translation - Vector(K[keys[ki]][k][0])).length)
+        cd.dof.keyframe_insert("focus_distance", frame=f)
+    r0, r1 = (int(v) for v in a.range.split(":")) if a.range else (frames[0], frames[-1])
+    sc.frame_start, sc.frame_end = r0, r1
+    od = OUT / "final_f"
+    od.mkdir(parents=True, exist_ok=True)
+    sc.render.filepath = str(od) + "/"
+    t = time.time()
+    bpy.ops.render.render(animation=True)
+    print(f"M4F rendered {r0}-{r1} in {time.time() - t:.0f} s", flush=True)
+    return {"camera": C, "range": [r0, r1], "s": round(time.time() - t, 1)}
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -969,6 +1025,7 @@ def main():
     ap.add_argument("--samples", type=int, default=CFG["blender"]["final"]["samples"])
     ap.add_argument("--what", default="depth,final,masks")
     ap.add_argument("--probe-preview", action="store_true", help="probe: the probe cameras' 1x finals only, low samples")
+    ap.add_argument("--range", default="", help="take_f: the frames to render, start:end (parallel jobs)")
     a = ap.parse_args(argv)
     L = json.loads((OUT / "layout.json").read_text())
     tw = L["window"]
@@ -1303,6 +1360,10 @@ def main():
             rep["renders"]["masks_s"] = round(time.time() - t, 1)
             rep["renders"]["mixed_in_masks"] = {str(k_): v for k_, v in made.items()}
             print(f"M4TAKE masks {rep['renders']['masks_s']} s: {made}", flush=True)
+        if "take_f" in what:
+            t = time.time()
+            rep["renders"]["take_f"] = render_take_f(sc, info_b, frames, body, K, keys, a)
+            print(f"M4TAKE take_f {time.time() - t:.1f} s", flush=True)
         if "probe_e" in what:
             t = time.time()
             rep["renders"]["probe_e"] = render_probe_e(sc, info_b, frames, body, K, keys, a)
@@ -1332,7 +1393,10 @@ def main():
             rep["renders"]["skin_s"] = round(time.time() - t, 1)
             print(f"M4TAKE skin {rep['renders']['skin_s']} s: {rep['renders']['skin']}", flush=True)
     rep["total_s"] = round(time.time() - t0, 1)
-    (jdir / ("blender_skin.json" if skin_only else "blender.json" if a.render else "blender_solve.json")).write_text(
+    rep_name = "blender_skin.json" if skin_only else "blender.json" if a.render else "blender_solve.json"
+    if a.render and "take_f" in a.what.split(","):
+        rep_name = f"blender_take_f_{(a.range or 'all').replace(':', '-')}.json"
+    (jdir / rep_name).write_text(
         json.dumps(rep, indent=1))
     print("M4TAKE done", json.dumps({k_: v for k_, v in rep.items() if k_ != "dancers"}), flush=True)
 

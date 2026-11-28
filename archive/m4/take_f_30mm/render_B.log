@@ -1,0 +1,79 @@
+DANCE warning: scene fps 24; the dancers are keyed on song frames at 30 fps
+elbows planned: 542 arm-frames, 22 s
+M4TAKE solved frame 1696 (1/121), 0 s
+M4TAKE solved frame 1716 (21/121), 9 s
+M4TAKE solved frame 1736 (41/121), 16 s
+M4TAKE solved frame 1756 (61/121), 24 s
+M4TAKE solved frame 1776 (81/121), 31 s
+M4TAKE solved frame 1796 (101/121), 39 s
+M4TAKE solved frame 1816 (121/121), 47 s
+M4TAKE checks {"frames": [1696, 1816], "bodies": 129, "clearance": {"pairs_under_2cm": 0, "pair_frames_under": 0, "near_misses_5_20cm": 8, "closest": [[0.111, 1771, "W07a:follow", "W07b:follow"], [0.114, 1713, "class:follow6", "E09a:follow"], [0.125, 1746, "W06a:follow", "W06b:follow"], [0.128, 1731, "W10a:follow", "W10b:follow"], [0.133, 1790, "W12a:follow", "W12b:follow"], [0.137, 1718, "W05a:follow", "W05b:follow"], [0.15, 1809, "E02a:follow", "E02b:follow"], [0.161, 1816, "E01a:follow", "E01b:follow"], [0.263, 1726, "class:follow2", "E04a:follow"], [0.292, 1753, "E03b:lead", "E04b:lead"], [0.292, 1705, "E07a:lead", "E08a:lead"], [0.354, 1811, "W03a:follow", "W03b:follow"], [0.363, 1816, "class:follow1", "W02a:follow"], [0.401, 1767, "E01a:lead", "E02a:lead"], [0.403, 1816, "W08a:follow", "W08b:follow"]]}, "limb_jumps": {"copies (the solve's motion)": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0406}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 688, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0895}, "ankle": {"over_3cm": 751, "over_6cm": 259, "over_10cm": 102, "max_m": 0.1523}}, "retargeted bodies": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0423}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 698, "over_6cm": 72, "over_10cm": 1, "max_m": 0.102}, "ankle": {"over_3cm": 757, "over_6cm": 262, "over_10cm": 100, "max_m": 0.1523}}}, "targets_cm": {"wrist": {"max": 0.452, "p99": 0.0}, "ankle": {"max": 0.824, "p99": 0.0}}}
+M4TAKE feet {"stances": 900, "flagged": 0, "worst": [{"dancer": "W05b:follow", "foot": "L", "frames": [1755, 1771], "drift_cm": 0.21, "added_cm": 0.14, "off_floor_cm": 0.39}, {"dancer": "W00a:lead", "foot": "L", "frames": [1696, 1698], "drift_cm": 0.0, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1716, 1728], "drift_cm": 0.43, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1736, 1764], "drift_cm": 0.52, "added_cm": 0.0, "off_floor_cm": 0.0}]}
+02:28.080  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1757.png'
+02:34.611  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1758.png'
+02:41.138  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1759.png'
+02:47.582  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1760.png'
+02:54.099  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1761.png'
+03:00.626  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1762.png'
+03:07.119  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1763.png'
+03:13.521  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1764.png'
+03:19.941  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1765.png'
+03:26.318  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1766.png'
+03:32.742  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1767.png'
+03:39.118  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1768.png'
+03:45.524  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1769.png'
+03:51.890  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1770.png'
+03:58.331  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1771.png'
+04:04.940  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1772.png'
+04:11.524  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1773.png'
+04:18.380  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1774.png'
+04:24.891  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1775.png'
+04:31.512  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1776.png'
+04:37.983  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1777.png'
+04:44.394  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1778.png'
+04:50.804  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1779.png'
+04:57.208  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1780.png'
+05:03.574  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1781.png'
+05:09.891  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1782.png'
+05:16.284  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1783.png'
+05:22.640  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1784.png'
+05:28.971  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1785.png'
+05:35.290  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1786.png'
+05:41.652  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1787.png'
+05:48.040  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1788.png'
+05:54.481  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1789.png'
+06:00.856  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1790.png'
+06:07.238  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1791.png'
+06:13.625  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1792.png'
+06:20.024  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1793.png'
+06:26.401  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1794.png'
+06:32.788  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1795.png'
+06:39.133  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1796.png'
+06:45.542  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1797.png'
+06:52.047  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1798.png'
+06:58.551  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1799.png'
+07:05.069  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1800.png'
+07:11.500  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1801.png'
+07:17.962  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1802.png'
+07:24.429  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1803.png'
+07:30.142  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1804.png'
+07:35.680  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1805.png'
+07:41.158  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1806.png'
+07:46.621  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1807.png'
+07:52.127  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1808.png'
+07:57.613  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1809.png'
+08:03.093  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1810.png'
+08:08.568  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1811.png'
+08:14.255  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1812.png'
+08:19.742  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1813.png'
+08:25.220  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1814.png'
+08:30.704  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1815.png'
+08:36.173  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m4/crowd/take_f/final_f/1816.png'
+M4F rendered 1757-1816 in 378 s
+M4TAKE take_f 378.2 s
+M4TAKE done {"frames": [1696, 1816], "build_s": 51.8, "crowd_s": 29.6, "solve_s": 46.7, "key_s": 0.6, "export_s": 7.5, "perimeter_added": 33, "objects": 1990, "renders": {"take_f": {"camera": {"loc": [-1.75, -13.1, 6.3], "target": [-3.948, 6.19, 1.495], "lens": 30, "fstop": 1.4, "aim_deg": [96.5, -13.9], "_why": "balcony_28 nudged (part F, decisions 64): raised to 6.3 m (2.1 m over the deck: a camera held up on a monopod at the rail) and 0.3 m nearer the rail, so the near string-light strand across y -10.2 falls below the main couple's feet instead of across their legs; aim 3 degrees left and down to keep the clock, the arch, the screen and the couple; 30 mm. Chosen from 2,700 nudges (take_f/search2.json) scored over every 8th frame: no bulb glow on the main couple or on the role couples, the main couple's occlusion under 0.1"}, "range": [1757, 1816], "s": 377.8}}, "total_s": 515.5}
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+B 518.01 s, 7141240 KB
+exit 0

@@ -1,0 +1,1 @@
+layout.json and redress.json here are copies of ../take_f_30mm's: this render's own differed only in W05b's lead_repeat_tier (1, not 0), from the 28 mm camera's screen spacing; the re-dress job overwrote them in place (regenerate: crowd.take_f._redress_v1 with crowd.take_f.camera)

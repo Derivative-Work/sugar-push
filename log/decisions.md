@@ -1444,3 +1444,25 @@ Production log 57.
   5. **F11:** read Microsoft's final report (Nov 20) in the admin center and confirm the window (Nov 12, 4:20 PM UTC to
      Nov 13, 4:10 PM UTC).
   6. **F15:** the poll is verified. Keep the optional "I want half" tag? (The brief's checklist.)
+
+## 66. 2026-11-28 — The balcony stand-in accepted for the M4 gate; the gate's takes skin-checked before the human picks (agent, from production log 58; for the M4 gate)
+
+Production log 58.
+- **S1.2's stand-in is `take_f`:** the camera-real Blender wide from `balcony_28b`, at 30 fps like every take. It goes
+  to the human with the M4 gate. Open questions 72–75 are closed as in production log 58's review.
+- **Before the gate, the takes it rests on get the skin check.** That check is standing since decisions 50, and these
+  takes were made before it existed:
+  - S2.2 `b_s41`;
+  - S6.3 `b_s41` and the second dial's steps;
+  - S6.3 staged v3, "held" and "melt";
+  - S8.4 T3.
+  A take that changed anyone's skin tone is named at the gate as failing, with what it changed.
+- **The gate reel:** one video, in year order, of the takes the human chooses on, each captioned with its route, its
+  settings and its checks:
+  - S1.2's stand-in;
+  - S2.2;
+  - S6.3 and the dial;
+  - S6.3 staged;
+  - S8.4 T3.
+  The packed floor came later than these takes: S2.2, S6.3 and S8.4 were made on the 7-couple floor and are redone on
+  the full floor at M5.

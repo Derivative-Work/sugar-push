@@ -1,0 +1,56 @@
+{
+ "W05b": {
+  "pattern": "WM",
+  "before": {
+   "lead": 4,
+   "follow": 7
+  },
+  "after": {
+   "lead": 7,
+   "follow": 4
+  },
+  "methods": {
+   "lead": "retarget",
+   "follow": "retarget"
+  },
+  "heights_m": {
+   "lead": 1.675,
+   "follow": 1.68
+  },
+  "scales": {
+   "lead": 1.0966,
+   "follow": 0.973
+  },
+  "repeat_tiers": {
+   "lead": 0,
+   "follow": 0
+  }
+ },
+ "E07a": {
+  "pattern": "WW",
+  "before": {
+   "lead": 28,
+   "follow": 7
+  },
+  "after": {
+   "lead": 7,
+   "follow": 43
+  },
+  "methods": {
+   "lead": "retarget",
+   "follow": "retarget"
+  },
+  "heights_m": {
+   "lead": 1.755,
+   "follow": 1.615
+  },
+  "scales": {
+   "lead": 1.149,
+   "follow": 1.0563
+  },
+  "repeat_tiers": {
+   "lead": 1,
+   "follow": 2
+  }
+ }
+}

@@ -58,3 +58,6 @@ timing/check/
 # Working material from the agent's sessions (measurement scripts, trial outputs, private reference crops): local only,
 # never committed or published, and not in the manifest.
 scratch/
+
+# Regenerable binaries in archived takes (joints): in the manifest
+archive/**/*.npz

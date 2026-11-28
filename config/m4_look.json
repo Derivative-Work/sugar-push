@@ -1163,6 +1163,25 @@
             -2.0
           ],
           "_why": "from the floor's south-west corner at the entrance end, on a stand at 3.6 m (high enough to see the clock over the -X mezzanine's rail) just in front of the mezzanine's edge: the brief's S1.2 view from the door end across the floor to the arch, the clock on the left wall, the main couple in the middle third; the one spot along that end where the couple isn't hidden (lower or further right, the near couples cover them). Its nearest dancer (W00a) comes within 1.5 m of the camera over the clip, inside the 2 m crew space the takes keep: a take from here would move W00a"
+        },
+        "balcony_28b": {
+          "loc": [
+            -1.75,
+            -13.1,
+            6.3
+          ],
+          "target": [
+            -4.452,
+            6.125,
+            1.495
+          ],
+          "lens": 28,
+          "fstop": 1.4,
+          "aim_deg": [
+            98.0,
+            -13.9
+          ],
+          "_why": "balcony_28 nudged (part F, decisions 64): raised from 5.8 to 6.3 m (2.1 m over the deck: a camera held up on a monopod at the rail) and 0.3 m nearer the rail, so the near string-light strand across y -10.2 falls below the main couple's feet instead of across their legs (it stays as foreground bokeh in the lower left); aimed 1.5 degrees right and 3 degrees down; 28 mm, f/1.4, focused on the Follow's head. From 1,350 nudges scored every 8th frame of the take (scripts/m4/take_f_search2.py; 3rd of take_f/search2.json): no bulb glow on the main couple or the role couples at any frame, the main couple's occlusion under 0.1; the 28 mm keeps the clock's rim (14 px from the top) and the couple's feet (40 px from the bottom) in frame"
         }
       },
       "look": {
@@ -1521,6 +1540,80 @@
           "mid": 16
         }
       }
+    },
+    "take_f": {
+      "_what": "part F (decisions 64): S1.2's packed wide as a camera-real Blender take, the stand-in at the M4 gate: part C's look (crowd.probe_c.look) from a nudged balcony_28 on take_b4's floor, roles re-dressed in view; no generation (scripts/m4/take_f.py, blender/m4_crowd_take.py --what take_f)",
+      "dir": "take_f",
+      "frames": [
+        1696,
+        1816
+      ],
+      "glow": {
+        "a": 6.0,
+        "b": 3.6,
+        "_what": "a string-light bulb's glow radius on screen (px at 1280) = a + b * lens / distance; from part C's balcony_28 render at 1720 (the halo above 0.45: 22-30 px at 3.3 m with 28 mm, 5-6 px at 8 m; take_f/glow_calib.json), with a margin"
+      },
+      "camera": {
+        "loc": [
+          -1.75,
+          -13.1,
+          6.3
+        ],
+        "target": [
+          -4.452,
+          6.125,
+          1.495
+        ],
+        "lens": 28,
+        "fstop": 1.4,
+        "aim_deg": [
+          98.0,
+          -13.9
+        ],
+        "name": "balcony_28b",
+        "_why": "balcony_28 nudged (part F, decisions 64): raised from 5.8 to 6.3 m (2.1 m over the deck: a camera held up on a monopod at the rail) and 0.3 m nearer the rail, so the near string-light strand across y -10.2 falls below the main couple's feet instead of across their legs (it stays as foreground bokeh in the lower left); aimed 1.5 degrees right and 3 degrees down; 28 mm, f/1.4, focused on the Follow's head. From 1,350 nudges scored every 8th frame of the take (scripts/m4/take_f_search2.py; 3rd of take_f/search2.json): no bulb glow on the main couple or the role couples at any frame, the main couple's occlusion under 0.1; the 28 mm keeps the clock's rim (14 px from the top) and the couple's feet (40 px from the bottom) in frame"
+      },
+      "redress": {
+        "W04a": {
+          "pattern": "MM",
+          "lead": 12,
+          "follow": 8,
+          "_why": "two men: the couple's own lead, fig 12 (short hair, an olive shirt), now leads fig 8 (short hair, a dark suit) in place of fig 47; the floor's best-lit mid-frame spot beside the main couple, 163 px, mean occlusion 0.07, no bulb; fig 8's nearest other copy 5.4 m away and half the frame across (cast()'s second spacing tier, as the casting allows)"
+        }
+      },
+      "_redress": "W04a re-dressed as two men (one dancer changed: its follow, fig 47, is now fig 8); the woman leading a man is W05a, as take_b4 had it (fig 33, long hair, leads fig 30), which reads mid-frame at 1720. Considered and dropped before rendering: W04a as a woman leading a man (its two dancers' roles swapped) with E07a as two women in skirts (fig 1 leading fig 43): fig 1 has a copy 2.7 m away (E07b) and fig 43 one 4.5 m away (E09b), and the other women who read clearly from up here (long hair or a skirt: figs 33, 45 and 47) each have a copy within 3.4 m of E07a or within a tenth of the frame of it; fig 7 passes the spacing but is the dark suit that didn't read",
+      "_camera_30mm": {
+        "loc": [
+          -1.75,
+          -13.1,
+          6.3
+        ],
+        "target": [
+          -3.948,
+          6.19,
+          1.495
+        ],
+        "lens": 30,
+        "fstop": 1.4,
+        "aim_deg": [
+          96.5,
+          -13.9
+        ],
+        "_why": "balcony_28 nudged (part F, decisions 64): raised to 6.3 m (2.1 m over the deck: a camera held up on a monopod at the rail) and 0.3 m nearer the rail, so the near string-light strand across y -10.2 falls below the main couple's feet instead of across their legs; aim 3 degrees right and 3 down to keep the clock, the arch, the screen and the couple; 30 mm. Chosen from 1,350 nudges (take_f/search2.json) scored over every 8th frame: no bulb glow on the main couple or on the role couples, the main couple's occlusion under 0.1",
+        "_superseded": "part F's first render (30 mm): the clock's rim cut by the top edge and the main couple's feet within 20 px of the bottom; archive/m4/take_f_30mm"
+      },
+      "_redress_v1": {
+        "redress": {
+          "W05b": "WM",
+          "E07a": "WW"
+        },
+        "_superseded": "part F's first re-dress (W05b WM, E07a WW, donors by fit cost; rendered at 30 mm and 28 mm): W05b stands in the floor's dark west side and E07a's new lead (fig 7, the dark skirt suit, also W05b's new lead) didn't read as a woman from the balcony; archive/m4/take_f_30mm, archive/m4/take_f_28mm_v1"
+      },
+      "readable": [
+        "W05a",
+        "W04a"
+      ],
+      "_readable": "the mixed-role couples counted as readable in this view (decisions 44): W05a a woman leading a man, W04a two men"
     }
   }
 }
