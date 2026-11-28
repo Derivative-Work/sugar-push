@@ -1074,3 +1074,17 @@ Production log 44.
   the take. In shots where she is the subject the check stands as decisions 42 has it.
 - **What part B showed works:** the packed floor holds through generation (couples in place, nobody merging,
   appearing or vanishing), and the two readable mixed-role couples kept their people and who leads.
+
+## 48. 2026-11-28 — S1.2's packed take: edges, then a higher resolution, for the hands (agent, from production log 45; for the M4 gate)
+
+Production log 45.
+- **Fixed by part B2:** the room (the hall's landmarks at 0.6 in the keys), the outfits' lightness, her facing
+  (her Blender region in every key, keys every 16 frames). These stay.
+- **Still failing:** patterned smears in fast joined hands, about 10 px a hand, between keys. Four takes now.
+- **Next, at most two attempts:**
+  - a canny-edge guide from the Blender frame through the union-control IC-LoRA, in place of depth or beside it;
+  - then, if the hands still smear, the two-stage workflow with the spatial upscaler (generated at half size, then
+    refined at full size), so the hands get more pixels where they are drawn.
+- **Not done:** compositing Blender hands into the take (CG hands in a photographic frame are their own artifact).
+- **If both fail,** the packed floor goes to the human as Blender stills and the best take's sheet with the hand
+  smears shown, and how far route (b) carries a packed wide becomes a question for the M4 gate.

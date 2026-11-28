@@ -1342,3 +1342,305 @@ Photograph of a crowded social dance night in a real, faded old ballroom, a wide
 ```
 A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans turns once under her partner's raised hand. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin. Everyone keeps the same face, body and clothes from the first frame to the last.
 ```
+
+## assets/gen/m4/crowd_take/S1.2c_first_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:36:10
+- shot: "S1.2c"
+- frame: 1696
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1696.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1696.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k24_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:37:09
+- shot: "S1.2c"
+- frame: 1720
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1720.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1720.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_front_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:38:01
+- shot: "S1.2c"
+- frame: 1744
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1744.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1744.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_back_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:38:54
+- shot: "S1.2c"
+- frame: 1752
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1752.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1752.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k72_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:39:47
+- shot: "S1.2c"
+- frame: 1768
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1768.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1768.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k96_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:40:40
+- shot: "S1.2c"
+- frame: 1792
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1792.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1792.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_last_s43.png
+
+- job: crowd_keys; seed 43; 2026-11-28T03:41:33
+- shot: "S1.2c"
+- frame: 1816
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1816.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1816.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.4, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m4/crowd/take/b_s43.mp4
+
+- job: crowd_b; seed 43; 2026-11-28T03:42:29
+- shot: "S1.2c"
+- frames: 121
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth (renders/m4/crowd/take/guides/depth.mp4)"
+- mids: [[24, 0.6], [48, 0.6], [56, 0.8], [72, 0.8], [96, 0.8]]
+- keys: {"first": "assets/gen/m4/crowd_take/S1.2c_first_s43.png", "k24": "assets/gen/m4/crowd_take/S1.2c_k24_s43.png", "front": "assets/gen/m4/crowd_take/S1.2c_front_s43.png", "back": "assets/gen/m4/crowd_take/S1.2c_back_s43.png", "k72": "assets/gen/m4/crowd_take/S1.2c_k72_s43.png", "k96": "assets/gen/m4/crowd_take/S1.2c_k96_s43.png", "last": "assets/gen/m4/crowd_take/S1.2c_last_s43.png"}
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs, objects in hands, ribbon in hands, fabric in hands, bag, purse, clutch, lace, scarf, sash, fan"
+
+```
+A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans turns once under her partner's raised hand. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_first_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:47:54
+- shot: "S1.2c"
+- frame: 1696
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1696.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1696.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k16_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:48:53
+- shot: "S1.2c"
+- frame: 1712
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1712.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1712.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k24_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:49:46
+- shot: "S1.2c"
+- frame: 1720
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1720.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1720.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k32_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:50:39
+- shot: "S1.2c"
+- frame: 1728
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1728.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1728.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_front_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:51:32
+- shot: "S1.2c"
+- frame: 1744
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1744.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1744.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_back_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:52:25
+- shot: "S1.2c"
+- frame: 1752
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1752.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1752.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k64_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:53:18
+- shot: "S1.2c"
+- frame: 1760
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1760.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1760.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k80_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:54:11
+- shot: "S1.2c"
+- frame: 1776
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1776.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1776.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k96_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:55:04
+- shot: "S1.2c"
+- frame: 1792
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1792.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1792.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_k112_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:55:57
+- shot: "S1.2c"
+- frame: 1808
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1808.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1808.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m4/crowd_take/S1.2c_last_s44.png
+
+- job: crowd_keys; seed 44; 2026-11-28T03:56:50
+- shot: "S1.2c"
+- frame: 1816
+- denoise: 0.6
+- init: "renders/m4/crowd/take/final/1816.png"
+- refs: ["follow_ref", "follow_face"]
+- denoise_map: "renders/m4/crowd/take/masks/dmap_1816.png"
+- dmap_values: {"people": 0.6, "room": 0.6, "mixed": 0.5, "main": 0.35, "hands": 0.3, "hands_join_m": 0.12, "hands_radius_m": 0.1, "grow_px": 6, "feather_px": 4, "_what": "the keyframes' restyle strength (DifferentialDiffusion) against 1 on the rest of the room, at the keyframes' denoise (0.6); the lowest value wins where groups overlap: every body 0.6, the hall's landmarks 0.6 (room_objects; decisions 47), the mixed-role couples at least mask_min_px tall 0.5, the main couple 0.35, every couple's joined hands 0.4 (hand centres, the wrist carried 8 cm on along the forearm, within hands_join_m of a partner's, from the exported skeletons; a disc of hands_radius_m)", "rest": 0.8, "_rest": "the room outside the landmarks (walls, floor, ceiling): 0.8 against 1 in attempt 1, so eleven keys restyled apart agree with each other"}
+
+```
+Photograph of a crowded social dance night in a real, faded old ballroom, a wide view from the door across the whole floor, taken on a wide lens: real skin, real hair, real fabric with creases, photographic depth and light, nothing computer-generated. Dozens of couples dance West Coast Swing close together, each couple in its own straight line on the wooden floor, every dancer exactly where they stand and in the pose they have; as on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. Every dancer keeps their own build, hair and clothes. A few people sit at the tables round the floor and stand at its edge. Small and far off near the middle of the floor, the woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2; nobody else on the floor looks like her. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m4/crowd/take/b_s44.mp4
+
+- job: crowd_b; seed 44; 2026-11-28T03:57:50
+- shot: "S1.2c"
+- frames: 121
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth (renders/m4/crowd/take/guides/depth.mp4)"
+- mids: [[16, 0.8], [24, 0.6], [32, 0.8], [48, 0.6], [56, 0.8], [64, 0.8], [80, 0.8], [96, 0.8], [112, 0.8]]
+- keys: {"first": "assets/gen/m4/crowd_take/S1.2c_first_s44.png", "k16": "assets/gen/m4/crowd_take/S1.2c_k16_s44.png", "k24": "assets/gen/m4/crowd_take/S1.2c_k24_s44.png", "k32": "assets/gen/m4/crowd_take/S1.2c_k32_s44.png", "front": "assets/gen/m4/crowd_take/S1.2c_front_s44.png", "back": "assets/gen/m4/crowd_take/S1.2c_back_s44.png", "k64": "assets/gen/m4/crowd_take/S1.2c_k64_s44.png", "k80": "assets/gen/m4/crowd_take/S1.2c_k80_s44.png", "k96": "assets/gen/m4/crowd_take/S1.2c_k96_s44.png", "k112": "assets/gen/m4/crowd_take/S1.2c_k112_s44.png", "last": "assets/gen/m4/crowd_take/S1.2c_last_s44.png"}
+- negative: "pc game, console game, video game, cartoon, childish, ugly, text, logo, watermark, sign, brand, children, blood, wound, injury, gore, distorted limbs, objects in hands, ribbon in hands, fabric in hands, bag, purse, clutch, lace, scarf, sash, fan"
+
+```
+A still wide shot from the door of a faded old ballroom on a crowded social dance night. Dozens of couples dance West Coast Swing close together across the whole wooden floor, each couple keeping to its own straight line and steering round the couples beside it. As on any real social floor, some of the couples have a woman leading a man, and some are two women or two men. In the middle of the floor a class dances in a line of couples. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. People sit at the tables round the floor. Every couple's joined hands are plain bare hands. The camera does not move. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin. Everyone keeps the same face, body and clothes from the first frame to the last.
+```

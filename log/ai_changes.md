@@ -89,3 +89,12 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **LTX-2.3:**
   - drew patterned objects (lace, sash, a clutch) into joined hands, in both takes;
   - attempt 2 turned her to face the camera at 1716–1729, before the turn.
+
+## 10. 2026-11-28 — M4: the packed floor through route (b), second round (production log 45)
+
+- **LTX-2.3, both seeds:** drew lace-patterned patches into fast-moving joined hands at 4–7 m (E02a, W02a, around
+  E04b), once onto a face. With keys every 16 frames and the hands at 0.3 in the keys, they come between keys.
+- **LTX-2.3, seed 43:** turned her to face the camera before the turn, against every key. Seed 44, with her line
+  dropped from the prompt and her Blender region in every key, didn't.
+- **FLUX.2:** with the landmarks at 0.6, the room held: no change to the arch, screen, frieze, clock or lights. The
+  people's lighter outfits survived.

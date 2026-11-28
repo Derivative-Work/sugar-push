@@ -17,10 +17,12 @@ Blender frames blender/m4_crowd_take.py rendered (renders/m4/crowd/take/).
   (every mixed-role couple big enough to read, Blender beside the take, a few frames each).
 Every prompt and seed goes verbatim to log/prompts/m4_look.md (scripts/m4_look.py take()).
 - check (CPU): the hand and facing check on the take and on the Blender render as its control (job_check).
+- takecheck (CPU): the joined hands, the hall's landmarks and her region, Blender | take, for a check by eye.
 Usage: .venv/bin/python -I scripts/m4/crowd_take.py prep|keys|b|check|review [--seed 41] [--dry-run]
 """
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -52,6 +54,36 @@ def key_frames():
 
 def key_path(which, seed, tag=""):
     return LK.GEN / "crowd_take" / f"S1.2c_{which}{tag}_s{seed}.png"
+
+
+def hand_centres(P):
+    """A body's two hand centres from its exported points (COCO-18: the wrists 4, 7 and elbows 3, 6): the wrist carried
+    on along the forearm by about half a hand (hand_check joins hands by their centres, within 12 cm)."""
+    out = []
+    for w, e in ((4, 3), (7, 6)):
+        d = P[w] - P[e]
+        out.append(P[w] + 0.08 * d / max(1e-6, np.linalg.norm(d)))
+    return out
+
+
+def joined(pa, pb, join_m):
+    """The midpoints of every lead hand and follow hand whose centres are within join_m."""
+    return [(ha + hb) / 2 for ha in hand_centres(pa) for hb in hand_centres(pb) if np.linalg.norm(ha - hb) < join_m]
+
+
+def couple_pairs(names):
+    """(lead, follow) body keys per couple: the crowd's by slot id, the class's as the layout pairs them (nearest
+    partner at the layout's frame, crowd_layout.class_couples)."""
+    out = []
+    ids = sorted({n.split(":")[0] for n in names if not n.startswith("class:")})
+    for cid in ids:
+        if f"{cid}:lead" in names and f"{cid}:follow" in names:
+            out.append((f"{cid}:lead", f"{cid}:follow"))
+    kp, frames = CL.load_span(CFG["crowd"]["span"])
+    for ld, fo in CL.class_couples(CFG["crowd"]["frame"], kp, frames):
+        if f"class:{ld}" in names and f"class:{fo}" in names:
+            out.append((f"class:{ld}", f"class:{fo}"))
+    return out
 
 
 def job_prep(a):
@@ -107,18 +139,37 @@ def job_prep(a):
             a_ = np.zeros((H, W, 4), np.uint8)
             a_[..., 3] = np.asarray(Image.fromarray(g_ * 255).resize((W, H), Image.BILINEAR))
             Image.fromarray(a_, "RGBA").save(p)
-        out = np.ones((CFG["size"][1], CFG["size"][0]), np.float32)
-        for group in ("people", "mixed", "main"):
+        # every couple's joined hands (decisions 47): wrists within hands_join_m of a partner's, a disc at the midpoint
+        hp = np.zeros((H, W), np.uint8)
+        n_join = 0
+        for lead_k, fol_k in couple_pairs(names):
+            pa, pb = J[f"kp_{names.index(lead_k)}"][k], J[f"kp_{names.index(fol_k)}"][k]
+            for mid in joined(pa, pb, V["hands_join_m"]):
+                px, z = MC.project(mid[None], M, B["lens"], (W, H))
+                if z[0] <= 0.2:
+                    continue
+                r_ = max(5, int(round(B["lens"] / 36 * W * V["hands_radius_m"] / z[0])))
+                cv2.circle(hp, tuple(px[0].astype(int)), r_, 255, -1)
+                n_join += 1
+        Image.fromarray(hp).save(TD / "masks" / f"hands_{f:04d}.png")
+        # the room's landmarks: a key added after the render takes the nearest rendered key's mask (a still camera)
+        if not (TD / "masks" / f"room_{f:04d}.png").exists():
+            have = sorted(int(q.stem.split("_")[1]) for q in (TD / "masks").glob("room_*.png"))
+            if have:
+                near = min(have, key=lambda g: abs(g - f))
+                shutil.copy(TD / "masks" / f"room_{near:04d}.png", TD / "masks" / f"room_{f:04d}.png")
+        out = np.full((CFG["size"][1], CFG["size"][0]), V.get("rest", 1.0), np.float32)
+        for group in ("people", "room", "mixed", "main", "hands"):
             p = TD / "masks" / f"{group}_{f:04d}.png"
-            if not p.exists():
+            if not p.exists() or group not in V:
                 continue
-            al = Image.open(p).convert("L") if group == "people" else Image.open(p).split()[-1]
+            al = Image.open(p).convert("L") if group in ("people", "hands") else Image.open(p).split()[-1]
             al = al.point(lambda v: 255 if v > 8 else 0).filter(ImageFilter.MaxFilter(V["grow_px"] * 2 + 1))
             al = al.filter(ImageFilter.GaussianBlur(V["feather_px"]))
             m = np.asarray(al, np.float32) / 255
             out = np.minimum(out, 1 - m * (1 - V[group]))
         Image.fromarray((out * 255 + 0.5).astype(np.uint8)).convert("RGB").save(TD / "masks" / f"dmap_{f:04d}.png")
-        print(f"prep: dmap {which} {f}: min {out.min():.2f}, area under 1: {(out < 0.99).mean():.1%}")
+        print(f"prep: dmap {which} {f}: min {out.min():.2f}, area under 1: {(out < 0.99).mean():.1%}, {n_join} joined hands")
     print(f"prep: depth.mp4, {len(fr)} frames")
 
 
@@ -148,21 +199,22 @@ def job_keys(a):
                  "init": str(src.relative_to(ROOT)), "refs": ["follow_ref", "follow_face"][:len(refs)],
                  "denoise_map": str(dmap.relative_to(ROOT)), "dmap_values": TK["dmap"]}, a.dry_run)
     if not a.dry_run:
-        composite_front(seed)
+        for which in TK.get("raw_keys", ["front"]):
+            composite_raw(which, seed)
 
 
-def composite_front(seed):
-    """The front key: the restyle with the main couple's region taken back from the Blender frame (feathered)."""
+def composite_raw(which, seed):
+    """A turn key: the restyle with the main couple's region taken back from the Blender frame (feathered)."""
     from PIL import Image, ImageFilter
-    f = key_frames()["front"]
+    f = key_frames()[which]
     V = TK["dmap"]
-    rs = Image.open(key_path("front", seed)).convert("RGB")
+    rs = Image.open(key_path(which, seed)).convert("RGB")
     bl = Image.open(TD / "final" / f"{f:04d}.png").convert("RGB")
     al = Image.open(TD / "masks" / f"main_{f:04d}.png").split()[-1]
     al = al.point(lambda v: 255 if v > 8 else 0).filter(ImageFilter.MaxFilter(V["grow_px"] * 2 + 1))
     al = al.filter(ImageFilter.GaussianBlur(V["feather_px"]))
-    Image.composite(bl, rs, al).save(key_path("front", seed, "_raw"))
-    print("front key: Blender in the main couple's region ->", key_path("front", seed, "_raw").relative_to(ROOT))
+    Image.composite(bl, rs, al).save(key_path(which, seed, "_raw"))
+    print(f"{which} key: Blender in the main couple's region ->", key_path(which, seed, "_raw").relative_to(ROOT))
 
 
 def job_b(a):
@@ -174,20 +226,25 @@ def job_b(a):
     last = LK.up(key_path("last", seed), f"m4_crowd_take_last_s{seed}.png", a.dry_run)
     guide = LK.up(TD / "guides" / "depth.mp4", "m4_crowd_take_depth.mp4", a.dry_run)
     mids = []
-    for which, src_tag, strength in [("front", "_raw", TK["mid_strength"]["front"]),
-                                     ("back", "", TK["mid_strength"]["back"])] + \
-            [(w_, "", TK["mid_strength"][w_]) for w_ in TK["keys"] if w_ not in ("first", "front", "back", "last")]:
+    for which in [w_ for w_ in TK["keys"] if w_ not in ("first", "last")]:
+        src_tag = "_raw" if which in TK.get("raw_keys", ["front"]) else ""
         p = key_path(which, seed, src_tag)
-        mids.append((LK.up(p, f"m4_crowd_take_{which}{src_tag}_s{seed}.png", a.dry_run), TK["keys"][which], strength))
+        mids.append((LK.up(p, f"m4_crowd_take_{which}{src_tag}_s{seed}.png", a.dry_run), TK["keys"][which],
+                     TK["mid_strength"][which]))
     prompt = video_prompt()
+    base_neg = CFG["negative"]
+    if TK.get("negative_extra"):
+        LK.CFG["negative"] = base_neg + ", " + TK["negative_extra"]
     g = LK.ltx_graph(prompt, seed, n, first=first, first_strength=st["first_frame"], guide=guide,
                      guide_strength=st["guide_strength"], last=last, last_strength=st["last_frame"],
                      prefix="m4/crowd_take_b", mids=mids)
     LK.take("crowd_b", g, TD / f"b_s{seed}.mp4",
             {"seed": seed, "prompt": prompt, "shot": "S1.2c", "frames": n, "fps": CFG["models"]["ltx_fps"],
              "dial": st, "guide": "depth (renders/m4/crowd/take/guides/depth.mp4)",
-             "mids": [(m[1], m[2]) for m in mids], "keys": {k: str(key_path(k, seed).relative_to(ROOT)) for k in TK["keys"]}},
+             "mids": [(m[1], m[2]) for m in mids], "keys": {k: str(key_path(k, seed).relative_to(ROOT)) for k in TK["keys"]},
+             "negative": LK.CFG["negative"]},
             a.dry_run)
+    LK.CFG["negative"] = base_neg
 
 
 def frames_of(path, n):
@@ -380,15 +437,178 @@ def job_check(a):
         print("->", p.relative_to(ROOT))
 
 
+def job_takecheck(a):
+    """Per take (decisions 47): the joined hands of every couple big enough (a dancer at least takecheck.min_px tall)
+    through all 121 frames, scored for anything drawn into the hold (the take crop's fine texture and colour over the
+    Blender crop's) and the worst laid out Blender | take; the hall's landmarks, Blender | take; her region every 8th
+    frame, Blender | take, with the rig's facing and how much of her is hidden. -> renders/m4/crowd/take/
+    takecheck_s<seed>_{hands,strips,room,her}.jpg and takecheck_s<seed>.json, for a check by eye."""
+    import cv2
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+    L, fr = window()
+    seed = a.seed
+    tf = frames_of(TD / f"b_s{seed}.mp4", len(fr))
+    bf = [np.asarray(Image.open(TD / "final" / f"{f:04d}.png").convert("RGB")) for f in fr]
+    J = np.load(TD / "joints.npz")
+    names = [str(x) for x in J["names"]]
+    B = CL.BALL["cameras"][TK["camera"]]
+    M = CL.cam_matrix(B)
+    W, H = CFG["size"]
+    TC = TK["takecheck"]
+    fpx = B["lens"] / 36 * W
+
+    def tex(img):
+        g = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        return float(cv2.Laplacian(g, cv2.CV_32F).var())
+
+    def sat(img):
+        return float(cv2.cvtColor(img, cv2.COLOR_RGB2HSV)[..., 1].mean() / 255)
+
+    rows = []
+    for lead_k, fol_k in couple_pairs(names):
+        for k in range(len(fr)):
+            pa, pb = J[f"kp_{names.index(lead_k)}"][k], J[f"kp_{names.index(fol_k)}"][k]
+            tall = 0.0
+            for P in (pa, pb):
+                px, z = MC.project(P[:14], M, B["lens"], (W, H))
+                if (z > 0.2).all():
+                    tall = max(tall, float(px[:, 1].max() - px[:, 1].min()))
+            if tall < TC["min_px"]:
+                continue
+            for mid in joined(pa, pb, TK["dmap"]["hands_join_m"]):
+                if True:
+                    px, z = MC.project(mid[None], M, B["lens"], (W, H))
+                    r_ = max(14, int(round(fpx * 0.16 / z[0])))
+                    x, y = px[0].astype(int)
+                    box = (max(0, x - r_), max(0, y - r_), min(W, x + r_), min(H, y + r_))
+                    if box[2] - box[0] < 10 or box[3] - box[1] < 10:
+                        continue
+                    ct, cb = tf[k][box[1]:box[3], box[0]:box[2]], bf[k][box[1]:box[3], box[0]:box[2]]
+                    score = float(np.log((tex(ct) + 1) / (tex(cb) + 1)) + 3 * max(0.0, sat(ct) - sat(cb)))
+                    rows.append({"couple": lead_k.split(":")[0] if not lead_k.startswith("class:") else lead_k,
+                                 "frame": fr[k], "k": k, "box": box, "tall_px": round(tall), "score": round(score, 3)})
+    rows.sort(key=lambda r: -r["score"])
+    couples = sorted({r["couple"] for r in rows})
+    worst = []
+    per = {}
+    for r in rows:
+        if per.get(r["couple"], 0) < TC["per_couple"]:
+            worst.append(r)
+            per[r["couple"]] = per.get(r["couple"], 0) + 1
+        if len(worst) >= TC["sheet_n"]:
+            break
+    tiles = []
+    for r in worst:
+        b = r["box"]
+        c1 = Image.fromarray(bf[r["k"]][b[1]:b[3], b[0]:b[2]]).resize((180, 180))
+        c2 = Image.fromarray(tf[r["k"]][b[1]:b[3], b[0]:b[2]]).resize((180, 180))
+        t = Image.new("RGB", (360, 198), (18, 18, 18))
+        t.paste(c1, (0, 18))
+        t.paste(c2, (180, 18))
+        ImageDraw.Draw(t).text((3, 2), f"{r['couple']} {r['frame']} ({r['tall_px']} px) score {r['score']}",
+                               fill=(255, 225, 120), font=font)
+        tiles.append(t)
+    cols = 6
+    sh = Image.new("RGB", (cols * 360, 24 + ((len(tiles) + cols - 1) // cols) * 198), (10, 10, 10))
+    ImageDraw.Draw(sh).text((6, 4), f"S1.2 take b_s{seed}: the joined hands most changed from the Blender frame (Blender "
+                                    f"| take), {len(rows)} hand-frames of {len(couples)} couples at least {TC['min_px']} px "
+                                    f"tall, at most {TC['per_couple']} a couple", fill=(240, 240, 240), font=font)
+    for i, t in enumerate(tiles):
+        sh.paste(t, ((i % cols) * 360, 24 + (i // cols) * 198))
+    sh.save(TD / f"takecheck_s{seed}_hands.jpg", quality=86)
+    # strips: the couples with the highest scores, every 4th frame through the clip, take above Blender
+    top = []
+    for r in rows:
+        if r["couple"] not in top:
+            top.append(r["couple"])
+        if len(top) >= TC["strip_couples"]:
+            break
+    strips = []
+    for cpl in top:
+        rr = {r["k"]: r for r in rows if r["couple"] == cpl}
+        ks = [k for k in range(0, len(fr), 4) if k in rr] or sorted(rr)[::4]
+        st = Image.new("RGB", (len(ks) * 72, 18 + 144), (18, 18, 18))
+        for j, k in enumerate(ks):
+            b = rr[k]["box"]
+            st.paste(Image.fromarray(tf[k][b[1]:b[3], b[0]:b[2]]).resize((72, 72)), (j * 72, 18))
+            st.paste(Image.fromarray(bf[k][b[1]:b[3], b[0]:b[2]]).resize((72, 72)), (j * 72, 90))
+        ImageDraw.Draw(st).text((3, 2), f"{cpl}: take (top) and Blender, every 4th joined frame {fr[ks[0]]}-{fr[ks[-1]]}",
+                                fill=(255, 225, 120), font=font)
+        strips.append(st)
+    if strips:
+        sw = max(s_.width for s_ in strips)
+        im = Image.new("RGB", (sw, sum(s_.height + 6 for s_ in strips)), (10, 10, 10))
+        y = 0
+        for s_ in strips:
+            im.paste(s_, (0, y))
+            y += s_.height + 6
+        im.save(TD / f"takecheck_s{seed}_strips.jpg", quality=86)
+    # the hall's landmarks
+    boxes = TC["room_boxes"]
+    rows_ = []
+    for name, b in boxes.items():
+        tiles = []
+        for k in (0, len(fr) // 2, len(fr) - 1):
+            c1 = Image.fromarray(bf[k][b[1]:b[3], b[0]:b[2]])
+            c2 = Image.fromarray(tf[k][b[1]:b[3], b[0]:b[2]])
+            w = 300
+            h = int(c1.height * w / c1.width)
+            t = Image.new("RGB", (2 * w, h + 16), (18, 18, 18))
+            t.paste(c1.resize((w, h)), (0, 16))
+            t.paste(c2.resize((w, h)), (w, 16))
+            ImageDraw.Draw(t).text((3, 1), f"{name} {fr[k]}: Blender | take", fill=(255, 225, 120), font=font)
+            tiles.append(t)
+        rows_.append(tiles)
+    im = Image.new("RGB", (3 * 600, sum(r_[0].height + 4 for r_ in rows_)), (10, 10, 10))
+    y = 0
+    for tiles in rows_:
+        for i, t in enumerate(tiles):
+            im.paste(t, (i * 600, y))
+        y += tiles[0].height + 4
+    im.save(TD / f"takecheck_s{seed}_room.jpg", quality=86)
+    # her, every 8th frame
+    sh_ = MC.shot_camera(TK["id"])
+    tiles = []
+    for k in range(0, len(fr), 8):
+        pts = np.concatenate([J[f"kp_{names.index('class:' + n)}"][k][:14] for n in TK["couple"]])
+        px, z = MC.project(pts, M, B["lens"], (W, H))
+        b = [int(v) for v in (px[:, 0].min() - 30, px[:, 1].min() - 25, px[:, 0].max() + 30, px[:, 1].max() + 15)]
+        kp = sh_["kp"][TK["couple"][0]][k]
+        r = kp[2] - kp[5]
+        fwd = np.cross([0.0, 0.0, 1.0], r)
+        ang = float(np.degrees(np.arctan2(fwd @ M[:3, 0], fwd @ M[:3, 2])))
+        c1 = Image.fromarray(bf[k]).crop(b)
+        c2 = Image.fromarray(tf[k]).crop(b)
+        h = 260
+        w = int(c1.width * h / c1.height)
+        t = Image.new("RGB", (2 * w, h + 16), (18, 18, 18))
+        t.paste(c1.resize((w, h)), (0, 16))
+        t.paste(c2.resize((w, h)), (w, 16))
+        ImageDraw.Draw(t).text((3, 1), f"{fr[k]}: her facing {ang:.0f} deg (0 camera, 180 away) | take", fill=(255, 225, 120),
+                               font=font)
+        tiles.append(t)
+    cw = max(t.width for t in tiles)
+    im = Image.new("RGB", (4 * cw, ((len(tiles) + 3) // 4) * 276), (10, 10, 10))
+    for i, t in enumerate(tiles):
+        im.paste(t, ((i % 4) * cw, (i // 4) * 276))
+    im.save(TD / f"takecheck_s{seed}_her.jpg", quality=86)
+    (TD / f"takecheck_s{seed}.json").write_text(json.dumps({"hand_frames": len(rows), "couples": couples,
+                                                            "worst": worst[:40]}, indent=1, default=int))
+    print(f"takecheck s{seed}: {len(rows)} joined-hand frames of {len(couples)} couples; worst",
+          [(r["couple"], r["frame"], r["score"]) for r in worst[:8]])
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("job", choices=["prep", "keys", "b", "check", "review"])
+    ap.add_argument("job", choices=["prep", "keys", "b", "check", "takecheck", "review"])
     ap.add_argument("--seed", type=int, default=SEEDS[0])
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.seed not in SEEDS:
         raise SystemExit(f"seed {a.seed} isn't in config/seeds.json m4_crowd {SEEDS}")
-    {"prep": job_prep, "keys": job_keys, "b": job_b, "check": job_check, "review": job_review}[a.job](a)
+    {"prep": job_prep, "keys": job_keys, "b": job_b, "check": job_check, "takecheck": job_takecheck,
+     "review": job_review}[a.job](a)
 
 
 if __name__ == "__main__":

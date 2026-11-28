@@ -1685,3 +1685,169 @@ Attempt 1 has the worse foreground blob; attempt 2 the worse facing. Neither is 
 39. **FLUX's room changes** (no screen, no arch bulbs): lower the map on the room's landmarks (0.7) so the set
     survives, or let the restyle have the room?
 40. **The tints:** they don't survive at this size. Vary the outfits' value (lighter and darker), not only the hue?
+
+## Packed floor, part B2 (decisions 47: hands, her facing, the room, the outfits)
+
+Two more attempts on the same window and floor. The Blender floor and its checks are unchanged: 0 pairs under 2 cm
+on any frame, 7 near misses (11–14 cm), feet and limbs as in part B. Both attempts failed on objects in joined hands.
+I stopped there.
+
+### What changed
+
+**1. Blender, re-rendered without moving anything** (`blender/m4_crowd_take.py --render`: 946 s, peak 7.3 GB, lowest
+available 28.4 GB).
+- **Outfits:** lightness turned as well as hue (`crowd.outfit_values`, the Hue/Saturation node's Value, a 7-long cycle
+  against the 12 hues; `m4_crowd.tinted_hv`). The crowd now has whites, greys and lighter pinstripes; the
+  near-black monotone is gone.
+- **Final:** all 121 frames re-rendered (637 s). It is the keyframes' source, so the outfits needed it, and it fits
+  inside the window.
+- **Masks** for the new keys, and the hall's landmarks as a group (`crowd.take.room_objects`: the arch with its
+  bulbs, the screen and frame, the frieze with its sconces, the wall clock, the string lights, the wall sconces, the
+  chandelier), with the dancers in front as holdouts.
+- **The depth guide:**
+  - The asked-for 3–18 m ramp (`archive/m4/crowd_take_depth_v2`) blacked out the floor beyond 18 m (about 20
+    couples and the instructor) and the arch and screen. It was never used.
+  - Used instead, `depth_setup_knee`: steep from 3 m (1.0) to 16 m (0.25), as steep as the 3–18 m ramp through the
+    crowd (0.058 a metre in linear values, 1.7–1.9 times v1's), then shallow to 0.03 at 32 m.
+  - Depth-only render: 256 s, 6.9 GB.
+
+**2. The keyframes' denoise map** (`crowd.take.dmap`; the lowest value wins):
+
+| region | value |
+|---|---|
+| the room outside the landmarks | 1 (attempt 1), 0.8 (attempt 2) |
+| the landmarks | 0.6 |
+| every body | 0.6 |
+| the mixed-role couples at least 100 px tall | 0.5 |
+| the main couple | 0.35 |
+| every couple's joined hands | 0.4 (attempt 1), 0.3 (attempt 2) |
+
+- **Joined hands:** hand centres (each wrist carried 8 cm on along its forearm) within 12 cm of a partner's, from
+  the exported skeletons; about 75 holds a key. Joining on wrists found only 4–10 a key.
+- **Rooms after the render:** a key added after the render takes the nearest rendered key's room mask (the camera
+  is still).
+
+**3. Keys:**
+- Attempt 1: every 24 frames plus 1752: 0, 24 (1720, Blender in her region, 0.6), 48 (1744, the same, 0.6), 56
+  (1752, restyled, 0.8), 72, 96 (0.8), 120.
+- Attempt 2: every 16 frames plus 1720: 0, 16, 24, 32, 48, 56, 64, 80, 96, 112, 120. The Blender frame is in her
+  region in every key; 24 and 48 at 0.6, the rest at 0.8.
+
+**4. Prompts:**
+- **LTX negative:** "objects in hands, ribbon in hands, fabric in hands, bag, purse, clutch, lace, scarf, sash,
+  fan" appended and logged with each take. It is inert: at the distilled model's CFG 1, ComfyUI skips the
+  unconditional pass (`comfy/samplers.py` `sampling_function`, `disable_cfg1_optimization`).
+- **Attempt 2's video prompt** drops the line naming her and her turn.
+
+**5. Seeds:** `m4_crowd` [41, 42, 43, 44]; attempt 1 is 43, attempt 2 is 44.
+
+### Attempt 1 (seed 43, `b_s43`)
+
+- **Keys** 52–59 s each; LTX 62 s.
+- **Room: holds.** The arch and its bulb ring, the screen, the frieze, the clock at 9:00 and the string lights all
+  match the Blender frame at 1696, 1756 and 1816 (`takecheck_s43_room.jpg`).
+- **Mixed roles hold.** C0 (fig 19 leading fig 8) and E02b (fig 5 leading fig 30) keep their people at six frames
+  (`m4_crowd_take_roles_s43.jpg`).
+- **Fails, hands:** E02a's raised two-hand hold at 1708–1724 (the right foreground, 210 px) turns into a red and
+  white lace patch, which spreads onto the face of the woman behind at 1716–1724. The keys there are clean; LTX
+  draws it between them.
+- **Fails, her facing:** at 1706–1728 she is drawn facing the camera, where the rig and all the keys (1696 and the
+  1720 key) have her side-on, turning away.
+
+### Attempt 2 (seed 44, `b_s44`)
+
+- **Keys** 11 × 52–60 s; LTX 76 s.
+- **Her facing: right by eye.** 1700–1728 side-on and turning away, as the rig; 1744 toward the camera; 1752 away
+  (`takecheck_s44_her.jpg`, and the head crops).
+- **Room: holds**, as attempt 1. **Mixed roles hold** (`m4_crowd_take_roles_s44.jpg`).
+- **Nothing merges, appears or vanishes** on the evenly spaced sheet (`m4_crowd_take_s44.jpg`). The floor is the
+  Blender floor, photographic.
+- **Fails, hands:**
+  - E02a's raised hold at 1700–1720: the same red lace patch.
+  - W02a's joined hands at 1699–1711: a pink lace blob in the hold.
+  - W02a at 1755–1767: a blob where the hands pass a face.
+  - Floral-textured patches behind E04b at 1736–1748.
+  - Sheets: `takecheck_s44_hands.jpg`, `_strips.jpg`.
+  - The lace comes where hands move fast at 4–7 m, every seed. The keys never carry it.
+
+### The hand and facing check, on the take and on its control
+
+The control is the same check on the Blender render itself, `final.mp4`. The estimator can't read her (about 85 px,
+37% hidden on average). By decisions 47, the check by eye above decides; these are its numbers.
+
+| check | s43 | s44 | control |
+|---|---|---|---|
+| her hands | 97% | 52% | 85% |
+| her facing | 9% | 18% | 42% |
+| her face | 0% | 0% | 0% |
+| his hands | 62% | 96% | 54% |
+| his facing | 91% | 94% | 85% |
+
+Median confidence on her: hands 2.7–3.0, facing 4.0–4.5. The take-only runs and the crops are in
+`handcheck_S1.2c_b_s4{3,4}.json` and `.jpg`.
+- In s43 the facing flags at 1701–1728 are real, as seen by eye.
+- In s44 they're estimator errors, as are both takes' flags from 1783 on, where she is behind lead1 (by eye).
+
+### New tools
+
+- **`crowd_take.py takecheck`:** every couple's joined hands where a dancer is at least 100 px tall, all 121
+  frames (2,529 hand-frames, 18 couples). Each is scored by the take crop's fine texture and colour over the Blender
+  crop's. Outputs:
+  - the worst 36, Blender | take;
+  - strips of the 8 worst couples through the clip;
+  - the landmarks at three frames;
+  - her region every 8th frame with the rig's facing.
+- **`crowd_take.py check`:** the hand check on the take and its control, frame by frame, with the take-only runs
+  cropped.
+- **hand_check** has the S1.2c_b_s43 and s44 entries.
+
+### ComfyUI
+
+- Up after the check: GPU 291 MiB, 35 GB available, no other process.
+- Lowest available RAM 27.4 GB, VRAM peak 31.9 GB, swap unchanged, the guard never tripped.
+- Stopped: 35 GB available, GPU 291 MiB.
+
+### For `ai_changes`
+
+- **LTX-2.3, both seeds:** drew lace-patterned patches into fast-moving joined hands at 4–7 m (E02a, W02a, around
+  E04b), once onto a face. With keys every 16 frames and the hands at 0.3 in the keys, they come between keys.
+- **LTX-2.3, seed 43:** turned her to face the camera before the turn, against every key. Seed 44, with her line
+  dropped from the prompt and her Blender region in every key, didn't.
+- **FLUX.2:** with the landmarks at 0.6, the room held: no change to the arch, screen, frieze, clock or lights. The
+  people's lighter outfits survived.
+
+### Outputs
+
+- **Takes:** `renders/m4/crowd/take/b_s43.mp4` and `b_s44.mp4`.
+- **Checks:** `takecheck_s4{3,4}_{hands,strips,room,her}.jpg`, `handcheck_S1.2c_b_s4{3,4}.json`/`.jpg`.
+- **Sheets:** `m4_crowd_take_s4{3,4}.jpg` and `m4_crowd_take_roles_s4{3,4}.jpg`, kept under
+  `renders/m4/crowd/take/`, not `review/`, since neither passed.
+- **Review videos:** `renders/m4/review/S1.2_crowd_s43.mp4` and `S1.2_crowd_s44.mp4`. `S1.2_crowd.mp4` was
+  rebuilt from part B's own frames after being overwritten.
+- **Blender outputs:** `final/`, `guides/depth/` (knee), `masks/`. Part B's are kept as `final_v1/`,
+  `guides/depth_v1/` and `masks_v1/`.
+- **Keys:** `assets/gen/m4/crowd_take/S1.2c_*_s4{3,4}.png`.
+
+### Deviations (for `decisions`)
+
+1. **The depth guide** is two-slope (3–16 m steep, 16–32 m shallow), not 3–18 m. The 3–18 m ramp blacked out the
+   far third of the floor and the landmarks.
+2. **Attempt 2's keys every 16 frames** (decisions 47: 24). Attempt 1's lace came between keys 24 frames apart.
+3. **Her Blender region in every key**, not only the turn keys; her line dropped from the video prompt.
+4. **The pose guide on the hands** (decisions 47's fallback) wasn't tried. An arms-only skeleton beside the depth
+   guide in one IC-LoRA pass has no precedent here, and S8.4's pose guide flipped a dancer. I used attempt 2 on
+   denser keys instead.
+
+### Open questions (part B2)
+
+41. **The lace in moving holds** survived the depth range, the denser keys and the hands at 0.3: it is LTX's,
+    between keys. Next:
+    - (a) the pose guide on the hands, as decisions 47 has it;
+    - (b) a canny edge guide from the Blender frame (the union IC-LoRA takes canny) in place of depth;
+    - (c) keys every 8 frames;
+    - (d) the two-stage workflow with the spatial upscaler (we run single-stage at 1280×704, so 4–7 m hands are
+      about 10 px).
+    I'd try (b), then (d).
+42. **Take s44 passes everything but the hands.** Fix only the hands (a pass on the hold regions, e.g. the Blender
+    hands composited and blended back in, frame by frame), or regenerate the whole take?
+43. **The hand check** is unusable at this size (its control fails too). Leave S1.2 to the check by eye, as now?

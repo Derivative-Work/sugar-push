@@ -238,6 +238,48 @@ def jumps(K):
     return out
 
 
+def depth_setup_knee(K):
+    """The mist guide in two straight runs (decisions 47's "range fitted to the crowd" without losing the far floor):
+    near (bright, 1) to knee falling to knee_value, then a shallow run to far_value at far, black beyond. A single 3-18 m
+    ramp blacked out the floor's far third (some 20 couples, the instructor) and the arch and the screen, the room's
+    landmarks, leaving them unguided."""
+    sc = bpy.context.scene
+    vl = sc.view_layers[0]
+    vl.use_pass_mist = True
+    ms = sc.world.mist_settings
+    ms.start, ms.depth, ms.falloff = K["near"], K["far"] - K["near"], "LINEAR"
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = 0.0
+    mk = (K["knee"] - K["near"]) / (K["far"] - K["near"])
+    a1 = (1.0 - K["knee_value"]) / mk
+    a2 = (K["knee_value"] - K["far_value"]) / (1.0 - mk)
+    tree = bpy.data.node_groups.new("depth_knee", "CompositorNodeTree")
+    sc.compositing_node_group = tree
+    rl = tree.nodes.new("CompositorNodeRLayers")
+
+    def math(op, a=None, b=None):
+        n = tree.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            elif v is not None:
+                tree.links.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    m = rl.outputs["Mist"]
+    steep = math("SUBTRACT", 1.0, math("MULTIPLY", m, a1))                       # 1 - a1 m
+    shallow = math("SUBTRACT", K["knee_value"], math("MULTIPLY", math("SUBTRACT", m, mk), a2))
+    v = math("MAXIMUM", steep, shallow)
+    v = math("MAXIMUM", v, 0.0)
+    out = tree.nodes.new("NodeGroupOutput")
+    tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    tree.links.new(v, out.inputs[0])
+    sc.render.image_settings.color_mode = "BW"
+    sc.eevee.taa_render_samples = 4
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -494,7 +536,10 @@ def main():
             sc.render.use_motion_blur = False
             cam.data.dof.use_dof = False
             D.render_settings(tuple(CFG["size"]), CFG["blender"]["depth"]["samples"])
-            D.depth_setup({"render": {"depth_near": TK["depth_near"], "depth_far": TK["depth_far"]}})
+            if TK.get("depth_knee"):
+                depth_setup_knee(TK["depth_knee"])
+            else:
+                D.depth_setup({"render": {"depth_near": TK["depth_near"], "depth_far": TK["depth_far"]}})
             sc.render.filepath = str(OUT / "guides" / "depth") + "/"
             bpy.ops.render.render(animation=True)
             D.depth_clear()
@@ -524,6 +569,8 @@ def main():
         if "masks" in what:
             t = time.time()
             groups = {"main": [fl.dancers[n].coll for n in TK["couple"]]}
+            # the hall's landmarks (decisions 47: the same place in every shot), the dancers in front of them holdouts
+            room = [o for o in bpy.data.objects if o.type == "MESH" and any(o.name.startswith(p_) for p_ in TK["room_objects"])]
             pats = L["views"]["2015"]["patterns"]
             M = CL.cam_matrix(CL.BALL["cameras"][TK["camera"]])
             sys.path.insert(0, str(ROOT / "scripts"))
@@ -545,8 +592,9 @@ def main():
                         mixed += [colls[(cid, "lead")], colls[(cid, "follow")]]
                         made.setdefault(f, []).append(cid)
                 groups["mixed"] = mixed
+                groups["room"] = None
                 for gname, cls in groups.items():
-                    keep = {o.name for c in cls for o in c.all_objects}
+                    keep = {o.name for o in room} if cls is None else {o.name for c in cls for o in c.all_objects}
                     for o in bpy.data.objects:
                         if o.type in ("MESH", "META") and o.name not in keep:
                             o.is_holdout = True

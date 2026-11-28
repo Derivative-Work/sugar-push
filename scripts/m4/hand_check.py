@@ -77,6 +77,8 @@ TAKES = [
     # part B (decisions 46): the packed floor's S1.2 take, from the ballroom's still wide_entrance camera
     ("S1.2c_b_s41", "S1.2c", R / "crowd/take/b_s41.mp4", "crowd/take"),
     ("S1.2c_b_s42", "S1.2c", R / "crowd/take/b_s42.mp4", "crowd/take"),
+    ("S1.2c_b_s43", "S1.2c", R / "crowd/take/b_s43.mp4", "crowd/take"),     # part B2 (decisions 47)
+    ("S1.2c_b_s44", "S1.2c", R / "crowd/take/b_s44.mp4", "crowd/take"),
     # its control: the Blender render itself (the rig's own picture), to tell the estimator's errors from the take's
     ("S1.2c_blender", "S1.2c", R / "crowd/take/final.mp4", "crowd/take"),
 ]

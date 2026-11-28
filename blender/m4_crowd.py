@@ -283,6 +283,17 @@ class Retarget:
             it.setdefault("wrist_err_cm", {})[side] = round((it["rig"].pose.bones[ha].head - T).length * it["scale"] * 100, 2)
 
 
+def tinted_hv(mat, hue, value):
+    """blender/m4_stage.py tinted() with the lightness turned as well: the Hue/Saturation node's Value (decisions 47:
+    the crowd's outfits varied in lightness, not only hue; the restyle turned hue-only tints to near-black)."""
+    m = STG.tinted(mat, hue)
+    if m.use_nodes:
+        for n in m.node_tree.nodes:
+            if n.type == "HUE_SAT":
+                n.inputs["Value"].default_value = value
+    return m
+
+
 class Outfits:
     """Clothes re-tinted by outfit, not only by person (decisions 45: the green-striped top on several library
     people): the first wearer of an outfit on the floor keeps its colour (the class's outfits counted as worn), every
@@ -315,12 +326,14 @@ class Outfits:
                 continue
             hues = CR["outfit_hues"]
             h = hues[(i - 1) % len(hues)]
+            vals = CR.get("outfit_values") or [1.0]
+            v = vals[(i - 1) % len(vals)]          # (a different cycle length: hue and lightness don't repeat together)
             for sl in o.material_slots:
                 if sl.material is not None:
                     base = sl.material
                     sl.link = "OBJECT"
-                    sl.material = STG.tinted(base, h)
-            out.append((k, h))
+                    sl.material = tinted_hv(base, h, v)
+            out.append((k, h, v))
         return out
 
 
