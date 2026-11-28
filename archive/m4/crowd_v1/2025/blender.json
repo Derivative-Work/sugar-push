@@ -1,0 +1,141 @@
+{
+ "view": "2025",
+ "year": "2025",
+ "frame": 1716,
+ "social_couples": 3,
+ "perimeter_added": 12,
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    -9.14,
+    3.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 46,
+   "pose": "phone",
+   "loc": [
+    -7.4,
+    5.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    -0.62,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    -9.09,
+    -0.56,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 30,
+   "pose": "seated_play",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 22,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    1.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 4,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -3.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    -8.01,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 2,
+   "pose": "stand",
+   "loc": [
+    -3.4,
+    -12.5,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 2,
+   "pose": "seated_play",
+   "loc": [
+    9.08,
+    -8.91,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_play",
+   "loc": [
+    -4.01,
+    -13.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  }
+ ],
+ "build_s": 1.6,
+ "solve_s": 47.6,
+ "crowd_s": 5.4,
+ "extras_s": 8.0,
+ "objects": 839,
+ "renders": {
+  "wide_entrance": {
+   "s": 2.8,
+   "hidden": []
+  }
+ },
+ "total_s": 65.5
+}

@@ -1005,3 +1005,29 @@ Production log 41.
   source dancer's proportions: a woman leading is dressed onto a lead's rig and a man following onto a follow's, so
   each is matched to a source dancer of similar height and build (bone lengths within about 5%) and checked by eye that
   the body isn't distorted. At M5 the rig solves each pairing on its own figures, so any pairing works there.
+
+## 45. 2026-11-28 — The packed floor's first pass is busy, not packed: a denser floor, realistic heights (agent, from production log 42; for the M4 gate)
+
+Production log 42.
+- **Accepted from part A:**
+  - the layout's idea (the class line as built, social columns either side, the hall's ends filled), the year arc and
+    the mixed-role casting (decisions 44: 5 of 32 social couples, with two women leading men in S1.2's wide);
+  - the retarget as the crowd's dressing (each person on their own skeleton, taking the copied rig's rotations), the
+    women repeated with tints, and the 2025 few cast afresh: deviations from decisions 43's brief.
+- **Sent back, before part B:**
+  - **density.** 39 couples at 9.0 m² each, neighbours a median 3.1 m apart, reads busy. The human's floor was one
+    where "I had to constantly redirect my partners to avoid collisions". The next pass fills both x positions in every
+    side lane instead of alternating, adds couples at the hall's ends, and brings lanes to about 1.5–1.7 m: about
+    55–65 couples, about 5–6 m² each, neighbours about 1.5–2 m apart, slot ends nearly touching. A few near misses of
+    5–20 cm between bodies are welcome; nothing passes through anything;
+  - **heights.** The library runs tall (women to 2.04 m, men to 2.21 m), and 18 crowd dancers were over 10% off their
+    rig. Every crowd dancer is scaled uniformly to a plausible adult height for their sex (women about 1.55–1.78 m,
+    men about 1.65–1.92 m, a few beyond), as near their rig's as that allows: the holds meet, and part B's feet won't
+    slide;
+  - **the subagent's open questions 25, 27, 28 and 31:** tints by outfit too; fig 19 into the crowd, repeats kept
+    apart in every camera; the 2026 clones retargeted onto the donors' own bodies; fig 46 at table S1 in place of
+    fig 47.
+- **The first pass goes to the human now** with this note, so they can stop the densifying if 39 couples was what
+  they meant.
+- **Part B** (a 4 s S1.2 clip through route (b)) follows the denser pass's review. Its copies are checked for
+  clearance on every frame of the clip, and their feet for sliding.

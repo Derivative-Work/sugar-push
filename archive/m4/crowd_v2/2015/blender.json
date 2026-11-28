@@ -1,0 +1,2534 @@
+{
+ "view": "2015",
+ "year": "2015",
+ "frame": 1716,
+ "social_couples": 32,
+ "perimeter_added": 33,
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    -9.14,
+    3.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 14,
+   "pose": "phone",
+   "loc": [
+    -7.4,
+    5.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    -0.62,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_play",
+   "loc": [
+    -9.09,
+    -0.56,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_play",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 14,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    1.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 34,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -3.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    -8.01,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 14,
+   "pose": "stand",
+   "loc": [
+    -3.4,
+    -12.5,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_play",
+   "loc": [
+    9.08,
+    -8.91,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    -4.01,
+    -13.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 10,
+   "pose": "seated_play",
+   "loc": [
+    -9.11,
+    4.82,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 6,
+   "pose": "seated_play",
+   "loc": [
+    -4.02,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 12,
+   "pose": "seated_phone",
+   "loc": [
+    7.94,
+    7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_play",
+   "loc": [
+    -2.78,
+    -14.79,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 14,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -9.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    7.96,
+    4.73,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 30,
+   "pose": "seated_play",
+   "loc": [
+    -7.93,
+    -9.02,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_phone",
+   "loc": [
+    9.1,
+    0.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 2,
+   "pose": "seated_phone",
+   "loc": [
+    -8.02,
+    -0.52,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 8,
+   "pose": "seated_phone",
+   "loc": [
+    7.99,
+    -4.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 22,
+   "pose": "seated_play",
+   "loc": [
+    -2.8,
+    -13.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    2.16,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 10,
+   "pose": "seated_play",
+   "loc": [
+    1.07,
+    -13.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    7.95,
+    8.96,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_phone",
+   "loc": [
+    8.04,
+    3.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 6,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    8.92,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 0,
+   "pose": "stand",
+   "loc": [
+    -7.55,
+    -9.5,
+    4.2
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 12,
+   "pose": "stand",
+   "loc": [
+    2.6,
+    -12.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_phone",
+   "loc": [
+    -7.97,
+    3.68,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 23,
+   "pose": "seated_play",
+   "loc": [
+    7.99,
+    -0.55,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 47,
+   "pose": "seated_phone",
+   "loc": [
+    2.15,
+    -14.71,
+    0.18
+   ]
+  }
+ ],
+ "build_s": 1.5,
+ "solve_s": 46.3,
+ "crowd_s": 18.8,
+ "extras_s": 15.6,
+ "objects": 1604,
+ "copy_vs_solve_mm": [
+  [
+   "W00",
+   "lead",
+   0.0
+  ],
+  [
+   "W00",
+   "follow",
+   0.0
+  ],
+  [
+   "W01",
+   "lead",
+   0.0
+  ],
+  [
+   "W01",
+   "follow",
+   0.0
+  ],
+  [
+   "W02",
+   "lead",
+   0.001
+  ],
+  [
+   "W02",
+   "follow",
+   0.001
+  ]
+ ],
+ "check": {
+  "closest": [
+   [
+    0.359,
+    "C2:0",
+    "C3:0"
+   ]
+  ],
+  "under_min": []
+ },
+ "dancers": [
+  {
+   "id": "W00",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 0.929,
+     "LeftUpLeg": 0.797,
+     "LeftLeg": 1.023,
+     "LeftArm": 0.888,
+     "LeftForeArm": 0.929,
+     "Spine": 0.907,
+     "Spine1": 0.968,
+     "Spine2": 0.98,
+     "Neck": 0.879,
+     "shoulders": 0.953,
+     "hips": 1.009
+    },
+    "dev": 0.203,
+    "worst": "LeftUpLeg",
+    "height": 0.929,
+    "method": "retarget",
+    "cost": 0.121
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "W00",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.117,
+     "LeftUpLeg": 1.267,
+     "LeftLeg": 1.081,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.113,
+     "Spine": 1.157,
+     "Spine1": 1.056,
+     "Spine2": 1.066,
+     "Neck": 0.95,
+     "shoulders": 1.045,
+     "hips": 1.104
+    },
+    "dev": 0.267,
+    "worst": "LeftUpLeg",
+    "height": 1.117,
+    "method": "retarget",
+    "cost": 0.167
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.004
+  },
+  {
+   "id": "W01",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.11,
+     "LeftUpLeg": 1.13,
+     "LeftLeg": 1.124,
+     "LeftArm": 1.139,
+     "LeftForeArm": 1.174,
+     "Spine": 1.152,
+     "Spine1": 1.09,
+     "Spine2": 1.08,
+     "Neck": 1.093,
+     "shoulders": 1.088,
+     "hips": 1.083
+    },
+    "dev": 0.174,
+    "worst": "LeftForeArm",
+    "height": 1.11,
+    "method": "retarget",
+    "cost": 0.16
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.002
+  },
+  {
+   "id": "W01",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.072,
+     "LeftUpLeg": 1.131,
+     "LeftLeg": 1.056,
+     "LeftArm": 1.093,
+     "LeftForeArm": 1.08,
+     "Spine": 1.099,
+     "Spine1": 1.042,
+     "Spine2": 1.061,
+     "Neck": 1.035,
+     "shoulders": 1.058,
+     "hips": 1.014
+    },
+    "dev": 0.131,
+    "worst": "LeftUpLeg",
+    "height": 1.072,
+    "method": "retarget",
+    "cost": 0.122
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "W02",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 1.041,
+     "LeftUpLeg": 1.048,
+     "LeftLeg": 1.038,
+     "LeftArm": 1.038,
+     "LeftForeArm": 1.044,
+     "Spine": 1.062,
+     "Spine1": 1.018,
+     "Spine2": 1.038,
+     "Neck": 1.075,
+     "shoulders": 1.047,
+     "hips": 1.063
+    },
+    "dev": 0.075,
+    "worst": "Neck",
+    "height": 1.041,
+    "method": "retarget",
+    "cost": 0.091
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "W02",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 1,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.007,
+     "LeftUpLeg": 1.018,
+     "LeftLeg": 1.011,
+     "LeftArm": 0.993,
+     "LeftForeArm": 1.009,
+     "Spine": 0.986,
+     "Spine1": 0.963,
+     "Spine2": 1.001,
+     "Neck": 1.023,
+     "shoulders": 1.006,
+     "hips": 1.019
+    },
+    "dev": 0.037,
+    "worst": "Spine1",
+    "height": 1.007,
+    "method": "lbs",
+    "cost": 0.037
+   }
+  },
+  {
+   "id": "W03",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 0.953,
+     "LeftUpLeg": 0.85,
+     "LeftLeg": 1.036,
+     "LeftArm": 0.909,
+     "LeftForeArm": 0.956,
+     "Spine": 0.914,
+     "Spine1": 0.984,
+     "Spine2": 0.996,
+     "Neck": 0.899,
+     "shoulders": 0.965,
+     "hips": 1.025
+    },
+    "dev": 0.15,
+    "worst": "LeftUpLeg",
+    "height": 0.953,
+    "method": "retarget",
+    "cost": 0.097
+   },
+   "wrist_err_cm": {
+    "Left": 0.74,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.002
+  },
+  {
+   "id": "W03",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 0.915,
+     "LeftUpLeg": 0.921,
+     "LeftLeg": 0.923,
+     "LeftArm": 0.908,
+     "LeftForeArm": 0.908,
+     "Spine": 0.906,
+     "Spine1": 0.886,
+     "Spine2": 0.901,
+     "Neck": 0.845,
+     "shoulders": 0.904,
+     "hips": 0.918
+    },
+    "dev": 0.155,
+    "worst": "Neck",
+    "height": 0.915,
+    "method": "retarget",
+    "cost": 0.135
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.002
+  },
+  {
+   "id": "W04",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 1.008,
+     "LeftUpLeg": 0.938,
+     "LeftLeg": 1.062,
+     "LeftArm": 1.002,
+     "LeftForeArm": 1.047,
+     "Spine": 0.995,
+     "Spine1": 1.034,
+     "Spine2": 1.025,
+     "Neck": 1.01,
+     "shoulders": 1.017,
+     "hips": 1.034
+    },
+    "dev": 0.062,
+    "worst": "LeftUpLeg",
+    "height": 1.008,
+    "method": "retarget",
+    "cost": 0.058
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "W04",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 1.198,
+     "LeftUpLeg": 1.361,
+     "LeftLeg": 1.151,
+     "LeftArm": 1.271,
+     "LeftForeArm": 1.212,
+     "Spine": 1.274,
+     "Spine1": 1.107,
+     "Spine2": 1.16,
+     "Neck": 1.111,
+     "shoulders": 1.136,
+     "hips": 1.143
+    },
+    "dev": 0.361,
+    "worst": "LeftUpLeg",
+    "height": 1.198,
+    "method": "retarget",
+    "cost": 0.248
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "W05",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 0.952,
+     "LeftUpLeg": 0.851,
+     "LeftLeg": 1.034,
+     "LeftArm": 0.911,
+     "LeftForeArm": 0.963,
+     "Spine": 0.944,
+     "Spine1": 0.984,
+     "Spine2": 0.989,
+     "Neck": 0.895,
+     "shoulders": 0.966,
+     "hips": 1.023
+    },
+    "dev": 0.149,
+    "worst": "LeftUpLeg",
+    "height": 0.952,
+    "method": "retarget",
+    "cost": 0.098
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "W05",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 0.915,
+     "LeftUpLeg": 0.916,
+     "LeftLeg": 0.921,
+     "LeftArm": 0.918,
+     "LeftForeArm": 0.908,
+     "Spine": 0.864,
+     "Spine1": 0.922,
+     "Spine2": 0.904,
+     "Neck": 0.86,
+     "shoulders": 0.902,
+     "hips": 0.942
+    },
+    "dev": 0.14,
+    "worst": "Neck",
+    "height": 0.915,
+    "method": "retarget",
+    "cost": 0.135
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "W06",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 1.035,
+     "LeftUpLeg": 1.091,
+     "LeftLeg": 1.024,
+     "LeftArm": 1.066,
+     "LeftForeArm": 1.028,
+     "Spine": 1.052,
+     "Spine1": 0.998,
+     "Spine2": 1.008,
+     "Neck": 0.96,
+     "shoulders": 1.004,
+     "hips": 1.054
+    },
+    "dev": 0.091,
+    "worst": "LeftUpLeg",
+    "height": 1.035,
+    "method": "retarget",
+    "cost": 0.085
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "W06",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.046,
+     "LeftUpLeg": 0.895,
+     "LeftLeg": 1.223,
+     "LeftArm": 0.995,
+     "LeftForeArm": 1.148,
+     "Spine": 0.93,
+     "Spine1": 1.192,
+     "Spine2": 1.529,
+     "Neck": 0.78,
+     "shoulders": 1.196,
+     "hips": 1.186
+    },
+    "dev": 0.529,
+    "worst": "Spine2",
+    "height": 1.046,
+    "method": "retarget",
+    "cost": 0.096
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.009
+  },
+  {
+   "id": "W07",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.021,
+     "LeftUpLeg": 0.924,
+     "LeftLeg": 1.113,
+     "LeftArm": 1.005,
+     "LeftForeArm": 1.07,
+     "Spine": 0.989,
+     "Spine1": 1.046,
+     "Spine2": 1.044,
+     "Neck": 1.0,
+     "shoulders": 1.049,
+     "hips": 1.052
+    },
+    "dev": 0.113,
+    "worst": "LeftLeg",
+    "height": 1.021,
+    "method": "retarget",
+    "cost": 0.071
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.004
+  },
+  {
+   "id": "W07",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 1.221,
+     "LeftUpLeg": 1.368,
+     "LeftLeg": 1.179,
+     "LeftArm": 1.269,
+     "LeftForeArm": 1.24,
+     "Spine": 1.266,
+     "Spine1": 1.139,
+     "Spine2": 1.188,
+     "Neck": 1.201,
+     "shoulders": 1.189,
+     "hips": 1.177
+    },
+    "dev": 0.368,
+    "worst": "LeftUpLeg",
+    "height": 1.221,
+    "method": "retarget",
+    "cost": 0.271
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "W08",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.952,
+     "LeftUpLeg": 0.992,
+     "LeftLeg": 0.897,
+     "LeftArm": 0.972,
+     "LeftForeArm": 1.001,
+     "Spine": 0.962,
+     "Spine1": 0.949,
+     "Spine2": 0.958,
+     "Neck": 1.009,
+     "shoulders": 0.962,
+     "hips": 0.919
+    },
+    "dev": 0.103,
+    "worst": "LeftLeg",
+    "height": 0.952,
+    "method": "retarget",
+    "cost": 0.098
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.006
+  },
+  {
+   "id": "W08",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.117,
+     "LeftUpLeg": 1.185,
+     "LeftLeg": 1.089,
+     "LeftArm": 1.171,
+     "LeftForeArm": 1.119,
+     "Spine": 1.137,
+     "Spine1": 1.141,
+     "Spine2": 1.101,
+     "Neck": 1.064,
+     "shoulders": 1.085,
+     "hips": 1.079
+    },
+    "dev": 0.185,
+    "worst": "LeftUpLeg",
+    "height": 1.117,
+    "method": "retarget",
+    "cost": 0.167
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "W09",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.002,
+     "LeftUpLeg": 1.022,
+     "LeftLeg": 0.984,
+     "LeftArm": 1.018,
+     "LeftForeArm": 1.04,
+     "Spine": 0.996,
+     "Spine1": 0.998,
+     "Spine2": 1.002,
+     "Neck": 1.058,
+     "shoulders": 1.013,
+     "hips": 0.973
+    },
+    "dev": 0.058,
+    "worst": "Neck",
+    "height": 1.002,
+    "method": "retarget",
+    "cost": 0.052
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.003
+  },
+  {
+   "id": "W09",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.116,
+     "LeftUpLeg": 1.113,
+     "LeftLeg": 1.095,
+     "LeftArm": 1.14,
+     "LeftForeArm": 1.126,
+     "Spine": 1.152,
+     "Spine1": 1.201,
+     "Spine2": 1.133,
+     "Neck": 1.186,
+     "shoulders": 1.127,
+     "hips": 1.116
+    },
+    "dev": 0.201,
+    "worst": "Spine1",
+    "height": 1.116,
+    "method": "retarget",
+    "cost": 0.166
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "W10",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "cost": 0.094
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.005
+  },
+  {
+   "id": "W10",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 10,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.938,
+     "LeftLeg": 1.113,
+     "LeftArm": 0.982,
+     "LeftForeArm": 1.04,
+     "Spine": 0.893,
+     "Spine1": 1.095,
+     "Spine2": 1.421,
+     "Neck": 0.676,
+     "shoulders": 1.105,
+     "hips": 1.126
+    },
+    "dev": 0.421,
+    "worst": "Spine2",
+    "height": 0.996,
+    "method": "retarget",
+    "cost": 0.054
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.002
+  },
+  {
+   "id": "W11",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 6,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.223,
+     "LeftUpLeg": 1.31,
+     "LeftLeg": 1.214,
+     "LeftArm": 1.285,
+     "LeftForeArm": 1.262,
+     "Spine": 1.291,
+     "Spine1": 1.173,
+     "Spine2": 1.15,
+     "Neck": 1.167,
+     "shoulders": 1.161,
+     "hips": 1.172
+    },
+    "dev": 0.31,
+    "worst": "LeftUpLeg",
+    "height": 1.223,
+    "method": "retarget",
+    "cost": 0.273
+   },
+   "wrist_err_cm": {
+    "Left": 2.0,
+    "Right": 2.49
+   },
+   "foot_dz_m": -0.005
+  },
+  {
+   "id": "W11",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 1,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 0.977,
+     "LeftUpLeg": 1.032,
+     "LeftLeg": 0.979,
+     "LeftArm": 0.992,
+     "LeftForeArm": 0.966,
+     "Spine": 0.925,
+     "Spine1": 0.929,
+     "Spine2": 0.948,
+     "Neck": 0.898,
+     "shoulders": 0.942,
+     "hips": 0.967
+    },
+    "dev": 0.102,
+    "worst": "Neck",
+    "height": 0.977,
+    "method": "retarget",
+    "cost": 0.073
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "W12",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.03,
+     "LeftUpLeg": 0.951,
+     "LeftLeg": 1.115,
+     "LeftArm": 1.016,
+     "LeftForeArm": 1.09,
+     "Spine": 1.015,
+     "Spine1": 1.056,
+     "Spine2": 1.047,
+     "Neck": 1.008,
+     "shoulders": 1.055,
+     "hips": 1.057
+    },
+    "dev": 0.115,
+    "worst": "LeftLeg",
+    "height": 1.03,
+    "method": "retarget",
+    "cost": 0.08
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.002
+  },
+  {
+   "id": "W12",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.949,
+     "LeftLeg": 0.952,
+     "LeftArm": 0.946,
+     "LeftForeArm": 0.938,
+     "Spine": 0.887,
+     "Spine1": 0.955,
+     "Spine2": 0.933,
+     "Neck": 0.931,
+     "shoulders": 0.938,
+     "hips": 0.965
+    },
+    "dev": 0.113,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "cost": 0.104
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "W13",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 0.952,
+     "LeftUpLeg": 0.851,
+     "LeftLeg": 1.034,
+     "LeftArm": 0.911,
+     "LeftForeArm": 0.963,
+     "Spine": 0.944,
+     "Spine1": 0.984,
+     "Spine2": 0.989,
+     "Neck": 0.895,
+     "shoulders": 0.966,
+     "hips": 1.023
+    },
+    "dev": 0.149,
+    "worst": "LeftUpLeg",
+    "height": 0.952,
+    "method": "retarget",
+    "cost": 0.098
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "W13",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 0.915,
+     "LeftUpLeg": 0.921,
+     "LeftLeg": 0.923,
+     "LeftArm": 0.908,
+     "LeftForeArm": 0.908,
+     "Spine": 0.906,
+     "Spine1": 0.886,
+     "Spine2": 0.901,
+     "Neck": 0.845,
+     "shoulders": 0.904,
+     "hips": 0.918
+    },
+    "dev": 0.155,
+    "worst": "Neck",
+    "height": 0.915,
+    "method": "retarget",
+    "cost": 0.135
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.002
+  },
+  {
+   "id": "E00",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.047,
+     "LeftArm": 0.977,
+     "LeftForeArm": 1.035,
+     "Spine": 0.964,
+     "Spine1": 1.003,
+     "Spine2": 1.019,
+     "Neck": 0.984,
+     "shoulders": 1.005,
+     "hips": 1.021
+    },
+    "dev": 0.07,
+    "worst": "LeftUpLeg",
+    "height": 0.996,
+    "method": "retarget",
+    "cost": 0.054
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "E00",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.096,
+     "LeftUpLeg": 1.226,
+     "LeftLeg": 1.067,
+     "LeftArm": 1.175,
+     "LeftForeArm": 1.085,
+     "Spine": 1.094,
+     "Spine1": 1.073,
+     "Spine2": 1.05,
+     "Neck": 0.942,
+     "shoulders": 1.025,
+     "hips": 1.05
+    },
+    "dev": 0.226,
+    "worst": "LeftUpLeg",
+    "height": 1.096,
+    "method": "retarget",
+    "cost": 0.146
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.005
+  },
+  {
+   "id": "E01",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "cost": 0.094
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.004
+  },
+  {
+   "id": "E01",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.158,
+     "LeftUpLeg": 1.312,
+     "LeftLeg": 1.113,
+     "LeftArm": 1.223,
+     "LeftForeArm": 1.18,
+     "Spine": 1.273,
+     "Spine1": 1.035,
+     "Spine2": 1.124,
+     "Neck": 1.032,
+     "shoulders": 1.093,
+     "hips": 1.126
+    },
+    "dev": 0.312,
+    "worst": "LeftUpLeg",
+    "height": 1.158,
+    "method": "retarget",
+    "cost": 0.208
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "E02",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.038,
+     "LeftUpLeg": 1.011,
+     "LeftLeg": 1.071,
+     "LeftArm": 1.038,
+     "LeftForeArm": 1.109,
+     "Spine": 1.034,
+     "Spine1": 1.04,
+     "Spine2": 1.036,
+     "Neck": 1.043,
+     "shoulders": 1.038,
+     "hips": 1.037
+    },
+    "dev": 0.109,
+    "worst": "LeftForeArm",
+    "height": 1.038,
+    "method": "retarget",
+    "cost": 0.088
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "E02",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 5,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.116,
+     "LeftUpLeg": 1.113,
+     "LeftLeg": 1.095,
+     "LeftArm": 1.14,
+     "LeftForeArm": 1.126,
+     "Spine": 1.152,
+     "Spine1": 1.201,
+     "Spine2": 1.133,
+     "Neck": 1.186,
+     "shoulders": 1.127,
+     "hips": 1.116
+    },
+    "dev": 0.201,
+    "worst": "Spine1",
+    "height": 1.116,
+    "method": "retarget",
+    "cost": 0.166
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.004
+  },
+  {
+   "id": "E03",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 10,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 0.993,
+     "LeftUpLeg": 0.984,
+     "LeftLeg": 0.998,
+     "LeftArm": 0.992,
+     "LeftForeArm": 0.988,
+     "Spine": 1.0,
+     "Spine1": 1.004,
+     "Spine2": 1.0,
+     "Neck": 0.987,
+     "shoulders": 0.996,
+     "hips": 1.0
+    },
+    "dev": 0.016,
+    "worst": "LeftUpLeg",
+    "height": 0.993,
+    "method": "lbs",
+    "cost": 0.016
+   }
+  },
+  {
+   "id": "E03",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.117,
+     "LeftUpLeg": 1.185,
+     "LeftLeg": 1.089,
+     "LeftArm": 1.171,
+     "LeftForeArm": 1.119,
+     "Spine": 1.137,
+     "Spine1": 1.141,
+     "Spine2": 1.101,
+     "Neck": 1.064,
+     "shoulders": 1.085,
+     "hips": 1.079
+    },
+    "dev": 0.185,
+    "worst": "LeftUpLeg",
+    "height": 1.117,
+    "method": "retarget",
+    "cost": 0.167
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.003
+  },
+  {
+   "id": "E04",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 22,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.995,
+     "LeftUpLeg": 0.931,
+     "LeftLeg": 1.045,
+     "LeftArm": 0.98,
+     "LeftForeArm": 1.043,
+     "Spine": 0.996,
+     "Spine1": 1.004,
+     "Spine2": 1.011,
+     "Neck": 0.98,
+     "shoulders": 1.007,
+     "hips": 1.019
+    },
+    "dev": 0.069,
+    "worst": "LeftUpLeg",
+    "height": 0.995,
+    "method": "retarget",
+    "cost": 0.055
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "E04",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 1,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 0.977,
+     "LeftUpLeg": 1.032,
+     "LeftLeg": 0.979,
+     "LeftArm": 0.992,
+     "LeftForeArm": 0.966,
+     "Spine": 0.925,
+     "Spine1": 0.929,
+     "Spine2": 0.948,
+     "Neck": 0.898,
+     "shoulders": 0.942,
+     "hips": 0.967
+    },
+    "dev": 0.102,
+    "worst": "Neck",
+    "height": 0.977,
+    "method": "retarget",
+    "cost": 0.073
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "E05",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 1.012,
+     "LeftUpLeg": 1.007,
+     "LeftLeg": 1.013,
+     "LeftArm": 0.992,
+     "LeftForeArm": 1.023,
+     "Spine": 1.057,
+     "Spine1": 0.969,
+     "Spine2": 1.018,
+     "Neck": 1.055,
+     "shoulders": 1.036,
+     "hips": 1.018
+    },
+    "dev": 0.057,
+    "worst": "Spine",
+    "height": 1.012,
+    "method": "retarget",
+    "cost": 0.062
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.002
+  },
+  {
+   "id": "E05",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.017,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.119,
+     "LeftArm": 0.992,
+     "LeftForeArm": 1.113,
+     "Spine": 0.896,
+     "Spine1": 1.147,
+     "Spine2": 1.483,
+     "Neck": 0.818,
+     "shoulders": 1.178,
+     "hips": 1.099
+    },
+    "dev": 0.483,
+    "worst": "Spine2",
+    "height": 1.017,
+    "method": "retarget",
+    "cost": 0.067
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.0
+  },
+  {
+   "id": "E06",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 12,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.197,
+     "LeftUpLeg": 1.316,
+     "LeftLeg": 1.175,
+     "LeftArm": 1.238,
+     "LeftForeArm": 1.28,
+     "Spine": 1.245,
+     "Spine1": 1.157,
+     "Spine2": 1.12,
+     "Neck": 1.17,
+     "shoulders": 1.136,
+     "hips": 1.131
+    },
+    "dev": 0.316,
+    "worst": "LeftUpLeg",
+    "height": 1.197,
+    "method": "retarget",
+    "cost": 0.247
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.002
+  },
+  {
+   "id": "E06",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.174,
+     "LeftUpLeg": 1.208,
+     "LeftLeg": 1.141,
+     "LeftArm": 1.206,
+     "LeftForeArm": 1.195,
+     "Spine": 1.217,
+     "Spine1": 1.226,
+     "Spine2": 1.187,
+     "Neck": 1.237,
+     "shoulders": 1.182,
+     "hips": 1.152
+    },
+    "dev": 0.237,
+    "worst": "Neck",
+    "height": 1.174,
+    "method": "retarget",
+    "cost": 0.224
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "E07",
+   "role": "lead",
+   "src": "lead1",
+   "method": "retarget",
+   "fig": 2,
+   "rig_fig": 20,
+   "fit": {
+    "ratios": {
+     "height": 1.044,
+     "LeftUpLeg": 1.047,
+     "LeftLeg": 1.061,
+     "LeftArm": 1.042,
+     "LeftForeArm": 0.995,
+     "Spine": 1.042,
+     "Spine1": 1.051,
+     "Spine2": 1.037,
+     "Neck": 0.983,
+     "shoulders": 1.017,
+     "hips": 1.071
+    },
+    "dev": 0.071,
+    "worst": "hips",
+    "height": 1.044,
+    "method": "retarget",
+    "cost": 0.094
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.005
+  },
+  {
+   "id": "E07",
+   "role": "follow",
+   "src": "follow2",
+   "method": "retarget",
+   "fig": 45,
+   "rig_fig": 9,
+   "fit": {
+    "ratios": {
+     "height": 1.117,
+     "LeftUpLeg": 1.267,
+     "LeftLeg": 1.081,
+     "LeftArm": 1.195,
+     "LeftForeArm": 1.113,
+     "Spine": 1.157,
+     "Spine1": 1.056,
+     "Spine2": 1.066,
+     "Neck": 0.95,
+     "shoulders": 1.045,
+     "hips": 1.104
+    },
+    "dev": 0.267,
+    "worst": "LeftUpLeg",
+    "height": 1.117,
+    "method": "retarget",
+    "cost": 0.167
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.005
+  },
+  {
+   "id": "E08",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 6,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 1.223,
+     "LeftUpLeg": 1.31,
+     "LeftLeg": 1.214,
+     "LeftArm": 1.285,
+     "LeftForeArm": 1.262,
+     "Spine": 1.291,
+     "Spine1": 1.173,
+     "Spine2": 1.15,
+     "Neck": 1.167,
+     "shoulders": 1.161,
+     "hips": 1.172
+    },
+    "dev": 0.31,
+    "worst": "LeftUpLeg",
+    "height": 1.223,
+    "method": "retarget",
+    "cost": 0.273
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.005
+  },
+  {
+   "id": "E08",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 0.899,
+     "LeftUpLeg": 0.887,
+     "LeftLeg": 0.909,
+     "LeftArm": 0.903,
+     "LeftForeArm": 0.885,
+     "Spine": 0.817,
+     "Spine1": 0.937,
+     "Spine2": 0.891,
+     "Neck": 0.852,
+     "shoulders": 0.885,
+     "hips": 0.897
+    },
+    "dev": 0.183,
+    "worst": "Spine",
+    "height": 0.899,
+    "method": "retarget",
+    "cost": 0.151
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.0
+  },
+  {
+   "id": "E09",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.006,
+     "LeftUpLeg": 0.895,
+     "LeftLeg": 1.106,
+     "LeftArm": 0.988,
+     "LeftForeArm": 1.047,
+     "Spine": 0.989,
+     "Spine1": 1.036,
+     "Spine2": 1.037,
+     "Neck": 0.979,
+     "shoulders": 1.04,
+     "hips": 1.051
+    },
+    "dev": 0.106,
+    "worst": "LeftLeg",
+    "height": 1.006,
+    "method": "retarget",
+    "cost": 0.056
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "E09",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.954,
+     "LeftLeg": 0.954,
+     "LeftArm": 0.935,
+     "LeftForeArm": 0.939,
+     "Spine": 0.93,
+     "Spine1": 0.918,
+     "Spine2": 0.93,
+     "Neck": 0.915,
+     "shoulders": 0.941,
+     "hips": 0.94
+    },
+    "dev": 0.085,
+    "worst": "Neck",
+    "height": 0.946,
+    "method": "retarget",
+    "cost": 0.104
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "E10",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.047,
+     "LeftArm": 0.977,
+     "LeftForeArm": 1.035,
+     "Spine": 0.964,
+     "Spine1": 1.003,
+     "Spine2": 1.019,
+     "Neck": 0.984,
+     "shoulders": 1.005,
+     "hips": 1.021
+    },
+    "dev": 0.07,
+    "worst": "LeftUpLeg",
+    "height": 0.996,
+    "method": "retarget",
+    "cost": 0.054
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "E10",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 1.072,
+     "LeftUpLeg": 1.131,
+     "LeftLeg": 1.056,
+     "LeftArm": 1.093,
+     "LeftForeArm": 1.08,
+     "Spine": 1.099,
+     "Spine1": 1.042,
+     "Spine2": 1.061,
+     "Neck": 1.035,
+     "shoulders": 1.058,
+     "hips": 1.014
+    },
+    "dev": 0.131,
+    "worst": "LeftUpLeg",
+    "height": 1.072,
+    "method": "retarget",
+    "cost": 0.122
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.0
+  },
+  {
+   "id": "E11",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 28,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.03,
+     "LeftUpLeg": 0.951,
+     "LeftLeg": 1.115,
+     "LeftArm": 1.016,
+     "LeftForeArm": 1.09,
+     "Spine": 1.015,
+     "Spine1": 1.056,
+     "Spine2": 1.047,
+     "Neck": 1.008,
+     "shoulders": 1.055,
+     "hips": 1.057
+    },
+    "dev": 0.115,
+    "worst": "LeftLeg",
+    "height": 1.03,
+    "method": "retarget",
+    "cost": 0.08
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "E11",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 39,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 1.197,
+     "LeftUpLeg": 1.359,
+     "LeftLeg": 1.15,
+     "LeftArm": 1.26,
+     "LeftForeArm": 1.22,
+     "Spine": 1.307,
+     "Spine1": 1.071,
+     "Spine2": 1.16,
+     "Neck": 1.118,
+     "shoulders": 1.137,
+     "hips": 1.153
+    },
+    "dev": 0.359,
+    "worst": "LeftUpLeg",
+    "height": 1.197,
+    "method": "retarget",
+    "cost": 0.247
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "E12",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 0.929,
+     "LeftUpLeg": 0.903,
+     "LeftLeg": 0.923,
+     "LeftArm": 0.941,
+     "LeftForeArm": 0.977,
+     "Spine": 0.921,
+     "Spine1": 0.948,
+     "Spine2": 0.962,
+     "Neck": 0.979,
+     "shoulders": 0.973,
+     "hips": 0.921
+    },
+    "dev": 0.097,
+    "worst": "LeftUpLeg",
+    "height": 0.929,
+    "method": "retarget",
+    "cost": 0.121
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.006
+  },
+  {
+   "id": "E12",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 1,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 1.029,
+     "LeftUpLeg": 1.104,
+     "LeftLeg": 1.024,
+     "LeftArm": 1.039,
+     "LeftForeArm": 1.025,
+     "Spine": 1.005,
+     "Spine1": 0.947,
+     "Spine2": 0.993,
+     "Neck": 0.981,
+     "shoulders": 0.999,
+     "hips": 1.041
+    },
+    "dev": 0.104,
+    "worst": "LeftUpLeg",
+    "height": 1.029,
+    "method": "retarget",
+    "cost": 0.079
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "E13",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.956,
+     "LeftUpLeg": 0.918,
+     "LeftLeg": 0.964,
+     "LeftArm": 0.972,
+     "LeftForeArm": 0.975,
+     "Spine": 0.935,
+     "Spine1": 0.976,
+     "Spine2": 0.985,
+     "Neck": 1.029,
+     "shoulders": 0.987,
+     "hips": 0.953
+    },
+    "dev": 0.082,
+    "worst": "LeftUpLeg",
+    "height": 0.956,
+    "method": "retarget",
+    "cost": 0.094
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "E13",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 7,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.955,
+     "LeftLeg": 0.955,
+     "LeftArm": 0.943,
+     "LeftForeArm": 0.932,
+     "Spine": 0.907,
+     "Spine1": 0.949,
+     "Spine2": 0.93,
+     "Neck": 0.91,
+     "shoulders": 0.939,
+     "hips": 0.932
+    },
+    "dev": 0.093,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "cost": 0.104
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "C0",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 4,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.006,
+     "LeftUpLeg": 0.895,
+     "LeftLeg": 1.106,
+     "LeftArm": 0.988,
+     "LeftForeArm": 1.047,
+     "Spine": 0.989,
+     "Spine1": 1.036,
+     "Spine2": 1.037,
+     "Neck": 0.979,
+     "shoulders": 1.04,
+     "hips": 1.051
+    },
+    "dev": 0.106,
+    "worst": "LeftLeg",
+    "height": 1.006,
+    "method": "retarget",
+    "cost": 0.056
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "C0",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 33,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 1.221,
+     "LeftUpLeg": 1.368,
+     "LeftLeg": 1.179,
+     "LeftArm": 1.269,
+     "LeftForeArm": 1.24,
+     "Spine": 1.266,
+     "Spine1": 1.139,
+     "Spine2": 1.188,
+     "Neck": 1.201,
+     "shoulders": 1.189,
+     "hips": 1.177
+    },
+    "dev": 0.368,
+    "worst": "LeftUpLeg",
+    "height": 1.221,
+    "method": "retarget",
+    "cost": 0.271
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.003
+  },
+  {
+   "id": "C1",
+   "role": "lead",
+   "src": "lead6",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 32,
+   "fit": {
+    "ratios": {
+     "height": 1.013,
+     "LeftUpLeg": 0.92,
+     "LeftLeg": 1.102,
+     "LeftArm": 1.005,
+     "LeftForeArm": 1.083,
+     "Spine": 0.99,
+     "Spine1": 1.039,
+     "Spine2": 1.04,
+     "Neck": 1.013,
+     "shoulders": 1.05,
+     "hips": 1.039
+    },
+    "dev": 0.102,
+    "worst": "LeftLeg",
+    "height": 1.013,
+    "method": "retarget",
+    "cost": 0.063
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.002
+  },
+  {
+   "id": "C1",
+   "role": "follow",
+   "src": "follow0",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 3,
+   "fit": {
+    "ratios": {
+     "height": 0.946,
+     "LeftUpLeg": 0.949,
+     "LeftLeg": 0.952,
+     "LeftArm": 0.946,
+     "LeftForeArm": 0.938,
+     "Spine": 0.887,
+     "Spine1": 0.955,
+     "Spine2": 0.933,
+     "Neck": 0.931,
+     "shoulders": 0.938,
+     "hips": 0.965
+    },
+    "dev": 0.113,
+    "worst": "Spine",
+    "height": 0.946,
+    "method": "retarget",
+    "cost": 0.104
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.0
+  },
+  {
+   "id": "C2",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 30,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.038,
+     "LeftUpLeg": 1.011,
+     "LeftLeg": 1.071,
+     "LeftArm": 1.038,
+     "LeftForeArm": 1.109,
+     "Spine": 1.034,
+     "Spine1": 1.04,
+     "Spine2": 1.036,
+     "Neck": 1.043,
+     "shoulders": 1.038,
+     "hips": 1.037
+    },
+    "dev": 0.109,
+    "worst": "LeftForeArm",
+    "height": 1.038,
+    "method": "retarget",
+    "cost": 0.088
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "C2",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 23,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 1.117,
+     "LeftUpLeg": 1.185,
+     "LeftLeg": 1.089,
+     "LeftArm": 1.171,
+     "LeftForeArm": 1.119,
+     "Spine": 1.137,
+     "Spine1": 1.141,
+     "Spine2": 1.101,
+     "Neck": 1.064,
+     "shoulders": 1.085,
+     "hips": 1.079
+    },
+    "dev": 0.185,
+    "worst": "LeftUpLeg",
+    "height": 1.117,
+    "method": "retarget",
+    "cost": 0.167
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.002
+  },
+  {
+   "id": "C3",
+   "role": "lead",
+   "src": "lead3",
+   "method": "retarget",
+   "fig": 42,
+   "rig_fig": 18,
+   "fit": {
+    "ratios": {
+     "height": 0.999,
+     "LeftUpLeg": 0.912,
+     "LeftLeg": 1.06,
+     "LeftArm": 0.991,
+     "LeftForeArm": 1.028,
+     "Spine": 0.97,
+     "Spine1": 1.024,
+     "Spine2": 1.021,
+     "Neck": 1.002,
+     "shoulders": 1.011,
+     "hips": 1.029
+    },
+    "dev": 0.088,
+    "worst": "LeftUpLeg",
+    "height": 0.999,
+    "method": "retarget",
+    "cost": 0.051
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.001
+  },
+  {
+   "id": "C3",
+   "role": "follow",
+   "src": "follow4",
+   "method": "retarget",
+   "fig": 8,
+   "rig_fig": 37,
+   "fit": {
+    "ratios": {
+     "height": 0.988,
+     "LeftUpLeg": 0.98,
+     "LeftLeg": 1.035,
+     "LeftArm": 1.0,
+     "LeftForeArm": 1.081,
+     "Spine": 0.86,
+     "Spine1": 1.108,
+     "Spine2": 1.407,
+     "Neck": 0.743,
+     "shoulders": 1.11,
+     "hips": 1.05
+    },
+    "dev": 0.407,
+    "worst": "Spine2",
+    "height": 0.988,
+    "method": "retarget",
+    "cost": 0.062
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.003
+  }
+ ],
+ "renders": {
+  "wide_entrance": {
+   "s": 3.9,
+   "hidden": []
+  },
+  "mezzanine_down": {
+   "s": 2.2,
+   "hidden": []
+  },
+  "overhead": {
+   "s": 2.0,
+   "hidden": []
+  },
+  "slot_mid": {
+   "s": 2.2,
+   "hidden": [
+    "crowd_W07_lead_own",
+    "crowd_W07_follow_own"
+   ]
+  }
+ },
+ "closeups": {
+  "W02": [
+   "close_W02_a.png",
+   "close_W02_b.png"
+  ],
+  "W06": [
+   "close_W06_a.png",
+   "close_W06_b.png"
+  ],
+  "W10": [
+   "close_W10_a.png",
+   "close_W10_b.png"
+  ],
+  "E05": [
+   "close_E05_a.png",
+   "close_E05_b.png"
+  ],
+  "C3": [
+   "close_C3_a.png",
+   "close_C3_b.png"
+  ]
+ },
+ "total_s": 103.1
+}

@@ -1,0 +1,383 @@
+{
+ "view": "2025",
+ "year": "2025",
+ "frame": 1716,
+ "social_couples": 3,
+ "perimeter_added": 12,
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    -9.14,
+    3.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 14,
+   "pose": "phone",
+   "loc": [
+    -7.4,
+    5.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    -0.62,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_play",
+   "loc": [
+    -9.09,
+    -0.56,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 30,
+   "pose": "seated_play",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 42,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    1.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 22,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -3.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 8,
+   "pose": "seated_play",
+   "loc": [
+    -8.01,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 4,
+   "pose": "stand",
+   "loc": [
+    -3.4,
+    -12.5,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 2,
+   "pose": "seated_play",
+   "loc": [
+    9.08,
+    -8.91,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_play",
+   "loc": [
+    -4.01,
+    -13.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 6,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  }
+ ],
+ "build_s": 1.5,
+ "solve_s": 45.7,
+ "crowd_s": 5.1,
+ "extras_s": 9.4,
+ "objects": 853,
+ "copy_vs_solve_mm": [
+  [
+   "W06",
+   "lead",
+   0.0
+  ],
+  [
+   "W06",
+   "follow",
+   0.0
+  ],
+  [
+   "W08",
+   "lead",
+   0.0
+  ],
+  [
+   "W08",
+   "follow",
+   0.0
+  ],
+  [
+   "E06",
+   "lead",
+   0.001
+  ],
+  [
+   "E06",
+   "follow",
+   0.001
+  ]
+ ],
+ "check": {
+  "closest": [],
+  "under_min": []
+ },
+ "dancers": [
+  {
+   "id": "W06",
+   "role": "lead",
+   "src": "lead4",
+   "method": "retarget",
+   "fig": 47,
+   "rig_fig": 11,
+   "fit": {
+    "ratios": {
+     "height": 1.012,
+     "LeftUpLeg": 1.007,
+     "LeftLeg": 1.013,
+     "LeftArm": 0.992,
+     "LeftForeArm": 1.023,
+     "Spine": 1.057,
+     "Spine1": 0.969,
+     "Spine2": 1.018,
+     "Neck": 1.055,
+     "shoulders": 1.036,
+     "hips": 1.018
+    },
+    "dev": 0.057,
+    "worst": "Spine",
+    "height": 1.012,
+    "method": "retarget",
+    "cost": 0.062
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  },
+  {
+   "id": "W06",
+   "role": "follow",
+   "src": "follow5",
+   "method": "retarget",
+   "fig": 10,
+   "rig_fig": 27,
+   "fit": {
+    "ratios": {
+     "height": 1.008,
+     "LeftUpLeg": 0.896,
+     "LeftLeg": 1.135,
+     "LeftArm": 0.967,
+     "LeftForeArm": 1.058,
+     "Spine": 0.9,
+     "Spine1": 1.153,
+     "Spine2": 1.479,
+     "Neck": 0.763,
+     "shoulders": 1.158,
+     "hips": 1.13
+    },
+    "dev": 0.479,
+    "worst": "Spine2",
+    "height": 1.008,
+    "method": "retarget",
+    "cost": 0.058
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": -0.0
+  },
+  {
+   "id": "W08",
+   "role": "lead",
+   "src": "lead5",
+   "method": "retarget",
+   "fig": 0,
+   "rig_fig": 16,
+   "fit": {
+    "ratios": {
+     "height": 1.002,
+     "LeftUpLeg": 1.022,
+     "LeftLeg": 0.984,
+     "LeftArm": 1.018,
+     "LeftForeArm": 1.04,
+     "Spine": 0.996,
+     "Spine1": 0.998,
+     "Spine2": 1.002,
+     "Neck": 1.058,
+     "shoulders": 1.013,
+     "hips": 0.973
+    },
+    "dev": 0.058,
+    "worst": "Neck",
+    "height": 1.002,
+    "method": "retarget",
+    "cost": 0.052
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.004
+  },
+  {
+   "id": "W08",
+   "role": "follow",
+   "src": "follow6",
+   "method": "retarget",
+   "fig": 43,
+   "rig_fig": 15,
+   "fit": {
+    "ratios": {
+     "height": 0.91,
+     "LeftUpLeg": 0.838,
+     "LeftLeg": 0.921,
+     "LeftArm": 0.899,
+     "LeftForeArm": 0.905,
+     "Spine": 0.852,
+     "Spine1": 1.028,
+     "Spine2": 0.933,
+     "Neck": 0.959,
+     "shoulders": 0.933,
+     "hips": 0.945
+    },
+    "dev": 0.162,
+    "worst": "LeftUpLeg",
+    "height": 0.91,
+    "method": "retarget",
+    "cost": 0.14
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.003
+  },
+  {
+   "id": "E06",
+   "role": "lead",
+   "src": "lead0",
+   "method": "retarget",
+   "fig": 40,
+   "rig_fig": 24,
+   "fit": {
+    "ratios": {
+     "height": 0.996,
+     "LeftUpLeg": 0.93,
+     "LeftLeg": 1.047,
+     "LeftArm": 0.977,
+     "LeftForeArm": 1.035,
+     "Spine": 0.964,
+     "Spine1": 1.003,
+     "Spine2": 1.019,
+     "Neck": 0.984,
+     "shoulders": 1.005,
+     "hips": 1.021
+    },
+    "dev": 0.07,
+    "worst": "LeftUpLeg",
+    "height": 0.996,
+    "method": "retarget",
+    "cost": 0.054
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.0
+  },
+  {
+   "id": "E06",
+   "role": "follow",
+   "src": "follow1",
+   "method": "retarget",
+   "fig": 1,
+   "rig_fig": 21,
+   "fit": {
+    "ratios": {
+     "height": 0.977,
+     "LeftUpLeg": 1.032,
+     "LeftLeg": 0.979,
+     "LeftArm": 0.992,
+     "LeftForeArm": 0.966,
+     "Spine": 0.925,
+     "Spine1": 0.929,
+     "Spine2": 0.948,
+     "Neck": 0.898,
+     "shoulders": 0.942,
+     "hips": 0.967
+    },
+    "dev": 0.102,
+    "worst": "Neck",
+    "height": 0.977,
+    "method": "retarget",
+    "cost": 0.073
+   },
+   "wrist_err_cm": {
+    "Left": 0.0,
+    "Right": 0.0
+   },
+   "foot_dz_m": 0.001
+  }
+ ],
+ "renders": {
+  "wide_entrance": {
+   "s": 3.5,
+   "hidden": []
+  }
+ },
+ "closeups": {
+  "W06": [
+   "close_W06_a.png",
+   "close_W06_b.png"
+  ]
+ },
+ "total_s": 67.1
+}

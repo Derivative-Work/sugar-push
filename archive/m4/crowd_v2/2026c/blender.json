@@ -1,0 +1,512 @@
+{
+ "view": "2026c",
+ "year": "2026",
+ "frame": 1716,
+ "social_couples": 32,
+ "perimeter_added": 0,
+ "perimeter": [],
+ "build_s": 1.5,
+ "solve_s": 46.0,
+ "crowd_s": 8.9,
+ "extras_s": 6.4,
+ "objects": 1269,
+ "copy_vs_solve_mm": [
+  [
+   "W00",
+   "lead",
+   0.0
+  ],
+  [
+   "W00",
+   "follow",
+   0.0
+  ],
+  [
+   "W01",
+   "lead",
+   0.0
+  ],
+  [
+   "W01",
+   "follow",
+   0.0
+  ],
+  [
+   "W02",
+   "lead",
+   0.001
+  ],
+  [
+   "W02",
+   "follow",
+   0.001
+  ]
+ ],
+ "check": {
+  "closest": [
+   [
+    0.364,
+    "C2:0",
+    "C3:0"
+   ]
+  ],
+  "under_min": []
+ },
+ "dancers": [
+  {
+   "id": "W00",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W00",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W01",
+   "role": "lead",
+   "src": "lead0",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W01",
+   "role": "follow",
+   "src": "follow1",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W02",
+   "role": "lead",
+   "src": "lead4",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W02",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W03",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W03",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W04",
+   "role": "lead",
+   "src": "lead3",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W04",
+   "role": "follow",
+   "src": "follow4",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W05",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W05",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W06",
+   "role": "lead",
+   "src": "lead4",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W06",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W07",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W07",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W08",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W08",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W09",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W09",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W10",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W10",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W11",
+   "role": "lead",
+   "src": "lead0",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W11",
+   "role": "follow",
+   "src": "follow1",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W12",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W12",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "W13",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "W13",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E00",
+   "role": "lead",
+   "src": "lead0",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E00",
+   "role": "follow",
+   "src": "follow1",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E01",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E01",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E02",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E02",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E03",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E03",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E04",
+   "role": "lead",
+   "src": "lead0",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E04",
+   "role": "follow",
+   "src": "follow1",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E05",
+   "role": "lead",
+   "src": "lead4",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E05",
+   "role": "follow",
+   "src": "follow5",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E06",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E06",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E07",
+   "role": "lead",
+   "src": "lead1",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E07",
+   "role": "follow",
+   "src": "follow2",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E08",
+   "role": "lead",
+   "src": "lead0",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E08",
+   "role": "follow",
+   "src": "follow1",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E09",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E09",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E10",
+   "role": "lead",
+   "src": "lead0",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E10",
+   "role": "follow",
+   "src": "follow1",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E11",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E11",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E12",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E12",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "E13",
+   "role": "lead",
+   "src": "lead3",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "E13",
+   "role": "follow",
+   "src": "follow4",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "C0",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "C0",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "C1",
+   "role": "lead",
+   "src": "lead6",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "C1",
+   "role": "follow",
+   "src": "follow0",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "C2",
+   "role": "lead",
+   "src": "lead5",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "C2",
+   "role": "follow",
+   "src": "follow6",
+   "method": "lbs",
+   "fig": 25
+  },
+  {
+   "id": "C3",
+   "role": "lead",
+   "src": "lead3",
+   "method": "lbs",
+   "fig": 36
+  },
+  {
+   "id": "C3",
+   "role": "follow",
+   "src": "follow4",
+   "method": "lbs",
+   "fig": 25
+  }
+ ],
+ "renders": {
+  "wide_entrance": {
+   "s": 3.1,
+   "hidden": []
+  }
+ },
+ "total_s": 66.2
+}

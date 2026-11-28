@@ -863,3 +863,279 @@ A standing check of every route (b) take against the rig, for the Follow and her
     keys at every turn and whip, and fail any take the check flags before review?
 23. **S6.3's dial v2 2025** broke the hold with her stretched arm. Keep it as the arc's 2025 step (drift is wanted
     there), or treat a broken hold as over the line, since the hands are the brief's "the hands don't" motif?
+
+## Packed floor, part A (decisions 43–44; human interventions 25–27)
+
+Stills only, Blender (Eevee), no generation. The 2015 floor packed at one frame of the accepted chorus 1 span, the
+same frame through four of the hall's cameras, then the crowd by year from `wide_entrance` (S1.2's camera). Cast by
+person, not by sex, on every floor but the 2026 clones (the human's "far too heteronormative" note, mid-task).
+
+### What was built
+
+- **`scripts/m4/crowd_layout.py`** (new, numpy): the slots, motion, roles, casting, checks, visibility and occlusion.
+  Writes `renders/m4/crowd/layout.json`.
+- **`blender/m4_crowd.py`** (new): the hall for a view, the class as solved, the crowd, the perimeter, the check on
+  the bodies as built, the renders and the role close-ups.
+- **`scripts/m4/figure_sizes.py`** (new): every library figure's bones at rest. Writes
+  `renders/m4/crowd/figure_sizes.json`, which the casting reads.
+- **`scripts/m4/crowd_sheets.py`** (new): the three review sheets and `renders/m4/crowd/cast_table.md`.
+- **Config:** `config/m4_look.json` `crowd`. **Seeds:** `config/seeds.json` `"m4_crowd": [41]`, and the `_m4` doc
+  extended. Every draw (layout per slot, roles, casting, perimeter) reads it by name.
+
+**The frame: 1716** (bar 23 of chorus 1). At the span's start the rotating follow (follow0) is still walking round at
+x ≈ 3.1, through where the east column goes. From about 1700 every class couple is in its lane.
+
+**The layout** (2015): 39 couples, 78 dancers, the instructor's patch kept clear.
+
+| area | couples |
+|---|---|
+| the class line, as built | 7 |
+| west column (x −3.0 / −5.6 alternating, y −11 to +11.1, 1.7 m apart) | 14 |
+| east column (x +3.0 / +5.6, the same lanes) | 14 |
+| the ends of the centre column (C0, C1 at y −9.2, −10.9; C2, C3 at +11.2, +12.3) | 4 |
+
+- **Motion:** each crowd couple is a class couple's own solved motion, never the main couple's. The source frame is
+  shifted by whole beats on the music's grid (−12 to +9 beats).
+- **Floorcraft:** slots are 3–10° off parallel. 9 of the 32 are turned 180°: rotated, never mirrored. Neighbours
+  within 3.2 m never share a source couple and phase.
+- **Sources:** lead1+follow2 ×8, lead6+follow0 ×7, lead0+follow1 ×6, lead5+follow6 ×5, lead3+follow4 ×3, and
+  lead4+follow5 ×3 (kept for the women leading).
+- **The copies are exact:** a copied rig's bones match the solve's at its source frame within 0.001 mm (3 couples
+  checked per view, `frame_set` against the F-curve read).
+
+**Roles** (`crowd.roles`). Not a man leading a woman on the 2015 floor: 5 of 32 social couples. With the class's
+fig 11 leading a woman, that's 6 of 39 on the floor, one in 6.5.
+
+| floor | slot | pattern | seen in `wide_entrance` | seen in `mezzanine_down` |
+|---|---|---|---|---|
+| 2015 | W06 | woman leading a man | 93%, 12.5 m | 100%, 6.8 m |
+| 2015 | E02 | woman leading a man | 99%, 4.2 m (front right, large) | out of frame |
+| 2015 | W02 | woman leading a woman | 54% (72% in frame), 5.9 m | out of frame |
+| 2015 | W10 | man leading a man | 44%, 19.1 m | 100%, 9.0 m |
+| 2015 | C3 | man leading a man | 63%, 24.8 m (far end) | 13% |
+| 2025 | W06 | woman leading a man | 100%, 12.6 m | 100%, 6.6 m |
+
+- **How the slots were chosen:**
+  - W06: both cameras see it whole and nearest. The mezzanine's frame reaches only y > about −4.5, so no slot in the
+    front rows is in both.
+  - E02: the nearest slot `wide_entrance` sees whole, more than 4 m from W06.
+  - "Seen" is the share of the couple's silhouette inside the frame and not covered by anyone nearer, from the
+    layout's joints.
+- **The source:** women lead on lead4+follow5. Lead4 is the class's woman lead (fig 11), and her rig is the women's
+  skeleton.
+- **The 2025 floor** is cast fresh: different people at the same spots ten years on.
+- **2026 clones:** unchanged, one couple's look on every lead and every follow.
+
+### The casting, and why most of the crowd is retargeted
+
+The coordinator asked to dress mixed-role dancers by m4_stage's transfer onto a rig within about 5%. For a man
+following, no rig is within 5%: the library has two skeleton templates, by sex, with the same 52 bone names.
+
+| bone | men | women |
+|---|---|---|
+| Spine2 | 0.20–0.25 m | 0.13–0.18 m |
+| Neck | 0.046–0.059 m | 0.057–0.075 m |
+| thigh to shin | the shin longer | the thigh longer |
+
+- **On a follow rig** (all women's), a man's chest would be squashed by about 30% and his neck stretched by 40%.
+- **The women's sizes:** the pool's women are mostly 1.82–1.97 m. Only fig 1 (1.66 m) is within 5% of the class
+  follows (1.61–1.70 m). In the first renders every other woman following was squeezed to the follow rig's size.
+
+**The fix: `Retarget` in `blender/m4_crowd.py`.** The person's own rig and meshes (a local copy, arms corrected as in
+the dance) are posed from the copied rig:
+- **Rotation:** each bone takes the copy's rotation from rest, in armature space, applied to its own rest.
+- **Height:** the hips' height is scaled by the hips' rest height. Then the body is moved so its lowest foot point
+  matches the copy's (within 0.9 cm).
+- **Wrists:** each wrist is brought to the copy's wrist by a two-bone solve at the shoulder and elbow, the hand
+  keeping its angle to the forearm. The joined hands meet where the solve put them.
+
+**Results:**
+- **Wrists:** 120 of the 124 retargeted wrists on 2015 are within 0.74 cm of the copy's, and all 12 on 2025.
+  Four are further, where the build is far from the rig's:
+  - E04's follow (fig 43, 0.90× the rig): her right arm is 4.6 cm short of the hold.
+  - E12's lead (fig 6, 2.21 m, 1.29×): 4.1 cm.
+  - W11's lead (fig 6, 1.22×): 2.5 cm and 2.0 cm.
+- **The transfer** stays where a person fits a same-sex rig within 5% (`roles.lbs_tol`): 2 of 64 dancers on 2015,
+  none of the 6 on 2025. The other 62 are retargeted. No mesh is stretched more than 5%.
+- **Casting rules:**
+  - by sex per role;
+  - the least-used person first, then the closest fit (the transfer's bone deviation, else the height);
+  - anyone in a mixed role within 5% of the rig's height (`roles.height_tol`);
+  - repeats at least 6 m apart and re-tinted;
+  - men at most 3 times. The pool has 9 women and 12 men, and the floor needs 31 women, so women go up to 4 times
+    (figs 1, 7, 43 and 45).
+
+**The mixed-role dancers** (h is the person's height over the rig's; every one of them retargeted):
+
+| slot | lead | follow |
+|---|---|---|
+| 2015 W06 WM | fig 45 (F) on lead4 (fig 11 F), h 1.035 | fig 4 (M) on follow5 (fig 27 F), h 1.046 |
+| 2015 E02 WM | fig 47 (F) on lead4 (fig 11 F), h 1.012 | fig 0 (M) on follow5 (fig 27 F), h 1.017 |
+| 2015 W02 WW | fig 5 (F) on lead4 (fig 11 F), h 1.041 | fig 1 (F) on follow5 (fig 27 F), h 1.007 (transfer) |
+| 2015 W10 MM | fig 2 (M) on lead1 (fig 20 M), h 1.044 | fig 10 (M) on follow2 (fig 9 F), h 0.996 |
+| 2015 C3 MM | fig 42 (M) on lead3 (fig 18 M), h 0.999 | fig 8 (M) on follow4 (fig 37 F), h 0.988 |
+| 2025 W06 WM | fig 47 (F) on lead4 (fig 11 F), h 1.012 | fig 10 (M) on follow5 (fig 27 F), h 1.008 |
+
+The full casting table is `renders/m4/crowd/cast_table.md`, below: every couple's lead and follow, figure, sex, rig,
+height ratio, worst bone ratio and dressing.
+
+**By eye at close range** (`review/m4_crowd_roles.jpg`: two three-quarter views each, so each dancer's front is seen
+once, rendered one stop brighter than the year's look):
+- No stretching of shoulders, hips, chest or clothes on any of the six couples. These are their own skeletons.
+- The holds meet.
+- W06's woman leads a turn, her arm up and the man under it.
+- E02 and the 2025 W06 read as a woman leading at a glance.
+- W02's lead (fig 5, her hair pulled back) can read as a man from her front. Her other side shows the ponytail.
+
+### The perimeter (`crowd.perimeter`)
+
+- **2015:** 32 more people.
+  - 24 at free table seats (seated_play or seated_phone);
+  - 4 waiting at the floor's edge, 2 at the bar and 2 at the mezzanine rail (stand or phone).
+  - At least one of each kind of spot. The first render's random draw left the bar empty.
+- **2025:** 13 (9, 2, 1, 1). **2026, 2026 clones:** none added.
+- **The hall's own 7 scale people stay.** Fig 44 (Lead 2's figure) at table S1 is swapped for fig 47 in this test
+  only, the M5 item from human interventions 23.
+- **Repeats:** a figure is in the frame at most 4 times, floor and perimeter together (`perimeter.max_total`), and
+  never within 6 m of its own floor copies. A spot stays empty rather than go past that.
+
+### The check, on the bodies as built
+
+The check runs on the rigs' bones at frame 1716, in Blender: the class, the instructor and the crowd, with the
+retargeted dancers on their own skeletons. It uses the torso, head and limb capsules from `crowd_layout.py`.
+
+- **2015:** 0 pairs across couples under 2 cm. The closest is 35.9 cm (C2's lead to C3's lead, the two north-end
+  centre lanes). Every other pair is over 50 cm.
+- **2025:** nothing within 50 cm.
+- **2026 clones:** closest 36.4 cm.
+- **The layout check** (the source joints) agrees: 36.4 cm.
+
+### The crowd and the M4 shot cameras
+
+Occlusion is computed over each shot's window from the layout's joints, with the crowd carried onto the window by
+whole beats.
+
+| camera | main couple hidden by the crowd and class (mean / worst / frames over 10%) | crowd dancers in frame (mean / max) | nearest crowd dancer | crew's space (1 m) |
+|---|---|---|---|---|
+| S2.2 | 0% / 0% / 0 of 105 | 9.8 / 13 | 6.7 m | no crowd dancer |
+| S6.3 | 0% / 0% / 0 of 81 | 13.4 / 14 | 7.4 m | none |
+| S8.4 | 0% / 0% / 0 of 129 | 15.5 / 17 | 6.1 m | E03's follow (hidden from it) |
+| slot_mid | (still) | | | W07, both dancers, hidden in its render |
+
+- The crowd is all behind the main couple from these cameras, so the retargeted dancers' heights don't change the
+  0%.
+- The crew-space list also names class dancers the shot cameras pass within 1 m of at frame 1716. The S2.2 path
+  passes the main lead, and S8.4's passes the lane-1 couple. Those are the shots' own staging, not the crowd's.
+
+### Commands, timings, memory
+
+- `blender -b --factory-startup --python scripts/m4/figure_sizes.py`: 2.9 s, 1.1 GB.
+- `.venv/bin/python -I scripts/m4/crowd_layout.py --report`: 1.4 s. Run twice, the layout reproduces exactly.
+- The renders, one Blender process per view, run in parallel:
+  - `OMP_NUM_THREADS=2 blender -b --factory-startup -t 4 --python blender/m4_crowd.py -- --view 2015 --cams wide_entrance,mezzanine_down,overhead,slot_mid --closeups`
+  - `... --view 2025 --cams wide_entrance --closeups`
+  - `... --view 2026 --cams wide_entrance`
+  - `... --view 2026c --cams wide_entrance`
+- `.venv/bin/python -I scripts/m4/crowd_sheets.py`, then `scripts/manifest.sh`.
+
+**Per 2015 process:**
+- build 1.5 s;
+- the dance solve 46 s (the same solve as the shots);
+- the crowd 18 s (copies, transfer and retarget);
+- the perimeter 11 s;
+- the renders 2–4 s each (1280 × 704, 32 samples);
+- the ten close-ups 10 s;
+- about 100 s in all.
+
+2025 and 2026 clones take about 67 s each, 2026 52 s.
+
+**Peak resident memory:** 2015 4.5 GB (4.9 GB with the transfer-only dressing), 2025 3.5 GB, 2026 clones 2.9 GB,
+2026 2.7 GB. One 2015 process was measured alone first. Three run in parallel left at least 26.6 GB available of
+38 GB. The GPU was checked free (`nvidia-smi`) before each run.
+
+### Outputs
+
+- `review/m4_crowd.jpg`: 2015 packed through `wide_entrance`, `mezzanine_down`, `overhead` and `slot_mid`.
+- `review/m4_crowd_years.jpg`: 2015, 2025, 2026 and the 2026 clones, from `wide_entrance`.
+- `review/m4_crowd_roles.jpg`: the couples that aren't a man leading a woman, ringed on the 2015 and 2025 wides,
+  then close.
+- `renders/m4/crowd/<view>/`:
+  - `<camera>.png` and `close_<slot>_{a,b}.png`;
+  - `blender.json` (timings, the perimeter, every dancer's dressing, wrist and foot errors, the check and the copy
+    check);
+  - `joints.json` (every body's points at 1716).
+- `renders/m4/crowd/layout.json`, `figure_sizes.json`, `cast_table.md`, and the `render_*.log` and `mem_*.log` files.
+- `archive/m4/crowd_v1` (transfer-only dressing, first casting), `crowd_v2` (the first roles: E05 and E06 as the
+  women-led slots), `crowd_v3` (before the perimeter's bar fix).
+
+### For `ai_changes`
+
+None: no generator ran in part A.
+
+### Deviations from the brief (for `decisions`)
+
+1. **Dressing:** most of the crowd is retargeted onto the person's own skeleton (62 of 64 dancers), not dressed by
+   m4_stage's transfer. A man can't wear a woman's rig, and the pool's women don't fit the class follows' rigs within
+   5%.
+2. **Women up to 4 times on the 2015 floor** (the brief's 2–3). The pool has 9 women and the floor needs 31.
+3. **The 2025 few are cast afresh,** not 2015's people.
+
+### Open questions (packed floor)
+
+24. **The crowd's dressing.** Keep the retarget as the crowd's way of wearing people? Every body is then its own
+    height and build, and the hall gets tall women (to 1.97 m) where the transfer had squeezed them to 1.6 m.
+25. **The library's outfits repeat across figures.** Several women share the green-striped top, and the tints only
+    vary repeats of the same figure. Tint by outfit as well?
+26. **Builds far from the rig:** the retarget keeps everyone's own height, so a 2.21 m man (fig 6) and a 1.53 m
+    woman (figs 7, 43) are on rigs made for 1.72–1.81 m and 1.65–1.70 m. Their holds miss by 2–5 cm (above). Cap
+    every dancer's height at 15% of the rig's, as the mixed roles are capped at 5%?
+27. **Women 4 times each:** accept with tints, or let the recast-out fig 19 into the crowd (she's on the perimeter
+    now)?
+28. **The 2026 clones are still by transfer** (unchanged, as asked). In the three women-led slots and the class's
+    lane 4 that puts clone lead 36 on fig 11's women's skeleton (the chest squash, at a distance). Retarget the
+    clones to one body as well, which is more uniform and more uncanny, or keep the varied builds?
+29. **S1.2's woman-led couples:** E02 is large at the front right and W06 small in the middle. If the human wants
+    one central, C0 (front centre, 3.6 m, 88% seen) is the next slot.
+30. **Part B, S8.4:** its camera passes within 1 m of E03's follow. Move E03 or keep it hidden in that shot?
+31. **The swapped scale person** (fig 47 at table S1) is also in the crowd, so fig 47 shows 4 times in 2015. Use a
+    recast-out man (fig 46) there instead?
+
+### The casting table (`renders/m4/crowd/cast_table.md`)
+
+| floor | couple | roles | lead: fig (sex) on rig (sex), height, worst bone, dressing | follow: fig (sex) on rig (sex), height, worst bone, dressing | source |
+|---|---|---|---|---|---|
+| 2015 | W00 | MW | 12 (M) on 20 (M), h 1.062, LeftLeg 1.11, retarget | 45 (F) on 9 (F), h 1.117, LeftUpLeg 1.27, retarget | lead1+follow2 @ 1896 |
+| 2015 | W01 | MW | 8 (M) on 24 (M), h 0.883, LeftUpLeg 0.85, retarget | 47 (F) on 21 (F), h 1.072, LeftUpLeg 1.13, retarget | lead0+follow1 @ 1497 |
+| 2015 | W02 | WW | 5 (F) on 11 (F), h 1.041, Neck 1.07, retarget | 1 (F) on 27 (F), h 1.007, Spine1 0.96, lbs | lead4+follow5 @ 1536 |
+| 2015 | W03 | MW | 40 (M) on 20 (M), h 0.953, LeftUpLeg 0.85, retarget | 7 (F) on 9 (F), h 0.915, Neck 0.84, retarget | lead1+follow2 @ 1736 |
+| 2015 | W04 | MW | 28 (M) on 18 (M), h 1.008, LeftUpLeg 0.94, retarget | 39 (F) on 37 (F), h 1.198, LeftUpLeg 1.36, retarget | lead3+follow4 @ 1776 |
+| 2015 | W05 | MW | 22 (M) on 20 (M), h 0.952, LeftUpLeg 0.85, retarget | 43 (F) on 9 (F), h 0.915, Neck 0.86, retarget | lead1+follow2 @ 1876 |
+| 2015 | W06 | WM | 45 (F) on 11 (F), h 1.035, LeftUpLeg 1.09, retarget | 4 (M) on 27 (F), h 1.046, Spine2 1.53, retarget | lead4+follow5 @ 1776 |
+| 2015 | W07 | MW | 42 (M) on 32 (M), h 1.021, LeftLeg 1.11, retarget | 33 (F) on 3 (F), h 1.221, LeftUpLeg 1.37, retarget | lead6+follow0 @ 1776 |
+| 2015 | W08 | MW | 30 (M) on 16 (M), h 1.038, LeftForeArm 1.11, retarget | 5 (F) on 15 (F), h 1.116, Spine1 1.20, retarget | lead5+follow6 @ 1896 |
+| 2015 | W09 | MW | 0 (M) on 16 (M), h 1.002, Neck 1.06, retarget | 23 (F) on 15 (F), h 1.117, LeftUpLeg 1.19, retarget | lead5+follow6 @ 1756 |
+| 2015 | W10 | MM | 2 (M) on 20 (M), h 1.044, hips 1.07, retarget | 10 (M) on 9 (F), h 0.996, Spine2 1.42, retarget | lead1+follow2 @ 1836 |
+| 2015 | W11 | MW | 6 (M) on 24 (M), h 1.223, LeftUpLeg 1.31, retarget | 1 (F) on 21 (F), h 0.977, Neck 0.90, retarget | lead0+follow1 @ 1616 |
+| 2015 | W12 | MW | 22 (M) on 32 (M), h 1.047, LeftLeg 1.12, retarget | 39 (F) on 3 (F), h 1.197, LeftUpLeg 1.36, retarget | lead6+follow0 @ 1716 |
+| 2015 | W13 | MW | 12 (M) on 20 (M), h 1.062, LeftLeg 1.11, retarget | 7 (F) on 9 (F), h 0.915, Neck 0.84, retarget | lead1+follow2 @ 1497 |
+| 2015 | E00 | MW | 40 (M) on 24 (M), h 0.996, LeftUpLeg 0.93, retarget | 45 (F) on 21 (F), h 1.096, LeftUpLeg 1.23, retarget | lead0+follow1 @ 1536 |
+| 2015 | E01 | MW | 2 (M) on 20 (M), h 1.044, hips 1.07, retarget | 1 (F) on 9 (F), h 0.995, Neck 0.91, retarget | lead1+follow2 @ 1776 |
+| 2015 | E02 | WM | 47 (F) on 11 (F), h 1.012, Spine 1.06, retarget | 0 (M) on 27 (F), h 1.017, Spine2 1.48, retarget | lead4+follow5 @ 1876 |
+| 2015 | E03 | MW | 10 (M) on 16 (M), h 0.993, LeftUpLeg 0.98, lbs | 39 (F) on 15 (F), h 1.151, Spine 1.25, retarget | lead5+follow6 @ 1636 |
+| 2015 | E04 | MW | 28 (M) on 24 (M), h 0.979, LeftUpLeg 0.90, retarget | 43 (F) on 21 (F), h 0.899, Spine 0.82, retarget | lead0+follow1 @ 1896 |
+| 2015 | E05 | MW | 2 (M) on 20 (M), h 1.044, hips 1.07, retarget | 45 (F) on 9 (F), h 1.117, LeftUpLeg 1.27, retarget | lead1+follow2 @ 1796 |
+| 2015 | E06 | MW | 12 (M) on 16 (M), h 1.197, LeftUpLeg 1.32, retarget | 33 (F) on 15 (F), h 1.174, Neck 1.24, retarget | lead5+follow6 @ 1477 |
+| 2015 | E07 | MW | 22 (M) on 20 (M), h 0.952, LeftUpLeg 0.85, retarget | 5 (F) on 9 (F), h 1.123, LeftUpLeg 1.22, retarget | lead1+follow2 @ 1716 |
+| 2015 | E08 | MW | 42 (M) on 24 (M), h 0.971, LeftUpLeg 0.87, retarget | 23 (F) on 21 (F), h 1.104, LeftUpLeg 1.25, retarget | lead0+follow1 @ 1517 |
+| 2015 | E09 | MW | 4 (M) on 32 (M), h 1.006, LeftLeg 1.11, retarget | 7 (F) on 3 (F), h 0.946, Neck 0.92, retarget | lead6+follow0 @ 1856 |
+| 2015 | E10 | MW | 40 (M) on 24 (M), h 0.996, LeftUpLeg 0.93, retarget | 47 (F) on 21 (F), h 1.072, LeftUpLeg 1.13, retarget | lead0+follow1 @ 1736 |
+| 2015 | E11 | MW | 28 (M) on 32 (M), h 1.030, LeftLeg 1.11, retarget | 1 (F) on 3 (F), h 1.029, LeftUpLeg 1.10, retarget | lead6+follow0 @ 1776 |
+| 2015 | E12 | MW | 6 (M) on 32 (M), h 1.286, LeftUpLeg 1.39, retarget | 43 (F) on 3 (F), h 0.946, Spine 0.89, retarget | lead6+follow0 @ 1716 |
+| 2015 | E13 | MW | 0 (M) on 18 (M), h 0.956, LeftUpLeg 0.92, retarget | 7 (F) on 37 (F), h 0.946, Spine 0.91, retarget | lead3+follow4 @ 1736 |
+| 2015 | C0 | MW | 4 (M) on 32 (M), h 1.006, LeftLeg 1.11, retarget | 33 (F) on 3 (F), h 1.221, LeftUpLeg 1.37, retarget | lead6+follow0 @ 1716 |
+| 2015 | C1 | MW | 30 (M) on 32 (M), h 1.013, LeftLeg 1.10, retarget | 43 (F) on 3 (F), h 0.946, Spine 0.89, retarget | lead6+follow0 @ 1876 |
+| 2015 | C2 | MW | 30 (M) on 16 (M), h 1.038, LeftForeArm 1.11, retarget | 23 (F) on 15 (F), h 1.117, LeftUpLeg 1.19, retarget | lead5+follow6 @ 1576 |
+| 2015 | C3 | MM | 42 (M) on 18 (M), h 0.999, LeftUpLeg 0.91, retarget | 8 (M) on 37 (F), h 0.988, Spine2 1.41, retarget | lead3+follow4 @ 1596 |
+| 2025 | W06 | WM | 47 (F) on 11 (F), h 1.012, Spine 1.06, retarget | 10 (M) on 27 (F), h 1.008, Spine2 1.48, retarget | lead4+follow5 @ 1796 |
+| 2025 | W08 | MW | 0 (M) on 16 (M), h 1.002, Neck 1.06, retarget | 43 (F) on 15 (F), h 0.910, LeftUpLeg 0.84, retarget | lead5+follow6 @ 1636 |
+| 2025 | E06 | MW | 40 (M) on 24 (M), h 0.996, LeftUpLeg 0.93, retarget | 1 (F) on 21 (F), h 0.977, Neck 0.90, retarget | lead0+follow1 @ 1716 |
