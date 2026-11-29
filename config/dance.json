@@ -19,9 +19,20 @@
  "rotate_direction": -1,
  "dance_start_bar": 5,
  "_dance_start_bar": "the dancers' first count 1 (10.73 s) after the instructor's '5, 6, 7, 8' (decisions 6)",
- "main_restart_beat": 60,
- "_main_restart_beat": "after the first rotation the Follow and Lead 2 start on beat 60 (bar 16.1, count 5): a tuck turn into a left side pass fills the 12 counts to the chorus, so chorus 1's count 1 is a sugar push's count 1",
+ "horizon_beat": 172,
+ "_horizon_beat": "the plan is built for patterns starting up to this beat + 8 and simulated a beat and a second past that (rounds 1 to 24: bar 31.1, beat 120). Every span's solve builds the plan to at least its own end + 4 beats, and the spans share one plan (and one footwork cache) only if this is at least the last span's end + 4: round 25's last span ends at chorus 2's 168, so 172, built to 180",
+ "main_restart_beat": [60, 156],
+ "_main_restart_beat": "per rotation (round 25): after the first rotation the Follow and Lead 2 start on beat 60 (bar 16.1, count 5): a tuck turn into a left side pass fills the 12 counts to the chorus, so chorus 1's count 1 is a sugar push's count 1; after the second (released at 150) the Follow and Partner 3 start on 156 (bar 40.1), the same 12 counts to chorus 2 (config/m5_sequence.json). The class starts class_start_offsets after it, drawn per rotation",
+ "walk_off": {
+  "_doc": "verse 2's walk off the floor and back (the plan's walk_off, 127-142; round 25): from her anchor at the slot's end, x mirrored to the end she is at (world metres), out to the floor's edge between the side column's slots at y -4.2 and -2.5 (along y about -3.3, config/m5_sequence.json floorcraft) in half the beats, the feet together there turned a quarter toward the side she turns round to, and back to her anchor in the rest, every step on the beat",
+  "out": [[2.7, -3.15], [6.2, -3.3]],
+  "back": [[2.7, -3.45]]
+ },
  "sequence": {
+  "plan": "config/m5_sequence.json",
+  "plan_from_beat": 96,
+  "_plan": "from plan_from_beat on, every couple's patterns and the other items (holds, waits, the settle, the walk off) come from the whole-song plan (decisions 71), not from main_seg1's tail, main_fill or the class's draws; the patterns that start before it are the rig's own, kept whole, and the plan joins where the last ends (round 25). plan_standins: a pattern the rig doesn't have yet, danced as another (the held sugar push from 168 is past this round's span)",
+  "plan_standins": {"SPH": "SP"},
   "_doc": "Patterns (dance_steps.PATTERNS): SP sugar push, LSP left side pass, UAP underarm pass, TUCK tuck turn (6 counts); WHIP basic whip, XSP extended sugar push, XLSP extended side pass, SPIN sugar push into a free spin (8 counts). main_seg<k>: the main couple's patterns in segment k (0 before the first rotation, after a 'starter' of in-place weight changes; 1 between the first and second), filled with main_fill to the next rotation. The class draws its own from class_patterns (stream m3_dance_class_lane<i>_seg<k>), phrase-aware (8-count patterns on a phrase's 1), with an even number of passes before a rotation. class_start_offsets: beats after main_restart_beat that the other couples start on after a rotation (stream m3_dance_restart_<k>).",
   "starter": 4,
   "main_seg0": ["UAP", "SP", "XLSP", "WHIP", "TUCK"],
@@ -127,7 +138,11 @@
   "_doc": "bar.beat; an integer end bar runs to the next bar's 1",
   "verse1": ["5.1", "14.3"],
   "rotation1": ["14.3", "19.1"],
-  "chorus1": [19, 24]
+  "chorus1": [19, 24],
+  "chorus1_tail": [25, 30],
+  "verse2": ["31.1", "38.3"],
+  "rotation2": ["38.3", "43.1"],
+  "_new": "round 25, from config/m5_sequence.json (decisions 71): chorus 1's tail (beats 96-120: the hold, the two whips at 99 and 107, the side pass at 115), verse 2 (120-150: the push at 121, her walk off the floor and back 127-142, the push at 144) and rotation 2 with the 12 counts to chorus 2 (150-168: Partner 3, the tuck turn at 156, the side pass at 162)"
  },
  "render": {
   "preview_size": [640, 360],

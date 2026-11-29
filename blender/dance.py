@@ -11,12 +11,14 @@ API (for the lead agent, to put the dancers into the ballroom without resetting 
   each person's rig and role, the Follow's and her partner's track per frame (for cameras), the check numbers and
   the joints per frame (for pose guides). Frames are song frames at 30 fps (frame = round(seconds x 30); world.json
   "time"); the scene's frame range is widened to cover them, nothing else in the scene is touched. Any frame can be
-  solved alone: the physics runs once per call over the whole plan (to bar 31 plus two bars, whatever the span), so
-  the same frame comes out the same from any span (deterministic: config/seeds.json through named streams).
+  solved alone: the physics runs once per call over the whole plan (to config "horizon_beat" plus two bars, whatever
+  the span; bar 31 to round 24), so the same frame comes out the same from any span (deterministic: config/seeds.json
+  through named streams).
 
 CLI (a plain floor with the lane marks, the cameras, previews, guides, checks):
     blender -b --factory-startup --python blender/dance.py -- --span chorus1 [--what solve,preview,guides,stills]
-  --span: a name in config/dance.json "spans" (verse1, rotation1, chorus1) or "bar_a:bar_b".
+  --span: a name in config/dance.json "spans" (verse1, rotation1, chorus1; from round 25 chorus1_tail, verse2,
+  rotation2, from the whole-song plan) or "bar_a:bar_b".
   Writes renders/m3/dance/<span>/: preview frames per camera, guides/<kind>/ (depth PNGs; pose joints and camera
   as npz for blender/dance_post.py, which draws the OpenPose skeletons, makes the MP4s, the contact sheets and the
   plots), checks.json (with, since the third round, "signals": every lead signal against the follow's response,
@@ -142,8 +144,12 @@ WHIP_J_DRAW = (1.57, 2.42, 2.6, 3.6)   # and when: in from, in by, out from, out
 # hold, smaller alone (0.20) read at 1.83. Round 23: "lead/follow@beat" for one whip; with her way out changed, verse 1's
 # whips at 40 (Lead 1) and 34 (Lead 5) and chorus 1's at 88 read 0.45 to 0.5 ahead, her curve late there; later alone their
 # held hands went 1.34 to 1.58 m/s, smaller alone (0.25) never read)
-WHIP_J_DRAW_M_PAIR = {"lead1/follow2": 0.23, "lead1/follow1@40": 0.25, "lead5/follow5@34": 0.28, "lead3/follow4@88": 0.28}
-WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2": 0.09, "lead1/follow1@40": 0.06, "lead5/follow5@34": 0.04, "lead3/follow4@88": 0.04}
+WHIP_J_DRAW_M_PAIR = {"lead1/follow2@72": 0.23, "lead1/follow1@40": 0.25, "lead5/follow5@34": 0.28, "lead3/follow4@88": 0.28}
+WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2@72": 0.09, "lead1/follow1@40": 0.06, "lead5/follow5@34": 0.04, "lead3/follow4@88": 0.04,
+                          "lead2/follow3@99": 0.05, "lead2/follow3@107": 0.05}
+# (round 25: Lead 1 with follow2's draw by "@72", their whip in chorus 1, not their whip at 142 in verse 2, whose draw it kept
+# under 5 cm, never readable; Lead 2's two whips in chorus 1's tail, after the held anchor and after a whip, drawn 0.05 count
+# later: read 0.40 and 0.45 beat ahead of her curve, now 0.30 and 0.35, still before his turn)
 WHIP_J_DRAW_CARRY = 0.0       # and carried with this share of his centre of mass's move across the slot (round 21)
 WHIP_J_DRAW_COM = 0.0         # the joined hands across the slot against his centre of mass, by this share of his sway (round 21)
 WHIP_J_DRAW_FIT = 0.12        # his draw up to this much sooner (counts) where her path curves sooner than WHIP_J_CURVE_REF
@@ -3543,8 +3549,14 @@ def cameras(fl, cfg, world):
         mats["side"].append(Matrix.LocRotScale(Vector(side.location), side.rotation_euler, None))
     hidden = []
     if S["clear_foreground"]:
-        # anyone who comes between the camera and the main lane, near the camera's line of sight
+        # anyone who comes between the camera and the main lane, near the camera's line of sight (but the main couple
+        # itself: her walk off the floor in verse 2 passes on the camera's side of her lane; round 25)
+        P_ = fl.plan
+        mains_ = {P_.main_follow} | {nm for nm, tr_ in P_.tracks.items() if tr_.role == "lead" and any(
+            P_.partner_at(P_.main_follow, f_ / fl.fps) == nm for f_ in fr[::15])}
         for name, d in fl.dancers.items():
+            if name in mains_:
+                continue
             for i in range(0, len(fr), 5):
                 p = d.track.pelvis(fr[i] / fl.fps)
                 if cam_y - 0.5 < p[1] < y_main - 0.9 and abs(p[0] - cx[i]) < 2.5:
@@ -3576,10 +3588,21 @@ def cameras(fl, cfg, world):
 
 def render_settings(size, samples):
     sc = bpy.context.scene
-    sc.render.engine = "BLENDER_EEVEE"
     sc.render.resolution_x, sc.render.resolution_y = size
     sc.render.resolution_percentage = 100
     sc.render.fps = 30
+    if os.environ.get("DANCE_ENGINE", "eevee") == "workbench":
+        # (a review look when another job holds the GPU's memory: solid shading in the materials' colours, a fraction of
+        # Eevee's memory and time; round 25. Not for the depth guide)
+        sc.render.engine = "BLENDER_WORKBENCH"
+        sh = sc.display.shading
+        sh.light, sh.color_type, sh.show_shadows, sh.show_cavity = "STUDIO", "TEXTURE", True, False
+        sc.display.render_aa = "8"
+        sc.view_settings.view_transform = "Standard"
+        sc.render.image_settings.file_format = "PNG"
+        sc.render.film_transparent = False
+        return
+    sc.render.engine = "BLENDER_EEVEE"
     sc.eevee.taa_render_samples = samples
     sc.eevee.use_shadows = True
     sc.eevee.use_raytracing = False

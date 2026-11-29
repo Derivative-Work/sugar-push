@@ -239,7 +239,11 @@ def audit(P, t0=None, t1=None, follows=None):
             # under 0.15: her anchor settling is not her walk)
             t_rel = _first(ts, (w < 0.9) & (ts > ta - 1.0))
             sp = np.linalg.norm(tr.Vs.many(ts), axis=1)
-            t_walk = _onset(ts, sp, 0.3, ta - 0.4, ta + 1.4, 0.15)
+            # (searched from her slowest point about the walk's start: her anchor still settling past 0.3 m/s at 0.4 s
+            # before it read as her walk starting 1.42 beats before the hands opened; round 25. Every round 24 reading
+            # is the same either way)
+            m_ = (ts >= ta - 0.6) & (ts <= ta + 0.4)
+            t_walk = _onset(ts, sp, 0.3, float(ts[m_][np.argmin(sp[m_])]), ta + 1.4, 0.15)
             if t_rel is not None and t_walk is not None:
                 rows.append({"pattern": "rotation", "b0": None, "lead": None, "follow": name,
                              "pair": "release → walk", "signal_count": None, "response_count": None,

@@ -13240,3 +13240,463 @@ bash scripts/manifest.sh
   the lever sheet and my crops as evidence, labelled a test.
 - **Taken:** the check v2, and desc2 as standing practice. Route (b) is not yet cleared for M5's class shots; lead4's
   test is next.
+
+## 67. 2026-11-29 — M5: the dance rig, twenty-fifth round: the rig reads the whole-song plan through beat 167 (the whips with the whispers, her walk off the floor and back, rotation 2 to Partner 3, the tuck turn at 156), beats 16–93 round 24's to the bit, the new span's misses to round 26 (built by a subagent, reviewed by the agent; decisions 71, 73; Blender 5.2.5, workbench)
+
+Part 1 of the whole-song extension (decisions 71): the rig solved from the accepted bars 5–24 on through rotation 2 and the 12
+counts to chorus 2, from the whole-song plan (`config/m5_sequence.json`), stopping at chorus 2's held sugar push (beat 168),
+which waits on the human (decisions 71, questions 13 and 14). The coordinator's order:
+- A, the build's horizon extended with beats 16–95's joints unchanged against round 24 (`renders/m3/dance_round24/`);
+- B, every couple's sequence from beat 96 read from the plan, the rig's own patterns that start before 96 kept whole;
+- C, `main_restart_beat` per rotation, so rotation 2 keeps the class's restart offsets;
+- D, beats 96–167 as planned: chorus 1's tail (the hold, the whips at 99 and 107 with the whispers in their closed holds, the
+  side pass at 115), verse 2 (the push at 121, her walk off the floor and back, the push at 144), rotation 2 to Partner 3 with
+  the tuck turn at 156 and the side pass at 162, and the class's lanes as planned;
+- E, the whip entry after a tuck turn as a pattern change for every couple (decisions 73, question 87), on the new span only;
+- F, only if time allowed, the third dancer (S5.1).
+The standing rules were round 24's: timing gives way to geometry and safety (human interventions 33, decisions 68), the lead's
+cue readable a count early, hands about 1 m/s and never over 1.3, each move judged by its defining geometry, and nothing worse
+than round 24 on any standing check. The round was time-boxed to about four hours (21:57 to about 01:57), with trials side by
+side, each its own copy of the code and config with its own output root (`scratch/m3_dance/r25/`).
+
+**Where it landed** (round 24's accepted span against the new span, every standing check; the full table is under G):
+- **A, met.** With the build's horizon extended over rotation 2 (trial H1: to 162; the final 172, built to 180) and nothing else
+  changed, beats 16–95's joints are round 24's to the bit (verse 1, rotation 1 and chorus 1, all 15 people: largest difference
+  0.000000 m), once a follow's walk and settle in rotation 2 draw their jitter from streams of their own: on her own stream they
+  had moved every follow's steps from 10.8 s on, by up to 40 ms. With the plan read from 96 (B), the same holds up to beat 93.3;
+  chorus 1's last 2.6 beats then lead into what the plan dances next instead of round 24's own whip and tuck turn (the main
+  couple's feet up to 25 cm and her hand 15 cm at the last frame, lane 3's arms up to 10 cm; question 89).
+- **B, met.** From 96 every couple's sequence is the plan's, joined where the rig's own patterns before 96 end, the plan not
+  edited; the held sugar push at 168 (past the span) is built as a stand-in push.
+- **C, met.** `main_restart_beat` per rotation: the Follow and Partner 3 restart on 156, lanes 0, 3 and 5 on 159, lanes 2 and 4
+  on 156, as the plan has them.
+- **D, met for the main couple, with small misses in the class.** Both whispers sit in their whips' closed holds; the whips at
+  99 and 107 enter as the J with her feet uncrossed (whip_entry 2 of 2 once his draw is 0.05 count later); her hands open by
+  126.55 and she walks off 0.46 beat later, 5.3 m out and 5.5 back on the beat, Lead 2 marking time and watching her; rotation
+  2's walks start 0.45 to 0.47 beat after the hands open; the tuck turn at 156 is on round 15's timing with its legs apart and
+  arms clear. Against round 24's levels (G): no hand over 1.3 m/s (round 24: 2/1/1), held hands 1.29 m/s (1.33), no arm in an
+  arm, whip_entry 5 of 5 (9 of 10), her legs through in the tuck turns 0, the shoulder gate 32 arm-frames (66). **Unmet**, with
+  their numbers in G: her feet crossed into one class whip's hold (lane 5's at 159, 2 frames, 4 cm: round 24's count, a new
+  whip); own legs through, the leads' side passes 6 → 10 frames (2.6 cm), one frame in a class whip (142, 2.5 cm), the extended
+  side pass 2 → 3 frames (4.4 cm); a partner's foot on her way out of a whip (159, 1 frame, 1.7 cm); two hand jumps (Lead 1 at
+  142, 4.3 cm); the pelvis drops of the class's tuck turn at 156 (follow4, 7.1 cm; round 24: 5.8), side passes (9.0; 6.6) and
+  underarm pass (6.6; 5.7); the whips' anchor median 4.3 → 6.8 cm (its deepest 8.1 → 7.0); two class extended sugar pushes'
+  "send" at −0.025 and −0.012 beat; in the main couple's whip at 107 (straight from the whip at 99) her pelvis 3.5 cm down at 2
+  (the accepted whips' most: 2.4); the main couple's side pass at 162 with its carried cue on the same frame as her travel
+  (margin 0.00, question 92).
+- **E, a rule found, applied to nothing yet.** No whip in the plan from 96 follows a tuck turn. On the plan's three (32, 34 and
+  72, all accepted), her step of 2 7 cm to her left after a tuck turn with a lead 15 cm or more taller (trial T5c) uncrosses 72
+  and keeps 32 and 34 clear, at one cost at 72 (her head 9.3 cm down on her way out, round 15 + 1: 8.5). It is in the code from
+  96; 72 keeps round 24's piece, as applying it there moves the accepted span (question 90).
+- **F, not done.** The third dancer's track was tried from the Follow's solved motion: the plan's offset in her frame can't hold
+  through her turn into the walk off (it passes through her by 12 cm), and he has no body in the rig yet (question 94).
+- **The renders are workbench's** (solid shading with the textures; no depth guides): another agent's ComfyUI held 19 to 31 GB
+  of the GPU until 23:28 and loaded again at 23:47 (question 96).
+
+**A. The horizon extended, beats 16–95 unchanged.** *What the horizon was:* the plan was built for patterns starting up to bar
+31.1 (beat 120) + 8 beats, whatever the span (`Plan.__init__`), so rotation 2 (released at 150) was never built. It is now the
+config's `horizon_beat`: 172, so the plan is built for patterns starting up to 180 and simulated to a second past 181. It is 172
+and not 162 because each span's solve builds the plan to at least its own end + 4 beats (`Floor`), and the spans share one plan
+and one footwork cache only if the horizon covers the last span's: rotation 2's span ends on 168. (Trial H1 ran at 162, before
+the new spans were in the config.)
+
+*What moved, and the fix.* With the horizon at 162 and nothing else changed, a plan built without its footwork settle
+(`r25/presim.py`, 8 s, against round 24's code from `git archive HEAD`) had every body's simulated path identical to round 24's
+up to beat 96, but every follow's steps moved, from her first count on (10.8 s), by up to about 40 ms. Rotation 2, now built,
+draws its walk's and its settle's jitter from each follow's own jitter stream during the build, and her steps' own jitter is
+drawn from that same stream after the build (`_yaw_and_steps`), so every later draw shifted. From the second rotation on, those
+build-time draws come from streams of their own (`m3_dance_jitter_<follow>_rot<k>`; her walk off the floor from
+`m3_dance_jitter_<follow>_walkoff_<beat>`). The pre-settle plan is then identical before beat 96 (bodies, steps, feet).
+
+*The diff* (trial H1: that code, the horizon at 162, the rig's own sequences; the footwork rebuilt, 1289 s, whips in parallel
+840): verse 1, rotation 1 and chorus 1's `joints.npz` against `renders/m3/dance_round24/`, all 15 people, every frame
+(322–1915): **identical, the largest difference 0.000000 m**; every `checks.json` identical but its solve time (`r25/jdiff.py`,
+`out_H1/jdiff.txt`).
+
+*After B (the plan from 96)*, the same diff on the final code (trials N2 and N3a, and the pipeline's own run, below): verse 1
+and rotation 1 identical; chorus 1 identical up to beat 93.3, then its last 2.6 beats move in two couples, because what they
+lead into from 96 changed:
+- the main couple: round 24's sugar push at 90 led into the rig's own whip at 96 (`main_seg1`), the plan's into a held anchor.
+  Her feet and her hands from 93.3 (her steps' timing takes her lag's running median over seven steps, three of them after 96),
+  over 1 mm from 93.62; his feet from 94.2: at the last frame (95.96) his foot 25 cm from round 24's, as he no longer lifts it
+  into the whip's step back on 1, her left hand 15 cm (both hands stay joined into the hold), her pelvis 4.6 cm;
+- lane 3 (Lead 1, follow4): their whip at 88 led into the rig's tuck turn at 96, the plan's into a sugar push: the arms from
+  95.3, his right elbow 10 cm and hers 8 cm at the last frame (the next pattern's hands), the bodies unmoved;
+- lane 5's follow6, 1.6 mm at the most, and lead5 under 0.1 mm.
+No pattern before 96 is changed; their last beats now lead into what the plan dances next. Question 89. Chorus 1's `checks.json`
+is round 24's on every standing check but for those last frames' small counts (a step fewer in the span, knee steps over 3 cm
+283 → 280, frames with a hand joined 4020 → 4036); verse 1's and rotation 1's are identical.
+
+**B. The rig reads the plan.** From `sequence.plan_from_beat` (96) every couple's sequence comes from the plan's lane items
+(`Plan._plan_items`), not from `main_seg1`'s tail, `main_fill` or the class's draws. The rig's own patterns that start before 96
+are kept whole and the plan joins where the last of them ends: the main couple at 96 (its sugar push at 90 ends there), lane 3
+at 96 (its whip at 88), lanes 0, 1 and 5 at 98, lanes 4 and 6 at 99, each where the plan's own join is. The rig refuses a plan
+that joins anywhere else, whose items don't tile, or that names a pattern it doesn't have. The plan's items as the rig dances
+them:
+- patterns, as before; the held sugar push (SPH, 168 on) is past this round's span and is built as a stand-in sugar push padded
+  with weight changes (`plan_standins`), so the hands before 168 are a two-hand pattern's, as SPH's will be;
+- holds and waits (chorus 1's 96–98, the class's spare beats before rotation 2): weight changes in place, connected, her anchor
+  braked (`_marks`, as the rig's own spare beats);
+- the walk off (127–142) and the settle (143), new (D);
+- the rotations stay the rig's own (`_rotate`), and the plan's first item after each must start where the rig restarts that lane
+  (C).
+The plan is not edited.
+
+**C. `main_restart_beat` per rotation.** It was one absolute beat, rotation 1's 60, so rotation 2 would have restarted every
+lane on its arrival, 156, with no offsets. It is now a list by rotation, [60, 156] (`_rotate`): the Follow and Partner 3 start
+on 156, and the class's restart offsets are the rig's own draws for rotation 2 (`m3_dance_restart_1`: 3, 0, 0, 3, 0, 3, 0 by
+lane), so lanes 0, 3 and 5 start on 159 and lanes 2 and 4 on 156, as the plan has them; lane 6's follow (follow1) walks round
+from lane 0, arrives on 179 and starts on 181 (the plan: about 181). Every follow but the walk-round one arrives on 155.
+
+**D. Beats 96–167 as planned.** *The main couple*, as the rig now builds them (`plan.txt` per span):
+- chorus 1's tail, Lead 2: the anchor of the push at 90 held with weight changes on 96–98, the whip at 99, the whip at 107
+  straight from it, the side pass at 115 back to the +X end;
+- verse 2: the push at 121, her walk off the floor and back (127–142), the settle on 143, the push at 144;
+- rotation 2 at 150 to Partner 3 (lane 1, lead1), the tuck turn at 156, the side pass at 162 (and a stand-in push at 168, past
+  the span).
+The class's lanes are the plan's: chorus 1's tail in sugar-push runs (S4.7a), verse 2 drawn, rotation 2's restarts on 156 and
+159 (C), lane 6's follow walking round.
+
+*The whispers in the closed holds.* The closed hold (the plan's link at 0.95 or more) runs over 100.65–103.16 in the whip at 99
+and 108.66–111.17 in the whip at 107: "Cancel anytime" (100.97–102.9) is inside the first, "Cancel" (109.94) inside the second,
+whose whisper runs on to 112.1 past the hold, as the plan has it. On the solved bodies his nose is a median 46 cm from her
+nearer ear through the first whisper and 42 through the second (S2.5's whisper at 40, accepted: 47), the faces turned aside as
+the hold has them since round 6 (open question 14).
+
+*The whips at 99 and 107* (new for the main couple: a whip after a held anchor, and a whip straight into a whip). Both are
+entered as the J; their draw first read 0.40 and 0.45 beat ahead of her curve, past `whip_entry`'s 0.1 to 0.3: she curves later
+after the held anchor and after a whip than after a push. His draw 0.05 count later for these two (`WHIP_J_DRAW_SHIFT_PAIR`
+"lead2/follow3@99" and "@107", dance.py, trials Q1 to Q6 on N2's footwork): 0.30 and 0.35 ahead of her curve, and still 0.10 and
+0.05 before his turn (a smaller draw or a later one read after his turn, Q1 to Q3 and Q6). Her feet are uncrossed into both
+holds (−3 and −5 cm) and her legs apart; in the holds his forearm rests on her upper arm a median 2.3 cm in, 3.5 at the deepest
+(round 24's whips: 4.9), the chests 3.9 cm apart at the least and each leaning back 6 degrees. Her pelvis comes 3.5 cm down at 2
+in the whip at 107, straight from the whip at 99 (the accepted whips' most: 2.4; unmet).
+
+*Her walk off the floor and back* (new; `Plan._walk_off`, `_walk_steps`, `_settle_back`, the config's `walk_off`):
+- the hands open from the end of her anchor, as at a rotation's release (human interventions 10): her links under 0.9 from
+  126.13 and open by 126.55; she is still (0.00 m/s at 126.06) and walks from 126.59, 0.46 beat after the hands start to open;
+- out in 8 steps (127–134) from her anchor at the +X end (x 1.1, y −2.4) along y about −3.2 to the floor's edge (her pelvis at x
+  6.15 on 134.4), between the side column's slots at y −4.2 and −2.5, the feet together there with a quarter turn; back in 8
+  (135–142) along y about −3.4 to her anchor, facing him on 142; 5.3 and 5.5 m;
+- her first step out turns toward her free foot, half turned (her right foot, clockwise; decisions 26): her shoulders turn 193°
+  over 126.5–128.2, at most 284 deg/s (her tuck turns: 444); at the far end she turns round the same way toward the side camera,
+  107° over 133.5–135.8 at most 107 deg/s;
+- her pace: a median 1.17 m/s while she walks, 1.36 at the most; the nearest other dancer 1.93 m away (follow2, lane 1);
+- Lead 2 marks time in place on every beat, his face toward her (within 0.2°) all the way; the hands are retaken over
+  142.4–143.4, both, for the push at 144, her anchor braked from 142.5.
+
+*Rotation 2.* Released at 150, every follow still before the hands open and walking 0.45 to 0.47 beat after (the audit's release
+→ walk, read from her stop: proposal 141, question 91); the Follow walks 2.45 m in 6 steps from lane 2 to Partner 3 in lane 1,
+arriving on 155, and the class restarts on 156 and 159 (C). Partner 3 takes her hands over 154.4–155.4 for the tuck turn at 156.
+
+*The tuck turn at 156* (Partner 3, 25 cm taller than her): on round 15's timing as every tuck turn since round 24, her hips half
+round at 5.11 and all round at 5.86 (round 24's main couple: 4.97–5.02, 5.57–5.74; the tall leads': 5.07–5.14), her legs apart
+(0 frames), the arms clear (his forearm 2.9 cm off her raised upper arm, her forearm 16.6 cm off his chest); his hand 90% up by
+3.31 and 95% by 4.01, 24 cm over his shoulder at 3 (round 24: 90% by 2.67–3.04; the tall leads' 95% by 3.84–4.12), the raise
+readable 2.57 beats before her turn (round 24: at least 2.55). The class's two tuck turns at 156 and verse 2's three are the
+same (half round 4.97–5.12, legs 0, arms clear).
+
+**E. The whip entry after a tuck turn, for every couple.** *As round 24 left it* (question 87): chorus 1's whip at 72 (Lead 1,
+follow2), right after their tuck turn at 66, had her feet crossed into the hold for 2 frames (her right foot 5 cm on the left of
+her left at about 3.1), with round 24's per-couple piece (her walk-in step of 2 8 cm to her left, `WHIP_FOL_FEET_PAIR`
+"lead1/follow2@72"); verse 1's whip at 32 (Lead 1, follow1) is cleared by its own piece (6 cm); lane 6's at 34 (lead6, follow6,
+a near-equal couple), the plan's third whip after a tuck turn, never crossed.
+
+*Where the plan has one.* No whip follows a tuck turn anywhere in the plan from 96 on: in the whole song the plan has three, all
+in the accepted span (verse 1's 32 and 34, chorus 1's 72). So a change for every couple can only be judged on those three, and
+applied to them it moves the accepted span. The trials (T5a to T5c) applied it from beat 0 with round 24's two per-couple pieces
+off; the repository has it gated from 96 (`WHIP_AFTER_TUCK_FROM`), where it touches nothing in this plan.
+
+*The pattern change* (`WHIP_AFTER_TUCK_*`; her tuck turn's anchor keeps the lag she had before the turn, `TUCK_LAG_KEPT`, so she
+walks into the whip that much later against his draw): for any whip whose couple danced a tuck turn into it, her walk-in step of
+2 placed further to her left in her own frame as it lands (`WHIP_AFTER_TUCK_FOL_FEET`, round 24's two pieces made one rule), and
+her body's turn into the hold later by `WHIP_AFTER_TUCK_TURN` counts (the J's `WHIP_J_FOL_TURN` and `_END`, through
+`G["fol_turn_late"]` in `pat_WHIP`).
+
+| Trial | 72 crossed (frames, cm) | 32 | 34 | her legs through, whips | his forearm on her upper arm (deepest) | forearm in her torso, hold | hands over 1.3 m/s | whip_entry ok | feet between at 72 | the whips' anchor, deepest | her head down at 72 (cm; whips within round 15 + 1) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| round 24 (per-couple pieces at 32 and 72) | 2, +5 | 0, −8 | 0, −4 | 0 | 4.9 cm | 3.0 cm | 2 / 1 / 1 | 9 of 10 | 72% / 70% | 8.1 cm | 6.4 (11 of 11) |
+| T5a: her step of 2 7 cm left, every whip after a tuck | 0, −5 | 0, −8 | **2, +4** | 0 | 5.3 | 3.0 | 1 / 1 / 1 | 8 of 10 | 78% / 85% | 6.1 | **9.3** (10 of 11) |
+| T5b: T5a and her turn into the hold 0.15 later | 0, −6 | 0, −5 | 0, −6 | **2** (at 32) | **6.4** | **8.6** | **4 / 1 / 3** | 7 of 10 | 92% / 88% | 7.6 | 6.6 |
+| T5c: T5a's step only with a lead 15 cm or more taller (as `TUCK_STEPS_TALL`) | 0, −5 | 0, −8 | 0, −4 | 0 | 5.0 | 3.0 | 2 / 1 / 1 | 9 of 10 | 78% / 85% | 6.1 | **9.3** (10 of 11) |
+
+*Where it landed.* T5c is the rule that holds for every couple as far as the plan's three whips can show: no whip's feet crossed
+into the hold (round 24: one, 2 frames), every other whip check at round 24's level or better (the whips' anchor 8.1 → 6.1 cm at
+the deepest, the feet between at 72 72/70 → 78/85%), at one cost: in chorus 1's whip at 72 her head comes down 9.3 cm on her way
+out (count 5.95; round 15 + 1: 8.5, round 24: 6.4), as with T5a's same step there. The repository has T5c's rule gated from 96
+(`WHIP_AFTER_TUCK_FROM` 96, `WHIP_AFTER_TUCK_TALL`, `WHIP_AFTER_TUCK_TURN` 0), where nothing in the plan meets it, and round
+24's per-couple pieces at 32 and 72 stay: applied to 72 it moves the accepted span, so 72 is left as round 24 has it (question
+90).
+
+**F. The third dancer (S5.1): not done.** The plan has him at her right shoulder from 120 to 134, about 0.35 m behind and 0.25 m
+out, on her steps, never touching her or Lead 2's arms. A posed body needs a sixteenth person in the rig (a library figure, his
+sizes in the footwork's key, a role the posing, the checks and the cameras know), which didn't fit the round. What was tried, as
+a track only, from the Follow's solved motion (`scratch/m3_dance/r25/stranger.py`: the offset in her frame, her hips' facing
+smoothed over 0.3 s, carried by a critically damped tracker at 2.2 Hz; checked every frame against her arms and torso and Lead
+2's arms, keypoint segments against an upright cylinder of 0.17 m for him):
+- through the push at 121 the offset holds, clear of Lead 2's arms by 48 cm at the least;
+- **it can't hold through her turn into the walk off (127):** she turns 193° clockwise over a beat and a half and walks off
+  toward +X and a little −Y, so an offset fixed in her frame swings him round behind her and into her path: 1.71 m/s, 7 m/s²,
+  through her torso by 12 cm and her arms by 4 cm (36 frames under 5 cm). Holding his place while she turns instead, she walks
+  into him (8 cm).
+- What it needs: him giving her room as she turns, about 0.7 m out and back from 126.5 to 128, then falling in behind her right
+  shoulder as she walks; and the body. A next round's piece (question 94).
+
+**G. Against round 24** (`r25/table25.py`: every standing check, round 24's accepted span, beats 16–95 (verse 1, rotation 1,
+chorus 1), against the new span, beats 96–167 (chorus 1's tail, verse 2, rotation 2), each over its own spans' solved frames,
+all 15 people; the new span is 1444 frames against round 24's 1594):
+
+| Check | Round 24, beats 16–95 | Round 25, beats 96–167 |
+|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | none; none | none; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | none; none | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none |
+| a hand or forearm in the partner's mesh (all classes: frames, deepest) | 425 fr, 2.6 cm | 432 fr, 2.3 cm |
+| own head (forearm) | 10 fr, 1.4 cm | 1 fr, 0.7 cm |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 66 fr, 3.0 cm; 1 fr, 1.1 cm | 12 fr, 2.9 cm; 4 fr, 1.7 cm |
+| in the whip's hold: his forearm on her upper arm (mesh, deepest); his hand on her back; her hand on his arm | 4.9; 1.8; 0.0 cm | 4.6; 1.6; 0.0 cm |
+| own legs through (mesh), all | 20 fr | 16 fr |
+|   own legs, her tuck turns | 0 fr, 0.0 cm | 0 fr, 0.0 cm |
+|   own legs, her whips | 0 fr, 0.0 cm | 1 fr, 2.5 cm |
+|   own legs, his whips | 2 fr, 2.5 cm | 2 fr, 1.2 cm |
+|   own legs, his side pass | 6 fr, 1.5 cm | 10 fr, 2.6 cm |
+|   own legs, her free spin | 8 fr, 4.5 cm | 0 fr, 0.0 cm |
+|   own legs, her extended side pass | 2 fr, 4.8 cm | 3 fr, 4.4 cm |
+|   own legs, between patterns | 2 fr, 1.6 cm | 0 fr, 0.0 cm |
+|   own legs, the rest (by pattern) | none | none |
+|   shins under 6 cm (own_shins), separate moments | 11, 4 | 5, 4 |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | none; 2 fr, 1.6 cm | 1 fr, 1.7 cm; 1 fr, 1.3 cm |
+| hand jumps (over 3 cm) | 0 / 0 / 0 | 0 / 2 / 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (5.0) | 0 (4.0) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (2.8) | 0 (4.4) |
+| limb jumps over 6 cm, knee (largest cm) | 77 (9.7) | 36 (10.0) |
+| limb jumps over 6 cm, ankle (largest cm) | 242 (15.9) | 121 (16.0) |
+| limb jumps over 6 cm, hip (largest cm) | 0 (1.2) | 0 (1.2) |
+| limb jumps over 6 cm, shoulder (largest cm) | 0 (1.8) | 0 (1.7) |
+| hand moves over 1.3 m/s, per span | 2 / 1 / 1 | 0 / 0 / 0 |
+| held hands, fastest (m/s) | 1.33 | 1.29 |
+| vertical hand moves, follows / leads (m/s, fastest) | 0.98 / 1.20 | 0.96 / 1.19 |
+| turns, follows' shoulders (deg/s, fastest) | 459 | 444 |
+| shoulder range: arm-frames over the gate (all; her arm in the tuck turns) | 66; 15 | 32; 9 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 9 of 10; 0.10 to 0.40 | 5 of 5; 0.25 to 0.35 |
+| the whip's entry: her feet crossed into the hold (whips, frames) | 1 of 11 whips, 2 frames | 1 of 5 whips, 2 frames |
+| the whip's entry: her pelvis down at 2, head drop (cm, most) | 2.4; 7.1 | 3.5; 6.2 |
+| the whip: right feet between, his / hers | 83% / 90% | 83% / 93% |
+| the whip's anchor (anchor.py, median / deepest cm) | 4.3 / 8.1 | 6.8 / 7.0 |
+| the tuck turn's anchor (anchor.py, median / deepest cm) | 1.3 / 4.4 | 2.1 / 5.0 |
+| the sugar push's anchor (anchor.py, median / deepest cm) | 0.4 / 0.4 | 0.4 / 0.6 |
+| pelvis drop, the tuck turn, hers / his (pelvis_drop, cm) | 5.8 / 2.4 | 7.1 / 2.2 |
+| pelvis drop, the whip, hers (pelvis_drop, cm) | 8.1 | 7.0 |
+| pelvis drop, every pattern, most (cm) | LSP f 6.6, SP f 9.4, TUCK f 5.8, UAP f 5.7, WHIP f 8.1, XLSP f 7.3 | LSP f 9.0, SP f 9.4, TUCK f 7.1, UAP f 6.6, WHIP f 7.0, WHIP l 4.6, XLSP f 7.7 |
+| release -> walk (beats, least) | 0.20 | 0.45 |
+| signals at or below 0; readable fails | 0; 0 | 2; 1 |
+| the tuck: raise -> turn (beats, least); her hand down from (share round, least) | 2.55; 0.64 | 2.57; 0.79 |
+| under the arm (body-frame test) | 10/10 | 3/3 |
+| feet planted: slide (mm/s, most) | 0.20 | 0.18 |
+| closeness: noses (least, m); his arm to her head (least, m); fails | 0.220; 0.071; 9 | 0.224; 0.070; 3 |
+| the whip's hold: chests apart (least, m); her lean (least, deg) | 0.042; 4.6 | 0.035; 6.0 |
+| between couples: torsos (least, m) | 0.813 | 0.801 |
+| hips down for reach (most, m) | 0.098 | 0.104 |
+| dynamics: force / acceleration / jerk (most) | 13.2 / 10.1 / 102 | 11.1 / 9.3 / 91 |
+| wrists over their range (frames) | 662 | 303 |
+| palms connected: median / most (mm) | 39.8 / 130.0 | 39.8 / 114.0 |
+| timing, median landings, leads / follows (ms, per span) | -23.5/35.5, -23.4/14.2, -21.1/27.6 | -23.4/40.9, -22.2/34.5, -23.6/17.7 |
+
+*The misses, and where:*
+- **Her feet crossed into the hold** in lane 5's whip at 159 (lead5, follow0, their first pattern after rotation 2): 2 frames, 4
+  cm (round 24's count, at 72). Her step of 2 5 cm to her right takes it to 1 frame, 3 cm (N4b), 6 cm to her left to 4 frames, 9
+  cm.
+- **Own legs through:** the leads' side passes 10 frames (lane 0's at 144, counts 3.11–3.36, 6 frames, 2.6 cm; lane 5's at 126,
+  3 frames, 1.4 cm; Partner 3's at 162, 1 frame, 1.5 cm; round 24: 6, 1.5 cm); follow2's extended side pass at 128 (2 frames,
+  4.4 cm) and follow5's at 123 (1 frame, 3.8); follow2 on her way out of the whip at 142 (1 frame, 2.5 cm). Her step of 2 at 142
+  clears hers and puts his thighs through each other on 2 (5 frames, 7.7 cm; N4a), so it's off.
+- **A partner's foot** on her way out of lane 3's whip at 159 (lead3, follow5, count 6.45): 1 frame, 1.7 cm; in the holds 1
+  frame, 1.3 cm (round 24: 2 frames, 1.6).
+- **Two hand jumps,** Lead 1's right wrist at 143.8 (the hold forming in the whip at 142), 4.3 and 3.8 cm.
+- **The pelvis drops:** the class's tuck turn at 156 (lead2, follow4, a new pairing: 7.1 cm at 3.86, her step of 4; round 24's
+  tuck turns 5.8), the side passes (follow0 at 129, 9.0 cm at 5.19; follow4 at 162, 8.3; round 24: 6.6), the underarm pass
+  (follow4 at 144, 6.6; 5.7), the extended side pass (7.7; 7.3); the sugar push's most is round 24's (9.4). The whips' anchor:
+  median 4.3 → 6.8 cm, its deepest 8.1 → 7.0.
+- **The whip at 107's dip at 2:** her pelvis 3.5 cm (the accepted whips' most, 2.4; round 15 + 1 for those: 2.2 to 4.4).
+- **Signals at or below 0:** two class extended sugar pushes' "send" (follow6 at 98, −0.025 beat; follow1 at 112, −0.012).
+- **The readable fail:** the main couple's side pass at 162, his step out of the slot and her travel across it on the same frame
+  (1.76, a carried cue), on the posed pelvis; on the bodies' centres he is 10 cm out by 1.45 and she by 2.3.
+- **Timing:** the follows' median landing 40.9 ms behind the count in chorus 1's tail (round 24's spans: 14.2 to 35.5).
+- Small: the hips down for reach 9.8 → 10.4 cm at the most; the couples' torsos 0.813 → 0.801 m at the least; the whip's chests
+  4.2 → 3.5 cm apart at the least.
+
+**Costs and where the time went.** From 21:57: the brief, the plan and the rig's build read; the horizon and the jitter streams
+found on plans built without their footwork (`r25/presim.py`, `precmp.py`, 8 to 16 s a plan, against round 24's code from `git
+archive HEAD`); then whole trials, each its own copy of the code and the config (`r25/mkcode.sh`: round 24's harness linked the
+config, which this round edits, so a trial's span solves would have missed its own footwork; H1, T5a and T5b were given their
+own copies before their solves), two to four at a time, 8 to 16 plan jobs each, 1144 to 1461 s a footwork (round 24, to 128:
+861): H1 (the horizon alone), T5a, T5b, T5c (E), N2 (B to D), N3a and N3b, N4a and N4b (the class's whips); N1 was stopped (the
+horizon at 162 left rotation 2's span its own plan) and N2 started again once (the module docstring is in the plan's hash).
+Between them, quick looks on a trial's footwork with only the posing changed (`r25/spans.sh`: Q1 to Q6, the draw at 99 and 107,
+about 100 s). Another agent's ComfyUI held 19 to 31 GB of the GPU's 32 from about 22:20 to 23:28 and again from 23:47, so the
+final renders are workbench's (below).
+
+**The renders and the review video.** The final run: `bash scratch/m3_dance/r25/run_final.sh` at 23:36 (`DANCE_ENGINE=workbench
+DANCE_RENDER_MAX=1 DANCE_SPANS_SERIAL=1 DANCE_WHAT=solve,preview,stills DANCE_PLAN_JOBS=20 bash scripts/m3_dance.sh`;
+`renders/m3/dance/logs/pipeline.log`): the footwork restored from the cache trial N3a's plan step had built (`ec9bf588…`, 1337
+s), then the six spans one after another, round 25's three first, each solved and its four views rendered by one workbench
+process (solid shading in the figures' textures, about 0.6 GB of the GPU, so the other agent's ComfyUI keeps its room; no depth
+guides; the contact sheets and the ballroom test, drawn from Eevee renders, left as they were), then the per-span posts, the
+videos and the review videos: 1996 s in all (the footwork 12, round 25's spans 792, the accepted three 895, the videos 263, the
+review videos 45). The new spans' checks and joints are trial N5's (N3a's footwork with the final posing and audit), file for
+file. After the run `_walk_off`'s docstring was corrected (no code changed: the plan built from it is the run's, bodies, steps
+and feet), and the footwork copied under the file's new hash, so the next run restores it. The Eevee previews and the depth
+guides are `bash scripts/m3_dance.sh` again with the GPU free (about 10 minutes of renders, round 24).
+- **The review video** (`renders/m3/dance/previews/m3_dance_round25_new_span.mp4`, 159 s): six moments, each at full speed and
+  then at half speed (the audio slowed to match, its pitch kept), two of the pipeline's views side by side
+  (`scripts/m3_dance_review_video.py --clips scripts/m3_dance_review_clips.json`):
+  1. chorus 1's tail, the anchor held, then the whip at 99 (side and overhead, 97.5–107.5);
+  2. the whip at 107, straight from the whip at 99 (side and overhead, 106.5–115.5);
+  3. the hands opening, her walk off the floor and back, Lead 2 marking time, the hands retaken (overhead and wide, 125–145);
+  4. rotation 2, from Lead 2 to Partner 3, and the class's restarts (line and side, 148.5–160);
+  5. the tuck turn at 156 with Partner 3 (side and overhead, 155.5–162.5);
+  6. the class, wide: chorus 1's tail in sugar pushes and the start of verse 2 (wide and line, 103–125).
+- The whole round, every span and four views, beats 16 to 168 (`renders/m3/dance/previews/m3_dance_review.mp4`), and each new
+  span's side-and-overhead and wide-and-line videos (`m3_dance_chorus1_tail_side_overhead.mp4` and so on).
+
+**Proposals for decisions 75** (listed under "Twenty-fifth round (for decisions 75)" below):
+- 135, the horizon over the song, the follows' build-time jitter on streams of their own;
+- 136, the rig reading the whole-song plan from 96;
+- 137, `main_restart_beat` per rotation;
+- 138, her walk off the floor and back, the side camera never hiding the main couple;
+- 139, Lead 2's two whips drawn later, Lead 1 with follow2's pieces by "@72";
+- 140, the whip after a tuck turn, gated from 96;
+- 141, the audit's release → walk from her stop;
+- 142, the new spans and the pipeline;
+- 143, the pieces tried and off.
+
+**Open questions for the coordinator, from 89.**
+- **89. Chorus 1's last 2.6 beats** (A): beats 16–93.3 are round 24's to the bit, but from 93.3 the main couple's feet and
+  hands, and from 95.3 lane 3's arms, now lead into what the plan dances from 96 (the held anchor, a sugar push) rather than
+  round 24's own whip and tuck turn: at the last frame his foot 25 cm, her hand 15 cm, her pelvis 4.6 cm from round 24's. Take
+  the re-solved tail (chorus 1 re-rendered; inside S4.6, before S4.6a's cut at 96), or keep round 24's frames to the cut and
+  accept the jump at the cut?
+- **90. The whip after a tuck turn** (E): T5c's rule (her step of 2 7 cm to her left after a tuck turn with a lead 15 cm or more
+  taller) clears every crossing for every couple as far as the plan's three whips show, at one cost at 72 (her head 9.3 cm down
+  on her way out, past round 15 + 1's 8.5). It's in the code from 96, where nothing meets it; 72 keeps round 24's per-couple
+  piece. Take T5c for 72 if chorus 1 is re-planned (decisions 71's question 13), or keep the per-couple pieces?
+- **91. The release → walk audit from her stop** (proposal 141): three walks in verse 2 read −1.42 beats because her anchor was
+  still settling past 0.3 m/s 0.4 s before the walk; from her stop they walk 0.45 to 0.47 beat after the hands start to open,
+  and every round 24 reading is unchanged by it. Is changing a standing check's measure in the round it fails acceptable here?
+- **92. The side pass at 162's cue** (Partner 3, 25 cm taller than her): "his step out of the slot" and her travel across the
+  slot read on the same frame (1.76), a carried cue with no margin, on the posed pelvis; on the bodies' centres his step out
+  leads hers by about 0.8 beat (10 cm by 1.45 against 2.3). Accept, or a per-couple step out (a plan change)?
+- **93. Her walk off the floor:** 5.3 m out and 5.5 back in 8 steps each, a median 1.17 m/s, her turn round at the far end
+  toward the side camera. The usual side camera tracks the couple's middle and loses both of them at the far end (each 3.1 m
+  from it at 3.6 m); the overhead and the wide keep them. Is that pace and path right, and do S5.1 and S5.8 need a wider floor
+  camera?
+- **94. The third dancer** (F): not done. He needs room through her turn at 127 and a body (a sixteenth person). Next round, and
+  with which figure?
+- **95. The held sugar push at 168** is built as a stand-in sugar push (`plan_standins`), so rotation 2's span ends with a sugar
+  push's second hand offered from 166.6, as SPH will have it. When SPH is built, the solve from 162 is checked again.
+- **96. The renders are workbench's** (solid shading with the textures, no depth guides; DANCE_ENGINE=workbench), as another
+  agent's ComfyUI held 19 to 31 GB of the GPU. The Eevee previews and the guides want `bash scripts/m3_dance.sh` again when the
+  GPU is free (about 10 minutes for the renders). Do that before the human sees the round?
+- **97. The new span's misses** (G): the class's (one whip's feet crossed into the hold at 159, 2 frames; the leads' side
+  passes' legs, 10 frames at 2.6 cm; a hand jump pair at 142; the pelvis drops of a tuck turn, the side passes and an underarm
+  pass, up to 9.0 cm; two extended pushes' sends 0.01 to 0.03 beat early) and the main couple's (the dip at 2 in the whip at
+  107, 3.5 cm; the side pass at 162's cue). A round on them before chorus 2, or after the held sugar push is built, since chorus
+  2's re-solve moves the class's footwork from 162 on anyway?
+
+**The proposals** (for decisions 75):
+
+135. **The build's horizon over the song, beats 16–95 unmoved by it** (A; `config/dance.json` `horizon_beat` 172, the plan built
+     for patterns starting up to 180; `Plan.__init__`): one plan and one footwork cache for every span, since a span's solve
+     builds to its own end + 4. From the second rotation on, a follow's walk and settle draw their jitter from streams of their
+     own (`m3_dance_jitter_<follow>_rot<k>`), and her walk off the floor from `m3_dance_jitter_<follow>_walkoff_<beat>`: on her
+     own stream they moved every follow's steps from 10.8 s on, because her steps' jitter is drawn from that stream after the
+     build. Trial H1: beats 16–95's joints identical to round 24's (0.000000 m).
+136. **The rig reads the whole-song plan from beat 96** (B; `sequence.plan`, `plan_from_beat` 96, `plan_standins` {"SPH": "SP"};
+     `Plan._plan_cfg`, `Plan._plan_items`, `Plan._dance_segment`): every couple's patterns, holds, waits, the settle and the
+     walk off from `config/m5_sequence.json`, the rig's own patterns that start before 96 kept whole and the plan joining where
+     the last ends; the rig refuses a plan that doesn't join there, doesn't tile, or names a pattern it doesn't have.
+     `main_seg1`'s tail, `main_fill` and the class's draws give way from 96 (kept in the config: the accepted span is theirs).
+     Chorus 1's last 2.6 beats move with it (question 89).
+137. **`main_restart_beat` per rotation** (C; [60, 156]; `Plan._rotate`, `Plan.restart_draws`): rotation 2's restart offsets the
+     rig's own draws, lanes 0, 3 and 5 on 159 and 2 and 4 on 156, as the plan has them.
+138. **Her walk off the floor and back** (D; the config's `walk_off`, `Plan._walk_off`, `Plan._walk_steps`,
+     `Plan._settle_back`), and `cameras()` never hiding the main couple from the side camera (her walk back passes on the
+     camera's side of her lane).
+139. **Lead 2's two whips in chorus 1's tail drawn 0.05 count later** (D; `dance.py` `WHIP_J_DRAW_SHIFT_PAIR` "lead2/follow3@99"
+     and "@107"), and **Lead 1 with follow2's per-couple pieces by "@72"** (`WHIP_J_LEAD_FEET_PAIR` in `dance_steps.py`, with
+     `_j_lead_feet(..., b0)`; `WHIP_J_DRAW_M_PAIR` and `WHIP_J_DRAW_SHIFT_PAIR` in `dance.py`): made for chorus 1's whip at 72,
+     they had leaked to the couple's whip at 142 in verse 2 (the draw under 5 cm, never readable; her feet crossed into the
+     hold).
+140. **A whip after a tuck turn, for every couple, gated from 96** (E; `WHIP_AFTER_TUCK_FROM` 96, `WHIP_AFTER_TUCK_FOL_FEET`,
+     `WHIP_AFTER_TUCK_TALL`, `WHIP_AFTER_TUCK_TURN` 0, `Plan._prev_pattern`, `Plan._fol_lead_dh`, `G["fol_turn_late"]` in
+     `pat_WHIP`): no whip in the plan after 96 follows a tuck turn, so it touches nothing yet; round 24's per-couple pieces stay
+     for 32 and 72 (question 90).
+141. **The audit's release → walk from her stop** (`dance_audit.py`): her walk searched from her slowest point about the walk's
+     start, so her anchor's last settling past 0.3 m/s isn't read as her walk (−1.42 beats, three walks in verse 2; every round
+     24 reading the same either way).
+142. **The new spans and the pipeline** (`spans` chorus1_tail, verse2, rotation2; `scripts/m3_dance.sh` running round 25's three
+     first, `DANCE_WHAT`, `DANCE_ENGINE=workbench` for a shared GPU (and the Eevee-only steps left out under it); dance.py's
+     `render_settings` workbench look; `scripts/m3_dance_review_video.py --clips` with `scripts/m3_dance_review_clips.json` and
+     `--frames-dir`).
+143. **Tried and off:** her turn into the hold later after a tuck turn (`WHIP_AFTER_TUCK_TURN` 0.15, trial T5b: his forearm 8.6
+     cm into her torso in the hold, hand moves over 1.3 m/s 2/1/1 → 4/1/3); her step of 2 to her left after every tuck turn
+     (T5a: lane 6's whip at 34 crossed, 2 frames); her step of 2 at the class's whips at 142 (6 cm to her left, N4a: her legs
+     clear but his thighs through each other at 2.3–2.5, 5 frames, 7.7 cm) and 159 (6 cm to her left, N3b: crossed 4 frames, 9
+     cm; 5 cm to her right, N4b: 2 frames, 4 cm → 1 frame, 3 cm, not worth a footwork of its own with 142's piece off); the
+     third dancer's track as the plan's offset in her frame (`scratch/m3_dance/r25/stranger.py`, F).
+
+#### Lead agent's review
+
+- **Looked at:**
+  - the review video `renders/m3/dance/previews/m3_dance_round25_new_span.mp4` (159 s, workbench) as a contact sheet;
+  - full-size frames of the closed hold in the whip at 99, the walk off at its far end, and the tuck turn at 156.
+  - **The whip at 99:** his head is over her right shoulder in the hold, her face turned aside, as the hold has had it
+    since round 6.
+  - **The walk off:** she walks off the line toward the wide camera's right; Lead 2 marks time alone in the overhead.
+  - **The tuck turn at 156** with Partner 3: his hand over her head, her arm up as she turns, no arm through a head.
+  - The previews show the rig's own bodies, not M5's cast (Partner 3 is fig 48 only once `stage_cast` dresses him), so
+    skin isn't judged here.
+- **Measured myself** from `joints.npz` (`scripts/m5/rig_review_r25.py`):
+  - **The accepted spans against round 24** (`renders/m3/dance_round24/`), every person, every frame:
+    - verse 1 and rotation 1 are identical (0.00 cm);
+    - chorus 1 is identical to frame 1856 and moves from 1857 (beat 93.07 by `Grid.beat_at`), at most 25.2 cm. That is
+      the report's 25 cm at his foot; its 93.3 is where her feet move by more than a millimetre.
+  - **The audit change (proposal 141)** leaves verse 1's and rotation 1's `checks.json` identical to round 24's, every
+    value (3371 and 2228). Chorus 1's 16 differing values are its tail's.
+  - **The walk off:**
+    - her pelvis is 6.30 m from Lead 2's at the farthest (beat 134.4);
+    - she walks at a median 1.09 m/s and at most 1.36, over frames above 0.3 m/s (the report's 1.17 is per step);
+    - she leaves half a beat after the hands open: 1.34 m/s by 127.
+    It reads as an ordinary walk.
+  - **The whispers' closed holds:**
+    - nose to nose 0.54–0.69 m and neck to neck 0.44–0.62 m through both;
+    - the report's 42–46 cm, his nose to her nearer ear, is the measure that matters, and is at S2.5's accepted 47.
+    S4.7b's picture ("a lead's lips at her ear, his face out of frame") will need the camera to cheat it, as S2.5's
+    does. That is for the cameras' stage.
+  - **Rotation 2:** at 150 she is still 1.12 m from Lead 2. She is 1.28 m from Partner 3 by 153, and 1.16–1.20 m from
+    154 on.
+  - **The tuck turn at 156,** with round 24's measure of mine:
+    - half round at count 5.06 and done at 5.76 (the report: 5.11; round 24's three main tuck turns 4.97–5.02 and
+      5.62–5.67);
+    - her ankles never closer than 13.0 cm.
+    That is the late timing the human chose, with clean legs.
+- **Against the brief's bar** (nothing worse than round 24 on any standing check): **not met in the new span.**
+  - The main couple meets it but for two things: the side pass at 162's cue on the same frame as her travel, and her
+    3.5 cm dip in the whip at 107.
+  - The class misses it in several places: pelvis drops up to 9.0 cm (6.6 accepted), the leads' legs through in side
+    passes 10 frames, one whip's feet crossed, and a hand jump.
+  None is a safety matter. Round 25 is taken as the base, and those misses go to round 26 now (question 97).
+- **Questions 89–97** (decisions 75):
+  - **89, taken.** The patterns before 96 are unchanged; their last 2.6 beats lead into what the plan dances next, as
+    any join must. Every standing check holds. If the human re-plans chorus 1 (question 13) it moves anyway.
+  - **90:** T5c's rule stays gated from 96. It is used for 72 only if chorus 1 is re-planned.
+  - **91, taken.** It changes no accepted reading (above).
+  - **92:** the side pass at 162's cue is fixed in round 26. A cue must read a count early.
+  - **93, taken.** The walk is framed in M5's camera stage, not by the preview cameras.
+  - **94:** the third dancer waits for S5.1's camera and staging, with a body of his own: a round of its own.
+  - **95:** the stand-in push at 168 stands until the human answers question 14.
+  - **96:** the workbench video goes to the human now, labelled. Eevee and the depth guides are re-rendered with round
+    26, when the GPU is free.
+  - **97:** a round on the misses now (round 26), on beats 96–162; chorus 2's re-solve may move 162 on anyway.
+- **Archived:** round 25's renders, copied to `renders/m3/dance_round25/` before round 26.
+- **Taken** as the base for round 26.

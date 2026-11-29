@@ -60,7 +60,14 @@ Randomness: config/seeds.json main 41 through named streams (rng() below, blende
 reads config/look.json, which this project doesn't have): m3_dance_style2 (each dancer's style and timing in cast
 order), m3_dance_jitter_<dancer> (per-count timing jitter, in time order), m3_dance_slot_lane<i> (slot drift),
 m3_dance_var_lane<i> (per-pattern geometry), m3_dance_orn_<dancer> (ornaments), m3_dance_class_lane<i>_seg<k>
-(the class's patterns per segment) and m3_dance_restart_<k> (restart offsets after a rotation).
+(the class's patterns per segment) and m3_dance_restart_<k> (restart offsets after a rotation); from round 25 a follow's
+walk and settle in the second rotation on draw from m3_dance_jitter_<follow>_rot<k>, and her walk off the floor from
+m3_dance_jitter_<follow>_walkoff_<beat>, so the draws on her own stream after the build (her steps' jitter) stay where
+they were when the build ended at beat 128.
+
+The whole-song plan (round 25, decisions 71): from config "sequence.plan_from_beat" (96) every couple's patterns, holds,
+waits, the settle and the walk off come from config/m5_sequence.json (`Plan._plan_items`), and the rig's own patterns that
+start before it are kept whole; the rotations stay the rig's own, with the main couple's restart beat per rotation.
 """
 import hashlib
 import json
@@ -932,6 +939,15 @@ WHIP_J_BACK_M = 0.10            # his step back on 1, at least this far (m; 0: a
 # tuck turn, verse 1's at 32 with follow1 and chorus 1's at 72 with follow2, her walk-in step of 2 further to her left, as
 # _whip_entry tries it: her right foot of 3 had landed on the left of her left, 2 and 4 frames, since the tuck's later timing)
 WHIP_FOL_FEET_PAIR = {"lead1/follow1@32": {"2": (0.0, 0.06)}, "lead1/follow2@72": {"2": (0.0, 0.08)}}
+# a whip that follows a tuck turn, for every couple (round 25, decisions 73's question 87): her anchor of the tuck turn keeps
+# the lag she had before it (TUCK_LAG_KEPT), so she walks into the whip that much later against his draw and her right foot
+# of 3, landing as she still travels to her left, lands left of her left (chorus 1's at 72: 2 frames). Her walk-in step of 2
+# further to her left (in her frame as it lands) and her body's turn into the hold later by WHIP_AFTER_TUCK_TURN counts, for
+# whips from WHIP_AFTER_TUCK_FROM on (None: none; the accepted span's two keep their per-couple pieces above)
+WHIP_AFTER_TUCK_FROM = 96
+WHIP_AFTER_TUCK_TALL = True    # (only where her lead is at least TUCK_TALL_DH_M taller, as TUCK_STEPS_TALL: trial T5c)
+WHIP_AFTER_TUCK_FOL_FEET = {"2": (0.0, 0.07)}
+WHIP_AFTER_TUCK_TURN = 0.0
 WHIP_J_BACK_PAIR = {}           # a couple's own, by "lead/follow" (round 22)
 WHIP_J_BACK_IN = (0.6, 1.3)     # and from, to (counts)
 # his steps of the J by count label: (forward, left) of his centre of mass as each lands (m). Round 21: his left foot of 1
@@ -942,7 +958,9 @@ WHIP_J_LEAD_FEET = {"1": (-0.10, 0.06)}
 # shorter, chorus 1's whip at 72), his right foot of 2 placed forward of his left (it had landed beside and behind it, his legs
 # through each other for 8 frames and his pelvis 5.5 cm down at 2); Lead 4's left foot of 1 as the pattern places it with
 # follow5 (her knee bowed and her feet crossed into the hold at 79) and with follow4 (his pelvis at 2 at 26)
-WHIP_J_LEAD_FEET_PAIR = {"lead1/follow2": {"2": (0.07, 0.03)}, "lead4/follow5": {"1": None}, "lead4/follow4": {"1": None}}
+WHIP_J_LEAD_FEET_PAIR = {"lead1/follow2@72": {"2": (0.07, 0.03)}, "lead4/follow5": {"1": None}, "lead4/follow4": {"1": None}}
+# (round 25: Lead 1 with follow2's piece by "@72", their whip in chorus 1: the couple dance another whip at 142, in verse 2's
+# class, where the piece made for 72 crossed her feet into the hold)
 # a swing in the whip curved round the dancer's own standing foot (1) or leg (2) (`Plan._whip_own_bows`; 0: off; round 21, tried
 # and left off: her knees bowed less, but the curves changed which placements the whip's search kept, and her legs went through
 # each other more)
@@ -1049,31 +1067,35 @@ def pat_WHIP(G):
         a_, l_, y_ = _fol(b)
         return a_, l_, y_ + off(b)
 
+    # (her turn into the hold, later after a tuck turn: WHIP_AFTER_TUCK_TURN, round 25)
+    _FT = WHIP_J_FOL_TURN + G.get("fol_turn_late", 0.0)
+    _FTE = WHIP_J_FOL_TURN_END + G.get("fol_turn_late", 0.0)
+
     def _fol_turn_in(b):
         # her facing (before the hold's offset): along her straight walk in, then turning into the hold's from
-        # WHIP_J_FOL_TURN, all the way by WHIP_J_FOL_TURN_END (on 3 or a little after, joining the turn's own facing)
+        # _FT, all the way by _FTE (on 3 or a little after, joining the turn's own facing)
         y0_ = 180.0 + (ystem - 180.0) * WHIP_J_FACE_STEM * rc((b - 1.0) / 0.7)
         if WHIP_J_FOL_HERMITE:
             # (from still to the turn's own rate as she joins it, with no stall between: round 20)
-            h_ = WHIP_J_FOL_TURN_END - WHIP_J_FOL_TURN
-            s_ = min(max((b - WHIP_J_FOL_TURN) / h_, 0.0), 1.0)
-            x_ = (WHIP_J_FOL_TURN_END - 3.0) / 2.0
-            p1_ = th_at(WHIP_J_FOL_TURN_END) + 180
+            h_ = _FTE - _FT
+            s_ = min(max((b - _FT) / h_, 0.0), 1.0)
+            x_ = (_FTE - 3.0) / 2.0
+            p1_ = th_at(_FTE) + 180
             m1_ = (th1 - th0) * (WHIP_TURN_FRONT - 2.0 * (WHIP_TURN_FRONT - 1.0) * x_) / 2.0 * h_
             return (2 * s_ ** 3 - 3 * s_ ** 2 + 1) * y0_ + (-2 * s_ ** 3 + 3 * s_ ** 2) * p1_ + (s_ ** 3 - s_ ** 2) * m1_
         tgt_ = th0 + 180 if b < 3.0 else th_at(b) + 180
-        return y0_ + (tgt_ - y0_) * rc((b - WHIP_J_FOL_TURN) / (WHIP_J_FOL_TURN_END - WHIP_J_FOL_TURN))
+        return y0_ + (tgt_ - y0_) * rc((b - _FT) / (_FTE - _FT))
 
     def _fol(b):
         if b < 3.0:
             d_ = sprog(b) * wcum[-1]
             p = np.array([np.interp(d_, wcum, walk[:, 0]), np.interp(d_, wcum, walk[:, 1])])
-            # (she faces along her straight walk in, and her turn into the hold follows the draw, from WHIP_J_FOL_TURN)
+            # (she faces along her straight walk in, and her turn into the hold follows the draw, from _FT)
             y_ = _fol_turn_in(b)
         elif b < 5.0:
             th = th_at(b)
             p = fp(th, b)
-            y_ = th + 180 if b >= WHIP_J_FOL_TURN_END else _fol_turn_in(b)
+            y_ = th + 180 if b >= _FTE else _fol_turn_in(b)
         else:
             len_, d0s_ = WHIP_EXIT_PAIR.get(G.get("pair"), (WHIP_EXIT_LEN, WHIP_EXIT_D0_SLOT))
             s = (b - 5.0) / len_
@@ -1471,7 +1493,8 @@ class Plan:
             tr.orn = rng(f"m3_dance_orn_{tr.name}")
         self.main_follow = f"follow{main_lane}"
         self.start_b = g.index(cfg["dance_start_bar"], 1)
-        horizon = g.index(31, 1)
+        # (the build horizon: bar 31.1 for rounds 1 to 24; config "horizon_beat" extends it over the song, round 25)
+        horizon = int(cfg["horizon_beat"]) if cfg.get("horizon_beat") is not None else g.index(31, 1)
         self.end_b = max(horizon, end_beat if end_beat is not None else horizon)
         self.build_end = self.end_b + 8
         self.rotations = self._rotation_beats()
@@ -1668,10 +1691,64 @@ class Plan:
         seq = ["SP"] * (nb // 6)
         return seq, nb - 6 * len(seq)
 
+    def _plan_cfg(self):
+        """The whole-song plan the rig reads from `sequence.plan_from_beat` (config/m5_sequence.json, decisions 71; round 25),
+        or None (rounds 1 to 24: the rig's own draws over the whole build)."""
+        sq = self.cfg["sequence"]
+        if not sq.get("plan") or sq.get("plan_from_beat") is None:
+            return None
+        if not hasattr(self, "_plan_json"):
+            self._plan_json = load_json(sq["plan"])
+        return self._plan_json
+
+    def _plan_items(self, c, b_from, b_end):
+        """The plan's items for couple c's lane from beat b_from up to b_end (inclusive), as (kind, name, b0, n): patterns
+        (a stand-in from `sequence.plan_standins` for one the rig doesn't have yet, padded with weight changes to the
+        item's length), holds, waits and settles (weight changes in place), her walk off the floor and back; the
+        rotations are the rig's own (`_rotate`), so a rotation item ends the list. The first item must start on b_from."""
+        P = self._plan_cfg()
+        sq = self.cfg["sequence"]
+        std = sq.get("plan_standins", {})
+        items = sorted(P["lanes"][str(c.lane)]["items"], key=lambda it: it["b0"])
+        out = []
+        for it in items:
+            if it["b0"] < b_from or it["b0"] > b_end:
+                continue
+            if it["b0"] > self.build_end:
+                break          # (past the build horizon: not built)
+            kind = it["kind"]
+            if kind == "rotate":
+                break
+            if kind == "pattern":
+                nm = it["name"]
+                if nm not in LENGTH:
+                    if nm not in std:
+                        raise RuntimeError(f"lane {c.lane}: the plan's {nm} at {it['b0']} is not in the rig yet")
+                    sn = std[nm]
+                    out.append(("pattern", sn, it["b0"], LENGTH[sn], nm))
+                    if it["len"] > LENGTH[sn]:
+                        out.append(("wait", None, it["b0"] + LENGTH[sn], it["len"] - LENGTH[sn], f"{nm} stand-in"))
+                    continue
+                if LENGTH[nm] != it["len"]:
+                    raise RuntimeError(f"lane {c.lane}: the plan's {nm} at {it['b0']} is {it['len']} beats")
+                out.append(("pattern", nm, it["b0"], it["len"], None))
+            elif kind in ("hold", "wait", "settle", "walk_off"):
+                out.append((kind, None, it["b0"], it["len"], None))
+            else:
+                raise RuntimeError(f"lane {c.lane}: the plan's {kind} at {it['b0']} is not in the rig yet")
+        if out and out[0][2] != b_from:
+            raise RuntimeError(f"lane {c.lane}: the plan joins at beat {out[0][2]}, the rig at {b_from}")
+        for a_, b_ in zip(out, out[1:]):
+            if a_[2] + a_[3] != b_[2]:
+                raise RuntimeError(f"lane {c.lane}: the plan's items at {a_[2]} and {b_[2]} don't tile")
+        return out
+
     def _dance_segment(self, c, b_start, b_end, k, ends_in_rotation):
         """Fill beats [b_start, b_end] for couple c: a starter (in-place weight changes, the second hand taken) in the
         first segment, then the patterns; spare beats as in-place weight changes. Patterns past the build horizon are
-        planned (c.seq) but not built."""
+        planned (c.seq) but not built. From `sequence.plan_from_beat` on, the patterns and the other items come from the
+        whole-song plan (`_plan_items`): the rig's own patterns that start before it are kept whole, and the plan joins
+        where the last of them ends (round 25)."""
         nb = b_end - b_start + 1
         if nb <= 0:
             return
@@ -1682,7 +1759,6 @@ class Plan:
             spare += st
         else:
             seq, spare = self.sequence(c, k, b_start, b_end, ends_in_rotation)
-        c.seq.append((b_start, seq))
         b = b_start
         if k == 0 and spare:
             st = spare
@@ -1690,20 +1766,149 @@ class Plan:
             self._marks(c, b, b + st - 1, "starter")
             b += st
             spare = 0
-        if k > 0 and seq:
+        # (the items: the rig's own patterns, or before the plan's beat its own and then the plan's)
+        items = [("pattern", nm, None, LENGTH[nm], None) for nm in seq]
+        pf = self.cfg["sequence"].get("plan_from_beat") if self._plan_cfg() is not None else None
+        if pf is not None and b + sum(LENGTH[x] for x in seq) >= pf:
+            kept, bb = [], b
+            for it in items:
+                if bb >= pf:
+                    break
+                kept.append(it)
+                bb += it[3]
+            # (past the build horizon nothing is built, so the plan isn't read there)
+            items = kept + (self._plan_items(c, bb, b_end) if bb <= self.build_end else [])
+            spare = 0
+            seq = [it[1] for it in items if it[0] == "pattern"]
+        c.seq.append((b_start, [it[1] if it[0] == "pattern" else it[0] for it in items]))
+        if k > 0 and items and items[0][0] == "pattern":
             ts0, ts1 = self.T(b - 1.6), self.T(b - 0.6)
             c.links["LR"].ramp(ts0, ts1, 0.0, 1.0)
-            if HANDS[seq[0]] == 2:
+            if HANDS[items[0][1]] == 2:
                 c.links["RL"].ramp(ts0, ts1, 0.0, 1.0)
-        for i_, name in enumerate(seq):
+        for i_, it in enumerate(items):
             if b > self.build_end:
                 return
-            c.next_name = seq[i_ + 1] if i_ + 1 < len(seq) else None
-            c.prev_name = seq[i_ - 1] if i_ > 0 else None
-            self._pattern(c, name, b)
-            b += LENGTH[name]
+            kind, name, _b0, n_, _note = it
+            nx = items[i_ + 1] if i_ + 1 < len(items) else None
+            pv = items[i_ - 1] if i_ > 0 else None
+            c.next_name = (nx[1] if nx[0] == "pattern" else nx[0]) if nx else None
+            c.prev_name = (pv[1] if pv[0] == "pattern" else pv[0]) if pv else None
+            if kind == "pattern":
+                self._pattern(c, name, b)
+            elif kind == "walk_off":
+                self._walk_off(c, b, n_)
+            elif kind == "settle":
+                self._settle_back(c, b, n_, nx)
+            else:
+                c.next_pattern = nx[1] if nx and nx[0] == "pattern" else "SP"
+                self._marks(c, b, b + n_ - 1, kind)
+            b += n_
         if spare and b <= self.build_end:
             self._marks(c, b, b + spare - 1, "wait")
+
+    def _walk_off(self, c, b0, n):
+        """She walks off the floor and back (the plan's walk_off, verse 2, round 25): the hands open by b0 - 0.4 (from the
+        end of her anchor, as at a rotation's release: human interventions 10), she walks out along the config's
+        `walk_off.out` from the end of her slot she anchored at and back along `walk_off.back` to her anchor, half the beats
+        each way, on the beat, alone (self-propelled), turning round at the far end toward her free foot's side; her first
+        step turns toward her free foot, half turned (decisions 26). He marks time in place, watching her. The plan's
+        settle that follows retakes the hands (`_settle_back`)."""
+        W = self.cfg["walk_off"]
+        lead, fol = c.lead, c.follow
+        for L in c.links.values():
+            L.ramp(self.T(b0 - 1.0), self.T(b0 - 0.4), float(L.w(self.T(b0 - 1.01))[0]), 0.0)
+            if any(t_ > self.T(b0 - 1.0) for t_, _v in L.r.k):
+                L.r.k = [kv for kv in L.r.k if kv[0] <= self.T(b0 - 0.3)]
+                L.r._ready = False
+                L.r.add(self.T(b0 - 0.3), [0.0])
+        start = np.array(max(fol.ck, key=lambda kv: kv[0])[1])
+        fol.key(self.T(b0 - 0.45), start, None)
+        sgn = float(np.sign(c.u[0])) if c.u[0] != 0 else 1.0      # the slot's end she is at (+X or -X)
+        home = self.world_pt(c.lane, self.T(b0 + n - 1), c.O + c.geo["A"] * c.u)
+        n_out = n // 2
+        out_ = [start] + [np.array([sgn * x, y]) for x, y in W["out"]]
+        back_ = [out_[-1]] + [np.array([sgn * x, y]) for x, y in W["back"]] + [home]
+        # out, feet together at the far end turned a quarter toward the side she turns round to (her free foot's then),
+        # and back, the first step half turned on (decisions 26)
+        free_ = "R" if fol.weight_foot == "L" else "L"
+        free_back = free_ if n_out % 2 == 0 else ("R" if free_ == "L" else "L")
+        d_out = yaw_of(unit(out_[-1] - out_[-2]))
+        turn_ = -90.0 if free_back == "R" else 90.0
+        b_mid = self._walk_steps(fol, out_, b0, n_out, d_out + turn_, free_)
+        b_end = self._walk_steps(fol, back_, b_mid + 1, n - n_out, yaw_of(c.u) + 180, free_back)
+        fol.walks.append((self.T(b0 - 0.5), self.T(b_end + 0.8)))
+        fol.look.append((self.T(b0), "dir", None))
+        fol.look.append((self.T(b_end - 1.5), "partner", lead.name))
+        fol.events.append((self.T(b0), f"walks off the floor and back (beat {b0} to {b_end})"))
+        for bb, f in self._alt(lead, b0, b0 + n - 1, "R"):
+            tp = self.T(bb) + lead.style["offset"] + self._jit(lead)
+            lead.step(StepEv(tp, self.T(bb), f, "mark", "wait", False, "wait", b0))
+        for bb in range(b0, b0 + n):
+            t = self.T(bb) + KAPPA
+            lead.key(t, self.world_pt(c.lane, t, c.O), yaw_of(c.u))
+        lead.look.append((self.T(b0 - 0.5), "partner", fol.name))
+        lead.events.append((self.T(b0), f"marks time, watching {fol.name} walk off and back"))
+        self._brake(fol, self.T(b0 + n - 0.5), self.T(b0 + n + 1.3))
+        c.last_A = c.geo["A"]
+
+    def _settle_back(self, c, b0, n, nx):
+        """She settles back in her anchor after the walk off and the hands are retaken over b0 - 0.6 to b0 + 0.4 (both for a
+        two-hand pattern next), with weight changes in place (round 25)."""
+        two = bool(nx and nx[0] == "pattern" and HANDS[nx[1]] == 2)
+        c.links["LR"].ramp(self.T(b0 - 0.6), self.T(b0 + 0.4), 0.0, 1.0)
+        if two:
+            c.links["RL"].ramp(self.T(b0 - 0.6), self.T(b0 + 0.4), 0.0, 1.0)
+        c.next_pattern = nx[1] if nx and nx[0] == "pattern" else "SP"
+        self._marks(c, b0, b0 + n - 1, "settle")
+
+    def _walk_steps(self, tr, path, b1, nsteps, end_yaw, free_foot):
+        """Walk a polyline in exactly nsteps steps on the beat from beat b1 (the first with the free foot), finishing with
+        the feet together at the end point facing end_yaw; each step faces along the path where it lands, the first
+        half turned toward the free foot's side (decisions 26). Her own timing, her own jitter stream for it (so the
+        draws after the build don't move: see `_rotate`). Returns the beat of the last step."""
+        path = [np.asarray(p, float) for p in path]
+        seg = [np.linalg.norm(path[i + 1] - path[i]) for i in range(len(path) - 1)]
+        total = sum(seg)
+
+        def at(s_):
+            d = s_ * total
+            for i, L in enumerate(seg):
+                if d <= L or i == len(seg) - 1:
+                    return path[i] + (path[i + 1] - path[i]) * (d / max(L, 1e-9)), unit(path[i + 1] - path[i])
+                d -= L
+        jit_main_, tr.jit = tr.jit, rng(f"m3_dance_jitter_{tr.name}_walkoff_{b1}")
+        w = np.ones(nsteps)
+        w[[0, -1]], w[[1, -2]] = 0.55, 0.85
+        prof = np.concatenate([[0.0], np.cumsum(w)])
+        prof /= prof[-1]
+        foot = free_foot
+        b = b1
+        for i in range(1, nsteps + 1):
+            c_, d = at(prof[i])
+            # (facing along the path a little ahead of the step, so a turn in the path is shared by the steps into it)
+            _c2, d2 = at(min(1.0, prof[i] + 0.35 / max(total, 1e-6)))
+            yaw = yaw_of(unit(d + d2))
+            if i == 1:
+                cur = tr.cur_yaw
+                tw_ = wrap180(yaw - cur)
+                if abs(tw_) > 150.0:
+                    # (a turn about: toward the free foot's side, her right foot free turning clockwise)
+                    tw_ = -abs(tw_) if foot == "R" else abs(tw_)
+                outside_ = (tw_ < -45.0 and foot == "L") or (tw_ > 45.0 and foot == "R")
+                yaw = cur + (1.0 if outside_ else 0.5) * tw_
+            if i == nsteps:
+                yaw = end_yaw
+            elif i == nsteps - 1:
+                yaw = yaw_of(d) + 0.5 * wrap180(end_yaw - yaw_of(d))
+            tp = self.T(b) + tr.style["offset"] + self._jit(tr)
+            tr.step(StepEv(tp, self.T(b), foot, "walk", "walk", False, "walk", b1))
+            tr.key(tp + KAPPA + 0.05, c_, yaw)
+            foot = "R" if foot == "L" else "L"
+            b += 1
+        tr.jit = jit_main_
+        tr.events.append((self.T(b1), f"walk {total:.2f} m in {nsteps} steps"))
+        return b - 1
 
     def _marks(self, c, b0, b1, label):
         """Both partners change weight in place on each beat of [b0, b1] (the lead ending on his right, the follow on
@@ -1764,6 +1969,12 @@ class Plan:
 
     def _pattern(self, c, name, b0):
         G = self._geometry(c, name)
+        if name == "WHIP" and getattr(c, "prev_name", None) == "TUCK" and WHIP_AFTER_TUCK_FROM is not None and \
+                b0 >= WHIP_AFTER_TUCK_FROM:
+            # (a whip that follows a tuck turn: her turn into the hold later, WHIP_AFTER_TUCK_TURN; round 25)
+            G["fol_turn_late"] = WHIP_AFTER_TUCK_TURN
+            c.follow.events.append((self.T(b0), f"whip after a tuck turn (beat {b0})"))
+            self.__dict__.setdefault("whips_after_tuck", []).append((c.lead.name, c.follow.name, b0))
         if name == "TUCK":
             # (before a rotation's release her way back is evened out over the turn: TUCK_TRAVEL)
             G["to_release"] = any(rb_ == b0 + LENGTH[name] for _be, rb_, _c in self.rotations)
@@ -1977,14 +2188,24 @@ class Plan:
         for i, c in enumerate(cps):
             j = (i - 1) % n if cfg["rotate_direction"] < 0 else (i + 1) % n
             new_follow[j] = c.follow
-        restart_main = cfg["main_restart_beat"]
+        # (the main couple's restart beat per rotation: a list by rotation, or one beat for the first; round 25)
+        rm_ = cfg["main_restart_beat"]
+        restart_main = int(rm_[k]) if isinstance(rm_, (list, tuple)) else int(rm_)
         offs = cfg["sequence"]["class_start_offsets"]
         ro = rng(f"m3_dance_restart_{k}")
         off_draw = [int(ro.choice(offs)) for _ in range(n)]
+        self.restart_draws = getattr(self, "restart_draws", {})
+        self.restart_draws[k] = {"main": restart_main, "offsets": off_draw}
         starts = {}
         for j, c in enumerate(cps):
             fol = new_follow[j]
             lead = c.lead
+            # (from the second rotation on, her walk's and settle's jitter come from a stream of their own: on her own
+            # stream they moved every later draw on it, and her steps' jitter is drawn from it after the build, from her
+            # first step on; extending the horizon over rotation 2 moved every follow's steps from 10.8 s; round 25)
+            jit_own_ = k >= 1
+            if jit_own_:
+                jit_main_, fol.jit = fol.jit, rng(f"m3_dance_jitter_{fol.name}_rot{k + 1}")
             geo = distances(self.dims[lead.person], self.dims[fol.person], cfg)
             tgt_t = self.T(rb + 6)
             target = self.world_pt(j, tgt_t, c.O + geo["A"] * c.u)
@@ -2010,6 +2231,8 @@ class Plan:
             starts[j] = s
             # the follow settles in her anchor and changes weight until the beat before the start
             self._settle(fol, lead, c, j, b_arr + 1, s - 1, geo)
+            if jit_own_:
+                fol.jit = jit_main_
             # the lead marks time from the release until the start, ending on his right
             for bb, f in self._alt(lead, rb, s - 1, "R"):
                 tp = self.T(bb) + lead.style["offset"] + self._jit(lead)
@@ -3622,6 +3845,15 @@ class Plan:
         tr.stretch_s = Samples(t0, dt, gauss_smooth(np.clip(stretch if tr.role in ("lead", "follow") else
                                                             np.zeros(n), -0.4, 0.4), 3))
 
+    def _fol_lead_dh(self, tr, t):
+        """How much taller her lead at t is than she is (m; 0 if none)."""
+        ld_ = next((nm for ta, tb, nm in tr.partners if ta <= t + 0.5 < tb), None)
+        return float(self.dims[self.tracks[ld_].person]["height"] - self.dims[tr.person]["height"]) if ld_ else 0.0
+
+    def _prev_pattern(self, tr, b0):
+        """The pattern a dancer danced into the one starting on beat b0 (ending on it), or None."""
+        return next((nm for b_, nm, n_ in tr.patterns if b_ + n_ == b0), None)
+
     def _fol_feet_pair(self, tr, t, b0=None):
         """Her steps in a whip moved by label for the couple she dances it with at t (`WHIP_FOL_FEET_PAIR`, "lead/follow", or
         "lead/follow@beat" for one of their whips)."""
@@ -3634,14 +3866,16 @@ class Plan:
                    any(nm == tr.name and ta <= t + 0.5 < tb for ta, tb, nm in f_.partners)), None)
         return 0.0 if fo is None else float(self.dims[tr.person]["height"] - self.dims[fo.person]["height"])
 
-    def _j_lead_feet(self, tr, t):
+    def _j_lead_feet(self, tr, t, b0=None):
         """His steps of the J placed by label (`WHIP_J_LEAD_FEET`), with a couple's own places over them
-        (`WHIP_J_LEAD_FEET_PAIR`, by "lead/follow" as they dance the whip at t)."""
+        (`WHIP_J_LEAD_FEET_PAIR`, by "lead/follow" as they dance the whip at t, or "lead/follow@beat" for one of their
+        whips: round 25)."""
         if not WHIP_J_LEAD_FEET_PAIR:
             return WHIP_J_LEAD_FEET
         fo = next((f_.name for f_ in self.tracks.values() if f_.role == "follow" and
                    any(nm == tr.name and ta <= t + 0.5 < tb for ta, tb, nm in f_.partners)), None)
-        jf_ = {**WHIP_J_LEAD_FEET, **WHIP_J_LEAD_FEET_PAIR.get(f"{tr.name}/{fo}", {})}
+        jf_ = {**WHIP_J_LEAD_FEET, **WHIP_J_LEAD_FEET_PAIR.get(f"{tr.name}/{fo}@{b0}",
+                                                              WHIP_J_LEAD_FEET_PAIR.get(f"{tr.name}/{fo}", {}))}
         return {k_: v_ for k_, v_ in jf_.items() if v_ is not None}     # (None: that step as the pattern places it)
 
     def _feet(self, tr):
@@ -3759,13 +3993,21 @@ class Plan:
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = np.asarray(tr.pelvis(ev.t) if hasattr(tr, "sway") else tr.X(ev.t))[:2] + TUCK_STEP5_UNDER[0] * fwd_of(yl_) + \
                     TUCK_STEP5_UNDER[1] * left_of(yl_)
-            elif ev.pattern == "WHIP" and tr.role == "lead" and ev.label in self._j_lead_feet(tr, ev.t):
+            elif ev.pattern == "WHIP" and tr.role == "lead" and ev.label in self._j_lead_feet(tr, ev.t, ev.b0):
                 # (his steps of the J, placed in his own frame against his centre of mass as each lands: his left foot back
                 # on 1, a step that reads, and his right foot of 2 forward of it, so his legs don't pass through each other
                 # as he leaves the slot; round 21. Per couple where their sizes need another place: round 22)
-                jf_ = self._j_lead_feet(tr, ev.t)
+                jf_ = self._j_lead_feet(tr, ev.t, ev.b0)
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = np.asarray(tr.X(ev.t))[:2] + jf_[ev.label][0] * fwd_of(yl_) + jf_[ev.label][1] * left_of(yl_)
+            elif ev.pattern == "WHIP" and tr.role == "follow" and WHIP_AFTER_TUCK_FROM is not None and \
+                    ev.b0 >= WHIP_AFTER_TUCK_FROM and ev.label in WHIP_AFTER_TUCK_FOL_FEET and \
+                    not self._fol_feet_pair(tr, ev.t, ev.b0) and self._prev_pattern(tr, ev.b0) == "TUCK" and \
+                    (not WHIP_AFTER_TUCK_TALL or self._fol_lead_dh(tr, ev.t) >= TUCK_TALL_DH_M):
+                # (a whip that follows her tuck turn, for every couple: her walk-in step of 2 further to her left; round 25)
+                yl_ = float(tr.yaw(ev.t)[0])
+                ff_ = WHIP_AFTER_TUCK_FOL_FEET[ev.label]
+                pos = pos + ff_[0] * fwd_of(yl_) + ff_[1] * left_of(yl_)
             elif ev.pattern == "WHIP" and tr.role == "follow" and WHIP_FOL_FEET_PAIR and \
                     ev.label in self._fol_feet_pair(tr, ev.t, ev.b0):
                 # (a couple's own place for one of her steps in the whip, against where the pattern puts it, in her frame as

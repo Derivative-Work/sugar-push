@@ -1,0 +1,59 @@
+{
+ "_what": "round 25's review of the new span (scripts/m3_dance_review_video.py --clips): each clip full speed, then half speed; beats on the grid (timing/timing_map.json), two of the pipeline's preview views side by side",
+ "clips": [
+  {
+   "title": "chorus 1's tail: the anchor held, then the whip at 99 ('Cancel anytime' in the closed hold), Lead 2",
+   "b0": 97.5,
+   "b1": 107.5,
+   "cams": [
+    "side",
+    "overhead"
+   ]
+  },
+  {
+   "title": "the whip at 107, straight from the whip at 99 (the whisper again), Lead 2",
+   "b0": 106.5,
+   "b1": 115.5,
+   "cams": [
+    "side",
+    "overhead"
+   ]
+  },
+  {
+   "title": "verse 2: the hands open, her walk off the floor and back, Lead 2 marking time; the hands retaken",
+   "b0": 125.0,
+   "b1": 145.0,
+   "cams": [
+    "overhead",
+    "wide"
+   ]
+  },
+  {
+   "title": "rotation 2: she walks from Lead 2 to Partner 3 (lane 1); the class restarts on 156 and 159",
+   "b0": 148.5,
+   "b1": 160.0,
+   "cams": [
+    "line",
+    "side"
+   ]
+  },
+  {
+   "title": "the tuck turn at 156, Partner 3",
+   "b0": 155.5,
+   "b1": 162.5,
+   "cams": [
+    "side",
+    "overhead"
+   ]
+  },
+  {
+   "title": "the class, wide: chorus 1's tail in sugar pushes (S4.7a), then verse 2",
+   "b0": 103.0,
+   "b1": 125.0,
+   "cams": [
+    "wide",
+    "line"
+   ]
+  }
+ ]
+}

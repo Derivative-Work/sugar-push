@@ -1702,3 +1702,36 @@ FLUX.2's keys draw every class dancer in view as a white person, and LTX-2.3 kee
 - **Question 9:** the keys light the hall much brighter than Blender. That goes to the M5 look pass.
 - **The human sees** the lever sheet and the lead agent's crops as evidence of the whitening and of desc2, labelled a
   test. No take is offered.
+
+## 75. 2026-11-29 — Rig round 25 taken as the base: the rig reads the whole-song plan through beat 167; its new span's misses go to round 26 (agent, from production log 67; for M5)
+
+Production log 67. Decisions 71's plan, from beat 96, is in the rig up to chorus 2's held push. Beats 16–93 are round
+24's to the bit.
+- **Proposals 135–142 accepted:**
+  - the horizon over the song, with the follows' build-time jitter on streams of their own;
+  - the rig reading the plan from 96;
+  - `main_restart_beat` per rotation;
+  - her walk off the floor and back;
+  - Lead 2's two whips drawn later, and Lead 1's pieces by beat;
+  - the whip after a tuck turn, gated from 96;
+  - the audit's release → walk from her stop;
+  - the new spans in the pipeline.
+  143 (the pieces tried) is recorded.
+- **Question 89:** chorus 1's last 2.6 beats (93.3–96) lead into the plan's hold and push instead of round 24's whip
+  and tuck turn. Taken: the patterns are unchanged and every check holds.
+- **Question 90:** T5c's rule is for 72 only if the human re-plans chorus 1 (decisions 71, question 13).
+- **Question 91:** taken. It changes no accepted reading.
+- **Question 93:** the walk is taken as built: 1.1 m/s, 6.3 m at the farthest. The cameras' stage frames it.
+- **Question 94:** the third dancer (S5.1) gets a body of his own and a path round her turn, in a round of its own with
+  S5.1's camera.
+- **Question 95:** the stand-in push at 168 stands until question 14 is answered.
+- **Question 96:** the human sees the workbench video now, labelled. Eevee and the depth guides come with round 26.
+- **Round 26, now** (questions 92 and 97). Beats 96–162's misses against round 24's levels, the main couple first:
+  - the side pass at 162's cue a count early;
+  - her dip in the whip at 107 back to the accepted whips' 2.4 cm;
+  - the class's pelvis drops (tuck turn 5.8, side pass 6.6, underarm pass 5.7 cm);
+  - the leads' legs through in side passes, back to round 24's count;
+  - lane 5's whip at 159, its feet crossed into the hold;
+  - Lead 1's hand jump at 142;
+  - the two early sends.
+  Beats 16–95 come out as round 25's. Timing gives way to geometry and safety (decisions 68).
