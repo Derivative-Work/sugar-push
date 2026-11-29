@@ -18,7 +18,9 @@ Asian and mixed looks in, every person plainly an adult.
   fit, repeats at least rules.repeat_apart_m apart on the floor, never the partner's figure; then swaps between same-sex
   dancers of the same cell that space repeats further on the floor and in A2's repeat cameras (crowd.repeat_cams).
 Writes config/m5_crowd_cast.json (dancers, counts, fits; new_people kept) and renders/m5/crowd_cast/cast_report.json.
-Usage: .venv/bin/python -I scripts/m5/crowd_cast.py
+- --amend 74:1,75:2 (decisions 89, K1): after the casting, the late people (rules.amend_only, left out of the draw so
+  the accepted cast draws the same) onto that many dancers each, of their own sex, skin and band, the 2025 four untouched.
+Usage: .venv/bin/python -I scripts/m5/crowd_cast.py [--amend 74:1,75:2]
 """
 import hashlib
 import json
@@ -89,7 +91,8 @@ def figure_table():
         if f in newp:
             v = newp[f]
             tex = {"african": "darkskinned"}.get(v["skin"].split("_")[1], "lightskinned")
-            info[f] = {"skin": "dark" if tex == "darkskinned" else "light", "band": v["skin"].split("_")[0],
+            # (the band as cast: 74 and 75 are young by years on the middle-aged texture, decisions 89 K1)
+            info[f] = {"skin": "dark" if tex == "darkskinned" else "light", "band": v.get("band", v["skin"].split("_")[0]),
                        "race": v["race"], "race_mix": v["race_mix"], "years": v["years"], "new": True,
                        "clothes": v["clothes"], "hair": v["hair"]}
         elif str(f) in SKINS:
@@ -127,13 +130,15 @@ def pool():
     return lib, new
 
 
-def main():
+def main(amend=None):
     S, INFO = figure_table()
     lib, new = pool()
     missing = [f for f in new if f not in S]
     if missing:
         raise SystemExit(f"new people not measured yet: {missing} (run blender/m5_crowd_people.py first)")
     P = lib + new
+    # people added after the cast was taken (decisions 89, K1) go in only by --amend, so the accepted cast draws the same
+    late = {int(f) for f in CC["rules"].get("amend_only", [])}
     slot = {c["id"]: c for c in LAYOUT["couples"]}
     names = sorted(PEOPLE)
     sexof = {n: "F" if PEOPLE[n]["woman"] else "M" for n in names}
@@ -174,7 +179,8 @@ def main():
     groups_of = lambda n: [g for g, m in (("keep", keep), ("mixed", mixed)) if n in m]     # noqa: E731
     group_of = lambda n: (groups_of(n) or [None])[0]                                        # noqa: E731
     # the 2025 four first (the smallest group, seen together), then the rest of the mixed-role dancers
-    order = sorted(names, key=lambda n: (0 if n in keep else 1 if n in mixed else 2, len(cands[n]), r.random()))
+    order = sorted(names, key=lambda n: (0 if n in keep else 1 if n in mixed else 2,
+                                         len([f for f in cands[n] if f not in late]), r.random()))
 
     def floor_ok(f, n):
         return all(np.linalg.norm(pos[n] - pos[m]) >= apart_m for m in uses[f])
@@ -184,7 +190,7 @@ def main():
         partner = PEOPLE[n]["partner"]
         options = []
         for f, ft in cands[n].items():
-            if len(uses[f]) >= max_uses[sx] or cast.get(partner) == f:
+            if f in late or len(uses[f]) >= max_uses[sx] or cast.get(partner) == f:
                 continue
             cell = (INFO[f]["skin"], INFO[f]["band"])
             deficit = need[sx].get(cell, 0)
@@ -247,6 +253,28 @@ def main():
         if after >= before - 1e-9:
             cast[a], cast[b] = fa, fb
             wearers[fb].discard(idx[a]); wearers[fa].discard(idx[b]); wearers[fa].add(idx[a]); wearers[fb].add(idx[b])
+    amended = {}
+    if amend:
+        # the late people onto a few dancers of their own cell (sex, skin, band), so every count stays: the 2025 four as
+        # cast (decisions 89, K6), never the partner's figure, nobody already East Asian; the transfer's fits first, then
+        # dancers whose figure is worn most, then the best fit; the dancers at least apart_m from each other
+        for spec in amend.split(","):
+            f, k = (int(x) for x in spec.split(":"))
+            wear = Counter(cast.values())
+            pool_ = [n for n in names if n not in keep and sexof[n] == CL.sex(f) and f in cands[n]
+                     and (INFO[cast[n]]["skin"], INFO[cast[n]]["band"]) == (INFO[f]["skin"], INFO[f]["band"])
+                     and INFO[cast[n]].get("race") != "asian" and cast[PEOPLE[n]["partner"]] != f
+                     and wear[cast[n]] > 1]
+            pool_.sort(key=lambda n: (cands[n][f]["method"] != "lbs", -wear[cast[n]], cands[n][f]["limb_dev"]))
+            chosen = []
+            for n in pool_:
+                if len(chosen) >= k:
+                    break
+                if any(np.linalg.norm(pos[n] - pos[m]) < apart_m for m in chosen):
+                    continue
+                amended[n] = [cast[n], f]
+                cast[n] = f
+                chosen.append(n)
     uses = {f: [n for n in names if cast[n] == f] for f in P}
 
     # the report
@@ -279,6 +307,8 @@ def main():
                       "limb_worst": ft["limb_worst"], "limb_dev": ft["limb_dev"],
                       "was": {"fig": p["fig"], "band": p["age"], "skin": p["skin"], "method": a2[n]["method"],
                               "limb_dev": a2[n]["limb_dev"], "height_m": p["height_m"]}}
+        if n in amended:
+            dancers[n]["amended_from"] = amended[n][0]
     races = Counter(INFO[cast[n]]["race"] for n in names)
     counts = {
         "before": {f"{k[0]}_{k[1]}": v for k, v in sorted(before.items())},
@@ -299,6 +329,7 @@ def main():
         "a2_limb_dev_max": max(a2[n]["limb_dev"] for n in names),
         "worst_bone_dev_max": max(abs(dancers[n]["worst_bone_ratio"] - 1) for n in names),
         "short_of_target": {f"{s}_{k[0]}_{k[1]}": v for s, t in need.items() for k, v in t.items() if v},
+        "amended": amended,
     }
     CC["dancers"] = dancers
     CC["counts"] = counts
@@ -314,4 +345,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    a_ = sys.argv[1:]
+    main(a_[a_.index("--amend") + 1] if "--amend" in a_ else None)

@@ -56,7 +56,12 @@
    23,
    43
   ],
-  "_exclude_eye_check": "library figures left out of the recast after the eye check (decisions 80: any doubt fails): fig 8, a young Asian man in a suit and tie whose smooth face could read as a teenager in a school uniform; fig 23, a woman of 56 whose short curly cap of hair over a smooth round face reads younger and boyish; fig 43, a woman of 40 whose round face under long hair could read late teens. All three were in part A2's crowd (five times each) and in the 2015 perimeter's pool (config/m4_look.json crowd.perimeter.figs)"
+  "_exclude_eye_check": "library figures left out of the recast after the eye check (decisions 80: any doubt fails): fig 8, a young Asian man in a suit and tie whose smooth face could read as a teenager in a school uniform; fig 23, a woman of 56 whose short curly cap of hair over a smooth round face reads younger and boyish; fig 43, a woman of 40 whose round face under long hair could read late teens. All three were in part A2's crowd (five times each) and in the 2015 perimeter's pool (config/m4_look.json crowd.perimeter.figs)",
+  "amend_only": [
+   74,
+   75
+  ],
+  "_amend_only": "people added after the cast was taken (decisions 89, K1: a young East Asian man and woman at 35 on the middle-aged texture), left out of the draw so the accepted cast draws the same, and cast onto a few dancers of their own cell by scripts/m5/crowd_cast.py --amend"
  },
  "new_people": {
   "_what": "new MPFB people (blender/m5_crowd_people.py: blender/m5_people.py's fit and build), each fitted to the solve body named in body (a class figure the crowd is solved on, renders/m5/crowd_solved/people.json solve_fig), numbered on from fig 53 with the library's rule (odd numbers women); age macro 0.5 = 25 years, +0.1 = 13 years; MakeHuman's generic faces, no face targets, nobody modelled on a real person; outfits from the library's own unbranded set (cleaned textures where MakeHuman printed its name), the skirt only with the black ankle boots (make_figures.person_spec's rule)",
@@ -531,6 +536,55 @@
    ],
    "eyebrows": "eyebrow008",
    "_why": "a young light-skinned woman of mixed look in place of 63 and 65, moved to the middle band after the eye check"
+  },
+  "74": {
+   "band": "young",
+   "body": 24,
+   "years": 35,
+   "age": 0.58,
+   "race": "asian",
+   "race_mix": {
+    "african": 0.05,
+    "asian": 0.9,
+    "caucasian": 0.05
+   },
+   "skin": "middleage_asian_male",
+   "hair": "short04",
+   "hair_val": 0.12,
+   "clothes": "male_casualsuit06",
+   "shoes": "shoes02",
+   "tint": [
+    0.12,
+    0.45,
+    0.85
+   ],
+   "eyebrows": "eyebrow001",
+   "_why": "decisions 89 K1: a young East Asian man, built at 35 with the middle-aged texture (MakeHuman's young East Asian faces read too young: fig 8, 63 at 32 and 35); counted young by years; kept only if he reads plainly adult"
+  },
+  "75": {
+   "band": "young",
+   "body": 27,
+   "years": 35,
+   "age": 0.58,
+   "race": "asian",
+   "race_mix": {
+    "african": 0.05,
+    "asian": 0.9,
+    "caucasian": 0.05
+   },
+   "skin": "middleage_asian_female",
+   "hair": "long01",
+   "hair_val": 0.12,
+   "clothes": "male_casualsuit01",
+   "shoes": "shoes04",
+   "tint": [
+    -0.08,
+    0.5,
+    0.8
+   ],
+   "eyebrows": "eyebrow003",
+   "_why": "decisions 89 K1: a young East Asian woman, built at 35 with the middle-aged texture; on fig 27's body (an East Asian woman's of 44); counted young by years; kept only if she reads plainly adult",
+   "_body_v1": "15: fitted at 3.3% (Spine1), over the 2% tolerance (fig 15 is a woman of 68, as for 57 and 65's first builds); rebuilt on 27, an East Asian woman of 44"
   }
  },
  "dancers": {
@@ -736,19 +790,19 @@
    "sex": "F",
    "partner": "lead_E03a",
    "solve_fig": 37,
-   "fig": 61,
+   "fig": 75,
    "new_person": true,
    "band": "young",
    "skin": "light",
-   "race": "caucasian",
-   "years": 34,
+   "race": "asian",
+   "years": 35,
    "method": "retarget",
-   "scale": 0.951,
+   "scale": 0.9836,
    "height_m": 1.615,
    "worst_bone": "Neck",
-   "worst_bone_ratio": 1.0235,
-   "limb_worst": "hips",
-   "limb_dev": 0.02,
+   "worst_bone_ratio": 0.9368,
+   "limb_worst": "LeftUpLeg",
+   "limb_dev": 0.0611,
    "was": {
     "fig": 43,
     "band": "middleage",
@@ -756,7 +810,8 @@
     "method": "retarget",
     "limb_dev": 0.0183,
     "height_m": 1.615
-   }
+   },
+   "amended_from": 61
   },
   "follow_E03b": {
    "slot": "E03b",
@@ -1408,19 +1463,19 @@
    "sex": "F",
    "partner": "lead_W01a",
    "solve_fig": 21,
-   "fig": 61,
+   "fig": 75,
    "new_person": true,
    "band": "young",
    "skin": "light",
-   "race": "caucasian",
-   "years": 34,
-   "method": "lbs",
-   "scale": 1.0,
+   "race": "asian",
+   "years": 35,
+   "method": "retarget",
+   "scale": 1.0361,
    "height_m": 1.701,
-   "worst_bone": "Spine1",
-   "worst_bone_ratio": 1.018,
-   "limb_worst": "LeftLeg",
-   "limb_dev": 0.0078,
+   "worst_bone": "Neck",
+   "worst_bone_ratio": 0.9089,
+   "limb_worst": "LeftUpLeg",
+   "limb_dev": 0.0429,
    "was": {
     "fig": 33,
     "band": "old",
@@ -1428,7 +1483,8 @@
     "method": "retarget",
     "limb_dev": 0.1022,
     "height_m": 1.701
-   }
+   },
+   "amended_from": 61
   },
   "follow_W01b": {
    "slot": "W01b",
@@ -3312,19 +3368,19 @@
    "sex": "M",
    "partner": "follow_W06b",
    "solve_fig": 18,
-   "fig": 72,
+   "fig": 74,
    "new_person": true,
    "band": "young",
    "skin": "light",
-   "race": "mixed",
+   "race": "asian",
    "years": 35,
    "method": "lbs",
    "scale": 1.0,
    "height_m": 1.755,
-   "worst_bone": "height",
-   "worst_bone_ratio": 0.9905,
+   "worst_bone": "LeftUpLeg",
+   "worst_bone_ratio": 1.0414,
    "limb_worst": "LeftUpLeg",
-   "limb_dev": 0.0088,
+   "limb_dev": 0.0414,
    "was": {
     "fig": 28,
     "band": "old",
@@ -3332,7 +3388,8 @@
     "method": "retarget",
     "limb_dev": 0.0688,
     "height_m": 1.755
-   }
+   },
+   "amended_from": 72
   },
   "lead_W07a": {
    "slot": "W07a",
@@ -3767,13 +3824,13 @@
    "dark": 57
   },
   "races_after": {
-   "caucasian": 30,
-   "asian": 15,
+   "caucasian": 28,
+   "asian": 18,
    "african": 51,
-   "mixed": 18
+   "mixed": 17
   },
   "new_people_dancers": 62,
-  "figures_used": 38,
+  "figures_used": 40,
   "uses": {
    "0": 3,
    "1": 5,
@@ -3800,7 +3857,7 @@
    "58": 3,
    "59": 3,
    "60": 3,
-   "61": 4,
+   "61": 2,
    "62": 3,
    "63": 2,
    "64": 3,
@@ -3811,17 +3868,19 @@
    "69": 3,
    "70": 4,
    "71": 3,
-   "72": 4,
-   "73": 3
+   "72": 3,
+   "73": 3,
+   "74": 1,
+   "75": 2
   },
   "nearest_repeat_m": 6.08,
   "repeats_under_apart_m": 0,
   "methods": {
-   "retarget": 60,
-   "lbs": 54
+   "retarget": 61,
+   "lbs": 53
   },
   "limb_dev_max": 0.1978,
-  "limb_dev_median": 0.025,
+  "limb_dev_median": 0.0288,
   "a2_limb_dev_median": 0.0686,
   "a2_limb_dev_max": 0.2162,
   "worst_bone_dev_max": 0.49049999999999994,
@@ -3830,6 +3889,20 @@
    "F_dark_old": 1,
    "M_dark_old": -1,
    "M_light_old": 1
+  },
+  "amended": {
+   "lead_W06b": [
+    72,
+    74
+   ],
+   "follow_W01a": [
+    61,
+    75
+   ],
+   "follow_E03a": [
+    61,
+    75
+   ]
   }
  },
  "pool": {
@@ -3873,7 +3946,9 @@
    70,
    71,
    72,
-   73
+   73,
+   74,
+   75
   ]
  }
 }

@@ -104,8 +104,106 @@ def class_outfits():
     return [LIBSPEC[f"fig_{f:02d}_stand"]["clothes"] for f in figs]
 
 
+# K8 (decisions 89): the crowd's trousers in denim, black, grey and khaki only. An outfit's texture is one atlas for top
+# and trousers, so part A2's hue turn (m4_crowd.Outfits) turned the jeans too (pastel and green jeans). The trousers (or
+# the skirt, or a suit) are masked on the atlas (scripts/m5/crowd_trouser_masks.py) and take the raw texture through a
+# trouser tint of their own, cycling over BOTTOMS; the top keeps A2's cycle. Hue/Saturation node: (hue turn, saturation,
+# value); a turn of -0.486 takes denim's blue (about 215 degrees) to khaki (about 40).
+BOTTOMS = [("denim", 0.0, 1.0, 1.0), ("black", 0.0, 0.0, 0.22), ("khaki", -0.486, 0.42, 1.15), ("grey", 0.0, 0.0, 0.72),
+           ("dark denim", 0.0, 1.1, 0.55)]
+# the skirt (grey-green) and the suit (grey): their own greys
+GREYS = [("as made", 0.0, 1.0, 1.0), ("black", 0.0, 0.0, 0.35), ("grey", 0.0, 0.0, 0.95), ("charcoal", 0.0, 0.0, 0.6)]
+MASKS = OUT / "masks"
+
+
+class CrowdOutfits(MCR.Outfits):
+    """m4_crowd.Outfits with the trousers apart: the top's hue and lightness turn as part A2's (the outfit's first wearer
+    keeps its colour), the trousers from the raw texture through the next of BOTTOMS (GREYS for the skirt and the suit),
+    by the outfit's trouser mask."""
+
+    def __init__(self):
+        super().__init__()
+        self.nb = 0
+        self.cache = {}
+
+    def tint(self, objs):
+        out = []
+        for o in objs:
+            if o.type != "MESH" or not STG.is_clothes(o):
+                continue
+            k = self.key(o)
+            i = self.n.get(k, 0)
+            self.n[k] = i + 1
+            mpath = MASKS / f"{k}_trousers.png"
+            pal = GREYS if k in ("female_elegantsuit01", "male_elegantsuit01") else BOTTOMS
+            bottom = pal[self.nb % len(pal)] if mpath.exists() else None
+            self.nb += 1
+            if i == 0:
+                hv = None
+            else:
+                hues, vals = MCR.CR["outfit_hues"], MCR.CR.get("outfit_values") or [1.0]
+                hv = (hues[(i - 1) % len(hues)], vals[(i - 1) % len(vals)])
+            for sl in o.material_slots:
+                if sl.material is None:
+                    continue
+                key = (sl.material.name, hv, bottom[0] if bottom else None)
+                if key not in self.cache:
+                    self.cache[key] = two_tone(sl.material, hv, bottom, mpath)
+                sl.link = "OBJECT"
+                sl.material = self.cache[key]
+            out.append((k, hv, bottom[0] if bottom else None))
+        return out
+
+
+def two_tone(base, hv, bottom, mpath):
+    """A copy of a clothing material: the top as part A2's tint (m4_crowd.tinted_hv, or as made), the trousers (the mask's
+    texels) from the raw texture through the bottom's Hue/Saturation."""
+    m = MCR.tinted_hv(base, *hv) if hv else base.copy()
+    m.name = f"{base.name}_m5c_{bottom[0] if bottom else 'top'}"
+    if bottom is None or not m.use_nodes:
+        return m
+    nt = m.node_tree
+    b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is None or not b.inputs["Base Color"].is_linked:
+        return m
+    inp = b.inputs["Base Color"]
+    top = inp.links[0].from_socket
+    tex, n = None, top.node
+    seen = set()
+    while n is not None and n.name not in seen:          # back up the colour chain to the image
+        seen.add(n.name)
+        if n.type == "TEX_IMAGE":
+            tex = n
+            break
+        lk = next((i_.links[0] for i_ in n.inputs if i_.is_linked and i_.type == "RGBA"), None)
+        n = lk.from_node if lk else None
+    if tex is None:
+        return m
+    hb = nt.nodes.new("ShaderNodeHueSaturation")
+    hb.inputs["Hue"].default_value = (0.5 + bottom[1]) % 1.0
+    hb.inputs["Saturation"].default_value = bottom[2]
+    hb.inputs["Value"].default_value = bottom[3]
+    nt.links.new(tex.outputs["Color"], hb.inputs["Color"])
+    mk = nt.nodes.new("ShaderNodeTexImage")
+    img = bpy.data.images.load(str(mpath), check_existing=True)
+    img.colorspace_settings.name = "Non-Color"
+    mk.image = img
+    if tex.inputs["Vector"].is_linked:
+        nt.links.new(tex.inputs["Vector"].links[0].from_socket, mk.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    A_ = next(x for x in mix.inputs if x.name == "A" and x.type == "RGBA")
+    B_ = next(x for x in mix.inputs if x.name == "B" and x.type == "RGBA")
+    out_ = next(x for x in mix.outputs if x.type == "RGBA")
+    nt.links.new(mk.outputs["Color"], mix.inputs["Factor"])
+    nt.links.new(top, A_)
+    nt.links.new(hb.outputs["Color"], B_)
+    nt.links.new(out_, inp)
+    return m
+
+
 def outfits():
-    o = MCR.Outfits()
+    o = CrowdOutfits()
     for k in class_outfits():
         o.n[k] = o.n.get(k, 0) + 1
     return o
@@ -326,6 +424,8 @@ def faces(a):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     figs = sorted({r["fig"] for r in CC["dancers"].values()})
+    if a.figs:                       # (only these: a new person's check before the casting takes them)
+        figs = [int(x) for x in a.figs.split(",")]
     lib = DB.link_people(figs)
     parent = bpy.data.collections.new("m5c_faces")
     sc.collection.children.link(parent)
@@ -356,7 +456,10 @@ def faces(a):
         for o in list(c.objects):
             bpy.data.objects.remove(o)
         made.append(f)
-    (od / "faces.json").write_text(json.dumps({"figs": made}))
+    fj = od / "faces.json"
+    if a.figs and fj.exists():       # (added to the figures already rendered)
+        made = sorted(set(json.loads(fj.read_text())["figs"]) | set(made))
+    fj.write_text(json.dumps({"figs": made}))
     print(f"M5CROWDDRESS faces: {len(made)} figures", flush=True)
 
 
@@ -645,6 +748,7 @@ def main():
     ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--every", type=int, default=1)
     ap.add_argument("--frames", default="", help="dress: frames a-b of the saved poses instead of the shot's")
+    ap.add_argument("--figs", default="", help="faces: only these figures (added to faces.json)")
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--engine", default="eevee", help="lineup and faces: eevee, or cycles on the CPU")
     a = ap.parse_args(argv)

@@ -43,7 +43,7 @@ def lineup():
     c = CC["counts"]
     title = (f"M5 crowd recast: {len(rows)} dancers, roles, sex and solve bodies kept. Bands after: "
              f"{c['bands_after']}; skin after: {c['skin_after']}. Before: {c['before']}. "
-             f"* a new person (figs 54-73), -> the figure it replaces.")
+             f"* a new person (figs 54-75), -> the figure it replaces.")
     d.text((10, 8), title, fill=(0, 0, 0), font=font(20, True))
     d.text((10, 38), "Each cell: slot and role (L lead, F follow), sex; age band (years) and skin; figure. Rows of ten couples, "
            "lead then follow, in slot order; front views at the dressing's height and proportions.", fill=(40, 40, 40), font=font(18))

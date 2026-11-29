@@ -171,9 +171,12 @@
     49,
     50,
     51,
-    53
+    53,
+    8,
+    23,
+    43
   ],
-  "_exclude_from_crowd": "the swapped-in scale people and the new people (the latter are outside the crowd's pool of 0-47 anyway), kept out of the M5 crowd's casting",
+  "_exclude_from_crowd": "the swapped-in scale people and the new people (the latter are outside the crowd's pool of 0-47 anyway), kept out of the M5 crowd's casting; figs 8, 23 and 43 after the M5 eye check for anyone who could read as a child (decisions 80, 89: out of every crowd)",
   "counts": {
     "dark_now": 2,
     "dark_proposed": 7,

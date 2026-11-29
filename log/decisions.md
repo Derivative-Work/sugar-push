@@ -2223,3 +2223,18 @@ Production log 82.
     The hands stay in the rigid box, the feet on the step;
   - beats 16–378 unchanged, except what these add.
 - **Then the Blender animatic at 540p** (decisions 68's stage 3), with the camera plan's third pass and the dressed crowd.
+
+## 91. 2026-11-29 — The crowd recast's follow-up taken: two young East Asian adults, plainer trousers, the banned figures out of every pool (agent, from production log 83; for M5)
+
+Production log 83.
+- **K1 done:** figs 74 and 75, an East Asian man and woman built at 35 on the middle-aged texture, read plainly adult.
+  - Three young light-skinned dancers of their sex move onto them.
+  - Every count is kept: young, middle-aged and old 39/39/36, 57 dark-skinned.
+  - East Asian dancers go from 15 to 18, three of them young.
+- **K8 done:** the crowd's trousers take their own cycle (denim, black, khaki, grey, dark denim), and skirts and suits
+  greys only.
+- **P4 done:** figs 8, 23 and 43 are out of the perimeter's pool, A2's casting and the M5 crowd's.
+- **K9:** figs 74 and 75 go into `config/m5_figure_skins.json` with the band as cast.
+- **K10:** charcoal stays.
+- **K11:** A2's perimeter people join the 2015 wides at the animatic, with the new trouser colours.
+- **K12:** fig 2, the silhouette in the window across the street (S7.4), leaves the perimeter's pool.

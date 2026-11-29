@@ -562,9 +562,12 @@
       14,
       46,
       34,
-      26
+      26,
+      8,
+      23,
+      43
     ],
-    "_cast_exclude": "the staged clone donors (36, 25), so the clones' face isn't in the 2015 crowd, and the figures recast out of the dance in decisions 12-13 (14, 46, 34, 26); fig 19 let into the crowd (decisions 45)",
+    "_cast_exclude": "the staged clone donors (36, 25), so the clones' face isn't in the 2015 crowd, and the figures recast out of the dance in decisions 12-13 (14, 46, 34, 26); fig 19 let into the crowd (decisions 45); figs 8, 23 and 43 out of every crowd after the M5 eye check for anyone who could read as a child (decisions 80, 89)",
     "size": [
       1280,
       704
@@ -682,17 +685,13 @@
         30,
         42,
         22,
-        8,
         4,
-        2,
         40,
         10,
         28,
         6,
         0,
-        43,
         12,
-        23,
         45,
         7,
         47,
@@ -703,7 +702,7 @@
       ],
       "swap_44": 46,
       "_what": "2015: about half the free chairs taken, people waiting at the floor's edge, at the bar and along the mezzanine rail (keep: the share of these spots filled per view); figures from the crowd's pool, never within crowd.repeat_apart_m of their own floor copies; swap_44: the hall's scale person at table S1 is fig 44, Lead 2's figure, swapped out for this test for fig 46 (decisions 45; the M5 item from human interventions 23)",
-      "_figs": "first the figures recast out of the dance (decisions 12-13: off the floor, so the old pairing never dances), then the crowd's pool at a distance from their floor copies",
+      "_figs": "first the figures recast out of the dance (decisions 12-13: off the floor, so the old pairing never dances), then the crowd's pool at a distance from their floor copies; figs 8, 23 and 43 taken out after the M5 eye check (decisions 89)",
       "max_total": 8,
       "_max_total": "each figure at most this many times in a frame, floor and perimeter together; a spot stays empty rather than go past it (the floor alone now takes figures up to 7 times)"
     },
