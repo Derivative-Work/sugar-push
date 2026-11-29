@@ -1,4 +1,4 @@
-<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (Cut list tab, rev 5), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
+<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (Cut list tab, rev 9), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
 
 # Cut list
 
@@ -11,7 +11,7 @@
 | S1.3 | Intro | 4 | The Follow hangs her coat on the rack by the door | — | The coat stays there all film |
 | S1.4 | Intro | 4 | A camcorder on a tripod in the corner | REC dot | The camera |
 | S2.1 | "Free little dance, free little dance" | 4 | Lead 1 offers his hand; she takes it | — | His plain signet ring beside her own thin ring |
-| S2.2 | "All you wanted was the tapes" | 4 | Clean sugar push, mid-shot | REC dot tracks her | Lead 1's eyes flick to the camera mid-push |
+| S2.2 | "All you wanted was the tapes" | 4 | Clean sugar push, mid-shot | REC dot fixed in the corner (the camcorder's); a tracking frame follows her | Lead 1's eyes flick to the camera mid-push |
 | S2.3 | "Sugar in the wires, glow on my teeth" | 4 | Close: her smile under the string lights | — | — |
 | S2.4 | "You know the shape I make asleep" | 4 | Overhead: the couple travels the slot | "71 / 100" | — |
 | S2.5 | "You hum my name before I do" | 4 | Lead 1 murmurs in her ear; we never hear it | — | The DJ glances at a small monitor showing her |

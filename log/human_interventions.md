@@ -560,3 +560,17 @@ Append-only. Every human action: when, what, and why.
 - **Done by the agent:** decisions 100; the fix sent to the animatic's builder; the cut list's S2.2 overlay cell laid as
   a suggestion in the brief ("REC dot fixed in the corner (the camcorder's); a tracking frame follows her") for the
   human to accept.
+
+## 39. 2026-11-29 — The REC wording accepted; the slot line drawn under the dancers
+
+- **Note** (verbatim): "yes, that makes sense. also double check the slot line: it's hard to read since it's drawing on
+  top of the dancers"
+- **Read as:**
+  - **The REC change is accepted.** The agent accepted its suggestion in the brief's Cut list (S2.2's overlay: "REC
+    dot fixed in the corner (the camcorder's); a tracking frame follows her"; Cut list tab rev 9), and mirrored it to
+    `docs/cut_list.md`.
+  - **The slot line** (S1.2 "glows onto the floor", S8.2 "stays crisp", the overheads S4.4 and S11.4) is today a short
+    cyan stroke composited over the picture, across the dancers' legs, so it doesn't read as a line on the floor.
+    - It becomes a glowing line on the floor itself, behind the dancers: their bodies and feet pass in front of it.
+    - It runs the main couple's own slot end to end, bright enough to read in the dim hall.
+- **Done by the agent:** decisions 101; the fix sent to the animatic's builder.

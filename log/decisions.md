@@ -2394,3 +2394,14 @@ Production log 90.
 - **The same rule everywhere:** a REC indicator never moves with or sits beside a person.
 - **The cut list's S2.2 overlay cell** is laid as a suggestion in the brief: "REC dot fixed in the corner (the
   camcorder's); a tracking frame follows her". `docs/cut_list.md` is mirrored once it's accepted.
+
+## 101. 2026-11-29 — The slot line is drawn on the floor, behind the dancers, along the main couple's own slot (human, from human interventions 39; for M5)
+
+- **The slot line is part of the scene, not a flat overlay:** a glowing strip on the floor plane (emissive, with a soft
+  glow onto the boards), so dancers' bodies and feet occlude it.
+  - It runs the main couple's actual slot, end to end, as the rig places it at that beat. This replaces A10's drawing
+    on the class line.
+  - In S1.2 it glows on as the floor starts.
+  - In S8.2 it stays crisp while the floor warps around it.
+  - In the overheads (S4.4, S11.4) it is the line the picture names.
+- **The Cut list's S2.2 cell is accepted** (Cut list tab rev 9, mirrored).
