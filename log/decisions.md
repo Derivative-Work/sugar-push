@@ -2077,3 +2077,39 @@ Production log 77.
     2's walk round.
 - **Then:** the camera plan's second pass on the solved crowd (decisions 84), then round 30, the clones from 223 and the
   freeze.
+
+## 86. 2026-11-29 — Rig round 29 taken: the crowd danced by the rig, by year; 35 couples at S5.1; the crowd recast younger and dressed before the animatic; round 30 the clones and the freeze; the camera plan's second pass (agent, from production log 78; for M5)
+
+Production log 78.
+- **Proposals 168–174 and 176 accepted.** The crowd is danced by the rig's own solve on part A2's slots, by year. It
+  parts for rotation 1's walk round, nothing goes through anything, and the class is round 28's to the bit.
+- **Question 114:** W05a stays, a woman leading a man on the 2025 floor (decisions 44).
+- **Question 115:** the plan's density table is followed: 35 couples at S5.1.
+  - The cut at 120 is the year's jump to 2019, so 29 couples are gone across it, spread so the floor reads thinner
+    without a hole.
+  - Decisions 85's "off screen between S5.1 and S5.8" was my misreading of the plan.
+- **Question 116:** no passes on the packed floor, taken as floorcraft for the animatic. The human sees it there.
+- **Questions 117 and proposal 175: the crowd is recast and dressed before the animatic.**
+  - Today's crowd skews old: 58 "old" figures, 51 middle-aged, 5 young, and every dark-skinned dancer is old or
+    middle-aged.
+  - The recast keeps each slot's role, sex and body size, so the solved motion fits. It mixes ages from the twenties to
+    the sixties, every one plainly an adult, and keeps about half dark-skinned.
+  - New MPFB people are built where the library has none (young dark-skinned adults, decisions 69's finding).
+  - A2's dressing is retargeted onto the solved motion.
+- **Question 118:** the crowd's standing-check misses are left for the animatic. A crowd dancer a medium or close sees
+  is polished then, from the camera plan's second pass.
+- **Round 30: the clones and the freeze, beats 223–288** (config/m5_sequence.json main and lanes, floor.clones,
+  rig_new rank 12):
+  - question 115's 35 couples at S5.1;
+  - from S8.1 (223), the floor full again: 64 couples, every dancer but the Follow a clone, on two builds (one per
+    role, from white donors; lane 4's woman lead wears the lead clone; the instructor too);
+  - every couple in unison with the main couple (offsets 0) through the plan's items: SP ×3, TUCK, a hold, XSP ×2,
+    SP;
+  - the slots turned 180° are checked against their neighbours for bodies through bodies;
+  - the freeze at 266.5, in SP 264's tap, held to 288: every joint held, a balanced pose a real dancer could hold
+    (her tapped toe down, his weight on both feet), nobody mid-step;
+  - the class's 16–222 and the crowd's 16–223 unchanged, except question 115;
+  - output as the crowd's, for the camera plan.
+- **In parallel:**
+  - the camera plan's second pass on the solved crowd (decisions 84);
+  - the crowd's recast and dressing (above).

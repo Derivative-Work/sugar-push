@@ -5849,6 +5849,225 @@ hand trials' Q21; the checks above are this run's.
   463°/s, the largest ankle step 16.1 cm, the forces. Each is one instance in the class or a measure's edge, and the time box
   went to 1 to 5 first. A round of their own, before or after the clones?
 
+### Twenty-ninth round: the crowd by year (decisions 85)
+
+Round 28 is the base (production log 77, decisions 85). This round solves the social crowd by year over beats 16–223 with the
+rig's own machinery (decisions 43, 44, 46, 85; `config/m5_sequence.json` "floor"):
+1. the slots, figures, fits and mixed roles of part A2's accepted layout (`renders/m4/crowd/take_f/layout.json`, 57 social
+   couples), roles kept as they are; the crowd's skin and age mix reported;
+2. each couple danced by the rig's own solve, not copied: its own patterns from `class_patterns`, phrase-aware, a drawn level
+   and start offset, a seed stream of its own in `config/seeds.json`; S4.7a's sugar-push run danced into the crowd at offsets
+   inside the run;
+3. the density by year: 64 couples from the song's start, the thinning in S5 off screen between S5.1 and S5.8 with the east
+   column's lanes emptied first and the Follow's way off the floor clear, in 2025 the class plus W06a, E07a and W09a with a
+   woman leading a man among them, in 2026 the class alone from 200; nobody vanishing in a frame a camera might see;
+4. floorcraft through 223: rotation 1's walk round past the east column's inner slots, rotation 2's past E07a, S7.3's path; the
+   crowd yields to the class;
+5. the class and the main couple round 28's to the bit, every span 16–222;
+6. checks: nothing through anything, crowd against crowd and against the class, near misses of 5–20 cm fine; the class's
+   standing checks on the crowd in their own table; solve time and memory;
+7. the output the camera plan reads unchanged (`renders/m5/crowd_solved/<span>/joints.npz`, `people.json`);
+8. Eevee previews with the crowd and a review video.
+Time-boxed to about four hours (07:37 to about 11:40), the GPU and CPU free.
+
+**Where it landed:**
+- **The class and the main couple are round 28's to the bit** (`renders/m3/dance/` against `renders/m3/dance_round28/`, all
+  eight spans 16–222, every person and frame: 0.000000 m). The crowd is solved apart and never moves the class.
+- **1, met.** A2's 57 social couples on their slots, figures, fits and roles (10 of 57 not a man leading a woman, A2's nine and
+  W04a's part-F re-dress), the skin and age mix reported (5) with a proposal (175).
+- **2, met.** Every couple danced by the rig's own plan and solve, its own patterns drawn phrase-aware from its own seed stream
+  (`config/seeds.json` "m5_crowd_rig"), its level and start offset drawn; S4.7a's run danced as sugar pushes at offsets. On the
+  packed floor the draw leaves out the passes and the free spin, the floorcraft that lets it fit (3, question 116).
+- **3, met with a deviation.** 64 couples from the song's start to 124; the thinning off screen in the door scene (124–143), the
+  east lanes and the Follow's way off the floor empty from 124; the 2025 floor the class, W06a, E07a, W09a and W05a (a woman
+  leading a man) from 143; the class alone from 200. Two removals, both at cuts: 53 couples at 124, into the door scene (no
+  floor in frame until 143), and the four at 200, the cut from S6.9 to S7.1 where the counter moves on to 2026; nobody vanishes
+  inside a shot. W05a added (question 114); 64 through S5.1, not the plan's 35 (question 115).
+- **4, met.** Rotation 1's walk round: the ten east inner couples part as she passes; rotation 2's: E07a moved out of her path;
+  S7.3: the class alone. The crowd yields to the class.
+- **5, met.** (above)
+- **6, met for bodies, the standing checks reported.** No pair of dancers through another, crowd against crowd or against the
+  class, on any frame; the closest 7.9 cm, a near miss at the walk round. The class's standing checks on the crowd in their own
+  table (4): mostly at the class's levels; its misses listed with their numbers (question 118). Solve time and memory: the crowd
+  from nothing in about 20 minutes on the machine's 24 cores, under 1 GB a process.
+- **7, met.** `renders/m5/crowd_solved/<span>/joints.npz` and `people.json`, as the camera plan's loader reads them (6).
+- **8, met.** Eevee review renders with the crowd and the review video (7); the crowd drawn in flat grey on its solve figures
+  (question 117).
+
+**1. How each couple is solved** (`blender/dance_crowd.py`, `config/crowd_rig.json`; the class's code untouched). A2's layout
+gives each social couple its slot (centre, angle a few degrees off parallel, turned or not), its two crowd figures (the
+dressing: heights, fits, mixed roles) and the class figures its pairing was built on (`lead_rig_fig`, `follow_rig_fig`: bone
+lengths within about 5% of the crowd figure, heights matched). Each couple is planned by `CrowdPlan`, a `dance_steps.Plan` of
+its own group with one slot per couple, no rotation, no instructor and no main couple, and is otherwise the class's machinery:
+the same patterns and pattern code, the same simulation of the two bodies through the connection, the same footwork (the whips'
+footwork search, the feet kept apart, the dancer's own legs, the last feet pass) and the same posing and checks (`dance.Floor`,
+as `CrowdFloor`), on those class figures. Every random stream it draws (its style and level, start, patterns, jitter, ornaments,
+slot drift, the S4.7a run's start) comes from `config/seeds.json` "m5_crowd_rig" (2901) with the couple's id in the stream's
+name, in place of "main", so nothing of the class's is drawn twice and a couple's dance doesn't depend on its group. Its
+patterns are drawn as a class lane's (`class_patterns`, phrase-aware, 8-count patterns on the phrase's 1), its level from its
+own style draw, its first count drawn in beats 4–12 (the crowd dances from the song's start, before the class's count-in at 16),
+a starter of 2 or 4 beats first. S4.7a's sugar-push run: every couple dances three sugar pushes from its own start drawn in
+98–103, so the whole floor is in sugar pushes over 104–110 at offsets inside the run. The 57 couples are planned in eight groups
+at once (the 2025 four in one), three whip jobs each; posed per group and span. Four runs: the first with passes everywhere, the
+second to fourth with the floorcraft of 3 (the notes, `scratch/m3_dance/r29/notes.md`).
+
+**2. The density by year, and how couples leave.** All 57 social couples dance from their first counts (beats 4–12) to 124, so
+the floor holds 64 couples from the song's start through S4 and S5.1. At 124, the cut from S5.1 (the third dancer at her
+shoulder) to S5.2's door sign, 53 of them stop: S5.2 to S5.7 (124–143) see no floor (the door scene, `off_clock`), so they are
+off the floor when it is next seen at S5.8 and nobody vanishes in a frame a camera might see. That empties the east column's
+lanes at y −4.2 and −2.5 and the Follow's way off the floor and back (127–142) before she takes it. From S5.8 (143) the class
+dances with four: W06a, E07a and W09a, the plan's three, and W05a, a woman leading a man (A2's W05a: fig 33 leading fig 30),
+because none of the three is one (W06a and E07a are men leading women, W09a two women) and roles aren't recast; 11 couples
+against the plan's "about 10". In the same unseen window the four move off the class's slot ends (the west three 1 m out, E07a
+1.8 m out, eased over 128–140), and from 143 they dance every class pattern, passes too. At 200, the cut from S6.9 to S7.1 where
+the year moves on to 2026, they stop: the class alone from 200, S7.3's path to the table and the door clear. The camera plan's
+joints carry each leaving dancer as NaN from its beat on (`renders/m5/crowd_solved/<span>/joints.npz`), so a shot reads the
+floor as it is then. The plan's density table had 35 couples at S5.1 and 12 at S5.8; the brief has the thinning off screen
+between S5.1 and S5.8, which is what is built (question 115).
+
+**3. Floorcraft.** *The packed floor (to 124): no passes.* Run 1 danced every class pattern on A2's slots with each lead's home
+at his slot's end, as a class lane's is: 26 pairs of dancers went through each other (13 crowd against crowd, 13 crowd against
+the class, up to 26 cm torso into torso), a lane's inner and outer couples meeting between them and the east inner column
+meeting the class's follows at the +X end. A side or underarm pass sends the follow to her lead's far side, so a couple dancing
+them needs its slot's whole length, twice its anchor and the bodies (about 2.8 m), and A2's columns are 2.6 m apart and 0.4 m
+off the class's slot ends (A2 checked a 4-second copy, where no two facing ends met). So on the packed floor the crowd dances
+the class's patterns without the passes, the follow staying at her end of the slot: the passes' share goes to the sugar pushes
+and the extended pushes, the whip kept at the class's 10% (`no_pass_weights`: SP 0.61, XSP 0.17, TUCK 0.12, WHIP 0.10; the free
+spin left out too and its share given to the sugar push, run 3's spins having put her legs through each other 98 frames, up to
+7.3 cm), so each couple stays centred on its slot, the lead at one end and the follow at the other. This is decisions 43's "some
+run short", the leads steering by not sending her past them. The 2025 four dance every class pattern from 143, the floor empty
+round them, moved off the class's slot ends first (2). *Rotation 1's walk round* (follow0, 56.5–80.1, along x 3.1 through the
+east inner column): the ten couples whose slot centre is within 2.4–3.8 m of the hall's axis part as she passes
+(`CrowdPlan._part`): the hands open, the lead and the follow walk two steps out along their slot so the gap between them, their
+anchor and 0.3 m each side, is centred on her path, mark time watching her go by, walk two steps back and take hands again; the
+window is the beats she is within 1.5 m of the slot's centre across the floor, a beat and a half each side, at least six beats.
+*Rotation 2's walk round* (follow1, 152–176) passes E07a's slot: it moved 1.8 m out while no camera sees the floor. *S7.3's
+path* to the table and the door: the class alone. The crowd yields to the class: the class is round 28's to the bit (the crowd
+is solved separately and never moves it).
+
+**4. The checks.** *Nothing through anything* (`scripts/m3_crowd_check.py`: every frame of every span 16–223, each dancer as
+capsules on the solved keypoints, every pair of dancers from different couples within 1.5 m, crowd against crowd and against the
+class): no pair of dancers touches or passes through another, crowd against crowd or against the class, on any frame (197 pairs
+of dancers within 1.5 m of each other at some point, 4145 frames). The closest: rotation 1's walker (follow0) and lead_E10a, her
+forearm 7.9 cm from his hand at 80.4 as she passes the parted couple, 14 frames in the 5–20 cm band (the one near miss of that
+kind); then 21 cm (lead_E03a at 56.4), 23 cm (follow_E11a at 80.9), 26 cm, 30 cm, all at the walk round or the class's +X end.
+Run 1 (passes everywhere) had 26 pairs through each other, run 2 (no passes) none, but its parting couples skated (their places
+moved 0.6 m in a beat with only weight changes: hips 0.6 m down to reach, feet sliding 0.6 m/s); run 3 walked the parts (none
+through, the closest 7.9 cm); run 4, the final, opens the parts' hands earlier and drops the free spin (the same: none through,
+7.9 cm). *The class's standing checks on the crowd*, in their own table (`scratch/m3_dance/r29/crowd_table.py`, every crowd
+solve against the class's round 28 over 16–222; the crowd has about five times the class's dancer-frames, so counts run higher):
+
+| Check | The class, round 28, beats 16–222 | The crowd, round 29 (42 group solves) |
+|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | none; none | 6 fr, 3.1 cm; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | none; none | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none |
+| a hand or forearm in the partner's mesh (frames, deepest) | 1232 fr, 2.6 cm | 7263 fr, 3.1 cm |
+| own head (forearm) | 19 fr, 1.4 cm | 23 fr, 1.9 cm |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 81 fr, 3.0 cm; 7 fr, 1.7 cm | 202 fr, 4.6 cm; 3 fr, 1.3 cm |
+| in the whip's hold: his forearm on her upper arm; his hand on her back; her hand on his arm (deepest cm) | 4.9; 1.8; 0.0 | 5.6; 2.8; 0.1 |
+| own legs through (mesh), all | 40 fr | 54 fr |
+|   own legs, by pattern (frames, deepest cm) | follow - 2 fr 1.6, follow SPIN 8 fr 4.5, follow WHIP 1 fr 2.5, follow XLSP 5 fr 4.8, lead LSP 20 fr 2.2, lead WHIP 4 fr 2.5 | follow TUCK 13 fr 5.4, follow WHIP 16 fr 4.6, follow XLSP 6 fr 4.3, lead LSP 2 fr 1.3, lead WHIP 17 fr 4.9 |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | 1 fr, 1.7 cm; 4 fr, 2.2 cm | 5 fr, 3.2 cm; 7 fr, 2.0 cm |
+| hand jumps (over 3 cm) | 2 | 15 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (5.0) | 3 (6.6) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (4.4) | 0 (5.2) |
+| limb jumps over 6 cm, knee (largest cm) | 145 (10.0) | 254 (10.4) |
+| limb jumps over 6 cm, ankle (largest cm) | - | - |
+| limb jumps over 6 cm, hip (largest cm) | - | - |
+| limb jumps over 6 cm, shoulder (largest cm) | - | - |
+| hand moves over 1.3 m/s (the audit's, held follows' hands in it); free hands' fastest | 5; 1.72 | 10; 1.59 |
+| held hands, fastest (m/s) | 1.33 | 1.87 |
+| turns, follows' shoulders (deg/s, fastest) | 463 | 484 |
+| shoulder range: arm-frames over the gate | 125 | 139 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 18 of 19; 0.10 to 0.40 | 22 of 35; 0.00 to 0.65 |
+| pelvis drop, every pattern, most (cm; over 4.5) | LSP f 6.6, SP f 9.4, TUCK f 5.8, UAP f 5.7, WHIP f 8.1, WHIP l 4.6, XLSP f 7.7 | SP f 14.3, TUCK f 8.2, WHIP f 8.7 |
+| signals at or below 0; readable fails | 2; 0 | 4; 0 |
+| feet planted: slide (mm/s, most) | 0.20 | 0.27 |
+| closeness: noses (least, m); his arm to her head (least, m); fails | 0.220; 0.066; 24 | 0.210; 0.077; 63 |
+| the whip's hold: chests apart (least, m); her lean (least, deg) | 0.033; 4.6 | 0.024; 4.6 |
+| hips down for reach (most, m) | 0.104 | 0.144 |
+| dynamics: force / acceleration / jerk (most) | 13.4 / 10.7 / 112 | 12.4 / 10.1 / 103 |
+| wrists over their range (frames) | 1218 | 2170 |
+| palms connected: median / most (mm) | 39.8 / 130.0 | 40.3 / 128.9 |
+| timing, median landings, leads / follows (ms, range over the solves) | -24.4 to -21.1 / 14.2 to 40.9 | -30.8 to -15.2 / 29.3 to 79.7 |
+| solves: frames x dancers; solve time (s, all); largest memory (GB) | 62175; 440; - | 313210; 2340; 0.9 |
+
+Mostly at the class's levels or near them (the crowd's pairings are new, and the class's per-pairing pieces aren't theirs). Its
+misses: his held hand up to 1.87 m/s where a parting couple lets go before she passes (E02a at 52.5, E10a at 70.8; the class's
+fastest 1.33); 15 hand jumps (up to 5.2 cm) and his forearm in her torso's capsule 202 frames (up to 4.6 cm) as the crowd's
+whips' holds form (round 28's hold rules, gated from 168 for the class, made 74 frames of his upper arm in hers at up to 6.2 cm
+when tried on the crowd: off, `CROWD_HOLD_RULES_FROM`); 22 of 35 whips' entries read as a J (the class's per-pairing draw
+timings aren't the crowd's pairings'); the tuck turns' noses 21.0 cm at the closest (63 flagged under 25; the accepted line
+22.0); the follows' landings up to 80 ms after the count in a solve's median (the class's 41); W05a's sugar push at 129, her
+hips 14.3 cm down and 0.14 m for reach, while her slot moves out in the door scene, unseen. Solve time and memory: the eight
+plans at once, 638 to 1113 s a group (run 4), 0.22 to 0.26 GB each; the 42 group-span solves, 2340 s in all, 30 to 93 s each,
+under 1 GB each (in four to six at once); the whole crowd from nothing in about 20 minutes on the 24 cores.
+
+**5. The crowd's people** (A2's casting, kept: `people.json` carries each dancer's crowd figure, its skin and age from
+`config/m5_figure_skins.json`, and whether a woman). 114 dancers on 22 library figures, each figure four to seven times (kept 6
+m apart on the floor by A2's casting). Skin: 61 dark-skinned, 53 light. Age by skin texture: 58 old, 51 middle-aged, 5 young;
+and the two together lean: the dark-skinned dancers are 39 old and 22 middle-aged, none young, the light-skinned 19 old, 29
+middle-aged and 5 young. Sex: 56 women, 58 men. Roles: 47 couples a man leading a woman, 10 not (4 two men, 3 two women, 3 a
+woman leading a man: A2's nine and W04a, re-dressed two men in part F); 6 women lead, 7 men follow. The 2025 four: W05a (a
+dark-skinned old woman leading a dark-skinned middle-aged man), W06a, W09a (two dark-skinned old women) and E07a. The skew is
+the pool's: the library has 30 middle-aged textures, 16 old and 7 young, and 22 dark against 31 light, so A2's pool of 22 drew
+the old textures and the dark-skinned ones more than the library holds them. A proposal, not done this round (proposal 175):
+rebalance the crowd's pool toward the library's middle-aged and young figures while keeping about half dark-skinned, by
+recasting figures within the same fits (the solve bodies don't change, only the dressing).
+
+**6. The output the camera plan reads** (`scripts/m5/camera_plan.py` CROWD, its loader at about line 200, unchanged):
+`renders/m5/crowd_solved/<span>/joints.npz` for each span the crowd is on the floor (verse 1 to chorus 2; verse 3 has none),
+`frames` the class's own frames for that span (checked equal, file for file, against `renders/m3/dance_round28/`), `names`, and
+`kp_<name>` (frames × 66 × 3) for every crowd dancer, NaN from the dancer's leave beat on, so `load_rig` drops each into its
+timeline at `frames[0]` as it does the class; and `renders/m5/crowd_solved/people.json`: name → role, skin, woman, partner,
+slot, fig (the crowd figure, the dressing), solve_fig (the class figure solved), age, height_m, pattern (MW, WM, MM, WW),
+start_beat, leave_beat, crowd: true. Names are `lead_<slot>` and `follow_<slot>` (A2's slot ids, W00a to C3). Built by
+`blender/dance_crowd.py merge renders/m5/crowd_solved/groups renders/m5/crowd_solved renders/m3/dance_round28` from the groups'
+solves (`renders/m5/crowd_solved/groups/<span>/joints_g<g>.npz`, `checks_g<g>.json`, `plan_g<g>.txt`). Read back through the
+camera plan's own loader (`camera_plan.load_rig()`, imported read-only, nothing written): the 114 crowd dancers load beside the
+class's 15 on frames 322–4466; on the floor at 20, 60, 104 and 123.8: 114; at 124.2, 143, 150 and 199.8: 8; at 200.2 and 215:
+none. The crowd's plan dances from its first counts (4–12), but the joints, like the class's, start at 16 (frame 322), so a shot
+before 16 holds that frame's pose as the loader does for the class.
+
+**7. The renders and the review video.** Eevee previews with the crowd, for the review's windows (the whole song, two views at
+640×360 with 129 figures, would be about an hour of renders, three at once): `blender/dance_crowd.py render <clip> <b0> <b1>
+<cams>` solves the class over the window as the pipeline does and every crowd group then on the floor (from their footwork
+caches), draws the crowd in one flat grey (their solve figures are class figures; the dressing is A2's retarget, not redone:
+question 117), and renders the config's wide camera, a straight-down view of the whole floor (top) and S1.2's wide_entrance
+stand-in (entrance), Eevee at 8 samples. Six clips, three at once: 256 to 1418 s each (the scene, the class and the crowd solved
+over the window, 202 to 412 s; then about a frame a second a view), up to 5.3 GB of memory each. The review video
+(`renders/m5/crowd_solved/review/m3_crowd_round29.mp4`, 60 s, 1280×394), each clip at full speed with the song (a click on each
+1), two views side by side, the beat and the year on screen:
+- the 2015 floor wide, verse 1 (36–46: wide and entrance) and chorus 1 (84–94: wide and top);
+- rotation 1's walk round through the east column (56–80: wide and top), the inner couples parting as she passes;
+- the thinning across S5 (116–130: top and wide): 64 couples to 124, the floor in the door scene after (the film sees none of
+  124–143);
+- 2025's eleven couples with rotation 2's walk round past E07a, moved out (148–170: wide and top);
+- 2026's class alone (196–206: wide and top), the 2025 four stopping at 200.
+`scripts/manifest.sh` run after.
+
+**Proposals for decisions 86** (listed under "Twenty-ninth round (for decisions 86)" below): 168 to 176.
+
+**Open questions for the coordinator, from 114.**
+- **114. The 2025 floor's woman leading a man:** none of the plan's three is one (W06a and E07a are men leading women, W09a two
+  women), and the roles stay as they are, so W05a (a woman leading a man, A2's) stays on with them: 11 couples against the
+  plan's "about 10". Keep all four, or let W05a take W09a's place?
+- **115. The thinning:** built as the brief has it, off screen between S5.1 and S5.8: 64 couples through S5.1 (to 124), 11 from
+  S5.8 (143), the change in the door scene that sees no floor. The plan's density table has 35 at S5.1 and 12 at S5.8; S5.1
+  (120–124) is a shot of the floor, so 35 there would mean 29 couples gone at the cut into it. Keep 64 through S5.1?
+- **116. No passes on the packed floor** (3): the crowd's 2015 couples dance the class's patterns without the side and underarm
+  passes (and without the free spin), because A2's columns leave no room for a pass's travel; with them, 26 pairs went through
+  each other. The alternative is wider columns (fewer couples) or a layout made for full-length dancing. Accept as floorcraft?
+- **117. The crowd's bodies:** each couple is solved on the class figures its A2 pairing was built on (the camera plan reads
+  those bodies' keypoints), and `people.json` names the crowd figure that dresses it, as A2 dressed its copies. The dressing
+  itself (A2's retarget onto the crowd figures, scaled) isn't redone for the solved motion this round; the review renders show
+  the crowd in flat grey. Retarget for the camera plan's second pass, or only for the shots that render the crowd?
+- **118. The crowd's standing checks** (4) are the rig's own on new pairings: its whips' entries (22 of 35 read as a J, the
+  class's per-pairing draw timings not tuned for them), the follows' landing timing (up to 80 ms after the count against the
+  class's 41), the tuck turns' closeness (63 flagged, noses 21.0 cm at the closest), his hand at a part's release (1.87 m/s) and
+  the whips' holds forming (15 hand jumps). Background dancers in wides; a polishing round for them, or leave as the crowd's?
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -6621,6 +6840,34 @@ scratchpad, not kept:
 167. **Tried and off** (the text above): a faster push while his palm is in her (`CLOSED_PALM_RISE_PEN`), his fingers turned
      toward her spine only late (`FINGERS_SPINE_FORM`), a limit on follows' free hands (`FREE_HAND_VMAX`), two more own-legs
      rounds for tucks (`OWN_LATE2`), his step in as she turns smaller or later (`TUCK_LEAD_IN_LATE`).
+
+### Twenty-ninth round (for decisions 86)
+
+168. **The crowd danced by the rig's own solve** (1; `blender/dance_crowd.py`: `CrowdPlan`, a `dance_steps.Plan` of a group of
+     crowd couples, one slot per couple, no rotation, instructor or main couple; `CrowdFloor`, a `dance.Floor` on it, one copy
+     of the solve figure per dancer; the crowd's streams from `config/seeds.json` "m5_crowd_rig" 2901 with the couple's id in
+     each name; `config/crowd_rig.json`). The class's code untouched; the class round 28's to the bit.
+169. **The schedule** (2; `config/crowd_rig.json`): first counts drawn in 4–12; S4.7a's run as three sugar pushes from a start
+     drawn in 98–103; 53 couples stopping at 124 (the cut into S5.2, no floor in frame to 143); the 2025 four (W06a, E07a, W09a
+     and W05a, a woman leading a man) to 200, moved off the class's slot ends over 128–140; the class alone from 200.
+170. **Floorcraft on the packed floor: no passes and no free spin** (3; `no_pass_weights`, `CrowdPlan.sequence`; question 116),
+     and the 2025 four with every class pattern from 143 (`passes_from_2025`).
+171. **The east inner column parts for rotation 1's walk round** (3; `CrowdPlan._part`, config `parts`): the hands open over the
+     beat and a half before, two steps out, the gap centred on her path, two steps back, hands retaken.
+172. **The camera plan's crowd** (6; `dance_crowd.py merge`): `renders/m5/crowd_solved/<span>/joints.npz` on the class's frames,
+     NaN off the floor, and `people.json` (role, skin, woman, partner, slot, fig, solve_fig, age, height, pattern, start and
+     leave beats).
+173. **The crowd's checks:** `scripts/m3_crowd_check.py` (bodies through bodies across couples, crowd against crowd and against
+     the class, every frame: capsules on the keypoints, pairs within 1.5 m), and `scratch/m3_dance/r29/crowd_table.py` (the
+     class's standing checks over the crowd's solves, beside the class's).
+174. **Review renders with the crowd** (`dance_crowd.py render`: the class and the crowd groups solved together over a beat
+     window, the crowd in flat grey, wide, top and entrance cameras, Eevee) and `scratch/m3_dance/r29/review_video.py`.
+175. **A proposal, not done:** rebalance the crowd's figures toward the library's middle-aged and young textures, keeping about
+     half dark-skinned (5), by recasting within the same fits; and the dressing retargeted onto the solved motion (question
+     117).
+176. **Tried and off** (the text above): every class pattern on the packed floor (run 1: 26 pairs through each other); the parts
+     as weight changes in place while the slot moved (run 2: the feet skated); round 28's hold rules on the crowd's whips at
+     every beat (`CROWD_HOLD_RULES_FROM`, run 4: his upper arm in hers in the hold, 74 frames at up to 6.2 cm).
 
 ## Open questions for the human
 
