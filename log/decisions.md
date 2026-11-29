@@ -2168,3 +2168,28 @@ Production log 80.
   - C16, C20 and C21's repairs;
   - S6.9a;
   - S10–S12 once round 31 lands.
+
+## 89. 2026-11-29 — The crowd's recast and dressing taken; figs 8, 23 and 43 out of every crowd; casting read from the cast file (agent, from production log 81; for M5)
+
+Production log 81.
+- **P1, P2 and P6 accepted:**
+  - `config/m5_crowd_cast.json` is the crowd's working cast: 114 dancers on 38 figures, 20 of them new (figs 54–73).
+    Young, middle-aged and old are 39/39/36, each band about half dark-skinned, with the mixed-role dancers spread over
+    looks.
+  - The dressing runs on the rig's solve, re-run per shot window.
+  - `blender/m5_crowd_people.py` stays the way to add crowd people.
+- **P3 and K2:** figure, skin and age per crowd dancer are read from `config/m5_crowd_cast.json` by every reader: the
+  camera plan's rule 2 and question 19, the skin check and route (b)'s prompts. `people.json` stays the rig's solve
+  record, and the camera plan re-runs on the cast.
+- **P4 and K4:** figs 8, 23 and 43 failed the eye check for anyone who could read as a child (decisions 80). They leave
+  every crowd and the perimeter's pool (`config/m4_look.json` crowd.perimeter.figs) from now on. The M4 takes that drew
+  them are archived research, not on screen.
+- **P5 and K3:** the rig exports and checks the crowd from its first counts, for S1.1–S1.3.
+- **K1:** one more try at a young East Asian man and woman, built at 35 with the middle-aged texture, kept only if they
+  read plainly adult. Today the young third has East Asian ancestry only in two mixed looks.
+- **K5:** the look-alike pairs stay, each at least 6 m from its double.
+- **K6:** the 2025 four are taken as cast.
+- **K7:** the builds are accepted. New solve bodies only if the animatic shows a sameness.
+- **K8:** the outfit cycle is narrowed to denim, black, grey and khaki for the camera-real wides.
+- **The superseded first-round lineup and faces renders were overwritten, not archived.** It's noted in production log
+  81, and the rule stands: superseded renders go to `archive/`.

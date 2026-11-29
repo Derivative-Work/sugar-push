@@ -1,0 +1,509 @@
+{
+ "frames": [
+  346,
+  399
+ ],
+ "dancers": 114,
+ "methods": {
+  "lbs": 55,
+  "retarget": 59
+ },
+ "feet": {
+  "stances": 419,
+  "flagged_over_1cm": 0,
+  "max_added_slide_cm": 0.05,
+  "p95_added_slide_cm": 0.0,
+  "max_off_floor_cm": 0.38,
+  "max_solve_creep_cm": 3.54,
+  "worst": [
+   {
+    "dancer": "lead_E06a",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     382,
+     399
+    ],
+    "added_slide_cm": 0.05,
+    "off_floor_cm": 0.38,
+    "solve_creep_cm": 0.0
+   },
+   {
+    "dancer": "lead_E10b",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     346,
+     355
+    ],
+    "added_slide_cm": 0.02,
+    "off_floor_cm": 0.18,
+    "solve_creep_cm": 0.0
+   },
+   {
+    "dancer": "lead_E06a",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     361,
+     376
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.03,
+    "solve_creep_cm": 0.25
+   },
+   {
+    "dancer": "follow_C0",
+    "method": "retarget",
+    "foot": "L",
+    "frames": [
+     363,
+     388
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.28
+   },
+   {
+    "dancer": "follow_C0",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     346,
+     365
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.29
+   },
+   {
+    "dancer": "follow_C0",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     385,
+     399
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.0
+   },
+   {
+    "dancer": "follow_C1",
+    "method": "retarget",
+    "foot": "L",
+    "frames": [
+     364,
+     399
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.0
+   },
+   {
+    "dancer": "follow_C1",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     346,
+     368
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.16
+   },
+   {
+    "dancer": "follow_C1",
+    "method": "retarget",
+    "foot": "R",
+    "frames": [
+     383,
+     386
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.37
+   },
+   {
+    "dancer": "follow_C3",
+    "method": "retarget",
+    "foot": "L",
+    "frames": [
+     346,
+     366
+    ],
+    "added_slide_cm": 0.0,
+    "off_floor_cm": 0.0,
+    "solve_creep_cm": 0.37
+   }
+  ]
+ },
+ "hands": {
+  "joined_pairs": 109,
+  "joined_frames": 5517,
+  "max_dressed_cm": 9.18,
+  "max_added_cm": 1.09,
+  "pairs_added_over_1cm": 1,
+  "worst": [
+   {
+    "couple": "C0",
+    "hands": "L/R",
+    "frames": 43,
+    "solve_max_cm": 8.96,
+    "dressed_max_cm": 8.9,
+    "added_max_cm": 1.09,
+    "methods": "retarget/retarget"
+   },
+   {
+    "couple": "C3",
+    "hands": "L/R",
+    "frames": 54,
+    "solve_max_cm": 5.3,
+    "dressed_max_cm": 6.15,
+    "added_max_cm": 0.86,
+    "methods": "retarget/retarget"
+   },
+   {
+    "couple": "C3",
+    "hands": "R/L",
+    "frames": 47,
+    "solve_max_cm": 7.84,
+    "dressed_max_cm": 8.31,
+    "added_max_cm": 0.81,
+    "methods": "retarget/retarget"
+   },
+   {
+    "couple": "W09a",
+    "hands": "L/R",
+    "frames": 42,
+    "solve_max_cm": 8.71,
+    "dressed_max_cm": 9.12,
+    "added_max_cm": 0.79,
+    "methods": "retarget/lbs"
+   },
+   {
+    "couple": "W09a",
+    "hands": "R/L",
+    "frames": 13,
+    "solve_max_cm": 7.6,
+    "dressed_max_cm": 8.09,
+    "added_max_cm": 0.59,
+    "methods": "retarget/lbs"
+   },
+   {
+    "couple": "E10b",
+    "hands": "L/R",
+    "frames": 54,
+    "solve_max_cm": 5.91,
+    "dressed_max_cm": 6.36,
+    "added_max_cm": 0.49,
+    "methods": "retarget/lbs"
+   },
+   {
+    "couple": "E10b",
+    "hands": "R/L",
+    "frames": 29,
+    "solve_max_cm": 8.57,
+    "dressed_max_cm": 8.88,
+    "added_max_cm": 0.47,
+    "methods": "retarget/lbs"
+   },
+   {
+    "couple": "E11a",
+    "hands": "R/L",
+    "frames": 54,
+    "solve_max_cm": 5.77,
+    "dressed_max_cm": 6.06,
+    "added_max_cm": 0.39,
+    "methods": "retarget/retarget"
+   },
+   {
+    "couple": "W08a",
+    "hands": "R/L",
+    "frames": 54,
+    "solve_max_cm": 5.81,
+    "dressed_max_cm": 6.19,
+    "added_max_cm": 0.38,
+    "methods": "lbs/retarget"
+   },
+   {
+    "couple": "W08a",
+    "hands": "L/R",
+    "frames": 54,
+    "solve_max_cm": 5.76,
+    "dressed_max_cm": 6.11,
+    "added_max_cm": 0.35,
+    "methods": "lbs/retarget"
+   }
+  ]
+ },
+ "targets_cm": {
+  "wrist": {
+   "max": 0.0,
+   "p99": 0.0
+  },
+  "ankle": {
+   "max": 0.572,
+   "p99": 0.0
+  }
+ },
+ "clearance": {
+  "dressed": {
+   "pairs_under_2cm": 0,
+   "closest": [
+    [
+     0.559,
+     399,
+     "lead_W09b",
+     "lead_W10b",
+     0
+    ],
+    [
+     0.564,
+     350,
+     "follow_W00b",
+     "lead_W00a",
+     0
+    ],
+    [
+     0.586,
+     399,
+     "follow_C0",
+     "class:lead0",
+     0
+    ],
+    [
+     0.628,
+     383,
+     "lead_W00a",
+     "lead_W01a",
+     0
+    ],
+    [
+     0.662,
+     381,
+     "follow_W00a",
+     "lead_W01a",
+     0
+    ],
+    [
+     0.665,
+     346,
+     "follow_E05a",
+     "lead_E06a",
+     0
+    ],
+    [
+     0.676,
+     359,
+     "lead_E06a",
+     "lead_E07a",
+     0
+    ],
+    [
+     0.679,
+     346,
+     "follow_E12a",
+     "follow_E13a",
+     0
+    ]
+   ]
+  },
+  "as_solved": {
+   "pairs_under_2cm": 0,
+   "closest": [
+    [
+     0.559,
+     399,
+     "lead_W09b",
+     "lead_W10b",
+     0
+    ],
+    [
+     0.564,
+     350,
+     "follow_W00b",
+     "lead_W00a",
+     0
+    ],
+    [
+     0.586,
+     399,
+     "follow_C0",
+     "class:lead0",
+     0
+    ],
+    [
+     0.628,
+     383,
+     "lead_W00a",
+     "lead_W01a",
+     0
+    ],
+    [
+     0.657,
+     346,
+     "follow_E05a",
+     "lead_E06a",
+     0
+    ],
+    [
+     0.662,
+     381,
+     "follow_W00a",
+     "lead_W01a",
+     0
+    ],
+    [
+     0.669,
+     359,
+     "lead_E06a",
+     "lead_E07a",
+     0
+    ],
+    [
+     0.68,
+     346,
+     "follow_E12a",
+     "follow_E13a",
+     0
+    ]
+   ]
+  }
+ },
+ "within_couple": {
+  "limbs_deeper_than_solved_over_1cm": 0,
+  "worst": []
+ },
+ "joint_offsets_vs_solve": {
+  "shoulder": {
+   "median_cm": 0.27,
+   "max_cm": 4.74
+  },
+  "elbow": {
+   "median_cm": 0.12,
+   "max_cm": 5.45
+  },
+  "wrist": {
+   "median_cm": 0.0,
+   "max_cm": 0.0
+  },
+  "hip": {
+   "median_cm": 0.17,
+   "max_cm": 5.39
+  },
+  "knee": {
+   "median_cm": 0.5,
+   "max_cm": 11.51
+  },
+  "ankle": {
+   "median_cm": 0.06,
+   "max_cm": 3.01
+  }
+ },
+ "limb_jumps_dressed": {
+  "elbow": {
+   "over_3cm": 2,
+   "over_6cm": 0,
+   "over_10cm": 0,
+   "max_m": 0.0377
+  },
+  "wrist": {
+   "over_3cm": 0,
+   "over_6cm": 0,
+   "over_10cm": 0,
+   "max_m": 0.0286
+  },
+  "knee": {
+   "over_3cm": 53,
+   "over_6cm": 3,
+   "over_10cm": 0,
+   "max_m": 0.0784
+  },
+  "ankle": {
+   "over_3cm": 17,
+   "over_6cm": 3,
+   "over_10cm": 0,
+   "max_m": 0.0833
+  }
+ },
+ "limb_jumps_solved": {
+  "elbow": {
+   "over_3cm": 2,
+   "over_6cm": 0,
+   "over_10cm": 0,
+   "max_m": 0.0377
+  },
+  "wrist": {
+   "over_3cm": 0,
+   "over_6cm": 0,
+   "over_10cm": 0,
+   "max_m": 0.0286
+  },
+  "knee": {
+   "over_3cm": 51,
+   "over_6cm": 2,
+   "over_10cm": 0,
+   "max_m": 0.0774
+  },
+  "ankle": {
+   "over_3cm": 17,
+   "over_6cm": 3,
+   "over_10cm": 0,
+   "max_m": 0.0833
+  }
+ },
+ "solve_rigs_vs_saved_kp_mm": 0.021,
+ "timing_s": {
+  "hall_class": 30.5,
+  "dress": 32.6,
+  "retarget": 10.6
+ },
+ "class_cast": {
+  "lead1": [
+   48,
+   52,
+   1.019,
+   [
+    "male_casualsuit03",
+    "shoes04"
+   ]
+  ],
+  "lead4": [
+   49,
+   52,
+   1.014,
+   [
+    "male_casualsuit01",
+    "shoes05"
+   ]
+  ],
+  "lead5": [
+   50,
+   52,
+   0.979,
+   [
+    "male_casualsuit03",
+    "shoes02"
+   ]
+  ],
+  "follow0": [
+   51,
+   52,
+   1.02,
+   [
+    "female_casualsuit01",
+    "shoes04"
+   ]
+  ],
+  "follow4": [
+   53,
+   52,
+   1.016,
+   [
+    "female_casualsuit01",
+    "shoes05"
+   ]
+  ]
+ }
+}

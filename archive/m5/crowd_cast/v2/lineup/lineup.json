@@ -1,0 +1,1610 @@
+{
+ "order": [
+  "lead_C0",
+  "follow_C0",
+  "lead_C1",
+  "follow_C1",
+  "lead_C3",
+  "follow_C3",
+  "lead_E01a",
+  "follow_E01a",
+  "lead_E01b",
+  "follow_E01b",
+  "lead_E02a",
+  "follow_E02a",
+  "lead_E02b",
+  "follow_E02b",
+  "lead_E03a",
+  "follow_E03a",
+  "lead_E03b",
+  "follow_E03b",
+  "lead_E04a",
+  "follow_E04a",
+  "lead_E04b",
+  "follow_E04b",
+  "lead_E05a",
+  "follow_E05a",
+  "lead_E05b",
+  "follow_E05b",
+  "lead_E06a",
+  "follow_E06a",
+  "lead_E06b",
+  "follow_E06b",
+  "lead_E07a",
+  "follow_E07a",
+  "lead_E07b",
+  "follow_E07b",
+  "lead_E08a",
+  "follow_E08a",
+  "lead_E08b",
+  "follow_E08b",
+  "lead_E09a",
+  "follow_E09a",
+  "lead_E09b",
+  "follow_E09b",
+  "lead_E10a",
+  "follow_E10a",
+  "lead_E10b",
+  "follow_E10b",
+  "lead_E11a",
+  "follow_E11a",
+  "lead_E11b",
+  "follow_E11b",
+  "lead_E12a",
+  "follow_E12a",
+  "lead_E12b",
+  "follow_E12b",
+  "lead_E13a",
+  "follow_E13a",
+  "lead_E13b",
+  "follow_E13b",
+  "lead_W00a",
+  "follow_W00a",
+  "lead_W00b",
+  "follow_W00b",
+  "lead_W01a",
+  "follow_W01a",
+  "lead_W01b",
+  "follow_W01b",
+  "lead_W02a",
+  "follow_W02a",
+  "lead_W02b",
+  "follow_W02b",
+  "lead_W03a",
+  "follow_W03a",
+  "lead_W03b",
+  "follow_W03b",
+  "lead_W04a",
+  "follow_W04a",
+  "lead_W04b",
+  "follow_W04b",
+  "lead_W05a",
+  "follow_W05a",
+  "lead_W05b",
+  "follow_W05b",
+  "lead_W06a",
+  "follow_W06a",
+  "lead_W06b",
+  "follow_W06b",
+  "lead_W07a",
+  "follow_W07a",
+  "lead_W07b",
+  "follow_W07b",
+  "lead_W08a",
+  "follow_W08a",
+  "lead_W08b",
+  "follow_W08b",
+  "lead_W09a",
+  "follow_W09a",
+  "lead_W09b",
+  "follow_W09b",
+  "lead_W10a",
+  "follow_W10a",
+  "lead_W10b",
+  "follow_W10b",
+  "lead_W11a",
+  "follow_W11a",
+  "lead_W11b",
+  "follow_W11b",
+  "lead_W12a",
+  "follow_W12a",
+  "lead_W12b",
+  "follow_W12b",
+  "lead_W13a",
+  "follow_W13a",
+  "lead_W13b",
+  "follow_W13b"
+ ],
+ "per_row": 20,
+ "dx": 0.95,
+ "width_m": 19.0,
+ "px_w": 3800,
+ "rows": 6,
+ "height_px": 420,
+ "cam_z": 1.0,
+ "cells": {
+  "lead_C0": [
+   0,
+   0,
+   -9.025
+  ],
+  "follow_C0": [
+   0,
+   1,
+   -8.075
+  ],
+  "lead_C1": [
+   0,
+   2,
+   -7.125
+  ],
+  "follow_C1": [
+   0,
+   3,
+   -6.175
+  ],
+  "lead_C3": [
+   0,
+   4,
+   -5.225
+  ],
+  "follow_C3": [
+   0,
+   5,
+   -4.2749999999999995
+  ],
+  "lead_E01a": [
+   0,
+   6,
+   -3.3249999999999997
+  ],
+  "follow_E01a": [
+   0,
+   7,
+   -2.375
+  ],
+  "lead_E01b": [
+   0,
+   8,
+   -1.4249999999999998
+  ],
+  "follow_E01b": [
+   0,
+   9,
+   -0.475
+  ],
+  "lead_E02a": [
+   0,
+   10,
+   0.475
+  ],
+  "follow_E02a": [
+   0,
+   11,
+   1.4249999999999998
+  ],
+  "lead_E02b": [
+   0,
+   12,
+   2.375
+  ],
+  "follow_E02b": [
+   0,
+   13,
+   3.3249999999999997
+  ],
+  "lead_E03a": [
+   0,
+   14,
+   4.2749999999999995
+  ],
+  "follow_E03a": [
+   0,
+   15,
+   5.225
+  ],
+  "lead_E03b": [
+   0,
+   16,
+   6.175
+  ],
+  "follow_E03b": [
+   0,
+   17,
+   7.125
+  ],
+  "lead_E04a": [
+   0,
+   18,
+   8.075
+  ],
+  "follow_E04a": [
+   0,
+   19,
+   9.025
+  ],
+  "lead_E04b": [
+   1,
+   0,
+   -9.025
+  ],
+  "follow_E04b": [
+   1,
+   1,
+   -8.075
+  ],
+  "lead_E05a": [
+   1,
+   2,
+   -7.125
+  ],
+  "follow_E05a": [
+   1,
+   3,
+   -6.175
+  ],
+  "lead_E05b": [
+   1,
+   4,
+   -5.225
+  ],
+  "follow_E05b": [
+   1,
+   5,
+   -4.2749999999999995
+  ],
+  "lead_E06a": [
+   1,
+   6,
+   -3.3249999999999997
+  ],
+  "follow_E06a": [
+   1,
+   7,
+   -2.375
+  ],
+  "lead_E06b": [
+   1,
+   8,
+   -1.4249999999999998
+  ],
+  "follow_E06b": [
+   1,
+   9,
+   -0.475
+  ],
+  "lead_E07a": [
+   1,
+   10,
+   0.475
+  ],
+  "follow_E07a": [
+   1,
+   11,
+   1.4249999999999998
+  ],
+  "lead_E07b": [
+   1,
+   12,
+   2.375
+  ],
+  "follow_E07b": [
+   1,
+   13,
+   3.3249999999999997
+  ],
+  "lead_E08a": [
+   1,
+   14,
+   4.2749999999999995
+  ],
+  "follow_E08a": [
+   1,
+   15,
+   5.225
+  ],
+  "lead_E08b": [
+   1,
+   16,
+   6.175
+  ],
+  "follow_E08b": [
+   1,
+   17,
+   7.125
+  ],
+  "lead_E09a": [
+   1,
+   18,
+   8.075
+  ],
+  "follow_E09a": [
+   1,
+   19,
+   9.025
+  ],
+  "lead_E09b": [
+   2,
+   0,
+   -9.025
+  ],
+  "follow_E09b": [
+   2,
+   1,
+   -8.075
+  ],
+  "lead_E10a": [
+   2,
+   2,
+   -7.125
+  ],
+  "follow_E10a": [
+   2,
+   3,
+   -6.175
+  ],
+  "lead_E10b": [
+   2,
+   4,
+   -5.225
+  ],
+  "follow_E10b": [
+   2,
+   5,
+   -4.2749999999999995
+  ],
+  "lead_E11a": [
+   2,
+   6,
+   -3.3249999999999997
+  ],
+  "follow_E11a": [
+   2,
+   7,
+   -2.375
+  ],
+  "lead_E11b": [
+   2,
+   8,
+   -1.4249999999999998
+  ],
+  "follow_E11b": [
+   2,
+   9,
+   -0.475
+  ],
+  "lead_E12a": [
+   2,
+   10,
+   0.475
+  ],
+  "follow_E12a": [
+   2,
+   11,
+   1.4249999999999998
+  ],
+  "lead_E12b": [
+   2,
+   12,
+   2.375
+  ],
+  "follow_E12b": [
+   2,
+   13,
+   3.3249999999999997
+  ],
+  "lead_E13a": [
+   2,
+   14,
+   4.2749999999999995
+  ],
+  "follow_E13a": [
+   2,
+   15,
+   5.225
+  ],
+  "lead_E13b": [
+   2,
+   16,
+   6.175
+  ],
+  "follow_E13b": [
+   2,
+   17,
+   7.125
+  ],
+  "lead_W00a": [
+   2,
+   18,
+   8.075
+  ],
+  "follow_W00a": [
+   2,
+   19,
+   9.025
+  ],
+  "lead_W00b": [
+   3,
+   0,
+   -9.025
+  ],
+  "follow_W00b": [
+   3,
+   1,
+   -8.075
+  ],
+  "lead_W01a": [
+   3,
+   2,
+   -7.125
+  ],
+  "follow_W01a": [
+   3,
+   3,
+   -6.175
+  ],
+  "lead_W01b": [
+   3,
+   4,
+   -5.225
+  ],
+  "follow_W01b": [
+   3,
+   5,
+   -4.2749999999999995
+  ],
+  "lead_W02a": [
+   3,
+   6,
+   -3.3249999999999997
+  ],
+  "follow_W02a": [
+   3,
+   7,
+   -2.375
+  ],
+  "lead_W02b": [
+   3,
+   8,
+   -1.4249999999999998
+  ],
+  "follow_W02b": [
+   3,
+   9,
+   -0.475
+  ],
+  "lead_W03a": [
+   3,
+   10,
+   0.475
+  ],
+  "follow_W03a": [
+   3,
+   11,
+   1.4249999999999998
+  ],
+  "lead_W03b": [
+   3,
+   12,
+   2.375
+  ],
+  "follow_W03b": [
+   3,
+   13,
+   3.3249999999999997
+  ],
+  "lead_W04a": [
+   3,
+   14,
+   4.2749999999999995
+  ],
+  "follow_W04a": [
+   3,
+   15,
+   5.225
+  ],
+  "lead_W04b": [
+   3,
+   16,
+   6.175
+  ],
+  "follow_W04b": [
+   3,
+   17,
+   7.125
+  ],
+  "lead_W05a": [
+   3,
+   18,
+   8.075
+  ],
+  "follow_W05a": [
+   3,
+   19,
+   9.025
+  ],
+  "lead_W05b": [
+   4,
+   0,
+   -9.025
+  ],
+  "follow_W05b": [
+   4,
+   1,
+   -8.075
+  ],
+  "lead_W06a": [
+   4,
+   2,
+   -7.125
+  ],
+  "follow_W06a": [
+   4,
+   3,
+   -6.175
+  ],
+  "lead_W06b": [
+   4,
+   4,
+   -5.225
+  ],
+  "follow_W06b": [
+   4,
+   5,
+   -4.2749999999999995
+  ],
+  "lead_W07a": [
+   4,
+   6,
+   -3.3249999999999997
+  ],
+  "follow_W07a": [
+   4,
+   7,
+   -2.375
+  ],
+  "lead_W07b": [
+   4,
+   8,
+   -1.4249999999999998
+  ],
+  "follow_W07b": [
+   4,
+   9,
+   -0.475
+  ],
+  "lead_W08a": [
+   4,
+   10,
+   0.475
+  ],
+  "follow_W08a": [
+   4,
+   11,
+   1.4249999999999998
+  ],
+  "lead_W08b": [
+   4,
+   12,
+   2.375
+  ],
+  "follow_W08b": [
+   4,
+   13,
+   3.3249999999999997
+  ],
+  "lead_W09a": [
+   4,
+   14,
+   4.2749999999999995
+  ],
+  "follow_W09a": [
+   4,
+   15,
+   5.225
+  ],
+  "lead_W09b": [
+   4,
+   16,
+   6.175
+  ],
+  "follow_W09b": [
+   4,
+   17,
+   7.125
+  ],
+  "lead_W10a": [
+   4,
+   18,
+   8.075
+  ],
+  "follow_W10a": [
+   4,
+   19,
+   9.025
+  ],
+  "lead_W10b": [
+   5,
+   0,
+   -9.025
+  ],
+  "follow_W10b": [
+   5,
+   1,
+   -8.075
+  ],
+  "lead_W11a": [
+   5,
+   2,
+   -7.125
+  ],
+  "follow_W11a": [
+   5,
+   3,
+   -6.175
+  ],
+  "lead_W11b": [
+   5,
+   4,
+   -5.225
+  ],
+  "follow_W11b": [
+   5,
+   5,
+   -4.2749999999999995
+  ],
+  "lead_W12a": [
+   5,
+   6,
+   -3.3249999999999997
+  ],
+  "follow_W12a": [
+   5,
+   7,
+   -2.375
+  ],
+  "lead_W12b": [
+   5,
+   8,
+   -1.4249999999999998
+  ],
+  "follow_W12b": [
+   5,
+   9,
+   -0.475
+  ],
+  "lead_W13a": [
+   5,
+   10,
+   0.475
+  ],
+  "follow_W13a": [
+   5,
+   11,
+   1.4249999999999998
+  ],
+  "lead_W13b": [
+   5,
+   12,
+   2.375
+  ],
+  "follow_W13b": [
+   5,
+   13,
+   3.3249999999999997
+  ]
+ },
+ "tints": {
+  "lead_C0": [
+   [
+    "male_casualsuit03",
+    0.45,
+    1.25
+   ]
+  ],
+  "follow_C0": [
+   [
+    "male_casualsuit04",
+    0.18,
+    2.4
+   ]
+  ],
+  "lead_C1": [
+   [
+    "male_casualsuit02",
+    0.1,
+    1.25
+   ]
+  ],
+  "follow_C1": [
+   [
+    "female_casualsuit01",
+    -0.38,
+    3.0
+   ]
+  ],
+  "lead_C3": [
+   [
+    "female_elegantsuit01",
+    -0.06,
+    1.25
+   ]
+  ],
+  "follow_C3": [
+   [
+    "female_elegantsuit01",
+    0.0
+   ]
+  ],
+  "lead_E01a": [
+   [
+    "male_casualsuit02",
+    -0.12,
+    0.85
+   ]
+  ],
+  "follow_E01a": [
+   [
+    "female_elegantsuit01",
+    0.18,
+    2.4
+   ]
+  ],
+  "lead_E01b": [
+   [
+    "male_casualsuit06",
+    0.33,
+    1.7
+   ]
+  ],
+  "follow_E01b": [
+   [
+    "female_casualsuit01",
+    0.1,
+    1.25
+   ]
+  ],
+  "lead_E02a": [
+   [
+    "male_casualsuit06",
+    -0.38,
+    3.0
+   ]
+  ],
+  "follow_E02a": [
+   [
+    "male_casualsuit05",
+    -0.22,
+    0.7
+   ]
+  ],
+  "lead_E02b": [
+   [
+    "male_casualsuit03",
+    0.27,
+    0.85
+   ]
+  ],
+  "follow_E02b": [
+   [
+    "male_casualsuit05",
+    0.33,
+    1.7
+   ]
+  ],
+  "lead_E03a": [
+   [
+    "male_casualsuit05",
+    -0.06,
+    1.25
+   ]
+  ],
+  "follow_E03a": [
+   [
+    "female_elegantsuit01",
+    -0.22,
+    0.7
+   ]
+  ],
+  "lead_E03b": [
+   [
+    "male_elegantsuit01",
+    -0.22,
+    0.7
+   ]
+  ],
+  "follow_E03b": [
+   [
+    "male_casualsuit06",
+    0.0
+   ]
+  ],
+  "lead_E04a": [
+   [
+    "male_casualsuit03",
+    -0.3,
+    2.0
+   ]
+  ],
+  "follow_E04a": [
+   [
+    "male_casualsuit03",
+    -0.22,
+    0.7
+   ]
+  ],
+  "lead_E04b": [
+   [
+    "male_casualsuit05",
+    0.18,
+    0.85
+   ]
+  ],
+  "follow_E04b": [
+   [
+    "female_elegantsuit01",
+    0.33,
+    1.7
+   ]
+  ],
+  "lead_E05a": [
+   [
+    "male_casualsuit05",
+    -0.22,
+    2.0
+   ]
+  ],
+  "follow_E05a": [
+   [
+    "male_casualsuit03",
+    0.33,
+    1.7
+   ]
+  ],
+  "lead_E05b": [
+   [
+    "male_casualsuit04",
+    -0.22,
+    0.7
+   ]
+  ],
+  "follow_E05b": [
+   [
+    "male_casualsuit03",
+    -0.38,
+    3.0
+   ]
+  ],
+  "lead_E06a": [
+   [
+    "male_casualsuit06",
+    0.1,
+    1.25
+   ]
+  ],
+  "follow_E06a": [
+   [
+    "male_casualsuit03",
+    0.1,
+    1.25
+   ]
+  ],
+  "lead_E06b": [
+   [
+    "male_casualsuit03",
+    -0.45,
+    2.4
+   ]
+  ],
+  "follow_E06b": [
+   [
+    "male_casualsuit05",
+    -0.38,
+    3.0
+   ]
+  ],
+  "lead_E07a": [
+   [
+    "male_casualsuit04",
+    0.33,
+    1.7
+   ]
+  ],
+  "follow_E07a": [
+   [
+    "male_casualsuit01",
+    -0.38,
+    3.0
+   ]
+  ],
+  "lead_E07b": [
+   [
+    "male_casualsuit01",
+    0.45,
+    2.0
+   ]
+  ],
+  "follow_E07b": [
+   [
+    "male_casualsuit02",
+    0.0
+   ]
+  ],
+  "lead_E08a": [
+   [
+    "male_casualsuit06",
+    -0.12,
+    0.85
+   ]
+  ],
+  "follow_E08a": [
+   [
+    "male_casualsuit02",
+    0.18,
+    2.4
+   ]
+  ],
+  "lead_E08b": [
+   [
+    "male_elegantsuit01",
+    0.33,
+    1.7
+   ]
+  ],
+  "follow_E08b": [
+   [
+    "male_casualsuit05",
+    0.1,
+    1.25
+   ]
+  ],
+  "lead_E09a": [
+   [
+    "male_casualsuit01",
+    0.27,
+    2.4
+   ]
+  ],
+  "follow_E09a": [
+   [
+    "male_casualsuit03",
+    -0.12,
+    0.85
+   ]
+  ],
+  "lead_E09b": [
+   [
+    "male_casualsuit04",
+    -0.38,
+    3.0
+   ]
+  ],
+  "follow_E09b": [
+   [
+    "female_casualsuit01",
+    -0.12,
+    0.85
+   ]
+  ],
+  "lead_E10a": [
+   [
+    "male_casualsuit03",
+    0.4,
+    0.7
+   ]
+  ],
+  "follow_E10a": [
+   [
+    "male_casualsuit05",
+    -0.12,
+    0.85
+   ]
+  ],
+  "lead_E10b": [
+   [
+    "male_casualsuit06",
+    0.45,
+    2.0
+   ]
+  ],
+  "follow_E10b": [
+   [
+    "male_casualsuit03",
+    0.45,
+    2.0
+   ]
+  ],
+  "lead_E11a": [
+   [
+    "male_casualsuit04",
+    0.1,
+    1.25
+   ]
+  ],
+  "follow_E11a": [
+   [
+    "male_casualsuit03",
+    0.27,
+    2.4
+   ]
+  ],
+  "lead_E11b": [
+   [
+    "male_casualsuit05",
+    0.33,
+    2.4
+   ]
+  ],
+  "follow_E11b": [
+   [
+    "male_casualsuit06",
+    0.18,
+    2.4
+   ]
+  ],
+  "lead_E12a": [
+   [
+    "male_casualsuit05",
+    -0.38,
+    0.7
+   ]
+  ],
+  "follow_E12a": [
+   [
+    "male_casualsuit03",
+    -0.3,
+    0.7
+   ]
+  ],
+  "lead_E12b": [
+   [
+    "male_elegantsuit01",
+    -0.38,
+    3.0
+   ]
+  ],
+  "follow_E12b": [
+   [
+    "female_elegantsuit01",
+    -0.38,
+    3.0
+   ]
+  ],
+  "lead_E13a": [
+   [
+    "male_casualsuit05",
+    0.1,
+    1.7
+   ]
+  ],
+  "follow_E13a": [
+   [
+    "female_casualsuit01",
+    0.45,
+    2.0
+   ]
+  ],
+  "lead_E13b": [
+   [
+    "male_casualsuit03",
+    -0.06,
+    1.7
+   ]
+  ],
+  "follow_E13b": [
+   [
+    "male_casualsuit02",
+    -0.22,
+    0.7
+   ]
+  ],
+  "lead_W00a": [
+   [
+    "male_casualsuit03",
+    0.18,
+    3.0
+   ]
+  ],
+  "follow_W00a": [
+   [
+    "male_casualsuit03",
+    -0.45,
+    1.7
+   ]
+  ],
+  "lead_W00b": [
+   [
+    "male_casualsuit03",
+    -0.22,
+    1.25
+   ]
+  ],
+  "follow_W00b": [
+   [
+    "female_elegantsuit01",
+    0.1,
+    1.25
+   ]
+  ],
+  "lead_W01a": [
+   [
+    "male_casualsuit06",
+    0.27,
+    2.4
+   ]
+  ],
+  "follow_W01a": [
+   [
+    "male_casualsuit01",
+    0.1,
+    1.25
+   ]
+  ],
+  "lead_W01b": [
+   [
+    "male_casualsuit03",
+    0.33,
+    0.85
+   ]
+  ],
+  "follow_W01b": [
+   [
+    "female_elegantsuit01",
+    -0.12,
+    0.85
+   ]
+  ],
+  "lead_W02a": [
+   [
+    "male_casualsuit05",
+    -0.12,
+    3.0
+   ]
+  ],
+  "follow_W02a": [
+   [
+    "male_casualsuit03",
+    0.4,
+    3.0
+   ]
+  ],
+  "lead_W02b": [
+   [
+    "male_casualsuit03",
+    -0.38,
+    2.0
+   ]
+  ],
+  "follow_W02b": [
+   [
+    "male_casualsuit05",
+    0.45,
+    2.0
+   ]
+  ],
+  "lead_W03a": [
+   [
+    "male_casualsuit01",
+    -0.3,
+    0.7
+   ]
+  ],
+  "follow_W03a": [
+   [
+    "female_elegantsuit01",
+    0.45,
+    2.0
+   ]
+  ],
+  "lead_W03b": [
+   [
+    "male_casualsuit01",
+    -0.45,
+    1.7
+   ]
+  ],
+  "follow_W03b": [
+   [
+    "male_casualsuit02",
+    0.33,
+    1.7
+   ]
+  ],
+  "lead_W04a": [
+   [
+    "male_casualsuit03",
+    0.1,
+    2.4
+   ]
+  ],
+  "follow_W04a": [
+   [
+    "male_casualsuit02",
+    -0.38,
+    3.0
+   ]
+  ],
+  "lead_W04b": [
+   [
+    "male_casualsuit05",
+    0.45,
+    1.25
+   ]
+  ],
+  "follow_W04b": [
+   [
+    "male_casualsuit05",
+    0.27,
+    2.4
+   ]
+  ],
+  "lead_W05a": [
+   [
+    "female_casualsuit01",
+    -0.45,
+    1.7
+   ]
+  ],
+  "follow_W05a": [
+   [
+    "male_casualsuit05",
+    -0.3,
+    0.7
+   ]
+  ],
+  "lead_W05b": [
+   [
+    "male_casualsuit06",
+    -0.3,
+    0.7
+   ]
+  ],
+  "follow_W05b": [
+   [
+    "female_elegantsuit01",
+    0.27,
+    2.4
+   ]
+  ],
+  "lead_W06a": [
+   [
+    "male_elegantsuit01",
+    0.1,
+    1.25
+   ]
+  ],
+  "follow_W06a": [
+   [
+    "male_casualsuit03",
+    -0.06,
+    1.25
+   ]
+  ],
+  "lead_W06b": [
+   [
+    "male_casualsuit04",
+    -0.12,
+    0.85
+   ]
+  ],
+  "follow_W06b": [
+   [
+    "male_casualsuit03",
+    0.18,
+    0.85
+   ]
+  ],
+  "lead_W07a": [
+   [
+    "male_casualsuit01",
+    0.4,
+    3.0
+   ]
+  ],
+  "follow_W07a": [
+   [
+    "male_casualsuit03",
+    -0.22,
+    2.0
+   ]
+  ],
+  "lead_W07b": [
+   [
+    "male_casualsuit01",
+    -0.06,
+    1.25
+   ]
+  ],
+  "follow_W07b": [
+   [
+    "female_elegantsuit01",
+    -0.3,
+    0.7
+   ]
+  ],
+  "lead_W08a": [
+   [
+    "male_casualsuit05",
+    0.27,
+    0.85
+   ]
+  ],
+  "follow_W08a": [
+   [
+    "male_casualsuit05",
+    -0.45,
+    1.7
+   ]
+  ],
+  "lead_W08b": [
+   [
+    "male_casualsuit02",
+    0.45,
+    2.0
+   ]
+  ],
+  "follow_W08b": [
+   [
+    "male_casualsuit03",
+    0.33,
+    2.4
+   ]
+  ],
+  "lead_W09a": [
+   [
+    "male_casualsuit02",
+    0.27,
+    2.4
+   ]
+  ],
+  "follow_W09a": [
+   [
+    "female_elegantsuit01",
+    -0.45,
+    1.7
+   ]
+  ],
+  "lead_W09b": [
+   [
+    "male_casualsuit02",
+    -0.3,
+    0.7
+   ]
+  ],
+  "follow_W09b": [
+   [
+    "male_casualsuit03",
+    -0.38,
+    0.7
+   ]
+  ],
+  "lead_W10a": [
+   [
+    "male_elegantsuit01",
+    -0.12,
+    0.85
+   ]
+  ],
+  "follow_W10a": [
+   [
+    "male_casualsuit05",
+    0.4,
+    3.0
+   ]
+  ],
+  "lead_W10b": [
+   [
+    "male_casualsuit04",
+    0.45,
+    2.0
+   ]
+  ],
+  "follow_W10b": [
+   [
+    "female_casualsuit01",
+    0.27,
+    2.4
+   ]
+  ],
+  "lead_W11a": [
+   [
+    "male_casualsuit05",
+    -0.3,
+    2.0
+   ]
+  ],
+  "follow_W11a": [
+   [
+    "female_elegantsuit01",
+    0.4,
+    3.0
+   ]
+  ],
+  "lead_W11b": [
+   [
+    "male_casualsuit05",
+    -0.45,
+    2.4
+   ]
+  ],
+  "follow_W11b": [
+   [
+    "male_casualsuit03",
+    0.1,
+    1.7
+   ]
+  ],
+  "lead_W12a": [
+   [
+    "male_casualsuit03",
+    -0.12,
+    0.7
+   ]
+  ],
+  "follow_W12a": [
+   [
+    "female_casualsuit01",
+    -0.3,
+    0.7
+   ]
+  ],
+  "lead_W12b": [
+   [
+    "male_casualsuit04",
+    0.27,
+    2.4
+   ]
+  ],
+  "follow_W12b": [
+   [
+    "male_casualsuit01",
+    -0.12,
+    0.85
+   ]
+  ],
+  "lead_W13a": [
+   [
+    "male_casualsuit02",
+    -0.45,
+    1.7
+   ]
+  ],
+  "follow_W13a": [
+   [
+    "male_casualsuit03",
+    -0.12,
+    3.0
+   ]
+  ],
+  "lead_W13b": [
+   [
+    "male_casualsuit01",
+    0.18,
+    0.85
+   ]
+  ],
+  "follow_W13b": [
+   [
+    "male_casualsuit06",
+    -0.22,
+    0.7
+   ]
+  ]
+ },
+ "methods": {
+  "lead_C0": "retarget",
+  "follow_C0": "retarget",
+  "lead_C1": "lbs",
+  "follow_C1": "lbs",
+  "lead_C3": "retarget",
+  "follow_C3": "retarget",
+  "lead_E01a": "lbs",
+  "follow_E01a": "lbs",
+  "lead_E01b": "lbs",
+  "follow_E01b": "retarget",
+  "lead_E02a": "retarget",
+  "follow_E02a": "lbs",
+  "lead_E02b": "lbs",
+  "follow_E02b": "retarget",
+  "lead_E03a": "retarget",
+  "follow_E03a": "retarget",
+  "lead_E03b": "lbs",
+  "follow_E03b": "lbs",
+  "lead_E04a": "retarget",
+  "follow_E04a": "retarget",
+  "lead_E04b": "retarget",
+  "follow_E04b": "lbs",
+  "lead_E05a": "lbs",
+  "follow_E05a": "retarget",
+  "lead_E05b": "retarget",
+  "follow_E05b": "retarget",
+  "lead_E06a": "retarget",
+  "follow_E06a": "retarget",
+  "lead_E06b": "retarget",
+  "follow_E06b": "retarget",
+  "lead_E07a": "lbs",
+  "follow_E07a": "retarget",
+  "lead_E07b": "retarget",
+  "follow_E07b": "lbs",
+  "lead_E08a": "lbs",
+  "follow_E08a": "retarget",
+  "lead_E08b": "lbs",
+  "follow_E08b": "retarget",
+  "lead_E09a": "lbs",
+  "follow_E09a": "retarget",
+  "lead_E09b": "retarget",
+  "follow_E09b": "lbs",
+  "lead_E10a": "lbs",
+  "follow_E10a": "retarget",
+  "lead_E10b": "retarget",
+  "follow_E10b": "retarget",
+  "lead_E11a": "retarget",
+  "follow_E11a": "retarget",
+  "lead_E11b": "retarget",
+  "follow_E11b": "lbs",
+  "lead_E12a": "retarget",
+  "follow_E12a": "retarget",
+  "lead_E12b": "lbs",
+  "follow_E12b": "retarget",
+  "lead_E13a": "lbs",
+  "follow_E13a": "retarget",
+  "lead_E13b": "retarget",
+  "follow_E13b": "lbs",
+  "lead_W00a": "lbs",
+  "follow_W00a": "retarget",
+  "lead_W00b": "retarget",
+  "follow_W00b": "lbs",
+  "lead_W01a": "lbs",
+  "follow_W01a": "lbs",
+  "lead_W01b": "lbs",
+  "follow_W01b": "retarget",
+  "lead_W02a": "lbs",
+  "follow_W02a": "retarget",
+  "lead_W02b": "retarget",
+  "follow_W02b": "lbs",
+  "lead_W03a": "lbs",
+  "follow_W03a": "retarget",
+  "lead_W03b": "retarget",
+  "follow_W03b": "lbs",
+  "lead_W04a": "retarget",
+  "follow_W04a": "retarget",
+  "lead_W04b": "lbs",
+  "follow_W04b": "retarget",
+  "lead_W05a": "retarget",
+  "follow_W05a": "retarget",
+  "lead_W05b": "lbs",
+  "follow_W05b": "lbs",
+  "lead_W06a": "retarget",
+  "follow_W06a": "retarget",
+  "lead_W06b": "lbs",
+  "follow_W06b": "retarget",
+  "lead_W07a": "lbs",
+  "follow_W07a": "retarget",
+  "lead_W07b": "retarget",
+  "follow_W07b": "retarget",
+  "lead_W08a": "lbs",
+  "follow_W08a": "retarget",
+  "lead_W08b": "lbs",
+  "follow_W08b": "retarget",
+  "lead_W09a": "retarget",
+  "follow_W09a": "lbs",
+  "lead_W09b": "lbs",
+  "follow_W09b": "retarget",
+  "lead_W10a": "retarget",
+  "follow_W10a": "lbs",
+  "lead_W10b": "lbs",
+  "follow_W10b": "lbs",
+  "lead_W11a": "retarget",
+  "follow_W11a": "retarget",
+  "lead_W11b": "lbs",
+  "follow_W11b": "lbs",
+  "lead_W12a": "retarget",
+  "follow_W12a": "retarget",
+  "lead_W12b": "retarget",
+  "follow_W12b": "lbs",
+  "lead_W13a": "lbs",
+  "follow_W13a": "retarget",
+  "lead_W13b": "retarget",
+  "follow_W13b": "lbs"
+ }
+}
