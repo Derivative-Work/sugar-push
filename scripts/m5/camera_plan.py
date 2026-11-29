@@ -80,11 +80,14 @@ SEEDS = jload("config/seeds.json")
 G = Grid()
 FPS = 30
 RIG = ROOT / "renders" / "m3" / "dance"
-SPANS = ["verse1", "rotation1", "chorus1", "chorus1_tail", "verse2", "rotation2", "chorus2", "verse3"]
+SPANS = ["verse1", "rotation1", "chorus1", "chorus1_tail", "verse2", "rotation2", "chorus2", "verse3", "clones",
+         "freeze"]                                 # rig round 30 (production log 79): the clones 223-266.5, the freeze
+CLONE_FROM = float(SEQ["floor"]["clones"]["b"][0])    # 223: everyone but the Follow a clone (decisions 68, 69)
 CROWD = ROOT / "renders" / "m5" / "crowd_solved"
 OUT = ROOT / "renders" / "m5" / "cameras"
 CFG_OUT = ROOT / "config" / "m5_cameras.json"
 TAKE, FULL, STILL = (1280, 704), (1920, 1080), (640, 352)
+SHEET_TAG = "2"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
 RS = 4                                      # the occlusion raster: 1280x704 / 4
 Q19_PX = 40.0
 CREW_M = 2.0
@@ -107,6 +110,10 @@ LANDMARKS = {
     "folding_chair": (-6.35, 0.85, 0.5), "string_lights": (0.0, 3.6, 4.5), "doorman": (7.45, -14.55, 1.6),
     "corner_table": (-8.55, -8.4, 0.9), "chair_w1": (-7.9, -4.2, 0.5), "chair_e1": (7.9, -4.2, 0.5),
     "corner_table_e": (8.55, -8.4, 0.9),
+    # the hall window's frame: its opening's two side edges at 1.5 and 2.7 m and its sill (config/ballroom.json layout
+    # lower_windows E, y -2.1, 1.3 m wide, z 0.95-3.55): every point in frame
+    "hall_window_frame": [(10.15, -2.75, 1.5), (10.15, -1.45, 1.5), (10.15, -2.75, 2.7), (10.15, -1.45, 2.7),
+                          (10.15, -2.1, 0.95)],
 }
 # config/ballroom.json props.shots: the landmark each shot's picture uses
 PROP_SHOTS = {}
@@ -146,7 +153,9 @@ def people_meta(crowd=None):
     for n, d in (crowd or {}).items():
         P[n] = {"role": d.get("role", "lead"), "dark": d.get("skin") == "dark", "skin": d.get("skin", "light"),
                 "east_asian": bool(d.get("east_asian")), "woman": bool(d.get("woman")), "lane": None,
-                "fig": d.get("fig"), "crowd": True, "partner": d.get("partner")}
+                "fig": d.get("fig"), "crowd": True, "partner": d.get("partner"), "age": d.get("age"),
+                "clone": bool(d.get("clone")),
+                "adult": d.get("age") in ("young", "middleage", "old"), "slot": d.get("slot")}
     return P
 
 
@@ -168,13 +177,20 @@ def mixed(lead, follow, meta):
     return not ((not meta[lead]["woman"]) and meta[follow]["woman"])
 
 
+_PCACHE = {}
+
+
 def partner_of(who, b, meta):
-    for L, F, _ in couples_at(b, meta):
-        if who == F:
-            return L
-        if who == L:
-            return F
-    return None
+    """who's partner at beat b (the class's follows by rotation epoch; the crowd's from people.json), cached."""
+    ep = 0 if b < 54 else 1 if b < 150 else 2
+    key = (ep, id(meta))
+    if key not in _PCACHE:
+        bb = (30, 100, 200)[ep]
+        d = {}
+        for L, F, _ in couples_at(bb, meta):
+            d[L], d[F] = F, L
+        _PCACHE[key] = d
+    return _PCACHE[key].get(who)
 
 
 # ---------------------------------------------------------------- the rig's joints on one timeline
@@ -201,6 +217,9 @@ def load_rig():
     if CROWD.exists():
         pj = CROWD / "people.json"
         crowd = json.loads(pj.read_text()) if pj.exists() else {}
+        if pj.exists():
+            src["crowd:people.json"] = {"mtime": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(pj.stat().st_mtime)),
+                                        "sha256_16": sha(pj), "people": len(crowd)}
         for s in SPANS:
             p = CROWD / s / "joints.npz"
             if not p.exists():
@@ -253,10 +272,36 @@ def rig_frame(f, sid):
     return G.time(rb) * FPS
 
 
-def shot_window(sid):
+# edit-time cut offsets (decisions 84's C12): the animatic moves a cut without touching config/shot_cues.json
+EDIT_CUTS = {"S3.1/S3.2": {"beat": 58.25, "cued_beat": 61.0,
+                           "why": "decisions 84 C12: the cut just before the hands are taken (58.4-59.4), so S3.2 "
+                                  "shows Lead 2 taking her hand; the accepted span untouched (decisions 76)"}}
+
+
+def shot_beats(sid):
+    """The shot's beats as the animatic cuts it: the plan's, with EDIT_CUTS applied."""
+    b0, b1 = SEQ["shots"][sid]["b"]
+    for k, e in EDIT_CUTS.items():
+        x, y = k.split("/")
+        if sid == x:
+            b1 = e["beat"]
+        if sid == y:
+            b0 = e["beat"]
+    return float(b0), float(b1)
+
+
+def shot_times(sid):
     S = SEQ["shots"][sid]
-    a = int(round(S["t"][0] * FPS))
-    b = int(round(S["t"][1] * FPS)) - 1
+    b0, b1 = shot_beats(sid)
+    t0 = S["t"][0] if b0 == S["b"][0] else G.time(b0)
+    t1 = S["t"][1] if b1 == S["b"][1] else G.time(b1)
+    return t0, t1
+
+
+def shot_window(sid):
+    t0, t1 = shot_times(sid)
+    a = int(round(t0 * FPS))
+    b = int(round(t1 * FPS)) - 1
     n = b - a + 1
     w = a + 8 * max(1, math.ceil((n - 1) / 8))
     return a, b, w
@@ -295,7 +340,7 @@ SPECS = {
                  why="waist-up two-shot in profile so his offered hand and hers meet mid-frame (the rings at the "
                      "centre); lane 4's couple behind"),
     "S2.2": dict(kind="orbit", track="couple", yside=-1, favour="follow", az=25, dist=3.2, height=1.3, aim_z=1.06,
-                 lens=50, move="track", smooth_s=1.2, framing="medium", follow="face",
+                 lens=50, move="track", smooth_s=1.2, framing="medium", follow="face", req={"camcorder": "in"},
                  subject="the clean sugar push, Lead 1 and the Follow", side="-Y side of lane 3",
                  why="M4's S2.2 framing (thighs up, 25 degrees toward his back so her face reads), its camera moved 0.5 m "
                      "onto lane 2's line by the lane lock (M4's stood 1.6 m from follow1) with the lens scaled to keep "
@@ -309,12 +354,12 @@ SPECS = {
                  follow="figure", subject="the couple travelling the slot, from above", side="overhead",
                  why="the ballroom's overhead over lane 3, static so the travel crosses the frame; lanes 2 and 4 in "
                      "the frame's top and bottom"),
-    "S2.5": dict(kind="facing", person="follow3", phi=-20, dist=3.0, height=1.5, aim="head", aim_dz=0.0, lens=85,
-                 move="follow_face", framing="close", follow="face", toward="dj_booth", face_beat=43.5,
-                 subject="Lead 1 at her ear in the whip's closed hold", side="-Y side of lane 3",
+    "S2.5": dict(kind="line", track="heads", toward="dj_booth", dist=3.0, height=1.5, aim_z="head", aim_dz=0.0,
+                 lens=85, move="static", framing="close", follow="figure", hide="auto",
+                 subject="Lead 1 at her ear in the whip's closed hold", side="-Y of lane 3, on the DJ line",
                  lm=["dj_booth", "dj_monitor"],
-                 why="close two-shot of their heads on the line to the DJ booth, so the DJ and his monitor sit in "
-                     "the background over her shoulder"),
+                 why="decisions 84 C13: static, on the line from the DJ booth through their heads, so the DJ and his "
+                     "monitor sit behind them; her face turns through the whip, as a dancer's does"),
     "S2.7": dict(kind="orbit", track="lanes34", yside=-1, favour="both", az=6, dist=3.6, height=1.55, aim_z=1.2,
                  lens=40, move="track", smooth_s=1.5, framing="medium", follow="figure",
                  subject="the main couple and, behind them, lane 4's spin (a woman leading a woman)",
@@ -332,9 +377,10 @@ SPECS = {
                  why="from behind and above the instructor's left shoulder down the class line: her raised hand in "
                      "the foreground, the follows walking one lane toward -Y, follow0 walking round the +X end"),
     "S3.2": dict(kind="orbit", track="hands", yside=1, favour="both", az=0, dist=2.45, height=1.15, aim_z="hands",
-                 aim_dz=0.05, lens=100, move="track", smooth_s=0.8, framing="insert", follow="part",
+                 aim_dz=0.05, lens=70, move="track", smooth_s=0.8, framing="insert", follow="part",
                  subject="Lead 2's hand and hers, the signet ring", side="+Y side of lane 2 (in lane 3)",
-                 why="close on the connection in profile; lane 1's couple (both dark-skinned) soft behind"),
+                 why="close on the connection in profile, wide enough (70 mm) to hold his hand taking hers after the "
+                     "cut moved to 58.25 (decisions 84 C12); lane 1's couple (both dark-skinned) soft behind"),
     "S3.2a": dict(kind="fixed", loc=[1.6, -11.8, 1.62], target=[-0.2, 3.0, 1.45], lens=85, move="pan",
                   track="leads", framing="medium", follow="none", hide="near",
                   subject="the line of leads, one behind another", side="the -Y end, along the line",
@@ -415,7 +461,7 @@ SPECS = {
                  why="the reverse of S3.1: from the entrance end up the line to the instructor, who faces the lens; "
                      "the follows walk toward it"),
     "S6.2": dict(kind="orbit", track="hands", yside=-1, favour="both", az=0, dist=2.45, height=1.15, aim_z="hands",
-                 aim_dz=0.0, lens=100, move="track", smooth_s=0.6, framing="insert", follow="part",
+                 aim_dz=0.0, lens=70, move="track", smooth_s=0.6, framing="insert", follow="part",
                  subject="her hand in Partner 3's", side="-Y side of lane 1 (in lane 0)",
                  why="close on the hands (her ring gone, the pale band)"),
     "S6.2a": dict(kind="fixed", loc=[-1.4, 11.3, 1.62], target=[0.3, -4.8, 1.45], lens=85, move="pan",
@@ -456,7 +502,7 @@ SPECS = {
                   subject="her face over his shoulder", side="behind Partner 3",
                   why="from behind his right shoulder onto her face (the cut list's picture); see rule 3"),
     "S6.9": dict(kind="facing", person="follow3", phi=-15, dist=2.7, height=1.5, aim="head", aim_dz=0.06, lens=135,
-                 aim_off_partner=0.18,
+                 aim_off_partner=0.18, req={"tapes": "part"},
                  move="follow_face", framing="close", follow="face", toward="backroom_door", face_beat=198.0,
                  subject="Partner 3's lips at her ear, his face out of frame", side="her front",
                  lm=["backroom_door"],
@@ -476,16 +522,57 @@ SPECS = {
                  subject="Partner 4 walks off the floor with a box; his follow left standing",
                  side="the middle of the floor, looking to the -Y edge",
                  why="panning with lead0 from his slot toward the floor's -Y edge, follow2 standing in lane 0"),
-    "S7.4": dict(kind="fixed", preset="apartment", move="static", framing="insert", follow="none",
-                 exempt="no dancer in frame: through the window", subject="the apartment window across the street",
-                 side="the +X street window", lm=["apartment_window", "hall_window"],
-                 why="the ballroom's apartment camera: lit blue, one silhouette"),
+    "S7.4": dict(kind="fixed", loc=[5.9, -2.2, 1.75], target=[27.0, -1.55, 1.6], lens=32, move="static",
+                 framing="insert", follow="none", req={"hall_window_frame": "in", "apartment_window": "in"},
+                 exempt="no dancer in frame: through the window", subject="the apartment window across the street, "
+                 "framed by the hall's window", side="inside the hall, 4.3 m from the street window",
+                 lm=["apartment_window"],
+                 why="decisions 84 C8: the hall window's frame in frame (its sides and sill), the apartment lit blue "
+                     "through it; from 4.3 m back on 32 mm (the ballroom's apartment preset stood 0.95 m from the "
+                     "glass on 85 mm, inside the frame)"),
     "S7.5": dict(kind="endslot", lane=1, x=5.6, dy=1.3, end="follow", height=1.45, aim_z=1.1, lens=50, move="pan",
                  track="couple", framing="medium", follow="figure",
                  subject="a sugar push; her phone on a chair at the floor's edge", side="the +X end, behind her",
                  lm=["chair_w1|chair_e1"],
                  why="along the slot from behind her, Partner 3 facing the lens; the -X perimeter's table and chairs "
                      "behind him, her phone buzzing on a chair"),
+    # rig round 30: the clones (223-266.5) and the freeze (to 288); every dancer but the Follow a clone
+    "S8.1": dict(kind="fixed", preset="wide_entrance", move="static", framing="wide", follow="figure",
+                 subject="cloned couples fill the floor, one face", side="the entrance end",
+                 why="the ballroom's wide_entrance: the full floor again, the clock and the arch"),
+    "S8.2": dict(kind="fixed", loc=[-1.75, -13.4, 5.8], target=[-4.99, 5.97, 2.02], lens=28, move="static",
+                 framing="wide", follow="figure", subject="the floor warps; the slot line stays crisp",
+                 side="the south mezzanine", why="M4's balcony_28, as S1.2: a packed wide, camera-real (decisions 68)"),
+    "S8.3": dict(kind="orbit", track="couple", yside=-1, favour="lead", az=30, dist=3.0, height=1.45, aim_z=1.05,
+                 lens=50, move="track", smooth_s=1.2, framing="medium", follow="figure",
+                 subject="the leads' faces melt; 'Partner 5' on her lead", side="-Y side of lane 1 (in lane 0)",
+                 why="as S6.3: over her shoulder onto her lead's face (the lead clone's), the clones' leads behind"),
+    "S8.3a": dict(kind="fixed", loc=[4.6, -3.6, 1.6], target=[-7.6, -2.0, 5.0], lens=35, move="static",
+                  framing="medium", follow="none", subject="the mezzanine rail: rows of the same face looking down",
+                  side="the +X end of the floor, looking up at the -X mezzanine",
+                  why="across the floor and up at the -X rail (its watchers are not in the rig), the clones below"),
+    "S8.4": dict(kind="orbit", track="follow", yside=-1, favour="follow", az=30, dist=4.0, height=1.45, aim_z=0.7,
+                 lens=36, move="track", smooth_s=1.0, framing="medium", follow="figure",
+                 subject="the Follow, the only stable figure, mid-turn", side="-Y side of lane 1 (in lane 0)",
+                 why="M4's S8.4 camera on the real verse 4: full figures, her tuck turn (243.9-245.9) near the centre"),
+    "S9.2": dict(kind="fixed", loc=[9.35, 14.25, 1.62], target=[0.0, -3.0, 1.0], lens=32, move="static",
+                 framing="medium", subject_point="camcorder", follow="figure", lm=["camcorder"],
+                 subject="inside, the floor keeps dancing; the camera still recording",
+                 side="+X/+Y corner, behind the camcorder", why="S1.4's view over the camcorder, aimed at lane 1"),
+    "S9.5": dict(kind="fixed", preset="cut_silhouette", move="static", framing="wide", follow="figure",
+                 subject="lights cut; the floor freezes mid-push", side="low across the lanes toward the street "
+                 "windows", why="the ballroom's cut_silhouette: the dancers against the street's glow"),
+    "S9.7": dict(kind="fixed", loc=[-6.3, -3.4, 1.45], target=[9.0, 1.4, 1.9], lens=40, move="static",
+                 framing="wide", follow="figure", subject="silhouettes, frozen, hands joined",
+                 side="low across the lanes", why="cut_silhouette tighter (40 mm), the joined hands against the glow"),
+    "S9.8": dict(kind="orbit", track="hands", yside=-1, favour="both", az=0, dist=2.45, height=1.1, aim_z="hands",
+                 aim_dz=0.0, lens=100, move="static", framing="insert", follow="part",
+                 subject="fused hands in the dark", side="-Y side of lane 1 (in lane 0)",
+                 why="close on the frozen connection"),
+    "S9.9": dict(kind="facing", person="follow3", phi=-15, dist=2.4, height=1.5, aim="head", aim_dz=0.0, lens=85,
+                 move="static", framing="close", follow="face", subject="darkness; her phone's glow on her face",
+                 side="her front", why="close on her frozen face for the phone's glow (break_dark stood at the "
+                 "2015 lane)"),
     "S7.6": dict(kind="facing", person="follow3", phi=-20, dist=2.4, height=1.32, aim="head", aim_dz=0.05, lens=100,
                  move="follow_face", framing="close", follow="face", face_beat=221.0,
                  subject="her face, lit blue from below", side="her front, low",
@@ -523,45 +610,16 @@ PAPER = {
                  subject="she turns back toward the floor", side="the floor side, looking to the door",
                  move="static", lm=["door", "exit_sign"], stand_in={"follow3": [5.8, -15.2]},
                  pending="the door scene"),
-    "S8.1": dict(preset="wide_entrance", framing="wide", subject="cloned couples fill the floor, one face",
-                 side="the entrance end", move="static", lm=["clock", "arch"], clones=True,
-                 pending="the clone floor (64 couples in unison)"),
-    "S8.2": dict(loc=[-1.75, -13.4, 5.8], target=[-4.99, 5.97, 2.02], lens=28, framing="wide",
-                 subject="the floor warps; the slot line stays crisp", side="the south mezzanine", move="static",
-                 lm=["clock"], clones=True, pending="the clone floor; camera-real Blender (decisions 68)"),
-    "S8.3": dict(orbit=dict(lane=1, yside=-1, favour="lead", az=30, dist=3.0, height=1.45, lens=50),
-                 framing="medium", subject="the leads' faces melt into each other; 'Partner 5'",
-                 side="-Y side of lane 1", move="track", clones=True, pending="the clone floor"),
-    "S8.3a": dict(loc=[1.0, -4.5, 1.5], target=[-7.6, -2.0, 5.2], lens=35, framing="medium",
-                  subject="the mezzanine rail: rows of the same face looking down", side="the floor, looking up "
-                  "at the -X mezzanine", move="static", clones=True,
-                  pending="the clone floor and the mezzanine's watchers (not_rig)"),
-    "S8.4": dict(orbit=dict(lane=1, yside=-1, favour="follow", az=30, dist=4.0, height=1.45, lens=36),
-                 framing="medium", subject="the Follow, the only stable figure, mid-turn", side="-Y side of lane 1",
-                 move="track", clones=True, pending="the clone floor (M4's S8.4 camera on the real verse 4)"),
     "S9.1": dict(loc=[34.0, -4.0, 2.2], target=[10.2, -1.0, 4.0], lens=35, framing="wide",
                  subject="the hall from outside, rain on the windows", side="the street (+X)", move="static",
                  exempt="no dancer in frame", pending="the exterior (ballroom.exterior)"),
-    "S9.2": dict(preset="camcorder_corner", framing="medium", subject="inside, the floor keeps dancing; the camera "
-                 "still recording", side="+X/+Y corner", move="static", lm=["camcorder"], clones=True,
-                 pending="the clone floor"),
     "S9.3": dict(framing="wide", subject="a windowless building on the horizon", side="outside", move="static",
                  exempt="no dancer in frame", pending="an exterior not built (the data centre on the horizon)"),
     "S9.4": dict(framing="wide", subject="the building's lights pulse with the bass", side="outside",
                  move="static", exempt="no dancer in frame", pending="as S9.3"),
-    "S9.5": dict(preset="cut_silhouette", framing="wide", subject="lights cut; the floor freezes mid-push",
-                 side="low across the lanes toward the street windows", move="static", clones=True,
-                 pending="the freeze (266.5)"),
     "S9.6": dict(preset="dj_face", framing="medium", subject="the DJ's face lit green by the status page",
                  side="the floor below the stage", move="static", lm=["dj_booth"], exempt="the DJ alone",
                  pending="the DJ (not cast)"),
-    "S9.7": dict(preset="cut_silhouette", framing="wide", subject="silhouettes, frozen, hands joined",
-                 side="low across the lanes", move="static", clones=True, pending="the freeze"),
-    "S9.8": dict(orbit=dict(lane=1, yside=-1, favour="both", az=0, dist=2.45, height=1.1, lens=100),
-                 framing="insert", subject="fused hands in the dark", side="-Y side of lane 1", move="static",
-                 clones=True, pending="the freeze"),
-    "S9.9": dict(preset="break_dark", framing="close", subject="darkness; her phone's glow on her face",
-                 side="her front", move="static", clones=True, pending="the freeze; her phone"),
     "S10.1": dict(preset="folding_chair", framing="medium", subject="the bridge: a clean vector chair (rendered)",
                   side="the slot's -X edge", move="static", lm=["folding_chair"], exempt="no generated picture",
                   pending="overlay only (Remotion)"),
@@ -727,6 +785,19 @@ def through_window(loc, pt):
     return zr[0] <= z <= zr[1] and any(abs(y - wy) <= STREET_WINDOWS["width"] / 2 for wy in STREET_WINDOWS["E"])
 
 
+BACKROOM = {"x": 10.0, "y": (13.95, 14.85), "z": (0.2, 2.25)}     # the back-room door's opening (props.backroom_door)
+
+
+def through_door(loc, pt):
+    """The tapes (in the back room, x 12) seen only through the back-room door's opening in the +X wall at x 10."""
+    x0 = BACKROOM["x"]
+    if loc[0] >= x0 or pt[0] <= x0:
+        return True
+    t = (x0 - loc[0]) / (pt[0] - loc[0])
+    y, z = loc[1] + t * (pt[1] - loc[1]), loc[2] + t * (pt[2] - loc[2])
+    return BACKROOM["y"][0] <= y <= BACKROOM["y"][1] and BACKROOM["z"][0] <= z <= BACKROOM["z"][1]
+
+
 def landmarks_seen(M, lens, size=TAKE, names=None, P_inst=None):
     out = {}
     pts = dict(LANDMARKS)
@@ -739,10 +810,13 @@ def landmarks_seen(M, lens, size=TAKE, names=None, P_inst=None):
             continue
         if k not in pts:
             continue
-        px, z = M4.project(np.array([pts[k]], float), M, lens, size)
-        ok = bool(in_frame(px, z, size)[0])
+        pp = pts[k] if isinstance(pts[k], list) else [pts[k]]
+        px, z = M4.project(np.array(pp, float), M, lens, size)
+        ok = bool(in_frame(px, z, size).all())
         if ok and k == "apartment_window":
             ok = through_window(M[:3, 3], pts[k])
+        if ok and k == "tapes":
+            ok = through_door(M[:3, 3], pts[k])
         out[k] = ok
     return out
 
@@ -756,15 +830,16 @@ def search_facing(spec, P, who, names, n):
     W, H = TAKE
     best, bestscore = None, 1e18
     person = spec["person"]
-    for dm in (1.0, 1.25, 1.5):
+    for dm in spec.get("_dms", (1.0, 1.1, 1.25, 1.5)):
         for dphi in sorted(range(-90, 91, 5), key=abs):
             s2 = dict(spec, phi=base + dphi, dist=d0 * dm, lens=round(l0 * dm, 1))
             mats, _ = facing_mats(s2, P, who, n)
-            sub = list(range(0, n, 6)) + [n - 1]
+            sub = list(range(0, n, 3)) + [n - 1]
             hid = hidden_people(mats[sub], s2["lens"], {k: v[sub] for k, v in P.items()}, names, who)
-            crew = min(float(np.linalg.norm(P[m][k, :18, :2] - mats[k][:3, 3][:2], axis=1).min())
-                       for m in names if m not in hid for k in sub)
-            pen = max(0.0, CREW_M - crew) * 1000
+            crew = min((float(np.linalg.norm(P[m][k, [8, 10, 11, 13], :2] - mats[k][:3, 3][:2], axis=1).min())
+                        for m in names if m not in hid and not (spec.get("clear_crowd") and META[m]["crowd"])
+                        for k in sub if np.isfinite(P[m][k, 0, 0])), default=99.0)
+            pen = max(0.0, CREW_M + 0.15 - crew) * 5000     # a margin for the check's denser frames
             if not spec.get("from_behind"):
                 for k in (0, n - 1):
                     a = head_measure(P[person][k], mats[k], s2["lens"])["face_deg"]
@@ -772,20 +847,22 @@ def search_facing(spec, P, who, names, n):
             for k in (0, n - 1):
                 dk, back = False, 0
                 for m in names:
-                    if m in hid or m == person:
+                    if m in hid or m == person or not np.isfinite(P[m][k, 0, 0]):
                         continue
                     hm = head_measure(P[m][k], mats[k], s2["lens"])
                     if hm["z"] <= 0.3 or not (0 <= hm["px"][0] < W and 0 <= hm["px"][1] < H):
                         continue
-                    if META[m]["dark"]:
+                    if META[m]["dark"] and (not META[m]["crowd"] or hm["r"] >= 20):
                         dk = True
                     if hm["face_deg"] > BEHIND_DEG and is_flag_person(m, spec.get("_bmid", 0)) and hm["r"] >= 20:
                         back += 1
-                pen += (0 if dk or spec.get("exempt") else 300) + 60 * back
+                pen += (0 if dk or spec.get("exempt") else 3000) + 60 * back
             if spec.get("toward"):
                 px, z = M4.project(np.array([LANDMARKS[spec["toward"]]], float), mats[n // 2], s2["lens"], TAKE)
                 pen += (max(0.0, abs(px[0, 0] - W / 2) - 0.45 * W) + max(0.0, abs(px[0, 1] - H / 2) - 0.45 * H)
                         if z[0] > 0 else 5000)
+            for rq in spec.get("req", {}):
+                pen += 0 if landmarks_seen(mats[n // 2], s2["lens"], TAKE, [rq]).get(rq) else 2000
             score = pen + abs(dphi) * 0.5 + (dm - 1) * 20
             if pen == 0:
                 return base + dphi, d0 * dm, round(l0 * dm, 1)
@@ -909,7 +986,17 @@ def camera_path(sid, spec, P, main, frames_rf, R):
         zaim = aim_height(spec, P, main)
         if spec.get("move") == "static":
             tgt = np.repeat(tgt.mean(0)[None], n, 0)
-        mats = [M4.look_at(np.array([t[0] + off[0], t[1] + off[1], spec["height"]]), [t[0], t[1], zaim]) for t in tgt]
+        mats = []
+        for t in tgt:
+            loc = np.array([t[0] + off[0], t[1] + off[1], spec["height"]])
+            aim = np.array([t[0], t[1], zaim])
+            if spec.get("toward") and spec.get("toward_split"):
+                L = np.array(LANDMARKS[spec["toward"]], float)
+                v1 = (aim - loc) / np.linalg.norm(aim - loc)
+                v2 = (L - loc) / np.linalg.norm(L - loc)
+                v = v1 * (1 - spec["toward_split"]) + v2 * spec["toward_split"]
+                aim = loc + v / np.linalg.norm(v) * np.linalg.norm(aim - loc)
+            mats.append(M4.look_at(loc, aim))
         mats = np.array(mats)
         if spec.get("move") == "drift":
             nz = drift_noise(n, sid, spec.get("drift_m", 0.03))
@@ -935,6 +1022,19 @@ def camera_path(sid, spec, P, main, frames_rf, R):
             sm = np.repeat(sm.mean(0)[None], n, 0)
         spec["_end_x_sign"] = int(sx)
         return np.array([M4.look_at(loc, [p[0], p[1], zaim]) for p in sm]), who
+    if kind == "line":
+        # static on the line from a landmark through the subject's mean point, `dist` beyond it (decisions 84 C13)
+        pts, who = track_points(spec, P, main, frames_rf, R)
+        c = pts.mean(0)
+        L = np.array(LANDMARKS[spec["toward"]], float)
+        u = c[:2] - L[:2]
+        u /= np.linalg.norm(u)
+        a = math.radians(spec.get("off_deg", 0.0))
+        u = np.array([math.cos(a) * u[0] - math.sin(a) * u[1], math.sin(a) * u[0] + math.cos(a) * u[1]])
+        zaim = aim_height(spec, P, main)
+        loc = np.array([c[0] + u[0] * spec["dist"], c[1] + u[1] * spec["dist"], spec["height"]])
+        M = M4.look_at(loc, [c[0], c[1], zaim])
+        return np.repeat(M[None], n, 0), who
     if kind == "facing":
         who = sorted({spec["person"], fol, lead})
         partner = lead if spec["person"] == fol else fol
@@ -995,6 +1095,20 @@ def raster(Pk, names, M, lens):
         k = Pk[n]
         mask = np.zeros((H, W), bool)
         hmask = np.zeros((H, W), bool)
+        # cull: anyone absent (off the floor: NaN), behind the lens or wholly outside the frame draws nothing
+        pc0 = ((k[8] + k[11]) / 2) @ Mi[:3, :3].T + Mi[:3, 3]
+        if not np.isfinite(pc0).all() or -pc0[2] < 0.1 and np.linalg.norm(pc0) > 2.5:
+            masks.append(mask)
+            hmasks.append(hmask)
+            continue
+        z0 = max(-pc0[2], 0.1)
+        u0 = W / 2 + f * pc0[0] / z0
+        v0 = H / 2 - f * pc0[1] / z0
+        reach = 1.4 * f / z0
+        if -pc0[2] > 0.1 and (u0 < -reach or u0 > W + reach or v0 < -reach or v0 > H + reach):
+            masks.append(mask)
+            hmasks.append(hmask)
+            continue
         pts = {i: k[i] for i in range(18)}
         pts["c"] = head_c(k)
         pts["p"] = (k[8] + k[11]) / 2
@@ -1104,7 +1218,6 @@ def turn_window(b0, b1):
 
 def compute(sid, R, spec=None, step=2, write=True, variant=None):
     spec = json.loads(json.dumps(spec or SPECS[sid]))
-    S = SEQ["shots"][sid]
     a, b_last, w = shot_window(sid)
     frames = list(range(a, w + 1))
     held = spec.get("held")
@@ -1132,6 +1245,23 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
         if abs(LANE_Y[lane] - spec["_cam_lane_y"]) < 0.5:
             spec["hide_also"] = sorted(set(spec.get("hide_also", [])) |
                                        {c for c in couples_at(bmid, META)[lane][:2] if c not in main})
+    if spec.get("clear_crowd"):
+        # the crowd's couples that come within the crew's 2 m of a floor camera are cleared for the shot, as the
+        # crowd's layout kept a crew's space round its cameras (decisions 43; scripts/m4/crowd_layout.py)
+        clr = set()
+        for n in names:
+            if not META[n]["crowd"]:
+                continue
+            for k in range(0, len(frames), 2):
+                J = P[n][k, [8, 10, 11, 13]]
+                if not np.isfinite(J).all() or mats[k][2, 3] >= 3.5:
+                    continue
+                if np.linalg.norm(J[:, :2] - mats[k][:3, 3][:2], axis=1).min() < CREW_M:
+                    clr |= {n, META[n].get("partner")}
+                    break
+        clr.discard(None)
+        spec["_cleared_crowd"] = sorted(clr)
+        spec["hide_also"] = sorted(set(spec.get("hide_also", [])) | clr)
     hide = spec.get("hide") or ("near" if spec["framing"] == "wide" or spec["kind"] == "overhead" else "auto")
     spec["hide"] = hide
     if hide == "none":
@@ -1157,12 +1287,14 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
     # per frame measures (every step-th frame and both keys)
     ks = sorted(set(range(0, len(frames), step)) | {0, len(frames) - 1, (b_last - a) // 2})
     per = {}
+    present = {n: np.isfinite(P[n][:, 0, 0]) for n in drawn}
     for k in ks:
         M = mats[k]
-        Pk = {n: P[n][k] for n in drawn}
-        rr = raster(Pk, drawn, M, lens)
+        here = [n for n in drawn if present[n][k]]
+        Pk = {n: P[n][k] for n in here}
+        rr = raster(Pk, here, M, lens)
         row = {}
-        for n in drawn:
+        for n in here:
             hm = head_measure(P[n][k], M, lens)
             vc = view_class(rr[n], hm)
             row[n] = dict(view=vc, facing=facing_class(hm), **hm, vis_px=rr[n]["vis_px"],
@@ -1172,6 +1304,7 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
                 px, z = M4.project(kk[:24], M, lens, TAKE)
                 inf = in_frame(px, z, TAKE, 0.0)
                 row[n]["hands_in"] = bool(inf[4] and inf[7])
+                row[n]["hand_any"] = bool(inf[4] or inf[7])
                 row[n]["feet_in"] = bool(inf[10] and inf[13])
                 row[n]["eyes_in"] = bool(inf[14] and inf[15])
         per[k] = row
@@ -1181,6 +1314,8 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
         M = mats[k]
         loc = M[:3, 3]
         for n in drawn:
+            if not present[n][k]:
+                continue
             J = P[n][k, [8, 10, 11, 13]]
             J = np.vstack([J, (J[0] + J[2]) / 2])
             d = np.linalg.norm(J[:, :2] - loc[:2], axis=1) if loc[2] < 3.5 else np.linalg.norm(P[n][k, :18] - loc,
@@ -1188,7 +1323,36 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
             crew.append((float(d.min()), n, k))
     crew.sort()
     cm = crew[0] if crew else (99.0, None, 0)
+    # the crowd's occlusion of the class: each class dancer's view drawn without and with the crowd (keys, middle)
+    km = (b_last - a) // 2
+    rank = {"head": 3, "body": 2, "part": 1, "out": 0}
+    occl = []
+    for tag, k in (("first", 0), ("mid", km), ("last", len(frames) - 1)):
+        cl = [n for n in drawn if not META[n]["crowd"] and present[n][k]]
+        if len(cl) == len([n for n in drawn if present[n][k]]):
+            continue
+        rr = raster({n: P[n][k] for n in cl}, cl, mats[k], lens)
+        for n in cl:
+            v0 = view_class(rr[n], head_measure(P[n][k], mats[k], lens))
+            v1 = per[k][n]["view"] if n in per[k] else "out"
+            if rank[v1] < rank[v0]:
+                occl.append({"who": n, "at": tag, "without_crowd": v0, "with_crowd": v1})
+    # crowd dancers a medium or close sees at 40 px or more (decisions 86 question 118: polished at the animatic)
+    seen = {}
+    if spec.get("framing") in ("medium", "close", "insert"):
+        for k in ks:
+            if k > b_last - a:
+                continue
+            for n, x in per[k].items():
+                if META[n]["crowd"] and x["view"] in ("head", "body") and x["r"] >= 40:
+                    e = seen.setdefault(n, {"frames": [frames[k], frames[k]], "samples": 0, "max_r": 0.0,
+                                            "dark": META[n]["dark"], "slot": META[n].get("slot")})
+                    e["frames"][1] = frames[k]
+                    e["samples"] += 1
+                    e["max_r"] = max(e["max_r"], x["r"])
+    P_mid = {n: P[n][km, :24] for n in drawn if present[n][km]}
     sh = dict(sid=sid, spec=spec, frames=frames, shot_frames=[a, b_last], rfs=rfs, mats=mats, lens=lens,
+              crowd_occl=occl, crowd_seen=seen, P_mid=P_mid,
               hidden=hidden, drawn=drawn, who=who, main=main, per=per, ks=ks, crew=cm, P=P, stranger=stranger,
               bmid=bmid, variant=variant)
     sh["checks"] = checks(sh)
@@ -1200,8 +1364,15 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
 # ---------------------------------------------------------------- the checks
 
 
+def is_clone(n, b):
+    """A clone at beat b: the crowd's clone builds, and every class dancer but the Follow from 223 (decisions 69)."""
+    return bool(META[n].get("clone")) or (not META[n]["crowd"] and n != "follow3" and b >= CLONE_FROM)
+
+
 def is_flag_person(n, b):
-    """dark-skinned, or a dancer of a mixed-role couple at beat b."""
+    """dark-skinned, or a dancer of a mixed-role couple at beat b; never a clone (exempt: decisions 69, 84)."""
+    if is_clone(n, b):
+        return False
     if META[n]["dark"]:
         return True
     p = partner_of(n, b, META)
@@ -1241,13 +1412,25 @@ def checks(sh):
                      "pass": mode == "none" or (share >= 0.8 and all(ok_f(x) for x in fk)),
                      "hidden": "follow3" in sh["hidden"]}
     # 2 a dark-skinned dancer in view
+    if shot_beats(sid)[0] >= CLONE_FROM and not spec.get("exempt"):
+        spec["exempt"] = "the clones: everyone but the Follow is a clone (decisions 69)"
     if spec.get("exempt"):
         C["2_dark"] = {"pass": True, "exempt": spec["exempt"]}
     else:
         ok_views = ("head", "body", "part") if spec.get("framing") == "insert" else ("head", "body")
 
         def dark_in(k):
-            return sorted(n for n, x in per[k].items() if META[n]["dark"] and x["view"] in ok_views)
+            out = []
+            for n, x in per[k].items():
+                if not META[n]["dark"]:
+                    continue
+                if META[n]["crowd"]:
+                    # a crowd dancer counts as an adult in view at 20 px or more (decisions 84's second pass)
+                    if META[n].get("adult", True) and x["view"] in ("head", "body") and x["r"] >= 20:
+                        out.append(n)
+                elif x["view"] in ok_views:
+                    out.append(n)
+            return sorted(out)
         share = float(np.mean([bool(dark_in(k)) for k in shot_ks]))
         C["2_dark"] = {"share": round(share, 2), "keys": [dark_in(k0), dark_in(k1)],
                        "pass": share >= 0.9 and bool(dark_in(k0)) and bool(dark_in(k1)),
@@ -1301,6 +1484,10 @@ def checks(sh):
             lm.setdefault(key, []).append(v)
     C["landmarks"] = {key: ("in" if all(v) else "part" if any(v) else "out") for key, v in lm.items()}
     C["landmarks_pass"] = all(v != "out" for v in C["landmarks"].values())
+    req = spec.get("req", {})
+    C["required"] = {key: {"want": want, "got": C["landmarks"].get(key, "out")} for key, want in req.items()}
+    C["required_pass"] = all((r["got"] == "in") if r["want"] == "in" else (r["got"] != "out")
+                             for r in C["required"].values())
     if sh["stranger"] is not None:
         st = []
         for kk in (k0, km, k1):
@@ -1321,8 +1508,8 @@ def mixed_any(n, b):
 def hidden_near(sh):
     out = []
     for n in sh["hidden"]:
-        d = min(float(np.linalg.norm(sh["P"][n][k, :18, :2] - sh["mats"][k][:3, 3][:2], axis=1).min())
-                for k in range(0, len(sh["frames"]), 3))
+        d = float(np.nanmin([np.nanmin(np.linalg.norm(sh["P"][n][k, :18, :2] - sh["mats"][k][:3, 3][:2], axis=1))
+                             for k in range(0, len(sh["frames"]), 3)] + [99.0]))
         if d < CREW_M:
             out.append(f"{n} {d:.2f} m")
     return out
@@ -1332,7 +1519,7 @@ def must_show(sid):
     m = [LM_ALIAS.get(x, x) for x in PROP_SHOTS.get(sid, [])]
     m = [x for x in m if x in LANDMARKS or x == "instructor" or "|" in x]
     sp = SPECS.get(sid) or PAPER.get(sid) or {}
-    for x in sp.get("lm", []):
+    for x in list(sp.get("lm", [])) + list(sp.get("req", {})):
         if x not in m:
             m.append(x)
     return m
@@ -1340,7 +1527,7 @@ def must_show(sid):
 
 def cut_check(sid):
     S = SEQ["shots"][sid]
-    b = float(S["b"][0])
+    b = shot_beats(sid)[0]
     tol = 0.26
     items = SEQ["main"]["items"]
     res = {"beat": round(b, 2), "count8": int(G.count8[int(round(b))]) if 0 <= round(b) < len(G.count8) else None}
@@ -1414,7 +1601,9 @@ def needs_check(sh):
             res.update(measure=f"the couple in view {f:.0%}{extra}", ok=f >= 0.6)
         elif c in ("hands_joined", "hands_taken"):
             f = frac(lambda r: r.get(fol, {}).get("hands_in", False) and r.get(lead, {}).get("hands_in", False))
-            res.update(measure=f"both pairs of hands in frame {f:.0%}", ok=f >= 0.8)
+            f1 = frac(lambda r: r.get(fol, {}).get("hand_any", False) and r.get(lead, {}).get("hand_any", False))
+            res.update(measure=f"both pairs of hands in frame {f:.0%}, a hand of each {f1:.0%}",
+                       ok=(f1 if c == "hands_taken" or sh["spec"].get("framing") == "insert" else f) >= 0.8)
             if c == "hands_taken":
                 res["note"] = "the hands are taken before the shot (plan: 58.4-59.4)" if sid == "S3.2" else \
                     res.get("note", "")
@@ -1479,11 +1668,13 @@ def still_job(sh):
     a, b = sh["shot_frames"]
     k = (b - a) // 2
     people = {}
-    for n in sh["drawn"]:
+    for n, kp in sh["P_mid"].items():
+        mx = mixed_any(n, sh["bmid"])
         cat = "follow" if n == "follow3" else "instructor" if n == "instructor" else \
-            "mixed" if is_flag_person(n, sh["bmid"]) and not META[n]["dark"] else \
-            ("dark_mixed" if mixed_any(n, sh["bmid"]) else "dark") if META[n]["dark"] else "light"
-        people[n] = {"cat": cat, "role": META[n]["role"], "kp": np.round(sh["P"][n][k, :24], 4).tolist()}
+            ("dark_mixed" if META[n]["dark"] else "mixed") if mx else \
+            ("crowd_dark" if META[n]["dark"] else "crowd") if META[n]["crowd"] else \
+            "dark" if META[n]["dark"] else "light"
+        people[n] = {"cat": cat, "role": META[n]["role"], "kp": np.round(kp, 4).tolist()}
     year = SEQ["shots"][sh["sid"]]["year"]
     year = "2025" if year.startswith("2019") else year
     st = None if sh["stranger"] is None else np.round(sh["stranger"][k], 3).tolist()
@@ -1545,13 +1736,14 @@ def write_config(results, R, variants):
             sh = results[sid]
             sp = {k: v for k, v in sh["spec"].items() if not k.startswith("_") and k not in ("why",)}
             for k in ("_phi_searched", "_side_along_slot", "_end_x_sign", "_dist_spec", "_lens_spec",
-                      "_spec_phi_dist_lens"):
+                      "_spec_phi_dist_lens", "_cleared_crowd"):
                 if k in sh["spec"]:
                     sp[k[1:]] = sh["spec"][k]
             cam = sh["mats"][:, :3, 3]
             shots[sid] = {
                 "status": "computed" + (" (the start pose held)" if sh["spec"].get("held") else ""),
-                "beats": S["b"], "t": S["t"], "frames": sh["shot_frames"],
+                "beats": list(shot_beats(sid)), "t": [round(x, 3) for x in shot_times(sid)],
+                "beats_cued": S["b"], "frames": sh["shot_frames"],
                 "ltx_window": [sh["frames"][0], sh["frames"][-1]], "year": S["year"],
                 "couples_plan": S["couples"],
                 "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
@@ -1564,7 +1756,14 @@ def write_config(results, R, variants):
                 "camera": sp, "must_show": must_show(sid), "main_couple": list(sh["main"]),
                 "path": str((OUT / sid / "camera.npz").relative_to(ROOT)), "hidden": sh["hidden"],
                 "camera_first": [round(float(v), 3) for v in cam[0]], "camera_last": [round(float(v), 3) for v in cam[-1]],
-                "checks": sh["checks"], "q19_variants": variants.get(sid)}
+                "checks": sh["checks"], "q19_variants": variants.get(sid),
+                "repair": REPAIRS.get(sid, {}).get("chosen"),
+                "repair_tried": [t.get("name") for t in REPAIRS.get(sid, {}).get("tried", [])] or None,
+                "camera_real": sid in (CAMERA_REAL or set()),
+                "crowd_in_view_keys": sorted({n for k in (0, len(sh["frames"]) - 1) for n, x in sh["per"][k].items()
+                                              if META[n]["crowd"] and x["view"] in ("head", "body")}),
+                "class_covered_by_crowd": sh["crowd_occl"], "crowd_seen_40px": sh["crowd_seen"],
+                "crowd_cleared_for_crew": sh["spec"].get("_cleared_crowd")}
         elif sid in PAPER:
             shots[sid] = paper_entry(sid)
         else:
@@ -1587,6 +1786,13 @@ def write_config(results, R, variants):
                         "dark_skinned": sorted(n for n, d in META.items() if d["dark"]),
                         "east_asian": sorted(EAST_ASIAN),
                         "women_who_lead": sorted(n for n, d in META.items() if d["role"] == "lead" and d["woman"])},
+        "pass": 2,
+        "_pass": "second pass (decisions 84): round 28's class (renders/m3/dance) and the solved crowd (round 29); rule 2 "
+                 "(a dark-skinned dancer in view; a crowd adult at 20 px or more counts) and the 2 m crew space hard, "
+                 "repaired by the script's candidates where the planned camera misses them (repair); the motifs "
+                 "required (spec req); C5, C12 (edit_cuts) and C13. Pass 1 is renders/m5/cameras/_pass1/.",
+        "edit_cuts": EDIT_CUTS,
+        "camera_real": sorted(CAMERA_REAL or [], key=ALL_SHOTS.index),
         "shots": shots,
     }
     CFG_OUT.write_text(json.dumps(doc, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
@@ -1605,21 +1811,35 @@ def table(results):
         sh = results[sid]
         C = sh["checks"]
         sp = sh["spec"]
-        cam = f"{sp['framing']} {sh['lens']:.0f}mm {sp.get('move')}"
+        cam = f"{sp['framing']} {sh['lens']:.0f}mm {sp.get('move')}" + (f" (repair: {sh['repair']})"
+                                                                          if sh.get("repair") else "")
         f1 = C["1_follow"]
         c1 = ("n/a" if f1["mode"] == "none" else ("ok" if f1["pass"] else "FAIL") + f" {f1['mode']} {f1['share']:.0%}"
               + (" (hidden)" if f1["hidden"] else ""))
         d2 = C["2_dark"]
-        c2 = ("exempt" if d2.get("exempt") else ("ok" if d2["pass"] else "FAIL") +
-              f" {d2['share']:.0%} [{', '.join(sorted(set(d2['keys'][0]) | set(d2['keys'][1])))}]" +
-              (f" hid {','.join(d2['hidden_dark'])}" if d2.get("hidden_dark") else ""))
+        if d2.get("exempt"):
+            c2 = "exempt"
+        else:
+            kk = sorted(set(d2["keys"][0]) | set(d2["keys"][1]))
+            cls = [n for n in kk if not META[n]["crowd"]]
+            ncr = len(kk) - len(cls)
+            hd = [n for n in d2.get("hidden_dark", []) if not META[n]["crowd"]]
+            c2 = ("ok" if d2["pass"] else "FAIL") + f" {d2['share']:.0%} [{', '.join(cls)}" + \
+                (f"{' + ' if cls else ''}{ncr} crowd" if ncr else "") + "]" + (f" hid {','.join(hd)}" if hd else "")
         b3 = C["3_behind"]
         c3 = ("ok" if b3["pass"] else "FAIL " + "; ".join(b3["behind"])) + \
             (f"; small (<20 px): {len(b3['behind_small'])}" if b3["behind_small"] else "") + \
             (f"; above: {len(set(x.split('@')[0] for x in b3['above']))} dancers" if b3["above"] else "")
         q = C["4_q19"]
+        qc = [r for r in q["rows"] if not META[r["who"]]["crowd"]]
+        qk = [r for r in q["rows"] if META[r["who"]]["crowd"]]
         c4 = "; ".join(f"{'**' if r['flag'] else ''}{r['who']} {r['r_1280']:.0f}/{r['r_1920']:.0f}"
-                       f"{'**' if r['flag'] else ''}" for r in q["rows"]) or "none in view"
+                       f"{'**' if r['flag'] else ''}" for r in qc) or "no class"
+        if qk:
+            c4 += f"; crowd {sum(r['flag'] for r in qk)} of {len(qk)} under 40" + \
+                (" (camera-real)" if sid in (CAMERA_REAL or set()) else "")
+        elif sid in (CAMERA_REAL or set()):
+            c4 += " (camera-real)"
         cr = C["5_crew"]
         c5 = ("ok" if cr["pass"] else "FAIL") + f" {cr['min_m']:.1f} m ({cr['who']})"
         ct = C["6_cut"]
@@ -1650,6 +1870,11 @@ def summary(results):
     S["7_needs"] = {"ok": sum(n["ok"] is True for n in nd), "fail": sum(n["ok"] is False for n in nd),
                     "by_eye": sum(n["ok"] is None for n in nd)}
     S["landmarks"] = {"pass": sum(c["landmarks_pass"] for c in C), "fail": sum(not c["landmarks_pass"] for c in C)}
+    S["required"] = {"pass": sum(c["required_pass"] for c in C if c["required"]),
+                     "fail": [s for s in ALL_SHOTS if s in results and not results[s]["checks"]["required_pass"]]}
+    S["hard_fail"] = [s for s in ALL_SHOTS if s in results and not hard_ok(results[s])]
+    S["repaired"] = {s: r["chosen"] for s, r in REPAIRS.items() if r["chosen"]}
+    S["unrepaired"] = [s for s, r in REPAIRS.items() if not r["chosen"]]
     return S
 
 
@@ -1664,8 +1889,15 @@ def q19_summary(results):
             for r in fl:
                 dancers.add(r["who"])
                 rows.append((sid, r["who"], r["r_1280"], r["r_1920"]))
+    rb = [r for r in rows if r[0] not in (CAMERA_REAL or set())]
+    rb_shots = sorted({r[0] for r in rb}, key=ALL_SHOTS.index)
     return {"shots": shots, "n_shots": len(shots), "dancers": sorted(dancers), "n_dancer_shots": len(rows),
-            "rows": rows}
+            "camera_real_exempt": sorted(CAMERA_REAL or [], key=ALL_SHOTS.index),
+            "routeb_shots": rb_shots, "n_routeb_shots": len(rb_shots), "n_routeb_dancer_shots": len(rb),
+            "routeb_class_dancer_shots": sum(1 for r in rb if not META[r[1]]["crowd"]),
+            "routeb_crowd_dancer_shots": sum(1 for r in rb if META[r[1]]["crowd"]),
+            "routeb_dancers": sorted({r[1] for r in rb}),
+            "routeb_wides": [x for x in rb_shots if SPECS[x]["framing"] == "wide"], "rows": rows}
 
 
 # ---------------------------------------------------------------- Q19 variants
@@ -1725,11 +1957,140 @@ def judge_variant(base, v):
             "rows": [(r["who"], r["r_1280"]) for r in Cv["4_q19"]["rows"]]}
 
 
+# ---------------------------------------------------------------- the hard constraints (decisions 84): repair
+
+
+CAMERA_REAL = None   # the 2015 packed wides (decisions 68, 84 C2): set in main
+
+
+def hard_ok(sh):
+    C = sh["checks"]
+    return C["2_dark"]["pass"] and C["5_crew"]["pass"] and C["required_pass"]
+
+
+def serves(base, v):
+    """A repair still serves the picture: the Follow's check kept, the subject's size within 25% (not for a wide),
+    and no landmark the plan shows lost."""
+    Cb, Cv = base["checks"], v["checks"]
+    if Cb["1_follow"]["pass"] and not Cv["1_follow"]["pass"]:
+        return False
+    if base["spec"]["framing"] != "wide":
+        hb = [base["per"][0].get(n, {}).get("r", 0) for n in base["main"]]
+        hv = [v["per"][0].get(n, {}).get("r", 0) for n in base["main"]]
+        if not all(b_ == 0 or 0.75 <= (v_ / b_) <= 1.33 for b_, v_ in zip(hb, hv)):
+            return False
+    lost = [k for k, x in Cb["landmarks"].items() if x != "out" and Cv["landmarks"].get(k, "out") == "out"]
+    return not lost
+
+
+def main_lane(sid):
+    b = shot_beats(sid)[0]
+    return 3 if b < 54 else 2 if b < 150 else 1
+
+
+def candidates(sid, sp):
+    """Cameras that keep the picture, in order of change: decisions 84 C4 (raised, the slot's end, or keep the couple
+    and step back), C5 (step back about 10%, the lens scaled), the azimuth or side turned."""
+    k = sp["kind"]
+    out = []
+    if k == "orbit" and sp.get("req"):
+        rq = list(sp["req"])[0]
+        for d in (0, -10, -20, 10):
+            for split in (0.3, 0.45, 0.6):
+                out.append((f"toward_{rq}_{split:g}_az{d:+d}", dict(sp, az=sp["az"] + d, toward=rq,
+                                                                     toward_split=split)))
+        for d in (0, -10, -20):
+            for split in (0.35, 0.45, 0.55):
+                out.append((f"toward_{rq}_{split:g}_az{d:+d}_lens0.8", dict(sp, az=sp["az"] + d, toward=rq,
+                                                                             toward_split=split,
+                                                                             lens=sp["lens"] * 0.8)))
+    if k == "orbit":
+        for d in (10, -10, 20, -20):
+            out.append((f"az{d:+d}", dict(sp, az=sp["az"] + d)))
+        out.append(("otherside", dict(sp, yside=-sp.get("yside", -1))))
+        for d in (10, -10, 20, -20):
+            out.append((f"otherside_az{d:+d}", dict(sp, yside=-sp.get("yside", -1), az=sp["az"] + d)))
+        for h in (2.4, 2.9):
+            out.append((f"raised{h}", dict(sp, height=h)))
+        out.append(("keep_couple_step_back", dict(sp, lanes_over=2, hide="near")))
+        out.append(("keep_couple_step_back_raised", dict(sp, lanes_over=2, hide="near", height=2.5)))
+        for side in ("+", "-"):
+            dist_end = 5.6
+            out.append((f"slot_end{side}", dict(kind="endslot", lane=main_lane(sid), x=dist_end,
+                                                dy=(1.2 if side == "+" else -1.2),
+                                                end="lead" if sp.get("favour", "follow") != "lead" else "follow",
+                                                height=max(1.5, sp["height"]), aim_z=sp.get("aim_z", 1.1),
+                                                aim_dz=sp.get("aim_dz", 0.0), lens=round(sp["lens"] * dist_end /
+                                                                                          sp["dist"], 1),
+                                                move="pan", track=sp.get("track", "couple"),
+                                                framing=sp["framing"], follow=sp.get("follow"),
+                                                subject=sp["subject"], side=f"the slot's end, dy {side}1.2",
+                                                why=sp.get("why"), req=sp.get("req", {}))))
+    elif k == "facing":
+        out.append(("search_wider", dict(sp, _dms=(1.0, 1.1, 1.25, 1.5, 1.75, 2.0))))
+        out.append(("search_wider_raised", dict(sp, _dms=(1.0, 1.1, 1.25, 1.5, 1.75, 2.0), height=sp["height"] + 0.5)))
+        if sp.get("toward") and not sp.get("req"):
+            s2 = dict(sp, _dms=(1.0, 1.1, 1.25, 1.5, 1.75, 2.0))
+            s2.pop("toward")
+            out.append(("search_without_toward", s2))
+    elif k == "line":
+        for m in (1.1, 1.25, 1.5):
+            out.append((f"back{m:g}", dict(sp, dist=sp["dist"] * m, lens=round(sp["lens"] * m, 1))))
+        for d in (8, -8, 15, -15):
+            out.append((f"off{d:+d}", dict(sp, off_deg=d)))
+            out.append((f"off{d:+d}_back1.25", dict(sp, off_deg=d, dist=sp["dist"] * 1.25,
+                                                     lens=round(sp["lens"] * 1.25, 1))))
+    elif k == "fixed":
+        loc = np.array(sp.get("loc") or BALL["cameras"][sp["preset"]]["loc"], float)
+        tgt = np.array(sp.get("target") or BALL["cameras"][sp["preset"]]["target"], float)
+        lens = sp.get("lens") or BALL["cameras"][sp["preset"]]["lens"]
+        v = tgt - loc
+        for m in (0.1, 0.2):
+            l2 = loc - v / np.linalg.norm(v) * m * min(np.linalg.norm(v), 12.0)
+            out.append((f"back{m:g}", dict(sp, loc=l2.round(3).tolist(), target=tgt.tolist(),
+                                           lens=round(lens * (1 + m), 1))))
+        for yaw in (6, -6, 12, -12):
+            a = math.radians(yaw)
+            v2 = np.array([math.cos(a) * v[0] - math.sin(a) * v[1], math.sin(a) * v[0] + math.cos(a) * v[1], v[2]])
+            out.append((f"yaw{yaw:+d}", dict(sp, loc=loc.tolist(), target=(loc + v2).round(3).tolist(), lens=lens)))
+    elif k == "endslot":
+        for dy in (sp.get("dy", 0) + 0.6, sp.get("dy", 0) - 0.6):
+            out.append((f"dy{dy:+.1f}", dict(sp, dy=dy)))
+    return out
+
+
+def repair_one(sid):
+    R = RIG_CACHE["R"]
+    base = compute(sid, R, write=False, step=4)
+    tried = []
+    if hard_ok(base):
+        return sid, None, tried
+    cands = candidates(sid, SPECS[sid])
+    # last: the same cameras with the crowd cleared from the crew's space (the base first)
+    cands += [("clear_crowd", dict(SPECS[sid], clear_crowd=True))] + \
+        [(n + "+clear_crowd", dict(sp, clear_crowd=True)) for n, sp in cands]
+    for name, sp in cands:
+        try:
+            v = compute(sid, R, spec=sp, write=False, step=4, variant=name)
+        except Exception as e:      # a candidate the geometry can't build (reported, not fatal)
+            tried.append({"name": name, "error": str(e)[:120]})
+            continue
+        C = v["checks"]
+        ok_h, ok_s = hard_ok(v), serves(base, v)
+        tried.append({"name": name, "dark_share": C["2_dark"].get("share"), "crew_m": C["5_crew"]["min_m"],
+                      "cleared_crowd": len(v["spec"].get("_cleared_crowd", [])),
+                      "required": {k: x["got"] for k, x in C["required"].items()}, "follow": C["1_follow"]["pass"],
+                      "serves": ok_s, "hard": ok_h})
+        if ok_h and ok_s:
+            return sid, (name, sp), tried
+    return sid, None, tried
+
+
 # ---------------------------------------------------------------- stills, sheets
 
 
-def run_stills(results):
-    job = [still_job(results[s]) for s in ALL_SHOTS if s in results]
+def run_stills(results, only=None):
+    job = [still_job(results[s]) for s in ALL_SHOTS if s in results and (not only or s in only)]
     jp = OUT / "stills_job.json"
     jp.write_text(json.dumps({"size": STILL, "landmarks": LANDMARKS, "shots": job}))
     cmd = ["blender", "-b", "--factory-startup", "-t", "4", "--python", str(ROOT / "blender" / "m5_camera_stills.py"),
@@ -1744,16 +2105,17 @@ def sheet(results, q19_only=False):
     cap = 64
     ids = [s for s in ALL_SHOTS if s in results and (OUT / s / "still.png").exists()]
     if q19_only:
-        ids = [s for s in ids if results[s]["checks"]["4_q19"]["flagged"]]
+        ids = [s for s in ids if results[s]["checks"]["4_q19"]["flagged"] and s not in (CAMERA_REAL or set())]
     cols = 4 if not q19_only else 3
     rows_n = math.ceil(len(ids) / cols)
     im = Image.new("RGB", (tw * cols, (th + cap) * rows_n + 40), (16, 16, 18))
     d = ImageDraw.Draw(im)
     title = ("M5 cameras: workbench stills at each computed shot's middle frame (mannequins from the rig's joints; the "
-             "Follow red, dark-skinned dancers brown, the mixed-role couple's dancers ringed violet, the instructor "
-             "teal; hidden dancers not drawn)") if not q19_only else \
-        ("Question 19: the computed shots with a dark-skinned or mixed-role dancer under 40 px head radius at a key "
-         "(1280x704); rings: each flagged dancer at the middle frame, with the key's radius")
+             "Follow red, dark-skinned skin brown, mixed-role couples violet, the instructor teal, the crowd slate; "
+             "hidden dancers not drawn; second pass, with the solved crowd)") if not q19_only else \
+        ("Question 19, second pass: the route (b) shots (the 2015 packed wides exempt, camera-real) with a "
+         "dark-skinned or mixed-role dancer, class or crowd, under 40 px head radius at a key (1280x704); rings: each "
+         "flagged dancer at the middle frame, with the key's radius")
     d.text((8, 12), title, fill=(235, 235, 235))
     for i, sid in enumerate(ids):
         sh = results[sid]
@@ -1798,12 +2160,16 @@ def sheet(results, q19_only=False):
             flags.append("7")
         if not C["landmarks_pass"]:
             flags.append("lm")
+        if not C["required_pass"]:
+            flags.append("MOTIF")
+        if sh.get("repair"):
+            flags.append(f"R:{sh['repair']}")
         l2 = f"hidden: {', '.join(sh['hidden']) or 'none'}; crew {cr['min_m']:.1f} m"
         l3 = "Q19: " + ("; ".join(f"{r['who']} {r['r_1280']:.0f}" for r in C["4_q19"]["rows"]) or "—")
         l4 = "flags: " + (" ".join(flags) or "none")
         for j, t in enumerate((l1, l2, l3[:100], l4)):
             d.text((x0 + 4, y0 + th + 2 + j * 15), t, fill=(255, 200, 120) if (j == 3 and flags) else (220, 220, 220))
-    path = ROOT / "review" / ("m5_cameras_q19.jpg" if q19_only else "m5_cameras.jpg")
+    path = ROOT / "review" / (f"m5_cameras{SHEET_TAG}_q19.jpg" if q19_only else f"m5_cameras{SHEET_TAG}.jpg")
     im.save(path, quality=88)
     return path
 
@@ -1818,10 +2184,11 @@ def run_one(args):
     R = RIG_CACHE["R"]
     sh = compute(sid, R, spec=spec, variant=variant, write=False, step=2 if variant is None else 4)
     keep = {k: sh[k] for k in ("sid", "spec", "frames", "shot_frames", "lens", "hidden", "drawn", "main", "per",
-                               "ks", "crew", "checks", "bmid", "variant", "rfs")}
+                               "ks", "crew", "checks", "bmid", "variant", "rfs", "crowd_occl", "crowd_seen", "P_mid")}
     keep["mats"] = sh["mats"]
-    keep["P"] = {n: sh["P"][n] for n in set(sh["drawn"]) | set(sh["main"]) | {"instructor"}} if variant is None else {}
+    keep["P"] = {n: sh["P"][n] for n in set(sh["main"]) | {"instructor"}} if variant is None else {}
     keep["stranger"] = sh["stranger"]
+    keep["repair"] = None
     return keep
 
 
@@ -1834,27 +2201,78 @@ def init_worker():
     META = people_meta(RIG_CACHE["R"]["crowd"])
 
 
+REPAIRS = {}
+
+
+def changes_vs_pass1(results):
+    """Against pass 1 (renders/m5/cameras/_pass1, round 27's class without the crowd): the class dancers in view at the
+    keys and the middle (head or body) lost and gained, the crowd now in view, hidden, or covering the class."""
+    out = {}
+    for sid, sh in results.items():
+        p1 = OUT / "_pass1" / sid / "framing.json"
+        f1 = json.loads(p1.read_text()) if p1.exists() else None
+        inv1 = set()
+        if f1:
+            for kk in f1["keys"].values():
+                inv1 |= {n for n, x in kk["people"].items() if x["view"] in ("head", "body")}
+        a, b = sh["shot_frames"]
+        inv2, crowd2 = set(), set()
+        for k in (0, (b - a) // 2, len(sh["frames"]) - 1):
+            for n, x in sh["per"][k].items():
+                if x["view"] in ("head", "body"):
+                    (crowd2 if META[n]["crowd"] else inv2).add(n)
+        out[sid] = {"class_lost": sorted(inv1 - inv2), "class_gained": sorted(inv2 - inv1),
+                    "crowd_in_view": len(crowd2), "crowd_dark_in_view": sum(META[n]["dark"] for n in crowd2),
+                    "crowd_hidden_by_rule": [n for n in sh["hidden"] if META[n]["crowd"]],
+                    "class_covered_by_crowd": sh["crowd_occl"], "repair": (REPAIRS.get(sid) or {}).get("chosen"),
+                    "camera_moved_m": round(float(np.linalg.norm(np.array(f1["camera_first"]) -
+                                                                 sh["mats"][0][:3, 3])), 2) if f1 else None,
+                    "lens_pass1": f1["lens_mm"] if f1 else None, "lens": sh["lens"]}
+    return out
+
+
 def main():
-    global META
+    global META, CAMERA_REAL
     ap = argparse.ArgumentParser()
     ap.add_argument("--shots", default="")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--variants", action="store_true")
+    ap.add_argument("--no-repair", action="store_true")
     ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--still-shots", default="", help="render only these shots' stills (the rest kept)")
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--procs", type=int, default=4)
     a = ap.parse_args()
     t0 = time.time()
     init_worker()
     R = RIG_CACHE["R"]
+    CAMERA_REAL = {s for s in SPECS if SEQ["shots"][s]["year"] == "2015" and
+                   (SPECS[s]["framing"] == "wide" or s == "S1.4")} | ({"S8.2"} & set(SPECS))   # decisions 68
     ids = [s for s in (a.shots.split(",") if a.shots else ALL_SHOTS) if s in SPECS]
     from multiprocessing import Pool
     with Pool(a.procs, initializer=init_worker) as pool:
         res = pool.map(run_one, [(s, None, None) for s in ids])
-    results = {r["sid"]: r for r in res}
+        results = {r["sid"]: r for r in res}
+        print(f"computed {len(results)} shots in {time.time() - t0:.0f} s", flush=True)
+        if not a.no_repair:
+            failing = [s for s in ids if not hard_ok(results[s])]
+            print(f"repairing {len(failing)}: {failing}", flush=True)
+            rep = pool.map(repair_one, failing)
+            redo = []
+            for sid, chosen, tried in rep:
+                REPAIRS[sid] = {"chosen": chosen[0] if chosen else None, "tried": tried,
+                                "base_fails": [k for k, ok in (("2_dark", results[sid]["checks"]["2_dark"]["pass"]),
+                                                               ("5_crew", results[sid]["checks"]["5_crew"]["pass"]),
+                                                               ("required", results[sid]["checks"]["required_pass"]))
+                                               if not ok]}
+                if chosen:
+                    redo.append((sid, chosen[1], None))
+            for r in pool.map(run_one, redo):
+                r["repair"] = REPAIRS[r["sid"]]["chosen"]
+                results[r["sid"]] = r
+            print(f"repaired {len(redo)} of {len(failing)} in {time.time() - t0:.0f} s", flush=True)
     for s in ids:
         save_min(results[s])
-    print(f"computed {len(results)} shots in {time.time() - t0:.0f} s", flush=True)
     variants = {}
     if a.variants:
         jobs = []
@@ -1867,9 +2285,6 @@ def main():
         for (s, _, vn), v in zip(jobs, vres):
             variants.setdefault(s, {})[vn] = judge_variant(results[s], v)
         (OUT / "q19_variants.json").write_text(json.dumps(variants, indent=1))
-        print(f"variants: {len(jobs)} in {time.time() - t0:.0f} s", flush=True)
-    elif (OUT / "q19_variants.json").exists():
-        variants = json.loads((OUT / "q19_variants.json").read_text())
     if not a.shots:
         write_config(results, R, variants)
     tb = table(results)
@@ -1878,14 +2293,21 @@ def main():
     (OUT / "q19.json").write_text(json.dumps(q, indent=1))
     sm = summary(results)
     (OUT / "summary.json").write_text(json.dumps(sm, indent=1))
+    ch = changes_vs_pass1(results)
+    (OUT / "changes_vs_pass1.json").write_text(json.dumps(ch, indent=1))
+    seen = {s: results[s]["crowd_seen"] for s in ids if results[s]["crowd_seen"]}
+    (OUT / "crowd_seen.json").write_text(json.dumps(seen, indent=1))
+    (OUT / "repairs.json").write_text(json.dumps(REPAIRS, indent=1, default=str))
     if a.check:
         print(tb)
         print(json.dumps(sm))
         print(json.dumps({k: v for k, v in q.items() if k != "rows"}))
     if a.stills:
-        run_stills(results)
+        run_stills(results, set(a.still_shots.split(",")) if a.still_shots else None)
     if a.sheet:
         print(sheet(results), sheet(results, q19_only=True))
+    pj = CROWD / "people.json"
+    print("crowd people.json", time.strftime("%H:%M:%S", time.localtime(pj.stat().st_mtime)) if pj.exists() else None)
     print(f"done in {time.time() - t0:.0f} s", flush=True)
 
 

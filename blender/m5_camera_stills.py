@@ -31,7 +31,7 @@ import ballroom as BR  # noqa: E402
 SKIN = {"dark": (0.30, 0.18, 0.11, 1), "light": (0.86, 0.70, 0.58, 1)}
 CLOTH = {"follow": (0.80, 0.08, 0.10, 1), "mixed": (0.55, 0.30, 0.85, 1), "dark_mixed": (0.55, 0.30, 0.85, 1),
          "instructor": (0.10, 0.55, 0.55, 1), "lead": (0.16, 0.16, 0.19, 1), "fol": (0.72, 0.64, 0.48, 1),
-         "stranger": (0.85, 0.88, 0.95, 1)}
+         "stranger": (0.85, 0.88, 0.95, 1), "crowd": (0.36, 0.42, 0.52, 1)}
 SEGS = [("c", 1, 0.06), (1, "p", 0.15), (2, 5, 0.07), (8, 11, 0.10), (2, 3, 0.05), (3, 4, 0.045), (5, 6, 0.05),
         (6, 7, 0.045), (8, 9, 0.08), (9, 10, 0.06), (11, 12, 0.08), (12, 13, 0.06)]
 JOINTS = [(2, 0.07), (5, 0.07), (3, 0.05), (6, 0.05), (9, 0.08), (12, 0.08), (8, 0.1), (11, 0.1)]
@@ -71,9 +71,9 @@ def mannequin(name, p, coll):
     pts["c"] = (kp[16] + kp[17]) / 2
     pts["p"] = (kp[8] + kp[11]) / 2
     cat = p["cat"]
-    dark = cat in ("dark", "dark_mixed")
+    dark = cat in ("dark", "dark_mixed", "crowd_dark")
     cloth_key = cat if cat in ("follow", "mixed", "dark_mixed", "instructor") else \
-        ("lead" if p["role"] == "lead" else "fol")
+        "crowd" if cat.startswith("crowd") else ("lead" if p["role"] == "lead" else "fol")
     skin_m = mat(f"m5c_skin_{'dark' if dark else 'light'}", SKIN["dark" if dark else "light"])
     cloth_m = mat(f"m5c_cloth_{cloth_key}", CLOTH[cloth_key])
     bm = bmesh.new()

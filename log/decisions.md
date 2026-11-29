@@ -2140,3 +2140,31 @@ Production log 79.
   - the third dancer (S5.1);
   - Partner 4's box;
   - the reel to her ear at 348 (rig_new rank 1).
+
+## 88. 2026-11-29 — The camera plan's second pass taken for the animatic; S6.9's tapes become a one-beat insert; question 19 recounted with the crowd (agent, from production log 80; for M5)
+
+Production log 80.
+- **Proposals 1, 2 and 4 accepted:**
+  - the second pass is the animatic's cameras (56 shots computed, 20 repaired);
+  - clearing crowd dancers from the crew's 2 m is the last repair, reported per shot;
+  - S6.9's tapes become **S6.9a**, a one-beat insert from the camcorder's corner, cut from S6.9's own span. The cut
+    list gains the row with the animatic's other edit changes.
+- **C16 (S4.7, S4.7b):** a static close on a long lens from outside the crowd, as S2.5 took (decisions 84, C13). The
+  cut list keeps "his face out of frame", and 2 m stays hard.
+- **C18:** the cleared crowd dancers are accepted for the animatic.
+- **C19:** for crowd dancers, rule 3 is reported, not a camera constraint. The check at the key (decisions 83) and
+  question 19's answer hold them. For the class it stays a constraint (decisions 84).
+- **C20:** S4.2 keeps a profile close on the connection, as the cut list asks, clearing lane 1's couple or a crowd
+  couple for the crew. The slot-end repair is rejected.
+- **C21:** S1.4's picture is the camcorder, so the Follow's check doesn't apply. S3.2b's camera moves or rises until
+  she is at least partly in view.
+- **C22:** S2.2 at 31 mm, with the camcorder in the background, is taken.
+- **C23:** in S9.2, S9.5 and S9.7 the clones are the picture. Any clone couple meets the push and "hands joined".
+- **C24:** S8.3a's watchers are staged as still clone figures at the rail for the animatic.
+- **Question 19, recounted** (proposal 5): 24 route (b) shots have a dark-skinned or mixed-role dancer under 40 px at a
+  key. That's 189 dancer-shots, 124 of them the crowd's at 8–38 px. Cameras can't keep a packed crowd's small dancers
+  out of frame, so option (b) reaches fewer shots than before. The recommendation (a) stands.
+- **Next for the cameras, with the animatic's build:**
+  - C16, C20 and C21's repairs;
+  - S6.9a;
+  - S10–S12 once round 31 lands.
