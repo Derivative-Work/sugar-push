@@ -612,3 +612,15 @@ Append-only. Every human action: when, what, and why.
   - **Nobody grabs:** no closed fist round a partner's fingers, no handshake. Under a turn her hand pivots in his cup.
     It's a safety rule, as the dance rule is (decisions 68).
 - **Done by the agent:** decisions 108; the grip goes to rig round 36, after round 35; the dance standards memory updated.
+
+## 42. 2026-11-29 — The lead's hand is sideways, a cup her fingers drop into
+
+- **Note** (verbatim): "no the lead's hands are sideways, like they're holding a cup. the follow puts their fingers in
+  the cup"
+- **Read as:** a correction to decisions 108's and 111's palm-up reading.
+  - **His hand is held sideways,** as if round a cup: palm facing in, thumb on top, the middle and ring fingers curled
+    below to make the cup, index and pinky a little out.
+  - **Her fingers drop into the cup from above,** resting on his middle and ring fingers, her thumb relaxed.
+  - Nobody grabs, as before.
+- **Done by the agent:** decisions 112; the correction sent at once to rig round 37, already under way on the palm-up
+  reading; the dance standards memory corrected.

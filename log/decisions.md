@@ -2606,3 +2606,19 @@ Production log 98.
 - **Question 150: (a).** A leaving dark-skinned couple (E04b) walks behind her in S5.2, waits by the rack in S5.6 as
   people collecting their coats, and goes out through the door after she turns back. Her blocking is kept.
 - **Round 36's scaffolding is taken**, switched off (`config/grip_rig.json` absent).
+
+## 112. 2026-11-29 — The grip corrected: his hand sideways as round a cup, her fingers in it from above (human, from human interventions 42; for M5)
+
+- **His hand:** sideways, as if holding a cup.
+  - The palm faces in: toward the line between the partners, or toward his other hand.
+  - The thumb is on top, along the cup's rim, never closing over her.
+  - The middle and ring fingers curl below to make the cup's bottom and far wall, with the index and pinky a little
+    out (decisions 108's softened 🤘).
+- **Her hand:** her fingers dropped into the cup from above, resting on his middle and ring fingers, her palm facing
+  down or toward him, her thumb relaxed and out.
+- **A raised hand** keeps the cup turned with his hand, her fingers in it as she turns under it.
+- This replaces the palm-up reading of decisions 108 and 111 (and round 36's candidates). Round 37 fits this
+  orientation. The rest of decisions 108 and 111 stands: nobody grabs; the grip may move the arms in every span; the
+  bodies are otherwise unchanged.
+- Route (b)'s prompt reads: "his hand held sideways like holding a cup, thumb on top; her fingers resting inside it;
+  not a handshake, not gripping".
