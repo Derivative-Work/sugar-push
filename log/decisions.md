@@ -2238,3 +2238,24 @@ Production log 83.
 - **K10:** charcoal stays.
 - **K11:** A2's perimeter people join the 2015 wides at the animatic, with the new trouser colours.
 - **K12:** fig 2, the silhouette in the window across the street (S7.4), leaves the perimeter's pool.
+
+## 92. 2026-11-29 — The camera plan's third pass taken but for the whisper closes S4.7 and S4.7b (agent, from production log 84; for M5)
+
+Production log 84.
+- **Taken:**
+  - the crowd's figure, skin, age and sex read from `config/m5_crowd_cast.json`;
+  - S4.2 a profile close on the joined hands;
+  - S3.2b raised until the Follow is found;
+  - S6.9a, a one-beat insert from the camcorder's corner, the tapes through the door ajar (S6.9 now 197–199, S6.9a
+    199–200, as edit-time cuts);
+  - the banned figures checked in every shot (none appears).
+  Every hard constraint holds in the 57 computed shots.
+- **Question 19 recounted with the cast's skin:** 26 route (b) shots, 174 dancer-shots (66 class, 108 crowd) across 52
+  dancers. The human hears the number with the question.
+- **C25: S4.7 and S4.7b's static closes on 169 mm aren't taken.** At their middle frames they show the back of her head
+  behind crowd heads. One more try, in order:
+  1. a raised close (2.3–2.6 m) on a long lens, over the crowd's heads, at the angle where his mouth overlaps her ear in
+     frame and her face reads;
+  2. failing that, the crew space for these two closes only down to 1.5 m, with the nearest crowd couple cleared.
+- **C26:** no crew circles in the crowd's solve. Each shot clears its own few dancers.
+- **C27:** S10–S12 follow round 32.

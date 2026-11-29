@@ -148,11 +148,11 @@ def main():
     shots = [s for s in job["shots"] if want is None or s["shot"] in want]
     by_year = {}
     for s in shots:
-        by_year.setdefault((s["year"], s.get("door_open", 0.0)), []).append(s)
+        by_year.setdefault((s["year"], s.get("door_open", 0.0), s.get("backroom_door")), []).append(s)
     rep = {}
-    for (year, door), ss in sorted(by_year.items()):
+    for (year, door, back), ss in sorted(by_year.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2] or -1)):
         t0 = time.time()
-        BR.build(year=year, state="lit", into_current=False, people=False, door_open=door)
+        BR.build(year=year, state="lit", into_current=False, people=False, door_open=door, backroom_door=back)
         haze = BR.OBJ.get("haze")
         if haze is not None:
             haze.hide_render = True

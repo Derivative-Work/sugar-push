@@ -72,6 +72,8 @@ def jload(p):
 
 
 SEQ = jload("config/m5_sequence.json")
+CROWD_CAST = jload("config/m5_crowd_cast.json")["dancers"]   # decisions 89: the crowd's figure, skin, age and sex
+BANNED_FIGS = {8, 23, 43}                                   # decisions 89 (P4, K4): out of every crowd
 CAST = jload("config/m5_cast.json")
 SKINS = jload("config/m5_figure_skins.json")["figures"]
 WORLD = jload("config/world.json")
@@ -87,7 +89,7 @@ CROWD = ROOT / "renders" / "m5" / "crowd_solved"
 OUT = ROOT / "renders" / "m5" / "cameras"
 CFG_OUT = ROOT / "config" / "m5_cameras.json"
 TAKE, FULL, STILL = (1280, 704), (1920, 1080), (640, 352)
-SHEET_TAG = "2"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
+SHEET_TAG = "3"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
 RS = 4                                      # the occlusion raster: 1280x704 / 4
 Q19_PX = 40.0
 CREW_M = 2.0
@@ -151,10 +153,15 @@ def people_meta(crowd=None):
         P[n] = {"role": d["role"], "dark": d["skin"] == "dark", "skin": d["skin"], "east_asian": n in EAST_ASIAN,
                 "woman": "female" in tex, "lane": d.get("lane"), "fig": fig, "crowd": False}
     for n, d in (crowd or {}).items():
+        if n in CROWD_CAST:
+            # config/m5_crowd_cast.json overrides people.json (the rig's solve record) for figure, skin, age, sex
+            c = CROWD_CAST[n]
+            d = dict(d, fig=c["fig"], skin=c["skin"], age=c["band"], woman=c["sex"] == "F",
+                     east_asian=c.get("race") == "asian", race=c.get("race"))
         P[n] = {"role": d.get("role", "lead"), "dark": d.get("skin") == "dark", "skin": d.get("skin", "light"),
                 "east_asian": bool(d.get("east_asian")), "woman": bool(d.get("woman")), "lane": None,
                 "fig": d.get("fig"), "crowd": True, "partner": d.get("partner"), "age": d.get("age"),
-                "clone": bool(d.get("clone")),
+                "clone": bool(d.get("clone")), "race": d.get("race"),
                 "adult": d.get("age") in ("young", "middleage", "old"), "slot": d.get("slot")}
     return P
 
@@ -233,6 +240,9 @@ def load_rig():
                         kp[n] = np.full((len(fr), 66, 3), np.nan, np.float32)
                     kp[n][i0:i0 + len(J[k])] = J[k]
             src["crowd:" + s] = {"sha256_16": sha(p)}
+    cc = ROOT / "config" / "m5_crowd_cast.json"
+    src["crowd_cast"] = {"path": "config/m5_crowd_cast.json", "sha256_16": sha(cc),
+                         "mtime": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(cc.stat().st_mtime))}
     return {"f0": int(fr[0]), "f1": int(fr[-1]), "kp": kp, "names": list(kp), "src": src, "crowd": crowd}
 
 
@@ -278,6 +288,19 @@ EDIT_CUTS = {"S3.1/S3.2": {"beat": 58.25, "cued_beat": 61.0,
                                   "shows Lead 2 taking her hand; the accepted span untouched (decisions 76)"}}
 
 
+EDIT_INSERTS = {"S6.9a": {"from": "S6.9", "beat": 199.0, "b": [199.0, 200.0],
+                           "picture": "A door left ajar: shelves of labeled tapes, for one beat",
+                           "why": "decisions 88: S6.9's tapes can't share a frame with the whisper in lane 1; the insert "
+                                  "takes S6.9's last beat, after 'Cancel anytime' (196.99-199.0) ends"}}
+for _k, _e in EDIT_INSERTS.items():
+    _src = SEQ["shots"][_e["from"]]
+    SEQ["shots"][_k] = dict(_src, b=list(_e["b"]), t=[G.time(_e["b"][0]), G.time(_e["b"][1])], picture=_e["picture"],
+                            overlay="—", needs=[{"check": "note", "what": "the tapes through the door ajar",
+                                                  "expect": "covered"}], status=[])
+    EDIT_CUTS[f"{_e['from']}/{_k}"] = {"beat": _e["beat"], "cued_beat": _src["b"][1], "insert": True,
+                                      "why": _e["why"]}
+
+
 def shot_beats(sid):
     """The shot's beats as the animatic cuts it: the plan's, with EDIT_CUTS applied."""
     b0, b1 = SEQ["shots"][sid]["b"]
@@ -287,6 +310,8 @@ def shot_beats(sid):
             b1 = e["beat"]
         if sid == y:
             b0 = e["beat"]
+    if sid in EDIT_INSERTS:
+        b0, b1 = EDIT_INSERTS[sid]["b"]
     return float(b0), float(b1)
 
 
@@ -387,7 +412,7 @@ SPECS = {
                   why="long lens along the line of leads (each in profile, facing his slot), the follows passing "
                       "between them"),
     "S3.2b": dict(kind="fixed", loc=[5.2, -10.6, 1.25], target=[-0.4, 3.0, 1.0], lens=28, move="static",
-                  framing="wide", follow="figure", subject="every couple's hands joined down the floor",
+                  framing="wide", follow="part", follow_hard=True, subject="every couple's hands joined down the floor",
                   side="the -Y/+X corner, at hand height",
                   why="low diagonal across the lanes so each couple's joined hands stand in a row"),
     "S4.1": dict(kind="orbit", track="couple", yside=-1, favour="follow", az=12, dist=4.8, height=1.9, aim_z=1.0,
@@ -396,7 +421,7 @@ SPECS = {
                  why="full figures from two lanes over, a little raised so lane 1 stays below them: the walk in, the "
                      "tape's pause, and room on his side of the frame for the arrow"),
     "S4.2": dict(kind="orbit", track="hands", yside=-1, favour="both", az=0, dist=2.45, height=1.1, aim_z="hands",
-                 aim_dz=0.0, lens=100, move="track", smooth_s=0.6, framing="insert", follow="part",
+                 aim_dz=0.0, lens=100, clear_crowd=True, no_slot_end=True, move="track", smooth_s=0.6, framing="insert", follow="part",
                  subject="the connection (the tape slowed)", side="-Y side of lane 2 (in lane 1)",
                  why="close on the hands in profile through the compression; the lanes behind soft"),
     "S4.3": dict(kind="orbit", track="feet", yside=-1, favour="both", az=10, dist=2.5, height=0.32, aim_z="feet",
@@ -422,8 +447,8 @@ SPECS = {
                   subject="the couple in the slot, 'anymore' held", side="the -X mezzanine rail",
                   why="from the -X mezzanine, panning with the couple through the held anchor into the whip"),
     "S4.7": dict(kind="facing", person="follow3", phi=-10, dist=2.7, height=1.5, aim="head", aim_dz=0.04, lens=135,
-                 aim_off_partner=0.18,
-                 move="follow_face", framing="close", follow="face", toward="camcorder", face_beat=102.0,
+                 aim_off_partner=0.18, _dms=(1.0, 1.25, 1.5, 2.0, 2.5, 3.0),
+                 move="static", framing="close", follow="face", toward="camcorder", face_beat=102.0,
                  subject="Lead 2's lips at her ear, his face out of frame", side="her front",
                  lm=["camcorder"],
                  why="close on her face in the closed hold, his jaw at the frame edge, the camcorder's red light in "
@@ -432,8 +457,8 @@ SPECS = {
                   subject="the whole floor in sugar pushes", side="the -X mezzanine rail",
                   why="the ballroom's mezzanine_down"),
     "S4.7b": dict(kind="facing", person="follow3", phi=12, dist=2.7, height=1.5, aim="head", aim_dz=0.04, lens=135,
-                  aim_off_partner=0.18,
-                  move="follow_face", framing="close", follow="face", toward="arch", face_beat=110.5,
+                  aim_off_partner=0.18, _dms=(1.0, 1.25, 1.5, 2.0, 2.5, 3.0),
+                  move="static", framing="close", follow="face", toward="arch", face_beat=110.5,
                   subject="the whisper again, his face out of frame", side="her front",
                   why="as S4.7 from her other side, the arch's bulbs behind"),
     "S4.7c": dict(kind="fixed", loc=[3.6, -7.6, 1.35], target=[-0.6, 3.6, 4.2], lens=24, move="static",
@@ -502,12 +527,19 @@ SPECS = {
                   subject="her face over his shoulder", side="behind Partner 3",
                   why="from behind his right shoulder onto her face (the cut list's picture); see rule 3"),
     "S6.9": dict(kind="facing", person="follow3", phi=-15, dist=2.7, height=1.5, aim="head", aim_dz=0.06, lens=135,
-                 aim_off_partner=0.18, req={"tapes": "part"},
+                 aim_off_partner=0.18,
                  move="follow_face", framing="close", follow="face", toward="backroom_door", face_beat=198.0,
                  subject="Partner 3's lips at her ear, his face out of frame", side="her front",
                  lm=["backroom_door"],
                  why="lips only (question 18): his mouth at her ear, his eyes above the frame; the back-room door "
                      "ajar on the tapes deep behind, for one beat"),
+    "S6.9a": dict(kind="fixed", preset="prop_tapes", move="static", framing="insert", follow="none",
+                  backroom_door=0.45, req={"tapes": "in"}, lm=["backroom_door"],
+                  exempt="no dancer in frame: the back room through the door ajar",
+                  subject="a door left ajar: shelves of labeled tapes, for one beat",
+                  side="the camcorder's corner (+X/+Y), looking through the back-room door",
+                  why="decisions 88: the ballroom's prop_tapes, the one place on the floor that sees the shelves "
+                      "through the door's opening"),
     "S7.1": dict(kind="fixed", loc=[0.6, -10.4, 1.9], target=[0.0, -1.2, 4.4], lens=22, move="static",
                  framing="wide", follow="figure", subject="the 'Sponsored' banner unrolling over the floor",
                  side="the entrance end, looking up the slot", lm=["banner"],
@@ -679,7 +711,11 @@ PAPER = {
                   pending="overlay only"),
 }
 # the plan's lettered inserts and the list's shots, every one placed
-ALL_SHOTS = list(SEQ["shots"])
+ALL_SHOTS = []
+for _s in SEQ["shots"]:
+    if _s not in EDIT_INSERTS:
+        ALL_SHOTS.append(_s)
+        ALL_SHOTS += [k for k, e in EDIT_INSERTS.items() if e["from"] == _s]
 
 
 # ---------------------------------------------------------------- the camera from a spec
@@ -1484,6 +1520,8 @@ def checks(sh):
             lm.setdefault(key, []).append(v)
     C["landmarks"] = {key: ("in" if all(v) else "part" if any(v) else "out") for key, v in lm.items()}
     C["landmarks_pass"] = all(v != "out" for v in C["landmarks"].values())
+    C["banned_figs"] = sorted({n for k in shot_ks for n, x in per[k].items()
+                               if x["view"] != "out" and META[n].get("fig") in BANNED_FIGS})
     req = spec.get("req", {})
     C["required"] = {key: {"want": want, "got": C["landmarks"].get(key, "out")} for key, want in req.items()}
     C["required_pass"] = all((r["got"] == "in") if r["want"] == "in" else (r["got"] != "out")
@@ -1679,7 +1717,7 @@ def still_job(sh):
     year = "2025" if year.startswith("2019") else year
     st = None if sh["stranger"] is None else np.round(sh["stranger"][k], 3).tolist()
     return {"shot": sh["sid"], "frame": sh["frames"][k], "year": year, "matrix": np.round(sh["mats"][k], 6).tolist(),
-            "door_open": sh["spec"].get("door_open", 0.0),
+            "door_open": sh["spec"].get("door_open", 0.0), "backroom_door": sh["spec"].get("backroom_door"),
             "lens": sh["lens"], "people": people, "stranger": st,
             "out": str((OUT / sh["sid"] / "still.png").relative_to(ROOT))}
 
@@ -1786,12 +1824,16 @@ def write_config(results, R, variants):
                         "dark_skinned": sorted(n for n, d in META.items() if d["dark"]),
                         "east_asian": sorted(EAST_ASIAN),
                         "women_who_lead": sorted(n for n, d in META.items() if d["role"] == "lead" and d["woman"])},
-        "pass": 2,
+        "pass": 3,
         "_pass": "second pass (decisions 84): round 28's class (renders/m3/dance) and the solved crowd (round 29); rule 2 "
                  "(a dark-skinned dancer in view; a crowd adult at 20 px or more counts) and the 2 m crew space hard, "
                  "repaired by the script's candidates where the planned camera misses them (repair); the motifs "
                  "required (spec req); C5, C12 (edit_cuts) and C13. Pass 1 is renders/m5/cameras/_pass1/.",
         "edit_cuts": EDIT_CUTS,
+        "edit_inserts": EDIT_INSERTS,
+        "_pass3": "third pass (decisions 88, 89): the crowd's figure, skin, age and sex from config/m5_crowd_cast.json; "
+                  "C16 (S4.7, S4.7b static long-lens closes), C20 (S4.2 a profile close, crowd cleared), C21 (S3.2b "
+                  "raised until the Follow is in view), S6.9a; figs 8, 23, 43 flagged (banned_figs)",
         "camera_real": sorted(CAMERA_REAL or [], key=ALL_SHOTS.index),
         "shots": shots,
     }
@@ -1965,7 +2007,8 @@ CAMERA_REAL = None   # the 2015 packed wides (decisions 68, 84 C2): set in main
 
 def hard_ok(sh):
     C = sh["checks"]
-    return C["2_dark"]["pass"] and C["5_crew"]["pass"] and C["required_pass"]
+    return C["2_dark"]["pass"] and C["5_crew"]["pass"] and C["required_pass"] and \
+        (C["1_follow"]["pass"] or not sh["spec"].get("follow_hard"))
 
 
 def serves(base, v):
@@ -2014,7 +2057,7 @@ def candidates(sid, sp):
             out.append((f"raised{h}", dict(sp, height=h)))
         out.append(("keep_couple_step_back", dict(sp, lanes_over=2, hide="near")))
         out.append(("keep_couple_step_back_raised", dict(sp, lanes_over=2, hide="near", height=2.5)))
-        for side in ("+", "-"):
+        for side in (() if sp.get("no_slot_end") else ("+", "-")):
             dist_end = 5.6
             out.append((f"slot_end{side}", dict(kind="endslot", lane=main_lane(sid), x=dist_end,
                                                 dy=(1.2 if side == "+" else -1.2),
@@ -2049,6 +2092,11 @@ def candidates(sid, sp):
             l2 = loc - v / np.linalg.norm(v) * m * min(np.linalg.norm(v), 12.0)
             out.append((f"back{m:g}", dict(sp, loc=l2.round(3).tolist(), target=tgt.tolist(),
                                            lens=round(lens * (1 + m), 1))))
+        for dz in (0.75, 1.5, 2.25, 3.0):
+            for m in (0.0, 0.1):
+                l2 = loc - v / np.linalg.norm(v) * m * min(np.linalg.norm(v), 12.0) + np.array([0, 0, dz])
+                out.append((f"raised{dz:g}" + (f"_back{m:g}" if m else ""),
+                            dict(sp, loc=l2.round(3).tolist(), target=tgt.tolist(), lens=round(lens * (1 + m), 1))))
         for yaw in (6, -6, 12, -12):
             a = math.radians(yaw)
             v2 = np.array([math.cos(a) * v[0] - math.sin(a) * v[1], math.sin(a) * v[0] + math.cos(a) * v[1], v[2]])
