@@ -21,5 +21,7 @@
  "passes_from_2025": 143,
  "_passes_from_2025": "the 2025 few dance every class pattern from S5.8 (143), the floor empty round them",
  "groups": 8,
- "render": {"crowd_grey": [0.42, 0.42, 0.45]}
+ "render": {"crowd_grey": [0.42, 0.42, 0.45]},
+ "_thin_at": "Question 115 (decisions 86, round 30): 35 couples at S5.1, as the plan's density table has it. These 29 of the 53 couples that stop at leave_beat stop at b instead, the cut from S4.7c to S5.1 where the year jumps to 2019; the 24 that dance on to 124 chosen by farthest-point sampling over the slot centres from the class's lanes and the 2025 four (scratch/m3_dance/r30/thin120.py: neighbours a median 2.84 m apart at S5.1 against 1.67, the largest gap a circle of 2.76 m radius against 2.6). Read by merge and render only, not by the plan (dance_crowd.MERGE_ONLY): the couples dance as they did to 124, and the camera plan's joints carry them from b as off the floor",
+ "thin_at": {"b": 120, "ids": ["C0", "E02a", "E02b", "E03b", "E04a", "E05b", "E06a", "E07b", "E08a", "E09b", "E10a", "E11a", "E11b", "E12b", "E13a", "W01a", "W01b", "W02b", "W03a", "W04a", "W04b", "W06b", "W07a", "W07b", "W08a", "W09b", "W10a", "W12a", "W12b"]}
 }

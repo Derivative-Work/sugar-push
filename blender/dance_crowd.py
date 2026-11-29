@@ -31,7 +31,11 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import dance_steps as DS  # noqa: E402
 
-CR = json.loads((ROOT / "config" / "crowd_rig.json").read_text())
+CR_ALL = json.loads((ROOT / "config" / "crowd_rig.json").read_text())
+# (keys read by merge and render only, kept out of CR and so out of the plans' cache keys: round 30's thinning at 120 changes
+# which beats the camera plan sees a couple on the floor, not its dance)
+MERGE_ONLY = ("thin_at", "_thin_at")
+CR = {k: v for k, v in CR_ALL.items() if k not in MERGE_ONLY}
 SEEDS = json.loads((ROOT / "config" / "seeds.json").read_text())
 _CROWD_IDS = []      # lane index -> couple id, for the stream names (set per plan)
 
@@ -97,6 +101,32 @@ def specs():
         d["passes_from"] = CR["passes_from_2025"] if s["id"] in CR["keep_2025"] else 10 ** 6
         out.append(d)
     return out
+
+
+def leave_beat(s):
+    """The beat a couple is off the floor from, as the camera plan and the renders see it: its plan's leave beat, or the
+    thinning's earlier cut (CR_ALL thin_at, question 115: 29 couples at 120)."""
+    T = CR_ALL.get("thin_at")
+    if T and s["id"] in T["ids"]:
+        return min(int(T["b"]), s["leave"])
+    return s["leave"]
+
+
+def save_npz_atomic(path, **arrays):
+    """np.savez_compressed to a temporary file beside path, then renamed over it (round 30: the camera plan reads these
+    files while they are written)."""
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.tmp{os.getpid()}")
+    with open(tmp, "wb") as fh:
+        np.savez_compressed(fh, **arrays)
+    os.replace(tmp, path)
+
+
+def write_text_atomic(path, text):
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.tmp{os.getpid()}")
+    tmp.write_text(text)
+    os.replace(tmp, path)
 
 
 def groups():
@@ -551,7 +581,7 @@ def render(name, b0, b1, cams, out_root, size=None):
         cf = CrowdFloor(cfg, span, gi)
         cf.solve(checks=False, contacts=False)
         for nm, d in cf.dancers.items():
-            if cf.plan.couples[[c.spec["id"] for c in cf.plan.couples].index(nm.split("_", 1)[1])].spec["leave"] <= b0:
+            if leave_beat(cf.plan.couples[[c.spec["id"] for c in cf.plan.couples].index(nm.split("_", 1)[1])].spec) <= b0:
                 d.coll.hide_render = True
                 continue
             n_crowd += 1
@@ -562,8 +592,8 @@ def render(name, b0, b1, cams, out_root, size=None):
                         sl.material = grey
         # (a couple leaving inside the window: hidden from its leave beat on)
         for c in cf.plan.couples:
-            if b0 < c.spec["leave"] <= b1:
-                f_ = int(round(cf.grid.time(c.spec["leave"]) * 30))
+            if b0 < leave_beat(c.spec) <= b1:
+                f_ = int(round(cf.grid.time(leave_beat(c.spec)) * 30))
                 for role in ("lead", "follow"):
                     d = cf.dancers.get(f"{role}_{c.spec['id']}")
                     if d is None:
@@ -632,9 +662,8 @@ def merge(groups_root, out_root, class_root):
                 "role": role, "skin": skins.get(str(fig), {}).get("skin", "light"), "woman": "female" in tex,
                 "age": tex.split("_")[0] if tex else None, "partner": f"{other}_{cid}", "slot": cid, "fig": fig,
                 "solve_fig": s[f"{role}_person"], "height_m": s[f"{role}_height_m"], "pattern": s["pattern"],
-                "start_beat": s["start"], "leave_beat": s["leave"], "crowd": True}
+                "start_beat": s["start"], "leave_beat": leave_beat(s), "crowd": True}
     out_root.mkdir(parents=True, exist_ok=True)
-    (out_root / "people.json").write_text(json.dumps(people, indent=1))
     report = {}
     for sp in SPANS:
         J = np.load(class_root / sp / "joints.npz")
@@ -654,11 +683,16 @@ def merge(groups_root, out_root, class_root):
             continue
         od = out_root / sp
         od.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(od / "joints.npz", frames=fr, names=np.array(sorted(kp)), **{f"kp_{n}": kp[n] for n in sorted(kp)})
+        save_npz_atomic(od / "joints.npz", frames=fr, names=np.array(sorted(kp)), **{f"kp_{n}": kp[n] for n in sorted(kp)})
         report[sp] = {"frames": [int(fr[0]), int(fr[-1])], "dancers": len(kp),
                       "on_floor_first": int(sum(np.isfinite(v[0, 0, 0]) for v in kp.values())),
                       "on_floor_last": int(sum(np.isfinite(v[-1, 0, 0]) for v in kp.values()))}
-    (out_root / "merge.json").write_text(json.dumps(report, indent=1))
+    # (people.json after the joints, merged with what is there: round 30's clone entries are written by dance_clones.py)
+    pj = out_root / "people.json"
+    old = json.loads(pj.read_text()) if pj.exists() else {}
+    old.update(people)
+    write_text_atomic(pj, json.dumps(old, indent=1))
+    write_text_atomic(out_root / "merge.json", json.dumps(report, indent=1))
     return report
 
 

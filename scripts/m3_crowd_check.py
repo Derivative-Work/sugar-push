@@ -5,7 +5,9 @@ Every frame of every span, each dancer as capsules on the solved keypoints (head
 shins, feet), every pair of dancers from different couples whose pelvises are within 1.5 m: the clearance between their
 capsules (m; - is into each other). Reports the pairs that touch or pass through (clearance under 0), the near misses (5 to
 20 cm, wanted), and the closest per pair.
-    .venv/bin/python scripts/m3_crowd_check.py [crowd_root] [class_root] [out.json]
+    .venv/bin/python scripts/m3_crowd_check.py [crowd_root] [class_root] [out.json] [span,span,...]
+Round 30: on the clone floor's spans (clones, freeze) the class's lanes are couples like any other (a clones.json beside the
+class's joints names who dances with whom), so the class is checked against itself too ("class-class"), the instructor alone.
 """
 import json
 import sys
@@ -20,7 +22,8 @@ import dance_steps as DS  # noqa: E402
 CROWD = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "renders/m5/crowd_solved"
 CLASS = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "renders/m3/dance_round28"
 OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else CROWD / "clearance.json"
-SPANS = ["verse1", "rotation1", "chorus1", "chorus1_tail", "verse2", "rotation2", "chorus2", "verse3"]
+SPANS = sys.argv[4].split(",") if len(sys.argv) > 4 else \
+    ["verse1", "rotation1", "chorus1", "chorus1_tail", "verse2", "rotation2", "chorus2", "verse3"]
 HEAD = [0, 14, 15, 16, 17]
 # (a, b, radius): segments between keypoints; "h" the head's centre; "mh" the hips' middle; "rh"/"lh" the hand's middle
 SEG = [("h", "h", 0.10), (1, "mh", 0.13), (2, 3, 0.045), (3, 4, 0.035), (5, 6, 0.045), (6, 7, 0.035), (4, "rh", 0.04),
@@ -63,10 +66,20 @@ def main():
         Jc = np.load(CLASS / sp / "joints.npz")
         fr = np.asarray(Jc["frames"], int)
         kp, couple = {}, {}
+        lane_of = {}
+        cj = CLASS / sp / "clones.json"
+        if cj.exists():
+            M = json.loads(cj.read_text())
+            for t in M["report"]["placed"]:
+                if t["class"]:
+                    lane_of[t["lead"]] = lane_of[t["follow"]] = t["slot"]
+            lane_of[M["follow"]] = lane_of["lead1"] = "lane1"
+            lane_of["instructor"] = "instructor"
         for n in Jc["names"]:
             n = str(n)
             kp[n] = Jc[f"kp_{n}"].astype(np.float64)
-            couple[n] = "class"            # (the class against itself is the class's own checks')
+            # (the class against itself is the class's own checks', but on the clone floor, where its lanes are couples)
+            couple[n] = f"class:{lane_of[n]}" if n in lane_of else "class"
         p = CROWD / sp / "joints.npz"
         if p.exists():
             Z = np.load(p)
@@ -98,8 +111,9 @@ def main():
                 arg = int(np.argmin(cl[k]))
                 si, sj = divmod(arg, len(SEG))
                 key = f"{a}|{b}"
-                rec = pairs.setdefault(key, {"a": a, "b": b, "class": "crowd-class" if "class" in (couple[a], couple[b])
-                                             else "crowd-crowd", "min_m": 9.0, "at": None, "frames_under_0": 0,
+                kind_ = "class-class" if couple[a].startswith("class") and couple[b].startswith("class") else \
+                    "crowd-class" if couple[a].startswith("class") or couple[b].startswith("class") else "crowd-crowd"
+                rec = pairs.setdefault(key, {"a": a, "b": b, "class": kind_, "min_m": 9.0, "at": None, "frames_under_0": 0,
                                              "frames_near_5_20": 0, "deepest_parts": None})
                 rec["frames_under_0"] += int((mn < 0).sum())
                 rec["frames_near_5_20"] += int(((mn >= 0.05) & (mn <= 0.20)).sum())
@@ -112,7 +126,8 @@ def main():
     out = {"_what": __doc__.split("\n\n")[0], "frames": tot_frames,
            "pairs_checked": len(rows),
            "through": [r for r in rows if r["min_m"] < 0],
-           "under_0_by_class": {c: sum(1 for r in rows if r["min_m"] < 0 and r["class"] == c) for c in ("crowd-crowd", "crowd-class")},
+           "under_0_by_class": {c: sum(1 for r in rows if r["min_m"] < 0 and r["class"] == c)
+                                for c in ("crowd-crowd", "crowd-class", "class-class")},
            "pair_frames_under_0": sum(r["frames_under_0"] for r in rows),
            "near_misses_5_20cm_pairs": sum(1 for r in rows if 0.05 <= r["min_m"] <= 0.20),
            "closest": rows[:25]}

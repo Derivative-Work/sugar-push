@@ -38,5 +38,7 @@
   "_m5_skin_takes": "M5 skin, decisions 81's step 4 on S2.2 (scripts/m5/skin_pp.py take --seed): m5_skin_takes: LTX seeds screened on lever (a)'s best fixed pair (first k106, last k106_d75_lead-crop_s112; seed 114's take lightened lead5): 115 and 116 the takes; 117 a take after lead5's crop pass on both keys (pass seed 113, m5_skin_pp[1], after 112's failed); 115 and 116 again on the corrected pair (lead5's pass on the first key only, where it held), so only the first key differs from their first takes",
   "m5_skin_takes": [115, 116, 117],
   "_m5_crowd_rig": "Rig round 29 (decisions 85; blender/dance_crowd.py, config/crowd_rig.json): the social crowd danced by the rig's own solve; every stream the rig draws for a crowd couple (its style and level, start, patterns, jitter, ornaments, slot drift, the S4.7a run's start) is this seed plus the stream's name with the couple's id in it, in place of main",
-  "m5_crowd_rig": 2901
+  "m5_crowd_rig": 2901,
+  "_m5_clone_rig": "Rig round 30 (decisions 86; blender/dance_clones.py, config/clone_rig.json): the clone floor from S8.1; every stream the rig draws for the clones (jitter, ornaments, the pass shift) is this seed plus the stream's name, the same name for every couple's lead and every couple's follow, so the clones are in step; the dancers' styles are the class's own (main, m3_dance_style2: lead1's for every lead, the Follow's for every follow)",
+  "m5_clone_rig": 3001
 }

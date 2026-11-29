@@ -6068,6 +6068,233 @@ over the window, 202 to 412 s; then about a frame a second a view), up to 5.3 GB
   class's 41), the tuck turns' closeness (63 flagged, noses 21.0 cm at the closest), his hand at a part's release (1.87 m/s) and
   the whips' holds forming (15 hand jumps). Background dancers in wides; a polishing round for them, or leave as the crowd's?
 
+### Thirtieth round: the clones and the freeze (decisions 86)
+
+Round 29 is the base (production log 78, decisions 86). This round, beats 223–288 (`config/m5_sequence.json` main and lanes
+217–304, `floor.clones`, `floor.density` 223–288, the floorcraft lines on S8 and the freezes, `rig_new` rank 12; decisions 43,
+46, 68, 69):
+1. question 115 first: 35 couples at S5.1, 29 social couples stopping at 120 (the cut where the year jumps to 2019) instead of
+   124, spread so the floor reads thinner without a hole, the leave beat on the cut;
+2. from S8.1 (223) the floor full again, 64 couples, every dancer but the Follow a clone on two builds, one per role, from white
+   donors (lane 4's woman lead in the lead clone, the instructor a clone too), the builds found from M4's staged clones;
+3. every couple in unison with the main couple (offsets 0) through SP 223, SP 229, SP 235, TUCK 241, the hold at 247, XSP 248,
+   XSP 256, SP 264; the turned slots checked against their neighbours; where the layout can't hold the unison without contact,
+   said with numbers;
+4. the freeze from 266.5 in SP 264's tap, held to 288: every joint held, a balanced pose a real dancer could hold (her tapped
+   toe down, his weight on both feet), nobody mid-step, the same pose for every couple;
+5. the class's 16–222 round 28's to the bit, the crowd's 16–223 be413f7's but for item 1, diffed;
+6. the output the camera plan reads, written atomically (it reads `renders/m5/crowd_solved/` while this round works);
+7. a review video: S8.1's fill, the unison wide and from above, the turned slots, the tuck in unison, the freeze from 264.
+Time-boxed to about four hours from 10:10; the camera plan's second pass and the crowd's recast ran beside it.
+
+**Where it landed:**
+- **5, met.** The class's eight spans 16–222 are round 28's to the bit (`cmp`, file for file, against
+  `renders/m3/dance_round28/`). The crowd's 16–223 against be413f7's (its manifest's hashes checked first): every span and
+  dancer identical but the 58 dancers of item 1, who are off the floor from 120.03 to 123.97 in verse 2 and nothing else; in
+  `people.json` only their `leave_beat` changed. The crowd's plans keep their cache keys.
+- **1, met.** 29 couples stop at 120, the 24 that dance on to 124 chosen by farthest-point sampling: at S5.1, 35 couples (the
+  class's 7 and 28 social), neighbours a median 2.84 m apart (1.67 on the full floor), the largest empty circle 2.76 m in radius
+  against the full floor's 2.6 (no hole). 4 of the 28 are mixed-role couples, and 27 of their 56 dancers are dark-skinned.
+- **2, met.** 64 couples from 223. The Follow keeps her body; every other dancer, the instructor and lane 4's woman lead
+  included, is a clone on one of M4's two builds: lead fig 36 at 1.82 m, follow fig 25 at 1.68 m. The rig solves each build on
+  the class figure nearest it in bone lengths: fig 24 and fig 27 (question 125).
+- **3, met.** Every couple is in unison with the main couple: lag 0 frames, the partners' distance within 1.1 cm of hers. The 63
+  clone couples are one solve placed rigidly, so they're identical to each other (question 122). Nothing goes through anything
+  on the clone floor (0 pairs, crowd and class, 223–288). The closest are 6.8 cm and 9.3 cm, two turned slots' follows' free
+  hands beside their unturned neighbours' in the tuck. The second of those was 1.7 cm until E12a moved 8 cm on the clone floor
+  only (question 121).
+- **4, met, with one question.** Every joint is held from 266.5's first frame to 288 (0.0 m). Every foot is on the floor. All 64
+  leads have both heels down and their hips between their feet. All 64 follows have the tapped toe down, heel up. The clone
+  couples' poses are identical, the main couple's within 2.4 cm of theirs. Her hips are forward of her standing foot, into his
+  hands, as the rig's tap has them (question 119).
+- **6, met.** `renders/m3/dance/{clones,freeze}/` for the class, `renders/m5/crowd_solved/{clones,freeze}/` and 114 clone
+  entries in `people.json` for the crowd, every file written to a temporary name and renamed. Read back through the camera
+  plan's own loader with the two spans added (question 123).
+- **7, met.** Eevee review renders and the review video, `renders/m5/clones_review/m3_clones_round30.mp4` (38 s).
+
+**1. Question 115: 35 couples at S5.1** (`config/crowd_rig.json` `thin_at`; `blender/dance_crowd.py` `leave_beat`). The cut at
+120, from S4.7c to S5.1, is the year's jump to 2019 and the boundary between the crowd's `chorus1_tail` and `verse2` spans. The
+plan's density table has 35 couples there, so 29 of the 53 couples that stopped at 124 now stop at 120. Which 29: the 24 that
+stay are chosen by farthest-point sampling over the slot centres (`scratch/m3_dance/r30/thin120.py`, no draw), starting from the
+class's seven lanes and the 2025 four, which are on the floor through S5.1 anyway. Each new one is the slot furthest from every
+one kept so far, so the floor thins evenly. Nearest neighbours at S5.1 are a median 2.84 m apart (most 3.32), and the largest
+circle with no couple in it grows only from 2.6 m to 2.76 m in radius: thinner, no hole. The 29: C0, E02a, E02b, E03b, E04a,
+E05b, E06a, E07b, E08a, E09b, E10a, E11a, E11b, E12b, E13a, W01a, W01b, W02b, W03a, W04a, W04b, W06b, W07a, W07b, W08a, W09b,
+W10a, W12a, W12b. Six of them are mixed-role couples. The 28 social couples left at S5.1 include 4 (C3, E06b, W09a and W05a),
+and 27 of their 56 dancers are dark-skinned. The couples dance as they did; only the beat the camera plan sees them leave
+changes, so the thinning is read by the merge and the renders and not by the plans. `MERGE_ONLY` keeps `thin_at` out of the
+dictionary that goes into the plans' cache keys, and `dance_crowd.py cachepaths` prints the same eight paths as before.
+`dance_crowd.py merge` re-ran from the groups' round 29 solves and now writes every file atomically: a temporary file beside it,
+then a rename. The diff against be413f7's outputs (`scratch/m3_dance/r30/crowd_diff.py`; be413f7's `MANIFEST.sha256` hashes
+checked on the copy first):
+- `verse1`, `rotation1`, `chorus1`, `chorus1_tail`, `rotation2` and `chorus2` are identical, every dancer and frame.
+- In `verse2`, 56 dancers are identical. The other 58 are NaN from 120.03 to 123.97, where be413f7 had them, and differ nowhere
+  else.
+- In `people.json`, 58 entries' `leave_beat` went from 124 to 120.
+
+**2. The clone builds** (`config/clone_rig.json` `builds`). M4 staged the clones on two donors, the lead clone fig 36 and the
+follow clone fig 25 (`config/m4_look.json` `staged.lead_donor` and `follow_donor`; decisions 38, white donors). Part A2
+retargeted every clone onto the donors' own bodies at one build each, 1.82 m and 1.68 m (`crowd.clone_heights`; decisions 45 and
+46, production log 43). Those are the builds. The rig solves on class figures with known sizes, as round 29 solved the crowd, so
+each build is carried by the class figure nearest it in bone lengths (`scratch/m3_dance/r30/build_match.py`: the donor scaled to
+the build's height, eleven bones against each candidate):
+- the lead build on fig 24 (1.807 m): every bone within 4.1%, a mean of 2.1%;
+- the follow build on fig 27 (1.651 m): within 5.1%, a mean of 2.7%. Fig 15 is 1.68 m tall, but its spine is 8.6% off.
+
+The dressing is the donors' look, as A2 retargeted it, and isn't done here (the review renders draw the builds in two flat
+tones). The Follow keeps fig 17. Lane 4's woman lead wears the lead clone, as does the instructor (part A2's rule: every class
+dancer but the follows in the lead build). The class's names stay (her lead from 223 is still `lead1`, "Partner 5" on screen in
+S8.3), and `renders/m3/dance/clones/clones.json` lists who wears which build.
+
+**3. The unison** (`blender/dance_clones.py`). The class's lanes and A2's slots carry 64 couples from 223, every one dancing
+lane 1's items with the main couple. `ClonePlan` is a `dance_steps.Plan`: the class's patterns, simulation, footwork and posing.
+It holds:
+- the main couple (the Follow and a lead clone) at her lane;
+- one clone couple (a lead clone and a follow clone), solved once off the floor at y 40;
+- the instructor at her spot, a lead clone doing the rig's weight changes.
+
+Both couples dance the plan's lane 1 items from 211: SP 211 and SP 217, then the clone floor's SP 223, SP 229, SP 235, TUCK 241,
+the hold at 247, XSP 248, XSP 256 and SP 264. Before that, from the rig's start pose at 207, off screen, come four beats of
+weight changes, so at the cut into S8.1 every couple is where the main couple is, in SP 217's anchor on SP 223's 1. The two
+couples have the same styles: the class's own draws (`m3_dance_style2`), lead1's for every lead and the Follow's for every
+follow. They also share the same random streams, `config/seeds.json` "m5_clone_rig" (3001) with one stream name per role, and
+the slots don't drift, so they step on the same frames. The clone couple's motion is then placed on the 63 other slots, each by
+a rigid move (rotated about z, never mirrored, so every hold keeps its hands):
+- each class lane: its follow at 223 on her round 28 place and side, which keeps the floor's geography across the cut;
+- each of A2's slots: centred on the slot, at its angle, turned or not.
+
+The main couple is moved 31.5 cm along her lane, so the Follow's pelvis at 223 is within 1.7 mm of round 28's last frame before
+it. Across the cut her joints move a median 3.7 cm (most 5.5, her head 1.1), and her lead's pelvis moves 7.3 cm as his body
+changes. Measured on the written files (`scratch/m3_dance/r30/r30_checks.py`):
+- every couple's partners' distance against the main couple's is best aligned at a lag of 0 frames;
+- the main couple's distance differs from the clones' by 1.1 cm at most (the Follow's body against the clone follow's);
+- the 63 clone couples are identical to one another (1e-6 m).
+
+The plan builds in 15 s and the solve takes 39 s in all, at 0.7 GB.
+
+*The turned slots* (`scripts/m3_crowd_check.py`, now with the class's lanes as couples on the clone floor: class against class
+too, the instructor alone). The check covers every frame 223–288 and every pair of dancers from different couples within 1.5 m.
+No pair touches or goes through another (58 pairs come within 1.5 m), crowd against crowd, crowd against class or class against
+class. 25 of A2's 57 slots are turned, and 6 of the class's 7 lanes have their follow at −X. In unison the parallel slots keep
+their spacing, but a turned slot beside an unturned one puts both follows at the same end. In the tuck turn at 243 their free
+left hands reach toward each other:
+- E12a and E13a came within 1.7 cm. E12a is moved 8 cm toward −Y on the clone floor only (`config/clone_rig.json` `nudge`; A2's
+  layout as it was before 223), which gives 9.3 cm;
+- E12b and E13b come within 6.8 cm;
+- E08b and E09b within 22 cm;
+- every other pair 42 cm or more.
+The unison holds without contact everywhere.
+
+*The class's standing checks on the clone floor's solve* (the main couple, the clone couple and the instructor, 223 to the
+freeze; every placed clone is a rigid copy, so its checks are the clone couple's; `scratch/m3_dance/r30/clone_table.py`):
+
+| Check | The class, round 28, beats 16–222 | The clone floor, round 30 (223 to the freeze: the main couple, the clone couple, the instructor) |
+|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | none; none | none; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | none; none | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none |
+| a hand or forearm in the partner's mesh (frames, deepest) | 1232 fr, 2.6 cm | 46 fr, 1.5 cm |
+| own head (forearm) | 19 fr, 1.4 cm | none |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 81 fr, 3.0 cm; 7 fr, 1.7 cm | none; none |
+| in the whip's hold: his forearm on her upper arm; his hand on her back; her hand on his arm (deepest cm) | 4.9; 1.8; 0.0 | 0.0; 0.0; 0.0 |
+| own legs through (mesh), all | 40 fr | 0 fr |
+|   own legs, by pattern (frames, deepest cm) | follow - 2 fr 1.6, follow SPIN 8 fr 4.5, follow WHIP 1 fr 2.5, follow XLSP 5 fr 4.8, lead LSP 20 fr 2.2, lead WHIP 4 fr 2.5 | none |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | 1 fr, 1.7 cm; 4 fr, 2.2 cm | none; none |
+| hand jumps (over 3 cm) | 2 | 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (5.0) | 0 (0.0) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (4.4) | 0 (0.0) |
+| limb jumps over 6 cm, knee (largest cm) | 145 (10.0) | 2 (8.9) |
+| limb jumps over 6 cm, ankle (largest cm) | - | - |
+| limb jumps over 6 cm, hip (largest cm) | - | - |
+| limb jumps over 6 cm, shoulder (largest cm) | - | - |
+| hand moves over 1.3 m/s (the audit's, held follows' hands in it); free hands' fastest | 5; 1.72 | 0; 1.13 |
+| held hands, fastest (m/s) | 1.33 | 1.15 |
+| turns, follows' shoulders (deg/s, fastest) | 463 | 399 |
+| shoulder range: arm-frames over the gate | 125 | 0 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 18 of 19; 0.10 to 0.40 | 0 of 0; - |
+| pelvis drop, every pattern, most (cm; over 4.5) | LSP f 6.6, SP f 9.4, TUCK f 5.8, UAP f 5.7, WHIP f 8.1, WHIP l 4.6, XLSP f 7.7 | SP f 6.3 |
+| signals at or below 0; readable fails | 2; 0 | 4; 0 |
+| feet planted: slide (mm/s, most) | 0.20 | 0.80 |
+| closeness: noses (least, m); his arm to her head (least, m); fails | 0.220; 0.066; 24 | 0.247; 0.106; 1 |
+| the whip's hold: chests apart (least, m); her lean (least, deg) | 0.033; 4.6 | - |
+| hips down for reach (most, m) | 0.104 | 0.073 |
+| dynamics: force / acceleration / jerk (most) | 13.4 / 10.7 / 112 | 7.4 / 6.6 / 52 |
+| wrists over their range (frames) | 1218 | 0 |
+| palms connected: median / most (mm) | 39.8 / 130.0 | 39.8 / 107.4 |
+| timing, median landings, leads / follows (ms, range over the solves) | -24.4 to -21.1 / 14.2 to 40.9 | -15.6 to -15.6 / 44.5 to 44.5 |
+| solves: frames x dancers; solve time (s, all); largest memory (GB) | 62175; 440; - | 4420; 39; 0.7 |
+
+At or better than the class's on every row but three. The planted feet slide 0.8 mm/s at most (the class's 0.2), the clone
+follow's right foot at 235.2. The extended sugar pushes' send reads 0 and −0.012 (both XSPs, both couples alike). The tuck's
+noses come to 24.7 cm, inside the 25 cm flag and outside the accepted 22.0.
+
+**4. The freeze** (`ClonePlan._freeze`, `_sway`; `config/clone_rig.json` `freeze`). SP 264 is planned whole and then cut. No
+dancer has a step after its tap on 3 (beat 266), and every plan curve is held from 266.0: the places, the facing, the hands'
+connection, his frame. The compression therefore stops in the tap, not on its way through. Her tap stays a tap, toe down and
+heel up. His tap on 3 becomes a flat step, and his hips ease over the point between his feet over 0.2 s, so his weight is on
+both. In the written files, every joint of every one of the 129 dancers is the freeze's first frame (5346, beat 266.52) to 288
+(frame 5781): 0.0 m. That first frame is 0.8 cm from the one before it, the bodies still settling into the hold as the lights
+cut. At the freeze:
+- every foot is on the floor, its lowest point at the floor's 2.0 cm contact height, so nobody is mid-step;
+- all 64 leads: both heels down, feet 18 cm apart, his hips two thirds of the way toward his left foot (weight on both);
+- all 64 follows: the tapped toe down, heel up, her hips 24 cm ahead of her standing foot and 15 cm short of the tapped toe, her
+  weight forward into his hands, held by the compression (question 119);
+- the instructor: both feet flat, her hips halfway between them;
+- the same pose for every couple: the clone couples are identical in their slots' frames (0.0 m), the main couple within 2.4 cm
+  of them.
+
+**5. The output** (`dance_clones.py place`, after `dance_clones.py solve renders/m3/clones_solve`):
+- the class: `renders/m3/dance/clones/joints.npz` (frames 4467–5345, beats 223 to 266.5) and
+  `renders/m3/dance/freeze/joints.npz` (5346–5781, every frame the first). These use the class's names: `follow3` the Follow,
+  `lead1` her lead clone, the other lanes' leads and their follows at 223 by the plan's rotation, and `instructor`.
+  `clones.json` beside them lists the builds;
+- the crowd: `renders/m5/crowd_solved/clones/` and `freeze/` with `clone_lead_<slot>` and `clone_follow_<slot>` on the same
+  frames, and 114 entries in `people.json`: role, skin and woman from the donor's skin texture, age, partner, slot, fig (the
+  donor), solve_fig, height_m, build, clone: true, crowd: true, turned, start_beat 223, leave_beat 288.
+
+Every file is written to a temporary name beside it and renamed. Read back through `scripts/m5/camera_plan.py`'s `load_rig()`
+and `people_meta()`, imported read-only with its `SPANS` extended by `clones` and `freeze` (nothing written):
+- frames 322–5781, contiguous; 243 names;
+- on the floor: 15 class dancers and 56 crowd at 120.2 (35 couples), 15 and 8 at 124.2, the class alone at 222.9, and 129 from
+  223.1 to 287.9 (the class's 15 and 114 clones);
+- `partner_of("follow3", 240)` is `lead1`.
+
+**6. The review video** (`renders/m5/clones_review/m3_clones_round30.mp4`, 38 s, 1280×394, with the song). `dance_clones.py
+render` solves the clone floor over the window, instances the clone couple on every slot by the placing's moves, moves the main
+couple as placed and holds the freeze's first frame. Before 223 it shows the class as the pipeline solves it. The Follow is in
+her own look, the two builds in two flat tones (lead blue-grey, follow warm). The five clips, Eevee at 8 samples, 640×360 a
+view, 32 to 130 s each with the scene:
+- S8.1's fill (219–228, wide and from above): the class alone to 223, the floor full of clones from the cut;
+- the unison, SP 229 and SP 235 (229–241, wide and from above);
+- the turned slots (229–247): a low view along the east columns and that corner from above, to the tuck;
+- the tuck at 241 in unison (241–248, wide and from above);
+- SP 264 into the freeze (262–272, wide and from above), held from 266.5.
+
+`scripts/manifest.sh` was run after.
+
+**Proposals for decisions 87** (listed under "Thirtieth round (for decisions 87)" below): 177 to 184.
+
+**Open questions for the coordinator, from 119.**
+- **119. Her freeze pose:** the follows are frozen in the rig's tap, her hips 24 cm ahead of her standing foot and 15 cm short
+  of her tapped toe. She is held up by the compression in his hands, which reads as a frozen compression but couldn't stand
+  without him. Freezing earlier in the tap would put her hips nearer her standing foot, but the compression would be shallower
+  and the freeze would start before the lights cut (266.47). Keep it, or freeze earlier?
+- **120. His feet:** in the rig's sugar push he taps on 3 too. For "his weight on both feet" his tap is a flat step in the
+  freeze and his hips sit between his feet (two thirds toward the left). Right reading?
+- **121. E12a moved 8 cm on the clone floor** (A2's layout unchanged before 223): its follow's free hand came within 1.7 cm of
+  E13a's in the tuck, now 9.3 cm. Keep the move, or turn the turned slots round for the clone floor, so every follow stands at
+  the same end?
+- **122. One solve, placed:** the clones are one clone couple's solve on 63 slots, in step to the frame by construction. Each
+  couple solved by itself with the same styles and streams gives the same motion at many times the cost. Round 29's "not copied"
+  was for the social crowd's own dances; is the clone floor exempt?
+- **123. For the camera plan:** the two new spans (`clones`, `freeze`) need adding to its `SPANS` for the class and the crowd.
+  `people.json` has 114 clone entries, which `couples_at` lists at every beat (their joints are NaN before 223). The class's
+  names keep their cast entries, though from 223 they're clones (`renders/m3/dance/clones/clones.json`).
+- **124. The instructor** is a lead clone at her spot, doing the rig's weight changes, frozen standing. Should she dance on the
+  clone floor, or stay at her spot?
+- **125. The builds' solve figures** are fig 24 and fig 27 (bones within 4.1% and 5.1% of the builds; fig 27 is 2.9 cm shorter
+  than 1.68 m). Solve on the donors' own scaled skeletons instead, which needs the rig to take a scaled figure?
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -6868,6 +7095,33 @@ scratchpad, not kept:
 176. **Tried and off** (the text above): every class pattern on the packed floor (run 1: 26 pairs through each other); the parts
      as weight changes in place while the slot moved (run 2: the feet skated); round 28's hold rules on the crowd's whips at
      every beat (`CROWD_HOLD_RULES_FROM`, run 4: his upper arm in hers in the hold, 74 frames at up to 6.2 cm).
+
+### Thirtieth round (for decisions 87)
+
+177. **35 couples at S5.1** (question 115; `config/crowd_rig.json` `thin_at`, `dance_crowd.leave_beat`): 29 couples stop at 120,
+     the cut where the year jumps to 2019, the 24 that dance on to 124 chosen by farthest-point sampling (no hole). The thinning
+     is read by the merge and the renders only (`MERGE_ONLY`), so the crowd's dances and its plans' cache keys are round 29's.
+178. **Atomic writes for the camera plan's files** (`dance_crowd.save_npz_atomic`, `write_text_atomic`): a temporary file beside
+     the target, then a rename, in the crowd's merge and the clone floor's placing; `people.json` merged with what is there.
+179. **The clone floor's solve** (`blender/dance_clones.py`, `config/clone_rig.json`, `config/seeds.json` "m5_clone_rig" 3001):
+     `ClonePlan`, a `dance_steps.Plan` of the main couple, one clone couple and the instructor, on lane 1's items from the plan
+     with the class's own styles (lead1's for every lead, the Follow's for every follow) and one stream name per role, no drift;
+     `CloneFloor`, a `dance.Floor` on it. The class's code is untouched.
+180. **The clone builds** (2): lead fig 36 at 1.82 m on fig 24, follow fig 25 at 1.68 m on fig 27 (M4's donors and heights, the
+     class figures nearest in bone lengths); lane 4's woman lead and the instructor in the lead build.
+181. **The clones placed** (3): the clone couple's solve on 63 slots by rigid moves. The class's lanes put their follows on
+     their round 28 places and sides at 223; A2's slots are centred, at their angles, turned or not. The main couple is moved
+     31.5 cm so the Follow is round 28's across the cut, and E12a is moved 8 cm on the clone floor only.
+182. **The freeze** (4; rig_new rank 12; `ClonePlan._freeze`, `_sway`): SP 264 is planned whole, with no step after the tap on 3
+     and every plan curve held from 266.0. His tap becomes a flat step with his hips over both feet, and every joint is held
+     from 266.5's first frame to 288.
+183. **The outputs and checks** (5): `renders/m3/dance/{clones,freeze}/` (with `clones.json`),
+     `renders/m5/crowd_solved/{clones,freeze}/` and `people.json`'s clone entries (clone: true, build).
+     `scripts/m3_crowd_check.py` takes spans and checks the class's lanes as couples on the clone floor;
+     `scratch/m3_dance/r30/r30_checks.py` covers the freeze, the balance, the same pose, the unison and the Follow at the cut;
+     `clone_table.py` gives the standing checks.
+184. **Review renders with instanced clones** (`dance_clones.py render`: collection instances of the solved clone couple on
+     every slot, the freeze held), and `scratch/m3_dance/r30/review_video.py`.
 
 ## Open questions for the human
 

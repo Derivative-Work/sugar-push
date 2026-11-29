@@ -1,0 +1,69 @@
+{
+ "_doc": "Rig round 30 (decisions 86; blender/dance_clones.py): the clone floor, beats 223-288. From S8.1 the floor is full again, 64 couples (the class's seven lanes and part A2's 57 social slots), every dancer but the Follow a clone on two builds, one per role, from white donors (decisions 38, 45, 46, 68); every couple in unison with the main couple (offsets 0) through the plan's items (config/m5_sequence.json lanes, 223-266.5); the floor frozen from 266.5 in SP 264's tap, held to 288 (rig_new rank 12).",
+ "builds": {
+  "lead": {
+   "donor": 36,
+   "height_m": 1.82,
+   "solve_fig": 24
+  },
+  "follow": {
+   "donor": 25,
+   "height_m": 1.68,
+   "solve_fig": 27
+  }
+ },
+ "_builds": "The clone builds are M4's (config/m4_look.json staged.lead_donor 36 and follow_donor 25, crowd.clone_heights 1.82 and 1.68 m; part A2 retargeted every clone onto the donors' own bodies at one build each, production log 43). The rig solves each build on the class figure nearest it in bone lengths (scratch/m3_dance/r30/build_match.py: fig 24 within 4.1% of fig 36 at 1.82 m, mean 2.1%; fig 27 within 5.1% of fig 25 at 1.68 m, mean 2.7%), as round 29 solved the crowd on its pairings' class figures; the dressing is the donors' look, A2's retarget. Lane 4's woman lead wears the lead clone; the instructor wears the lead clone too (part A2's rule: every class dancer but the follows and the Follow in the lead build).",
+ "follow": {
+  "name": "follow3",
+  "fig": 17,
+  "lane": 1,
+  "lead_name": "lead1"
+ },
+ "_follow": "The Follow keeps her own body (fig 17); her lead from 223 (lane 1, the plan's main lane in this section) is a lead clone ('Partner 5' on screen in S8.3), keeping the class's name lead1.",
+ "start_beat": 207,
+ "starter": 4,
+ "_start": "The clone floor's solve starts from the rig's start pose at 207, off screen (the class alone until 223), with four beats of weight changes, then lane 1's own items from 211 (SP 211, SP 217), so at the cut into S8.1 every couple is where the main couple is: in SP 217's anchor, on SP 223's 1.",
+ "items_lane": "1",
+ "freeze": {
+  "b": 266.5,
+  "tap_beat": 266,
+  "to": 288,
+  "hold_from_b": 266.0,
+  "lead_tap_flat": true,
+  "hips_both_s": 0.2
+ },
+ "_freeze": "SP 264 is planned whole and cut: no step after its tap on 3 (tap_beat), every plan curve held from hold_from_b (the compression stops in the tap, her tapped toe down), each lead's tap on 3 a flat step and his hips eased over the point between his feet over hips_both_s seconds (his weight on both feet; the instructor's too); and from the first frame of b every joint is that frame's, to the bridge's first beat (to)",
+ "spans": {
+  "clones": [
+   223,
+   266.5
+  ],
+  "freeze": [
+   266.5,
+   288
+  ]
+ },
+ "_spans": "The camera plan's spans after verse3 (renders/m3/dance/<span>/ for the class, renders/m5/crowd_solved/<span>/ for the clones), on the class's frames (round(T(b) * 30), end exclusive).",
+ "source_y": 40.0,
+ "_source_y": "The clone couple is solved once, off the floor at this y, and placed on every other slot (a rigid move: rotated about z, never mirrored, so every hold keeps its hands): one solve, so every clone is in step with every other to the frame.",
+ "clone_tones": {
+  "lead": [
+   0.33,
+   0.36,
+   0.45
+  ],
+  "follow": [
+   0.72,
+   0.63,
+   0.55
+  ]
+ },
+ "_clone_tones": "review renders only: the two builds in two flat tones (the solve figures are class figures; the donors' dressing is A2's retarget, not done here)",
+ "nudge": {
+  "E12a": [
+   0.0,
+   -0.08
+  ]
+ },
+ "_nudge": "slot moves for the clone floor only (m, world; part A2's layout stays as it is for 2015-2025): E12a, turned, stands 1.5 m from E13a, unturned, and in the unison their follows' free hands came within 1.7 cm in the tuck turn (243.1); 8 cm toward -Y opens it"
+}

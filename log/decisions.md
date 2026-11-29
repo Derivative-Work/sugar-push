@@ -2113,3 +2113,30 @@ Production log 78.
 - **In parallel:**
   - the camera plan's second pass on the solved crowd (decisions 84);
   - the crowd's recast and dressing (above).
+
+## 87. 2026-11-29 — Rig round 30 taken: 35 couples at S5.1, the clone floor in unison from S8.1, the freeze to 288 (agent, from production log 79; for M5)
+
+Production log 79.
+- **Proposals 177–184 accepted:**
+  - the thinning at 120;
+  - atomic writes;
+  - the clone floor's solve on two builds (M4's donors), placed on 63 slots by rigid moves;
+  - the freeze;
+  - the outputs, checks and tooling.
+  The class's 16–222 is round 28's to the bit, and the crowd's 16–223 is round 29's except S5.1's thinning.
+- **Question 119:** her compression lean stays in the freeze. The two bodies push into each other like an A-frame and
+  hold while both push. It reads as the plan's "mid-push", and the freeze stays on the music's stop.
+- **Question 120:** yes, his weight on both feet as built.
+- **Question 121:** E12a's 8 cm move stays, on the clone floor only.
+- **Question 122:** the clone floor is exempt from "not copied". Identical motion is the image (decisions 43, 68).
+- **Question 123:** the camera plan adds the clones and freeze spans. Clones are exempt from rules 2 and 3 and from
+  question 19.
+- **Question 124:** the instructor stands in the lead clone's build.
+- **Question 125:** the clones stay on figs 24 and 27 (every bone within 4–5% of the builds). The donors' own
+  skeletons only if a close shot at M7 shows the difference.
+- **The rig now covers beats 16–288.** Left:
+  - the final chorus and outro, solve D (304–378, with the six montage variants D_k and the second freeze);
+  - the door scene (124–143) and S1.3's coat;
+  - the third dancer (S5.1);
+  - Partner 4's box;
+  - the reel to her ear at 348 (rig_new rank 1).
