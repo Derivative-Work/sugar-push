@@ -7308,6 +7308,94 @@ gains `farA`/`farB` for the class's whispers.
   least turned from hers (27°), their faces at right angles, his nose 27 cm from hers. Does it read as a whisper, or does that
   angle need avoiding in the camera plan?
 
+### Thirty-sixth round: the grip (decisions 108, 109)
+
+Round 35 is the base (production log 96, decisions 109, 3d23d4b). Human interventions 41:
+> Leads hands should effectively be LEGO hands: make a cup with the thumb and middle and ring fingers, and leave the index and
+> pinky pointing out a bit more, somewhat like 🤘 but not as exaggerated. Follow fingers rest on the leads' middle and ring
+> fingers. For both roles, the thumbs are mostly out of the way. Neither partner is grabbing the other partner's hands.
+
+Two parts:
+1. the grip at every joined hand of every couple, with checks in the rig's audit and closes by eye. The bodies stay as they
+   are: only the fingers change, and the wrists where the grip needs them;
+2. a dark-skinned crowd couple leaving at 124, walking out through the door behind her in S5.2 and S5.6 on the door scene's
+   clock.
+Time-boxed to three hours from 16:32. **I stopped at about 45 minutes and came back for decisions.** Both parts hit a conflict
+with a rule of the brief that I can't settle myself. Nothing is installed: every output is round 35's, and the rig without
+the grip re-solves chorus 1's tail to the bit (0.0 m).
+
+**1. The grip: the hands as the rig joins them can't take it without moving the arms.**
+- **Where the rig's joined hands are.** The rig joins a hand palm on palm: the two palms' middles 5.5 cm apart (`palm_offset`
+  0.02 m each side of the joined point), his palm up, hers down, their fingers overlapping past each other. Raised, his palm
+  turns down over hers. This is the handshake the look test drew (decisions 107).
+- **What the grip needs.** For her fingers to rest on his curled middle and ring fingers and hook into the cup, her palm has to
+  be about 15–20 cm beyond his, along his fingers and 3–5 cm above. That is three to four times as far apart as now.
+  - The hands meet at an angle (in the frames I traced her fingers cross his at about 60°, not back along them), so her
+    fingers lie across his cup.
+  - Raised, his palm has to turn toward her, fingers up, with hers hanging over them.
+- **What I tried** (`blender/dance.py` `grip_hands` and the joined hand's targets, gated by a grip config). Each was solved on
+  chorus 1's tail: 14 joined hands, 6,153 hand-frames at full weight. The round 35 rig has 141 and 0 wrist frames over (his, hers)
+  and no hand moves over 1.3 m/s.
+
+| | fingers into fingers over 4 mm (frames) | her fingertips not on his middle or ring finger (frames) | his / her wrists over the rig's ranges (frames) | hand moves over 1.3 m/s |
+|---|---|---|---|---|
+| the shapes only, at the rig's hands | 6,143 (his cup into her palm) | 6,153 | 141 / 0 | 0 |
+| the palms 19 cm apart in the arm solve | 1,470 | 6,153 (her fingertips 5–11 cm off) | 121 / 0 | 9 (to 2.1 m/s at hand changes) |
+| the palms 13 cm apart, her fingertips seated in his cup | 5,849 (6 mm deep at the median, 13 at the 90th) | 52 | 121 / 0 | 9 |
+| her fingertips seated at the rig's palms, his hand moved up to 12 cm (0.3 m/s) | 6,038 | 29 | 245 / 0 | 6 |
+| her hand turned to lie back along his, his hand moved | 6,153 | 0 | 586 / 6,185 | 6 |
+
+  - The shapes: his middle and ring fingers 35–60° a joint, his index and pinky 15–25° (a little out), his thumb laid back along
+    his hand. Her fingers 5–25° at the knuckle and 30–55° at the next two joints, her thumb relaxed and away.
+  - No candidate ever closed a thumb over the other hand.
+  - A pass that straightens a finger where it meets another took the overlaps' median from 7 to 3 mm in the best case, but not
+    their count.
+- **What the best-looking candidate costs.** The one I'd show, the fingertips seated in his cup (`renders/m5/scenes_review36/
+  grip_S4.7_candidates.jpg`, S4.7's joined hand at 101.8), reads as her fingers resting in his cupped hand. It moves the joined
+  palms' middles up to 8 cm (his) and 11 cm (hers), their elbows up to 20 cm, and the shoulders and heads up to 3–6 cm. That is
+  not "the bodies stay as they are", and its hand speeds and finger overlaps fail the audit.
+- **What it would take** (question 149). The grip belongs in the arm solve, not after it:
+  - the joined hand's targets redefined from the grip: his cup's place and facing, her hand beyond it, her fingers along or
+    across his, by pattern family (open position, closed hold, the raised hand in turns and passes);
+  - a small fit of the two hands' places and finger angles against each other (contact without overlap) inside the rig's wrist
+    ranges;
+  - the arms re-solved to them, then the class, the crowd, the clone floors, solve D and the montage re-solved and diffed.
+  The arms and some shoulders will move by several centimetres. I'd estimate two rounds: one for the open and closed holds,
+  one for the raised hand.
+
+**2. The couple leaving through the door: the door is taken when they could reach it.**
+- **The candidates.** The dark-skinned couples leaving at 124 are W00b, W13b and E04b (`people.json`). The nearest to the door
+  is E04b: lead 1.80 m (an old man), follow 1.65 m (a middle-aged woman), at (6.1, −4.0) and (5.0, −4.2) at 123.97, 12 m from
+  the door.
+- **Walking off at 124,** 12 m takes them 9–12 s at 1.0–1.3 m/s, 13–18 beats. They reach the door at about 137–142, in S5.6
+  (135.0–140.2).
+- **The door is occupied then.**
+  - The door is at x 5.55–6.45 on the wall at y −16 (`door.json`: centre (6.0, −16.0), handle at x 5.62).
+  - She stands at its middle, 0.52 m from it, her hand on the handle, from 133.0 to 139.1 (S5.5–S5.6).
+  - The third dancer is at her ear and stays at the door from 140.2.
+  - The rack beside it stands 0.25 m off the wall.
+  - Nobody can go out through it behind her without passing through her or opening the door into her.
+- **To be out before she reaches it** (131), they'd need 2.5 m/s, a run.
+- So I haven't built the walk (question 150).
+
+**Proposals for decisions 111** (listed under "Thirty-sixth round (for decisions 111)" below): 219 and 220.
+
+`scripts/manifest.sh` was run after.
+
+**Open questions for the coordinator, from 149.**
+- **149. The grip moves the arms.** For her fingers to rest in his cup, her hand has to be 15–20 cm beyond his instead of the
+  rig's 5.5, so both arms move, the elbows by up to 20 cm. May the grip move the arms (the bodies otherwise as they are), with
+  the joined hands redefined in the arm solve as above, over two rounds? Or should the rig keep its hand places and the grip be
+  left to route (b)'s prompts and the hand fixes downstream?
+- **150. The leaving couple and the door.** Which?
+  - (a) They walk behind her toward the door in S5.2 and wait near the rack in S5.6. They go out after she turns back (after
+    S5.7, out of its frame if the camera allows), so rule 2 is met in both shots without passing her.
+  - (b) They go out by another way (a second door, or off the far side of S5.6's frame toward the bar).
+  - (c) Their walk starts before 124 (their plan leaves the floor about 6 beats earlier), so they're out through the door by
+    about 130, seen in S5.1 and S5.2 but not S5.6.
+  - (d) Her door mark moves to the latch side, the door opening away from her, so they pass the open leaf behind her (her
+    blocking changes from round 32's).
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -8290,6 +8378,20 @@ scratchpad, not kept:
        `farA`–`farD` (6 m, still), with `D_SOLO` for the couple alone;
      - `dance_scenes.py render`: `farA`/`farB` for the class's whispers;
      - `scratch/m3_dance/r35/renders.sh` and `renders2.sh`.
+
+### Thirty-sixth round (for decisions 111)
+
+219. **The grip's scaffolding, off until the grip is settled** (`blender/dance.py`):
+     - `grip_hands` runs after each frame, its lean and its step;
+     - `_set_fingers` takes absolute finger angles per role;
+     - the joined hand's targets can be moved apart (`sep_m`) and turned, the raised hand toward her;
+     - the audit's `grip` block per joined hand: her fingertips on his middle and ring fingers, fingers into fingers, his
+       thumb over her hand, his hand's move;
+     - the fingers are keyed when it's on.
+     All of it reads a grip config, `config/grip_rig.json`, which is absent, so the rig is round 35's to the bit. The configs
+     tried are in `scratch/m3_dance/r36/cfg/`, the solves in `scratch/m3_dance/r36/scan_*`.
+220. **The grip's candidates by eye:** `renders/m5/scenes_review36/grip_S4.7_candidates.jpg` (S4.7's joined hand at 101.8),
+     the rig's palm-on-palm beside two candidates. `dance_scenes.py render` takes `GRIP_JSON` to show a candidate.
 
 ## Open questions for the human
 

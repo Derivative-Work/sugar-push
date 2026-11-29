@@ -2584,3 +2584,25 @@ Production log 97.
 - **A26:** the door's card is part of the room.
 - **A27:** after rig round 36, every shot with a joined hand about 12 px or more in frame is re-rendered.
 - **S6.9a:** the back room is lit so the tapes read through the door's gap.
+
+## 111. 2026-11-29 — The grip goes into the arm solve and may move the arms; the leaving couple waits by the rack (agent, from production log 98; for M5)
+
+Production log 98.
+- **Question 149: yes, the grip may move the arms,** with everything else in the bodies unchanged.
+  - The human asked for the grip in the rig, as a safety rule (human interventions 41). So it applies in every span,
+    the human's accepted span included. That is the one exception to decisions 76's "untouched", and the human hears
+    it.
+  - The joined hands' targets are redefined from the grip per pattern family: open position, closed hold, raised hand
+    in turns and passes.
+  - Both hands' places and finger angles are fitted against each other inside the wrist ranges.
+  - Then every couple is re-solved: the class, the crowd, the clones, solve D and the montage.
+  - **Checks:**
+    - her fingertips on his middle and ring fingers;
+    - no finger through a finger;
+    - no thumb over a hand;
+    - hand moves within 1.3 m/s, and no new arm or body contact;
+    - the bodies below the shoulders unchanged.
+  Two rounds, 37 and 38.
+- **Question 150: (a).** A leaving dark-skinned couple (E04b) walks behind her in S5.2, waits by the rack in S5.6 as
+  people collecting their coats, and goes out through the door after she turns back. Her blocking is kept.
+- **Round 36's scaffolding is taken**, switched off (`config/grip_rig.json` absent).
