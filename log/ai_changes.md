@@ -281,3 +281,25 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **A tone restore** (the last lever, once, on desc's S2.2, follow4 only): lowered her skin's L* by a median 8.7. Not
   taken.
 - **LTX-2.3 with the IC-LoRA at 0.7** (desc+ic70): no change to anyone's skin against desc.
+
+## 24. 2026-11-29 — M5: S2.2's lead4, the key screen (production log 69)
+
+- **FLUX.2 [dev], desc2's keys of S2.2 on 8 more seeds (86–93):**
+  - drew lead4 (a Black woman with a grey bob, leading a woman) as a man at 12 of 16 keys, one of them a white man
+    (87);
+  - on 2 seeds lane 4 became a man leading a woman, with lead4's grey hair put on follow4;
+  - drew lead5's place as a white person at 3 first keys;
+  - drew the main couple's Lead (white) as a Black man (87, 91), and as a white woman with lead4's grey bob (90);
+  - held follow4 at every key.
+- **The same with lead4's hair darkened in the source frames (hair, 86–89):** the keys came out within 1–3 grey levels
+  of desc2's on the same seed, except seed 87's first key, where a young Black man replaced desc2's white man.
+- **With her hair darkened and described as black (hairw, 86–93):**
+  - she was held at both keys on seed 88 (a Black woman with a black bob), but those keys also bent and crossed the
+    Follow's arms in the hold;
+  - she was held at one key on 92 and 93, and drawn as a man at the rest;
+  - her black bob was put on the main Lead (90), and the Lead was drawn as a Black man (87, 91).
+- **LTX-2.3 from a mixed key pair (seed 93's first key, seed 92's last), desc2 and hairw:**
+  - held lead4 as a woman leading follow4 through the take, the main couple unchanged;
+  - in both, the instructor's and lead6's places held younger, differently-skinned people (lead agent's review).
+- **S6.3's desc2 takes (83, 85), looked at again:** lead4 was drawn as an older man early on (83), and lane 4 as a man
+  leading a grey-haired woman at the end (85).

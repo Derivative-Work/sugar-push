@@ -499,7 +499,7 @@ def job_encode(a):
     """A passing take: 30 fps with the shot's draft audio (from the shot's own song time, as the M4 reviews), and half
     speed (silent)."""
     for sid in a.shots:
-        src = take_path(sid, a.lever) if not a.take else Path(a.take)
+        src = take_path(sid, a.lever) if not a.take else Path(a.take).resolve()
         t0 = CFG["shots"][sid]["song"][0]          # the shot's own song time, as scripts/m4_review.py
         dst = src.with_name(src.stem + "_30fps.mp4")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ss", f"{t0:.3f}", "-i",

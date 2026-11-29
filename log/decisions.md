@@ -1762,3 +1762,39 @@ Human interventions 34.
   card but goes on no card.
 - **The brief:** F15 is marked dropped in three places (the optional tag, the fact card, the checklist), and the Cut
   list's S4.1–S4.3 picture cells describe the tape.
+
+## 77. 2026-11-29 — Route (b)'s second guard: screened keys; FLUX.2 draws women who lead as men; references per class dancer next (agent, from production log 69; for M5)
+
+Production log 69; AI changes 24.
+- **A woman who leads is drawn as a man.** S2.2's lead4 is drawn as a man at 30 of 40 keys (desc2, hair and hairw;
+  seeds 86–93), and lane 4 becomes a man leading a woman on 3 of 20 seed runs. S6.3's desc2 takes lose her too.
+  - Describing her doesn't fix it. Neither does darker hair, whether in the render or the words.
+  - This breaks decisions 44 (the mixed roles must survive generation) the way decisions 72's whitening broke the
+    skin, and the human hears it as such.
+- **Screening keys is taken as a guard:**
+  - each shot's first and last keys on several seeds;
+  - each key judged by the check and the eye for every described dancer, the mixed-role couples' sex and roles, and
+    the main couple's hold;
+  - the best first key paired with the best last.
+  It costs about 10–20 GPU minutes a shot, plus the eye on every key. It held S2.2's class dancers on seed 93's first
+  key and 92's last.
+- **No take passes yet** (the lead agent's review).
+  - desc2 93→92 and hairw 93→92 hold the class dancers. Both redraw the instructor's and lead6's places with the same
+    younger, differently-skinned people.
+  - The draft's pass of desc2 93→92 is overturned. A key that holds the class must also hold the background
+    characters: the instructor is a recurring character.
+- **Question 4:** lead4's hair pass is dropped. She stays as cast, a grey bob.
+- **Question 6:** the cameras' rule is taken as a second guard: a key mustn't see a dark-skinned or mixed-role dancer
+  only from behind.
+- **Next: a photographic reference per class dancer in view** (questions 5 and 7). It is the one model-side lever
+  left that binds a person rather than a pixel, the way the Follow's two references hold her.
+  1. One approved portrait per dancer (lead4, lead5, follow4, the instructor), made with FLUX.2 from their Blender
+     render and described as cast. It must pass the check and the eye: skin, sex, age and hair as cast, no real
+     person's likeness.
+  2. S2.2's keys with those portraits as references, beside the Follow's, with short descriptions and screened on 4
+     seeds.
+  3. The best pair to LTX, judged by the check and the eye, the instructor and the mixed roles included.
+  4. S6.3 the same, if S2.2 holds.
+  On the GPU now, yielding to round 26's renders. No Blender build.
+- **The portraits are working references, never on screen,** and are kept like the Follow's (decisions 35's s42).
+  They are generated people, checked for no resemblance to real dancers, and are guardrail-bound.

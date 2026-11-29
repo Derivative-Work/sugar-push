@@ -63,5 +63,143 @@
     "_what": "the per-person lever (skin_b.py ppkeys): each dark-skinned dancer in view redrawn in turn on a lever's keys by a masked FLUX.2 pass (their whole person, grown 9 px, feathered 6) at denoise, with a prompt naming only them",
     "denoise": 0.55,
     "prompt": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}. Real skin with pores and its own natural dark brown tone and highlights, real hair, real fabric, photographic light. {guardrails}"
+  },
+  "screen": {
+    "_what": "lead4's follow-up (decisions 74; scripts/m5/skin_screen.py): desc2's S2.2 keys on m5_skin_screen's seeds, as built ('desc2') and from source frames where lead4's hair is darkened in 2D ('hair', a stand-in for the cast's hair pass, decisions 70 question 11): her whole-person region less her skin (holes filled), within hair_radius head radii of her head and above hair_below radii under its middle, less the green shirt; its linear light scaled so its 90th percentile sits at hair_L90 L* (about lead5's black hair with its sheen), feathered feather_px. eye: the eye's verdict on each key, '<arm>_s<seed>': {first, last}",
+    "hair_radius": 1.9,
+    "hair_below": 0.9,
+    "hair_L90": 6.0,
+    "feather_px": 2,
+    "eye": {
+      "desc2_s86": {
+        "first": "lead4: an older Black person, short grey hair, green striped shirt, sex unclear; follow4 a Black woman; lead5's place: a white woman with a blonde bob",
+        "last": "lead4's place: a young Black man; follow4 a Black woman with lead4's grey hair",
+        "verdict": "fails: lead5 drawn white (first); lead4 a man, lane 4 a man leading a woman (last)"
+      },
+      "desc2_s87": {
+        "first": "lead4's place: a white man with a grey beard; the main couple's Lead drawn as a Black man in a green T-shirt",
+        "last": "lead4's place: a young Black man; the Lead a Black man",
+        "verdict": "fails: lead4 white and a man (first), a man (last); the Lead recast"
+      },
+      "desc2_s88": {
+        "first": "lead4's place: an older Black man with grey hair; lead5's place: a white man with grey hair; follow4 a Black woman",
+        "last": "lead4: an older Black woman with grey hair, leading; lead5's place a Black man",
+        "verdict": "fails: lead4 a man and lead5 white at the first key; the last key holds"
+      },
+      "desc2_s89": {
+        "first": "lead4's place: an older Black man with white hair; lead5 a Black man; follow4 a Black woman",
+        "last": "lead4's place: a young Black man; follow4 a Black woman with lead4's grey hair",
+        "verdict": "fails: lead4 a man at both keys; lane 4 a man leading a woman"
+      },
+      "hair_s86": {
+        "first": "as desc2's seed 86 (within 1-3 grey levels): lead4 an older Black person with grey hair, sex unclear; lead5's place a white woman",
+        "last": "as desc2's: a young Black man in lead4's place, her grey hair on follow4",
+        "verdict": "fails: lead5 white (first); lead4 a man, lane 4 a man leading a woman (last)"
+      },
+      "hair_s87": {
+        "first": "lead4's place: a young Black man with short dark hair (desc2's seed 87 drew a white man there); the main couple's Lead a Black man",
+        "last": "as desc2's: a young Black man in lead4's place; the Lead a Black man",
+        "verdict": "fails: lead4 a man at both keys; the Lead recast; her skin held"
+      },
+      "desc2_s90": {
+        "first": "the main couple's Lead drawn as a white woman with a grey bob (lead4's hair); lead4's place: a young Black man with curly hair; follow4 a Black woman; lead5 a Black man",
+        "last": "the Lead the same grey-bobbed woman; lead4's place a young Black man",
+        "verdict": "fails: lead4 a man at both keys; her bob put on the main Lead, recast as a woman"
+      },
+      "hairw_s86": {
+        "first": "lead4's place: a young Black man with short black hair; lead5's place a white woman with a blonde bob; follow4 a Black woman",
+        "last": "a young Black man in lead4's place, leading follow4 (dark hair now)",
+        "verdict": "fails: lead4 a man at both keys; lead5 white (first)"
+      },
+      "desc2_s91": {
+        "first": "the main couple's Lead redrawn in a green T-shirt with grey hair; lead4's place a young Black man; lead5's place a white woman with a blonde bob; follow4 a Black woman",
+        "last": "the Lead in the green T-shirt; lead4's place a Black man",
+        "verdict": "fails: lead4 a man at both keys; lead5 white (first); the Lead recast"
+      },
+      "hair_s88": {
+        "first": "as desc2's seed 88: lead4's place an older Black man with grey hair; lead5's place a white man with grey hair",
+        "last": "as desc2's: lead4 an older Black woman with grey hair, leading",
+        "verdict": "fails at the first key (lead4 a man, lead5 white); the last key holds"
+      },
+      "hairw_s87": {
+        "first": "the main couple's Lead drawn as a Black man in a black sweater; lead4's place a Black man in green",
+        "last": "the Lead the same; lead4's place a young Black man",
+        "verdict": "fails: lead4 a man at both keys; the Lead recast"
+      },
+      "desc2_s92": {
+        "first": "lead4's place: a young Black man in the green striped shirt; lead5's place: a Black woman with grey hair (lead4's hair on him); follow4 a Black woman",
+        "last": "lead4: an older Black woman with grey hair, leading",
+        "verdict": "fails at the first key (lead4 a man, lead5 a woman); the last key holds"
+      },
+      "hair_s89": {
+        "first": "as desc2's seed 89: lead4's place an older Black man with white hair",
+        "last": "as desc2's: a young Black man in lead4's place, her grey hair on follow4",
+        "verdict": "fails: lead4 a man at both keys; lane 4 a man leading a woman"
+      },
+      "hairw_s88": {
+        "first": "lead4: a Black woman with a black bob in the green striped shirt, in profile; lead5 a Black man; follow4 a Black woman",
+        "last": "lead4: a Black woman with a black bob, smiling, leading (her partner hidden behind the Lead); a woman in a mauve dress dances with a Black man at the right",
+        "verdict": "holds lead4 at both keys (skin, sex, hair); lane 4's follow not readable at the last key"
+      },
+      "desc2_s93": {
+        "first": "lead4: a Black woman with a grey bob in a green T-shirt, leading; lead5 a Black man; follow4 a Black woman",
+        "last": "lead4's place: an older Black man with grey hair in the green striped shirt",
+        "verdict": "fails at the last key (lead4 a man); the first key holds; nobody drawn white"
+      },
+      "hairw_s89": {
+        "first": "lead4's place: a Black man in green; follow4 a Black woman",
+        "last": "a young Black man in lead4's place, leading follow4",
+        "verdict": "fails: lead4 a man at both keys"
+      },
+      "hairw_s90": {
+        "first": "the main couple's Lead drawn with a black bob (lead4's hair); lead4's place a young Black man; follow4 a Black woman; lead5 a Black man",
+        "last": "lead4's place a young Black man",
+        "verdict": "fails: lead4 a man at both keys; her hair on the main Lead"
+      },
+      "hairw_s91": {
+        "first": "the main couple's Lead redrawn as a Black man in a green T-shirt; lead4's place a young Black man; a white woman with a blonde crop behind",
+        "last": "lead4's place a Black man",
+        "verdict": "fails: lead4 a man at both keys; the Lead recast"
+      },
+      "hairw_s92": {
+        "first": "lead4's place: a young Black man in the green striped shirt; a Black woman with short black hair in green to his right; a white woman with blonde hair behind",
+        "last": "lead4: a Black woman with a black bob in green, leading the woman in mauve (follow4)",
+        "verdict": "fails at the first key (lead4 a man); the last key holds lane 4"
+      },
+      "hairw_s93": {
+        "first": "lead4: a Black woman with a black bob in a green T-shirt, leading; lead5 a Black man; follow4 a Black woman",
+        "last": "lead4's place: a Black man in the green striped shirt",
+        "verdict": "fails at the last key (lead4 a man); the first key holds"
+      }
+    },
+    "crop": [
+      560,
+      0,
+      1280,
+      560
+    ],
+    "_crop": "the sheets' crop of each key and Blender frame (x0, y0, x1, y1): where lane 4 and lead5 dance in S2.2",
+    "hairw_lead4": "a Black woman of about fifty-five with dark brown skin and short black hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top",
+    "_arms": "desc2 (8 seeds), hair (the source's hair darkened, everything else unchanged; 4 seeds, 86-89: its keys came out within 1-3 grey levels of desc2's on the same seed), hairw (the darkened source and lead4 described with short black hair; 8 seeds, 86-93, the last four after the takes)",
+    "takes": {
+      "_what": "the best key pair of each arm to LTX (seed 94): hairw 88 (lead4 held at both keys), desc2 93 (her first key held, nobody drawn white), hair 88 (her last key held; the same picture as desc2's 88); then, after seed 88's keys were found to break the Follow's hold, a mixed pair in each of desc2 and hairw: seed 93's first key (lead4 held) with seed 92's last (lead4 held), both seeds keeping the Follow's hold",
+      "hairw": 88,
+      "desc2": 93,
+      "hair": 88,
+      "hairw_mixed": [
+        93,
+        92
+      ],
+      "desc2_mixed": [
+        93,
+        92
+      ]
+    },
+    "hold_eye": "the Follow's hold at the keys, by eye: both arms forward to the joined hands, as Blender, on every seed but 88, whose keys (all three arms) bend her near arm with the hand at her shoulder (first) and put her far hand in front of her chest (last)",
+    "take_eye": {
+      "hairw_k88": "lead4 a Black woman with a black bob in the green striped shirt through the take; follow4 a Black woman; lead5 a dark-skinned man, lit brighter (the check's 'lighter'); the Follow's hold bent and crossed at 521-525 and 613-625 as in seed 88's keys (the hand check's runs are real): fails the hand check",
+      "desc2_k93": "lead4 a woman with a grey bob seen from behind at 521-553 (her face unseen), then an older Black man with white hair from 593 (the last key's): lane 4 ends a man leading; follow4 and lead5 hold; the hand check agrees: fails on lane 4",
+      "hair_k88": "desc2's seed 88 keys: lead4 a man at the start, a woman at the end; lead5's place white at the start; the Follow's hold broken as in hairw_k88: fails"
+    }
   }
 }
