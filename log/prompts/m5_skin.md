@@ -2316,3 +2316,596 @@ A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. Sh
 ```
 A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
 ```
+
+# Reference per class dancer (decisions 77; scripts/m5/skin_refs.py)
+
+## Reference per class dancer: working portraits of lead4, lead5, follow4 and the instructor (seeds 95-97), S2.2's keys with them as references (98-101), the LTX take (102)
+
+## assets/gen/m5/skin/refs/lead4_s95_d60.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:05:51
+- who: "lead4"
+- denoise: 0.6
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead4_s95.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:06:29
+- who: "lead4"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead4_s95_d80.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:06:54
+- who: "lead4"
+- denoise: 0.8
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead5_s95.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:07:36
+- who: "lead5"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_lead5.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black man of about forty-five with dark brown skin and short black hair, wearing a dark green striped button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/follow4_s95.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:08:06
+- who: "follow4"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_follow4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about forty with dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/instructor_s95.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:08:37
+- who: "instructor"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_instructor.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of an East Asian woman of about sixty-five with light skin and short grey hair in a bob, wearing a dark grey shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead4_s96.png
+
+- job: m5skin3_portrait; seed 96; 2026-11-29T01:09:08
+- who: "lead4"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead5_s96.png
+
+- job: m5skin3_portrait; seed 96; 2026-11-29T01:09:39
+- who: "lead5"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_lead5.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black man of about forty-five with dark brown skin and short black hair, wearing a dark green striped button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/follow4_s96.png
+
+- job: m5skin3_portrait; seed 96; 2026-11-29T01:10:10
+- who: "follow4"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_follow4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about forty with dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/instructor_s96.png
+
+- job: m5skin3_portrait; seed 96; 2026-11-29T01:10:42
+- who: "instructor"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_instructor.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of an East Asian woman of about sixty-five with light skin and short grey hair in a bob, wearing a dark grey shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead4_s97.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:11:13
+- who: "lead4"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead5_s97.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:11:43
+- who: "lead5"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_lead5.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black man of about forty-five with dark brown skin and short black hair, wearing a dark green striped button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/follow4_s97.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:12:13
+- who: "follow4"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_follow4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about forty with dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/instructor_s97.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:12:46
+- who: "instructor"
+- denoise: 0.7
+- init: "renders/m5/skin/refs/src_instructor.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of an East Asian woman of about sixty-five with light skin and short grey hair in a bob, wearing a dark grey shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/follow4_s95_dk.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:14:36
+- who: "follow4"
+- denoise: 0.7
+- variant: "dk"
+- init: "renders/m5/skin/refs/src_follow4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about forty with deep dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead5_s95_dk.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:14:58
+- who: "lead5"
+- denoise: 0.7
+- variant: "dk"
+- init: "renders/m5/skin/refs/src_lead5.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black man of about forty-five with deep dark brown skin and short black hair, wearing a dark green striped button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/follow4_s97_dk.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:15:20
+- who: "follow4"
+- denoise: 0.7
+- variant: "dk"
+- init: "renders/m5/skin/refs/src_follow4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about forty with deep dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead5_s97_dk.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:15:42
+- who: "lead5"
+- denoise: 0.7
+- variant: "dk"
+- init: "renders/m5/skin/refs/src_lead5.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black man of about forty-five with deep dark brown skin and short black hair, wearing a dark green striped button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead4_s95_dk.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:16:18
+- who: "lead4"
+- denoise: 0.7
+- variant: "dk"
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with deep dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/lead4_s96_dk.png
+
+- job: m5skin3_portrait; seed 96; 2026-11-29T01:16:39
+- who: "lead4"
+- denoise: 0.7
+- variant: "dk"
+- init: "renders/m5/skin/refs/src_lead4.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of a Black woman of about fifty-five with deep dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/instructor_s95_d85.png
+
+- job: m5skin3_portrait; seed 95; 2026-11-29T01:17:16
+- who: "instructor"
+- denoise: 0.85
+- variant: ""
+- init: "renders/m5/skin/refs/src_instructor.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of an East Asian woman of about sixty-five with light skin and short grey hair in a bob, wearing a dark grey shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs/instructor_s97_d85.png
+
+- job: m5skin3_portrait; seed 97; 2026-11-29T01:17:41
+- who: "instructor"
+- denoise: 0.85
+- variant: ""
+- init: "renders/m5/skin/refs/src_instructor.png"
+- size: [832, 1088]
+
+```
+Head-and-shoulders portrait photograph of an East Asian woman of about sixty-five with light skin and short grey hair in a bob, wearing a dark grey shirt, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_first_s98.png
+
+- job: m5skin3_keys; seed 98; 2026-11-29T01:18:31
+- shot: "S2.2"
+- frame: 521
+- which: "first"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; an East Asian woman in her forties. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s98.png
+
+- job: m5skin3_keys; seed 98; 2026-11-29T01:20:41
+- shot: "S2.2"
+- frame: 593
+- which: "mid"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0593.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png", "instructor: instructor_s95_d85.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; the older woman with short grey hair at the right edge is the instructor, the woman in image 6; an East Asian woman in her forties; an East Asian man in his sixties with a black afro, in a lilac T-shirt. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s98.png
+
+- job: m5skin3_keys; seed 98; 2026-11-29T01:23:23
+- shot: "S2.2"
+- frame: 625
+- which: "last"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_first_s99.png
+
+- job: m5skin3_keys; seed 99; 2026-11-29T01:25:33
+- shot: "S2.2"
+- frame: 521
+- which: "first"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; an East Asian woman in her forties. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s99.png
+
+- job: m5skin3_keys; seed 99; 2026-11-29T01:27:43
+- shot: "S2.2"
+- frame: 593
+- which: "mid"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0593.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png", "instructor: instructor_s95_d85.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; the older woman with short grey hair at the right edge is the instructor, the woman in image 6; an East Asian woman in her forties; an East Asian man in his sixties with a black afro, in a lilac T-shirt. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s99.png
+
+- job: m5skin3_keys; seed 99; 2026-11-29T01:30:29
+- shot: "S2.2"
+- frame: 625
+- which: "last"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_first_s100.png
+
+- job: m5skin3_keys; seed 100; 2026-11-29T01:32:40
+- shot: "S2.2"
+- frame: 521
+- which: "first"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; an East Asian woman in her forties. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s100.png
+
+- job: m5skin3_keys; seed 100; 2026-11-29T01:34:49
+- shot: "S2.2"
+- frame: 593
+- which: "mid"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0593.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png", "instructor: instructor_s95_d85.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; the older woman with short grey hair at the right edge is the instructor, the woman in image 6; an East Asian woman in her forties; an East Asian man in his sixties with a black afro, in a lilac T-shirt. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s100.png
+
+- job: m5skin3_keys; seed 100; 2026-11-29T01:37:33
+- shot: "S2.2"
+- frame: 625
+- which: "last"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_first_s101.png
+
+- job: m5skin3_keys; seed 101; 2026-11-29T01:39:40
+- shot: "S2.2"
+- frame: 521
+- which: "first"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; an East Asian woman in her forties. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s101.png
+
+- job: m5skin3_keys; seed 101; 2026-11-29T01:41:48
+- shot: "S2.2"
+- frame: 593
+- which: "mid"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0593.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png", "instructor: instructor_s95_d85.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5; the older woman with short grey hair at the right edge is the instructor, the woman in image 6; an East Asian woman in her forties; an East Asian man in his sixties with a black afro, in a lilac T-shirt. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s101.png
+
+- job: m5skin3_keys; seed 101; 2026-11-29T01:44:30
+- shot: "S2.2"
+- frame: 625
+- which: "last"
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face", "lead4: lead4_s95_dk.png", "follow4: follow4_s97_dk.png", "lead5: lead5_s95_dk.png"]
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, other dancers of the class, each the same person in every frame: the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image 3; the woman in the mauve top is the woman in image 4; the man in the green striped shirt is the man in image 5. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m5/skin/shots/S2.2/b_refs_k98-98-101_s102.mp4
+
+- job: m5skin3_take; seed 102; 2026-11-29T01:47:31
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+- keys: {"first": "assets/gen/m5/skin/refs_keys/S2.2_first_s98.png", "mid": "assets/gen/m5/skin/refs_keys/S2.2_mid_s98.png", "last": "assets/gen/m5/skin/refs_keys/S2.2_last_s101.png"}
+- mid_frame: 593
+- mid_strength: 0.8
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m5/skin/shots/S2.2/b_refs_k98-0-101_s102.mp4
+
+- job: m5skin3_take; seed 102; 2026-11-29T01:48:20
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+- keys: {"first": "assets/gen/m5/skin/refs_keys/S2.2_first_s98.png", "last": "assets/gen/m5/skin/refs_keys/S2.2_last_s101.png"}
+- mid_frame: 593
+- mid_strength: 0.8
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s98_ppref70_0_lead4.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T01:49:02
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_last_s98.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_lead4_0625.png"
+- refs: ["lead4_s95_dk.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s98_ppref70_1_follow4.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T01:49:53
+- shot: "S2.2"
+- frame: 625
+- who: "follow4"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_last_s98_ppref70_0_lead4.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_follow4_0625.png"
+- refs: ["follow4_s97_dk.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_last_s98_ppref70.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T01:50:33
+- shot: "S2.2"
+- frame: 625
+- who: "lead5"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_last_s98_ppref70_1_follow4.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_lead5_0625.png"
+- refs: ["lead5_s95_dk.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70_0_lead4.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T01:54:02
+- shot: "S2.2"
+- frame: 593
+- who: "lead4"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_mid_s98.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_lead4_0593.png"
+- refs: ["lead4_s95_dk.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70_1_follow4.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T01:54:46
+- shot: "S2.2"
+- frame: 593
+- who: "follow4"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70_0_lead4.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_follow4_0593.png"
+- refs: ["follow4_s97_dk.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70_2_lead5.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T01:59:27
+- shot: "S2.2"
+- frame: 593
+- who: "lead5"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70_1_follow4.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_lead5_0593.png"
+- refs: ["lead5_s95_dk.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70.png
+
+- job: m5skin3_ppref; seed 98; 2026-11-29T02:02:41
+- shot: "S2.2"
+- frame: 593
+- who: "instructor"
+- denoise: 0.7
+- init: "assets/gen/m5/skin/refs_keys/S2.2_mid_s98_ppref70_2_lead5.png"
+- mask: "renders/m5/skin/shots/S2.2/masks/pp_instructor_0593.png"
+- refs: ["instructor_s95_d85.png"]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: the instructor, an East Asian woman of about sixty-five with short grey hair in a bob, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

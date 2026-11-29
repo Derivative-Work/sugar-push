@@ -28,5 +28,7 @@
   "m5_skin": [82, 83],
   "m5_skin_repeat": [84, 85],
   "_m5_skin_screen": "M5 skin, lead4's follow-up (decisions 74; scripts/m5/skin_screen.py): m5_skin_screen: desc2's first and last keys of S2.2 screened on 86-93 (each seed both keys, the same seeds for both arms: as built, and with lead4's hair darkened in the source frames); 94 the LTX take of each arm's best key pair, the same seed for both arms so only the keys move",
-  "m5_skin_screen": [86, 87, 88, 89, 90, 91, 92, 93, 94]
+  "m5_skin_screen": [86, 87, 88, 89, 90, 91, 92, 93, 94],
+  "_m5_skin_refs": "M5 skin, a photographic reference per class dancer (decisions 77; scripts/m5/skin_refs.py): m5_skin_refs: the portraits (95, 96, 97: each dancer on all three), S2.2's keys with the portraits as references (98-101: each seed every key; the probe's per-person passes on a key run on that key's seed), the LTX take of the best keys (102)",
+  "m5_skin_refs": [95, 96, 97, 98, 99, 100, 101, 102]
 }

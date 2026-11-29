@@ -303,3 +303,33 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - in both, the instructor's and lead6's places held younger, differently-skinned people (lead agent's review).
 - **S6.3's desc2 takes (83, 85), looked at again:** lead4 was drawn as an older man early on (83), and lane 4 as a man
   leading a grey-haired woman at the end (85).
+
+## 25. 2026-11-29 — M5: a photographic reference per class dancer, S2.2 (production log 70)
+
+- **FLUX.2 [dev], working portraits of four class dancers** (img2img from their own Blender render, described as
+  cast):
+  - "dark brown skin" drew the three dark-skinned dancers one band lighter than their skin textures (face L* 35–46
+    against 30–31); "deep dark brown skin" drew them at it;
+  - at denoise 0.7 it kept the frame's edge through the instructor (a hard vertical cut, or half of her); at 0.85 it
+    drew her whole;
+  - one of lead4's three portraits had a second woman in it.
+- **FLUX.2 [dev], S2.2's keys with those portraits as references (seeds 98–101):**
+  - drew lead4 (a Black woman leading a woman) as a man at 9 of 12 keys, mostly in lead5's striped shirt or as a
+    Black man with an afro;
+  - put lead4's grey hair on follow4 (drawn as an older light-skinned woman, 3 keys) or at lead5's place;
+  - drew lead5's place as someone else (a woman, a grey-haired person or a white man) at 9 of 12 keys;
+  - never drew the instructor (4 mid keys);
+  - drew lead6 (an East Asian man) as a woman at all 4 mid keys;
+  - drew the main couple's Lead (white, in his fifties) as a young Black man (seed 100, two keys) and as a man in his
+    thirties (99, 101).
+- **LTX-2.3 from the mixed keys (98's first and mid, 101's last; seed 102):**
+  - recast follow4 as a light-skinned young woman (565–573 with the mid key, 565–605 without);
+  - drew lead4 twice at 587–599 with the mid key;
+  - changed the Lead's age where the keys' Leads differ (around 581 with the mid key, by 533 without);
+  - didn't draw the instructor or lead6 as cast.
+- **FLUX.2 [dev], masked per-person passes with each dancer's own portrait (the probe, seed 98, 0.7):**
+  - redrew lead4 as cast at the last key, with a sequined skirt she doesn't wear;
+  - left lead5 a white man;
+  - at the mid key, turned lead5's place into a person in pink and didn't draw the instructor.
+- **Our prompts, not the generator:** desc and desc2 (production logs 66 and 69) asked for white people at four East
+  Asian dancers' places (follow5, follow6, lead6, the instructor). Corrected (decisions 78).

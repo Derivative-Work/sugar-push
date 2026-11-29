@@ -1798,3 +1798,35 @@ Production log 69; AI changes 24.
   On the GPU now, yielding to round 26's renders. No Blender build.
 - **The portraits are working references, never on screen,** and are kept like the Follow's (decisions 35's s42).
   They are generated people, checked for no resemblance to real dancers, and are guardrail-bound.
+
+## 78. 2026-11-29 — References in the keys don't hold the class; four East Asian dancers had been described as white; the screen with true descriptions next (agent, from production log 70; for M5)
+
+Production log 70; AI changes 25.
+- **A photographic reference per class dancer doesn't bind people to places.**
+  - FLUX.2 swaps the references among the places. lead4 is a man at 9 of 12 keys, lead5's place holds someone else
+    at 9 of 12, and the instructor is never drawn.
+  - The references also move the main couple's Lead (age, and on one seed his skin).
+  - The best mixed take recasts follow4 light-skinned for 0.3–1.3 s.
+  - The lever is dropped for keys.
+- **The portraits are kept** as the class dancers' working references, never on screen
+  (`assets/gen/m5/skin/refs/`), like the Follow's s42. The human sees `review/m5_skin3_portraits.jpg` for likeness.
+- **A correction to production logs 66 and 69 and decisions 74 and 77:**
+  - desc and desc2 described follow5, follow6, lead6 and the instructor as white. Their figures wear MakeHuman's Asian
+    skins. Every desc and desc2 key asked for white people at those places.
+  - The descriptions are corrected (`config/m5_skin.json` `people`; v1 and v2 kept with the takes made from them).
+  - From now on a description names what the figure is: its skin set, read from the figure's texture family, never
+    the check's two classes.
+  - Decisions 77's reversal of desc2 93→92 stands on consistency, but its "differently-skinned" is withdrawn: at those
+    places the take changes the people and their age, and no skin change is shown.
+  - The check's two classes can't see an East Asian dancer drawn white. The eye judges that, and the corrected
+    descriptions ask for the right person.
+- **Next: decisions 77's screen with the corrected descriptions, on S2.2 and S6.3.** It is the method route (b) would
+  use in production, and it decides whether screening is enough.
+  - First and last keys on 8 seeds per shot.
+  - Each key judged by the eye: every described dancer's skin, sex and role, the instructor where she's in frame, and
+    the main couple, the Lead's age included (question 5).
+  - The best pair to LTX, judged by the check, the hand check and the eye.
+  - Mid keys only where a recurring character enters mid-shot (question 4).
+  Levers (a), the per-person pass from Blender's frame, and (b), Blender's class composited back, wait for its result.
+- **The instructor** (question 3) is held where she is in frame and seen from the front. At S2.2's edge she is
+  whatever LTX draws, as an unnamed dancer would be.

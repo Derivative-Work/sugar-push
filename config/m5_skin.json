@@ -19,7 +19,7 @@
     }
   },
   "people": {
-    "_what": "the desc lever (desc2 on): each class dancer in view described as Blender shows them (skin, age, hair, clothes), placed by where they are in the frame; light-skinned dancers named white, so the whole floor's mix is said; lane 4's couple (a woman leading a woman) described as a couple. people_v1 kept for the first desc takes",
+    "_what": "the desc lever (desc2 on): each class dancer in view described as Blender shows them (skin, age, hair, clothes), placed by where they are in the frame; lane 4's couple (a woman leading a woman) described as a couple. Corrected after production log 69: follow5, follow6, lead6 and the instructor are East Asian in the figure library (their skins old/middleage_asian_*), not white. people_v1 and people_v2 kept for the takes made with them",
     "lead1": "a Black man of about thirty with dark brown skin and very short black hair",
     "lead4": "a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top",
     "lead5": "a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt",
@@ -27,11 +27,11 @@
     "follow1": "a Black woman in her forties with braided hair",
     "follow2": "a Black woman in her forties with braided hair",
     "follow4": "a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt",
-    "follow5": "a white woman with short light hair",
-    "follow6": "a white woman in her sixties",
+    "follow5": "an East Asian woman in her forties with short hair",
+    "follow6": "an East Asian woman in her late sixties",
     "lead0": "a white man",
-    "lead6": "a white man in his sixties",
-    "instructor": "the instructor, a white woman in her sixties"
+    "lead6": "an East Asian man in his sixties with a black afro, in a lilac T-shirt",
+    "instructor": "the instructor, an East Asian woman of about sixty-five with short grey hair in a bob"
   },
   "desc_template": "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: {list}. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened.",
   "desc_min_px": 120,
@@ -201,5 +201,138 @@
       "desc2_k93": "lead4 a woman with a grey bob seen from behind at 521-553 (her face unseen), then an older Black man with white hair from 593 (the last key's): lane 4 ends a man leading; follow4 and lead5 hold; the hand check agrees: fails on lane 4",
       "hair_k88": "desc2's seed 88 keys: lead4 a man at the start, a woman at the end; lead5's place white at the start; the Follow's hold broken as in hairw_k88: fails"
     }
+  },
+  "people_v2": {
+    "_what": "desc2's descriptions as run (production logs 66 and 69): they call follow5, follow6, lead6 and the instructor white; the figure library (blender/ep/make_figures.py's spec; their skins old/middleage_asian_*) has all four East Asian. Replaced by people",
+    "lead1": "a Black man of about thirty with dark brown skin and very short black hair",
+    "lead4": "a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top",
+    "lead5": "a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt",
+    "follow0": "a young Black woman of about twenty-five with dark brown skin and a short afro",
+    "follow1": "a Black woman in her forties with braided hair",
+    "follow2": "a Black woman in her forties with braided hair",
+    "follow4": "a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt",
+    "follow5": "a white woman with short light hair",
+    "follow6": "a white woman in her sixties",
+    "lead0": "a white man",
+    "lead6": "a white man in his sixties",
+    "instructor": "the instructor, a white woman in her sixties"
+  },
+  "refs": {
+    "_what": "a photographic reference per class dancer (decisions 77; scripts/m5/skin_refs.py): working portraits (never on screen, kept like the Follow's s42) made by FLUX.2 [dev] img2img from each dancer's own Blender render (who.<who>.frame in S2.2's build: their whole-person region on a warm-grey backdrop, their light scaled so their face sits at their skin texture's tone, head and chest), described as cast; then S2.2's keys with the picked portraits as references after the Follow's two, at 521, mid_frame (the instructor and lead6 are in view only mid-shot) and 625, the description cut to who is where (short, others, key_template)",
+    "size": [
+      832,
+      1088
+    ],
+    "width_hr": 6.0,
+    "above_hr": 2.4,
+    "backdrop": [
+      128,
+      122,
+      115
+    ],
+    "default_gain": 6.0,
+    "denoise": 0.7,
+    "portrait_prompt": "Head-and-shoulders portrait photograph of {person}, standing against a plain warm-grey studio backdrop, soft even light from the front, 85 mm lens, sharp focus on the face, true-to-life colour, natural skin with pores, unretouched. An ordinary, original, fictional person who does not resemble any celebrity, actor or known dancer. No other people, no jewellery. {guardrails}",
+    "who": {
+      "lead4": {
+        "frame": 625,
+        "phrase": "a Black woman of about fifty-five with dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt",
+        "phrase_dk": "a Black woman of about fifty-five with deep dark brown skin and short grey hair in a bob, wearing a dark green button-up shirt"
+      },
+      "lead5": {
+        "frame": 573,
+        "phrase": "a Black man of about forty-five with dark brown skin and short black hair, wearing a dark green striped button-up shirt",
+        "phrase_dk": "a Black man of about forty-five with deep dark brown skin and short black hair, wearing a dark green striped button-up shirt"
+      },
+      "follow4": {
+        "frame": 589,
+        "phrase": "a Black woman of about forty with dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top",
+        "phrase_dk": "a Black woman of about forty with deep dark brown skin and dark hair pulled back in a ponytail, wearing a mauve top"
+      },
+      "instructor": {
+        "frame": 581,
+        "phrase": "an East Asian woman of about sixty-five with light skin and short grey hair in a bob, wearing a dark grey shirt"
+      }
+    },
+    "in_view_px": 120,
+    "ref_order": [
+      "lead4",
+      "follow4",
+      "lead5",
+      "instructor"
+    ],
+    "short": {
+      "lead4": "the woman in the dark green shirt, who leads the woman in the mauve top, is the woman in image {n}",
+      "follow4": "the woman in the mauve top is the woman in image {n}",
+      "lead5": "the man in the green striped shirt is the man in image {n}",
+      "instructor": "the older woman with short grey hair at the right edge is the instructor, the woman in image {n}"
+    },
+    "others": {
+      "lead6": "an East Asian man in his sixties with a black afro, in a lilac T-shirt",
+      "follow5": "an East Asian woman in her forties",
+      "follow6": "an East Asian woman in her late sixties"
+    },
+    "key_template": "Behind them, other dancers of the class, each the same person in every frame: {list}. Each person shown in images 3 and on keeps their own face, skin tone, age, sex and hair.",
+    "mid_frame": 593,
+    "mid_strength": 0.8,
+    "crop": [
+      560,
+      0,
+      1280,
+      560
+    ],
+    "eye": {
+      "lead4_s95": "a Black woman of about 55, grey bob, dark green shirt; one band light (L* 35, ITA -26)",
+      "lead4_s95_d60": "as s95, the source's pose kept closer; lighter (L* 42)",
+      "lead4_s95_d80": "a standard frontal portrait, her pose lost",
+      "lead4_s96": "as cast; her lower body fades out",
+      "lead4_s97": "no: a second woman in the portrait",
+      "lead4_s95_dk": "as cast: a Black woman of about 55, grey bob, dark green shirt, at her skin's tone (L* 27, ITA -43). Picked",
+      "lead4_s96_dk": "as cast; her lower body fades out",
+      "lead5_s95": "a Black man of about 45, short black hair, green striped shirt; one band light",
+      "lead5_s96": "frontal, reads older (about 55); one band light",
+      "lead5_s97": "as cast in profile; lighter",
+      "lead5_s95_dk": "as cast: a Black man of about 45, short black hair, green striped shirt, at his skin's tone (L* 31, ITA -41). Picked",
+      "lead5_s97_dk": "as cast, frontal",
+      "follow4_s95": "a Black woman of about 40 in profile, ponytail, mauve top; one band light (L* 44)",
+      "follow4_s96": "frontal, reads older; one band light",
+      "follow4_s97": "as cast; one band light",
+      "follow4_s95_dk": "as cast, in profile (L* 35, ITA -26)",
+      "follow4_s97_dk": "as cast: a Black woman of about 40, ponytail, mauve top, her face toward the camera (L* 34, ITA -28). Picked",
+      "instructor_s95": "an East Asian woman of about 65, grey bob, grey top; a hard vertical edge where her source was cut by the frame",
+      "instructor_s96": "as s95, cut; darker (L* 59)",
+      "instructor_s97": "no: drawn only up to the frame's edge, cut down the middle",
+      "instructor_s95_d85": "as cast: an East Asian woman of about 65, grey bob, dark grey T-shirt, whole (L* 71, ITA +38; her texture 66, +30). Picked",
+      "instructor_s97_d85": "as cast, whole"
+    },
+    "pick": {
+      "lead4": "lead4_s95_dk.png",
+      "lead5": "lead5_s95_dk.png",
+      "follow4": "follow4_s97_dk.png",
+      "instructor": "instructor_s95_d85.png"
+    },
+    "keys_eye": {
+      "first_s98": "holds lane 4 and lead5: lead4 a Black woman with a grey bob in green, follow4 a Black woman with a ponytail in mauve, lead5 a Black man in the striped shirt (follow4 +1.5 st, under the bar)",
+      "mid_s98": "lead4 an older Black woman with long white hair in a green plaid shirt (held but for the bob), follow4 as cast; lead5 a Black man in a lilac shirt (lead6's shirt); lead6 a light-skinned woman with red hair; the instructor not drawn (a figure in purple)",
+      "last_s98": "no: lead4 a young Black person with a black afro (reads as a man); lead5 a white man with a beard",
+      "s98": "the best first and the best mid; the last fails. The Lead a man in his fifties at all three",
+      "first_s99": "no: lead4 a young Black man in the striped shirt; follow4 an older light-skinned woman with a grey bob (lead4's hair); lead5 a Black woman in mauve",
+      "mid_s99": "no: lead4 a Black man with an afro in the striped shirt; lead4's grey hair on a woman behind follow4; lead6 a light-skinned woman in pink; the instructor not drawn",
+      "last_s99": "no: lead4 a young Black person with short black hair (reads as a man)",
+      "s99": "fails at every key. The Lead younger (thirties)",
+      "first_s100": "no: lead4 a Black man in the striped shirt; follow4 an older light-skinned woman with grey hair; lead5 a person in a beige shirt",
+      "mid_s100": "no: lead4 a Black man with an afro; lead5's place a grey-haired person in the striped shirt; lead6 a dark-skinned person in pink; the instructor not drawn",
+      "last_s100": "no: lead4 a young Black man in the striped shirt; a grey-haired woman in green at lead5's place",
+      "s100": "fails at every key; the Lead drawn as a young Black man at the first and last keys (the main couple not held)",
+      "first_s101": "no: lead4 a Black man in the striped shirt; lead5's place a Black woman in green",
+      "mid_s101": "no: lead4 a Black man in a bold striped shirt; follow4 an older light-skinned woman with white hair; lead6 a woman in red; the instructor not drawn",
+      "last_s101": "holds lead4: a Black woman of about 55 with grey hair in a green (striped) shirt; lead5 lost (a lighter grey-haired woman in mauve where he stands)",
+      "s101": "the best last; first and mid fail. The Lead younger (thirties); a red light from the room just behind his temple at the last key"
+    },
+    "_dk": "phrase_dk: 'deep dark brown skin' where 'dark brown skin' drew the dark-skinned dancers one band lighter than their skin textures (face L* 35-46, ITA -6 to -26 against L* 30-31, ITA -45; the instructor's light skin came out at her texture's tone in the same light)",
+    "_pick": "by the measure (face L* and ITA from the portrait's own face landmarks against the cast's skin texture) and the eye: skin, sex, age and hair as cast, a whole person on a plain backdrop, no text, no logos, no likeness of a real person seen",
+    "pp_denoise": 0.7,
+    "pp_prompt": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. {guardrails}",
+    "_keys_eye": "judged as in production log 69: every described dancer's skin, sex, role and hair; the instructor; lead6; the main couple (the Follow held at every key; the Lead varies by seed, below)"
   }
 }
