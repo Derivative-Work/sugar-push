@@ -368,3 +368,30 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - It kept the keys' Black man at lead4's place throughout, leading the grey-haired woman at follow5's.
   - It kept an older Black woman at lead5's place at the start.
   - It turned lead3's head away from the camera where Blender faces it (1472–1504).
+
+## 27. 2026-11-29 — M5: lever (a), the per-person pass, S2.2 and S6.3 (production log 73)
+
+- **FLUX.2 [dev], masked passes on lead4 with her portrait as the only reference (seed 112), the full key:**
+  - At 0.85 it erased her at 10 of 14 passes, painting the room, a wall or a small far-off figure in her place, and
+    drew her from behind at the other 4 (S2.2's last keys).
+  - At 0.75 it kept the key's white woman (S2.2 first 105), kept a man or erased her (S6.3), drew her from behind in
+    new clothes (S2.2 last 106), and drew her as cast but in a navy vest over plaid (S2.2 last 104).
+  - It drew small, young-reading figures in her place at 6 passes.
+- **The same on a crop upscaled to about 1 MP:**
+  - At 0.85 it erased her or left a floating arm at 10 of 14 passes, three of them with a small young-reading figure.
+    It drew a small young-reading figure in her place at 1, a man at 1, and her look as cast but at the wrong height
+    or pose at 2.
+  - At 0.75 it drew her as cast in her green shirt at 5 of 6 S2.2 passes, and drew a Black man in her place at all
+    8 S6.3 passes.
+- **FLUX.2 [dev], a masked pass on the Lead's head and shoulders (no reference):**
+  - At 0.75: a white man of about fifty with curly dark hair, in profile.
+  - At 0.85: his head turned to the camera (full), or a small man inside his outline (crop).
+- **LTX-2.3, S2.2 take 1 (106 → 104 fixed):**
+  - Kept lead4 a woman leading follow4 throughout.
+  - Changed her shirt from green to a navy vest over plaid at about 569–581.
+  - Changed the Lead's hair from grey to brown between the keys.
+- **LTX-2.3, S2.2 take 2 (106 → 106 fixed):**
+  - Kept lead4 a woman in her green shirt leading follow4 throughout.
+  - Drew lead5 younger, without glasses and lighter (medium brown) at 541–573, and as an older grey-haired man from
+    about 605.
+  - Turned the Lead's head further from the camera than Blender at 609–625.

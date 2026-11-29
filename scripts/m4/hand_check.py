@@ -93,7 +93,8 @@ TAKES = [
 TAKES += [(f"m5skin_{p.parent.name}_{p.stem}", p.parent.name, p, f"../m5/skin/shots/{p.parent.name}")
           for p in sorted([*(ROOT / "renders" / "m5" / "skin" / "shots").glob("*/b_*_s[89][345].mp4"),
                            *(ROOT / "renders" / "m5" / "skin" / "shots").glob("*/b_refs_*_s102.mp4"),
-                           *(ROOT / "renders" / "m5" / "skin" / "shots").glob("*/b_screen3_*_s111.mp4")])]
+                           *(ROOT / "renders" / "m5" / "skin" / "shots").glob("*/b_screen3_*_s111.mp4"),
+                           *(ROOT / "renders" / "m5" / "skin" / "shots").glob("*/b_pp_*_s114.mp4")])]
 SKIPPED = "route (c) takes (plain image-to-video: no rig behind them) and dial v2's 2026 chained take (image-to-video " \
           "from the 2025 take's last frame, no guide); dial v2's 2015 is v1's take"
 

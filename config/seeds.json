@@ -32,5 +32,7 @@
   "_m5_skin_refs": "M5 skin, a photographic reference per class dancer (decisions 77; scripts/m5/skin_refs.py): m5_skin_refs: the portraits (95, 96, 97: each dancer on all three), S2.2's keys with the portraits as references (98-101: each seed every key; the probe's per-person passes on a key run on that key's seed), the LTX take of the best keys (102)",
   "m5_skin_refs": [95, 96, 97, 98, 99, 100, 101, 102],
   "_m5_skin_screen3": "M5 skin, the screen with true descriptions (decisions 78; scripts/m5/skin_screen3.py): m5_skin_screen3: the first and last keys of S2.2 and S6.3 with the corrected descriptions (people v3; S6.3's partners after rotation 1) on 103-110 (each seed every key of both shots); 111 the LTX take of each shot's best pair",
-  "m5_skin_screen3": [103, 104, 105, 106, 107, 108, 109, 110, 111]
+  "m5_skin_screen3": [103, 104, 105, 106, 107, 108, 109, 110, 111],
+  "_m5_skin_pp": "M5 skin, lever (a): the per-person pass on the screen's keys (decisions 80; scripts/m5/skin_pp.py): m5_skin_pp: 112 and 113 the masked FLUX.2 passes (every key, denoise and prompt variant on both), 114 the LTX take of each shot's best fixed pair",
+  "m5_skin_pp": [112, 113, 114]
 }

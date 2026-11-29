@@ -1881,3 +1881,33 @@ Production log 72; AI changes 26.
   - or another generator.
 - **Questions 4–6:** the Lead's own reference waits for route (b)'s stage. lead6 at S2.2's edge is unnamed. The eye
   screens for children.
+
+## 81. 2026-11-29 — Lever (a) holds a woman who leads where she's big enough; small figures go to the human (question 19) (agent, from production log 73; for M5)
+
+Production log 73; AI changes 27.
+- **The per-person pass on a crop is taken for figures big enough:**
+  - the dancer's region grown to the person the key drew there;
+  - a crop around her upscaled to about 1 MP, at 0.75, with her portrait as the only reference and a prompt that
+    names her alone;
+  - pasted back through the feathered mask.
+  It held lead4 at 5 of 6 passes in S2.2 (head radius about 45 px), and LTX kept her a woman leading through a take.
+  The full-frame arm and 0.85 are dropped: 0.85 erases her. A pass must show a person drawn inside its mask.
+- **Route (b) for a class shot is, from M5's route (b) stage:**
+  1. short true descriptions of the dancers whose faces are seen;
+  2. first and last keys screened over seeds;
+  3. the crop pass on any mixed-role or dark-skinned dancer the best keys still get wrong;
+  4. two or three LTX seeds screened;
+  5. the skin check, the hand check and the eye on every dancer, children included.
+  It costs about 30–60 GPU minutes a shot with the class in view, and the eye on every key and take.
+- **LTX recolours a dancer both keys hold** (take 2's lead5: younger and lighter at 541–573, +2.06 stops). So the take's
+  seed is screened too. If seeds don't fix it, the dancer's keys get a pass. The tone restore is never used on a
+  recast.
+- **Small figures, question 19 to the human.** Where a woman who leads, or a dark-skinned dancer, is small and dim in
+  frame (S6.3's lead4, head radius 31 px), no lever holds her: 0 of 32 passes, erased at 18, a man at 11. The choices:
+  - **(a) hold her close to the Blender render** in the keys, as decisions 74's hold40 did. She keeps who she is; at
+    that size she looks a little rendered. **Recommended.**
+  - **(b) the cameras keep mixed-role couples and dark-skinned dancers out of small, dim places** in route (b)'s shots:
+    near enough to fix, or out of frame.
+  - **(c) change her look** to cues the model keeps as a woman: a change to the cast.
+  - **(d) accept what the model draws** for small background figures. The bias would then show on screen.
+- **A short hand-check run** is judged by eye each time.

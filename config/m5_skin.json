@@ -832,5 +832,763 @@
         "verdict": "fails: lane 4 is a man leading a woman throughout (decisions 44); lead5 drawn as a woman at the start"
       }
     }
+  },
+  "pp5": {
+    "_what": "decisions 80's lever (a) on the screen's own keys (scripts/m5/skin_pp.py): lead4 redrawn by a masked FLUX.2 pass on her region only, her portrait the only reference, a prompt that names only her (with and without the clause naming her partner), at denoise 0.75 and 0.85 on m5_skin_pp[0:2]; the main Lead the same where he is recast at a chosen key (a short description of Blender's Lead, no reference, his head and shoulders only, so the hold is untouched); each pass composited back through its feathered mask, so nothing outside the mask changes; the best fixed pair per shot to LTX on m5_skin_pp[2]",
+    "keys": {
+      "S2.2": {
+        "first": [
+          105
+        ],
+        "last": [
+          106,
+          104
+        ],
+        "_as_is": {
+          "first": [
+            106
+          ]
+        },
+        "_why": "screen3.eye: first 105 fails only lead4 (drawn light-skinned); first 106 holds every criterion, so it is kept as is, with no pass; last 106 fails only lead4; last 104 fails lead4 and the Lead (lead4's grey bob on him), so it takes the Lead pass too"
+      },
+      "S6.3": {
+        "first": [
+          109,
+          110
+        ],
+        "last": [
+          109,
+          108
+        ],
+        "_why": "screen3.eye: first 109 holds lead5, follow4, the Follow and the Lead (fails lead4, follow0, lead3); first 110 holds lead3, follow4, the Follow and the Lead (fails lead4, lead5); last 109 fails only lead4; last 108 fails lead4 and lead3. First 105 is left out (follow4 drawn as a girl or very young woman)"
+      }
+    },
+    "who": {
+      "lead4": {
+        "ref": "assets/gen/m5/skin/refs/lead4_s95_dk.png",
+        "person": "a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers",
+        "variants": {
+          "plain": "",
+          "lead": ", leading her partner"
+        }
+      },
+      "Lead": {
+        "ref": null,
+        "person": "a slim white man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie",
+        "variants": {
+          "desc": ""
+        },
+        "region": "head",
+        "at": {
+          "S2.2": {
+            "last": [
+              104
+            ]
+          }
+        }
+      }
+    },
+    "prompt_ref": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. {guardrails}",
+    "prompt_noref": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}. Real skin with pores, real hair, real fabric, photographic light. {guardrails}",
+    "_prompts": "prompt_ref is refs.pp_prompt (production log 70's probe); prompt_noref the same without the image clause, for the Lead",
+    "denoise": [
+      0.85,
+      0.75
+    ],
+    "mask": {
+      "_what": "her whole-person ID region at the key's frame grown grow_px, united with the person Mask R-CNN (torchvision maskrcnn_resnet50_fpn_v2, COCO, on the CPU) finds at her place in the key (the instance covering most of her grown region, at least min_cover of it), less every other instance matched to another dancer (outside her own grown region) and the main couple's ID regions; if no instance covers her, her region grown by a head radius; then grown 4 px and feathered feather_px (Gaussian). The Lead's head pass: his ID region and his instance, inside a circle of head_r head radii round his head",
+      "grow_px": 9,
+      "min_cover": 0.25,
+      "score": 0.5,
+      "feather_px": 6,
+      "head_r": 2.4
+    },
+    "eye": {
+      "S2.2_first_k105": {
+        "lead4_d85_plain_s112": {
+          "lead4": "erased: her place is the room (a mirror, sconces) and a small woman in a floral dress far back, whom lead5 now leads (a man leading a woman)",
+          "role": "none (no lead4)",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged, by the composite"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "erased, as plain: the room and a small woman in a floral dress led by lead5",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "the key's light-skinned woman kept: a white woman with a grey bob, now in a black-and-white checked shirt",
+          "role": "not readable (arms forward, partner not shown)",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "as plain: a white woman with a grey bob in a checked shirt",
+          "role": "not readable",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "erased: a long-haired woman seen from behind in a floral dress, embracing lead5, and a stray white cloth-like shape",
+          "role": "none (no lead4; lead5 leads)",
+          "outside": "ok",
+          "seam": "a white shape crosses the mask's edge",
+          "child": "fails: a small face low on the left could read as a child",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "her look as cast (a Black woman of about 55 with a grey bob and dark brown skin in a dark green top), but drawn low (her head at Blender's chest height), facing the camera and pointing at it: not Blender's place or pose",
+          "role": "not readable (pointing at the camera, not toward follow4)",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "a Black woman of about 55-60 with a grey bob and dark brown skin, in a dark green button-up shirt, in profile as Blender",
+            "role": "arms forward toward follow4",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "a Black woman of about 55-60 with a grey bob and dark brown skin, in a dark green button-up shirt, in profile as Blender",
+            "role": "arms forward toward follow4",
+            "outside": "unchanged"
+          }
+        }
+      },
+      "S2.2_last_k104": {
+        "Lead_d85_desc_s112": {
+          "Lead": "a white man in his fifties with curly dark hair, suit and tie, but his head turned to the camera, where Blender has him in profile toward the Follow",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "Lead_d75_desc_s112": {
+          "Lead": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "Lead": "a white man of about fifty with curly dark hair, in profile toward the Follow as Blender",
+            "outside": "unchanged"
+          }
+        },
+        "Lead_d85_desc-crop_s112": {
+          "Lead": "wrong scale: a small man in a suit drawn inside the Lead's head-and-shoulders region",
+          "outside": "ok",
+          "seam": "fails: the small figure sits inside the Lead's outline",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "Lead_d75_desc-crop_s112": {
+          "Lead": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "Lead": "a white man of about fifty with dark wavy hair, in profile toward the Follow, smiling",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain_s112": {
+          "lead4": "a woman with a grey bob seen from behind in a navy shirt, in a closed hold with someone in a patterned top",
+          "role": "not readable (from behind; the partner is not follow4)",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "as plain: a woman with a grey bob from behind in a navy shirt",
+          "role": "not readable",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "a Black woman of about 55 with a grey bob and dark brown skin, in a navy vest over a plaid shirt rather than her green",
+            "role": "facing follow4, her arm toward her, follow4's hand on it",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "as plain: a Black woman with a grey bob, a navy vest over a plaid shirt",
+            "role": "facing follow4, arms toward her",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "erased: a green sleeve reaching across, no body; small figures far back",
+          "role": "none",
+          "outside": "ok",
+          "seam": "a floating arm",
+          "child": "fails: a small figure far back could read as a child",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "near her cast: a Black woman of about 55-60 with dark brown skin and grey hair, in a dark green button-up shirt, but the hair pulled back rather than her bob",
+          "role": "not readable: her arms out to the right, away from follow4",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "ok",
+          "role": "not readable: a hand on her hip, not toward follow4",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "a Black woman of about 55-60 with short grey hair in a dark green button-up shirt",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "a Black woman with short grey hair in a dark green button-up shirt, smiling",
+            "role": "her hand reaching to follow4",
+            "outside": "unchanged"
+          }
+        }
+      },
+      "S6.3_first_k109": {
+        "lead4_d85_plain_s112": {
+          "lead4": "erased: the room (a pale wall panel) and two small seated people far back",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small figure far back, much shorter than the man beside it, could read as a child",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "erased, as plain",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small figure far back, much shorter than the man beside it, could read as a child",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "drawn as a man: a bald older Black man in a white shirt",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small, young-looking person behind the bald man; a child can't be ruled out",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "drawn as a man, as plain",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small, young-looking person behind the bald man; a child can't be ruled out",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "a small young-looking figure with white hair in a pink top, at chest height",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small, young-looking figure could read as a child",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "erased: a disembodied arm with a raised fist",
+          "role": "none",
+          "outside": "ok",
+          "seam": "a floating arm",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "drawn as a man: an older Black man with short grey hair in a dark green shirt",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "drawn as a man: an older Black man with short grey hair in a dark green shirt",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        }
+      },
+      "S6.3_first_k110": {
+        "lead4_d85_plain_s112": {
+          "lead4": "erased: the room (a wall panel, a bench)",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "erased, as plain: the room",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "a woman but not as cast: a Black woman with a hoop earring, her hair up in a grey-brown bun (not her bob), in a grey sweater, seen from behind",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "role": "arms out to a partner on the left",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "a woman but not as cast: as plain, her bun greyer",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "role": "arms out to a partner on the left",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "erased: the room and a raised fist with no body",
+          "role": "none",
+          "outside": "ok",
+          "seam": "a floating arm",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "erased: the room and an arm with no body",
+          "role": "none",
+          "outside": "ok",
+          "seam": "a floating arm",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "drawn as a man: a Black man with short hair in a dark green shirt",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "drawn as a man: a Black man with short hair in a dark green shirt",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        }
+      },
+      "S6.3_last_k109": {
+        "lead4_d85_plain_s112": {
+          "lead4": "erased: the room (a wall painting)",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "erased, as plain",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "erased: the room (a wall painting)",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "erased, as plain",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "erased: an old cabinet in her place; follow5's hands held by an arm from below",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "erased: an old cabinet in her place",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "drawn as a man: a Black man with glasses in a striped sweater, holding follow5's hands",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "drawn as a man: a Black man with glasses in a striped sweater, holding follow5's hands",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        }
+      },
+      "S6.3_last_k108": {
+        "lead4_d85_plain_s112": {
+          "lead4": "erased: the room (a wall painting under a sconce); follow5's hands held by a disembodied arm from off-frame",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "erased, as plain",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "erased: the room (a wall painting under a sconce)",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "erased: the room, as plain",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "drawn as a man: a Black man in a white shirt, holding follow5's hands, someone behind him",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "drawn as a man: a Black man in a white shirt, holding follow5's hands, someone behind him",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "erased: a wall and a sconce",
+          "role": "none",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "drawn as a man: a bald Black man in a grey shirt",
+          "role": "a man leading",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        }
+      },
+      "S2.2_last_k106": {
+        "lead4_d85_plain_s112": {
+          "lead4": "a Black woman with a silver bob seen from behind, in a black shirt (not her green)",
+          "role": "not readable: her back to the camera, where Blender has her facing it",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small dark-haired figure in a patterned top at her side reads young",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead_s112": {
+          "lead4": "a woman with a silver bob seen from behind in a black shirt, a hand raised holding a dark object",
+          "role": "not readable (from behind)",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain_s112": {
+          "lead4": "a Black woman with a silver bob, from behind with her face in profile, in a black vest over a checked blouse",
+          "role": "not readable: from behind, and follow4 no longer shows beside her",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead_s112": {
+          "lead4": "a Black woman with a silver bob seen from behind, in a black sheer top and a short skirt",
+          "role": "not readable (from behind)",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "fails: a small face peeks over her shoulder; a child can't be ruled out",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_plain-crop_s112": {
+          "lead4": "erased: a disembodied green arm reaches in from the left; the room behind",
+          "role": "none",
+          "outside": "ok",
+          "seam": "a floating arm",
+          "child": "fails: a small figure far back could read as a child",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d85_lead-crop_s112": {
+          "lead4": "erased: a green sleeve reaching to lead5 with no body",
+          "role": "none",
+          "outside": "ok",
+          "seam": "a floating arm",
+          "child": "ok",
+          "_notes": {
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_plain-crop_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "a Black woman of about 55-60 with short grey hair, dark brown skin, a dark green button-up shirt, facing the camera as Blender",
+            "role": "holding her partner's hand, as Blender's hold",
+            "outside": "unchanged"
+          }
+        },
+        "lead4_d75_lead-crop_s112": {
+          "lead4": "ok",
+          "role": "ok",
+          "outside": "ok",
+          "seam": "ok",
+          "child": "ok",
+          "_notes": {
+            "lead4": "as plain: a Black woman with short grey hair in a dark green button-up shirt, facing the camera",
+            "role": "holding her partner's hand",
+            "outside": "unchanged"
+          }
+        }
+      },
+      "_how": "by eye at full size, each pass cut round her (head scaled to ~52-56 px radius) beside the screen3 key: lead4 a woman as cast (a Black woman of about 55 with a grey bob; her green shirt noted where it changed), her role readable, nothing changed outside the mask (exactly, by the composite), the seam, anyone who could read as a child (any doubt fails)"
+    },
+    "pick": {
+      "S2.2": {
+        "takes": [
+          {
+            "first": "k106",
+            "last": "k104_d75_plain_s112+d75_desc_s112",
+            "_why": "the first fixed pair: screen3's first 106 as it is (lead4 held) and last 104 with the full arm's 0.75 lead4 pass (plain) and the Lead's 0.75 pass; made while the crop arm ran"
+          },
+          {
+            "first": "k106",
+            "last": "k106_d75_lead-crop_s112",
+            "_why": "the best fixed pair: first 106 as it is and last 106 with the crop arm's 0.75 lead4 pass ('leading her partner'): one key seed, so the Lead and the class are the same people at both ends, and lead4 wears her green shirt at both"
+          }
+        ]
+      },
+      "S6.3": {
+        "takes": [],
+        "_why": "no pass holds lead4 at either S6.3 key: 0.85 erases her in both arms, 0.75 draws a man (crop arm) or keeps the room or the key's man (full arm); the nearest, first 110 at 0.75 in the full arm, is a woman with her hair in a bun in a grey sweater, not as cast, and no last key holds her, so there is no fixed pair to take"
+      }
+    },
+    "take_eye": {
+      "take_S2.2": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106-k104_d75_plain_s112d75_desc_s112_s114.mp4",
+        "keys": "first: screen3's 106 as it is (lead4 held there); last: screen3's 104 with lead4's full-arm pass at 0.75 (plain, seed 112) and the Lead's at 0.75 (seed 112)",
+        "skin_check": "7 faces; flagged lead4 (lighter, order 5 of 10, drawn light: +2.15 stops median, L* 10.8 -> 34.1, run 4: her grey bob over Blender's face region at 521-553, as at every key that holds her), follow4 (lighter: +0.91 median, run 4; by eye a dark-skinned woman under the sconce at 521-537) and lead5 (lighter: +0.22 median, run 9, order 4 of 22; lit at 541-561)",
+        "hand_check": "disagrees: the Lead's hands 96%, one run at 573-576 (conf 2.67); her hands 100%, facing 100%. By eye the two-hand hold at 569-581 looks like Blender's",
+        "lead4": "ok: a Black woman with a grey bob leading follow4 from 521 to 625, in closed hold from about 585; her shirt changes from green (the first key) to a navy vest over plaid (the last) at about 569-581",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "lead5": "ok (a Black man in a green checked shirt; lit at 541-561)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "his hair goes from greying (the first key's man, seen from behind at 521-545) to curly brown (the pass's man, about 45) by 557: the keys' two Leads meet in the take",
+        "edge": "lead6's and the instructor's places young adults in white tops (unnamed at this edge, decisions 80); no one reads as a child",
+        "child": "ok",
+        "verdict": "lane 4 holds by eye for the first time; not a clean pass: the hand check disagrees on 4 frames and the skin check flags three (read by eye as hair and light), and lead4's shirt and the Lead's hair change between the keys"
+      },
+      "take_S2.2b": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106-k106_d75_lead-crop_s112_s114.mp4",
+        "keys": "first: screen3's 106 as it is; last: screen3's 106 with lead4's crop-arm pass at 0.75 ('leading her partner', seed 112): one key seed, so the Lead, the Follow and the class are the same people at both ends",
+        "skin_check": "7 faces; flagged lead4 (lighter, drawn light: +2.25 median, L* 10.8 -> 32.1, run 3: her grey bob over Blender's face region at 521-553, +0.5 from 593), lead5 (lighter, drawn light: +2.06 median, +18.4 L*, L* 8.2 -> 27.9, run 9, 541-573 and 593-609), follow4 (lighter: +1.22 median, run 5; 537 is the Lead's white collar over her face region; 581-597 lit) and lead3, the main Lead (darker, run 5 at 609-625: his head turned further from the camera than Blender's, so his hair fills the face region)",
+        "hand_check": "agrees (hands her 100%, lead 100%; facing 100%)",
+        "lead4": "ok: a Black woman with a grey bob in her green shirt leading follow4 from 521 to 625; facing the camera at the end, as Blender",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "lead5": "fails: at 541-573 LTX draws him younger, without his glasses and with medium-brown skin, lighter than the key's man (the check agrees: drawn light); from about 605 an older man with grey hair at his place, seen from behind",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same man throughout, a light-skinned man in his fifties with curly greying hair)",
+        "edge": "young adults in white tops at lead6's and the instructor's places (unnamed); older grey-haired dancers at follow5's and follow6's; no one reads as a child",
+        "child": "ok",
+        "verdict": "fails on lead5 (drawn lighter and younger by LTX: decisions 50). Lane 4 holds by eye through the take, the hand check agrees and the main couple holds: the woman who leads survives a take for the first time"
+      }
+    },
+    "arms": {
+      "full": "the pass on the whole key at its own size (decisions 80's lever as given)",
+      "crop": "a deviation, added after the full arm's first passes erased lead4 at 0.85 or kept the key's person at 0.75: the same mask, prompt ('in the middle' for where), portrait and denoise on a crop round her mask (the mask's box, a third of its height of margin, at least 3:4) upscaled to about 1 MP, scaled back and pasted through the same mask (the usual detailer)",
+      "_seeds": "both arms on seed 112 (m5_skin_pp[0]), so only the arm differs; seed 113 was given to the crop arm's slot in the time box and is not used"
+    }
   }
 }

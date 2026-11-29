@@ -3485,3 +3485,1117 @@ A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. Sh
 ```
 A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
 ```
+
+# Lever (a): the per-person pass (decisions 80; scripts/m5/skin_pp.py)
+
+## Lever (a): lead4 (and the Lead where he is recast) redrawn by a masked FLUX.2 pass on the screen's own keys (config pp5.keys), her portrait the only reference, at denoise 0.85 and 0.75 on seeds 112-113 (m5_skin_pp), each composited back through its feathered mask; each shot's best fixed pair to LTX on seed 114
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:08:37
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:09:30
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:10:17
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:11:04
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:11:52
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:12:39
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_Lead_d85_desc_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:13:27
+- shot: "S2.2"
+- frame: 625
+- who: "Lead"
+- variant: "desc"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_Lead.png"
+- refs: []
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_Lead_d85_desc_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a slim white man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:13:54
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:14:42
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:15:30
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:16:18
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:17:05
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:17:54
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d85_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:18:42
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d85_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d85_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:19:30
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d85_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:20:18
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:21:01
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:21:48
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:22:36
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:23:24
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:24:11
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_Lead_d75_desc_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:25:08
+- shot: "S2.2"
+- frame: 625
+- who: "Lead"
+- variant: "desc"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_Lead.png"
+- refs: []
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_Lead_d75_desc_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: a slim white man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:25:46
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:26:41
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:27:28
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:28:15
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:29:02
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:29:47
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d75_plain_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:30:31
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d75_plain_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d75_lead_s112.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:31:19
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d75_lead_s112.png"
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the left: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## The crop arm (a deviation, logged): the same masks, prompts ("in the middle" for where), portrait and denoise, on a crop round her mask upscaled to about 1 MP, scaled back and pasted through the same mask; seed 112, as the full arm's
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:32:09
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d85_plain-crop_s112.png"
+- crop: [687, 0, 1280, 704]
+- crop_size: [912, 1088]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:33:05
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d85_lead-crop_s112.png"
+- crop: [687, 0, 1280, 704]
+- crop_size: [912, 1088]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:34:02
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d85_plain-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:34:59
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d85_lead-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:35:53
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d85_plain-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:36:46
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d85_lead-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_Lead_d85_desc-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:37:40
+- shot: "S2.2"
+- frame: 625
+- who: "Lead"
+- variant: "desc-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_Lead.png"
+- refs: []
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_Lead_d85_desc-crop_s112.png"
+- crop: [711, 0, 1107, 325]
+- crop_size: [1104, 912]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a slim white man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m5/skin/shots/S2.2/b_pp_k106-k104_d75_plain_s112d75_desc_s112_s114.mp4
+
+- job: m5skin5_take; seed 114; 2026-11-29T03:37:43
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+- keys: ["assets/gen/m5/skin/screen3/S2.2_first_s106.png", "assets/gen/m5/skin/pp/fixed/S2.2_last_k104_d75_plain_s112+d75_desc_s112.png"]
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:38:10
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d85_plain-crop_s112.png"
+- crop: [0, 0, 421, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:40:03
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d85_lead-crop_s112.png"
+- crop: [0, 0, 421, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:40:56
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d85_plain-crop_s112.png"
+- crop: [0, 0, 417, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:41:49
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d85_lead-crop_s112.png"
+- crop: [0, 0, 417, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:42:44
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d85_plain-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:43:36
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d85_lead-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d85_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:44:27
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d85_plain-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d85_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:45:18
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.85
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d85_lead-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:46:10
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d75_plain-crop_s112.png"
+- crop: [687, 0, 1280, 704]
+- crop_size: [912, 1088]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_first_k105_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:46:57
+- shot: "S2.2"
+- frame: 521
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_first_s105.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_first_k105_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_first_k105_lead4_d75_lead-crop_s112.png"
+- crop: [687, 0, 1280, 704]
+- crop_size: [912, 1088]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:47:44
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d75_plain-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k106_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:48:31
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s106.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k106_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k106_lead4_d75_lead-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:49:18
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d75_plain-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:50:05
+- shot: "S2.2"
+- frame: 625
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_lead4_d75_lead-crop_s112.png"
+- crop: [664, 0, 1280, 704]
+- crop_size: [928, 1072]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S2.2_last_k104_Lead_d75_desc-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:50:52
+- shot: "S2.2"
+- frame: 625
+- who: "Lead"
+- variant: "desc-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S2.2_last_s104.png"
+- mask: "renders/m5/skin/pp/masks/S2.2_last_k104_Lead.png"
+- refs: []
+- composite: "assets/gen/m5/skin/pp/S2.2_last_k104_Lead_d75_desc-crop_s112.png"
+- crop: [711, 0, 1107, 325]
+- crop_size: [1104, 912]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a slim white man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:51:18
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d75_plain-crop_s112.png"
+- crop: [0, 0, 421, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m5/skin/shots/S2.2/b_pp_k106-k106_d75_lead-crop_s112_s114.mp4
+
+- job: m5skin5_take; seed 114; 2026-11-29T03:51:45
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+- keys: ["assets/gen/m5/skin/screen3/S2.2_first_s106.png", "assets/gen/m5/skin/pp/fixed/S2.2_last_k106_d75_lead-crop_s112.png"]
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k109_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:52:05
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k109_lead4_d75_lead-crop_s112.png"
+- crop: [0, 0, 421, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:54:14
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d75_plain-crop_s112.png"
+- crop: [0, 0, 417, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_first_k110_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:55:02
+- shot: "S6.3"
+- frame: 1436
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_first_s110.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_first_k110_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_first_k110_lead4_d75_lead-crop_s112.png"
+- crop: [0, 0, 417, 657]
+- crop_size: [800, 1248]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:55:50
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d75_plain-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k109_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:56:36
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s109.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k109_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k109_lead4_d75_lead-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d75_plain-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:57:21
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "plain-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d75_plain-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/pp/raw/S6.3_last_k108_lead4_d75_lead-crop_s112_cropout.png
+
+- job: m5skin5_pass; seed 112; 2026-11-29T03:58:06
+- shot: "S6.3"
+- frame: 1516
+- who: "lead4"
+- variant: "lead-crop"
+- denoise: 0.75
+- init: "assets/gen/m5/skin/screen3/S6.3_last_s108.png"
+- mask: "renders/m5/skin/pp/masks/S6.3_last_k108_lead4.png"
+- refs: ["assets/gen/m5/skin/refs/lead4_s95_dk.png"]
+- composite: "assets/gen/m5/skin/pp/S6.3_last_k108_lead4_d75_lead-crop_s112.png"
+- crop: [0, 0, 378, 647]
+- crop_size: [768, 1312]
+
+```
+Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers, leading her partner, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
