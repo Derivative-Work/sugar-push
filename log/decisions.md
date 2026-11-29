@@ -1979,3 +1979,51 @@ Production log 75; AI changes 28.
   - no cap on take seeds yet. Seeds aren't screened further on a pair whose keys disagree (question 7).
 - **Question 8:** Blender's face there is dark (L* about 8). The lightening is LTX's, as he turns into the light.
 - **No more GPU on route (b)'s class shots until question 19 is answered.**
+
+## 84. 2026-11-29 — The camera plan taken as the animatic's working plan; question 19's reach is 22 route (b) shots; a second pass after round 28 and the crowd (agent, from production log 76; for M5)
+
+Production log 76.
+- **Proposals 1, 2 and 4 are taken:**
+  - `config/m5_cameras.json` and `scripts/m5/camera_plan.py` are M5 stage 2's working plan;
+  - the lane lock keeps crew space;
+  - closes follow her face round where the dance turns the couple.
+  The paper shots stay on stand-ins until the rig covers them.
+- **Question 19's reach, for the human** (proposal 3, with my correction). The packed 2015 wides stay camera-real
+  Blender (decisions 68), so their dancers render as cast. That leaves 22 route (b) shots with a dark-skinned or
+  mixed-role dancer under 40 px at a key:
+  - 5 thin wides (S6.1, S6.2b, S6.6, S6.7, S7.1), where every dancer is small;
+  - 17 mediums, closes and inserts. Cameras can clear 9 of them, mostly by taking the dancers out of frame.
+  The recommendation is unchanged: (a).
+- **C1:** overheads go with the small figures. Every dancer in them is small and seen from above, so question 19's
+  answer covers them.
+- **C2:** the 2015 wides are camera-real (decisions 68). The 2025–2026 wides go with question 19.
+- **C3:** the 9 variants wait for question 19. Under (a) the planned cameras stay. Under (b) the variants are taken.
+- **C4:** the cleared couple is accepted for the animatic. The second pass makes rule 2 (a dark-skinned dancer in
+  view) a hard constraint: where clearing a couple loses it, the camera moves (raised, or from the slot's end) or the
+  shot keeps the couple and steps back.
+- **C5:** the seven shots step back, with the lens scaled to keep the framing. 2 m is a hard limit.
+- **C6:** S4.5 is taken as built: from behind her shoulder, the sign deep in frame, her head turning from profile.
+- **C7:** S6.7 is taken. A small red light is enough for a motif that only hints.
+- **C8:** S2.2, S6.9 and S7.4's motifs must be in frame:
+  - the camcorder (S2.2);
+  - the tapes through the door (S6.9);
+  - the hall window's frame (S7.4).
+  The second pass searches with them as required landmarks.
+- **C9:** the cut rule is reported at M5. The animatic shows the cuts as cued, and the human judges them at the gate.
+- **C10:** the banner stays where it hangs. It's a set piece, and the room doesn't move for the dance.
+- **C11:** shots with no dancers in frame (S2.6, the door scene's inserts, S7.4) are exempt from decisions 67.
+- **C12:** the accepted span isn't touched (decisions 76). The animatic moves S3.1/S3.2's cut to just before 58.4, so
+  S3.2 shows him taking her hand. The human sees it at the gate.
+- **C13:** S2.5 gets a static camera on the DJ line. Seven cleared dancers is too many, and her face turning through
+  the whip is natural.
+- **C14:** cast with the door scene: the service roles (DJ, doorman, bar) aren't all dark-skinned, and none of them is
+  the only dark-skinned person in their shots (decisions 69's trope).
+- **C15:** a seed stream `m5_cameras` is added when the first drift move is built.
+- **Rule 3 (decisions 77) applies to background dancers.** A principal seen from behind at a key, like Partner 3 in S6.9
+  and S7.2's whispers, is judged by the check at the key.
+- **The second pass**, after rig round 28 and the solved crowd:
+  - on the new joints, with the crowd's occlusion and dancers;
+  - rule 2 and crew space as hard constraints;
+  - the required motifs;
+  - C5, C12 and C13;
+  - question 19's answer.
