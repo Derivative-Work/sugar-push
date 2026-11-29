@@ -1,0 +1,2195 @@
+{
+ "shot": "S4.6a",
+ "status": "computed",
+ "year": "2015",
+ "frames": [
+  1916,
+  2015
+ ],
+ "window": "chorus1_tail",
+ "camera_override": null,
+ "scene_time": [
+  1916.0,
+  2015.0
+ ],
+ "framing": "wide",
+ "class_vs_accepted_joints": {
+  "span": "chorus1_tail",
+  "frames": 100,
+  "max_abs_m": 0.0
+ },
+ "class_span": [
+  "25.1",
+  "26.4"
+ ],
+ "class_solve_frames": [
+  1916,
+  2055
+ ],
+ "class_hidden": [],
+ "class_cast": {
+  "lead1": [
+   48,
+   52,
+   1.019,
+   [
+    "male_casualsuit03",
+    "shoes04"
+   ]
+  ],
+  "lead4": [
+   49,
+   52,
+   1.014,
+   [
+    "male_casualsuit01",
+    "shoes05"
+   ]
+  ],
+  "lead5": [
+   50,
+   52,
+   0.979,
+   [
+    "male_casualsuit03",
+    "shoes02"
+   ]
+  ],
+  "follow0": [
+   51,
+   52,
+   1.02,
+   [
+    "female_casualsuit01",
+    "shoes04"
+   ]
+  ],
+  "follow4": [
+   53,
+   52,
+   1.016,
+   [
+    "female_casualsuit01",
+    "shoes05"
+   ]
+  ]
+ },
+ "class_people": {
+  "lead0": {
+   "fig": 24,
+   "donor": null,
+   "label": "lead0"
+  },
+  "lead1": {
+   "fig": 20,
+   "donor": 48,
+   "label": "lead1"
+  },
+  "lead2": {
+   "fig": 44,
+   "donor": null,
+   "label": "Lead 2"
+  },
+  "lead3": {
+   "fig": 18,
+   "donor": null,
+   "label": "Lead 1"
+  },
+  "lead4": {
+   "fig": 11,
+   "donor": 49,
+   "label": "lead4"
+  },
+  "lead5": {
+   "fig": 16,
+   "donor": 50,
+   "label": "lead5"
+  },
+  "lead6": {
+   "fig": 32,
+   "donor": null,
+   "label": "lead6"
+  },
+  "follow0": {
+   "fig": 3,
+   "donor": 51,
+   "label": "follow0"
+  },
+  "follow1": {
+   "fig": 21,
+   "donor": null,
+   "label": "follow1"
+  },
+  "follow2": {
+   "fig": 9,
+   "donor": null,
+   "label": "follow2"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "Follow"
+  },
+  "follow4": {
+   "fig": 37,
+   "donor": 53,
+   "label": "follow4"
+  },
+  "follow5": {
+   "fig": 27,
+   "donor": null,
+   "label": "follow5"
+  },
+  "follow6": {
+   "fig": 15,
+   "donor": null,
+   "label": "follow6"
+  },
+  "instructor": {
+   "fig": 13,
+   "donor": null,
+   "label": "Instructor"
+  }
+ },
+ "poses_vs_rig_export": {
+  "chorus1_tail_g0": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 8,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g1": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g2": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g3": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g4": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g5": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g6": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_tail_g7": {
+   "chorus1_tail": {
+    "frames": [
+     1916,
+     2396
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  }
+ },
+ "crowd": {
+  "present": 114,
+  "absent_in_window": [],
+  "hidden": [],
+  "cleared": [],
+  "culled": [
+   "follow_C0",
+   "follow_C1",
+   "follow_C3",
+   "follow_E01a",
+   "follow_E01b",
+   "follow_E02a",
+   "follow_E02b",
+   "follow_W00a",
+   "follow_W00b",
+   "follow_W01a",
+   "follow_W01b",
+   "follow_W02a",
+   "follow_W02b",
+   "follow_W03b",
+   "follow_W04b",
+   "follow_W07b",
+   "follow_W08a",
+   "follow_W08b",
+   "follow_W09a",
+   "follow_W09b",
+   "follow_W10a",
+   "follow_W10b",
+   "follow_W11a",
+   "follow_W11b",
+   "follow_W12a",
+   "follow_W12b",
+   "follow_W13a",
+   "follow_W13b",
+   "lead_C0",
+   "lead_C1",
+   "lead_C3",
+   "lead_E01a",
+   "lead_E01b",
+   "lead_E02a",
+   "lead_E02b",
+   "lead_E13a",
+   "lead_W00a",
+   "lead_W00b",
+   "lead_W01a",
+   "lead_W01b",
+   "lead_W02a",
+   "lead_W02b",
+   "lead_W03b",
+   "lead_W04b",
+   "lead_W05b",
+   "lead_W06b",
+   "lead_W07b",
+   "lead_W08b",
+   "lead_W09a",
+   "lead_W09b",
+   "lead_W10a",
+   "lead_W10b",
+   "lead_W11a",
+   "lead_W11b",
+   "lead_W12a",
+   "lead_W12b",
+   "lead_W13a",
+   "lead_W13b"
+  ],
+  "dressed": [
+   "follow_E03a",
+   "follow_E03b",
+   "follow_E04a",
+   "follow_E04b",
+   "follow_E05a",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E06b",
+   "follow_E07a",
+   "follow_E07b",
+   "follow_E08a",
+   "follow_E08b",
+   "follow_E09a",
+   "follow_E09b",
+   "follow_E10a",
+   "follow_E10b",
+   "follow_E11a",
+   "follow_E11b",
+   "follow_E12a",
+   "follow_E12b",
+   "follow_E13a",
+   "follow_E13b",
+   "follow_W03a",
+   "follow_W04a",
+   "follow_W05a",
+   "follow_W05b",
+   "follow_W06a",
+   "follow_W06b",
+   "follow_W07a",
+   "lead_E03a",
+   "lead_E03b",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E05a",
+   "lead_E05b",
+   "lead_E06a",
+   "lead_E06b",
+   "lead_E07a",
+   "lead_E07b",
+   "lead_E08a",
+   "lead_E08b",
+   "lead_E09a",
+   "lead_E09b",
+   "lead_E10a",
+   "lead_E10b",
+   "lead_E11a",
+   "lead_E11b",
+   "lead_E12a",
+   "lead_E12b",
+   "lead_E13b",
+   "lead_W03a",
+   "lead_W04a",
+   "lead_W05a",
+   "lead_W06a",
+   "lead_W07a",
+   "lead_W08a"
+  ]
+ },
+ "crowd_tints": {
+  "follow_E03a": [
+   [
+    "male_casualsuit01",
+    [
+     0.1,
+     1.25
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_E03b": [
+   [
+    "male_casualsuit06",
+    [
+     0.18,
+     2.4
+    ],
+    "grey"
+   ]
+  ],
+  "follow_E04a": [
+   [
+    "male_casualsuit03",
+    [
+     0.33,
+     1.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_E04b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.38,
+     3.0
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E05a": [
+   [
+    "male_casualsuit03",
+    [
+     0.1,
+     1.25
+    ],
+    "black"
+   ]
+  ],
+  "follow_E05b": [
+   [
+    "male_casualsuit05",
+    [
+     0.33,
+     1.7
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_E06a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.12,
+     0.85
+    ],
+    "grey"
+   ]
+  ],
+  "follow_E06b": [
+   [
+    "male_casualsuit05",
+    [
+     -0.38,
+     3.0
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_E07a": [
+   [
+    "female_casualsuit01",
+    [
+     0.1,
+     1.25
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E07b": [
+   [
+    "female_elegantsuit01",
+    [
+     -0.22,
+     0.7
+    ],
+    "as made"
+   ]
+  ],
+  "follow_E08a": [
+   [
+    "male_casualsuit02",
+    null,
+    "khaki"
+   ]
+  ],
+  "follow_E08b": [
+   [
+    "male_casualsuit03",
+    [
+     0.45,
+     2.0
+    ],
+    "grey"
+   ]
+  ],
+  "follow_E09a": [
+   [
+    "male_casualsuit03",
+    [
+     0.27,
+     2.4
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_E09b": [
+   [
+    "male_casualsuit01",
+    [
+     -0.12,
+     0.85
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E10a": [
+   [
+    "male_casualsuit01",
+    [
+     0.45,
+     2.0
+    ],
+    "black"
+   ]
+  ],
+  "follow_E10b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.3,
+     0.7
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_E11a": [
+   [
+    "male_casualsuit05",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "follow_E11b": [
+   [
+    "male_casualsuit06",
+    [
+     -0.22,
+     0.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_E12a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.45,
+     1.7
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E12b": [
+   [
+    "male_casualsuit03",
+    [
+     0.4,
+     3.0
+    ],
+    "black"
+   ]
+  ],
+  "follow_E13a": [
+   [
+    "female_elegantsuit01",
+    [
+     0.33,
+     1.7
+    ],
+    "charcoal"
+   ]
+  ],
+  "follow_E13b": [
+   [
+    "male_casualsuit02",
+    [
+     0.18,
+     2.4
+    ],
+    "grey"
+   ]
+  ],
+  "follow_W03a": [
+   [
+    "female_elegantsuit01",
+    [
+     -0.38,
+     3.0
+    ],
+    "charcoal"
+   ]
+  ],
+  "follow_W04a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.22,
+     2.0
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_W05a": [
+   [
+    "male_casualsuit04",
+    [
+     0.18,
+     2.4
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_W05b": [
+   [
+    "female_casualsuit01",
+    [
+     0.27,
+     2.4
+    ],
+    "denim"
+   ]
+  ],
+  "follow_W06a": [
+   [
+    "male_casualsuit05",
+    [
+     0.45,
+     2.0
+    ],
+    "black"
+   ]
+  ],
+  "follow_W06b": [
+   [
+    "male_casualsuit06",
+    [
+     0.33,
+     1.7
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_W07a": [
+   [
+    "female_elegantsuit01",
+    [
+     -0.12,
+     0.85
+    ],
+    "charcoal"
+   ]
+  ],
+  "lead_E03a": [
+   [
+    "male_casualsuit06",
+    [
+     -0.12,
+     0.85
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E03b": [
+   [
+    "male_casualsuit02",
+    [
+     -0.38,
+     3.0
+    ],
+    "denim"
+   ]
+  ],
+  "lead_E04a": [
+   [
+    "male_casualsuit04",
+    [
+     -0.22,
+     0.7
+    ],
+    "black"
+   ]
+  ],
+  "lead_E04b": [
+   [
+    "male_casualsuit04",
+    [
+     0.33,
+     1.7
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E05a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.45,
+     1.7
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E05b": [
+   [
+    "male_casualsuit05",
+    [
+     0.4,
+     3.0
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E06a": [
+   [
+    "male_casualsuit06",
+    [
+     0.45,
+     2.0
+    ],
+    "denim"
+   ]
+  ],
+  "lead_E06b": [
+   [
+    "male_casualsuit06",
+    [
+     0.27,
+     2.4
+    ],
+    "black"
+   ]
+  ],
+  "lead_E07a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.3,
+     2.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E07b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.45,
+     2.4
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E08a": [
+   [
+    "male_casualsuit06",
+    [
+     -0.3,
+     0.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E08b": [
+   [
+    "male_casualsuit01",
+    [
+     -0.06,
+     1.25
+    ],
+    "denim"
+   ]
+  ],
+  "lead_E09a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.06,
+     1.25
+    ],
+    "black"
+   ]
+  ],
+  "lead_E09b": [
+   [
+    "male_casualsuit04",
+    [
+     -0.38,
+     3.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E10a": [
+   [
+    "male_casualsuit02",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E10b": [
+   [
+    "male_casualsuit04",
+    [
+     0.1,
+     1.25
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E11a": [
+   [
+    "male_casualsuit04",
+    [
+     -0.12,
+     0.85
+    ],
+    "denim"
+   ]
+  ],
+  "lead_E11b": [
+   [
+    "male_elegantsuit01",
+    [
+     -0.22,
+     0.7
+    ],
+    "black"
+   ]
+  ],
+  "lead_E12a": [
+   [
+    "male_casualsuit03",
+    [
+     0.4,
+     0.7
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E12b": [
+   [
+    "male_casualsuit02",
+    [
+     -0.12,
+     0.85
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E13b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.06,
+     1.7
+    ],
+    "denim"
+   ]
+  ],
+  "lead_W03a": [
+   [
+    "male_casualsuit01",
+    [
+     -0.22,
+     2.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_W04a": [
+   [
+    "male_casualsuit02",
+    [
+     0.45,
+     2.0
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_W05a": [
+   [
+    "male_casualsuit03",
+    [
+     0.33,
+     0.85
+    ],
+    "black"
+   ]
+  ],
+  "lead_W06a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.38,
+     0.7
+    ],
+    "grey"
+   ]
+  ],
+  "lead_W07a": [
+   [
+    "male_casualsuit01",
+    [
+     -0.38,
+     0.7
+    ],
+    "denim"
+   ]
+  ],
+  "lead_W08a": [
+   [
+    "male_casualsuit05",
+    [
+     0.1,
+     1.7
+    ],
+    "khaki"
+   ]
+  ]
+ },
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -9.1,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -4.02,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    -2.78,
+    -14.79,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    -0.29,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    7.96,
+    4.73,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 22,
+   "pose": "seated_play",
+   "loc": [
+    1.07,
+    -13.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    -7.93,
+    0.52,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    -0.62,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_play",
+   "loc": [
+    7.94,
+    7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    9.1,
+    0.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_phone",
+   "loc": [
+    2.15,
+    -14.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_play",
+   "loc": [
+    -9.14,
+    3.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 6,
+   "pose": "seated_phone",
+   "loc": [
+    7.99,
+    -4.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    -7.95,
+    4.76,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 45,
+   "pose": "seated_phone",
+   "loc": [
+    -2.8,
+    -13.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 30,
+   "pose": "seated_play",
+   "loc": [
+    -4.01,
+    -13.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 7,
+   "pose": "seated_play",
+   "loc": [
+    7.95,
+    8.96,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_play",
+   "loc": [
+    8.04,
+    3.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    2.16,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    -7.97,
+    3.68,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_phone",
+   "loc": [
+    -7.93,
+    -9.02,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    7.94,
+    -7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 22,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    9.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 28,
+   "pose": "stand",
+   "loc": [
+    2.6,
+    -12.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 6,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -3.2,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 4,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    5.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 0,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -12.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 12,
+   "pose": "stand",
+   "loc": [
+    -8.0,
+    -12.2,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 45,
+   "pose": "phone",
+   "loc": [
+    7.55,
+    -9.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 7,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -3.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 19,
+   "pose": "stand",
+   "loc": [
+    -7.55,
+    -9.5,
+    4.2
+   ]
+  }
+ ],
+ "look": {
+  "haze": 0.012,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "dance_follow3_fig17_rig",
+  "aim": null
+ },
+ "figures_in_scene": {
+  "0": [
+   "fig_00_stand",
+   "m5c_lead_E05b_own"
+  ],
+  "1": [
+   "m5c_follow_E07b",
+   "m5c_follow_E13a",
+   "m5c_follow_W03a",
+   "m5c_follow_W07a"
+  ],
+  "3": [
+   "dance_follow0_fig03"
+  ],
+  "4": [
+   "fig_04_seated_play",
+   "fig_04_stand",
+   "m5c_lead_W03a_own"
+  ],
+  "5": [
+   "m5c_follow_E06a_own",
+   "m5c_follow_E12b_own"
+  ],
+  "6": [
+   "fig_06_seated_phone",
+   "fig_06_stand"
+  ],
+  "7": [
+   "fig_07_seated_play",
+   "fig_07_stand"
+  ],
+  "9": [
+   "dance_follow2_fig09"
+  ],
+  "10": [
+   "m5c_follow_E11a_own",
+   "m5c_lead_E05a",
+   "m5c_lead_W08a"
+  ],
+  "11": [
+   "dance_lead4_fig11"
+  ],
+  "12": [
+   "fig_12_stand",
+   "m5c_lead_E08b_own"
+  ],
+  "13": [
+   "dance_instructor_fig13"
+  ],
+  "14": [
+   "fig_14_seated_phone",
+   "fig_14_seated_play"
+  ],
+  "15": [
+   "dance_follow6_fig15"
+  ],
+  "16": [
+   "dance_lead5_fig16"
+  ],
+  "17": [
+   "dance_follow3_fig17"
+  ],
+  "18": [
+   "dance_lead3_fig18"
+  ],
+  "19": [
+   "fig_19_seated_phone",
+   "fig_19_stand",
+   "m5c_follow_E08b_own",
+   "m5c_follow_E12a_own"
+  ],
+  "20": [
+   "dance_lead1_fig20"
+  ],
+  "21": [
+   "dance_follow1_fig21"
+  ],
+  "22": [
+   "fig_22_seated_play",
+   "fig_22_stand",
+   "m5c_lead_E07b_own"
+  ],
+  "24": [
+   "dance_lead0_fig24"
+  ],
+  "26": [
+   "fig_26_seated_play"
+  ],
+  "27": [
+   "dance_follow5_fig27"
+  ],
+  "28": [
+   "fig_28_seated_play",
+   "fig_28_stand",
+   "m5c_follow_W04a_own",
+   "m5c_lead_E13b_own"
+  ],
+  "29": [
+   "fig_29_stand"
+  ],
+  "30": [
+   "fig_30_seated_play",
+   "m5c_follow_W05a_own",
+   "m5c_lead_E04b_own",
+   "m5c_lead_E09b_own"
+  ],
+  "31": [
+   "fig_31_seated_play"
+  ],
+  "32": [
+   "dance_lead6_fig32"
+  ],
+  "33": [
+   "m5c_follow_W05b_own"
+  ],
+  "34": [
+   "fig_34_seated_phone",
+   "fig_34_seated_play"
+  ],
+  "35": [
+   "fig_35_stand"
+  ],
+  "37": [
+   "dance_follow4_fig37"
+  ],
+  "38": [
+   "fig_38_seated_phone"
+  ],
+  "39": [
+   "m5c_follow_E05a_own",
+   "m5c_follow_E09a_own"
+  ],
+  "40": [
+   "fig_40_seated_phone",
+   "fig_40_seated_play",
+   "m5c_lead_E04a_own",
+   "m5c_lead_E11a_own"
+  ],
+  "41": [
+   "fig_41_stand"
+  ],
+  "42": [
+   "fig_42_seated_play",
+   "m5c_lead_E09a_own"
+  ],
+  "44": [
+   "dance_lead2_fig44"
+  ],
+  "45": [
+   "fig_45_phone",
+   "fig_45_seated_phone"
+  ],
+  "46": [
+   "fig_46_seated_phone",
+   "fig_46_seated_play"
+  ],
+  "47": [
+   "m5c_follow_E04b_own",
+   "m5c_follow_E10b_own"
+  ],
+  "54": [
+   "m5c_follow_E08a_own",
+   "m5c_lead_E03b",
+   "m5c_lead_E12b"
+  ],
+  "55": [
+   "m5c_follow_W06b_own",
+   "m5c_lead_E06b_own"
+  ],
+  "56": [
+   "m5c_lead_E03a_own",
+   "m5c_lead_E08a"
+  ],
+  "58": [
+   "m5c_lead_E10b_own"
+  ],
+  "59": [
+   "m5c_follow_E07a"
+  ],
+  "60": [
+   "m5c_follow_E06b_own",
+   "m5c_lead_W06a_own"
+  ],
+  "61": [
+   "m5c_follow_E10a_own"
+  ],
+  "62": [
+   "m5c_lead_W07a"
+  ],
+  "63": [
+   "m5c_follow_W06a"
+  ],
+  "64": [
+   "m5c_lead_E11b"
+  ],
+  "65": [
+   "m5c_follow_E13b"
+  ],
+  "66": [
+   "m5c_lead_E10a",
+   "m5c_lead_W04a"
+  ],
+  "68": [
+   "m5c_lead_E06a_own"
+  ],
+  "69": [
+   "m5c_follow_E05b"
+  ],
+  "70": [
+   "m5c_lead_E07a",
+   "m5c_lead_E12a"
+  ],
+  "71": [
+   "m5c_follow_E03b",
+   "m5c_follow_E11b"
+  ],
+  "72": [
+   "m5c_follow_E04a_own"
+  ],
+  "73": [
+   "m5c_follow_E09b"
+  ],
+  "75": [
+   "m5c_follow_E03a_own"
+  ]
+ },
+ "timing_s": {
+  "hall": 2.5,
+  "class": 44.1,
+  "crowd_dress": 8.5,
+  "retarget": 15.2,
+  "perimeter_camera": 18.9
+ },
+ "gpu_waits": [
+  {
+   "at": "12:36:13",
+   "pids": [
+    2079953
+   ]
+  }
+ ],
+ "gpu_wait_s": 60,
+ "render": {
+  "rendered": 100,
+  "copied": 0,
+  "s_per_frame": [
+   6.0,
+   2.87,
+   2.97,
+   3.13,
+   3.05,
+   3.16,
+   2.87,
+   2.97,
+   3.25,
+   3.23,
+   2.86,
+   3.43,
+   3.41,
+   3.29,
+   3.23,
+   3.1,
+   3.13,
+   3.12,
+   3.05,
+   3.11,
+   3.81,
+   3.84,
+   3.45,
+   3.68,
+   3.54,
+   3.78,
+   3.68,
+   3.52,
+   3.64,
+   3.52,
+   3.44,
+   3.43,
+   3.55,
+   3.83,
+   3.39,
+   4.13,
+   3.6,
+   3.88,
+   3.5,
+   4.27,
+   5.91,
+   4.73,
+   3.53,
+   3.94,
+   3.95,
+   3.56,
+   3.46,
+   3.26,
+   3.64,
+   3.59,
+   3.47,
+   3.5,
+   3.59,
+   3.47,
+   3.54,
+   3.48,
+   4.06,
+   3.94,
+   3.5,
+   3.51,
+   3.42,
+   3.39,
+   3.43,
+   3.55,
+   3.89,
+   3.9,
+   3.91,
+   4.09,
+   3.87,
+   3.69,
+   4.14,
+   3.88,
+   3.44,
+   3.33,
+   3.54,
+   3.42,
+   3.31,
+   3.54,
+   3.37,
+   3.23,
+   3.44,
+   3.45,
+   3.43,
+   3.3,
+   3.53,
+   3.77,
+   3.7,
+   3.51,
+   3.86,
+   3.54,
+   3.32,
+   3.26,
+   3.34,
+   3.44,
+   3.68,
+   3.43,
+   3.26,
+   3.39,
+   3.39,
+   4.03
+  ],
+  "mean_s": 3.57,
+  "total_s": 356.7
+ },
+ "camera_check": {
+  "1916": {
+   "max_abs_dev": 1.9073486345888568e-07,
+   "frozen": false,
+   "lens": 40.0,
+   "plan_lens": 40.0
+  },
+  "1966": {
+   "max_abs_dev": 1.9073486345888568e-07,
+   "frozen": false,
+   "lens": 40.0,
+   "plan_lens": 40.0
+  },
+  "2015": {
+   "max_abs_dev": 2.514294187294652e-07,
+   "frozen": false,
+   "lens": 40.0,
+   "plan_lens": 40.0
+  }
+ },
+ "dark_in_frame": {
+  "1916": [
+   "follow2",
+   "follow4",
+   "follow_E04b",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E07a",
+   "follow_E08a",
+   "follow_W05a",
+   "lead1",
+   "lead4",
+   "lead_E03a",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E06b",
+   "lead_E08a",
+   "lead_W05a"
+  ],
+  "1966": [
+   "follow2",
+   "follow4",
+   "follow_E04b",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E07a",
+   "follow_E08a",
+   "follow_W04a",
+   "follow_W05a",
+   "lead1",
+   "lead4",
+   "lead_E03a",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E06b",
+   "lead_E08a",
+   "lead_W05a"
+  ],
+  "2015": [
+   "follow2",
+   "follow4",
+   "follow_E04b",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E07a",
+   "follow_E08a",
+   "follow_W04a",
+   "follow_W05a",
+   "lead1",
+   "lead4",
+   "lead_E03a",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E06b",
+   "lead_E08a",
+   "lead_W05a"
+  ]
+ },
+ "time_map": [
+  [
+   1916,
+   1916.0,
+   false
+  ],
+  [
+   1917,
+   1917.0,
+   false
+  ],
+  [
+   1918,
+   1918.0,
+   false
+  ],
+  [
+   1919,
+   1919.0,
+   false
+  ],
+  [
+   1920,
+   1920.0,
+   false
+  ],
+  [
+   1921,
+   1921.0,
+   false
+  ],
+  [
+   1922,
+   1922.0,
+   false
+  ],
+  [
+   1923,
+   1923.0,
+   false
+  ],
+  [
+   1924,
+   1924.0,
+   false
+  ],
+  [
+   1925,
+   1925.0,
+   false
+  ],
+  [
+   1926,
+   1926.0,
+   false
+  ],
+  [
+   1927,
+   1927.0,
+   false
+  ],
+  [
+   1928,
+   1928.0,
+   false
+  ],
+  [
+   1929,
+   1929.0,
+   false
+  ],
+  [
+   1930,
+   1930.0,
+   false
+  ],
+  [
+   1931,
+   1931.0,
+   false
+  ],
+  [
+   1932,
+   1932.0,
+   false
+  ],
+  [
+   1933,
+   1933.0,
+   false
+  ],
+  [
+   1934,
+   1934.0,
+   false
+  ],
+  [
+   1935,
+   1935.0,
+   false
+  ],
+  [
+   1936,
+   1936.0,
+   false
+  ],
+  [
+   1937,
+   1937.0,
+   false
+  ],
+  [
+   1938,
+   1938.0,
+   false
+  ],
+  [
+   1939,
+   1939.0,
+   false
+  ],
+  [
+   1940,
+   1940.0,
+   false
+  ],
+  [
+   1941,
+   1941.0,
+   false
+  ],
+  [
+   1942,
+   1942.0,
+   false
+  ],
+  [
+   1943,
+   1943.0,
+   false
+  ],
+  [
+   1944,
+   1944.0,
+   false
+  ],
+  [
+   1945,
+   1945.0,
+   false
+  ],
+  [
+   1946,
+   1946.0,
+   false
+  ],
+  [
+   1947,
+   1947.0,
+   false
+  ],
+  [
+   1948,
+   1948.0,
+   false
+  ],
+  [
+   1949,
+   1949.0,
+   false
+  ],
+  [
+   1950,
+   1950.0,
+   false
+  ],
+  [
+   1951,
+   1951.0,
+   false
+  ],
+  [
+   1952,
+   1952.0,
+   false
+  ],
+  [
+   1953,
+   1953.0,
+   false
+  ],
+  [
+   1954,
+   1954.0,
+   false
+  ],
+  [
+   1955,
+   1955.0,
+   false
+  ],
+  [
+   1956,
+   1956.0,
+   false
+  ],
+  [
+   1957,
+   1957.0,
+   false
+  ],
+  [
+   1958,
+   1958.0,
+   false
+  ],
+  [
+   1959,
+   1959.0,
+   false
+  ],
+  [
+   1960,
+   1960.0,
+   false
+  ],
+  [
+   1961,
+   1961.0,
+   false
+  ],
+  [
+   1962,
+   1962.0,
+   false
+  ],
+  [
+   1963,
+   1963.0,
+   false
+  ],
+  [
+   1964,
+   1964.0,
+   false
+  ],
+  [
+   1965,
+   1965.0,
+   false
+  ],
+  [
+   1966,
+   1966.0,
+   false
+  ],
+  [
+   1967,
+   1967.0,
+   false
+  ],
+  [
+   1968,
+   1968.0,
+   false
+  ],
+  [
+   1969,
+   1969.0,
+   false
+  ],
+  [
+   1970,
+   1970.0,
+   false
+  ],
+  [
+   1971,
+   1971.0,
+   false
+  ],
+  [
+   1972,
+   1972.0,
+   false
+  ],
+  [
+   1973,
+   1973.0,
+   false
+  ],
+  [
+   1974,
+   1974.0,
+   false
+  ],
+  [
+   1975,
+   1975.0,
+   false
+  ],
+  [
+   1976,
+   1976.0,
+   false
+  ],
+  [
+   1977,
+   1977.0,
+   false
+  ],
+  [
+   1978,
+   1978.0,
+   false
+  ],
+  [
+   1979,
+   1979.0,
+   false
+  ],
+  [
+   1980,
+   1980.0,
+   false
+  ],
+  [
+   1981,
+   1981.0,
+   false
+  ],
+  [
+   1982,
+   1982.0,
+   false
+  ],
+  [
+   1983,
+   1983.0,
+   false
+  ],
+  [
+   1984,
+   1984.0,
+   false
+  ],
+  [
+   1985,
+   1985.0,
+   false
+  ],
+  [
+   1986,
+   1986.0,
+   false
+  ],
+  [
+   1987,
+   1987.0,
+   false
+  ],
+  [
+   1988,
+   1988.0,
+   false
+  ],
+  [
+   1989,
+   1989.0,
+   false
+  ],
+  [
+   1990,
+   1990.0,
+   false
+  ],
+  [
+   1991,
+   1991.0,
+   false
+  ],
+  [
+   1992,
+   1992.0,
+   false
+  ],
+  [
+   1993,
+   1993.0,
+   false
+  ],
+  [
+   1994,
+   1994.0,
+   false
+  ],
+  [
+   1995,
+   1995.0,
+   false
+  ],
+  [
+   1996,
+   1996.0,
+   false
+  ],
+  [
+   1997,
+   1997.0,
+   false
+  ],
+  [
+   1998,
+   1998.0,
+   false
+  ],
+  [
+   1999,
+   1999.0,
+   false
+  ],
+  [
+   2000,
+   2000.0,
+   false
+  ],
+  [
+   2001,
+   2001.0,
+   false
+  ],
+  [
+   2002,
+   2002.0,
+   false
+  ],
+  [
+   2003,
+   2003.0,
+   false
+  ],
+  [
+   2004,
+   2004.0,
+   false
+  ],
+  [
+   2005,
+   2005.0,
+   false
+  ],
+  [
+   2006,
+   2006.0,
+   false
+  ],
+  [
+   2007,
+   2007.0,
+   false
+  ],
+  [
+   2008,
+   2008.0,
+   false
+  ],
+  [
+   2009,
+   2009.0,
+   false
+  ],
+  [
+   2010,
+   2010.0,
+   false
+  ],
+  [
+   2011,
+   2011.0,
+   false
+  ],
+  [
+   2012,
+   2012.0,
+   false
+  ],
+  [
+   2013,
+   2013.0,
+   false
+  ],
+  [
+   2014,
+   2014.0,
+   false
+  ],
+  [
+   2015,
+   2015.0,
+   false
+  ]
+ ],
+ "wall_s": 525.4
+}

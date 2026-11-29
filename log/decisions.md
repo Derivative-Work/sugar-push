@@ -2566,3 +2566,21 @@ Production log 96.
   The follows' bodies are unchanged except their hands. Everything else is diffed against the archives (rounds 28–35).
 - **The manifest:** the animatic keeps its process-id files outside the hashed folders (in `scratch/`), so
   `scripts/manifest.sh` can run cleanly while it works.
+
+## 110. 2026-11-29 — The animatic's slice 2 taken; the door scene's inserts moved clear of the third dancer; the banner stays down; hands re-rendered after the grip (agent, from production log 97; for M5)
+
+Production log 97.
+- **Taken:**
+  - slice 2, S5.1–S7.6, cut to the draft;
+  - the props moved once in the hall (`config/ballroom.json`, `blender/ballroom.py`, the door's east hinge);
+  - the featureless third dancer;
+  - S1.1's door open to 0.95;
+  - slices 1 and 3 re-checked (A19) and re-rendered where the committed rig or cameras moved under them;
+  - every render now records its camera's hash and the rig pin, and `check` reports STALE.
+- **A23:** the camera plan's next pass moves S5.3–S5.5 so the third dancer isn't between the lens and her hands, the
+  coat or the handle.
+- **A24:** the "Sponsored" banner stays down from S7.1 to the end.
+- **A25:** S7.6's blue light stays without a visible source.
+- **A26:** the door's card is part of the room.
+- **A27:** after rig round 36, every shot with a joined hand about 12 px or more in frame is re-rendered.
+- **S6.9a:** the back room is lit so the tapes read through the door's gap.

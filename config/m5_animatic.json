@@ -1,8 +1,8 @@
 {
  "_doc": "M5 stage 3, the Blender animatic (decisions 68 stage 3): every shot camera-real in Blender at 540p, cut to the draft audio with the overlays, no generation. Read by blender/m5_animatic.py (the shots' set-up and renders), scripts/m5/animatic.py (the driver: the rig pin, the crowd's poses, the render queue, the tracks for the overlays, the edit, the sheet and the checks) and remotion/src/animatic/ (the slice's overlay layer). Slices run on the same pipeline: add a slice's shots here.",
  "rig_pin": {
-  "commit": "37a54e3",
-  "_commit": "slice 1 was rendered on 955e3e9 (round 31; its S4.2 re-render on 37a54e3); 37a54e3 is round 32, the rig finished for the animatic (decisions 95, 96)",
+  "commit": "d8c808d",
+  "_commit": "slice 1 was rendered on 955e3e9 (round 31) and its S4.2 on 37a54e3; slice 3 on 37a54e3 (round 32); bbcfa32 (round 33) pinned for slices 2 and 4's builds (decisions 103); d8c808d is round 34 (the whispers' joined hand turned about the palm, the hook eased; decisions 104), pinned for slice 2 and the re-renders of slices 1 and 3 on the camera plan's fifth pass (ff643d1, decisions 106)",
   "files": [
    "blender/dance.py",
    "blender/dance_steps.py",
@@ -15,7 +15,8 @@
    "config/clone_rig.json",
    "config/clone_rig_D.json",
    "config/box_rig.json",
-   "config/scenes_rig.json"
+   "config/scenes_rig.json",
+   "config/whispers_rig.json"
   ],
   "dir": "scratch/m5_animatic/pinroot",
   "_what": "the accepted rig (round 31 as committed; dance.py, dance_steps.py and dance.json last changed at round 30, 96f411b) pinned while round 32 edits the working copies: these files from the commit into dir/<path>, every other top-level entry of the repo symlinked into dir (so the pinned modules' ROOT is dir, their footwork caches hit cache/dance_plan/ as committed, and the rest of config/ is the working one). blender/m5_animatic.py imports dance and dance_steps from dir/blender before anything else. M5_PIN=scratch (blender/m5_crowd.py) is the precedent"
@@ -46,14 +47,18 @@
    "S1.3": "target",
    "S1.4": "target",
    "S2.6": "target",
-   "S3.2a": "lead"
-  }
+   "S3.2a": "lead",
+   "S5.3": "follow:RightHand",
+   "S5.4": "follow:RightHand",
+   "S5.5": "follow:RightHand"
+  },
+  "_rules": "follow / lead: the head; follow:<Bone> a named bone (the door scene's inserts on her right hand: the hook, the coat, the handle); target: the camera's aim"
  },
  "class_start_frame": 322,
- "_class_start_frame": "the rig's first frame (beat 16): before it the class holds its start pose (the camera plan's rig_frames) while the crowd dances on the song's clock",
+ "_class_start_frame": "verse 1's first frame (beat 16), the rig's first frame before round 32's prelude; the prelude's class is its own solve now (spans.prelude), and a shot's class check starts at its solve's first frame",
  "spans": {
-  "_doc": "the class's accepted spans (config/dance.json spans, frames from renders/m5/cameras inputs): a shot's class solve starts at its span's start, so its poses are the accepted ones (blender/m4_shots.py's rule); the crowd's poses are solved over the same windows (blender/m5_crowd_poses.py), so they match renders/m5/crowd_solved/<span> to the bit. 'intro' is the crowd alone before the class starts (S1.1-S1.3)",
-  "intro": {
+  "_doc": "the class's accepted spans (config/dance.json spans, frames from renders/m5/cameras inputs): a shot's class solve starts at its span's start, so its poses are the accepted ones (blender/m4_shots.py's rule); the crowd's poses are solved over the same windows (blender/m5_crowd_poses.py), so they match renders/m5/crowd_solved/<span> to the bit. 'prelude' is rig round 32's span before verse 1 (S1.1-S1.3): the class's own solve, the crowd's 8-20 window held before beat 8",
+  "prelude": {
    "beats": [
     0,
     16
@@ -62,7 +67,16 @@
     0,
     321
    ],
-   "class": null
+   "class": [
+    "1.1",
+    "5.1"
+   ],
+   "crowd_beats": [
+    8,
+    20
+   ],
+   "crowd_hold_frame": 164,
+   "_what": "rig round 32's prelude (decisions 95, proposal 193; renders/m3/dance/prelude, renders/m5/crowd_solved/prelude): the class on its own solve over 1.1-5.1 (waiting at its start pose for the count-in, frames 0-6 holding its first); the crowd from beat 8 the groups' solves over 8-20 (the recast's window, 0.0 m to the export over 164-321), its beat-8 frame held over S1.1 (question 131: the crowd holds still through S1.1). Replaces the animatic's own 'intro' window (its crowd solved 0-16, which the rig found had waiting couples inside their neighbours and the plans jumping as they began)"
   },
   "verse1": {
    "beats": [
@@ -132,6 +146,95 @@
    "class": null,
    "kind": "clones",
    "_what": "the clone floor (round 30) and its freeze held from 266.5 (frame 5346) to 288: one window, the clone floor's own solve (blender/dance_clones.py), no crowd poses"
+  },
+  "verse2": {
+   "beats": [
+    120,
+    150
+   ],
+   "frames": [
+    2397,
+    2998
+   ],
+   "class": [
+    "31.1",
+    "38.3"
+   ],
+   "crowd_groups": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "rotation2": {
+   "beats": [
+    150,
+    168
+   ],
+   "frames": [
+    2999,
+    3359
+   ],
+   "class": [
+    "38.3",
+    "43.1"
+   ],
+   "crowd_groups": [
+    0
+   ]
+  },
+  "chorus2": {
+   "beats": [
+    168,
+    200
+   ],
+   "frames": [
+    3360,
+    4002
+   ],
+   "class": [
+    "43.1",
+    "51.1"
+   ],
+   "crowd_groups": [
+    0
+   ]
+  },
+  "verse3": {
+   "beats": [
+    200,
+    223
+   ],
+   "frames": [
+    4003,
+    4466
+   ],
+   "class": [
+    "51.1",
+    "56.4"
+   ],
+   "crowd_groups": [],
+   "box": true
+  },
+  "_slice2": "slice 2's windows (decisions 103): 35 couples at S5.1 (beats 120-124: the 2025 four of group 0 and 31 couples leaving at 124), the 2025 four alone from 124 to 200, the class alone from 200; a crowd dancer shows only between its people.json start and leave beats",
+  "final": {
+   "beats": [
+    304,
+    378.01
+   ],
+   "frames": [
+    6108,
+    7608
+   ],
+   "class": null,
+   "kind": "clones",
+   "clone_rig": "config/clone_rig_D.json",
+   "_what": "solve D (round 31, decisions 90): the final chorus and outro on the clone floor from the start pose at 304, the reel at 348, the final freeze from 365 to the end; montage variants D_k 304-340 (renders/m3/dance/montage.json) rendered per shot with --variant k into <shot>/variant_k<k>/, the edit cutting between them at montage.json's cuts"
   }
  },
  "crowd_groups": 8,
@@ -169,17 +272,52 @@
     "S4.7b",
     "S4.7c"
    ],
-   "last": [
-    "S4.7",
-    "S4.7b"
-   ],
-   "_last": "decisions 92 C25: their cameras are being redone; rendered last, from config/m5_cameras.json as it stands then",
+   "_last": "decisions 92 C25's 'last' queue for S4.7 and S4.7b retired at decisions 106: the camera plan's fifth pass carries their leaned whisper cameras",
    "frames": [
     0,
     2396
    ],
    "out": "renders/m5/animatic/m5_animatic_slice1.mp4",
    "sheet": "review/m5_animatic_slice1.jpg"
+  },
+  "slice2": {
+   "what": "verse 2, rotation 2, chorus 2 and verse 3: S5.1 to S7.6, the door scene, the 2025 four and the 2026 class",
+   "shots": [
+    "S5.1",
+    "S5.2",
+    "S5.3",
+    "S5.4",
+    "S5.5",
+    "S5.6",
+    "S5.7",
+    "S5.8",
+    "S5.8a",
+    "S6.1",
+    "S6.2",
+    "S6.2a",
+    "S6.2b",
+    "S6.3",
+    "S6.4",
+    "S6.5",
+    "S6.6",
+    "S6.7",
+    "S6.8",
+    "S6.8a",
+    "S6.9",
+    "S6.9a",
+    "S7.1",
+    "S7.2",
+    "S7.3",
+    "S7.4",
+    "S7.5",
+    "S7.6"
+   ],
+   "frames": [
+    2397,
+    4466
+   ],
+   "out": "renders/m5/animatic/m5_animatic_slice2.mp4",
+   "sheet": "review/m5_animatic_slice2.jpg"
   },
   "slice3": {
    "what": "verse 4 and the breakdown: S8.1 to S9.9, the clone floor and the freeze",
@@ -217,25 +355,18 @@
    ],
    [
     163,
-    0.7
+    0.95
    ]
   ],
-  "_what": "S1.1 (cut list: black; a door opens on a warm hall under string lights): black under the opening card (its fade-out ends at 144), the door opening from 104 to the camera plan's 0.7 at the shot's last frame, eased, the instructor's 'five' at 161 (shot_times marks); the agent's timing, for the human at the gate"
+  "_what": "S1.1 (cut list: black; a door opens on a warm hall under string lights): black under the opening card (its fade-out ends at 144), the door opening from 104 to the camera plan's 0.7 at the shot's last frame, eased, the instructor's 'five' at 161 (shot_times marks); the agent's timing, for the human at the gate",
+  "_door": "decisions 106 (A22): with the door hinged on the east jamb (A20) the leaf at the plan's 0.7 stood in the lobby camera's line into the hall; opened to 0.95 (95 degrees, flat to the lobby wall), the plan's camera kept: 'the door opens on the hall'"
  },
  "camera_override": {
   "_doc": "a camera the decisions name for the animatic in place of config/m5_cameras.json's (static, loc/target/lens and the hidden class dancers from the search's chosen entry)",
-  "S4.7": {
-   "from": "renders/m5/cameras/_whisper/chosen.json",
-   "why": "decisions 93 C29: S4.7's 262 mm raised camera stands in for the animatic until round 33's lean and the camera plan's --whisper re-run"
-  }
+  "_dropped": "S4.7's stand-in (renders/m5/cameras/_whisper/chosen.json, decisions 93 C29) dropped at decisions 106: the camera plan's fifth pass carries the leaned whispers' cameras (S4.7, S4.7b, S6.9, S7.2) itself; the old file left as it was"
  },
  "placeholders": {
   "_doc": "paper shots (config/m5_cameras.json status paper) render from their stand-in cameras with what the hall has, marked PLACEHOLDER in the frame; the rig's round 32 gives the door scene and the acting inserts",
-  "S1.3": {
-   "follow_at": "stand_in",
-   "face": "coat_rack",
-   "label": "PLACEHOLDER: the Follow hangs her coat (door scene to come, rig round 32)"
-  },
   "S2.6": {
    "label": "PLACEHOLDER: her fingertips on the fogged glass (acting insert to come)"
   },
@@ -292,6 +423,28 @@
   },
   "S9.8": {
    "label": "PLACEHOLDER: fused hands (staged artifact, not the rig's)"
+  },
+  "_S1.3": "S1.3 computed at the fifth pass on round 32's door_s13 (decisions 106): its placeholder retired",
+  "S5.8": {
+   "label": "PLACEHOLDER: the hands begin to fuse (staged artifact, not the rig's)"
+  },
+  "S5.8a": {
+   "label": "PLACEHOLDER: the fingers start to run together (staged artifact, not the rig's)"
+  },
+  "S6.1": {
+   "label": "PLACEHOLDER: the first identity drift (staged artifact, not the rig's)"
+  },
+  "S6.2a": {
+   "label": "PLACEHOLDER: the leads' faces drift (staged artifact, not the rig's)"
+  },
+  "S6.2b": {
+   "label": "PLACEHOLDER: the grips blur together (staged artifact, not the rig's)"
+  },
+  "S6.3": {
+   "label": "PLACEHOLDER: the lead's face drifts on the turn (staged artifact, not the rig's)"
+  },
+  "S6.4": {
+   "label": "PLACEHOLDER: the fingers fusing (staged artifact, not the rig's)"
   }
  },
  "tape": {
@@ -488,9 +641,90 @@
     }
    },
    "S4.4": {},
-   "S8.2": {}
+   "S8.2": {},
+   "S6.6": {}
   },
   "_strength": "40 blew the strip white and fat under the bloom (S4.4's overhead test); 7 keeps the mint and a few cm",
   "_glow": "the glow onto the boards: a 12 cm area light 2 cm above the strip, 10 W (25 W over 25 cm read as a second, wider band); parented to the strip so S1.2's reveal draws it out too"
+ },
+ "year_hall": {
+  "_doc": "the hall's build year for a shot's year label (config/ballroom.json has 2015, 2025, 2026): the roll's '2019-2025' is built as 2025, as the camera plan's stills",
+  "2019-2025": "2025"
+ },
+ "scenes": {
+  "_doc": "round 32's scenes (blender/dance_scenes.py) solved in the shot: the third dancer on the floor (S5.1) and the door scene on its own clock (S5.2-S5.7), with door.json's props; S1.3 on the scene's own s13 (door_s13: she hangs her coat before the dance, the coat in her right hand until it leaves the hook)",
+  "S5.1": "stranger_floor",
+  "S5.2": "door",
+  "S5.3": "door",
+  "S5.4": "door",
+  "S5.5": "door",
+  "S5.6": "door",
+  "S5.7": "door",
+  "S1.3": "s13"
+ },
+ "scene_look": {
+  "stranger_alpha": 0.45,
+  "_stranger_alpha": "the cut list's 'half-transparent third dancer' (S5.1): his materials mixed with transparency at this opacity",
+  "featureless_rgb": [
+   0.42,
+   0.42,
+   0.44
+  ],
+  "_featureless": "decisions 103 (A21): the third dancer featureless (the plan: 'no cast look of its own, half transparent in the comp'): fig 24 stays his solve body; no face, hair, brows, lashes or eyes; one neutral matte grey; at stranger_alpha"
+ },
+ "provisional": {
+  "_doc": "decisions 106: shots rendered as the rig and plan have them now but to change (a leaving couple through the door, rig round 36); marked in the burn-in label",
+  "S5.2": "PROVISIONAL: a leaving couple through the door to come (rig round 36)",
+  "S5.6": "PROVISIONAL: a leaving couple through the door to come (rig round 36)"
+ },
+ "props": {
+  "_doc": "the picture's own staged props, keyed on the scene's clock with the hall's setters (blender/m5_animatic.py stage_props): S6.7's EXIT sign flickering (the cut list's picture), S7.1's roller banner unrolling with its word near the hem (the hall's cloth is blank for the film's crisp overlay label: the animatic's stand-in), S7.6's blue light from below (the picture: 'her face, lit blue from below'; the undercurrent: the same blue as the window, the apartment's #3a64ff)",
+  "S6.7": {
+   "exit_flicker": {
+    "p_dip": 0.08,
+    "dip_frames": [
+     1,
+     4
+    ],
+    "low": [
+     0.05,
+     0.45
+    ],
+    "sub": 67
+   }
+  },
+  "S7.1": {
+   "banner": {
+    "frames": [
+     4011,
+     4059
+    ],
+    "to": 1.0,
+    "text": "Sponsored",
+    "text_h_m": 0.55,
+    "text_above_hem_m": 0.3,
+    "ink": [
+     0.06,
+     0.06,
+     0.07
+    ]
+   }
+  },
+  "S7.6": {
+   "underlight": {
+    "who": "follow3",
+    "w": 3.0,
+    "rgb": [
+     0.23,
+     0.39,
+     1.0
+    ],
+    "below_m": 0.2,
+    "toward_camera_m": 0.28,
+    "radius_m": 0.04,
+    "_placed": "in front of her face (her head's facing, 0.8, and the camera's side, 0.2), 0.28 m out and 0.2 m below the head's base: a phone held low before her. Placed by the camera's side alone (the first two tests, 1.2 and 8 W) it stood in her hair at her shoulder and lit nothing",
+    "_w": "4 W (the third test) read clearly blue from below, her neck near white; 3 W for the final"
+   }
+  }
  }
 }

@@ -103,12 +103,17 @@ def blender_cmd(args, threads=4):
     return ["blender", "-b", "--factory-startup", "-t", str(threads), "--python", str(ROOT / "blender/m5_animatic.py"), "--"] + args
 
 
+DETACH_TAIL = False
+
+
 def run_pool(jobs, procs):
-    """jobs: [(tag, argv, logpath)]: at most procs at once; returns {tag: returncode}."""
+    """jobs: [(tag, argv, logpath)]: at most procs at once; returns {tag: returncode}. With DETACH_TAIL (render
+    --detach-tail) the driver returns once its queue is empty, leaving its last jobs running, so a next driver chained
+    after it fills the slots they free (it counts them as other Blenders)."""
     LOGS.mkdir(parents=True, exist_ok=True)
     running, rc = [], {}
     q = list(jobs)
-    while q or running:
+    while q or (running and not DETACH_TAIL):
         # the cap: this pool's jobs plus any other Blender of this pipeline already running (an earlier driver's), and
         # renders/m5/animatic/logs/procs.txt, if present, lowers or raises it while the pool runs (the machine's RAM)
         cap = procs
@@ -144,10 +149,9 @@ def cmd_poses(a):
         S = A["slices"][a.slice]
         lo, hi = S["frames"]
         names = [k for k, v in A["spans"].items() if not k.startswith("_") and v["frames"][0] <= hi and v["frames"][1] >= lo]
-    groups = list(range(A["crowd_groups"]))
     jobs = []
     for w in names:
-        for g in groups:
+        for g in A["spans"][w].get("crowd_groups", list(range(A["crowd_groups"]))):
             out = OUT / "poses" / f"{w}_g{g}.json"
             if out.exists() and not a.force:
                 continue
@@ -171,6 +175,10 @@ def cmd_render(a):
         if a.test:
             argv += ["--test"]
         jobs.append((f"shot {s}", blender_cmd(argv, threads=a.threads), LOGS / f"shot_{s}{'_test' if a.test else ''}.log"))
+        for k, (va, vb) in sorted(montage_jobs(s).items()):
+            jobs.append((f"shot {s} k{k}", blender_cmd(["--what", "shot", "--shot", s, "--variant", str(k), "--frames", f"{va}-{vb}"]
+                                                         + (["--samples", str(a.samples)] if a.samples else []), threads=a.threads),
+                         LOGS / f"shot_{s}_k{k}.log"))
     rc = run_pool(jobs, a.procs)
     print("failed:", {k: v for k, v in rc.items() if v} or "none")
 
@@ -416,6 +424,25 @@ def cue_layers(name):
         layers.append(L("TapeArrow", "S4.1", {"src": "data/animatic/arrow_S4.1.json"}))
     if "S4.6" in want:
         layers.append(L("Banner", "S4.6", {"at": mark("S4.6")}))
+    # slice 2 (the kit's Root: the year roll S5.1-S5.2, Stat S5.1, Modal S5.6, ROTATE S6.1, counts S6.3-S6.5, LowerThird
+    # S7.1 and S7.3, Stat S7.3; S5.2's door sign is the hall's own card in the picture, not the pinned overlay)
+    if "S5.1" in want:
+        R_ = CUE["year"]["roll"]
+        layers.append({"kind": "YearStamp", "from": sh["S5.1"]["start_frame"], "frames": R_["frames"], "props": {"ticks": R_["ticks"]},
+                       "shot": "S5.1"})
+        layers.append(L("Stat", "S5.1", {"text": "50 / 100", "at": mark("S5.1")}))
+    if "S5.6" in want:
+        layers.append(L("Modal", "S5.6", {"at": mark("S5.6", 0)}))
+    if "S6.1" in want:
+        layers.append(L("Rotate", "S6.1", {"at": mark("S6.1"), "hold": 54}))
+    for s in ("S6.3", "S6.4", "S6.5"):
+        if s in want:
+            layers.append(L("Counts", s, {"tokens": CUE["counts"][s]["tokens"]}))
+    if "S7.1" in want:
+        layers.append(L("LowerThird", "S7.1", {"text": "Partner 3: sponsored", "at": mark("S7.1")}))
+    if "S7.3" in want:
+        layers.append(L("LowerThird", "S7.3", {"text": "Partner 4: efficiency", "at": mark("S7.3")}))
+        layers.append(L("Stat", "S7.3", {"text": "7 in 10", "at": mark("S7.3")}))
     # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
 
     if "S8.3" in want:
@@ -447,6 +474,32 @@ def cmd_overlays(a):
 
 
 # ---------------------------------------------------------------- edit
+
+def montage_source(f):
+    """Solve D's montage (renders/m3/dance/montage.json cuts): the variant k a song frame shows (each cut: from its beat to
+    its b_end the picture is its 'to'), or None for D's own picture."""
+    mp = ROOT / "renders/m3/dance/montage.json"
+    if not mp.exists():
+        return None
+    M = json.loads(mp.read_text())
+    b = beat_at((f + 0.5) / FPS)          # (the frame's middle: a cut on a shot's cut beat starts with the shot, not a frame early)
+    for c in M.get("cuts", []):
+        if "b_end" in c and c["b"] <= b < c["b_end"]:
+            return None if c["to"] == "D" else int(c["to"][1:])
+    return None
+
+
+def montage_jobs(s):
+    """The variant renders a shot needs: {k: (first frame, last frame)} over the frames its picture is variant k."""
+    f0, f1 = shot_range(s)
+    need = {}
+    for f in range(f0, f1 + 1):
+        k = montage_source(f)
+        if k is not None:
+            a_, b_ = need.get(k, (f, f))
+            need[k] = (min(a_, f), max(b_, f))
+    return need
+
 
 def shot_range(s):
     C = CAMS["shots"][s]
@@ -498,11 +551,12 @@ def label_text(s):
     C = CAMS["shots"][s]
     b = beats_of(s)
     ph = A["placeholders"].get(s, {}).get("label")
+    pv = A.get("provisional", {}).get(s)
+    if pv:
+        ph = f"{ph}  |  {pv}" if ph else pv
     t = f"{s}  beats {b[0]:g}-{b[1]:g}  {C['year']}"
     if s in A.get("camera_override", {}):
         t += "  stand-in camera (decisions 93 C29)"
-    elif s in A["slices"]["slice1"].get("last", []) and not ph:
-        t += "  placeholder camera (decisions 92-93)"
     return t, ph
 
 
@@ -530,6 +584,7 @@ def cmd_edit(a):
     for s in ([] if a.mux_only else order):
         f0, f1 = shot_range(s)
         fd = OUT / s / "frames"
+        MONTAGE_SHOTS[s] = bool(montage_jobs(s))
         blk = A["s1_1"]["black_until"] if s == "S1.1" else -1
         card = A["placeholders"].get(s, {}).get("card")
         if card:
@@ -550,7 +605,9 @@ def cmd_edit(a):
             if f < blk:
                 im = Image.new("RGB", tuple(A["size"]), (20, 20, 22) if card else (0, 0, 0))  # S1.1's black; a card's grey
             else:
-                im = Image.open(fd / f"{f:04d}.png").convert("RGB")
+                k_ = montage_source(f) if MONTAGE_SHOTS.get(s) else None
+                src_ = (OUT / s / f"variant_k{k_}" / "frames") if k_ is not None else fd
+                im = Image.open(src_ / f"{f:04d}.png").convert("RGB")
             if s == A["tape"]["pause"]["shot"] and frozen.get(f):
                 im = vhs(im, 1.0, rng, V, i, base)
             elif s == A["tape"]["slowed"]["shot"] and i < V["settle_frames"]:
@@ -664,6 +721,7 @@ def cmd_sheet(a):
 
 BANNED = {8, 23, 43}
 WCHK = {}
+MONTAGE_SHOTS = {}
 HALL_BANNED = {2}          # fig 2: only the silhouette in the window across the street, never in the hall (decisions 91 K12)
 HINTED = ["camcorder", "camera", "clock", "9:00", "coat", "ring", "note", "window", "red light", "envelope", "notice",
           "dust", "phone", "clicker", "monitor", "tapes", "sign"]
@@ -729,6 +787,15 @@ def cmd_check(a):
         else:
             r["camera"] = ("ok" if dev_ok and lens_ok else "FAIL") + f" ({len(cc)} frames, max dev {max(devs.values()) if devs else 'n/a'}"
         r["camera"] += f", frozen {frozen})" if frozen else ")"
+        # (A19, decisions 106: the camera file the shot was rendered on against the plan's file now, and the rig pin)
+        cf = sj.get("camera_file")
+        if cf:
+            import hashlib
+            now = hashlib.sha256((ROOT / cf["path"]).read_bytes()).hexdigest()[:16] if (ROOT / cf["path"]).exists() else None
+            r["camera_file"] = "ok (the plan's file as rendered)" if now == cf["sha256_16"] else f"STALE (rendered on {cf['sha256_16']}, the plan's is {now})"
+        else:
+            r["camera_file"] = "n/a (a stand-in camera)" if (C["status"] == "paper" or s in A.get("camera_override", {})) else "n/a (rendered before the record)"
+        r["rig_pin"] = sj.get("rig_pin", "before the record")
         miss_h = sorted((hidden & class_names) - class_hidden)
         leak = sorted(dressed & (hidden | cleared))
         CLn = sj.get("clones")
@@ -746,6 +813,10 @@ def cmd_check(a):
         if sj.get("class_people"):
             r["follow"] = "ok fig 17" if fp.get("fig") == 17 and fp.get("donor") is None and "follow3" not in class_hidden else \
             ("hidden by plan" if "follow3" in class_hidden else f"FAIL {fp}")
+            sc_ = sj.get("scene") or {}
+            if sc_.get("kind") in ("door", "s13"):
+                r["follow"] = ("ok fig 17, the scene's Follow (the class's copy out)" if sc_.get("vs_rig_export_m", {}).get("follow3") == 0.0
+                               else f"FAIL the scene's Follow off the rig's export: {sc_.get('vs_rig_export_m')}")
         # 3. banned figures
         figs = set()
         for n, p in sj.get("class_people", {}).items():
@@ -756,7 +827,7 @@ def cmd_check(a):
         figs |= {p["fig"] for p in sj.get("perimeter", [])}
         figs |= {int(k) for k in sj.get("figures_in_scene", {})}
         fis = sj.get("figures_in_scene", {})
-        if fis.get("2") and all(n.startswith("fig_02_seated_phone") for n in fis["2"]) and sj["year"] in ("2025", "2026"):
+        if fis.get("2") and all(n.startswith("fig_02_seated_phone") for n in fis["2"]) and A.get("year_hall", {}).get(sj["year"], sj["year"]) in ("2025", "2026"):
             figs.discard(2)          # (fig 2 is the silhouette in the window across the street, ballroom.py's apartment: allowed)
             r["fig2"] = "the window across the street only"
         bad = sorted((figs & BANNED) | (figs & HALL_BANNED))
@@ -820,7 +891,7 @@ def cmd_check(a):
                 wf = round(t_["song_t"] * FPS)
                 cue.append({"overlay": f"{t_['text']} ({l_['shot']})", "song_frame": f_, "on": f"'{t_['word']}' at {t_['song_t']:.3f} s (f{wf})",
                             "beat": round(beat_at(f_ / FPS), 2), "off_frames": f_ - wf})
-        elif k in ("Stat", "Rotate", "Banner", "TrackFrame") or (k == "Rec" and P.get("trackFrom") is not None):
+        elif k in ("Stat", "Rotate", "Banner", "TrackFrame", "Modal", "LowerThird") or (k == "Rec" and P.get("trackFrom") is not None):
             at = P.get("at", P.get("trackFrom"))
             f_ = start + at
             m = sh[l_["shot"]]["marks"][0]
@@ -905,13 +976,14 @@ def cmd_check(a):
                        "burn_in": "working labels only: shot, beats, year; PLACEHOLDER lines describe the picture column"}
     (OUT / f"checks_{a.slice}.json").write_text(json.dumps(res, indent=1))
     # the tables, as markdown
-    md = ["| Shot | Frames | Camera vs plan | Hidden and cleared absent | Follow | Banned figs | Dark-skinned in view | Tape | Window across the street | s/frame |",
-          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    md = ["| Shot | Frames | Camera vs plan | Camera file, rig pin | Hidden and cleared absent | Follow | Banned figs | Dark-skinned in view | Tape | Window across the street | s/frame |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         if r.get("state"):
-            md.append(f"| {r['shot']} | {r['frames']} | {r['state']} | | | | | | | |")
+            md.append(f"| {r['shot']} | {r['frames']} | {r['state']} | | | | | | | | |")
             continue
         md.append(f"| {r['shot']} | {r['frames']}{'' if r['frames_ok'] else ' MISSING'} ({r['rendered']} rendered, {r['copied']} copied) | {r['camera']} | "
+                  f"{r.get('camera_file', '')}, {r.get('rig_pin', '')} | "
                   f"{r['hidden_absent']} ({r['hidden_n']}) | {r['follow']} | {r['banned']} ({r['figs_n']} figures) | {r['dark']} | "
                   f"{r.get('tape', '')} | {r.get('window', '')} | {r['s_per_frame']} |")
     md += ["", "| Overlay | Song frame | Beat | On | Off (frames) |", "| --- | --- | --- | --- | --- |"]
@@ -940,7 +1012,10 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--mux-only", action="store_true", help="edit: the slice from the per-shot mp4s already made")
+    ap.add_argument("--detach-tail", action="store_true", help="render/poses: return once the queue is empty (see run_pool)")
     a = ap.parse_args()
+    global DETACH_TAIL
+    DETACH_TAIL = a.detach_tail
     fn = globals().get(f"cmd_{a.cmd}")
     if fn is None:
         raise SystemExit(f"unknown command {a.cmd}")

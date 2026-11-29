@@ -1065,7 +1065,10 @@ def door_and_coat(door_open=0.0):
     dm = K.paint_mat("door_paint", "door", "#4a3a36", Y["fade"], Y["stain"] * 0.3, z_top=PZ + h, z_span=2.5, seed=11.0)
     trim = K.mat("door_trim", "#24181a", 0.5)
     brass = K.mat("brass", "brass", 0.4, metal=0.8)
-    hinge = K.empty("door_hinge", (dx - w / 2, Y0 - 0.05, PZ))
+    # (props.door.hinge: "west" as built at M3, or "east" (decisions 103's A20: the door scene's handle on her right as she
+    # faces the door, door.json): the hinge on the east jamb, the door's geometry mirrored about it, the card kept readable)
+    east = str(d.get("hinge", "west")).startswith("east")
+    hinge = K.empty("door_hinge", (dx + w / 2 if east else dx - w / 2, Y0 - 0.05, PZ))
     b = K.B([dm, brass, trim])
     b.box((w / 2, 0, h / 2), (w - 0.02, 0.05, h - 0.01), 0)
     for zc, hh in ((0.62, 0.7), (1.62, 0.95)):
@@ -1075,7 +1078,7 @@ def door_and_coat(door_open=0.0):
     b.rod((w - 0.12, 0.05, 1.02), (w - 0.25, 0.06, 1.02), 0.012, 1)
     b.cyl((w - 0.12, 0.045, 0.93), 0.012, 0.01, 1, axis=(0, 1, 0))
     OBJ["door"] = b.obj("door", parent=hinge)
-    POINTS["door_handle"] = (dx - w / 2 + w - 0.2, Y0 + 0.01, PZ + 1.02)
+    POINTS["door_handle"] = ((dx + w / 2 - w + 0.2) if east else (dx - w / 2 + w - 0.2), Y0 + 0.01, PZ + 1.02)
     # the door card (S5.2): the overlay kit's texture if it exists, else a placeholder card
     sign = PROPS["door_sign"]
     sw, sh = sign["size"]
@@ -1095,6 +1098,12 @@ def door_and_coat(door_open=0.0):
                                   K.mat("tape_clear", "#c8c4b8", 0.3, alpha=0.6), parent=hinge)
     OBJ["door_sign"] = card
     OBJ["door_hinge"] = hinge
+    OBJ["door_hinge_sign"] = 1.0 if east else -1.0
+    if east:
+        hinge.scale.x = -1.0
+        for o in hinge.children:               # (the card, its text and tape: mirrored back so they read)
+            if "door_sign" in o.name:
+                o.scale.x *= -1.0
     set_door(door_open)
     # architrave, the lobby behind (dim), EXIT sign (battery: stays lit when the hall's lights cut)
     ab = K.B([trim])
@@ -1762,7 +1771,7 @@ def set_backroom_door(u, frame=None):
 
 
 def set_door(u, frame=None):
-    OBJ["door_hinge"].rotation_euler.z = -u * math.radians(100)
+    OBJ["door_hinge"].rotation_euler.z = OBJ.get("door_hinge_sign", -1.0) * u * math.radians(100)
     _key(OBJ["door_hinge"], "rotation_euler", frame)
 
 

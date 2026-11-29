@@ -75,7 +75,7 @@ def do_poses(a):
     import m5_crowd_poses as MCP
     MCP.OUT = OUT / "poses"
     w = AN["spans"][a.window]
-    b0, b1 = w["beats"]
+    b0, b1 = w.get("crowd_beats", w["beats"])        # (the prelude's crowd: its 8-20 window, held before beat 8)
     for g in [int(x) for x in a.groups.split(",")]:
         MCP.run(b0, b1, g, a.window)
 
@@ -99,7 +99,7 @@ def beat_bar(b):
 def time_map(sid, C):
     """[(song frame, scene time, camera matrix 4x4, frozen)] for the shot's edit frames, and the camera data."""
     paper = C["status"] == "paper"
-    st = SHOT_T[sid]
+    st = SHOT_T.get(sid)          # (an edit insert, S6.9a, has no row in timing/shot_times.json: computed only)
     if C.get("_override"):
         # a stand-in camera the decisions name for the animatic (config camera_override): static, from its loc and target
         ov = C["_override"]
@@ -161,6 +161,11 @@ def time_map(sid, C):
 
 
 CAM_REINDEX = {}
+# this pipeline's running Blender pids (gpu_wait's "mine"): in scratch/, not renders/, so scripts/manifest.sh never hashes a
+# file that vanishes as a shot ends (decisions 109); the old renders/m5/animatic/logs/pids/ is still read while emptying
+PID_DIR = ROOT / "scratch" / "m5_animatic" / "pids"
+ARGS = None
+SCENE_FL = None
 _SEQ = json.loads((ROOT / "config" / "m5_sequence.json").read_text())
 _G = None
 
@@ -312,6 +317,366 @@ def window_seen(camo, cam, size, BR):
     return int(inside.sum()), seen
 
 
+def ghost(objs, alpha):
+    """Half-transparent (S5.1: "a half-transparent third dancer"): each material copied with a transparent mix."""
+    done = {}
+    for o in objs:
+        if o.type != "MESH":
+            continue
+        for sl in o.material_slots:
+            m0 = sl.material
+            if m0 is None:
+                continue
+            if m0.name not in done:
+                m = m0.copy()
+                m.name = f"{m0.name}_ghost"
+                if hasattr(m, "surface_render_method"):
+                    m.surface_render_method = "BLENDED"
+                nt = m.node_tree
+                out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+                if out is not None and out.inputs["Surface"].is_linked:
+                    src = out.inputs["Surface"].links[0].from_socket
+                    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+                    mx = nt.nodes.new("ShaderNodeMixShader")
+                    mx.inputs[0].default_value = 1.0 - alpha
+                    nt.links.new(src, mx.inputs[1])
+                    nt.links.new(tr.outputs[0], mx.inputs[2])
+                    nt.links.new(mx.outputs[0], out.inputs["Surface"])
+                done[m0.name] = m
+            sl.link = "OBJECT"
+            sl.material = done[m0.name]
+    return len(done)
+
+
+def featureless(objs, alpha):
+    """Decisions 103 (A21): the third dancer has no cast look of his own: his hair, brows, lashes and eyes hidden, every
+    other mesh (body and clothes) in one neutral matte grey, half-transparent (mixed with transparency at alpha), so nobody
+    reads him as Partner 4, whose body (fig 24) he is solved on, or as anyone else."""
+    m = bpy.data.materials.get("m5a_featureless") or bpy.data.materials.new("m5a_featureless")
+    m.use_nodes = True
+    if hasattr(m, "surface_render_method"):
+        m.surface_render_method = "BLENDED"
+    nt = m.node_tree
+    nt.nodes.clear()
+    bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bs.inputs["Base Color"].default_value = tuple(AN["scene_look"]["featureless_rgb"]) + (1.0,)
+    bs.inputs["Roughness"].default_value = 0.9
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    mx.inputs[0].default_value = 1.0 - alpha
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(bs.outputs[0], mx.inputs[1])
+    nt.links.new(tr.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    hide_words = ("hair", "brow", "lash", "eye", "teeth", "tongue")
+    hidden, kept = [], 0
+    for o in objs:
+        if o.type != "MESH":
+            continue
+        nm = o.name.lower()
+        if any(w_ in nm for w_ in hide_words):
+            o.hide_render = True
+            hidden.append(o.name.split(".")[-1][:30])
+            continue
+        for sl in o.material_slots:
+            sl.link = "OBJECT"
+            sl.material = m
+        kept += 1
+    return {"meshes_grey": kept, "hidden": hidden}
+
+
+def setup_scene(sid, kind, fl, info, BR, log):
+    """Round 32's scenes (blender/dance_scenes.py, config/scenes_rig.json), solved here exactly as dance_scenes solves them:
+    - "stranger_floor" (S5.1): the third dancer's shadow of the Follow's track in the class's plan, beats 120-124 (planned
+      from 118), half-transparent;
+    - "door" (S5.2-S5.7): her walk, stance and hands on the props' marks on the scene's own clock (beats 124-143), the third
+      dancer at her shoulder and at her ear (S5.6), half-transparent; the class's own Follow hidden (the scene's is hers);
+      the props placed from renders/m3/dance/door/door.json: the coat rack moved to its rack, the coat on its hook or in her
+      right hand, the door turned so its handle is the scene's, her phone face-down on her left palm while she holds it.
+    Checked against the rig's exports (door/joints.npz; scenes_solve/stranger_floor.npz)."""
+    import dance_scenes as DSC
+    cfg = D.cfg_load()
+    t0 = time.time()
+    SF = DSC._scene_floor_class()
+    rep = {"kind": kind}
+    SA = AN["scene_look"]
+    if kind == "stranger_floor":
+        CP, her = DSC.class_her_track()
+        S = DSC.SC["stranger"]
+        steps = sorted((k.t, F) for F in "LR" for k in her.feet[F] if k.kind not in ("tap", "kick", "start"))
+        pb0, pb1 = S["floor"]["plan_b"]
+
+        def build(P):
+            fl_ = S["floor"]["side_flip_b"]
+
+            def off(b):
+                u = DS.smooth(min(max((b - fl_[0]) / (fl_[1] - fl_[0]), 0.0), 1.0))
+                return S["back_m"], S["side_m"] * (1.0 - 2.0 * u)
+            DSC.shadow_keys(P, P.tracks["stranger"], lambda t: her.pelvis(t), lambda t: float(her.yaw(t)[0]), steps, pb0, pb1, off)
+            g_ = P.tracks["ghost"]
+            g_.key(P.t0, (0.0, 100.0), 90.0)
+            g_.key(P.T(pb1 + 2), (0.0, 100.0), 90.0)
+            g_.step(DS.StepEv(P.t0, P.t0, "L", "start", "start"))
+            g_.step(DS.StepEv(P.t0, P.t0, "R", "start", "start"))
+            g_.walks.append((P.t0 - 1.0, P.T(pb1 + 3)))
+        ob0, ob1 = S["floor"]["out_b"]
+        fs = SF(cfg, ob0, ob1, [("stranger", "lead", S["fig"]), ("ghost", "follow", 17)], pb0, pb1, build, "stranger_floor")
+        fs.solve(checks=False, contacts=False)
+        for o in fs.dancers["ghost"].coll.all_objects:
+            o.hide_render = True
+        ref = ROOT / "renders" / "m3" / "scenes_solve" / "stranger_floor.npz"
+        rep["stranger_look"] = featureless(list(fs.dancers["stranger"].coll.all_objects), SA["stranger_alpha"])
+        names = ["stranger"]
+    else:
+        # "door" (S5.2-S5.7) or "s13" (S1.3: she hangs her coat before the dance), as dance_scenes.solve_door solves them
+        D.HAND_TARGETS = DSC.make_targets(kind, chain=D.box_targets if getattr(D, "BOX", None) else None)
+        if kind == "door":
+            b0, b1, pb0, pb1 = 124, 143, 123, 144
+            tracks = [("follow3", "follow", 17), ("stranger", "lead", DSC.SC["stranger"]["fig"])]
+            build, sub = DSC.build_door, "door"
+        else:
+            S13 = DSC.SC["door_scene"]["s13"]
+            (b0, b1), (pb0, pb1) = S13["b"], S13["plan_b"]
+            tracks = [("follow3", "follow", 17)]
+            build, sub = DSC.build_s13, "door_s13"
+        fs = SF(cfg, b0, b1, tracks, pb0, pb1, build, f"scene_{kind}")
+        for d in fs.dancers.values():
+            d.scene = kind
+        fs.solve(checks=False, contacts=True)
+        global SCENE_FL
+        SCENE_FL = fs
+        ref = ROOT / "renders" / "m3" / "dance" / sub / "joints.npz"
+        # the class's own Follow out (the scene's is hers); the third dancer half-transparent
+        for o in fl.dancers["follow3"].coll.all_objects:
+            o.hide_render = True
+        if "stranger" in fs.dancers:
+            rep["stranger_look"] = featureless(list(fs.dancers["stranger"].coll.all_objects), SA["stranger_alpha"])
+        rep["props"] = door_props(BR, fs, sub)
+        names = [n for n in ("follow3", "stranger") if n in fs.dancers]
+    # against the rig's export, every frame both have
+    Z = np.load(ref)
+    zf = [int(x) for x in Z["frames"]]
+    dev = {}
+    for nm in names:
+        if f"kp_{nm}" not in Z.files:
+            continue
+        both = [f for f in zf if fs.frames[0] <= f <= fs.frames[-1]]
+        A_ = np.asarray([fs.kp[nm][f - fs.frames[0]] for f in both])
+        dev[nm] = round(float(np.abs(A_ - Z[f"kp_{nm}"][[zf.index(f) for f in both]]).max()), 6)
+    rep.update({"frames": [fs.frames[0], fs.frames[-1]], "vs_rig_export_m": dev, "solve_s": round(time.time() - t0, 1)})
+    return rep
+
+
+def door_props(BR, fs, sub="door"):
+    """The door scene's props from door.json (renders/m3/dance/<sub>/): the hall's rack and handle checked against it, the
+    coat keyed on its hook or in her hand, her phone keyed to her left palm while she holds it. S1.3 (sub door_s13): the coat
+    in her right hand, following her palm, until the hand leaves the hook (its 'hook' moment's end), on the hook after."""
+    Dj = json.loads((ROOT / "renders" / "m3" / "dance" / sub / "door.json").read_text())
+    P_ = Dj["props"]
+    out = {}
+    if sub == "door_s13":
+        rack = bpy.data.objects.get("bal_coat_rack")
+        if rack is not None:
+            out["rack_off_m"] = round(float((Vector((rack.location.x, rack.location.y)) - Vector(P_["rack"]["xy"])).length), 3)
+        coat = BR.OBJ.get("coat")
+        G_ = DS.Grid(swing=DS.default_cfg()["swing"])
+        on_hook = [m for m in Dj["moments"] if m["hand"] == "Right" and m.get("on") == "hook"]
+        if coat is not None and on_hook:
+            f_rel = int(round(G_.time(on_hook[0]["beats"][1]) * FPS))
+            f0_ = Dj["frames"][0]
+            palms = Dj["palms"]["Right"]
+            i_rel = min(max(f_rel - f0_, 0), len(palms) - 1)
+            base = coat.location.copy()
+            for i, p_ in enumerate(palms):
+                f = f0_ + i
+                coat.location = base + ((Vector(p_) - Vector(palms[i_rel])) if f < f_rel else Vector())
+                coat.keyframe_insert("location", frame=f)
+            out["coat_in_hand_until"] = f_rel
+            out["coat_note"] = Dj["coat"] if isinstance(Dj["coat"], str) else None
+        return out
+    # the hall's props are where door.json puts them (config/ballroom.json, decisions 103 A20): checked, not moved
+    rack = bpy.data.objects.get("bal_coat_rack")
+    if rack is not None:
+        out["rack_off_m"] = round(float((Vector((rack.location.x, rack.location.y)) - Vector(P_["rack"]["xy"])).length), 3)
+    out["handle_off_m"] = round(float((Vector(BR.POINTS["door_handle"]) - Vector(P_["door"]["handle"])).length), 3)
+    # the coat: on its hook as built, in her right hand following her palm from the moment she takes it
+    coat = BR.OBJ.get("coat")
+    if coat is not None:
+        base = coat.location.copy()
+        held = [c for c in Dj["coat"] if c["on"] == "hand" and c.get("at")]
+        a0 = Vector(held[0]["at"]) if held else None
+        for c in Dj["coat"]:
+            coat.location = base + ((Vector(c["at"]) - a0) if (c["on"] == "hand" and c.get("at") and a0 is not None) else Vector())
+            coat.keyframe_insert("location", frame=c["frame"])
+        out["coat_frames_in_hand"] = len(held)
+    # her phone, face-down on her left palm from the moment it's in her hand to the moment it leaves
+    mom = [m for m in Dj["moments"] if m["hand"] == "Left" and ("phone" in (m.get("on"), m.get("to"), m.get("from")))]
+    if mom:
+        G_ = DS.Grid(swing=DS.default_cfg()["swing"])
+        a_ = round(G_.time(min(m["beats"][0] for m in mom)) * FPS)
+        z_ = round(G_.time(max(m["beats"][1] for m in mom)) * FPS)
+        me = bpy.data.meshes.new("m5a_phone")
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        bm.to_mesh(me)
+        bm.free()
+        ph = bpy.data.objects.new("m5a_phone", me)
+        ph.scale = (0.075, 0.155, 0.009)
+        mat = bpy.data.materials.new("m5a_phone")
+        mat.diffuse_color = (0.02, 0.02, 0.025, 1)
+        mat.use_nodes = True
+        bs = mat.node_tree.nodes.get("Principled BSDF")
+        if bs is not None:
+            bs.inputs["Base Color"].default_value = (0.02, 0.02, 0.025, 1)
+        me.materials.append(mat)
+        bpy.context.scene.collection.objects.link(ph)
+        f0_ = Dj["frames"][0]
+        for i, p_ in enumerate(Dj["palms"]["Left"]):
+            f = f0_ + i
+            show = a_ <= f <= z_
+            ph.location = Vector(p_) + Vector((0, 0, 0.012))
+            ph.keyframe_insert("location", frame=f)
+            ph.hide_render = not show
+            ph.keyframe_insert("hide_render", frame=f)
+        out["phone_frames"] = [a_, z_]
+    return out
+
+
+def stage_props(sid, PR, rows, BR, fl):
+    """The picture's own staged props (config props), keyed on the scene's clock, with the hall's own setters:
+    - exit_flicker (S6.7, "the exit sign, flickering"): the EXIT sign's level keyed every frame, full but for short dips
+      (config/seeds.json m5_animatic, sub-stream [seed, sub]);
+    - banner (S7.1, "a 'Sponsored' banner unrolls across the slot"): the hall's roller banner unrolled 0..1 between two song
+      frames, eased, its word in plain type near the hem riding down with the weight (the hall's cloth is blank, for the
+      film's crisp overlay label: the animatic's stand-in for it);
+    - underlight (S7.6, "her face, lit blue from below"): a small blue light under her chin on her camera side, moved with
+      her head every frame. Returns (record, the underlight's per-frame mover or None)."""
+    out, mover = {}, None
+    ts = [r[1] for r in rows]
+    t0_, t1_ = int(math.floor(min(ts))) - 1, int(math.ceil(max(ts))) + 1
+    E = PR.get("exit_flicker")
+    if E:
+        seed = json.loads((ROOT / "config" / "seeds.json").read_text())["m5_animatic"]
+        rng = np.random.default_rng([seed, int(E["sub"])])
+        lv, run_ = [], 0
+        for f in range(t0_, t1_ + 1):
+            if run_ > 0:
+                run_ -= 1
+                u = lv[-1]
+            elif rng.random() < E["p_dip"]:
+                run_ = int(rng.integers(E["dip_frames"][0], E["dip_frames"][1] + 1)) - 1
+                u = float(rng.uniform(E["low"][0], E["low"][1]))
+            else:
+                u = 1.0
+            lv.append(u)
+            BR.set_exit(u, frame=f)
+        out["exit_flicker"] = {"frames": [t0_, t1_], "dipped_frames": int(sum(1 for x in lv if x < 1.0)),
+                               "lowest": round(min(lv), 3), "seed": [seed, int(E["sub"])]}
+    Bn = PR.get("banner")
+    if Bn:
+        fa, fb = Bn["frames"]
+        bp = BR.PROPS["banner"]
+        txt = None
+        if Bn.get("text"):
+            cu = bpy.data.curves.new("m5a_banner_text", "FONT")
+            cu.body = Bn["text"]
+            cu.align_x = "CENTER"
+            cu.size = Bn["text_h_m"]
+            txt = bpy.data.objects.new("m5a_banner_text", cu)
+            txt.rotation_euler = (math.pi / 2, 0.0, 0.0)          # (standing in x-z, read from -Y as the cloth faces)
+            mt = bpy.data.materials.new("m5a_banner_ink")
+            mt.use_nodes = True
+            bs = mt.node_tree.nodes.get("Principled BSDF")
+            if bs is not None:
+                bs.inputs["Base Color"].default_value = tuple(Bn.get("ink", [0.05, 0.05, 0.06])) + (1.0,)
+                bs.inputs["Roughness"].default_value = 0.8
+            cu.materials.append(mt)
+            bpy.context.scene.collection.objects.link(txt)
+        for f in range(t0_, t1_ + 1):
+            u = min(1.0, max(0.0, (f - fa) / max(1, fb - fa)))
+            u = u * u * (3 - 2 * u) * Bn.get("to", 1.0)
+            BR.set_banner(u, frame=f)
+            if txt is not None:
+                drop = bp["drop"] * u
+                txt.location = (bp["pos"][0], bp["pos"][1] - 0.075, bp["pos"][2] - 0.05 - drop + Bn["text_above_hem_m"])
+                txt.keyframe_insert("location", frame=f)
+                txt.hide_render = drop < Bn["text_above_hem_m"] + Bn["text_h_m"] + 0.1
+                txt.keyframe_insert("hide_render", frame=f)
+        out["banner"] = {"frames": [fa, fb], "to": Bn.get("to", 1.0), "text": Bn.get("text"), "drop_m": bp["drop"]}
+    U = PR.get("underlight")
+    if U:
+        rig = fl.dancers[U["who"]].rig
+        ld = bpy.data.lights.new("m5a_underlight", "POINT")
+        ld.energy = U["w"]
+        ld.color = tuple(U["rgb"])
+        ld.shadow_soft_size = U.get("radius_m", 0.04)
+        lo = bpy.data.objects.new("m5a_underlight", ld)
+        bpy.context.scene.collection.objects.link(lo)
+
+        class _Mover:
+            def update(self, camo):
+                pb_ = rig.pose.bones["mixamorig:Head"]
+                hd = rig.matrix_world @ pb_.head
+                # in front of her face (the head bone's +Z, as the hips' faces her partner), a little toward the camera:
+                # a phone held low before her, not beside her shoulder (in her hair) as the camera's side alone put it
+                fw = rig.matrix_world.to_3x3() @ (pb_.matrix.to_3x3() @ Vector((0, 0, 1)))
+                tc = camo.matrix_world.translation - hd
+                fw.z = tc.z = 0.0
+                fw = fw.normalized() if fw.length > 1e-6 else Vector((0, -1, 0))
+                tc = tc.normalized() if tc.length > 1e-6 else fw
+                to = (fw * 0.8 + tc * 0.2).normalized()
+                lo.location = hd + to * U["toward_camera_m"] + Vector((0, 0, -U["below_m"]))
+        mover = _Mover()
+        out["underlight"] = {k: U[k] for k in ("who", "w", "rgb", "below_m", "toward_camera_m")}
+    return out, mover
+
+
+def setup_box(BR):
+    """Partner 4's box (round 32-33; renders/m3/dance/verse3/box.json, config/box_rig.json): a box keyed per frame to its
+    centre and yaw from the reach on (held at its first pose before, its last after), and the table under it."""
+    Bj = json.loads((ROOT / "renders" / "m3" / "dance" / "verse3" / "box.json").read_text())
+    BXc = json.loads((PIN / "config" / "box_rig.json").read_text())
+    w, d_, h = BXc["size_m"]["w"], BXc["size_m"]["d"], BXc["size_m"]["h"]
+    import bmesh
+    def cube(name, sx, sy, sz, rgba):
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(name, me)
+        o.scale = (sx, sy, sz)
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        bs = m.node_tree.nodes.get("Principled BSDF")
+        if bs is not None:
+            bs.inputs["Base Color"].default_value = rgba
+            bs.inputs["Roughness"].default_value = 0.8
+        me.materials.append(m)
+        bpy.context.scene.collection.objects.link(o)
+        return o
+    box = cube("m5a_box", d_, w, h, (0.55, 0.42, 0.28, 1))       # (cardboard; its d axis along his facing: local x)
+    for fr in Bj["frames"]:
+        box.location = fr["centre"]
+        box.rotation_euler = (0, 0, math.radians(fr["yaw_deg"]))
+        box.keyframe_insert("location", frame=fr["frame"])
+        box.keyframe_insert("rotation_euler", frame=fr["frame"])
+    T = Bj["table"]
+    tz = T["top_z"]
+    ne = T["near_edge_centre"]
+    fa = math.radians(T["facing_deg"])
+    cx = ne[0] + math.cos(fa) * T["depth_m"] / 2
+    cy = ne[1] + math.sin(fa) * T["depth_m"] / 2
+    tab = cube("m5a_box_table", T["depth_m"], T["width_m"], 0.04, (0.3, 0.2, 0.14, 1))
+    tab.location = (cx, cy, tz - 0.02)
+    tab.rotation_euler = (0, 0, fa)
+    legs = cube("m5a_box_table_legs", T["depth_m"] * 0.8, T["width_m"] * 0.8, tz - 0.04, (0.2, 0.14, 0.1, 1))
+    legs.location = (cx, cy, (tz - 0.04) / 2)
+    legs.rotation_euler = (0, 0, fa)
+    return {"frames": [Bj["frames"][0]["frame"], Bj["frames"][-1]["frame"]], "size_m": [w, d_, h], "table_top_z": tz}
+
+
 def freeze_frame():
     import dance_clones as DCL
     return DCL.frame_of(DCL.CL["freeze"]["b"])
@@ -370,8 +735,54 @@ def setup_clones(sid, C, log, BR, STG):
     builds = CLc["builds"]
     if (ST["lead_donor"], ST["follow_donor"]) != (builds["lead"]["donor"], builds["follow"]["donor"]):
         raise SystemExit(f"the staged donors {ST['lead_donor']}/{ST['follow_donor']} aren't the clone builds' {builds}")
-    st = {"info": {"floor": fl}, "S": {"couple": [F["name"]]}, "hidden": class_hidden}
+    # solve D (the final chorus; CLONE_RIG=config/clone_rig_D.json): lane 1's lead in his own (cast) look, as round 31's
+    # review renders have him; with a montage variant (--variant k): D's main couple hidden, lane k's slot left out, and
+    # the variant's two couples solved beside (the Follow with lane k's lead in his own body, moved by montage.json's
+    # offset; lane 1's lead with lane k's follow, moved as D's main couple), exactly as dance_clones.solve / render_D
+    own = set()
+    var = getattr(ARGS, "variant", None)
+    vf = None
+    rep_v = None
+    skip_slots = set()
+    if "montage" in CLc:
+        own = {F["lead_name"]}
+    if var is not None:
+        MJ = json.loads((ROOT / "renders" / "m3" / "dance" / "montage.json").read_text())
+        vinfo = MJ["variants"][f"k{var}"]
+        for nm in (F["name"], F["lead_name"]):
+            for o in fl.dancers[nm].coll.all_objects:
+                o.hide_render = True
+        skip_slots.add(f"lane{var}")
+        DCL.VARIANT = str(var)
+        vf = DCL.CloneFloor(cfg, b0, CLc["montage"]["b"][1] + 0.25)
+        DCL.VARIANT = None
+        vf.solve(checks=False, contacts=True)
+        off = vinfo["her_offset_m"]
+        for nm in (vinfo["lead"], F["name"]):
+            vf.dancers[nm].rig.location = (off[0], off[1], 0.0)
+        for nm in (vinfo["lane1_lead"], vinfo["lane1_follow"]):
+            vf.dancers[nm].rig.location = (pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0)
+        Zv = np.load(ROOT / (CLc["solve_dir"] + f"_k{var}") / "joints_solved.npz")
+        zv = [int(x) for x in Zv["frames"]]
+        dv = {}
+        for nm in vf.kp:
+            if f"kp_{nm}" in Zv.files:
+                both = [f for f in zv if vf.frames[0] <= f <= vf.frames[-1]]
+                dv[nm] = round(float(np.abs(np.asarray([vf.kp[nm][f - vf.frames[0]] for f in both]) -
+                                            Zv[f"kp_{nm}"][[zv.index(f) for f in both]]).max()), 6)
+        rep_v = {"variant": var, "lead": vinfo["lead"], "vs_rig_solve_m": dv, "her_offset_m": off}
+    st = {"info": {"floor": fl}, "S": {"couple": [F["name"]]}, "hidden": class_hidden + sorted(own)}
     done = STG.stage_clones(st, follow_face=AN["clones"]["follow_face"])
+    M5C_ = json.loads((ROOT / "config" / "m5_cast.json").read_text())
+    if own:
+        M5o = dict(M5C_, dancers={k: v for k, v in M5C_["dancers"].items() if k in own})
+        done += [f"{k} (own look)" for k in STG.stage_cast(fl, M5o)]
+    if vf is not None:
+        vown = {F["name"], vinfo["lead"], vinfo["lane1_lead"]}
+        stv = {"info": {"floor": vf}, "S": {"couple": [F["name"]]}, "hidden": sorted(vown - {F["name"]})}
+        done += [f"variant:{n}" for n in STG.stage_clones(stv, follow_face=AN["clones"]["follow_face"])]
+        M5v = dict(M5C_, dancers={k: v for k, v in M5C_["dancers"].items() if k in vown})
+        done += [f"variant:{k} (own look)" for k in STG.stage_cast(vf, M5v)]
     for nm in class_hidden:
         for o in fl.dancers[nm].coll.all_objects:
             o.hide_render = True
@@ -387,6 +798,8 @@ def setup_clones(sid, C, log, BR, STG):
     sp_default = None
     inst, skipped = 0, []
     for t in DCL.targets(geo):
+        if t["slot"] in skip_slots:
+            continue
         ang = t["angle"]
         R = Matrix.Rotation(ang, 4, "Z")
         if t.get("src_point") is not None:
@@ -420,6 +833,8 @@ def setup_clones(sid, C, log, BR, STG):
                      "instances": inst, "hidden_slots": skipped,
                      "watchers": {"fig": Wc["fig"], "n": len(wat), "head_tilt": tilt} if Wc else None,
                      "follow_face": AN["clones"]["follow_face"], "solve_s": round(time.time() - t0, 1)}
+    if rep_v is not None:
+        log["clones"]["variant"] = rep_v
     log["class_hidden"] = class_hidden
     log["class_people"] = {n: {"fig": d.track.person, "donor": None if n == F["name"] else
                                (builds["follow"]["donor"] if d.track.role == "follow" else builds["lead"]["donor"]),
@@ -520,8 +935,7 @@ def slot_line(sid, C, W, rows, cam, BR):
 
 def win_of_joints(rows):
     """The accepted span whose joints hold the shot's frames (the class's held start before 322: verse1)."""
-    cs = AN["class_start_frame"]
-    f = max(int(round(rows[0][1])), cs)
+    f = int(round(rows[0][1]))
     for k, v in AN["spans"].items():
         if k.startswith("_") or not v.get("class"):
             continue
@@ -695,7 +1109,7 @@ def look(BR, L, wide, samples):
 def gpu_wait(log):
     """Wait while another Blender (not this process's family) renders on the GPU (nvidia-smi's process list)."""
     me = {os.getpid(), os.getppid()}
-    mine_dir = OUT / "logs" / "pids"
+    mine_dir = PID_DIR
     waited = 0
     while True:
         try:
@@ -704,7 +1118,7 @@ def gpu_wait(log):
             out2 = subprocess.run(["nvidia-smi"], capture_output=True, text=True, timeout=20).stdout
         except Exception:
             return waited
-        mine = {int(p.stem) for p in mine_dir.glob("*.pid")} if mine_dir.exists() else set()
+        mine = {int(p.stem) for d_ in (mine_dir, OUT / "logs" / "pids") if d_.exists() for p in d_.glob("*.pid")}
         pids = set()
         for line in (out + "\n" + out2).splitlines():
             if "blender" not in line.lower():
@@ -725,8 +1139,13 @@ def gpu_wait(log):
 
 def do_shot(a):
     T0 = time.time()
+    global ARGS
+    ARGS = a
     sid = a.shot
     C = CAMS["shots"][sid]
+    for k_, v_ in AN["spans"].items():
+        if not k_.startswith("_") and v_.get("clone_rig") and C.get("frames") and v_["frames"][0] <= C["frames"][0] <= v_["frames"][1]:
+            os.environ["CLONE_RIG"] = v_["clone_rig"]          # (dance_clones reads it on import: solve D for the final chorus)
     OV = AN.get("camera_override", {}).get(sid)
     if OV:
         ch = json.loads((ROOT / OV["from"]).read_text())[sid]["chosen"]
@@ -748,12 +1167,17 @@ def do_shot(a):
     if window_of(int(math.ceil(t_hi))) != win:
         raise SystemExit(f"{sid}: scene times {t_lo}-{t_hi} cross span windows")
     W = AN["spans"][win]
-    sd = OUT / sid
+    sd = OUT / sid if a.variant is None else OUT / sid / f"variant_k{a.variant}"
     (sd / "frames").mkdir(parents=True, exist_ok=True)
     log = {"shot": sid, "status": C["status"], "year": C["year"], "frames": [f0, f1], "window": win,
            "camera_override": dict(OV, **C["_override"]) if OV else None, "camera_reindexed": CAM_REINDEX.get(sid),
            "scene_time": [round(t_lo, 3), round(t_hi, 3)], "framing": C.get("framing")}
-    pid_dir = OUT / "logs" / "pids"
+    # (what the camera was, for a later re-check against a new plan: the camera file's hash and the rig pin)
+    import hashlib
+    cp_ = ROOT / C["path"] if C.get("path") and not paper and not OV else None
+    log["camera_file"] = {"path": C.get("path"), "sha256_16": hashlib.sha256(cp_.read_bytes()).hexdigest()[:16]} if cp_ and cp_.exists() else None
+    log["rig_pin"] = AN["rig_pin"]["commit"]
+    pid_dir = PID_DIR
     pid_dir.mkdir(parents=True, exist_ok=True)
     (pid_dir / f"{os.getpid()}.pid").write_text(sid)
     try:
@@ -772,7 +1196,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     M5CAST = scale_people()
     LOOK = json.loads((ROOT / "config" / "m4_look.json").read_text())["crowd"]
     L = LOOK["probe_c"]["look"]
-    year = C["year"]
+    year = AN.get("year_hall", {}).get(C["year"], C["year"])
     door0 = 0.0
     if sid == "S1.1":
         door0 = AN["s1_1"]["door"][0][1]
@@ -821,8 +1245,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         # ---- the class
         cs = AN["class_start_frame"]
         # the accepted span exactly, start and end: the footwork plan's horizon is the span's end (+4 beats), and a solve
-        # ending elsewhere settles the footwork differently (up to 18 cm off the accepted joints near a span's end); before
-        # the class starts (the intro window) it holds verse 1's first frame
+        # ending elsewhere settles the footwork differently (up to 18 cm off the accepted joints near a span's end); the
+        # prelude (S1.1-S1.3) is its own span now (rig round 32), its first frame held before beat 0
         span = tuple(W["class"] if W["class"] is not None else AN["spans"]["verse1"]["class"])
         info = D.add_dancers(span=span, lanes=None, into_current=True, checks=False, contacts=True)
         fl = info["floor"]
@@ -839,7 +1263,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         jname = win if W["class"] is not None else "verse1"
         J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
         jf = [int(x) for x in J["frames"]]
-        want = sorted({min(max(int(round(r[1])), cs), info["frames"][1]) for r in rows})
+        want = sorted({min(max(int(round(r[1])), info["frames"][0]), info["frames"][1]) for r in rows})
         want = [f for f in want if f in jf and info["frames"][0] <= f <= info["frames"][1]]
         dev = 0.0
         for name in fl.dancers:
@@ -853,6 +1277,10 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         log["class_cast"] = {k: v for k, v in cast_done.items()}
         log["class_people"] = {n: {"fig": p["person"], "donor": (M5CAST["dancers"].get(n) or {}).get("donor"),
                                    "label": p["label"]} for n, p in info["people"].items()}
+        if AN.get("scenes", {}).get(sid):
+            log["scene"] = setup_scene(sid, AN["scenes"][sid], fl, info, BR, log)
+        if W.get("box") or AN.get("box", {}).get("shots", {}).get(sid):
+            log["box"] = setup_box(BR)
         t2 = time.time()
         # ---- placeholders (paper shots)
         PH = AN["placeholders"].get(sid)
@@ -875,8 +1303,9 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         # ---- the crowd
         poses = {}
         pj = sorted((OUT / "poses").glob(f"{win}_g*.json"))
-        if len(pj) != AN["crowd_groups"]:
-            raise SystemExit(f"{sid}: {len(pj)} pose groups for window {win}, want {AN['crowd_groups']}")
+        want_g = W.get("crowd_groups", list(range(AN["crowd_groups"])))
+        if len(pj) != len(want_g):
+            raise SystemExit(f"{sid}: {len(pj)} pose groups for window {win}, want {len(want_g)}")
         vs_export = {}
         for jf in pj:
             meta = json.loads(jf.read_text())
@@ -886,11 +1315,31 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
                 poses[n] = {"frames": np.asarray(Zp["frames"], int), "q": Zp[f"q_{n}"], "l": Zp[f"l_{n}"], "s": Zp[f"s_{n}"],
                             "kp": Zp[f"kp_{n}"] if f"kp_{n}" in Zp.files else None, **m}
         log["poses_vs_rig_export"] = vs_export
-        pf = poses[next(iter(poses))]["frames"]
-        fr_lo, fr_hi = max(int(math.floor(t_lo)), int(pf[0])), min(int(math.ceil(t_hi)), int(pf[-1]))
+        hold = W.get("crowd_hold_frame")
+        if hold is not None:
+            # (the prelude's crowd: its beat-8 frame held before it, as the rig's export holds it over S1.1)
+            t_lo, t_hi = max(t_lo, float(hold)), max(t_hi, float(hold))
+            log["crowd_hold_frame"] = hold
+        if poses:
+            pf = poses[next(iter(poses))]["frames"]
+            fr_lo, fr_hi = max(int(math.floor(t_lo)), int(pf[0])), min(int(math.ceil(t_hi)), int(pf[-1]))
+        else:
+            fr_lo, fr_hi = int(math.floor(t_lo)), int(math.ceil(t_hi))
         fi = np.arange(fr_lo, fr_hi + 1)
         rows_all = CC["dancers"]
-        present = [n for n in sorted(rows_all) if n in poses and poses[n]["frames"][0] <= fr_lo and poses[n]["frames"][-1] >= fr_hi]
+        # (on the floor only between the rig's start and leave beats: people.json, the solve record)
+        PJ = json.loads((ROOT / "renders" / "m5" / "crowd_solved" / "people.json").read_text())
+        G_ = DS.Grid(swing=DS.default_cfg()["swing"])
+        def alive(n):
+            r_ = PJ.get(n)
+            if r_ is None:
+                return True
+            # (a start beat inside the prelude's count-in is the couple's first count: it stands at its start pose before
+            # it, in the rig's export; a later one is an arrival)
+            arr = r_["start_beat"] >= AN["spans"]["verse1"]["beats"][0] and round(G_.time(r_["start_beat"]) * FPS) > fr_lo
+            return not arr and round(G_.time(r_["leave_beat"]) * FPS) > fr_hi
+        present = [n for n in sorted(rows_all) if n in poses and poses[n]["frames"][0] <= fr_lo and poses[n]["frames"][-1] >= fr_hi
+                   and alive(n)]
         rows_r = [r for r in rows if r[0] >= blk]
         absent = sorted(set(rows_all) - set(present))
         size = tuple(AN["size"])
@@ -1020,9 +1469,15 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     rule = AN["focus"]["shots"].get(sid, AN["focus"]["default"])
     mc = C.get("main_couple") or ["follow3", "lead2"]
     focus_rig = None
+    focus_bone = "mixamorig:Head"
+    if ":" in rule:
+        rule, bn_ = rule.split(":", 1)
+        focus_bone = f"mixamorig:{bn_}"
     if rule in ("follow", "lead"):
         nm = mc[0] if rule == "follow" else mc[1]
-        if nm in fl.dancers and nm not in class_hidden:
+        if SCENE_FL is not None and nm in SCENE_FL.dancers:
+            focus_rig = SCENE_FL.dancers[nm].rig          # (the door scene's Follow is hers in these shots)
+        elif nm in fl.dancers and nm not in class_hidden:
             focus_rig = fl.dancers[nm].rig
     aim = None
     if focus_rig is None:
@@ -1032,6 +1487,11 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     # ---- the slot line, in the scene (decisions 101)
     if sid in AN.get("slot_line", {}).get("shots", {}):
         log["slot_line"] = slot_line(sid, C, W, rows, cam, BR)
+    # ---- the picture's own staged props (config props)
+    UL = None
+    PR_ = AN.get("props", {}).get(sid)
+    if PR_:
+        log["props_staged"], UL = stage_props(sid, PR_, rows, BR, fl)
     # ---- the checks' scene facts
     figs_in = scene_figs()
     log["figures_in_scene"] = figs_in
@@ -1114,8 +1574,11 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             u = u * u * (3 - 2 * u)
             BR.set_door(ua + (ub - ua) * u)
         bpy.context.view_layer.update()
+        if UL is not None:
+            UL.update(camo)
+            bpy.context.view_layer.update()
         if focus_rig is not None:
-            hd = focus_rig.matrix_world @ focus_rig.pose.bones["mixamorig:Head"].head
+            hd = focus_rig.matrix_world @ focus_rig.pose.bones[focus_bone].head
             cd.dof.focus_distance = float((camo.matrix_world.translation - hd).length)
         elif aim is not None:
             cd.dof.focus_distance = float((camo.matrix_world.translation - aim).length)
@@ -1138,7 +1601,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     log["window_across"] = win_seen
     log["time_map"] = [[r[0], round(r[1], 3), bool(r[3])] for r in rows]
     log["wall_s"] = round(time.time() - T0, 1)
-    (sd / ("shot_test.json" if a.test else "shot.json" if not a.frames else f"shot_{a.frames}.json")).write_text(
+    (sd / ("shot_provisional.json" if a.provisional else "shot_test.json" if a.test else "shot.json" if not a.frames else f"shot_{a.frames}.json")).write_text(
         json.dumps(log, indent=1, default=str))
     print("M5ANIM done", sid, json.dumps(log["render"])[:300], f"wall {log['wall_s']} s", flush=True)
 
@@ -1260,12 +1723,13 @@ def do_windowcheck(a):
         rows, cam, (f0, f1) = time_map(sid, C)
         W0 = AN["spans"][window_of(int(rows[0][1]))]
         ST_ = AN.get("states", {}).get(sid, {})
-        key = (C["year"], ST_.get("state", "lit"), W0.get("kind"))
+        yh = AN.get("year_hall", {}).get(C["year"], C["year"])
+        key = (yh, ST_.get("state", "lit"), W0.get("kind"))
         if built != key:
             scale_people()
             if W0.get("kind") == "clones" and AN["clones"].get("hall_people"):
                 hall_clones(BR)
-            BR.build(year=C["year"], state=ST_.get("state", "lit"), into_current=False, people=True)
+            BR.build(year=yh, state=ST_.get("state", "lit"), into_current=False, people=True)
             cd = bpy.data.cameras.new("m5a_wcam")
             camo = bpy.data.objects.new("m5a_wcam", cd)
             bpy.context.scene.collection.objects.link(camo)
@@ -1312,6 +1776,8 @@ def main():
     ap.add_argument("--frames", default="")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--slice", default="slice1")
+    ap.add_argument("--variant", type=int, default=None, help="shot: a montage variant D_k (renders <shot>/variant_k<k>/)")
+    ap.add_argument("--provisional", action="store_true", help="shot: a test on cameras as they stand (shot_provisional.json)")
     ap.add_argument("--shots", default="")
     a = ap.parse_args(argv)
     if a.what == "poses":
