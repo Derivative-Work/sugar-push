@@ -91,12 +91,35 @@ export const PauseGlyph: React.FC = () => {
   );
 };
 
+type Box = [number, number, number, number];
+
+/** A camcorder-style tracking frame (decisions 100): four thin white corner brackets round a box per frame (from the
+ * shot's real camera, low-passed upstream), a dark outline for legibility, on from `at` with a short fade. */
+export const TrackFrame: React.FC<{src: string; at?: number}> = ({src, at = 0}) => {
+  const f = useCurrentFrame();
+  const d = useJson<{boxes: Box[]}>(src);
+  if (!d || f < at) return null;
+  const o = interpolate(f, [at, at + 6], [0, 1], clamp);
+  const [x0, y0, x1, y1] = d.boxes[Math.max(0, Math.min(d.boxes.length - 1, f))];
+  const L = Math.round(Math.min(x1 - x0, y1 - y0) * 0.16);
+  const c = (x: number, y: number, sx: number, sy: number) => `M${x + sx * L},${y} L${x},${y} L${x},${y + sy * L}`;
+  const path = [c(x0, y0, 1, 1), c(x1, y0, -1, 1), c(x0, y1, 1, -1), c(x1, y1, -1, -1)].join(' ');
+  return (
+    <Frame>
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
+        <path d={path} fill="none" stroke="rgba(0,0,0,0.7)" strokeWidth={6} strokeLinecap="square" />
+        <path d={path} fill="none" stroke={T.osd} strokeWidth={3} strokeLinecap="square" />
+      </svg>
+    </Frame>
+  );
+};
+
 type Layer = {kind: string; from: number; frames: number; props?: Record<string, unknown>};
 type SliceProps = {frames: number; layers: Layer[]};
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const KIT: Record<string, React.FC<any>> = {OpeningCard, YearStamp, SlotLine, Rec, Stat, Rotate, Counts, Banner, TapeArrow, PauseGlyph,
-  LowerThird, Caption, StatusPage};
+  LowerThird, Caption, StatusPage, TrackFrame};
 
 export const Slice: React.FC<SliceProps> = ({layers}) => (
   <AbsoluteFill>

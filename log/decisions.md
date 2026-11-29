@@ -2433,3 +2433,15 @@ Production log 91.
   - S4.2 on the new tape;
   - the prelude and the door scene's shots;
   - S10–S12 on solve D. S11.8 is re-run after round 34.
+
+## 103. 2026-11-29 — The REC, slot-line and rail fixes taken; the animatic re-checks every camera when the camera pass lands (agent, from production log 92; for M5)
+
+Production log 92.
+- **Taken:**
+  - REC in the corner with a tracking frame on her (decisions 100);
+  - the slot line as a glowing strip on the floor along the main couple's own slot (decisions 101; S1.2, S4.4 and
+    S8.2 now, S6.6 and S11.4 in their slices);
+  - the watchers' front row leaning on the rail.
+- **A18:** the back row stays standing behind them.
+- **A19:** S8.2 and S4.2 were rendered on camera files from the camera plan's pass, which is still running. When it
+  lands, every shot's camera is checked against the committed plan, and any that differs is re-rendered.

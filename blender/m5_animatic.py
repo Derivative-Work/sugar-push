@@ -121,7 +121,8 @@ def time_map(sid, C):
         rig = {f: float(f) for f in range(f0, f1 + 1)}
     else:
         f0, f1 = C["frames"]
-        Z = np.load(ROOT / C["path"])
+        with np.load(ROOT / C["path"]) as Z_:
+            Z = {k: np.array(Z_[k]) for k in Z_.files}     # (read whole at once: the camera plan may rewrite it mid-render)
         fr = [int(x) for x in Z["frames"]]
         cam = {"lens": float(Z["lens"]), "sensor_width": float(Z["sensor_width"]), "npz": Z}
         mats = {f: Z["matrix_world"][fr.index(f)] for f in range(f0, f1 + 1)}
@@ -428,6 +429,107 @@ def setup_clones(sid, C, log, BR, STG):
     return fl, class_hidden
 
 
+def slot_line(sid, C, W, rows, cam, BR):
+    """Decisions 101 (human interventions 39): the slot line as part of the scene, not an overlay: a glowing strip on the
+    floor (emissive, a few cm wide) with a soft glow onto the boards (a long thin area light just above it), so dancers'
+    bodies and feet pass in front of it. It runs the main couple's own slot end to end as the rig places it at that beat:
+    the lane nearest the couple's mean pelvis over the shot (config/world.json class_line: slots along X, centred on 0,
+    half length 2.2), moved with the main couple where the clone floor moves them. S1.2: it glows on from the centre out
+    as the floor starts (the kit's reveal)."""
+    SL = AN["slot_line"]
+    WL = json.loads((ROOT / "config" / "world.json").read_text())["class_line"]
+    mc = C.get("main_couple") or ["follow3", "lead2"]
+    span = "clones" if W.get("kind") == "clones" else (win_of_joints(rows))
+    Z = np.load(ROOT / "renders" / "m3" / "dance" / span / "joints.npz")
+    fr = [int(x) for x in Z["frames"]]
+    want = [min(max(int(round(r[1])), fr[0]), fr[-1]) for r in rows]
+    ys = []
+    for nm in mc:
+        K = Z[f"kp_{nm}"][[fr.index(f) for f in want]]
+        ys.append(((K[:, 8, 1] + K[:, 11, 1]) / 2).mean())
+    y_c = float(np.mean(ys))
+    lane = min(WL["lane_y"], key=lambda y: abs(y - y_c))
+    dx = dy = 0.0
+    if W.get("kind") == "clones":
+        import dance_clones as DCL
+        pl = json.loads((ROOT / DCL.CL.get("solve_dir", "renders/m3/clones_solve") / "place.json").read_text())
+        dx, dy = pl["main_moved_m"]
+    H = WL["slot_half_length"]
+    y = lane + dy
+    x0, x1 = -H + dx, H + dx
+    wdt = SL["width_m"]
+    # the strip
+    me = bpy.data.meshes.new("m5a_slot_line")
+    me.from_pydata([(x0, y - wdt / 2, SL["z"]), (x1, y - wdt / 2, SL["z"]), (x1, y + wdt / 2, SL["z"]), (x0, y + wdt / 2, SL["z"])],
+                   [], [(0, 1, 2, 3)])
+    ob = bpy.data.objects.new("m5a_slot_line", me)
+    bpy.context.scene.collection.objects.link(ob)
+    m = bpy.data.materials.new("m5a_slot_line")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    em = nt.nodes.new("ShaderNodeEmission")
+    col = [int(SL["color"][i:i + 2], 16) / 255.0 for i in (1, 3, 5)]
+    em.inputs["Color"].default_value = (*[c_ ** 2.2 for c_ in col], 1.0)
+    em.inputs["Strength"].default_value = SL["strength"]
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    me.materials.append(m)
+    ob.visible_shadow = False
+    # its glow on the boards
+    ld = bpy.data.lights.new("m5a_slot_glow", "AREA")
+    ld.shape = "RECTANGLE"
+    ld.size, ld.size_y = (x1 - x0), SL["glow_width_m"]
+    ld.energy = SL["glow_w"]
+    ld.color = tuple(c_ ** 2.2 for c_ in col)
+    ld.use_shadow = False
+    lo = bpy.data.objects.new("m5a_slot_glow", ld)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.location = ((x0 + x1) / 2, y, SL["glow_z"])
+    LO = lo
+    # S1.2's reveal: drawn out from the centre over `frames`, the glow rising over `glow_frames`
+    rv = SL["shots"][sid].get("reveal")
+    f0 = rows[0][0]
+    if rv:
+        sc_ = bpy.context.scene
+        # (the scene's time is the song frame before the class starts; keyed on the scene time of the shot's frames)
+        t0 = float(rows[0][1])
+        ob.location = ((x0 + x1) / 2, 0, 0)
+        for v in me.vertices:
+            v.co.x -= (x0 + x1) / 2
+        # the glow drawn out with the strip: the area light parented to it, so the strip's scale scales its size too
+        LO.parent = ob
+        LO.location = (0.0, y, SL["glow_z"])
+        for t_, sx in ((t0 - 1, 0.001), (t0 + rv["at"], 0.001), (t0 + rv["at"] + rv["frames"], 1.0)):
+            ob.scale = (sx, 1.0, 1.0)
+            ob.keyframe_insert("scale", frame=int(t_))
+        for t_, k in ((t0 + rv["at"], rv["glow_from"]), (t0 + rv["at"] + rv["glow_frames"], 1.0)):
+            em.inputs["Strength"].default_value = SL["strength"] * k
+            em.inputs["Strength"].keyframe_insert("default_value", frame=int(t_))
+            ld.energy = SL["glow_w"] * k
+            ld.keyframe_insert("energy", frame=int(t_))
+    # in frame? the two ends through the shot's first and middle cameras
+    vis = {}
+    for r in (rows[0], rows[len(rows) // 2]):
+        px, front = project(r[2], cam["lens"], cam["sensor_width"], tuple(AN["size"]), np.array([[x0, y, 0.0], [x1, y, 0.0], [(x0 + x1) / 2, y, 0.0]]))
+        W_, H_ = AN["size"]
+        vis[r[0]] = [bool(front[i] and 0 <= px[i][0] <= W_ and 0 <= px[i][1] <= H_) for i in range(3)]
+    return {"lane_y": lane, "couple_y_mean": round(y_c, 3), "moved": [dx, dy], "x": [round(x0, 3), round(x1, 3)], "y": round(y, 3),
+            "width_m": wdt, "strength": SL["strength"], "reveal": rv, "ends_and_centre_in_frame": vis}
+
+
+def win_of_joints(rows):
+    """The accepted span whose joints hold the shot's frames (the class's held start before 322: verse1)."""
+    cs = AN["class_start_frame"]
+    f = max(int(round(rows[0][1])), cs)
+    for k, v in AN["spans"].items():
+        if k.startswith("_") or not v.get("class"):
+            continue
+        if v["frames"][0] <= f <= v["frames"][1]:
+            return k
+    return "verse1"
+
+
 def watchers(Wc, BR, wat):
     """S8.3a's watchers (decisions 88 C24, 97 A14): fig Wc["fig"] in its library pose as posed local copies (the pose
     baked from the library's action), placed in rows at the rail facing the floor, each head and neck tilted down
@@ -478,13 +580,55 @@ def watchers(Wc, BR, wat):
                 for bn in ("mixamorig:Neck", "mixamorig:Head"):
                     pb = rig.pose.bones[bn]
                     pb.matrix_basis = BASIS0[pb.as_pointer()]
-            out.append([round(loc.x, 2), round(loc.y, 2), round(loc.z, 2)])
+            LN = row.get("lean")
+            if LN:
+                lean_on_rail(rig, LN, y, fwd)
+            out.append([round(loc.x, 2), round(loc.y, 2), round(loc.z, 2)] + (["leaning"] if LN else []))
             wat.append(out[-1])
             BASIS0.clear()
     return {"deg": deg, "sign": sign, "n": len(out)}
 
 
 BASIS0 = {}
+
+
+def lean_on_rail(rig, LN, y, fwd):
+    """Decisions 99 (A16): a watcher leaning on the mezzanine rail, hands on it: the spine bent forward (spread over
+    Spine, Spine1 and Spine2; the sign found by the head moving toward the floor), each wrist taken onto the rail's top by
+    an IK constraint on the forearm (two bones) with a pole out and back for the elbow."""
+    bpy.context.view_layer.update()
+    hd0 = rig.matrix_world @ rig.pose.bones["mixamorig:Head"].head
+    best = None
+    for sgn in (1.0, -1.0):
+        for bn, share in (("mixamorig:Spine", 0.4), ("mixamorig:Spine1", 0.35), ("mixamorig:Spine2", 0.25)):
+            pb = rig.pose.bones[bn]
+            pb.rotation_mode = "QUATERNION"
+            pb.matrix_basis = basis_of(pb) @ Matrix.Rotation(math.radians(sgn * LN["spine_deg"] * share), 4, "X")
+        bpy.context.view_layer.update()
+        mv = (rig.matrix_world @ rig.pose.bones["mixamorig:Head"].head) - hd0
+        if mv.dot(fwd) > 0:
+            best = sgn
+            break
+    rx, rz = LN["rail_x"], LN["rail_z"]
+    side = Vector((-fwd.y, fwd.x, 0.0))
+    for nm, sg in (("Left", 1.0), ("Right", -1.0)):
+        fa = rig.pose.bones[f"mixamorig:{nm}ForeArm"]
+        sh = rig.matrix_world @ rig.pose.bones[f"mixamorig:{nm}Arm"].head
+        sgn_side = 1.0 if (sh - rig.matrix_world.translation).dot(side) > 0 else -1.0
+        tgt = Vector((rx - fwd.x * LN["wrist_back_m"], y + side.y * sgn_side * LN["hand_dy"], rz + LN["wrist_up_m"]))
+        e = bpy.data.objects.new(f"{rig.name}_{nm}_ik", None)
+        bpy.context.scene.collection.objects.link(e)
+        e.location = tgt
+        pole = bpy.data.objects.new(f"{rig.name}_{nm}_pole", None)
+        bpy.context.scene.collection.objects.link(pole)
+        pole.location = sh + side * sgn_side * 0.45 - fwd * 0.35 - Vector((0, 0, 0.25))
+        c = fa.constraints.new("IK")
+        c.target = e
+        c.pole_target = pole
+        c.pole_angle = math.radians(LN.get("pole_angle_deg", -90.0))
+        c.chain_count = 2
+    bpy.context.view_layer.update()
+    return best
 
 
 def basis_of(pb):
@@ -885,6 +1029,9 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         tg = (C.get("camera") or {}).get("target") or (C.get("stand_in_camera") or {}).get("target")
         aim = Vector(tg) if tg else None
     log["focus"] = {"rule": rule, "rig": focus_rig.name if focus_rig else None, "aim": list(aim) if aim else None}
+    # ---- the slot line, in the scene (decisions 101)
+    if sid in AN.get("slot_line", {}).get("shots", {}):
+        log["slot_line"] = slot_line(sid, C, W, rows, cam, BR)
     # ---- the checks' scene facts
     figs_in = scene_figs()
     log["figures_in_scene"] = figs_in

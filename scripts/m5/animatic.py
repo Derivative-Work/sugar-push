@@ -241,6 +241,7 @@ def cmd_tracks(a):
     (PUB / "rec_S2.2.json").write_text(json.dumps({"_doc": "S2.2's REC dot: the Follow's head (renders/m3/dance/verse1 joints, the mean of nose, eyes and ears) through the shot's camera (renders/m5/cameras/S2.2/camera.npz), 1920x1080 px, one [x, y] per frame of the shot (scripts/m5/animatic.py tracks)", "shot": "S2.2", "width": W1, "height": H1, "points": pts}, separators=(",", ":")))
     rep["rec_S2.2"] = {"frames": len(pts), "first": pts[0], "last": pts[-1],
                        "inside": sum(1 for x, y in pts if 0 <= x <= W1 and 0 <= y <= H1)}
+    rep["track_S2.2"] = track_frame("S2.2")
     # S1.2: the slot line, the Follow's lane end to end (config/world.json class_line), through the shot's camera
     WORLD = json.loads((ROOT / "config/world.json").read_text())
     LY = WORLD["class_line"]["follow_start_lane_y"]
@@ -259,6 +260,58 @@ def cmd_tracks(a):
     # S4.1: the arrow, on the frozen frame: from her (her sternum) through the joined hands toward Lead 2's chest
     arrow_track(rep)
     print(json.dumps(rep, indent=1))
+
+
+def track_frame(shot):
+    """Decisions 100 (human interventions 38): the camcorder-style tracking frame round the Follow in S2.2, from the real
+    camera's projection of her head and torso (nose, eyes and ears with a head's radius, shoulders, hips), padded, then
+    low-passed (a Gaussian over config track.sigma_frames, no jitter) and kept clear of the REC corner and the year stamp.
+    1920x1080 px, one box [x0, y0, x1, y1] per frame of the shot -> remotion/public/data/animatic/track_<shot>.json"""
+    import numpy as np
+    T_ = A["track"]
+    st = SHOTS["shots"][shot]
+    Z = cam_npz(shot)
+    fr = [int(x) for x in Z["frames"]]
+    boxes = []
+    for f in range(st["start_frame"], st["end_frame"]):
+        k = fr.index(min(max(f, fr[0]), fr[-1]))
+        K = joints_at("follow3", float(Z["rig_frames"][k]))
+        head = K[[0, 14, 15, 16, 17]].mean(0)
+        M, lens, sw = Z["matrix_world"][k], float(Z["lens"]), float(Z["sensor_width"])
+        pts = np.array([head + [0, 0, T_["head_r"]], head - [0, 0, T_["head_r"]], K[2], K[5], K[8], K[11], K[1]])
+        px, z = project(M, lens, sw, pts)
+        # a head's radius sideways, in pixels at the head's depth
+        hp, _ = project(M, lens, sw, np.array([head]))
+        Mi = np.linalg.inv(np.asarray(M))
+        right = (np.asarray(M)[:3, 0])
+        hs, _ = project(M, lens, sw, np.array([head + right * T_["head_r"]]))
+        r_px = abs(hs[0][0] - hp[0][0])
+        x0, x1 = min(px[:, 0].min(), hp[0][0] - r_px), max(px[:, 0].max(), hp[0][0] + r_px)
+        y0, y1 = px[:, 1].min(), px[:, 1].max()
+        pad = T_["pad"] * max(x1 - x0, y1 - y0)
+        boxes.append([x0 - pad, y0 - pad, x1 + pad, y1 + pad])
+    # clear of the REC corner (top left) and the year stamp (bottom right): the edges kept inside the safe frame and off
+    # those two labels' boxes, then low-passed (so the clamps leave no corners: a mean of values inside the bounds stays in)
+    B = np.array(boxes)
+    sx0, sy0, sx1, sy1 = T_["safe"]
+    B[:, [0, 2]] = np.clip(B[:, [0, 2]], sx0, sx1)
+    B[:, [1, 3]] = np.clip(B[:, [1, 3]], sy0, sy1)
+    rx0, ry0, rx1, ry1 = T_["rec_box"]
+    yx0, yy0, yx1, yy1 = T_["year_box"]
+    for b_ in B:
+        if b_[0] < rx1 and b_[1] < ry1:          # (overlapping REC: the top below it)
+            b_[1] = max(b_[1], ry1 + 12)
+        if b_[2] > yx0 and b_[3] > yy0:          # (overlapping the year: the bottom above it)
+            b_[3] = min(b_[3], yy0 - 12)
+    sg = T_["sigma_frames"]
+    w = np.exp(-0.5 * (np.arange(-3 * sg, 3 * sg + 1) / sg) ** 2)
+    w /= w.sum()
+    Bs = np.stack([np.convolve(np.pad(B[:, i], (3 * sg, 3 * sg), mode="edge"), w, mode="valid") for i in range(4)], 1)
+    jit = float(np.abs(np.diff(Bs, 2, axis=0)).max()) if len(Bs) > 2 else 0.0
+    out = {"_doc": "S2.2's tracking frame round the Follow (decisions 100): her head and torso through the shot's camera, padded, Gaussian low-passed, kept clear of REC and the year stamp; [x0, y0, x1, y1] px at 1920x1080 per frame of the shot (scripts/m5/animatic.py tracks)",
+           "shot": shot, "width": W1, "height": H1, "boxes": [[round(float(v), 1) for v in b_] for b_ in Bs]}
+    (PUB / f"track_{shot}.json").write_text(json.dumps(out, separators=(",", ":")))
+    return {"frames": len(Bs), "first": out["boxes"][0], "last": out["boxes"][-1], "max_second_diff_px": round(jit, 2)}
 
 
 def slot_track(shot, LY, HALF, HW):
@@ -341,12 +394,13 @@ def cue_layers(name):
             else:
                 run = {"kind": "YearStamp", "from": sh[s]["start_frame"], "frames": sh[s]["frames"], "props": {"year": y}, "shot": s}
                 layers.append(run)
-    if "S1.2" in want:
-        layers.append(L("SlotLine", "S1.2", {"src": "data/animatic/slot_S1.2.json", "reveal": {"at": 0, "frames": 20}}))
+    # (S1.2's and S8.2's slot line is in the scene now, decisions 101: no Remotion slot line)
     if "S1.4" in want:
         layers.append(L("Rec", "S1.4"))
     if "S2.2" in want:
-        layers.append(L("Rec", "S2.2", {"trackSrc": "data/animatic/rec_S2.2.json", "trackFrom": mark("S2.2")}))
+        # decisions 100: REC stays in the corner (the camcorder's own display); a tracking frame follows her from the mark
+        layers.append(L("Rec", "S2.2"))
+        layers.append(L("TrackFrame", "S2.2", {"src": "data/animatic/track_S2.2.json", "at": mark("S2.2")}))
     if "S2.4" in want:
         layers.append(L("Stat", "S2.4", {"text": "71 / 100", "at": mark("S2.4")}))
     if "S3.1" in want:
@@ -363,8 +417,7 @@ def cue_layers(name):
     if "S4.6" in want:
         layers.append(L("Banner", "S4.6", {"at": mark("S4.6")}))
     # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
-    if "S8.2" in want:
-        layers.append(L("SlotLine", "S8.2", {"src": "data/animatic/slot_S8.2.json"}))
+
     if "S8.3" in want:
         layers.append(L("LowerThird", "S8.3", {"text": "Partner 5: the one writing this song", "at": mark("S8.3")}))
     if "S9.1" in want:
@@ -767,7 +820,7 @@ def cmd_check(a):
                 wf = round(t_["song_t"] * FPS)
                 cue.append({"overlay": f"{t_['text']} ({l_['shot']})", "song_frame": f_, "on": f"'{t_['word']}' at {t_['song_t']:.3f} s (f{wf})",
                             "beat": round(beat_at(f_ / FPS), 2), "off_frames": f_ - wf})
-        elif k in ("Stat", "Rotate", "Banner") or (k == "Rec" and P.get("trackFrom") is not None):
+        elif k in ("Stat", "Rotate", "Banner", "TrackFrame") or (k == "Rec" and P.get("trackFrom") is not None):
             at = P.get("at", P.get("trackFrom"))
             f_ = start + at
             m = sh[l_["shot"]]["marks"][0]

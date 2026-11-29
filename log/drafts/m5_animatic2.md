@@ -324,3 +324,97 @@ Agent addendum, 2026-11-29. Nothing committed, nothing generated. Superseded rec
   it would read more like watching. Worth it for the animatic?
 - **A17.** The window check counts glass points without the dancers in the standalone pass, and with them in a shot's
   own record (S9.5: 6 of 9 against 2 of 9). Which should the guardrail's report use, or both, as now?
+
+## REC, the slot line and the rail (decisions 99–101; human interventions 38, 39)
+
+Agent addendum, 2026-11-29. Nothing committed, nothing generated. Superseded records are in
+`archive/m5_animatic_superseded/`: `<shot>_before_decisions101` for S1.2, S4.4, S8.2 and S8.3a, and
+`S4.2_reindexed_old_path`.
+
+### REC (decisions 100)
+
+- **"● REC" stays fixed in the frame's top-left corner** in S1.4 and S2.2, the camcorder's own display at S1.4's placement.
+  It no longer moves with anyone.
+- **What tracks her in S2.2 is a camcorder-style tracking frame**: four thin white corner brackets with a dark outline,
+  around her head and torso, on from the mark ("tapes.", frame 544) with a 6-frame fade.
+  - The box is the real camera's projection of her head (nose, eyes and ears, with a 13 cm head radius), neck, shoulders
+    and hips, padded 8%.
+  - It's kept clear of REC's corner and the year stamp before it is low-passed (a Gaussian, σ 3 frames), so the clamps
+    leave no corners. The largest second difference along the track is 2.3 px a frame, so it doesn't jitter.
+  - It is computed by `scripts/m5/animatic.py tracks` (`track_frame`, config `track`) into
+    `remotion/public/data/animatic/track_S2.2.json`, and drawn by `TrackFrame` in `remotion/src/animatic/Root.tsx`.
+- S2.2's picture is unchanged, so only its overlay was re-rendered.
+- Before and after: `review/m5_animatic_rec.jpg` (frames 560 and 600).
+
+### The slot line in the scene (decisions 101)
+
+- **A glowing strip on the floor of the Blender scene** (`blender/m5_animatic.py` `slot_line`, config `slot_line`):
+  - 4 cm wide, 3 mm above the boards, in the slot's mint, emission 7;
+  - its glow on the boards is a 12 cm area light 2 cm above it at 10 W, parented to the strip;
+  - dancers' bodies and feet pass in front of it.
+  - My first build at emission 40 bloomed white and fat in S4.4's overhead test; a 25 W, 25 cm glow read as a second band.
+- **It runs the main couple's own slot end to end as the rig places it:**
+  - the lane nearest the couple's mean pelvis over the shot, x ±2.2 m (`config/world.json` class_line);
+  - moved with the main couple on the clone floor (`place.json` main_moved_m).
+
+| Shot | Named in the cut list | The couple's mean y | Lane | Line | In frame |
+| --- | --- | --- | --- | --- | --- |
+| S1.2 | overlay "slot line glows onto the floor" | −0.05 | 0.0 (lane 3) | x −2.2…2.2 | yes, both ends and the centre. It draws out from the centre over 20 frames from the cut, the glow rising over 32 (the kit's reveal, now in the scene) |
+| S4.4 | picture "Overhead: the slot line" | −2.38 | −2.4 (lane 2) | x −2.2…2.2 | yes |
+| S8.2 | overlay "Slot line stays crisp" | −4.78 | −4.8 (lane 1), moved (0.315, 0.0105) | x −1.885…2.515, y −4.789 | yes, at the frame's bottom |
+
+- **S2.4** ("Overhead: the couple travels the slot") names the slot, not the line, so it gets none.
+- **S6.6** ("couples drifting off the line") and **S11.4** will get it in their slices; config `slot_line.shots` takes
+  them.
+- **The Remotion slot-line layers are dropped** for S1.2 and S8.2 (the tracks stay on disk, unused).
+- **S8.2's camera changed under me.** The camera plan's in-progress `--whisper` run (started 14:49:57) rewrote every
+  `renders/m5/cameras/<shot>/camera.npz`. Against the committed manifest, two changed:
+  - **S8.2**, which now takes her slot in at the bottom. That's the tilt your note expected from the next pass, already
+    in the file, but `config/m5_cameras.json` is still pass 3's (11:17).
+  - **S4.2**, now planned on the new tape.
+
+  My first S8.2 render crashed on the rewrite: a bad CRC reading the npz mid-write. The renderer now reads a camera file
+  whole at the start. S8.2 was re-rendered on the new file.
+- Before and after for S1.2, S4.4 and S8.2: `review/m5_animatic_slot.jpg`.
+
+### S4.2 on the plan's native path
+
+- The camera plan's run regenerated S4.2's camera on the new tape (0.5× from her tap). I re-rendered S4.2 on it.
+- The plan's own rig frames still keep the cut's first frame in the pause, by its old rule. That one frame (1516) is
+  re-indexed by rig time under A15's rule. Every other frame is the plan's matrix exactly.
+
+### The watchers lean on the rail (A16)
+
+- **The front row of 7 stands at x −7.3 and leans on the rail** (its top at x −6.88, z 5.25: ballroom.py's W run and the
+  frieze's rail_z):
+  - the spine bent 18° forward (40/35/25% over Spine, Spine1 and Spine2; the sign found by the head moving toward the
+    floor);
+  - each wrist taken onto the rail by an IK constraint on the forearm (two bones), with a pole out and back for the
+    elbow;
+  - heads tilted 32° down.
+- **The back row of 6 stands 0.7 m behind** and can't reach the rail, so it stands looking down over their shoulders (A18).
+- One face, fig 36, throughout.
+- S8.3a was re-rendered: 1.15 s a frame.
+
+### Re-cuts and checks
+
+- `m5_animatic_slice1.mp4`: 2397 frames, 79.9 s; S1.2, S4.4 and S4.2 re-edited, and the overlay layer re-rendered (REC in
+  the corner, the tracking frame, no slot line).
+- `m5_animatic_slice3.mp4`: 1315 frames, 43.83 s; S8.2 and S8.3a re-edited, the overlay layer without the slot line.
+- Both sheets are updated. `check` for both slices has no FAIL.
+
+### The machine
+
+- **GPU:** my S1.2 and S4.4 renders waited about 9 minutes, per the rule, for the look-test agent's three Blender renders
+  (`blender/m5_looktest.py` S2.2, S3.2, S4.2).
+- **Processes:** I stopped my own S1.2 and S4.4 once, to fix the glow, and re-ran them. At most 3 Blender processes of
+  mine at a time.
+- **Disk:** 75 GB free.
+- **Manifest:** `bash scripts/manifest.sh` run after.
+
+### Open
+
+- **A18.** The back row can't reach the rail from 0.7 m behind. Bring them into one row at the rail (13 across 8.4 m),
+  or keep two rows with the back one standing as now?
+- **A19.** S8.2's and S4.2's camera files are already the camera plan's next pass, but `config/m5_cameras.json` isn't yet.
+  When that pass lands, should the animatic re-check every shot's camera against it?
