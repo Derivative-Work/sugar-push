@@ -2036,8 +2036,15 @@ class Plan:
         for bb in range(b1 + 1, b1 + nh + 1):
             lead.key(self.T(bb) + KAPPA, table, yaw_t)
         free2_ = "R" if lead.weight_foot == "L" else "L"
-        b2 = self._walk_steps(lead, [table, door], b1 + nh + 1, n2, yaw_of(unit(door - table)), free2_)
-        c.exit_at = (door, yaw_of(unit(door - table)))
+        if E.get("out_via") is not None:
+            # (round 32: on to the door by way of out_via, so his last steps cross the floor's edge square to it and step up
+            # onto the perimeter, the edge between two steps; the walk as long as round 27's)
+            via_ = np.array(E["out_via"], float)
+            b2 = self._walk_steps(lead, [table, via_, door], b1 + nh + 1, n2, yaw_of(unit(door - via_)), free2_)
+            c.exit_at = (door, yaw_of(unit(door - via_)))
+        else:
+            b2 = self._walk_steps(lead, [table, door], b1 + nh + 1, n2, yaw_of(unit(door - table)), free2_)
+            c.exit_at = (door, yaw_of(unit(door - table)))
         lead.look.append((self.T(b0 - 0.5), "dir", None))
         lead.events.append((self.T(b0), f"leaves the class: to the table by {b1}, on toward the door {b1 + nh + 1} to {b2}"))
         c.exited = True

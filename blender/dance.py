@@ -190,6 +190,98 @@ WRIST_HOLD = {"flex": 75.0, "ext": 40.0, "uln": 30.0, "rad": 20.0}   # his right
 # lane 0's at 189; None: switched at 0.5, as before)
 WRIST_HOLD_BLEND = (0.25, 0.75)
 WRIST_HOLD_BLEND_FROM = 168
+# the ground beyond the dance floor (round 32): the perimeter one step up (config/world.json hall.perimeter z) on every side
+# but the stage end; a foot there stands that high, the hips rise with the weight on it, and a foot stepping up lifts early
+# to clear the riser (GROUND_STEP_RISE: the share of its swing by which it is up), stepping down late. Inside the floor's
+# rectangle nothing changes (0.0 added nowhere). None: no perimeter
+_HALL = json.loads((Path(__file__).resolve().parent.parent / "config" / "world.json").read_text())["hall"]
+GROUND = {"x": _HALL["dance_floor"]["x"], "y": _HALL["dance_floor"]["y"], "z": _HALL["perimeter"]["z"], "open_side": "+Y"}
+GROUND_STEP_RISE = 0.3
+GROUND_STEP_CLEAR = 0.05      # the swing's extra height over the step's (m), as it crosses
+# hand targets from outside the dance (round 32: Partner 4's box; the door scene's props): a function (dancer, side, t) ->
+# None or (weight, P, y, n, pole) the free hand is taken to (dance_box.py, door scene); None: none
+HAND_TARGETS = None
+_BOXP = Path(__file__).resolve().parent.parent / "config" / "box_rig.json"
+BOX = json.loads(_BOXP.read_text()) if _BOXP.exists() else None
+
+
+def box_pose(tr, t, grid):
+    """Partner 4's box at time t (config/box_rig.json): (centre, yaw degrees, phase) from his plan (pelvis, facing): on
+    the table until the lift, lifted to the carry, carried square to his facing. None outside the box's beats."""
+    if BOX is None:
+        return None
+    b = grid.beat_at(t)
+    Bx = BOX["beats"]
+    if b < Bx["reach"][0] or b >= Bx["until"]:
+        return None
+    ts = grid.time(BOX["table"]["stand_beat"])
+    p0 = tr.pelvis(ts)
+    y0 = float(tr.yaw(ts)[0])
+    f0 = Vector((math.cos(math.radians(y0)), math.sin(math.radians(y0)), 0.0))
+    S_, T_ = BOX["size_m"], BOX["table"]
+    on_table = Vector((p0[0], p0[1], 0.0)) + f0 * (T_["near_edge_m"] + 0.02 + S_["d"] / 2.0) + Z * (T_["top_z"] + S_["h"] / 2.0)
+    pel = tr.pelvis(t)
+    yaw = float(tr.yaw(t)[0])
+    f = Vector((math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0.0))
+    hips_z = getattr(tr, "_box_hips_z", 0.95)
+    C = BOX["carry"]
+    # (the ground under him as his hips take it: each foot's, shared by the weight on it; under the pelvis alone, the box
+    # rose the step's 18 cm in a frame as his pelvis crossed the edge)
+    gL_ = ground_z(*[float(x) for x in tr.foot_at("L", t)[0][:2]])
+    gR_ = ground_z(*[float(x) for x in tr.foot_at("R", t)[0][:2]])
+    w_ = float(tr.weight(t)) if hasattr(tr, "weight") else 0.5
+    carry = Vector((pel[0], pel[1], 0.0)) + f * C["ahead_m"] + Z * (hips_z + C["above_hips_m"] + w_ * gL_ + (1.0 - w_) * gR_)
+    a0, a1 = Bx["lift"]
+    if b < a0:
+        return on_table, y0, "table"
+    if b < a1:
+        u = smooth01((b - a0) / (a1 - a0))
+        return on_table.lerp(carry, u), y0 + u * (((yaw - y0 + 180.0) % 360.0) - 180.0), "lift"
+    return carry, yaw, "carry"
+
+
+def box_targets(d, side, t):
+    """The box's hand targets for its carrier (HAND_TARGETS): each palm on its side face, the fingers forward and down
+    along it, the palm toward the box, the elbow out and down; weighted in over the reach."""
+    if BOX is None or d.name != BOX["who"]:
+        return None
+    tr = d.track
+    if not hasattr(tr, "_box_hips_z"):
+        tr._box_hips_z = d.body.rest[DB.bn("Hips")].translation.z - d.cfg["body"]["knee_drop"]
+    bp = box_pose(tr, t, d.plan.grid)
+    if bp is None:
+        return None
+    Cx, yaw, _ph = bp
+    f = Vector((math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0.0))
+    l = Vector((-f.y, f.x, 0.0))
+    sg = 1.0 if side == "Left" else -1.0
+    G_ = BOX.get("grip", {})
+    P = Cx + l * sg * (BOX["size_m"]["w"] / 2.0 + BOX["palm_out_m"]) + Z * (G_.get("palm_up_m", 0.0) - BOX["size_m"]["h"] / 2.0 * G_.get("low", 0.0))
+    y = (f * G_.get("fingers_fwd", 0.75) - Z * G_.get("fingers_down", 0.66)).normalized()
+    n = (-l * sg).normalized()
+    S = d.body.head(f"{side}Arm")
+    pole = S + l * sg * 0.20 - Z * 0.35 - f * 0.10
+    b = d.plan.grid.beat_at(t)
+    r0, r1 = BOX["beats"]["reach"]
+    w = smooth01((b - r0) / (r1 - r0))
+    return w, P, y, n, pole
+
+
+if BOX is not None:
+    HAND_TARGETS = box_targets
+
+
+def ground_z(x, y):
+    """The ground's height at a floor point: 0 on the dance floor, the perimeter's beyond it (GROUND)."""
+    if GROUND is None:
+        return 0.0
+    x0, x1 = GROUND["x"]
+    y0, y1 = GROUND["y"]
+    if x0 <= x <= x1 and y0 <= y:
+        return 0.0
+    if y > y1 and x0 <= x <= x1 and GROUND.get("open_side") == "+Y":
+        return 0.0
+    return float(GROUND["z"])
 # and as the hold forms (its weight rising) in whips from that beat: his palm taken out of her back by at most this much a frame
 # (CLOSED_PALM_RISE elsewhere; None: that), kept this much further off her back on its way round her while the hold's weight is
 # under 0.7, easing to none by 1 (m), and that correction low-passed over FORM_TAU_S instead of SURFACE_TAU_S (s; None: that).
@@ -405,6 +497,32 @@ class Dancer:
         rt = self.body.rest[DB.bn(f"{side}ToeBase")].to_3x3()
         return ank, Rz @ Rp @ rf, Rt @ rt
 
+    def _foot_ground(self, F, ref, planted, key, t):
+        """The ground under a foot (ground_z): planted, where it stands; swinging from one level to another, up to the
+        higher early in the swing (GROUND_STEP_RISE) or down late, GROUND_STEP_CLEAR over the step as it crosses."""
+        if GROUND is None:
+            return 0.0
+        if planted or key is None:
+            return ground_z(float(ref[0]), float(ref[1]))
+        tr = self.track
+        ks = tr.feet[F]
+        try:
+            i = next(j for j, k_ in enumerate(ks) if k_ is key)
+        except StopIteration:
+            return ground_z(float(ref[0]), float(ref[1]))
+        prev = ks[i - 1] if i > 0 else key
+        g0 = ground_z(float(prev.pos[0]), float(prev.pos[1]))
+        g1 = ground_z(float(key.pos[0]), float(key.pos[1]))
+        if g0 == g1:
+            return g0
+        t_off = getattr(key, "t_off", None) or key.t
+        u = min(max((t - t_off) / max(key.t - t_off, 1e-6), 0.0), 1.0)
+        if g1 > g0:
+            a = smooth01(u / GROUND_STEP_RISE)
+        else:
+            a = smooth01((u - (1.0 - GROUND_STEP_RISE)) / GROUND_STEP_RISE)
+        return g0 + (g1 - g0) * a + GROUND_STEP_CLEAR * math.sin(math.pi * u)
+
     def lower(self, t, partner_xy=None, partner_w=1.0):
         """Hips, spine and legs for time t; returns the dancer's frame (pelvis point, forward, left)."""
         B, tr, Bc = self.body, self.track, self.cfg["body"]
@@ -445,6 +563,7 @@ class Dancer:
         lax = Z.cross(away).normalized()
         feet = {}
         swing_w = {}
+        gfeet_ = {}
         self.state["feet"] = {}
         for s, F in (("Left", "L"), ("Right", "R")):
             ref, fyaw, pitch, lift, planted, key = tr.foot_at(F, t)
@@ -465,6 +584,10 @@ class Dancer:
                 ref = (q.x, q.y)
                 pitch = max(pitch, 8.0)
             feet[s] = self.foot_pose(s, ref, fyaw, pitch, lift)
+            gz_ = self._foot_ground(F, ref, planted, key, t)
+            if gz_:
+                feet[s][0].z += gz_
+            gfeet_[s] = gz_
             self.state["feet"][s] = (planted, key, feet[s][0].copy())
         # hips: the pelvis carries a third of the lean and the hips' twist; as high as both legs reach (soft
         # knees), dipping after steps
@@ -478,6 +601,10 @@ class Dancer:
         R3 = Quaternion(lax, math.radians(lp)).to_matrix() @ Matrix.Rotation(math.radians(yaw + twist + 90.0), 3, "Z")
         rh = B.rest[DB.bn("Hips")]
         z0 = rh.translation.z - knee_drop - dip
+        if gfeet_.get("Left") or gfeet_.get("Right"):
+            # (on the perimeter: the hips as high as the ground under the foot the weight is on, shared between them)
+            w_ = float(tr.weight(t)) if hasattr(tr, "weight") else 0.5
+            z0 += w_ * gfeet_.get("Left", 0.0) + (1.0 - w_) * gfeet_.get("Right", 0.0)
         M = (R3 @ rh.to_3x3()).to_4x4()
         M.translation = Vector((pel[0], pel[1], z0))
         k = Bc["leg_reach"]
@@ -509,6 +636,9 @@ class Dancer:
                 hq = (Mq @ self.hip_rel[s]).translation
                 fyq = yq + key_.yaw_rel if key_.pivot else key_.yaw
                 aq = self.foot_pose(s, key_.pos, fyq, max(key_.pitch, 8.0) if key_.pivot else key_.pitch, 0.0)[0]
+                gq_ = ground_z(float(key_.pos[0]), float(key_.pos[1]))
+                if gq_:
+                    aq.z += gq_
                 dq = math.hypot(hq.x - aq.x, hq.y - aq.y)
                 if dq < k * L:
                     zq = aq.z + math.sqrt((k * L) ** 2 - dq ** 2) + (z0 - hq.z)
@@ -564,6 +694,18 @@ class Dancer:
 
     # arms ----------------------------------------------------------------
     def free_target(self, side, t, partnered):
+        """A free hand's palm point, finger direction, palm normal and elbow pole; taken toward a hand target from outside
+        the dance where one is given (HAND_TARGETS, round 32)."""
+        own = self._free_target_own(side, t, partnered)
+        if HAND_TARGETS is None:
+            return own
+        ht = HAND_TARGETS(self, side, t)
+        if not ht or ht[0] <= 0.0:
+            return own
+        w, P, y, n, pole = ht
+        return (own[0].lerp(P, w), own[1].lerp(y, w).normalized(), own[2].lerp(n, w).normalized(), own[3].lerp(pole, w))
+
+    def _free_target_own(self, side, t, partnered):
         """A free hand's palm point, finger direction, palm normal and elbow pole."""
         B, st = self.body, self.state
         yaw = st["yaw"] + st["tw"] + st.get("fr", 0.0)

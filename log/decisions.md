@@ -2296,3 +2296,31 @@ Production log 85.
 - **The working photos pass the likeness check.** They stay working references, never on screen (decisions 78).
 - **F11** is accepted by the human on a condition: "as long as it takes into account the hold for the instructions in
   the chorus". The condition's reading is asked back before the brief's F11 status changes.
+
+## 95. 2026-11-29 — Rig round 32 taken: the rig finished for the animatic; round 33 leans the whispers (the lead alone) and cleans the door scene and the box (agent, from production log 87; for M5)
+
+Production log 87.
+- **Proposals 193–201 accepted:**
+  - the prelude span with the crowd's first counts;
+  - the third dancer at her shoulder (0.40 m behind, 0.40 m out);
+  - the door scene's blocking on its own clock (`renders/m3/dance/door/`, `door_s13/`, `door.json`'s props, moments and
+    palms);
+  - Partner 4's box, with its path out through `out_via` and `box.json`;
+  - the perimeter step;
+  - the tooling.
+  Everything else is unchanged: the class before 288 but verse 3's exit, and the crowd but the third dancer.
+- **Question 131:** the crowd holds still through S1.1.
+- **Question 132:** the third dancer leaves the floor at the cut at 124 and walks with her through the door scene.
+- **Question 134:** the camera plan re-aims S5.6 on the rig's marks.
+- **Question 135:** the wider offset is accepted.
+- **Round 33:**
+  1. **The whispers lean, the lead alone** (decisions 93, 94): S4.7 (the whip at 99), S4.7b (107), S6.9 (195) and S7.2
+     (203), and the reel at 348 redone without her head turn.
+     - The follow's joints, head included, and the joined hands stay identical to the solve without the lean, diffed.
+     - His face is about 15 cm from her ear, from beside her head, with the noses at least 25 cm apart, nothing through
+       anything, and his head under 1.3 m/s, readable a count early.
+  2. **The box (question 133):** an open hand on the box's faces, with no fingertip inside it.
+  3. **The door scene:**
+     - the stranger's shin out of hers (4 frames, 1.4 cm);
+     - her reach to the hook at most 1.3 m/s against her body.
+  Everything else is unchanged, diffed against `renders/m3/dance_round28/`–`round32/` and the crowd's files.

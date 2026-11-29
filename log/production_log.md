@@ -18999,3 +18999,376 @@ The words are "Cancel anytime" at beats 100.97-102.9 (S4.7) and the whisper agai
 - **The mirror** `docs/brief.md` is edited to match: the three text changes and the header's rev 48. The mirror doesn't
   render a tick, as before.
 - **Every fact-card row is now settled:** F15 is dropped (decisions 76), the rest are ready or confirmed.
+
+## 87. 2026-11-29 — M5: the dance rig, thirty-second round: the rig finished for the animatic (the crowd's first counts; the third dancer at her shoulder in S5.1; the door scene's blocking on its own clock with the stranger at her ear; Partner 4's box lifted, carried and stepped up with); everything else unchanged; a shin contact and the box's fingertips left for round 33 (built by a subagent, reviewed by the agent; decisions 90; Blender 5.2.5, Eevee)
+
+Round 31 is the base (production log 82, decisions 90). This round finishes the rig for the animatic (`config/m5_sequence.json`
+solves "door", `door_scene`, `stranger`, `looks`; `rig_new` ranks 2, 5 and 6; shots S1.1–S1.3, S5.1–S5.8 and S7.3), in four
+parts, each with its own checks:
+1. the crowd's first counts (decisions 89, K3): the crowd exported and checked from its first counts for S1.1–S1.3 (beats 4–16,
+   the crowd's starts drawn in 4–12), the class at its start pose; it must match the recast's solve over 8–20 for S1.2
+   (`blender/m5_crowd_poses.py`) over the overlap, or say why not;
+2. the third dancer (S5.1, rank 6): a shadow track at her shoulder, walking with her into the compression and off the floor;
+   nothing through anyone, her right arm and Lead 2's left the known risk (decisions 20);
+3. the door scene's blocking (S5.2–S5.7, S1.3's coat; rank 2's fallback): her walk and stance on the scene's own clock, the
+   props out of the rig, each with a marked moment and a hand target; the stranger's walk and stance where the plan has him;
+4. Partner 4's box (S7.3, rank 5): the lift from the table at a recorded height and size, the two-handed carry, the step up onto
+   the 0.18 m perimeter; his hands on the rigid box's faces, his feet on the step, his walk at round 27's speed.
+Beats 16–378 unchanged but what these add (the class to the archives, the crowd to 5e2ac75's), diffed; the standing checks on
+every new motion; timing giving way to geometry and safety; atomic writes. Time-boxed to about four hours from 11:21; a
+camera-plan pass and the animatic build ran beside it (the animatic on a pin of the committed rig, so this round's edits didn't
+reach it).
+
+**Where it landed:**
+- **Unchanged — met.** Before 288 the class's spans are round 28's and round 30's to the bit (`cmp`), all but verse 3, where
+  part 4 adds the box. That change is lead0 from 203.6 and, after him, follow2 from 202.3: she turns to watch him go, and his
+  way now goes up onto the perimeter (at most 15 cm). From 288 the class is round 31's archive to the bit. The crowd's files
+  hash as 5e2ac75's manifest has them, but two:
+  - `verse2/joints.npz`: one array added, the third dancer's;
+  - `people.json`: his entry added. Without it the file hashes as 5e2ac75's.
+
+Re-solved with the new plan, chorus 2 comes out round 28's to the bit, so the plan's change stays inside Partner 4's exit.
+- **1, the crowd's first counts — met, with a deviation.** A new `prelude` span (frames 0–321) for the class and the crowd:
+  - From S1.2's first frame (beat 8) the crowd is the groups' solves over 8–20, identical to the recast's (0.0 m, all 114
+    dancers, frames 164–400). Nothing goes through anything (the closest pair 47 cm).
+  - Over S1.1 (no floor in frame) the export holds that frame. Solved from 0, the waiting couples' start poses stood inside
+    their neighbours' (heads into torsos up to 20 cm) and every group's plan jumped as it began (question 131).
+  - The class stands at its start pose.
+- **2, the third dancer — met for S5.1.** He is at her right shoulder over 120–124, on her steps, and nothing goes through
+  anyone. The closest: his free left hand 2.4 cm from her back at 121.9; her right arm at least 24 cm from him; Lead 2's left
+  arm at least 58 cm. The plan's walk off the floor with her (127–134) falls in the door scene's ellipsis, where no shot sees
+  the floor. On the floor's clock he leaves at the cut, 124 (question 132). He walks with her through the door scene (part 3).
+- **3, the door scene — met, with one small miss.** Her blocking runs on its own clock at the entrance, on the perimeter:
+  - the rack, the coat off its hook and hung back, two steps to the door;
+  - her right hand on the handle, the phone face-down in her left;
+  - the third dancer steps in to her right ear and leans (his nose 15 cm from it, noses at least 29 cm apart), then steps back
+    and stays at the door as she turns back;
+  - S1.3: her coat hung on the hook.
+
+`door.json` gives the props' places, every marked moment with its hand and target, and her palms per frame. The miss: for four
+frames at 131.2–131.5 (her two sideways steps to the door) his left shin's capsule is 1.4 cm into hers.
+- **4, Partner 4's box — met, with one finding.** He lifts a 0.40 × 0.30 × 0.30 m box off a 0.74 m table, carries it in both
+  hands, and steps up onto the perimeter between his sixth and seventh carrying steps:
+  - no foot point and no shin in the step;
+  - his walk 0.73 m/s against round 28's 0.77;
+  - his palms on the side faces (−0.4 to 3.9 cm off them, median 1.8).
+
+The finding: the rig's fixed hook curl of the fingers puts his thumb and index tips up to 8.5 cm into the box (question 133).
+`renders/m3/dance/verse3/box.json` records the box per frame and the table.
+- **Review video:** `renders/m5/scenes_review32/m3_scenes_round32.mp4` (29 s).
+
+**1. The crowd's first counts** (`scratch/m3_dance/r32/prelude.sh`, `prelude_export.py`). The class: its own solve over beats
+0–16 (`dance.py --span 1.1:5.1`). It waits at its start pose for the count-in, as S1.2's answer has it; frames 0–6, before beat
+0, hold its first. The crowd: each group's `dance_crowd.py solve` over three windows:
+- 0–9 first: the couples whose first count is after 9 aren't alive in it;
+- then 0–12, every couple alive (the latest first count is 12);
+- and 8–20, the recast's window for S1.2.
+
+The 8–20 solves are identical to the recast's poses (`renders/m5/crowd_cast/poses/s12_g*.npz`): 0.0 m for every one of the 114
+dancers over frames 164–400. Against the round 29 export (`verse1`) over 16–20, the same window disagrees by up to 18 cm in the
+first 1.2 beats after 16, where verse 1's own solve begins. From 17.4 the two agree within 6 mm, and by 20 they differ by 3.5 cm
+at the 8–20 window's end. A crowd solve depends on its window's start: the span-wide hip, knee and elbow plans and the first
+frame's settling. So the dressing and the camera plan agree where they share a window, and 16 is a cut (S1.3's coat to S2.1).
+
+The 0–12 window was not exported:
+- 20 crowd pairs went through each other at beats 0.4–3.6, the waiting couples' start poses inside their neighbours'
+  (follow_E11a's head 20 cm into lead_E12a, W12a/W13a, W11a/W12a, W09b/W10b);
+- the solves had 963 hand jumps and feet sliding at up to 28 m/s, at 0.15–0.3 beats where each group's plan begins, and at
+  3.2–3.3;
+- S1.1 (−0.36 to 8) sees no floor ("black; a door opens on the hall").
+
+So the export (`renders/m5/crowd_solved/prelude/joints.npz`, `renders/m3/dance/prelude/joints.npz`, frames 0–321) holds the
+crowd's beat-8 frame over 0–163 and has the solve from 164. Couples whose first count is 4–7 are already dancing at beat 8.
+Checked on the export (`scripts/m3_crowd_check.py`, prelude): no pair through another, crowd or class; the closest 47 cm
+(follow_E12a and follow_E13a at 16.0). The crowd's standing checks over 8–20 are at the class's levels (the table under 4).
+Rendered from S1.2's own camera (the camera plan's `renders/m5/cameras/S1.2/camera.npz`): the 2015 floor dances round the class
+standing in its lanes.
+
+**2. The third dancer** (`blender/dance_scenes.py`, `config/scenes_rig.json` `stranger`; a `ScenePlan`, a `dance_steps.Plan` of
+lone tracks, and `SceneFloor`, a `dance.Floor`). Who he is: the plan gives him no cast look ("half transparent in the comp"), so
+he is solved on fig 24 (1.81 m, a plain build, the lead clone's solve figure); his look is the comp's. His places come from her
+own solved track in the class's plan (the Follow, follow3, with Lead 2 in lane 2):
+- his pelvis is keyed to hers plus the offset in her low-passed facing (0.35 s), 0.06 s ahead against his tracker's lag;
+- he steps on each of her weight steps, the same moment, with the other foot, so the two legs between them move the same way;
+- his stream is `config/seeds.json` "m5_scenes_rig" (3201).
+
+The offset is 0.40 m behind and 0.40 m out, wider than the plan's 0.35 and 0.25: walking at 0.35 and 0.25 his left arm met her
+free right arm, 14 cm deep (found in the door scene). On the floor's clock he is planned from 118, off screen, and shown from
+S5.1's 120 (he cuts in at her anchor of the side pass) through SP 121's walk in and compression to the cut at 124.
+
+The plan's walk off the floor with her (127–134) was tried and left out. She turns round at the slot's end to walk off, and
+whichever way he went round her (circling her back, or keeping his side of the room), his legs met hers, 10–11 cm deep. From 124
+to 143 no shot frames the floor (the door scene), and in the door scene he walks with her to the rack and the door. So on the
+floor's clock he leaves at 124 (question 132).
+
+Checks over 120–124 (`scratch/m3_dance/r32/stranger_check.py`: capsules on the keypoints against everyone within 1.5 m, the
+class and the crowd):
+- nothing through anyone;
+- the closest: his free left hand 2.4 cm from her back at 121.9, a near touch;
+- the known risk: her right arm at least 24.3 cm from him, and Lead 2's left arm at least 57.8 cm (decisions 20);
+- no crowd dancer within 1.5 m;
+- his head at most 0.77 m/s and his hands 0.73;
+- his planted feet slide 0.03 mm/s, and nothing goes through his own legs.
+
+Written as `kp_stranger` in `renders/m5/crowd_solved/verse2/joints.npz` (NaN outside 120–124, 81 frames) with a `people.json`
+entry: role stranger, skin none, no cast look, solve fig 24, start 120, leave 124. The camera plan reads him as it reads the
+crowd, and `couples_at` leaves him out (no partner). S5.1's render from its own camera (the camera plan's) is crossed by a
+dancer near the lens, whom its hidden list would hide. The nearer view shows him at her shoulder, see-through.
+
+**3. The door scene's blocking** (`blender/dance_scenes.py` door, s13; `config/scenes_rig.json` `door_scene`). On the scene's
+own clock (beats 124–143, S1.3 12–16), at the entrance on the perimeter (`config/world.json` hall: the −Y wall, the door's
+centre at x 6.0). The perimeter is one step up, and `dance.py`'s new `GROUND` puts every foot outside the floor's rectangle 0.18
+m up (part 4). Her marks, close to the camera plan's stand-ins:
+- the entrance from the floor's side, (4.45, −13.8);
+- the rack, (4.9, −15.33), facing it;
+- the door, (5.9, −15.48), facing it;
+- back toward the floor, (5.05, −13.25).
+
+Her walks are the rig's own `_walk_steps`: on the beat, each closed with the trailing foot a beat after. Between them she
+stands. A standing foot stays down until 0.75 beat before its next step (`ScenePlan._late_lifts`): the rig lifts it just after
+the other foot's last weight step, and over four beats at the rack her free foot drifted through the air.
+
+Her hands, through `dance.HAND_TARGETS`. This hook is new in `dance.py`: a free hand is taken toward a target given from outside
+the dance, before the arms are solved, and nothing else changes. Every target is a mark the animatic stages a prop against
+(`door.json` moments):
+- **S5.3:** her right hand up to the hook (125.6–127.95). It lifts the coat off and holds it in front of her right shoulder
+  (128.1–129.0).
+- **S5.4:** back to the hook (129.15–130.05), and down by 131.9.
+- **S5.5:** her right hand on the lever handle (133.0–139.1, released by 139.95). The phone lies face-down on her left palm at
+  her waist (132.4–138.7, put away by 139.8).
+- **S5.7:** her hands free before she turns back (140) and walks four steps toward the floor.
+
+She looks at the door, then ahead (her own facing, as she turns), then back to the floor once she faces it. Each change is eased
+over 1.3 beats; a look that switches in a frame turned her head at 7 m/s.
+
+The third dancer is at her right shoulder from 124, as on the floor, on her facing low-passed over 1.2 s. With her two sideways
+steps to the door, a quicker facing swung him across her trailing foot. For S5.6:
+- he takes two steps in (134.9, 135.5) to 0.22 m behind and 0.50 m out;
+- he leans to her right ear (135.8–138.4) as round 31's reel did: his upper body before his arms, his face to her ear, upright;
+- he straightens and eases back with two steps (138.8, 139.4);
+- he stays where he is, at the door, from 140.2 as she turns back past him.
+
+He moved closer without stepping, and his legs leaned into hers.
+
+Checks (`scratch/m3_dance/r32/door_check.py`):
+- **Her feet:** on the perimeter, the lowest foot point at 0.19 m.
+- **Her palm on the marks:** 5.0 cm from the hook (the mark is the hook itself; the palm's middle stops 3.5 cm short of it by
+  design); on the handle 1.6–1.8 cm.
+- **Her speeds:** her hands at most 1.36 m/s on her body (1.79 in the world while she walks); her head 1.58.
+- **The third dancer, at her ear:** his nose 14.9 cm from her right ear at the closest; the noses at least 29.2 cm apart.
+- **His speeds:** head at most 1.11 m/s, hands 1.31.
+- **Him against her:** nothing through her but four frames at 131.2–131.5, where his left shin's capsule is 1.4 cm into hers
+  (her two sideways steps to the door). Two other tries moved the contact elsewhere and made it deeper. The capsules are coarse:
+  5 cm shins on keypoints.
+- **The rig's own:** no hand jumps, the planted feet slide 0.23 mm/s, no own legs.
+
+S1.3: her right hand up to the hook (10.6–13.0, before S1.3's first frame) and back by 15.7, then three steps round toward the
+floor (14–16). The palm stops 5.0 cm from the hook, her hands reach at most 1.26 m/s on her body and her head 1.08, and there
+are no jumps. The props' places (the rack and its hook, the door and its handle, the doorman at the camera plan's stand-in) and
+per frame her palms and the coat's place are in `renders/m3/dance/door/door.json` and `renders/m3/dance/door_s13/door.json`,
+with the joints beside them (`joints.npz`: follow3 and the stranger on the scene's frames). The door scene isn't one of the
+camera plan's spans: it reads it from there.
+
+**4. Partner 4's box** (`config/box_rig.json`, `dance.py` `box_pose`, `box_targets`, `GROUND`; `config/dance.json` exit
+`out_via`). The box is 0.40 m across his hands, 0.30 deep and 0.30 high (a banker's box), on a 0.74 m table whose near edge is
+0.22 m in front of where he stands at 205. Over 204.3–205.2 his hands come to its side faces; over 205.4–206.4 he lifts it to
+0.31 m in front of his pelvis, 0.13 m above his hips' height; he carries it square to his facing to the cut at 223 (S8.1, where
+he's a clone). His hands are taken to its faces before his arms are solved: the palms low on the faces, the fingers down past
+the bottom edge. The box rides on the ground under his feet as his hips do. Taken under his pelvis alone, it rose the step's 18
+cm in a frame as his pelvis crossed the edge.
+
+The step up: his walk on from the table now goes by way of `out_via` (3.37, −11.36), square to the floor's −Y edge (y −12), up
+onto the perimeter to `out` (3.37, −12.41). It is 4.15 m in the same eight steps as round 27's 4.2 m, so his walk keeps its
+speed (0.73 m/s against 0.77). The edge falls midway between his sixth step's toe and his seventh's heel, 10 cm clear of each.
+The first try, 0.19 m further on, had his sixth toe 8 cm into the riser. In the posing (`dance.py`):
+- a foot outside the floor's rectangle stands 0.18 m up;
+- a foot stepping up lifts to the step's height in the first 30% of its swing and passes 5 cm over it;
+- the hips rise with the weight on the higher foot;
+- inside the floor nothing changes: 0.0 is added nowhere, and chorus 2 re-solved is round 28's to the bit.
+
+The class's plan was rebuilt for the new exit (1268 s, 12 jobs; `cache/dance_plan/154fbc79….pkl`).
+
+Checks (`scratch/m3_dance/r32/box_record.py`, against `box.json`):
+- **The step:** no foot point inside the step at any frame (every point beyond the edge at least at 0.20 m) and no shin through
+  the riser.
+- **His hands on the faces:** palms −0.4 to 3.9 cm off the side faces (median 1.8), always within the faces' rectangles.
+- **His fingers:** the thumb and index tips up to 8.5 cm inside the box through the side faces (question 133). The rig's static
+  hook curl closes them toward the palm, and it doesn't open round a box.
+- **His speeds from 203:** hands at most 1.08 m/s on his body (1.77 in the world while he walks).
+- **His hips:** 14.3 cm down for the reach to the table (round 28's verse 3: 7.7), the bend of picking a box up.
+- **The rest of the class:** every other standing row of verse 3 is round 28's.
+
+`renders/m3/dance/verse3/box.json` holds the box's centre and yaw per frame from 204.3, its phase (table, lift, carry), its size
+and the table (its near edge's middle, facing, top height, depth, width), for the animatic to place both.
+
+*The rig's standing checks on the new motions* (`scratch/m3_dance/r32/table32.py`):
+
+| Check | Verse 3, round 28 (200-222) | Verse 3, round 32: the box | The crowd, 8-20 (8 group solves) |
+|---|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | none; none | none; none | none; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | none; none | none; none | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none | none; none |
+| a hand or forearm in the partner's mesh (frames, deepest) | 126 fr, 2.6 cm | 126 fr, 2.6 cm | 511 fr, 2.3 cm |
+| own head (forearm) | 3 fr, 1.0 cm | 3 fr, 1.0 cm | none |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 3 fr, 1.9 cm; 2 fr, 1.4 cm | 3 fr, 1.9 cm; 2 fr, 1.4 cm | none; none |
+| in the whip's hold: his forearm on her upper arm; his hand on her back; her hand on his arm (deepest cm) | 3.7; 0.7; 0.0 | 3.7; 0.7; 0.0 | 5.5; 2.8; 0.0 |
+| own legs through (mesh), all | 0 fr | 0 fr | 0 fr |
+|   own legs, by pattern (frames, deepest cm) | none | none | none |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | none; 1 fr, 2.2 cm | none; 1 fr, 2.2 cm | none; none |
+| hand jumps (over 3 cm) | 0 | 0 | 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (4.6) | 0 (4.6) | 0 (4.1) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (0.0) | 0 (0.0) | 0 (0.0) |
+| limb jumps over 6 cm, knee (largest cm) | 18 (9.4) | 18 (9.4) | 13 (9.0) |
+| limb jumps over 6 cm, ankle (largest cm) | - | - | - |
+| limb jumps over 6 cm, hip (largest cm) | - | - | - |
+| limb jumps over 6 cm, shoulder (largest cm) | - | - | - |
+| hand moves over 1.3 m/s (the audit's, held follows' hands in it); free hands' fastest | 0; 1.29 | 0; 1.29 | 0; 1.24 |
+| held hands, fastest (m/s) | 1.26 | 1.26 | 1.24 |
+| turns, follows' shoulders (deg/s, fastest) | 424 | 424 | 470 |
+| shoulder range: arm-frames over the gate | 22 | 22 | 20 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 2 of 2; 0.25 to 0.30 | 2 of 2; 0.25 to 0.30 | 1 of 1; 0.10 to 0.10 |
+| pelvis drop, every pattern, most (cm; over 4.5) | SP f 7.4, TUCK f 5.1, WHIP f 5.4 | SP f 7.4, TUCK f 5.1, WHIP f 5.4 | SP f 8.4, TUCK f 4.9, WHIP f 5.3 |
+| signals at or below 0; readable fails | 0; 0 | 0; 0 | 0; 0 |
+| feet planted: slide (mm/s, most) | 0.17 | 0.18 | 0.26 |
+| closeness: noses (least, m); his arm to her head (least, m); fails | 0.239; 0.071; 3 | 0.239; 0.071; 3 | 0.214; 0.089; 5 |
+| the whip's hold: chests apart (least, m); her lean (least, deg) | 0.042; 6.2 | 0.042; 6.2 | 0.025; 4.7 |
+| hips down for reach (most, m) | 0.077 | 0.143 | 0.084 |
+| dynamics: force / acceleration / jerk (most) | 10.8 / 9.2 / 88 | 10.8 / 9.2 / 88 | 11.1 / 9.8 / 94 |
+| wrists over their range (frames) | 126 | 126 | 65 |
+| palms connected: median / most (mm) | 39.8 / 119.3 | 39.8 / 119.3 | 39.9 / 120.3 |
+| timing, median landings, leads / follows (ms, range over the solves) | -24.4 to -24.4 / 24.4 to 24.4 | -24.4 to -24.4 / 24.9 to 24.9 | -28.6 to -19.3 / 29.6 to 44.4 |
+| solves: frames x dancers; solve time (s, all); largest memory (GB) | 6960; 44; - | 6960; 54; - | 27018; 280; 0.8 |
+
+| Check (the lone dancers) | The third dancer, S5.1 | The door scene (her, the third dancer) | S1.3 (her) |
+|---|---|---|---|
+| hand jumps (over 3 cm) | 0 | 0 | 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (0.0) | 0 (0.0) | 0 (0.0) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (0.0) | 0 (0.0) | 0 (0.0) |
+| limb jumps over 6 cm, knee (largest cm) | 0 (0.0) | 2 (9.9) | 0 (4.4) |
+| own legs through (mesh), all | 0 fr | 0 fr | 0 fr |
+| feet planted: slide (mm/s, most) | 0.03 | 0.23 | 0.16 |
+| hips down for reach (most, m) | 0.055 | 0.115 | 0.001 |
+| dynamics: force / acceleration / jerk (most) | 0.0 / 3.6 / 40 | 0.0 / 4.2 / 45 | 0.0 / 0.8 / 5 |
+| wrists over their range (frames) | 0 | 0 | 0 |
+| shoulder range: arm-frames over the gate | 0 | 9 | 3 |
+
+**5. The output.**
+- `renders/m3/dance/prelude/` and `renders/m5/crowd_solved/prelude/`: frames 0–321, before verse 1;
+- `renders/m3/dance/verse3/`: lead0's exit with the box, and `box.json`;
+- `renders/m5/crowd_solved/verse2/joints.npz`: the third dancer, and his `people.json` entry;
+- `renders/m3/dance/door/` and `door_s13/`: the scenes on their own clocks, `joints.npz` and `door.json`.
+
+Every file is written to a temporary name and renamed. Read back through the camera plan's `load_rig()` with its `SPANS`
+extended by prelude and the round 30 and 31 spans (read-only):
+- frames 0–7607, contiguous; 244 names (the third dancer the new one), his meta role stranger;
+- on the floor: 129 at −0.3, 8, 10 and 15.9; 72 with him at 120.5 and 123.9; 23 at 124.1.
+
+Caches: the class's plan and the clone floors' plans are rebuilt on the new rig files, and the crowd's eight group plans too
+(four at a time, 13 to 19 minutes each; group 5 re-solved over 8–20 on them gives the old caches' joints to 0.0 m). Their keys
+hold `dance_steps.py` and `config/dance.json`, which part 4 changed; the crowd's plans don't read the exit.
+
+**6. The review video** (`renders/m5/scenes_review32/m3_scenes_round32.mp4`, 29 s; `dance_scenes.py render`; Eevee, 8 samples,
+640×360 a view; the class in its looks, the crowd grey, the third dancer see-through). Six clips:
+- S1.2's first counts, from S1.2's own camera and from above;
+- S5.1, nearer and from S5.1's camera;
+- the door scene from the camera plan's stand-in angle (wide) and from her left;
+- S1.3 at the rack;
+- the box's lift from the side and S7.3's camera;
+- the carry and the step from beside the step and S7.3's camera.
+
+The props in the door scene and the table and box in S7.3 are stand-ins for the review: the wall, the door, the handle, the rack
+and its hook, the doorman as a post, the step's edge.
+
+`scripts/manifest.sh` was run after.
+
+**Proposals for decisions 95** (listed under "Thirty-second round (for decisions 95)" below): 193 to
+201.
+
+**Open questions for the coordinator, from 131.**
+- **131. S1.1's crowd held:** the export holds the crowd's beat-8 frame over S1.1 (no floor in frame). Solved from 0, the
+  waiting couples' start poses stood inside their neighbours' (up to 20 cm) and each group's plan jumped as it began. If S1.1's
+  door opening should show the hall moving, the crowd's start poses need a pass of their own (spaced to the slots, a starter
+  from 0). Keep the hold?
+- **132. The third dancer leaves the floor at 124**, the cut, not 135. Off screen (124–143 sees no floor) his walk off the floor
+  with her met her legs as she turned round. He walks with her in the door scene instead. Is the floor's track to 124 enough, or
+  should the 127–134 walk be choreographed (his own route off the floor)?
+- **133. Partner 4's fingers:** his palms sit on the box's faces, but the rig's fixed hook curl puts his thumb and index tips up
+  to 8.5 cm into the box. Leave it to the animatic (the box's faces hide the fingertips from most angles), or give the rig a
+  per-hand open curl while he carries it?
+- **134. The door scene's marks** are mine, near the camera plan's stand-ins: the rack 0.3 m from its stand-in and the third
+  dancer at her right shoulder (its S5.6 stand-in has him at her left). The camera plan's third pass re-aims on these?
+- **135. The third dancer's offset** is 0.40 m behind and 0.40 out, not the plan's 0.35 and 0.25, which met her arm. Right?
+
+193. **The prelude span** (1): `renders/m3/dance/prelude/` and `renders/m5/crowd_solved/prelude/` (frames 0–321). The class is
+     at its start pose. The crowd from beat 8 is the groups' solves over 8–20, identical to the recast's (0.0 m), and its beat-8
+     frame is held over S1.1, which sees no floor.
+194. **The third dancer** (2; `blender/dance_scenes.py`, `config/scenes_rig.json`, `config/seeds.json` "m5_scenes_rig" 3201): a
+     lone track on the rig's machinery (`ScenePlan`, `SceneFloor`) shadowing the Follow's solved track. He stands 0.40 m behind
+     and 0.40 out to her right, faces as she does, and steps on her steps with the other foot. He is on the floor over S5.1
+     (120–124), in `renders/m5/crowd_solved/verse2/joints.npz` and `people.json` (role stranger), and solved on fig 24 with no
+     look of his own.
+195. **The door scene's blocking** (3): her walks, stances and looks on the scene's own clock (S5.2–S5.7, S1.3). The third
+     dancer is at her shoulder, at her ear in S5.6 (stepping in and out) and stays at the door. Standing feet stay down until
+     their next step. The output is `renders/m3/dance/door/` and `door_s13/` (`joints.npz`, `door.json`: the props' places, each
+     marked moment with its hand and target, her palms per frame, the coat).
+196. **`dance.HAND_TARGETS`**: a free hand taken toward a target from outside the dance, before the arms are solved. It is used
+     by the door scene's props and Partner 4's box, and with none given nothing changes.
+197. **`dance.GROUND`**: the perimeter one step up beyond the dance floor. A foot outside the floor's rectangle stands 0.18 m
+     up, a foot stepping up lifts early and clears the step by 5 cm, and the hips rise with the weight. Inside the floor nothing
+     changes.
+198. **Partner 4's box** (4; `config/box_rig.json`, `dance.box_pose`, `box_targets`): a 0.40 × 0.30 × 0.30 m box lifted off a
+     0.74 m table and carried in both hands, his palms low on its side faces. It rides with his hips' ground and is recorded per
+     frame in `renders/m3/dance/verse3/box.json` with the table.
+199. **His step up** (`config/dance.json` exit `out_via`, `dance_steps.Plan._exit`): his walk from the table goes square to the
+     floor's −Y edge, the edge midway between two of his steps, up onto the perimeter, at round 27's speed. The class's plan was
+     rebuilt, and chorus 2 re-solved is round 28's to the bit.
+200. **The plan caches on the new rig files:** the class's, the clone floors' and the crowd's eight groups
+     (`scratch/m3_dance/r32/crowd_replans.sh`), rebuilt because their keys hold `dance_steps.py` and `config/dance.json`.
+201. **The checks and tooling** (`scratch/m3_dance/r32/`):
+     - `door_check.py`: feet, marks, speeds, him against her, at her ear;
+     - `stranger_check.py`: him against everyone, the known risk;
+     - `box_record.py`: the box per frame, palms, fingers, the step and the riser, the walk;
+     - `table32.py`;
+     - `prelude.sh` and `prelude_export.py`;
+     - `scripts/m3_crowd_check.py` on the prelude;
+     - the review renders (`dance_scenes.py render`: the camera plan's own cameras where it has them).
+
+#### Lead agent's review
+
+- **Looked at:** the review video `renders/m5/scenes_review32/m3_scenes_round32.mp4` (29 s) as a contact sheet.
+  - **S1.2:** the crowd dances its first counts around the class at its start pose.
+  - **S5.1:** the third dancer (a translucent stand-in) walks at the Follow's right shoulder into the compression.
+  - **The door scene:** she reaches the rack, lifts the coat and hangs it back, rests her hand on the handle with the phone
+    in her other hand, and the stranger leans in at her ear and steps back.
+  - **S1.3:** her hand up to the hook.
+  - **S7.3:** Partner 4 lifts the box off the table, carries it in both hands, and steps up onto the perimeter.
+- **Measured myself** with `.venv/bin/python -I scripts/m5/rig_review_r32.py`:
+  - **The class:** every span equals its archive (rounds 28, 30, 31) except verse 3. There lead0 moves from 203.6 (his
+    path out through `out_via`, up to 1.9 m) and follow2 from 202.3 (up to 16 cm, turning after him as decisions 85 has
+    it).
+  - **The crowd:** every span file hashes as HEAD's manifest has it but verse 2, which gains the third dancer.
+  - **The third dancer, 120–124:**
+    - nearest body points 25.3 cm to the Follow and 74.3 cm to Lead 2;
+    - her right arm 36.3 cm from him, and Lead 2's left 79.6 cm;
+    - the nearest crowd dancer 1.28 m away.
+  - **The door scene:**
+    - the stranger's nose 14.9 cm from her right ear at his closest, the noses 29.2 cm apart at the least;
+    - her wrists against her pelvis at most 1.23 and 1.01 m/s by my measure (1.36 by the rig's);
+    - their nearest body points 13.9 cm apart. The rig's capsules, which add the shins' width, find his left shin 1.4
+      cm into hers for 4 frames at 131.2–131.5.
+  - **The box:** 0.40 × 0.30 × 0.30 m on a 0.74 m table. His palms are in the side faces' rectangles, −0.4 to 3.9 cm off
+    them; his hands move at most 1.08 m/s against his body; no foot is in the step. His fingertips go 8.5 cm into the
+    box.
+- **Two points under the standing rules:**
+  - Her reach in the door scene peaks at 1.36 m/s against her body by the rig's measure, over the 1.3 limit. It's a
+    coat lifted off a hook, not a dance move, but the rule is the song's unhurried pace.
+  - The stranger's shin in hers is a body through a body, however small.
+  Both go into round 33.
+- **Questions 131–135** (decisions 95):
+  - **131:** the crowd holds still through S1.1, where no floor is in frame.
+  - **132:** he leaves the floor at the cut at 124 and walks with her through the door scene. That's enough.
+  - **133:** an open hand on the box's faces in the rig, in round 33.
+  - **134:** the camera plan re-aims S5.6 on the rig's marks (him at her right).
+  - **135:** 0.40/0.40 is accepted. Clearance before the plan's offset.
+- **Archived:** the prelude, door, door_s13 and the changed verse 3, copied to `renders/m3/dance_round32/` (575 MB).
+- **Taken.**

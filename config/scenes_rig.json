@@ -1,0 +1,323 @@
+{
+ "_doc": "Rig round 32 (decisions 90; blender/dance_scenes.py): the third dancer on the floor (S5.1, rig_new rank 6) and the door scene's blocking on its own clock (S5.2-S5.7 and S1.3's coat; rank 2's fallback). Lone tracks on the rig's own machinery (dance_steps.Plan's walks and steps, dance.Floor's posing); the props stay out of the rig: each has a marked moment and a hand target here, for the animatic to stage against (renders/m3/dance/door/door.json).",
+ "stranger": {
+  "fig": 24,
+  "_fig": "the third dancer has no cast look of its own (config/m5_sequence.json stranger: half transparent in the comp); the rig solves it on fig 24, a plain man's build of 1.81 m (the lead clone's solve figure), its look the comp's",
+  "back_m": 0.4,
+  "side_m": 0.4,
+  "_offset": "at the Follow's right shoulder: back_m behind her pelvis, side_m out to her right (config/m5_sequence.json stranger: about 0.35 and 0.25; a little wider here, since walking beside her at 0.35 and 0.25 his left arm met her free right arm, 14 cm deep), facing as she faces (her facing low-passed over yaw_smooth_s), on her steps (each of her weight steps, the same foot, the same moment)",
+  "yaw_smooth_s": 0.35,
+  "lead_s": 0.06,
+  "_lead_s": "his plan's places this far ahead of hers, against his tracker's lag, so he stays at her shoulder rather than behind it",
+  "floor": {
+   "plan_b": [
+    118,
+    136
+   ],
+   "out_b": [
+    120,
+    124
+   ],
+   "side_flip_b": [
+    126.2,
+    127.6
+   ],
+   "_side_flip": "as she turns round at 127 to walk off the floor (from facing Lead 2 at the slot's +X end to facing the floor's edge), he keeps to the same side of her in the room rather than circling her back: his side eases from her right to her left over side_flip_b (circling, his path crossed her trailing leg, 10 cm deep). 124-143 is the door scene: no shot sees the floor",
+   "_floor": "on the floor's clock: planned from 118 (off screen), shown 120-124 (S5.1: he cuts in at her shoulder at 120, her anchor of the side pass, and walks in with her in SP 121 to the compression). From the cut at 124 the floor isn't in frame until 143 (the door scene, on its own clock, where he walks with her to the rack and the door): on the floor's clock he leaves at 124, the plan's 127-134 walk off the floor with her falling in that ellipsis (planned to 136; turning round with her there, his legs met hers)"
+  },
+  "_floor": "on the floor's clock: planned from 118 (off screen: S4.7c's floor is the 2015 one, he cuts in at S5.1's 120, her anchor of the side pass), shown 120-135: SP 121 with her into the compression and her walk off the floor (127-134); from 135 he has left the floor's solve (no floor in frame 124-143)",
+  "door": {
+   "ear_b": [
+    135.0,
+    140.0
+   ],
+   "ear_in": [
+    134.6,
+    135.8
+   ],
+   "ear_out": [
+    138.4,
+    139.2
+   ],
+   "ear_back_m": 0.22,
+   "ear_side_m": 0.5,
+   "away_b": [
+    138.6,
+    139.6
+   ],
+   "away_back_m": 0.55,
+   "away_side_m": 0.45,
+   "stay_from_b": 140.2,
+   "yaw_smooth_s": 1.2,
+   "_yaw_smooth_s": "in the door scene her facing for his place is low-passed over 1.2 s: her two sideways steps from the rack to the door turned her along the path for a beat, and her shoulder's frame swung him across her trailing foot",
+   "away_steps": [
+    138.8,
+    139.4
+   ],
+   "_away_steps": "his two steps back as he eases away (right, left), so his feet go with him",
+   "ear_steps": [
+    134.9,
+    135.5
+   ],
+   "_ear_steps": "his two steps in to her ear (right, left): his feet go with him (moved without a step, his legs leaned in toward hers and the thighs met)"
+  },
+  "_door": "in the door scene he is at her shoulder from 124; for S5.6 (135-140) he comes closer (ear_back_m, ear_side_m) and leans to her right ear (as round 31's reel: his upper body before his arms, his face to her ear, upright); as S5.6 ends he straightens and eases back (away_b, to away_back_m and away_side_m) so she can turn back past him, and from stay_from_b he stays where he is, at the door",
+  "ear": {
+   "d_ear": 0.2,
+   "alpha_deg": -35,
+   "nose_ahead": 0.1,
+   "nose_up": 0.07,
+   "max_lean_m": 0.45,
+   "chain": [
+    [
+     "Spine1",
+     0.15
+    ],
+    [
+     "Spine2",
+     0.35
+    ],
+    [
+     "Neck",
+     0.5
+    ]
+   ],
+   "upright_bone": "Head",
+   "her_look_deg": 0
+  },
+  "free_arm": 0.15,
+  "_free_arm": "his free arms' swing (the rig's style free_arm, 0-1): small, a shadow's",
+  "mirror_feet": true,
+  "_mirror_feet": "on her steps with the other foot: his left with her right, so the two legs between them move the same way (with the same foot, her inner leg trailed as his swung forward and the thighs met, 8 cm deep)"
+ },
+ "door_scene": {
+  "_where": "config/world.json hall.entrance: the -Y wall (y -16), the door's centre at x 6.0; the scene stands on the perimeter (z 0.18, dance.py GROUND)",
+  "rack": {
+   "xy": [
+    4.9,
+    -15.75
+   ],
+   "hook_z": 1.8,
+   "_what": "the coat rack beside the door, its hook 1.62 m above the perimeter (within her reach from 0.42 m)"
+  },
+  "door": {
+   "xy": [
+    6.0,
+    -16.0
+   ],
+   "handle": [
+    5.62,
+    -15.97,
+    1.23
+   ],
+   "_what": "the exit door; its lever handle 1.05 m above the perimeter, on her right as she faces the door"
+  },
+  "doorman": {
+   "xy": [
+    7.45,
+    -14.55
+   ],
+   "_what": "the doorman with his clicker (a staged person, not the rig's), at the camera plan's stand-in: she passes him on her way to the rack"
+  },
+  "stand": {
+   "enter": [
+    4.45,
+    -13.8
+   ],
+   "rack": [
+    4.9,
+    -15.33
+   ],
+   "door": [
+    5.9,
+    -15.48
+   ],
+   "back": [
+    6.25,
+    -13.3
+   ]
+  },
+  "_stand": "her marks: where she enters the scene's frame from the floor's side at 124 (already up on the perimeter), at the rack, at the door, and where her walk back toward the floor ends at 143",
+  "walks": [
+   {
+    "from": "enter",
+    "to": "rack",
+    "b": 124,
+    "n": 4,
+    "face": "rack"
+   },
+   {
+    "from": "rack",
+    "to": "door",
+    "b": 131,
+    "n": 2,
+    "face": "door"
+   },
+   {
+    "from": "door",
+    "to": "back",
+    "b": 140,
+    "n": 4,
+    "face": "floor"
+   }
+  ],
+  "_walks": "each walk n steps on the beat from b (the last with the feet together at its mark), facing the rack, the door, or back toward the floor (+Y) at its end; between them she stands",
+  "hands": [
+   {
+    "hand": "Right",
+    "keys": [
+     [
+      125.6,
+      "free"
+     ],
+     [
+      127.95,
+      "hook"
+     ],
+     [
+      128.1,
+      "hook"
+     ],
+     [
+      129.0,
+      "coat"
+     ],
+     [
+      129.15,
+      "coat"
+     ],
+     [
+      130.05,
+      "hook"
+     ],
+     [
+      130.3,
+      "hook"
+     ],
+     [
+      131.9,
+      "free"
+     ]
+    ]
+   },
+   {
+    "hand": "Right",
+    "keys": [
+     [
+      132.0,
+      "free"
+     ],
+     [
+      133.0,
+      "handle"
+     ],
+     [
+      139.1,
+      "handle"
+     ],
+     [
+      139.95,
+      "free"
+     ]
+    ]
+   },
+   {
+    "hand": "Left",
+    "keys": [
+     [
+      131.4,
+      "free"
+     ],
+     [
+      132.4,
+      "phone"
+     ],
+     [
+      138.7,
+      "phone"
+     ],
+     [
+      139.8,
+      "free"
+     ]
+    ]
+   }
+  ],
+  "_hands": "each hand's targets in time (beats): free (the rig's own free hand), the hook (S5.3 the coat lifted off it, S5.4 hung back), the coat held in front of her right shoulder, the door's handle (S5.5, held through S5.6), the phone face-down on her left palm at her waist (S5.5-S5.6, put away before she turns); between keys the hand moves smoothly from one to the next, each move long enough to stay under 1.3 m/s",
+  "looks": [
+   [
+    124.0,
+    "ahead"
+   ],
+   [
+    130.6,
+    "door"
+   ],
+   [
+    136.0,
+    "ahead"
+   ],
+   [
+    142.3,
+    "floor"
+   ]
+  ],
+  "s13": {
+   "b": [
+    12,
+    16
+   ],
+   "plan_b": [
+    10,
+    16.6
+   ],
+   "stand": "rack",
+   "hands": [
+    {
+     "hand": "Right",
+     "keys": [
+      [
+       10.6,
+       "free"
+      ],
+      [
+       13.0,
+       "hook"
+      ],
+      [
+       13.3,
+       "hook"
+      ],
+      [
+       15.7,
+       "free"
+      ]
+     ]
+    }
+   ],
+   "turn": {
+    "b": 14,
+    "n": 3,
+    "to": [
+     4.8,
+     -14.85
+    ]
+   },
+   "_what": "S1.3, before the dance: she hangs her coat on the hook (her right hand up to it and back), then turns toward the floor",
+   "looks": [
+    [
+     10,
+     "ahead"
+    ],
+    [
+     16.2,
+     "floor"
+    ]
+   ]
+  },
+  "_looks": "where she looks from each beat: the rack, the door (points, each change eased over look_ease beats), ahead (her own facing, as she turns), back toward the floor once she faces it",
+  "look_ease": 1.3
+ },
+ "lift_beats": 0.75,
+ "_lift_beats": "a foot standing between steps lifts at most this many beats before its next step lands (dance_scenes.ScenePlan._late_lifts)"
+}

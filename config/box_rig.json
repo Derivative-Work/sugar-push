@@ -1,0 +1,44 @@
+{
+ "_doc": "Round 32 (decisions 90, rig_new rank 5): Partner 4's box in S7.3, a prop the animatic places from this record and renders/m3/dance/verse3/box.json. blender/dance.py box_targets: lane 0's lead (who) takes the box off the table with both hands and carries it off; his hands are kept on its two side faces (the free hands' targets, before the arms are solved); his steps and his walk are the plan's (config/dance.json exit, round 32's out_via: up onto the perimeter between his sixth and seventh carrying steps).",
+ "who": "lead0",
+ "size_m": {
+  "w": 0.4,
+  "d": 0.3,
+  "h": 0.3
+ },
+ "_size": "w across his body (between his hands), d away from him, h up: a banker's box of papers",
+ "table": {
+  "stand_beat": 205.0,
+  "top_z": 0.74,
+  "near_edge_m": 0.22,
+  "depth_m": 0.6,
+  "width_m": 1.2
+ },
+ "_table": "the table's top at top_z (m above the floor), its near edge near_edge_m in front of where he stands at stand_beat (the plan's exit.table point, his facing there), depth_m deep, width_m wide across him; the box on it with its near face at the edge plus 0.02",
+ "beats": {
+  "reach": [
+   204.3,
+   205.2
+  ],
+  "lift": [
+   205.4,
+   206.4
+  ],
+  "until": 223.0
+ },
+ "_beats": "his hands to the box's faces over reach (the box on the table), the box lifted to the carry over lift, carried and held to until (S8.1's cut, where his body is back in the slot as a clone)",
+ "carry": {
+  "ahead_m": 0.31,
+  "above_hips_m": 0.13
+ },
+ "_carry": "carried: the box's centre ahead_m in front of his pelvis, above_hips_m above his hips' rest height plus the ground under him, square to his facing",
+ "palm_out_m": 0.0,
+ "_palm_out": "each palm's point this far outside its face (its point is the palm's middle, about 2 cm in from the skin: 0 puts the skin on the face)",
+ "grip": {
+  "low": 1.0,
+  "palm_up_m": 0.05,
+  "fingers_fwd": 0.3,
+  "fingers_down": 0.95
+ },
+ "_grip": "the palms low on the side faces (low: the face's bottom edge, palm_up_m above it), the fingers down past the bottom edge (their curl goes under the box, not into it: with the fingers forward along the faces they curled 6 cm into it)"
+}

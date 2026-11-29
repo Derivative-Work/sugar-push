@@ -42,5 +42,7 @@
   "_m5_clone_rig": "Rig round 30 (decisions 86; blender/dance_clones.py, config/clone_rig.json): the clone floor from S8.1; every stream the rig draws for the clones (jitter, ornaments, the pass shift) is this seed plus the stream's name, the same name for every couple's lead and every couple's follow, so the clones are in step; the dancers' styles are the class's own (main, m3_dance_style2: lead1's for every lead, the Follow's for every follow)",
   "m5_clone_rig": 3001,
   "_m5_crowd_cast": "M5 crowd recast (decisions 86, proposal 175; scripts/m5/crowd_cast.py): the casting's order and its same-sex swaps (this seed plus the stream's name: order, swaps)",
-  "m5_crowd_cast": 3101
+  "m5_crowd_cast": 3101,
+  "_m5_scenes_rig": "Rig round 32 (decisions 90; blender/dance_scenes.py, config/scenes_rig.json): the third dancer's and the door scene's streams (the third dancer's style, every scene track's jitter and ornaments); the Follow's style is the class's own (main, m3_dance_style2)",
+  "m5_scenes_rig": 3201
 }

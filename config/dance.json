@@ -31,7 +31,9 @@
  "exit": {
   "_doc": "a lead leaving the class (the plan's exit: Partner 4 in S7.3, lane 0, 200-222; round 27): after the hands open he walks to the table at the floor's -Y edge (table: x from his home, y in the world) in steps[0] steps, stands steps[1] beats there (the box lifted: its prop and pose are the cameras' stage's), and walks on toward the door (out, world) in steps[2]; then stands there to the end of the item. His follow stands alone at her end, watching him go",
   "table": [0.3, -10.6],
-  "out": [4.5, -11.6],
+  "out": [3.37, -12.414],
+  "out_via": [3.37, -11.364],
+  "_out_via": "round 32 (decisions 90, rig_new rank 5): the box carried off and up onto the perimeter. From the table he walks to out_via and on square to the floor's -Y edge (y -12, the perimeter 0.18 m up: config/world.json hall), the edge midway between his sixth step's toe and his seventh's heel (10 cm clear of each: the first try, 0.19 m further on, had his sixth step's toe 8 cm into the riser), to out on the perimeter: 4.15 m in the same eight steps as round 27's 4.2 m to [4.5, -11.6], so his walk keeps its speed",
   "steps": [5, 2, 8]
  },
  "sequence": {
