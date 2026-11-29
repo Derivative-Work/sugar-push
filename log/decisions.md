@@ -1574,3 +1574,33 @@ Production log 62.
 - **The skin check stands** for what route (b) puts on screen (question 12).
 - **The S6.3 and S8.4 gaps** (76% and 97% of frames with a dark-skinned dancer in view) are today's cameras. M5's
   cameras are checked against decisions 67's rule.
+
+## 71. 2026-11-28 — The whole-song sequence plan taken; chorus 1's count cards and the held push go to the human (agent, from production log 63; for M5)
+
+Production log 63.
+- **Taken:** `config/m5_sequence.json` is the plan the rig is extended from, after round 24.
+  - The accepted bars 5–24 stay; the plan joins them at beat 96.
+  - The solves: one continuous solve from beat 16 to the freeze (both rotations inside), the freeze held, the final
+    chorus solved fresh with six montage variants, and the door scene on its own clock.
+  - Extending the horizon rebuilds the footwork cache. Beats 16–95 must come out unchanged (the joints diffed) before
+    anything new is reviewed.
+  - The rig's `main_restart_beat` must become per rotation, or rotation 2 loses the class's offsets.
+- **To the human:**
+  - **Question 13:** re-plan chorus 1's first push as the held push, so its count cards are true? It reopens accepted
+    bars 19–24. Recommended, after round 24.
+  - **Question 14:** the held sugar push as the chorus. It's six counts over ten beats, danced to the sung counts: a
+    two-beat reel into the compression, "Sugar" on the tap 3, "push" on 4, "Five and six" on the anchor. Recommended.
+    The other way is plain pushes, with the cards moved off the sung words (against decisions 6).
+  - Until they answer, the plan keeps chorus 1 as accepted and uses the held push from chorus 2 on.
+- **Taken by the agent; the human can overrule:**
+  - **Question 15:** S11.8 tries the lean to her ear in the outro's held push, falling back to a fifth whip.
+  - **Question 16:** Partner 5 is the lead clone's face on her lead from S8. Lane 6's lead is a montage lead only. This
+    also keeps the AI off the one Asian-featured lead.
+  - **Question 17:** the S11 montage as real variants (the Follow in each lane), with the class's own faces drifting.
+    Lanes 4 and 5 and the woman leading are seen.
+  - **Question 18:** S6.9 framed lips-only, his face out of frame as in S4.7.
+  - **Question 19:** the door scene on its own clock, as S1.3 is. The third dancer is half transparent, as the brief
+    has him.
+  - **Question 20:** the accepted span's small misses are left to the cameras and the edit. S2.7's cut into S2.8
+    (round 24's late turn) is looked at when the cameras are chosen.
+  - **Question 21:** Partner 4's follow stays on the floor alone until S8.1.
