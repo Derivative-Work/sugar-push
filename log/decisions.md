@@ -2480,3 +2480,19 @@ Production log 93.
 - **Round 34's question 142** falls away with the step.
 - **Round 35:** solve D re-solved with the whip at 348, the whisper's lean in its closed hold, the clones placed, the
   final freeze as before, and the montage variants untouched (they end at 340).
+
+## 106. 2026-11-29 — The camera plan's fifth pass taken; a leaving couple through the door; S4.7's eyes cropped and its camcorder kept; S8.2's clock to S8.3a if need be (agent, from production log 94; for M5)
+
+Production log 94.
+- **Taken** as the animatic's cameras: 77 shots on one clock, every hard constraint met but rule 2 in S5.2 and S5.6.
+- **C31:** a crowd couple leaving at 124 walks out through the door behind her in S5.2 and S5.6 (rig round 36). The
+  floor's thinning shows there, and rule 2 is met.
+- **C32:** S4.7 is framed with his eyes out through the words ("his face out of frame").
+- **C33:** S2.3 keeps her face.
+- **C34:** S8.2 holds both the slot line and the clock if a wider or higher camera can. If not, the slot line stays in
+  S8.2 and the 4:00 a.m. clock is S8.3a's.
+- **C35 and C37:** accepted.
+- **C36:** S11.4's keys hold her.
+- **C38:** the camcorder's red light is required in S4.7.
+- **S11.8** is re-searched on round 35's whip at 348, with the whisper tests of decisions 105: never a kiss from any
+  side or distance.
