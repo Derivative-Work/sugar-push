@@ -15087,3 +15087,11 @@ bash scripts/manifest.sh
   - 5: seed 113 waits for production.
   - 6: a short hand-check run is judged by eye each time; here it matched Blender.
 - **Taken** as the method for large figures. Route (b) is not cleared for small ones until the human chooses.
+- **The decision aid for question 19,** `review/m5_q19_S6.3_lead4.jpg`. It has frame 1476 of today's method (screen3's
+  110→109 take) over production log 66's hold40 take, and lead4's place at five frames beside Blender's.
+  - Today's method draws a man in her green shirt.
+  - hold40 keeps her grey bob and shirt, dim and a little rendered.
+  - Defects named: hold40 was made with decisions 74's first descriptions and held all four dark-skinned dancers, not
+    only her. At 1496 another dancer, drawn blonde, passes in front of her place.
+  - Made with `scripts/m5/skin_review_crops.py review/m5_q19_S6.3_lead4.jpg S6.3 screen3_k110-109_s111,hold40_s83
+    lead4`, plus the two frames.
