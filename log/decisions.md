@@ -1735,3 +1735,30 @@ Production log 67. Decisions 71's plan, from beat 96, is in the rig up to chorus
   - Lead 1's hand jump at 142;
   - the two early sends.
   Beats 16–95 come out as round 25's. Timing gives way to geometry and safety (decisions 68).
+
+## 76. 2026-11-29 — Chorus 1's count cards made true by the tape, not the dance; the held sugar push taken from chorus 2; F15's tag out (human, from human interventions 34; for M5 and the edit)
+
+Human interventions 34.
+- **Chorus 1 is danced as accepted** (the rig's bars 19–24, decisions 75). Decisions 71's re-plan
+  (`alternatives.chorus1_held_push`) is not taken.
+- **The edit makes its seven count cards true with a tape** (`config/m5_sequence.json` `tape`). The picture is a tape
+  of the floor:
+  - **S4.1:** play to count 2, then a VHS pause from beat 73.8 to S4.2's cut at 76, about 1.5 s. On "reel me in" an
+    arrow draws on, showing Lead 2's pull drawing her in.
+  - **S4.2:** play resumes on "Sugar" at count 3, slowed to 0.55×, so 4 lands on "push" (78.0).
+  - **S4.3:** at speed, four beats behind the floor, so 5&6 land on "Five and six".
+  - **S4.4's cut** rejoins the floor's own time. That is the sugar tuck at 84, as planned.
+  - The validator maps each sung word through the tape: all seven cards are true, and nothing else moves.
+- **The slowed S4.2 is the agent's addition** and goes to the human with the animatic.
+  - The human asked for one pause. A single pause makes "Sugar on three" true, but the words are sung two beats
+    apart while 3 and 4 are danced one beat apart, so without it "push on four" falls on her 5.
+  - At normal speed, "push on four" shows her 5; S4.3's cut still makes "Five and six" true.
+- **The arrow** is an overlay in the edit (decisions 6's cards), drawn as the lead's pull, from her toward him along
+  the joined hands. The pause looks like a consumer tape: a frozen frame with tracking noise, and no brand marks or
+  logos. Built at M7 with the other overlays, and seen at the animatic.
+- **The held sugar push from chorus 2 on is taken** (decisions 71, question 14): chorus 2 at 168, the final chorus at
+  312 and the outro at 348. It is the next rig round after round 26.
+- **F15's tag is out.** The lyrics end without `[Whispered]` "I want half." Verasight's poll stays verified in the fact
+  card but goes on no card.
+- **The brief:** F15 is marked dropped in three places (the optional tag, the fact card, the checklist), and the Cut
+  list's S4.1–S4.3 picture cells describe the tape.

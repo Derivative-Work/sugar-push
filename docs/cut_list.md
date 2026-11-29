@@ -1,4 +1,4 @@
-<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (Cut list tab, rev 2), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
+<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (Cut list tab, rev 5), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
 
 # Cut list
 
@@ -20,9 +20,9 @@
 | S2.8 | "And it's sweet, it's sweet like that" | 4 | Anchor; both laughing | — | — |
 | S3.1 | "The faces change" + "Rotate!" | 4 | Instructor's raised hand; follows shift down the line | ROTATE | The outgoing lead passes the incoming one a folded note behind her back |
 | S3.2 | "the hands don't" | 4 | Close: Lead 2 takes her hand | — | The same signet ring |
-| S4.1 | "One, two, reel me in" | 4 | Wide: the sugar push begins | 1, 2 | — |
-| S4.2 | "Sugar on three, push on four" | 4 | Close on the connection | SUGAR on 3, PUSH on 4 | — |
-| S4.3 | "Five and six, I'm anchored, honey" | 4 | Feet: the anchor step | 5&6 | — |
+| S4.1 | "One, two, reel me in" | 4 | Wide: the sugar push begins. After "two" the picture pauses like a VHS tape; on "reel me in" an arrow, drawn from the lead's side, shows Lead 2 drawing her in | 1, 2 | — |
+| S4.2 | "Sugar on three, push on four" | 4 | Close on the connection: the tape plays again on "Sugar" (count 3), slowed (proposed) so 4 lands on "push" | SUGAR on 3, PUSH on 4 | — |
+| S4.3 | "Five and six, I'm anchored, honey" | 4 | Feet: the anchor step, on "Five and six" (the tape still behind the floor; S4.4's cut rejoins it) | 5&6 | — |
 | S4.4 | "Same slot, same floor" | 4 | Overhead: the slot line | — | — |
 | S4.5 | "Know the door, know the door" | 4 | Her glance toward the exit sign | — | — |
 | S4.6 | "I don't leave anymore" | 4 | Back into the push | "1 new dance request" | — |

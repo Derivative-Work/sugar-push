@@ -486,3 +486,24 @@ Append-only. Every human action: when, what, and why.
     to: F9's line kept, the disclosure gaining Anthropic's investment ties, F7's date on the end card, Meta AI added
     to the audit. F11's final report and F15's tag stay open.
 - **Done by the agent:** decisions 68; M5 begun.
+
+## 34. 2026-11-29 — Chorus 1's count cards by a tape pause; the "I want half" tag out; the held sugar push taken
+
+- **Note** (verbatim): "Let's leave the "I want half" tag out of this. For chorus 1, visibly pause the couple used to
+  demonstrate the sugar push (potentially with a VHS pause effect) and, on "reel me in", animate an arrow from the
+  lead's perspective showing them pulling the follow in. Resume for "3 and...". Hopefully this doesn't change the rest
+  of the planned dance too drastically, which otherwise looks fine."
+- **Read as:**
+  - **F15 answered:** the optional `[Whispered]` "I want half." tag is dropped. The lyrics end as they are.
+  - **Decisions 71's question 13 answered another way.** Chorus 1 isn't re-planned as the held push. The picture
+    pauses like a VHS tape after "two", and on "reel me in" an arrow shows Lead 2 drawing the Follow in. Play
+    resumes for "3 and". The dance itself is unchanged.
+  - "From the lead's perspective" is read as the arrow drawn as the lead's pull, from her toward him along the joined
+    hands. An over-his-shoulder framing for the pause is an alternative at the animatic.
+  - **Question 14 answered:** "otherwise looks fine" is taken as yes to the plan's held sugar push from chorus 2 on,
+    and to the rest of the plan.
+- **Done by the agent:**
+  - decisions 76;
+  - the plan's tape (`config/m5_sequence.json` `tape`, `scripts/m5/sequence_plan.py`);
+  - the brief updated: F15 dropped in the optional tag, the fact card and the checklist; S4.1–S4.3's pictures in the
+    Cut list.

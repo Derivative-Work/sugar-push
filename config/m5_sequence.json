@@ -9551,7 +9551,7 @@
     {
      "check": "cards",
      "what": "close on the connection; 'SUGAR on 3, PUSH on 4'",
-     "expect": "flagged",
+     "expect": "covered",
      "tokens": [
       [
        "3",
@@ -9572,9 +9572,9 @@
    "status": [
     {
      "what": "close on the connection; 'SUGAR on 3, PUSH on 4'",
-     "status": "flagged",
+     "status": "covered",
      "check": "cards",
-     "detail": "'Sugar' 75.79: danced 5 (wants 3); 'push' 78.01: danced 1 (wants 4)",
+     "detail": "'Sugar' 75.79 (tape: the rig's 73.80): danced 3; 'push' 78.01 (tape: the rig's 74.90): danced 4",
      "answer": ""
     },
     {
@@ -9606,7 +9606,7 @@
     {
      "check": "cards",
      "what": "'5&6'",
-     "expect": "flagged",
+     "expect": "covered",
      "tokens": [
       [
        "5",
@@ -9631,9 +9631,9 @@
    "status": [
     {
      "what": "'5&6'",
-     "status": "flagged",
+     "status": "covered",
      "check": "cards",
-     "detail": "'Five' 79.99: danced 3 (wants 5); 'and' 80.65: danced 4 (wants &); 'six,' 80.92: danced 4 (wants 6)",
+     "detail": "'Five' 79.99 (tape: the rig's 75.99): danced 5; 'and' 80.65 (tape: the rig's 76.65): danced &; 'six,' 80.92 (tape: the rig's 76.92): danced 6",
      "answer": ""
     },
     {
@@ -12442,9 +12442,38 @@
    "m3_modes": "the accepted span must not move (the joints diff)"
   }
  ],
+ "tape": {
+  "_what": "human interventions 34, decisions 76: chorus 1 is danced as accepted; the edit makes its count cards true with a VHS pause and slow play (screen beat b0-b1 shows the rig's beat rig + (b - b0) x speed; speed 0 is the pause). The rig and the rest of the plan don't change; S4.4's cut rejoins the floor's own time",
+  "segments": [
+   {
+    "b0": 73.8,
+    "b1": 76.0,
+    "rig": 73.8,
+    "speed": 0.0,
+    "shot": "S4.1",
+    "what": "VHS pause on count 2 through 'reel me in'; the arrow"
+   },
+   {
+    "b0": 76.0,
+    "b1": 80.0,
+    "rig": 73.8,
+    "speed": 0.55,
+    "shot": "S4.2",
+    "what": "play resumed, slow: 3 on 'Sugar', 4 on 'push'"
+   },
+   {
+    "b0": 80.0,
+    "b1": 84.0,
+    "rig": 76.0,
+    "speed": 1.0,
+    "shot": "S4.3",
+    "what": "at speed, four beats behind: 5&6 on 'Five and six'"
+   }
+  ]
+ },
  "alternatives": {
   "chorus1_held_push": {
-   "_what": "open question 13: chorus 1's first push as the held sugar push, so S4.2's and S4.3's cards are true too. Re-plans the accepted bars 19-24 (a re-solve of chorus 1); joins the plan's WHIP 99 unchanged",
+   "_what": "open question 13: chorus 1's first push as the held sugar push, so S4.2's and S4.3's cards are true too. Re-plans the accepted bars 19-24 (a re-solve of chorus 1); joins the plan's WHIP 99 unchanged. Not taken: the human chose the tape instead (human interventions 34, decisions 76)",
    "items": [
     {
      "kind": "pattern",
@@ -12591,6 +12620,8 @@
     "S2.8",
     "S3.1",
     "S4.1",
+    "S4.2",
+    "S4.3",
     "S4.4",
     "S4.5",
     "S4.6",
@@ -12666,8 +12697,6 @@
     "S3.2",
     "S3.2a",
     "S3.2b",
-    "S4.2",
-    "S4.3",
     "S4.6a"
    ]
   }

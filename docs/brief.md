@@ -1,4 +1,4 @@
-<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (main tab, rev 43), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
+<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (main tab, rev 45), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
 
 # Sugar Push
 
@@ -159,7 +159,7 @@ The faces change, the hands don't...
 
 - **Placed in the edit, not generated with the song:** the instructor's count-in ("five, six, seven, eight") before the intro, and "Rotate!" before each pre-chorus.
 - **The silence** after the breakdown is cut by hand at the [Break].
-- **Optional tag:** add `[Whispered]` and `I want half.` before `[End]` for the Share the Shares callback (F15).
+- **Optional tag:** add `[Whispered]` and `I want half.` before `[End]` for the Share the Shares callback (F15). Dropped (2026-11-29): the song ends without it.
 
 ## Shot list
 
@@ -208,7 +208,7 @@ The faces change, the hands don't...
 
 ## Fact card
 
-**Every ****fact**** ****behind the lyrics and overlays**** ****traces to a source below; the open rows were checked against primary sources on Nov 28, 2026, and only F11's final report is still to be read.** The poll numbers now live only in the overlays, so the lyrics can stay oblique.
+**Every ****fact**** ****behind the lyrics and overlays**** ****traces to a source below; ****the open rows were checked against primary sources on Nov 28, 2026, and only F11's final report is still to be read****.** The poll numbers now live only in the overlays, so the lyrics can stay oblique.
 
 | # | Lyric or scene | Claim | Source | Status |
 | --- | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ The faces change, the hands don't...
 | F4 | V2 "you hum the old price in my ear, / Only when I'm at the door"; S5 pop-up | Jan 2025: for a limited time, existing subscribers with recurring billing could switch to Classic plans without Copilot at previous plan prices. Microsoft's page routes the switch through Manage > Cancel subscription | [Microsoft Support, Jan 2025 (archived)](https://web.archive.org/web/20250122095700/https://support.microsoft.com/en-us/office/switching-to-microsoft-365-personal-and-family-classic-plans-58342e83-38e7-4cda-b63b-88604a8fb7ef), [Microsoft Support today](https://support.microsoft.com/en-us/accounts-billing/subscriptions/switch-between-microsoft-365-subscriptions) | Ready; "only" is the lyric's reading: the cancel flow is the one route Microsoft names |
 | F5 | V3 "Every whisper comes back with a price tag, / Swear there's no one listening in" | Feb 2026: OpenAI began showing ads to free and low-cost ChatGPT users. OpenAI says ads don't affect answers and chats stay private from advertisers | [AFP via NST](https://www.nst.com.my/amp/business/corporate/2026/02/1378410/new-world-users-and-brands-ads-hit-ai-chatbots), [TechRadar](https://www.techradar.com/ai-platforms-assistants/chatgpt-is-done-openai-is-rolling-out-ads-to-free-and-paying-users-and-not-everyone-is-happy) | Ready; show OpenAI's claim on the card |
 | F6 | V3 "It's not you, it's the machine" | AI was the most-cited reason for announced US layoffs in March and April 2026, per Challenger, Gray & Christmas | [Challenger, Apr 2, 2026](https://www.challengergray.com/blog/challenger-report-march-cuts-rise-25-from-february-ai-leads-reasons/), [Challenger, May 7, 2026](https://www.challengergray.com/blog/challenger-report-april-job-cuts-rise-38-from-march-ytd-cuts-down-50/) | Ready: AI led all reasons, 25% of cuts in March and 26% in April |
-| F7 | S7 "7 in 10" overlay (on screen only) | 69% of employed US adults agree "AI layoffs" are just an excuse for cost-cutting (The Harris Poll for INTOO, online, Nov 4–6, 2025; 1,158 employed of 2,088 adults) | [INTOO's release, Jan 14, 2026](https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees) | Ready; the end card gives the fieldwork date (Nov 2025); the questionnaire is in INTOO's gated report |
+| F7 | S7 "7 in 10" overlay (on screen only) | 69% of employed US adults agree "AI layoffs" are just an excuse for cost-cutting (The Harris Poll for INTOO, online, Nov 4–6, 2025; 1,158 employed of 2,088 adults) | [INTOO's release](https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees)[, Jan](https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees)[ 14,](https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees)[ 2026](https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees) | Ready; the end card gives the fieldwork date (Nov 2025); the questionnaire is in INTOO's gated report |
 | F8 | V4 "Never had a name of its own"; S8 Partner 5 | Claude wrote the lyrics; the vocal is generated | This project | Ready |
 | F9 | Breakdown "March, twelve strangers in L.A. / Said you should've warned the kids" | Mar 25, 2026: a Los Angeles jury of 12, voting 10–2, found Meta and YouTube negligent, and that each knew its platform could be dangerous to a minor and failed to adequately warn; $6M (70% Meta). Both said they would appeal; new trials were denied on Jun 9 | [AP via ABC7](https://abc7.com/post/los-angeles-social-media-addiction-trial-jury-finds-instagram-youtube-liable-landmark-court-case/18771272/), [NPR](https://www.npr.org/2026/03/25/nx-s1-5746125/meta-youtube-social-media-trial-verdict), [Reuters, Jun 11](https://www.insurancejournal.com/news/national/2026/06/11/873311.htm) | Ready; "twelve" is the whole jury, which spoke as one at 10–2 (kept) |
 | F10 | Breakdown "Town after town in November / Said no to the hum past the fields" | Nov 3, 2026: voters favored limiting data center development in 40 of 41 local ballot measures (unofficial; unchanged as of Nov 13). The exception, Harwood, ND, defeated a review requirement | [Ballotpedia, Nov 6](https://news.ballotpedia.org/2026/11/06/voters-favored-limiting-data-center-development-in-40-of-41-local-ballot-measures-on-nov-3/), [Ballotpedia, Nov 15](https://news.ballotpedia.org/2026/11/15/voters-have-decided-on-47-measures-related-to-data-centers-in-2026-in-december-they-will-consider-four-more/), [Al Jazeera, Nov 7](https://aljazeera.com/economy/2026/11/7/how-the-us-midterm-elections-reflected-resistance-to-data-centres) | Ready; trackers count differently, so the lyric gives no number; recheck certified results before release |
@@ -226,7 +226,7 @@ The faces change, the hands don't...
 | F12 | Breakdown "And we all held hands in the dark, / Nobody let go" | Microsoft's stock barely moved because customers are locked in (analysis) | [Finimize](https://finimize.com/content/a-microsoft-disruption-left-businesses-out-of-office-and-out-of-pocket) | Ready; attribute as analysis |
 | F13 | Bridge "Taking all her calls back home"; S10 caption | Jan 2026: France said its civil service will move off US video tools such as Teams and Zoom to its own Visio by 2027 | [Euronews, Jan 27](https://www.euronews.com/2026/01/27/france-to-ditch-us-platforms-microsoft-teams-zoom-for-sovereign-platform-amid-security-con), [heise](https://heise.de/-11155347) | Ready; reports differ on scale (2.5 million vs 200,000), so no number on screen |
 | F14 | Bridge "But her shoes, her shoes are still on" | Oct 2025: Forrester predicted "no European enterprise will shift entirely from US hyperscalers" in 2026, with only niche migrations | [Forrester, Oct 8, 2025](https://www.forrester.com/blogs/predictions-2026-europes-push-for-simplification-and-sovereignty-wont-dislodge-us-tech-dominance/), [press release](https://www.forrester.com/press-newsroom/forrester-european-2026-predictions/) | Ready; a prediction |
-| F15 | Optional tag "I want half" (not in the current lyrics) | Jun 2026: 69% of 1,690 US adults supported a senator's proposal that AI companies transfer 50% of their stock to a fund owned by the American public (64% when it was attributed to Sen. Sanders); Verasight names no sponsor | [Verasight, Jun 2026](https://reports.verasight.io/reports/june-2026-ai-survey) | Optional; verified. Keep the tag? |
+| F15 | Optional tag "I want half" (not in the current lyrics) | Jun 2026: 69% of 1,690 US adults supported a senator's proposal that AI companies transfer 50% of their stock to a fund owned by the American public (64% when it was attributed to Sen. Sanders); Verasight names no sponsor | [Verasight, Jun 2026](https://reports.verasight.io/reports/june-2026-ai-survey) | Optional; verified. Dropped (2026-11-29): the tag is out. |
 
 **Fairness caveats**
 - **One poll series only.** Pew's 2015 and 2019 numbers are one series. No 2026 number appears on screen, because later polls ask different questions.
@@ -256,6 +256,8 @@ The faces change, the hands don't...
 - Listen for any melody or hook that sounds lifted from ZABA, and regenerate if one does
 - Review every frame for real-person likeness, logos, injury-like artifacts, children, and any undercurrent shot that states instead of hints
 - Decide whether to keep the "I want half" tag
+
+Dropped (2026-11-29).
 - Log post-filter strengths and drift interventions in the repo
 - Add the disclosure and "Derived from" credits to the end card and description
 - Optional: ask a West Coast Swing dancer to check the counts and breaks

@@ -193,8 +193,26 @@ def parse_class(txt):
     return out
 
 
+def class_before(parsed, end):
+    """A parsed class dump's patterns that start before beat end, as (lane, name, start beat): the rig's own draws."""
+    out = []
+    for lane, segs in sorted(parsed.items()):
+        for b, names in segs:
+            for n in names:
+                if n not in LEN or b >= end:
+                    break
+                out.append((lane, n, b))
+                b += LEN[n]
+    return out
+
+
 def accepted_end():
-    """The accepted spans' end beat: config/dance.json spans, an integer end bar running to the next bar's 1."""
+    """The accepted spans' end beat: config/dance.json spans, an integer end bar running to the next bar's 1. From the
+    rig's round 25 (decisions 75) the spans run on past it, solved from this plan, and the rig's sequence.plan_from_beat
+    is where the accepted span ends."""
+    pf = DANCE["sequence"].get("plan_from_beat")
+    if pf is not None:
+        return int(pf)
     ends = []
     for k, v in DANCE["spans"].items():
         if k.startswith("_"):
@@ -234,8 +252,10 @@ def rig_main_accepted():
     rb = rotations()[0]["release"]
     if b != rb:
         raise SystemExit(f"the rig's verse 1 ends at {b}, the release is {rb}")
-    items.append(dict(kind="rotate", b0=rb, len=DANCE["main_restart_beat"] - rb))
-    b = DANCE["main_restart_beat"]
+    mr = DANCE["main_restart_beat"]
+    mr = mr[0] if isinstance(mr, list) else mr          # per rotation from the rig's round 25 (decisions 75): rotation 1's
+    items.append(dict(kind="rotate", b0=rb, len=mr - rb))
+    b = mr
     tail = []
     for n in seq["main_seg1"]:
         (items if b < ACC_END else tail).append(dict(kind="pattern", name=n, b0=b, len=LEN[n]))
@@ -556,9 +576,9 @@ NEEDS = {
                 answer="the hands are taken at each couple's restart (58-62; lane 6 at 83), not at once at 69-71")],
     "S4.1": [N("cards", "wide: the sugar push begins; '1, 2'", tokens=CARDS12("Chorus 1")),
              N("push", "the sugar push")],
-    "S4.2": [N("cards", "close on the connection; 'SUGAR on 3, PUSH on 4'", ACC, tokens=CARDS34("Chorus 1")),
+    "S4.2": [N("cards", "close on the connection; 'SUGAR on 3, PUSH on 4'", tokens=CARDS34("Chorus 1")),
              N("hands_joined", "the connection")],
-    "S4.3": [N("cards", "'5&6'", ACC, tokens=CARDS56("Chorus 1")), N("anchor", "feet: the anchor step")],
+    "S4.3": [N("cards", "'5&6'", tokens=CARDS56("Chorus 1")), N("anchor", "feet: the anchor step")],
     "S4.4": [N("note", "overhead: the slot line", "covered", answer="the sugar tuck at 84")],
     "S4.5": [N("note", "her glance toward the exit sign", "covered",
                answer="a look key (new, gaze only): her head toward the door over 89.0-90.5, once she is round")],
@@ -996,11 +1016,17 @@ def build():
         "solves": solves(),
         "shots": shots,
         "rig_new": rig_new(),
+        "tape": {"_what": "human interventions 34, decisions 76: chorus 1 is danced as accepted; the edit makes its count "
+                          "cards true with a VHS pause and slow play (screen beat b0-b1 shows the rig's beat rig + (b - "
+                          "b0) x speed; speed 0 is the pause). The rig and the rest of the plan don't change; S4.4's cut "
+                          "rejoins the floor's own time",
+                 "segments": TAPE},
         "alternatives": {
             "chorus1_held_push": {
                 "_what": "open question 13: chorus 1's first push as the held sugar push, so S4.2's and S4.3's cards "
                          "are true too. Re-plans the accepted bars 19-24 (a re-solve of chorus 1); joins the plan's "
-                         "WHIP 99 unchanged",
+                         "WHIP 99 unchanged. Not taken: the human chose the tape instead (human interventions 34, "
+                         "decisions 76)",
                 "items": [enrich(dict(x)) for x in (P("SPH", 72, "S4.1-S4.3: the cards true"),
                                                     K("hold", 82, 1, "'anchored'"),
                                                     P("TUCK", 83, "S4.4 overhead: the sugar tuck"),
@@ -1051,6 +1077,26 @@ def windows(items, key):
         if w and not it.get("cut_by"):
             out.append((it["b0"] + w[0], it["b0"] + w[1], it))
     return out
+
+
+# The tape (human interventions 34, decisions 76): chorus 1 is danced as accepted, and the edit makes its count cards
+# true. The picture is a tape: a VHS pause on count 2 through "reel me in" (an arrow drawn on of Lead 2 drawing her in),
+# play resumed slow for "Sugar on three, push on four" so 3 and 4 land on the words, then at speed, four beats behind,
+# for "Five and six"; S4.4's cut rejoins the floor's own time. (screen beat from, to, the rig's beat at "from", speed;
+# speed 0 is the pause.) Elsewhere the picture is the rig's own time.
+TAPE = [
+    dict(b0=73.8, b1=76.0, rig=73.8, speed=0.0, shot="S4.1", what="VHS pause on count 2 through 'reel me in'; the arrow"),
+    dict(b0=76.0, b1=80.0, rig=73.8, speed=0.55, shot="S4.2", what="play resumed, slow: 3 on 'Sugar', 4 on 'push'"),
+    dict(b0=80.0, b1=84.0, rig=76.0, speed=1.0, shot="S4.3", what="at speed, four beats behind: 5&6 on 'Five and six'"),
+]
+
+
+def rig_beat(plan, b):
+    """The rig's beat the picture shows at screen beat b (the plan's tape; the rig's own time elsewhere)."""
+    for s in plan.get("tape", {}).get("segments", []):
+        if s["b0"] - EPS <= b < s["b1"] - EPS:
+            return s["rig"] + (b - s["b0"]) * s["speed"]
+    return b
 
 
 def check_need(plan, sid, need):
@@ -1108,15 +1154,18 @@ def check_need(plan, sid, need):
         return "missing", "no ear position in the shot"
     if c == "cards":
         res, shot_ok, word_ok = [], True, True
+        r0, r1 = rig_beat(plan, b0), rig_beat(plan, b1 - 1e-3) + 1e-3     # the rig's beats the shot shows (the tape)
         for lab, ref in need["tokens"]:
-            wb = beat_at(word(ref)["start"])
+            sb = beat_at(word(ref)["start"])
+            wb = rig_beat(plan, sb)
             got, it = danced_label(main, wb)
-            inshot = any(it2["kind"] == "pattern" and any(lab == l2 and b0 - EPS <= it2["b0"] + off < b1
+            inshot = any(it2["kind"] == "pattern" and any(lab == l2 and r0 - EPS <= it2["b0"] + off < r1
                                                          for off, l2 in VOCAB[it2["name"]]["events"])
                          for it2 in main)
             word_ok &= got == lab
             shot_ok &= inshot
-            res.append(f"'{word(ref)['w']}' {wb:.2f}: danced {got or '-'}"
+            res.append(f"'{word(ref)['w']}' {sb:.2f}" + (f" (tape: the rig's {wb:.2f})" if abs(wb - sb) > EPS else "") +
+                       f": danced {got or '-'}"
                        f"{'' if got == lab else ' (wants ' + lab + ')'}")
         st = "covered" if word_ok else "partial" if shot_ok else "missing"
         return st, "; ".join(res)
@@ -1208,8 +1257,8 @@ def check(plan):
         fails.append("an item before 96 isn't marked accepted")
     acc = parse_class(ACCEPTED_CLASS_TXT)
     if PLAN_TXT.exists():
-        live = parse_class(PLAN_TXT.read_text())
-        if live != acc:
+        live = parse_class(PLAN_TXT.read_text())       # from round 25 the dump runs on from the plan: compare before it
+        if class_before(live, ACC_END) != class_before(acc, ACC_END):
             warns.append(f"{PLAN_TXT.relative_to(ROOT)} differs from the embedded round 23 copy: the rig's draws "
                          "changed; update ACCEPTED_CLASS_TXT and rebuild")
     else:

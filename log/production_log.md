@@ -13700,3 +13700,33 @@ guides are `bash scripts/m3_dance.sh` again with the GPU free (about 10 minutes 
   - **97:** a round on the misses now (round 26), on beats 96–162; chorus 2's re-solve may move 162 on anyway.
 - **Archived:** round 25's renders, copied to `renders/m3/dance_round25/` before round 26.
 - **Taken** as the base for round 26.
+
+## 68. 2026-11-29 — M5: the sequence plan's tape for chorus 1's count cards (human interventions 34, decisions 76; agent)
+
+Human interventions 34: chorus 1 stays danced as accepted, and its count cards are made true by pausing the picture.
+- **The plan's tape** (`scripts/m5/sequence_plan.py` `TAPE`, `rig_beat`; `config/m5_sequence.json` `tape`): screen
+  beats against the rig's beats per segment.
+  - S4.1: a pause at the rig's 73.8 from 73.8 to 76.0.
+  - S4.2: from the rig's 73.8 at 0.55×.
+  - S4.3: from the rig's 76.0 at speed.
+  Elsewhere the picture is the rig's own time. The cards check maps each sung word through it.
+- **The count cards, before → after:**
+
+  | Shot | Word (beat) | Danced before | Through the tape (the rig's beat) |
+  |---|---|---|---|
+  | S4.1 | "One" 71.94, "two" 72.97 | 1, 2 ✓ | 1, 2 ✓ (no tape yet) |
+  | S4.2 | "Sugar" 75.79 | 5 ✗ | 3 ✓ (73.80) |
+  | S4.2 | "push" 78.01 | 1 ✗ | 4 ✓ (74.90) |
+  | S4.3 | "Five" 79.99, "and" 80.65, "six" 80.92 | 3, 4, 4 ✗ | 5, &, 6 ✓ (75.99, 76.65, 76.92) |
+
+  S4.2 and S4.3 go from flagged to covered (54 covered, 7 flagged). Every other shot's status and every other card is
+  unchanged. The plan's items, lanes and rotations are byte-for-byte the same, apart from
+  `alternatives.chorus1_held_push`'s note (not taken).
+- **The validator made to read round 25's rig config** (decisions 75):
+  - `main_restart_beat` as a list (rotation 1's is used);
+  - the accepted span's end from `sequence.plan_from_beat` (96), since `spans` now runs to 168;
+  - the class's draws compared with round 23's copy only before 96, since the rig's dump runs on from the plan.
+  Before these it stopped with a TypeError, then failed the accepted-span check against 168.
+- **Commands:**
+  `.venv/bin/python -I scripts/m5/sequence_plan.py --sheet` (rebuilds `config/m5_sequence.json` and
+  `review/m5_sequence.jpg`), then `.venv/bin/python -I scripts/m5/sequence_plan.py --check`: CHECK PASSED.
