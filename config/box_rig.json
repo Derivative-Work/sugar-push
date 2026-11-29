@@ -32,13 +32,31 @@
   "above_hips_m": 0.13
  },
  "_carry": "carried: the box's centre ahead_m in front of his pelvis, above_hips_m above his hips' rest height plus the ground under him, square to his facing",
- "palm_out_m": 0.0,
+ "palm_out_m": 0.02,
  "_palm_out": "each palm's point this far outside its face (its point is the palm's middle, about 2 cm in from the skin: 0 puts the skin on the face)",
  "grip": {
+  "low": 0.3,
+  "palm_up_m": 0.0,
+  "fingers_fwd": 1.0,
+  "fingers_down": 0.1
+ },
+ "_grip": "the palms low on the side faces (low: the face's bottom edge, palm_up_m above it), the fingers down past the bottom edge (their curl goes under the box, not into it: with the fingers forward along the faces they curled 6 cm into it)",
+ "open_hands": {
+  "fingers_deg": -20.0,
+  "thumb_deg": -15.0,
+  "thumb1": [
+   [
+    "X",
+    50.0
+   ]
+  ]
+ },
+ "_open_hands": "round 33 (question 133): while he holds and carries the box (from the reach on), his fingers and thumb uncurl from the lead's hook curl (config/dance.json body curl_lead_conn) to these, by the reach's weight: the fingers 20 degrees back from straight and the thumb 15, its base turned 50 degrees about its own X (dance.py box_hands_open) so it lies along the face; his finger bones are keyed. With palm_out_m 0.02 (the palm's target 2 cm out from the face; round 32 had 0) no hand joint goes into the box (scratch/m3_dance/r33/box_clear.py)",
+ "grip_round32": {
   "low": 1.0,
   "palm_up_m": 0.05,
   "fingers_fwd": 0.3,
   "fingers_down": 0.95
  },
- "_grip": "the palms low on the side faces (low: the face's bottom edge, palm_up_m above it), the fingers down past the bottom edge (their curl goes under the box, not into it: with the fingers forward along the faces they curled 6 cm into it)"
+ "_grip_r33": "round 33: with the hand open, the palms on the lower middle of the side faces (low 0.3: 4.5 cm below the centre at the median) and the fingers forward along them; round 32's grip (grip_round32: the palm 10 cm below the centre, the fingers half down) left the open fingers hanging below the box"
 }

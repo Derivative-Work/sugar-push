@@ -1,0 +1,139 @@
+{
+ "_doc": "Round 33 (decisions 93-95, human interventions 35): the whispers lean, the lead alone. blender/dance.py whisper_lean: after each frame of the dance is solved, the lead's chest, upper chest and neck lean (each its share of the way) until his head's joint stands beside her ear, out from it (out_w of the way along her head's own outward line through the ear, the rest toward his face), his nose d_ear from the ear; his head kept upright and turned to her ear (the rig's look, its limits); his arms then brought back to the hands they had (two-bone IK to the kept wrists, each hand's own matrix restored). Her body, her head and the joined hands are the frame's as the dance solved it. Eased in over in (beats), held, eased out over out back along the same line. The lean's reach is capped at max_lean_m from where the dance puts his head.",
+ "lean": {
+  "d_ear": 0.19,
+  "nose_ahead": 0.1,
+  "nose_up": 0.07,
+  "out_w": 0.75,
+  "max_lean_m": 0.45,
+  "chain": [
+   [
+    "Spine1",
+    0.15
+   ],
+   [
+    "Spine2",
+    0.35
+   ],
+   [
+    "Neck",
+    0.5
+   ]
+  ],
+  "upright_bone": "Head",
+  "keep_shoulders": [
+   "Right"
+  ],
+  "out_away_m": 0.3,
+  "interp_joints": true,
+  "keep_yaw": "Spine1",
+  "iters": 8,
+  "swivel_sides": [
+   "Left"
+  ],
+  "solver": "ccd",
+  "caps_deg": [
+   18.0,
+   20.0,
+   28.0
+  ],
+  "nn_min": 0.27,
+  "smooth": 0.6
+ },
+ "whispers": [
+  {
+   "id": "S4.7",
+   "lead": "lead2",
+   "follow": "follow3",
+   "whip": 99,
+   "words": [
+    100.97,
+    102.9
+   ],
+   "in": [
+    99.3,
+    100.9
+   ],
+   "out": [
+    102.9,
+    104.4
+   ],
+   "ear": "REar",
+   "keep_yaw_beats": [
+    100.2,
+    102.2
+   ]
+  },
+  {
+   "id": "S4.7b",
+   "lead": "lead2",
+   "follow": "follow3",
+   "whip": 107,
+   "words": [
+    109.9,
+    112.1
+   ],
+   "in": [
+    108.2,
+    109.8
+   ],
+   "out": [
+    112.1,
+    113.6
+   ],
+   "ear": "REar",
+   "keep_yaw_beats": [
+    108.2,
+    110.2
+   ]
+  },
+  {
+   "id": "S6.9",
+   "lead": "lead1",
+   "follow": "follow3",
+   "whip": 195,
+   "words": [
+    196.99,
+    198.89
+   ],
+   "in": [
+    195.3,
+    196.9
+   ],
+   "out": [
+    198.9,
+    200.4
+   ],
+   "ear": "REar",
+   "keep_yaw_beats": [
+    196.2,
+    198.2
+   ]
+  },
+  {
+   "id": "S7.2",
+   "lead": "lead1",
+   "follow": "follow3",
+   "whip": 203,
+   "words": [
+    204.78,
+    206.96
+   ],
+   "in": [
+    203.1,
+    204.7
+   ],
+   "out": [
+    207.0,
+    208.5
+   ],
+   "ear": "REar",
+   "keep_yaw_beats": [
+    204.2,
+    206.2
+   ]
+  }
+ ],
+ "_whispers": "the main couple's whispers in the class's spans (decisions 93): the whips at 99 (S4.7, 'Cancel anytime'), 107 (S4.7b), 195 (S6.9, 'Cancel anytime') and 203 (S7.2, 'one listening in'), the lean eased in over the beat and a half before the words (readable a count early; over one beat his head reached 1.4-1.7 m/s), held through them, eased out after; her right ear, the nearer through all four (45-56 cm from his nose without the lean). The reel at 348 (S11.8) is the clone floor's (config/clone_rig_D.json whisper)",
+ "_keep_shoulders": "his shoulder girdle on these sides is put back where the dance had it after the chest leans (her left hand rests on his right upper arm in the whip's hold: leaned with the chest, his arm went 3.4 cm into her palm)"
+}

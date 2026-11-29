@@ -20240,3 +20240,284 @@ Agent addendum, 2026-11-29. Nothing committed, nothing generated. Superseded rec
 - **A17:** both counts stay reported. The guardrail decides on the shot's own record, with the dancers: a window seen
   at all must be lit.
 - **Taken.** Slices 1 and 3 are re-cut.
+
+## 91. 2026-11-29 — M5: the dance rig, thirty-third round: the whispers lean, the lead alone (his face 14–20 cm from her ear in S4.7, S4.7b, S6.9 and S7.2, her joints and the joined hands unchanged to the bit; the reel at 348 redone without her head turn, 34 cm); the box's open hands; the door scene's shin and reach (built by a subagent, reviewed by the agent; decisions 93–95; Blender 5.2.5, Eevee)
+
+Round 32 is the base (production log 87, decisions 95, 37a54e3). Human interventions 35: "For the leaned whispers: the dance
+should feel the same connection-wise to the follow. The lead does all of the leaning." Three parts:
+1. the whispers lean, the lead alone. The whips are at 99 (S4.7, "Cancel anytime" about 100.97–102.9), 107 (S4.7b,
+   109.9–112.1), 195 (S6.9, 196.99–198.89) and 203 (S7.2, "one listening in" 204.78–206.96). The reel at 348 (S11.8) is redone
+   without her 50° head turn. Her joints, head included, and the joined hands are to be the solve's without the lean. Only his
+   chest, upper chest, neck and head move, before his arms, so his hands stay put. His face about 15 cm from her ear, from
+   beside her head; noses at least 25 cm apart; nothing through anything, his upper body against her shoulder and arm the risk;
+   his head under 1.3 m/s; readable a count early; back out along the same path;
+2. the box (question 133): an open hand on its faces while he holds and carries it, no fingertip inside;
+3. the door scene: the third dancer's left shin out of hers (131.2–131.5), and her reach to the hook and back at most 1.3 m/s
+   against her body by the rig's own measure, the marks' beats kept if possible.
+Everything else is unchanged and diffed: the class against the round 28, 30, 31 and 32 archives, the crowd against 37a54e3's.
+Writes are atomic. Time-boxed to about three hours from about 13:05. The animatic build ran beside it, pinned to the committed
+rig files, so none of this reached it.
+
+**Where it landed:**
+- **Her joints — met.** She is identical to the solve without the lean in every span (0.0 m), and so is every other follow.
+  - The class: chorus 1's tail and chorus 2 against round 28's archive, verse 3 against round 32's.
+  - The reel's solve (`renders/m3/clones_solve_D/`) against round 31's solve without the lean (`D0_no_lean`).
+  - Against round 31's placed archive at 348, the follows differ only at the head points (nose, eyes and ears, at most 11 cm,
+    349.8–354.0): her head turn is out, as decisions 94 asked. Off the head the difference is 2·10⁻⁷ m, the placement's
+    float32 rounding.
+- **The joined hands — met.** Her hands are identical. In the class his are identical too (0.0 m). In the reel they are 0.02 mm
+  off for Partner 3's body and 0.27 mm for the clone lead, where the two-bone reach is clamped short of straight.
+- **About 15 cm in the class's four whispers — met** (the table): his nose 14–20 cm from her right ear through the words, from
+  beside her head (her right side, just behind her face's plane). The noses are at least 25.7 cm apart.
+- **The reel at 348 — not met.** The closest clean lean is 34 cm. Without it he is 43–47 cm away. Face to face in the
+  compression, his head travels about 25 cm with round 31's bend (trunk 23° from vertical). Any nearer takes his nose across her
+  face: 24 cm from her ear had the noses 16–17 cm apart. Question 136.
+- **Motion — met.** His head is at most 1.22 m/s. A count before the words his nose is already 9–14 cm off the dance's path,
+  10–12 cm nearer her ear. He comes back out the way he went in.
+- **Nothing through anything — met but one frame.** Where the lean brings him nearer her, his head, torso and upper arms stay at
+  least 6.2 cm clear of her head, torso and arms (10 cm in the reel). Her left hand on his upper arm sits as it did: the rig's
+  held class is within 0.1 mm of the archive's.
+  - The rig's audit has one new contact: her right palm (in his left hand) 7 mm into his chest's mesh for one frame (S4.7,
+    101.64; question 138).
+  - Her fingers on his chest at the same moment rise from 55 frames to 65, at the archive's depth (1.65 cm against 1.67).
+- **The rig's other checks:**
+  - The whip's entry reads as it did: his turn comes after his draw, 0.05 beat. My first lean turned his chest early, and the
+    check failed in all three spans.
+  - No new shoulder-range frames, hand moves over 1.3 m/s, jumps or planted-foot slides.
+  - His joined-hand wrist bends further (question 137): lead2's extension 40 → 50°, frames over the wrist limits 121 → 176 in
+    chorus 1's tail, 62 → 74 in chorus 2 and 61 → 78 in verse 3. In the reel it is 0 → 41 and 0 → 55 frames.
+- **The box — met.** No joint of his hands goes into the box:
+  - the fingertips at least 1.9 cm out, the finger joints 1.0 cm, the thumb 1.3 cm;
+  - his palms on the lower middle of the side faces, the fingers forward along them, the palms' joints 1.7–5.8 cm out (median
+    3.8; round 32's 1.8 had the knuckles in; question 139);
+  - his hands at 1.10 m/s on his body.
+- **The door scene — met.**
+  - The shin is clear: the third dancer is at least 4.6 cm from her everywhere.
+  - Her reach is 1.25 m/s at most by the rig's own measure. The marks' beats are kept; only the release from the hook ends at
+    132.0 instead of 131.9 (question 140).
+- **Unchanged — met** (`scratch/m3_dance/r33/diff_all.py`). Every class span is its archive's to the bit except these:
+  - chorus 1's tail, chorus 2 and verse 3: the whispers' leads (lead2 at 99.35–113.55, lead1 at 195.32–199.93 and
+    199.98–208.47) and Partner 4 from the reach (lead0 at 204.35–222.96, his hands);
+  - the final chorus: every lane, being a clone of the main couple, at 349.81–353.99 (the leads' lean, the follows' head
+    points);
+  - the door scene: her right arm at 130.35–132.54 and the third dancer at 127.9–135.39.
+- **The crowd against 37a54e3 — met.** Every file under `renders/m5/crowd_solved/` hashes as 37a54e3's manifest has it but two:
+  - `final/joints.npz`: the 114 clone dancers at 349.81–353.99 only (the clone leads up to 15 cm, the clone follows' head points
+    10 cm);
+  - `final_freeze/joints.npz`: rewritten by the placement, its arrays identical to 37a54e3's. I re-placed 37a54e3's solve
+    (`scratch/m3_dance/r31/iterations/D7`, its manifest hash) to compare: that placement is round 31's archive to the bit.
+
+**1. The whispers' lean** (`config/whispers_rig.json`; `dance.whisper_lean`). `Floor.solve_frame` is now the dance's own frame
+(`_solve_frame_dance`, unchanged), then the whispers' lean, then the box's open hands. Each touches only the dancer it names, and
+with no entry nothing changes. For each frame in a whisper's window:
+- **The full lean, solved for this frame.** The target is his head's joint, out from her right ear (the nearer one in all four,
+  45–56 cm without the lean): 75% along her head's own outward line through the ear and 25% toward his face. It sits 29 cm from
+  the ear (his nose 19 cm) and 7 cm lower.
+  - The chest, the upper chest and the neck turn toward it by cyclic coordinate descent (8 passes; 15%, 35% and 50% of each turn
+    a pass). Each is capped at 18°, 20° and 28° from where the dance had it.
+  - His head turns back about its own joint to stay upright, then turns to her ear with the rig's own look. The look lets go as
+    her ear goes round behind him (past 120°, gone by 160°).
+  - If his nose comes within 27 cm of hers, the target moves out to her side and the lean is solved again.
+- **Smoothed and eased.** Each bone's full lean, as a turn from the dance's, is smoothed from frame to frame (0.6 of the last
+  frame's). The lean is eased in over the 1.6 beats before the words (99.3–100.9, 108.2–109.8, 195.3–196.9, 203.1–204.7), held
+  through them, and eased out over the 1.5 beats after. Each bone's own rotation is taken that share of the way from the
+  dance's, so he goes in and comes out along one path.
+- **His shoulders.** His shoulder line is held square to the dance's through the whip's entry (to whip + 1.2) and let go by
+  whip + 3.2, so his chest tilts without turning until his own turn has begun. His right shoulder girdle stays where the dance
+  had it: her left hand rests on his upper arm.
+- **His arms, back to the hands they had.**
+  - Each arm runs two-bone from the moved shoulder to the wrist the dance had. Each bone turns from its own world orientation
+    before the lean by the least rotation onto its new line, so its roll is kept, and the hand's matrix is restored.
+  - His left elbow (the joined hand) goes where the wrist bends least: a scan of ±75° about the dance's elbow, then a refine.
+  - His right elbow, round her back, goes to the circle's point nearest where the dance had it.
+
+| | S4.7 (99) | S4.7b (107) | S6.9 (195) | S7.2 (203) | S11.8 (348), the main couple / the clone couple |
+|---|---|---|---|---|---|
+| his nose to her right ear in the words (m) | 0.149–0.199 | 0.136–0.201 | 0.142–0.182 | 0.140–0.241 | 0.343 / 0.338 at the closest |
+| the same without the lean (m) | 0.414–0.498 | 0.309–0.500 | 0.438–0.545 | 0.440–0.561 | 0.43–0.47 / 0.42–0.45 |
+| noses, least (m; the line 0.25) | 0.289 | 0.257 | 0.275 | 0.269 | 0.253 / 0.252 |
+| his head, fastest (m/s) | 0.67 | 0.85 | 1.22 | 1.08 | 0.52 / 0.50 |
+| his hands from the dance's (mm) | 0 | 0 | 0 | 0 | 0.02 / 0.27 |
+| her joints from the dance's (m) | 0 | 0 | 0 | 0 | 0 / 0 |
+| his upper body to her, least where the lean brings it nearer (m, capsules) | 0.062 | 0.080 | 0.069 | 0.070 | 0.101 / 0.113 |
+| a count before the words: his nose off the dance's (cm) | 9 | 14 | 13 | 10 | |
+
+The whispers' windows run from the in to the out ±0.5 beat (`scratch/m3_dance/r33/whisper_check.py`, `reel_check.py`, round
+31's `ear_measure.py`). The capsules are his head, torso and upper arms against her head, torso, upper arms and forearms, on
+the keypoints.
+
+These were dropped:
+- round 31's chain without caps. In the full lean its neck turned up to 140° where her ear went round behind him, and as S7.2
+  eased out his head flipped (7–9 m/s);
+- easing in over one beat: his head at 1.4–1.7 m/s;
+- the lean turning his chest freely: the whip's entry read his turn 0.3–0.5 beat ahead of his draw in all three spans;
+- his shoulders square all the way through: his head 10–15 cm further from her ear;
+- his arms re-aimed from the leaned pose: his forearm rolled, and his wrist went 45–59° to the side;
+- the elbow scan on both arms: his right upper arm went 7 cm into her torso.
+
+**The reel at 348** (`config/clone_rig_D.json` `whisper`, both couples; `dance_clones.set_whispers`; round 31's `ear` kept as
+`ear_round31`). The same lean, over round 31's beats: in 349.8–351.9, held to 353.1, out by 354.0. Its own settings:
+- her ear from the side and the front alike (out_w 0.5), d_ear 0.18;
+- the noses' floor at 28 cm;
+- his look half way to her ear;
+- no shoulder hold: there is no whip entry here;
+- the elbow scan on both arms.
+Measured at the held compression (352, frames held):
+- with round 31's chain without caps his nose reaches 24 cm from her ear, but the noses are 16–17 cm apart (his nose before her
+  face) and his trunk is 25–39° from vertical;
+- with caps of 20°, 22° and 25°, 32.8 cm;
+- with this round's caps, 34 cm, his trunk 23° (round 31's lean had 23°).
+Her ear can't be reached from beside her head without his feet or hers.
+
+**2. The box** (`config/box_rig.json` `open_hands`, `palm_out_m` 0.02; `dance.box_hands_open`). From the reach (204.3–205.2,
+by its weight) to 223 his fingers and thumb uncurl from the lead's hook curl:
+- the fingers to 20° back from straight and the thumb to 15°;
+- the thumb's base turned 50° about its own X, so it lies along the face (it was the deepest point, 7.6 cm in, with the
+  fingers open);
+- the palms' target 2 cm out from the faces (0 before), which keeps the knuckles out;
+- the grip moved for the open hand (`grip`; round 32's kept as `grip_round32`): the palms 4.5 cm below the box's centre at the
+  median (10 before) and the fingers forward along the faces (0.96 of their line; 0.81 before, with the rest down). Round
+  32's grip, opened, left the fingers hanging below the box in the close view (the first renders, kept in
+  `scratch/m3_dance/r33/box_renders_grip32/`).
+His finger bones are keyed while he carries. Measured on the joints (`scratch/m3_dance/r33/box_clear.py`, round 32's
+`box_record.py`):
+
+| | round 32 | round 33 |
+|---|---|---|
+| deepest hand joint in the box (cm) | 8.5 (thumb and index tips) | none in; fingertips 1.9 out, finger joints 1.0, thumb 1.3 |
+| palm joints off the side faces (cm; min, median, max) | −0.4, 1.8, 3.9 | 1.7, 3.8, 5.8 |
+| palms below the box's centre, median (cm) | 10 | 4.5 |
+| his hands, fastest on his body / in the world from 203 (m/s) | 1.08 / 1.77 | 1.10 / 1.82 |
+| his wrists over the rig's limits, shoulders over (frames) | 0, 22 | 0, 22 |
+| his feet on the step, the riser, the walk | met | the same |
+
+**3. The door scene** (`config/scenes_rig.json`; `dance_scenes.build_door`):
+- **The shin.** As she takes her two steps sideways to the door, the third dancer eases 12 cm further back (`wide_b`: in over
+  130.5–130.95, out over 131.8–132.2) and steps on her steps as before. Round 32's 1.4 cm into her shin (4 frames) is gone: he
+  is at least 4.6 cm from her everywhere, the nearest his torso and her right upper arm at 125.41. Moving him out 12 or 20 cm
+  instead left 0.6 cm (2 frames), or cleared it with his head at 1.63 m/s.
+- **Her reach.**
+  - By the rig's own measure (`checks.json` `hand_speed`, the body frame) it peaks at 1.25 m/s, the coat's lift at 128.35,
+    with nothing over 1.3. That was the rig's figure in round 32 as well. Round 32's draft gave 1.36 by my own measure (the
+    pelvis frame), which this round brings to 1.31: the release from the hook now ends at 132.0 (131.9 before), still before the
+    reach to the handle.
+  - The marks' beats are all kept: the hook 127.95–128.1 and 130.05–130.3, the coat 129.0–129.15, the handle 133.0–139.1, the
+    phone 132.4–138.7.
+  - Her palm on the marks is unchanged (hook 5.0 cm, handle 1.7–1.8).
+- **The third dancer:** his head at most 1.14 m/s (1.11 before), his hands 1.31 (unchanged: his walk in at 124.6), at her ear in
+  S5.6 14.9 cm, the noses 29.2 cm. No hand jumps, no own legs, planted feet 0.22 mm/s.
+- S1.3 re-solved is round 32's to the bit.
+
+**4. The outputs**, each file written to a temporary name beside it and renamed (`scratch/m3_dance/r33/install.sh`;
+`dance_clones.place` writes its own atomically):
+- `renders/m3/dance/{chorus1_tail,chorus2,verse3}/` (`joints.npz`, `checks.json`, `connection.npz`, `plan.txt`, `steps.json`;
+  verse 3's `box.json`);
+- `renders/m3/clones_solve_D/`, placed into `renders/m3/dance/{final,final_freeze}/` and `renders/m5/crowd_solved/{final,
+  final_freeze}/`;
+- `renders/m3/scenes_solve/door.npz` and `door_checks.json`;
+- `renders/m3/dance/door/` (`joints.npz`, `door.json`: `scratch/m3_dance/r33/scenes_export.py`, round 32's without the floor's
+  part).
+
+**5. The review video** (`renders/m5/scenes_review33/m3_whispers_round33.mp4`, 74 s, 1280×720; `dance_scenes.py render` kinds `whisper` and
+`whisper_nolean`, `boxhands`; `dance_clones.py renderD`; Eevee, 8 samples, 640×360 a view; the camera keyed from the solve
+without the lean, so both versions are seen from one place). Each whisper in 2×2: from her side and from his, the lean beside
+the solve without it, at full speed with the song, then at half speed:
+- the four class whispers;
+- the reel at 348 from both sides of the heads;
+- then the box carry close on his hands from his right and his left (204–214);
+- the door scene at the hook (from beside the rack and from her left) and at 131 (from the side and from behind).
+
+`scripts/manifest.sh` was run after.
+
+**Proposals for decisions 102** (listed under "Thirty-third round (for decisions 102)" below): 202 to 208.
+
+**Open questions for the coordinator, from 136.**
+- **136. The reel at 348:** 34 cm from her ear is the closest clean lean, face to face in the compression. Keep it? Or:
+  - (a) let his feet take a half step in over 349.8–351.9 and back by 354, more than the chest and neck;
+  - (b) let his nose come nearer hers (24 cm from her ear has them 16–17 cm apart, his face before hers);
+  - (c) a small turn of her head toward him, which reverses the human's ask.
+- **137. His joined-hand wrist:** to keep the joined hands bit-identical, his left hand keeps its matrix while his shoulder moves
+  with the lean, so the wrist takes up the move. In the lean its frames over the rig's wrist limits rise (chorus 1's tail
+  121 → 176, its extension 40 → 50°; the reel 0 → 41 and 55). Accept? Or let his hand turn a few degrees with his forearm about
+  the palm's middle, so the grip moves but not the palm?
+- **138. Her right palm 7 mm into his chest's mesh for one frame** (S4.7, 101.64), her hand in his left as his chest leans
+  toward it. Accept, or hold his chest 1 cm off there?
+- **139. The box's palms** now sit 1.7–5.8 cm off the faces at the joints (median 3.8, the palm's skin about 1.5 cm nearer), to
+  keep the knuckles out. Fine at the animatic's scale?
+- **140. Her reach to the hook:** the rig's own measure was 1.25 m/s in round 32 and is 1.25 now. By the pelvis frame it is
+  1.31, during the walk to the door (131.2). Enough? Or slip the hook's hold end by 0.1 beat (130.3 → 130.2) to bring the pelvis
+  figure to about 1.2?
+
+202. **The whispers lean, the lead alone** (1; `config/whispers_rig.json`, `dance.whisper_lean`; `Floor.solve_frame` the dance's
+     frame, then the lean, then the box's hands). After each frame, for S4.7 (99), S4.7b (107), S6.9 (195) and S7.2 (203):
+     - his chest, upper chest and neck lean (capped at 18°, 20° and 28°), his head upright and turned to her right ear, his
+       nose 14–20 cm from it through the words, the noses at least 25.7 cm apart;
+     - eased in over the 1.6 beats before the words and out over 1.5 after, each bone along the same path, his head at most
+       1.22 m/s;
+     - his shoulder line square through the whip's entry, his right shoulder girdle kept;
+     - her body, her head and the joined hands the solve's without the lean (0.0 m).
+203. **The reel at 348 redone** (`config/clone_rig_D.json` `whisper`, both couples; `dance_clones.set_whispers`): her 50° head
+     turn is out. The same lean gives 34 cm from her ear at the closest clean, the noses at least 25.2 cm apart (question 136).
+     Round 31's `ear` is kept as `ear_round31`; `EarDancer` is no longer used.
+204. **His arms brought back to the hands** (`dance._arm_back`): two-bone from the moved shoulder to the wrist the dance had,
+     each bone turned from its own orientation before the lean, the hand's matrix restored; the joined hand's elbow where the
+     wrist bends least, the other nearest where the dance had it.
+205. **Partner 4's open hands** (2; `config/box_rig.json` `open_hands`, `grip`, `palm_out_m` 0.02; `dance.box_hands_open`, his
+     finger bones keyed): from the reach to 223 his fingers 20° back from straight, his thumb along the face, the palms on the
+     lower middle of the side faces with the fingers forward. No hand joint in the box; the palms' joints 1.7–5.8 cm off the
+     faces.
+206. **The door scene** (3; `config/scenes_rig.json` `stranger.door` `wide_b`, `wide_back_m` 0.12; `door_scene.hands`):
+     - the third dancer 12 cm further back over her two steps to the door, his shin clear of hers (at least 4.6 cm);
+     - her release from the hook to 132.0, her reach at most 1.25 m/s by the rig's measure, the marks' beats kept.
+207. **The outputs** (4): `renders/m3/dance/{chorus1_tail,chorus2,verse3,final,final_freeze,door}/`,
+     `renders/m3/clones_solve_D/`, `renders/m3/scenes_solve/door.*`, `renders/m5/crowd_solved/{final,final_freeze}/`, written
+     atomically.
+     - Everything else is its archive's or 37a54e3's to the bit.
+     - The crowd's `final_freeze` is rewritten with identical arrays.
+208. **The checks and tooling** (`scratch/m3_dance/r33/`):
+     - `whisper_check.py`: every dancer against the archive; per whisper, ear, noses, speeds, hands, capsules;
+     - `reel_check.py`;
+     - `rig_checks.py`: the rig's whip entry, wrists, shoulders, closeness and audit against the archives;
+     - `box_clear.py` and `box_points.py`;
+     - `diff_all.py`: every class span against its archive, the crowd against 37a54e3's manifest;
+     - `install.sh`, `scenes_export.py`, `renders.sh` and `review_video.py`;
+     - `dance_scenes.py render` kinds `whisper`, `whisper_nolean` and `boxhands`.
+
+#### Lead agent's review
+
+- **Looked at:** the review video `renders/m5/scenes_review33/m3_whispers_round33.mp4` (74 s) as a contact sheet.
+  - Each whisper is shown from her side and from his, the lean beside the solve without it.
+  - With the lean, his head comes down beside her right ear through the words and goes back out the way it came. Without
+    it, his head stays upright a head away.
+  - At 348 the lean reads as toward her face, not her ear, as the report says.
+  - The box's open hands lie on its faces.
+- **Measured myself** with `.venv/bin/python -I scripts/m5/rig_review_r33.py`, against the archives (rounds 28, 31, 32):
+  - **The follows, every one:** chorus 1's tail, chorus 2 and verse 3 are unchanged to 0.000 mm.
+    - At 348, her joints below the head are unchanged (0.000 mm); only her head turn came out, as the human asked.
+    - In the door scene she moves up to 7.8 cm, her right arm over 130.35–132.54: the reach eased, as decisions 95
+      asked.
+  - **The leads** move only in their whisper windows: lead2 at 99.3–113.6, lead1 at 195.3–199.9 and 200.0–208.5, every
+    lane's lead at 349.8–354.0. lead0's hands change for the box (204.3–223.0).
+  - **The whispers:**
+
+    | | his nose to her right ear | noses, least | his head, fastest |
+    |---|---|---|---|
+    | S4.7 | 14.9–19.9 cm | 28.9 cm | 0.67 m/s |
+    | S4.7b | 13.6–20.1 cm | 25.7 cm | 0.85 m/s |
+    | S6.9 | 14.2–18.2 cm | 27.5 cm | 1.22 m/s |
+    | S7.2 | 14.0–24.1 cm | 26.9 cm | 1.08 m/s |
+    | S11.8 | 34.3–35.6 cm | 25.3 cm | 0.52 m/s |
+
+    As reported.
+- **Questions 136–140** (decisions 102):
+  - **136:** try (a), his half step in toward her right side in the held compression, with his feet only. Her joints and
+    the joined hands stay unchanged, and the noses stay at least 25 cm apart. Take it if his face reaches about 20 cm
+    from her ear cleanly; otherwise 34 cm stands. (b) and (c) are out: (c) reverses the human's ask, and (b) breaks
+    the 25 cm.
+  - **137:** his hand turns a few degrees about the palm (the palm's contact unchanged), to bring the wrist frames back
+    toward the earlier counts.
+  - **138:** accepted. 7 mm for one frame is within the accepted hand contacts.
+  - **139:** accepted for the animatic. Tightening the palms to within 2 cm of the faces goes on the polishing list.
+  - **140:** yes, the hook's hold ends 0.1 beat earlier.
+- **Archived:** the six changed spans, copied to `renders/m3/dance_round33/` (2.0 GB).
+- **Taken.**

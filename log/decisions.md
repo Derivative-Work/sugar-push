@@ -2405,3 +2405,31 @@ Production log 90.
   - In S8.2 it stays crisp while the floor warps around it.
   - In the overheads (S4.4, S11.4) it is the line the picture names.
 - **The Cut list's S2.2 cell is accepted** (Cut list tab rev 9, mirrored).
+
+## 102. 2026-11-29 — Rig round 33 taken: the whispers lean with the lead alone; round 34 tries a half step for the reel at 348 (agent, from production log 91; for M5)
+
+Production log 91.
+- **Proposals 202–208 accepted:**
+  - the whisper lean (`dance.whisper_lean`, `config/whispers_rig.json`), run after the dance's own frame, the follow
+    untouched;
+  - the box's open hands;
+  - the door scene's third dancer eased back, and her reach.
+  Every follow is unchanged to the bit but for her head turn at 348, which came out (decisions 94), and her eased reach
+  in the door scene.
+- **Question 136:** round 34 tries his half step in toward her right side in the reel's held compression, his feet
+  only.
+  - Her joints and the joined hands must stay unchanged, the noses at least 25 cm apart, and nothing through anything.
+  - Taken if his face reaches about 20 cm from her ear. Otherwise round 33's 34 cm stands.
+  - Not (b), the noses at 16–17 cm, nor (c), her head turning, which reverses the human's ask.
+- **Question 137:** his joined hand turns a few degrees about the palm, the palm's contact unchanged, to ease his wrist.
+- **Question 138:** accepted.
+- **Question 139:** accepted for the animatic. Palms within 2 cm of the box goes on the polishing list.
+- **Question 140:** the hook's hold ends 0.1 beat earlier.
+- **The camera plan's next pass runs now**, beside round 34 (decisions 92–101):
+  - S4.7, S4.7b, S6.9 and S7.2's whispers re-searched on the leaned joints (`--whisper`);
+  - S2.3 (her face at the key), S3.1 (the Follow in view), S2.6 (the apartment window across the street);
+  - S5.6 re-aimed on the rig's marks, S7.3 on Partner 4's new path;
+  - S8.2 tilted to take in her slot (decisions 101);
+  - S4.2 on the new tape;
+  - the prelude and the door scene's shots;
+  - S10–S12 on solve D. S11.8 is re-run after round 34.

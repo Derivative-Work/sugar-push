@@ -73,7 +73,24 @@
    0.55
   ]
  },
- "ear": {
+ "ear": null,
+ "montage": {
+  "b": [
+   304,
+   340
+  ],
+  "variants": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "_montage": "D_k (CLONE_VARIANT=k): the Follow in lane k with lane k's lead in his own body (config/m5_sequence.json montage.slots), lane k's follow (a follow clone) in lane 1 with lane 1's lead; the same items, styles and streams, so her dance runs on across every cut and only the lead changes",
+ "_ear": "the reel to her ear (SPH 348, S11.8; rig_new rank 1; blender/dance_clones.py EarDancer): from in[0] to in[1] (beats) the lead's upper body leans (the chain's bones, each its share of the way, before the arms are solved, so the hands keep their places) until his head's joint stands beside hers, out from her right ear at alpha_deg from her right toward her front, his nose d_ear from the ear, his face turned to it (the rig's look, its limits); she looks her_look_deg to her left of ahead, her right ear to him; held to out[0], released by out[1] (the push at 354). max_lean_m caps how far his head is taken from where the dance puts it",
+ "ear_round31": {
   "b": 348,
   "in": [
    349.8,
@@ -106,20 +123,54 @@
   "out_away_m": 0.5,
   "upright_bone": "Head"
  },
- "montage": {
-  "b": [
-   304,
-   340
+ "_ear_round31": "round 31's reel (her head turned 50 degrees away; EarDancer): replaced in round 33 by whisper (human interventions 35, decisions 94: the lead does all of the leaning)",
+ "whisper": {
+  "pairs": [
+   [
+    "lead1",
+    "follow3"
+   ],
+   [
+    "clone_lead",
+    "clone_follow"
+   ]
   ],
-  "variants": [
-   0,
-   2,
-   3,
-   4,
-   5,
-   6
-  ]
+  "id": "S11.8",
+  "whip": null,
+  "words": [
+   349.98,
+   351.9
+  ],
+  "in": [
+   349.8,
+   351.9
+  ],
+  "out": [
+   353.1,
+   354.0
+  ],
+  "ear": "REar",
+  "lean": {
+   "d_ear": 0.18,
+   "out_w": 0.5,
+   "keep_shoulders": [],
+   "max_lean_m": 0.6,
+   "solver": "ccd",
+   "side_first": null,
+   "caps_deg": [
+    18.0,
+    20.0,
+    28.0
+   ],
+   "iters": 8,
+   "nn_min": 0.28,
+   "look_w": 0.5,
+   "keep_yaw": null,
+   "swivel_sides": [
+    "Left",
+    "Right"
+   ]
+  }
  },
- "_montage": "D_k (CLONE_VARIANT=k): the Follow in lane k with lane k's lead in his own body (config/m5_sequence.json montage.slots), lane k's follow (a follow clone) in lane 1 with lane 1's lead; the same items, styles and streams, so her dance runs on across every cut and only the lead changes",
- "_ear": "the reel to her ear (SPH 348, S11.8; rig_new rank 1; blender/dance_clones.py EarDancer): from in[0] to in[1] (beats) the lead's upper body leans (the chain's bones, each its share of the way, before the arms are solved, so the hands keep their places) until his head's joint stands beside hers, out from her right ear at alpha_deg from her right toward her front, his nose d_ear from the ear, his face turned to it (the rig's look, its limits); she looks her_look_deg to her left of ahead, her right ear to him; held to out[0], released by out[1] (the push at 354). max_lean_m caps how far his head is taken from where the dance puts it"
+ "_whisper": "round 33: the reel to her ear (SPH 348, S11.8) as the class's whispers lean (dance.py whisper_lean, config/whispers_rig.json lean, these overrides): after each frame, his chest, upper chest and neck lean until his face is beside her right ear, his arms brought back to the hands they had; her body and head as the dance solved them (her 50-degree turn away is gone). The same beats as round 31's: in over 349.8-351.9 (a count before the reel's end), held to 353.1, out by 354.0, along the same line"
 }

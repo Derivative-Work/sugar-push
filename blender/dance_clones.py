@@ -488,10 +488,20 @@ def CloneFloor(cfg, b0, b1, parent=None):
     return _clone_floor_class()(cfg, b0, b1, parent)
 
 
+def set_whispers(DA):
+    """The section's whisper (config whisper: round 33's lead-only lean) as dance.WHISPERS entries, one per leaning couple."""
+    W_ = CL.get("whisper")
+    if not W_:
+        return
+    DA.WHISPERS = [dict({k: v for k, v in W_.items() if k not in ("pairs", "lean")}, lead=l_, follow=f_, **W_.get("lean", {}))
+                   for l_, f_ in W_["pairs"]]
+
+
 def solve(out_dir):
     """The clone floor's solve over 223 to just past the freeze's first frame (one frame more), with the checks."""
     import bpy
     import dance as DA
+    set_whispers(DA)
     cfg = DA.cfg_load()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -943,6 +953,7 @@ def render_D(name, b0, b1, cams, out_root, variant=None, pre=1.0, size=None):
     import bpy
     from mathutils import Matrix
     import dance as DA
+    set_whispers(DA)
     cfg = DA.cfg_load()
     world = DS.load_json("config/world.json")
     LY = world["class_line"]["lane_y"]

@@ -28,7 +28,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import dance_steps as DS  # noqa: E402
 
-SC = json.loads((ROOT / "config" / "scenes_rig.json").read_text())
+SC = json.loads(Path(os.environ.get("SCENES_RIG", str(ROOT / "config" / "scenes_rig.json"))).read_text())
 SEEDS = json.loads((ROOT / "config" / "seeds.json").read_text())
 
 
@@ -304,6 +304,13 @@ def build_door(P):
         v = DS.smooth(min(max((b - E["away_b"][0]) / (E["away_b"][1] - E["away_b"][0]), 0.0), 1.0))
         back = S["back_m"] + (E["ear_back_m"] - S["back_m"]) * u
         side = S["side_m"] + (E["ear_side_m"] - S["side_m"]) * u
+        # (round 33: a little wider while she takes her two steps sideways to the door, so his shin keeps clear of hers)
+        wb = E.get("wide_b")
+        if wb:
+            k = DS.smooth(min(max((b - wb[0]) / (wb[1] - wb[0]), 0.0), 1.0)) * \
+                (1.0 - DS.smooth(min(max((b - wb[2]) / (wb[3] - wb[2]), 0.0), 1.0)))
+            back += E.get("wide_back_m", 0.0) * k
+            side += E.get("wide_side_m", 0.0) * k
         return back + (E["away_back_m"] - back) * v, side + (E["away_side_m"] - side) * v
     # (his own two steps back as he eases away, in among hers)
     own = list(E["ear_steps"]) + list(E["away_steps"])
@@ -797,6 +804,71 @@ def render_review(name, kind, b0, b1, cams, out_root):
             camobjs["step"] = _cam_at(DA, "cam_step", (6.4, -11.2, 0.9), (3.3, -12.2, 0.55), 30.0)
         if "lift" in cams:
             camobjs["lift"] = _cam_at(DA, "cam_lift", (2.4, -9.2, 1.4), (0.5, -10.9, 0.95), 35.0)
+    elif kind in ("whisper", "whisper_nolean"):
+        # round 33's review of a whisper: the class as the rig solves it (whisper_nolean: without the lean), two close
+        # cameras on the couple's heads from her side and from his (keyed per frame from the solve without the lean,
+        # low-passed, so both versions are seen from the same place)
+        W_ = json.loads((ROOT / "config/whispers_rig.json").read_text())["whispers"]
+        E = next(e for e in W_ if e["id"] == os.environ["WHISPER_ID"])
+        if kind == "whisper_nolean":
+            DA.WHISPERS = []
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
+                              checks=False, contacts=False)
+        Z = np.load(ROOT / os.environ["WHISPER_CAM_JOINTS"])
+        zf = np.asarray(Z["frames"], int)
+        L_, F_ = Z[f"kp_{E['lead']}"].astype(float), Z[f"kp_{E['follow']}"].astype(float)
+        hl, hf = L_[:, [0, 14, 15, 16, 17]].mean(1), F_[:, [0, 14, 15, 16, 17]].mean(1)
+        k_ = np.ones(15) / 15.0
+        sm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 7, mode="edge"), k_, mode="valid") for j in range(3)], 1)
+        hl, hf = sm(hl), sm(hf)
+        for nm_, sgn in (("her", 1.0), ("his", -1.0)):
+            cam = DA.make_camera(f"cam_{nm_}", 45.0)
+            for f in frames:
+                i = int(np.clip(np.searchsorted(zf, f), 0, len(zf) - 1))
+                M = (hl[i] + hf[i]) / 2.0
+                u = (hf[i] - hl[i]) * sgn
+                u[2] = 0.0
+                u /= max(np.linalg.norm(u), 1e-6)
+                c_, s_ = math.cos(math.radians(55)), math.sin(math.radians(55))
+                d = np.array([u[0] * c_ - u[1] * s_, u[0] * s_ + u[1] * c_, 0.0])
+                loc = M + d * 1.7 + np.array([0.0, 0.0, 0.12])
+                cam.location = tuple(loc)
+                cam.rotation_euler = DA.look_rot(tuple(loc), tuple(M - np.array([0, 0, 0.08])))
+                cam.keyframe_insert("location", frame=f)
+                cam.keyframe_insert("rotation_euler", frame=f)
+            camobjs[nm_] = cam
+    elif kind == "boxhands":
+        # round 33: the box carry, close on his hands (the camera follows the box from his right and a little ahead)
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
+                              checks=False, contacts=False)
+        B = DA.BOX
+        rec = json.loads((ROOT / "renders/m3/dance/verse3/box.json").read_text())
+        S_ = B["size_m"]
+        bx = _box("box", (S_["d"], S_["w"], S_["h"]), (0.0, 0.0, -5.0), _flat("cardboard", (0.6, 0.45, 0.28)))
+        cam = DA.make_camera("cam_hands", 40.0)
+        rows = [r for r in rec["frames"] if r is not None]
+        cy = np.array([r["centre"] for r in rows]); yy = np.array([r["yaw_deg"] for r in rows])
+        for j, r in enumerate(rows):
+            bx.location = r["centre"]
+            bx.rotation_euler = (0.0, 0.0, math.radians(r["yaw_deg"]))
+            bx.keyframe_insert("location", frame=r["frame"])
+            bx.keyframe_insert("rotation_euler", frame=r["frame"])
+            a0, a1 = max(0, j - 10), min(len(rows), j + 11)
+            C = cy[a0:a1].mean(0)
+            yw = math.radians(float(np.median(yy[a0:a1])))
+            f_ = np.array([math.cos(yw), math.sin(yw), 0.0]); l_ = np.array([-math.sin(yw), math.cos(yw), 0.0])
+            side = 1.0 if os.environ.get("BOX_CAM_SIDE", "right") == "right" else -1.0
+            loc = C + f_ * 0.55 - l_ * side * 0.75 + np.array([0.0, 0.0, 0.25])
+            cam.location = tuple(loc)
+            cam.rotation_euler = DA.look_rot(tuple(loc), tuple(C))
+            cam.keyframe_insert("location", frame=r["frame"])
+            cam.keyframe_insert("rotation_euler", frame=r["frame"])
+        T_ = rec["table"]
+        fy = math.radians(T_["facing_deg"])
+        ce = np.array(T_["near_edge_centre"]) + np.array([math.cos(fy), math.sin(fy)]) * T_["depth_m"] / 2
+        _box("table", (T_["depth_m"], T_["width_m"], 0.04), (float(ce[0]), float(ce[1]), T_["top_z"] - 0.02), _flat("wood", (0.35, 0.22, 0.12)), rot_z=fy)
+        _box("perimeter", (20.0, 4.0, 0.18), (0.0, -14.0, 0.09), _flat("carpet", (0.32, 0.18, 0.16)))
+        camobjs["hands"] = cam
     print(f"SCENES render {name}: scene in {time.time() - t0:.0f} s", flush=True)
     R = cfg["render"]
     DA.render_settings(tuple(R["preview_size"]), R["preview_samples"])

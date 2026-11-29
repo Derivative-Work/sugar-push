@@ -201,7 +201,7 @@ GROUND_STEP_CLEAR = 0.05      # the swing's extra height over the step's (m), as
 # hand targets from outside the dance (round 32: Partner 4's box; the door scene's props): a function (dancer, side, t) ->
 # None or (weight, P, y, n, pole) the free hand is taken to (dance_box.py, door scene); None: none
 HAND_TARGETS = None
-_BOXP = Path(__file__).resolve().parent.parent / "config" / "box_rig.json"
+_BOXP = Path(os.environ.get("BOX_RIG", str(Path(__file__).resolve().parent.parent / "config" / "box_rig.json")))
 BOX = json.loads(_BOXP.read_text()) if _BOXP.exists() else None
 
 
@@ -269,6 +269,315 @@ def box_targets(d, side, t):
 
 if BOX is not None:
     HAND_TARGETS = box_targets
+
+# the whispers' lean (round 33, decisions 93-95, human interventions 35: "the lead does all of the leaning"): after a frame
+# is solved, the lead's chest, upper chest and neck lean so his face comes beside her ear, his head kept upright and turned
+# to it, and his arms brought back to the hands they had (his hands where they were, the joined hands and her body as the
+# frame left them: she dances what she danced). config/whispers_rig.json; a solve can set WHISPERS itself (the clone floor)
+_WHP = Path(__file__).resolve().parent.parent / "config" / "whispers_rig.json"
+WHISPER_CFG = json.loads(_WHP.read_text()) if _WHP.exists() else None
+WHISPERS = list(WHISPER_CFG["whispers"]) if WHISPER_CFG else []
+
+
+def _ramp_w(b, a0, a1, z0, z1):
+    if b <= a0 or b >= z1:
+        return 0.0
+    if b < a1:
+        return smooth01((b - a0) / (a1 - a0))
+    if b <= z0:
+        return 1.0
+    return 1.0 - smooth01((b - z0) / (z1 - z0))
+
+
+def _arm_back(B, side, keep, swivel_scan=True):
+    """His arm brought back to the hand it had: the elbow on the circle the moved shoulder and the kept wrist allow (with
+    swivel_scan, turned to where the wrist bends least against its limits, measured as the rig's; without, the circle's
+    point nearest where the dance had the elbow), each bone turned from its world orientation before the lean by the least
+    rotation onto its new line, and the hand's own world matrix restored. Returns how far the wrist is left from where it
+    was (m)."""
+    Hm, W, E0, MA, MF = keep
+    S = B.head(f"{side}Arm")
+    Lu = (B.tail(f"{side}Arm") - S).length
+    Lf = (B.tail(f"{side}ForeArm") - B.head(f"{side}ForeArm")).length
+    d = W - S
+    dist = min(d.length, (Lu + Lf) * 0.9999)
+    dr = d.normalized()
+    a = (Lu * Lu - Lf * Lf + dist * dist) / (2.0 * dist)
+    h = math.sqrt(max(Lu * Lu - a * a, 0.0))
+    e1 = (E0 - S) - dr * (E0 - S).dot(dr)
+    if e1.length < 1e-6:
+        e1 = Vector((0.0, 0.0, -1.0)) - dr * (-dr.z)
+    e1.normalize()
+    e2 = dr.cross(e1)
+    lim = DB.WRIST
+
+    def place(th):
+        E1 = S + dr * a + (e1 * math.cos(th) + e2 * math.sin(th)) * h
+        for bone, M0, d_ in ((f"{side}Arm", MA, E1 - S), (f"{side}ForeArm", MF, None)):
+            if d_ is None:
+                d_ = (S + dr * dist) - B.head(bone)
+            q = M0.col[1].xyz.normalized().rotation_difference(d_.normalized())
+            m = (q.to_matrix() @ M0.to_3x3()).to_4x4()
+            m.translation = B.head(bone)
+            B.set_M(bone, m)
+        M_ = Hm.copy()
+        M_.translation = B.tail(f"{side}ForeArm")
+        B.set_M(f"{side}Hand", M_)
+        f, dv, _r = B.wrist_angles(side)
+        return max(f / lim["flex"], -f / lim["ext"], dv / lim["rad"], -dv / lim["uln"])
+
+    if not swivel_scan:
+        # (the circle's point nearest where the dance had the elbow)
+        place(0.0)
+    else:
+        # the least bend near the dance's own elbow (within 75 degrees of it; ties to the nearer)
+        best = None
+        for k in range(-15, 16):
+            th = math.radians(5.0 * k)
+            c = place(th) + 0.002 * abs(k)
+            if best is None or c < best[0]:
+                best = (c, th)
+        lo, hi = best[1] - math.radians(5.0), best[1] + math.radians(5.0)
+        for _ in range(12):
+            m1, m2 = lo + (hi - lo) / 3.0, hi - (hi - lo) / 3.0
+            if place(m1) <= place(m2):
+                hi = m2
+            else:
+                lo = m1
+        place(0.5 * (lo + hi))
+    return (B.head(f"{side}Hand") - W).length
+
+
+def _sh_yaw(B):
+    v = B.head("LeftArm") - B.head("RightArm")
+    return math.atan2(v.y, v.x)
+
+
+def whisper_lean(fl, t):
+    """The whispers' lean for this frame, after it is solved (Floor.solve_frame): each active WHISPERS entry's lead."""
+    if not WHISPERS:
+        return
+    b = fl.grid.beat_at(t)
+    D = fl.dancers
+    for E in WHISPERS:
+        if not (E["in"][0] < b < E["out"][1]):
+            continue
+        ld, fd = D.get(E["lead"]), D.get(E["follow"])
+        if ld is None or fd is None:
+            continue
+        w = _ramp_w(b, E["in"][0], E["in"][1], E["out"][0], E["out"][1])
+        if w <= 0.0:
+            continue
+        _lean_to_ear(ld, fd, E, w, b > E["out"][0], b)
+
+
+def _lean_to_ear(ld, fd, E, w, out_phase=False, b=None):
+    C = WHISPER_CFG["lean"] if WHISPER_CFG else E
+    G = dict(C, **{k: v for k, v in E.items() if k in C or k in ("solver", "side_first", "caps_deg", "iters", "nn_min",
+                                                                   "look_past", "look_w", "interp_joints", "keep_yaw",
+                                                                   "keep_yaw_beats", "swivel_sides")})
+    if G.get("interp_joints"):
+        # the full lean solved for this frame, then each leaning bone's own rotation taken that share of the way from the
+        # dance's (eased in and out by the same weight: he leans in and comes back out along the same path)
+        B = ld.body
+        bones = [DB.bn(b_) for b_, _ in G["chain"]] + [DB.bn("Head")]
+        saved = dict(B.basis)
+        twist = (dict(getattr(B, "twist_now", {})), dict(getattr(B, "wrist_now", {})))
+        keep = {s: (B.M(f"{s}Hand").copy(), B.head(f"{s}Hand").copy(), B.head(f"{s}ForeArm").copy(), B.M(f"{s}Arm").copy(),
+                 B.M(f"{s}ForeArm").copy()) for s in ("Left", "Right")}
+        shk = {s: B.M(f"{s}Shoulder").copy() for s in G.get("keep_shoulders", [])}
+        y0 = _sh_yaw(B)
+        _lean_full(ld, fd, E, dict(G, keep_yaw=None), 1.0, False)
+        full = {b_: B.basis[b_].copy() for b_ in bones}
+        # (each bone's full lean, as a turn from the dance's, smoothed from frame to frame: the full lean is solved afresh
+        # each frame, and where the solve's answer steps, the step is spread over a few frames)
+        a_s = G.get("smooth", 0.0)
+        st = getattr(ld, "_lean_state", None)
+        dq = {b_: full[b_].to_quaternion() @ saved[b_].to_quaternion().inverted() for b_ in bones}
+        if a_s > 0.0 and st is not None and st["id"] == E["id"]:
+            for b_ in bones:
+                dq[b_] = st["dq"][b_].slerp(dq[b_], 1.0 - a_s)
+        ld._lean_state = {"id": E["id"], "dq": dq}
+        for b_ in bones:
+            m = (dq[b_] @ saved[b_].to_quaternion()).to_matrix().to_4x4()
+            m.translation = saved[b_].translation
+            full[b_] = m
+        B.basis = dict(saved)
+        B.memo = {}
+        B.twist_now, B.wrist_now = twist
+        for b_ in bones:
+            q = saved[b_].to_quaternion().slerp(full[b_].to_quaternion(), w)
+            m = q.to_matrix().to_4x4()
+            m.translation = saved[b_].translation
+            B.basis[b_] = m
+            B._dirty(b_)
+        for s, M_ in shk.items():
+            B.set_M(f"{s}Shoulder", M_)
+        kyw = 0.0
+        if G.get("keep_yaw"):
+            kb = E.get("keep_yaw_beats")
+            kyw = 1.0 if not kb or b is None else 1.0 - smooth01((b - kb[0]) / (kb[1] - kb[0]))
+        if kyw > 0.0:
+            # (his shoulder line kept square to where the dance had it through the whip's entry, then let go: the lean
+            # tilts his chest without turning it until his own turn has begun, so the entry reads as it did)
+            for _ in range(2):
+                dy = (_sh_yaw(B) - y0 + math.pi) % (2.0 * math.pi) - math.pi
+                B.turn(G["keep_yaw"], Quaternion(Z, -dy * kyw))
+                for s, M_ in shk.items():
+                    B.set_M(f"{s}Shoulder", M_)
+        for s in ("Left", "Right"):
+            _arm_back(B, s, keep[s], s in G.get("swivel_sides", ["Left", "Right"]))
+        return
+    _lean_full(ld, fd, E, G, w, out_phase)
+
+
+def _lean_full(ld, fd, E, G, w, out_phase):
+    B = ld.body
+    ear = fd.body.M("Head") @ Vector(fd.dims["face"][E.get("ear", "REar")])
+    hc = fd.body.mid("Head")
+    out_ = Vector((ear.x - hc.x, ear.y - hc.y, 0.0))
+    nose_l = B.M("Head") @ Vector(ld.dims["face"]["Nose"])
+    tow_ = Vector((nose_l.x - ear.x, nose_l.y - ear.y, 0.0))
+    u = (out_.normalized() * G["out_w"] + tow_.normalized() * (1.0 - G["out_w"]))
+    u = Vector((u.x, u.y, 0.0)).normalized()
+    want = ear + u * (G["d_ear"] + G["nose_ahead"]) - Vector((0.0, 0.0, G["nose_up"]))
+    if out_phase:
+        # (on the way back he straightens out along the same line, away from her ear, not back across her face: round 31)
+        want = want + u * (1.0 - w) * G.get("out_away_m", 0.0)
+    keep = {s: (B.M(f"{s}Hand").copy(), B.head(f"{s}Hand").copy(), B.head(f"{s}ForeArm").copy(), B.M(f"{s}Arm").copy(),
+                 B.M(f"{s}ForeArm").copy()) for s in ("Left", "Right")}
+
+    def head_rot():
+        return (B.M("Head").to_3x3() @ B.rest[DB.bn("Head")].to_3x3().inverted()).to_quaternion()
+    q0 = head_rot()
+    shk = {s: B.M(f"{s}Shoulder").copy() for s in G.get("keep_shoulders", [])}
+    if G.get("solver") == "ccd":
+        _lean_ccd(ld, fd, G, w, want, ear, q0, head_rot)
+    else:
+        def sh_yaw():
+            v = B.head("LeftArm") - B.head("RightArm")
+            return math.atan2(v.y, v.x)
+        y0 = sh_yaw()
+        for _ in range(G.get("iters", 3)):
+            D_ = want - B.head("Head")
+            if D_.length > G["max_lean_m"]:
+                D_ = D_ * (G["max_lean_m"] / D_.length)
+            D_ = D_ * w
+            if D_.length < 1e-4:
+                break
+            for bname, share in G["chain"]:
+                pv = B.head(bname)
+                r = B.head("Head") - pv
+                if r.length < 1e-6:
+                    continue
+                B.turn(bname, r.rotation_difference(r + D_ * share))
+            if G.get("keep_yaw"):
+                # (his shoulder line kept square to where the dance had it: the lean tilts his chest, it does not turn it,
+                # so the whip's entry reads as it did, his turn after the draw)
+                dy = (sh_yaw() - y0 + math.pi) % (2.0 * math.pi) - math.pi
+                B.turn(G["keep_yaw"], Quaternion(Z, -dy))
+            B.turn(G["upright_bone"], q0 @ head_rot().inverted())
+        # his face to her ear, eased in with the lean (the rig's look, from where his head now faces); it lets go as her
+        # ear goes round behind him (past 120 degrees, gone by 160), so it never flips across his back
+        Rh = B.M("Head").to_3x3() @ B.rest[DB.bn("Head")].to_3x3().inverted()
+        fwd = Rh @ Vector((0, -1, 0))
+        fwd_pt = B.head("Head") + fwd * 3.0
+        de = ear - B.head("Head")
+        yaw_e = math.degrees(Vector((fwd.x, fwd.y)).angle(Vector((de.x, de.y)), 0.0))
+        k_ = min(max((160.0 - yaw_e) / 40.0, 0.0), 1.0)
+        ld.look(fwd_pt.lerp(ear, w * k_))
+    for s, M_ in shk.items():
+        B.set_M(f"{s}Shoulder", M_)
+    for s in ("Left", "Right"):
+        _arm_back(B, s, keep[s])
+
+
+def _lean_ccd(ld, fd, G, w, want, ear, q0, head_rot):
+    """The lean for a couple face to face (the reel at 348): his head joint led to the target along a path that goes to
+    her side first (side_first: the share of the ease by which the sideways part is done, and from which the rest starts),
+    the chest, upper chest and neck turned by cyclic coordinate descent within caps_deg of where the dance had them (each
+    its share per pass), his head upright and turned toward her ear; if his nose comes within nn_min of hers, the target
+    is moved out to her side and the lean solved again (up to five passes), so the noses keep their distance."""
+    B = ld.body
+    H0 = B.head("Head").copy()
+    hc = fd.body.mid("Head")
+    nose_f = fd.body.M("Head") @ Vector(fd.dims["face"]["Nose"])
+    side = Vector((ear.x - hc.x, ear.y - hc.y, 0.0)).normalized()
+    D = want - H0
+    if D.length > G["max_lean_m"]:
+        D = D * (G["max_lean_m"] / D.length)
+    sf = G.get("side_first")
+    D_lat = side * D.dot(side)
+    D_rest = D - D_lat
+    if sf:
+        a_, b_ = sf
+        tgt0 = H0 + D_lat * smooth01(w / a_) + D_rest * smooth01((w - b_) / (1.0 - b_))
+    else:
+        tgt0 = H0 + D * w
+    saved = dict(B.basis)
+    pre = {DB.bn(b): B.basis[DB.bn(b)].to_quaternion() for b, _ in G["chain"]}
+    caps = {DB.bn(b): math.radians(c) for (b, _), c in zip(G["chain"], G.get("caps_deg", [25.0] * len(G["chain"])))}
+    push = Vector((0.0, 0.0, 0.0))
+    nn_min = G.get("nn_min", 0.0)
+    for attempt in range(5):
+        B.basis = dict(saved)
+        B.memo = {}
+        tgt = tgt0 + push
+        for _ in range(G.get("iters", 8)):
+            for bname, share in G["chain"]:
+                bb = DB.bn(bname)
+                pv = B.head(bname)
+                r, rr = B.head("Head") - pv, tgt - pv
+                if r.length < 1e-6 or rr.length < 1e-6:
+                    continue
+                B.turn(bname, Quaternion().slerp(r.rotation_difference(rr), share))
+                ql = B.basis[bb].to_quaternion()
+                dq = ql @ pre[bb].inverted()
+                if dq.angle > caps[bb]:
+                    qc = pre[bb].slerp(ql, caps[bb] / dq.angle)
+                    m = qc.to_matrix().to_4x4()
+                    m.translation = B.basis[bb].translation
+                    B.basis[bb] = m
+                    B._dirty(bb)
+        B.turn(G["upright_bone"], q0 @ head_rot().inverted())
+        Rh = B.M("Head").to_3x3() @ B.rest[DB.bn("Head")].to_3x3().inverted()
+        fwd_pt = B.head("Head") + (Rh @ Vector((0, -1, 0))) * 3.0
+        look_at = ear if not G.get("look_past") else ear + (ear - B.head("Head")) * G["look_past"]
+        fwd = Rh @ Vector((0, -1, 0))
+        de = ear - B.head("Head")
+        yaw_e = math.degrees(Vector((fwd.x, fwd.y)).angle(Vector((de.x, de.y)), 0.0))
+        k_ = min(max((160.0 - yaw_e) / 40.0, 0.0), 1.0)
+        ld.look(fwd_pt.lerp(look_at, w * k_ * G.get("look_w", 1.0)))
+        nose_l = B.M("Head") @ Vector(ld.dims["face"]["Nose"])
+        gap = (nose_l - nose_f).length
+        if gap >= nn_min or attempt == 4:
+            break
+        push = push + side * (nn_min - gap) * 1.3
+
+
+def box_hands_open(fl, t):
+    """Partner 4's hands open on the box's faces (round 32's question 133): his fingers and thumb uncurled from the hook
+    curl, by the box's reach weight, so no fingertip goes into the box."""
+    if BOX is None or not BOX.get("open_hands"):
+        return
+    d = fl.dancers.get(BOX["who"])
+    if d is None:
+        return
+    b = fl.grid.beat_at(t)
+    r0, r1 = BOX["beats"]["reach"]
+    if b < r0 or b >= BOX["beats"]["until"]:
+        return
+    w = smooth01((b - r0) / (r1 - r0))
+    cl = d.cfg["body"]["curl_lead_conn"] if d.role == "lead" else d.cfg["body"]["curl_follow_conn"]
+    O = BOX["open_hands"]
+    for s in ("Left", "Right"):
+        d.body.curl(s, -w * (cl[0] - O["fingers_deg"]), thumb=-w * ((cl[1] or 0.0) - O["thumb_deg"]))
+        for ax, deg in O.get("thumb1", []):
+            # (the thumb laid along the face: its base turned about its own axis, mirrored on the left hand but for X)
+            sg = 1.0 if (s == "Right" or ax == "X") else -1.0
+            b_ = DB.bn(f"{s}HandThumb1")
+            d.body.basis[b_] = d.body.basis[b_] @ Matrix.Rotation(math.radians(sg * w * deg), 4, ax)
+            d.body._dirty(b_)
 
 
 def ground_z(x, y):
@@ -457,6 +766,9 @@ class Dancer:
         self.body = DB.Body(rig)
         self.dims = dims
         self.rec = DB.Rec(self.body)
+        if BOX is not None and BOX.get("open_hands") and name == BOX["who"]:
+            # (his fingers keyed: they open on the box; round 33)
+            self.rec = DB.Rec(self.body, bones=DB.KEYED + DB.FINGERS)
         Bc = cfg["body"]
         # static finger curls (not keyed): a light hook on the connection hands, relaxed otherwise
         cl = Bc["curl_lead_conn"] if self.role == "lead" else Bc["curl_follow_conn"] if self.role == "follow" \
@@ -1212,6 +1524,14 @@ class Floor:
 
     # per frame ------------------------------------------------------------
     def solve_frame(self, t, checks=True):
+        """One frame: the dance's own solve (_solve_frame_dance), then the whispers' lean and the box's open hands, which
+        touch only the leaning lead and the box's carrier (round 33)."""
+        out = self._solve_frame_dance(t, checks)
+        whisper_lean(self, t)
+        box_hands_open(self, t)
+        return out
+
+    def _solve_frame_dance(self, t, checks=True):
         P, D = self.plan, self.dancers
         if self._whip_pairs is None:
             self._whip_pairs = {(L.lead, L.follow): L.w for L in P.links if L.kind == "closed"}

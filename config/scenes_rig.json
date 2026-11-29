@@ -59,7 +59,16 @@
     134.9,
     135.5
    ],
-   "_ear_steps": "his two steps in to her ear (right, left): his feet go with him (moved without a step, his legs leaned in toward hers and the thighs met)"
+   "_ear_steps": "his two steps in to her ear (right, left): his feet go with him (moved without a step, his legs leaned in toward hers and the thighs met)",
+   "wide_b": [
+    130.5,
+    130.95,
+    131.8,
+    132.2
+   ],
+   "wide_back_m": 0.12,
+   "wide_side_m": 0.0,
+   "_wide": "round 33: while she takes her two steps sideways to the door (131, two steps), the third dancer eases 12 cm further back (in over 130.5-130.95, out over 131.8-132.2; dance_scenes.build_door), so his left shin keeps clear of hers (round 32: 1.4 cm into it over 131.2-131.5)"
   },
   "_door": "in the door scene he is at her shoulder from 124; for S5.6 (135-140) he comes closer (ear_back_m, ear_side_m) and leans to her right ear (as round 31's reel: his upper body before his arms, his face to her ear, upright); as S5.6 ends he straightens and eases back (away_b, to away_back_m and away_side_m) so she can turn back past him, and from stay_from_b he stays where he is, at the door",
   "ear": {
@@ -195,7 +204,7 @@
       "hook"
      ],
      [
-      131.9,
+      132.0,
       "free"
      ]
     ]
@@ -316,7 +325,8 @@
    ]
   },
   "_looks": "where she looks from each beat: the rack, the door (points, each change eased over look_ease beats), ahead (her own facing, as she turns), back toward the floor once she faces it",
-  "look_ease": 1.3
+  "look_ease": 1.3,
+  "_hands_r33": "round 33: her right hand's release from the hook ends at 132.0 (was 131.9; the marks' beats unchanged), so it is a little slower"
  },
  "lift_beats": 0.75,
  "_lift_beats": "a foot standing between steps lifts at most this many beats before its next step lands (dance_scenes.ScenePlan._late_lifts)"
