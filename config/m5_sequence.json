@@ -1601,36 +1601,35 @@
    },
    {
     "kind": "pattern",
-    "name": "SPH",
+    "name": "WHIP",
     "b0": 348,
-    "len": 10,
-    "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+    "len": 8,
+    "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
     "ear": true,
     "lane": 1,
-    "b1": 358,
+    "b1": 356,
     "t0": 233.247,
-    "t1": 240.015,
+    "t1": 238.66,
     "bar": "88.1",
     "count8": 5,
-    "counts": 6,
+    "counts": 8,
     "anchor": [
-     356,
-     357
+     354,
+     355
     ],
-    "anchor_end_count8": 6,
-    "new": true
+    "anchor_end_count8": 4
    },
    {
     "kind": "hold",
-    "b0": 358,
-    "len": 7,
+    "b0": 356,
+    "len": 9,
     "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
     "lane": 1,
     "b1": 365,
-    "t0": 240.015,
+    "t0": 238.66,
     "t1": 244.76,
-    "bar": "90.3",
-    "count8": 7
+    "bar": "90.1",
+    "count8": 5
    },
    {
     "kind": "freeze",
@@ -2526,36 +2525,35 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "sync": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "sync": true
     },
     {
@@ -3499,37 +3497,36 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "ear": true,
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "main": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "main": true
     },
     {
@@ -4516,36 +4513,35 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "sync": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "sync": true
     },
     {
@@ -5495,36 +5491,35 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "sync": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "sync": true
     },
     {
@@ -6491,36 +6486,35 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "sync": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "sync": true
     },
     {
@@ -7447,36 +7441,35 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "sync": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "sync": true
     },
     {
@@ -8284,36 +8277,35 @@
     },
     {
      "kind": "pattern",
-     "name": "SPH",
+     "name": "WHIP",
      "b0": 348,
-     "len": 10,
-     "why": "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on 'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
+     "len": 8,
+     "why": "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the anchor at the end of the slot (question 20: the plan's fallback, decisions 105)",
      "lane": 1,
-     "b1": 358,
+     "b1": 356,
      "t0": 233.247,
-     "t1": 240.015,
+     "t1": 238.66,
      "bar": "88.1",
      "count8": 5,
-     "counts": 6,
+     "counts": 8,
      "anchor": [
-      356,
-      357
+      354,
+      355
      ],
-     "anchor_end_count8": 6,
-     "new": true,
+     "anchor_end_count8": 4,
      "sync": true
     },
     {
      "kind": "hold",
-     "b0": 358,
-     "len": 7,
+     "b0": 356,
+     "len": 9,
      "why": "S12.2-S12.2a: she anchors at the end of the slot, her hand in his",
      "lane": 1,
      "b1": 365,
-     "t0": 240.015,
+     "t0": 238.66,
      "t1": 244.76,
-     "bar": "90.3",
-     "count8": 7,
+     "bar": "90.1",
+     "count8": 5,
      "sync": true
     },
     {
@@ -12111,7 +12103,7 @@
    "clones": true,
    "picture": "A lead's lips at her ear",
    "overlay": "—",
-   "main_at_start": "SPH",
+   "main_at_start": "WHIP",
    "partner": "Partner 3 'sponsored'",
    "needs": [
     {
@@ -12126,7 +12118,7 @@
      "what": "a lead's lips at her ear",
      "status": "covered",
      "check": "ear",
-     "detail": "SPH 348: lips at her ear 349.75-352.00, the word at 349.98",
+     "detail": "WHIP 348: lips at her ear 349.75-352.00, the word at 349.98",
      "answer": ""
     }
    ]
@@ -12145,44 +12137,23 @@
    "clones": true,
    "picture": "A slow sugar push",
    "overlay": "—",
-   "main_at_start": "SPH",
+   "main_at_start": "WHIP",
    "partner": "Partner 3 'sponsored'",
    "needs": [
     {
-     "check": "cards",
-     "what": "a slow sugar push: 'Sugar... push.'",
+     "check": "note",
+     "what": "her way out of the whip on 'Sugar... push.' (question 20, decisions 105)",
      "expect": "covered",
-     "tokens": [
-      [
-       "3",
-       "Outro|0|0"
-      ],
-      [
-       "4",
-       "Outro|0|1"
-      ]
-     ]
-    },
-    {
-     "check": "push",
-     "what": "the slow sugar push",
-     "expect": "covered"
+     "answer": "WHIP 348's 5 to 7 (352-354)"
     }
    ],
    "status": [
     {
-     "what": "a slow sugar push: 'Sugar... push.'",
+     "what": "her way out of the whip on 'Sugar... push.' (question 20, decisions 105)",
      "status": "covered",
-     "check": "cards",
-     "detail": "'Sugar...' 352.16: danced 3; 'push.' 353.73: danced 4",
-     "answer": ""
-    },
-    {
-     "what": "the slow sugar push",
-     "status": "covered",
-     "check": "push",
-     "detail": "SPH 348 (4.0 beats)",
-     "answer": ""
+     "check": "note",
+     "detail": "WHIP 348's 5 to 7 (352-354)",
+     "answer": "WHIP 348's 5 to 7 (352-354)"
     }
    ]
   },
@@ -12200,7 +12171,7 @@
    "clones": true,
    "picture": "She anchors at the end of the slot",
    "overlay": "—",
-   "main_at_start": "SPH",
+   "main_at_start": "hold",
    "partner": "Partner 3 'sponsored'",
    "needs": [
     {
@@ -12214,7 +12185,7 @@
      "what": "she anchors at the end of the slot",
      "status": "covered",
      "check": "anchor",
-     "detail": "SPH 348, hold 358 (5.0 beats)",
+     "detail": "hold 356 (5.0 beats)",
      "answer": ""
     }
    ]
@@ -12360,7 +12331,7 @@
   {
    "rank": 4,
    "risk": "medium",
-   "what": "SPH, the held sugar push (168, 312, 348; every lane from 304)",
+   "what": "SPH, the held sugar push (168, 312; every lane from 304)",
    "why": "six counts over ten beats: a held compression (the reel), a delayed tap, a held beat, a slow push. The spring holds her at the compression without drifting in; she must read 'hold' and 'go' from his frame",
    "m3_modes": "the cue a count early from her side (decisions 15); the compression's stop at 0.55-0.56 m (decisions 17); hands under 1.3 m/s; her pelvis drop (decisions 18)"
   },
@@ -12556,6 +12527,7 @@
   },
   "s11_8_whip": {
    "_what": "open question 15's fallback: WHIP 348 for the ear (proven), SPH's slow push lost",
+   "taken": "question 20, decisions 105 (human interventions 40): now the main plan's",
    "items": [
     {
      "kind": "pattern",

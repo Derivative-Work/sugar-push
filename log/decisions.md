@@ -2464,3 +2464,19 @@ Production log 93.
      (14–20 cm, her dance her own), with "Sugar... push" on the whip's way out.
   **Recommended: (3).** It's proven, its whispers already read, and the connection rule holds.
 - **Question 142** (her palm 0.85 cm into his lower spine) waits on the answer: it exists only with the step.
+
+## 105. 2026-11-29 — The whip at 348; whispers must never read as a kiss and his arms must stay natural (human, from human interventions 40; for M5)
+
+- **The plan at 348:** WHIP 348 (eight beats to 356), then her anchor held 356–365, the freeze from 365.
+  - S11.8's "a lead's lips at her ear" sits in the whip's closed hold, with the lead's lean alone (decisions 94, 102).
+  - S12.1's "Sugar... push." falls on her way out (the whip's 5 to 7, 352–354).
+  - The cut list's S12.1 now reads "Her slow way out of the whip".
+- **Round 34's step and round 33's 348 lean are dropped.** `config/clone_rig_D.json`'s `half_step` comes out of solve D,
+  and its whisper entry moves to the whip.
+- **Two tests for every whisper from now on**, for the rig and the cameras:
+  - it must not read as a kiss from any side or distance: the noses at least 25 cm apart, his face beside her ear, not
+    toward her face;
+  - his arms stay natural, inside the rig's shoulder and wrist ranges as the dance has them.
+- **Round 34's question 142** falls away with the step.
+- **Round 35:** solve D re-solved with the whip at 348, the whisper's lean in its closed hold, the clones placed, the
+  final freeze as before, and the montage variants untouched (they end at 340).

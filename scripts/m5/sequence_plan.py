@@ -350,10 +350,10 @@ def main_plan():
         P("SP", 330, "S11.5-S11.6 (the corridor, the coat: no floor in frame)"),
         P("SP", 336, "S11.6a: the montage again; S11.7: the whole floor in unison"),
         P("SP", 342, "S11.7a: every couple the same couple"),
-        P("SPH", 348, "S11.8: the reel to her ear on 'Cancel anytime' (349.98-351.9, the reel 350-352); S12.1: 3 on "
-                      "'Sugar' (352), 4 on 'push' (354): the slow sugar push; S12.2: 5&6 at the end of the slot",
-          ear=True),
-        K("hold", 358, 7, "S12.2-S12.2a: she anchors at the end of the slot, her hand in his"),
+        P("WHIP", 348, "S11.8: his lips at her ear on 'Cancel anytime' (349.98-351.9) in the whip's closed hold, the "
+                       "lead's lean alone; S12.1: 'Sugar... push.' (352, 354) on her way out of the whip; S12.2: the "
+                       "anchor at the end of the slot (question 20: the plan's fallback, decisions 105)", ear=True),
+        K("hold", 356, 9, "S12.2-S12.2a: she anchors at the end of the slot, her hand in his"),
         K("freeze", 365, round(END - 365, 3), "S12.3: the freeze, her hand fused to whoever is there; the last "
                                               "'Rotate.' (251.23 s, beat 374.5) goes unanswered"),
     ]
@@ -670,8 +670,8 @@ NEEDS = {
     "S11.7": [N("unison", "the whole floor in unison as the choir swells")],
     "S11.7a": [N("unison", "wide: every couple the same couple"), N("clones", "every couple the same couple")],
     "S11.8": [N("ear", "a lead's lips at her ear", word="Final Chorus|7|0")],
-    "S12.1": [N("cards", "a slow sugar push: 'Sugar... push.'", tokens=[("3", "Outro|0|0"), ("4", "Outro|0|1")]),
-              N("push", "the slow sugar push")],
+    "S12.1": [N("note", "her way out of the whip on 'Sugar... push.' (question 20, decisions 105)", "covered",
+                answer="WHIP 348's 5 to 7 (352-354)")],
     "S12.2": [N("anchor", "she anchors at the end of the slot")],
     "S12.2a": [N("hands_joined", "her hand in the lead's, close")],
     "S12.3": [N("frozen", "freeze: her hand fused to whoever is there"),
@@ -820,7 +820,7 @@ def rig_new():
          "why": "today the crowd is the class's motion copied into new slots; M5 solves and checks it: the paths kept "
                 "clear (her S5 exit, the walk rounds, Partner 4's exit), turned slots in unison, the freezes",
          "m3_modes": "bodies through bodies (decisions 20); near misses of 5-20 cm wanted, nothing through"},
-        {"rank": 4, "risk": "medium", "what": "SPH, the held sugar push (168, 312, 348; every lane from 304)",
+        {"rank": 4, "risk": "medium", "what": "SPH, the held sugar push (168, 312; every lane from 304)",
          "why": "six counts over ten beats: a held compression (the reel), a delayed tap, a held beat, a slow push. The "
                 "spring holds her at the compression without drifting in; she must read 'hold' and 'go' from his frame",
          "m3_modes": "the cue a count early from her side (decisions 15); the compression's stop at 0.55-0.56 m "
@@ -1032,7 +1032,7 @@ def build():
                                                     P("TUCK", 83, "S4.4 overhead: the sugar tuck"),
                                                     P("SP", 89, "S4.6: back into the push"),
                                                     K("hold", 95, 4, "S4.6a: 'anymore' held"))]},
-            "s11_8_whip": {"_what": "open question 15's fallback: WHIP 348 for the ear (proven), SPH's slow push lost",
+            "s11_8_whip": {"_what": "open question 15's fallback: WHIP 348 for the ear (proven), SPH's slow push lost", "taken": "question 20, decisions 105 (human interventions 40): now the main plan's",
                            "items": [enrich(dict(x)) for x in (P("WHIP", 348, "S11.8"),
                                                                K("hold", 356, 9, "S12.2-S12.2a"))]}},
     }
@@ -1424,7 +1424,7 @@ def summary(plan, fails, warns, notes, results):
             r = next(r for r in results[sid] if r["status"] == k)
             print(f"  {k:8s} {sid:7s} {r['what']}: {r['detail'] or r['answer']}"[:200])
     print("count cards:")
-    for sid in ("S4.1", "S4.2", "S4.3", "S6.3", "S6.4", "S6.5", "S11.1", "S11.2", "S11.3", "S12.1"):
+    for sid in ("S4.1", "S4.2", "S4.3", "S6.3", "S6.4", "S6.5", "S11.1", "S11.2", "S11.3"):
         r = next(r for r in results[sid] if r["check"] == "cards")
         print(f"  {sid:6s} {r['status']:8s} {r['detail']}")
     for w in warns:

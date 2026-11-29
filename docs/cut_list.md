@@ -1,4 +1,4 @@
-<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (Cut list tab, rev 9), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
+<!-- Plain-text mirror of the Claude Doc https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz (Cut list tab, rev 10), read with the docs tools. The doc is the source of truth. Regenerate: scripts/mirror_brief.py. -->
 
 # Cut list
 
@@ -77,7 +77,7 @@
 | S11.6 | "I don't leave anymore" | 4 | Her coat on the rack | — | Thick with dust; the envelope still unopened |
 | S11.7 | "Don't leave, don't leave anymore" | 4 | The whole floor in unison as the choir swells | — | The clock's hands spinning |
 | S11.8 | Whisper "Cancel anytime" | 4 | A lead's lips at her ear | — | Folded notes spill from his pocket, all unopened |
-| S12.1 | "Sugar... push." | 4 | A slow sugar push | — | — |
+| S12.1 | "Sugar... push." | 4 | Her slow way out of the whip | — | — |
 | S12.2 | "Sugar... push." | 4 | She anchors at the end of the slot | — | — |
 | S12.3 | "The faces change, the hands don't..." | 8 | Freeze: her hand fused to whoever is there | "Rotate." | Through the window, the blue light across the street is still on |
 | S12.4 | End | — | — | End card: "Derived from" credits and the disclosure | — |

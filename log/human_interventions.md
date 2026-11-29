@@ -574,3 +574,23 @@ Append-only. Every human action: when, what, and why.
     - It becomes a glowing line on the floor itself, behind the dancers: their bodies and feet pass in front of it.
     - It runs the main couple's own slot end to end, bright enough to read in the dim hall.
 - **Done by the agent:** decisions 101; the fix sent to the animatic's builder.
+
+## 40. 2026-11-29 — Question 20: the whip at 348
+
+- **Note** (verbatim): "yes go with option 3 -- at a distance, the others are reading as a kiss, and also his arms are
+  in an unnatural position"
+- **Read as:** question 20 answered (3).
+  - The held sugar push at 348 becomes the plan's fallback, a fifth whip. Its closed hold carries S11.8's whisper with
+    the lead's lean alone, as the four other whispers have it, and "Sugar... push." falls on her way out of the whip.
+  - Round 34's step (from his side it reads as a kiss, his arms twisted) and round 33's lean without a step (toward
+    her face) are both dropped.
+  - The human's two reasons are standing tests from now on:
+    - a whisper must not read as a kiss from any distance or side;
+    - his arms must stay natural.
+- **Done by the agent:**
+  - decisions 105;
+  - the plan (`scripts/m5/sequence_plan.py`: WHIP 348 and the hold from 356, S12.1's need, the fallback marked taken;
+    `config/m5_sequence.json` rebuilt, `--check` passed);
+  - the brief's Cut list S12.1 picture, "A slow sugar push" → "Her slow way out of the whip" (Cut list tab rev 10,
+    mirrored);
+  - round 35 briefed.
