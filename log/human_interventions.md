@@ -528,3 +528,10 @@ Append-only. Every human action: when, what, and why.
     chorus 1 and the held sugar push from chorus 2. How that bears on F11's outage row is asked back. The brief's F11
     status waits for the answer.
 - **Done by the agent:** decisions 94; round 33's brief changed; the question about F11 sent back.
+
+## 36. 2026-11-29 — F11's condition is F2's held count
+
+- **Note** (verbatim): "Yes, that's what I meant" (to the agent's reading: the chorus's instructions are the sung counts,
+  F2's lyric, and the hold is the held count for "reel me in", a tape pause in chorus 1 and the held sugar push from
+  chorus 2. F2 gets a note that the video holds the count there, and F11 is marked confirmed).
+- **Done by the agent:** the brief's F2 and F11 rows, its fact-card note and the checklist (production log 86).

@@ -18983,3 +18983,19 @@ The words are "Cancel anytime" at beats 100.97-102.9 (S4.7) and the whisper agai
   - **C29:** S4.7's 262 mm raised camera stands in for the animatic until the lean. S4.7b keeps its placeholder.
   - **C30:** S6.9's cut list cell asks only for lips at her ear, not his face out of frame, so the lean covers it.
 - **Taken** as the search to re-run on round 33's joints (`--whisper`).
+
+## 86. 2026-11-29 — The brief: F2 notes the held count, F11 confirmed (human interventions 35–36; the agent, docs tools)
+
+- **The Claude Doc** (https://claude.ai/artifact/MctWPu388YjJNuZmGg27Xz, main tab body 1ad47644-784a, rev 45 → 48), edited
+  directly with the docs tools as stated facts:
+  - **F2's claim** gains: "The chorus's "One, two, reel me in" adds a beat a plain sugar push doesn't have, so the video
+    holds the count there: a tape pause in chorus 1, and a held sugar push (the reel, the tap, a held beat) from chorus 2
+    on".
+  - **F11's status:** "Ready on the preliminary report; confirm the window in the final report" → "Confirmed by the human
+    (Nov 29, 2026)".
+  - **The fact card's note:** "and only F11's final report is still to be read" → "and F11 was confirmed by the human on
+    Nov 29".
+  - **The checklist's** "Check Microsoft's final outage report (due Nov 20) against the breakdown" is ticked.
+- **The mirror** `docs/brief.md` is edited to match: the three text changes and the header's rev 48. The mirror doesn't
+  render a tick, as before.
+- **Every fact-card row is now settled:** F15 is dropped (decisions 76), the rest are ready or confirmed.
