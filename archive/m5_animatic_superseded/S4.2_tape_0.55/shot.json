@@ -1,0 +1,1559 @@
+{
+ "shot": "S4.2",
+ "status": "computed",
+ "year": "2015",
+ "frames": [
+  1516,
+  1595
+ ],
+ "window": "chorus1",
+ "camera_override": null,
+ "scene_time": [
+  1472.25,
+  1515.71
+ ],
+ "framing": "insert",
+ "class_vs_accepted_joints": {
+  "span": "chorus1",
+  "frames": 45,
+  "max_abs_m": 0.0
+ },
+ "class_span": [
+  "19.1",
+  "20.3"
+ ],
+ "class_solve_frames": [
+  1436,
+  1555
+ ],
+ "class_hidden": [
+  "follow2",
+  "lead1"
+ ],
+ "class_cast": {
+  "lead4": [
+   49,
+   52,
+   1.014,
+   [
+    "male_casualsuit01",
+    "shoes05"
+   ]
+  ],
+  "lead5": [
+   50,
+   52,
+   0.979,
+   [
+    "male_casualsuit03",
+    "shoes02"
+   ]
+  ],
+  "follow0": [
+   51,
+   52,
+   1.02,
+   [
+    "female_casualsuit01",
+    "shoes04"
+   ]
+  ],
+  "follow4": [
+   53,
+   52,
+   1.016,
+   [
+    "female_casualsuit01",
+    "shoes05"
+   ]
+  ]
+ },
+ "class_people": {
+  "lead0": {
+   "fig": 24,
+   "donor": null,
+   "label": "lead0"
+  },
+  "lead1": {
+   "fig": 20,
+   "donor": 48,
+   "label": "lead1"
+  },
+  "lead2": {
+   "fig": 44,
+   "donor": null,
+   "label": "Lead 2"
+  },
+  "lead3": {
+   "fig": 18,
+   "donor": null,
+   "label": "Lead 1"
+  },
+  "lead4": {
+   "fig": 11,
+   "donor": 49,
+   "label": "lead4"
+  },
+  "lead5": {
+   "fig": 16,
+   "donor": 50,
+   "label": "lead5"
+  },
+  "lead6": {
+   "fig": 32,
+   "donor": null,
+   "label": "lead6"
+  },
+  "follow0": {
+   "fig": 3,
+   "donor": 51,
+   "label": "follow0"
+  },
+  "follow1": {
+   "fig": 21,
+   "donor": null,
+   "label": "follow1"
+  },
+  "follow2": {
+   "fig": 9,
+   "donor": null,
+   "label": "follow2"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "Follow"
+  },
+  "follow4": {
+   "fig": 37,
+   "donor": 53,
+   "label": "follow4"
+  },
+  "follow5": {
+   "fig": 27,
+   "donor": null,
+   "label": "follow5"
+  },
+  "follow6": {
+   "fig": 15,
+   "donor": null,
+   "label": "follow6"
+  },
+  "instructor": {
+   "fig": 13,
+   "donor": null,
+   "label": "Instructor"
+  }
+ },
+ "poses_vs_rig_export": {
+  "chorus1_g0": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 8,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g1": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g2": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g3": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g4": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g5": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g6": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  },
+  "chorus1_g7": {
+   "chorus1": {
+    "frames": [
+     1436,
+     1915
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  }
+ },
+ "crowd": {
+  "present": 114,
+  "absent_in_window": [],
+  "hidden": [
+   "follow_W04a",
+   "lead_W04a"
+  ],
+  "cleared": [
+   "follow_W04a",
+   "lead_W04a"
+  ],
+  "culled": [
+   "follow_C0",
+   "follow_C1",
+   "follow_E01a",
+   "follow_E01b",
+   "follow_E02a",
+   "follow_E02b",
+   "follow_E03a",
+   "follow_E03b",
+   "follow_E04a",
+   "follow_E04b",
+   "follow_E05a",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E06b",
+   "follow_E07a",
+   "follow_E07b",
+   "follow_E08a",
+   "follow_E08b",
+   "follow_E09a",
+   "follow_E09b",
+   "follow_E10a",
+   "follow_E10b",
+   "follow_E11b",
+   "follow_E12b",
+   "follow_E13b",
+   "follow_W00a",
+   "follow_W00b",
+   "follow_W01a",
+   "follow_W01b",
+   "follow_W02a",
+   "follow_W02b",
+   "follow_W03a",
+   "follow_W03b",
+   "follow_W04b",
+   "follow_W05a",
+   "follow_W05b",
+   "follow_W06a",
+   "follow_W06b",
+   "follow_W07a",
+   "follow_W07b",
+   "follow_W08a",
+   "follow_W08b",
+   "follow_W09a",
+   "follow_W09b",
+   "follow_W10a",
+   "follow_W10b",
+   "follow_W11b",
+   "follow_W12b",
+   "follow_W13b",
+   "lead_C0",
+   "lead_C1",
+   "lead_E01a",
+   "lead_E01b",
+   "lead_E02a",
+   "lead_E02b",
+   "lead_E03a",
+   "lead_E03b",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E05a",
+   "lead_E05b",
+   "lead_E06a",
+   "lead_E06b",
+   "lead_E07a",
+   "lead_E07b",
+   "lead_E08a",
+   "lead_E08b",
+   "lead_E09a",
+   "lead_E09b",
+   "lead_E10b",
+   "lead_E11a",
+   "lead_E11b",
+   "lead_E12b",
+   "lead_E13b",
+   "lead_W00a",
+   "lead_W00b",
+   "lead_W01a",
+   "lead_W01b",
+   "lead_W02a",
+   "lead_W02b",
+   "lead_W03a",
+   "lead_W03b",
+   "lead_W04b",
+   "lead_W05a",
+   "lead_W05b",
+   "lead_W06a",
+   "lead_W06b",
+   "lead_W07a",
+   "lead_W07b",
+   "lead_W08a",
+   "lead_W08b",
+   "lead_W09a",
+   "lead_W09b",
+   "lead_W10b",
+   "lead_W11b",
+   "lead_W12b",
+   "lead_W13b"
+  ],
+  "dressed": [
+   "follow_C3",
+   "follow_E11a",
+   "follow_E12a",
+   "follow_E13a",
+   "follow_W11a",
+   "follow_W12a",
+   "follow_W13a",
+   "lead_C3",
+   "lead_E10a",
+   "lead_E12a",
+   "lead_E13a",
+   "lead_W10a",
+   "lead_W11a",
+   "lead_W12a",
+   "lead_W13a"
+  ]
+ },
+ "crowd_tints": {
+  "follow_C3": [
+   [
+    "female_casualsuit01",
+    [
+     -0.38,
+     3.0
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_E11a": [
+   [
+    "male_casualsuit05",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "follow_E12a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.45,
+     1.7
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E13a": [
+   [
+    "female_elegantsuit01",
+    [
+     0.33,
+     1.7
+    ],
+    "charcoal"
+   ]
+  ],
+  "follow_W11a": [
+   [
+    "female_casualsuit01",
+    [
+     -0.45,
+     1.7
+    ],
+    "black"
+   ]
+  ],
+  "follow_W12a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.3,
+     0.7
+    ],
+    "grey"
+   ]
+  ],
+  "follow_W13a": [
+   [
+    "male_casualsuit06",
+    [
+     -0.38,
+     3.0
+    ],
+    "denim"
+   ]
+  ],
+  "lead_C3": [
+   [
+    "male_casualsuit03",
+    [
+     0.45,
+     1.25
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E10a": [
+   [
+    "male_casualsuit02",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E12a": [
+   [
+    "male_casualsuit03",
+    [
+     0.4,
+     0.7
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E13a": [
+   [
+    "male_casualsuit01",
+    [
+     0.18,
+     0.85
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_W10a": [
+   [
+    "male_elegantsuit01",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "lead_W11a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.12,
+     3.0
+    ],
+    "grey"
+   ]
+  ],
+  "lead_W12a": [
+   [
+    "male_casualsuit03",
+    [
+     0.1,
+     2.4
+    ],
+    "denim"
+   ]
+  ],
+  "lead_W13a": [
+   [
+    "male_casualsuit02",
+    [
+     0.27,
+     2.4
+    ],
+    "khaki"
+   ]
+  ]
+ },
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -9.1,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -4.02,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    -2.78,
+    -14.79,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    -0.29,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    7.96,
+    4.73,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 22,
+   "pose": "seated_play",
+   "loc": [
+    1.07,
+    -13.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    -7.93,
+    0.52,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    -0.62,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_play",
+   "loc": [
+    7.94,
+    7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    9.1,
+    0.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_phone",
+   "loc": [
+    2.15,
+    -14.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_play",
+   "loc": [
+    -9.14,
+    3.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 6,
+   "pose": "seated_phone",
+   "loc": [
+    7.99,
+    -4.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    -7.95,
+    4.76,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 45,
+   "pose": "seated_phone",
+   "loc": [
+    -2.8,
+    -13.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 30,
+   "pose": "seated_play",
+   "loc": [
+    -4.01,
+    -13.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 7,
+   "pose": "seated_play",
+   "loc": [
+    7.95,
+    8.96,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_play",
+   "loc": [
+    8.04,
+    3.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    2.16,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    -7.97,
+    3.68,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_phone",
+   "loc": [
+    -7.93,
+    -9.02,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    7.94,
+    -7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 22,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    9.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 28,
+   "pose": "stand",
+   "loc": [
+    2.6,
+    -12.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 6,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -3.2,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 4,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    5.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 0,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -12.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 12,
+   "pose": "stand",
+   "loc": [
+    -8.0,
+    -12.2,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 45,
+   "pose": "phone",
+   "loc": [
+    7.55,
+    -9.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 7,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -3.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 19,
+   "pose": "stand",
+   "loc": [
+    -7.55,
+    -9.5,
+    4.2
+   ]
+  }
+ ],
+ "look": {
+  "haze": 0.004,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "dance_follow3_fig17_rig",
+  "aim": null
+ },
+ "figures_in_scene": {
+  "0": [
+   "fig_00_stand",
+   "m5c_lead_W11a_own"
+  ],
+  "1": [
+   "m5c_follow_E13a"
+  ],
+  "3": [
+   "dance_follow0_fig03"
+  ],
+  "4": [
+   "fig_04_seated_play",
+   "fig_04_stand"
+  ],
+  "6": [
+   "fig_06_seated_phone",
+   "fig_06_stand",
+   "m5c_lead_W10a_own"
+  ],
+  "7": [
+   "fig_07_seated_play",
+   "fig_07_stand"
+  ],
+  "10": [
+   "m5c_follow_E11a_own"
+  ],
+  "11": [
+   "dance_lead4_fig11"
+  ],
+  "12": [
+   "fig_12_stand"
+  ],
+  "13": [
+   "dance_instructor_fig13"
+  ],
+  "14": [
+   "fig_14_seated_phone",
+   "fig_14_seated_play"
+  ],
+  "15": [
+   "dance_follow6_fig15"
+  ],
+  "16": [
+   "dance_lead5_fig16"
+  ],
+  "17": [
+   "dance_follow3_fig17"
+  ],
+  "18": [
+   "dance_lead3_fig18"
+  ],
+  "19": [
+   "fig_19_seated_phone",
+   "fig_19_stand",
+   "m5c_follow_E12a_own"
+  ],
+  "21": [
+   "dance_follow1_fig21"
+  ],
+  "22": [
+   "fig_22_seated_play",
+   "fig_22_stand",
+   "m5c_lead_W12a_own"
+  ],
+  "24": [
+   "dance_lead0_fig24"
+  ],
+  "26": [
+   "fig_26_seated_play"
+  ],
+  "27": [
+   "dance_follow5_fig27"
+  ],
+  "28": [
+   "fig_28_seated_play",
+   "fig_28_stand"
+  ],
+  "29": [
+   "fig_29_stand"
+  ],
+  "30": [
+   "fig_30_seated_play"
+  ],
+  "31": [
+   "fig_31_seated_play"
+  ],
+  "32": [
+   "dance_lead6_fig32"
+  ],
+  "33": [
+   "m5c_follow_C3_own"
+  ],
+  "34": [
+   "fig_34_seated_phone",
+   "fig_34_seated_play"
+  ],
+  "35": [
+   "fig_35_stand"
+  ],
+  "37": [
+   "dance_follow4_fig37"
+  ],
+  "38": [
+   "fig_38_seated_phone"
+  ],
+  "40": [
+   "fig_40_seated_phone",
+   "fig_40_seated_play"
+  ],
+  "41": [
+   "fig_41_stand"
+  ],
+  "42": [
+   "fig_42_seated_play"
+  ],
+  "44": [
+   "dance_lead2_fig44"
+  ],
+  "45": [
+   "fig_45_phone",
+   "fig_45_seated_phone"
+  ],
+  "46": [
+   "fig_46_seated_phone",
+   "fig_46_seated_play"
+  ],
+  "47": [
+   "m5c_lead_C3_own"
+  ],
+  "54": [
+   "m5c_lead_W13a"
+  ],
+  "59": [
+   "m5c_follow_W11a"
+  ],
+  "62": [
+   "m5c_lead_E13a"
+  ],
+  "63": [
+   "m5c_follow_W12a"
+  ],
+  "66": [
+   "m5c_lead_E10a"
+  ],
+  "70": [
+   "m5c_lead_E12a"
+  ],
+  "71": [
+   "m5c_follow_W13a"
+  ]
+ },
+ "timing_s": {
+  "hall": 2.1,
+  "class": 37.4,
+  "crowd_dress": 4.6,
+  "retarget": 1.6,
+  "perimeter_camera": 16.1
+ },
+ "gpu_waits": [
+  {
+   "at": "12:26:07",
+   "pids": [
+    2073318
+   ]
+  }
+ ],
+ "gpu_wait_s": 60,
+ "render": {
+  "rendered": 80,
+  "copied": 0,
+  "s_per_frame": [
+   4.32,
+   1.84,
+   1.84,
+   1.86,
+   2.04,
+   1.96,
+   1.92,
+   1.84,
+   1.92,
+   1.86,
+   1.85,
+   1.94,
+   1.93,
+   1.88,
+   1.79,
+   1.92,
+   1.84,
+   1.94,
+   1.91,
+   1.88,
+   1.96,
+   1.9,
+   1.82,
+   1.83,
+   2.03,
+   1.75,
+   1.84,
+   1.85,
+   1.88,
+   1.92,
+   1.87,
+   1.75,
+   1.84,
+   1.88,
+   1.82,
+   1.81,
+   1.92,
+   1.81,
+   1.78,
+   1.8,
+   1.97,
+   1.8,
+   1.82,
+   1.8,
+   1.87,
+   1.88,
+   1.84,
+   1.74,
+   1.74,
+   1.77,
+   1.76,
+   1.75,
+   1.78,
+   1.81,
+   1.73,
+   1.73,
+   1.68,
+   1.67,
+   1.67,
+   1.68,
+   1.79,
+   1.75,
+   1.74,
+   1.72,
+   1.64,
+   1.67,
+   1.77,
+   1.89,
+   1.9,
+   2.0,
+   1.82,
+   1.82,
+   1.82,
+   1.86,
+   1.81,
+   1.88,
+   1.87,
+   1.86,
+   1.87,
+   1.84
+  ],
+  "mean_s": 1.86,
+  "total_s": 149.2
+ },
+ "camera_check": {
+  "1516": {
+   "max_abs_dev": 1.261620698111629e-07,
+   "frozen": false,
+   "lens": 99.0999984741211,
+   "plan_lens": 99.1
+  },
+  "1556": {
+   "max_abs_dev": 2.3060402654095924e-07,
+   "frozen": false,
+   "lens": 99.0999984741211,
+   "plan_lens": 99.1
+  },
+  "1595": {
+   "max_abs_dev": 1.9534155804024067e-07,
+   "frozen": false,
+   "lens": 99.0999984741211,
+   "plan_lens": 99.1
+  }
+ },
+ "dark_in_frame": {
+  "1516": [
+   "follow4",
+   "follow_C3",
+   "lead4",
+   "lead5",
+   "lead_C3",
+   "lead_W12a"
+  ],
+  "1556": [
+   "follow_C3",
+   "follow_W11a",
+   "lead4",
+   "lead5",
+   "lead_C3"
+  ],
+  "1595": [
+   "follow4",
+   "follow_C3",
+   "follow_W11a",
+   "lead4",
+   "lead5",
+   "lead_C3"
+  ]
+ },
+ "time_map": [
+  [
+   1516,
+   1472.25,
+   false
+  ],
+  [
+   1517,
+   1472.758,
+   false
+  ],
+  [
+   1518,
+   1473.311,
+   false
+  ],
+  [
+   1519,
+   1473.863,
+   false
+  ],
+  [
+   1520,
+   1474.416,
+   false
+  ],
+  [
+   1521,
+   1474.968,
+   false
+  ],
+  [
+   1522,
+   1475.521,
+   false
+  ],
+  [
+   1523,
+   1476.073,
+   false
+  ],
+  [
+   1524,
+   1476.625,
+   false
+  ],
+  [
+   1525,
+   1477.175,
+   false
+  ],
+  [
+   1526,
+   1477.726,
+   false
+  ],
+  [
+   1527,
+   1478.277,
+   false
+  ],
+  [
+   1528,
+   1478.828,
+   false
+  ],
+  [
+   1529,
+   1479.379,
+   false
+  ],
+  [
+   1530,
+   1479.93,
+   false
+  ],
+  [
+   1531,
+   1480.48,
+   false
+  ],
+  [
+   1532,
+   1481.031,
+   false
+  ],
+  [
+   1533,
+   1481.582,
+   false
+  ],
+  [
+   1534,
+   1482.133,
+   false
+  ],
+  [
+   1535,
+   1482.684,
+   false
+  ],
+  [
+   1536,
+   1483.234,
+   false
+  ],
+  [
+   1537,
+   1483.782,
+   false
+  ],
+  [
+   1538,
+   1484.329,
+   false
+  ],
+  [
+   1539,
+   1484.877,
+   false
+  ],
+  [
+   1540,
+   1485.424,
+   false
+  ],
+  [
+   1541,
+   1485.972,
+   false
+  ],
+  [
+   1542,
+   1486.519,
+   false
+  ],
+  [
+   1543,
+   1487.067,
+   false
+  ],
+  [
+   1544,
+   1487.615,
+   false
+  ],
+  [
+   1545,
+   1488.162,
+   false
+  ],
+  [
+   1546,
+   1488.71,
+   false
+  ],
+  [
+   1547,
+   1489.257,
+   false
+  ],
+  [
+   1548,
+   1489.805,
+   false
+  ],
+  [
+   1549,
+   1490.352,
+   false
+  ],
+  [
+   1550,
+   1490.9,
+   false
+  ],
+  [
+   1551,
+   1491.447,
+   false
+  ],
+  [
+   1552,
+   1491.995,
+   false
+  ],
+  [
+   1553,
+   1492.542,
+   false
+  ],
+  [
+   1554,
+   1493.09,
+   false
+  ],
+  [
+   1555,
+   1493.637,
+   false
+  ],
+  [
+   1556,
+   1494.185,
+   false
+  ],
+  [
+   1557,
+   1494.736,
+   false
+  ],
+  [
+   1558,
+   1495.287,
+   false
+  ],
+  [
+   1559,
+   1495.838,
+   false
+  ],
+  [
+   1560,
+   1496.389,
+   false
+  ],
+  [
+   1561,
+   1496.942,
+   false
+  ],
+  [
+   1562,
+   1497.494,
+   false
+  ],
+  [
+   1563,
+   1498.047,
+   false
+  ],
+  [
+   1564,
+   1498.599,
+   false
+  ],
+  [
+   1565,
+   1499.152,
+   false
+  ],
+  [
+   1566,
+   1499.704,
+   false
+  ],
+  [
+   1567,
+   1500.257,
+   false
+  ],
+  [
+   1568,
+   1500.809,
+   false
+  ],
+  [
+   1569,
+   1501.362,
+   false
+  ],
+  [
+   1570,
+   1501.914,
+   false
+  ],
+  [
+   1571,
+   1502.467,
+   false
+  ],
+  [
+   1572,
+   1503.019,
+   false
+  ],
+  [
+   1573,
+   1503.572,
+   false
+  ],
+  [
+   1574,
+   1504.124,
+   false
+  ],
+  [
+   1575,
+   1504.677,
+   false
+  ],
+  [
+   1576,
+   1505.229,
+   false
+  ],
+  [
+   1577,
+   1505.781,
+   false
+  ],
+  [
+   1578,
+   1506.332,
+   false
+  ],
+  [
+   1579,
+   1506.884,
+   false
+  ],
+  [
+   1580,
+   1507.436,
+   false
+  ],
+  [
+   1581,
+   1507.987,
+   false
+  ],
+  [
+   1582,
+   1508.539,
+   false
+  ],
+  [
+   1583,
+   1509.09,
+   false
+  ],
+  [
+   1584,
+   1509.642,
+   false
+  ],
+  [
+   1585,
+   1510.194,
+   false
+  ],
+  [
+   1586,
+   1510.745,
+   false
+  ],
+  [
+   1587,
+   1511.297,
+   false
+  ],
+  [
+   1588,
+   1511.849,
+   false
+  ],
+  [
+   1589,
+   1512.4,
+   false
+  ],
+  [
+   1590,
+   1512.952,
+   false
+  ],
+  [
+   1591,
+   1513.504,
+   false
+  ],
+  [
+   1592,
+   1514.055,
+   false
+  ],
+  [
+   1593,
+   1514.607,
+   false
+  ],
+  [
+   1594,
+   1515.159,
+   false
+  ],
+  [
+   1595,
+   1515.71,
+   false
+  ]
+ ],
+ "wall_s": 278.1
+}

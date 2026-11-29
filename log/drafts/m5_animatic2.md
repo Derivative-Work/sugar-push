@@ -1,0 +1,232 @@
+# M5 stage 3, the Blender animatic: S4.2 re-cut on the new tape, and slice 3 (S8.1 to S9.9, the clone floor and the freeze), draft for the logs
+
+Agent draft, 2026-11-29, after decisions 96, for the lead to fold into the production log, AI changes and decisions.
+Nothing is committed. Nothing is generated: every frame is a Blender render, every overlay is the M3 Remotion kit's.
+
+## In short
+
+- **S4.2 is re-rendered on the new tape** (rig 74.0 at 0.5×), and slice 1 is re-cut
+  (`renders/m5/animatic/m5_animatic_slice1.mp4`, still 2397 frames, 79.9 s).
+  - "PUSH on 4" lands on the word exactly: count 4.0 at "push", frame 1556.
+  - "SUGAR on 3" comes on at S4.2's cut (1516). The cut's first frame still shows the paused 2.8: by the rig's grid,
+    beat 76 falls 0.08 frames after frame 1516, so the plan's tape keeps that frame in the pause. Her 3 shows from the
+    next frame, 1517 (3.02). That's one frame, 33 ms, under the VHS settle.
+  - The superseded S4.2 (0.55×) is archived in `archive/m5_animatic_superseded/S4.2_tape_0.55/`.
+- **Slice 3 is rendered and cut to the draft:** S8.1 to S9.9, 14 shots, song frames 4467–5781 (43.83 s).
+  - `renders/m5/animatic/m5_animatic_slice3.mp4`: 960×540, 30 fps, 1315 frames, the draft's audio 148.9–192.73 s.
+  - `review/m5_animatic_slice3.jpg`: the contact sheet.
+  - The clone floor is the rig's: 0.0 m against the rig's own solve for every solved dancer in every shot.
+  - The freeze holds every joint from 266.5 (frame 5346), and the lights cut there.
+  - The overlays are on their marks.
+- **Placeholders, with their words in frame:**
+  - staged artifacts that aren't the rig's: S8.2's floor warp, S8.3's melting faces, S9.8's fused hands;
+  - paper shots: S9.1 (no rain), S9.6 (the DJ isn't cast), and S9.3 and S9.4 as title cards (the exterior isn't built).
+
+## What I built
+
+- **The pin** now takes the committed 37a54e3 (rounds 30–32), for every rig file the animatic imports:
+  - `blender/dance.py`, `dance_steps.py`, `dance_body.py`, `dance_crowd.py`, `dance_clones.py`, `dance_scenes.py`;
+  - `config/dance.json`, `crowd_rig.json`, `clone_rig.json`, `clone_rig_D.json`, `box_rig.json`, `scenes_rig.json`.
+
+  Round 33's working copies of dance.py, dance_clones.py, box_rig.json and clone_rig_D.json never reach it. S4.2's class
+  on the new pin matches the accepted chorus 1 joints to 0.0 m.
+- **The tape is computed, not read from the camera plan.** A taped shot's rig frames now come from
+  `config/m5_sequence.json` `tape`, as `scripts/m5/camera_plan.py` `rig_frame` computes them: the rig's Grid, the
+  segments, the padding rule.
+  - `renders/m5/cameras/S4.2/camera.npz` was made on the old tape (11:17), so its camera is re-indexed by rig time.
+    Each frame takes the plan's matrix at the rig time it now shows, interpolated.
+  - That moves it at most 1.16 cm from the plan's frame-for-frame matrix. The check reports it as re-indexed.
+  - The camera plan's next run will make a native path (B1).
+- **The clone floor** (`blender/m5_animatic.py` `setup_clones`; config window `clones`, frames 4467–5781):
+  - **The solve:** `dance_clones.CloneFloor` over exactly the exported span, 223 to 266.75, contacts on, as
+    `dance_clones.solve`. That's the Follow, her lead (lead1), the clone lead, the clone follow and the instructor,
+    23–27 s a shot on the cached footwork.
+    - Checked every frame against `renders/m3/clones_solve/joints_solved.npz`: **0.0 m for all five dancers, in all
+      10 shots with a floor**.
+  - **Placing:** the main couple is moved as placed (`place.json` main_moved_m).
+  - **Dressing:** every dancer but the Follow is dressed by M4's transfer (`m4_stage.stage_clones`):
+    - the lead build is fig 36 (Partner 5's face) on solve body 24; the follow build is fig 25 on body 27;
+    - `follow_face` is "own", one face per role, as decisions 68 has it (M4's staged config had "lead", one face).
+  - **Instancing:** the clone lead and the clone follow are each instanced on every slot of `dance_clones.targets`, as
+    `dance_clones.render` places them: 63 slots, 126 instances, rotated about z, never mirrored.
+    - Lane 4's woman lead is the lead build, as is the instructor. The Follow is fig 17, herself.
+    - A slot's lead or follow is left out where the plan hides it (S8.3: lead2, follow4, clone_follow_W05a; S9.5 and
+      S9.7: W04b and W05b).
+  - **The freeze:** from frame 5346 the scene time is held at 5346, and those frames render without motion blur. The
+    solve runs on to 5350, so blur would have smeared the held pose. A held frame under a static camera is rendered once
+    and copied.
+- **S8.3a's watchers** (decisions 88 C24) are still clone figures at the −X mezzanine rail: fig 36 standing, 13 of them
+  in two rows (7 at the rail, 6 behind), facing the floor. They read as "rows of the same face looking down", with their
+  heads level.
+- **The hall in 2026,** with the light states by shot (`config/ballroom.json` states, `ballroom.apply_state`):
+  - S9.5 is lit until the freeze's first frame, then lights_cut;
+  - S9.6–S9.8 are lights_cut, at its board exposure +1.3 (S9.8 +3.3, A12);
+  - S9.9 is dark_phone. Her phone stays dark until the M2 mark "her phone buzzes" (frame 5700). Then its glow lights her
+    face, from her hip toward her face as the freeze holds her.
+- **S8.2's clock** drifts from 4:00 to 4:20 over the shot: the undercurrent's "hands drifting", hinted, never captioned.
+- **Overlays** (`remotion/src/animatic/Root.tsx` gains the kit's LowerThird, Caption and StatusPage):
+  - the year stamp 2026 on S8.1–S9.8, none on S9.9 (decisions 9);
+  - S8.2's slot line from its own camera, on the class line (A10);
+  - "Partner 5: the one writing this song" (S8.3);
+  - "Mar 2026: first social media addiction verdict" (S9.1) and "Nov 3: data center measures" (S9.3);
+  - S9.6's status page, full frame as the kit has it (A11).
+- **Edit:** card placeholders (S9.3, S9.4: the label on dark grey, no Blender render), `edit --mux-only`, per-shot
+  sheet frames (`sheet_frames`: S1.1 on the door, S9.9 on the phone's glow).
+- **Paper stand-in moved:** S9.1's stand-in camera stood inside the building across the street (x 34, the facade at
+  27): a black frame. It's moved to the facade's front at the apartment's level, looking at the hall's +X windows
+  (`placeholders.S9.1.camera`).
+
+## Commands
+
+```
+.venv/bin/python -I scripts/m5/animatic.py pin                      # 37a54e3
+.venv/bin/python -I scripts/m5/animatic.py render --shots S4.2      # (old S4.2 archived first)
+.venv/bin/python -I scripts/m5/animatic.py edit --shots S4.2
+.venv/bin/python -I scripts/m5/animatic.py edit --mux-only
+blender -b --factory-startup -t 6 --python blender/m5_animatic.py -- --what shot --shot S8.1 --test
+.venv/bin/python -I scripts/m5/animatic.py render --slice slice3 --procs 3 --threads 6 --shots S8.2,S8.3a,S9.5,S8.1,S8.3,S8.4,S9.2,S9.7,S9.8,S9.9,S9.1,S9.6
+.venv/bin/python -I scripts/m5/animatic.py render --slice slice3 --shots S9.9,S9.5,S9.7,S9.8   # the freeze without blur
+.venv/bin/python -I scripts/m5/animatic.py render --slice slice3 --shots S9.8                # opened up
+.venv/bin/python -I scripts/m5/animatic.py render --slice slice3 --shots S9.1                # the stand-in moved
+.venv/bin/python -I scripts/m5/animatic.py tracks
+.venv/bin/python -I scripts/m5/animatic.py overlays --slice slice3
+.venv/bin/python -I scripts/m5/animatic.py edit --slice slice3
+.venv/bin/python -I scripts/m5/animatic.py sheet --slice slice3
+.venv/bin/python -I scripts/m5/animatic.py check --slice slice3     # and --slice slice1
+bash scripts/manifest.sh
+```
+
+## Seconds per frame
+
+- **The clone floor is fast:** one solve and a clone couple instanced 63 times, against slice 1's 60–130 separately
+  dressed people.
+  - The test frame (S8.1, frame 4517) took 1.82 s, and the shot's set-up 26 s (the solve 23 s).
+  - In the queue (3 processes), moving shots averaged 0.62–0.78 s a frame; S9.1, with no floor, 0.32 s.
+  - The frozen shots render one or two frames each (1–2 s) and copy the rest.
+- **Slice 3 totals:** 723 frames rendered and 430 copied, plus 162 card frames. That's 472 s of rendering and 760 s of
+  wall summed over shots. The queue ran from 13:37:31 to 13:42:07.
+- **Superseded:** the blurred freezes, the black S9.1 and S9.8 at +1.3, about 80 s of rendering. Their records are in
+  `archive/m5_animatic_superseded/`.
+- **S4.2:** 80 frames at 1.56 s a frame, 210 s wall.
+
+## The checks
+
+### Slice 3, per shot (`renders/m5/animatic/checks_slice3.json` and `.md`)
+
+| Shot | Frames | Camera vs plan | Hidden and cleared absent | Follow | Banned figs | Dark-skinned in view | Tape | s/frame |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S8.1 | 4467-4567 (101 rendered, 0 copied) | ok (3 frames, max dev 1.9073486257070726e-07) | ok (0 class + 0 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (126 instances) |  | 0.7 |
+| S8.2 | 4568-4688 (121 rendered, 0 copied) | ok (3 frames, max dev 3.8146972691777137e-07) | ok (0 class + 0 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (126 instances) |  | 0.78 |
+| S8.3 | 4689-4768 (80 rendered, 0 copied) | ok (3 frames, max dev 7.474454433165079e-08) | ok (0 class + 3 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (123 instances) |  | 0.63 |
+| S8.3a | 4769-4849 (81 rendered, 0 copied) | ok (3 frames, max dev 9.536743172944284e-08) | ok (0 class + 0 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (126 instances) |  | 0.68 |
+| S8.4 | 4850-4971 (122 rendered, 0 copied) | ok (3 frames, max dev 1.0565704489096106e-07) | ok (0 class + 2 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (124 instances) |  | 0.62 |
+| S9.1 | 4972-5052 (81 rendered, 0 copied) | ok (3 frames, max dev 2.086162567138672e-07) | ok (0 class + 0 crowd hidden, 0 cleared) | n/a (no floor in the shot) | ok (3 figures) | exempt: the clone floor (no floor in frame) |  | 0.32 |
+| S9.2 | 5053-5132 (80 rendered, 0 copied) | ok (3 frames, max dev 3.8146972691777137e-07) | ok (0 class + 0 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (126 instances) |  | 0.73 |
+| S9.3 | 5133-5213 | a card: PLACEHOLDER: a windowless building on the horizon (the exterior isn't built) | | | | | | |
+| S9.4 | 5214-5294 | a card: PLACEHOLDER: the building's lights pulse with the bass (the exterior isn't built) | | | | | | |
+| S9.5 | 5295-5355 (52 rendered, 9 copied) | ok (3 frames, max dev 1.9073486345888568e-07) | ok (0 class + 4 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (122 instances) |  | 0.66 |
+| S9.6 | 5356-5415 (1 rendered, 59 copied) | ok (3 frames, max dev 5.960464477539063e-08) | ok (0 class + 0 crowd hidden, 0 cleared) | n/a (no floor in the shot) | ok (3 figures) | exempt: the clone floor (no floor in frame) |  | 1.55 |
+| S9.7 | 5416-5537 (1 rendered, 121 copied) | ok (3 frames, max dev 1.9073486345888568e-07) | ok (0 class + 4 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (122 instances) |  | 1.94 |
+| S9.8 | 5538-5614 (1 rendered, 76 copied) | ok (3 frames, max dev 1.3309671891698072e-07) | ok (0 class + 2 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (124 instances) |  | 1.46 |
+| S9.9 | 5615-5781 (2 rendered, 165 copied) | ok (3 frames, max dev 1.4359062827651314e-07) | ok (0 class + 2 crowd hidden, 0 cleared) | ok fig 17 | ok (6 figures) | exempt: the clone floor (124 instances) |  | 1.06 |
+- **Camera vs plan:** the rendered camera against `camera.npz` at three frames, or against the stand-in for S9.1 and
+  S9.6. The lens is exact.
+- **Hidden absent:** every hidden name in the plan is a slot's instance left out.
+- **Follow:** fig 17 in her own look in every shot with a floor.
+- **Banned figures:** the scene has the Follow (17), the builds' donors (36, 25), the hall's own three 2026 people
+  (31, 41, 46; A13) and fig 2. Fig 2 is the silhouette in the window across the street, `fig_02_seated_phone`, the
+  apartment, which is allowed. There are no figs 8, 23 or 43, and no fig 2 in the hall.
+- **Dark-skinned in view:** exempt, the clone floor (decisions 88 C23).
+- **The clone solve against the rig's** (`clones.vs_rig_solve_m` in each `shot.json`): 0.0 m for lead1, follow3,
+  clone_lead, clone_follow and the instructor, in all 10 shots with a floor.
+
+### The overlays against their marks
+
+| Overlay | Song frame | Beat | On | Off (frames) |
+| --- | --- | --- | --- | --- |
+| YearStamp 2026 (S8.1) | 4467 | 223.01 | S8.1's cut | 0 |
+| SlotLine  (S8.2) | 4568 | 228.02 | S8.2's cut | 0 |
+| LowerThird  (S8.3) | 4689 | 234.02 | S8.3's cut | 0 |
+| Caption  (S9.1) | 4972 | 248.01 | S9.1's cut | 0 |
+| Caption  (S9.3) | 5133 | 255.98 | S9.3's cut | 0 |
+| StatusPage  (S9.6) | 5356 | 267.02 | S9.6's cut | 0 |
+- All of them are at their cut, which is their M2 mark (`frame_in_shot` 0).
+- **Nothing hinted is captioned.** The texts are "2026", "Partner 5: the one writing this song", the two captions, and
+  the status page's own.
+- **The undercurrents stay unlabelled:** S8.2's clock, S9.2's camcorder tally, S9.6's DJ, and S9.9's phone, which is
+  lit with no text.
+- The PLACEHOLDER lines name only the picture column.
+
+### Slice 1's tape after the re-cut
+
+| S4.1 | 1436-1515 (38 rendered, 42 copied) | ok (1 frames, max dev 1.7270393692925268e-07) | ok (4 class + 1 crowd hidden, 0 cleared) | ok fig 17 | ok (56 figures) | ok {'1436': 16} | max 0.000 beats off the plan's tape | 2.55 |
+| S4.2 | 1516-1595 (80 rendered, 0 copied) | ok (the plan's path re-indexed by the new tape's rig time, rig [1472.25, 1515.71] -> [1472.25, 1515.744]: 0.0116 m off the plan's frame-for-frame matrix) | ok (2 class + 2 crowd hidden, 2 cleared) | ok fig 17 | ok (49 figures) | ok {'1516': 6, '1556': 5, '1595': 6} | max 0.000 beats off the plan's tape | 1.56 |
+| S4.3 | 1596-1675 (80 rendered, 0 copied) | ok (3 frames, max dev 1.8307620329449659e-07) | ok (2 class + 0 crowd hidden, 0 cleared) | ok fig 17 | ok (50 figures) | ok {'1596': 1, '1636': 1, '1675': 1} | max 0.000 beats off the plan's tape | 1.89 |
+
+| Card | Word | Song frame | Rig beat shown | Danced count at the word | Card on at | Count then | Next frame |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | One, | 1435 (S3.2b) | 71.93 | 8.93 | 1436 | 8.98 | 1.03 |
+| 2 | two, | 1456 (S4.1) | 72.99 | 1.99 | 1456 | 1.99 | 2.04 |
+| SUGAR on 3 | Sugar | 1512 (S4.1) | 73.8 | 2.8 | 1516 | 2.8 | 3.02 |
+| PUSH on 4 | push | 1556 (S4.2) | 75.0 | 4.0 | 1556 | 4.0 | 4.03 |
+| 5 | Five | 1595 (S4.2) | 75.98 | 4.98 | 1596 | 5.02 | 5.07 |
+| 5& | and | 1609 (S4.3) | 76.67 | 5.67 | 1609 | 5.67 | 5.72 |
+| 5&6 | six, | 1614 (S4.3) | 76.92 | 5.92 | 1614 | 5.92 | 5.97 |
+
+## What doesn't work yet
+
+- **The staged artifacts are placeholders.** S8.2's floor warp, S8.3's melting faces and S9.8's fused hands have their
+  words in frame. They're decisions 37's staging (`m4_stage.py`) and the dial, not the rig's (`floor.not_rig`).
+  - S9.7's joined hands are the rig's, not fused.
+- **The paper shots:**
+  - S9.1 has no rain on the windows, and no floor behind them (people off for speed).
+  - S9.3 and S9.4 are title cards: the data centre on the horizon isn't built.
+  - S9.6 is the booth lit green by the laptop's status page, with no DJ (not cast), under the kit's full-frame status
+    page (A11).
+- **S9.8 is nearly black** even at +3.3: the hands read only as faint shapes (A12). **S9.9 is black until the phone
+  lights** at 5700, then her face shows dimly from below.
+- **The watchers' heads are level.** The library's standing figure doesn't look down; a pose with the head tipped would
+  read better.
+- **S8.2's slot line** is on the class line, not her slot (A10).
+
+## The machine
+
+- **GPU:** `nvidia-smi` was checked before every render. No other project's Blender was on it when my shots checked, so
+  every recorded wait is 0 s.
+- **CPU and RAM:** at most 3 Blender processes of mine. RAM was 31–35 GB available whenever I checked; the load came from
+  round 33's CPU solves.
+- **Disk:** 76 GB free at the start, 75 GB at the end. `renders/m5/animatic` is now 3.9 GB.
+- **Manifest:** `bash scripts/manifest.sh` gives 71328 files.
+
+## For ai_changes
+
+Nothing was generated: no model was run and no prompt was written. The clone floor is the rig's solve, dressed with
+the library's figures by M4's transfer. The VHS noise on S4.2's settle reuses the `m5_animatic` seed stream. Nothing
+else is drawn at random.
+
+## Proposals
+
+1. **Take slice 3 as the animatic's,** with the placeholders as marked, and the clone path
+   (`setup_clones`, the `clones` window) for the clone sections after it.
+   - Slice 4's final chorus (solve D, montage variants, `CLONE_RIG=config/clone_rig_D.json`) needs a second clone
+     config entry. The code takes it from `dance_clones.CL`, so that's an environment switch per window.
+2. **B1:** the camera plan's next run gives S4.2 a native path on the new tape (its `rig_frame` already reads it). Then
+   S4.2 re-renders without the re-index.
+3. **The freeze rule:** no motion blur on held frames. The lights cut on the freeze's first frame.
+
+## Open questions
+
+- **A10.** S8.2's slot line: her slot by then (lane 1, y −4.78) falls below the frame of S8.2's balcony camera. I drew
+  the line on the class line (y 0), where S1.2's sits and where the kit's demo put it. Keep that, or move the camera so
+  her slot is in frame?
+- **A11.** S9.6: the kit's status page is a full-frame composition, so as the overlay column has it, the page covers the
+  whole shot and hides the booth. Should the page be the laptop's screen in the picture, with the full frame only for
+  part of the shot, or the whole shot as now?
+- **A12.** S9.8 and S9.9 are camera-real dark: S9.8 nearly black even at +3.3, S9.9 black until the phone. For the
+  gate, open them up further, or keep the darkness the cut list asks for ("in the dark", "Darkness")?
+- **A13.** The hall's own people in 2026 are not clones: two seated at tables (figs 31, 46) and one standing at the
+  mezzanine rail (fig 41). Should they become clones too ("the crowd clones itself"), or stay as the hall's own?
+- **A14.** S8.3a's watchers are all fig 36, the lead's face, Partner 5's. With follow_face "own" on the floor, the follows
+  have fig 25's face. Should the rail be one face, as now, or the two builds mixed?
+- **A15.** "SUGAR on 3": the cut's first frame shows the paused 2.8 for one frame (the plan's grid puts beat 76 0.08 frames
+  after it). Leave it, or start S4.2's segment a hair early (b0 75.99)?

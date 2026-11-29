@@ -8,10 +8,11 @@ import {AbsoluteFill, Composition, interpolate, Sequence, useCurrentFrame} from 
 import {FPS, H, W} from '../config';
 import {clamp, Frame, useJson} from '../components/Common';
 import {Rec, YearStamp} from '../components/Camcorder';
-import {Counts, Rotate, Stat} from '../components/Floor';
+import {Caption, Counts, LowerThird, Rotate, Stat} from '../components/Floor';
 import {Banner} from '../components/Prompts';
 import {OpeningCard} from '../components/Cards';
 import {SlotLine} from '../components/SlotLine';
+import {StatusPage} from '../components/StatusPage';
 import {M, T} from '../theme';
 
 type V = [number, number];
@@ -76,7 +77,8 @@ type Layer = {kind: string; from: number; frames: number; props?: Record<string,
 type SliceProps = {frames: number; layers: Layer[]};
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const KIT: Record<string, React.FC<any>> = {OpeningCard, YearStamp, SlotLine, Rec, Stat, Rotate, Counts, Banner, TapeArrow, PauseGlyph};
+const KIT: Record<string, React.FC<any>> = {OpeningCard, YearStamp, SlotLine, Rec, Stat, Rotate, Counts, Banner, TapeArrow, PauseGlyph,
+  LowerThird, Caption, StatusPage};
 
 export const Slice: React.FC<SliceProps> = ({layers}) => (
   <AbsoluteFill>

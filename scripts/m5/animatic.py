@@ -160,7 +160,7 @@ def cmd_poses(a):
 
 
 def cmd_render(a):
-    shots = slice_shots(a.slice, a.shots)
+    shots = [s for s in slice_shots(a.slice, a.shots) if not A["placeholders"].get(s, {}).get("card")]
     jobs = []
     for s in shots:
         argv = ["--what", "shot", "--shot", s]
@@ -246,8 +246,25 @@ def cmd_tracks(a):
     LY = WORLD["class_line"]["follow_start_lane_y"]
     HALF = WORLD["class_line"]["slot_half_length"]
     HW = 0.02
-    st = SHOTS["shots"]["S1.2"]
-    Z = cam_npz("S1.2")
+    rep["slot_S1.2"] = slot_track("S1.2", LY, HALF, HW)
+    # S8.2: her slot by then (lane 1 after two rotations, the main couple as placed): her pelvis's mean y over the shot
+    Zc = np.load(ROOT / "renders/m3/dance/clones/joints.npz")
+    st8 = SHOTS["shots"]["S8.2"]
+    sel = [i for i, f in enumerate(Zc["frames"]) if st8["start_frame"] <= f < st8["end_frame"]]
+    K8 = Zc["kp_follow3"][sel]
+    LY8 = float(((K8[:, 8, 1] + K8[:, 11, 1]) / 2).mean())
+    her = slot_track("S8.2", LY8, HALF, HW)
+    # (her slot by then falls below S8.2's frame: the line is drawn on the class line, as S1.2's and the kit's demo; A-question)
+    rep["slot_S8.2"] = dict(slot_track("S8.2", LY, HALF, HW), class_line_y=LY, her_lane_y=round(LY8, 3), her_lane_px=[her["a"], her["b"]])
+    # S4.1: the arrow, on the frozen frame: from her (her sternum) through the joined hands toward Lead 2's chest
+    arrow_track(rep)
+    print(json.dumps(rep, indent=1))
+
+
+def slot_track(shot, LY, HALF, HW):
+    import numpy as np
+    st = SHOTS["shots"][shot]
+    Z = cam_npz(shot)
     fr = [int(x) for x in Z["frames"]]
     frames = []
     for f in range(st["start_frame"], st["end_frame"]):
@@ -262,9 +279,12 @@ def cmd_tracks(a):
         wb = 2 * abs(float((px[3] - b_) @ n))
         frames.append({"a": [round(float(a_[0]), 2), round(float(a_[1]), 2)], "b": [round(float(b_[0]), 2), round(float(b_[1]), 2)],
                        "wa": round(wa, 2), "wb": round(wb, 2), **({} if (z > 0).all() else {"on": 0})})
-    (PUB / "slot_S1.2.json").write_text(json.dumps({"_doc": "S1.2's slot line from the shot's own camera (renders/m5/cameras/S1.2/camera.npz): the Follow's lane (config/world.json class_line) end to end on the floor, 4 cm wide, 1920x1080 px (scripts/m5/animatic.py tracks; the kit's slot_format)", "shot": "S1.2", "width": W1, "height": H1, "line_half_width_m": HW, "frames": frames}, separators=(",", ":")))
-    rep["slot_S1.2"] = {"frames": len(frames), "a": frames[0]["a"], "b": frames[0]["b"]}
-    # S4.1: the arrow, on the frozen frame: from her (her sternum) through the joined hands toward Lead 2's chest
+    (PUB / f"slot_{shot}.json").write_text(json.dumps({"_doc": f"{shot}'s slot line from the shot's own camera (renders/m5/cameras/{shot}/camera.npz): the Follow's lane (config/world.json class_line) end to end on the floor, 4 cm wide, 1920x1080 px (scripts/m5/animatic.py tracks; the kit's slot_format)", "shot": shot, "width": W1, "height": H1, "line_half_width_m": HW, "frames": frames}, separators=(",", ":")))
+    return {"frames": len(frames), "a": frames[0]["a"], "b": frames[0]["b"], "hidden_frames": sum(1 for x in frames if x.get("on") == 0)}
+
+
+def arrow_track(rep):
+    import numpy as np
     f_p, rf_p, M, lens, sw = pause_info()
     her = joints_at("follow3", rf_p)
     him = joints_at("lead2", rf_p)
@@ -290,7 +310,6 @@ def cmd_tracks(a):
              "reel_t": reel["start"]}
     (PUB / "arrow_S4.1.json").write_text(json.dumps(arrow, indent=1))
     rep["arrow_S4.1"] = {k: arrow[k] for k in ("points", "through_hands", "at", "pause_song_frame", "rig_frame", "joined")}
-    print(json.dumps(rep, indent=1))
 
 
 # ---------------------------------------------------------------- overlays (the kit, in song time)
@@ -343,6 +362,17 @@ def cue_layers(name):
         layers.append(L("TapeArrow", "S4.1", {"src": "data/animatic/arrow_S4.1.json"}))
     if "S4.6" in want:
         layers.append(L("Banner", "S4.6", {"at": mark("S4.6")}))
+    # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
+    if "S8.2" in want:
+        layers.append(L("SlotLine", "S8.2", {"src": "data/animatic/slot_S8.2.json"}))
+    if "S8.3" in want:
+        layers.append(L("LowerThird", "S8.3", {"text": "Partner 5: the one writing this song", "at": mark("S8.3")}))
+    if "S9.1" in want:
+        layers.append(L("Caption", "S9.1", {"text": "Mar 2026: first social media addiction verdict", "at": mark("S9.1")}))
+    if "S9.3" in want:
+        layers.append(L("Caption", "S9.3", {"text": "Nov 3: data center measures", "at": mark("S9.3")}))
+    if "S9.6" in want:
+        layers.append(L("StatusPage", "S9.6", {}))
     for l_ in layers:
         l_["from"] -= lo
     return {"frames": hi - lo + 1, "layers": layers}
@@ -449,12 +479,15 @@ def cmd_edit(a):
         f0, f1 = shot_range(s)
         fd = OUT / s / "frames"
         blk = A["s1_1"]["black_until"] if s == "S1.1" else -1
+        card = A["placeholders"].get(s, {}).get("card")
+        if card:
+            blk = f1 + 1                      # (a card: no picture yet, the label on dark grey)
         have = [f for f in range(f0, f1 + 1) if (fd / f"{f:04d}.png").exists() or f < blk]
         if len(have) != f1 - f0 + 1:
             print(f"{s}: {len(have)} of {f1 - f0 + 1} frames; skipped")
             continue
         ed = OUT / s / "frames_edit"
-        ed.mkdir(exist_ok=True)
+        ed.mkdir(parents=True, exist_ok=True)
         lab, ph = label_text(s)
         rng = np.random.default_rng(seed + A["slices"][a.slice]["shots"].index(s))
         base = [(rng.random() * A["size"][1], rng.uniform(1.5, 4.0), int(rng.integers(V["band_h"][0], V["band_h"][1])))
@@ -463,7 +496,7 @@ def cmd_edit(a):
         frozen = {fr: fz for fr, _, fz in sj.get("time_map", [])}
         for i, f in enumerate(range(f0, f1 + 1)):
             if f < blk:
-                im = Image.new("RGB", tuple(A["size"]), (0, 0, 0))     # S1.1's black under the card
+                im = Image.new("RGB", tuple(A["size"]), (20, 20, 22) if card else (0, 0, 0))  # S1.1's black; a card's grey
             else:
                 im = Image.open(fd / f"{f:04d}.png").convert("RGB")
             if s == A["tape"]["pause"]["shot"] and frozen.get(f):
@@ -479,8 +512,9 @@ def cmd_edit(a):
                 if ph:
                     tw = d.textlength(ph, font=fontb)
                     x = (im.width - tw) / 2
-                    d.rectangle([x - 10, 28, x + tw + 10, 56], fill=(0, 0, 0))
-                    d.text((x, 31), ph, font=fontb, fill=(230, 200, 60))
+                    y = im.height / 2 - 14 if card else 28
+                    d.rectangle([x - 10, y, x + tw + 10, y + 28], fill=(0, 0, 0))
+                    d.text((x, y + 3), ph, font=fontb, fill=(230, 200, 60))
             im.save(ed / f"{i:04d}.png", compress_level=1)
         mp4 = OUT / s / f"{s}.mp4"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(ed / "%04d.png"),
@@ -557,8 +591,8 @@ def cmd_sheet(a):
     for i, s in enumerate(shots):
         f0, f1 = shot_range(s)
         fm = (f0 + f1) // 2
-        if s == "S1.1":
-            fm = f1 - 10                                  # (the door open, not the black)
+        if s in A.get("sheet_frames", {}):
+            fm = A["sheet_frames"][s]                     # (S1.1: the door open, not the black; S9.9: the phone lit)
         p = OUT / s / "frames_edit" / f"{fm - f0:04d}.png"
         if not p.exists():
             p = OUT / s / "frames" / f"{fm:04d}.png"
@@ -610,6 +644,10 @@ def cmd_check(a):
         f0, f1 = shot_range(s)
         sj_p = OUT / s / "shot.json"
         r = {"shot": s, "frames": f"{f0}-{f1}", "status": C["status"]}
+        if A["placeholders"].get(s, {}).get("card"):
+            r["state"] = "a card: " + A["placeholders"][s]["label"]
+            rows.append(r)
+            continue
         if not sj_p.exists():
             r["state"] = "not rendered"
             rows.append(r)
@@ -628,26 +666,43 @@ def cmd_check(a):
         cleared = set(C.get("crowd_cleared_for_crew") or [])
         dressed = set(sj["crowd"]["dressed"])
         class_hidden = set(sj.get("class_hidden", []))
-        class_names = set(sj["class_people"])
-        r["camera"] = ("ok" if dev_ok and lens_ok else "FAIL") + f" ({len(cc)} frames, max dev {max(devs.values()) if devs else 'n/a'}"
+        class_names = set(sj.get("class_people", {}))
+        rx = sj.get("camera_reindexed")
+        if rx:
+            r["camera"] = ("ok" if lens_ok else "FAIL") + f" (the plan's path re-indexed by the new tape's rig time, rig {rx['from_rig']} -> {rx['to_rig']}: {max(devs.values()):.4f} m off the plan's frame-for-frame matrix"
+        else:
+            r["camera"] = ("ok" if dev_ok and lens_ok else "FAIL") + f" ({len(cc)} frames, max dev {max(devs.values()) if devs else 'n/a'}"
         r["camera"] += f", frozen {frozen})" if frozen else ")"
         miss_h = sorted((hidden & class_names) - class_hidden)
         leak = sorted(dressed & (hidden | cleared))
+        CLn = sj.get("clones")
+        if isinstance(CLn, dict):
+            # the clone floor: a hidden name is a slot's instance left out (or a solved dancer hidden)
+            miss_h = sorted(hidden - set(CLn["hidden_slots"]) - class_hidden)
         r["hidden_absent"] = "ok" if not miss_h and not leak else f"FAIL {miss_h + leak}"
         r["hidden_n"] = f"{len(hidden & class_names)} class + {len(hidden - class_names)} crowd hidden, {len(cleared)} cleared"
         # 2. the Follow
-        fp = sj["class_people"].get("follow3", {})
-        r["follow"] = "ok fig 17" if fp.get("fig") == 17 and fp.get("donor") is None and "follow3" not in class_hidden else \
+        fp = sj.get("class_people", {}).get("follow3", {})
+        if not sj.get("class_people"):
+            r["follow"] = "n/a (no floor in the shot)"
+        elif False:
+            pass
+        if sj.get("class_people"):
+            r["follow"] = "ok fig 17" if fp.get("fig") == 17 and fp.get("donor") is None and "follow3" not in class_hidden else \
             ("hidden by plan" if "follow3" in class_hidden else f"FAIL {fp}")
         # 3. banned figures
         figs = set()
-        for n, p in sj["class_people"].items():
+        for n, p in sj.get("class_people", {}).items():
             if n in class_hidden:
                 continue
             figs.add(p["donor"] if p["donor"] is not None else p["fig"])
         figs |= {CC[n]["fig"] for n in dressed}
         figs |= {p["fig"] for p in sj.get("perimeter", [])}
         figs |= {int(k) for k in sj.get("figures_in_scene", {})}
+        fis = sj.get("figures_in_scene", {})
+        if fis.get("2") and all(n.startswith("fig_02_seated_phone") for n in fis["2"]) and sj["year"] in ("2025", "2026"):
+            figs.discard(2)          # (fig 2 is the silhouette in the window across the street, ballroom.py's apartment: allowed)
+            r["fig2"] = "the window across the street only"
         bad = sorted((figs & BANNED) | (figs & HALL_BANNED))
         r["banned"] = "ok" if not bad else f"FAIL {bad}"
         r["figs_n"] = len(figs)
@@ -656,7 +711,10 @@ def cmd_check(a):
         dk = sj.get("dark_in_frame", {})
         seen = {k: len(v) for k, v in dk.items()}
         need = plan.get("pass") is True and not plan.get("exempt")
-        if C["status"] == "paper":
+        if sj.get("clones") is not None:
+            r["dark"] = "exempt: the clone floor (" + ("no floor in frame" if not isinstance(sj["clones"], dict) else
+                                                       f"{sj['clones']['instances']} instances") + ")"
+        elif C["status"] == "paper":
             r["dark"] = "paper: " + (C.get("dark_rule") or "")
         else:
             okd = all(n > 0 for n in seen.values()) if seen else False
@@ -730,8 +788,12 @@ def cmd_check(a):
             wf = round(t_["song_t"] * FPS)
             if wf in tm:
                 rb = beat_at(tm[wf][0] / FPS)
+                cf = l_["from"] + lo + t_["at"]
+                rc = beat_at(tm[cf][0] / FPS) if cf in tm else None
                 cards.append({"card": t_["text"], "word": t_["word"], "song_frame": f"{wf} ({tm[wf][1]})",
-                              "rig_beat_shown": round(rb, 2), "danced_count": round((rb - 72) % 8 + 1, 2)})
+                              "rig_beat_shown": round(rb, 2), "danced_count": round((rb - 72) % 8 + 1, 2),
+                              "card_frame": cf, "count_at_card": round((rc - 72) % 8 + 1, 2) if rc is not None else None,
+                              "count_next_frame": round((beat_at(tm[cf + 1][0] / FPS) - 72) % 8 + 1, 2) if cf + 1 in tm else None})
     res["cards_through_tape"] = cards
     # 7. nothing captioned that is only hinted
     texts = []
@@ -787,9 +849,11 @@ def cmd_check(a):
     md += ["", "| Overlay | Song frame | Beat | On | Off (frames) |", "| --- | --- | --- | --- | --- |"]
     for c in cue:
         md.append(f"| {c['overlay']} | {c['song_frame']} | {c['beat']} | {c['on']} | {c['off_frames']} |")
-    md += ["", "| Card | Word | Song frame | Rig beat shown | Danced count |", "| --- | --- | --- | --- | --- |"]
+    md += ["", "| Card | Word | Song frame | Rig beat shown | Danced count at the word | Card on at | Count then | Next frame |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for c in cards:
-        md.append(f"| {c['card']} | {c['word']} | {c['song_frame']} | {c['rig_beat_shown']} | {c['danced_count']} |")
+        md.append(f"| {c['card']} | {c['word']} | {c['song_frame']} | {c['rig_beat_shown']} | {c['danced_count']} | {c['card_frame']} | "
+                  f"{c['count_at_card']} | {c['count_next_frame']} |")
     (OUT / f"checks_{a.slice}.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     print(json.dumps({k: res[k] for k in ("crowd_tints", "perimeter_sets", "captions")}, indent=1))

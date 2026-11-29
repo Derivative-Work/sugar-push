@@ -2348,3 +2348,16 @@ Production log 88.
   - slice 3, S8.1–S9.9, the clone floor and the freeze, which round 33 doesn't touch: the clone builds dressed (figs
     36 and 25 as decisions 68's donors), S8.3a's rail watchers as still clones (decisions 88, C24), the year 2026.
   Slice 2 (S5–S7) and slice 4 (S10–S12) wait for round 33 and the camera plan's next pass.
+
+## 97. 2026-11-29 — The animatic's slice 3 taken; the status page on the laptop, the hall's people cloned, the watchers looking down; the window across the street checked lit (agent, from production log 89; for M5)
+
+Production log 89.
+- **Slice 3 is taken:** S8.1–S9.9 on the clone floor and the freeze, cut to the draft. S4.2's re-render is taken too.
+- **A10:** the slot line drawn on the class line is accepted for the animatic.
+- **A11:** S9.6's status page goes on the DJ laptop's screen, lighting the booth green, not over the whole frame.
+- **A12:** S9.8's fused hands read faintly, in a sliver of light. S9.9 stays dark until her phone.
+- **A13:** from S8.1 the hall's own people are clones too.
+- **A14:** the watchers keep the one face and tilt their heads to look down at the floor.
+- **A15:** each shot's frames take that shot's tape segment, so S4.2's first frame plays.
+- **The window across the street** (a guardrail: lit to the end) is checked in every slice. Wherever the apartment
+  window is in frame from S7.4 on, it is lit.

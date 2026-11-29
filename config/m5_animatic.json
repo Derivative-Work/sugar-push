@@ -1,13 +1,30 @@
 {
  "_doc": "M5 stage 3, the Blender animatic (decisions 68 stage 3): every shot camera-real in Blender at 540p, cut to the draft audio with the overlays, no generation. Read by blender/m5_animatic.py (the shots' set-up and renders), scripts/m5/animatic.py (the driver: the rig pin, the crowd's poses, the render queue, the tracks for the overlays, the edit, the sheet and the checks) and remotion/src/animatic/ (the slice's overlay layer). Slices run on the same pipeline: add a slice's shots here.",
  "rig_pin": {
-  "commit": "955e3e9",
-  "files": ["blender/dance.py", "blender/dance_steps.py", "config/dance.json"],
+  "commit": "37a54e3",
+  "_commit": "slice 1 was rendered on 955e3e9 (round 31; its S4.2 re-render on 37a54e3); 37a54e3 is round 32, the rig finished for the animatic (decisions 95, 96)",
+  "files": [
+   "blender/dance.py",
+   "blender/dance_steps.py",
+   "blender/dance_body.py",
+   "blender/dance_crowd.py",
+   "blender/dance_clones.py",
+   "blender/dance_scenes.py",
+   "config/dance.json",
+   "config/crowd_rig.json",
+   "config/clone_rig.json",
+   "config/clone_rig_D.json",
+   "config/box_rig.json",
+   "config/scenes_rig.json"
+  ],
   "dir": "scratch/m5_animatic/pinroot",
   "_what": "the accepted rig (round 31 as committed; dance.py, dance_steps.py and dance.json last changed at round 30, 96f411b) pinned while round 32 edits the working copies: these files from the commit into dir/<path>, every other top-level entry of the repo symlinked into dir (so the pinned modules' ROOT is dir, their footwork caches hit cache/dance_plan/ as committed, and the rest of config/ is the working one). blender/m5_animatic.py imports dance and dance_steps from dir/blender before anything else. M5_PIN=scratch (blender/m5_crowd.py) is the precedent"
  },
  "out": "renders/m5/animatic",
- "size": [960, 540],
+ "size": [
+  960,
+  540
+ ],
  "fps": 30,
  "samples": 12,
  "_samples": "Eevee TAA samples; the test frame's timing and look decide (production log: s/frame)",
@@ -24,17 +41,98 @@
  "focus": {
   "_doc": "who the depth of field holds, per shot: the main couple's follow (the Follow) unless the shot names someone else; 'target' focuses at the camera's aim point (shots with no dancer as subject)",
   "default": "follow",
-  "shots": {"S1.1": "target", "S1.3": "target", "S1.4": "target", "S2.6": "target", "S3.2a": "lead"}
+  "shots": {
+   "S1.1": "target",
+   "S1.3": "target",
+   "S1.4": "target",
+   "S2.6": "target",
+   "S3.2a": "lead"
+  }
  },
  "class_start_frame": 322,
  "_class_start_frame": "the rig's first frame (beat 16): before it the class holds its start pose (the camera plan's rig_frames) while the crowd dances on the song's clock",
  "spans": {
   "_doc": "the class's accepted spans (config/dance.json spans, frames from renders/m5/cameras inputs): a shot's class solve starts at its span's start, so its poses are the accepted ones (blender/m4_shots.py's rule); the crowd's poses are solved over the same windows (blender/m5_crowd_poses.py), so they match renders/m5/crowd_solved/<span> to the bit. 'intro' is the crowd alone before the class starts (S1.1-S1.3)",
-  "intro": {"beats": [0, 16], "frames": [0, 321], "class": null},
-  "verse1": {"beats": [16, 54], "frames": [322, 1077], "class": ["5.1", "14.3"]},
-  "rotation1": {"beats": [54, 72], "frames": [1078, 1435], "class": ["14.3", "19.1"]},
-  "chorus1": {"beats": [72, 96], "frames": [1436, 1915], "class": ["19.1", "25.1"]},
-  "chorus1_tail": {"beats": [96, 120], "frames": [1916, 2396], "class": ["25.1", "31.1"]}
+  "intro": {
+   "beats": [
+    0,
+    16
+   ],
+   "frames": [
+    0,
+    321
+   ],
+   "class": null
+  },
+  "verse1": {
+   "beats": [
+    16,
+    54
+   ],
+   "frames": [
+    322,
+    1077
+   ],
+   "class": [
+    "5.1",
+    "14.3"
+   ]
+  },
+  "rotation1": {
+   "beats": [
+    54,
+    72
+   ],
+   "frames": [
+    1078,
+    1435
+   ],
+   "class": [
+    "14.3",
+    "19.1"
+   ]
+  },
+  "chorus1": {
+   "beats": [
+    72,
+    96
+   ],
+   "frames": [
+    1436,
+    1915
+   ],
+   "class": [
+    "19.1",
+    "25.1"
+   ]
+  },
+  "chorus1_tail": {
+   "beats": [
+    96,
+    120
+   ],
+   "frames": [
+    1916,
+    2396
+   ],
+   "class": [
+    "25.1",
+    "31.1"
+   ]
+  },
+  "clones": {
+   "beats": [
+    223,
+    288
+   ],
+   "frames": [
+    4467,
+    5781
+   ],
+   "class": null,
+   "kind": "clones",
+   "_what": "the clone floor (round 30) and its freeze held from 266.5 (frame 5346) to 288: one window, the clone floor's own solve (blender/dance_clones.py), no crowd poses"
+  }
  },
  "crowd_groups": 8,
  "cull_margin": 0.12,
@@ -42,43 +140,170 @@
  "slices": {
   "slice1": {
    "what": "verse 1 and chorus 1: S1.1 to the end of S4",
-   "shots": ["S1.1", "S1.2", "S1.3", "S1.4", "S2.1", "S2.2", "S2.3", "S2.4", "S2.5", "S2.6", "S2.7", "S2.8", "S3.1", "S3.2", "S3.2a", "S3.2b", "S4.1", "S4.2", "S4.3", "S4.4", "S4.5", "S4.6", "S4.6a", "S4.7", "S4.7a", "S4.7b", "S4.7c"],
-   "last": ["S4.7", "S4.7b"],
+   "shots": [
+    "S1.1",
+    "S1.2",
+    "S1.3",
+    "S1.4",
+    "S2.1",
+    "S2.2",
+    "S2.3",
+    "S2.4",
+    "S2.5",
+    "S2.6",
+    "S2.7",
+    "S2.8",
+    "S3.1",
+    "S3.2",
+    "S3.2a",
+    "S3.2b",
+    "S4.1",
+    "S4.2",
+    "S4.3",
+    "S4.4",
+    "S4.5",
+    "S4.6",
+    "S4.6a",
+    "S4.7",
+    "S4.7a",
+    "S4.7b",
+    "S4.7c"
+   ],
+   "last": [
+    "S4.7",
+    "S4.7b"
+   ],
    "_last": "decisions 92 C25: their cameras are being redone; rendered last, from config/m5_cameras.json as it stands then",
-   "frames": [0, 2396],
+   "frames": [
+    0,
+    2396
+   ],
    "out": "renders/m5/animatic/m5_animatic_slice1.mp4",
    "sheet": "review/m5_animatic_slice1.jpg"
+  },
+  "slice3": {
+   "what": "verse 4 and the breakdown: S8.1 to S9.9, the clone floor and the freeze",
+   "shots": [
+    "S8.1",
+    "S8.2",
+    "S8.3",
+    "S8.3a",
+    "S8.4",
+    "S9.1",
+    "S9.2",
+    "S9.3",
+    "S9.4",
+    "S9.5",
+    "S9.6",
+    "S9.7",
+    "S9.8",
+    "S9.9"
+   ],
+   "last": [],
+   "frames": [
+    4467,
+    5781
+   ],
+   "out": "renders/m5/animatic/m5_animatic_slice3.mp4",
+   "sheet": "review/m5_animatic_slice3.jpg"
   }
  },
  "s1_1": {
   "black_until": 104,
-  "door": [[104, 0.0], [163, 0.7]],
+  "door": [
+   [
+    104,
+    0.0
+   ],
+   [
+    163,
+    0.7
+   ]
+  ],
   "_what": "S1.1 (cut list: black; a door opens on a warm hall under string lights): black under the opening card (its fade-out ends at 144), the door opening from 104 to the camera plan's 0.7 at the shot's last frame, eased, the instructor's 'five' at 161 (shot_times marks); the agent's timing, for the human at the gate"
  },
  "camera_override": {
   "_doc": "a camera the decisions name for the animatic in place of config/m5_cameras.json's (static, loc/target/lens and the hidden class dancers from the search's chosen entry)",
-  "S4.7": {"from": "renders/m5/cameras/_whisper/chosen.json", "why": "decisions 93 C29: S4.7's 262 mm raised camera stands in for the animatic until round 33's lean and the camera plan's --whisper re-run"}
+  "S4.7": {
+   "from": "renders/m5/cameras/_whisper/chosen.json",
+   "why": "decisions 93 C29: S4.7's 262 mm raised camera stands in for the animatic until round 33's lean and the camera plan's --whisper re-run"
+  }
  },
  "placeholders": {
   "_doc": "paper shots (config/m5_cameras.json status paper) render from their stand-in cameras with what the hall has, marked PLACEHOLDER in the frame; the rig's round 32 gives the door scene and the acting inserts",
-  "S1.3": {"follow_at": "stand_in", "face": "coat_rack", "label": "PLACEHOLDER: the Follow hangs her coat (door scene to come, rig round 32)"},
-  "S2.6": {"label": "PLACEHOLDER: her fingertips on the fogged glass (acting insert to come)"}
+  "S1.3": {
+   "follow_at": "stand_in",
+   "face": "coat_rack",
+   "label": "PLACEHOLDER: the Follow hangs her coat (door scene to come, rig round 32)"
+  },
+  "S2.6": {
+   "label": "PLACEHOLDER: her fingertips on the fogged glass (acting insert to come)"
+  },
+  "S8.2": {
+   "label": "PLACEHOLDER: the floor warps (staged artifact, not the rig's)"
+  },
+  "S8.3": {
+   "label": "PLACEHOLDER: the leads' faces melt into each other (staged artifact, not the rig's)"
+  },
+  "S9.1": {
+   "people": false,
+   "label": "PLACEHOLDER: the hall from outside, rain on the windows (no rain yet)",
+   "camera": {
+    "loc": [
+     25.5,
+     -5.0,
+     2.0
+    ],
+    "target": [
+     10.4,
+     -1.0,
+     2.6
+    ],
+    "lens": 35
+   },
+   "_camera": "the paper stand-in (x 34) stands inside the building across the street (the facade at x 27), black: moved to the facade's front at the apartment's level, looking at the hall's +X windows"
+  },
+  "S9.3": {
+   "card": true,
+   "label": "PLACEHOLDER: a windowless building on the horizon (the exterior isn't built)"
+  },
+  "S9.4": {
+   "card": true,
+   "label": "PLACEHOLDER: the building's lights pulse with the bass (the exterior isn't built)"
+  },
+  "S9.6": {
+   "people": false,
+   "label": "PLACEHOLDER: the dark DJ booth lit by the laptop's green status page (the DJ isn't cast)"
+  },
+  "S9.8": {
+   "label": "PLACEHOLDER: fused hands (staged artifact, not the rig's)"
+  }
  },
  "tape": {
-  "_doc": "chorus 1's tape (config/m5_sequence.json tape; decisions 76): the picture of S4.1-S4.3 is rendered at the rig's frame the camera plan maps each song frame to (camera.npz rig_frames, from sequence_plan.rig_beat). During the pause the frame is frozen whole: the camera too, at the pause's first frame (a paused tape stops the camera's move as well), rendered once",
-  "pause": {"shot": "S4.1", "b0": 73.8, "b1": 76.0},
+  "_doc": "chorus 1's tape (config/m5_sequence.json tape; decisions 76, 96): the picture of S4.1-S4.3 is rendered at the rig's frame the tape maps each song frame to, computed here as scripts/m5/camera_plan.py rig_frame computes it (the rig's Grid, the tape's segments as config/m5_sequence.json has them now). Where that differs from the shot's camera.npz rig_frames (a plan made on an older tape), the camera is re-indexed by rig time: each frame takes the plan's matrix at the rig time it shows, interpolated, held past the path's end. During the pause the frame is frozen whole: the camera too, at the pause's first frame (a paused tape stops the camera's move as well), rendered once",
+  "pause": {
+   "shot": "S4.1",
+   "b0": 73.8,
+   "b1": 76.0
+  },
   "vhs": {
    "_what": "a consumer tape's pause, no brand marks or logos: the frozen frame with two drifting bands of tracking noise, a little line jitter and chroma bleed, a soft roll of the bottom lines, and the pause glyph in the camcorder's own dot-matrix face (top left); in for the pause only, cleared on the resume (S4.2's first frames keep a short settle)",
    "bands": 2,
-   "band_h": [10, 26],
+   "band_h": [
+    10,
+    26
+   ],
    "jitter_px": 1.2,
    "chroma_px": 2,
-   "noise": 0.10,
+   "noise": 0.1,
    "bottom_roll_px": 14,
    "settle_frames": 6,
    "glyph": true
   },
-  "slowed": {"shot": "S4.2", "speed": 0.55},
+  "slowed": {
+   "shot": "S4.2",
+   "speed": 0.55
+  },
   "arrow": {
    "_what": "on 'reel me in' (49.23-50.20 s), drawn from her toward Lead 2 along the joined hands, as his pull: projected through S4.1's frozen camera from the frozen frame's joints; drawn over the sung words, then held to the cut",
    "word": "reel",
@@ -93,5 +318,75 @@
   "audio": "audio/track/sugar-push-draft.wav",
   "burn_in": true,
   "_burn_in": "a small grey label bottom left per shot (shot, beats, year, PLACEHOLDER where it is one): the animatic's own working text, not an overlay of the film"
+ },
+ "clones": {
+  "_doc": "slice 3's clone floor (decisions 68, 86, 87, 96): the builds dressed by M4's transfer, figs 36 (leads, Partner 5's face) and 25 (follows) on the solve bodies 24 and 27; follow_face 'own': one face per role (decisions 68: two clone faces, one per role; config/m4_look.json staged.follow_face 'lead' was M4's single face). Lane 4's woman lead and the instructor wear the lead clone; the Follow is fig 17, herself",
+  "follow_face": "own",
+  "watchers": {
+   "S8.3a": {
+    "_what": "decisions 88 C24: still clone figures at the -X mezzanine rail, rows of the same face (fig 36, Partner 5's) looking down at the floor; two rows, 7 at the rail and 6 behind, along the stretch the shot frames",
+    "fig": 36,
+    "pose": "stand",
+    "z": 4.2,
+    "face_x": 0.0,
+    "rows": [
+     {
+      "x": -7.55,
+      "y": [
+       -6.0,
+       1.6
+      ],
+      "n": 7
+     },
+     {
+      "x": -8.25,
+      "y": [
+       -5.6,
+       1.2
+      ],
+      "n": 6
+     }
+    ]
+   }
+  }
+ },
+ "states": {
+  "_doc": "the hall's light state per shot (config/ballroom.json states; ballroom.apply_state): the lights cut as the floor freezes (S9.5, at the freeze's first frame), cut through S9.8, the break's darkness with her phone (S9.9); exposure: the state's board_exposure, the camera opened up for the dark",
+  "S9.5": {
+   "state": "lit",
+   "cut_at_freeze": "lights_cut"
+  },
+  "S9.6": {
+   "state": "lights_cut",
+   "exposure": 1.3
+  },
+  "S9.7": {
+   "state": "lights_cut",
+   "exposure": 1.3
+  },
+  "S9.8": {
+   "state": "lights_cut",
+   "exposure": 3.3,
+   "_exposure": "the board's 1.3 left the close on the frozen connection black at 96 mm; opened up 2 stops more so the hands read as shapes against the street's spill (the agent's choice, for the gate)"
+  },
+  "S9.9": {
+   "state": "dark_phone",
+   "exposure": 1.0,
+   "phone": true,
+   "phone_on_frame": 5700,
+   "_phone": "her phone lights at the M2 mark 'her phone buzzes' (event:phone_on, 190.0 s, S9.9's frame 85); darkness before it"
+  }
+ },
+ "clock": {
+  "_doc": "the wall clock's hands per shot (ballroom.set_clock), from the shot's first frame to its last: S8.2's undercurrent 'the clock at 4:00 a.m., hands drifting' (a hint, never captioned)",
+  "S8.2": {
+   "from": "4:00",
+   "to": "4:20"
+  }
+ },
+ "sheet_frames": {
+  "_doc": "the contact sheet's frame where the shot's middle doesn't show its picture",
+  "S1.1": 153,
+  "S9.9": 5750
  }
 }

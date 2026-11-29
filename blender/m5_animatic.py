@@ -126,6 +126,19 @@ def time_map(sid, C):
         cam = {"lens": float(Z["lens"]), "sensor_width": float(Z["sensor_width"]), "npz": Z}
         mats = {f: Z["matrix_world"][fr.index(f)] for f in range(f0, f1 + 1)}
         rig = {f: float(Z["rig_frames"][fr.index(f)]) for f in range(f0, f1 + 1)}
+        taped = {x["shot"] for x in _SEQ.get("tape", {}).get("segments", [])}
+        tape = {f: tape_rig_frame(f, sid) for f in range(f0, f1 + 1)} if sid in taped else rig
+        if any(abs(tape[f] - rig[f]) > 1e-3 for f in tape):
+            # the plan's camera was made on an older tape: re-indexed by the rig time each frame shows
+            rf_old = np.asarray(Z["rig_frames"], float)
+            M_old = [Matrix([list(r_) for r_ in m]) for m in Z["matrix_world"]]
+            for f in tape:
+                r = tape[f]
+                k = int(np.clip(np.searchsorted(rf_old, r) - 1, 0, len(rf_old) - 2))
+                u = float(np.clip((r - rf_old[k]) / max(1e-9, rf_old[k + 1] - rf_old[k]), 0.0, 1.0))
+                mats[f] = np.array(M_old[k].lerp(M_old[k + 1], u))
+            CAM_REINDEX[sid] = {"from_rig": [round(rig[f0], 3), round(rig[f1], 3)], "to_rig": [round(tape[f0], 3), round(tape[f1], 3)]}
+            rig = tape
     cs = AN["class_start_frame"]
     rows = []
     P = AN["tape"]["pause"]
@@ -144,6 +157,31 @@ def time_map(sid, C):
             frozen = True
         rows.append((f, t, M, frozen))
     return rows, cam, (f0, f1)
+
+
+CAM_REINDEX = {}
+_SEQ = json.loads((ROOT / "config" / "m5_sequence.json").read_text())
+_G = None
+
+
+def tape_rig_frame(f, sid):
+    """Song frame -> the rig's frame through chorus 1's tape, as scripts/m5/camera_plan.py rig_frame (its Grid, its
+    segments, the padding rule) with the tape as config/m5_sequence.json has it now."""
+    global _G
+    if _G is None:
+        _G = DS.Grid()
+    segs = _SEQ.get("tape", {}).get("segments", [])
+    if not segs or _SEQ["shots"].get(sid, {}).get("b", [999])[0] >= 90:
+        return float(f)
+    b = _G.beat_at(f / FPS)
+    s = next((x for x in segs if x["b0"] <= b < x["b1"]), None)
+    if s is None:
+        own = [x for x in segs if x["shot"] == sid]
+        if own and b >= own[-1]["b1"] and _SEQ["shots"][sid]["b"][1] <= own[-1]["b1"] + 1e-6:
+            s = own[-1]
+    if s is None:
+        return float(f)
+    return _G.time(s["rig"] + (b - s["b0"]) * s["speed"]) * FPS
 
 
 def project(M, lens, sw, size, P):
@@ -167,6 +205,130 @@ def in_frame(M, cam, size, P, margin):
     mx, my = W * margin, H * margin
     ok = front & (px[:, 0] >= -mx) & (px[:, 0] <= W + mx) & (px[:, 1] >= -my) & (px[:, 1] <= H + my)
     return ok
+
+
+def freeze_frame():
+    import dance_clones as DCL
+    return DCL.frame_of(DCL.CL["freeze"]["b"])
+
+
+def phone_points():
+    """S9.9's phone (ballroom.phone): at her hip, its glow toward her face, from the accepted freeze's first frame (the
+    main couple as placed)."""
+    Z = np.load(ROOT / "renders" / "m3" / "dance" / "freeze" / "joints.npz")
+    k = Z["kp_follow3"][0]
+    hip = (k[8] + k[11]) / 2
+    sh = (k[2] + k[5]) / 2
+    fwd = np.cross(k[2] - k[5], [0, 0, 1.0])
+    fwd = fwd / (np.linalg.norm(fwd) or 1.0)
+    face = k[0]
+    phone = hip + (sh - hip) * 0.35 + fwd * 0.12
+    return {"phone_at": [round(float(x), 3) for x in phone], "face_at": [round(float(x), 3) for x in face]}
+
+
+def setup_clones(sid, C, log, BR, STG):
+    """The clone floor (round 30, blender/dance_clones.py; decisions 86, 87): its solve over the exported span exactly
+    (223 to just past the freeze, contacts on, as dance_clones.solve), the main couple moved as placed, every dancer but the
+    Follow dressed in the clone builds by M4's transfer (m4_stage.stage_clones: lead fig 36, follow fig 25, one face per
+    role: decisions 68), the clone lead and the clone follow each instanced on every slot as dance_clones.render places
+    them (rotated about z, never mirrored), a slot's lead or follow left out where the shot hides it; S8.3a's watchers."""
+    import dance_clones as DCL
+    if hasattr(DCL, "set_whispers"):
+        DCL.set_whispers(D)
+    cfg = D.cfg_load()
+    CLc = DCL.CL
+    b0 = DCL.span_list()[0][1][0]
+    b1 = CLc["freeze"]["b"] + 0.25
+    t0 = time.time()
+    fl = DCL.CloneFloor(cfg, b0, b1)
+    fl.solve(checks=False, contacts=True)
+    SD_ = ROOT / CLc.get("solve_dir", "renders/m3/clones_solve")
+    pl = json.loads((SD_ / "place.json").read_text())
+    geo = json.loads((SD_ / "geometry.json").read_text())["geo"]
+    # the solve against the rig's own (joints_solved.npz), every frame, every solved dancer
+    Z = np.load(SD_ / "joints_solved.npz")
+    zf = [int(x) for x in Z["frames"]]
+    dev = {}
+    for nm in fl.kp:
+        if f"kp_{nm}" not in Z.files:
+            continue
+        both = [f for f in zf if fl.frames[0] <= f <= fl.frames[-1]]
+        A_ = np.asarray([fl.kp[nm][f - fl.frames[0]] for f in both])
+        B_ = Z[f"kp_{nm}"][[zf.index(f) for f in both]]
+        dev[nm] = round(float(np.abs(A_ - B_).max()), 6)
+    F = CLc["follow"]
+    for nm in (F["name"], F["lead_name"]):
+        fl.dancers[nm].rig.location = (pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0)
+    hidden = set(C.get("hidden") or [])
+    class_hidden = [n for n in hidden if n in fl.dancers]
+    ST = STG.ST
+    builds = CLc["builds"]
+    if (ST["lead_donor"], ST["follow_donor"]) != (builds["lead"]["donor"], builds["follow"]["donor"]):
+        raise SystemExit(f"the staged donors {ST['lead_donor']}/{ST['follow_donor']} aren't the clone builds' {builds}")
+    st = {"info": {"floor": fl}, "S": {"couple": [F["name"]]}, "hidden": class_hidden}
+    done = STG.stage_clones(st, follow_face=AN["clones"]["follow_face"])
+    for nm in class_hidden:
+        for o in fl.dancers[nm].coll.all_objects:
+            o.hide_render = True
+    # the clone couple, each role its own source collection, instanced on every slot
+    sc = bpy.context.scene
+    srcs = {}
+    for nm, role in (("clone_lead", "lead"), ("clone_follow", "follow")):
+        c_ = fl.dancers[nm].coll
+        fl.coll.children.unlink(c_)
+        src = bpy.data.collections.new(f"m5a_clone_{role}_src")
+        src.children.link(c_)
+        srcs[role] = src
+    sp_default = None
+    inst, skipped = 0, []
+    for t in DCL.targets(geo):
+        ang = t["angle"]
+        R = Matrix.Rotation(ang, 4, "Z")
+        if t.get("src_point") is not None:
+            sp = np.array(t["src_point"])
+        else:
+            if sp_default is None:
+                k = Z["kp_clone_follow"][0]
+                sp_default = np.array([(k[8, 0] + k[11, 0]) / 2, (k[8, 1] + k[11, 1]) / 2, 0.0])
+            sp = sp_default
+        dst = np.array(t["dst"])
+        c_, s_ = math.cos(ang), math.sin(ang)
+        tr_ = dst - np.array([c_ * sp[0] - s_ * sp[1], s_ * sp[0] + c_ * sp[1], 0.0])
+        for role in ("lead", "follow"):
+            if t[role] in hidden:
+                skipped.append(t[role])
+                continue
+            e = bpy.data.objects.new(f"m5a_inst_{t['slot']}_{role}", None)
+            e.instance_type = "COLLECTION"
+            e.instance_collection = srcs[role]
+            e.matrix_world = Matrix.Translation(tuple(tr_)) @ R
+            sc.collection.objects.link(e)
+            inst += 1
+    # S8.3a's watchers at the mezzanine rail (decisions 88 C24): still clone figures, rows of the same face
+    wat = []
+    Wc = AN["clones"].get("watchers", {}).get(sid)
+    if Wc:
+        nm_ = f"fig_{Wc['fig']:02d}_{Wc['pose']}"
+        lib = BR.K.load_people([nm_])
+        BR.K.into(BR.C["people"])
+        for ri, row in enumerate(Wc["rows"]):
+            for i in range(row["n"]):
+                y = row["y"][0] + (row["y"][1] - row["y"][0]) * (i / max(1, row["n"] - 1))
+                loc = (row["x"], y, Wc["z"])
+                BR.K.person(f"m5a_watch_{ri}_{i}", lib[nm_], loc, BR.K.facing(loc, (Wc["face_x"], y)))
+                wat.append([round(v, 2) for v in loc])
+        BR.K.into(None)
+    log["clones"] = {"span": [b0, b1], "solve_frames": [fl.frames[0], fl.frames[-1]], "freeze_frame": freeze_frame(),
+                     "vs_rig_solve_m": dev, "main_moved_m": pl["main_moved_m"], "dressed": done,
+                     "instances": inst, "hidden_slots": skipped, "watchers": {"fig": Wc["fig"], "n": len(wat)} if Wc else None,
+                     "follow_face": AN["clones"]["follow_face"], "solve_s": round(time.time() - t0, 1)}
+    log["class_hidden"] = class_hidden
+    log["class_people"] = {n: {"fig": d.track.person, "donor": None if n == F["name"] else
+                               (builds["follow"]["donor"] if d.track.role == "follow" else builds["lead"]["donor"]),
+                               "label": n} for n, d in fl.dancers.items()}
+    log["class_vs_accepted_joints"] = {"span": "clones (the rig's solve)", "frames": len(fl.frames),
+                                       "max_abs_m": max(dev.values()) if dev else None}
+    return fl, class_hidden
 
 
 def scale_people():
@@ -246,8 +408,15 @@ def do_shot(a):
         ch = json.loads((ROOT / OV["from"]).read_text())[sid]["chosen"]
         C = dict(C, _override={"loc": ch["loc"], "target": ch["target"], "lens": ch["lens"]},
                  hidden=list(ch.get("class_hidden", [])), crowd_cleared_for_crew=list(ch.get("cleared", [])))
+    PHc = (AN["placeholders"].get(sid) or {}).get("camera")
+    if PHc:                 # (a paper shot's stand-in moved where the plan's can't see: config placeholders)
+        C = dict(C, stand_in_camera=PHc)
     paper = C["status"] == "paper"
     rows, cam, (f0, f1) = time_map(sid, C)
+    W0 = AN["spans"][window_of(int(rows[0][1]))]
+    if W0.get("kind") == "clones":
+        fz = freeze_frame()          # from the freeze's first frame every joint is that frame's (round 30)
+        rows = [(f, min(t, float(fz)), M, fr) for (f, t, M, fr) in rows]
     blk = AN["s1_1"]["black_until"] if sid == "S1.1" else -1
     ts = [r[1] for r in rows if r[0] >= blk]
     t_lo, t_hi = min(ts), max(ts)
@@ -258,7 +427,7 @@ def do_shot(a):
     sd = OUT / sid
     (sd / "frames").mkdir(parents=True, exist_ok=True)
     log = {"shot": sid, "status": C["status"], "year": C["year"], "frames": [f0, f1], "window": win,
-           "camera_override": dict(OV, **C["_override"]) if OV else None,
+           "camera_override": dict(OV, **C["_override"]) if OV else None, "camera_reindexed": CAM_REINDEX.get(sid),
            "scene_time": [round(t_lo, 3), round(t_hi, 3)], "framing": C.get("framing")}
     pid_dir = OUT / "logs" / "pids"
     pid_dir.mkdir(parents=True, exist_ok=True)
@@ -283,191 +452,215 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     door0 = 0.0
     if sid == "S1.1":
         door0 = AN["s1_1"]["door"][0][1]
-    info_b = BR.build(year=year, state="lit", into_current=False, people=True, door_open=door0)
+    ST_ = AN.get("states", {}).get(sid, {})
+    kw = {}
+    if ST_.get("phone"):
+        kw = phone_points()
+    info_b = BR.build(year=year, state=ST_.get("state", "lit"), into_current=False, people=True, door_open=door0, **kw)
+    log["state"] = dict(ST_, **({"phone_at": kw} if kw else {}))
     sc = bpy.context.scene
     sc.render.fps = FPS
     t1 = time.time()
-    # ---- the class
-    cs = AN["class_start_frame"]
-    # the accepted span exactly, start and end: the footwork plan's horizon is the span's end (+4 beats), and a solve
-    # ending elsewhere settles the footwork differently (up to 18 cm off the accepted joints near a span's end); before
-    # the class starts (the intro window) it holds verse 1's first frame
-    span = tuple(W["class"] if W["class"] is not None else AN["spans"]["verse1"]["class"])
-    info = D.add_dancers(span=span, lanes=None, into_current=True, checks=False, contacts=True)
-    fl = info["floor"]
-    hidden = list(C.get("hidden") or [])
-    cleared = list(C.get("crowd_cleared_for_crew") or [])
-    class_hidden = [n for n in hidden if n in fl.dancers]
-    cast_done = STG.stage_cast(fl, M5CAST, hidden=class_hidden)
-    for name in class_hidden:
-        coll = bpy.data.collections[info["people"][name]["collection"]]
-        coll.hide_render = True
-        for o in coll.all_objects:
-            o.hide_render = True
-    # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
-    jname = win if W["class"] is not None else "verse1"
-    J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
-    jf = [int(x) for x in J["frames"]]
-    want = sorted({min(max(int(round(r[1])), cs), info["frames"][1]) for r in rows})
-    want = [f for f in want if f in jf and info["frames"][0] <= f <= info["frames"][1]]
-    dev = 0.0
-    for name in fl.dancers:
-        kp = info["keypoints"][name]
-        for f in want:
-            dev = max(dev, float(np.abs(np.asarray(kp[f - info["frames"][0]]) - J[f"kp_{name}"][jf.index(f)]).max()))
-    log["class_vs_accepted_joints"] = {"span": jname, "frames": len(want), "max_abs_m": round(dev, 6)}
-    log["class_span"] = list(span)
-    log["class_solve_frames"] = list(info["frames"])
-    log["class_hidden"] = class_hidden
-    log["class_cast"] = {k: v for k, v in cast_done.items()}
-    log["class_people"] = {n: {"fig": p["person"], "donor": (M5CAST["dancers"].get(n) or {}).get("donor"),
-                               "label": p["label"]} for n, p in info["people"].items()}
-    t2 = time.time()
-    # ---- placeholders (paper shots)
-    PH = AN["placeholders"].get(sid)
-    if PH and PH.get("follow_at") == "stand_in":
-        fol = fl.dancers["follow3"]
-        sc.frame_set(cs)
-        bpy.context.view_layer.update()
-        hips = fol.rig.matrix_world @ fol.rig.pose.bones["mixamorig:Hips"].head
-        to = Vector(C["stand_in"]["follow3"] + [0.0])
-        rack = BR.OBJ.get("coat_rack")
-        face = (rack.matrix_world.translation if rack is not None else Vector(C["stand_in_camera"]["target"]))
-        # her start pose faces her lead (+Y or -Y); turn her about her hips to face the rack
-        fwd = fol.rig.matrix_world.to_3x3() @ (fol.rig.pose.bones["mixamorig:Hips"].matrix.to_3x3() @ Vector((0, 0, 1)))
-        a0 = math.atan2(fwd.y, fwd.x)
-        a1 = math.atan2(face.y - to.y, face.x - to.x)
-        R = Matrix.Rotation(a1 - a0, 4, "Z")
-        Tm = Matrix.Translation(Vector((to.x, to.y, 0))) @ R @ Matrix.Translation(-Vector((hips.x, hips.y, 0)))
-        fol.rig.matrix_world = Tm @ fol.rig.matrix_world
-        log["placeholder"] = {"follow3_moved_to": list(to)[:2], "facing": [round(face.x, 2), round(face.y, 2)]}
-    # ---- the crowd
-    poses = {}
-    pj = sorted((OUT / "poses").glob(f"{win}_g*.json"))
-    if len(pj) != AN["crowd_groups"]:
-        raise SystemExit(f"{sid}: {len(pj)} pose groups for window {win}, want {AN['crowd_groups']}")
-    vs_export = {}
-    for jf in pj:
-        meta = json.loads(jf.read_text())
-        Zp = np.load(jf.with_suffix(".npz"))
-        vs_export[jf.stem] = meta.get("vs_rig_export")
-        for n, m in meta["dancers"].items():
-            poses[n] = {"frames": np.asarray(Zp["frames"], int), "q": Zp[f"q_{n}"], "l": Zp[f"l_{n}"], "s": Zp[f"s_{n}"],
-                        "kp": Zp[f"kp_{n}"] if f"kp_{n}" in Zp.files else None, **m}
-    log["poses_vs_rig_export"] = vs_export
-    pf = poses[next(iter(poses))]["frames"]
-    fr_lo, fr_hi = max(int(math.floor(t_lo)), int(pf[0])), min(int(math.ceil(t_hi)), int(pf[-1]))
-    fi = np.arange(fr_lo, fr_hi + 1)
-    rows_all = CC["dancers"]
-    present = [n for n in sorted(rows_all) if n in poses and poses[n]["frames"][0] <= fr_lo and poses[n]["frames"][-1] >= fr_hi]
-    rows_r = [r for r in rows if r[0] >= blk]
-    absent = sorted(set(rows_all) - set(present))
-    size = tuple(AN["size"])
-    keep, culled = [], []
-    for n in present:
-        if n in hidden or n in cleared:
-            continue
-        P_ = poses[n]
-        if P_["kp"] is None:
-            keep.append(n)
-            continue
-        k_ = np.clip(np.searchsorted(P_["frames"], [int(round(r[1])) for r in rows_r]), 0, len(P_["frames"]) - 1)
-        seen = False
-        for (f, t, M, _), k in zip(rows_r, k_):
-            pts = np.asarray(P_["kp"][k][:18], float)
-            if in_frame(M, cam, size, pts, AN["cull_margin"]).any():
-                seen = True
-                break
-        (keep if seen else culled).append(n)
-    log["crowd"] = {"present": len(present), "absent_in_window": absent, "hidden": sorted(set(hidden) & set(present)),
-                    "cleared": sorted(set(cleared) & set(present)), "culled": culled, "dressed": keep}
-    parent = bpy.data.collections.new("m5a_crowd")
-    sc.collection.children.link(parent)
-    wr, rt, outf = MCR.Wardrobe(), MCR.Retarget(), MCD.outfits()
-    lib_all = MCD.link_people(sorted({rows_all[n]["fig"] for n in present}))
-    src_lib = MCD.link_people(sorted({poses[n]["person"] for n in keep}))
-    src_coll = bpy.data.collections.new("m5a_src")
-    parent.children.link(src_coll)
-    dd, tints = {}, {}
-    for name in sorted(rows_all):
-        r = rows_all[name]
-        if name not in keep:
-            # the tint cycle advanced as if dressed: each clothes mesh of the figure, in the library's order
-            c_ = lib_all.get(r["fig"]) if name in present else MCD.link_people([r["fig"]]).get(r["fig"])
-            if c_ is not None:
-                for o in c_.all_objects:
-                    if o.type == "MESH" and STG.is_clothes(o):
-                        k = outf.key(o)
-                        outf.n[k] = outf.n.get(k, 0) + 1
-                        outf.nb += 1
-            continue
-        tag = f"m5c_{name}"
-        _c, src = MCD.source_rig(name, poses[name], src_lib, src_coll, fi)
-        if r["method"] == "lbs":
-            sub = bpy.data.collections.new(tag)
-            parent.children.link(sub)
-            before = set(sub.objects)
-            wr.dress(r["fig"], src, sub, tag)
-            objs = [o for o in sub.objects if o not in before]
-            tints[name] = outf.tint(objs)
-            dd[name] = {"rig": src, "src": src, "coll": sub, "method": "lbs"}
+    CLONE = W.get("kind") == "clones"
+    if CLONE:
+        if (AN["placeholders"].get(sid) or {}).get("people", True):
+            fl, class_hidden = setup_clones(sid, C, log, BR, STG)
         else:
-            c_p, r_p = rt.add(r["fig"], src, parent, f"{tag}_own", scale=r["scale"])
-            objs = [o for o in c_p.objects if o.type == "MESH"]
-            tints[name] = outf.tint(objs)
-            dd[name] = {"rig": r_p, "src": src, "coll": c_p, "method": "retarget", "item": rt.items[-1]}
-    src_coll.hide_render = True
-    log["crowd_tints"] = tints
-    t3 = time.time()
-    # the retarget, every integer frame of the scene times (meshes out of the depsgraph meanwhile)
-    meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_viewport]
-    for o in meshes:
-        o.hide_viewport = True
-    items = [d_["item"] for d_ in dd.values() if d_["method"] == "retarget"]
-    if items:
-        names, depth, levels = MCD.retarget_prepare(items)
-        series = {it["tag"]: {n: (np.zeros((len(fi), 4)), np.zeros((len(fi), 3))) for n in names} for it in items}
-        for k, f in enumerate(fi):
-            sc.frame_set(int(f))
+            class _NoFloor:
+                dancers = {}
+            fl, class_hidden = _NoFloor(), []
+            log["clones"] = "none: the shot sees no floor (placeholder)"
+        info = None
+        rows_r = [r for r in rows if r[0] >= blk]
+        size = tuple(AN["size"])
+        dd = {}
+        log["crowd"] = {"present": 0, "dressed": [], "culled": [], "note": "the clone floor: the clone couple instanced on every slot"}
+        log["crowd_tints"] = {}
+        log["perimeter"] = []
+        M5CAST = json.loads((ROOT / "config" / "m5_cast.json").read_text())
+        t2 = t3 = t4 = time.time()
+    else:
+        # ---- the class
+        cs = AN["class_start_frame"]
+        # the accepted span exactly, start and end: the footwork plan's horizon is the span's end (+4 beats), and a solve
+        # ending elsewhere settles the footwork differently (up to 18 cm off the accepted joints near a span's end); before
+        # the class starts (the intro window) it holds verse 1's first frame
+        span = tuple(W["class"] if W["class"] is not None else AN["spans"]["verse1"]["class"])
+        info = D.add_dancers(span=span, lanes=None, into_current=True, checks=False, contacts=True)
+        fl = info["floor"]
+        hidden = list(C.get("hidden") or [])
+        cleared = list(C.get("crowd_cleared_for_crew") or [])
+        class_hidden = [n for n in hidden if n in fl.dancers]
+        cast_done = STG.stage_cast(fl, M5CAST, hidden=class_hidden)
+        for name in class_hidden:
+            coll = bpy.data.collections[info["people"][name]["collection"]]
+            coll.hide_render = True
+            for o in coll.all_objects:
+                o.hide_render = True
+        # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
+        jname = win if W["class"] is not None else "verse1"
+        J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
+        jf = [int(x) for x in J["frames"]]
+        want = sorted({min(max(int(round(r[1])), cs), info["frames"][1]) for r in rows})
+        want = [f for f in want if f in jf and info["frames"][0] <= f <= info["frames"][1]]
+        dev = 0.0
+        for name in fl.dancers:
+            kp = info["keypoints"][name]
+            for f in want:
+                dev = max(dev, float(np.abs(np.asarray(kp[f - info["frames"][0]]) - J[f"kp_{name}"][jf.index(f)]).max()))
+        log["class_vs_accepted_joints"] = {"span": jname, "frames": len(want), "max_abs_m": round(dev, 6)}
+        log["class_span"] = list(span)
+        log["class_solve_frames"] = list(info["frames"])
+        log["class_hidden"] = class_hidden
+        log["class_cast"] = {k: v for k, v in cast_done.items()}
+        log["class_people"] = {n: {"fig": p["person"], "donor": (M5CAST["dancers"].get(n) or {}).get("donor"),
+                                   "label": p["label"]} for n, p in info["people"].items()}
+        t2 = time.time()
+        # ---- placeholders (paper shots)
+        PH = AN["placeholders"].get(sid)
+        if PH and PH.get("follow_at") == "stand_in":
+            fol = fl.dancers["follow3"]
+            sc.frame_set(cs)
             bpy.context.view_layer.update()
-            MCT.solve_frame(items, depth, levels, first=(k == 0))
+            hips = fol.rig.matrix_world @ fol.rig.pose.bones["mixamorig:Hips"].head
+            to = Vector(C["stand_in"]["follow3"] + [0.0])
+            rack = BR.OBJ.get("coat_rack")
+            face = (rack.matrix_world.translation if rack is not None else Vector(C["stand_in_camera"]["target"]))
+            # her start pose faces her lead (+Y or -Y); turn her about her hips to face the rack
+            fwd = fol.rig.matrix_world.to_3x3() @ (fol.rig.pose.bones["mixamorig:Hips"].matrix.to_3x3() @ Vector((0, 0, 1)))
+            a0 = math.atan2(fwd.y, fwd.x)
+            a1 = math.atan2(face.y - to.y, face.x - to.x)
+            R = Matrix.Rotation(a1 - a0, 4, "Z")
+            Tm = Matrix.Translation(Vector((to.x, to.y, 0))) @ R @ Matrix.Translation(-Vector((hips.x, hips.y, 0)))
+            fol.rig.matrix_world = Tm @ fol.rig.matrix_world
+            log["placeholder"] = {"follow3_moved_to": list(to)[:2], "facing": [round(face.x, 2), round(face.y, 2)]}
+        # ---- the crowd
+        poses = {}
+        pj = sorted((OUT / "poses").glob(f"{win}_g*.json"))
+        if len(pj) != AN["crowd_groups"]:
+            raise SystemExit(f"{sid}: {len(pj)} pose groups for window {win}, want {AN['crowd_groups']}")
+        vs_export = {}
+        for jf in pj:
+            meta = json.loads(jf.read_text())
+            Zp = np.load(jf.with_suffix(".npz"))
+            vs_export[jf.stem] = meta.get("vs_rig_export")
+            for n, m in meta["dancers"].items():
+                poses[n] = {"frames": np.asarray(Zp["frames"], int), "q": Zp[f"q_{n}"], "l": Zp[f"l_{n}"], "s": Zp[f"s_{n}"],
+                            "kp": Zp[f"kp_{n}"] if f"kp_{n}" in Zp.files else None, **m}
+        log["poses_vs_rig_export"] = vs_export
+        pf = poses[next(iter(poses))]["frames"]
+        fr_lo, fr_hi = max(int(math.floor(t_lo)), int(pf[0])), min(int(math.ceil(t_hi)), int(pf[-1]))
+        fi = np.arange(fr_lo, fr_hi + 1)
+        rows_all = CC["dancers"]
+        present = [n for n in sorted(rows_all) if n in poses and poses[n]["frames"][0] <= fr_lo and poses[n]["frames"][-1] >= fr_hi]
+        rows_r = [r for r in rows if r[0] >= blk]
+        absent = sorted(set(rows_all) - set(present))
+        size = tuple(AN["size"])
+        keep, culled = [], []
+        for n in present:
+            if n in hidden or n in cleared:
+                continue
+            P_ = poses[n]
+            if P_["kp"] is None:
+                keep.append(n)
+                continue
+            k_ = np.clip(np.searchsorted(P_["frames"], [int(round(r[1])) for r in rows_r]), 0, len(P_["frames"]) - 1)
+            seen = False
+            for (f, t, M, _), k in zip(rows_r, k_):
+                pts = np.asarray(P_["kp"][k][:18], float)
+                if in_frame(M, cam, size, pts, AN["cull_margin"]).any():
+                    seen = True
+                    break
+            (keep if seen else culled).append(n)
+        log["crowd"] = {"present": len(present), "absent_in_window": absent, "hidden": sorted(set(hidden) & set(present)),
+                        "cleared": sorted(set(cleared) & set(present)), "culled": culled, "dressed": keep}
+        parent = bpy.data.collections.new("m5a_crowd")
+        sc.collection.children.link(parent)
+        wr, rt, outf = MCR.Wardrobe(), MCR.Retarget(), MCD.outfits()
+        lib_all = MCD.link_people(sorted({rows_all[n]["fig"] for n in present}))
+        src_lib = MCD.link_people(sorted({poses[n]["person"] for n in keep}))
+        src_coll = bpy.data.collections.new("m5a_src")
+        parent.children.link(src_coll)
+        dd, tints = {}, {}
+        for name in sorted(rows_all):
+            r = rows_all[name]
+            if name not in keep:
+                # the tint cycle advanced as if dressed: each clothes mesh of the figure, in the library's order
+                c_ = lib_all.get(r["fig"]) if name in present else MCD.link_people([r["fig"]]).get(r["fig"])
+                if c_ is not None:
+                    for o in c_.all_objects:
+                        if o.type == "MESH" and STG.is_clothes(o):
+                            k = outf.key(o)
+                            outf.n[k] = outf.n.get(k, 0) + 1
+                            outf.nb += 1
+                continue
+            tag = f"m5c_{name}"
+            _c, src = MCD.source_rig(name, poses[name], src_lib, src_coll, fi)
+            if r["method"] == "lbs":
+                sub = bpy.data.collections.new(tag)
+                parent.children.link(sub)
+                before = set(sub.objects)
+                wr.dress(r["fig"], src, sub, tag)
+                objs = [o for o in sub.objects if o not in before]
+                tints[name] = outf.tint(objs)
+                dd[name] = {"rig": src, "src": src, "coll": sub, "method": "lbs"}
+            else:
+                c_p, r_p = rt.add(r["fig"], src, parent, f"{tag}_own", scale=r["scale"])
+                objs = [o for o in c_p.objects if o.type == "MESH"]
+                tints[name] = outf.tint(objs)
+                dd[name] = {"rig": r_p, "src": src, "coll": c_p, "method": "retarget", "item": rt.items[-1]}
+        src_coll.hide_render = True
+        log["crowd_tints"] = tints
+        t3 = time.time()
+        # the retarget, every integer frame of the scene times (meshes out of the depsgraph meanwhile)
+        meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_viewport]
+        for o in meshes:
+            o.hide_viewport = True
+        items = [d_["item"] for d_ in dd.values() if d_["method"] == "retarget"]
+        if items:
+            names, depth, levels = MCD.retarget_prepare(items)
+            series = {it["tag"]: {n: (np.zeros((len(fi), 4)), np.zeros((len(fi), 3))) for n in names} for it in items}
+            for k, f in enumerate(fi):
+                sc.frame_set(int(f))
+                bpy.context.view_layer.update()
+                MCT.solve_frame(items, depth, levels, first=(k == 0))
+                for it in items:
+                    for n in names:
+                        loc_, q, _ = it["rig"].pose.bones[n].matrix_basis.decompose()
+                        Q, Lc = series[it["tag"]][n]
+                        if k and np.dot(Q[k - 1], q) < 0:
+                            q = -q
+                        Q[k], Lc[k] = q, loc_
             for it in items:
-                for n in names:
-                    loc_, q, _ = it["rig"].pose.bones[n].matrix_basis.decompose()
-                    Q, Lc = series[it["tag"]][n]
-                    if k and np.dot(Q[k - 1], q) < 0:
-                        q = -q
-                    Q[k], Lc[k] = q, loc_
-        for it in items:
-            MCT.key_rig(it["rig"], series[it["tag"]], list(int(x) for x in fi))
-    for o in meshes:
-        o.hide_viewport = False
-    t4 = time.time()
-    # ---- the perimeter (2015)
-    per = []
-    if LOOK["perimeter"]["keep"].get(year, 0) > 0:
-        # the floor copies' places from one fixed frame for every shot (verse 1's first, 322: the crowd's export and the
-        # class's joints), so A2's placement picks the same people for the same spots in every shot of the year
-        used = {}
-        Zc = np.load(ROOT / "renders" / "m5" / "crowd_solved" / "verse1" / "joints.npz")
-        Zk = np.load(ROOT / "renders" / "m3" / "dance" / "verse1" / "joints.npz")
-        for n in sorted(rows_all):
-            if f"kp_{n}" in Zc.files:
-                p = Zc[f"kp_{n}"][0][1]
-                if np.isfinite(p).all():
-                    used.setdefault(rows_all[n]["fig"], []).append((float(p[0]), float(p[1])))
-        for n, d_ in fl.dancers.items():
-            dn = (M5CAST["dancers"].get(n) or {}).get("donor")
-            fg = dn if dn is not None else d_.track.person
-            p = Zk[f"kp_{n}"][0][1]
-            used.setdefault(fg, []).append((float(p[0]), float(p[1])))
-        for p in BR.CFG["people"]["list"]:
-            if "table" in p and str(year) in p.get("years", str(year)):
-                loc_ = BR.SEATS.get((p["table"][0], p["table"][1], p["seat"]))
-                if loc_ is not None:
-                    used.setdefault(p["who"], []).append((loc_[0][0], loc_[0][1]))
-        per = MCR.perimeter(year, None, used)
-    log["perimeter"] = per
+                MCT.key_rig(it["rig"], series[it["tag"]], list(int(x) for x in fi))
+        for o in meshes:
+            o.hide_viewport = False
+        t4 = time.time()
+        # ---- the perimeter (2015)
+        per = []
+        if LOOK["perimeter"]["keep"].get(year, 0) > 0:
+            # the floor copies' places from one fixed frame for every shot (verse 1's first, 322: the crowd's export and the
+            # class's joints), so A2's placement picks the same people for the same spots in every shot of the year
+            used = {}
+            Zc = np.load(ROOT / "renders" / "m5" / "crowd_solved" / "verse1" / "joints.npz")
+            Zk = np.load(ROOT / "renders" / "m3" / "dance" / "verse1" / "joints.npz")
+            for n in sorted(rows_all):
+                if f"kp_{n}" in Zc.files:
+                    p = Zc[f"kp_{n}"][0][1]
+                    if np.isfinite(p).all():
+                        used.setdefault(rows_all[n]["fig"], []).append((float(p[0]), float(p[1])))
+            for n, d_ in fl.dancers.items():
+                dn = (M5CAST["dancers"].get(n) or {}).get("donor")
+                fg = dn if dn is not None else d_.track.person
+                p = Zk[f"kp_{n}"][0][1]
+                used.setdefault(fg, []).append((float(p[0]), float(p[1])))
+            for p in BR.CFG["people"]["list"]:
+                if "table" in p and str(year) in p.get("years", str(year)):
+                    loc_ = BR.SEATS.get((p["table"][0], p["table"][1], p["seat"]))
+                    if loc_ is not None:
+                        used.setdefault(p["who"], []).append((loc_[0][0], loc_[0][1]))
+            per = MCR.perimeter(year, None, used)
+        log["perimeter"] = per
     # ---- the camera
     cd = bpy.data.cameras.new("m5a_cam_" + sid)
     cd.lens = cam["lens"]
@@ -479,6 +672,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     sc.camera = camo
     wide = (C.get("framing") == "wide")
     dens = look(BR, L, wide, a.samples)
+    if ST_.get("exposure"):
+        sc.view_settings.exposure += ST_["exposure"]      # (config/ballroom.json states' board_exposure: the camera opened up)
     cd.dof.use_dof = True
     cd.dof.aperture_fstop = AN["look"]["fstop"]
     log["look"] = {"haze": dens, "samples": a.samples, "fstop": AN["look"]["fstop"], "motion_blur": sc.render.use_motion_blur,
@@ -519,6 +714,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     prev = None
     import shutil
     check_at = {rows_r[0][0], rows_r[len(rows_r) // 2][0], rows_r[-1][0]}
+    cut_done = [None]
+    FZ = freeze_frame() if W.get("kind") == "clones" else None
 
     def check_frame(f, frozen):
         mw = np.array(camo.matrix_world)
@@ -531,13 +728,40 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         out = sd / "frames" / f"{f:04d}.png"
         if s11 and f < s11["black_until"]:
             continue                 # (black: made by the edit, scripts/m5/animatic.py)
-        key = (round(t, 4), tuple(np.round(np.asarray(M).ravel(), 6)))
+        ph_on = (f >= ST_["phone_on_frame"]) if ST_.get("phone_on_frame") is not None else None
+        key = (round(t, 4), tuple(np.round(np.asarray(M).ravel(), 6)), ph_on)
         if prev is not None and prev[0] == key and not a.test:
             shutil.copyfile(prev[1], out)
             copied += 1
             if f in check_at:            # (the scene and camera are the frame just rendered)
                 check_frame(f, frozen)
             continue
+        if ST_.get("phone_on_frame") is not None:
+            on = f >= ST_["phone_on_frame"]
+            if cut_done[0] != ("phone", on):
+                BR.apply_state(ST_["state"])
+                if not on:                                    # (her phone dark until it buzzes)
+                    for o_, g_, e_ in BR.K.REG["lights"]:
+                        if g_ == "phone":
+                            o_.data.energy = 0.0
+                    for sk_, g_, s_ in BR.K.REG["emit"]:
+                        if g_ == "phone":
+                            sk_.default_value = 0.0
+                cut_done[0] = ("phone", on)
+        if AN.get("clock", {}).get(sid):
+            (c0, c1) = AN["clock"][sid]["from"], AN["clock"][sid]["to"]
+            u = (f - rows_r[0][0]) / max(1, rows_r[-1][0] - rows_r[0][0])
+            h0, m0 = (int(x) for x in c0.split(":"))
+            h1, m1 = (int(x) for x in c1.split(":"))
+            mm = (h0 * 60 + m0) + ((h1 * 60 + m1) - (h0 * 60 + m0)) * u
+            BR.set_clock(f"{int(mm // 60)}:{int(mm % 60):02d}")
+        if ST_.get("cut_at_freeze") and not cut_done[0] and f >= freeze_frame():
+            BR.apply_state(ST_["cut_at_freeze"])          # the lights cut as the floor freezes (S9.5)
+            cut_done[0] = f
+            log["state"]["cut_frame"] = f
+        if FZ is not None:
+            # the freeze holds every joint: no motion blur on the held frames (the solve runs on past it)
+            sc.render.use_motion_blur = AN["look"]["motion_blur"] and t < FZ
         fi_ = int(math.floor(t))
         sc.frame_set(fi_, subframe=t - fi_)
         camo.matrix_world = Matrix([list(r_) for r_ in M])
