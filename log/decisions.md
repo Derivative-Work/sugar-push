@@ -2259,3 +2259,21 @@ Production log 84.
   2. failing that, the crew space for these two closes only down to 1.5 m, with the nearest crowd couple cleared.
 - **C26:** no crew circles in the crowd's solve. Each shot clears its own few dancers.
 - **C27:** S10–S12 follow round 32.
+
+## 93. 2026-11-29 — The whispers lean in: round 33 gives S4.7, S4.7b, S6.9 and S7.2 the reel's lean; S2.5's goes to the human (agent, from production log 85; for M5)
+
+Production log 85.
+- **No camera makes the rig's whispers read as lips at her ear.** His nose stays 42–46 cm from her ear, and the
+  whip's closed turn carries them round through the words.
+- **C28 taken: round 33**, after round 32, gives the whisper beats the lean round 31 built for S11.8: his upper body leaned
+  before the arms are solved, his face about 15 cm from her ear, noses at least 25 cm apart, nothing over 1.3 m/s, his
+  lean readable a count early. That covers:
+  - S4.7, "Cancel anytime", the whip at 99, about 101–103;
+  - S4.7b, the whip at 107, about 110–112;
+  - S6.9, the whip at 195;
+  - S7.2, "one listening in", the whip at 203.
+  Everything else in those spans is unchanged, and the camera plan's `--whisper` search re-runs on the new joints.
+- **S2.5's whisper** (the whip at 40, 47 cm) is in the human's accepted span (decisions 76). Whether it gets the same
+  lean, posing only with the dance unchanged, is asked at the animatic.
+- **C29:** S4.7's 262 mm raised camera stands in for the animatic until then. S4.7b keeps its placeholder.
+- **C30:** S6.9 needs only lips at her ear, so the lean covers it.

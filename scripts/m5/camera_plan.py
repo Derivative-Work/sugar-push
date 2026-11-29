@@ -1118,7 +1118,7 @@ SEGS = [("c", 1, 0.06), (1, "p", 0.15), (2, 5, 0.07), (8, 11, 0.10), (2, 3, 0.05
 SPH = [(4, 0.055), (7, 0.055), (10, 0.06), (13, 0.06)]
 
 
-def raster(Pk, names, M, lens):
+def raster(Pk, names, M, lens, ib_out=None):
     """A capsule z-buffer of everyone drawn at 320x176: per person their visible pixels, their in-frame pixels, and
     their head disc's visible pixels (x16 for 1280x704 pixels)."""
     W, H = TAKE[0] // RS, TAKE[1] // RS
@@ -1183,6 +1183,8 @@ def raster(Pk, names, M, lens):
                 hmask[y0:y1, x0:x1] |= inside
         masks.append(mask)
         hmasks.append(hmask)
+    if ib_out is not None:
+        ib_out.append((ib, zb))
     out = {}
     s2 = RS * RS
     for pid, n in enumerate(names):
@@ -1304,6 +1306,9 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
         hidden = []
     elif hide == "near":
         hidden = hidden_people(mats, lens, P, names, names, sub_pts)
+    elif hide == "auto_class":
+        cls = [n for n in names if not META[n]["crowd"]]
+        hidden = hidden_people(mats, lens, {n: P[n] for n in cls}, cls, who, sub_pts)
     else:
         hidden = hidden_people(mats, lens, P, names, who, sub_pts)
     hidden = sorted(set(hidden) | set(spec.get("hide_also", [])))
@@ -2134,6 +2139,141 @@ def repair_one(sid):
     return sid, None, tried
 
 
+# ---------------------------------------------------------------- S4.7 and S4.7b's whisper (decisions 92, C25)
+
+WHISPER_R = 110.0      # her head radius aimed for at 1280x704: a close of her face with his mouth at her ear
+
+
+def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
+    """One static camera's scores over the sampled frames: her face share, his head hidden behind hers, his eyes seen,
+    the mouth-to-ear distance in frame, crowd heads crossing her face, crew space, rule 2."""
+    P, samp, fol, lead, names, mouth, ear = ctx["P"], ctx["samp"], ctx["fol"], ctx["lead"], ctx["names"], \
+        ctx["mouth"], ctx["ear"]
+    M = M4.look_at(np.asarray(loc, float), tgt)
+    mats = np.repeat(M[None], len(samp), 0)
+    cls = [n for n in names if not META[n]["crowd"]]
+    hid = set(hidden_people(mats, lens, {n: P[n] for n in cls}, cls, [fol, lead]))
+    cleared = []
+    if clear_nearest:
+        dmin = {}
+        for n in names:
+            if META[n]["crowd"]:
+                fp = P[n][:, [8, 10, 11, 13], :2]
+                ok = np.isfinite(fp[:, 0, 0])
+                if ok.any():
+                    dmin[n] = float(np.linalg.norm(fp[ok] - np.asarray(loc)[:2], axis=2).min())
+        if dmin:
+            nn = min(dmin, key=dmin.get)
+            cleared = sorted({nn, META[nn].get("partner")} - {None})
+    drawn = [n for n in names if n not in hid and n not in cleared]
+    crew = 99.0
+    for k in range(len(samp)):
+        for n in drawn:
+            fp = P[n][k, [8, 10, 11, 13], :2]
+            if np.isfinite(fp).all():
+                crew = min(crew, float(np.linalg.norm(fp - np.asarray(loc)[:2], axis=1).min()))
+    if crew < crew_min:
+        return {"crew": round(crew, 2), "hard": False}
+    W, H = TAKE
+    face = eyes = cross = 0
+    dme, hisvis, darks = [], [], []
+    for k in range(len(samp)):
+        here = [n for n in drawn if np.isfinite(P[n][k, 0, 0])]
+        ibl = []
+        rr = raster({n: P[n][k] for n in here}, here, M, lens, ib_out=ibl)
+        ib, zb = ibl[0]
+        hf = head_measure(P[fol][k], M, lens)
+        disc = math.pi * max(hf["r"], 0.1) ** 2
+        if rr[fol]["head_vis_px"] >= 0.6 * disc and hf["face_deg"] < 100:
+            face += 1
+        hl = head_measure(P[lead][k], M, lens)
+        hisvis.append(rr[lead]["head_vis_px"] / (math.pi * max(hl["r"], 0.1) ** 2))
+        pe, ze = M4.project(P[lead][k][[14, 15]], M, lens, TAKE)
+        lid = here.index(lead)
+        seen = False
+        for (x, y), z in zip(pe, ze):
+            if z > 0 and 0 <= x < W and 0 <= y < H and ib[int(y // RS), int(x // RS)] == lid:
+                seen = True
+        eyes += seen
+        pm, _ = M4.project(np.vstack([mouth[k], ear[k]]), M, lens, TAKE)
+        dme.append(float(np.hypot(*(pm[0] - pm[1]))) / max(hf["r"], 1.0))      # in her head radii
+        # a crossing: anyone but the couple covering more than 3% of a disc twice her head round her face
+        yy, xx = np.mgrid[0:H // RS, 0:W // RS]
+        cx, cy, rad = hf["px"][0] / RS, hf["px"][1] / RS, 2 * hf["r"] / RS
+        dmask = (xx - cx) ** 2 + (yy - cy) ** 2 <= rad ** 2
+        # a crossing: anyone else's head in frame (its disc at least a third inside) nearer the lens than hers by
+        # more than 0.3 m: a foreground head anywhere in the frame, not only over her face
+        crossed = False
+        for n in here:
+            if n in (fol, lead):
+                continue
+            ho = head_measure(P[n][k], M, lens)
+            if 0.05 < ho["z"] < hf["z"] - 0.3:
+                x, y, r_ = ho["px"][0], ho["px"][1], ho["r"]
+                if -0.33 * r_ <= x <= W + 0.33 * r_ and -0.33 * r_ <= y <= H + 0.33 * r_:
+                    crossed = True
+                    break
+        cross += crossed
+        dk = False
+        for n in here:
+            if META[n]["dark"]:
+                hm = head_measure(P[n][k], M, lens)
+                vc = view_class(rr[n], hm)
+                if vc in ("head", "body") and (not META[n]["crowd"] or hm["r"] >= 20):
+                    dk = True
+        darks.append(dk)
+    nk = len(samp)
+    keys_ok = darks[0] and darks[-1]
+    return {"crew": round(crew, 2), "face_share": round(face / nk, 2), "his_eyes_seen": round(eyes / nk, 2),
+            "his_head_visible": round(float(np.mean(hisvis)), 2),
+            "mouth_ear_r_median": round(float(np.median(dme)), 2), "mouth_ear_r_min": round(float(np.min(dme)), 2),
+            "mouth_at_ear_share": round(float(np.mean(np.array(dme) <= 1.0)), 2),
+            "crossings": int(cross), "dark_share": round(float(np.mean(darks)), 2), "dark_keys": bool(keys_ok),
+            "hard": bool(crew >= crew_min and keys_ok and np.mean(darks) >= 0.9), "cleared": cleared,
+            "class_hidden": sorted(hid)}
+
+
+def whisper_search(sid, crew_min=2.0, clear_nearest=False):
+    R = RIG_CACHE["R"]
+    a, b_last, w = shot_window(sid)
+    frames = list(range(a, w + 1))
+    n = len(frames)
+    samp = sorted(set(list(range(0, b_last - a + 1, 6)) + [0, (b_last - a) // 2, n - 1]))
+    rfs = [min(rig_frame(frames[k], sid), float(R["f1"])) for k in samp]
+    names = list(R["names"])
+    P = {nm: np.array([sample(R, nm, rf) for rf in rfs]) for nm in names}
+    bmid = G.beat_at((a + b_last) / 2 / FPS)
+    fol, lead = main_couple(bmid)
+    mouth = P[lead][:, 0] - np.array([0, 0, 0.045])
+    e16, e17 = P[fol][:, 16], P[fol][:, 17]
+    near16 = np.linalg.norm(e16 - mouth, axis=1) < np.linalg.norm(e17 - mouth, axis=1)
+    ear = np.where(near16[:, None], e16, e17)
+    hc = np.array([head_c(k) for k in P[fol]])
+    tgt = (0.5 * hc + 0.25 * ear + 0.25 * mouth).mean(0)
+    ctx = dict(P=P, samp=samp, fol=fol, lead=lead, names=names, mouth=mouth, ear=ear)
+    res = []
+    for h in (2.3, 2.45, 2.6):
+        for d in (3.5, 4.5, 5.5, 7.0, 9.0, 11.0):
+            for th in range(0, 360, 5):
+                loc = [tgt[0] + d * math.cos(math.radians(th)), tgt[1] + d * math.sin(math.radians(th)), h]
+                ix, iy = WORLD["hall"]["interior_x"], WORLD["hall"]["interior_y"]
+                if not (ix[0] + 0.4 <= loc[0] <= ix[1] - 0.4 and iy[0] + 0.4 <= loc[1] <= iy[1] - 0.4):
+                    continue        # inside the hall's walls (the search doesn't see the set otherwise)
+                dist = math.hypot(d, h - tgt[2])
+                lens = round(WHISPER_R * dist * M4.SENSOR / (HEAD_R_M * TAKE[0]), 1)
+                r = whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest)
+                r.update(loc=[round(v, 3) for v in loc], target=[round(float(v), 3) for v in tgt], lens=lens,
+                         theta=th, d=d, h=h)
+                res.append(r)
+    ok = [r for r in res if r.get("hard")]
+    # the brief's order: no crowd head across her face, his mouth at her ear in frame, her face reading
+    ok.sort(key=lambda r: (r["crossings"], -r["mouth_at_ear_share"], -r["face_share"], r["his_eyes_seen"],
+                           r["mouth_ear_r_median"]))
+    return {"sid": sid, "crew_min": crew_min, "clear_nearest": clear_nearest, "n": len(res), "n_hard": len(ok),
+            "samples": [frames[k] for k in samp], "best": ok[:30],
+            "best_crew_overall": max((r["crew"] for r in res), default=None)}
+
+
 # ---------------------------------------------------------------- stills, sheets
 
 
@@ -2290,10 +2430,23 @@ def main():
     ap.add_argument("--still-shots", default="", help="render only these shots' stills (the rest kept)")
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--whisper", default="", help="decisions 92 C25: the raised whisper search on these shots")
     a = ap.parse_args()
     t0 = time.time()
     init_worker()
     R = RIG_CACHE["R"]
+    if a.whisper:
+        from multiprocessing import Pool
+        jobs = [(s, c, cl) for s in a.whisper.split(",") for c, cl in ((2.0, False), (1.5, True))]
+        with Pool(min(a.procs, len(jobs)), initializer=init_worker) as pool:
+            out = pool.starmap(whisper_search, jobs)
+        wd = OUT / "_whisper"
+        wd.mkdir(parents=True, exist_ok=True)
+        (wd / "search.json").write_text(json.dumps(out, indent=1, default=str))
+        for o in out:
+            print(o["sid"], o["crew_min"], o["clear_nearest"], o["n_hard"], "of", o["n"], json.dumps(o["best"][:2], default=str))
+        print(f"done in {time.time() - t0:.0f} s")
+        return
     CAMERA_REAL = {s for s in SPECS if SEQ["shots"][s]["year"] == "2015" and
                    (SPECS[s]["framing"] == "wide" or s == "S1.4")} | ({"S8.2"} & set(SPECS))   # decisions 68
     ids = [s for s in (a.shots.split(",") if a.shots else ALL_SHOTS) if s in SPECS]
