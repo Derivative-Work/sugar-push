@@ -535,3 +535,16 @@ Append-only. Every human action: when, what, and why.
   F2's lyric, and the hold is the held count for "reel me in", a tape pause in chorus 1 and the held sugar push from
   chorus 2. F2 gets a note that the video holds the count there, and F11 is marked confirmed).
 - **Done by the agent:** the brief's F2 and F11 rows, its fact-card note and the checklist (production log 86).
+
+## 37. 2026-11-29 — The arrow and the pause symbol; S2.5's whisper stays as accepted
+
+- **Note** (verbatim): "Arrow is fine, just make sure that the arrow head covers the line underneath it. Pause symbol
+  should be more prominent. Leave S2.5 alone wrt the lean."
+- **Read as:**
+  - **S4.1's arrow** (the lead's pull, from her along the joined hands toward Lead 2) is taken. Its head is drawn over
+    its line, so the shaft doesn't show through or past the head.
+  - **The pause symbol** stays and becomes more prominent: larger, brighter, and readable at a glance, as a VCR's
+    on-screen pause.
+  - **S2.5's whisper** (the whip at 40, in the accepted span) gets no lean. It stays as accepted. Round 33's lead-only
+    lean is for S4.7, S4.7b, S6.9, S7.2 and the reel at 348.
+- **Done by the agent:** decisions 98; the animatic's overlay changes sent to its builder.

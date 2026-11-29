@@ -2361,3 +2361,12 @@ Production log 89.
 - **A15:** each shot's frames take that shot's tape segment, so S4.2's first frame plays.
 - **The window across the street** (a guardrail: lit to the end) is checked in every slice. Wherever the apartment
   window is in frame from S7.4 on, it is lit.
+
+## 98. 2026-11-29 — The arrow taken with its head over its line; the pause symbol more prominent; S2.5 stays as accepted (human, from human interventions 37; for M5)
+
+- **S4.1's arrow** is the human's reading too. Its head is drawn over its line, so the shaft ends under the head and
+  nothing of it shows through.
+- **The pause symbol** is kept and made more prominent: larger, brighter, with a dark backing so it reads on the
+  paused frame at a glance. The VHS noise stays.
+- **S2.5's whisper gets no lean** (decisions 93's question to the human, answered). The accepted span is untouched.
+  Round 33's leans are S4.7, S4.7b, S6.9, S7.2 and the reel at 348.
