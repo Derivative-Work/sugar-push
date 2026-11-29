@@ -46,5 +46,9 @@
   "_m5_scenes_rig": "Rig round 32 (decisions 90; blender/dance_scenes.py, config/scenes_rig.json): the third dancer's and the door scene's streams (the third dancer's style, every scene track's jitter and ornaments); the Follow's style is the class's own (main, m3_dance_style2)",
   "m5_scenes_rig": 3201,
   "_m5_animatic": "M5 stage 3, the Blender animatic (config/m5_animatic.json; scripts/m5/animatic.py edit): the tape's VHS pause on S4.1 and its settle on S4.2 (the tracking bands' places and heights, the line jitter, the noise), this seed plus the shot's index in the slice; nothing else in the animatic draws at random (the perimeter keeps m4_crowd's stream, the crowd and the class the rig's)",
-  "m5_animatic": 3301
+  "m5_animatic": 3301,
+  "_m5_looktest": "M5 look test (the human's question: do the models draw the hand holds?; scripts/m5/looktest.py, config/m5_looktest.json): m5_looktest_keys: route (b)'s first and last keys of S2.2, S3.2 and S4.2 screened (each seed every key of the three shots); m5_looktest_takes: the LTX-2.3 takes (two or three per shot, the same seeds on every shot); m5_looktest_passes: the crop-arm pass on a big dancer the keys get wrong",
+  "m5_looktest_keys": [118, 119, 120, 121],
+  "m5_looktest_takes": [122, 123, 124],
+  "m5_looktest_passes": [125, 126]
 }

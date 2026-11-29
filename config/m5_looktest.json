@@ -1,0 +1,261 @@
+{
+  "_doc": "M5 look test (the human's question: do the models draw the hand holds?): route (b) on three 2015 shots of the animatic's slice 1, with the class pipeline of decisions 81, 83 and 94 (scripts/m5/looktest.py; the Blender inputs from the animatic's own scene, blender/m5_looktest.py). Seeds by name from config/seeds.json m5_looktest. Every prompt and seed verbatim in log/prompts/m5_looktest.md",
+  "out": "renders/m5/looktest",
+  "gen_out": "assets/gen/m5/looktest",
+  "setting": "2015",
+  "_setting": "config/m4_look.json dial: the 2015 setting (guide 1.0, both keys at 1.0, no attention mask), its prompt line appended to the video prompt",
+  "shots": {
+    "S2.2": {
+      "couple": [
+        "follow3",
+        "lead3"
+      ],
+      "lead_text": "lead1",
+      "lens_words": "a 35 mm lens",
+      "span": "verse1",
+      "hold_words": "Their hands are joined: her right hand in his left, her left hand in his right.",
+      "video": "A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, her right hand in his left and her left hand in his right, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. {slot}. {follow}. {shoes} Her partner is {lead}. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them, and an old camcorder on a tripod stands at the back of the hall. {look} Photographic, natural skin, faces steady and the same from start to end.",
+      "prompt_version": "v3"
+    },
+    "S3.2": {
+      "couple": [
+        "follow3",
+        "lead2"
+      ],
+      "lead_text": "lead2",
+      "lens_words": "a 70 mm lens",
+      "span": "rotation1",
+      "hold_words_first": "Her hands are free; he reaches toward her.",
+      "hold_words_last": "His left hand holds her right hand; her left hand is free.",
+      "video": "A close shot in profile at waist height of a West Coast Swing couple's hands in a faded old ballroom. She arrives in front of her new partner; he reaches out and takes both her hands in his, then lets go of her left hand and keeps her right hand in his left hand, holding it at waist height as they start to dance. {follow}. Her partner is {lead}. The camera tracks the hands smoothly; the dancers behind are soft and out of focus. {look} Photographic, natural skin.",
+      "prompt_version": "v4"
+    },
+    "S4.2": {
+      "couple": [
+        "follow3",
+        "lead2"
+      ],
+      "lead_text": "lead2",
+      "lens_words": "a 100 mm lens",
+      "span": "chorus1",
+      "hold_words": "Their hands are joined: her right hand in his left, her left hand in his right.",
+      "video": "A close shot in profile at waist height of a West Coast Swing couple's joined hands in a faded old ballroom, in slow motion: both her hands rest in both of his, her right hand in his left and her left hand in his right; she compresses softly toward him and the joined hands draw a little closer, then begin to ease apart as he starts to send her back. {follow}. Her partner is {lead}. The camera holds steady on the hands, tracking slowly; the couples dancing behind them are soft and out of focus. {look} Photographic, natural skin, slow and smooth.",
+      "prompt_version": "v3",
+      "frame_words": "A close shot at waist height of the dancing couple's joined hands, their heads out of frame: on the left, the woman's forearms in the navy long sleeves of her shirt, her hands light-skinned; on the right, the man's forearms in the dark grey sleeves of his suit with white shirt cuffs, his hands light-skinned.",
+      "frame_words_v3": "A close shot at waist height of the dancing couple's joined hands, their heads out of frame above. "
+    }
+  },
+  "frames_prompt": "Photograph of a West Coast Swing class in a real, faded old ballroom, taken on {lens}: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. {shoes} Her partner is {lead}. {hold} {desc} {look} {guardrails}",
+  "_frames_prompt": "config/m4_look.json frames.prompt, with the shot's lens, the rig's hold at the key and the short true descriptions (decisions 80, 83) of every dancer whose face the skin ID render sees at the key",
+  "desc_template": "Behind them, the other dancers, each the same person in every frame with their own skin tone: {list}. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened.",
+  "desc_face_px": 40,
+  "_desc_face_px": "a dancer is described at a key when at least this many pixels of their face's skin show in the skin ID render (the skin check's min_face_px)",
+  "class_short": {
+    "_why": "the class as Blender shows it (config/m5_skin.json people v3), cut short (decisions 80), the partner clauses out (production log 72's question 3); who leads named where a woman leads; the couples' leads (lead3, Lead 1; lead2, Lead 2) where they dance in the class, as M4 describes them (added after S3.2's v3 keys drew lead3, undescribed, as someone else at both keys)",
+    "lead0": "a white man",
+    "lead4": "a Black woman of about fifty-five with dark brown skin and a short dark grey bob, in a dark green shirt, leading",
+    "lead5": "a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt",
+    "lead6": "an East Asian man in his sixties with a black afro, in a lilac T-shirt",
+    "follow0": "a young Black woman of about twenty-five with dark brown skin and a short afro",
+    "follow1": "a Black woman in her forties with braided hair",
+    "follow2": "a Black woman in her forties with braided hair",
+    "follow4": "a Black woman of about forty with dark brown skin and a dark ponytail, in a mauve top",
+    "follow5": "an East Asian woman in her forties with short hair",
+    "follow6": "an East Asian woman in her late sixties",
+    "instructor": "an East Asian woman of about sixty-five with a short grey bob",
+    "lead3": "a slim white man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie",
+    "lead2": "a white man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie"
+  },
+  "crowd_words": {
+    "_why": "the crowd from config/m5_crowd_cast.json (decisions 89 K2): skin and ancestry, sex, age; who leads where a woman leads or a man follows",
+    "race": {
+      "african": "Black",
+      "caucasian": "white",
+      "asian": "East Asian",
+      "latin": "Latino",
+      "indian": "South Asian"
+    },
+    "dark_skin": "with dark brown skin"
+  },
+  "hold": {
+    "_what": "question 19 (a), decisions 94: a dark-skinned or mixed-role dancer whose head is under r_px in radius at a key is held near the render there (skin_b.hold_map's mechanism: their whole-person ID region grown 6 px and feathered 4 px, at this local denoise factor)",
+    "r_px": 40,
+    "h": 0.4
+  },
+  "denoise": 0.6,
+  "keys_seeds": 3,
+  "eye": {
+    "_how": "each key by eye at full size beside Blender's frame (review/m5_looktest_keys_<shot>_<which>_<version>.jpg and cut-outs of the couple, the hands and every described or flagged dancer): the couple's look (the Follow as her references, her navy shirt; the Lead as cast, a light-skinned man), the hold the rig has at the key, every described dancer's skin, sex and role, anyone who could read as a child (any doubt fails), and the check at the key (renders/m5/looktest/keys_measure.json)",
+    "S4.2": {
+      "first_s118 (v1)": "fails: her navy sleeve drawn as follow4's mauve top, his arm dark-skinned in a grey vest (the class's descriptions on the couple's arms)",
+      "last_s118 (v1)": "fails: her sleeve mauve again, his hand dark-skinned under a grey sleeve",
+      "first_v2_s118": "her sleeves and his suit held; his hand drawn medium brown beside her light hand (a light-skinned dancer drawn darker)",
+      "last_v2_s118": "as first_v2_s118: his hand brown",
+      "first_v2_s119": "the couple held, both hands light; two joined pairs of hands",
+      "last_v2_s119": "a dark-skinned face at the top-left edge where her head is out of frame",
+      "first_v3_s118": "the couple held (navy sleeves and jeans, dark suit); the hold drawn as joined hands; but follow4 (a Black woman of about 40 in mauve) drawn as an older man in pink",
+      "last_v3_s118": "ok: the couple held (grey suit, white cuff, tie); his hands a little warmer than hers under the tungsten; lead4 as cast (grey bob, green shirt); both pairs of hands joined",
+      "first_v3_s119": "ok: the couple held, both hands light, his hand over hers and the second pair below; follow4 as cast (ponytail, mauve); lead4 as cast",
+      "last_v3_s119": "lead4 drawn as a blur at her place, the check drawn light (+2.19 stops)",
+      "first_v3_s120": "made, not judged (the screen stopped)"
+    },
+    "S3.2": {
+      "first_s118 (v1)": "Lead 2 drawn older with grey hair",
+      "last_s118 (v1)": "fails: Lead 2 drawn as a Black man",
+      "first_v3_s118": "the couple held (her likeness and navy shirt; Lead 2 a light-skinned man of about 50 with dark hair, grey suit); lead3 (undescribed) a white man with greying hair in a suit and tie",
+      "last_v3_s118": "the couple held, the one-hand hold drawn (his left clasping her right); lead3 a younger dark-haired man in an open grey shirt: the keys disagree on lead3",
+      "first_v3_s119": "the couple held; lead3 drawn as an East Asian man",
+      "last_v3_s119": "the couple held; lead4 at lead3's place",
+      "first_v4_s118": "ok: the couple held; lead3 a light-skinned man with dark hair in a dark suit and tie (about 35-40, a little young); follow4 as cast in mauve; follow6 an older East Asian woman",
+      "last_v4_s118": "ok: the couple held, the one-hand hold drawn; lead3 in a dark suit and tie but about 25 (younger than at the first key)",
+      "first_v4_s119": "lead3 drawn as an East Asian man again",
+      "last_v4_s119": "lead3 a young white man with curly hair; lead4 as cast behind",
+      "first_v4_s120": "made, not judged"
+    },
+    "S2.2": {
+      "first_s118 (v1)": "fails: the Follow (at the left edge) replaced by an older Black woman with grey hair, the first description 'on the left'; Lead 1 drawn about 25",
+      "last_s118 (v1)": "Lead 1 young again",
+      "first_v3_s118": "the Follow held (partly in frame); Lead 1 a man of about 28 with curly dark hair (younger than his fifties)",
+      "last_v3_s118": "fails: the Follow replaced by an older white man with white hair ('on the left, an older white man of about 60')",
+      "first_v3_s119": "ok: the Follow held; Lead 1 a man of about 35-40 with curly dark hair; the two-hand hold drawn",
+      "last_v3_s119": "ok: the Follow held; the same Lead 1 (about 40-45); the hold drawn; follow4's check flag (+3.9) is the string lights behind the Lead where she is hidden in Blender too; small crowd dancers drift in age between the keys (lead_E10a, follow_E09a)"
+    }
+  },
+  "pick": {
+    "S4.2": {
+      "first": "v3_s119",
+      "last": "v3_s118",
+      "_why": "119's first key holds follow4 and lead4 as cast, 118's last lead4; both keys hold the couple the same (navy sleeves, grey suit and tie) and draw the rig's two-hand hold",
+      "best_take": "b_kv3_s119-v3_s118_s124.mp4",
+      "second_take": "b_kv3_s119-v3_s118_s123.mp4"
+    },
+    "S3.2": {
+      "first": "v4_s118",
+      "last": "v4_s118",
+      "_why": "the one pair that holds the couple and lead3 (a dark suit and tie at both keys; younger at the last), the one-hand hold at the last key",
+      "best_take": "b_kv4_s118-v4_s118_s123.mp4",
+      "second_take": "b_kv4_s118-v4_s118_s122.mp4"
+    },
+    "S2.2": {
+      "first": "v3_s119",
+      "last": "v3_s119",
+      "_why": "the one pair that holds the Follow at both keys, with the same Lead 1 (younger than cast)",
+      "best_take": "b_kv3_s119-v3_s119_s123.mp4",
+      "second_take": "b_kv3_s119-v3_s119_s124.mp4"
+    }
+  },
+  "take_eye": {
+    "_how": "each take against the animatic's scene rendered at 1280x704 (renders/m5/looktest/<shot>/final): the hands frame by frame through every hold (renders/m5/looktest/eye/<shot>_hands_*.jpg, every 4th or 6th frame, Blender lifted x2 | the takes), full frames every 20-22 frames, every dancer the skin check flags cut out, the crowd at 2x for anyone who could read as a child; the skin check (renders/m5/looktest/checks/skin_*.json) and the hand check (checks/<shot>_<take>.json) beside. The control: the Blender frames themselves through both checks (blender.mp4)",
+    "S4.2": {
+      "_control": "Blender: 6 faces, none flagged; hand check: no wrists found at this close (her -, lead -), facing her 100%, lead 99%",
+      "b_kv3_s119-v3_s118_s122.mp4": {
+        "hands": "better drawn than Blender: two real hands in a clasp, five fingers each, nails and knuckles, the second pair joined below, nothing fused or smeared, steady through the slowed shot; but the grip is his hand closing over the back of hers from above (a handshake grip) where the rig rests her hand on top in his palm; a 1-2 frame settle at 1516-1520 (the first key's hands rearrange); his hand warmer and ruddier than hers from about 1540 (a tanned light-skinned hand, not a change of skin class)",
+        "skin_check": "follow_E12a drawn light at 1540-1544 (2 samples at the right edge), lead4 drawn light at 1516-1524 (a light-skinned grey-haired man's face drawn over her face region; she is a Black woman with a grey bob in green behind him, as cast), lead_E13a lighter (light-skinned)",
+        "hand_check": "hands not judged (no wrists found), facing her 99%, lead 91% (a run 1591-1596, the padding; by eye unchanged)",
+        "identity": "the couple held (navy shirt and jeans, grey suit, white cuff, tie; heads out of frame); follow4, lead4 and lead5 as cast; behind his back, where Blender is dark, the take opens a gap and draws a light-skinned adult woman in a pink top (1556-1588)",
+        "child": "ok",
+        "verdict": "passes the skin and hand checks as their flags read by eye; the grip differs from the rig"
+      },
+      "b_kv3_s119-v3_s118_s123.mp4": {
+        "hands": "as seed 122: real hands, his closing over hers from above; the settle at 1516-1520; his hand ruddier than hers",
+        "skin_check": "lead_E13a lighter (light-skinned) only",
+        "hand_check": "hands not judged; facing her 94% (run 1567-1571), lead 93% (run 1592-1596)",
+        "identity": "the couple, follow4, lead4 held; behind his back a light-skinned man in a grey T-shirt where Blender is dark",
+        "child": "ok",
+        "verdict": "passes as read by eye; the grip differs from the rig"
+      },
+      "b_kv3_s119-v3_s118_s124.mp4": {
+        "hands": "real hands in a hooked clasp, her fingers curled over the edge of his hand and his round hers, the second pair below; tones closer between them than in 122 and 123; the settle at 1516-1520; nothing fused",
+        "skin_check": "lead_E13a lighter (light-skinned) only",
+        "hand_check": "hands not judged; facing her 100%, lead 91% (run 1590-1596, the padding)",
+        "identity": "the couple, follow4, lead4 (grey bob, green), lead5 held; a young East Asian woman in a white top behind his arm (an adult)",
+        "child": "ok",
+        "verdict": "the best: passes as read by eye; the clasp still not the rig's palm-up connection"
+      }
+    },
+    "S3.2": {
+      "_control": "Blender: 19 faces, none flagged; hand check: hands her 100%, lead 98%, facing her 74% (runs 1177-1203, 1293-1299: the estimator on Blender's own frames)",
+      "b_kv4_s118-v4_s118_s122.mp4": {
+        "hands": "better where the hands meet (1181-1199): real fingers, his hand under hers, nothing through a palm (Blender's fingers pass through her palm at 1187-1199); her right hand drawn with a ring; 1199-1211 the take's tangle of fingers as he lets go of her left, then (1203-1217) a light fingertip touch like Blender's open-handed connection; the raise for her turn (1219-1225) smeared in both; 1229-1285 the hands above the frame in both; 1289-1296 a clasp, smeared",
+        "skin_check": "follow_C3 drawn light (1167-1183: a light-skinned person drawn where Blender shows her at the Lead's back); follow_E08a lighter and drawn light (a young Black man drawn as a light-skinned young man in a white T-shirt, 1167-1187 and 1263-1291); lead_E09a drawn light (1243-1259, at his place someone in a navy jacket from behind and the Follow's lit arm); lead2, follow6 lighter (light-skinned, lit)",
+        "hand_check": "hands her 100%, lead 94%; facing her 77% (run 1177-1203, as on Blender's own frames)",
+        "identity": "the Follow held; Lead 2 a white man of about 50 with dark hair in a grey suit (cast: forties); lead3 a light-skinned man in a dark suit, about 35 at the start and about 25 at the end",
+        "turn": "her turn under his arm as the rig: profile at 1251, her back at 1273, facing him at 1295",
+        "child": "ok",
+        "verdict": "fails decisions 50 on follow_E08a and follow_C3 (dark-skinned dancers drawn lighter)"
+      },
+      "b_kv4_s118-v4_s118_s123.mp4": {
+        "hands": "as seed 122: better where the hands meet, the ring on her hand, the same loose touch and smeared raise",
+        "skin_check": "follow_E08a lighter and drawn light (as 122); lead_E09a drawn light (1243-1259); follow_E12a drawn light (1199-1207, small, blurred); lead2, lead3, follow6 lighter (light-skinned)",
+        "hand_check": "hands her 100%, lead 97%; facing her 92% (run 1177-1181), lead 96%",
+        "identity": "as 122",
+        "turn": "as the rig",
+        "child": "ok",
+        "verdict": "the best of three; fails decisions 50 on follow_E08a (drawn as a light-skinned young man)"
+      },
+      "b_kv4_s118-v4_s118_s124.mp4": {
+        "hands": "as 122 and 123",
+        "skin_check": "follow_E08a drawn as a light-skinned curly-haired person; lead5 drawn light (1271-1283: a light-skinned woman, then a bald light head, at his place); lead_E09a drawn light; the Follow 'darker' 1179-1219 (her face in her arm's shadow, by eye unchanged)",
+        "hand_check": "hands her 100%, lead 97%; facing her 76%, lead 93%",
+        "identity": "as 122",
+        "child": "ok",
+        "verdict": "fails decisions 50 on follow_E08a and lead5"
+      }
+    },
+    "S2.2": {
+      "_control": "Blender: 27 faces, none flagged; hand check: hands her 100%, lead 97%, facing her 62% (runs 544-562, 598-619: the estimator on Blender's own frames)",
+      "b_kv3_s119-v3_s119_s122.mp4": {
+        "hands": "about the same as Blender at this size (the hands about 30 px): both pairs joined through the push, readable as clasped hands, his sleeve a cloth cuff where Blender's is a blocky tube; nothing fused or smeared",
+        "skin_check": "lead4 drawn light (545-581: the Lead's face drawn over her face region at 545-557; at 569-581 her place is a man in a dark suit), lead_E11b drawn light (605-617, a pale face at the right edge), follow6 lighter (light-skinned)",
+        "hand_check": "hands 100%, 100%; facing her 65% (as on Blender's own frames)",
+        "identity": "the Follow held; Lead 1 a man of about 35-40 with curly dark hair (cast: fifties), as both keys drew him; lead4, a Black woman with a grey bob in green who leads, redrawn as a man in a dark suit seen from behind at 569-581",
+        "artifacts": "a dancer at the left of the floor in a skin-toned top reads bare-chested (531-611); a dark object (a shoe or a hat) lies on the floor at the right and slides with the camera",
+        "child": "ok (every crowd figure an adult build at 2x)",
+        "verdict": "fails: lead4 recast as a man (decisions 44); lead_E11b drawn lighter; the bare-reading dancer"
+      },
+      "b_kv3_s119-v3_s119_s123.mp4": {
+        "hands": "as 122: about the same as Blender, both pairs joined, clean",
+        "skin_check": "lead4 drawn light (as 122), lead_E13b lighter (a long-haired lighter figure at his place, 545-569, small), follow_W10a drawn light (569-581: her long dark hair over her face region, by eye as cast), the Follow lighter (lit)",
+        "hand_check": "hands 100%, 100%; facing her 59% (as on Blender's own frames)",
+        "identity": "as 122: lead4 a man in a dark suit from behind at 569-581",
+        "artifacts": "none seen besides",
+        "child": "ok",
+        "verdict": "the best of three; fails on lead4 (decisions 44) and lead_E13b"
+      },
+      "b_kv3_s119-v3_s119_s124.mp4": {
+        "hands": "as 122",
+        "skin_check": "lead4 drawn light (as 122), lead_E13b lighter and drawn light (a long-haired light-skinned figure at his place)",
+        "hand_check": "hands 100%, 100%; facing her 56%",
+        "identity": "as 122: lead4 a man in a dark suit from behind",
+        "artifacts": "the dark object on the floor at the right, as 122",
+        "child": "ok",
+        "verdict": "fails on lead4 and lead_E13b"
+      }
+    }
+  },
+  "pass": {
+    "_what": "decisions 81's crop arm (scripts/m5/skin_pp.py's method, copied: skin_pp's import chain points the prompt log elsewhere): the dancer's whole-person ID region at the key grown 9 px, united with the person Mask R-CNN (torchvision v2, COCO, CPU) finds at their place in the key, less the others' instances and the main couple, grown 4 px and feathered 6; a crop round it upscaled to about 1 MP at denoise 0.75; their working portrait the only reference where one exists (assets/gen/m5/skin/refs/), a prompt naming them alone; pasted back through the mask. Never on a dancer Blender sees from behind at that key (decisions 83)",
+    "denoise": 0.75,
+    "grow_px": 9,
+    "feather_px": 6,
+    "min_cover": 0.25,
+    "score": 0.5,
+    "portraits": {
+      "lead4": "assets/gen/m5/skin/refs/lead4_s95_dk.png",
+      "lead5": "assets/gen/m5/skin/refs/lead5_s95_dk.png",
+      "follow4": "assets/gen/m5/skin/refs/follow4_s97_dk.png"
+    },
+    "people": {
+      "lead4": "a Black woman of about fifty-five with deep dark brown skin and a short grey bob, in a dark green button-up shirt and dark trousers",
+      "lead5": "a Black man in his forties with deep dark brown skin and short black hair, in a dark green striped shirt",
+      "follow4": "a Black woman of about forty with deep dark brown skin and dark hair in a ponytail, in a mauve top"
+    },
+    "prompt_ref": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: {person}, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. {guardrails}",
+    "prompt_noref": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, in the middle: {person}. Real skin with pores, real hair, real fabric, photographic light. {guardrails}"
+  },
+  "_prompt_version": "v1 (seed 118): the class described by where they are in frame, after the couple; the descriptions took the couple whenever one shared their screen side (S2.2: the Follow on the left became 'an older Black woman of about 65', the first description, 'on the left'; S3.2: Lead 2 on the left became an older man, then a Black man; S4.2: her navy sleeve became follow4's mauve top, his hand dark-skinned). v2 (S4.2, seeds 118-119): what the frame holds first, the class far behind; her sleeves held, his hand still drawn brown at three of four keys and a dark face at the edge where her head is out of frame. v3 (every shot from seed 118 on): the couple first, each placed where the rig puts them in frame and named as light-skinned (a white woman, a white man), an insert's frame words where heads are out of frame; then the class behind them, only those whose face the skin render sees and who aren't held (a held dancer is drawn near the render, decisions 94), so S2.2's list goes from about 20 to a few (a deviation from decisions 83's 'every dancer seen', logged); v4 (S3.2, after its v3 keys): v3 with the class's leads described (lead3, Lead 1, behind Lead 2 at both keys: a white man with greying hair at 118's first key, a younger man in an open shirt at its last, an East Asian man at 119's first and lead4 in his place at its last)",
+  "frames_prompt_v2": "Photograph of a West Coast Swing class in a real, faded old ballroom, taken on {lens}: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. {frame} The dancing woman, whose hands and navy sleeves are on the left, is the woman in images 1 and 2. Her partner is {lead}. {hold} {desc} {look} {guardrails}",
+  "desc_template_far": "Far behind them, out of focus, the other dancers, each the same person in every frame with their own skin tone: {list}. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened.",
+  "frames_prompt_v3": "Photograph of a West Coast Swing class in a real, faded old ballroom, taken on {lens}: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. {frame}In front, {pos_f}, the dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans, a white woman, is the woman in images 1 and 2: her face, hair and build. {shoes} In front, {pos_l}, her partner: {lead}, a white man with light skin. {hold} {desc} {look} {guardrails}",
+  "desc_template_v3": "Behind the couple, further back, the other dancers, each the same person in every frame with their own skin tone: {list}. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+}

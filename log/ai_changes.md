@@ -413,3 +413,33 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - Seed 117 (both keys passed) drew lead5 young and light-medium brown from 541 to the end, and recast follow5 as at
     seed 116.
   - The first-key-only pair on seeds 115 and 116 drew lead5 lighter at 541–573, and recast follow5 at seed 116.
+
+## 29. 2026-11-29 — M5: the look test on S4.2, S3.2 and S2.2 (production log 95)
+
+- **FLUX.2 [dev], the keys:**
+  - v1 drew the class's descriptions onto the couple wherever they shared a side of the frame:
+    - S2.2: the Follow as an older Black woman with grey hair;
+    - S3.2: Lead 2 as a Black man;
+    - S4.2: her navy sleeve as a mauve top, his arm dark-skinned.
+  - v2 (S4.2) drew his hand brown at three of four keys.
+  - v3 kept the couple, except S2.2's last key on 118 (the Follow as an older white man with white hair).
+  - Undescribed, lead3 was a different man at every S3.2 key. Described (v4), he held at 118 but got younger.
+  - S2.2's Lead 1 (cast in his fifties) was drawn about 30–45 at every key.
+- **LTX-2.3, S4.2:**
+  - drew real hands in a clasp throughout, his hand closing over hers from above (122, 123) or hooked into hers (124),
+    where the rig rests her hand in his palm;
+  - rearranged the first key's hands within 1–2 frames (1516–1520);
+  - drew his hand ruddier than hers (122, 123);
+  - drew a light-skinned adult in the gap behind his back where Blender's frame is dark (a woman in pink, 122; a man
+    in grey, 123).
+- **LTX-2.3, S3.2:**
+  - drew the meeting of the hands without fingers passing through palms, and a ring on her hand;
+  - drew follow_E08a (a young Black man) as a light-skinned young man (all three seeds), follow_C3 lighter (122), and
+    lead5 as a light-skinned woman (124);
+  - made lead3 younger over the take.
+- **LTX-2.3, S2.2:**
+  - drew lead4 (a Black woman with a grey bob in green, who leads) as a man in a dark suit at 569–581 (all three
+    seeds);
+  - drew lead_E11b (122) and lead_E13b (123, 124) lighter;
+  - drew a dancer in a skin-toned top that reads bare-chested (122);
+  - left a dark object on the floor that slides with the camera (122, 124).

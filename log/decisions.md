@@ -2496,3 +2496,26 @@ Production log 94.
 - **C38:** the camcorder's red light is required in S4.7.
 - **S11.8** is re-searched on round 35's whip at 348, with the whisper tests of decisions 105: never a kiss from any
   side or distance.
+
+## 107. 2026-11-29 — The look test's answer: the models draw hands, not the dance's grip; the rig's grip is fixed and the prompts name it (agent, from production log 95; for M5)
+
+Production log 95; AI changes 29.
+- **The human's question answered.** FLUX.2 and LTX-2.3 draw realistic hands in place of the Blender render's stiff
+  ones, but they draw a handshake or a hooked clasp, not West Coast Swing's open connection (her fingers resting in
+  his upturned palm). On a close, the lead's hand also changed skin. No take of the three passes every check.
+- **The grip is fixed in the rig** (round 36): the open connection's grip at every two-hand and one-hand hold, his
+  palms up and her fingers resting in them, his thumb light. It must hold in the closes S3.2, S4.2 and S6.4, and the
+  Blender shots and the keys follow it.
+- **Route (b)'s key and take prompts, from now on:**
+  - the grip named at closes ("his palms up, her fingers resting in them; not a handshake");
+  - the hands' skin named for each hand in frame;
+  - S3.2's ring on the lead's hand;
+  - "every dancer fully clothed" in the guardrail line (L7);
+  - the couple placed first, and only the faces seen and not held described (L4, replacing decisions 83's "every
+    dancer seen").
+- **L2, L3:** a mid key wherever a flagged dancer first shows a face between the keys, held near the render
+  (decisions 94).
+- **L5:** gaps a close leaves dark are watched for drawn-in people. **L6:** the eye is the inserts' hand check.
+- **L8:** the principals' own references (Lead 1, Lead 2, Partner 3) come before route (b)'s stage, as the Follow's
+  do, to hold their ages.
+- **Then the look test runs again on S4.2 and S3.2** on the fixed grip.
