@@ -183,7 +183,10 @@ class ClonePlan(DS.Plan):
         h.update(Path(DS.__file__).read_bytes())
         import inspect
         h.update(inspect.getsource(ClonePlan).encode())
-        h.update(json.dumps({"main": _CLASS_SEED, "clone": SEEDS["m5_clone_rig"], "cl": CL, "specs": self.specs,
+        # (round 35: the whisper's lean, the half step and the ear are applied after the solve's frames, not in the plan, so
+        # they are left out of the plan's key: a change to them no longer rebuilds the whip's footwork, 15 minutes)
+        cl_ = {k: v for k, v in CL.items() if not k.lstrip("_").startswith(("whisper", "half_step", "ear"))}
+        h.update(json.dumps({"main": _CLASS_SEED, "clone": SEEDS["m5_clone_rig"], "cl": cl_, "specs": self.specs,
                              "items": plan_items()}, sort_keys=True).encode())
         h.update((ROOT / "timing/timing_map.json").read_bytes())
         sizes = {str(p): {k: float(v) for k, v in d.items() if isinstance(v, (int, float))} for p, d in self.dims.items()}
@@ -1019,6 +1022,13 @@ def render_D(name, b0, b1, cams, out_root, variant=None, pre=1.0, size=None):
         for nm in (info["lane1_lead"], info["lane1_follow"]):
             vf.dancers[nm].rig.location = (pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0)
         her_lane = variant
+    if os.environ.get("D_SOLO"):
+        # (round 35's test views: the main couple alone, everyone else hidden, so a far camera sees their silhouette)
+        for nm, d in fl.dancers.items():
+            if nm not in own:
+                for o in d.coll.objects:
+                    o.hide_render = True
+        skip |= {t["slot"] for t in targets(geo)}
     src = bpy.data.collections.new("clone_couple_src")
     for nm in ("clone_lead", "clone_follow"):
         c_ = fl.dancers[nm].coll
@@ -1070,6 +1080,48 @@ def render_D(name, b0, b1, cams, out_root, variant=None, pre=1.0, size=None):
                 cam = DA.make_camera(f"cam_{nm_}", 45.0)
                 cam.location = (float(hd[0]), float(hd[1]) + sg * 1.7, float(hd[2]) + 0.05)
                 cam.rotation_euler = DA.look_rot(cam.location, (float(hd[0]), float(hd[1]), float(hd[2]) - 0.12))
+                out[nm_] = cam
+    if any(c_ in cams for c_ in ("wA", "wB", "farA", "farB", "farC", "farD")):
+        # round 35's views of the whisper in the whip at 348 (the main couple's heads, from D_CAM_JOINTS: the solve's joints
+        # or the placed span's): wA / wB close, from her side and from his, 55 degrees off the line between their heads,
+        # following them (the line smoothed over half a second); farA-D from 6 m at eye height, still, on the class line's
+        # -Y, +Y, -X and +X sides of where their heads are at the words' middle (351)
+        Zc = np.load(ROOT / os.environ.get("D_CAM_JOINTS", "renders/m3/dance/final/joints.npz"))
+        zf = np.asarray(Zc["frames"], int)
+        # (a solve's joints are where the solve has the main couple; the render moves them as the placing does)
+        mv_ = np.zeros(3)
+        if "joints_solved" in os.environ.get("D_CAM_JOINTS", ""):
+            mv_ = np.array([pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0])
+        HL = Zc[f"kp_{F['lead_name']}"][:, [0, 14, 15, 16, 17]].mean(1).astype(float) + mv_
+        HF = Zc[f"kp_{F['name']}"][:, [0, 14, 15, 16, 17]].mean(1).astype(float) + mv_
+        k_ = np.ones(15) / 15.0
+        sm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 7, mode="edge"), k_, mode="valid") for j in range(3)], 1)
+        HLs, HFs = sm(HL), sm(HF)
+        for nm_, sgn in (("wA", 1.0), ("wB", -1.0)):
+            if nm_ not in cams:
+                continue
+            cam = DA.make_camera(f"cam_{nm_}", 45.0)
+            for f in frames:
+                i = int(np.clip(np.searchsorted(zf, min(f, fz)), 0, len(zf) - 1))
+                M = (HLs[i] + HFs[i]) / 2.0
+                u = (HFs[i] - HLs[i]) * sgn
+                u[2] = 0.0
+                u /= max(np.linalg.norm(u), 1e-6)
+                c_, s_ = math.cos(math.radians(55)), math.sin(math.radians(55))
+                d = np.array([u[0] * c_ - u[1] * s_, u[0] * s_ + u[1] * c_, 0.0])
+                loc = M + d * 1.7 + np.array([0.0, 0.0, 0.12])
+                cam.location = tuple(loc)
+                cam.rotation_euler = DA.look_rot(tuple(loc), tuple(M - np.array([0.0, 0.0, 0.08])))
+                cam.keyframe_insert("location", frame=f)
+                cam.keyframe_insert("rotation_euler", frame=f)
+            out[nm_] = cam
+        i51 = int(np.argmin(np.abs(zf - frame_of(351.0))))
+        M51 = (HL[i51] + HF[i51]) / 2.0
+        for nm_, dv in (("farA", (0.0, -1.0)), ("farB", (0.0, 1.0)), ("farC", (-1.0, 0.0)), ("farD", (1.0, 0.0))):
+            if nm_ in cams:
+                cam = DA.make_camera(f"cam_{nm_}", 50.0)
+                cam.location = (float(M51[0]) + 6.0 * dv[0], float(M51[1]) + 6.0 * dv[1], 1.6)
+                cam.rotation_euler = DA.look_rot(cam.location, (float(M51[0]), float(M51[1]), float(M51[2]) - 0.35))
                 out[nm_] = cam
     Rr = cfg["render"]
     DA.render_settings(tuple(size or Rr["preview_size"]), Rr["preview_samples"])

@@ -2541,3 +2541,28 @@ Production log 95; AI changes 29.
   107).
 - **A standing safety rule,** like decisions 68's: neither partner ever grabs the other's hand. It goes into the dance
   standards.
+
+## 109. 2026-11-29 — Rig round 35 taken: the whip at 348 with the lead's whisper; round 36 is the grip and a couple leaving through the door (agent, from production log 96; for M5)
+
+Production log 96.
+- **Proposals 214–218 accepted:**
+  - solve D on the plan's whip at 348;
+  - the whisper's lean of the lead alone in its closed hold;
+  - the clone plan's cache key without the post-solve keys;
+  - the review cameras.
+  The human's tests are met: never a kiss from any side at 6 m or close, his arms within the dance's own ranges.
+- **Question 145:** the main couple's draw stays early (0.49 beat). An early cue is what the human's rule asks, and the
+  fix would push his hand over 1.3 m/s.
+- **Question 146:** accepted. 342's last beats lead into the whip.
+- **Question 147:** accepted, a near miss with nothing through.
+- **Question 148:** S11.8's camera keeps her side and avoids his back-to-lens angles where their heads overlap.
+- **Round 36:**
+  1. **The grip (decisions 108),** at every joined hand of every couple (the class, the crowd, the clones, solve D and
+     the montage). His cupped hand, her fingers resting on his middle and ring fingers, thumbs out of the way, nobody
+     grabbing. Her hand turns in his cup under a raised hand.
+  2. **A crowd couple leaving through the door** (decisions 106, C31): one of the couples leaving at 124, walking off
+     the floor and out through the door behind her in S5.2 and S5.6. A couple whose dancers are dark-skinned meets
+     rule 2 there. Nothing through anyone, on the door scene's clock.
+  The follows' bodies are unchanged except their hands. Everything else is diffed against the archives (rounds 28–35).
+- **The manifest:** the animatic keeps its process-id files outside the hashed folders (in `scratch/`), so
+  `scripts/manifest.sh` can run cleanly while it works.

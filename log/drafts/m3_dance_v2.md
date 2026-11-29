@@ -7172,6 +7172,142 @@ The reel's stills from each side at 352.5, round 34 above round 33, are `renders
 - **144. His back in the reel:** the stills from +Y show him bowed well over her (trunk 19°, his neck and head 41° on it by the
   keypoints) to put his face at her ear from beside. Does it read as a whisper, or as too much of a bow?
 
+### Thirty-fifth round: the whip at 348 (decisions 105)
+
+Round 34 is the base (production log 93, decisions 104, d8c808d). Human interventions 40 answered question 20 with option 3:
+"go with option 3 -- at a distance, the others are reading as a kiss, and also his arms are in an unnatural position". The plan
+(`config/m5_sequence.json`, rebuilt by the agent at 3527334, not touched here) has WHIP 348 for eight beats to 356, her anchor
+held 356–365 and the freeze from 365; the montage variants (304–340) are untouched. This round:
+1. **Solve D re-solved on the new plan.** Round 34's `half_step` comes out. The whisper entry moves to the whip: S11.8's "Cancel
+   anytime" (349.98–351.9) in the whip's closed hold, the lead's lean alone as rounds 33 and 34 built it for the class's whips,
+   the hand's turn about the palm included. The clones are placed as before; "Sugar... push." (352, 354) falls on her way out.
+2. **The human's two tests, standing now for every whisper:**
+   - never a kiss from any side or distance: the noses at least 25 cm apart, his face beside her ear, not toward her face,
+     looked at from both sides and from about 6 m;
+   - his arms natural, within the rig's shoulder and wrist ranges as the dance has them.
+3. **The follows unchanged** against the solve without the lean, everything before 348 against the archives (rounds 28–34),
+   the final freeze as before.
+Writes are atomic. Time-boxed to two hours from 15:42. The camera plan's pass and the look test ran beside it.
+
+**Where it landed:**
+- **The whisper in the whip — met.** His nose is 14.1–18.5 cm from her right ear through the words (the clone couple's
+  13.0–18.3). Without the lean it is 44.5–54.5 cm (40.5–50.9).
+- **Never a kiss — met on the numbers; the renders are for the eye.**
+  - The noses are at least 26.9 cm apart (the clone couple's 25.9).
+  - His nose is beside her ear, never before her face: 4–18 cm behind her face's middle and 16–23 cm out to her right ear's
+    side (the clone couple's 7–15 behind, 19–23 out). That is where it is in the class's four whispers (5–20 behind, 15–27 out),
+    and not where round 33's lean at 348 had it (27 cm in front of her face).
+  - His face looks away from hers: at least 27° off the line to her nose (median 77°). The least is a moment at 350.25, as the
+    whip turns them, their faces then at right angles; the clone couple's least is 36°. The class's whispers' least is 32°.
+  - The renders are from both sides close and from 6 m on four sides (5 below). The four class whispers are rendered from 6 m
+    too.
+- **His arms natural — met.** His wrists' and shoulders' frames over the rig's ranges are the solve without the lean's to the
+  frame. The wrists' 65 and 65 frames over (flexion to 75°) are the whip's own, in the dance. Hand moves over 1.3 m/s go 1 → 0.
+  - His joined hand turns at most 7.9° about the palm, the palm's middle moving at most 2.4 mm.
+  - His other hand is unchanged.
+- **The follows — met.** Her joints, and the clone follow's, are the solve without the lean's to the bit (0.0 m). Her hands
+  are unchanged.
+- **Motion — met.** His head is at most 1.20 m/s (1.08 without the lean; the clone lead's 0.81). The lean eases in over the 1.6
+  beats before the words, its shoulder line held square through the whip's entry (to 349.2, let go by 351.2), and out over
+  351.9–353.4 as she goes out.
+- **Nothing through anything — met but for one deeper contact.**
+  - His upper body is at least 0.4 cm clear of her where the lean brings it nearer (his right upper arm by her torso at 351.33;
+    the clone couple's 0.3 cm).
+  - The whip's closed hold's capsule contact is the dance's own, the same without the lean: his right forearm by her left upper
+    arm, 48 frames, 6 cm.
+  - The rig's audit has one deeper contact: her right fingers, in his left hand, 1.76 cm into his chest's mesh against 1.15
+    without the lean (11 frames, the clone couple, 350.8).
+  - Couple to couple, nothing through in the final chorus or the freeze. The whip's turn brings neighbouring clone leads
+    within 11.6 cm (E01a and E02a at 350.05; 12.7 cm without the lean), three pairs under 20 cm (question 147).
+- **Everything before 348 — not quite (question 146).** The plan's lead-in to the whip changes the last beats of the sugar push
+  at 342 in solve D:
+  - her from 345.31 (at most 1.7 mm to 346 and 1.3 cm to 347.5, then her hands up to 11.7 cm in the half beat before 348, his
+    draw coming);
+  - his from 345.86 (his right foot's anchor steps up to 22.6 cm at 346–347, re-planned into the whip's entry).
+  Every other span is its archive's to the bit (`scratch/m3_dance/r35/diff_all.py`):
+  - the class from verse 1 to the bridge, the door scenes, the prelude;
+  - the clone floor's clones and freeze;
+  - the six montage variants.
+  The final chorus changes from 345.31, the final freeze in full: it holds the new anchor. In the crowd only `final` and
+  `final_freeze` change.
+- **The whip's entry check fails for the main couple (question 145).** His draw reads 0.49 beat ahead of her curve, against 0.1
+  to 0.3. It is the dance's own, without the lean; the clone couple's passes at 0.29.
+  - Drawing his left hand 0.08–0.12 count later fixes it, but his hand then moves at 1.35–1.42 m/s (2–4 moves over 1.3).
+  - Left as the plan has it.
+
+**1. Solve D on the new plan** (`config/clone_rig_D.json`):
+- `half_step` is null; round 34's is kept as `half_step_round34`, its lean as `whisper_round34`.
+- The plan's items from 304: SPH 312, hold, SP ×4, WHIP 348 (8), hold 356 (9), the freeze from 365.
+- Its footwork (the whip's settle) took 908 s to build, uncached. The clone plan's cache key now leaves out the whisper, the half
+  step and the ear (`dance_clones.ClonePlan._feet_cache_path`), which are applied after the frames, not in the plan. That plan
+  was carried over to the new key (`scratch/m3_dance/r35/cache_key.py`), and the solve without the lean re-solved on it is the
+  first to the bit.
+
+**2. The whisper in the whip** (`whisper`, both couples; `config/whispers_rig.json` `lean` with no overrides, so it is the
+class's lean):
+- it eases in over 348.3–349.9, before "Cancel anytime", and out over 351.9–353.4, the whip's 5 to 7;
+- his right ear's side: her right ear is the nearer, 45–52 cm without the lean;
+- the chest, upper chest and neck capped at 18°, 20° and 28°;
+- his right shoulder girdle kept, his shoulder line square to 349.2;
+- his joined (left) hand turned up to 8°.
+
+| | the main couple | the clone couple | the class's four whispers (rounds 33–34) |
+|---|---|---|---|
+| his nose to her right ear in the words (m) | 0.141–0.185 | 0.130–0.183 | 0.136–0.241 |
+| noses, least (m) | 0.269 | 0.259 | 0.257–0.289 |
+| his nose behind her face's middle (m) | 0.04–0.18 | 0.07–0.15 | 0.05–0.20 |
+| his nose out to her ear's side (m) | 0.16–0.23 | 0.19–0.23 | 0.15–0.27 |
+| his face off the line to her nose, least / median (°) | 27 / 77 | 36 / 66 | 32–47 / 67–78 |
+| his head, fastest (m/s) | 1.20 | 0.81 | 0.67–1.22 |
+| his wrist and shoulder frames over the rig's ranges, with / without the lean | 65 / 65, 0 / 0 | 65 / 65, 0 / 0 | |
+
+Tried and dropped:
+- from her side more (out_w 0.9): his face's least angle 29°, the same distances;
+- a lighter look (0.7): his nose 26–34 cm from her ear;
+- shifting his draw later for the entry check (question 145).
+
+**3. The outputs**, each file written to a temporary name beside it and renamed (`scratch/m3_dance/r35/install.sh`;
+`dance_clones.place` writes its own atomically): `renders/m3/clones_solve_D/`, placed into `renders/m3/dance/{final,
+final_freeze}/` and `renders/m5/crowd_solved/{final,final_freeze}/`. The checks:
+- `scratch/m3_dance/r35/kiss_check.py`: noses, his nose in her head's frame, his face against hers;
+- `d_check.py`: against the solve without the lean;
+- `scripts/m3_crowd_check.py` on the final chorus and the freeze, with and without the lean;
+- `diff_all.py`.
+
+**4. The review video** (`renders/m5/scenes_review35/m3_whip348_round35.mp4`, 57 s, 1280×720; Eevee, 8 samples, 640×360 a view):
+- S11.8 close from her side and his, the lean beside the solve without it, at full speed with the song and at half speed;
+- S11.8 from 6 m on four sides (still cameras on the class line's −Y, +Y, −X and +X of their heads at 351), with the couple
+  alone (a test view, everyone else hidden) at full and half speed, and in the crowd;
+- S12.1's way out (351.5–357.5) from her lane's side and from 6 m;
+- the freeze (363–368);
+- the four class whispers from 6 m, either side of the line between them.
+Stills of S11.8 at 350.25 and 351.3:
+- from 6 m on four sides with the couple alone: `renders/m5/scenes_review35/S11.8_6m_alone_stills.png`;
+- close from both sides: `S11.8_close_stills.png`.
+What I see from 6 m: a close hold with his head bowed beside hers at her right ear, their faces never meeting. From −X and +X
+(side on) his face is above and beside her head. From −Y at 350.25 his back hides her, and their heads overlap in the frame.
+That view is the one to look at for a kiss (question 148). In the crowd, the four still cameras see them mostly between other
+couples.
+`dance_clones.py renderD` gains cameras `wA`/`wB` (close, following the couple) and `farA`–`farD`; `dance_scenes.py render`
+gains `farA`/`farB` for the class's whispers.
+
+`scripts/manifest.sh` was run after.
+
+**Proposals for decisions 109** (listed under "Thirty-fifth round (for decisions 109)" below): 214 to 218.
+
+**Open questions for the coordinator, from 145.**
+- **145. The main couple's whip entry at 348** reads his draw 0.49 beat ahead of her curve (the rig's check wants 0.1–0.3; the
+  clone couple's is 0.29). It is the dance's own, with or without the lean. Shift his draw 0.08 count later? That fixes the
+  entry, but his left hand then peaks at 1.35–1.42 m/s. Or leave it?
+- **146. Before 348:** the plan's lead-in to the whip changes the sugar push at 342's last beats (his anchor steps up to 23 cm
+  at 346–347, her hands up to 12 cm in the half beat before 348). It's the plan's own transition. Accept, or should the
+  planner hold 342's anchor and start the whip's entry at 348?
+- **147. The crowd's leads in the whip:** the whip's turn brings neighbouring clone leads within 11.6–19.4 cm (three pairs,
+  12.7 cm without the lean). Nothing goes through. Fine, or space the slots?
+- **148. From −Y at 350.25 (6 m, his back to the camera) their heads overlap in the frame.** It is the moment his face is
+  least turned from hers (27°), their faces at right angles, his nose 27 cm from hers. Does it read as a whisper, or does that
+  angle need avoiding in the camera plan?
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -8127,6 +8263,33 @@ scratchpad, not kept:
      - checks: `scratch/m3_dance/r34/reel34_check.py` (the reel against round 33's solve), `diff_all.py`, `scripts/
        m3_crowd_check.py` on the final span;
      - `dance_scenes.py render` gains a close camera on the joined hand (`hand`) and the kind `whisper_r33`.
+
+### Thirty-fifth round (for decisions 109)
+
+214. **Solve D on the plan's whip at 348** (`config/clone_rig_D.json`; the plan rebuilt at 3527334, not touched here):
+     - round 34's step taken out (`half_step` null, kept as `half_step_round34`);
+     - the clones placed as before;
+     - the final freeze holding the whip's anchor;
+     - the montage variants and every span but the final chorus and its freeze to the bit.
+     The plan's lead-in changes 342's last beats from 345.31 (question 146).
+215. **S11.8's whisper in the whip's closed hold** (`whisper`: in 348.3–349.9, "Cancel anytime" 349.98–351.9, out 351.9–353.4,
+     both couples; the class's lean from `config/whispers_rig.json`, no overrides; round 34's kept as `whisper_round34`):
+     - his face 13–19 cm from her right ear, beside it (4–18 cm behind her face's middle, 16–23 cm out to the side);
+     - the noses at least 25.9 cm apart, his face at least 27° off hers;
+     - his head at most 1.20 m/s;
+     - her joints and the joined hands the solve without the lean's;
+     - his wrists and shoulders over the rig's ranges exactly as the dance has them.
+216. **The two tests for every whisper** (decisions 105), checked on keypoints by `scratch/m3_dance/r35/kiss_check.py` (the
+     noses, his nose in her head's frame, his face against the line to hers), and on renders close from both sides and from
+     6 m on four sides (alone, and in the crowd), the class's four whispers included.
+217. **The clone plan's cache key leaves out the whisper, the half step and the ear**
+     (`dance_clones.ClonePlan._feet_cache_path`): they are applied after the frames, and the whip's plan takes 15 minutes to
+     build. The plan built at 15:57 is carried over to the new key; re-solved on it, the solve is the first's to the bit.
+218. **Review tooling:**
+     - `dance_clones.py renderD`: cameras `wA`/`wB` (close, following the couple, moved as the placing moves them) and
+       `farA`–`farD` (6 m, still), with `D_SOLO` for the couple alone;
+     - `dance_scenes.py render`: `farA`/`farB` for the class's whispers;
+     - `scratch/m3_dance/r35/renders.sh` and `renders2.sh`.
 
 ## Open questions for the human
 

@@ -844,6 +844,22 @@ def render_review(name, kind, b0, b1, cams, out_root):
                 cam.keyframe_insert("location", frame=f)
                 cam.keyframe_insert("rotation_euler", frame=f)
             camobjs["hand"] = cam
+        if "farA" in cams or "farB" in cams:
+            # (round 35, decisions 105's "never a kiss": from 6 m at eye height, still, square to the line between their heads
+            # at the words' middle, from either side of it (farA, farB))
+            bw = 0.5 * (E["words"][0] + E["words"][1])
+            gw = DS.Grid(swing=cfg["swing"])
+            iw = int(np.clip(np.searchsorted(zf, int(round(gw.time(bw) * 30))), 0, len(zf) - 1))
+            Mw = (hl[iw] + hf[iw]) / 2.0
+            uw = hf[iw] - hl[iw]
+            uw[2] = 0.0
+            uw /= max(np.linalg.norm(uw), 1e-6)
+            pw = np.array([-uw[1], uw[0], 0.0])
+            for nm_, sgn in (("farA", 1.0), ("farB", -1.0)):
+                if nm_ in cams:
+                    loc = Mw + pw * 6.0 * sgn
+                    loc[2] = 1.6
+                    camobjs[nm_] = _cam_at(DA, f"cam_{nm_}", tuple(loc), tuple(Mw - np.array([0.0, 0.0, 0.35])), 50.0)
         for nm_, sgn in (("her", 1.0), ("his", -1.0)):
             if nm_ not in cams:
                 continue
