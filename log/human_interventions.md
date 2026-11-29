@@ -548,3 +548,15 @@ Append-only. Every human action: when, what, and why.
   - **S2.5's whisper** (the whip at 40, in the accepted span) gets no lean. It stays as accepted. Round 33's lead-only
     lean is for S4.7, S4.7b, S6.9, S7.2 and the reel at 348.
 - **Done by the agent:** decisions 98; the animatic's overlay changes sent to its builder.
+
+## 38. 2026-11-29 — The REC dot reads as hers
+
+- **Note** (verbatim): "oh also the "REC" as positioned implies that the follow is the one doing the recording"
+- **Read as:** in S2.2 the "● REC" label rides beside the Follow's head (the cut list's "REC dot tracks her"), so it
+  reads as her own camera. The meaning is the opposite: she is the one being recorded. So:
+  - the "● REC" indicator stays fixed in the frame's corner, as the camcorder's own on-screen display (as S1.4 has
+    it);
+  - what tracks her is a camcorder-style tracking frame (corner brackets) on her, the subject in the viewfinder.
+- **Done by the agent:** decisions 100; the fix sent to the animatic's builder; the cut list's S2.2 overlay cell laid as
+  a suggestion in the brief ("REC dot fixed in the corner (the camcorder's); a tracking frame follows her") for the
+  human to accept.

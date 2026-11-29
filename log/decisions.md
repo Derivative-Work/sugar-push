@@ -2385,3 +2385,12 @@ Production log 90.
 - **A16:** the watchers lean on the rail, hands on it, at slice 3's next pass.
 - **A17:** the window guardrail judges each shot's own record, with the dancers. Any sighting from S7.4 on must be lit.
   Both counts stay in the report.
+
+## 100. 2026-11-29 — The REC dot stays in the corner; a tracking frame follows her (human, from human interventions 38; for M5)
+
+- **S2.2's overlay:** "● REC" fixed in the frame's corner, the camcorder's own indicator, never beside a person. A
+  camcorder-style tracking frame (thin white corner brackets) follows the Follow from the shot's real camera, so she
+  reads as the one being recorded.
+- **The same rule everywhere:** a REC indicator never moves with or sits beside a person.
+- **The cut list's S2.2 overlay cell** is laid as a suggestion in the brief: "REC dot fixed in the corner (the
+  camcorder's); a tracking frame follows her". `docs/cut_list.md` is mirrored once it's accepted.
