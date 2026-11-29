@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT / "blender"))
 import dance_post as DP  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
-SPANS = ("verse1", "rotation1", "chorus1", "chorus1_tail", "verse2", "rotation2")
+SPANS = ("verse1", "rotation1", "chorus1", "chorus1_tail", "verse2", "rotation2", "chorus2", "verse3")
 GRID = (("side", "overhead"), ("wide", "line"))
 BAR = 34
 

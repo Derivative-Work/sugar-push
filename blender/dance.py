@@ -18,7 +18,7 @@ API (for the lead agent, to put the dancers into the ballroom without resetting 
 CLI (a plain floor with the lane marks, the cameras, previews, guides, checks):
     blender -b --factory-startup --python blender/dance.py -- --span chorus1 [--what solve,preview,guides,stills]
   --span: a name in config/dance.json "spans" (verse1, rotation1, chorus1; from round 25 chorus1_tail, verse2,
-  rotation2, from the whole-song plan) or "bar_a:bar_b".
+  rotation2, from the whole-song plan; from round 27 chorus2, verse3) or "bar_a:bar_b".
   Writes renders/m3/dance/<span>/: preview frames per camera, guides/<kind>/ (depth PNGs; pose joints and camera
   as npz for blender/dance_post.py, which draws the OpenPose skeletons, makes the MP4s, the contact sheets and the
   plots), checks.json (with, since the third round, "signals": every lead signal against the follow's response,
@@ -146,11 +146,14 @@ WHIP_J_DRAW = (1.57, 2.42, 2.6, 3.6)   # and when: in from, in by, out from, out
 # held hands went 1.34 to 1.58 m/s, smaller alone (0.25) never read)
 WHIP_J_DRAW_M_PAIR = {"lead1/follow2@72": 0.23, "lead1/follow1@40": 0.25, "lead5/follow5@34": 0.28, "lead3/follow4@88": 0.28}
 WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2@72": 0.09, "lead1/follow1@40": 0.06, "lead5/follow5@34": 0.04, "lead3/follow4@88": 0.04,
-                          "lead2/follow3@99": 0.05}
+                          "lead2/follow3@99": 0.05, "lead1/follow3@203": 0.085}
 # (round 25: Lead 1 with follow2's draw by "@72", their whip in chorus 1, not their whip at 142 in verse 2, whose draw it kept
 # under 5 cm, never readable; Lead 2's two whips in chorus 1's tail, after the held anchor and after a whip, drawn 0.05 count
 # later: read 0.40 and 0.45 beat ahead of her curve, now 0.30 and 0.35, still before his turn. Round 26: the whip at 107's
-# draw as the rest, her shorter step of 2 there (WHIP_AFTER_WHIP_FOL_FEET) taking its curve 0.35 behind it, before his turn)
+# draw as the rest, her shorter step of 2 there (WHIP_AFTER_WHIP_FOL_FEET) taking its curve 0.35 behind it, before his turn.
+# Round 27: Partner 3's whip at 203, straight after his whip at 195, her step of 2 there further left (WHIP_AFTER_WHIP_TALL_FEET):
+# drawn as the rest it read 0.55 ahead of her curve; 0.07 later 0.35 (0.1 before his turn), 0.085 later 0.30 (0.05 before),
+# 0.10 later 0.25 with his turn, 0.16 after his turn and his held hand 1.31 m/s)
 WHIP_J_DRAW_CARRY = 0.0       # and carried with this share of his centre of mass's move across the slot (round 21)
 WHIP_J_DRAW_COM = 0.0         # the joined hands across the slot against his centre of mass, by this share of his sway (round 21)
 WHIP_J_DRAW_FIT = 0.12        # his draw up to this much sooner (counts) where her path curves sooner than WHIP_J_CURVE_REF
@@ -177,6 +180,22 @@ CLOSED_HAND_DOWN = 0.04      # it goes to her back's surface. Round 18: at the e
 CLOSED_FINGERS_SPINE = 1.0   # his fingers turned this share toward her spine, along her back
 WRIST_HOLD = {"flex": 75.0, "ext": 40.0, "uln": 30.0, "rad": 20.0}   # his right wrist's limits in the hold (dance_body.WRIST
 # elsewhere, 25/25/15/10: within them the hand went on straight past her back)
+# his right wrist's limits eased from the free hand's (dance_body.WRIST) to WRIST_HOLD as the hold's weight goes from
+# WRIST_HOLD_BLEND[0] to [1], in whips from beat WRIST_HOLD_BLEND_FROM (round 27: switched at 0.5, the hand turned within its
+# new range in a frame and his wrist and elbow jumped 3.5 to 5 cm as the hold formed, Partner 3's whips at 195 and 203 and
+# lane 0's at 189; None: switched at 0.5, as before)
+WRIST_HOLD_BLEND = (0.25, 0.75)
+WRIST_HOLD_BLEND_FROM = 168
+# and as the hold forms (its weight rising) in whips from that beat: his palm taken out of her back by at most this much a frame
+# (CLOSED_PALM_RISE elsewhere; None: that), kept this much further off her back on its way round her while the hold's weight is
+# under 0.7, easing to none by 1 (m), and that correction low-passed over FORM_TAU_S instead of SURFACE_TAU_S (s; None: that).
+# Round 27: at 189 and 195 his palm came round her 4 cm a frame toward her back, reached it before the low-passed correction
+# did, and was taken 3 cm out in a frame, his wrist and elbow jumping 4 to 7 cm. All off: 0.012 a frame took chorus 2's jumps
+# 5 -> 3 (the most 4.9 -> 3.5 cm) but his fingers 3.4 -> 4.0 cm into her back (0.018: 4 jumps, 4.0 cm); 2 cm more room, or the
+# correction over 0.03 s, made the jumps worse (7 and 6, his elbow 6.4 to 6.7 cm a frame) and brought 203's back
+CLOSED_PALM_RISE_FORM = None
+FORM_ROOM_EXTRA = 0.0
+FORM_TAU_S = None
 WHIP_FRAME_DEG = 20.0        # his chest turned to his left in the whip's closed hold, his right shoulder toward her (round 19)
 FA_SMOOTH_TAU_S = 0.1         # his forearm off her back as one smooth push, low-passed over this (s; 0: the passes; round 21)
 FA_SMOOTH_MAX_M, FA_SMOOTH_ITERS = 3.2, 7   # the most it pushes the pole (8 passes of 0.4 m), bisection steps
@@ -1161,7 +1180,13 @@ class Floor:
                 Sl = ld.body.head("RightArm")
                 # (his shoulder blade drawn further forward round her, and his elbow less low: a frame; round 18)
                 ld.state["shb_max_Right"] = 18.0 + (SHB_HOLD_DEG - 18.0) * w
-                if w > 0.5:
+                if WRIST_HOLD_BLEND is not None and self.plan.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM:
+                    # (eased in with the hold's weight: WRIST_HOLD_BLEND; round 27)
+                    kw_ = DS.smoother((w - WRIST_HOLD_BLEND[0]) / (WRIST_HOLD_BLEND[1] - WRIST_HOLD_BLEND[0]))
+                    if kw_ > 0.0:
+                        ld.state["wrist_lim_Right"] = {k_: DB.WRIST[k_] + (WRIST_HOLD[k_] - DB.WRIST[k_]) * kw_
+                                                       for k_ in WRIST_HOLD}
+                elif w > 0.5:
                     # (his wrist bent round the edge of her back, so his palm lies on her shoulder blade with the fingers
                     # across it; round 19)
                     ld.state["wrist_lim_Right"] = WRIST_HOLD
@@ -1199,9 +1224,13 @@ class Floor:
                     srf = self._surface(L.follow, Pl, ("Spine", "Spine1", "Spine2"))
                     if srf is not None:
                         sd_, nr_ = (Pl - srf[0]).dot(srf[1]), (Pl - srf[0]).length
-                        c_ = srf[1] * ((0.03 - sd_) * (1.0 - DS.smoother((nr_ - 0.06) / 0.04)) * kf_) \
-                            if sd_ < 0.03 else Vector()
-                        Pl = Pl + self._steady((L.lead, "forming"), t, fd, c_)
+                        rm_ = 0.03
+                        if FORM_ROOM_EXTRA and self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM:
+                            rm_ += FORM_ROOM_EXTRA * (1.0 - DS.smoother((w - 0.7) / 0.3))     # (round 27)
+                        c_ = srf[1] * ((rm_ - sd_) * (1.0 - DS.smoother((nr_ - 0.06) / 0.04)) * kf_) \
+                            if sd_ < rm_ else Vector()
+                        Pl = Pl + self._steady((L.lead, "forming"), t, fd, c_,
+                                               tau=FORM_TAU_S if self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM else None)
                     # its palm keeps facing her middle and its fingers point on round her as it comes round her side.
                     # His open hand faces her and his hand on her back faces him, so mixed directly the palm's
                     # direction went through nothing and turned over in one frame, the wrist jumping 4 cm (round 12)
@@ -2152,16 +2181,24 @@ class Floor:
                 ld.state["avoid_pt"] = None
                 ratios[kl] = (ld.arm("Right", P0 + off_, y0, n0, po0, t), ratios[kl][1])
             added_ = 0.0
+            rise_ = CLOSED_PALM_RISE
+            wp_ = self._w_prev.get(kl) if hasattr(self, "_w_prev") else None
+            if not hasattr(self, "_w_prev"):
+                self._w_prev = {}
+            if CLOSED_PALM_RISE_FORM is not None and self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM and \
+                    wp_ is not None and 0.0 < t - wp_[0] <= 0.05 and w > wp_[1] + 1e-4:
+                rise_ = CLOSED_PALM_RISE_FORM       # (the hold forming: round 27)
+            self._w_prev[kl] = (t, w)
             for k_ in range(3):
                 sph = [x for x in DB.arm_spheres(ld.body, "Right") if x[2] in ("palm", "finger")]
                 hits = DB.sphere_hits(sph, parts, fd.body)
                 need = max([v[0] for v in hits.values()] or [-1.0])
-                if need <= CLOSED_PALM_DEEP or added_ >= CLOSED_PALM_RISE:
+                if need <= CLOSED_PALM_DEEP or added_ >= rise_:
                     break
                 srf = self._surface(L.follow, P0 + off_, ("Hips", "Spine", "Spine1", "Spine2"))
                 if srf is None:
                     break
-                st_ = min(need - CLOSED_PALM_DEEP + 0.002, CLOSED_PALM_RISE - added_)
+                st_ = min(need - CLOSED_PALM_DEEP + 0.002, rise_ - added_)
                 off_ = off_ + srf[1] * st_
                 added_ += st_
                 ld.state["avoid_pt"] = None
@@ -2179,12 +2216,12 @@ class Floor:
                         sph = [x for x in DB.arm_spheres(ld.body, "Right") if x[2] in ("palm", "finger")]
                         hits = DB.sphere_hits(sph, parts, fd.body)
                         need = max([v[0] for v in hits.values()] or [-1.0])
-                        if need <= CLOSED_PALM_DEEP or added_ >= CLOSED_PALM_RISE:
+                        if need <= CLOSED_PALM_DEEP or added_ >= rise_:
                             break
                         srf = self._surface(L.follow, P1_, ("Hips", "Spine", "Spine1", "Spine2"))
                         if srf is None:
                             break
-                        st_ = min(need - CLOSED_PALM_DEEP + 0.002, CLOSED_PALM_RISE - added_)
+                        st_ = min(need - CLOSED_PALM_DEEP + 0.002, rise_ - added_)
                         off_ = off_ + srf[1] * st_
                         P1_ = P1_ + srf[1] * st_
                         added_ += st_
@@ -2404,14 +2441,14 @@ class Floor:
         self._ua_fa_ang[kf] = (t, v_.copy(), a_)
         return v_
 
-    def _steady(self, key, t, d, c):
-        """A correction onto a dancer's surface, low-passed in the frame of her chest (SURFACE_TAU_S), so it rides her
-        as she turns and the nearest point stepping between the mesh's faces doesn't reach his hand."""
+    def _steady(self, key, t, d, c, tau=None):
+        """A correction onto a dancer's surface, low-passed in the frame of her chest (SURFACE_TAU_S, or tau), so it rides
+        her as she turns and the nearest point stepping between the mesh's faces doesn't reach his hand."""
         R = d.body.M(DB.bn("Spine2")).to_3x3().normalized()
         q = R.inverted() @ c
         pv = self._srf_c.get(key)
         if pv is not None and 0.0 < t - pv[0] <= 0.05:
-            q = pv[1].lerp(q, 1.0 - math.exp(-(t - pv[0]) / SURFACE_TAU_S))
+            q = pv[1].lerp(q, 1.0 - math.exp(-(t - pv[0]) / (SURFACE_TAU_S if tau is None else tau)))
         self._srf_c[key] = (t, q.copy())
         return R @ q
 

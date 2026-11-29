@@ -128,7 +128,7 @@ def audit_instance(P, ins):
     u0 = u0 / max(np.linalg.norm(u0), 1e-6)
     add("take-in", _onset(ts, -(VL @ u0), 0.05, P.T(b0 - 0.6), P.T(b0 + 2.0), 0.02),
         _onset(ts, -(VF @ u0), 0.25, P.T(b0 + 0.3), P.T(b0 + 2.5), 0.12))
-    comp = {"SP": 3, "TUCK": 3, "SPIN": 3, "XSP": 4}.get(name)
+    comp = {"SP": 3, "TUCK": 3, "SPIN": 3, "XSP": 4, "SPH": 6}.get(name)     # (the held push's send: on its own 7, round 27)
     if comp is not None:
         add("send", _onset(ts, VL @ u0, 0.05, P.T(b0 + comp - 0.6), P.T(b0 + comp + 1.5), 0.02),
             _onset(ts, VF @ u0, 0.15, P.T(b0 + comp - 0.6), P.T(b0 + comp + 1.5), 0.03))
@@ -421,7 +421,7 @@ def _readable_instance(name, b0, n, ld, fo, L, F, cnt, fz=None, u_slot=None, tse
         # tension she holds and her anchor ending, with his prep adding to it; the onset audit times his prep)
         row("take-in", "carried", "the pull toward him up 1 m/s² (felt)", first(pull - pull[i0] >= FELT_MS2, 0.25,
             2.5), "her body 5 cm toward him", first(-sF >= READ["felt"], 0.25, 2.5), decisive=False)
-        comp = {"SP": 3, "TUCK": 3, "SPIN": 3, "XSP": 4}.get(name)
+        comp = {"SP": 3, "TUCK": 3, "SPIN": 3, "XSP": 4, "SPH": 6}.get(name)
         if comp is not None:
             w = (cnt >= comp - 1.2) & (cnt <= comp + 1.2)
             iF = np.nonzero(w)[0][np.argmin(sF[w])]

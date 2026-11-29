@@ -1,0 +1,59 @@
+{
+ "_what": "round 27's review of chorus 2 and verse 3 to S8.1 (scripts/m3_dance_review_video.py --clips): each clip full speed, then half speed; beats on the grid (timing/timing_map.json), two of the pipeline's preview views side by side",
+ "clips": [
+  {
+   "title": "the held sugar push at 168, Partner 3 and the Follow, close",
+   "b0": 166.5,
+   "b1": 179.0,
+   "cams": [
+    "side",
+    "overhead"
+   ]
+  },
+  {
+   "title": "the held sugar push at 168, the class wide",
+   "b0": 166.5,
+   "b1": 179.0,
+   "cams": [
+    "wide",
+    "line"
+   ]
+  },
+  {
+   "title": "the whip at 195, Partner 3 ('Cancel anytime' in the hold)",
+   "b0": 194.5,
+   "b1": 203.0,
+   "cams": [
+    "side",
+    "overhead"
+   ]
+  },
+  {
+   "title": "the whip at 203 ('...one listening in' in the hold)",
+   "b0": 202.5,
+   "b1": 211.0,
+   "cams": [
+    "side",
+    "overhead"
+   ]
+  },
+  {
+   "title": "the drift (S6.6): the extended pushes at 179 and 187, overhead",
+   "b0": 178.5,
+   "b1": 195.0,
+   "cams": [
+    "line",
+    "overhead"
+   ]
+  },
+  {
+   "title": "Partner 4 leaves the class (lane 0, 200-215), his follow alone",
+   "b0": 198.0,
+   "b1": 216.0,
+   "cams": [
+    "wide",
+    "line"
+   ]
+  }
+ ]
+}

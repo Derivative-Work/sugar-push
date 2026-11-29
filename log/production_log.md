@@ -15095,3 +15095,346 @@ bash scripts/manifest.sh
     only her. At 1496 another dancer, drawn blonde, passes in front of her place.
   - Made with `scripts/m5/skin_review_crops.py review/m5_q19_S6.3_lead4.jpg S6.3 screen3_k110-109_s111,hold40_s83
     lead4`, plus the two frames.
+
+## 74. 2026-11-29 — M5: the dance rig, twenty-seventh round: the held sugar push at 168 danced on chorus 2's sung counts, Partner 3's whips with the whispers in their holds and Partner 4's exit; beats 16–167 within 2 mm of round 26, the main couple's hand at the whips and the class's misses left for round 28 (built by a subagent, reviewed by the agent; decisions 79; Blender 5.2.5, Eevee)
+
+Round 26 is the base (production log 71, decisions 79). This round takes the rig through beat 222, up to S8.1's clone unison at
+223, from `config/m5_sequence.json`'s items for the main couple and every class lane:
+1. the held sugar push (SPH) as a new pattern: six counts over ten beats on chorus 2's sung counts (1, 2 on "One, two"; the reel
+   over two beats on "reel me in"; 3, the tap, on "Sugar"; a held beat; 4, the step, on "push"; a beat's travel; 5&6, the
+   anchor, on "Five and six"), the reel new geometry (he draws her in over two beats, the stretch carried, no hip sway past her,
+   both on their feet), the beat after 3 a held compression with no drift, as the whips' closed holds are;
+2. then the main couple's items: the hold at 178, the extended pushes at 179 and 187 (S6.6's 2025 drift off the line is the
+   lanes' drifting slots, no new geometry), Partner 3's whips at 195 and 203 with the whispers in their closed holds, the pushes
+   at 211 and 217; the class's lanes as planned, with lane 0's lead (Partner 4) leaving the class at 200 (S7.3);
+3. the standing rules: timing gives way to geometry and safety (decisions 68); the cue a count early from her side; hands about
+   1 m/s and never over 1.3; each move judged by its defining geometry; nothing worse than round 26 on any check; beats 16–167's
+   joints as round 26's (`renders/m3/dance_round26/`, diffed first, after the horizon moved).
+The third dancer (S5.1) and the clones (223 on) are left for later rounds. Time-boxed to about four hours (02:31 to about
+06:30), trials side by side (`scratch/m3_dance/r27/`, notes in `notes.md`); the skin agent's ComfyUI held the GPU until about
+04:00, so the trials solved and rendered nothing; the final run is Eevee's.
+
+**Where it landed** (the new spans, chorus 2 and verse 3, beats 168–222, against round 26's 96–167 and round 24's 16–95; the
+full table is under 6):
+- **Beats 16–167: within 1.8 mm of round 26, not to the bit.** Every frame to 148.5 is identical (verse 1, rotation 1, chorus 1,
+  chorus 1's tail and most of verse 2). Moving the horizon alone (trial G0: the plan built to 235, the held push danced as the
+  stand-in sugar push) moves verse 2 and rotation 2 by under 0.2 mm: lead0, lead6 and follow1 from 148.6 by 0.03 mm at most (the
+  walk round's follow now has a lane to join at 181) and lead1 and the Follow from 167.2 by 0.17 and 0.04. With the held push,
+  the Follow's right leg over the last 0.6 beat of rotation 2 (167.3 to 167.9, the swing into the held push's step of 1) is 1.76
+  mm off: her step of 1 lands 10 ms later (her lag's running median now has the held push's steps after it) and the pass for her
+  own legs places it against her new step of 2. Question 104.
+- **1, met.** The held sugar push danced to the cards: 1 and 2 on "One, two" with the stretch carried (1.19 m apart on both),
+  the reel over 3 and 4 (0.98 → 0.77 m, about 0.2 m a beat), the tap on "Sugar" at 0.60 m, the compression held (her pelvis 0.9
+  cm from 5 to 6, his 0.4), the push on "push" (her step back at 174.01), the travel and the anchor on "Five and six". Her hips
+  at most 4.2 cm down (the sugar pushes' 8.2), the taps clear of each other, no hip sway past her. The send reads 0.15 beat
+  ahead (question 105).
+- **2, met for the main couple.** The hold at 178, the extended pushes at 179 and 187 on the lanes' drifting slots, Partner 3's
+  whips at 195 and 203 (both whip_entry ok: the draw 0.20 and 0.30 beat ahead of her curve), "Cancel anytime" inside 195's
+  closed hold, "one listening in" inside 203's ("Swear there's no" sung over its walk in, as the plan has it), the pushes at 211
+  and 217. Two misses of the main couple's: his fingers 3.4 cm into her back as 195's hold forms (round 26: 1.6), with two hand
+  jumps there, and her hips 3.3 cm down at 2 in the whip at 203 (the accepted whips' most: 2.4), the cost of clearing her
+  crossed feet there (questions 106, 107).
+- **Partner 4's exit** (S7.3): to the table and toward the door on the beat, his follow alone watching him go (3).
+- **Against round 26: not met. Better on the legs and the shoulders, worse on 19 rows, mostly small or the class's.** Better:
+  own legs through 19 → 4 frames (the leads' side passes 13 → 1, from his &3 6 cm to his right from 168), shoulder range 32 → 27
+  arm-frames (her arm in tuck turns 9 → 0), the whip's anchor median 6.8 → 5.3 cm and drop 7.0 → 6.6, hips down for reach 0.104
+  → 0.082 m, the signals at or below 0 2 → 0, the whip_entry 4 of 4. Worse on 19 of the table's rows, 7 of them within round
+  24's levels: the main couple's at the whips (above), the rest the class's or small, with their numbers under 5. Question 108.
+
+**1. The held sugar push** (`pat_SPH` in `blender/dance_steps.py`; the plan's SPH at 168, Partner 3 and the Follow; in 168–222
+no class lane has one, theirs come from 304). Ten beats, counted 1 to 10 inside the pattern, the dancers' six counts on the sung
+ones: 1, 2 her walk in ("One, two", 167.88 and 168.94); 3 and 4 the reel ("reel me in"), her one step on 4; 5 her tap, the
+dancers' 3 ("Sugar", 171.89); 6 the compression held; 7 her step back, their 4 ("push", 173.99); 8 a beat's travel; 9 & 10 the
+anchor, their 5&6 ("Five and six", 175.94, 176.57, 176.94). Her steps R 1, L 2, R 4, tap L 5, L 7, R 8, L 9, R &9, L 10 (his the
+mirror), so she arrives on her right, steps back on the foot that tapped, and ends her anchor on her left as every pattern does.
+- *The reel.* Her walk in is a sugar push's at its first keys (to 1.75), then one steady approach of about 0.2 m a beat
+  (`SPH_REEL_PTS`) into his frame by 5. Pelvis to pelvis: 1.19 m on 1 and on 2 (her steps of 1 and 2 nearly in place, the
+  stretch carried while he eases back on his prep), 0.98 on 3, 0.90 at 3.5, 0.77 on 4, 0.66 at 4.5, 0.60 at the tap: he draws
+  her in over 3 and 4, the hands joined throughout (S6.4). He eases back as in a sugar push and is still from 3.45 (an extra
+  ease back only lengthened her travel). Both dancers' hips' sway is held to 0.3 of itself from 2.5 to 7 (`SPH_SWAY`): no sway
+  past her. Both on their feet: her hips at most 4.2 cm down (the audit's pelvis drop, at 4.14, her trailing foot of 2 lifting
+  0.03 s after her 4 lands, `SPH_TAP_LIFT_S`; the span's sugar pushes 8.2, its tuck turns 5.5); in the hold her pelvis 4 to 5 cm
+  in front of her standing right ankle, his between his feet.
+- *The tap and the hold.* Her tap and his land 4 cm forward of the body (`SPH_TAP_FWD`; the other taps 0.11), beside the
+  standing foot, not toward the partner's (their feet 20 cm apart); the tapped foot rests where it tapped, heel up, until a beat
+  before its step (`TAP_REST_BEATS` 1.5: a step more than 1.5 beats after its own tap). The compression is braked from 5 to 6.4
+  as her anchor is (the pattern's `hold`, `Plan._brake`): from 5 to 6 her pelvis moves 0.9 cm along the slot and his 0.4 (0.4
+  and 0.4 from 5.25), still as the whips' closed holds.
+- *The push.* He sends her on the & before 4: forward 12 cm over 6.0 to 6.7 (`SPH_SEND_M`, `SPH_SEND_T`), settling back to his
+  place by 10; she leaves from 6.4, quick to start and caught by the stretch (`SPH_OUT_EASE`): her pelvis away from him past
+  0.15 m/s from 6.39, her step back on 7 landing at 174.01 ("push" 173.99), pelvis to pelvis 0.79 on 8, 1.08 on 9, 1.20 at the
+  anchor's end. The audit reads the send (its `comp` 6 for SPH) 0.149 beat before her body is 5 cm out: the sugar pushes' 0.31
+  to 0.38, the extended pushes' 0.05 to 0.11 (question 105).
+- *The cards* (`scripts/m5/sequence_plan.py`'s S6.3 to S6.5, on the solved bodies): her landings 168.05 (1), 169.06 (2), the tap
+  at about 172.05 (her left ankle lowest, 3), 174.01 (4), 176.09, 176.68, 177.04 (5&6): every count danced on its word, 0.02 to
+  0.17 beat after it (the follows' landings sit about 26 ms after the count).
+
+**2. The main couple through chorus 2 and verse 3.** The hold at 178 (a beat's marks, connected, her anchor braked), the
+extended pushes at 179 and 187 (sends 0.05 and 0.11 beat ahead, as round 26's extended pushes), the whips at 195 and 203, the
+pushes at 211 and 217 (sends 0.38 and 0.37). S6.6's couples drifting off the line (180–184) is the 2025 drift of the plan's
+route (b): on the rig every lane's slot drifts as it always has (config `drift`), no new geometry.
+- *The whispers.* 195's closed hold (its weight at 0.95 or more) runs 196.65 to 199.16 and holds "Cancel anytime" (196.99 to
+  198.89) whole, his nose 44 to 48 cm from her nearer ear. 203's runs 204.65 to 207.16: "one listening in" (204.78 to 206.96)
+  inside, "no" (204.30) as the hold forms, "Swear there's" (203.37 to 204.21) over the walk in, as the plan's S7.2 has it (the
+  shot 204–207).
+- *The whip at 203*, straight after 195 with Partner 3, 25 cm taller than her: with round 26's rule for a whip after a whip (her
+  step of 2 5 cm shorter) her right foot of 3 landed 15 cm to the left of her left for 7 frames. Her step of 2 now goes 11 cm to
+  her left too where her lead is 15 cm or more taller (`WHIP_AFTER_WHIP_TALL_FEET` (−0.05, 0.11); only 203 in the span): crossed
+  0 frames, her legs not through. It costs her hips 3.3 cm at 2 (1.7 before; 7 cm to her left 2.6 with 4 frames crossed and a
+  frame of legs through; 8 or 6 cm shorter, 4.6). Its draw then read 0.55 beat ahead of her curve; 0.085 count later
+  (`WHIP_J_DRAW_SHIFT_PAIR` "lead1/follow3@203") it reads 0.30 ahead, 0.05 before his turn, his held hand 1.26 m/s.
+- *His hand on her back.* As each closed hold formed, his right wrist's limits switched to the hold's wider ones at its weight
+  0.5, the hand turned within them in a frame, and his wrist and elbow jumped 3.5 to 5 cm (195, 203 and lane 0's 189). The
+  limits now ease in with the weight from 0.25 to 0.75 in whips from 168 (`WRIST_HOLD_BLEND`): 203's two jumps are gone. At 189
+  and 195 the jumps come from his palm itself: coming round her 4 cm a frame toward her back, it reaches her a frame before the
+  low-passed correction does and the palm push takes it 3 cm out in one frame (lead0 at 190.7, 4.9 cm; Partner 3 at 196.8, 3.7),
+  and at 195 his fingers are 3.4 cm into her back at 2.86. A slower push out as the hold forms took the jumps 5 → 3 but his
+  fingers to 4.0 cm; more room on the way round or a quicker correction made them worse (160). Question 106.
+
+**3. Partner 4 leaves the class** (the plan's `exit` at 200, lane 0; S7.3, "Partner 4: efficiency"; `Plan._exit`,
+`Plan._stand_alone`, config `exit`). A new item kind: the hands open over 199 to 199.6 as at a rotation's release; he walks to
+the table at the floor's −Y edge (0.3 m along the slot from his home, y −10.6) in five steps on the beat, 200 to 204, stands 205
+and 206 (the box lifted: its prop and the lift's pose are the cameras' stage's, not the rig's), walks on toward the door in
+eight, 207 to 214, to (4.5, −11.6), and stands there to 222. His follow stands alone at her end, a weight change every other
+beat, her face 0 to 4° off the line to him throughout. On the solved bodies he walks to the table at 1.18 m/s (1.34 at most),
+stands, walks on at 0.89 (1.04 at most) and is still from 214.6; her pelvis drifts 10 cm with her slot; nobody nearer him than
+his own follow as the hands open (1.26 m; the instructor is at the far end, y 9.8). His first key moved from 0.45 to 0.7 beat
+before 200, so his weight starts toward his first step as the hands open (from 0.45 his first step took 1.6 m/s). At 223 the
+plan has his body back in the slot as a clone (S8.1): a later round; for now later items for an exited lead's lane are danced as
+her standing alone and him standing where he went.
+
+**4. The class through chorus 2 and verse 3**, as planned: lane 0 to Partner 4's exit (above); lanes 2 to 5 in their drawn
+patterns; lane 6 restarting at 181 when the walk round's follow (follow1) arrives at 179, new in this round's span. Every class
+whip's entry ok (189 and 209: 0.24 and 0.25 ahead), its feet crossed into the hold only at 209 (2 frames, 2 cm, round 26's
+kind). The leads' legs in side passes: his step of &3 6 cm to his right from 168 (`PASS_LEAD_STEPS_LATE`; round 26's 3 cm before
+168) took them from 6 frames at 4.1 cm to 1 at 1.6.
+
+**5. Against round 26, the checks that are worse** (the new span's numbers; round 26's, then round 24's, in brackets):
+- the main couple's: his hand on her back 3.4 cm (1.6; 1.8) and the five hand jumps (0/2/0; 0/0/0), 189 and 195, above; her hips
+  at 2 in the whip 3.3 cm (2.4; 2.4) and the head's drop there 7.3 (6.2; 7.1), at 203; the partners' feet in the whip's hold 1
+  frame at 2.2 cm (1 at 1.3; 2 at 1.6), at 203's count 3.1;
+- the class's: her legs through in a tuck turn, 3 frames at 4.8 cm (none; none), follow2's at 177, straight after her tuck at
+  171; a side pass's anchor 7.5 cm down at 5.07 (5.3; 6.6), follow0's at 217 after her whip, her stride into 5 49 cm; one free
+  hand over 1.3 m/s, follow0's right at 1.42 in the underarm pass at 191 (none; 2/1/1 by span); an own forearm on her head 8
+  frames at 1.0 cm (1 at 0.7; 10 at 1.4), the underarm passes at 174 and 210; the tuck turn's anchor 5.6 cm at the deepest (5.0;
+  4.4); his arm 6.6 cm from her head at the closest (7.0; 7.1) and the closeness check's fails 12 (3; 9): every one of the
+  span's 11 tuck turns has the noses under 25 cm at their closest (the accepted spans' 12 of 21), at 22.9 cm no closer than
+  theirs (22.0), and one underarm pass's arm;
+- small ones: his forearm on her upper arm in the hold 4.8 cm (4.2; 4.9); the follows' shoulders 462°/s (444; 459); the largest
+  ankle step 16.1 cm (15.8; 15.9) though fewer over 6 cm (96; 120; 242); the largest elbow, wrist and shoulder steps 4.7, 4.9
+  and 1.8 cm (4.0, 4.4 and 1.7; 5.0, 2.8 and 1.8; none over 6); the dynamics' most 12.2 / 10.1 / 103 (11.1 / 9.3 / 91; 13.2 /
+  10.1 / 102); palms connected at most 121 mm (114; 130); the whip's right feet between 81/88% (82/90; 83/90); the sugar push's
+  anchor 0.6 cm at the median (0.4; 0.4); the partners' feet outside the hold 1 frame at 1.8 cm, lane 6's underarm pass at 217
+  (1 at 1.7; none).
+The main couple's are at the whips; I left the class's for a round of their own (question 108).
+
+**6. The standing checks** (every solved frame, all 15 people; `scratch/m3_dance/r27/table27.py renders/m3/dance/`, the final
+run's checks):
+
+| Check | Round 24, beats 16–95 | Round 26, beats 96–167 | Round 27, beats 168–222 |
+|---|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | none; none | none; none | none; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | none; none | none; none | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none | none; none |
+| a hand or forearm in the partner's mesh (all classes: frames, deepest) | 425 fr, 2.6 cm | 426 fr, 2.5 cm | 392 fr, 2.6 cm |
+| own head (forearm) | 10 fr, 1.4 cm | 1 fr, 0.7 cm | 8 fr, 1.0 cm |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 66 fr, 3.0 cm; 1 fr, 1.1 cm | 12 fr, 2.9 cm; 4 fr, 1.7 cm | 10 fr, 3.0 cm; none |
+| in the whip's hold: his forearm on her upper arm (mesh, deepest); his hand on her back; her hand on his arm | 4.9; 1.8; 0.0 cm | 4.2; 1.6; 0.0 cm | 4.8; 3.4; 0.0 cm |
+| own legs through (mesh), all | 20 fr | 19 fr | 4 fr |
+|   own legs, her tuck turns | 0 fr, 0.0 cm | 0 fr, 0.0 cm | 3 fr, 4.8 cm |
+|   own legs, her whips | 0 fr, 0.0 cm | 1 fr, 2.5 cm | 0 fr, 0.0 cm |
+|   own legs, his whips | 2 fr, 2.5 cm | 2 fr, 1.1 cm | 0 fr, 0.7 cm |
+|   own legs, his side pass | 6 fr, 1.5 cm | 13 fr, 2.2 cm | 1 fr, 1.6 cm |
+|   own legs, her free spin | 8 fr, 4.5 cm | 0 fr, 0.0 cm | 0 fr, 0.0 cm |
+|   own legs, her extended side pass | 2 fr, 4.8 cm | 3 fr, 4.4 cm | 0 fr, 0.0 cm |
+|   own legs, between patterns | 2 fr, 1.6 cm | 0 fr, 0.0 cm | 0 fr, 0.0 cm |
+|   own legs, the rest (by pattern) | none | none | none |
+|   shins under 6 cm (own_shins), separate moments | 11, 4 | 4, 3 | 2, 1 |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | none; 2 fr, 1.6 cm | 1 fr, 1.7 cm; 1 fr, 1.3 cm | 1 fr, 1.8 cm; 1 fr, 2.2 cm |
+| hand jumps (over 3 cm) | 0 / 0 / 0 | 0 / 2 / 0 | 5 / 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (5.0) | 0 (4.0) | 0 (4.7) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (2.8) | 0 (4.4) | 0 (4.9) |
+| limb jumps over 6 cm, knee (largest cm) | 77 (9.7) | 39 (10.0) | 29 (9.4) |
+| limb jumps over 6 cm, ankle (largest cm) | 242 (15.9) | 120 (15.8) | 96 (16.1) |
+| limb jumps over 6 cm, hip (largest cm) | 0 (1.2) | 0 (1.2) | 0 (1.1) |
+| limb jumps over 6 cm, shoulder (largest cm) | 0 (1.8) | 0 (1.7) | 0 (1.8) |
+| hand moves over 1.3 m/s, per span | 2 / 1 / 1 | 0 / 0 / 0 | 1 / 0 |
+| held hands, fastest (m/s) | 1.33 | 1.29 | 1.28 |
+| vertical hand moves, follows / leads (m/s, fastest) | 0.98 / 1.20 | 0.96 / 1.19 | 0.97 / 1.16 |
+| turns, follows' shoulders (deg/s, fastest) | 459 | 444 | 462 |
+| shoulder range: arm-frames over the gate (all; her arm in the tuck turns) | 66; 15 | 32; 9 | 27; 0 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 9 of 10; 0.10 to 0.40 | 5 of 5; 0.25 to 0.35 | 4 of 4; 0.20 to 0.30 |
+| the whip's entry: her feet crossed into the hold (whips, frames) | 1 of 11 whips, 2 frames | 1 of 5 whips, 1 frames | 1 of 4 whips, 2 frames |
+| the whip's entry: her pelvis down at 2, head drop (cm, most) | 2.4; 7.1 | 2.4; 6.2 | 3.3; 7.3 |
+| the whip: right feet between, his / hers | 83% / 90% | 82% / 90% | 81% / 88% |
+| the whip's anchor (anchor.py, median / deepest cm) | 4.3 / 8.1 | 6.8 / 7.0 | 5.3 / 6.6 |
+| the tuck turn's anchor (anchor.py, median / deepest cm) | 1.3 / 4.4 | 2.1 / 5.0 | 0.6 / 5.6 |
+| the sugar push's anchor (anchor.py, median / deepest cm) | 0.4 / 0.4 | 0.4 / 0.6 | 0.6 / 0.6 |
+| pelvis drop, the tuck turn, hers / his (pelvis_drop, cm) | 5.8 / 2.4 | 5.7 / 2.2 | 5.5 / 2.5 |
+| pelvis drop, the whip, hers (pelvis_drop, cm) | 8.1 | 7.0 | 6.6 |
+| pelvis drop, every pattern, most (cm) | LSP f 6.6, SP f 9.4, TUCK f 5.8, UAP f 5.7, WHIP f 8.1, XLSP f 7.3 | LSP f 5.3, SP f 9.4, TUCK f 5.7, UAP f 5.0, WHIP f 7.0, WHIP l 4.6, XLSP f 7.7 | LSP f 7.5, SP f 8.2, TUCK f 5.5, UAP f 5.7, WHIP f 6.6 |
+| release -> walk (beats, least) | 0.20 | 0.45 | - |
+| signals at or below 0; readable fails | 0; 0 | 2; 0 | 0; 0 |
+| the tuck: raise -> turn (beats, least); her hand down from (share round, least) | 2.55; 0.64 | 2.57; 0.79 | 2.52; 0.81 |
+| under the arm (body-frame test) | 10/10 | 3/3 | 6/6 |
+| feet planted: slide (mm/s, most) | 0.20 | 0.18 | 0.17 |
+| closeness: noses (least, m); his arm to her head (least, m); fails | 0.220; 0.071; 9 | 0.224; 0.070; 3 | 0.229; 0.066; 12 |
+| the whip's hold: chests apart (least, m); her lean (least, deg) | 0.042; 4.6 | 0.033; 6.0 | 0.042; 6.2 |
+| between couples: torsos (least, m) | 0.813 | 0.801 | 1.035 |
+| hips down for reach (most, m) | 0.098 | 0.104 | 0.082 |
+| dynamics: force / acceleration / jerk (most) | 13.2 / 10.1 / 102 | 11.1 / 9.3 / 91 | 12.2 / 10.1 / 103 |
+| wrists over their range (frames) | 662 | 303 | 253 |
+| palms connected: median / most (mm) | 39.8 / 130.0 | 39.8 / 114.0 | 39.8 / 121.4 |
+| timing, median landings, leads / follows (ms, per span) | -23.5/35.5, -23.4/14.2, -21.1/27.6 | -23.4/40.9, -22.2/34.5, -23.6/17.7 | -22.4/18.6, -24.4/26.4 |
+
+**The renders and the review video.** The skin agent's ComfyUI was down from about 04:00 (the GPU at 291 MiB, no ComfyUI
+process), so the final run is Eevee with the depth guides: `bash scratch/m3_dance/r27/final_chain.sh` at 04:45
+(`DANCE_PLAN_JOBS=20 bash scripts/m3_dance.sh`, then the review video; `renders/m3/dance/logs/pipeline.log`): the footwork
+restored from trial G5b's (its file copied to the live hash `b04153934879ab293e65260d.pkl` once the pre-settle plans of the live
+code and G5b's matched in every array: the live code only names the held push's send timings as constants), round 27's two spans
+first, then round 25's three and the accepted three, the posts and the videos: 1317 s in all (the footwork 15, round 27's spans
+300, round 25's 311, the accepted three 358, the videos 273). This re-renders 16–167's Eevee previews and depth guides too
+(round 26's question 103). Its new spans' joints and checks are trial P14's, file for file (G5b's footwork with the final
+`dance.py`), and the table above is the final run's.
+- **The review video** (`renders/m3/dance/previews/m3_dance_round27_held_push_chorus2.mp4`, 154 s): six clips from the final
+  run's Eevee previews, two views side by side, each at full speed and then at half speed (the audio slowed to match, its pitch
+  kept): the held push at 168 close (side and overhead, 166.5–179), the same beats with the class wide (wide and line), the whip
+  at 195 with "Cancel anytime" (side, overhead), the whip at 203 with "...one listening in" (side, overhead), the drift with the
+  extended pushes at 179 and 187 (line, overhead, 178.5–195), and Partner 4's exit (wide, line, 198–216). Made by
+  `.venv/bin/python scripts/m3_dance_review_video.py --clips scripts/m3_dance_review_clips_round27.json --out
+  renders/m3/dance/previews/m3_dance_round27_held_push_chorus2.mp4`. `scripts/manifest.sh` run after (50174 files).
+
+**Proposals for decisions 82** (listed under "Twenty-seventh round (for decisions 82)" below):
+- 152, the held sugar push, SPH;
+- 153, a held tap's foot resting until a beat before its step;
+- 154, the exit, a new item kind (Partner 4);
+- 155, the horizon to 227, the two new spans, and a follow's lag median not across a walk round;
+- 156, a whip after a whip with a tall lead: her step of 2 to her left, and 203's draw later;
+- 157, his wrist's limits eased in with the closed hold, from 168;
+- 158, his step of &3 in a side pass 6 cm to his right, from 168;
+- 159, the review tooling;
+- 160, the pieces tried and off.
+
+**Open questions for the coordinator, from 104.**
+- **104. Beats 16–167 are within 1.8 mm of round 26, not identical.** Every frame to 148.5 is to the bit; moving the horizon
+  alone moves verse 2 and rotation 2 under 0.2 mm, and the held push moves the Follow's right leg by 1.76 mm over the last 0.6
+  beat before it (her swing into its step of 1). Keeping it to the bit would mean her walk in a sugar push's until about 2.25,
+  which made her surge to 0.74 m/s and all but stop at 3 (trial notes). Accept the 1.8 mm as unchanged?
+- **105. The held push's send reads 0.15 beat ahead**, the sugar pushes' 0.31 to 0.38: the held beat means his frame comes
+  forward on the & before 4 with her already still in the compression, and she leaves as soon as it does. Starting his send 0.2
+  count sooner moved it only to 0.16 and shortened his hold by 5 cm. Is the send as wanted, or should the cue come at the start
+  of the held beat (a shorter hold)?
+- **106. The hand jumps as the whips' holds form at 189 and 195** (5 frames, 3.7 to 4.9 cm) and **his fingers 3.4 cm into her
+  back at 195**: his palm meets her back a frame before the low-passed correction catches it. Leave them for the cameras (both
+  are inside a second of a whip's 2.6 to 2.9, S6.8a's from behind the lead), or a posing round on the hand's way round her?
+- **107. Her hips 3.3 cm down at 2 in the whip at 203**, against the accepted 2.4, is what clearing her crossed feet there cost
+  (15 cm, 7 frames). Accept, or another round on that step of 2?
+- **108. The class's misses in the new span** (5): the tuck after a tuck at 177 (her legs through, 4.8 cm), the side pass after
+  a whip at 217 (her anchor 7.5 cm down), a free hand at 1.42 m/s, the tuck turns' closeness, and the small ones. A round 28 on
+  these, by the same general rules gated from 168, before the clones?
+- **109. Partner 4's exit**: the table at (0.3 m along his slot, y −10.6) and the door path to (4.5, −11.6), his brisk 1.2 m/s
+  walk and the two beats at the table are the rig's guesses for the cameras' stage (the box, the table and the lift are not in
+  the rig). Do they suit the shot?
+
+152. **The held sugar push, SPH** (1; `pat_SPH` and its constants in `blender/dance_steps.py`: `SPH_HOLD` (5, 7), `SPH_SWAY`
+     (2.5, 7, 0.3), `SPH_LEAD_BACK_EXTRA` 0, `SPH_REEL_PTS`, `SPH_BLEND` (1.25, 2), `SPH_SEND_M` 0.12, `SPH_SEND_T` (1.0, 0.3),
+     `SPH_OUT_FROM` 0.6, `SPH_OUT_EASE`, `SPH_TAP_FWD` 0.04, `SPH_TAP_LIFT_S` 0.03; registered in `PATTERNS`, `NAMES`, `LENGTH`
+     10, `SWITCH`, `HANDS`; a pattern's `hold` braked in `_pattern`; its sway in `_sway`), the plan's stand-in for it dropped
+     (`plan_standins` {}), and its send in the audit (`dance_audit`: `comp` 6 for SPH in the signals and `readable`).
+153. **A held tap's foot rests until a beat before its step** (1; `TAP_REST_BEATS` 1.5, in `_feet`'s lift-off times): only the
+     held push has a tap held that long.
+154. **The exit, a new item kind** (3; `Plan._exit`, `Plan._stand_alone`, `c.exited`, config `exit` {table, out, steps}):
+     Partner 4 to the table and toward the door, his follow alone; the box and the table are the cameras' stage's.
+155. **The horizon to 227 and two new spans** (config `horizon_beat` 227, built to 235; spans `chorus2` [43, 50] and `verse3`
+     ["51.1", "56.4"]; `scripts/m3_dance.sh` renders them first, with stills every 40 frames;
+     `scripts/m3_dance_review_video.py`'s `SPANS`; `scripts/m3_dance_review_clips_round27.json`), and **a follow's lag median
+     not across a walk round the floor** (`LAG_GAP` (96, 20): built on to 181, rotation 2's walk round had her steps after it
+     move her lag before it).
+156. **A whip straight after a whip with a lead 15 cm or more taller: her step of 2 also to her left** (2;
+     `WHIP_AFTER_WHIP_TALL_FEET`, `Plan._follow_dh`), and Partner 3's whip at 203 drawn 0.085 count later (`dance.py`
+     `WHIP_J_DRAW_SHIFT_PAIR` "lead1/follow3@203").
+157. **His right wrist's limits eased in with the closed hold's weight, in whips from 168** (`dance.py` `WRIST_HOLD_BLEND`
+     (0.25, 0.75), `WRIST_HOLD_BLEND_FROM` 168): the whip at 203's two hand jumps gone.
+158. **His step of &3 in a side pass 6 cm to his right, from 168** (`PASS_LEAD_STEPS_LATE`; 3 cm, round 26's, before): the
+     leads' legs through in side passes 6 frames at 4.1 cm → 1 at 1.6.
+159. **The review tooling:** `scratch/m3_dance/r27/` (`trial6.sh` over eight spans with `jdiff.py` against round 26,
+     `table27.py`, `sph.py`, `sph2.py`, `sph3.py` for the held push, `whisp.py`, `exit27.py`, `final27.sh`, `presim.py` against
+     a `git show HEAD` code tree).
+160. **Tried and off:** the held push as one eased approach (G2: her hips 10.5 cm down at 4.24) or with her walk in a sugar
+     push's to 2.25 (a surge to 0.74 m/s at 2.5 and a near stop at 3); his send 0.2 count earlier (the send's reading 0.149 →
+     0.162 beat, the hold 5 cm shorter for him); her step of 2 at 203 7 cm to her left (4 frames crossed, 8 cm, and her legs
+     through once); 8 or 6 cm shorter with it, her hips 4.6 cm down at 2 and the draw late (G7a, G7b); as the hold forms, his
+     palm out of her back at most 1.2 or 1.8 cm a frame (`CLOSED_PALM_RISE_FORM`: chorus 2's jumps 5 → 3 or 4 but his fingers
+     3.4 → 4.0 cm into her back), 2 cm more room off her back on its way round (`FORM_ROOM_EXTRA`) or that correction over 0.03
+     s (`FORM_TAU_S`): both worse.
+
+#### Lead agent's review
+
+- **Looked at:** the review video `renders/m3/dance/previews/m3_dance_round27_held_push_chorus2.mp4` (154 s, Eevee) as
+  contact sheets of the held push (close and wide) and the exit, and full frames at counts 3, 5 and 6 of the held push and
+  at 200. The reel reads as him drawing her in, the held beat as a still compression with the hands joined at the chest,
+  and the push and anchor as a sugar push's. Partner 4 walks off past the wide camera's near edge.
+- **Measured myself** with `.venv/bin/python -I scripts/m5/rig_review_r27.py`, from `joints.npz` against
+  `renders/m3/dance_round26/`:
+  - **Beats 16–148.5 are identical:** verse 1, rotation 1, chorus 1 and chorus 1's tail, every person and frame.
+    - Verse 2 moves from 148.60, by 0.03 mm at most (follow1, lead0).
+    - Rotation 2 moves from 150.00 by 0.02 mm, then from 167.00: the Follow by 1.95 mm, Partner 3 by 0.21.
+    - My 1.95 is over all 66 keypoints, fingers included; the report's 1.76 is the body's.
+  - **The held push, pelvis to pelvis:**
+    - 1.19 m on 1 and 2;
+    - the reel: 0.98 on 3, 0.90 at 3.5, 0.77 on 4, 0.66 at 4.5;
+    - 0.60 at the tap and 0.61 through the hold;
+    - apart again: 0.79 on 8, 1.08 on 9, 1.20 on 10.
+
+    The same as the report.
+    - Over the held beat (172–173), her pelvis moves 0.9 cm and his 0.8.
+    - Her lowest pelvis is 3.9 cm down, at 171.14 (the report: 4.2).
+    - Her ankles come to rest at:
+      - left: 169.04, 172.04 (the tap), 173.98 ("push" 173.99), 176.07, 177.02;
+      - right: 170.94, 175.08, 176.67.
+
+      Every count is on its word.
+  - **The whispers:** his nose to her nearer ear, median 48 cm (44–54) through "Cancel anytime" and 50 cm (44–56)
+    through "one listening in".
+    - The report's 44–48 is the closed hold's range.
+    - S2.5's whisper was accepted at 47, round 25's at 46 and 42.
+    - S6.9 and S7.2 ask for "a lead's lips at her ear". Whether the camera's angle sells that, or a lean of his head is
+      needed, is for the animatic.
+  - **The whip at 203:** her pelvis 3.0 cm down at 2 (the report: 3.3).
+  - **Partner 4's exit:**
+    - to the table at a median 1.14 m/s (1.33 at most);
+    - standing there;
+    - on toward the door at 0.89 m/s (1.05 at most);
+    - still from 215;
+    - nobody nearer him than 1.17 m, which is his own follow as the hands open.
+  - **Found, not in the report: his follow** is follow2, the lane's follow since rotation 2. Her face stays on him (0–5°
+    off), but her shoulders don't turn: her head is turned 57–70° on her shoulders over 202–210, and 39° from 214 to 222.
+    - Someone watching a partner leave turns her body.
+    - Ten beats at 65° looks stiff, close to the neck's range.
+    - Round 28 turns her feet and body after him.
+  - **Hands:** by my rough measure (each wrist against its own pelvis over 1/6 s) the new spans' peaks are no faster than
+    the accepted spans':
+    - new spans: per-dancer median 1.91 m/s, fastest 2.38;
+    - 16–95: 2.12 and 2.37;
+    - 96–167: 2.10 and 2.34.
+
+    The 1.3 m/s rule is set on the audit's per-move measure. On that measure one free hand is over: follow0 at 1.42 m/s,
+    in question 108.
+- **A correction to decisions 79.** It said every class couple dances the held push at 168 "as the plan has it". The
+  plan has only the main couple's at 168; the class's come at 312 and 348. The round followed the plan.
+- **Questions 104–109** (decisions 82):
+  - **104:** taken. Under 2 mm on one leg over 0.6 beat can't be seen, and the human's accepted span (16–95) is identical
+    to the bit.
+  - **105:** taken as it is.
+    - In the compression her hands are on his, so she feels the push as it starts: a move the connection carries her
+      through, which may come only slightly ahead (the dance standards).
+    - A sooner cue would shorten the held beat, the point of the move.
+    - The human sees it in the video.
+  - **106:** round 28. S6.9 is a close shot of this whip's hold, so his hand on her back may show. A posing pass on his
+    hand's way round her, for 195 and lane 0's 189.
+  - **107:** taken. 0.9 cm more dip clears 15 cm of crossed feet: geometry before a smaller number (decisions 68).
+  - **108:** yes, round 28, gated from 168, before the clones.
+  - **109:** the table, door and walk stay the rig's guesses until S7.3's camera is set. The cameras' stage moves them if
+    the shot needs it.
+- **Archived:** round 27's renders, copied to `renders/m3/dance_round27/` (5.7 GB with the Eevee previews).
+- **Taken** as the base for round 28.

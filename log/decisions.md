@@ -1911,3 +1911,49 @@ Production log 73; AI changes 27.
   - **(c) change her look** to cues the model keeps as a woman: a change to the cast.
   - **(d) accept what the model draws** for small background figures. The bias would then show on screen.
 - **A short hand-check run** is judged by eye each time.
+
+## 82. 2026-11-29 — Rig round 27 taken: the held sugar push danced on chorus 2's counts, Partner 3's whips with the whispers, Partner 4's exit; round 28 takes his hand at the whips, his follow's turn and the class's misses (agent, from production log 74; for M5)
+
+Production log 74.
+- **Proposals 152–160 accepted:**
+  - the held sugar push (SPH), with a held tap's foot resting until a beat before its step;
+  - the exit, a new item kind;
+  - the horizon at 227, the spans chorus2 and verse3, and a follow's lag median not taken across a walk round;
+  - a whip straight after a whip with a lead 15 cm or more taller, and 203's draw later;
+  - his wrist's limits eased in with the closed hold, and his step of &3 in a side pass, both from 168;
+  - the tooling.
+  Every frame to 148.5 is round 26's to the bit.
+- **Question 104:** taken. From 148.6 to 167 the dancers move by under 2 mm, most of it the Follow's leg swinging into the
+  held push. From now on beats 16–167 are diffed against `renders/m3/dance_round27/` and must match it to the bit.
+- **Question 105:** the send stays as it is, 0.15 beat ahead.
+  - In the compression her hands are on his, so she feels the push as it starts.
+  - A sooner cue shortens the held beat, which is the point of the move.
+  - The human sees it in the review video.
+- **Question 106:** round 28, because S6.9 is a close shot of the whip at 195's hold.
+- **Question 107:** taken. The 0.9 cm more dip at 203 clears 15 cm of crossed feet (decisions 68).
+- **Question 108:** round 28, before the clones.
+- **Question 109:** the table, the door and his walk stay the rig's guesses until S7.3's camera is set.
+- **A correction to decisions 79:** only the main couple dances the held push at 168. The class's come at 312 and 348,
+  as the plan has it, and the round followed the plan.
+- **The whispers** at 195 and 203 put his nose 48–50 cm from her ear, as S2.5's accepted 47. Whether S6.9 and S7.2's
+  "lips at her ear" need his head to lean is for the animatic.
+- **Round 28: the misses in beats 168–222,** gated from 168:
+  - his hand on her back as the whips' holds form (Partner 3's at 195, lane 0's at 189): no hand jump over 3 cm, his
+    fingers no deeper in her back than round 26's 1.6 cm;
+  - Partner 4's follow (follow2) watches him leave with her body, not her head alone. Today her head is turned 57–70°
+    on her shoulders for ten beats. She turns her feet and body after him, with her head no more than about 45° off
+    her shoulders;
+  - the class's misses:
+    - the tuck after a tuck at 177 (her legs through, 4.8 cm);
+    - the side pass's anchor at 217 (7.5 cm down);
+    - follow0's free hand at 191 (1.42 m/s);
+    - the tuck turns' closeness (12 fails, noses 22.9 cm);
+    - the small rows.
+  The standing rules apply:
+  - beats 16–167 identical to round 27;
+  - nothing worse than round 27 on any check;
+  - timing gives way to geometry and safety;
+  - a general rule over a per-couple piece where one exists;
+  - Eevee with depth guides for the final run when the GPU is free.
+- **Also, in parallel: S2.2's take seeds screened** (decisions 81's step 4) on take 2's keys, the take where lead4 held,
+  to find a take that passes for lead5 too.

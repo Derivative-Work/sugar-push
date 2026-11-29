@@ -123,6 +123,8 @@ PASS_ANCHOR_LIFT = (96, ("&5",))
 # his right foot of &3 swings past his left of 3 as he turns, and the class's leads' thighs went through each other at 3.1 to
 # 3.4, up to 2.6 cm; None: off)
 PASS_LEAD_STEPS = (96, {"&3": (0.0, -0.03)})
+# and from PASS_LEAD_STEPS_LATE[0] on, these instead (round 27; None: PASS_LEAD_STEPS's)
+PASS_LEAD_STEPS_LATE = (168, {"&3": (0.0, -0.06)})
 
 
 def load_json(rel):
@@ -542,6 +544,93 @@ def pat_SP(G):
         follow=keys(fol, 1.0, 6.0),
         lsteps=_steps("L", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6),
         fsteps=_steps("R", [("1", "step"), ("2", "step"), ("3", "tap"), ("4", "step")] + ANCHOR6))
+
+
+# the held sugar push (round 27, decisions 71 and 79): six counts over ten beats, danced to chorus 2's sung counts. Its own
+# counts as labels 1 to 10, beat by beat: 1, 2 the walk in ("One, two"); 3 and 4 the reel ("reel me in": he draws her in over
+# two beats from arm's length, the connection's stretch carried, her one short step on 4); 5 the tap, the dancers' 3, in the
+# compression ("Sugar"); 6 the compression held; 7 the step back, their 4 ("push"); 8 a beat's travel; 9 & 10 the anchor, their
+# 5&6 ("Five and six"). SPH_HOLD (from, to) her compression held still under his steady frame and braked, as the whips'
+# closed holds are; SPH_SWAY (from, to, share) both dancers' hips' sway held back through the reel and the hold
+SPH_HOLD = (5.0, 7.0)
+# a follow's running median of her lag (and its smoothing for her facing) doesn't reach across a gap of LAG_GAP[1] beats or more
+# in her connected steps starting from beat LAG_GAP[0] on: a walk round the floor (round 27; None: it reaches across)
+LAG_GAP = (96, 20)
+SPH_SWAY = (2.5, 7.0, 0.3)
+SPH_LEAD_BACK_EXTRA = 0.0     # his ease back over the reel, more than a sugar push's LEAD_BACK (m; round 27, G2: 0.04 and her
+#                               travel 4 cm longer)
+# her approach's progress (0 -> 1) from her anchor (count 1.1) to the compression (5), as (share of the time, share of the way)
+# through a smooth curve: eased in over half a beat, then steady (about 0.22 m a beat) from 1.6 to 4.2, so the foot she stands
+# on from 2 to 4 is never far from under her, slowing into his frame by 5. (Round 27, G2: one eased approach took her body 43 cm
+# past the foot of 2 before her step of 4 landed, her hips 10.5 cm down)
+SPH_REEL_PTS = [(0.0, 0.0), (0.038, 0.002), (0.103, 0.034), (0.167, 0.121), (0.231, 0.215), (0.359, 0.36), (0.487, 0.5),
+                (0.615, 0.645), (0.744, 0.79), (0.795, 0.85), (0.897, 0.96), (1.0, 1.0)]
+# (round 27, G3: a sugar push's values at its keys to 1.75, so her step of 1 lands as a sugar push's does and the swing into it,
+# the last half beat before the held push's 1, is the accepted one's; then steady at about 0.2 m a beat. Taken a sugar push's to
+# 2.25, her walk in surged to 0.74 m/s at 2.5 and all but stopped at 3)
+SPH_BLEND = (1.25, 2.0)       # her walk in turning from a sugar push's into this one's over these counts
+# her trailing foot in the reel (the foot of 2) lifts this soon after her step of 4 lands, toward the tap (s; round 27, G3: at
+# the usual 0.12 s after, both feet still down 42 cm apart with her body 35 cm past the trailing one, her hips 6.1 cm down)
+SPH_TAP_LIFT_S = 0.03
+_SPH_REEL_C = Curve([(a_, [b_]) for a_, b_ in SPH_REEL_PTS])
+SPH_REEL_EASE = lambda x: float(_SPH_REEL_C(min(max(x, 0.0), 1.0))[0])
+# her tap and his in the held compression land this far forward of the body (m; the other taps 0.11): a touch beside the
+# standing foot, not toward the partner's (round 27, G2: his right foot and her left tapping toward each other met, 2.5 cm)
+SPH_TAP_FWD = 0.04
+# a step after a tap more than TAP_REST_BEATS beats before it (the held sugar push's step back on 4): the tapped foot rests
+# where it tapped until a beat before the step, then lifts as a step after a tap does (round 27, G2: lifting just after the
+# tap, it hovered up to 10 cm off the floor through the held beat; None: off)
+TAP_REST_BEATS = 1.5
+# his send on the & before the push: forward this far (m) over 6.0 to 6.7, then settling back to his place; and her way out
+# from 6.4 to her anchor, quick to start (she is pushed, her step back on 7) and caught by the stretch
+SPH_SEND_M = 0.12
+SPH_SEND_T = (1.0, 0.3)       # his send from, to (counts before SPH_HOLD's end)
+SPH_OUT_FROM = 0.6            # and her way out from this many counts before it
+SPH_OUT_EASE = lambda x: trap(x, 0.15, 0.35)
+
+
+def pat_SPH(G):
+    A, C = G["A"], G["C"]
+    Lf = -0.01
+    rock = G["rock"]
+    h0, h1 = SPH_HOLD
+
+    def lx(b):
+        # his line along the slot: the prep (the rock back from the & before 1) and his ease back over the walk in as a sugar
+        # push's (so what leads into its 1 is a sugar push's), more over the reel as he draws her in, still through the held
+        # compression, forward on the & before the push (he sends her), and settling back to his place by the end
+        if b < h0:
+            return _rock(b, rock) + ramp(b, 0.9, 3.45, 0.0, -LEAD_BACK, lambda x: trap(x, 0.3, 0.45)) + \
+                ramp(b, 3.45, h0, 0.0, -SPH_LEAD_BACK_EXTRA)
+        back_ = -rock - LEAD_BACK - SPH_LEAD_BACK_EXTRA
+        s0_, s1_ = h1 - SPH_SEND_T[0], h1 - SPH_SEND_T[1]
+        if b < s0_:
+            return back_
+        if b < s1_:
+            return ramp(b, s0_, s1_, back_, back_ + SPH_SEND_M)
+        return ramp(b, s1_, 10.0, back_ + SPH_SEND_M, Lf)
+
+    Cp = lx(h0) + C               # her place in the compression
+    Csp = C + _lead_rock(3.75, Lf, 0.03, 4.6, 6.0, rock, b_hold=3.45)   # (a sugar push's, for her first steps)
+
+    def fol(b):
+        if b < h0:
+            # one approach from her anchor into the compression over the walk in and the reel (SPH_REEL_EASE): her walk in a
+            # sugar push's, turning into this one's over SPH_BLEND, so what leads into its 1 is a sugar push's
+            a_sp = ramp(b, 1.1, 3.75, A, Csp, caught)
+            w_ = min(max((b - SPH_BLEND[0]) / (SPH_BLEND[1] - SPH_BLEND[0]), 0.0), 1.0)
+            w_ = w_ * w_ * (3 - 2 * w_)
+            return a_sp + w_ * (ramp(b, 1.1, h0, A, Cp, SPH_REEL_EASE) - a_sp), 0.0, 180
+        if b < h1 - SPH_OUT_FROM:
+            return Cp, 0.0, 180
+        return ramp(b, h1 - SPH_OUT_FROM, 9.75, Cp, Lf + A, SPH_OUT_EASE), 0.0, 180
+    rows = [("1", "step"), ("2", "step"), ("4", "step"), ("5", "tap"), ("7", "step"), ("8", "step"),
+            ("9", "anchor"), ("&9", "anchor"), ("10", "anchor")]
+    return dict(
+        n=10, switch=False, hands=2, stretch="1", comp="5", anchor="9", hold=(h0, h1 - SPH_OUT_FROM),
+        lead=keys(lambda b: (lx(b), 0.0, 0), 0.75, 10.0),
+        follow=keys(fol, 1.0, 10.0),
+        lsteps=_steps("L", rows), fsteps=_steps("R", rows))
 
 
 def pat_XSP(G):
@@ -978,6 +1067,10 @@ WHIP_AFTER_TUCK_FROM = 96
 # 2.4); her step of 2 shorter, in her own frame as it lands, for whips from WHIP_AFTER_WHIP_FROM (None: none)
 WHIP_AFTER_WHIP_FROM = 96
 WHIP_AFTER_WHIP_FOL_FEET = {"2": (-0.05, 0.0)}
+# and where her lead is at least TUCK_TALL_DH_M taller (round 27: Partner 3, 25 cm taller, his whip at 203 straight after his
+# whip at 195): her step of 2 also to her left, as after a tuck turn, her right foot of 3 having landed 15 cm to the left of her
+# left, 7 frames; 7 cm to her left: 4 frames, 8 cm, and her legs through 1; 11 cm: none (None: as the others)
+WHIP_AFTER_WHIP_TALL_FEET = {"2": (-0.05, 0.11)}
 WHIP_AFTER_TUCK_TALL = True    # (only where her lead is at least TUCK_TALL_DH_M taller, as TUCK_STEPS_TALL: trial T5c)
 WHIP_AFTER_TUCK_FOL_FEET = {"2": (0.0, 0.07)}
 WHIP_AFTER_TUCK_TURN = 0.0
@@ -1192,13 +1285,13 @@ def pat_WHIP(G):
 
 
 PATTERNS = {"SP": pat_SP, "LSP": pat_LSP, "UAP": pat_UAP, "TUCK": pat_TUCK, "WHIP": pat_WHIP, "XSP": pat_XSP,
-            "XLSP": pat_XLSP, "SPIN": pat_SPIN}
+            "XLSP": pat_XLSP, "SPIN": pat_SPIN, "SPH": pat_SPH}
 NAMES = {"SP": "sugar push", "LSP": "left side pass", "UAP": "underarm pass", "TUCK": "tuck turn", "WHIP": "whip",
-         "XSP": "extended sugar push", "XLSP": "extended side pass", "SPIN": "free spin"}
-LENGTH = {"SP": 6, "LSP": 6, "UAP": 6, "TUCK": 6, "WHIP": 8, "XSP": 8, "XLSP": 8, "SPIN": 8}
+         "XSP": "extended sugar push", "XLSP": "extended side pass", "SPIN": "free spin", "SPH": "held sugar push"}
+LENGTH = {"SP": 6, "LSP": 6, "UAP": 6, "TUCK": 6, "WHIP": 8, "XSP": 8, "XLSP": 8, "SPIN": 8, "SPH": 10}
 SWITCH = {"SP": False, "LSP": True, "UAP": True, "TUCK": False, "WHIP": False, "XSP": False, "XLSP": True,
-          "SPIN": False}
-HANDS = {"SP": 2, "LSP": 1, "UAP": 1, "TUCK": 2, "WHIP": 1, "XSP": 2, "XLSP": 1, "SPIN": 2}
+          "SPIN": False, "SPH": False}
+HANDS = {"SP": 2, "LSP": 1, "UAP": 1, "TUCK": 2, "WHIP": 1, "XSP": 2, "XLSP": 1, "SPIN": 2, "SPH": 2}
 
 
 # ---------------------------------------------------------------- tracks
@@ -1765,7 +1858,7 @@ class Plan:
                 if LENGTH[nm] != it["len"]:
                     raise RuntimeError(f"lane {c.lane}: the plan's {nm} at {it['b0']} is {it['len']} beats")
                 out.append(("pattern", nm, it["b0"], it["len"], None))
-            elif kind in ("hold", "wait", "settle", "walk_off"):
+            elif kind in ("hold", "wait", "settle", "walk_off", "exit"):
                 out.append((kind, None, it["b0"], it["len"], None))
             else:
                 raise RuntimeError(f"lane {c.lane}: the plan's {kind} at {it['b0']} is not in the rig yet")
@@ -1827,8 +1920,14 @@ class Plan:
             pv = items[i_ - 1] if i_ > 0 else None
             c.next_name = (nx[1] if nx[0] == "pattern" else nx[0]) if nx else None
             c.prev_name = (pv[1] if pv[0] == "pattern" else pv[0]) if pv else None
-            if kind == "pattern":
+            if getattr(c, "exited", False):
+                # (after the lead's exit his follow stands alone at her end and he stays where he went: the plan's later
+                # items for the lane are a new track's, from a cut; round 27)
+                self._stand_alone(c, b, b + n_ - 1)
+            elif kind == "pattern":
                 self._pattern(c, name, b)
+            elif kind == "exit":
+                self._exit(c, b, n_)
             elif kind == "walk_off":
                 self._walk_off(c, b, n_)
             elif kind == "settle":
@@ -1884,6 +1983,62 @@ class Plan:
         lead.events.append((self.T(b0), f"marks time, watching {fol.name} walk off and back"))
         self._brake(fol, self.T(b0 + n - 0.5), self.T(b0 + n + 1.3))
         c.last_A = c.geo["A"]
+
+    def _exit(self, c, b0, n):
+        """The lead leaves the class (the plan's exit, Partner 4 in S7.3; round 27): the hands open by b0 - 0.4, as at a
+        rotation's release; he walks to the table at the floor's edge (`exit.table`, x from his home, y in the world) in
+        `exit.steps[0]` steps, stands there `exit.steps[1]` beats (the box lifted: a prop and a pose for the cameras' stage,
+        not the rig), and walks on toward the door (`exit.out`) in `exit.steps[2]`, where he stands to the end of the item.
+        His follow stands alone at her end, watching him go (`_stand_alone`)."""
+        E = self.cfg["exit"]
+        lead, fol = c.lead, c.follow
+        for L in c.links.values():
+            L.ramp(self.T(b0 - 1.0), self.T(b0 - 0.4), float(L.w(self.T(b0 - 1.01))[0]), 0.0)
+            if any(t_ > self.T(b0 - 1.0) for t_, _v in L.r.k):
+                L.r.k = [kv for kv in L.r.k if kv[0] <= self.T(b0 - 0.3)]
+                L.r._ready = False
+                L.r.add(self.T(b0 - 0.3), [0.0])
+        home = np.array(self.world_pt(c.lane, self.T(b0), c.O))
+        # (his weight starts toward his first step as the hands open, not after: from a later start the sim's first step
+        # took 1.6 m/s)
+        lead.key(self.T(b0 - 0.7), home, None)
+        n1, nh, n2 = E["steps"]
+        table = np.array([home[0] + E["table"][0], E["table"][1]])
+        door = np.array(E["out"], float)
+        free_ = "R" if lead.weight_foot == "L" else "L"
+        yaw_t = yaw_of(unit(table - home))
+        b1 = self._walk_steps(lead, [home, table], b0, n1, yaw_t, free_)
+        for bb, f in self._alt(lead, b1 + 1, b1 + nh, "R" if lead.weight_foot == "L" else "L"):
+            lead.step(StepEv(self.T(bb) + lead.style["offset"], self.T(bb), f, "mark", "wait", False, "wait", b0))
+        for bb in range(b1 + 1, b1 + nh + 1):
+            lead.key(self.T(bb) + KAPPA, table, yaw_t)
+        free2_ = "R" if lead.weight_foot == "L" else "L"
+        b2 = self._walk_steps(lead, [table, door], b1 + nh + 1, n2, yaw_of(unit(door - table)), free2_)
+        c.exit_at = (door, yaw_of(unit(door - table)))
+        lead.look.append((self.T(b0 - 0.5), "dir", None))
+        lead.events.append((self.T(b0), f"leaves the class: to the table by {b1}, on toward the door {b1 + nh + 1} to {b2}"))
+        c.exited = True
+        c.follow.partners[-1][1] = self.T(b0 + 0.05)
+        self._stand_alone(c, b0, b0 + n - 1, lead_from=b2 + 1)
+
+    def _stand_alone(self, c, b0, b1, lead_from=None):
+        """A follow standing alone at her end, weight changes every other beat, watching her lead (round 27); her lead, gone
+        (`_exit`), standing where he went from `lead_from`."""
+        fol, lead = c.follow, c.lead
+        f_ = "R" if fol.weight_foot == "L" else "L"
+        for bb in range(b0, b1 + 1, 2):
+            fol.step(StepEv(self.T(bb) + fol.style["offset"], self.T(bb), f_, "mark", "settle", False, "settle", b0))
+            f_ = "R" if f_ == "L" else "L"
+        for bb in range(b0, b1 + 1):
+            t = self.T(bb) + KAPPA
+            fol.key(t, self.world_pt(c.lane, t, c.O + c.geo["A"] * c.u), yaw_of(c.u) + 180)
+        self._brake(fol, self.T(b0 - 0.2), self.T(b1 + 1.25))
+        fol.look.append((self.T(b0), "partner", lead.name))
+        lf_ = b0 if lead_from is None else lead_from
+        if getattr(c, "exit_at", None) is not None and lf_ <= b1:
+            p_, y_ = c.exit_at
+            for bb in range(lf_, b1 + 1):
+                lead.key(self.T(bb) + KAPPA, p_, y_)
 
     def _settle_back(self, c, b0, n, nx):
         """She settles back in her anchor after the walk off and the hands are retaken over b0 - 0.6 to b0 + 0.4 (both for a
@@ -2131,6 +2286,10 @@ class Plan:
         an = int(spec["anchor"])
         self._brake(fol, self.T(b0 + an - 1) + lead.style["offset"], self.T(b0 + n + 0.3),
                     full=self.T(b0 + n - 1 + 0.1) + lead.style["offset"])
+        if "hold" in spec:
+            # (the held sugar push's compression held still: braked as in her anchor, his correction off; round 27)
+            h0_, h1_ = spec["hold"]
+            self._brake(fol, self.T(b0 + h0_ - 1) + lead.style["offset"], self.T(b0 + h1_ - 1) + lead.style["offset"])
         c.instances.append({"name": name, "b0": b0, "n": n, "stretch": spec["stretch"], "comp": spec["comp"],
                             "t_stretch": tl[spec["stretch"]], "t_comp": self.T(b0 + lab_off(spec["comp"], swl)),
                             "lead": lead.name, "follow": fol.name, "N": c.geo["N"], "A": G["A"], "u": tuple(u),
@@ -3800,7 +3959,16 @@ class Plan:
                     raw[i] = last
                 last = raw[i]
             raw = np.clip(np.array(raw, float), -0.02, 0.14)
-            sm = np.array([np.median(raw[max(0, i - 3):i + 4]) for i in range(len(raw))]) if len(raw) else raw
+            # (round 27: her running median doesn't reach across a gap of LAG_GAP[1] beats or more in her connected steps that
+            # starts from beat LAG_GAP[0] on, a walk round the floor: built on, rotation 2's walk round had her steps after it
+            # move her lag before it)
+            seg_ = np.zeros(len(conn), int)
+            if LAG_GAP is not None:
+                for i_ in range(1, len(conn)):
+                    gb_ = self.grid.beat_at(conn[i_].t_plan) - self.grid.beat_at(conn[i_ - 1].t_plan)
+                    seg_[i_] = seg_[i_ - 1] + int(gb_ >= LAG_GAP[1] and self.grid.beat_at(conn[i_ - 1].t_plan) >= LAG_GAP[0])
+            sm = np.array([np.median(raw[max(0, i - 3):i + 4][seg_[max(0, i - 3):i + 4] == seg_[i]]) for i in range(len(raw))]) \
+                if len(raw) else raw
             for ev, lg in zip(conn, sm):
                 ev.extra["lag"] = float(lg)
             for ev in tr.steps:
@@ -3828,7 +3996,16 @@ class Plan:
             lk_t = np.array([x[0] for x in lk]) if lk else np.zeros(1)
             lk_v = np.array([x[1] for x in lk]) if lk else np.zeros(1)
             if len(lk_v) > 2:
-                lk_v = np.convolve(np.pad(lk_v, 2, mode="edge"), np.ones(5) / 5, "valid")
+                # (smoothed within each stretch between LAG_GAP's gaps, as her running median is: round 27)
+                cut_ = [0]
+                if LAG_GAP is not None:
+                    for i_ in range(1, len(lk_t)):
+                        b0_, b1_ = self.grid.beat_at(lk_t[i_ - 1]), self.grid.beat_at(lk_t[i_])
+                        if b1_ - b0_ >= LAG_GAP[1] and b0_ >= LAG_GAP[0]:
+                            cut_.append(i_)
+                cut_.append(len(lk_v))
+                lk_v = np.concatenate([np.convolve(np.pad(lk_v[a_:b_], 2, mode="edge"), np.ones(5) / 5, "valid")
+                                       if b_ - a_ > 2 else lk_v[a_:b_] for a_, b_ in zip(cut_, cut_[1:])])
             keys = []
             for t, yaw, conn in tr.yk:
                 dt = float(np.interp(t, lk_t, lk_v)) if conn else 0.0
@@ -3906,6 +4083,11 @@ class Plan:
         "lead/follow@beat" for one of their whips)."""
         ld = next((nm for ta, tb, nm in tr.partners if ta <= t + 0.5 < tb), None)
         return WHIP_FOL_FEET_PAIR.get(f"{ld}/{tr.name}@{b0}", WHIP_FOL_FEET_PAIR.get(f"{ld}/{tr.name}", {}))
+
+    def _follow_dh(self, tr, t):
+        """How much taller the lead a follow dances with at t is than she is (m; 0 if none; round 27)."""
+        ld = next((nm for ta, tb, nm in tr.partners if ta <= t + 0.5 < tb), None)
+        return 0.0 if ld is None else float(self.dims[self.tracks[ld].person]["height"] - self.dims[tr.person]["height"])
 
     def _partner_dh(self, tr, t):
         """How much taller the lead is than the follow he dances with at t (m; 0 if none)."""
@@ -4001,7 +4183,7 @@ class Plan:
             off = np.zeros(2)
             if kind == "tap":
                 X = tr.X(ev.t)
-                off = 0.11 * f + side * 0.9 * w * l
+                off = (SPH_TAP_FWD if ev.pattern == "SPH" else 0.11) * f + side * 0.9 * w * l
                 pitch = 14.0
             elif kind == "kick":
                 X = tr.X(ev.t)
@@ -4061,6 +4243,9 @@ class Plan:
                 # (a whip straight after a whip: her walk-in step of 2 shorter; round 26)
                 yl_ = float(tr.yaw(ev.t)[0])
                 ff_ = WHIP_AFTER_WHIP_FOL_FEET[ev.label]
+                if WHIP_AFTER_WHIP_TALL_FEET is not None and ev.label in WHIP_AFTER_WHIP_TALL_FEET and \
+                        self._follow_dh(tr, ev.t) >= TUCK_TALL_DH_M:
+                    ff_ = WHIP_AFTER_WHIP_TALL_FEET[ev.label]      # (a tall lead's: round 27)
                 pos = pos + ff_[0] * fwd_of(yl_) + ff_[1] * left_of(yl_)
             elif ev.pattern == "WHIP" and tr.role == "follow" and WHIP_FOL_FEET_PAIR and \
                     ev.label in self._fol_feet_pair(tr, ev.t, ev.b0):
@@ -4073,7 +4258,10 @@ class Plan:
                     ev.b0 >= PASS_LEAD_STEPS[0] and ev.label in PASS_LEAD_STEPS[1]:
                 # (his step of &3 in a side pass a little to his right: PASS_LEAD_STEPS; round 26)
                 yl_ = float(tr.yaw(ev.t)[0])
-                pos = pos + PASS_LEAD_STEPS[1][ev.label][0] * fwd_of(yl_) + PASS_LEAD_STEPS[1][ev.label][1] * left_of(yl_)
+                pl_ = PASS_LEAD_STEPS[1]
+                if PASS_LEAD_STEPS_LATE is not None and ev.b0 >= PASS_LEAD_STEPS_LATE[0]:
+                    pl_ = PASS_LEAD_STEPS_LATE[1]      # (round 27)
+                pos = pos + pl_[ev.label][0] * fwd_of(yl_) + pl_[ev.label][1] * left_of(yl_)
             elif ev.pattern == "TUCK" and tr.role == "lead" and ev.label in TUCK_LEAD_STEPS_TALL and \
                     self._partner_dh(tr, ev.t) >= TUCK_TALL_DH_M:
                 # (a tall lead's shorter step in: his left foot of 4 a little back, clear of her right foot's swing into
@@ -4130,6 +4318,14 @@ class Plan:
                 base = max([prev.t] + [t for t in other if t > prev.t - 1e-6])
                 gap = k.t - base
                 k.t_off = base + min(0.22 * gap, 0.12)
+                if TAP_REST_BEATS is not None and prev.kind == "tap" and \
+                        self.grid.beat_at(k.t) - self.grid.beat_at(prev.t) > TAP_REST_BEATS:
+                    # (a held tap: the foot rests until a beat before its step; round 27)
+                    b_rest_ = self.T(self.grid.beat_at(k.t) - 1.0)
+                    k.t_off = max(k.t_off, b_rest_ + min(0.22 * (k.t - b_rest_), 0.12))
+                if SPH_TAP_LIFT_S is not None and k.kind == "tap" and \
+                        any(n_ == "SPH" and self.T(b_ + 3.5) <= k.t <= self.T(b_ + 5.0) for b_, n_, _l in tr.patterns):
+                    k.t_off = min(k.t_off, base + SPH_TAP_LIFT_S)     # (the held push's tap: round 27)
                 if k.kind == "walk" or getattr(k, "fast", False):
                     k.t_off = base + min(0.08 * gap, 0.04)
                 if k.kind == "kick":
@@ -4227,6 +4423,16 @@ class Plan:
             a_, b_, f_ = PASS_LEAD_SWAY
             for pb0, pname, _pn in tr.patterns:
                 if pname in ("LSP", "XLSP") and pb0 >= PASS_LEAD_SWAY_FROM:
+                    ta_, tb_ = self.T(pb0 + a_ - 1), self.T(pb0 + b_ - 1)
+                    r_ = 0.25 * (self.T(pb0 + 1) - self.T(pb0))
+                    g_ = np.minimum(np.clip((ts - (ta_ - r_)) / r_, 0, 1), np.clip(((tb_ + r_) - ts) / r_, 0, 1))
+                    g_ = g_ * g_ * (3 - 2 * g_)
+                    out = out * (1.0 - (1.0 - f_) * g_)[:, None]
+        if SPH_SWAY is not None:
+            # (both dancers' sway held back through the held sugar push's reel and hold: SPH_SWAY; round 27)
+            a_, b_, f_ = SPH_SWAY
+            for pb0, pname, _pn in tr.patterns:
+                if pname == "SPH":
                     ta_, tb_ = self.T(pb0 + a_ - 1), self.T(pb0 + b_ - 1)
                     r_ = 0.25 * (self.T(pb0 + 1) - self.T(pb0))
                     g_ = np.minimum(np.clip((ts - (ta_ - r_)) / r_, 0, 1), np.clip(((tb_ + r_) - ts) / r_, 0, 1))

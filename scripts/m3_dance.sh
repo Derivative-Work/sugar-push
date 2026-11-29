@@ -12,7 +12,7 @@
 # way to geometry; human interventions 10 to 14, 17 to 19 and 33, decisions 16 to 33 and 68):
 # every solve, render and post step, in order. Six spans: verse 1 (bars 5.1-14.3, the Follow and Lead 1), the first rotation (14.3-19.1)
 # and chorus 1 (bars 19-24), and from round 25 the whole-song plan's (config/m5_sequence.json from beat 96, decisions 71): chorus 1's
-# tail (bars 25-30, Lead 2), verse 2 (31.1-38.3, her walk off the floor and back) and rotation 2 to chorus 2 (38.3-43.1, Partner 3). The footwork is computed once, the whips in parallel (cached in cache/dance_plan/ by a hash of the code and config), and the spans and post steps run at once. renders/ is git-ignored and regenerable; the first pass's
+# tail (bars 25-30, Lead 2), verse 2 (31.1-38.3, her walk off the floor and back) and rotation 2 to chorus 2 (38.3-43.1, Partner 3), and from round 27 chorus 2 (bars 43-50: the held sugar push, the extended pushes, the whip at 195) and verse 3 to S8.1 (51.1-56.4: the whip at 203, Partner 4's exit). The footwork is computed once, the whips in parallel (cached in cache/dance_plan/ by a hash of the code and config), and the spans and post steps run at once. renders/ is git-ignored and regenerable; the first pass's
 # previews are kept in renders/m3/dance_v1_previews/ (copied before this ran) for the side-by-side, round 2's data and
 # previews in renders/m3/dance_round2/, round 3's to 23's in renders/m3/dance_round3/ to dance_round23/ (round 23 is
 # review/m3_dance_signals.png's "before").
@@ -29,6 +29,7 @@ wait_all() { local rc=0 p; for p in "$@"; do wait "$p" || rc=1; done; [ "$rc" = 
 : > "$LOGS/pipeline.log"
 rm -rf renders/m3/dance/verse1 renders/m3/dance/rotation1 renders/m3/dance/chorus1 renders/m3/dance/previews
 rm -rf renders/m3/dance/chorus1_tail renders/m3/dance/verse2 renders/m3/dance/rotation2
+rm -rf renders/m3/dance/chorus2 renders/m3/dance/verse3
 
 # the bodies' sizes, then the footwork once (Blender's own Python, so the numbers are the solve's)
 DANCE_SIZES_TO="$PWD/cache/dance_plan/sizes.json" blender -b --factory-startup --python blender/dance.py -- --span verse1 \
@@ -57,6 +58,14 @@ run_span() {
 # decisions 71: chorus 1's tail, verse 2 and rotation 2 to chorus 2) go first, then the accepted three, so the new work is
 # ready for review first and the renders' GPU memory per wave stays where it was
 WHAT=${DANCE_WHAT:-solve,preview,stills,guides}
+# (round 27's two spans first: chorus 2 and verse 3 to S8.1)
+pids=()
+run_span chorus2 --what "$WHAT" --render-jobs "$(rj 4)" --cams side,overhead,wide,line \
+    --stills 3360,3400,3440,3480,3520,3560,3601,3641,3681,3721,3762,3802,3842,3882,3923,3963
+run_span verse3 --what "$WHAT" --render-jobs "$(rj 3)" --cams side,overhead,wide,line \
+    --stills 4003,4043,4084,4124,4165,4205,4245,4285,4326,4366,4406,4446
+wait_all "${pids[@]}"
+stamp "spans, round 27's"
 pids=()
 run_span chorus1_tail --what "$WHAT" --render-jobs "$(rj 3)" --cams side,overhead,wide,line \
     --stills 1917,1957,1997,2037,2077,2117,2157,2197,2237,2277,2317,2357
@@ -78,7 +87,7 @@ stamp "spans"
 
 # per-span post steps at once
 pids=()
-for sp in verse1 rotation1 chorus1 chorus1_tail verse2 rotation2; do
+for sp in verse1 rotation1 chorus1 chorus1_tail verse2 rotation2 chorus2 verse3; do
     ( .venv/bin/python -I blender/dance_post.py pose --span $sp && .venv/bin/python -I blender/dance_post.py rec --span $sp ) & pids+=($!)
 done
 wait_all "${pids[@]}"
@@ -94,10 +103,10 @@ pids=()
 .venv/bin/python -I blender/dance_post.py mp4 --span chorus1 --panels wide,line & pids+=($!)
 wait_all "${pids[@]}"
 pids=()
-for sp in chorus1_tail verse2 rotation2; do .venv/bin/python -I blender/dance_post.py mp4 --span $sp --panels side,overhead & pids+=($!); done
+for sp in chorus1_tail verse2 rotation2 chorus2 verse3; do .venv/bin/python -I blender/dance_post.py mp4 --span $sp --panels side,overhead & pids+=($!); done
 wait_all "${pids[@]}"
 pids=()
-for sp in chorus1_tail verse2 rotation2; do .venv/bin/python -I blender/dance_post.py mp4 --span $sp --panels wide,line & pids+=($!); done
+for sp in chorus1_tail verse2 rotation2 chorus2 verse3; do .venv/bin/python -I blender/dance_post.py mp4 --span $sp --panels wide,line & pids+=($!); done
 wait_all "${pids[@]}"
 stamp "videos"
 pids=()
