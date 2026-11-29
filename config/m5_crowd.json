@@ -1,0 +1,199 @@
+{
+ "_what": "M5 photographic crowd, research part 1 (decisions 63 option 1, 68 stage 5): the test bed (part F's packed M4 floor, take_f's layout solved again into renders/m5/crowd/bed, the class in M5's working cast) through a one-tile camera of about 50 mm; blender/m5_crowd.py renders it, scripts/m5/crowd_photo.py makes and measures the keys and takes",
+ "floor": "renders/m4/crowd/take_f/layout.json",
+ "bed": "renders/m5/crowd/bed",
+ "window": [
+  1696,
+  1816
+ ],
+ "every": 4,
+ "preview_frame": 1720,
+ "camera": {
+  "loc": [
+   0.0,
+   -12.75,
+   2.6
+  ],
+  "target": [
+   -6.499,
+   6.125,
+   3.821
+  ],
+  "lens": 38,
+  "fstop": 2.0,
+  "aim_deg": [
+   109.0,
+   3.5
+  ],
+  "name": "s12_38",
+  "_why": "thread 3 (scripts/m5/crowd_cam.py and an aim search on it): 50 mm can't hold the clock (high on the west wall) and the arch together from anywhere on the entrance end, and from under the south mezzanine its frieze hides the clock. 38 mm, just in front of the mezzanine at 2.6 m, is the longest lens that keeps the clock (192, 50 px), the arch's crown and the screen fully in frame with the Follow at most 8% hidden over the window (the main couple 37%, Lead 2 behind the near rows). The nearest dancer passes about 1.7 m from it, inside the takes' 2 m crew space: a research bed on the M4 floor, not a production camera"
+ },
+ "photo": {
+  "_what": "scripts/m5/crowd_photo.py: part D3's E1H key for the whole one-tile frame (the clean colour source with each person's skin painted, sigma scaled to this camera's people: part D3's 18 px at a 3.45x tile, here 2.6x the take's wide_entrance scale), the key chain, LTX, the measures",
+  "first": 1720,
+  "key_step": 16,
+  "sigma": 14,
+  "denoise": 0.92,
+  "prompt": "A photograph taken without flash at a crowded social dance night in a dim old ballroom at night, lit only by strings of warm bulbs, wall sconces and a chandelier: warm, faded colour, deep soft shadows, faces lit warm from the side by the bulbs, a little haze in the air; real skin with pores and sheen, real hair, real fabric with creases and folds, nothing computer-generated. In the picture: {people}. {look} {guardrails}",
+  "people": "couples of many ages and skin tones dancing West Coast Swing, each person exactly as the colours under them show: their own skin tone, hair and clothes",
+  "_people": "part D3's nolist line (E1N: the per-person list made no difference to who stands where; the colour source binds tone to place)",
+  "clothes_dE": 15.0,
+  "warp_tau_m": 0.02,
+  "warp_hall": 0.35,
+  "id_dE": 12.0,
+  "ltx_prompt": "A still camera on a dim old ballroom at night, a crowded social dance floor lit only by strings of warm bulbs and wall sconces: warm, faded colour, deep soft shadows, a little haze. Couples dance West Coast Swing close together, each couple in its own straight slot, stepping and turning as partners; every couple's joined hands are plain bare hands. Real people with natural skin, real hair and real fabric that moves; photographic footage, nothing computer-generated. The camera does not move. Everyone keeps the same face, body and clothes from the first frame to the last.",
+  "_ltx_prompt": "part E's, unchanged (LTX has no regional binding, so no per-person list)",
+  "key_strength": 1.0,
+  "people_mix": "a mixed crowd of adults from their twenties to their sixties, about half of them Black and the rest white, Asian and mixed-race, couples dancing West Coast Swing, each person exactly as the colours under them show: their own skin tone, hair and clothes",
+  "_people_mix": "thread 2's fourth lever: the floor's own mix said (the M4 floor: 81 of 169 people dark-skinned in the library's textures; the class 7 of 14 in M5's cast), since every seed drew an older, mostly white crowd",
+  "warp_borrow": 0.8
+ },
+ "_candidates_v1": {
+  "s12_42": {
+   "loc": [
+    -1.0,
+    -15.2,
+    3.2
+   ],
+   "target": [
+    -5.378,
+    4.315,
+    3.292
+   ],
+   "lens": 42,
+   "fstop": 2.0,
+   "aim_deg": [
+    102.64,
+    0.26
+   ],
+   "name": "s12_42",
+   "_why": "the search's best (scripts/m5/crowd_cam.py, renders/m5/crowd/cam_search.json): 42 mm is the longest lens that holds the clock, the arch's crown and the screen with the main couple in frame and the Follow at most 25% hidden, from 15.2 m back under the south mezzanine on a 3.2 m stand"
+  },
+  "s12_45": {
+   "loc": [
+    -2.0,
+    -15.2,
+    3.2
+   ],
+   "target": [
+    -4.706,
+    4.61,
+    3.677
+   ],
+   "lens": 45,
+   "fstop": 2.0,
+   "aim_deg": [
+    97.78,
+    1.37
+   ],
+   "name": "s12_45",
+   "_why": "45 mm from the same stand 1 m west, the main couple at the right edge, their legs cut (71% in frame)"
+  },
+  "s12_48": {
+   "loc": [
+    0.0,
+    -15.8,
+    3.2
+   ],
+   "target": [
+    -5.489,
+    3.429,
+    3.569
+   ],
+   "lens": 48,
+   "fstop": 2.0,
+   "aim_deg": [
+    105.93,
+    1.06
+   ],
+   "name": "s12_48",
+   "_why": "48 mm from the back wall, the main couple at the right edge, 31% hidden"
+  }
+ },
+ "_candidates_v1_note": "first preview (archive/m5/crowd_preview_v1/): all three stood under the south mezzanine at 3.2 m, checked against the slab at 3.9 m; its frieze comes down to 3.3 m and filled the top 40% of every frame",
+ "_candidates_v2": {
+  "s12_40w": {
+   "loc": [
+    -2.0,
+    -13.9,
+    3.0
+   ],
+   "target": [
+    -5.392,
+    5.803,
+    3.547
+   ],
+   "lens": 40,
+   "fstop": 2.0,
+   "aim_deg": [
+    99.77,
+    1.57
+   ],
+   "name": "s12_40w",
+   "_why": "the second search's best for the couple (renders/m5/crowd/cam_search.json): just under the south mezzanine's front on a 3 m stand, 40 mm, the main couple at most 12% hidden"
+  },
+  "s12_42": {
+   "loc": [
+    0.0,
+    -13.9,
+    3.0
+   ],
+   "target": [
+    -5.047,
+    5.448,
+    3.45
+   ],
+   "lens": 42,
+   "fstop": 2.0,
+   "aim_deg": [
+    104.62,
+    1.29
+   ],
+   "name": "s12_42",
+   "_why": "the longest lens with the Follow under 10% hidden: 42 mm from the same stand 2 m east, the main couple at most 37% hidden (Lead 2)"
+  },
+  "s12_48": {
+   "loc": [
+    0.0,
+    -15.2,
+    2.6
+   ],
+   "target": [
+    -4.639,
+    4.223,
+    3.709
+   ],
+   "lens": 48,
+   "fstop": 2.0,
+   "aim_deg": [
+    103.43,
+    3.18
+   ],
+   "name": "s12_48",
+   "_why": "the longest lens that passes: 48 mm from the back wall at 2.6 m, the main couple at most 49% hidden and the Follow 30%"
+  }
+ },
+ "_candidates_v2_note": "second preview (archive/m5/crowd_preview_v2/): from 13.9-15.2 m under the south mezzanine the clock, high on the west wall, falls behind the mezzanine's frieze at the top of the frame, and the frieze still crosses the top tenth; the floor fills only the lower third",
+ "candidates": {
+  "s12_38": {
+   "loc": [
+    0.0,
+    -12.75,
+    2.6
+   ],
+   "target": [
+    -6.499,
+    6.125,
+    3.821
+   ],
+   "lens": 38,
+   "fstop": 2.0,
+   "aim_deg": [
+    109.0,
+    3.5
+   ],
+   "name": "s12_38",
+   "_why": "thread 3 (scripts/m5/crowd_cam.py and an aim search on it): 50 mm can't hold the clock (high on the west wall) and the arch together from anywhere on the entrance end, and from under the south mezzanine its frieze hides the clock. 38 mm, just in front of the mezzanine at 2.6 m, is the longest lens that keeps the clock (192, 50 px), the arch's crown and the screen fully in frame with the Follow at most 8% hidden over the window (the main couple 37%, Lead 2 behind the near rows). The nearest dancer passes about 1.7 m from it, inside the takes' 2 m crew space: a research bed on the M4 floor, not a production camera"
+  }
+ }
+}

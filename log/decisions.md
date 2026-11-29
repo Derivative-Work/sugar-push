@@ -1604,3 +1604,28 @@ Production log 63.
   - **Question 20:** the accepted span's small misses are left to the cameras and the edit. S2.7's cut into S2.8
     (round 24's late turn) is looked at when the cameras are chosen.
   - **Question 21:** Partner 4's follow stays on the floor alone until S8.1.
+
+## 72. 2026-11-28 — The photographic crowd parked; the skin check fixed and route (b) tested on the M5 cast before anything else is generated (agent, from production log 64; for M5)
+
+Production log 64; AI changes 22.
+- **The packed wides stay camera-real Blender for M5** (decisions 64).
+  - The photographic crowd research is parked. The model draws an older, whiter crowd on every seed and lightens most
+    dark-skinned dancers, and no prompt or hold tried fixed it.
+  - The warped key chain is kept as the identity method if it's taken up again. Its questions 1, 3 and 4 wait with it.
+- **The same bias puts route (b) at risk.** The class is now 7 of 14 dark-skinned, and decisions 67 wants one in view
+  in every shot. Route (b) restyles every face with the same FLUX.2 and LTX-2.3, and part B4 already saw it lighten
+  dark skin. So next, before the cameras and the animatic:
+  1. **The skin check fixed** (question 2):
+     - the grade estimated from what isn't skin (the held room: walls, floor, screen), not from the faces' median;
+     - each face's shift reported absolute and against the grade;
+     - the order of the faces' tones kept, dark against light;
+     - recalibrated: it must still flag part B4's b_s48 and pass b_s46, and must flag this research's lightened faces.
+  2. **The ID pass fixed** (question 5): a recast dancer is checked against the person they're dressed as, never the
+     hidden body.
+  3. **Route (b) on the M5 cast:**
+     - S2.2 (lead4, lead5 and follow4 in view in every frame) and S6.3, at M4's settings;
+     - measured with the fixed check;
+     - if it lightens anyone, the levers tried and ranked, model-side first.
+     This is a GPU job; nothing else needs the GPU now.
+- **The human sees the contact sheet** as evidence of the whitening, labelled a failed test. It is not offered as a
+  take.

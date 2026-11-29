@@ -1,0 +1,24 @@
+M5CROWD pinned /home/antiai-aiclub/Projects/sugar-push/scratch/dance_steps.py
+DANCE warning: scene fps 24; the dancers are keyed on song frames at 30 fps
+elbows planned: 542 arm-frames, 23 s
+M4TAKE solved frame 1696 (1/121), 1 s
+M4TAKE solved frame 1716 (21/121), 11 s
+M4TAKE solved frame 1736 (41/121), 21 s
+M4TAKE solved frame 1756 (61/121), 31 s
+M4TAKE solved frame 1776 (81/121), 42 s
+M4TAKE solved frame 1796 (101/121), 52 s
+M4TAKE solved frame 1816 (121/121), 61 s
+M4TAKE checks {"frames": [1696, 1816], "bodies": 129, "clearance": {"pairs_under_2cm": 0, "pair_frames_under": 0, "near_misses_5_20cm": 8, "closest": [[0.111, 1771, "W07a:follow", "W07b:follow"], [0.114, 1713, "class:follow6", "E09a:follow"], [0.125, 1746, "W06a:follow", "W06b:follow"], [0.128, 1731, "W10a:follow", "W10b:follow"], [0.133, 1790, "W12a:follow", "W12b:follow"], [0.137, 1718, "W05a:follow", "W05b:follow"], [0.15, 1809, "E02a:follow", "E02b:follow"], [0.161, 1816, "E01a:follow", "E01b:follow"], [0.263, 1726, "class:follow2", "E04a:follow"], [0.268, 1705, "E07a:lead", "E08a:lead"], [0.292, 1753, "E03b:lead", "E04b:lead"], [0.354, 1811, "W03a:follow", "W03b:follow"], [0.363, 1816, "class:follow1", "W02a:follow"], [0.401, 1767, "E01a:lead", "E02a:lead"], [0.403, 1816, "W08a:follow", "W08b:follow"]]}, "limb_jumps": {"copies (the solve's motion)": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0406}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 688, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0895}, "ankle": {"over_3cm": 751, "over_6cm": 259, "over_10cm": 102, "max_m": 0.1523}}, "retargeted bodies": {"elbow": {"over_3cm": 23, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0423}, "wrist": {"over_3cm": 0, "over_6cm": 0, "over_10cm": 0, "max_m": 0.0229}, "knee": {"over_3cm": 694, "over_6cm": 73, "over_10cm": 0, "max_m": 0.0878}, "ankle": {"over_3cm": 757, "over_6cm": 262, "over_10cm": 100, "max_m": 0.1523}}}, "targets_cm": {"wrist": {"max": 0.452, "p99": 0.0}, "ankle": {"max": 0.824, "p99": 0.0}}}
+M4TAKE feet {"stances": 900, "flagged": 0, "worst": [{"dancer": "W04a:follow", "foot": "L", "frames": [1777, 1804], "drift_cm": 0.45, "added_cm": 0.15, "off_floor_cm": 0.32}, {"dancer": "W00a:lead", "foot": "L", "frames": [1696, 1698], "drift_cm": 0.0, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1716, 1728], "drift_cm": 0.43, "added_cm": 0.0, "off_floor_cm": 0.0}, {"dancer": "W00a:lead", "foot": "L", "frames": [1736, 1764], "drift_cm": 0.52, "added_cm": 0.0, "off_floor_cm": 0.0}]}
+M4STAGE cast: 5 dancers in 3.2 s: {'lead1': [48, 52, 1.019, ['male_casualsuit03', 'shoes04']], 'lead4': [49, 52, 1.014, ['male_casualsuit01', 'shoes05']], 'lead5': [50, 52, 0.979, ['male_casualsuit03', 'shoes02']], 'follow0': [51, 52, 1.02, ['female_casualsuit01', 'shoes04']], 'follow4': [53, 52, 1.016, ['female_casualsuit01', 'shoes05']]}
+03:01.589  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m5/crowd/bed/preview/s12_40w.png'
+M5CROWD preview s12_40w
+03:09.254  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m5/crowd/bed/preview/s12_42.png'
+M5CROWD preview s12_42
+03:17.337  render           | Saved: '/home/antiai-aiclub/Projects/sugar-push/renders/m5/crowd/bed/preview/s12_48.png'
+M5CROWD preview s12_48
+M4TAKE take_f 31.3 s
+M4TAKE done {"frames": [1696, 1816], "build_s": 55.4, "crowd_s": 31.0, "solve_s": 61.4, "key_s": 1.1, "export_s": 15.2, "perimeter_added": 33, "objects": 1998, "renders": {"take_f": {"jobs": ["preview"], "cast": {"lead1": [48, 52, 1.019, ["male_casualsuit03", "shoes04"]], "lead4": [49, 52, 1.014, ["male_casualsuit01", "shoes05"]], "lead5": [50, 52, 0.979, ["male_casualsuit03", "shoes02"]], "follow0": [51, 52, 1.02, ["female_casualsuit01", "shoes04"]], "follow4": [53, 52, 1.016, ["female_casualsuit01", "shoes05"]]}, "preview_s": 31.1, "s": 31.3}}, "total_s": 197.0}
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit

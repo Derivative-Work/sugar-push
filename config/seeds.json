@@ -18,5 +18,10 @@
   "m4_probe_d3": [57, 58],
   "m4_probe_e": [59, 60, 61, 62],
   "m4_probe_e2": [63, 64, 65, 66],
-  "m4_take_f": [67]
+  "m4_take_f": [67],
+  "_m5_crowd": "M5 photographic crowd, research part 1 (config/m5_crowd.json, scripts/m5/crowd_photo.py; decisions 63 option 1, 68 stage 5): m5_crowd_screen: the first key's seed screen, every candidate at full settings (68-75); m5_crowd_chain: the chained keys after the first (76); m5_crowd_ltx: the LTX takes (77 and 79, their stage-2 noise 78 and 80); m5_crowd_grain: the grain on the take (81)",
+  "m5_crowd_screen": [68, 69, 70, 71, 72, 73, 74, 75],
+  "m5_crowd_chain": [76],
+  "m5_crowd_ltx": [77, 78, 79, 80],
+  "m5_crowd_grain": [81]
 }

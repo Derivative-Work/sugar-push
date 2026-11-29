@@ -238,3 +238,20 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - on the other seed, abandoned the key within 8 frames for a brighter scene of other, lighter-skinned people;
   - redrew partly hidden dancers as different people within 4–16 frames on every take;
   - kept the held hall (screen, arch) and the invented left wall unchanged over 65 frames.
+
+## 22. 2026-11-28 — M5: the photographic crowd, research part 1 (production log 64)
+
+- **FLUX.2 [dev] under depth control, from the bed's colour source** (part D3's E1H on the whole frame):
+  - kept the hall's landmarks (clock, arch, screen, chandelier, string lights);
+  - drew an older, mostly white crowd on every one of 8 seeds, with most dark-skinned dancers drawn light-skinned,
+    the recast class dancers included (class:lead1, class:follow4);
+  - with each person's skin held, a sharper source or the mix said in the prompt, the same.
+  - At a 0.45 skin hold the tone stayed, as a flat painted patch with a cut-out edge.
+- **FLUX.2 chained keys:**
+  - with the previous key as a reference image, or each person's crop on a sheet, recast the middle rows and drew
+    ghosted, semi-transparent figures (R0, WR, PR);
+  - from a warped first key, kept the people. Held at 0.46 or lower, it copied the warp's cut-out outlines (WI50,
+    WIR50). Chained key on key with per-channel light, it drifted to saturated reds and other people (WJ70i). With the
+    borrowed surfaces held, it smeared them (WL45i, 1768–1784).
+- **LTX-2.3 between WL45i's keys:** kept the front and most middle rows to frame 64, softening and reddening from
+  about frame 40; joined hands smeared and blotchy.
