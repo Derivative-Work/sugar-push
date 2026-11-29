@@ -594,3 +594,21 @@ Append-only. Every human action: when, what, and why.
   - the brief's Cut list S12.1 picture, "A slow sugar push" → "Her slow way out of the whip" (Cut list tab rev 10,
     mirrored);
   - round 35 briefed.
+
+## 41. 2026-11-29 — The dance's grip, from the human
+
+- **Note** (verbatim): "Yeah, the hands are no good. For the dance rig:
+  * Leads hands should effectively be LEGO hands: make a cup with the thumb and middle and ring fingers, and leave the
+    index and pinky pointing out a bit more , somewhat like 🤘 but not as exaggerated.
+  * Follow fingers rest on the leads' middle and ring fingers.
+  * For both roles, the thumbs are mostly out of the way. **Neither partner is grabbing the other partner's hands** --
+    doing so is a recipe for injury."
+- **Read as:** the grip at every joined hand, in the rig and in route (b)'s prompts.
+  - **The lead's hand** is a cup, like a toy figure's hand: the middle and ring fingers curled with the thumb to make
+    it, and the index and pinky out a little straighter than the cup's fingers (a softened 🤘).
+  - **The follow's fingers** rest on the lead's middle and ring fingers, inside the cup, hooked lightly over them, not
+    gripping.
+  - **Both thumbs** stay mostly out of the way, never closed round the partner's hand.
+  - **Nobody grabs:** no closed fist round a partner's fingers, no handshake. Under a turn her hand pivots in his cup.
+    It's a safety rule, as the dance rule is (decisions 68).
+- **Done by the agent:** decisions 108; the grip goes to rig round 36, after round 35; the dance standards memory updated.

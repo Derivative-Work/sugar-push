@@ -2519,3 +2519,25 @@ Production log 95; AI changes 29.
 - **L8:** the principals' own references (Lead 1, Lead 2, Partner 3) come before route (b)'s stage, as the Follow's
   do, to hold their ages.
 - **Then the look test runs again on S4.2 and S3.2** on the fixed grip.
+
+## 108. 2026-11-29 — West Coast Swing's grip at every joined hand: his cup, her fingers resting in it, thumbs out of the way, nobody grabbing (human, from human interventions 41; for M5)
+
+- **The grip (rig round 36, every joined hand of every pattern, class, crowd and clones):**
+  - **His hand:** a cup. The middle and ring fingers are curled (roughly 50–70° at each joint) to meet a thumb laid
+    alongside, not across. The index and pinky stay straighter, pointing out a little (a softened 🤘). The palm faces
+    up, or toward her in a raised hand.
+  - **Her hand:** her fingers resting on his middle and ring fingers, hooked lightly over them into the cup. Her palm
+    faces down, her fingers loosely curled, her thumb relaxed and away.
+  - **Thumbs:** both mostly out of the way. His never closes over her hand, and hers never wraps his fingers.
+  - **Nobody grabs.** No closed fist round a partner's fingers, no handshake, no interlaced fingers. Under a raised
+    hand in a turn, her hand turns inside his cup, fingers to fingers, without twisting his wrist past its range.
+- **Checked:** by eye at the closes (S3.2, S4.2, S6.4, the whispers' joined hands) and in the rig's audit:
+  - her fingertips in contact with his middle and ring fingers;
+  - no finger through a finger;
+  - his thumb tip not over her hand;
+  - both wrists within range, and the dance's standing checks unchanged.
+- **Route (b)'s prompts** name the grip at every close: "his hand cupped, palm up, index and little fingers a little
+  out; her fingers resting on his middle and ring fingers; thumbs relaxed; not a handshake, not gripping" (decisions
+  107).
+- **A standing safety rule,** like decisions 68's: neither partner ever grabs the other's hand. It goes into the dance
+  standards.
