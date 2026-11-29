@@ -83,7 +83,7 @@ def dark_people(base, staged):
     cl = clones(base) if staged else set()
     vis = visible(base)
     return sorted(v["who"] for v in M["codes"].values()
-                  if "darkskinned" in v.get("desc", {}).get("skin_tex", "") and v["who"] not in cl and v["who"] in vis)
+                  if CT.skin_class(v)[0] == "dark" and v["who"] not in cl and v["who"] in vis)
 
 
 def dark_status(base, staged, sid):
@@ -97,7 +97,10 @@ def dark_status(base, staged, sid):
     W, H = M["size"]
     out = {}
     for k, v in M["codes"].items():
-        if "darkskinned" not in v.get("desc", {}).get("skin_tex", ""):
+        # the skin the person is seen in (decisions 72: a dressed dancer is their donor, never the hidden body); a
+        # clone's own body is still listed here when it is dark, so the sheet can say it is a clone
+        own = v.get("desc", {}).get("skin_tex_hidden") or v.get("desc", {}).get("skin_tex", "")   # (older renders: skin_tex)
+        if CT.skin_class(v)[0] != "dark" and not ("darkskinned" in own and v["who"] in cl):
             continue
         w = v["who"]
         inside = any(len(M["frames"][f].get(k, [])) >= 4 and M["frames"][f][k][2] > 0 and M["frames"][f][k][0] < W and

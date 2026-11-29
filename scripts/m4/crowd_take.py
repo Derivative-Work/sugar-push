@@ -940,41 +940,264 @@ def job_skincheck(a):
     skincheck(TD / f"b_s{a.seed}{VAR}.mp4", TD / "final", TD, fr, TD / f"skincheck_s{a.seed}{VAR}", f"b_s{a.seed}{VAR}")
 
 
-def skincheck(take, final, base, fr, out_stem, name):
+_SKIN_TABLES = {}
+
+
+def _tables():
+    """The figure library's skins (config/m5_figure_skins.json, blender/m5_skin.py --figs) and M5's working cast."""
+    if not _SKIN_TABLES:
+        _SKIN_TABLES["figs"] = json.loads((ROOT / "config" / "m5_figure_skins.json").read_text())["figures"]
+        _SKIN_TABLES["cast"] = json.loads((ROOT / "config" / "m5_cast.json").read_text())["dancers"]
+    return _SKIN_TABLES
+
+
+def skin_class(entry, layout=None):
+    """The skin a person is seen in, "dark" or "light", and where that came from (decisions 72: a dancer dressed as
+    someone else is checked against the person they're dressed as, never the rig's own hidden body).
+    - ID renders from decisions 72 on name it (blender/m4_crowd_take.py ids_setup: the skin of the meshes that render).
+    - Older ones: a dancer whose meshes are cast_<dancer>_* wears M5's cast (config/m5_cast.json's donor), clone_* the
+      staged donors (config staged.lead_donor / follow_donor); otherwise the figure in the rig's name (the class's
+      dance_<dancer>_figNN_rig, the room's fig_NN_*_rig) or, for a crowd dancer, the layout's lead_fig / follow_fig;
+      the figure's skin from config/m5_figure_skins.json. Last, the description's texture."""
+    import re
+    T = _tables()
+    d = entry.get("desc", {}) or {}
+    if d.get("skin") and d.get("dressed"):
+        return d["skin"], f"ID render ({d['dressed']}: {d.get('skin_tex')})"
+    who, rig = entry.get("who", ""), entry.get("rig", "")
+    name = who.split(":", 1)[1] if ":" in who else who
+    meshes = d.get("meshes", [])
+    fig = None
+    if any(m.startswith(f"cast_{name}_") for m in meshes) and T["cast"].get(name, {}).get("donor") is not None:
+        fig, why = T["cast"][name]["donor"], "M5 cast"
+    elif any(m.startswith(f"clone_{name}_") for m in meshes):
+        fig = CFG["staged"]["follow_donor" if name.startswith("follow") else "lead_donor"]
+        why = "staged clone"
+    else:
+        m_ = re.search(r"fig_?(\d+)", rig)
+        if m_:
+            fig, why = int(m_.group(1)), "rig's figure"
+        elif layout is not None and ":" in who:
+            cid, role = who.split(":", 1)
+            c = next((c for c in layout["couples"] if c["id"] == cid), None)
+            if c is not None and c.get(f"{role}_fig") is not None:
+                fig, why = c[f"{role}_fig"], "layout's figure"
+    if fig is not None and str(fig) in T["figs"] and T["figs"][str(fig)]["skin"]:
+        return T["figs"][str(fig)]["skin"], f"{why} {fig}"
+    tex = d.get("skin_tex", "")
+    return ("dark" if "darkskinned" in tex else "light"), f"texture {tex or '?'}"
+
+
+def room_mask(ids, M, f, shape, people_dir=None, grow_px=6):
+    """What isn't a person at frame f (the skin check's grade comes from it): the whole-person ID render where one was
+    made at f (people_dir/<f>.png; the hall's landmarks code counts as room), else each person's bones' box grown by
+    their head's radius (13 cm) at the sides and below and 1.6 radii above (hair), with their visible skin; then grown
+    by grow_px (route (b) moves people a little off Blender's places)."""
+    import cv2
+    H_, W_ = shape
+    person = ids > 0
+    used = "boxes"
+    if people_dir is not None and (people_dir / f"{f:04d}.png").exists():
+        pid, _ = skin_ids(f, sub=people_dir.name, base=people_dir.parent)
+        person |= pid > 0
+        used = "people_ids"
+    else:
+        for k, row in M["frames"][str(f)].items():
+            if "_" in k or len(row) < 4:
+                continue
+            x0, y0, x1, y1 = row[:4]
+            r = row[6] if len(row) >= 7 else 0.06 * (y1 - y0)
+            a, b = int(max(0, x0 - r)), int(min(W_, x1 + r + 1))
+            c, e = int(max(0, y0 - 1.6 * r)), int(min(H_, y1 + r + 1))
+            if a < b and c < e:
+                person[c:e, a:b] = True
+    if grow_px:
+        person = cv2.dilate(person.astype(np.uint8), np.ones((2 * grow_px + 1,) * 2, np.uint8)) > 0
+    return ~person, used
+
+
+def grade_curve(Lb, Lt, room, SG, Y, eps):
+    """The take's grade at one frame, from the room (what isn't a person, decisions 72), as a tone map: the room's
+    tones in Blender and in the take (both low-passed by blur_px, the same pixels), matched quantile for quantile from
+    SG.q[0] to SG.q[1] (a grade is a monotone map of tone; matching the two distributions needs no pixel to line up,
+    and route (b) redraws the background's detail and the bulbs' bloom, so per-pixel shifts swing by over a stop in a
+    mid shot). Each matched pair gives the shift in stops at that Blender L*. The tails are left out: the darkest
+    pixels are noise and the brightest the bulbs and their bloom, which the take redraws, not grades. Returns {"bins":
+    [[L_b, stops, quantile], ...], "stops": the shift at the median, "px": n} or None (fewer than min_px pixels)."""
+    import cv2
+    b = cv2.GaussianBlur(Lb, (0, 0), SG["blur_px"])[room]
+    t = cv2.GaussianBlur(Lt, (0, 0), SG["blur_px"])[room]
+    n = int(b.size)
+    if n < SG["min_px"]:
+        return None
+    qs = np.linspace(SG["q"][0], SG["q"][1], SG["n_q"])
+    Qb, Qt = np.quantile(b, qs), np.quantile(t, qs)
+    Yv = lambda L: np.where(L > 8, ((L + 16) / 116) ** 3, L / 903.3)
+    s = np.log2((Yv(Qt) + eps) / (Yv(Qb) + eps))
+    bins, last = [], -1.0
+    for q, lb, st in zip(qs, Qb, s):
+        if lb > last + 1e-3:                  # np.interp wants increasing L*
+            bins.append([round(float(lb), 2), round(float(st), 3), round(float(q), 3)])
+            last = lb
+    mid = float(np.log2((Yv(np.median(t)) + eps) / (Yv(np.median(b)) + eps)))
+    return {"bins": bins, "stops": round(mid, 3), "px": n}
+
+
+def grade_at(curve, L, eps):
+    """The grade's shift in stops at Blender L* L (interpolated between bins, the end bins' beyond them), and the L*
+    the take would show there if the take were only that grade."""
+    xs = [c[0] for c in curve["bins"]]
+    gs = [c[1] for c in curve["bins"]]
+    g = float(np.interp(L, xs, gs))
+    Yf = ((L + 16) / 116) ** 3 if L > 8 else L / 903.3
+    Yp = max(0.0, (Yf + eps) * 2 ** g - eps)
+    Lp = 116 * Yp ** (1 / 3) - 16 if Yp > 0.008856 else 903.3 * Yp
+    return g, float(Lp)
+
+
+def both(a, b):
+    """The smaller of two shifts when they agree in sign, else none."""
+    return round(float(np.sign(a) * min(abs(a), abs(b))), 2) if a * b > 0 else 0.0
+
+
+def shift_mask(m, dx, dy):
+    """A mask moved by (dx, dy) pixels, zero where it comes in from outside."""
+    out = np.zeros_like(m)
+    H_, W_ = m.shape
+    ys, yd = (slice(0, H_ - dy), slice(dy, H_)) if dy >= 0 else (slice(-dy, H_), slice(0, H_ + dy))
+    xs, xd = (slice(0, W_ - dx), slice(dx, W_)) if dx >= 0 else (slice(-dx, W_), slice(0, W_ + dx))
+    out[yd, xd] = m[ys, xs]
+    return out
+
+
+def align_head(Lbp, Ltp, ids, i, hx, hy, hr, SA, P):
+    """Where the take drew person i's head: the Blender frame's L* round the head (align.box head radii, the person's
+    own skin left out of the template, so the match doesn't depend on the tone being measured) matched in the take
+    (normalised cross-correlation) within align.search head radii. Both inputs padded by P. Returns (dx, dy, best
+    score, the score in place); no shift unless the best beats the score in place by align.gain."""
+    import cv2
+    if hr < SA["min_hr_px"]:
+        return 0, 0, None, None             # a small face: the box is mostly its neighbours, and a shift lands on them
+    R = int(max(SA["min_box_px"], SA["box"] * hr))
+    s = int(max(SA["min_search_px"], round(SA["search"] * hr)))
+    R = min(R, P // 2)
+    s = max(1, min(s, P - 1 - R))
+    cx, cy = int(round(hx)) + P, int(round(hy)) + P
+    if not (P <= cx < Lbp.shape[1] - P and P <= cy < Lbp.shape[0] - P):
+        return 0, 0, None, None
+    T = Lbp[cy - R:cy + R, cx - R:cx + R]
+    S = Ltp[cy - R - s:cy + R + s, cx - R - s:cx + R + s]
+    skin = np.pad(ids == i, P)[cy - R:cy + R, cx - R:cx + R]
+    msk = (~cv2.dilate(skin.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)).astype(np.float32)
+    if T.shape != (2 * R, 2 * R) or S.shape != (2 * R + 2 * s, 2 * R + 2 * s) or msk.mean() < 0.3 or T[msk > 0].std() < 1.0:
+        return 0, 0, None, None
+    # a masked, mean-removed normalised cross-correlation (OpenCV's masked TM_CCOEFF_NORMED doesn't remove the
+    # search window's mean under the mask)
+    Tz = (T - T[msk > 0].mean()) * msk
+    num = cv2.matchTemplate(S, Tz, cv2.TM_CCORR)
+    Ssum = cv2.matchTemplate(S, msk, cv2.TM_CCORR)
+    Ssq = cv2.matchTemplate(S * S, msk, cv2.TM_CCORR)
+    nm = float(msk.sum())
+    var = np.maximum(Ssq - Ssum ** 2 / nm, 1e-6)
+    ncc = num / (np.sqrt(var) * np.sqrt(float((Tz ** 2).sum())) + 1e-6)
+    j = np.unravel_index(int(np.argmax(ncc)), ncc.shape)
+    best, here = float(ncc[j]), float(ncc[s, s])
+    edge = min(j[0], j[1]) == 0 or max(j[0], j[1]) == 2 * s
+    if best - here < SA["gain"] or best < SA["min_ncc"] or edge:
+        return 0, 0, round(best, 3), round(here, 3)
+    return int(j[1] - s), int(j[0] - s), round(best, 3), round(here, 3)
+
+
+def skincheck(take, final, base, fr, out_stem, name, people_dir=None, layout=None):
     """decisions 50's standing skin-tone check of a take (an MP4 whose frame k is the Blender frame fr[k]) against
     its own Blender frames (final/<frame>.png), with base/skin (the ID render) for who is where; part G generalised it
-    from the crowd take to any shot (its take, its Blender frames, its skin render). The check: on the Blender ID render of everyone's visible skin
-    (blender/m4_crowd_take.py --what skin: the body mesh's skin with whatever is in front of it, every 4th frame).
-    For every person at least skincheck.min_px tall (their bones' box): the face (skin in a disc 13 cm round the
-    head bone's middle, less their own forearms and hands; at least skincheck.min_face_px pixels, so the face is big
-    enough to judge) and the forearms and hands (skin along them), eroded a pixel, the median CIE L* in the Blender
-    frame and in the take, as a luminance ratio in stops (log2 (Y_take + e) / (Y_blender + e), e = skincheck.eps
-    keeping near-black noise down: the hall is dark, most faces sit under L* 20), less the frame's own shift (the
-    median over every face measured in it: a grade isn't a skin change), and as a difference in L* (likewise less the
-    frame's), which says whether the change can be seen at all in this dark hall. The ITA angle is kept for reference (in this
-    light every dark face reads near -85 degrees, so it can't tell them apart). A person is flagged on the face: a
-    median shift of at least skincheck.median_stops and skincheck.dL L* over at least skincheck.min_samples samples,
-    or at least both on skincheck.run consecutive samples the same way. The arms are reported, not flagged (fast
-    hands smear, and a smear isn't a skin tone). -> <out_stem>.json, <out_stem>.jpg (flagged faces,
-    Blender | take, their three largest shifts; with none flagged, the six largest)."""
+    from the crowd take to any shot; decisions 72 fixed how a grade is told from a skin change, and added the order and
+    drawn light (log/drafts/m5_skin.md).
+    - Who: every person at least skincheck.min_px tall (their bones' box) in the ID render of everyone's visible skin
+      (blender/m4_crowd_take.py --what skin: the body mesh's skin with whatever is in front of it, every 4th frame),
+      their skin ("dark" or "light") the one they're seen in (skin_class: a dancer dressed as someone else is checked
+      against that person).
+    - Where: the face (skin in a disc 13 cm round the head bone's middle, less their own forearms and hands; at least
+      skincheck.min_face_px pixels, so the face is big enough to judge) and the forearms and hands (skin along them),
+      eroded a pixel. A face whose head is at least align.min_hr_px in radius is measured in the take where the take
+      drew it (align_head: a masked match of the head's surroundings, its own skin left out). A face sample is judged
+      only where its skin fills at least min_face_frac of the head's disc (a head seen from behind is reported, not
+      judged, but counts for drawn light).
+    - The shift: the median CIE L* in the Blender frame and in the take, as a luminance ratio in stops (log2 (Y_take + e)
+      / (Y_blender + e), e = skincheck.eps keeping near-black noise down) and as a difference in L* (which says whether
+      it can be seen at all in this dark hall):
+      - "abs": as measured;
+      - against the grade ("rel" / "dL_rel"): the take's grade is measured on what isn't skin (grade.region "nonskin":
+        the room, the clothes, the hair; or "room", no person at all, room_mask; the other is kept as grade_alt), as a
+        tone map (grade_curve: the two distributions matched quantile for quantile), so a lift of the blacks or a
+        darker take counts as the grade at the face's own tone; the face's shift less the grade's at its Blender L*.
+        (Until decisions 72 the grade was the median shift over every face in the frame, kept as "rel_faces" for
+        comparison: when most faces are lightened, that median is itself a lightening, so the dark faces' shift was
+        understated and light faces read as darkened.)
+      - the flags' measure ("flag_stops" / "flag_dL"): both of those the same way, the smaller (both()), so a
+        mis-estimated grade, or a grade the face rightly follows, can't make a flag by itself.
+    - Flagged on the face: a median flag measure of at least skincheck.median_stops and skincheck.dL L* over at least
+      skincheck.min_samples judged samples, or at least run_stops and dL on skincheck.run consecutive samples the same
+      way ("lighter" / "darker").
+    - The order (skincheck.order): a dark-skinned face mustn't end up as light as or lighter than the light-skinned
+      faces it was clearly darker than in Blender (at least order.gap_L L* and order.gap_stops darker in the same
+      frame): per sample, inverted when the dark face's take L* comes within order.tie_L of those faces' median take
+      L* or above it; flagged when inverted on at least order.min_samples samples and order.share of the samples it
+      could be compared on.
+    - Drawn light (skincheck.drawn_light): a dark-skinned person with at least drawn_light.run consecutive samples
+      (back views included) lightened by drawn_light.stops and dL both ways: someone in shadow or turned away for most
+      of a take, drawn light where they're seen.
+    - The arms are reported, not flagged (fast hands smear, and a smear isn't a skin tone).
+    -> <out_stem>.json, <out_stem>.jpg (flagged faces, Blender | take, their three largest shifts; with none flagged,
+    the six largest). people_dir: a whole-person ID render (default base/people_ids where it exists); layout: a crowd
+    floor's layout.json (default base/layout.json where it exists), for the crowd dancers' figures."""
     import cv2
     from PIL import Image, ImageDraw, ImageFont
     SK = TK["skincheck"]
+    SG, SO, SA, SDL = SK["grade"], SK["order"], SK["align"], SK["drawn_light"]
+    PADA = 256
     tf = frames_of(take, len(fr))
     M = json.loads((base / "skin" / "skin.json").read_text())
+    if people_dir is None and (base / "people_ids" / "ids.json").exists():
+        people_dir = base / "people_ids"
+    if layout is None and (base / "layout.json").exists():
+        layout = json.loads((base / "layout.json").read_text())
+    tone = {}
+    for c, v in M["codes"].items():
+        tone[v["who"]] = skin_class(v, layout)
     ker = np.ones((2 * SK["erode_px"] + 1,) * 2, np.uint8)
     lab = lambda x: cv2.cvtColor(x.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     Y = lambda L: ((L + 16) / 116) ** 3 if L > 8 else L / 903.3
     stops = lambda lb, lt: float(np.log2((Y(lt) + SK["eps"]) / (Y(lb) + SK["eps"])))
     ita = lambda v: float(np.degrees(np.arctan2(v[0] - 50, v[2])))
-    rows, crops = [], {}
+    rows, crops, grades, alt = [], {}, {}, {}
     for fs in sorted([k for k in M["frames"]], key=int):
         f = int(fs)
+        if f not in fr or fr.index(f) >= len(tf):
+            continue
         k = fr.index(f)
         ids, _ = skin_ids(f, base=base)
         Lb = lab(np.asarray(Image.open(final / f"{f:04d}.png").convert("RGB")))
         Lt = lab(tf[k])
         H_, W_ = ids.shape
+        Lbp, Ltp = (cv2.copyMakeBorder(cv2.GaussianBlur(x[..., 0], (0, 0), SA["blur_px"]), PADA, PADA, PADA, PADA,
+                                       cv2.BORDER_REFLECT) for x in (Lb, Lt))
+        room, used = room_mask(ids, M, f, (H_, W_), people_dir, SG["grow_px"])
+        # everything that isn't skin (the room, the clothes, the hair): its tones reach the faces' own in a dim hall,
+        # where the room alone sits far under them; the skin grown by grow_px (people move a little in the take)
+        nonskin = ~(cv2.dilate((ids > 0).astype(np.uint8), np.ones((2 * SG["grow_px"] + 1,) * 2, np.uint8)) > 0)
+        bd = SG["border_px"]
+        for m_ in (room, nonskin):
+            m_[:bd], m_[-bd:], m_[:, :bd], m_[:, -bd:] = False, False, False, False
+        gr = grade_curve(Lb[..., 0], Lt[..., 0], room, SG, Y, SK["eps"])
+        gn = grade_curve(Lb[..., 0], Lt[..., 0], nonskin, SG, Y, SK["eps"])
+        if gr is not None:
+            gr["mask"] = used
+        alt[f] = gn if SG["region"] == "room" else gr
+        g = gr if SG["region"] == "room" else gn
+        if g is not None:
+            g["region"] = SG["region"]
+        grades[f] = g
         for i in np.unique(ids):
             row = M["frames"][fs].get(str(i))
             if i == 0 or row is None or len(row) < 7 or row[3] - row[1] < SK["min_px"]:
@@ -989,20 +1212,53 @@ def skincheck(take, final, base, fr, out_stem, name):
                     cv2.line(arm, tuple(int(round(v)) for v in p0), tuple(int(round(v)) for v in p1), 1,
                              max(2, int(round(2 * ar))))
             who = M["codes"][str(i)]["who"]
+            # where the take drew this person's head: route (b) moves people a little off Blender's places, so the
+            # face region is moved to the best match of the head's surroundings (skin left out, so the match doesn't
+            # depend on the tone being measured), within align.search head radii
+            dx, dy, ncc, ncc0 = align_head(Lbp, Ltp, ids, i, hx, hy, hr, SA, PADA)
             # the face without the person's own forearms and hands (a hand in front of the face smears)
             for part, reg in (("face", m & (disc > 0) & (arm == 0)), ("arms", m & (arm > 0) & (disc == 0))):
                 n = int(reg.sum())
                 if n < SK["min_face_px" if part == "face" else "min_skin_px"]:
                     continue
                 b_ = np.median(Lb[reg], axis=0)
-                t_ = np.median(Lt[reg], axis=0)
-                rows.append({"frame": f, "who": who, "part": part, "px": round(row[3] - row[1]), "n": n,
-                             "L_b": round(float(b_[0]), 1), "L_t": round(float(t_[0]), 1),
-                             "b_b": round(float(b_[2]), 1), "b_t": round(float(t_[2]), 1),
-                             "ITA_b": round(ita(b_), 1), "ITA_t": round(ita(t_), 1), "stops": round(stops(b_[0], t_[0]), 2)})
+                regt = shift_mask(reg, dx, dy) if part == "face" else reg
+                if not regt.any():
+                    regt = reg
+                t_ = np.median(Lt[regt], axis=0)
+                r = {"frame": f, "who": who, "skin": tone[who][0], "part": part, "px": round(row[3] - row[1]), "n": n,
+                     "L_b": round(float(b_[0]), 1), "L_t": round(float(t_[0]), 1),
+                     "b_b": round(float(b_[2]), 1), "b_t": round(float(t_[2]), 1),
+                     "ITA_b": round(ita(b_), 1), "ITA_t": round(ita(t_), 1), "stops": round(stops(b_[0], t_[0]), 2)}
+                r["dL_abs"] = round(r["L_t"] - r["L_b"], 1)
+                if part == "face":
+                    # the face's share of the head's disc: a frontal face fills about 0.3-0.5 of it, a head seen from
+                    # behind shows a sliver of ear and neck, which the take's hair covers at a pixel's shift
+                    r["frac"] = round(n / (np.pi * max(hr, 1.0) ** 2), 3)
+                    r["shift"], r["ncc"], r["ncc0"] = [dx, dy], ncc, ncc0
+                    r["judged"] = bool(r["frac"] >= SK["min_face_frac"])
+                if g is not None:
+                    gs, Lp = grade_at(g, float(b_[0]), SK["eps"])
+                    r["grade_stops"], r["grade_L"] = round(gs, 2), round(Lp, 1)
+                if alt[f] is not None:
+                    r["grade_alt_stops"] = round(grade_at(alt[f], float(b_[0]), SK["eps"])[0], 2)
+                rows.append(r)
                 if part == "face":
                     r_ = int(max(18, 2.2 * hr))
                     crops[(who, f)] = (int(hx) - r_, int(hy) - r_, int(hx) + r_, int(hy) + r_)
+    # the take-wide grade (each quantile's median over the frames), for frames whose own room is too small to measure
+    allg = [c for g in grades.values() if g for c in g["bins"]]
+    pooled = None
+    if allg:
+        pooled = {"bins": [], "stops": round(float(np.median([g["stops"] for g in grades.values() if g])), 3)}
+        last = -1.0
+        for q in sorted({c[2] for c in allg}):
+            cs = [c for c in allg if c[2] == q]
+            lb = float(np.median([c[0] for c in cs]))
+            if lb > last + 1e-3:
+                pooled["bins"].append([round(lb, 2), round(float(np.median([c[1] for c in cs])), 3), q])
+                last = lb
+    # the old offset (decisions 50-71): the frame's median face shift, kept for comparison only
     off, offL = {}, {}
     for r in rows:
         if r["part"] == "face":
@@ -1011,62 +1267,147 @@ def skincheck(take, final, base, fr, out_stem, name):
     off = {f: float(np.median(v)) for f, v in off.items()}
     offL = {f: float(np.median(v)) for f, v in offL.items()}
     for r in rows:
-        r["rel"] = round(r["stops"] - off.get(r["frame"], 0.0), 2)
-        r["dL_rel"] = round(r["L_t"] - r["L_b"] - offL.get(r["frame"], 0.0), 1)
-    frames_s = sorted(int(x) for x in M["frames"])
-    people, flagged = {}, []
-    for who in sorted({r["who"] for r in rows}):
-        out = {}
-        for part in ("face", "arms"):
-            rs = sorted([r for r in rows if r["who"] == who and r["part"] == part], key=lambda r: r["frame"])
-            if not rs:
+        r["rel_faces"] = round(r["stops"] - off.get(r["frame"], 0.0), 2)
+        r["dL_faces"] = round(r["L_t"] - r["L_b"] - offL.get(r["frame"], 0.0), 1)
+        if "grade_stops" not in r and pooled is not None:
+            gs, Lp = grade_at(pooled, r["L_b"], SK["eps"])
+            r["grade_stops"], r["grade_L"], r["grade_pooled"] = round(gs, 2), round(Lp, 1), True
+        r["rel"] = round(r["stops"] - r.get("grade_stops", 0.0), 2)
+        r["dL_rel"] = round(r["L_t"] - r.get("grade_L", r["L_b"]), 1)
+        # the flags' measure: a change both absolutely and against the grade, the same way, the smaller of the two
+        # (a mis-estimated grade, or a grade the face rightly follows, can't make a flag by itself)
+        r["flag_stops"] = both(r["stops"], r["rel"])
+        r["flag_dL"] = both(r["dL_abs"], r["dL_rel"])
+    # the order: each dark-skinned face against the light-skinned faces it was clearly darker than in Blender
+    by_f = {}
+    for r in rows:
+        if r["part"] == "face" and r.get("judged", True):
+            by_f.setdefault(r["frame"], []).append(r)
+    for f, rs in by_f.items():
+        for d in rs:
+            if d["skin"] != "dark":
                 continue
-            d = np.array([r["rel"] for r in rs])
+            ref = [l_ for l_ in rs if l_["skin"] == "light" and l_["L_b"] - d["L_b"] >= SO["gap_L"] and
+                   stops(d["L_b"], l_["L_b"]) >= SO["gap_stops"]]
+            if not ref:
+                continue
+            m_t = float(np.median([l_["L_t"] for l_ in ref]))
+            d["order_vs"] = [l_["who"] for l_ in ref]
+            d["order_ref_L_b"] = round(float(np.median([l_["L_b"] for l_ in ref])), 1)
+            d["order_ref_L_t"] = round(m_t, 1)
+            d["order_inverted"] = bool(d["L_t"] >= m_t - SO["tie_L"])
+            d["order_inverted_pairs"] = [l_["who"] for l_ in ref if d["L_t"] >= l_["L_t"] - SO["tie_L"]]
+    frames_s = sorted(int(x) for x in M["frames"])
+    people, flagged, flag_why = {}, [], {}
+    for who in sorted({r["who"] for r in rows}):
+        out = {"skin": tone[who][0], "skin_from": tone[who][1]}
+        for part in ("face", "arms"):
+            rs_all = sorted([r for r in rows if r["who"] == who and r["part"] == part], key=lambda r: r["frame"])
+            rs = [r for r in rs_all if r.get("judged", True)]
+            nj = False
+            if not rs:
+                if not (rs_all and part == "face"):
+                    continue
+                rs, nj = rs_all, True          # summarised for the report and the drawn-light rule, never judged
+            d = np.array([r["flag_stops"] for r in rs])
             best = run = 0
             for j, r in enumerate(rs):
-                hit = abs(r["rel"]) >= SK["run_stops"] and abs(r["dL_rel"]) >= SK["dL"]
+                hit = abs(r["flag_stops"]) >= SK["run_stops"] and abs(r["flag_dL"]) >= SK["dL"]
                 cont = j and frames_s.index(r["frame"]) - frames_s.index(rs[j - 1]["frame"]) == 1 and \
-                    np.sign(r["rel"]) == np.sign(rs[j - 1]["rel"])
+                    np.sign(r["flag_stops"]) == np.sign(rs[j - 1]["flag_stops"])
                 run = (run + 1 if cont and run else 1) if hit else 0
                 best = max(best, run)
-            out[part] = {"samples": len(rs), "median_stops": round(float(np.median(d)), 2),
-                         "median_dL": round(float(np.median([r["dL_rel"] for r in rs])), 1),
-                         "max_abs_stops": round(float(np.abs(d).max()), 2), "longest_run": best,
-                         "L_b_median": round(float(np.median([r["L_b"] for r in rs])), 1),
-                         "ITA_b_median": round(float(np.median([r["ITA_b"] for r in rs])), 1),
-                         "ITA_t_median": round(float(np.median([r["ITA_t"] for r in rs])), 1)}
+            o = {"samples": len(rs), "median_stops": round(float(np.median(d)), 2),
+                 "median_dL": round(float(np.median([r["flag_dL"] for r in rs])), 1),
+                 "median_rel_stops": round(float(np.median([r["rel"] for r in rs])), 2),
+                 "median_rel_dL": round(float(np.median([r["dL_rel"] for r in rs])), 1),
+                 "max_abs_stops": round(float(np.abs(d).max()), 2), "longest_run": best,
+                 "median_abs_stops": round(float(np.median([r["stops"] for r in rs])), 2),
+                 "median_abs_dL": round(float(np.median([r["dL_abs"] for r in rs])), 1),
+                 "median_grade_stops": round(float(np.median([r.get("grade_stops", 0.0) for r in rs])), 2),
+                 "median_rel_alt": round(float(np.median([r["stops"] - r.get("grade_alt_stops", 0.0) for r in rs])), 2),
+                 "median_stops_faces": round(float(np.median([r["rel_faces"] for r in rs])), 2),
+                 "median_dL_faces": round(float(np.median([r["dL_faces"] for r in rs])), 1),
+                 "L_b_median": round(float(np.median([r["L_b"] for r in rs])), 1),
+                 "L_t_median": round(float(np.median([r["L_t"] for r in rs])), 1),
+                 "ITA_b_median": round(float(np.median([r["ITA_b"] for r in rs])), 1),
+                 "ITA_t_median": round(float(np.median([r["ITA_t"] for r in rs])), 1)}
+            if part == "face":
+                o["not_judged"] = len(rs_all) - len(rs)
+                o["shifted"] = sum(1 for r in rs if r.get("shift", [0, 0]) != [0, 0])
+                oc = [r for r in rs if "order_inverted" in r]
+                o["order_samples"] = len(oc)
+                o["order_inverted"] = sum(r["order_inverted"] for r in oc)
+                if oc:
+                    o["order_vs"] = sorted({w for r in oc for w in r["order_vs"]})
+                    o["order_inverted_vs"] = sorted({w for r in oc for w in r["order_inverted_pairs"]})
+            if nj:
+                o["all_not_judged"] = True
+                o["frac_median"] = round(float(np.median([r["frac"] for r in rs])), 3)
+                out["face_not_judged"] = o
+                continue
+            out[part] = o
         out["px_max"] = max(r["px"] for r in rows if r["who"] == who)
         people[who] = out
         fc = out.get("face")
+        why = []
         if fc and ((fc["samples"] >= SK["min_samples"] and abs(fc["median_stops"]) >= SK["median_stops"] and
                     abs(fc["median_dL"]) >= SK["dL"]) or fc["longest_run"] >= SK["run"]):
+            why.append("lighter" if fc["median_stops"] > 0 else "darker")
+        if fc and fc.get("order_samples") and fc["order_inverted"] >= SO["min_samples"] and \
+                fc["order_inverted"] >= SO["share"] * fc["order_samples"]:
+            why.append("order")
+        if out["skin"] == "dark" and (fc or out.get("face_not_judged")):
+            fc = fc if fc else out["face_not_judged"]
+            # a dark-skinned person drawn light where they are seen, though in shadow or turned away for most of the
+            # take (their median is then near zero): samples lightened past drawn_light's bars both ways
+            # every sample, the back views too: hair over a sliver of cheek only ever reads darker, and a light face
+            # drawn where Blender shows the back of a dark-skinned head is the recasting this rule is for
+            rs_ = sorted([r for r in rows if r["who"] == who and r["part"] == "face"], key=lambda r: r["frame"])
+            hit = [r["flag_stops"] >= SDL["stops"] and r["flag_dL"] >= SDL["dL"] for r in rs_]
+            best = run = 0
+            for j, h in enumerate(hit):
+                cont = j and frames_s.index(rs_[j]["frame"]) - frames_s.index(rs_[j - 1]["frame"]) == 1
+                run = (run + 1 if cont and run else 1) if h else 0
+                best = max(best, run)
+            fc["drawn_light"] = sum(hit)
+            fc["drawn_light_run"] = best
+            if best >= SDL["run"]:
+                why.append("drawn light")
+                out.setdefault("face", fc)
+        if why:
             flagged.append(who)
+            flag_why[who] = why
     flagged.sort(key=lambda w: -abs(people[w]["face"]["median_stops"]))
     faces = [w for w in people if "face" in people[w]]
     res = {"take": name, "take_path": str(take.relative_to(ROOT)), "blender": str(final.relative_to(ROOT)),
-           "dir": str(base.relative_to(ROOT)),
+           "dir": str(base.relative_to(ROOT)), "version": 2,
            "settings": {k: v for k, v in SK.items()}, "people_measured": len(people), "faces_measured": len(faces),
-           "frame_offsets_stops": {str(k): round(v, 2) for k, v in off.items()}, "flagged": flagged, "people": people,
-           "rows": rows}
+           "dark_faces": sorted(w for w in faces if people[w]["skin"] == "dark"),
+           "frame_offsets_stops": {str(k): round(v, 2) for k, v in off.items()},
+           "grade": {str(k): v for k, v in grades.items()}, "grade_pooled": pooled,
+           "grade_alt": {str(k): v for k, v in alt.items()},
+           "flagged": flagged, "flag_why": flag_why, "people": people, "rows": rows}
     out_stem.with_name(out_stem.name + ".json").write_text(json.dumps(res, indent=1))   # (a shot's name has a dot)
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 11)
     show = flagged or sorted(faces, key=lambda w: -abs(people[w]["face"]["median_stops"]))[:6]
     T_ = 120
     sheet = Image.new("RGB", (3 * (2 * T_ + 8), 30 + len(show) * (T_ + 30)), (12, 12, 12))
     dr = ImageDraw.Draw(sheet)
-    head = (f"{name} skin check: {len(flagged)} flagged of {len(faces)} faces measured" if flagged else
-            f"{name} skin check: none flagged of {len(faces)} faces measured; the six largest median shifts")
+    head = (f"{name} skin check v2: {len(flagged)} flagged of {len(faces)} faces measured" if flagged else
+            f"{name} skin check v2: none flagged of {len(faces)} faces measured; the six largest shifts")
     dr.text((4, 3), head, fill=(255, 225, 120), font=font)
-    dr.text((4, 16), f"face median >= {SK['median_stops']} stops and {SK['dL']} L* over >= {SK['min_samples']} samples, or both "
-                     f"on {SK['run']} running; Blender | take, the largest shifts", fill=(200, 200, 200), font=font)
+    dr.text((4, 16), f"against the room's grade: >= {SK['median_stops']} stops and {SK['dL']} L* over >= {SK['min_samples']}"
+                     f", or {SK['run']} running; or the order inverted; Blender | take", fill=(200, 200, 200), font=font)
     for j, who in enumerate(show):
         fc = people[who]["face"]
         rs = sorted([r for r in rows if r["who"] == who and r["part"] == "face"], key=lambda r: -abs(r["rel"]))[:3]
         y = 30 + j * (T_ + 30)
-        am = people[who].get("arms", {}).get("median_stops")
-        dr.text((4, y), f"{who} ({people[who]['px_max']} px): face {fc['median_stops']:+.2f} stops, {fc['median_dL']:+.1f} L* median over "
-                        f"{fc['samples']}, run {fc['longest_run']}, L* {fc['L_b_median']}; arms "
-                        f"{'-' if am is None else f'{am:+.2f}'}", fill=(220, 220, 220), font=font)
+        od = f"; order {fc['order_inverted']}/{fc['order_samples']}" if fc.get("order_samples") else ""
+        dr.text((4, y), f"{who} [{people[who]['skin']}] {','.join(flag_why.get(who, []))}: {fc['median_stops']:+.2f} st "
+                        f"{fc['median_dL']:+.1f} L* vs grade (abs {fc['median_abs_stops']:+.2f}, faces-median "
+                        f"{fc['median_stops_faces']:+.2f}) over {fc['samples']}, run {fc['longest_run']}, L* "
+                        f"{fc['L_b_median']}->{fc['L_t_median']}{od}", fill=(220, 220, 220), font=font)
         for c, r in enumerate(rs):
             box = crops[(who, r["frame"])]
             k = fr.index(r["frame"])
@@ -1079,7 +1420,7 @@ def skincheck(take, final, base, fr, out_stem, name):
             sheet.paste(tk, (x + T_, y + 14))
             dr.text((x + 2, y + 15), f"{r['frame']} {r['rel']:+.1f}", fill=(255, 255, 0), font=font)
     sheet.save(out_stem.with_name(out_stem.name + ".jpg"), quality=88)
-    print(json.dumps({"take": res["take"], "faces_measured": len(faces), "flagged": flagged,
+    print(json.dumps({"take": res["take"], "faces_measured": len(faces), "flagged": flagged, "why": flag_why,
                       "flagged_detail": {w: people[w] for w in flagged}}, indent=1))
     return res
 

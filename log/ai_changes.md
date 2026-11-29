@@ -255,3 +255,29 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
     borrowed surfaces held, it smeared them (WL45i, 1768–1784).
 - **LTX-2.3 between WL45i's keys:** kept the front and most middle rows to frame 64, softening and reddening from
   about frame 40; joined hands smeared and blotchy.
+
+## 23. 2026-11-28 — M5: skin tone under route (b) on the M5 cast (production log 66)
+
+- **FLUX.2 [dev], route (b)'s keys as M4 has them** (denoise 0.6, the Follow's references, M4's keyframe prompt) on
+  the M5 cast, S2.2 and S6.3:
+  - drew every class dancer in view as a white person, in all four keys:
+    - follow4 (a Black woman) as a grey-haired white woman;
+    - lead4 (a Black woman with a grey bob, leading) as a white man;
+    - lead5 (a Black man) as a grey-haired white man;
+    - follow0 white where seen.
+  - LTX-2.3 kept what the keys drew.
+  - The keys also lit the dim hall far brighter than Blender's.
+- **With each class dancer described in the keyframe prompt** (desc, desc2): the dark-skinned dancers were drawn
+  dark-skinned and photographic. The people still drift:
+  - lead4 drawn as a man at some frames (desc), and as a light-skinned, white-haired woman for S2.2's first 1.1 s
+    (desc2; 3 s on the second seed pair);
+  - on the second seed pair, lead4 drawn as a young Black man in S2.2's last key, her grey hair moved onto follow4: a
+    woman leading a woman became a man leading a woman (lead agent's review);
+  - grey hair drawn white;
+  - follow4 drawn light-brown when described as of mixed heritage (desc).
+- **With the dark-skinned dancers held in the keys' denoise map** (hold60, hold40) **or their Blender crops as a
+  reference** (ref): their skin was kept, but their hair and clothes were left render-like beside photographic white
+  dancers. With the reference, much of the frame was left render-like.
+- **A tone restore** (the last lever, once, on desc's S2.2, follow4 only): lowered her skin's L* by a median 8.7. Not
+  taken.
+- **LTX-2.3 with the IC-LoRA at 0.7** (desc+ic70): no change to anyone's skin against desc.

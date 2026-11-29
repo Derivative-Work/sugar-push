@@ -1,0 +1,270 @@
+{
+ "_doc": "blender/m5_skin.py --figs: each library figure's body skin texture (fig_NN_stand), 'dark' for MakeHuman's darkskinned textures; read by scripts/m4/crowd_take.py skin_class for ID renders whose description predates decisions 72 (a person's skin from the meshes that render)",
+ "figures": {
+  "0": {
+   "skin_tex": "middleage_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "1": {
+   "skin_tex": "old_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "2": {
+   "skin_tex": "old_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "3": {
+   "skin_tex": "middleage_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "4": {
+   "skin_tex": "old_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "5": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "6": {
+   "skin_tex": "old_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "7": {
+   "skin_tex": "middleage_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "8": {
+   "skin_tex": "young_lightskinned_male_diffuse3.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "9": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "10": {
+   "skin_tex": "old_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "11": {
+   "skin_tex": "middleage_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "12": {
+   "skin_tex": "middleage_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "13": {
+   "skin_tex": "old_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "14": {
+   "skin_tex": "young_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "15": {
+   "skin_tex": "old_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "16": {
+   "skin_tex": "middleage_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "17": {
+   "skin_tex": "middleage_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "18": {
+   "skin_tex": "middleage_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "19": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "20": {
+   "skin_tex": "young_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "21": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "22": {
+   "skin_tex": "old_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "23": {
+   "skin_tex": "middleage_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "24": {
+   "skin_tex": "middleage_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "25": {
+   "skin_tex": "middleage_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "26": {
+   "skin_tex": "young_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "27": {
+   "skin_tex": "middleage_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "28": {
+   "skin_tex": "old_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "29": {
+   "skin_tex": "middleage_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "30": {
+   "skin_tex": "middleage_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "31": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "32": {
+   "skin_tex": "old_lightskinned_male_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "33": {
+   "skin_tex": "old_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "34": {
+   "skin_tex": "middleage_lightskinned_male_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "35": {
+   "skin_tex": "middleage_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "36": {
+   "skin_tex": "old_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "37": {
+   "skin_tex": "middleage_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "38": {
+   "skin_tex": "young_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "39": {
+   "skin_tex": "old_lightskinned_female_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "40": {
+   "skin_tex": "old_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "41": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "42": {
+   "skin_tex": "old_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "43": {
+   "skin_tex": "middleage_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "44": {
+   "skin_tex": "middleage_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "45": {
+   "skin_tex": "middleage_lightskinned_female_diffuse2.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "46": {
+   "skin_tex": "middleage_lightskinned_male_diffuse.png",
+   "skin": "light",
+   "library": "assets/figures/figures.blend"
+  },
+  "47": {
+   "skin_tex": "old_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures.blend"
+  },
+  "48": {
+   "skin_tex": "young_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures_m5.blend"
+  },
+  "49": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures_m5.blend"
+  },
+  "50": {
+   "skin_tex": "middleage_darkskinned_male_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures_m5.blend"
+  },
+  "51": {
+   "skin_tex": "young_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures_m5.blend"
+  },
+  "53": {
+   "skin_tex": "middleage_darkskinned_female_diffuse.png",
+   "skin": "dark",
+   "library": "assets/figures/figures_m5.blend"
+  }
+ }
+}

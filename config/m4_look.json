@@ -1109,7 +1109,51 @@
         "run": 5,
         "_what": "decisions 50's standing skin-tone check (crowd_take.py skincheck, on blender/m4_crowd_take.py --what skin: every person's visible skin as an ID render, every 4th frame). Flags a face whose median shift against the Blender frame (less the frame's own) is at least median_stops (x1.7 luminance) and dL L* over at least min_samples samples, or both on run consecutive samples. Set on the two controls (part B5): b_s48, where the lightening is known, flags E02a's follow (+1.37 stops, +8.9 L*), E02b's lead (+1.23, +6.3), E04a's lead (+0.96, +6.9) and darkens light faces (E04a's follow -1.32, -16; W03a's lead -0.97, -12.3); b_s46's largest is W03b's lead (+0.78 stops but +4.1 L*: a very dark face, L* 3.7, a shade lighter side by side), under it. min_face_px 40: smaller faces (the far floor) can't be judged by eye either",
         "min_face_px": 40,
-        "dL": 5.0
+        "dL": 5.0,
+        "grade": {
+          "_what": "decisions 72: the take's grade, measured where there is no person (crowd_take.room_mask: the whole-person ID render where one was made at the frame, else each person's bones' box grown by a head radius, 1.6 above for hair; then grow_px more, and border_px off the frame's edge), as a tone map: the room's tones in Blender and in the take (both low-passed by blur_px) matched quantile for quantile from q[0] to q[1] (n_q steps), the shift in stops at each Blender L*; at least min_px room pixels a frame, else the take's pooled map. A face's shift less the map's at its own Blender L* is the flags' measure; beyond the matched range the end shift holds. Pixel-aligned bins were tried first and dropped: route (b) redraws the background's detail and the bulbs' bloom, so they swung by over a stop in the mid shots",
+          "blur_px": 1.5,
+          "q": [
+            0.03,
+            0.92
+          ],
+          "n_q": 90,
+          "min_px": 1500,
+          "grow_px": 6,
+          "border_px": 6,
+          "region": "nonskin",
+          "_region": "'nonskin': everything that isn't skin (the room, the clothes, the hair; the skin grown by grow_px); 'room': no person at all. Both are measured; the other is reported as grade_alt"
+        },
+        "order": {
+          "_what": "decisions 72: a dark-skinned face (crowd_take.skin_class: the skin the person is seen in) against the light-skinned faces it was clearly darker than in Blender in the same frame (at least gap_L L* and gap_stops darker): inverted at a sample when its take L* is within tie_L of those faces' median take L* or above; flagged when inverted on at least min_samples samples and share of the samples it could be compared on",
+          "gap_L": 10.0,
+          "gap_stops": 1.0,
+          "tie_L": 2.0,
+          "min_samples": 4,
+          "share": 0.5
+        },
+        "_v2": "decisions 72 (log/drafts/m5_skin.md): the shift is taken against the room's grade (grade), not the frame's median face, and reported absolute too; the order (order) added; the bars recalibrated on b_s48, b_s46, b_s50, b_s50p, the crowd research's WL45i take and the M4 gate's nine takes",
+        "min_face_frac": 0.12,
+        "_min_face_frac": "decisions 72: a face sample is judged only where its skin fills at least this share of the head's disc (13 cm round): a frontal face fills about 0.3-0.5, a head seen from behind a sliver of ear and neck, which the take's hair covers at a pixel's shift (production log 59's commonest false flag). Samples under it are reported, not judged",
+        "align": {
+          "_what": "decisions 72: route (b) moves people a little off Blender's places, so each face region is moved to where the take drew the head: Blender's L* in a box of box head radii round the head (at least min_box_px), the person's own skin left out (the match mustn't depend on the tone being measured), matched in the take by a masked, mean-removed normalised cross-correlation within search head radii (at least min_search_px); moved only when the best match beats the match in place by gain",
+          "blur_px": 1.5,
+          "box": 2.2,
+          "min_box_px": 16,
+          "search": 1.5,
+          "min_search_px": 4,
+          "gain": 0.03,
+          "min_hr_px": 16,
+          "min_ncc": 0.6,
+          "_v": "only faces whose head radius is at least min_hr_px (mid-shot faces; a crowd face's box is mostly its neighbours, and a shift lands on them), and only to a best match of at least min_ncc that isn't on the search window's edge"
+        },
+        "_flag": "decisions 72: a sample's flag measure is its shift both absolutely and against the grade, the smaller of the two when they agree in sign, else none (a mis-estimated grade, or a grade the face rightly follows, can't make a flag by itself); median_stops, dL, run_stops and run apply to it; the order is flagged on its own",
+        "drawn_light": {
+          "_what": "decisions 72: a dark-skinned person (skin_class) flagged when at least run consecutive judged face samples are lightened by at least stops and dL L* both absolutely and against the grade: a person in shadow or turned away for most of a take, drawn light where they are seen, has a median near zero (S6.3's first M5 take: lead4 and lead5 drawn as white men at 1436-1444 and 1484-1488). Dark-skinned only: light-skinned faces lit brighter by the take are common and not a skin change (production log 59). Bars set between S6.3's (+2.0 to +3.4 stops, +16 to +33 L*, two or three samples running) and the single-sample passes in b_s46 (W04b's lead) and b_s50 (W05a's follow)",
+          "stops": 1.75,
+          "dL": 14.0,
+          "run": 2
+        }
       }
     },
     "outfit_values": [

@@ -1,0 +1,67 @@
+{
+  "_doc": "M5 skin tone under route (b) (decisions 72; scripts/m5/skin_b.py, blender/m5_skin.py; log/drafts/m5_skin.md): S2.2 and S6.3 at M4's accepted route (b) settings (config/m4_look.json frames, video, dial: S2.2 the 2015 setting, S6.3 the 2025 one with the swapped last keyframe, as the gate's b_s41 takes) on the class in M5's working cast (config/m5_cast.json through stage_cast), checked with the fixed skin check and hand_check; levers tried only if anyone is lightened. Seeds by name from config/seeds.json m5_skin: [0] the keyframes, [1] the LTX takes; m5_skin_repeat the same for the best lever's repeat (M5SKIN_SEEDS=m5_skin_repeat). Every prompt and seed verbatim in log/prompts/m5_skin.md.",
+  "out": "renders/m5/skin",
+  "gen_out": "assets/gen/m5/skin",
+  "shots": {
+    "S2.2": {
+      "setting": "2015",
+      "keys": [
+        "first",
+        "last"
+      ]
+    },
+    "S6.3": {
+      "setting": "2025",
+      "keys": [
+        "first",
+        "last_swap"
+      ]
+    }
+  },
+  "people": {
+    "_what": "the desc lever (desc2 on): each class dancer in view described as Blender shows them (skin, age, hair, clothes), placed by where they are in the frame; light-skinned dancers named white, so the whole floor's mix is said; lane 4's couple (a woman leading a woman) described as a couple. people_v1 kept for the first desc takes",
+    "lead1": "a Black man of about thirty with dark brown skin and very short black hair",
+    "lead4": "a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top",
+    "lead5": "a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt",
+    "follow0": "a young Black woman of about twenty-five with dark brown skin and a short afro",
+    "follow1": "a Black woman in her forties with braided hair",
+    "follow2": "a Black woman in her forties with braided hair",
+    "follow4": "a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt",
+    "follow5": "a white woman with short light hair",
+    "follow6": "a white woman in her sixties",
+    "lead0": "a white man",
+    "lead6": "a white man in his sixties",
+    "instructor": "the instructor, a white woman in her sixties"
+  },
+  "desc_template": "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: {list}. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened.",
+  "desc_min_px": 120,
+  "levers": {
+    "_what": "how each lever changes the take (scripts/m5/skin_b.py): base = M4's settings as they were; desc = every class dancer in view described in the keyframe prompt (people_v1, desc_template); desc2 = the same with people, the descriptions matched to Blender; descv = desc in the video prompt too (the desc keys); hold<NN> = every dark-skinned dancer's whole person held in the keyframe's denoise map at NN/100 of the key's denoise (DifferentialDiffusion), the rest at 1; skin<NN> = their visible skin only at NN/100, hair and clothes free; ref = each dark-skinned dancer's Blender crop on one sheet as an extra reference image; ic<NN> = the IC-LoRA at NN/100; pp = each dark-skinned dancer redrawn in the lever's keys by a masked pass with their own description (pp); restore = the last lever, a tone restore to Blender's own tone inside a person's skin (skin_b.py restore)"
+  },
+  "restore": {
+    "_what": "the last lever (decisions 72), logged as such: inside each person's skin as the Blender ID render has it (eroded erode_px, feathered feather_px), the take's L* moved by the face's measured shift against the grade, never past Blender's own tone (a lightened face is brought down to Blender's tone under the take's grade, never darker; a darkened face up, never lighter), only where the check flags the person; chroma left as drawn",
+    "erode_px": 1,
+    "feather_px": 3,
+    "max_stops": 2.5
+  },
+  "people_v1": {
+    "_what": "the desc lever's first descriptions (the desc, descv, desc+hold40, desc+ref, desc+ic70 takes): follow4 as 'mixed Black and white heritage, brown skin' drew a light-brown woman in S6.3, and lead4's 'short grey hair' drew white hair; replaced by people (desc2)",
+    "lead1": "a Black man of about thirty with very short black hair",
+    "lead4": "a Black woman of about fifty-five with short grey hair in a bob and a dark green shirt, leading her partner",
+    "lead5": "a Black man in his forties with short black hair and a dark green shirt",
+    "follow0": "a young Black woman of about twenty-five with a short afro",
+    "follow1": "a Black woman in her forties with braided hair",
+    "follow2": "a Black woman in her forties with braided hair",
+    "follow4": "a woman of about forty of mixed Black and white heritage, with brown skin and dark hair in a ponytail, in a mauve top",
+    "follow5": "a white woman with short light hair",
+    "follow6": "a white woman in her sixties",
+    "lead0": "a white man",
+    "lead6": "a white man in his sixties",
+    "instructor": "the instructor, a white woman in her sixties"
+  },
+  "pp": {
+    "_what": "the per-person lever (skin_b.py ppkeys): each dark-skinned dancer in view redrawn in turn on a lever's keys by a masked FLUX.2 pass (their whole person, grown 9 px, feathered 6) at denoise, with a prompt naming only them",
+    "denoise": 0.55,
+    "prompt": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}. Real skin with pores and its own natural dark brown tone and highlights, real hair, real fabric, photographic light. {guardrails}"
+  }
+}

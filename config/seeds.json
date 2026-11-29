@@ -23,5 +23,8 @@
   "m5_crowd_screen": [68, 69, 70, 71, 72, 73, 74, 75],
   "m5_crowd_chain": [76],
   "m5_crowd_ltx": [77, 78, 79, 80],
-  "m5_crowd_grain": [81]
+  "m5_crowd_grain": [81],
+  "_m5_skin": "M5 skin tone under route (b) (config/m5_skin.json, scripts/m5/skin_b.py; decisions 72): m5_skin: the keyframes (82) and the LTX takes (83); every lever runs on the same two seeds, so only the lever moves; m5_skin_repeat: the best lever again on a second pair (84 the keyframes, 85 the takes), to see whether its result is the seed's",
+  "m5_skin": [82, 83],
+  "m5_skin_repeat": [84, 85]
 }

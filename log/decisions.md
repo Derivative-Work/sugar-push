@@ -1653,3 +1653,52 @@ in the rig.
   - It starts with the horizon extended and beats 16–95's joints diffed against round 24. They must come out unchanged.
   - `main_restart_beat` becomes per rotation.
   - The four new whips, the held sugar push, the door walk, the clones' unison and the freezes follow.
+
+## 74. 2026-11-28 — Route (b) on the M5 cast: every class dancer described in every keyframe prompt; S2.2's lead4 not yet held; the selective hold ruled out; the skin check v2 taken (agent, from production log 66; for M5)
+
+Production log 66; AI changes 23. Decisions 72's test, answered: **route (b) as M4 has it recasts the class white.**
+FLUX.2's keys draw every class dancer in view as a white person, and LTX-2.3 keeps it.
+- **The skin check v2 is the standing check** (decisions 50, 72):
+  - the grade from everything that isn't skin, not the held room alone, because in these dim halls the room never
+    reaches the faces' tones (a change from decisions 72's plan);
+  - a face flagged on the smaller of its absolute and graded shifts, when they agree;
+  - the order and drawn-light rules;
+  - the ID pass on the meshes that render.
+  - **Question 4:** the six new gate flags are cleared by eye. The check is a screen; the eye judges.
+  - **Question 5:** where the take draws hair or a smear over a face, the eye stays the judge (decisions 52). No face
+    detector for now.
+  - **Question 6:** the 0.4-stop lightening bar isn't taken.
+    - The one miss it would catch, b_s50's man by the wall, is a light-skinned man drawn as another, lighter man. That
+      is identity drift, which the eye already judges, not the whitening the check is for.
+    - b_s46 would then fail on a light-skinned face lit a shade brighter.
+  - **Question 7:** `crowd_photo.still_checks` gets the same fix when the crowd research resumes.
+- **desc2 is route (b)'s standing practice from M5 on** (question 1).
+  - Every keyframe prompt describes each class dancer in view as Blender shows them: skin, age, hair, clothes, where
+    they are, couples as couples, and who leads.
+  - The check and the eye go on every dark-skinned dancer in every take.
+  - "Mixed heritage" drew follow4 light-brown. A description says what Blender shows, not a backstory.
+- **Route (b) is not yet cleared for M5's class shots.**
+  - S2.2's lead4 is drawn white for the first 1.1 s on one seed pair and 3 s on the other.
+  - On the second pair the last key draws her as a young man, so lane 4's woman-leads-woman couple is lost
+    (decisions 44).
+- **Next: lead4's follow-up test on S2.2** (question 2). It needs no new Blender build, since the footwork cache is
+  the rig's until round 25 lands:
+  1. a screen of desc2's first and last keys on new seeds, judged at the key, where it's cheap;
+  2. the same with her hair darkened in the keys' source frames, as a 2D stand-in for the cast's hair pass (decisions
+     70, question 11);
+  3. the best key pair of each to LTX, judged by the check and the eye, the mixed roles included.
+  - If darker hair holds her, the cast's hair pass is made at the next build.
+  - If a seed screen holds her, screening keys for every dark-skinned dancer and the mixed-role couples becomes part
+    of route (b).
+  - If neither does, the cameras' rule takes it: a key mustn't see a dark-skinned dancer only from behind (decisions
+    67's cameras).
+- **Holding only the dark-skinned dancers, in the keys or by reference, is ruled out** (question 3).
+  - It keeps their skin, but leaves only them looking rendered beside photographic white dancers. That is unequal
+    treatment on screen.
+  - A hold on the whole class isn't taken now: it would give up route (b)'s look in every shot to fix one dancer.
+- **The tone restore is kept, for a dancer the take kept whose tone drifted** (question 8).
+  - It is never used on a recast: it would paint a white face dark.
+  - Every use goes in `ai_changes` and is named to the human.
+- **Question 9:** the keys light the hall much brighter than Blender. That goes to the M5 look pass.
+- **The human sees** the lever sheet and the lead agent's crops as evidence of the whitening and of desc2, labelled a
+  test. No take is offered.

@@ -343,7 +343,10 @@ def ids_setup(sc, body):
     rig_obj = {r_.name_full: r_ for r_ in owner.values()}
     ids = {r_: i + 1 for i, r_ in enumerate(sorted(rig_obj))}
     # what each person is made of (part C's tile prompts): the body's skin texture (the library's
-    # <age>_<light|dark>skinned_<sex> MakeHuman skins), the hair and clothes meshes by their proxy names
+    # <age>_<light|dark>skinned_<sex> MakeHuman skins), the hair and clothes meshes by their proxy names.
+    # M5 (decisions 72): the skin is the one the person is seen in, from the meshes that render. A dancer dressed by
+    # m4_stage's transfer (stage_cast: cast_<dancer>_*, stage_clones: clone_<dancer>_*) keeps the rig's own body
+    # hidden under the same rig; its texture is recorded apart (skin_tex_hidden) and never as the person's skin.
     desc = {}
     by_rig = {}
     for o in bpy.data.objects:
@@ -353,12 +356,25 @@ def ids_setup(sc, body):
     for r_, objs in by_rig.items():
         d = {"meshes": sorted({o.name.split(".")[1] if o.name.startswith("Human.") and "." in o.name else o.name
                                for o in objs})}
+        seen, hid = [], []
         for o in objs:
             for m in orig.get(o.as_pointer(), []):
                 if m is not None and SKIN_SLOT.search(m.name.lower()) and m.node_tree:
                     tex = [n.image.name for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image]
                     if tex:
-                        d["skin_tex"] = tex[0]
+                        (hid if o.hide_render else seen).append(tex[0])
+        shown = [o for o in objs if o.type == "MESH" and not o.hide_render]
+        d["dressed"] = ("cast" if any(o.name.startswith("cast_") for o in shown) else
+                        "clone" if any(o.name.startswith("clone_") for o in shown) else "own")
+        if seen:
+            d["skin_tex"] = seen[0]
+        elif hid:
+            d["skin_tex"] = hid[0]           # nobody of theirs renders (a hidden dancer): their own body's, marked
+            d["skin_not_rendered"] = True
+        if hid and seen and hid[0] != seen[0]:
+            d["skin_tex_hidden"] = hid[0]
+        if "skin_tex" in d:
+            d["skin"] = "dark" if "darkskinned" in d["skin_tex"] else "light"
         desc[r_] = d
 
     def emit(name, rgb):
