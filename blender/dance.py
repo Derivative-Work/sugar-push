@@ -146,10 +146,11 @@ WHIP_J_DRAW = (1.57, 2.42, 2.6, 3.6)   # and when: in from, in by, out from, out
 # held hands went 1.34 to 1.58 m/s, smaller alone (0.25) never read)
 WHIP_J_DRAW_M_PAIR = {"lead1/follow2@72": 0.23, "lead1/follow1@40": 0.25, "lead5/follow5@34": 0.28, "lead3/follow4@88": 0.28}
 WHIP_J_DRAW_SHIFT_PAIR = {"lead1/follow2@72": 0.09, "lead1/follow1@40": 0.06, "lead5/follow5@34": 0.04, "lead3/follow4@88": 0.04,
-                          "lead2/follow3@99": 0.05, "lead2/follow3@107": 0.05}
+                          "lead2/follow3@99": 0.05}
 # (round 25: Lead 1 with follow2's draw by "@72", their whip in chorus 1, not their whip at 142 in verse 2, whose draw it kept
 # under 5 cm, never readable; Lead 2's two whips in chorus 1's tail, after the held anchor and after a whip, drawn 0.05 count
-# later: read 0.40 and 0.45 beat ahead of her curve, now 0.30 and 0.35, still before his turn)
+# later: read 0.40 and 0.45 beat ahead of her curve, now 0.30 and 0.35, still before his turn. Round 26: the whip at 107's
+# draw as the rest, her shorter step of 2 there (WHIP_AFTER_WHIP_FOL_FEET) taking its curve 0.35 behind it, before his turn)
 WHIP_J_DRAW_CARRY = 0.0       # and carried with this share of his centre of mass's move across the slot (round 21)
 WHIP_J_DRAW_COM = 0.0         # the joined hands across the slot against his centre of mass, by this share of his sway (round 21)
 WHIP_J_DRAW_FIT = 0.12        # his draw up to this much sooner (counts) where her path curves sooner than WHIP_J_CURVE_REF

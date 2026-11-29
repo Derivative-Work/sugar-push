@@ -84,7 +84,7 @@ def compare(a):
     order = {s: k for k, s in enumerate(SPANS)}
     names = sorted({p.name for p in (ra / "vid").iterdir() if (p / "frames.json").exists()} &
                    {p.name for p in (rb / "vid").iterdir() if (p / "frames.json").exists()},
-                   key=lambda n: (order.get(n.split("_")[0], 9), int(n.split("_")[1]), n))
+                   key=lambda n: (order.get(n.rsplit("_", 2)[0], 9), int(n.rsplit("_", 2)[1]), n))
     tmp = Path(tempfile.mkdtemp(prefix="m3_compare_", dir=DP.OUT))
     try:
         segs = []
@@ -92,7 +92,7 @@ def compare(a):
             ja, jb = (json.loads((r / "vid" / nm / "frames.json").read_text()) for r in (ra, rb))
             if ja["frames"] != jb["frames"]:
                 raise SystemExit(f"{nm}: the two rounds' clips cover different frames")
-            span, b0 = nm.split("_")[0], int(nm.split("_")[1])
+            span, b0 = nm.rsplit("_", 2)[0], int(nm.rsplit("_", 2)[1])     # (span names with "_" in them: round 26)
             who = f"{jb['label_lead']} + {jb['label_follow']}" + ("  (the main couple)" if jb.get("main") else "")
             head = f"{a.title}: {span} beat {b0}, {who}"
             for speed, rep in (("full speed", 1), ("half speed", 2)):

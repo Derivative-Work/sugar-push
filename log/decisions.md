@@ -1830,3 +1830,30 @@ Production log 70; AI changes 25.
   Levers (a), the per-person pass from Blender's frame, and (b), Blender's class composited back, wait for its result.
 - **The instructor** (question 3) is held where she is in frame and seen from the front. At S2.2's edge she is
   whatever LTX draws, as an unnamed dancer would be.
+
+## 79. 2026-11-29 — Rig round 26 taken: the cue at 162, the dip at 107 and the class's pelvis drops fixed; round 27 builds the held sugar push (agent, from production log 71; for M5)
+
+Production log 71.
+- **Proposals 144–151 accepted:** the round's rules, all gated from beat 96, and the per-couple piece at lane 5's 159.
+  Beats 16–95 are round 25's to the bit.
+- **Questions 98, 99 and 101** are taken.
+- **Question 100:** the side-pass legs and the hand jump at 142 wait for the cameras. The main couple's side pass at
+  162 is fixed if a shot frames their legs.
+- **Question 102:** no. The accepted span isn't touched (decisions 76).
+- **Question 103:** Eevee with depth guides is re-rendered when the GPU is free, before the human sees the rig again.
+- **Round 27: the held sugar push and chorus 2** (decisions 71, question 14; decisions 76). Beats 168–222, up to S8.1's
+  clone unison at 223:
+  - the held sugar push (SPH) as a new pattern: 1, 2, the reel on "reel me in", 3 on "Sugar", a held beat, 4 on
+    "push", a beat's travel, 5&6. Every class couple dances it too, as the plan has it;
+  - the hold at 178;
+  - the extended pushes at 179 and 187 (the 2025 drift off the line);
+  - Partner 3's whips at 195 and 203 with the whispers in their closed holds (S6.9, S7.2);
+  - the pushes at 211 and 217.
+  The same standing rules apply:
+  - timing gives way to geometry and safety;
+  - the cue a count early;
+  - hands about 1 m/s and never over 1.3;
+  - nothing worse than round 26 on any check;
+  - beats 16–167 unchanged (diff against `renders/m3/dance_round26/`).
+  - The reel is new geometry. He draws her in over two beats with no hip sway past her, and both bodies stay on
+    their feet.

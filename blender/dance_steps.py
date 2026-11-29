@@ -104,6 +104,25 @@ KAPPA = 0.08                 # a CoM key sits this long after its step (the weig
 # from there. Without it the trailing leg held the hips down: her lunge on 3 in the underarm pass (decisions 17)
 TOE_FROM, TOE_FULL, TOE_MAX, TOE_STRIDE = 0.22, 0.55, 55.0, 0.2
 TOE_HELP = 0.15              # how much longer (leg lengths) the trailing leg reaches back with its heel lifted
+# a lead's hips' sway held back while he steps out of the slot in a side pass, from PASS_LEAD_SWAY_FROM (round 26): over counts
+# a to b his sway is scaled by f, so his body reads as leaving the slot before her (Partner 3's at 162: his hips swaying back
+# over his standing foot kept his pelvis in the slot until 1.76, the same frame as her own travel across; None: off)
+PASS_LEAD_SWAY_FROM, PASS_LEAD_SWAY = 96, (0.75, 2.5, 0.3)
+# the extended sugar push's compression: she gives way to his frame coming forward this long after it comes (a fifth of a
+# beat), and XSP_GIVE_LAG_LATE (from, lag) for the ones from that beat (round 26: two of the new span's read her going back
+# 0.01 and 0.03 beat before his send)
+XSP_GIVE_LAG, XSP_GIVE_LAG_LATE = 0.2, None
+# and from XSP_OUT_LATE[0] on, she goes back out of the compression XSP_OUT_LATE[1] count later than 4.6 (None: on 4.6). Round
+# 26: neither (0.25, 0.3; 0.1, 0.2) moved the sends' reading at all, so both are off
+XSP_OUT_LATE = None
+# her anchor's &5 after a side or underarm pass lifts as soon as her 5 has landed, in passes from PASS_ANCHOR_LIFT[0] on, for
+# the labels in PASS_ANCHOR_LIFT[1] (round 26: her foot from the pass's long step on 4 stood on its toes until 5.2, 40 to 50 cm
+# behind her as she travelled into the anchor, and took her hips 7.9 to 9.0 cm down to reach it; None: off)
+PASS_ANCHOR_LIFT = (96, ("&5",))
+# his steps of a left side pass moved by label in his own frame as each lands, in passes from PASS_LEAD_STEPS[0] on (round 26:
+# his right foot of &3 swings past his left of 3 as he turns, and the class's leads' thighs went through each other at 3.1 to
+# 3.4, up to 2.6 cm; None: off)
+PASS_LEAD_STEPS = (96, {"&3": (0.0, -0.03)})
 
 
 def load_json(rel):
@@ -531,13 +550,17 @@ def pat_XSP(G):
 
     lr = lambda b: _lead_rock(b, Lf, 0.04, 5.0, 8.0, G["rock"], b_hold=3.6)
 
+    out_ = 4.6 + (XSP_OUT_LATE[1] if (XSP_OUT_LATE and G.get("b0", -1) >= XSP_OUT_LATE[0]) else 0.0)
+
     def fol(b):
         if b < 3.6:
             return ramp(b, 1.1, 3.6, A, C + 0.02 + lr(3.6), caught), 0.0, 180
-        if b < 4.6:
+        if b < out_:
             # held in the compression: she gives way to his frame coming forward a fifth of a beat after it comes
-            return C + 0.02 + lr(max(3.6, b - 0.2)) - bump(b, 3.6, 4.6, 0.015), 0.0, 180
-        return ramp(b, 4.6, 7.7, C + 0.02 + lr(4.4), Lf + A, caught), 0.0, 180
+            lag_ = XSP_GIVE_LAG_LATE[1] if (XSP_GIVE_LAG_LATE and G.get("b0", -1) >= XSP_GIVE_LAG_LATE[0]) else XSP_GIVE_LAG
+            return C + 0.02 + lr(max(3.6, b - lag_)) - bump(b, 3.6, out_, 0.015), 0.0, 180
+        lag_ = XSP_GIVE_LAG_LATE[1] if (XSP_GIVE_LAG_LATE and G.get("b0", -1) >= XSP_GIVE_LAG_LATE[0]) else XSP_GIVE_LAG
+        return ramp(b, out_, 7.7, C + 0.02 + lr(out_ - lag_), Lf + A, caught), 0.0, 180
     return dict(
         n=8, switch=False, hands=2, stretch="1", comp="4", anchor="7",
         lead=keys(lambda b: (lr(b), 0.0, 0), 0.75, 8.0),
@@ -863,6 +886,10 @@ WHIP_RELAX_STEPS, WHIP_RELAX_MOVE_M, WHIP_RELAX_BETWEEN = (0.04, 0.03, 0.02, 0.0
 OWN_SHIN_M, OWN_CROSS_M, OWN_THIGH_M, OWN_FOOT_M = 0.115, 0.115, 0.165, 0.09   # a dancer's own legs: the room they need
 # (round 15: at 10, 10.5 and 15.5 cm her legs still went through each other in the whip's turn, 50 -> 42 frames)
 OWN_MOVE_M, OWN_STEPS, OWN_ROUNDS = 0.08, (0.04, 0.02), 1
+# (round 26: another round of the pass for the steps of OWN_LATE_PATTERNS landing from OWN_LATE_FROM on, the accepted span's
+# untouched: in the tuck turn at 156 her step of 4 came to land 34 cm off her hips, 7.1 cm down for it (5.8 accepted), 5.7
+# after. Over every pattern it also took two extended side passes' legs 3 -> 4 frames, and not the leads' side passes)
+OWN_LATE_FROM, OWN_LATE_ROUNDS, OWN_LATE_PATTERNS = 97, 1, ("TUCK",)
 # her steps from this count of a whip on (her pivot of 5 and her way out) go through the pass for her own legs too, where her
 # legs come within this of each other (shins, a shin and the other thigh, or the thighs), moved at most this far (m; round 18:
 # the pass left the whip's steps alone, and the closed turn's search, which scores her own legs only to 5.2, left her right
@@ -938,13 +965,19 @@ WHIP_J_BACK_M = 0.10            # his step back on 1, at least this far (m; 0: a
 # (round 23: off; her way out along the slot sooner clears her legs at 26, 32 and 72. Round 24: lead1's two whips right after a
 # tuck turn, verse 1's at 32 with follow1 and chorus 1's at 72 with follow2, her walk-in step of 2 further to her left, as
 # _whip_entry tries it: her right foot of 3 had landed on the left of her left, 2 and 4 frames, since the tuck's later timing)
-WHIP_FOL_FEET_PAIR = {"lead1/follow1@32": {"2": (0.0, 0.06)}, "lead1/follow2@72": {"2": (0.0, 0.08)}}
+WHIP_FOL_FEET_PAIR = {"lead1/follow1@32": {"2": (0.0, 0.06)}, "lead1/follow2@72": {"2": (0.0, 0.08)},
+                      "lead5/follow0@159": {"2": (0.0, -0.05)}}
 # a whip that follows a tuck turn, for every couple (round 25, decisions 73's question 87): her anchor of the tuck turn keeps
 # the lag she had before it (TUCK_LAG_KEPT), so she walks into the whip that much later against his draw and her right foot
 # of 3, landing as she still travels to her left, lands left of her left (chorus 1's at 72: 2 frames). Her walk-in step of 2
 # further to her left (in her frame as it lands) and her body's turn into the hold later by WHIP_AFTER_TUCK_TURN counts, for
 # whips from WHIP_AFTER_TUCK_FROM on (None: none; the accepted span's two keep their per-couple pieces above)
 WHIP_AFTER_TUCK_FROM = 96
+# a whip straight after a whip (round 26): out of the first whip's anchor she has further to come in, and her walk-in step of 2
+# was 69 cm from her step of 1 (the other whips 55 to 65), her hips 3.5 cm down at 2 to reach it (the accepted whips' most:
+# 2.4); her step of 2 shorter, in her own frame as it lands, for whips from WHIP_AFTER_WHIP_FROM (None: none)
+WHIP_AFTER_WHIP_FROM = 96
+WHIP_AFTER_WHIP_FOL_FEET = {"2": (-0.05, 0.0)}
 WHIP_AFTER_TUCK_TALL = True    # (only where her lead is at least TUCK_TALL_DH_M taller, as TUCK_STEPS_TALL: trial T5c)
 WHIP_AFTER_TUCK_FOL_FEET = {"2": (0.0, 0.07)}
 WHIP_AFTER_TUCK_TURN = 0.0
@@ -1969,6 +2002,7 @@ class Plan:
 
     def _pattern(self, c, name, b0):
         G = self._geometry(c, name)
+        G["b0"] = b0             # (for the rules gated by beat: round 26)
         if name == "WHIP" and getattr(c, "prev_name", None) == "TUCK" and WHIP_AFTER_TUCK_FROM is not None and \
                 b0 >= WHIP_AFTER_TUCK_FROM:
             # (a whip that follows a tuck turn: her turn into the hold later, WHIP_AFTER_TUCK_TURN; round 25)
@@ -2810,6 +2844,10 @@ class Plan:
         for _ in range(OWN_ROUNDS):
             for tr in self.tracks.values():
                 self._own_relax(tr, spans, whips)
+        if OWN_LATE_FROM is not None:
+            for _ in range(OWN_LATE_ROUNDS):
+                for tr in self.tracks.values():
+                    self._own_relax(tr, spans, whips, t_from=self.T(OWN_LATE_FROM), patterns=OWN_LATE_PATTERNS)
 
     def _own_feet(self, tr, spans):
         """Feet that close stop beside each other, and a swing goes round the standing foot: each step, over its swing in
@@ -2889,9 +2927,13 @@ class Plan:
             if not moved:
                 break
 
-    def _own_relax(self, tr, spans, whips):
+    def _own_relax(self, tr, spans, whips, t_from=None, patterns=None):
         kk = [k for F in ("L", "R") for k in tr.feet[F]]
         grid = np.arange(min(k.t for k in kk), max(k.t for k in kk), 1.0 / 30.0)
+        if t_from is not None:
+            # (a later round, for the steps landing from t_from on only: the frames from a beat before, so a step's swing
+            # in counts; round 26)
+            grid = grid[grid >= t_from - 0.8]
         gaps = [self._own_gaps(tr, t) for t in grid]
         # (only where the limbs themselves are too near: the feet have had their own pass)
         short = np.array([g[0] < OWN_SHIN_M - 0.012 or g[1] < OWN_CROSS_M - 0.012 or g[2] < OWN_THIGH_M - 0.02 for g in gaps])
@@ -2906,6 +2948,11 @@ class Plan:
                 if id(k) in self._whip_keys and min(gaps[i_s][0], gaps[i_s][1], gaps[i_s][2]) >= WHIP_OUT_OWN_NEAR_M:
                     continue
                 # (the whip's steps have had this in their own search, with the partner's feet and the right feet between)
+                if t_from is not None and k.t < t_from:
+                    continue
+                if patterns is not None and not any(n_ in patterns and self.T(b_) <= k.t < self.T(b_ + l_)
+                                                    for b_, n_, l_ in tr.patterns):
+                    continue
                 if k.kind not in ("tap", "kick", "start") and (id(k) not in self._whip_keys or self._whip_way_out(tr, k)):
                     keys[id(k)] = (F, k)
         if not keys:
@@ -4008,6 +4055,13 @@ class Plan:
                 yl_ = float(tr.yaw(ev.t)[0])
                 ff_ = WHIP_AFTER_TUCK_FOL_FEET[ev.label]
                 pos = pos + ff_[0] * fwd_of(yl_) + ff_[1] * left_of(yl_)
+            elif ev.pattern == "WHIP" and tr.role == "follow" and WHIP_AFTER_WHIP_FROM is not None and \
+                    ev.b0 >= WHIP_AFTER_WHIP_FROM and ev.label in WHIP_AFTER_WHIP_FOL_FEET and \
+                    not self._fol_feet_pair(tr, ev.t, ev.b0) and self._prev_pattern(tr, ev.b0) == "WHIP":
+                # (a whip straight after a whip: her walk-in step of 2 shorter; round 26)
+                yl_ = float(tr.yaw(ev.t)[0])
+                ff_ = WHIP_AFTER_WHIP_FOL_FEET[ev.label]
+                pos = pos + ff_[0] * fwd_of(yl_) + ff_[1] * left_of(yl_)
             elif ev.pattern == "WHIP" and tr.role == "follow" and WHIP_FOL_FEET_PAIR and \
                     ev.label in self._fol_feet_pair(tr, ev.t, ev.b0):
                 # (a couple's own place for one of her steps in the whip, against where the pattern puts it, in her frame as
@@ -4015,6 +4069,11 @@ class Plan:
                 ff_ = self._fol_feet_pair(tr, ev.t, ev.b0)
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = pos + ff_[ev.label][0] * fwd_of(yl_) + ff_[ev.label][1] * left_of(yl_)
+            elif ev.pattern == "LSP" and tr.role == "lead" and PASS_LEAD_STEPS is not None and \
+                    ev.b0 >= PASS_LEAD_STEPS[0] and ev.label in PASS_LEAD_STEPS[1]:
+                # (his step of &3 in a side pass a little to his right: PASS_LEAD_STEPS; round 26)
+                yl_ = float(tr.yaw(ev.t)[0])
+                pos = pos + PASS_LEAD_STEPS[1][ev.label][0] * fwd_of(yl_) + PASS_LEAD_STEPS[1][ev.label][1] * left_of(yl_)
             elif ev.pattern == "TUCK" and tr.role == "lead" and ev.label in TUCK_LEAD_STEPS_TALL and \
                     self._partner_dh(tr, ev.t) >= TUCK_TALL_DH_M:
                 # (a tall lead's shorter step in: his left foot of 4 a little back, clear of her right foot's swing into
@@ -4096,6 +4155,11 @@ class Plan:
                         # (in the tuck turn her left foot leaves the pivot of 4 a third of a metre behind her: taken up over
                         # the first third of its swing, it flicked in at 5 to 6.5 m/s; round 15)
                         k.carry_ease = TURN_CARRY_EASE_TUCK
+                if PASS_ANCHOR_LIFT is not None and tr.role == "follow" and k.label in PASS_ANCHOR_LIFT[1] and \
+                        any(n_ in ("LSP", "UAP") and b_ >= PASS_ANCHOR_LIFT[0] and self.T(b_ + 3.5) <= k.t <= self.T(b_ + 6.0)
+                            for b_, n_, _l in tr.patterns):
+                    # (as soon as her 5 has landed: PASS_ANCHOR_LIFT; round 26)
+                    k.t_off = min(k.t_off, base + min(0.05 * gap, 0.03))
                 k.t_off0 = k.t_off
                 if k.kind not in ("tap", "kick") and float(np.linalg.norm(k.pos - prev.pos)) >= STEP_LONG_M:
                     # (at least long enough for its length at STEP_SWING_PEAK, a smooth step peaking at 1.5 x its mean)
@@ -4158,6 +4222,16 @@ class Plan:
         # (no faster than SWAY_VMAX: on a pass's long step on 4 the support foot is half a metre along her path, across her
         # facing as she turns, and the hips swung that way at up to 1.8 m/s on top of her travel, so her hips lurched and
         # her raised hand moved 1.8 m/s against them; round 15)
+        if PASS_LEAD_SWAY_FROM is not None and tr.role == "lead":
+            # (his sway held back while he steps out of the slot in a side pass: PASS_LEAD_SWAY; round 26)
+            a_, b_, f_ = PASS_LEAD_SWAY
+            for pb0, pname, _pn in tr.patterns:
+                if pname in ("LSP", "XLSP") and pb0 >= PASS_LEAD_SWAY_FROM:
+                    ta_, tb_ = self.T(pb0 + a_ - 1), self.T(pb0 + b_ - 1)
+                    r_ = 0.25 * (self.T(pb0 + 1) - self.T(pb0))
+                    g_ = np.minimum(np.clip((ts - (ta_ - r_)) / r_, 0, 1), np.clip(((tb_ + r_) - ts) / r_, 0, 1))
+                    g_ = g_ * g_ * (3 - 2 * g_)
+                    out = out * (1.0 - (1.0 - f_) * g_)[:, None]
         out = 0.5 * (slew_limit(out, SWAY_VMAX * dt) + slew_limit(out[::-1], SWAY_VMAX * dt)[::-1])
         out = gauss_smooth(out, 2.0)
         tr.sway = Samples(t0, dt, out)
