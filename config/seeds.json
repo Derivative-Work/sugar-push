@@ -34,5 +34,7 @@
   "_m5_skin_screen3": "M5 skin, the screen with true descriptions (decisions 78; scripts/m5/skin_screen3.py): m5_skin_screen3: the first and last keys of S2.2 and S6.3 with the corrected descriptions (people v3; S6.3's partners after rotation 1) on 103-110 (each seed every key of both shots); 111 the LTX take of each shot's best pair",
   "m5_skin_screen3": [103, 104, 105, 106, 107, 108, 109, 110, 111],
   "_m5_skin_pp": "M5 skin, lever (a): the per-person pass on the screen's keys (decisions 80; scripts/m5/skin_pp.py): m5_skin_pp: 112 and 113 the masked FLUX.2 passes (every key, denoise and prompt variant on both), 114 the LTX take of each shot's best fixed pair",
-  "m5_skin_pp": [112, 113, 114]
+  "m5_skin_pp": [112, 113, 114],
+  "_m5_skin_takes": "M5 skin, decisions 81's step 4 on S2.2 (scripts/m5/skin_pp.py take --seed): m5_skin_takes: LTX seeds screened on lever (a)'s best fixed pair (first k106, last k106_d75_lead-crop_s112; seed 114's take lightened lead5): 115 and 116 the takes; 117 a take after lead5's crop pass on both keys (pass seed 113, m5_skin_pp[1], after 112's failed); 115 and 116 again on the corrected pair (lead5's pass on the first key only, where it held), so only the first key differs from their first takes",
+  "m5_skin_takes": [115, 116, 117]
 }

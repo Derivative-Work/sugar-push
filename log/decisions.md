@@ -1957,3 +1957,25 @@ Production log 74.
   - Eevee with depth guides for the final run when the GPU is free.
 - **Also, in parallel: S2.2's take seeds screened** (decisions 81's step 4) on take 2's keys, the take where lead4 held,
   to find a take that passes for lead5 too.
+
+## 83. 2026-11-29 — S2.2's take seeds don't find a take that holds every dancer; lead5 is a small figure too, so S2.2 waits on question 19; the key screen judges each dancer's whole look (agent, from production log 75; for M5)
+
+Production log 75; AI changes 28.
+- **Decisions 81's step 4 doesn't rescue S2.2.** Five takes on seeds 115–117 hold lead4 and fail on someone else:
+  - lead5 is drawn young and lighter as his face turns into the light;
+  - or follow5 is recast as a double of follow4.
+  lead5's pass with his portrait draws someone else at both keys. No take from this step is used.
+- **lead5 is a small figure** (head radius 32 px at the first key), the size at which S6.3's lead4 (31 px) failed. S2.2
+  goes with question 19, and the human hears the new evidence with it. Production log 66's hold40 take, made close to
+  the render, held all four dark-skinned dancers, lead5 among them.
+- **From now on, the route (b) class pipeline (decisions 81) adds:**
+  - every dancer seen at a key is described in that key's prompt (question 9);
+  - the two keys must agree on each described dancer's look (age, hair, glasses, clothes), not only skin, sex and
+    role, at the key screen and in the take (question 11);
+  - the check at the key comes before any take, and a pass whose dancer reads drawn light at its key is refused
+    (question 10);
+  - no per-dancer pass on a dancer Blender sees from behind at that key (question 12);
+  - a shade drift in clothes is fine, but a change of garment within a take fails (question 13);
+  - no cap on take seeds yet. Seeds aren't screened further on a pair whose keys disagree (question 7).
+- **Question 8:** Blender's face there is dark (L* about 8). The lightening is LTX's, as he turns into the light.
+- **No more GPU on route (b)'s class shots until question 19 is answered.**

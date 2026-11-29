@@ -47,6 +47,7 @@ OUT = SB.OUT / "pp"
 W, H = CFG["size"]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 HEADING = "# Lever (a): the per-person pass"
+HEADING6 = "# Lever (a)'s pair, take seeds screened"
 
 
 def frame_of(sid, which):
@@ -124,72 +125,82 @@ def grow(m, px):
     return cv2.dilate(m.astype(np.uint8), k).astype(bool)
 
 
-def job_masks(a):
+def build_mask(sid, which, keyp, who, p):
+    """The pass's mask (pp5.mask) for one dancer on one key image (keyp), saved to p (+ _dbg.jpg); returns its log entry."""
     import cv2
     from PIL import Image, ImageDraw
     MK = PP["mask"]
-    (OUT / "masks").mkdir(parents=True, exist_ok=True)
-    log = {}
-    for sid, which, k, who in jobs_keys():
-        p = mask_path(sid, which, k, who)
-        if p.exists() and not a.force:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    f = frame_of(sid, which)
+    ids, codes = ids_at(sid, f)
+    me = who_code(sid, who)
+    reg = ids == codes[me]
+    hx, hy, hr = S3.heads(sid, f)[who]
+    hr = max(hr, 18)
+    key = Image.open(keyp).convert("RGB")
+    inst = instances(key)
+    g = grow(reg, MK["grow_px"])
+    # the person the key drew at her place: the instance covering most of her grown region
+    cover = [(int((m & g).sum()) / max(1, int(g.sum())), i) for i, (m, sc) in enumerate(inst)]
+    cover.sort(reverse=True)
+    mine = cover[0][1] if cover and cover[0][0] >= MK["min_cover"] else None
+    # every other instance, matched to whichever other dancer it overlaps most (Blender's ID regions)
+    others = np.zeros_like(reg)
+    for i, (m, sc) in enumerate(inst):
+        if i == mine:
             continue
-        f = frame_of(sid, which)
-        ids, codes = ids_at(sid, f)
-        me = who_code(sid, who)
-        reg = ids == codes[me]
-        hx, hy, hr = S3.heads(sid, f)[who]
-        hr = max(hr, 18)
-        key = Image.open(screen_key(sid, which, k)).convert("RGB")
-        inst = instances(key)
-        g = grow(reg, MK["grow_px"])
-        # the person the key drew at her place: the instance covering most of her grown region
-        cover = [(int((m & g).sum()) / max(1, int(g.sum())), i) for i, (m, sc) in enumerate(inst)]
-        cover.sort(reverse=True)
-        mine = cover[0][1] if cover and cover[0][0] >= MK["min_cover"] else None
-        # every other instance, matched to whichever other dancer it overlaps most (Blender's ID regions)
-        others = np.zeros_like(reg)
-        for i, (m, sc) in enumerate(inst):
-            if i == mine:
-                continue
-            best = max(((int((m & (ids == c)).sum()), w) for w, c in codes.items() if w != me), default=(0, None))
-            if best[0] > 0:
-                others |= m
-        fol, lead = couple(sid)
-        main = np.zeros_like(reg)
-        for w in (fol, lead):
-            if w != me:
-                main |= ids == codes[w]
-        if mine is not None:
-            m = g | inst[mine][0]
-            how = f"instance {mine} (covers {cover[0][0]:.0%} of her grown region)"
-        else:
-            m = grow(reg, int(round(hr)))
-            how = f"no instance covers her ({cover[0][0]:.0%} at best): her region grown by a head radius ({hr:.0f} px)"
-        m &= ~(others & ~g)
-        m &= ~main
-        if PP["who"][who].get("region") == "head":
-            yy, xx = np.mgrid[:H, :W]
-            m &= (xx - hx) ** 2 + (yy - hy) ** 2 <= (MK["head_r"] * hr) ** 2
-        m = grow(m, 4)
-        soft = cv2.GaussianBlur(m.astype(np.float32), (0, 0), MK["feather_px"])
-        soft[soft < 0.01] = 0                         # exactly the key outside the feather
-        Image.fromarray((soft * 255).astype(np.uint8)).convert("RGB").save(p)
-        dbg = np.asarray(key).astype(np.float32)
-        dbg[..., 0] = dbg[..., 0] * (1 - soft) + 255 * soft * 0.6 + dbg[..., 0] * soft * 0.4
-        di = Image.fromarray(dbg.clip(0, 255).astype(np.uint8))
-        dd = ImageDraw.Draw(di)
-        cs, _ = cv2.findContours(reg.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        for c in cs:
-            dd.line([tuple(pt[0]) for pt in c] + [tuple(c[0][0])], fill=(0, 255, 255), width=2)
-        di.save(p.with_name(p.stem + "_dbg.jpg"), quality=85)
-        log[p.name] = {"frame": f, "how": how, "instances": len(inst), "px": int(m.sum()), "her_px": int(reg.sum())}
-        print(p.relative_to(ROOT), log[p.name])
+        best = max(((int((m & (ids == c)).sum()), w) for w, c in codes.items() if w != me), default=(0, None))
+        if best[0] > 0:
+            others |= m
+    fol, lead = couple(sid)
+    main = np.zeros_like(reg)
+    for w in (fol, lead):
+        if w != me:
+            main |= ids == codes[w]
+    if mine is not None:
+        m = g | inst[mine][0]
+        how = f"instance {mine} (covers {cover[0][0]:.0%} of her grown region)"
+    else:
+        m = grow(reg, int(round(hr)))
+        how = f"no instance covers her ({cover[0][0]:.0%} at best): her region grown by a head radius ({hr:.0f} px)"
+    m &= ~(others & ~g)
+    m &= ~main
+    if PP["who"][who].get("region") == "head":
+        yy, xx = np.mgrid[:H, :W]
+        m &= (xx - hx) ** 2 + (yy - hy) ** 2 <= (MK["head_r"] * hr) ** 2
+    m = grow(m, 4)
+    soft = cv2.GaussianBlur(m.astype(np.float32), (0, 0), MK["feather_px"])
+    soft[soft < 0.01] = 0                         # exactly the key outside the feather
+    Image.fromarray((soft * 255).astype(np.uint8)).convert("RGB").save(p)
+    dbg = np.asarray(key).astype(np.float32)
+    dbg[..., 0] = dbg[..., 0] * (1 - soft) + 255 * soft * 0.6 + dbg[..., 0] * soft * 0.4
+    di = Image.fromarray(dbg.clip(0, 255).astype(np.uint8))
+    dd = ImageDraw.Draw(di)
+    cs, _ = cv2.findContours(reg.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for c in cs:
+        dd.line([tuple(pt[0]) for pt in c] + [tuple(c[0][0])], fill=(0, 255, 255), width=2)
+    di.save(p.with_name(p.stem + "_dbg.jpg"), quality=85)
+    entry = {"frame": f, "how": how, "instances": len(inst), "px": int(m.sum()), "her_px": int(reg.sum())}
+    print(p.relative_to(ROOT), entry)
+    return entry
+
+
+def log_masks(log):
     if log:
         lp = OUT / "masks.json"
         old = json.loads(lp.read_text()) if lp.exists() else {}
         old.update(log)
         lp.write_text(json.dumps(old, indent=1))
+
+
+def job_masks(a):
+    log = {}
+    for sid, which, k, who in jobs_keys():
+        p = mask_path(sid, which, k, who)
+        if p.exists() and not a.force:
+            continue
+        log[p.name] = build_mask(sid, which, screen_key(sid, which, k), who, p)
+    log_masks(log)
 
 
 def where_of(sid, f, who):
@@ -441,8 +452,17 @@ def short(name):
     return name.replace("lead4_", "").replace("Lead_", "L").replace("+", "")
 
 
-def take_path(sid, first, last):
-    return SB.sd(sid) / f"b_pp_{short(first)}-{short(last)}_s{TAKE_SEED}.mp4"
+def take_seed(a):
+    return a.seed or TAKE_SEED
+
+
+def take_path(sid, first, last, seed=None):
+    return SB.sd(sid) / f"b_pp_{short(first)}-{short(last)}_s{seed or TAKE_SEED}.mp4"
+
+
+def sheet_prefix(seed):
+    """Seed 114's takes are m5_skin5's; the take seeds screened after it (m5_skin_takes) are m5_skin6's."""
+    return "m5_skin6" if seed in LK.SEEDS["m5_skin_takes"] else "m5_skin5"
 
 
 def job_take(a):
@@ -460,20 +480,73 @@ def job_take(a):
     prompt = LK.video_prompt(sid, st)
     if not a.dry_run:
         SS.gpu_guard()
-    g = LK.ltx_graph(prompt, TAKE_SEED, len(fr), first=first, first_strength=st["first_frame"], guide=guide,
+    seed = take_seed(a)
+    g = LK.ltx_graph(prompt, seed, len(fr), first=first, first_strength=st["first_frame"], guide=guide,
                      guide_strength=st["guide_strength"], mask=mask, last=last, last_strength=st["last_frame"] or 0.0,
                      fps=CFG["fps"], prefix=f"m5/skin5_{sid}_take")
-    LK.take("m5skin5_take", g, take_path(sid, a.first, a.last),
-            {"seed": TAKE_SEED, "prompt": prompt, "shot": sid, "frames": len(fr), "fps": CFG["fps"], "dial": st,
+    LK.take(sheet_prefix(seed).replace("_", "") + "_take", g, take_path(sid, a.first, a.last, seed),
+            {"seed": seed, "prompt": prompt, "shot": sid, "frames": len(fr), "fps": CFG["fps"], "dial": st,
              "guide": "depth", "keys": [str(kf.relative_to(ROOT)), str(kl.relative_to(ROOT))]}, a.dry_run)
+
+
+def job_person(a):
+    """decisions 81 step 4: the crop arm's pass (pp5.who.<who>, 0.75 unless --denoise, seed m5_skin_pp[0] unless --seeds)
+    for one dancer on one key of a pair, the screen3 key or a fixed one (--base k106 or a fixed key's name): its mask built
+    on that key, the pass composited back -> a new fixed key <base>+<who>_d<NN>_s<seed>"""
+    from PIL import Image
+    sid, which, base, who = a.shot, a.which, a.base, a.who
+    den = float(a.denoise) if a.denoise else 0.75
+    seed = int(a.seeds) if a.seeds else PASS_SEEDS[0]
+    nn = int(round(den * 100))
+    keyp = key_file(sid, which, base)
+    mp = OUT / "masks" / f"{sid}_{which}_{base}_{who}.png"
+    if not mp.exists() or a.force:
+        log_masks({mp.name: build_mask(sid, which, keyp, who, mp)})
+    Wd = PP["who"][who]
+    prompt = PP["prompt_ref"].format(where="in the middle", person=Wd["person"], guardrails=CFG["guardrails"])
+    name = f"{sid}_{which}_{base}_{who}_d{nn}_plain-crop_s{seed}.png"
+    out, raw = GEN / name, GEN / "raw" / name
+    fixed = fixed_path(sid, which, f"{base}+{who}_d{nn}_s{seed}")
+    if fixed.exists() and not a.force:
+        print("exists", fixed.relative_to(ROOT))
+        return
+    box = crop_box(mp)
+    cw, ch = crop_size(box)
+    cin = OUT / "crops" / f"{sid}_{which}_{base}_{who}_in.png"
+    cmk = OUT / "crops" / f"{sid}_{which}_{base}_{who}_mask.png"
+    cin.parent.mkdir(parents=True, exist_ok=True)
+    Image.open(keyp).convert("RGB").crop(box).resize((cw, ch), Image.LANCZOS).save(cin)
+    Image.open(mp).convert("RGB").crop(box).resize((cw, ch), Image.LANCZOS).save(cmk)
+    if not a.dry_run:
+        SS.gpu_guard()
+    r0 = LK.up(cin, f"m5skin6_{sid}_{which}_{who}_crop.png", a.dry_run)
+    rm = LK.up(cmk, f"m5skin6_{sid}_{which}_{who}_cropmask.png", a.dry_run)
+    ref = LK.up(ROOT / Wd["ref"], f"m5skin6_ref_{who}.png", a.dry_run)
+    g = LK.flux_graph(prompt, seed, cw, ch, refs=[ref], init=r0, denoise=den, mask=rm, prefix=f"m5/skin6_{sid}_{which}_crop")
+    craw = raw.with_name(raw.stem + "_cropout.png")
+    LK.take("m5skin6_pass", g, craw, {"seed": seed, "prompt": prompt, "shot": sid, "frame": frame_of(sid, which), "who": who,
+                                      "variant": "plain-crop", "denoise": den, "init": str(keyp.relative_to(ROOT)),
+                                      "mask": str(mp.relative_to(ROOT)), "refs": [Wd["ref"]], "crop": list(map(int, box)),
+                                      "crop_size": [cw, ch], "composite": str(fixed.relative_to(ROOT))}, a.dry_run)
+    if a.dry_run:
+        return
+    full = Image.open(keyp).convert("RGB")
+    full.paste(Image.open(craw).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS), box[:2])
+    (GEN / "raw").mkdir(parents=True, exist_ok=True)
+    full.save(raw)
+    d = composite(keyp, raw, mp, out)
+    fixed.parent.mkdir(parents=True, exist_ok=True)
+    composite(keyp, raw, mp, fixed)
+    print(f"  composited -> {fixed.relative_to(ROOT)} (max change outside the mask {d:.0f})", flush=True)
 
 
 def job_check(a):
     import crowd_take as CT
     import hand_check as HC
     sid = a.shot
-    tp = take_path(sid, a.first, a.last)
-    lever = "pp_" + tp.stem[len("b_pp_"):].rsplit("_s", 1)[0]
+    seed = take_seed(a)
+    tp = take_path(sid, a.first, a.last, seed)
+    lever = "pp_" + tp.stem[len("b_pp_"):].rsplit("_s", 1)[0] + ("" if seed == TAKE_SEED else f"_s{seed}")
     r = CT.skincheck(tp, SB.sd(sid) / "final", SB.sd(sid), SB.window(sid), SB.OUT / "checks" / f"{sid}_{lever}",
                      f"{sid}_{lever}")
     print(f"{sid}_{lever}: {r['faces_measured']} faces, dark {r['dark_faces']}; flagged {r['flagged']} {r['flag_why']}")
@@ -484,14 +557,14 @@ def job_check(a):
     SB.take_path = lambda s_, lv: tp                   # noqa: E731
     SB.job_sheet(argparse.Namespace(shots=[sid], lever=lever))
     src = ROOT / "review" / f"m5_skin_{sid}_{lever}.jpg"
-    dst = ROOT / "review" / f"m5_skin5_take_{sid}_{lever[3:]}.jpg"
+    dst = ROOT / "review" / f"{sheet_prefix(seed)}_take_{sid}_{lever[3:]}.jpg"
     src.replace(dst)
     print("->", dst.relative_to(ROOT))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("job", choices=["masks", "pass", "sheet", "measure", "fix", "take", "check"])
+    ap.add_argument("job", choices=["masks", "pass", "sheet", "measure", "fix", "take", "check", "person"])
     ap.add_argument("--shot", default="")
     ap.add_argument("--which", default="")
     ap.add_argument("--key", type=int, default=0)
@@ -503,8 +576,17 @@ def main():
     ap.add_argument("--last", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--arm", default="full", choices=["full", "crop"])
+    ap.add_argument("--base", default="", help="person: the key to pass (k<seed> or a fixed key's name)")
+    ap.add_argument("--who", default="lead5", help="person: pp5.who entry")
+    ap.add_argument("--seed", type=int, default=0, help="take/check: an LTX seed other than m5_skin_pp's 114")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    if a.job == "take" and not a.dry_run and a.seed in LK.SEEDS["m5_skin_takes"]:
+        if HEADING6 not in LK.PROMPT_LOG.read_text():
+            with LK.PROMPT_LOG.open("a") as fh:
+                fh.write(f"\n{HEADING6} (decisions 81, step 4; scripts/m5/skin_pp.py take --seed)\n\n## S2.2's best "
+                         "fixed pair (first k106 as it is, last k106 with lead4's crop pass at 0.75) to LTX on seeds 115 "
+                         "and 116 (m5_skin_takes); lead5's crop pass and seed 117 only if neither holds him\n")
     if a.job in ("pass", "take") and not a.dry_run:
         if HEADING not in LK.PROMPT_LOG.read_text():
             with LK.PROMPT_LOG.open("a") as fh:
@@ -513,7 +595,7 @@ def main():
                          "portrait the only reference, at denoise 0.85 and 0.75 on seeds 112-113 (m5_skin_pp), each "
                          "composited back through its feathered mask; each shot's best fixed pair to LTX on seed 114\n")
     {"masks": job_masks, "pass": job_pass, "sheet": job_sheet, "measure": job_measure, "fix": job_fix,
-     "take": job_take, "check": job_check}[a.job](a)
+     "take": job_take, "check": job_check, "person": job_person}[a.job](a)
 
 
 if __name__ == "__main__":

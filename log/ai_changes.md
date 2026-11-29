@@ -395,3 +395,21 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - Drew lead5 younger, without glasses and lighter (medium brown) at 541–573, and as an older grey-haired man from
     about 605.
   - Turned the Lead's head further from the camera than Blender at 609–625.
+
+## 28. 2026-11-29 — M5: S2.2's take seeds screened, and lead5's pass (production log 75)
+
+- **LTX-2.3, S2.2 from lever (a)'s best pair:**
+  - Seed 115 drew lead5 (a Black man in his forties) as a younger, lighter man without his glasses at 541–573.
+  - Seed 116 drew follow5 (a light-skinned East Asian woman, an older woman with a grey bob in the keys) as a
+    dark-skinned woman in a mauve top with a bun at 601–621, a double of follow4.
+  - Both kept lead4 a woman leading follow4.
+- **FLUX.2 [dev], lead5's crop pass with his portrait:**
+  - Pass seed 112 drew a man of about 25 in a navy patterned shirt at the first key, and a light-skinned woman with
+    auburn hair in a floral top at the last.
+  - Pass seed 113 drew him as cast at the first key, but lit (+1.17 stops). At the last key it drew a man of about
+    30–35 with glasses in a beige shirt, his lit face turned to the camera where Blender sees the back of his head
+    (+2.98, drawn light).
+- **LTX-2.3 from the lead5-passed keys:**
+  - Seed 117 (both keys passed) drew lead5 young and light-medium brown from 541 to the end, and recast follow5 as at
+    seed 116.
+  - The first-key-only pair on seeds 115 and 116 drew lead5 lighter at 541–573, and recast follow5 at seed 116.

@@ -886,6 +886,14 @@
             ]
           }
         }
+      },
+      "lead5": {
+        "ref": "assets/gen/m5/skin/refs/lead5_s95_dk.png",
+        "person": "a Black man in his forties with deep dark brown skin and short black hair, in a dark green striped shirt",
+        "variants": {
+          "plain": ""
+        },
+        "_why": "decisions 81 step 4: only if neither take seed (115, 116) holds him; the crop arm at 0.75 on both keys of S2.2's best pair, seed 112 as the arm used; named as cast (people v3, 'deep' as the portraits needed)"
       }
     },
     "prompt_ref": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. {guardrails}",
@@ -1533,7 +1541,41 @@
           }
         }
       },
-      "_how": "by eye at full size, each pass cut round her (head scaled to ~52-56 px radius) beside the screen3 key: lead4 a woman as cast (a Black woman of about 55 with a grey bob; her green shirt noted where it changed), her role readable, nothing changed outside the mask (exactly, by the composite), the seam, anyone who could read as a child (any doubt fails)"
+      "_how": "by eye at full size, each pass cut round her (head scaled to ~52-56 px radius) beside the screen3 key: lead4 a woman as cast (a Black woman of about 55 with a grey bob; her green shirt noted where it changed), her role readable, nothing changed outside the mask (exactly, by the composite), the seam, anyone who could read as a child (any doubt fails)",
+      "S2.2_first_k106_lead5": {
+        "lead5_d75_plain-crop_s112": {
+          "lead5": "a dark-skinned man but about 25, facing the camera, in a navy patterned shirt (his green stripes and his forties lost)",
+          "role": "ok (hands toward his partner)",
+          "outside": "ok (unchanged)",
+          "seam": "ok",
+          "child": "ok"
+        },
+        "lead5_d75_plain-crop_s113": {
+          "lead5": "ok (a Black man in his forties with short black hair in a dark green striped shirt, in profile)",
+          "role": "ok (holding his partner's hand)",
+          "outside": "ok (unchanged)",
+          "seam": "ok",
+          "child": "ok",
+          "_check": "+1.17 stops at the key (L* 7.8 -> 18.2), against +0.19 for the key without the pass: under the bar, but lit more"
+        }
+      },
+      "S2.2_last_k106_d75_lead-crop_s112_lead5": {
+        "lead5_d75_plain-crop_s112": {
+          "lead5": "erased: a light-skinned woman with auburn hair in a floral top at his place, from behind",
+          "role": "none",
+          "outside": "ok (unchanged)",
+          "seam": "ok",
+          "child": "ok"
+        },
+        "lead5_d75_plain-crop_s113": {
+          "lead5": "a dark-skinned man of about 30-35 with glasses in a beige shirt, looking over his shoulder (Blender sees the back of his head): not his green stripes or his forties",
+          "role": "ok (arm out to his partner)",
+          "outside": "ok (unchanged)",
+          "seam": "ok",
+          "child": "ok",
+          "_check": "drawn light at the key: +2.98 stops, L* 8.1 -> 39.0 (his lit face turned to the camera where Blender's face region is the back of his head)"
+        }
+      }
     },
     "pick": {
       "S2.2": {
@@ -1548,7 +1590,11 @@
             "last": "k106_d75_lead-crop_s112",
             "_why": "the best fixed pair: first 106 as it is and last 106 with the crop arm's 0.75 lead4 pass ('leading her partner'): one key seed, so the Lead and the class are the same people at both ends, and lead4 wears her green shirt at both"
           }
-        ]
+        ],
+        "takes6": {
+          "_what": "decisions 81 step 4: take seeds on the best pair, then lead5's pass",
+          "result": "no take passes on every dancer: lead5 is lightened by LTX at seeds 114, 115 and 117 and on the corrected pair at both seeds; follow5 is recast darker at seed 116 on either pair and at 117; lead4, follow4, the Follow and the Lead hold in every take"
+        }
       },
       "S6.3": {
         "takes": [],
@@ -1583,6 +1629,81 @@
         "edge": "young adults in white tops at lead6's and the instructor's places (unnamed); older grey-haired dancers at follow5's and follow6's; no one reads as a child",
         "child": "ok",
         "verdict": "fails on lead5 (drawn lighter and younger by LTX: decisions 50). Lane 4 holds by eye through the take, the hand check agrees and the main couple holds: the woman who leads survives a take for the first time"
+      },
+      "S2.2_k106-k106_s115": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106-k106_d75_lead-crop_s112_s115.mp4",
+        "keys": "first k106 as it is; last k106 with lead4's crop pass at 0.75 ('lead', seed 112)",
+        "skin_check": "7 faces; flagged lead4 (lighter, drawn light: +2.07, her bob at 521-553), lead5 (lighter, drawn light: +1.16 median, +2.1 to +2.2 at 549-573, run 8), the instructor (lighter, +1.75; unnamed at the edge)",
+        "hand_check": "agrees (100%)",
+        "lead4": "ok (a Black woman with a grey bob leading follow4 throughout; her shirt from the first key's bright green to the last key's dark olive button-up)",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same man throughout, light-skinned, in his fifties, curly greying hair)",
+        "edge": "young adults in white tops at lead6's and the instructor's places (unnamed at this edge, decisions 80); adult builds, one bearded",
+        "child": "ok",
+        "lead5": "fails: at 541-573 a younger man (about 25), without his glasses, lighter (medium brown) than the key's man; from about 589 the last key's grey-haired man in pale stripes, from behind",
+        "follow5": "ok (a light-skinned older woman with a grey bob turning under lead5's arm, 597-625)",
+        "verdict": "fails on lead5 (decisions 50)"
+      },
+      "S2.2_k106-k106_s116": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106-k106_d75_lead-crop_s112_s116.mp4",
+        "keys": "first k106 as it is; last k106 with lead4's crop pass at 0.75 ('lead', seed 112)",
+        "skin_check": "7 faces; flagged lead4 (lighter, drawn light: +2.41, her bob), follow4 (lighter, +0.82: lit), lead5 (lighter, +0.11 median; +1.1 to +1.6 at 553-573, under the bar), lead3 (darker: his hair where his head turns away, 541, 569-577, 609-625), lead6 (darker, -1.3 to -3.4 at 593-609: the face region holds follow5's recast, below)",
+        "hand_check": "agrees (100%)",
+        "lead4": "ok (a Black woman with a grey bob leading follow4 throughout; her shirt from the first key's bright green to the last key's dark olive button-up)",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same man throughout, light-skinned, in his fifties, curly greying hair)",
+        "edge": "young adults in white tops at lead6's and the instructor's places (unnamed at this edge, decisions 80); adult builds, one bearded",
+        "child": "ok",
+        "lead5": "ok on skin, sex and age (an adult Black man with stubble, dark brown under the light at 545-573, like lead4's lit arm beside him); his glasses lost at 541, and the last key's grey-haired man from about 617",
+        "follow5": "fails: at 601-621 her place is a dark-skinned woman with dark hair in a bun in a mauve top (a double of follow4), where the keys and seeds 114-115 have a light-skinned older woman with a grey bob; grey again at 625",
+        "verdict": "fails on follow5 (decisions 50: a light-skinned dancer drawn darker)"
+      },
+      "S2.2_k106l5-k106l5_s117": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106lead5_d75_s113-k106_d75_lead-crop_s112lead5_d75_s113_s117.mp4",
+        "keys": "first k106 with lead5's crop pass (seed 113); last k106 with lead4's crop pass and lead5's (seed 113)",
+        "skin_check": "7 faces; flagged lead4 (lighter, drawn light: +2.76, her bob), lead5 (lighter, drawn light: +2.05 median, +17.6 L*, run 14; +1.1 from 521, +2.0 to +2.7 at 537-573, +2.2 to +3.5 at 609-625), follow4 (lighter, +1.17: lit), the instructor (lighter, unnamed)",
+        "hand_check": "agrees (100%)",
+        "lead4": "ok (a Black woman with a grey bob leading follow4 throughout; her shirt from the first key's bright green to the last key's dark olive button-up)",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same man throughout, light-skinned, in his fifties, curly greying hair)",
+        "edge": "young adults in white tops at lead6's and the instructor's places (unnamed at this edge, decisions 80); adult builds, one bearded",
+        "child": "ok",
+        "lead5": "fails: from 541 a young man (20s), light-medium brown, without glasses; at 605-625 a young light-medium-brown man in beige (the last key's pass, itself drawn light at the key)",
+        "follow5": "fails: a dark-skinned woman with a bun in mauve at 601-617, as seed 116",
+        "verdict": "fails on lead5 and follow5"
+      },
+      "S2.2_k106l5-k106_s115": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106lead5_d75_s113-k106_d75_lead-crop_s112_s115.mp4",
+        "keys": "first k106 with lead5's crop pass (seed 113); last k106 with lead4's crop pass, as before",
+        "skin_check": "7 faces; flagged lead5 (lighter, drawn light: +2.17 median, run 12; +2.2 to +3.0 at 541-573), lead4 (her bob), the instructor (lighter, unnamed)",
+        "hand_check": "agrees (100%)",
+        "lead4": "ok (a Black woman with a grey bob leading follow4 throughout; her shirt from the first key's bright green to the last key's dark olive button-up)",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same man throughout, light-skinned, in his fifties, curly greying hair)",
+        "edge": "young adults in white tops at lead6's and the instructor's places (unnamed at this edge, decisions 80); adult builds, one bearded",
+        "child": "ok",
+        "lead5": "fails: at 545-573 a young man, lighter (light-medium brown), as seed 115's first take",
+        "follow5": "ok (a light-skinned older woman with a grey bob)",
+        "verdict": "fails on lead5"
+      },
+      "S2.2_k106l5-k106_s116": {
+        "take": "renders/m5/skin/shots/S2.2/b_pp_k106lead5_d75_s113-k106_d75_lead-crop_s112_s116.mp4",
+        "keys": "first k106 with lead5's crop pass (seed 113); last k106 with lead4's crop pass, as before",
+        "skin_check": "7 faces; flagged lead4 (her bob), lead5 (lighter, drawn light: +1.08 median, +2.0 to +2.4 at 553-573, run 10), follow4 (lit), lead3 (his hair), lead6 (follow5's recast)",
+        "hand_check": "agrees (100%)",
+        "lead4": "ok (a Black woman with a grey bob leading follow4 throughout; her shirt from the first key's bright green to the last key's dark olive button-up)",
+        "follow4": "ok (a Black woman with braids in mauve throughout)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same man throughout, light-skinned, in his fifties, curly greying hair)",
+        "edge": "young adults in white tops at lead6's and the instructor's places (unnamed at this edge, decisions 80); adult builds, one bearded",
+        "child": "ok",
+        "lead5": "fails: at 545-573 an adult man, lighter (medium brown) than in seed 116's first take",
+        "follow5": "fails: a dark-skinned woman with a bun in mauve at 601-617, as seed 116's first take",
+        "verdict": "fails on lead5 and follow5"
       }
     },
     "arms": {
