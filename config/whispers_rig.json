@@ -38,7 +38,11 @@
    28.0
   ],
   "nn_min": 0.27,
-  "smooth": 0.6
+  "smooth": 0.6,
+  "turn_hand_deg": 8.0,
+  "turn_hand_sides": [
+   "Left"
+  ]
  },
  "whispers": [
   {

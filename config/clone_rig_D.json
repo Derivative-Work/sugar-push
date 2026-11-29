@@ -147,6 +147,63 @@
   ],
   "out": [
    353.1,
+   353.8
+  ],
+  "ear": "REar",
+  "lean": {
+   "d_ear": 0.12,
+   "out_w": 0.6,
+   "keep_shoulders": [],
+   "max_lean_m": 0.6,
+   "solver": "ccd",
+   "side_first": null,
+   "caps_deg": [
+    22.0,
+    24.0,
+    30.0
+   ],
+   "iters": 8,
+   "nn_min": 0.27,
+   "look_w": 0.5,
+   "keep_yaw": null,
+   "swivel_sides": [
+    "Left",
+    "Right"
+   ],
+   "turn_hand_sides": [
+    "Left",
+    "Right"
+   ],
+   "nn_backoff": 6,
+   "freeze_out": true,
+   "smooth": 0.75
+  },
+  "_r34": "round 34: caps 22/24/30, out_w 0.6, d_ear 0.12, nn_min 0.27 with nn_backoff 6, smooth 0.75, freeze_out, out over 353.1-353.8, his hands turning up to 8 degrees about the palm (turn_hand_deg) on both sides"
+ },
+ "_whisper": "round 33: the reel to her ear (SPH 348, S11.8) as the class's whispers lean (dance.py whisper_lean, config/whispers_rig.json lean, these overrides): after each frame, his chest, upper chest and neck lean until his face is beside her right ear, his arms brought back to the hands they had; her body and head as the dance solved them (her 50-degree turn away is gone). The same beats as round 31's: in over 349.8-351.9 (a count before the reel's end), held to 353.1, out by 354.0, along the same line",
+ "whisper_round33": {
+  "pairs": [
+   [
+    "lead1",
+    "follow3"
+   ],
+   [
+    "clone_lead",
+    "clone_follow"
+   ]
+  ],
+  "id": "S11.8",
+  "whip": null,
+  "words": [
+   349.98,
+   351.9
+  ],
+  "in": [
+   349.8,
+   351.9
+  ],
+  "out": [
+   353.1,
    354.0
   ],
   "ear": "REar",
@@ -172,5 +229,47 @@
    ]
   }
  },
- "_whisper": "round 33: the reel to her ear (SPH 348, S11.8) as the class's whispers lean (dance.py whisper_lean, config/whispers_rig.json lean, these overrides): after each frame, his chest, upper chest and neck lean until his face is beside her right ear, his arms brought back to the hands they had; her body and head as the dance solved them (her 50-degree turn away is gone). The same beats as round 31's: in over 349.8-351.9 (a count before the reel's end), held to 353.1, out by 354.0, along the same line"
+ "_whisper_round33": "round 33's reel lean (34 cm from her ear), kept for reference; round 34 takes whisper and half_step below",
+ "half_step": {
+  "pairs": [
+   [
+    "lead1",
+    "follow3"
+   ],
+   [
+    "clone_lead",
+    "clone_follow"
+   ]
+  ],
+  "foot": "Left",
+  "step_m": [
+   0.15,
+   0.38
+  ],
+  "foot_in": [
+   349.21,
+   350.92
+  ],
+  "foot_out": [
+   354.19,
+   354.96
+  ],
+  "lift_m": 0.0,
+  "weight": 0.9,
+  "pelvis_in": [
+   349.4,
+   351.4
+  ],
+  "pelvis_out": [
+   353.15,
+   354.15
+  ],
+  "turn_hand_deg": 0.0,
+  "pelvis_order": [
+   0.4,
+   0.4
+  ],
+  "pelvis_back_m": 0.06
+ },
+ "_half_step": "round 34 (question 136 (a), decisions 102): his left foot's own step into the reel (349.21-350.92, landing on 351) goes step_m (forward, to his left = her right side) further, and his hips take weight of it (in over pelvis_in, to her side first by pelvis_order's first; out over pelvis_out, back from her first); the foot stays there until its own next step (354.19-354.96), which takes it back to where the dance lands it. His other foot and her body are as the dance has them; his arms are brought back to the hands they had (dance.half_steps, before the lean). With it the lean (whisper) is round 31's caps raised to 22/24/30 degrees and aimed out_w 0.6, d_ear 0.12; the noses' floor 27 cm with back-off (nn_backoff), and the full lean held on the way out (freeze_out); on the way back his hips pass up to 6 cm behind the dance's (pelvis_back_m) while they come back across, so his body goes behind her right hand in his left, not through it"
 }

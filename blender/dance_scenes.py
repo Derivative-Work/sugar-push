@@ -804,7 +804,7 @@ def render_review(name, kind, b0, b1, cams, out_root):
             camobjs["step"] = _cam_at(DA, "cam_step", (6.4, -11.2, 0.9), (3.3, -12.2, 0.55), 30.0)
         if "lift" in cams:
             camobjs["lift"] = _cam_at(DA, "cam_lift", (2.4, -9.2, 1.4), (0.5, -10.9, 0.95), 35.0)
-    elif kind in ("whisper", "whisper_nolean"):
+    elif kind in ("whisper", "whisper_nolean", "whisper_r33"):
         # round 33's review of a whisper: the class as the rig solves it (whisper_nolean: without the lean), two close
         # cameras on the couple's heads from her side and from his (keyed per frame from the solve without the lean,
         # low-passed, so both versions are seen from the same place)
@@ -812,6 +812,9 @@ def render_review(name, kind, b0, b1, cams, out_root):
         E = next(e for e in W_ if e["id"] == os.environ["WHISPER_ID"])
         if kind == "whisper_nolean":
             DA.WHISPERS = []
+        if kind == "whisper_r33":
+            # (round 33's lean: his joined hand not turned)
+            DA.WHISPER_CFG["lean"]["turn_hand_deg"] = 0.0
         info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
                               checks=False, contacts=False)
         Z = np.load(ROOT / os.environ["WHISPER_CAM_JOINTS"])
@@ -821,7 +824,29 @@ def render_review(name, kind, b0, b1, cams, out_root):
         k_ = np.ones(15) / 15.0
         sm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 7, mode="edge"), k_, mode="valid") for j in range(3)], 1)
         hl, hf = sm(hl), sm(hf)
+        if "hand" in cams:
+            # (round 34: close on his joined hand, his left in her right, from outside the couple on the hands' side)
+            Pm = sm((L_[:, 24] + L_[:, 33]) / 2.0)
+            cam = DA.make_camera("cam_hand", 50.0)
+            for f in frames:
+                i = int(np.clip(np.searchsorted(zf, f), 0, len(zf) - 1))
+                u = hf[i] - hl[i]
+                u[2] = 0.0
+                u /= max(np.linalg.norm(u), 1e-6)
+                side_ = np.array([-u[1], u[0], 0.0])
+                # (on the joined hands' side of the line between them, so neither body is in the way)
+                M_ = (hl[i] + hf[i]) / 2.0
+                if (Pm[i] - M_) @ side_ < 0.0:
+                    side_ = -side_
+                loc = Pm[i] + side_ * 0.75 + np.array([0.0, 0.0, 0.15])
+                cam.location = tuple(loc)
+                cam.rotation_euler = DA.look_rot(tuple(loc), tuple(Pm[i]))
+                cam.keyframe_insert("location", frame=f)
+                cam.keyframe_insert("rotation_euler", frame=f)
+            camobjs["hand"] = cam
         for nm_, sgn in (("her", 1.0), ("his", -1.0)):
+            if nm_ not in cams:
+                continue
             cam = DA.make_camera(f"cam_{nm_}", 45.0)
             for f in frames:
                 i = int(np.clip(np.searchsorted(zf, f), 0, len(zf) - 1))

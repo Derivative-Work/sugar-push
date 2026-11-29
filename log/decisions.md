@@ -2445,3 +2445,22 @@ Production log 92.
 - **A18:** the back row stays standing behind them.
 - **A19:** S8.2 and S4.2 were rendered on camera files from the camera plan's pass, which is still running. When it
   lands, every shot's camera is checked against the committed plan, and any that differs is re-rendered.
+
+## 104. 2026-11-29 — Rig round 34: the whispers' hand and the hook taken; the reel at 348 goes to the human (question 20) (agent, from production log 93; for M5)
+
+Production log 93.
+- **Taken:**
+  - the whispers' joined hand turned about the palm, at most 7.9°, which brings chorus 2's and verse 3's wrists back to
+    round 32's;
+  - the hook's hold ending at 130.2, her release at 1.27 m/s (question 143).
+  Every follow is unchanged but for that release.
+- **Question 20 to the human: the reel at 348 (S11.8, "a lead's lips at her ear"),** with
+  `renders/m5/scenes_review34/reel_352.5_stills.jpg`:
+  1. **Round 34's step:** his left foot carried 41 cm to her right side, his face 21 cm from her ear. It reads as a
+     whisper from her right side, but from his side he's bowed over her and it can read as a kiss. His wrists twist
+     past the rig's limits, and with him stepping to her side, the connection she feels isn't quite what it was.
+  2. **Round 33's lean without a step:** 34 cm, leaning toward her face, not reaching her ear.
+  3. **The plan's fallback:** a fifth whip at 348, whose closed hold gives lips at her ear as the four whispers do
+     (14–20 cm, her dance her own), with "Sugar... push" on the whip's way out.
+  **Recommended: (3).** It's proven, its whispers already read, and the connection rule holds.
+- **Question 142** (her palm 0.85 cm into his lower spine) waits on the answer: it exists only with the step.

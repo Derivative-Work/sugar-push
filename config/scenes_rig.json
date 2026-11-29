@@ -200,7 +200,7 @@
       "hook"
      ],
      [
-      130.3,
+      130.2,
       "hook"
      ],
      [
@@ -326,7 +326,8 @@
   },
   "_looks": "where she looks from each beat: the rack, the door (points, each change eased over look_ease beats), ahead (her own facing, as she turns), back toward the floor once she faces it",
   "look_ease": 1.3,
-  "_hands_r33": "round 33: her right hand's release from the hook ends at 132.0 (was 131.9; the marks' beats unchanged), so it is a little slower"
+  "_hands_r33": "round 33: her right hand's release from the hook ends at 132.0 (was 131.9; the marks' beats unchanged), so it is a little slower",
+  "_hands_r34": "round 34 (question 140, decisions 102): her hold on the hook ends at 130.2 (was 130.3), so the release to 132.0 is slower"
  },
  "lift_beats": 0.75,
  "_lift_beats": "a foot standing between steps lifts at most this many beats before its next step lands (dance_scenes.ScenePlan._late_lifts)"

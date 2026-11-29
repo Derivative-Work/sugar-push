@@ -489,7 +489,11 @@ def CloneFloor(cfg, b0, b1, parent=None):
 
 
 def set_whispers(DA):
-    """The section's whisper (config whisper: round 33's lead-only lean) as dance.WHISPERS entries, one per leaning couple."""
+    """The section's whisper (config whisper: round 33's lead-only lean) as dance.WHISPERS entries, one per leaning couple;
+    and its half step (config half_step, round 34) as dance.HALF_STEPS entries, one per stepping lead."""
+    H_ = CL.get("half_step")
+    if H_:
+        DA.HALF_STEPS = [dict({k: v for k, v in H_.items() if k != "pairs"}, lead=l_, follow=f_) for l_, f_ in H_["pairs"]]
     W_ = CL.get("whisper")
     if not W_:
         return
