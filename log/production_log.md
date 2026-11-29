@@ -11292,3 +11292,233 @@ M5_PIN=scratch blender -b --factory-startup -t 4 --python blender/m5_cast.py -- 
   - `stage_cast`;
   - the check script;
   - the pinned copy of the rig's code, so this work doesn't touch the round in progress.
+
+## 62. 2026-11-28 — M5: the class's casting, part 2 (five new MakeHuman people built on the recast bodies' measures: 7 of 14 dark-skinned, Lead 1 and Lead 2 kept; taken as the working cast; built by a subagent, reviewed by the agent; decisions 69)
+
+Five of the class are recast as new MakeHuman people, each built on the recast body's own measures. Lead 1, Lead 2,
+the Follow and the instructor are unchanged. The bodies, the joints and the dance don't change. This is a proposal for
+the human: `review/m5_cast.jpg`, `review/m5_cast_views.jpg` and `review/m5_cast_faces.jpg`.
+
+**Plainly:**
+- **Dark-skinned dancers:** 7 of the 14 instead of 2: three leads and four follows.
+- **The new people:**
+  - lane 1's lead (Partner 3), a man of about 32;
+  - lane 5's lead (S11's montage), a man of about 47;
+  - lane 4's lead, the woman leading, about 57;
+  - two follows of about 25 and about 40, the second of mixed race.
+- **Look:** each wears the body's own outfit, so the class looks as it did. Each person is MakeHuman's generic face,
+  like the rest of the library.
+- **Fit:** within 1.4–2.2% on every bone, and within 0.6–1.7% on the eleven measures the crowd's casting uses.
+- **In view:** every camera checked has a dark-skinned class dancer clearly in view, at 76–100% of its frames. With
+  Lead 1 and Lead 2 light, these are the couples behind.
+
+### The cast
+
+Partners past Lead 2 are provisional, as in part 1.
+
+| lane | role | partner | body (figure) | now | proposed | worst bone |
+|---|---|---|---|---|---|---|
+| 0 | lead | Partner 4 "efficiency" | 24 | light | unchanged | — |
+| 1 | lead | Partner 3 "sponsored" (S6.1–S10) | 20 | light | **new fig 48**: a man, 32, African, young skin, short dark hair | 1.9% (a finger), measures 0.6% |
+| 2 | lead | Lead 2 (Partner 2) | 44 | light | unchanged (decisions 69) | — |
+| 3 | lead | Lead 1 (Partner 1) | 18 | light | unchanged (decisions 69) | — |
+| 4 | lead (a woman) | S11's montage | 11 | light | **new fig 49**: a woman, 57, African, middle-aged skin, greying bob | 1.4% (Spine1) |
+| 5 | lead | S11's montage | 16 | light | **new fig 50**: a man, 47, African, middle-aged skin, short afro | 2.2% (a finger), measures 0.7% |
+| 6 | lead | Partner 5 | 32 | light (Asian-featured) | unchanged | — |
+| 0 | follow | — | 3 | light | **new fig 51**: a woman, 25, African, young skin, short afro | 1.9% (a clavicle, 1.95%), measures 1.7% |
+| 1 | follow | — | 21 | dark | unchanged | — |
+| 2 | follow | — | 9 | dark | unchanged | — |
+| 3 | follow | the Follow | 17 | light | unchanged | — |
+| 4 | follow | — | 37 | light | **new fig 53**: a woman, 40, mixed (60% African), middle-aged skin, dark ponytail | 1.6% (Spine1) |
+| 5, 6 | follows | — | 27, 15 | light (Asian-featured) | unchanged | — |
+| — | instructor | — | 13 | light | unchanged | — |
+
+- **Totals:** 7 of 14 dark-skinned (3 leads, 4 follows).
+- **Spread under the provisional mapping:**
+  - Partners 3–5 are dark (lane 1), white (lane 0) and Asian-featured (lane 6).
+  - S11's montage runs through every lane, so it is mixed in any case; its own two lanes (4 and 5) are both
+    dark-skinned.
+  - Lead 1 and Lead 2, who carry the partner's most sinister beats, are unchanged. So is Partner 4, the dancer who
+    leaves with a box.
+- **Why lanes 1 and 5:** the brief left two of lanes 0, 1, 5 and 6.
+  - Lane 1 is the Follow's partner from S6.1 to S10, so the mix has a lead with screen time beyond the montage.
+  - Making both lane 0 and lane 1 dark would put every one of Partners 3–5 in a non-white look while Lead 1 and Lead 2
+    are white, which maps the grievances to one side.
+
+### The new people (`blender/m5_people.py`; `assets/figures/figures_m5.blend`)
+
+- **Built** with the library's own builder: `blender/ep/make_figures.py`, its MPFB setup, skins, eyes, brows, lashes,
+  assets and `tint`.
+- **The spec:** each starts from the body figure's own stored spec (figures.blend keeps it on each figure's collection:
+  the macros, clothes, shoes, tint, eyebrows). The casting then changes the race (0.9 African; 53 is 0.6 African,
+  0.35 Caucasian), the age and the MakeHuman skin of that age band (MPFB's `<band>_african_<sex>`), and the hair.
+- **Ages:** MakeHuman's age macro, 0.5 for 25 years and +0.1 for each 13 years: 0.50, 0.55, 0.62, 0.67, 0.75.
+- **Faces:** MakeHuman's generic faces; no face targets.
+- **Adults only.** No one is modelled on a real person.
+- **The fit:** race and age move a MakeHuman body's proportions. With the body's own macros, the new people's bones were
+  6–13% off the body figure's (the African race's longer forearms and hands, the spine's split). So:
+  1. the height macro by a secant on the measured height;
+  2. damped Gauss-Newton on every measure's log ratio, over:
+     - the height, proportions, weight and muscle macros;
+     - MakeHuman's own measurement targets: forearm and upper arm length, thigh and shin height, neck height, nape to
+       waist, waist to hip, shoulder distance;
+     - the hips' width, the hands' and feet's size, and the fingers' length.
+     Weight and muscle are held near the body's (an 0.1 change costs as much as a bone 1.5% off), so the build stays
+     the body's and the widths come from the hip and shoulder targets;
+  3. a short polish on the worst deviation.
+  - The measures: the eleven of `crowd_layout`'s fit, every rig bone over 5 cm and every finger bone over 2 cm. A trial
+    is a bare MPFB human and rig, about 0.5 s; 140–185 trials a person.
+  - The macros and targets each person ended on are in its stored spec (`targets`) and in
+    `renders/m5/cast/people/fit.json`.
+- **The result** (the worst of every rig bone, the dancer's rig against the person's, as `stage_cast` measures it):
+  - 48: 1.9%, a finger;
+  - 49: 1.4%, Spine1;
+  - 50: 2.2%, a finger;
+  - 51: 1.9%, a clavicle (1.95%);
+  - 53: 1.6%, Spine1.
+  On the eleven measures: 0.6, 1.4, 0.7, 1.7 and 1.6%.
+  - Weight moved at most 0.07 from the body's and muscle at most 0.14 (51; 49's +0.10, 53's −0.11, the rest under
+    0.02).
+- **Two earlier builds are archived:**
+  - `archive/m5/people_v1/`: a coordinate search, which stalled at 2.1–3.7% (51's foot, 53's hips) and let weight
+    fall by 0.3, thinner people;
+  - `archive/m5/people_v2/`: the joint fit, with 53's bob (asset bob02 rendered silver at 0.45, as it does on fig 27)
+    and 48's brown short hair. Its lineup and faces are there too.
+  - The final build changed only those two people's hair: 53 a dark ponytail, 48's hair darker.
+- **Library numbers:** 48, 49, 50, 51 and 53 (the library's rule: odd numbers women). They live in a separate file, so
+  figures.blend and every M4 build are untouched. Each is one collection `fig_<nn>_stand` (the rig at rest, the
+  person's 7 meshes), its spec on the collection as the library's are.
+- **Never in the crowd:** they're outside `crowd_layout`'s pool (figures 0–47), and listed in `exclude_from_crowd`.
+
+### Through the transfer, not as the class's own figures
+
+- The rig casts the class from `config/dance.json` (`cast`), which I can't touch while the rig agent works. So the new
+  people dress the class's bodies through `stage_cast`, the part 1 transfer, at 1.4–2.2%. No tolerance change is needed.
+- Making them the class's own figures later would need `dance.json`'s cast and the rig's cached footwork (keyed on the
+  bodies' sizes) to be rebuilt; that is question 10.
+- **`stage_cast` changes (`blender/m4_stage.py`):**
+  - it links figures 48 and up from `m5_cast.json`'s `library_m5`;
+  - with `rules.keep_outfit`, a garment or pair of shoes that is the same MakeHuman asset as the dancer's own takes the
+    dancer's own materials. Re-tinting the outfit from the stored spec reproduced fig 20's colours but not fig 16's or
+    fig 37's (and 37's shirt showed a logo the library's cleaned textures don't), so the class's colours are now
+    exactly its own.
+
+### Checks
+
+- **Joints:** 0.0 m against round 23 in every build (the main couple, which `m4_shots.setup` checks), with the pinned
+  committed rig copy as in part 1. `stage_cast` adds meshes and touches no rig.
+- **Bodies, by eye:** in the lineup (`review/m5_cast.jpg`: each lane now | proposed, the same pose), the five new people
+  stand in their bodies' outfits with no distortion at the neck, shoulders, waist, knees or hands.
+  - A teal band at follow4's waist in the shot stills is her jeans' waistband: it is there on fig 37 in part 1's renders
+    too.
+- **Joined hands:** in the shot stills the recast dancers' holds meet:
+  - follow4 (53) with Lead 1, both hands raised, in S6.3;
+  - lead4 (49) and follow4 in closed position, her hand on his back, in S2.2;
+  - follow4's hand in her lead's in S8.4.
+  The main couples are unchanged.
+- **Faces** (`review/m5_cast_faces.jpg`): front and 35° in the 2015 hall's light, at 85 mm from 1 m, the other dancers
+  hidden. They read as ordinary adults: a young woman, a young man, a woman around 40, a man in his forties, a woman in
+  her late fifties.
+  - 49's fringe covers one eye from the front, as the body's own bob did on fig 11.
+  - 48's MakeHuman short hair reads a little like a cap, as on the library's men.
+- **In view** (part 1's measure: head in frame, 60% of the width in, at least 60 px, at most 30% hidden, face showing):
+
+| camera | frames checked | a dark-skinned dancer clearly in view | who (frames clear) |
+|---|---|---|---|
+| S2.2 | 27 | 100% | lead5 (27), lead4 (13), follow4 (13) |
+| S6.3 | 21 | 76% | lead4 (14), follow0 (9), follow4 (5); none at 1492–1508, when they pass behind the main couple |
+| S8.4 | 33 | 97% | lead5 (25), lead4 (23), follow4 (11), follow0 (4); none at 1776 |
+| wide_entrance | 31 | 100% | lead1 (31), follow2 (29), follow1 (26), follow4 (17) |
+| balcony_28b | 31 | 100% | lead1 (31), follow2 (30), follow0 (26), follow4 (24), lead5 (20), lead4 (14) |
+
+- `review/m5_cast_views.jpg` marks them at each camera's best frame.
+- The S6.3 and S8.4 gaps are today's framing. The cameras are re-chosen at M5, and decisions 67's rule is checked then.
+
+### Commands
+
+```
+blender -b -t 4 --python blender/m5_people.py -- [--probe] [--only 48,...]   # MPFB: no --factory-startup; 539 s for the five
+M5_PIN=scratch blender -b --factory-startup -t 4 --python blender/m5_cast.py -- --what lineup        # 69 s
+M5_PIN=scratch blender -b --factory-startup -t 4 --python blender/m5_cast.py -- --what faces         # 84 s
+M5_PIN=scratch blender -b --factory-startup -t 4 --python blender/m5_cast.py -- --what views --cam <S2.2|S6.3|S8.4|wide_entrance|balcony_28b>  # 68-149 s
+.venv/bin/python -I scripts/m5/cast_check.py sheet
+.venv/bin/python -I scripts/m5/cast_check.py faces
+.venv/bin/python -I scripts/m5/cast_check.py views
+```
+
+- **Blender time:** about 45 minutes in all, including the probes and the two archived builds. At most two jobs at
+  once, 0.7–3.1 GB each. The GPU was idle, 118 GB disk free.
+- **Not archived:** two view jobs (S2.2, S6.3) were stopped mid-run when the people were rebuilt, and their partial
+  outputs were removed rather than archived. They were incomplete renders of a superseded build, and the commands above
+  regenerate them.
+
+### For `ai_changes`
+
+- No model touched anything. The new people are MakeHuman figures built in Blender, and the recast is a proposal for the
+  human.
+
+### Outputs
+
+- **Sheets:**
+  - `review/m5_cast.jpg`: now | proposed, each new person's age, race, skin, worst bone and hair; their own outfit;
+  - `review/m5_cast_views.jpg`;
+  - `review/m5_cast_faces.jpg`.
+- **The library:** `assets/figures/figures_m5.blend` (14 MB, git-ignored, in the manifest).
+- **Fit data:** `renders/m5/cast/people/{fit.json, sizes.json, library_specs.json}`.
+- **Renders:** `renders/m5/cast/{lineup, faces, <camera>/}`, `views.json`; logs in `renders/m5/logs/`.
+- **Config:** `config/m5_cast.json`, with:
+  - `new_people`;
+  - `library_m5`;
+  - `rules.keep_outfit`;
+  - the dancers' new rows;
+  - part 1's recast under `_part1`.
+- **Scripts:**
+  - `blender/m5_people.py` (new);
+  - `blender/m4_stage.py` (`stage_cast`: the new library, `keep_outfit`, `asset_key`);
+  - `blender/m5_cast.py` (`faces`);
+  - `scripts/m5/cast_check.py` (`faces`; the sheet's new captions).
+- **Archived:** `archive/m5/cast_part1/` (part 1's renders), `archive/m5/people_v1/`, `archive/m5/people_v2/`.
+
+### Open questions (M5 casting, part 2)
+
+8. **Lanes 1 and 5** are the two other dark-skinned leads. Lane 1 is the Follow's partner from S6.1 to S10 (Partner 3,
+   "sponsored", who leans to her ear in S7.2). Lane 0 (Partner 4) instead would keep Partner 3 white. Either way
+   Partners 3–5 stay mixed. Keep lanes 1 and 5?
+9. **Seven of 14** (four follows): the brief's top end. Drop follow0 or follow4 back to the original for 6?
+10. **Through the transfer, or as the class's own figures:** the transfer at 1.4–2.2% needs nothing else. Making them the
+    rig's own figures would mean `config/dance.json`'s cast and a re-solve of the cached footwork, after the rig agent's
+    round. Keep the transfer?
+11. **Hair:**
+    - MakeHuman's hair assets are few (short01–04, afro01, bob01/02, long01, ponytail01, braid01). 50 and 51 share
+      afro01, and 21 and 9 already share braid01.
+    - Bob02 rendered silver at 0.45, as on fig 27.
+    - The class's hair reads as CG at close range, the new people's as much as the library's.
+    Acceptable for the stand-ins route (b) restyles, or worth a hair pass at M5?
+12. **The faces sheet is Blender's.** Route (b) restyles every face in the take, so the people seen on screen are the
+    model's, steered by these. The skin check (decisions 50) watches that their tone holds.
+
+#### Lead agent's review
+
+- **Looked at:** the three sheets, and my own crops of the five new people from the lineup renders at 4x.
+- **Bodies:** no distortion. The black shape in lead1's and lead5's hands is the inside of the shirt's cuff. The old
+  figures 20 and 16 show it too, so it isn't the transfer.
+- **Tone:** measured on the lineup renders (upper body, skin-coloured pixels, a rough mask):
+  - the new people: L* 58–61;
+  - the class's two dark-skinned follows (21 and 9): L* 55–59;
+  - the light-skinned dancers they replace: L* 76–80.
+  So the new people are as dark as the library's own dark-skinned people in the same light. In the hall's light (the
+  faces sheet) they read clearly dark-skinned.
+- **Fit:** the worst-bone numbers match `renders/m5/cast/people/fit.json`. Fig 51's is 1.95%; the draft called it both
+  1.9% and 2.0%, now 1.9% in both places.
+- **Code:** `stage_cast`'s change adds meshes and swaps materials on garments that are the same asset; it moves no rig.
+- **Open questions** (decisions 70):
+  - 8: lanes 1 and 5 kept.
+    - The ear beats (S2.5, S4.7, S6.9, S7.2, S11.8) are spread over Lead 1 and Lead 2 (white), Partner 3 (dark) and
+      the montage, so they don't line up with one look.
+    - Partner 4 stays white, so S7.3's "Brother's got a cardboard box" isn't put on the one dark-skinned man walking
+      out.
+  - 9: seven of 14 kept.
+  - 10: the transfer kept.
+  - 11: the hair is accepted for the stand-ins.
+  - 12: the skin check stands.
+- **Taken** as the working cast for M5. The human sees it with the sheets now and in the animatic, and can overrule.

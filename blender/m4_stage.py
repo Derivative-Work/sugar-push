@@ -255,16 +255,32 @@ def stage_clones(st, follow_face="lead"):
     return done
 
 
+def asset_key(o):
+    """A library or MPFB mesh's asset name (its object name after "Human.", up to the next dot): body, a garment, shoes,
+    hair."""
+    return o.name.split("Human.", 1)[-1].split(".")[0]
+
+
 def stage_cast(fl, cast, hidden=()):
-    """M5 casting (config/m5_cast.json, decisions 68): each class dancer with a donor in cast["dancers"] wears the
-    donor's look (body with face and skin, hair, eyes, brows, lashes, clothes, shoes) on its own rig, by the clones'
+    """M5 casting (config/m5_cast.json, decisions 68-69): each class dancer with a donor in cast["dancers"] wears the
+    donor's look (a library figure, or from 48 up one of M5's new people in cast["library_m5"]) (body with face and skin, hair, eyes, brows, lashes, clothes, shoes) on its own rig, by the clones'
     transfer: the donor's rest shape carried to the dancer's skeleton with each bone's length matched, so the pose,
     the joints and the dance stay the dancer's own. The dancer's own meshes are hidden. Returns {dancer: [donor,
     bones, the worst bone's length ratio]}."""
     rows = {k: v for k, v in cast["dancers"].items() if v.get("donor") is not None}
     if not rows:
         return {}
-    lib = DB.link_people(sorted({v["donor"] for v in rows.values()}))
+    figs = sorted({v["donor"] for v in rows.values()})
+    lib = DB.link_people([f for f in figs if f < 48]) if any(f < 48 for f in figs) else {}
+    new = [f for f in figs if f >= 48]          # M5's new people (blender/m5_people.py), in their own library file
+    if new:
+        want = {f"fig_{p:02d}_stand" for p in new}
+        with bpy.data.libraries.load(str(ROOT / cast["library_m5"]), link=True) as (src, dst):
+            dst.collections = [c for c in src.collections if c in want]
+        for c in dst.collections:
+            lib[int(c.name.split("_")[1])] = c
+        if set(new) - set(lib):
+            raise RuntimeError(f"new people {sorted(set(new) - set(lib))} aren't in {cast['library_m5']}")
     t0 = time.time()
     done = {}
     for name, row in rows.items():
@@ -276,17 +292,28 @@ def stage_cast(fl, cast, hidden=()):
         miss = [n for n in names if n not in d.rig.data.bones]
         if miss:
             raise RuntimeError(f"{name}: the donor's bones {miss[:5]} aren't on the dancer's rig")
+        own = {}
         for o in list(d.coll.objects):
             if o.type == "MESH":
+                own.setdefault(asset_key(o), o)
                 o.hide_render = True
                 o.hide_viewport = True
         T = bone_maps(rig_d, d.rig, names)
         ratios = [d.rig.data.bones[n].length / max(rig_d.data.bones[n].length, 1e-6) for n in names]
+        kept = []
         for o in meshes:
             co = lbs(rest_coords(o, rig_d), weights(o, names), T)
-            place_mesh(o, co, d.rig, d.coll, f"cast_{name}_{o.name}")
+            ob = place_mesh(o, co, d.rig, d.coll, f"cast_{name}_{o.name}")
+            # the class keeps its look (decisions 69): a garment the dancer already wears (the same MakeHuman asset)
+            # takes the dancer's own materials, its colours exactly
+            src = own.get(asset_key(o))
+            if cast.get("rules", {}).get("keep_outfit") and src is not None and (is_clothes(o) or "shoes" in o.name.lower()) \
+                    and len(src.data.materials) == len(ob.data.materials):
+                for i, m in enumerate(src.data.materials):
+                    ob.data.materials[i] = m
+                kept.append(asset_key(o))
         worst = max(ratios, key=lambda r: abs(r - 1))
-        done[name] = [row["donor"], len(names), round(worst, 3)]
+        done[name] = [row["donor"], len(names), round(worst, 3)] + ([sorted(kept)] if kept else [])
     print(f"M4STAGE cast: {len(done)} dancers in {time.time() - t0:.1f} s: {done}", flush=True)
     return done
 

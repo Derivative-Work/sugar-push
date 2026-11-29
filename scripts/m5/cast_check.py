@@ -13,7 +13,8 @@ Jobs:
   -> renders/m5/cast/<camera>/marked.jpg, review/m5_cast_views.jpg (the five, one sheet).
 - sheet: the casting sheet, each lane's lead and follow as now and as proposed (renders/m5/cast/lineup, the same
   frame and pose), with the figure numbers, the donor, the partner and the skin -> review/m5_cast.jpg.
-Usage: .venv/bin/python -I scripts/m5/cast_check.py views|sheet
+- faces (part 2): the new people's faces close in the 2015 hall's light -> review/m5_cast_faces.jpg.
+Usage: .venv/bin/python -I scripts/m5/cast_check.py views|sheet|faces
 """
 import argparse
 import json
@@ -27,6 +28,8 @@ CAST = json.loads((ROOT / "config" / "m5_cast.json").read_text())
 OUT = ROOT / "renders" / "m5" / "cast"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 CAMS = ["S2.2", "S6.3", "S8.4", "wide_entrance", "balcony_28b"]
+_FIT = OUT / "people" / "fit.json"
+FIT = json.loads(_FIT.read_text()) if _FIT.exists() else {}
 MIN_H, MAX_OCC, MIN_SKIN, MIN_FACE = 60, 0.3, 60, 8
 
 
@@ -153,13 +156,13 @@ def job_sheet(a):
     tw, th = 170, 306
     lanes = sorted({r["lane"] for r in CAST["dancers"].values() if "lane" in r})
     blocks = [(f"lead{i}", f"follow{i}") for i in lanes] + [("instructor", None)]
-    bw, bh = 4 * tw + 30, 56 + th + 52
+    bw, bh = 4 * tw + 30, 56 + th + 84
     head = 40
     cols = 2
     sh = Image.new("RGB", (cols * bw, head + ((len(blocks) + cols - 1) // cols) * bh), (18, 18, 18))
     d = ImageDraw.Draw(sh)
     C = CAST["counts"]
-    d.text((8, 8), f"M5 casting, part 1 (proposal): now | as proposed, frame {info['frame']}, the same pose (bodies and dance "
+    d.text((8, 8), f"M5 casting, part 2 (proposal): now | as proposed, frame {info['frame']}, the same pose (bodies and dance "
                    f"unchanged). Dark-skinned: {C['dark_now']} of 14 now, {C['dark_proposed']} proposed ({C['dark_leads']} "
                    f"leads, {C['dark_follows']} follows)", fill=(255, 225, 120), font=f1)
     for b, pair in enumerate(blocks):
@@ -178,24 +181,63 @@ def job_sheet(a):
                 x = x0 + (2 * c + k) * tw + (14 if c else 0)
                 sh.paste(Image.open(src).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y0 + 50))
                 if which == "now":
-                    t1, t2 = f"now: fig {R['fig']}", f"{R['skin_now']}"
+                    t = [f"now: fig {R['fig']}", R["skin_now"]]
+                elif changed and R.get("new_person"):
+                    NPp = CAST["new_people"][str(R["donor"])]
+                    fi = FIT.get(str(R["donor"]), {})
+                    t = [f"new fig {R['donor']}, {NPp['years']} y", f"{NPp['race']}, {R['skin']}",
+                         f"worst {(fi.get('dev', 0)) * 100:.1f}% {fi.get('worst', '?').split(':')[-1]}",
+                         f"hair {NPp['hair']}; own outfit"]
                 elif changed:
-                    t1, t2 = f"dressed as fig {R['donor']}", f"{R['skin']}, {R['fit']['dev'] * 100:.1f}% {R['fit']['worst']}"
+                    t = [f"dressed as fig {R['donor']}", f"{R['skin']}, {R['fit']['dev'] * 100:.1f}% {R['fit']['worst']}"]
                 else:
-                    t1, t2 = "unchanged", R["skin"]
+                    t = ["unchanged", R["skin"]]
                 col = (120, 255, 160) if changed else (230, 230, 230)
-                d.text((x + 4, y0 + 52 + th), t1, fill=col, font=f2)
-                d.text((x + 4, y0 + 68 + th), t2, fill=col, font=f2)
+                for j, line in enumerate(t):
+                    d.text((x + 4, y0 + 52 + th + 16 * j), line, fill=col, font=f2)
     p = ROOT / "review" / "m5_cast.jpg"
     sh.save(p, quality=88)
     print("->", p.relative_to(ROOT), sh.size, f"{p.stat().st_size / 1e6:.2f} MB")
 
 
+def job_faces(a):
+    """The new people's faces close in the 2015 hall's light (renders/m5/cast/faces, blender/m5_cast.py --what faces),
+    front and 35 degrees, each with who they are -> review/m5_cast_faces.jpg."""
+    from PIL import Image, ImageDraw, ImageFont
+    f1 = ImageFont.truetype(FONT, 17)
+    f2 = ImageFont.truetype(FONT, 14)
+    F = OUT / "faces"
+    new = [(n, r) for n, r in CAST["dancers"].items() if r.get("new_person")]
+    new.sort(key=lambda nr: CAST["new_people"][str(nr[1]["donor"])]["years"])
+    T_ = 340
+    sh = Image.new("RGB", (2 * T_ + 470, 36 + len(new) * (T_ + 10)), (16, 16, 16))
+    d = ImageDraw.Draw(sh)
+    d.text((8, 8), "M5 casting, part 2: the new people (MakeHuman's generic faces), close, in the 2015 hall's light; "
+                   "front and 35 degrees", fill=(255, 225, 120), font=f1)
+    for i, (n, R) in enumerate(new):
+        y = 36 + i * (T_ + 10)
+        for j, ang in enumerate((0, 35)):
+            p = F / f"{n}_{ang}.png"
+            if p.exists():
+                sh.paste(Image.open(p).convert("RGB").resize((T_, T_), Image.LANCZOS), (j * T_, y))
+        NPp = CAST["new_people"][str(R["donor"])]
+        fi = FIT.get(str(R["donor"]), {})
+        lines = [f"fig {R['donor']} (new), on {n}'s body (fig {R['fig']})", R.get("partner", "")[:48],
+                 f"{NPp['years']} years (age macro {NPp['age']})", f"{NPp['race']} ({NPp['skin']})",
+                 f"hair {NPp['hair']}, value {NPp['hair_val']}", "the body's own outfit and tint",
+                 f"bones: worst {fi.get('dev', 0) * 100:.1f}% ({fi.get('worst', '?').split(':')[-1]})"]
+        for j, t in enumerate(lines):
+            d.text((2 * T_ + 12, y + 8 + 22 * j), t, fill=(235, 235, 235) if j else (120, 255, 160), font=f2 if j else f1)
+    p = ROOT / "review" / "m5_cast_faces.jpg"
+    sh.save(p, quality=90)
+    print("->", p.relative_to(ROOT), sh.size, f"{p.stat().st_size / 1e6:.2f} MB")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("job", choices=["views", "sheet"])
+    ap.add_argument("job", choices=["views", "sheet", "faces"])
     a = ap.parse_args()
-    {"views": job_views, "sheet": job_sheet}[a.job](a)
+    {"views": job_views, "sheet": job_sheet, "faces": job_faces}[a.job](a)
 
 
 if __name__ == "__main__":

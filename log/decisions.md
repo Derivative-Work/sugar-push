@@ -1554,3 +1554,23 @@ Production log 61.
   - 3: the partners stay provisional until the sequence plan;
   - 4: a new figure rather than fig 41;
   - 7: the M5 crowd's pool leaves out the class's people and the swapped-in scale people.
+
+## 70. 2026-11-28 — The class's working cast: five new people, 7 of 14 dark-skinned (agent, from production log 62; for M5)
+
+Production log 62.
+- **Taken as M5's working cast:** figs 48–51 and 53, through the dressing transfer (`config/m5_cast.json`). The human
+  can overrule from the sheets now, or at the animatic.
+- **Lanes 1 and 5 lead, with lane 4's woman** (question 8).
+  - Lane 1 is Partner 3, the Follow's partner from S6.1 to S10.
+  - The ear beats (S2.5, S4.7, S6.9, S7.2, S11.8) fall on Lead 1 and Lead 2 (white), Partner 3 (dark) and the
+    montage. That spreads them, so the sinister intimacy isn't tied to one look.
+  - Partner 4 stays white: S7.3's "Brother's got a cardboard box" isn't put on the one dark-skinned man walking out.
+  - The partners are provisional. When the sequence plan assigns them, it checks that the ear beats stay spread.
+- **Seven of 14** (question 9).
+- **The transfer, not the class's own figures** (question 10). It fits within 2.2%. Revisit only if the whole-song
+  rig's contact checks need it.
+- **Hair** (question 11): MakeHuman's few assets are accepted for the stand-ins. Route (b) restyles them. A hair pass
+  only if the animatic shows a problem.
+- **The skin check stands** for what route (b) puts on screen (question 12).
+- **The S6.3 and S8.4 gaps** (76% and 97% of frames with a dark-skinned dancer in view) are today's cameras. M5's
+  cameras are checked against decisions 67's rule.

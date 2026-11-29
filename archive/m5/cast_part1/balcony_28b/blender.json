@@ -1,0 +1,45 @@
+{
+ "camera": "balcony_28b",
+ "frames": [
+  1696,
+  1816
+ ],
+ "cast": {
+  "lead0": [
+   22,
+   52,
+   1.074
+  ],
+  "lead2": [
+   30,
+   52,
+   0.933
+  ],
+  "lead3": [
+   40,
+   52,
+   0.932
+  ],
+  "lead4": [
+   47,
+   52,
+   0.939
+  ]
+ },
+ "hidden": [],
+ "finals": 16,
+ "final_s": 71.9,
+ "skin": {
+  "people": 22,
+  "slots": 52,
+  "linked_objects_left": 180,
+  "frames": 31
+ },
+ "skin_dark": {
+  "people": 22,
+  "slots": 52,
+  "linked_objects_left": 180,
+  "frames": 31
+ },
+ "ids_s": 17.0
+}

@@ -1,0 +1,72 @@
+{
+ "48": {
+  "height": 1.8939,
+  "LeftUpLeg": 0.4646,
+  "LeftLeg": 0.4632,
+  "LeftArm": 0.2748,
+  "LeftForeArm": 0.273,
+  "Spine": 0.1089,
+  "Spine1": 0.1403,
+  "Spine2": 0.2256,
+  "Neck": 0.0544,
+  "shoulders": 0.3876,
+  "hips": 0.2303,
+  "sex": "M"
+ },
+ "50": {
+  "height": 1.6762,
+  "LeftUpLeg": 0.3679,
+  "LeftLeg": 0.4386,
+  "LeftArm": 0.2352,
+  "LeftForeArm": 0.2322,
+  "Spine": 0.0963,
+  "Spine1": 0.1293,
+  "Spine2": 0.2131,
+  "Neck": 0.0465,
+  "shoulders": 0.356,
+  "hips": 0.2224,
+  "sex": "M"
+ },
+ "49": {
+  "height": 1.791,
+  "LeftUpLeg": 0.4467,
+  "LeftLeg": 0.4128,
+  "LeftArm": 0.2659,
+  "LeftForeArm": 0.2379,
+  "Spine": 0.1196,
+  "Spine1": 0.1239,
+  "Spine2": 0.1592,
+  "Neck": 0.0669,
+  "shoulders": 0.332,
+  "hips": 0.2067,
+  "sex": "F"
+ },
+ "51": {
+  "height": 1.6006,
+  "LeftUpLeg": 0.3692,
+  "LeftLeg": 0.3795,
+  "LeftArm": 0.2299,
+  "LeftForeArm": 0.2124,
+  "Spine": 0.1029,
+  "Spine1": 0.1165,
+  "Spine2": 0.1436,
+  "Neck": 0.0624,
+  "shoulders": 0.3069,
+  "hips": 0.1925,
+  "sex": "F"
+ },
+ "53": {
+  "height": 1.6099,
+  "LeftUpLeg": 0.3719,
+  "LeftLeg": 0.3774,
+  "LeftArm": 0.2281,
+  "LeftForeArm": 0.2137,
+  "Spine": 0.106,
+  "Spine1": 0.1128,
+  "Spine2": 0.1432,
+  "Neck": 0.0624,
+  "shoulders": 0.3079,
+  "hips": 0.1964,
+  "sex": "F"
+ }
+}

@@ -14,7 +14,8 @@
 The rig: another agent is running the dance's next round on blender/dance_steps.py, uncommitted. M5_PIN names a folder
 holding the committed copy (scratch/dance_steps.py: its ROOT, parents[1], is the repo); it is imported first, so this
 builds round 23 as committed and the footwork comes from its cache (the cache key is the file's bytes).
-Usage: M5_PIN=scratch blender -b --factory-startup --python blender/m5_cast.py -- --what lineup|views
+- faces (part 2): the new people's faces close in the 2015 hall's light (faces()) -> renders/m5/cast/faces/.
+Usage: M5_PIN=scratch blender -b --factory-startup --python blender/m5_cast.py -- --what lineup|views|faces
        [--cam S2.2|S6.3|S8.4|wide_entrance|balcony_28b] [--frame 521]
 """
 import argparse
@@ -150,6 +151,56 @@ def lineup(a):
     print("M5CAST lineup", json.dumps(info["cast"]), info["render_s"], "s", flush=True)
 
 
+def faces(a):
+    """The new people's faces close, under the ballroom's 2015 light: S2.2's build (the hall lit as the shots have
+    it), the class recast, the other dancers hidden for each portrait, each new person's head from the front and from
+    35 degrees to their left, 85 mm at 1.0 m,
+    the ballroom's look (the year's exposure, bloom), no blur -> renders/m5/cast/faces/<dancer>_<angle>.png."""
+    st = MS.setup("S2.2")
+    sc = bpy.context.scene
+    fl = st["info"]["floor"]
+    for name in st["hidden"]:
+        coll = bpy.data.collections[st["info"]["people"][name]["collection"]]
+        coll.hide_render = False
+        for o in coll.objects:
+            if o.type == "MESH":
+                o.hide_render = False
+    done = STG.stage_cast(fl, CAST)
+    new = [n for n, r in CAST["dancers"].items() if r.get("new_person")]
+    cd = bpy.data.cameras.new("m5_face_cam")
+    cd.lens = 85
+    cd.sensor_width = 36
+    cam = bpy.data.objects.new("m5_face_cam", cd)
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    BR.K.render_settings((512, 512), 64, BR.YEAR["exposure"])
+    BR.K.bloom(**BR.CFG["look"]["bloom"])
+    sc.render.use_motion_blur = False
+    od = OUT / "faces"
+    od.mkdir(parents=True, exist_ok=True)
+    rep = {}
+    for f in (a.frame,):
+        sc.frame_set(f)
+        for name in new:
+            d = fl.dancers[name]
+            hb = next(b for b in d.rig.pose.bones if b.name.split(":")[-1] == "Head")
+            head = d.rig.matrix_world @ ((hb.head + hb.tail) / 2)
+            L, R = bone_world(d.rig, "LeftArm"), bone_world(d.rig, "RightArm")
+            right = Vector((R.x - L.x, R.y - L.y, 0.0)).normalized()
+            fwd = Vector((0, 0, 1)).cross(right).normalized()
+            for n2, d2 in fl.dancers.items():           # the others hidden: nobody between the camera and the face
+                d2.coll.hide_render = n2 != name
+            for ang in (0, 35):
+                rot = fwd.copy()
+                rot.rotate(__import__("mathutils").Matrix.Rotation(math.radians(ang), 3, "Z"))
+                aim(cam, head + 1.0 * rot + Vector((0, 0, 0.02)), head)
+                sc.render.filepath = str(od / f"{name}_{ang}.png")
+                bpy.ops.render.render(write_still=True)
+            rep[name] = {"frame": f, "head": [round(v, 3) for v in head]}
+    (od / "faces.json").write_text(json.dumps({"cast": done, "faces": rep}, indent=1))
+    print("M5CAST faces", json.dumps(rep), flush=True)
+
+
 def ballroom_floor():
     """The 2015 hall with its scale people (m5_cast.json's swaps) and the class over the packed floor's span (the span
     the S1.2 takes used: crowd.bars), as blender/m4_crowd_take.py builds it before its crowd."""
@@ -223,12 +274,12 @@ def views(a):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--what", required=True, choices=["lineup", "views"])
+    ap.add_argument("--what", required=True, choices=["lineup", "views", "faces"])
     ap.add_argument("--cam", default="S2.2")
     ap.add_argument("--frame", type=int, default=521)
     ap.add_argument("--samples", type=int, default=32)
     a = ap.parse_args(argv)
-    {"lineup": lineup, "views": views}[a.what](a)
+    {"lineup": lineup, "views": views, "faces": faces}[a.what](a)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,48 @@
+{
+ "camera": "S8.4",
+ "frames": [
+  1676,
+  1804
+ ],
+ "cast": {
+  "lead0": [
+   22,
+   52,
+   1.074
+  ],
+  "lead2": [
+   30,
+   52,
+   0.933
+  ],
+  "lead3": [
+   40,
+   52,
+   0.932
+  ],
+  "lead4": [
+   47,
+   52,
+   0.939
+  ]
+ },
+ "hidden": [
+  "lead1",
+  "follow2"
+ ],
+ "finals": 17,
+ "final_s": 79.2,
+ "skin": {
+  "people": 15,
+  "slots": 38,
+  "linked_objects_left": 130,
+  "frames": 33
+ },
+ "skin_dark": {
+  "people": 15,
+  "slots": 38,
+  "linked_objects_left": 130,
+  "frames": 33
+ },
+ "ids_s": 21.0
+}
