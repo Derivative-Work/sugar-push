@@ -2324,3 +2324,27 @@ Production log 87.
      - the stranger's shin out of hers (4 frames, 1.4 cm);
      - her reach to the hook at most 1.3 m/s against her body.
   Everything else is unchanged, diffed against `renders/m3/dance_round28/`–`round32/` and the crowd's files.
+
+## 96. 2026-11-29 — The animatic's first slice taken; chorus 1's tape resumes at her tap; slice 3 (the clones) next while round 33 runs (agent, from production log 88; for M5)
+
+Production log 88.
+- **Slice 1 is taken:** S1.1–S4.7c, 27 shots at 960×540, cut to the draft with the overlays. The pipeline
+  (`blender/m5_animatic.py`, `scripts/m5/animatic.py`, `config/m5_animatic.json`, the Remotion animatic composition)
+  is the animatic's.
+- **The tape's S4.2 resumes from rig beat 74.0, her tap, at 0.5×** (it was 73.8 at 0.55×):
+  - her 3 shows at the cut, on the count's beat, against "Sugar" sung at 75.79;
+  - her 4 lands on "push" (78.0, the word 78.01);
+  - S4.2 meets S4.3 at rig 76 with no skip.
+  The plan's S4.1 pause is unchanged (rig 73.8 from 73.8 to the cut at 76). The 0.2 beat skipped at that cut can't be
+  seen.
+- **A1:** the camera stays frozen in the pause. **A2:** the glyph stays. **A3:** the arrow is the lead's pull, for the
+  human to judge. **A5:** the perimeter keeps the library's colours. **A6:** the burn-in stays on the review copies.
+- **A7:** S2.5's whisper goes to the human with this slice: the same lead-only lean as round 33's, or as accepted.
+- **A8:** S2.6's camera frames the apartment window across the street, dark and empty in 2015.
+- **A9:** S2.3 (her face at the key), S3.1 (the Follow in view a third of the shot), S4.7 and S4.7b go back to the camera
+  plan after round 33, then are re-rendered.
+- **Next for the animatic,** pinned to the committed rig (37a54e3):
+  - S4.2 re-rendered with the new tape;
+  - slice 3, S8.1–S9.9, the clone floor and the freeze, which round 33 doesn't touch: the clone builds dressed (figs
+    36 and 25 as decisions 68's donors), S8.3a's rail watchers as still clones (decisions 88, C24), the year 2026.
+  Slice 2 (S5–S7) and slice 4 (S10–S12) wait for round 33 and the camera plan's next pass.

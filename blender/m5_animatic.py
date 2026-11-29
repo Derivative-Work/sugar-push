@@ -1,0 +1,694 @@
+"""M5 stage 3, the Blender animatic (config/m5_animatic.json; decisions 68 stage 3): one shot camera-real at 540p, no
+generation. Driven by scripts/m5/animatic.py.
+
+The rig is pinned first: dance.py and dance_steps.py (and config/dance.json) are imported from the accepted commit's copy
+in scratch/m5_animatic/pinroot (scripts/m5/animatic.py pin), so round 32's edits to the working copies don't reach the
+animatic, and the footwork caches are the committed round's.
+
+--what poses --window <w> --groups <g,...>: the crowd's poses over one span window (config spans), by
+  blender/m5_crowd_poses.py's run (the rig's own crowd solve, read-only), into renders/m5/animatic/poses/<w>_g<g>.npz/json;
+  the windows are the class's accepted spans, so the poses match renders/m5/crowd_solved/<span> (reported, vs_rig_export).
+--what shot --shot <id>: the shot as the camera plan has it (config/m5_cameras.json, renders/m5/cameras/<shot>/):
+  - the hall for the shot's year (blender/ballroom.py build(), state "lit", the scale people as M5 swaps them,
+    config/m5_cast.json scale_people), in M4/M5's camera-real look (config/m4_look.json crowd.probe_c.look: the fill down
+    and the practicals up, the year's exposure + 0.3, bloom; the wides' haze, the year's elsewhere; motion blur at 0.5;
+    depth of field on the favoured dancer's head per frame);
+  - the class solved from its accepted span's start past the shot (blender/dance.py add_dancers, the cached footwork),
+    dressed as M5 casts it (blender/m4_stage.py stage_cast, config/m5_cast.json), the shot's hidden dancers left out;
+    before the rig's first frame (322) the class holds its start pose;
+  - the crowd dressed on its solved motion (blender/m5_crowd_dress.py's solve rigs, dressing and retarget, the cast
+    config/m5_crowd_cast.json), the shot's hidden and cleared crowd dancers left out, and those never in frame culled;
+    the outfits' tint cycle advanced over every crowd dancer in name order, so each wears the same colours in every
+    shot;
+  - the 2015 perimeter people (decisions 91 K11; config/m4_look.json crowd.perimeter, A2's placement,
+    blender/m4_crowd.py perimeter, its own seed), apart from their floor copies;
+  - the camera from camera.npz (matrix for matrix, its lens and sensor), the rig's time per frame from its rig_frames
+    (chorus 1's tape: the pause, the slowed resume, the four beats behind; decisions 76); a paper shot's stand-in
+    camera, marked PLACEHOLDER.
+  Renders renders/m5/animatic/<shot>/frames/<song frame>.png (a frame repeated in the tape's pause is rendered once and
+  copied) and <shot>/shot.json: the time map, the camera against camera.npz at three frames, who's in, hidden, cleared
+  and culled, the figures in the scene, the dark-skinned dancers in frame, timings. --test renders the middle frame
+  only (and times it); --frames a-b a range.
+Usage: blender -b --factory-startup -t 4 --python blender/m5_animatic.py -- --what shot --shot S2.2 [--test]
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+AN = json.loads((ROOT / "config" / "m5_animatic.json").read_text())
+PIN = ROOT / AN["rig_pin"]["dir"]
+if not (PIN / "blender" / "dance.py").exists():
+    raise SystemExit(f"no rig pin at {PIN}: run scripts/m5/animatic.py pin")
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(PIN / "blender"))
+import dance_steps as DS  # noqa: E402  (pinned)
+import dance as D  # noqa: E402  (pinned)
+assert Path(DS.__file__).parent == PIN / "blender" and Path(D.__file__).parent == PIN / "blender", (DS.__file__, D.__file__)
+print("M5ANIM pinned", D.__file__, DS.__file__, flush=True)
+
+import bpy  # noqa: E402
+import numpy as np  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+
+OUT = ROOT / AN["out"]
+CAMS = json.loads((ROOT / "config" / "m5_cameras.json").read_text())
+SHOT_T = json.loads((ROOT / "timing" / "shot_times.json").read_text())["shots"]
+FPS = AN["fps"]
+
+
+def load_dress():
+    sys.path.insert(0, str(ROOT / "scripts" / "m4"))
+    import m5_crowd_dress as MCD
+    return MCD
+
+
+# ---------------------------------------------------------------- poses
+
+def do_poses(a):
+    import m5_crowd_poses as MCP
+    MCP.OUT = OUT / "poses"
+    w = AN["spans"][a.window]
+    b0, b1 = w["beats"]
+    for g in [int(x) for x in a.groups.split(",")]:
+        MCP.run(b0, b1, g, a.window)
+
+
+# ---------------------------------------------------------------- the shot
+
+def window_of(fr):
+    for k, v in AN["spans"].items():
+        if k.startswith("_"):
+            continue
+        if v["frames"][0] <= fr <= v["frames"][1]:
+            return k
+    raise SystemExit(f"no span window holds frame {fr}")
+
+
+def beat_bar(b):
+    b = int(b)
+    return f"{b // 4 + 1}.{b % 4 + 1}"
+
+
+def time_map(sid, C):
+    """[(song frame, scene time, camera matrix 4x4, frozen)] for the shot's edit frames, and the camera data."""
+    paper = C["status"] == "paper"
+    st = SHOT_T[sid]
+    if C.get("_override"):
+        # a stand-in camera the decisions name for the animatic (config camera_override): static, from its loc and target
+        ov = C["_override"]
+        f0, f1 = C["frames"]
+        loc, tgt = Vector(ov["loc"]), Vector(ov["target"])
+        q = (tgt - loc).to_track_quat("-Z", "Y")
+        M = (Matrix.Translation(loc) @ q.to_matrix().to_4x4())
+        cam = {"lens": float(ov["lens"]), "sensor_width": 36.0, "npz": None}
+        mats = {f: np.array(M) for f in range(f0, f1 + 1)}
+        rig = {f: float(f) for f in range(f0, f1 + 1)}
+    elif paper:
+        f0, f1 = st["start_frame"], st["end_frame"] - 1
+        sc_ = C["stand_in_camera"]
+        loc, tgt = Vector(sc_["loc"]), Vector(sc_["target"])
+        q = (tgt - loc).to_track_quat("-Z", "Y")
+        M = (Matrix.Translation(loc) @ q.to_matrix().to_4x4())
+        cam = {"lens": float(sc_["lens"]), "sensor_width": 36.0, "npz": None}
+        mats = {f: np.array(M) for f in range(f0, f1 + 1)}
+        rig = {f: float(f) for f in range(f0, f1 + 1)}
+    else:
+        f0, f1 = C["frames"]
+        Z = np.load(ROOT / C["path"])
+        fr = [int(x) for x in Z["frames"]]
+        cam = {"lens": float(Z["lens"]), "sensor_width": float(Z["sensor_width"]), "npz": Z}
+        mats = {f: Z["matrix_world"][fr.index(f)] for f in range(f0, f1 + 1)}
+        rig = {f: float(Z["rig_frames"][fr.index(f)]) for f in range(f0, f1 + 1)}
+    cs = AN["class_start_frame"]
+    rows = []
+    P = AN["tape"]["pause"]
+    frozen_at = None
+    for f in range(f0, f1 + 1):
+        r = rig[f]
+        t = float(f) if (f < cs and abs(r - cs) < 1e-6) else r
+        M = mats[f]
+        frozen = False
+        if sid == P["shot"] and rows and abs(rows[-1][1] - t) < 1e-6:
+            # the tape's pause: the whole frame frozen at its first paused frame, the camera too
+            if frozen_at is None:
+                frozen_at = rows[-1][2]
+                rows[-1] = (rows[-1][0], rows[-1][1], frozen_at, True)
+            M = frozen_at
+            frozen = True
+        rows.append((f, t, M, frozen))
+    return rows, cam, (f0, f1)
+
+
+def project(M, lens, sw, size, P):
+    """World points P (N,3) through a camera (matrix_world M, lens, sensor width, horizontal fit) -> (N,2) pixels
+    (x right, y down) and in-front flags."""
+    Mi = np.linalg.inv(np.asarray(M))
+    Q = (np.c_[P, np.ones(len(P))] @ Mi.T)[:, :3]
+    z = -Q[:, 2]
+    W, H = size
+    s = lens / (sw / 2.0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = Q[:, 0] / z * s
+        y = Q[:, 1] / z * s * (W / H)
+    px = np.c_[(x + 1) / 2 * W, (1 - y) / 2 * H]
+    return px, z > 0.05
+
+
+def in_frame(M, cam, size, P, margin):
+    px, front = project(M, cam["lens"], cam["sensor_width"], size, P)
+    W, H = size
+    mx, my = W * margin, H * margin
+    ok = front & (px[:, 0] >= -mx) & (px[:, 0] <= W + mx) & (px[:, 1] >= -my) & (px[:, 1] <= H + my)
+    return ok
+
+
+def scale_people():
+    M5CAST = json.loads((ROOT / "config" / "m5_cast.json").read_text())
+    import ballroom as BR
+    sw = M5CAST["scale_people"]
+    for p in BR.CFG["people"]["list"]:
+        if p["name"] in sw:
+            p["who"] = sw[p["name"]]["new"]
+    BR.CFG["people"]["apartment_who"] = sw["apartment"]["new"]
+    return M5CAST
+
+
+def look(BR, L, wide, samples):
+    for o in bpy.data.objects:
+        if o.type != "LIGHT" or o.library is not None:
+            continue
+        for part, g in L["lights"].items():
+            if part in o.name:
+                o.data.energy = o.data.energy * g
+                break
+    haze = BR.OBJ.get("haze")
+    dens = AN["look"]["haze_wide"] if wide else BR.YEAR["haze"]
+    if haze is not None:
+        haze.hide_render = not dens
+        for nd in haze.active_material.node_tree.nodes:
+            if nd.type == "PRINCIPLED_VOLUME":
+                nd.inputs["Density"].default_value = dens
+    sc = bpy.context.scene
+    BR.K.render_settings(tuple(AN["size"]), samples, BR.YEAR["exposure"] + L["exposure"])
+    sc.eevee.shadow_pool_size = AN["look"]["shadow_pool"]
+    BR.K.bloom(**L["bloom"])
+    sc.render.image_settings.color_mode = "RGB"
+    sc.render.image_settings.color_depth = "8"
+    sc.render.use_motion_blur = AN["look"]["motion_blur"]
+    sc.render.motion_blur_shutter = AN["look"]["shutter"]
+    return dens
+
+
+def gpu_wait(log):
+    """Wait while another Blender (not this process's family) renders on the GPU (nvidia-smi's process list)."""
+    me = {os.getpid(), os.getppid()}
+    mine_dir = OUT / "logs" / "pids"
+    waited = 0
+    while True:
+        try:
+            out = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,process_name", "--format=csv,noheader"],
+                                 capture_output=True, text=True, timeout=20).stdout
+            out2 = subprocess.run(["nvidia-smi"], capture_output=True, text=True, timeout=20).stdout
+        except Exception:
+            return waited
+        mine = {int(p.stem) for p in mine_dir.glob("*.pid")} if mine_dir.exists() else set()
+        pids = set()
+        for line in (out + "\n" + out2).splitlines():
+            if "blender" not in line.lower():
+                continue
+            for tok in line.replace(",", " ").split():
+                if tok.isdigit() and len(tok) > 3:
+                    pids.add(int(tok))
+                    break
+        others = pids - me - mine
+        if not others:
+            return waited
+        if waited % 60 == 0:
+            print(f"M5ANIM waiting for another Blender on the GPU: {sorted(others)}", flush=True)
+            log.setdefault("gpu_waits", []).append({"at": time.strftime("%H:%M:%S"), "pids": sorted(others)})
+        time.sleep(15)
+        waited += 15
+
+
+def do_shot(a):
+    T0 = time.time()
+    sid = a.shot
+    C = CAMS["shots"][sid]
+    OV = AN.get("camera_override", {}).get(sid)
+    if OV:
+        ch = json.loads((ROOT / OV["from"]).read_text())[sid]["chosen"]
+        C = dict(C, _override={"loc": ch["loc"], "target": ch["target"], "lens": ch["lens"]},
+                 hidden=list(ch.get("class_hidden", [])), crowd_cleared_for_crew=list(ch.get("cleared", [])))
+    paper = C["status"] == "paper"
+    rows, cam, (f0, f1) = time_map(sid, C)
+    blk = AN["s1_1"]["black_until"] if sid == "S1.1" else -1
+    ts = [r[1] for r in rows if r[0] >= blk]
+    t_lo, t_hi = min(ts), max(ts)
+    win = window_of(int(math.floor(t_lo)))
+    if window_of(int(math.ceil(t_hi))) != win:
+        raise SystemExit(f"{sid}: scene times {t_lo}-{t_hi} cross span windows")
+    W = AN["spans"][win]
+    sd = OUT / sid
+    (sd / "frames").mkdir(parents=True, exist_ok=True)
+    log = {"shot": sid, "status": C["status"], "year": C["year"], "frames": [f0, f1], "window": win,
+           "camera_override": dict(OV, **C["_override"]) if OV else None,
+           "scene_time": [round(t_lo, 3), round(t_hi, 3)], "framing": C.get("framing")}
+    pid_dir = OUT / "logs" / "pids"
+    pid_dir.mkdir(parents=True, exist_ok=True)
+    (pid_dir / f"{os.getpid()}.pid").write_text(sid)
+    try:
+        _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T0, blk)
+    finally:
+        (pid_dir / f"{os.getpid()}.pid").unlink(missing_ok=True)
+
+
+def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T0, blk):
+    MCD = load_dress()
+    import ballroom as BR
+    import m4_crowd as MCR
+    import m4_crowd_take as MCT
+    import m4_stage as STG
+    CC = MCD.CC
+    M5CAST = scale_people()
+    LOOK = json.loads((ROOT / "config" / "m4_look.json").read_text())["crowd"]
+    L = LOOK["probe_c"]["look"]
+    year = C["year"]
+    door0 = 0.0
+    if sid == "S1.1":
+        door0 = AN["s1_1"]["door"][0][1]
+    info_b = BR.build(year=year, state="lit", into_current=False, people=True, door_open=door0)
+    sc = bpy.context.scene
+    sc.render.fps = FPS
+    t1 = time.time()
+    # ---- the class
+    cs = AN["class_start_frame"]
+    # the accepted span exactly, start and end: the footwork plan's horizon is the span's end (+4 beats), and a solve
+    # ending elsewhere settles the footwork differently (up to 18 cm off the accepted joints near a span's end); before
+    # the class starts (the intro window) it holds verse 1's first frame
+    span = tuple(W["class"] if W["class"] is not None else AN["spans"]["verse1"]["class"])
+    info = D.add_dancers(span=span, lanes=None, into_current=True, checks=False, contacts=True)
+    fl = info["floor"]
+    hidden = list(C.get("hidden") or [])
+    cleared = list(C.get("crowd_cleared_for_crew") or [])
+    class_hidden = [n for n in hidden if n in fl.dancers]
+    cast_done = STG.stage_cast(fl, M5CAST, hidden=class_hidden)
+    for name in class_hidden:
+        coll = bpy.data.collections[info["people"][name]["collection"]]
+        coll.hide_render = True
+        for o in coll.all_objects:
+            o.hide_render = True
+    # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
+    jname = win if W["class"] is not None else "verse1"
+    J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
+    jf = [int(x) for x in J["frames"]]
+    want = sorted({min(max(int(round(r[1])), cs), info["frames"][1]) for r in rows})
+    want = [f for f in want if f in jf and info["frames"][0] <= f <= info["frames"][1]]
+    dev = 0.0
+    for name in fl.dancers:
+        kp = info["keypoints"][name]
+        for f in want:
+            dev = max(dev, float(np.abs(np.asarray(kp[f - info["frames"][0]]) - J[f"kp_{name}"][jf.index(f)]).max()))
+    log["class_vs_accepted_joints"] = {"span": jname, "frames": len(want), "max_abs_m": round(dev, 6)}
+    log["class_span"] = list(span)
+    log["class_solve_frames"] = list(info["frames"])
+    log["class_hidden"] = class_hidden
+    log["class_cast"] = {k: v for k, v in cast_done.items()}
+    log["class_people"] = {n: {"fig": p["person"], "donor": (M5CAST["dancers"].get(n) or {}).get("donor"),
+                               "label": p["label"]} for n, p in info["people"].items()}
+    t2 = time.time()
+    # ---- placeholders (paper shots)
+    PH = AN["placeholders"].get(sid)
+    if PH and PH.get("follow_at") == "stand_in":
+        fol = fl.dancers["follow3"]
+        sc.frame_set(cs)
+        bpy.context.view_layer.update()
+        hips = fol.rig.matrix_world @ fol.rig.pose.bones["mixamorig:Hips"].head
+        to = Vector(C["stand_in"]["follow3"] + [0.0])
+        rack = BR.OBJ.get("coat_rack")
+        face = (rack.matrix_world.translation if rack is not None else Vector(C["stand_in_camera"]["target"]))
+        # her start pose faces her lead (+Y or -Y); turn her about her hips to face the rack
+        fwd = fol.rig.matrix_world.to_3x3() @ (fol.rig.pose.bones["mixamorig:Hips"].matrix.to_3x3() @ Vector((0, 0, 1)))
+        a0 = math.atan2(fwd.y, fwd.x)
+        a1 = math.atan2(face.y - to.y, face.x - to.x)
+        R = Matrix.Rotation(a1 - a0, 4, "Z")
+        Tm = Matrix.Translation(Vector((to.x, to.y, 0))) @ R @ Matrix.Translation(-Vector((hips.x, hips.y, 0)))
+        fol.rig.matrix_world = Tm @ fol.rig.matrix_world
+        log["placeholder"] = {"follow3_moved_to": list(to)[:2], "facing": [round(face.x, 2), round(face.y, 2)]}
+    # ---- the crowd
+    poses = {}
+    pj = sorted((OUT / "poses").glob(f"{win}_g*.json"))
+    if len(pj) != AN["crowd_groups"]:
+        raise SystemExit(f"{sid}: {len(pj)} pose groups for window {win}, want {AN['crowd_groups']}")
+    vs_export = {}
+    for jf in pj:
+        meta = json.loads(jf.read_text())
+        Zp = np.load(jf.with_suffix(".npz"))
+        vs_export[jf.stem] = meta.get("vs_rig_export")
+        for n, m in meta["dancers"].items():
+            poses[n] = {"frames": np.asarray(Zp["frames"], int), "q": Zp[f"q_{n}"], "l": Zp[f"l_{n}"], "s": Zp[f"s_{n}"],
+                        "kp": Zp[f"kp_{n}"] if f"kp_{n}" in Zp.files else None, **m}
+    log["poses_vs_rig_export"] = vs_export
+    pf = poses[next(iter(poses))]["frames"]
+    fr_lo, fr_hi = max(int(math.floor(t_lo)), int(pf[0])), min(int(math.ceil(t_hi)), int(pf[-1]))
+    fi = np.arange(fr_lo, fr_hi + 1)
+    rows_all = CC["dancers"]
+    present = [n for n in sorted(rows_all) if n in poses and poses[n]["frames"][0] <= fr_lo and poses[n]["frames"][-1] >= fr_hi]
+    rows_r = [r for r in rows if r[0] >= blk]
+    absent = sorted(set(rows_all) - set(present))
+    size = tuple(AN["size"])
+    keep, culled = [], []
+    for n in present:
+        if n in hidden or n in cleared:
+            continue
+        P_ = poses[n]
+        if P_["kp"] is None:
+            keep.append(n)
+            continue
+        k_ = np.clip(np.searchsorted(P_["frames"], [int(round(r[1])) for r in rows_r]), 0, len(P_["frames"]) - 1)
+        seen = False
+        for (f, t, M, _), k in zip(rows_r, k_):
+            pts = np.asarray(P_["kp"][k][:18], float)
+            if in_frame(M, cam, size, pts, AN["cull_margin"]).any():
+                seen = True
+                break
+        (keep if seen else culled).append(n)
+    log["crowd"] = {"present": len(present), "absent_in_window": absent, "hidden": sorted(set(hidden) & set(present)),
+                    "cleared": sorted(set(cleared) & set(present)), "culled": culled, "dressed": keep}
+    parent = bpy.data.collections.new("m5a_crowd")
+    sc.collection.children.link(parent)
+    wr, rt, outf = MCR.Wardrobe(), MCR.Retarget(), MCD.outfits()
+    lib_all = MCD.link_people(sorted({rows_all[n]["fig"] for n in present}))
+    src_lib = MCD.link_people(sorted({poses[n]["person"] for n in keep}))
+    src_coll = bpy.data.collections.new("m5a_src")
+    parent.children.link(src_coll)
+    dd, tints = {}, {}
+    for name in sorted(rows_all):
+        r = rows_all[name]
+        if name not in keep:
+            # the tint cycle advanced as if dressed: each clothes mesh of the figure, in the library's order
+            c_ = lib_all.get(r["fig"]) if name in present else MCD.link_people([r["fig"]]).get(r["fig"])
+            if c_ is not None:
+                for o in c_.all_objects:
+                    if o.type == "MESH" and STG.is_clothes(o):
+                        k = outf.key(o)
+                        outf.n[k] = outf.n.get(k, 0) + 1
+                        outf.nb += 1
+            continue
+        tag = f"m5c_{name}"
+        _c, src = MCD.source_rig(name, poses[name], src_lib, src_coll, fi)
+        if r["method"] == "lbs":
+            sub = bpy.data.collections.new(tag)
+            parent.children.link(sub)
+            before = set(sub.objects)
+            wr.dress(r["fig"], src, sub, tag)
+            objs = [o for o in sub.objects if o not in before]
+            tints[name] = outf.tint(objs)
+            dd[name] = {"rig": src, "src": src, "coll": sub, "method": "lbs"}
+        else:
+            c_p, r_p = rt.add(r["fig"], src, parent, f"{tag}_own", scale=r["scale"])
+            objs = [o for o in c_p.objects if o.type == "MESH"]
+            tints[name] = outf.tint(objs)
+            dd[name] = {"rig": r_p, "src": src, "coll": c_p, "method": "retarget", "item": rt.items[-1]}
+    src_coll.hide_render = True
+    log["crowd_tints"] = tints
+    t3 = time.time()
+    # the retarget, every integer frame of the scene times (meshes out of the depsgraph meanwhile)
+    meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_viewport]
+    for o in meshes:
+        o.hide_viewport = True
+    items = [d_["item"] for d_ in dd.values() if d_["method"] == "retarget"]
+    if items:
+        names, depth, levels = MCD.retarget_prepare(items)
+        series = {it["tag"]: {n: (np.zeros((len(fi), 4)), np.zeros((len(fi), 3))) for n in names} for it in items}
+        for k, f in enumerate(fi):
+            sc.frame_set(int(f))
+            bpy.context.view_layer.update()
+            MCT.solve_frame(items, depth, levels, first=(k == 0))
+            for it in items:
+                for n in names:
+                    loc_, q, _ = it["rig"].pose.bones[n].matrix_basis.decompose()
+                    Q, Lc = series[it["tag"]][n]
+                    if k and np.dot(Q[k - 1], q) < 0:
+                        q = -q
+                    Q[k], Lc[k] = q, loc_
+        for it in items:
+            MCT.key_rig(it["rig"], series[it["tag"]], list(int(x) for x in fi))
+    for o in meshes:
+        o.hide_viewport = False
+    t4 = time.time()
+    # ---- the perimeter (2015)
+    per = []
+    if LOOK["perimeter"]["keep"].get(year, 0) > 0:
+        # the floor copies' places from one fixed frame for every shot (verse 1's first, 322: the crowd's export and the
+        # class's joints), so A2's placement picks the same people for the same spots in every shot of the year
+        used = {}
+        Zc = np.load(ROOT / "renders" / "m5" / "crowd_solved" / "verse1" / "joints.npz")
+        Zk = np.load(ROOT / "renders" / "m3" / "dance" / "verse1" / "joints.npz")
+        for n in sorted(rows_all):
+            if f"kp_{n}" in Zc.files:
+                p = Zc[f"kp_{n}"][0][1]
+                if np.isfinite(p).all():
+                    used.setdefault(rows_all[n]["fig"], []).append((float(p[0]), float(p[1])))
+        for n, d_ in fl.dancers.items():
+            dn = (M5CAST["dancers"].get(n) or {}).get("donor")
+            fg = dn if dn is not None else d_.track.person
+            p = Zk[f"kp_{n}"][0][1]
+            used.setdefault(fg, []).append((float(p[0]), float(p[1])))
+        for p in BR.CFG["people"]["list"]:
+            if "table" in p and str(year) in p.get("years", str(year)):
+                loc_ = BR.SEATS.get((p["table"][0], p["table"][1], p["seat"]))
+                if loc_ is not None:
+                    used.setdefault(p["who"], []).append((loc_[0][0], loc_[0][1]))
+        per = MCR.perimeter(year, None, used)
+    log["perimeter"] = per
+    # ---- the camera
+    cd = bpy.data.cameras.new("m5a_cam_" + sid)
+    cd.lens = cam["lens"]
+    cd.sensor_width = cam["sensor_width"]
+    cd.sensor_fit = "AUTO"
+    cd.clip_start, cd.clip_end = 0.05, 400.0
+    camo = bpy.data.objects.new("m5a_cam_" + sid, cd)
+    sc.collection.objects.link(camo)
+    sc.camera = camo
+    wide = (C.get("framing") == "wide")
+    dens = look(BR, L, wide, a.samples)
+    cd.dof.use_dof = True
+    cd.dof.aperture_fstop = AN["look"]["fstop"]
+    log["look"] = {"haze": dens, "samples": a.samples, "fstop": AN["look"]["fstop"], "motion_blur": sc.render.use_motion_blur,
+                   "shutter": sc.render.motion_blur_shutter, "exposure": round(sc.view_settings.exposure, 3)}
+    # focus: who
+    rule = AN["focus"]["shots"].get(sid, AN["focus"]["default"])
+    mc = C.get("main_couple") or ["follow3", "lead2"]
+    focus_rig = None
+    if rule in ("follow", "lead"):
+        nm = mc[0] if rule == "follow" else mc[1]
+        if nm in fl.dancers and nm not in class_hidden:
+            focus_rig = fl.dancers[nm].rig
+    aim = None
+    if focus_rig is None:
+        tg = (C.get("camera") or {}).get("target") or (C.get("stand_in_camera") or {}).get("target")
+        aim = Vector(tg) if tg else None
+    log["focus"] = {"rule": rule, "rig": focus_rig.name if focus_rig else None, "aim": list(aim) if aim else None}
+    # ---- the checks' scene facts
+    figs_in = scene_figs()
+    log["figures_in_scene"] = figs_in
+    t5 = time.time()
+    log["timing_s"] = {"hall": round(t1 - T0, 1), "class": round(t2 - t1, 1), "crowd_dress": round(t3 - t2, 1),
+                       "retarget": round(t4 - t3, 1), "perimeter_camera": round(t5 - t4, 1)}
+    print("M5ANIM setup", json.dumps({k: v for k, v in log.items() if k not in ("crowd_tints", "class_cast")})[:4000], flush=True)
+    # ---- frames to render
+    todo = rows
+    if a.test:
+        todo = [rows[len(rows) // 2]]
+    elif a.frames:
+        x0, x1 = (int(v) for v in a.frames.split("-"))
+        todo = [r for r in rows if x0 <= r[0] <= x1]
+    log["gpu_wait_s"] = gpu_wait(log)
+    s11 = AN["s1_1"] if sid == "S1.1" else None
+    rendered, copied, per_frame = 0, 0, []
+    cam_check = {}
+    dark = dark_set(M5CAST, CC)
+    dark_seen = {}
+    prev = None
+    import shutil
+    check_at = {rows_r[0][0], rows_r[len(rows_r) // 2][0], rows_r[-1][0]}
+
+    def check_frame(f, frozen):
+        mw = np.array(camo.matrix_world)
+        ref = np.asarray(cam["npz"]["matrix_world"][[int(x) for x in cam["npz"]["frames"]].index(f)]) if cam["npz"] is not None else np.asarray(dict((r_[0], r_[2]) for r_ in rows)[f])
+        cam_check[f] = {"max_abs_dev": float(np.abs(mw - ref).max()), "frozen": bool(frozen),
+                        "lens": cd.lens, "plan_lens": float(cam["npz"]["lens"]) if cam["npz"] is not None else cam["lens"]}
+        dark_seen[f] = dark_in_frame(fl, dd, dark, class_hidden, camo, cam, size)
+
+    for (f, t, M, frozen) in todo:
+        out = sd / "frames" / f"{f:04d}.png"
+        if s11 and f < s11["black_until"]:
+            continue                 # (black: made by the edit, scripts/m5/animatic.py)
+        key = (round(t, 4), tuple(np.round(np.asarray(M).ravel(), 6)))
+        if prev is not None and prev[0] == key and not a.test:
+            shutil.copyfile(prev[1], out)
+            copied += 1
+            if f in check_at:            # (the scene and camera are the frame just rendered)
+                check_frame(f, frozen)
+            continue
+        fi_ = int(math.floor(t))
+        sc.frame_set(fi_, subframe=t - fi_)
+        camo.matrix_world = Matrix([list(r_) for r_ in M])
+        if s11:
+            (fa, ua), (fb, ub) = s11["door"]
+            u = min(1.0, max(0.0, (f - fa) / (fb - fa)))
+            u = u * u * (3 - 2 * u)
+            BR.set_door(ua + (ub - ua) * u)
+        bpy.context.view_layer.update()
+        if focus_rig is not None:
+            hd = focus_rig.matrix_world @ focus_rig.pose.bones["mixamorig:Head"].head
+            cd.dof.focus_distance = float((camo.matrix_world.translation - hd).length)
+        elif aim is not None:
+            cd.dof.focus_distance = float((camo.matrix_world.translation - aim).length)
+        tr = time.time()
+        sc.render.filepath = str(out)
+        bpy.ops.render.render(write_still=True)
+        per_frame.append(round(time.time() - tr, 2))
+        rendered += 1
+        prev = (key, out)
+        if len(per_frame) % 20 == 1:
+            print(f"M5ANIM {sid} frame {f} ({len(per_frame)}/{len(todo)}) {per_frame[-1]} s", flush=True)
+        # the checks at a few frames: the camera against the plan, the dark-skinned dancers in frame
+        if f in check_at or a.test:
+            check_frame(f, frozen)
+    log["render"] = {"rendered": rendered, "copied": copied, "s_per_frame": per_frame,
+                     "mean_s": round(float(np.mean(per_frame)), 2) if per_frame else None,
+                     "total_s": round(float(np.sum(per_frame)), 1)}
+    log["camera_check"] = cam_check
+    log["dark_in_frame"] = dark_seen
+    log["time_map"] = [[r[0], round(r[1], 3), bool(r[3])] for r in rows]
+    log["wall_s"] = round(time.time() - T0, 1)
+    (sd / ("shot_test.json" if a.test else "shot.json" if not a.frames else f"shot_{a.frames}.json")).write_text(
+        json.dumps(log, indent=1, default=str))
+    print("M5ANIM done", sid, json.dumps(log["render"])[:300], f"wall {log['wall_s']} s", flush=True)
+
+
+def black(path):
+    sc = bpy.context.scene
+    W, H = AN["size"]
+    img = bpy.data.images.get("m5a_black") or bpy.data.images.new("m5a_black", W, H)
+    img.pixels.foreach_set(np.tile(np.array([0, 0, 0, 1], np.float32), W * H))
+    img.filepath_raw = str(path)
+    img.file_format = "PNG"
+    img.save()
+
+
+def scene_figs():
+    """Every library figure the scene renders: objects linked into the scene (its collection tree, render-visible), the
+    library instances among them (the hall's people, the perimeter: fig_NN_<pose>), the class's local copies
+    (dance_<name>_figNN) and the crowd's dressed figures (m5c_<name>, by the cast)."""
+    sc = bpy.context.scene
+    hidden_colls = set()
+
+    def walk(c, hid):
+        hid = hid or c.hide_render
+        if hid:
+            hidden_colls.add(c.name)
+        for ch in c.children:
+            walk(ch, hid)
+    for ch in sc.collection.children:
+        walk(ch, False)
+    figs = {}
+    CC = json.loads((ROOT / "config" / "m5_crowd_cast.json").read_text())["dancers"]
+    for o in sc.objects:
+        if o.hide_render or any(c.name in hidden_colls for c in o.users_collection):
+            continue
+        names = [c.name for c in o.users_collection]
+        if o.instance_type == "COLLECTION" and o.instance_collection is not None:
+            names.append(o.instance_collection.name)
+        for nm in names:
+            fg = None
+            if nm.startswith("fig_"):
+                fg = nm.split("_")[1]
+            elif nm.startswith("dance_") and "_fig" in nm:
+                fg = nm.rsplit("_fig", 1)[1][:2]
+            elif nm.startswith("m5c_"):
+                key = nm[4:].replace("_own", "")
+                if key in CC:
+                    fg = str(CC[key]["fig"])
+            if fg is not None and fg.isdigit():
+                figs.setdefault(int(fg), set()).add(nm[:40])
+    return {str(k): sorted(v)[:4] for k, v in sorted(figs.items())}
+
+
+def dark_set(M5CAST, CC):
+    d = {n for n, v in M5CAST["dancers"].items() if v.get("skin") == "dark"}
+    d |= {n for n, v in CC["dancers"].items() if v.get("skin") == "dark"}
+    return d
+
+
+def dark_in_frame(fl, dd, dark, class_hidden, camo, cam, size):
+    """The dark-skinned dancers whose head is inside the frame now (no occlusion test)."""
+    M = np.array(camo.matrix_world)
+    out = []
+    for n, d_ in fl.dancers.items():
+        if n in class_hidden or n not in dark:
+            continue
+        hd = d_.rig.matrix_world @ d_.rig.pose.bones["mixamorig:Head"].head
+        if in_frame(M, cam, size, np.array([list(hd)]), 0.0)[0]:
+            out.append(n)
+    for n, d_ in dd.items():
+        if n not in dark:
+            continue
+        rig = d_["rig"]
+        hd = rig.matrix_world @ rig.pose.bones["mixamorig:Head"].head
+        if in_frame(M, cam, size, np.array([list(hd)]), 0.0)[0]:
+            out.append(n)
+    return sorted(out)
+
+
+def do_classcheck(a):
+    """The class's solve as the shots make it (add_dancers from the span's start), against the accepted joints
+    (renders/m3/dance/<window>/joints.npz) over the whole window: one solve covers every shot of the window.
+    -> renders/m5/animatic/classcheck_<window>.json"""
+    W = AN["spans"][a.window]
+    info = D.add_dancers(span=tuple(W["class"]), lanes=None, into_current=False, checks=False, contacts=True)
+    J = np.load(ROOT / "renders" / "m3" / "dance" / a.window / "joints.npz")
+    jf = [int(x) for x in J["frames"]]
+    f0 = info["frames"][0]
+    both = [f for f in jf if info["frames"][0] <= f <= info["frames"][1]]
+    dev = {}
+    for name in info["floor"].dancers:
+        kp = info["keypoints"][name]
+        dev[name] = round(max(float(np.abs(np.asarray(kp[f - f0]) - J[f"kp_{name}"][jf.index(f)]).max()) for f in both), 6)
+    rep = {"window": a.window, "span": W["class"], "frames": [both[0], both[-1]], "n": len(both), "max_abs_m": dev,
+           "worst_m": max(dev.values())}
+    (OUT / f"classcheck_{a.window}.json").write_text(json.dumps(rep, indent=1))
+    print("M5ANIM classcheck", json.dumps(rep), flush=True)
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--what", required=True)
+    ap.add_argument("--shot", default="")
+    ap.add_argument("--window", default="")
+    ap.add_argument("--groups", default="0")
+    ap.add_argument("--samples", type=int, default=AN["samples"])
+    ap.add_argument("--frames", default="")
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.what == "poses":
+        do_poses(a)
+    elif a.what == "shot":
+        do_shot(a)
+    elif a.what == "classcheck":
+        do_classcheck(a)
+    else:
+        raise SystemExit(a.what)
+
+
+if __name__ == "__main__":
+    main()

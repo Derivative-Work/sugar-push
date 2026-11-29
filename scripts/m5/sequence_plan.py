@@ -1086,7 +1086,7 @@ def windows(items, key):
 # speed 0 is the pause.) Elsewhere the picture is the rig's own time.
 TAPE = [
     dict(b0=73.8, b1=76.0, rig=73.8, speed=0.0, shot="S4.1", what="VHS pause on count 2 through 'reel me in'; the arrow"),
-    dict(b0=76.0, b1=80.0, rig=73.8, speed=0.55, shot="S4.2", what="play resumed, slow: 3 on 'Sugar', 4 on 'push'"),
+    dict(b0=76.0, b1=80.0, rig=74.0, speed=0.5, shot="S4.2", what="play resumed at her tap, half speed: 3 at the cut on 'Sugar', 4 on 'push'; the 0.2 beat skipped at the cut (animatic review, production log 88)"),
     dict(b0=80.0, b1=84.0, rig=76.0, speed=1.0, shot="S4.3", what="at speed, four beats behind: 5&6 on 'Five and six'"),
 ]
 

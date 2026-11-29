@@ -9574,7 +9574,7 @@
      "what": "close on the connection; 'SUGAR on 3, PUSH on 4'",
      "status": "covered",
      "check": "cards",
-     "detail": "'Sugar' 75.79 (tape: the rig's 73.80): danced 3; 'push' 78.01 (tape: the rig's 74.90): danced 4",
+     "detail": "'Sugar' 75.79 (tape: the rig's 73.80): danced 3; 'push' 78.01 (tape: the rig's 75.00): danced 4",
      "answer": ""
     },
     {
@@ -12456,10 +12456,10 @@
    {
     "b0": 76.0,
     "b1": 80.0,
-    "rig": 73.8,
-    "speed": 0.55,
+    "rig": 74.0,
+    "speed": 0.5,
     "shot": "S4.2",
-    "what": "play resumed, slow: 3 on 'Sugar', 4 on 'push'"
+    "what": "play resumed at her tap, half speed: 3 at the cut on 'Sugar', 4 on 'push'; the 0.2 beat skipped at the cut (animatic review, production log 88)"
    },
    {
     "b0": 80.0,
