@@ -6295,6 +6295,242 @@ view, 32 to 130 s each with the scene:
 - **125. The builds' solve figures** are fig 24 and fig 27 (bones within 4.1% and 5.1% of the builds; fig 27 is 2.9 cm shorter
   than 1.68 m). Solve on the donors' own scaled skeletons instead, which needs the rig to take a scaled figure?
 
+### Thirty-first round: the final chorus and outro (decisions 87)
+
+Round 30 is the base (production log 79, decisions 87). This round, beats 304–378.01 (`config/m5_sequence.json` solves D and
+D_k, `montage`, main and lanes items from 304, `floor.density` 304–378, shots S10.5–S12.4, `rig_new` ranks 1, 8, 10, 11):
+1. solve D, a new solve from the rig's start pose at 304 (off screen in the bridge), through the plan's items: the starter
+   304–312, SPH 312, the hold 322–324, SP 324, 330, 336 and 342, SPH 348, the hold 358–365 and the freeze 365–378.01 in the
+   anchor. Every couple is in unison with the main couple, as on round 30's clone floor: one clone solve placed on 63 slots,
+   with the Follow and lane 1's lead (Partner 3's body) solved as the main couple. The class's lanes and A2's slots are placed
+   as round 30 placed them;
+2. SPH 348, the reel to her ear (rig_new rank 1, S11.8): in the held compression he leans his head past hers to her right ear,
+   within the standing modes, his mouth (nose) about 10–20 cm from her ear without his head through hers, or the fallback, a
+   fifth whip;
+3. the final freeze at 365: every joint held to 378.01, a balanced pose in the anchor, nobody mid-step, the same for every
+   couple (her hand fused to whoever is there is staged later);
+4. D_k, the six montage variants (304–340): the Follow in lane k with that lane's lead in his own body, that lane's follow in
+   lane 1, the same sequence; how far her path jumps at each montage cut, kept as small as it can be;
+5. everything before 288 unchanged, diffed;
+6. the output: the class's new spans, the clones (atomically), the variants under their own names with a json;
+7. a review video: the starter into SPH 312, one montage sequence cut as the plan cuts it, S11.7a's unison wide, the reel to her
+   ear close from both sides at full and half speed, the freeze from 362.
+Time-boxed to about four hours from 10:48; the camera plan's second pass and the crowd's recast ran beside it.
+
+**Where it landed:**
+- **5, met.** Before 288 nothing has moved:
+  - All 3079 files under `renders/m3/dance/` and `renders/m5/crowd_solved/` hash as 96f411b's `MANIFEST.sha256` has them, but
+    `people.json`. In it only the 114 clone entries' `leave_beat` changed, 288 to 378.01: the clones stay on the floor through
+    the bridge and D.
+  - The class's eight spans are round 28's to the bit, and `clones` and `freeze` are round 30's (`cmp` against
+    `renders/m3/dance_round28/` and `renders/m3/dance_round30/`).
+  - Round 30's clone floor, re-solved with this round's module and config, comes out the same to 0.0 m.
+- **1, met.** Solve D is a new solve from the start pose at 304, on the plan's items: SPH 312, SPH 348 and the holds are the
+  rig's own. The main couple is the Follow and lane 1's lead in Partner 3's body (fig 20). The clone couple is solved once and
+  placed on 63 slots, the class's lanes and A2's slots by round 30's moves, E12a's nudge included. Every couple is at lag 0
+  frames against the main couple. Nothing goes through anything, crowd or class, 304–378: the closest pair is 42 cm apart.
+- **2, met, without the fallback.** In SPH 348 every lead leans his head beside his follow's, his face to her right ear, while
+  she looks ahead past his left shoulder. Through the held compression (352–353) his nose is 16.1–16.7 cm from her right ear
+  (the clone couple 18.9–19.5 cm). Measured as the standing modes ask:
+  - noses never closer than 25.7 cm;
+  - head and hands under 0.73 m/s;
+  - no new contact in the rig's own audit against the same solve without the lean;
+  - his lean starts at 349.8, two beats before her arrival, so it reads a count early.
+- **3, met.** Every joint is held from 365's first frame to 378.01 (0.0 m), and the dancers are already still when it starts.
+  Every foot is flat on the floor and nobody is mid-step. She stands on her anchor's back foot and he on both feet. The clone
+  couples are identical, and the main couple is within 7.8 cm of them (Partner 3's body).
+- **4, met.** Six variants, `renders/m3/dance/montage_k<k>/`, with `renders/m3/dance/montage.json` listing the variants and the
+  plan's nine cuts. At each cut her pelvis jumps 0.1–1.3 cm and her body's joints a median 0.3–1.3 cm (most 6.5 cm). Her hands
+  jump up to 8.4 cm: the connection is at another height for another lead.
+- **6, met.** `renders/m3/dance/{bridge,final,final_freeze}/` for the class, `renders/m5/crowd_solved/{bridge,final,
+  final_freeze}/` for the clones, and `renders/m3/dance/montage_k<k>/` with `montage.json`, all written atomically. The bridge
+  (288–304) carries round 30's last frozen frame, so the camera plan's frames run on without a gap. Read back through its loader
+  with the five new spans: frames 322–7607, contiguous.
+- **7, met.** `renders/m5/clones_review31/m3_final_round31.mp4` (51 s).
+
+**1. Solve D** (`blender/dance_clones.py` with `CLONE_RIG=config/clone_rig_D.json`; `config/clone_rig.json` stays round 30's).
+Round 30's module now takes its section from a config:
+- the main couple's lead body (`follow.lead_fig`: Partner 3's fig 20 for D, a lead clone on the clone floor);
+- the start and its starter (304, eight beats of weight changes, the plan's starter item);
+- the freeze (the last step's beat, the hold's beat);
+- the spans, and where the class's lanes are placed from (`placement`: round 30's solve, so its moves are reused).
+
+`ClonePlan` dances lane 1's items from 312 with the class's own styles (lead1's for every lead, the Follow's for every follow)
+and one stream name per role. The items are SPH 312 (the montage's held push, labels on 'One, two', 'Sugar', 'push' and 'Five
+and six'), the hold 322–324, SP 324, 330, 336 and 342, SPH 348 and the hold 358–365. SPH and the holds are the rig's own (round
+27's held push, the rig's weight changes in place), and nothing new was needed in `dance_steps.py`. The main couple is moved
+28.6 cm along her lane, so she starts on the spot the clone floor gave her. The plan builds in 13 s, the solve takes 51 s, 0.7
+GB.
+
+*Checks:*
+- Every couple's partners' distance is at lag 0 frames against the main couple's, within 1.1 cm of it; the 63 clone couples are
+  identical (1e-6 m).
+- Bodies through bodies on D's floor (`scripts/m3_crowd_check.py`, the class's lanes as couples, every frame 304–378.01): none.
+  61 pairs come within 1.5 m, and the closest pair is two leads 42 cm apart at 344.9; D has no tuck turn.
+- The rig's standing checks are at or better than the class's on every row but the planted feet's slide (0.8 mm/s, the same in
+  the solve without the lean). The table, with the variants, is under 3.
+
+**2. The reel to her ear** (`EarDancer`, `config/clone_rig_D.json` `ear`; S11.8 349–352, "Cancel anytime" 349.98–351.9, the reel
+350–352, 'Sugar' 352, 'push' 354). Without the lean, in the held compression his nose is 43–47 cm from her right ear and 30–33
+cm from her nose. With it:
+- From 349.8 to 351.9 his upper body leans until his head stands beside hers, out from her right ear 15° from her right toward
+  her front, his face turned to her ear (the rig's own look, its limits). The lean comes from the chest, the upper chest and the
+  neck (15%, 35% and 50% of the way). His head turns back about its own joint so his face stays upright, and all of this happens
+  before the arms are solved, so the hands keep their places.
+- She looks 50° to her left of ahead, past his left shoulder, her right ear to him.
+- It is held to 353.1. From 353.1 to 354.0, before the push at 354, he straightens out along the same line, away from her ear,
+  not back across her face.
+
+At the full lean his trunk is 19° from vertical and his neck 25° on his trunk. The other ways were dropped:
+- The whole spine alone pitched his face down to the floor and flipped it from frame to frame (his nose at 5.7 m/s).
+- Mostly the lower spine put his chest into her right forearm (43 frames, 4.4 cm, the rig's audit).
+- Going straight back on the release passed his nose 18 cm from hers.
+
+Measured over 349.5–354.5 (`scratch/m3_dance/r31/ear_measure.py`, keypoints):
+
+| | the main couple (Partner 3's body, the Follow) | the clone couple |
+|---|---|---|
+| his nose to her right ear, the held compression 352–353 (m) | 0.161 to 0.167 | 0.189 to 0.195 |
+| the same without the lean (m) | 0.43 to 0.47 | 0.42 to 0.45 |
+| noses, least (m; the standing line 0.25) | 0.257 | 0.266 |
+| heads' centres (the face points' mean), least (m) | 0.303 | 0.327 |
+| his head (nose), fastest (m/s) | 0.73 | 0.69 |
+| his hands, fastest (m/s) | 0.46 | 0.44 |
+| torso axes (neck to the hips' middle), least (m; without the lean 0.55) | 0.466 | 0.467 |
+| his forearms to her torso axis, least (m) | 0.467 | 0.433 |
+
+The noses are measured as the standing mode has them, keypoint to keypoint. His mouth at her ear isn't face to face: his face is
+beside hers and turned to her ear, and hers is turned away. The 25 cm line still holds, so nothing in the mode had to be bent.
+The rig's own audit, against the same solve without the lean, finds nothing new. No arm on a torso or a head, the same
+hands-in-the-partner rows (252 frames, 3.3 cm, from SP 342's anchor, as before), no own-head contacts, two arm-frames over the
+shoulder gate, the noses' least 25.7 cm against 29.0. Seen from both sides in the review video, at full and half speed, it reads
+as a lead's lips at her ear. Every clone lead does the same, in unison.
+
+**3. The final freeze** (`ClonePlan._freeze`; `config/clone_rig_D.json` `freeze`). The hold 358–365 is the rig's weight changes
+in place, every beat, in the anchor. The freeze drops every step after the last of them (364), holds every plan curve from 365,
+and from 365's first frame (7343, beat 365.01) every joint is that frame's to 378.01 (frame 7607). Measured
+(`scratch/m3_dance/r31/r31_checks.py`):
+- every joint held, 0.0 m;
+- the first frozen frame is 0.0 m from the one before: the dancers are already still after the last weight change;
+- every foot flat on the floor, every heel at the planted height, nobody mid-step;
+- all 64 leads both feet down, the hips between the feet (a quarter to a half of the way toward the left);
+- all 64 follows both feet down, the hips over the anchor's back foot;
+- the instructor stands, feet flat;
+- the clone couples are identical in their slots' frames, and the main couple is within 7.8 cm of them (Partner 3's body against
+  the lead build).
+
+**4. The montage variants D_k** (`CLONE_VARIANT=k`; `dance_clones.place_variants`). Each variant is a `ClonePlan` of two
+couples:
+- the Follow with lane k's lead in his own body, at lane k: lane 0's fig 24, 2's fig 44, 3's fig 18, 4's fig 11 (a woman), 5's
+  fig 16, 6's fig 32;
+- lane 1's lead (fig 20) with lane k's follow, a follow clone, at lane 1.
+
+The variants use D's items, styles and streams, so her dance runs on across every cut and only the lead changes. Every other
+lane, the instructor and the crowd's clones are D's. Each is solved 304 to 340 in about 30 s (all six in a minute). Her couple
+in each variant is moved by the one offset that brings her closest to D's Follow at that variant's cuts, in her lane's own frame
+(26.5 to 28.6 cm along the lane, D's own 28.6). Lane 1's couple is moved as D's main couple. The files:
+`renders/m3/dance/montage_k<k>/joints.npz` (D's frames 6108–6834, beats 304–340, the class's names), and
+`renders/m3/dance/montage.json` (each variant's file, lane, lead, his body, lane 1's follow, her offset, the pairings' N, A and
+C; the plan's cuts with her jumps; the crowd is D's `final`).
+
+Her jumps at the plan's cuts (montage.slots: S11.1–S11.3 every 2 counts, S11.6a), in her lane's frame:
+
+| cut (beat) | from → to | pelvis | body joints, median / most | hands, most | head |
+|---|---|---|---|---|---|
+| 312 | D → lane 0 | 0.3 cm | 0.3 / 1.8 cm | 2.3 cm | 1.2 cm |
+| 314 | lane 0 → lane 6 | 1.3 | 1.3 / 2.6 | 3.2 | 2.5 |
+| 316 | lane 6 → lane 5 | 0.5 | 0.6 / 1.4 | 1.8 | 1.4 |
+| 318 | lane 5 → lane 4 | 1.0 | 1.2 / 4.2 | 5.0 | 4.2 |
+| 320 | lane 4 → lane 3 | 1.1 | 1.1 / 1.8 | 1.9 | 0.8 |
+| 324 | lane 3 → D | 0.2 | 0.5 / 3.2 | 4.1 | 1.8 |
+| 336 | D → lane 2 | 1.0 | 1.3 / 4.5 | 5.5 | 2.9 |
+| 338 | lane 2 → lane 6 | 1.3 | 1.3 / 1.5 | 1.4 | 1.4 |
+| 339 | lane 6 → D | 0.9 | 0.8 / 6.5 | 8.4 | 0.1 |
+
+The pelvis and the body jump about a centimetre. The largest are her hands and arms where the leads' heights differ most: the
+connection's height follows the lead's hips. At 339 the cut is from lane 6's lead (1.72 m) to Partner 3's body (1.89 m),
+mid-push. A shared offset per variant is the most a rigid move can do. Each variant's floor is checked as D's (staged with D's
+clones on the same frames): nothing through anything, and the closest pair is the same two clone leads, 42.7 cm.
+
+*The rig's standing checks* (every frame of D, 304 to the freeze, and of the six variants, 304–340, beside the class's round 28;
+`scratch/m3_dance/r31/table31.py`):
+
+| Check | The class, round 28, beats 16–222 | Solve D, round 31 (304 to the freeze, the ear lean in) | The six montage variants (304–340) |
+|---|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | none; none | none; none | none; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | none; none | none; none | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none | none; none |
+| a hand or forearm in the partner's mesh (frames, deepest) | 1232 fr, 2.6 cm | 252 fr, 3.3 cm | 600 fr, 1.8 cm |
+| own head (forearm) | 19 fr, 1.4 cm | none | none |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 81 fr, 3.0 cm; 7 fr, 1.7 cm | none; none | none; none |
+| in the whip's hold: his forearm on her upper arm; his hand on her back; her hand on his arm (deepest cm) | 4.9; 1.8; 0.0 | 0.0; 0.0; 0.0 | 0.0; 0.0; 0.0 |
+| own legs through (mesh), all | 40 fr | 0 fr | 0 fr |
+|   own legs, by pattern (frames, deepest cm) | follow - 2 fr 1.6, follow SPIN 8 fr 4.5, follow WHIP 1 fr 2.5, follow XLSP 5 fr 4.8, lead LSP 20 fr 2.2, lead WHIP 4 fr 2.5 | none | none |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | 1 fr, 1.7 cm; 4 fr, 2.2 cm | none; none | none; none |
+| hand jumps (over 3 cm) | 2 | 0 | 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (5.0) | 0 (0.0) | 0 (0.0) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (4.4) | 0 (0.0) | 0 (0.0) |
+| limb jumps over 6 cm, knee (largest cm) | 145 (10.0) | 0 (5.4) | 0 (3.9) |
+| limb jumps over 6 cm, ankle (largest cm) | - | - | - |
+| limb jumps over 6 cm, hip (largest cm) | - | - | - |
+| limb jumps over 6 cm, shoulder (largest cm) | - | - | - |
+| hand moves over 1.3 m/s (the audit's, held follows' hands in it); free hands' fastest | 5; 1.72 | 0; 0.76 | 0; 0.67 |
+| held hands, fastest (m/s) | 1.33 | 0.75 | 0.74 |
+| turns, follows' shoulders (deg/s, fastest) | 463 | 32 | 32 |
+| shoulder range: arm-frames over the gate | 125 | 2 | 0 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 18 of 19; 0.10 to 0.40 | 0 of 0; - | 0 of 0; - |
+| pelvis drop, every pattern, most (cm; over 4.5) | LSP f 6.6, SP f 9.4, TUCK f 5.8, UAP f 5.7, WHIP f 8.1, WHIP l 4.6, XLSP f 7.7 | SP f 7.9 | SP f 8.1 |
+| signals at or below 0; readable fails | 2; 0 | 0; 0 | 0; 0 |
+| feet planted: slide (mm/s, most) | 0.20 | 0.80 | 0.20 |
+| closeness: noses (least, m); his arm to her head (least, m); fails | 0.220; 0.066; 24 | 0.257; 0.345; 0 | 0.282; 0.336; 0 |
+| the whip's hold: chests apart (least, m); her lean (least, deg) | 0.033; 4.6 | - | - |
+| hips down for reach (most, m) | 0.104 | 0.079 | 0.081 |
+| dynamics: force / acceleration / jerk (most) | 13.4 / 10.7 / 112 | 5.4 / 4.6 / 38 | 5.5 / 4.7 / 34 |
+| wrists over their range (frames) | 1218 | 0 | 0 |
+| palms connected: median / most (mm) | 39.8 / 130.0 | 40.0 / 50.5 | 39.9 / 53.7 |
+| timing, median landings, leads / follows (ms, range over the solves) | -24.4 to -21.1 / 14.2 to 40.9 | -17.2 to -17.2 / 40.2 to 40.2 | -16.9 to -16.9 / 47.7 to 47.7 |
+| solves: frames x dancers; solve time (s, all); largest memory (GB) | 62175; 440; - | 6200; 51; 0.7 | 21990; 182; 0.7 |
+
+**5. The output and the read-back.** The class: `renders/m3/dance/bridge/` (frames 5782–6107, round 30's last frozen frame
+held), `final/` (6108–7342, beats 304–365), `final_freeze/` (7343–7607, every frame the first) and `montage_k<k>/`. The class's
+names: `follow3` the Follow, `lead1` her lead in Partner 3's body. `clones.json` beside them lists who is a clone; for D,
+`lead1` is listed under `own_bodies`. The crowd: `renders/m5/crowd_solved/{bridge,final,final_freeze}/` with the clone names of
+round 30. Every file is written to a temporary name and renamed. Through `scripts/m5/camera_plan.py`'s `load_rig()` and
+`people_meta()`, imported read-only with its `SPANS` extended by `clones`, `freeze`, `bridge`, `final` and `final_freeze`
+(nothing written):
+- frames 322–7607, contiguous; 243 names;
+- 129 dancers on the floor at 287.9, 296, 304.1, 330, 352 and 377.9 (the class's 15 and 114 clones);
+- `partner_of("follow3", 330)` is `lead1`.
+The montage variants aren't spans: the camera plan and the edit read them through `montage.json`.
+
+**6. The review video** (`renders/m5/clones_review31/m3_final_round31.mp4`, 51 s, 1280×394; `dance_clones.py renderD`: D's floor
+solved over the window, the clone couple instanced on every slot, a variant's two couples solved beside it where it cuts in; the
+Follow and the named leads in their own figures' looks, the clones in the builds' two tones; Eevee, 8 samples, 640×360 a view).
+Seven clips:
+- the starter from the start pose into SPH 312 (304–322, wide and a view down on her lane);
+- the montage as the plan cuts it (310–326, then 334–341), each 2-count slot from its own variant, the lead named on screen, the
+  view on her lane following her to lane k and back;
+- S11.7a's unison (344–349, wide and from above);
+- the reel to her ear close from both sides (348–355), then again at half speed;
+- the freeze from 362 (to 370).
+
+`scripts/manifest.sh` was run after.
+
+**Proposals for decisions 90** (listed under "Thirty-first round (for decisions 90)" below): 185 to 192.
+
+**Open questions for the coordinator, from 126.**
+- **126. The ear's measure:** his nose to her right ear is 16–17 cm with Partner 3's body and 19–20 cm with the clones, and the
+  noses stay over 25 cm because she turns her head 50° away and his face comes in beside hers. Is her turning away part of the
+  image, or should she face him, which puts the noses at about 20 cm?
+- **127. Her hands at the montage cuts:** her body jumps about a centimetre, her hands up to 8 cm (339, lane 6's lead to Partner
+  3's body mid-push). Accept, or leave the shortest leads out of the mid-push slots?
+- **128. The bridge span** (288–304) carries round 30's frozen frame, so the camera plan's timeline is unbroken. The plan's
+  shots there see no floor; keep it, or should the camera plan skip the bridge instead?
+- **129. Lane 1's lead in D** is in Partner 3's body (the montage's canonical solve). The clone floor before had a lead clone
+  with her. Should his look (the lead clone's face, per the montage note) be the dressing's job, as it is now?
+- **130. The final freeze's pose** is the anchor's own: she stands on her back foot, his weight between his feet. Her hand fused
+  to whoever is there is staged later. Anything the staging needs from the rig there (hands' contact, a held palm gap)?
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -7122,6 +7358,36 @@ scratchpad, not kept:
      `clone_table.py` gives the standing checks.
 184. **Review renders with instanced clones** (`dance_clones.py render`: collection instances of the solved clone couple on
      every slot, the freeze held), and `scratch/m3_dance/r30/review_video.py`.
+
+### Thirty-first round (for decisions 90)
+
+185. **Solve D** (1; `blender/dance_clones.py` with `CLONE_RIG=config/clone_rig_D.json`): the clone floor's module takes its
+     section from a config. That covers the main couple's lead body (Partner 3's fig 20 for D), the start and starter, the
+     freeze's last step and hold beats, the spans, and round 30's moves for the class's lanes. D runs from the start pose at 304
+     on lane 1's items: SPH 312, the holds and the sugar pushes, the rig's own. Round 30's clone floor re-solves the same to 0.0
+     m.
+186. **The reel to her ear** (2; `EarDancer`, `config/clone_rig_D.json` `ear`): from 349.8 his upper body leans (chest, upper
+     chest, neck) until his head is beside hers, out from her right ear, his face to it, before the arms are solved. She looks
+     50° to her left. It is held to 353.1 and released along the same line by 354. His nose comes 16–17 cm from her ear (the
+     clones 19–20), the noses stay at 25.7 cm or more, his head stays under 0.73 m/s, and the rig's audit finds nothing new. The
+     fifth whip isn't needed.
+187. **The final freeze in the anchor** (3): no step after the hold's last weight change (364), every plan curve held from 365,
+     and every joint held from 365's first frame to 378.01.
+188. **The montage variants** (4; `CLONE_VARIANT=k`, `dance_clones.place_variants`): the Follow with lane k's lead in his own
+     body at lane k, and lane k's follow (a clone) with lane 1's lead at lane 1, on D's items, styles and streams.
+     `renders/m3/dance/montage_k<k>/` and `montage.json` hold the variants, the plan's cuts and her jumps at them. Her couple is
+     moved by the offset that brings her closest to D's Follow at the variant's cuts.
+189. **The bridge span** (5; `dance_clones.bridge`, 288–304): round 30's last frozen frame held, class and crowd, so the camera
+     plan's frames run on to D.
+190. **The outputs** (6): `renders/m3/dance/{bridge,final,final_freeze}/` and `renders/m5/crowd_solved/{bridge,final,
+     final_freeze}/`, atomically; `people.json`'s clone entries on the floor to 378.01; `clones.json` lists own bodies.
+191. **The checks:**
+     - `scratch/m3_dance/r31/ear_measure.py`: his nose to her ear, noses, heads, speeds, torsos and forearms in the lean;
+     - `r31_checks.py`: the freeze, the balance, the same pose and the unison on any section's spans;
+     - `variant_clearance.py`: each variant's floor through `scripts/m3_crowd_check.py`;
+     - `table31.py`: the standing checks for D and the variants.
+192. **Review renders of D and its variants** (`dance_clones.py renderD`: a variant's couples solved beside D's floor; the view
+     on her lane), and `scratch/m3_dance/r31/review_video.py` (cut labels, slowed clips without sound).
 
 ## Open questions for the human
 

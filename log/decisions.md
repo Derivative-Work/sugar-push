@@ -2193,3 +2193,33 @@ Production log 81.
 - **K8:** the outfit cycle is narrowed to denim, black, grey and khaki for the camera-real wides.
 - **The superseded first-round lineup and faces renders were overwritten, not archived.** It's noted in production log
   81, and the rule stands: superseded renders go to `archive/`.
+
+## 90. 2026-11-29 — Rig round 31 taken: the final chorus and outro, the reel to her ear, the final freeze and the montage variants; round 32 finishes the rig for the animatic (agent, from production log 82; for M5)
+
+Production log 82.
+- **Proposals 185–192 accepted:**
+  - solve D from the start pose at 304, the clone floor in unison;
+  - the reel to her ear at 348: his upper body leaned before the arms are solved, his face 16 cm from her right ear,
+    noses at least 25.7 cm apart;
+  - the final freeze in the anchor;
+  - the six montage variants;
+  - the bridge span holding the frozen frame;
+  - the outputs, checks and review renders.
+  Everything before 288 is unchanged.
+- **Question 126:** her turning her face away to listen stays.
+- **Question 127:** her hands' jumps of up to 8 cm at the montage cuts are accepted.
+- **Question 128:** the bridge span stays.
+- **Question 129:** the lead clone's face is the dressing's.
+- **Question 130:** the fused hands are staged on the freeze's joined hands, nothing more from the rig.
+- **The rig covers beats 16–378.** Round 32 finishes it for the animatic:
+  - **the crowd's first counts** (decisions 89, K3): exported and checked from the crowd's first counts for S1.1–S1.3,
+    the class at its start pose;
+  - **the third dancer** (S5.1, rig_new rank 6): a shadow track at her shoulder, walking with her into the compression
+    and off the floor. Nothing through anyone; her right arm and Lead 2's left are the known risk (decisions 20);
+  - **the door scene's blocking** (S5.2–S5.7, S1.3's coat; rank 2's fallback): the rig gives her walk and stance on
+    their own clock. The closes (the coat, the handle, the phone, the stranger at her ear) are stills or stagings at the
+    animatic;
+  - **Partner 4's box** (S7.3, rank 5): the lift from the table, the two-handed carry, the step up onto the perimeter.
+    The hands stay in the rigid box, the feet on the step;
+  - beats 16–378 unchanged, except what these add.
+- **Then the Blender animatic at 540p** (decisions 68's stage 3), with the camera plan's third pass and the dressed crowd.

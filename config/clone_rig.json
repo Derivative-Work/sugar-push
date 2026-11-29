@@ -65,5 +65,6 @@
    -0.08
   ]
  },
- "_nudge": "slot moves for the clone floor only (m, world; part A2's layout stays as it is for 2015-2025): E12a, turned, stands 1.5 m from E13a, unturned, and in the unison their follows' free hands came within 1.7 cm in the tuck turn (243.1); 8 cm toward -Y opens it"
+ "_nudge": "slot moves for the clone floor only (m, world; part A2's layout stays as it is for 2015-2025): E12a, turned, stands 1.5 m from E13a, unturned, and in the unison their follows' free hands came within 1.7 cm in the tuck turn (243.1); 8 cm toward -Y opens it",
+ "solve_dir": "renders/m3/clones_solve"
 }

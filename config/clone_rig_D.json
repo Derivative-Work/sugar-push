@@ -1,0 +1,125 @@
+{
+ "_doc": "Rig round 31 (decisions 87; blender/dance_clones.py with CLONE_RIG=config/clone_rig_D.json): solve D, the final chorus and outro, beats 304-378.01. A new solve from the rig's start pose at 304, off screen in the bridge: the starter 304-312, SPH 312, the hold 322-324, SP 324, 330, 336, 342, SPH 348 (the reel to her ear), the hold 358-365, the freeze 365-378.01 in the anchor. Every couple in unison with the main couple as on round 30's clone floor (one clone solve placed on 63 slots, the class's lanes and A2's slots as round 30 placed them); the main couple the Follow and lane 1's lead in Partner 3's body.",
+ "builds": {
+  "lead": {
+   "donor": 36,
+   "height_m": 1.82,
+   "solve_fig": 24
+  },
+  "follow": {
+   "donor": 25,
+   "height_m": 1.68,
+   "solve_fig": 27
+  }
+ },
+ "_builds": "round 30's (config/clone_rig.json; decisions 87: the clones stay on figs 24 and 27)",
+ "follow": {
+  "name": "follow3",
+  "fig": 17,
+  "lane": 1,
+  "lead_name": "lead1",
+  "lead_fig": 20
+ },
+ "_follow": "config/m5_sequence.json montage: the canonical solve D has her with lane 1's lead, Partner 3's body (fig 20; the lead clone's face, a look, not the rig's)",
+ "start_beat": 304,
+ "starter": 8,
+ "_start": "the plan's starter item 304-312, weight changes in place from the rig's start pose",
+ "items_lane": "1",
+ "freeze": {
+  "b": 365,
+  "steps_until_b": 364,
+  "to": 378.01,
+  "hold_from_b": 365
+ },
+ "_freeze": "the hold 358-365 is weight changes in place, every beat, in the anchor; the freeze at 365: no step after the last weight change (364), every plan curve held from 365, and from the first frame of 365 every joint is that frame's, to 378.01",
+ "spans": {
+  "final": [
+   304,
+   365
+  ],
+  "final_freeze": [
+   365,
+   378.01
+  ]
+ },
+ "bridge": [
+  288,
+  304
+ ],
+ "_bridge": "the camera plan's frames are contiguous: the bridge (no floor in frame) carries round 30's last frozen frame, class and crowd, from 288 to 304",
+ "clones_from": 223,
+ "source_y": 40.0,
+ "placement": {
+  "solve_dir": "renders/m3/clones_solve"
+ },
+ "_placement": "the class's lanes placed by round 30's moves (its clone follow's first frame as the source point), A2's slots by their centres and angles, E12a's nudge as round 30's",
+ "nudge": {
+  "E12a": [
+   0.0,
+   -0.08
+  ]
+ },
+ "solve_dir": "renders/m3/clones_solve_D",
+ "class_before": false,
+ "clone_tones": {
+  "lead": [
+   0.33,
+   0.36,
+   0.45
+  ],
+  "follow": [
+   0.72,
+   0.63,
+   0.55
+  ]
+ },
+ "ear": {
+  "b": 348,
+  "in": [
+   349.8,
+   351.9
+  ],
+  "out": [
+   353.1,
+   354.0
+  ],
+  "d_ear": 0.15,
+  "alpha_deg": 15,
+  "her_look_deg": 50,
+  "nose_ahead": 0.1,
+  "nose_up": 0.07,
+  "max_lean_m": 0.35,
+  "chain": [
+   [
+    "Spine1",
+    0.15
+   ],
+   [
+    "Spine2",
+    0.35
+   ],
+   [
+    "Neck",
+    0.5
+   ]
+  ],
+  "out_away_m": 0.5,
+  "upright_bone": "Head"
+ },
+ "montage": {
+  "b": [
+   304,
+   340
+  ],
+  "variants": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "_montage": "D_k (CLONE_VARIANT=k): the Follow in lane k with lane k's lead in his own body (config/m5_sequence.json montage.slots), lane k's follow (a follow clone) in lane 1 with lane 1's lead; the same items, styles and streams, so her dance runs on across every cut and only the lead changes",
+ "_ear": "the reel to her ear (SPH 348, S11.8; rig_new rank 1; blender/dance_clones.py EarDancer): from in[0] to in[1] (beats) the lead's upper body leans (the chain's bones, each its share of the way, before the arms are solved, so the hands keep their places) until his head's joint stands beside hers, out from her right ear at alpha_deg from her right toward her front, his nose d_ear from the ear, his face turned to it (the rig's look, its limits); she looks her_look_deg to her left of ahead, her right ear to him; held to out[0], released by out[1] (the push at 354). max_lean_m caps how far his head is taken from where the dance puts it"
+}

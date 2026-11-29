@@ -33,7 +33,11 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import dance_steps as DS  # noqa: E402
 
-CL = json.loads((ROOT / "config" / "clone_rig.json").read_text())
+# (the section's config: round 30's clone floor by default; CLONE_RIG=config/clone_rig_D.json for solve D, round 31; and
+# CLONE_VARIANT=<lane> for D's montage variant D_k)
+CL_PATH = os.environ.get("CLONE_RIG", "config/clone_rig.json")
+CL = json.loads((ROOT / CL_PATH).read_text())
+VARIANT = os.environ.get("CLONE_VARIANT")
 SEEDS = json.loads((ROOT / "config" / "seeds.json").read_text())
 _CLASS_SEED = SEEDS["main"]
 
@@ -49,6 +53,11 @@ def clone_rng(name):
     import re
     nm = re.sub(r"lane\d+", "lane", name)
     return np.random.default_rng([SEEDS["m5_clone_rig"], sum(ord(c) * (i + 1) for i, c in enumerate(nm))])
+
+
+def span_list():
+    """[(name, [b0, b1]), ...]: the section's spans in order, the moving one first, the frozen one last."""
+    return list(CL["spans"].items())
 
 
 def T_of(b):
@@ -79,14 +88,28 @@ def plan_items():
 
 
 def couple_specs(dims, cfg):
-    """The solved couples: the main couple at its lane, the clone couple off the floor at source_y."""
+    """The solved couples: the main couple at its lane (her lead a lead clone, or the body follow.lead_fig), the clone couple
+    off the floor at source_y; for a montage variant (CLONE_VARIANT k: the plan's montage.variants) the Follow with lane k's
+    lead in his own body at lane k, and lane 1's lead (follow.lead_fig) with lane k's follow, a follow clone, at lane 1."""
     B = CL["builds"]
     F = CL["follow"]
     W = DS.load_json("config/world.json")
     lx = cfg["geometry"]["lead_home_x"]
     y1 = W["class_line"]["lane_y"][F["lane"]]
+    lead_fig = F.get("lead_fig", B["lead"]["solve_fig"])
+    if VARIANT is not None:
+        k = int(VARIANT)
+        seq = json.loads((ROOT / "config" / "m5_sequence.json").read_text())
+        body = next(s_["body"] for s_ in seq["montage"]["slots"] if s_["lane"] == k)
+        fk = [x["follow"] for x in seq["lanes"][str(k)]["follows"] if x["b0"] <= CL["start_beat"]][-1]
+        return [
+            {"id": "main", "lead": f"lead{k}", "follow": F["name"], "lead_person": body["body_fig"],
+             "follow_person": F["fig"], "O": [lx, W["class_line"]["lane_y"][k]], "u": [-1.0, 0.0]},
+            {"id": "lane1", "lead": F["lead_name"], "follow": fk, "lead_person": lead_fig,
+             "follow_person": B["follow"]["solve_fig"], "O": [lx, y1], "u": [-1.0, 0.0]},
+        ]
     return [
-        {"id": "main", "lead": F["lead_name"], "follow": F["name"], "lead_person": B["lead"]["solve_fig"],
+        {"id": "main", "lead": F["lead_name"], "follow": F["name"], "lead_person": lead_fig,
          "follow_person": F["fig"], "O": [lx, y1], "u": [-1.0, 0.0]},
         {"id": "clone", "lead": "clone_lead", "follow": "clone_follow", "lead_person": B["lead"]["solve_fig"],
          "follow_person": B["follow"]["solve_fig"], "O": [lx, CL["source_y"]], "u": [1.0, 0.0]},
@@ -136,6 +159,7 @@ class ClonePlan(DS.Plan):
         ins.orn = clone_rng("m5_clone_orn_instructor")
         self.tracks["instructor"] = ins
         self.dims[ins.person] = dims.get(ins.person, DS.DEFAULT_DIMS)
+        self.ear = CL.get("ear")
         self.main_follow = F["name"]
         self.lanes = [s["O"][1] for s in self.specs]
         self.start_b = CL["start_beat"]
@@ -224,7 +248,7 @@ class ClonePlan(DS.Plan):
         on 3 becomes a flat step (lead_tap_flat): his weight on both feet in the freeze (and his hips between them: _sway)."""
         F_ = CL["freeze"]
         tz = self.T(F_.get("hold_from_b", F_["b"]))
-        t_tap = self.T(F_["tap_beat"])
+        t_tap = self.T(F_.get("steps_until_b", F_.get("tap_beat")))
         t_end = self.T(self.build_end + 2)
         for tr in self.tracks.values():
             n0 = len(tr.steps)
@@ -276,7 +300,7 @@ class ClonePlan(DS.Plan):
         F_ = CL["freeze"]
         if tr.role not in ("lead", "instructor") or not F_.get("hips_both_s"):
             return
-        tb = self.T(F_["tap_beat"] + 0.25)
+        tb = self.T(F_.get("steps_until_b", F_.get("tap_beat")) + 0.25)
         S, W = tr.sway, tr.weight
         ts = S.t0 + S.dt * np.arange(len(S.v))
         bl = np.clip((ts - tb) / F_["hips_both_s"], 0.0, 1.0)
@@ -300,8 +324,10 @@ class ClonePlan(DS.Plan):
 
 def _clone_floor_class():
     import bpy
+    from mathutils import Quaternion, Vector
     import dance as DA
     import dance_body as DB
+    smooth01 = DA.smooth01
 
     class CloneFloor(DA.Floor):
         """dance.Floor for the clone floor: the ClonePlan, one local copy of the solve figure per dancer, over beats b0-b1."""
@@ -315,7 +341,8 @@ def _clone_floor_class():
             self.fps = g.fps
             self.frames = list(range(int(round(self.t0 * self.fps)), int(round(self.t1 * self.fps))))
             B = CL["builds"]
-            people = sorted({B["lead"]["solve_fig"], B["follow"]["solve_fig"], CL["follow"]["fig"]})
+            sp_ = couple_specs(None, DS.default_cfg())
+            people = sorted({s_["lead_person"] for s_ in sp_} | {s_["follow_person"] for s_ in sp_} | {B["lead"]["solve_fig"]})
             self.lib = DB.link_people(people)
             self.parent = parent or bpy.context.scene.collection
             self.coll = bpy.data.collections.new("clone_floor")
@@ -336,7 +363,7 @@ def _clone_floor_class():
                 DB.scale_arms(rig, DB.Body(rig), cfg["body"]["arm_proportions"])
                 c["dance_role"], c["dance_name"], c["dance_label"] = tr.role, name, name
                 rig.name = f"clone_{name}_rig"
-                self.dancers[name] = DA.Dancer(name, tr, c, rig, cfg, dims[tr.person])
+                self.dancers[name] = (EarDancer if CL.get("ear") else DA.Dancer)(name, tr, c, rig, cfg, dims[tr.person])
             self.couple_of = {}
             self.report = {"frames": 0}
             self._h = {}
@@ -352,6 +379,107 @@ def _clone_floor_class():
 
         def label(self, name):
             return name
+
+        def solve_frame(self, t, checks=True):
+            # (each dancer knows the time and its partner, for the reel to her ear: EarDancer)
+            if CL.get("ear"):
+                for s_ in self.plan.specs:
+                    ld_, fd_ = self.dancers.get(s_["lead"]), self.dancers.get(s_["follow"])
+                    for d_, p_ in ((ld_, fd_), (fd_, ld_)):
+                        if d_ is not None:
+                            d_._t, d_._partner, d_._grid = t, p_, self.grid
+            return super().solve_frame(t, checks)
+
+    class EarDancer(DA.Dancer):
+        """The reel to her ear (SPH 348, S11.8; round 31): in its window (config ear) the lead's upper body leans so his head
+        comes beside hers, his face to her right ear, before the arms are solved (the hands keep their places); she looks
+        ahead past his left shoulder, her right ear to him. Out of the window, the rig's own look."""
+
+        def ear_w(self):
+            E = CL["ear"]
+            t = getattr(self, "_t", None)
+            if t is None:
+                return 0.0
+            b = self._grid.beat_at(t)
+            a0, a1 = E["in"]
+            z0, z1 = E["out"]
+            if b <= a0 or b >= z1:
+                return 0.0
+            if b < a1:
+                return smooth01((b - a0) / (a1 - a0))
+            if b <= z0:
+                return 1.0
+            return 1.0 - smooth01((b - z0) / (z1 - z0))
+
+        def her_ear(self):
+            """Her right ear (world): her head's REar point (dance_body.measure's face points) as her head stands now."""
+            P = self._partner
+            return P.body.M("Head") @ Vector(P.dims["face"]["REar"])
+
+        def look(self, target, tilt=0.0):
+            w = self.ear_w() if getattr(self, "_partner", None) is not None else 0.0
+            if w <= 0:
+                return super().look(target, tilt)
+            E = CL["ear"]
+            B = self.body
+            if self.role == "follow":
+                # she looks ahead, a little to her left past his shoulder: her right ear to him
+                eye = B.mid("Head")
+                f, l = self.state["f"], self.state["l"]
+                be = math.radians(E["her_look_deg"])
+                aw = (f * math.cos(be) + l * math.sin(be)).normalized() * 3.0
+                return super().look(Vector(target).lerp(eye + aw, w), tilt)
+            if self.role != "lead":
+                return super().look(target, tilt)
+            ear = self.her_ear()
+            P = self._partner
+            fP, lP = P.state["f"], P.state["l"]
+            al = math.radians(E["alpha_deg"])
+            # (beside her head, out from her right ear and a little ahead of it: alpha from her right toward her front)
+            u = (-lP * math.cos(al) + fP * math.sin(al))
+            u = Vector((u.x, u.y, 0.0)).normalized()
+            # where his head's joint goes: beside her ear, his face toward it (the nose about d_ear from the ear)
+            want = ear + u * (E["d_ear"] + E["nose_ahead"]) - Vector((0, 0, E["nose_up"]))
+            if self._grid.beat_at(self._t) > E["out"][0]:
+                # (on the way back he straightens out along the same line, away from her ear, not back across her face:
+                # straight back, his nose passed 18 cm from hers; round 31)
+                want = want + u * (1.0 - w) * E.get("out_away_m", 0.3)
+            # (the spine's bones bend him toward it, each the least rotation taking its share of the way; then the neck turns
+            # back so his head keeps the way it faced, upright, before the look turns his face to her ear: bent alone, his
+            # face went down to the floor and flipped from frame to frame, round 31)
+            def head_rot():
+                return (B.M("Head").to_3x3() @ B.rest[DB.bn("Head")].to_3x3().inverted()).to_quaternion()
+            q0 = head_rot()
+            for _ in range(3):
+                Hj = B.head("Head")
+                D = want - Hj
+                if D.length > E["max_lean_m"]:
+                    D = D * (E["max_lean_m"] / D.length)
+                D = D * w
+                if D.length < 1e-4:
+                    break
+                for bname, share in E["chain"]:
+                    pv = B.head(bname)
+                    r = B.head("Head") - pv
+                    if r.length < 1e-6:
+                        continue
+                    q = r.rotation_difference(r + D * share)
+                    B.turn(bname, q)
+                # his head turned back (about its own joint, or the neck when the neck isn't in the chain): his head as it
+                # faced before the lean
+                qn = q0 @ head_rot().inverted()
+                B.turn(E.get("upright_bone", "Neck"), qn)
+            # his face toward her ear (the rig's own look, its limits), lerped in with the window
+            if os.environ.get("EAR_DEBUG"):
+                Rh = B.M("Head").to_3x3() @ B.rest[DB.bn("Head")].to_3x3().inverted()
+                fw = Rh @ Vector((0, -1, 0))
+                tg_ = Vector(target).lerp(ear, w)
+                d_ = tg_ - B.head("Head")
+                yw = math.degrees(math.atan2(fw.x * d_.y - fw.y * d_.x, fw.x * d_.x + fw.y * d_.y))
+                print(f"EARDBG {self.name} b={self._grid.beat_at(self._t):.3f} w={w:.2f} want-H={(want - B.head('Head')).length:.3f} "
+                      f"fwd=({fw.x:.2f},{fw.y:.2f},{fw.z:.2f}) yaw_needed={yw:.1f} chest_f=({self.state['f'].x:.2f},{self.state['f'].y:.2f})",
+                      flush=True)
+            return super().look(Vector(target).lerp(ear, w), tilt)
 
     return CloneFloor
 
@@ -369,8 +497,8 @@ def solve(out_dir):
     sc = bpy.context.scene
     sc.render.fps = 30
     t_start = time.time()
-    b0 = CL["spans"]["clones"][0]
-    b1 = CL["freeze"]["b"] + 0.25
+    b0 = span_list()[0][1][0]
+    b1 = CL["freeze"]["b"] + 0.25 if VARIANT is None else CL["montage"]["b"][1] + 0.25
     fl = CloneFloor(cfg, b0, b1)
     t_plan = time.time() - t_start
     fl.solve(checks=True, contacts=True)
@@ -399,7 +527,7 @@ def solve(out_dir):
     for nm, tr in fl.plan.tracks.items():
         feet[nm] = {F: [{"t": round(float(k.t), 4), "b": round(float(fl.grid.beat_at(k.t)), 3), "kind": k.kind,
                          "label": k.label, "pos": [round(float(x), 4) for x in np.asarray(k.pos)[:2]]}
-                        for k in tr.feet[F] if fl.grid.beat_at(k.t) > CL["freeze"]["tap_beat"] - 3] for F in "LR"}
+                        for k in tr.feet[F] if fl.grid.beat_at(k.t) > CL["freeze"]["b"] - 4] for F in "LR"}
     (od / "feet_freeze.json").write_text(json.dumps(feet, indent=1))
     print(f"CLONES solved: {len(fl.dancers)} dancers, {len(fl.frames)} frames, plan {t_plan:.0f} s, all "
           f"{time.time() - t_start:.0f} s", flush=True)
@@ -429,7 +557,13 @@ def targets(geo):
     A = geo["clone"]["A"]
     src_O = np.array([cfg["geometry"]["lead_home_x"], CL["source_y"], 0.0])
     out = []
-    b = CL["spans"]["clones"][0]
+    b = span_list()[0][1][0]
+    # (a later section places the class's lanes as round 30 did: its clone follow's first frame as the source point)
+    src_cls = None
+    if CL.get("placement", {}).get("solve_dir"):
+        Zp = np.load(ROOT / CL["placement"]["solve_dir"] / "joints_solved.npz")
+        k0 = Zp["kp_clone_follow"][0]
+        src_cls = [float((k0[8, 0] + k0[11, 0]) / 2), float((k0[8, 1] + k0[11, 1]) / 2), 0.0]
     for k, ln in seq["lanes"].items():
         if int(k) == F["lane"]:
             continue
@@ -441,6 +575,8 @@ def targets(geo):
         ang = 0.0 if side > 0 else math.pi
         out.append({"lead": lead, "follow": fol, "slot": f"lane{k}", "class": True, "angle": ang,
                     "src": "follow_at_223", "dst": [float(pf[0]), float(pf[1]), 0.0], "turned": side < 0})
+        if src_cls is not None:
+            out[-1]["src_point"] = src_cls
     L = json.loads((ROOT / "renders/m4/crowd/take_f/layout.json").read_text())
     for s in L["couples"]:
         th = math.radians(s["theta_deg"]) + (math.pi if s["turned"] else 0.0)
@@ -463,7 +599,7 @@ def place(solve_dir, class_root=None, crowd_root=None):
     geo = json.loads((sd / "geometry.json").read_text())["geo"]
     fr = np.asarray(Z["frames"], int)
     kp = {str(n): Z[f"kp_{n}"].astype(np.float32) for n in Z["names"]}
-    c0, c1 = CL["spans"]["clones"]
+    (sp_move, (c0, c1)), (sp_hold, _bz) = span_list()
     f0, fz, f2 = frame_of(c0), frame_of(CL["freeze"]["b"]), frame_of(CL["freeze"]["to"])
     if fr[0] != f0 or fr[-1] < fz:
         raise SystemExit(f"the solve's frames {fr[0]}-{fr[-1]} don't cover {f0}-{fz}")
@@ -491,7 +627,7 @@ def place(solve_dir, class_root=None, crowd_root=None):
             crowd[t["lead"]], crowd[t["follow"]] = lt, ft
         placed.append({k: t[k] for k in ("lead", "follow", "slot", "class", "turned")} | {"angle_deg": round(math.degrees(t["angle"]) % 360, 2)})
     report = {"main_moved_m": [round(float(x), 4) for x in d_main[:2]], "follow_at_223_round28": [round(float(x), 4) for x in p28],
-              "frames": {"clones": [f0, fz - 1], "freeze": [fz, f2 - 1]}, "placed": placed}
+              "frames": {sp_move: [f0, fz - 1], sp_hold: [fz, f2 - 1]}, "placed": placed, "config": CL_PATH}
 
     def spans(arrs):
         a = {n: v[: i_z] for n, v in arrs.items()}
@@ -504,7 +640,7 @@ def place(solve_dir, class_root=None, crowd_root=None):
     class_root = Path(class_root or ROOT / "renders/m3/dance")
     crowd_root = Path(crowd_root or ROOT / "renders/m5/crowd_solved")
     for root, (A_, H_) in ((class_root, (ca, ch)), (crowd_root, (ra, rh))):
-        for sp_, fr_, arr in (("clones", fr_c, A_), ("freeze", fr_z, H_)):
+        for sp_, fr_, arr in ((sp_move, fr_c, A_), (sp_hold, fr_z, H_)):
             od = root / sp_
             od.mkdir(parents=True, exist_ok=True)
             names = sorted(arr)
@@ -527,17 +663,126 @@ def place(solve_dir, class_root=None, crowd_root=None):
                 "role": role, "skin": skins.get(str(b_["donor"]), {}).get("skin", "light"), "woman": "female" in tex,
                 "age": tex.split("_")[0] if tex else None, "partner": t[other], "slot": t["slot"], "fig": b_["donor"],
                 "solve_fig": b_["solve_fig"], "height_m": b_["height_m"], "build": role, "clone": True, "crowd": True,
-                "turned": t["turned"], "start_beat": c0, "leave_beat": CL["freeze"]["to"]}
+                "turned": t["turned"], "start_beat": CL.get("clones_from", c0), "leave_beat": CL["freeze"]["to"]}
     DC.write_text_atomic(pj, json.dumps(people, indent=1))
-    cl_meta = {"_what": "Round 30: who wears which body from 223 (config/clone_rig.json). The class's names keep their "
-                        "cast entries; every one but the Follow is a clone from 223.",
+    cl_meta = {"_what": f"Who wears which body from {c0} ({CL_PATH}). The class's names keep their cast entries; every one "
+                        f"but the Follow is a clone (her lead: {F.get('lead_fig', 'the lead clone')} as solved).",
                "clones": {n: ("lead" if (n.startswith("lead") or n == "instructor") else "follow")
-                          for n in cls if n != F["name"]},
+                          for n in cls if n != F["name"] and not (F.get("lead_fig") and n == F["lead_name"])},
+               "own_bodies": {F["name"]: F["fig"]} | ({F["lead_name"]: F["lead_fig"]} if F.get("lead_fig") else {}),
                "builds": B, "follow": F["name"], "report": report}
-    for sp_ in ("clones", "freeze"):
+    for sp_ in (sp_move, sp_hold):
         DC.write_text_atomic(class_root / sp_ / "clones.json", json.dumps(cl_meta, indent=1))
     DC.write_text_atomic(sd / "place.json", json.dumps(report, indent=1))
     return report
+
+
+def place_variants(class_root=None):
+    """D's montage variants (D_k) for the camera plan and the edit: renders/m3/dance/montage_k<k>/joints.npz on D's frames
+    304-340, the class's names (lane k: lane k's lead in his own body and the Follow; lane 1: lane 1's lead and lane k's
+    follow; every other lane and the instructor as D has them; the crowd's clones as D: renders/m5/crowd_solved/final), and
+    montage.json: the variants, the plan's cuts (montage.slots) and how far her body jumps at each cut. Each variant's
+    lane-k couple is moved (in the slot's plane) by the one offset that brings her closest to D's Follow at its cuts, in her
+    lane's own frame; its lane-1 couple by D's main couple's move. Atomic."""
+    import dance_crowd as DC
+    class_root = Path(class_root or ROOT / "renders/m3/dance")
+    seq = json.loads((ROOT / "config/m5_sequence.json").read_text())
+    W = DS.load_json("config/world.json")
+    LY = W["class_line"]["lane_y"]
+    F = CL["follow"]
+    m0, m1 = CL["montage"]["b"]
+    f0, f1 = frame_of(m0), frame_of(m1)
+    ZD = np.load(class_root / "final" / "joints.npz")
+    frD = np.asarray(ZD["frames"], int)
+    iD = slice(int(np.where(frD == f0)[0][0]), int(np.where(frD == f1 - 1)[0][0]) + 1)
+    D = {str(n): ZD[f"kp_{n}"][iD].astype(np.float32) for n in ZD["names"]}
+    pl = json.loads((ROOT / CL["solve_dir"] / "place.json").read_text())
+    d_main = np.array([pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0], np.float32)
+    slots = seq["montage"]["slots"]
+    lane_of = {"D": F["lane"]}
+    V = {"D": D}
+    info = {}
+    for k in CL["montage"]["variants"]:
+        sd = ROOT / f"{CL['solve_dir']}_k{k}"
+        Z = np.load(sd / "joints_solved.npz")
+        fr = np.asarray(Z["frames"], int)
+        i_ = slice(int(np.where(fr == f0)[0][0]), int(np.where(fr == f1 - 1)[0][0]) + 1)
+        kp = {str(n): Z[f"kp_{n}"][i_].astype(np.float32) for n in Z["names"]}
+        G_ = json.loads((sd / "geometry.json").read_text())
+        main = G_["specs"][0]
+        lane1 = G_["specs"][1]
+        # her offset: in her lane's frame, the mean over this variant's cut frames of D's Follow less hers
+        cuts_k = sorted({b_ for s_ in slots if s_["lane"] == k for b_ in (s_["b0"], s_["b1"])})
+        idx = [frame_of(b_) - f0 for b_ in cuts_k if f0 <= frame_of(b_) < f1]
+        pD = _pelvis(D[F["name"]][idx]) - np.array([0.0, LY[F["lane"]], 0.0], np.float32)
+        pV = _pelvis(kp[F["name"]][idx]) - np.array([0.0, LY[k], 0.0], np.float32)
+        off = (pD - pV).mean(0)
+        off[2] = 0.0
+        out = dict(D)
+        for n in (main["lead"], main["follow"]):
+            out[n] = kp[n] + off
+        for n in (lane1["lead"], lane1["follow"]):
+            out[n] = kp[n] + d_main
+        V[f"k{k}"] = out
+        lane_of[f"k{k}"] = k
+        od = class_root / f"montage_k{k}"
+        od.mkdir(parents=True, exist_ok=True)
+        names = sorted(out)
+        DC.save_npz_atomic(od / "joints.npz", frames=np.arange(f0, f1), names=np.array(names),
+                           **{f"kp_{n}": out[n] for n in names})
+        info[f"k{k}"] = {"path": str((od / "joints.npz").relative_to(ROOT)), "lane": k, "lead": main["lead"],
+                         "lead_body_fig": main["lead_person"], "her_lane": k, "lane1_lead": lane1["lead"],
+                         "lane1_follow": lane1["follow"], "lane1_follow_build": "follow",
+                         "her_offset_m": [round(float(x), 4) for x in off[:2]],
+                         "geometry": G_["geo"]}
+    # the plan's cuts: D's picture, then each slot's variant, back to D between slots
+    seqc = []
+    prev = "D"
+    for s_ in sorted(slots, key=lambda x: x["b0"]):
+        if seqc and seqc[-1]["b_end"] < s_["b0"] and prev != "D":
+            seqc.append({"b": seqc[-1]["b_end"], "from": prev, "to": "D"})
+            prev = "D"
+        seqc.append({"b": s_["b0"], "b_end": s_["b1"], "from": prev, "to": f"k{s_['lane']}", "lead": s_["lead"]})
+        prev = f"k{s_['lane']}"
+    seqc.append({"b": seqc[-1]["b_end"], "from": prev, "to": "D"})
+    for c in seqc:
+        i = frame_of(c["b"]) - f0
+        a_, b_ = V[c["from"]][F["name"]][i], V[c["to"]][F["name"]][i]
+        a_ = a_ - np.array([0.0, LY[lane_of[c["from"]]], 0.0], np.float32)
+        b_ = b_ - np.array([0.0, LY[lane_of[c["to"]]], 0.0], np.float32)
+        j = np.linalg.norm(a_ - b_, axis=1)
+        c["her_jump_m"] = {"pelvis": round(float(np.linalg.norm(_pelvis(a_) - _pelvis(b_))), 4),
+                           "body_largest": round(float(j[:24].max()), 4), "body_median": round(float(np.median(j[:24])), 4),
+                           "hands_largest": round(float(j[24:].max()), 4), "head": round(float(j[0]), 4)}
+    meta = {"_what": "Round 31: D's montage variants (config/m5_sequence.json montage; CLONE_RIG=config/clone_rig_D.json "
+                     "CLONE_VARIANT=k). Each file is the class on D's frames 304-340 with the Follow in lane k (lane k's lead "
+                     "in his own body) and lane k's follow in lane 1; the crowd's clones are D's (renders/m5/crowd_solved/"
+                     "final). The edit cuts D's picture to the variant at each slot's first beat and back (cuts). Her jumps "
+                     "at the cuts are measured in her lane's own frame (her lane's y taken off).",
+            "frames": [f0, f1 - 1], "beats": [m0, m1], "D": "renders/m3/dance/final/joints.npz",
+            "crowd": "renders/m5/crowd_solved/final/joints.npz", "variants": info, "cuts": seqc}
+    DC.write_text_atomic(class_root / "montage.json", json.dumps(meta, indent=1))
+    return meta
+
+
+def bridge(class_root=None, crowd_root=None, prev="freeze"):
+    """The bridge (CL bridge: 288-304, no floor in frame): the camera plan's frames run on without a gap, so the class and
+    the crowd carry the last frozen frame of the span before (round 30's freeze) to the frame before 304. Atomic."""
+    import dance_crowd as DC
+    b0, b1 = CL["bridge"]
+    fr = np.arange(frame_of(b0), frame_of(b1))
+    out = {}
+    for root in (Path(class_root or ROOT / "renders/m3/dance"), Path(crowd_root or ROOT / "renders/m5/crowd_solved")):
+        Z = np.load(root / prev / "joints.npz")
+        if int(Z["frames"][-1]) + 1 != int(fr[0]):
+            raise SystemExit(f"{root / prev}: ends at {Z['frames'][-1]}, the bridge starts at {fr[0]}")
+        names = [str(n) for n in Z["names"]]
+        od = root / "bridge"
+        od.mkdir(parents=True, exist_ok=True)
+        DC.save_npz_atomic(od / "joints.npz", frames=fr, names=np.array(names),
+                           **{f"kp_{n}": np.repeat(Z[f"kp_{n}"][-1:], len(fr), axis=0) for n in names})
+        out[str(root)] = {"frames": [int(fr[0]), int(fr[-1])], "dancers": len(names), "held_from": int(Z["frames"][-1])}
+    return out
 
 
 # ---------------------------------------------------------------- review renders (Blender)
@@ -560,7 +805,8 @@ def render(name, b0, b1, cams, out_root, size=None):
     sc.render.fps = 30
     DA.stage(world)
     t0 = time.time()
-    f223, fz = frame_of(CL["spans"]["clones"][0]), frame_of(CL["freeze"]["b"])
+    s0 = span_list()[0][1][0]
+    f223, fz = frame_of(s0), frame_of(CL["freeze"]["b"])
 
     def keyhide(objs, f_show, f_hide):
         for o in objs:
@@ -572,14 +818,15 @@ def render(name, b0, b1, cams, out_root, size=None):
                     o.hide_render = v
                     o.keyframe_insert("hide_render", frame=fr_)
     frames = list(range(frame_of(b0), frame_of(b1)))
-    if b0 < CL["spans"]["clones"][0]:
-        info = DA.add_dancers(span=(DC.beat_bar(b0), DC.beat_bar(CL["spans"]["clones"][0])), into_current=True,
+    if b0 < s0:
+        info = DA.add_dancers(span=(DC.beat_bar(b0), DC.beat_bar(s0)), into_current=True,
                               checks=False, contacts=False)
         keyhide([o for d in info["floor"].dancers.values() for o in d.coll.objects], None, f223)
-    fl = CloneFloor(cfg, max(b0, CL["spans"]["clones"][0]), min(b1, CL["freeze"]["b"] + 0.25))
+    fl = CloneFloor(cfg, max(b0, s0), min(b1, CL["freeze"]["b"] + 0.25))
     fl.solve(checks=False, contacts=False)
-    pl = json.loads((ROOT / "renders/m3/clones_solve/place.json").read_text())
-    geo = json.loads((ROOT / "renders/m3/clones_solve/geometry.json").read_text())["geo"]
+    SD_ = ROOT / CL.get("solve_dir", "renders/m3/clones_solve")
+    pl = json.loads((SD_ / "place.json").read_text())
+    geo = json.loads((SD_ / "geometry.json").read_text())["geo"]
     tones = {}
     for role, rgb in CL["clone_tones"].items():
         m = bpy.data.materials.new(f"clone_{role}")
@@ -617,7 +864,7 @@ def render(name, b0, b1, cams, out_root, size=None):
             sp = np.array(t["src_point"])
         else:
             if sp_default is None:
-                Z = np.load(ROOT / "renders/m3/clones_solve/joints_solved.npz")
+                Z = np.load(SD_ / "joints_solved.npz")
                 k = Z["kp_clone_follow"][0]
                 sp_default = np.array([(k[8, 0] + k[11, 0]) / 2, (k[8, 1] + k[11, 1]) / 2, 0.0])
             sp = sp_default
@@ -683,6 +930,155 @@ def render(name, b0, b1, cams, out_root, size=None):
                                                                    "freeze_frame": fz}))
 
 
+def render_D(name, b0, b1, cams, out_root, variant=None, pre=1.0, size=None):
+    """Round 31's review renders of solve D (Blender; CLONE_RIG=config/clone_rig_D.json): D's floor solved over the window
+    (from pre beats before it, rendering only the window), the clone couple instanced on every slot, the main couple moved as
+    placed, the freeze's first frame held. With variant k (a montage variant D_k): D's main couple hidden and lane k's
+    instance left out, and the variant's two couples solved beside it (the Follow with lane k's lead in his own body, moved
+    by montage.json's offset; lane 1's lead with lane k's follow, moved as D's main couple). The Follow and the two named
+    leads (lane 1's, lane k's) in their own figures' looks, the clones in the builds' two tones. Cameras: wide, top, her (a
+    medium from the -Y side of her lane, her lane's y), earA / earB (close on the heads at 352, from the -Y and +Y sides
+    of lane 1)."""
+    global VARIANT
+    import bpy
+    from mathutils import Matrix
+    import dance as DA
+    cfg = DA.cfg_load()
+    world = DS.load_json("config/world.json")
+    LY = world["class_line"]["lane_y"]
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.fps = 30
+    DA.stage(world)
+    t0 = time.time()
+    fz = frame_of(CL["freeze"]["b"])
+    frames = list(range(frame_of(b0), frame_of(b1)))
+    SD_ = ROOT / CL["solve_dir"]
+    pl = json.loads((SD_ / "place.json").read_text())
+    geo = json.loads((SD_ / "geometry.json").read_text())["geo"]
+    F = CL["follow"]
+    VARIANT = None
+    fl = CloneFloor(cfg, max(b0 - pre, span_list()[0][1][0]), min(b1, CL["freeze"]["b"] + 0.25))
+    fl.solve(checks=False, contacts=False)
+    tones = {}
+    for role, rgb in CL["clone_tones"].items():
+        m = bpy.data.materials.new(f"clone_{role}")
+        m.use_nodes = True
+        bs = m.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Base Color"].default_value = (*rgb, 1)
+        bs.inputs["Roughness"].default_value = 0.7
+        tones[role] = m
+    own = {F["name"], F["lead_name"]}
+
+    def dress(fl_, own_):
+        for nm, d in fl_.dancers.items():
+            role = "follow" if d.track.role == "follow" else "lead"
+            if nm in own_:
+                continue
+            for o in d.coll.objects:
+                if o.type == "MESH":
+                    for sl in o.material_slots:
+                        sl.link = "OBJECT"
+                        sl.material = tones[role]
+    dress(fl, own)
+    for nm in (F["name"], F["lead_name"]):
+        fl.dancers[nm].rig.location = (pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0)
+    her_lane = F["lane"]
+    skip = set()
+    vf = None
+    if variant is not None:
+        M = json.loads((ROOT / "renders/m3/dance/montage.json").read_text())
+        info = M["variants"][f"k{variant}"]
+        for nm in (F["name"], F["lead_name"]):
+            for o in fl.dancers[nm].coll.objects:
+                o.hide_render = True
+        skip.add(f"lane{variant}")
+        VARIANT = str(variant)
+        vf = CloneFloor(cfg, max(b0 - pre, span_list()[0][1][0]), min(b1, CL["montage"]["b"][1]))
+        VARIANT = None
+        vf.solve(checks=False, contacts=False)
+        dress(vf, {F["name"], F["lead_name"], info["lead"]})
+        off = info["her_offset_m"]
+        for nm in (info["lead"], F["name"]):
+            vf.dancers[nm].rig.location = (off[0], off[1], 0.0)
+        for nm in (info["lane1_lead"], info["lane1_follow"]):
+            vf.dancers[nm].rig.location = (pl["main_moved_m"][0], pl["main_moved_m"][1], 0.0)
+        her_lane = variant
+    src = bpy.data.collections.new("clone_couple_src")
+    for nm in ("clone_lead", "clone_follow"):
+        c_ = fl.dancers[nm].coll
+        fl.coll.children.unlink(c_)
+        src.children.link(c_)
+    Zs = np.load(SD_ / "joints_solved.npz")
+    Zp = np.load(ROOT / CL["placement"]["solve_dir"] / "joints_solved.npz")
+    for t in targets(geo):
+        if t["slot"] in skip:
+            continue
+        ang = t["angle"]
+        sp = np.array(t["src_point"])
+        dst = np.array(t["dst"])
+        c_, s_ = math.cos(ang), math.sin(ang)
+        tr_ = dst - np.array([c_ * sp[0] - s_ * sp[1], s_ * sp[0] + c_ * sp[1], 0.0])
+        e = bpy.data.objects.new(f"inst_{t['slot']}", None)
+        e.instance_type = "COLLECTION"
+        e.instance_collection = src
+        e.matrix_world = Matrix.Translation(tuple(tr_)) @ Matrix.Rotation(ang, 4, "Z")
+        sc.collection.objects.link(e)
+    print(f"CLONES render scene {name}: variant {variant}, {time.time() - t0:.0f} s", flush=True)
+    out = {}
+    C_ = cfg["cameras"]
+    if "wide" in cams:
+        W = C_["wide"]
+        cam = DA.make_camera("cam_wide", W["lens"])
+        cam.location = W["loc"]
+        cam.rotation_euler = DA.look_rot(W["loc"], W["aim"])
+        out["wide"] = cam
+    if "top" in cams:
+        cam = DA.make_camera("cam_top", 50.0)
+        cam.data.type = "ORTHO"
+        cam.data.ortho_scale = 28.0
+        cam.location = (0.0, 0.0, 30.0)
+        cam.rotation_euler = (0.0, 0.0, math.radians(90))
+        out["top"] = cam
+    if "her" in cams:
+        cam = DA.make_camera("cam_her", 28.0)
+        y = LY[her_lane]
+        cam.location = (-0.35, y - 2.3, 3.3)
+        cam.rotation_euler = DA.look_rot(cam.location, (-0.35, y, 0.9))
+        out["her"] = cam
+    if "earA" in cams or "earB" in cams:
+        Zf = np.load(ROOT / "renders/m3/dance/final/joints.npz")
+        i_ = int(np.where(Zf["frames"] == frame_of(352.0))[0][0])
+        hd = np.concatenate([Zf[f"kp_{F['name']}"][i_, [0, 14, 15, 16, 17]], Zf[f"kp_{F['lead_name']}"][i_, [0, 14, 15, 16, 17]]]).mean(0)
+        for nm_, sg in (("earA", -1.0), ("earB", 1.0)):
+            if nm_ in cams:
+                cam = DA.make_camera(f"cam_{nm_}", 45.0)
+                cam.location = (float(hd[0]), float(hd[1]) + sg * 1.7, float(hd[2]) + 0.05)
+                cam.rotation_euler = DA.look_rot(cam.location, (float(hd[0]), float(hd[1]), float(hd[2]) - 0.12))
+                out[nm_] = cam
+    Rr = cfg["render"]
+    DA.render_settings(tuple(size or Rr["preview_size"]), Rr["preview_samples"])
+    for k, cam in out.items():
+        sc.camera = cam
+        od = Path(out_root) / name / k
+        od.mkdir(parents=True, exist_ok=True)
+        t1 = time.time()
+        last = None
+        for f in frames:
+            fe = min(f, fz)
+            if fe == last and f > fz:
+                import shutil
+                shutil.copyfile(od / f"{f - 1:04d}.png", od / f"{f:04d}.png")
+                continue
+            sc.frame_set(fe)
+            sc.render.filepath = str(od / f"{f:04d}.png")
+            bpy.ops.render.render(write_still=True)
+            last = fe
+        print(f"CLONES render {name} {k}: {len(frames)} frames in {time.time() - t1:.0f} s", flush=True)
+    (Path(out_root) / name / "frames.json").write_text(json.dumps({"frames": frames, "b": [b0, b1], "cams": list(out),
+                                                                   "freeze_frame": fz, "variant": variant}))
+
+
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     cmd = argv[0] if argv else "items"
@@ -692,6 +1088,14 @@ if __name__ == "__main__":
             print(it["kind"], it.get("name"), it["b0"], it["len"])
     elif cmd == "solve":
         solve(argv[1] if len(argv) > 1 else str(ROOT / "renders/m5/clones_solve"))
+    elif cmd == "variants":
+        m_ = place_variants()
+        print(json.dumps({"variants": {k: v["her_offset_m"] for k, v in m_["variants"].items()}, "cuts": m_["cuts"]}, indent=1))
+    elif cmd == "bridge":
+        print(json.dumps(bridge(), indent=1))
+    elif cmd == "renderD":
+        render_D(argv[1], float(argv[2]), float(argv[3]), argv[4].split(","), argv[5],
+                 variant=(int(argv[6]) if len(argv) > 6 and argv[6] != "-" else None))
     elif cmd == "render":
         render(argv[1], float(argv[2]), float(argv[3]), argv[4].split(","), argv[5])
     elif cmd == "place":
