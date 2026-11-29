@@ -1,0 +1,406 @@
+{
+ "shot": "S9.6",
+ "status": "paper",
+ "year": "2026",
+ "frames": [
+  5356,
+  5415
+ ],
+ "window": "clones",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  5346.0,
+  5346.0
+ ],
+ "framing": "medium",
+ "state": {
+  "state": "lights_cut",
+  "exposure": 1.3
+ },
+ "clones": "none: the shot sees no floor (placeholder)",
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 2.3
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": null,
+  "aim": [
+   -3.4000000953674316,
+   17.600000381469727,
+   2.3499999046325684
+  ]
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "31": [
+   "fig_31_seated_play"
+  ],
+  "41": [
+   "fig_41_stand"
+  ],
+  "46": [
+   "fig_46_seated_phone"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.5,
+  "class": 0.0,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 1,
+  "copied": 59,
+  "s_per_frame": [
+   1.55
+  ],
+  "mean_s": 1.55,
+  "total_s": 1.6
+ },
+ "camera_check": {
+  "5356": {
+   "max_abs_dev": 5.960464477539063e-08,
+   "frozen": false,
+   "lens": 32.0,
+   "plan_lens": 32.0
+  },
+  "5386": {
+   "max_abs_dev": 5.960464477539063e-08,
+   "frozen": false,
+   "lens": 32.0,
+   "plan_lens": 32.0
+  },
+  "5415": {
+   "max_abs_dev": 5.960464477539063e-08,
+   "frozen": false,
+   "lens": 32.0,
+   "plan_lens": 32.0
+  }
+ },
+ "dark_in_frame": {
+  "5356": [],
+  "5386": [],
+  "5415": []
+ },
+ "time_map": [
+  [
+   5356,
+   5346.0,
+   false
+  ],
+  [
+   5357,
+   5346.0,
+   false
+  ],
+  [
+   5358,
+   5346.0,
+   false
+  ],
+  [
+   5359,
+   5346.0,
+   false
+  ],
+  [
+   5360,
+   5346.0,
+   false
+  ],
+  [
+   5361,
+   5346.0,
+   false
+  ],
+  [
+   5362,
+   5346.0,
+   false
+  ],
+  [
+   5363,
+   5346.0,
+   false
+  ],
+  [
+   5364,
+   5346.0,
+   false
+  ],
+  [
+   5365,
+   5346.0,
+   false
+  ],
+  [
+   5366,
+   5346.0,
+   false
+  ],
+  [
+   5367,
+   5346.0,
+   false
+  ],
+  [
+   5368,
+   5346.0,
+   false
+  ],
+  [
+   5369,
+   5346.0,
+   false
+  ],
+  [
+   5370,
+   5346.0,
+   false
+  ],
+  [
+   5371,
+   5346.0,
+   false
+  ],
+  [
+   5372,
+   5346.0,
+   false
+  ],
+  [
+   5373,
+   5346.0,
+   false
+  ],
+  [
+   5374,
+   5346.0,
+   false
+  ],
+  [
+   5375,
+   5346.0,
+   false
+  ],
+  [
+   5376,
+   5346.0,
+   false
+  ],
+  [
+   5377,
+   5346.0,
+   false
+  ],
+  [
+   5378,
+   5346.0,
+   false
+  ],
+  [
+   5379,
+   5346.0,
+   false
+  ],
+  [
+   5380,
+   5346.0,
+   false
+  ],
+  [
+   5381,
+   5346.0,
+   false
+  ],
+  [
+   5382,
+   5346.0,
+   false
+  ],
+  [
+   5383,
+   5346.0,
+   false
+  ],
+  [
+   5384,
+   5346.0,
+   false
+  ],
+  [
+   5385,
+   5346.0,
+   false
+  ],
+  [
+   5386,
+   5346.0,
+   false
+  ],
+  [
+   5387,
+   5346.0,
+   false
+  ],
+  [
+   5388,
+   5346.0,
+   false
+  ],
+  [
+   5389,
+   5346.0,
+   false
+  ],
+  [
+   5390,
+   5346.0,
+   false
+  ],
+  [
+   5391,
+   5346.0,
+   false
+  ],
+  [
+   5392,
+   5346.0,
+   false
+  ],
+  [
+   5393,
+   5346.0,
+   false
+  ],
+  [
+   5394,
+   5346.0,
+   false
+  ],
+  [
+   5395,
+   5346.0,
+   false
+  ],
+  [
+   5396,
+   5346.0,
+   false
+  ],
+  [
+   5397,
+   5346.0,
+   false
+  ],
+  [
+   5398,
+   5346.0,
+   false
+  ],
+  [
+   5399,
+   5346.0,
+   false
+  ],
+  [
+   5400,
+   5346.0,
+   false
+  ],
+  [
+   5401,
+   5346.0,
+   false
+  ],
+  [
+   5402,
+   5346.0,
+   false
+  ],
+  [
+   5403,
+   5346.0,
+   false
+  ],
+  [
+   5404,
+   5346.0,
+   false
+  ],
+  [
+   5405,
+   5346.0,
+   false
+  ],
+  [
+   5406,
+   5346.0,
+   false
+  ],
+  [
+   5407,
+   5346.0,
+   false
+  ],
+  [
+   5408,
+   5346.0,
+   false
+  ],
+  [
+   5409,
+   5346.0,
+   false
+  ],
+  [
+   5410,
+   5346.0,
+   false
+  ],
+  [
+   5411,
+   5346.0,
+   false
+  ],
+  [
+   5412,
+   5346.0,
+   false
+  ],
+  [
+   5413,
+   5346.0,
+   false
+  ],
+  [
+   5414,
+   5346.0,
+   false
+  ],
+  [
+   5415,
+   5346.0,
+   false
+  ]
+ ],
+ "wall_s": 3.1
+}

@@ -36,37 +36,55 @@ export const TapeArrow: React.FC<{src: string}> = ({src}) => {
     const a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
     pts.push([a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1]]);
   }
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-  const tip = pts[pts.length - 1], pre = pts[Math.max(0, pts.length - 5)];
-  const ang = Math.atan2(tip[1] - pre[1], tip[0] - pre[0]);
+  const tip = pts[pts.length - 1];
+  // the direction at the tip, from a point a head's length back along the curve
+  const back = pts.find((p) => Math.hypot(p[0] - tip[0], p[1] - tip[1]) <= 34) ?? pts[0];
+  const ang = Math.atan2(tip[1] - back[1], tip[0] - back[0]);
   const hl = 34, hw = 20;
+  const cs = Math.cos(ang), sn = Math.sin(ang);
+  // the shaft stops inside the head (decisions 98): its line ends 0.6 of the head back from the tip, where the head is wider
+  // than the line's round cap; the halo ends at the head's base, so nothing of the line shows through or past the head
+  const cut = (d: number) => {
+    const keep = pts.filter((p) => Math.hypot(p[0] - tip[0], p[1] - tip[1]) >= d);
+    const end: V = [tip[0] - d * cs, tip[1] - d * sn];
+    return [...(keep.length ? keep : [pts[0]]), end];
+  };
+  const toPath = (ps: V[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const showHead = k > 0.92;
+  const line = toPath(showHead ? cut(hl * 0.6) : pts);
+  const halo = toPath(showHead ? cut(hl) : pts);
   const head = [
     [tip[0], tip[1]],
-    [tip[0] - hl * Math.cos(ang) + hw * Math.sin(ang), tip[1] - hl * Math.sin(ang) - hw * Math.cos(ang)],
-    [tip[0] - hl * Math.cos(ang) - hw * Math.sin(ang), tip[1] - hl * Math.sin(ang) + hw * Math.cos(ang)],
+    [tip[0] - hl * cs + hw * sn, tip[1] - hl * sn - hw * cs],
+    [tip[0] - hl * cs - hw * sn, tip[1] - hl * sn + hw * cs],
   ].map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
   return (
     <Frame>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <defs><filter id="arrow-glow" x={-W} y={-H} width={3 * W} height={3 * H} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={6} /></filter></defs>
-        <path d={path} fill="none" stroke="rgba(10,8,6,0.6)" strokeWidth={16} strokeLinecap="round" filter="url(#arrow-glow)" />
-        <path d={path} fill="none" stroke={T.slot} strokeWidth={9} strokeLinecap="round" />
-        {k > 0.92 && <polygon points={head} fill={T.slot} stroke="rgba(10,8,6,0.7)" strokeWidth={3} paintOrder="stroke" />}
+        <path d={halo} fill="none" stroke="rgba(10,8,6,0.6)" strokeWidth={16} strokeLinecap="round" filter="url(#arrow-glow)" />
+        {showHead && <polygon points={head} fill="rgba(10,8,6,0.6)" filter="url(#arrow-glow)" />}
+        <path d={line} fill="none" stroke={T.slot} strokeWidth={9} strokeLinecap="round" />
+        {showHead && <polygon points={head} fill={T.slot} stroke="rgba(10,8,6,0.7)" strokeWidth={3} paintOrder="stroke" strokeLinejoin="round" />}
       </svg>
     </Frame>
   );
 };
 
-/** A consumer tape's pause glyph (two bars), in the camcorder's on-screen white with REC's dark outline, top left
- * where REC sits; no brand marks, no text. */
+/** A consumer tape's pause glyph (decisions 98): two bright white bars, 2.5x the first build (105 px tall at 1920x1080),
+ * on a dark translucent backing with a dark outline, like a VCR's on-screen pause, top left where REC sits; no text, no
+ * brand marks. */
 export const PauseGlyph: React.FC = () => {
-  const u = 6, h = 7 * u, w = 2 * u;
+  const u = 15, h = 7 * u, w = 2 * u, gap = 2 * u, pad = 18;
   const x0 = M.x, y0 = M.y;
+  const bw = 2 * w + gap;
   return (
     <Frame>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        <rect x={x0 - pad} y={y0 - pad} width={bw + 2 * pad} height={h + 2 * pad} rx={10} fill="rgba(0,0,0,0.55)" />
         {[0, 1].map((i) => (
-          <rect key={i} x={x0 + i * (w + 2 * u)} y={y0} width={w} height={h} fill={T.osd} stroke="rgba(0,0,0,0.92)" strokeWidth={4} paintOrder="stroke" />
+          <rect key={i} x={x0 + i * (w + gap)} y={y0} width={w} height={h} fill="#ffffff" stroke="rgba(0,0,0,0.95)" strokeWidth={6}
+            paintOrder="stroke" />
         ))}
       </svg>
     </Frame>

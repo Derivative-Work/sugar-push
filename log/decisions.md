@@ -2370,3 +2370,18 @@ Production log 89.
   paused frame at a glance. The VHS noise stays.
 - **S2.5's whisper gets no lean** (decisions 93's question to the human, answered). The accepted span is untouched.
   Round 33's leans are S4.7, S4.7b, S6.9, S7.2 and the reel at 348.
+
+## 99. 2026-11-29 — The animatic's fixes taken; the watchers lean on the rail; the window guardrail judged on each shot's record (agent, from production log 90; for M5)
+
+Production log 90.
+- **Taken:**
+  - S4.2's first frame plays on the tape, so "SUGAR on 3" shows 3.0 as it comes on;
+  - S9.6's status page on the laptop;
+  - S9.8's hands in a sliver of light;
+  - the hall's people cloned from S8.1;
+  - the watchers looking down;
+  - the arrow's head over its line, and the pause symbol 2.5× larger on a dark backing (decisions 98);
+  - the window check in every render.
+- **A16:** the watchers lean on the rail, hands on it, at slice 3's next pass.
+- **A17:** the window guardrail judges each shot's own record, with the dancers. Any sighting from S7.4 on must be lit.
+  Both counts stay in the report.

@@ -273,7 +273,22 @@
   },
   "S9.6": {
    "people": false,
-   "label": "PLACEHOLDER: the dark DJ booth lit by the laptop's green status page (the DJ isn't cast)"
+   "label": "PLACEHOLDER: the DJ booth lit green by the laptop's status page (the DJ isn't cast)",
+   "camera_rel": {
+    "point": "dj_laptop_screen",
+    "loc": [
+     0.45,
+     1.05,
+     0.55
+    ],
+    "target": [
+     -0.05,
+     -0.9,
+     -0.25
+    ],
+    "lens": 28
+   },
+   "_camera_rel": "over the (uncast) DJ's shoulder onto the laptop's screen, the booth and the dark floor beyond: the paper stand-in looked at the laptop's back"
   },
   "S9.8": {
    "label": "PLACEHOLDER: fused hands (staged artifact, not the rig's)"
@@ -346,8 +361,16 @@
       ],
       "n": 6
      }
-    ]
+    ],
+    "head_down_deg": 32.0,
+    "_head": "decisions 97 (A14): the one face kept, each head and neck tilted down (40/60) to look at the floor"
    }
+  },
+  "hall_people": {
+   "_what": "decisions 97 (A13): from S8.1 the hall's own people (ballroom.json people: table_w1, table_s1, mezz_w in 2026) are clones too, their poses kept: the lead build for anyone standing, men and women alike (as lane 4's woman lead wears it); seated, the build of their sex",
+   "standing": 36,
+   "seated_man": 36,
+   "seated_woman": 25
   }
  },
  "states": {
@@ -366,8 +389,23 @@
   },
   "S9.8": {
    "state": "lights_cut",
-   "exposure": 3.3,
-   "_exposure": "the board's 1.3 left the close on the frozen connection black at 96 mm; opened up 2 stops more so the hands read as shapes against the street's spill (the agent's choice, for the gate)"
+   "exposure": 1.3,
+   "sliver": {
+    "from_camera": [
+     1.2,
+     0.7,
+     0.35
+    ],
+    "energy": 12.0,
+    "cone_deg": 8.0,
+    "blend": 0.5,
+    "color": [
+     0.86,
+     0.9,
+     1.0
+    ]
+   },
+   "_sliver": "decisions 97 (A12): the fused hands (still the staged artifact's placeholder) read faintly in a sliver of the street's light, a narrow spot from the street windows' side onto the joined hands; the board's exposure"
   },
   "S9.9": {
    "state": "dark_phone",
@@ -388,5 +426,13 @@
   "_doc": "the contact sheet's frame where the shot's middle doesn't show its picture",
   "S1.1": 153,
   "S9.9": 5750
- }
+ },
+ "laptop_page": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+ "_laptop_page": "decisions 97 (A11): the M3 kit's 16:10 laptop texture of the status page on the DJ laptop's screen in its cut state (ballroom.py's laptop_cut), its green light the booth's; the full-frame StatusPage overlay is dropped",
+ "window_rule": {
+  "_doc": "decisions 97: the window across the street is lit to the end once lit (brief guardrail): wherever it is seen from S7.4's first frame on, its state must be 'lit'. Checked per shot (shot.json window_across at the check frames; blender/m5_animatic.py --what windowcheck for a whole slice)",
+  "lit_from_frame": 4225
+ },
+ "laptop_page_value": 0.22,
+ "_laptop_page_value": "the page's brightness on the screen (the state's emission strength 2.6 under the board's +1.3 blew the page white): a Hue/Saturation value"
 }

@@ -20131,3 +20131,112 @@ else is drawn at random.
 - **A guardrail to check in every slice from now on:** the apartment window across the street is lit whenever it's in
   frame, from S7.4 to the end.
 - **Taken** as slice 3.
+
+## 90. 2026-11-29 — M5: the animatic's fixes after review (S4.2's first frame on the tape, the status page on the laptop, the fused hands in a sliver of light, the hall's people cloned, the watchers looking down, the window across the street checked lit; the arrow's head over its line and a bigger pause symbol, from the human; built by a subagent, reviewed by the agent; decisions 97, 98)
+
+Agent addendum, 2026-11-29. Nothing committed, nothing generated. Superseded records are in
+`archive/m5_animatic_superseded/<shot>_before_decisions97/`: S4.2 and the 12 rendered slice 3 shots.
+
+### What changed
+
+1. **A15, each shot plays its own tape segment** (`blender/m5_animatic.py` `tape_rig_frame`).
+   - A taped shot's frames take the segment it owns. Where a shot opens on its own segment, a frame up to a quarter beat
+     before the segment's b0 plays that segment.
+   - That applies only where the shot's b0 is the segment's: S4.2, not S4.1, whose pause still starts mid-shot at 73.8.
+   - S4.2's first frame now shows rig beat 74.0 (frame 1476.2) instead of the pause.
+   - "SUGAR on 3" shows 3.0 the frame it comes on (1516), and "PUSH on 4" shows 4.0 on "push" (1556).
+   - S4.2 was re-rendered: its class matches the accepted joints to 0.0 m, and its camera is still re-indexed by rig time
+     (B1).
+2. **A11, the status page is on the DJ laptop's screen** (`laptop_page`).
+   - The M3 kit's 16:10 texture (`renders/m3/remotion/stills/tex_status_screen_1920x1200.png`) replaces ballroom.py's
+     procedural green in the laptop's cut state, at a Hue/Saturation value of 0.22: at full strength it blew white under
+     the board's +1.3.
+   - The booth is lit green by the laptop's own light.
+   - S9.6's stand-in camera now looks over the uncast DJ's shoulder onto the screen, the booth and the dark floor beyond
+     (`camera_rel` from the hall's `dj_laptop_screen`). The paper stand-in saw the laptop's back.
+   - The full-frame StatusPage overlay is dropped. S9.6 is still a placeholder (no DJ).
+3. **A12, the fused hands read faintly** (`sliver`).
+   - A narrow spot (8°, 12 W, near-white) falls on the main couple's joined hands at the freeze. It comes from the
+     camera's side, 1.2 m off, 0.7 m up and 0.35 m to the side, at the board's +1.3.
+   - The joined hands read as a shape in a sliver of light. S9.8 is still the fused hands' placeholder.
+   - S9.9 is unchanged: dark until the phone at 5700.
+4. **A13, the hall's own people are clones from S8.1** (`hall_clones`, config `clones.hall_people`).
+   - Every ballroom.json person is swapped before the build: the lead build (fig 36) for anyone standing, men and women
+     alike; seated, the build of their sex (fig 25 for women, 36 for men). Their poses are kept.
+   - In 2026 that is: table_w1 31 → 25 (seated), table_s1 46 → 36 (seated), mezz_w 41 → 36 (standing).
+   - The scene now holds figs 2 (the window across the street), 17, 25 and 36 only.
+5. **A14, the watchers look down** (`watchers`).
+   - The 13 watchers are posed local copies of fig 36 (its library pose baked), with the one face kept.
+   - Each head and neck is tilted 32° down (40% neck, 60% head). The sign was found by the head's top moving toward the
+     floor, and it came out the same for all 13.
+6. **The window across the street, checked in every shot.**
+   - `blender/m5_animatic.py --what windowcheck --slice <s>`: the hall built per year and light state, the shot's camera
+     every 10th frame plus first, middle and last. It counts 9 points on the apartment glass in frame and seen (a ray
+     cast through the scene, passing glass and the haze), and records the window's state.
+   - Results go to `renders/m5/animatic/windowcheck_<slice>.json`.
+   - Every future shot render records the same at its check frames, with the dancers in the scene
+     (`shot.json` `window_across`).
+   - `scripts/m5/animatic.py check` has a "Window across the street" column. It fails any frame from S7.4 (frame 4225,
+     config `window_rule`) where the window is seen and not lit.
+7. **Decisions 98, the arrow and the pause** (`remotion/src/animatic/Root.tsx`; before and after in
+   `review/m5_animatic_pause_arrow.jpg`).
+   - **The arrow is taken as built.** Its head is now drawn over its line:
+     - the head's direction comes from the point a head's length back along the curve (it had been from 4 samples back,
+       so the head sat crooked);
+     - the shaft ends 0.6 of the head's length inside it, where the head is wider than the line's round cap;
+     - the shaft's halo ends at the head's base, and the head has its own halo.
+     Checked on frames 1501, 1510 and 1515 (fully drawn from 1501): nothing of the line shows through or past the head.
+   - **The pause symbol is 2.5× larger:** bars 105 px tall at 1920×1080, bright white with a dark outline, on a dark
+     translucent rounded backing, like a VCR's on-screen pause. The VHS noise is unchanged.
+
+### The window across the street
+
+| Slice | Shots checked | Seen in | State where seen | From S7.4 |
+| --- | --- | --- | --- | --- |
+| 1 (2015) | 27 (every frame sampled every 10th) | none: no slice 1 camera sees it (S2.6's stand-in doesn't frame it: A8 / decisions 96 for the camera plan) | dark (2015, as built) | n/a (before S7.4) |
+| 3 (2026) | 12 rendered (S9.3, S9.4 are cards) | S9.5 (7 of 7 frames, up to 6 of 9 points), S9.7 (15 of 15, 6 of 9), through the +X windows, dancers aside; with the dancers, 2 of 9 points | lit | **ok: lit wherever seen** |
+
+- S9.1 looks at the hall from the facade, so the window is behind the camera.
+- S9.9's darkness doesn't include it.
+- The pipeline now records it for every later slice, and the check fails any unlit sighting from S7.4 on.
+
+### Re-renders and timing
+
+- **Slice 3:** all 12 rendered shots, 0.63–0.86 s a frame on the moving shots. The queue ran 13:57–14:02.
+- **S4.2:** 226 s, after the queue.
+- **The window checks:** about 25 s each for both slices, no render.
+- **The overlays:** slice 1 44 s, slice 3 24 s.
+- **Re-cuts:** `m5_animatic_slice1.mp4` is 2397 frames, 79.9 s; `m5_animatic_slice3.mp4` is 1315 frames, 43.83 s.
+- **Checks:** `check` for both slices has no FAIL.
+
+### The machine
+
+- No GPU waits.
+- **Two lapses of the 3-process cap:**
+  - At 13:57:30, two queue drivers started together and put a fourth Blender process (S4.2) on the machine for about 5 s,
+    during set-up, before I stopped it and chained it after.
+  - A wait-chain also hung on its own command line (its `pgrep` matched itself). I killed it and ran S4.2 directly.
+- **Disk:** 75 GB free. `renders/m5/animatic` is 3.9 GB.
+- **Manifest:** `bash scripts/manifest.sh` gives 71351 files.
+
+### Open
+
+- **A16.** The watchers' pose is the library's "stand" baked, with the arms hanging. Leaning on the rail with the hands on
+  it would read more like watching. Worth it for the animatic?
+- **A17.** The window check counts glass points without the dancers in the standalone pass, and with them in a shot's
+  own record (S9.5: 6 of 9 against 2 of 9). Which should the guardrail's report use, or both, as now?
+
+#### Lead agent's review
+
+- **Looked at:** `review/m5_animatic_pause_arrow.jpg`, before and after.
+  - **The arrow:** the shaft now ends inside the head, and the head sits square on the line.
+  - **The pause symbol:** two white bars about 2.5× the size, on a dark rounded backing. It reads at a glance.
+- **Checked:** `check` shows no FAIL in either slice, and every taped shot takes its own segment.
+  - "SUGAR on 3" shows 3.0 the frame it comes on (1516), and "PUSH on 4" 4.0 on the word.
+  - The window across the street is checked in every shot: dark in 2015 and never seen there, and lit where S9.5 and
+    S9.7 see it through the street windows.
+- **A16:** yes. The watchers lean on the rail with their hands on it, at the next slice 3 pass. It's cheap and reads
+  as people.
+- **A17:** both counts stay reported. The guardrail decides on the shot's own record, with the dancers: a window seen
+  at all must be lit.
+- **Taken.** Slices 1 and 3 are re-cut.

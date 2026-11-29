@@ -174,11 +174,16 @@ def tape_rig_frame(f, sid):
     if not segs or _SEQ["shots"].get(sid, {}).get("b", [999])[0] >= 90:
         return float(f)
     b = _G.beat_at(f / FPS)
-    s = next((x for x in segs if x["b0"] <= b < x["b1"]), None)
+    own = [x for x in segs if x["shot"] == sid]
+    # decisions 97 (A15): a taped shot's frames take its own segment, so a cut a hair before the segment's beat (S4.2's
+    # first frame, 0.08 frames before 76 on the rig's grid) plays its own segment, not the shot before's
+    s = next((x for x in own if x["b0"] <= b < x["b1"]), None)
+    if s is None and own and own[0]["b0"] - 0.25 <= b < own[0]["b0"] and abs(_SEQ["shots"][sid]["b"][0] - own[0]["b0"]) < 1e-6:
+        s = own[0]                                        # (only where the shot opens on its segment: S4.2, not S4.1)
+    if s is None and own and b >= own[-1]["b1"] and _SEQ["shots"][sid]["b"][1] <= own[-1]["b1"] + 1e-6:
+        s = own[-1]                                       # (the padding past a taped shot carries its own play on)
     if s is None:
-        own = [x for x in segs if x["shot"] == sid]
-        if own and b >= own[-1]["b1"] and _SEQ["shots"][sid]["b"][1] <= own[-1]["b1"] + 1e-6:
-            s = own[-1]
+        s = next((x for x in segs if x["b0"] <= b < x["b1"] and x["shot"] == sid), None)
     if s is None:
         return float(f)
     return _G.time(s["rig"] + (b - s["b0"]) * s["speed"]) * FPS
@@ -205,6 +210,105 @@ def in_frame(M, cam, size, P, margin):
     mx, my = W * margin, H * margin
     ok = front & (px[:, 0] >= -mx) & (px[:, 0] <= W + mx) & (px[:, 1] >= -my) & (px[:, 1] <= H + my)
     return ok
+
+
+def laptop_page(BR):
+    """Decisions 97 (A11): the status page (the M3 kit's 16:10 laptop texture) on the DJ laptop's screen in its cut state,
+    in place of ballroom.py's procedural green; the state's switch and the screen's light are ballroom.py's."""
+    img = ROOT / AN["laptop_page"]
+    m = BR.OBJ["laptop_screen"].active_material
+    nt = m.node_tree
+    fac = BR.K.REG["laptop"][0]
+    sel = fac.node
+    b_in = sel.inputs[7]                                  # (ShaderNodeMix RGBA: B_Color, as ballroom_kit's mix sets it)
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(img), check_existing=True)
+    uv = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(uv.outputs["UV"], tex.inputs["Vector"])
+    hs = nt.nodes.new("ShaderNodeHueSaturation")
+    hs.inputs["Value"].default_value = AN.get("laptop_page_value", 0.3)
+    nt.links.new(tex.outputs["Color"], hs.inputs["Color"])
+    for lk in list(b_in.links):
+        nt.links.remove(lk)
+    nt.links.new(hs.outputs["Color"], b_in)
+    return {"image": AN["laptop_page"], "screen": [round(v, 3) for v in BR.OBJ["laptop_screen"].location]}
+
+
+def sliver(Sv, cam_M=None):
+    """Decisions 97 (A12): a sliver of the street's light on the frozen joined hands (S9.8): a narrow spot from the street
+    windows' side onto the main couple's nearest wrists at the freeze (renders/m3/dance/freeze joints, as placed)."""
+    Z = np.load(ROOT / "renders" / "m3" / "dance" / "freeze" / "joints.npz")
+    a_, b_ = Z["kp_follow3"][0], Z["kp_lead1"][0]
+    best = min(((i, j, float(np.linalg.norm(a_[i] - b_[j]))) for i in (4, 7) for j in (4, 7)), key=lambda x: x[2])
+    hands = Vector(((a_[best[0]] + b_[best[1]]) / 2).tolist())
+    if Sv.get("from_camera") and cam_M is not None:
+        # from the camera's side (what the close sees is what's lit), a little above and to the street's side
+        cp = Vector(np.asarray(cam_M)[:3, 3].tolist())
+        d_ = (cp - hands)
+        d_.z = 0.0
+        d_.normalize()
+        side = Vector((-d_.y, d_.x, 0.0))
+        dist, up, lat = Sv["from_camera"]
+        pos = hands + d_ * dist + Vector((0, 0, up)) + side * lat
+    else:
+        pos = hands + Vector(Sv["from"])
+    ld = bpy.data.lights.new("m5a_sliver", "SPOT")
+    ld.energy = Sv["energy"]
+    ld.spot_size = math.radians(Sv["cone_deg"])
+    ld.spot_blend = Sv.get("blend", 0.4)
+    ld.color = Sv.get("color", (0.62, 0.7, 1.0))
+    ld.use_shadow = True
+    o = bpy.data.objects.new("m5a_sliver", ld)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = pos
+    o.rotation_euler = (hands - pos).to_track_quat("-Z", "Y").to_euler()
+    return {"hands": [round(v, 3) for v in hands], "light_at": [round(v, 3) for v in pos], "energy": Sv["energy"],
+            "cone_deg": Sv["cone_deg"]}
+
+
+def window_state(BR):
+    """The window across the street as ballroom.py builds it for the year (dark / glow / lit) and the light state's
+    apartment level now."""
+    from ballroom import YEAR, STATE
+    lvl = BR.CFG["states"][STATE["state"]].get("apartment", 1.0)
+    mode = YEAR["apartment"]
+    return mode if (mode == "dark" or lvl > 0) else "off"
+
+
+def window_seen(camo, cam, size, BR):
+    """The apartment window across the street through the camera: 9 points on its glass, in frame and not blocked by
+    anything opaque (a ray cast through the scene, passing glass and the haze) -> (in frame, seen) counts."""
+    LAY = BR.CFG["layout"]
+    ap = LAY["apartment"]
+    fx = LAY["facade_x"]
+    sc = bpy.context.scene
+    dg = bpy.context.evaluated_depsgraph_get()
+    M = np.array(camo.matrix_world)
+    org = camo.matrix_world.translation
+    pts = [Vector((fx + 0.3, ap["y"] + dy * ap["width"] / 2 * 0.8, ap["z"][0] + (ap["z"][1] - ap["z"][0]) * (0.5 + dz * 0.4)))
+           for dy in (-1, 0, 1) for dz in (-1, 0, 1)]
+    inside = in_frame(M, cam, size, np.array([list(p) for p in pts]), 0.0)
+    seen = 0
+    for p, ok in zip(pts, inside):
+        if not ok:
+            continue
+        d = (p - org)
+        L = d.length
+        d.normalize()
+        o_ = org.copy()
+        blocked = False
+        for _ in range(12):
+            hit, loc, nrm, idx, ob, mw = sc.ray_cast(dg, o_, d, distance=L - (o_ - org).length - 0.02)
+            if not hit:
+                break
+            nm = ob.name.lower() if ob else ""
+            if "glass" in nm or "haze" in nm or "apartment" in nm:
+                o_ = loc + d * 0.01
+                continue
+            blocked = True
+            break
+        seen += 0 if blocked else 1
+    return int(inside.sum()), seen
 
 
 def freeze_frame():
@@ -307,20 +411,13 @@ def setup_clones(sid, C, log, BR, STG):
     # S8.3a's watchers at the mezzanine rail (decisions 88 C24): still clone figures, rows of the same face
     wat = []
     Wc = AN["clones"].get("watchers", {}).get(sid)
+    tilt = None
     if Wc:
-        nm_ = f"fig_{Wc['fig']:02d}_{Wc['pose']}"
-        lib = BR.K.load_people([nm_])
-        BR.K.into(BR.C["people"])
-        for ri, row in enumerate(Wc["rows"]):
-            for i in range(row["n"]):
-                y = row["y"][0] + (row["y"][1] - row["y"][0]) * (i / max(1, row["n"] - 1))
-                loc = (row["x"], y, Wc["z"])
-                BR.K.person(f"m5a_watch_{ri}_{i}", lib[nm_], loc, BR.K.facing(loc, (Wc["face_x"], y)))
-                wat.append([round(v, 2) for v in loc])
-        BR.K.into(None)
+        tilt = watchers(Wc, BR, wat)
     log["clones"] = {"span": [b0, b1], "solve_frames": [fl.frames[0], fl.frames[-1]], "freeze_frame": freeze_frame(),
                      "vs_rig_solve_m": dev, "main_moved_m": pl["main_moved_m"], "dressed": done,
-                     "instances": inst, "hidden_slots": skipped, "watchers": {"fig": Wc["fig"], "n": len(wat)} if Wc else None,
+                     "instances": inst, "hidden_slots": skipped,
+                     "watchers": {"fig": Wc["fig"], "n": len(wat), "head_tilt": tilt} if Wc else None,
                      "follow_face": AN["clones"]["follow_face"], "solve_s": round(time.time() - t0, 1)}
     log["class_hidden"] = class_hidden
     log["class_people"] = {n: {"fig": d.track.person, "donor": None if n == F["name"] else
@@ -329,6 +426,89 @@ def setup_clones(sid, C, log, BR, STG):
     log["class_vs_accepted_joints"] = {"span": "clones (the rig's solve)", "frames": len(fl.frames),
                                        "max_abs_m": max(dev.values()) if dev else None}
     return fl, class_hidden
+
+
+def watchers(Wc, BR, wat):
+    """S8.3a's watchers (decisions 88 C24, 97 A14): fig Wc["fig"] in its library pose as posed local copies (the pose
+    baked from the library's action), placed in rows at the rail facing the floor, each head and neck tilted down
+    (Wc["head_down_deg"], split neck and head) so the face looks at the floor; the sign is found by the head's top moving
+    toward the floor."""
+    import dance_body as DB
+    nm_ = f"fig_{Wc['fig']:02d}_{Wc['pose']}"
+    lib = BR.K.load_people([nm_])
+    src = lib[nm_]
+    src_rig = next(o for o in src.objects if o.type == "ARMATURE")
+    act = src_rig.animation_data.action if src_rig.animation_data else None
+    parent = bpy.data.collections.new("m5a_watchers")
+    bpy.context.scene.collection.children.link(parent)
+    sc = bpy.context.scene
+    deg = Wc.get("head_down_deg", 30.0)
+    out = []
+    for ri, row in enumerate(Wc["rows"]):
+        for i in range(row["n"]):
+            y = row["y"][0] + (row["y"][1] - row["y"][0]) * (i / max(1, row["n"] - 1))
+            loc = Vector((row["x"], y, Wc["z"]))
+            c, rig = DB.local_copy(src, f"m5a_watch_{ri}_{i}", parent)
+            if act is not None:
+                rig.animation_data_create()
+                rig.animation_data.action = act
+                sc.frame_set(sc.frame_current)
+                bpy.context.view_layer.update()
+                basis = {pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones}
+                rig.animation_data.action = None
+                for pb in rig.pose.bones:
+                    pb.matrix_basis = basis[pb.name]
+            rz = BR.K.facing(tuple(loc), (Wc["face_x"], y)) + math.pi
+            rig.matrix_world = Matrix.Translation(loc) @ Matrix.Rotation(rz, 4, "Z")
+            bpy.context.view_layer.update()
+            fwd = Vector((Wc["face_x"] - loc.x, 0.0, 0.0)).normalized()
+            hd = rig.pose.bones["mixamorig:Head"]
+            top0 = rig.matrix_world @ hd.tail
+            sign = None
+            for sgn in (1.0, -1.0):
+                for bn, share in (("mixamorig:Neck", 0.4), ("mixamorig:Head", 0.6)):
+                    pb = rig.pose.bones[bn]
+                    pb.rotation_mode = "QUATERNION"
+                    pb.matrix_basis = basis_of(pb) @ Matrix.Rotation(math.radians(sgn * deg * share), 4, "X")
+                bpy.context.view_layer.update()
+                moved = (rig.matrix_world @ rig.pose.bones["mixamorig:Head"].tail) - top0
+                if moved.dot(fwd) > 0 and moved.z < 0.001:
+                    sign = sgn
+                    break
+                for bn in ("mixamorig:Neck", "mixamorig:Head"):
+                    pb = rig.pose.bones[bn]
+                    pb.matrix_basis = BASIS0[pb.as_pointer()]
+            out.append([round(loc.x, 2), round(loc.y, 2), round(loc.z, 2)])
+            wat.append(out[-1])
+            BASIS0.clear()
+    return {"deg": deg, "sign": sign, "n": len(out)}
+
+
+BASIS0 = {}
+
+
+def basis_of(pb):
+    """A bone's basis before this script's tilt (kept once, so a second try starts from the same pose)."""
+    k = pb.as_pointer()
+    if k not in BASIS0:
+        BASIS0[k] = pb.matrix_basis.copy()
+    return BASIS0[k]
+
+
+def hall_clones(BR):
+    """Decisions 97 (A13): from S8.1 the hall's own people are clones too, in the clone builds: the lead build (fig 36) for
+    anyone standing, men and women alike, as lane 4's woman lead wears it; seated, the build of their sex (odd figures are
+    women: the follow build, fig 25). Their poses are kept."""
+    B = AN["clones"]["hall_people"]
+    out = []
+    for p_ in BR.CFG["people"]["list"]:
+        if p_["pose"] in ("stand", "phone", "phone_up", "walk", "raised", "raised_one", "bowed"):
+            new = B["standing"]
+        else:
+            new = B["seated_woman"] if p_["who"] % 2 == 1 else B["seated_man"]
+        out.append({"name": p_["name"], "was": p_["who"], "now": new, "pose": p_["pose"]})
+        p_["who"] = new
+    return out
 
 
 def scale_people():
@@ -453,11 +633,25 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     if sid == "S1.1":
         door0 = AN["s1_1"]["door"][0][1]
     ST_ = AN.get("states", {}).get(sid, {})
+    if W.get("kind") == "clones" and AN["clones"].get("hall_people"):
+        log["hall_people_cloned"] = hall_clones(BR)
     kw = {}
     if ST_.get("phone"):
         kw = phone_points()
     info_b = BR.build(year=year, state=ST_.get("state", "lit"), into_current=False, people=True, door_open=door0, **kw)
     log["state"] = dict(ST_, **({"phone_at": kw} if kw else {}))
+    PHr = (AN["placeholders"].get(sid) or {}).get("camera_rel")
+    if PHr:                 # (a stand-in placed from a point the hall's build gives: S9.6 over the DJ's shoulder)
+        P0 = Vector(BR.POINTS[PHr["point"]])
+        loc_, tgt_ = P0 + Vector(PHr["loc"]), P0 + Vector(PHr["target"])
+        Mr = np.array(Matrix.Translation(loc_) @ (tgt_ - loc_).to_track_quat("-Z", "Y").to_matrix().to_4x4())
+        rows[:] = [(f, t, Mr, fr) for (f, t, M, fr) in rows]
+        cam["lens"] = float(PHr["lens"])
+        log["camera_rel"] = {"point": PHr["point"], "loc": [round(v, 3) for v in loc_], "target": [round(v, 3) for v in tgt_]}
+    if AN.get("laptop_page") and BR.OBJ.get("laptop_screen") is not None:
+        log["laptop_page"] = laptop_page(BR)
+    if ST_.get("sliver"):
+        log["sliver"] = sliver(ST_["sliver"], rows[0][2])
     sc = bpy.context.scene
     sc.render.fps = FPS
     t1 = time.time()
@@ -715,6 +909,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     import shutil
     check_at = {rows_r[0][0], rows_r[len(rows_r) // 2][0], rows_r[-1][0]}
     cut_done = [None]
+    win_seen = {}
     FZ = freeze_frame() if W.get("kind") == "clones" else None
 
     def check_frame(f, frozen):
@@ -723,6 +918,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         cam_check[f] = {"max_abs_dev": float(np.abs(mw - ref).max()), "frozen": bool(frozen),
                         "lens": cd.lens, "plan_lens": float(cam["npz"]["lens"]) if cam["npz"] is not None else cam["lens"]}
         dark_seen[f] = dark_in_frame(fl, dd, dark, class_hidden, camo, cam, size)
+        win_seen[f] = dict(zip(("in_frame", "seen"), window_seen(camo, cam, size, BR)), state=window_state(BR))
 
     for (f, t, M, frozen) in todo:
         out = sd / "frames" / f"{f:04d}.png"
@@ -792,6 +988,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
                      "total_s": round(float(np.sum(per_frame)), 1)}
     log["camera_check"] = cam_check
     log["dark_in_frame"] = dark_seen
+    log["window_across"] = win_seen
     log["time_map"] = [[r[0], round(r[1], 3), bool(r[3])] for r in rows]
     log["wall_s"] = round(time.time() - T0, 1)
     (sd / ("shot_test.json" if a.test else "shot.json" if not a.frames else f"shot_{a.frames}.json")).write_text(
@@ -893,6 +1090,70 @@ def do_classcheck(a):
     print("M5ANIM classcheck", json.dumps(rep), flush=True)
 
 
+def do_windowcheck(a):
+    """The window across the street in every shot of a slice (decisions 97): the hall built for the shot's year and light
+    state (its own people as the shot has them), the shot's camera every 10th frame and at its first, middle and last,
+    the window's 9 glass points in frame and seen (a ray cast past glass and the haze), and its state (dark, glow, lit).
+    No render. -> renders/m5/animatic/windowcheck_<slice>.json"""
+    import ballroom as BR
+    S = AN["slices"][a.slice]
+    shots = [x for x in (a.shots.split(",") if a.shots else S["shots"]) if not (AN["placeholders"].get(x) or {}).get("card")]
+    size = tuple(AN["size"])
+    out = {}
+    built = None
+    for sid in shots:
+        C = CAMS["shots"][sid]
+        OV = AN.get("camera_override", {}).get(sid)
+        if OV:
+            ch = json.loads((ROOT / OV["from"]).read_text())[sid]["chosen"]
+            C = dict(C, _override={"loc": ch["loc"], "target": ch["target"], "lens": ch["lens"]})
+        PHc = (AN["placeholders"].get(sid) or {}).get("camera")
+        if PHc:
+            C = dict(C, stand_in_camera=PHc)
+        rows, cam, (f0, f1) = time_map(sid, C)
+        W0 = AN["spans"][window_of(int(rows[0][1]))]
+        ST_ = AN.get("states", {}).get(sid, {})
+        key = (C["year"], ST_.get("state", "lit"), W0.get("kind"))
+        if built != key:
+            scale_people()
+            if W0.get("kind") == "clones" and AN["clones"].get("hall_people"):
+                hall_clones(BR)
+            BR.build(year=C["year"], state=ST_.get("state", "lit"), into_current=False, people=True)
+            cd = bpy.data.cameras.new("m5a_wcam")
+            camo = bpy.data.objects.new("m5a_wcam", cd)
+            bpy.context.scene.collection.objects.link(camo)
+            cd.sensor_width, cd.sensor_fit = 36.0, "AUTO"
+            built = key
+        PHr = (AN["placeholders"].get(sid) or {}).get("camera_rel")
+        if PHr:
+            P0 = Vector(BR.POINTS[PHr["point"]])
+            loc_, tgt_ = P0 + Vector(PHr["loc"]), P0 + Vector(PHr["target"])
+            Mr = np.array(Matrix.Translation(loc_) @ (tgt_ - loc_).to_track_quat("-Z", "Y").to_matrix().to_4x4())
+            rows = [(f, t, Mr, fr) for (f, t, M, fr) in rows]
+            cam["lens"] = float(PHr["lens"])
+        cd.lens = cam["lens"]
+        cd.sensor_width = cam["sensor_width"]
+        pick = sorted({r[0] for r in rows[::10]} | {rows[0][0], rows[len(rows) // 2][0], rows[-1][0]})
+        res = {}
+        for f, t, M, fr in rows:
+            if f not in pick:
+                continue
+            if ST_.get("cut_at_freeze") and f >= freeze_frame():
+                BR.apply_state(ST_["cut_at_freeze"])
+            camo.matrix_world = Matrix([list(r_) for r_ in M])
+            bpy.context.view_layer.update()
+            n_in, n_seen = window_seen(camo, cam, size, BR)
+            res[f] = {"in_frame": n_in, "seen": n_seen, "state": window_state(BR)}
+        if ST_.get("cut_at_freeze"):
+            BR.apply_state(ST_.get("state", "lit"))
+        seen_frames = [f for f, v in res.items() if v["seen"]]
+        out[sid] = {"year": C["year"], "frames_checked": len(res), "frames_seen": len(seen_frames),
+                    "max_points_seen": max((v["seen"] for v in res.values()), default=0),
+                    "states": sorted({v["state"] for v in res.values()}), "seen_at": seen_frames[:12], "per_frame": res}
+        print(f"M5ANIM window {sid}: seen at {len(seen_frames)} of {len(res)} frames, {out[sid]['states']}", flush=True)
+    (OUT / f"windowcheck_{a.slice}.json").write_text(json.dumps(out, indent=1))
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -903,6 +1164,8 @@ def main():
     ap.add_argument("--samples", type=int, default=AN["samples"])
     ap.add_argument("--frames", default="")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--slice", default="slice1")
+    ap.add_argument("--shots", default="")
     a = ap.parse_args(argv)
     if a.what == "poses":
         do_poses(a)
@@ -910,6 +1173,8 @@ def main():
         do_shot(a)
     elif a.what == "classcheck":
         do_classcheck(a)
+    elif a.what == "windowcheck":
+        do_windowcheck(a)
     else:
         raise SystemExit(a.what)
 

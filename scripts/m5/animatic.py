@@ -371,8 +371,7 @@ def cue_layers(name):
         layers.append(L("Caption", "S9.1", {"text": "Mar 2026: first social media addiction verdict", "at": mark("S9.1")}))
     if "S9.3" in want:
         layers.append(L("Caption", "S9.3", {"text": "Nov 3: data center measures", "at": mark("S9.3")}))
-    if "S9.6" in want:
-        layers.append(L("StatusPage", "S9.6", {}))
+    # (S9.6's status page is on the DJ laptop's screen in the picture, decisions 97 A11: no full-frame overlay)
     for l_ in layers:
         l_["from"] -= lo
     return {"frames": hi - lo + 1, "layers": layers}
@@ -611,6 +610,7 @@ def cmd_sheet(a):
 # ---------------------------------------------------------------- checks
 
 BANNED = {8, 23, 43}
+WCHK = {}
 HALL_BANNED = {2}          # fig 2: only the silhouette in the window across the street, never in the hall (decisions 91 K12)
 HINTED = ["camcorder", "camera", "clock", "9:00", "coat", "ring", "note", "window", "red light", "envelope", "notice",
           "dust", "phone", "clicker", "monitor", "tapes", "sign"]
@@ -638,6 +638,9 @@ def cmd_check(a):
     CC = json.loads((ROOT / "config/m5_crowd_cast.json").read_text())["dancers"]
     M5CAST = json.loads((ROOT / "config/m5_cast.json").read_text())["dancers"]
     lay = json.loads((OUT / "overlays" / f"{a.slice}.json").read_text()) if (OUT / "overlays" / f"{a.slice}.json").exists() else cue_layers(a.slice)
+    global WCHK
+    wp = OUT / f"windowcheck_{a.slice}.json"
+    WCHK = json.loads(wp.read_text()) if wp.exists() else {}
     rows, res = [], {}
     for s in S["shots"]:
         C = plan_of(s)
@@ -727,6 +730,18 @@ def cmd_check(a):
                 b_rig = beat_at(t / FPS)
                 errs.append(abs(b_rig - tape_rig_beat(b_screen)) if not fz else 0.0)
             r["tape"] = f"max {max(errs):.3f} beats off the plan's tape"
+        # the window across the street (decisions 97): seen where, in what state; lit wherever seen from S7.4 on
+        WC = WCHK.get(s)
+        lit_from = A.get("window_rule", {}).get("lit_from_frame", 10 ** 9)
+        if WC:
+            bad = [int(f_) for f_, v in WC["per_frame"].items() if v["seen"] and int(f_) >= lit_from and v["state"] != "lit"]
+            r["window"] = (f"seen at {WC['frames_seen']} of {WC['frames_checked']} frames ({WC['max_points_seen']}/9 points), "
+                           f"{'/'.join(WC['states'])}" if WC["frames_seen"] else f"not seen ({'/'.join(WC['states'])})")
+            r["window"] = ("FAIL " if bad else "") + r["window"]
+        else:
+            wa = sj.get("window_across", {})
+            r["window"] = ("seen " if any(v["seen"] for v in wa.values()) else "not seen ") + \
+                "/".join(sorted({v["state"] for v in wa.values()})) if wa else "n/a"
         r["s_per_frame"] = sj["render"]["mean_s"]
         r["rendered"] = sj["render"]["rendered"]
         r["copied"] = sj["render"]["copied"]
@@ -837,15 +852,15 @@ def cmd_check(a):
                        "burn_in": "working labels only: shot, beats, year; PLACEHOLDER lines describe the picture column"}
     (OUT / f"checks_{a.slice}.json").write_text(json.dumps(res, indent=1))
     # the tables, as markdown
-    md = ["| Shot | Frames | Camera vs plan | Hidden and cleared absent | Follow | Banned figs | Dark-skinned in view | Tape | s/frame |",
-          "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    md = ["| Shot | Frames | Camera vs plan | Hidden and cleared absent | Follow | Banned figs | Dark-skinned in view | Tape | Window across the street | s/frame |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         if r.get("state"):
-            md.append(f"| {r['shot']} | {r['frames']} | {r['state']} | | | | | | |")
+            md.append(f"| {r['shot']} | {r['frames']} | {r['state']} | | | | | | | |")
             continue
         md.append(f"| {r['shot']} | {r['frames']}{'' if r['frames_ok'] else ' MISSING'} ({r['rendered']} rendered, {r['copied']} copied) | {r['camera']} | "
                   f"{r['hidden_absent']} ({r['hidden_n']}) | {r['follow']} | {r['banned']} ({r['figs_n']} figures) | {r['dark']} | "
-                  f"{r.get('tape', '')} | {r['s_per_frame']} |")
+                  f"{r.get('tape', '')} | {r.get('window', '')} | {r['s_per_frame']} |")
     md += ["", "| Overlay | Song frame | Beat | On | Off (frames) |", "| --- | --- | --- | --- | --- |"]
     for c in cue:
         md.append(f"| {c['overlay']} | {c['song_frame']} | {c['beat']} | {c['on']} | {c['off_frames']} |")
