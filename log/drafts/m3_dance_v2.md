@@ -4560,6 +4560,277 @@ Made with `scratch/m3_dance/r23/run_strips_r23.sh`, `couple_cam23.py` (a view lo
   his forearm in her torso at 79 (3.0 cm). Each would be a per-couple piece, and per-couple pieces move their neighbours.
   Accept them, or take them next round?
 
+### Twenty-fourth round: the tuck turn on round 15's timing (decisions 68)
+
+The human answered open question 47 at the M4 gate (human interventions 33): "For the tuck turn: I prefer late timing over
+impossible geometry or dangerous movements". Decisions 68 made that a standing rule for the dance: where timing and geometry
+trade, timing gives. Round 24 is the first step of M5. Its order:
+- A, every tuck turn, the main couple's and the class's, back on round 15's timing with its legs apart, the rest of rounds 16
+  to 23 kept, and the lead's cue still a count early;
+- B, the tuck turn's arm contacts (question 75) re-solved under the later timing;
+- C, nothing worse than round 23 on any standing check.
+
+The round was time-boxed to about four hours (18:35 to about 22:35), with up to three whole trials side by side, each its own
+copy of the code with its own output root. So **what is still unmet is listed as unmet below**, with its numbers. Round 23's
+renders were already in `renders/m3/dance_round23/` (archived at round 23's review; `rsync -c` finds no file different from
+`renders/m3/dance/` before this round ran).
+
+**Where it landed** (round 23 -> round 24; the full table is under C):
+- **A, met.** Every tuck turn, the main couple's three and the class's eleven, is on round 15's timing again, within 0.15 beat:
+  her hips half round at a median 5.00 (round 15: 5.12; round 23: 4.73) and all round at 5.73 (5.82; 5.40). Her legs through
+  her own in the tuck turns 22 -> 0 frames, and her shins within 6 cm of each other there 23 -> 2 frames (closest 0.3 -> 3.1
+  cm). His hand is up by 3 as before: 90% of its raise by 2.67 to 3.04 in every tuck turn, 25 to 38 cm over his shoulder at 3,
+  the raise readable by 1.92 to 2.00 as before, now at least 2.26 beats before her turn (1.96).
+- **B, met.** No arm in an arm and no arm on a chest over 1 cm in any tuck turn: his arm into hers 4.7 and 5.5 cm -> none, her
+  arm on his chest 2.8 cm -> none (the nearest, the Follow's arm by Lead 1's (lead3's) chest at verse 1's 48, 0.6 cm on the
+  capsules).
+  Timing gave: the hand comes down after she is round, later before an underarm pass (whose raise then starts 0.5 later), and
+  a near-equal couple's hands let go a quarter beat later before the rotation.
+- **C, mostly kept, some small misses.** Better: her shoulder past the gate 93 -> 66 arm-frames (her arm in the tuck turns 43
+  -> 15), own legs 41 -> 20 frames, the dip at 2 10 -> 11 of 11, the feet in the hold 4 -> 2 frames, turns 485 -> 459 deg/s.
+  Missed, each small and each with its cause below: hand moves over 1.3 m/s in verse 1 0 -> 2 (1.31 and 1.33, the held hands
+  1.30 -> 1.33 m/s); her feet crossed into one whip's hold, 2 frames (chorus 1's at 72), and the feet between 84/91 -> 83/90;
+  his forearm on her upper arm in that whip's hold 4.3 -> 4.9 cm at the deepest (the median as before); that whip's anchor
+  7.5 -> 8.1 cm (within round 21 + 1); the tuck turn's pelvis drop 5.6 -> 5.8 cm (at round 14 + 1); the release before rotation
+  1 still before her walk, but by 0.20 beat, not 0.40; ankle jumps 237 -> 242; between patterns 1 -> 2 frames (shallower).
+
+**A. The tuck turn back on round 15's timing.** *What round 16 changed for the timing* (`git diff 8a2b650 4ba7dfa`, and
+round 16's A above), all in `dance_steps.py`:
+- `TUCK_TURN` (3.91, 1.94, 0.25) -> (3.7, 1.62, 0.15): her turn from 3.7 over 1.62 beats, easing over 15% of it;
+- `TUCK_TRAVEL`, new: her way back to her anchor held while she pivots on 4 (35% by 4.3, 45% by 5.0), where round 15 had an
+  even way back over 3.7 to 5.75 (kept even before a rotation's release, `G["to_release"]`);
+- `TUCK_STEP5_UNDER`, new: her right foot of 5 a small step under her, not along her way;
+- `TUCK_LAG_KEPT`, new: her steps from 3 to 6 keep the lag she had before the turn;
+- `TUCK_STEPS`: round 15's 4 (-0.10, 0), 5 (-0.10, -0.08), &5 (-0.06, 0.14) -> 4 (-0.05, 0.04), &5 as was;
+- `TUCK_DOWN` (5.0, 6.75) -> (4.6, 6.4), and before a release or an underarm pass (4.7, 6.45) and (4.55, 6.3) -> (4.45, 6.2) and
+  (4.5, 6.3).
+
+Rounds 17 to 23 built on the turn on 4 without changing its timing: `TUCK_DOWN`'s end 6.4 -> 6.8 and his step in
+(`TUCK_LEAD_IN`, round 19), the near-equal couples' way back (`TUCK_TRAVEL_EQ`, rounds 19 and 20), the tall leads' shorter step
+in (21) and his left foot of 4 back (22), the arms' pushes and her shoulder blade's reach (19 and 20).
+
+*What changed.* Round 16's timing pieces undone on round 23's code, each kept as a switch (`TUCK_TRAVEL` None, `TUCK_STEP5_UNDER`
+None), with four things the later turn needs on round 23's code:
+- `TUCK_TURN` (3.91, 1.94, 0.25), `TUCK_TRAVEL` None (round 15's even way back), `TUCK_STEP5_UNDER` None, `TUCK_STEPS` round 15's
+  for 5 and &5, `TUCK_LAG_KEPT` off but for her anchor (below), `TUCK_DOWN` (5.0, 6.8) (round 15's start, round 19's end);
+- **the near-equal couples' held way back off** (`TUCK_TRAVEL_EQ` None). Timed for the turn on 4, it holds her near him until 5
+  and then sends 80% of her way back while she turns her second half: with it (trial A1) her legs went through each other in
+  follow6's tuck turns (5 frames, 4.4 cm), and her raised arm went 4 to 5 cm into his head at 5.5 (capsules UpperArm/head and
+  ForeArm/head, new), 6.8 cm onto his chest. Off (A3), her legs through her own in all 14 tuck turns 22 -> 0 frames, and no arm
+  in an arm;
+- **her anchor steps of the tuck turn, &5 and 6, keep the lag she had before the turn** (`TUCK_LAG_KEPT` ("&5", "6"); round 16
+  had 3 to 6, round 15 none). With none, her steps into the anchor take the lag the turn reads (she runs behind the plan while
+  she turns), and her facing, keyed to her steps, finishes later: on the same hands (trials P13, C1 to C3), her raised arm was
+  past the shoulder gate in 53 arm-frames of the tuck turns with none, 53 with 6 alone (C3, and her legs through 1 frame), 21
+  with &5 and 6 (C1), 16 with 5, &5 and 6 (C2, but her turn done 0.15 beat before round 15's), 58 with round 16's 3 to 6 (B2,
+  her legs through 1 frame). The cost: her turn about 0.1 beat earlier than round 15's (below);
+- **the hand down after she is round where something follows the tuck turn.** Round 15's earlier hand before a rotation's
+  release (from 4.7) and before an underarm pass (from 4.55) started down with her only a quarter to half round under the later
+  turn: her arm went 69 degrees behind her side line at 5.13 in rotation 1's tuck at 60 (follow1, before an underarm pass, 17
+  arm-frames over), the joined hands reached 1.37 m/s before rotation 1 and her hand came down at 1.02 m/s. Now:
+  - before an underarm pass, from 4.9 to 6.8 (`TUCK_DOWN_UAP`), and the underarm pass after a tuck turn raises over 0.8 to 2.6
+    rather than 0.3 to 2.1, as long a raise (`UAP_RAISE_AFTER_TUCK`, `c.prev_name`): follow1's arm at 60, 17 -> 0 arm-frames over;
+  - before a rotation's release, whose beat the instructor's call fixes, from 4.85 to 6.5, on a cubic ease (`TUCK_DOWN_RELEASE`,
+    `TUCK_DOWN_RELEASE_EASE`, `smooth3`): its peak is 1.5 times its mean speed rather than the minimum-jerk's 1.875, for the
+    shorter time the release leaves. The hands let go over 6 to 6.6 and the hand is cut to down at 6.7 (`Plan._rotate`); ending
+    the hand's move later than 6.5 (5.0 to 6.7, 4.85 to 6.6, 5.0 to 6.5 cubic) read follow0 (lead0's partner) as walking off
+    1.43 beats before the hands opened (her anchor still moving as they opened), and took the joined hands to 1.45 to 1.67 m/s;
+    from 4.75 (minimum-jerk) the hands reached 1.41 m/s;
+- **her step of 4 a little along her way, not 10 cm** (`TUCK_STEPS` "4" (-0.06, 0.02)), but still round 15's 10 cm with a lead at
+  least 15 cm taller (`TUCK_STEPS_TALL`, by her own partner's height). At 10 cm for everyone (F1), with his step in (round 19's,
+  which round 15 didn't have) her hips dropped 6 to 7.3 cm as it landed at 3.9, the Follow's at verse 1's 48 the deepest (round
+  23: 5.6; round 14 + 1: 5.8); at 5 cm for everyone (F3), follow2's legs went through each other at 5.2 of rotation 1's tuck at
+  66 (lead1, 22 cm taller), 2 frames; at 7 cm (F2), the Follow's drop went to 9.8. Now 5.8 cm at the deepest.
+
+*Her hips' turn, by tuck turn* (`tuck24.py`, the share of the whole turn as `r15rev/tuck_prog.py` reads it; counts):
+
+| Tuck turn | Couple | Round 15: half / 98% | Round 23: half / 98% | Round 24: 10% / half / 90% / 98% | Legs through (r23 -> r24) |
+|---|---|---|---|---|---|
+| verse 1, 20 | lead1/follow1 | 5.16 / 5.86 | 4.76 / 5.41 | 4.56 / 5.11 / 5.66 / 5.81 | 2 -> 0 |
+| verse 1, 22 | lead6/follow6 | 5.06 / 5.77 | 4.71 / 5.37 | 4.41 / 4.96 / 5.52 / 5.67 | 0 -> 0 |
+| verse 1, 26 | lead1/follow1 | 5.18 / 5.83 | 4.78 / 5.43 | 4.58 / 5.13 / 5.68 / 5.83 | 2 -> 0 |
+| verse 1, 28 | lead6/follow6 | 5.09 / 5.79 | 4.74 / 5.34 | 4.38 / 4.99 / 5.49 / 5.64 | 1 -> 0 |
+| verse 1, 30 | lead0/follow0 | 5.14 / 5.80 | 4.74 / 5.40 | 4.54 / 5.14 / 5.70 / 5.85 | 2 -> 0 |
+| verse 1, 48 (the main couple: Lead 1, the Follow) | lead3/follow3 | 5.07 / 5.67 | 4.67 / 5.32 | 4.36 / 4.97 / 5.47 / 5.57 | 1 -> 0 |
+| verse 1, 48 | lead6/follow6 | 5.07 / 5.67 | 4.67 / 5.27 | 4.36 / 4.92 / 5.42 / 5.52 | 4 -> 0 |
+| verse 1, 48 (into rotation 1's turn) | lead0/follow0 | 5.32 / 6.87 | 4.97 / 6.87 | 4.52 / 5.32 / 6.67 / 6.87 | 2 -> 0 |
+| rotation 1, 60 (the main couple: Lead 2, the Follow) | lead2/follow3 | 5.13 / 5.89 | 4.73 / 5.43 | 4.43 / 4.98 / 5.59 / 5.74 | 1 -> 0 |
+| rotation 1, 60 | lead0/follow1 | 5.08 / 5.84 | 4.73 / 5.38 | 4.38 / 4.98 / 5.54 / 5.69 | 1 -> 0 |
+| rotation 1, 66 | lead1/follow2 | 5.12 / 5.82 | 4.72 / 5.42 | 4.47 / 5.07 / 5.62 / 5.77 | 2 -> 0 |
+| chorus 1, 74 | lead5/follow6 | 5.10 / 5.81 | 4.70 / 5.36 | 4.35 / 4.95 / 5.51 / 5.66 | 0 -> 0 |
+| chorus 1, 84 (the main couple: Lead 2, the Follow) | lead2/follow3 | 5.17 / 5.87 | 4.77 / 5.42 | 4.42 / 5.02 / 5.57 / 5.72 | 1 -> 0 |
+| chorus 1, 86 | lead1/follow2 | 5.12 / 5.82 | 4.77 / 5.42 | 4.52 / 5.12 / 5.67 / 5.82 | 1 -> 0 |
+| **Median** | | **5.12 / 5.82** | **4.73 / 5.40** | **4.43 / 5.00 / 5.58 / 5.73** | **20 -> 0** (the audit's 22 -> 0) |
+
+The turn peaks lower than round 23's (her shoulders at most 459 deg/s, 485) and lasts 1.72 to 1.79 beats in the main couple's
+(1.55). Six tuck turns, the tall leads' couples', are on round 15's timing to 0.05 beat; the other eight are half round 0.1 to
+0.15 beat sooner than round 15's, with their anchor steps keeping their lag. The Follow's are half round by 4.97 to 5.02, a
+quarter beat after round 23's, and done by 5.57 to 5.74 (round 23: 5.32 to 5.43).
+
+*The lead's cue.* The raise is as round 23's (1.1 to 2.95): his hand 90% up by 2.67 to 3.04 in every tuck turn, 95% by 2.77 to
+3.20 but for the three tall leads' (3.84 to 4.12, still rising slowly as he steps in; round 23 the same), and 25 to 38 cm over
+his shoulder at 3. The readable check marks the raise readable by 1.92 to 2.00, with at least 2.26 beats to her turn (round 23:
+1.96); no readable fail, nothing at or below 0.
+
+**B. The tuck turn's arm contacts.** *As round 23 had them* (question 75): lead6's raised left arm 4.7 cm (forearm) and 5.5 cm
+(upper arm) into follow6's raised right upper arm at 5.22 of verse 1's tuck at 48, lead0's 3.8 and 4.8 cm into follow1's at
+5.28 of rotation 1's at 60, and follow6's raised arm 2.8 cm onto lead6's chest at 5.02 (the capsules; both couples within 6 cm
+of each other's height).
+- **Rotation 1's at 60 cleared with the timing:** with the turn later and the hand down after she is round (the next pattern is
+  an underarm pass, A), lead0's arm passes 3.6 cm clear of hers.
+- **Verse 1's at 48 is a tuck before the release,** where the hand comes down sooner than in any other tuck turn. With the hand
+  from 4.85 (D1) his arm was still 4.3 cm into hers and hers 3.9 cm onto his chest, at 5.32 to 5.47.
+- *What changed:* for a near-equal couple's tuck before a release, the hand down later, 5.1 to 6.85 on the cubic ease
+  (`TUCK_DOWN_RELEASE_EQ`), and that couple's hands let go a quarter beat later, 6.25 to 6.85, with the hand cut to down at 6.95
+  (`ROT_LETGO_LATE_EQ`, in `Plan._rotate`). So the arm comes down later and no faster, and the release gives the time: lead6's
+  arm now passes 4.9 cm clear of hers and her arm 2.2 cm clear of his chest (the capsules). The cost: follow6 walks off 0.20 beat
+  after the hands start to open, not 0.40 (C).
+- **Every tuck turn's arms, round 24:** nothing over 1 cm in any; the nearest is the Follow's raised arm by Lead 1's (lead3's)
+  chest at 5.32 of verse 1's 48, 0.6 cm on the capsules (round 23: -0.5), the hand coming down from 4.85 before the release.
+- *Tried and dropped:*
+  - the same later hand-down without the later let-go (5.05 to 6.55 and 5.2 to 6.6): his arm 1.6 cm into hers and clear, but the
+    joined hands at 1.54 and 1.78 m/s, his hand down at 1.38 and 1.53 m/s: a faster arm, not a later one;
+  - his step in before a release shorter, 12 cm, and out from 5.0 (`TUCK_LEAD_IN_RELEASE`, trial D2): the arms clear, but
+    follow0's release read as early again and 85 arm-frames over the gate;
+  - his elbow pushed off her arm harder, 2 and 3 cm of room, 8 cm a frame (`TUCK_ARMS_ROOM_M`, `TUCK_ARMS_STEP_M`): 4.5 -> 4.0 to
+    4.2 cm;
+  - her raised arm pushed off his chest (`TUCK_HER_TORSO_STEP_M` 0.02 to 0.06, round 20's): no better, her shoulder past the gate
+    in 7 to 10 more frames, one hand jump.
+
+**C. Against round 23** (`table24.py`, every solved frame of the three spans, all 15 people):
+
+| Check | Round 23 | Round 24 |
+|---|---|---|
+| his arm in hers, outside the hold (capsules ForeArm/UpperArm; UpperArm/UpperArm) | 6 fr, 4.7 cm; 7 fr, 5.5 cm | none; none |
+| her arm on his torso, outside the hold (capsules UpperArm/torso; ForeArm/torso) | 4 fr, 2.8 cm; 2 fr, 1.8 cm | none; none |
+| an arm on a head (capsules UpperArm/head; ForeArm/head) | none; none | none; none |
+| a hand or forearm in the partner's mesh (all classes: frames, deepest) | 427 fr, 2.6 cm | 425 fr, 2.6 cm |
+| own head (forearm) | 11 fr, 1.4 cm | 10 fr, 1.4 cm |
+| in the whip's hold: his forearm in her torso's capsule; upper arms | 68 fr, 3.0 cm; 1 fr, 1.1 cm | 66 fr, 3.0 cm; 1 fr, 1.1 cm |
+| in the whip's hold: his forearm on her upper arm (mesh, deepest); his hand on her back; her hand on his arm | 4.3; 1.8; 0.0 cm | 4.9; 1.8; 0.0 cm |
+| own legs through (mesh), all | 41 fr | 20 fr |
+|   own legs, her tuck turns | 22 fr, 4.2 cm | 0 fr, 0.0 cm |
+|   own legs, her whips | 0 fr, 0.0 cm | 0 fr, 0.0 cm |
+|   own legs, his whips | 2 fr, 2.5 cm | 2 fr, 2.5 cm |
+|   own legs, his side pass | 6 fr, 1.5 cm | 6 fr, 1.5 cm |
+|   own legs, her free spin | 8 fr, 4.5 cm | 8 fr, 4.5 cm |
+|   own legs, her extended side pass | 2 fr, 4.8 cm | 2 fr, 4.8 cm |
+|   own legs, between patterns | 1 fr, 2.3 cm | 2 fr, 1.6 cm |
+|   shins under 6 cm (own_shins), separate moments | 32, 18 | 11, 4 |
+| partners' feet outside the hold; in the hold (capsules Foot/Foot) | none; 4 fr, 1.8 cm | none; 2 fr, 1.6 cm |
+| hand jumps (over 3 cm) | 0 / 0 / 0 | 0 / 0 / 0 |
+| limb jumps over 6 cm, elbow (largest cm) | 0 (5.0) | 0 (5.0) |
+| limb jumps over 6 cm, wrist (largest cm) | 0 (2.7) | 0 (2.8) |
+| limb jumps over 6 cm, knee (largest cm) | 77 (9.7) | 77 (9.7) |
+| limb jumps over 6 cm, ankle (largest cm) | 237 (16.0) | 242 (15.9) |
+| limb jumps over 6 cm, hip (largest cm) | 0 (1.2) | 0 (1.2) |
+| limb jumps over 6 cm, shoulder (largest cm) | 0 (2.0) | 0 (1.8) |
+| hand moves over 1.3 m/s, per span | 0 / 1 / 1 | 2 / 1 / 1 |
+| held hands, fastest (m/s) | 1.30 | 1.33 |
+| vertical hand moves, follows / leads (m/s, fastest) | 0.98 / 1.22 | 0.98 / 1.20 |
+| turns, follows' shoulders (deg/s, fastest) | 485 | 459 |
+| shoulder range: arm-frames over the gate (all; her arm in the tuck turns) | 93; 43 | 66; 15 |
+| the whip's entry: whip_entry ok; the draw ahead of her curve (beats) | 9 of 10; 0.10 to 0.40 | 9 of 10; 0.10 to 0.40 |
+| the whip's entry: the dip at 2 within round 15 + 1 cm (pelvis; head) | 10 / 11 of 11 | 11 / 11 of 11 |
+| the whip's entry: her feet crossed into the hold | 0 whips, 0 frames | 1 whips, 2 frames |
+| the whip: right feet between, his / hers | 84% / 91% | 83% / 90% |
+| the whip's anchor (anchor.py, median / deepest cm) | 4.3 / 7.5 | 4.3 / 8.1 |
+| the tuck turn's anchor (anchor.py, median / deepest cm) | 1.2 / 3.1 | 1.3 / 4.4 |
+| rotation 1's anchor (pelvis_drop, cm) | 4.8 | 4.8 |
+| pelvis drop, the tuck turn, hers / his (pelvis_drop, cm) | 5.6 / 2.4 | 5.8 / 2.4 |
+| pelvis drop, the whip, hers (pelvis_drop, cm) | 7.5 | 8.1 |
+| release -> walk (beats, least) | 0.40 | 0.20 |
+| signals at or below 0; readable fails | 0; 0 | 0; 0 |
+| the tuck: raise -> turn (beats, least); her hand down from (share round, least) | 2.37; 0.67 | 2.55; 0.64 |
+| under the arm (body-frame test) | 10/10 | 10/10 |
+| timing, median landings, leads / follows (ms, per span) | -23.5/36.8, -23.4/19.4, -21.1/33.5 | -23.5/35.5, -23.4/14.2, -21.1/27.6 |
+
+*The misses, and why:*
+- **Hand moves over 1.3 m/s in verse 1, 0 -> 2:** lead6's held hand at 1.33 m/s as it comes down before the release (verse 1's
+  tuck at 48, 5.47: the later hand-down of B), and at 1.31 in his whip at 34 (3.71, the J's hold, as the footwork moved after
+  his tuck at 28; round 23: under 1.3). The held hands' fastest 1.30 -> 1.33. The leads' vertical moves stay under round 23's
+  (1.20, 1.22), the follows' at 0.98. To bring the first under 1.3 the near-equal couple's hands would have to let go later
+  still, which takes the release-to-walk margin under 0.2 (P22's 0.2 later and from 5.05: 1.37 m/s).
+- **Chorus 1's whip at 72 (lead1, follow2), right after their tuck at 66:** her feet crossed into the hold, 2 frames, her right
+  foot 5 cm on the left of her left at about 3.1; the right feet between, his 78 -> 72% and hers 88 -> 70% (overall 84/91 ->
+  83/90); his forearm under her armpit 4.3 -> 4.9 cm at the deepest as the hold forms (the median 2.0 to 2.2, as round
+  23); its anchor 7.5 -> 8.1 cm (round 21 + 1: 10.0). From A1 on, with the tuck's later timing, lead1's two whips right after a tuck turn (verse 1's at 32 with
+  follow1, chorus 1's at 72) had her right foot of 3 landing left of her left, 2 and 3 frames, up to 7 cm. Her walk-in step of 2
+  further to her left for those two whips (`WHIP_FOL_FEET_PAIR`, 6 and 8 cm, the move `_whip_entry` tries but its hip guard
+  refused) cleared 32 and halved 72, and took the partners' feet touching on her way out at 72 (2 frames, 1.7 cm at 6.50, from
+  B3 on) back to none. Her step of 3 to her right instead (D3) cleared 32 and left 72 as it was (the triple's search places 3
+  again).
+- **The tuck turn's pelvis drop 5.6 -> 5.8 cm** (the limit round 14 + 1 = 5.8), and its anchor's deepest 3.1 -> 4.4 (anchor.py,
+  6.5 to 8): her step of 4 (A).
+- **Release -> walk, least 0.40 -> 0.20 beat** (follow6 before rotation 1, her hands letting go a quarter beat later, B). Still
+  after the hands start to open; every other follow as round 23.
+- **Ankle jumps over 6 cm 237 -> 242, between patterns 1 -> 2 frames** (follow0 at 1071 to 1072, 1.6 cm against round 23's one
+  frame at 2.3), with the plan's footwork moving; knee jumps 77, as round 23.
+- **The follows' median landings** 36.8/19.4/33.5 -> 35.5/14.2/27.6 ms behind the count (per span): her anchor steps of the tuck
+  turn keep the lag she had before it (A). The leads' as round 23.
+
+**Costs and where the time went.** From 18:35: the harness copied from round 23's (`scratch/m3_dance/r24/`, baselines
+`dance_round23`), with `tuck24.py` (every tuck turn: her hips' turn, his hand up, her legs, the arms on the joints with the
+audit's capsule radii; it gives round 23's 5.5, 4.8 and 2.8 cm exactly), `look.sh` and `table24.py`. Seven waves of whole trials,
+two or three at a time with 5 to 10 jobs each, 20 to 37 minutes a plan (A1 to A3, B1 to B3, C1 to C3, D1 to D3, F1 to F3, G1 and
+G2: 17 plans; E1 to E3 and a first G launch stopped). Between them, 22 quick looks (`mkP.sh`: a code tree with its own plan
+hash and another trial's cached footwork, the spans only, about 3 minutes; for the hands' timing, which doesn't move the feet: B1's
+genuine plan gave P1's numbers exactly). Most of the time went on the tuck turn before the release, where the instructor's call
+fixes when the hands open and every later or slower hand-down traded against the release-to-walk cue, the held hands' speed or
+the arms. At 20:52 another job's ComfyUI server took 29 to 31 GB of the GPU's 32 for about 35 minutes, so the review renders
+waited, and `scripts/m3_dance.sh` gained `DANCE_RENDER_MAX` (each span's render jobs at most this) and `DANCE_SPANS_SERIAL=1`
+(the spans one after another), off by default. The final run: `DANCE_PLAN_JOBS=20 bash scripts/m3_dance.sh` at 21:41 with the GPU
+free again (`renders/m3/dance/logs/pipeline.log`): footwork, restored from the cache the pipeline's own plan step had built just
+before (861 s, whips in parallel 681, own legs 145; identical to trial G2's, 44,894 values, the largest difference 0) 10; the
+spans, at once 375; videos 167; sheets 13; the ballroom test and the review video 28 s; 593 s in all. Its checks and joints are
+trial G2's (the spans' `checks.json` identical but for the solve time, the joints identical).
+
+**The review video** (`renders/m3/dance/previews/m3_dance_round24_tucks_r23_r24.mp4`, 118 s): round 23 left and round 24 right,
+every tuck turn in song order, the main couple's three and the class's eleven, each from count 2.5 to 6.75 at full speed and then
+at half speed (the audio slowed to match, its pitch kept), from the side camera as the pipeline sets it (3.6 m from the couple's
+lane on the -Y side, 0.45 m up, 24 mm, tracking the couple's middle; anyone between hidden). Made with
+`scripts/m3_dance_review_video.py --compare` (new: two rounds' clip folders side by side, full then half speed) from clips rendered
+by `scratch/m3_dance/r24/tuck_side_cam.py`, which solves each span as the pipeline does (its joints identical to the round's, the
+largest difference 0.0) and renders every tuck turn at the preview size and samples:
+`blender -b --factory-startup --python scratch/m3_dance/r24/tuck_side_cam.py -- <code> r23|r24 <span> scratch/m3_dance/r24/rv
+<joints.npz>` (round 23's code from `git archive HEAD`, `scratch/m3_dance/r24/code_r23`).
+
+**Strips**, round 23 above round 24, counts 4 to 6.25 by eighths, the couple alone (`renders/m3/dance/strips/`):
+- `verse1_48_follow3_tuck_legs_r23_r24.jpg` and `_arms_`, `rotation1_60_follow3_tuck_*` and `chorus1_84_follow3_tuck_*`: the main
+  couple's three tuck turns, her legs low at the side (2 m across the slot from her pelvis, 0.5 m up) and the arms at shoulder
+  height (2.4 m from the couple's middle, 1.35 m up);
+- `verse1_48_follow6_tuck_*` and `rotation1_60_follow1_tuck_*`: the two tuck turns where round 23's arms went into each other.
+
+Made with `tuck_side_cam.py` (`STILLS_ONLY=1` for the couple alone) and `scratch/m3_dance/r24/sheet24.py`. Without the GPU,
+`scratch/m3_dance/r24/tuck_skel_vid.py` draws the same clips as skeletons from a round's joints for the same compare
+(`scratch/m3_dance/r24/rvs/skel_r23_g2.mp4`).
+
+The signals chart (`review/m3_dance_signals.png`) now draws round 23 against round 24 (`dance_post.cmd_signals`).
+
+**Proposals for decisions 73** (listed under "Twenty-fourth round (for decisions 73)" below):
+- 126, the tuck turn on round 15's timing;
+- 127, the near-equal couples' held way back off;
+- 128, her anchor steps of the tuck turn keeping her lag;
+- 129, her step of 4 a little along her way, 10 cm with a tall lead;
+- 130, the hand down after she is round before an underarm pass, and that pass's raise later;
+- 131, the hand down before a release, and a near-equal couple's later;
+- 132, lead1's two whips after a tuck turn, her step of 2 to her left;
+- 133, the review tooling;
+- 134, the pieces tried, in the code and off.
+
+**Open questions for the coordinator, from 85.**
+- **85. Her turn a little sooner than round 15's in eight tuck turns** (half round 0.1 to 0.15 beat sooner, still 0.2 to 0.3
+  after round 23's), the cost of her anchor steps keeping her lag, which takes her shoulder past the gate from 53 to 21 arm-frames
+  in the tuck turns (15 with the rest). Is that within "round 15's timing", or should the turn itself start later for those?
+- **86. The release before rotation 1 for follow6:** her hands let go a quarter beat later so lead6's arm comes down later and
+  no faster; she now walks off 0.20 beat after the hands start to open (0.40 elsewhere). Enough, or should that couple's hand come
+  down sooner, with his arm 4.3 cm into hers again?
+- **87. Chorus 1's whip at 72 after its tuck turn** (B's per-couple piece): her feet crossed into the hold 2 frames, 5 cm, his
+  forearm 4.9 cm at the deepest under her arm as the hold forms, the feet between 72/70%. A further piece for that couple (her
+  step of 2 further, his step of 3) or a whip entry that follows a tuck turn's later anchor, for every couple?
+- **88. The small misses:** two held hands at 1.31 and 1.33 m/s (verse 1), ankle jumps 242, the tuck's pelvis drop at 5.8 (the
+  limit), its anchor 4.4 cm. Accept them, or a round on them before the rig is extended over the whole song (decisions 68)?
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -5181,6 +5452,34 @@ scratchpad, not kept:
      elbow's, with u along his arm in the worst frame's text).
 125. **Tried and off:** `WHIP_EXIT_TURN` (her facing's turn on the way out, at round 22's 5 to 7.2), `WHIP_EXIT_SHAPE` (her
      progress along her path, at round 22's), `WHIP_EXIT_SHORT_M` (her anchor short of her end, 0).
+
+### Twenty-fourth round (for decisions 73)
+
+126. **The tuck turn on round 15's timing** (A; `dance_steps.py`: `TUCK_TURN` (3.91, 1.94, 0.25), `TUCK_TRAVEL` None, her even way
+     back over 3.7 to 5.75, `TUCK_STEP5_UNDER` None, `TUCK_STEPS` 5 and &5 round 15's, `TUCK_DOWN` from 5.0): round 16's timing
+     undone on round 23's code (decisions 68). Half round at a median 5.00 (round 23: 4.73), her legs through her own in the tuck
+     turns 22 -> 0 frames.
+127. **The near-equal couples' held way back off** (A; `TUCK_TRAVEL_EQ` None): timed for the turn on 4, it put follow6's legs
+     through each other and her raised arm into his head under the later turn.
+128. **Her anchor steps of the tuck turn keep the lag she had before it** (A; `TUCK_LAG_KEPT` ("&5", "6")): her arm past the
+     shoulder gate in the tuck turns 53 -> 21 arm-frames, her turn about 0.1 beat sooner (question 85).
+129. **Her step of 4 a little along her way, 10 cm with a lead at least 15 cm taller** (A; `TUCK_STEPS` "4" (-0.06, 0.02),
+     `TUCK_STEPS_TALL`, by her own partner's height): the tuck turn's pelvis drop 7.3 -> 5.8 cm without her legs crossing.
+130. **Before an underarm pass, the tuck's hand down from 4.9 to 6.8, and the pass's raise over 0.8 to 2.6** (A;
+     `TUCK_DOWN_UAP`, `UAP_RAISE_AFTER_TUCK`, `c.prev_name`): follow1's arm at rotation 1's 60, 17 -> 0 arm-frames over the gate,
+     her hand 1.02 -> 0.98 m/s at the most.
+131. **Before a rotation's release, the hand down from 4.85 to 6.5 on a cubic ease; a near-equal couple's from 5.1 to 6.85, its
+     hands letting go a quarter beat later** (A, B; `TUCK_DOWN_RELEASE`, `TUCK_DOWN_RELEASE_EASE` "cubic", `smooth3`,
+     `ease_keys(f=)`, `TUCK_DOWN_RELEASE_EQ`, `ROT_LETGO_LATE_EQ` 0.25 in `Plan._rotate`): every tuck turn's arms clear (round 23:
+     4.7, 5.5 and 2.8 cm), follow6's release-to-walk 0.40 -> 0.20 beat (question 86).
+132. **Lead1's two whips after a tuck turn, her walk-in step of 2 to her left** (C; `WHIP_FOL_FEET_PAIR` "lead1/follow1@32" 6 cm,
+     "lead1/follow2@72" 8 cm): her feet crossed into the hold 2 whips, 5 frames -> 1 whip, 2 frames; partners' feet on her way
+     out at 72 2 frames -> none (question 87).
+133. **Review tooling:** `scripts/m3_dance_review_video.py --compare` (two rounds' clip folders side by side, full then half
+     speed); `scripts/m3_dance.sh`'s `DANCE_RENDER_MAX` and `DANCE_SPANS_SERIAL` for a shared GPU (off by default).
+134. **Tried and off:** `TUCK_LEAD_IN_RELEASE` (his step in before a release), `ROT_LETGO_LATE` (every raised hand letting go
+     later), `TUCK_HER_TORSO_STEP_M` (her arm pushed off his chest, as round 20 left it), `TUCK_ARMS_ROOM_M` 0.02 and 0.03;
+     `TUCK_TRAVEL` and `TUCK_STEP5_UNDER` stay as switches for round 16's pieces.
 
 ## Open questions for the human
 

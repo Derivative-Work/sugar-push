@@ -1,5 +1,5 @@
 #!/bin/bash
-# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 23 (the
+# M3 dance rig, second pass (the connection drives it; human interventions 9, decisions 12), rounds 3 to 24 (the
 # leads signal first, readable by the count before, unhurried hands, under the arm with room, no snaps, no lunge, a
 # right side pass under the arm, nothing through the bodies, the whip's offset hold and its triple stepped round
 # the couple, the knees, hips and raised elbows planned over the span, no leg through the dancer's own, the tuck turn
@@ -8,11 +8,12 @@
 # their range, his hand on the edge of her shoulder blade with his forearm resting, her way out of the whip clear of her own
 # legs, his hand over her head in the tuck turn, the whip entered as a "J" led through the connection and
 # its hold smooth at 3, two whips' legs one couple at a time, her way out of the whip for every whip and his forearm off
-# her arm; human interventions 10 to 14, 17 to 19, decisions 16 to 33):
+# her arm, and every tuck turn back on round 15's later timing with its legs apart and its arms re-solved, timing giving
+# way to geometry; human interventions 10 to 14, 17 to 19 and 33, decisions 16 to 33 and 68):
 # every solve, render and post step, in order. Three spans: verse 1 (bars 5.1-14.3, the Follow and Lead 1), the first rotation (14.3-19.1)
 # and chorus 1 (bars 19-24). The footwork is computed once, the whips in parallel (cached in cache/dance_plan/ by a hash of the code and config), and the spans and post steps run at once. renders/ is git-ignored and regenerable; the first pass's
 # previews are kept in renders/m3/dance_v1_previews/ (copied before this ran) for the side-by-side, round 2's data and
-# previews in renders/m3/dance_round2/, round 3's to 22's in renders/m3/dance_round3/ to dance_round22/ (round 22 is
+# previews in renders/m3/dance_round2/, round 3's to 23's in renders/m3/dance_round3/ to dance_round23/ (round 23 is
 # review/m3_dance_signals.png's "before").
 set -e
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
@@ -36,19 +37,23 @@ stamp "footwork"
 
 # the three spans at once; each renders its previews and depth guide in several Blender processes (--render-jobs:
 # 10 in all, two threads and about 1.8 GB of the GPU's memory each; 17 took the GPU to 30 of its 32 GB), since a
-# render was mostly CPU work with the GPU waiting
+# render was mostly CPU work with the GPU waiting. When another job holds the GPU, DANCE_RENDER_MAX caps each span's
+# render jobs and DANCE_SPANS_SERIAL=1 runs the spans one after another (round 24: a ComfyUI server held 29 GB of it)
+RMAX=${DANCE_RENDER_MAX:-99}
+rj() { echo $(( $1 < RMAX ? $1 : RMAX )); }
 pids=()
-/usr/bin/time -f "verse1 %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span verse1 \
-    --what solve,preview,stills,guides --render-jobs 5 --cams side,overhead,wide,line \
-    --stills 401,421,441,461,481,501,521,541,561,580,600,620,640,660,680,700,720,740,760,780,800,820,840,859,879,899,919,939,959,979,999,1019,1039,1059 \
-    > "$LOGS/verse1.log" 2>&1 & pids+=($!)
-/usr/bin/time -f "rotation1 %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span rotation1 \
-    --what solve,preview,stills,guides --render-jobs 2 --cams side,overhead,line,wide \
-    --stills 1118,1158,1198,1218,1238,1258,1271,1277,1297,1317,1337,1357,1377,1397,1416 \
-    > "$LOGS/rotation1.log" 2>&1 & pids+=($!)
-/usr/bin/time -f "chorus1 %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span chorus1 \
-    --what solve,preview,stills,guides --render-jobs 3 --stills 1436,1456,1476,1496,1516,1536,1676,1696,1716,1736,1756,1776 \
-    > "$LOGS/chorus1.log" 2>&1 & pids+=($!)
+run_span() {
+    local n=$1; shift
+    /usr/bin/time -f "$n %e s, %M KB" blender -b --factory-startup --python blender/dance.py -- --span "$n" "$@" \
+        > "$LOGS/$n.log" 2>&1 &
+    if [ "${DANCE_SPANS_SERIAL:-0}" = 1 ]; then wait $! || return 1; else pids+=($!); fi
+}
+run_span verse1 --what solve,preview,stills,guides --render-jobs "$(rj 5)" --cams side,overhead,wide,line \
+    --stills 401,421,441,461,481,501,521,541,561,580,600,620,640,660,680,700,720,740,760,780,800,820,840,859,879,899,919,939,959,979,999,1019,1039,1059
+run_span rotation1 --what solve,preview,stills,guides --render-jobs "$(rj 2)" --cams side,overhead,line,wide \
+    --stills 1118,1158,1198,1218,1238,1258,1271,1277,1297,1317,1337,1357,1377,1397,1416
+run_span chorus1 --what solve,preview,stills,guides --render-jobs "$(rj 3)" \
+    --stills 1436,1456,1476,1496,1516,1536,1676,1696,1716,1736,1756,1776
 wait_all "${pids[@]}"
 stamp "spans"
 

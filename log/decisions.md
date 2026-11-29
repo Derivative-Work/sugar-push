@@ -1629,3 +1629,27 @@ Production log 64; AI changes 22.
      This is a GPU job; nothing else needs the GPU now.
 - **The human sees the contact sheet** as evidence of the whitening, labelled a failed test. It is not offered as a
   take.
+
+## 73. 2026-11-28 — Rig round 24 taken: the tuck turn late, its legs apart and its arms clear (agent, from production log 65; for M5)
+
+Production log 65. The human's choice at the M4 gate (human interventions 33: late timing over impossible geometry) is
+in the rig.
+- **Proposals 126–132 accepted.** These are the tuck turn on round 15's timing and the pieces it needed:
+  - the near-equal couples' held way back off;
+  - her lag kept on &5 and 6;
+  - her step of 4;
+  - the hand down after she is round;
+  - lead1's two whips' step of 2.
+  133 (the review tooling) and 134 (the pieces tried, off) are recorded.
+- **Question 85:** the eight tuck turns 0.1–0.15 beat sooner than round 15 are within "round 15's timing". The lag that
+  costs it keeps her shoulder clear.
+- **Question 86:** follow6's release 0.20 beat before her walk is accepted.
+- **Question 87:** chorus 1's whip at 72 is fixed in the whole-song extension, as a whip entry after a tuck turn for
+  every couple, not another per-couple piece. The extension adds whips after tuck turns, and chorus 1 may be re-planned
+  (decisions 71).
+- **Question 88:** the small misses are accepted: held hands at 1.31 and 1.33 m/s, ankle jumps 242, the pelvis drop at
+  its 5.8 cm limit, the tuck's anchor at 4.4 cm.
+- **Next for the rig:** the whole-song extension from `config/m5_sequence.json` (decisions 71).
+  - It starts with the horizon extended and beats 16–95's joints diffed against round 24. They must come out unchanged.
+  - `main_restart_beat` becomes per rotation.
+  - The four new whips, the held sugar push, the door walk, the clones' unison and the freezes follow.

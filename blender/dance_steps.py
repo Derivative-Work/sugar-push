@@ -431,11 +431,18 @@ def bump(b, b0, b1, amp):
     return amp * math.sin(math.pi * s) if 0 < s < 1 else 0.0
 
 
-def ease_keys(a, b, v0, v1, n=8):
+def ease_keys(a, b, v0, v1, n=8, f=None):
     """Keys (label, value) for an unhurried move from count a to count b: a minimum-jerk profile (no quick start; its
     peak speed 1.875 times the mean), sampled n + 1 times so the curve through them keeps that shape (human
-    interventions 12: "all of the vertical hand movements are way too fast")."""
-    return [(f"{a + (b - a) * i / n:.4f}", v0 + (v1 - v0) * smoother(i / n)) for i in range(n + 1)]
+    interventions 12: "all of the vertical hand movements are way too fast"). f: another profile (0..1 -> 0..1)."""
+    f = f or smoother
+    return [(f"{a + (b - a) * i / n:.4f}", v0 + (v1 - v0) * f(i / n)) for i in range(n + 1)]
+
+
+def smooth3(s):
+    """The cubic ease, s^2 (3 - 2 s): still at both ends, its peak speed 1.5 times the mean (the minimum-jerk's 1.875)."""
+    s = min(max(s, 0.0), 1.0)
+    return s * s * (3.0 - 2.0 * s)
 
 
 def keys(fn, b_from, b_to, step=0.25):
@@ -534,29 +541,43 @@ def pat_XSP(G):
                             ("5", "step"), ("6", "step")] + ANCHOR8))
 
 
-# the tuck turn: her turn from this count, over this many beats, easing in and out over this share of it. Round 16 has it back
-# on 4 as in round 14 (3.75, 1.55, 0.15; round 15's 3.91, 1.94, 0.25 had her half round only at 5.1), a little longer for the
-# turning rate: half round by about 4.8, all round by 5.5
-TUCK_TURN = (3.7, 1.62, 0.15)
-# her way back to her anchor in the tuck turn, as knots (count, share of the way): most of it before she pivots on 4 and after
-# her right foot lands on 5, less while she turns on 4, so the foot she pivots on stays nearer under her (round 16). Before a
-# rotation's release it stays even over the turn, 3.7 to 5.75, as in round 15: sent on after 5, she was still going at
-# 0.9 m/s as the hands opened, and read as walking off before he let go
-TUCK_TRAVEL = ((3.7, 0), (4.3, 0.35), (5.0, 0.45), (5.75, 1))
+# the tuck turn: her turn from this count, over this many beats, easing in and out over this share of it, so she is
+# half round as her right foot lands on 5 and it steps along her way. Round 24 has round 15's timing again (decisions 68,
+# human interventions 33: "I prefer late timing over impossible geometry or dangerous movements"): half round at about
+# 5.1, all round by 5.8, about 0.4 beat later than on 4, with her legs apart. (Round 14: 3.75, 1.55, 0.15, her 280 round by
+# 5 with her way back on her left, and the right foot landed across the left; round 16 to 23: back on 4, 3.7, 1.62, 0.15,
+# half round by 4.73, her legs through each other 45 -> 22 frames in the tuck turns)
+TUCK_TURN = (3.91, 1.94, 0.25)
+# her way back to her anchor in the tuck turn, as knots (count, share of the way), or None for an even way back over 3.7 to
+# 5.75, as round 15 has it (round 24). Rounds 16 to 23 held it while she pivoted on 4, ((3.7, 0), (4.3, 0.35), (5.0, 0.45),
+# (5.75, 1)), for the turn on 4; before a rotation's release it is always even (sent on after 5, she was still going at 0.9
+# m/s as the hands opened, and read as walking off before he let go)
+TUCK_TRAVEL = None
 # (a couple whose lead is less than TUCK_EQ_DH_M taller than her: less of her way back before she pivots on 4 and while she
-# turns, so she is nearer him with her back to him, where his hand can't reach over her head from further; round 19)
-TUCK_TRAVEL_EQ = ((3.7, 0), (4.3, 0.12), (5.0, 0.2), (5.75, 1))   # (round 20: 0.2 and 0.3; her arm 59 -> 43 arm-frames over)
+# turns, so she is nearer him with her back to him, where his hand can't reach over her head from further; rounds 19 and 20:
+# ((3.7, 0), (4.3, 0.12), (5.0, 0.2), (5.75, 1)). Round 24: off. Timed for the turn on 4, it sends 80% of her way back while she
+# turns her second half: her legs through each other in follow6's tuck turns, and her raised arm into his head at 5.5)
+TUCK_TRAVEL_EQ = None
 TUCK_EQ_DH_M = 0.06
-# her right foot on 5 as a small step under her as it lands, not along her way: (forward, left) of her pelvis then, in her
-# frame (round 16: along her way, about 260 degrees round, it landed across her left)
-TUCK_STEP5_UNDER = (-0.04, -0.14)
-TUCK_LAG_KEPT = ("3", "4", "5", "&5", "6")   # her steps of the tuck turn that keep the lag she had before it
-# where her steps of 4 and &5 land against where the plan puts them, in her own frame as each lands (forward, left; m): 4 a
-# little along her way and out to her left, &5 wide to her left, so the legs stay apart as she turns on over them
-TUCK_STEPS = {'4': (-0.05, 0.04), '&5': (-0.06, 0.14)}
-# the joined hands start down when she is about three-quarters round (decisions 14; from, to; counts): with the turn back on
-# 4, round 14's timing again
-TUCK_DOWN = (4.6, 6.8)
+# her right foot on 5 as a small step under her as it lands, (forward, left) of her pelvis then, in her frame, or None: it
+# lands as TUCK_STEPS places it (round 24, as round 15; rounds 16 to 23: (-0.04, -0.14), for the turn on 4, about 260
+# degrees round as it landed)
+TUCK_STEP5_UNDER = None
+# her steps of the tuck turn that keep the lag she had before it: her anchor's, &5 and 6 (round 24). Without, they take the
+# lag the turn reads (she runs behind the plan as she turns) and her facing, keyed to her steps, finished later: her raised
+# arm past the shoulder gate in 53 arm-frames of the tuck turns, 21 with these (16 from 5, but her turn 0.15 beat earlier
+# than round 15's; 58 from 3). Rounds 16 to 23: 3 to 6, with her way back held while she pivoted on 4; round 15: none
+TUCK_LAG_KEPT = ("&5", "6")
+# where her steps of the turn land against where the plan puts them, in her own frame as each lands (forward, left; m): 4 a
+# little along her way, 5 behind her right hip and &5 wide to her left, so the legs stay apart as she turns on over them. With
+# a lead at least TUCK_TALL_DH_M taller her step of 4 goes 10 cm along her way, as round 15 placed it for everyone (round 24:
+# at 10 cm with his step in, round 19's, the others' hips dropped 6 to 7.3 cm as it landed at 3.9, the Follow's deepest; at
+# 5 cm for everyone, a tall lead's follow2 had her legs through each other at 5.2 of rotation 1's tuck at 66, 2 frames)
+TUCK_STEPS = {"4": (-0.06, 0.02), "5": (-0.10, -0.08), "&5": (-0.06, 0.14)}
+TUCK_STEPS_TALL = {"4": (-0.10, 0.0)}
+# the joined hands start down when she is about three-quarters round (decisions 14; from, to; counts): round 15's start with
+# the turn at round 15's timing (round 24; rounds 16 to 23: from 4.6, with the turn on 4)
+TUCK_DOWN = (5.0, 6.8)
 # (round 19: to 6.8, was 6.4: with him stepped in, the hand is higher at 4.6 and came down at 1.26 to 1.43 m/s)
 # his step in toward her through her turn, held until she is round (m; in from, in by, out from, out by; counts): so his hand
 # can be over her head rather than behind it (round 19, decisions 29: her arm 117 -> 72 arm-frames over by the gate)
@@ -565,12 +586,35 @@ TUCK_LEAD_IN = (0.25, 3.7, 4.3, 5.3, 6.5)
 # body stepping in under the raised hand took it to 1.34 m/s and the hand coming down to 1.26; round 21, open question 71)
 TUCK_LEAD_IN_TALL = (0.12, 3.7, 4.3, 5.3, 6.5)
 TUCK_TALL_DH_M = 0.15
+# (and before a rotation's release, where the hand comes down sooner, his step in, or None as the others'. Round 24 tried (0.12,
+# 3.7, 4.3, 5.0, 6.2): the arms clear but follow0's release read as early, and her arm past the shoulder gate 18 more: off)
+TUCK_LEAD_IN_RELEASE = None
 # and his steps of the tuck placed by label, (forward, left) of where they land (round 22: his left foot of 4 back 9 cm, as
 # her right foot swings into 5 past it: Lead 1's was 5.4 cm from follow1's in verse 1's tuck at 20, 2.75 cm in on the feet)
 TUCK_LEAD_STEPS_TALL = {"4": (-0.09, 0.0)}
 # (sooner where the next thing needs the hand: the hands open for a rotation a beat before its release, and an underarm
 # pass starts its raise on the 0.3 before its 1; cut short there, the hand came down at 1.1 to 1.5 m/s)
-TUCK_DOWN_RELEASE, TUCK_DOWN_UAP = (4.45, 6.2), (4.5, 6.3)
+# (round 24: with the turn at round 15's timing, from 4.7 and 4.55 as round 15 had them the hand started down with her a
+# quarter to half round: her arm went 69 degrees behind her side line at 5.13 in rotation 1's tuck at 60 before an underarm
+# pass, the joined hands at 1.37 m/s before rotation 1 and her hand at 1.02. Rounds 16 to 23: 4.45 to 6.2 and 4.5 to 6.3.)
+# Before a release the hands let go over 6 to 6.6 and a raised hand is cut to down at 6.7 (Plan._rotate)
+TUCK_DOWN_RELEASE = (4.85, 6.5)
+# (and before a release its profile: "cubic", the cubic ease, whose peak speed is 1.5 times the mean rather than the
+# minimum-jerk's 1.875, for the short time the fixed release leaves; None: the minimum-jerk, as every other hand move)
+TUCK_DOWN_RELEASE_EASE = "cubic"
+# (for a near-equal couple before a release, or None as the others: his raised arm came down onto hers and hers onto his chest
+# as the hand came down from 4.85, round 24)
+TUCK_DOWN_RELEASE_EQ = (5.1, 6.85)
+TUCK_DOWN_UAP = (4.9, 6.8)
+# the hands of a couple whose raised hand is still coming down at the beat before a rotation's release let go this much later
+# (beats; the others over 6 to 6.6 of the pattern before, Plan._rotate): a near-equal couple's, with its later hand-down, a
+# quarter beat, so the arm comes down later and no faster. (For every such couple, round 24 tried 0.2 with the hand down from
+# 5.0: follow0 read as walking off before the hands opened, as when the hand comes down after 6.5: off)
+ROT_LETGO_LATE = 0.0
+ROT_LETGO_LATE_EQ = 0.25
+# an underarm pass after a tuck turn starts its raise later (over 0.8 to 2.6, not 0.3 to 2.1, as long; counts),
+# so the tuck turn's hand can come down after she is round (round 24)
+UAP_RAISE_AFTER_TUCK = (0.8, 2.6)
 
 
 def mono_path(b, knots):
@@ -607,8 +651,9 @@ def pat_TUCK(G):
         if b < 3.7:
             a_ = ramp(b, 1.1, 3.7, A, Cp, caught)
         else:
-            a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught) if G.get("to_release") else \
-                Cp + (Lf + A - Cp) * mono_path(b, TUCK_TRAVEL_EQ if G.get("dh", 1.0) < TUCK_EQ_DH_M else TUCK_TRAVEL)
+            trv_ = TUCK_TRAVEL_EQ if (TUCK_TRAVEL_EQ is not None and G.get("dh", 1.0) < TUCK_EQ_DH_M) else TUCK_TRAVEL
+            a_ = ramp(b, 3.7, 5.75, Cp, Lf + A, caught) if (G.get("to_release") or trv_ is None) else \
+                Cp + (Lf + A - Cp) * mono_path(b, trv_)
         # her facing keys sit KAPPA after the count (with her weight) and her lag adds to that: keyed a little early
         if b < TUCK_TURN[0]:
             y_ = ramp(b, 1.9, 2.6, 180, 190)
@@ -618,7 +663,8 @@ def pat_TUCK(G):
 
     def lead(b):
         y_ = ramp(b, 1.0, 1.65, 0, 10) if b < 3.0 else ramp(b, 3.0, 4.0, 10, 0)
-        m_, b0_, b1_, b2_, b3_ = TUCK_LEAD_IN_TALL if G.get("dh", 0.0) >= TUCK_TALL_DH_M else TUCK_LEAD_IN
+        m_, b0_, b1_, b2_, b3_ = TUCK_LEAD_IN_RELEASE if (TUCK_LEAD_IN_RELEASE is not None and G.get("to_release")) else \
+            TUCK_LEAD_IN_TALL if G.get("dh", 0.0) >= TUCK_TALL_DH_M else TUCK_LEAD_IN
         a_ = lr(b) + m_ * smoother((b - b0_) / (b1_ - b0_)) * (1.0 - smoother((b - b2_) / (b3_ - b2_)))
         return a_, bump(b, 1.0, 4.6, 0.03), y_
     return dict(
@@ -882,7 +928,10 @@ WHIP_J_BACK_M = 0.10            # his step back on 1, at least this far (m; 0: a
 # for one of their whips (round 22: on her way out her right foot of 6 crossed over to the left of her left as she turned, and
 # her legs went through each other at 5.8 to 6.4; 5 cm to her right, verse 1's whip at 26 went 11 -> 0 frames. At 8 cm her
 # hips dropped 11 to 12 cm on the anchor, at 7.2; at 5, 7.5 to 10.9, round 21's 5.7 to 9.0)
-WHIP_FOL_FEET_PAIR = {}         # (round 23: off; her way out along the slot sooner clears her legs at 26, 32 and 72)
+# (round 23: off; her way out along the slot sooner clears her legs at 26, 32 and 72. Round 24: lead1's two whips right after a
+# tuck turn, verse 1's at 32 with follow1 and chorus 1's at 72 with follow2, her walk-in step of 2 further to her left, as
+# _whip_entry tries it: her right foot of 3 had landed on the left of her left, 2 and 4 frames, since the tuck's later timing)
+WHIP_FOL_FEET_PAIR = {"lead1/follow1@32": {"2": (0.0, 0.06)}, "lead1/follow2@72": {"2": (0.0, 0.08)}}
 WHIP_J_BACK_PAIR = {}           # a couple's own, by "lead/follow" (round 22)
 WHIP_J_BACK_IN = (0.6, 1.3)     # and from, to (counts)
 # his steps of the J by count label: (forward, left) of his centre of mass as each lands (m). Round 21: his left foot of 1
@@ -1650,6 +1699,7 @@ class Plan:
             if b > self.build_end:
                 return
             c.next_name = seq[i_ + 1] if i_ + 1 < len(seq) else None
+            c.prev_name = seq[i_ - 1] if i_ > 0 else None
             self._pattern(c, name, b)
             b += LENGTH[name]
         if spare and b <= self.build_end:
@@ -1723,9 +1773,16 @@ class Plan:
             # (the hand down sooner before a rotation's release or an underarm pass: TUCK_DOWN_*)
             dn_ = TUCK_DOWN_RELEASE if any(rb_ == b0 + n for _be, rb_, _c in self.rotations) else \
                 TUCK_DOWN_UAP if getattr(c, "next_name", None) == "UAP" else None
+            if dn_ is TUCK_DOWN_RELEASE and TUCK_DOWN_RELEASE_EQ is not None and G.get("dh", 1.0) < TUCK_EQ_DH_M:
+                dn_ = TUCK_DOWN_RELEASE_EQ     # (a near-equal couple's: round 24)
             if dn_ is not None:
                 up_ = [kv for kv in spec["raise_"] if float(kv[0]) <= 2.95 + 1e-6]
-                spec["raise_"] = up_ + ease_keys(dn_[0], dn_[1], 1.0, 0.0)[1:]
+                cub_ = (dn_ is TUCK_DOWN_RELEASE or dn_ is TUCK_DOWN_RELEASE_EQ) and TUCK_DOWN_RELEASE_EASE == "cubic"
+                spec["raise_"] = up_ + ease_keys(dn_[0], dn_[1], 1.0, 0.0, f=smooth3 if cub_ else None)[1:]
+        if name == "UAP" and UAP_RAISE_AFTER_TUCK is not None and getattr(c, "prev_name", None) == "TUCK":
+            # (after a tuck turn its raise starts later, so the tuck's hand comes down once she is round: round 24)
+            dn_ = [kv for kv in spec["raise_"] if float(kv[0]) > 2.1 + 1e-6]
+            spec["raise_"] = ease_keys(UAP_RAISE_AFTER_TUCK[0], UAP_RAISE_AFTER_TUCK[1], 0.0, 1.0) + dn_
         lead, fol = c.lead, c.follow
         O, u = c.O.copy() + G["along"] * c.u, c.u.copy()
         v = np.array([-u[1], u[0]])
@@ -1899,9 +1956,14 @@ class Plan:
         self.log.append(f"rotation {k + 1}: call {call_t:.2f} s, release beat {rb} ({t_rel:.2f} s, bar "
                         f"{g.bar[rb]}.{g.bib[rb]})")
         for c in cps:
+            eq_ = float(self.dims[c.lead.person]["height"] - self.dims[c.follow.person]["height"]) < TUCK_EQ_DH_M
             for L in c.links.values():
-                L.ramp(self.T(rb - 1.0), self.T(rb - 0.4), float(L.w(self.T(rb - 1.01))[0]), 0.0)
-                t_r, t_z = self.T(rb - 1.0), self.T(rb - 0.3)
+                # (a raised hand still coming down at the beat before the release lets go ROT_LETGO_LATE later, a near-equal
+                # couple's ROT_LETGO_LATE_EQ: round 24)
+                up_ = any(t_ > self.T(rb - 1.0) and v_[0] > 0.02 for t_, v_ in L.r.k)
+                lt_ = (ROT_LETGO_LATE_EQ if eq_ else ROT_LETGO_LATE) if up_ else 0.0
+                L.ramp(self.T(rb - 1.0 + lt_), self.T(rb - 0.4 + lt_), float(L.w(self.T(rb - 1.01 + lt_))[0]), 0.0)
+                t_r, t_z = self.T(rb - 1.0 + lt_), self.T(rb - 0.3 + lt_)
                 if any(t_ > t_r for t_, _v in L.r.k):
                     # (a raised hand still coming down as the hands open finishes coming down, by the time they have let
                     # go: cut at the release, the tuck turn's hand before rotation 1 fell at 1.4 m/s; round 15)
@@ -3692,7 +3754,7 @@ class Plan:
                 pdir = self._partner_dir(tr, ts_, f)
                 off = off + pdir * dims["hips_z"] * math.sin(math.radians(0.85 * lean)) * 0.9
             pos = X + off
-            if ev.pattern == "TUCK" and tr.role == "follow" and ev.label == "5":
+            if ev.pattern == "TUCK" and tr.role == "follow" and ev.label == "5" and TUCK_STEP5_UNDER is not None:
                 # (a small step under her as it lands, not along her way: she turns on over it, round 16)
                 yl_ = float(tr.yaw(ev.t)[0])
                 pos = np.asarray(tr.pelvis(ev.t) if hasattr(tr, "sway") else tr.X(ev.t))[:2] + TUCK_STEP5_UNDER[0] * fwd_of(yl_) + \
@@ -3719,7 +3781,10 @@ class Plan:
                 pos = pos + TUCK_LEAD_STEPS_TALL[ev.label][0] * fwd_of(yl_) + TUCK_LEAD_STEPS_TALL[ev.label][1] * left_of(yl_)
             elif ev.pattern == "TUCK" and tr.role == "follow" and ev.label in TUCK_STEPS:
                 yl_ = float(tr.yaw(ev.t)[0])
-                pos = pos + TUCK_STEPS[ev.label][0] * fwd_of(yl_) + TUCK_STEPS[ev.label][1] * left_of(yl_)
+                ld_ = next((nm for ta, tb, nm in tr.partners if ta <= ev.t + 0.5 < tb), None)
+                dh_ = float(self.dims[self.tracks[ld_].person]["height"] - self.dims[tr.person]["height"]) if ld_ else 0.0
+                ts_ = TUCK_STEPS_TALL if (ev.label in TUCK_STEPS_TALL and dh_ >= TUCK_TALL_DH_M) else TUCK_STEPS
+                pos = pos + ts_[ev.label][0] * fwd_of(yl_) + ts_[ev.label][1] * left_of(yl_)
             fy = yaw + side * st["turnout"] * (0.5 if kind == "walk" else 1.0)
             fk = FootKey(ev.t, pos, fy, pitch=pitch, kind=kind, label=ev.label, lift=lift)
             fk.t_nom = ev.t_nom

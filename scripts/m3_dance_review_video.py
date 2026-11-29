@@ -3,6 +3,13 @@
 
 Builds from the preview frames that scripts/m3_dance.sh has already rendered, so it needs no Blender and no GPU.
     .venv/bin/python scripts/m3_dance_review_video.py [--out renders/m3/dance/previews/m3_dance_review.mp4] [--jobs 20]
+
+--compare (round 24): two rounds side by side, clip by clip, each clip at full speed and then at half speed (the audio
+slowed to match, its pitch kept), from clip folders rendered for both rounds: <root>/vid/<span>_<b0>_<follow>/ with the
+frames as <frame>.png and a frames.json ({frames, counts, label_lead, label_follow, main}), as a review render writes them
+(round 24: scratch/m3_dance/r24/tuck_side_cam.py, every tuck turn from the side camera).
+    .venv/bin/python scripts/m3_dance_review_video.py --compare <before_root> <after_root> --labels "round 23,round 24" \
+        --title "tuck turns" --out renders/m3/dance/previews/m3_dance_round24_tucks_r23_r24.mp4
 """
 import argparse
 import json
@@ -46,11 +53,84 @@ def frame_job(job):
     canvas.save(Path(tmp) / f"{i:05d}.png", compress_level=1)
 
 
+def compare_job(job):
+    i, pa, pb, head, sub, la, lb, tmp = job
+    A, B = Image.open(pa).convert("RGB"), Image.open(pb).convert("RGB")
+    W, H = A.size
+    canvas = Image.new("RGB", (W * 2, H + BAR), (16, 17, 20))
+    canvas.paste(A, (0, BAR))
+    canvas.paste(B, (W, BAR))
+    dr = ImageDraw.Draw(canvas)
+    f1, f2 = DP.font(17), DP.font(14)
+    dr.text((10, 8), head, font=f1, fill=(255, 255, 255))
+    dr.text((W * 2 - 230, 9), sub, font=f2, fill=(255, 210, 120))
+    for x, lab in ((0, la), (W, lb)):
+        dr.rectangle((x, BAR, x + 12 + 8 * len(lab), BAR + 22), fill=(0, 0, 0))
+        dr.text((x + 6, BAR + 3), lab, font=f2, fill=(255, 255, 0))
+    dr.line((W, BAR, W, BAR + H), fill=(16, 17, 20), width=2)
+    canvas.save(Path(tmp) / f"{i:05d}.png", compress_level=1)
+
+
+def compare(a):
+    """Two rounds side by side, every clip both have, in song order, each at full speed and then half speed."""
+    ra, rb = Path(a.compare[0]), Path(a.compare[1])
+    la, lb = a.labels.split(",")
+    order = {s: k for k, s in enumerate(SPANS)}
+    names = sorted({p.name for p in (ra / "vid").iterdir() if (p / "frames.json").exists()} &
+                   {p.name for p in (rb / "vid").iterdir() if (p / "frames.json").exists()},
+                   key=lambda n: (order.get(n.split("_")[0], 9), int(n.split("_")[1]), n))
+    tmp = Path(tempfile.mkdtemp(prefix="m3_compare_", dir=DP.OUT))
+    try:
+        segs = []
+        for k, nm in enumerate(names):
+            ja, jb = (json.loads((r / "vid" / nm / "frames.json").read_text()) for r in (ra, rb))
+            if ja["frames"] != jb["frames"]:
+                raise SystemExit(f"{nm}: the two rounds' clips cover different frames")
+            span, b0 = nm.split("_")[0], int(nm.split("_")[1])
+            who = f"{jb['label_lead']} + {jb['label_follow']}" + ("  (the main couple)" if jb.get("main") else "")
+            head = f"{a.title}: {span} beat {b0}, {who}"
+            for speed, rep in (("full speed", 1), ("half speed", 2)):
+                d = tmp / f"s{k:02d}_{rep}"
+                d.mkdir()
+                jobs = []
+                for f, c in zip(ja["frames"], ja["counts"]):
+                    for _ in range(rep):
+                        jobs.append((len(jobs), ra / "vid" / nm / f"{f:04d}.png", rb / "vid" / nm / f"{f:04d}.png", head,
+                                     f"count {c:4.2f}   {speed}", la, lb, d))
+                with Pool(a.jobs) as pool:
+                    for _ in pool.imap_unordered(compare_job, jobs, chunksize=8):
+                        pass
+                wav = d / "audio.wav"
+                DP.audio_segment(ja["frames"][0] / 30, (ja["frames"][-1] + 1) / 30, wav)
+                mp4 = tmp / f"s{k:02d}_{rep}.mp4"
+                af = ["-af", "atempo=0.5"] if rep == 2 else []
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", str(d / "%05d.png"), "-i", str(wav),
+                                *af, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", str(mp4)], check=True)
+                segs.append(mp4)
+                shutil.rmtree(d)
+        lst = tmp / "list.txt"
+        lst.write_text("".join(f"file '{p}'\n" for p in segs))
+        out = Path(a.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                        "-movflags", "+faststart", str(out)], check=True)
+        print(out, len(names), "clips", f"{out.stat().st_size / 1e6:.1f} MB")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(DP.OUT / "previews" / "m3_dance_review.mp4"))
     ap.add_argument("--jobs", type=int, default=20)
+    ap.add_argument("--compare", nargs=2, default=None, metavar=("BEFORE_ROOT", "AFTER_ROOT"),
+                    help="two rounds' clip folders side by side (see the module docstring)")
+    ap.add_argument("--labels", default="before,after")
+    ap.add_argument("--title", default="compare")
     a = ap.parse_args()
+    if a.compare:
+        return compare(a)
     jobs, frames = [], []
     tmp = tempfile.mkdtemp(prefix="m3_review_", dir=DP.OUT)
     try:

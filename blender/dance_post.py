@@ -24,7 +24,7 @@ previews with sound, and the contact sheets. Reads what blender/dance.py wrote t
   of the main couple, measured on the solved joints, with each cue's readable time (blender/dance_audit.py
   readable()): his left wrist against her shoulders and head, the joined hand drawn across (the tuck) or his pelvis
   out of the slot, his frame's rotation, her shoulders' and hips' wind-up, her turning rate; and the underarm pass
-  from above (her head's path, his arm at a few counts); round 22 (renders/m3/dance_round22/) against this round.
+  from above (her head's path, his arm at a few counts); round 23 (renders/m3/dance_round23/) against this round.
 - versus: renders/m3/dance/previews/m3_dance_v1_v2_chorus1_side.mp4, chorus 1's first sugar pushes from the side
   camera, the first pass (renders/m3/dance_v1_previews/) beside the second.
 Usage: .venv/bin/python -I blender/dance_post.py pose|mp4|sheet|rec|conn|timing|versus|signals [--span chorus1]
@@ -663,8 +663,8 @@ def cmd_signals(a):
     grid = DS.Grid(swing=DS.default_cfg()["swing"])
     cases = [("chorus1", 84, "TUCK", 6, "follow3", "Tuck turn (chorus 1, beat 84)", 3.0),
              ("verse1", 20, "UAP", 6, "follow3", "Underarm pass (verse 1, beat 20)", 2.0)]
-    vers = [("before (round 22)", ROOT / "renders" / "m3" / "dance_round22", "#eb6834", (0, (4, 2))),
-            ("after (round 23)", OUT, "#2a78d6", "-")]
+    vers = [("before (round 23)", ROOT / "renders" / "m3" / "dance_round23", "#eb6834", (0, (4, 2))),
+            ("after (round 24)", OUT, "#2a78d6", "-")]
     rows = [("wrist", "his left wrist height (m)"), ("side", None), ("lead_rot", "his frame turned (°)"),
             ("wind_sh", "her shoulders, wound against\nthe turn (°, + against)"),
             ("wind_hip", "her hips (°, + against the turn)"), ("rate", "her turning rate,\nshoulders (°/s)")]
