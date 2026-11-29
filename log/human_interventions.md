@@ -507,3 +507,24 @@ Append-only. Every human action: when, what, and why.
   - the plan's tape (`config/m5_sequence.json` `tape`, `scripts/m5/sequence_plan.py`);
   - the brief updated: F15 dropped in the optional tag, the fact card and the checklist; S4.1–S4.3's pictures in the
     Cut list.
+
+## 35. 2026-11-29 — The whispers' lean is the lead's alone; the working photos pass; question 19 (a); F11 with a condition
+
+- **Note** (verbatim): "For the leaned whispers: the dance should feel the same connection-wise to the follow. The lead
+  does all of the leaning. Working photos are fine. Question 19: your recommendation is fine. F11 is fine as long as it
+  takes into account the hold for the instructions in the chorus"
+- **Read as:**
+  - **The leaned whispers** (decisions 93): only the lead's upper body leans.
+    - The follow's motion and the connection she feels stay as they are without the lean: her body, her head and the
+      joined hands are unchanged.
+    - That also applies to round 31's reel at 348, where she turned her head 50° away to listen (decisions 90,
+      question 126). Her turn comes out, and he finds her ear by himself.
+  - **The working photos pass the likeness check** (production log 70; `assets/gen/m5/skin/refs/`). They stay working
+    references, never on screen.
+  - **Question 19: (a).** Where a dark-skinned or mixed-role dancer is too small for the model to hold, route (b)'s keys
+    hold them close to the Blender render.
+  - **F11** is accepted, on a condition about "the hold for the instructions in the chorus". I read the chorus's
+    instructions as the sung counts (F2's lyric) and the hold as the held count for "reel me in": the tape pause in
+    chorus 1 and the held sugar push from chorus 2. How that bears on F11's outage row is asked back. The brief's F11
+    status waits for the answer.
+- **Done by the agent:** decisions 94; round 33's brief changed; the question about F11 sent back.

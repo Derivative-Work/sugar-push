@@ -2277,3 +2277,22 @@ Production log 85.
   lean, posing only with the dance unchanged, is asked at the animatic.
 - **C29:** S4.7's 262 mm raised camera stands in for the animatic until then. S4.7b keeps its placeholder.
 - **C30:** S6.9 needs only lips at her ear, so the lean covers it.
+
+## 94. 2026-11-29 — The lead does all the leaning; question 19 taken as (a); the working photos pass; F11 accepted on a condition being clarified (human, from human interventions 35; for M5)
+
+- **Round 33's whispers** (decisions 93): only the lead's upper body leans (chest, upper chest, neck, head).
+  - The follow's joints, head included, stay identical to the solve without the lean.
+  - The joined hands and the connection's forces are unchanged, so she dances what she danced.
+  - The standing modes still hold: his face at her ear, noses at least 25 cm apart, nothing through anything, his
+    head under 1.3 m/s and readable a count early. With her head no longer turned away, he finds her ear from beside
+    it.
+  - **Round 31's reel at 348 is redone the same way:** her 50° head turn comes out (it reverses decisions 90's answer
+    to question 126).
+- **Question 19: (a), hold close to the Blender render.** In route (b)'s keys, a dark-skinned or mixed-role dancer under
+  40 px at a key (the camera plan's question 19 rows: 26 shots, 174 dancer-shots) is held near the render, as
+  production log 66's hold40 held them.
+  - Every other step of decisions 81 and 83's class pipeline stays.
+  - Route (b)'s stage for the class's shots is unblocked once the animatic is approved.
+- **The working photos pass the likeness check.** They stay working references, never on screen (decisions 78).
+- **F11** is accepted by the human on a condition: "as long as it takes into account the hold for the instructions in
+  the chorus". The condition's reading is asked back before the brief's F11 status changes.
