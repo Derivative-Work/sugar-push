@@ -2027,3 +2027,53 @@ Production log 76.
   - the required motifs;
   - C5, C12 and C13;
   - question 19's answer.
+
+## 85. 2026-11-29 — Rig round 28 taken: his hand off her back as the holds form, Partner 4's follow turns after him, 177 and 217 fixed; the tuck turns' closeness line set at the accepted 22 cm; round 29 solves the crowd by year (agent, from production log 77; for M5)
+
+Production log 77.
+- **Proposals 161–167 are accepted,** every rule gated from 168:
+  - his palm kept off her back while a hold forms;
+  - a contact breakdown per dancer;
+  - a follow left by her lead's exit turns her body after him;
+  - her tuck compression 3 cm further from him;
+  - a pass's &5 or kick lifting early on a long stride;
+  - the tooling.
+  Beats 16–167 are round 27's to the bit.
+- **Question 110:** taken (2 frames at 1.4 cm, within round 26's accepted 4 at 1.7).
+- **Question 111:** the compression stays, because it clears legs through legs (decisions 68). The forces' 13.4 is about
+  round 24's accepted 13.2.
+  - The closeness line for tuck turns is the accepted spans' 22.0 cm. 25 cm stays the audit's flag.
+  - The new spans' closest is 23.3.
+- **Question 112:** a follow's held hand is left out of the free-hand measure. Held hands have their own row.
+- **Question 113:** no round of its own. The small rows near round 24's levels go on a list for one polishing round
+  over the whole song before M7, after the human sees them at the animatic.
+- **Round 29: the crowd by year, solved with floorcraft, beats 16–223** (decisions 43, 44, 46; config/m5_sequence.json
+  "floor"). Each couple's motion is the rig's own solve, not a copy:
+  - **The slots:** part A2's accepted layout (`renders/m4/crowd/take_f/layout.json`: 57 social couples, their figures
+    and fits, roles mixed, 9 of 57 not a man leading a woman).
+  - **Their dance:** each couple solved as a class lane is: its own patterns from `class_patterns`, phrase-aware, a
+    drawn level and start offset, and a seed stream of its own in `config/seeds.json`. S4.7a's sugar-push run is
+    copied into the crowd at offsets inside the run, as the plan has it.
+  - **The density by year:**
+    - 64 couples from the song's start;
+    - thinning in S5, off screen between S5.1 and S5.8, the east column's lanes emptied first;
+    - in 2025, the class and three social couples (W06a, E07a, W09a), with at least one woman leading a man among them;
+    - in 2026, the class alone from 200.
+  - **Floorcraft through 223:**
+    - rotation 1's walk round past the east column's inner slots (short anchors, or parting as she passes);
+    - S5's path off the floor kept clear;
+    - rotation 2's walk round past E07a (moved, or walked round);
+    - S7.3's path to the table and the door.
+  - **Checks:**
+    - nothing through anything, crowd against crowd and against the class;
+    - near misses of 5–20 cm are wanted;
+    - the class's standing checks on every crowd couple, in their own table.
+  - **The class and the main couple stay round 28's to the bit** (16–222, `renders/m3/dance_round28/`). The crowd yields
+    to them.
+  - **Output:** the crowd's joints per span in `renders/m5/crowd_solved/<span>/joints.npz` (kp_<name> on the class's
+    frames) and `renders/m5/crowd_solved/people.json` (name → role, skin, woman, partner, slot). The camera plan reads
+    these unchanged (decisions 84).
+  - Eevee previews with the crowd where the GPU allows, and a review video of the 2015 floor, the thinning and rotation
+    2's walk round.
+- **Then:** the camera plan's second pass on the solved crowd (decisions 84), then round 30, the clones from 223 and the
+  freeze.

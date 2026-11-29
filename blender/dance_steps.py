@@ -119,6 +119,11 @@ XSP_OUT_LATE = None
 # the labels in PASS_ANCHOR_LIFT[1] (round 26: her foot from the pass's long step on 4 stood on its toes until 5.2, 40 to 50 cm
 # behind her as she travelled into the anchor, and took her hips 7.9 to 9.0 cm down to reach it; None: off)
 PASS_ANCHOR_LIFT = (96, ("&5",))
+# and from PASS_LIFT_EARLY[0] on, where her 5 lands more than PASS_LIFT_EARLY[1] m from that foot, it lifts PASS_LIFT_EARLY[2] s
+# before her 5 lands, for her &5 and for a kick (an ornament) there (round 28: follow0, the shortest follow, in the side pass at
+# 217: her foot of 4 kicked after her 5 landed 40 cm from it instead of stepping on &5, and her hips went 7.5 cm down as she
+# reached back to it on landing; None: off)
+PASS_LIFT_EARLY = (168, 0.36, 0.04)
 # his steps of a left side pass moved by label in his own frame as each lands, in passes from PASS_LEAD_STEPS[0] on (round 26:
 # his right foot of &3 swings past his left of 3 as he turns, and the class's leads' thighs went through each other at 3.1 to
 # 3.4, up to 2.6 cm; None: off)
@@ -581,6 +586,10 @@ SPH_TAP_FWD = 0.04
 # where it tapped until a beat before the step, then lifts as a step after a tap does (round 27, G2: lifting just after the
 # tap, it hovered up to 10 cm off the floor through the held beat; None: off)
 TAP_REST_BEATS = 1.5
+# a follow left standing by her lead's exit turns her body after him as he goes, from this beat on: (share of the way to facing
+# him, most degrees a beat, how many beats ahead of her his place is taken, from beat), her head the rest (round 28: her head
+# alone turned 57-70 degrees on her shoulders for ten beats; None: she faces where he was)
+EXIT_WATCH = (0.75, 25.0, 0.5, 168)
 # his send on the & before the push: forward this far (m) over 6.0 to 6.7, then settling back to his place; and her way out
 # from 6.4 to her anchor, quick to start (she is pushed, her step back on 7) and caught by the stretch
 SPH_SEND_M = 0.12
@@ -701,6 +710,12 @@ TUCK_DOWN = (5.0, 6.8)
 # his step in toward her through her turn, held until she is round (m; in from, in by, out from, out by; counts): so his hand
 # can be over her head rather than behind it (round 19, decisions 29: her arm 117 -> 72 arm-frames over by the gate)
 TUCK_LEAD_IN = (0.25, 3.7, 4.3, 5.3, 6.5)
+# in tuck turns from TUCK_COMP_LATE[0] on, her compression this much further from him (m; round 28: as she turned on 4 with him
+# stepping in, every tuck turn of beats 168-222 had their noses 22.9 to 24.9 cm apart, the audit's least 25; None: off)
+TUCK_COMP_LATE = (168, 0.03)
+# and his step in as she turns (TUCK_LEAD_IN, TUCK_LEAD_IN_TALL) scaled by TUCK_LEAD_IN_LATE[1] and begun TUCK_LEAD_IN_LATE[2]
+# counts later from TUCK_LEAD_IN_LATE[0] on (round 28; None: as it is)
+TUCK_LEAD_IN_LATE = None
 # (for a lead at least TUCK_TALL_DH_M taller than her a shorter step in: his hand reaches over her head from further, and his
 # body stepping in under the raised hand took it to 1.34 m/s and the hand coming down to 1.26; round 21, open question 71)
 TUCK_LEAD_IN_TALL = (0.12, 3.7, 4.3, 5.3, 6.5)
@@ -764,6 +779,8 @@ def pat_TUCK(G):
     Lf = -0.02
     lr = lambda b: _lead_rock(b, Lf, 0.04, 4.4, 6.0, G["rock"], b_hold=3.4)
     Cp = C + 0.02 + lr(3.7)
+    if TUCK_COMP_LATE is not None and G.get("b0", 0) >= TUCK_COMP_LATE[0]:
+        Cp += TUCK_COMP_LATE[1]         # (her compression a little further from him: round 28)
 
     def fol(b):
         lat = -bump(b, 1.6, 5.6, 0.06)
@@ -784,6 +801,9 @@ def pat_TUCK(G):
         y_ = ramp(b, 1.0, 1.65, 0, 10) if b < 3.0 else ramp(b, 3.0, 4.0, 10, 0)
         m_, b0_, b1_, b2_, b3_ = TUCK_LEAD_IN_RELEASE if (TUCK_LEAD_IN_RELEASE is not None and G.get("to_release")) else \
             TUCK_LEAD_IN_TALL if G.get("dh", 0.0) >= TUCK_TALL_DH_M else TUCK_LEAD_IN
+        if TUCK_LEAD_IN_LATE is not None and G.get("b0", 0) >= TUCK_LEAD_IN_LATE[0]:
+            m_ *= TUCK_LEAD_IN_LATE[1]      # (round 28)
+            b0_, b1_ = b0_ + TUCK_LEAD_IN_LATE[2], b1_ + TUCK_LEAD_IN_LATE[2]
         a_ = lr(b) + m_ * smoother((b - b0_) / (b1_ - b0_)) * (1.0 - smoother((b - b2_) / (b3_ - b2_)))
         return a_, bump(b, 1.0, 4.6, 0.03), y_
     return dict(
@@ -979,6 +999,9 @@ OWN_MOVE_M, OWN_STEPS, OWN_ROUNDS = 0.08, (0.04, 0.02), 1
 # untouched: in the tuck turn at 156 her step of 4 came to land 34 cm off her hips, 7.1 cm down for it (5.8 accepted), 5.7
 # after. Over every pattern it also took two extended side passes' legs 3 -> 4 frames, and not the leads' side passes)
 OWN_LATE_FROM, OWN_LATE_ROUNDS, OWN_LATE_PATTERNS = 97, 1, ("TUCK",)
+# and more rounds of it from OWN_LATE2[0] on: (from beat, rounds, patterns) (round 28, off: for the tuck turn straight after a tuck
+# turn at 177, her shins through each other at 5.0, 4.8 cm, two more rounds from 168 made it 5.0; None: none)
+OWN_LATE2 = None
 # her steps from this count of a whip on (her pivot of 5 and her way out) go through the pass for her own legs too, where her
 # legs come within this of each other (shins, a shin and the other thigh, or the thighs), moved at most this far (m; round 18:
 # the pass left the whip's steps alone, and the closed turn's search, which scores her own legs only to 5.2, left her right
@@ -2023,15 +2046,35 @@ class Plan:
 
     def _stand_alone(self, c, b0, b1, lead_from=None):
         """A follow standing alone at her end, weight changes every other beat, watching her lead (round 27); her lead, gone
-        (`_exit`), standing where he went from `lead_from`."""
+        (`_exit`), standing where he went from `lead_from`. From EXIT_WATCH's beat on she turns her body after him as he goes,
+        a share of the way to facing him, unhurried, with a weight change on each beat she turns (round 28)."""
         fol, lead = c.follow, c.lead
+        f0_ = yaw_of(c.u) + 180
+        th_ = {bb: 0.0 for bb in range(b0, b1 + 1)}
+        if EXIT_WATCH is not None and b0 >= EXIT_WATCH[3] and lead.ck:
+            share_, rate_, lag_, _from = EXIT_WATCH
+            ck_ = sorted(lead.ck, key=lambda kv: kv[0])
+            kt_ = np.array([kv[0] for kv in ck_]); kx_ = np.array([kv[1] for kv in ck_])
+            prev_ = getattr(c, "watch_th", 0.0)      # (carried on from the item before)
+            for bb in range(b0, b1 + 1):
+                t_ = self.T(bb + lag_)
+                him_ = np.array([np.interp(t_, kt_, kx_[:, 0]), np.interp(t_, kt_, kx_[:, 1])])
+                her_ = np.asarray(self.world_pt(c.lane, self.T(bb), c.O + c.geo["A"] * c.u), float)
+                want_ = share_ * wrap180(yaw_of(unit(him_ - her_)) - f0_) if np.linalg.norm(him_ - her_) > 0.3 else prev_
+                prev_ = prev_ + float(np.clip(want_ - prev_, -rate_, rate_))
+                th_[bb] = prev_
+            c.watch_th = prev_
         f_ = "R" if fol.weight_foot == "L" else "L"
-        for bb in range(b0, b1 + 1, 2):
-            fol.step(StepEv(self.T(bb) + fol.style["offset"], self.T(bb), f_, "mark", "settle", False, "settle", b0))
-            f_ = "R" if f_ == "L" else "L"
+        last_ = None
+        for bb in range(b0, b1 + 1):
+            turning_ = abs(th_[bb] - th_.get(bb - 1, th_[bb])) > 3.0 or abs(th_.get(bb + 1, th_[bb]) - th_[bb]) > 3.0
+            if last_ is None or bb - last_ >= 2 or turning_:
+                fol.step(StepEv(self.T(bb) + fol.style["offset"], self.T(bb), f_, "mark", "settle", False, "settle", b0))
+                f_ = "R" if f_ == "L" else "L"
+                last_ = bb
         for bb in range(b0, b1 + 1):
             t = self.T(bb) + KAPPA
-            fol.key(t, self.world_pt(c.lane, t, c.O + c.geo["A"] * c.u), yaw_of(c.u) + 180)
+            fol.key(t, self.world_pt(c.lane, t, c.O + c.geo["A"] * c.u), f0_ + th_[bb])
         self._brake(fol, self.T(b0 - 0.2), self.T(b1 + 1.25))
         fol.look.append((self.T(b0), "partner", lead.name))
         lf_ = b0 if lead_from is None else lead_from
@@ -3007,6 +3050,10 @@ class Plan:
             for _ in range(OWN_LATE_ROUNDS):
                 for tr in self.tracks.values():
                     self._own_relax(tr, spans, whips, t_from=self.T(OWN_LATE_FROM), patterns=OWN_LATE_PATTERNS)
+        if OWN_LATE2 is not None and self.end_b >= OWN_LATE2[0]:
+            for _ in range(OWN_LATE2[1]):
+                for tr in self.tracks.values():
+                    self._own_relax(tr, spans, whips, t_from=self.T(OWN_LATE2[0]), patterns=OWN_LATE2[2])
 
     def _own_feet(self, tr, spans):
         """Feet that close stop beside each other, and a swing goes round the standing foot: each step, over its swing in
@@ -4330,6 +4377,14 @@ class Plan:
                     k.t_off = base + min(0.08 * gap, 0.04)
                 if k.kind == "kick":
                     k.t_off = base + min(0.15 * gap, 0.06)
+                    if PASS_LIFT_EARLY is not None and tr.role == "follow" and \
+                            any(n_ in ("LSP", "UAP") and b_ >= PASS_LIFT_EARLY[0] and self.T(b_ + 3.5) <= k.t <= self.T(b_ + 6.0)
+                                for b_, n_, _l in tr.patterns):
+                        # (her kick after a pass's 5 lifts a little before her 5 lands, where the 5 lands far from that foot:
+                        # PASS_LIFT_EARLY; round 28)
+                        k5_ = next((kk for t_, ff, kk in allk if ff != f and abs(t_ - base) < 1e-6), None)
+                        if k5_ is not None and float(np.linalg.norm(k5_.pos - prev.pos)) > PASS_LIFT_EARLY[1]:
+                            k.t_off = min(k.t_off, base - PASS_LIFT_EARLY[2])
                 # a long step isn't squeezed into a few frames when the other foot lands late (round 13: 54 cm in 3.6
                 # frames on a whip's 4, peaking at 6.7 m/s): it lifts as the other foot comes down
                 # (a swing during a turn lifts as the other foot takes the weight: left planted, the body turned on over it
@@ -4356,6 +4411,13 @@ class Plan:
                             for b_, n_, _l in tr.patterns):
                     # (as soon as her 5 has landed: PASS_ANCHOR_LIFT; round 26)
                     k.t_off = min(k.t_off, base + min(0.05 * gap, 0.03))
+                    if PASS_LIFT_EARLY is not None and any(n_ in ("LSP", "UAP") and b_ >= PASS_LIFT_EARLY[0] and
+                                                           self.T(b_ + 3.5) <= k.t <= self.T(b_ + 6.0)
+                                                           for b_, n_, _l in tr.patterns):
+                        # (and a little before it lands where her 5 lands far from it: PASS_LIFT_EARLY; round 28)
+                        k5_ = next((kk for t_, ff, kk in allk if ff != f and abs(t_ - base) < 1e-6), None)
+                        if k5_ is not None and float(np.linalg.norm(k5_.pos - prev.pos)) > PASS_LIFT_EARLY[1]:
+                            k.t_off = min(k.t_off, base - PASS_LIFT_EARLY[2])
                 k.t_off0 = k.t_off
                 if k.kind not in ("tap", "kick") and float(np.linalg.norm(k.pos - prev.pos)) >= STEP_LONG_M:
                     # (at least long enough for its length at STEP_SWING_PEAK, a smooth step peaking at 1.5 x its mean)

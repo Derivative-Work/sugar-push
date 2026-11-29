@@ -71,6 +71,10 @@ def clamp(x, a, b):
 # ---------------------------------------------------------------- one dancer
 
 HAND_TAU_S = 0.035
+# a follow's free hand no faster than this against her chest, from this beat on: (beat, m/s; None: off). Round 28, off: follow0's
+# "free" hand at 1.42 m/s in the underarm pass at 191 is her right hand still joined with his (13 cm from his wrist), her body
+# travelling 1.1 m/s away under it on 4, and (168, 1.1) left it as it was and took two of verse 3's free hands to 1.34 m/s
+FREE_HAND_VMAX = None
 ARM_PASSES = 8               # the arm's passes to put the palm on its target (Dancer.arm)
 # the whip's joined hands in the closed turn (his left, her right): from his left shoulder this far forward, this far
 # in toward his middle, and this far under her shoulder (round 11)
@@ -193,9 +197,27 @@ WRIST_HOLD_BLEND_FROM = 168
 # did, and was taken 3 cm out in a frame, his wrist and elbow jumping 4 to 7 cm. All off: 0.012 a frame took chorus 2's jumps
 # 5 -> 3 (the most 4.9 -> 3.5 cm) but his fingers 3.4 -> 4.0 cm into her back (0.018: 4 jumps, 4.0 cm); 2 cm more room, or the
 # correction over 0.03 s, made the jumps worse (7 and 6, his elbow 6.4 to 6.7 cm a frame) and brought 203's back
-CLOSED_PALM_RISE_FORM = None
+# Round 28: with CLOSED_PALM_DEEP_FORM and CLOSED_PALM_KEEP_FORM below, 1.2 cm a frame clears them: his palm kept 3 cm off her
+# back while the hold forms, the push out starts before it reaches her and never needs more than that. Every jump at 189 and 195
+# gone (5 -> 0); without the push kept whole, Partner 3's fingers at 195 3.4 -> 1.0 cm into her back, lane 0's lead's at 189 2.1
+# -> 1.9, lane 5's at 209 2.0 -> 1.7. Kept 1.2 to 2 cm
+# off with 1.5 cm a frame: also no jumps, his fingers 2.2 cm at 189; a faster push while his palm is in her (CLOSED_PALM_RISE_PEN
+# 2 to 3 cm a frame) brought 1 to 4 jumps back; more room on the way round (FORM_ROOM_EXTRA) with it, or his fingers turning
+# toward her spine only late in the hold's coming (FINGERS_SPINE_FORM), no better at 189 and his forearm into her upper arm at
+# 203 3.6 -> 5.1 cm
+CLOSED_PALM_RISE_FORM = 0.012
 FORM_ROOM_EXTRA = 0.0
 FORM_TAU_S = None
+# (round 28) and as the hold forms in whips from that beat, his palm and fingers kept this far off her back instead of pressing
+# CLOSED_PALM_DEEP in (m; - is clear of her; None: CLOSED_PALM_DEEP), so the push out starts before they reach her
+CLOSED_PALM_DEEP_FORM = -0.03
+FINGERS_SPINE_FORM = None       # (round 28) and his fingers turned toward her spine as the weight goes from [0] to [1] (None: as it is)
+CLOSED_PALM_RISE_PEN = None     # and, while they are in her, out by up to this much a frame (m; None: CLOSED_PALM_RISE_FORM's)
+# and this much of last frame's push kept while the hold forms (None: CLOSED_PALM_KEEP). Round 28: at 0.85 the push out, at most
+# 1.2 cm a frame, levelled off near 6 cm with his fingers still up to 1.9 cm in her back (lane 0's lead at 189); kept whole, it
+# builds until they are clear: his fingers at most 1.0 (189), 1.2 (195), 0.7 (203) and 0.7 cm (209), no jumps; 0.95 and 0.9: 1.8
+# and 2.2 cm at 189
+CLOSED_PALM_KEEP_FORM = 1.0
 WHIP_FRAME_DEG = 20.0        # his chest turned to his left in the whip's closed hold, his right shoulder toward her (round 19)
 FA_SMOOTH_TAU_S = 0.1         # his forearm off her back as one smooth push, low-passed over this (s; 0: the passes; round 21)
 FA_SMOOTH_MAX_M, FA_SMOOTH_ITERS = 3.2, 7   # the most it pushes the pole (8 passes of 0.4 m), bisection steps
@@ -1175,7 +1197,11 @@ class Floor:
                 yl = Z.cross(rd_) + Z * 0.12
                 # (his fingers along her back toward her spine: the hand lies on her shoulder blade and his wrist comes round
                 # the edge of her back; round 19)
-                yl = yl.normalized().lerp((-fl - Z * 0.1).normalized(), CLOSED_FINGERS_SPINE)
+                fsp_ = CLOSED_FINGERS_SPINE
+                if FINGERS_SPINE_FORM is not None and self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM:
+                    # (his fingers turned toward her spine only as the hold's weight comes in: round 28)
+                    fsp_ *= DS.smoother((w - FINGERS_SPINE_FORM[0]) / (FINGERS_SPINE_FORM[1] - FINGERS_SPINE_FORM[0]))
+                yl = yl.normalized().lerp((-fl - Z * 0.1).normalized(), fsp_)
                 yl = (yl - nl * yl.dot(nl)).normalized()
                 Sl = ld.body.head("RightArm")
                 # (his shoulder blade drawn further forward round her, and his elbow less low: a frame; round 18)
@@ -1715,6 +1741,22 @@ class Floor:
                 pv = self._pt_prev.get((name, s))
                 if pv is not None and 0.0 < t - pv[0] <= 0.05:
                     Pt = pv[1].lerp(Pt, 1.0 - math.exp(-(t - pv[0]) / HAND_TAU_S))
+                if FREE_HAND_VMAX is not None and w <= 1e-3 and d.role == "follow" and \
+                        self.grid.beat_at(t) >= FREE_HAND_VMAX[0]:
+                    # (a follow's free hand no faster than FREE_HAND_VMAX against her chest: round 28)
+                    if not hasattr(self, "_free_rel"):
+                        self._free_rel = {}
+                    hp_ = d.body.head("Hips")
+                    Rc_ = d.body.M(DB.bn("Spine2")).to_3x3().normalized()
+                    q_ = Rc_.inverted() @ (Pt - hp_)
+                    pr_ = self._free_rel.get((name, s))
+                    if pr_ is not None and 0.0 < t - pr_[0] <= 0.05:
+                        st_ = q_ - pr_[1]
+                        mx_ = FREE_HAND_VMAX[1] * (t - pr_[0])
+                        if st_.length > mx_:
+                            q_ = pr_[1] + st_ * (mx_ / st_.length)
+                            Pt = hp_ + Rc_ @ q_
+                    self._free_rel[(name, s)] = (t, q_.copy())
                 self._pt_prev[(name, s)] = (t, Pt.copy())
                 if s == "Right" and d.role == "lead" and w > 1e-3 and (name, pn_) in self._whip_pairs:
                     # his hand on or leaving her back stays outside it, 3 cm at the palm's middle (round 12: letting
@@ -2176,29 +2218,40 @@ class Floor:
             # the push carries from frame to frame and rises by at most CLOSED_PALM_RISE, so it doesn't jump (round
             # 12: as the hold formed, the heel of his hand went 3 to 4 cm into her)
             pp_ = self._palm_push.get(kl)
-            off_ = pp_[1] * CLOSED_PALM_KEEP if pp_ is not None and 0.0 < t - pp_[0] <= 0.05 else Vector()
+            wp0_ = self._w_prev.get(kl) if hasattr(self, "_w_prev") else None
+            keep_ = CLOSED_PALM_KEEP
+            if CLOSED_PALM_KEEP_FORM is not None and self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM and wp0_ is not None and \
+                    0.0 < t - wp0_[0] <= 0.05 and w > wp0_[1] + 1e-4:
+                keep_ = CLOSED_PALM_KEEP_FORM       # (the hold forming: round 28)
+            off_ = pp_[1] * keep_ if pp_ is not None and 0.0 < t - pp_[0] <= 0.05 else Vector()
             if off_.length > 1e-4:
                 ld.state["avoid_pt"] = None
                 ratios[kl] = (ld.arm("Right", P0 + off_, y0, n0, po0, t), ratios[kl][1])
             added_ = 0.0
-            rise_ = CLOSED_PALM_RISE
+            rise_, deep_ = CLOSED_PALM_RISE, CLOSED_PALM_DEEP
             wp_ = self._w_prev.get(kl) if hasattr(self, "_w_prev") else None
             if not hasattr(self, "_w_prev"):
                 self._w_prev = {}
-            if CLOSED_PALM_RISE_FORM is not None and self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM and \
-                    wp_ is not None and 0.0 < t - wp_[0] <= 0.05 and w > wp_[1] + 1e-4:
+            forming_ = self.grid.beat_at(t) >= WRIST_HOLD_BLEND_FROM and wp_ is not None and 0.0 < t - wp_[0] <= 0.05 and \
+                w > wp_[1] + 1e-4
+            if CLOSED_PALM_RISE_FORM is not None and forming_:
                 rise_ = CLOSED_PALM_RISE_FORM       # (the hold forming: round 27)
+            rise_pen_ = rise_
+            if CLOSED_PALM_DEEP_FORM is not None and forming_:
+                deep_ = CLOSED_PALM_DEEP_FORM       # (round 28)
+                if CLOSED_PALM_RISE_PEN is not None:
+                    rise_pen_ = max(rise_, CLOSED_PALM_RISE_PEN)
             self._w_prev[kl] = (t, w)
             for k_ in range(3):
                 sph = [x for x in DB.arm_spheres(ld.body, "Right") if x[2] in ("palm", "finger")]
                 hits = DB.sphere_hits(sph, parts, fd.body)
                 need = max([v[0] for v in hits.values()] or [-1.0])
-                if need <= CLOSED_PALM_DEEP or added_ >= rise_:
+                if need <= deep_ or added_ >= (rise_pen_ if need > 0.0 else rise_):
                     break
                 srf = self._surface(L.follow, P0 + off_, ("Hips", "Spine", "Spine1", "Spine2"))
                 if srf is None:
                     break
-                st_ = min(need - CLOSED_PALM_DEEP + 0.002, rise_ - added_)
+                st_ = min(need - deep_ + 0.002, (rise_pen_ if need > 0.0 else rise_) - added_)
                 off_ = off_ + srf[1] * st_
                 added_ += st_
                 ld.state["avoid_pt"] = None
@@ -2216,12 +2269,12 @@ class Floor:
                         sph = [x for x in DB.arm_spheres(ld.body, "Right") if x[2] in ("palm", "finger")]
                         hits = DB.sphere_hits(sph, parts, fd.body)
                         need = max([v[0] for v in hits.values()] or [-1.0])
-                        if need <= CLOSED_PALM_DEEP or added_ >= rise_:
+                        if need <= deep_ or added_ >= (rise_pen_ if need > 0.0 else rise_):
                             break
                         srf = self._surface(L.follow, P1_, ("Hips", "Spine", "Spine1", "Spine2"))
                         if srf is None:
                             break
-                        st_ = min(need - CLOSED_PALM_DEEP + 0.002, rise_ - added_)
+                        st_ = min(need - deep_ + 0.002, (rise_pen_ if need > 0.0 else rise_) - added_)
                         off_ = off_ + srf[1] * st_
                         P1_ = P1_ + srf[1] * st_
                         added_ += st_
@@ -3100,9 +3153,11 @@ class Floor:
         P = self.plan
         out = {}
         for f, cls, pen, who in rows:
-            d = out.setdefault(cls, {"frames": set(), "max_m": -9.0, "at": "", "vals": []})
+            d = out.setdefault(cls, {"frames": set(), "max_m": -9.0, "at": "", "vals": [], "by": {}})
             d["frames"].add(f)
             d["vals"].append(pen)
+            nm_ = who.split()[0]
+            d["by"][nm_] = max(d["by"].get(nm_, -9.0), pen)
             if pen > d["max_m"]:
                 ctx = ""
                 nm = who.split()[0]
@@ -3118,7 +3173,8 @@ class Floor:
             r = {"frames": len(d["frames"]), "max_m": round(float(d["max_m"]), 4), "worst": d["at"]}
             if cls.startswith("held"):
                 r.update(median_m=round(float(np.median(v)), 4), min_m=round(float(v.min()), 4),
-                         frames_over_1cm=int(np.sum(v > 0.01)), frames_off_3cm=int(np.sum(v <= -0.03)))
+                         frames_over_1cm=int(np.sum(v > 0.01)), frames_off_3cm=int(np.sum(v <= -0.03)),
+                         by_dancer={k_: round(float(v_), 4) for k_, v_ in sorted(d["by"].items())})   # (round 28)
             res[cls] = r
         oc = self.report.get("own_head_closest")
         return {"classes": res,
