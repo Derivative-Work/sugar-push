@@ -1857,3 +1857,27 @@ Production log 71.
   - beats 16–167 unchanged (diff against `renders/m3/dance_round26/`).
   - The reel is new geometry. He draws her in over two beats with no hip sway past her, and both bodies stay on
     their feet.
+
+## 80. 2026-11-29 — Screening doesn't hold a woman who leads; one more model-side lever, then the choice to the human; no child-like figure at any key (agent, from production log 72; for M5)
+
+Production log 72; AI changes 26.
+- **With true descriptions, FLUX.2 holds lead4 at 1 of 32 keys** (S2.2 and S6.3, 8 seeds each, first and last). She
+  is drawn as a man at 23 of them, and no pair of keys holds her. Screening holds dark skin most of the time, but not a
+  woman who leads (decisions 44).
+- **No child-like figure, ever** (the brief's guardrail). Two keys drew young-reading figures. From now on every key
+  and every take is judged by eye for anyone who could read as a child, and any doubt fails the key or the take.
+- **The descriptions are cut to the dancers whose face the ID pass sees, kept short** (question 2). They leak onto the
+  main Lead: he is held at 6 of S2.2's 16 keys.
+- **Next: lever (a), on the screen's own keys** (decisions 78), the last model-side lever before the human chooses:
+  - a masked per-person pass on lead4 (and on the Lead where he's recast) at higher denoise (0.75–0.85), on a mask
+    grown to where the key drew a person, with her portrait as the only reference and a description that names a
+    woman and her clothes;
+  - variants with and without the clause naming her partner (question 3);
+  - the fixed keys to LTX, judged by the check, the hand check and the eye, and checked for children.
+- **If lever (a) doesn't hold her, the human chooses** what route (b) gives up for the mixed-role couples:
+  - Blender's class composited back over the generated frame: exact people, but a rendered look;
+  - lead4's look changed to cues the model keeps as a woman: a change to the cast;
+  - the mixed-role couples shown only in the camera-real Blender shots, kept out of route (b)'s mid shots;
+  - or another generator.
+- **Questions 4–6:** the Lead's own reference waits for route (b)'s stage. lead6 at S2.2's edge is unnamed. The eye
+  screens for children.

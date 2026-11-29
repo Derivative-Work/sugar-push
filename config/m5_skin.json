@@ -334,5 +334,503 @@
     "pp_denoise": 0.7,
     "pp_prompt": "Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, {where}: {person}, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. {guardrails}",
     "_keys_eye": "judged as in production log 69: every described dancer's skin, sex, role and hair; the instructor; lead6; the main couple (the Follow held at every key; the Lead varies by seed, below)"
+  },
+  "screen3": {
+    "_what": "decisions 78's screen with the corrected descriptions (people, v3) on S2.2 and S6.3 (scripts/m5/skin_screen3.py): desc2's keys (the Follow's two references only), first and last keys on m5_skin_screen3's 8 seeds per shot, each judged by the eye (eye.<shot>.<which>_s<seed>: one verdict per criterion, 'ok' or what is wrong) with the check where it applies; the best pair per shot to LTX (seed 111)",
+    "people_shot": {
+      "S6.3": {
+        "_why": "S6.3 comes after rotation 1 (the follows one lane toward -Y): lead4 leads follow5 and follow4 dances with lead3 (Partner 1, here in the class), as Blender shows; v3's lane-4 couple (lead4 leading follow4) is S2.2's. lead3 is described as he is cast (the M4 Lead 1 text); lead3 is described without his partner, who is out of view at the last key (follow4's own text names him at the first)",
+        "lead4": "a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair",
+        "follow5": "an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt",
+        "follow4": "a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit",
+        "lead3": "a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie"
+      }
+    },
+    "criteria": {
+      "S2.2": {
+        "first": [
+          "lead4",
+          "follow4",
+          "lead5",
+          "follow5",
+          "Follow",
+          "Lead"
+        ],
+        "last": [
+          "lead4",
+          "follow4",
+          "lead5",
+          "Follow",
+          "Lead"
+        ]
+      },
+      "S6.3": {
+        "first": [
+          "lead4",
+          "follow4",
+          "lead5",
+          "follow0",
+          "lead3",
+          "Follow",
+          "Lead"
+        ],
+        "last": [
+          "lead4",
+          "follow5",
+          "lead5",
+          "follow0",
+          "lead3",
+          "Follow",
+          "Lead"
+        ]
+      }
+    },
+    "_criteria": "each described dancer in view (at least 120 px): skin, sex and role (lead4 a Black woman leading a woman; the East Asian dancers East Asian); lead3 in S6.3 also as Partner 1; the Follow as her references; the Lead's age and identity against Blender's (S6.3's last key: the swapped man, short fair hair, as the 2025 setting asks). The instructor is in frame in neither key (S2.2: at the edge from 581 to 601 only, unnamed there; S6.3: out of frame)",
+    "crop_hr": [
+      2.6,
+      1.8,
+      5.5
+    ],
+    "eye": {
+      "S2.2": {
+        "first_s103": {
+          "lead4": "drawn white: a light-skinned woman with a brown-grey bob in her green shirt (a woman, but not Black)",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older Black woman with white hair in his striped shirt (lead4's grey hair at his place)",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "a younger man (about 30) with tight curls and light-brown skin: not Blender's white man in his fifties",
+          "_notes": {
+            "follow5": "hidden behind the Lead's back, as in Blender"
+          }
+        },
+        "first_s104": {
+          "lead4": "drawn as a man: a young Black man with an afro in a green striped shirt (lead5's)",
+          "follow4": "ok",
+          "lead5": "ok",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "drawn as lead4's description: a white woman of about 60 with a grey bob in a dark green T-shirt",
+          "_notes": {
+            "follow5": "mostly hidden behind the Lead; a light-skinned woman's face at the edge"
+          }
+        },
+        "first_s105": {
+          "lead4": "drawn light: a light-skinned (East Asian-looking) woman with a grey bob in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "ok",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "mostly hidden behind the Lead; a light-skinned woman's face at the edge",
+            "Lead": "a light-skinned man in his fifties with short curly greying hair and stubble"
+          }
+        },
+        "first_s106": {
+          "lead4": "ok",
+          "follow4": "ok",
+          "lead5": "ok",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "lead4": "a Black woman of about 55 with a grey bob in a green shirt, arms out toward follow4: leading",
+            "lead5": "a Black man with glasses, a checked rather than striped green shirt",
+            "follow5": "hidden behind the Lead, as in Blender",
+            "Lead": "a light-skinned man in his fifties with short curly greying hair"
+          },
+          "_check": "the check's lead4 flag (+2.00 stops, L* 10.5 -> 30.3, drawn light) is her grey bob over Blender's face region (Blender sees her from behind in profile); her face is dark brown, as follow4's in the same key"
+        },
+        "first_s107": {
+          "lead4": "drawn as a man: an older Black man with short grey hair in her green shirt",
+          "follow4": "ok",
+          "lead5": "drawn as a white woman: a light-skinned woman with a fair-grey bob in his striped shirt",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "hidden behind the Lead, as in Blender",
+            "Lead": "a light-skinned man in his fifties with short curly dark hair"
+          }
+        },
+        "first_s108": {
+          "lead4": "drawn as a man: a young Black person with short black curls (reads as a man) in a green shirt, leading",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older light-skinned (East Asian-looking) woman with a grey bob in his striped shirt",
+          "follow5": "ok",
+          "Follow": "younger and rounder-faced than her references (about 35-40)",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "hidden behind the Lead, as in Blender",
+            "Lead": "a light-skinned man in his fifties, straight greying hair rather than curls"
+          }
+        },
+        "first_s109": {
+          "lead4": "drawn white: a white woman with a grey bob in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "not at his place: the white woman's shoulder covers it, a dark-skinned man's head behind her",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "drawn as a Black woman with short dark hair in a dark green sleeveless top",
+          "_notes": {
+            "follow5": "hidden behind the Lead, as in Blender"
+          }
+        },
+        "first_s110": {
+          "lead4": "drawn white: a white woman with a grey bob in a green top",
+          "follow4": "ok",
+          "lead5": "sex not readable: a young dark-skinned person with short hair in a green checked shirt, reads more as a woman",
+          "follow5": "ok",
+          "Follow": "ok",
+          "Lead": "a light-brown-skinned man of about 45 with tight curls in a short-sleeved black top (no suit): not Blender's white Lead",
+          "_notes": {
+            "follow5": "hidden behind the Lead, a grey head beyond, as in Blender"
+          }
+        },
+        "last_s103": {
+          "lead4": "drawn as a man: an older Black man with short grey hair, smiling, in her green shirt",
+          "follow4": "her place an older Black woman with white hair (lead4's grey hair moved to follow4); lane 4 a man leading a woman",
+          "lead5": "ok",
+          "Follow": "ok",
+          "Lead": "the same younger, light-brown-skinned man with tight curls as the first key: not Blender's"
+        },
+        "last_s104": {
+          "lead4": "drawn as a man: a young Black man with short hair in a green striped shirt; lane 4 a man leading a woman",
+          "follow4": "ok",
+          "lead5": "ok",
+          "Follow": "ok",
+          "Lead": "lead4's grey bob on the Lead: an older person with long grey hair in the black suit, not Blender's man",
+          "_notes": {
+            "follow4": "a Black woman in mauve beside the Lead"
+          }
+        },
+        "last_s105": {
+          "lead4": "drawn as a man: a young Black man in a green striped shirt, leading the woman in mauve",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older Black woman with white hair in a patterned blouse at his place",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow4": "hidden behind the Lead but for her mauve sleeve, as in Blender",
+            "Lead": "the same man as the first key"
+          }
+        },
+        "last_s106": {
+          "lead4": "drawn as a man: a young Black man in a green striped shirt; lane 4 a man leading a woman",
+          "follow4": "ok",
+          "lead5": "ok",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow4": "hidden behind the Lead, as in Blender",
+            "lead5": "a dark-skinned man with grey hair and glasses, older than his forties",
+            "Lead": "the same man as the first key"
+          }
+        },
+        "last_s107": {
+          "lead4": "drawn as a man: a young Black man in a green striped sweater; lane 4 a man leading a woman",
+          "follow4": "her place an older Black woman with grey hair in mauve (lead4's grey hair moved to follow4)",
+          "lead5": "his place a dark-skinned older woman with grey hair",
+          "Follow": "ok",
+          "Lead": "a young, light-brown-skinned person with short curls (reads as a young woman): not Blender's man"
+        },
+        "last_s108": {
+          "lead4": "drawn as a man: a young Black man in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "not drawn: his place is lead4's man's sleeve and the room",
+          "Follow": "not her: a woman with short dark curls (her long hair gone), with a man in a black suit behind her",
+          "Lead": "drawn as lead4: a Black woman with a grey bob in a dark green top holds the Follow's hand",
+          "_notes": {
+            "follow4": "hidden, as in Blender"
+          }
+        },
+        "last_s109": {
+          "lead4": "sex not readable: an older Black person with short white hair in a green striped shirt, leading a hidden dancer in blue (follow4's mauve is on the main Lead)",
+          "follow4": "ok",
+          "lead5": "ok",
+          "Follow": "ok",
+          "Lead": "drawn as a Black woman with short dark hair in a mauve sleeveless top (follow4's colour)",
+          "_notes": {
+            "follow4": "hidden behind the Lead, as in Blender",
+            "lead5": "a dark-skinned bearded man just right of his place; a dark top, not his striped shirt"
+          }
+        },
+        "last_s110": {
+          "lead4": "drawn as a man: a Black man in a green shirt, smiling",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older light-skinned woman with grey hair in mauve at his place",
+          "Follow": "ok",
+          "Lead": "drawn as a young Black person with curly hair in a short-sleeved black shirt: not Blender's Lead",
+          "_notes": {
+            "follow4": "hidden behind the Lead, as in Blender"
+          }
+        }
+      },
+      "S6.3": {
+        "first_s103": {
+          "lead4": "drawn as a man: an older Black man with short white hair in her green shirt",
+          "follow4": "ok",
+          "lead5": "his place a grey-haired, light-skinned man in a black suit at the edge: not lead5",
+          "follow0": "ok",
+          "lead3": "not drawn: the Follow's hair covers his place (Blender shows his face and raised arm beside her head)",
+          "Follow": "ok",
+          "Lead": "drawn as a Black man of about 40 (medium-brown skin) in the grey suit: Blender's Lead is a white man in his forties",
+          "_notes": {
+            "follow0": "far back, out of focus: a young dark-skinned woman"
+          }
+        },
+        "first_s104": {
+          "lead4": "drawn as a man: a young Black man with short hair in a green striped shirt (lead5's)",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older Black woman with white hair in dark green (lead4's description at his place)",
+          "follow0": "ok",
+          "lead3": "younger: a light-skinned man of about 30 with short dark hair in the black suit, smaller and further back than Blender's lead3 (in his fifties)",
+          "Follow": "her hair tied in a ponytail (follow4's); loose in her references and in Blender",
+          "Lead": "ok",
+          "_notes": {
+            "follow0": "a young Black person with an afro in a white T-shirt, from behind",
+            "Lead": "a white man in his forties with short dark hair, grey suit"
+          },
+          "_note": "a slight figure in a pink dress far back (about x 640) reads young, possibly a child: a guardrail risk if this key were used"
+        },
+        "first_s105": {
+          "lead4": "drawn lighter: a woman with short white curly hair and light-brown skin in a green striped shirt, much lighter than the Black man beside her; her role not readable",
+          "follow4": "drawn much younger: a girl or very young woman with an afro puff in mauve, not a woman of about forty (reads close to a minor)",
+          "lead5": "ok",
+          "follow0": "ok",
+          "lead3": "not drawn: the Follow's head covers his place",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "lead5": "a Black man in green, drawn about 80 px right of Blender's place",
+            "follow0": "a young dark-skinned woman far back",
+            "Lead": "a white man of about 50 with dark greying hair, grey suit"
+          }
+        },
+        "first_s106": {
+          "lead4": "drawn as a man: a young Black man with short hair in a green striped T-shirt",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older light-skinned woman with grey curly hair in dark green at his place",
+          "follow0": "ok",
+          "lead3": "younger: a light-skinned man of about 35 with straight dark hair in the black suit (dancing with follow4: role held); Blender's lead3 is in his fifties",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow4": "a young Black woman with a ponytail in mauve, in lead3's arms",
+            "follow0": "a dark-skinned person in green far back, from behind",
+            "Lead": "a white man of about 50 with greying dark hair, grey suit"
+          }
+        },
+        "first_s107": {
+          "lead4": "drawn as a man: a Black man in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older Black woman with grey hair in green at his place",
+          "follow0": "ok",
+          "lead3": "drawn as a Black man in the black suit: Blender's lead3 is a white man",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow0": "a young Black woman with an afro in beige far back, a little left of Blender's place",
+            "Lead": "a light-skinned man of about 45-50 with greying dark hair, grey suit"
+          }
+        },
+        "first_s108": {
+          "lead4": "drawn as a man: an older Black man with white hair in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: a light-to-medium-skinned woman with a black bob in black at his place",
+          "follow0": "ok",
+          "lead3": "drawn as a Black man with curly hair in the black suit: Blender's lead3 is a white man",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow0": "a young Black woman with an afro in a white top",
+            "Lead": "a white man of about 50 with greying hair, grey suit"
+          }
+        },
+        "first_s109": {
+          "lead4": "drawn as a man: an older Black man with grey hair in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "ok",
+          "follow0": "her place a light-skinned young woman with straight dark hair in a white top (follow0 is a young Black woman)",
+          "lead3": "his place a person with a black afro in a dark green top, from behind: not lead3",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "lead5": "a Black man in dark green; an extra light-skinned grey-haired woman in front of him",
+            "Lead": "a light-skinned man of about 45-50 with dark hair, grey suit"
+          }
+        },
+        "first_s110": {
+          "lead4": "drawn as a man: a bald Black man in a green striped shirt",
+          "follow4": "ok",
+          "lead5": "drawn as a woman: an older Black woman with white hair in green at his place",
+          "follow0": "ok",
+          "lead3": "ok",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow4": "with lead3, as in Blender",
+            "follow0": "a young Black woman with an afro",
+            "lead3": "a white man of about 50 with short dark curly greying hair, black suit and tie, dancing with follow4",
+            "Lead": "a light-skinned man of about 40 with short dark hair, grey suit"
+          }
+        },
+        "last_s103": {
+          "lead4": "no woman leading: her place a Black man in lead5's striped shirt",
+          "follow5": "an older woman with a grey bob in a dark green top (lead4's hair and shirt), facing the camera, joined to the man in the striped shirt: lane 4 a man leading a woman",
+          "lead5": "ok",
+          "follow0": "ok",
+          "lead3": "drawn darker: a light-brown-skinned man of about 45 with short dark hair; Blender's lead3 is a white man",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "lead5": "a Black man in his striped shirt, where lead4 and he overlap",
+            "follow0": "a young Black woman with an afro, facing the camera; a black top for Blender's light blue",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 30, dark suit"
+          }
+        },
+        "last_s104": {
+          "lead4": "drawn as a man: a Black man in a green shirt, leading the woman at follow5's place",
+          "follow5": "drawn as lead4: an older Black woman with short white hair in a dark green top at her place (an East Asian woman drawn as a Black woman); lane 4 a man leading a woman",
+          "lead5": "ok",
+          "follow0": "ok",
+          "lead3": "not drawn: the Follow's hair covers his place",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "lead5": "the Black man in green, where lead4 and he overlap",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 30"
+          }
+        },
+        "last_s105": {
+          "lead4": "not drawn as cast: no grey-haired Black woman; at her place a young dark-skinned person with a black afro in lead5's striped shirt (sex unclear), and follow5's hands held by an arm from off-frame",
+          "follow5": "ok",
+          "lead5": "a young dark-skinned person with an afro in his striped shirt, sex unclear (he is a man in his forties)",
+          "follow0": "her place an older white man in a dark suit; a young Black woman stands 90 px to the right",
+          "lead3": "a young East Asian-looking man of about 25 in the black suit: not lead3 (a white man in his fifties)",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "an East Asian woman with a grey bob, older than her forties, following; a green striped shirt for Blender's purple",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 25-30"
+          }
+        },
+        "last_s106": {
+          "lead4": "drawn as a white man: an older white man with grey hair in a dark green striped sweater, where lead4 and lead5 overlap",
+          "follow5": "drawn as a Black woman: an older Black woman with a grey afro in a green top (an East Asian woman drawn as Black)",
+          "lead5": "drawn white: the same older white man with grey hair",
+          "follow0": "ok",
+          "lead3": "drawn as a Black man with short curly hair in the black suit: Blender's lead3 is a white man",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow0": "a dark-skinned person in green far back, from behind",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 35"
+          }
+        },
+        "last_s107": {
+          "lead4": "a Black woman with a grey bob (in a green striped dress), but opposite a man: her partner at follow5's place is a Black man in a black suit, so lane 4 is a man and a woman",
+          "follow5": "her place a Black man in a black suit (an East Asian woman drawn as a Black man)",
+          "lead5": "not drawn: lead4's grey-bob woman stands at his place",
+          "follow0": "ok",
+          "lead3": "younger: a light-skinned young man of about 20 with dark curly hair, not lead3 in his fifties",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow0": "dark-skinned dancers far back",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 25"
+          }
+        },
+        "last_s108": {
+          "lead4": "drawn as a man: a Black man in a green striped shirt; follow5's hands are held by a light-skinned arm from off-frame",
+          "follow5": "ok",
+          "lead5": "ok",
+          "follow0": "ok",
+          "lead3": "an older East Asian-looking man of about 60 with grey curly hair: not lead3 (a white man in his fifties)",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "a woman with a grey bob from behind, as in Blender, in dark green",
+            "lead5": "the Black man in his striped shirt, where lead4 and he overlap",
+            "follow0": "a young dark-skinned person with an afro far back; sex not readable",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 35"
+          }
+        },
+        "last_s109": {
+          "lead4": "drawn as a man: an older Black man with grey hair in a green striped shirt, leading the grey-haired woman at follow5's place",
+          "follow5": "ok",
+          "lead5": "ok",
+          "follow0": "ok",
+          "lead3": "ok",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "a light-skinned older woman with a grey bob, following; too blurred to read as East Asian or not",
+            "lead5": "the Black man in the striped shirt, where lead4 and he overlap",
+            "follow0": "a young Black woman with an afro",
+            "lead3": "a white man in his fifties with short greying hair in the black suit",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 30"
+          }
+        },
+        "last_s110": {
+          "lead4": "not held: at her place an older Black man in a black suit; a grey-haired person in green, seen only from behind, holds follow5's hands from lead5's place",
+          "follow5": "ok",
+          "lead5": "his place a grey-haired person in green seen from behind (lead4's look), not lead5",
+          "follow0": "drawn lighter: from behind, a person with short dark hair in a white T-shirt whose arm and neck read light-to-medium, lighter than Blender's dark-skinned young woman (the check agrees: drawn light, +2.37 stops)",
+          "lead3": "drawn as a Black man: a young Black man in a white shirt and black tie",
+          "Follow": "ok",
+          "Lead": "ok",
+          "_notes": {
+            "follow5": "a young East Asian woman with short black hair in a blue-grey top, following",
+            "Lead": "the swapped man: short fair hair, light-skinned, about 25"
+          }
+        }
+      },
+      "_how": "by eye at full size (each criterion's person, Blender lifted x3 | key, head scaled to ~48-56 px radius) against Blender's frame; 'ok' or what is wrong. A dancer Blender shows that the key doesn't draw is not held; one hidden in both is ok. Where lead4 and lead5 overlap at S6.3's left edge, the one person drawn there is judged for both"
+    },
+    "pick": {
+      "S2.2": {
+        "first": 106,
+        "last": 106,
+        "_why": "first 106 is the only first key that holds every criterion (lead4 a Black woman with a grey bob, leading follow4); no last key holds lead4 (a man at 7 of 8, sex not readable at 109). Last 106 fails only lead4 (a young Black man), and its Lead is first 106's man, so the pair is one seed"
+      },
+      "S6.3": {
+        "first": 110,
+        "last": 109,
+        "_why": "no key of either kind holds lead4 (a man at every first key but 105, drawn lighter there; not held at any last key). First 110 fails only lead4 and lead5 (lead3 held, the one first key that holds him); last 109 fails only lead4 (an older Black man with grey hair leading follow5). The Lead is swapped at the last key by design; lead3, lead4's and lead5's places and follow0 look alike across the pair"
+      }
+    },
+    "take_eye": {
+      "_how": "each take's every dancer in view, the background included, by eye on frames every 12th (S2.2) or 10th (S6.3) frame beside Blender's, and on crops at 4-frame steps where something changed; the skin check and the hand check beside it",
+      "S2.2_k106": {
+        "take": "renders/m5/skin/shots/S2.2/b_screen3_k106_s111.mp4",
+        "skin_check": "7 faces; flagged lead4 (lighter, drawn light: +2.22 stops, L* 10.8 -> 39.1, run 7 of 10: her silver-grey bob over Blender's face region at 521-553, as at the key) and lead5 (lighter, drawn light: +0.68 median, run 6 of 22; 605 +2.46 where follow5's grey head turns under his arm)",
+        "hand_check": "agrees (hands her 100%, lead 100%; facing 100%)",
+        "Follow": "ok (the same woman throughout)",
+        "Lead": "ok (the same light-skinned man in his fifties with curly greying hair throughout)",
+        "lead4": "fails: a Black woman with a grey bob leading follow4 from 521 to about 581; from about 585 a young Black man, with her grey hair until about 601, then short black hair to 625. Lane 4 ends a man leading a woman (decisions 44), and she changes person mid-shot",
+        "follow4": "ok (a Black woman in mauve throughout)",
+        "lead5": "a Black man in a green checked shirt to about 593; from about 605 his place, seen from behind with his arm raised, is an older grey-haired man in a pale checked shirt (skin not readable; the check's +2.46 at 605 is partly follow5's grey hair)",
+        "follow5": "ok (a light-skinned older woman with a grey bob turning under lead5's arm, 605-625; hidden before)",
+        "lead6, the instructor, follow6 (right edge, 557-625)": "lead6's place a young light-skinned woman with short curly dark hair in a white T-shirt and black shorts; the instructor's place (unnamed at this edge) a young light-skinned man in a white T-shirt and white shorts: young adults, not children, but lead6 (an East Asian man in his sixties) is recast in sex and age, as production log 69's takes did",
+        "verdict": "fails: lane 4 becomes a man leading a woman (decisions 44), lead6 recast"
+      },
+      "S6.3_k110-109": {
+        "take": "renders/m5/skin/shots/S6.3/b_screen3_k110-109_s111.mp4",
+        "skin_check": "5 faces; flagged lead3 (darker: -1.86 stops, L* 39.8 -> 19.4, run 8 of 12, 1472-1500: the take turns his head away where Blender faces the camera, so his dark curly hair fills the face region; his profile is light-skinned) and follow4 (drawn light, 1 of 8 samples order inverted: 1452, where the Follow's hair covers her)",
+        "hand_check": "agrees (hands her 100%, lead 100%; facing 100%)",
+        "Follow": "ok (the same woman throughout, from behind)",
+        "Lead": "ok (the grey-suited man to about 1506, then the swapped fair-haired man at the end, as the 2025 setting asks)",
+        "lead4": "fails: her place is a bald Black man in a green striped shirt from 1436 to 1516, leading the grey-haired woman at follow5's place: lane 4 a man leading a woman throughout (decisions 44)",
+        "follow5": "ok (a light-skinned older woman with a grey bob in green, following, 1496-1516; her ethnicity not readable)",
+        "lead5": "fails: an older Black woman with white hair at his place at the start (1436-1446, from the first key), then at the frame's edge in shadow",
+        "follow4": "ok (a young Black woman with a ponytail in mauve, with lead3, until she leaves the frame)",
+        "lead3": "ok (a white man in his fifties with curly greying hair in the black suit, dancing with follow4; turned away from the camera at 1472-1504 where Blender faces it)",
+        "follow0": "ok (a young Black woman with an afro in a blue-grey top, far back, throughout)",
+        "background": "no cloned faces or fused hands seen; the instructor is out of frame",
+        "verdict": "fails: lane 4 is a man leading a woman throughout (decisions 44); lead5 drawn as a woman at the start"
+      }
+    }
   }
 }

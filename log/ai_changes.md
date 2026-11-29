@@ -333,3 +333,38 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - at the mid key, turned lead5's place into a person in pink and didn't draw the instructor.
 - **Our prompts, not the generator:** desc and desc2 (production logs 66 and 69) asked for white people at four East
   Asian dancers' places (follow5, follow6, lead6, the instructor). Corrected (decisions 78).
+
+## 26. 2026-11-29 — M5: the screen with true descriptions, S2.2 and S6.3 (production log 72)
+
+- **FLUX.2 [dev], desc2's keys with the corrected descriptions (people v3; S6.3's partners after rotation 1), S2.2
+  and S6.3, seeds 103–110:**
+  - It drew lead4 (a Black woman of about 55 with a grey bob, who leads a woman) as a man at 23 of 32 keys, one of
+    them a white man (S6.3 last, 106).
+  - At S2.2's first key it drew her as a light-skinned woman with a grey or brown-grey bob on 4 seeds (103, 105,
+    109, 110). At S6.3's first key on 105 it drew her with light-brown skin.
+  - It moved her grey hair onto follow4 (S2.2 last, 103 and 107), onto the main Lead (S2.2, 104 both keys), and
+    onto follow5's place (S6.3 last, 103).
+  - It drew lead5's place (a Black man in his forties) as a woman at 11 of 32 keys. Four of them were light-skinned
+    (S2.2 first 107 and 108, S2.2 last 110, S6.3 first 106), and a fifth light-to-medium (S6.3 first 108). It also drew
+    his place as a light-skinned man at 2 keys (S6.3 first 103, last 106).
+  - It drew follow5 (an East Asian woman) as a Black woman (S6.3 last, 104 and 106) and as a Black man (107).
+  - It drew lead3 (a white man in his fifties, in a black suit) as a Black man at 4 S6.3 keys, light-brown at 1, and
+    younger or as someone else at 6.
+  - It drew follow0's place (a young Black woman, far back) as an older white man (S6.3 last, 105) and lighter (110).
+  - It drew S2.2's main Lead (a white man in his fifties) as an older white woman with a grey bob (104 first), with
+    a grey bob (104 last), as a Black woman with a grey bob holding the Follow's hand (108 last), as a Black woman
+    (109, both keys), and as a younger light-brown-skinned man (103, 110).
+  - It replaced the Follow with a woman with short dark curls (S2.2 last, 108), and gave her follow4's ponytail (S6.3
+    first, 104).
+  - It drew a slight, young-reading figure in a pink dress far back (S6.3 first, 104), and follow4 as a girl or very
+    young woman (S6.3 first, 105). Neither key was used.
+- **LTX-2.3, S2.2 from 106's two keys (seed 111):**
+  - It turned lead4 from a Black woman with a grey bob into a young Black man between about 581 and 605, leading
+    follow4 to the end.
+  - It drew lead6's place (an East Asian man in his sixties) as a young light-skinned woman in a white T-shirt and
+    shorts, and the instructor's place as a young man in white.
+  - From about 605 it drew lead5's place as an older grey-haired man in a pale checked shirt.
+- **LTX-2.3, S6.3 from 110's first key and 109's last (seed 111):**
+  - It kept the keys' Black man at lead4's place throughout, leading the grey-haired woman at follow5's.
+  - It kept an older Black woman at lead5's place at the start.
+  - It turned lead3's head away from the camera where Blender faces it (1472–1504).

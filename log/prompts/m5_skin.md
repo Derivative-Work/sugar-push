@@ -2909,3 +2909,579 @@ Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom
 ```
 Photograph of a dancer in a West Coast Swing class in a real, faded old ballroom, on the right: the instructor, an East Asian woman of about sixty-five with short grey hair in a bob, the person in image 1: their face, skin tone, age, sex and hair. Real skin with pores, real hair, real fabric, photographic light. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+# The screen with true descriptions (decisions 78; scripts/m5/skin_screen3.py)
+
+## The screen with true descriptions: desc2's first and last keys of S2.2 and S6.3 with people v3 (S6.3's partners after rotation 1) on seeds 103-110 (m5_skin_screen3), the Follow's two references only; each shot's best pair to LTX on seed 111
+
+## assets/gen/m5/skin/screen3/S2.2_first_s103.png
+
+- job: m5skin4_keys; seed 103; 2026-11-29T02:18:40
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s103.png
+
+- job: m5skin4_keys; seed 103; 2026-11-29T02:19:39
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s103.png
+
+- job: m5skin4_keys; seed 103; 2026-11-29T02:20:34
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s103.png
+
+- job: m5skin4_keys; seed 103; 2026-11-29T02:21:31
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s104.png
+
+- job: m5skin4_keys; seed 104; 2026-11-29T02:22:26
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s104.png
+
+- job: m5skin4_keys; seed 104; 2026-11-29T02:23:23
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s104.png
+
+- job: m5skin4_keys; seed 104; 2026-11-29T02:24:49
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s104.png
+
+- job: m5skin4_keys; seed 104; 2026-11-29T02:26:19
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s105.png
+
+- job: m5skin4_keys; seed 105; 2026-11-29T02:27:19
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s105.png
+
+- job: m5skin4_keys; seed 105; 2026-11-29T02:28:14
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s105.png
+
+- job: m5skin4_keys; seed 105; 2026-11-29T02:29:10
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s105.png
+
+- job: m5skin4_keys; seed 105; 2026-11-29T02:30:05
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s106.png
+
+- job: m5skin4_keys; seed 106; 2026-11-29T02:31:00
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s106.png
+
+- job: m5skin4_keys; seed 106; 2026-11-29T02:31:55
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s106.png
+
+- job: m5skin4_keys; seed 106; 2026-11-29T02:32:50
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s106.png
+
+- job: m5skin4_keys; seed 106; 2026-11-29T02:33:45
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s107.png
+
+- job: m5skin4_keys; seed 107; 2026-11-29T02:34:41
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s107.png
+
+- job: m5skin4_keys; seed 107; 2026-11-29T02:35:36
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s107.png
+
+- job: m5skin4_keys; seed 107; 2026-11-29T02:36:31
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s107.png
+
+- job: m5skin4_keys; seed 107; 2026-11-29T02:37:26
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s108.png
+
+- job: m5skin4_keys; seed 108; 2026-11-29T02:38:21
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s108.png
+
+- job: m5skin4_keys; seed 108; 2026-11-29T02:39:16
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s108.png
+
+- job: m5skin4_keys; seed 108; 2026-11-29T02:40:12
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s108.png
+
+- job: m5skin4_keys; seed 108; 2026-11-29T02:41:08
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s109.png
+
+- job: m5skin4_keys; seed 109; 2026-11-29T02:42:03
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s109.png
+
+- job: m5skin4_keys; seed 109; 2026-11-29T02:42:59
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s109.png
+
+- job: m5skin4_keys; seed 109; 2026-11-29T02:43:54
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s109.png
+
+- job: m5skin4_keys; seed 109; 2026-11-29T02:44:49
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_first_s110.png
+
+- job: m5skin4_keys; seed 110; 2026-11-29T02:45:44
+- shot: "S2.2"
+- frame: 521
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0521.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, an East Asian woman in her forties with short hair; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S2.2_last_s110.png
+
+- job: m5skin4_keys; seed 110; 2026-11-29T02:46:39
+- shot: "S2.2"
+- frame: 625
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S2.2/final/0625.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the right, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the woman in the dark green shirt; on the right, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the dark-skinned woman in the mauve top; on the right, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_first_s110.png
+
+- job: m5skin4_keys; seed 110; 2026-11-29T02:47:34
+- shot: "S6.3"
+- frame: 1436
+- lead_swap: false
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1436.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a Black woman of about forty with dark brown skin and dark hair in a ponytail, in a mauve top, dancing with the man in the black suit; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/skin/screen3/S6.3_last_s110.png
+
+- job: m5skin4_keys; seed 110; 2026-11-29T02:48:30
+- shot: "S6.3"
+- frame: 1516
+- lead_swap: true
+- denoise: 0.6
+- init: "renders/m5/skin/shots/S6.3/final/1516.png"
+- refs: ["follow_ref", "follow_face"]
+- desc: "Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened."
+- people: "v3 + screen3.people_shot"
+- cast: "config/m5_cast.json"
+
+```
+Photograph of a West Coast Swing class in a real, faded old ballroom, taken on a 50 mm lens: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. The dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans is the woman in images 1 and 2: her face, hair and build. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a different man of about the same height and build, in the same dark suit, with a different face and short fair hair. Behind them, the other dancers of the class, each the same person in every frame with their own skin tone: on the left, a Black man in his forties with dark brown skin and short black hair, in a dark green striped shirt; on the left, a Black woman of about fifty-five with dark brown skin and short dark grey hair in a bob, in a dark green shirt, who leads her partner, the East Asian woman with short hair; on the left, an East Asian woman in her forties with short hair, dancing with the Black woman in the dark green shirt; on the left, a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie; in the middle, a young Black woman of about twenty-five with dark brown skin and a short afro. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## renders/m5/skin/shots/S2.2/b_screen3_k106_s111.mp4
+
+- job: m5skin4_take; seed 111; 2026-11-29T02:51:04
+- shot: "S2.2"
+- frames: 105
+- fps: 30
+- dial: {"name": "2015", "shots": "S1-S4 (artifacts: none, 'barely any')", "guide_strength": 1.0, "others_weight": 1.0, "first_frame": 1.0, "last_frame": 1.0, "lead_swap": false, "prompt": "Everyone keeps the same face, body and clothes from the first frame to the last."}
+- guide: "depth"
+- keys: ["assets/gen/m5/skin/screen3/S2.2_first_s106.png", "assets/gen/m5/skin/screen3/S2.2_last_s106.png"]
+
+```
+A West Coast Swing couple dances a smooth sugar push in a faded old ballroom. She walks straight in toward him along one line on the wooden floor, both hands joined, compresses softly into his hands, and he sends her straight back along the same line; she settles into her anchor at the end of the slot, leaning back against the stretch of their joined hands. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a slim man in his fifties with short dark curly hair, in a black suit, a white shirt and a dark tie. The camera tracks smoothly sideways at chest height in a steady mid-shot. Other couples dance in parallel lines behind them. A faded old ballroom upstairs in a city building at night: a long glossy wooden dance floor, plum walls, a gilded plaster frieze on a wraparound balcony with bulb sconces, tall windows with red drapes, warm tungsten string lights strung across the hall, a few bulbs dark; warm, slightly faded colour. Photographic, natural skin, faces steady and the same from start to end. Everyone keeps the same face, body and clothes from the first frame to the last.
+```
+
+## renders/m5/skin/shots/S6.3/b_screen3_k110-109_s111.mp4
+
+- job: m5skin4_take; seed 111; 2026-11-29T02:51:45
+- shot: "S6.3"
+- frames: 81
+- fps: 30
+- dial: {"name": "2025", "shots": "S6 (identity drift on every turn)", "guide_strength": 0.7, "others_weight": 0.45, "first_frame": 0.85, "last_frame": 0.6, "lead_swap": true, "prompt": "As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same."}
+- guide: "depth"
+- keys: ["assets/gen/m5/skin/screen3/S6.3_first_s110.png", "assets/gen/m5/skin/screen3/S6.3_last_s109.png"]
+
+```
+A West Coast Swing couple starts a sugar push in a faded old ballroom, seen over her shoulder. She walks straight in toward him along one line on the wooden floor, both hands joined, and he draws her in, turning his head and shoulders a little as she arrives. West Coast Swing in a slot: she walks straight past him and back along one line on the floor; they never circle each other as in ballroom dancing, and every couple keeps to its own parallel line. The woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans. Her shoes are plain navy low-top sneakers with a plain white sole: no toe cap, no stripe, no logo. Her partner is a man in his forties with short dark hair, in a dark grey suit, a white shirt and a dark patterned tie. The camera tracks smoothly at shoulder height in a mid two-shot on his face. Other couples dance in parallel lines behind him. The same faded ballroom ten years on: more bulbs dead and some replaced with cold white LEDs, dust on the gilt, water stains on the ceiling, a dull scuffed floor, mixed warm and cool light, dimmer. Photographic, natural skin. As he turns his head, the man's face slowly becomes a different man's face; her face stays exactly the same.
+```
