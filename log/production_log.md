@@ -24285,3 +24285,9 @@ the prelude; a planned camera's view of the gap at 2038; her hand's contact on h
 - **The joined hands:** S4.7 2038's side still shows her hand 6 cm above his cup, S11.8's a gap too. The human's words free the cup's direction in that hold, not the hands from meeting.
 - **Not installed.** Part E builds the hold's arms the right way round, gated on one whip. Not checked by me: the costs in section 7, the parity numbers, the finger and wrist limits, the whisper checks on the new right arm, the clone floor.
 - **`blender/dance.py`** committed here is the agent's `dance_d_final.py` (2092f3feb86d): the new keys do nothing without a config that has them (the agent's 0.0 m runs, not re-run by me).
+
+## 119. 2026-11-30 — M6: the cross-lab audit prompt brought up to the current brief (agent; CPU)
+
+- `log/drafts/m6_audit_prompt.md` edited against `docs/brief.md` (main tab rev 48) and `docs/cut_list.md` (rev 10), and the paste-ready prompt written to `docs/audit_prompt.txt`: the dance as an original simulation (human interventions 47), the fixed REC dot and the tracking frame, chorus 1's tape pause (human interventions 34), the whispers at her ear and the motif inserts over them, the 2026 counter, F2's added sentence, the end card's credits and all four disclosure points as `Cards.tsx` has them. The "I want half" tag and F15 are out (dropped 2026-11-29). Check 2 now also asks whether the 'Dance' line claims too much.
+- **Not changed:** the lyrics, the other fact rows, the sources, the rules for the runs. **Not checked again today:** the sources themselves and the stake rows (M6, log 57); nothing was looked up on the web. Meta AI is an auditor since brief rev 43.
+- The runs are the human's, in each lab's app. The prompt can be run before the M5 gate; the captions in it are the cut list's.

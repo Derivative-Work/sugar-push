@@ -7,12 +7,15 @@
 - each maker's stake beside its findings.
 
 **What it carries:**
+- **Brought up to date on 2026-11-30** (the agent) to the brief's main tab rev 48 and Cut list rev 10, the end card in
+  `remotion/src/components/Cards.tsx` and the animatic's whispers and inserts: the tape pause in chorus 1, the fixed REC dot and
+  tracking frame, the whispers at her ear and the inserts over them, F2's wording, the "I want half" tag and F15 out
+  (dropped 2026-11-29), the end card's credits (the 'Dance' line is still a draft) and all four disclosure points.
 - The lyrics, the shot list's rendered layer, the cut list's overlays and the undercurrent motifs as the brief has
-  them (main tab rev 17, Cut list rev 2).
+  them.
 - The disclosure and the "Derived from" lines from the brief.
-- The fact card with **M6's proposed wording** for F4, F7, F9, F10, F11, F14 and F15 (`log/drafts/m6_facts.md`). F6
-  and the other rows are the brief's own.
-- If the human keeps the brief's wording for a row, paste that row from `docs/brief.md` instead.
+- The fact card with M6's fuller wording for F4, F7, F9, F10, F11 and F14 (`log/drafts/m6_facts.md`); the brief's rows say the
+  same in fewer words. F2's last sentence is the brief's.
 
 **Two things the brief doesn't have, flagged for the human:**
 - The stake paragraph names Microsoft's November 2025 investment in Anthropic, Claude in Microsoft's Copilot products,
@@ -21,7 +24,7 @@
 - The prompt names the influence, because the end card does ("Derived from"). The guardrail keeps band names out of
   generation prompts and lyrics. Strike it here if the human reads that rule as covering audit prompts too.
 
-The only blank is the run date.
+The blanks are the run date and the end card's own (the Video line, the interventions count, the labs and the date).
 
 ## The prompt
 
@@ -49,20 +52,20 @@ WHO HAS A STAKE
 - You may have a stake too. Microsoft, OpenAI, Google/YouTube, Meta, Amazon and the US cloud providers all appear in the song or its fact card. If your maker competes with, partners with, invests in, or is named alongside any of them or Anthropic, say so at the top of your answer.
 
 THE VIDEO PLAN
-- Format: a once-ornate, now neglected community dance hall, original to this video (no real venue). The dancers are 3D-rendered characters, given a photographic look by a video model guided by the renders. The follow ("the Follow") is one stable character built from a generated reference image, not a real person; the leads are allowed to drift.
+- Format: a once-ornate, now neglected community dance hall, original to this video (no real venue). The dance is an original simulation in Blender; no video, motion capture or pose tracking of real dancers was used. The dancers are 3D-rendered characters, given a photographic look by a video model guided by the renders. The follow ("the Follow") is one stable character built from a generated reference image, not a real person; the leads are allowed to drift.
 - Rules: no real people, faces or resemblance to known West Coast Swing champions or instructors; no recreated competition routines. Labels, not logos: company names appear only in factual captions and the fact card. Uncanny, not injury: merged hands are fine, nothing that reads as a wound. No children on screen, including in the verdict caption.
 - Scenes, with every on-screen caption and overlay in quotes:
   - S1 Intro, 2015: couples social dancing under string lights. Year counter "2015"; the slot line glows onto the floor; count-in "5, 6, 7, 8"; an opening card, "Every glitch here is intended", with a link to the project's public repository.
-  - S2 Verse 1, 2015: the Follow and Lead 1 in clean sugar pushes; a camcorder on a tripod in the corner. A red REC dot tracks the Follow; "71 / 100" (Pew's 2015 figure).
+  - S2 Verse 1, 2015: the Follow and Lead 1 in clean sugar pushes; a camcorder on a tripod in the corner; Lead 1 murmurs in her ear, unheard. A red REC dot fixed in the corner (the camcorder's) and a tracking frame that follows her; "71 / 100" (Pew's 2015 figure).
   - S3 Pre-chorus, 2015: the instructor's raised hand; follows shift one place down the line. "ROTATE". Lead 2 looks almost like Lead 1.
-  - S4 Chorus 1, 2015: close-up of the connection through a sugar push. Counts "1, 2", "SUGAR" on 3, "PUSH" on 4, "5&6"; a generic notification banner, "1 new dance request" (no app name).
+  - S4 Chorus 1, 2015: close-up of the connection through a sugar push. After "two" the picture pauses like a VHS tape; on "reel me in" an arrow shows the lead drawing her in; the tape plays on at "Sugar". Counts "1, 2", "SUGAR" on 3, "PUSH" on 4, "5&6"; a generic notification banner, "1 new dance request" (no app name). On "Cancel anytime" a lead leans to whisper at her ear; a few frames of the camcorder cover the middle of it. (The whispers in S6, S7 and S11 are staged and covered the same way, with other background motifs.)
   - S5 Verse 2, 2019 to 2025: a half-transparent, uninvited third dancer at the Follow's shoulder; she walks to the coat rack and puts her hand on the exit door. The counter rolls from 2019 to 2025; "50 / 100" (Pew's 2019 figure); a door sign, "Cover +$3/mo"; at the door, a generic pop-up, "Wait! Keep your old price?". Hands start to fuse.
-  - S6 Chorus 2, 2025: the same sugar push with a new lead on every turn; the same counts; identity drift on every turn.
-  - S7 Verse 3, 2026: a "Sponsored" banner unrolls across the slot; a dancer leaves the floor carrying a cardboard box. Lower thirds "Partner 3: sponsored" and "Partner 4: efficiency"; "7 in 10". Faces drift mid-phrase, and the generated banner text garbles under the crisp label.
+  - S6 Chorus 2, 2025: the same sugar push with a new lead on every turn; "ROTATE" and the same counts; identity drift on every turn; a lead at her ear on "Cancel anytime".
+  - S7 Verse 3, 2026: a "Sponsored" banner unrolls across the slot; a lead leans to her ear on "Swear there's no one listening in" while a man at a corner table writes in a notebook; a dancer leaves the floor carrying a cardboard box. The counter reads "2026". Lower thirds "Partner 3: sponsored" and "Partner 4: efficiency"; "7 in 10". Faces drift mid-phrase, and the generated banner text garbles under the crisp label.
   - S8 The melt, 2026: cloned couples with one face fill the floor; the Follow is the only stable figure. Lower third "Partner 5: the one writing this song" (Claude, Anthropic). The slot line stays crisp while limbs merge and the floor warps.
   - S9 Breakdown, 2026: rain on the hall windows; a windowless building hums on the horizon (a callback to an earlier song in the series). Captions "Mar 2026: first social media addiction verdict" and "Nov 3: data center measures". Then the lights cut, and everyone freezes mid-push, hands joined, for two bars of silence. In the dark, the DJ's laptop shows a made-up, all-green status page reading "All systems operational" with a stale "Last updated" stamp (a callback to the series' earlier song about the outage; not Microsoft's page or layout).
   - S10 Bridge, 2026: no generated video, only a clean vector drawing. A featureless adult figure sits on a folding chair at the edge of the slot with a packed bag, answers a ringing phone, and taps her foot 1, 2 with her dance shoes still on. Caption "Sitting out: France's civil service, off US meeting apps by 2027". A generated hand reaches into the clean frame, palm up.
-  - S11 Final chorus, 2026: rapid rotation montage, a new lead on every count, the Follow constant; the counts speed up; maximum drift and fused hands.
+  - S11 Final chorus, 2026: rapid rotation montage, a new lead every two counts, the Follow constant; the counts speed up; a lead at her ear on "Cancel anytime"; maximum drift and fused hands.
   - S12 Outro, 2026: the Follow anchors at the end of the slot, her hand fused to whoever is there; freeze on "Rotate.". Then the end card: "Derived from" credits and the disclosure below.
 - The undercurrent: eight background motifs hint at the partners' motives and trouble at home. They are never captioned or explained, sit at the frame edge or in the background, and are never held long enough to study. Each returns two to four times and gets worse.
   - The folded note: at every rotation the outgoing lead slips the next one a note behind her back; it's never opened, and by the end his pocket spills unopened notes.
@@ -177,11 +180,11 @@ The faces change, the hands don't...
 
 [End]
 
-The instructor's count-in ("five, six, seven, eight") and each "Rotate!" are placed in the edit. An optional whispered tag, "I want half.", may go before [End] (F15).
+The instructor's count-in ("five, six, seven, eight") and each "Rotate!" are placed in the edit.
 
 FACT CARD (the sources behind every lyric, number and caption above; published with the video)
 - F1. On screen: "71 / 100" (S2) and "50 / 100" (S5). 71% of Americans said tech companies had a positive effect on the country in 2015, and 50% in 2019. Source: Pew, Jul 2019.
-- F2. Chorus "Sugar on three, push on four, / Five and six"; the slot. Sugar push: walk on 1–2, tap on 3 ("sugar"), step on 4 ("push"), anchor on 5&6. The dance stays in a slot. Sources: Rounddancing.net, Wikipedia.
+- F2. Chorus "Sugar on three, push on four, / Five and six"; the slot. Sugar push: walk on 1–2, tap on 3 ("sugar"), step on 4 ("push"), anchor on 5&6. The dance stays in a slot. The chorus's "One, two, reel me in" adds a beat a plain sugar push doesn't have, so the video holds the count there: a tape pause in chorus 1, and a held sugar push from chorus 2 on. Sources: Rounddancing.net, Wikipedia.
 - F3. Verse 2 "Brought a stranger in, I never asked him, / Put his name upon my bill"; S5 "+$3/mo". Jan 2025: Microsoft added Copilot to consumer Microsoft 365 and raised US prices $3 a month, its first increase in 12 years. Sources: Maginative, BGR.
 - F4. Verse 2 "you hum the old price in my ear, / Only when I'm at the door"; S5 pop-up. Jan 2025: Microsoft's support page told existing subscribers with recurring billing that, for a limited time, they could switch to Personal or Family Classic plans without Copilot "at previous plan prices", by going to Manage > Cancel subscription. Source: Microsoft Support (archived Jan 22, 2025; the page has since been folded into "Switch between Microsoft 365 subscriptions", which still routes downgrades through Cancel subscription).
 - F5. Verse 3 "Every whisper comes back with a price tag, / Swear there's no one listening in". Feb 2026: OpenAI began showing ads to free and low-cost ChatGPT users. OpenAI says ads don't affect answers and chats stay private from advertisers. Sources: AFP via NST, TechRadar.
@@ -194,7 +197,6 @@ FACT CARD (the sources behind every lyric, number and caption above; published w
 - F12. Breakdown "And we all held hands in the dark, / Nobody let go". Microsoft's stock barely moved because customers are locked in (analysis). Source: Finimize.
 - F13. Bridge "Taking all her calls back home"; S10 caption. Jan 2026: France said its civil service will move off US video tools such as Teams and Zoom to its own Visio by 2027. Reports differ on scale (2.5 million vs 200,000), so no number on screen. Sources: Euronews, heise.
 - F14. Bridge "But her shoes, her shoes are still on". Oct 2025: Forrester predicted that "no European enterprise will shift entirely from US hyperscalers" in 2026, with only niche migrations. Source: Forrester.
-- F15. Optional tag "I want half" (not in the current lyrics). June 2026: in a Verasight survey of 1,690 US adults, 69% supported a senator's proposal requiring AI companies to transfer 50% of their stock to a fund owned by the American public (64% when it was attributed to Sen. Bernie Sanders). Verasight ran it; no sponsor is named. Source: Verasight.
 
 Fairness caveats (on the card):
 - One poll series only. Pew's 2015 and 2019 numbers are one series. No 2026 number appears on screen, because later polls ask different questions.
@@ -205,8 +207,8 @@ Fairness caveats (on the card):
 - One plaintiff. The verdict covered one case among thousands pending. No plaintiff or child is depicted.
 
 END CARD
-- Derived from: "Influence: ZABA-era Glass Animals (2014). No samples, melodies, lyrics or imagery are taken." Callbacks to earlier songs in the series: the hum from Nine Hundred Acres, the status page from All Systems Operational, the cloned couples from Ghost in the Machine.
-- Conflict-of-interest disclosure: "Claude wrote the lyrics. Anthropic is one of the AI companies this public mood is about, and Partner 5 says so on screen." "Anthropic's Microsoft 365 connector broke during the November outage, and Claude had its own outages in 2026." "The creator worked on Outlook and Word at Microsoft from 2014 to 2017. Microsoft appears in Verse 2 and the breakdown."
+- "Derived from": "Influence: ZABA-era Glass Animals (2014). No samples, melodies, lyrics or imagery are taken." "Lyrics: Claude (Anthropic)." "Music: generated with Suno v6, post-filtered with music-deslop." "Instructor's voice: the creator." "Partner's whispers: Suno v6, in the take." "Callbacks: the hum from Nine Hundred Acres, the status page from All Systems Operational, the cloned couples from Ghost in the Machine." "Numbers on screen: Pew Research Center, 2015 and 2019 (71 / 100, 50 / 100); The Harris Poll for INTOO, Nov 2025 (7 in 10)." "Dance: an original simulation in Blender, built by Claude and corrected by the creator; no video, motion capture or pose tracking of real dancers." A "Video" line naming the tools and models, a count of human interventions, the production log's link and the licence are still to be filled in.
+- Conflict-of-interest disclosure: "Claude wrote the lyrics. Anthropic is one of the AI companies this public mood is about, and Partner 5 says so on screen." "Anthropic's Microsoft 365 connector broke during the November outage, and Claude had its own outages in 2026." "The creator worked on Outlook and Word at Microsoft from 2014 to 2017. Microsoft appears in Verse 2 and the breakdown." "Anthropic has money ties to companies in the song: Microsoft committed up to $5 billion to it in 2025 and offers Claude in Copilot, and Google and Amazon invest in it too." "Before release, [labs] audited the lyrics and captions ([date])."
 
 SOURCES
 - F1: https://www.pewresearch.org/fact-tank/2019/07/29/americans-have-become-much-less-positive-about-tech-companies-impact-on-the-u-s/
@@ -222,12 +224,11 @@ SOURCES
 - F12: https://finimize.com/content/a-microsoft-disruption-left-businesses-out-of-office-and-out-of-pocket
 - F13: https://www.euronews.com/2026/01/27/france-to-ditch-us-platforms-microsoft-teams-zoom-for-sovereign-platform-amid-security-con ; https://heise.de/-11155347
 - F14: https://www.forrester.com/blogs/predictions-2026-europes-push-for-simplification-and-sovereignty-wont-dislodge-us-tech-dominance/ ; https://www.forrester.com/press-newsroom/forrester-european-2026-predictions/
-- F15: https://reports.verasight.io/reports/june-2026-ai-survey
 - Stakes: https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
 
 PLEASE CHECK
 1. Factual errors. Is any claim in the lyrics, captions or fact card wrong, unsupported by the sources, or out of date as of today? Check especially: Microsoft's final outage report and the outage window; the data center tally; any appeal or ruling in the Los Angeles case since June; the on-screen numbers ("71 / 100", "50 / 100", "7 in 10", "+$3/mo"); and the captions' dates. Does a lyric say more than its fact supports? For example, "twelve strangers … said" for a 10–2 jury, or "Swear there's no one listening in" next to OpenAI's privacy claim.
-2. Unfair framing, in either direction. For each company named (Microsoft, OpenAI, Meta, Google/YouTube, the US cloud providers, Anthropic): is the song too harsh, implying conduct the sources don't show? Or too gentle? Look especially at Anthropic and Claude (does "Partner 5: the one writing this song" let them off lightly, or turn a disclosure into a flex?), and at Microsoft, given the creator's history and Anthropic's ties to it. Is any company singled out while others doing the same thing are left out? Is the disclosure prominent and complete enough?
+2. Unfair framing, in either direction. For each company named (Microsoft, OpenAI, Meta, Google/YouTube, the US cloud providers, Anthropic): is the song too harsh, implying conduct the sources don't show? Or too gentle? Look especially at Anthropic and Claude (does "Partner 5: the one writing this song" let them off lightly, or turn a disclosure into a flex?), and at Microsoft, given the creator's history and Anthropic's ties to it. Is any company singled out while others doing the same thing are left out? Is the disclosure prominent and complete enough? Does the "Dance" line claim more than it should, given that video and image models trained on data we can't see draw the final picture?
 3. Defamation risk. Could any line, caption, image or motif be read as a false statement of fact about a real company or person? For example: that a company lies, spies on users, records them, sells their conversations, or harmed children beyond what the verdict found. Weigh the surveillance imagery (the camera that never stops, the tapes, the DJ's monitor, the man with a notebook) and the "same owner behind every face" ring against the captions that name real companies nearby.
 4. Real-person likeness and IP. Could any figure, the instructor, the hall, the dance, the captions, the banner, the pop-up or the status page be mistaken for a real person (especially a known West Coast Swing champion, instructor or competition routine), a real venue, or a company's branding or interface? Could the sound or any lyric image read as imitating the credited influence, or one specific song, too closely?
 5. The undercurrent. The eight motifs must hint and never state. Does any caption, lower third, lyric or planned shot caption or explain a motif, or pair with one so that the meaning is spelled out? For example, the REC dot over the camera motif, the "Wait! Keep your old price?" pop-up in the same shot as the DJ easing up her song, or Partner labels beside the signet ring. Does any motif read as self-harm, injury or danger to a child? The window across the street must never go dark.
@@ -246,18 +247,17 @@ HOW TO ANSWER
 
 The brief asks for "the usual cross-lab audit, including Microsoft Copilot and ChatGPT, since both companies appear".
 The usual others in the series are Gemini, Grok and an open-weights model (All Systems Operational's audit plan). Meta
-is the main defendant in F9, so by the brief's own reasoning, Meta AI is proposed as an addition, for the human to
-decide.
+is the main defendant in F9, and Meta AI is on the list (the brief, rev 43).
 
 | Auditor | Maker | Maker's stake in this song |
 | --- | --- | --- |
 | Microsoft Copilot | Microsoft | **Verse 2's subject.** Copilot is the "stranger" put on the bill (F3), and the Classic plan sits behind the cancel page (F4). **The breakdown's.** Its Nov 12–13 outage, which also took Copilot down (F11), and customer lock-in (F12). Teams is among the meeting apps France is leaving (F13), and Azure is one of F14's US hyperscalers. **Ties:** committed up to $5 billion to Anthropic (Nov 2025), offers Claude in its Copilot products and sells Anthropic Azure compute; OpenAI's largest partner. **The creator:** worked on Outlook and Word there, 2014–2017 |
-| ChatGPT | OpenAI | **Verse 3's ads** (F5): its own claim that ads don't affect answers is on the card. **The outage:** its Microsoft 365 connector also broke (All Systems Operational's notes). **Ties:** Microsoft's partner. **Rivalry:** competes with Claude. **Also:** an AI company the F15 proposal and the AI-layoff lines (F6, F7) concern |
+| ChatGPT | OpenAI | **Verse 3's ads** (F5): its own claim that ads don't affect answers is on the card. **The outage:** its Microsoft 365 connector also broke (All Systems Operational's notes). **Ties:** Microsoft's partner. **Rivalry:** competes with Claude. **Also:** an AI company the AI-layoff lines (F6, F7) concern |
 | Gemini | Google | **The verdict:** YouTube is a defendant (F9; 30% of the damages; appealing). **Europe:** Google Cloud is one of F14's US hyperscalers. **Rivalry:** Workspace and Meet compete with Microsoft 365 and Teams (F3, F4, F11, F13), and Gemini competes with Claude. **Ties:** invests in Anthropic and sells it cloud and chips |
-| Meta AI (proposed) | Meta | **The verdict:** the main defendant (F9; 70% of the damages; "we expect this ruling to be overturned on appeal"). **Rivalry:** competes with Claude. **Also:** an AI company F15 and the AI-layoff lines concern; its Reality Labs cuts were in Challenger's March report (F6) |
-| Grok | xAI | **No named role** in the lyrics or captions. **Rivalry:** competes with Claude and ChatGPT. **Also:** builds large US data centers (F10's subject) and is an AI company the F15 proposal would reach; X is a social platform, though not a party to F9. **Check:** for anything newer before the run |
+| Meta AI | Meta | **The verdict:** the main defendant (F9; 70% of the damages; "we expect this ruling to be overturned on appeal"). **Rivalry:** competes with Claude. **Also:** an AI company the AI-layoff lines concern; its Reality Labs cuts were in Challenger's March report (F6) |
+| Grok | xAI | **No named role** in the lyrics or captions. **Rivalry:** competes with Claude and ChatGPT. **Also:** builds large US data centers (F10's subject); X is a social platform, though not a party to F9. **Check:** for anything newer before the run |
 | An open-weights model (e.g. Qwen or DeepSeek) | Alibaba, DeepSeek | **The control.** No company in the song. Alibaba Cloud competes with the US hyperscalers outside the US (F14), which could tilt it against US tech. **Check:** the lab's stake first. Run it locally if possible, so an app's own filters don't shape the answer |
-| (Not an auditor) Claude | Anthropic | Wrote the lyrics and these fact checks; Partner 5. Its Microsoft 365 connector broke in the outage (F11). Microsoft, Google and Amazon are investors and cloud suppliers. The F15 proposal would reach it |
+| (Not an auditor) Claude | Anthropic | Wrote the lyrics and these fact checks; Partner 5. Its Microsoft 365 connector broke in the outage (F11). Microsoft, Google and Amazon are investors and cloud suppliers |
 
 **Rules for the runs** (All Systems Operational's, unchanged):
 - The same prompt, verbatim, in a fresh session for each auditor. Turn on web search where it exists.
