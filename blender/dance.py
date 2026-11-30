@@ -299,9 +299,10 @@ def _keep_arms(ld):
 
 
 _SWIVEL_PREV = {}
+SWIVEL_TO_DANCE = False   # (set from the grip config's swivel_to_dance; round 38)
 
 
-def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0, sw_state=None):
+def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0, sw_state=None, turn_at_wrist=False):
     """His arm brought back to the hand it had: the elbow on the circle the moved shoulder and the kept wrist allow (with
     swivel_scan, turned to where the wrist bends least against its limits, measured as the rig's; without, the circle's
     point nearest where the dance had the elbow), each bone turned from its world orientation before the lean by the least
@@ -362,13 +363,27 @@ def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0, sw_state=None):
                 if pv_ is not None:
                     th0_ = pv_[1]
             best = None
-            for k in sorted(range(-15, 16), key=lambda k_: (abs(math.radians(5.0 * k_) - th0_), abs(k_))):
-                c = place(math.radians(5.0 * k))
-                if c <= 1.0:
-                    best = (c, math.radians(5.0 * k))
-                    break
-                if best is None or c < best[0] - 1e-9:
-                    best = (c, math.radians(5.0 * k))
+            if sw_state is not None and len(sw_state) > 3 and sw_state[3]:
+                best = (0.0, 0.0)   # (a hand let go: back to the dance's own elbow)
+            elif sw_state is not None and SWIVEL_TO_DANCE:
+                # (round 38: the within-limits swivel nearest the dance's own elbow, whatever the last frame's; the move
+                # to it at the rate below. Nearest the last frame's, it never came back while held and snapped back at
+                # the hand-off)
+                for k in sorted(range(-15, 16), key=abs):
+                    c = place(math.radians(5.0 * k))
+                    if c <= 1.0:
+                        best = (c, math.radians(5.0 * k))
+                        break
+                    if best is None or c < best[0] - 1e-9:
+                        best = (c, math.radians(5.0 * k))
+            else:
+                for k in sorted(range(-15, 16), key=lambda k_: (abs(math.radians(5.0 * k_) - th0_), abs(k_))):
+                    c = place(math.radians(5.0 * k))
+                    if c <= 1.0:
+                        best = (c, math.radians(5.0 * k))
+                        break
+                    if best is None or c < best[0] - 1e-9:
+                        best = (c, math.radians(5.0 * k))
             th_ = best[1]
             if pv_ is not None:
                 mx_ = math.radians(sw_state[2]) * (sw_state[1] - pv_[0])
@@ -399,7 +414,8 @@ def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0, sw_state=None):
 
     solve_to(Hm, W)
     if turn_deg > 0.0 and wr0 is not None:
-        P = B.palm_point(side)
+        # (round 38, turn_at_wrist: the hand turns about the wrist, so the turn doesn't move the wrist itself)
+        P = B.head(f"{side}Hand") if turn_at_wrist else B.palm_point(side)
         used = 0.0
         for _ in range(3):
             f, dv, _r = B.wrist_angles(side)
@@ -757,6 +773,8 @@ def _lean_ccd(ld, fd, G, w, want, ear, q0, head_rot):
 # the grip (round 36, human interventions 41, decisions 108): config/grip_rig.json
 _GRP = Path(os.environ.get("GRIP_JSON", str(Path(__file__).resolve().parent.parent / "config" / "grip_rig.json")))
 GRIP = json.loads(_GRP.read_text()) if _GRP.exists() else None
+if GRIP is not None and GRIP.get("swivel_to_dance"):
+    SWIVEL_TO_DANCE = True
 _FING = ("Index", "Middle", "Ring", "Pinky")
 
 
@@ -833,15 +851,32 @@ def _grip_guard(fl, key, t, B, side, dlt, vmax):
     against her hips, the audit's two frames for a held hand (round 37). Returns the move and the wrist's own places."""
     st = fl.__dict__.setdefault("_grip_wprev", {})
     own = {f_: B.head(f"{side}Hand") - (B.head("Hips") if f_ == "hips" else Vector()) for f_ in ("world", "hips")}
+    to_ = getattr(fl, "_grip_toff", {}).get(key)
+    if GRIP["seat"].get("guard_dance_ref") and to_ is not None and abs(to_[0] - t) < 1e-6:
+        # (round 38: the dance's own wrist, the grip's move of the arm solve's target taken off: the grip's own moves of
+        # the target count against the limit as the seat's do)
+        own = {f_: v_ - to_[1] for f_, v_ in own.items()}
     for _it in range(3):
         for f_ in ("world", "hips"):
             pq = st.get(key + (f_,))
             if pq is None or not (0.0 < t - pq[0] <= 0.05):
                 continue
-            allow = max(vmax * (t - pq[0]), (own[f_] - pq[2]).length)
-            fin = own[f_] + dlt - pq[1]
+            fin = own[f_] + dlt - pq[1] + ((to_[1] if (GRIP["seat"].get("guard_dance_ref") and to_ is not None and abs(to_[0] - t) < 1e-6) else Vector()))
+            if GRIP["seat"].get("guard_lag_m") is not None:
+                # (round 38: no faster than vmax, unless the hand would fall more than guard_lag_m behind where it's going)
+                allow = max(vmax * (t - pq[0]), fin.length - GRIP["seat"]["guard_lag_m"])
+            elif GRIP["seat"].get("guard_hard"):
+                allow = vmax * (t - pq[0])
+            else:
+                allow = max(vmax * (t - pq[0]), (own[f_] - pq[2]).length)
+                if GRIP["seat"].get("guard_cap_mps"):
+                    # (round 38: never past guard_cap_mps: the dance's own wrist measured after the arm solve has some of
+                    # the grip's own turning in it)
+                    allow = min(allow, max(vmax, GRIP["seat"]["guard_cap_mps"]) * (t - pq[0]))
+            if os.environ.get("GRIP_SPEED") and f"{key[0]}:{key[1]}" == os.environ["GRIP_SPEED"]:
+                print(f"GRIPSPD t={t:.3f} {f_} own_step {(own[f_] - pq[2]).length * 30:.2f} fin {fin.length * 30:.2f} allow {allow * 30:.2f}", flush=True)
             if fin.length > allow:
-                dlt = pq[1] + fin * (allow / fin.length) - own[f_]
+                dlt = pq[1] + fin * (allow / fin.length) - own[f_] - ((to_[1] if (GRIP["seat"].get("guard_dance_ref") and to_ is not None and abs(to_[0] - t) < 1e-6) else Vector()))
     return dlt, own
 
 
@@ -849,6 +884,55 @@ def _grip_guard_store(fl, key, t, B, side, own):
     st = fl.__dict__.setdefault("_grip_wprev", {})
     for f_ in ("world", "hips"):
         st[key + (f_,)] = (t, B.head(f"{side}Hand") - (B.head("Hips") if f_ == "hips" else Vector()), own[f_].copy())
+
+
+def elbow_rate(fl, t):
+    """Round 38: every arm's elbow turns round its shoulder-to-wrist line no more than GRIP["elbow_dpf"] degrees from the
+    last frame's (the hand where the frame has it). The arm solve's planned elbow path changed branch in one frame where the
+    grip turned the hand (his elbow 9 to 19 cm in a frame); the dance's own fast turns of the elbow are kept up to the cap."""
+    if GRIP is None or not (GRIP.get("elbow_dpf") or GRIP.get("elbow_step_m")):
+        return
+    st = fl.__dict__.setdefault("_elbow_prev", {})
+    cap = math.radians(GRIP.get("elbow_dpf") or 0.0)
+    ga_ = getattr(fl, "_grip_arms", {})
+    for nm, d in fl.dancers.items():
+        B = d.body
+        for s_ in ("Left", "Right"):
+            if GRIP.get("elbow_roles") and not any(nm.startswith(r_) for r_ in GRIP["elbow_roles"]):
+                continue
+            # (only an arm the grip has had in the last half second: the others are the dance's own)
+            if not (0.0 <= t - ga_.get((nm, s_), -9.0) <= 0.5):
+                st.pop((nm, s_), None)
+                continue
+            S = B.head(f"{s_}Arm")
+            W = B.head(f"{s_}Hand")
+            E = B.head(f"{s_}ForeArm")
+            ax = W - S
+            key = (nm, s_)
+            pv = st.get(key)
+            if ax.length > 1e-4 and pv is not None and 0.0 < t - pv[0] <= 0.05:
+                u = ax.normalized()
+                v = (E - S) - u * (E - S).dot(u)
+                vp = pv[1] - u * pv[1].dot(u)
+                if v.length > 0.02 and vp.length > 1e-4:
+                    ang = math.atan2(vp.cross(v).dot(u), vp.dot(v))
+                    if GRIP.get("elbow_step_m"):
+                        # (round 38: the elbow moves no more than elbow_step_m about the shoulder-to-wrist line from the
+                        # last frame's, so a snap is spread over frames; the dance's own slower swivels aren't touched)
+                        cap = max(math.radians(GRIP["elbow_dpf"]) if GRIP.get("elbow_dpf") else 0.0,
+                                  GRIP["elbow_step_m"] / max(v.length, 1e-4))
+                    if abs(ang) > max(cap, math.radians(GRIP.get("elbow_snap_deg", 0.0)) if not GRIP.get("elbow_step_m") else cap):
+                        # (round 38: only past elbow_snap_deg, a snap; brought on at elbow_dpf a frame: a faster elbow
+                        # turn of the dance's own is the dance's)
+                        q = Quaternion(u, math.copysign(cap, ang))
+                        v_new = (q @ vp.normalized()) * v.length
+                        a_ = (E - S).dot(u)
+                        kp_ = _keep_arms(d)[s_]
+                        wf_ = GRIP.get("wrist_fix_deg") if GRIP.get("elbow_wrist_fix") else None
+                        _arm_back(B, s_, (kp_[0], kp_[1], S + u * a_ + v_new, kp_[3], kp_[4], (0.0, 0.0, 0.0) if wf_ else B.wrist_angles(s_)),
+                                  False, wf_ or GRIP.get("turn_hand_deg", 0.0), turn_at_wrist=bool(GRIP.get("turn_at_wrist")))
+                        E = B.head(f"{s_}ForeArm")
+            st[key] = (t, (E - S).copy())
 
 
 def grip_hands(fl, t, conn):
@@ -862,6 +946,7 @@ def grip_hands(fl, t, conn):
     jw = {}
     rtd_ = (GRIP.get("cup") or {}).get("raised_to_dance")
     raised_ = fl.report.setdefault("grip_raised_frames", {})
+    rb_last_ = fl.__dict__.setdefault("_grip_rb_last", {})
     for L, w in (conn or []):
         if L.kind != "hand" or w <= 1e-3 or L.lead not in D or L.follow not in D:
             continue
@@ -871,7 +956,9 @@ def grip_hands(fl, t, conn):
             rb_ = DS.smoother(min(1.0, float(np.clip(L.r(t)[0], 0.0, 1.0)) / rtd_))
             if rb_ > 0.5 and w >= 0.999:
                 raised_[f"{k[0]}:{k[1]}/{k[2]}:{k[3]}"] = raised_.get(f"{k[0]}:{k[1]}/{k[2]}:{k[3]}", 0) + 1
-            w = w * (1.0 - rb_)
+            rb_last_[k] = rb_
+            if GRIP["cup"].get("raised_mode") != "pivot":
+                w = w * (1.0 - rb_)
             if w <= 1e-3:
                 continue
         jw[k] = max(jw.get(k, 0.0), min(1.0, w))
@@ -884,10 +971,17 @@ def grip_hands(fl, t, conn):
     held_ = {(fn_, fs_) for (_l, _s, fn_, fs_) in jw}
     for (fn_, fs_), pv_ in list(st_.items()):
         # a hand let go: its move for the grip eased out at rate_mps, her arm brought to it
-        if (fn_, fs_) in held_ or fn_ not in D or not (0.0 < t - pv_[0] <= 0.05) or pv_[1].length < 1e-5:
+        swk_ = (id(fl), fn_, fs_)
+        swp_ = _SWIVEL_PREV.get(swk_)
+        sw_on_ = swp_ is not None and abs(swp_[1]) > 1e-3 and 0.0 < t - swp_[0] <= 0.05
+        fg_ = getattr(fl, "_grip_fing", {}).get((fn_, fs_))
+        fg_on_ = fg_ is not None and 0.0 < t - fg_[0] <= 0.05 and any(abs(v_) > 0.5 for v_ in fg_[1].values())
+        if (fn_, fs_) in held_ or fn_ not in D or not (0.0 < t - pv_[0] <= 0.05) or \
+                (pv_[1].length < 1e-5 and not sw_on_ and not fg_on_):
             continue
         mxs_ = G0_.get("rate_mps", 1.0) * (t - pv_[0])
-        dlt_ = pv_[1] * max(0.0, 1.0 - mxs_ / pv_[1].length)
+        dlt_ = pv_[1] * max(0.0, 1.0 - mxs_ / pv_[1].length) if pv_[1].length > 1e-9 else Vector()
+        fl.__dict__.setdefault("_grip_arms", {})[(fn_, fs_)] = t
         Bf_ = D[fn_].body
         st_[(fn_, fs_)] = (t, dlt_.copy())
         # (the move eased out as it would go; what's applied no faster than the guard allows)
@@ -897,11 +991,26 @@ def grip_hands(fl, t, conn):
         Hm2_ = Hm_.copy()
         Hm2_.translation = Hm_.translation + dlt_
         _arm_back(Bf_, fs_, (Hm2_, W_ + dlt_, E0_, MA_, MF_, Bf_.wrist_angles(fs_)), GRIP.get("arm_swivel", True), GRIP.get("turn_hand_deg", 0.0),
-                  ((id(fl), fn_, fs_), t, GRIP.get("swivel_dps", 120.0)))
+                  (swk_, t, GRIP.get("swivel_dps", 120.0), True))
+        if fg_on_:
+            # (round 38: her fingers back to the dance's own curl no faster than finger_dps: they snapped back in a
+            # frame as a hand was let go)
+            ms_ = GRIP["follow"].get("finger_dps", 300.0) * (t - fg_[0])
+            nf2_ = {}
+            for (f_, k_), v_ in fg_[1].items():
+                nv_ = v_ - max(-ms_, min(ms_, v_))
+                if abs(nv_) > 1e-6:
+                    Bf_.flex(fs_, f_, k_, nv_)
+                nf2_[(f_, k_)] = nv_
+            fl._grip_fing[(fn_, fs_)] = (t, nf2_)
         if G0_.get("wrist_vmax_mps"):
             _grip_guard_store(fl, (fn_, fs_), t, Bf_, fs_, own_)
     if not jw:
         return
+    ga2_ = fl.__dict__.setdefault("_grip_arms", {})
+    for (ln, ls, fn, fs) in jw:
+        ga2_[(ln, ls)] = t
+        ga2_[(fn, fs)] = t
     for (ln, ls, fn, fs), w in sorted(jw.items(), key=lambda kv: -kv[1]):
         ld, fd = D[ln], D[fn]
         B, Bf = ld.body, fd.body
@@ -923,25 +1032,39 @@ def grip_hands(fl, t, conn):
                         Hm_ = kl_[0].copy()
                         Hm_.translation = Hm_.translation + dl_
                         # (his elbow where the dance has it: a swivel taken only while the guard held him swung it 10 cm)
-                        _arm_back(B, ls, (Hm_, kl_[1] + dl_, kl_[2], kl_[3], kl_[4], B.wrist_angles(ls)), False, 0.0)
+                        _arm_back(B, ls, (Hm_, kl_[1] + dl_, kl_[2], kl_[3], kl_[4], B.wrist_angles(ls)), False,
+                                  GRIP.get("turn_hand_deg", 0.0))
             for fr3_ in ("world", "hips"):
                 wp_[(ln, ls, fr3_)] = (t, B.head(f"{ls}Hand") - (B.head("Hips") if fr3_ == "hips" else Vector()))
+        if GRIP.get("wrist_fix_deg"):
+            # (round 38: his wrist back within its range where the cup's facing took it past: the hand turns up to
+            # wrist_fix_deg about the palm's middle toward the forearm, the elbow where it is)
+            fa_, da_, _r6 = B.wrist_angles(ls)
+            if fa_ > DB.WRIST["flex"] or -fa_ > DB.WRIST["ext"] or da_ > DB.WRIST["rad"] or -da_ > DB.WRIST["uln"]:
+                kw_ = _keep_arms(ld)[ls]
+                _arm_back(B, ls, (kw_[0], kw_[1], kw_[2], kw_[3], kw_[4], (0.0, 0.0, 0.0)), False, GRIP["wrist_fix_deg"],
+                          turn_at_wrist=bool(GRIP.get("turn_at_wrist")))
         # her hand seated on it: the point a little along her proximal phalanges over his curled middle and ring fingers'
         # middle phalanges, a finger's thickness up from them along her palm's normal (her hand's facing as the arm solve
         # set it); the move eased in by w, rate-limited and bounded
         keep_f = _keep_arms(fd)
         base_f = Bc["curl_follow_conn"] if fd.role == "follow" else Bc["curl_lead_conn"]
         # (her fingers first open, as the seat is measured on them)
+        ap_ = {}
+
+        def fx_(f_, k_, deg_):
+            Bf.flex(fs, f_, k_, deg_)
+            ap_[(f_, k_)] = ap_.get((f_, k_), 0.0) + deg_
         for f in _FING:
             for k in (1, 2, 3):
-                Bf.flex(fs, f, k, w * (GRIP["follow"]["open"][k - 1] - base_f[0]))
+                fx_(f, k, w * (GRIP["follow"]["open"][k - 1] - base_f[0]))
         yf_, nf_, _tf = Bf.palm(fs)
         if GRIP.get("cup") and GRIP["cup"].get("tips_at"):
             # (round 37: her fingers set to a nominal hook, her middle and ring fingertips placed at the cup's point in his
             # hand's own frame: along his fingers, out of his palm into the cup, up from his palm's surface middle)
             for f in _FING:
                 for k in (1, 2, 3):
-                    Bf.flex(fs, f, k, w * (GRIP["cup"]["hook"][k - 1] - GRIP["follow"]["open"][k - 1]))
+                    fx_(f, k, w * (GRIP["cup"]["hook"][k - 1] - GRIP["follow"]["open"][k - 1]))
             yl4_, nl4_, _t4 = B.palm(ls)
             if GRIP["cup"].get("tips_on"):
                 # (on his own bones: the middle of the named phalanges, up_m above them, toward_palm_m in toward his palm,
@@ -1033,8 +1156,10 @@ def grip_hands(fl, t, conn):
         Hm, W, E0, MA, MF, _wr = keep_f[fs]
         Hm2 = Hm.copy()
         Hm2.translation = Hm.translation + dlt
-        _arm_back(Bf, fs, (Hm2, W + dlt, E0, MA, MF, Bf.wrist_angles(fs)), GRIP.get("arm_swivel", True), GRIP.get("turn_hand_deg", 0.0),
-                  ((id(fl), fn, fs), t, GRIP.get("swivel_dps", 120.0)))
+        hw_ = GRIP.get("wrist_fix_deg") if GRIP.get("her_wrist_fix", True) else None
+        _arm_back(Bf, fs, (Hm2, W + dlt, E0, MA, MF, (0.0, 0.0, 0.0) if hw_ else Bf.wrist_angles(fs)),
+                  GRIP.get("arm_swivel", True), hw_ or GRIP.get("turn_hand_deg", 0.0),
+                  ((id(fl), fn, fs), t, GRIP.get("swivel_dps", 120.0)), turn_at_wrist=bool(GRIP.get("turn_at_wrist")))
         if G_.get("wrist_vmax_mps"):
             _grip_guard_store(fl, (fn, fs), t, Bf, fs, own_)
         # her thumb relaxed and away, her fingers curled until they rest on him
@@ -1044,6 +1169,35 @@ def grip_hands(fl, t, conn):
             Bf.basis[b_] = Bf.basis[b_] @ Matrix.Rotation(math.radians(w * tx), 4, "X")
             Bf._dirty(b_)
         others = _segs(B, ls, _FING + ("Thumb",)) + _palm_segs(B, ls)
+        if GRIP["follow"].get("thumb_clear"):
+            # (round 38: her thumb turned out (or in) at its base, by the least that keeps it out of his hand, no faster than
+            # thumb_dps: it went into his ring and middle fingers)
+            bt_ = DB.bn(f"{fs}HandThumb1")
+            tx_ = fl.__dict__.setdefault("_grip_thumb", {})
+            pt_ = tx_.get((fn, fs))
+            base_t = Bf.basis[bt_].copy()
+
+            def _tclr(deg_):
+                Bf.basis[bt_] = base_t @ Matrix.Rotation(math.radians(w * deg_), 4, "X")
+                Bf._dirty(bt_)
+                hp = [Bf.head(f"{fs}HandThumb1"), Bf.head(f"{fs}HandThumb2"), Bf.head(f"{fs}HandThumb3"), Bf.tail(f"{fs}HandThumb3")]
+                return min(_seg_seg(hp[k_], hp[k_ + 1], c_, e_) - r2 for k_ in range(3) for _g, _j, c_, e_ in others)
+            best_ = None
+            for dg_ in sorted(range(-60, 61, 10), key=abs):
+                cl_ = _tclr(float(dg_))
+                if best_ is None or cl_ > best_[0] + 1e-9:
+                    best_ = (cl_, float(dg_))
+                if cl_ >= -0.002:
+                    best_ = (cl_, float(dg_))
+                    break
+            want_ = best_[1]
+            if pt_ is not None and 0.0 < t - pt_[0] <= 0.05:
+                mx_ = GRIP["follow"].get("thumb_dps", 200.0) * (t - pt_[0])
+                want_ = pt_[1] + max(-mx_, min(mx_, want_ - pt_[1]))
+            else:
+                want_ = max(-10.0, min(10.0, want_))
+            _tclr(want_)
+            tx_[(fn, fs)] = (t, want_)
         tips0_ = [Bf.tail(f"{fs}Hand{f}3").copy() for f in ("Middle", "Ring")]
         if GRIP.get("cup") and GRIP["cup"].get("tips_at"):
             # (her fingers from the nominal hook straightened, joint by joint from the tip, where they're into his hand)
@@ -1054,13 +1208,13 @@ def grip_hands(fl, t, conn):
                     if _finger_clear(Bf, fs, f, 1, others, r2) >= -0.002:
                         break
                     for k in (2, 3):
-                        Bf.flex(fs, f, k, st6_)
+                        fx_(f, k, st6_)
             for f in _FING:
                 for _ in range(12):
                     if _finger_clear(Bf, fs, f, 1, others, r2) >= -0.002:
                         break
                     for k in (3, 2, 1):
-                        Bf.flex(fs, f, k, -st6_ * (0.5 if k == 1 else 1.0))
+                        fx_(f, k, -st6_ * (0.5 if k == 1 else 1.0))
             if GRIP["cup"].get("tips_curl"):
                 # (then curled on from the hook, joint by joint, until they rest on his fingers)
                 for f in _FING:
@@ -1071,6 +1225,20 @@ def grip_hands(fl, t, conn):
                 # (from open, curled to contact, all by w)
                 spec_ = {"open": [0.0, 0.0, 0.0], "most": [w * (x - y) for x, y in zip(GRIP["follow"]["most"], GRIP["follow"]["open"])]}
                 _curl_to_contact(Bf, fs, f, others, spec_, r2, GRIP["follow"].get("step_deg", 6.0))
+        if GRIP["follow"].get("finger_dps"):
+            # (round 38: each of her finger joints no faster than finger_dps from the last frame: the straightening
+            # switched on and off between frames, her fingertips 10 to 13 cm in a frame)
+            fgs_ = fl.__dict__.setdefault("_grip_fing", {})
+            pf_ = fgs_.get((fn, fs))
+            if pf_ is not None and 0.0 < t - pf_[0] <= 0.05:
+                ms_ = GRIP["follow"]["finger_dps"] * (t - pf_[0])
+                for key2_ in set(ap_) | set(pf_[1]):
+                    a_, b_ = ap_.get(key2_, 0.0), pf_[1].get(key2_, 0.0)
+                    if abs(a_ - b_) > ms_:
+                        cr_ = b_ + max(-ms_, min(ms_, a_ - b_)) - a_
+                        Bf.flex(fs, key2_[0], key2_[1], cr_)
+                        ap_[key2_] = a_ + cr_
+            fgs_[(fn, fs)] = (t, dict(ap_))
         if w < 0.999:
             continue
         # the grip's checks (round 36)
@@ -1078,7 +1246,7 @@ def grip_hands(fl, t, conn):
         R_ = fl.report.setdefault("grip_frames", {})
         key_ = f"{ln}:{ls}/{fn}:{fs}"
         fr_ = int(round(t * fl.fps))
-        r_ = {"frames": 1, "moved": dlt.length}
+        r_ = {"frames": 1, "moved": dlt.length, "raised": rb_last_.get((ln, ls, fn, fs), 0.0) > 0.5}
         his_segs = _segs(B, ls, ("Middle", "Ring"))
         tips = [Bf.tail(f"{fs}Hand{f}3") for f in ("Middle", "Ring")]
         r_["tips"] = max(min(_seg_d(p, a, b) for _f, _k, a, b in his_segs) for p in tips)
@@ -1109,9 +1277,9 @@ def grip_hands(fl, t, conn):
                   + f" | his palm normal z {nl3_.z:.2f} fingers z {yl3_.z:.2f} worst {worst_}"
                   + " | target " + loc3_(ridge) + " her tips before " + " ".join(loc3_(p_) for p_ in tips0_)
                   + f" | move asked {dlt0_.length:.3f} made {dlt.length:.3f}", flush=True)
-        if os.environ.get("GRIP_DEBUG") and fr_ % 60 == 0:
-            print(f"GRIPDBG {key_} t={t:.2f} worst {worst_} pen {pen:.4f} tips_d {r_['tips']:.3f} moved {dlt.length:.3f}",
-                  flush=True)
+        if os.environ.get("GRIP_DEBUG") and (fr_ % 60 == 0 or (os.environ.get("GRIP_DEBUG") == "2" and pen > 0.004)):
+            print(f"GRIPDBG {key_} t={t:.2f} worst {worst_} pen {pen:.4f} tips_d {r_['tips']:.3f} moved {dlt.length:.3f}"
+                  f" raised {rb_last_.get((ln, ls, fn, fs), 0.0):.2f}", flush=True)
         R_.setdefault(key_, {})[fr_] = r_
 
 
@@ -2099,6 +2267,7 @@ class Floor:
         half_steps(self, t)
         whisper_lean(self, t)
         grip_hands(self, t, out[0] if isinstance(out, tuple) else None)
+        elbow_rate(self, t)
         box_hands_open(self, t)
         return out
 
@@ -2624,6 +2793,21 @@ class Floor:
                 # where the underarm pass, the shoulders and the wrists were tuned; the seat after the arms still puts
                 # her fingers in his cup)
                 rb_ = DS.smoother(min(1.0, r / CU_["raised_to_dance"])) if CU_.get("raised_to_dance") else 0.0
+                pivot_ = CU_.get("raised_mode") == "pivot"
+                rp2_ = (DS.smoother(min(1.0, r / CU_["pivot_r"])) if CU_.get("pivot_r") else rb_) if pivot_ else 0.0
+                if pivot_ and CU_.get("pivot_rate"):
+                    # (round 38: the pivot taken and given back no faster than pivot_rate a second: as a raised hand came
+                    # down at a tuck's end, her hand turning back to the cup at the hand's own pace took her wrist past
+                    # 1.3 m/s)
+                    pr7_ = self.__dict__.setdefault("_grip_pivot", {})
+                    pp7_ = pr7_.get((L.follow, L.fside))
+                    if pp7_ is not None and 0.0 < t - pp7_[0] <= 0.05:
+                        m7_ = CU_["pivot_rate"] * (t - pp7_[0])
+                        rp2_ = pp7_[1] + max(-m7_, min(m7_, rp2_ - pp7_[1]))
+                    pr7_[(L.follow, L.fside)] = (t, rp2_)
+                # (round 38: raised, her hand pivots in his cup, by the raise weight up to pivot_r)
+                if pivot_:
+                    rb_ = 0.0
                 base_ = (yl.copy(), nl.copy(), yf.copy(), nf.copy())
                 dh_ = Vector((dvec.x, dvec.y, 0.0))
                 dh_ = dh_.normalized() if dh_.length > 1e-6 else ld.state["f"].copy()
@@ -2634,10 +2818,70 @@ class Floor:
                     # (his palm toward the middle and a little up: square to the middle, his upper arm turned in past its
                     # limit in the push's compression)
                     med_ = (med_.normalized() + Z * CU_["lead_palm_up"]) if med_.length > 1e-6 else Z
-                nl = (med_ - yl * med_.dot(yl)).normalized()
+                nr_ = med_ - yl * med_.dot(yl)
+                if CU_.get("degenerate_to_dance") and nr_.length < 0.5:
+                    # (round 38: where his palm's facing and his fingers come into line, she beside him in a whip's
+                    # hold or a pass, the facing was undefined and flipped: his elbow jumped 19 cm in a frame. There it
+                    # goes back toward the dance's own)
+                    q_ = DS.smoother((0.5 - nr_.length) / 0.3)
+                    nl = (nr_.normalized() if nr_.length > 1e-4 else base_[1]).lerp(base_[1], q_).normalized()
+                else:
+                    nl = nr_.normalized()
+                CM_ = CU_.get("compress")
+                if CM_:
+                    # (round 38: in the push's compression, his arm folded, his hand turned back toward the dance's own
+                    # facing, palm up: sideways there his upper arm turned in past its limit)
+                    Sl_ = ld.body.head(f"{L.lside}Arm")
+                    al_ = (ld.body.tail(f"{L.lside}Arm") - Sl_).length + (ld.body.tail(f"{L.lside}ForeArm") - ld.body.head(f"{L.lside}ForeArm")).length
+                    ex_ = (C - Sl_).length / max(al_, 1e-6)
+                    cf_ = DS.smoother((CM_["ext0"] - ex_) / max(CM_["ext0"] - CM_["ext1"], 1e-6)) * CM_.get("to_dance", 1.0) * (1.0 - r)
+                    if cf_ > 0.0:
+                        yl = yl.lerp(base_[0], cf_).normalized()
+                        nl = nl.lerp(base_[1], cf_).normalized()
+                NB_ = CU_.get("near_body")
+                if NB_:
+                    # (round 38: his hand beside his own hips (a low hold, the compression), the palm toward the middle
+                    # faced his hips and his curled fingers went into them: there it turns back toward the dance's own)
+                    a0_, a1_ = ld.body.head("Hips"), ld.body.head("Neck")
+                    ax5_ = a1_ - a0_
+                    q5_ = a0_ + ax5_ * max(0.0, min(1.0, (C - a0_).dot(ax5_) / max(ax5_.length_squared, 1e-9)))
+                    d5_ = Vector((C.x - q5_.x, C.y - q5_.y, 0.0)).length
+                    cf5_ = DS.smoother((NB_["d0"] - d5_) / max(NB_["d0"] - NB_["d1"], 1e-6)) * NB_.get("to_dance", 1.0) * (1.0 - r)
+                    if cf5_ > 0.0:
+                        yl = yl.lerp(base_[0], cf5_).normalized()
+                        nl = nl.lerp(base_[1], cf5_).normalized()
                 yf = (-dh_ + Z * CU_.get("her_fingers_down", -0.2)).normalized()
                 nf = (-Z + dh_ * CU_.get("her_palm_toward_him", -0.3)).normalized()
-                sv_ = dh_ * CU_["sep_m"][0] + Z * CU_["sep_m"][1]
+                if rp2_ > 0.0:
+                    # (raised: her hand pivots on her fingertips in his cup, turning with her own arm, not his hand: it
+                    # carries on her arm's line from the shoulder, its palm as near down, and toward him, as that allows)
+                    Sf_ = fd.body.head(f"{L.fside}Arm")
+                    ya_ = (C - Sf_)
+                    ya_ = ya_.normalized() if ya_.length > 1e-6 else Z.copy()
+                    cand_ = -Z - dh_ * 0.5
+                    na_ = cand_ - ya_ * cand_.dot(ya_)
+                    na_ = na_.normalized() if na_.length > 1e-4 else (-dh_)
+                    yf = yf.lerp(ya_, rp2_).normalized()
+                    nf = nf.lerp(na_, rp2_).normalized()
+                if CU_.get("her_turn_dps"):
+                    # (round 38: her hand's facing turns no faster than her_turn_dps from the last frame's: the turn into
+                    # and out of the pivot took her wrist past 1.3 m/s as a raised hand came down)
+                    ho_ = self.__dict__.setdefault("_grip_hface", {})
+                    ph_ = ho_.get((L.follow, L.fside))
+                    if ph_ is not None and 0.0 < t - ph_[0] <= 0.05:
+                        mx_ = math.radians(CU_["her_turn_dps"]) * (t - ph_[0])
+                        for i_, (v_, pv2_) in enumerate(((yf, ph_[1]), (nf, ph_[2]))):
+                            a2_ = pv2_.angle(v_, 0.0)
+                            if a2_ > mx_:
+                                nv_ = pv2_.slerp(v_, mx_ / a2_, pv2_)
+                                if i_ == 0:
+                                    yf = nv_.normalized()
+                                else:
+                                    nf = nv_.normalized()
+                    ho_[(L.follow, L.fside)] = (t, yf.copy(), nf.copy())
+                sv_ = dh_ * (CU_["sep_m"][0] * (1.0 - rp2_ * CU_.get("raised_h_cut", 0.0))) + Z * CU_["sep_m"][1]
+                # (round 38: raised, her hand over his cup, not out toward her: the spread along the line between them
+                # swung round with her as she turned under, and took her hand past 1.3 m/s)
                 if rb_ > 0.0:
                     yl = yl.lerp(base_[0], rb_).normalized()
                     nl = nl.lerp(base_[1], rb_).normalized()
@@ -2656,7 +2900,47 @@ class Floor:
                     elif pv_ is None or t - pv_[0] > 0.5:
                         sv_ = dvec * (2.0 * po)
                     sp_[k_] = (t, sv_.copy())
-                Pl, Pf = C - sv_ * 0.5, C + sv_ * 0.5
+                # (round 38: his share of the spread, cup.lead_share of it along the line, the rest hers, so his hand
+                # isn't pushed into his own body in the compression; raised, none of the height: his hand stays as high
+                # as the dance has it, to clear her)
+                sh_ = CU_.get("lead_share", 0.5)
+                if CU_.get("share_by_room"):
+                    # (round 38: the spread goes to the side with room: his share 0 where the joined point is nearer his
+                    # body than hers, up to 0.5 where it's nearer hers)
+                    def _room(bd_):
+                        a0_, a1_ = bd_.head("Hips"), bd_.head("Neck")
+                        ax4_ = a1_ - a0_
+                        q4_ = a0_ + ax4_ * max(0.0, min(1.0, (C - a0_).dot(ax4_) / max(ax4_.length_squared, 1e-9)))
+                        return Vector((C.x - q4_.x, C.y - q4_.y, 0.0)).length
+                    sh_ = 0.5 * max(0.0, min(1.0, 0.5 + (_room(ld.body) - _room(fd.body)) / CU_["share_by_room"]))
+                svz_ = Vector((0.0, 0.0, sv_.z))
+                svh_ = sv_ - svz_
+                Pl = C - svh_ * sh_ - svz_ * sh_ * (1.0 - rp2_) + Z * (CU_.get("raised_up_m", 0.0) * (DS.smoother((r - CU_["raised_up_r0"]) / 0.3) if CU_.get("raised_up_r0") is not None else rp2_))
+                if CU_.get("lead_body_clear_m"):
+                    # (round 38: his cupped hand at least lead_body_clear_m from his own hips-to-neck line, across the
+                    # floor: his curled fingers went into his own hips)
+                    a0_, a1_ = ld.body.head("Hips"), ld.body.head("Neck")
+                    ax3_ = a1_ - a0_
+                    q3_ = a0_ + ax3_ * max(0.0, min(1.0, (Pl - a0_).dot(ax3_) / max(ax3_.length_squared, 1e-9)))
+                    dd3_ = Vector((Pl.x - q3_.x, Pl.y - q3_.y, 0.0))
+                    cl3_ = CU_["lead_body_clear_m"]
+                    pu3_ = dd3_.normalized() * ((cl3_ - dd3_.length) * (1.0 - r)) if 1e-4 < dd3_.length < cl3_ else Vector()
+                    if CU_.get("body_clear_rate_mps"):
+                        # (the push no faster than body_clear_rate_mps: in the whip's hold it switched on and off with
+                        # the hand's place and took her held hand past 1.3 m/s)
+                        bc_ = self.__dict__.setdefault("_grip_bclear", {})
+                        pb_ = bc_.get((L.lead, L.lside))
+                        if pb_ is not None and 0.0 < t - pb_[0] <= 0.05:
+                            m8_ = CU_["body_clear_rate_mps"] * (t - pb_[0])
+                            d8_ = pu3_ - pb_[1]
+                            if d8_.length > m8_:
+                                pu3_ = pb_[1] + d8_ * (m8_ / d8_.length)
+                        elif pb_ is None or t - pb_[0] > 0.5:
+                            pu3_ = Vector()
+                        bc_[(L.lead, L.lside)] = (t, pu3_.copy())
+                    Pl = Pl + pu3_
+                Pf = Pl + sv_
+                self.__dict__.setdefault("_grip_toff", {})[(L.follow, L.fside)] = (t, Pf - (C + dvec * po))
             elif GRIP is not None and GRIP.get("sep_m"):
                 # (round 36: the grip's palms apart about the joined point, her hand beyond his fingers and above his palm,
                 # along his fingers and his palm's normal, so her fingers can rest in his cup instead of palm on palm)
@@ -4586,7 +4870,10 @@ class Floor:
                          "tips_off_frames": sum(1 for x in v if x["tips"] > C_["contact_m"]),
                          "through_frames": sum(1 for p_ in pens if p_ > 0.004), "through_m_max": round(max(pens), 4),
                          "thumb_over_frames": sum(1 for x in v if x["thumb_over"]),
-                         "moved_m_max": round(max(x["moved"] for x in v), 4)}
+                         "moved_m_max": round(max(x["moved"] for x in v), 4),
+                         "raised_frames": sum(1 for x in v if x.get("raised")),
+                         "through_raised_frames": sum(1 for x in v if x.get("raised") and x["pen"] > 0.004),
+                         "tips_off_raised_frames": sum(1 for x in v if x.get("raised") and x["tips"] > C_["contact_m"])}
             out["grip"] = g_
         out["wrists"] = {k: {"flex": round(v[0], 1), "ext": round(v[1], 1), "rad": round(v[2], 1),
                              "uln": round(v[3], 1), "over": v[4]} for k, v in R.get("wrist", {}).items()}

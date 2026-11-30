@@ -2722,3 +2722,22 @@ his lips against her hairline while she stands in front of him. I had told the h
   - the kiss test, the mouth at her ear and the crew rules as before.
   The check is re-run on the rendered words frames of each whisper before it is taken, by eye, not only by numbers.
 - **A34 (the S4.7 crop): neither.** The 1.73× and 1.70× crops keep the problem. S4.7's camera is searched again.
+
+## 117. 2026-11-29 — Round 38 of the rig: the grip held off, the raised hands go to the human's eye as candidates; the door scene's dancer and coat mime taken (agent, from production log 103; for M5)
+
+Production log 103.
+- **Taken:** the door scene's new dancer at the rack before 124 (figure 19) and E04b's coat mime. S5.2 has a dark-skinned
+  dancer in view in the plan's camera, and S5.6 shows E04b behind her. The grip's code stays in, switched off.
+- **Question 156: not installed.** The raised hands aren't the hold the human described: the fingers point up over the back
+  of his hand and overlap it on 15% of raised frames.
+- **Question 157: the raised hands go to the human with candidates.** Palm on palm was the dance's own hold, and the rig
+  doesn't know what the human wants a lead's raised cup to look like over her. Round 39 makes closes of three options on one
+  tuck turn and one underarm pass. No wrist limit is widened before that answer.
+- **Question 158:** fix the two underarm passes at 8.1–9.5 cm from his head with her arm lifted a little, if it costs
+  nothing else. Otherwise accept them as noted.
+- **Question 159:** E04b's mime stays as it is, over S5.6's cut. Their walk-off at 124 isn't moved (decisions 113).
+- **Question 160: the straightening looks ahead a few frames**, so overlaps and fingertip snaps fall together. If one has to
+  give, overlaps of up to 4 mm are kept under 1% of frames, and snaps are not added.
+- **Round 39:** the fixes above on the class not raised, the contacts with the partner's chest that are worse than round 35
+  (fingers into Spine1 and Spine2), the single-frame wrist jumps, the whip at 107's 0.05 beat if it is cheap, and the raised
+  candidates. The crowd and the clones wait.

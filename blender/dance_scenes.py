@@ -386,7 +386,9 @@ def build_leavers(P):
         mk = np.array(X["to_mark"][-1], float)
         tb = P.T(Lv["exit_b"])
         tt = t1 + 0.4
-        while tt < tb:
+        # (the hold's last key at least 0.3 s before the walk out: one just before it jerked his pelvis to 2 m/s on the
+        # first step; round 38)
+        while tt < tb + X.get("exit_delay_s", 0.0) - 0.3:
             tr.key(tt, mk, float(X["mark_yaw"]))
             tt += 0.4
         t2 = _walk_free(P, tr, [mk] + [np.array(q, float) for q in X["exit"]], tb + X.get("exit_delay_s", 0.0),
@@ -398,6 +400,49 @@ def build_leavers(P):
             tr.key(tt, ex, float(X["exit_yaw"]))
             tt += 0.4
         tr.look.append((P.t0, "dir", None))
+    if "rackside" in P.tracks:
+        build_rackside(P)
+
+
+def build_rackside(P):
+    """Round 38 (decisions 113, question 155): a dark-skinned dancer from the perimeter's pool already off the floor by the
+    rack before 124, standing at their mark between the rack and the door (config/scenes_rig.json rackside) getting into a
+    coat in S5.2's frame, then out through the door before she turns to it."""
+    R_ = SC["rackside"]
+    tr = P.tracks["rackside"]
+    at = np.array(R_["at"], float)
+    yw = float(R_["yaw"])
+    tr.key(P.t0, at, yw)
+    tr.step(DS.StepEv(P.t0, P.t0, "L", "start", "start"))
+    tr.step(DS.StepEv(P.t0, P.t0, "R", "start", "start"))
+    tr.start_xy = at.copy()
+    tr.cur_yaw = yw
+    tr.weight_foot = "R"
+    tr.walks.append((P.t0 - 1.0, P.T(P.end_b + 2)))
+    tx = P.T(R_["exit_b"]) if R_.get("exit") else P.T(P.end_b + 2)
+    tt = P.t0 + 0.4
+    while tt < tx - 0.3:
+        tr.key(tt, at, yw)
+        tt += 0.4
+    if R_.get("exit"):
+        # (and out through the door before she turns to it: round 38)
+        t2 = _walk_free(P, tr, [at] + [np.array(q_, float) for q_ in R_["exit"]], tx, R_["cadence_hz"], R_["stride_m"],
+                        float(R_["exit_yaw"]), R_.get("exit_free", "R"))
+        ex = np.array(R_["exit"][-1], float)
+        tt = t2 + 0.4
+        while tt < P.T(P.end_b + 2):
+            tr.key(tt, ex, float(R_["exit_yaw"]))
+            tt += 0.4
+    tr.look.append((P.t0, "dir", None))
+
+
+def leavers_tracks():
+    """The leaving couple's tracks, and the dancer by the rack's when configured (round 38)."""
+    Lv = SC["leavers"]
+    tr_ = [("leaverL", "lead", Lv["lead"]["solve_fig"]), ("leaverF", "follow", Lv["follow"]["solve_fig"])]
+    if SC.get("rackside"):
+        tr_.append(("rackside", SC["rackside"]["role"], SC["rackside"]["fig"]))
+    return tr_
 
 
 def solve_leavers(out):
@@ -409,14 +454,20 @@ def solve_leavers(out):
     bpy.context.scene.render.fps = 30
     t0 = time.time()
     Lv = SC["leavers"]
+    DA.HAND_TARGETS = make_mime_targets(chain=DA.box_targets if DA.BOX else None)
     SF = _scene_floor_class()
     b0, b1 = Lv["b"]
-    tracks = [("leaverL", "lead", Lv["lead"]["solve_fig"]), ("leaverF", "follow", Lv["follow"]["solve_fig"])]
+    tracks = leavers_tracks()
     fl = SF(cfg, b0, b1, tracks, b0 - 1, b1 + 1, build_leavers, "scene_leavers")
     for d in fl.dancers.values():
         d.scene = "leavers"
     fl.solve(checks=True, contacts=True)
     _save(fl, out, "leavers", {"solve_wall_s": round(time.time() - t0, 1)})
+    if "rackside" in fl.kp:
+        # (round 38: the dancer by the rack in a file of their own, beside the couple's)
+        od = Path(out)
+        np.savez_compressed(od / "rackside.npz", frames=np.array(fl.frames), names=np.array(["rackside"]),
+                            kp_rackside=fl.kp["rackside"])
     print(f"SCENES leavers: {len(fl.frames)} frames, {time.time() - t0:.0f} s", flush=True)
     return fl
 
@@ -455,6 +506,80 @@ def _target(name, d, side, t):
         P = pel + f * 0.27 + l * sg * 0.07 + Z * 0.10
         return P, (f * 0.9 + l * sg * 0.15).normalized(), Z.copy(), S + l * sg * 0.18 - Z * 0.40 - f * 0.05
     raise ValueError(name)
+
+
+def _mime_target(name, d, side, t):
+    """(P, y, n, pole) of a hand in the coat mime (round 38, decisions 113): reaching to the rack's hook, a coat held up by
+    its collar in front of the other shoulder or held out at the side (offer), the arm down and back into a sleeve, both
+    hands at the coat's front."""
+    from mathutils import Vector
+    D = SC["door_scene"]
+    st = d.state
+    yaw = math.radians(st["yaw"])
+    f = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+    l = Vector((-f.y, f.x, 0.0))
+    Z = Vector((0.0, 0.0, 1.0))
+    sg = 1.0 if side == "Left" else -1.0
+    S = d.body.head(f"{side}Arm")
+    if name == "rack":
+        H = Vector((D["rack"]["xy"][0], D["rack"]["xy"][1], D["rack"]["hook_z"] - 0.12))
+        u = H - S
+        reach = min(u.length - 0.20, 0.56)
+        u = u.normalized()
+        return S + u * reach, (u * 0.6 + Z * 0.4).normalized(), u, S + l * sg * 0.25 - Z * 0.25 - f * 0.05
+    if name == "coat":
+        return (S + f * 0.25 - Z * 0.10 - l * sg * 0.22, Z.copy(), (-f).normalized(),
+                S + l * sg * 0.15 - Z * 0.35 + f * 0.05)
+    if name == "sleeve":
+        return (S - Z * 0.50 - f * 0.15 + l * sg * 0.06, (-Z * 0.85 - f * 0.35).normalized(), (-l * sg).normalized(),
+                S - f * 0.25 + l * sg * 0.15 - Z * 0.30)
+    if name == "offer":
+        # (the coat held out at his side by its collar, for her arm into its sleeve)
+        return (S + f * 0.28 - Z * 0.10 + l * sg * 0.15, Z.copy(), (-l * sg).normalized(),
+                S + l * sg * 0.25 - Z * 0.35)
+    if name == "button":
+        return (S + f * 0.22 - Z * 0.28 - l * sg * 0.10, (-l * sg * 0.7 + Z * 0.3).normalized(), (-f).normalized(),
+                S + l * sg * 0.15 - Z * 0.40)
+    raise ValueError(name)
+
+
+def _keyed_target(keys, b, d, side, t, tf):
+    """A hand from key to key ([beat, target name or free], eased), as make_targets does for her."""
+    for hk in keys:
+        if hk["hand"] != side:
+            continue
+        ks = hk["keys"]
+        if b < ks[0][0] or b >= ks[-1][0]:
+            continue
+        i = max(j for j in range(len(ks)) if ks[j][0] <= b)
+        (b0, A), (b1, B) = ks[i], ks[i + 1]
+        u = DS.smooth(min(max((b - b0) / max(b1 - b0, 1e-6), 0.0), 1.0))
+        if A == "free" and B == "free":
+            return None
+        if A == "free":
+            P, y, n, pole = tf(B, d, side, t)
+            return u, P, y, n, pole
+        if B == "free":
+            P, y, n, pole = tf(A, d, side, t)
+            return 1.0 - u, P, y, n, pole
+        PA, yA, nA, oA = tf(A, d, side, t)
+        PB, yB, nB, oB = tf(B, d, side, t)
+        return 1.0, PA.lerp(PB, u), yA.lerp(yB, u).normalized(), nA.lerp(nB, u).normalized(), oA.lerp(oB, u)
+    return None
+
+
+def make_mime_targets(chain=None):
+    """dance.HAND_TARGETS for the leaving couple's and the dancer by the rack's coat mime (round 38); anyone else to chain."""
+    Lv = SC["leavers"]
+    M = {"leaverL": Lv["lead"].get("hands", []), "leaverF": Lv["follow"].get("hands", [])}
+    if SC.get("rackside"):
+        M["rackside"] = SC["rackside"].get("hands", [])
+
+    def fn(d, side, t):
+        if d.name in M:
+            return _keyed_target(M[d.name], d.plan.grid.beat_at(t), d, side, t, _mime_target)
+        return chain(d, side, t) if chain else None
+    return fn
 
 
 def hand_keys(scene):
@@ -875,8 +1000,8 @@ def render_review(name, kind, b0, b1, cams, out_root):
         if kind == "door" and os.environ.get("LEAVERS") and "leavers" in SC:
             # (round 37: the leaving couple on the same clock)
             Lv_ = SC["leavers"]
-            lfl = SF(cfg, max(b0, Lv_["b"][0]), min(b1, Lv_["b"][1]),
-                     [("leaverL", "lead", Lv_["lead"]["solve_fig"]), ("leaverF", "follow", Lv_["follow"]["solve_fig"])],
+            DA.HAND_TARGETS = make_mime_targets(chain=DA.HAND_TARGETS)
+            lfl = SF(cfg, max(b0, Lv_["b"][0]), min(b1, Lv_["b"][1]), leavers_tracks(),
                      Lv_["b"][0] - 1, Lv_["b"][1] + 1, build_leavers, "scene_leavers")
             for d in lfl.dancers.values():
                 d.scene = "leavers"
@@ -1007,7 +1132,34 @@ def render_review(name, kind, b0, b1, cams, out_root):
         k_ = np.ones(11) / 11.0
         sm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 5, mode="edge"), k_, mode="valid") for j in range(3)], 1)
         Hm_, ax_ = sm(Hm_), sm(ax_)
-        for nm_, sgn in (("hA", 1.0), ("hB", -1.0)):
+        # (round 38: hO from the open side of the line between them, the side whose sight line to the hands stays clearest of both
+        # torsos; hU above and a little to that side)
+        def _sd(p0, p1, q0, q1):
+            d1, d2, r_ = p1 - p0, q1 - q0, p0 - q0
+            a_, e_, f_ = d1 @ d1, d2 @ d2, d2 @ r_
+            c_ = d1 @ r_
+            b_ = d1 @ d2
+            den = a_ * e_ - b_ * b_
+            s_ = np.clip((b_ * f_ - c_ * e_) / den, 0, 1) if den > 1e-9 else 0.0
+            t_ = np.clip((b_ * s_ + f_) / max(e_, 1e-9), 0, 1)
+            s_ = np.clip((b_ * t_ - c_) / max(a_, 1e-9), 0, 1)
+            return float(np.linalg.norm(p0 + d1 * s_ - q0 - d2 * t_))
+
+        def _clear(sgn, upz, dist):
+            cl = 9.0
+            for f in frames[:: max(1, len(frames) // 6)]:
+                i = int(np.clip(np.searchsorted(zf, f), 0, len(zf) - 1))
+                u = ax_[i].copy(); u[2] = 0.0
+                u /= max(np.linalg.norm(u), 1e-6)
+                pp_ = np.array([-u[1], u[0], 0.0]) * sgn
+                loc = Hm_[i] + pp_ * dist + np.array([0.0, 0.0, upz])
+                for K_ in (Lk, Fk):
+                    h_ = (K_[i, 8] + K_[i, 11]) / 2
+                    n_ = K_[i, 1]
+                    cl = min(cl, _sd(loc, Hm_[i] + (loc - Hm_[i]) * 0.35, h_, n_) - 0.19)
+            return cl
+        sg_ = 1.0 if _clear(1.0, 0.12, 0.6) >= _clear(-1.0, 0.12, 0.6) else -1.0
+        for nm_, sgn in (("hA", 1.0), ("hB", -1.0), ("hO", sg_), ("hU", sg_)):
             if nm_ not in cams:
                 continue
             cam = DA.make_camera(f"cam_{nm_}", float(os.environ.get("HC_LENS", "50")))
@@ -1016,12 +1168,46 @@ def render_review(name, kind, b0, b1, cams, out_root):
                 u = ax_[i].copy(); u[2] = 0.0
                 u /= max(np.linalg.norm(u), 1e-6)
                 pp_ = np.array([-u[1], u[0], 0.0]) * sgn
-                loc = Hm_[i] + pp_ * float(os.environ.get("HC_DIST", "0.55")) + np.array([0.0, 0.0, 0.18])
+                ds_ = float(os.environ.get("HC_DIST", "0.55"))
+                up_ = {"hU": 0.50, "hO": 0.12}.get(nm_, 0.18)
+                if nm_ == "hU":
+                    loc = Hm_[i] + pp_ * 0.22 + np.array([0.0, 0.0, up_])
+                else:
+                    loc = Hm_[i] + pp_ * ds_ + np.array([0.0, 0.0, up_])
                 cam.location = tuple(loc)
                 cam.rotation_euler = DA.look_rot(tuple(loc), tuple(Hm_[i]))
                 cam.keyframe_insert("location", frame=f)
                 cam.keyframe_insert("rotation_euler", frame=f)
             camobjs[nm_] = cam
+    elif kind == "armstrip":
+        # round 38: an arm through consecutive frames (HC_POINT "lead1:Left" a dancer and arm; HC_JOINTS a solve's joints, the
+        # camera follows the arm's elbow from its own body's front and a little up)
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
+                              checks=False, contacts=False)
+        who_, sd_ = os.environ["HC_POINT"].split(":")
+        Z = np.load(ROOT / os.environ["HC_JOINTS"])
+        zf = np.asarray(Z["frames"], int)
+        K_ = Z[f"kp_{who_}"].astype(float)
+        ej_, sh_j = (6, 5) if sd_ == "Left" else (3, 2)
+        k_ = np.ones(9) / 9.0
+        smm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 4, mode="edge"), k_, mode="valid") for j in range(3)], 1)
+        P_ = smm(K_[:, ej_])
+        f_ = smm((K_[:, 2] + K_[:, 5]) / 2 - (K_[:, 8] + K_[:, 11]) / 2 * 0.0)
+        hipm = smm((K_[:, 8] + K_[:, 11]) / 2)
+        lat_ = smm(K_[:, 2] - K_[:, 5])   # his right shoulder to left: across; front = up x across
+        cam = DA.make_camera("cam_arm", float(os.environ.get("HC_LENS", "40")))
+        for f in frames:
+            i = int(np.clip(np.searchsorted(zf, f), 0, len(zf) - 1))
+            u = lat_[i].copy(); u[2] = 0.0
+            u /= max(np.linalg.norm(u), 1e-6)
+            fr_v = np.array([u[1], -u[0], 0.0])
+            side = (1.0 if sd_ == "Left" else -1.0)
+            loc = P_[i] + fr_v * float(os.environ.get("HC_DIST", "1.2")) + u * side * -0.25 + np.array([0.0, 0.0, 0.25])
+            cam.location = tuple(loc)
+            cam.rotation_euler = DA.look_rot(tuple(loc), tuple(P_[i]))
+            cam.keyframe_insert("location", frame=f)
+            cam.keyframe_insert("rotation_euler", frame=f)
+        camobjs["arm"] = cam
     elif kind == "boxhands":
         # round 33: the box carry, close on his hands (the camera follows the box from his right and a little ahead)
         info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,

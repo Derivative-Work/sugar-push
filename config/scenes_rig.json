@@ -335,10 +335,10 @@
   "_doc": "Round 37 (decisions 109 C31, 111 question 150 (a)): the dark-skinned couple E04b leaving through the door on the door scene's clock: they walk off the floor behind her from walk_b (S5.2 is framed on her, and they're still on the far side of the floor then), wait by the coat rack (marks, facing it: collecting their coats, mime only, no new props) through S5.6, and go out through the door after she turns back (exit_b; the follow exit_delay_s behind him), round the third dancer, who stays by the door. Off-beat walks at cadence_hz, stride_m (exit_cadence_hz, exit_stride_m on the way out), each leg's step from the foot on the turn's side (exit_free). Solve figures from the crowd's (solve_fig). blender dance_scenes.py -- leavers <out>: leavers.npz, leavers_checks.json.",
   "b": [
    123.5,
-   146.5
+   150.0
   ],
   "walk_b": 124.3,
-  "exit_b": 140.1,
+  "exit_b": 143.0,
   "cadence_hz": 1.8,
   "stride_m": 0.7,
   "lead": {
@@ -355,23 +355,27 @@
      -6.3
     ],
     [
-     3.45,
+     3.6,
      -9.8
     ],
     [
-     3.45,
+     3.6,
      -13.9
     ],
     [
-     4.3,
-     -14.95
+     4.6,
+     -15.15
     ]
    ],
-   "mark_yaw": -40.0,
+   "mark_yaw": -45.0,
    "exit": [
     [
-     5.3,
-     -14.7
+     4.95,
+     -14.85
+    ],
+    [
+     5.4,
+     -14.72
     ],
     [
      5.8,
@@ -392,7 +396,38 @@
    ],
    "exit_yaw": -90.0,
    "exit_delay_s": 0.0,
-   "exit_free": "L"
+   "exit_free": "L",
+   "hands": [
+    {
+     "hand": "Right",
+     "keys": [
+      [
+       138.6,
+       "free"
+      ],
+      [
+       140.4,
+       "rack"
+      ],
+      [
+       140.7,
+       "rack"
+      ],
+      [
+       141.8,
+       "offer"
+      ],
+      [
+       142.8,
+       "offer"
+      ],
+      [
+       143.8,
+       "free"
+      ]
+     ]
+    }
+   ]
   },
   "follow": {
    "name": "follow_E04b",
@@ -408,22 +443,26 @@
      -6.1
     ],
     [
-     2.95,
+     2.85,
      -9.8
     ],
     [
-     2.95,
-     -14.75
+     2.85,
+     -14.85
     ],
     [
-     3.75,
-     -15.45
+     3.45,
+     -15.55
+    ],
+    [
+     4.2,
+     -15.65
     ]
    ],
-   "mark_yaw": -23.0,
+   "mark_yaw": -8.1,
    "exit": [
     [
-     4.6,
+     4.7,
      -15.0
     ],
     [
@@ -448,10 +487,149 @@
     ]
    ],
    "exit_yaw": -90.0,
-   "exit_delay_s": 0.25,
-   "exit_free": "L"
+   "exit_delay_s": 0.6,
+   "exit_free": "R",
+   "hands": [
+    {
+     "hand": "Left",
+     "keys": [
+      [
+       141.6,
+       "free"
+      ],
+      [
+       142.5,
+       "sleeve"
+      ],
+      [
+       142.8,
+       "sleeve"
+      ],
+      [
+       143.7,
+       "free"
+      ]
+     ]
+    },
+    {
+     "hand": "Right",
+     "keys": [
+      [
+       141.4,
+       "free"
+      ],
+      [
+       142.4,
+       "button"
+      ],
+      [
+       143.0,
+       "button"
+      ],
+      [
+       144.0,
+       "free"
+      ]
+     ]
+    }
+   ]
   },
   "exit_stride_m": 0.55,
-  "exit_cadence_hz": 2.0
+  "exit_cadence_hz": 2.0,
+  "_mime": "round 38 (decisions 113): the coat mime at the rack, no props in the rig. He reaches to the rack's hook with his right hand (rack, from 138.6), holds the coat out at his right side by its collar (offer) while she puts her left arm down and back into its sleeve (sleeve) and settles its front (button), and they walk out after S5.7's cut (exit_b 143.0). hands: each hand's [beat, target] keys, eased, as door_scene's (blender/dance_scenes.py _mime_target); each move 0.9-1.8 beats so the hands stay under 1.3 m/s. Their marks are nearer the rack, him north of it and her on its west side against the wall (she doesn't reach for it herself: from her side the reach went past his shoulder); they arrive at about 138.6 and 139.4 (the walk from the floor at 1.26 m/s)."
+ },
+ "rackside": {
+  "_doc": "Round 38 (decisions 113, question 155): S5.2's dark-skinned dancer, already off the floor before 124, standing against the -Y wall between the rack and the door (0.6 m from the rack's pole, 0.1 m in from the doorway's west jamb, 0.45 m off the wall), facing the hall three-quarters toward S5.2's camera, finishing getting into a coat in S5.2's frame (the coat mime: the left hand holds the coat up in front of the right shoulder, the right arm goes down and back into its sleeve, both hands to the coat's front), then out through the door from 126.9 (exit), through the doorway's middle, turning east outside it, before she reaches the rack's hook (127.95) and long before she turns to the door (131): in S5.2's plan frame at every frame (left of her and the third dancer as the camera pans with her), clear of her path, the rack and the leaving couple. From the perimeter's pool (config/m4_look.json crowd.perimeter.figs): fig 19, a dark-skinned middle-aged woman (config/m5_crowd_cast.json: skin dark, band middleage, race african), not figs 2, 8, 23 or 43, and not E04b's figs 30 and 47; a dancer resting, not a service role (decisions 69). Solved on her own library figure in the leaving couple's scene floor (blender/dance_scenes.py -- leavers <out>: rackside.npz). The door itself is the animatic's (it opens outward).",
+  "fig": 19,
+  "role": "follow",
+  "pool": "perimeter",
+  "at": [
+   5.45,
+   -15.55
+  ],
+  "yaw": 30.0,
+  "hands": [
+   {
+    "hand": "Left",
+    "keys": [
+     [
+      123.3,
+      "free"
+     ],
+     [
+      124.3,
+      "coat"
+     ],
+     [
+      125.5,
+      "coat"
+     ],
+     [
+      126.6,
+      "button"
+     ],
+     [
+      126.9,
+      "button"
+     ],
+     [
+      127.9,
+      "free"
+     ]
+    ]
+   },
+   {
+    "hand": "Right",
+    "keys": [
+     [
+      124.3,
+      "free"
+     ],
+     [
+      125.3,
+      "sleeve"
+     ],
+     [
+      125.5,
+      "sleeve"
+     ],
+     [
+      126.6,
+      "button"
+     ],
+     [
+      126.9,
+      "button"
+     ],
+     [
+      127.9,
+      "free"
+     ]
+    ]
+   }
+  ],
+  "exit_b": 126.9,
+  "exit": [
+   [
+    6.0,
+    -15.72
+   ],
+   [
+    6.0,
+    -16.4
+   ],
+   [
+    6.1,
+    -17.0
+   ],
+   [
+    7.4,
+    -17.5
+   ]
+  ],
+  "exit_yaw": -30.0,
+  "cadence_hz": 1.6,
+  "stride_m": 0.55,
+  "exit_free": "L"
  }
 }

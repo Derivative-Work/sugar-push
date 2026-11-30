@@ -7595,6 +7595,153 @@ installed: it only adds files.
   while she's still at the door. Should S5.7 run a beat longer, or is "heading for the door" enough? Should the coat mime
   (reaching to the rack, an arm into a sleeve) be built next round? They can't be in S5.2's frame, since they're across the
   floor then.
+### Thirty-eighth round: the class on the grip, once more (decisions 113)
+
+Round 37 (0c75ead, production log 99) is the base. The time box was three hours from 19:43. **I haven't installed the grip.**
+It passes most of round 37's list but not all of round 35's standing checks, and the raised hands aren't solved (below).
+
+- `config/grip_rig.json` is still absent: every solve and render still gives round 35's hands. With the grip off, this round's
+  code re-solves chorus 1's tail and verse 2 to the bit (0.0 m), checked after the edits.
+- The round's grip config is `scratch/m3_dance/r38/grip_rig_r38.json`. The class re-solved on it (all eight spans, every check)
+  is `scratch/m3_dance/r38/class_final/`, the diffs `class_diff_final.json` (arms moved) and `logs/final_diff.txt` (the round's
+  regressions, side by side; `scratch/m3_dance/r38/r38_diff.py`).
+- The door scene's work is installed. It adds `rackside.npz` and `rackside.json` and replaces round 37's `leavers.npz` and
+  `leavers.json`. Those were overwritten before I'd archived them. I rebuilt them from round 37's solve, they match the committed
+  manifest's hashes, and they're in `renders/m3/dance_round38/door/`.
+
+**1. What changed** (`blender/dance.py`, read from the config; the config's `_doc` has every setting)
+- **The raised hands (152) stay in the grip.** `cup.raised_mode` "pivot": as the hand rises, her hand turns to carry on her own
+  arm's line and its fingertips stay in his cup. The turn is taken on over the raise and no faster than `pivot_rate` a second. His
+  hand stays at the height the dance has it (the cup's lowering off), and the underarm pass passes everywhere.
+- **The push and his body.** His hand is kept 28 cm from his own hips-to-neck line (`cup.lead_body_clear_m`, the push no faster
+  than 0.15 m/s), and only a quarter of the palms' spread goes on his side (`cup.lead_share`). His palm stays sideways in the push
+  and in the whip's closed hold.
+- **One-frame snaps.** Round 37's came from four places:
+  - The grip's elbow swivel returns to the dance's own elbow, at 120°/s, and carries on easing out after a hand lets go. The
+    partner changes' elbow snaps are gone.
+  - Her finger joints turn at no more than 300°/s from frame to frame, and ease back after a hand lets go.
+  - Where his palm's facing and his fingers come into line (she beside him), his facing goes back toward the dance's own.
+  - A lead's elbow moves at most 5 cm a frame round its shoulder-to-wrist line (`elbow_step_m`, leads only): the arm solve's
+    planned elbow path changed branch in one frame, 9 to 19 cm.
+- **Wrists.** Both wrists are brought back within their range after the seat, turning the hand about the wrist (up to 15°).
+- **Speed.** Her wrist's extra move is held to the dance's own wrist with the grip's own move of the target taken off.
+
+**2. The class against round 35** (the installed spans), per span:
+
+| span | held hand-frames (raised) | fingers into fingers over 4 mm (raised; deepest) | her fingertips on his fingers (within 2.4 cm) | hand moves over 1.3 m/s | shoulder frames over | wrists over (his / hers) |
+|---|---|---|---|---|---|---|
+| verse 1 | 6,391 (1,123) | 202 (146; 16 mm) | 70% | 2→5 | 17→10 | 361→361 / 0→3 |
+| rotation 1 | 1,588 (582) | 130 (107; 17) | 63% | 1→0 | 16→11 | 60→60 / 0→0 |
+| chorus 1 | 4,036 (837) | 187 (148; 16) | 72% | 1→0 | 33→17 | 241→241 / 0→1 |
+| chorus 1's tail | 6,153 (71) | 33 (4; 12) | 84% | 0→0 | 0→0 | 141→122 / 0→0 |
+| verse 2 | 5,631 (556) | 112 (89; 16) | 80% | 0→1 | 20→9 | 61→61 / 0→2 |
+| rotation 2 | 1,680 (251) | 70 (39; 15) | 65% | 0→0 | 12→15 | 121→121 / 0→0 |
+| chorus 2 | 5,734 (1,138) | 178 (136; 16) | 69% | 1→0 | 5→3 | 127→127 / 0→0 |
+| verse 3 | 4,122 (475) | 98 (83; 16) | 78% | 0→0 | 22→21 | 126→126 / 0→0 |
+
+  **Raised and not, over the eight spans.** This split is why the raised hands don't pass:
+
+  | | held hand-frames | fingers into fingers over 4 mm | her fingertips on his fingers |
+  |---|---|---|---|
+  | not raised | 30,302 | 258 (0.9%) | 84% |
+  | raised | 5,033 | 752 (14.9%) | 17% |
+
+  Not raised, 258 frames is worse than round 37's 6 of 29,668. The cause is the 300°/s limit on her finger joints that took the
+  fingertip snaps away: her fingers straighten too late. Measured on verse 1, chorus 1, rotation 2 and chorus 2:
+
+  | her finger joints' limit | not raised, over 4 mm | raised | new fingertip steps over 3 cm |
+  |---|---|---|---|
+  | 300°/s (the config) | 56, 39, 31, 42 | 146, 148, 39, 136 | 6, 2, 1, 2 |
+  | 600°/s | 4, 1, 12, 1 | 127, 127, 35, 112 | 76, 38, 16, 49 |
+  | none | 0, 0, 12, 0 | 115, 118, 34, 97 | 137, 88, 29, 96 |
+
+  Overlaps and snaps trade off here; the straightening has to start earlier, not faster (question 160).
+
+  The legs, feet and pelvis are unchanged to the bit. The arms move more than in round 37, because the raised hands are in the
+  grip now: her elbow up to 43 cm (round 37: 17), his 12, her palm 14, his 10; the shoulder joints 6 cm, the neck point 2. The
+  lead agent's own measure (`scripts/m5/rig_review_r37.py` on
+  `scratch/m3_dance/r38/class_final`): his palm is 31° up from sideways at the median (round 35: 73°), up over 60° on 0%
+  of joined frames (70%), his thumb tip over his palm on 100%, both her fingertips within 2.4 cm on 74% (0%).
+
+**3. What's fixed, and what isn't.**
+- **His upper arm in the push:** fixed. No shoulder frames in the sugar push.
+- **Contacts:**
+  - Hands into their own hips: within 8 frames of round 35 in every span (verse 1 271→277, rotation 2 45→53); chorus 1's tail 21→10.
+  - Palms into the partner's waist: none.
+  - Fingers into her lower chest (Spine1): better than round 37 (3.0 and 2.8 cm) but still deeper than round 35 in most spans:
+    verse 1 1.28→1.58 cm (37→49 frames), rotation 1 1.06→1.41, chorus 1 1.24→1.73 (33→42), verse 2 new (15 frames, 1.36),
+    chorus 2 0.83→1.41 (13→28), verse 3 1.06→1.35. Chorus 1's tail is better: 1.65→0.94.
+- **One-frame snaps** (a step over 3 cm that is 2.5× its neighbours): elbow snaps new over round 35: 1, verse 3's lead 1 at
+  203.11 (4.8 cm). The 18.8 cm at 207.92 and the hand-off snaps (54.08, 150.04) are gone. Fingertip steps of 3 to 6 cm remain:
+  0 to 9 new a span (round 35 has 0 to 8). Single-frame wrist jumps by the hand-speed check: rotation 1 0→2, verse 2 2→5, rotation
+  2 0→3, verse 3 0→1.
+- **Elbow steps over 3 cm** (limb continuity): verse 1 20→24, rotation 1 4→7, chorus 1 7→11, verse 2 1→6. Better in
+  chorus 1's tail (12→7), chorus 2 (24→17), verse 3 (15→6). Wrist steps: rotation 1 0→1, verse 2 2→5, rotation 2 0→1.
+- **His wrists over range:** equal to round 35 in every span (chorus 2 127, verse 3 126), tail better.
+- **Hand moves over 1.3 m/s:** verse 1 2→5 (follow 1's and others' right hands as a tuck's hand comes down, 1.30 to 1.37) and verse
+  2 0→1 (1.35).
+- **Closeness:** verse 1 4→6 and chorus 2 9→10 fails. All three are underarm passes: verse 1's at 24 and 48 (lead 2 and follow
+  2), her forearm 9.1 and 9.5 cm from his head, and chorus 2's at 191 (lead 5 and follow 0), 8.1 cm. The limit is 10. The
+  underarm check itself passes.
+- **The whip at 107:** still fails by 0.05 beat (the draw readable at 2.12, leads her curve by 0.40 against 0.35). Chorus 1's
+  whip entries are better: 2→3 of 3.
+- **The raised hands (152) are not solved by eye.** The rig's wrists only turn 25° either way. With her forearm near vertical, her
+  hand can't come down into his cup from above: it carries on her arm's line, her fingers pointing up and over the back of his
+  hand. On the raised frames her fingertips are on his fingers 17% of the time, against 84% on the rest. Fingers go into fingers
+  over 4 mm on 15% of them, against 0.9%. Closes: `tuck_raised` (verse 1's tuck at 26, beat 29.0) and
+  `underarm` (the pass at 24, beat 27.3); the half-speed videos show both. It is better than the palm on palm it replaces, but it
+  isn't the hold the human described. I haven't forced it.
+
+**4. Review** (`renders/m5/scenes_review38/`)
+- Closes before and after from the open side of the hold (hO, the sight line clearest of both torsos) and from above (hU):
+  `grip_S3.2_before_after.jpg` (60.5), `grip_S4.2_before_after.jpg` (77.95), `grip_S6.4_before_after.jpg` (174.0),
+  `grip_whip_hold_before_after.jpg` (the whip at 99's hold, 101.5), `grip_tuck_raised_before_after.jpg` and
+  `grip_underarm_before_after.jpg`.
+  - By eye (S4.2, S6.4, the whip's hold): his hand reads as the cup, the thumb along the top, her fingers hooking in from above;
+    the gap to his fingers is about 1 to 3 cm in places.
+- Half speed, before and after side by side: `grip_tuck_half_speed.mp4` and `grip_underarm_half_speed.mp4` (a tuck and an
+  underarm pass).
+- Dense strips, before above and after below: `strip_lead1_207.9.jpg` (lead 1's left arm, 207.55 to 208.35) and
+  `strip_handoff_150.0.jpg` (follow 1's right arm, 149.75 to 150.45). The cameras sit behind the dancers (the elbow is visible).
+- The door scene: `door_S5.2_S5.6_S5.7_plan_cameras.jpg` and `door_coat_mime_rack_and_wide.jpg`.
+
+**5. The door scene (155)** (`blender/dance_scenes.py`; `config/scenes_rig.json` `leavers` and `rackside`)
+- **E04b's coat mime.** He reaches for the rack's hook with his right hand and holds the coat out, she puts an arm into its
+  sleeve, then both settle the front. They reach their marks at about beat 139.6 (pelvis under 0.15 m/s), so the mime runs in S5.6's
+  last beats and over the cut. They go out from 143.0, after S5.7. Round 37's report said they stood at the rack "from about 135".
+  That was wrong: it was beat 138.5 to 138.8.
+- **A dark-skinned dancer in S5.2** (`rackside`): perimeter pool figure 19 (a dark-skinned middle-aged woman). She stands at
+  (5.45, −15.55) by the rack, finishing getting into a coat, and walks out through the door from 126.9, before she (follow 3)
+  reaches the rack. She's in S5.2's plan-camera frame the whole shot, left of her.
+- **Checks:** own legs clean, planted feet within 0.29 mm/s, no hand over 1.3 m/s. Limb-capsule clearances to her: E04b's lead 0.81 m, his partner
+  1.20 m, the new dancer 0.435 m; to the third dancer 0.275, 0.60 and 0.91 m; E04b to each other 0.073 m.
+- **What isn't there:** in S5.6's plan camera the mime is mostly hidden behind her and the third dancer. The renders show the rig's
+  solve figures, not the crowd's skins; the animatic has to place E04b and the new dancer, and open the door as people pass.
+- **Exports:** `renders/m3/dance/door/leavers.npz` and `leavers.json` (updated), `rackside.npz` and `rackside.json` (new).
+  Regenerate: `blender -b --factory-startup --python blender/dance_scenes.py -- leavers <out>`.
+
+**Corrections to round 37's report.**
+- E04b: "from about 135" was 138.5 to 138.8 (above).
+- The one-frame snaps you found: I hadn't reported them. I'd only looked at limb-continuity totals.
+- The raised share ("about a third" of held frames) counted solve frames outside the spans. Counted on the spans' own frames, it is
+  14% (5,033 of 35,335).
+- The grip in round 37 left raised hands to the dance, so its "fingers into fingers: 6 frames" didn't cover them.
+
+**Proposals for decisions 114** (listed under "Thirty-eighth round (for decisions 114)" below): 226 to 232.
+
+`scripts/manifest.sh` was run after.
+
+**Open questions for the coordinator, from 156.**
+- **156. Install it as it is, or not?** It doesn't pass: the raised hands by eye, fingers into her lower chest a little deeper, the
+  extra hand moves (verse 1 5, verse 2 1), small step counts. I'd hold it and solve the raised family and the tuck-end moves first.
+- **157. The raised hands.** Two ways forward: open the wrist's range for raised hands to about 60° (her hand can come down over
+  the cup), or re-plan her arm path under the turn so the hand drops over the cup from above, her elbow higher. Either changes her
+  arm in every turn and pass. Which? (Wrist 60° is a departure from the rig's limits of 25°.)
+- **158. The closeness fails.** Two underarm passes at 9.1 and 9.5 cm from his head, against 10: accept, or lift her arm further?
+- **159. E04b and the mime:** they reach the rack at about 139.6, so S5.6 ends with them just arriving. Move them up the floor
+  earlier (they'd walk off before 124.3, into her shots), or leave the mime to S5.7's cut?
+- **160. Overlaps or snaps in her fingers, not raised.** I'd have the straightening look ahead a few frames next round, which should
+  take both. If one has to give, which?
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -8617,6 +8764,23 @@ scratchpad, not kept:
      - the door kind takes the camera plan's S5.2, S5.6 and S5.7 cameras (`planS5.2` and so on) and the leaving couple
        (`LEAVERS=1`).
      The round's review is in `renders/m5/scenes_review37/`.
+
+### Thirty-eighth round (for decisions 114)
+
+226. **The raised hands in the grip** (`cup.raised_mode` "pivot"): her hand carries on her arm's line, its fingertips in his
+     cup, his hand at the dance's height. Not solved by eye (question 157).
+227. **The grip's snap work:** the swivel back to the dance's own elbow (`swivel_to_dance`), finger joints rate-limited
+     (`follow.finger_dps`), the degenerate facing eased back (`cup.degenerate_to_dance`), a lead's elbow step capped
+     (`elbow_step_m`, `elbow_roles`).
+228. **His hand and the push:** `cup.lead_share` 0.25, `cup.lead_body_clear_m` 0.28 with `body_clear_rate_mps`.
+229. **The wrists back in range** after the seat, about the wrist (`wrist_fix_deg` 15, `turn_at_wrist`), and the guard measured
+     against the dance's own wrist (`seat.guard_dance_ref`).
+230. **The grip's config for a re-solve:** `scratch/m3_dance/r38/grip_rig_r38.json`, not installed (`config/grip_rig.json` is absent).
+     The class on it is `scratch/m3_dance/r38/class_final/`, the regressions `scratch/m3_dance/r38/r38_diff.py` and `logs/final_diff.txt`.
+231. **The review renderer** (`blender/dance_scenes.py render`): cameras `hO` (the open side) and `hU` (above) in kind
+     `handsclose`, and kind `armstrip` (`HC_POINT`) for consecutive frames of one arm. Review in `renders/m5/scenes_review38/`.
+232. **The door scene:** E04b's coat mime and the new dancer `rackside` (figure 19), in `config/scenes_rig.json` and
+     `renders/m3/dance/door/leavers.npz`, `leavers.json`, `rackside.npz`, `rackside.json`.
 
 ## Open questions for the human
 
