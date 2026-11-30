@@ -2904,3 +2904,12 @@ Production log 113.
 - **Question b (the whip's contact on his index):** the whip hold's touch aims at his middle and ring fingers, as human interventions 41 says, where it can without a bigger gap.
 - **Question c (S3.2's crossing at 1290):** yes, 25 minutes. It's the insert of the hands and the signet ring, so it is seen.
 - **Then the grip is installed for the class** (part B follows): the crowd, the clones, solve D and the montage.
+
+## 129. 2026-11-30 — The grip is installed for the class (agent, from production log 114; for M5)
+
+Production log 114, human interventions 41-43.
+- **Installed:** round 41's class with the cup (config/grip_rig.json). Human interventions 41's hold for low hands, 43's raised holds (tucks palm to palm, underarm passes hooked up from below).
+- **Accepted faults, stated:** S3.2a's first frames (1300-1303) his fingers into her hand by up to 12 mm; the whip hold's contact on his index finger and 3.8 mm inside at 2018; the underarm passes' skin overlaps
+  (36 frames at the 17 mm scale); fingers at his chest for two whip frames in rotation 1 and three in verse 2, 7 mm; a thin gap on one side of S3.2; the free spin's hold as the dance's until the human answers.
+- **The animatic's pinned rig** (3d23d4b, before the grip code) doesn't read the new config, so nothing it has rendered changes.
+- **Part B (round 41):** the crowd, the clones, solve D (S12.1's sleeve at 7079-7091), the montage, the freeze and the door scene, re-solved on the same grip; every export that has hands.

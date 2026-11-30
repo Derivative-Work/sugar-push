@@ -2552,6 +2552,22 @@ def grip_hands(fl, t, conn):
             xb_ = xb_ + np.array([(ba_[0] if len(x) > 1 and x[0] not in ("Thumb", "Palm") and x[1] == 0 else 0.0) for x in ms_t])
             gd_t = dd_t - rt_[None] - xa_[:, None] - xb_[None]
             fin_t = np.array([x[0] != "Thumb" for x in hs_])
+            aim_ = TC_.get("aim")
+            aimv_ = None
+            if aim_ and TC_.get("aim_spans") is not None:
+                # (A3: only in the spans that begin at these beats)
+                b9_ = fl.grid.beat_at(fl.frames[0] / fl.fps)
+                if not any(x0_ <= b9_ < x1_ for x0_, x1_ in TC_["aim_spans"]):
+                    aim_ = None
+            if aim_:
+                # (A3: his middle and ring fingers are what hers rest on: his other fingers stand off by other_add_m more, and
+                # her hand goes toward those two where they're the farther)
+                oth_ = np.array([(len(x) > 1 and x[0] in _FING and x[0] not in aim_) for x in ms_t])
+                gd_t = gd_t - np.where(oth_, TC_.get("other_add_m", 0.0), 0.0)[None]
+                g9_ = np.where(fin_t[:, None] & np.array([x[0] in aim_ for x in ms_t])[None], gd_t, 9.0)
+                i9_, j9_ = np.unravel_index(int(g9_.argmin()), g9_.shape)
+                if g9_[i9_, j9_] > 0.0:
+                    aimv_ = (pb_t[i9_, j9_] - pa_[i9_, j9_]) / max(float(dd_t[i9_, j9_]), 1e-6) * min(float(g9_[i9_, j9_]), TC_.get("aim_max_m", 0.012))
             i_, j_ = np.unravel_index(int(gd_t.argmin()), gd_t.shape)
             gap_t = float(gd_t[i_, j_])
             if gap_t > 0.0 and not fin_t[i_]:
@@ -2559,7 +2575,10 @@ def grip_hands(fl, t, conn):
                 i_, j_ = np.unravel_index(int(dm_.argmin()), dm_.shape)
                 gap_t = min(float(dm_[i_, j_]), gap_t + 0.004)
             un_ = (pb_t[i_, j_] - pa_[i_, j_]) / max(float(dd_t[i_, j_]), 1e-6)
-            fl._grip_touch_raw.setdefault((fn, fs), {})[int(round(t * fl.fps))] = un_ * (gap_t - GRIP["seat"]["touch"].get("gap_m", 0.0)) * w
+            mv_ = un_ * (gap_t - GRIP["seat"]["touch"].get("gap_m", 0.0)) * w
+            if aimv_ is not None and (TC_.get("aim_whips") is None or (L_w9 := fl._pose_w(fl._whip_pairs[(ln, fn)], t, half=0.4) if (ln, fn) in getattr(fl, "_whip_pairs", {}) else 0.0) > 0.02):
+                mv_ = np.minimum(0.0, gap_t) * un_ * w + aimv_ * w
+            fl._grip_touch_raw.setdefault((fn, fs), {})[int(round(t * fl.fps))] = mv_
         ap8_ = (UA_ or {}).get("arm_up", {}).get("passes") if UA_ else None
         bt8_ = fl.grid.beat_at(t)
         if UA_ and UA_.get("arm_up") and ru_ > 0.02 and (ap8_ is None or any(q_[0] == ln and q_[1] - 0.5 <= bt8_ <= q_[1] + 5.5 for q_ in ap8_)) and (getattr(fl, "_grip_recording", False) or getattr(fl, "_grip_raw2", None) is not None):
@@ -4364,6 +4383,16 @@ class Floor:
                     yf = yf.lerp(base_[2], rb_).normalized()
                     nf = nf.lerp(base_[3], rb_).normalized()
                     sv_ = sv_.lerp(dvec * (2.0 * po), rb_)
+                # (round 41, A3: a tuck's hands a little farther apart while they turn over each other on the way down, in the
+                # listed tucks only: [lead, from beat, to beat, across their palms (m), along their fingers (m), up (m)])
+                AP9_ = 0.0
+                for ap9_ in (TK_ or {}).get("apart") or []:
+                    bq_ = self.grid.beat_at(t)
+                    if L.lead == ap9_[0] and ap9_[1] < bq_ < ap9_[2]:
+                        AP9_ = DS.smoother(min(1.0, (bq_ - ap9_[1]) / 0.35)) * DS.smoother(min(1.0, (ap9_[2] - bq_) / 0.35))
+                        sv_ = sv_ + (pd_ if pd_ is not None else Z) * (ap9_[3] * AP9_) + dh_ * (ap9_[4] * AP9_) + Z * (ap9_[5] * AP9_)
+                if os.environ.get("GRIP_DEBUG") == "8" and L.lead == "lead2" and not getattr(self, "_grip_recording", False) and getattr(self, "_grip_raw2", None) is None and 1276 <= int(round(t * self.fps)) <= 1308:
+                    print("TKDBG", int(round(t * self.fps)), "r %.2f xt %.2f xp %.2f" % (r, xt_, xp_), "sv", tuple(round(100 * x, 1) for x in sv_), "dh", tuple(round(x, 2) for x in dh_), "pd", tuple(round(x, 2) for x in pd_) if pd_ is not None else None, "ap %.2f" % AP9_, flush=True)
                 if CU_.get("sep_rate_mps"):
                     sp_ = self.__dict__.setdefault("_grip_sep", {})
                     k_ = (L.follow, L.fside)

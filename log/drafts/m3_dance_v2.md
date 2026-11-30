@@ -8048,6 +8048,25 @@ Box 05:25 to 06:25. Config `scratch/m3_dance/r41/grip_rig_r41b.json` (= cfg/n4),
 - **By eye:** S4.2 and the whip hold read as her fingertips on his fingertips, not resting in his cup; only one of middle and ring touches (the other 7.5 to 9.7 mm off at 12 mm).
 - **Not checked:** the crowd, clones, solve D with S12.1's sleeve, the montage (part B); no video.
 
+### Forty-first round, part A3: the tuck's crossing (class only, not installed)
+
+Box 06:19 to 07:19. **Final:** config `scratch/m3_dance/r41/grip_rig_r41d.json` (= cfg/t1: n4 plus `cup.tuck_turn.apart`, nothing else), class folder
+`scratch/m3_dance/r41/class_final_d` (rotation 1 new, the other seven spans n4's). Code `scratch/m3_dance/r41/dance_r41_final_d.py`.
+
+- **Item 1, S3.2's crossing: fixed.** New `tuck_turn.apart`: [lead, from beat, to beat, m across the palms, along the fingers, up], for lead2 from beat 64.15 to 65.4, 5 cm across the palms,
+  rising and falling over 0.35 beat. The raise and turn weights are unchanged. Class solve skin (`grip_mesh_check.py`): 1285 +8.9 mm, **1290 +1.4 mm, 0% inside (was -7.5, 6.3%)**, 1296 +69.7 mm.
+  Parity over every frame 1285 to 1303 (class solve): 1285 to 1296 no skin of either hand inside the other, nearest 1.4 mm (n4: 94, 159 and 40 of her vertices in at 1290 to 1292, up to 7.5 mm). **S3.2a's first frames still have it: his index and others
+  inside her hand at 1300 (145 vertices, 12.2 mm), 1301 (41, 7.2) and 1303 (79, 11.8); n4 has it too at 1299 to 1303 (7 to 115, up to 12.9).** Not fixed there. Her finger bones to his at 1286 to 1304 are 11 mm or more apart everywhere (from 2 at 1290, 6 at 1301, and 3 at some frames). At 1301 the mesh still says -7.7 mm (0.2% of her skin, 2.4% of his) in S3.2a's first frames: not
+  parity-checked; finger bones there are 14 mm apart (6 in n4). The -7.7 was not compared with n4's mesh. Hands at their widest 12.9 cm at 1297 (n4 11.1, also wide), so the palms separate slightly earlier and wider. Other tucks are unchanged (the list is lead2's only).
+  The crossing was present in rounds 39 and 40 too, and a thumb/pinky crossing at the same place in round 35.
+- **Item 2, the whip hold: not met, n4's kept.** Tried `touch.aim` (aimed at his middle and ring, other fingers standing off 3 mm) over all spans, over the tail only, and with its shift limited to 12, 6 and 3 mm. Aim at 6 mm in the tail:
+  her ring rests on his middle finger at 2026 (-0.2 mm), 1.8 mm inside at 2018 (was 3.8), gap 1.9 at 2034, but **his index fingertip goes 11.9 mm into her hand at 2026 (38 of his vertices by ray parity) and 7.2 mm at 2186,
+  which n4 has none of**, and her shoulder is over in 4 frames (n4 none). The finger-skin number alone looks good and the picture is wrong. Aim at 3 mm opens 2034 to 6.1 mm (over 3). Aim over all spans added shoulder frames: verse1 +4, chorus1 +2, chorus2 +2, the tail +7 (0 in n4; 2.9 degrees at most). So n4's: 2018 has 14 of her vertices inside, 3.8 mm
+  (0.8 over the 3 mm limit; the mesh script's -13.4 there is a misreading: 16 vertices flagged, 14 really inside by parity, the deepest 3.8), contact on his index at 2026 and 2034 (1.2 and 1.1 mm).
+- **Item 3, 1442:** left. Her four fingers turn 2.7 to 3.3 cm in one frame at chorus 1's first beats, in n4 and the class now, not in part A's m1 run (which had none there); it's the hand turning, and no one setting moves it without
+  moving others. 1 point, 3.3 cm.
+- **Bit checks:** grip off chorus1_tail and verse2 0.0 m. Rotation 2 on the final code (aim gated off) re-solved to 0.0 m; rotation 1 on t1 re-solved to 0.0 m.
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9130,6 +9149,11 @@ scratchpad, not kept:
 
 248. **`seat.touch` radii:** `bone_m`, `palm_m`, `thumb_add_m`, `base_add_m`; `cup.low_*` use `bone_m`; `follow.thumb_total_max_deg`, `follow.thumb1_x` 45, `_UAP_THUMB` at most 60 from a free hand's.
 249. **S3.2's 1290 crossing:** open, costed above.
+
+### Forty-first round, part A3 (for decisions 129)
+
+250. **`cup.tuck_turn.apart`** (a tuck's hands spread while they turn over each other, listed tucks only): the S3.2 crossing.
+251. **Tried and off:** `seat.touch.aim`, `other_add_m`, `aim_max_m`, `aim_spans` (in the code, not in the config): his index tip goes into her hand.
 
 ## Open questions for the human
 
