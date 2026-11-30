@@ -107,6 +107,26 @@ def stranger(pos, coll):
     mesh_obj("m5c_stranger", bm, m, coll)
 
 
+def extra_objects(items, coll):
+    """Stand-ins for props and staged people in a job ("extra"): boxes, capsules and spheres with a colour."""
+    for k, e in enumerate(items):
+        m = mat(f"m5c_extra_{e.get('rgba')}", tuple(e["rgba"]))
+        bm = bmesh.new()
+        if e["kind"] == "box":
+            bmesh.ops.create_cube(bm, size=1.0)
+        elif e["kind"] == "sphere":
+            bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=10, radius=e["r"])
+        else:
+            capsule(bm, e["a"], e["b"], e["r"])
+        o = mesh_obj(f"m5c_extra_{k}", bm, m, coll)
+        if e["kind"] == "box":
+            o.scale = tuple(e["size"])
+            o.location = tuple(e["loc"])
+            o.rotation_euler = tuple(e.get("rot", (0.0, 0.0, 0.0)))
+        elif e["kind"] == "sphere":
+            o.location = tuple(e["loc"])
+
+
 def workbench(size):
     sc = bpy.context.scene
     sc.render.engine = "BLENDER_WORKBENCH"
@@ -172,6 +192,7 @@ def main():
                 mannequin(n, p, coll)
             if s.get("stranger"):
                 stranger(s["stranger"], coll)
+            extra_objects(s.get("extra", []), coll)
             cd.lens = float(s["lens"])
             cam.matrix_world = Matrix([list(r) for r in s["matrix"]])
             out = ROOT / s["out"]

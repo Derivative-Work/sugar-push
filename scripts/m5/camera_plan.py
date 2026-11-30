@@ -354,17 +354,58 @@ EDIT_CUTS = {"S3.1/S3.2": {"beat": 58.25, "cued_beat": 61.0,
                                   "shows Lead 2 taking her hand; the accepted span untouched (decisions 76)"}}
 
 
-EDIT_INSERTS = {"S6.9a": {"from": "S6.9", "beat": 199.0, "b": [199.0, 200.0],
-                           "picture": "A door left ajar: shelves of labeled tapes, for one beat",
-                           "why": "decisions 88: S6.9's tapes can't share a frame with the whisper in lane 1; the insert "
-                                  "takes S6.9's last beat, after 'Cancel anytime' (196.99-199.0) ends"}}
+# The inserts (decisions 120, human interventions 44): one beat each, laid over their shot (its own timing unchanged),
+# covering the middle frames the human saw as doubtful. Beats are half-beat boundaries: an integer one-beat window can't
+# cover the frames named (the draft's table)
+EDIT_INSERTS = {
+    "S4.7d": {"from": "S4.7", "beat": 101.5, "b": [101.5, 102.5], "over": True,
+              "picture": "The camcorder in the corner, its red light blinking twice",
+              "needs_what": "the camcorder close, its red light",
+              "staging": {"tally_world": [8.36, 12.73, 1.43], "tally_ball_radius_m": 0.008,
+                          "note": "the ballroom's own camcorder prop; the light blinks twice in the beat (animatic), "
+                                  "no text or label on the body"},
+              "why": "decisions 120: over S4.7's doubtful middle (frames 2033-2046); the undercurrent's red light carried "
+                     "here instead of S4.7a's drawn dot; the animatic does the blink"},
+    "S6.9a": {"from": "S6.9", "beat": 197.5, "b": [197.5, 198.5], "over": True,
+              "picture": "A door left ajar: shelves of labeled tapes, for one beat",
+              "needs_what": "the tapes through the door ajar",
+              "why": "decisions 120: moved from 199-200 over S6.9's doubtful middle (frames 3960-3972); decisions 88: the "
+                     "tapes can't share a frame with the whisper in lane 1"},
+    "S7.2a": {"from": "S7.2", "beat": 205.5, "b": [205.5, 206.5], "over": True,
+              "picture": "A man out of focus at a corner table, writing in a notebook, for one beat",
+              "needs_what": "the man writing in a notebook, out of focus",
+              "staging": {"figure": "fig 0 of assets/figures/figures_m5_crowd.blend (light-skinned man, middle-aged, 1.755 m; "
+                                      "in the perimeter's pool, not 2, 8, 23, 43)",
+                          "seat_chair": "bal_chair_W0_1 at (-9.08, -7.82), his back to the wall, facing the table W0 at "
+                                        "(-8.55, -8.40) (yaw of his facing -0.70 rad)",
+                          "pose": "seated, hips 0.45 m over the perimeter step (z 0.18), feet flat, head bowed about 25 "
+                                  "degrees to the notebook, right hand with a pencil on it, left hand on the page; the pen's "
+                                  "hand moves 1-2 cm at about 2 Hz",
+                          "notebook": "0.21 x 0.15 m, open on the table's near edge at (-8.70, -8.14, 0.955), plain pale "
+                                      "pages, nothing written that can be read",
+                          "focus": "focus at 1.3 m, f/2.8 at 62 mm (he is about 3 m off: a blur circle of about 22 px at 1280), "
+                                   "so he is out of focus and the camera focuses on nothing in particular",
+                          "seated_pose_in_rig": "none in the rig: staged by the animatic; the rig isn't changed"},
+              "why": "decisions 120: over S7.2's doubtful frames from 4120; its undercurrent (the notebook man), staged"},
+    "S11.8a": {"from": "S11.8", "beat": 350.5, "b": [350.5, 351.5], "over": True,
+               "picture": "Folded notes spill from his pocket, all unopened, for one beat",
+               "needs_what": "folded notes spilling from his pocket, unopened",
+               "staging": {"notes": "7 folded notes, each 37 x 52 x 4 mm (a half-sheet folded once, unopened), off-white paper, plain, "
+                                    "nothing printed or written",
+                           "pocket": "lead1's right trouser pocket; its world position per frame is in "
+                                     "renders/m5/cameras/S11.8a/staging.json (hip joint + 7 cm outward + 3 cm forward - 6 cm)",
+                           "motion": "two or three notes stand up in the pocket at frame 7048; one falls at 7050, 7053, 7056, "
+                                     "7059, 7062 (drop 9.8 m/s2 from the pocket, sideways 0.2 m/s outward); they stay folded; "
+                                     "they leave the frame's bottom after about 5 frames"},
+               "why": "decisions 120: over S11.8's doubtful middle (frames 7054-7066); its undercurrent (the notes), staged"}}
 for _k, _e in EDIT_INSERTS.items():
     _src = SEQ["shots"][_e["from"]]
     SEQ["shots"][_k] = dict(_src, b=list(_e["b"]), t=[G.time(_e["b"][0]), G.time(_e["b"][1])], picture=_e["picture"],
-                            overlay="—", needs=[{"check": "note", "what": "the tapes through the door ajar",
+                            overlay="—", needs=[{"check": "note", "what": _e["needs_what"],
                                                   "expect": "covered"}], status=[])
-    EDIT_CUTS[f"{_e['from']}/{_k}"] = {"beat": _e["beat"], "cued_beat": _src["b"][1], "insert": True,
-                                      "why": _e["why"]}
+    if not _e.get("over"):          # a tail insert cuts its shot; one laid over it leaves its shot's timing as it was
+        EDIT_CUTS[f"{_e['from']}/{_k}"] = {"beat": _e["beat"], "cued_beat": _src["b"][1], "insert": True,
+                                          "why": _e["why"]}
 
 
 def shot_beats(sid):
@@ -603,6 +644,13 @@ SPECS = {
                  lm=["backroom_door"],
                  why="lips only (question 18): his mouth at her ear, his eyes above the frame; the back-room door "
                      "ajar on the tapes deep behind, for one beat"),
+    "S4.7d": dict(kind="fixed", loc=[7.789, 12.57, 1.681], target=[8.34, 12.72, 1.42], lens=68, move="static",
+                  framing="insert", follow="none", req={"camcorder": "in"},
+                  exempt="no dancer in frame: the camcorder (decisions 120)",
+                  subject="the camcorder in the corner, its red light blinking twice",
+                  side="the camcorder's front right, raised, +X/+Y corner",
+                  why="decisions 120: the same camcorder as S4.7a's, from its front, close enough for the tally light "
+                      "to read (its 8 mm ball is about 23 px in radius at 1280; Blender rays see it from here)"),
     "S6.9a": dict(kind="fixed", preset="prop_tapes", move="static", framing="insert", follow="none",
                   backroom_door=0.45, req={"tapes": "in"}, lm=["backroom_door"],
                   exempt="no dancer in frame: the back room through the door ajar",
@@ -610,6 +658,12 @@ SPECS = {
                   side="the camcorder's corner (+X/+Y), looking through the back-room door",
                   why="decisions 88: the ballroom's prop_tapes, the one place on the floor that sees the shelves "
                       "through the door's opening"),
+    "S7.2a": dict(kind="fixed", loc=[-6.3, -8.4, 2.3], target=[-8.95, -8.0, 1.1], lens=62, move="static",
+                  framing="insert", follow="none", exempt="no dancer in frame: a staged seated man (decisions 120)",
+                  subject="a man out of focus at a corner table, writing in a notebook", side="the floor's -X/-Y corner",
+                  why="decisions 120: the west corner table W0 from the floor, raised to see over the chairs to the "
+                      "notebook; the figure, the notebook and the focus are the animatic's staging "
+                      "(log/drafts/m5_cameras9.md)"),
     "S7.1": dict(kind="fixed", loc=[0.6, -10.4, 1.9], target=[0.0, -1.2, 4.4], lens=22, move="static",
                  framing="wide", follow="figure", subject="the 'Sponsored' banner unrolling over the floor",
                  side="the entrance end, looking up the slot", lm=["banner"],
@@ -752,6 +806,12 @@ SPECS = {
                   provisional="rig round 34 changes the reel at 348 (decisions 102 Q136): re-run after it",
                   subject="a lead's lips at her ear (the reel to her ear)", side="her front",
                   why="a static close on the reel's held compression, his face toward her right ear"),
+    "S11.8a": dict(kind="fixed", loc=[0.504, -9.881, 3.663], target=[-0.003, -5.058, 0.863], lens=250, move="static",
+                   framing="insert", follow="none", hide="none", exempt="no dancer's face in frame: his hip and pocket "
+                   "(decisions 120)", subject="folded notes spilling from his pocket, all unopened",
+                   side="-Y of lane 1, raised (S11.8's side)", why="decisions 120: his right hip pocket, 20 of 20 frames clear in "
+                   "the raster, no face in frame; a long lens from where the crew's 2 m holds; the notes are staged "
+                   "(log/drafts/m5_cameras9.md)"),
     "S12.1": dict(kind="orbit", track="couple", yside=-1, favour="follow", az=20, dist=3.2, height=1.35, aim_z=1.1,
                   lens=50, move="track", smooth_s=1.2, framing="medium", follow="face", subject="a slow sugar push",
                   side="-Y side of lane 1", why="mid two-shot, her face toward the lens, the clones behind"),
@@ -2184,7 +2244,7 @@ def write_config(results, R, variants):
                         "dark_skinned": sorted(n for n, d in META.items() if d["dark"]),
                         "east_asian": sorted(EAST_ASIAN),
                         "women_who_lead": sorted(n for n, d in META.items() if d["role"] == "lead" and d["woman"])},
-        "pass": 7,
+        "pass": 8,
         "_pass": "second pass (decisions 84): round 28's class (renders/m3/dance) and the solved crowd (round 29); rule 2 "
                  "(a dark-skinned dancer in view; a crowd adult at 20 px or more counts) and the 2 m crew space hard, "
                  "repaired by the script's candidates where the planned camera misses them (repair); the motifs "
@@ -3088,6 +3148,15 @@ def changes_vs_pass1(results):
     return out
 
 
+WHISPER_PLAN = {
+    "S4.7": dict(cand="B", loc=[2.733, -5.566, 4.363], target=[-0.007, -2.522, 1.495], lens=97.4, cleared=[]),
+    "S4.7b": dict(cand="B", loc=[3.771, -0.854, 4.36], target=[0.029, -2.519, 1.492], lens=97.4, cleared=[]),
+    "S6.9": dict(cand="A", loc=[2.941, -6.128, 3.205], target=[0.224, -4.919, 1.557], lens=99.3, cleared=[]),
+    "S7.2": dict(cand="A", loc=[4.198, -6.347, 3.981], target=[0.088, -4.851, 1.557], lens=97.4, cleared=[]),
+    "S11.8": dict(cand="A", loc=[4.122, -6.703, 3.982], target=[0.127, -4.925, 1.558], lens=146.0,
+                  cleared=["clone_follow_E02a", "clone_follow_E03a", "clone_lead_E02a", "clone_lead_E03a"])}
+
+
 def adopt_whispers():
     """The whisper shots take --whisper's best camera where it shows his mouth at her ear with her face reading during
     the words (its words_share over 0); otherwise the planned camera stays and the search is reported."""
@@ -3117,6 +3186,16 @@ def adopt_whispers():
             if sid == "S11.8":
                 SPECS[sid]["provisional"] = None
             took[sid] = b
+    # decisions 120: the cameras the human accepted (human interventions 44), from scratch/m5_whisper_candidates/ (their
+    # positions and lists copied here so the plan doesn't depend on scratch): the last word on these five shots
+    for sid, t in WHISPER_PLAN.items():
+        SPECS[sid] = dict(kind="fixed", loc=list(t["loc"]), target=list(t["target"]), lens=t["lens"], move="static",
+                          framing="close", follow="face", hide="auto_class", hide_also=list(t["cleared"]),
+                          _cleared_crowd=list(t["cleared"]), subject=SPECS[sid]["subject"],
+                          side=f"static, {t['loc'][2]:.1f} m high (candidate {t['cand']})", req={},
+                          why=f"decisions 120, human interventions 44: candidate {t['cand']} of "
+                              f"scratch/m5_whisper_candidates (scripts/m5/whisper_candidates.py; log/drafts/m5_cameras8.md)")
+        SPECS[sid]["provisional"] = None
     return took
 
 

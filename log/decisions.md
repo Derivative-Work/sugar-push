@@ -2786,3 +2786,17 @@ Production log 104.
   - The words keep running over the picture. S4.7b needs none.
 - **S4.7a:** the red light is carried by the S4.7d insert, so the drawn dot of decisions 119 C50 isn't needed there.
 - **Guardrails:** the notebook man is an ordinary adult figure, no writing readable. The notes' paper shows nothing readable.
+
+## 121. 2026-11-29 — The camera plan's eighth pass taken; the inserts on half-beat starts; S11.8's side accepted (agent, from production log 106; for M5)
+
+Production log 106.
+- **Taken:** the five whisper cameras and the four inserts (S4.7d, S6.9a, S7.2a, S11.8a), with the plan at 81 shots and no
+  hard fails.
+- **C55: S11.8 stays on the -Y side.** The cut from S11.8 to S12.1 crosses the slot's line, with the S11.8a insert inside
+  S11.8 and the couple turning through it. The human accepted S11.8's camera; changing it, or moving S12.1-S12.3 to
+  the other side, costs more than it gains. The animatic's cut is watched at the join.
+- **C56: half-beat starts stay,** so each insert covers the frames the human saw as doubtful.
+- **C57: fig 0 stays** as the man with the notebook: adult, light-skinned, from the perimeter's pool.
+- **For the animatic:** the staging of S7.2a (chair, table, pose, notebook, focus) and S11.8a (seven plain folded notes,
+  the pocket's place and the fall's timing) is in the plan's `edit_inserts.<shot>.staging`. The rig is unchanged. The notes'
+  fall is the plan's proposal, to be judged by eye. Nothing on paper is readable.
