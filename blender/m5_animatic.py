@@ -58,7 +58,10 @@ import numpy as np  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 OUT = ROOT / AN["out"]
-CAMS = json.loads((ROOT / "config" / "m5_cameras.json").read_text())
+# the camera plan and its files: a snapshot of a committed pass when the config names one (cameras_snapshot), so a pass
+# running meanwhile can't change a shot under a render; else the live plan
+CAM_ROOT = ROOT / AN["cameras_snapshot"]["dir"] if AN.get("cameras_snapshot") else ROOT
+CAMS = json.loads((CAM_ROOT / "config" / "m5_cameras.json").read_text())
 SHOT_T = json.loads((ROOT / "timing" / "shot_times.json").read_text())["shots"]
 FPS = AN["fps"]
 
@@ -121,7 +124,7 @@ def time_map(sid, C):
         rig = {f: float(f) for f in range(f0, f1 + 1)}
     else:
         f0, f1 = C["frames"]
-        with np.load(ROOT / C["path"]) as Z_:
+        with np.load(CAM_ROOT / C["path"]) as Z_:
             Z = {k: np.array(Z_[k]) for k in Z_.files}     # (read whole at once: the camera plan may rewrite it mid-render)
         fr = [int(x) for x in Z["frames"]]
         cam = {"lens": float(Z["lens"]), "sensor_width": float(Z["sensor_width"]), "npz": Z}
@@ -161,6 +164,7 @@ def time_map(sid, C):
 
 
 CAM_REINDEX = {}
+VARIANT_FL = None          # a montage variant's floor (setup_clones), whose Follow the focus holds
 # this pipeline's running Blender pids (gpu_wait's "mine"): in scratch/, not renders/, so scripts/manifest.sh never hashes a
 # file that vanishes as a shot ends (decisions 109); the old renders/m5/animatic/logs/pids/ is still read while emptying
 PID_DIR = ROOT / "scratch" / "m5_animatic" / "pids"
@@ -604,6 +608,40 @@ def stage_props(sid, PR, rows, BR, fl):
                 txt.hide_render = drop < Bn["text_above_hem_m"] + Bn["text_h_m"] + 0.1
                 txt.keyframe_insert("hide_render", frame=f)
         out["banner"] = {"frames": [fa, fb], "to": Bn.get("to", 1.0), "text": Bn.get("text"), "drop_m": bp["drop"]}
+        # (the cloth's faint emission, unregistered, stayed lit through the blackout: put in the hall's group so the light
+        # states dim it, and set for the state now; in the cut lights a lit panel over a dark floor)
+        mult = BR.CFG["states"][BR.STATE["state"]].get("hall", 1.0)
+        dim = 0
+        for m_ in bpy.data.materials:
+            if m_.name.endswith("banner_cloth") and m_.use_nodes:
+                bs_ = m_.node_tree.nodes.get("Principled BSDF")
+                sk_ = bs_.inputs["Emission Strength"] if bs_ is not None else None
+                if sk_ is not None and not any(e_[0] == sk_ for e_ in BR.K.REG["emit"]):
+                    base = float(sk_.default_value)               # (the kit's faint cloth emission, 0.05: not registered itself)
+                    BR.K.REG["emit"].append((sk_, "hall", base))
+                    sk_.default_value = base * mult
+                    dim += 1
+        out["banner"]["emission_grouped_to_hall"] = {"sockets": dim, "state": BR.STATE["state"], "hall": mult}
+    LM = PR.get("light_mult")
+    if LM:
+        # (S6.9a, decisions 110: the back room lit so the tapes read through the door's gap)
+        hit = {}
+        for o in bpy.data.objects:
+            if o.type == "LIGHT" and o.library is None:
+                for k, m in LM.items():
+                    if k in o.name:
+                        o.data.energy *= m
+                        hit[o.name] = round(o.data.energy, 2)
+        out["light_mult"] = {"mult": LM, "lights": hit}
+    for i, AL in enumerate(PR.get("add_area", [])):
+        ld = bpy.data.lights.new(f"m5a_area_{i}", "AREA")
+        ld.energy, ld.size = AL["w"], AL["size_m"]
+        ld.color = tuple(AL.get("rgb", (1.0, 1.0, 1.0)))
+        lo = bpy.data.objects.new(f"m5a_area_{i}", ld)
+        lo.location = Vector(AL["loc"])
+        lo.rotation_euler = (Vector(AL["target"]) - Vector(AL["loc"])).to_track_quat("-Z", "Y").to_euler()
+        bpy.context.scene.collection.objects.link(lo)
+        out.setdefault("add_area", []).append(AL)
     U = PR.get("underlight")
     if U:
         rig = fl.dancers[U["who"]].rig
@@ -757,6 +795,9 @@ def setup_clones(sid, C, log, BR, STG):
         vf = DCL.CloneFloor(cfg, b0, CLc["montage"]["b"][1] + 0.25)
         DCL.VARIANT = None
         vf.solve(checks=False, contacts=True)
+        # (the variant's own floor: the focus is on its Follow, not D's hidden main couple, which sits at D's lane 1)
+        global VARIANT_FL
+        VARIANT_FL = vf
         off = vinfo["her_offset_m"]
         for nm in (vinfo["lead"], F["name"]):
             vf.dancers[nm].rig.location = (off[0], off[1], 0.0)
@@ -854,7 +895,7 @@ def slot_line(sid, C, W, rows, cam, BR):
     SL = AN["slot_line"]
     WL = json.loads((ROOT / "config" / "world.json").read_text())["class_line"]
     mc = C.get("main_couple") or ["follow3", "lead2"]
-    span = "clones" if W.get("kind") == "clones" else (win_of_joints(rows))
+    span = (("final" if W.get("clone_rig") else "clones") if W.get("kind") == "clones" else win_of_joints(rows))   # (solve D: final)
     Z = np.load(ROOT / "renders" / "m3" / "dance" / span / "joints.npz")
     fr = [int(x) for x in Z["frames"]]
     want = [min(max(int(round(r[1])), fr[0]), fr[-1]) for r in rows]
@@ -1174,8 +1215,9 @@ def do_shot(a):
            "scene_time": [round(t_lo, 3), round(t_hi, 3)], "framing": C.get("framing")}
     # (what the camera was, for a later re-check against a new plan: the camera file's hash and the rig pin)
     import hashlib
-    cp_ = ROOT / C["path"] if C.get("path") and not paper and not OV else None
-    log["camera_file"] = {"path": C.get("path"), "sha256_16": hashlib.sha256(cp_.read_bytes()).hexdigest()[:16]} if cp_ and cp_.exists() else None
+    cp_ = CAM_ROOT / C["path"] if C.get("path") and not paper and not OV else None
+    log["camera_file"] = ({"path": C.get("path"), "sha256_16": hashlib.sha256(cp_.read_bytes()).hexdigest()[:16],
+                           "from": str(CAM_ROOT.relative_to(ROOT)) if CAM_ROOT != ROOT else "live"} if cp_ and cp_.exists() else None)
     log["rig_pin"] = AN["rig_pin"]["commit"]
     pid_dir = PID_DIR
     pid_dir.mkdir(parents=True, exist_ok=True)
@@ -1477,6 +1519,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         nm = mc[0] if rule == "follow" else mc[1]
         if SCENE_FL is not None and nm in SCENE_FL.dancers:
             focus_rig = SCENE_FL.dancers[nm].rig          # (the door scene's Follow is hers in these shots)
+        elif VARIANT_FL is not None and nm in VARIANT_FL.dancers:
+            focus_rig = VARIANT_FL.dancers[nm].rig        # (a montage variant's Follow)
         elif nm in fl.dancers and nm not in class_hidden:
             focus_rig = fl.dancers[nm].rig
     aim = None
@@ -1489,7 +1533,12 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         log["slot_line"] = slot_line(sid, C, W, rows, cam, BR)
     # ---- the picture's own staged props (config props)
     UL = None
-    PR_ = AN.get("props", {}).get(sid)
+    PR_ = dict(AN.get("props", {}).get(sid) or {})
+    BD = AN.get("banner_down")
+    if BD and not PR_.get("banner") and rows[0][0] >= BD["from_frame"]:
+        # (decisions 110, A24: the banner stays down from S7.1 to the end: fully unrolled before the shot's first frame)
+        t_first = int(math.floor(min(r[1] for r in rows)))
+        PR_["banner"] = dict(BD["banner"], frames=[t_first - 3, t_first - 2])
     if PR_:
         log["props_staged"], UL = stage_props(sid, PR_, rows, BR, fl)
     # ---- the checks' scene facts
@@ -1593,6 +1642,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         # the checks at a few frames: the camera against the plan, the dark-skinned dancers in frame
         if f in check_at or a.test:
             check_frame(f, frozen)
+            log["focus"].setdefault("dist_m", {})[str(f)] = round(float(cd.dof.focus_distance), 3)
     log["render"] = {"rendered": rendered, "copied": copied, "s_per_frame": per_frame,
                      "mean_s": round(float(np.mean(per_frame)), 2) if per_frame else None,
                      "total_s": round(float(np.sum(per_frame)), 1)}
@@ -1707,7 +1757,8 @@ def do_windowcheck(a):
     No render. -> renders/m5/animatic/windowcheck_<slice>.json"""
     import ballroom as BR
     S = AN["slices"][a.slice]
-    shots = [x for x in (a.shots.split(",") if a.shots else S["shots"]) if not (AN["placeholders"].get(x) or {}).get("card")]
+    shots = [x for x in (a.shots.split(",") if a.shots else S["shots"])
+             if not ((AN["placeholders"].get(x) or {}).get("card") or (AN["placeholders"].get(x) or {}).get("kit"))]
     size = tuple(AN["size"])
     out = {}
     built = None

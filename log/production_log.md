@@ -22547,3 +22547,174 @@ installed: it only adds files.
     until round 38 passes;
   - the leaving couple (224), to be extended in round 38;
   - the review renderer (225).
+
+## 100. 2026-11-29 — M5: the animatic's slice 4 (S10.1–S12.4: the bridge from the M3 kit, the final chorus and montage on round 35's solve D, the end card), the banner down to the end in slice 3, and S6.9a's back room lit (built by a subagent, reviewed by the agent; decisions 110, 113; Blender 5.2.5, Eevee, Remotion)
+
+Agent draft, 2026-11-29, after decisions 113 (rig round 35 3d23d4b taken; rounds 36–37 the grip, 38 in flight; camera pass
+6 in flight). Nothing is committed and nothing is generated. The grip's re-renders (A27, decisions 110) wait for rounds
+38–39, and S4.7, S8.2, S5.2–S5.6 and S11.8 wait for camera pass 6.
+
+### The pin and a frozen copy of the cameras
+
+- **`rig_pin.commit` 3d23d4b** (round 35: the whip at 348, solve D re-solved). Between d8c808d and 3d23d4b only
+  `dance_clones.py`, `dance_scenes.py` and `clone_rig_D.json` changed. Every rig export on disk hashes as 3d23d4b's
+  manifest has it; the one new file is the door scene's `leavers.npz`, not wired yet (decisions 113).
+  - The working copies of `dance.py`, `dance_body.py` and `scenes_rig.json` differ from the pin (rounds 36–38). They
+    aren't read.
+- **Camera pass 5, copied whole** (`config/m5_animatic.json` `cameras_snapshot`): ff643d1's `config/m5_cameras.json` and
+  every `renders/m5/cameras/<shot>/` camera.npz, hidden.json and framing.json (231 files, every one equal to 388a6a9's
+  manifest) are in `scratch/m5_animatic/cameras_pass5/`.
+  - The renderer and the driver read the plan and the camera files from there, so camera pass 6, running meanwhile,
+    can't change a shot under a render.
+  - Each record keeps the plan's path and the hash rendered on, plus `"from": "scratch/m5_animatic/cameras_pass5"`.
+    `check` compares the hash with the live plan's file, so pass 6's changes show up as STALE when it lands.
+- **The pid files** stay in `scratch/m5_animatic/pids/`.
+
+### Slice 4: S10.1–S12.4 (frames 5782–7967, 21 shots)
+
+`config/m5_animatic.json` `slices.slice4`; out `renders/m5/animatic/m5_animatic_slice4.mp4`, sheet
+`review/m5_animatic_slice4.jpg`.
+
+- **The bridge, S10.1–S10.5, is the M3 kit's own vector world** (`placeholders.<shot>.kit`). The kit's Bridge compositions
+  are rendered as the shots' pictures by a new `scripts/m5/animatic.py kit` and `remotion/kit_render.mjs` (opaque H.264
+  at the animatic's size, the frames written on the song's frame numbers, a `shot.json` record of status "kit"). Each
+  carries its own caption (S10.3's "Sitting out: France's civil service, off US meeting apps by 2027") and S10.5's taps,
+  as the kit made them. No year stamp, as the kit's per-shot years have none.
+  - **S10.6** ("a generated hand reaches into the clean frame, palm up") isn't in the kit: a PLACEHOLDER card.
+- **S12.4, the end card,** is the kit's EndCard composition. Its reading-time length is set to the shot's 12 s here
+  (M7 sets it). The draft's audio ends at 255.24 s, 1.6 s into it, and the rest is silent.
+- **S11–S12.3 on solve D (round 35),** the `final` window of kind clones with `clone_rig` D:
+  - the main couple placed, the clone couple instanced on every slot, the final freeze from 365;
+  - the hall's own people as clones (decisions 97 A13), the banner down (A24), the 2026 hall lit;
+  - solve D against `renders/m3/clones_solve_D/joints_solved.npz`: **0.0 m** for all five (Lead 1, the Follow, the clone
+    lead, the clone follow, the instructor) in every shot.
+- **The montage (S11.1, S11.2, S11.3, S11.6a)** renders D's picture and, beside it, a variant job per montage.json cut over
+  just the frames it shows. The edit takes each frame from the variant its beat falls in.
+  - Each variant's clone plan was rebuilt on round 35's code, a cache miss of about 14 minutes each: round 35 changed the
+    plan's key.
+  - Against `renders/m3/clones_solve_D_k<k>/joints_solved.npz` (round 31's exports, which round 35 left as they were):
+    0.0 m, all five dancers of each variant.
+  - **Two faults, found by looking at the cut, fixed and re-rendered:**
+    - **The focus was on the wrong Follow.** In a variant the camera follows the variant floor's couple, but the focus
+      held D's hidden main couple, at lane 1. Where that couple was far from the camera the picture was soft (S11.6a's k2,
+      0.92 m focus against a couple at 2.6 m). Each variant now focuses its own Follow: the records' focus distances are
+      2.5-2.7 m at the frames checked.
+    - **The picture changed a frame before the camera.** The edit read each frame's beat at the frame's middle. The plan's
+      montage_slot reads it at the frame's start, and the plan's camera.npz cuts one frame later than the edit's switch
+      at S11.1, S11.2 and S11.3. The edit now reads the start, so picture and camera change together. Two shots would open on a
+      one-frame remnant of the slot before (S11.3 on k4's couple, S11.6a on D's own picture with Lead 1 hidden, so
+      the Follow reaches for nobody): there the edit shows the next frame's picture (a one-frame hold of the opening
+      slot).
+  - The jobs: S11.1 k0 6270–6310, k6 6311–6350; S11.2 k5 6351–6391, k4 6392–6430; S11.3 k4 6431 (held, not shown),
+    k3 6432–6511; S11.6a k2 6755–6794, k6 6795–6814. Their superseded records are in
+    `archive/m5_animatic_superseded/S11.*_focus_on_D` and `_middle_beat_cut`.
+- **S11.4's slot line** is on lane 1 under the main couple (the line moved with it by solve D's place.json), both ends and
+  the centre in frame. The slot line reads solve D's own export (`renders/m3/dance/final`) now, not the clone floor's.
+- **S11.7's clock spins:** twelve hours over the shot's 3.3 s (the undercurrent; config `clock`).
+- **S11.5 and S11.6 are paper**, rendered from stand-in cameras with what the hall has:
+  - S11.5: the plan's stand-in on the exit door. PLACEHOLDER: the corridor that wasn't there.
+  - S11.6: the coat on its rack, thick with the 2026 dust. The plan's stand-in was aimed at the rack's old place, so it's
+    re-aimed at the coat where A20 moved it. PLACEHOLDER: the close.
+- **S11.8 is PROVISIONAL:** pass 5's whisper camera on round 35's whip. Camera pass 6 re-searches it. At the test frame,
+  7050, a near shape fills the 236 mm close, so the shot doesn't read yet.
+- **The burn-in's PLACEHOLDER lines** mark the staged artifacts: S11.3's lead mid-drift, S12.2a's face changing on every
+  beat, S12.3's fused hands.
+- **The overlays** (`cue_layers`, the kit's Root): the counts with their beat pips S11.1–S11.3, the year stamp 2026 from
+  S11.1 to S12.3, and the final "Rotate." on the freeze (S12.3, at its mark).
+
+### A24: the banner down to the end
+
+- **Config `banner_down`:** every shot from S7.2's first frame (4084) has the banner fully unrolled, with its word.
+- **Where it shows:** the cloth (9 × 7 points) was projected through every later shot's camera and then looked for in the
+  renders.
+  - It's in frame in S8.1, S8.2, S8.3a (a sliver at the right edge), S9.1 (through a window, from the street), S9.2, S9.5
+    and S9.7 (dim in the cut lights).
+  - It's out of frame in S7.2–S7.6, S8.3, S8.4, S9.6, S9.8 and S9.9.
+  - So slice 2 has no re-render for it, and slice 3 re-renders seven shots, their old records in
+    `archive/m5_animatic_superseded/<shot>_before_decisions110/`.
+  - **In the cut lights the cloth stayed bright:** its faint emission (0.05, which the hall's build doesn't register with a
+    light group) glowed as a lit panel over the dark floor in S9.5 and S9.7. The animatic now registers it with the hall's
+    group, so the light states dim it. S9.5 goes dark at the freeze with the rest, and S9.7 is dark. Both re-rendered
+    (old records in `archive/m5_animatic_superseded/S9.5_banner_bright/` and `S9.7_banner_bright/`).
+- **In slice 4** it shows in the wides (S11.7, S11.7a among them).
+
+### S6.9a: the back room lit
+
+- **Config `props.S6.9a`:** the back room's tube light ×5 (`light_mult`) and a 260 W cold area fill from just inside the
+  door onto the back wall's shelves (`add_area`).
+- **Tests:** at ×3 and 80 W the shelves stayed dim through the gap. At ×6 and 400 W the label rows and the tapes between
+  them read, but the back wall clipped white. The final takes ×5 and 260 W.
+- **Re-rendered** (20 frames); the old record is archived.
+
+### Checks (slice 4, and slices 2 and 3 after the re-renders)
+
+- **The clone floor against solve D:** 0.0 m for all five in every slice 4 shot and every montage variant (its own lead,
+  the Follow, Lead 1, the variant's other follow, the instructor).
+- **Slice 4:** nothing FAIL. The window across the street is seen in S12.3 only, in 29 of 29 frames, lit. No banned figure
+  appears, and the overlays are on their marks (0–2 frames).
+- **STALE (camera pass 6 has written new files, not yet landed), at 20:57:**
+  - slice 1: S1.3, S4.7, S4.7b;
+  - slice 2: S5.3, S5.4, S6.9, S7.2;
+  - slice 3: S8.2;
+  - slice 4: S11.2, S11.3, S11.4, S11.6a, S11.8, S12.1, S12.2, S12.2a.
+  These shots were rendered on pass 5 (the snapshot), as asked. They show up as STALE because pass 6's files on disk have
+  changed under them. They re-render when the pass lands, with the grip's re-renders.
+- **Slice 3's banner re-renders and S6.9a** are on 3d23d4b and pass 5. Slice 3 is re-cut, slice 2 re-cut with S6.9a,
+  and the other shots are as before.
+
+### The machine
+
+- **Processes:** at most 3 animatic Blenders. The tests ran in parallel queues of one shot each, and the variants in a
+  pool of three.
+- **GPU and CPU:** rig round 38's solves ran on the CPU throughout (up to ten Blender processes, a load of 15), and my
+  renders waited for the GPU where the rule says.
+- **The montage variants took 13–21 minutes each** on the first pass (the plan cache misses). The re-renders after the two
+  fixes took 1–2 minutes each on the cached plans.
+- **A slip:** an earlier `pkill -f` on a running tester killed my own shell (its command line matched the pattern). No
+  render was lost.
+- **Disk:** 135 GB free at 20:57 (the figure was 65 GB at the start).
+
+### Open
+
+- **A28. S11.8:** pass 5's 236 mm camera misses the couple at the test frame (7050), a near shape filling the close. Pass
+  6 re-searches it, so nothing to decide now; noted so it isn't judged in this cut.
+- **A29. S10.6** ("a generated hand reaches into the clean frame, palm up") isn't in the kit. A card in this cut, or should
+  the kit get a composition for it (the Bridge component has the clean frame)?
+- **A30. S11.5 and S11.6 are still paper.** With the props settled (A20), should the next camera pass compute them (the
+  exit door; her coat on its rack), or do they stay stand-ins until the corridor and the coat's acting exist?
+- **A31. S12.4's length.** The end card runs 12 s here, as the shot's frames, against the kit's reading time (the kit's own
+  is set at M7). The draft's audio ends 1.6 s into it, so the last 10.4 s are silent. Right for this cut?
+- **A32. The banner in S8.3a** is only a sliver of cloth at the right edge of the frame, and it's the word that reads
+  nowhere there. Fine, or should S8.3a's camera keep it out?
+- **A33. The first frame of S11.3 and S11.6a:** the plan's camera at that one frame still belongs to the slot before (a
+  hair before the cut beat). The edit holds the opening slot's picture there. Should the camera plan start those two
+  shots on their own slot instead (a one-frame shift in its spec)?
+
+#### Lead agent's review
+
+- **Looked at:** the sheet `review/m5_animatic_slice4.jpg` and 12 frames from the mp4 (17.0 to 47.5 s).
+  - **S11.1–S11.6a:** the hall's clones fill the floor behind the main couple. The count captions ("2", "PUSH on 4",
+    "5") and the 2026 stamp are in place.
+  - **S11.4,** from overhead, shows the couple in the teal slot line.
+  - **S11.7** shows the hall with the banner down and "Sponsored" on the screen.
+  - **S11.8** doesn't read (marked PROVISIONAL), as the draft has it.
+  - **S12.3's** freeze holds.
+- **Checked:** `renders/m5/animatic/checks_slice4.md`.
+  - No FAIL. Every shot's camera is within 4e-7 of the plan's.
+  - The eight STALE shots are from camera pass 6's new files, not the rig.
+  - The dark-skinned column is exempt on the clone floors (decisions 67: "except where everyone but the Follow is a
+    clone").
+- **One file is gone:** `renders/m5/animatic/S11.1/variant_k0/shot_provisional.json`, a test record that the final
+  record replaced. It's out of the manifest with this commit.
+- **Questions A28–A33** (decisions 114):
+  - **A28:** noted.
+  - **A29:** a card for now. The generated hand is made with route (b) when S10.6 comes up, over the kit's clean frame.
+  - **A30:** pass 6 computes S11.6's camera on the coat where A20 moved it. S11.5 keeps its stand-in until the corridor
+    is made (it's a generated artifact).
+  - **A31:** right for this cut. The end card's length and its silence are M7's.
+  - **A32:** fine. A sliver of cloth at S8.3a's edge doesn't read as anything.
+  - **A33:** yes. Camera pass 6 starts S11.3 and S11.6a on their own slot, and the edit's one-frame hold goes when it
+    lands.
+- **The camera snapshot** (`cameras_snapshot` in `config/m5_animatic.json`) goes when pass 6 is taken. The driver then
+  reads the plan directly again.
+- **Taken** as slice 4 of the animatic on rig 3d23d4b. The re-renders wait for the grip (rounds 38–39) and pass 6.

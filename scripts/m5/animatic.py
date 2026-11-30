@@ -29,7 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 A = json.loads((ROOT / "config/m5_animatic.json").read_text())
-CAMS = json.loads((ROOT / "config/m5_cameras.json").read_text())
+CAM_ROOT = ROOT / A["cameras_snapshot"]["dir"] if A.get("cameras_snapshot") else ROOT     # (as blender/m5_animatic.py)
+CAMS = json.loads((CAM_ROOT / "config/m5_cameras.json").read_text())
 SHOTS = json.loads((ROOT / "timing/shot_times.json").read_text())
 TMAP = json.loads((ROOT / "timing/timing_map.json").read_text())
 OUT = ROOT / A["out"]
@@ -163,8 +164,46 @@ def cmd_poses(a):
     print("failed:", bad or "none")
 
 
+def cmd_kit(a):
+    """The slice's shots that are the M3 overlay kit's own compositions (config placeholders <shot>.kit: the bridge's vector
+    world, the end card): rendered by remotion/kit_render.mjs at the animatic's size, the frames written on the song's frame
+    numbers into <shot>/frames/ (the composition's last frame held if it is shorter than the shot), and a shot.json record."""
+    from PIL import Image
+    for s in slice_shots(a.slice, a.shots):
+        K = A["placeholders"].get(s, {}).get("kit")
+        if not K:
+            continue
+        f0, f1 = shot_range(s)
+        sd = OUT / s
+        (sd / "frames").mkdir(parents=True, exist_ok=True)
+        mp4 = sd / "kit.mp4"
+        t0 = time.time()
+        r = subprocess.run(["nice", "-n", "10", "node", "remotion/kit_render.mjs", K["composition"], str(mp4), str(A["size"][0] / W1),
+                            json.dumps(K.get("props", {}))], cwd=ROOT, capture_output=True, text=True)
+        (LOGS / f"kit_{s}.log").write_text(r.stdout + r.stderr)
+        if r.returncode:
+            print(f"{s}: kit render failed, see {LOGS / f'kit_{s}.log'}")
+            continue
+        tmp = sd / "kit_frames"
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        tmp.mkdir()
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), str(tmp / "%05d.png")], check=True)
+        got = sorted(tmp.glob("*.png"))
+        for i, f in enumerate(range(f0, f1 + 1)):
+            src = got[min(i, len(got) - 1)]
+            Image.open(src).convert("RGB").save(sd / "frames" / f"{f:04d}.png")
+        shutil.rmtree(tmp)
+        rec = {"shot": s, "status": "kit", "kit": K["composition"], "props": K.get("props", {}), "frames": [f0, f1],
+               "year": CAMS["shots"][s]["year"], "composition_frames": len(got), "held_last": max(0, (f1 - f0 + 1) - len(got)),
+               "render": {"rendered": f1 - f0 + 1, "copied": 0, "mean_s": round((time.time() - t0) / (f1 - f0 + 1), 3)},
+               "crowd": {"dressed": [], "culled": []}, "wall_s": round(time.time() - t0, 1)}
+        (sd / "shot.json").write_text(json.dumps(rec, indent=1))
+        print(f"{s}: {K['composition']} {len(got)} f -> frames {f0}-{f1} in {time.time() - t0:.0f} s")
+
+
 def cmd_render(a):
-    shots = [s for s in slice_shots(a.slice, a.shots) if not A["placeholders"].get(s, {}).get("card")]
+    shots = [s for s in slice_shots(a.slice, a.shots) if not (A["placeholders"].get(s, {}).get("card") or A["placeholders"].get(s, {}).get("kit"))]
     jobs = []
     for s in shots:
         argv = ["--what", "shot", "--shot", s]
@@ -219,7 +258,7 @@ def project(M, lens, sw, P, size=(W1, H1)):
 
 def cam_npz(sid):
     import numpy as np
-    return np.load(ROOT / CAMS["shots"][sid]["path"])
+    return np.load(CAM_ROOT / CAMS["shots"][sid]["path"])
 
 
 def pause_info():
@@ -443,6 +482,14 @@ def cue_layers(name):
     if "S7.3" in want:
         layers.append(L("LowerThird", "S7.3", {"text": "Partner 4: efficiency", "at": mark("S7.3")}))
         layers.append(L("Stat", "S7.3", {"text": "7 in 10", "at": mark("S7.3")}))
+    # slice 4 (the kit's Root: the counts with their beat pips S11.1-S11.3, the final "Rotate." on the freeze S12.3; the
+    # bridge's caption and taps and the end card are in their own kit compositions, the shots' pictures)
+    for s in ("S11.1", "S11.2", "S11.3"):
+        if s in want:
+            c = CUE["counts"][s]
+            layers.append(L("Counts", s, dict({"tokens": c["tokens"]}, **({"pips": c["pips"]} if c.get("pips") else {}))))
+    if "S12.3" in want:
+        layers.append(L("Rotate", "S12.3", {"variant": "final", "at": mark("S12.3")}))
     # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
 
     if "S8.3" in want:
@@ -482,7 +529,10 @@ def montage_source(f):
     if not mp.exists():
         return None
     M = json.loads(mp.read_text())
-    b = beat_at((f + 0.5) / FPS)          # (the frame's middle: a cut on a shot's cut beat starts with the shot, not a frame early)
+    # (the frame's start, as scripts/m5/camera_plan.py's montage_slot reads it: its camera.npz cuts where this says, so the
+    # picture and the camera change on the same frame. Read at the frame's middle, as it was until slice 4, the picture
+    # changed a frame before the camera in S11.1, S11.2 and S11.3)
+    b = beat_at(f / FPS)
     for c in M.get("cuts", []):
         if "b_end" in c and c["b"] <= b < c["b_end"]:
             return None if c["to"] == "D" else int(c["to"][1:])
@@ -493,6 +543,8 @@ def montage_jobs(s):
     """The variant renders a shot needs: {k: (first frame, last frame)} over the frames its picture is variant k."""
     f0, f1 = shot_range(s)
     need = {}
+    if not (CAMS["shots"][s].get("camera") or {}).get("montage"):
+        return need                  # (as the camera plan: the variants are the montage shots' own; every other shot is solve D)
     for f in range(f0, f1 + 1):
         k = montage_source(f)
         if k is not None:
@@ -555,6 +607,8 @@ def label_text(s):
     if pv:
         ph = f"{ph}  |  {pv}" if ph else pv
     t = f"{s}  beats {b[0]:g}-{b[1]:g}  {C['year']}"
+    if A["placeholders"].get(s, {}).get("kit"):
+        t += "  the M3 kit's composition"
     if s in A.get("camera_override", {}):
         t += "  stand-in camera (decisions 93 C29)"
     return t, ph
@@ -605,9 +659,13 @@ def cmd_edit(a):
             if f < blk:
                 im = Image.new("RGB", tuple(A["size"]), (20, 20, 22) if card else (0, 0, 0))  # S1.1's black; a card's grey
             else:
-                k_ = montage_source(f) if MONTAGE_SHOTS.get(s) else None
+                k_, f_ = (montage_source(f), f) if MONTAGE_SHOTS.get(s) else (None, f)
+                if MONTAGE_SHOTS.get(s) and f == f0 and f < f1 and montage_source(f) != montage_source(f + 1):
+                    # (a one-frame remnant of the last slot at the shot's first frame, a hair before the cut beat: at S11.3
+                    # the k4 couple again, at S11.6a D's own picture with its lead hidden: the shot opens on its first slot)
+                    k_, f_ = montage_source(f + 1), f + 1
                 src_ = (OUT / s / f"variant_k{k_}" / "frames") if k_ is not None else fd
-                im = Image.open(src_ / f"{f:04d}.png").convert("RGB")
+                im = Image.open(src_ / f"{f_:04d}.png").convert("RGB")
             if s == A["tape"]["pause"]["shot"] and frozen.get(f):
                 im = vhs(im, 1.0, rng, V, i, base)
             elif s == A["tape"]["slowed"]["shot"] and i < V["settle_frames"]:
@@ -710,7 +768,8 @@ def cmd_sheet(a):
             sheet.paste(Image.open(p).convert("RGB").resize((tw, th)), (x, y + pad))
         d = ImageDraw.Draw(sheet)
         b = beats_of(s)
-        ph = " PLACEHOLDER" if s in A["placeholders"] else ""
+        PHs = A["placeholders"].get(s, {})
+        ph = " PLACEHOLDER" if PHs.get("label") else (" KIT" if PHs.get("kit") else "")
         d.text((x + 6, y + 8), f"{s}  beats {b[0]:g}-{b[1]:g}  {CAMS['shots'][s]['year']}  f{fm}{ph}", font=font, fill=(235, 235, 235))
     out = ROOT / S["sheet"]
     sheet.save(out, quality=88)
@@ -760,6 +819,12 @@ def cmd_check(a):
         r = {"shot": s, "frames": f"{f0}-{f1}", "status": C["status"]}
         if A["placeholders"].get(s, {}).get("card"):
             r["state"] = "a card: " + A["placeholders"][s]["label"]
+            rows.append(r)
+            continue
+        if A["placeholders"].get(s, {}).get("kit"):
+            kj = OUT / s / "shot.json"
+            r["state"] = (f"the M3 kit's {A['placeholders'][s]['kit']['composition']} (its vector world; no hall, no dancers)"
+                          + ("" if kj.exists() else ": NOT RENDERED"))
             rows.append(r)
             continue
         if not sj_p.exists():
@@ -918,7 +983,7 @@ def cmd_check(a):
     for s in S["shots"]:
         q = OUT / s / "shot.json"
         if q.exists():
-            for fr, t, _ in json.loads(q.read_text())["time_map"]:
+            for fr, t, _ in json.loads(q.read_text()).get("time_map", []):       # (a kit shot has none)
                 tm[fr] = (t, s)
     for l_ in lay["layers"]:
         if l_["kind"] != "Counts":

@@ -1,0 +1,632 @@
+{
+ "shot": "S11.1",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  6270,
+  6350
+ ],
+ "window": "final",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  6270.0,
+  6350.0
+ ],
+ "framing": "medium",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "clones": {
+  "span": [
+   304,
+   365.25
+  ],
+  "solve_frames": [
+   6108,
+   7347
+  ],
+  "freeze_frame": 7343,
+  "vs_rig_solve_m": {
+   "lead1": 0.380001,
+   "follow3": 0.0,
+   "clone_lead": 0.380016,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.2859,
+   -0.0013
+  ],
+  "dressed": [
+   "clone_lead",
+   "clone_follow",
+   "instructor",
+   "lead1 (own look)",
+   "variant:follow2",
+   "variant:instructor",
+   "variant:lead1 (own look)"
+  ],
+  "instances": 108,
+  "hidden_slots": [
+   "lead5",
+   "follow0",
+   "clone_lead_W00a",
+   "clone_follow_W00a",
+   "clone_lead_W01a",
+   "clone_follow_W01a",
+   "clone_lead_W02a",
+   "clone_follow_W02a",
+   "clone_lead_W09a",
+   "clone_follow_W09a",
+   "clone_lead_W10a",
+   "clone_follow_W10a",
+   "clone_lead_C0",
+   "clone_follow_C0",
+   "clone_lead_C1",
+   "clone_follow_C1"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 65.0,
+  "variant": {
+   "variant": 0,
+   "lead": "lead0",
+   "vs_rig_solve_m": {
+    "lead0": 0.0,
+    "follow3": 0.0,
+    "lead1": 0.0,
+    "follow2": 0.0,
+    "instructor": 0.0
+   },
+   "her_offset_m": [
+    0.276,
+    -0.0013
+   ]
+  }
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 20,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 1240,
+  "max_abs_m": 0.380016
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 6,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "clone_follow3_rig",
+  "aim": null
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.7,
+  "class": 65.0,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 1,
+  "copied": 0,
+  "s_per_frame": [
+   4.55
+  ],
+  "mean_s": 4.55,
+  "total_s": 4.5
+ },
+ "camera_check": {},
+ "dark_in_frame": {},
+ "window_across": {},
+ "time_map": [
+  [
+   6270,
+   6270.0,
+   false
+  ],
+  [
+   6271,
+   6271.0,
+   false
+  ],
+  [
+   6272,
+   6272.0,
+   false
+  ],
+  [
+   6273,
+   6273.0,
+   false
+  ],
+  [
+   6274,
+   6274.0,
+   false
+  ],
+  [
+   6275,
+   6275.0,
+   false
+  ],
+  [
+   6276,
+   6276.0,
+   false
+  ],
+  [
+   6277,
+   6277.0,
+   false
+  ],
+  [
+   6278,
+   6278.0,
+   false
+  ],
+  [
+   6279,
+   6279.0,
+   false
+  ],
+  [
+   6280,
+   6280.0,
+   false
+  ],
+  [
+   6281,
+   6281.0,
+   false
+  ],
+  [
+   6282,
+   6282.0,
+   false
+  ],
+  [
+   6283,
+   6283.0,
+   false
+  ],
+  [
+   6284,
+   6284.0,
+   false
+  ],
+  [
+   6285,
+   6285.0,
+   false
+  ],
+  [
+   6286,
+   6286.0,
+   false
+  ],
+  [
+   6287,
+   6287.0,
+   false
+  ],
+  [
+   6288,
+   6288.0,
+   false
+  ],
+  [
+   6289,
+   6289.0,
+   false
+  ],
+  [
+   6290,
+   6290.0,
+   false
+  ],
+  [
+   6291,
+   6291.0,
+   false
+  ],
+  [
+   6292,
+   6292.0,
+   false
+  ],
+  [
+   6293,
+   6293.0,
+   false
+  ],
+  [
+   6294,
+   6294.0,
+   false
+  ],
+  [
+   6295,
+   6295.0,
+   false
+  ],
+  [
+   6296,
+   6296.0,
+   false
+  ],
+  [
+   6297,
+   6297.0,
+   false
+  ],
+  [
+   6298,
+   6298.0,
+   false
+  ],
+  [
+   6299,
+   6299.0,
+   false
+  ],
+  [
+   6300,
+   6300.0,
+   false
+  ],
+  [
+   6301,
+   6301.0,
+   false
+  ],
+  [
+   6302,
+   6302.0,
+   false
+  ],
+  [
+   6303,
+   6303.0,
+   false
+  ],
+  [
+   6304,
+   6304.0,
+   false
+  ],
+  [
+   6305,
+   6305.0,
+   false
+  ],
+  [
+   6306,
+   6306.0,
+   false
+  ],
+  [
+   6307,
+   6307.0,
+   false
+  ],
+  [
+   6308,
+   6308.0,
+   false
+  ],
+  [
+   6309,
+   6309.0,
+   false
+  ],
+  [
+   6310,
+   6310.0,
+   false
+  ],
+  [
+   6311,
+   6311.0,
+   false
+  ],
+  [
+   6312,
+   6312.0,
+   false
+  ],
+  [
+   6313,
+   6313.0,
+   false
+  ],
+  [
+   6314,
+   6314.0,
+   false
+  ],
+  [
+   6315,
+   6315.0,
+   false
+  ],
+  [
+   6316,
+   6316.0,
+   false
+  ],
+  [
+   6317,
+   6317.0,
+   false
+  ],
+  [
+   6318,
+   6318.0,
+   false
+  ],
+  [
+   6319,
+   6319.0,
+   false
+  ],
+  [
+   6320,
+   6320.0,
+   false
+  ],
+  [
+   6321,
+   6321.0,
+   false
+  ],
+  [
+   6322,
+   6322.0,
+   false
+  ],
+  [
+   6323,
+   6323.0,
+   false
+  ],
+  [
+   6324,
+   6324.0,
+   false
+  ],
+  [
+   6325,
+   6325.0,
+   false
+  ],
+  [
+   6326,
+   6326.0,
+   false
+  ],
+  [
+   6327,
+   6327.0,
+   false
+  ],
+  [
+   6328,
+   6328.0,
+   false
+  ],
+  [
+   6329,
+   6329.0,
+   false
+  ],
+  [
+   6330,
+   6330.0,
+   false
+  ],
+  [
+   6331,
+   6331.0,
+   false
+  ],
+  [
+   6332,
+   6332.0,
+   false
+  ],
+  [
+   6333,
+   6333.0,
+   false
+  ],
+  [
+   6334,
+   6334.0,
+   false
+  ],
+  [
+   6335,
+   6335.0,
+   false
+  ],
+  [
+   6336,
+   6336.0,
+   false
+  ],
+  [
+   6337,
+   6337.0,
+   false
+  ],
+  [
+   6338,
+   6338.0,
+   false
+  ],
+  [
+   6339,
+   6339.0,
+   false
+  ],
+  [
+   6340,
+   6340.0,
+   false
+  ],
+  [
+   6341,
+   6341.0,
+   false
+  ],
+  [
+   6342,
+   6342.0,
+   false
+  ],
+  [
+   6343,
+   6343.0,
+   false
+  ],
+  [
+   6344,
+   6344.0,
+   false
+  ],
+  [
+   6345,
+   6345.0,
+   false
+  ],
+  [
+   6346,
+   6346.0,
+   false
+  ],
+  [
+   6347,
+   6347.0,
+   false
+  ],
+  [
+   6348,
+   6348.0,
+   false
+  ],
+  [
+   6349,
+   6349.0,
+   false
+  ],
+  [
+   6350,
+   6350.0,
+   false
+  ]
+ ],
+ "wall_s": 71.4
+}

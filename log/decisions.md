@@ -2663,3 +2663,16 @@ Production log 99.
     round 38 passes;
   - the leaving couple's walk (224);
   - the review renderer (225).
+
+## 114. 2026-11-29 — The animatic's slice 4 taken; what camera pass 6 adds for it (agent, from production log 100; for M5)
+
+Production log 100.
+- **Taken:** slice 4 (S10.1–S12.4) on rig 3d23d4b, with S11.8 provisional, slices 2 and 3 re-cut, the banner down to the
+  end and S6.9a's back room lit.
+- **A29:** S10.6 stays a card until its generated hand is made in route (b), over the kit's clean frame.
+- **A30:** camera pass 6 also computes S11.6 on the coat where A20 moved it. S11.5 keeps its stand-in camera until the
+  corridor is made (it's a generated artifact).
+- **A31:** the end card's 12 s and the silence under it are M7's.
+- **A32:** the banner's sliver in S8.3a is fine.
+- **A33:** camera pass 6 starts S11.3 and S11.6a on their own slot, and the edit's one-frame hold goes then.
+- **The camera snapshot** in `config/m5_animatic.json` is dropped when pass 6 is taken.

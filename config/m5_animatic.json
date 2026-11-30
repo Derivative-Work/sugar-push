@@ -1,8 +1,8 @@
 {
  "_doc": "M5 stage 3, the Blender animatic (decisions 68 stage 3): every shot camera-real in Blender at 540p, cut to the draft audio with the overlays, no generation. Read by blender/m5_animatic.py (the shots' set-up and renders), scripts/m5/animatic.py (the driver: the rig pin, the crowd's poses, the render queue, the tracks for the overlays, the edit, the sheet and the checks) and remotion/src/animatic/ (the slice's overlay layer). Slices run on the same pipeline: add a slice's shots here.",
  "rig_pin": {
-  "commit": "d8c808d",
-  "_commit": "slice 1 was rendered on 955e3e9 (round 31) and its S4.2 on 37a54e3; slice 3 on 37a54e3 (round 32); bbcfa32 (round 33) pinned for slices 2 and 4's builds (decisions 103); d8c808d is round 34 (the whispers' joined hand turned about the palm, the hook eased; decisions 104), pinned for slice 2 and the re-renders of slices 1 and 3 on the camera plan's fifth pass (ff643d1, decisions 106)",
+  "commit": "3d23d4b",
+  "_commit": "slice 1 was rendered on 955e3e9 (round 31) and its S4.2 on 37a54e3; slice 3 on 37a54e3 (round 32); bbcfa32 (round 33) pinned for slices 2 and 4's builds (decisions 103); d8c808d is round 34 (the whispers' joined hand turned about the palm, the hook eased; decisions 104), pinned for slice 2 and the re-renders of slices 1 and 3 on the camera plan's fifth pass (ff643d1, decisions 106); 3d23d4b is round 35 (the whip at 348, solve D re-solved; decisions 109), pinned for slice 4 and the A24 banner and S6.9a re-renders (decisions 110). Between d8c808d and 3d23d4b only dance_clones.py, dance_scenes.py and clone_rig_D.json changed; the class's dance.py and every span's export but solve D's are as they were",
   "files": [
    "blender/dance.py",
    "blender/dance_steps.py",
@@ -234,7 +234,7 @@
    "class": null,
    "kind": "clones",
    "clone_rig": "config/clone_rig_D.json",
-   "_what": "solve D (round 31, decisions 90): the final chorus and outro on the clone floor from the start pose at 304, the reel at 348, the final freeze from 365 to the end; montage variants D_k 304-340 (renders/m3/dance/montage.json) rendered per shot with --variant k into <shot>/variant_k<k>/, the edit cutting between them at montage.json's cuts"
+   "_what": "solve D (round 31, decisions 90; round 35's whip at 348, decisions 109): the final chorus and outro on the clone floor from the start pose at 304, the whip at 348, the final freeze from 365 to the end; montage variants D_k 304-340 (renders/m3/dance/montage.json) rendered per shot with --variant k into <shot>/variant_k<k>/, the edit cutting between them at montage.json's cuts"
   }
  },
  "crowd_groups": 8,
@@ -344,6 +344,38 @@
    ],
    "out": "renders/m5/animatic/m5_animatic_slice3.mp4",
    "sheet": "review/m5_animatic_slice3.jpg"
+  },
+  "slice4": {
+   "what": "the bridge, the final chorus and the outro: S10.1 to S12.4, the kit's vector world, solve D and its montage, the whip at 348, the final freeze, the end card",
+   "shots": [
+    "S10.1",
+    "S10.2",
+    "S10.3",
+    "S10.4",
+    "S10.5",
+    "S10.6",
+    "S11.1",
+    "S11.2",
+    "S11.3",
+    "S11.4",
+    "S11.5",
+    "S11.6",
+    "S11.6a",
+    "S11.7",
+    "S11.7a",
+    "S11.8",
+    "S12.1",
+    "S12.2",
+    "S12.2a",
+    "S12.3",
+    "S12.4"
+   ],
+   "frames": [
+    5782,
+    7967
+   ],
+   "out": "renders/m5/animatic/m5_animatic_slice4.mp4",
+   "sheet": "review/m5_animatic_slice4.jpg"
   }
  },
  "s1_1": {
@@ -445,6 +477,79 @@
   },
   "S6.4": {
    "label": "PLACEHOLDER: the fingers fusing (staged artifact, not the rig's)"
+  },
+  "S10.1": {
+   "kit": {
+    "composition": "Bridge-S10-1"
+   },
+   "note": "the M3 kit's vector world (the bridge's design still, its own caption and taps)"
+  },
+  "S10.2": {
+   "kit": {
+    "composition": "Bridge-S10-2"
+   },
+   "note": "the M3 kit's vector world (the bridge's design still, its own caption and taps)"
+  },
+  "S10.3": {
+   "kit": {
+    "composition": "Bridge-S10-3"
+   },
+   "note": "the M3 kit's vector world (the bridge's design still, its own caption and taps)"
+  },
+  "S10.4": {
+   "kit": {
+    "composition": "Bridge-S10-4"
+   },
+   "note": "the M3 kit's vector world (the bridge's design still, its own caption and taps)"
+  },
+  "S10.5": {
+   "kit": {
+    "composition": "Bridge-S10-5"
+   },
+   "note": "the M3 kit's vector world (the bridge's design still, its own caption and taps)"
+  },
+  "S10.6": {
+   "card": true,
+   "label": "PLACEHOLDER: a generated hand, palm up, in the clean frame (not in the kit)"
+  },
+  "S11.5": {
+   "label": "PLACEHOLDER: the exit door at the end of a corridor that wasn't there (staged)"
+  },
+  "S11.6": {
+   "label": "PLACEHOLDER: her coat on the rack, thick with dust (stand-in camera)",
+   "camera": {
+    "loc": [
+     4.4,
+     -13.35,
+     1.6
+    ],
+    "target": [
+     4.9,
+     -15.63,
+     1.5
+    ],
+    "lens": 35
+   },
+   "_camera": "the plan's paper stand-in aimed at the rack's old place (4.55, -15.35); re-aimed at the coat where A20 moved it"
+  },
+  "S11.3": {
+   "label": "PLACEHOLDER: a lead mid-drift (staged artifact, not the rig's)"
+  },
+  "S12.2a": {
+   "label": "PLACEHOLDER: his face changes on every beat (staged artifact, not the rig's)"
+  },
+  "S12.3": {
+   "label": "PLACEHOLDER: her hand fused to whoever is there (staged artifact, not the rig's)"
+  },
+  "S12.4": {
+   "kit": {
+    "composition": "EndCard-S12-4",
+    "props": {
+     "seconds": 12.0,
+     "interventions": "[n]"
+    }
+   },
+   "note": "the M3 kit's end card (its reading-time length set to the shot's 12 s here; M7 sets it)"
   }
  },
  "tape": {
@@ -583,6 +688,11 @@
   "S8.2": {
    "from": "4:00",
    "to": "4:20"
+  },
+  "S11.7": {
+   "from": "4:00",
+   "to": "15:59",
+   "_what": "the undercurrent 'the clock's hands spinning': twelve hours over the shot's 3.3 s"
   }
  },
  "sheet_frames": {
@@ -642,7 +752,8 @@
    },
    "S4.4": {},
    "S8.2": {},
-   "S6.6": {}
+   "S6.6": {},
+   "S11.4": {}
   },
   "_strength": "40 blew the strip white and fat under the bloom (S4.4's overhead test); 7 keeps the mint and a few cm",
   "_glow": "the glow onto the boards: a 12 cm area light 2 cm above the strip, 10 W (25 W over 25 cm read as a second, wider band); parented to the strip so S1.2's reveal draws it out too"
@@ -675,7 +786,8 @@
  "provisional": {
   "_doc": "decisions 106: shots rendered as the rig and plan have them now but to change (a leaving couple through the door, rig round 36); marked in the burn-in label",
   "S5.2": "PROVISIONAL: a leaving couple through the door to come (rig round 36)",
-  "S5.6": "PROVISIONAL: a leaving couple through the door to come (rig round 36)"
+  "S5.6": "PROVISIONAL: a leaving couple through the door to come (rig round 36)",
+  "S11.8": "PROVISIONAL: the whisper's camera is re-searched by camera pass 6 (round 35's whip)"
  },
  "props": {
   "_doc": "the picture's own staged props, keyed on the scene's clock with the hall's setters (blender/m5_animatic.py stage_props): S6.7's EXIT sign flickering (the cut list's picture), S7.1's roller banner unrolling with its word near the hem (the hall's cloth is blank for the film's crisp overlay label: the animatic's stand-in), S7.6's blue light from below (the picture: 'her face, lit blue from below'; the undercurrent: the same blue as the window, the apartment's #3a64ff)",
@@ -725,6 +837,54 @@
     "_placed": "in front of her face (her head's facing, 0.8, and the camera's side, 0.2), 0.28 m out and 0.2 m below the head's base: a phone held low before her. Placed by the camera's side alone (the first two tests, 1.2 and 8 W) it stood in her hair at her shoulder and lit nothing",
     "_w": "4 W (the third test) read clearly blue from below, her neck near white; 3 W for the final"
    }
+  },
+  "S6.9a": {
+   "_doc": "decisions 110: the back room lit so the tapes read through the door's gap: its tube's area light x3 and a cold fill from inside the door onto the back wall's shelves",
+   "light_mult": {
+    "backroom_light": 5.0
+   },
+   "add_area": [
+    {
+     "loc": [
+      10.6,
+      14.2,
+      2.2
+     ],
+     "target": [
+      13.6,
+      13.6,
+      1.3
+     ],
+     "w": 260.0,
+     "size_m": 0.8,
+     "rgb": [
+      0.85,
+      0.92,
+      1.0
+     ]
+    }
+   ],
+   "_test": "the first test (the tube x3, an 80 W fill) left the shelves dim through the gap; x6 and 400 W read the label rows and the tapes but clipped the back wall white; the final takes x5 and 260 W"
+  }
+ },
+ "cameras_snapshot": {
+  "dir": "scratch/m5_animatic/cameras_pass5",
+  "commit": "ff643d1",
+  "_doc": "the camera plan's fifth pass (ff643d1) copied whole into dir before slice 4: config/m5_cameras.json from the commit, and every renders/m5/cameras/<shot>/ camera.npz, hidden.json and framing.json checked against 388a6a9's manifest. The renderer and the driver read the plan and the camera files from here, so camera pass 6, running meanwhile, can't change a shot under a render. Each shot record keeps the plan's path and the hash it was rendered on; check compares it with the live plan's file (STALE)"
+ },
+ "banner_down": {
+  "_doc": "decisions 110 (A24): the 'Sponsored' banner stays down from S7.1 to the end: every shot from S7.2's first frame has it fully unrolled, its word near the hem (the animatic's stand-in for the film's overlay label)",
+  "from_frame": 4084,
+  "banner": {
+   "to": 1.0,
+   "text": "Sponsored",
+   "text_h_m": 0.55,
+   "text_above_hem_m": 0.3,
+   "ink": [
+    0.06,
+    0.06,
+    0.07
+   ]
   }
  }
 }
