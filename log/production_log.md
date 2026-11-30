@@ -23016,3 +23016,55 @@ The full checks table is in `log/drafts/m5_cameras6.md` ("The full checks table 
 - **The manifest:** the short 21:03 manifest (52,700 files) was never committed: e650b54's animatic block equals the complete
   one.
 - **Questions C39–C46** (decisions 115).
+
+## 102. 2026-11-29 — M5: S4.7's crop tested on pass 6's camera (1.73x puts his eyes out; frames about 2034-2037 read as a kiss on her hairline, so the camera is re-searched), and a correction to my own check (built by a subagent, reviewed by the agent; decisions 115, 116; Blender 5.2.5, Eevee; no generation)
+
+Agent draft, 2026-11-29. A test only: nothing in the slices, the config or the renderer changed, nothing is committed, and
+the manifest wasn't run. Stills: `review/m5_s4_7_crop.jpg`. Scripts and frames: `scratch/m5_s47_crop/`.
+
+**Method.** Pass 6's S4.7 (camera.npz c06bc27b, the plan entry equal to 96c7177's) was copied to scratch, and all 39 words
+frames (2016–2054, beats 100.99–102.89) were rendered there at 1920×1080 on the rig pin 3d23d4b. The class is 0.0 m from the
+accepted joints and the camera is on the plan to 1.4e-7 m. The points are the rig's: his nose 0 and eyes 14 and 15, her ear
+16 (the near one), his mouth as the plan takes it (the nose, 4.5 cm down). His real lashes were measured too, on the
+dressed mesh, per frame.
+
+**Result: a fixed crop exists, at 1.73×. That is over 1.7×, by 0.03.**
+- **By the keypoints alone it is 1.69×, and that answer is wrong.** The eye points then sit on the crop's top edge and the
+  lower lashes are inside it. His lashes reach y 453 (frame 2021) where his eye points reach 440.
+- **By the meshes it is 1.73×:** the top edge at y 455.7 of 1080, the crop's bottom on the frame's bottom. Only the top edge
+  can put his eyes out, because his eyes, his mouth and her ear share the same columns. At 1920×1080 the crop is x 395,
+  y 455.7, 1110 × 624 (at 960×540: x 197.5, y 227.9, 555 × 312). A moving crop of the same size can't do better, since its
+  bottom is already on the frame's.
+- **If an eye his own head hides needn't count, it is 1.70×** (top edge at y 444.7). The lashes inside it are in frames
+  2019–2024, by at most 8.5 px of 635. His face is 148° to 117° from the lens there, and no eye can be seen in the zooms.
+- His mouth, nose and her ear points are inside both crops at all 39 frames. After the words (2055–2075) no eye point is in
+  the 1.73× crop (0 of 42; keypoints only, not rendered).
+
+**What the crop can't do, seen in the frames (by eye):**
+- **His mouth is in frame but often not seen.** His own head hides it at first (2016 to about 2025), and her head hides it
+  at about 2037–2043. It shows in about 2026–2036 and 2044–2054.
+- **Her ear is under her hair in every words frame.**
+- **The action sits at the top of the crop:** his mouth at 9–12% of its height, his nose at 0–3%. The lower half is
+  bodies.
+- **Frames about 2034–2037 may read as a kiss on her forehead or hairline.** His lips lie on her hairline in the picture,
+  and the crop takes away the eyes that say he's speaking. The plan's kiss test measures his mouth against hers, so it
+  counts 0 there. The human's rule is "never a kiss from any side", and this is a judgement by eye, so it goes to the human.
+- **The plan's "his eyes seen in 39 of 39" overcounts:** it counts an eye point covered by his own head. In my frames he
+  is back to the lens through about 2025.
+
+**On softness:** the crop needn't be an upscale. The same framing can be rendered directly as a 191 mm lens with the sensor
+shifted (110.4 × 1.73). The camera doesn't move, so nothing hides or shows differently.
+
+- **A34.** S4.7: 1.73× (every lash of either eye out), 1.70× (only eyes the lens can see), or neither, given frames
+  2034–2037?
+
+#### Lead agent's review
+
+- **Looked at:** `review/m5_s4_7_crop.jpg`, the first, middle and last words frames uncropped and at both crops.
+  - **f2035 (middle), uncropped:** his face is over her hair at the forehead and his lips are at her hairline. It reads as
+    a forehead kiss. So the crop is no fix: the camera has that reading without it.
+- **Where I was wrong.** The message I sent the human said that no whisper should read as a kiss on pass 6's cameras. It
+  rested on `cam_review_p6.py`, which compares noses. Decisions 116 has the correction and the test the cameras need now.
+  `scripts/m5/cam_review_p6_lips.py` (his lips over her head) is kept as a first measure but isn't trusted: it misses
+  2034-2037.
+- **Not taken:** A34, neither crop.

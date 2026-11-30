@@ -2703,3 +2703,22 @@ Production log 101.
   cross them (a camera change first; a rig change only if none passes).
 - **The other searches' kiss results** hold: pass 5's cameras read as a kiss in places, so the animatic's S4.7, S4.7b,
   S6.9, S7.2 and S11.8 re-render on pass 6.
+
+## 116. 2026-11-29 — A correction: S4.7 on pass 6's camera reads as a kiss on her hairline, which my check and the plan's test both missed; whispers are searched for a visible profile (agent, from the animatic's S4.7 crop test and production log 102; for M5)
+
+The animatic's crop test of S4.7 on pass 6's camera (`review/m5_s4_7_crop.jpg`, frames 2016–2054) shows, at about 2034–2037,
+his lips against her hairline while she stands in front of him. I had told the human the opposite.
+- **What I got wrong.** After pass 6, I reported that at no words frame do two faces point toward each other with noses
+  close, "so none should read as a kiss". That check (`cam_review_p6.py`) compares noses, and the plan's kiss test compares
+  his mouth with her mouth. Neither looks at his lips against her head. At 2034–2037 his mouth is 21–23 cm behind her
+  head's middle from the lens, so only his mouth and chin show, at her hairline: a forehead kiss.
+- **The other whispers may have it too.** My second check, `scripts/m5/cam_review_p6_lips.py` (his mouth over her head's
+  11.5 cm disc, away from her ear), flags 4–10 words frames in each of the five. But it doesn't flag S4.7's 2034–2037,
+  where his mouth projects close to her hidden ear, so it can't be trusted for the rest either. Only the render can say.
+- **The whispers' test, for the cameras** (all five: S4.7, S4.7b, S6.9, S7.2, S11.8): at every words frame, his mouth is
+  seen beside her head with a gap. That means:
+  - his mouth's depth within 10 cm of her head's middle, so she doesn't stand between him and the lens;
+  - his mouth outside her head's outline with hair, a disc of 13 cm at her depth;
+  - the kiss test, the mouth at her ear and the crew rules as before.
+  The check is re-run on the rendered words frames of each whisper before it is taken, by eye, not only by numbers.
+- **A34 (the S4.7 crop): neither.** The 1.73× and 1.70× crops keep the problem. S4.7's camera is searched again.
