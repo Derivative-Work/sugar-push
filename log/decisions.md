@@ -2881,3 +2881,17 @@ Production log 111.
   - her forearm on her own head (question 168): listed by shot where the head is over 60 px tall, and lifted where it is seen;
   - question 167 (verse 3 at 210): accepted, out of every planned frame.
 - **Then part B:** the crowd, the clones, solve D (S12.1's sleeve at 7079-7091) and the montage on the same grip.
+
+## 127. 2026-11-30 — Round 41 part A not installed: the low hold is seated to the wrong distance; a short part A2 (agent, from production log 112; for M5)
+
+Production log 112.
+- **Taken in the code, off in the config:** the seat's closing (`seat.touch`), the low-hold curls, the raised hands' lift for her
+  own head, `arms.late`, the 107 whip's cue.
+- **Correction, the agent's:** the 17 mm "touching" distance between finger bones in my scripts and briefs was a guess. On the meshes it is about 12 mm.
+  Question (c): the seat goes to 12 mm (skin on skin).
+- **Question 169 (the thumb's reference):** a free hand's. The thumb in a hold stays within 60 degrees of a free hand's thumb at its base, its relaxed pose
+  in the grip 45 or less, if the overlaps hold; otherwise report it and keep 60 and 75.
+- **Question 170 (seat the raised and arriving hands):** no. S3.2, S2.8 and S6.2's gaps were the fingers-only measure on palm-to-palm
+  tucks; the palms touch. S3.2's fingers crossing near 1290 is a real fault: fixed if it's cheap.
+- **Part A2** (an hour): the seat at 12 mm, the thumb, S3.2's 1290 crossing, then the closes from the class solve with `blender/grip_mesh_check.py`.
+  Part B follows if it passes. Accepted as in A: 210, the 217 pass (out of every frame), 86's overlap, the 40 elbow steps.

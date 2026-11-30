@@ -1212,6 +1212,16 @@ def render_review(name, kind, b0, b1, cams, out_root):
             cam.keyframe_insert("location", frame=f)
             cam.keyframe_insert("rotation_euler", frame=f)
         camobjs["arm"] = cam
+    elif kind == "shotcam":
+        # round 41: the class through a planned shot's own camera (SC_SHOT; HC_PRE and HC_POST beats solved round the window)
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - int(os.environ.get("HC_PRE", "1"))),
+                                    DC.beat_bar(int(math.ceil(b1)) + int(os.environ.get("HC_POST", "1")))), into_current=True,
+                              checks=False, contacts=False)
+        cam = _cam_from_plan(DA, os.environ["SC_SHOT"], "cam_shot")
+        Zc_ = np.load(ROOT / "renders/m5/cameras" / os.environ["SC_SHOT"] / "camera.npz")
+        cam.data.sensor_width = float(Zc_["sensor_width"])
+        sc.render.resolution_x, sc.render.resolution_y = int(Zc_["size"][0]), int(Zc_["size"][1])
+        camobjs["shot"] = cam
     elif kind == "boxhands":
         # round 33: the box carry, close on his hands (the camera follows the box from his right and a little ahead)
         info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,

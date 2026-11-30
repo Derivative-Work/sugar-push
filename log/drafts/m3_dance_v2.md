@@ -7962,6 +7962,64 @@ after the release, on the grip's re-solve.
 - **167.** Verse 3's pass at 210: two frames of arm in arm. Accept, or re-time that couple's pass?
 - **168.** Her forearm on her own head in the passes (up to 2.2 cm): show it, or lift her hand further?
 
+### Forty-first round, part A: the hold seated (class only, not installed)
+
+The coordinator's task: production log 111, decisions 126. Time box 03:33 to 05:03; class run on at most three Blenders. Config
+`scratch/m3_dance/r41/grip_rig_r41.json` (= cfg/m1), code `scratch/m3_dance/r41/dance_r41_final.py`, class `scratch/m3_dance/r41/class_final`.
+Nothing installed or committed.
+
+**1. Why the hands didn't touch (S6.4):** her reach is fine (arm folded), his wrist is at its 25 degree limit, the seat asked 44 mm and made 40, then the
+lift (9 to 21 mm) and the hand's turn at her wrist after the seat left her tips 12 to 33 mm short of where they were aimed, every finger at its full hook.
+So it was the seat's lift and turn, not reach.
+
+**2. Fixes**
+- `seat.touch`: in the look-ahead passes the vector between her nearest finger and his hand closes the gap, smoothed, at most 40 mm, only in fully held
+  low frames (`w` 0.999), tapered 4 frames at each end.
+- `cup.low_contact` (her low-hold curls reach toward contact, not within 8 frames of a hold's ends), `low_curls` to 1.6.
+- `uap.arm_up` (question 168): the raised hands lifted where her forearm would be on her own head, passes lead3 20, lead0 66 (gain 2.6), lead3 70 (1.6).
+- `arms.late` (the elbows recorded in the last look-ahead pass); `thumb_total_dps` 300, `_UAP_THUMB` within 45 degrees of the grip's relaxed thumb,
+  `uap.thumb_weight` 0.0004; `cup.whip_off.draw_m` 0.003.
+- `blender/dance_scenes.py`: a `shotcam` close from a shot's own camera (it doesn't apply the shot's hide list: S3.2 comes out blocked and S6.4 black, not shown).
+
+**3. Gaps** (`scripts/m5/grip_gap.py`, all joined frames): median 0.0 mm, over 5 mm 7.0%, over 10 mm 3.0% (round 40: 2.3 mm, 20.5%). Per listed shot (median,
+over 5 mm): S2.2 0.0, 0%; S3.2a 0.0, 2.5%; S4.2 0.0, 0%; S4.3 0.0, 1.2%; S6.4 0.0, 0%; S6.8 0.0, 0%; S7.4 0.0, 0%. **Not met: S2.8 9.0, 74%; S3.2 4.6, 49%;
+S6.2 5.2, 51%** (as round 40: the same or better by 0 to 0.7 mm). Over fully held, low frames (`held_runs`, now in `checks.json`): median 0.0, over 5 mm 0.5%, overlap over
+4 mm 0.07%. In S2.8 and S6.2 no frame is fully held and low, and in S3.2 17 of 132 joined (median 0.1), so the rest are raised or arriving or leaving,
+where the touch isn't applied; those hover at 5 to 20 mm.
+- The human's words (her middle and ring fingers on his): nearer of the two to his middle or ring finger, low joined frames: 0.0 mm in all eight shots but S3.2
+  (2.4 mm, 36% over 5), the other one 3.3 to 5.1 mm off (round 40: 3.2 to 9.7).
+- **A measured 0 is not a seen rest.** In the closes (re-solved windows, not the class's own solve) S3.2 at 60.5 shows her fingertips clear of his by
+  roughly a centimetre while the class's joints say 2.0 mm at that frame, and the whip's hold reads the same way. I didn't reconcile the two (a longer solved lead-in, 4 and 3 beats, gives the
+  same picture). The gap takes 17 mm between bones as touching; the rig's own finger capsules are 7 mm (tip) to 9.5 mm (base) in radius, so a last segment is at about
+  14 to 15 mm when touching, which may hide 2 to 3 mm. I didn't measure the mesh. In S4.2 and S6.4
+  one fingertip touches and her hand sits a little in front of his cup.
+- `exact.py`: low overlaps 1.29% (424 of 32,926; round 40 1.18%, limit 1.5%), raised 156 of 3,886 (151).
+
+**4. The list**
+- S3.2a's thumb step at 1330: gone. Other new steps: 11 events in 25 points (round 40 13 in 32); one is seen, follow5 at 603 in S2.2 (10 px, as round 40) and
+  one in S4.6a (7 px, as round 40).
+- Her thumb in raised holds: at most 45 degrees from the grip's relaxed thumb (none over 45.5). That relaxed thumb is 60 degrees from a free hand's,
+  so **from a free hand's it is up to 105, median 50, 97% over 45**. Round 40's "up to 60" was measured from the grip's relaxed thumb. Which of them question 165 meant is the coordinator's to say.
+- Whip 107: his draw leads her curve by 0.35 beat (0.2 before); 99 at 0.3. Both pass the whip entry rule.
+- Own head: verse 1 9 frames, 22 mm (round 40 10/21); rotation 1 5/22 (6/22); chorus 1 7/19 (9/19); verse 2 8/17; chorus 2 9/18 (9/16); verse 3 7/18 (7/17). Seen over
+  60 px: S2.1 (follow3, 3 frames, 12.0 cm forearm to head's middle, 11.3 before, 12.7 in round 35), S3.2b (follow1, 2 frames, 62 px), S4.1 (follow4, 1 frame).
+  Still not clear of her head in those.
+- Bit checks: grip off, chorus1_tail and verse2 0.0 m. Final code and config on rotation1 reproduce `class_final`: 0.0 m. The other spans were solved with the earlier k1 config (chorus 1: m1); only lead3's
+  lift at 70 differs, which I checked by code, not by re-solving them.
+- Elbows 40 (round 40 44, round 35 88), shoulders 90 (87; 125): verse 1 20 (16; 17), over 1.3 m/s 4 (4), jumps 2 (2, the old ones), follows' wrists over 0, chest
+  verse 1 27 frames 12 mm (26, 10; round 35 13), rotation 1 11 mm (10; 11), the rest as round 40.
+- **Worse than round 40:** passes' overlapped frames 33 (29), because lead6's pass at 217 has 4 frames, 16 mm (1 frame, 5 mm) at 4373 to 4378, out of every planned frame
+  (follow1 8,500 px off); lead5 at 86 8 of 79 (6 of 79); verse 1 and chorus 2 own head 1 to 2 mm; verse 1 shoulders +4.
+- 210 accepted. Closeness in chorus 2 10 (9), as round 40.
+- Chorus 1's jump at 72.3 from a larger lift there was dropped (gain 2.6 gave 2 new jumps; 1.6 gives none).
+
+**5. Not checked:** the clones, solve D, the crowd, the doorway, the montage; S12.1's sleeve (part B). Videos: none this round. Other raised holds than the one
+underarm by eye. S4.2, S6.4 and the whip hold from one frame each.
+
+**Questions**
+- **169.** Her thumb's cap: 45 degrees from the grip's relaxed thumb (met), or from a free hand's (not met, up to 105)?
+- **170.** The raised and arriving hands hover 5 to 20 mm in S2.8, S3.2 and S6.2 (the touch covers fully held, low hands): seat those too in part B?
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9032,6 +9090,13 @@ scratchpad, not kept:
 243. **The grip's config for a re-solve:** `scratch/m3_dance/r40/grip_rig_r40.json`, not installed. `scratch/m3_dance/r40/` has the runs
      (`cfg/`, `win.sh` and `winscore.py` windows, `offline.py` the planner on dumped recordings, `score.py`).
 244. **`blender/dance_scenes.py`**: `HC_PRE` and `HC_POST` (beats solved round a close or a strip). **`blender/dance.py`**: `GRIP_DUMP_UAP`.
+
+### Forty-first round (for decisions 127)
+
+245. **`seat.touch`** (her hand closed onto his where fully held and low), **`cup.low_contact`**/`low_curls`, **`uap.arm_up`** (passes), **`arms.late`**, `follow.thumb_total_dps`,
+     `uap.thumb_weight` 0.0004 and a 45 degree cap, `cup.whip_off.draw_m` 0.003.
+246. **The config for a re-solve:** `scratch/m3_dance/r41/grip_rig_r41.json` (= `cfg/m1.json`), not installed.
+247. **`held_runs`** in `checks.json`'s grip; `gapclass.py`, `restgap.py`, `thumb.py`, `ownhead_seen.py`, `lowov.py` in `scratch/m3_dance/r41/`.
 
 ## Open questions for the human
 
