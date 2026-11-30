@@ -624,3 +624,19 @@ Append-only. Every human action: when, what, and why.
   - Nobody grabs, as before.
 - **Done by the agent:** decisions 112; the correction sent at once to rig round 37, already under way on the palm-up
   reading; the dance standards memory corrected.
+
+## 43. 2026-11-29 — The raised hands: the tuck turn is palm to palm, the underarm pass's cup tips sideways
+
+- **Asked by the agent:** when he raises his hand over her in a turn or underarm pass, what should the two hands look
+  like? The agent sent a picture of round 38's raised hands, with options A (the cup tipped over, opening down, her
+  fingers hooking up into it), B (the cup sideways, her hand over it) and C (his fingers hanging over the back of her hand).
+- **Note** (verbatim): "Tuck turn is in fact palm to palm, so that's correct. The underarm pass has the cup tip sideways
+  consistent with raising the arm (like your option A, but opening is only very slightly down). The follow's fingers hook
+  up into it from below."
+- **Read as:**
+  - **Tuck turns** keep the dance's own palm-to-palm raised hold. The agent's decisions 113 put the cup there, which was
+    wrong, and the agent's message to the human that palm to palm was the hold "you called no good" was wrong for tucks.
+  - **Underarm passes:** the cup turns sideways with his raised arm, its opening only very slightly down. Her fingers
+    hook up into it from below.
+  - Nobody grabs, and no finger through a finger, as before (the agent's reading of human interventions 41 for both).
+- **Done by the agent:** sent at once to rig round 39, decisions 118, and the dance standards memory corrected.

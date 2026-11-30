@@ -2741,3 +2741,16 @@ Production log 103.
 - **Round 39:** the fixes above on the class not raised, the contacts with the partner's chest that are worse than round 35
   (fingers into Spine1 and Spine2), the single-frame wrist jumps, the whip at 107's 0.05 beat if it is cheap, and the raised
   candidates. The crowd and the clones wait.
+
+## 118. 2026-11-29 — The raised hands settled: the tuck turn palm to palm, the underarm pass's cup sideways, its opening only very slightly down (human, from human interventions 43; for M5)
+
+- **Tuck turns:** the raised hand is palm to palm, the dance's own hold. Decisions 113's "the raised hands get the grip
+  too" and 117's candidate A for tucks are withdrawn for them. Only the overlaps are cleaned (no finger through a finger,
+  nobody grabbing), and the arms stay as the dance has them.
+- **Underarm passes:** his cup tips sideways with his raised arm, so its opening points sideways and only very slightly
+  down. Her fingers hook up into it from below and rest on his middle and ring fingers. His thumb stays on the rim.
+- **Other patterns that raise a hand:** the agent lists them and they come to the human with a picture. The dance's hold
+  stays there until then.
+- Route (b)'s prompts say, for a tuck turn, "their palms meet flat above her head, no interlacing, nobody grips"; for an
+  underarm pass, "his hand held sideways like a cup above her head, her fingers hooked up into it from below".
+- The cameras and the animatic are unaffected. The hands re-render with the grip's round, as decisions 110 A27.
