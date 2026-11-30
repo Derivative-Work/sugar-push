@@ -2803,3 +2803,24 @@ Production log 106.
 - **A slip of the lead's:** `renders/m5/cameras/_var/`, eight variant stills of the camera agent's, was deleted, not
   archived, when this pass was committed. The rule is that nothing is deleted. They were the agent's own working stills
   (no manifest entry was committed for them), can be rendered again with `blender/m5_camera_stills.py`, and nothing uses them.
+
+## 122. 2026-11-30 — Round 39 of the rig: the raised hands as the human described them; one more round before the class grip is installed; the free spin to the human (agent, from production log 107; for M5)
+
+Production log 107.
+- **Taken:** the raised holds (the tucks palm to palm, the underarm passes' cup sideways with her fingers hooked up from
+  below) and the low hold's cleaner fingers, in the rig's code and its config, switched off.
+- **Correction, the agent's:** the finger distance of rounds 36-38 missed fingers crossing between the points it sampled, so
+  their counts were a little low. It is exact now: low overlaps over 4 mm: round 35 98.6%, 37 3.2%, 38 1.75%, 39 1.20%.
+- **Question 164: not installed yet.** Round 40 takes the class's remaining faults, then the grip goes to the class, and
+  round 41 to the crowd, the clones, solve D and the montage. The targets:
+  - the underarm passes' fingers into fingers: 5% of raised frames or fewer, none over 6 mm (now 8-19%, up to 17);
+  - the two passes where her arm goes into him (chorus 1 at 70, verse 3 at 210): none, as round 35;
+  - her fingers into his chest in the whips at 3.3-4.0: no deeper than round 35 plus 2 mm (verse 1 1.3, chorus 1 1.2, rotation
+    1 1.1 cm). Try turning her hand across him, not toward him;
+  - elbow steps and shoulder frames within 2 of round 35 per span; the two hand moves over 1.3 m/s, the 12 new fingertip steps
+    and the new verse 3 hand jumps gone if they can be;
+  - the whip at 107 stays 0.05 beat late (timing gives way).
+- **Question 161 (the passes' hold):** right, as the human described it. 8-19% isn't good enough to install, hence above.
+- **Question 162 (the chest):** next: her hand across him in the whip instead of toward him.
+- **Question 163 (the free spin):** asked of the human with a picture (`renders/m5/scenes_review39/grip_spin_46_before_after.jpg`).
+  Until they answer it keeps the dance's hold.
