@@ -520,32 +520,150 @@ def door_props(BR, fs, sub="door"):
         G_ = DS.Grid(swing=DS.default_cfg()["swing"])
         a_ = round(G_.time(min(m["beats"][0] for m in mom)) * FPS)
         z_ = round(G_.time(max(m["beats"][1] for m in mom)) * FPS)
-        me = bpy.data.meshes.new("m5a_phone")
+        PH_ = AN["phone"]
+        # (a phone's real size, decisions after 135: 147 x 71 x 8 mm, its corners rounded, its screen on the underside)
         import bmesh
+        sx_, sy_, sz_ = (v / 1000.0 for v in PH_["size_mm"])
+        me = bpy.data.meshes.new("m5a_phone")
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
+        for v_ in bm.verts:
+            v_.co.x *= sx_
+            v_.co.y *= sy_
+            v_.co.z *= sz_
+        up_ = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.5 * sz_]
+        bmesh.ops.bevel(bm, geom=up_, offset=0.009, segments=5, profile=0.5, affect="EDGES")
         bm.to_mesh(me)
         bm.free()
         ph = bpy.data.objects.new("m5a_phone", me)
-        ph.scale = (0.075, 0.155, 0.009)
         mat = bpy.data.materials.new("m5a_phone")
         mat.diffuse_color = (0.02, 0.02, 0.025, 1)
         mat.use_nodes = True
         bs = mat.node_tree.nodes.get("Principled BSDF")
         if bs is not None:
             bs.inputs["Base Color"].default_value = (0.02, 0.02, 0.025, 1)
+            bs.inputs["Roughness"].default_value = 0.65
+            bs.inputs["Specular IOR Level"].default_value = 0.15
         me.materials.append(mat)
         bpy.context.scene.collection.objects.link(ph)
+        # the screen, face down: a thin plate just under the body that lights only while it buzzes (a soft pulse), and a small
+        # light under it, facing the palm, so the edges glow on her palm and fingers
+        sm = bpy.data.meshes.new("m5a_phone_screen")
+        hx, hy = sx_ / 2 - 0.004, sy_ / 2 - 0.006
+        z0 = -sz_ / 2 - 0.0006
+        sm.from_pydata([(-hx, -hy, z0), (-hx, hy, z0), (hx, hy, z0), (hx, -hy, z0)], [], [(0, 1, 2, 3)])
+        sc_ob = bpy.data.objects.new("m5a_phone_screen", sm)
+        sc_mat = bpy.data.materials.new("m5a_phone_screen")
+        sc_mat.use_nodes = True
+        em_ = sc_mat.node_tree.nodes["Principled BSDF"]
+        em_.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1)
+        em_.inputs["Emission Color"].default_value = (*PH_["rgb"], 1)
+        em_.inputs["Emission Strength"].default_value = 0.0
+        sm.materials.append(sc_mat)
+        bpy.context.scene.collection.objects.link(sc_ob)
+        sc_ob.parent = ph
+        lt = bpy.data.lights.new("m5a_phone_light", "AREA")
+        lt.shape, lt.size, lt.size_y, lt.color = "RECTANGLE", 2 * hx, 2 * hy, tuple(PH_["rgb"])
+        lt.energy = 0.0
+        lt_ob = bpy.data.objects.new("m5a_phone_light", lt)
+        bpy.context.scene.collection.objects.link(lt_ob)
+        lt_ob.parent = ph
+        lt_ob.matrix_parent_inverse = Matrix.Identity(4)
+        lt_ob.location = (0.0, 0.0, z0 - 0.001)
         f0_ = Dj["frames"][0]
+        # (its place in her hand's own frame, constant over the hold because her fingers are: y from the wrist to the middle knuckle,
+        # z out of the palm, x across; solved against the rendered meshes (scratch/m5_phone): nothing through it, 2 mm or less to what it
+        # rests on, 4.7 cm or more from the cuff)
+        Q_ = Matrix([list(r_) for r_ in PH_["rot"]])
+        c_loc = Vector(PH_["c"])
+        KF = np.asarray(fs.kp["follow3"], float)
+        f_lo = int(fs.frames[0])
+        idxs = [f_ for f_ in range(a_, z_ + 1) if 0 <= f_ - f_lo < len(KF)]
+        nz = {f_: np.cross(KF[f_ - f_lo][29] - KF[f_ - f_lo][24], KF[f_ - f_lo][41] - KF[f_ - f_lo][24]) for f_ in idxs}
+        mid_ = max(idxs, key=lambda f_: abs(nz[f_][2]) / np.linalg.norm(nz[f_]))
+        sgn_ = 1.0 if nz[mid_][2] > 0 else -1.0
+        pulses = PH_["buzz_frames"]
         for i, p_ in enumerate(Dj["palms"]["Left"]):
             f = f0_ + i
             show = a_ <= f <= z_
-            ph.location = Vector(p_) + Vector((0, 0, 0.012))
+            k_ = KF[min(max(f - f_lo, 0), len(KF) - 1)]
+            wr_, ix_, mk_, pk_ = (Vector(k_[j_]) for j_ in (24, 29, 33, 41))
+            y_ = (mk_ - wr_).normalized()
+            n_ = (ix_ - wr_).cross(pk_ - wr_).normalized() * sgn_
+            x_ = y_.cross(n_).normalized()
+            n_ = x_.cross(y_)
+            Rh_ = Matrix((x_, y_, n_)).transposed()
+            ph.matrix_world = Matrix.Translation(wr_ + Rh_ @ c_loc) @ (Rh_ @ Q_).to_4x4()
+            ph.rotation_mode = "QUATERNION"
+            q_now = ph.matrix_world.to_quaternion()
+            ph.rotation_quaternion = q_now
+            ph.location = wr_ + Rh_ @ c_loc
             ph.keyframe_insert("location", frame=f)
+            ph.keyframe_insert("rotation_quaternion", frame=f)
             ph.hide_render = not show
             ph.keyframe_insert("hide_render", frame=f)
+            amp = 0.0
+            for b0_, b1_ in pulses:
+                if b0_ <= f <= b1_:
+                    amp = max(amp, math.sin(math.pi * (f - b0_) / (b1_ - b0_)) ** 2)
+            for ob_, vv in ((sc_ob, amp * PH_["screen_emit"]),):
+                em_.inputs["Emission Strength"].default_value = vv
+                em_.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+            lt.energy = amp * PH_["light_w"]
+            lt.keyframe_insert("energy", frame=f)
+            for o_ in (sc_ob, lt_ob):
+                o_.hide_render = not show
+                o_.keyframe_insert("hide_render", frame=f)
         out["phone_frames"] = [a_, z_]
     return out
+
+
+def rig_vs_joints(sid, W, fl, SCENE, win, t, want):
+    """The standing check (decisions 135): each solved dancer's shoulders, elbows and wrists, as the built rig stands now (the scene's
+    frame set and updated), against the exported joints.npz (the span's, the clone solve's, the door scene's). want: the dicts
+    {(name, joint): worst cm}, updated in place. Frames between the export's (the tape's) are skipped. Returns the number compared."""
+    BONES = (("RightArm", 2), ("RightForeArm", 3), ("RightHand", 4), ("LeftArm", 5), ("LeftForeArm", 6), ("LeftHand", 7))
+    if abs(t - round(t)) > 1e-6:
+        return 0
+    RD = ROOT / "renders" / "m3" / "dance"
+    srcs = []
+    if W.get("kind") == "clones":
+        srcs.append((("final" if W.get("clone_rig") else "clones"), fl))
+    else:
+        srcs.append((win if W["class"] is not None else "verse1", fl))
+    if SCENE is not None:
+        for sub_, names in (("door", ("follow3", "stranger")), ("door_s13", ("follow3",))):
+            if any(n in SCENE.dancers for n in names) and (RD / sub_ / "joints.npz").exists():
+                srcs.append((sub_, SCENE))
+                break
+    n = 0
+    for span_, F_ in srcs:
+        pth = RD / span_ / "joints.npz"
+        if not pth.exists():
+            continue
+        if span_ not in _RVJ:
+            z_ = np.load(pth)
+            _RVJ[span_] = {"frames": [int(x) for x in z_["frames"]], **{k: z_[k] for k in z_.files if k.startswith("kp_")}}
+        Jn = _RVJ[span_]
+        f_ = int(round(t))
+        if f_ not in Jn["frames"]:
+            continue
+        i_ = Jn["frames"].index(f_)
+        for nm, d_ in F_.dancers.items():
+            if f"kp_{nm}" not in Jn:
+                continue
+            k_ = np.asarray(Jn[f"kp_{nm}"][i_], float)
+            for b, j in BONES:
+                h = np.asarray(d_.rig.matrix_world @ d_.rig.pose.bones["mixamorig:" + b].head)
+                e = 100.0 * float(np.linalg.norm(h - k_[j]))
+                key = f"{nm} {b}"
+                if e > want.get(key, (0.0, None))[0]:
+                    want[key] = (round(e, 3), int(t))
+                n += 1
+    return n
+
+
+_RVJ = {}
 
 
 def inset_also(kind, floor, only=None):
@@ -1598,6 +1716,18 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         kw = phone_points()
     info_b = BR.build(year=year, state=ST_.get("state", "lit"), into_current=False, people=True, door_open=door0, **kw)
     log["state"] = dict(ST_, **({"phone_at": kw} if kw else {}))
+    DL = AN.get("door_leaf")
+    if DL and AN.get("scenes", {}).get(sid) == "door":
+        ks = DL["keys"]
+        for (f_, _t, _M, _fr) in rows:
+            g_ = next((i for i in range(len(ks) - 1) if ks[i][0] <= f_ <= ks[i + 1][0]), None)
+            if g_ is None:
+                u_ = ks[0][1] if f_ < ks[0][0] else ks[-1][1]
+            else:
+                x_ = (f_ - ks[g_][0]) / (ks[g_ + 1][0] - ks[g_][0])
+                u_ = ks[g_][1] + (ks[g_ + 1][1] - ks[g_][1]) * x_ * x_ * (3 - 2 * x_)
+            BR.set_door(u_, frame=f_)
+        log["door_leaf"] = {"keys": ks}
     PHr = (AN["placeholders"].get(sid) or {}).get("camera_rel")
     if PHr:                 # (a stand-in placed from a point the hall's build gives: S9.6 over the DJ's shoulder)
         P0 = Vector(BR.POINTS[PHr["point"]])
@@ -1719,6 +1849,20 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             fr_lo, fr_hi = int(math.floor(t_lo)), int(math.ceil(t_hi))
         fi = np.arange(fr_lo, fr_hi + 1)
         rows_all = CC["dancers"]
+        # (the door scene's leaving couple and the dancer by the rack: round 37/38's own export on the scene's clock, as the rig
+        # solved them (scratch/m5_leavers), dressed as the cast has the couple and figure 19 for her; decisions 113, 117)
+        lv = set()
+        if AN.get("scenes", {}).get(sid) == "door" and AN.get("leavers") and sid in AN["leavers"]["shots"]:
+            lj = json.loads((OUT / "poses" / "door_leavers.json").read_text())
+            Zl = np.load(OUT / "poses" / "door_leavers.npz")
+            if any(v != 0.0 for v in lj["vs_rig_export"].values()):
+                raise SystemExit(f"{sid}: the leavers are off the rig's export: {lj['vs_rig_export']}")
+            for n, m_ in lj["dancers"].items():
+                poses[n] = {"frames": np.asarray(Zl["frames"], int), "q": Zl[f"q_{n}"], "l": Zl[f"l_{n}"], "s": Zl[f"s_{n}"],
+                            "kp": Zl[f"kp_{n}"], **m_}
+                lv.add(n)
+            rows_all = dict(rows_all, rackside=AN["leavers"]["rackside"])
+            log["leavers"] = {"placed": sorted(lv), "vs_rig_export_m": lj["vs_rig_export"], "from": "round 38 (a28815b)"}
         # (on the floor only between the rig's start and leave beats: people.json, the solve record)
         PJ = json.loads((ROOT / "renders" / "m5" / "crowd_solved" / "people.json").read_text())
         G_ = DS.Grid(swing=DS.default_cfg()["swing"])
@@ -1731,7 +1875,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             arr = r_["start_beat"] >= AN["spans"]["verse1"]["beats"][0] and round(G_.time(r_["start_beat"]) * FPS) > fr_lo
             return not arr and round(G_.time(r_["leave_beat"]) * FPS) > fr_hi
         present = [n for n in sorted(rows_all) if n in poses and poses[n]["frames"][0] <= fr_lo and poses[n]["frames"][-1] >= fr_hi
-                   and alive(n)]
+                   and (alive(n) or n in lv)]
         rows_r = [r for r in rows if r[0] >= blk]
         absent = sorted(set(rows_all) - set(present))
         size = tuple(AN["size"])
@@ -1915,7 +2059,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     s11 = AN["s1_1"] if sid == "S1.1" else None
     rendered, copied, per_frame = 0, 0, []
     cam_check = {}
-    dark = dark_set(M5CAST, CC)
+    dark = dark_set(M5CAST, CC) | ({"rackside"} if AN.get("leavers", {}).get("rackside", {}).get("skin") == "dark" else set())
     dark_seen = {}
     prev = None
     import shutil
@@ -1923,6 +2067,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     cut_done = [None]
     win_seen = {}
     FZ = freeze_frame() if W.get("kind") == "clones" else None
+    rvj, rvj_n = {}, [0]
 
     def check_frame(f, frozen):
         mw = np.array(camo.matrix_world)
@@ -1979,6 +2124,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             u = u * u * (3 - 2 * u)
             BR.set_door(ua + (ub - ua) * u)
         bpy.context.view_layer.update()
+        if (f - rows[0][0]) % 4 == 0 or f in check_at:
+            rvj_n[0] += rig_vs_joints(sid, W, fl, SCENE_FL, win, t, rvj)
         if UL is not None:
             UL.update(camo)
             bpy.context.view_layer.update()
@@ -2005,6 +2152,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
                      "mean_s": round(float(np.mean(per_frame)), 2) if per_frame else None,
                      "total_s": round(float(np.sum(per_frame)), 1)}
     log["camera_check"] = cam_check
+    log["rig_vs_joints_cm"] = {"max_cm": max([v[0] for v in rvj.values()], default=None), "compared": rvj_n[0],
+                               "over_0.5": {k: v for k, v in sorted(rvj.items(), key=lambda q: -q[1][0]) if v[0] > 0.5}}
     log["dark_in_frame"] = dark_seen
     log["window_across"] = win_seen
     log["time_map"] = [[r[0], round(r[1], 3), bool(r[3])] for r in rows]

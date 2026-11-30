@@ -799,8 +799,6 @@
  },
  "provisional": {
   "_doc": "decisions 106: shots rendered as the rig and plan have them now but to change (a leaving couple through the door, rig round 36); marked in the burn-in label",
-  "S5.2": "PROVISIONAL: a leaving couple through the door to come (rig round 36)",
-  "S5.6": "PROVISIONAL: a leaving couple through the door to come (rig round 36)",
   "S11.8": "PROVISIONAL: the whisper's camera is re-searched by camera pass 6 (round 35's whip)"
  },
  "props": {
@@ -919,5 +917,105 @@
   "commit": "ff643d1",
   "_doc": "the camera plan's fifth pass (ff643d1) copied whole into dir before slice 4: config/m5_cameras.json from the commit, and every renders/m5/cameras/<shot>/ camera.npz, hidden.json and framing.json checked against 388a6a9's manifest. The renderer and the driver read the plan and the camera files from here, so camera pass 6, running meanwhile, can't change a shot under a render. Each shot record keeps the plan's path and the hash it was rendered on; check compares it with the live plan's file (STALE)",
   "_dropped": "decisions 121: pass 8's cameras are the live plan's (config/m5_cameras.json at 008e3c3); the snapshot in dir stays as it was"
+ },
+ "leavers": {
+  "_doc": "the door scene's leaving couple E04b (round 38's leavers.npz, placed as the cast dresses them) and the dark-skinned dancer by the rack (rackside, figure 19 of the library, its own rig); solved from a28815b in scratch/m5_leavers (not a re-pin), 0.0 m off the export",
+  "shots": [
+   "S5.2",
+   "S5.3",
+   "S5.4",
+   "S5.5",
+   "S5.6",
+   "S5.7"
+  ],
+  "rackside": {
+   "fig": 19,
+   "method": "lbs",
+   "scale": 1.0,
+   "skin": "dark",
+   "band": "middleage",
+   "race": "african",
+   "role": "follow"
+  }
+ },
+ "door_leaf": {
+  "_doc": "the door's leaf over the door scene, song frame and opening (0 closed, 1 = 100 degrees, outward): open for the rackside dancer, who walks out 2536-2575 (decisions 117's scenes_rig rackside exit); late, so S5.2's sign still reads, and closed again before S5.5's hand on the handle at 2618; E04b pass only after 2858, so nothing opens in S5.6 or S5.7 (the Follow's hand is on the closed handle until 139.1)",
+  "keys": [
+   [
+    2532,
+    0.0
+   ],
+   [
+    2550,
+    1.0
+   ],
+   [
+    2600,
+    1.0
+   ],
+   [
+    2616,
+    0.0
+   ]
+  ]
+ },
+ "phone": {
+  "_doc": "S5.5's and S5.6's phone (the door scene): a real phone's size, its place in her left hand's own frame (solved against the rendered meshes, scratch/m5_phone/verify.py), and the buzz: a soft pulse of its screen on the face-down side, frames [first, last] each; no blink",
+  "size_mm": [
+   71,
+   147,
+   8
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.8571673007021123,
+    -0.5150380749100542
+   ],
+   [
+    0.0,
+    0.5150380749100542,
+    0.8571673007021123
+   ]
+  ],
+  "c": [
+   0.002,
+   0.12884728976192455,
+   0.06474091278666066
+  ],
+  "rgb": [
+   0.75,
+   0.85,
+   1.0
+  ],
+  "screen_emit": 0.25,
+  "light_w": 0.0045,
+  "buzz_frames": [
+   [
+    2662,
+    2676
+   ],
+   [
+    2682,
+    2696
+   ],
+   [
+    2706,
+    2720
+   ],
+   [
+    2726,
+    2740
+   ],
+   [
+    2752,
+    2766
+   ]
+  ]
  }
 }

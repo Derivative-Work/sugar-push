@@ -886,6 +886,15 @@ def cmd_check(a):
         else:
             r["camera_file"] = "n/a (a stand-in camera)" if (C["status"] == "paper" or s in A.get("camera_override", {})) else "n/a (rendered before the record)"
         r["rig_pin"] = sj.get("rig_pin", "before the record")
+        # (the standing check, decisions 135: the built rig's shoulders, elbows and wrists against joints.npz, over 0.5 cm fails)
+        rv = sj.get("rig_vs_joints_cm")
+        if rv is None:
+            r["rig_vs_joints"] = "not recorded (rendered before the check)"
+        elif not rv["compared"]:
+            r["rig_vs_joints"] = "n/a (nobody compared)"
+        else:
+            r["rig_vs_joints"] = (f"ok (max {rv['max_cm']:.2f} cm, {rv['compared']} joint readings)" if (rv["max_cm"] or 0) <= 0.5
+                                  else f"FAIL {list(rv['over_0.5'].items())[:3]}")
         miss_h = sorted((hidden & class_names) - class_hidden)
         leak = sorted(dressed & (hidden | cleared))
         CLn = sj.get("clones")
@@ -913,7 +922,7 @@ def cmd_check(a):
             if n in class_hidden:
                 continue
             figs.add(p["donor"] if p["donor"] is not None else p["fig"])
-        figs |= {CC[n]["fig"] for n in dressed}
+        figs |= {CC[n]["fig"] if n in CC else A["leavers"]["rackside"]["fig"] for n in dressed}
         figs |= {p["fig"] for p in sj.get("perimeter", [])}
         figs |= {int(k) for k in sj.get("figures_in_scene", {})}
         fis = sj.get("figures_in_scene", {})
@@ -1073,7 +1082,7 @@ def cmd_check(a):
             md.append(f"| {r['shot']} | {r['frames']} | {r['state']} | | | | | | | | |")
             continue
         md.append(f"| {r['shot']} | {r['frames']}{'' if r['frames_ok'] else ' MISSING'} ({r['rendered']} rendered, {r['copied']} copied) | {r['camera']} | "
-                  f"{r.get('camera_file', '')}, {r.get('rig_pin', '')} | "
+                  f"{r.get('camera_file', '')}, {r.get('rig_pin', '')}; the built rig: {r.get('rig_vs_joints', '')} | "
                   f"{r['hidden_absent']} ({r['hidden_n']}) | {r['follow']} | {r['banned']} ({r['figs_n']} figures) | {r['dark']} | "
                   f"{r.get('tape', '')} | {r.get('window', '')} | {r['s_per_frame']} |")
     md += ["", "| Overlay | Song frame | Beat | On | Off (frames) |", "| --- | --- | --- | --- | --- |"]
