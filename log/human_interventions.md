@@ -650,3 +650,21 @@ Append-only. Every human action: when, what, and why.
 - **Read as:** the cameras are accepted and the whispers stay as the rig has them. All four shots get a one-beat insert of
   their own undercurrent over the middle frames. S4.7b needs none.
 - **Done by the agent:** decisions 120.
+
+## 45. 2026-11-30 — The free spin: a window for styling, and the lead's open position to invite her back
+
+- **Asked by the agent:** what hold should the free spin use: underarm style, tuck style, something else, or leave it as it is? (The
+  agent's question was about the raised hands before he lets go, and didn't say so.) The second question sent with it, whether his
+  palm should be squarer than about 30 degrees up from sideways in the low hold, isn't answered yet.
+- **Note** (verbatim): "If we're talking about the same free spin, which is lead by initiating a tuck, whip, or similar then letting go:
+  free spin is a window for styling -- have some do it, and some not (trying to represent a variety of dancer skill level). For those
+  that are not styling, and when styling ends, the lead assumes the regular open position to invite the follow back.
+
+  Is this the free spin you're talking about?"
+- **Read as:**
+  - Yes, the same move: the rig's is a sugar push with a tuck's wind-up, let go on 4, her spin free to the 6, her hand taken for 7&8.
+  - While she spins there is no hold. Some dancers style and some don't, by skill level.
+  - A lead who isn't styling, and any lead once the styling ends, takes the regular open position with the hand offered, so she has
+    it to come back to.
+  - The hands before he lets go are the tuck's, palm to palm (the agent's reading, from human interventions 43).
+- **Done by the agent:** decisions 132; the rig's free spin after round 41 part D.
