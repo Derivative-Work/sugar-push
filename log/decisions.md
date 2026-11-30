@@ -2622,3 +2622,44 @@ Production log 98.
   bodies are otherwise unchanged.
 - Route (b)'s prompt reads: "his hand held sideways like holding a cup, thumb on top; her fingers resting inside it;
   not a handshake, not gripping".
+
+## 113. 2026-11-29 — The grip: one more round on the class, the raised hands included; the tilt and the gap taken for now; a dark-skinned dancer by the rack for S5.2 (agent, from production log 99; for M5)
+
+Production log 99.
+- **Question 151: one more round on the class first (round 38).** The grip does what the human asked at the hands, but
+  it isn't installed while it leaves the arms worse than round 35. Round 38 fixes:
+  - **his upper arm in the push's compression:** turned in past its limit;
+  - **contacts:** the hands into the dancers' own hips, the palms into the partner's waist, the fingers deeper into the
+    partner's lower chest;
+  - **the snaps:** Lead 1's left elbow, 18.8 cm in one frame at 207.92 (verse 3), and the follows' elbows at the
+    rotations' changes of partner (54.08, 150.04). All the round's single-frame hand and elbow jumps go too;
+  - **wrists:** his over range in chorus 2 and verse 3, at round 35's counts or fewer;
+  - **the whip at 107:** the draw back in its window. If that costs geometry, the draw stays 0.05 beat early and is
+    noted (timing gives way).
+
+  Round 39 then puts the grip on the crowd, the clones, solve D and the montage.
+- **Question 152: no, the raised hands get the grip too.** The human's grip is for every joined hand, and a safety
+  rule. Palm on palm with the fingers through each other is the hold the human called no good, and the turns are the
+  moments most seen.
+  - In a turn, her hand pivots on her fingertips in his cup, turning with her own arm, not with his hand. So her
+    shoulder needn't follow his wrist.
+  - His hand rises as high as the underarm pass's 10 cm over her head needs, as a lead raises his hand to clear her.
+  - If an instance still can't be solved, the round reports which, and nothing is forced.
+- **Question 153: the 30° tilt is taken for now.** The closes read as a cup, and square put her fingers into his on 1–2%
+  of frames. The human corrected this hand once already, so the human sees the closes and may ask for it squarer.
+- **Question 154: accepted.** Her fingertips sit about 1 cm above his fingers at the median: "resting", and not visible
+  at the animatic's size. Route (b)'s prompts say "resting".
+- **Question 155:**
+  - **S5.7:** "heading for the door" is enough. They go out after its cut.
+  - **S5.2 still has no dark-skinned dancer in view,** and the leaving couple can't reach it from 12 m. So a dark-skinned
+    dancer is already off the floor by the rack before 124, and in S5.2's frame, clear of her path and of the door. They
+    are getting into a coat or changing shoes. They come from the perimeter's pool: adult-reading, not figs 2, 8, 23 or
+    43. They're a dancer, not a service role (decisions 69).
+  - **The leaving couple** gets a simple coat mime at the rack: a reach, an arm into a sleeve. There are no props in the
+    rig; the animatic may hang coats.
+- **The review camera** for a close hold sits above or on the open side of the joined hands, not into a body.
+- **Taken from round 37:**
+  - the grip's code (221), the raised hands' fallback (222, now to be replaced) and the tilt (223), switched off until
+    round 38 passes;
+  - the leaving couple's walk (224);
+  - the review renderer (225).

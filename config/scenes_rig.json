@@ -330,5 +330,128 @@
   "_hands_r34": "round 34 (question 140, decisions 102): her hold on the hook ends at 130.2 (was 130.3), so the release to 132.0 is slower"
  },
  "lift_beats": 0.75,
- "_lift_beats": "a foot standing between steps lifts at most this many beats before its next step lands (dance_scenes.ScenePlan._late_lifts)"
+ "_lift_beats": "a foot standing between steps lifts at most this many beats before its next step lands (dance_scenes.ScenePlan._late_lifts)",
+ "leavers": {
+  "_doc": "Round 37 (decisions 109 C31, 111 question 150 (a)): the dark-skinned couple E04b leaving through the door on the door scene's clock: they walk off the floor behind her from walk_b (S5.2 is framed on her, and they're still on the far side of the floor then), wait by the coat rack (marks, facing it: collecting their coats, mime only, no new props) through S5.6, and go out through the door after she turns back (exit_b; the follow exit_delay_s behind him), round the third dancer, who stays by the door. Off-beat walks at cadence_hz, stride_m (exit_cadence_hz, exit_stride_m on the way out), each leg's step from the foot on the turn's side (exit_free). Solve figures from the crowd's (solve_fig). blender dance_scenes.py -- leavers <out>: leavers.npz, leavers_checks.json.",
+  "b": [
+   123.5,
+   146.5
+  ],
+  "walk_b": 124.3,
+  "exit_b": 140.1,
+  "cadence_hz": 1.8,
+  "stride_m": 0.7,
+  "lead": {
+   "name": "lead_E04b",
+   "solve_fig": 11,
+   "start": [
+    6.14,
+    -4.044
+   ],
+   "start_yaw": -174.0,
+   "to_mark": [
+    [
+     4.4,
+     -6.3
+    ],
+    [
+     3.45,
+     -9.8
+    ],
+    [
+     3.45,
+     -13.9
+    ],
+    [
+     4.3,
+     -14.95
+    ]
+   ],
+   "mark_yaw": -40.0,
+   "exit": [
+    [
+     5.3,
+     -14.7
+    ],
+    [
+     5.8,
+     -14.85
+    ],
+    [
+     6.05,
+     -15.25
+    ],
+    [
+     6.0,
+     -15.7
+    ],
+    [
+     6.0,
+     -17.8
+    ]
+   ],
+   "exit_yaw": -90.0,
+   "exit_delay_s": 0.0,
+   "exit_free": "L"
+  },
+  "follow": {
+   "name": "follow_E04b",
+   "solve_fig": 27,
+   "start": [
+    4.999,
+    -4.199
+   ],
+   "start_yaw": 16.4,
+   "to_mark": [
+    [
+     4.0,
+     -6.1
+    ],
+    [
+     2.95,
+     -9.8
+    ],
+    [
+     2.95,
+     -14.75
+    ],
+    [
+     3.75,
+     -15.45
+    ]
+   ],
+   "mark_yaw": -23.0,
+   "exit": [
+    [
+     4.6,
+     -15.0
+    ],
+    [
+     5.25,
+     -14.82
+    ],
+    [
+     5.75,
+     -14.92
+    ],
+    [
+     6.0,
+     -15.3
+    ],
+    [
+     6.0,
+     -15.7
+    ],
+    [
+     6.0,
+     -17.0
+    ]
+   ],
+   "exit_yaw": -90.0,
+   "exit_delay_s": 0.25,
+   "exit_free": "L"
+  },
+  "exit_stride_m": 0.55,
+  "exit_cadence_hz": 2.0
+ }
 }

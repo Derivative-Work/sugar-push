@@ -298,7 +298,10 @@ def _keep_arms(ld):
                 B.M(f"{s}ForeArm").copy(), w0.get(s) or B.wrist_angles(s)) for s in ("Left", "Right")}
 
 
-def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0):
+_SWIVEL_PREV = {}
+
+
+def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0, sw_state=None):
     """His arm brought back to the hand it had: the elbow on the circle the moved shoulder and the kept wrist allow (with
     swivel_scan, turned to where the wrist bends least against its limits, measured as the rig's; without, the circle's
     point nearest where the dance had the elbow), each bone turned from its world orientation before the lean by the least
@@ -343,6 +346,40 @@ def _arm_back(B, side, keep, swivel_scan=True, turn_deg=0.0):
         if not swivel_scan:
             # (the circle's point nearest where the dance had the elbow)
             place(0.0)
+        elif swivel_scan == "limit":
+            # (round 37, the grip: the dance's own elbow unless the wrist would bend past its limits there; then the
+            # nearest swivel, either way in 5-degree steps up to 75, that brings it within them, else the least past;
+            # with sw_state (key, t, deg/s), nearest to the last frame's swivel and no faster than deg/s from it, so the
+            # elbow doesn't hop between frames)
+            th0_ = 0.0
+            pv_ = None
+            if sw_state is not None:
+                st5_ = _SWIVEL_PREV.get(sw_state[0])
+                if st5_ is not None and abs(st5_[0] - sw_state[1]) < 1e-6:
+                    pv_ = st5_[2]  # (solved again this frame: from the same last frame)
+                elif st5_ is not None and 0.0 < sw_state[1] - st5_[0] <= 0.05:
+                    pv_ = (st5_[0], st5_[1])
+                if pv_ is not None:
+                    th0_ = pv_[1]
+            best = None
+            for k in sorted(range(-15, 16), key=lambda k_: (abs(math.radians(5.0 * k_) - th0_), abs(k_))):
+                c = place(math.radians(5.0 * k))
+                if c <= 1.0:
+                    best = (c, math.radians(5.0 * k))
+                    break
+                if best is None or c < best[0] - 1e-9:
+                    best = (c, math.radians(5.0 * k))
+            th_ = best[1]
+            if pv_ is not None:
+                mx_ = math.radians(sw_state[2]) * (sw_state[1] - pv_[0])
+                th_ = pv_[1] + max(-mx_, min(mx_, th_ - pv_[1]))
+            elif sw_state is not None:
+                # (a hand just taken: from the dance's own elbow)
+                mx_ = math.radians(sw_state[2]) / 30.0
+                th_ = max(-mx_, min(mx_, th_))
+            place(th_)
+            if sw_state is not None:
+                _SWIVEL_PREV[sw_state[0]] = (sw_state[1], th_, pv_)
         else:
             # the least bend near the dance's own elbow (within 75 degrees of it; ties to the nearer)
             best = None
@@ -753,145 +790,290 @@ def _segs(B, side, fingers):
     return out
 
 
+def _palm_segs(B, side):
+    """His palm as bones for the fingers to rest on: the wrist to each finger's knuckle."""
+    W_ = B.head(f"{side}Hand")
+    return [("Palm", 0, W_, B.head(f"{side}Hand{f}1")) for f in _FING]
+
+
+def _seg_seg(a, b, c, e):
+    return min(_seg_d(a, c, e), _seg_d(b, c, e), _seg_d((a + b) / 2, c, e), _seg_d(c, a, b), _seg_d(e, a, b))
+
+
+def _finger_clear(Bf, fs, f, k0, others, r2):
+    """How far the finger f's bones from joint k0 on are clear of the other hand's bones (m; negative: into them)."""
+    pts = [Bf.head(f"{fs}Hand{f}1"), Bf.head(f"{fs}Hand{f}2"), Bf.head(f"{fs}Hand{f}3"), Bf.tail(f"{fs}Hand{f}3")]
+    best = 9.0
+    for k in range(k0 - 1, 3):
+        a, b = pts[k], pts[k + 1]
+        for _g, _j, c, e in others:
+            best = min(best, _seg_seg(a, b, c, e) - r2)
+    return best
+
+
+def _curl_to_contact(Bf, fs, f, others, spec, r2, step):
+    """Her finger f curled joint by joint, from the knuckle out, each joint as far as spec's most allows without going into
+    the other hand (round 37): it comes to rest on his fingers or his palm where they are in its way."""
+    lo, hi = spec["open"], spec["most"]
+    for k in (1, 2, 3):
+        Bf.flex(fs, f, k, lo[k - 1])
+    for k in (1, 2, 3):
+        done_ = lo[k - 1]
+        while done_ + step <= hi[k - 1] + 1e-6:
+            Bf.flex(fs, f, k, step)
+            if _finger_clear(Bf, fs, f, k, others, r2) < -0.002:
+                Bf.flex(fs, f, k, -step)
+                break
+            done_ += step
+
+
+def _grip_guard(fl, key, t, B, side, dlt, vmax):
+    """Her wrist's move for the grip held so the wrist goes no faster than vmax, or than the dance's own wrist went this
+    frame where that's faster (the dance's own speed is the dance's), from where it was last frame: in the world and
+    against her hips, the audit's two frames for a held hand (round 37). Returns the move and the wrist's own places."""
+    st = fl.__dict__.setdefault("_grip_wprev", {})
+    own = {f_: B.head(f"{side}Hand") - (B.head("Hips") if f_ == "hips" else Vector()) for f_ in ("world", "hips")}
+    for _it in range(3):
+        for f_ in ("world", "hips"):
+            pq = st.get(key + (f_,))
+            if pq is None or not (0.0 < t - pq[0] <= 0.05):
+                continue
+            allow = max(vmax * (t - pq[0]), (own[f_] - pq[2]).length)
+            fin = own[f_] + dlt - pq[1]
+            if fin.length > allow:
+                dlt = pq[1] + fin * (allow / fin.length) - own[f_]
+    return dlt, own
+
+
+def _grip_guard_store(fl, key, t, B, side, own):
+    st = fl.__dict__.setdefault("_grip_wprev", {})
+    for f_ in ("world", "hips"):
+        st[key + (f_,)] = (t, B.head(f"{side}Hand") - (B.head("Hips") if f_ == "hips" else Vector()), own[f_].copy())
+
+
 def grip_hands(fl, t, conn):
-    """The grip at each joined hand this frame (not the whip's hand on her back): her fingers hooked, his hand a cup moved
-    so his curled fingers' knuckles sit under her fingers, his arm brought back to it; the grip's checks noted."""
-    if GRIP is None or not conn:
+    """The grip at each joined hand this frame (round 37, decisions 111), after the arms are solved on the grip's targets:
+    his hand a cup; her hand seated on it (her proximal phalanges over the ridge of his curled middle and ring fingers, her
+    arm brought to it, the move eased and rate-limited); her fingers curled from the knuckles out until they rest on his
+    fingers or palm; the grip's checks noted."""
+    if GRIP is None:
         return
     D = fl.dancers
     jw = {}
-    for L, w in conn:
+    rtd_ = (GRIP.get("cup") or {}).get("raised_to_dance")
+    raised_ = fl.report.setdefault("grip_raised_frames", {})
+    for L, w in (conn or []):
         if L.kind != "hand" or w <= 1e-3 or L.lead not in D or L.follow not in D:
             continue
         k = (L.lead, L.lside, L.follow, L.fside)
+        if rtd_:
+            # (raised, the dance's own hands, as the arm solve's targets go back to them: round 37)
+            rb_ = DS.smoother(min(1.0, float(np.clip(L.r(t)[0], 0.0, 1.0)) / rtd_))
+            if rb_ > 0.5 and w >= 0.999:
+                raised_[f"{k[0]}:{k[1]}/{k[2]}:{k[3]}"] = raised_.get(f"{k[0]}:{k[1]}/{k[2]}:{k[3]}", 0) + 1
+            w = w * (1.0 - rb_)
+            if w <= 1e-3:
+                continue
         jw[k] = max(jw.get(k, 0.0), min(1.0, w))
+    Bc = fl.cfg["body"]
+    r2 = 2.0 * GRIP["checks"]["finger_r_m"]
+    st_ = getattr(fl, "_grip_prev", None)
+    if st_ is None:
+        st_ = fl._grip_prev = {}
+    G0_ = GRIP["seat"]
+    held_ = {(fn_, fs_) for (_l, _s, fn_, fs_) in jw}
+    for (fn_, fs_), pv_ in list(st_.items()):
+        # a hand let go: its move for the grip eased out at rate_mps, her arm brought to it
+        if (fn_, fs_) in held_ or fn_ not in D or not (0.0 < t - pv_[0] <= 0.05) or pv_[1].length < 1e-5:
+            continue
+        mxs_ = G0_.get("rate_mps", 1.0) * (t - pv_[0])
+        dlt_ = pv_[1] * max(0.0, 1.0 - mxs_ / pv_[1].length)
+        Bf_ = D[fn_].body
+        st_[(fn_, fs_)] = (t, dlt_.copy())
+        # (the move eased out as it would go; what's applied no faster than the guard allows)
+        if G0_.get("wrist_vmax_mps"):
+            dlt_, own_ = _grip_guard(fl, (fn_, fs_), t, Bf_, fs_, dlt_, G0_["wrist_vmax_mps"])
+        Hm_, W_, E0_, MA_, MF_, _w = _keep_arms(D[fn_])[fs_]
+        Hm2_ = Hm_.copy()
+        Hm2_.translation = Hm_.translation + dlt_
+        _arm_back(Bf_, fs_, (Hm2_, W_ + dlt_, E0_, MA_, MF_, Bf_.wrist_angles(fs_)), GRIP.get("arm_swivel", True), GRIP.get("turn_hand_deg", 0.0),
+                  ((id(fl), fn_, fs_), t, GRIP.get("swivel_dps", 120.0)))
+        if G0_.get("wrist_vmax_mps"):
+            _grip_guard_store(fl, (fn_, fs_), t, Bf_, fs_, own_)
     if not jw:
         return
-    Bc = fl.cfg["body"]
-    done_f = set()
     for (ln, ls, fn, fs), w in sorted(jw.items(), key=lambda kv: -kv[1]):
         ld, fd = D[ln], D[fn]
         B, Bf = ld.body, fd.body
-        if (fn, fs) not in done_f:
-            if GRIP.get("align_her_hand"):
-                # her hand turned about her wrist so her fingers point back along his and her palm faces his (by w), the
-                # hand's own frame from the rig's palm axes
-                yl_, nl_, _tl = B.palm(ls)
-                yf_, nf_, _tf = Bf.palm(fs)
-                yt_, nt_ = -yl_, -nl_
-                A_ = Matrix((yf_, nf_, yf_.cross(nf_))).transposed()
-                ytn = (yt_ - nt_ * yt_.dot(nt_)).normalized()
-                B_ = Matrix((ytn, nt_, ytn.cross(nt_))).transposed()
-                q_ = (B_ @ A_.transposed()).to_quaternion()
-                q_ = Quaternion().slerp(q_, w * GRIP.get("align_w", 1.0))
-                Wf = Bf.head(f"{fs}Hand")
-                Bf.set_M(f"{fs}Hand", Matrix.Translation(Wf) @ q_.to_matrix().to_4x4() @ Matrix.Translation(-Wf) @
-                         Bf.M(f"{fs}Hand"))
-            _set_fingers(fd, fs, GRIP["follow"], w, Bc["curl_follow_conn"] if fd.role == "follow" else Bc["curl_lead_conn"])
-            done_f.add((fn, fs))
-        keep = _keep_arms(ld)
+        # his cup (a fixed shape, by the hand's weight on the connection)
         _set_fingers(ld, ls, GRIP["lead"], w, Bc["curl_lead_conn"] if ld.role == "lead" else Bc["curl_follow_conn"])
-        if GRIP.get("seat") == "contact":
-            # her middle and ring fingertips a finger's thickness (seat_gap_m, centre to centre) from the nearest of his
-            # middle and ring fingers' bones, after the ridge has set the hands roughly (two passes)
-            _, nf_, _ = Bf.palm(fs)
-            her_ = sum((Bf.head(f"{fs}Hand{f}{k}") for f in ("Middle", "Ring") for k in (2, 3)), Vector()) / 4.0
-            her_ = her_ + nf_ * GRIP.get("ridge_gap_m", 0.022)
-            his_ = (B.head(f"{ls}HandMiddle3") + B.head(f"{ls}HandRing3")) / 2.0
-            d0_ = her_ - his_
-            segs_ = _segs(B, ls, ("Middle", "Ring"))
-            acc_ = Vector()
-            for tp_ in (Bf.tail(f"{fs}HandMiddle3"), Bf.tail(f"{fs}HandRing3")):
-                best_ = None
-                for _f, _k, a_, b_ in segs_:
-                    ab_ = b_ - a_
-                    u_ = max(0.0, min(1.0, (tp_ - (a_ + d0_)).dot(ab_) / max(ab_.length_squared, 1e-12)))
-                    q_ = a_ + d0_ + ab_ * u_
-                    if best_ is None or (tp_ - q_).length < best_[0]:
-                        best_ = ((tp_ - q_).length, q_)
-                v_ = tp_ - best_[1]
-                if v_.length > 1e-6:
-                    acc_ += v_.normalized() * (v_.length - GRIP["seat_gap_m"])
-            her_, his_ = her_ + acc_ * 0.5, his_
-        elif GRIP.get("seat") == "ridge":
-            # the top of his curled middle and ring fingers (their last knuckles) under the middle of her middle and ring
-            # fingers' middle phalanges, a finger's thickness down along her palm's normal
-            _, nf_, _ = Bf.palm(fs)
-            her_ = sum((Bf.head(f"{fs}Hand{f}{k}") for f in ("Middle", "Ring") for k in (2, 3)), Vector()) / 4.0
-            her_ = her_ + nf_ * GRIP["seat_gap_m"]
-            his_ = (B.head(f"{ls}HandMiddle3") + B.head(f"{ls}HandRing3")) / 2.0
-        elif GRIP.get("seat", "knuckles") == "tips":
-            # her middle and ring fingertips inside his cup, on the palm side of his curled middle and ring fingers'
-            # middle phalanges (seat_gap_m in from their middle, toward his palm)
-            her_ = (Bf.tail(f"{fs}HandMiddle3") + Bf.tail(f"{fs}HandRing3")) / 2.0
-            mid_ = sum((B.head(f"{ls}Hand{f}{k}") for f in ("Middle", "Ring") for k in (2, 3)), Vector()) / 4.0
-            pc_ = B.palm_point(ls, 0.0)
-            in_ = (pc_ - mid_).normalized() if (pc_ - mid_).length > 1e-6 else -B.palm(ls)[0]
-            his_ = mid_ + in_ * GRIP["seat_gap_m"] + B.palm(ls)[1] * GRIP.get("seat_up_m", 0.0)
+        if GRIP["seat"].get("wrist_vmax_mps"):
+            # (his wrist too no faster than wrist_vmax_mps from last frame where the grip's spread would take it past)
+            wp_ = fl.__dict__.setdefault("_grip_wprev", {})
+            for fr3_ in ("world", "hips"):
+                o3_ = B.head("Hips") if fr3_ == "hips" else Vector()
+                W1_ = B.head(f"{ls}Hand") - o3_
+                pq_ = wp_.get((ln, ls, fr3_))
+                if pq_ is not None and 0.0 < t - pq_[0] <= 0.05:
+                    vm_ = GRIP["seat"]["wrist_vmax_mps"] * (t - pq_[0])
+                    fin_ = W1_ - pq_[1]
+                    if fin_.length > vm_:
+                        dl_ = pq_[1] + fin_ * (vm_ / fin_.length) - W1_
+                        kl_ = _keep_arms(ld)[ls]
+                        Hm_ = kl_[0].copy()
+                        Hm_.translation = Hm_.translation + dl_
+                        # (his elbow where the dance has it: a swivel taken only while the guard held him swung it 10 cm)
+                        _arm_back(B, ls, (Hm_, kl_[1] + dl_, kl_[2], kl_[3], kl_[4], B.wrist_angles(ls)), False, 0.0)
+            for fr3_ in ("world", "hips"):
+                wp_[(ln, ls, fr3_)] = (t, B.head(f"{ls}Hand") - (B.head("Hips") if fr3_ == "hips" else Vector()))
+        # her hand seated on it: the point a little along her proximal phalanges over his curled middle and ring fingers'
+        # middle phalanges, a finger's thickness up from them along her palm's normal (her hand's facing as the arm solve
+        # set it); the move eased in by w, rate-limited and bounded
+        keep_f = _keep_arms(fd)
+        base_f = Bc["curl_follow_conn"] if fd.role == "follow" else Bc["curl_lead_conn"]
+        # (her fingers first open, as the seat is measured on them)
+        for f in _FING:
+            for k in (1, 2, 3):
+                Bf.flex(fs, f, k, w * (GRIP["follow"]["open"][k - 1] - base_f[0]))
+        yf_, nf_, _tf = Bf.palm(fs)
+        if GRIP.get("cup") and GRIP["cup"].get("tips_at"):
+            # (round 37: her fingers set to a nominal hook, her middle and ring fingertips placed at the cup's point in his
+            # hand's own frame: along his fingers, out of his palm into the cup, up from his palm's surface middle)
+            for f in _FING:
+                for k in (1, 2, 3):
+                    Bf.flex(fs, f, k, w * (GRIP["cup"]["hook"][k - 1] - GRIP["follow"]["open"][k - 1]))
+            yl4_, nl4_, _t4 = B.palm(ls)
+            if GRIP["cup"].get("tips_on"):
+                # (on his own bones: the middle of the named phalanges, up_m above them, toward_palm_m in toward his palm,
+                # along_m along his fingers)
+                TO_ = GRIP["cup"]["tips_on"]
+                ridge = sum(((B.head(f"{ls}Hand{b_}") + B.tail(f"{ls}Hand{b_}")) / 2.0 for b_ in TO_["bones"]), Vector()) / len(TO_["bones"])
+                ridge = ridge + Vector((0.0, 0.0, TO_["up_m"])) - nl4_ * TO_.get("toward_palm_m", 0.0) + yl4_ * TO_.get("along_m", 0.0)
+            else:
+                A_, Bm_, Cz_ = GRIP["cup"]["tips_at"]
+                ridge = B.palm_point(ls, 0.0) + yl4_ * A_ + nl4_ * Bm_ + Vector((0.0, 0.0, Cz_))
+            mcp = (Bf.tail(f"{fs}HandMiddle3") + Bf.tail(f"{fs}HandRing3")) / 2.0
+            nf_ = Vector((0.0, 0.0, -1.0))
+        elif GRIP.get("cup") and GRIP["cup"].get("knuckles_at"):
+            # (her knuckles' place in his hand's own frame: along his fingers, out of his palm into the cup, up; from his
+            # palm's surface middle; round 37, the cup measured)
+            yl4_, nl4_, _t4 = B.palm(ls)
+            A_, Bm_, Cz_ = GRIP["cup"]["knuckles_at"]
+            ridge = B.palm_point(ls, 0.0) + yl4_ * A_ + nl4_ * Bm_ + Vector((0.0, 0.0, Cz_))
+            nf_ = Vector((0.0, 0.0, -1.0))
+        elif GRIP.get("cup"):
+            # the cup's middle: his palm's surface middle and his curled fingers' and thumb's tips; its rim the highest of
+            # his thumb's and fingers' joints
+            pts_ = [B.palm_point(ls)] + [B.tail(f"{ls}Hand{f}3") for f in ("Thumb", "Index", "Middle", "Ring")]
+            cc_ = sum(pts_, Vector()) / len(pts_)
+            rf_ = GRIP["cup"].get("rim_from", ["Thumb", "Index", "Middle", "Ring"])
+            rim_ = max(p_.z for p_ in [B.head(f"{ls}Hand{f}{k}") for f in rf_ for k in (2, 3)] +
+                       [B.tail(f"{ls}Hand{f}3") for f in rf_])
+            dh_ = Vector((Bf.head(f"{fs}Hand").x - cc_.x, Bf.head(f"{fs}Hand").y - cc_.y, 0.0))
+            dh_ = dh_.normalized() if dh_.length > 1e-6 else Vector((1.0, 0.0, 0.0))
+            ridge = Vector((cc_.x, cc_.y, rim_)) + dh_ * GRIP["cup"]["knuckles_out_m"]
+            # (and in from his thumb toward the cup's open side, along his palm's normal: her fingers came down on his thumb)
+            pn_ = B.palm(ls)[1]
+            ridge = ridge + Vector((pn_.x, pn_.y, 0.0)) * GRIP["cup"].get("medial_m", 0.0)
+            nf_ = Vector((0.0, 0.0, -1.0))
+        elif GRIP["seat"].get("top"):
+            # (the top of his curled middle and ring fingers, toward her palm: their joints and tips taken by how far they
+            # stand out along her palm's reverse normal)
+            pts_ = [B.head(f"{ls}Hand{f}{k}") for f in ("Middle", "Ring") for k in (2, 3)] + \
+                [B.tail(f"{ls}Hand{f}3") for f in ("Middle", "Ring")]
+            up_ = -Bf.palm(fs)[1]
+            hmax_ = max(p_.dot(up_) for p_ in pts_)
+            top_ = [p_ for p_ in pts_ if p_.dot(up_) > hmax_ - 0.012]
+            ridge = sum(top_, Vector()) / len(top_)
         else:
-            # his curled middle and ring fingers' knuckles under the middle of her proximal phalanges
-            _, nf_, _ = Bf.palm(fs)
-            her_ = sum((Bf.head(f"{fs}Hand{f}{k}") for f in ("Middle", "Ring") for k in (1, 2)), Vector()) / 4.0
-            her_ = her_ + nf_ * GRIP["seat_gap_m"]
-            his_ = (B.head(f"{ls}HandMiddle2") + B.head(f"{ls}HandRing2")) / 2.0
-        dlt = (her_ - his_) * w
-        mx_ = GRIP.get("move_max_m")
+            ridge = sum((B.head(f"{ls}Hand{f}{k}") for f in ("Middle", "Ring") for k in (2, 3)), Vector()) / 4.0
+        if not (GRIP.get("cup") and GRIP["cup"].get("tips_at")):
+            mcp = (Bf.head(f"{fs}HandMiddle1") + Bf.head(f"{fs}HandRing1")) / 2.0
+        G_ = GRIP["seat"]
+        Pp = mcp + (yf_ * G_["along_m"] if not GRIP.get("cup") else Vector())
+        dlt = (ridge - nf_ * G_["gap_m"] - Pp) * w
+        dlt0_ = dlt.copy()
+        mx_ = G_.get("max_m")
         if mx_ and dlt.length > mx_:
             dlt = dlt * (mx_ / dlt.length)
-        if GRIP.get("move_rate_mps"):
-            # (his hand's move for the grip changes no faster than move_rate_mps from the last frame solved, in his
-            # hand's own frame, so the grip never jerks his hand where the connection turns)
-            st_ = getattr(fl, "_grip_prev", None)
-            if st_ is None:
-                st_ = fl._grip_prev = {}
-            Rh_ = B.M(f"{ls}Hand").to_3x3().normalized()
-            loc_ = Rh_.inverted() @ dlt
-            pv_ = st_.get((ln, ls))
+        # then lifted off his hand along her palm's normal until her open fingers clear his fingers and palm (the cup's:
+        # lift_against)
+        others = _segs(B, ls, tuple(GRIP["seat"].get("lift_against", list(_FING) + ["Thumb"]))) + _palm_segs(B, ls)
+        nk_ = GRIP["seat"].get("lift_bones", 1)
+        prox = [(a_, b_) for _f, _k, a_, b_ in _segs(Bf, fs, tuple(G_.get("lift_fingers", _FING))) if _k < nk_]
+        lift_ = 0.0
+        # (the cup's fingertip seat: lifted only where her hooked fingers would go more than lift_tol_m into his hand)
+        tips_mode_ = bool(GRIP.get("cup") and GRIP["cup"].get("tips_at"))
+        tol_ = G_.get("lift_tol_m", 0.0) if tips_mode_ else 0.0
+        while lift_ < G_.get("lift_max_m", 0.06) and (not tips_mode_ or G_.get("lift_tol_m") is not None):
+            off_ = dlt - nf_ * lift_
+            clr_ = min(_seg_seg(a + off_, b + off_, c, e) for a, b in prox for _g, _j, c, e in others) - (r2 - tol_)
+            if clr_ >= 0.0:
+                break
+            lift_ += 0.003
+        dlt = dlt - nf_ * lift_
+        # (her hand's whole move for the grip, per her hand, follows its target no faster than rate_mps, carried from one
+        # hold to the next and eased out after a hand lets go: a new hold's move starting from nothing, or a hold's move
+        # dropped as it ended, jumped her wrist up to 2.2 m/s)
+        pv_ = st_.get((fn, fs))
+        if G_.get("rate_mps"):
             if pv_ is not None and 0.0 < t - pv_[0] <= 0.05:
-                stp_ = loc_ - pv_[1]
-                mxs_ = GRIP["move_rate_mps"] * (t - pv_[0])
+                stp_ = dlt - pv_[1]
+                mxs_ = G_["rate_mps"] * (t - pv_[0])
                 if stp_.length > mxs_:
-                    loc_ = pv_[1] + stp_ * (mxs_ / stp_.length)
-            st_[(ln, ls)] = (t, loc_.copy())
-            dlt = Rh_ @ loc_
-        if GRIP.get("move_his_hand"):
-            Hm, W, E0, MA, MF, wr0 = keep[ls]
-            Hm2 = Hm.copy()
-            Hm2.translation = Hm.translation + dlt
-            _arm_back(B, ls, (Hm2, W + dlt, E0, MA, MF, wr0), True, GRIP.get("turn_hand_deg", 0.0))
-        if GRIP.get("resolve_iters"):
-            # (fingers off fingers: where one of hers is into one of his by more than resolve_m, her finger straightens a
-            # little at that joint and the ones after it, or, when hers has nothing left to give, his; a few passes)
-            give_ = {}
-            r2_ = 2.0 * GRIP["checks"]["finger_r_m"]
-            for _ in range(GRIP["resolve_iters"]):
-                hs_ = _segs(B, ls, _FING + ("Thumb",))
-                fs_ = _segs(Bf, fs, _FING + ("Thumb",))
-                worst_ = None
-                for f1, k1, a, b in fs_:
-                    for g1, j1, c, e in hs_:
-                        dd = min(_seg_d(a, c, e), _seg_d(b, c, e), _seg_d((a + b) / 2, c, e), _seg_d(c, a, b),
-                                 _seg_d(e, a, b))
-                        if r2_ - dd > (worst_[0] if worst_ else GRIP["resolve_m"]):
-                            worst_ = (r2_ - dd, f1, k1, g1, j1)
-                if worst_ is None:
-                    break
-                _p, f1, k1, g1, j1 = worst_
-                st_ = GRIP.get("resolve_step_deg", 6.0)
-                if f1 != "Thumb" and give_.get((fn, f1), 0.0) < GRIP.get("resolve_max_deg", 30.0):
-                    for kk in range(k1 + 1, 4):
-                        Bf.flex(fs, f1, kk, -st_)
-                    give_[(fn, f1)] = give_.get((fn, f1), 0.0) + st_
-                elif g1 != "Thumb" and give_.get((ln, g1), 0.0) < GRIP.get("resolve_max_deg", 30.0):
-                    for kk in range(j1 + 1, 4):
-                        B.flex(ls, g1, kk, -st_)
-                    give_[(ln, g1)] = give_.get((ln, g1), 0.0) + st_
-                else:
-                    break
+                    dlt = pv_[1] + stp_ * (mxs_ / stp_.length)
+            elif pv_ is None or t - pv_[0] > 0.5:
+                dlt = dlt * 0.0
+        st_[(fn, fs)] = (t, dlt.copy())
+        fl.__dict__.setdefault("_grip_seen", set()).add((fn, fs))
+        if G_.get("wrist_vmax_mps"):
+            # (her wrist no faster than wrist_vmax_mps from where it was last frame, where the grip's own move would take
+            # it past that: the dance's own speed is the dance's)
+            dlt, own_ = _grip_guard(fl, (fn, fs), t, Bf, fs, dlt, G_["wrist_vmax_mps"])
+        Hm, W, E0, MA, MF, _wr = keep_f[fs]
+        Hm2 = Hm.copy()
+        Hm2.translation = Hm.translation + dlt
+        _arm_back(Bf, fs, (Hm2, W + dlt, E0, MA, MF, Bf.wrist_angles(fs)), GRIP.get("arm_swivel", True), GRIP.get("turn_hand_deg", 0.0),
+                  ((id(fl), fn, fs), t, GRIP.get("swivel_dps", 120.0)))
+        if G_.get("wrist_vmax_mps"):
+            _grip_guard_store(fl, (fn, fs), t, Bf, fs, own_)
+        # her thumb relaxed and away, her fingers curled until they rest on him
+        tx = GRIP["follow"].get("thumb1_x", 0.0)
+        if tx:
+            b_ = DB.bn(f"{fs}HandThumb1")
+            Bf.basis[b_] = Bf.basis[b_] @ Matrix.Rotation(math.radians(w * tx), 4, "X")
+            Bf._dirty(b_)
+        others = _segs(B, ls, _FING + ("Thumb",)) + _palm_segs(B, ls)
+        tips0_ = [Bf.tail(f"{fs}Hand{f}3").copy() for f in ("Middle", "Ring")]
+        if GRIP.get("cup") and GRIP["cup"].get("tips_at"):
+            # (her fingers from the nominal hook straightened, joint by joint from the tip, where they're into his hand)
+            st6_ = GRIP["follow"].get("step_deg", 6.0)
+            for f in GRIP["cup"].get("tuck", []):
+                # (a finger landing on his thumb or the back of his hand tucked first: curled on, up to most, until clear)
+                for _ in range(10):
+                    if _finger_clear(Bf, fs, f, 1, others, r2) >= -0.002:
+                        break
+                    for k in (2, 3):
+                        Bf.flex(fs, f, k, st6_)
+            for f in _FING:
+                for _ in range(12):
+                    if _finger_clear(Bf, fs, f, 1, others, r2) >= -0.002:
+                        break
+                    for k in (3, 2, 1):
+                        Bf.flex(fs, f, k, -st6_ * (0.5 if k == 1 else 1.0))
+            if GRIP["cup"].get("tips_curl"):
+                # (then curled on from the hook, joint by joint, until they rest on his fingers)
+                for f in _FING:
+                    _curl_to_contact(Bf, fs, f, others, {"open": [0.0, 0.0, 0.0], "most": [
+                        w * max(0.0, x - y) for x, y in zip(GRIP["follow"]["most"], GRIP["cup"]["hook"])]}, r2, st6_)
+        else:
+            for f in _FING:
+                # (from open, curled to contact, all by w)
+                spec_ = {"open": [0.0, 0.0, 0.0], "most": [w * (x - y) for x, y in zip(GRIP["follow"]["most"], GRIP["follow"]["open"])]}
+                _curl_to_contact(Bf, fs, f, others, spec_, r2, GRIP["follow"].get("step_deg", 6.0))
         if w < 0.999:
             continue
-        # the grip's checks (round 36): her fingertips on his middle and ring fingers, no finger through a finger, his
-        # thumb tip not over her hand
+        # the grip's checks (round 36)
         C_ = GRIP["checks"]
         R_ = fl.report.setdefault("grip_frames", {})
         key_ = f"{ln}:{ls}/{fn}:{fs}"
@@ -899,32 +1081,37 @@ def grip_hands(fl, t, conn):
         r_ = {"frames": 1, "moved": dlt.length}
         his_segs = _segs(B, ls, ("Middle", "Ring"))
         tips = [Bf.tail(f"{fs}Hand{f}3") for f in ("Middle", "Ring")]
-        dt_ = max(min(_seg_d(p, a, b) for _f, _k, a, b in his_segs) for p in tips)
-        r_["tips"] = dt_
-        hs_all = _segs(B, ls, _FING + ("Thumb",))
-        fs_all = _segs(Bf, fs, _FING + ("Thumb",))
+        r_["tips"] = max(min(_seg_d(p, a, b) for _f, _k, a, b in his_segs) for p in tips)
         pen = 0.0
         worst_ = None
-        for _f, _k, a, b in fs_all:
-            for _g, _j, c, e in hs_all:
-                dd = min(_seg_d(a, c, e), _seg_d(b, c, e), _seg_d((a + b) / 2, c, e), _seg_d(c, a, b), _seg_d(e, a, b))
-                if 2.0 * C_["finger_r_m"] - dd > pen:
-                    pen = 2.0 * C_["finger_r_m"] - dd
-                    worst_ = (_f, _k, _g, _j)
-        if os.environ.get("GRIP_DEBUG") and fr_ % 60 == 0:
-            Hi = B.M(f"{ls}Hand").inverted()
-            loc = lambda P_: tuple(round(x, 3) for x in (Hi @ P_))
-            print(f"GRIPDBG {key_} t={t:.2f} worst {worst_} pen {pen:.4f} tips_d {dt_:.3f} | his M: "
-                  f"{[loc(B.head(f'{ls}HandMiddle{k}')) for k in (1, 2, 3)]} tip {loc(B.tail(f'{ls}HandMiddle3'))} | her M: "
-                  f"{[loc(Bf.head(f'{fs}HandMiddle{k}')) for k in (1, 2, 3)]} tip {loc(Bf.tail(f'{fs}HandMiddle3'))} | "
-                  f"his palm n {tuple(round(x, 2) for x in (Hi.to_3x3() @ B.palm(ls)[1]))}", flush=True)
+        for _f, _k, a, b in _segs(Bf, fs, _FING + ("Thumb",)):
+            for _g, _j, c, e in _segs(B, ls, _FING + ("Thumb",)):
+                dd = _seg_seg(a, b, c, e)
+                if r2 - dd > pen:
+                    pen, worst_ = r2 - dd, (_f, _k, _g, _j)
         r_["pen"] = pen
         r_["worst"] = worst_
         th = B.tail(f"{ls}HandThumb3")
         pc = Bf.palm_point(fs, 0.0)
-        yf_, nf2_, tf_ = Bf.palm(fs)
+        yf2_, nf2_, tf2_ = Bf.palm(fs)
         q = th - pc
-        r_["thumb_over"] = bool(q.dot(-nf2_) > C_["thumb_over_m"] and abs(q.dot(tf_)) < 0.045 and -0.04 < q.dot(yf_) < 0.11)
+        r_["thumb_over"] = bool(q.dot(-nf2_) > C_["thumb_over_m"] and abs(q.dot(tf2_)) < 0.045 and -0.04 < q.dot(yf2_) < 0.11)
+        if os.environ.get("GRIP_DUMP") and fr_ % 90 == 0:
+            yl3_, nl3_, tl3_ = B.palm(ls)
+            o_ = B.palm_point(ls, 0.0)
+            loc3_ = lambda P_: "(%.3f %.3f %.3f)" % ((P_ - o_).dot(yl3_), (P_ - o_).dot(nl3_), (P_ - o_).z)
+            print(f"GRIPDUMP {key_} t={t:.2f} [his frame: along his fingers, out of his palm, up] | his: thumb "
+                  + " ".join(loc3_(B.head(f"{ls}HandThumb{k}")) for k in (1, 2, 3)) + " tip " + loc3_(B.tail(f"{ls}HandThumb3"))
+                  + " | index " + " ".join(loc3_(B.head(f"{ls}HandIndex{k}")) for k in (1, 2, 3)) + " tip " + loc3_(B.tail(f"{ls}HandIndex3"))
+                  + " | middle " + " ".join(loc3_(B.head(f"{ls}HandMiddle{k}")) for k in (1, 2, 3)) + " tip " + loc3_(B.tail(f"{ls}HandMiddle3"))
+                  + " | her middle " + " ".join(loc3_(Bf.head(f"{fs}HandMiddle{k}")) for k in (1, 2, 3)) + " tip " + loc3_(Bf.tail(f"{fs}HandMiddle3"))
+                  + " | her ring tip " + loc3_(Bf.tail(f"{fs}HandRing3")) + " pinky tip " + loc3_(Bf.tail(f"{fs}HandPinky3"))
+                  + f" | his palm normal z {nl3_.z:.2f} fingers z {yl3_.z:.2f} worst {worst_}"
+                  + " | target " + loc3_(ridge) + " her tips before " + " ".join(loc3_(p_) for p_ in tips0_)
+                  + f" | move asked {dlt0_.length:.3f} made {dlt.length:.3f}", flush=True)
+        if os.environ.get("GRIP_DEBUG") and fr_ % 60 == 0:
+            print(f"GRIPDBG {key_} t={t:.2f} worst {worst_} pen {pen:.4f} tips_d {r_['tips']:.3f} moved {dlt.length:.3f}",
+                  flush=True)
         R_.setdefault(key_, {})[fr_] = r_
 
 
@@ -2428,11 +2615,77 @@ class Floor:
                 yl = (dvec + Z * (-0.25 + 1.25 * r)).normalized()
                 yf = (-dvec + Z * (-0.25 - 0.75 * r)).normalized()
             nf = (-nl).normalized()
-            if GRIP is not None and GRIP.get("sep_m"):
+            if GRIP is not None and GRIP.get("cup"):
+                # (round 37, human interventions 42: his hand sideways as if holding a cup, the palm toward the middle, the
+                # thumb on top, the fingers toward her and curled round below; hers above it, palm down, her fingers toward
+                # him to hook down into the cup; raised, the same cup with the hand, its fingers a little up)
+                CU_ = GRIP["cup"]
+                # (raised, back toward the dance's own raised hands by raised_to_dance: their facing and palm on palm,
+                # where the underarm pass, the shoulders and the wrists were tuned; the seat after the arms still puts
+                # her fingers in his cup)
+                rb_ = DS.smoother(min(1.0, r / CU_["raised_to_dance"])) if CU_.get("raised_to_dance") else 0.0
+                base_ = (yl.copy(), nl.copy(), yf.copy(), nf.copy())
+                dh_ = Vector((dvec.x, dvec.y, 0.0))
+                dh_ = dh_.normalized() if dh_.length > 1e-6 else ld.state["f"].copy()
+                sgm_ = 1.0 if L.lside == "Left" else -1.0
+                med_ = Vector((ld.state["l"].x, ld.state["l"].y, 0.0)) * (-sgm_)
+                yl = (dh_ + Z * (CU_.get("fingers_up", 0.0) + CU_.get("fingers_up_raised", 0.4) * r)).normalized()
+                if CU_.get("lead_palm_up"):
+                    # (his palm toward the middle and a little up: square to the middle, his upper arm turned in past its
+                    # limit in the push's compression)
+                    med_ = (med_.normalized() + Z * CU_["lead_palm_up"]) if med_.length > 1e-6 else Z
+                nl = (med_ - yl * med_.dot(yl)).normalized()
+                yf = (-dh_ + Z * CU_.get("her_fingers_down", -0.2)).normalized()
+                nf = (-Z + dh_ * CU_.get("her_palm_toward_him", -0.3)).normalized()
+                sv_ = dh_ * CU_["sep_m"][0] + Z * CU_["sep_m"][1]
+                if rb_ > 0.0:
+                    yl = yl.lerp(base_[0], rb_).normalized()
+                    nl = nl.lerp(base_[1], rb_).normalized()
+                    yf = yf.lerp(base_[2], rb_).normalized()
+                    nf = nf.lerp(base_[3], rb_).normalized()
+                    sv_ = sv_.lerp(dvec * (2.0 * po), rb_)
+                if CU_.get("sep_rate_mps"):
+                    sp_ = self.__dict__.setdefault("_grip_sep", {})
+                    k_ = (L.follow, L.fside)
+                    pv_ = sp_.get(k_)
+                    if pv_ is not None and 0.0 < t - pv_[0] <= 0.05:
+                        st_ = sv_ - pv_[1]
+                        mx_ = CU_["sep_rate_mps"] * (t - pv_[0])
+                        if st_.length > mx_:
+                            sv_ = pv_[1] + st_ * (mx_ / st_.length)
+                    elif pv_ is None or t - pv_[0] > 0.5:
+                        sv_ = dvec * (2.0 * po)
+                    sp_[k_] = (t, sv_.copy())
+                Pl, Pf = C - sv_ * 0.5, C + sv_ * 0.5
+            elif GRIP is not None and GRIP.get("sep_m"):
                 # (round 36: the grip's palms apart about the joined point, her hand beyond his fingers and above his palm,
                 # along his fingers and his palm's normal, so her fingers can rest in his cup instead of palm on palm)
                 yl_ = (yl - nl * yl.dot(nl)).normalized()
-                sv_ = yl_ * GRIP["sep_m"][0] + nl * GRIP["sep_m"][1]
+                nls_ = nl
+                if GRIP.get("sep_r_window_s") and GRIP.get("raised", {}).get("on"):
+                    # (the spread's turn as a hand is raised taken over a longer window than the hand's own: the spread
+                    # turning with the raise in a third of a second swung her hand round his at 1.5 m/s)
+                    ws_ = GRIP["sep_r_window_s"]
+                    rs_ = float(np.mean([np.clip(L.r(t + dt_)[0], 0.0, 1.0) for dt_ in np.linspace(-ws_, ws_, 9)]))
+                    nls_ = (Z + 0.35 * dvec).lerp(dvec + Z * 0.15, rs_).normalized()
+                    yls_ = (dvec + Z * (-0.25 + 1.25 * rs_)).normalized()
+                    yl_ = (yls_ - nls_ * yls_.dot(nls_)).normalized()
+                sv_ = yl_ * GRIP["sep_m"][0] + nls_ * GRIP["sep_m"][1]
+                if GRIP.get("sep_rate_mps"):
+                    # (round 37: the palms' spread for the grip follows its target no faster than sep_rate_mps, and starts
+                    # from palm on palm when a hand is taken: where the hand's facing turns fast, as a hand is taken or
+                    # raised, the spread swung her hand to 2.1 m/s)
+                    sp_ = self.__dict__.setdefault("_grip_sep", {})
+                    k_ = (L.follow, L.fside)
+                    pv_ = sp_.get(k_)
+                    if pv_ is not None and 0.0 < t - pv_[0] <= 0.05:
+                        st_ = sv_ - pv_[1]
+                        mx_ = GRIP["sep_rate_mps"] * (t - pv_[0])
+                        if st_.length > mx_:
+                            sv_ = pv_[1] + st_ * (mx_ / st_.length)
+                    elif pv_ is None or t - pv_[0] > 0.5:
+                        sv_ = dvec * (2.0 * po)
+                    sp_[k_] = (t, sv_.copy())
                 Pl, Pf = C - sv_ * 0.5, C + sv_ * 0.5
                 if GRIP.get("her_along_his"):
                     # her fingers back along his line, level with it (her palm facing his), so they lie over his and hook
@@ -4315,6 +4568,8 @@ class Floor:
             w = max(hd.items(), key=lambda kv: kv[1][0])
             out["hips_drop_for_reach_max_m"] = [w[1][0], f"{w[0]} frame {w[1][1]}"]
             out["hips_drop_for_reach_by_person_m"] = {k: v[0] for k, v in hd.items()}
+        if R.get("grip_raised_frames"):
+            out["grip_raised_frames"] = R["grip_raised_frames"]
         if R.get("grip_frames"):
             # (round 36: the grip at each joined hand, over its frames at full weight in the span: her fingertips' distance
             # to his middle and ring fingers (m; contact within checks.contact_m), fingers into fingers (m, two radii less

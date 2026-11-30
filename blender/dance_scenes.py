@@ -322,6 +322,105 @@ def build_door(P):
                 yaw_smooth_s=E["yaw_smooth_s"], own_steps=own)
 
 
+def _walk_free(P, tr, path, t0, cadence_hz, stride_max, end_yaw, free):
+    """A walk off the beat (round 37: people leaving, not dancing): steps at cadence_hz from t0 along the polyline, no
+    longer than stride_max, the feet closed at its end facing end_yaw. Returns the time of the closing step."""
+    path = [np.asarray(p_, float) for p_ in path]
+    seg = [float(np.linalg.norm(path[i + 1] - path[i])) for i in range(len(path) - 1)]
+    total = sum(seg)
+    n = max(2, int(math.ceil(total / stride_max)))
+
+    def at(u_):
+        d_ = u_ * total
+        for i, L_ in enumerate(seg):
+            if d_ <= L_ or i == len(seg) - 1:
+                return path[i] + (path[i + 1] - path[i]) * (d_ / max(L_, 1e-9)), unit(path[i + 1] - path[i])
+            d_ -= L_
+    w_ = np.ones(n)
+    w_[[0, -1]], w_[[1, -2]] = 0.55, 0.85
+    prof = np.concatenate([[0.0], np.cumsum(w_)])
+    prof /= prof[-1]
+    foot = free
+    tp = t0
+    for i in range(1, n + 1):
+        c_, d_ = at(prof[i])
+        _c2, d2 = at(min(1.0, prof[i] + 0.35 / max(total, 1e-6)))
+        yaw = yaw_of(unit(d_ + d2))
+        if i == 1:
+            tw_ = ((yaw - tr.cur_yaw + 180.0) % 360.0) - 180.0
+            yaw = tr.cur_yaw + 0.6 * tw_
+        if i == n:
+            yaw = end_yaw
+        tp = t0 + (i - 1) / cadence_hz
+        tb = P.grid.beat_at(tp)
+        tr.step(DS.StepEv(tp, tp, foot, "walk", "walk", False, "walk", int(tb)))
+        tr.key(tp + DS.KAPPA + 0.05, c_, yaw)
+        tr.cur_yaw = yaw
+        foot = "R" if foot == "L" else "L"
+    tc = tp + 1.0 / cadence_hz
+    tr.step(DS.StepEv(tc, tc, foot, "mark", "close", False, "close", int(P.grid.beat_at(tc))))
+    tr.key(tc + DS.KAPPA, path[-1], end_yaw)
+    tr.weight_foot = "R" if foot == "L" else "L"
+    return tc
+
+
+def build_leavers(P):
+    """Round 37 (decisions 106 C31, 111 (a)): a dark-skinned crowd couple leaving the floor at 124 (E04b, config/
+    scenes_rig.json leavers): from where the crowd's solve leaves them, they walk off the floor behind her, wait by the
+    rack while she is at the door, and go out through the door after she turns back. Side by side, no hands (no grip)."""
+    Lv = SC["leavers"]
+    for nm, who in (("leaverL", "lead"), ("leaverF", "follow")):
+        tr = P.tracks[nm]
+        X = Lv[who]
+        cur = np.array(X["start"], float)
+        cy = float(X["start_yaw"])
+        tr.key(P.t0, cur, cy)
+        tr.step(DS.StepEv(P.t0, P.t0, "L", "start", "start"))
+        tr.step(DS.StepEv(P.t0, P.t0, "R", "start", "start"))
+        tr.start_xy = cur.copy()
+        tr.cur_yaw = cy
+        tr.weight_foot = "R"
+        tr.walks.append((P.t0 - 1.0, P.T(P.end_b + 2)))
+        t1 = _walk_free(P, tr, [cur] + [np.array(q, float) for q in X["to_mark"]], P.T(Lv["walk_b"]), Lv["cadence_hz"],
+                        Lv["stride_m"], float(X["mark_yaw"]), "L" if who == "lead" else "R")
+        mk = np.array(X["to_mark"][-1], float)
+        tb = P.T(Lv["exit_b"])
+        tt = t1 + 0.4
+        while tt < tb:
+            tr.key(tt, mk, float(X["mark_yaw"]))
+            tt += 0.4
+        t2 = _walk_free(P, tr, [mk] + [np.array(q, float) for q in X["exit"]], tb + X.get("exit_delay_s", 0.0),
+                        Lv.get("exit_cadence_hz", Lv["cadence_hz"]), Lv.get("exit_stride_m", Lv["stride_m"]), float(X["exit_yaw"]),
+                        X.get("exit_free") or (tr.weight_foot == "L" and "R" or "L"))
+        ex = np.array(X["exit"][-1], float)
+        tt = t2 + 0.4
+        while tt < P.T(P.end_b + 2):
+            tr.key(tt, ex, float(X["exit_yaw"]))
+            tt += 0.4
+        tr.look.append((P.t0, "dir", None))
+
+
+def solve_leavers(out):
+    """The leaving couple on the door scene's clock (round 37)."""
+    import bpy
+    import dance as DA
+    cfg = DA.cfg_load()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.render.fps = 30
+    t0 = time.time()
+    Lv = SC["leavers"]
+    SF = _scene_floor_class()
+    b0, b1 = Lv["b"]
+    tracks = [("leaverL", "lead", Lv["lead"]["solve_fig"]), ("leaverF", "follow", Lv["follow"]["solve_fig"])]
+    fl = SF(cfg, b0, b1, tracks, b0 - 1, b1 + 1, build_leavers, "scene_leavers")
+    for d in fl.dancers.values():
+        d.scene = "leavers"
+    fl.solve(checks=True, contacts=True)
+    _save(fl, out, "leavers", {"solve_wall_s": round(time.time() - t0, 1)})
+    print(f"SCENES leavers: {len(fl.frames)} frames, {time.time() - t0:.0f} s", flush=True)
+    return fl
+
+
 def build_s13(P):
     build_her_door(P, "s13")
 
@@ -773,12 +872,26 @@ def render_review(name, kind, b0, b1, cams, out_root):
         fl.solve(checks=False, contacts=False)
         if "stranger" in fl.dancers:
             _paint(fl.dancers["stranger"].coll.objects, _flat("stranger", (0.75, 0.82, 0.95), alpha=0.5))
+        if kind == "door" and os.environ.get("LEAVERS") and "leavers" in SC:
+            # (round 37: the leaving couple on the same clock)
+            Lv_ = SC["leavers"]
+            lfl = SF(cfg, max(b0, Lv_["b"][0]), min(b1, Lv_["b"][1]),
+                     [("leaverL", "lead", Lv_["lead"]["solve_fig"]), ("leaverF", "follow", Lv_["follow"]["solve_fig"])],
+                     Lv_["b"][0] - 1, Lv_["b"][1] + 1, build_leavers, "scene_leavers")
+            for d in lfl.dancers.values():
+                d.scene = "leavers"
+            lfl.solve(checks=False, contacts=False)
+        for sh_ in ("S5.2", "S5.6", "S5.7"):
+            if f"plan{sh_}" in cams:
+                camobjs[f"plan{sh_}"] = _cam_from_plan(DA, sh_, name=f"cam_plan_{sh_}")
         _props_door(DA)
         V = {"door_sign": ((4.0, -11.2, 1.75), (6.0, -15.6, 1.6), 30.0), "rack": ((3.3, -13.2, 1.6), (4.9, -15.5, 1.55), 35.0),
              "handle": ((4.3, -13.7, 1.5), (5.8, -15.5, 1.25), 50.0), "ear": ((3.7, -13.9, 1.6), (5.8, -15.4, 1.6), 60.0),
              "back": ((4.2, -10.2, 1.6), (5.6, -14.6, 1.2), 35.0), "wide": ((2.8, -11.4, 2.4), (5.6, -15.3, 1.0), 26.0),
              "side": ((6.95, -14.05, 1.75), (5.55, -15.35, 1.35), 28.0), "rackside": ((5.9, -15.75, 1.65), (4.7, -15.0, 1.45), 26.0)}
         for k in cams:
+            if k.startswith("plan"):
+                continue
             loc, aim, lens = V[k]
             camobjs[k] = _cam_at(DA, f"cam_{k}", loc, aim, lens)
     elif kind == "box":
@@ -878,6 +991,37 @@ def render_review(name, kind, b0, b1, cams, out_root):
                 cam.keyframe_insert("location", frame=f)
                 cam.keyframe_insert("rotation_euler", frame=f)
             camobjs[nm_] = cam
+    elif kind == "handsclose":
+        # round 37's closes on a joined hand (HC_PAIR "lead2:Left/follow3:Right"; the camera keyed from HC_JOINTS, a solve's
+        # joints): hA / hB from either side of the line between the partners, 0.55 m from the joined hands, a little above
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
+                              checks=False, contacts=False)
+        pr_ = os.environ["HC_PAIR"]
+        (ln_, ls_), (fn_, fs_) = [x.split(":") for x in pr_.split("/")]
+        Z = np.load(ROOT / os.environ["HC_JOINTS"])
+        zf = np.asarray(Z["frames"], int)
+        pm_ = lambda K, s_: (K[:, 24] + K[:, 33]) / 2 if s_ == "Left" else (K[:, 45] + K[:, 54]) / 2
+        Lk, Fk = Z[f"kp_{ln_}"].astype(float), Z[f"kp_{fn_}"].astype(float)
+        Hm_ = (pm_(Lk, ls_) + pm_(Fk, fs_)) / 2.0
+        ax_ = (Fk[:, 8] + Fk[:, 11]) / 2 - (Lk[:, 8] + Lk[:, 11]) / 2
+        k_ = np.ones(11) / 11.0
+        sm = lambda x: np.stack([np.convolve(np.pad(x[:, j], 5, mode="edge"), k_, mode="valid") for j in range(3)], 1)
+        Hm_, ax_ = sm(Hm_), sm(ax_)
+        for nm_, sgn in (("hA", 1.0), ("hB", -1.0)):
+            if nm_ not in cams:
+                continue
+            cam = DA.make_camera(f"cam_{nm_}", float(os.environ.get("HC_LENS", "50")))
+            for f in frames:
+                i = int(np.clip(np.searchsorted(zf, f), 0, len(zf) - 1))
+                u = ax_[i].copy(); u[2] = 0.0
+                u /= max(np.linalg.norm(u), 1e-6)
+                pp_ = np.array([-u[1], u[0], 0.0]) * sgn
+                loc = Hm_[i] + pp_ * float(os.environ.get("HC_DIST", "0.55")) + np.array([0.0, 0.0, 0.18])
+                cam.location = tuple(loc)
+                cam.rotation_euler = DA.look_rot(tuple(loc), tuple(Hm_[i]))
+                cam.keyframe_insert("location", frame=f)
+                cam.keyframe_insert("rotation_euler", frame=f)
+            camobjs[nm_] = cam
     elif kind == "boxhands":
         # round 33: the box carry, close on his hands (the camera follows the box from his right and a little ahead)
         info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
@@ -936,5 +1080,7 @@ if __name__ == "__main__":
         solve_door(out, "door")
     elif cmd == "s13":
         solve_door(out, "s13")
+    elif cmd == "leavers":
+        solve_leavers(out)
     elif cmd == "render":
         render_review(argv[1], argv[2], float(argv[3]), float(argv[4]), argv[5].split(","), argv[6])

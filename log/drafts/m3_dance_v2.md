@@ -7396,6 +7396,205 @@ the grip re-solves chorus 1's tail to the bit (0.0 m).
   - (d) Her door mark moves to the latch side, the door opening away from her, so they pass the open leaf behind her (her
     blocking changes from round 32's).
 
+### Thirty-seventh round: the grip in the arm solve (decisions 111)
+
+Round 36 is the base (production log 98, decisions 111, 2083f14). The coordinator's answers: 149, the grip may move the arms,
+the bodies otherwise unchanged, in every span; 150 (a), E04b walks behind her in S5.2, waits by the rack in S5.6 and goes out
+through the door after she turns back. Then human interventions 42 corrected the grip:
+> no the lead's hands are sideways, like they're holding a cup. the follow puts their fingers in the cup
+
+His hand sideways, the palm toward the middle, the thumb on top, the middle and ring fingers curled round below to make the
+cup's bottom and far wall, the index and pinky a little out. Her fingers go into the cup from above and rest on his middle and
+ring fingers, her palm down, her thumb relaxed. Nobody grabs. Raised, the same cup turned with the hand. Round 36's palm-up
+seat is superseded: I kept its fitting machinery and changed the orientation.
+
+**Nothing in the class is installed.** The grip config is `scratch/m3_dance/r37/grip_rig_r37.json`; `config/grip_rig.json` is
+still absent, so every solve, render and the animatic still get round 35's hands. With the grip off, the rig re-solves chorus
+1's tail and verse 2 to the bit (0.0 m against `renders/m3/dance`). The class re-solved on the grip is in
+`scratch/m3_dance/r37/class_final/` (all eight spans, every check), and its diff is in `scratch/m3_dance/r37/class_diff_final.json`.
+I haven't installed it because four standing checks are worse than round 35 (below, question 151). The leaving couple is
+installed: it only adds files.
+
+**1. The grip as built** (`blender/dance.py`; the config's `_doc` has every setting)
+- **His hand.**
+  - Sideways, the palm toward the middle (his other hand, the line between them), tipped 30° up (`cup.lead_palm_up` 0.6;
+    question 153).
+  - The thumb laid back along the top (`thumb1_x` 50°).
+  - Middle and ring fingers 55/60/45° a joint, index 30/35/25°, pinky 25/30/20° (a little out).
+- **Her hand.** Palm down, fingers toward him and a little down.
+- **In the arm solve.** The joined hand's targets put her palm 10 cm beyond his along the line between them and 7 cm above it
+  (round 35's were 4 cm, palm on palm). The spread turns no faster than 0.3 m/s, so the physics and posing see the grip.
+- **After the arms (the seat).**
+  1. Her fingers are set to a hook (25/55/35°).
+  2. Her hand is moved so her middle and ring fingertips land on his curled middle finger inside the cup, measured in his
+     hand's own frame.
+  3. It's lifted straight up only as far as her middle and ring fingers need to sit no more than 3.5 mm into his.
+  4. A finger that would still go into his straightens from the tip back.
+  5. Her thumb is relaxed and out.
+  The move is eased in by the hand's weight, kept to 0.35 m/s and 8 cm, and eased out after a hand lets go.
+- **Speed.** Her wrist's move for the grip never takes the wrist past 1.22 m/s, or past the dance's own speed where that's
+  faster, in the world and against her hips (the audit's two frames for a held hand). His held wrist is held to 1.22 m/s in
+  both frames. An earlier guard that also slowed the dance's own wrist held her hand back up to 55 cm through her walk off the
+  floor (verse 2, 127–133), with her wrist bent 101°. That guard is gone.
+- **Her elbow.** Where the seat moves her hand, her elbow stays where the dance has it unless her wrist would bend past its
+  limits. Then it takes the nearest swivel that brings the wrist within them, turning no faster than 120°/s. Round 33's swivel
+  scan, which takes the most neutral wrist within 75°, moved elbows 20–47 cm and gave 260 elbow jumps in verse 1.
+- **Raised hands** (turns and passes, from a raise weight of 0.15, all of it from 0.3) go back to the dance's own
+  palm-on-palm hold with no seat (question 152). The cup turned with the hand put her right shoulder past its limits under
+  the turn (shoulder frames over: 17 to 132 in verse 1). It also lowered his wrist to 8.6–9.6 cm over her head, under the
+  underarm pass's 10 cm, so 3–4 passes a span failed. That is about a third of the held hand-frames (15,279 of 44,947).
+- **What else I tried** (`scratch/m3_dance/r37/cfg/`, about 60 configs on chorus 1's tail and chorus 1).
+  - Square to the middle, his thumb lay across the cup's opening, where her fingers come down. Laid back along the top, it
+    left her pinky on his thumb.
+  - Her knuckles seated over the cup's rim put her fingertips 4–12 cm off his fingers.
+  - Fingertips seated without a lift: 4–20% of frames had fingers more than 4 mm into his.
+  - A lift for all four of her fingers took her middle and ring fingertips 2–4 cm off his fingers. A lift for the middle and
+    ring alone, and the palm tipped up, settled both.
+  - His index straight read as pointing in the closes, so it's curled now.
+
+**2. The class on the grip** (every span, against the installed spans: round 35's, older where a span wasn't re-solved since)
+- **Unchanged.**
+  - The pelvis, legs and feet: 0.0 m, to the bit, in every span.
+  - The nose, eyes and ears: under 0.5 mm. I haven't traced which bone carries that.
+  - The neck keypoint moves up to 1.2 cm because it is built from the shoulder joints, which the arm solve moves up to 3.1 cm
+    (the collarbones).
+- **The joined hands** (held hand-frames at full weight, raised frames left out). Across the eight spans: fingers into fingers
+  over 4 mm on 6 frames of 29,668, his thumb never over her hand, her middle and ring fingertips within 2.4 cm of his middle
+  and ring fingers' axes on 69% of frames.
+
+| span | held hand-frames | over 4 mm (deepest) | fingertips off | his palm moved, most (95th, median pair) | his elbow, most | her palm moved, most (95th) | her elbow, most |
+|---|---|---|---|---|---|---|---|
+| verse 1 | 5,138 | 1 (4.0 mm) | 52% | 5.5 cm (4.3) | 8.6 cm | 9.8 cm (7.0) | 12.1 cm |
+| rotation 1 | 937 | 0 | 28% | 6.3 (4.1) | 7.8 | 9.4 (6.8) | 17.0 |
+| chorus 1 | 3,090 | 0 | 29% | 6.1 (4.2) | 7.9 | 9.8 (5.5) | 17.4 |
+| chorus 1's tail | 6,070 | 0 | 27% | 6.9 (4.2) | 11.2 | 8.8 (5.0) | 10.1 |
+| verse 2 | 5,007 | 1 (6.0) | 21% | 4.8 (4.1) | 5.5 | 10.3 (6.8) | 15.2 |
+| rotation 2 | 1,398 | 0 | 24% | 5.8 (4.2) | 8.7 | 8.6 (6.8) | 13.6 |
+| chorus 2 | 4,442 | 2 (6.8) | 30% | 8.8 (4.1) | 9.7 | 10.0 (6.1) | 10.8 |
+| verse 3 | 3,586 | 2 (6.7) | 24% | 5.4 (4.2) | 13.3 | 8.8 (5.2) | 11.0 |
+
+  - "Fingertips off" means more than 2.4 cm from his fingers' axes, a gap of over 7 mm between the skins; at the median the
+    gap is about 1 cm (question 154). Verse 1 is the worst, at 52%.
+  - The palms' middles are now 10.5 cm apart at the median (round 35: 4.0, palm on palm), by design.
+- **The standing checks against round 35.** These are the ones that changed.
+  - **Hand moves over 1.3 m/s:** none new. Verse 1 went from 2 to 1; the others are equal.
+  - **Single-frame hand jumps:** rotation 1 0→3, verse 2 2→5, rotation 2 0→5, verse 3 0→1. The worst is her right wrist at
+    127.06 (7.3 cm), the hand letting go as she walks off.
+  - **Elbow steps over 3 cm:**
+
+    | span | elbow steps over 3 cm (round 35 → grip) |
+    |---|---|
+    | verse 1 | 20→23 |
+    | rotation 1 | 4→9 |
+    | chorus 1's tail | 12→16 |
+    | verse 2 | 1→4 |
+    | rotation 2 | 5→7 |
+    | chorus 2 | 24→25 |
+    | verse 3 | 15→23 |
+
+    The worst is lead2's left elbow, 10 cm at 104.4, 108.2 and 113.6 in chorus 1's tail. Wrist steps in verse 2: 2→5.
+  - **Shoulder past its limits:**
+
+    | span | shoulder frames over (round 35 → grip) | where |
+    |---|---|---|
+    | verse 1 | 17→38 | her right arm in tucks and underarm passes |
+    | chorus 1 | 33→49 | his arm in the sugar push's compression: lead SP left 0→14, right 0→3, the upper arm turned in past 90° with his palm toward the middle |
+    | chorus 1's tail | 0→13 | his arm in the push's compression |
+    | chorus 2 | 5→7 | |
+    | verse 3 | 22→25 | |
+
+  - **Wrists over their ranges:**
+    - His: chorus 2 127→141, verse 3 126→134; chorus 1's tail 141→138, better.
+    - Hers: chorus 1 0→1, verse 2 0→3.
+  - **Whip entry:** the whip at 107 no longer passes. His draw is readable at count 2.12 instead of 2.17 and leads her curve by
+    0.40 beat, against a window of 0.1–0.3 (±0.05). The draw is bigger (9.9 cm, was 8.2).
+  - **Contacts:**
+    - A hand or forearm into the dancer's own hips: more frames in every span, for example chorus 1's tail 21→311 frames
+      (deepest 1.1→4.6 cm) and chorus 2 233→634 (3.7→4.4 cm).
+    - Into the partner: fingers into her hips fall (chorus 2 139→10 frames). Palms into the partner's waist (Spine) are new in
+      five spans (2–24 frames, up to 1.9 cm). Fingers into the partner's lower chest (Spine1) go deeper in chorus 1 (1.2→2.8 cm)
+      and chorus 1's tail (1.65→3.0 cm).
+    - Own head: no new contact.
+  - **No change:** the underarm pass and closeness (no fails), own legs, the feet, hand speeds held in the world, the dynamics
+    and the signals. His arm near her head: fewer frames in every span.
+- So of the round's checks, these pass:
+  - her fingertips on his fingers, on 69% of frames;
+  - no finger through a finger over 4 mm (6 frames, deepest 6.8 mm);
+  - no thumb over a hand;
+  - hands within 1.3 m/s;
+  - her wrists within range (4 frames over).
+  These don't:
+  - "no new arm-body contact": the palms into the waist, the hands into their own hips;
+  - "every standing check no worse": elbow and hand steps, shoulders, the whip at 107, his wrists in chorus 2 and verse 3.
+
+**3. The leaving couple E04b** (150 (a); `config/scenes_rig.json` `leavers`; `blender/dance_scenes.py` `build_leavers`,
+`solve_leavers`, `-- leavers <out>`)
+- **The path.**
+  - From 124.3 they walk off their spot behind her: the far side of the floor, down the west side, to the coat rack. The
+    walk is off the beat, at 1.8 steps a second.
+  - From about 135 they stand at marks by the rack, facing it, through S5.6.
+  - After she turns back (140), he leaves at 140.1 and she follows 0.25 s later. They pass north of the third dancer, who stays
+    by the door, and go out through it, through the door's middle.
+- **Timing.**
+  - He's in the doorway at 143.4 and through it at 144.
+  - She's 0.8 m behind. S5.7 ends at 143, so S5.7 shows them heading for the door and the rack-side wall, not through it
+    (question 155).
+  - In S5.2 (124–127) they are 9–11 m away across the floor, not in its frame (`leavers_E04b_S5.2_S5.6_S5.7.jpg`).
+- **Clearances (limb capsules).** Nothing goes through anyone.
+  - To her: 0.22 m at the least (141.4).
+  - To the third dancer: 0.084 m (him, 141.5) and 0.12 m (her).
+  - To each other: 0.074 m (144.1).
+  - To the rack's axis: 0.51 m or more; nothing goes through the walls.
+- **The rig's own checks.** Clean own legs (the exit's corners rounded; the step off a mark from the foot on the turn's side),
+  the planted feet at 0.24 mm/s, no hand over 1.3 m/s, the pelvis at 1.53 m/s at the most: a brisk walk.
+- **The exports** (written atomically): `renders/m3/dance/door/leavers.npz` (`kp_lead_E04b`, `kp_follow_E04b`, frames 2468–2928
+  on the door scene's clock, past its end at 143 until they're out) and `leavers.json` (marks, beats, checks).
+- **Not built.** They wait standing and facing the rack: the coat-collecting mime has no arm moves yet. The renders show the
+  rig's solve figures 11 and 27, not the recast's look; the animatic's E04b skins aren't wired to these tracks (that's the
+  animatic's file).
+
+**4. Review** (`renders/m5/scenes_review37/`)
+- **Before and after closes from two sides** (hA and hB, 0.55 m from the joined hands, 50 mm): `grip_S3.2_before_after.jpg`
+  (60.5, lead 2 taking her hand), `grip_S4.2_before_after.jpg` (77.95), `grip_S6.4_before_after.jpg` (174.0, lead 1),
+  `grip_whip_hold_before_after.jpg` (the whip at 99's closed hold, 101.5), `grip_tuck_raised_before_after.jpg` (verse 1's tuck
+  at 26, 29.0) and `grip_underarm_before_after.jpg` (verse 1's pass at 24, 27.3). Some of these views have a problem:
+  - S6.4 and the whip's hB look into the lead's jacket or a body: the camera rule (perpendicular to the line between them) is
+    wrong for a close hold.
+  - The raised hand and the pass are the dance's own hold, unchanged, by design (152).
+- **Half speed, close on the hands, before and after side by side:** `grip_sp_half_speed.mp4` (S4.2's sugar push, 76–80) and
+  `grip_tuck_half_speed.mp4` (verse 1's tuck, 26–32).
+- **The leaving couple** from the camera plan's S5.2, S5.6 and S5.7 cameras: `leavers_E04b_S5.2_S5.6_S5.7.jpg`.
+- By eye (S4.2, S3.2): her fingers hook down into his cupped hand from above and rest in it, his thumb along the top. From
+  the far side her hand is hidden behind his, and in the two-hand push the second pair reads as his cup alone.
+
+**Proposals for decisions 112** (listed under "Thirty-seventh round (for decisions 112)" below): 221 to 225.
+
+`scripts/manifest.sh` was run after.
+
+**Open questions for the coordinator, from 151.**
+- **151. Install the grip now, or one more round on the arms first?** It does what the human asked at the hands. But it moves
+  the arms past round 35's standing checks in four places:
+  - his upper arm turned in past its limit in the push's compression;
+  - hands into their own hips and palms into the partner's waist;
+  - elbow and hand steps;
+  - the whip at 107's draw window.
+  I'd take one more round on those before the crowd, the clone floors, solve D and the montage go on the grip (round 38).
+  - For the compression: his palm turned toward the dance's facing as the hands come in.
+  - For the hips and waist: the cup's spread kept off the bodies, as round 21 did for the whip.
+  - For the steps: the swivel eased in and out.
+  The alternative is to install now and carry the regressions.
+- **152. Raised hands.** The cup turned with the hand failed the underarm pass and her shoulder, so raised hands (a third of held
+  frames) keep the dance's palm on palm. Accept that? Or give the raised family a round of its own, with her arm path redone
+  under the cup?
+- **153. His palm tipped 30° up.** Square to the middle, her fingers went into his on 1–2% of frames; at 17°, on 1.2%. Accept
+  30° (the closes read as a cup), or square it and take the overlaps?
+- **154. The fingertips' gap.** Her fingertips are about 1 cm above his fingers at the median, and more than 7 mm off on 21–52% of
+  frames. Bringing them down took fingers into his by over 4 mm on 4–20% of frames. Accept "resting" at about 1 cm, or check it
+  closer in the closes first?
+- **155. The leaving couple's exit.** They reach the door a beat after S5.7 ends (143), and leaving earlier means passing her
+  while she's still at the door. Should S5.7 run a beat longer, or is "heading for the door" enough? Should the coat mime
+  (reaching to the rack, an arm into a sleeve) be built next round? They can't be in S5.2's frame, since they're across the
+  floor then.
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -8392,6 +8591,32 @@ scratchpad, not kept:
      tried are in `scratch/m3_dance/r36/cfg/`, the solves in `scratch/m3_dance/r36/scan_*`.
 220. **The grip's candidates by eye:** `renders/m5/scenes_review36/grip_S4.7_candidates.jpg` (S4.7's joined hand at 101.8),
      the rig's palm-on-palm beside two candidates. `dance_scenes.py render` takes `GRIP_JSON` to show a candidate.
+
+### Thirty-seventh round (for decisions 112)
+
+221. **The grip in the arm solve** (`blender/dance.py`), read from a grip config.
+     - The joined hands' targets from the cup: his palm toward the middle and tipped up, hers above it, the palms spread.
+     - The seat: her fingertips in his cup in his hand's own frame, a lift only as far as her middle and ring fingers need,
+       the straightening.
+     - The guard that never slows the dance's own wrist.
+     - The `"limit"` elbow swivel with memory.
+     - The audit's `grip` and `grip_raised_frames`.
+     The round's config is `scratch/m3_dance/r37/grip_rig_r37.json`. `config/grip_rig.json` is absent, so the rig is round
+     35's to the bit. Installing is copying the config there and re-solving. The class on it is in
+     `scratch/m3_dance/r37/class_final/`, the diff in `class_diff_final.json` (`scratch/m3_dance/r37/class_diff.py`).
+222. **Raised hands keep the dance's own palm-on-palm hold** (`cup.raised_to_dance` 0.3), with no seat. The cup turned with
+     the hand failed the underarm pass and her shoulder (question 152).
+223. **His palm tipped 30° up from square to the middle** (`cup.lead_palm_up` 0.6), a departure from human interventions 42's
+     "palm facing toward the middle" (question 153).
+224. **The leaving couple E04b**, decisions 111 150 (a). Their walk is in `config/scenes_rig.json` `leavers`, solved by
+     `blender -b --factory-startup --python blender/dance_scenes.py -- leavers <out>`. It is installed beside the door scene
+     as `renders/m3/dance/door/leavers.npz` and `leavers.json`, for the animatic to place with the E04b skins.
+225. **The review renderer** (`blender/dance_scenes.py render`):
+     - kind `handsclose`: two cameras either side of a joined hand, keyed from a solve's joints (`HC_PAIR`, `HC_JOINTS`,
+       `HC_DIST`, `HC_LENS`);
+     - the door kind takes the camera plan's S5.2, S5.6 and S5.7 cameras (`planS5.2` and so on) and the leaving couple
+       (`LEAVERS=1`).
+     The round's review is in `renders/m5/scenes_review37/`.
 
 ## Open questions for the human
 
