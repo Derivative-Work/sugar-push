@@ -1,0 +1,222 @@
+diff --git a/config/m5_cameras.json b/config/m5_cameras.json
+index f7ee7af..8dd8b8f 100644
+--- a/config/m5_cameras.json
++++ b/config/m5_cameras.json
+@@ -27279,37 +27279,28 @@
+    "undercurrent": "\u2014",
+    "subject": "a slow sugar push",
+    "framing": "medium",
+-   "lens_mm": 38.7,
+-   "height_m": 1.35,
+-   "distance_m": 2.67,
+-   "side": "-Y side of lane 1",
+-   "move": "track",
+-   "why": "mid two-shot, her face toward the lens, the clones behind",
++   "lens_mm": 53.0,
++   "height_m": 3.75,
++   "distance_m": 3.58,
++   "side": "+Y of lane 1 (the -X end round to +Y), raised",
++   "move": "arc",
++   "why": "decisions 124 A36: an arc round the couple so his back never covers her (clear in 81 of 81 frames, her face in 81); from 3.75 m so the crew's 2 m holds; +Y side as S12.2 to S12.3",
+    "camera": {
+-    "kind": "orbit",
+-    "track": "couple",
+-    "yside": 1,
+-    "favour": "follow",
+-    "az": 10,
+-    "dist": 2.478,
+-    "height": 1.35,
+-    "aim_z": 1.1,
+-    "lens": 38.7,
+-    "move": "track",
++    "kind": "arc",
++    "az0": 160,
++    "az1": 100,
++    "dist": 2.8,
++    "height": 3.75,
++    "aim_z": 1.3,
++    "lens": 53,
+     "smooth_s": 1.2,
++    "move": "arc",
+     "framing": "medium",
+     "follow": "face",
+     "subject": "a slow sugar push",
+-    "side": "-Y side of lane 1",
+-    "hide_also": [
+-     "follow4",
+-     "lead2"
+-    ],
++    "side": "+Y of lane 1 (the -X end round to +Y), raised",
+     "hide": "auto",
+-    "exempt": "the clones: everyone but the Follow is a clone (decisions 69)",
+-    "side_along_slot": 1,
+-    "dist_spec": 3.2,
+-    "lens_spec": 50
++    "exempt": "the clones: everyone but the Follow is a clone (decisions 69)"
+    },
+    "must_show": [],
+    "main_couple": [
+@@ -27317,32 +27308,29 @@
+     "lead1"
+    ],
+    "path": "renders/m5/cameras/S12.1/camera.npz",
+-   "hidden": [
+-    "follow4",
+-    "lead2"
+-   ],
++   "hidden": [],
+    "camera_first": [
+-    0.421,
+-    -2.437,
+-    1.35
++    -2.64,
++    -3.919,
++    3.75
+    ],
+    "camera_last": [
+-    0.114,
+-    -2.335,
+-    1.35
++    -0.803,
++    -2.018,
++    3.75
+    ],
+    "checks": {
+     "1_follow": {
+      "mode": "face",
+-     "share": 0.68,
++     "share": 1.0,
+      "keys": [
+-      "head/behind/69px",
+-      "head/three-quarter/70px"
++      "head/three-quarter/65px",
++      "head/profile/70px"
+      ],
+-     "pass": false,
++     "pass": true,
+      "keys_face_deg": [
+-      115.4,
+-      68.3
++      60.5,
++      84.8
+      ],
+      "hidden": false
+     },
+@@ -27361,13 +27349,10 @@
+      "flagged": []
+     },
+     "5_crew": {
+-     "min_m": 2.01,
+-     "who": "follow5",
++     "min_m": 2.17,
++     "who": "clone_lead_W04a",
+      "pass": true,
+-     "hidden_within_2m": [
+-      "follow4 0.02 m",
+-      "lead2 0.02 m"
+-     ]
++     "hidden_within_2m": []
+     },
+     "6_cut": {
+      "beat": 352.0,
+@@ -27388,15 +27373,8 @@
+     "landmarks_pass": true,
+     "banned_figs": [],
+     "hands": {
+-     "max_px": 107.6,
++     "max_px": 94.6,
+      "couples_12px": [
+-      "clone_lead_C0+clone_follow_C0",
+-      "clone_lead_C1+clone_follow_C1",
+-      "clone_lead_W00a+clone_follow_W00a",
+-      "clone_lead_W00b+clone_follow_W00b",
+-      "clone_lead_W01a+clone_follow_W01a",
+-      "clone_lead_W02a+clone_follow_W02a",
+-      "lead0+follow2",
+       "lead1+follow3"
+      ]
+     },
+@@ -27404,42 +27382,56 @@
+     "required_pass": true
+    },
+    "q19_variants": null,
+-   "repair": "otherside_az-10",
+-   "repair_tried": [
+-    "az+10",
+-    "az-10",
+-    "az+20",
+-    "az-20",
+-    "otherside",
+-    "otherside_az+10",
+-    "otherside_az-10"
+-   ],
++   "repair": null,
++   "repair_tried": null,
+    "camera_real": false,
+    "crowd_in_view_keys": [
+-    "clone_follow_C0",
+-    "clone_follow_W00a",
+-    "clone_follow_W00b",
+-    "clone_follow_W01a",
+-    "clone_follow_W02a",
+-    "clone_follow_W03a",
+-    "clone_lead_C0",
+-    "clone_lead_C1",
+-    "clone_lead_W00a",
+-    "clone_lead_W00b",
+-    "clone_lead_W01a",
+-    "clone_lead_W02a"
++    "clone_follow_E03a",
++    "clone_follow_E04a",
++    "clone_lead_E03a",
++    "clone_lead_E04a"
+    ],
+    "class_covered_by_crowd": [],
+    "crowd_seen_40px": {
+-    "clone_follow_W03a": {
++    "clone_follow_E03a": {
++     "frames": [
++      7079,
++      7123
++     ],
++     "samples": 23,
++     "max_r": 44.9,
++     "dark": false,
++     "slot": "E03a"
++    },
++    "clone_follow_E04a": {
+      "frames": [
+-      7141,
+-      7159
++      7079,
++      7097
+      ],
+      "samples": 10,
+-     "max_r": 45.1,
++     "max_r": 49.4,
+      "dark": false,
+-     "slot": "W03a"
++     "slot": "E04a"
++    },
++    "clone_lead_E03a": {
++     "frames": [
++      7079,
++      7139
++     ],
++     "samples": 31,
++     "max_r": 50.3,
++     "dark": false,
++     "slot": "E03a"
++    },
++    "clone_lead_E04a": {
++     "frames": [
++      7079,
++      7107
++     ],
++     "samples": 15,
++     "max_r": 52.6,
++     "dark": false,
++     "slot": "E04a"
+     }
+    },
+    "crowd_cleared_for_crew": null

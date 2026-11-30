@@ -2848,3 +2848,16 @@ Production log 109.
 - **The push's sweep:** S11.8's solve D, the door scene and S1.3 are clear. The small marks that remain (clones in S8.4, the
   Follow in the montage variants, the Follow's collar in S6.2 and S2.1) are known defects, judged by eye as collar edges
   or too dark to judge. They go to the re-render list to be looked at at full size.
+
+## 125. 2026-11-30 — S12.1 keeps pass 8's camera; the arc is rejected (agent, from the animatic's test and production log 109; for M5)
+
+- **The test:** the animatic rendered S12.1 on the searched arc, on the arc's first frame held, and on pass 8's camera
+  (`review/m5_s12_1_test.jpg`, `_x15.jpg`; the arc's half-speed video in review/m5_s12_1_arc_half.mp4, git-ignored). I looked at the strips.
+  - The arc opens with his sleeve across her face, the bottom of the frame takes their feet, the hall and the clones are
+    gone, and she looks sunk into the floor from about 7111 to 7135. Its rendering is 0.0 m off the rig.
+  - The old camera hides her behind his back for about half a second (7087-7099) and then she steps out with the hall
+    behind her. It reads as "her slow way out of the whip", so it is kept.
+- **S12.1's entry in the plan is HEAD's again** (restored by the lead with `git checkout`), and the arc's files are in
+  `archive/m5_cameras_superseded/S12.1_arc/`. The camera agent restores the rest of the shot's files to pass 8's hashes.
+- **Also found by the animatic:** her fingers go into his sleeve at 7079-7091 (pale patches on the striped sleeve at 7091),
+  a rig contact that goes to round 41 (solve D's whip at 348-352), where the hands are re-solved anyway.
