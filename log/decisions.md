@@ -2800,3 +2800,6 @@ Production log 106.
 - **For the animatic:** the staging of S7.2a (chair, table, pose, notebook, focus) and S11.8a (seven plain folded notes,
   the pocket's place and the fall's timing) is in the plan's `edit_inserts.<shot>.staging`. The rig is unchanged. The notes'
   fall is the plan's proposal, to be judged by eye. Nothing on paper is readable.
+- **A slip of the lead's:** `renders/m5/cameras/_var/`, eight variant stills of the camera agent's, was deleted, not
+  archived, when this pass was committed. The rule is that nothing is deleted. They were the agent's own working stills
+  (no manifest entry was committed for them), can be rendered again with `blender/m5_camera_stills.py`, and nothing uses them.
