@@ -39,6 +39,7 @@ export const CREDITS: Credit[] = [
   ['Partner’s whispers', 'Suno v6, in the take'], // INVENTED (planning chat: "credit the instructor and whisper voices")
   ['Callbacks', 'the hum from Nine Hundred Acres, the status page from All Systems Operational, the cloned couples from Ghost in the Machine'], // BRIEF ("Callbacks.")
   ['Numbers on screen', 'Pew Research Center, 2015 and 2019 (71 / 100, 50 / 100); The Harris Poll for INTOO, Nov 2025 (7 in 10)'], // INVENTED from fact card F1, F7 (F7 verified at M6: fielded Nov 4-6, 2025; decisions 65)
+  ['Dance', 'an original simulation in Blender, built by Claude and corrected by the creator; no video, motion capture or pose tracking of real dancers'], // human interventions 47, decisions 134: draft wording
   ['Video', 'Claude Code, with Blender and Remotion'], // PLACEHOLDER (the route is chosen at M4)
   ['Human interventions', '{interventions}, each logged'], // INVENTED, after the series' end cards; the count at M7
   ['Production log', '{repo}'], // PLACEHOLDER link

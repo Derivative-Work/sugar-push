@@ -2939,3 +2939,15 @@ Production log 116, human interventions 35, 41 and 42.
 - **Who styles:** the more experienced, by the rig's own dancing level (`config/dance.json`), some and not others; both roles; small enough that no hand comes near a face.
 - **There is one free spin in the whole class and none in the crowd,** so there is no variety to see. Some tuck turns in the class (and the crowd, where the footprint is a tuck's) become free spins: he lets go instead of leading the turn under the raised hand, with the same steps at the same counts. Not the main couple's where a planned camera's shot is about the hands.
 - **His palm's 30 degree tilt** in the low hold stays until the human answers.
+
+## 133. 2026-11-30 — The whip's hold: his right hand on her back, not the joined hands (agent, from human interventions 46; for M5)
+
+- **Corrects 131:** the seat target in the whips (85% of frames with her fingers in the cup) is dropped. 131's other point stands for the open low holds.
+- **His right hand floats** (`scratch/m5_review/r41b/backhand_close.py`, `back.jpg`, `backall.py`; skin, six frames of the class on part C's solve): palm bones 55 to 76 mm off her skin, at best his thumb and one or two fingertips touching, in verse 1 (856, 868), chorus 1's tail (2038, 2048, 2212) and verse 3 (4130). By joints, all 17 of the class's whips in round 40 have it 12 to 17 cm behind her spine line at 0.65 to 0.79 of the way from her hips to her neck. The grip and the whispers' lean didn't do it. I hadn't checked that the hand touches in any round since 19 (decisions 29 to 30), only its overlaps.
+- **To fix (part D):** the palm flat on her back, slightly above the small of it, his fingers relaxed along it. Both people's bodies, feet and her hands unchanged.
+
+## 134. 2026-11-30 — The end card's 'Dance' line (agent, from human interventions 47; for M7)
+
+- **What the logs support:** the rig is a Blender simulation of two springy bodies with the patterns written as code and the human's notes applied (production log 1 on, human interventions 9 to 46). I found no video, motion capture or pose tracking of a real dancer in the logs (searched by keyword, not read end to end), no motion-file import in `blender/` or `scripts/`, and no motion file (.bvh, .fbx, .amc, .c3d) in the project. The reference photos are of a ballroom (human interventions 5).
+- **What they can't support:** a claim about the generated picture. LTX-2.3 and FLUX.2 draw it over the simulation, and what they were trained on isn't known to us, so the line is about the dance and the 'Video' line names the models (M7).
+- **Wording** (remotion/src/components/Cards.tsx): "an original simulation in Blender, built by Claude and corrected by the creator; no video, motion capture or pose tracking of real dancers".

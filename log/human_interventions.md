@@ -668,3 +668,18 @@ Append-only. Every human action: when, what, and why.
     it to come back to.
   - The hands before he lets go are the tuck's, palm to palm (the agent's reading, from human interventions 43).
 - **Done by the agent:** decisions 132; the rig's free spin after round 41 part D.
+
+## 46. 2026-11-30 — The whip's main connection is his right hand on her back; its joined hands are free within a range
+
+- **Asked by the agent:** should his palm be squarer than about 30 degrees up from sideways in the low hold? (The message before also reported that her hand wasn't in the cup in the whips.)
+- **Note** (verbatim): "For the whip hold: it doesn't matter as it is not the main connection point during that point (the lead's right hand slightly above the small of the follow's back should be). If it is held (i.e. no free spin after), anywhere from cup sideways pointing inward to cup vertical is fine."
+- **Read as:**
+  - In the whip's closed hold the main connection is his right hand on her back, slightly above the small of it.
+  - The joined hands there don't have to sit in the cup; the cup may be anywhere from opening inward to upright. His palm's tilt in the whip is fine as it is.
+  - The open low hold's tilt isn't mentioned; it stays as it is (about 30 degrees, between the two).
+- **Done by the agent:** decisions 133; the rig's part D told at once.
+
+## 47. 2026-11-30 — The credits say the dance is an original simulation
+
+- **Note** (verbatim): "tangent: for the credits/derived from page it's probably worth explicitly noting that the dance is an original simulation and that no video of actual dancers was used (I'm planning on titling one of the shorts "I taught Claude to dance" or similar)"
+- **Done by the agent:** a 'Dance' line on the end card's "Derived from" page (decisions 134), draft wording for the human to change.
