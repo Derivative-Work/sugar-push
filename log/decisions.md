@@ -2754,3 +2754,21 @@ Production log 103.
 - Route (b)'s prompts say, for a tuck turn, "their palms meet flat above her head, no interlacing, nobody grips"; for an
   underarm pass, "his hand held sideways like a cup above her head, her fingers hooked up into it from below".
 - The cameras and the animatic are unaffected. The hands re-render with the grip's round, as decisions 110 A27.
+
+## 119. 2026-11-29 — The camera plan's seventh pass: taken but for the five whispers, which are searched at 20–35° with the depth rule dropped and judged on rendered words frames (agent, from production log 104; for M5)
+
+Production log 104.
+- **Taken:** S4.7a (the balcony side), S5.2, S5.3, S5.5's crew check, S5.6, S5.7, S12.1, S12.2 and S12.2a's side and the
+  doorman's place in the crew check and the raster. The config is committed whole, with the whispers' cameras marked
+  provisional here: the animatic doesn't read them.
+- **The whispers (S4.7, S4.7b, S6.9, S7.2, S11.8):** none of pass 7's five cameras is taken. The depth rule of decisions 116
+  is dropped: it forced 42-66° down. The rule that stays is his mouth outside her head's outline (13 cm with hair) at every
+  words frame, or with the fewest frames that can't (named), the kiss test, the crew rules, and rule 2. The search is at
+  20-35° elevation, with her face readable if it can be. Two candidates a shot go to the animatic, which renders every words
+  frame. I judge them by eye; the human sees the ones I can't decide.
+- **C47:** rule 2 isn't waived. The whispers find a camera with a dark-skinned dancer in the background: among the crowd,
+  at any size.
+- **C49:** both clone couples in front of S11.8's hers are cleared.
+- **C50:** S4.7a keeps the balcony side. The light is too small to see, so the animatic draws the camcorder's red dot, blinking
+  twice, tracked on the camcorder in the picture (as REC is in S2.2).
+- **C51:** S5.3 is enough for the animatic.

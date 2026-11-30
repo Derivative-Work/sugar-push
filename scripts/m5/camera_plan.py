@@ -90,7 +90,7 @@ CROWD = ROOT / "renders" / "m5" / "crowd_solved"
 OUT = ROOT / "renders" / "m5" / "cameras"
 CFG_OUT = ROOT / "config" / "m5_cameras.json"
 TAKE, FULL, STILL = (1280, 704), (1920, 1080), (640, 352)
-SHEET_TAG = "6"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
+SHEET_TAG = "7"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
 RS = 4                                      # the occlusion raster: 1280x704 / 4
 Q19_PX = 40.0
 CREW_M = 2.0
@@ -164,6 +164,12 @@ def people_meta(crowd=None):
                 "fig": d.get("fig"), "crowd": True, "partner": d.get("partner"), "age": d.get("age"),
                 "clone": bool(d.get("clone")), "race": d.get("race"),
                 "adult": d.get("age") in ("young", "middleage", "old"), "slot": d.get("slot")}
+    # the door scene's own people (rig round 38's figure 19, from rackside.json; the doorman is staged, decisions 115 C45)
+    base = {"east_asian": False, "lane": None, "partner": None, "clone": False, "adult": True, "slot": None}
+    P["rackside"] = dict(base, role="follow", dark=True, skin="dark", woman=True, fig=19, crowd=True, age="middleage",
+                         race="african")
+    P["doorman"] = dict(base, role="doorman", dark=False, skin="light", woman=False, fig=None, crowd=False,
+                        age="middleage", race=None)
     return P
 
 
@@ -281,6 +287,12 @@ def load_rig():
             for n in [str(x) for x in L_["names"]]:
                 scenes[name]["kp"][n] = (int(L_["frames"][0]), L_[f"kp_{n}"].astype(np.float32))
             src["scene:" + name + ":leavers"] = {"sha256_16": sha(lv)}
+        rk = RIG / d / "rackside.npz"
+        if rk.exists():
+            # the dark-skinned dancer by the rack (rig round 38, decisions 113, 117): the door scene's clock too
+            L_ = np.load(rk)
+            scenes[name]["kp"]["rackside"] = (int(L_["frames"][0]), L_["kp_rackside"].astype(np.float32))
+            src["scene:" + name + ":rackside"] = {"sha256_16": sha(rk)}
     mont = json.loads((RIG / "montage.json").read_text())
     variants = {}
     for k, v in mont["variants"].items():
@@ -508,10 +520,12 @@ SPECS = {
                  lm=["camcorder"],
                  why="close on her face in the closed hold, his jaw at the frame edge, the camcorder's red light in "
                      "the background"),
-    "S4.7a": dict(kind="fixed", preset="mezzanine_down", move="static", framing="wide", follow="figure",
-                  lm=["camcorder"],
-                  subject="the whole floor in sugar pushes", side="the -X mezzanine rail",
-                  why="the ballroom's mezzanine_down"),
+    "S4.7a": dict(kind="fixed", loc=[-5.0, -13.4, 5.8], target=[1.0, 2.0, 1.0], lens=28, move="static",
+                  framing="wide", follow="figure", aim_search=True, req={"camcorder": "in"},
+                  subject="the whole floor in sugar pushes; the camcorder's red light far across it",
+                  side="the south balcony, x -5", why="C38 (decisions 115): the balcony's rail, aimed so the camcorder at "
+                  "the back-room door is in frame with the floor whole and the Follow inside it; the -X rail puts the "
+                  "railing or the frame edge on her"),
     "S4.7b": dict(kind="facing", person="follow3", phi=12, dist=2.7, height=1.5, aim="head", aim_dz=0.04, lens=135,
                   aim_off_partner=0.18, _dms=(1.0, 1.25, 1.5, 2.0, 2.5, 3.0),
                   move="static", framing="close", follow="face", toward="arch", face_beat=110.5,
@@ -677,11 +691,12 @@ SPECS = {
                  follow="figure", scene="door", lm=["door_sign", "door"],
                  subject="the door sign; she passes the doorman", side="the -Y end, the door",
                  why="the ballroom's prop_door, panning with her past the doorman to the rack (door.json marks)"),
-    "S5.3": dict(kind="fixed", loc=[4.2, -12.4, 2.3], target=[4.93, -15.62, 1.42], lens=46.0, move="static", framing="insert", follow="part", scene="door", clear_of=["hands", "coat"],
+    "S5.3": dict(kind="fixed", loc=[9.6, -13.2, 3.4], target=[4.93, -15.62, 1.3], lens=76.2, move="static",
+                 framing="insert", follow="part", scene="door", clear_of=["hands", "coat"],
                  exempt="the door scene's insert (decisions 84 C11)", lm=["coat", "coat_rack"],
-                 subject="she lifts her coat off the rack", side="the hall side of the rack",
-                 why="raised, from where the coat faces, past the third dancer to her hands and the coat (decisions 110 "
-                     "A23), clear of the rack's other coats and the podium, 2 m from the doorman's mark"),
+                 subject="she lifts her coat off the rack, the envelope's corner in its pocket", side="the +X corner, raised",
+                 why="decisions 115 C46: raised from the +X corner past the third dancer and over the doorman, so the coat "
+                     "and the envelope show (blender ray test: coat 67% of the sampled points, envelope in 5 of 7 frames)"),
     "S5.4": dict(kind="fixed", loc=[5.25, -12.2, 2.8], target=[4.93, -15.62, 1.42], lens=49.8, move="static", framing="insert", follow="part", scene="door", clear_of=["hands", "coat"],
                  exempt="the door scene's insert (decisions 84 C11)", lm=["coat", "coat_rack"],
                  subject="she hangs it back (dust on its shoulders)", side="the hall side of the rack", why="as S5.3"),
@@ -690,18 +705,17 @@ SPECS = {
                  lm=["door"], subject="her hand on the exit door's handle; her phone buzzing in the other",
                  side="the door's +X corner, above the podium", why="along the door to the handle, so the third dancer "
                  "behind her and the leaving couple are past her hands, not in front of them, and 2 m from the doorman's mark (decisions 110 A23)"),
-    "S5.6": dict(kind="facing", person="follow3", phi=-90, dist=2.6, height=1.6, aim="head", aim_dz=0.0, lens=60,
-                 dark_soft=True,
+    "S5.6": dict(kind="fixed", loc=[9.6, -15.4, 1.7], target=[5.845, -15.291, 1.642], lens=67.6, dark_soft=True,
                  move="static", framing="close", follow="face", scene="door", face_beat=137.0, lm=["door"],
                  subject="the third dancer at her right ear", side="her left, the door's +X side",
-                 why="decisions 95 Q134: on the rig's marks, him at her right ear (135-140); from her left, so his head "
-                     "is behind hers and her face reads (from her right he stands between the lens and her face, and "
-                     "in front of her is the door's wall)"),
-    "S5.7": dict(kind="fixed", loc=[8.4, -15.4, 1.7], target=[2.0, -6.0, 1.3], lens=28, move="pan", track="follow",
+                 why="decisions 95 Q134, 115 C45: on the rig's marks, him at her right ear (135-140), from her left so his "
+                     "head is behind hers and her face reads; 2.2 m off the doorman's mark, the leaving couple and the "
+                     "dark-skinned dancer by the rack (decisions 113, 117) beyond them (rule 2)"),
+    "S5.7": dict(kind="fixed", loc=[9.6, -15.6, 2.6], target=[2.0, -6.0, 1.3], lens=28, move="pan", track="follow",
                  smooth_s=1.5, framing="medium", follow="figure", scene="door",
                  subject="she turns back toward the floor", side="beside the door (its +X side), looking up the hall",
                  why="from the door's side as she turns from the handle and walks back toward the floor, the floor "
-                     "(the class and 2025's four couples) beyond her"),
+                     "(the class and 2025's four couples) beyond her; 2 m off the doorman's mark (decisions 115 C45)"),
     # solve D: the final chorus and outro (rig round 31), the montage's variants at their cuts (montage.json)
     "S11.1": dict(kind="orbit", track="couple", yside=-1, favour="lead", az=30, dist=3.0, height=1.45, aim_z=1.05,
                   lens=50, move="track", smooth_s=0.8, framing="medium", follow="figure", montage=True,
@@ -1472,6 +1486,20 @@ def apply_sources(sid, spec, P, rfs, R):
     spec["_slot_lead"] = leads
 
 
+DOORMAN_XY = (7.45, -14.55)       # config/ballroom.json props.doorman; a staged person (decisions 115 C45)
+
+
+def doorman_kp(R):
+    """A standing person's joints at the doorman's mark (the instructor's stance, moved there): he isn't in the rig's
+    joints, and the crew's 2 m and the raster count him as a person."""
+    a0, A = R["kp"]["instructor"]
+    K = A[0].astype(np.float64).copy()
+    c = (K[8] + K[11]) / 2
+    K[:, 0] += DOORMAN_XY[0] - c[0]
+    K[:, 1] += DOORMAN_XY[1] - c[1]
+    return K
+
+
 def joined_hands(P, drawn, present, mats, lens, ks, bmid, last_k):
     """Each couple's joined hands in frame: the hand's 18 cm in pixels at 1280x704 where a lead's and his follow's
     wrists are within 25 cm (a joined hold's wrists sit 11-16 cm apart; the grip moves them by up to 10 cm, so the
@@ -1512,6 +1540,8 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
     names = list(R["names"])
     P = {n: np.array([sample(R, n, rf) for rf in rfs]) for n in names}
     apply_sources(sid, spec, P, rfs, R)
+    if spec.get("scene") == "door":
+        P["doorman"] = np.repeat(doorman_kp(R)[None], len(frames), 0)
     names = [n for n in P if n in META]
     bmid = G.beat_at((a + b_last) / 2 / FPS)
     main = main_couple(bmid)
@@ -1545,6 +1575,8 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
     # are the scene's own people, in the picture on either side of it (decisions 110 A23, 111, 113)
     keep_drawn = {n for n in names if n == "stranger" or n in R["scenes"].get(spec.get("scene"), {}).get("kp", {})} \
         if spec.get("clear_of") else set()
+    if spec.get("scene") == "door":
+        keep_drawn |= {"doorman", "rackside", "stranger"} & set(names)
     if spec.get("clear_crowd"):
         # the crowd's couples that come within the crew's 2 m of a floor camera are cleared for the shot, as the
         # crowd's layout kept a crew's space round its cameras (decisions 43; scripts/m4/crowd_layout.py)
@@ -1723,7 +1755,7 @@ def is_clone(n, b):
 def is_flag_person(n, b):
     """dark-skinned, or a dancer of a mixed-role couple at beat b; never a clone (exempt: decisions 69, 84), never the
     third dancer (no look of his own)."""
-    if is_clone(n, b) or META[n].get("role") == "stranger":
+    if is_clone(n, b) or META[n].get("role") in ("stranger", "doorman"):
         return False
     if META[n]["dark"]:
         return True
@@ -2152,7 +2184,7 @@ def write_config(results, R, variants):
                         "dark_skinned": sorted(n for n, d in META.items() if d["dark"]),
                         "east_asian": sorted(EAST_ASIAN),
                         "women_who_lead": sorted(n for n, d in META.items() if d["role"] == "lead" and d["woman"])},
-        "pass": 6,
+        "pass": 7,
         "_pass": "second pass (decisions 84): round 28's class (renders/m3/dance) and the solved crowd (round 29); rule 2 "
                  "(a dark-skinned dancer in view; a crowd adult at 20 px or more counts) and the 2 m crew space hard, "
                  "repaired by the script's candidates where the planned camera misses them (repair); the motifs "
@@ -2471,16 +2503,53 @@ def repair_one(sid):
 WHISPER_R = 110.0      # her head radius aimed for at 1280x704: a close of her face with his mouth at her ear
 WHISPER_WORDS = {"S4.7": (100.97, 102.9), "S4.7b": (109.9, 112.1), "S6.9": (196.99, 199.0), "S7.2": (204.3, 206.2),
                  "S11.8": (349.98, 351.9)}
-WHISPER_REQ = {"S4.7": ["camcorder"]}          # decisions 106 C38: the camcorder's red light in frame
+WHISPER_REQ = {}               # decisions 115 C39: S4.7 is kept kiss-free; the camcorder goes to S4.7a
 if __import__("os").environ.get("CP_WHISPER_NOREQ"):  # a feasibility run for C32 alone (the camcorder not required)
     WHISPER_REQ = {}
-WHISPER_EYES_OUT = {"S4.7"}                    # decisions 106 C32: his eyes out of frame through the words
+WHISPER_EYES_OUT = set()       # decisions 115 C39, 116: his eyes in frame are allowed
 if __import__("os").environ.get("CP_WHISPER_NOEYES"):  # the fallback: the eyes not required out
     WHISPER_EYES_OUT = set()
 WHISPER_KISS_HARD = {"S4.7", "S4.7b", "S6.9", "S7.2", "S11.8"}   # decisions 105: every whisper, never a kiss
+WHISPER_CROPS = {"S4.7b": (150.0, 200.0, 260.0)}       # decisions 115 C41: a tight close (her head radius in px)
+WHISPER_DEPTH_M = 0.10         # decisions 116: his mouth's depth from the lens within 10 cm of her head middle's
+WHISPER_HEAD_R = 0.13          # decisions 116: and outside her head's outline with hair: a 13 cm disc at her depth
+WHISPER_HEAD_LIFT = 0.015      # centred between her ears, lifted 1.5 cm
+WHISPER_HIDE = {"S11.8": ["clone_follow_E02a", "clone_follow_E03a", "clone_lead_E02a", "clone_lead_E03a"]}
+# decisions 115 C42: the clones whose heads are in front of hers are cleared (her partner is lead1)
 WHISPER_CLEAR_CROWD = {"S4.7"}                 # decisions 88 C18: crowd couples inside the crew's 2 m cleared
-WHISPER_DIR = "_whisper6"      # rig round 33's leaned whispers (decisions 102); _whisper is round 32's (the animatic's
-                               # S4.7 override reads it until this pass is taken)
+WHISPER_DIR = "_whisper7"      # decisions 116's tests (depth, outline); _whisper5/_whisper6 the earlier searches
+
+
+def mouth_of(K):
+    """A face's mouth from its joints (n x 66 x 3): the nose plus 4.5 cm along the line from the eyes' midpoint to the
+    nose (decisions 116)."""
+    mid = (K[:, 14] + K[:, 15]) / 2
+    u = K[:, 0] - mid
+    u = u / (np.linalg.norm(u, axis=1)[:, None] + 1e-9)
+    return K[:, 0] + 0.045 * u
+
+
+def whisper_tests(ctx, k, M, lens):
+    """Decisions 116's tests at one sampled frame, in the camera's own geometry: his mouth's depth against her head
+    middle's, his mouth's offset from her head's outline (in its radius), and what he projects to. Plus the two kiss
+    tests: (a) his mouth against her mouth and (b) her ear."""
+    P, fol, lead = ctx["P"], ctx["fol"], ctx["lead"]
+    pts = np.vstack([ctx["mouth"][k], ctx["head_mid"][k], ctx["her_mouth"][k], ctx["ear"][k]])
+    px, z = M4.project(pts, M, lens, TAKE)
+    r = max(WHISPER_HEAD_R * (lens / M4.SENSOR * TAKE[0]) / z[1], 1.0)            # the outline disc's radius in px
+    hf = head_measure(P[fol][k], M, lens)
+    hl = head_measure(P[lead][k], M, lens)
+    r_her = max(hf["r"], 1.0)
+    d_mm = float(np.hypot(*(px[0] - px[2]))) / r_her
+    d_me = float(np.hypot(*(px[0] - px[3]))) / r_her
+    overlap = float(np.hypot(hf["px"][0] - hl["px"][0], hf["px"][1] - hl["px"][1])) < 0.8 * (hf["r"] + hl["r"])
+    W, H = TAKE
+    inn = bool(all(0.03 * W <= q[0] <= 0.97 * W and 0.03 * H <= q[1] <= 0.97 * H for q in (px[0], px[3])))
+    return {"depth_cm": round(100 * float(z[0] - z[1]), 1), "depth_ok": bool(abs(z[0] - z[1]) <= WHISPER_DEPTH_M),
+            "outline": round(float(np.hypot(*(px[0] - px[1]))) / r, 2), "outline_ok":
+            bool(np.hypot(*(px[0] - px[1])) > r), "mouth_to_mouth": round(d_mm, 2), "mouth_to_ear": round(d_me, 2),
+            "kiss": bool(d_mm < 0.9 or d_me >= d_mm or (hl["face_deg"] > BEHIND_DEG and overlap)), "in_frame": inn,
+            "hl_deg": round(float(hl["face_deg"]), 1), "px_mouth": [round(float(v), 1) for v in px[0]]}
 
 
 def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
@@ -2503,7 +2572,8 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
             if META[n]["crowd"]:
                 fp = P[n][:, [8, 10, 11, 13], :2]
                 ok_ = np.isfinite(fp[:, 0, 0])
-                if ok_.any() and float(np.linalg.norm(fp[ok_] - np.asarray(loc)[:2], axis=2).min()) < CREW_M:
+                if loc[2] < 3.5 and ok_.any() and float(np.linalg.norm(fp[ok_] - np.asarray(loc)[:2],
+                                                                       axis=2).min()) < CREW_M:
                     cleared += [n, META[n].get("partner")]
         cleared = sorted(set(cleared) - {None})
     if clear_nearest:
@@ -2517,19 +2587,23 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
         if dmin:
             nn = min(dmin, key=dmin.get)
             cleared = sorted({nn, META[nn].get("partner")} - {None})
+    hid |= {n for n in WHISPER_HIDE.get(sid, [])}
     drawn = [n for n in names if n not in hid and n not in cleared]
     crew = 99.0
+    loc3 = np.asarray(loc, float)
     for k in range(len(samp)):
         for n in drawn:
             fp = P[n][k, [8, 10, 11, 13], :2]
             if np.isfinite(fp).all():
-                crew = min(crew, float(np.linalg.norm(fp - np.asarray(loc)[:2], axis=1).min()))
+                d_ = np.linalg.norm(fp - loc3[:2], axis=1) if loc3[2] < 3.5 else \
+                    np.linalg.norm(P[n][k, :18] - loc3, axis=1)
+                crew = min(crew, float(d_.min()))
     if crew < crew_min:
         return {"crew": round(crew, 2), "hard": False}
     W, H = TAKE
     face = eyes = cross = 0
     dme, hisvis, darks, wflags = [], [], [], []
-    kiss_w = eyes_w = 0
+    kiss_w = eyes_w = depth_w = out_w = in_w_ = ear_w = 0
     for k in range(len(samp)):
         here = [n for n in drawn if np.isfinite(P[n][k, 0, 0])]
         ibl = []
@@ -2551,18 +2625,19 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
         pm, _ = M4.project(np.vstack([mouth[k], ear[k]]), M, lens, TAKE)
         dme.append(float(np.hypot(*(pm[0] - pm[1]))) / max(hf["r"], 1.0))      # in her head radii
         reads = rr[fol]["head_vis_px"] >= 0.6 * disc and hf["face_deg"] < 100
-        # decisions 105's test: never a kiss from any side or distance. In frame, his mouth must sit nearer her ear than
-        # her mouth and at least 0.9 of her head radius from her mouth; and no back-to-lens with their heads
-        # overlapping (decisions 109 Q148)
-        pk, _ = M4.project(np.vstack([mouth[k], ctx["her_mouth"][k], ear[k]]), M, lens, TAKE)
-        d_mm = float(np.hypot(*(pk[0] - pk[1]))) / max(hf["r"], 1.0)
-        d_me2 = float(np.hypot(*(pk[0] - pk[2]))) / max(hf["r"], 1.0)
-        overlap = float(np.hypot(hf["px"][0] - hl["px"][0], hf["px"][1] - hl["px"][1])) < 0.8 * (hf["r"] + hl["r"])
-        kiss = d_mm < 0.9 or d_me2 >= d_mm or (hl["face_deg"] > BEHIND_DEG and overlap)
+        # decisions 105's test (never a kiss from any side) and 116's: his mouth's depth within 10 cm of her head
+        # middle's, and outside her head's outline (whisper_tests)
+        T = whisper_tests(ctx, k, M, lens)
         if ctx["in_words"][k]:
-            kiss_w += kiss
+            kiss_w += T["kiss"]
+            depth_w += not T["depth_ok"]
+            out_w += not T["outline_ok"]
+            in_w_ += T["in_frame"]
             eyes_w += seen
-            ok_w = dme[-1] <= 1.0 and reads and not kiss and not (ctx["eyes_out"] and seen)
+            hard_f = T["kiss"] or not T["depth_ok"] or not T["outline_ok"]
+            at_ear = T["mouth_to_ear"] <= 1.0 and T["in_frame"]
+            ear_w += at_ear and not hard_f
+            ok_w = at_ear and reads and not hard_f and not (ctx["eyes_out"] and seen)
             wflags.append(bool(ok_w))
         # a crossing: anyone but the couple covering more than 3% of a disc twice her head round her face
         yy, xx = np.mgrid[0:H // RS, 0:W // RS]
@@ -2596,10 +2671,11 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
             "mouth_ear_r_median": round(float(np.median(dme)), 2), "mouth_ear_r_min": round(float(np.min(dme)), 2),
             "mouth_at_ear_share": round(float(np.mean(np.array(dme) <= 1.0)), 2),
             "words_share": round(float(np.mean(wflags)), 2) if wflags else None,
-            "words_kiss_frames": int(kiss_w), "words_eyes_seen": int(eyes_w), "words_n": len(wflags),
+            "words_ear_frames": int(ear_w), "words_depth_fail": int(depth_w), "words_outline_fail": int(out_w),
+            "words_in_frame": int(in_w_), "words_kiss_frames": int(kiss_w), "words_eyes_seen": int(eyes_w), "words_n": len(wflags),
             "crossings": int(cross), "dark_share": round(float(np.mean(darks)), 2), "dark_keys": bool(keys_ok),
             "hard": bool(crew >= crew_min and keys_ok and np.mean(darks) >= 0.9 and
-                         (kiss_w == 0 or sid not in WHISPER_KISS_HARD)), "cleared": cleared,
+                         (kiss_w + depth_w + out_w == 0 or sid not in WHISPER_KISS_HARD)), "cleared": cleared,
             "class_hidden": sorted(hid)}
 
 
@@ -2620,15 +2696,15 @@ def whisper_setup(sid, dense=False):
     in_words = [k in set(in_w) for k in samp]
     bmid = G.beat_at((a + b_last) / 2 / FPS)
     fol, lead = main_couple(bmid)
-    mouth = P[lead][:, 0] - np.array([0, 0, 0.045])
-    her_mouth = P[fol][:, 0] - np.array([0, 0, 0.045])
+    mouth, her_mouth = mouth_of(P[lead]), mouth_of(P[fol])
     e16, e17 = P[fol][:, 16], P[fol][:, 17]
     near16 = np.linalg.norm(e16 - mouth, axis=1) < np.linalg.norm(e17 - mouth, axis=1)
     ear = np.where(near16[:, None], e16, e17)
     hc = np.array([head_c(k) for k in P[fol]])
     tgt = (0.5 * hc + 0.25 * ear + 0.25 * mouth).mean(0)
     ctx = dict(P=P, samp=samp, fol=fol, lead=lead, names=names, mouth=mouth, ear=ear, in_words=in_words,
-               her_mouth=her_mouth, eyes_out=sid in WHISPER_EYES_OUT)
+               her_mouth=her_mouth, eyes_out=sid in WHISPER_EYES_OUT,
+               head_mid=(P[fol][:, 16] + P[fol][:, 17]) / 2 + np.array([0, 0, WHISPER_HEAD_LIFT]))
     if dense:
         return ctx, tgt
     return ctx, tgt, hc, frames, samp
@@ -2710,6 +2786,159 @@ def _whisper_search_body(sid, crew_min, clear_nearest, ctx, tgt, hc, frames, sam
             "samples": [frames[k] for k in samp], "words": [w0, w1], "best": ok[:200],
             "req_fail": sum(1 for r in res if r.get("req_fail")), "req": WHISPER_REQ.get(sid),
             "best_crew_overall": max((r["crew"] for r in res if r.get("crew") is not None), default=None)}
+
+
+
+
+# ------------------------------------------------ the whispers on decisions 116's tests (depth, outline), wide search
+
+def whisper_geometry(ctx, loc, tgt, lens):
+    """A static camera's words frames in one pass, without the raster: frames failing depth, outline, kiss; frames with
+    his mouth at her ear; frames with mouth and ear in frame."""
+    w = ctx["words_k"]
+    M = M4.look_at(np.asarray(loc, float), np.asarray(tgt, float))
+    P, fol, lead = ctx["P"], ctx["fol"], ctx["lead"]
+    n = len(w)
+    f = lens / M4.SENSOR * TAKE[0]
+    arr = [ctx["mouth"][w], ctx["head_mid"][w], ctx["her_mouth"][w], ctx["ear"][w]]
+    hf = np.array([head_c(P[fol][k]) for k in w])
+    hl = np.array([head_c(P[lead][k]) for k in w])
+    px, z = M4.project(np.vstack(arr + [hf, hl]), M, lens, TAKE)
+    px = px.reshape(6, n, 2)
+    z = z.reshape(6, n)
+    R_out = np.maximum(WHISPER_HEAD_R * f / z[1], 1.0)
+    r_her = np.maximum(HEAD_R_M * f / z[4], 1.0)
+    r_him = np.maximum(HEAD_R_M * f / z[5], 1.0)
+    d = lambda i, j: np.linalg.norm(px[i] - px[j], axis=1)
+    depth_bad = np.abs(z[0] - z[1]) > WHISPER_DEPTH_M
+    out_bad = d(0, 1) <= R_out
+    d_mm, d_me = d(0, 2) / r_her, d(0, 3) / r_her
+    L = P[lead][w]
+    face = L[:, 0] - hl
+    face /= np.linalg.norm(face, axis=1)[:, None] + 1e-9
+    to = np.asarray(loc, float) - hl
+    to /= np.linalg.norm(to, axis=1)[:, None]
+    back = (face * to).sum(1) < math.cos(math.radians(BEHIND_DEG))
+    overlap = d(4, 5) < 0.8 * (r_her + r_him)
+    kiss = (d_mm < 0.9) | (d_me >= d_mm) | (back & overlap)
+    W, H = TAKE
+    inn = np.ones(n, bool)
+    for i in (0, 3):
+        inn &= (px[i][:, 0] >= 0.03 * W) & (px[i][:, 0] <= 0.97 * W) & (px[i][:, 1] >= 0.03 * H) & (px[i][:, 1] <= 0.97 * H)
+    inn &= (z[0] > 0.1)
+    bad = depth_bad | out_bad | kiss
+    return {"depth": int(depth_bad.sum()), "outline": int(out_bad.sum()), "kiss": int(kiss.sum()), "bad": int(bad.sum()),
+            "ear": int((~bad & (d_me <= 1.0) & inn).sum()), "in": int(inn.sum()), "n": n}
+
+
+def whisper_candidates(sid, ctx, crops):
+    w = ctx["words_k"]
+    aim = np.mean([0.5 * ctx["mouth"][k] + 0.5 * ctx["ear"][k] for k in w], 0)
+    ix, iy = WORLD["hall"]["interior_x"], WORLD["hall"]["interior_y"]
+    out = []
+    for el in (-6, 0, 6, 12, 18, 24, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 66, 72, 78):
+        for th in range(0, 360, 4):
+            for d in (2.6, 3.0, 3.4, 4.0, 4.6, 5.4, 6.4, 8.0, 11.0):
+                e = math.radians(el)
+                loc = np.array([aim[0] + d * math.cos(e) * math.cos(math.radians(th)),
+                                aim[1] + d * math.cos(e) * math.sin(math.radians(th)), aim[2] + d * math.sin(e)])
+                if not (ix[0] + 0.4 <= loc[0] <= ix[1] - 0.4 and iy[0] + 0.4 <= loc[1] <= iy[1] - 0.4 and
+                        1.2 <= loc[2] <= 8.9):
+                    continue
+                out.append(([round(float(v), 3) for v in loc], [round(float(v), 3) for v in aim], el, th, d))
+    return out, crops
+
+
+def support_of(loc):
+    """What a camera at loc stands on: the floor, a mezzanine (config/ballroom.json layout), a rig overhead, or air."""
+    x, y, z = loc
+    if z <= 3.2:
+        return "floor"
+    for m in ("W", "E", "S"):
+        b = BALL["layout"]["mezzanine"][m]
+        if b["x"][0] <= x <= b["x"][1] and b["y"][0] <= y <= b["y"][1] and 5.2 <= z <= 6.6:
+            return "mezzanine"
+    return "overhead" if z >= 6.5 else "air"
+
+
+def whisper7_one(a):
+    sid, c, rts, want_best = a
+    ctx = RIG_CACHE.setdefault("w7", {}).get(sid)
+    if ctx is None:
+        ctx, _ = whisper_setup(sid, dense=True)
+        ctx["words_k"] = [k for k in range(len(ctx["samp"])) if ctx["in_words"][k]]
+        RIG_CACHE["w7"][sid] = ctx
+    loc, aim, el, th, d = c
+    out = []
+    for rt in sorted(rts, reverse=True):
+        lens = round(rt * float(np.linalg.norm(np.array(loc) - np.array(aim))) * M4.SENSOR / (HEAD_R_M * TAKE[0]), 1)
+        g = whisper_geometry(ctx, loc, aim, lens)
+        if g["in"] == g["n"]:
+            out.append(dict(loc=loc, target=aim, lens=lens, crop=[rt, 0.0, 0.0], el=el, theta=th, d=d, h=round(loc[2], 2),
+                            support=support_of(loc),
+                            **{k: g[k] for k in ("depth", "outline", "kiss", "bad", "ear", "in", "n")}))
+            if len(out) == 2:
+                break
+    return out
+
+
+def whisper7(sid, rts, procs=6, cap=60):
+    """Every camera in the hall on decisions 116's tests: the geometry over all words frames, then the raster, crew
+    space and rule 2 (whisper_eval) on the best cap of the clean ones, or of the fewest-failing ones if none is clean."""
+    from multiprocessing import Pool
+    ctx, _ = whisper_setup(sid, dense=True)
+    ctx["words_k"] = [k for k in range(len(ctx["samp"])) if ctx["in_words"][k]]
+    cands, _ = whisper_candidates(sid, ctx, rts)
+    with Pool(procs, initializer=init_worker) as pool:
+        geo = [g for L in pool.map(whisper7_one, [(sid, c, rts, True) for c in cands], chunksize=24) for g in (L or [])]
+        clean = [g for g in geo if g["bad"] == 0]
+        pref = {"floor": 0, "mezzanine": 0, "overhead": 1, "air": 1}
+        pool_ = []
+        bands = ((-90, 31), (31, 46), (46, 61), (61, 90))
+        for lo, hi in bands:          # each elevation band's best, so the lower ones aren't crowded out by the steep ones
+            b = [g for g in geo if lo <= g["el"] < hi]
+            b.sort(key=lambda g: (g["bad"], -g["ear"], g["crop"][0]))
+            pool_ += b[:cap]
+        res = pool.map(whisper7_full, [(sid, g) for g in pool_], chunksize=1)
+    ok = [r for r in res if r.get("hard")]
+    band = lambda r: next(i for i, (lo, hi) in enumerate(((-90, 31), (31, 46), (46, 61), (61, 90))) if lo <= r["el"] < hi)
+    ok.sort(key=lambda r: (band(r), r["crossings"], -r["words_ear_frames"], -(r["words_share"] or 0)))
+    near = sorted([r for r in res if not r.get("hard")], key=lambda r: ((r.get("bad") or 0), -(r.get("ear") or 0)))[:15]
+    best_geo = sorted(geo, key=lambda g: (g["bad"], -g["ear"]))[:5]
+    n_w = len(ctx["words_k"])
+    return {"sid": sid, "words": [WHISPER_WORDS[sid][0], WHISPER_WORDS[sid][1]], "n": len(cands), "n_geo": len(geo),
+            "n_clean": len(clean), "evaluated": len(res), "n_hard": len(ok), "best": ok[:40], "near": near, "bands": {f"{lo}_{hi}": {
+                "evaluated": sum(lo <= r["el"] < hi for r in res), "hard": sum(lo <= r["el"] < hi for r in ok),
+                "best_bad": min((g["bad"] for g in geo if lo <= g["el"] < hi), default=None)}
+                for lo, hi in ((-90, 31), (31, 46), (46, 61), (61, 90))},
+            "best_geo": best_geo, "req": [], "words_n": n_w, "supports_clean": {k: sum(g["support"] == k for g in clean)
+                                                                              for k in pref}}
+
+
+def whisper7_full(a):
+    sid, g = a
+    ctx = RIG_CACHE["w7"][sid] if sid in RIG_CACHE.get("w7", {}) else None
+    if ctx is None:
+        ctx, _ = whisper_setup(sid, dense=True)
+        ctx["words_k"] = [k for k in range(len(ctx["samp"])) if ctx["in_words"][k]]
+        RIG_CACHE.setdefault("w7", {})[sid] = ctx
+    r = whisper_eval(sid, g["loc"], np.asarray(g["target"], float), g["lens"], ctx, CREW_M, False)
+    r.update({k: g[k] for k in ("loc", "target", "lens", "crop", "el", "theta", "d", "h", "support", "bad", "ear")})
+    return r
+
+
+def whisper_frames_table(sid, spec, cleared=()):
+    """The words frames' test values for a static camera (decisions 116: print them for the shots kept)."""
+    ctx, _ = whisper_setup(sid, dense=True)
+    M = M4.look_at(np.asarray(spec["loc"], float), np.asarray(spec["target"], float))
+    a = shot_window(sid)[0]
+    rows = []
+    for k in range(len(ctx["samp"])):
+        if ctx["in_words"][k]:
+            t = whisper_tests(ctx, k, M, float(spec["lens"]))
+            f = a + ctx["samp"][k]
+            rows.append({"frame": f, "beat": round(float(G.beat_at(f / FPS)), 3), **t})
+    return rows
 
 
 # ---------------------------------------------------------------- stills, sheets
@@ -2863,7 +3092,7 @@ def adopt_whispers():
     """The whisper shots take --whisper's best camera where it shows his mouth at her ear with her face reading during
     the words (its words_share over 0); otherwise the planned camera stays and the search is reported."""
     found = {}
-    for d in ("_whisper5", WHISPER_DIR):        # pass 5's searches, then this pass's where re-run
+    for d in ("_whisper5", "_whisper6", WHISPER_DIR):        # pass 5's and 6's searches, then this one's where re-run
         p = OUT / d / "search.json"
         if p.exists():
             for o in json.loads(p.read_text()):
@@ -2872,16 +3101,19 @@ def adopt_whispers():
     for o in found.values():
         b = o["best"][0] if o["best"] else None
         sid = o["sid"]
-        if b and (b.get("words_share") or 0) > 0:
+        if b and (b.get("words_ear_frames") or b.get("words_share") or 0) > 0:
             SPECS[sid] = dict(kind="fixed", loc=b["loc"], target=b["target"], lens=b["lens"], move="static",
-                              framing="close", follow="face", hide="auto_class", hide_also=b.get("cleared", []),
+                              framing="close", follow="face", hide="auto_class", hide_also=sorted(set(b.get("cleared", [])) | set(WHISPER_HIDE.get(sid, []))),
                               subject=SPECS[sid]["subject"], side=f"static, {b['h']} m high, {b['d']} m off",
-                              why=f"decisions 102: --whisper on round 33's leaned joints; his mouth at her ear with her "
-                                  f"face reading in {b['words_share']:.0%} of the words' frames",
+                              why=(f"decisions 116: --whisper7; depth and outline clean at every words frame, his mouth "
+                                   f"at her ear in {b['words_ear_frames']} of {b['words_n']}" if "words_ear_frames" in b else
+                                   f"decisions 102: --whisper on round 33's leaned joints; his mouth at her ear with her "
+                                   f"face reading in {b['words_share']:.0%} of the words' frames"),
                               req={x: "in" for x in (o.get("req") or [])},
                               whisper={k: b.get(k) for k in ("words_share", "mouth_at_ear_share", "face_share",
                                                              "his_eyes_seen", "crossings", "crew", "words_kiss_frames",
-                                                             "words_eyes_seen", "words_n", "crop")})
+                                                             "words_eyes_seen", "words_n", "crop", "words_ear_frames",
+                                                             "words_depth_fail", "words_outline_fail", "support")})
             if sid == "S11.8":
                 SPECS[sid]["provisional"] = None
             took[sid] = b
@@ -2900,11 +3132,27 @@ def main():
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--whisper", default="", help="decisions 92 C25: the raised whisper search on these shots")
+    ap.add_argument("--whisper7", default="", help="decisions 116's tests: the wide search on these whisper shots")
     ap.add_argument("--whisper-refine", default="", help="re-rank a search's best 30 at every frame of the words")
     a = ap.parse_args()
     t0 = time.time()
     init_worker()
     R = RIG_CACHE["R"]
+    if a.whisper7:
+        wd = OUT / WHISPER_DIR
+        wd.mkdir(parents=True, exist_ok=True)
+        p7 = wd / "search.json"
+        have = {o["sid"]: o for o in json.loads(p7.read_text())} if p7.exists() else {}
+        for sid in a.whisper7.split(","):
+            o = whisper7(sid, WHISPER_CROPS.get(sid, (90.0, 110.0, 150.0)), a.procs)
+            have[sid] = o
+            p7.write_text(json.dumps(list(have.values()), indent=1, default=str))
+            b = o["best"][0] if o["best"] else None
+            print(sid, "cands", o["n"], "clean on every test", o["n_clean"], o["supports_clean"], "hard", o["n_hard"],
+                  "best", json.dumps({k: b[k] for k in ("loc", "lens", "support", "words_ear_frames", "words_n", "crew",
+                                                          "crossings", "dark_share", "face_share")} if b else None), flush=True)
+        print(f"done in {time.time() - t0:.0f} s")
+        return
     if a.whisper_refine:
         from multiprocessing import Pool
         wd = OUT / WHISPER_DIR

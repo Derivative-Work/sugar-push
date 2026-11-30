@@ -23250,3 +23250,127 @@ It passes most of round 37's list but not all of round 35's standing checks, and
 - **Questions 156–160** (decisions 117).
 - **Taken:** the door scene's work (`rackside`, the coat mime), the round's code and its config in scratch, and the
   review renderer. The class grip stays off.
+
+## 104. 2026-11-29 — M5: the camera plan, seventh pass (follow-up to the sixth: the door scene with the new dancer and the doorman in the crew check, S4.7a with the camcorder, S5.3's coat, S12.x on one side; the whispers' new cameras pass the tests as drawn but not by eye, so none of the five is taken) (built by a subagent, reviewed by the agent; decisions 115–117, 119; no generation)
+
+## What met and what didn't
+
+- **The full plan:** 78 shots, no hard fails. Rule 2 passes 48 with 0
+  failing and 30 exempt; crew space passes 78 of 78;
+  required motifs 9 with 0 failing. Only these shots changed against
+  96c7177: S4.7, S4.7a, S4.7b, S5.3, S5.6, S5.7, S6.9, S7.2, S11.8 (cameras) and S5.5 (the doorman in its crew check).
+- **Whispers (decisions 116):** all five pass depth, outline and kiss at every words frame in the geometry.
+  - **By eye, from a mannequin still of a words frame, they don't all read.** S6.9, S7.2 and S11.8 look down at 42-45°: his
+    face is toward the lens above her head, with a visible gap, but no profile, and her face isn't readable. S4.7 and S4.7b
+    are small top-down frames (head radius 60 px) and read as a couple seen from above, not as a whisper. I don't propose
+    taking them without the rendered frames being looked at.
+  - The tests are of points and discs. From steep angles they can pass where his lips are hard to see, and I can't tell by
+    number whether a frame looks like a whisper.
+  - In pass 7's S4.7, his mouth is at her ear in 17 of 39 words frames; S4.7b 22 of 42; S6.9 25 of 41; S7.2 18 of 38;
+    S11.8 23 of 39 (mouth to ear within one head radius in frame).
+  - **S4.7, S4.7b: the tight close fails rule 2.** At her head radius 150-260 px, every camera that passes the tests has no
+    dark-skinned dancer in view. Below 57 degrees (S4.7b) or 60 degrees (S4.7) no camera passes every test; the couple
+    turns 109 degrees during S4.7b's words and 173 during S4.7's. Fewest failing words frames at 42 degrees: 12 of 39
+    (S4.7) and 7 of 42 (S4.7b); at 54 degrees: 7 and 1.
+  - The cameras that pass are looser (head radius 60 px): S4.7 at 66° and S4.7b at 60°, raised, with rule 2 at 100%.
+  - Moving or turning the camera with the couple wasn't tried. It would need to turn 109-173° in about 1.3 s.
+- **S11.8 (C42):** two clone couples' heads were in front of hers, not one (`clone_follow_E03a` in 3 words frames and
+  `clone_lead_E02a` in 4 of the sampled ones). Both couples are cleared: E02a and E03a. Her partner, lead1, is not.
+- **S4.7a (C38): met.** South balcony at (-5, -13.4, 5.8), 28 mm: the camcorder in frame with margin, its line clear of the
+  set, and the floor whole with the Follow inside the frame. Its side changed from the -X mezzanine rail: there the railing
+  or the frame's edge crosses her. The red light is about 2 px wide at 1280 (a 5 cm light 30 m off), so a viewer may not
+  see it. A one-beat insert with a letter suffix stays an option; I haven't added one.
+- **S5.3 (C46): met, with limits.** Raised at (9.6, -13.2, 3.4), 76 mm. A ray test against the real set (the coat, the
+  envelope, the rack's other coats, the podium, the people) finds the coat in view at 67% of the points sampled (33% in the worst frame) and the envelope
+  in 5 of 7 sampled frames. She stands in front of the coat and the camera sees it at 63° from its front. No camera within
+  60° shows more than 65% of it. Nobody covers her hands, the coat or the handle's points (A23 holds).
+- **S5.2 and S5.6: met.** S5.2 has `rackside` in view in every sampled frame (rule 2 100%). S5.6 moved to the +X corner
+  (9.6, -15.4, 1.7), 68 mm: rule 2 100% (E04b), her face front at the keys, the door in frame, 2.2 m to the doorman.
+- **The doorman (C45):** now a person at his mark (the instructor's standing joints moved there) in the door scene's crew
+  check, raster and stills, and never hidden. S5.7 moved to (9.6, -15.6, 2.6). S5.6 and S5.7 are 2.2 and 2.3 m from him,
+  S5.5 2.1 m, S5.3 2.4 m. He is in the door scene's check only.
+- **S12.1, S12.2, S12.2a (C44): one side.** All three stand on the +Y side of lane 1's line, as does S12.3. S11.8 is now
+  +Y too (its camera moved). So the run S11.8, S12.1, S12.2, S12.2a, S12.3 keeps one side. By the lead-follow line
+  instead of the slot's line, S11.8 and S12.1 are mixed across their frames because the couple turns.
+
+## Whispers: the fewest failing words frames by camera elevation (every bearing and distance)
+
+The lowest elevation where any camera passes depth, outline and kiss at every words frame: S4.7 60, S4.7b 57, S6.9 45, S7.2 42,
+S11.8 42 degrees. At 0-12 degrees: S4.7 18 frames fail, S4.7b 15-17, S6.9 13-14, S7.2 12-14, S11.8 11-12. At 30 degrees: 15, 13,
+10, 9, 8. At 42 degrees: 12, 7, 5, 0, 0. At 54 degrees: 7, 1, 0, 0, 0.
+
+## Whispers: the search
+
+`--whisper7` (new): every camera in the hall (20 elevations, 90 bearings, 9 distances), his mouth, her head middle and the
+tests at each words frame; then crew space, rule 2 and the raster on the best of each elevation band. The mouth is nose +
+4.5 cm along the eyes' midpoint to the nose, for him and (for the kiss tests) for her. Crew space for a camera above
+3.5 m is measured in 3D to the joints, as the plan does. It had been plan-only in the whisper search.
+
+| Shot | Cameras | Clean on the tests | Pass every rule | Taken: position | Lens, elevation | At her ear | Crew | Rule 2 | Her face |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S4.7 | 14274 | 3714 | 1 | [-0.594, -3.553, 4.211] | 38.9 mm, el 66°, head radius 60 px | 17 of 39 | 2.8 m | 100% | 79% |
+| S4.7b | 14276 | 3896 | 13 | [1.416, -0.197, 6.142] | 70.1 mm, el 60°, head radius 60 px | 22 of 42 | 4.58 m | 100% | 37% |
+| S6.9 | 14351 | 2708 | 166 | [2.314, -4.45, 3.619] | 71.4 mm, el 45°, head radius 110 px | 25 of 41 | 2.86 m | 100% | 41% |
+| S7.2 | 14354 | 2174 | 166 | [1.801, -3.163, 3.905] | 80.9 mm, el 45°, head radius 110 px | 18 of 38 | 2.71 m | 100% | 63% |
+| S11.8 | 14349 | 2998 | 161 | [2.936, -3.88, 4.175] | 95.2 mm, el 42°, head radius 110 px | 23 of 39 | 2.61 m | 100% | 44% |
+
+The words frames that fail each test, with pass 6's cameras on the same tests (every words frame; "not at her ear" lists
+pass 7's frames with his mouth more than one head radius from her ear):
+
+| Shot | Camera | Words frames | Depth over 10 cm | Inside her outline (13 cm) | Kiss test | At her ear | Not at her ear |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S4.7 | pass6 | 39 | 2016, 2028-2054 | 2032-2045 | none | 34 | - |
+| S4.7 | pass7 | 39 | none | none | none | 17 | 2016, 2031-2051 |
+| S4.7b | pass6 | 42 | 2197-2213 | 2197-2201 | 2237-2238 | 21 | - |
+| S4.7b | pass7 | 42 | none | none | none | 22 | 2197-2212, 2220-2223 |
+| S6.9 | pass6 | 41 | 3943-3947, 3953-3973 | 3955-3966 | none | 32 | - |
+| S6.9 | pass7 | 41 | none | none | none | 25 | 3947-3948, 3958-3971 |
+| S7.2 | pass6 | 38 | 4091-4100, 4114-4128 | 4115-4125 | none | 20 | - |
+| S7.2 | pass7 | 38 | none | none | none | 18 | 4091-4104, 4119-4124 |
+| S11.8 | pass6 | 39 | 7038-7045, 7050-7073 | 7039-7042, 7052-7063 | none | 32 | - |
+| S11.8 | pass7 | 39 | none | none | none | 23 | 7043-7046, 7053-7064 |
+
+## The checks of the changed shots
+
+| Shot | Cam | 1 Follow | 2 Dark in view | 3 Behind at keys | 4 Q19 (<40 px at 1280) | 5 Crew | 6 Cut | 7 Needs | Landmarks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S4.7 | close 39mm static | ok face 100% | ok 100% [follow4] | ok | follow4 47/71 | ok 2.8 m (lead1) | off @101.0 (WHIP 99: beat 2.00 in) | ear FAIL; partner ok | camcorder out |
+| S4.7a | wide 28mm static | ok figure 90% | ok 100% [follow0, follow1, follow2, follow4, lead1, lead4, lead5] | ok; small (<20 px): 23 | **follow0 6/9**; **lead5 7/10**; **lead4 8/11**; **follow5 8/12**; **follow4 9/13**; **follow2 12/18**; **lead1 12/18**; **follow1 16/24**; crowd 55 of 55 under 40 (camera-real) | ok 4.8 m (follow_W00b) | one @104.0 (the phrase's 1) | class_push ok | camcorder in |
+| S4.7b | close 70mm static | ok face 80% | ok 100% [lead1] | ok | lead1 52/78 | ok 4.6 m (lead_E06a) | off @110.0 (WHIP 107: beat 3.00 in) | ear FAIL | — |
+| S5.2 | medium 35mm pan | ok figure 100% | ok 100% [1 crowd] | ok | no class; crowd 1 of 1 under 40 | ok 3.7 m (stranger) | off @124.0 (SP 121: beat 3.00 in) | note eye | door_sign in, door in |
+| S5.3 | insert 76mm static | ok part 100% | exempt | ok | no class; crowd 0 of 1 under 40 | ok 2.5 m (doorman) | one @127.0 (walk_off 127: its 1) | note eye | coat_rack in, coat in |
+| S5.4 | insert 50mm static | ok part 100% | exempt | FAIL rackside@first (151 deg, 50 px) | no class; crowd 0 of 1 under 40 | ok 2.8 m (stranger) | off @129.0 (walk_off 127: beat 2.00 in) | note eye | coat_rack in, coat in |
+| S5.5 | insert 75mm static | ok part 100% | exempt | ok | no class | ok 2.1 m (doorman) | off @131.0 (walk_off 127: beat 4.00 in) | note eye | door in |
+| S5.6 | close 68mm static | ok face 100% | ok 100% [2 crowd] | ok | no class; crowd 0 of 2 under 40 | ok 2.2 m (doorman) | off @135.0 (walk_off 127: beat 8.00 in) | note eye | dj_booth out, door in |
+| S5.7 | medium 28mm pan | ok figure 84% | ok 100% [follow0, follow1, follow2, follow4, lead1, lead4, lead5 + 2 crowd] | ok; small (<20 px): 7 | **follow0 6/9**; **lead5 7/10**; **lead4 7/11**; **follow4 7/11**; **follow5 8/11**; **lead1 9/14**; **follow1 10/14**; **follow2 10/14**; crowd 6 of 6 under 40 | ok 2.3 m (doorman) | off @140.0 (walk_off 127: beat 13.00 in) | note eye | — |
+| S6.9 | close 71mm static | FAIL face 52% | ok 100% [lead1] | FAIL lead1@first (131 deg, 111 px) | lead1 111/167 | ok 2.9 m (follow3) | off @197.0 (WHIP 195: beat 2.00 in) | ear FAIL; partner ok | backroom_door out, tapes out |
+| S7.2 | close 81mm static | FAIL face 58% | ok 100% [follow2, lead1] | FAIL follow2@first (122 deg, 73 px); lead1@first (149 deg, 113 px); follow2@last (117 deg, 73 px) | follow2 73/110; lead1 113/170 | ok 2.7 m (follow4) | off @204.0 (WHIP 203: beat 1.00 in) | ear ok | — |
+| S11.8 | close 95mm static | FAIL face 61% | exempt | ok | no class | ok 2.6 m (clone_lead_E04a) | off @349.0 (WHIP 348: beat 1.00 in) | ear ok | — |
+| S12.1 | medium 39mm track (repair: otherside_az-10) | FAIL face 68% | exempt | ok | no class | ok 2.0 m (follow5) | one @352.0 (the phrase's 1) | note eye | — |
+| S12.2 | medium 24mm static (repair: otherside_az-10) | ok figure 100% | exempt | ok | no class | ok 2.1 m (lead3) | anchor @356.0 | anchor ok | — |
+| S12.2a | insert 97mm static (repair: az+10) | ok part 100% | exempt | ok | no class | ok 2.2 m (lead3) | anchor @361.0 | hands_joined ok | — |
+| S12.3 | medium 45mm static | ok figure 100% | exempt | ok | no class | ok 2.0 m (clone_lead_W04b) | one @365.0 (freeze 365: its 1) | frozen eye; note eye | hall_window in, apartment_window in |
+
+## Open questions
+
+- **C47.** S4.7 and S4.7b: they pass every test only as small top-down frames (60 px head radius). Is rule 2 waived for a
+  tight whisper close, or does the rig's lean or the couple's turn change so a low profile exists?
+- **C48.** S6.9, S7.2, S11.8 at 42-45°: do they read as a whisper in a render, or is a lower angle with up to 12 failing frames
+  (depth) preferable to look at?
+- **C49.** S11.8: are the two clone couples in front of hers (E02a and E03a) both fine to clear?
+- **C50.** S4.7a: the balcony side, and a red light about 2 px wide. Keep it, or add the insert?
+- **C51.** S5.3: the coat at 67% and the envelope in 5 of 7 frames, from 63° off its front. Enough?
+
+#### Lead agent's review
+
+- **Looked at:** the words-frame stills of the five whispers (`renders/m5/cameras/<shot>/still_words.png`) and the stills of
+  S4.7a, S5.2, S5.3, S5.6, S5.7, S12.1 and S12.2.
+  - **The whispers, by eye: none taken.** S4.7 and S4.7b are small top-down couples that don't say "lips at her ear". S6.9,
+    S7.2 and S11.8 look down at 42-45° with his head over hers; from there it could read as a kiss on the crown of her head.
+    The agent's test of points and discs passes them, but the picture doesn't.
+  - **S4.7a, S5.2, S5.3, S5.6 and S5.7** read. In S5.2 the new dancer is at the rack, and in S5.6 the leaving couple stand
+    behind her. The doorman is a visible stand-in in S5.x.
+- **Measured myself** (a script over the rig's joints, bearing and elevation, the camera's distance aside): the depth rule
+  forces the steep angles. With it dropped, cameras at 25-35° leave his mouth outside her head's outline (13 cm) in all but
+  0-7 words frames (at 35°: 0 in every shot; S4.7 7 at 25°).
+- **Questions** (decisions 119).
