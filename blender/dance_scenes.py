@@ -1119,7 +1119,9 @@ def render_review(name, kind, b0, b1, cams, out_root):
     elif kind == "handsclose":
         # round 37's closes on a joined hand (HC_PAIR "lead2:Left/follow3:Right"; the camera keyed from HC_JOINTS, a solve's
         # joints): hA / hB from either side of the line between the partners, 0.55 m from the joined hands, a little above
-        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
+        # (round 40: HC_PRE and HC_POST beats solved round it: a pass's hands are planned over the whole pass)
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - int(os.environ.get("HC_PRE", "1"))),
+                                    DC.beat_bar(int(math.ceil(b1)) + int(os.environ.get("HC_POST", "1")))), into_current=True,
                               checks=False, contacts=False)
         pr_ = os.environ["HC_PAIR"]
         (ln_, ls_), (fn_, fs_) = [x.split(":") for x in pr_.split("/")]
@@ -1182,7 +1184,9 @@ def render_review(name, kind, b0, b1, cams, out_root):
     elif kind == "armstrip":
         # round 38: an arm through consecutive frames (HC_POINT "lead1:Left" a dancer and arm; HC_JOINTS a solve's joints, the
         # camera follows the arm's elbow from its own body's front and a little up)
-        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - 1), DC.beat_bar(int(math.ceil(b1)) + 1)), into_current=True,
+        # (round 40: HC_PRE and HC_POST beats solved round it: a pass's hands are planned over the whole pass)
+        info = DA.add_dancers(span=(DC.beat_bar(int(b0) - int(os.environ.get("HC_PRE", "1"))),
+                                    DC.beat_bar(int(math.ceil(b1)) + int(os.environ.get("HC_POST", "1")))), into_current=True,
                               checks=False, contacts=False)
         who_, sd_ = os.environ["HC_POINT"].split(":")
         Z = np.load(ROOT / os.environ["HC_JOINTS"])

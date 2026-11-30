@@ -23722,3 +23722,146 @@ Agent draft, 2026-11-30. Nothing committed, the manifest wasn't run, no slice re
   can't match (Blender writes the render's date into the PNG); its picture was compared with the review sheet's tile.
 - **Kept:** the unused `arc` camera kind in `scripts/m5/camera_plan.py` (13 lines).
 - **The fault found in passing:** her fingers inside his sleeve at 7079-7091, for round 41.
+
+## 111. 2026-11-30 — M5: the dance rig, fortieth round: the passes' fingers, the chest and the arms against round 35 (built by a subagent, reviewed by the agent; decisions 126; Blender 5.2.5), the class grip still switched off: the hands hang 5-18 mm apart in the two-hand shots
+
+Round 39 (c3ac928, production log 107, decisions 122) is the base. The time box was three hours from 01:02. **Not installed**, as
+asked. Most of the round's targets are met. The ones that aren't are in 4.
+
+- `config/grip_rig.json` is absent. With the grip off, the final code re-solves chorus 1's tail and verse 2 to the bit (0.0 m).
+- The round's config is `scratch/m3_dance/r40/grip_rig_r40.json` (run `x1`). The class on it (all eight spans, every check) is
+  `scratch/m3_dance/r40/class_final/`. Its measures are in `scratch/m3_dance/r40/logs/`: `final_score.txt` (the score card, `score.py`:
+  each span's fails against round 35), `final_overlaps.txt` (every overlapped frame in the passes), `final_snaps.txt` (the one-frame
+  hand steps as events), `final_diff.txt`, `final_exact.txt` and `final_review37.txt`.
+- The score card has 61 fails on round 39's class and 31 on this one (15 with round 35's own joints against itself: no grip, so all
+  overlaps and fingertips).
+
+**1. What changed** (`blender/dance.py`, read from the config)
+- **The passes' plan.** In the round 39 plan the overlaps were measured on a 1.5 cm grid and curls between a table's, then the path was
+  smoothed into them, and the hands were turned again afterwards. Now (`cup.uap.planner` 2: `_uap_rec`, `_uap_cost`, `_uap_path2`):
+  - the overlaps are exact, her thumb is in it, and the overlap costs more than anything else;
+  - the places are found on the coarse grid, then refined in steps of 5, 4 and 2.5 mm, places and curls in turn;
+  - each finger's speed is a hard limit; her wrist's, in the world and against her hips, is a strong cost;
+  - three starts, the least-cost kept;
+  - the span is solved five times ahead, so each plan is made on her hand as the plan before turned it, and the last solve's hand is
+    within a few mm of the plan in the windows I measured. A finger still over 3.8 mm in is moved to the nearest clear curl within a quarter of its hook.
+  - The ramps in and out are costed as they're made (the move by the seat's weight).
+- **His wrist** is turned into its range before her hand is set on his (up to 35 degrees in a pass). Turned after, it moved his fingers into hers.
+- **The whip's chest.** Turning her hand across him did nothing: her forearm points in to him there and her wrist is at its limit, so her fingers
+  can't face across. Instead the joined hands go 5.5 cm further out in front of him over the closed hold, by the hold's own weight
+  (half a second wide, a quarter of a second late, over by half a second before the hold is; `cup.whip_off`). It isn't the push
+  that was dropped: nothing reacts to the contact, so the hands move together and stay joined. In six whips, one per span that has one
+  of the five I'd been watching and chorus 2's, the worse of her two fingertips is at most 2.9 to 5.2 cm from his middle and ring
+  fingers (round 39 4.1 to 6.2, round 38 3.1 to 6.5), and 2.1 to 2.6 at the median.
+- **The arms' plan** (`arms`: `arms_record`, `arms_plan`, `arms_apply`; a third pass ahead). For each gripped arm, how far the elbow may
+  turn about the shoulder-to-wrist line to keep the shoulder and wrist in range and the arm off the partner's chest, head and upper arms
+  and off the dancer's own head; the least-cost turns through the frames, then one-frame kinks in the elbow's path eased.
+- **Where a pass's arm would be in him**, the raised hands go out from him by up to 8.5 cm, planned ahead (`uap.arm_out`).
+- **A lead's hand let go while the speed guard held it back** caught up in one frame (8 cm, verse 3's first). The guard fades with the hand's weight.
+
+**2. The targets**, per span (round 35, then round 39 in brackets, then this round):
+
+| span | passes: through over 4 mm (worst), deepest | elbow steps | shoulder frames | moves over 1.3 m/s | hand jumps | chest, deepest finger (mm) |
+|---|---|---|---|---|---|---|
+| verse 1 | 0 to 5.2%, 7 mm | 20 (24) 20 | 17 (23) 16 | 2 (3) 3 | 0 (0) 0 | 13 (34) 10 |
+| rotation 1 | 0 to 3%, 6 mm | 4 (7) 3 | 16 (16) 10 | 1 (0) 0 | 0 (0) 0 | 11 (23) 10 |
+| chorus 1 | 0 to 8%, 7 mm | 7 (10) 7 | 33 (12) 11 | 1 (1) 0 | 0 (0) 0 | 12 (26) 10 |
+| chorus 1's tail | none | 12 (8) 2 | 0 (0) 0 | 0 (1) 1 | 0 (0) 0 | 16 (12) 7 |
+| verse 2 | 0 to 4.8%, 7 mm | 1 (6) 1 | 20 (7) 6 | 0 (1) 0 | 2 (2) 2 | 6 (10) 6 |
+| rotation 2 | 2%, 4 mm | 5 (5) 4 | 12 (16) 14 | 0 (0) 0 | 0 (0) 0 | 12 (8) 8 |
+| chorus 2 | 0 to 3%, 9 mm | 24 (19) 4 | 5 (7) 5 | 1 (1) 0 | 0 (0) 0 | 8 (14) 8 |
+| verse 3 | 0 to 3%, 8 mm | 15 (7) 3 | 22 (28) 25 | 0 (2) 0 | 0 (2) 0 | 11 (14) 6 |
+| **all** | **29 raised frames, in 15 of the 22 passes (round 39's all 22)** | **88 (86) 44** | **125 (109) 87** | **5 (9) 4** | **2 (4) 2** | |
+
+1. **Passes: 17 of 22 meet 5% and 6 mm.** The five that don't: verse 1 at 28 (lead 5; 4 of 77 frames, 5.2%, 7 mm), chorus 1 at 86 (lead 5;
+   6 of 79, 7.6%, 7 mm), verse 2 at 132 (lead 0; 3 of 62, 4.8%, 7 mm), chorus 2 at 191 (lead 5; 2 of 66, 3%, 9 mm) and verse 3 at 210 (lead 2; 2
+   of 71, 3%, 8 mm). Round 39's had 8 to 19%, up to 17 mm. Her tips are inside his cup (the round 39 box) 76 to 99% of the time and 2.0 to
+   3.0 cm from his middle and ring fingers' middles at the median.
+2. **Her arm into him:** chorus 1 at 70 has none. **Verse 3 at 210 still has two frames** (4253 to 4255): upper arm 3.3 cm into his upper arm,
+   1.9 into his head, 1.7 into his torso. Her elbow crosses in front of him there between one frame and the next; clear one side at 4254, the other at 4255.
+3. **The chest** is within 2 mm of round 35 in every span and shallower than it in most: deepest finger 6 to 10 mm, palms at most 10 mm (round 35's
+   own most; verse 1's 9 against 8). Verse 2's whips had none over 4 mm in the lower chest in round 35 and have 6 mm now.
+4. **Elbows** are at or under round 35 in every span. **Shoulders** are within 2 everywhere but verse 3 (+3). **Moves over 1.3 m/s:** verse 1 has three
+   (follow 0 at 34.2, 52.3 and 53.3, 1.31 to 1.35; round 35 has two others, 1.33) and the tail has one (follow 5 at 97.45, 1.32). They're a hand
+   turning as a tuck goes up or comes down. No new hand jumps or wrist steps; verse 3's are gone.
+5. **Kept:** the snaps at 207.92, 150.04 and 54.08 (none by my check), the follows' wrists over 0, his wrists as round 35 or fewer, the passes'
+   closeness to his head (158) at round 35's counts in verse 1 and chorus 1, the tucks' hands. I didn't re-measure the shoulder in the push by itself;
+   no SP shoulder frames are over in any span.
+6. **Lead 1's left elbow at 203.06:** 0.6 cm off its neighbours' mean (round 35 2.7, round 39 4.8).
+
+**3. The other measures**
+- Not raised, fully held: 12 of 30,142 frames through (round 39: 12). By `exact.py` 1.18% (1.20%), mostly hands going up, down or being taken. Both
+  fingertips within 2.4 cm in 74% (75%) of the joined frames.
+- Tucks: 105 of 2,595 (as round 39). I didn't work on them.
+
+**4. What still fails**
+- **New one-frame hand steps: 32 hand points in 13 events (round 39: 12 points).** They are the passes' and tucks' hand turns: 3.1 to 6.7 cm at a
+  thumb or fingertip, with the hand itself turning 1 to 2.3 cm at the knuckles in a frame. The worst are at a pass's way in (60.2, 66.7), then at 2.2 and 3.2 beats in (26.2, 63.3, 135.2, 177.3 and others).
+  I think it's her wrist at its limit and her hand following her forearm; I checked that only in round 39's passes. In this round's targets this one got worse.
+- **Her forearm on her own head** in the passes: deeper than round 35 in six spans (1.6 to 2.2 cm; rotation 1 none before, verse 2 1 to 8 frames).
+- **The whip at 107:** his draw leads her curve by 0.2 beat. It needs 0.3, with 0.05 either way. Round 39 had 0.25, round 35 passed at 99 and 107.
+- **One more closeness fail in chorus 2** (10 against 9).
+- **Her thumb** in the passes turns up to 60 degrees at its base and looks bent back in a few frames (24.6, 26.2). A run with it
+  held nearer its rest (`z1`) does about as well in the passes but has one more elbow fail (verse 1 23) and one more jump (chorus 1 at 72.4).
+- A finger of hers stands up outside his hand as she turns under (25.6, 26.2); the others are in the cup.
+
+**5. By eye** (`renders/m5/scenes_review40/`, each before and after)
+- Underarm at 24.6 and 27.3: her fingers hook up inside his. In the half-speed video they stay there through the turn, except that near 26.0
+  (frame 520) they meet his fingers from beside for a few frames, and a finger stands up outside. Tuck at 29.0: palm to palm, as round 39.
+- S4.2 and S6.4: her fingers in the cup from above, as round 39's.
+- **S3.2 at 60.5 and the whip's hold** (101.5, and 107 at 3.7) read as hovering: from the open side there's a gap between her fingertips and his hand. By the
+  joints her middle and ring tips are 1.9 and 1.6 cm from his fingers' middles at S3.2, 2.5 and 2.1 at 101.5, 2.5 and 2.3 at 109.7 (1.7 is
+  touching; round 38 1.5 and 1.9, 2.4 and 2.0, 1.9 and 1.9). So the gap is mostly in the view and partly 0.2 to 0.6 cm more.
+- The strips over the passes at 70 and 210 (her right arm through consecutive frames): at 70 her elbow stays clear of him. At 210 the crossing at 4253 to 4255 is behind
+  his raised arm in this view.
+- The whip 107 close: the second side is from above, because the far side's camera is inside his jacket. Her hand clears his chest; the picture is brightened.
+- Re-solved round each close: a pass's hands are solved over the pass (`HC_PRE`, `HC_POST`), but a window isn't the class's own solve. I didn't compare the two this round.
+
+**6. Not checked:** the clones, solve D, the crowd, and the doorway scene (nothing there changed). The videos are the two named; I looked at stills and strips,
+not at every pass. Round 35's own shoulder in the push isn't in the score card.
+
+**7. Carried to round 41** (the coordinator): solve D's whip exit at 352 (S12.1), her fingers in his sleeve at frames 7079 to 7091. Her hand clear of his sleeve
+after the release, on the grip's re-solve.
+
+**Questions**
+- **165.** The pass's hold by eye: is her thumb and index acceptable, or should the thumb stay by her hand (run `z1`)?
+- **166.** The one-frame hand turns at 3.2 beats in: accept them, or spend a round slowing her hand's turn there?
+- **167.** Verse 3's pass at 210: two frames of arm in arm. Accept, or re-time that couple's pass?
+- **168.** Her forearm on her own head in the passes (up to 2.2 cm): show it, or lift her hand further?
+
+### Proposals
+
+239. **The pass planner** (`cup.uap.planner` 2, `_uap_rec`, `_uap_cost`, `_uap_path2`, `_uap_seat2`): exact overlaps, the thumb, hard finger speeds,
+     several starts, a fourth and fifth pass ahead (`lookahead.uap_passes`).
+240. **The arms' plan** (`arms`): elbows that keep shoulder, wrist, partner and own head clear, with one-frame kinks eased; it also fixes 203.06.
+241. **The whip's hands out in front** (`cup.whip_off`) and **`uap.arm_out`**; `seat.start_held`, the speed guard's fade, `wrist_last` at first
+     (round 39) and his wrist's fix before her hand's.
+242. **Tried and off:** her fingers across him (`cup.across`), lower hands in the whip (pulled apart), hands toward her (`toward_m`: the arms folded),
+     a longer way round as hands rise (`raise_window_s`), the eased seat (`accel_mps2`), a wider out in every pass (`out_m`: her forearm on her
+     own head).
+243. **The grip's config for a re-solve:** `scratch/m3_dance/r40/grip_rig_r40.json`, not installed. `scratch/m3_dance/r40/` has the runs
+     (`cfg/`, `win.sh` and `winscore.py` windows, `offline.py` the planner on dumped recordings, `score.py`).
+244. **`blender/dance_scenes.py`**: `HC_PRE` and `HC_POST` (beats solved round a close or a strip). **`blender/dance.py`**: `GRIP_DUMP_UAP`.
+
+#### Lead agent's review
+
+- **Bit checks** (my own comparison of the joints): grip off, chorus 1's tail and verse 2 equal the installed spans (0.0 m); grip on, the tail and
+  rotation 2 equal `class_final` (0.0 m).
+- **What moved** (`scripts/m5/rig_review_r37.py scratch/m3_dance/r40/class_final`): legs 0.00, heads at most 0.09 cm, shoulders at most 4.0 cm,
+  elbows up to 33.6 cm (the raised passes), as round 39. Elbow steps over 3 cm a frame 2 to 5% more than round 35's, worst frame no worse
+  but verse 1's (11.9 to 12.7 cm) and verse 2's (10.9 to 11.3).
+- **New one-frame hand steps, my own count:** 13 events (round 39: 11 limb and hand events; verse 3's 14.7 cm one is gone, lead 1's elbow at 203 too).
+  `scripts/m5/rig_residue_seen.py` (new) projects each into every planned camera: **10 of the 13 are in no shot's frame**. The three in a
+  frame are follow 5's finger at 603 in S2.2 (45 px of hand, a step of 10 px), follow 1's thumb at 1330 in S3.2a (157 px, about 55 px) and follow
+  5's at 1941 in S4.6a (38 px, 7 px). Only S3.2a's is large enough to see.
+  The 210 crossing (4253-4255) is in no planned shot's frame (S7.4 is the apartment window). The script has no occlusion test.
+- **A fault nobody had measured: the hands don't touch.** `scripts/m5/grip_gap.py` (new): the gap between the surfaces of her fingers
+  and his hand in joined frames, less two finger radii (17 mm). Round 35's are -15 mm (the overlap). Rounds 39 and 40 have a median of 2.3 mm
+  over the class, over 5 mm in 20.5% of joined frames and over 10 mm in 7.4%. In the shots that are hands:
+  S6.4 median 8.7 mm (82% over 5), S6.8 9.9 (82%), S7.4 6.9 (51%), S2.8 9.0 (74%), S3.2 5.3 (54%, 95th percentile 25), S6.2 5.2 (51%),
+  S4.2 4.0 (34%). S3.2's and S6.2's tails include hands arriving and leaving. The same in round 39, where I accepted the low hold by
+  overlaps alone and by eye at three stills.
+- **By eye:** S4.2's close reads as her fingers in the cup. S6.4's is near it. S3.2 and the whip hold read as her hand hovering over his. The underarm passes match human
+  interventions 43 (hooked up from below, his hand sideways). In the 24.6 close her thumb is bent out and back further than a thumb goes
+  comfortably (the report's 60 degrees).
+- **Not checked by me:** the two half-speed videos were seen as every sixth frame on a sheet; the tuck wasn't watched.

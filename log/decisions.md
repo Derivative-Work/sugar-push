@@ -2861,3 +2861,23 @@ Production log 109.
   `archive/m5_cameras_superseded/S12.1_arc/`. The camera agent restores the rest of the shot's files to pass 8's hashes.
 - **Also found by the animatic:** her fingers go into his sleeve at 7079-7091 (pale patches on the striped sleeve at 7091),
   a rig contact that goes to round 41 (solve D's whip at 348-352), where the hands are re-solved anyway.
+
+
+## 126. 2026-11-30 — Round 40 of the rig not installed: its hands don't touch; a short seating round first (agent, from production log 111; for M5)
+
+Production log 111.
+- **Taken in the code, off in the config:** the passes' exact planner, the whip's hands out in front, the arms' plan, his wrist
+  before her hand. `config/grip_rig.json` stays absent.
+- **Correction, the agent's:** I accepted the low hold in rounds 38 and 39 on overlaps and stills and never measured whether the hands touch.
+  They hover: a median gap of 2-10 mm in the shots that are hands (S6.4, S6.8, S3.2). Her fingers "rest on" his (human interventions 41),
+  so a gap is a fault, not a safe side.
+- **Round 41, part A (class, 1.5 hours):** seat the hands.
+  - the low hold, fully held: gap -2 to +2 mm (surface to surface, 17 mm between bones) at the median in each of S2.2, S2.8, S3.2, S3.2a, S4.2, S4.3, S6.2, S6.4,
+    S6.8 and S7.4, over 5 mm in 10% of the fully held frames at most, with overlaps over 4 mm staying at 1.5% or under;
+  - S3.2a's thumb step at frame 1330 gone; the other new hand steps stay as they are (out of every frame, question 166);
+  - her thumb in the passes within 45 degrees of rest at its base (question 165: run z1's way, its extra elbow fail and jump fixed or shown
+    to be out of frame with `scripts/m5/rig_residue_seen.py`);
+  - the whip at 107: the draw leads her curve by 0.25 beat or more, as round 39 (now 0.2);
+  - her forearm on her own head (question 168): listed by shot where the head is over 60 px tall, and lifted where it is seen;
+  - question 167 (verse 3 at 210): accepted, out of every planned frame.
+- **Then part B:** the crowd, the clones, solve D (S12.1's sleeve at 7079-7091) and the montage on the same grip.
