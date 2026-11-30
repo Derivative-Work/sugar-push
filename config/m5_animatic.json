@@ -282,7 +282,10 @@
     2396
    ],
    "out": "renders/m5/animatic/m5_animatic_slice1.mp4",
-   "sheet": "review/m5_animatic_slice1.jpg"
+   "sheet": "review/m5_animatic_slice1.jpg",
+   "inserts": [
+    "S4.7d"
+   ]
   },
   "slice2": {
    "what": "verse 2, rotation 2, chorus 2 and verse 3: S5.1 to S7.6, the door scene, the 2025 four and the 2026 class",
@@ -308,7 +311,6 @@
     "S6.8",
     "S6.8a",
     "S6.9",
-    "S6.9a",
     "S7.1",
     "S7.2",
     "S7.3",
@@ -321,7 +323,11 @@
     4466
    ],
    "out": "renders/m5/animatic/m5_animatic_slice2.mp4",
-   "sheet": "review/m5_animatic_slice2.jpg"
+   "sheet": "review/m5_animatic_slice2.jpg",
+   "inserts": [
+    "S6.9a",
+    "S7.2a"
+   ]
   },
   "slice3": {
    "what": "verse 4 and the breakdown: S8.1 to S9.9, the clone floor and the freeze",
@@ -379,8 +385,12 @@
     7967
    ],
    "out": "renders/m5/animatic/m5_animatic_slice4.mp4",
-   "sheet": "review/m5_animatic_slice4.jpg"
-  }
+   "sheet": "review/m5_animatic_slice4.jpg",
+   "inserts": [
+    "S11.8a"
+   ]
+  },
+  "_inserts": "the camera plan's over-inserts (config/m5_cameras.json edit_inserts with over: true; decisions 120): laid over the main shot's picture for their frames; a slice's 'shots' stays contiguous without them"
  },
  "s1_1": {
   "black_until": 104,
@@ -869,6 +879,24 @@
     }
    ],
    "_test": "the first test (the tube x3, an 80 W fill) left the shelves dim through the gap; x6 and 400 W read the label rows and the tapes but clipped the back wall white; the final takes x5 and 260 W"
+  },
+  "S7.2a": {
+   "lamp": {
+    "pos": [
+     -8.92,
+     -8.4,
+     0.94
+    ],
+    "w": 2.0,
+    "rgb": [
+     1.0,
+     0.62,
+     0.3
+    ],
+    "shade_emit": 0.05,
+    "stem": 0.3
+   },
+   "_doc": "decisions 123: a small warm practical on the notebook man's table, dim, so he reads as an out-of-focus figure; no exposure change"
   }
  },
  "banner_down": {

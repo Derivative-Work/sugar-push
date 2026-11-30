@@ -2837,3 +2837,14 @@ Production log 108.
   hands. The inserts without hands (S4.7d, S6.9a, S7.2a, S11.8a) are rendered now. Slice 2's corrected cut waits for S6.9 and
   S7.2.
 - **The inserts' blink (S4.7d)** is checked in motion over its 20 frames before it is taken.
+
+## 124. 2026-11-30 — The inserts taken as rendered; S12.1's camera searched again for her being clear; the rest of the push's sweep (agent, from production log 109; for M5)
+
+Production log 109.
+- **Taken:** the four inserts, laid over their main shots in the edit. The main shots themselves re-render later.
+- **A36: S12.1 is searched again** (a small camera pass) so the Follow isn't covered by his back at 7079-7094. It stays on the
+  side S12.2 to S12.3 have. If none passes, it stays as it is.
+- **A37: accepted.** The couple turns during S11.8a's 20 frames, so the order swaps coming out of the insert.
+- **The push's sweep:** S11.8's solve D, the door scene and S1.3 are clear. The small marks that remain (clones in S8.4, the
+  Follow in the montage variants, the Follow's collar in S6.2 and S2.1) are known defects, judged by eye as collar edges
+  or too dark to judge. They go to the re-render list to be looked at at full size.

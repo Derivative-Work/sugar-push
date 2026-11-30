@@ -23673,3 +23673,41 @@ Agent draft, 2026-11-30. Nothing committed; the manifest wasn't run.
   - **S7.2a:** almost black; the man is an outline.
 - **Not looked at:** the insert blinks in motion, the sweeps still to run, the clones and the door scene.
 - **Questions** (decisions 123).
+
+## 109. 2026-11-30 — M5: the four undercurrent inserts rendered and laid over their shots (S4.7d, S6.9a, S7.2a with its lamp, S11.8a), and the skin push swept over the clones, the montage variants, the door-scene Follow and solve D (built by a subagent, reviewed by the agent; decisions 123, 124; Blender 5.2.5, Eevee)
+
+## The four inserts rendered, the edit laying them over, the sweep at the final push (decisions 123)
+
+Agent draft, 2026-11-30. Nothing committed, the manifest wasn't run, no slice re-cut. Everything is on the live plan (008e3c3), pin 3d23d4b. All four inserts are 0.0 m off the rig's joints, camera within 4e-7 m.
+
+- **S7.2a** (4114–4133): a 30 cm table lamp on table W0 (shade an emission-only dim glow, 0.05; a 2 W warm point light; `props.S7.2a.lamp`). His head is 13 mean, 34 at the 95th percentile, 59 max (8-bit, one still before the lamp's foot was shrunk); S7.2 4114's edges are 19.6 mean, 26 at the 95th percentile. Taken by the coordinator. Still: `review/m5_s7_2a_lamp.jpg`.
+- **S4.7d** (2026–2045): the blink checked on all 20 frames (`review/m5_s4_7d_blink.jpg`): dark at 2030–2032 and 2038–2040, nothing else changes. The first render had a second, dimmer red spot on the body, the prop's glow light (6 cm over the head's centre). `stage_tally` now moves that light to the tally ball for this shot only, and it was rendered again; the first is in `archive/m5_animatic_superseded/S4.7d_two_red_spots`.
+- **S6.9a** (3953–3972): the tapes, as before, in the new place. Its old contiguous record is `archive/m5_animatic_superseded/S6.9a_before_pass8_contiguous`.
+- **S11.8a** (7048–7067): the notes watched frame by frame (`review/m5_s11_8a_fall.jpg`): five leave one by one, two stay, blank. **Hand in frame:** Lead 1's right hand, not joined (his wrist 41–44 cm from hers, nearest finger pair 33 cm); by projection 7061–7067, by eye only its edge at 7066–7067. For a re-check with rounds 40/41.
+- **The edit:** `over_inserts` in `scripts/m5/animatic.py` takes the insert's picture and label over its main shot's frames; slices list inserts in `inserts` (slice 1 S4.7d, 2 S6.9a and S7.2a, 4 S11.8a), shots stay contiguous without them, and `edit --preview DIR --shots` writes scratch and cuts nothing. Checked: S4.7, S7.2 and S11.8 previews, 20 of 20 insert frames and 40 of 40 of the main frames pixel-identical to their sources (below the burn-in). S6.9 was not previewed: its old render covers 3943–3982 only, so it waits for its re-render. `check` and `windowcheck` read the inserts.
+- **Sweep at the final push (17 mm Lead 1, 14 mm the others), live cameras, off against on.** Class windows (every third frame), the clone floor, solve D, montage variants k0, k2–k6 (every fourth frame), the door scene's six shots and S1.3 (every third). The class windows cover the close, medium and insert framings only; the clones, every framing at 100 px per metre or larger, with no test of other dancers in the way. Off, then on: frames with a mark, largest px² at 960×540.
+  - **Lead 1:** S11.8 13 frames, 887 px², then none (the same armhole patch as S6.9; it is in the delivered slice 4). S6.9 15, 820, then none. S7.2 15, 380, then one frame, 27 px² (4108, 1.4 mm out, already seen clean as a still). S6.8a 3, 42, then one frame, 8 px².
+  - **The clones:** only the clone follow in S8.4 (23 of the sampled instance-frames, then 9; 8 px² at most), a collar mark by the numbers. The frame I looked at (4914) is too dark to judge the mark, so it is not cleared by eye. The main couple's clone-floor Follow (S8.4) 20 then 2.4 px². S11.8 and S12.1: no marks with the push on.
+  - **The door scene's and S1.3's Follow:** none, either way.
+  - **Montage variants:** only the Follow, 7 px² at most, unchanged by the push, not looked at.
+  - **Not cleared by eye, unchanged by the push:** lead 2 in S4.7 (67 px²), lead 3 in S2.5 (77 px²) and S2.1 (22). One frame of each of the first two looked at: a collar and a neck. Follow 6 in S4.2 (13 px²), lead 0 in S3.2a, follow 4 in S6.2 (30) and lead 6 in S6.2a (12): soft or dim in the zooms (`review/m5_shirt_doubt2.jpg`), no mark seen. Known residue: the Follow's collar specks in S6.2 (16 px²) and S2.1 (25).
+  - **The push now also reaches the clone floor, the variants and the door scene's and S1.3's Follow** (`config/m5_skin_cover.json` `also`; `inset_also`). Slice 3 and 4's re-renders pick it up. S11.8a was rendered before it did; the sweep found no marks in it.
+- **The cut S11.8 → S12.1** (7078/7079), `review/m5_cut_s11_8_s12_1.jpg` (unbrightened source, shown ×1.5), seen as frames, not played. **Screen order holds:** by shoulder and hip projections she is left of him on both sides (7078: 415 and 586 px; 7079: 417 and 508 px). My first numbers, from their noses, said it flipped; their heads are close, and the picture says it doesn't. The camera moves from a 146 mm close of his face and her back to his back in a medium: 104° round the couple.
+  - **S12.1 opens on his dark back:** 7079–7080 show her beside him; he covers her in the frames I looked at, 7086 and 7094 (by shoulders their centres coincide at 7090), and she is clear to his right at 7110. I didn't look at 7096–7109.
+  - **S11.8a inside S11.8:** enters with the order held (7047/7048: lead left) and returns with the order swapped (7067/7068: lead left in the insert, right in the shot). In S11.8's own camera the couple turns over those 20 frames, so the shot itself swaps them; the insert hides the turn.
+
+### Open
+
+- **A36.** S12.1's first second: he hides her at 7086 and 7094, and she is clear by 7110. The picture is "a slow sugar push". This is the camera plan's, not mine to move.
+- **A37.** S11.8a's return swaps the couple's order on screen (above), hidden under a one-beat insert. Is that acceptable, or should the insert's beat move?
+- **A38.** The push's clone and variant floors are on for the slices' re-renders. The clone floor's S8.4 marks and the variants' Follow marks weren't looked at on a still.
+
+#### Lead agent's review
+
+- **Looked at:** the blink strip of S4.7d (20 frames), the fall strip of S11.8a (20), the cut S11.8 to S12.1 with the S11.8a join,
+  the lamp still of S7.2a and the doubtful collar crops.
+  - **S4.7d:** the light goes dark at 2030-2032 and 2038-2040; two blinks, nothing else changes.
+  - **S11.8a:** the notes fall one by one, plain and folded; two stay at the pocket.
+  - **S11.8 to S12.1:** she is left of him on both sides of the cut. S12.1 opens on his back with her beside him.
+- **The manifest** was spliced from a hash of the animatic's folder, not from a full run; `scripts/manifest.sh` wasn't run.
+- **Questions A36, A37** (decisions 124).

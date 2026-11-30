@@ -456,6 +456,7 @@ def setup_scene(sid, kind, fl, info, BR, log):
         if "stranger" in fs.dancers:
             rep["stranger_look"] = featureless(list(fs.dancers["stranger"].coll.all_objects), SA["stranger_alpha"])
         rep["props"] = door_props(BR, fs, sub)
+        rep["skin_inset"] = inset_also("scene", fs, only=("follow3",))
         names = [n for n in ("follow3", "stranger") if n in fs.dancers]
     # against the rig's export, every frame both have
     Z = np.load(ref)
@@ -545,6 +546,16 @@ def door_props(BR, fs, sub="door"):
             ph.keyframe_insert("hide_render", frame=f)
         out["phone_frames"] = [a_, z_]
     return out
+
+
+def inset_also(kind, floor, only=None):
+    """inset_skin on a floor that isn't the class's (the clone floor, a montage variant's, the door scene's Follow), if the
+    cover config's "also" names the kind. Hidden dancers are skipped by inset_skin (their meshes are hidden)."""
+    cfgp = ROOT / "config" / "m5_skin_cover.json"
+    CF = json.loads(cfgp.read_text()) if cfgp.exists() else {}
+    if kind not in CF.get("also", []):
+        return {}
+    return inset_skin([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in floor.dancers.items() if only is None or n in only])
 
 
 def inset_skin(who):
@@ -671,6 +682,12 @@ def stage_tally(sid, C, rows, BR, fl):
     off = [(4, 6), (12, 14)]
     mats = [m for m in bpy.data.materials if m.name.endswith("tally_red") and m.use_nodes]
     lamp = next((o for o in bpy.data.objects if o.type == "LIGHT" and "tally_glow" in o.name), None)
+    if lamp is not None:
+        # (the prop's glow light sits 6 cm over the head's centre, so it made a second red spot on the body: brought to the tally
+        # ball itself, 2 cm over it, for this insert only)
+        tw = json.loads((ROOT / "config" / "m5_cameras.json").read_text())["edit_inserts"][sid]["staging"]["tally_world"]
+        lamp.parent = None
+        lamp.matrix_world = Matrix.Translation(Vector(tw) + Vector((0.0, 0.0, 0.02)))
     base = [(m, float(m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value)) for m in mats]
     en = lamp.data.energy if lamp is not None else None
     for (f, t, M, fr) in rows:
@@ -781,6 +798,35 @@ def stage_notebook_man(sid, C, rows, BR, fl):
         k = math.sin(2 * math.pi * 2.0 * (t - rows[0][1]) / 30.0)
         pen.location = nb + Vector((0.05 + 0.008 * k, 0.02 + 0.008 * k, 0.06))
         pen.keyframe_insert("location", frame=int(round(t)))
+    # a small warm practical on his table, dim (decisions 123): a brass-footed lamp with a paper shade, a light inside it, no exposure change
+    LP = AN.get("props", {}).get("S7.2a", {}).get("lamp")
+    if LP:
+        lx, ly, lz = LP["pos"]
+        foot = box("m5a_lamp_foot", (0.06, 0.06, 0.010), (0.20, 0.15, 0.08), (lx, ly, lz + 0.005))
+        stem = box("m5a_lamp_stem", (0.012, 0.012, LP["stem"]), (0.22, 0.17, 0.09), (lx, ly, lz + 0.01 + LP["stem"] / 2))
+        me = bpy.data.meshes.new("m5a_lamp_shade")
+        import bmesh as _bm
+        bm = _bm.new()
+        _bm.ops.create_cone(bm, cap_ends=False, segments=20, radius1=0.075, radius2=0.05, depth=0.10)
+        bm.to_mesh(me)
+        bm.free()
+        sh_ = bpy.data.objects.new("m5a_lamp_shade", me)
+        sh_.location = (lx, ly, lz + LP["stem"] + 0.045)
+        mt_ = bpy.data.materials.new("m5a_lamp_shade")
+        mt_.use_nodes = True
+        bsdf = mt_.node_tree.nodes["Principled BSDF"]
+        bsdf.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1.0)     # emission only: the bulb inside must not blow the shade out
+        bsdf.inputs["Specular IOR Level"].default_value = 0.0
+        bsdf.inputs["Emission Color"].default_value = (*LP["rgb"], 1.0)
+        bsdf.inputs["Emission Strength"].default_value = LP["shade_emit"]
+        me.materials.append(mt_)
+        sc.collection.objects.link(sh_)
+        sh_.visible_shadow = False     # paper: lets the light through to him
+        ld_ = bpy.data.lights.new("m5a_lamp", "POINT")
+        ld_.energy, ld_.color, ld_.shadow_soft_size = LP["w"], tuple(LP["rgb"]), 0.03
+        lo_ = bpy.data.objects.new("m5a_lamp", ld_)
+        lo_.location = (lx, ly, lz + LP["stem"] + 0.03)
+        sc.collection.objects.link(lo_)
     bpy.context.view_layer.update()
     ends = {n_: [round(float(v), 3) for v in (rig.matrix_world @ rig.pose.bones[f"mixamorig:{n_}"].head)] for n_ in ("Head", "Hips", "LeftHand", "RightHand")}
     return {"joints": ends, "hip_shift_m": round(float(dz), 3), "figure": nm, "chair": [round(v, 2) for v in loc], "head_bow_sign": sign, "note": "the plan's staging names fig 0 of figures_m5_crowd.blend; fig 0 is in figures.blend"}
@@ -1125,6 +1171,10 @@ def setup_clones(sid, C, log, BR, STG):
     for nm in class_hidden:
         for o in fl.dancers[nm].coll.all_objects:
             o.hide_render = True
+    # (skin through cloth, as the class's: the clone sources before they're instanced, solve D's own-look lead, a variant's floor)
+    log["skin_inset"] = {"clones": inset_also("clones", fl)}
+    if vf is not None:
+        log["skin_inset"]["variant"] = inset_also("variant", vf)
     # the clone couple, each role its own source collection, instanced on every slot
     sc = bpy.context.scene
     srcs = {}
@@ -2065,7 +2115,7 @@ def do_windowcheck(a):
     No render. -> renders/m5/animatic/windowcheck_<slice>.json"""
     import ballroom as BR
     S = AN["slices"][a.slice]
-    shots = [x for x in (a.shots.split(",") if a.shots else S["shots"])
+    shots = [x for x in (a.shots.split(",") if a.shots else S["shots"] + list(S.get("inserts", [])))
              if not ((AN["placeholders"].get(x) or {}).get("card") or (AN["placeholders"].get(x) or {}).get("kit"))]
     size = tuple(AN["size"])
     out = {}

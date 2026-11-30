@@ -58,7 +58,7 @@ def time_of(b):
 
 def slice_shots(name, want=None):
     S = A["slices"][name]
-    shots = [s for s in S["shots"] if s not in S.get("last", [])] + list(S.get("last", []))
+    shots = [s for s in S["shots"] if s not in S.get("last", [])] + list(S.get("inserts", [])) + list(S.get("last", []))
     if want:
         w = want.split(",")
         bad = [s for s in w if s not in shots]
@@ -553,6 +553,19 @@ def montage_jobs(s):
     return need
 
 
+def over_inserts(s):
+    """The edit inserts laid over a main shot (config/m5_cameras.json edit_inserts, over: true): {song frame: insert's shot}."""
+    out = {}
+    for i, v in CAMS.get("edit_inserts", {}).items():
+        if isinstance(v, dict) and v.get("over") and v.get("from") == s:
+            a_, b_ = shot_range(i)
+            for f in range(a_, b_ + 1):
+                if f in out:
+                    raise SystemExit(f"two inserts over frame {f}: {out[f]}, {i}")
+                out[f] = i
+    return out
+
+
 def shot_range(s):
     C = CAMS["shots"][s]
     if C["status"] == "paper":
@@ -643,13 +656,22 @@ def cmd_edit(a):
         card = A["placeholders"].get(s, {}).get("card")
         if card:
             blk = f1 + 1                      # (a card: no picture yet, the label on dark grey)
-        have = [f for f in range(f0, f1 + 1) if (fd / f"{f:04d}.png").exists() or f < blk]
+        over = over_inserts(s)
+        outside = [f for f in over if not f0 <= f <= f1]
+        if outside:
+            raise SystemExit(f"{s}: an insert's frames outside the shot: {outside[0]}-{outside[-1]} of {f0}-{f1}")
+        gaps = [i for i in sorted(set(over.values())) if not all((OUT / i / "frames" / f"{f:04d}.png").exists() for f, j in over.items() if j == i)]
+        if gaps:
+            print(f"{s}: insert not rendered, its main shot's picture kept: {gaps}", flush=True)
+        over = {f: i for f, i in over.items() if i not in gaps}
+        lab_i = {i: label_text(i) for i in set(over.values())}
+        have = [f for f in range(f0, f1 + 1) if (fd / f"{f:04d}.png").exists() or f < blk or f in over]
         if len(have) != f1 - f0 + 1:
             print(f"{s}: {len(have)} of {f1 - f0 + 1} frames; skipped")
             continue
-        ed = OUT / s / "frames_edit"
+        ed = (Path(a.preview) if a.preview else OUT) / s / "frames_edit"
         ed.mkdir(parents=True, exist_ok=True)
-        lab, ph = label_text(s)
+        lab_ph = label_text(s)
         rng = np.random.default_rng(seed + A["slices"][a.slice]["shots"].index(s))
         base = [(rng.random() * A["size"][1], rng.uniform(1.5, 4.0), int(rng.integers(V["band_h"][0], V["band_h"][1])))
                 for _ in range(V["bands"])]
@@ -665,6 +687,8 @@ def cmd_edit(a):
                     # the k4 couple again, at S11.6a D's own picture with its lead hidden: the shot opens on its first slot)
                     k_, f_ = montage_source(f + 1), f + 1
                 src_ = (OUT / s / f"variant_k{k_}" / "frames") if k_ is not None else fd
+                if f in over:                       # (decisions 120: the insert's beat, cut in and back out on its frames)
+                    src_, f_ = OUT / over[f] / "frames", f
                 im = Image.open(src_ / f"{f_:04d}.png").convert("RGB")
             if s == A["tape"]["pause"]["shot"] and frozen.get(f):
                 im = vhs(im, 1.0, rng, V, i, base)
@@ -672,6 +696,7 @@ def cmd_edit(a):
                 im = vhs(im, 1.0 - i / V["settle_frames"], rng, V, i, base)
             if A["edit"]["burn_in"]:
                 d = ImageDraw.Draw(im)
+                lab, ph = lab_i[over[f]] if f in over else lab_ph
                 tw = d.textlength(lab, font=font)
                 x = (im.width - tw) / 2
                 d.rectangle([x - 6, 4, x + tw + 6, 22], fill=(0, 0, 0))
@@ -683,12 +708,12 @@ def cmd_edit(a):
                     d.rectangle([x - 10, y, x + tw + 10, y + 28], fill=(0, 0, 0))
                     d.text((x, y + 3), ph, font=fontb, fill=(230, 200, 60))
             im.save(ed / f"{i:04d}.png", compress_level=1)
-        mp4 = OUT / s / f"{s}.mp4"
+        mp4 = (Path(a.preview) if a.preview else OUT) / s / f"{s}.mp4"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(ed / "%04d.png"),
                         "-c:v", "libx264", "-crf", str(A["edit"]["crf"]), "-pix_fmt", "yuv420p", "-r", str(FPS), str(mp4)], check=True)
         made[s] = f1 - f0 + 1
-        print(f"{s}: {mp4.relative_to(ROOT)} ({f1 - f0 + 1} f)", flush=True)
-    if a.shots:
+        print(f"{s}: {mp4.resolve().relative_to(ROOT)} ({f1 - f0 + 1} f)", flush=True)
+    if a.shots or a.preview:
         return
     # the slice: the shots in order, the overlay layer over them, the draft under them
     S = A["slices"][a.slice]
@@ -748,7 +773,7 @@ def cmd_edit(a):
 def cmd_sheet(a):
     from PIL import Image, ImageDraw, ImageFont
     S = A["slices"][a.slice]
-    shots = S["shots"]
+    shots = S["shots"] + list(S.get("inserts", []))
     tw, th = 480, 270
     cols = 4
     rows_ = math.ceil(len(shots) / cols)
@@ -812,7 +837,7 @@ def cmd_check(a):
     wp = OUT / f"windowcheck_{a.slice}.json"
     WCHK = json.loads(wp.read_text()) if wp.exists() else {}
     rows, res = [], {}
-    for s in S["shots"]:
+    for s in S["shots"] + list(S.get("inserts", [])):
         C = plan_of(s)
         f0, f1 = shot_range(s)
         sj_p = OUT / s / "shot.json"
@@ -1076,6 +1101,7 @@ def main():
     ap.add_argument("--samples", type=int, default=0)
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--preview", default="", help="edit: the shots' frames and mp4s here (scratch) instead of renders/m5/animatic; no slice is cut")
     ap.add_argument("--mux-only", action="store_true", help="edit: the slice from the per-shot mp4s already made")
     ap.add_argument("--detach-tail", action="store_true", help="render/poses: return once the queue is empty (see run_pool)")
     a = ap.parse_args()
