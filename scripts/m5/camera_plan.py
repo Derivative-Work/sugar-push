@@ -90,7 +90,7 @@ CROWD = ROOT / "renders" / "m5" / "crowd_solved"
 OUT = ROOT / "renders" / "m5" / "cameras"
 CFG_OUT = ROOT / "config" / "m5_cameras.json"
 TAKE, FULL, STILL = (1280, 704), (1920, 1080), (640, 352)
-SHEET_TAG = "5"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
+SHEET_TAG = "6"                             # the second pass (decisions 84): review/m5_cameras2*.jpg
 RS = 4                                      # the occlusion raster: 1280x704 / 4
 Q19_PX = 40.0
 CREW_M = 2.0
@@ -106,7 +106,7 @@ _P = {k: v["pos"] for k, v in BALL["props"].items() if not k.startswith("_") and
 LANDMARKS = {
     "clock": (-9.82, 0.0, 7.0), "arch": (0.0, 16.0, 7.0), "screen": (0.0, 16.5, 3.5),
     "exit_sign": tuple(_P["exit_sign"]), "door": (6.0, -16.0, 1.3), "door_sign": tuple(_P["door_sign"]),
-    "coat": tuple(_P["coat"]), "coat_rack": (4.55, -15.5, 1.2), "camcorder": (8.4, 12.8, 1.35),
+    "coat": tuple(_P["coat"]), "coat_rack": (_P["coat_rack"][0], _P["coat_rack"][1], 1.2), "camcorder": (8.4, 12.8, 1.35),
     "backroom_door": (10.0, 14.4, 1.2), "tapes": (12.0, 14.3, 1.2), "dj_booth": (-3.4, 17.15, 1.75),
     "dj_monitor": (-4.05, 17.2, 2.17), "hall_window": tuple(_P["hall_window"]),
     "apartment_window": tuple(_P["apartment_window"]), "banner": tuple(_P["banner"]),
@@ -268,10 +268,19 @@ def load_rig():
     scenes = {}
     for name, d in SCENES.items():
         J = np.load(RIG / d / "joints.npz")
-        scenes[name] = {"f0": int(J["frames"][0]), "f1": int(J["frames"][-1]),
-                        "kp": {str(n): J[f"kp_{n}"].astype(np.float32) for n in J["names"]},
+        f0s = int(J["frames"][0])
+        scenes[name] = {"f0": f0s, "f1": int(J["frames"][-1]),
+                        "kp": {str(n): (f0s, J[f"kp_{n}"].astype(np.float32)) for n in J["names"]},
                         "meta": json.loads((RIG / d / "door.json").read_text())}
         src["scene:" + name] = {"sha256_16": sha(RIG / d / "joints.npz")}
+        lv = RIG / d / "leavers.npz"
+        if lv.exists():
+            # the couple leaving through the door (rig round 37, decisions 111 Q150): on the scene's clock, over their
+            # own frames (they walk from the floor at 124 and out after 140)
+            L_ = np.load(lv)
+            for n in [str(x) for x in L_["names"]]:
+                scenes[name]["kp"][n] = (int(L_["frames"][0]), L_[f"kp_{n}"].astype(np.float32))
+            src["scene:" + name + ":leavers"] = {"sha256_16": sha(lv)}
     mont = json.loads((RIG / "montage.json").read_text())
     variants = {}
     for k, v in mont["variants"].items():
@@ -500,6 +509,7 @@ SPECS = {
                  why="close on her face in the closed hold, his jaw at the frame edge, the camcorder's red light in "
                      "the background"),
     "S4.7a": dict(kind="fixed", preset="mezzanine_down", move="static", framing="wide", follow="figure",
+                  lm=["camcorder"],
                   subject="the whole floor in sugar pushes", side="the -X mezzanine rail",
                   why="the ballroom's mezzanine_down"),
     "S4.7b": dict(kind="facing", person="follow3", phi=12, dist=2.7, height=1.5, aim="head", aim_dz=0.04, lens=135,
@@ -667,16 +677,19 @@ SPECS = {
                  follow="figure", scene="door", lm=["door_sign", "door"],
                  subject="the door sign; she passes the doorman", side="the -Y end, the door",
                  why="the ballroom's prop_door, panning with her past the doorman to the rack (door.json marks)"),
-    "S5.3": dict(kind="fixed", preset="prop_coat", move="static", framing="insert", follow="part", scene="door",
+    "S5.3": dict(kind="fixed", loc=[4.2, -12.4, 2.3], target=[4.93, -15.62, 1.42], lens=46.0, move="static", framing="insert", follow="part", scene="door", clear_of=["hands", "coat"],
                  exempt="the door scene's insert (decisions 84 C11)", lm=["coat", "coat_rack"],
-                 subject="she lifts her coat off the rack", side="the -Y end", why="the ballroom's prop_coat"),
-    "S5.4": dict(kind="fixed", preset="prop_coat", move="static", framing="insert", follow="part", scene="door",
+                 subject="she lifts her coat off the rack", side="the hall side of the rack",
+                 why="raised, from where the coat faces, past the third dancer to her hands and the coat (decisions 110 "
+                     "A23), clear of the rack's other coats and the podium, 2 m from the doorman's mark"),
+    "S5.4": dict(kind="fixed", loc=[5.25, -12.2, 2.8], target=[4.93, -15.62, 1.42], lens=49.8, move="static", framing="insert", follow="part", scene="door", clear_of=["hands", "coat"],
                  exempt="the door scene's insert (decisions 84 C11)", lm=["coat", "coat_rack"],
-                 subject="she hangs it back (dust on its shoulders)", side="the -Y end", why="the ballroom's prop_coat"),
-    "S5.5": dict(kind="fixed", loc=[4.3, -13.7, 1.5], target=[5.62, -15.97, 1.15], lens=50, move="static",
-                 framing="insert", follow="part", scene="door", exempt="the door scene's insert (decisions 84 C11)",
+                 subject="she hangs it back (dust on its shoulders)", side="the hall side of the rack", why="as S5.3"),
+    "S5.5": dict(kind="fixed", loc=[9.5, -15.3, 2.1], target=[5.72, -15.85, 1.22], lens=75.4, move="static",
+                 framing="insert", follow="part", scene="door", clear_of=["hands", "handle"], exempt="the door scene's insert (decisions 84 C11)",
                  lm=["door"], subject="her hand on the exit door's handle; her phone buzzing in the other",
-                 side="the -Y end", why="on the handle as door.json places it (1.05 m over the perimeter)"),
+                 side="the door's +X corner, above the podium", why="along the door to the handle, so the third dancer "
+                 "behind her and the leaving couple are past her hands, not in front of them, and 2 m from the doorman's mark (decisions 110 A23)"),
     "S5.6": dict(kind="facing", person="follow3", phi=-90, dist=2.6, height=1.6, aim="head", aim_dz=0.0, lens=60,
                  dark_soft=True,
                  move="static", framing="close", follow="face", scene="door", face_beat=137.0, lm=["door"],
@@ -701,9 +714,15 @@ SPECS = {
     "S11.3": dict(kind="orbit", track="couple", yside=-1, favour="lead", az=30, dist=3.0, height=1.45, aim_z=1.05,
                   lens=50, move="track", smooth_s=0.8, framing="medium", follow="figure", montage=True,
                   subject="a lead mid-drift (Lead 1)", side="-Y side of the slot's lane", why="as S11.1"),
-    "S11.4": dict(kind="overhead", track="couple", z=8.75, lens=24, move="static", framing="wide", follow="figure",
-                  req={"slot_line": "in"}, subject="overhead: the slot", side="overhead",
-                  why="over the main couple's own slot (lane 1), the slot line the picture names (decisions 101)"),
+    "S11.4": dict(kind="overhead", track="couple", z=8.75, lens=24, move="track", smooth_s=2.0, framing="wide",
+                  follow="inview", follow_share=0.9, follow_hard=True, req={"slot_line": "in"}, subject="overhead: the slot", side="overhead",
+                  why="over the main couple's own slot (lane 1), the slot line the picture names (decisions 101); "
+                      "tracking the couple so its keys hold her (decisions 106 C36)"),
+    "S11.6": dict(kind="fixed", loc=[4.45, -13.75, 1.55], target=[4.9, -15.63, 1.35], lens=45, move="static",
+                  framing="insert", follow="none", lm=["coat", "coat_rack"], exempt="no dancer in frame: her coat "
+                  "(decisions 84 C11)", subject="her coat on the rack, thick with dust", side="the -Y end",
+                  why="a close of the coat where A20 moved it (decisions 103, 114 A30); the envelope's corner at its "
+                      "pocket in frame, the dust staged"),
     "S11.6a": dict(kind="orbit", track="couple", yside=-1, favour="lead", az=30, dist=3.0, height=1.45, aim_z=1.05,
                    lens=50, move="track", smooth_s=0.8, framing="medium", follow="figure", montage=True,
                    subject="the montage again (Lead 2, lane 6's lead)", side="-Y side of each slot's lane",
@@ -770,9 +789,6 @@ PAPER = {
     "S11.5": dict(preset="prop_door", framing="medium", subject="the exit door at the end of a corridor that "
                   "wasn't there", side="the -Y end", move="static", lm=["door", "exit_sign"],
                   exempt="no dancer in frame", pending="the corridor (a set change not built)"),
-    "S11.6": dict(preset="prop_coat", framing="close", subject="her coat on the rack, thick with dust",
-                  side="the -Y end", move="static", lm=["coat", "coat_rack"], exempt="no dancer in frame",
-                  pending="the 2026 coat (dust)"),
     "S12.4": dict(framing="insert", subject="the end card", side="—", move="static", exempt="no picture",
                   pending="overlay only"),
 }
@@ -1056,7 +1072,7 @@ def aim_search(spec, loc, tgt0, lens):
     req = list(spec.get("req", {}))
     lm = [x for x in spec.get("lm", []) if x not in req]
     best = None
-    for lm_scale in (1.0, 0.86, 0.75):
+    for lm_scale in (1.0, 0.86, 0.75, 0.65):
         L_ = round(lens * lm_scale, 1)
         for dy in sorted(np.arange(-30, 30.1, 1.5), key=abs):
             for dp in sorted(np.arange(-45, 15.1, 1.5), key=abs):
@@ -1066,10 +1082,10 @@ def aim_search(spec, loc, tgt0, lens):
                 seen = landmarks_seen(M, L_, TAKE, req + lm, dyn=dyn)
                 if not all(seen.get(x) for x in req):
                     continue
-                score = (lm_scale != 1.0, -sum(bool(seen.get(x)) for x in lm), abs(dy) + abs(dp))
+                score = (-sum(bool(seen.get(x)) for x in lm), lm_scale != 1.0, abs(dy) + abs(dp))
                 if best is None or score < best[0]:
                     best = (score, t, L_)
-        if best is not None and best[0][1] == -len(lm):
+        if best is not None and best[0][0] == -len(lm):
             break
     if best is None:
         return np.asarray(tgt0, float), lens, False
@@ -1420,13 +1436,13 @@ def apply_sources(sid, spec, P, rfs, R):
     sc = spec.get("scene")
     if sc:
         S_ = R["scenes"][sc]
-        for n, A in S_["kp"].items():
+        for n, (nf0, A) in S_["kp"].items():
             ok = np.nonzero(np.isfinite(A[:, 0, 0]))[0]
             if not len(ok):
                 continue
             col = []
             for rf in rfs:
-                x = rf - S_["f0"]
+                x = rf - nf0
                 if -9 <= x <= len(A) + 8:          # the LTX window's padding holds the scene's first or last frame
                     i = int(min(max(round(x), 0), len(A) - 1))
                     i = int(ok[np.argmin(np.abs(ok - i))])          # the scene's nearest finite frame (she walks out)
@@ -1437,7 +1453,12 @@ def apply_sources(sid, spec, P, rfs, R):
     leads = []
     for k, rf in enumerate(rfs):
         b = G.beat_at(rf / FPS)
-        v, lead = montage_slot(b, R)
+        # the variants are the montage shots' own (the edit cuts to them inside S11.1-S11.3, S11.6a); every other shot
+        # is solve D, even a first frame a hair before the cut back
+        v, lead = montage_slot(b, R) if spec.get("montage") else (None, None)
+        if spec.get("montage") and k == 0 and len(rfs) > 1:
+            # the first frame can fall a hair before the cut beat: it opens on its own slot, as the second frame
+            v, lead = montage_slot(G.beat_at(rfs[1] / FPS), R)
         if v is None:
             leads.append(None)
             continue
@@ -1449,6 +1470,37 @@ def apply_sources(sid, spec, P, rfs, R):
         leads.append(lead)
         NOT_CLONE.add(lead)
     spec["_slot_lead"] = leads
+
+
+def joined_hands(P, drawn, present, mats, lens, ks, bmid, last_k):
+    """Each couple's joined hands in frame: the hand's 18 cm in pixels at 1280x704 where a lead's and his follow's
+    wrists are within 25 cm (a joined hold's wrists sit 11-16 cm apart; the grip moves them by up to 10 cm, so the
+    list is generous). -> the largest, and the couples at 12 px or more (decisions 110 A27, the grip's re-render)."""
+    best, couples = 0.0, set()
+    f = lens / M4.SENSOR * TAKE[0]
+    leads = [n for n in drawn if META[n]["role"] == "lead"]
+    for k in ks:
+        if k > last_k:
+            continue
+        M = mats[k]
+        for L in leads:
+            F = partner_of(L, bmid, META)
+            if F is None or F not in P or not present[L][k] or not (F in present and present[F][k]):
+                continue
+            wl, wf = P[L][k][[4, 7]], P[F][k][[4, 7]]
+            d = np.linalg.norm(wl[:, None] - wf[None], axis=2)
+            i, j = np.unravel_index(np.argmin(d), d.shape)
+            if d[i, j] > 0.25:
+                continue
+            mid = (wl[i] + wf[j]) / 2
+            px, z = M4.project(mid[None], M, lens, TAKE)
+            if z[0] <= 0.1 or not (0 <= px[0, 0] < TAKE[0] and 0 <= px[0, 1] < TAKE[1]):
+                continue
+            s_ = 0.18 * f / z[0]
+            best = max(best, s_)
+            if s_ >= 12:
+                couples.add(f"{L}+{F}")
+    return {"max_px": round(best, 1), "couples_12px": sorted(couples)}
 
 
 def compute(sid, R, spec=None, step=2, write=True, variant=None):
@@ -1489,12 +1541,16 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
         if abs(LANE_Y[lane] - spec["_cam_lane_y"]) < 0.5:
             spec["hide_also"] = sorted(set(spec.get("hide_also", [])) |
                                        {c for c in couples_at(bmid, META)[lane][:2] if c not in main})
+    # a door insert must be clear of the third dancer and the leaving couple by its camera, never by removing them: they
+    # are the scene's own people, in the picture on either side of it (decisions 110 A23, 111, 113)
+    keep_drawn = {n for n in names if n == "stranger" or n in R["scenes"].get(spec.get("scene"), {}).get("kp", {})} \
+        if spec.get("clear_of") else set()
     if spec.get("clear_crowd"):
         # the crowd's couples that come within the crew's 2 m of a floor camera are cleared for the shot, as the
         # crowd's layout kept a crew's space round its cameras (decisions 43; scripts/m4/crowd_layout.py)
         clr = set()
         for n in names:
-            if not META[n]["crowd"]:
+            if not META[n]["crowd"] or n in keep_drawn:
                 continue
             for k in range(0, len(frames), 2):
                 J = P[n][k, [8, 10, 11, 13]]
@@ -1504,6 +1560,7 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
                     clr |= {n, META[n].get("partner")}
                     break
         clr.discard(None)
+        clr -= keep_drawn
         spec["_cleared_crowd"] = sorted(clr)
         spec["hide_also"] = sorted(set(spec.get("hide_also", [])) | clr)
     hide = spec.get("hide") or ("near" if spec["framing"] == "wide" or spec["kind"] == "overhead" else "auto")
@@ -1517,7 +1574,7 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
         hidden = hidden_people(mats, lens, {n: P[n] for n in cls}, cls, who, sub_pts)
     else:
         hidden = hidden_people(mats, lens, P, names, who, sub_pts)
-    hidden = sorted(set(hidden) | set(spec.get("hide_also", [])))
+    hidden = sorted((set(hidden) | set(spec.get("hide_also", []))) - keep_drawn)
     drawn = [n for n in names if n not in hidden]
     # the stranger's stand-in (S5.1): a shadow track at her right shoulder, 0.35 m behind and 0.25 m out
     stranger = None
@@ -1554,6 +1611,7 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
                 row[n]["hand_any"] = bool(inf[4] or inf[7])
                 row[n]["feet_in"] = bool(inf[10] and inf[13])
                 row[n]["eyes_in"] = bool(inf[14] and inf[15])
+                row[n]["eye_any_in"] = bool(inf[14] or inf[15])
         per[k] = row
     # crew space
     crew = []
@@ -1598,8 +1656,51 @@ def compute(sid, R, spec=None, step=2, write=True, variant=None):
                     e["samples"] += 1
                     e["max_r"] = max(e["max_r"], x["r"])
     P_mid = {n: P[n][km, :24] for n in drawn if present[n][km]}
+    # decisions 110 A23: the third dancer (or anyone but her) never between the lens and her hands, the coat or the
+    # handle: each target projected, and the raster's front person at that pixel checked
+    clear = {}
+    if spec.get("clear_of") and spec.get("scene"):
+        meta = R["scenes"][spec["scene"]]["meta"]
+        coat = {int(c["frame"]): c for c in meta.get("coat", [])}
+        palms = meta.get("palms", {})
+        pf0 = meta["frames"][0]
+        rack = meta["props"]["rack"]
+        handle = meta["props"]["door"]["handle"]
+        for k in ks:
+            if k > b_last - a:
+                continue
+            f = frames[k]
+            here = [n for n in drawn if present[n][k]]
+            ibl = []
+            raster({n: P[n][k] for n in here}, here, mats[k], lens, ib_out=ibl)
+            ib, zb = ibl[0]
+            pts = {}
+            if "hands" in spec["clear_of"]:
+                pts["hands_R"] = P["follow3"][k][4]
+                pts["hands_L"] = P["follow3"][k][7]
+            if "coat" in spec["clear_of"]:
+                c = coat.get(f, {})
+                if c.get("on") == "hand" and palms.get("Right") and 0 <= f - pf0 < len(palms["Right"]):
+                    pts["coat"] = np.array(palms["Right"][f - pf0], float)
+                else:
+                    pts["coat"] = np.array([rack["xy"][0], rack["xy"][1] + 0.13, rack["hook_z"] - 0.35])
+            if "handle" in spec["clear_of"]:
+                pts["handle"] = np.array(handle, float)
+            fid = here.index("follow3") if "follow3" in here else -9
+            for t_, pt in pts.items():
+                px, z = M4.project(np.asarray(pt, float)[None], mats[k], lens, TAKE)
+                x, y = px[0]
+                if not (z[0] > 0.05 and 0 <= x < TAKE[0] and 0 <= y < TAKE[1]):
+                    clear.setdefault(t_, []).append("out")
+                    continue
+                o = int(ib[int(y // RS), int(x // RS)])
+                blocked = o >= 0 and o != fid and zb[int(y // RS), int(x // RS)] < z[0] - 0.05
+                own = o == fid and t_ != "coat" and zb[int(y // RS), int(x // RS)] < z[0] - 0.15
+                clear.setdefault(t_, []).append(here[o] if blocked else ("own body" if own else "clear"))
     sh = dict(sid=sid, spec=spec, frames=frames, shot_frames=[a, b_last], rfs=rfs, mats=mats, lens=lens,
-              crowd_occl=occl, crowd_seen=seen, P_mid=P_mid,
+              crowd_occl=occl, crowd_seen=seen, P_mid=P_mid, clear=clear, hands=joined_hands(P, drawn, present,
+                                                                                          mats, lens, ks, bmid,
+                                                                                          b_last - a),
               hidden=hidden, drawn=drawn, who=who, main=main, per=per, ks=ks, crew=cm, P=P, stranger=stranger,
               bmid=bmid, variant=variant)
     sh["checks"] = checks(sh)
@@ -1742,6 +1843,13 @@ def checks(sh):
     C["landmarks_pass"] = all(v != "out" for v in C["landmarks"].values())
     C["banned_figs"] = sorted({n for k in shot_ks for n, x in per[k].items()
                                if x["view"] != "out" and META[n].get("fig") in BANNED_FIGS})
+    if sh.get("clear"):
+        C["clear_of"] = {t_: {"blocked": sum(1 for v in vs if v not in ("clear", "out", "own body")),
+                              "own_body": sum(1 for v in vs if v == "own body"), "out": sum(1 for v in vs if v == "out"), "n": len(vs),
+                              "by": sorted({v for v in vs if v not in ("clear", "out", "own body")})}
+                         for t_, vs in sh["clear"].items()}
+        C["clear_pass"] = all(v["blocked"] == 0 and v["out"] <= 0.2 * v["n"] for v in C["clear_of"].values())
+    C["hands"] = sh.get("hands")
     req = spec.get("req", {})
     C["required"] = {key: {"want": want, "got": C["landmarks"].get(key, "out")} for key, want in req.items()}
     C["required_pass"] = all((r["got"] == "in") if r["want"] == "in" else (r["got"] != "out")
@@ -2044,7 +2152,7 @@ def write_config(results, R, variants):
                         "dark_skinned": sorted(n for n, d in META.items() if d["dark"]),
                         "east_asian": sorted(EAST_ASIAN),
                         "women_who_lead": sorted(n for n, d in META.items() if d["role"] == "lead" and d["woman"])},
-        "pass": 3,
+        "pass": 6,
         "_pass": "second pass (decisions 84): round 28's class (renders/m3/dance) and the solved crowd (round 29); rule 2 "
                  "(a dark-skinned dancer in view; a crowd adult at 20 px or more counts) and the 2 m crew space hard, "
                  "repaired by the script's candidates where the planned camera misses them (repair); the motifs "
@@ -2227,7 +2335,7 @@ CAMERA_REAL = None   # the 2015 packed wides (decisions 68, 84 C2): set in main
 
 def hard_ok(sh):
     C = sh["checks"]
-    return C["2_dark"]["pass"] and C["5_crew"]["pass"] and C["required_pass"] and \
+    return C["2_dark"]["pass"] and C["5_crew"]["pass"] and C["required_pass"] and C.get("clear_pass", True) and \
         (C["1_follow"]["pass"] or not sh["spec"].get("follow_hard"))
 
 
@@ -2277,7 +2385,7 @@ def candidates(sid, sp):
             out.append((f"raised{h}", dict(sp, height=h)))
         out.append(("keep_couple_step_back", dict(sp, lanes_over=2, hide="near")))
         out.append(("keep_couple_step_back_raised", dict(sp, lanes_over=2, hide="near", height=2.5)))
-        for side in (() if sp.get("no_slot_end") else ("+", "-")):
+        for side in (() if sp.get("no_slot_end") or sp.get("montage") else ("+", "-")):
             dist_end = 5.6
             out.append((f"slot_end{side}", dict(kind="endslot", lane=main_lane(sid), x=dist_end,
                                                 dy=(1.2 if side == "+" else -1.2),
@@ -2312,6 +2420,10 @@ def candidates(sid, sp):
             l2 = loc - v / np.linalg.norm(v) * m * min(np.linalg.norm(v), 12.0)
             out.append((f"back{m:g}", dict(sp, loc=l2.round(3).tolist(), target=tgt.tolist(),
                                            lens=round(lens * (1 + m), 1))))
+        side = np.array([-v[1], v[0], 0.0]) / (np.linalg.norm(v[:2]) + 1e-9)
+        for sh_ in (0.6, -0.6, 1.2, -1.2) if sp.get("clear_of") else ():      # only to see past someone (A23)
+            out.append((f"side{sh_:+g}", dict(sp, loc=(loc + side * sh_).round(3).tolist(), target=tgt.tolist(),
+                                              lens=lens)))
         for dz in (0.75, 1.5, 2.25, 3.0):
             for m in (0.0, 0.1):
                 l2 = loc - v / np.linalg.norm(v) * m * min(np.linalg.norm(v), 12.0) + np.array([0, 0, dz])
@@ -2357,8 +2469,17 @@ def repair_one(sid):
 # ---------------------------------------------------------------- S4.7 and S4.7b's whisper (decisions 92, C25)
 
 WHISPER_R = 110.0      # her head radius aimed for at 1280x704: a close of her face with his mouth at her ear
-WHISPER_WORDS = {"S4.7": (100.97, 102.9), "S4.7b": (109.9, 112.1), "S6.9": (196.99, 199.0), "S7.2": (204.3, 206.2)}
-WHISPER_DIR = "_whisper5"      # rig round 33's leaned whispers (decisions 102); _whisper is round 32's (the animatic's
+WHISPER_WORDS = {"S4.7": (100.97, 102.9), "S4.7b": (109.9, 112.1), "S6.9": (196.99, 199.0), "S7.2": (204.3, 206.2),
+                 "S11.8": (349.98, 351.9)}
+WHISPER_REQ = {"S4.7": ["camcorder"]}          # decisions 106 C38: the camcorder's red light in frame
+if __import__("os").environ.get("CP_WHISPER_NOREQ"):  # a feasibility run for C32 alone (the camcorder not required)
+    WHISPER_REQ = {}
+WHISPER_EYES_OUT = {"S4.7"}                    # decisions 106 C32: his eyes out of frame through the words
+if __import__("os").environ.get("CP_WHISPER_NOEYES"):  # the fallback: the eyes not required out
+    WHISPER_EYES_OUT = set()
+WHISPER_KISS_HARD = {"S4.7", "S4.7b", "S6.9", "S7.2", "S11.8"}   # decisions 105: every whisper, never a kiss
+WHISPER_CLEAR_CROWD = {"S4.7"}                 # decisions 88 C18: crowd couples inside the crew's 2 m cleared
+WHISPER_DIR = "_whisper6"      # rig round 33's leaned whispers (decisions 102); _whisper is round 32's (the animatic's
                                # S4.7 override reads it until this pass is taken)
 
 
@@ -2368,10 +2489,23 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
     P, samp, fol, lead, names, mouth, ear = ctx["P"], ctx["samp"], ctx["fol"], ctx["lead"], ctx["names"], \
         ctx["mouth"], ctx["ear"]
     M = M4.look_at(np.asarray(loc, float), tgt)
+    req = WHISPER_REQ.get(sid, [])
+    if req:
+        seen_r = landmarks_seen(M, lens, TAKE, req)
+        if not all(seen_r.get(x) for x in req):
+            return {"crew": None, "hard": False, "req_fail": [x for x in req if not seen_r.get(x)]}
     mats = np.repeat(M[None], len(samp), 0)
     cls = [n for n in names if not META[n]["crowd"]]
     hid = set(hidden_people(mats, lens, {n: P[n] for n in cls}, cls, [fol, lead]))
     cleared = []
+    if sid in WHISPER_CLEAR_CROWD:
+        for n in names:
+            if META[n]["crowd"]:
+                fp = P[n][:, [8, 10, 11, 13], :2]
+                ok_ = np.isfinite(fp[:, 0, 0])
+                if ok_.any() and float(np.linalg.norm(fp[ok_] - np.asarray(loc)[:2], axis=2).min()) < CREW_M:
+                    cleared += [n, META[n].get("partner")]
+        cleared = sorted(set(cleared) - {None})
     if clear_nearest:
         dmin = {}
         for n in names:
@@ -2395,6 +2529,7 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
     W, H = TAKE
     face = eyes = cross = 0
     dme, hisvis, darks, wflags = [], [], [], []
+    kiss_w = eyes_w = 0
     for k in range(len(samp)):
         here = [n for n in drawn if np.isfinite(P[n][k, 0, 0])]
         ibl = []
@@ -2416,8 +2551,19 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
         pm, _ = M4.project(np.vstack([mouth[k], ear[k]]), M, lens, TAKE)
         dme.append(float(np.hypot(*(pm[0] - pm[1]))) / max(hf["r"], 1.0))      # in her head radii
         reads = rr[fol]["head_vis_px"] >= 0.6 * disc and hf["face_deg"] < 100
+        # decisions 105's test: never a kiss from any side or distance. In frame, his mouth must sit nearer her ear than
+        # her mouth and at least 0.9 of her head radius from her mouth; and no back-to-lens with their heads
+        # overlapping (decisions 109 Q148)
+        pk, _ = M4.project(np.vstack([mouth[k], ctx["her_mouth"][k], ear[k]]), M, lens, TAKE)
+        d_mm = float(np.hypot(*(pk[0] - pk[1]))) / max(hf["r"], 1.0)
+        d_me2 = float(np.hypot(*(pk[0] - pk[2]))) / max(hf["r"], 1.0)
+        overlap = float(np.hypot(hf["px"][0] - hl["px"][0], hf["px"][1] - hl["px"][1])) < 0.8 * (hf["r"] + hl["r"])
+        kiss = d_mm < 0.9 or d_me2 >= d_mm or (hl["face_deg"] > BEHIND_DEG and overlap)
         if ctx["in_words"][k]:
-            wflags.append(bool(dme[-1] <= 1.0 and reads))
+            kiss_w += kiss
+            eyes_w += seen
+            ok_w = dme[-1] <= 1.0 and reads and not kiss and not (ctx["eyes_out"] and seen)
+            wflags.append(bool(ok_w))
         # a crossing: anyone but the couple covering more than 3% of a disc twice her head round her face
         yy, xx = np.mgrid[0:H // RS, 0:W // RS]
         cx, cy, rad = hf["px"][0] / RS, hf["px"][1] / RS, 2 * hf["r"] / RS
@@ -2450,19 +2596,24 @@ def whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest):
             "mouth_ear_r_median": round(float(np.median(dme)), 2), "mouth_ear_r_min": round(float(np.min(dme)), 2),
             "mouth_at_ear_share": round(float(np.mean(np.array(dme) <= 1.0)), 2),
             "words_share": round(float(np.mean(wflags)), 2) if wflags else None,
+            "words_kiss_frames": int(kiss_w), "words_eyes_seen": int(eyes_w), "words_n": len(wflags),
             "crossings": int(cross), "dark_share": round(float(np.mean(darks)), 2), "dark_keys": bool(keys_ok),
-            "hard": bool(crew >= crew_min and keys_ok and np.mean(darks) >= 0.9), "cleared": cleared,
+            "hard": bool(crew >= crew_min and keys_ok and np.mean(darks) >= 0.9 and
+                         (kiss_w == 0 or sid not in WHISPER_KISS_HARD)), "cleared": cleared,
             "class_hidden": sorted(hid)}
 
 
-def whisper_search(sid, crew_min=2.0, clear_nearest=False):
+def whisper_setup(sid, dense=False):
+    """A whisper shot's joints, words window, targets and samples: every 6th frame, the keys and middle, and the words'
+    frames (every second, or every one when dense)."""
     R = RIG_CACHE["R"]
     a, b_last, w = shot_window(sid)
     frames = list(range(a, w + 1))
     n = len(frames)
     w0, w1 = WHISPER_WORDS.get(sid, (shot_beats(sid)[0], shot_beats(sid)[1]))
     in_w = [k for k in range(n) if w0 <= G.beat_at(frames[k] / FPS) <= w1]
-    samp = sorted(set(list(range(0, b_last - a + 1, 6)) + [0, (b_last - a) // 2, n - 1] + in_w[::2]))
+    samp = sorted(set(list(range(0, b_last - a + 1, 6)) + [0, (b_last - a) // 2, n - 1] +
+                      (in_w if dense else in_w[::2])))
     rfs = [min(rig_frame(frames[k], sid), float(R["f1"])) for k in samp]
     names = list(R["names"])
     P = {nm: np.array([sample(R, nm, rf) for rf in rfs]) for nm in names}
@@ -2470,33 +2621,95 @@ def whisper_search(sid, crew_min=2.0, clear_nearest=False):
     bmid = G.beat_at((a + b_last) / 2 / FPS)
     fol, lead = main_couple(bmid)
     mouth = P[lead][:, 0] - np.array([0, 0, 0.045])
+    her_mouth = P[fol][:, 0] - np.array([0, 0, 0.045])
     e16, e17 = P[fol][:, 16], P[fol][:, 17]
     near16 = np.linalg.norm(e16 - mouth, axis=1) < np.linalg.norm(e17 - mouth, axis=1)
     ear = np.where(near16[:, None], e16, e17)
     hc = np.array([head_c(k) for k in P[fol]])
     tgt = (0.5 * hc + 0.25 * ear + 0.25 * mouth).mean(0)
-    ctx = dict(P=P, samp=samp, fol=fol, lead=lead, names=names, mouth=mouth, ear=ear, in_words=in_words)
+    ctx = dict(P=P, samp=samp, fol=fol, lead=lead, names=names, mouth=mouth, ear=ear, in_words=in_words,
+               her_mouth=her_mouth, eyes_out=sid in WHISPER_EYES_OUT)
+    if dense:
+        return ctx, tgt
+    return ctx, tgt, hc, frames, samp
+def whisper_search(sid, crew_min=2.0, clear_nearest=False):
+    ctx, tgt, hc, frames, samp = whisper_setup(sid)
+    return _whisper_search_body(sid, crew_min, clear_nearest, ctx, tgt, hc, frames, samp)
+
+
+def whisper_refine(sid, cand_list, crew_min=2.0):
+    """Re-measure a search's best cameras at every frame of the words: each candidate with the kiss test and (S4.7) his
+    eyes at full resolution, the words' share re-counted; the kiss rule hard. The best first."""
+    ctx, tgt = whisper_setup(sid, dense=True)
+    out = []
+    for b in cand_list:
+        r = whisper_eval(sid, b["loc"], np.asarray(b["target"], float), b["lens"], ctx, crew_min, b.get("clear_nearest", False))
+        r.update({k: b.get(k) for k in ("loc", "target", "lens", "theta", "d", "h", "crop")})
+        r["dense"] = True
+        out.append(r)
+    ok = [r for r in out if r.get("hard") and r.get("words_kiss_frames", 9) == 0]
+    ok.sort(key=lambda r: (r["crossings"], -(r["words_share"] or 0), -r["face_share"], r["his_eyes_seen"]))
+    return ok, out
+
+
+def _whisper_search_body(sid, crew_min, clear_nearest, ctx, tgt, hc, frames, samp):
+    w0, w1 = WHISPER_WORDS.get(sid, (shot_beats(sid)[0], shot_beats(sid)[1]))
+    lead = ctx["lead"]
+    P = ctx["P"]
+    # where a landmark is required (S4.7's camcorder), the camera stands in a cone on the far side of the couple from it
+    cone = None
+    if WHISPER_REQ.get(sid):
+        Lp = np.array(LANDMARKS[WHISPER_REQ[sid][0]], float)
+        phi0 = math.degrees(math.atan2(tgt[1] - Lp[1], tgt[0] - Lp[0]))
+        cone = [phi0 + d_ for d_ in range(-20, 21, 4)]
+    # crops for his eyes out of frame: tighter, and the aim moved off his head toward her far side and down a little
+    u = (hc - np.array([head_c(k) for k in P[lead]])).mean(0)
+    u[2] = 0.0
+    u /= np.linalg.norm(u) + 1e-9
+    crops = [(WHISPER_R, 0.0, 0.0)]
+    heights, dists = (1.6, 1.9, 2.3, 2.6), (3.5, 4.5, 5.5, 7.0, 9.0, 11.0)
+    if sid in WHISPER_EYES_OUT:
+        # the frame's top edge brought down between his mouth and his eyes: tighter, aimed lower (low cameras only:
+        # the camcorder 28 m off needs a near-level line)
+        crops = [(r_, s_, dz) for r_ in (140.0, 170.0, 200.0, 240.0) for s_ in (0.0, 0.07, 0.14)
+                 for dz in (-0.06, -0.10, -0.14)]
+        heights, dists = (1.6, 1.9), (7.0, 9.0, 11.0, 13.0, 15.0)
+        if not WHISPER_REQ.get(sid):
+            crops = [(r_, s_, dz) for r_ in (140.0, 200.0) for s_ in (0.07, 0.14) for dz in (-0.06, -0.12)]
+            heights, dists = (1.6, 2.3), (4.5, 7.0, 9.0, 11.0)
     res = []
-    for h in (1.6, 1.9, 2.3, 2.6):
-        for d in (3.5, 4.5, 5.5, 7.0, 9.0, 11.0):
-            for th in range(0, 360, 5):
+    for h in heights:
+        for d in dists:
+            for th in (cone or range(0, 360, 10 if sid in WHISPER_EYES_OUT else 5)):
                 loc = [tgt[0] + d * math.cos(math.radians(th)), tgt[1] + d * math.sin(math.radians(th)), h]
                 ix, iy = WORLD["hall"]["interior_x"], WORLD["hall"]["interior_y"]
                 if not (ix[0] + 0.4 <= loc[0] <= ix[1] - 0.4 and iy[0] + 0.4 <= loc[1] <= iy[1] - 0.4):
                     continue        # inside the hall's walls (the search doesn't see the set otherwise)
                 dist = math.hypot(d, h - tgt[2])
-                lens = round(WHISPER_R * dist * M4.SENSOR / (HEAD_R_M * TAKE[0]), 1)
-                r = whisper_eval(sid, loc, tgt, lens, ctx, crew_min, clear_nearest)
-                r.update(loc=[round(v, 3) for v in loc], target=[round(float(v), 3) for v in tgt], lens=lens,
-                         theta=th, d=d, h=h)
-                res.append(r)
+                for r_t, s_, dz in crops:
+                    lens = round(r_t * dist * M4.SENSOR / (HEAD_R_M * TAKE[0]), 1)
+                    t_ = np.asarray(tgt, float) + u * s_ + np.array([0, 0, dz])
+                    r = whisper_eval(sid, loc, t_, lens, ctx, crew_min, clear_nearest)
+                    r.update(loc=[round(v, 3) for v in loc], target=[round(float(v), 3) for v in t_], lens=lens,
+                             theta=round(th, 1), d=d, h=h, crop=[r_t, s_, dz])
+                    res.append(r)
     ok = [r for r in res if r.get("hard")]
     # the brief's order: no crowd head across her face, his mouth at her ear in frame, her face reading
-    ok.sort(key=lambda r: (r["crossings"], -(r["words_share"] or 0), -r["mouth_at_ear_share"], -r["face_share"],
-                           r["his_eyes_seen"], r["mouth_ear_r_median"]))
-    return {"sid": sid, "crew_min": crew_min, "clear_nearest": clear_nearest, "n": len(res), "n_hard": len(ok),
-            "samples": [frames[k] for k in samp], "words": [w0, w1], "best": ok[:30],
-            "best_crew_overall": max((r["crew"] for r in res), default=None)}
+    ok.sort(key=lambda r: (r["crossings"], -(r["words_share"] or 0), r.get("words_kiss_frames", 0),
+                           -r["mouth_at_ear_share"], -r["face_share"], r["his_eyes_seen"], r["mouth_ear_r_median"]))
+    # the near misses: every camera with the required landmark in frame, by why it fails the hard rules
+    reqok = [r for r in res if not r.get("req_fail")]
+    near = sorted([r for r in reqok if not r.get("hard")],
+                  key=lambda r: (-(r.get("words_share") or 0), -(r.get("crew") or 0)))[:12]
+    why = {"crew": sum(1 for r in reqok if (r.get("crew") or 0) < crew_min),
+           "rule2": sum(1 for r in reqok if r.get("crew") is not None and r.get("crew") >= crew_min and
+                        not (r.get("dark_keys") and (r.get("dark_share") or 0) >= 0.9)),
+           "kiss": sum(1 for r in reqok if r.get("words_kiss_frames") and sid in WHISPER_KISS_HARD)}
+    return {"near": near, "why_not_hard": why, "n_req_ok": len(reqok),
+            "sid": sid, "crew_min": crew_min, "clear_nearest": clear_nearest, "n": len(res), "n_hard": len(ok),
+            "samples": [frames[k] for k in samp], "words": [w0, w1], "best": ok[:200],
+            "req_fail": sum(1 for r in res if r.get("req_fail")), "req": WHISPER_REQ.get(sid),
+            "best_crew_overall": max((r["crew"] for r in res if r.get("crew") is not None), default=None)}
 
 
 # ---------------------------------------------------------------- stills, sheets
@@ -2649,11 +2862,14 @@ def changes_vs_pass1(results):
 def adopt_whispers():
     """The whisper shots take --whisper's best camera where it shows his mouth at her ear with her face reading during
     the words (its words_share over 0); otherwise the planned camera stays and the search is reported."""
-    p = OUT / WHISPER_DIR / "search.json"
-    if not p.exists():
-        return {}
+    found = {}
+    for d in ("_whisper5", WHISPER_DIR):        # pass 5's searches, then this pass's where re-run
+        p = OUT / d / "search.json"
+        if p.exists():
+            for o in json.loads(p.read_text()):
+                found[o["sid"]] = o
     took = {}
-    for o in json.loads(p.read_text()):
+    for o in found.values():
         b = o["best"][0] if o["best"] else None
         sid = o["sid"]
         if b and (b.get("words_share") or 0) > 0:
@@ -2662,8 +2878,12 @@ def adopt_whispers():
                               subject=SPECS[sid]["subject"], side=f"static, {b['h']} m high, {b['d']} m off",
                               why=f"decisions 102: --whisper on round 33's leaned joints; his mouth at her ear with her "
                                   f"face reading in {b['words_share']:.0%} of the words' frames",
-                              whisper={k: b[k] for k in ("words_share", "mouth_at_ear_share", "face_share",
-                                                         "his_eyes_seen", "crossings", "crew")})
+                              req={x: "in" for x in (o.get("req") or [])},
+                              whisper={k: b.get(k) for k in ("words_share", "mouth_at_ear_share", "face_share",
+                                                             "his_eyes_seen", "crossings", "crew", "words_kiss_frames",
+                                                             "words_eyes_seen", "words_n", "crop")})
+            if sid == "S11.8":
+                SPECS[sid]["provisional"] = None
             took[sid] = b
     return took
 
@@ -2680,16 +2900,33 @@ def main():
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--whisper", default="", help="decisions 92 C25: the raised whisper search on these shots")
+    ap.add_argument("--whisper-refine", default="", help="re-rank a search's best 30 at every frame of the words")
     a = ap.parse_args()
     t0 = time.time()
     init_worker()
     R = RIG_CACHE["R"]
+    if a.whisper_refine:
+        from multiprocessing import Pool
+        wd = OUT / WHISPER_DIR
+        S_ = json.loads((wd / "search.json").read_text())
+        todo = [o for o in S_ if o["sid"] in a.whisper_refine.split(",") and o["best"]]
+        with Pool(min(a.procs, len(todo)), initializer=init_worker) as pool:
+            res = pool.starmap(whisper_refine, [(o["sid"], o["best"]) for o in todo])
+        for o, (ok, allr) in zip(todo, res):
+            o["refined"] = {"n": len(allr), "kiss_free": len(ok), "crossings": min((r["crossings"] for r in ok), default=None)}
+            if ok:
+                o["best"] = ok + [b for b in o["best"] if b["loc"] not in [x["loc"] for x in ok]]
+            print(o["sid"], "refined", len(allr), "kiss-free and hard", len(ok), json.dumps(ok[0] if ok else {}, default=str)[:400])
+        (wd / "search.json").write_text(json.dumps(S_, indent=1, default=str))
+        print(f"done in {time.time() - t0:.0f} s")
+        return
     if a.whisper:
         from multiprocessing import Pool
         jobs = [(s, 2.0, False) for s in a.whisper.split(",")]
         with Pool(min(a.procs, len(jobs)), initializer=init_worker) as pool:
             out = pool.starmap(whisper_search, jobs)
-        wd = OUT / WHISPER_DIR
+        wd = OUT / (WHISPER_DIR + ("_noreq" if __import__("os").environ.get("CP_WHISPER_NOREQ") else "") +
+                    ("_noeyes" if __import__("os").environ.get("CP_WHISPER_NOEYES") else ""))
         wd.mkdir(parents=True, exist_ok=True)
         (wd / "search.json").write_text(json.dumps(out, indent=1, default=str))
         for o in out:

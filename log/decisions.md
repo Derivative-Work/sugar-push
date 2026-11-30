@@ -2676,3 +2676,30 @@ Production log 100.
 - **A32:** the banner's sliver in S8.3a is fine.
 - **A33:** camera pass 6 starts S11.3 and S11.6a on their own slot, and the edit's one-frame hold goes then.
 - **The camera snapshot** in `config/m5_animatic.json` is dropped when pass 6 is taken.
+
+## 115. 2026-11-29 — The camera plan's sixth pass taken, kiss-free over his eyes out of frame; S4.7's camcorder through S4.7a or an insert; S4.7b and S5.3 searched again; the doorman counts in crew space (agent, from production log 101; for M5)
+
+Production log 101.
+- **Taken:** pass 6's cameras, except the shots named below. The animatic's camera snapshot is dropped once S5.2 and
+  S5.6 land, so nothing changes under a render.
+- **C39: kiss-free is kept** (decisions 105, the human's rule: never a kiss from any side or distance). S4.7's "his face
+  out of frame" (the cut list) comes from the edit: the animatic crops S4.7 so his eyes are out at every words frame with
+  his mouth and her ear in. If the crop is more than about 1.7×, the animatic says so and the human decides.
+- **C38: the camcorder's red light goes to S4.7a**, whose camera is re-searched with the camcorder in frame. If it can't,
+  a one-beat insert of the camcorder takes a letter suffix.
+- **C40:** S4.7's 17 of 39 words frames are accepted for the animatic. The whisper reads with his mouth at her ear, and
+  the caption carries the words. The rig's lean stays as accepted (the lead's own, decisions 105).
+- **C41: S4.7b is searched again.** 4 of 42 doesn't show the whisper. A tight close (long lens or crop), so the frame
+  holds little but his mouth and her ear, kiss-free at every words frame and no more than one step back from that if
+  nothing passes.
+- **C42: yes, the clone couple in front of S11.8's hers is cleared** (a clone instance, not her partner).
+- **C43:** S8.2's 24 mm is fine.
+- **C44:** pass 5's S12.1 and S12.2a aren't kept, since solve D changed under them. S12.1, S12.2 and S12.2a stay on one
+  side of the slot's line (the 180° rule), and the animatic re-renders them.
+- **C45: yes, staged people count in the 2 m crew rule.** The doorman's mark is added to the check, and S5.6 and S5.7 go
+  2 m off him when round 38 lands.
+- **C46: the coat must show.** S5.3 is "She lifts her coat off the rack", with the envelope's corner in the pocket. It is
+  searched again with the coat and the envelope in view past the third dancer, or with him placed where he doesn't
+  cross them (a camera change first; a rig change only if none passes).
+- **The other searches' kiss results** hold: pass 5's cameras read as a kiss in places, so the animatic's S4.7, S4.7b,
+  S6.9, S7.2 and S11.8 re-render on pass 6.
