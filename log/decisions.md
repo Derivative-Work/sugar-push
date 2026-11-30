@@ -2913,3 +2913,13 @@ Production log 114, human interventions 41-43.
   (36 frames at the 17 mm scale); fingers at his chest for two whip frames in rotation 1 and three in verse 2, 7 mm; a thin gap on one side of S3.2; the free spin's hold as the dance's until the human answers.
 - **The animatic's pinned rig** (3d23d4b, before the grip code) doesn't read the new config, so nothing it has rendered changes.
 - **Part B (round 41):** the crowd, the clones, solve D (S12.1's sleeve at 7079-7091), the montage, the freeze and the door scene, re-solved on the same grip; every export that has hands.
+
+## 130. 2026-11-30 — Round 41 part B not installed; the whip's folded arm is a fault in the installed class (agent, from production log 115; for M5)
+
+Production log 115, human interventions 18 and 41.
+- **The class of decisions 129 has a fault I missed:** in the whip's closed hold her right arm folds to 16-20 degrees at shoulder height, elbow up and behind. It stays installed until part C replaces it, and nothing is rendered from it or re-pinned to it.
+- **Option B** (her_palm_m 0.0235, the clones' tuck apart) for the clone floor, D, freeze and montage, in one config with the class by `her_palm_spans`.
+- **S12.3's hold** on B is accepted: skin touches, his index on her palm.
+- **The prelude's class** waits: the grip makes its hands lag more at 248-266.
+- **Correction to 127 and 129:** S2.8's and S6.2's palms were not looked at when 127 said they touch. Measured now (log 115): S6.2 opens to 10 mm at 3155, a known small fault. S3.2a's 1300-1303 is 88 px, as 129 assumed.
+- **New standing check:** `scripts/m5/wing_check.py` on every rig round: no joined arm under 25 degrees, and elbows not above their old heights in a closed hold.

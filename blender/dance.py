@@ -2527,7 +2527,18 @@ def grip_hands(fl, t, conn):
         if GRIP["seat"].get("touch") and ru_ <= 0.0 and w >= 0.999 and getattr(fl, "_grip_touch_raw", None) is not None:
             # (round 41: the gap left between her fingers and his hand, surface to surface, and the move that closes it, in each
             # look-ahead pass after the first)
+            TC_ = GRIP["seat"]["touch"]
             hs_ = _segs(Bf, fs, _FING + ("Thumb",))
+            # (round 41b: her_palm_spans, the solves that begin at these beats, as aim_spans: the clone floor's and D's only,
+            # so the class and the crowd read the same config)
+            hp_m = TC_.get("her_palm_m")
+            if hp_m and TC_.get("her_palm_spans") is not None:
+                b8_ = fl.grid.beat_at(fl.frames[0] / fl.fps)
+                if not any(x0_ <= b8_ < x1_ for x0_, x1_ in TC_["her_palm_spans"]):
+                    hp_m = None
+            if hp_m:
+                # (round 41b: her palm's bones too, pushed off his fingers only: his index tip went into her palm)
+                hs_ = hs_ + _palm_segs(Bf, fs)
             ms_t = _segs(B, ls, _FING + ("Thumb",)) + _palm_segs(B, ls)
             A0_ = np.array([tuple(x[2]) for x in hs_]); A1_ = np.array([tuple(x[3]) for x in hs_])
             B0_t = np.array([tuple(x[2]) for x in ms_t]); B1_t = np.array([tuple(x[3]) for x in ms_t])
@@ -2541,7 +2552,6 @@ def grip_hands(fl, t, conn):
             pb_t = B0_t[None] + d2_ * t_t[..., None]
             dd_t = np.linalg.norm(pa_ - pb_t, axis=-1)
             # (round 41, A2: the skins touch at about 12 mm between finger bones, farther to his palm: bone_m and palm_m)
-            TC_ = GRIP["seat"]["touch"]
             rt_ = np.where(np.arange(len(ms_t)) < len(ms_t) - len(_palm_segs(B, ls)), TC_.get("bone_m", 0.017), TC_.get("palm_m", TC_.get("bone_m", 0.017)))
             # (the thumb's base is thicker than a finger: its first two segments stand off by more, thumb_add_m)
             ta_ = TC_.get("thumb_add_m", [0.0, 0.0, 0.0])
@@ -2551,7 +2561,10 @@ def grip_hands(fl, t, conn):
             xa_ = xa_ + np.array([(ba_[1] if x[0] != "Thumb" and x[1] == 0 else 0.0) for x in hs_])
             xb_ = xb_ + np.array([(ba_[0] if len(x) > 1 and x[0] not in ("Thumb", "Palm") and x[1] == 0 else 0.0) for x in ms_t])
             gd_t = dd_t - rt_[None] - xa_[:, None] - xb_[None]
-            fin_t = np.array([x[0] != "Thumb" for x in hs_])
+            fin_t = np.array([x[0] not in ("Thumb", "Palm") for x in hs_])
+            if hp_m:
+                pr_ = np.array([x[0] == "Palm" for x in hs_]); hx_ = np.array([x[0] in _FING for x in ms_t])
+                gd_t = np.where(pr_[:, None], np.where(hx_[None], dd_t - hp_m, 9.0), gd_t)
             aim_ = TC_.get("aim")
             aimv_ = None
             if aim_ and TC_.get("aim_spans") is not None:

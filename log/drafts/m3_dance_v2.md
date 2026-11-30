@@ -8067,6 +8067,43 @@ Box 06:19 to 07:19. **Final:** config `scratch/m3_dance/r41/grip_rig_r41d.json` 
   moving others. 1 point, 3.3 cm.
 - **Bit checks:** grip off chorus1_tail and verse2 0.0 m. Rotation 2 on the final code (aim gated off) re-solved to 0.0 m; rotation 1 on t1 re-solved to 0.0 m.
 
+### Forty-first round, part B: the other exports on the grip (nothing installed)
+
+07:11 to 09:15. Scratch `scratch/m3_dance/r41b/`, at most three Blenders, install list in `install_list.txt`, commands in `commands.txt`. `blender/dance.py` gained
+`touch.her_palm_m` (off without the key: rotation 2 on the installed config re-solves to 0.0 m, grip off chorus1_tail 0.0 m).
+
+**Inventory**
+| export | made by | grip reaches it | re-solve moves | read by |
+|---|---|---|---|---|
+| dance/verse1..verse3 (8) | dance.py | yes (installed) | - | all |
+| dance/prelude, crowd_solved/prelude | dance.py span 1.1:5.1 + dance_crowd windows 1.1:4.1, 3.1:6.1, r32/prelude_export.py | yes by default (class and crowd windows) | hands only (legs, head 0.000) | camera plan, animatic, S1.2 |
+| crowd_solved/<7 spans> + groups | dance_crowd.py solve, merge | yes | hands only | camera plan, animatic (m5_crowd_poses re-solves windows), recast |
+| clones_solve -> dance/clones, freeze, crowd clones, freeze; bridge | dance_clones solve, place, bridge | yes | hands only | animatic, camera plan |
+| clones_solve_D -> final, final_freeze; crowd final | CLONE_RIG=config/clone_rig_D.json | yes | hands, head 0.053 cm (a cm-scale neck point moves with the shoulders) | animatic, camera plan |
+| clones_solve_D_k0,2-6 -> montage_k*, montage.json | CLONE_VARIANT=k, place_variants | yes | hands only | animatic (cuts) |
+| door, door_s13, leavers, rackside, scenes_solve/stranger_floor | dance_scenes.py | no joined hands: grip on = off to 0.0 | nothing | animatic: dead for the grip |
+| strips, previews, ballroom_test, logs; m4 crowd; 2015 perimeter | - | dead (stills, reviews, static people with no held hands) | - | - |
+Grip-off bit checks against the installed exports: clones_solve, D, all six variants, all 42 crowd group-spans, the prelude's 114 crowd dancers, the prelude's class, door, s13, leavers, stranger: all **0.0 m**.
+
+**Re-solved on the grip (option A, the class's config), against the installed:** legs 0.000 everywhere, heads 0.000 except D 0.053 cm.
+- Clone floor (884 frames): low overlaps at the skin scale (bone under 8 mm) 2824 to 3, raised 81 to 1; elbows 0, shoulders 0, over 1.3 m/s 1 (0), one new hand step 4.1 cm (clone_follow 4919, in S8.4).
+- D (1,240): low 3560 to 1; elbows 6 to 1; no new step. Variants k0,2-6: low 2300 to 0, all checks as installed, 0 new steps.
+- Crowd (42 group-spans, 7 spans): low overlaps 224,816 to 391 of 279,891, raised 4,867 to 225; elbows 156 to 128; shoulders 139 to 51; jumps 15 to 15; over 1.3 m/s 10 to 22 (the newly listed wrists reach 1.92 m/s; see the report);
+  own head 1 to 3 frames new, up to 18 mm (chorus2 g0); partner chest finger 14 mm (verse1 g0), 12 (g2); 11 new hand-step points in 3 events, at most 3.9 cm. People's joined frames differ in 417 of 288,273. Wrists-over counts unchanged.
+  Clearances (`m3_crowd_check.py` on the class installed, the third dancer left out): no body through, near misses 1 and 1 (class-crowd), clones 5 to 3, no pair under 0.
+- Prelude class: hands move 13.8 cm through beat 12 (waiting hold takes the cup), at a jump the class itself has at frames 248 to 266 (wrist to 17 cm a frame in the off version as well) the grip's hand lags by up to 72 cm. The hand jump 321 to 322 into verse 1: 14 cm installed (prelude off), 3.6 to 8.8 on.
+- **S12.1 (item 3):** on the grip her hand is out of his sleeve: 0 of her hand's vertices within 12 cm of his forearm at t 0.05 to 1.1 of it, 7063 to 7121 (85 to 247 in his sleeve before, 7063 to 7095).
+  But his index finger goes into her hand there: parity, D 7079 to 7091, 30, 104, 104 of his vertices inside, up to 13.0 mm (freeze 5337: 14, 6.2; D 6183: 22, 7.2).
+
+**Option B (agent's, not the class's config): `cfg/da.json`** = class config + `touch.her_palm_m` 0.0235 (her palm's bones keep 23.5 mm from his fingers' bones) + `tuck_turn.apart` for the clones' tuck (lead1, clone_lead, beats 245.15 to 246.4).
+- D: his index in her hand at 7079 to 7109 at most 4.0 mm (13.0); sleeve still clear at 7063 to 7121; gap to his hand 2 to 4 mm (palm 0.021 gives 0.7 to 3.1 mm, and 6.5 mm inside).
+- Freeze hold (5337) 6.2 to 1.2 mm; 5346 2.2. The one new hand step (4919) is gone. Clones' tuck down: no finger bone under 9 mm in 4905 to 4945 (off had 0 to 4; grip alone 1 and 7 at 4926 and 4927), parity clear 4919 to 4933, 46 vertices 8.3 mm at 4935 (his in hers; class has 12 in S3.2a).
+- Raised palm-to-palm at the tuck (4905, 4912): 44 and 56 vertices, up to 12.5 mm, as the class's tucks (accepted hold).
+- D, k0 on da equal D and k0 on 0.0235 alone: 0.0 m. Others as option A (elbow 6 to 1, 0 new steps), clearances no worse (3 near misses).
+
+**Stills:** `renders/m5/scenes_review41d/` (S8.4 tuck at 4919 and 4935, freeze 5337, S12.1 at 7071, 7087, 7091, 7109). Single-vertex misreads of `grip_mesh_check.py` (one or two vertices 7 to 13 mm "inside") are parity-checked.
+**Not checked:** closeups of crowd or prelude hands, anything through the animatic (pinned), the dressing poses (`renders/m5/crowd_cast/poses`, made before the grip: they'll need `m5_crowd_poses.py` again when the crowd is installed), S12.1 beyond D (other `final` shots), prelude as a look.
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9154,6 +9191,12 @@ scratchpad, not kept:
 
 250. **`cup.tuck_turn.apart`** (a tuck's hands spread while they turn over each other, listed tucks only): the S3.2 crossing.
 251. **Tried and off:** `seat.touch.aim`, `other_add_m`, `aim_max_m`, `aim_spans` (in the code, not in the config): his index tip goes into her hand.
+
+### Forty-first round, part B (for decisions 130)
+
+252. **`touch.her_palm_m`** (her palm's bones kept off his fingers, default off), in `blender/dance.py`.
+253. **Option B, `scratch/m3_dance/r41b/cfg/da.json`**: for the clone floor and D; the coordinator chooses A or B (`install_list.txt`).
+254. **Files for a rerun:** `scratch/m3_dance/r41b/` (`cmpgen.py`, `snapcmp.py`, `sleeve.py`, `mesh_clone.py`, `mesh_par_clone.py`, `runq.py`, `install_list.txt`, `commands.txt`).
 
 ## Open questions for the human
 
