@@ -2923,3 +2923,11 @@ Production log 115, human interventions 18 and 41.
 - **The prelude's class** waits: the grip makes its hands lag more at 248-266.
 - **Correction to 127 and 129:** S2.8's and S6.2's palms were not looked at when 127 said they touch. Measured now (log 115): S6.2 opens to 10 mm at 3155, a known small fault. S3.2a's 1300-1303 is 88 px, as 129 assumed.
 - **New standing check:** `scripts/m5/wing_check.py` on every rig round: no joined arm under 25 degrees, and elbows not above their old heights in a closed hold.
+
+## 131. 2026-11-30 — Round 41 part C not installed: the arm is right, the hand isn't in the cup (agent, from production log 116; for M5)
+
+Production log 116, human interventions 35, 41 and 42.
+- **Accepted:** the closed hold moved out and lower (her elbow low, no arm folded under 25 degrees), the passes' wings at 394 against 336.
+- **The lean goes last** (`lean_last`): human interventions 35 says her motion and the joined hands are the same with and without a whisper. With the grip solved on the leaned lead, her hand moved 3 to 4 cm (2.7 cm in chorus 1's tail as installed under decisions 129). Nothing has been rendered from that class.
+- **A touch means her middle or ring finger on his middle or ring finger** (`scripts/m5/seat_check.py`, on every rig round from here). Contact on his index tip, accepted in 128 and 129 for the whip, no longer counts.
+- **Not installed** until the whips' hands rest in the cup (85% of the joined frames) and the leaning leads' elbows don't snap (7108 in S12.1). Part D.

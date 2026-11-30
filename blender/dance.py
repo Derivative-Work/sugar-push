@@ -1537,6 +1537,8 @@ def arms_record(fl, t, conn):
             kd_ = getattr(fl, "_grip_kind", {}).get((L.lead, L.lside, L.follow, L.fside))
             if kd_ is not None and abs(kd_[0] - t) < 1e-6 and kd_[1] == "uap" and kd_[2] > 0.3:
                 part[("uap", L.lead, L.lside)] = part[("uap", L.follow, L.fside)] = True
+            if kd_ is not None and abs(kd_[0] - t) < 1e-6 and ((kd_[1] == "uap" and kd_[2] > 0.3) or (kd_[1] == "tuck" and len(kd_) > 3 and kd_[3] > 0.3)):
+                part[("rai", L.lead, L.lside)] = part[("rai", L.follow, L.fside)] = True
     v_ = lambda a: np.array(tuple(a))
     fr_ = int(round(t * fl.fps))
     for (nm, s_), t_ in ga_.items():
@@ -1563,6 +1565,7 @@ def arms_record(fl, t, conn):
         rec = {"S": v_(S), "E": v_(E), "W": v_(W), "Es": np.array(Es), "ex": np.array(ex), "chest": np.array(_chest_axes(d)),
                "own": (v_(B.head("Head") + Vector((0, 0, 0.04))), v_(B.tail("Head") - Vector((0, 0, 0.06))))}
         rec["uap"] = bool(part.get(("uap", nm, s_)))
+        rec["raised"] = bool(part.get(("rai", nm, s_)))
         pn = part.get((nm, s_))
         if pn:
             c_ = DB.capsules(fl.dancers[pn].body, fl.dancers[pn].dims)
@@ -1612,6 +1615,10 @@ def arms_plan(fl):
                 C[:, q] += A_.get("shoulder_w", 0.01) * ov + A_.get("shoulder_flat", 0.02) * (ov > 0)
             for i, r in enumerate(R_):
                 Es, S, W = r["Es"], r["S"], r["W"]
+                if A_.get("up_w") and r["raised"]:
+                    # (round 41c: in an underarm pass the elbow no higher over its shoulder than up_free_m: it stood 5 to 20 cm
+                    # above the pre-grip solve's)
+                    C[i] += A_["up_w"] * np.maximum(0.0, Es[:, 2] - S[2] - A_.get("up_free_m", 0.15))
                 C[i] += A_.get("wrist_w", 0.1) * np.maximum(0.0, r["ex"] - (0.1 if r["uap"] else A_.get("wrist_free_deg", 0.1)))
                 for c0, c1, rad in r.get("partner", []):
                     for P0, P1, ra in ((np.repeat(S[None], len(phi), 0), Es, DB.UPPER_ARM_R), (Es, np.repeat(W[None], len(phi), 0), 0.035)):
@@ -1720,16 +1727,18 @@ def wrist_last(fl, t):
             _arm_back(B, s_, (kp_[0], kp_[1], kp_[2], kp_[3], kp_[4], (0.0, 0.0, 0.0)), False, al_, turn_at_wrist=True)
 
 
-def elbow_rate(fl, t):
+def elbow_rate(fl, t, state="_elbow_prev", only=None):
     """Round 38: every arm's elbow turns round its shoulder-to-wrist line no more than GRIP["elbow_dpf"] degrees from the
     last frame's (the hand where the frame has it). The arm solve's planned elbow path changed branch in one frame where the
     grip turned the hand (his elbow 9 to 19 cm in a frame); the dance's own fast turns of the elbow are kept up to the cap."""
     if GRIP is None or not (GRIP.get("elbow_dpf") or GRIP.get("elbow_step_m")):
         return
-    st = fl.__dict__.setdefault("_elbow_prev", {})
+    st = fl.__dict__.setdefault(state, {})
     cap = math.radians(GRIP.get("elbow_dpf") or 0.0)
     ga_ = getattr(fl, "_grip_arms", {})
     for nm, d in fl.dancers.items():
+        if only is not None and nm not in only:
+            continue
         B = d.body
         for s_ in ("Left", "Right"):
             if GRIP.get("elbow_roles") and not any(nm.startswith(r_) for r_ in GRIP["elbow_roles"]):
@@ -2049,6 +2058,8 @@ def grip_hands(fl, t, conn):
                 pq_ = wp_.get((ln, ls, fr3_))
                 if pq_ is not None and 0.0 < t - pq_[0] <= 0.05:
                     vm_ = GRIP["seat"]["wrist_vmax_mps"] * (t - pq_[0])
+                    if GRIP["seat"].get("wrist_vmax_whip") and (ln, fn) in (fl._whip_pairs or {}) and fl._pose_w(fl._whip_pairs[(ln, fn)], t, half=0.8) > 0.01:
+                        vm_ = GRIP["seat"]["wrist_vmax_whip"] * (t - pq_[0])     # (round 41c: as hers, in a whip's closed hold)
                     fin_ = W1_ - pq_[1]
                     if fin_.length > vm_:
                         dl_ = pq_[1] + fin_ * (vm_ / fin_.length) - W1_
@@ -2281,7 +2292,10 @@ def grip_hands(fl, t, conn):
         if G_.get("wrist_vmax_mps"):
             # (her wrist no faster than wrist_vmax_mps from where it was last frame, where the grip's own move would take
             # it past that: the dance's own speed is the dance's)
-            dlt, own_ = _grip_guard(fl, (fn, fs), t, Bf, fs, dlt, UA_.get("wrist_vmax_mps", G_["wrist_vmax_mps"]) if UA_ and ru_ > 0.5 else G_["wrist_vmax_mps"])
+            vm_ = UA_.get("wrist_vmax_mps", G_["wrist_vmax_mps"]) if UA_ and ru_ > 0.5 else G_["wrist_vmax_mps"]
+            if G_.get("wrist_vmax_whip") and (ln, fn) in (fl._whip_pairs or {}) and fl._pose_w(fl._whip_pairs[(ln, fn)], t, half=0.8) > 0.01:
+                vm_ = G_["wrist_vmax_whip"]     # (round 41c: in a whip's closed hold, where the moved hold adds to a fast hand)
+            dlt, own_ = _grip_guard(fl, (fn, fs), t, Bf, fs, dlt, vm_)
         fl.__dict__.setdefault("_grip_vel", {})[(fn, fs)] = (t, dlt - pv_[1] if pv_ is not None and 0.0 < t - pv_[0] <= 0.05 else dlt.copy())
         st_[(fn, fs)] = (t, dlt.copy())   # (the move as applied: what the next frame, or the ease-out, starts from)
         Hm, W, E0, MA, MF, _wr = keep_f[fs]
@@ -3676,14 +3690,18 @@ class Floor:
         """One frame: the dance's own solve (_solve_frame_dance), then the reel's half step (round 34), the whispers' lean
         and the box's open hands, which touch only the stepping and leaning lead and the box's carrier (round 33)."""
         out = self._solve_frame_dance(t, checks)
-        if WHISPERS or HALF_STEPS:
+        # (round 41c, lean_last: the lean and the half step after the hands, so the joined hands and her joints are the same with
+        # and without it (human interventions 35); the grip solved on a leaned lead moved her hand by 3 to 4 cm)
+        ll_ = GRIP is not None and GRIP.get("lean_last")
+        if (WHISPERS or HALF_STEPS) and not ll_:
             for nm_ in {E["lead"] for E in list(WHISPERS) + list(HALF_STEPS)}:
                 d_ = self.dancers.get(nm_)
                 if d_ is not None:
                     # (the wrists as the dance has them, before this frame's stepping and leaning: round 34)
                     d_._wrist0 = {s_: d_.body.wrist_angles(s_) for s_ in ("Left", "Right")}
-        half_steps(self, t)
-        whisper_lean(self, t)
+        if not ll_:
+            half_steps(self, t)
+            whisper_lean(self, t)
         tr_ = os.environ.get("GRIP_TRACE")
         if tr_ and GRIP is not None:
             tn_, ts_ = tr_.split(":")
@@ -3703,6 +3721,15 @@ class Floor:
                    if L.follow == tn_ and L.fside == ts_ and L.kind == "hand"]
             print(f"GRIPTRACE {t:.3f} b {self.grid.beat_at(t):.2f} before ({W9_.x:.3f} {W9_.y:.3f} {W9_.z:.3f}) after ({X9_.x:.3f} "
                   f"{X9_.y:.3f} {X9_.z:.3f}) links {lw_} dlt {[round(x, 3) for x in getattr(self, '_grip_prev', {}).get((tn_, ts_), (0, (0, 0, 0)))[1]]}", flush=True)
+        if ll_ and (WHISPERS or HALF_STEPS):
+            for nm_ in {E["lead"] for E in list(WHISPERS) + list(HALF_STEPS)}:
+                d_ = self.dancers.get(nm_)
+                if d_ is not None:
+                    d_._wrist0 = {s_: d_.body.wrist_angles(s_) for s_ in ("Left", "Right")}
+            half_steps(self, t)
+            whisper_lean(self, t)
+            # (the leaning lead's elbows eased as the hands' solve eases its own: his hands stay where they are)
+            elbow_rate(self, t, "_elbow_prev_lean", {E["lead"] for E in list(WHISPERS) + list(HALF_STEPS)})
         box_hands_open(self, t)
         return out
 
@@ -4449,6 +4476,16 @@ class Floor:
                     f7_ = Vector((ld.state["f"].x, ld.state["f"].y, 0.0))
                     f7_ = f7_.normalized() if f7_.length > 1e-6 else Vector()
                     C = C - Z * (WO_.get("down_m", 0.0) * cq_) + f7_ * (WO_.get("fwd_m", 0.0) * cq_)
+                    if WO_.get("out_m") or WO_.get("low_m"):
+                        # (round 41c: out to the side of the joined hands, his left and her right, and lower, for the whole of the
+                        # closed hold: the cup's spread brought her wrist up and back at her shoulder, her arm folded flat)
+                        cs_ = DS.smoother(self._pose_w(wp8_, t + WO_.get("side_early_s", 0.0), half=WO_.get("side_half_s", 0.6))) * (1.0 - r)
+                        o7_ = Vector((ld.state["l"].x - fd.state["l"].x, ld.state["l"].y - fd.state["l"].y, 0.0))
+                        o7_ = o7_.normalized() if o7_.length > 0.2 else Vector((ld.state["l"].x, ld.state["l"].y, 0.0)).normalized()
+                        # (lower by a slower, earlier ramp of its own: her hand, at 1.15 m/s, lagged the joined point by 6 cm as
+                        # both came on together)
+                        cl_ = cs_ if not WO_.get("low_half_s") else DS.smoother(self._pose_w(wp8_, t + WO_.get("low_early_s", 0.0), half=WO_["low_half_s"])) * (1.0 - r)
+                        C = C + o7_ * (WO_.get("out_m", 0.0) * cs_) - Z * (WO_.get("low_m", 0.0) * cl_)
                     if WO_.get("draw_m"):
                         # (round 41: and a little to his left as it comes on, by draw_m, so the draw still leads her curve: out
                         # in front of him as he turns is to his right across the slot)

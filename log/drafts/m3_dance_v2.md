@@ -8104,6 +8104,45 @@ Grip-off bit checks against the installed exports: clones_solve, D, all six vari
 **Stills:** `renders/m5/scenes_review41d/` (S8.4 tuck at 4919 and 4935, freeze 5337, S12.1 at 7071, 7087, 7091, 7109). Single-vertex misreads of `grip_mesh_check.py` (one or two vertices 7 to 13 mm "inside") are parity-checked.
 **Not checked:** closeups of crowd or prelude hands, anything through the animatic (pinned), the dressing poses (`renders/m5/crowd_cast/poses`, made before the grip: they'll need `m5_crowd_poses.py` again when the crowd is installed), S12.1 beyond D (other `final` shots), prelude as a look.
 
+### Forty-first round, part C: her arm in the whip's closed hold (not installed)
+
+09:24 to 12:24 (3 h). Scratch `scratch/m3_dance/r41c/`. Config of record `cfg/c3.json` (class, crowd, clones, D, variants from one file; built on your `db.json`, gates kept). `blender/dance.py`
+gained, all off without their keys: `cup.whip_off.out_m/low_m/side_*/low_*` (the hold out to the side and lower in the closed hold), `seat.wrist_vmax_whip` (both hands' speed cap there),
+`lean_last` (the lean after the hands; with it `elbow_rate` takes a leaning-lead pass), `arms.up_w` (tried, off), `whip` debug nothing left. Not installed, not committed.
+
+**1. The cause** (shoulder to wrist at tail 2212, verse 3 4134, D 7069; before = round 40, after = installed)
+- The wrist: 13.9 to 13.6 cm from the shoulder before; 11.8, 11.4, 10.8 after (included angle 26 to 25 degrees before, 21, 20, 18 after). Wrist 7 cm below the shoulder before, 3 above after; its place forward of the shoulder 8 to 9 cm
+  before, 3 to 5 after. In the closed hold the joined hands are where the dance had them, and the cup moves her hand toward her own body: `sep_m` puts her palm 10 cm along the line from his hand to her
+  (her share 0.75, 7.5 cm toward her shoulder) and 7 cm up; `whip_off.fwd_m` 0.055 (round 40: his chest clear) pushes the joint 5.5 cm further toward her until 2200 (removing it gives 42 to 54 degrees at 2188, 20 to 27 at 2200, and no
+  difference from 2212). Shoulder to wrist shrinks by 3 cm and the wrist stands above the shoulder, so the elbow has nowhere down to go: `_arm_back` takes the swivel nearest the dance's that the wrist allows and turns
+  it up and back. The arms' plan has no part in it (removing it changes nothing). The old hold was tight too (25 to 30 degrees).
+- **The elbow's one-frame test:** `wing_check` and `check_c.py` (r41c) now count folded under 25 and 30, wings and elbow rises over 3 cm in the folded holds. `elbow-flexion line` added to the check list (`check_c.py`).
+
+**2. The fix.** In the closed hold, `out_m` 0.115 to his left and her right, `low_m` 0.14 down (its own slow ramp, 0.75 s; the side ramp 0.75 s from 0.5 s late so the J-draw still leads her curve by 0.35 at 107 and 0.3 at 99 and 203),
+`wrist_vmax_whip` 1.28 m/s for both hands (1.15 elsewhere: at 1.15 her hand lagged the moved hold by 5 to 6 cm for 15 frames). `fwd_m` stays 0.055.
+- Whole class, included angles in joined arms: folded under 25 from 19 (old) and 575 (installed) to **0**; under 30 from 576 (old) and 729 to **0** (least 37 degrees, 30 to 60 in the main couple's whips). D, clones, the six variants: wings 0 and folded 0 (clones 36 -> 41).
+- Elbow rise against the old solves in the folded holds: 64 frames over 3 cm, most 3.0 to 4.5 cm, her right arm at most 3.9 (class total); lead 2's left elbow 8.2 cm in 19 frames (2030 to 2247: his hand is 9 cm lower and his arm straighter, 53 degrees instead of 33), and leads 5 and 6 in verse 1 4.2 and 4.5.
+- **Wings not within 10%:** old 336, now 394. verse1 68 -> 79, chorus1 52 -> 71, verse2 37 -> 52, rotation2 15 -> 20, verse3 33 -> 42 (chorus2 86 -> 89, rotation1 43 -> 38, tail 2 -> 3). They are passes' arms on the way up and down; every closed-hold wing is gone (was about 250). Elbows there are 1 to 5 cm higher, up to 12. I tried a cost
+  on the pass elbows' height (`arms.up_w`): in an underarm-only window it cut the rise (20 -> 18 cm at follow1 132.7) but her own head got 9 to 13 contact frames for 4, and with the tucks in it the raised arms went into the partner's (elbows 17 to 30 frames, 25 mm). Off.
+- Not the main couple's frames S3.2, S4.2, S6.4, S6.8, S7.4, S2.2: 0.0000 cm from the installed class, so their skin results stand.
+- Checks, run_c1 / installed: elbows 39/39, shoulders 81/86, jumps 2/2, closeness 25/25, follows' wrists 1 frame (rotation 2)/0, lead wrists 1,218/1,218. **Hand speeds over 1.3 m/s: 10 of them at 1.31 to 1.35, installed 4** (whip 100.64, 100.79, 143.87, 196.86, 197.75, 205.74, 41.62).
+- Whip contact, chest: `partner Spine (finger)` up to 5 frames 7 mm in verse 1 at 859 and tail 17 frames 12 mm at 2035 (12/6 before). No new hand-in-finger in S2.2 to S7.4.
+
+**3. The lean (human interventions 35).** With the lean before the grip (as installed), follow3's right hand differs from the no-lean solve by up to 3.3 cm (tail), 3.4 (chorus 2), 4.3 (verse 3), 4.4 (D, 7032 to 7103), and her elbow by 1.8 to 2.3: **the rule is broken** (I only found it now).
+- `lean_last` (the lean after the hands): her joints and her hands are **0.000 cm** the same in all four; his own joined hand differs 1.25 to 1.34 cm at finger points (the lean's 8 degree turn), and his elbow one-frame steps rise: tail 2 -> 6, verse3 3 -> 7, chorus2 4 -> 5, D 1 -> 9 (installed 6), lead wrists over 1,218 -> 1,257 in three spans.
+- **Both are built:** `run_c1`+`on/` (lean first: hands move 3 to 4 cm) and `run_c3cls`+`on2/` (lean last). See the install list: your choice. I recommend lean last plus a smoothing pass for his elbow, not done.
+
+**4. D, clones, variants, crowd on c3.** Clones: wings 36 to 41, folded 0, low overlaps at 8 mm 1, over 1.3 1 new (follow3 245.49, 1.35). D (lean last): wings 0, folded 0, elbows 9 (installed 6, lean first 1), over 1.3 3 new (1.31 to 1.35), lead wrists over 130 -> 141, head 0.118 cm.
+  Variants k0,2-6: wings 0. Crowd (42 group-spans, 7 spans): folded<25 0 (old 43 in verse1, rotation1, chorus1); wings 716 -> 731; low overlaps 224,816 -> 392; elbows 156 -> 128, shoulders 139 -> 39, jumps 15, **hand speeds over 1.3 m/s 10 -> 34** (cap 1.28; 22 in option B); joined frames differ in 471 of 288,273; legs and heads 0.
+  Crowd clearance on the new class: no body through. Grip off: chorus1_tail 0.0 m against round 40; rotation 2 on the final code and c3 equals the run before, 0.0.
+
+**5. D and the skin** (option lean last, D solve `on2/`): sleeve at 7063 to 7121 (30 frames): no vertex of her hand in his sleeve. Parity, her hand in his and his in hers: none over 3 mm at 7030, 7050, 7065, 7079, 7087, 7091, 7109, 7262, 7300
+(7109: 9 of hers 2.9 mm, 7262: 2 of his 3.0 mm; option B's 4.6 and 2.2 at 5337 not re-measured). Nearest skin: 7030 3.2 mm, 7050 6.9 (her ring to his middle), 7065 11.5, 7079 1.1, 7087 3.0, 7091 1.4, 7262 3.4.
+- **The whip hold's skin gap is not met:** `grip_mesh_check.py` on the class's tail: 2018 -1.0, 2026 the script's -12.8 is a misread (his skin to hers 6.6 mm: hover), **2034 8.6 mm**, 2048 3.8, 2196 5.5, 2212 2.6 (target 4 at 2026). In the onset her hand lags the moved
+hold. The seat's rate (0.35 m/s) and the guards are the likely cause; `seat.rate_mps` in the whip 0.6 is the next try, not run.
+
+**Not checked / not met:** wings +10% in four spans; hand speeds; the elbow rises; crowd results (may still be running); prelude not touched (still the installed, off-grip version); S6.2's tuck (measured by you).
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9197,6 +9236,13 @@ scratchpad, not kept:
 252. **`touch.her_palm_m`** (her palm's bones kept off his fingers, default off), in `blender/dance.py`.
 253. **Option B, `scratch/m3_dance/r41b/cfg/da.json`**: for the clone floor and D; the coordinator chooses A or B (`install_list.txt`).
 254. **Files for a rerun:** `scratch/m3_dance/r41b/` (`cmpgen.py`, `snapcmp.py`, `sleeve.py`, `mesh_clone.py`, `mesh_par_clone.py`, `runq.py`, `install_list.txt`, `commands.txt`).
+
+### Forty-first round, part C (for decisions 131)
+
+255. **`cup.whip_off.out_m/low_m/side_early_s/side_half_s/low_early_s/low_half_s`** and **`seat.wrist_vmax_whip`**: the closed hold out and lower (config `cfg/c3.json`).
+256. **`lean_last`** and the leaning lead's `elbow_rate` pass: the grip's hands identical with and without the lean, at the cost of his elbow.
+257. **`arms.up_w` (passes' elbow heights), tried and off.**
+258. **Checks:** `check_c.py`, `wing_check.py`, `folds.py`, `ris.py`, `arm.py` in `scratch/m3_dance/r41c/`.
 
 ## Open questions for the human
 
