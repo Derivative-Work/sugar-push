@@ -1104,8 +1104,8 @@ def _uap_path(fl, rec):
 
 
 _UAP_STATES = [round(-0.2 + 0.1 * i_, 2) for i_ in range(19)]        # a finger's curl, as a share of the hook's
-_UAP_THUMB = [-45.0, -30.0, -15.0, 0.0, 15.0, 30.0, 45.0]             # her thumb's turn at its base (degrees from its relaxed place;
-                                                                      # round 41: within 45 of it, question 165; 60 before)
+_UAP_THUMB = [-60.0, -45.0, -30.0, -15.0, 0.0, 15.0]             # her thumb's turn at its base (degrees on top of follow.thumb1_x,
+                                                                      # 45 from a free hand's: at most 60, question 169)
 
 
 def _uap_rec(B, ls, tabs, thumb, palm, base_d, axes, r2, arm, head, W0, H0, w):
@@ -2314,7 +2314,8 @@ def grip_hands(fl, t, conn):
                 return min(_seg_seg(hp[k_], hp[k_ + 1], c_, e_) - r2 for k_ in range(3) for _g, _j, c_, e_ in others)
             best_ = None
             tp_ = (uscale_ or {}).get("Thumb") if UA_ and UA_.get("planner") == 2 else None
-            for dg_ in sorted(range(-60, 61, 10), key=abs) if tp_ is None else ():
+            tm9_ = GRIP["follow"].get("thumb_total_max_deg")
+            for dg_ in sorted([d_ for d_ in range(-60, 61, 10) if tm9_ is None or abs(tx + d_) <= tm9_], key=abs) if tp_ is None else ():
                 cl_ = _tclr(float(dg_))
                 if best_ is None or cl_ > best_[0] + 1e-9:
                     best_ = (cl_, float(dg_))
@@ -2334,6 +2335,8 @@ def grip_hands(fl, t, conn):
                 # 30 degrees in a frame as a raised hand took hold)
                 tt_ = fl.__dict__.setdefault("_grip_thumbtot", {})
                 a_t = w * (tx + want_)
+                if GRIP["follow"].get("thumb_total_max_deg"):
+                    a_t = max(-GRIP["follow"]["thumb_total_max_deg"], min(GRIP["follow"]["thumb_total_max_deg"], a_t))
                 p_t = tt_.get((fn, fs))
                 p_t = p_t[1] if p_t is not None and 0.0 < t - p_t[0] <= 0.05 else (a_t if int(round(t * fl.fps)) == fl._all_frames[0] else 0.0)
                 m_t = GRIP["follow"]["thumb_total_dps"] / fl.fps
@@ -2428,8 +2431,9 @@ def grip_hands(fl, t, conn):
                     for f in _FING:
                         A_ = np.array(P9_[f])      # curls x 3 x 2 x 3
                         D_ = _seg_seg_np(A_[:, :, 0][:, :, None], A_[:, :, 1][:, :, None], B0_[None, None], B1_[None, None]).min(axis=(1, 2))
-                        tab_[f] = np.maximum(0.0, (r2 - 0.0015) - D_)
-                        gap9_[f] = np.maximum(0.0, D_ - r2 - 0.0005)
+                        r9_ = (GRIP["seat"].get("touch") or {}).get("bone_m", r2)      # (A2: skin on skin)
+                        tab_[f] = np.maximum(0.0, (r9_ - 0.0015) - D_)
+                        gap9_[f] = np.maximum(0.0, D_ - r9_ - 0.0005)
                     rec9_.setdefault(("low", fn, fs), {})[fr9_] = {"curls": cs_, "pen": tab_, "w": w, "gap": gap9_}
                 if low_plan_ is not None:
                     for f in _FING:
@@ -2536,13 +2540,24 @@ def grip_hands(fl, t, conn):
             pa_ = A0_[:, None] + d1_ * s_t[..., None]
             pb_t = B0_t[None] + d2_ * t_t[..., None]
             dd_t = np.linalg.norm(pa_ - pb_t, axis=-1)
+            # (round 41, A2: the skins touch at about 12 mm between finger bones, farther to his palm: bone_m and palm_m)
+            TC_ = GRIP["seat"]["touch"]
+            rt_ = np.where(np.arange(len(ms_t)) < len(ms_t) - len(_palm_segs(B, ls)), TC_.get("bone_m", 0.017), TC_.get("palm_m", TC_.get("bone_m", 0.017)))
+            # (the thumb's base is thicker than a finger: its first two segments stand off by more, thumb_add_m)
+            ta_ = TC_.get("thumb_add_m", [0.0, 0.0, 0.0])
+            xa_ = np.array([(ta_[min(x[1], 2)] if x[0] == "Thumb" else 0.0) for x in hs_])
+            xb_ = np.array([(ta_[min(x[1], 2)] if len(x) > 1 and x[0] == "Thumb" else 0.0) for x in ms_t])
+            ba_ = TC_.get("base_add_m", [0.0, 0.0])       # (and his and her knuckle segments: theirs, hers)
+            xa_ = xa_ + np.array([(ba_[1] if x[0] != "Thumb" and x[1] == 0 else 0.0) for x in hs_])
+            xb_ = xb_ + np.array([(ba_[0] if len(x) > 1 and x[0] not in ("Thumb", "Palm") and x[1] == 0 else 0.0) for x in ms_t])
+            gd_t = dd_t - rt_[None] - xa_[:, None] - xb_[None]
             fin_t = np.array([x[0] != "Thumb" for x in hs_])
-            i_, j_ = np.unravel_index(int(dd_t.argmin()), dd_t.shape)
-            gap_t = float(dd_t[i_, j_]) - 0.017
+            i_, j_ = np.unravel_index(int(gd_t.argmin()), gd_t.shape)
+            gap_t = float(gd_t[i_, j_])
             if gap_t > 0.0 and not fin_t[i_]:
-                dm_ = np.where(fin_t[:, None], dd_t, 9.0)
+                dm_ = np.where(fin_t[:, None], gd_t, 9.0)
                 i_, j_ = np.unravel_index(int(dm_.argmin()), dm_.shape)
-                gap_t = min(float(dm_[i_, j_]) - 0.017, gap_t + 0.004)
+                gap_t = min(float(dm_[i_, j_]), gap_t + 0.004)
             un_ = (pb_t[i_, j_] - pa_[i_, j_]) / max(float(dd_t[i_, j_]), 1e-6)
             fl._grip_touch_raw.setdefault((fn, fs), {})[int(round(t * fl.fps))] = un_ * (gap_t - GRIP["seat"]["touch"].get("gap_m", 0.0)) * w
         ap8_ = (UA_ or {}).get("arm_up", {}).get("passes") if UA_ else None

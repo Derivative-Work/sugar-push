@@ -23945,3 +23945,48 @@ underarm by eye. S4.2, S6.4 and the whip hold from one frame each.
 - **By eye, class solve, not windows** (`scratch/m5_review/grip_mesh/`): S4.2's low hold reads as her fingers in the cup, the hand a little in front of his; S3.2 at 1208 reads as touching from one side and
   a thin gap from the other. The window re-solves the report used show the same at 60.5, so the whip hold's gap isn't explained: I didn't check the whip hold on its own mesh.
 - **Not checked:** the skin inside his palm in the raised holds (up to 11 mm of skin overlap in the tuck, hidden in the palms), the other spans, videos.
+
+## 113. 2026-11-30 — M5: the dance rig, forty-first round, part A2: the low hold at the skin, the thumb, S3.2's crossing (class only, built by a subagent, reviewed by the agent; decisions 128; Blender 5.2.5), not installed
+
+Box 05:25 to 06:25. Config `scratch/m3_dance/r41/grip_rig_r41b.json` (= cfg/n4), code `scratch/m3_dance/r41/dance_r41b_n4.py`, class `scratch/m3_dance/r41/class_final_b` (= run_n4).
+
+- **Touch distance:** `seat.touch.bone_m` 0.0125 (aim), palm 0.0185, his thumb's first two segments +6 and +3 mm (no effect found), his and her knuckle segments +3.5 and +1 mm;
+  the low curls use 0.0125. Calibrated on the skinned meshes (`mesh_win.py`, `radii.py`, `mesh_par.py` in the same folder). The contact distance is
+  11 to 13.5 mm, differing by finger segment, not one number.
+- **Skin, class solve (`grip_mesh_check.py`, her nearest finger skin to his):** S4.2 1557 1.2 mm, whip hold 2026 1.2 mm, S6.4 3480 **2.9 mm by the ray check**
+  (the script says -13.6 for one misread vertex; parity finds none inside, 0.1% of the skin flagged), S3.2 1208 3.9 mm, underarm 546 -4.8 mm. S6.4's target of 0 to +2 not met at 3480 (1.9 at 3456).
+- Window check (n4): S6.4 0.1 to 2.8 mm at 7 frames, S4.2 1.0 to 3.1 (script's -6 and -7 readings are false by parity), whip 0.3 to 2.5 mm at most frames; whip 2006 and
+  2014 have 9 and 8 vertices really inside, at most 4.4 mm (before 101.5's hold), so 3 mm not met there.
+- **Overlaps:** exact low over 4 mm at 17 (bone under 13 mm): 81.8%, because the seat's aim is inside that; **at 12 (bone under 8 mm): 0.60%** (part A 0.60%). Raised at 8: 66 of 3,887 (70).
+- **Thumb from a free hand's:** relaxed 45, max 60 (raised holds: median 45, p95 60). Passes' overlapped frames **36 against 33** (with the 45/60 cap), so by the brief the fallback is 60/75,
+  which I did not run (a class run is 25 minutes). At the 8 mm scale raised overlaps fell (66 against 70).
+- **S3.2's crossing at 1290: not fixed.** 6.3% of her finger skin inside, -7.5 mm, bones 1.8 mm. In frames 1288 to 1293 her ring and pinky cross his pinky, ring and index as the palms come apart. A release offset (her hand
+  clear of his for those frames in lead2's tuck, about ten lines) needs a window test, a rotation 1 re-solve and a mesh check: about 25 minutes. Frames 1285 to 1288 show fingers 28 to 53 mm apart, so the crossing is
+  in the short sweep after that.
+- **Tuck (S3.2 at 1250):** her finger skin is 9.6 mm inside his with palms 3.9 cm apart (4.1%).
+- **Worse than part A:** rotation 1 fingers into his chest (Spine2) 2 frames 7 mm, verse 2 (Spine1) 3 frames 7 mm, both new; passes' overlapped frames 36 (33);
+  one new step at 1442 in S4.1 (chorus 1 follow4, 3.3 cm, 24 px; was not there in part A, 139 px hand) and 1 point in verse 1 at 525 out of frame; S2.2's 603 and S4.6a's 1941 as before.
+  Better: 217's overlap gone, verse 1 own head gone from score. Elbows 39 (40), shoulders 86 (90).
+- **Bit checks:** grip off chorus1_tail and verse2 0.0 m. Class against a re-solve on the mesh checks' two dancers at their frames: 0.0 mm (rotation1, chorus1, chorus2,
+  chorus1_tail, verse1).
+- **Whip hold, what touches:** at 2026 and 2034 the nearest skin is her ring and pinky tips on the tip of his *index* (1.2 and 1.1 mm); at 2018 (beat 101.1) 14 of her finger vertices are
+  really inside, at most 3.8 mm. S6.4's nearest pair is her middle tip on his middle tip (2.9 mm at 3480, 1.9 at 3456).
+- **By eye:** S4.2 and the whip hold read as her fingertips on his fingertips, not resting in his cup; only one of middle and ring touches (the other 7.5 to 9.7 mm off at 12 mm).
+- **Not checked:** the crowd, clones, solve D with S12.1's sleeve, the montage (part B); no video.
+
+### Proposals
+
+248. **`seat.touch` radii:** `bone_m`, `palm_m`, `thumb_add_m`, `base_add_m`; `cup.low_*` use `bone_m`; `follow.thumb_total_max_deg`, `follow.thumb1_x` 45, `_UAP_THUMB` at most 60 from a free hand's.
+249. **S3.2's 1290 crossing:** open, costed above.
+
+#### Lead agent's review
+
+- **Looked at:** the seven closes from the class solve (`renders/m5/scenes_review41b/`). S4.2 at 1557 reads as her fingertips in his cup from both sides. S6.4 at 3480 is near it. The
+  whip hold at 2026: her hand is in front of his cup and the contact is on the tip of his index, as the report says; the far side is blocked by his jacket. S3.2 at 1208 still has a thin gap from the
+  side with the open view. The underarm at 546 is hooked up from below. At 1290 her fingers cross his and it is plain in all three views.
+- **My script misreads a vertex** at S6.4 3480 (-13.6 mm inside); the report's ray-parity check found none inside, and I agree: the nearest contact is 2.9 mm. The per-vertex sign in `grip_mesh_check.py` isn't reliable
+  near folds, so its inside numbers are upper bounds.
+- **Residue** (`rig_residue_seen.py`, `class_final_b`): 11 new steps, in four planned places: S2.2's 603 (45 px of hand, 10 px), S3.2b's and S4.1's 1442 (24 and 139 px, a step of 4 and 24 px), S4.6a's 1941
+  (38 px, 6 px). 1442 in S4.1 is the only one of size and is one keypoint at 3.3 cm.
+- **Gap by `grip_gap.py`** on the class: median -4.5 mm (skin touching), over 5 mm 6.5% (part A 7.0), from 20.5% in round 40.
+- **Not checked by me:** the two new chest frames (rotation 1, verse 2), the whip at 2018 (14 vertices up to 3.8 mm inside), the thumb's 60 in the passes, any video.

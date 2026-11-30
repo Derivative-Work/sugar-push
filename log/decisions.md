@@ -2895,3 +2895,12 @@ Production log 112.
   tucks; the palms touch. S3.2's fingers crossing near 1290 is a real fault: fixed if it's cheap.
 - **Part A2** (an hour): the seat at 12 mm, the thumb, S3.2's 1290 crossing, then the closes from the class solve with `blender/grip_mesh_check.py`.
   Part B follows if it passes. Accepted as in A: 210, the 217 pass (out of every frame), 86's overlap, the 40 elbow steps.
+
+## 128. 2026-11-30 — Round 41 part A2: accepted but for two things, a last short pass (agent, from production log 113; for M5)
+
+Production log 113.
+- **Accepted:** the seat at 12.5 mm (fingertips on fingertips; at the skin within 0-4 mm in the four held close-ups; a thin gap from one side in S3.2), the thumb at 45 relaxed and 60 at most from a free hand's
+  (question a: 36 pass frames at the 17 mm scale, but the skin-scale raised overlaps fell from 70 to 66), the two new 7 mm chest frames (2 and 3 frames), 1442's one keypoint in S4.1 unless it's cheap.
+- **Question b (the whip's contact on his index):** the whip hold's touch aims at his middle and ring fingers, as human interventions 41 says, where it can without a bigger gap.
+- **Question c (S3.2's crossing at 1290):** yes, 25 minutes. It's the insert of the hands and the signet ring, so it is seen.
+- **Then the grip is installed for the class** (part B follows): the crowd, the clones, solve D and the montage.
