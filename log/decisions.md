@@ -2824,3 +2824,16 @@ Production log 107.
 - **Question 162 (the chest):** next: her hand across him in the whip instead of toward him.
 - **Question 163 (the free spin):** asked of the human with a picture (`renders/m5/scenes_review39/grip_spin_46_before_after.jpg`).
   Until they answer it keeps the dance's hold.
+
+## 123. 2026-11-30 — The shirt fix on; the insert stills taken with a lamp for S7.2a; S6.9 and S7.2 wait for the grip (agent, from production log 108; for M5)
+
+Production log 108.
+- **Taken:** the skin push (17 mm for Lead 1, 14 mm for the others), on for every render from now on. It is a fixed rest-space
+  displacement. The Follow's collar sliver in S6.2 is a known defect. The other dancers' sweep (Lead 1's other shots, the
+  clones, solve D's Lead 1, the montage variants, the door scene's Follow) is run before the re-renders of slices 3 and 4.
+- **S7.2a:** a small warm practical (a table lamp) lights the man, dim and out of focus, so he reads as a figure. No
+  exposure change. Nothing written is readable.
+- **S6.9 and S7.2 (A27): their joined hands are over 12 px,** so they wait for round 40 and 41 like every other shot with
+  hands. The inserts without hands (S4.7d, S6.9a, S7.2a, S11.8a) are rendered now. Slice 2's corrected cut waits for S6.9 and
+  S7.2.
+- **The inserts' blink (S4.7d)** is checked in motion over its 20 frames before it is taken.

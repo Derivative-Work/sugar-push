@@ -1,0 +1,12 @@
+{
+ "_doc": "skin a bend would push through a garment is pushed in (blender/m5_animatic.py inset_skin; the wound guardrail). inset_mm: how far, at full weight; falloff_m: the distance from uncovered skin over which it fades to 0; ray_m: how near the cloth must be, outward, to count as covering. The old face-deletion list and the 5 mm offset try are scratch/m5_poke/skin_cover_v1.json.",
+ "enabled": true,
+ "inset_mm": 14.0,
+ "falloff_m": 0.04,
+ "ray_m": 0.08,
+ "keep_weight": 0.25,
+ "_enabled": "on (the coordinator's word, 2026-11-30): the push, a fixed rest-space displacement, so nothing pops; the Follow's collar speck in S6.2 is carried as a known defect",
+ "inset_mm_for": {
+  "lead1": 17.0
+ }
+}

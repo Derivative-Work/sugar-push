@@ -655,3 +655,33 @@ shifted (110.4 × 1.73). The camera doesn't move, so nothing hides or shows diff
 
 - **A34.** S4.7: 1.73× (every lash of either eye out), 1.70× (only eyes the lens can see), or neither, given frames
   2034–2037?
+
+## Skin through cloth: Lead 1's shirt (the wound guardrail)
+
+Agent draft, 2026-11-30, two hours (90 minutes, then one more). Tools and stills: `scratch/m5_poke/`, `review/m5_shirt_fix.jpg` (it predates the last setting; the final stills are `scratch/m5_poke/p6.jpg`). Nothing re-rendered at final quality, nothing committed. No file of another agent touched: the code is `inset_skin` in `blender/m5_animatic.py`, off until `config/m5_skin_cover.json` `enabled` is true.
+
+- **Cause.** MakeHuman's Delete masks leave hundreds of skin triangles under each garment. A bend pushes a few through the low-poly cloth. On Lead 1 they are a patch by the armhole seam, 4 to 8 mm out.
+- **The test** (`inset_sweep.py`): a class dancer's skin the garment covers at rest, 5 mm in from its edges, standing more than 1 mm outside the cloth, facing the camera and not behind another dancer, on pass 5's cameras, every third frame. Off and on are measured on the same frames. My first two versions of this test misjudged the armhole seams and the collar openings, and their numbers aren't used.
+- **The fix:** all of the skin is kept. Covered skin is pushed in 14 mm along its normal before the armature (a constant in rest space, so it can't pop), fading over 4 cm from uncovered skin, and never on skin weighted to the neck, head, hands or feet. The first tries (deleting faces, a 5 mm garment offset) each left part of Lead 1's patch or opened gaps at the collar, and were dropped.
+- **Lead 1, off then on (frames with a mark, largest px):** S6.9 14 of 14 sampled, 227 px, then none. S7.2 14 of 20, 408 px, then one frame (4108), 58 px, 2.7 mm out. At the earlier 12 mm setting its still showed a dim brown smear; I haven't rendered 4108 at the final setting. S6.8a 3 of 34, 42 px, then one frame, 8 px. The patch is gone from the proof stills of S6.9 3963 and S7.2 4124.
+- **The Follow:** S2.8 53 px, then none; S6.2 178 px, then one frame, 16 px (a small pale stripe at her collar); S2.1 76 px, then 25 px in one frame; S4.5 one frame. **Lead 5's shirt** (S6.2a 17 px) is clear.
+- **Unchanged by the push, and judged by eye as ordinary collars and necks, not wounds:** lead 2 in S4.7 and S4.7b (131 and 180 px), lead 3 in S2.5 (77 px) and S2.1 (22 px). These are skin at a collar, where the push must not act. They weren't checked frame by frame.
+- **Other dancers:** smaller hits fell or stayed; two rose by a px or two (follow 4 in S6.2, lead 6 in S6.2a). In the compared frames, outside the mark, 2 px of 518,400 changed at S6.9 3963, 49 at S7.2 4124, 134 at S6.2 3208 (a collar edge). The fast arm move S6.9 3949-3956 shows no popping.
+- **Not tested:** the clones of slices 3 and 4 (figs 36 and 25, solve D's Lead 1, the montage), the crowd, and the door scene's Follow: they aren't passed through the fix.
+
+## Pass 8 begun: the push switched on, the inserts' stills (decisions 121)
+
+Agent draft, 2026-11-30. Nothing committed; the manifest wasn't run.
+
+- **The push is on** (`config/m5_skin_cover.json` `enabled`). It is a fixed displacement of the skin in its rest pose, before the armature and the same over the whole range, so nothing pops. Lead 1's is 17 mm, the others' 14 mm (`inset_mm_for`); with 14 mm S7.2 4108 still showed a small red-brown mark, with 17 mm it doesn't. Single frames rendered at full quality on the delivered cameras: S7.2 4108 and 4124, S6.9 3963, S6.2 3208 (the Follow's collar speck, a few px at an opening, carried as a known defect): `review/m5_shirt_fix_final.jpg`. The deeper push was not swept over Lead 1's other shots. The clones, solve D's Lead 1, the montage and the door scene's Follow are still unswept.
+- **The camera snapshot is dropped:** the live plan (008e3c3) is read. `check` lists what is STALE (below).
+- **The four inserts' middle frames,** in scratch, on the live plan, class and clone floor 0.0 m from the rig: `review/m5_inserts_stills.jpg`.
+  - **S4.7d** (2036): the ballroom's camcorder, the red light on; dark for frames 2030–2032 and 2038–2040. Only the red light blinks (not the LCD, which is in the same group). The blink is keyed and has not been checked over the 20 frames.
+  - **S7.2a** (4124): staged on the plan's chair and table, focus at 1.3 m. The plan names fig 0 of figures_m5_crowd.blend; that library starts at 54 and fig 0 is in figures.blend. The figure is a posed local copy: the library's seated pose, seated at the plan's hip height, head bowed 25 degrees, both hands brought to the notebook by IK, a plain pale notebook and a pencil that moves about a centimetre at 2 Hz. **It is nearly black at the film's exposure,** since that corner of the 2026 hall has no light on it. Shown brightened ×4 beside.
+  - **S11.8a** (7057): seven plain folded notes at Lead 1's pocket; two stay in, five leave one by one from 7050, falling at 9.8 m/s² with 0.2 m/s outward, from the plan's pocket positions. Blank on all sides.
+  - **S6.9a** (3963): the tapes through the door ajar, as before.
+- **Not done yet:** the edit laying the inserts over their shots; slice 2's re-render; the cut S11.8 to S12.1; the sweeps.
+
+### Open
+
+- **A35. S7.2a is too dark to read as a man at 1×.** A small warm practical on that table (or opening the exposure for the one beat) would make him readable as an out-of-focus figure. As it is he reads as a shape.

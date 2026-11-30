@@ -547,6 +547,304 @@ def door_props(BR, fs, sub="door"):
     return out
 
 
+def inset_skin(who):
+    """The wound guardrail (Lead 1's shirt): skin that a bend pushes through a garment is pushed in instead, all of it kept. At
+    rest, each body vertex the garment covers (the cloth's outside within ray_m along the vertex's normal) is moved in along its
+    normal by inset_mm, falling smoothly to 0 within falloff_m of the skin that is uncovered at rest (neck, hands, ankles: what an
+    opening shows), so nothing opens and no silhouette at an opening moves. A Displace modifier before the armature, on a private
+    copy of the body's mesh: constant in rest space, so it can't pop. who: [(name, objects, rig)]. Returns {name: {...}}."""
+    from mathutils.bvhtree import BVHTree
+    from mathutils.kdtree import KDTree
+    cfgp = ROOT / "config" / "m5_skin_cover.json"
+    CF = json.loads(cfgp.read_text()) if cfgp.exists() else {}
+    if not (CF.get("enabled") or os.environ.get("M5_INSET")):
+        return {}                # (off until accepted; M5_INSET=1 for the tests)
+    FALL, RAY = CF["falloff_m"], CF["ray_m"]
+    out = {}
+    for name, objs, rig in who:
+        ms = [o for o in objs if o.type == "MESH" and not o.hide_render and len(o.data.polygons)]
+        if not ms:
+            continue
+        body = max(ms, key=lambda o: len(o.data.vertices))
+        gar = [o for o in ms if o is not body and ("suit" in o.name.lower() or "casual" in o.name.lower() or "shoe" in o.name.lower())]
+        if not gar:
+            continue
+        masks = [m for o in [body] + gar for m in o.modifiers if m.type == "MASK" and m.show_viewport]
+        for m in masks:
+            m.show_viewport = False
+        was, rig.data.pose_position = rig.data.pose_position, "REST"
+        bpy.context.view_layer.update()
+        dep = bpy.context.evaluated_depsgraph_get()
+
+        def world(o):
+            e = o.evaluated_get(dep)
+            me = e.to_mesh()
+            co = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", co)
+            nn = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("normal", nn)
+            mw = np.array(e.matrix_world)
+            e.to_mesh_clear()
+            n3 = nn.reshape(-1, 3) @ mw[:3, :3].T
+            return co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3], n3 / np.maximum(np.linalg.norm(n3, axis=1), 1e-9)[:, None]
+        B, N = world(body)
+        # the faces the body shows (its Delete masks read from the groups)
+        nv = len(body.data.vertices)
+        hid = np.zeros(nv, bool)
+        for md in body.modifiers:
+            if md.type == "MASK" and md.show_render:
+                g = body.vertex_groups.get(md.vertex_group)
+                if g is None:
+                    continue
+                w = np.array([next((ge.weight for ge in v.groups if ge.group == g.index), 0.0) for v in body.data.vertices])
+                hid |= (w > md.threshold) if md.invert_vertex_group else ~(w > md.threshold)
+        shown = np.zeros(nv, bool)
+        for pl in body.data.polygons:
+            vs = list(pl.vertices)
+            if not hid[vs].any():
+                shown[vs] = True
+        pts, tri, off = [], [], 0
+        for o in gar:
+            G, _ = world(o)
+            o.data.calc_loop_triangles()
+            T = np.array([lt.vertices for lt in o.data.loop_triangles], int)
+            pts.append(G)
+            tri.append(T + off)
+            off += len(G)
+        rig.data.pose_position = was
+        for m in masks:
+            m.show_viewport = True
+        tree = BVHTree.FromPolygons([tuple(x) for x in np.concatenate(pts)], [tuple(int(v) for v in t) for t in np.concatenate(tri)], epsilon=0.0)
+        cov = np.zeros(nv, bool)
+        for i in np.nonzero(shown)[0]:
+            h = tree.ray_cast(Vector(B[i] + N[i] * 0.0005), Vector(N[i]), RAY)
+            cov[i] = h[0] is not None and Vector(N[i]).dot(h[1]) > 0.2
+        unc = np.nonzero(shown & ~cov)[0]
+        kd = KDTree(max(1, len(unc)))
+        for i in unc:
+            kd.insert(Vector(B[i]), int(i))
+        kd.balance()
+        w = np.zeros(nv)
+        for i in np.nonzero(cov)[0]:
+            d = kd.find(Vector(B[i]))[2] if len(unc) else 9.0
+            u = min(1.0, max(0.0, d / FALL))
+            w[i] = u * u * (3 - 2 * u)
+        # (no push on skin weighted to the neck, head, hands and feet, fading over the weight: what the collar, cuffs and
+        # trouser hems open on must not move)
+        keep_ = {g.index for g in body.vertex_groups if any(k in g.name for k in ("Neck", "Head", "Hand", "Thumb", "Index", "Middle", "Ring", "Pinky", "Foot", "Toe"))}
+        for i in np.nonzero(w > 0)[0]:
+            bw = sum(ge.weight for ge in body.data.vertices[int(i)].groups if ge.group in keep_)
+            w[i] *= max(0.0, 1.0 - bw / CF.get("keep_weight", 0.25))
+        # smooth the weights over the surface so the edge of the push isn't a step
+        nb = [set() for _ in range(nv)]
+        for e in body.data.edges:
+            a_, b_ = e.vertices
+            nb[a_].add(b_)
+            nb[b_].add(a_)
+        for _ in range(3):
+            w2 = w.copy()
+            for i in np.nonzero(w > 0)[0]:
+                ns = [x for x in nb[i]]
+                if ns:
+                    w2[i] = 0.5 * w[i] + 0.5 * float(np.mean([w[x] for x in ns]))
+            w2[~cov] = 0.0
+            w = w2
+        body.data = body.data.copy()
+        vg = body.vertex_groups.new(name="m5_inset")
+        for i in np.nonzero(w > 0.001)[0]:
+            vg.add([int(i)], float(w[i]), "REPLACE")
+        md = body.modifiers.new("m5_inset", "DISPLACE")
+        D_ = CF.get("inset_mm_for", {}).get(name, CF["inset_mm"]) / 1000.0        # (Lead 1 deeper: his patch is at the shoulder)
+        md.direction, md.strength, md.mid_level, md.vertex_group = "NORMAL", -D_, 0.0, "m5_inset"
+        idx = list(body.modifiers).index(md)
+        body.modifiers.move(idx, 0)
+        out[name] = {"covered_verts": int(cov.sum()), "pushed_full": int((w > 0.99).sum()), "mean_w": round(float(w[cov].mean()), 3) if cov.any() else 0.0}
+    if out:
+        bpy.context.view_layer.update()
+    return out
+
+
+def stage_tally(sid, C, rows, BR, fl):
+    """S4.7d: the ballroom's camcorder's red light blinks twice in the beat (the cut list's undercurrent; decisions 120): dark for
+    3 frames, twice, at a fixed place in the insert. Only the red light, not the LCD (the kit's 'tally' group holds both)."""
+    f0 = rows[0][0]
+    off = [(4, 6), (12, 14)]
+    mats = [m for m in bpy.data.materials if m.name.endswith("tally_red") and m.use_nodes]
+    lamp = next((o for o in bpy.data.objects if o.type == "LIGHT" and "tally_glow" in o.name), None)
+    base = [(m, float(m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value)) for m in mats]
+    en = lamp.data.energy if lamp is not None else None
+    for (f, t, M, fr) in rows:
+        on = not any(a_ <= f - f0 <= b_ for a_, b_ in off)
+        for m, v in base:
+            sk = m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+            sk.default_value = v if on else 0.0
+            sk.keyframe_insert("default_value", frame=f)
+        if lamp is not None:
+            lamp.data.energy = en if on else 0.0
+            lamp.data.keyframe_insert("energy", frame=f)
+    return {"off_frames": [[f0 + a_, f0 + b_] for a_, b_ in off], "materials": [m.name for m in mats], "lamp": lamp.name if lamp else None}
+
+
+def stage_notebook_man(sid, C, rows, BR, fl):
+    """S7.2a: a man at the corner table writing in a notebook, out of focus (decisions 120, 121): fig 0 (figures.blend) in its
+    seated pose at the plan's chair, his head bowed, a pencil in his right hand moving 1-2 cm at about 2 Hz, an open notebook of
+    plain pale pages. Nothing on it can be read. The rig is unchanged; the figure is a posed local copy."""
+    import dance_body as DB
+    ST_ = json.loads((ROOT / "config" / "m5_cameras.json").read_text())["edit_inserts"][sid]["staging"]
+    seat = BR.SEATS[("W", 0, 1)]
+    loc, tbl = Vector(seat[0]), Vector((*seat[2], 0.0))
+    nm = "fig_00_seated_play"
+    lib = BR.K.load_people([nm])
+    src = lib[nm]
+    sc = bpy.context.scene
+    coll = bpy.data.collections.new("m5a_notebook_man")
+    sc.collection.children.link(coll)
+    c_, rig = DB.local_copy(src, "m5a_notebook_man_0", coll)
+    src_rig = next(o for o in src.objects if o.type == "ARMATURE")
+    act = src_rig.animation_data.action if src_rig.animation_data else None
+    if act is not None:
+        rig.animation_data_create()
+        rig.animation_data.action = act
+        sc.frame_set(sc.frame_current)
+        bpy.context.view_layer.update()
+        basis = {pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones}
+        rig.animation_data.action = None
+        for pb in rig.pose.bones:
+            pb.matrix_basis = basis[pb.name]
+    rz = BR.K.facing(tuple(loc), tuple(tbl[:2])) + math.pi
+    rig.matrix_world = Matrix.Translation(loc) @ Matrix.Rotation(rz, 4, "Z")
+    bpy.context.view_layer.update()
+    fwd = Vector((tbl.x - loc.x, tbl.y - loc.y, 0.0)).normalized()
+    hd = rig.pose.bones["mixamorig:Head"]
+    top0 = rig.matrix_world @ hd.tail
+    sign = None
+    for sgn in (1.0, -1.0):
+        for bn, share in (("mixamorig:Neck", 0.4), ("mixamorig:Head", 0.6)):
+            pb = rig.pose.bones[bn]
+            pb.rotation_mode = "QUATERNION"
+            pb.matrix_basis = basis_of(pb) @ Matrix.Rotation(math.radians(sgn * 25.0 * share), 4, "X")
+        bpy.context.view_layer.update()
+        moved = (rig.matrix_world @ rig.pose.bones["mixamorig:Head"].tail) - top0
+        if moved.dot(fwd) > 0 and moved.z < 0.001:
+            sign = sgn
+            break
+        for bn in ("mixamorig:Neck", "mixamorig:Head"):
+            pb = rig.pose.bones[bn]
+            pb.matrix_basis = BASIS0[pb.as_pointer()]
+    BASIS0.clear()
+    # seated at the plan's hip height (0.45 m over the perimeter step, z 0.18): the library's seated pose roots him at the floor of its own chair
+    hips = rig.matrix_world @ rig.pose.bones["mixamorig:Hips"].head
+    dz = (0.18 + 0.45) - hips.z
+    rig.matrix_world = Matrix.Translation((0, 0, dz)) @ rig.matrix_world
+    bpy.context.view_layer.update()
+    nb0 = Vector((-8.70, -8.14, 0.955))
+    side = Vector((-fwd.y, fwd.x, 0.0))          # his left
+    for nm_, sg, tgt in (("Left", 1.0, nb0 + side * 0.06 + Vector((0, 0, 0.03))), ("Right", -1.0, nb0 - side * 0.07 - fwd * 0.02 + Vector((0, 0, 0.045)))):
+        fa = rig.pose.bones[f"mixamorig:{nm_}ForeArm"]
+        sh = rig.matrix_world @ rig.pose.bones[f"mixamorig:{nm_}Arm"].head
+        e = bpy.data.objects.new(f"m5a_nb_{nm_}_ik", None)
+        e.location = tgt - fwd * 0.0
+        pole = bpy.data.objects.new(f"m5a_nb_{nm_}_pole", None)
+        pole.location = sh + side * (0.35 * sg) - fwd * 0.25 - Vector((0, 0, 0.35))
+        for o_ in (e, pole):
+            sc.collection.objects.link(o_)
+        ik = fa.constraints.new("IK")
+        ik.target, ik.pole_target, ik.pole_angle, ik.chain_count = e, pole, math.radians(-90.0), 2
+    bpy.context.view_layer.update()
+
+    def box(name, size, rgb, loc_, rot=0.0):
+        me = bpy.data.meshes.new(name)
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(name, me)
+        o.scale = size
+        o.location = loc_
+        o.rotation_euler = (0, 0, rot)
+        mt = bpy.data.materials.new(name)
+        mt.use_nodes = True
+        bs = mt.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Base Color"].default_value = (*rgb, 1.0)
+        bs.inputs["Roughness"].default_value = 0.85
+        me.materials.append(mt)
+        sc.collection.objects.link(o)
+        return o
+    nb = Vector((-8.70, -8.14, 0.955))
+    yaw = math.atan2(fwd.y, fwd.x) - math.pi / 2
+    box("m5a_notebook", (0.21, 0.15, 0.012), (0.83, 0.81, 0.75), tuple(nb), yaw)
+    box("m5a_notebook_gutter", (0.006, 0.146, 0.013), (0.55, 0.53, 0.48), tuple(nb + Vector((0, 0, 0.001))), yaw)
+    pen = box("m5a_pencil", (0.006, 0.006, 0.14), (0.20, 0.18, 0.16), tuple(nb + Vector((0.05, 0.02, 0.06))))
+    pen.rotation_euler = (0.6, 0.3, yaw)
+    for (f, t, M, fr_) in rows:
+        k = math.sin(2 * math.pi * 2.0 * (t - rows[0][1]) / 30.0)
+        pen.location = nb + Vector((0.05 + 0.008 * k, 0.02 + 0.008 * k, 0.06))
+        pen.keyframe_insert("location", frame=int(round(t)))
+    bpy.context.view_layer.update()
+    ends = {n_: [round(float(v), 3) for v in (rig.matrix_world @ rig.pose.bones[f"mixamorig:{n_}"].head)] for n_ in ("Head", "Hips", "LeftHand", "RightHand")}
+    return {"joints": ends, "hip_shift_m": round(float(dz), 3), "figure": nm, "chair": [round(v, 2) for v in loc], "head_bow_sign": sign, "note": "the plan's staging names fig 0 of figures_m5_crowd.blend; fig 0 is in figures.blend"}
+
+
+def stage_notes(sid, C, rows, BR, fl):
+    """S11.8a: folded notes spill from Lead 1's right trouser pocket (decisions 120, 121): 7 plain folded notes, 37 x 52 x 4 mm, off-white, blank.
+    Two stay in the pocket; five leave it one by one at 7050, 7053, 7056, 7059, 7062 and fall under gravity, 0.2 m/s outward. The pocket's
+    world place per frame is the plan's staging.json."""
+    S = json.loads((ROOT / "renders/m5/cameras/S11.8a/staging.json").read_text())
+    pk = {x["frame"]: Vector(x["pocket"]) for x in S["frames"]}
+    J = np.load(ROOT / "renders/m3/dance/final/joints.npz")
+    jf = [int(x) for x in J["frames"]]
+    sc = bpy.context.scene
+    rows_f = [r[0] for r in rows]
+
+    def outward(f):
+        hip = Vector(J["kp_lead1"][jf.index(f)][8].tolist())
+        v = pk[f] - hip
+        v.z = 0.0
+        return v.normalized()
+    mt = bpy.data.materials.new("m5a_note")
+    mt.use_nodes = True
+    bs = mt.node_tree.nodes["Principled BSDF"]
+    bs.inputs["Base Color"].default_value = (0.86, 0.84, 0.78, 1.0)
+    bs.inputs["Roughness"].default_value = 0.9
+    import bmesh
+    release = {0: 7050, 1: 7053, 2: 7056, 3: 7059, 4: 7062}
+    out = []
+    last = max(pk)
+    for k in range(7):
+        me = bpy.data.meshes.new(f"m5a_note_{k}")
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(mt)
+        o = bpy.data.objects.new(f"m5a_note_{k}", me)
+        o.scale = (0.037, 0.004, 0.052)
+        o.rotation_mode = "XYZ"
+        sc.collection.objects.link(o)
+        for f in rows_f:
+            P = pk[f] if f in pk else pk[last]
+            off = Vector((0.0, 0.0, 0.0))
+            rf = release.get(k)
+            if rf is None or f < rf:
+                o.location = P + Vector((0.0, 0.0, 0.02)) + Vector(((k - 3) * 0.006, 0.0, 0.0))
+                o.rotation_euler = (0.1 * (k - 3), 0.0, 0.15 * (k - 3))
+                o.hide_render = False
+            else:
+                tt = (f - rf) / 30.0
+                Pr = pk[rf] if rf in pk else P
+                o.location = Pr + outward(rf) * (0.2 * tt) + Vector((0.0, 0.0, 0.02 - 0.5 * 9.8 * tt * tt)) + Vector(((k - 3) * 0.006, 0.0, 0.0))
+                o.rotation_euler = (0.1 * (k - 3) + 4.0 * tt, 0.5 * tt, 0.15 * (k - 3))
+                o.hide_render = (0.5 * 9.8 * tt * tt) > 0.6
+            for path in ("location", "rotation_euler", "hide_render"):
+                o.keyframe_insert(path, frame=f)
+        out.append({"note": k, "release": release.get(k)})
+    return {"notes": len(out), "release": release, "pocket_from": "renders/m5/cameras/S11.8a/staging.json"}
+
+
+STAGED_INSERTS = {"S4.7d": stage_tally, "S7.2a": stage_notebook_man, "S11.8a": stage_notes}
+
+
 def stage_props(sid, PR, rows, BR, fl):
     """The picture's own staged props (config props), keyed on the scene's clock, with the hall's own setters:
     - exit_flicker (S6.7, "the exit sign, flickering"): the EXIT sign's level keyed every frame, full but for short dips
@@ -1301,6 +1599,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             coll.hide_render = True
             for o in coll.all_objects:
                 o.hide_render = True
+        # (skin through cloth: decisions 119's follow-up, the wound guardrail)
+        log["skin_inset"] = inset_skin([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
         # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
         jname = win if W["class"] is not None else "verse1"
         J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
@@ -1512,9 +1812,12 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     mc = C.get("main_couple") or ["follow3", "lead2"]
     focus_rig = None
     focus_bone = "mixamorig:Head"
-    if ":" in rule:
+    fixed_focus = float(rule.split(":", 1)[1]) if rule.startswith("fixed:") else None
+    if ":" in rule and fixed_focus is None:
         rule, bn_ = rule.split(":", 1)
         focus_bone = f"mixamorig:{bn_}"
+    elif fixed_focus is not None:
+        rule = "fixed"
     if rule in ("follow", "lead"):
         nm = mc[0] if rule == "follow" else mc[1]
         if SCENE_FL is not None and nm in SCENE_FL.dancers:
@@ -1527,7 +1830,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     if focus_rig is None:
         tg = (C.get("camera") or {}).get("target") or (C.get("stand_in_camera") or {}).get("target")
         aim = Vector(tg) if tg else None
-    log["focus"] = {"rule": rule, "rig": focus_rig.name if focus_rig else None, "aim": list(aim) if aim else None}
+    log["focus"] = {"rule": rule, "fixed_m": fixed_focus, "rig": focus_rig.name if focus_rig else None, "aim": list(aim) if aim else None}
     # ---- the slot line, in the scene (decisions 101)
     if sid in AN.get("slot_line", {}).get("shots", {}):
         log["slot_line"] = slot_line(sid, C, W, rows, cam, BR)
@@ -1541,6 +1844,9 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         PR_["banner"] = dict(BD["banner"], frames=[t_first - 3, t_first - 2])
     if PR_:
         log["props_staged"], UL = stage_props(sid, PR_, rows, BR, fl)
+    # ---- the over-inserts' own staging (decisions 121; the plan's edit_inserts.<shot>.staging)
+    if sid in STAGED_INSERTS:
+        log["insert_staging"] = STAGED_INSERTS[sid](sid, C, rows, BR, fl)
     # ---- the checks' scene facts
     figs_in = scene_figs()
     log["figures_in_scene"] = figs_in
@@ -1626,7 +1932,9 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         if UL is not None:
             UL.update(camo)
             bpy.context.view_layer.update()
-        if focus_rig is not None:
+        if fixed_focus is not None:
+            cd.dof.focus_distance = fixed_focus          # (a staged out-of-focus shot: S7.2a focuses on nothing in particular)
+        elif focus_rig is not None:
             hd = focus_rig.matrix_world @ focus_rig.pose.bones[focus_bone].head
             cd.dof.focus_distance = float((camo.matrix_world.translation - hd).length)
         elif aim is not None:

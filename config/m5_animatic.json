@@ -50,9 +50,13 @@
    "S3.2a": "lead",
    "S5.3": "follow:RightHand",
    "S5.4": "follow:RightHand",
-   "S5.5": "follow:RightHand"
+   "S5.5": "follow:RightHand",
+   "S4.7d": "target",
+   "S7.2a": "fixed:1.3",
+   "S11.8a": "target",
+   "S6.9a": "target"
   },
-  "_rules": "follow / lead: the head; follow:<Bone> a named bone (the door scene's inserts on her right hand: the hook, the coat, the handle); target: the camera's aim"
+  "_rules": "follow / lead: the head; follow:<Bone> a named bone (the door scene's inserts on her right hand: the hook, the coat, the handle); target: the camera's aim; fixed:<m> a constant distance (S7.2a: out of focus on purpose)"
  },
  "class_start_frame": 322,
  "_class_start_frame": "verse 1's first frame (beat 16), the rig's first frame before round 32's prelude; the prelude's class is its own solve now (spans.prelude), and a shot's class check starts at its solve's first frame",
@@ -867,11 +871,6 @@
    "_test": "the first test (the tube x3, an 80 W fill) left the shelves dim through the gap; x6 and 400 W read the label rows and the tapes but clipped the back wall white; the final takes x5 and 260 W"
   }
  },
- "cameras_snapshot": {
-  "dir": "scratch/m5_animatic/cameras_pass5",
-  "commit": "ff643d1",
-  "_doc": "the camera plan's fifth pass (ff643d1) copied whole into dir before slice 4: config/m5_cameras.json from the commit, and every renders/m5/cameras/<shot>/ camera.npz, hidden.json and framing.json checked against 388a6a9's manifest. The renderer and the driver read the plan and the camera files from here, so camera pass 6, running meanwhile, can't change a shot under a render. Each shot record keeps the plan's path and the hash it was rendered on; check compares it with the live plan's file (STALE)"
- },
  "banner_down": {
   "_doc": "decisions 110 (A24): the 'Sponsored' banner stays down from S7.1 to the end: every shot from S7.2's first frame has it fully unrolled, its word near the hem (the animatic's stand-in for the film's overlay label)",
   "from_frame": 4084,
@@ -886,5 +885,11 @@
     0.07
    ]
   }
+ },
+ "_cameras_snapshot_dropped": {
+  "dir": "scratch/m5_animatic/cameras_pass5",
+  "commit": "ff643d1",
+  "_doc": "the camera plan's fifth pass (ff643d1) copied whole into dir before slice 4: config/m5_cameras.json from the commit, and every renders/m5/cameras/<shot>/ camera.npz, hidden.json and framing.json checked against 388a6a9's manifest. The renderer and the driver read the plan and the camera files from here, so camera pass 6, running meanwhile, can't change a shot under a render. Each shot record keeps the plan's path and the hash it was rendered on; check compares it with the live plan's file (STALE)",
+  "_dropped": "decisions 121: pass 8's cameras are the live plan's (config/m5_cameras.json at 008e3c3); the snapshot in dir stays as it was"
  }
 }
