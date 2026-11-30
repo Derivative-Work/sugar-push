@@ -2964,3 +2964,14 @@ Production log 116, human interventions 35, 41 and 42.
 - **A39:** S12.1's opening stays with the camera plan. **A41:** the whispering leads' right arm goes to the rig's part D before any install (decisions 135), and `check` fails a shot whose built rig is over 0.5 cm from the joints.
 - **The phone** in S5.5 and S5.6: a phone's size, face down on her fingers, at least 3 cm from the cuff and the wrist in every frame, with a soft glow on the buzz (the cut list's "face-down in her other hand, buzzing").
 - **S5.7 and every class, crowd, clone and whisper shot** wait for the re-pin.
+
+## 137. 2026-11-30 — Round 41 part D not installed: in the whip's hold his right arm goes under her left arm (agent, from production log 118; for M5)
+
+Production log 118, human interventions 18, 35 and 46.
+- **Corrects 34 (question 82) and the review notes since round 23:** his arm doesn't run under hers in our whips. It runs over and through it, in every whip of round 40, the installed class and part D. I'm taking "under, hers resting on his" as how a closed hold is danced; the human has been told and can say otherwise.
+- **To build (part E, gated on chorus 1's tail first):** his arm under hers, the palm 8 to 11 cm left of her spine line at 104 to 111 cm, fingers no more than 30 degrees down, wrist bend 40 or less (45 in S2.5); her left arm on top, her hand resting on his upper arm or shoulder, not in front of a face; no arm through an arm as the hold forms and lets go.
+- **The joined hands still meet:** human interventions 46 frees the cup's direction in that hold (sideways opening inward to upright). His left hand moves up to her fingers, not hers down.
+- **Accepted:** `lean_shoulder` (the girdle by rotation only; the built rig 0.0 cm off the joints), `lean_ease` (D's one-frame elbow snaps 0 by the agent's count), D's head 0.69 cm from installed (up to 1.0).
+- **The limits for part E:** one-frame elbow steps no more than 8 in the class and none in the whips' shots, hand jumps no more than 3, shoulder-range frames no more than round 40's 125, hands over 1.3 m/s no more than 8, her arm folded under 25 degrees 0.
+- **S2.5's couple isn't moved.** **The crowd isn't solved** until part E's hold is taken. **The free spin** (132) becomes part F.
+- **New standing check:** `scripts/m5/whip_arms.py` on every rig round.
