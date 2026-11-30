@@ -23711,3 +23711,14 @@ Agent draft, 2026-11-30. Nothing committed, the manifest wasn't run, no slice re
   - **S11.8 to S12.1:** she is left of him on both sides of the cut. S12.1 opens on his back with her beside him.
 - **The manifest** was spliced from a hash of the animatic's folder, not from a full run; `scripts/manifest.sh` wasn't run.
 - **Questions A36, A37** (decisions 124).
+
+## 110. 2026-11-30 — M5: S12.1 tested on a searched arc, the arc rejected and pass 8's camera restored (built by subagents, reviewed by the agent; decisions 124, 125; Blender 5.2.5, Eevee)
+
+- **The search** (`log/drafts/m5_cameras9.md`, the C58 section): a moving arc, 81 of 81 frames clear of his back. The test by
+  the animatic (`review/m5_s12_1_test.jpg`) and its draft section in `log/drafts/m5_animatic3.md` are the record of what it
+  cost: his sleeve across her face at the start, her feet out of frame, her screen order flipped at the cut from S11.8, the
+  hall gone. Its recommendation was the old camera for the second half; decisions 125 keep the old camera throughout.
+- **Restored:** `config/m5_cameras.json` equals HEAD's. `renders/m5/cameras/S12.1/` is pass 8's but for `still.png`, whose hash
+  can't match (Blender writes the render's date into the PNG); its picture was compared with the review sheet's tile.
+- **Kept:** the unused `arc` camera kind in `scripts/m5/camera_plan.py` (13 lines).
+- **The fault found in passing:** her fingers inside his sleeve at 7079-7091, for round 41.

@@ -1235,6 +1235,19 @@ def camera_path(sid, spec, P, main, frames_rf, R):
             return np.repeat(M[None], n, 0), who
         sm = M4.smooth(pts[:, :2], FPS, spec.get("smooth_s", 1.5))
         return np.array([overhead_matrix([p[0], p[1], spec["z"]], spec.get("rot_z", 0.0)) for p in sm]), who
+    if kind == "arc":
+        # a slow arc round the couple (S12.1, decisions 124 A36): from az0 to az1 (degrees from +X, the couple's centre),
+        # eased, so the Follow isn't covered as she turns round him; the rest as orbit's track
+        pf = np.array([M4.pelvis(P[fol][k][None])[0] for k in range(n)])
+        pl = np.array([M4.pelvis(P[lead][k][None])[0] for k in range(n)])
+        tgt = M4.smooth(((pf + pl) / 2)[:, :2], FPS, spec.get("smooth_s", 1.2))
+        mats = []
+        for k in range(n):
+            t = k / max(n - 1, 1)
+            az = math.radians(spec["az0"] + (spec["az1"] - spec["az0"]) * t * t * (3 - 2 * t))
+            loc = np.array([tgt[k, 0] + spec["dist"] * math.cos(az), tgt[k, 1] + spec["dist"] * math.sin(az), spec["height"]])
+            mats.append(M4.look_at(loc, np.array([tgt[k, 0], tgt[k, 1], spec.get("aim_z", 1.15)])))
+        return np.array(mats), [fol, lead]
     if kind == "orbit":
         pts, who = track_points(spec, P, main, frames_rf, R)
         pf = np.array([M4.pelvis(P[fol][k][None])[0] for k in range(n)])
