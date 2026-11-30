@@ -61,3 +61,5 @@ scratch/
 
 # Regenerable binaries in archived takes (joints): in the manifest
 archive/**/*.npz
+# the whisper candidates' full contact sheets (27 MB; the key frames are in review/m5_whisper_key_frames.jpg)
+review/m5_whispers/

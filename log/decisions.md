@@ -2772,3 +2772,17 @@ Production log 104.
 - **C50:** S4.7a keeps the balcony side. The light is too small to see, so the animatic draws the camcorder's red dot, blinking
   twice, tracked on the camcorder in the picture (as REC is in S2.2).
 - **C51:** S5.3 is enough for the animatic.
+
+## 120. 2026-11-29 — The whispers' cameras taken, and a one-beat undercurrent insert over each doubtful middle (human, from human interventions 44; for M5)
+
+- **Cameras taken into the plan:** S4.7 B, S4.7b B, S6.9 A, S7.2 A and S11.8 A, from `scratch/m5_whisper_candidates/`.
+  - S7.2 A has no dark-skinned dancer behind (C47, decisions 119), only Lead 1, who is dark-skinned and in view throughout. Kept.
+- **Inserts, each one beat, over the middle frames the human saw as doubtful:**
+  - **S4.7** gets a camcorder insert, its red light blinking twice (the undercurrent's red light), over about 2033-2046.
+    It takes the next free letter (S4.7d).
+  - **S6.9's** S6.9a (the tapes) moves over about 3960-3972. Its position is set on a beat.
+  - **S7.2** gets a new insert, the man writing in a notebook out of focus at a corner table (its undercurrent).
+  - **S11.8** gets a new insert, the folded notes spilling from his pocket, all unopened (its undercurrent).
+  - The words keep running over the picture. S4.7b needs none.
+- **S4.7a:** the red light is carried by the S4.7d insert, so the drawn dot of decisions 119 C50 isn't needed there.
+- **Guardrails:** the notebook man is an ordinary adult figure, no writing readable. The notes' paper shows nothing readable.

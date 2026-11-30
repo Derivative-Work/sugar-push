@@ -640,3 +640,13 @@ Append-only. Every human action: when, what, and why.
     hook up into it from below.
   - Nobody grabs, and no finger through a finger, as before (the agent's reading of human interventions 41 for both).
 - **Done by the agent:** sent at once to rig round 39, decisions 118, and the dance standards memory corrected.
+
+## 44. 2026-11-29 — The whispers all read as whispers; the middle frames covered by the undercurrent inserts anyway
+
+- **Shown:** `review/m5_whisper_key_frames.jpg`, eight frames of each whisper's words on candidate cameras (S4.7 B, S4.7b B,
+  S6.9 A, S7.2 A, S11.8 A, brightened). The agent asked, for S4.7, S6.9, S7.2 and S11.8: whisper as is, cover the middle
+  frames with an undercurrent insert, or change the lean.
+- **Note** (verbatim): "they all read as whispers, but yes cover the middle frames with the undercurrent inserts anyway"
+- **Read as:** the cameras are accepted and the whispers stay as the rig has them. All four shots get a one-beat insert of
+  their own undercurrent over the middle frames. S4.7b needs none.
+- **Done by the agent:** decisions 120.

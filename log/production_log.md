@@ -23374,3 +23374,20 @@ pass 7's frames with his mouth more than one head radius from her ear):
   forces the steep angles. With it dropped, cameras at 25-35° leave his mouth outside her head's outline (13 cm) in all but
   0-7 words frames (at 35°: 0 in every shot; S4.7 7 at 25°).
 - **Questions** (decisions 119).
+
+## 105. 2026-11-29 — M5: the five whispers' words frames rendered on ten candidate cameras and shown to the human, who accepts the whispers and asks for the undercurrent inserts over the middle frames (built by a subagent, reviewed by the agent; decisions 119, 120; human interventions 44; Blender 5.2.5, Eevee)
+
+- **Done:** the camera agent made two candidate cameras a whisper (`scratch/m5_whisper_candidates/`,
+  `log/drafts/m5_cameras8.md`), and the animatic agent rendered every words frame of all ten at 960 × 540, on rig pin 3d23d4b
+  (0.0 m off the rig in all ten). The sheets are `review/m5_whispers/<shot>_<A|B>_{true,bright}.jpg` (kept out of git; the
+  key frames are in `review/m5_whisper_key_frames.jpg`).
+- **Looked at** (all the bright sheets but S4.7b_A, S6.9_B and S11.8_B):
+  - **S4.7b_B:** his face in profile beside her, leaning in. Her raised hand is in front of his face around 2213-2223.
+  - **S4.7_A and _B:** his head is over her hair about 2036-2046. **S6.9_A, S11.8_A:** his head is over hers about 3960-3972 and
+    7054-7066. **S7.2_A:** only at the end, about 4120 on. I can't settle those by number, so they went to the human.
+  - **S7.2_B** is darker and the couple smaller.
+- **Found by the animatic agent:** Lead 1's shirt lets skin through at the shoulder, visible in S6.9_A, S7.2_B and in
+  slice 2 as delivered (S6.9 3951, 3962 and 3975; S7.2 4113). It can read as a wound, which the guardrail rules out. It's
+  being fixed and the other leads' shirts are being swept.
+- **Slip, the agent's:** the renders were started in the same command as the exact hash check, which crashed on S7.2's
+  missing crowd hash; the check was finished afterwards and changed nothing.
