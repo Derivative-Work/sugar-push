@@ -693,3 +693,10 @@ Append-only. Every human action: when, what, and why.
   - The flat hands we have are kept only for couples with a significant height difference, and not for all of them.
   - The note speaks of leading the tuck. Through the turn itself it says nothing; the agent's default is that the hands tip over as they go above her head and her hand turns in his, since upright palms can't pivot as she goes round. Asked.
 - **Done by the agent:** decisions 147; every tuck measured; sent to the rig agent as part of round 42's class solve, with a gate on two tucks first.
+
+## 49. 2026-12-01 — The tuck's hands tip over as they go above her head
+
+- **Asked by the agent:** do the hands stay upright through the turn itself, or tip over as they go above her head?
+- **Note** (verbatim): "Correct: they do tip"
+- **Read as:** the agent's default in human interventions 48 and decisions 147 stands: upright in the lead, tipping over as they go above her head. The 20 cm height threshold wasn't mentioned and stays the agent's.
+- **Done by the agent:** decisions 147 marked answered; the rig agent told.
