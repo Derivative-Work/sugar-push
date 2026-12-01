@@ -2975,3 +2975,15 @@ Production log 118, human interventions 18, 35 and 46.
 - **The limits for part E:** one-frame elbow steps no more than 8 in the class and none in the whips' shots, hand jumps no more than 3, shoulder-range frames no more than round 40's 125, hands over 1.3 m/s no more than 8, her arm folded under 25 degrees 0.
 - **S2.5's couple isn't moved.** **The crowd isn't solved** until part E's hold is taken. **The free spin** (132) becomes part F.
 - **New standing check:** `scripts/m5/whip_arms.py` on every rig round.
+
+## 138. 2026-11-30 — Round 41 part E taken as the hold, not installed: the way in and out has two faults; part F (the free spin) planned, its gate next (agent, from production log 120; for M5)
+
+Production log 120, human interventions 18, 35, 45, 46; decisions 132, 137.
+- **The closed hold is accepted** (his arm under hers) on all 20 holds and D's two. Not installed until its approach is fixed.
+- **To fix before the final solve:** his right hand's fingers eased in and out (one-frame snaps now 42, to be 0); her left arm keeps its bent shape until count 1.8 and lands on his arm from above at 2.8 to 3.0, never a straight arm reaching, about 1 m/s; every span from one config.
+- **Accepted limits:** hands over 1.3 m/s 10 (my limit was 8; all 1.31 to 1.35); forming gaps of 4.4 and 4.7 cm; 136 cm for her elbow at 1477; thumbs 29 to 36 mm in folds of follow5's loose shirt; his palm on follow3's hair; the hold's bend to 50 (S2.5 54). S6.9's 4.5 at 3951 and D's 3.7 at 7024 to 7031 only if quick.
+- **Corrects my gate 2:** I accepted the tail having looked at the holds only. Both faults were in it.
+- **New standing checks:** `scripts/m5/kinks.py` on every rig round, and an arm's change is looked at from two counts before it to two counts after.
+- **The free spin:** nine of the class's 27 non-main tuck turns as listed in the log, plus beat 46's; released at chest height; the take at 5.5 to 6.4; in a tuck only the free arm styles; follow1 styles at 60 as well; a third of the crowd's 92, seeded, none within 2 m of a planned camera. Two tuck free spins and a styled lead are looked at before anything else is solved.
+- **Order:** the gate (tail and three windows), then the class, D, the clone floor and the crowd once, from one frozen copy; then the install.
+

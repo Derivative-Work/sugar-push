@@ -373,6 +373,10 @@ class Body:
                     # its range to the other in a frame, and the wrist with it (round 12: his hand coming onto her
                     # back, 3 to 5 cm jumps)
                     dt_ = (tgt - prev + 180.0) % 360.0 - 180.0
+                    if side in getattr(self, "twist_wrap", ()) and abs(prev + dt_) > tmax:
+                        # (round 41f, twist_wrap: where the nearer way round ends past the forearm's range, the other way: it stayed
+                        # at the end of the range with the hand backwards, his palm's back on her)
+                        dt_ = (tgt + 180.0) % 360.0 - 180.0 - prev
                     tgt = prev + max(-TWIST_STEP, min(TWIST_STEP, dt_))
                 new = max(-tmax, min(tmax, tgt))
                 if not hasattr(self, "twist_now"):

@@ -289,6 +289,28 @@ def _ramp_w(b, a0, a1, z0, z1):
     return 1.0 - smooth01((b - z0) / (z1 - z0))
 
 
+def _chest_frame(fd):
+    """Her chest's own level frame (round 41e): the middle of her Spine1's head, left (from her right shoulder blade's root to
+    her left, level) and ahead."""
+    l_ = fd.body.head("LeftShoulder") - fd.body.head("RightShoulder")
+    l_ = Vector((l_.x, l_.y, 0.0))
+    l_ = l_.normalized() if l_.length > 1e-5 else Vector(fd.state["l"])
+    return fd.body.head("Spine1"), l_, l_.cross(Vector((0.0, 0.0, 1.0)))
+
+
+def _under_place(fd, k, UN, arm, tall=None):
+    """A place in her chest frame, in the under-arm hold's config (left, ahead, up from her Spine1; metres on a 0.571 arm,
+    the level part scaled by the arm's length)."""
+    o_, l_, f_ = _chest_frame(fd)
+    q_ = UN[k]
+    sc_ = arm / 0.571
+    if tall is not None and UN.get(k + "_tall"):
+        # (over a taller lead's higher arm, crossed further out: added by his arm's length over 0.571)
+        tt_ = max(0.0, tall / 0.571 - 1.0) / 0.1
+        q_ = [a + b * tt_ for a, b in zip(q_, UN[k + "_tall"])]
+    return o_ + l_ * (q_[0] * sc_) + f_ * (q_[1] * sc_) + Vector((0.0, 0.0, q_[2]))
+
+
 def _keep_arms(ld):
     """Each arm as the frame has it, for _arm_back: the hand's matrix, the wrist, the elbow, the upper arm's and the
     forearm's matrices, and the wrist's angles as the dance had them (before any of this frame's leaning or stepping)."""
@@ -622,6 +644,22 @@ def _lean_to_ear(ld, fd, E, w, out_phase=False, b=None):
                     _shk_set(B, s, M_)
         for s in shk:
             _shk_settle(B, s)
+            if GRIP is not None and GRIP.get("lean_clav_deg"):
+                # (round 41f: his shoulder blade as the dance had it, riding the leaned chest, then turned by rotation alone, at most
+                # lean_clav_deg, so that his shoulder joint stays as near where it was as the collarbone lets it)
+                b_ = DB.bn(f"{s}Shoulder")
+                m_ = saved[b_].copy()
+                m_.translation = (0.0, 0.0, 0.0)
+                B.basis[b_] = m_
+                B._dirty(b_)
+                r_, a_ = B.head(f"{s}Shoulder"), B.head(f"{s}Arm")
+                q_ = (a_ - r_).rotation_difference(s0_[s] - r_)
+                if q_.angle > 1e-5:
+                    B.turn(f"{s}Shoulder", Quaternion(q_.axis, min(q_.angle, math.radians(GRIP["lean_clav_deg"]))))
+                m_ = B.basis[b_].copy()
+                m_.translation = (0.0, 0.0, 0.0)
+                B.basis[b_] = m_
+                B._dirty(b_)
             if GRIP is not None and GRIP.get("lean_shoulder"):
                 # (the elbow's place before the lean moved as his shoulder did, so the elbow's plane about the new shoulder to
                 # hand line goes on smoothly: the old place, 9 to 17 cm behind the new shoulder, turned it over in a frame)
@@ -806,6 +844,40 @@ if GRIP is not None and GRIP.get("swivel_to_dance"):
 _FING = ("Index", "Middle", "Ring", "Pinky")
 
 
+def DB_clamp(x, a, b):
+    """x softly between a and b (a smooth min and max, 2 cm wide)."""
+    h_ = 0.02
+    x = a + h_ * math.log1p(math.exp(max(-50.0, min(50.0, (x - a) / h_))))
+    return b - h_ * math.log1p(math.exp(max(-50.0, min(50.0, (b - x) / h_))))
+
+
+class _FsCurve:
+    """A link's weight (up None) with the free spin's windows taken out, or its raise replaced inside them (round 41, part F)."""
+
+    def __init__(self, base, iv, up):
+        self._b, self._iv, self._up = base, iv, up
+
+    def sample(self, ts, deriv=False):
+        ts = np.asarray(ts, float)
+        v = np.array(self._b.sample(ts), float)
+        sm = lambda x: np.array([DS.smoother(float(q)) for q in np.clip(x, 0.0, 1.0)])
+        for iv in self._iv:
+            if self._up is None:
+                a, b, c, d = iv
+                v[:, 0] *= 1.0 - sm((ts - a) / (b - a)) * (1.0 - sm((ts - c) / (d - c)))
+            else:
+                t0, t1, a, b, c, d = iv
+                in_ = (ts >= t0) & (ts <= t1)
+                v[in_, 0] = (self._up * sm((ts - a) / (b - a)) * (1.0 - sm((ts - c) / (d - c))))[in_]
+        return (v, np.gradient(v, axis=0)) if deriv else v
+
+    def __call__(self, t):
+        return self.sample(np.array([float(t)]))[0]
+
+    def __getattr__(self, k):
+        return getattr(self._b, k)
+
+
 def _set_fingers(d, side, spec, w, base):
     """A hand's fingers toward spec (absolute flexion per joint, degrees) from the rig's static curl base (fingers, thumb),
     by w; the thumb's base turned about its own X by spec thumb1_x."""
@@ -815,6 +887,15 @@ def _set_fingers(d, side, spec, w, base):
             B.flex(side, f, k, w * (spec[f][k - 1] - base[0]))
     for k in (2, 3):
         B.flex(side, "Thumb", k, w * (spec["Thumb"][k - 1] - (base[1] or 0.0)))
+    for f_, deg_ in (spec.get("spread") or {}).items():
+        # (the fingers' own spread at the knuckles, toward the middle one: about their X; round 41g)
+        b_ = DB.bn(f"{side}Hand{f_}1")
+        B.basis[b_] = B.basis[b_] @ Matrix.Rotation(math.radians(w * deg_), 4, "X")
+        B._dirty(b_)
+    for ax_, deg_ in spec.get("thumb1", []):
+        b_ = DB.bn(f"{side}HandThumb1")
+        B.basis[b_] = B.basis[b_] @ Matrix.Rotation(math.radians(w * deg_), 4, ax_)
+        B._dirty(b_)
     tx = spec.get("thumb1_x", 0.0)
     if tx:
         b_ = DB.bn(f"{side}HandThumb1")
@@ -1727,6 +1808,8 @@ def arms_apply(fl, t):
         if e_ is None or nm not in fl.dancers:
             continue
         d = fl.dancers[nm]
+        if d.state.get(f"pole_own_{s_}") == t:
+            continue        # (round 41e: an arm the whip's hold has its own elbow place for)
         kp_ = _keep_arms(d)[s_]
         _arm_back(d.body, s_, (kp_[0], kp_[1], Vector(tuple(e_)), kp_[3], kp_[4]), False, 0.0)
 
@@ -1753,6 +1836,94 @@ def wrist_last(fl, t):
             if os.environ.get("GRIP_DEBUG") in ("4", "6") and getattr(fl, "_grip_plan", None) is not None:
                 print(f"WRISTLAST {nm}:{s_} f {int(round(t * fl.fps))} b {fl.grid.beat_at(t):.2f} flex {fa_:.1f} dev {da_:.1f} allowed {al_:.0f} arms {getattr(fl, '_arms_plan', None) is not None}", flush=True)
             _arm_back(B, s_, (kp_[0], kp_[1], kp_[2], kp_[3], kp_[4], (0.0, 0.0, 0.0)), False, al_, turn_at_wrist=True)
+
+
+def back_fingers(fl, t):
+    """Round 41g: his fingers laid on her back in the whip's closed hold: each one's knuckle straightened or bent, by the hold's weight and
+    a few degrees a frame, until its nearest joint or tip is a finger's thickness off her clothes (by rays straight ahead in her chest's
+    frame); the hand itself isn't moved."""
+    BH_ = GRIP["cup"]["back_hand"]
+    FF_ = BH_["finger_fit"]          # {"off_m": a finger's bone off the cloth, "ext": most straightened, "flex": most bent (deg), "step": a frame}
+    st = fl.__dict__.setdefault("_bfing", {})
+    for (ln, fn), curve in fl._whip_pairs.items():
+        w = DS.smoother(min(1.0, fl._pose_w(curve, t, half=0.45) / 0.9))
+        if w <= 0.02 or ln not in fl.dancers or fn not in fl.dancers:
+            for f_ in _FING:
+                st.pop((ln, f_), None)
+            continue
+        ld, fd = fl.dancers[ln], fl.dancers[fn]
+        B = ld.body
+        trees = fl._mesh_trees(fd, t)
+        if not trees:
+            continue
+        f9 = _chest_frame(fd)[2]
+
+        def clear(f_):
+            best = None
+            for p_ in (B.head(f"RightHand{f_}2"), B.head(f"RightHand{f_}3"), B.tail(f"RightHand{f_}3")):
+                hit = None
+                for bv, _mw, _mi in trees:
+                    h_ = bv.ray_cast(p_ - f9 * 0.4, f9, 0.8)
+                    if h_[0] is not None and (hit is None or h_[3] < hit[0]):
+                        hit = (h_[3], h_[1])
+                if hit is not None:
+                    c_ = (hit[0] - 0.4) * max(0.35, abs(hit[1].dot(f9)))
+                    best = c_ if best is None else min(best, c_)
+            return best
+        for f_ in _FING:
+            b1 = DB.bn(f"RightHand{f_}1")
+            base = B.basis[b1].copy()
+            pv = st.get((ln, f_))
+            d0 = pv[1] if pv is not None and 0.0 < t - pv[0] <= 0.05 else 0.0
+            d_ = d0
+            for _ in range(5):
+                B.basis[b1] = base @ DB.flex_matrix("Right", f_, d_ * w)
+                B._dirty(b1)
+                c_ = clear(f_)
+                if c_ is None or abs(c_ - FF_["off_m"]) < 0.001:
+                    break
+                d_ = max(-FF_["ext"], min(FF_["flex"], d_ + (c_ - FF_["off_m"]) / 0.065 * 57.3 * 0.8))
+            d_ = d0 + max(-FF_["step"], min(FF_["step"], d_ - d0))
+            B.basis[b1] = base @ DB.flex_matrix("Right", f_, d_ * w)
+            B._dirty(b1)
+            st[(ln, f_)] = (t, d_)
+
+
+def cup_meet(fl, t):
+    """Round 41e: in the whip's closed hold his left hand comes up to her fingers (the joined hands' own meeting, her hand left where the
+    arm wants it): moved, never turned, by the vector from the nearest of his fingers to her middle or ring finger, less the skin's
+    distance, low-passed; by the hold's weight; the hand's own speed kept."""
+    C_ = GRIP["cup"]["meet"]
+    st = fl.__dict__.setdefault("_cup_meet", {})
+    for (ln, fn), curve in (fl._whip_pairs or {}).items():
+        w = DS.smoother(min(1.0, fl._pose_w(curve, t, half=0.4) / 0.6))
+        key = (ln, fn)
+        if w <= 1e-3 or ln not in fl.dancers or fn not in fl.dancers:
+            st.pop(key, None)
+            continue
+        B, Bf = fl.dancers[ln].body, fl.dancers[fn].body
+        hers = [(a, b) for f_ in ("Middle", "Ring") for _k, _g, a, b in _segs(Bf, "Right", (f_,))]
+        his = [(a, b) for f_ in _FING for _k, _g, a, b in _segs(B, "Left", (f_,))]
+        best = None
+        for a0, a1 in his:
+            for b0, b1 in hers:
+                d_, pa, pb = DB.seg_closest(np.array(a0), np.array(a1), np.array(b0), np.array(b1))
+                if best is None or d_ < best[0]:
+                    best = (d_, pa, pb)
+        s_ = Vector((0.0, 0.0, 0.0))
+        if best is not None and best[0] < C_["far_m"]:
+            over = best[0] - C_["skin_m"]
+            v_ = Vector(tuple(best[2])) - Vector(tuple(best[1]))
+            if abs(over) > 1e-5 and v_.length > 1e-6:
+                s_ = v_.normalized() * min(max(over, -C_["back_m"]), C_["most_m"])
+        pv = st.get(key)
+        if pv is not None and 0.0 < t - pv[0] <= 0.05:
+            s_ = pv[1].lerp(s_, 1.0 - math.exp(-(t - pv[0]) / C_["tau"]))
+        st[key] = (t, s_.copy())
+        m_ = s_ * w
+        if m_.length > 2e-4:
+            kp_ = _keep_arms(fl.dancers[ln])["Left"]
+            _arm_back(B, "Left", (kp_[0], kp_[1] + m_, kp_[2] + m_ * 0.5, kp_[3], kp_[4], kp_[5]), False, 0.0)
 
 
 def elbow_rate(fl, t, state="_elbow_prev", only=None, sides=("Left", "Right"), force=False, step=None):
@@ -2066,6 +2237,16 @@ def grip_hands(fl, t, conn):
     for (ln, ls, fn, fs) in jw:
         ga2_[(ln, ls)] = t
         ga2_[(fn, fs)] = t
+    for E in fl._fs:
+        # (round 41, part F: the inviting hand has the cup's shape before her hand is in it)
+        if E["lead"] in D and E["t"][0] < t < E["t"][1]:
+            c_ = fl.grid.beat_at(t - E["off"]) - E["b0"] + 1.0
+            wi_ = DS.smoother((c_ - E["rel"][0]) / 0.5) * (1.0 - DS.smoother((c_ - E["take"][1] - 0.7) / 0.6))
+            wl_ = max([v_ for k_, v_ in jw.items() if k_[0] == E["lead"] and k_[1] == "Left"] or [0.0])
+            wt_ = max([v_[0] for k_, v_ in tkw_.items() if k_[0] == E["lead"] and k_[1] == "Left"] or [0.0])
+            ex_ = max(0.0, wi_ - max(wl_, wt_))
+            if ex_ > 1e-3:
+                _set_fingers(D[E["lead"]], "Left", GRIP["lead"], ex_, fl.cfg["body"]["curl_lead_conn"])
     for (ln, ls, fn, fs), w in sorted(jw.items(), key=lambda kv: -kv[1]):
         ld, fd = D[ln], D[fn]
         B, Bf = ld.body, fd.body
@@ -3340,6 +3521,8 @@ class Dancer:
         # round 13). Round 9 turned the elbow away from the head frame by frame; as the shoulder-to-wrist line swept
         # across her head, "away" changed sides in one frame and her elbow crossed her head with it, up to 36 cm
         fk = None if t is None else int(round(t * self.fps_))
+        if t is not None and self.state.get(f"pole_own_{side}") == t:
+            return r        # (round 41e: the hold's own elbow places: no planned swivel, no turn off her own head)
         if self.swv_mode == "flag":
             if fk is not None:
                 self.swv_flag[side][fk] = self._swivel_flag(side, W, pole)
@@ -3698,6 +3881,116 @@ class Floor:
         self._hold_pq = {}       # the point on his arm it rests on (t, point)
         for d in self.dancers.values():
             d.plan = self.plan
+        self._fs = self._free_spins()
+
+    _fs = ()        # (the free spins; a floor that doesn't plan any, the clones', has none)
+
+    def _free_spins(self):
+        """The free spins (round 41, part F; decisions 132): every SPIN, and the tuck turns the config names ("free_spin":
+        {"tucks": [[lead, follow, beat], ...]}), as events. A named tuck's hands are let go and taken again in the posing only
+        (the link's weight and raise seen by the hands): the plan, the steps, the counts, the feet and her spin don't change."""
+        FS = (GRIP or {}).get("free_spin")
+        out = []
+        if not FS:
+            return out
+        P = self.plan
+        for fn_, tr in P.tracks.items():
+            if tr.role != "follow":
+                continue
+            for b0_, nm_, _n in tr.patterns:
+                tm_ = P.T(b0_ + 2.0)
+                ln_ = next((p_[2] for p_ in getattr(tr, "partners", []) if p_[0] - 0.1 <= tm_ <= p_[1] + 0.1), None)
+                tuck_ = nm_ == "TUCK" and [ln_, fn_, int(round(b0_))] in [list(x) for x in FS.get("tucks", [])]
+                if ln_ is None or not (nm_ == "SPIN" or tuck_):
+                    continue
+                off_ = P.tracks[ln_].style["offset"]
+                rel_, tak_ = ((4.1, 4.6), (6.3, 7.3)) if nm_ == "SPIN" else (tuple(FS.get("tuck_release", (4.0, 4.5))), tuple(FS.get("tuck_take", (5.5, 6.4))))
+                E = {"lead": ln_, "follow": fn_, "b0": b0_, "kind": nm_, "off": off_, "rel": rel_, "take": tak_,
+                     "T": (lambda c_, b_=b0_, o_=off_: P.T(b_ + c_ - 1.0) + o_)}
+                E["t"] = (E["T"](0.5), E["T"](tak_[1] + 2.0))
+                out.append(E)
+        for L in P.links:
+            ev_ = [E for E in out if E["kind"] == "TUCK" and L.kind == "hand" and L.lside == "Left" and (L.lead, L.follow) == (E["lead"], E["follow"])]
+            if ev_:
+                up_ = float(FS.get("raise", 0.55))
+                L.w = _FsCurve(L.w, [(E["T"](E["rel"][0]), E["T"](E["rel"][1]), E["T"](E["take"][0]), E["T"](E["take"][1])) for E in ev_], None)
+                L.r = _FsCurve(L.r, [(E["T"](1.0), E["T"](6.9), E["T"](1.1), E["T"](2.95), E["T"](4.2), E["T"](5.4)) for E in ev_], up_)
+        return out
+
+    def _free_spin_arm(self, d, name, s, t, tgt):
+        """A free arm through a free spin (human interventions 45): his left hand at the open position's place, the cup sideways,
+        from just after he lets go until she takes it; her hands in, or one arm styled, and back; the taking hands never styled."""
+        FS = GRIP["free_spin"]
+        for E in self._fs:
+            if name not in (E["lead"], E["follow"]) or not (E["t"][0] < t < E["t"][1]):
+                continue
+            on_ = E["follow"] if name == E["lead"] else E["lead"]
+            if on_ not in self.dancers or d.role not in ("lead", "follow"):
+                return tgt
+            c = self.grid.beat_at(t - E["off"]) - E["b0"] + 1.0
+            o = self.dancers[on_]
+            k_ = lambda a, b: DS.smoother((c - a) / (b - a))
+            f, l = d.state["f"], d.state["l"]
+            Ph, sg = d.state["pel"], 1.0 if s == "Left" else -1.0
+            S = d.body.head(f"{s}Arm")
+            am_ = d.dims["arm"] / 0.571
+            fP, fy, fn, fpole = tgt
+            mix = lambda A, B, e: (A[0].lerp(B[0], e), A[1].lerp(B[1], e).normalized(), A[2].lerp(B[2], e).normalized(), A[3].lerp(B[3], e))
+            sty_ = {(x[0], x[1], x[2]): x[3] for x in FS.get("style", [])}.get((E["lead"], E["follow"], int(round(E["b0"]))), {}).get(d.role)
+            if name == E["lead"] and s == "Left":
+                dh = o.state["pel"] - Ph
+                dh = Vector((dh.x, dh.y, 0.0))
+                dist = dh.length
+                dh = dh.normalized() if dist > 1e-4 else f.copy()
+                IV = FS.get("invite", {})
+                ah_ = DB_clamp(dist - IV.get("off_her", 0.38), IV.get("near", 0.28), IV.get("far", 0.50))
+                ah_ = self._ease_scalar((name, "fsinv"), t, ah_, 0.15)
+                hd_ = f.lerp(dh, 0.5).normalized()
+                P = Ph + l * (IV.get("left", 0.20) * am_) + hd_ * ah_ + Z * IV.get("up", 0.15)
+                CU_ = GRIP["cup"]
+                y = (hd_ + Z * CU_.get("fingers_up", 0.0)).normalized()
+                n_ = -l + Z * CU_.get("lead_palm_up", 0.0)
+                n = (n_ - y * n_.dot(y)).normalized()
+                pole = S + l * 0.10 - Z * 0.45 - f * 0.08
+                e_ = k_(E["rel"][0] - 0.7, E["rel"][0] - 0.2) * (1.0 - k_(E["take"][1] + 0.2, E["take"][1] + 0.8))
+                return mix(tgt, (P, y, n, pole), e_)
+            if name == E["follow"]:
+                CP = FS.get("compact", {})
+                P = Ph + l * (sg * CP.get("side", 0.10)) + f * CP.get("ahead", 0.21) + Z * CP.get("up", 0.13)
+                y = (f * 0.8 - l * sg * 0.45 + Z * 0.15).normalized()
+                n = (-Z * 0.6 - l * sg * 0.7)
+                n = (n - y * n.dot(y)).normalized()
+                pole = S + l * sg * 0.10 - Z * 0.45 - f * 0.05
+                # (her left arm comes in from the wind-up's sweep, over longer than her hand comes off his)
+                a_ = (E["rel"][0] - 1.9, E["rel"][0] + 0.1) if s == "Left" else (E["rel"][0] - 0.7, E["rel"][0] - 0.2)
+                e_ = k_(*a_) * (1.0 - k_(E["take"][1] + 0.1, E["take"][1] + 0.9))
+                tgt = mix(tgt, (P, y, n, pole), e_)
+                if sty_ and s == "Left":
+                    SY = FS.get("styles", {}).get(sty_)
+                    if SY:
+                        return self._fs_style(mix, tgt, SY, S, f, l, sg, k_, E)
+                return tgt
+            if name == E["lead"] and s == "Right" and sty_:
+                SY = FS.get("styles", {}).get(sty_)
+                if SY:
+                    return self._fs_style(mix, tgt, SY, S, f, l, sg, k_, E)
+            return tgt
+        return tgt
+
+    @staticmethod
+    def _fs_style(mix, tgt, SY, S, f, l, sg, k_, E):
+        """One arm's styling inside the free window, up and back half a beat before the take: SY p (side, ahead, up from the
+        shoulder, m), elbow (same), in (beats up), from (beats after the release)."""
+        a_ = E["rel"][1] + SY.get("from", -0.3)
+        z_ = E["take"][0] - 0.5
+        m_ = 0.5 * (a_ + z_)
+        e_ = k_(a_, m_) * (1.0 - k_(m_, z_)) if SY.get("hold") is None else k_(a_, a_ + SY["in"]) * (1.0 - k_(z_ - SY["in"], z_))
+        P = S + l * (sg * SY["p"][0]) + f * SY["p"][1] + Z * SY["p"][2]
+        y = Vector(l * (sg * SY["y"][0]) + f * SY["y"][1] + Z * SY["y"][2]).normalized()
+        n = Vector(l * (sg * SY["n"][0]) + f * SY["n"][1] + Z * SY["n"][2])
+        n = (n - y * n.dot(y)).normalized()
+        pole = S + l * (sg * SY["elbow"][0]) + f * SY["elbow"][1] + Z * SY["elbow"][2]
+        return mix(tgt, (P, y, n, pole), e_)
 
     def label(self, name):
         cast = self.cfg["cast"]
@@ -3750,6 +4043,11 @@ class Floor:
             else:
                 arms_apply(self, t)
                 wrist_last(self, t)
+        if GRIP is not None and (GRIP.get("cup") or {}).get("meet") and self._whip_pairs and getattr(self, "_mesh_hold", False):
+            cup_meet(self, t)
+        BF_ = ((GRIP or {}).get("cup") or {}).get("back_hand") or {}
+        if BF_.get("under") and BF_.get("finger_fit") and self._whip_pairs and getattr(self, "_mesh_hold", False):
+            back_fingers(self, t)
         if GRIP is not None and GRIP.get("back_elbow_step_m") and self._whip_pairs:
             # (round 41d: in the whip's closed hold his right elbow and her left one turn round the shoulder-to-hand line no
             # more than this a frame: they stepped 3 to 8 cm as the hold formed and let go)
@@ -3906,15 +4204,55 @@ class Floor:
                     # it, about her Spine1's height, as near her spine as his arm lets a flat palm be)
                     a1_ = fd.body.head("Spine1")
                     Pl = a1_ - ff * BH_["behind_m"] + fl * BH_["across_m"] + Z * BH_["up_m"]
+                    if BH_.get("under"):
+                        ld.state["hold_under"] = (t, w)
+                        o9_, l9_, f9_ = _chest_frame(fd)
+                        Pl = o9_ - f9_ * BH_["behind_m"] + l9_ * BH_["across_m"] + Z * BH_["up_m"]
                     if BH_.get("reach_out"):
                         # (nearer her side where his arm is short of it, so the straight arm stays off her; by the share of his
                         # arm the place is at, reach_out [from, to, most added])
                         dsr_ = (Pl - ld.body.head("RightArm")).length / ld.dims["arm"]
                         ro9_ = BH_["reach_out"]
                         Pl = Pl + fl * (ro9_[2] * DS.smoother((dsr_ - ro9_[0]) / (ro9_[1] - ro9_[0])))
+                if BH_ and BH_.get("under") and BH_.get("place_dx"):
+                    # (a couple that far apart: the palm further round to her left, forming included; by whip: lead, follow, beat, m)
+                    bpl_ = self.grid.beat_at(t)
+                    for lx_, fx_, b0x_, dx_ in BH_["place_dx"]:
+                        if L.lead == lx_ and L.follow == fx_ and b0x_ - 2.0 <= bpl_ <= b0x_ + 8.0:
+                            Pl = Pl + _chest_frame(fd)[1] * dx_
+                if BH_ and BH_.get("under") and BH_.get("far_x") and not any(
+                        x_[0] == L.lead and x_[1] == L.follow and x_[2] - 2.0 <= self.grid.beat_at(t) <= x_[2] + 8.0 for x_ in BH_.get("place_dx") or ()):
+                    # (while his arm is that near straight, the hold still forming, the palm further round to her left, sliding in as
+                    # they close; by the share of his arm the place is at)
+                    o9_, l9_, f9_ = _chest_frame(fd)
+                    shr_ = (Pl + l9_ * 0.04 + Z * 0.025 + f9_ * 0.02 - ld.body.head("RightArm")).length / ld.dims["arm"]
+                    fx_ = BH_["far_x"]                   # [from, to, most added (m)]
+                    Pl = Pl + l9_ * self._ease_scalar((L.lead, "farx"), t, fx_[2] * DS.smoother((shr_ - fx_[0]) / (fx_[1] - fx_[0])), fx_[3] if len(fx_) > 3 else 0.15)
+                if BH_ and BH_.get("under") and BH_.get("reach_adapt") and not any(
+                        x_[0] == L.lead and x_[1] == L.follow and x_[2] - 2.0 <= self.grid.beat_at(t) <= x_[2] + 8.0 for x_ in BH_.get("place_dx") or ()):
+                    # (where his arm, its shoulder blade drawn toward her, can't get a flat palm there, the place goes up and a little
+                    # nearer her spine by what's missing, not in: round 41f)
+                    Sr_ = ld.body.head("RightArm")
+                    o9_, l9_, f9_ = _chest_frame(fd)
+                    ra_ = BH_["reach_adapt"]                 # [share of the arm, the blade's allowance, most up, most nearer, gain]
+                    W9_ = Pl + l9_ * 0.04 + Z * 0.025 + f9_ * 0.02
+                    def_ = (W9_ - Sr_).length - ra_[0] * ld.dims["arm"] - ra_[1]
+                    k9_ = max(0.0, def_) * ra_[4]
+                    zz_ = self._ease_scalar((L.lead, "reachz"), t, min(k9_, ra_[2]), 0.15)
+                    xn_ = self._ease_scalar((L.lead, "reachx"), t, min(k9_ * 0.5, ra_[3]), 0.15)
+                    Pl = Pl + Z * zz_ - l9_ * xn_
                 srf = self._surface(L.follow, Pl, ("Spine", "Spine1", "Spine2") if BH_ else ("Spine1", "Spine2"))
+                msf_ = None
+                if BH_ and BH_.get("under") and BH_.get("mesh") and getattr(self, "_mesh_hold", False) and w > 0.02:
+                    # (the places the config gives by whip aren't kept in from her back's edge)
+                    self._edge_on = not any(x_[0] == L.lead and x_[1] == L.follow and x_[2] - 2.0 <= self.grid.beat_at(t) <= x_[2] + 8.0
+                                            for x_ in BH_.get("place_dx") or ())
+                    msf_ = self._mesh_surface(fd, t, Pl, BH_.get("fit_m", 0.035), fit=BH_.get("fit", "lsq"))
+                    if msf_ is not None:
+                        srf = msf_
                 if srf is not None:
-                    Pl = Pl + self._steady((L.lead, "rest"), t, fd, srf[0] + srf[1] * (BH_["off_m"] if BH_ else 0.03) - Pl)
+                    Pl = Pl + self._steady((L.lead, "rest"), t, fd, srf[0] + srf[1] * (BH_["off_m"] if BH_ else 0.03) - Pl,
+                                           **({"tau": BH_["rest_tau"]} if BH_ and BH_.get("rest_tau") else {}))
                 # (the palm turned with the curve of her back at his hand, so it lies flat there, and the fingers on
                 # round her the way his hand came, toward her spine, in line with his forearm. Round 12: they were
                 # asked to point back toward her left side, which the wrist can't do)
@@ -3932,14 +4270,20 @@ class Floor:
                 yl = (yl - nl * yl.dot(nl)).normalized()
                 if BH_ and srf is not None:
                     # (the palm's own face on her back's, its normal low-passed in her chest's frame with the point)
-                    ns_b = self._steady((L.lead, "restn"), t, fd, srf[1])
+                    nfit_ = srf[1] if msf_ is not None else self._surface_fit(L.follow, srf, ("Spine", "Spine1", "Spine2"), BH_.get("fit_m", 0.035)) if BH_.get("under") else srf[1]
+                    ns_b = self._steady((L.lead, "restn"), t, fd, nfit_, **({"tau": BH_["rest_tau"]} if BH_.get("rest_tau") else {}))
                     nl = -ns_b.normalized() if ns_b.length > 1e-6 else -srf[1]
                     ph9_ = math.radians(BH_["fingers_deg"])      # (0 across toward her spine, 90 down her back)
-                    t09_ = (-fl - nl * (-fl).dot(nl)).normalized()
+                    fl9_ = _chest_frame(fd)[1] if BH_.get("under") else fl
+                    t09_ = (-fl9_ - nl * (-fl9_).dot(nl)).normalized()
                     t19_ = (-Z - nl * (-Z).dot(nl)).normalized()
                     yl = (t09_ * math.cos(ph9_) + t19_ * math.sin(ph9_)).normalized()
                     yl = (yl - nl * yl.dot(nl)).normalized()
-                    _set_fingers(ld, "Right", BH_["fingers"], w, Bc["curl_lead_conn"])
+                    if BH_.get("roll_deg"):
+                        # (the palm's own lean about its fingers' line: its upper edge toward her back)
+                        nl = (Quaternion(yl, math.radians(BH_["roll_deg"])) @ nl).normalized()
+                    wfg_ = DS.smoother(min(1.0, self._pose_w(L.w, t, half=0.8) / 0.3)) if BH_.get("under") else w
+                    _set_fingers(ld, "Right", BH_["fingers"], wfg_, Bc["curl_lead_conn"])
                 Sl = ld.body.head("RightArm")
                 # (his shoulder blade drawn further forward round her, and his elbow less low: a frame; round 18)
                 ld.state["shb_max_Right"] = 18.0 + (SHB_HOLD_DEG - 18.0) * w
@@ -3964,6 +4308,9 @@ class Floor:
                     e29_ = ax9_.cross(e19_)
                     th9_ = math.radians(BH_["elbow_deg"])
                     poll = Sl + ax9_ * 0.25 + (e19_ * math.cos(th9_) + e29_ * math.sin(th9_)) * 0.5
+                    if BH_.get("under"):
+                        # (round 41e: under her arm: his elbow's own place in her chest's frame, low and out)
+                        poll = _under_place(fd, "his_elbow", BH_["under"], ld.dims["arm"], ld.dims["arm"])
                 sh = ld.body.head("RightArm")
                 Pf = sh - ll * 0.06 - Z * 0.07 + lf * 0.02
                 hq_ = self._hold_pq.get((L.follow, "Left"))
@@ -3976,11 +4323,30 @@ class Floor:
                 nf = (-ll * 0.8 - lf * 0.2).normalized()
                 Sf = fd.body.head("LeftArm")
                 polf = Sf + fl * 0.3 - Z * 0.3 - ff * 0.05
+                if BH_ and BH_.get("under"):
+                    polf = _under_place(fd, "her_elbow", BH_["under"], fd.dims["arm"], ld.dims["arm"])
                 Pl_full_ = Pl.copy()
+                ld.state["hold_P"] = (t, Pl_full_.copy())
+                if BH_ and BH_.get("under"):
+                    ld.body.twist_wrap = ("Right",)
+                if BH_ and BH_.get("turn_from") and po_at is None and w < 0.999:
+                    # (letting go: the palm keeps to her side's own facing on its way, as it did coming in; round 41f)
+                    pvg_ = self._pt_prev.get((L.lead, "Right"))
+                    if pvg_ is not None and 0.0 < t - pvg_[0] <= 0.05:
+                        rpg_ = Vector((pvg_[1].x - bk.x, pvg_[1].y - bk.y, 0.0))
+                        if rpg_.length > 1e-4:
+                            rpg_.normalize()
+                            wng_ = DS.smoother((w - BH_["turn_from"]) / (1.0 - BH_["turn_from"]))
+                            nsg_ = -rpg_
+                            ysg_ = Z.cross(rpg_) + Z * 0.12
+                            ysg_ = (ysg_ - nsg_ * ysg_.dot(nsg_)).normalized()
+                            nl = nsg_.lerp(nl, wng_).normalized()
+                            yl = ysg_.lerp(yl, wng_)
+                            yl = (yl - nl * yl.dot(nl)).normalized()
                 for Sx, Rx, PP in ((Sl, ld.dims["arm"], "l"), (Sf, fd.dims["arm"], "f")):
                     tgt = Pl if PP == "l" else Pf
                     dd = tgt - Sx
-                    if dd.length > Bc["reach_clamp"] * Rx:
+                    if dd.length > Bc["reach_clamp"] * Rx and not (PP == "l" and BH_ and BH_.get("under")):
                         tgt = Sx + dd * (Bc["reach_clamp"] * Rx / dd.length)
                     if PP == "l":
                         Pl = tgt
@@ -4016,8 +4382,11 @@ class Floor:
                     ns_ = -rp_
                     ys_ = Z.cross(rp_) + Z * 0.12
                     ys_ = (ys_ - ns_ * ys_.dot(ns_)).normalized()
-                    ne_ = e_[3].lerp(ns_, kf_).lerp(nl, w).normalized()
-                    ye_ = e_[2].lerp(ys_, kf_).lerp(yl, w)
+                    # (round 41e: in the under-arm hold the palm keeps to her side's own facing until it is nearly there: turned to
+                    # the hold's facing on the way, its fingers went 4 cm into her)
+                    wn_ = DS.smoother((w - BH_["turn_from"]) / (1.0 - BH_["turn_from"])) if BH_ and BH_.get("turn_from") else w
+                    ne_ = e_[3].lerp(ns_, kf_).lerp(nl, wn_).normalized()
+                    ye_ = e_[2].lerp(ys_, kf_).lerp(yl, wn_)
                     ye_ = (ye_ - ne_ * ye_.dot(ne_)).normalized()
                     tg[(L.lead, "Right")][i_] = (e_[0], Pl.copy(), ye_, ne_, e_[4])
                     yl, nl = ye_.copy(), ne_.copy()
@@ -4374,7 +4743,8 @@ class Floor:
                     ru_ = DS.smoother(min(1.0, rw_ / UA_["r_full"]))
                     rb_ = 0.0
                 elif kind_ == "tuck" and TK_:
-                    xt_ = DS.smoother(min(1.0, rw_ / TK_["r_full"]))
+                    xt_ = DS.smoother(min(1.0, rw_ / (GRIP["free_spin"].get("r_full", 0.45) if self._fs and any(
+                        E["lead"] == L.lead and E["follow"] == L.follow and E["t"][0] < t < E["t"][1] for E in self._fs) else TK_["r_full"])))
                     rb_ = 0.0
                 self.__dict__.setdefault("_grip_kind", {})[(L.lead, L.lside, L.follow, L.fside)] = (t, kind_, ru_, xt_)
                 dh_ = Vector((dvec.x, dvec.y, 0.0))
@@ -4808,6 +5178,8 @@ class Floor:
                     e_ = pw if pw <= 0.5 else 1.0 - pw
                     fP, fy, fn, fpole = fP.lerp(gP, e_), fy.lerp(gy, e_).normalized(), fn.lerp(gn, e_).normalized(), \
                         fpole.lerp(gpole, e_)
+                if self._fs:
+                    fP, fy, fn, fpole = self._free_spin_arm(d, name, s, t, (fP, fy, fn, fpole))
                 lst = [x for x in tg.get((name, s), []) if x[0] > 1e-6]
                 w = min(1.0, sum(x[0] for x in lst))
                 if lst:
@@ -4878,6 +5250,18 @@ class Floor:
                 # left anywhere in the targets (a reach projection changing sides, a fade crossing) is spread over a
                 # few frames instead of one (round 6: frame jumps over 3 cm counted in checks.json hand_speed)
                 pv = self._pt_prev.get((name, s))
+                BHf9_ = (GRIP.get("cup") or {}).get("back_hand") if GRIP is not None else None
+                if BHf9_ and BHf9_.get("under") and s == "Right" and d.role == "lead" and pv is not None and 0.0 < t - pv[0] <= 0.05 and \
+                        (name, pn_) in self._whip_pairs:
+                    # (round 41e: his hand follows her back as it turns: where it was a frame ago carried by her chest, by the hold's
+                    # weight; low-passed and capped in the world it trailed her turning back by 2 to 4 cm)
+                    wh9_ = min(1.0, self._pose_w(self._whip_pairs[(name, pn_)], t, half=0.45) / 0.9)
+                    mh9_ = self.__dict__.setdefault("_chest_hist", {}).get(pn_)
+                    M9_ = D[pn_].body.M(DB.bn("Spine2")).copy()
+                    if mh9_ is not None and abs(mh9_[0] - pv[0]) < 1e-6 and wh9_ > 0.0:
+                        pv = (pv[0], pv[1].lerp(M9_ @ (mh9_[1].inverted() @ pv[1]), wh9_))
+                    if mh9_ is None or abs(mh9_[0] - t) > 1e-6:
+                        self._chest_hist[pn_] = (t, M9_)
                 if pv is not None and 0.0 < t - pv[0] <= 0.05:
                     Pt = pv[1].lerp(Pt, 1.0 - math.exp(-(t - pv[0]) / HAND_TAU_S))
                 if FREE_HAND_VMAX is not None and w <= 1e-3 and d.role == "follow" and \
@@ -4897,6 +5281,23 @@ class Floor:
                             Pt = hp_ + Rc_ @ q_
                     self._free_rel[(name, s)] = (t, q_.copy())
                 BHp_ = (GRIP.get("cup") or {}).get("back_hand") if GRIP is not None else None
+                if BHp_ and BHp_.get("path_m") and s == "Right" and d.role == "lead" and getattr(self, "_mesh_hold", False) and w > 1e-3 and \
+                        (name, pn_) in self._whip_pairs and pn_ in D:
+                    # (round 41f: the planned way round her side kept outside her clothes by path_m, down to the hold's own place in
+                    # the last 5 cm: the path moved out, not the hand pushed)
+                    a0g_, a1g_ = D[pn_].body.head("Hips"), D[pn_].body.head("Neck")
+                    ug_ = max(0.0, min(1.0, (Pt.z - a0g_.z) / max(a1g_.z - a0g_.z, 1e-6)))
+                    qg_ = a0g_ + (a1g_ - a0g_) * ug_
+                    rg_ = Vector((Pt.x - qg_.x, Pt.y - qg_.y, 0.0))
+                    if rg_.length > 1e-4:
+                        dg_ = rg_.normalized()
+                        Rg_ = self._outline(D[pn_], t, Pt.z, dg_)
+                        hpG_ = ld_hold = d.state.get("hold_P")
+                        dst_ = (Pt - hpG_[1]).length if hpG_ is not None and hpG_[0] == t else 0.2
+                        if Rg_ is not None:
+                            cl_ = BHp_["path_m"] * DS.smoother(dst_ / 0.05) - 0.01 * (1.0 - DS.smoother(dst_ / 0.05))
+                            if rg_.length < Rg_ + cl_:
+                                Pt = Vector((qg_.x, qg_.y, Pt.z)) + dg_ * (rg_.length + (Rg_ + cl_ - rg_.length) * DS.smoother(w / 0.1))
                 if BHp_ and BHp_.get("his_hand_vmax") and s == "Right" and d.role == "lead" and pv is not None and 0.0 < t - pv[0] <= 0.05 and \
                         (name, pn_) in self._whip_pairs and self._pose_w(self._whip_pairs[(name, pn_)], t, half=0.6) > 0.01:
                     # (round 41d: his hand on its way to and from her back no faster than this)
@@ -4921,6 +5322,10 @@ class Floor:
                             room = BH2_["off_m"] + (0.055 - BH2_["off_m"]) * (1.0 - cw_)
                         c_ = srf[1] * ((room - sd_) * (1.0 - DS.smoother((nr_ - 0.06) / 0.04)) *
                                        DS.smoother(w / 0.5)) if sd_ < room else Vector()
+                        if BH2_ and BH2_.get("guard_off") and getattr(self, "_mesh_hold", False):
+                            # (round 41g: the mesh's own guards (path_m, the palm's surface) instead: the rest shape's was 4 cm
+                            # outside her clothes on one figure and held the palm off them)
+                            c_ = Vector()
                         Pt = Pt + self._steady((name, "guard"), t, D[pn_], c_)
                         self._pt_prev[(name, s)] = (t, Pt.copy())
                 d.state["avoid_pt"] = D[pn_].body.mid("Head") if pn_ in D else None
@@ -4929,8 +5334,21 @@ class Floor:
                 arm_in[(name, s)] = (Pt, y, n, pole)
                 ratios[(name, s)] = (d.arm(s, Pt, y, n, pole, t), w)
         self._tuck_arms_apart(links, t, arm_in, ratios)
+        BHc_ = (GRIP.get("cup") or {}).get("back_hand") if GRIP is not None else None
+        if BHc_ and BHc_.get("under") and BHc_["under"].get("lead_s") is not None:
+            # (her arm's own weight comes before the hold's: the pairs whose hold has none yet)
+            have_ = {id(c_[0]) for c_ in closed_links}
+            for L in links:
+                if L.kind == "closed" and id(L) not in have_:
+                    wl_ = DS.smoother(min(1.0, self._pose_w(L.w, t + BHc_["under"]["lead_s"], half=BHc_["under"]["half_s"]) / BHc_["under"]["full"]))
+                    if wl_ > 1e-4 and L.lead in D and L.follow in D:
+                        self._hold_rest(L, 0.0, 0.0, t, arm_in, ratios, BHc_)
         for L, w, wf_ in closed_links:
-            self._closed_touch(L, w, wf_, t, arm_in, ratios)
+            BHt_ = (GRIP.get("cup") or {}).get("back_hand") if GRIP is not None else None
+            if BHt_ and BHt_.get("under"):
+                self._hold_rest(L, w, wf_, t, arm_in, ratios, BHt_)
+            else:
+                self._closed_touch(L, w, wf_, t, arm_in, ratios)
         self.closed_hands = closed_hands
         return conn, ratios, partner
 
@@ -5079,6 +5497,10 @@ class Floor:
         links = [L for L in P.links if L.lead in D and L.follow in D and
                  (self._pose_w(L.w, t) > 1e-3 or (L.kind == "closed" and float(L.r(t)[0]) > 1e-3))]
         partner = {}
+        for E in self._fs:
+            # (a free spin's partners, hands let go or not)
+            if E["kind"] == "TUCK" and E["T"](1.0) < t < E["T"](7.0) and E["lead"] in D and E["follow"] in D:
+                partner[E["lead"]], partner[E["follow"]] = E["follow"], E["lead"]
         for L in links:
             partner[L.lead] = L.follow
             partner[L.follow] = L.lead
@@ -5357,6 +5779,82 @@ class Floor:
         ratios[kl] = (ld.arm("Right", P0, y0, n0, po_, t), ratios[kl][1])
         return po_
 
+    def _hold_rest(self, L, w, wf, t, arm_in, ratios, BH):
+        """The whip's closed hold, his right arm under her left (round 41e): his arm is where the targets put it (no pushes);
+        her left hand rests on the outer top of his upper arm, over it, coming down on it from above as the hold forms and
+        lifting off it as it lets go, low-passed in his upper arm's frame."""
+        ld, fd = self.dancers[L.lead], self.dancers[L.follow]
+        UN = BH["under"]
+        kf = (L.follow, "Left")
+        if kf not in arm_in:
+            return
+        a0, e1 = ld.body.head("RightArm"), ld.body.head("RightForeArm")
+        ua = e1 - a0
+        if ua.length < 1e-4:
+            return
+        un = ua.normalized()
+        if UN.get("lead_s") is not None:
+            # (her arm lifts before his hand goes in, and over longer than his hand comes: its own weight, earlier and wider)
+            wf = DS.smoother(min(1.0, self._pose_w(L.w, t + UN["lead_s"], half=UN["half_s"] + UN.get("half_s_tall", 0.0) * max(
+                0.0, ld.dims["arm"] / 0.571 - 1.0) / 0.1) / UN["full"]))
+        o_, l_, f_ = _chest_frame(fd)
+        up = Z * 1.0 + l_ * UN.get("outer", 0.35)
+        nr = (up - un * up.dot(un)).normalized()
+        if UN.get("az_deg") is not None:
+            # (her palm round his arm from its top toward its outer back, the side away from her)
+            e0_ = (Z - un * un.z).normalized()
+            e1_ = un.cross(e0_)
+            if e1_.dot(l_ + f_) < 0:
+                e1_ = -e1_
+            az_ = math.radians(UN["az_deg"] if UN.get("az_from") is None else UN["az_from"] + (UN["az_deg"] - UN["az_from"]) * wf)
+            nr = (e0_ * math.cos(az_) + e1_ * math.sin(az_)).normalized()
+        P0, y0, n0, po0 = arm_in[kf]
+        q = a0 + ua * (UN["on_arm"] + UN.get("on_arm_arm", 0.0) * max(0.0, ld.dims["arm"] / 0.571 - 1.0))
+        rise_ = Z if UN.get("az_deg") is not None else nr       # (come down on it from above, not out of its back)
+        Pq = q + nr * (DB.UPPER_ARM_R + DB.SLEEVE_M + UN.get("rest_m", 0.003)) + rise_ * (UN["rise"] * (1.0 - wf))
+        E2 = _under_place(fd, "her_elbow", UN, fd.dims["arm"], ld.dims["arm"])
+        P1 = P0.lerp(Pq, wf)
+        n1 = n0.lerp(-nr, wf).normalized()
+        y_ = Pq - E2
+        y_ = y_ - nr * y_.dot(nr)
+        y1 = y0.lerp(y_.normalized() if y_.length > 1e-6 else y0, wf)
+        y1 = y1 - n1 * y1.dot(n1)
+        y1 = y1.normalized() if y1.length > 1e-6 else y0
+        Ma_ = ld.body.M("RightArm")
+        Mi_ = Ma_.inverted()
+        hp_ = self._hold_prev.get(kf)
+        ql_ = Mi_ @ P1
+        if hp_ is not None and 0.0 < t - hp_[0] <= 0.05:
+            ql_ = hp_[1].lerp(ql_, 1.0 - math.exp(-(t - hp_[0]) / UN.get("tau", HAND_TAU_S)))
+        self._hold_prev[kf] = (t, ql_.copy())
+        # (in his arm's frame while it rests on it, in her own hand's place as it lets go)
+        P1 = (Ma_ @ ql_).lerp(P1, 1.0 - min(1.0, wf / 0.3))
+        self._hold_pq[kf] = (t, (q + nr * (DB.UPPER_ARM_R + DB.SLEEVE_M + 0.002)).copy())
+        if UN.get("straight"):
+            # (while her arm is near straight out to his, its elbow's place lower by up to straight [from, to, m] by the share of her
+            # arm it is at: out to the side there, her upper arm was turned in past its limit; round 41g)
+            sh9_ = (P1 - fd.body.head("LeftArm")).length / fd.dims["arm"]
+            dr9_ = self._ease_scalar((L.follow, "straight"), t, UN["straight"][2] * DS.smoother((sh9_ - UN["straight"][0]) / (UN["straight"][1] - UN["straight"][0])), 0.1)
+            E2 = E2 - Z * dr9_
+        po1 = po0.lerp(E2, wf)
+        arm_in[kf] = (P1, y1, n1, po1)
+        fd.state["avoid_pt"] = None
+        if wf > 0.01:
+            fd.state["pole_own_Left"] = t
+        ratios[kf] = (fd.arm("Left", P1, y1, n1, po1, t), ratios[kf][1])
+        if UN.get("gap_m") and wf > 0.3:
+            # (her arm over his by gap_m between the bones: her elbow's place raised until it is; round 41f)
+            E9_ = E2.copy()
+            for _ in range(5):
+                g9_ = min(DB.seg_closest(np.array(fd.body.head(f"Left{a}")), np.array(fd.body.head(f"Left{b}")), np.array(ld.body.head(f"Right{c}")),
+                                         np.array(ld.body.head(f"Right{e}")))[0]
+                          for a, b in (("Arm", "ForeArm"), ("ForeArm", "Hand")) for c, e in (("Arm", "ForeArm"), ("ForeArm", "Hand")))
+                if g9_ >= UN["gap_m"] or E9_.z - E2.z > UN.get("gap_up_m", 0.10):
+                    break
+                E9_.z += ((UN["gap_m"] - g9_) * 1.4 + 0.002) * UN.get("gap_rise", 1.0)
+                E9_ = E9_ + l_ * ((UN["gap_m"] - g9_) * UN.get("gap_out", 0.0))
+                fd.state["avoid_pt"] = None
+                ratios[kf] = (fd.arm("Left", P1, y1, n1, po0.lerp(E9_, wf), t), ratios[kf][1])
     def _closed_touch(self, L, w, wf, t, arm_in, ratios):
         """The whip's closed hold resting on her, not in, after the arms are solved: his right forearm off her side,
         his elbow out from her body by as much as it is in, weighted by the hold so it eases in and out (round 9:
@@ -5665,6 +6163,15 @@ class Floor:
         self._ua_fa_ang[kf] = (t, v_.copy(), a_)
         return v_
 
+    def _ease_scalar(self, key, t, v, tau):
+        """A number low-passed from frame to frame (round 41g)."""
+        st = self.__dict__.setdefault("_scal", {})
+        pv = st.get(key)
+        if pv is not None and 0.0 < t - pv[0] <= 0.05:
+            v = pv[1] + (v - pv[1]) * (1.0 - math.exp(-(t - pv[0]) / tau))
+        st[key] = (t, v)
+        return v
+
     def _steady(self, key, t, d, c, tau=None):
         """A correction onto a dancer's surface, low-passed in the frame of her chest (SURFACE_TAU_S, or tau), so it rides
         her as she turns and the nearest point stepping between the mesh's faces doesn't reach his hand."""
@@ -5731,6 +6238,217 @@ class Floor:
             if best is None or dd < best[2]:
                 best = (M @ loc, (M.to_3x3() @ nrm).normalized(), dd)
         return None if best is None else (best[0], best[1])
+
+    def _mesh_surface(self, fd, t, P, r, k=8, fit="lsq"):
+        """Her clothes as they are in this frame's pose (round 41e): the point of them nearest P and the normal of the plane
+        through the points nearest a ring of k points r round it, away from her spine; None where there are none."""
+        trees = self._mesh_trees(fd, t)
+        if not trees:
+            return None
+
+        def near(q):
+            best = None
+            for bv, mw, mi in trees:
+                r_ = bv.find_nearest(q, 0.30)
+                if r_ is None or r_[0] is None:
+                    continue
+                d_ = (r_[0] - q).length
+                if best is None or d_ < best[0]:
+                    best = (d_, r_[0], r_[1].normalized())
+            return best
+        if fit == "ray":
+            # (round 41f: the back's height field behind her, by rays straight ahead in her chest's frame, at the hand's place and round
+            # it: the nearest point went to her side's and the plane with it, 40 degrees in a frame, from 11 cm out)
+            o9_, l9_, f9_ = _chest_frame(fd)
+            x0_, z0_ = (P - o9_).dot(l9_), P.z
+            ed_ = (((GRIP or {}).get("cup") or {}).get("back_hand") or {}).get("edge_m")
+            if ed_ and getattr(self, "_edge_on", True):
+                # (no further out than her own back is wide there, edge_m in from where it ends: past it the plane is drawn out
+                # behind her, and the palm stood 4 cm off a slim figure; round 41g)
+                def on_(x_):
+                    for dz_ in (-0.5, 0.0, 0.5):
+                        q_ = Vector((o9_.x, o9_.y, 0.0)) + l9_ * x_ - f9_ * 0.6 + Vector((0.0, 0.0, z0_ + dz_ * r))
+                        if not any(bv.ray_cast(q_, f9_, 0.6 + 0.02)[0] is not None for bv, mw, mi in trees):
+                            return False
+                    return True
+                for _ in range(12):
+                    if on_(x0_ + ed_):
+                        break
+                    x0_ -= 0.005
+            A_, B_ = [], []
+            for dx_ in (-1.0, -0.5, 0.0, 0.5, 1.0):
+                for dz_ in (-1.0, -0.5, 0.0, 0.5, 1.0):
+                    q_ = Vector((o9_.x, o9_.y, 0.0)) + l9_ * (x0_ + dx_ * r) - f9_ * 0.6 + Vector((0.0, 0.0, z0_ + dz_ * r))
+                    best = None
+                    for bv, mw, mi in trees:
+                        h_ = bv.ray_cast(q_, f9_, 0.9)
+                        if h_[0] is not None and (best is None or h_[3] < best):
+                            best = h_[3]
+                    if best is not None:
+                        A_.append((1.0, dx_ * r, dz_ * r))
+                        B_.append(best - 0.6)
+            if len(A_) < 8:
+                return None
+            A_, B_ = np.array(A_), np.array(B_)
+            for _ in range(2):
+                cf_ = np.linalg.lstsq(A_, B_, rcond=None)[0]
+                res_ = np.abs(A_ @ cf_ - B_)
+                keep_ = res_ <= max(0.012, np.percentile(res_, 85))
+                A_, B_ = A_[keep_], B_[keep_]
+            a_, b_, c_ = [float(v) for v in cf_]
+            tx_ = l9_ + f9_ * b_
+            tz_ = Vector((0.0, 0.0, 1.0)) + f9_ * c_
+            n_ = tx_.cross(tz_).normalized()
+            if n_.dot(f9_) > 0:
+                n_ = -n_
+            return (Vector((o9_.x, o9_.y, 0.0)) + l9_ * x0_ + f9_ * a_ + Vector((0.0, 0.0, z0_)), n_)
+        n0 = near(P)
+        if n0 is None:
+            return None
+        c0, nm = n0[1], n0[2]
+        ax_ = fd.body.head("Spine1")
+        out_ = Vector((c0.x - ax_.x, c0.y - ax_.y, 0.0))
+        if nm.dot(out_) < 0:
+            nm = -nm
+        t1 = nm.cross(Vector((0.0, 0.0, 1.0)))
+        if t1.length < 1e-4:
+            return (c0, nm)
+        t1.normalize()
+        t2 = nm.cross(t1)
+        if fit == "ring":
+            pts = []
+            for i in range(k):
+                a_ = 2.0 * math.pi * i / k
+                q_ = near(c0 + (t1 * math.cos(a_) + t2 * math.sin(a_)) * r)
+                if q_ is None:
+                    return (c0, nm)
+                pts.append(q_[1])
+            n_ = Vector((0.0, 0.0, 0.0))
+            for i in range(k):
+                n_ = n_ + (pts[i] - c0).cross(pts[(i + 1) % k] - c0)
+            if n_.length < 1e-9:
+                return (c0, nm)
+            n_ = n_.normalized()
+            if n_.dot(nm) < 0:
+                n_ = -n_
+            # (the hand's middle on the ring's level, not in a fold's bottom or on its crest)
+            m_ = sum(((q - c0).dot(n_) for q in pts), 0.0) / len(pts)
+            return (c0 + n_ * m_ * 0.5, n_)
+        # (the plane by least squares through the points nearest two rings and the middle, those off it by more than 2 cm left out)
+        pts = [np.array(c0)]
+        for rr_, kk_ in ((r * 0.5, 6), (r, 10)):
+            for i in range(kk_):
+                a_ = 2.0 * math.pi * (i + 0.5) / kk_
+                q_ = near(c0 + (t1 * math.cos(a_) + t2 * math.sin(a_)) * rr_)
+                if q_ is not None:
+                    pts.append(np.array(q_[1]))
+        X_ = np.array(pts)
+        for _ in range(2):
+            m_ = X_.mean(0)
+            vt_ = np.linalg.svd(X_ - m_)[2]
+            n_ = vt_[2]
+            res_ = np.abs((X_ - m_) @ n_)
+            X_ = X_[res_ <= max(0.02, np.percentile(res_, 80))]
+        n_ = Vector(tuple(n_))
+        if n_.dot(nm) < 0:
+            n_ = -n_
+        m_ = Vector(tuple(m_))
+        # (the palm's place on that plane, under where it was asked)
+        c1 = P + n_ * ((m_ - P).dot(n_))
+        return (c1, n_)
+
+    def _outline(self, fd, t, z, dirn):
+        """Her torso's outline (round 41f): how far from her spine's axis her clothes are at height z along dirn (m), or None."""
+        trees = self._mesh_trees(fd, t)
+        if not trees:
+            return None
+        a0, a1 = fd.body.head("Hips"), fd.body.head("Neck")
+        u_ = max(0.0, min(1.0, (z - a0.z) / max(a1.z - a0.z, 1e-6)))
+        q_ = a0 + (a1 - a0) * u_
+        o_ = Vector((q_.x, q_.y, z)) + dirn * 0.7
+        best = None
+        for bv, mw, mi in trees:
+            h_ = bv.ray_cast(o_, -dirn, 0.7)
+            if h_[0] is not None and (best is None or h_[3] < best):
+                best = h_[3]
+        return None if best is None else 0.7 - best
+
+    def _mesh_trees(self, fd, t):
+        """Her torso's clothes as they are in this frame's pose, as trees in the world (round 41e/f; one a frame a dancer)."""
+        key_ = (fd.name, round(t * self.fps))
+        c_ = self.__dict__.setdefault("_mesh_c", {})
+        if c_.get("key") != key_:
+            from mathutils.bvhtree import BVHTree
+            rig = fd.rig
+            for b, m in fd.body.basis.items():
+                pb = rig.pose.bones.get(b)
+                if pb is None or ("Finger" in b):
+                    continue
+                if not any(x in b for x in ("Hips", "Spine", "Neck", "Head", "Shoulder", "Arm", "Leg")):
+                    continue
+                pb.rotation_mode = "QUATERNION"
+                pb.rotation_quaternion = m.to_quaternion()
+                if b.endswith("Hips"):
+                    pb.location = m.translation
+            bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            tr_ = []
+            for o in fd.coll.objects:
+                if o.type != "MESH" or o.hide_render or "hair" in o.name.lower() or \
+                        any(m_ is not None and ".body" in m_.name for m_ in o.data.materials) or \
+                        any(q_ in o.name.lower() for q_ in ("shoe", "boot", "eye", "brow", "lash")):
+                    continue
+                # (her torso's cloth only: a sleeve's was nearest where her arm hung by her side; round 41f)
+                po_ = self.__dict__.setdefault("_cloth_polys", {}).get(o.name)
+                if po_ is None:
+                    gi_ = {g.index: g.name[len(DB.P):] for g in o.vertex_groups if g.name.startswith(DB.P)}
+                    dom_ = []
+                    for v in o.data.vertices:
+                        gg_ = [g for g in v.groups if g.group in gi_]
+                        dom_.append(gi_[max(gg_, key=lambda g: g.weight).group] if gg_ else "")
+                    ok_ = [x in ("Hips", "Spine", "Spine1", "Spine2") for x in dom_]
+                    po_ = [tuple(p.vertices) for p in o.data.polygons if all(ok_[i] for i in p.vertices)]
+                    self._cloth_polys[o.name] = po_
+                if not po_:
+                    continue
+                e_ = o.evaluated_get(dg)
+                me_ = e_.to_mesh()
+                if len(me_.vertices) != len(o.data.vertices):
+                    e_.to_mesh_clear()
+                    continue
+                co_ = np.empty(len(me_.vertices) * 3)
+                me_.vertices.foreach_get("co", co_)
+                M_ = np.array(o.matrix_world)
+                co_ = co_.reshape(-1, 3) @ M_[:3, :3].T + M_[:3, 3]
+                e_.to_mesh_clear()
+                tr_.append((BVHTree.FromPolygons(co_.tolist(), po_), Matrix.Identity(4), Matrix.Identity(4)))
+            c_["key"], c_["trees"] = key_, tr_
+        return c_["trees"]
+
+    def _surface_fit(self, name, srf, bones, r, k=8):
+        """The surface's normal over a hand's width round a surface point (point, normal) (round 41e): the plane through the points
+        of the surface nearest a ring of k points r away, so the palm lies flat on the cloth's shape, not on one face of it."""
+        c0, n0 = srf
+        t1 = n0.cross(Vector((0.0, 0.0, 1.0)))
+        if t1.length < 1e-4:
+            return n0
+        t1.normalize()
+        t2 = n0.cross(t1)
+        pts = []
+        for i in range(k):
+            a_ = 2.0 * math.pi * i / k
+            q_ = self._surface(name, c0 + (t1 * math.cos(a_) + t2 * math.sin(a_)) * r, bones)
+            if q_ is None:
+                return n0
+            pts.append(q_[0])
+        c_ = c0.copy()
+        n_ = Vector((0.0, 0.0, 0.0))
+        for i in range(k):
+            n_ = n_ + (pts[i] - c_).cross(pts[(i + 1) % k] - c_)
+        if n_.length < 1e-9:
+            return n0
+        n_ = n_.normalized()
+        return n_ if n_.dot(n0) > 0 else -n_
 
     def _partner_of(self, name, t):
         """The dance partner at t (hands joined or not) and how much (as _dancing_with), or (None, 0)."""
@@ -5864,7 +6582,7 @@ class Floor:
                     j = i
                     while j + 1 < len(ts_) and rr_[j + 1] > 1e-3:
                         j += 1
-                    iv.append((ts_[i] - 0.02, ts_[j] + 0.02, "uap" if ar_[i:j + 1].max() > 0.5 else ("tuck" if rr_[i:j + 1].max() > 0.9 else "other")))
+                    iv.append((ts_[i] - 0.02, ts_[j] + 0.02, "uap" if ar_[i:j + 1].max() > 0.5 else ("tuck" if rr_[i:j + 1].max() > 0.9 or self._fs else "other")))
                     i = j + 1
                 else:
                     i += 1
@@ -5947,6 +6665,7 @@ class Floor:
                         self._grip_raw3 = None
                     self._grip_raw3u = None
         self._grip_touch_raw = None
+        self._mesh_hold = True      # (round 41e: the hold's palm on her clothes as they are, in this pass only)
         for f in lead_:
             self.solve_frame(f / self.fps)
         landed = {}

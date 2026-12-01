@@ -8207,6 +8207,257 @@ the prelude; a planned camera's view of the gap at 2038; her hand's contact on h
 **Stills:** `renders/m5/scenes_review41g/`: `back_S2.5`, `back_S4.7`, `back_S4.7b`, `back_S6.9`, `back_S7.2`, `back_S11.8_S12.1` (behind, behind-left and left of her, and `back.json`); `S4.7_2038`, `S4.7b_2212`, `S6.9_3972`, `S7.2_4130`, `S11.8_7050`, `S12.1_7079` (her whole right arm from the side and from the planned camera, and the joined hands from both palm sides, lit; the palm views are partly blocked by arms).
 **Install list:** `scratch/m3_dance/r41d/install_list.txt` (146 lines, d9 class, D, clones; from, to, sha256).
 
+### Forty-first round, part E: his arm under hers in the whip's closed hold (one whip, not installed)
+
+16:03 to 17:10 (75 min box). Scratch `scratch/m3_dance/r41e/`. Only chorus 1's tail, lead2/follow3's whip at 99, solved as a window (beats 96 to 104); nothing else has been solved. Config `cfg/eg.json`; `blender/dance.py` uncommitted, sha d0bc279b1228 (copy `dance_e_final.py`). Inert without the keys: d9 on this code against d9's rotation 2 0.0 m; grip off against round 40's tail 0.0 m.
+
+**The cause** (coordinator): his elbow was 13 to 30 cm above hers in every class hold (round 40, installed, d9). `overarm.py` on the tail: bone gap 1.4 to 2.6 cm median, his arm above hers at the nearest in 44 to 78% of frames.
+**What changed** (`cup.back_hand.under`, off without it): both elbows have places in her chest's level frame (`_chest_frame`, `_under_place`: his 27.5 cm left, 11.5 ahead, 16 cm above Spine1; hers 46, 2, 20), given to the arm solve as poles; no pushes in the hold (`_hold_rest` in place of `_closed_touch`);
+her hand on the outer top of his upper arm, brought down from 10 cm above, her arm's weight leading the hold's (`lead_s` 0.25 s, half 0.7 s); her planned raised-elbow swivel and the arms plan of her old joined hand don't apply to that arm (`pole_own_Left`: they jumped her elbow 7 cm in a frame at 2007).
+The palm: in the final pass it rests on her clothes as posed (`_mesh_surface`: the rig posed, the nearest point and a plane through a 6 cm ring), not on the rest-shape parts, which were 1 to 2 cm off in the hold; his hand's low-pass and speed cap are in her turning chest's frame (`_chest_hist`): in the world it trailed her back by 1.5 to 2 cm.
+`cup.meet`: his left hand comes up to her middle or ring finger (moved, not turned; the final pass only).
+
+**Numbers** (window, lean as rendered unless said; back numbers on the built rig's meshes):
+1. His right arm: palm 8 to 10 cm left of her spine line, z 106 to 108 (asked 8 to 11, 104 to 111); fingers 28 degrees down; bend 36 to 41 at 2030 to 2062, 43 at 2022 and 47 at 2018 (asked 40); without the lean, as no shot sees it, 49 to 61 (his shoulder is 8 cm farther). His forearm's bone 35 mm or more from her torso's skin and 24 mm or more from her left arm (2018 to 2062; capsule radius 30: 6 mm in at the worst).
+
+| frame | palm bones off her shirt | within 10 mm | palm deepest / median | fingers deepest (thumb) |
+|---|---|---|---|---|
+| 2014 (coming in) | -1 mm | 90% | -20 / -6 | -11 (-34) |
+| 2016 | 19 | 61% | -13 / 6 | -5 (-11) |
+| 2018 | 21 | 56% | -5 / 4 | -6 (-9) |
+| 2022 | 21 | 37% | -8 / 6 | -4 (-10) |
+| 2030 | 15 | 65% | -6 / 1 | -10 (-9) |
+| 2038 | 16 | 80% | -5 / 1 | -5 (-11) |
+| 2048 | 17 | 59% | -5 / 2 | -6 (-8) |
+| 2056 | 15 | 64% | -6 / 1 | -10 (-8) |
+| 2062 (letting go) | 9 | 92% | -13 / 0 | -12 (-14) |
+| 2065 | 28 | 80% | -3 / 19 | -27 (-9) |
+
+   Asked 18 to 30 mm, half within 10, none over 6 in: the bones are 15 to 17 from 2030 to 2056, under 18; 2022 has 37%; fingers 10 in at 2030 and 2056, thumb 8 to 11 throughout (its base presses the shirt). **On the way in (2014) and out (2065 to 2068) his hand goes into her side by up to 2 cm at the palm and 3.4 at the thumb (signed at the nearest face, which can be her sleeve: 2008 reads -60 there, plainly a misread, so treat these as a warning, not a measure).** With the pushes off there is nothing keeping it out on the path; not fixed.
+2. Her left arm: over his at every frame 1996 to 2080 with and without the lean. Bone gap least 6.3 cm with the lean, 5.8 without (2019 to 2021). Her elbow z 131 to 139 (her shoulder 124), 24 to 41 cm left. Her palm's bones to his upper arm's bone 8.8 to 10.3 cm with the lean, 7.5 to 7.7 without (contact is about 7.5): at most 2.6 cm farther with it at 2022, 4.9 at 2012 while forming. Her palm moves 0.00 cm with or without the lean; his right wrist 0.00.
+   Her hand is 17 to 19 cm from his nose at 2016 and 2022 and crosses his jaw in the left view there; 24 to 33 cm after. From hers 24 to 34. Shoulder range: no frames over in the window (2010 to 2075).
+3. Forming and letting go: no arm through an arm (gap above); no one-frame elbow or wrist step of 3 cm in the window. Fastest, world (not the official pelvis-relative measure): lead2 right wrist 1.78 m/s at 2023 (he turns with her; installed 2.08), follow3 left wrist 1.02, right wrist 1.35 at 2032, lead2 left wrist 1.26. The official hand-speed count isn't run (no class solve).
+4. The joined hands (20 minutes): her middle or ring within 4 mm of any of his fingers in 73% of 2018 to 2062, most 13 mm (asked 70%, 12); within his own middle or ring 44%; deepest -2.5 mm. 13 at 2042 only. Palms up to 17 cm apart, because the shifted hold still carries them apart in the onset.
+5. One-frame steps: none of 3 cm in the window; class totals not measured (no class solve). Draw leads the curve 0.3, ok.
+
+**Not done:** every other whip, span, D, crowd; the class checks (shoulder range, hand speeds, elbow counts, folded angles: her folded left arm in this hold is not measured; her right arm's angle unchanged by this); the hip's drop; far couples (S2.5); his fingers' spread; her L arm mesh against his sleeve (bones only, 6 cm); a window against the full span, so follow3's legs 1.6 and head 0.8 cm off d9's class tail are start-up differences I haven't separated from a real change.
+**Stills:** `renders/m5/scenes_review41h/final3/` (lean_*: 2016, 2022, 2030, 2038, 2048, 2056, 2062; nolean_*: 2030, 2048; left, behindL, front, plan = S4.7's camera). `renders/m5/scenes_review41h/` (first level), `final/` and `final2/` are earlier configs of the same round, left there: an attempt to clear the first level was refused by the permission check and I did not remove anything.
+
+### Forty-first round, part E, second gate: her arm draped, the palm's path and the lead's shoulder, three windows and the tail in full (not installed)
+
+17:07 to 18:05 (90 min box, 58 used). Scratch `scratch/m3_dance/r41f/`. Config `cfg/gate2.json`; `blender/dance.py` sha fea9038a25f1 and `blender/dance_body.py` sha 14d9419549e3 uncommitted (copies `dance_gate2.py`, `dance_body_gate2.py`). `dance_body.hand_to` has a new branch used only where a body's `twist_wrap` is set. Inert without the keys:
+grip off against round 40's tail 0.0 m; d9 on this code against d9's rotation 2 0.0; the installed config against the installed rotation 2 0.0.
+
+**What changed** (all in `cup.back_hand` / `under`, off without their keys)
+- Her left arm drapes: elbow's place in her chest's frame 28.5 cm left, 25 ahead, 23 cm over her Spine1; her palm on the outer back of his upper arm (`az_deg` 80, 15% down from the joint plus a share for long arms, `on_arm_arm`); her elbow raised only where the bones would come under 6.7 cm (`gap_m`).
+- His palm's place by a height field of her back, cast straight ahead in her chest's frame (`fit` "ray", 5 by 5 rays over 7 cm, two rounds of outliers dropped): the nearest point of the clothes went to her side from 11 cm out and turned the plane 40 degrees in a frame. Her torso's cloth alone (a hanging sleeve was the nearest); roll -8 degrees, off 8.5 mm, curls by finger, the thumb's base turned 45 (`thumb1`).
+- His hand's path: `path_m` 3 cm outside her clothes along the radius from her spine's axis until 5 cm from its place; the palm keeps the facing of her side until 90% of the hold's weight and again from the release. `reach_adapt`: where his arm is short the place goes up and nearer.
+- **The flipped hand.** In S2.5's and S7.2's windows the forearm's twist sat at -175 (the end of its range) from before the hold and his hand went on her with the back of it (the palm's normal 146 to 158 degrees off, 2.5 cm in). `twist_wrap`: where the nearer way round passes the range the forearm goes the other way. The tail's didn't have it because its twist started at +175.
+- **His shoulder in the lean** (`lean_clav_deg` 25): the collarbone rides the leaned chest and turns, by rotation alone, at most 25 degrees, so his shoulder joint stays as near its place as it can (on this config it moves 13 cm as the lean comes in and 4 to 8 once it is held in S4.7, 2 to 8 in S4.7b, 4 to 13 in S7.2; the last round's was 8 to 16).
+- **The joined hands:** `cup.meet` tau 0.022, 14 cm at most: no frame over 12 mm (table).
+
+**The tail in full** (`run_gate2`, checks on): follow3's legs **0.0000** and head **0.0000** against d9 and against the installed (so the window's 1.6 and 0.8 cm were start-up); lead2 legs 0.0000, head 0.38 against d9 (0.25 against installed). Checks, installed / d9 / now: over 1.3 m/s 1 / 2 / **1**, jumps 0 / 0 / 0, elbow steps over 3 cm 2 / 8 / **1** (follow3 left 2176, 4.0 cm), shoulder frames 0 / 4 / **13**, whips ok 2 / 2 / 2, arms past reach 7 / 7 / 8.
+`whip_arms.py` on the tail: S4.7 gap median 6.3, least 6.1; S4.7b median 6.2, least 5.6; his arm above hers 0% (d9 44%), his elbow 11 cm below hers.
+Built rig against the joints (`kpcheck.py`, S4.7, S7.2 and S2.5 windows): 0 frames over 0.3 cm. Neck to right shoulder over the lean frames 17.9 to 19.2 (tail). With and without the lean (S4.7, S4.7b, S7.2): her left hand, her body, her right hand and his right hand all 0.000 cm.
+
+**Tables.** Palm from the built rig's meshes (shirt); arms from the joints. "Reading": radial = how far past her torso's cloth along the radius from her spine (a hand by her side reads inside where the cloth bulges under her arm: read as a warning).
+
+| frame | bones off shirt | within 10 mm | palm deepest / median (mm) | fingers deepest (thumb) | bend | left / z cm |
+|---|---|---|---|---|---|---|
+| S4.7 2014 (in) | 29 | 20% | -8 / 12 | 12 (-49, radial +11) | 11 | 16 / 112 |
+| 2018 | 25 | 14% | -1 / 12 | 5 (-1) | 48 | 12 / 108 |
+| 2022 | 23 | 32% | -5 / 8 | 4 (-6) | 41 | 12 / 107 |
+| 2030 | 19 | 55% | -5 / 5 | -5 (-7) | 36 | 12 / 107 |
+| 2038 | 21 | 40% | -6 / 8 | -5 (-5) | 34 | 11 / 106 |
+| 2048 | 21 | 45% | -4 / 7 | -5 (-6) | 38 | 11 / 107 |
+| 2056 | 20 | 50% | -6 / 6 | -5 (-8) | 33 | 12 / 107 |
+| 2062 (out) | 41 | 13% | 4 / 21 | 16 (-21) | 27 | 15 / 107 |
+| S4.7b 2186 | 20 | 53% | -4 / 6 | -4 (-7) | 39 | 12 / 107 |
+| 2204 | 22 | 37% | -4 / 8 | -2 (-5) | 38 | 11 / 107 |
+| 2214 | 21 | 48% | -5 / 6 | -4 (-7) | 34 | 12 / 107 |
+| S7.2 4112 | 23 | 42% | -6 / 7 | -1 (-7) | 40 | 12 / 107 |
+| 4126 | 21 | 40% | -9 / 7 | -5 (-10) | 32 | 11 / 106 |
+| 4142 | 22 | 48% | -7 / 6 | -4 (-8) | 31 | 12 / 107 |
+| S2.5 846 (in) | 22 | 44% | -2 / 7 | 1 (-8) | 58 | 12 / 106 |
+| 856 | 18 | 54% | -6 / 5 | -5 (-8) | 44 | 12 / 106 |
+| 868 | 22 | 37% | -2 / 8 | -0 (-6) | 52 | 11 / 107 |
+| 874 | 21 | 48% | -3 / 7 | -4 (-7) | 39 | 12 / 107 |
+
+| | S4.7 | S4.7b | S7.2 | S2.5 |
+|---|---|---|---|---|
+| bone gap least, lean (frames under 6) | 6.1 (none) | 5.6 (2167 to 2176, 2185, 2186) | 6.1 (none) | 5.8 (828 to 830) |
+| bone gap least, no lean | 5.6 (2017 to 2020) | 5.7 (2178 to 2181) | **2.9 at 4104** (4087 to 4113, 4128 to 4135) | same (no lean) |
+| no-lean bend, settled | 41 to 50 | 41 to 50 | 34 to 50 | 34 to 54 |
+| lean bend, settled | 20 to 41 | 33 to 43 | 31 to 40 | |
+| her elbow z (left, ahead) | 129 to 134 (26 to 39, 19 to 28) | 129 to 137 | **134 to 142** (34 to 42, 12 to 19) | 128 to 133 (32 to 41, 17 to 26) |
+| her elbow above his arm where it crosses | 9 to 14 | 9 to 21 | **14 to 26** | 8 to 15 |
+| her palm to his arm bone, lean (no lean) | 5.3 to 10.7 (8.2 to 8.7) | 5.1 to 7.2 | 5.4 to 8.5 | 8.0 to 8.7 |
+| her wrist to his nose, hers (least) | 27, 30 | 34, 30 | 27, 24 | 50, 29 |
+| her wrist less his chin, her chin (most) | -10, -5 | -11, -4 | -9, **+3** | -15, -3 |
+| her middle or ring to any finger of his, most (over 12 mm) | 8 (none, 1990 to 2075) | 9 (none, 2160 to 2240) | 5 (none) | 6 (none) |
+| within 4 mm in the hold | 87% | 84% | 84% | 77% |
+| one-frame steps over 3 cm | none | none | none | none |
+| his right wrist, left wrist (m/s, world) | 1.79, 1.39 | 1.83, 1.35 | 1.73, 1.45 | 1.77, 1.27 |
+
+Palms apart up to 14 to 17 cm, fingers meeting (the tip-to-tip measure is 2 to 9 mm). Frame by frame gap for the tail: 1990 to 2075 at 0 to 8 mm, 2160 to 2240 at 0 to 9.
+
+**Against what was asked.** Met: palm 11 to 12 cm left and z 106 to 107, bones 18 to 23 (2062 and 884 out, letting go), fingers 5 or less, gap 6 in S4.7 and S7.2 with the lean, no wrist under 15 cm of a nose, joined 12 mm in every frame, steps none, follow3's legs and head 0.0000 on the full tail, the lean rule. **Missed:**
+(1) no-lean bend 45: 50 at worst in the settled hold of S4.7, S4.7b, S7.2, 54 in S2.5 (846 58, forming; 868 52);
+(2) the thumb 4: 5 to 8 in the tail, 7 to 10 in S7.2; the palm's deepest 6: -9 at 4126;
+(3) her elbow 7 cm over his arm where it crosses: 9 to 14 in S4.7, up to 21 in S4.7b, **14 to 26 in S7.2** (a tall lead: her upper arm can't cross a 30 cm reach higher than about 133 to 142 without her elbow lifting), so S7.2 still reads winged and her wrist sits up to 3 cm above her chin there;
+(4) S2.5's forearm: 13 mm inside her torso's skin at 842 to 846 (bone; with its radius about 4 cm) and 4 at 868, through her left arm by 11 at 846: his arm is 52 of 57 cm there, the elbow can only be 3 to 4 cm off the line from his shoulder to the hand. That whip would have to be closer or the palm nearer her side;
+(5) S7.2 without the lean, 2.9 cm at 4104 and under 6 at 4087 to 4113 and 4128 to 4135: not seen (the whispers lean), but it's what other couples' tall leads get;
+(6) the hand's path: 2014 and 2065 read -49 and -23 at the thumb by the nearest face and +11 and +23 (inside) by the radius; by eye in the stills at 2011 and 2014 the thumb is outside her (`bc_d3` and `renders/.../lean_2012_*`). I can't call it clear.
+Also: his fingers are fanned (the rig's own spread, curls alone can't close them) in the behind stills; gap in forming 5.6 to 5.8 (828 to 830, 2172 to 2176).
+**Process slip:** for about a minute at 17:52 six of my Blenders ran (three inert checks and three palm measures): I started the second set before the first had ended. Not repeated.
+
+**Not done:** the other 16 whips, D, crowd, the class's checks on anything but the tail; S11.8/S12.1; the fingers' parity against her; the spread; the hands' close stills of the new drape against his sleeve; the twist branch on every other lead (S2.5 and S7.2 are the two it was found in, and it will be the same in the class and the crowd: check with the `n err` trace before solving); lead's reach after `reach_adapt` at the far couples.
+**Stills:** `renders/m5/scenes_review41i/` in S4.7, S4.7b, S7.2, S2.5: forming, middle (two) and letting go, each `left`, `behindL`, `front`, `plan` (the shot's planned camera; S2.5's is its own, close on his face).
+
+### Forty-first round, part E, the class: the hold on every couple, eight spans, D and the clone floor (not installed)
+
+18:00 to 20:31 (2.5 h box for this and part F). Scratch `scratch/m3_dance/r41g/`. Config of record `cfg/h7.json`; the class spans are solved on it but the tail, taken from `cfg/h5.json` (it differs by `half_s_tall`, 0.0004 s for lead2, and the clone couple's `place_dx` line) (sha e57cb20ef867); `blender/dance.py` sha 7c99d8afc2c7 and `blender/dance_body.py` sha 14d9419549e3, uncommitted (copies `dance_final5.py`, `dance_body_e3.py`). Solved from a frozen copy (`r41g/fz5`). One slip, reported at once here: at 19:16 my queue started three Blenders while two others of mine ran, five for about 20 seconds; the runner now counts every Blender before each launch. Nothing committed or installed, no crowd solved.
+
+**The six fixes**
+1. **The tall lead** (by his arm's length over 0.571 m): his elbow 6.5 cm lower (`his_elbow_tall`), her elbow's place 7 cm further left and 4 less ahead and 1.5 lower (`her_elbow_tall`), her hand further down his arm (`on_arm_arm` 1.5 to 2.2: at 0.27 to 0.52 of the way from his shoulder with and without the lean). Her elbow's height and her wrist: table.
+2. **No-lean gap:** `gap_up_m` 7 cm, `gap_rise` 1.0, `gap_out` 0.4; her hand comes down on his arm from the top (`az_from` 20 to 80 degrees, `rise` 7 cm); while his arm is near straight and the hold still forming the palm is further round to her left and slides in as they close (`far_x`, by the share of his arm, 0.88 to 0.95, up to 4 cm). Tables.
+3. **S2.5:** by whip (`place_dx`: lead, follow, beat, metres): 3.2 cm further left, forming included (palm 15 cm left). The same for follow5's three whips (verse 1 34, chorus 1 79, rotation 2 159): **her shirt stands 4 to 8 cm off her back there** (follow5 wears the loose `male_casualsuit01`), so the palm lay 10 cm out on a fold, the wrist at its clamp (61 degrees, the palm 36 degrees off her back). That was the twist check's finding.
+4. **The twist check:** `r41g/twist.py` (from joints: his palm's normal against her back's at the palm's place, the normal's azimuth fitted from the palms whose skin lay flat: 36 degrees at 11.5 cm left, 3.1 a cm), every lead, every whip, under 30. It should go to `scripts/m5/` with `whip_arms.py` (the coordinator's).
+5. **Shoulder frames:** the tail's 13 were **follow3's left shoulder turning in past 90 degrees** (count 2.5 to 3.1, her arm at 95 to 115 of elevation, elbow nearly straight and bending out, 2008 to 2018 and 2168 to 2171). Her elbow was set out to the side while her hand was still on its way to his arm. Now (`straight`, 0.78 to 0.92 of her reach) its place is up to 12 cm lower while her arm is near straight. Class totals below.
+6. **His fanned fingers:** index 6 degrees, ring 6 and little finger 8 toward the middle one, about the proximal joints' own X (`spread` in `_set_fingers`; probed, index to middle 46 to 38 mm). And `finger_fit`: each finger's knuckle straightened or bent until its nearest joint or tip is 11 mm off her clothes (4 degrees a frame, 28 out, 14 in): fingers had gone 2 to 3 cm into slimmer women's backs.
+
+Found and fixed on the way: **verse 1's lead4 (shot S2.7's other couple): the palm stood 4 to 5 cm off follow4's back** (`back_close` 586: bones 53 mm off, fingers 36 to 45). Two causes: the far-arm slide asked for 15.5 cm left, past the edge of her back, and the plane was drawn out behind her (`edge_m` 2 cm in from where her back ends, not for the whips placed by hand); and the round 12 guard (the rest-shape body's outline 3 cm out) held it there (`guard_off`). Checks of the hold at the time of the solve passed: the twist and the arm checks can't see it, the skin's do.
+
+**Standing checks and the limits** (class totals, 8 spans; installed / round 40 / d9 / this)
+
+| | hands over 1.3 m/s | jumps | elbow frames over 3 cm | wrist frames over 3 cm | shoulder frames | whip entries ok |
+|---|---|---|---|---|---|---|
+| installed | 4 | 2 | 39 | 2 | 86 | 19 |
+| round 40 | 5 | 2 | 88 | 2 | 125 | 18 |
+| d9 | 11 | 8 | 101 | 8 | 316 | 19 |
+| **this** | 10 | 1 | 29 | 1 | 79 | 19 |
+
+By span, this (over 1.3, jumps, elbow, wrist, shoulder, whips): verse1 (5, 1, 7, 1, 16, 6); rotation1 (0, 0, 4, 0, 10, 1); chorus1 (0, 0, 8, 0, 9, 3); chorus1_tail (1, 0, 2, 0, 1, 2); verse2 (0, 0, 0, 0, 5, 1); rotation2 (1, 0, 2, 0, 11, 2); chorus2 (2, 0, 2, 0, 4, 2); verse3 (1, 0, 4, 0, 23, 2).
+
+| limit | now | |
+|---|---|---|
+| one-frame elbow steps, class, no more than 8 (`classsteps`) | **1** (follow5 right 1804, 3.0 cm) | met |
+| and none in the five whip windows; D | none; D **0** (installed 3, one of 11.5 cm) | met. Not a one-frame step but over 3 cm a frame: follow3's left elbow 2015 (5.8), 2016 (4.0), as her arm comes up |
+| hand jumps, no more than 3 | **1** (lead1 left 865, 3.2 cm) | met |
+| hands over 1.3 m/s, no more than 8 | **10**, all 1.31 to 1.35: follow0 right three times in verse 1 (there installed), follow5 right 97.45; new: follow1 left at 30.93 and 39.47 (1.31, 1.32: her hand up to lead1's arm), lead1 left 197.7, follow3 right 196.86 and 205.74, follow0 right 161.66 | **missed by 2** |
+| shoulder frames, no more than 125 | **79** (installed 86, round 40 125): the whips' part is 2 left (follow's left) and 6 right | met |
+| her arm folded under 25 degrees | **0** (installed 575) | met |
+| his arm above hers, and gap, `whip_arms.py` | **0%** in all; least 5.4 (chorus 1 lead1/follow2 at 1477), 5.6, then 5.9 up | 5.5 in the hold met but there and S6.9 |
+| built rig against joints | **0 of 186,660 joint-frames over 0.3 cm** (every second frame, every dancer, 8 spans; most 0.01) | met |
+| follow legs, hips, heads against installed | **0.000** in every span but the leaning lead's head: 0.247 (S6.9), 0.387 (S4.7), 0.146 (S7.2) | the follows 0.000; the leads' heads as in gate 2 (0.38) |
+| joined hands over 12 mm in the hold and 12 frames either side | **none in 20 holds** (most 8 mm) | met |
+| palm facing over 30 degrees, every whip | **0 frames of 768** | met |
+
+**Every whip, from the joints** (`whiptab.py`; hold = frames at weight over 0.9; "forming" = 8 frames either side; palm facing = the twist check's angle)
+
+| span | couple | hold | gap, hold: median (least) | least, forming | under 5.5 | bend: median (range) | palm left / z | facing: median (most) | reach share | her elbow z, most | his over hers |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| verse1 | lead1/1 | 681-719 | 8.6 (7.6) | 6.5 at 673 | 0 | 36 (31-54) | 10 / 111 | 11 (15) | 0.82, most 0.88 | 134 | 0 |
+| verse1 | lead1/1 | 841-878 | 8.6 (7.8) | 6.7 at 833 | 0 | 36 (31-51) | 10 / 111 | 11 (15) | 0.82, most 0.86 | 133 | 0 |
+| verse1 | lead3/3 | 841-878 | 8.5 (7.7) | 6.8 at 833 | 0 | 35 (26-45) | 15 / 107 | 5 (14) | 0.87, most 0.92 | 129 | 0 |
+| verse1 | lead4/4 | 562-599 | 8.5 (6.4) | 6.3 at 554 | 0 | 43 (32-56) | 10 / 106 | 9 (11) | 0.91, most 0.93 | 131 | 0 |
+| verse1 | lead5/5 | 721-758 | 8.5 (8.1) | 6.7 at 713 | 0 | 32 (19-41) | 15 / 110 | 9 (13) | 0.84, most 0.87 | 133 | 0 |
+| verse1 | lead6/6 | 721-758 | 8.6 (8.0) | 6.9 at 713 | 0 | 38 (33-49) | 9 / 113 | 11 (16) | 0.82, most 0.85 | 136 | 0 |
+| rotation1 | lead3/4 | 1278-1315 | 8.5 (6.8) | 6.3 at 1270 | 0 | 37 (31-54) | 10 / 105 | 11 (15) | 0.86, most 0.90 | 129 | 0 |
+| chorus1 | lead1/2 | 1478-1515 | 8.3 (5.8) | 5.4 at 1477 | 1 | 36 (30-50) | 12 / 109 | 6 (10) | 0.88, most 0.93 | 136 | 0 |
+| chorus1 | lead3/4 | 1797-1834 | 8.5 (6.8) | 6.7 at 1789 | 0 | 38 (30-50) | 10 / 105 | 11 (15) | 0.86, most 0.90 | 128 | 0 |
+| chorus1 | lead4/5 | 1617-1654 | 8.5 (7.9) | 6.2 at 1609 | 0 | 40 (24-50) | 15 / 110 | 10 (13) | 0.91, most 0.94 | 132 | 0 |
+| chorus1 | lead6/0 | 1737-1774 | 8.5 (7.5) | 6.8 at 1729 | 0 | 44 (35-60) | 10 / 105 | 13 (18) | 0.87, most 0.91 | 128 | 0 |
+| chorus1_tail | lead2/3 | 2017-2055 | 6.4 (6.2) | 6.2 at 2043 | 0 | 40 (26-43) | 12 / 107 | 5 (19) | 0.83, most 0.86 | 133 | 0 |
+| chorus1_tail | lead2/3 | 2178-2216 | 6.3 (5.6) | 5.3 at 2175 | 1 | 40 (15-43) | 11 / 107 | 5 (22) | 0.83, most 0.85 | 129 | 0 |
+| verse2 | lead1/2 | 2880-2918 | 8.3 (6.8) | 6.1 at 2872 | 0 | 37 (31-43) | 12 / 109 | 6 (9) | 0.87, most 0.92 | 132 | 0 |
+| rotation2 | lead3/5 | 3221-3258 | 8.6 (7.8) | 6.6 at 3213 | 0 | 31 (19-46) | 15 / 110 | 9 (13) | 0.86, most 0.90 | 132 | 0 |
+| rotation2 | lead5/0 | 3220-3258 | 8.5 (7.8) | 6.6 at 3212 | 0 | 39 (30-52) | 10 / 105 | 12 (18) | 0.84, most 0.88 | 128 | 0 |
+| chorus2 | lead0/2 | 3823-3861 | 8.5 (6.9) | 6.8 at 3815 | 0 | 38 (34-47) | 12 / 109 | 6 (10) | 0.87, most 0.91 | 131 | 0 |
+| chorus2 | lead1/3 | 3944-3982 | 6.5 (4.5) | 4.4 at 3936 | 2 | 38 (9-44) | 12 / 107 | 2 (25) | 0.83, most 0.86 | 133 | 0 |
+| verse3 | lead1/3 | 4105-4143 | 6.8 (5.9) | 4.7 at 4097 | 1 | 36 (20-43) | 12 / 107 | 2 (26) | 0.83, most 0.85 | 133 | 0 |
+| verse3 | lead5/0 | 4226-4263 | 8.5 (7.5) | 6.8 at 4218 | 0 | 40 (34-56) | 10 / 105 | 13 (19) | 0.84, most 0.89 | 128 | 0 |
+
+**The palms, from the built rig's meshes** (`back_close`'s measure, one settled frame a whip; mm; clothes without hair, hair in brackets where she has some on her back)
+
+| frame | couple | bones off | within 10 mm | palm deepest / median | fingers (thumb) deepest | bend | left / z | palm off her normal |
+|---|---|---|---|---|---|---|---|---|
+| verse1 586 | lead4 | 24 | 54% | -5 / 7 | -7 (-24.0) | 42 | 10 / 105 | 16 |
+| verse1 705 | lead1 | 23 [hair: 23, 67%, 4, fingers -32] | 56% | -7 / 4 | -13 (-21.0) | 36 | 10 / 111 | 8 |
+| verse1 745 | lead5 | 21 | 45% | -16 / 12 | -3 (-29.0) | 21 | 16 / 110 | 18 |
+| verse1 745 | lead6 | 24 | 50% | -3 / 7 | -2 (-16.0) | 36 | 10 / 113 | 16 |
+| verse1 865 | lead1 | 23 [hair: 23, 65%, 4, fingers -30] | 56% | -7 / 4 | -13 (-21.0) | 37 | 10 / 111 | 8 |
+| verse1 865 | lead3 | 17 | 57% | -18 / 6 | -5 (-27.0) | 27 | 16 / 107 | 21 |
+| rotation1 1302 | lead3 | 25 | 54% | -3 / 7 | -9 (-18.0) | 38 | 10 / 105 | 16 |
+| chorus1 1502 | lead1 | 26 | 54% | -11 / 7 | -10 (-17.0) | 43 | 11 / 109 | 28 |
+| chorus1 1641 | lead4 | 21 | 40% | -18 / 12 | -2 (-36.0) | 24 | 16 / 110 | 19 |
+| chorus1 1761 | lead6 | 26 [hair: 26, 64%, 9, fingers -26] | 54% | 1 / 9 | -10 (-11.0) | 45 | 10 / 105 | 7 |
+| chorus1 1821 | lead3 | 25 | 53% | -3 / 8 | -8 (-18.0) | 41 | 10 / 105 | 10 |
+| chorus1_tail 2041 | lead2 | 33 [hair: 20, 46%, 6, fingers -3] | 9% | -8 / 15 | 7 (-4.0) | 40 | 11 / 106 | 23 |
+| chorus1_tail 2202 | lead2 | 34 [hair: 20, 45%, 6, fingers -0] | 7% | -7 / 16 | 8 (-4.0) | 41 | 11 / 107 | 16 |
+| verse2 2904 | lead1 | 25 | 56% | -12 / 6 | -11 (-18.0) | 41 | 11 / 109 | 20 |
+| rotation2 3244 | lead5 | 23 [hair: 23, 69%, 6, fingers -32] | 59% | -2 / 6 | -12 (-15.0) | 38 | 10 / 105 | 17 |
+| rotation2 3245 | lead3 | 21 | 42% | -18 / 11 | -2 (-30.0) | 23 | 16 / 110 | 18 |
+| chorus2 3847 | lead0 | 24 | 57% | -9 / 7 | -8 (-14.0) | 42 | 11 / 109 | 28 |
+| chorus2 3968 | lead1 | 35 [hair: 21, 41%, 6, fingers 2] | 10% | -10 / 17 | 9 (-8.0) | 41 | 11 / 106 | 20 |
+| verse3 4129 | lead1 | 34 [hair: 20, 46%, 5, fingers -0] | 11% | -11 / 15 | 7 (-10.0) | 40 | 11 / 106 | 19 |
+| verse3 4250 | lead5 | 23 [hair: 23, 69%, 6, fingers -31] | 60% | -1 / 6 | -12 (-14.0) | 41 | 10 / 105 | 7 |
+
+**D and the clone floor:** solved on `cfg/h7.json`: `on/clones_solve_D_h7` (legs and hips 0.000 for all five against installed; heads lead1 0.135, clone_lead 0.365, others 0.000; hands over 1.3 m/s 1, jumps 0, elbow steps 0, shoulder 0), placed in `out/dance` and `on/crowd`; `on/clones_solve_h6` (the clone floor: no whip on it, legs, hips and heads 0.000, over 1.3 m/s 1, installed 0). D's two holds (7046 to 7085): lead1 gap 6.4 (least 4.8), bend 38 (31 to 43), palm 12 cm left at 107, facing 2 (10); clone lead 7.0 (6.0), bend 29 (13 to 41), 15 at 110, facing 11 (20). Under 5.5: lead1 7024 to 7031 (least **3.7 at 7029**, the hold forming under the lean) and 7047, 7048. Rig 0.03 cm at most over the span. Skin at 7069: lead1 bones 36 mm off her shirt, 21 off her hair; clone lead 21, 48% within 10 mm, palm median 9 (thumb 31 mm in a fold of the loose shirt). The clone couple's place is why `place_dx` has their line: figure 27's shirt.
+
+**Lean against no lean** (windows, `nolean_win.py`): S7.2's window: her body, her hands and his right hand 0.0000 to 0.0001 with and without, his left 0.0035 cm. S6.9, S4.7, S4.7b and D's were not rerun on the last config (the windows were cut to fit the box). No-lean holds, `nolean_tab.py`: S7.2 least 6.2 (one forming frame 4097 at 4.7), bend 26 to 49; S6.9 least 6.0 (one forming frame, 3936 at 4.4), bend 17 to 50.
+
+**Not met or not checked:** hands over 1.3 m/s 10, two over the limit (the two new follow1 peaks are 1.31 and 1.32; a wider half-window on her hand's weight, `half_s`, would bring them under but a half-window by arm length (`half_s_tall`) put a 7 cm jump at the weight's onset, because the pre-hold block computes its own weight without it: dropped). S6.9's lean comes in over her hand: the gap is 4.5 at 3951 for two or three frames (4.3 in the last solve), 4.4 at 3936 forming. The last config's S4.7, S4.7b, S6.9 and D lean against no lean; grip-off against round 40's tail (inert) was not rerun this time, only the installed config and d9 on rotation 2, on this code: 0.0 m each (`bit_inst`, `bit_d9`). follow5's three whips: the thumb is 29 to 36 mm in a fold of the loose shirt and the index and middle fingers in verse 1 (705, 865) 30 to 32 mm in her braid, not her back. Where she has long hair (follow3) his palm lies on the hair, 1.5 cm over the shirt. The crowd: not solved.
+
+**Stills:** `renders/m5/scenes_review41j/`: every whip from the left and from behind-left at its middle (`<span>_<lead>_<frame>_left.png`, `_behindL.png`).
+
+### Forty-first round, part F: the free spin, a plan and one worked example (not installed, the crowd not solved)
+
+Decisions 132, human interventions 45. Scratch `scratch/m3_dance/r41g/`. Code: `blender/dance.py` (`Floor._free_spins`, `_free_spin_arm`, `_fs_style`, `_FsCurve`, the invite's fingers in `grip_hands`), all off without the config's `free_spin` key. Stills: `renders/m5/scenes_review41k/`.
+
+**How it is built** (posing only: no plan, step, count, foot or spin is touched)
+- **Events:** every SPIN, and the tuck turns the config names (`free_spin.tucks`: lead, follow, beat). A named tuck's link is seen by the hands with its weight taken out between the release and the take and its raise replaced by the spin's (0.55 by 2.95, down 4.2 to 5.4); the plan's own weight and raise, and so the physics, are untouched.
+- **Before the release:** the spin's part-way raise counts as a tuck's, so the grip code gives it the tuck's palm to palm (full from a raise of 0.45).
+- **His left hand:** from 0.7 to 0.2 beat before the release its free place becomes the open position's: the cup's facing (`fingers_up`, `lead_palm_up`, the cup's own finger angles), 20 cm left of his middle (times his arm's length), 15 cm over his hips, as far ahead as her distance less 38 cm, between 28 and 50 cm and low-passed. It ends only once she has it (0.2 to 0.8 beat after the take), so a rotation's release is the rig's own.
+- **Her hands:** compact, in front of her waist (10 cm either side, 21 ahead, 13 over the hips) instead of 26 to 54 cm out; her left arm comes in from the wind-up's sweep over two beats.
+- **Styling** (`free_spin.style`, by event and role, and `free_spin.styles`): one arm's place from its own shoulder, up and back half a beat before the take. Never the hands that meet: her left, his right. His left is the invitation for everybody.
+
+**The worked example: verse 1, beat 46, lead4 and follow4** (a woman leading a woman; both dance at 0.88). She styles (her left hand to her chest, the elbow in), her lead doesn't. `cfg/f4.json` (and again on the class's `cfg/f7.json`), window 44 to 56, frames 957 to 1053.
+
+| count | installed: his left hand | now |
+|---|---|---|
+| 2.9 to 3.8 | 2 to 6 cm between the palms, not palm to palm by type | 6 to 8 cm between the palms' centres, palm to palm, at 30 cm over his hips less his shoulder (z 55 to 56 cm over the hips) |
+| 4.3 | 38 cm over the hips, on its way down | 41, still with hers (14 cm apart) |
+| 4.7 | 24 left, 19 ahead, 12 up | 23, 30, **23** |
+| 4.9 to 6.4 | **30 left, 17 ahead, 6 up, hanging** | **24 to 25 left, 30 to 38 ahead, 19 up**: 109 to 111 cm over the floor, hers 97 to 102 |
+| 6.5 to 6.9 | coming up, 26 to 31 cm apart | 26 cm apart at 6.5, 10 at 6.8: she comes to it |
+| 7.1 on | | her middle or ring tip 2 to 3 cm from his middle or ring joint (the cup's) |
+
+His chest is 1 to 5 degrees off her from 4.3 to 7.9 (the rig's own). His left hand moves at most 1.04 m/s over the floor. Her wrists: 1.22 and 1.21 m/s (2.4 and 2.5 installed: her hands were out at 45 cm). One-frame change of a step no more than 0.9 cm at the wrists (1.7 at her right elbow, 984). Her arms and his inviting arm: 10.0 cm apart at least between bones (1035, her hand coming to his). Any hand to a face: 26.3 cm at least (988, the raised palms).
+First tried: her left elbow lifted out to the side as styling. Her lead's hand is 63 cm from her there and it swept through his (3.3 to 3.6 cm between bones, 1000 to 1002); the styles are kept inside 25 cm of her axis.
+With and without the free spin in the same window (`fs_f5`, `fs_base`, the class's config): legs, hips and head **0.0000** for both of them and every other dancer, the other dancers' arms 0.00; only their four arms move (up to 44 cm, hers). Not checked: the built rig of the window against its joints, the skin of the raised palms, the take's mesh, the planned camera beyond four stills (S2.7: lead4 and follow4 are small behind the main couple; 969, 985, 997 read, 1009 is behind a dancer the shot's hidden list would take out).
+
+**Tuck turns to make free spins: 9 of the 27 that aren't the main couple's** (31 by the spans' instance lists, 4 of them the main couple's; one SPIN exists). Left out: the four of the main couple; the ones the hands let go of at 48 (the rotation); 72 to 76 and 92 to 98 (S4.1's "reel me in", S4.6's "back into the push"); 66 (S3.2b is every couple's hands joined down the floor, 69 to 72); any followed by a whip (lead1 26, lead6 28) and the tucks in pairs that would leave the same couple spinning twice.
+
+| couple, beat | free frames (count 4.2 to 5.8) | shots | next | styling |
+|---|---|---|---|---|
+| lead0 / follow0, 30 | 664 to 696 | S2.3 close on her face; S2.4 overhead, the main couple | SP 36 | none (0.74, 0.58) |
+| lead0 / follow1, 60 | 1262 to 1294 | S3.2 insert, Lead 2's hand; S3.2a from 65 (1298) the line of leads | UAP 66 | his right arm's small sweep |
+| lead1 / follow2, 86 | 1780 to 1812 | S4.5 medium, her glance | SP 92 | none (0.47, 0.51) |
+| lead5 / follow6, 138 | 2823 to 2855 | S5.6 close, S5.7 medium | SP 144 | none |
+| lead2 / follow4, 156 | 3184 to 3216 | S6.2 insert, S6.2a the line of leads | LSP 162 | his right arm |
+| lead0 / follow2, 177 | 3605 to 3638 | S6.5 feet, S6.6 overhead wide | SP 183 | his right arm |
+| lead3 / follow5, 185 | 3766 to 3799 | S6.7 wide, S6.8 medium | UAP 191 | his right arm |
+| lead4 / follow6, 186 | 3786 to 3819 | S6.8 medium, the main couple | TUCK 192 | none, though he could (0.88): not everybody does |
+| lead4 / follow6, 210 | 4270 to 4302 | S7.4 insert, S7.5 medium | SP 216 | none |
+
+None of these shots is planned about these couples' hands; I read the camera plan's subjects, I haven't looked through the cameras. Levels (`config/dance.json`'s draw, from the rig): lead0 0.74, lead1 0.47, lead2 0.92, lead3 0.95, lead4 0.88, lead5 0.69, lead6 0.66; follow0 0.58, follow1 0.76, follow2 0.51, follow3 1.00, follow4 0.88, follow5 0.52, follow6 0.50. The rule used: 0.70 and over may style; who does is the table, not a draw (a seeded stream per event if the list grows). Follows styling so far: follow4 at 46 only (the named tucks' follows are 0.50 to 0.76: follow1's at 60 could).
+**A tuck's free window is short:** her turn is 3.9 to 5.85 and the pattern is six counts, so with the release at 4.0 to 4.5 and the take at 5.5 to 6.4 (the poses average the weight over 0.45 s either side) the hands are apart for about a beat. That is enough for the invitation and no more: a styled arm there is the free one, from 3.0, not the one that meets.
+
+**The crowd:** 92 tuck turns by instance (51 verse 1, 16 rotation 1, 22 chorus 1, 2 chorus 1's tail, 1 verse 2) and no SPIN. Same hook (the crowd is a Plan too): a third, every third in slot order, less the couples within 2 m of a planned camera's near plane, named in `free_spin.tucks` by lead, follow and beat; styling by the crowd's own levels. Not solved.
+
+**Open:** the take's beats for a tuck (5.5 to 6.4, the hand's weight full by 7.0 of the count, as the next pattern starts); whether an overhead tuck turned into a low free spin should still show the raised hand for an instant (it goes to 0.55, chest height); the tuck's own free spin and the lead's styled arm have **not been solved or looked at** (jobs `fs_t1`, `fs_t2` were cut for time): the plan rests on the one worked spin; the crowd floor overrides nothing but needs `_free_spins` called on its own plan (`Floor._fs` defaults to none, so the clones and the crowd are untouched for now).
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9316,6 +9567,29 @@ scratchpad, not kept:
 262. **`kpcheck.py` as a standing check** (the keyed rig against `joints.npz`, every round): `scratch/m3_dance/r41d/kpcheck.py` (and the coordinator's `rig_vs_kp.py`).
 263. **Re-solve needed before anything is installed:** the crowd, D's variants, the freeze, the door and the montage on d9.
 264. S2.5's whip (verse 1, lead3/follow3): his arm is at full reach at 868: the pelvis gap there, or a place nearer her side (`reach_out`), or accept.
+
+### Forty-first round, part E (for decisions 137-ish)
+
+265. **`cup.back_hand.under`**: the closed hold with his arm under hers and hers over it, both elbows placed in her chest's frame (`cfg/ee.json`); one whip tested.
+266. **`cup.meet`**: his left hand up to her fingers in the hold.
+267. **`_mesh_surface`** (his palm on her posed clothes in the final pass, `back_hand.mesh`) and **`_chest_hist`** (his hand low-passed and capped in her chest's frame).
+
+### Forty-first round, part E, second gate (for decisions 137-ish)
+
+268. **`cup.back_hand.under` drape** (`her_elbow`, `az_deg`, `gap_m`, `on_arm_arm`), **`fit` "ray"**, **`path_m`**, **`roll_deg`**, **`reach_adapt`**, **`thumb1`** and per-finger curls (`cfg/gate2.json`).
+269. **`twist_wrap`** (`dance_body.hand_to`): a forearm stuck at the end of its range put his hand on her backwards in two windows of three; a standing check of the palm's normal error in every hold is worth having.
+270. **`lean_clav_deg`**: his shoulder held near its place in the lean by the collarbone alone.
+271. **`cup.meet`** in the hold.
+
+### Forty-first round, part E, the class, and part F (for decisions 138-ish)
+
+272. **The tall lead's hold** (`his_elbow_tall`, `her_elbow_tall`, `on_arm_arm` 2.2, `gap_up_m` 0.07, `gap_rise`, `gap_out`): her elbow 125 to 133 cm in the whispers, her hand 27 to 52% down his arm (`scratch/m3_dance/r41g/cfg/h7.json`).
+273. **Places by whip** (`place_dx`): S2.5's couple, follow5's three whips and the clone couple's D hold, 3.2 cm further left; follow5's loose shirt (figure 27, the clones' too) is why.
+274. **`far_x`** (the palm further round while his arm is near straight and the hold still forming), **`edge_m`** (never past the edge of her back) and **`guard_off`** (the round 12 rest-shape guard off in the mesh hold).
+275. **`az_from`, `straight`:** her hand comes down on his arm from the top, her elbow lower while her arm is straight: class shoulder frames 84 (installed 86, round 40 125).
+276. **`finger_fit` and `spread`:** each finger laid on her back; the fingers' fan closed 6 to 8 degrees at the knuckle.
+277. **Two standing checks:** `twist.py` (his palm against her back, every whip, under 30 degrees) and `back_close`'s skin measure on every whip after a class solve (`span_checks.py` does it, the built rig and the stills in the solve's own process, for about 10 s a whip): the twist check, the arm check and the gap all passed with a palm 4 cm off her back.
+278. **The free spin, part F** (`free_spin`): posing only; nine tuck turns named; the styled arm is never the one that meets; the crowd by the same hook once the class is taken.
 
 ## Open questions for the human
 
