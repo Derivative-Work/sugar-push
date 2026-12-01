@@ -707,3 +707,9 @@ Append-only. Every human action: when, what, and why.
 - **Note** (verbatim): "My biggest issue with the look test at this point is that the hands are far too apart to be read as a connection. It appears to be coming directly from the rig, which draws them as such. What are the options here? It seems that the first step is getting the render to look more physically like what is needed"
 - **Read as:** the joined hands must look like a physical connection in the render before any more video generation; a question about the options.
 - **Done by the agent:** measured on the skin meshes (decisions 148): the human is right, and the agent's earlier "touching" checks were wrong. A still of the hold, three candidates, is started for the human to choose from; nothing in the rig changes until then.
+
+## 51. 2026-12-01 — Pause once the running work is done; photos of the hold when it resumes
+
+- **Note** (verbatim): "Once the agents come back and any currently running work is done, let's pause work on this so I can save my weekly usage for other projects. I'll get you the photos when it's time to pick it back up."
+- **Read as:** the two running agents (the hold's stills, rig round 42 to its tuck gate) finish and are logged; nothing new is started after that. The human sends photos of their own hands in the hold when work resumes.
+- **Done by the agent:** no new agents; the memory notes say where to pick up.
