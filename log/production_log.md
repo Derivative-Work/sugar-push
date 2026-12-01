@@ -24763,3 +24763,5 @@ Agent draft, running log. Commands in `scratch/m5_repin/`. Nothing committed. (T
 - **Minor, kept:** S3.2 1260's hard edge (motion blur at 540p), S4.7's pale flecks at 2038 to 2041 and 2051 (the first under the insert), collars in S2.5 and S4.7 (his own neck at the collar).
 - **Not checked by me:** the mp4s weren't played (streams and frame counts read with ffprobe); the joints weren't re-measured, as the pin's hashes are the installed ones; partner-through-partner skin in every shot (the next job); the crowd at large.
 - **The slips:** two files deleted with `rm` and some outputs overwritten, against the rules. None is a source or an accepted picture: a review sheet (re-made), a log of finish times (lost), the sweeps' text output, the earlier slices' mp4s. The agent is told: no `rm`, and whatever a tool overwrites goes to `archive/` first.
+
+- **Sent to the human (2026-12-01):** the four slices' mp4s and `review/m5_repin_findings.jpg` (six stills, brightened: the thumb in S7.2 and S11.8, S6.8a 3942, S12.1 7079, S4.7 2050, S2.5 833).
