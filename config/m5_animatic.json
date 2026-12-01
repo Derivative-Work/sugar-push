@@ -1,8 +1,8 @@
 {
  "_doc": "M5 stage 3, the Blender animatic (decisions 68 stage 3): every shot camera-real in Blender at 540p, cut to the draft audio with the overlays, no generation. Read by blender/m5_animatic.py (the shots' set-up and renders), scripts/m5/animatic.py (the driver: the rig pin, the crowd's poses, the render queue, the tracks for the overlays, the edit, the sheet and the checks) and remotion/src/animatic/ (the slice's overlay layer). Slices run on the same pipeline: add a slice's shots here.",
  "rig_pin": {
-  "commit": "3d23d4b",
-  "_commit": "slice 1 was rendered on 955e3e9 (round 31) and its S4.2 on 37a54e3; slice 3 on 37a54e3 (round 32); bbcfa32 (round 33) pinned for slices 2 and 4's builds (decisions 103); d8c808d is round 34 (the whispers' joined hand turned about the palm, the hook eased; decisions 104), pinned for slice 2 and the re-renders of slices 1 and 3 on the camera plan's fifth pass (ff643d1, decisions 106); 3d23d4b is round 35 (the whip at 348, solve D re-solved; decisions 109), pinned for slice 4 and the A24 banner and S6.9a re-renders (decisions 110). Between d8c808d and 3d23d4b only dance_clones.py, dance_scenes.py and clone_rig_D.json changed; the class's dance.py and every span's export but solve D's are as they were",
+  "commit": "61ff588",
+  "_commit": "slice 1 was rendered on 955e3e9 (round 31) and its S4.2 on 37a54e3; slice 3 on 37a54e3 (round 32); bbcfa32 (round 33) pinned for slices 2 and 4's builds (decisions 103); d8c808d is round 34 (the whispers' joined hand turned about the palm, the hook eased; decisions 104), pinned for slice 2 and the re-renders of slices 1 and 3 on the camera plan's fifth pass (ff643d1, decisions 106); 3d23d4b is round 35 (the whip at 348, solve D re-solved; decisions 109), pinned for slice 4 and the A24 banner and S6.9a re-renders (decisions 110). Between d8c808d and 3d23d4b only dance_clones.py, dance_scenes.py and clone_rig_D.json changed; the class's dance.py and every span's export but solve D's are as they were; 61ff588 is round 41's final solve, installed (decisions 140): the class's eight spans, D and its variants, the clone floor, the crowd's 42 groups, the freeze, bridge and montage, all on the grip (config/grip_rig.json final2, 0c474c94daf0, read by dance.py at import and so pinned with it), pinned for the whole re-render (decisions 140, the re-pin)",
   "files": [
    "blender/dance.py",
    "blender/dance_steps.py",
@@ -16,7 +16,8 @@
    "config/clone_rig_D.json",
    "config/box_rig.json",
    "config/scenes_rig.json",
-   "config/whispers_rig.json"
+   "config/whispers_rig.json",
+   "config/grip_rig.json"
   ],
   "dir": "scratch/m5_animatic/pinroot",
   "_what": "the accepted rig (round 31 as committed; dance.py, dance_steps.py and dance.json last changed at round 30, 96f411b) pinned while round 32 edits the working copies: these files from the commit into dir/<path>, every other top-level entry of the repo symlinked into dir (so the pinned modules' ROOT is dir, their footwork caches hit cache/dance_plan/ as committed, and the rest of config/ is the working one). blender/m5_animatic.py imports dance and dance_steps from dir/blender before anything else. M5_PIN=scratch (blender/m5_crowd.py) is the precedent"

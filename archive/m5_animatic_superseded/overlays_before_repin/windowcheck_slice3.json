@@ -1,0 +1,832 @@
+{
+ "S8.1": {
+  "year": "2026",
+  "frames_checked": 11,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "4467": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4477": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4487": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4497": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4507": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4517": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4527": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4537": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4547": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4557": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4567": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S8.2": {
+  "year": "2026",
+  "frames_checked": 13,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "4568": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4578": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4588": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4598": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4608": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4618": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4628": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4638": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4648": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4658": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4668": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4678": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4688": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S8.3": {
+  "year": "2026",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "4689": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4699": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4709": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4719": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4729": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4739": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4749": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4759": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4768": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S8.3a": {
+  "year": "2026",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "4769": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4779": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4789": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4799": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4809": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4819": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4829": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4839": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4849": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S8.4": {
+  "year": "2026",
+  "frames_checked": 15,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "4850": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4860": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4870": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4880": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4890": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4900": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4910": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4911": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4920": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4930": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4940": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4950": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4960": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4970": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4971": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.1": {
+  "year": "2026",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "4972": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4982": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "4992": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5002": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5012": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5022": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5032": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5042": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5052": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.2": {
+  "year": "2026",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "5053": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5063": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5073": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5083": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5093": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5103": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5113": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5123": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5132": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.5": {
+  "year": "2026",
+  "frames_checked": 7,
+  "frames_seen": 7,
+  "max_points_seen": 6,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [
+   5295,
+   5305,
+   5315,
+   5325,
+   5335,
+   5345,
+   5355
+  ],
+  "per_frame": {
+   "5295": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5305": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5315": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5325": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5335": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5345": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5355": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.6": {
+  "year": "2026",
+  "frames_checked": 7,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "5356": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5366": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5376": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5386": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5396": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5406": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5415": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.7": {
+  "year": "2026",
+  "frames_checked": 15,
+  "frames_seen": 15,
+  "max_points_seen": 6,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [
+   5416,
+   5426,
+   5436,
+   5446,
+   5456,
+   5466,
+   5476,
+   5477,
+   5486,
+   5496,
+   5506,
+   5516
+  ],
+  "per_frame": {
+   "5416": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5426": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5436": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5446": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5456": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5466": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5476": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5477": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5486": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5496": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5506": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5516": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5526": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5536": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   },
+   "5537": {
+    "in_frame": 9,
+    "seen": 6,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.8": {
+  "year": "2026",
+  "frames_checked": 10,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "5538": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5548": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5558": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5568": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5576": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5578": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5588": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5598": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5608": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5614": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ },
+ "S9.9": {
+  "year": "2026",
+  "frames_checked": 19,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "lit"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "5615": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5625": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5635": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5645": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5655": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5665": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5675": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5685": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5695": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5698": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5705": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5715": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5725": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5735": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5745": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5755": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5765": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5775": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   },
+   "5781": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "lit"
+   }
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "frames": 2070,
+ "layers": [
+  {
+   "kind": "YearStamp",
+   "from": 141,
+   "frames": 1465,
+   "props": {
+    "year": 2025
+   },
+   "shot": "S5.3"
+  },
+  {
+   "kind": "YearStamp",
+   "from": 1606,
+   "frames": 464,
+   "props": {
+    "year": 2026
+   },
+   "shot": "S7.1"
+  },
+  {
+   "kind": "YearStamp",
+   "from": 0,
+   "frames": 141,
+   "props": {
+    "ticks": [
+     {
+      "at": 0,
+      "year": 2019
+     },
+     {
+      "at": 66,
+      "year": 2020,
+      "song_t": 82.103
+     },
+     {
+      "at": 71,
+      "year": 2021,
+      "song_t": 82.27
+     },
+     {
+      "at": 76,
+      "year": 2022,
+      "song_t": 82.437
+     },
+     {
+      "at": 81,
+      "year": 2023,
+      "song_t": 82.604
+     },
+     {
+      "at": 86,
+      "year": 2024,
+      "song_t": 82.771
+     },
+     {
+      "at": 91,
+      "year": 2025,
+      "song_t": 82.938
+     }
+    ]
+   },
+   "shot": "S5.1"
+  },
+  {
+   "kind": "Stat",
+   "from": 0,
+   "frames": 81,
+   "props": {
+    "text": "50 / 100",
+    "at": 0
+   },
+   "shot": "S5.1"
+  },
+  {
+   "kind": "Modal",
+   "from": 301,
+   "frames": 100,
+   "props": {
+    "at": 45
+   },
+   "shot": "S5.6"
+  },
+  {
+   "kind": "Rotate",
+   "from": 602,
+   "frames": 141,
+   "props": {
+    "at": 8,
+    "hold": 54
+   },
+   "shot": "S6.1"
+  },
+  {
+   "kind": "Counts",
+   "from": 963,
+   "frames": 80,
+   "props": {
+    "tokens": [
+     {
+      "text": "1",
+      "at": 0,
+      "word": "One,",
+      "song_t": 111.922
+     },
+     {
+      "text": "2",
+      "at": 19,
+      "word": "two,",
+      "song_t": 112.627
+     }
+    ]
+   },
+   "shot": "S6.3"
+  },
+  {
+   "kind": "Counts",
+   "from": 1043,
+   "frames": 80,
+   "props": {
+    "tokens": [
+     {
+      "text": "SUGAR on 3",
+      "at": 0,
+      "word": "Sugar",
+      "song_t": 114.6
+     },
+     {
+      "text": "PUSH on 4",
+      "at": 40,
+      "word": "push",
+      "song_t": 116.006
+     }
+    ]
+   },
+   "shot": "S6.4"
+  },
+  {
+   "kind": "Counts",
+   "from": 1123,
+   "frames": 81,
+   "props": {
+    "tokens": [
+     {
+      "text": "5",
+      "at": 0,
+      "word": "Five",
+      "song_t": 117.311
+     },
+     {
+      "text": "5&",
+      "at": 12,
+      "word": "and",
+      "song_t": 117.734
+     },
+     {
+      "text": "5&6",
+      "at": 19,
+      "word": "six,",
+      "song_t": 117.976
+     }
+    ]
+   },
+   "shot": "S6.5"
+  },
+  {
+   "kind": "LowerThird",
+   "from": 1606,
+   "frames": 81,
+   "props": {
+    "text": "Partner 3: sponsored",
+    "at": 0
+   },
+   "shot": "S7.1"
+  },
+  {
+   "kind": "LowerThird",
+   "from": 1747,
+   "frames": 81,
+   "props": {
+    "text": "Partner 4: efficiency",
+    "at": 0
+   },
+   "shot": "S7.3"
+  },
+  {
+   "kind": "Stat",
+   "from": 1747,
+   "frames": 81,
+   "props": {
+    "text": "7 in 10",
+    "at": 0
+   },
+   "shot": "S7.3"
+  }
+ ]
+}

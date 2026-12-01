@@ -1,0 +1,617 @@
+{
+ "shot": "S11.8",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  7018,
+  7078
+ ],
+ "window": "final",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  7018.0,
+  7078.0
+ ],
+ "framing": "close",
+ "camera_file": {
+  "path": "renders/m5/cameras/S11.8/camera.npz",
+  "sha256_16": "6a2d82f3bbb5bc53",
+  "from": "scratch/m5_animatic/cameras_pass5"
+ },
+ "rig_pin": "3d23d4b",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "clones": {
+  "span": [
+   304,
+   365.25
+  ],
+  "solve_frames": [
+   6108,
+   7347
+  ],
+  "freeze_frame": 7343,
+  "vs_rig_solve_m": {
+   "lead1": 0.0,
+   "follow3": 0.0,
+   "clone_lead": 0.0,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.2859,
+   -0.0013
+  ],
+  "dressed": [
+   "clone_lead",
+   "clone_follow",
+   "instructor",
+   "lead1 (own look)"
+  ],
+  "instances": 123,
+  "hidden_slots": [
+   "lead2",
+   "lead3",
+   "follow5"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 40.5
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 20,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 1240,
+  "max_abs_m": 0.0
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "clone_follow3_rig",
+  "aim": null
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    7015,
+    7016
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.5,
+  "class": 40.5,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 61,
+  "copied": 0,
+  "s_per_frame": [
+   1.93,
+   0.53,
+   0.55,
+   0.54,
+   0.55,
+   0.63,
+   0.72,
+   0.61,
+   0.57,
+   0.56,
+   0.56,
+   0.54,
+   0.54,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.52,
+   0.52,
+   0.48,
+   0.49,
+   0.5,
+   0.51,
+   0.49,
+   0.49,
+   0.49,
+   0.47,
+   0.48,
+   0.48,
+   0.49,
+   0.6,
+   0.51,
+   0.52,
+   0.5,
+   0.5,
+   0.49,
+   0.48,
+   0.47,
+   0.48,
+   0.5,
+   0.48,
+   0.48,
+   0.48,
+   0.47,
+   0.49,
+   0.49,
+   0.5,
+   0.49,
+   0.52,
+   0.51,
+   0.54,
+   0.7,
+   0.5,
+   0.5,
+   0.52,
+   0.49,
+   0.46,
+   0.48,
+   0.5,
+   0.46,
+   0.48
+  ],
+  "mean_s": 0.54,
+  "total_s": 33.0
+ },
+ "camera_check": {
+  "7018": {
+   "max_abs_dev": 8.543734109078827e-08,
+   "frozen": false,
+   "lens": 236.1999969482422,
+   "plan_lens": 236.2
+  },
+  "7048": {
+   "max_abs_dev": 7.611179553279612e-08,
+   "frozen": false,
+   "lens": 236.1999969482422,
+   "plan_lens": 236.2
+  },
+  "7078": {
+   "max_abs_dev": 6.686039330625233e-08,
+   "frozen": false,
+   "lens": 236.1999969482422,
+   "plan_lens": 236.2
+  }
+ },
+ "dark_in_frame": {
+  "7018": [],
+  "7048": [],
+  "7078": []
+ },
+ "window_across": {
+  "7018": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "7048": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "7078": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   7018,
+   7018.0,
+   false
+  ],
+  [
+   7019,
+   7019.0,
+   false
+  ],
+  [
+   7020,
+   7020.0,
+   false
+  ],
+  [
+   7021,
+   7021.0,
+   false
+  ],
+  [
+   7022,
+   7022.0,
+   false
+  ],
+  [
+   7023,
+   7023.0,
+   false
+  ],
+  [
+   7024,
+   7024.0,
+   false
+  ],
+  [
+   7025,
+   7025.0,
+   false
+  ],
+  [
+   7026,
+   7026.0,
+   false
+  ],
+  [
+   7027,
+   7027.0,
+   false
+  ],
+  [
+   7028,
+   7028.0,
+   false
+  ],
+  [
+   7029,
+   7029.0,
+   false
+  ],
+  [
+   7030,
+   7030.0,
+   false
+  ],
+  [
+   7031,
+   7031.0,
+   false
+  ],
+  [
+   7032,
+   7032.0,
+   false
+  ],
+  [
+   7033,
+   7033.0,
+   false
+  ],
+  [
+   7034,
+   7034.0,
+   false
+  ],
+  [
+   7035,
+   7035.0,
+   false
+  ],
+  [
+   7036,
+   7036.0,
+   false
+  ],
+  [
+   7037,
+   7037.0,
+   false
+  ],
+  [
+   7038,
+   7038.0,
+   false
+  ],
+  [
+   7039,
+   7039.0,
+   false
+  ],
+  [
+   7040,
+   7040.0,
+   false
+  ],
+  [
+   7041,
+   7041.0,
+   false
+  ],
+  [
+   7042,
+   7042.0,
+   false
+  ],
+  [
+   7043,
+   7043.0,
+   false
+  ],
+  [
+   7044,
+   7044.0,
+   false
+  ],
+  [
+   7045,
+   7045.0,
+   false
+  ],
+  [
+   7046,
+   7046.0,
+   false
+  ],
+  [
+   7047,
+   7047.0,
+   false
+  ],
+  [
+   7048,
+   7048.0,
+   false
+  ],
+  [
+   7049,
+   7049.0,
+   false
+  ],
+  [
+   7050,
+   7050.0,
+   false
+  ],
+  [
+   7051,
+   7051.0,
+   false
+  ],
+  [
+   7052,
+   7052.0,
+   false
+  ],
+  [
+   7053,
+   7053.0,
+   false
+  ],
+  [
+   7054,
+   7054.0,
+   false
+  ],
+  [
+   7055,
+   7055.0,
+   false
+  ],
+  [
+   7056,
+   7056.0,
+   false
+  ],
+  [
+   7057,
+   7057.0,
+   false
+  ],
+  [
+   7058,
+   7058.0,
+   false
+  ],
+  [
+   7059,
+   7059.0,
+   false
+  ],
+  [
+   7060,
+   7060.0,
+   false
+  ],
+  [
+   7061,
+   7061.0,
+   false
+  ],
+  [
+   7062,
+   7062.0,
+   false
+  ],
+  [
+   7063,
+   7063.0,
+   false
+  ],
+  [
+   7064,
+   7064.0,
+   false
+  ],
+  [
+   7065,
+   7065.0,
+   false
+  ],
+  [
+   7066,
+   7066.0,
+   false
+  ],
+  [
+   7067,
+   7067.0,
+   false
+  ],
+  [
+   7068,
+   7068.0,
+   false
+  ],
+  [
+   7069,
+   7069.0,
+   false
+  ],
+  [
+   7070,
+   7070.0,
+   false
+  ],
+  [
+   7071,
+   7071.0,
+   false
+  ],
+  [
+   7072,
+   7072.0,
+   false
+  ],
+  [
+   7073,
+   7073.0,
+   false
+  ],
+  [
+   7074,
+   7074.0,
+   false
+  ],
+  [
+   7075,
+   7075.0,
+   false
+  ],
+  [
+   7076,
+   7076.0,
+   false
+  ],
+  [
+   7077,
+   7077.0,
+   false
+  ],
+  [
+   7078,
+   7078.0,
+   false
+  ]
+ ],
+ "wall_s": 76.1
+}

@@ -26,6 +26,16 @@ import animatic as AN  # noqa: E402
 D = ROOT / "scratch/m5_repin"
 FIRST = ["S4.7", "S4.7b", "S6.9", "S7.2", "S11.8", "S12.1", "S2.5", "S5.8a"]
 ALSO = ["S11.8a"]
+# (shots that show the Follow's long hair and were rendered before the hair clearance, config/m5_hair_clear.json; the door scene's and S1.3's
+# Follow is not touched by the grip, so these are for the hair alone; decisions 140's re-pin)
+HAIR = ["S5.2", "S5.3", "S5.4", "S5.5", "S5.6"]
+# the prelude (S1.1, S1.2, S1.3) wasn't re-solved with the grip (decisions 130, 140) and the pinned code would put it there: left as they are until
+# it is (the class's hands would be 58 cm off its accepted export)
+EXCLUDE = ["S1.1", "S1.2", "S1.3"]
+# the class's own solve is far longer on the grip (measured on 61ff588: chorus 1's tail 229 s, verse 1 489 s; about 0.55 s a frame), inside every class
+# shot; the clone floor's is guessed
+SOLVE_S_PER_FRAME = 0.55
+SOLVE_CLONES_S = 150
 
 
 def hand_list():
@@ -63,6 +73,10 @@ def est(s):
     if p.exists():
         j = json.loads(p.read_text())
         t = float(j.get("wall_s", 0)) - float(j.get("gpu_wait_s", 0) or 0)
+        w = j.get("window")
+        if w in AN.A["spans"]:
+            sp = AN.A["spans"][w]
+            t += SOLVE_CLONES_S if sp.get("kind") == "clones" else SOLVE_S_PER_FRAME * (sp["frames"][1] - sp["frames"][0] + 1) - 30
         for v in (AN.OUT / s).glob("variant_k*/shot*.json"):
             t += float(json.loads(v.read_text()).get("wall_s", 0))
         return t, True
@@ -73,15 +87,18 @@ def plan(n):
     hands = dict(hand_list())
     st = stale()
     skip = {s for s in hands if (AN.A["placeholders"].get(s, {}).get("card") or AN.A["placeholders"].get(s, {}).get("kit"))}
-    want = [s for s in hands if s not in skip] + [s for s in st if s not in hands] + [s for s in ALSO if s not in hands]
+    want = [s for s in hands if s not in skip] + [s for s in st if s not in hands] + [s for s in ALSO + HAIR if s not in hands]
     rows = []
     for s in dict.fromkeys(want):
+        if s in EXCLUDE:
+            print("left out (the prelude):", s)
+            continue
         sl = slice_of(s)
         if sl is None:
             print("not in any slice, left out:", s)
             continue
         t, known = est(s)
-        why = "+".join(x for x, y in (("hands %.0f px" % hands[s] if s in hands else "", s in hands), ("stale", s in st), ("hand re-check", s in ALSO)) if y)
+        why = "+".join(x for x, y in (("hands %.0f px" % hands[s] if s in hands else "", s in hands), ("stale", s in st), ("hand re-check", s in ALSO), ("hair", s in HAIR)) if y)
         rows.append({"shot": s, "slice": sl, "est_s": round(t), "known": known, "why": why})
     first = [r for s in FIRST for r in rows if r["shot"] == s]
     rest = sorted((r for r in rows if r["shot"] not in FIRST), key=lambda r: -r["est_s"])
@@ -104,7 +121,7 @@ def plan(n):
     print("\n".join(md[:1] + [x for x in md if x.startswith("\n## ")]), "\nstale:", len(st), st)
 
 
-def run(i, commit):
+def run(i, commit, only=""):
     cfg = json.loads((ROOT / "config/m5_animatic.json").read_text())
     if cfg["rig_pin"]["commit"] != commit:
         raise SystemExit(f"rig_pin is {cfg['rig_pin']['commit']}, not {commit}: pin first")
@@ -117,6 +134,8 @@ def run(i, commit):
         logf.flush()
     for r in q["shots"]:
         s = r["shot"]
+        if only and s not in only.split(","):
+            continue
         if (D / "STOP").exists():
             say("STOP file: stopped before " + s)
             return
@@ -148,11 +167,12 @@ def main():
     ap.add_argument("--queues", type=int, default=3)
     ap.add_argument("--queue", type=int, default=0)
     ap.add_argument("--commit", default="")
+    ap.add_argument("--only", default="", help="run: just these shots of the queue (comma separated), in the queue's order")
     a = ap.parse_args()
     if a.what == "plan":
         plan(a.queues)
     else:
-        run(a.queue, a.commit)
+        run(a.queue, a.commit, a.only)
 
 
 if __name__ == "__main__":

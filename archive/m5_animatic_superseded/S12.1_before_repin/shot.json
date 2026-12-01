@@ -1,0 +1,758 @@
+{
+ "shot": "S12.1",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  7079,
+  7159
+ ],
+ "window": "final",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  7079.0,
+  7159.0
+ ],
+ "framing": "medium",
+ "camera_file": {
+  "path": "renders/m5/cameras/S12.1/camera.npz",
+  "sha256_16": "ae42e1a239f7752a",
+  "from": "scratch/m5_animatic/cameras_pass5"
+ },
+ "rig_pin": "3d23d4b",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "clones": {
+  "span": [
+   304,
+   365.25
+  ],
+  "solve_frames": [
+   6108,
+   7347
+  ],
+  "freeze_frame": 7343,
+  "vs_rig_solve_m": {
+   "lead1": 0.0,
+   "follow3": 0.0,
+   "clone_lead": 0.0,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.2859,
+   -0.0013
+  ],
+  "dressed": [
+   "clone_lead",
+   "clone_follow",
+   "instructor",
+   "lead1 (own look)"
+  ],
+  "instances": 116,
+  "hidden_slots": [
+   "lead0",
+   "follow2",
+   "clone_lead_E01a",
+   "clone_follow_E01a",
+   "clone_lead_E02a",
+   "clone_follow_E02a",
+   "clone_lead_E03a",
+   "clone_follow_E03a",
+   "clone_lead_C0",
+   "clone_follow_C0"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 36.7
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 20,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 1240,
+  "max_abs_m": 0.0
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "clone_follow3_rig",
+  "aim": null
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    7076,
+    7077
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.5,
+  "class": 36.7,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "gpu_waits": [
+  {
+   "at": "20:27:10",
+   "pids": [
+    3985250
+   ]
+  }
+ ],
+ "gpu_wait_s": 15,
+ "render": {
+  "rendered": 81,
+  "copied": 0,
+  "s_per_frame": [
+   1.98,
+   0.62,
+   0.57,
+   0.61,
+   0.61,
+   0.63,
+   0.57,
+   0.6,
+   0.6,
+   0.62,
+   0.58,
+   0.57,
+   0.6,
+   0.64,
+   0.64,
+   0.61,
+   0.58,
+   0.59,
+   0.69,
+   0.59,
+   0.59,
+   0.58,
+   0.57,
+   0.58,
+   0.6,
+   0.56,
+   0.6,
+   0.68,
+   0.56,
+   0.57,
+   0.59,
+   0.61,
+   0.55,
+   0.54,
+   0.59,
+   0.64,
+   0.57,
+   0.82,
+   0.79,
+   0.59,
+   0.57,
+   0.55,
+   0.56,
+   0.59,
+   0.55,
+   0.56,
+   0.52,
+   0.55,
+   0.53,
+   0.54,
+   0.64,
+   0.58,
+   0.63,
+   0.61,
+   0.59,
+   0.58,
+   0.61,
+   0.58,
+   0.6,
+   0.59,
+   0.6,
+   0.62,
+   0.56,
+   0.55,
+   0.57,
+   0.58,
+   0.59,
+   0.57,
+   0.58,
+   0.59,
+   0.57,
+   0.6,
+   0.57,
+   0.57,
+   0.58,
+   0.62,
+   0.61,
+   0.67,
+   0.66,
+   0.59,
+   0.78
+  ],
+  "mean_s": 0.62,
+  "total_s": 49.8
+ },
+ "camera_check": {
+  "7079": {
+   "max_abs_dev": 1.649710323903264e-07,
+   "frozen": false,
+   "lens": 41.599998474121094,
+   "plan_lens": 41.6
+  },
+  "7119": {
+   "max_abs_dev": 2.15518892510147e-07,
+   "frozen": false,
+   "lens": 41.599998474121094,
+   "plan_lens": 41.6
+  },
+  "7159": {
+   "max_abs_dev": 1.2963978054947312e-07,
+   "frozen": false,
+   "lens": 41.599998474121094,
+   "plan_lens": 41.6
+  }
+ },
+ "dark_in_frame": {
+  "7079": [
+   "lead1"
+  ],
+  "7119": [
+   "lead1"
+  ],
+  "7159": [
+   "lead1"
+  ]
+ },
+ "window_across": {
+  "7079": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "7119": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "7159": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   7079,
+   7079.0,
+   false
+  ],
+  [
+   7080,
+   7080.0,
+   false
+  ],
+  [
+   7081,
+   7081.0,
+   false
+  ],
+  [
+   7082,
+   7082.0,
+   false
+  ],
+  [
+   7083,
+   7083.0,
+   false
+  ],
+  [
+   7084,
+   7084.0,
+   false
+  ],
+  [
+   7085,
+   7085.0,
+   false
+  ],
+  [
+   7086,
+   7086.0,
+   false
+  ],
+  [
+   7087,
+   7087.0,
+   false
+  ],
+  [
+   7088,
+   7088.0,
+   false
+  ],
+  [
+   7089,
+   7089.0,
+   false
+  ],
+  [
+   7090,
+   7090.0,
+   false
+  ],
+  [
+   7091,
+   7091.0,
+   false
+  ],
+  [
+   7092,
+   7092.0,
+   false
+  ],
+  [
+   7093,
+   7093.0,
+   false
+  ],
+  [
+   7094,
+   7094.0,
+   false
+  ],
+  [
+   7095,
+   7095.0,
+   false
+  ],
+  [
+   7096,
+   7096.0,
+   false
+  ],
+  [
+   7097,
+   7097.0,
+   false
+  ],
+  [
+   7098,
+   7098.0,
+   false
+  ],
+  [
+   7099,
+   7099.0,
+   false
+  ],
+  [
+   7100,
+   7100.0,
+   false
+  ],
+  [
+   7101,
+   7101.0,
+   false
+  ],
+  [
+   7102,
+   7102.0,
+   false
+  ],
+  [
+   7103,
+   7103.0,
+   false
+  ],
+  [
+   7104,
+   7104.0,
+   false
+  ],
+  [
+   7105,
+   7105.0,
+   false
+  ],
+  [
+   7106,
+   7106.0,
+   false
+  ],
+  [
+   7107,
+   7107.0,
+   false
+  ],
+  [
+   7108,
+   7108.0,
+   false
+  ],
+  [
+   7109,
+   7109.0,
+   false
+  ],
+  [
+   7110,
+   7110.0,
+   false
+  ],
+  [
+   7111,
+   7111.0,
+   false
+  ],
+  [
+   7112,
+   7112.0,
+   false
+  ],
+  [
+   7113,
+   7113.0,
+   false
+  ],
+  [
+   7114,
+   7114.0,
+   false
+  ],
+  [
+   7115,
+   7115.0,
+   false
+  ],
+  [
+   7116,
+   7116.0,
+   false
+  ],
+  [
+   7117,
+   7117.0,
+   false
+  ],
+  [
+   7118,
+   7118.0,
+   false
+  ],
+  [
+   7119,
+   7119.0,
+   false
+  ],
+  [
+   7120,
+   7120.0,
+   false
+  ],
+  [
+   7121,
+   7121.0,
+   false
+  ],
+  [
+   7122,
+   7122.0,
+   false
+  ],
+  [
+   7123,
+   7123.0,
+   false
+  ],
+  [
+   7124,
+   7124.0,
+   false
+  ],
+  [
+   7125,
+   7125.0,
+   false
+  ],
+  [
+   7126,
+   7126.0,
+   false
+  ],
+  [
+   7127,
+   7127.0,
+   false
+  ],
+  [
+   7128,
+   7128.0,
+   false
+  ],
+  [
+   7129,
+   7129.0,
+   false
+  ],
+  [
+   7130,
+   7130.0,
+   false
+  ],
+  [
+   7131,
+   7131.0,
+   false
+  ],
+  [
+   7132,
+   7132.0,
+   false
+  ],
+  [
+   7133,
+   7133.0,
+   false
+  ],
+  [
+   7134,
+   7134.0,
+   false
+  ],
+  [
+   7135,
+   7135.0,
+   false
+  ],
+  [
+   7136,
+   7136.0,
+   false
+  ],
+  [
+   7137,
+   7137.0,
+   false
+  ],
+  [
+   7138,
+   7138.0,
+   false
+  ],
+  [
+   7139,
+   7139.0,
+   false
+  ],
+  [
+   7140,
+   7140.0,
+   false
+  ],
+  [
+   7141,
+   7141.0,
+   false
+  ],
+  [
+   7142,
+   7142.0,
+   false
+  ],
+  [
+   7143,
+   7143.0,
+   false
+  ],
+  [
+   7144,
+   7144.0,
+   false
+  ],
+  [
+   7145,
+   7145.0,
+   false
+  ],
+  [
+   7146,
+   7146.0,
+   false
+  ],
+  [
+   7147,
+   7147.0,
+   false
+  ],
+  [
+   7148,
+   7148.0,
+   false
+  ],
+  [
+   7149,
+   7149.0,
+   false
+  ],
+  [
+   7150,
+   7150.0,
+   false
+  ],
+  [
+   7151,
+   7151.0,
+   false
+  ],
+  [
+   7152,
+   7152.0,
+   false
+  ],
+  [
+   7153,
+   7153.0,
+   false
+  ],
+  [
+   7154,
+   7154.0,
+   false
+  ],
+  [
+   7155,
+   7155.0,
+   false
+  ],
+  [
+   7156,
+   7156.0,
+   false
+  ],
+  [
+   7157,
+   7157.0,
+   false
+  ],
+  [
+   7158,
+   7158.0,
+   false
+  ],
+  [
+   7159,
+   7159.0,
+   false
+  ]
+ ],
+ "wall_s": 104.7
+}

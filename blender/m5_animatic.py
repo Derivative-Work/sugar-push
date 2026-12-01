@@ -748,7 +748,9 @@ def rig_vs_joints(sid, W, fl, SCENE, win, t, want):
     RD = ROOT / "renders" / "m3" / "dance"
     srcs = []
     if W.get("kind") == "clones":
-        srcs.append((("final" if W.get("clone_rig") else "clones"), fl))
+        # (the freeze's first frame and after are in their own files)
+        for nm_ in (("final", "final_freeze") if W.get("clone_rig") else ("clones", "freeze")):
+            srcs.append((nm_, fl))
     else:
         srcs.append((win if W["class"] is not None else "verse1", fl))
     if SCENE is not None:

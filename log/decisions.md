@@ -3014,3 +3014,15 @@ Decisions 130, 140.
 - **Found:** in the installed prelude, arms swing up to 58.7 cm in one frame at 249 (follow6's left elbow; every follow but follow0 over 6 cm a frame in 248 to 266; the leads up to 17), from the waiting pose to the first count, since round 32. My checks ran on the eight spans only.
 - **Not seen:** S1.1 (0 to 163) and S1.2 (164 to 242) end before it and show the dancers small; S1.3 (243 to 321) shows the rack and the tables, no dancer (looked at, 12 frames of 243 to 266).
 - **Kept:** S1.1 and S1.2 as rendered; S1.3 again for the hair only. A new camera on the floor over 243 to 321 needs the prelude re-solved first, with the swing fixed.
+
+## 142. 2026-12-01 — The animatic's re-render on the installed rig taken; five fixes before the slices are final (agent, from production log 124; for M5)
+
+Decisions 119 C47, 120, 140, 141. Production log 124.
+- **Taken:** 70 shots and S1.3 from 61ff588, the four slices' edits, and `rig_vs_joints` comparing the freeze.
+- **The cut from S6.8a to S6.9 moves four frames early** (S6.8a 3842 to 3938, S6.9 from 3939), because his lean puts his mouth on her hairline in S6.8a's last frames. The camera plan checks the number. The cut falls 0.13 s before beat 197; the word "Cancel" still starts in S6.9.
+- **S12.1 gets a new camera** (A39): its opening reads as a kiss on the head, then his back hides her, with his head out of frame. His mouth must be outside her head's outline until the lean is out.
+- **S4.7 and S4.7b keep their positions** (the human accepted the whispers from there) and get a lens and an aim that bring a dark-skinned dancer's face, or bare arms and hands, into frame. C47 isn't waived, and trousers and shoes don't meet it.
+- **Lead 1's thumb through her sleeve** (S7.2, S11.8) is fixed in the animatic's dressing: the thumb folds against his index finger for those frames, from a config, and the built-rig check skips only those joints. It is a fault of the rig's way into the hold, which a later rig round can take over; a class solve for one thumb isn't worth it now.
+- **A new sweep:** one person's skin through a partner's clothes, every shot. No check has ever tested it.
+- **S2.5 is not changed.** It is as the human accepted it; frames 832 to 834 are named to them.
+- **The slices go to the human now,** with these faults listed, and again after the fixes.

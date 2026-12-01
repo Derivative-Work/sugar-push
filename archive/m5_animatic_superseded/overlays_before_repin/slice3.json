@@ -1,0 +1,44 @@
+{
+ "frames": 1315,
+ "layers": [
+  {
+   "kind": "YearStamp",
+   "from": 0,
+   "frames": 1148,
+   "props": {
+    "year": 2026
+   },
+   "shot": "S8.1"
+  },
+  {
+   "kind": "LowerThird",
+   "from": 222,
+   "frames": 80,
+   "props": {
+    "text": "Partner 5: the one writing this song",
+    "at": 0
+   },
+   "shot": "S8.3"
+  },
+  {
+   "kind": "Caption",
+   "from": 505,
+   "frames": 81,
+   "props": {
+    "text": "Mar 2026: first social media addiction verdict",
+    "at": 0
+   },
+   "shot": "S9.1"
+  },
+  {
+   "kind": "Caption",
+   "from": 666,
+   "frames": 81,
+   "props": {
+    "text": "Nov 3: data center measures",
+    "at": 0
+   },
+   "shot": "S9.3"
+  }
+ ]
+}

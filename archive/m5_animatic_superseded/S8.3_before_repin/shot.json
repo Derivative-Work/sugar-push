@@ -1,0 +1,725 @@
+{
+ "shot": "S8.3",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  4689,
+  4768
+ ],
+ "window": "clones",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  4689.0,
+  4768.0
+ ],
+ "framing": "medium",
+ "camera_file": {
+  "path": "renders/m5/cameras/S8.3/camera.npz",
+  "sha256_16": "24b29d98f8e8de0a"
+ },
+ "rig_pin": "d8c808d",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "clones": {
+  "span": [
+   223,
+   266.75
+  ],
+  "solve_frames": [
+   4467,
+   5350
+  ],
+  "freeze_frame": 5346,
+  "vs_rig_solve_m": {
+   "lead1": 0.0,
+   "follow3": 0.0,
+   "clone_lead": 0.0,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.315,
+   0.0105
+  ],
+  "dressed": [
+   "lead1",
+   "clone_lead",
+   "clone_follow",
+   "instructor"
+  ],
+  "instances": 123,
+  "hidden_slots": [
+   "lead2",
+   "follow4",
+   "clone_follow_W05a"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 27.4
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 24,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 884,
+  "max_abs_m": 0.0
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "clone_follow3_rig",
+  "aim": null
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.5,
+  "class": 27.4,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 80,
+  "copied": 0,
+  "s_per_frame": [
+   1.8,
+   0.59,
+   0.56,
+   0.56,
+   0.54,
+   0.51,
+   0.58,
+   0.53,
+   0.54,
+   0.58,
+   0.58,
+   0.54,
+   0.51,
+   0.6,
+   0.57,
+   0.58,
+   0.56,
+   0.56,
+   0.5,
+   0.62,
+   0.56,
+   0.53,
+   0.56,
+   0.58,
+   0.5,
+   0.51,
+   0.58,
+   0.54,
+   0.54,
+   0.59,
+   0.56,
+   0.51,
+   0.6,
+   0.54,
+   0.54,
+   0.49,
+   0.49,
+   0.49,
+   0.49,
+   0.5,
+   0.49,
+   0.49,
+   0.48,
+   0.47,
+   0.5,
+   0.49,
+   0.48,
+   0.51,
+   0.51,
+   0.53,
+   0.5,
+   0.49,
+   0.49,
+   0.5,
+   0.5,
+   0.57,
+   0.56,
+   0.52,
+   0.53,
+   0.59,
+   0.55,
+   0.57,
+   0.5,
+   0.54,
+   0.53,
+   0.53,
+   0.53,
+   0.52,
+   0.55,
+   0.52,
+   0.56,
+   0.51,
+   0.54,
+   0.54,
+   0.5,
+   0.56,
+   0.58,
+   0.56,
+   0.51,
+   0.56
+  ],
+  "mean_s": 0.55,
+  "total_s": 44.1
+ },
+ "camera_check": {
+  "4689": {
+   "max_abs_dev": 7.142122032677278e-08,
+   "frozen": false,
+   "lens": 42.20000076293945,
+   "plan_lens": 42.2
+  },
+  "4729": {
+   "max_abs_dev": 7.474454433165079e-08,
+   "frozen": false,
+   "lens": 42.20000076293945,
+   "plan_lens": 42.2
+  },
+  "4768": {
+   "max_abs_dev": 7.385881994892429e-08,
+   "frozen": false,
+   "lens": 42.20000076293945,
+   "plan_lens": 42.2
+  }
+ },
+ "dark_in_frame": {
+  "4689": [
+   "lead1"
+  ],
+  "4729": [
+   "lead1"
+  ],
+  "4768": [
+   "lead1"
+  ]
+ },
+ "window_across": {
+  "4689": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "4729": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "4768": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   4689,
+   4689.0,
+   false
+  ],
+  [
+   4690,
+   4690.0,
+   false
+  ],
+  [
+   4691,
+   4691.0,
+   false
+  ],
+  [
+   4692,
+   4692.0,
+   false
+  ],
+  [
+   4693,
+   4693.0,
+   false
+  ],
+  [
+   4694,
+   4694.0,
+   false
+  ],
+  [
+   4695,
+   4695.0,
+   false
+  ],
+  [
+   4696,
+   4696.0,
+   false
+  ],
+  [
+   4697,
+   4697.0,
+   false
+  ],
+  [
+   4698,
+   4698.0,
+   false
+  ],
+  [
+   4699,
+   4699.0,
+   false
+  ],
+  [
+   4700,
+   4700.0,
+   false
+  ],
+  [
+   4701,
+   4701.0,
+   false
+  ],
+  [
+   4702,
+   4702.0,
+   false
+  ],
+  [
+   4703,
+   4703.0,
+   false
+  ],
+  [
+   4704,
+   4704.0,
+   false
+  ],
+  [
+   4705,
+   4705.0,
+   false
+  ],
+  [
+   4706,
+   4706.0,
+   false
+  ],
+  [
+   4707,
+   4707.0,
+   false
+  ],
+  [
+   4708,
+   4708.0,
+   false
+  ],
+  [
+   4709,
+   4709.0,
+   false
+  ],
+  [
+   4710,
+   4710.0,
+   false
+  ],
+  [
+   4711,
+   4711.0,
+   false
+  ],
+  [
+   4712,
+   4712.0,
+   false
+  ],
+  [
+   4713,
+   4713.0,
+   false
+  ],
+  [
+   4714,
+   4714.0,
+   false
+  ],
+  [
+   4715,
+   4715.0,
+   false
+  ],
+  [
+   4716,
+   4716.0,
+   false
+  ],
+  [
+   4717,
+   4717.0,
+   false
+  ],
+  [
+   4718,
+   4718.0,
+   false
+  ],
+  [
+   4719,
+   4719.0,
+   false
+  ],
+  [
+   4720,
+   4720.0,
+   false
+  ],
+  [
+   4721,
+   4721.0,
+   false
+  ],
+  [
+   4722,
+   4722.0,
+   false
+  ],
+  [
+   4723,
+   4723.0,
+   false
+  ],
+  [
+   4724,
+   4724.0,
+   false
+  ],
+  [
+   4725,
+   4725.0,
+   false
+  ],
+  [
+   4726,
+   4726.0,
+   false
+  ],
+  [
+   4727,
+   4727.0,
+   false
+  ],
+  [
+   4728,
+   4728.0,
+   false
+  ],
+  [
+   4729,
+   4729.0,
+   false
+  ],
+  [
+   4730,
+   4730.0,
+   false
+  ],
+  [
+   4731,
+   4731.0,
+   false
+  ],
+  [
+   4732,
+   4732.0,
+   false
+  ],
+  [
+   4733,
+   4733.0,
+   false
+  ],
+  [
+   4734,
+   4734.0,
+   false
+  ],
+  [
+   4735,
+   4735.0,
+   false
+  ],
+  [
+   4736,
+   4736.0,
+   false
+  ],
+  [
+   4737,
+   4737.0,
+   false
+  ],
+  [
+   4738,
+   4738.0,
+   false
+  ],
+  [
+   4739,
+   4739.0,
+   false
+  ],
+  [
+   4740,
+   4740.0,
+   false
+  ],
+  [
+   4741,
+   4741.0,
+   false
+  ],
+  [
+   4742,
+   4742.0,
+   false
+  ],
+  [
+   4743,
+   4743.0,
+   false
+  ],
+  [
+   4744,
+   4744.0,
+   false
+  ],
+  [
+   4745,
+   4745.0,
+   false
+  ],
+  [
+   4746,
+   4746.0,
+   false
+  ],
+  [
+   4747,
+   4747.0,
+   false
+  ],
+  [
+   4748,
+   4748.0,
+   false
+  ],
+  [
+   4749,
+   4749.0,
+   false
+  ],
+  [
+   4750,
+   4750.0,
+   false
+  ],
+  [
+   4751,
+   4751.0,
+   false
+  ],
+  [
+   4752,
+   4752.0,
+   false
+  ],
+  [
+   4753,
+   4753.0,
+   false
+  ],
+  [
+   4754,
+   4754.0,
+   false
+  ],
+  [
+   4755,
+   4755.0,
+   false
+  ],
+  [
+   4756,
+   4756.0,
+   false
+  ],
+  [
+   4757,
+   4757.0,
+   false
+  ],
+  [
+   4758,
+   4758.0,
+   false
+  ],
+  [
+   4759,
+   4759.0,
+   false
+  ],
+  [
+   4760,
+   4760.0,
+   false
+  ],
+  [
+   4761,
+   4761.0,
+   false
+  ],
+  [
+   4762,
+   4762.0,
+   false
+  ],
+  [
+   4763,
+   4763.0,
+   false
+  ],
+  [
+   4764,
+   4764.0,
+   false
+  ],
+  [
+   4765,
+   4765.0,
+   false
+  ],
+  [
+   4766,
+   4766.0,
+   false
+  ],
+  [
+   4767,
+   4767.0,
+   false
+  ],
+  [
+   4768,
+   4768.0,
+   false
+  ]
+ ],
+ "wall_s": 74.3
+}

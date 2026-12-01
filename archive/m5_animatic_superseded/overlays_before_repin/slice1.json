@@ -1,0 +1,162 @@
+{
+ "frames": 2397,
+ "layers": [
+  {
+   "kind": "OpeningCard",
+   "from": 0,
+   "frames": 164,
+   "props": {},
+   "shot": "S1.1"
+  },
+  {
+   "kind": "YearStamp",
+   "from": 164,
+   "frames": 2233,
+   "props": {
+    "year": 2015
+   },
+   "shot": "S1.2"
+  },
+  {
+   "kind": "Rec",
+   "from": 322,
+   "frames": 79,
+   "props": {},
+   "shot": "S1.4"
+  },
+  {
+   "kind": "Rec",
+   "from": 521,
+   "frames": 99,
+   "props": {},
+   "shot": "S2.2"
+  },
+  {
+   "kind": "TrackFrame",
+   "from": 521,
+   "frames": 99,
+   "props": {
+    "src": "data/animatic/track_S2.2.json",
+    "at": 23
+   },
+   "shot": "S2.2"
+  },
+  {
+   "kind": "Stat",
+   "from": 700,
+   "frames": 80,
+   "props": {
+    "text": "71 / 100",
+    "at": 0
+   },
+   "shot": "S2.4"
+  },
+  {
+   "kind": "Rotate",
+   "from": 1078,
+   "frames": 140,
+   "props": {
+    "at": 11,
+    "hold": 54
+   },
+   "shot": "S3.1"
+  },
+  {
+   "kind": "Counts",
+   "from": 1436,
+   "frames": 80,
+   "props": {
+    "tokens": [
+     {
+      "text": "1",
+      "at": 0,
+      "word": "One,",
+      "song_t": 47.838
+     },
+     {
+      "text": "2",
+      "at": 20,
+      "word": "two,",
+      "song_t": 48.524
+     }
+    ]
+   },
+   "shot": "S4.1"
+  },
+  {
+   "kind": "Counts",
+   "from": 1516,
+   "frames": 80,
+   "props": {
+    "tokens": [
+     {
+      "text": "SUGAR on 3",
+      "at": 0,
+      "word": "Sugar",
+      "song_t": 50.399
+     },
+     {
+      "text": "PUSH on 4",
+      "at": 40,
+      "word": "push",
+      "song_t": 51.87
+     }
+    ]
+   },
+   "shot": "S4.2"
+  },
+  {
+   "kind": "Counts",
+   "from": 1596,
+   "frames": 80,
+   "props": {
+    "tokens": [
+     {
+      "text": "5",
+      "at": 0,
+      "word": "Five",
+      "song_t": 53.18
+     },
+     {
+      "text": "5&",
+      "at": 13,
+      "word": "and",
+      "song_t": 53.623
+     },
+     {
+      "text": "5&6",
+      "at": 18,
+      "word": "six,",
+      "song_t": 53.804
+     }
+    ]
+   },
+   "shot": "S4.3"
+  },
+  {
+   "kind": "PauseGlyph",
+   "from": 1473,
+   "frames": 43,
+   "props": {},
+   "shot": "S4.1"
+  },
+  {
+   "kind": "TapeArrow",
+   "from": 1436,
+   "frames": 80,
+   "props": {
+    "src": "data/animatic/arrow_S4.1.json"
+   },
+   "shot": "S4.1"
+  },
+  {
+   "kind": "Banner",
+   "from": 1836,
+   "frames": 80,
+   "props": {
+    "at": 0
+   },
+   "shot": "S4.6"
+  }
+ ]
+}

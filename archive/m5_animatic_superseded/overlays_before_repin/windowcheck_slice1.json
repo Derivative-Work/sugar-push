@@ -1,0 +1,1729 @@
+{
+ "S1.1": {
+  "year": "2015",
+  "frames_checked": 19,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "0": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "10": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "20": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "30": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "40": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "50": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "60": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "70": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "80": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "82": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "90": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "100": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "110": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "120": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "130": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "140": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "150": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "160": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "163": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S1.2": {
+  "year": "2015",
+  "frames_checked": 10,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "164": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "174": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "184": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "194": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "203": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "204": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "214": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "224": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "234": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "242": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S1.3": {
+  "year": "2015",
+  "frames_checked": 10,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "243": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "253": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "263": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "273": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "282": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "283": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "293": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "303": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "313": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "321": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S1.4": {
+  "year": "2015",
+  "frames_checked": 10,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "322": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "332": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "342": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "352": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "361": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "362": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "372": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "382": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "392": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "400": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.1": {
+  "year": "2015",
+  "frames_checked": 13,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "401": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "411": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "421": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "431": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "441": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "451": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "461": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "471": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "481": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "491": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "501": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "511": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "520": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.2": {
+  "year": "2015",
+  "frames_checked": 12,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "521": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "531": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "541": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "551": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "561": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "570": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "571": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "581": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "591": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "601": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "611": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "619": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.3": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "620": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "630": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "640": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "650": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "660": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "670": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "680": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "690": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "699": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.4": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "700": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "710": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "720": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "730": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "740": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "750": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "760": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "770": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "779": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.5": {
+  "year": "2015",
+  "frames_checked": 12,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "780": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "790": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "800": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "810": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "820": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "829": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "830": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "840": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "850": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "860": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "870": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "878": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.6": {
+  "year": "2015",
+  "frames_checked": 7,
+  "frames_seen": 7,
+  "max_points_seen": 9,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [
+   879,
+   889,
+   899,
+   909,
+   919,
+   929,
+   938
+  ],
+  "per_frame": {
+   "879": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   },
+   "889": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   },
+   "899": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   },
+   "909": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   },
+   "919": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   },
+   "929": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   },
+   "938": {
+    "in_frame": 9,
+    "seen": 9,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.7": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "939": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "949": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "959": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "969": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "979": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "989": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "999": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1009": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1018": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S2.8": {
+  "year": "2015",
+  "frames_checked": 8,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1019": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1029": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1039": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1048": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1049": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1059": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1069": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1077": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S3.1": {
+  "year": "2015",
+  "frames_checked": 11,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1078": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1088": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1098": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1108": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1118": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1120": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1128": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1138": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1148": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1158": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1162": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S3.2": {
+  "year": "2015",
+  "frames_checked": 16,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1163": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1173": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1183": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1193": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1203": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1213": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1223": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1230": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1233": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1243": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1253": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1263": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1273": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1283": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1293": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1296": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S3.2a": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1297": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1307": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1317": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1327": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1337": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1347": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1357": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1367": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1376": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S3.2b": {
+  "year": "2015",
+  "frames_checked": 8,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1377": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1387": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1397": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1406": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1407": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1417": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1427": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1435": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.1": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1436": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1446": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1456": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1466": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1476": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1486": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1496": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1506": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1515": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.2": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1516": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1526": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1536": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1546": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1556": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1566": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1576": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1586": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1595": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.3": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1596": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1606": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1616": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1626": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1636": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1646": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1656": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1666": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1675": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.4": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1676": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1686": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1696": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1706": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1716": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1726": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1736": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1746": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1755": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.5": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1756": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1766": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1776": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1786": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1796": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1806": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1816": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1826": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1835": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.6": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1836": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1846": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1856": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1866": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1876": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1886": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1896": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1906": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1915": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.6a": {
+  "year": "2015",
+  "frames_checked": 11,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "1916": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1926": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1936": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1946": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1956": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1966": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1976": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1986": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "1996": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2006": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2015": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.7": {
+  "year": "2015",
+  "frames_checked": 7,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "2016": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2026": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2036": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2046": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2056": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2066": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2075": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.7a": {
+  "year": "2015",
+  "frames_checked": 13,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "2076": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2086": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2096": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2106": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2116": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2126": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2136": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2146": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2156": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2166": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2176": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2186": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2196": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.7b": {
+  "year": "2015",
+  "frames_checked": 13,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "2197": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2207": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2217": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2227": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2237": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2247": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2257": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2267": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2277": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2287": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2297": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2307": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2316": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ },
+ "S4.7c": {
+  "year": "2015",
+  "frames_checked": 9,
+  "frames_seen": 0,
+  "max_points_seen": 0,
+  "states": [
+   "dark"
+  ],
+  "seen_at": [],
+  "per_frame": {
+   "2317": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2327": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2337": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2347": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2357": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2367": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2377": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2387": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   },
+   "2396": {
+    "in_frame": 0,
+    "seen": 0,
+    "state": "dark"
+   }
+  }
+ }
+}

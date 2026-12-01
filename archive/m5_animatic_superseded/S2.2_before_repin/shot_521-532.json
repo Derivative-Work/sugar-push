@@ -1,0 +1,2057 @@
+{
+ "shot": "S2.2",
+ "status": "computed",
+ "year": "2015",
+ "frames": [
+  521,
+  619
+ ],
+ "window": "verse1",
+ "scene_time": [
+  521.0,
+  619.0
+ ],
+ "framing": "medium",
+ "class_span": [
+  "5.1",
+  "9.2"
+ ],
+ "class_solve_frames": [
+  322,
+  659
+ ],
+ "class_hidden": [
+  "follow2",
+  "lead2"
+ ],
+ "class_cast": {
+  "lead1": [
+   48,
+   52,
+   1.019,
+   [
+    "male_casualsuit03",
+    "shoes04"
+   ]
+  ],
+  "lead4": [
+   49,
+   52,
+   1.014,
+   [
+    "male_casualsuit01",
+    "shoes05"
+   ]
+  ],
+  "lead5": [
+   50,
+   52,
+   0.979,
+   [
+    "male_casualsuit03",
+    "shoes02"
+   ]
+  ],
+  "follow0": [
+   51,
+   52,
+   1.02,
+   [
+    "female_casualsuit01",
+    "shoes04"
+   ]
+  ],
+  "follow4": [
+   53,
+   52,
+   1.016,
+   [
+    "female_casualsuit01",
+    "shoes05"
+   ]
+  ]
+ },
+ "class_people": {
+  "lead0": {
+   "fig": 24,
+   "donor": null,
+   "label": "lead0"
+  },
+  "lead1": {
+   "fig": 20,
+   "donor": 48,
+   "label": "lead1"
+  },
+  "lead2": {
+   "fig": 44,
+   "donor": null,
+   "label": "Lead 2"
+  },
+  "lead3": {
+   "fig": 18,
+   "donor": null,
+   "label": "Lead 1"
+  },
+  "lead4": {
+   "fig": 11,
+   "donor": 49,
+   "label": "lead4"
+  },
+  "lead5": {
+   "fig": 16,
+   "donor": 50,
+   "label": "lead5"
+  },
+  "lead6": {
+   "fig": 32,
+   "donor": null,
+   "label": "lead6"
+  },
+  "follow0": {
+   "fig": 3,
+   "donor": 51,
+   "label": "follow0"
+  },
+  "follow1": {
+   "fig": 21,
+   "donor": null,
+   "label": "follow1"
+  },
+  "follow2": {
+   "fig": 9,
+   "donor": null,
+   "label": "follow2"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "Follow"
+  },
+  "follow4": {
+   "fig": 37,
+   "donor": 53,
+   "label": "follow4"
+  },
+  "follow5": {
+   "fig": 27,
+   "donor": null,
+   "label": "follow5"
+  },
+  "follow6": {
+   "fig": 15,
+   "donor": null,
+   "label": "follow6"
+  },
+  "instructor": {
+   "fig": 13,
+   "donor": null,
+   "label": "Instructor"
+  }
+ },
+ "poses_vs_rig_export": {
+  "verse1_g0": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 8,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g1": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g2": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g3": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g4": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 16,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g5": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g6": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  },
+  "verse1_g7": {
+   "verse1": {
+    "frames": [
+     322,
+     1077
+    ],
+    "dancers": 14,
+    "max_abs_m": 0.0
+   }
+  }
+ },
+ "crowd": {
+  "present": 114,
+  "absent_in_window": [],
+  "hidden": [],
+  "cleared": [],
+  "culled": [
+   "follow_C0",
+   "follow_C1",
+   "follow_E01a",
+   "follow_E01b",
+   "follow_E02a",
+   "follow_E02b",
+   "follow_E03a",
+   "follow_E03b",
+   "follow_E04a",
+   "follow_E04b",
+   "follow_E05a",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E06b",
+   "follow_E07b",
+   "follow_E08b",
+   "follow_E09b",
+   "follow_W00a",
+   "follow_W00b",
+   "follow_W01a",
+   "follow_W01b",
+   "follow_W02a",
+   "follow_W02b",
+   "follow_W03a",
+   "follow_W03b",
+   "follow_W04a",
+   "follow_W04b",
+   "follow_W05a",
+   "follow_W05b",
+   "follow_W06a",
+   "follow_W06b",
+   "follow_W07a",
+   "follow_W07b",
+   "follow_W08b",
+   "follow_W09b",
+   "lead_C0",
+   "lead_C1",
+   "lead_E01a",
+   "lead_E01b",
+   "lead_E02a",
+   "lead_E02b",
+   "lead_E03a",
+   "lead_E03b",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E05a",
+   "lead_E05b",
+   "lead_E06a",
+   "lead_E06b",
+   "lead_E07b",
+   "lead_E08b",
+   "lead_W00a",
+   "lead_W00b",
+   "lead_W01a",
+   "lead_W01b",
+   "lead_W02a",
+   "lead_W02b",
+   "lead_W03a",
+   "lead_W03b",
+   "lead_W04a",
+   "lead_W04b",
+   "lead_W05a",
+   "lead_W05b",
+   "lead_W06a",
+   "lead_W06b",
+   "lead_W07a",
+   "lead_W07b",
+   "lead_W08b",
+   "lead_W09b"
+  ],
+  "dressed": [
+   "follow_C3",
+   "follow_E07a",
+   "follow_E08a",
+   "follow_E09a",
+   "follow_E10a",
+   "follow_E10b",
+   "follow_E11a",
+   "follow_E11b",
+   "follow_E12a",
+   "follow_E12b",
+   "follow_E13a",
+   "follow_E13b",
+   "follow_W08a",
+   "follow_W09a",
+   "follow_W10a",
+   "follow_W10b",
+   "follow_W11a",
+   "follow_W11b",
+   "follow_W12a",
+   "follow_W12b",
+   "follow_W13a",
+   "follow_W13b",
+   "lead_C3",
+   "lead_E07a",
+   "lead_E08a",
+   "lead_E09a",
+   "lead_E09b",
+   "lead_E10a",
+   "lead_E10b",
+   "lead_E11a",
+   "lead_E11b",
+   "lead_E12a",
+   "lead_E12b",
+   "lead_E13a",
+   "lead_E13b",
+   "lead_W08a",
+   "lead_W09a",
+   "lead_W10a",
+   "lead_W10b",
+   "lead_W11a",
+   "lead_W11b",
+   "lead_W12a",
+   "lead_W12b",
+   "lead_W13a",
+   "lead_W13b"
+  ]
+ },
+ "crowd_tints": {
+  "follow_C3": [
+   [
+    "female_casualsuit01",
+    [
+     -0.38,
+     3.0
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_E07a": [
+   [
+    "female_casualsuit01",
+    [
+     0.1,
+     1.25
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E08a": [
+   [
+    "male_casualsuit02",
+    null,
+    "khaki"
+   ]
+  ],
+  "follow_E09a": [
+   [
+    "male_casualsuit03",
+    [
+     0.27,
+     2.4
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_E10a": [
+   [
+    "male_casualsuit01",
+    [
+     0.45,
+     2.0
+    ],
+    "black"
+   ]
+  ],
+  "follow_E10b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.3,
+     0.7
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_E11a": [
+   [
+    "male_casualsuit05",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "follow_E11b": [
+   [
+    "male_casualsuit06",
+    [
+     -0.22,
+     0.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_E12a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.45,
+     1.7
+    ],
+    "denim"
+   ]
+  ],
+  "follow_E12b": [
+   [
+    "male_casualsuit03",
+    [
+     0.4,
+     3.0
+    ],
+    "black"
+   ]
+  ],
+  "follow_E13a": [
+   [
+    "female_elegantsuit01",
+    [
+     0.33,
+     1.7
+    ],
+    "charcoal"
+   ]
+  ],
+  "follow_E13b": [
+   [
+    "male_casualsuit02",
+    [
+     0.18,
+     2.4
+    ],
+    "grey"
+   ]
+  ],
+  "follow_W08a": [
+   [
+    "female_elegantsuit01",
+    [
+     0.45,
+     2.0
+    ],
+    "black"
+   ]
+  ],
+  "follow_W09a": [
+   [
+    "female_casualsuit01",
+    [
+     -0.3,
+     0.7
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_W10a": [
+   [
+    "male_casualsuit03",
+    [
+     0.1,
+     1.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_W10b": [
+   [
+    "female_elegantsuit01",
+    [
+     -0.3,
+     0.7
+    ],
+    "grey"
+   ]
+  ],
+  "follow_W11a": [
+   [
+    "female_casualsuit01",
+    [
+     -0.45,
+     1.7
+    ],
+    "black"
+   ]
+  ],
+  "follow_W11b": [
+   [
+    "male_casualsuit05",
+    [
+     0.27,
+     2.4
+    ],
+    "khaki"
+   ]
+  ],
+  "follow_W12a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.3,
+     0.7
+    ],
+    "grey"
+   ]
+  ],
+  "follow_W12b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.12,
+     3.0
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_W13a": [
+   [
+    "male_casualsuit06",
+    [
+     -0.38,
+     3.0
+    ],
+    "denim"
+   ]
+  ],
+  "follow_W13b": [
+   [
+    "female_elegantsuit01",
+    [
+     -0.45,
+     1.7
+    ],
+    "as made"
+   ]
+  ],
+  "lead_C3": [
+   [
+    "male_casualsuit03",
+    [
+     0.45,
+     1.25
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E07a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.3,
+     2.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E08a": [
+   [
+    "male_casualsuit06",
+    [
+     -0.3,
+     0.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E09a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.06,
+     1.25
+    ],
+    "black"
+   ]
+  ],
+  "lead_E09b": [
+   [
+    "male_casualsuit04",
+    [
+     -0.38,
+     3.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E10a": [
+   [
+    "male_casualsuit02",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E10b": [
+   [
+    "male_casualsuit04",
+    [
+     0.1,
+     1.25
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E11a": [
+   [
+    "male_casualsuit04",
+    [
+     -0.12,
+     0.85
+    ],
+    "denim"
+   ]
+  ],
+  "lead_E11b": [
+   [
+    "male_elegantsuit01",
+    [
+     -0.22,
+     0.7
+    ],
+    "black"
+   ]
+  ],
+  "lead_E12a": [
+   [
+    "male_casualsuit03",
+    [
+     0.4,
+     0.7
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_E12b": [
+   [
+    "male_casualsuit02",
+    [
+     -0.12,
+     0.85
+    ],
+    "grey"
+   ]
+  ],
+  "lead_E13a": [
+   [
+    "male_casualsuit01",
+    [
+     0.18,
+     0.85
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_E13b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.06,
+     1.7
+    ],
+    "denim"
+   ]
+  ],
+  "lead_W08a": [
+   [
+    "male_casualsuit05",
+    [
+     0.1,
+     1.7
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_W09a": [
+   [
+    "male_casualsuit01",
+    [
+     0.1,
+     1.7
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_W10a": [
+   [
+    "male_elegantsuit01",
+    [
+     0.1,
+     1.25
+    ],
+    "grey"
+   ]
+  ],
+  "lead_W10b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.38,
+     2.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_W11a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.12,
+     3.0
+    ],
+    "grey"
+   ]
+  ],
+  "lead_W11b": [
+   [
+    "male_casualsuit06",
+    [
+     0.18,
+     0.85
+    ],
+    "dark denim"
+   ]
+  ],
+  "lead_W12a": [
+   [
+    "male_casualsuit03",
+    [
+     0.1,
+     2.4
+    ],
+    "denim"
+   ]
+  ],
+  "lead_W12b": [
+   [
+    "male_casualsuit03",
+    [
+     -0.12,
+     0.7
+    ],
+    "black"
+   ]
+  ],
+  "lead_W13a": [
+   [
+    "male_casualsuit02",
+    [
+     0.27,
+     2.4
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_W13b": [
+   [
+    "male_elegantsuit01",
+    [
+     -0.12,
+     0.85
+    ],
+    "black"
+   ]
+  ]
+ },
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -9.1,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -4.02,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    -2.78,
+    -14.79,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    -0.29,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    7.96,
+    4.73,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 22,
+   "pose": "seated_play",
+   "loc": [
+    1.07,
+    -13.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    -7.93,
+    0.52,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_phone",
+   "loc": [
+    9.16,
+    -0.62,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_play",
+   "loc": [
+    7.94,
+    7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    9.1,
+    0.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_phone",
+   "loc": [
+    2.15,
+    -14.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 28,
+   "pose": "seated_play",
+   "loc": [
+    -9.14,
+    3.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 6,
+   "pose": "seated_phone",
+   "loc": [
+    7.99,
+    -4.71,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 19,
+   "pose": "seated_phone",
+   "loc": [
+    -7.95,
+    4.76,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 45,
+   "pose": "seated_phone",
+   "loc": [
+    -2.8,
+    -13.59,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 30,
+   "pose": "seated_play",
+   "loc": [
+    -4.01,
+    -13.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 7,
+   "pose": "seated_play",
+   "loc": [
+    7.95,
+    8.96,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 40,
+   "pose": "seated_play",
+   "loc": [
+    8.04,
+    3.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    2.16,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    -7.97,
+    3.68,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_phone",
+   "loc": [
+    -7.93,
+    -9.02,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    7.94,
+    -7.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 22,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    9.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 28,
+   "pose": "stand",
+   "loc": [
+    2.6,
+    -12.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 6,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -3.2,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 4,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    5.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 0,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -12.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 12,
+   "pose": "stand",
+   "loc": [
+    -8.0,
+    -12.2,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 45,
+   "pose": "phone",
+   "loc": [
+    7.55,
+    -9.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 7,
+   "pose": "stand",
+   "loc": [
+    7.55,
+    -3.0,
+    4.2
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 19,
+   "pose": "stand",
+   "loc": [
+    -7.55,
+    -9.5,
+    4.2
+   ]
+  }
+ ],
+ "look": {
+  "haze": 0.004,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "dance_follow3_fig17_rig",
+  "aim": null
+ },
+ "figures_in_scene": {
+  "0": [
+   "Human",
+   "bal_crowdp_28",
+   "fig_00_stand_rig"
+  ],
+  "1": [
+   "Human",
+   "fig_01_stand_rig"
+  ],
+  "3": [
+   "Human",
+   "dance_follow0_fig03",
+   "fig_03_stand_rig"
+  ],
+  "4": [
+   "Human",
+   "bal_crowdp_11",
+   "bal_crowdp_27",
+   "bal_crowdp_3",
+   "fig_04_seated_play_rig",
+   "fig_04_stand_rig"
+  ],
+  "5": [
+   "Human",
+   "fig_05_stand_rig"
+  ],
+  "6": [
+   "Human",
+   "bal_crowdp_14",
+   "bal_crowdp_26",
+   "fig_06_seated_phone_phone",
+   "fig_06_seated_phone_rig",
+   "fig_06_stand_rig"
+  ],
+  "7": [
+   "Human",
+   "bal_crowdp_18",
+   "bal_crowdp_31",
+   "fig_07_seated_play_rig",
+   "fig_07_stand_rig"
+  ],
+  "9": [
+   "Human",
+   "fig_09_stand_rig"
+  ],
+  "10": [
+   "Human",
+   "fig_10_stand_rig"
+  ],
+  "11": [
+   "Human",
+   "dance_lead4_fig11",
+   "fig_11_stand_rig"
+  ],
+  "12": [
+   "Human",
+   "bal_crowdp_29",
+   "fig_12_stand_rig"
+  ],
+  "13": [
+   "Human",
+   "dance_instructor_fig13",
+   "fig_13_stand_rig"
+  ],
+  "14": [
+   "Human",
+   "bal_crowdp_0",
+   "bal_crowdp_2",
+   "bal_crowdp_20",
+   "bal_crowdp_9",
+   "fig_14_seated_phone_phone"
+  ],
+  "15": [
+   "Human",
+   "dance_follow6_fig15",
+   "fig_15_stand_rig"
+  ],
+  "16": [
+   "Human",
+   "dance_lead5_fig16",
+   "fig_16_stand_rig"
+  ],
+  "17": [
+   "Human",
+   "dance_follow3_fig17",
+   "fig_17_stand_rig"
+  ],
+  "18": [
+   "Human",
+   "dance_lead3_fig18",
+   "fig_18_stand_rig"
+  ],
+  "19": [
+   "Human",
+   "bal_crowdp_15",
+   "bal_crowdp_32",
+   "fig_19_seated_phone_phone",
+   "fig_19_seated_phone_rig",
+   "fig_19_stand_rig"
+  ],
+  "20": [
+   "Human",
+   "dance_lead1_fig20",
+   "fig_20_stand_rig"
+  ],
+  "21": [
+   "Human",
+   "dance_follow1_fig21",
+   "fig_21_stand_rig"
+  ],
+  "22": [
+   "Human",
+   "bal_crowdp_24",
+   "bal_crowdp_7",
+   "fig_22_seated_play_rig",
+   "fig_22_stand_rig"
+  ],
+  "24": [
+   "Human",
+   "dance_lead0_fig24",
+   "fig_24_stand_rig"
+  ],
+  "26": [
+   "Human",
+   "bal_table_e3",
+   "fig_26_seated_play_rig"
+  ],
+  "27": [
+   "Human",
+   "dance_follow5_fig27",
+   "fig_27_stand_rig"
+  ],
+  "28": [
+   "Human",
+   "bal_crowdp_13",
+   "bal_crowdp_25",
+   "fig_28_seated_play_rig",
+   "fig_28_stand_rig"
+  ],
+  "29": [
+   "Human",
+   "bal_mezz_e",
+   "fig_29_stand_rig"
+  ],
+  "30": [
+   "Human",
+   "bal_crowdp_17",
+   "fig_30_seated_play_rig",
+   "fig_30_stand_rig"
+  ],
+  "31": [
+   "Human",
+   "bal_table_w1",
+   "fig_31_seated_play_rig"
+  ],
+  "32": [
+   "Human",
+   "dance_lead6_fig32",
+   "fig_32_stand_rig"
+  ],
+  "33": [
+   "Human",
+   "fig_33_stand_rig"
+  ],
+  "34": [
+   "Human",
+   "bal_crowdp_1",
+   "bal_crowdp_10",
+   "bal_crowdp_21",
+   "bal_crowdp_6",
+   "fig_34_seated_phone_phone"
+  ],
+  "35": [
+   "Human",
+   "bal_bar_stand",
+   "fig_35_stand_rig"
+  ],
+  "37": [
+   "Human",
+   "dance_follow4_fig37",
+   "fig_37_stand_rig"
+  ],
+  "38": [
+   "Human",
+   "bal_table_w1b",
+   "fig_38_seated_phone_phone",
+   "fig_38_seated_phone_rig"
+  ],
+  "39": [
+   "Human",
+   "fig_39_stand_rig"
+  ],
+  "40": [
+   "Human",
+   "bal_crowdp_12",
+   "bal_crowdp_19",
+   "fig_40_seated_phone_phone",
+   "fig_40_seated_phone_rig",
+   "fig_40_seated_play_rig"
+  ],
+  "41": [
+   "Human",
+   "bal_mezz_w",
+   "fig_41_stand_rig"
+  ],
+  "42": [
+   "Human",
+   "bal_crowdp_23",
+   "bal_crowdp_4",
+   "fig_42_seated_play_rig",
+   "fig_42_stand_rig"
+  ],
+  "44": [
+   "Human",
+   "fig_44_stand_rig"
+  ],
+  "45": [
+   "Human",
+   "bal_crowdp_16",
+   "bal_crowdp_30",
+   "fig_45_phone_phone",
+   "fig_45_phone_rig",
+   "fig_45_seated_phone_phone"
+  ],
+  "46": [
+   "Human",
+   "bal_crowdp_22",
+   "bal_crowdp_5",
+   "bal_crowdp_8",
+   "bal_table_s1",
+   "fig_46_seated_phone_phone"
+  ],
+  "47": [
+   "Human",
+   "fig_47_stand_rig"
+  ],
+  "48": [
+   "Human",
+   "fig_48_stand_rig"
+  ],
+  "49": [
+   "Human",
+   "fig_49_stand_rig"
+  ],
+  "50": [
+   "Human",
+   "fig_50_stand_rig"
+  ],
+  "51": [
+   "Human",
+   "fig_51_stand_rig"
+  ],
+  "53": [
+   "Human",
+   "fig_53_stand_rig"
+  ],
+  "54": [
+   "Human",
+   "fig_54_stand_rig"
+  ],
+  "55": [
+   "Human",
+   "fig_55_stand_rig"
+  ],
+  "56": [
+   "Human",
+   "fig_56_stand_rig"
+  ],
+  "57": [
+   "Human",
+   "fig_57_stand_rig"
+  ],
+  "58": [
+   "Human",
+   "fig_58_stand_rig"
+  ],
+  "59": [
+   "Human",
+   "fig_59_stand_rig"
+  ],
+  "60": [
+   "Human",
+   "fig_60_stand_rig"
+  ],
+  "61": [
+   "Human",
+   "fig_61_stand_rig"
+  ],
+  "62": [
+   "Human",
+   "fig_62_stand_rig"
+  ],
+  "63": [
+   "Human",
+   "fig_63_stand_rig"
+  ],
+  "64": [
+   "Human",
+   "fig_64_stand_rig"
+  ],
+  "65": [
+   "Human",
+   "fig_65_stand_rig"
+  ],
+  "66": [
+   "Human",
+   "fig_66_stand_rig"
+  ],
+  "67": [
+   "Human",
+   "fig_67_stand_rig"
+  ],
+  "68": [
+   "Human",
+   "fig_68_stand_rig"
+  ],
+  "69": [
+   "Human",
+   "fig_69_stand_rig"
+  ],
+  "70": [
+   "Human",
+   "fig_70_stand_rig"
+  ],
+  "71": [
+   "Human",
+   "fig_71_stand_rig"
+  ],
+  "72": [
+   "Human",
+   "fig_72_stand_rig"
+  ],
+  "73": [
+   "Human",
+   "fig_73_stand_rig"
+  ],
+  "74": [
+   "Human",
+   "fig_74_stand_rig"
+  ],
+  "75": [
+   "Human",
+   "fig_75_stand_rig"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.4,
+  "class": 46.6,
+  "crowd_dress": 7.2,
+  "retarget": 6.4,
+  "perimeter_camera": 13.5
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 12,
+  "copied": 0,
+  "s_per_frame": [
+   6.18,
+   2.58,
+   2.49,
+   2.54,
+   2.6,
+   2.59,
+   2.54,
+   2.62,
+   2.61,
+   2.56,
+   2.56,
+   2.49
+  ],
+  "mean_s": 2.86,
+  "total_s": 34.4
+ },
+ "camera_check": {
+  "521": {
+   "max_abs_dev": 1.9421455496604345e-07,
+   "frozen": false,
+   "lens": 31.200000762939453,
+   "plan_lens": 31.2
+  }
+ },
+ "dark_in_frame": {
+  "521": [
+   "follow4",
+   "follow_C3",
+   "follow_E08a",
+   "follow_E10b",
+   "follow_E12a",
+   "follow_E12b",
+   "follow_W09a",
+   "follow_W10a",
+   "follow_W11a",
+   "follow_W11b",
+   "follow_W12b",
+   "lead4",
+   "lead5",
+   "lead_C3",
+   "lead_E09a",
+   "lead_E11a",
+   "lead_E12b",
+   "lead_E13b",
+   "lead_W10a",
+   "lead_W12a",
+   "lead_W13a",
+   "lead_W13b"
+  ]
+ },
+ "time_map": [
+  [
+   521,
+   521.0,
+   false
+  ],
+  [
+   522,
+   522.0,
+   false
+  ],
+  [
+   523,
+   523.0,
+   false
+  ],
+  [
+   524,
+   524.0,
+   false
+  ],
+  [
+   525,
+   525.0,
+   false
+  ],
+  [
+   526,
+   526.0,
+   false
+  ],
+  [
+   527,
+   527.0,
+   false
+  ],
+  [
+   528,
+   528.0,
+   false
+  ],
+  [
+   529,
+   529.0,
+   false
+  ],
+  [
+   530,
+   530.0,
+   false
+  ],
+  [
+   531,
+   531.0,
+   false
+  ],
+  [
+   532,
+   532.0,
+   false
+  ],
+  [
+   533,
+   533.0,
+   false
+  ],
+  [
+   534,
+   534.0,
+   false
+  ],
+  [
+   535,
+   535.0,
+   false
+  ],
+  [
+   536,
+   536.0,
+   false
+  ],
+  [
+   537,
+   537.0,
+   false
+  ],
+  [
+   538,
+   538.0,
+   false
+  ],
+  [
+   539,
+   539.0,
+   false
+  ],
+  [
+   540,
+   540.0,
+   false
+  ],
+  [
+   541,
+   541.0,
+   false
+  ],
+  [
+   542,
+   542.0,
+   false
+  ],
+  [
+   543,
+   543.0,
+   false
+  ],
+  [
+   544,
+   544.0,
+   false
+  ],
+  [
+   545,
+   545.0,
+   false
+  ],
+  [
+   546,
+   546.0,
+   false
+  ],
+  [
+   547,
+   547.0,
+   false
+  ],
+  [
+   548,
+   548.0,
+   false
+  ],
+  [
+   549,
+   549.0,
+   false
+  ],
+  [
+   550,
+   550.0,
+   false
+  ],
+  [
+   551,
+   551.0,
+   false
+  ],
+  [
+   552,
+   552.0,
+   false
+  ],
+  [
+   553,
+   553.0,
+   false
+  ],
+  [
+   554,
+   554.0,
+   false
+  ],
+  [
+   555,
+   555.0,
+   false
+  ],
+  [
+   556,
+   556.0,
+   false
+  ],
+  [
+   557,
+   557.0,
+   false
+  ],
+  [
+   558,
+   558.0,
+   false
+  ],
+  [
+   559,
+   559.0,
+   false
+  ],
+  [
+   560,
+   560.0,
+   false
+  ],
+  [
+   561,
+   561.0,
+   false
+  ],
+  [
+   562,
+   562.0,
+   false
+  ],
+  [
+   563,
+   563.0,
+   false
+  ],
+  [
+   564,
+   564.0,
+   false
+  ],
+  [
+   565,
+   565.0,
+   false
+  ],
+  [
+   566,
+   566.0,
+   false
+  ],
+  [
+   567,
+   567.0,
+   false
+  ],
+  [
+   568,
+   568.0,
+   false
+  ],
+  [
+   569,
+   569.0,
+   false
+  ],
+  [
+   570,
+   570.0,
+   false
+  ],
+  [
+   571,
+   571.0,
+   false
+  ],
+  [
+   572,
+   572.0,
+   false
+  ],
+  [
+   573,
+   573.0,
+   false
+  ],
+  [
+   574,
+   574.0,
+   false
+  ],
+  [
+   575,
+   575.0,
+   false
+  ],
+  [
+   576,
+   576.0,
+   false
+  ],
+  [
+   577,
+   577.0,
+   false
+  ],
+  [
+   578,
+   578.0,
+   false
+  ],
+  [
+   579,
+   579.0,
+   false
+  ],
+  [
+   580,
+   580.0,
+   false
+  ],
+  [
+   581,
+   581.0,
+   false
+  ],
+  [
+   582,
+   582.0,
+   false
+  ],
+  [
+   583,
+   583.0,
+   false
+  ],
+  [
+   584,
+   584.0,
+   false
+  ],
+  [
+   585,
+   585.0,
+   false
+  ],
+  [
+   586,
+   586.0,
+   false
+  ],
+  [
+   587,
+   587.0,
+   false
+  ],
+  [
+   588,
+   588.0,
+   false
+  ],
+  [
+   589,
+   589.0,
+   false
+  ],
+  [
+   590,
+   590.0,
+   false
+  ],
+  [
+   591,
+   591.0,
+   false
+  ],
+  [
+   592,
+   592.0,
+   false
+  ],
+  [
+   593,
+   593.0,
+   false
+  ],
+  [
+   594,
+   594.0,
+   false
+  ],
+  [
+   595,
+   595.0,
+   false
+  ],
+  [
+   596,
+   596.0,
+   false
+  ],
+  [
+   597,
+   597.0,
+   false
+  ],
+  [
+   598,
+   598.0,
+   false
+  ],
+  [
+   599,
+   599.0,
+   false
+  ],
+  [
+   600,
+   600.0,
+   false
+  ],
+  [
+   601,
+   601.0,
+   false
+  ],
+  [
+   602,
+   602.0,
+   false
+  ],
+  [
+   603,
+   603.0,
+   false
+  ],
+  [
+   604,
+   604.0,
+   false
+  ],
+  [
+   605,
+   605.0,
+   false
+  ],
+  [
+   606,
+   606.0,
+   false
+  ],
+  [
+   607,
+   607.0,
+   false
+  ],
+  [
+   608,
+   608.0,
+   false
+  ],
+  [
+   609,
+   609.0,
+   false
+  ],
+  [
+   610,
+   610.0,
+   false
+  ],
+  [
+   611,
+   611.0,
+   false
+  ],
+  [
+   612,
+   612.0,
+   false
+  ],
+  [
+   613,
+   613.0,
+   false
+  ],
+  [
+   614,
+   614.0,
+   false
+  ],
+  [
+   615,
+   615.0,
+   false
+  ],
+  [
+   616,
+   616.0,
+   false
+  ],
+  [
+   617,
+   617.0,
+   false
+  ],
+  [
+   618,
+   618.0,
+   false
+  ],
+  [
+   619,
+   619.0,
+   false
+  ]
+ ],
+ "wall_s": 111.4
+}
