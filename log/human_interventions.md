@@ -718,3 +718,8 @@ Append-only. Every human action: when, what, and why.
 
 - **Note** (verbatim): "Also push up what you currently have so I can review the code and method off-box"
 - **Done by the agent:** `origin/main` (Derivative-Work/sugar-push, private) fast-forwarded from cd79327 to ed0569b, 136 commits, after a scan for private paths, secrets and email addresses (none). The rig agent's draft was pushed as a snapshot, still being written. Not in it: everything git-ignored (`scratch/`, so round 42's code and the review scripts cited in the logs; renders, audio, generated assets).
+
+## 53. 2026-12-01 — A preliminary README with the method for solving the dance
+
+- **Note** (verbatim): "Also put a preliminary README partially in the same vein as the sibling projects that also includes a description of the method for solving the dance"
+- **Done by the agent:** `README.md`, written by the agent from the code's own documentation, the plan and the logs, in the shape of All Systems Operational's (read for its form only); pushed with the rest for review off-box. It says the video is unfinished and where the dance is still wrong (decisions 146 to 148).
