@@ -700,3 +700,10 @@ Append-only. Every human action: when, what, and why.
 - **Note** (verbatim): "Correct: they do tip"
 - **Read as:** the agent's default in human interventions 48 and decisions 147 stands: upright in the lead, tipping over as they go above her head. The 20 cm height threshold wasn't mentioned and stays the agent's.
 - **Done by the agent:** decisions 147 marked answered; the rig agent told.
+
+## 50. 2026-12-01 — The joined hands are too far apart to read as a connection; the render comes first
+
+- **Shown before:** the second look test's side-by-sides (S4.2, S3.2).
+- **Note** (verbatim): "My biggest issue with the look test at this point is that the hands are far too apart to be read as a connection. It appears to be coming directly from the rig, which draws them as such. What are the options here? It seems that the first step is getting the render to look more physically like what is needed"
+- **Read as:** the joined hands must look like a physical connection in the render before any more video generation; a question about the options.
+- **Done by the agent:** measured on the skin meshes (decisions 148): the human is right, and the agent's earlier "touching" checks were wrong. A still of the hold, three candidates, is started for the human to choose from; nothing in the rig changes until then.
