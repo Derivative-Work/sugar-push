@@ -3006,3 +3006,11 @@ Production log 123; decisions 129, 132, 137–139; human interventions 41–43, 
 - **The faults in decisions 129 that stand:** S3.2a 1300 to 1303; the underarm passes' overlaps; 2+3's chest frames; the pass at 210; the hand steps at 603, 1442, 1941; S6.2 at 3155; S8.4's tuck at 4935 and 4938.
 - **Still to be confirmed by the human:** the closed hold's arms (his under hers), his palm's 30 degree tilt, the free spins' styling and number.
 - **Next:** the crowd's poses, the rig re-pin, the animatic's 67 re-renders; the whispers' words frames by eye; the look test with the grip prompts.
+
+## 141. 2026-12-01 — The prelude is not re-solved: S1.1 to S1.3 stay off the grip (agent; for M5)
+
+Decisions 130, 140.
+- **Corrects 140:** it says the class is installed; the prelude's class and crowd (frames 0 to 321) were not in the solve, and I didn't list that when I reported it. They are the pre-grip exports.
+- **Found:** in the installed prelude, arms swing up to 58.7 cm in one frame at 249 (follow6's left elbow; every follow but follow0 over 6 cm a frame in 248 to 266; the leads up to 17), from the waiting pose to the first count, since round 32. My checks ran on the eight spans only.
+- **Not seen:** S1.1 (0 to 163) and S1.2 (164 to 242) end before it and show the dancers small; S1.3 (243 to 321) shows the rack and the tables, no dancer (looked at, 12 frames of 243 to 266).
+- **Kept:** S1.1 and S1.2 as rendered; S1.3 again for the hair only. A new camera on the floor over 243 to 321 needs the prelude re-solved first, with the swing fixed.
