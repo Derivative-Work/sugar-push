@@ -2987,3 +2987,11 @@ Production log 120, human interventions 18, 35, 45, 46; decisions 132, 137.
 - **The free spin:** nine of the class's 27 non-main tuck turns as listed in the log, plus beat 46's; released at chest height; the take at 5.5 to 6.4; in a tuck only the free arm styles; follow1 styles at 60 as well; a third of the crowd's 92, seeded, none within 2 m of a planned camera. Two tuck free spins and a styled lead are looked at before anything else is solved.
 - **Order:** the gate (tail and three windows), then the class, D, the clone floor and the crowd once, from one frozen copy; then the install.
 
+## 139. 2026-11-30 — Part E's third gate taken; the final solve runs without another (agent, from production log 122; for M5)
+
+Production log 122; decisions 137, 138; human interventions 43, 45.
+- **Taken:** the approach and release by counts, the eased fingers, the collarbone's turn limited, his left hand's rate in `cup.meet`, the gap of 5.8 and up in the gate's whips.
+- **The tuck free spin's height:** chest height, 125 to 135 cm, not the plan's raise of 0.55 (141 cm, a hand 11 cm from a nose). Palms facing each other if it can be done in 25 minutes, else his palm under hers as solved.
+- **Accepted:** up to 1.6 m/s for the free spins' hands only; lead2's kinks at 2016; the few listed elsewhere in the draft.
+- **Then:** the class, D and its variants, the clone floor, the crowd (42 groups), the freeze, the montage and the door exports from one frozen copy and one config, overnight; every whisper's lean against no lean on it.
+

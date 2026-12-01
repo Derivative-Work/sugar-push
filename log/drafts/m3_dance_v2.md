@@ -8458,6 +8458,61 @@ None of these shots is planned about these couples' hands; I read the camera pla
 
 **Open:** the take's beats for a tuck (5.5 to 6.4, the hand's weight full by 7.0 of the count, as the next pattern starts); whether an overhead tuck turned into a low free spin should still show the raised hand for an instant (it goes to 0.55, chest height); the tuck's own free spin and the lead's styled arm have **not been solved or looked at** (jobs `fs_t1`, `fs_t2` were cut for time): the plan rests on the one worked spin; the crowd floor overrides nothing but needs `_free_spins` called on its own plan (`Floor._fs` defaults to none, so the clones and the crowd are untouched for now).
 
+### Forty-first round, part E, third gate: the way in and out of the hold, his fingers, and the free spin's tucks (not installed)
+
+20:41 to 21:37 (75 min box). Scratch `scratch/m3_dance/r41h/`. Config of record `cfg/i16.json` (sha 6aaa52adf069); `blender/dance.py` 6bcd095e8211, `blender/dance_body.py` 14d9419549e3 (uncommitted; frozen copy `r41h/fz10`). Stills `renders/m5/scenes_review41l/`. Slips: four Blenders of mine for about 10 seconds at 21:00 (I had counted three and launched one more; killed; every launch since goes through `launch.sh`, which waits for a slot); and in this round and the last I used `rm -f` and one `rm -rf` on marker files and an empty debug folder of my own in scratch, against "nothing is deleted": nothing else was removed, and I have not done it since.
+
+**1. The fingers** (42 snaps of 5 to 9 cm in one frame). `wfg_` was on a wider window than the hold's own posing weight and was only used inside the branch, so it was already high when the branch first ran and still high when it stopped. Now the pose is put on in every frame the closed link is in, by the link's own posing weight (0 at both ends, full by 0.3 of it, 14 frames), before the branch's threshold.
+
+**2. Her left arm.** It went to a straight arm at 1.3 because the rest's weight started with the link's own entry (pose weight 1e-3) at a finite value (the "pre-hold block") and the target was his arm a metre off. Now (`under.counts`):
+- two weights by beats about the link's own keys: her elbow up from 1.60 to 2.65 count, her hand from 1.85 to 2.95, its landing (from the top of his arm round to the outer back, and the 6 cm it hovers) 2.55 to 3.15; the release in reverse, her hand from 5.0 to 6.35, its turn to the top 4.85 to 5.5, the elbow 5.1 to 6.75;
+- nothing of the old closed target on her left arm (`Pf`, his shoulder): until 1.6 it is the installed arm exactly;
+- her hand never further than 0.74 of her arm from her shoulder: it waits bent for his arm;
+- the planned swivel of her free arm let go of by the elbow's weight (it was dropped in one frame at 0.01); the gap's raise eased in by the hand's weight and from frame to frame; the low-pass in his arm's frame only once she is on it.
+
+**3. Kinks** (`scripts/m5/kinks.py`): | | snaps | R elbow | L elbow | R wrist | L wrist |
+|---|---|---|---|---|---|
+| class h7 (8 spans) | 42 | 8 | 26 | 1 | 16 |
+| the tail, full, `cfg/i16.json` | **0** | 1 | 0 | 1 | 0 |
+| verse 1, 38 to 56 (S2.5, lead1's whip, the spin at 46) | **0** | 0 | 0 | 0 | 0 |
+| rotation 1, 58 to 70 | **0** | 2 | 0 | 2 | 0 |
+| verse 1, 24 to 38 | **0** | 0 | 1 | 0 | 0 |
+| D (joints, the four dancers) | **0** | 0 | 1 | 0 | 0 |
+
+Left, with the number: lead2 right elbow 3.2 and right wrist 3.6 at 2016 (his hand comes to rest on her back; installed 1.8, 1.0); follow1 right elbow 3.1 and wrist 3.1, 3.2 at 1331 and 1332 (her take and the next pass's rise), her right elbow 3.3 at 1383 (in a window of the rotation without the free spin too); follow0 left elbow 3.9 at 686 (one frame, 1.4 cm, after the take at 30); D follow3 left elbow 3.5 at 6993. From h7's list: gone are lead1 865, lead3 1304, 4107 to 4111, 3945, 4164 (S7.2's window), follow3 834 and 4104; **left:** lead1 left elbow 4004 (a span's second frame) and 3957, follow3 right elbow 4103 (3.5; 3994 not in a window), verse 2's follow1 2824 and chorus 2's follow0 3851 right-hand snaps (2.7 cm; in the installed class too).
+
+**Found on the way: his right shoulder.** `kinks.py` doesn't look at shoulders, and **in S6.9 and S7.2 lead1's right shoulder joint jumped 4 to 12 cm a frame a frame (3944 to 3951, 4107 to 4112; installed under 1)** in h7 and in gate 2: the collarbone's turn toward its old place (`lean_clav_deg`) went over where that place came near its own root. It is carried in his chest's frame now and changes by at most 2 degrees a frame (`lean_clav_step_deg`): no shoulder over 1.8 in S7.2 (4087, installed's 2.0), and his elbow's kinks at 4107, 4108, 4111 and 3945 go with it. It should join `kinks.py`.
+
+**Cup and hand:** `cup.meet.rate_m` 1.85 cm a frame (lead1 865, lead3 1304: his hand stepped 2 to 3 cm where the nearest fingers changed).
+
+**Gate numbers**
+
+| | tail, 2 whips | verse 1 38 to 56 | rotation 1 58 to 70 | verse 1 24 to 38 |
+|---|---|---|---|---|
+| her wrist in the approach (counts 1.6 to 3.15), over her hips (her chest's frame) | 0.91 (0.86, 0.73) m/s | 0.86 to 0.99 (0.58 to 0.74) | 1.13 (0.71) | 0.89 to 0.94 (0.69 to 0.78) |
+| her elbow | 1.37 to 1.40 (1.15, 1.13) | 1.23 to 1.43 (0.93 to 1.11) | 1.42 (1.09) | 1.32 to 1.47 (1.03 to 1.18) |
+| release: wrist, elbow | 1.18 to 1.22 (0.99 to 1.03), 1.04 to 1.18 | 1.25 (0.88 to 0.97), 1.10 to 1.15 | 1.22 (1.05), 1.26 | 1.24 to 1.26, 1.04 to 1.13 (lead5, lead6: past the window) |
+| her elbow's straightest, approach, release | 88 to 91 degrees, 87 to 91 | 89, 85 to 87 | 93, 93 | 89 to 92, 85 to 92 |
+| her wrist to her nose, his, least | 24 and 30 (36) | 26 to 28, 52 to 60 | 25, 52 | 24 to 34, 46 to 60 |
+| bone gap, hold median (least); forming least | 6.4 (6.2), 6.3 (5.9); 6.2, 5.9 | 8.5 (7.9), 8.6 (7.5); 7.5 | 8.4 (6.7); 6.7 | 8.4 to 8.6 (6.3 to 8.3); 6.3 |
+| joined hands, most (over 12 mm) | 9, 7 (0) | 6, 11 (0) | | |
+| palm facing over 30 | 0 of 78 | (25 to 45 bend, 3 to 15 facing) | | |
+| built rig against joints | 0.00 cm | 0.01 | 0.01 | 0.01 (61,200 joint-frames in all, none over 0.3 cm) |
+
+For comparison, the class h7's tail whip: wrist 1.27 (1.21), elbow 1.53 (1.56), straightest 154; the installed: 1.74 (1.49), 1.67 (1.43), 82. The tail's checks: hands over 1.3 m/s 1 (follow5 97.45, installed's own), jumps 0, elbow over 3 cm **0** (h7 2), shoulder frames **0**, whip entries 2 of 2, folded under 25 0, follow3's legs and head 0.000, lead2's head 0.387. `whip_arms.py`: his arm above hers 0%, gap least 6.2 and 5.9.
+S6.9 (window, joints): gap 5.8 at least from 3932 to 3990 (4.5 and 4.4 before); S7.2: 5.9 (4.7 before); his shoulder's kinks none over 2. S7.2 lean against no lean: her body and hands 0.0000, his right hand 0.0001, his left 0.0041. D (`on/clones_solve_D_i16`): lead1's gap 5.9 at least from 7005 to 7100 (3.7 before), the clone couple 6.4, her arm over his from 7010 on (her arm came up 0.75 beat sooner than the whip's, `shift`); legs and hips 0.000, heads 0.135 and 0.365; elbow straightest 106 (installed 118), elbow 1.87 m/s (installed 1.94).
+Inert: the installed config and h7's own config on this code, rotation 2: **0.0 m each**.
+The tail solved twice, on `i13` and `i16` (the cup's rate 1.6 and 1.85 cm a frame): the most any joint differs is lead2 0.23 cm (measured).
+
+**The free spins.** Lead0/follow1 at 60 (his right arm's sweep, her left to her chest) and lead0/follow0 at 30 (unstyled). **The tuck's raise is 0.24, not 0.55:** at 0.55 the palms were at 141 cm (her nose 154), his hand 11 to 14 cm from her nose for 25 frames; at 0.30 20.1 cm; at 0.24, 26 cm (her hand 128), palms facing each other 0.8 to 0.9 and 2.7 to 3.7 cm apart, his under hers. The release is 3.85 to 4.65 (4.0 to 4.5 was the plan), the hands come down from it over 4.0 to 5.3 (`tuck_drop`). His left stays 23 to 25 cm left, 30 to 33 ahead and 20 over the hips from 4.6 to 5.5 and goes out to her hand as she comes to it (6.0 to 6.2). Peaks: his left 1.60 m/s over the floor (1.12 over his hips), her right 1.68 (turning), her right elbow 2.36 (1.6 to 1.7 over the hips, as she turns). Lead0/follow0's legs, hips and heads 0.000 against the class h7; lead0/follow1's 0.6 and 1.4 cm in the window (a window's start-up; lead3/follow4, who have no event, 0.0 and 0.2): the class solve decides.
+S2.7 from its own camera with its hidden list (969 to 1009): `sheet_S2.7_plan.jpg`.
+
+**The crowd:** a third of its 92 tucks (31, seeded per event by `DS.rng("m3_dance_fs_<lead>_<beat>")`, one a couple; 81 eligible: 7 have no pattern next, 3 a whip next, 1 is within 2 m of a planned camera in its window). `r41h/fs_crowd.py`, list in `cfg/fs_crowd.json` and in the config. Styling by level 0.70 and over, half of those, seeded (`crowd_style`). The hook is the floor's own (`Floor._fs` is found the first time it is asked for), so `blender/dance_crowd.py` is unchanged. One group checked (g0, verse 1; `on/crowd_test2`): lead_W09a 18, lead_W06a 25, lead_E07a 27: hands let go and taken again (apart 64 to 66 cm at 5.0, 11 at 6.5), legs and heads 0.000 against the installed group, hands over 1.3 m/s 3 (1.39 to 1.48, at the release; installed 0), jumps 0, elbows 0 (1), shoulders 1 (9), a hand to a nose 21 cm or more.
+
+**Queued, nothing more to set up:** `r41h/final_all.sh i16` freezes `blender/` into `fz_final`, takes `cfg/i16.json` as `cfg/final.json` and runs `jobs_final.txt` (53 jobs: the class's 8 spans with their checks and stills, D, the clone floor, D's checks, the crowd's 42 groups) at most three at once; then `final_finish.sh` merges the crowd and places D into scratch (`out/`). Not run.
+
+**Left:** the tucks' release is over 1.3 m/s by up to 0.2 (class and crowd: expect two to three a spin); follow5's and the clones' thumbs in the shirt's folds and the palm on long hair, accepted; the crowd's look; `cfg/i16.json`'s rotation 1, verse 1 and tail are the gate's only solves; chorus 1, verse 2, rotation 2, chorus 2 and verse 3 have not been solved on it (S6.9 and S7.2 in windows on i13).
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9590,6 +9645,14 @@ scratchpad, not kept:
 276. **`finger_fit` and `spread`:** each finger laid on her back; the fingers' fan closed 6 to 8 degrees at the knuckle.
 277. **Two standing checks:** `twist.py` (his palm against her back, every whip, under 30 degrees) and `back_close`'s skin measure on every whip after a class solve (`span_checks.py` does it, the built rig and the stills in the solve's own process, for about 10 s a whip): the twist check, the arm check and the gap all passed with a palm 4 cm off her back.
 278. **The free spin, part F** (`free_spin`): posing only; nine tuck turns named; the styled arm is never the one that meets; the crowd by the same hook once the class is taken.
+
+### Forty-first round, part E, third gate (for decisions 138-ish)
+
+279. **The fingers' pose by the link's own posing weight**, in every frame it is in (`blender/dance.py`): 0 finger snaps in the gate (42 before).
+280. **`under.counts`:** her arm onto his by counts, elbow first, bent, landing from above, and back off the same way; `gap_tau`, `land`, `reach` 0.74; D's `shift` (-0.75 beat).
+281. **`lean_clav_step_deg` 2:** the collarbone's turn carried from frame to frame; shoulders and neck to be added to `scripts/m5/kinks.py`.
+282. **`cup.meet.rate_m`** 1.85 cm a frame.
+283. **The free spin's tucks:** the raise is 0.24, not 0.55 (0.55 put the palms at chin height, 11 to 14 cm from her nose); `tuck_drop`; nine in the class and 31 in the crowd (`cfg/fs_crowd.json`), `crowd_style`; `Floor._fs` found when first asked for.
 
 ## Open questions for the human
 

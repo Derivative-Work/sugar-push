@@ -1,6 +1,7 @@
 # Lead agent's review of the dance rig's round 41 part E, the class (production log 120): two things the older checks miss.
 # 1. Kinks: elbows and wrists whose step changes by more than 3 cm from one frame to the next (the second difference), where the
 #    reference root's is under 2.5. `classsteps` only sees one-frame spikes, so an arm that runs up to 2.5 m/s and stops dead passes it.
+#    Shoulders and neck too, over 2 cm (reference under 1.5): a collarbone's aim can flip (round 41's gate, lead1 at 3944 and 4107).
 # 2. Finger snaps: a fingertip that moves over 2 cm in one frame IN THE HAND'S OWN FRAME, over 2.5 times the frames either side (a hand
 #    pose switched on or off in one frame). Wrist-only jump checks pass it.
 # Usage: .venv/bin/python -I scripts/m5/kinks.py <reference root> <new root>   (from the repo root; a root holds <span>/joints.npz)
@@ -20,8 +21,8 @@ for s in SP:
     A, B = np.load(f'{REF}/{s}/joints.npz'), np.load(f'{NEW}/{s}/joints.npz'); fr = B['frames']
     for k in [q for q in B.files if q.startswith('kp_') and q in A.files]:
         X, Y = A[k].astype(float), B[k].astype(float)
-        for j, nm in ((3, 'R elbow'), (6, 'L elbow'), (4, 'R wrist'), (7, 'L wrist')):
-            a, b = d2(X[:, j]), d2(Y[:, j]); m = np.where((b > 3) & (a < 2.5))[0]; tot[nm] = tot.get(nm, 0) + len(m)
+        for j, nm, lim in ((3, 'R elbow', 3), (6, 'L elbow', 3), (4, 'R wrist', 3), (7, 'L wrist', 3), (2, 'R shoulder', 2), (5, 'L shoulder', 2), (1, 'neck', 2)):
+            a, b = d2(X[:, j]), d2(Y[:, j]); m = np.where((b > lim) & (a < lim - .5))[0]; tot[nm] = tot.get(nm, 0) + len(m)
             for i in m: print(f'  {s} {k[3:]} {nm} f{fr[i + 1]}: {b[i]:.1f} cm a frame a frame (reference {a[i]:.1f})')
         for o, nm in ((24, 'left hand'), (45, 'right hand')):
             m, d = snaps(Y[:, o:o + 21]); tot['finger snaps'] = tot.get('finger snaps', 0) + int(m.sum())

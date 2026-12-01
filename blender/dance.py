@@ -654,7 +654,21 @@ def _lean_to_ear(ld, fd, E, w, out_phase=False, b=None):
                 B._dirty(b_)
                 r_, a_ = B.head(f"{s}Shoulder"), B.head(f"{s}Arm")
                 q_ = (a_ - r_).rotation_difference(s0_[s] - r_)
-                if q_.angle > 1e-5:
+                if GRIP.get("lean_clav_step_deg"):
+                    # (carried in his chest's frame from frame to frame and changed by no more than lean_clav_step_deg: where the place
+                    # it aims at came near its own root the turn went over in a few frames, his shoulder 7 cm a frame; round 41h)
+                    R3_ = B.M("Spine2").to_3x3().normalized()
+                    v_ = (R3_.inverted() @ q_.axis) * min(q_.angle, math.radians(GRIP["lean_clav_deg"])) if q_.angle > 1e-5 else Vector()
+                    cs_ = ld.__dict__.setdefault("_clav_prev", {})
+                    pv_ = cs_.get(s)
+                    v0_ = pv_[2] if pv_ is not None and pv_[0] == E["id"] and b is not None and 0.0 <= b - pv_[1] < 0.12 else Vector()
+                    st_ = math.radians(GRIP["lean_clav_step_deg"])
+                    if (v_ - v0_).length > st_:
+                        v_ = v0_ + (v_ - v0_) * (st_ / (v_ - v0_).length)
+                    cs_[s] = (E["id"], b, v_.copy())
+                    if v_.length > 1e-5:
+                        B.turn(f"{s}Shoulder", Quaternion(R3_ @ v_.normalized(), v_.length))
+                elif q_.angle > 1e-5:
                     B.turn(f"{s}Shoulder", Quaternion(q_.axis, min(q_.angle, math.radians(GRIP["lean_clav_deg"]))))
                 m_ = B.basis[b_].copy()
                 m_.translation = (0.0, 0.0, 0.0)
@@ -1808,10 +1822,14 @@ def arms_apply(fl, t):
         if e_ is None or nm not in fl.dancers:
             continue
         d = fl.dancers[nm]
-        if d.state.get(f"pole_own_{s_}") == t:
+        ow_ = d.state.get(f"pole_own_w_{s_}", 1.0) if d.state.get(f"pole_own_{s_}") == t else 0.0
+        if ow_ >= 0.999:
             continue        # (round 41e: an arm the whip's hold has its own elbow place for)
         kp_ = _keep_arms(d)[s_]
-        _arm_back(d.body, s_, (kp_[0], kp_[1], Vector(tuple(e_)), kp_[3], kp_[4]), False, 0.0)
+        ev_ = Vector(tuple(e_))
+        if ow_ > 0.0:
+            ev_ = ev_.lerp(d.body.head(f"{s_}ForeArm"), ow_)
+        _arm_back(d.body, s_, (kp_[0], kp_[1], ev_, kp_[3], kp_[4]), False, 0.0)
 
 
 def wrist_last(fl, t):
@@ -1919,6 +1937,9 @@ def cup_meet(fl, t):
         pv = st.get(key)
         if pv is not None and 0.0 < t - pv[0] <= 0.05:
             s_ = pv[1].lerp(s_, 1.0 - math.exp(-(t - pv[0]) / C_["tau"]))
+            if C_.get("rate_m") and (s_ - pv[1]).length > C_["rate_m"]:
+                # (no more than rate_m a frame: where the nearest fingers changed his hand stepped 2 to 3 cm; round 41h)
+                s_ = pv[1] + (s_ - pv[1]) * (C_["rate_m"] / (s_ - pv[1]).length)
         st[key] = (t, s_.copy())
         m_ = s_ * w
         if m_.length > 2e-4:
@@ -3521,7 +3542,8 @@ class Dancer:
         # round 13). Round 9 turned the elbow away from the head frame by frame; as the shoulder-to-wrist line swept
         # across her head, "away" changed sides in one frame and her elbow crossed her head with it, up to 36 cm
         fk = None if t is None else int(round(t * self.fps_))
-        if t is not None and self.state.get(f"pole_own_{side}") == t:
+        own_ = self.state.get(f"pole_own_w_{side}", 1.0) if t is not None and self.state.get(f"pole_own_{side}") == t else 0.0
+        if own_ >= 0.999:
             return r        # (round 41e: the hold's own elbow places: no planned swivel, no turn off her own head)
         if self.swv_mode == "flag":
             if fk is not None:
@@ -3537,6 +3559,12 @@ class Dancer:
             ax_ = W - S_
             u_ = ax_.normalized()
             cur = nd - u_ * nd.dot(u_)
+            if own_ > 0.0 and ax_.length > 1e-4:
+                # (the planned way blended with the arm's own place by that place's weight: round 41h)
+                pc_ = pole - S_
+                pc_ = pc_ - u_ * pc_.dot(u_)
+                if pc_.length > 1e-6 and cur.length > 1e-6:
+                    cur = cur.normalized().lerp(pc_.normalized(), own_)
             if ax_.length > 1e-4 and cur.length > 1e-4:
                 pole = S_ + u_ * (0.5 * ax_.length) + cur.normalized() * 0.4
                 for _ in range(3):
@@ -3552,7 +3580,7 @@ class Dancer:
         hc = B.mid("Head")
         S_ = B.head(f"{side}Arm")
         for k_ in range(4):
-            need = self.own_head_pen(side) + OWN_HEAD_CLEAR_M
+            need = (self.own_head_pen(side) + OWN_HEAD_CLEAR_M) * (1.0 - own_)
             if need <= 0:
                 break
             ax_ = W - S_
@@ -3881,9 +3909,13 @@ class Floor:
         self._hold_pq = {}       # the point on his arm it rests on (t, point)
         for d in self.dancers.values():
             d.plan = self.plan
-        self._fs = self._free_spins()
 
-    _fs = ()        # (the free spins; a floor that doesn't plan any, the clones', has none)
+    @property
+    def _fs(self):
+        """The free spins' events, found the first time they are asked for (the class's floor, the crowd's and the clones' alike)."""
+        if "_fs_ev" not in self.__dict__:
+            self._fs_ev = self._free_spins()
+        return self._fs_ev
 
     def _free_spins(self):
         """The free spins (round 41, part F; decisions 132): every SPIN, and the tuck turns the config names ("free_spin":
@@ -3908,6 +3940,13 @@ class Floor:
                 E = {"lead": ln_, "follow": fn_, "b0": b0_, "kind": nm_, "off": off_, "rel": rel_, "take": tak_,
                      "T": (lambda c_, b_=b0_, o_=off_: P.T(b_ + c_ - 1.0) + o_)}
                 E["t"] = (E["T"](0.5), E["T"](tak_[1] + 2.0))
+                CS_ = FS.get("crowd_style")
+                if CS_ and ln_.startswith(CS_["prefix"]):
+                    # (the crowd's styling by its own dancing levels, seeded per event)
+                    for role_, nmx_ in (("lead", ln_), ("follow", fn_)):
+                        if P.tracks[nmx_].style.get("level", 0.0) >= CS_["level"] and \
+                                float(DS.rng(f"m3_dance_fs_style_{nmx_}_{int(round(b0_))}").random()) < CS_["share"]:
+                            E.setdefault("style", {})[role_] = CS_[role_]
                 out.append(E)
         for L in P.links:
             ev_ = [E for E in out if E["kind"] == "TUCK" and L.kind == "hand" and L.lside == "Left" and (L.lead, L.follow) == (E["lead"], E["follow"])]
@@ -3935,8 +3974,11 @@ class Floor:
             S = d.body.head(f"{s}Arm")
             am_ = d.dims["arm"] / 0.571
             fP, fy, fn, fpole = tgt
+            # (a tuck's hands come down from the raised palms over longer than they part: FS tuck_drop [from, to, his, hers (m)])
+            TD_ = FS.get("tuck_drop") if E["kind"] == "TUCK" else None
+            drop_ = lambda j_: TD_[j_] * (1.0 - k_(TD_[0], TD_[1])) if TD_ else 0.0
             mix = lambda A, B, e: (A[0].lerp(B[0], e), A[1].lerp(B[1], e).normalized(), A[2].lerp(B[2], e).normalized(), A[3].lerp(B[3], e))
-            sty_ = {(x[0], x[1], x[2]): x[3] for x in FS.get("style", [])}.get((E["lead"], E["follow"], int(round(E["b0"]))), {}).get(d.role)
+            sty_ = {(x[0], x[1], x[2]): x[3] for x in FS.get("style", [])}.get((E["lead"], E["follow"], int(round(E["b0"]))), E.get("style") or {}).get(d.role)
             if name == E["lead"] and s == "Left":
                 dh = o.state["pel"] - Ph
                 dh = Vector((dh.x, dh.y, 0.0))
@@ -3946,7 +3988,7 @@ class Floor:
                 ah_ = DB_clamp(dist - IV.get("off_her", 0.38), IV.get("near", 0.28), IV.get("far", 0.50))
                 ah_ = self._ease_scalar((name, "fsinv"), t, ah_, 0.15)
                 hd_ = f.lerp(dh, 0.5).normalized()
-                P = Ph + l * (IV.get("left", 0.20) * am_) + hd_ * ah_ + Z * IV.get("up", 0.15)
+                P = Ph + l * (IV.get("left", 0.20) * am_) + hd_ * ah_ + Z * (IV.get("up", 0.15) + drop_(2))
                 CU_ = GRIP["cup"]
                 y = (hd_ + Z * CU_.get("fingers_up", 0.0)).normalized()
                 n_ = -l + Z * CU_.get("lead_palm_up", 0.0)
@@ -3956,7 +3998,7 @@ class Floor:
                 return mix(tgt, (P, y, n, pole), e_)
             if name == E["follow"]:
                 CP = FS.get("compact", {})
-                P = Ph + l * (sg * CP.get("side", 0.10)) + f * CP.get("ahead", 0.21) + Z * CP.get("up", 0.13)
+                P = Ph + l * (sg * CP.get("side", 0.10)) + f * CP.get("ahead", 0.21) + Z * (CP.get("up", 0.13) + (drop_(3) if s == "Right" else 0.0))
                 y = (f * 0.8 - l * sg * 0.45 + Z * 0.15).normalized()
                 n = (-Z * 0.6 - l * sg * 0.7)
                 n = (n - y * n.dot(y)).normalized()
@@ -4177,6 +4219,13 @@ class Floor:
                     nq = (-fd.state["l"] * 0.6 - Z * 0.4).normalized()
                     polq = Sfl + fd.state["l"] * 0.25 - Z * 0.3
                     tg.setdefault((L.follow, "Left"), []).append((ro, Pq, yq, nq, polq))
+                BHg_ = (GRIP.get("cup") or {}).get("back_hand") if GRIP is not None else None
+                if BHg_ and BHg_.get("under") and BHg_["under"].get("counts"):
+                    # (round 41h: his fingers posed over every frame the link is in, by its own posing weight, 0 at both ends: posed
+                    # only once the hold's weight had started, they changed shape in one frame)
+                    wfg_ = DS.smoother(min(1.0, pw0_ / 0.3))
+                    if wfg_ > 0.0:
+                        _set_fingers(ld, "Right", BHg_["fingers"], wfg_, Bc["curl_lead_conn"])
                 if w <= 1e-3:
                     continue
                 # the whip's closed position: his right hand on her back at the left shoulder blade, her left hand on
@@ -4282,8 +4331,9 @@ class Floor:
                     if BH_.get("roll_deg"):
                         # (the palm's own lean about its fingers' line: its upper edge toward her back)
                         nl = (Quaternion(yl, math.radians(BH_["roll_deg"])) @ nl).normalized()
-                    wfg_ = DS.smoother(min(1.0, self._pose_w(L.w, t, half=0.8) / 0.3)) if BH_.get("under") else w
-                    _set_fingers(ld, "Right", BH_["fingers"], wfg_, Bc["curl_lead_conn"])
+                    if not (BH_.get("under") and BH_["under"].get("counts")):
+                        wfg_ = DS.smoother(min(1.0, self._pose_w(L.w, t, half=0.8) / 0.3)) if BH_.get("under") else w
+                        _set_fingers(ld, "Right", BH_["fingers"], wfg_, Bc["curl_lead_conn"])
                 Sl = ld.body.head("RightArm")
                 # (his shoulder blade drawn further forward round her, and his elbow less low: a frame; round 18)
                 ld.state["shb_max_Right"] = 18.0 + (SHB_HOLD_DEG - 18.0) * w
@@ -4393,7 +4443,7 @@ class Floor:
                     e_ = tg[(L.lead, "Right")][i_]
                     tg[(L.lead, "Right")][i_] = (e_[0], Pl.copy()) + tuple(e_[2:])
                 tg.setdefault((L.lead, "Right"), []).append((w, Pl, yl, nl, poll))
-                if wf_ > 1e-6:
+                if wf_ > 1e-6 and not (BH_ and BH_.get("under") and BH_["under"].get("counts")):
                     tg.setdefault((L.follow, "Left"), []).append((wf_, Pf, yf, nf, polf))
                 if w > 0.3:
                     closed_hands.add((L.lead, "Right"))
@@ -4743,8 +4793,9 @@ class Floor:
                     ru_ = DS.smoother(min(1.0, rw_ / UA_["r_full"]))
                     rb_ = 0.0
                 elif kind_ == "tuck" and TK_:
-                    xt_ = DS.smoother(min(1.0, rw_ / (GRIP["free_spin"].get("r_full", 0.45) if self._fs and any(
-                        E["lead"] == L.lead and E["follow"] == L.follow and E["t"][0] < t < E["t"][1] for E in self._fs) else TK_["r_full"])))
+                    kfs_ = next((E["kind"] for E in self._fs if E["lead"] == L.lead and E["follow"] == L.follow and E["t"][0] < t < E["t"][1]), None)
+                    xt_ = DS.smoother(min(1.0, rw_ / (TK_["r_full"] if kfs_ is None else GRIP["free_spin"].get("r_full", 0.45) if kfs_ == "SPIN"
+                                                      else GRIP["free_spin"].get("r_full_tuck", GRIP["free_spin"].get("r_full", 0.45)))))
                     rb_ = 0.0
                 self.__dict__.setdefault("_grip_kind", {})[(L.lead, L.lside, L.follow, L.fside)] = (t, kind_, ru_, xt_)
                 dh_ = Vector((dvec.x, dvec.y, 0.0))
@@ -5303,7 +5354,17 @@ class Floor:
                     # (round 41d: his hand on its way to and from her back no faster than this)
                     stp9_ = Pt - pv[1]
                     mx9_ = BHp_["his_hand_vmax"] * (t - pv[0])
+                    ca9_ = self.__dict__.setdefault("_capped9", {})
+                    if BHp_.get("arrive") and ca9_.get(name):
+                        # (a hand that has been held back comes in on the last centimetres by a share of what's left, not at full speed
+                        # into a dead stop; round 41h)
+                        if stp9_.length * BHp_["arrive"] < mx9_:
+                            mx9_ = stp9_.length * BHp_["arrive"]
+                            if stp9_.length < 0.004:
+                                ca9_[name] = False
+                                mx9_ = stp9_.length + 1e-9
                     if stp9_.length > mx9_:
+                        ca9_[name] = True
                         Pt = pv[1] + stp9_ * (mx9_ / stp9_.length)
                 self._pt_prev[(name, s)] = (t, Pt.copy())
                 if s == "Right" and d.role == "lead" and w > 1e-3 and (name, pn_) in self._whip_pairs:
@@ -5339,7 +5400,10 @@ class Floor:
             # (her arm's own weight comes before the hold's: the pairs whose hold has none yet)
             have_ = {id(c_[0]) for c_ in closed_links}
             for L in links:
-                if L.kind == "closed" and id(L) not in have_:
+                if L.kind == "closed" and id(L) not in have_ and BHc_["under"].get("counts"):
+                    if max(self._under_w(L, t, BHc_["under"]["counts"])) > 0.0 and L.lead in D and L.follow in D:
+                        self._hold_rest(L, 0.0, 0.0, t, arm_in, ratios, BHc_)
+                elif L.kind == "closed" and id(L) not in have_:
                     wl_ = DS.smoother(min(1.0, self._pose_w(L.w, t + BHc_["under"]["lead_s"], half=BHc_["under"]["half_s"]) / BHc_["under"]["full"]))
                     if wl_ > 1e-4 and L.lead in D and L.follow in D:
                         self._hold_rest(L, 0.0, 0.0, t, arm_in, ratios, BHc_)
@@ -5779,6 +5843,32 @@ class Floor:
         ratios[kl] = (ld.arm("Right", P0, y0, n0, po_, t), ratios[kl][1])
         return po_
 
+    def _under_w(self, L, t, CT):
+        """(hand, elbow, landing) weights of her left arm onto his in the under-arm hold, by beats about the closed link's own keys (round
+        41h): CT elbow/hand [from, to] about the beat it is all taken, elbow_off/hand_off [from, to] about the beat it lets go."""
+        tab = self.__dict__.setdefault("_under_iv", {})
+        iv = tab.get(id(L))
+        if iv is None:
+            k_ = sorted(((float(a), float(np.atleast_1d(v)[0])) for a, v in L.w.k), key=lambda x: x[0])
+            iv = []
+            for i in range(len(k_) - 1):
+                if k_[i][1] <= 0.001 and k_[i + 1][1] >= 0.999:
+                    off_ = next((j for j in range(i + 1, len(k_) - 1) if k_[j][1] >= 0.999 and k_[j + 1][1] <= 0.5), None)
+                    bon_ = self.grid.beat_at(k_[i + 1][0])
+                    # (where his arm comes in sooner than in a whip, hers comes up sooner: CT shift, by lead, follow, beat)
+                    bon_ += sum(x_[3] for x_ in CT.get("shift") or () if x_[0] == L.lead and x_[1] == L.follow and abs(bon_ - x_[2]) < 4.0)
+                    iv.append((bon_, self.grid.beat_at(k_[off_][0]) if off_ is not None else 1e9))
+            tab[id(L)] = iv
+        b = self.grid.beat_at(t)
+        S_ = lambda x, r_: DS.smoother((x - r_[0]) / (r_[1] - r_[0]))
+        wh = we = wl = 0.0
+        for on_, of_ in iv:
+            if on_ - 4.0 < b < of_ + 4.0:
+                wl = max(wl, S_(b - on_, CT["land"]) * (1.0 - S_(b - of_, CT["land_off"])))
+                wh = max(wh, S_(b - on_, CT["hand"]) * (1.0 - S_(b - of_, CT["hand_off"])))
+                we = max(we, S_(b - on_, CT["elbow"]) * (1.0 - S_(b - of_, CT["elbow_off"])))
+        return wh, we, wl
+
     def _hold_rest(self, L, w, wf, t, arm_in, ratios, BH):
         """The whip's closed hold, his right arm under her left (round 41e): his arm is where the targets put it (no pushes);
         her left hand rests on the outer top of his upper arm, over it, coming down on it from above as the hold forms and
@@ -5793,7 +5883,13 @@ class Floor:
         if ua.length < 1e-4:
             return
         un = ua.normalized()
-        if UN.get("lead_s") is not None:
+        CT = UN.get("counts")
+        we = None
+        if CT:
+            wf, we, wl = self._under_w(L, t, CT)
+            if max(wf, we) <= 0.0:
+                return
+        elif UN.get("lead_s") is not None:
             # (her arm lifts before his hand goes in, and over longer than his hand comes: its own weight, earlier and wider)
             wf = DS.smoother(min(1.0, self._pose_w(L.w, t + UN["lead_s"], half=UN["half_s"] + UN.get("half_s_tall", 0.0) * max(
                 0.0, ld.dims["arm"] / 0.571 - 1.0) / 0.1) / UN["full"]))
@@ -5806,13 +5902,19 @@ class Floor:
             e1_ = un.cross(e0_)
             if e1_.dot(l_ + f_) < 0:
                 e1_ = -e1_
-            az_ = math.radians(UN["az_deg"] if UN.get("az_from") is None else UN["az_from"] + (UN["az_deg"] - UN["az_from"]) * wf)
+            az_ = math.radians(UN["az_deg"] if UN.get("az_from") is None else UN["az_from"] + (UN["az_deg"] - UN["az_from"]) * (wl if CT else wf))
             nr = (e0_ * math.cos(az_) + e1_ * math.sin(az_)).normalized()
         P0, y0, n0, po0 = arm_in[kf]
         q = a0 + ua * (UN["on_arm"] + UN.get("on_arm_arm", 0.0) * max(0.0, ld.dims["arm"] / 0.571 - 1.0))
         rise_ = Z if UN.get("az_deg") is not None else nr       # (come down on it from above, not out of its back)
-        Pq = q + nr * (DB.UPPER_ARM_R + DB.SLEEVE_M + UN.get("rest_m", 0.003)) + rise_ * (UN["rise"] * (1.0 - wf))
+        Pq = q + nr * (DB.UPPER_ARM_R + DB.SLEEVE_M + UN.get("rest_m", 0.003)) + rise_ * (UN["rise"] * (1.0 - (wl if CT else wf)))
         E2 = _under_place(fd, "her_elbow", UN, fd.dims["arm"], ld.dims["arm"])
+        if CT:
+            # (no further from her shoulder than a bent arm reaches: while he is still off, her hand waits for his arm, not out to it)
+            Sh_ = fd.body.head("LeftArm")
+            vq_ = Pq - Sh_
+            if vq_.length > 1e-4:
+                Pq = Sh_ + vq_ * (DB_clamp(vq_.length, 0.0, CT["reach"] * fd.dims["arm"]) / vq_.length)
         P1 = P0.lerp(Pq, wf)
         n1 = n0.lerp(-nr, wf).normalized()
         y_ = Pq - E2
@@ -5828,7 +5930,7 @@ class Floor:
             ql_ = hp_[1].lerp(ql_, 1.0 - math.exp(-(t - hp_[0]) / UN.get("tau", HAND_TAU_S)))
         self._hold_prev[kf] = (t, ql_.copy())
         # (in his arm's frame while it rests on it, in her own hand's place as it lets go)
-        P1 = (Ma_ @ ql_).lerp(P1, 1.0 - min(1.0, wf / 0.3))
+        P1 = (Ma_ @ ql_).lerp(P1, 1.0 - (DS.smoother((wf - CT["frame"][0]) / (CT["frame"][1] - CT["frame"][0])) if CT else min(1.0, wf / 0.3)))
         self._hold_pq[kf] = (t, (q + nr * (DB.UPPER_ARM_R + DB.SLEEVE_M + 0.002)).copy())
         if UN.get("straight"):
             # (while her arm is near straight out to his, its elbow's place lower by up to straight [from, to, m] by the share of her
@@ -5836,13 +5938,34 @@ class Floor:
             sh9_ = (P1 - fd.body.head("LeftArm")).length / fd.dims["arm"]
             dr9_ = self._ease_scalar((L.follow, "straight"), t, UN["straight"][2] * DS.smoother((sh9_ - UN["straight"][0]) / (UN["straight"][1] - UN["straight"][0])), 0.1)
             E2 = E2 - Z * dr9_
-        po1 = po0.lerp(E2, wf)
+        po1 = po0.lerp(E2, wf if we is None else we)
         arm_in[kf] = (P1, y1, n1, po1)
         fd.state["avoid_pt"] = None
-        if wf > 0.01:
-            fd.state["pole_own_Left"] = t
+        if we is not None:
+            # (the planned swivel of the pass's own arm let go of by the elbow's weight)
+            fd.state["pole_own_Left"], fd.state["pole_own_w_Left"] = t, we
+        elif wf > 0.01:
+            fd.state["pole_own_Left"], fd.state["pole_own_w_Left"] = t, 1.0
         ratios[kf] = (fd.arm("Left", P1, y1, n1, po1, t), ratios[kf][1])
-        if UN.get("gap_m") and wf > 0.3:
+        if UN.get("gap_m") and CT and wf > 0.0:
+            # (her arm over his by gap_m between the bones: as below, the raise eased in by the hand's weight and from frame to frame)
+            E9_ = E2.copy()
+            for _ in range(5):
+                g9_ = min(DB.seg_closest(np.array(fd.body.head(f"Left{a}")), np.array(fd.body.head(f"Left{b}")), np.array(ld.body.head(f"Right{c}")),
+                                         np.array(ld.body.head(f"Right{e}")))[0]
+                          for a, b in (("Arm", "ForeArm"), ("ForeArm", "Hand")) for c, e in (("Arm", "ForeArm"), ("ForeArm", "Hand")))
+                if g9_ >= UN["gap_m"] or E9_.z - E2.z > UN.get("gap_up_m", 0.10):
+                    break
+                E9_.z += ((UN["gap_m"] - g9_) * 1.4 + 0.002) * UN.get("gap_rise", 1.0)
+                E9_ = E9_ + l_ * ((UN["gap_m"] - g9_) * UN.get("gap_out", 0.0))
+                fd.state["avoid_pt"] = None
+                fd.arm("Left", P1, y1, n1, po0.lerp(E9_, we), t)
+            ks_ = DS.smoother((wf - 0.3) / 0.5)
+            dz9_ = self._ease_scalar((L.follow, "gapz"), t, (E9_.z - E2.z) * ks_, CT.get("gap_tau", 0.06))
+            do9_ = self._ease_scalar((L.follow, "gapo"), t, (E9_ - E2).dot(l_) * ks_, CT.get("gap_tau", 0.06))
+            fd.state["avoid_pt"] = None
+            ratios[kf] = (fd.arm("Left", P1, y1, n1, po0.lerp(E2 + Z * dz9_ + l_ * do9_, we), t), ratios[kf][1])
+        elif UN.get("gap_m") and not CT and wf > 0.3:
             # (her arm over his by gap_m between the bones: her elbow's place raised until it is; round 41f)
             E9_ = E2.copy()
             for _ in range(5):
