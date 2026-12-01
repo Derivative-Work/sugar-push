@@ -8574,6 +8574,38 @@ His hand's place and the take are as they were. A correction to the last report:
 
 **Slips in this stage** (Blenders never over three): a `kill` on a grep for my own runner's name matched my own shell (the command was interrupted, exit 144; the queue's runner died, the three Blender solves it had started were not touched and ran to their end; the rest was queued again and no second copy of any output was made). The log of that run's crowd check from before the stop is not complete and was re-run. The pattern lookup in my first faces and kink tables read the hold's distance `N` as a length, so their per-pattern labels were wrong; the totals stood and the tables were re-run.
 
+### Round 42, the hand's path into the whip's closed hold (gate: whips 203 and 348), 2026-12-01
+
+Base: frozen copy of the installed code and `config/grip_rig.json` (final2, 0c474c94daf0) in `scratch/m3_dance/r42/fz_base`; it reproduces the installed joints to the bit (verse 3 and D, 0.0). Code `r42/fz1/blender/dance.py` (2cdcaeb3b35b), config `r42/cfg/gate_both4.json` (c41d682ecc60). Nothing installed. Base captures of the dancers' poses round every closed hold: `r42/cap/base`. Measure: `r42/twoway.py` (`r42/rep.py`): his right hand and forearm against her left arm and ribs, and her left hand and forearm against his right arm, shoulder and chest, on the skinned meshes; skin by ray parity (closed body mesh), clothes by the shell lying within 6 cm along the skin's normal. It reproduces the animatic agent's readings in S7.2 (index 43.8 mm at 4098, thumb 53.1 at 4102; theirs 44 and 55). Per frame, both whips, installed and round 42: `r42/out/depth_203_348.txt`.
+
+**What was wrong.** His hand comes in at shoulder height (wrist 20 cm above where her Spine1 is, her upper arm rising through it at 4084 to 4103). Not only the hand: in the hold of the other class whips his thumb sits 20 to 33 mm in her ribs' skin (round 41's palm check, 4 to 12 mm, sees only the palm), and his forearm 5 to 39 mm in her arm and ribs, at rest. On the way out the thumb and the forearm are 48 to 60 mm in her. Her left fingers are 25 to 53 mm in his arm for 22 of the 22 class whips.
+
+**The change** (`whip_way`, two parts because the lean goes between: the hand's target and turn computed before it, his arm solved to it after it; and `her_hand`, before the lean): by beats about the hold's on, his hand is taken down to 5 cm under her Spine1's height (a share of the arm, reach 0.84 to 0.94 of it), the wrist kept within the hold's limits, the thumb folded along the index and opened from +0.75 to +1.15 beats after the on (6 frames or more); on the way out, 9 cm lower and 5.5 cm out from her side. The hold's own pose, her joints in it and his body, shoulders and left arm are not touched. Her hand: fingers straight along his sleeve (knuckles back 22 to 40 degrees, beats -1.1 to +0.7 about the on), and the wrist lifted 1.3 to 2 cm in the leaning whips. It is gate work: the fits are for 203 and 348 only.
+
+**Results on the gate's whips (real solves, mesh, installed to round 42)**
+
+| | before the hold forms, his hand over 5 mm (frames) | worst (cloth) | way out, after off +0.1 | worst cloth / skin |
+|---|---|---|---|---|
+| 203 lead1/follow3 | 13 to **0** | 44.6 to **0.0** | 14 to 4 | 37.7 to 18.3 / 14.9 to 0.0 |
+| 209 lead5/follow0 | 1 to **0** | 15.9 to 0.0 | 13 to 3 | 59.6 to 21.1 / 57.6 to 22.0 |
+| 348 lead1/follow3 | 14 to **0** | 48.1 to 0.0 | 18 to 3 | 58.8 to 24.7 / 38.6 to 0.0 |
+| 348 clone_lead | 6 to **0** | 35.6 to 4.1 | 14 to 3 | 52.0 to 23.2 / 39.5 to 0.0 |
+
+As his hand lies on her back its depth in the loose shirt is the installed hold's (thumb 17 to 28 mm in the cloth, skin 0 for lead1 and clone_lead, 14.8 at 4229 to 4236 for lead5/follow0, in the hold 17.8 as installed); his forearm in her ribs is the hold's own (11 to 39 mm cloth, 12 to 18 skin; lead5 32 skin), unchanged. **The 5 mm is not met from the moment the hand is within 6 cm of her back to the end of the hold (it is the hold).** In the way in, the thumb stays along the index.
+
+- `kinks.py` against installed on verse 3 and D: 0 in every row. Hand speed, his right wrist: 203 1.57 (installed 1.43), 209 1.65 (installed 1.64 at 4231), 348 1.58 (1.50), clone 1.55 (1.54). Elbow never under 72 degrees. Verse 3 checks equal the installed in every total (hands over 1.3 3, jumps 0, elbow frames over 3 cm 1, shoulders 23); D likewise. Her left wrist's speed is as installed (1.69, 1.77).
+- **Joints changed outside the hold's window:** verse 3 lead1 4003 to 4178 (right arm, 25.6 cm at most) and lead5 4193 to 4298 (20.6 cm), follow3 4077 to 4157 (left arm and hand, the fit, to 9.7 cm), follow0 4197 to 4278 (her left fingers only); D lead1 7007 to 7112, clone_lead the same, the two follows 7011 to 7092. Everyone else 0.0; of these leads only joints 1 to 4 and the right hand (the neck and shoulder to 0.00 cm).
+- **Lean against no lean:** her joints and both hands of hers **0.0000** in verse 3 and D; his right hand 0.0002, 0.0001, 0.0008 (as installed); his left 0.0041, 0.0030, 0.0214 (as installed). The pass went after the lean first; that made his right hand depend on the lean (7.7 cm) and, before that, made his elbow jump 11 cm at 4098 (kinks 12.8): both were found and fixed by the split.
+- **Her hand:** in the hold, frames over 5 mm in his arm's skin 38 to **5** (203; worst 53 to 15), 43 to 0 (209), 47 to 9 (348 lead1; 53 to 17), 44 to 5 (clone, 49 to 7). Not met: 203's lean peak 4130 to 4134 (15 to 17 mm), 348 lead1 7063 to 7069 (19) and 7023 to 7030 (35, her hand on its way onto his arm), 209's way out 4273 to 4285 (her hand going through his arm, 43 mm). With the wrist at the 2 cm the order allows, the lean's peak leaves 17 mm; **at 4 cm it is 5 mm**. Touching (palm or two fingers, 5 mm) holds in the whole hold of 203 and 209 but two frames (4106) and eight of D's.
+
+**Stills:** `renders/m5/scenes_review42/` (planned camera, her left, from behind; installed against round 42, every second frame).
+
+**Size of it, installed, from the skinned meshes** (`r42/twoway.py` on the base captures; the crowd by bones): 22 of the 28 rows measured (four class spans and verse 3, D, with windows cut at the span's edge) have his hand over 5 mm in her skin on the way in, 13 in the hold, 23 on the way out; her hand over 5 mm in his arm 22 of 22 couples. **Crowd** (bones, `r42/bones.py`, no meshes): 33 whips, his hand's bones to her upper arm's bone closest 0.2 to 3.4 cm, median 1.9, under 2 cm 17. The variants' captures were stopped after k0 and k2 (no measure); rotation 2, chorus 2 measured, verse 2, chorus 1's tail too.
+
+**The sweep's four spots, by beat and pattern only (no stills looked at):** S2.1 444 to 449 (beat 22.2) is the lead4/follow4 left side pass that starts at 20: not a whip; her free left hand and a part of his body; the rig's, not this round's. S2.1 506 to 510 (beat 25.3) is lead_E10a's whip at 23, its way in: the same thumb as 203's, from the installed hold. S3.2 1264 to 1265 (beat 63.3) is the crowd's lead_E08a whip at 59, the hand leaving (way out): item 1. S6.2 3193 to 3199 (beat 159.7 to 160) is the start of the two whips at 159 in rotation 2 (lead3/follow5, lead5/follow0); her right fingers in his cuff is the joined hands at the whip's start, the cup's contact, not his hand's way in. Not looked at: whether each is seen in the frame.
+
+**Slips.** An earlier no-lean run of D set the lean's own step back on (a wrong patch in the capture script); caught before its numbers were used. My prototype runs on captured poses (before the lean was put in) showed no elbow jump that the real solve had; the stills of the first real solve were not needed to see it. `cap` runs of the class ran one Blender at a time beside these; the two-Blender cap was kept for the runs the queue started.
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9721,6 +9753,13 @@ scratchpad, not kept:
 285. **The free-spin hands are accepted over 1.3 up to 1.6;** two class hands (1.70, 1.64) and seven crowd hands (to 1.75) are over it.
 286. **`final2`: six crowd `place_dx` pairs** added after the freeze (see above); to take or undo.
 287. **The crowd's right elbows** (182 kinks, part C's 250, installed under 2.5): a crowd round, or accept at their size and distance?
+
+### Round 42 (for decisions 143-ish)
+
+288. **His thumb and forearm at rest, in the hold:** installed, his thumb is 20 to 33 mm in her ribs' skin in most class whips and his forearm 5 to 39 in her arm and ribs (round 41's check sees the palm only). To leave, or a round on the hold?
+289. **Her wrist in the leaning whips:** 2 cm leaves 15 to 17 mm at the lean's peak, 4 cm leaves 5 mm; or the lead's arm during the lean. Which?
+290. **His hand's way in is the same for all whips** (`way`), to run over the class, D and the crowd after the gate; the fits for her hand are per whip.
+291. **The gate changes the hand's turn (wrist) by up to the hold's limits and the arm's reach:** see the stills.
 
 ## Open questions for the human
 
