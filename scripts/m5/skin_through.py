@@ -8,7 +8,10 @@ person baked for that frame in the way). A hand lying on a back or a finger over
 however deep its pads sink; fingers wrapped through a partner's hand are, and are legitimate, so the clusters are to be read by eye.
 
   .venv/bin/python scripts/m5/skin_through.py test <bake> [--tuck config/m5_thumb_tuck.json] [--step 1] [--px 25] [--geo lead:follow:f0:f1,...]
-  .venv/bin/python scripts/m5/skin_through.py report [--boxes]      clusters over all tested bakes, sorted by size; the 4x boxes
+  .venv/bin/python scripts/m5/skin_through.py report <bake,bake,...> [--tag base]      clusters, sorted by size; the 4x boxes
+  --bakes NAME on either: a solve that isn't installed (skin_bake.py --rig ... --tag NAME: bakes in bake_NAME/): its tests go to test_NAME/,
+  its report to renders/m5/animatic/skin_through/NAME/, and its boxes are sketches of the baked people (no frame is rendered on it)
+  gate NAME [--rig ROOT --grip JSON --joints DIR] [--spans a,b,...]      both, for a list of spans: bake (one Blender at a time), test, report
 -> scratch/m5_through/test/<bake>.json; renders/m5/animatic/skin_through/. What it can't see: skin that sinks into a partner without
 coming out; cloth through cloth; hair; the hall, furniture and other clone instances as things in the way; couples whose hands stay under
 --px; frames skipped by --step; a piece smaller than a couple of triangles; whatever the motion blur and focus then do to it."""
@@ -165,6 +168,7 @@ class Person:
 
 
 B = {}
+BK = ""          # (--bakes: which bakes; "" the installed rig's)
 
 
 def rotq(R):
@@ -197,7 +201,7 @@ def tuck_weight(cfg, f, lead):
 
 
 def load(name, tuck=None):
-    d = S / "bake" / name; meta = json.loads((d / "meta.json").read_text()); Z = np.load(d / "poses.npz")
+    d = S / ("bake" + (f"_{BK}" if BK else "")) / name; meta = json.loads((d / "meta.json").read_text()); Z = np.load(d / "poses.npz")
     B.update(name=name, meta=meta, times=Z["times"], P={k: Person(d / f"mesh_{k}.npz") for k in meta["mesh"]}, K={k: Z[f"K_{k}"] for k in meta["mesh"]}, W={k: Z[f"W_{k}"] for k in meta["mesh"]}, tuck=tuck)
     B["cams"] = {s: c for s, c in json.loads((S / "cams.json").read_text()).items() if c["win"] == meta.get("win") or (meta["kind"] == "scene" and s in meta.get("shots", []))}
 
@@ -365,7 +369,7 @@ def cmd_test(a):
             for sid, (n, pr, ks) in st.items(): c = cov.setdefault(sid, {"frames": 0, "people": set(), "pairs_tested": 0}); c["frames"] += 1; c["people"] |= ks; c["pairs_tested"] += pr
     cov = {s: {"frames_with_a_hand_over_px": c["frames"], "people": sorted(c["people"]), "pairs_tested": c["pairs_tested"]} for s, c in cov.items()}
     ev.sort(key=lambda e: e["t"]); tag = a.tag and "_" + a.tag
-    p = S / "test" / f"{a.bake}{tag}.json"; aside(p); p.parent.mkdir(parents=True, exist_ok=True)
+    p = S / ("test" + (f"_{BK}" if BK else "")) / f"{a.bake}{tag}.json"; aside(p); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps({"bake": a.bake, "tuck": a.tuck, "step": a.step, "px": a.px, "times": len(todo), "events": ev, "people": sorted(B["P"]), "shots": sorted(B["cams"]), "coverage": cov}))
     print(f"TEST {a.bake}{tag} {len(todo)} times, {len(ev)} pieces, {sum(bool(e['shots']) for e in ev)} seen by a camera, {time.time() - t0:.0f} s", flush=True)
 
@@ -391,44 +395,122 @@ def clusters(D):
     return H
 
 
+@njit(cache=True, fastmath=True)
+def raster(P, Z, T, C, N, img, zb):
+    """flat triangles with a depth buffer: P the pixels (x, y), Z the depths, C the colour per triangle, N its shade"""
+    H, W = zb.shape
+    for j in range(len(T)):
+        a, b, c = T[j, 0], T[j, 1], T[j, 2]
+        if Z[a] < 0.05 or Z[b] < 0.05 or Z[c] < 0.05: continue
+        x0 = max(0, int(min(P[a, 0], P[b, 0], P[c, 0]))); x1 = min(W - 1, int(max(P[a, 0], P[b, 0], P[c, 0])) + 1); y0 = max(0, int(min(P[a, 1], P[b, 1], P[c, 1]))); y1 = min(H - 1, int(max(P[a, 1], P[b, 1], P[c, 1])) + 1)
+        den = (P[b, 1] - P[c, 1]) * (P[a, 0] - P[c, 0]) + (P[c, 0] - P[b, 0]) * (P[a, 1] - P[c, 1])
+        if x1 < x0 or y1 < y0 or abs(den) < 1e-9: continue
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                u = ((P[b, 1] - P[c, 1]) * (x - P[c, 0]) + (P[c, 0] - P[b, 0]) * (y - P[c, 1])) / den; v = ((P[c, 1] - P[a, 1]) * (x - P[c, 0]) + (P[a, 0] - P[c, 0]) * (y - P[c, 1])) / den; w = 1 - u - v
+                if u < 0 or v < 0 or w < 0: continue
+                z = u * Z[a] + v * Z[b] + w * Z[c]
+                if z < zb[y, x]: zb[y, x] = z; img[y, x, 0] = C[j, 0] * N[j]; img[y, x, 1] = C[j, 1] * N[j]; img[y, x, 2] = C[j, 2] * N[j]
+
+
+def sketch(h, L, T_, w, hh):
+    """the baked people as plain shapes through the shot's camera, the crop only: A's skin orange, A's clothes blue, B's skin tan, B's clothes green"""
+    c = B["cams"][h["shot"]]; k = c["f"].index(h["peak_frame"]); i = int(np.argmin(abs(B["times"] - c["t"][k]))); M = np.array(c["M"][k]); fp = c["lens"] / c["sw"] * W_; s = 440 / w; img = np.full((360, 440, 3), 40.0); zb = np.full((360, 440), 1e9)
+    for q, P in B["P"].items():
+        if q.split(".")[-1] in c["hidden"]: continue
+        V = pose(q, i)[0]; r = (V - M[:3, 3]) @ M[:3, :3]; z = -r[:, 2]; px = np.c_[(480 + fp * r[:, 0] / np.maximum(z, 1e-3) - L) * s, (270 - fp * r[:, 1] / np.maximum(z, 1e-3) - T_) * s]; tri = V[P.T]; n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; lit = 0.45 + 0.55 * np.abs(n @ M[:3, 2])
+        pal = {h["who"]: [(250, 150, 50), (90, 110, 200), (120, 60, 30), (230, 230, 230)], h["through"]: [(225, 195, 160), (90, 150, 90), (70, 45, 30), (230, 230, 230)]}.get(q, [(150, 130, 120), (105, 105, 105), (60, 50, 45), (160, 160, 160)]); col = np.array([pal[int(x)] for x in P.K], float); raster(px, z, P.T, col, lit, img, zb)
+    from PIL import Image
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+
+
+def depth_of(H):
+    """at each hit's peak frame, the deepest skin of the part inside B (mm, to the nearest triangle centre or corner, so a few mm high) and at which bone"""
+    from scipy.spatial import cKDTree
+    for h in H:
+        c = B["cams"][h["shot"]]; i = int(np.argmin(abs(B["times"] - c["t"][c["f"].index(h["peak_frame"])]))); A, Q = B["P"][h["who"]], B["P"][h["through"]]; vv = np.unique(A.T[A.chunks[h["part"]]["F"]]); VA = pose(h["who"], i)[0]; VB = pose(h["through"], i)[0]; P = VA[vv]; near = ((P > VB.min(0) - .02) & (P < VB.max(0) + .02)).all(1); P = P[near]; bn = np.array(A.bones)[A.dom[vv]][near]
+        if not len(P): continue
+        ins = np.maximum(winding(P, VB, Q.T[Q.K == 1]), winding(P, VB, Q.T[Q.K == 0])) > .5
+        if ins.any():
+            q = VB[Q.TB]; dm = cKDTree(np.concatenate([q.mean(1), q.reshape(-1, 3)])).query(P[ins])[0]; k = int(dm.argmax()); h["depth_mm"], h["depth_at"] = round(float(dm[k] * 1000), 1), str(bn[ins][k])
+
+
 def cmd_report(a):
-    """the hits of the named bakes' base tests: hits_<name>.json and 4x boxes, largest first (the frames as they are rendered now; a shot whose
-    camera changed since has no such frame and gets no box)"""
+    """the hits of the named bakes' base tests: hits_<name>.json and 4x boxes, largest first. The installed rig: boxes from the frames as they
+    are rendered now (a shot whose camera changed since has no such frame and gets no box). A solve that isn't installed: sketches of the baked
+    people, and each hit marked new or as installed against the installed tests, with what is gone."""
     from PIL import Image, ImageDraw, ImageFont
-    font = ImageFont.load_default(); names = a.bake.split(","); H, cov = [], {}
+    import hashlib
+    font = ImageFont.load_default(); names = a.bake.split(","); H, cov, gone = [], {}, []; T_dir = S / ("test" + (f"_{BK}" if BK else "")); D_out = OUT / BK if BK else OUT
     for n in names:
-        D = json.loads((S / "test" / f"{n}_{a.tag or 'base'}.json").read_text()); cov.update({s: {**c, "bake": n} for s, c in D.get("coverage", {}).items()})
-        for h in clusters(D): h["bake"] = n; H.append(h)
-    H.sort(key=lambda h: -h["peak_px"]); OUT.mkdir(parents=True, exist_ok=True); tag = "_".join(names) if len(names) < 4 else "all"
+        D = json.loads((T_dir / f"{n}_{a.tag or 'base'}.json").read_text()); cov.update({s: {**c, "bake": n} for s, c in D.get("coverage", {}).items()}); L_ = clusters(D); B.clear(); load(n)
+        for h in L_: h["bake"] = n
+        depth_of(L_)
+        if BK:
+            old = S / "test" / f"{n}_{a.tag or 'base'}.json"; key = lambda h: (h["shot"], h["who"], h["through"], h["part"]); OH = clusters(json.loads(old.read_text())) if old.exists() else []
+            for h in L_: near = [o for o in OH if key(o) == key(h) and o["f0"] - 6 <= h["f1"] and o["f1"] + 6 >= h["f0"]]; h["installed"] = "new" if not near else f"installed {max(o['peak_px'] for o in near)} px"
+            gone += [dict(o, bake=n) for o in OH if not any(key(o) == key(h) and o["f0"] - 6 <= h["f1"] and o["f1"] + 6 >= h["f0"] for h in L_)]
+            for h in L_:
+                x0, y0, x1, y1 = h["box"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w = max(110, (x1 - x0) + 40); hh = max(90, (y1 - y0) + 40); w, hh = max(w, hh * 110 / 90), max(hh, w * 90 / 110); L = max(0, min(cx - w / 2, W_ - w)); T_ = max(0, min(cy - hh / 2, H_ - hh)); h["_geo"] = (L, T_, w, hh); h["_img"] = sketch(h, L, T_, w, hh); h["box_source"] = "sketch"
+        H += L_
+    H.sort(key=lambda h: -h["peak_px"]); D_out.mkdir(parents=True, exist_ok=True); tag = "_".join(names) if len(names) < 4 else "all"
     CN = json.loads((S / "cams.json").read_text()); CR = json.loads((S / "cams_as_rendered.json").read_text())          # (the cameras now, and those the frames on disk were rendered on)
 
     def same(sid, f):
-        a, b = CN.get(sid), CR.get(sid)
-        return bool(a and b and f in a["f"] and f in b["f"] and abs(a["lens"] - b["lens"]) < 1e-6 and np.abs(np.array(a["M"][a["f"].index(f)]) - np.array(b["M"][b["f"].index(f)])).max() < 1e-6)
+        a_, b = CN.get(sid), CR.get(sid)
+        return bool(a_ and b and f in a_["f"] and f in b["f"] and abs(a_["lens"] - b["lens"]) < 1e-6 and np.abs(np.array(a_["M"][a_["f"].index(f)]) - np.array(b["M"][b["f"].index(f)])).max() < 1e-6)
+
+    def on_file(sid):          # (the frames on disk were rendered on the plan's camera file as it is now)
+        sj = ROOT / "renders/m5/animatic" / sid / "shot.json"; cf = json.loads(sj.read_text()).get("camera_file") if sj.exists() else None
+        return bool(cf) and (ROOT / cf["path"]).exists() and hashlib.sha256((ROOT / cf["path"]).read_bytes()).hexdigest()[:16] == cf["sha256_16"]
     for h in H:
-        sd = ROOT / "renders/m5/animatic" / h["shot"]; sj = sd / "shot.json"; h["box_image"] = None
-        if not sj.exists(): continue
-        src = sd / "frames" / f"{h['peak_frame']:04d}.png"; alt = ROOT / f"renders/m5/animatic/review_pass9/{h['shot']}/frames/{h['peak_frame']:04d}.png"
-        h["camera_changed_since_render"] = not same(h["shot"], h["peak_frame"]); im = None
-        if same(h["shot"], h["peak_frame"]) and src.exists(): im = Image.open(src).convert("RGB"); h["box_source"] = "the shot's frames"
-        elif alt.exists(): im = Image.open(alt).convert("RGB"); h["box_source"] = "the pass 9 stills"
-        if im is None: continue
-        x0, y0, x1, y1 = h["box"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w, hh = max(110, (x1 - x0) + 40), max(90, (y1 - y0) + 40); w, hh = max(w, hh * 110 / 90), max(hh, w * 90 / 110)
-        L, T_ = max(0, min(cx - w / 2, W_ - w)), max(0, min(cy - hh / 2, H_ - hh)); cr = im.crop((int(L), int(T_), int(L + w), int(T_ + hh))).resize((440, 360), Image.LANCZOS); d = ImageDraw.Draw(cr); s = 440 / w
-        d.rectangle([(x0 - L) * s - 2, (y0 - T_) * s - 2, (x1 - L) * s + 2, (y1 - T_) * s + 2], outline=(255, 60, 60)); h["zoom"] = round(s, 2); h["_img"] = cr
+        h["box_image"] = None; x0, y0, x1, y1 = h["box"]
+        if BK: L, T_, w, hh = h.pop("_geo"); im = None
+        else:
+            sd = ROOT / "renders/m5/animatic" / h["shot"]; src = sd / "frames" / f"{h['peak_frame']:04d}.png"; alt = ROOT / f"renders/m5/animatic/review_pass9/{h['shot']}/frames/{h['peak_frame']:04d}.png"; im = None
+            h["camera_changed_since_render"] = not (on_file(h["shot"]) or same(h["shot"], h["peak_frame"]))
+            if not h["camera_changed_since_render"] and src.exists(): im = Image.open(src).convert("RGB"); h["box_source"] = "the shot's frames"
+            elif alt.exists(): im = Image.open(alt).convert("RGB"); h["box_source"] = "the pass 9 stills"
+            if im is None: continue
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w, hh = max(110, (x1 - x0) + 40), max(90, (y1 - y0) + 40); w, hh = max(w, hh * 110 / 90), max(hh, w * 90 / 110); L, T_ = max(0, min(cx - w / 2, W_ - w)), max(0, min(cy - hh / 2, H_ - hh)); h["_img"] = im.crop((int(L), int(T_), int(L + w), int(T_ + hh))).resize((440, 360), Image.LANCZOS)
+        d = ImageDraw.Draw(h["_img"]); s = 440 / w; d.rectangle([(x0 - L) * s - 2, (y0 - T_) * s - 2, (x1 - L) * s + 2, (y1 - T_) * s + 2], outline=(255, 60, 60)); h["zoom"] = round(s, 2)
     shown = [h for h in H if "_img" in h]; cols = 4; o = Image.new("RGB", (cols * 446, max(1, -(-len(shown) // cols)) * 386), (25, 25, 25)); d = ImageDraw.Draw(o)
     for k, h in enumerate(shown):
-        X, Y = (k % cols) * 446, (k // cols) * 386; o.paste(h["_img"], (X, Y + 22)); d.text((X + 3, Y + 1), f"{k+1} {h['shot']} f{h['peak_frame']} ({h['f0']}-{h['f1']}) {h['who']} {h['part']} through {h['through']}", font=font, fill=(255, 220, 100)); d.text((X + 3, Y + 11), f"{h['peak_px']} px, out {h['sticks_out_mm']} mm, zoom x{h['zoom']}", font=font, fill=(200, 200, 200)); h["box_image"] = f"{tag}.jpg #{k+1}"
-    aside(OUT / f"{tag}.jpg"); o.save(OUT / f"{tag}.jpg", quality=90)
+        X, Y = (k % cols) * 446, (k // cols) * 386; o.paste(h["_img"], (X, Y + 22)); d.text((X + 3, Y + 1), f"{k+1} {h['shot']} f{h['peak_frame']} ({h['f0']}-{h['f1']}) {h['who']} {h['part']} through {h['through']}", font=font, fill=(255, 220, 100)); d.text((X + 3, Y + 11), f"{h['peak_px']} px, out {h['sticks_out_mm']} mm, depth {h.get('depth_mm')} mm, zoom x{h['zoom']}" + (f", {h['installed']}" if BK else ""), font=font, fill=(200, 200, 200)); h["box_image"] = f"{tag}.jpg #{k+1}"
+    aside(D_out / f"{tag}.jpg"); o.save(D_out / f"{tag}.jpg", quality=90)
     for h in H: h.pop("_img", None)
-    aside(OUT / f"hits_{tag}.json"); (OUT / f"hits_{tag}.json").write_text(json.dumps({"hits": H, "coverage": cov}, indent=1)); print(len(H), "hits;", len(shown), "with a box ->", OUT / f"{tag}.jpg")
-    for h in H: print(f"{h['shot']:6s} {h['f0']}-{h['f1']} ({len(h['frames'])}f) {h['who']} {h['part']} {'/'.join(b.replace('Right','R').replace('Left','L').replace('Hand','') for b in h['bones'][:4])} through {h['through']}: peak {h['peak_px']} px at {h['peak_frame']}, out {h['sticks_out_mm']} mm, {h['box_image'] or 'no frame on this camera'}")
+    aside(D_out / f"hits_{tag}.json"); (D_out / f"hits_{tag}.json").write_text(json.dumps({"hits": H, "gone_against_installed": gone, "coverage": cov}, indent=1)); print(len(H), "hits;", len(shown), "with a box ->", D_out / f"{tag}.jpg")
+    for h in H: print(f"{h['shot']:6s} {h['f0']}-{h['f1']} ({len(h['frames'])}f) {h['who']} {h['part']} {'/'.join(b_.replace('Right','R').replace('Left','L').replace('Hand','') for b_ in h['bones'][:4])} through {h['through']}: peak {h['peak_px']} px at {h['peak_frame']}, out {h['sticks_out_mm']} mm, depth {h.get('depth_mm')} mm, {h['box_image'] or 'no frame on this camera'}" + (f", {h['installed']}" if BK else ""))
+    if BK: print("GONE against the installed:", [(g["shot"], g["f0"], g["f1"], g["who"], g["peak_px"]) for g in gone])
+
+
+def cmd_gate(a):
+    """a solve that isn't installed, swept: for each span its joints root has, bake (one Blender, this one's own), test, then the report"""
+    import subprocess
+    spans = a.spans.split(",") if a.spans else ["verse3", "final", "chorus2", "chorus1_tail", "verse1", "rotation2", "verse2", "clones", "rotation1", "chorus1"]
+    sub = {"final": "D", "clones": "clones"}; done = []; J = Path(a.joints) if a.joints else None
+    for w in spans:
+        if J and not (J / sub.get(w, w) / ("joints_solved.npz" if w in sub else "joints.npz")).exists(): print("no", J / sub.get(w, w), "- skipped", flush=True); continue
+        if not J and not (S / f"bake_{BK}" / w / "meta.json").exists(): print(w, "has no bake and no --joints was given - skipped", flush=True); continue
+        if J:
+            aside(S / f"bake_{BK}" / w)          # (a bake that fails must not leave an earlier one to be tested in its place)
+            log = S / "logs" / f"gate_{BK}_{w}.log"; aside(log); log.parent.mkdir(parents=True, exist_ok=True)
+            cmd = ["blender", "-b", "--factory-startup", "-t", "8", "--python-exit-code", "1", "--python", str(ROOT / "scripts/m5/skin_bake.py"), "--", "clones" if w in sub else "class", w, "--tag", BK, "--joints", str(J)] + (["--rig", a.rig] if a.rig else []) + (["--grip", a.grip] if a.grip else [])
+            with log.open("w") as fh: rc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=ROOT).returncode
+            if rc or not (S / f"bake_{BK}" / w / "meta.json").exists(): print(w, "NOT BAKED, rc", rc, "see", log, flush=True); continue
+        rc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "test", w, "--bakes", BK, "--tag", "base", "--px", str(a.px), "--step", str(a.step), "--procs", str(a.procs)], cwd=ROOT).returncode
+        if rc == 0: done.append(w)
+    if done: a.bake = ",".join(done); a.tag = "base"; cmd_report(a)
+    print("GATE", BK, "swept:", done, "| not swept:", [w for w in spans if w not in done], flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("what"); ap.add_argument("bake", nargs="?", default="")
-    ap.add_argument("--tuck", default=""); ap.add_argument("--step", type=int, default=1); ap.add_argument("--px", type=float, default=25.0); ap.add_argument("--geo", default=""); ap.add_argument("--procs", type=int, default=10); ap.add_argument("--tag", default=""); ap.add_argument("--geo-only", action="store_true", help="the --geo pairs only, no camera")
+    ap.add_argument("--tuck", default=""); ap.add_argument("--step", type=int, default=1); ap.add_argument("--px", type=float, default=25.0); ap.add_argument("--geo", default=""); ap.add_argument("--procs", type=int, default=10); ap.add_argument("--tag", default=""); ap.add_argument("--bakes", default=""); ap.add_argument("--rig", default=""); ap.add_argument("--grip", default=""); ap.add_argument("--joints", default=""); ap.add_argument("--spans", default=""); ap.add_argument("--geo-only", action="store_true", help="the --geo pairs only, no camera")
     a = ap.parse_args()
+    global BK
+    BK = a.bakes or (a.bake if a.what == "gate" else "")
+    if a.what == "gate": return cmd_gate(a)
     if a.what == "test": cmd_test(a)
     elif a.what == "report": cmd_report(a)
 

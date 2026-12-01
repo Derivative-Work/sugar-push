@@ -24877,3 +24877,30 @@ Agent draft. At most three Blenders of mine. Nothing committed. No full re-rende
 - **Measured by me** (`scratch/m5_review/r124/lefthand_in_him.py`, installed joints): her left fingers lie inside his right arm through the whole hold, in all six whips. The closest finger bone to his upper-arm bone is 0.2 cm in Lead 1's three, 1.5 and 1.6 in Lead 2's two, 2.6 in S2.5's; 39 to 56 frames under 4.5 cm. Her palm line stays at 5.0 cm or more in five and reaches 2.2 cm at 7029. So the hold I accepted at decisions 138 and 139 had her fingers in his arm: I looked at stills and measured arms and the palm's gap, not her free fingers.
 - **The fold** hides the thumb from today's cameras (the sheets, every frame). It is off when round 42 installs.
 - **The tools** aren't re-run by me; the positive control (it finds the thumb where it was seen, and nothing else of the thumb) is the agent's.
+
+## 127. 2026-12-01 — M5: the animatic's archiving proved on a copy; the partner-skin sweep runs on a solve that isn't installed (built by a subagent, reviewed by the agent; decisions 144)
+
+#### The archiving proved on a copy, and the partner-skin sweep on a solve that isn't installed (2026-12-01, 07:05 to 07:55)
+
+Agent draft. One Blender of mine at a time. Nothing committed, no `rm`.
+
+- **The copy:** `scratch/m5_archtest/root/` (everything a step writes is a real copy, the read-only inputs are links; 1.3 GB, left there). `scratch/m5_archtest/prove.py` runs one step and checks every file that was there before: still there unchanged, or in the archive under its own path with its own hash.
+- **Slice 3, tracks, overlays, edit, sheet and check, twice in a row:** no file lost in any of the ten runs. Run 1's outputs (5, 2, 1332, 1, 2 files) are all in run 2's archive with run 1's hash; run 2's outputs are identical to run 1's, byte for byte.
+- **Pin, twice on a copied pinroot:** the first pin moved the whole old pinroot (85 files and links, plus its `__pycache__`) to the archive; the second moved run 1's 71, and made the same 71 again.
+- **Render and repin, with a stand-in for Blender that writes nothing:** a whole shot moves (162 files, identical), a part copies its frames and leaves the shot alone, `repin` run twice on one shot leaves the first archive untouched and puts the second beside it, time-stamped.
+- **Found and fixed:** `aside` skipped links, so a later write would have gone through the link onto what it points at; a link is now moved as a link, and a path inside a linked folder that leads out of the repo is refused.
+- **The real files:** `m5_animatic_slice1-4.mp4`, `slice3_picture.mp4` and `review/m5_animatic_slice3.jpg` have the hashes they had before.
+- **Not proved:** `edit --preview`, `kit`, `poses --force`, and the real Blender renders through `render` and `repin` (only their archiving); the code under a crash part-way through a step (what was moved aside stays in the archive, the new output is missing).
+
+##### The sweep before an install
+
+- **Command:** `.venv/bin/python scripts/m5/skin_through.py gate <NAME> --rig <root with blender/dance.py> --grip <json> --joints <solved dir> [--spans verse3,final,...] [--procs 6]`. For the rig agent's r42: `--rig scratch/m3_dance/r42/<frozen root> --grip scratch/m3_dance/r42/cfg/<cfg>.json --joints scratch/m3_dance/r42/cap/<out>`. The solved dir holds `<span>/joints.npz` per class window and `D/` (final) and `clones/` with `joints_solved.npz`; a span it lacks is named and skipped. One Blender, spans one after another (about 6 to 10 minutes a class window, 3 for D). It bakes into `scratch/m5_through/bake_<NAME>/`, tests into `test_<NAME>/`, reports into `renders/m5/animatic/skin_through/<NAME>/`; every hit is marked new or as installed, with what is gone. Boxes are sketches of the baked people (no frame exists on that solve). `--rig` alone can be skipped by re-running `gate <NAME>` without `--joints` to test the bakes that exist.
+- **The bones are proved against the solved joints** at every whole-frame time, every class dancer's arms, wrists, fingers and tips; over 0.5 cm, or nothing compared, stops the bake. Controls on the rig agent's base (the installed grip, its joints equal to the installed): verse 3 320,160 readings worst 0.009 cm, D 228,390 worst 0.032 cm, the same hits as the installed sweep to the pixel, nothing new, nothing gone; a solved folder with one fingertip 2 cm off at one frame was refused (2.0003 cm at 7032).
+- **Limits:** the crowd is left out by default (its poses are the installed solve's; `--crowd` adds them as installed), so are the scenes and the montage variants; a D folder without `place.json` uses the installed placing of the couple; the cameras are the plan's live ones; `M5_RIG_ROOT` is refused by `m5_animatic.py` for anything but this. It has not been run on a solve that differs from the installed one.
+- **Two bugs found by the controls and fixed:** the clone floor's folder was swapped before its solve, which changed the footwork plan's cache key and replanned the whips for 908 s (it also wrote one new file, `cache/dance_plan/clones_f372354efc71610b9b5e.pkl`, harmless, kept); and Blender's exit code is 0 on a Python error, so a failed bake could have left an earlier bake of the same name to be tested: the old one is now moved aside before the bake and the exit code is checked.
+- **`cams.json` and `cams_as_rendered.json`** in `scratch/m5_through/` are the cameras now and those the frames on disk were rendered on: after a re-render, run `skin_bake.py -- cams` and copy the first over the second (a shot whose camera file is unchanged since its `shot.json` needs neither).
+
+#### Lead agent's review
+
+- The four slices' mp4s match HEAD's manifest (checked with `sha256sum`). The four changed scripts compile; `M5_RIG_ROOT` is refused for anything but the bake, read in the diff.
+- Not re-run by me: the archiving's ten runs and the sweep's controls. The sweep's first run on a solve that differs from the installed one will be round 42's gate.

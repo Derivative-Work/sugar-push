@@ -74,20 +74,28 @@ _STAMP = time.strftime("%Y%m%d_%H%M%S")
 
 
 def aside(p, copy=False):
-    """Move (or copy) what a step is about to write over to archive/m5_animatic_superseded/runs/<this run's time>/<its path>. Links
-    are left alone. Returns where it went, or None if there was nothing."""
+    """Move (or copy) what a step is about to write over to archive/m5_animatic_superseded/runs/<this run's time>/<its path>. A link is
+    moved as a link, so the step's write makes a new file and never goes through it onto what it points at; a path inside a linked
+    folder that leads out of the repo is refused. Returns where it went, or None if there was nothing."""
     p = Path(p)
-    if not p.exists() or p.is_symlink():
+    if not p.exists() and not p.is_symlink():
         return None
-    rel = p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else Path(p.name)
+    q0 = Path(os.path.abspath(p))
+    if q0.is_relative_to(ROOT):
+        real = q0.parent.resolve()
+        if not real.is_relative_to(ROOT.resolve()):
+            raise SystemExit(f"{q0} leads out of the repo through a linked folder ({real}): refusing to move it or write there")
+        rel = q0.relative_to(ROOT)
+    else:
+        rel = Path("outside") / q0.relative_to(q0.anchor)
     q = ROOT / "archive/m5_animatic_superseded/runs" / _STAMP / rel
     n = 0
-    while q.exists():
+    while q.exists() or q.is_symlink():
         n += 1
         q = q.with_name(f"{rel.name}.{n}")
     q.parent.mkdir(parents=True, exist_ok=True)
-    if copy:
-        shutil.copytree(p, q) if p.is_dir() else shutil.copy2(p, q)
+    if copy and not p.is_symlink():
+        shutil.copytree(p, q, symlinks=True) if p.is_dir() else shutil.copy2(p, q)
     else:
         shutil.move(str(p), str(q))
     return q

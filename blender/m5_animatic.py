@@ -43,7 +43,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 AN = json.loads((ROOT / "config" / "m5_animatic.json").read_text())
-PIN = ROOT / AN["rig_pin"]["dir"]
+# (the rig: the pinned copy, or, for a sweep of a solve that isn't installed, another root laid out the same way: M5_RIG_ROOT, with
+# GRIP_JSON for its grip; scripts/m5/skin_bake.py --rig. Never for a render)
+PIN = Path(os.environ["M5_RIG_ROOT"]) if os.environ.get("M5_RIG_ROOT") else ROOT / AN["rig_pin"]["dir"]
 if not (PIN / "blender" / "dance.py").exists():
     raise SystemExit(f"no rig pin at {PIN}: run scripts/m5/animatic.py pin")
 sys.path.insert(0, str(HERE))
@@ -2579,6 +2581,8 @@ def main():
     ap.add_argument("--provisional", action="store_true", help="shot: a test on cameras as they stand (shot_provisional.json)")
     ap.add_argument("--shots", default="")
     a = ap.parse_args(argv)
+    if os.environ.get("M5_RIG_ROOT"):
+        raise SystemExit("M5_RIG_ROOT is set: nothing is rendered, posed or checked here on a rig that isn't installed")
     if a.what == "poses":
         do_poses(a)
     elif a.what == "shot":

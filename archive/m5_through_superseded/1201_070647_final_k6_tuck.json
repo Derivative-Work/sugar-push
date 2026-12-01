@@ -1,0 +1,1 @@
+{"bake": "final_k6", "tuck": "config/m5_thumb_tuck.json", "step": 1, "px": 25.0, "times": 60, "events": [], "people": ["fl.clone_follow", "fl.clone_lead", "fl.instructor", "vf.follow1", "vf.follow3", "vf.instructor", "vf.lead1", "vf.lead6"], "shots": ["S11.1", "S11.2", "S11.3", "S11.4", "S11.6", "S11.6a", "S11.7", "S11.7a", "S11.8", "S11.8a", "S12.1", "S12.2", "S12.2a", "S12.3"]}

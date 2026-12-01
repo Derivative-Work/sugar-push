@@ -1,0 +1,12 @@
+M5ANIM pinned /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/fz_base/blender/dance.py /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/fz_base/blender/dance_steps.py
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scripts/m5/skin_bake.py", line 306, in <module>
+    elif av[0] == "clones": bake_clones(av[1], int(av[2]) if len(av) > 2 else None)
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scripts/m5/skin_bake.py", line 268, in bake_clones
+    real_dir, real_solve = DCL.CL.get("solve_dir"), DCL.CloneFloor.solve
+                                                    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'solve'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
