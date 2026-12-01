@@ -3035,3 +3035,13 @@ Decisions 119 C47, 121 C55, 140, 142. Production log 125.
 - **Found while fixing the thumb:** his whole right hand goes through her left upper arm on the way into the hold. The animatic agent's meshes: the palm's edge up to 51 mm inside at 4099, 38 mm at 7032. My joints (`scratch/m5_review/r124/hand_in_arm.py`): the nearest bone of his hand to her arm's bone is 0.4 cm at 2012, 0.4 at 3940, 0.3 at 4102 and 0.3 at 7033, 1.9 at 837. I measured six whips, the five whispers' and S2.5's; it is in all six, worst in Lead 1's three. The other couples' whips and the crowd's are not measured yet (round 42 lists them). No check tested his free hand against her arm.
 - **Corrects 142:** folding the thumb in the dressing hides it from today's cameras and moves where it comes out. It is a stand-in. Round 42 fixes the hand's path in and the thumb in the rig, with the hold itself, her motion and everything outside the whips unchanged. Gate on the whips at 203 and 348.
 - **Held:** the seven re-renders, since all of them but S4.7b's later part and S6.8a's start are whip frames and would be rendered twice. The sweep for one person's skin through a partner's clothes goes on, and feeds the gate.
+
+## 144. 2026-12-01 — Her left fingers sunk in his arm in the hold join rig round 42; the partner sweep is a standing check (agent, from production log 126; for M5)
+
+Decisions 138, 139, 143. Production log 126.
+- **Corrects 138 and 139:** the closed hold I took has her left fingers inside his upper arm for its whole length, in all six whips measured. Stills from the front, the side and behind hide it under the sleeve.
+- **Round 42 also** lays her palm and fingers on the outside of his arm: no finger over 5 mm inside, and touching. Her finger joints may change in the whip's window; the rest of her stays, and with and without the lean she is identical. The way in and out is checked both ways round.
+- **Standing checks from now on:** his free hand and her free hand against the partner's arm, shoulder and ribs (both ways, frame by frame), and `scripts/m5/skin_through.py` on every rig install and re-render.
+- **Asked of the rig agent, not fixed yet:** S2.1 444 to 449, S3.2 1264 and 1265, S2.1 506 to 510, S6.2 3193 to 3199.
+- **The rest of the 56 hits** are handholds and raised hands under about 60 px: kept.
+- **`timing/shot_times.json`** says 3943 where the plan says 3939. Nothing reads it there. `scripts/shot_times.py` would write 3943 again, so it gets the plan's `edit_cuts` before anyone re-runs it.

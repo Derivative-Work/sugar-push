@@ -66,6 +66,15 @@ SHOT_T = json.loads((ROOT / "timing" / "shot_times.json").read_text())["shots"]
 FPS = AN["fps"]
 
 
+def aside(p):
+    """A file a check is about to write over, moved to archive/m5_animatic_superseded/runs/<time>/ (nothing is deleted)."""
+    import shutil
+    if p.exists():
+        q = ROOT / "archive/m5_animatic_superseded/runs" / time.strftime("%Y%m%d_%H%M%S") / p.relative_to(ROOT)
+        q.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(p), str(q))
+
+
 def load_dress():
     sys.path.insert(0, str(ROOT / "scripts" / "m4"))
     import m5_crowd_dress as MCD
@@ -738,13 +747,96 @@ def hair_clear(who):
     return out
 
 
-def rig_vs_joints(sid, W, fl, SCENE, win, t, want):
-    """The standing check (decisions 135): each solved dancer's shoulders, elbows and wrists, as the built rig stands now (the scene's
-    frame set and updated), against the exported joints.npz (the span's, the clone solve's, the door scene's). want: the dicts
-    {(name, joint): worst cm}, updated in place. Frames between the export's (the tape's) are skipped. Returns the number compared."""
-    BONES = (("RightArm", 2), ("RightForeArm", 3), ("RightHand", 4), ("LeftArm", 5), ("LeftForeArm", 6), ("LeftHand", 7))
+_TUCK = None
+
+
+def tuck_cfg():
+    """config/m5_thumb_tuck.json, or None (off, or M5_NO_THUMB_TUCK=1: the rig as it is)."""
+    global _TUCK
+    if _TUCK is None:
+        p = ROOT / "config" / "m5_thumb_tuck.json"
+        _TUCK = json.loads(p.read_text()) if p.exists() and not os.environ.get("M5_NO_THUMB_TUCK") else {}
+    return _TUCK if _TUCK.get("enabled") else None
+
+
+def tuck_weight(w, f):
+    """0 at frames[0], 1 from frames[1] to frames[2], 0 at frames[3], smooth (no jump in speed or acceleration)."""
+    a, b, c, d = w["frames"]
+    u = 0.0 if f <= a or f >= d else 1.0 if b <= f <= c else (f - a) / (b - a) if f < b else (d - f) / (d - c)
+    return u * u * u * (u * (6 * u - 15) + 10)
+
+
+def thumb_tuck(dancers, solve):
+    """The lead's right thumb folded in against the side of his index finger on the way into a whip's hold (the wound guardrail: it came
+    out through her sleeve): the three thumb joints' F-curves, inside the windows only, turned from the rig's own value toward the config's.
+    dancers: {name: dancer with .rig}; solve: "class" or "final" (solve D's floor). Every other joint and frame is untouched."""
+    C = tuck_cfg()
+    if C is None:
+        return {}
+    from mathutils import Quaternion
+    rep = []
+    for w in C["windows"]:
+        d = dancers.get(w["lead"])
+        if d is None or w["solve"] != solve:
+            continue
+        rig = d.rig
+        a_, d_ = w["frames"][0], w["frames"][3]
+        row = {"lead": w["lead"], "whip_beat": w["whip_beat"], "frames": w["frames"], "keys": 0}
+        for b in C["joints"]:
+            path = f'pose.bones["mixamorig:{b}"].rotation_quaternion'
+            fcs = {fc.array_index: fc for fc in DB_fcurves(rig) if fc.data_path == path}
+            if len(fcs) != 4:
+                raise SystemExit(f"thumb_tuck: {w['lead']} {b}: {len(fcs)} rotation curves, not 4")
+            tgt = Quaternion(C["basis"][b])
+            pts = [{int(round(k.co.x)): k for k in fcs[i].keyframe_points if abs(k.co.x - round(k.co.x)) < 1e-4} for i in range(4)]
+            prev = None
+            for f in range(int(a_), int(d_) + 1):
+                if f not in pts[0]:
+                    continue                # (outside this span's solve)
+                q0 = Quaternion([pts[i][f].co.y for i in range(4)]).normalized()
+                x = tuck_weight(w, f)
+                if x <= 0.0:
+                    prev = Quaternion([pts[i][f].co.y for i in range(4)])
+                    continue
+                q = q0.slerp(tgt if q0.dot(tgt) >= 0 else -tgt, x)
+                if prev is not None and prev.dot(q) < 0:
+                    q = -q
+                for i in range(4):
+                    pts[i][f].co.y = q[i]
+                prev = q
+                row["keys"] += 1
+            for i in range(4):
+                fcs[i].update()
+        rep.append(row)
+    return {"windows": [r for r in rep if r["keys"]], "joints": C["joints"]}
+
+
+def DB_fcurves(rig):
+    import dance_body as DB_
+    return DB_._fcurves(rig.animation_data.action)
+
+
+def tuck_skips(solve, name, f):
+    """the 66-keypoint indices rig_vs_joints leaves out for this dancer and frame: the joints the fold moves (Thumb2's and Thumb3's heads and
+    the tip; Thumb1's own head doesn't move), inside a window only"""
+    C = tuck_cfg()
+    if C is None or not any(w["solve"] == solve and w["lead"] == name and w["frames"][0] < f < w["frames"][3] for w in C["windows"]):
+        return ()
+    return (45 + 2, 45 + 3, 45 + 4)
+
+
+def rig_vs_joints(sid, W, fl, SCENE, win, t, want, skipped=None):
+    """The standing check (decisions 135): each solved dancer's shoulders, elbows and wrists, and every finger joint and tip, as the built
+    rig stands now (the scene's frame set and updated), against the exported joints.npz (the span's, the clone solve's, the door scene's).
+    want: the dicts {(name, joint): worst cm}, updated in place. Frames between the export's (the tape's) are skipped, and the folded
+    thumb's joints in its windows (config/m5_thumb_tuck.json; each one named in skipped) and nothing else. Returns the number compared."""
+    BONES = [("RightArm", 2, 0), ("RightForeArm", 3, 0), ("RightHand", 4, 0), ("LeftArm", 5, 0), ("LeftForeArm", 6, 0), ("LeftHand", 7, 0)]
+    for side_, base_ in (("Left", 24), ("Right", 45)):           # (18 body, 6 feet, 21 left hand, 21 right hand: HAND21's order)
+        for i_, fg in enumerate(("Thumb", "Index", "Middle", "Ring", "Pinky")):
+            BONES += [(f"{side_}Hand{fg}{k_}", base_ + 1 + 4 * i_ + k_ - 1, 0) for k_ in (1, 2, 3)] + [(f"{side_}Hand{fg}3", base_ + 4 + 4 * i_, 1)]
     if abs(t - round(t)) > 1e-6:
         return 0
+    solve_ = "final" if W.get("clone_rig") else "clones" if W.get("kind") == "clones" else "class"
     RD = ROOT / "renders" / "m3" / "dance"
     srcs = []
     if W.get("kind") == "clones":
@@ -775,10 +867,18 @@ def rig_vs_joints(sid, W, fl, SCENE, win, t, want):
             if f"kp_{nm}" not in Jn:
                 continue
             k_ = np.asarray(Jn[f"kp_{nm}"][i_], float)
-            for b, j in BONES:
-                h = np.asarray(d_.rig.matrix_world @ d_.rig.pose.bones["mixamorig:" + b].head)
+            off_ = tuck_skips(solve_, nm, f_) if F_ is fl else ()
+            for b, j, tip in BONES:
+                if j >= len(k_) or "mixamorig:" + b not in d_.rig.pose.bones:
+                    continue
+                if j in off_:
+                    if skipped is not None:
+                        skipped.setdefault(f"{nm} {b}{' tip' if tip else ''}", []).append(f_)
+                    continue
+                pb_ = d_.rig.pose.bones["mixamorig:" + b]
+                h = np.asarray(d_.rig.matrix_world @ (pb_.tail if tip else pb_.head))
                 e = 100.0 * float(np.linalg.norm(h - k_[j]))
-                key = f"{nm} {b}"
+                key = f"{nm} {b}{' tip' if tip else ''}"
                 if e > want.get(key, (0.0, None))[0]:
                     want[key] = (round(e, 3), int(t))
                 n += 1
@@ -1412,6 +1512,7 @@ def setup_clones(sid, C, log, BR, STG):
         for o in fl.dancers[nm].coll.all_objects:
             o.hide_render = True
     # (skin through cloth, as the class's: the clone sources before they're instanced, solve D's own-look lead, a variant's floor)
+    log["thumb_tuck"] = thumb_tuck(fl.dancers, "final") if os.environ.get("CLONE_RIG", "").endswith("clone_rig_D.json") else {}
     log["skin_inset"] = {"clones": inset_also("clones", fl)}
     log["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
     if vf is not None:
@@ -1799,6 +1900,10 @@ def do_shot(a):
         raise SystemExit(f"{sid}: scene times {t_lo}-{t_hi} cross span windows")
     W = AN["spans"][win]
     sd = OUT / sid if a.variant is None else OUT / sid / f"variant_k{a.variant}"
+    if a.out:                # (stills and tests: their own folder, the shot's own frames untouched)
+        sd = ROOT / a.out / sid
+        if sd.exists():
+            raise SystemExit(f"{sd} exists: nothing is written over")
     (sd / "frames").mkdir(parents=True, exist_ok=True)
     log = {"shot": sid, "status": C["status"], "year": C["year"], "frames": [f0, f1], "window": win,
            "camera_override": dict(OV, **C["_override"]) if OV else None, "camera_reindexed": CAM_REINDEX.get(sid),
@@ -1906,6 +2011,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         # (skin through cloth: decisions 119's follow-up, the wound guardrail)
         log["skin_inset"] = inset_skin([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
         log["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
+        log["thumb_tuck"] = thumb_tuck(fl.dancers, "class")
         # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
         jname = win if W["class"] is not None else "verse1"
         J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
@@ -2177,6 +2283,11 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     todo = rows
     if a.test:
         todo = [rows[len(rows) // 2]]
+    elif "," in a.frames:
+        pick = {int(v) for v in a.frames.split(",")}
+        todo = [r for r in rows if r[0] in pick]
+        if len(todo) != len(pick):
+            raise SystemExit(f"{sid}: not in the shot: {sorted(pick - {r[0] for r in todo})}")
     elif a.frames:
         x0, x1 = (int(v) for v in a.frames.split("-"))
         todo = [r for r in rows if x0 <= r[0] <= x1]
@@ -2193,7 +2304,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     cut_done = [None]
     win_seen = {}
     FZ = freeze_frame() if W.get("kind") == "clones" else None
-    rvj, rvj_n = {}, [0]
+    rvj, rvj_n, rvj_skip = {}, [0], {}
 
     def check_frame(f, frozen):
         mw = np.array(camo.matrix_world)
@@ -2251,7 +2362,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             BR.set_door(ua + (ub - ua) * u)
         bpy.context.view_layer.update()
         if (f - rows[0][0]) % 4 == 0 or f in check_at:
-            rvj_n[0] += rig_vs_joints(sid, W, fl, SCENE_FL, win, t, rvj)
+            rvj_n[0] += rig_vs_joints(sid, W, fl, SCENE_FL, win, t, rvj, rvj_skip)
         if UL is not None:
             UL.update(camo)
             bpy.context.view_layer.update()
@@ -2279,12 +2390,13 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
                      "total_s": round(float(np.sum(per_frame)), 1)}
     log["camera_check"] = cam_check
     log["rig_vs_joints_cm"] = {"max_cm": max([v[0] for v in rvj.values()], default=None), "compared": rvj_n[0],
-                               "over_0.5": {k: v for k, v in sorted(rvj.items(), key=lambda q: -q[1][0]) if v[0] > 0.5}}
+                               "over_0.5": {k: v for k, v in sorted(rvj.items(), key=lambda q: -q[1][0]) if v[0] > 0.5},
+                               "thumb_tuck_skipped": {k: v for k, v in sorted(rvj_skip.items())}}
     log["dark_in_frame"] = dark_seen
     log["window_across"] = win_seen
     log["time_map"] = [[r[0], round(r[1], 3), bool(r[3])] for r in rows]
     log["wall_s"] = round(time.time() - T0, 1)
-    (sd / ("shot_provisional.json" if a.provisional else "shot_test.json" if a.test else "shot.json" if not a.frames else f"shot_{a.frames}.json")).write_text(
+    (sd / ("shot_provisional.json" if a.provisional else "shot_test.json" if a.test else "shot.json" if not a.frames else "shot_list.json" if "," in a.frames else f"shot_{a.frames}.json")).write_text(
         json.dumps(log, indent=1, default=str))
     print("M5ANIM done", sid, json.dumps(log["render"])[:300], f"wall {log['wall_s']} s", flush=True)
 
@@ -2379,6 +2491,7 @@ def do_classcheck(a):
         dev[name] = round(max(float(np.abs(np.asarray(kp[f - f0]) - J[f"kp_{name}"][jf.index(f)]).max()) for f in both), 6)
     rep = {"window": a.window, "span": W["class"], "frames": [both[0], both[-1]], "n": len(both), "max_abs_m": dev,
            "worst_m": max(dev.values())}
+    aside(OUT / f"classcheck_{a.window}.json")
     (OUT / f"classcheck_{a.window}.json").write_text(json.dumps(rep, indent=1))
     print("M5ANIM classcheck", json.dumps(rep), flush=True)
 
@@ -2446,6 +2559,7 @@ def do_windowcheck(a):
                     "max_points_seen": max((v["seen"] for v in res.values()), default=0),
                     "states": sorted({v["state"] for v in res.values()}), "seen_at": seen_frames[:12], "per_frame": res}
         print(f"M5ANIM window {sid}: seen at {len(seen_frames)} of {len(res)} frames, {out[sid]['states']}", flush=True)
+    aside(OUT / f"windowcheck_{a.slice}.json")
     (OUT / f"windowcheck_{a.slice}.json").write_text(json.dumps(out, indent=1))
 
 
@@ -2458,6 +2572,7 @@ def main():
     ap.add_argument("--groups", default="0")
     ap.add_argument("--samples", type=int, default=AN["samples"])
     ap.add_argument("--frames", default="")
+    ap.add_argument("--out", default="", help="shot: write to <out>/<shot>/ instead of the shot's own folder (stills, tests; must not exist)")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--slice", default="slice1")
     ap.add_argument("--variant", type=int, default=None, help="shot: a montage variant D_k (renders <shot>/variant_k<k>/)")

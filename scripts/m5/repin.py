@@ -112,6 +112,8 @@ def plan(n):
         q["shots"].append(r)
         q["s"] += r["est_s"]
     D.mkdir(parents=True, exist_ok=True)
+    for nm in ("queues.json", "queues.md"):
+        AN.aside(D / nm)
     (D / "queues.json").write_text(json.dumps({"made": time.strftime("%F %T"), "queues": Q}, indent=1))
     md = ["# Re-render queues (%d shots, times from each shot.json wall_s, measured mostly with two or three renders at once; %d queues)" % (len(rows), n)]
     for i, q in enumerate(Q):
@@ -144,7 +146,9 @@ def run(i, commit, only=""):
             continue
         old = AN.OUT / s
         arc = ROOT / "archive/m5_animatic_superseded" / f"{s}_before_repin"
-        if old.exists() and not arc.exists():
+        if arc.exists():               # (a second run of the same shot must not be written over either)
+            arc = arc.with_name(f"{s}_before_{time.strftime('%Y%m%d_%H%M%S')}")
+        if old.exists():
             shutil.move(str(old), str(arc))
         t0 = time.time()
         say(f"[{time.strftime('%T')}] start {s}")

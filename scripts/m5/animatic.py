@@ -68,13 +68,38 @@ def slice_shots(name, want=None):
     return shots
 
 
+# ---------------------------------------------------------------- nothing is overwritten (CLAUDE.md: nothing is deleted)
+
+_STAMP = time.strftime("%Y%m%d_%H%M%S")
+
+
+def aside(p, copy=False):
+    """Move (or copy) what a step is about to write over to archive/m5_animatic_superseded/runs/<this run's time>/<its path>. Links
+    are left alone. Returns where it went, or None if there was nothing."""
+    p = Path(p)
+    if not p.exists() or p.is_symlink():
+        return None
+    rel = p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else Path(p.name)
+    q = ROOT / "archive/m5_animatic_superseded/runs" / _STAMP / rel
+    n = 0
+    while q.exists():
+        n += 1
+        q = q.with_name(f"{rel.name}.{n}")
+    q.parent.mkdir(parents=True, exist_ok=True)
+    if copy:
+        shutil.copytree(p, q) if p.is_dir() else shutil.copy2(p, q)
+    else:
+        shutil.move(str(p), str(q))
+    return q
+
+
 # ---------------------------------------------------------------- pin
 
 def cmd_pin(a):
     P = A["rig_pin"]
     d = ROOT / P["dir"]
     if d.exists():
-        shutil.rmtree(d)
+        aside(d)
     d.mkdir(parents=True)
     pinned = set(P["files"])
     pinned_dirs = {Path(f).parts[0] for f in pinned}
@@ -156,6 +181,8 @@ def cmd_poses(a):
             out = OUT / "poses" / f"{w}_g{g}.json"
             if out.exists() and not a.force:
                 continue
+            for old in (out, out.with_suffix(".npz"), LOGS / f"poses_{w}_g{g}.log"):
+                aside(old)
             jobs.append((f"poses {w} g{g}", blender_cmd(["--what", "poses", "--window", w, "--groups", str(g)], threads=2),
                          LOGS / f"poses_{w}_g{g}.log"))
     print(f"{len(jobs)} pose jobs")
@@ -177,6 +204,9 @@ def cmd_kit(a):
         sd = OUT / s
         (sd / "frames").mkdir(parents=True, exist_ok=True)
         mp4 = sd / "kit.mp4"
+        for old in (mp4, sd / "frames", sd / "kit_frames", sd / "shot.json", LOGS / f"kit_{s}.log"):
+            aside(old)
+        (sd / "frames").mkdir(parents=True, exist_ok=True)
         t0 = time.time()
         r = subprocess.run(["nice", "-n", "10", "node", "remotion/kit_render.mjs", K["composition"], str(mp4), str(A["size"][0] / W1),
                             json.dumps(K.get("props", {}))], cwd=ROOT, capture_output=True, text=True)
@@ -185,15 +215,12 @@ def cmd_kit(a):
             print(f"{s}: kit render failed, see {LOGS / f'kit_{s}.log'}")
             continue
         tmp = sd / "kit_frames"
-        if tmp.exists():
-            shutil.rmtree(tmp)
         tmp.mkdir()
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), str(tmp / "%05d.png")], check=True)
         got = sorted(tmp.glob("*.png"))
         for i, f in enumerate(range(f0, f1 + 1)):
             src = got[min(i, len(got) - 1)]
             Image.open(src).convert("RGB").save(sd / "frames" / f"{f:04d}.png")
-        shutil.rmtree(tmp)
         rec = {"shot": s, "status": "kit", "kit": K["composition"], "props": K.get("props", {}), "frames": [f0, f1],
                "year": CAMS["shots"][s]["year"], "composition_frames": len(got), "held_last": max(0, (f1 - f0 + 1) - len(got)),
                "render": {"rendered": f1 - f0 + 1, "copied": 0, "mean_s": round((time.time() - t0) / (f1 - f0 + 1), 3)},
@@ -207,6 +234,19 @@ def cmd_render(a):
     jobs = []
     for s in shots:
         argv = ["--what", "shot", "--shot", s]
+        if a.frames:                # (a part: what the range holds is copied aside, the rest stays)
+            x0, x1 = (int(v) for v in a.frames.split("-"))
+            for f in range(x0, x1 + 1):
+                aside(OUT / s / "frames" / f"{f:04d}.png", copy=True)
+            aside(OUT / s / f"shot_{a.frames}.json", copy=True)
+        elif a.test:
+            aside(OUT / s / "shot_test.json", copy=True)
+            aside(OUT / s / "frames", copy=True)
+        else:
+            aside(OUT / s)
+        aside(LOGS / f"shot_{s}{'_test' if a.test else ''}.log")
+        for k in montage_jobs(s):
+            aside(LOGS / f"shot_{s}_k{k}.log")
         if a.frames:
             argv += ["--frames", a.frames]
         if a.samples:
@@ -285,6 +325,7 @@ def cmd_tracks(a):
         head = joints_at("follow3", float(Z["rig_frames"][k]))[[0, 14, 15, 16, 17]].mean(0)
         px, z = project(Z["matrix_world"][k], float(Z["lens"]), float(Z["sensor_width"]), head)
         pts.append([round(float(px[0][0]), 1), round(float(px[0][1]), 1)])
+    aside(PUB / "rec_S2.2.json", copy=True)
     (PUB / "rec_S2.2.json").write_text(json.dumps({"_doc": "S2.2's REC dot: the Follow's head (renders/m3/dance/verse1 joints, the mean of nose, eyes and ears) through the shot's camera (renders/m5/cameras/S2.2/camera.npz), 1920x1080 px, one [x, y] per frame of the shot (scripts/m5/animatic.py tracks)", "shot": "S2.2", "width": W1, "height": H1, "points": pts}, separators=(",", ":")))
     rep["rec_S2.2"] = {"frames": len(pts), "first": pts[0], "last": pts[-1],
                        "inside": sum(1 for x, y in pts if 0 <= x <= W1 and 0 <= y <= H1)}
@@ -357,6 +398,7 @@ def track_frame(shot):
     jit = float(np.abs(np.diff(Bs, 2, axis=0)).max()) if len(Bs) > 2 else 0.0
     out = {"_doc": "S2.2's tracking frame round the Follow (decisions 100): her head and torso through the shot's camera, padded, Gaussian low-passed, kept clear of REC and the year stamp; [x0, y0, x1, y1] px at 1920x1080 per frame of the shot (scripts/m5/animatic.py tracks)",
            "shot": shot, "width": W1, "height": H1, "boxes": [[round(float(v), 1) for v in b_] for b_ in Bs]}
+    aside(PUB / f"track_{shot}.json", copy=True)
     (PUB / f"track_{shot}.json").write_text(json.dumps(out, separators=(",", ":")))
     return {"frames": len(Bs), "first": out["boxes"][0], "last": out["boxes"][-1], "max_second_diff_px": round(jit, 2)}
 
@@ -379,6 +421,7 @@ def slot_track(shot, LY, HALF, HW):
         wb = 2 * abs(float((px[3] - b_) @ n))
         frames.append({"a": [round(float(a_[0]), 2), round(float(a_[1]), 2)], "b": [round(float(b_[0]), 2), round(float(b_[1]), 2)],
                        "wa": round(wa, 2), "wb": round(wb, 2), **({} if (z > 0).all() else {"on": 0})})
+    aside(PUB / f"slot_{shot}.json", copy=True)
     (PUB / f"slot_{shot}.json").write_text(json.dumps({"_doc": f"{shot}'s slot line from the shot's own camera (renders/m5/cameras/{shot}/camera.npz): the Follow's lane (config/world.json class_line) end to end on the floor, 4 cm wide, 1920x1080 px (scripts/m5/animatic.py tracks; the kit's slot_format)", "shot": shot, "width": W1, "height": H1, "line_half_width_m": HW, "frames": frames}, separators=(",", ":")))
     return {"frames": len(frames), "a": frames[0]["a"], "b": frames[0]["b"], "hidden_frames": sum(1 for x in frames if x.get("on") == 0)}
 
@@ -408,6 +451,7 @@ def arrow_track(rep):
              "at": at, "draw": A["tape"]["arrow"]["draw_frames"], "until": st["frames"],
              "pause_song_frame": f_p, "rig_frame": rf_p, "joined": [[f"follow3 {'RL'[i == 7]}", f"lead2 {'RL'[j == 7]}", round(d_, 3)] for i, j, d_ in joined],
              "reel_t": reel["start"]}
+    aside(PUB / "arrow_S4.1.json", copy=True)
     (PUB / "arrow_S4.1.json").write_text(json.dumps(arrow, indent=1))
     rep["arrow_S4.1"] = {k: arrow[k] for k in ("points", "through_hands", "at", "pause_song_frame", "rig_frame", "joined")}
 
@@ -509,8 +553,10 @@ def cmd_overlays(a):
     od.mkdir(parents=True, exist_ok=True)
     props = cue_layers(a.slice)
     lj = od / f"{a.slice}.json"
-    lj.write_text(json.dumps(props, indent=1))
     out = od / f"{a.slice}_overlay.mov"
+    for old in (lj, out, LOGS / f"overlays_{a.slice}.log"):
+        aside(old)
+    lj.write_text(json.dumps(props, indent=1))
     scale = A["size"][0] / W1
     t0 = time.time()
     r = subprocess.run(["nice", "-n", "10", "node", "remotion/animatic_render.mjs", str(lj), str(out), str(scale)], cwd=ROOT,
@@ -670,6 +716,7 @@ def cmd_edit(a):
             print(f"{s}: {len(have)} of {f1 - f0 + 1} frames; skipped")
             continue
         ed = (Path(a.preview) if a.preview else OUT) / s / "frames_edit"
+        aside(ed)
         ed.mkdir(parents=True, exist_ok=True)
         lab_ph = label_text(s)
         rng = np.random.default_rng(seed + A["slices"][a.slice]["shots"].index(s))
@@ -709,6 +756,7 @@ def cmd_edit(a):
                     d.text((x, y + 3), ph, font=fontb, fill=(230, 200, 60))
             im.save(ed / f"{i:04d}.png", compress_level=1)
         mp4 = (Path(a.preview) if a.preview else OUT) / s / f"{s}.mp4"
+        aside(mp4)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(ed / "%04d.png"),
                         "-c:v", "libx264", "-crf", str(A["edit"]["crf"]), "-pix_fmt", "yuv420p", "-r", str(FPS), str(mp4)], check=True)
         made[s] = f1 - f0 + 1
@@ -738,6 +786,7 @@ def cmd_edit(a):
         if not p.exists():
             # a marked gap: grey with the shot's label, so the cut keeps its length
             q = tmp / f"{s}.mp4"
+            aside(q)
             txt = f"{s} not rendered yet".replace(":", "")
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
                             f"color=c=0x202020:s={A['size'][0]}x{A['size'][1]}:r={FPS}:d={(f1 - f0 + 1) / FPS}",
@@ -745,11 +794,14 @@ def cmd_edit(a):
                             "-frames:v", str(f1 - f0 + 1), "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(q)], check=True)
             p = q
         lines.append(f"file '{p}'")
+    aside(lst)
     lst.write_text("\n".join(lines) + "\n")
     pic = OUT / f"{a.slice}_picture.mp4"
+    aside(pic)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(pic)], check=True)
     ov = OUT / "overlays" / f"{a.slice}_overlay.mov"
     out = ROOT / S["out"]
+    aside(out)
     dur = (hi - lo + 1) / FPS
     audio = ROOT / A["edit"]["audio"]
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(pic)]
@@ -797,6 +849,7 @@ def cmd_sheet(a):
         ph = " PLACEHOLDER" if PHs.get("label") else (" KIT" if PHs.get("kit") else "")
         d.text((x + 6, y + 8), f"{s}  beats {b[0]:g}-{b[1]:g}  {CAMS['shots'][s]['year']}  f{fm}{ph}", font=font, fill=(235, 235, 235))
     out = ROOT / S["sheet"]
+    aside(out)
     sheet.save(out, quality=88)
     print(out.relative_to(ROOT), sheet.size)
 
@@ -826,6 +879,10 @@ def tape_rig_beat(b):
         if s["b0"] - 1e-6 <= b < s["b1"] - 1e-6:
             return s["rig"] + (b - s["b0"]) * s["speed"]
     return b
+
+
+def SPANS_OF(sj):
+    return A["spans"].get(sj.get("window"), {})
 
 
 def cmd_check(a):
@@ -895,6 +952,20 @@ def cmd_check(a):
         else:
             r["rig_vs_joints"] = (f"ok (max {rv['max_cm']:.2f} cm, {rv['compared']} joint readings)" if (rv["max_cm"] or 0) <= 0.5
                                   else f"FAIL {list(rv['over_0.5'].items())[:3]}")
+            # (the folded thumb, config/m5_thumb_tuck.json: what the check left out must be those thumb joints in those frames, nothing else)
+            sk = rv.get("thumb_tuck_skipped")
+            if sk is not None:
+                tp = ROOT / "config/m5_thumb_tuck.json"
+                TC = json.loads(tp.read_text()) if tp.exists() else {"windows": []}
+                solve = "final" if SPANS_OF(sj).get("clone_rig") else "class"
+                may = {}
+                for w in (TC["windows"] if TC.get("enabled") else []):
+                    if w["solve"] == solve:
+                        for nm_ in ("RightHandThumb2", "RightHandThumb3", "RightHandThumb3 tip"):
+                            may.setdefault(f"{w['lead']} {nm_}", set()).update(range(w["frames"][0] + 1, w["frames"][3]))
+                bad = {k: [f for f in v if f not in may.get(k, ())][:3] for k, v in sk.items() if any(f not in may.get(k, ()) for f in v)}
+                r["rig_vs_joints"] += (f"; folded thumb left out: {sum(len(v) for v in sk.values())} readings, all in config windows" if sk and not bad
+                                       else f"; FAIL left out beyond the config: {bad}" if bad else "; nothing left out")
         miss_h = sorted((hidden & class_names) - class_hidden)
         leak = sorted(dressed & (hidden | cleared))
         CLn = sj.get("clones")
@@ -1073,6 +1144,8 @@ def cmd_check(a):
     res["perimeter_sets"] = {y: [{"people": len(json.loads(k)), "shots": v} for k, v in d.items()] for y, d in per.items()}
     res["captions"] = {"texts": sorted(set(texts)), "hinted_words_found": hits,
                        "burn_in": "working labels only: shot, beats, year; PLACEHOLDER lines describe the picture column"}
+    aside(OUT / f"checks_{a.slice}.json")
+    aside(OUT / f"checks_{a.slice}.md")
     (OUT / f"checks_{a.slice}.json").write_text(json.dumps(res, indent=1))
     # the tables, as markdown
     md = ["| Shot | Frames | Camera vs plan | Camera file, rig pin | Hidden and cleared absent | Follow | Banned figs | Dark-skinned in view | Tape | Window across the street | s/frame |",

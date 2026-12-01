@@ -1,0 +1,311 @@
+{
+ "_doc": "The lead's right thumb, folded in against the side of his index finger over the whip's way into the hold (blender/m5_animatic.py thumb_tuck; read by its rig_vs_joints, which skips these joints in these frames only, and by scripts/m5/animatic.py check). In the animatic's dressing only: the rig, its exports and every other joint stay as they are. The weight runs smoothly from 0 at frames[0] to 1 at frames[1], stays 1 to frames[2] and is 0 again at frames[3]. Made by scripts/m5/thumb_tuck_config.py.",
+ "enabled": true,
+ "phase_beats": {
+  "in_from": 1.1,
+  "full_from": 1.5,
+  "full_to": 2.4,
+  "out_to": 2.8
+ },
+ "joints": [
+  "RightHandThumb1",
+  "RightHandThumb2",
+  "RightHandThumb3"
+ ],
+ "basis": {
+  "RightHandThumb1": [
+   0.92375,
+   0.241015,
+   0.294079,
+   -0.045998
+  ],
+  "RightHandThumb2": [
+   0.955682,
+   0.294401,
+   0.0,
+   0.0
+  ],
+  "RightHandThumb3": [
+   0.999986,
+   0.005341,
+   0.0,
+   0.0
+  ]
+ },
+ "angles_deg": {
+  "RightHandThumb1 (rotation vector)": [
+   28.34,
+   34.58,
+   -5.41
+  ],
+  "RightHandThumb2 about X": 34.24,
+  "RightHandThumb3 about X": 0.61
+ },
+ "_angles": "the turns the rig's rest pose needs, not the change: the rig holds Thumb1 at (0, 0, 45) and the others at 0",
+ "windows": [
+  {
+   "solve": "class",
+   "lead": "lead4",
+   "follow": "follow4",
+   "whip_beat": 26,
+   "frames": [
+    543,
+    551,
+    569,
+    576
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead1",
+   "follow": "follow1",
+   "whip_beat": 32,
+   "frames": [
+    662,
+    670,
+    688,
+    696
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead5",
+   "follow": "follow5",
+   "whip_beat": 34,
+   "frames": [
+    702,
+    710,
+    728,
+    736
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead6",
+   "follow": "follow6",
+   "whip_beat": 34,
+   "frames": [
+    702,
+    710,
+    728,
+    736
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead1",
+   "follow": "follow1",
+   "whip_beat": 40,
+   "frames": [
+    822,
+    830,
+    847,
+    855
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead3",
+   "follow": "follow3",
+   "whip_beat": 40,
+   "frames": [
+    822,
+    830,
+    847,
+    855
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead3",
+   "follow": "follow4",
+   "whip_beat": 62,
+   "frames": [
+    1259,
+    1267,
+    1285,
+    1293
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead1",
+   "follow": "follow2",
+   "whip_beat": 72,
+   "frames": [
+    1458,
+    1466,
+    1484,
+    1492
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead4",
+   "follow": "follow5",
+   "whip_beat": 79,
+   "frames": [
+    1598,
+    1606,
+    1624,
+    1632
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead6",
+   "follow": "follow0",
+   "whip_beat": 85,
+   "frames": [
+    1718,
+    1726,
+    1744,
+    1752
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead3",
+   "follow": "follow4",
+   "whip_beat": 88,
+   "frames": [
+    1778,
+    1786,
+    1804,
+    1812
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead2",
+   "follow": "follow3",
+   "whip_beat": 99,
+   "frames": [
+    1998,
+    2006,
+    2024,
+    2032
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead2",
+   "follow": "follow3",
+   "whip_beat": 107,
+   "frames": [
+    2159,
+    2167,
+    2185,
+    2193
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead1",
+   "follow": "follow2",
+   "whip_beat": 142,
+   "frames": [
+    2861,
+    2869,
+    2887,
+    2895
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead3",
+   "follow": "follow5",
+   "whip_beat": 159,
+   "frames": [
+    3202,
+    3210,
+    3228,
+    3236
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead5",
+   "follow": "follow0",
+   "whip_beat": 159,
+   "frames": [
+    3202,
+    3210,
+    3228,
+    3236
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead0",
+   "follow": "follow2",
+   "whip_beat": 189,
+   "frames": [
+    3804,
+    3812,
+    3830,
+    3838
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead1",
+   "follow": "follow3",
+   "whip_beat": 195,
+   "frames": [
+    3925,
+    3933,
+    3951,
+    3959
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead1",
+   "follow": "follow3",
+   "whip_beat": 203,
+   "frames": [
+    4086,
+    4094,
+    4112,
+    4120
+   ]
+  },
+  {
+   "solve": "class",
+   "lead": "lead5",
+   "follow": "follow0",
+   "whip_beat": 209,
+   "frames": [
+    4207,
+    4215,
+    4233,
+    4241
+   ]
+  },
+  {
+   "solve": "final",
+   "lead": "clone_lead",
+   "follow": "clone_follow",
+   "whip_beat": 348,
+   "frames": [
+    7020,
+    7028,
+    7046,
+    7054
+   ]
+  },
+  {
+   "solve": "final",
+   "lead": "lead1",
+   "follow": "follow3",
+   "whip_beat": 348,
+   "frames": [
+    7020,
+    7028,
+    7046,
+    7054
+   ]
+  }
+ ]
+}
