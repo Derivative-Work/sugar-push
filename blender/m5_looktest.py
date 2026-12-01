@@ -41,6 +41,7 @@ ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--frames", default="", help="a-b: a test range (beauty and passes)")
 ap.add_argument("--skip-beauty", action="store_true", help="build the scene, render only the passes")
 ap.add_argument("--max-wait-s", type=int, default=1800, help="the longest wait for another Blender on the GPU")
+ap.add_argument("--round", default="", choices=["", "r2"], help="r2: the second look test (on the rig's cupped grip), into renders/m5/looktest2/")
 A = ap.parse_args(argv)
 
 import m5_animatic as M  # noqa: E402  (pins the rig as the animatic does)
@@ -48,7 +49,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
-LT = ROOT / "renders" / "m5" / "looktest"
+LT = ROOT / "renders" / "m5" / ("looktest2" if A.round == "r2" else "looktest")
 SIZE = (1280, 704)
 M4L = json.loads((ROOT / "config" / "m4_look.json").read_text())
 CAST = json.loads((ROOT / "config" / "m5_cast.json").read_text())["dancers"]
@@ -60,6 +61,8 @@ LT.mkdir(parents=True, exist_ok=True)
 if not (LT / "poses").exists():
     (LT / "poses").symlink_to(Path("..") / "animatic" / "poses")
 M.OUT = LT
+if A.round:                  # (this round's pids kept apart from the animatic's own)
+    M.PID_DIR = LT / "logs" / "pids"
 M.AN["size"] = list(SIZE)
 C0 = M.CAMS["shots"][A.shot]
 LTXW = list(C0["ltx_window"])
@@ -130,8 +133,8 @@ T0 = time.time()
 sid = A.shot
 sd = LT / sid
 rep = {"shot": sid, "size": list(SIZE), "ltx_window": LTXW, "shot_frames": C0["frames"], "samples": A.samples}
-a = argparse.Namespace(shot=sid, samples=A.samples, frames=A.frames, test=False, window="", groups="0",
-                       slice="slice1", shots="")
+a = argparse.Namespace(what="shot", shot=sid, samples=A.samples, frames=A.frames, test=False, window="", groups="0",
+                       slice="slice1", shots="", out="", variant=None, provisional=False)
 if A.skip_beauty:
     a.frames = f"{10**6}-{10**6 + 1}"        # no row in range: the loop renders nothing
 M.do_shot(a)

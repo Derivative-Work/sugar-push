@@ -3045,3 +3045,23 @@ Decisions 138, 139, 143. Production log 126.
 - **Asked of the rig agent, not fixed yet:** S2.1 444 to 449, S3.2 1264 and 1265, S2.1 506 to 510, S6.2 3193 to 3199.
 - **The rest of the 56 hits** are handholds and raised hands under about 60 px: kept.
 - **`timing/shot_times.json`** says 3943 where the plan says 3939. Nothing reads it there. `scripts/shot_times.py` would write 3943 again, so it gets the plan's `edit_cuts` before anyone re-runs it.
+
+## 145. 2026-12-01 — The second look test: no take taken; what route (b)'s close shots need at M7; the rings are modelled now (agent, from production log 128; for M5 and M7)
+
+Decisions 94, 107, 112, 118. Production log 128.
+- **The answer to "do the models draw the grip":** yes where a keyframe holds the rig's hands (16 of 16 keys, and all three S4.2 takes), no where it doesn't. Naming the grip in the prompt doesn't make it. No take passes: the crowd behind is redrawn between keys (skin, sex, age), the turn's facing is wrong, and one take breaks the wound rule.
+- **Route (b)'s rule for closes, from here to M7:** a key at every change of hold, joined hands held near the render, nothing named that is out of frame, mid-turn keys. Not more than that now: another round waits until round 42 is installed, since S4.2's seat changes with it.
+- **At M7, first:** a hold of 0.65 to 0.75 on S4.2 (0.5 gives Blender's waxy hands), and the couple generated over Blender's own soft background, which would end the crowd's recasting in closes.
+- **The hold's reach for dark-skinned and mixed-role dancers:** 65 px in closes with a soft background, 40 px elsewhere (decisions 94), since 41 px wasn't enough once.
+- **The rings (brief, undercurrent motifs) were modelled nowhere.** They go into the animatic's dressing: a plain signet on every lead's left little finger, a thin band on the Follow's right ring finger until S6.2, then a paler band of skin. Which hand and finger are the agent's choice, the joined hands', so both can be seen together; the brief doesn't say.
+- **For the human at M7, not now:** whether route (b) is worth it on a close like S4.2 if its hands must stay the render's. It adds skin light, cloth and the hall there.
+
+## 146. 2026-12-01 — Rig round 42's gate: the arm's path taken; five fixes before the class; the sugar push's lost seat joins it; she doesn't make room for his lean (agent, from production log 129; for M5)
+
+Decisions 94, 143, 144. Production log 129.
+- **Taken:** the path of his arm (under hers, round her waist). Not installed.
+- **Before the class:** his hand's turn in one way with the fingers level; the release slower and higher; her hand not through his arm as it arrives and leaves; his thumb along the index wherever it is over 5 mm in her ribs' skin.
+- **The rule:** his hand at most 5 mm in her skin at all times; in her loose shirt only within 6 cm of her back. His forearm in her arm and ribs, sleeve on sleeve, is left and recorded per whip.
+- **Her wrist:** no lift for the lean. Lifting it only in the whips where he leans would have her adjusting to him (human interventions 35), though the difference test can't see it. First a turn of his own elbow during the lean; up to 2 cm of hers only if that leaves over 8 mm.
+- **The sugar push's compression** loses the seat for 5 to 10 frames (S4.2; also verse 1, verse 2 and the rest of chorus 1): item F. **Corrects 131 and 140's "seated":** `seat_check.py` read S4.2 on the song's frames and one hand pair. A shot on the tape (S4.1 to S4.3) is checked on the dance's frames from here.
+- **The class, D and the clones** are then solved in scratch without another gate. The crowd waits for a table of its five worst whips and a cost.

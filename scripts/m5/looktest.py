@@ -19,7 +19,17 @@ inputs blender/m5_looktest.py renders from the animatic's own scene (renders/m5/
   time) -> renders/m5/looktest/checks/
 - sbs, reel, handsheet: the decision aids (renders/m5/looktest/<shot>_sbs*.mp4, review/m5_looktest_hands.mp4/.jpg)
 Prompts and seeds verbatim in log/prompts/m5_looktest.md.
-Usage: .venv/bin/python -I scripts/m5/looktest.py prep|keys|measure|keysheet|take|check|sbs|reel|handsheet [...]
+
+--round r2 (the second test, on the rig's cupped grip, decisions 107, 118, 140): config/m5_looktest2.json (with the first
+config's class_short and crowd_words), seeds m5_looktest2_*, the Blender inputs of blender/m5_looktest.py --round r2,
+everything into renders/m5/looktest2/ and assets/gen/m5/looktest2/, prompts in log/prompts/m5_looktest2.md. It adds:
+- mid keys (a shot's "mids": name -> song frame): keyed, screened and measured as the first and last, and given to LTX
+  as mid-shot image guides (decisions 107, L2 and L3); "keys"/"take" take them by name;
+- the "r2" prompt: the couple placed, each hand's skin and place, the grip the rig has at that key, the ring, "every
+  dancer fully clothed" in the guardrail line;
+- --arm hands: the joined hands held nearer the render too (the hold map with the hands' region at hands_hold.h);
+- crops: the joined hands at 4x on the same frames, Blender | keys | takes.
+Usage: .venv/bin/python -I scripts/m5/looktest.py prep|keys|measure|keysheet|take|check|sbs|reel|handsheet|crops [...]
 """
 import argparse
 import json
@@ -35,16 +45,26 @@ sys.path.insert(0, str(ROOT / "scripts" / "m4"))
 import m4_look as LK  # noqa: E402
 
 CFG = LK.CFG
+ROUND = sys.argv[sys.argv.index("--round") + 1] if "--round" in sys.argv else ""
 LC = json.loads((ROOT / "config" / "m5_looktest.json").read_text())
+if ROUND:
+    assert ROUND == "r2", ROUND
+    LC = {**{k: LC[k] for k in ("class_short", "crowd_words", "desc_face_px")},
+          **json.loads((ROOT / "config" / "m5_looktest2.json").read_text())}
+    LC["class_short"] = {**LC["class_short"], **LC["class_short_r2"]}
+TEST = "m5_looktest2" if ROUND else "m5_looktest"
 CAMS = json.loads((ROOT / "config" / "m5_cameras.json").read_text())["shots"]
 CCAST = json.loads((ROOT / "config" / "m5_crowd_cast.json").read_text())["dancers"]
 MCAST = json.loads((ROOT / "config" / "m5_cast.json").read_text())["dancers"]
 OUT = ROOT / LC["out"]
 GEN = ROOT / LC["gen_out"]
-KEY_SEEDS, TAKE_SEEDS, PASS_SEEDS = (LK.SEEDS[f"m5_looktest_{k}"] for k in ("keys", "takes", "passes"))
+KEY_SEEDS, TAKE_SEEDS = (LK.SEEDS[f"{TEST}_{k}"] for k in ("keys", "takes"))
+PASS_SEEDS = LK.SEEDS["m5_looktest_passes"] if not ROUND else []
 W, H = CFG["size"]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-LK.PROMPT_LOG = ROOT / "log" / "prompts" / "m5_looktest.md"
+LK.PROMPT_LOG = ROOT / "log" / "prompts" / f"{TEST}.md"
+REVIEW = OUT if ROUND else ROOT / "review"
+UP = "m5lt2" if ROUND else "m5lt"               # (the uploads' names: ComfyUI's input folder, apart per round)
 LK.OUT = OUT
 SET = LK.dial_setting(LC["setting"])
 LH, RH = slice(24, 45), slice(45, 66)
@@ -88,7 +108,14 @@ def shot_frames(sid):
 
 def key_frame(sid, which):
     fr = window(sid)
+    mids = LC["shots"][sid].get("mids") or {}
+    if which in mids:
+        return int(mids[which])
     return fr[0] if which == "first" else fr[-1]
+
+
+def key_names(sid):
+    return ["first", *(LC["shots"][sid].get("mids") or {}), "last"]
 
 
 def timemap(sid):
@@ -208,6 +235,53 @@ def hold_map(sid, f, who_list, h):
     return p
 
 
+def hands_px(sid, f, grow_m=0.0):
+    """The couple's four hands' 21 joints at f, in the frame's pixels (the shot's camera): (who, side) -> [(x, y)]."""
+    T, rows = timemap(sid)
+    M = np.linalg.inv(rows[f][1])
+    fol, lead = LC["shots"][sid]["couple"]
+    kp = joints_at(sid, [fol, lead])
+    k = window(sid).index(f)
+    fx = T["lens"] / T["sensor_width"] * W
+    out = {}
+    for n in (fol, lead):
+        for sd_, sl in (("L", LH), ("R", RH)):
+            p = np.c_[kp[n][k][sl], np.ones(21)] @ M.T
+            out[(n, sd_)] = [(W / 2 + fx * q[0] / -q[2], H / 2 - fx * q[1] / -q[2]) for q in p if q[2] < -0.2]
+    return out
+
+
+def hands_map(sid, f, who_list, h, hh):
+    """The hold map with the joined hands held too (--arm hands): each joined pair's two hands' joints, their hull grown
+    hands_hold.grow_px and feathered, at local denoise hh; None where nothing is joined at f."""
+    import cv2
+    from PIL import Image
+    j = next(x for ff, x in joins(sid) if ff == f)
+    free = f in [key_frame(sid, w) for w in LC["shots"][sid].get("hands_free_keys", [])]     # (each hand by itself)
+    if not j and not free:
+        return None
+    ids, M = people_ids(sid, f)
+    codes = {int(c) for c, v in M["codes"].items() if v["who"] in who_list}
+    base = np.isin(ids, list(codes)).astype(np.uint8) * 255
+    k6 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
+    al = cv2.GaussianBlur(cv2.dilate(base, k6), (0, 0), 4).astype(np.float32) / 255
+    fol, lead = LC["shots"][sid]["couple"]
+    P = hands_px(sid, f)
+    m = np.zeros((H, W), np.uint8)
+    sets = [P[(lead, ls)] + P[(fol, fs)] for ls, fs, _ in j] + ([v for v in P.values() if v] if free else [])
+    for pts in sets:
+        pts = np.array(pts, np.float32)
+        cv2.fillConvexPoly(m, cv2.convexHull(pts).astype(np.int32), 255)
+    g = LC["hands_hold"]["grow_px"]
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * g + 1, 2 * g + 1)))
+    ah = cv2.GaussianBlur(m, (0, 0), LC["hands_hold"]["feather_px"]).astype(np.float32) / 255
+    out = np.minimum(1.0 - al * (1.0 - h), 1.0 - ah * (1.0 - hh))
+    p = sd(sid) / "masks" / f"hands{int(round(hh * 100))}_{f:04d}.png"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray((out * 255 + 0.5).astype(np.uint8)).convert("RGB").save(p)
+    return p
+
+
 def job_prep(a):
     for sid in (a.shot.split(",") if a.shot else LC["shots"]):
         S = LC["shots"][sid]
@@ -221,25 +295,34 @@ def job_prep(a):
         rep = {"window": [fr[0], fr[-1]], "shot_frames": CAMS[sid]["frames"], "keys": {}}
         J = joins(sid)
         rep["joins"] = J
-        for which in ("first", "last"):
+        for which in key_names(sid):
             f = key_frame(sid, which)
             seen = seen_at(sid, f)
             desc, holds = [], []
             for who, v in sorted(seen.items(), key=lambda kv: kv[1]["x"]):
                 if who in (fol, lead) or who.startswith("other:"):
                     continue
-                small = v["r"] < LC["hold"]["r_px"]
-                if small and (v["skin"] == "dark" or mixed(who)):
+                small = v["r"] < S.get("hold_r_px", LC["hold"]["r_px"])
+                if (small and (v["skin"] == "dark" or mixed(who))) or who in S.get("hold_also", []):
                     holds.append(who)
                 if v["face_px"] >= LC["desc_face_px"]:
                     t = describe(who)
                     if t:
                         where = "on the left" if v["x"] < W / 3 else "in the middle" if v["x"] < 2 * W / 3 else "on the right"
                         desc.append((who, f"{where}, {t}"))
+            for who in (S.get("describe_also") or {}).get(which, []):      # (r2: in frame with the head cut by its edge)
+                if who not in [w for w, _ in desc]:
+                    Mk_ = skin_meta(sid)
+                    b = Mk_["frames"][str(f)][next(c for c, v in Mk_["codes"].items() if v["who"] == who)]
+                    x = (max(0.0, b[0]) + min(float(W), b[2])) / 2
+                    desc.append((who, ("on the left, " if x < W / 3 else "in the middle, " if x < 2 * W / 3 else "on the right, ")
+                                 + describe(who)))
             hm = hold_map(sid, f, holds, LC["hold"]["h"]) if holds else None
+            hh = hands_map(sid, f, holds, LC["hold"]["h"], S.get("hands_h", LC["hands_hold"]["h"])) if LC.get("hands_hold") else None
             hw = S.get("hold_words") or S.get(f"hold_words_{which}")
             rep["keys"][which] = {"frame": f, "described": [w for w, _ in desc], "desc": [t for _, t in desc],
                                   "holds": holds, "hold_map": str(hm.relative_to(ROOT)) if hm else None,
+                                  "hands_map": str(hh.relative_to(ROOT)) if hh else None,
                                   "hold_words": hw, "joins": next(j for ff, j in J if ff == f),
                                   "seen": {k: {kk: (round(vv, 1) if isinstance(vv, float) else vv) for kk, vv in v.items()
                                                if kk != "box"} for k, v in seen.items()}}
@@ -256,10 +339,10 @@ def key_prompt(sid, which):
     S = LC["shots"][sid]
     P = prep(sid)["keys"][which]
     v2 = S.get("prompt_version") == "v2"
-    desc = (LC["desc_template_far"] if v2 else LC["desc_template"]).format(list="; ".join(P["desc"])) if P["desc"] else ""
+    desc = (LC["desc_template_far"] if v2 else LC.get("desc_template", "")).format(list="; ".join(P["desc"])) if P["desc"] else ""
     lead = CFG["people"][S["lead_text"]]
     look = CFG["looks"]["2015"][0].upper() + CFG["looks"]["2015"][1:] + "."
-    if S.get("prompt_version") in ("v3", "v4"):
+    if S.get("prompt_version") in ("v3", "v4") or ROUND:
         fol, ld = S["couple"]
         seen = P["seen"]
 
@@ -274,10 +357,18 @@ def key_prompt(sid, which):
             x = (x0 + x1) / 2
             side = "on the left" if x < W / 3 else "in the middle" if x < 2 * W / 3 else "on the right"
             head_in = len(b) >= 7 and 0 <= b[4] < W and 0 <= b[5] - b[6] < H and b[5] + b[6] > 0
+            if ROUND and S.get("prompt_version") != "r2":      # (r2b: a head whose middle is in frame is in it, its top cut or not)
+                head_in = len(b) >= 7 and 0 <= b[4] < W and 0 <= b[5] < H
             return side + ("" if head_in else f", {noun} head out of frame above")
         held = set(P["holds"])
         items = [t_ for w_, t_ in zip(P["described"], P["desc"]) if w_ not in held]
         desc3 = LC["desc_template_v3"].format(list="; ".join(items)) if items else ""
+        if ROUND:
+            p = LC["frames_prompt_r2"].format(
+                lens=S["lens_words"], frame=S.get("frame_words", ""), pos_f=pos(fol, "her"), pos_l=pos(ld, "his"),
+                shoes=CFG["shoes"] if S.get("shoes") else "", lead=lead, hold=P["hold_words"], hands=S["hands_words"],
+                ring=S.get("ring_words", "") if which in S.get("ring_keys", key_names(sid)) else "", desc=desc3, look=look, guardrails=CFG["guardrails"] + " " + LC["guardrails_extra"])
+            return " ".join(p.split()), P
         p = LC["frames_prompt_v3"].format(lens=S["lens_words"], frame=S.get("frame_words_v3", ""), pos_f=pos(fol, "her"),
                                           pos_l=pos(ld, "his"), shoes=CFG["shoes"], lead=lead, hold=P["hold_words"],
                                           desc=desc3, look=look, guardrails=CFG["guardrails"])
@@ -291,16 +382,19 @@ def key_prompt(sid, which):
     return " ".join(p.split()), P
 
 
+ARM = sys.argv[sys.argv.index("--arm") + 1] if "--arm" in sys.argv else ""
+
+
 def key_path(sid, which, seed):
-    v = LC["shots"][sid].get("prompt_version")
+    v = LC["shots"][sid].get("prompt_version", "") + ARM
     return GEN / f"{sid}_{which}{'_' + v if v else ''}_s{seed}.png"
 
 
 def heading():
     LK.PROMPT_LOG.parent.mkdir(parents=True, exist_ok=True)
     if not LK.PROMPT_LOG.exists():
-        LK.PROMPT_LOG.write_text("# M5 look test: prompts and seeds\n\nVerbatim, in the order queued "
-                                 "(scripts/m5/looktest.py; config/m5_looktest.json). Models and settings: "
+        LK.PROMPT_LOG.write_text(f"# M5 look test{', the second round' if ROUND else ''}: prompts and seeds\n\nVerbatim, in the order queued "
+                                 f"(scripts/m5/looktest.py{' --round r2' if ROUND else ''}; config/{TEST}.json). Models and settings: "
                                  "config/m4_look.json `models`; route (b)'s graphs from scripts/m4_look.py.\n")
 
 
@@ -310,9 +404,12 @@ def job_keys(a):
     seeds = [int(x) for x in a.seeds.split(",")] if a.seeds else KEY_SEEDS[:LC["keys_seeds"]]
     for seed in seeds:
         for sid in (a.shot.split(",") if a.shot else LC["shots"]):
-            for which in ("first", "last"):
+            for which in ([w for w in key_names(sid) if not a.which or w in a.which.split(",")]):
                 out = key_path(sid, which, seed)
                 if out.exists():
+                    continue
+                if ARM == "hands" and not prep(sid)["keys"][which]["hands_map"]:
+                    print(f"{out.name}: nothing joined at this key, no hands arm")
                     continue
                 f = key_frame(sid, which)
                 prompt, P = key_prompt(sid, which)
@@ -320,16 +417,18 @@ def job_keys(a):
                     gpu_guard()
                 src = sd(sid) / "final" / f"{f:04d}.png"
                 refs = LK.refs_for(a.dry_run)
-                r0 = LK.up(src, f"m5lt_{sid}_final_{f:04d}.png", a.dry_run)
+                r0 = LK.up(src, f"{UP}_{sid}_final_{f:04d}.png", a.dry_run)
                 mk = None
-                if P["hold_map"]:
-                    mk = LK.up(ROOT / P["hold_map"], f"m5lt_{sid}_hold_{f:04d}.png", a.dry_run)
+                hm = P["hands_map"] if ARM == "hands" else P["hold_map"]
+                if hm:
+                    mk = LK.up(ROOT / hm, f"{UP}_{sid}_hold{ARM}_{f:04d}.png", a.dry_run)
                 g = LK.flux_graph(prompt, seed, W, H, refs=refs, init=r0, denoise=LC["denoise"], mask=mk,
-                                  prefix=f"m5/looktest_{sid}_{which}")
-                LK.take("m5lt_keys", g, out, {"seed": seed, "prompt": prompt, "shot": sid, "frame": f,
+                                  prefix=f"m5/{TEST[3:]}_{sid}_{which}")
+                LK.take(f"{UP}_keys", g, out, {"seed": seed, "prompt": prompt, "shot": sid, "frame": f,
                                               "denoise": LC["denoise"], "init": str(src.relative_to(ROOT)),
                                               "refs": ["follow_ref_s42", "follow_face_s41"],
-                                              "hold": {"who": P["holds"], "h": LC["hold"]["h"], "map": P["hold_map"]},
+                                              "hold": {"who": P["holds"], "h": LC["hold"]["h"], "map": hm,
+                                                       **({"hands_h": LC["shots"][sid].get("hands_h", LC["hands_hold"]["h"])} if ARM == "hands" else {})},
                                               "described": P["described"]}, a.dry_run)
 
 
@@ -363,12 +462,15 @@ def key_file(sid, which, k):
     import re
     if str(k).isdigit():
         return key_path(sid, which, int(k))
-    if re.fullmatch(r"(v\d+_)?s\d+", str(k)):
+    if re.fullmatch(r"([vr]\d+[a-z]*_)?s\d+", str(k)):
         return GEN / f"{sid}_{which}_{k}.png"
     return GEN / f"{k}.png"
 
 
-def take_path(sid, first, last, seed):
+def take_path(sid, first, last, seed, mids=()):
+    if ROUND:
+        m = "-".join(k for _, k in mids)
+        return sd(sid) / f"b_k{first}{'-' + m if m else ''}-{last}_s{seed}.mp4"
     return sd(sid) / f"b_k{first}-{last}_s{seed}.mp4"
 
 
@@ -377,12 +479,19 @@ def job_take(a):
     sid = a.shot
     fr = window(sid)
     kf, kl = key_file(sid, "first", a.first), key_file(sid, "last", a.last)
-    first = LK.up(kf, f"m5lt_{sid}_first_{a.first}.png", a.dry_run)
-    last = LK.up(kl, f"m5lt_{sid}_last_{a.last}.png", a.dry_run)
-    guide = LK.up(sd(sid) / "guides" / "depth.mp4", f"m5lt_{sid}_depth.mp4", a.dry_run)
+    first = LK.up(kf, f"{UP}_{sid}_first_{a.first}.png", a.dry_run)
+    last = LK.up(kl, f"{UP}_{sid}_last_{a.last}.png", a.dry_run)
+    guide = LK.up(sd(sid) / "guides" / "depth.mp4", f"{UP}_{sid}_depth.mp4", a.dry_run)
+    mids = [tuple(x.split("=")) for x in a.mids.split(",") if x]                 # name=key (r2)
+    mid_in = []
+    for m, k in mids:
+        kp = key_file(sid, m, k)
+        mid_in.append((LK.up(kp, f"{UP}_{sid}_{m}_{k}.png", a.dry_run), key_frame(sid, m) - fr[0], LC["mid_strength"]))
     S = LC["shots"][sid]
     prompt = LK.fill(S["video"].replace("{lead}", "{lead1}"), "2015", "lead1",
                      CFG["people"][S["lead_text"]]) + " " + SET["prompt"]
+    if ROUND:
+        prompt += " " + LC["guardrails_extra"]
     prompt = " ".join(prompt.split())
     seeds = [int(x) for x in a.seeds.split(",")] if a.seeds else [a.seed]
     for seed in seeds:
@@ -391,11 +500,13 @@ def job_take(a):
             LK.free()            # (FLUX and LTX don't fit together: the first takes faulted on LTX's load with FLUX resident)
         g = LK.ltx_graph(prompt, seed, len(fr), first=first, first_strength=SET["first_frame"], guide=guide,
                          guide_strength=SET["guide_strength"], mask=None, last=last, last_strength=SET["last_frame"],
-                         fps=CFG["fps"], prefix=f"m5/looktest_{sid}_take")
-        LK.take("m5lt_take", g, take_path(sid, a.first, a.last, seed),
+                         fps=CFG["fps"], prefix=f"m5/{TEST[3:]}_{sid}_take", mids=mid_in)
+        LK.take(f"{UP}_take", g, take_path(sid, a.first, a.last, seed, mids),
                 {"seed": seed, "prompt": prompt, "shot": sid, "frames": len(fr), "window": [fr[0], fr[-1]],
                  "fps": CFG["fps"], "dial": SET, "guide": "depth (union IC-LoRA)",
-                 "keys": [str(kf.relative_to(ROOT)), str(kl.relative_to(ROOT))]}, a.dry_run)
+                 "keys": [str(kf.relative_to(ROOT)), str(kl.relative_to(ROOT))],
+                 **({"mids": [[str(key_file(sid, m, k).relative_to(ROOT)), key_frame(sid, m) - fr[0], LC["mid_strength"]]
+                              for m, k in mids]} if mids else {})}, a.dry_run)
 
 
 # ---------------------------------------------------------------- the checks
@@ -434,7 +545,7 @@ def job_check(a):
     r = CT.skincheck(tp, sd(sid) / "final", sd(sid), window(sid), OUT / "checks" / f"skin_{name}", name)
     print(f"{name}: {r['faces_measured']} faces, dark {r['dark_faces']}; flagged {r['flagged']} {r['flag_why']}")
     HC = hand_setup()
-    HC.TAKES = [(name, sid, tp, f"../m5/looktest/{sid}")]
+    HC.TAKES = [(name, sid, tp, f"../m5/{OUT.name}/{sid}")]
     HC.run(name, force=True, make_sheet=True, quiet=True)
     js = HC.OUT / f"{name}.json"
     if js.exists():
@@ -606,7 +717,7 @@ def job_keysheet(a):
         P = prep(sid)
         HC = hand_setup()
         _, hrows = HC.rig(sid)
-        for which in ("first", "last"):
+        for which in key_names(sid):
             f = key_frame(sid, which)
             K = P["keys"][which]
             tag = a.tag or (LC["shots"][sid].get("prompt_version") or "")
@@ -663,7 +774,7 @@ def job_keysheet(a):
                                              "\n".join(textwrap.wrap(txt, 26)[:6]) + f"\nr {v['r']:.0f} px",
                                              fill=(200, 200, 200), font=font)
                 y += hgt + 18
-            pth = ROOT / "review" / f"m5_looktest_keys_{sid}_{which}{'_' + tag if tag else ''}.jpg"
+            pth = REVIEW / f"{TEST}_keys_{sid}_{which}{'_' + tag if tag else ''}.jpg"
             sheet.save(pth, quality=86)
             print("->", pth.relative_to(ROOT), sheet.size)
 
@@ -685,7 +796,7 @@ def job_sbs(a):
     labels = a.labels.split("|") if a.labels else takes
     import crowd_take as CT
     tfs = [CT.frames_of(sd(sid) / t, len(fr)) for t in takes]
-    tw, th = 640, 352
+    tw, th = (960, 528) if ROUND else (640, 352)
     with tempfile.TemporaryDirectory() as td:
         for k, f in enumerate(sf):
             i = fr.index(f)
@@ -786,9 +897,61 @@ def job_handsheet(a):
     for b in blocks:
         sheet.paste(b, (0, y))
         y += b.height + 10
-    pth = ROOT / "review" / "m5_looktest_hands.jpg"
+    pth = REVIEW / f"{TEST}_hands.jpg"
     sheet.save(pth, quality=88)
     print("->", pth.relative_to(ROOT), sheet.size)
+
+
+def hands_centre(sid, f):
+    """The joined hands' middle at f in the frame's pixels (the rig's joins; with none, his left and her right hand)."""
+    fol, lead = LC["shots"][sid]["couple"]
+    P = hands_px(sid, f)
+    j = next(x for ff, x in joins(sid) if ff == f) or [["L", "R", 0]]
+    pts = [q for ls, fs, _ in j for q in P[(lead, ls)] + P[(fol, fs)]]
+    return np.array(pts).mean(0)
+
+
+def job_crops(a):
+    """The joined hands at 4x (--step for another factor) on the same frames: a row each for Blender (lifted x2), the keys
+    (--keys tags; only at the key frames) and the takes -> <out>/<shot>_hands4x_<tag>.jpg. S["crop_px"]: the box cut."""
+    from PIL import Image, ImageDraw, ImageFont
+    import crowd_take as CT
+    font = ImageFont.truetype(FONT, 22)
+    sid = a.shot
+    fr = window(sid)
+    fs = [int(x) for x in a.frames.split(",")]
+    z = a.step or 4
+    bw, bh = LC["shots"][sid]["crop_px"]
+    takes = [x for x in a.take.split(",") if x]
+    tfs = [CT.frames_of(sd(sid) / t, len(fr)) for t in takes]
+    tags = [x for x in a.keys.split(",") if x]
+    byf = {key_frame(sid, w): w for w in key_names(sid)}
+    rows = ["Blender x2"] + [f"key {t}" for t in tags] + [t.rsplit("_", 1)[-1][:-4] + " take" for t in takes]
+    cw, ch = bw * z, bh * z
+    im = Image.new("RGB", (150 + len(fs) * (cw + 6), 40 + len(rows) * (ch + 6)), (12, 12, 12))
+    d = ImageDraw.Draw(im)
+    for r, lab in enumerate(rows):
+        d.multiline_text((6, 40 + r * (ch + 6) + ch // 2), lab.replace(" ", "\n"), fill=(255, 255, 0), font=font)
+    for j, f in enumerate(fs):
+        c = hands_centre(sid, f)
+        bx = [int(c[0] - bw / 2), int(c[1] - bh / 2)]
+        bx += [bx[0] + bw, bx[1] + bh]
+        jn = next(x for ff, x in joins(sid) if ff == f)
+        x = 150 + j * (cw + 6)
+        d.text((x, 8), f"{sid} {f}  rig: " + (" + ".join(q[0] + q[1] for q in jn) or "no hold"), fill=(255, 255, 0), font=font)
+        ims = [lift(Image.open(sd(sid) / "final" / f"{f:04d}.png").convert("RGB"))]
+        for t in tags:
+            kp = GEN / f"{sid}_{byf[f]}_{t}.png" if f in byf else None
+            ims.append(Image.open(kp).convert("RGB") if kp is not None and kp.exists() else None)
+        ims += [Image.fromarray(t[fr.index(f)]) for t in tfs]
+        for r, q in enumerate(ims):
+            if q is not None:
+                im.paste(cut(q, bx, (cw, ch)), (x, 40 + r * (ch + 6)))
+    out = OUT / f"{sid}_hands{z}x{'_' + a.tag if a.tag else ''}.jpg"
+    if out.exists():
+        raise SystemExit(f"{out} exists: give another --tag")
+    im.save(out, quality=90)
+    print("->", out.relative_to(ROOT), im.size)
 
 
 def job_reel(a):
@@ -818,7 +981,7 @@ def job_reel(a):
             parts += [cv, src]
         lst = Path(td) / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in parts))
-        out = ROOT / "review" / "m5_looktest_hands.mp4"
+        out = REVIEW / f"{TEST}_hands.mp4"
         ffmpeg("-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
                "-r", "30", str(out))
     print("->", out.relative_to(ROOT))
@@ -840,11 +1003,16 @@ def main():
     ap.add_argument("--which", default="")
     ap.add_argument("--who", default="")
     ap.add_argument("--base", default="")
+    ap.add_argument("--round", default="")
+    ap.add_argument("--arm", default="")
+    ap.add_argument("--mids", default="")
+    ap.add_argument("--frames", default="")
+    ap.add_argument("--keys", default="")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     {"prep": job_prep, "keys": job_keys, "measure": job_measure, "take": job_take, "check": job_check,
      "keysheet": job_keysheet, "sbs": job_sbs, "handstrip": job_handstrip, "handsheet": job_handsheet,
-     "reel": job_reel, "pass": job_pass}[a.job](a)
+     "reel": job_reel, "pass": job_pass, "crops": job_crops}[a.job](a)
 
 
 if __name__ == "__main__":

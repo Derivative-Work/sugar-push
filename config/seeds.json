@@ -50,5 +50,8 @@
   "_m5_looktest": "M5 look test (the human's question: do the models draw the hand holds?; scripts/m5/looktest.py, config/m5_looktest.json): m5_looktest_keys: route (b)'s first and last keys of S2.2, S3.2 and S4.2 screened (each seed every key of the three shots); m5_looktest_takes: the LTX-2.3 takes (two or three per shot, the same seeds on every shot); m5_looktest_passes: the crop-arm pass on a big dancer the keys get wrong",
   "m5_looktest_keys": [118, 119, 120, 121],
   "m5_looktest_takes": [122, 123, 124],
-  "m5_looktest_passes": [125, 126]
+  "m5_looktest_passes": [125, 126],
+  "_m5_looktest2": "M5 look test, the second round on the rig's cupped grip (decisions 107, 118, 140; scripts/m5/looktest.py --round r2, config/m5_looktest2.json): m5_looktest2_keys: route (b)'s first, mid and last keys of S4.2 and S3.2 (each seed every key of both shots; the hands arm on the same seeds, so only the hold map moves); m5_looktest2_takes: the LTX-2.3 takes (the same three on both shots)",
+  "m5_looktest2_keys": [127, 128, 129, 130],
+  "m5_looktest2_takes": [131, 132, 133]
 }

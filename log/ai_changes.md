@@ -443,3 +443,9 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
   - drew lead_E11b (122) and lead_E13b (123, 124) lighter;
   - drew a dancer in a skin-toned top that reads bare-chested (122);
   - left a dark object on the floor that slides with the camera (122, 124).
+
+## 30. 2026-12-01 — M5: the second look test, S4.2 and S3.2 (production log 128)
+
+- **FLUX.2 [dev], the keys:** clasps in place of the cup (S3.2's plain keys, S4.2's last on 128); a signet ring on her hand where it was named on his; hands drawn where none is in frame; lead3 as an East Asian man (127 and 129), and in lead6's T-shirt with a dark arm (S4.2, 127); follow4 as an older white woman (1207, 130); follow6 white-haired.
+- **LTX-2.3, S4.2:** lead4 (a dark-skinned woman who leads) as a light-skinned young man (131) and a bearded man (132); follow5 in pink shorts (131, 132) or a skin-coloured top that reads undressed (133); a man in blue light in a dark gap (131); a dark-skinned woman of 40 as a fair-haired figure in a smock who could read as a girl (132: failed on the doubt).
+- **LTX-2.3, S3.2:** follow_E08a, lead_E08a, lead_E09a and lead5 drawn light on all three seeds, follow4 light at 1263 (131, 133), follow5 as an older white man at 1207; her back turned at 1239 to 1261 (132, 133) and her face missing at the turn's end (131, 133); fingers fused in the raise; a white patch on her wrist and dark red between the hands (133: the wound rule).

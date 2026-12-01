@@ -1,0 +1,167 @@
+{
+ "_doc": "M5 look test, the second round (decisions 107, 108, 112, 118, 140): route (b) on S4.2 and S3.2 again, now that the rig's grip is fixed (rig pin 61ff588); the first round's scripts with --round r2 (scripts/m5/looktest.py, blender/m5_looktest.py). class_short, crowd_words and desc_face_px are read from config/m5_looktest.json (unchanged). Seeds by name from config/seeds.json m5_looktest2_keys, m5_looktest2_takes. Every prompt and seed verbatim in log/prompts/m5_looktest2.md",
+ "out": "renders/m5/looktest2",
+ "gen_out": "assets/gen/m5/looktest2",
+ "setting": "2015",
+ "_setting": "config/m4_look.json dial: the 2015 setting (guide 1.0, both keys at 1.0, no attention mask), its prompt line appended to the video prompt",
+ "denoise": 0.6,
+ "keys_seeds": 2,
+ "_keys_seeds": "the plain arm runs on the first two seeds, then looked at; at most four images per key in all (the brief of this round)",
+ "mid_strength": 1.0,
+ "_mid_strength": "the mid keys' LTXVAddGuide strength (the turn test's T3, decisions 41, gave its mid-turn keys 1.0 as the first and last)",
+ "hold": {
+  "_what": "question 19 (a), decisions 94: a dark-skinned or mixed-role dancer whose head is under r_px in radius at a key is held near the render there (skin_b.hold_map's mechanism: their whole-person ID region grown 6 px and feathered 4 px, at this local denoise factor)",
+  "r_px": 40,
+  "h": 0.4
+ },
+ "hands_hold": {
+  "_what": "--arm hands: the joined hands held nearer the render too, at local denoise h (the hold map's mechanism: the hull of each joined pair's two hands' 21 joints, projected, grown and feathered)",
+  "h": 0.5,
+  "grow_px": 12,
+  "feather_px": 6
+ },
+ "frames_prompt_r2": "Photograph of a West Coast Swing class in a real, faded old ballroom, taken on {lens}: real skin with pores and fine lines, real hair, real fabric with creases, photographic depth of field and light, nothing computer-generated. {frame} In front, {pos_f}, the dancing woman with long straight dark-brown hair in the navy long-sleeved shirt and blue jeans, a white woman, is the woman in images 1 and 2: her face, hair and build. {shoes} In front, {pos_l}, her partner: {lead}, a white man with light skin. {hold} {hands} {ring} {desc} {look} {guardrails}",
+ "_frames_prompt_r2": "frames_prompt_v3 of the first round with the hands' words (the grip the rig has at that key, each hand's place and skin: decisions 107, 118) and the ring; the shoes' sentence left out where no foot is in frame (both shots)",
+ "guardrails_extra": "Every dancer fully clothed.",
+ "_guardrails_extra": "decisions 107 (L7): at the end of the guardrail line of the keys' prompts and of the video prompts",
+ "desc_template_v3": "Behind the couple, further back, the other dancers, each the same person in every frame with their own skin tone: {list}. Dark skin stays dark brown, with its own natural highlights; nobody's skin is lightened or darkened.",
+ "shots": {
+  "S4.2": {
+   "couple": [
+    "follow3",
+    "lead2"
+   ],
+   "lead_text": "lead2",
+   "lens_words": "a 100 mm lens",
+   "span": "chorus1",
+   "prompt_version": "r2b",
+   "frame_words": "A close shot at waist height of the dancing couple's joined hands, their heads out of frame above.",
+   "hold_words": "Their hands are joined: her right hand in his left hand, nearer the camera, and her left hand in his right hand just behind. His hand held sideways like holding a cup, thumb on top; her fingers resting inside it; not a handshake, not gripping.",
+   "hands_words": "Her hands, coming from the left out of navy cuffs, are a white woman's hands, light-skinned; his hands, coming from the right out of dark grey sleeves, are a white man's hands, light-skinned, the same light tone as hers.",
+   "video": "A close shot in profile at waist height of a West Coast Swing couple's joined hands in a faded old ballroom, in slow motion: her right hand in his left hand, nearer the camera, and her left hand in his right hand just behind. His hand held sideways like holding a cup, thumb on top; her fingers resting inside it; not a handshake, not gripping. The hands keep this same light hold from start to end: she compresses softly toward him and the joined hands draw a little closer, then begin to ease apart as he starts to send her back. {follow}. Her partner is {lead}. Her hands are a white woman's and his are a white man's, the same light skin tone. The camera holds steady on the hands, tracking slowly; the couples dancing behind them are soft and out of focus. {look} Photographic, natural skin, slow and smooth.",
+   "hold_r_px": 65,
+   "crop_px": [
+    300,
+    260
+   ],
+   "describe_also": {
+    "first": [
+     "lead3"
+    ],
+    "last": [
+     "lead3"
+    ],
+    "m1548": [
+     "lead3"
+    ]
+   },
+   "_describe_also": "r2 (seeds 127, 128): lead3, undescribed (his face is cut by the frame's top), was drawn at 127's first key in lead6's lilac T-shirt with a dark-skinned arm; r2b describes him too, as the first round's v4 did in S3.2",
+   "mids": {
+    "m1548": 1548
+   },
+   "_mids": "added after takes 131 and 132: lead4 (a woman who leads) first shows her face between the keys, 1524-1572 (decisions 107 L2); LTX drew a woman in pink there"
+  },
+  "S3.2": {
+   "couple": [
+    "follow3",
+    "lead2"
+   ],
+   "lead_text": "lead2",
+   "lens_words": "a 70 mm lens",
+   "span": "rotation1",
+   "prompt_version": "r2c",
+   "mids": {
+    "m1179": 1179,
+    "m1195": 1195,
+    "m1207": 1207,
+    "m1215": 1215,
+    "m1219": 1219,
+    "m1243": 1243,
+    "m1275": 1275
+   },
+   "_mids": "1195: both hands joined low, the rig's cup (his right and her left nearest the camera); 1219: the tuck's raise, the palms meeting; 1179, 1243, 1275: where the flagged dancers' faces first show between the first and last keys (decisions 107 L2, L3; the skin render: follow_E08a 1167-1187 and 1263-1291, follow_E07a and lead_E09a 1243, lead_E08a 1255-1279); each on a multiple of 8 from the first frame and on an ID-render frame. 1207 (the one-hand low hold, his left and her right) and 1215 (the palms meeting into the tuck) added after take 131, which keeps the cup where it's keyed (1179-1195) and loses the hold from 1200 to 1223, where it isn't; 1219's, 1243's and 1275's keys were drawn on all four seeds and not used where marked in eye",
+   "hold_words_first": "Their hands are not joined yet: her hands are free; he reaches toward her.",
+   "hold_words_m1195": "Their hands are joined: her left hand in his right hand, nearer the camera, and her right hand in his left hand just behind. His hand held sideways like holding a cup, thumb on top; her fingers resting inside it; not a handshake, not gripping.",
+   "hold_words_m1219": "His left hand and her right hand are rising between them into her tuck turn: their palms meet flat, no interlacing, nobody grips; their other hands are free.",
+   "hold_words_last": "His left hand and her right hand come down between them, their palms meeting flat, no interlacing, nobody grips; their other hands are free.",
+   "hands_words": "Her hands, out of navy cuffs, are a white woman's hands, light-skinned; his hands, out of dark grey sleeves, are a white man's hands, light-skinned, the same light tone as hers.",
+   "ring_words": "He wears a plain gold signet ring on the little finger of his right hand; the signet ring is on his hand, not on hers.",
+   "_ring_words": "the brief's motif (S3.2 'The same signet ring', every lead wears it; decisions 107). Neither the brief nor the rig says which hand: his right is nearest the camera in the two-hand hold (an open question); her own thin ring (S2.1) is not named",
+   "video": "A close shot in profile at waist height of a West Coast Swing couple's hands in a faded old ballroom. She arrives in front of her new partner; he offers both hands and her fingers drop into them from above. His hand held sideways like holding a cup, thumb on top; her fingers resting inside it; not a handshake, not gripping. Then he lets her left hand go, and his left hand and her right hand rise together for her tuck turn: their palms meet flat above her head, no interlacing, nobody grips, as she turns once under them; then the hands come down between them. {follow}. Her partner is {lead}. He wears a plain gold signet ring on the little finger of his right hand; the signet ring is on his hand, not on hers. Her hands are a white woman's and his are a white man's, the same light skin tone. The camera tracks the hands smoothly; the dancers behind are soft and out of focus. {look} Photographic, natural skin.",
+   "hold_r_px": 56,
+   "crop_px": [
+    240,
+    180
+   ],
+   "hold_words_m1179": "Their hands are about to join: he offers both hands low, each held sideways like holding a cup, thumb on top, and her fingers are just above them, about to drop in.",
+   "hold_words_m1243": "His left hand and her right hand are raised out of frame above, their palms meeting flat above her head, no interlacing, nobody grips; their other hands are free.",
+   "hold_words_m1275": "His left hand and her right hand are raised out of frame above, their palms meeting flat above her head, no interlacing, nobody grips; their other hands are free. She is turning under them, seen from behind.",
+   "hands_h": 0.65,
+   "hands_free_keys": [
+    "m1179"
+   ],
+   "_hands_h": "r2 plain (seed 127) drew a clasp at 1195 and a hooked clasp at 1219: the hands here are smaller than S4.2's (about 130 px wide against 200); the hands arm holds them at 0.65 (S4.2's 0.5 kept the render's hands almost as they are, waxy); at 1179 each hand by itself (they aren't joined yet)",
+   "_prompt_version": "r2 (seeds 127, 128): his head said to be out of frame though only its top is cut, lead3 without his skin. r2b (the hands arm): his head in frame, lead3 light-skinned. r2c (the hands arm, seed 130): lead3 held near the render as question 19's dancers are (hold_also), so not described: 129 drew him as an older East Asian man at 1195",
+   "hold_also": [
+    "lead3"
+   ],
+   "hold_words_m1207": "Her right hand is in his left hand: his hand held sideways like holding a cup, thumb on top; her fingers resting inside it; not a handshake, not gripping. Their other hands have let go.",
+   "hold_words_m1215": "His left hand and her right hand meet between them on the way up into her tuck turn: their palms meet flat, no interlacing, nobody grips; their other hands are free.",
+   "ring_keys": [
+    "first",
+    "m1179",
+    "m1195",
+    "m1219",
+    "m1243",
+    "m1275",
+    "last"
+   ],
+   "_ring_keys": "the ring's sentence is left out of 1207's and 1215's prompts: naming it put rings on her hands (six of the sixteen keys looked at) and drew a hand into frame at the first key, where no hand is (seeds 128-130); his right hand is nearly out of frame at 1207 and 1215"
+  }
+ },
+ "_hold_r_px": "this round's reach for question 19's hold, per shot (hold_r_px): 65 px in S4.2 (lead4 and lead5, out of focus behind) and 56 px in S3.2 (the crowd's follow_E08a, follow_E07a and lead4; not follow4, lead3, who are big enough to describe) rather than 40: the first round's follow_E08a (41 px, log 95) was drawn light on every take and lead4 as a blur or a man",
+ "class_short_r2": {
+  "_why": "lead3, described without his skin, was drawn as an East Asian man at S3.2's r2 keys (seed 127: 1179, 1195, 1219)",
+  "lead3": "a slim white man in his fifties with light skin and short dark curly hair, in a black suit, a white shirt and a dark tie"
+ },
+ "eye": {
+  "_how": "each key by eye, full frame at 960 or 656 px wide beside Blender's and the joined hands cut out at 3-5x (4x on the sheets renders/m5/looktest2/<shot>_hands4x_sheet.jpg); who grips, which fingers rest where, the ring, the couple, every described or held dancer; the check at the key (keys_measure.json)",
+  "S4.2": {
+   "first_r2_s127": "the grip held and the most photographic hands: his hand sideways, thumb on top, her fingers dropping in from above; lead3 (undescribed) drawn with a dark-skinned arm in lead6's lilac T-shirt: fails",
+   "last_r2_s127": "the near pair as the grip (his thumb on top, her fingers down into it), his far hand an extra half-open hand below with its fingers up; his hand pinker than hers; lead3 ok",
+   "first_r2_s128": "nearly the grip (his thumb on top, her fingertips over his rim) but her wrist lies flat along his, her hand broad and ruddy as his; lead3, follow4 ok",
+   "last_r2_s128": "a clasp: his thumb closed over the back of her hand, her hand inside his fist, a second arm above them: fails on the grip",
+   "first_r2bhands_s128": "the rig's grip exactly, waxy (the render's hands almost unchanged); follow4 a Black woman in a mauve gown (Blender: mauve top and trousers); lead3 in his black suit; lead4 a blur in green: taken",
+   "last_r2bhands_s128": "the rig's grip exactly, waxy; follow4, lead4 (from behind, dark), lead3 ok; a white-haired woman drawn for follow6 (cast East Asian, black hair in Blender): taken",
+   "first_r2bhands_s129": "the grip held; a light-skinned East Asian face and a pink-topped second woman drawn beside follow4: not taken",
+   "last_r2bhands_s129": "the grip held; a pale clasped pair of hands floats above her wrist: not taken",
+   "m1548_r2bhands_s128": "the grip as Blender has it at 1548 (her fingers lifted off); lead3's suit, shirt and tie drawn under lead4's head (reads as a Black man in a suit); follow5 turned to face the camera: not taken",
+   "m1548_r2bhands_s129": "as above for the hands; lead4 dark in green; lead3 and follow5 not drawn at all: taken as the only one that doesn't recast lead4"
+  },
+  "S3.2": {
+   "r2 s127 and s128 (plain, all seven keys each)": "the grip lost: 1195 a tangle of clasped hands (127: the ring on her hand) or a third hand behind (128); 1219 a hooked clasp (127), two hands apart with the ring on hers (128); last a hooked clasp (127), two fists interlaced with a watch (128); 127's 1275 and 128's 1163 draw a hand where none is; lead3 drawn as an East Asian man (127): all fail",
+   "r2b hands s129": "1179, 1195, 1219 and last: the rig's grip and palms as they are; lead3 drawn as an East Asian man (1179, 1219, 1243) and an older East Asian person (1195); a ring on her hand at 1219, 1243, 1275 and last; last: his sleeve sheer, a second grey-sleeved arm at her waist; Lead 2 about 30 at 1195 and about 55 at 1275",
+   "r2c hands s130": "lead3 held near the render too: white, as Blender's, at every key; 1179 and 1195: the grip, taken; 1219: the palms right but a third hand at her elbow; 1243: her face washed out; 1275: her arm drawn bare above the sleeve with a second clasped hand (the raised hold named out of frame); last: the palms as the rig, two rings on her hand, taken",
+   "first": "r2b s129: his black suit and part of a hand with a ring at the bottom edge; r2b s130: a ringed hand raised at his chest; r2c s130: a small dark-cuffed fist with a ring at his sleeve, taken as the one that agrees with 130's other keys",
+   "m1207 r2c hands s130": "the one-hand grip right; follow4 drawn as an older white woman: not taken",
+   "m1207 r2c hands s129": "the one-hand grip right, but her hand joins no sleeve and dark fingers show below his hand; follow4 held: used in take 133 only",
+   "m1215 r2c hands s130": "the palms flat, her hand spread on his, as Blender's; the couple, lead3 and follow4 held: taken",
+   "m1215 r2c hands s129": "the same palms; lead_E11a +3.06 stops: not taken"
+  }
+ },
+ "pick": {
+  "S4.2": {
+   "keys": "first and last r2bhands_s128; m1548 r2bhands_s129 in take 133",
+   "best_take": "b_kr2bhands_s128-r2bhands_s129-r2bhands_s128_s133.mp4"
+  },
+  "S3.2": {
+   "keys": "first r2c_s130, m1179 and m1195 r2chands_s130, last r2chands_s130; m1215 r2chands_s130 in takes 132 and 133; m1207 r2chands_s129 in take 133",
+   "best_take": "b_kr2c_s130-r2chands_s130-r2chands_s130-r2chands_s130-r2chands_s130_s132.mp4"
+  }
+ },
+ "take_eye": {
+  "_how": "the hands every 4th frame (renders/m5/looktest2/eye/) and at 4x on the sheets; full frames every 8-16 frames; each flagged dancer cut out beside Blender lifted x2; the crowd at about 1.5-2x on a few frames",
+  "S4.2": "see log/drafts/m5_looktest2.md",
+  "S3.2": "see log/drafts/m5_looktest2.md"
+ }
+}
