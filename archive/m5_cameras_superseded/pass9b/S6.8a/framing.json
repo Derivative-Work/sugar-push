@@ -1,0 +1,310 @@
+{
+ "shot": "S6.8a",
+ "variant": null,
+ "year": "2025",
+ "frames": [
+  3842,
+  3942
+ ],
+ "ltx_window": [
+  3842,
+  3946
+ ],
+ "n_frames": 105,
+ "lens_mm": 66.0,
+ "camera_first": [
+  0.886,
+  -1.244,
+  1.7
+ ],
+ "camera_last": [
+  1.364,
+  -1.159,
+  1.7
+ ],
+ "camera_path_m": 0.98,
+ "main_couple": [
+  "follow3",
+  "lead1"
+ ],
+ "hidden": [
+  "follow4",
+  "follow5",
+  "lead2",
+  "lead3"
+ ],
+ "keys": {
+  "first": {
+   "frame": 3842,
+   "rig_frame": 3842.0,
+   "people": {
+    "follow2": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      -33.0,
+      291.8
+     ],
+     "r": 51.3,
+     "face_deg": 171.7,
+     "dist": 6.19,
+     "vis_frac": 0.67
+    },
+    "follow3": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      597.4,
+      354.7
+     ],
+     "r": 80.6,
+     "face_deg": 69.8,
+     "dist": 3.79,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "part",
+     "facing": "front",
+     "px": [
+      170.5,
+      232.0
+     ],
+     "r": 50.6,
+     "face_deg": 14.5,
+     "dist": 6.16,
+     "vis_frac": 0.01
+    },
+    "lead1": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      175.8,
+      206.5
+     ],
+     "r": 86.7,
+     "face_deg": 99.7,
+     "dist": 3.59,
+     "vis_frac": 1.0
+    }
+   }
+  },
+  "mid": {
+   "frame": 3892,
+   "rig_frame": 3892.0,
+   "people": {
+    "follow2": {
+     "view": "head",
+     "facing": "front",
+     "px": [
+      151.1,
+      286.2
+     ],
+     "r": 49.1,
+     "face_deg": 14.9,
+     "dist": 6.35,
+     "vis_frac": 0.67
+    },
+    "follow3": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      660.2,
+      350.8
+     ],
+     "r": 79.6,
+     "face_deg": 68.0,
+     "dist": 3.83,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      -37.8,
+      236.2
+     ],
+     "r": 52.7,
+     "face_deg": 155.6,
+     "dist": 6.03,
+     "vis_frac": 0.3
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      -28.0,
+      202.3
+     ],
+     "r": 89.3,
+     "face_deg": 95.6,
+     "dist": 3.56,
+     "vis_frac": 1.0
+    }
+   }
+  },
+  "last": {
+   "frame": 3946,
+   "rig_frame": 3946.0,
+   "people": {
+    "follow2": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      652.7,
+      282.4
+     ],
+     "r": 46.7,
+     "face_deg": 68.8,
+     "dist": 6.54,
+     "vis_frac": 0.61
+    },
+    "follow3": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      516.5,
+      356.0
+     ],
+     "r": 80.3,
+     "face_deg": 62.3,
+     "dist": 3.81,
+     "vis_frac": 0.92
+    },
+    "lead0": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      245.6,
+      235.1
+     ],
+     "r": 49.9,
+     "face_deg": 101.1,
+     "dist": 6.21,
+     "vis_frac": 0.85
+    },
+    "lead1": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      408.6,
+      232.3
+     ],
+     "r": 75.3,
+     "face_deg": 47.2,
+     "dist": 4.08,
+     "vis_frac": 0.51
+    }
+   }
+  }
+ },
+ "checks": {
+  "1_follow": {
+   "mode": "face",
+   "share": 1.0,
+   "keys": [
+    "head/three-quarter/81px",
+    "head/three-quarter/80px"
+   ],
+   "pass": true,
+   "keys_face_deg": [
+    69.8,
+    62.3
+   ],
+   "hidden": false
+  },
+  "2_dark": {
+   "share": 1.0,
+   "keys": [
+    [
+     "follow2",
+     "lead1"
+    ],
+    [
+     "follow2",
+     "lead1"
+    ]
+   ],
+   "pass": true,
+   "hidden_dark": [
+    "follow4"
+   ]
+  },
+  "3_behind": {
+   "pass": false,
+   "behind": [
+    "follow2@first (172 deg, 51 px)"
+   ],
+   "behind_small": [],
+   "above": []
+  },
+  "4_q19": {
+   "rows": [
+    {
+     "who": "follow2",
+     "dark": true,
+     "mixed": false,
+     "r_1280": 46.7,
+     "r_1920": 70.1,
+     "keys": {
+      "first": 51.3,
+      "last": 46.7
+     },
+     "min_in_shot": 46.9,
+     "flag": false
+    },
+    {
+     "who": "lead1",
+     "dark": true,
+     "mixed": false,
+     "r_1280": 75.3,
+     "r_1920": 112.9,
+     "keys": {
+      "first": 86.7,
+      "last": 75.3
+     },
+     "min_in_shot": 76.6,
+     "flag": false
+    }
+   ],
+   "flagged": []
+  },
+  "5_crew": {
+   "min_m": 2.35,
+   "who": "follow_E07a",
+   "pass": true,
+   "hidden_within_2m": [
+    "follow4 0.72 m",
+    "follow5 0.96 m",
+    "lead2 1.14 m",
+    "lead3 1.06 m"
+   ]
+  },
+  "6_cut": {
+   "beat": 192.0,
+   "count8": 1,
+   "lands": "one",
+   "item": "the phrase's 1"
+  },
+  "7_needs": [
+   {
+    "check": "push",
+    "what": "the sugar push from behind the lead",
+    "plan": "covered",
+    "measure": "the couple in view 100%",
+    "ok": true
+   }
+  ],
+  "landmarks": {},
+  "landmarks_pass": true,
+  "banned_figs": [],
+  "hands": {
+   "max_px": 121.6,
+   "couples_12px": [
+    "lead0+follow2",
+    "lead1+follow3"
+   ]
+  },
+  "required": {},
+  "required_pass": true
+ }
+}

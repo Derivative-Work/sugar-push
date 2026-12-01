@@ -1,0 +1,871 @@
+{
+ "S6.8a": {
+  "status": "computed",
+  "beats": [
+   192.0,
+   197.0
+  ],
+  "t": [
+   128.076,
+   131.43
+  ],
+  "beats_cued": [
+   192.0,
+   197.0
+  ],
+  "frames": [
+   3842,
+   3942
+  ],
+  "ltx_window": [
+   3842,
+   3946
+  ],
+  "year": "2025",
+  "couples_plan": 10,
+  "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
+  "picture": "The sugar push from behind the lead: her face over his shoulder, a different shoulder each push",
+  "overlay": "\u2014",
+  "undercurrent": null,
+  "subject": "her face over his shoulder",
+  "framing": "medium",
+  "lens_mm": 66.0,
+  "height_m": 1.7,
+  "distance_m": 3.87,
+  "side": "behind Partner 3",
+  "move": "track",
+  "why": "from behind his right shoulder onto her face (the cut list's picture); see rule 3",
+  "camera": {
+   "kind": "facing",
+   "person": "follow3",
+   "phi": -68,
+   "dist": 3.8500000000000005,
+   "height": 1.7,
+   "aim": "head",
+   "aim_dz": 0.0,
+   "lens": 66.0,
+   "move": "track",
+   "smooth_s": 1.0,
+   "framing": "medium",
+   "follow": "face",
+   "face_beat": 193.5,
+   "subject": "her face over his shoulder",
+   "side": "behind Partner 3",
+   "hide": "auto",
+   "phi_searched": -68,
+   "spec_phi_dist_lens": [
+    12,
+    3.5,
+    60
+   ]
+  },
+  "must_show": [],
+  "main_couple": [
+   "follow3",
+   "lead1"
+  ],
+  "path": "renders/m5/cameras/S6.8a/camera.npz",
+  "hidden": [
+   "follow4",
+   "follow5",
+   "lead2",
+   "lead3"
+  ],
+  "camera_first": [
+   0.886,
+   -1.244,
+   1.7
+  ],
+  "camera_last": [
+   1.364,
+   -1.159,
+   1.7
+  ],
+  "checks": {
+   "1_follow": {
+    "mode": "face",
+    "share": 1.0,
+    "keys": [
+     "head/three-quarter/81px",
+     "head/three-quarter/80px"
+    ],
+    "pass": true,
+    "keys_face_deg": [
+     69.8,
+     62.3
+    ],
+    "hidden": false
+   },
+   "2_dark": {
+    "share": 1.0,
+    "keys": [
+     [
+      "follow2",
+      "lead1"
+     ],
+     [
+      "follow2",
+      "lead1"
+     ]
+    ],
+    "pass": true,
+    "hidden_dark": [
+     "follow4"
+    ]
+   },
+   "3_behind": {
+    "pass": false,
+    "behind": [
+     "follow2@first (172 deg, 51 px)"
+    ],
+    "behind_small": [],
+    "above": []
+   },
+   "4_q19": {
+    "rows": [
+     {
+      "who": "follow2",
+      "dark": true,
+      "mixed": false,
+      "r_1280": 46.7,
+      "r_1920": 70.1,
+      "keys": {
+       "first": 51.3,
+       "last": 46.7
+      },
+      "min_in_shot": 46.9,
+      "flag": false
+     },
+     {
+      "who": "lead1",
+      "dark": true,
+      "mixed": false,
+      "r_1280": 75.3,
+      "r_1920": 112.9,
+      "keys": {
+       "first": 86.7,
+       "last": 75.3
+      },
+      "min_in_shot": 76.6,
+      "flag": false
+     }
+    ],
+    "flagged": []
+   },
+   "5_crew": {
+    "min_m": 2.35,
+    "who": "follow_E07a",
+    "pass": true,
+    "hidden_within_2m": [
+     "follow4 0.72 m",
+     "follow5 0.96 m",
+     "lead2 1.14 m",
+     "lead3 1.06 m"
+    ]
+   },
+   "6_cut": {
+    "beat": 192.0,
+    "count8": 1,
+    "lands": "one",
+    "item": "the phrase's 1"
+   },
+   "7_needs": [
+    {
+     "check": "push",
+     "what": "the sugar push from behind the lead",
+     "plan": "covered",
+     "measure": "the couple in view 100%",
+     "ok": true
+    }
+   ],
+   "landmarks": {},
+   "landmarks_pass": true,
+   "banned_figs": [],
+   "hands": {
+    "max_px": 121.6,
+    "couples_12px": [
+     "lead0+follow2",
+     "lead1+follow3"
+    ]
+   },
+   "required": {},
+   "required_pass": true
+  },
+  "q19_variants": null,
+  "repair": null,
+  "repair_tried": null,
+  "camera_real": false,
+  "crowd_in_view_keys": [],
+  "class_covered_by_crowd": [],
+  "crowd_seen_40px": {},
+  "crowd_cleared_for_crew": null
+ },
+ "S6.9": {
+  "status": "computed",
+  "beats": [
+   197.0,
+   200.0
+  ],
+  "t": [
+   131.43,
+   133.445
+  ],
+  "beats_cued": [
+   197.0,
+   200.0
+  ],
+  "frames": [
+   3943,
+   4002
+  ],
+  "ltx_window": [
+   3943,
+   4007
+  ],
+  "year": "2025",
+  "couples_plan": 10,
+  "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
+  "picture": "A lead's lips at her ear",
+  "overlay": "\u2014",
+  "undercurrent": "A door left ajar: shelves of labeled tapes, for one beat",
+  "subject": "Partner 3's lips at her ear, his face out of frame",
+  "framing": "close",
+  "lens_mm": 99.3,
+  "height_m": 3.2,
+  "distance_m": 3.44,
+  "side": "static, 3.2 m high (candidate A)",
+  "move": "static",
+  "why": "decisions 120, human interventions 44: candidate A of scratch/m5_whisper_candidates (scripts/m5/whisper_candidates.py; log/drafts/m5_cameras8.md)",
+  "camera": {
+   "kind": "fixed",
+   "loc": [
+    2.941,
+    -6.128,
+    3.205
+   ],
+   "target": [
+    0.224,
+    -4.919,
+    1.557
+   ],
+   "lens": 99.3,
+   "move": "static",
+   "framing": "close",
+   "follow": "face",
+   "hide": "auto_class",
+   "hide_also": [],
+   "subject": "Partner 3's lips at her ear, his face out of frame",
+   "side": "static, 3.2 m high (candidate A)",
+   "req": {},
+   "provisional": null,
+   "cleared_crowd": []
+  },
+  "must_show": [
+   "backroom_door",
+   "tapes"
+  ],
+  "main_couple": [
+   "follow3",
+   "lead1"
+  ],
+  "path": "renders/m5/cameras/S6.9/camera.npz",
+  "hidden": [],
+  "camera_first": [
+   2.941,
+   -6.128,
+   3.205
+  ],
+  "camera_last": [
+   2.941,
+   -6.128,
+   3.205
+  ],
+  "checks": {
+   "1_follow": {
+    "mode": "face",
+    "share": 0.45,
+    "keys": [
+     "head/three-quarter/125px",
+     "head/behind/126px"
+    ],
+    "pass": false,
+    "keys_face_deg": [
+     62.5,
+     128.4
+    ],
+    "hidden": false
+   },
+   "2_dark": {
+    "share": 1.0,
+    "keys": [
+     [
+      "follow_W05a",
+      "lead1"
+     ],
+     [
+      "lead1"
+     ]
+    ],
+    "pass": true,
+    "hidden_dark": []
+   },
+   "3_behind": {
+    "pass": false,
+    "behind": [
+     "lead1@first (158 deg, 135 px)",
+     "follow_W05a@first (147 deg, 64 px)"
+    ],
+    "behind_small": [],
+    "above": []
+   },
+   "4_q19": {
+    "rows": [
+     {
+      "who": "follow_W05a",
+      "dark": true,
+      "mixed": true,
+      "r_1280": 63.5,
+      "r_1920": 95.2,
+      "keys": {
+       "first": 63.5
+      },
+      "min_in_shot": 63.5,
+      "flag": false
+     },
+     {
+      "who": "lead1",
+      "dark": true,
+      "mixed": false,
+      "r_1280": 135.1,
+      "r_1920": 202.6,
+      "keys": {
+       "first": 135.3,
+       "last": 135.1
+      },
+      "min_in_shot": 132.1,
+      "flag": false
+     }
+    ],
+    "flagged": []
+   },
+   "5_crew": {
+    "min_m": 2.53,
+    "who": "follow3",
+    "pass": true,
+    "hidden_within_2m": []
+   },
+   "6_cut": {
+    "beat": 197.0,
+    "count8": 6,
+    "lands": "off",
+    "item": "WHIP 195: beat 2.00 in"
+   },
+   "7_needs": [
+    {
+     "check": "ear",
+     "what": "a lead's lips at her ear",
+     "plan": "covered",
+     "measure": "her face in view 100%, his eyes in frame 100%",
+     "ok": false
+    },
+    {
+     "check": "partner",
+     "what": "Partner 3",
+     "plan": "covered",
+     "measure": "lead1 in view 100%",
+     "ok": true
+    }
+   ],
+   "landmarks": {
+    "backroom_door": "out",
+    "tapes": "out"
+   },
+   "landmarks_pass": false,
+   "banned_figs": [],
+   "hands": {
+    "max_px": 177.9,
+    "couples_12px": [
+     "lead1+follow3"
+    ]
+   },
+   "required": {},
+   "required_pass": true
+  },
+  "q19_variants": null,
+  "repair": null,
+  "repair_tried": null,
+  "camera_real": false,
+  "crowd_in_view_keys": [
+   "follow_W05a"
+  ],
+  "class_covered_by_crowd": [],
+  "crowd_seen_40px": {
+   "follow_W05a": {
+    "frames": [
+     3943,
+     4001
+    ],
+    "samples": 31,
+    "max_r": 64.7,
+    "dark": true,
+    "slot": "W05a"
+   }
+  },
+  "crowd_cleared_for_crew": []
+ },
+ "S4.7": {
+  "status": "computed",
+  "beats": [
+   101.0,
+   104.0
+  ],
+  "t": [
+   67.204,
+   69.211
+  ],
+  "beats_cued": [
+   101.0,
+   104.0
+  ],
+  "frames": [
+   2016,
+   2075
+  ],
+  "ltx_window": [
+   2016,
+   2080
+  ],
+  "year": "2015",
+  "couples_plan": 64,
+  "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
+  "picture": "Lead 2's lips at her ear, his face out of frame",
+  "overlay": "\u2014",
+  "undercurrent": "The camera's red light blinks twice",
+  "subject": "Lead 2's lips at her ear, his face out of frame",
+  "framing": "close",
+  "lens_mm": 97.4,
+  "height_m": 4.36,
+  "distance_m": 4.97,
+  "side": "static, 4.4 m high (candidate B)",
+  "move": "static",
+  "why": "decisions 120, human interventions 44: candidate B of scratch/m5_whisper_candidates (scripts/m5/whisper_candidates.py; log/drafts/m5_cameras8.md)",
+  "camera": {
+   "kind": "fixed",
+   "loc": [
+    2.733,
+    -5.566,
+    4.363
+   ],
+   "target": [
+    -0.007,
+    -2.522,
+    1.495
+   ],
+   "lens": 97.4,
+   "move": "static",
+   "framing": "close",
+   "follow": "face",
+   "hide": "auto_class",
+   "hide_also": [],
+   "subject": "Lead 2's lips at her ear, his face out of frame",
+   "side": "static, 4.4 m high (candidate B)",
+   "req": {},
+   "provisional": null,
+   "cleared_crowd": []
+  },
+  "must_show": [
+   "camcorder"
+  ],
+  "main_couple": [
+   "follow3",
+   "lead2"
+  ],
+  "path": "renders/m5/cameras/S4.7/camera.npz",
+  "hidden": [],
+  "camera_first": [
+   2.733,
+   -5.566,
+   4.363
+  ],
+  "camera_last": [
+   2.733,
+   -5.566,
+   4.363
+  ],
+  "checks": {
+   "1_follow": {
+    "mode": "face",
+    "share": 0.65,
+    "keys": [
+     "head/profile/86px",
+     "head/behind/89px"
+    ],
+    "pass": false,
+    "keys_face_deg": [
+     83.7,
+     143.6
+    ],
+    "hidden": false
+   },
+   "2_dark": {
+    "share": 1.0,
+    "keys": [
+     [
+      "follow4"
+     ],
+     [
+      "follow4"
+     ]
+    ],
+    "pass": true,
+    "hidden_dark": []
+   },
+   "3_behind": {
+    "pass": true,
+    "behind": [],
+    "behind_small": [],
+    "above": []
+   },
+   "4_q19": {
+    "rows": [
+     {
+      "who": "follow4",
+      "dark": true,
+      "mixed": false,
+      "r_1280": 63.1,
+      "r_1920": 94.7,
+      "keys": {
+       "first": 63.1,
+       "last": 66.3
+      },
+      "min_in_shot": 63.1,
+      "flag": false
+     }
+    ],
+    "flagged": []
+   },
+   "5_crew": {
+    "min_m": 2.8,
+    "who": "lead_E03a",
+    "pass": true,
+    "hidden_within_2m": []
+   },
+   "6_cut": {
+    "beat": 101.0,
+    "count8": 6,
+    "lands": "off",
+    "item": "WHIP 99: beat 2.00 in"
+   },
+   "7_needs": [
+    {
+     "check": "ear",
+     "what": "Lead 2's lips at her ear, his face out of frame",
+     "plan": "covered",
+     "measure": "her face in view 100%, his eyes in frame 100%",
+     "ok": false
+    },
+    {
+     "check": "partner",
+     "what": "Lead 2",
+     "plan": "covered",
+     "measure": "lead2 in view 100%",
+     "ok": true
+    }
+   ],
+   "landmarks": {
+    "camcorder": "out"
+   },
+   "landmarks_pass": false,
+   "banned_figs": [],
+   "hands": {
+    "max_px": 121.3,
+    "couples_12px": [
+     "lead2+follow3"
+    ]
+   },
+   "required": {},
+   "required_pass": true
+  },
+  "q19_variants": null,
+  "repair": null,
+  "repair_tried": null,
+  "camera_real": false,
+  "crowd_in_view_keys": [
+   "follow_W06a",
+   "lead_W06a"
+  ],
+  "class_covered_by_crowd": [],
+  "crowd_seen_40px": {
+   "follow_W06a": {
+    "frames": [
+     2016,
+     2020
+    ],
+    "samples": 3,
+    "max_r": 56.6,
+    "dark": false,
+    "slot": "W06a"
+   },
+   "lead_W06a": {
+    "frames": [
+     2016,
+     2074
+    ],
+    "samples": 31,
+    "max_r": 61.2,
+    "dark": false,
+    "slot": "W06a"
+   }
+  },
+  "crowd_cleared_for_crew": []
+ },
+ "S4.7b": {
+  "status": "computed",
+  "beats": [
+   110.0,
+   116.0
+  ],
+  "t": [
+   73.225,
+   77.237
+  ],
+  "beats_cued": [
+   110.0,
+   116.0
+  ],
+  "frames": [
+   2197,
+   2316
+  ],
+  "ltx_window": [
+   2197,
+   2317
+  ],
+  "year": "2015",
+  "couples_plan": 64,
+  "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
+  "picture": "Another lead's lips at her ear, his face out of frame: the whisper again",
+  "overlay": "\u2014",
+  "undercurrent": null,
+  "subject": "the whisper again, his face out of frame",
+  "framing": "close",
+  "lens_mm": 97.4,
+  "height_m": 4.36,
+  "distance_m": 5.42,
+  "side": "static, 4.4 m high (candidate B)",
+  "move": "static",
+  "why": "decisions 120, human interventions 44: candidate B of scratch/m5_whisper_candidates (scripts/m5/whisper_candidates.py; log/drafts/m5_cameras8.md)",
+  "camera": {
+   "kind": "fixed",
+   "loc": [
+    3.771,
+    -0.854,
+    4.36
+   ],
+   "target": [
+    0.029,
+    -2.519,
+    1.492
+   ],
+   "lens": 97.4,
+   "move": "static",
+   "framing": "close",
+   "follow": "face",
+   "hide": "auto_class",
+   "hide_also": [],
+   "subject": "the whisper again, his face out of frame",
+   "side": "static, 4.4 m high (candidate B)",
+   "req": {},
+   "provisional": null,
+   "cleared_crowd": []
+  },
+  "must_show": [],
+  "main_couple": [
+   "follow3",
+   "lead2"
+  ],
+  "path": "renders/m5/cameras/S4.7b/camera.npz",
+  "hidden": [],
+  "camera_first": [
+   3.771,
+   -0.854,
+   4.36
+  ],
+  "camera_last": [
+   3.771,
+   -0.854,
+   4.36
+  ],
+  "checks": {
+   "1_follow": {
+    "mode": "face",
+    "share": 0.67,
+    "keys": [
+     "head/behind/93px",
+     "head/front/79px"
+    ],
+    "pass": false,
+    "keys_face_deg": [
+     124.9,
+     31.4
+    ],
+    "hidden": false
+   },
+   "2_dark": {
+    "share": 1.0,
+    "keys": [
+     [
+      "follow_W05a",
+      "lead_W05a"
+     ],
+     [
+      "follow_W05a",
+      "lead_W05a"
+     ]
+    ],
+    "pass": true,
+    "hidden_dark": []
+   },
+   "3_behind": {
+    "pass": false,
+    "behind": [
+     "follow_W05a@first (153 deg, 67 px)",
+     "lead_W04a@first (144 deg, 62 px)",
+     "follow_W05a@last (153 deg, 67 px)",
+     "lead_W04a@last (144 deg, 62 px)"
+    ],
+    "behind_small": [],
+    "above": []
+   },
+   "4_q19": {
+    "rows": [
+     {
+      "who": "lead_W05a",
+      "dark": true,
+      "mixed": true,
+      "r_1280": 59.8,
+      "r_1920": 89.7,
+      "keys": {
+       "first": 59.8,
+       "last": 59.8
+      },
+      "min_in_shot": 59.3,
+      "flag": false
+     },
+     {
+      "who": "lead_W04a",
+      "dark": false,
+      "mixed": true,
+      "r_1280": 61.9,
+      "r_1920": 92.8,
+      "keys": {
+       "first": 61.9,
+       "last": 62.4
+      },
+      "min_in_shot": 61.1,
+      "flag": false
+     },
+     {
+      "who": "follow_W05a",
+      "dark": true,
+      "mixed": true,
+      "r_1280": 66.7,
+      "r_1920": 100.1,
+      "keys": {
+       "first": 66.7,
+       "last": 67.2
+      },
+      "min_in_shot": 62.1,
+      "flag": false
+     }
+    ],
+    "flagged": []
+   },
+   "5_crew": {
+    "min_m": 2.83,
+    "who": "follow_E06a",
+    "pass": true,
+    "hidden_within_2m": []
+   },
+   "6_cut": {
+    "beat": 110.0,
+    "count8": 7,
+    "lands": "off",
+    "item": "WHIP 107: beat 3.00 in"
+   },
+   "7_needs": [
+    {
+     "check": "ear",
+     "what": "a lead's lips at her ear: the whisper again",
+     "plan": "covered",
+     "measure": "her face in view 100%, his eyes in frame 100%",
+     "ok": false
+    }
+   ],
+   "landmarks": {},
+   "landmarks_pass": true,
+   "banned_figs": [],
+   "hands": {
+    "max_px": 124.2,
+    "couples_12px": [
+     "lead2+follow3"
+    ]
+   },
+   "required": {},
+   "required_pass": true
+  },
+  "q19_variants": null,
+  "repair": null,
+  "repair_tried": null,
+  "camera_real": false,
+  "crowd_in_view_keys": [
+   "follow_W05a",
+   "lead_W04a",
+   "lead_W05a"
+  ],
+  "class_covered_by_crowd": [],
+  "crowd_seen_40px": {
+   "follow_W05a": {
+    "frames": [
+     2197,
+     2315
+    ],
+    "samples": 61,
+    "max_r": 67.7,
+    "dark": true,
+    "slot": "W05a"
+   },
+   "lead_W04a": {
+    "frames": [
+     2197,
+     2315
+    ],
+    "samples": 61,
+    "max_r": 62.5,
+    "dark": false,
+    "slot": "W04a"
+   },
+   "lead_W05a": {
+    "frames": [
+     2197,
+     2315
+    ],
+    "samples": 48,
+    "max_r": 60.3,
+    "dark": true,
+    "slot": "W05a"
+   },
+   "follow_W04a": {
+    "frames": [
+     2215,
+     2243
+    ],
+    "samples": 15,
+    "max_r": 58.3,
+    "dark": true,
+    "slot": "W04a"
+   }
+  },
+  "crowd_cleared_for_crew": []
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "shot": "S6.9",
+ "variant": null,
+ "year": "2025",
+ "frames": [
+  3943,
+  4002
+ ],
+ "ltx_window": [
+  3943,
+  4007
+ ],
+ "n_frames": 65,
+ "lens_mm": 99.3,
+ "camera_first": [
+  2.941,
+  -6.128,
+  3.205
+ ],
+ "camera_last": [
+  2.941,
+  -6.128,
+  3.205
+ ],
+ "camera_path_m": 0.0,
+ "main_couple": [
+  "follow3",
+  "lead1"
+ ],
+ "hidden": [],
+ "keys": {
+  "first": {
+   "frame": 3943,
+   "rig_frame": 3943.0,
+   "people": {
+    "follow3": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      743.3,
+      306.9
+     ],
+     "r": 125.2,
+     "face_deg": 62.5,
+     "dist": 3.67,
+     "vis_frac": 0.59
+    },
+    "lead1": {
+     "view": "head",
+     "facing": "behind",
+     "px": [
+      543.6,
+      246.7
+     ],
+     "r": 135.3,
+     "face_deg": 158.5,
+     "dist": 3.39,
+     "vis_frac": 1.0
+    },
+    "follow_W05a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      965.8,
+      -616.3
+     ],
+     "r": 63.5,
+     "face_deg": 147.3,
+     "dist": 7.53,
+     "vis_frac": 1.0
+    }
+   }
+  },
+  "mid": {
+   "frame": 3972,
+   "rig_frame": 3972.0,
+   "people": {
+    "follow3": {
+     "view": "head",
+     "facing": "behind",
+     "px": [
+      540.4,
+      528.3
+     ],
+     "r": 139.6,
+     "face_deg": 114.7,
+     "dist": 3.29,
+     "vis_frac": 0.9
+    },
+    "lead1": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      656.3,
+      241.9
+     ],
+     "r": 134.1,
+     "face_deg": 60.2,
+     "dist": 3.42,
+     "vis_frac": 0.73
+    },
+    "follow_W05a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      1066.3,
+      -610.5
+     ],
+     "r": 64.4,
+     "face_deg": 138.7,
+     "dist": 7.44,
+     "vis_frac": 1.0
+    }
+   }
+  },
+  "last": {
+   "frame": 4007,
+   "rig_frame": 4007.0,
+   "people": {
+    "follow3": {
+     "view": "head",
+     "facing": "behind",
+     "px": [
+      344.2,
+      361.4
+     ],
+     "r": 126.4,
+     "face_deg": 128.4,
+     "dist": 3.64,
+     "vis_frac": 0.99
+    },
+    "lead1": {
+     "view": "head",
+     "facing": "three-quarter",
+     "px": [
+      770.5,
+      173.9
+     ],
+     "r": 135.1,
+     "face_deg": 59.3,
+     "dist": 3.4,
+     "vis_frac": 1.0
+    }
+   }
+  }
+ },
+ "checks": {
+  "1_follow": {
+   "mode": "face",
+   "share": 0.45,
+   "keys": [
+    "head/three-quarter/125px",
+    "head/behind/126px"
+   ],
+   "pass": false,
+   "keys_face_deg": [
+    62.5,
+    128.4
+   ],
+   "hidden": false
+  },
+  "2_dark": {
+   "share": 1.0,
+   "keys": [
+    [
+     "follow_W05a",
+     "lead1"
+    ],
+    [
+     "lead1"
+    ]
+   ],
+   "pass": true,
+   "hidden_dark": []
+  },
+  "3_behind": {
+   "pass": false,
+   "behind": [
+    "lead1@first (158 deg, 135 px)",
+    "follow_W05a@first (147 deg, 64 px)"
+   ],
+   "behind_small": [],
+   "above": []
+  },
+  "4_q19": {
+   "rows": [
+    {
+     "who": "follow_W05a",
+     "dark": true,
+     "mixed": true,
+     "r_1280": 63.5,
+     "r_1920": 95.2,
+     "keys": {
+      "first": 63.5
+     },
+     "min_in_shot": 63.5,
+     "flag": false
+    },
+    {
+     "who": "lead1",
+     "dark": true,
+     "mixed": false,
+     "r_1280": 135.1,
+     "r_1920": 202.6,
+     "keys": {
+      "first": 135.3,
+      "last": 135.1
+     },
+     "min_in_shot": 132.1,
+     "flag": false
+    }
+   ],
+   "flagged": []
+  },
+  "5_crew": {
+   "min_m": 2.53,
+   "who": "follow3",
+   "pass": true,
+   "hidden_within_2m": []
+  },
+  "6_cut": {
+   "beat": 197.0,
+   "count8": 6,
+   "lands": "off",
+   "item": "WHIP 195: beat 2.00 in"
+  },
+  "7_needs": [
+   {
+    "check": "ear",
+    "what": "a lead's lips at her ear",
+    "plan": "covered",
+    "measure": "her face in view 100%, his eyes in frame 100%",
+    "ok": false
+   },
+   {
+    "check": "partner",
+    "what": "Partner 3",
+    "plan": "covered",
+    "measure": "lead1 in view 100%",
+    "ok": true
+   }
+  ],
+  "landmarks": {
+   "backroom_door": "out",
+   "tapes": "out"
+  },
+  "landmarks_pass": false,
+  "banned_figs": [],
+  "hands": {
+   "max_px": 177.9,
+   "couples_12px": [
+    "lead1+follow3"
+   ]
+  },
+  "required": {},
+  "required_pass": true
+ }
+}

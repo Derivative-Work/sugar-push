@@ -1,0 +1,4 @@
+{
+ "hidden": [],
+ "rule": "anyone whose pelvis comes between the camera and the main couple (nearer the camera than the couple by over 0.6 m, within the frame's width plus 0.5 m) at any frame of the window is hidden for that shot, as the rig's side camera clears its foreground (config/dance.json cameras._doc) (scripts/m4_camera.py's rule; M5: any joint, the shot's subject)"
+}

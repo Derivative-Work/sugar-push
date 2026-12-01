@@ -1,0 +1,385 @@
+{
+ "shot": "S4.7b",
+ "variant": null,
+ "year": "2015",
+ "frames": [
+  2197,
+  2316
+ ],
+ "ltx_window": [
+  2197,
+  2317
+ ],
+ "n_frames": 121,
+ "lens_mm": 97.4,
+ "camera_first": [
+  3.771,
+  -0.854,
+  4.36
+ ],
+ "camera_last": [
+  3.771,
+  -0.854,
+  4.36
+ ],
+ "camera_path_m": 0.0,
+ "main_couple": [
+  "follow3",
+  "lead2"
+ ],
+ "hidden": [],
+ "keys": {
+  "first": {
+   "frame": 2197,
+   "rig_frame": 2197.0,
+   "people": {
+    "follow3": {
+     "view": "head",
+     "facing": "behind",
+     "px": [
+      539.2,
+      455.3
+     ],
+     "r": 93.0,
+     "face_deg": 124.9,
+     "dist": 4.84,
+     "vis_frac": 0.97
+    },
+    "lead2": {
+     "view": "head",
+     "facing": "front",
+     "px": [
+      686.8,
+      300.2
+     ],
+     "r": 89.1,
+     "face_deg": 42.6,
+     "dist": 5.05,
+     "vis_frac": 0.64
+    },
+    "follow_W04a": {
+     "view": "part",
+     "facing": "front",
+     "px": [
+      554.4,
+      -603.7
+     ],
+     "r": 55.2,
+     "face_deg": 37.4,
+     "dist": 8.46,
+     "vis_frac": 1.0
+    },
+    "follow_W05a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      1189.7,
+      -248.3
+     ],
+     "r": 66.7,
+     "face_deg": 152.8,
+     "dist": 6.93,
+     "vis_frac": 1.0
+    },
+    "lead_W04a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      261.2,
+      -486.3
+     ],
+     "r": 61.9,
+     "face_deg": 143.9,
+     "dist": 7.52,
+     "vis_frac": 1.0
+    },
+    "lead_W05a": {
+     "view": "body",
+     "facing": "front",
+     "px": [
+      1279.0,
+      -513.8
+     ],
+     "r": 59.8,
+     "face_deg": 37.8,
+     "dist": 7.89,
+     "vis_frac": 0.25
+    }
+   }
+  },
+  "mid": {
+   "frame": 2256,
+   "rig_frame": 2256.0,
+   "people": {
+    "follow3": {
+     "view": "head",
+     "facing": "front",
+     "px": [
+      786.1,
+      177.7
+     ],
+     "r": 82.2,
+     "face_deg": 29.3,
+     "dist": 5.49,
+     "vis_frac": 0.56
+    },
+    "lead2": {
+     "view": "head",
+     "facing": "behind",
+     "px": [
+      658.6,
+      372.4
+     ],
+     "r": 91.9,
+     "face_deg": 153.3,
+     "dist": 4.9,
+     "vis_frac": 1.0
+    },
+    "follow_W04a": {
+     "view": "part",
+     "facing": "front",
+     "px": [
+      488.0,
+      -568.7
+     ],
+     "r": 56.6,
+     "face_deg": 36.5,
+     "dist": 8.24,
+     "vis_frac": 1.0
+    },
+    "follow_W05a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      1214.7,
+      -305.8
+     ],
+     "r": 64.7,
+     "face_deg": 147.7,
+     "dist": 7.18,
+     "vis_frac": 1.0
+    },
+    "lead_W04a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      292.6,
+      -506.7
+     ],
+     "r": 61.2,
+     "face_deg": 144.1,
+     "dist": 7.62,
+     "vis_frac": 1.0
+    },
+    "lead_W05a": {
+     "view": "part",
+     "facing": "front",
+     "px": [
+      1270.4,
+      -494.3
+     ],
+     "r": 60.6,
+     "face_deg": 38.8,
+     "dist": 7.77,
+     "vis_frac": 0.17
+    }
+   }
+  },
+  "last": {
+   "frame": 2317,
+   "rig_frame": 2317.0,
+   "people": {
+    "follow3": {
+     "view": "head",
+     "facing": "front",
+     "px": [
+      911.5,
+      76.0
+     ],
+     "r": 78.7,
+     "face_deg": 31.4,
+     "dist": 5.76,
+     "vis_frac": 0.65
+    },
+    "lead2": {
+     "view": "head",
+     "facing": "behind",
+     "px": [
+      863.7,
+      437.1
+     ],
+     "r": 95.1,
+     "face_deg": 158.1,
+     "dist": 4.74,
+     "vis_frac": 1.0
+    },
+    "follow_W04a": {
+     "view": "part",
+     "facing": "front",
+     "px": [
+      536.5,
+      -594.0
+     ],
+     "r": 55.5,
+     "face_deg": 37.3,
+     "dist": 8.42,
+     "vis_frac": 1.0
+    },
+    "follow_W05a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      1180.1,
+      -232.6
+     ],
+     "r": 67.2,
+     "face_deg": 152.9,
+     "dist": 6.87,
+     "vis_frac": 0.98
+    },
+    "lead_W04a": {
+     "view": "body",
+     "facing": "behind",
+     "px": [
+      237.2,
+      -473.2
+     ],
+     "r": 62.4,
+     "face_deg": 144.0,
+     "dist": 7.46,
+     "vis_frac": 1.0
+    },
+    "lead_W05a": {
+     "view": "body",
+     "facing": "front",
+     "px": [
+      1275.1,
+      -512.0
+     ],
+     "r": 59.8,
+     "face_deg": 37.9,
+     "dist": 7.88,
+     "vis_frac": 0.33
+    }
+   }
+  }
+ },
+ "checks": {
+  "1_follow": {
+   "mode": "face",
+   "share": 0.67,
+   "keys": [
+    "head/behind/93px",
+    "head/front/79px"
+   ],
+   "pass": false,
+   "keys_face_deg": [
+    124.9,
+    31.4
+   ],
+   "hidden": false
+  },
+  "2_dark": {
+   "share": 1.0,
+   "keys": [
+    [
+     "follow_W05a",
+     "lead_W05a"
+    ],
+    [
+     "follow_W05a",
+     "lead_W05a"
+    ]
+   ],
+   "pass": true,
+   "hidden_dark": []
+  },
+  "3_behind": {
+   "pass": false,
+   "behind": [
+    "follow_W05a@first (153 deg, 67 px)",
+    "lead_W04a@first (144 deg, 62 px)",
+    "follow_W05a@last (153 deg, 67 px)",
+    "lead_W04a@last (144 deg, 62 px)"
+   ],
+   "behind_small": [],
+   "above": []
+  },
+  "4_q19": {
+   "rows": [
+    {
+     "who": "lead_W05a",
+     "dark": true,
+     "mixed": true,
+     "r_1280": 59.8,
+     "r_1920": 89.7,
+     "keys": {
+      "first": 59.8,
+      "last": 59.8
+     },
+     "min_in_shot": 59.3,
+     "flag": false
+    },
+    {
+     "who": "lead_W04a",
+     "dark": false,
+     "mixed": true,
+     "r_1280": 61.9,
+     "r_1920": 92.8,
+     "keys": {
+      "first": 61.9,
+      "last": 62.4
+     },
+     "min_in_shot": 61.1,
+     "flag": false
+    },
+    {
+     "who": "follow_W05a",
+     "dark": true,
+     "mixed": true,
+     "r_1280": 66.7,
+     "r_1920": 100.1,
+     "keys": {
+      "first": 66.7,
+      "last": 67.2
+     },
+     "min_in_shot": 62.1,
+     "flag": false
+    }
+   ],
+   "flagged": []
+  },
+  "5_crew": {
+   "min_m": 2.83,
+   "who": "follow_E06a",
+   "pass": true,
+   "hidden_within_2m": []
+  },
+  "6_cut": {
+   "beat": 110.0,
+   "count8": 7,
+   "lands": "off",
+   "item": "WHIP 107: beat 3.00 in"
+  },
+  "7_needs": [
+   {
+    "check": "ear",
+    "what": "a lead's lips at her ear: the whisper again",
+    "plan": "covered",
+    "measure": "her face in view 100%, his eyes in frame 100%",
+    "ok": false
+   }
+  ],
+  "landmarks": {},
+  "landmarks_pass": true,
+  "banned_figs": [],
+  "hands": {
+   "max_px": 124.2,
+   "couples_12px": [
+    "lead2+follow3"
+   ]
+  },
+  "required": {},
+  "required_pass": true
+ }
+}

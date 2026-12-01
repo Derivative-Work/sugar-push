@@ -351,7 +351,11 @@ def rig_frame(f, sid):
 # edit-time cut offsets (decisions 84's C12): the animatic moves a cut without touching config/shot_cues.json
 EDIT_CUTS = {"S3.1/S3.2": {"beat": 58.25, "cued_beat": 61.0,
                            "why": "decisions 84 C12: the cut just before the hands are taken (58.4-59.4), so S3.2 "
-                                  "shows Lead 2 taking her hand; the accepted span untouched (decisions 76)"}}
+                                  "shows Lead 2 taking her hand; the accepted span untouched (decisions 76)"},
+             "S6.8a/S6.9": {"beat": 196.806, "cued_beat": 197.0,
+                            "why": "the coordinator's re-render notes: at 3939-3942 of S6.8a his mouth is inside her 13 cm "
+                                   "outline in profile (a forehead kiss); the cut four frames early, S6.9's static camera "
+                                   "takes 3939-3942 (its outline is 1.2 to 1.8 there)"}}
 
 
 # The inserts (decisions 120, human interventions 44): one beat each, laid over their shot (its own timing unchanged),
@@ -812,9 +816,11 @@ SPECS = {
                    side="-Y of lane 1, raised (S11.8's side)", why="decisions 120: his right hip pocket, 20 of 20 frames clear in "
                    "the raster, no face in frame; a long lens from where the crew's 2 m holds; the notes are staged "
                    "(log/drafts/m5_cameras9.md)"),
-    "S12.1": dict(kind="orbit", track="couple", yside=-1, favour="follow", az=20, dist=3.2, height=1.35, aim_z=1.1,
-                  lens=50, move="track", smooth_s=1.2, framing="medium", follow="face", subject="a slow sugar push",
-                  side="-Y side of lane 1", why="mid two-shot, her face toward the lens, the clones behind"),
+    "S12.1": dict(kind="fixed", loc=[2.437, -6.701, 1.35], target=[-0.206, -4.863, 1.35], lens=33.3, move="static",
+                  framing="medium", follow="face", clear_crowd=True, subject="a slow sugar push",
+                  side="-Y of lane 1, eye level (S11.8's side)",
+                  why="the coordinator's re-render notes (C60, candidate A of scratch/m5_s12_1_candidates): his mouth outside "
+                      "her 13 cm outline from 7079 to 7100, both heads in frame, her face from 7110; the crew's clones cleared"),
     "S12.2": dict(kind="orbit", track="couple", yside=-1, favour="follow", az=25, dist=4.2, height=1.4, aim_z=1.0,
                   lens=40, move="static", framing="medium", follow="figure",
                   subject="she anchors at the end of the slot", side="-Y side of lane 1",
@@ -3162,8 +3168,10 @@ def changes_vs_pass1(results):
 
 
 WHISPER_PLAN = {
-    "S4.7": dict(cand="B", loc=[2.733, -5.566, 4.363], target=[-0.007, -2.522, 1.495], lens=97.4, cleared=[]),
-    "S4.7b": dict(cand="B", loc=[3.771, -0.854, 4.36], target=[0.029, -2.519, 1.492], lens=97.4, cleared=[]),
+    # S4.7 and S4.7b: the accepted positions, a wider lens (97.4 -> 60 mm, both) and the aim tilted and panned (S4.7b panned 7.5 deg and tilted
+    # 1.5; S4.7 tilted 3 and panned 3) so a dark-skinned dancer's face is in frame (C47, the coordinator's re-render notes); same perspective
+    "S4.7": dict(cand="B", loc=[2.733, -5.566, 4.363], target=[-0.265, -2.567, 1.713], lens=60.0, cleared=[]),
+    "S4.7b": dict(cand="B", loc=[3.771, -0.854, 4.36], target=[0.216, -3.032, 1.6], lens=60.0, cleared=[]),
     "S6.9": dict(cand="A", loc=[2.941, -6.128, 3.205], target=[0.224, -4.919, 1.557], lens=99.3, cleared=[]),
     "S7.2": dict(cand="A", loc=[4.198, -6.347, 3.981], target=[0.088, -4.851, 1.557], lens=97.4, cleared=[]),
     "S11.8": dict(cand="A", loc=[4.122, -6.703, 3.982], target=[0.127, -4.925, 1.558], lens=146.0,

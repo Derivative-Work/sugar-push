@@ -24765,3 +24765,92 @@ Agent draft, running log. Commands in `scratch/m5_repin/`. Nothing committed. (T
 - **The slips:** two files deleted with `rm` and some outputs overwritten, against the rules. None is a source or an accepted picture: a review sheet (re-made), a log of finish times (lost), the sweeps' text output, the earlier slices' mp4s. The agent is told: no `rm`, and whatever a tool overwrites goes to `archive/` first.
 
 - **Sent to the human (2026-12-01):** the four slices' mp4s and `review/m5_repin_findings.jpg` (six stills, brightened: the thumb in S7.2 and S11.8, S6.8a 3942, S12.1 7079, S4.7 2050, S2.5 833).
+
+## 125. 2026-12-01 — M5: the camera plan's ninth pass: the cut to S6.9, S12.1's new camera, S4.7's and S4.7b's frames (built by a subagent, reviewed by the agent; decisions 142, 143)
+
+#### Four fixes on the re-rendered animatic (rig 61ff588, 2026-12-01)
+
+Agent draft, for the logs. Nothing committed. Only S6.8a, S6.9, S4.7, S4.7b and the top-level `edit_cuts` changed in `config/m5_cameras.json`; every other shot's entry is as HEAD's. The plan wasn't run
+(31 of the config's rig inputs differ from the installed joints, so a full run would move other cameras). `archive/m5_cameras_superseded/pass9b/` has the replaced files and entries. The tests use the installed
+`renders/m3/dance/*/joints.npz`; his mouth is nose + 4.5 cm along the eyes' midpoint to the nose; her outline is a 13 cm disc at her head's middle and depth (lifted 1.5 cm).
+
+1. **S6.8a / S6.9.** S6.8a 3842-3938, S6.9 3939-4002 (`EDIT_CUTS` S6.8a/S6.9 at beat 196.806). Four frames is right: at S6.8a 3938 his mouth is at 1.04 radii of her outline, at 3939 0.84, 3940 0.67, 3941 0.62, 3942 0.64.
+   S6.9 at 3939-3942: 1.77, 1.64, 1.44, 1.24 radii, no kiss by the old test, no set in the way (10 rays). At 3943 the old kiss test flags it (his back to the lens, the heads just overlapping, 1.12 radii), as it did before the cut
+   moved; the rendered 3943 and 3945 read as a lean, not a kiss. S6.9 keeps its static camera. S6.9a stays 3953-3972 (beats 197.5-198.5).
+   S6.8a keeps pass 8's matrices for its 97 frames and pass 8's hidden list (the list the new joints give would drop lead3, who is then 1.04 m from the camera; with it hidden, crew 2.47 m).
+2. **S12.1 (A39): not installed; two candidates in `scratch/m5_s12_1_candidates/S12.1_A` and `_B`** (`camera.npz`, `hidden.json`, `info.json` with per-frame values), previews beside them and in
+   `review/m5_cameras9b_s12_1.jpg`.
+   - Both: his mouth is outside her outline at every frame 7079-7100 (A least 1.49 radii, B least 1.12), no kiss test failure, both heads in frame at every frame, her figure clear (81 of 81), her face from 7110 at 50 of 50 (A) and
+     48 of 50 (B) frames, no new cut, eye level 1.35 m, hard rules pass (crew 2.1 m, 2.24 m), nothing of the set in the way. They clear four clones (crew space; B hides nine by the plan's rule).
+   - A: 33 mm at (2.437, -6.701, 1.35), 3.2 m off, medium: her head 40-54 px, feet out of frame. B: 55 mm at (2.816, -10.061, 1.35), 6 m off, full figure: her head 39-45 px, feet in.
+   - **Both stand on -Y**, where S11.8 is: the cut S11.8 to S12.1 doesn't cross the line. S12.1 to S12.2 (+Y, as S12.2a and S12.3) does, so S12.2's side would have to change too, which is out of this job. On +Y no camera passes: her
+     face never reads from 7110 (she turns away).
+   - By eye, from mannequin previews: at 7079 his mouth is beside her outline on the far side of her head (A has the larger gap). Her back is to the lens until about 7105, then she turns into profile. Neither has the hall gone.
+3. **S4.7** (C47): position kept, 60 mm (was 97.4) and the aim tilted 3 degrees and panned 3. follow4's face is wholly in frame, unhidden and within 100 degrees of the lens in 60 of 60 frames. Her head 53-58 px (was 86-93,
+   38% smaller), his 54-57. No frame fails.
+4. **S4.7b** (C47): position kept, 60 mm (was 97.4), tilted 1.5 degrees and panned 7.5. lead1's face is wholly in frame and turned toward the lens in 120 of 120 frames. Her head 49-58 px (was 78-93, 37% smaller). No frame fails.
+   - The larger options (S4.7 at 69 mm, S4.7b at 63 mm) keep the faces but push the couple low or to the right; the heads are then 29-34% smaller. Both were rendered and are in `scratch` only.
+   - The crowd's second choice isn't needed, so nothing is proposed.
+   - "Dark face in frame" is a 13 cm disc on the joints and a mannequin's brown head, in a preview lit evenly. The hall is dark in the renders, so a render must show the face reads (C59). Clothes and bare arms weren't checked.
+
+**C58** (closed by decisions, S12.1's arc), **C59.** Do the dark faces in S4.7 and S4.7b read in a render? **C60.** S12.1: A or B, and does S12.2 move to -Y to keep its side? **C61.** S4.7 and S4.7b: heads 38% smaller for a
+dark-skinned face in frame: enough, or the larger options?
+
+#### Pass 9's answers (C59-C61), 2026-12-01
+
+- **C60: S12.1 is candidate A.** The config entry, `renders/m5/cameras/S12.1/camera.npz` and `hidden.json` equal the candidate folder's. 33.3 mm at (2.437, -6.701, 1.35), static, on -Y. Hard rules pass; crew 2.10 m; hidden and
+  cleared: the clones E02a and E03a (four names). The follow check (soft) reads her face in 63% of frames, against 68% for the camera before it. His mouth is outside her outline at every frame 7079-7100 (least 1.49 radii), both heads in frame in
+  all 81, her figure clear in all 81, her face from 7110 in 50 of 50. The plan script's `SPECS["S12.1"]` has it. The old files and entry are in `archive/m5_cameras_superseded/pass9b/S12.1/` and `config_entry_S12.1_before.json`.
+- **The S12.1/S12.2 join** (S12.2's camera is unchanged, on +Y):
+  - S11.8 at 7078: camera -Y, he is screen-right (px 742) and she screen-left (528).
+  - S12.1 at 7079: camera -Y, he is screen-right (724), she left (654). No flip at this cut (it was a crossing before).
+  - S12.1 at 7159: camera -Y, he is screen-right (763), she left (540).
+  - S12.2 at 7160: camera +Y, he is screen-left (449), she right (832). They change sides at this cut.
+  - Before A: S12.1 and S12.2 were both +Y and the flip was at S11.8/S12.1.
+- **C61:** the 60 mm cameras stand. The larger options are on disk in `scratch/m5_s4_7_options/`: `S4.7_69mm` and `S4.7b_63mm` (camera.npz, hidden.json, info.json), with `S4.7_60mm` and `S4.7b_60mm` beside them, as installed.
+- **Stills:** `still.png` refreshed for S4.7, S4.7b, S6.8a, S6.9 and S12.1 (mannequin, at each shot's middle frame); the old ones are in the archive.
+- **Not done:** no plan run, no manifest run.
+
+**The plan's 31 rig inputs that differ from the installed joints**, and the shots whose frames each covers (computed shots only; a shot whose frames fall in a span can still be a tape remap, a scene on its own clock or a shot without a dancer):
+
+| Input | Shots it would touch |
+| --- | --- |
+| `bridge` | none (S10, no computed camera) |
+| `chorus1` | S4.1, S4.2, S4.3, S4.4, S4.5, S4.6 |
+| `chorus1_tail` | S4.6a, S4.7, S4.7d, S4.7a, S4.7b, S4.7c |
+| `chorus2` | S6.3, S6.4, S6.5, S6.6, S6.7, S6.8, S6.8a, S6.9, S6.9a |
+| `clones` | S8.1, S8.2, S8.3, S8.3a, S8.4, S9.2, S9.5 |
+| `crowd:bridge` | none (S10, no computed camera) |
+| `crowd:chorus1` | S4.1, S4.2, S4.3, S4.4, S4.5, S4.6 |
+| `crowd:chorus1_tail` | S4.6a, S4.7, S4.7d, S4.7a, S4.7b, S4.7c |
+| `crowd:chorus2` | S6.3, S6.4, S6.5, S6.6, S6.7, S6.8, S6.8a, S6.9, S6.9a |
+| `crowd:clones` | S8.1, S8.2, S8.3, S8.3a, S8.4, S9.2, S9.5 |
+| `crowd:final` | S11.1, S11.2, S11.3, S11.4, S11.6, S11.6a, S11.7, S11.7a, S11.8, S11.8a, S12.1, S12.2, S12.2a |
+| `crowd:final_freeze` | S12.3 |
+| `crowd:freeze` | S9.5, S9.7, S9.8, S9.9 |
+| `crowd:rotation1` | S3.1, S3.2, S3.2a, S3.2b |
+| `crowd:rotation2` | S6.1, S6.2, S6.2a, S6.2b |
+| `crowd:verse1` | S1.4, S2.1, S2.2, S2.3, S2.4, S2.5, S2.6, S2.7, S2.8 |
+| `crowd:verse2` | S5.1, S5.2, S5.3, S5.4, S5.5, S5.6, S5.7, S5.8, S5.8a |
+| `final` | S11.1, S11.2, S11.3, S11.4, S11.6, S11.6a, S11.7, S11.7a, S11.8, S11.8a, S12.1, S12.2, S12.2a |
+| `final_freeze` | S12.3 |
+| `freeze` | S9.5, S9.7, S9.8, S9.9 |
+| `montage:k0` | S11.1, S11.2, S11.3, S11.6a |
+| `montage:k2` | S11.1, S11.2, S11.3, S11.6a |
+| `montage:k3` | S11.1, S11.2, S11.3, S11.6a |
+| `montage:k4` | S11.1, S11.2, S11.3, S11.6a |
+| `montage:k5` | S11.1, S11.2, S11.3, S11.6a |
+| `montage:k6` | S11.1, S11.2, S11.3, S11.6a |
+| `rotation1` | S3.1, S3.2, S3.2a, S3.2b |
+| `rotation2` | S6.1, S6.2, S6.2a, S6.2b |
+| `verse1` | S1.4, S2.1, S2.2, S2.3, S2.4, S2.5, S2.6, S2.7, S2.8 |
+| `verse2` | S5.1, S5.2, S5.3, S5.4, S5.5, S5.6, S5.7, S5.8, S5.8a |
+| `verse3` | S7.1, S7.2, S7.2a, S7.3, S7.4, S7.5, S7.6 |
+
+#### Lead agent's review
+
+- **Seen, lit stills at the animatic's settings** (`renders/m5/animatic/review_pass9/`, 27 frames, raw and brightened; made by the animatic agent): S12.1 A 7079 to 7159, his mouth clear of her head in all eight, both heads in frame, his right hand on her back in view, her face at 7110 to 7159; S6.8a 3936 to 3938 and S6.9 3939 to 3943, a gap in all; S4.7 and S4.7b, dark-skinned dancers with faces, bare arms and hands in every still.
+- **Measured by me on the joints:** S12.1's mouth 19 cm (7079) to 36 cm (7106) sideways of her head's middle (the old camera 0 to 9); S6.9 3939 to 3942 23 to 17 cm. The four other cameras' positions moved 0.000 cm; lenses 97.4 to 60 mm for S4.7 and S4.7b, the rest unchanged.
+- **The cost:** the whisper's heads are 37 to 38% smaller in S4.7 and S4.7b, and the faces behind are dim (mean 16 to 33 of 255). Shown to the human beside the old frames (`review/m5_pass9_before_after.jpg`).
+- **The line** is now crossed at S12.1/S12.2 in place of S11.8/S12.1; watched in the next edit.
+- **Not checked:** every frame of the new shots (they re-render after rig round 42); the whole plan against the installed joints (31 of its inputs are older; listed above).

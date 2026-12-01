@@ -1,0 +1,197 @@
+{
+ "S12.1": {
+  "status": "computed",
+  "beats": [
+   352.0,
+   356.0
+  ],
+  "t": [
+   235.951,
+   238.66
+  ],
+  "beats_cued": [
+   352.0,
+   356.0
+  ],
+  "frames": [
+   7079,
+   7159
+  ],
+  "ltx_window": [
+   7079,
+   7159
+  ],
+  "year": "2026",
+  "couples_plan": 64,
+  "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
+  "picture": "A slow sugar push",
+  "overlay": "\u2014",
+  "undercurrent": "\u2014",
+  "subject": "a slow sugar push",
+  "framing": "medium",
+  "lens_mm": 38.7,
+  "height_m": 1.35,
+  "distance_m": 2.67,
+  "side": "-Y side of lane 1",
+  "move": "track",
+  "why": "mid two-shot, her face toward the lens, the clones behind",
+  "camera": {
+   "kind": "orbit",
+   "track": "couple",
+   "yside": 1,
+   "favour": "follow",
+   "az": 10,
+   "dist": 2.478,
+   "height": 1.35,
+   "aim_z": 1.1,
+   "lens": 38.7,
+   "move": "track",
+   "smooth_s": 1.2,
+   "framing": "medium",
+   "follow": "face",
+   "subject": "a slow sugar push",
+   "side": "-Y side of lane 1",
+   "hide_also": [
+    "follow4",
+    "lead2"
+   ],
+   "hide": "auto",
+   "exempt": "the clones: everyone but the Follow is a clone (decisions 69)",
+   "side_along_slot": 1,
+   "dist_spec": 3.2,
+   "lens_spec": 50
+  },
+  "must_show": [],
+  "main_couple": [
+   "follow3",
+   "lead1"
+  ],
+  "path": "renders/m5/cameras/S12.1/camera.npz",
+  "hidden": [
+   "follow4",
+   "lead2"
+  ],
+  "camera_first": [
+   0.421,
+   -2.437,
+   1.35
+  ],
+  "camera_last": [
+   0.114,
+   -2.335,
+   1.35
+  ],
+  "checks": {
+   "1_follow": {
+    "mode": "face",
+    "share": 0.68,
+    "keys": [
+     "head/behind/69px",
+     "head/three-quarter/70px"
+    ],
+    "pass": false,
+    "keys_face_deg": [
+     115.4,
+     68.3
+    ],
+    "hidden": false
+   },
+   "2_dark": {
+    "pass": true,
+    "exempt": "the clones: everyone but the Follow is a clone (decisions 69)"
+   },
+   "3_behind": {
+    "pass": true,
+    "behind": [],
+    "behind_small": [],
+    "above": []
+   },
+   "4_q19": {
+    "rows": [],
+    "flagged": []
+   },
+   "5_crew": {
+    "min_m": 2.01,
+    "who": "follow5",
+    "pass": true,
+    "hidden_within_2m": [
+     "follow4 0.02 m",
+     "lead2 0.02 m"
+    ]
+   },
+   "6_cut": {
+    "beat": 352.0,
+    "count8": 1,
+    "lands": "one",
+    "item": "the phrase's 1"
+   },
+   "7_needs": [
+    {
+     "check": "note",
+     "what": "her way out of the whip on 'Sugar... push.' (question 20, decisions 105)",
+     "plan": "covered",
+     "measure": "by eye",
+     "ok": null
+    }
+   ],
+   "landmarks": {},
+   "landmarks_pass": true,
+   "banned_figs": [],
+   "hands": {
+    "max_px": 107.6,
+    "couples_12px": [
+     "clone_lead_C0+clone_follow_C0",
+     "clone_lead_C1+clone_follow_C1",
+     "clone_lead_W00a+clone_follow_W00a",
+     "clone_lead_W00b+clone_follow_W00b",
+     "clone_lead_W01a+clone_follow_W01a",
+     "clone_lead_W02a+clone_follow_W02a",
+     "lead0+follow2",
+     "lead1+follow3"
+    ]
+   },
+   "required": {},
+   "required_pass": true
+  },
+  "q19_variants": null,
+  "repair": "otherside_az-10",
+  "repair_tried": [
+   "az+10",
+   "az-10",
+   "az+20",
+   "az-20",
+   "otherside",
+   "otherside_az+10",
+   "otherside_az-10"
+  ],
+  "camera_real": false,
+  "crowd_in_view_keys": [
+   "clone_follow_C0",
+   "clone_follow_W00a",
+   "clone_follow_W00b",
+   "clone_follow_W01a",
+   "clone_follow_W02a",
+   "clone_follow_W03a",
+   "clone_lead_C0",
+   "clone_lead_C1",
+   "clone_lead_W00a",
+   "clone_lead_W00b",
+   "clone_lead_W01a",
+   "clone_lead_W02a"
+  ],
+  "class_covered_by_crowd": [],
+  "crowd_seen_40px": {
+   "clone_follow_W03a": {
+    "frames": [
+     7141,
+     7159
+    ],
+    "samples": 10,
+    "max_r": 45.1,
+    "dark": false,
+    "slot": "W03a"
+   }
+  },
+  "crowd_cleared_for_crew": null
+ }
+}
