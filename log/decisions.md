@@ -3091,3 +3091,10 @@ Decisions 145, 148.
 - **What reads:** on the left little finger (the agent's choice in 145) the signet reads in S4.2 and, as a dot, in S11.3; her thin ring never (about 1 px); the pale band in S6.2 only at 3160. On the right little finger it would read in S3.2 and a little in S6.4 and not in S4.2 or S11.3. No one hand reads in all five motif shots.
 - **Waits:** the hold is being posed again (148), and the ring's finger and the angle of the hand follow from it. Then: the hand is chosen from the new hold; S2.1, S3.2 and S6.4 get a closer or brighter framing of the hands, since the motif is worth nothing unread; S10.6's ring goes in its generated hand.
 - **Off:** `config/m5_rings.json` `enabled` false. No shot is re-rendered for them alone.
+
+## 150. 2026-12-01 — Paused with rig round 42 at its second gate: the tuck's upright lead looks right, its contact doesn't, and the whip fixes are partly met (agent, from production log 131; for M5)
+
+- **The tuck's pose** (upright, almost a high five, tipping over) reads as the human described, by eye. It isn't accepted: contact at counts 3.4 to 3.8 (0 to 2 cm2, 10 to 18 mm in), the kink in her elbow and the neighbour's arm.
+- **On resuming, first:** the open hold is chosen (decisions 148), since the hold's contact and the tuck's are measured the same way and the fix may share a cause (her hand leaves its smooth target as her forearm swings; the agent suspects her in-plane wrist limits, not proved). Then G's counts 3.4 to 3.8 and its side effects, then A, B, E and the thumb, then the class once.
+- **The agent's questions, answered by the agent for then:** contact must hold through counts 3.4 to 3.8 too (the hands stay joined while she turns), at a lower target than the lead (4 cm2, at most 3 mm in); the cloth-far miss is not accepted on the way in where the hand shows; the four solves run against the order are discarded (left in scratch, not used).
+- **Standing:** nothing in the whole round is installed; HEAD's dance is the one the slices show.

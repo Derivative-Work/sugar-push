@@ -25103,3 +25103,17 @@ Agent draft. Stills only, no shot re-rendered, nothing committed, at most two Bl
 - **Looked at:** the sheets for S4.2, S6.2 and the right-hand test. S4.2's signet is a gold glint at 1516 and 1528 and gone at 1560; S6.2's pale band at 3160 is a slightly lighter band on the finger, not white, red or raw, and can't be told at 3142 and 3144, where the hands are out of focus; on his right hand S3.2 shows a small glint at 1187 and 1207, S6.4 only blackness. S2.1's, S3.2's, S6.4's and S11.3's sheets were not looked at by me.
 - **Read in the diff:** `rings` and the config only act with `enabled` true, or on `M5_RINGS_JSON`. I set `enabled` to false (it was true), so no re-render carries the rings until the hold, the hand and the cameras are settled.
 - **Not done:** the 30 to 42 shots that would change; none re-rendered.
+
+## 131. 2026-12-01 — M3/M5: rig round 42's second stage: the whip fixes partly met, the tuck's upright lead built but its contact fails; not installed (built by a subagent, reviewed by the agent; decisions 146, 147, 148, 150; Blender 5.2.5)
+
+Config `scratch/m3_dance/r42/cfg/final_AE.json` (A to E), `G12.json` (A to E plus the tuck, windows verse 1 44 to 56 and rotation 1 56 to 70), code `scratch/m3_dance/r42/fz2/`; stills `renders/m5/scenes_review42g/`; new tools `scripts/m5/twoway.py` and `rep.py`. The agent's own numbers and log: `log/drafts/m3_dance_v2.md`, "Round 42, second stage".
+
+- **A, one level turn of his hand in:** the tip stays within 8 cm below and 1 cm above the wrist; the wrist bend still changes direction 3 to 8 times a whip. **B, the release:** 16 of 22 whips over the limit by 0.03 to 0.15 m/s. **C, height:** met in 17 of 22 (the other five equal installed). **D, her arrival:** 4 and 7 mm. **E, her leaving:** 24 to 34 mm in four. **Thumb:** nine whips still hold 16 to 21 mm of his hand's skin in her. **The cloth rule:** 20 to 38 mm in on the way in. **Her wrist:** the elbow's swivel alone doesn't reach 8 mm; a 2 cm lift brings the peak to 4 to 12.
+- **G, the tuck:** at counts 2.5 to 3.0 the hands are upright, fingers 65 to 85 degrees, palms facing; they tip flat by 4.5. Contact 8 to 11 cm2 at 2.5 to 3.0 and 0 to 2 at 3.4 to 3.8, 10 to 18 mm inside; a kink in her right elbow (3.1 to 3.9 cm); a neighbour (lead0's follow1) moved up to 21 cm in rotation 1 (cause not traced). Not done: the couple at 156, free-spin tucks, clones, heights of the crowd.
+- **The agent's slips, in its own report:** four real solves (verse 3, D and its clone, with and without the lean) run against the order to replay only, kept in `cap/h_*`, not used for any result; several batches without counting Blenders first; unreliable home-made contact tools, replaced by `grip2/contact.py`.
+
+#### Lead agent's review
+
+- **Looked at:** the tuck at 48 from the side and at 60 from S3.2's camera (`review/m5_tuck_gate.jpg`): counts 2 to 3 read as an upright, almost-high-five lead, and the hands tip over to the flat pivot by the fifth row; the hands part visibly at 1014 to 1019 (48), as the agent says. **Not looked at:** the other stills; the whip fixes' stills past the 4088 sheet the agent viewed (it says it viewed only two); no check of mine has been re-run on `fz2`.
+- **Not installed.** The four stray solves are left in scratch and not used.
+- **Paused here** at the human's request (human interventions 51): nothing sent back.
