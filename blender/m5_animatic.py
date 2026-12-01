@@ -469,6 +469,7 @@ def setup_scene(sid, kind, fl, info, BR, log):
         rep["props"] = door_props(BR, fs, sub)
         rep["skin_inset"] = inset_also("scene", fs, only=("follow3",))
         rep["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fs.dancers.items()])
+        rep["rings"] = rings([("follow3", list(fs.dancers["follow3"].coll.all_objects), fs.dancers["follow3"].rig, "follow3")] if "follow3" in fs.dancers else [], int(RING_F0))
         names = [n for n in ("follow3", "stranger") if n in fs.dancers]
     # against the rig's export, every frame both have
     Z = np.load(ref)
@@ -747,6 +748,216 @@ def hair_clear(who):
         bpy.context.view_layer.update()
         out[name] = {"garment": o.name, "verts": int((w > 0.001).sum()), "amp_mm": Dc["amp_mm"]}
     return out
+
+
+# ---------------------------------------------------------------- the rings (config/m5_rings.json; blender/m5_rings.py)
+
+def rings_cfg():
+    p = Path(os.environ["M5_RINGS_JSON"]) if os.environ.get("M5_RINGS_JSON") else ROOT / "config" / "m5_rings.json"          # (the variable: a test's own config)
+    C = json.loads(p.read_text()) if p.exists() and not os.environ.get("M5_NO_RINGS") else {}
+    return C if C.get("enabled") else None
+
+
+def rest_body(objs, rig, spec, bones=None):
+    """the body's skin near one finger at rest, as rendered (the pushes and dents in, the masks on): blender/m5_rings.py's arrays, and the
+    body object. The rig must stand at rest (pose_position REST) and the scene updated."""
+    ms = [o for o in objs if o.type == "MESH" and not o.hide_render and len(o.data.polygons)]
+    if not ms:
+        return None, None
+    body = max(ms, key=lambda o: len(o.data.vertices))
+    names = [b.name for b in rig.data.bones]
+    plain = [b.replace("mixamorig:", "") for b in names]
+    bi = {b: i for i, b in enumerate(plain)}
+    rest = np.array([np.array(b.matrix_local) for b in rig.data.bones])
+    dep = bpy.context.evaluated_depsgraph_get()
+    e = body.evaluated_get(dep)
+    me = e.to_mesh()
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    mw = np.linalg.inv(np.array(rig.matrix_world)) @ np.array(e.matrix_world)
+    V = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+    me.calc_loop_triangles()
+    t = np.empty(len(me.loop_triangles) * 3, np.int32)
+    me.loop_triangles.foreach_get("vertices", t)
+    T = t.reshape(-1, 3)
+    ln = np.empty(len(me.loop_triangles) * 3, np.int32)
+    me.loop_triangles.foreach_get("loops", ln)
+    uv = None
+    if me.uv_layers:
+        u = np.empty(len(me.loops) * 2)
+        me.uv_layers.active.data.foreach_get("uv", u)
+        uv = u.reshape(-1, 2)[ln.reshape(-1, 3)]
+    mi = np.empty(len(me.loop_triangles), np.int32)
+    me.loop_triangles.foreach_get("material_index", mi)
+    # the weights of the vertices near the finger only
+    b = f'{spec["side"]}Hand{spec["finger"]}1'
+    h, nx = rest[bi[b]][:3, 3], rest[bi[f'{spec["side"]}Hand{spec["finger"]}2']][:3, 3]
+    near = np.nonzero(np.linalg.norm(V - (h + nx) / 2, axis=1) < 0.09)[0]
+    gi = [bi.get(g.name.replace("mixamorig:", ""), -1) if g.name in names or g.name.replace("mixamorig:", "") in bi else -1 for g in body.vertex_groups]
+    I = np.full((n, 6), -1, int)
+    X = np.zeros((n, 6))
+    for v in near:
+        w = sorted(((g.weight, gi[g.group]) for g in me.vertices[int(v)].groups if g.group < len(gi) and gi[g.group] >= 0 and g.weight > 0), reverse=True)[:6]
+        for j, (x, k) in enumerate(w):
+            I[v, j], X[v, j] = k, x
+    s = X.sum(1, keepdims=True)
+    X = np.where(s > 0, X / np.maximum(s, 1e-9), 0)
+    e.to_mesh_clear()
+    return {"V": V, "T": T, "K": np.zeros(len(T), int), "I": I, "X": X, "bones": plain, "rest": rest, "uv": uv, "mi": mi, "names": names}, body
+
+
+def ring_material(spec, name):
+    m = bpy.data.materials.get(name)
+    if m is None:
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        bs = m.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Base Color"].default_value = (*spec["gold"], 1.0)
+        bs.inputs["Metallic"].default_value = spec["metallic"]
+        bs.inputs["Roughness"].default_value = spec["roughness"]
+    return m
+
+
+def rings(who, f0):
+    """who: [(name, objects, rig, kind)], kind "lead" or "follow3" (a lead's signet; her ring before config hers.gone_from_frame, the pale band
+    from it). f0: the shot's first frame. Made at rest, moved by the armature like the skin. Returns {name: facts}."""
+    C = rings_cfg()
+    if C is None or not who:
+        return {}
+    import m5_rings as MR
+    out = {}
+    was = {}
+    for _n, _o, rig, _k in who:
+        if rig.data.name not in was:                # (several rigs may share one armature's data: its own setting is kept once)
+            was[rig.data.name] = (rig, rig.data.pose_position)
+        rig.data.pose_position = "REST"
+    masks = []
+    for _n, objs, _r, _k in who:
+        for o in objs:
+            if o.type == "MESH" and not o.hide_render:
+                for md in o.modifiers:
+                    if md.type == "MASK":
+                        masks.append((md, md.show_viewport))
+                        md.show_viewport = md.show_render
+                    elif md.type == "SUBSURF":
+                        masks.append((md, md.show_viewport))
+                        md.show_viewport = False
+    bpy.context.view_layer.update()
+    built = []
+    for name, objs, rig, kind in who:
+        spec = C["signet"] if kind == "lead" else C["hers"]
+        gone = kind == "follow3" and f0 >= C["hers"]["gone_from_frame"]
+        P, body = rest_body(objs, rig, spec)
+        if P is None:
+            continue
+        if gone:
+            out[name] = dict(pale_band(P, body, spec, C["pale_band"], MR), gone=True)
+            continue
+        g = MR.build(P, spec["side"], spec["finger"], spec)
+        if g is None:
+            out[name] = {"error": "the finger isn't free there"}
+            continue
+        built.append((name, rig, body, g, P, spec, kind))
+    for rig, p in was.values():
+        rig.data.pose_position = p
+    for md, p in masks:
+        md.show_viewport = p
+    for name, rig, body, g, P, spec, kind in built:
+        me = bpy.data.meshes.new(f"m5_ring_{name}")
+        me.from_pydata([tuple(v) for v in g["V"]], [], [tuple(int(i) for i in f) for f in g["F"]])
+        me.update()
+        for p in me.polygons:
+            p.use_smooth = True
+        ob = bpy.data.objects.new(f"m5_ring_{name}", me)
+        for c in body.users_collection:
+            c.objects.link(ob)
+        ob.parent = rig
+        ob.matrix_parent_inverse = Matrix.Identity(4)
+        ob.matrix_basis = Matrix.Identity(4)
+        me.materials.append(ring_material(spec, f"m5_ring_{kind}"))
+        for i, b in enumerate(P["names"]):
+            w = g["W"][:, i]
+            if w.max() > 1e-4:
+                vg = ob.vertex_groups.new(name=b)
+                for v in np.nonzero(w > 1e-4)[0]:
+                    vg.add([int(v)], float(w[v]), "REPLACE")
+        md = ob.modifiers.new("Armature", "ARMATURE")
+        md.object = rig
+        out[name] = {"kind": kind, **g["facts"]}
+    bpy.context.view_layer.update()
+    return out
+
+
+def pale_band(P, body, spec, band, MR):
+    """the skin of one finger a little lighter in a soft-edged band, painted into a copy of the skin's own picture (in memory: the library's is
+    never touched), on a copy of the body's material. Returns what was painted."""
+    bi = {b: i for i, b in enumerate(P["bones"])}
+    h, ax, L, dorsal, e2 = MR.frame(P["rest"], bi, spec["side"], spec["finger"])
+    mid = h + ax * L * spec["at"]
+    tri = P["V"][P["T"]]
+    c = tri.mean(1)
+    half = band["width_mm"] * MR.MM / 2 + band["soft_mm"] * MR.MM + 0.004
+    lon = np.abs((c - mid) @ ax)
+    lat = np.linalg.norm((c - mid) - ((c - mid) @ ax)[:, None] * ax, axis=1)
+    pick = np.nonzero((lon < half) & (lat < 0.0115))[0]                    # (this finger's own, not its neighbours')
+    if P["uv"] is None or not len(pick):
+        return {"error": "no picture"}
+    mats = {}
+    painted = 0
+    done = set()
+    for k in pick:
+        mt = body.material_slots[P["mi"][k]].material if P["mi"][k] < len(body.material_slots) else None
+        if mt is None or not mt.use_nodes:
+            continue
+        mats.setdefault(mt.name, (mt, []))[1].append(k)
+    for nm, (mt, ks) in mats.items():
+        cm = mt.copy()
+        cm.name = "m5_pale_" + nm
+        for nd in cm.node_tree.nodes:
+            img = getattr(nd, "image", None)
+            if nd.type != "TEX_IMAGE" or img is None:
+                continue
+            w, h_ = img.size
+            px = np.empty(w * h_ * 4, np.float32)
+            img.pixels.foreach_get(px)
+            px = px.reshape(h_, w, 4)
+            M = np.zeros((h_, w), np.float32)
+            for k in ks:
+                uv = P["uv"][k] * [w, h_] - 0.5
+                x0, x1 = int(np.floor(uv[:, 0].min())) - 1, int(np.ceil(uv[:, 0].max())) + 1
+                y0, y1 = int(np.floor(uv[:, 1].min())) - 1, int(np.ceil(uv[:, 1].max())) + 1
+                X, Y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+                a, b, c_ = uv
+                den = (b[1] - c_[1]) * (a[0] - c_[0]) + (c_[0] - b[0]) * (a[1] - c_[1])
+                if abs(den) < 1e-9:
+                    continue
+                u = ((b[1] - c_[1]) * (X - c_[0]) + (c_[0] - b[0]) * (Y - c_[1])) / den
+                v = ((c_[1] - a[1]) * (X - c_[0]) + (a[0] - c_[0]) * (Y - c_[1])) / den
+                q = 1 - u - v
+                tol = 0.12
+                m = (u > -tol) & (v > -tol) & (q > -tol) & (X >= 0) & (X < w) & (Y >= 0) & (Y < h_)
+                pos = u[..., None] * tri[k][0] + v[..., None] * tri[k][1] + q[..., None] * tri[k][2]
+                d = np.abs((pos - mid) @ ax)
+                r = np.linalg.norm((pos - mid) - ((pos - mid) @ ax)[..., None] * ax, axis=-1)
+                s = np.clip((band["width_mm"] * MR.MM / 2 + band["soft_mm"] * MR.MM - d) / (band["soft_mm"] * MR.MM), 0, 1)
+                s = s * s * (3 - 2 * s) * (r < 0.0125)
+                for yy, xx, sv in zip(Y[m], X[m], s[m]):
+                    M[yy, xx] = max(M[yy, xx], sv)
+            g = 1.0 + (band["lighten"] - 1.0) * M[..., None]
+            px[..., :3] = np.clip(px[..., :3] * g, 0, 1)
+            cp = bpy.data.images.new(f"m5_pale_{img.name}", w, h_, alpha=True, float_buffer=img.is_float)
+            cp.colorspace_settings.name = img.colorspace_settings.name
+            cp.alpha_mode = img.alpha_mode
+            cp.pixels.foreach_set(px.ravel())
+            cp.update()
+            nd.image = cp
+            painted = int((M > 0.5).sum())
+        for sl in body.material_slots:
+            if sl.material is not None and sl.material.name == nm:
+                sl.link = "OBJECT"
+                sl.material = cm
+    return {"painted_px": painted, "triangles": int(len(pick)), "lighten": band["lighten"]}
 
 
 _TUCK = None
@@ -1517,9 +1728,13 @@ def setup_clones(sid, C, log, BR, STG):
     log["thumb_tuck"] = thumb_tuck(fl.dancers, "final") if os.environ.get("CLONE_RIG", "").endswith("clone_rig_D.json") else {}
     log["skin_inset"] = {"clones": inset_also("clones", fl)}
     log["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
+    log["rings"] = rings([(n, list(d_.coll.all_objects), d_.rig, "lead" if n.startswith(("lead", "clone_lead")) else "follow3") for n, d_ in fl.dancers.items()
+                          if n.startswith(("lead", "clone_lead")) or n == "follow3"], int(RING_F0))
     if vf is not None:
         log["skin_inset"]["variant"] = inset_also("variant", vf)
         log["hair_clear_variant"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in vf.dancers.items()])
+        log["rings_variant"] = rings([(n, list(d_.coll.all_objects), d_.rig, "lead" if n.startswith("lead") else "follow3") for n, d_ in vf.dancers.items()
+                                      if n.startswith("lead") or n == "follow3"], int(RING_F0))
     # the clone couple, each role its own source collection, instanced on every slot
     sc = bpy.context.scene
     srcs = {}
@@ -1871,6 +2086,9 @@ def gpu_wait(log):
         waited += 15
 
 
+RING_F0 = 0
+
+
 def do_shot(a):
     T0 = time.time()
     global ARGS
@@ -1890,6 +2108,8 @@ def do_shot(a):
         C = dict(C, stand_in_camera=PHc)
     paper = C["status"] == "paper"
     rows, cam, (f0, f1) = time_map(sid, C)
+    global RING_F0
+    RING_F0 = int(rows[0][0])
     W0 = AN["spans"][window_of(int(rows[0][1]))]
     if W0.get("kind") == "clones":
         fz = freeze_frame()          # from the freeze's first frame every joint is that frame's (round 30)
@@ -2014,6 +2234,9 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         log["skin_inset"] = inset_skin([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
         log["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
         log["thumb_tuck"] = thumb_tuck(fl.dancers, "class")
+        # (leads are whoever the plan has leading; the instructor and the featureless third dancer wear none)
+        log["rings"] = rings([(n, list(d_.coll.all_objects), d_.rig, "lead" if n.startswith("lead") else "follow3") for n, d_ in fl.dancers.items()
+                              if (n.startswith("lead") or n == "follow3") and n not in class_hidden and d_.track.role != "instructor"], int(RING_F0))
         # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
         jname = win if W["class"] is not None else "verse1"
         J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
@@ -2167,6 +2390,23 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
                 dd[name] = {"rig": r_p, "src": src, "coll": c_p, "method": "retarget", "item": rt.items[-1]}
         src_coll.hide_render = True
         log["crowd_tints"] = tints
+        # (a crowd lead's ring only where its face would be crowd_min_px or more in some frame)
+        RC_ = rings_cfg()
+        ringed, small = [], []
+        for name, d_ in dd.items():
+            if RC_ is None or not name.startswith("lead") or poses[name]["kp"] is None:
+                continue
+            fp_ = cam["lens"] / cam["sensor_width"] * size[0]
+            best = 0.0
+            kk_ = np.clip(np.searchsorted(poses[name]["frames"], [int(round(r[1])) for r in rows_r]), 0, len(poses[name]["frames"]) - 1)
+            for (f_, t_, M_, _), k_ in zip(rows_r, kk_):
+                q_ = (np.asarray(poses[name]["kp"][k_][7], float) - np.asarray(M_)[:3, 3]) @ np.asarray(M_)[:3, :3]
+                if q_[2] < -0.2 and abs(fp_ * q_[0] / -q_[2]) < size[0] * 0.6 and abs(fp_ * q_[1] / -q_[2]) < size[1] * 0.6:
+                    best = max(best, RC_["signet"]["face_mm"][0] * 0.001 * fp_ / -q_[2])
+            (ringed if best >= RC_["crowd_min_px"] else small).append((name, round(best, 1)))
+        if ringed:
+            log["rings_crowd"] = rings([(n, [o for o in dd[n]["coll"].all_objects if o.type == "MESH"], dd[n]["rig"], "lead") for n, _ in ringed], int(RING_F0))
+        log["rings_crowd_px"] = {"on": dict(ringed), "left_out": dict(small)}
         t3 = time.time()
         # the retarget, every integer frame of the scene times (meshes out of the depsgraph meanwhile)
         meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_viewport]

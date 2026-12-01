@@ -1,0 +1,49 @@
+{
+ "_doc": "The rings (the brief's motifs: 'The signet ring', 'Her ring and the clock'), in the animatic's dressing: meshes fitted to each person's own finger at rest (blender/m5_rings.py), moved with the skin under them. Hand and finger are the coordinator's choice (log/drafts/m5_animatic3.md): the brief, the cut list and the plan's fields name neither. Off: enabled false.",
+ "enabled": false,
+ "signet": {
+  "side": "Left",
+  "finger": "Pinky",
+  "at": 0.66,
+  "band_mm": 2.6,
+  "thick_mm": 1.1,
+  "clear_mm": 0.08,
+  "face_mm": [
+   10.0,
+   8.0
+  ],
+  "face_up_mm": 1.5,
+  "who": "every lead (the instructor and the featureless third dancer left out)",
+  "gold": [
+   0.83,
+   0.58,
+   0.22
+  ],
+  "metallic": 1.0,
+  "roughness": 0.3
+ },
+ "hers": {
+  "side": "Right",
+  "finger": "Ring",
+  "at": 0.56,
+  "band_mm": 2.0,
+  "thick_mm": 0.8,
+  "clear_mm": 0.08,
+  "who": "follow3",
+  "gold": [
+   0.83,
+   0.58,
+   0.22
+  ],
+  "metallic": 1.0,
+  "roughness": 0.3,
+  "gone_from_frame": 3140
+ },
+ "pale_band": {
+  "width_mm": 3.2,
+  "soft_mm": 0.8,
+  "lighten": 1.32,
+  "_lighten": "the skin's own colour times this in the picture's own (sRGB) values: 1.16 doesn't show, 2.2 is white; looked at in S6.2 3160"
+ },
+ "crowd_min_px": 3.0
+}

@@ -3084,3 +3084,10 @@ Decisions 94, 143, 144. Production log 129.
 - **Rig round 42** stops after the tuck gate: the class is not solved until the hold is chosen, so the class, D, the clones and the crowd are solved, installed and re-rendered once.
 - **Not next:** more video generation, closer cameras, or hiding the gap. They repeat what Blender shows.
 - **If the human sends photos of their own hands** (offered): looked at by eye to pose the hold, kept private with the other reference photos, never a model input, never on screen. They would be reference photos of a hand pose, not video of dancing, so the credits' claim (decisions 134, human interventions 47) stays true; the credits can say a photo was looked at for the pose.
+
+## 149. 2026-12-01 — The rings are built and off until the hold is chosen; which hand, and which cameras, are decided then (agent, from production log 130; for M5)
+
+Decisions 145, 148.
+- **What reads:** on the left little finger (the agent's choice in 145) the signet reads in S4.2 and, as a dot, in S11.3; her thin ring never (about 1 px); the pale band in S6.2 only at 3160. On the right little finger it would read in S3.2 and a little in S6.4 and not in S4.2 or S11.3. No one hand reads in all five motif shots.
+- **Waits:** the hold is being posed again (148), and the ring's finger and the angle of the hand follow from it. Then: the hand is chosen from the new hold; S2.1, S3.2 and S6.4 get a closer or brighter framing of the hands, since the motif is worth nothing unread; S10.6's ring goes in its generated hand.
+- **Off:** `config/m5_rings.json` `enabled` false. No shot is re-rendered for them alone.
