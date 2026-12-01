@@ -457,6 +457,7 @@ def setup_scene(sid, kind, fl, info, BR, log):
             rep["stranger_look"] = featureless(list(fs.dancers["stranger"].coll.all_objects), SA["stranger_alpha"])
         rep["props"] = door_props(BR, fs, sub)
         rep["skin_inset"] = inset_also("scene", fs, only=("follow3",))
+        rep["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fs.dancers.items()])
         names = [n for n in ("follow3", "stranger") if n in fs.dancers]
     # against the rig's export, every frame both have
     Z = np.load(ref)
@@ -615,6 +616,125 @@ def door_props(BR, fs, sub="door"):
                 o_.hide_render = not show
                 o_.keyframe_insert("hide_render", frame=f)
         out["phone_frames"] = [a_, z_]
+    return out
+
+
+TEX_BLEED = ("female_casualsuit01",)          # clothes whose painted islands stop short of their faces' UVs (pale grey background shows at seams)
+
+
+def texture_bleed():
+    """The female T-shirt's diffuse texture: its pale grey background shows as lines at the sleeve joins and the neckline (faces' UVs reach
+    past the painted island). Each image used is copied in memory, its background filled from the painted colour's edge outward (never the library
+    file), and the copy put in every material that used it. Returns {image: pixels filled}."""
+    out = {}
+    done = {}
+    # (the materials are linked from the library and can't be edited: a local copy of each, put in the objects' own material slots)
+    mats = {}
+    for ob in list(bpy.data.objects):
+        if ob.type != "MESH" or ob.library is not None:
+            continue                        # (the library's own objects are read-only and never rendered)
+        for sl in ob.material_slots:
+            mat = sl.material
+            if mat is not None and mat.use_nodes and any(k in mat.name.lower() for k in TEX_BLEED) and not mat.name.startswith("m5_bleed_"):
+                if mat.name not in mats:
+                    cm = mat.copy()
+                    cm.name = "m5_bleed_" + mat.name
+                    mats[mat.name] = cm
+                sl.link = "OBJECT"
+                sl.material = mats[mat.name]
+    for mat in mats.values():
+        for nd in mat.node_tree.nodes:
+            img = getattr(nd, "image", None)
+            if nd.type != "TEX_IMAGE" or img is None or "diffuse" not in (img.name + nd.name).lower() or "m5_bleed" in img.name:
+                continue
+            if img.name not in done:
+                w, h = img.size
+                px = np.empty(w * h * 4, np.float32)
+                img.pixels.foreach_get(px)
+                px = px.reshape(h, w, 4)
+                mx, mn = px[..., :3].max(2), px[..., :3].min(2)
+                bg = (mn > 0.78) & (mx - mn < 0.05)                   # the neutral pale background
+                rows_ = (np.arange(h)[:, None] > 0.55 * h) | (np.arange(w)[None, :] > 0.72 * w)     # (the upper half and the right edge hold the T-shirt's islands: anything lighter than
+                bg |= rows_ & (mx > 0.62)                             # the shirt there is the background or its soft border, not cloth)
+                for _ in range(3):                                    # and its soft border
+                    b2 = bg.copy()
+                    b2[1:] |= bg[:-1]
+                    b2[:-1] |= bg[1:]
+                    b2[:, 1:] |= bg[:, :-1]
+                    b2[:, :-1] |= bg[:, 1:]
+                    bg = b2
+                known = ~bg
+                col = px[..., :3].copy()
+                for _ in range(48):                                   # (48 px of 2048 outward: past the seams' overhang)
+                    if known.all():
+                        break
+                    acc = np.zeros_like(col)
+                    cnt = np.zeros(known.shape, np.float32)
+                    for (a_, b_) in (((slice(1, None), slice(None)), (slice(None, -1), slice(None))), ((slice(None, -1), slice(None)), (slice(1, None), slice(None))),
+                                     ((slice(None), slice(1, None)), (slice(None), slice(None, -1))), ((slice(None), slice(None, -1)), (slice(None), slice(1, None)))):
+                        acc[a_] += col[b_] * known[b_][..., None]
+                        cnt[a_] += known[b_]
+                    new = (~known) & (cnt > 0)
+                    col[new] = acc[new] / cnt[new][:, None]
+                    known |= new
+                # (the rest of the background: the upper, shirt islands' average colour: a join's faces stretch far past the edge)
+                far = bg & ~known
+                upper = (~bg) & (np.arange(h)[:, None] > 0.55 * h)
+                col[far] = px[..., :3][upper].mean(0) if upper.any() else px[..., :3][~bg].mean(0)
+                px[..., :3] = np.where(bg[..., None], col, px[..., :3])
+                cp = bpy.data.images.new(f"m5_bleed_{img.name}", w, h, alpha=True, float_buffer=img.is_float)
+                cp.colorspace_settings.name = img.colorspace_settings.name
+                cp.alpha_mode = img.alpha_mode
+                cp.pixels.foreach_set(px.ravel())
+                cp.update()
+                done[img.name] = cp
+                out[img.name] = int(bg.sum())
+            nd.image = done[img.name]
+    return out
+
+
+def hair_clear(who):
+    """Her long hair over her shirt (config/m5_hair_clear.json): the shirt's back dented in by a constant, smooth displacement before the
+    armature, in the garment's own rest space, where the hair's outer surface lies a few mm under the cloth. Nothing per frame, nothing
+    opened, the hair untouched. who: [(name, objects, rig)]. Returns {name: {...}}."""
+    cfgp = ROOT / "config" / "m5_hair_clear.json"
+    CF = json.loads(cfgp.read_text()) if cfgp.exists() else {}
+    if not CF.get("enabled") or os.environ.get("M5_NO_HAIR_CLEAR"):
+        return {}
+    out = {}
+    for name, objs, rig in who:
+        Dc = CF["dancers"].get(name)
+        if not Dc:
+            continue
+        gar = [o for o in objs if o.type == "MESH" and not o.hide_render and len(o.data.polygons) and Dc["garment"] in o.name.lower()]
+        if not gar:
+            out[name] = {"garment": "not found"}
+            continue
+        o = max(gar, key=lambda q: len(q.data.vertices))
+        was, rig.data.pose_position = rig.data.pose_position, "REST"
+        bpy.context.view_layer.update()
+        T = rig.matrix_world.inverted() @ o.matrix_world
+        o.data = o.data.copy()
+        me = o.data
+        co = np.array([list(T @ v.co) for v in me.vertices])
+        fall = Dc["falloff_m"]
+        dx = np.maximum(np.abs(co[:, 0]) - Dc["half_x"], 0.0)
+        dz = np.maximum(np.abs(co[:, 2] - Dc["center_z"]) - Dc["half_z"], 0.0)
+        w = np.clip(1.0 - np.hypot(dx, dz) / fall, 0.0, 1.0)
+        w = w * w * (3 - 2 * w)
+        # (only the back: the vertex normals that point backward)
+        nv = np.array([list((T.to_3x3() @ v.normal).normalized()) for v in me.vertices])
+        b = np.clip((nv[:, 1] - 0.2) / 0.3, 0.0, 1.0)
+        w = w * (b * b * (3 - 2 * b))
+        vg = o.vertex_groups.new(name="m5_hairclear")
+        for i in np.nonzero(w > 0.001)[0]:
+            vg.add([int(i)], float(w[i]), "REPLACE")
+        md = o.modifiers.new("m5_hairclear", "DISPLACE")
+        md.direction, md.strength, md.mid_level, md.vertex_group = "NORMAL", -Dc["amp_mm"] / 1000.0, 0.0, "m5_hairclear"
+        o.modifiers.move(len(o.modifiers) - 1, 0)
+        rig.data.pose_position = was
+        bpy.context.view_layer.update()
+        out[name] = {"garment": o.name, "verts": int((w > 0.001).sum()), "amp_mm": Dc["amp_mm"]}
     return out
 
 
@@ -1291,8 +1411,10 @@ def setup_clones(sid, C, log, BR, STG):
             o.hide_render = True
     # (skin through cloth, as the class's: the clone sources before they're instanced, solve D's own-look lead, a variant's floor)
     log["skin_inset"] = {"clones": inset_also("clones", fl)}
+    log["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
     if vf is not None:
         log["skin_inset"]["variant"] = inset_also("variant", vf)
+        log["hair_clear_variant"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in vf.dancers.items()])
     # the clone couple, each role its own source collection, instanced on every slot
     sc = bpy.context.scene
     srcs = {}
@@ -1781,6 +1903,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
                 o.hide_render = True
         # (skin through cloth: decisions 119's follow-up, the wound guardrail)
         log["skin_inset"] = inset_skin([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
+        log["hair_clear"] = hair_clear([(n, list(d_.coll.all_objects), d_.rig) for n, d_ in fl.dancers.items()])
         # the class's solve against the accepted joints (renders/m3/dance/<span>/joints.npz) over the shot's frames
         jname = win if W["class"] is not None else "verse1"
         J = np.load(ROOT / "renders" / "m3" / "dance" / jname / "joints.npz")
@@ -2055,6 +2178,7 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
     elif a.frames:
         x0, x1 = (int(v) for v in a.frames.split("-"))
         todo = [r for r in rows if x0 <= r[0] <= x1]
+    log["texture_bleed"] = texture_bleed()
     log["gpu_wait_s"] = gpu_wait(log)
     s11 = AN["s1_1"] if sid == "S1.1" else None
     rendered, copied, per_frame = 0, 0, []

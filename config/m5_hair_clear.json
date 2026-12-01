@@ -1,0 +1,7 @@
+{
+ "_doc": "the Follow's long hair: her shirt showed through it between the shoulder blades (two patches, 3-8 mm of shirt above the hair's outer surface, in every pose). The shirt is dented inward there by a constant displacement before the armature (in the garment's rest space, smooth to nothing), so nothing flickers and nothing opens; the hair is untouched. Measured over every class window and solve D: enclosed shirt pixels seen from behind about 3,500 mm2 to 0 (scratch/m5_hair/holes.py).",
+ "enabled": true,
+ "dancers": {
+  "follow3": {"garment": "casualsuit", "amp_mm": 12.0, "center_z": 1.275, "half_z": 0.075, "half_x": 0.055, "falloff_m": 0.05, "_frame": "metres in the dancer's rig's rest frame; x 0 is the spine, back is +y"}
+ }
+}
