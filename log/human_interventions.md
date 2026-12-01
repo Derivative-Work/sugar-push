@@ -683,3 +683,13 @@ Append-only. Every human action: when, what, and why.
 
 - **Note** (verbatim): "tangent: for the credits/derived from page it's probably worth explicitly noting that the dance is an original simulation and that no video of actual dancers was used (I'm planning on titling one of the shorts "I taught Claude to dance" or similar)"
 - **Done by the agent:** a 'Dance' line on the end card's "Derived from" page (decisions 134), draft wording for the human to change.
+
+## 48. 2026-12-01 — The tuck is led with the hand vertical, almost a high five
+
+- **Shown before:** the second look test's two side-by-sides (S3.2's tuck in Blender, hands flat palm to palm).
+- **Note** (verbatim): "The tuck is typically lead by having the hand be vertical - almost, but not quite, a high five. What's already here for tucks is sometimes seen if the height difference is significant"
+- **Read as:**
+  - In the lead of a tuck his hand is upright, fingers up, palm toward her, hers upright against it; a little short of a full high five. Still palm to palm (human interventions 43), still nobody grabs.
+  - The flat hands we have are kept only for couples with a significant height difference, and not for all of them.
+  - The note speaks of leading the tuck. Through the turn itself it says nothing; the agent's default is that the hands tip over as they go above her head and her hand turns in his, since upright palms can't pivot as she goes round. Asked.
+- **Done by the agent:** decisions 147; every tuck measured; sent to the rig agent as part of round 42's class solve, with a gate on two tucks first.
