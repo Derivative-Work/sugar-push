@@ -3098,3 +3098,14 @@ Decisions 145, 148.
 - **On resuming, first:** the open hold is chosen (decisions 148), since the hold's contact and the tuck's are measured the same way and the fix may share a cause (her hand leaves its smooth target as her forearm swings; the agent suspects her in-plane wrist limits, not proved). Then G's counts 3.4 to 3.8 and its side effects, then A, B, E and the thumb, then the class once.
 - **The agent's questions, answered by the agent for then:** contact must hold through counts 3.4 to 3.8 too (the hands stay joined while she turns), at a lower target than the lead (4 cm2, at most 3 mm in); the cloth-far miss is not accepted on the way in where the hand shows; the four solves run against the order are discarded (left in scratch, not used).
 - **Standing:** nothing in the whole round is installed; HEAD's dance is the one the slices show.
+
+## 151. 2026-12-01 — Three holds for the human to choose from, A recommended; the human's photos come first (agent, from production log 132; for M5)
+
+Decisions 148.
+- **The still works:** each candidate has 11 to 15 cm2 of skin contact (now under 1) and closes the gap. **Recommended: A** (fingers in to the middle joint, the same in stretch and compression); B is a lighter hook; C reads as a raised flat hand.
+- **To settle with the human's photos, before the rig is built:**
+  1. Her fingers cross his index before his middle and ring, because his index is above them when his hand is sideways. Is that how the hold sits, or do they go past it?
+  2. Where his thumb rests: in A and B it stands well out from his hand, seen from above.
+  3. His index and pinky "out a bit": in A and B his fingers read fairly flat.
+- **What the rig would change:** steps 3, 6, 7, 8, 9, 10, 13 and 14 of `grip_hands` are replaced by a small table per couple, pair and tension (fitted once each in about 40 s, offline); the low hold's look-ahead passes go; his finger curl must use the finger's own axis.
+- **Nothing is built until the human picks.** Paused (human interventions 51).
