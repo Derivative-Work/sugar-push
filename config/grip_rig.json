@@ -329,6 +329,22 @@
      0.05,
      0.0,
      0.0
+    ],
+    [
+     "lead1",
+     245.15,
+     246.4,
+     0.05,
+     0.0,
+     0.0
+    ],
+    [
+     "clone_lead",
+     245.15,
+     246.4,
+     0.05,
+     0.0,
+     0.0
     ]
    ]
   },
@@ -339,7 +355,11 @@
    "early_s": -0.25,
    "late_s": 0.5,
    "draw_m": 0.003,
-   "draw_early_s": 0.35
+   "draw_early_s": 0.35,
+   "out_m": 0.1,
+   "low_m": 0.12,
+   "side_half_s": 0.75,
+   "side_early_s": -0.5
   },
   "low_curls": [
    1.6,
@@ -359,6 +379,260 @@
    "Ring": 0.3,
    "Index": 0.08,
    "Pinky": 0.08
+  },
+  "back_hand": {
+   "across_m": 0.115,
+   "behind_m": 0.12,
+   "up_m": 0.02,
+   "off_m": 0.0085,
+   "y_down": 0.1,
+   "fingers": {
+    "Index": [
+     14,
+     18,
+     12
+    ],
+    "Middle": [
+     9,
+     13,
+     9
+    ],
+    "Ring": [
+     4,
+     8,
+     6
+    ],
+    "Pinky": [
+     0,
+     5,
+     4
+    ],
+    "Thumb": [
+     0,
+     0,
+     0
+    ],
+    "thumb1_x": 0.0,
+    "thumb1": [
+     [
+      "Z",
+      45.0
+     ]
+    ],
+    "spread": {
+     "Index": -6.0,
+     "Ring": 6.0,
+     "Pinky": 8.0
+    }
+   },
+   "wrist": {
+    "flex": 55.0,
+    "ext": 40.0,
+    "uln": 40.0,
+    "rad": 30.0
+   },
+   "fingers_deg": 35,
+   "elbow_deg": 312.0,
+   "fore_allow_m": 0.026,
+   "deep_m": 0.012,
+   "her_hand_vmax": 1.0,
+   "keep": 0.6,
+   "deep_form_m": -0.01,
+   "reach_out": null,
+   "his_hand_vmax": 1.3,
+   "her_hand_tau": 0.12,
+   "under": {
+    "his_elbow": [
+     0.32,
+     0.1,
+     0.125
+    ],
+    "her_elbow": [
+     0.285,
+     0.25,
+     0.23
+    ],
+    "on_arm": 0.15,
+    "outer": 0.35,
+    "rest_m": 0.012,
+    "rise": 0.06,
+    "lead_s": 0.32,
+    "half_s": 0.75,
+    "full": 0.6,
+    "az_deg": 80.0,
+    "gap_m": 0.0695,
+    "gap_up_m": 0.07,
+    "on_arm_arm": 2.2,
+    "her_elbow_tall": [
+     0.07,
+     -0.04,
+     -0.015
+    ],
+    "gap_rise": 1.0,
+    "gap_out": 0.4,
+    "his_elbow_tall": [
+     0.02,
+     0.0,
+     -0.065
+    ],
+    "az_from": 0,
+    "straight": [
+     0.78,
+     0.92,
+     0.12
+    ],
+    "counts": {
+     "elbow": [
+      -1.15,
+      -0.1
+     ],
+     "hand": [
+      -0.9,
+      0.2
+     ],
+     "hand_off": [
+      0.0,
+      1.35
+     ],
+     "elbow_off": [
+      0.1,
+      1.75
+     ],
+     "reach": 0.74,
+     "frame": [
+      0.6,
+      0.95
+     ],
+     "land": [
+      -0.2,
+      0.4
+     ],
+     "land_off": [
+      -0.15,
+      0.5
+     ],
+     "gap_tau": 0.06,
+     "shift": [
+      [
+       "lead1",
+       "follow3",
+       350,
+       -0.75
+      ],
+      [
+       "clone_lead",
+       "clone_follow",
+       350,
+       -0.75
+      ]
+     ]
+    }
+   },
+   "fit_m": 0.035,
+   "mesh": true,
+   "rest_tau": 0.1,
+   "turn_from": 0.9,
+   "path_m": 0.03,
+   "fit": "ray",
+   "roll_deg": -8.0,
+   "reach_adapt": [
+    0.955,
+    0.03,
+    0.035,
+    0.015,
+    1.5
+   ],
+   "place_dx": [
+    [
+     "lead3",
+     "follow3",
+     40,
+     0.032
+    ],
+    [
+     "lead5",
+     "follow5",
+     34,
+     0.032
+    ],
+    [
+     "lead4",
+     "follow5",
+     79,
+     0.032
+    ],
+    [
+     "lead3",
+     "follow5",
+     159,
+     0.032
+    ],
+    [
+     "clone_lead",
+     "clone_follow",
+     348,
+     0.032
+    ],
+    [
+     "lead_E04b",
+     "follow_E04b",
+     66,
+     0.032
+    ],
+    [
+     "lead_W12a",
+     "follow_W12a",
+     73,
+     0.032
+    ],
+    [
+     "lead_W00b",
+     "follow_W00b",
+     49,
+     0.032
+    ],
+    [
+     "lead_E07b",
+     "follow_E07b",
+     19,
+     0.032
+    ],
+    [
+     "lead_E04b",
+     "follow_E04b",
+     82,
+     0.032
+    ],
+    [
+     "lead_W06a",
+     "follow_W06a",
+     121,
+     0.032
+    ]
+   ],
+   "far_x": [
+    0.88,
+    0.95,
+    0.04,
+    0.15
+   ],
+   "finger_fit": {
+    "off_m": 0.011,
+    "ext": 28.0,
+    "flex": 14.0,
+    "step": 4.0
+   },
+   "guard_off": true,
+   "edge_m": 0.02,
+   "arrive": 0.6
+  },
+  "meet": {
+   "skin_m": 0.0155,
+   "tau": 0.022,
+   "far_m": 0.2,
+   "most_m": 0.14,
+   "back_m": 0.006,
+   "rate_m": 0.0185
   }
  },
  "seat": {
@@ -394,8 +668,16 @@
    "base_add_m": [
     0.0035,
     0.001
+   ],
+   "her_palm_m": 0.0235,
+   "her_palm_spans": [
+    [
+     215.0,
+     400.0
+    ]
    ]
-  }
+  },
+  "wrist_vmax_whip": 1.22
  },
  "turn_hand_deg": 8.0,
  "raised": {
@@ -441,5 +723,407 @@
   "cap_deg": 6.0,
   "late": true
  },
- "start_held": true
+ "start_held": true,
+ "lean_last": true,
+ "lean_ease": true,
+ "lean_hold_sides": [
+  "Left"
+ ],
+ "lean_shoulder": true,
+ "lean_elbow_k": 0.5,
+ "lean_clav_deg": 25.0,
+ "free_spin": {
+  "_doc": "part F",
+  "tucks": [
+   [
+    "lead0",
+    "follow0",
+    30
+   ],
+   [
+    "lead0",
+    "follow1",
+    60
+   ],
+   [
+    "lead1",
+    "follow2",
+    86
+   ],
+   [
+    "lead5",
+    "follow6",
+    138
+   ],
+   [
+    "lead2",
+    "follow4",
+    156
+   ],
+   [
+    "lead0",
+    "follow2",
+    177
+   ],
+   [
+    "lead3",
+    "follow5",
+    185
+   ],
+   [
+    "lead4",
+    "follow6",
+    186
+   ],
+   [
+    "lead4",
+    "follow6",
+    210
+   ],
+   [
+    "lead_E01a",
+    "follow_E01a",
+    16
+   ],
+   [
+    "lead_C0",
+    "follow_C0",
+    17
+   ],
+   [
+    "lead_E01b",
+    "follow_E01b",
+    17
+   ],
+   [
+    "lead_W09a",
+    "follow_W09a",
+    18
+   ],
+   [
+    "lead_E02b",
+    "follow_E02b",
+    19
+   ],
+   [
+    "lead_W06a",
+    "follow_W06a",
+    25
+   ],
+   [
+    "lead_W13b",
+    "follow_W13b",
+    26
+   ],
+   [
+    "lead_E07a",
+    "follow_E07a",
+    27
+   ],
+   [
+    "lead_W07b",
+    "follow_W07b",
+    27
+   ],
+   [
+    "lead_W04a",
+    "follow_W04a",
+    31
+   ],
+   [
+    "lead_E08b",
+    "follow_E08b",
+    32
+   ],
+   [
+    "lead_W10a",
+    "follow_W10a",
+    32
+   ],
+   [
+    "lead_E10a",
+    "follow_E10a",
+    37
+   ],
+   [
+    "lead_W04b",
+    "follow_W04b",
+    37
+   ],
+   [
+    "lead_E11a",
+    "follow_E11a",
+    38
+   ],
+   [
+    "lead_W00a",
+    "follow_W00a",
+    39
+   ],
+   [
+    "lead_W12a",
+    "follow_W12a",
+    39
+   ],
+   [
+    "lead_E06b",
+    "follow_E06b",
+    40
+   ],
+   [
+    "lead_W11a",
+    "follow_W11a",
+    40
+   ],
+   [
+    "lead_E12a",
+    "follow_E12a",
+    44
+   ],
+   [
+    "lead_W09b",
+    "follow_W09b",
+    44
+   ],
+   [
+    "lead_E03b",
+    "follow_E03b",
+    59
+   ],
+   [
+    "lead_E05b",
+    "follow_E05b",
+    60
+   ],
+   [
+    "lead_W03b",
+    "follow_W03b",
+    74
+   ],
+   [
+    "lead_E08a",
+    "follow_E08a",
+    78
+   ],
+   [
+    "lead_E03a",
+    "follow_E03a",
+    79
+   ],
+   [
+    "lead_W06b",
+    "follow_W06b",
+    80
+   ],
+   [
+    "lead_W03a",
+    "follow_W03a",
+    83
+   ],
+   [
+    "lead_W11b",
+    "follow_W11b",
+    86
+   ],
+   [
+    "lead_E12b",
+    "follow_E12b",
+    92
+   ],
+   [
+    "lead_W02b",
+    "follow_W02b",
+    96
+   ]
+  ],
+  "style": [
+   [
+    "lead4",
+    "follow4",
+    46,
+    {
+     "follow": "heart"
+    }
+   ],
+   [
+    "lead0",
+    "follow1",
+    60,
+    {
+     "lead": "sweep6",
+     "follow": "heart6"
+    }
+   ],
+   [
+    "lead2",
+    "follow4",
+    156,
+    {
+     "lead": "sweep6"
+    }
+   ],
+   [
+    "lead3",
+    "follow5",
+    185,
+    {
+     "lead": "sweep6"
+    }
+   ],
+   [
+    "lead0",
+    "follow2",
+    177,
+    {
+     "lead": "sweep6"
+    }
+   ]
+  ],
+  "styles": {
+   "heart": {
+    "p": [
+     -0.13,
+     0.15,
+     -0.13
+    ],
+    "y": [
+     -0.75,
+     -0.1,
+     0.65
+    ],
+    "n": [
+     0.1,
+     -1.0,
+     -0.1
+    ],
+    "elbow": [
+     0.07,
+     0.02,
+     -0.42
+    ],
+    "from": -0.3
+   },
+   "sweep": {
+    "p": [
+     0.34,
+     0.12,
+     -0.3
+    ],
+    "y": [
+     0.6,
+     0.4,
+     -0.5
+    ],
+    "n": [
+     -0.2,
+     -0.2,
+     -1.0
+    ],
+    "elbow": [
+     0.2,
+     -0.1,
+     -0.4
+    ],
+    "from": -0.3
+   },
+   "sweep6": {
+    "p": [
+     0.34,
+     0.12,
+     -0.3
+    ],
+    "y": [
+     0.6,
+     0.4,
+     -0.5
+    ],
+    "n": [
+     -0.2,
+     -0.2,
+     -1.0
+    ],
+    "elbow": [
+     0.2,
+     -0.1,
+     -0.4
+    ],
+    "from": -1.5
+   },
+   "heart6": {
+    "p": [
+     -0.13,
+     0.15,
+     -0.13
+    ],
+    "y": [
+     -0.75,
+     -0.1,
+     0.65
+    ],
+    "n": [
+     0.1,
+     -1.0,
+     -0.1
+    ],
+    "elbow": [
+     0.07,
+     0.02,
+     -0.42
+    ],
+    "from": -1.0
+   }
+  },
+  "invite": {
+   "off_her": 0.38,
+   "near": 0.28,
+   "far": 0.5,
+   "left": 0.2,
+   "up": 0.15
+  },
+  "compact": {
+   "side": 0.1,
+   "ahead": 0.21,
+   "up": 0.13
+  },
+  "raise": 0.24,
+  "r_full": 0.45,
+  "crowd_style": {
+   "prefix": "lead_",
+   "level": 0.7,
+   "share": 0.5,
+   "lead": "sweep6",
+   "follow": "heart6"
+  },
+  "r_full_tuck": 0.21,
+  "tuck_drop": [
+   4.0,
+   5.6,
+   0.16,
+   0.2
+  ],
+  "tuck_release": [
+   3.75,
+   5.0
+  ],
+  "palms": {
+   "in": [
+    1.6,
+    2.7
+   ],
+   "out": [
+    4.4,
+    5.2
+   ],
+   "tilt_deg": 10.0,
+   "gap_m": 0.0,
+   "up_m": 0.0,
+   "wrist": {
+    "flex": 40.0,
+    "ext": 65.0,
+    "uln": 25.0,
+    "rad": 20.0
+   }
+  }
+ },
+ "lean_clav_step_deg": 2.0
 }

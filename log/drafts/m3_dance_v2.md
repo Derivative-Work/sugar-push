@@ -8513,6 +8513,67 @@ S2.7 from its own camera with its hidden list (969 to 1009): `sheet_S2.7_plan.jp
 
 **Left:** the tucks' release is over 1.3 m/s by up to 0.2 (class and crowd: expect two to three a spin); follow5's and the clones' thumbs in the shirt's folds and the palm on long hair, accepted; the crowd's look; `cfg/i16.json`'s rotation 1, verse 1 and tail are the gate's only solves; chorus 1, verse 2, rotation 2, chorus 2 and verse 3 have not been solved on it (S6.9 and S7.2 in windows on i13).
 
+### Forty-first round, the final solve: the tuck spins' palms, then class, D, clones, crowd, variants (not installed)
+
+21:36 on. Scratch `scratch/m3_dance/r41i/`. Config of record `cfg/final.json` (39d8cd8075b4); frozen code `r41i/fz_final/blender`: `dance.py` 86644217ca0e, `dance_body.py` b4b163df8f93 (`final.sha`). Nothing installed, committed or deleted.
+
+**1. The palms** (box 25 min, 10 used). Palm to palm by the free spin's own counts (`free_spin.palms`: in 1.6 to 2.7, out 4.4 to 5.2), not by the raise. His palm is toward her and hers toward him, fingers up (10 degrees of tilt), the spread along the line between them; the cup's turning over by height is off in the event. The forearm's turn is found through the wrist's own bend (`dance_body.hand_to`, `palm_ext`): by the normal's bare projection on a forearm that points at her it was ill-defined and his palm stood sideways. The wrist's range is opened to 65 degrees of extension, 40 flexion, 25 and 20 to the sides there, and `wrist_last` leaves it.
+
+| | beat 60 (lead0, follow1) | beat 30 (lead0, follow0) |
+|---|---|---|
+| his palm toward her, counts 2.4 to 3.8 (cosine) | 0.90 to 0.98 | 0.88 to 0.97 |
+| hers toward him | 0.96 to 1.00 | 0.97 to 1.00 |
+| off vertical, his and hers (degrees) | 1 to 25, 4 to 10 | 4 to 27, 0 to 11 |
+| palms facing | 0.87 to 0.99 | 0.85 to 0.98 |
+| height (cm over the floor) | 124 to 131 | 120 to 128 |
+| palm centres apart | 4.3 to 8.2 | 4.3 to 8.1 |
+| nearest hand to a nose | 21 cm | 21 cm |
+| his wrist's bend, hers | 52 to 61, 15 to 37 | 59 to 61, 19 to 36 |
+| finger snaps; kinks new | 0; none (1331, 1332, 1383 as before) | 0; none (686 as before) |
+| his left wrist, most (floor) | 1.50 m/s (1.60) | 0.95 (1.09) |
+
+His hand's place and the take are as they were. A correction to the last report: at beat 46 the raised palms come to 11 to 14 cm from a nose between 2.7 and 4.0 (I had only looked from 988); they are the accepted ones and not touched.
+
+**A restart.** The queue was started at 21:46 on the first palms; chorus 2 had a finger snap (follow6, 3853: its next tuck, at 192, still took its raise from the free spin's). Stopped; the event now ends with its own pattern (6.95 counts; 8.95 for the spin), and the release is longer (3.75 to 5.0; the hands come down over 4.0 to 5.6). The earlier release 3.5 to 4.3 (k1) was measured at 186: her hand 1.80 m/s against 1.73 for the first palms' release (3.85 to 4.65), and the palms apart sooner. 3.4 to 4.1 (k2) was solved and not compared in this note. D, the clone floor and the three spans of the first start are kept in `r41i/superseded_j1`. Restarted at 22:01, everything from one frozen copy and config.
+
+**The class (8 spans)**
+
+| | installed | round 40 | h7 | final |
+|---|---|---|---|---|
+| hands over 1.3 m/s | 4 | 5 | 10 | **19**: 11 listed in the nine tuck spins (most 1.70 and 1.64; two over the accepted 1.6: follow6 188.95 and 212.98), 6 others listed (1.32 to 1.35; all six are in h7, three also in the installed), 2 in chorus 2 the per-span list of six does not name (so 1.33 or less) |
+| hand jumps | 2 | 2 | 1 | **0** |
+| elbow frames over 3 cm | 39 | 88 | 29 | **10** |
+| wrist frames over 3 cm | 2 | 2 | 1 | 0 |
+| shoulder frames | 86 | 125 | 79 | 77 |
+| whip entries ok | 19 | 18 | 19 | 19 |
+
+- `kinks.py` against installed: **finger snaps 2, the installed two** (verse 2 2824, chorus 2 3851); shoulders 0, neck 0; R elbow 5, L elbow 11 (12 with D, follow3 6993, 3.5), R wrist 3, L wrist 0 (3.0 to 3.9; listed in `final/kinks.txt`: in the tuck spins lead0 1260, 3564, 3603, lead1 1740, follow0 686, follow1 1332, follow2 3627, follow5 3805, 3836, follow6 4291; elsewhere lead1 3957, 4004, 4164, 4165, lead2 2016 twice, follow3 3994, 4103, follow5 1615).
+- `classsteps` one-frame elbow steps: chorus 1 2 (lead1 left 1741, 4.3; follow5 right 1804, 3.0), chorus 2 1 (lead0 left 3565, 4.0), others 0.
+- `whip_arms.py`: his arm above hers 0% in all it lists; least 5.4 (chorus 1 lead1/follow2 1477), then 5.9. `whiptab.py`, every hold: gap 5.8 (S6.9) or more, forming 5.8 or more; `twist.py` 0 of 768 frames over 30 degrees.
+- `wing_check`: folded under 25 **0** (575); wings 341 (572).
+- Joined hands: over 12 mm in and 12 frames around the 20 holds **none** (most 11). Open holds (29,439 joined low frames outside the whips and the spins): her middle or ring on his median 0.0 mm, 94% at 3 mm or less, 433 frames over 12 mm **in every span the same as part C and the installed**; no span worse. Whips: 2.7 mm median (part C 0.5; by the new hold, `cup.meet`).
+- Grip overlaps (`cmpgen.py`, every couple, installed to final): bone under 8 mm low and raised, verse 1 67 to 35 and 7 to 7, rotation 1 14 to 10, chorus 1 23 to 20 and 10 to 9, chorus 1's tail 6 to 4, verse 2 23 to 22, rotation 2 8 to 5 and 5 to 2, chorus 2 38 to 34 and 23 to 19, verse 3 17 to 13; the 13 mm counts fall or are the same. `final/cmp.txt`.
+- Built rig against joints: 0 of 186,660 over 0.3 cm; D 0 of 18,600.
+- Legs and hips against installed **0.000 in every span**, the free spins' frames included (follow1's 0.6 and 1.4 cm at 60 were the window's start-up: 0.000); heads 0.000 but the leaning leads' 0.387, 0.247, 0.143.
+- Span boundaries: the steps from one span to the next, over the motion either side, are the installed ones at every class boundary but chorus 2 to verse 3, where the worst is 1.5 cm (installed 1.9) (`final/bounds.txt` and the second check in the report). The prelude was not re-solved.
+- Hands to noses under 12 cm, class: 29 runs, 173 frames (installed 45, 324); the closest are the installed tucks' raised hands (4.1 cm, rotation 1 follow3 1287).
+
+**Lean against no lean, whole spans:** S4.7 and S4.7b (481 frames), S6.9 (643), S7.2 (464), D's lead1 and clone lead (1,240): her body and both her hands **0.0000** in all; his right hand 0.0001 (clone 0.0008), his left 0.0018 to 0.0044 (clone 0.0214 cm); every other class dancer 0.0000.
+
+**The crowd (42 groups) and one config change after the freeze.** The class, D, the clone floor, the variants and the crowd ran from `cfg/final.json` (39d8cd8075b4). On the crowd's whips, six holds in five couples had her hand's facing at 28 to 37 degrees (over 30 on 11 to 30 frames), the same loose-shirt case as the class's `place_dx` pairs. `cfg/final2.json` (0c474c94daf0) adds those six to `cup.back_hand.place_dx` at 3.2 cm (lead_E04b 66 and 82, lead_W12a 73, lead_W00b 49, lead_E07b 19, lead_W06a 121) and nothing else; seven groups were re-solved with it (`on/crowd_groups2`), the six holds now facing 9 to 11 degrees with no frame over 30, gap 6.6 cm or more. Inert elsewhere, measured: rotation 1 group 0, and the class's rotation 1, rotation 2 and chorus 1 and D re-solved under `final2` all **0.0** against the `final` run. This is a change to the config of record that the third gate did not name; the install list uses `final2`, and the crowd groups as solved from `final` are kept in `on/crowd_groups` if it should be undone.
+
+- 42 group-spans: hands over 1.3 m/s 10 installed, 57 now (34 listed in the free spins, most 1.75; 7 of them over 1.6: follow_W09b 46.84 1.75, follow_E01b 19.73 1.70, follow_E05b 62.92 1.66, follow_W04a 33.64, follow_C0 19.63 and follow_W02b 98.55 1.64, follow_E06b 42.98 1.63; the other fast ones are part C's ordinary tucks, follow_E02a 1.92 and follow_E10a 1.87, identical in part C's crowd, where the installed has 1.87 and 1.54); jumps 15 to 2; elbow frames 156 to 23; wrists 14 to 1; shoulders 139 to 40. Legs and heads 0.0000; the same dancers hidden on the same frames.
+- `kinks.py`, the crowd against installed: finger snaps **0**, shoulders 1 right and 1 left (2.1 cm: follow_E06b 858, lead_E03b 1213), neck 0, L elbow 27, R wrist 14, L wrist 3, **R elbow 182 (median 3.5, worst 4.8, all follows)**. The right elbows are part C's: its crowd has 250, 92 of them in ordinary tucks and 72 in patterns my lookup does not name, 74 in the windows that are now free spins (6 now). The L elbow and wrist rises in the free spins are new: 12 follows and 9 leads, 6 follows' wrists. This was not asked for the crowd and was not looked at in stills.
+- Whips: 33, his arm over hers 0 in all, least gap 6.6 cm in the six re-placed holds and 5.9 before the re-solve; her arm straightest in the approach 86 to 98 degrees.
+- Hands within 12 cm of a nose: 94 runs, 391 frames (installed 97, 343; part C 127, 598); in the free-spin windows 0 (part C 178, installed 104). The least is 5.2 cm: ordinary tucks' hand coming down (the installed's least is 8.6; part C's 5.2).
+- Boundaries: the largest step over the motion either side is 4.4 cm (chorus 1 to the tail, follow_W08b) against 4.4 installed; every other boundary is 3.0 or less against 5.6.
+- D, the clone floor, the freeze, the bridge and the variants, placed and compared (`logs/place_*.log`): same frames and names; legs 0.000, head 0.365 in D (leader's lean), 0.000 elsewhere; the variants' checks (hands, jumps, elbows, shoulders) equal the installed's zeros.
+- The scenes (door, s13, the stranger, the leavers, rackside): `dance_scenes.py` on the final code solves to the installed joints, 0.000000; the leavers' couple carries other names (kp_leaverL/F) but is the same joints. `rotation2` with the installed config and the tail with i16 also give **0.0**.
+- D: CHECKED 18,600 joint-frames, none over 0.3 (most 0.03). Crowd rig against joints was not run.
+- Stills: `renders/m5/scenes_review41m/` (holds 44, spins 156, crowd 60 for six spins) with five sheets.
+
+**Slips in this stage** (Blenders never over three): a `kill` on a grep for my own runner's name matched my own shell (the command was interrupted, exit 144; the queue's runner died, the three Blender solves it had started were not touched and ran to their end; the rest was queued again and no second copy of any output was made). The log of that run's crowd check from before the stop is not complete and was re-run. The pattern lookup in my first faces and kink tables read the hold's distance `N` as a length, so their per-pattern labels were wrong; the totals stood and the tables were re-run.
+
 ### What I tried first and dropped
 
 - My first physics had the lead's body as the actuator: a spring at a fixed rest (the arms) and the lead placed by
@@ -9653,6 +9714,13 @@ scratchpad, not kept:
 281. **`lean_clav_step_deg` 2:** the collarbone's turn carried from frame to frame; shoulders and neck to be added to `scripts/m5/kinks.py`.
 282. **`cup.meet.rate_m`** 1.85 cm a frame.
 283. **The free spin's tucks:** the raise is 0.24, not 0.55 (0.55 put the palms at chin height, 11 to 14 cm from her nose); `tuck_drop`; nine in the class and 31 in the crowd (`cfg/fs_crowd.json`), `crowd_style`; `Floor._fs` found when first asked for.
+
+### Forty-first round, part E, the final solve (for decisions 139-ish)
+
+284. **The palms come from the free-spin event, not the raise:** `free_spin.palms` (in 1.6 to 2.7, out 4.4 to 5.2, tilt 10 degrees), his forearm twisted by `palm_ext` in `hand_to`; raise 0.24 and `tuck_release` [3.75, 5.0], `tuck_drop` [4.0, 5.6, 0.16, 0.20]; event ends with its own pattern (6.95 counts; 8.95 the spin). Class and crowd.
+285. **The free-spin hands are accepted over 1.3 up to 1.6;** two class hands (1.70, 1.64) and seven crowd hands (to 1.75) are over it.
+286. **`final2`: six crowd `place_dx` pairs** added after the freeze (see above); to take or undo.
+287. **The crowd's right elbows** (182 kinks, part C's 250, installed under 2.5): a crowd round, or accept at their size and distance?
 
 ## Open questions for the human
 

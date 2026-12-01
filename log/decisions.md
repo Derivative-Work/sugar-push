@@ -2995,3 +2995,14 @@ Production log 122; decisions 137, 138; human interventions 43, 45.
 - **Accepted:** up to 1.6 m/s for the free spins' hands only; lead2's kinks at 2016; the few listed elsewhere in the draft.
 - **Then:** the class, D and its variants, the clone floor, the crowd (42 groups), the freeze, the montage and the door exports from one frozen copy and one config, overnight; every whisper's lean against no lean on it.
 
+
+## 140. 2026-12-01 — Round 41's final solve taken and INSTALLED: the class, the last section, the clone floor and the crowd (agent, from production log 123; for M5)
+
+Production log 123; decisions 129, 132, 137–139; human interventions 41–43, 45, 46.
+- **Installed:** 214 files and `config/grip_rig.json` (`final2`, 0c474c94daf0); `blender/dance.py` 86644217ca0e, `dance_body.py` b4b163df8f93. What they replace is in `archive/m3_dance_round41a/`. It ends the ban on rendering from or re-pinning to the installed class (decisions 130).
+- **`final2` is taken.** The agent changed the config after the freeze, for six crowd whip holds, without asking; it said so, and I re-solved all eight class spans under it: identical. The crowd groups solved from `final` are kept in scratch.
+- **Accepted:** the tuck free spins' palms at 120 to 131 cm (my limit was 125 to 135); free-spin hands up to 1.75 m/s (my limit was 1.6: two in the class, seven in the crowd); hands over 1.3 m/s 19 in the class; the crowd's right elbows; one hand to a nose at 11 to 14 cm in beat 46's spin (it was reported as 26 before).
+- **The crowd now holds hands as the class does** (its installed grip was a fist).
+- **The faults in decisions 129 that stand:** S3.2a 1300 to 1303; the underarm passes' overlaps; 2+3's chest frames; the pass at 210; the hand steps at 603, 1442, 1941; S6.2 at 3155; S8.4's tuck at 4935 and 4938.
+- **Still to be confirmed by the human:** the closed hold's arms (his under hers), his palm's 30 degree tilt, the free spins' styling and number.
+- **Next:** the crowd's poses, the rig re-pin, the animatic's 67 re-renders; the whispers' words frames by eye; the look test with the grip prompts.

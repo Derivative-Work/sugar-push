@@ -358,6 +358,11 @@ class Body:
                 self._dirty(fa)
             _, n0, _, _ = self.neutral(side)
             nd = Vector(n_des)
+            pe_ = (getattr(self, "palm_ext", None) or {}).get(side, 0.0)
+            if pe_ > 0.0:
+                # (a palm laid on a palm, the fingers up from a level forearm: the forearm turned to where the wrist's own bending
+                # from it to the fingers brings the palm round; by its bare projection the palm stood sideways; round 41i)
+                nd = nd.lerp(a.rotation_difference(y_des).inverted() @ nd, pe_)
             p0 = n0 - a * n0.dot(a)
             p1 = nd - a * nd.dot(a)
             if p0.length > 1e-6 and p1.length > 1e-6:

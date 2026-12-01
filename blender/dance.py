@@ -1843,6 +1843,8 @@ def wrist_last(fl, t):
         if abs(t - t_) > 1e-6 or nm not in fl.dancers:
             continue
         d = fl.dancers[nm]
+        if d.state.get(f"wrist_own_{s_}") == t:
+            continue        # (a palm laid on a palm has its own range: round 41i)
         B = d.body
         fa_, da_, _r = B.wrist_angles(s_)
         if fa_ > DB.WRIST["flex"] or -fa_ > DB.WRIST["ext"] or da_ > DB.WRIST["rad"] or -da_ > DB.WRIST["uln"]:
@@ -4131,6 +4133,8 @@ class Floor:
             self._jdraw = self._jdraw_curves()
         for d_ in D.values():
             d_.state["arch_hold"] = 0.0
+            if getattr(d_.body, "palm_ext", None):
+                d_.body.palm_ext = {}
         links, partner = self._lower_all(t)
         self._legs_planned(links, partner, t)
         # connection targets
@@ -4793,11 +4797,25 @@ class Floor:
                     ru_ = DS.smoother(min(1.0, rw_ / UA_["r_full"]))
                     rb_ = 0.0
                 elif kind_ == "tuck" and TK_:
-                    kfs_ = next((E["kind"] for E in self._fs if E["lead"] == L.lead and E["follow"] == L.follow and E["t"][0] < t < E["t"][1]), None)
+                    # (only to the pattern's own end: a tuck right after it raises its hands by the tucks' own range, or they turned
+                    # over in a frame)
+                    efs_ = next((E for E in self._fs if E["lead"] == L.lead and E["follow"] == L.follow and
+                                 E["t"][0] < t < E["T"](6.95 if E["kind"] == "TUCK" else 8.95)), None)
+                    kfs_ = efs_["kind"] if efs_ is not None else None
                     xt_ = DS.smoother(min(1.0, rw_ / (TK_["r_full"] if kfs_ is None else GRIP["free_spin"].get("r_full", 0.45) if kfs_ == "SPIN"
                                                       else GRIP["free_spin"].get("r_full_tuck", GRIP["free_spin"].get("r_full", 0.45)))))
                     rb_ = 0.0
-                self.__dict__.setdefault("_grip_kind", {})[(L.lead, L.lside, L.follow, L.fside)] = (t, kind_, ru_, xt_)
+                # (a free spin's tuck: palm to palm by the event's own counts, not by the raise: the hands' turn over each other and
+                # the dance's own facing at that height left his palm flat under hers; round 41i)
+                xe_, PM_ = 0.0, (GRIP.get("free_spin") or {}).get("palms")
+                if PM_ and L.lside == "Left":
+                    efp_ = next((E for E in self._fs if E["kind"] == "TUCK" and E["lead"] == L.lead and E["follow"] == L.follow and E["t"][0] < t < E["t"][1]), None)
+                    if efp_ is not None:
+                        ce_ = self.grid.beat_at(t - efp_["off"]) - efp_["b0"] + 1.0
+                        xe_ = DS.smoother((ce_ - PM_["in"][0]) / (PM_["in"][1] - PM_["in"][0])) * (1.0 - DS.smoother((ce_ - PM_["out"][0]) / (PM_["out"][1] - PM_["out"][0])))
+                        if PM_["in"][0] < ce_ < PM_["out"][1]:
+                            kind_, xt_, rb_ = "tuck", 0.0, 0.0
+                self.__dict__.setdefault("_grip_kind", {})[(L.lead, L.lside, L.follow, L.fside)] = (t, kind_, ru_, max(xt_, xe_))
                 dh_ = Vector((dvec.x, dvec.y, 0.0))
                 dh_ = dh_.normalized() if dh_.length > 1e-6 else ld.state["f"].copy()
                 sgm_ = 1.0 if L.lside == "Left" else -1.0
@@ -4924,6 +4942,21 @@ class Floor:
                         yl = yl.lerp(base_[0], qe_).normalized()
                         nf = nf.lerp(-nl, qe_).normalized()
                     self.__dict__.setdefault("_grip_updir", {})[(L.lead, L.lside, L.follow, L.fside)] = (t, pd_.copy(), mp_.copy())
+                if xe_ > 0.0:
+                    tp_ = math.radians(PM_.get("tilt_deg", 10.0))
+                    nl = nl.lerp(dh_, xe_).normalized()
+                    yl = yl.lerp(Z * math.cos(tp_) + dh_ * math.sin(tp_), xe_).normalized()
+                    yl = (yl - nl * yl.dot(nl)).normalized()
+                    nf = nf.lerp(-dh_, xe_).normalized()
+                    yf = yf.lerp(Z * math.cos(tp_) - dh_ * math.sin(tp_), xe_).normalized()
+                    yf = (yf - nf * yf.dot(nf)).normalized()
+                    sv_ = sv_.lerp(dh_ * (2.0 * po + PM_.get("gap_m", 0.0)), xe_)
+                    C = C + Z * (PM_.get("up_m", 0.0) * xe_)
+                    if PM_.get("wrist"):
+                        for dx_, sx_ in ((ld, L.lside), (fd, L.fside)):
+                            dx_.state[f"wrist_lim_{sx_}"] = {k_: DB.WRIST[k_] + (PM_["wrist"][k_] - DB.WRIST[k_]) * xe_ for k_ in DB.WRIST}
+                            dx_.state[f"wrist_own_{sx_}"] = t
+                            dx_.body.palm_ext = dict(getattr(dx_.body, "palm_ext", None) or {}, **{sx_: xe_})
                 if rb_ > 0.0:
                     yl = yl.lerp(base_[0], rb_).normalized()
                     nl = nl.lerp(base_[1], rb_).normalized()
@@ -5019,6 +5052,8 @@ class Floor:
                         # (and further where her arm would be in him, planned ahead)
                         ao8_ = self._grip_plan.get(("armout", L.lead, L.lside), {}).get(int(round(t * self.fps)), 0.0)
                     C = C + o8_ * ((UA_["out_m"] + ao8_) * ru_)
+                if xe_ > 0.0:
+                    sh_ = sh_ + (0.5 - sh_) * xe_
                 if xp_ > 0.0:
                     sh_ = sh_ + (0.5 - sh_) * xt_   # (a tuck's, half each as the dance has it)
                 Pl = C - svh_ * sh_ - svz_ * sh_ * (1.0 - max(rp2_, xp_)) + Z * (CU_.get("raised_up_m", 0.0) * (DS.smoother((r - CU_["raised_up_r0"]) / 0.3) if CU_.get("raised_up_r0") is not None else rp2_))
