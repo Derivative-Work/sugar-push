@@ -3185,3 +3185,19 @@ Decisions 155, 156.
   - the mirrored pair's dip at 1444 to 1448;
   - lead6 and follow1's M-to-I blend across the tension, unmeasured.
 - **Nothing installed.**
+
+## 158. 2026-12-03 — Close together, the hold angles down; the switch from M to I is built from that angle (human interventions 57; for M5)
+
+Decisions 154, 156, 157.
+- **The angle:**
+  - As the partners come close (the compression and S3.2's short hold into the tuck), the joined hands drop and angle down. Their forearms slope into the hands, about 20 to 30 degrees below level at the closest (the agent's reading of "somewhat").
+  - The angle eases with the partners' distance.
+  - Her hand comes onto his from above, her fingers still on his middle and ring (M).
+  - S4.2's compression changes with it: the clip the human saw is level.
+- **The switch:**
+  - From that angled hold, his index slides under her hand while her hand stays in touch. Then I for the move (her hand turning in his), and back to M after.
+  - Checked at every key and half way between keys, with the same tests as before: never sandwiched, his index never over, nothing more than 2 mm through, at least 1 cm2 touching.
+- **Who builds it:**
+  - The hold agent builds the angled compression entries and the switch's keys per pairing, as `rig_table4.json`, offline.
+  - The rig agent, in parallel, builds the angle with closeness into the rig. It also fixes the wrists (moving the arm where the wrist would pass its limit, lead5 first), S4.2's see-through at its end and the mirrored pair's dip at 1444 to 1448, and lays the switch's plumbing.
+  - Then S3.2 is solved with the switch, and the human sees S4.2 and S3.2 again.

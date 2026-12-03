@@ -754,3 +754,12 @@ Append-only. Every human action: when, what, and why.
 - **Note** (verbatim): "(i.e. the follow's hand should never be sandwiched by the lead)"
 - **Read as:** the reason for human interventions 55, and the general rule: no part of her hand is ever held between two parts of his from opposite sides (his index over and his middle under, his thumb over and his fingers under, or any other pair). She can always lift her hand out.
 - **Done by the agent:** decisions 154 widened from "his index never over" to this.
+
+## 57. 2026-12-03 — Close together, the connection angles down, and the hands go under smoothly
+
+- **Note** (verbatim), answering the agent's question on the switch from M to I (decisions 156, 157): "When the partners are that close the connection is angled down somewhat, which positions the hands to go under smoothly"
+- **Read as:**
+  - When the partners are close (the compression, and S3.2's short hold into the tuck), the joined hands sit lower and angle down: the forearms slope down into the hands, and her hand comes onto his from above.
+  - From there his index slides under her hand without passing through her fingers. The switch keeps touch, so it is the agent's option 1 made possible by the angle, not a lift and not his index going round her fingertips.
+  - "Somewhat" is taken as about 20 to 30 degrees below level at the closest, eased with the partners' distance. It is the agent's choice, shown to the human by eye.
+- **Done by the agent:** decisions 158; the hold's tables and the rig get the angle in compression, and the switch is built from it.
