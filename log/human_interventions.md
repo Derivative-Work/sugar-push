@@ -723,3 +723,17 @@ Append-only. Every human action: when, what, and why.
 
 - **Note** (verbatim): "Also put a preliminary README partially in the same vein as the sibling projects that also includes a description of the method for solving the dance"
 - **Done by the agent:** `README.md`, written by the agent from the code's own documentation, the plan and the logs, in the shape of All Systems Operational's (read for its form only); pushed with the rest for review off-box. It says the video is unfinished and where the dance is still wrong (decisions 146 to 148).
+
+## 54. 2026-12-02 — Two photos of the hold, and answers on the fingers, the thumb and the index
+
+- **Given:** two photos of the human's own hands in the open hold, their left hand as the lead and their right as the follow: tension, then compression. Kept private in `assets/reference_hands/` (git-ignored, added to `.gitignore`): a pose reference looked at by eye, never a model input, never on screen, never published.
+- **Note** (verbatim): "Tension, then compression.
+  1. It's typically taught with the follow's fingers on the lead's middle, but also observed the follow's fingers on the lead's index. It doesn't seem to correlate with the skill level of the dancers. When the follow's hand is on the lead's middle finger, the index finger is out of the way -- next to, rather than underneath, the follow's pinky.
+  2. I've typically seen thumb relatively straight up so that it's out of the way. The idea is to avoid even accidental grabs.
+  3. Fingers mostly flat -- index out mostly to allow the follow to rest on the middle."
+- **Read as:**
+  - Two ways are danced: her fingers on his middle finger (as taught; his index then beside her pinky, not under her hand) and on his index. Neither marks skill, so both appear across the floor, the taught one for the main couple.
+  - His thumb points up, clear of her hand, so there is no grab even by accident.
+  - His fingers are mostly flat; the index stands out only so her fingers sit on the middle.
+  - In the photos his hand is sideways, palm toward the partner's line, thumb up; her hand comes over with its back up, her fingers hooked down into his hand on the palm side, her thumb relaxed below and away. In compression her hand is further in and the two wrists closer.
+- **Done by the agent:** decisions 152; the hold's stills redone to this before any rig work (the photos taken as the signal to resume, for the stills only).

@@ -9,6 +9,8 @@ assets/textures/*/
 # The human's reference photos of a real ballroom: rough inspiration for the set only, never footage or a model input
 # without the human's say-so (decisions 3). Private; in MANIFEST.sha256.
 assets/reference/
+# The human's photos of their own hands in the hold (human interventions 54): a pose reference only, looked at by eye; never a model input, never on screen, never published
+assets/reference_hands/
 *.blend
 edit/
 *.wav

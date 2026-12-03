@@ -3109,3 +3109,11 @@ Decisions 148.
   3. His index and pinky "out a bit": in A and B his fingers read fairly flat.
 - **What the rig would change:** steps 3, 6, 7, 8, 9, 10, 13 and 14 of `grip_hands` are replaced by a small table per couple, pair and tension (fitted once each in about 40 s, offline); the low hold's look-ahead passes go; his finger curl must use the finger's own axis.
 - **Nothing is built until the human picks.** Paused (human interventions 51).
+
+## 152. 2026-12-02 — The hold to build, from the human's photos: on the middle finger as taught, the index for variety; thumb up; fingers mostly flat (human interventions 54; for M5)
+
+Decisions 148, 151.
+- **Two holds, both real:** M (her fingers on his middle finger, his index beside her pinky, not under her hand) for the main couple and most couples; I (on his index, close to candidate A) for some couples of the class and the crowd, chosen by the agent and listed in the config. Neither by skill.
+- **His thumb** points up, clear of her hand by at least 1 cm everywhere (no accidental grab); **his fingers** mostly flat, the index out to let her rest on the middle (in M).
+- **Tension and compression** as in the photos: compression with her hand further in and the wrists closer.
+- **First the stills** (the same moments as the last sheet, both tensions, M and I), for the human to compare with their photos; then the rig, as decisions 151 planned. Nothing else resumes until the human says so.
