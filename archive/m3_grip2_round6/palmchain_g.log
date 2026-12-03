@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m5/chain6.py", line 16, in <module>
+    src = next(i for i, j in enumerate(_J) if j["pairing"] == J3["pairing"] and j["pair"] == J3["pair"] and j["hold"] == J3["hold"] and j["tension"] in ("compress", "stretch"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

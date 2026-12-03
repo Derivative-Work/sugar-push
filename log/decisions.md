@@ -3300,3 +3300,21 @@ Decisions 147, 150, 161.
   - a chain for the pivot, her hand turning on his and going under it above her head while keeping touch.
 - **Not asked of the human** (the agent's proposal 304): a choice between the gap and the overlap. Both fail the hold's own rules, and the entries above are the way to meet them.
 - **Nothing installed.**
+
+## 164. 2026-12-03 — The hold's round 6: palms and I chains taken; the slide-under, the pivot and the hand-off go round again in stages; a brief loss of touch is allowed in transitions (agent, from production log 142; for M5)
+
+Decisions 162, 163.
+- **Taken into the table** (rig_table6):
+  - the 18 I down_chains;
+  - lead5/follow5's angled I and lead3/follow5's switch;
+  - upright palms for lead2/follow3, lead3/follow3 and lead5/follow6 (palm to palm, 4.0 to 5.0 cm2, her hand offset 2 to 2.5 cm toward his little finger);
+  - a right-to-right hold for lead6 and follow1's side pass in verse3 (an open handshake: palm to palm, both thumbs up, no grip; the agent's reading, checked against the shot when the rig plays it).
+- **Not yet:**
+  - The slide-under. Most chains still sandwich her hand or put his index on her back on the way, and the human's never-sandwiched and never-over have no exception.
+  - The pivot.
+  - The hand-off from the low hold into the palms.
+- **The next try, in stages:**
+  - **The slide-under:** her palm rises and rolls to the angled height while her finger pads stay on his middle and ring; then his index alone moves in under her palm, ducking at its knuckle; then her palm settles on it. The overlap allowed by decisions 162 is only her palm against his index, in the middle stage.
+  - **The pivot:** from a turned-round end posed as its own entry, with her hand lifting 2 to 3 mm as her fingertips pass his.
+- **My own criterion relaxed for transitions only:** the 1 cm2 of touch may drop for up to 3 consecutive poses of a chain, if the gap between the skins stays under 5 mm (it reads as joined at every shot's framing). The human's rules (never sandwiched, never over, nobody grabs) don't relax.
+- **Nothing installed.**

@@ -1,0 +1,13 @@
+G lead2__follow3__main__M__down lift 0.6 roll -8.0 [{'lift_cm': 0.6, 'roll_deg': -8.0, 'palm_overlap_mm': 15.64, 'other_mm': 0.58, 'min_touch_cm2': 1.61, 'substeps_past_2mm': 7}] 23 s
+K lead2__follow3__main__M__down 9/10 + 1/6 FAIL 7.08 9.49 ['Index3', 'Palm'] 9.45 0.48
+K lead2__follow3__main__M__down 9/10 + 2/6 SLIDE 4.25 15.85 ['Index3', 'Palm'] 15.78 0.0
+K lead2__follow3__main__M__down 9/10 + 3/6 SLIDE 6.38 14.05 ['Index3', 'Palm'] 14.04 0.0
+K lead2__follow3__main__M__down 9/10 + 4/6 SLIDE 7.14 8.44 ['Index3', 'Palm'] 8.31 0.0
+K lead2__follow3__main__M__down 9/10 + 5/6 SLIDE 7.79 4.99 ['Index3', 'Palm'] 4.94 0.28
+B lead2__follow3__main__M__down 9/10 9/10 + 1/6 FAIL 4.26 2.46 ['Index3', 'Palm'] 2.39 1.01
+B lead2__follow3__main__M__down 9/10 + 1/6 9/10 + 2/6 FAIL 6.47 15.08 ['Index3', 'Palm'] 15.08 0.0
+B lead2__follow3__main__M__down 9/10 + 2/6 9/10 + 3/6 SLIDE 4.81 15.41 ['Index3', 'Palm'] 15.35 0.0
+B lead2__follow3__main__M__down 9/10 + 3/6 9/10 + 4/6 SLIDE 7.01 10.78 ['Index3', 'Palm'] 10.77 0.0
+B lead2__follow3__main__M__down 9/10 + 4/6 9/10 + 5/6 SLIDE 7.41 6.79 ['Index3', 'Palm'] 6.71 0.0
+B lead2__follow3__main__M__down 9/10 + 5/6 end SLIDE 8.59 3.1 ['Index3', 'Palm'] 3.05 0.72
+T lead2__follow3__main__M__down FAIL deepest 15.85 ['Index3', 'Palm'] past 2 mm 12 56 s

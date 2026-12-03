@@ -1,0 +1,21 @@
+G lead2__follow3__main__M__down lift 1.5 roll -16.0 index straightened 0.0 [{'lift_cm': 1.5, 'roll_deg': -16.0, 'index_straightened': 0.0, 'palm_overlap_mm': 15.77, 'other_mm': 1.43, 'min_touch_cm2': 1.19, 'substeps_past_2mm': 6}] 108 s
+K lead2__follow3__main__M__down 9/10 + 1/6 FAIL 5.85 14.81 ['Index3', 'Palm'] 14.7 0.0
+K lead2__follow3__main__M__down 9/10 + 2/6 SLIDE 5.24 13.68 ['Index3', 'Palm'] 13.66 0.0
+K lead2__follow3__main__M__down 9/10 + 3/6 SLIDE 2.97 5.4 ['Index3', 'Palm'] 5.25 0.0
+K lead2__follow3__main__M__down 9/10 + 4/6 SLIDE 1.32 3.01 ['Index3', 'Palm'] 2.87 0.27
+K lead2__follow3__main__M__down 9/10 + 5/6 ok 1.66 1.43 ['Index3', 'Palm'] 1.4 1.25
+B lead2__follow3__main__M__down 9/10 9/10 + 1/6 FAIL 5.33 5.42 ['Index3', 'Palm'] 5.37 0.43
+B lead2__follow3__main__M__down 9/10 + 1/6 9/10 + 2/6 SLIDE 4.06 15.86 ['Index3', 'Palm'] 15.76 0.0
+B lead2__follow3__main__M__down 9/10 + 2/6 9/10 + 3/6 SLIDE 4.82 8.9 ['Index3', 'Palm'] 8.86 0.0
+B lead2__follow3__main__M__down 9/10 + 3/6 9/10 + 4/6 SLIDE 1.91 4.32 ['Index3', 'Palm'] 4.18 0.0
+/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m6/slide.py:69: RuntimeWarning: Mean of empty slice
+  P = geo.at(VF.numpy(), H.F.T, H.F.ti, H.F.bc.numpy())[m_]; vm = VL.numpy(); Nv = vnorm(vm, H.L.T); nh = Nv[H.L.T[jF[m_]]].mean(1); nh = nh.mean(0); nh /= np.linalg.norm(nh)
+/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m6/slide.py:70: RuntimeWarning: Mean of empty slice
+  Vf = VF.numpy(); Nf = vnorm(Vf, H.F.T); nf = (Nf[H.F.T[H.F.ti[m_]]] * H.F.bc.numpy()[m_][..., None]).sum(1).mean(0); nf /= np.linalg.norm(nf)
+/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m6/slide.py:71: RuntimeWarning: Mean of empty slice
+  c = (Hinv @ np.r_[P.mean(0), 1.0])[:3]; rec["overlap"] = {"centre_in_his_hand_bone_cm": np.round(100 * c, 2).tolist(), "his_skin_outward_in_his_hand_bone": np.round(Hinv[:3, :3] @ nh, 3).tolist(),
+B lead2__follow3__main__M__down 9/10 + 4/6 9/10 + 5/6 SLIDE 1.51 2.34 ['Index3', 'Palm'] 2.28 0.3
+B lead2__follow3__main__M__down 9/10 + 5/6 end ok 3.09 1.45 ['Middle3', 'Middle3'] 1.25 1.45
+T lead2__follow3__main__M__down FAIL deepest 15.86 ['Index3', 'Palm'] past 2 mm 10 141 s

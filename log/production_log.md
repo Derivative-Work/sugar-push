@@ -26640,3 +26640,636 @@ $D/pics3S.sh S3GF ; DIST=1.5 blender -b --python $D/shotcam.py -- $D/rx/S3GIw/ca
 - **Next:**
   - the rig agent: the forming and re-forming faults (her hand arriving through or across his: chorus1 1427 to 1436, verse3 4162 to 4171, S3.2 1299 to 1311, verse1 914 to 916, 1055 to 1057 and the mirrored pair's 946 to 959), S3.2's single frame at 1210, and the fingertip speeds in the tucks;
   - the hold agent: per-couple palms entries and the pivot chain.
+
+## 142. 2026-12-03 — M3/M5: the hold's round 6: the slide-under built but still sandwiched or over in most chains; the I chains, the near misses and the upright palms pass; the pivot and the hand-off into the palms not solved; a right-to-right hold for a side pass (built by a subagent, reviewed by the agent; human interventions 58, decisions 162 to 164)
+
+### Round 6: the slide-under, the near misses, the tuck's palms (human interventions 58, decisions 162) — draft log section
+
+Offline in `scratch/m3_dance/grip2/m6/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+The table is `scratch/m3_dance/grip2/rig_table6.json`; rig_table5.json is untouched. Pictures are in `renders/m5/grip2/round6/`.
+
+#### The slide-under, on the 34 M down_chains
+
+**The slide-under is in every M down_chain, but no chain passes even with it allowed:** 146 of the 1,020 poses fail on something other
+than her palm against his index.
+
+**How it's built** (`m6/slide.py`).
+- Round 5's keys 1 to 9 are kept. Between key 9 and the angled M come 5 extra keys on the straight blend, with her hand lifted (0 to
+  2 cm toward his thumb's side) and rolled (up to 16 degrees about her hand's line, either way), both rising and falling over the step.
+  The lift and roll are chosen by a grid, for the shallowest palm-on-index overlap with nothing else past 2 mm and touch kept.
+- Three runs per chain:
+  - the grid alone (`m6/chains`);
+  - a wider grid, lift to 3 cm and roll to 32 degrees (`m6/chains_w`, 8 chains before I stopped it; it gained 0.5 to 1 mm at best);
+  - the slide's keys polished with only her palm against his index let through (`m6/chains_p`).
+- `m6/select_slide.py` took, per chain, the fewest poses failing even with the slide allowed, then the shallowest.
+- `m6/chain_fix6.py` then polished again every key before the slide that was past 2 mm, and added a key at every failing half-way pose
+  before it (`m6/chains_fixed`, the table's).
+- **Every key and half-way mesh is saved:** round 5's `__k<i>`/`__h<i>`, the slide's `__e<i>`/`__eh<i>`, and round 6's
+  `__k<i>_r6`/`__h<i>_r6`/`__a<i>...`.
+
+**Totals over the 34 M chains** (29 to 33 poses each, 1,020 in all):
+
+| | poses |
+|---|---|
+| pass the usual tests | 723 |
+| pass only with the slide-under's palm-on-index overlap allowed | 151 |
+| fail even with it allowed | 146 (123 inside the slide's step, 23 just before it) |
+
+**Why the 146 fail:**
+
+| reason | poses |
+|---|---|
+| a depth that isn't palm on index, or comes with something else | 79 |
+| touch under 1 cm2 | 46 |
+| sandwiched | 46 |
+| his index on her back past 0.2 cm2 | 31 |
+
+The 23 before the slide's step are mostly the same palm-on-index overlap one step early (between key 8 and 9), plus touch at key 9 in
+four chains.
+
+**The overlap itself.**
+- Always his index's end and middle phalanges in the heel of her palm, on her little finger's side.
+- Deepest per chain 5.5 to 17.4 mm (median 13.2), past 2 mm at 2 to 14 poses per chain.
+- On the blend from level to angled it sits in the last 5 to 8% of the way (s from about 0.93 to 1). If the rig closes the partners over
+  30 frames, that is 2 to 3 frames.
+- Lifting her hand (up to 3 cm) or rolling it (up to 32 degrees) takes off at most 1 to 1.5 mm. It is his index's thickness going
+  through the edge of her palm, about 15 mm on the main pair, so the depth stays.
+- **Where it is:** lead2/follow3 main's deepest centre is (-3.7, 14.3, 6.5) cm in his hand bone's frame (y along his hand). Her skin
+  there faces (-0.77, -0.56, -0.31) out of her palm's edge, his (-0.02, 0.37, 0.93) out of his index's back.
+- Each chain's "past_2mm" lists every such pose, and each pose's "overlap" its centre and both outward directions. The outward
+  directions swing from pose to pose as the index turns under her, so the rig should take them per pose, not one per chain.
+
+The full list of failing poses (every chain in the table: M, I, I to palms, pivot) follows; it is also in `m6/summary6.txt`
+(`m6/summary6.py`).
+
+**Totals over every chain in rig_table6:**
+
+| chains | passing | poses | passing the usual tests | passing with the slide-under allowed |
+|---|---|---|---|---|
+| M down_chain | 0 of 34 | 1,020 | 723 | 874 (by the list) |
+| I down_chain | 18 of 18 | 348 | all | |
+| I to palms | 0 of 1 | 19 | 10 | |
+| pivot | 0 of 3 | 144 | 77 | |
+
+```
+lead0/follow0 main M key 9/10 touch 0.95 cm2 NOT allowed
+lead0/follow0 main M key 9/10 + 3/6 touch 0.29 cm2 NOT allowed
+lead0/follow0 main M key 9/10 + 4/6 14.26 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow0 main M key 9/10 + 5/6 8.32 mm deep (Index2/Palm) allowed (slide-under)
+lead0/follow0 main M half way 9/10 + 1/6 and 9/10 + 2/6 touch 0.82 cm2 NOT allowed
+lead0/follow0 main M half way 9/10 + 2/6 and 9/10 + 3/6 touch 0.58 cm2 NOT allowed
+lead0/follow0 main M half way 9/10 + 3/6 and 9/10 + 4/6 16.43 mm deep (Index3/Palm), index on back 2.11 cm2 NOT allowed
+lead0/follow0 main M half way 9/10 + 4/6 and 9/10 + 5/6 12.12 mm deep (Index2/Palm) allowed (slide-under)
+lead0/follow0 main M half way 9/10 + 5/6 and end 4.78 mm deep (Index2/Palm) allowed (slide-under)
+lead0/follow0 other M key 9/10 + 1/6 10.45 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow0 other M key 9/10 + 3/6 sandwiched NOT allowed
+lead0/follow0 other M key 9/10 + 4/6 sandwiched, 2.56 mm deep (Ring3/Index3) NOT allowed
+lead0/follow0 other M half way 9/10 and 9/10 + 1/6 6.17 mm deep (Index3/Palm), index on back 0.27 cm2 NOT allowed
+lead0/follow0 other M half way 9/10 + 1/6 and 9/10 + 2/6 7.24 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow0 other M half way 9/10 + 2/6 and 9/10 + 3/6 sandwiched NOT allowed
+lead0/follow0 other M half way 9/10 + 3/6 and 9/10 + 4/6 sandwiched, 2.25 mm deep (Ring3/Index3) NOT allowed
+lead0/follow0 other M half way 9/10 + 5/6 and end sandwiched NOT allowed
+lead0/follow1 main M key 4/10 2.04 mm deep (Middle3/Middle1) NOT allowed
+lead0/follow1 main M key 9/10 + 1/6 touch 0.0 cm2 NOT allowed
+lead0/follow1 main M key 9/10 + 3/6 13.89 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow1 main M key 9/10 + 4/6 9.33 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow1 main M key 9/10 + 5/6 4.54 mm deep (Index2/Palm) allowed (slide-under)
+lead0/follow1 main M half way 9/10 and 9/10 + 1/6 touch 0.17 cm2 NOT allowed
+lead0/follow1 main M half way 9/10 + 1/6 and 9/10 + 2/6 touch 0.35 cm2 NOT allowed
+lead0/follow1 main M half way 9/10 + 2/6 and 9/10 + 3/6 sandwiched, 14.19 mm deep (Index3/Palm), index on back 2.45 cm2 NOT allowed
+lead0/follow1 main M half way 9/10 + 3/6 and 9/10 + 4/6 12.41 mm deep (Index3/Palm) NOT allowed
+lead0/follow1 main M half way 9/10 + 4/6 and 9/10 + 5/6 6.94 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow1 main M half way 9/10 + 5/6 and end 2.98 mm deep (Index2/Palm) allowed (slide-under)
+lead0/follow1 other M key 9/10 + 1/6 11.89 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow1 other M key 9/10 + 4/6 sandwiched NOT allowed
+lead0/follow1 other M half way the added key and 4/10 sandwiched NOT allowed
+lead0/follow1 other M half way 9/10 and 9/10 + 1/6 6.90 mm deep (Index3/Palm), index on back 0.48 cm2 NOT allowed
+lead0/follow1 other M half way 9/10 + 1/6 and 9/10 + 2/6 9.21 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow1 other M half way 9/10 + 3/6 and 9/10 + 4/6 sandwiched NOT allowed
+lead0/follow1 other M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched NOT allowed
+lead0/follow2 main M key 9/10 + 1/6 6.25 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M key 9/10 + 2/6 4.73 mm deep (Palm/Index3) allowed (slide-under)
+lead0/follow2 main M key 9/10 + 3/6 3.74 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M key 9/10 + 4/6 3.62 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M key 9/10 + 5/6 2.65 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M half way the added key and 9/10 15.40 mm deep (Index3/Palm), index on back 0.24 cm2 NOT allowed
+lead0/follow2 main M half way 9/10 and 9/10 + 1/6 7.00 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M half way 9/10 + 1/6 and 9/10 + 2/6 5.49 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M half way 9/10 + 2/6 and 9/10 + 3/6 sandwiched, 4.10 mm deep (Index2/Palm) NOT allowed
+lead0/follow2 main M half way 9/10 + 3/6 and 9/10 + 4/6 3.70 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 main M half way 9/10 + 4/6 and 9/10 + 5/6 3.18 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 other M key 9/10 + 1/6 9.76 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 other M key 9/10 + 3/6 sandwiched NOT allowed
+lead0/follow2 other M key 9/10 + 4/6 sandwiched, touch 0.69 cm2 NOT allowed
+lead0/follow2 other M half way 9/10 and 9/10 + 1/6 5.49 mm deep (Index3/Palm), index on back 0.21 cm2 NOT allowed
+lead0/follow2 other M half way 9/10 + 1/6 and 9/10 + 2/6 6.58 mm deep (Index3/Palm) allowed (slide-under)
+lead0/follow2 other M half way 9/10 + 3/6 and 9/10 + 4/6 sandwiched, touch 0.83 cm2 NOT allowed
+lead0/follow2 other M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched NOT allowed
+lead0/follow2 other M half way 9/10 + 5/6 and end 2.79 mm deep (Pinky3/Middle1) NOT allowed
+lead2/follow2 main M key 9/10 + 2/6 touch 0.49 cm2 NOT allowed
+lead2/follow2 main M key 9/10 + 3/6 13.79 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 main M key 9/10 + 4/6 9.33 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 main M key 9/10 + 5/6 4.52 mm deep (Palm/Index2) allowed (slide-under)
+lead2/follow2 main M half way 9/10 and 9/10 + 1/6 touch 0.96 cm2 NOT allowed
+lead2/follow2 main M half way 9/10 + 1/6 and 9/10 + 2/6 touch 0.84 cm2 NOT allowed
+lead2/follow2 main M half way 9/10 + 2/6 and 9/10 + 3/6 14.02 mm deep (Index3/Palm), index on back 2.44 cm2 NOT allowed
+lead2/follow2 main M half way 9/10 + 3/6 and 9/10 + 4/6 12.40 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 main M half way 9/10 + 4/6 and 9/10 + 5/6 6.83 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 main M half way 9/10 + 5/6 and end 3.02 mm deep (Index2/Palm) allowed (slide-under)
+lead2/follow2 other M key 9/10 + 1/6 10.63 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 other M key 9/10 + 2/6 4.77 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 other M half way the added key and 5/10 sandwiched NOT allowed
+lead2/follow2 other M half way 9/10 and 9/10 + 1/6 8.98 mm deep (Index3/Palm), index on back 0.31 cm2 NOT allowed
+lead2/follow2 other M half way 9/10 + 1/6 and 9/10 + 2/6 10.19 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow2 other M half way 9/10 + 5/6 and end 2.06 mm deep (Pinky3/Middle1) allowed (slide-under)
+lead2/follow3 main M key 9/10 + 2/6 touch 0.51 cm2 NOT allowed
+lead2/follow3 main M key 9/10 + 3/6 13.59 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow3 main M key 9/10 + 4/6 9.07 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow3 main M key 9/10 + 5/6 4.42 mm deep (Palm/Index2) allowed (slide-under)
+lead2/follow3 main M half way 9/10 and 9/10 + 1/6 touch 0.92 cm2 NOT allowed
+lead2/follow3 main M half way 9/10 + 2/6 and 9/10 + 3/6 14.48 mm deep (Index3/Palm), index on back 2.48 cm2 NOT allowed
+lead2/follow3 main M half way 9/10 + 3/6 and 9/10 + 4/6 12.18 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow3 main M half way 9/10 + 4/6 and 9/10 + 5/6 6.61 mm deep (Index2/Palm) allowed (slide-under)
+lead2/follow3 main M half way 9/10 + 5/6 and end 2.93 mm deep (Index2/Palm) allowed (slide-under)
+lead2/follow3 main I to palms key 6/10 4.10 mm deep () NOT allowed
+lead2/follow3 main I to palms key 8/10 touch 0.0 cm2 NOT allowed
+lead2/follow3 main I to palms key 9/10 touch 0.5 cm2 NOT allowed
+lead2/follow3 main I to palms half way 4/10 and 5/10 12.73 mm deep (), index on back 3.31 cm2 NOT allowed
+lead2/follow3 main I to palms half way 5/10 and 6/10 sandwiched, 8.05 mm deep (), index on back 0.96 cm2 NOT allowed
+lead2/follow3 main I to palms half way 6/10 and 7/10 sandwiched, 3.75 mm deep (), index on back 0.44 cm2 NOT allowed
+lead2/follow3 main I to palms half way 7/10 and 8/10 touch 0.0 cm2 NOT allowed
+lead2/follow3 main I to palms half way 8/10 and 9/10 touch 0.0 cm2 NOT allowed
+lead2/follow3 main I to palms half way 9/10 and end touch 0.81 cm2 NOT allowed
+lead2/follow3 main pivot key 19/24 sandwiched, 2.11 mm deep (Ring3/Palm) NOT allowed
+lead2/follow3 main pivot key 20/24 touch 0.46 cm2 NOT allowed
+lead2/follow3 main pivot key 21/24 3.03 mm deep (Middle3/Palm) NOT allowed
+lead2/follow3 main pivot key 22/24 3.79 mm deep (Middle3/Palm) NOT allowed
+lead2/follow3 main pivot key 23/24 4.53 mm deep (Middle3/Palm), touch 0.92 cm2 NOT allowed
+lead2/follow3 main pivot half way palms and 1/24 sandwiched, 2.48 mm deep (Index3/Middle2) NOT allowed
+lead2/follow3 main pivot half way 1/24 and 2/24 3.28 mm deep (Ring3/Middle3) NOT allowed
+lead2/follow3 main pivot half way 3/24 and 4/24 sandwiched NOT allowed
+lead2/follow3 main pivot half way 4/24 and 5/24 2.78 mm deep (Middle3/Middle3) NOT allowed
+lead2/follow3 main pivot half way 5/24 and 6/24 3.77 mm deep (Middle3/Middle3) NOT allowed
+lead2/follow3 main pivot half way 7/24 and 8/24 2.23 mm deep (Ring3/Middle3) NOT allowed
+lead2/follow3 main pivot half way 9/24 and 10/24 2.24 mm deep (Middle3/Index3) NOT allowed
+lead2/follow3 main pivot half way 11/24 and 12/24 2.31 mm deep (Ring3/Index3) NOT allowed
+lead2/follow3 main pivot half way 14/24 and 15/24 4.22 mm deep (Pinky3/Index3), index on back 0.25 cm2 NOT allowed
+lead2/follow3 main pivot half way 15/24 and 16/24 2.14 mm deep (Pinky3/Thumb1) NOT allowed
+lead2/follow3 main pivot half way 17/24 and 18/24 sandwiched NOT allowed
+lead2/follow3 main pivot half way 20/24 and 21/24 2.24 mm deep (Middle3/Palm) NOT allowed
+lead2/follow3 main pivot half way 21/24 and 22/24 3.38 mm deep (Middle3/Palm) NOT allowed
+lead2/follow3 main pivot half way 22/24 and 23/24 4.25 mm deep (Middle3/Palm) NOT allowed
+lead2/follow3 main pivot half way 23/24 and 24/24 8.14 mm deep (Middle3/Thumb1) NOT allowed
+lead2/follow3 other M key 9/10 + 1/6 9.14 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow3 other M key 9/10 + 3/6 sandwiched, 2.14 mm deep (Ring3/Index3) NOT allowed
+lead2/follow3 other M key 9/10 + 4/6 sandwiched, 2.89 mm deep (Ring3/Index3) NOT allowed
+lead2/follow3 other M key 9/10 + 5/6 sandwiched NOT allowed
+lead2/follow3 other M half way the added key and 5/10 sandwiched NOT allowed
+lead2/follow3 other M half way 9/10 and 9/10 + 1/6 6.97 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow3 other M half way 9/10 + 1/6 and 9/10 + 2/6 6.07 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow3 other M half way 9/10 + 2/6 and 9/10 + 3/6 sandwiched NOT allowed
+lead2/follow3 other M half way 9/10 + 3/6 and 9/10 + 4/6 sandwiched, 2.55 mm deep (Ring3/Index3) NOT allowed
+lead2/follow3 other M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched, 2.36 mm deep (Ring3/Index3) NOT allowed
+lead2/follow4 main M key 9/10 + 2/6 8.98 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 main M half way 9/10 and 9/10 + 1/6 index on back 0.52 cm2 NOT allowed
+lead2/follow4 main M half way 9/10 + 1/6 and 9/10 + 2/6 15.87 mm deep (Index3/Palm), index on back 0.49 cm2 NOT allowed
+lead2/follow4 main M half way 9/10 + 2/6 and 9/10 + 3/6 4.18 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M key between 8/10 and 9/10 2.50 mm deep (Index3/Palm) NOT allowed
+lead2/follow4 other M key 9/10 + 1/6 7.34 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M key 9/10 + 2/6 8.37 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M key 9/10 + 3/6 7.81 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M key 9/10 + 4/6 6.21 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M key 9/10 + 5/6 3.76 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M half way 8/10 and the added key 8.00 mm deep (Index3/Palm), index on back 0.37 cm2 NOT allowed
+lead2/follow4 other M half way the added key and 9/10 3.36 mm deep (Index3/Palm) NOT allowed
+lead2/follow4 other M half way 9/10 and 9/10 + 1/6 6.08 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M half way 9/10 + 1/6 and 9/10 + 2/6 8.35 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M half way 9/10 + 2/6 and 9/10 + 3/6 8.26 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M half way 9/10 + 3/6 and 9/10 + 4/6 6.97 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M half way 9/10 + 4/6 and 9/10 + 5/6 5.06 mm deep (Index3/Palm) allowed (slide-under)
+lead2/follow4 other M half way 9/10 + 5/6 and end 2.44 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow3 main M key 9/10 + 2/6 6.65 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow3 main M half way 9/10 and 9/10 + 1/6 2.36 mm deep (Pinky3/Middle2), index on back 0.5 cm2 NOT allowed
+lead3/follow3 main M half way 9/10 + 1/6 and 9/10 + 2/6 15.24 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow3 main pivot key 3/24 touch 0.95 cm2 NOT allowed
+lead3/follow3 main pivot key 4/24 touch 0.0 cm2 NOT allowed
+lead3/follow3 main pivot key 11/24 touch 0.8 cm2 NOT allowed
+lead3/follow3 main pivot key 12/24 touch 0.64 cm2 NOT allowed
+lead3/follow3 main pivot key 15/24 2.76 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot key 16/24 5.77 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot key 17/24 5.96 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot key 19/24 touch 0.22 cm2 NOT allowed
+lead3/follow3 main pivot key 21/24 2.35 mm deep (Middle3/Palm) NOT allowed
+lead3/follow3 main pivot key 23/24 sandwiched NOT allowed
+lead3/follow3 main pivot key 24/24 sandwiched, touch 0.55 cm2 NOT allowed
+lead3/follow3 main pivot half way palms and 1/24 4.09 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot half way 3/24 and 4/24 sandwiched, touch 0.48 cm2 NOT allowed
+lead3/follow3 main pivot half way 8/24 and 9/24 2.68 mm deep (Ring3/Ring3) NOT allowed
+lead3/follow3 main pivot half way 10/24 and 11/24 sandwiched, touch 0.47 cm2 NOT allowed
+lead3/follow3 main pivot half way 11/24 and 12/24 touch 0.81 cm2 NOT allowed
+lead3/follow3 main pivot half way 12/24 and 13/24 touch 0.95 cm2 NOT allowed
+lead3/follow3 main pivot half way 14/24 and 15/24 2.44 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot half way 15/24 and 16/24 5.62 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot half way 16/24 and 17/24 5.94 mm deep (Pinky3/Middle3) NOT allowed
+lead3/follow3 main pivot half way 17/24 and 18/24 5.55 mm deep (Middle3/Pinky2) NOT allowed
+lead3/follow3 main pivot half way 18/24 and 19/24 sandwiched, touch 0.39 cm2 NOT allowed
+lead3/follow3 main pivot half way 19/24 and 20/24 touch 0.65 cm2 NOT allowed
+lead3/follow3 main pivot half way 20/24 and 21/24 2.20 mm deep (Palm/Middle3) NOT allowed
+lead3/follow3 main pivot half way 21/24 and 22/24 3.04 mm deep (Middle3/Palm) NOT allowed
+lead3/follow3 main pivot half way 23/24 and 24/24 sandwiched NOT allowed
+lead3/follow3 other M key 9/10 + 1/6 12.16 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow3 other M key 9/10 + 2/6 6.32 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow3 other M key 9/10 + 3/6 sandwiched, 4.67 mm deep (Middle3/Index3) NOT allowed
+lead3/follow3 other M key 9/10 + 4/6 sandwiched, 4.15 mm deep (Middle3/Index3) NOT allowed
+lead3/follow3 other M half way 9/10 and 9/10 + 1/6 8.41 mm deep (Index3/Palm), index on back 0.78 cm2 NOT allowed
+lead3/follow3 other M half way 9/10 + 1/6 and 9/10 + 2/6 13.37 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow3 other M half way 9/10 + 2/6 and 9/10 + 3/6 sandwiched, 2.29 mm deep (Index3/Palm) NOT allowed
+lead3/follow3 other M half way 9/10 + 3/6 and 9/10 + 4/6 sandwiched, 4.40 mm deep (Middle3/Index3) NOT allowed
+lead3/follow3 other M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched NOT allowed
+lead3/follow4 main M key 5/10 2.02 mm deep (Middle3/Middle1) NOT allowed
+lead3/follow4 main M key 9/10 + 2/6 12.37 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow4 main M key 9/10 + 3/6 2.87 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow4 main M half way 9/10 and 9/10 + 1/6 2.14 mm deep (Pinky3/Middle2) NOT allowed
+lead3/follow4 main M half way 9/10 + 1/6 and 9/10 + 2/6 14.50 mm deep (Index3/Palm), index on back 1.24 cm2 NOT allowed
+lead3/follow4 main M half way 9/10 + 2/6 and 9/10 + 3/6 7.26 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow4 other M key 9/10 + 1/6 13.47 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow4 other M key 9/10 + 2/6 6.58 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow4 other M key 9/10 + 3/6 touch 0.99 cm2 NOT allowed
+lead3/follow4 other M key 9/10 + 4/6 touch 0.5 cm2 NOT allowed
+lead3/follow4 other M half way 9/10 and 9/10 + 1/6 9.02 mm deep (Index3/Palm), index on back 0.91 cm2 NOT allowed
+lead3/follow4 other M half way 9/10 + 1/6 and 9/10 + 2/6 sandwiched, 14.15 mm deep (Index3/Palm) NOT allowed
+lead3/follow4 other M half way 9/10 + 2/6 and 9/10 + 3/6 2.23 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow4 other M half way 9/10 + 3/6 and 9/10 + 4/6 touch 0.68 cm2 NOT allowed
+lead3/follow4 other M half way 9/10 + 4/6 and 9/10 + 5/6 touch 0.57 cm2 NOT allowed
+lead3/follow4 other M half way 9/10 + 5/6 and end 2.96 mm deep (Ring3/Ring3) NOT allowed
+lead3/follow5 main M key 9/10 + 2/6 touch 0.0 cm2 NOT allowed
+lead3/follow5 main M key 9/10 + 3/6 12.72 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow5 main M key 9/10 + 4/6 8.33 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow5 main M key 9/10 + 5/6 4.13 mm deep (Palm/Index2) allowed (slide-under)
+lead3/follow5 main M half way 9/10 and 9/10 + 1/6 touch 0.87 cm2 NOT allowed
+lead3/follow5 main M half way 9/10 + 1/6 and 9/10 + 2/6 touch 0.0 cm2 NOT allowed
+lead3/follow5 main M half way 9/10 + 2/6 and 9/10 + 3/6 13.90 mm deep (Index3/Palm), index on back 2.68 cm2 NOT allowed
+lead3/follow5 main M half way 9/10 + 3/6 and 9/10 + 4/6 11.35 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow5 main M half way 9/10 + 4/6 and 9/10 + 5/6 6.11 mm deep (Index2/Palm) allowed (slide-under)
+lead3/follow5 main M half way 9/10 + 5/6 and end 2.83 mm deep (Index2/Palm) allowed (slide-under)
+lead3/follow5 other M key 9/10 + 1/6 9.59 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow5 other M key 9/10 + 2/6 9.29 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow5 other M half way 9/10 and 9/10 + 1/6 10.01 mm deep (Index3/Palm), index on back 0.38 cm2 NOT allowed
+lead3/follow5 other M half way 9/10 + 1/6 and 9/10 + 2/6 13.52 mm deep (Index3/Palm) NOT allowed
+lead3/follow5 other M half way 9/10 + 2/6 and 9/10 + 3/6 5.65 mm deep (Index3/Palm) allowed (slide-under)
+lead3/follow5 other M half way 9/10 + 5/6 and end sandwiched NOT allowed
+lead4/follow4 main M key 9/10 + 2/6 12.13 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow4 main M key 9/10 + 3/6 3.18 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow4 main M half way 9/10 and 9/10 + 1/6 2.11 mm deep (Ring3/Ring3) NOT allowed
+lead4/follow4 main M half way 9/10 + 1/6 and 9/10 + 2/6 sandwiched, 14.18 mm deep (Index3/Palm), index on back 1.51 cm2 NOT allowed
+lead4/follow4 main M half way 9/10 + 2/6 and 9/10 + 3/6 7.19 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow4 main M half way 9/10 + 3/6 and 9/10 + 4/6 2.40 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow4 main M half way 9/10 + 4/6 and 9/10 + 5/6 2.15 mm deep (Middle3/Index3) NOT allowed
+lead4/follow4 other M key 9/10 + 1/6 12.32 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow4 other M key 9/10 + 2/6 5.87 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow4 other M key 9/10 + 5/6 3.18 mm deep (Ring3/Index3) NOT allowed
+lead4/follow4 other M half way 9/10 and 9/10 + 1/6 8.89 mm deep (Index3/Palm), index on back 0.69 cm2 NOT allowed
+lead4/follow4 other M half way 9/10 + 1/6 and 9/10 + 2/6 12.83 mm deep (Index3/Palm) NOT allowed
+lead4/follow4 other M half way 9/10 + 2/6 and 9/10 + 3/6 3.30 mm deep (Ring3/Index3) NOT allowed
+lead4/follow4 other M half way 9/10 + 4/6 and 9/10 + 5/6 2.89 mm deep (Ring3/Index3) NOT allowed
+lead4/follow4 other M half way 9/10 + 5/6 and end 2.17 mm deep (Pinky3/Middle1) NOT allowed
+lead4/follow5 main M key 9/10 touch 0.97 cm2 NOT allowed
+lead4/follow5 main M key 9/10 + 2/6 touch 0.99 cm2 NOT allowed
+lead4/follow5 main M key 9/10 + 3/6 12.73 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow5 main M key 9/10 + 4/6 8.24 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow5 main M key 9/10 + 5/6 3.95 mm deep (Palm/Index2) allowed (slide-under)
+lead4/follow5 main M half way 9/10 + 2/6 and 9/10 + 3/6 12.86 mm deep (Index3/Palm), index on back 2.54 cm2 NOT allowed
+lead4/follow5 main M half way 9/10 + 3/6 and 9/10 + 4/6 11.22 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow5 main M half way 9/10 + 4/6 and 9/10 + 5/6 6.01 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow5 main M half way 9/10 + 5/6 and end 2.66 mm deep (Palm/Index2) allowed (slide-under)
+lead4/follow5 other M half way 8/10 and the added key 4.73 mm deep (Index3/Palm) NOT allowed
+lead4/follow5 other M half way the added key and 9/10 4.30 mm deep (Palm/Index3) NOT allowed
+lead4/follow6 main M key 9/10 + 2/6 5.88 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 main M key 9/10 + 3/6 touch 0.65 cm2 NOT allowed
+lead4/follow6 main M half way 9/10 and 9/10 + 1/6 2.64 mm deep (Ring3/Ring3) NOT allowed
+lead4/follow6 main M half way 9/10 + 1/6 and 9/10 + 2/6 14.92 mm deep (Index3/Palm) NOT allowed
+lead4/follow6 main M half way 9/10 + 3/6 and 9/10 + 4/6 touch 0.94 cm2 NOT allowed
+lead4/follow6 main M half way 9/10 + 4/6 and 9/10 + 5/6 touch 0.7 cm2 NOT allowed
+lead4/follow6 other M key 9/10 + 1/6 3.36 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M key 9/10 + 2/6 4.29 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M key 9/10 + 3/6 4.34 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M key 9/10 + 4/6 3.49 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M key 9/10 + 5/6 2.41 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M half way 8/10 and the added key 6.14 mm deep (Index3/Palm) NOT allowed
+lead4/follow6 other M half way the added key and 9/10 4.20 mm deep (Index3/Palm) NOT allowed
+lead4/follow6 other M half way 9/10 and 9/10 + 1/6 2.89 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M half way 9/10 + 1/6 and 9/10 + 2/6 3.80 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M half way 9/10 + 2/6 and 9/10 + 3/6 4.71 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M half way 9/10 + 3/6 and 9/10 + 4/6 3.98 mm deep (Index3/Palm) allowed (slide-under)
+lead4/follow6 other M half way 9/10 + 4/6 and 9/10 + 5/6 2.93 mm deep (Index3/Palm) allowed (slide-under)
+lead5/follow6 main pivot key 8/24 2.87 mm deep (Middle3/Index3) NOT allowed
+lead5/follow6 main pivot key 20/24 4.14 mm deep (Middle3/Palm) NOT allowed
+lead5/follow6 main pivot key 21/24 7.96 mm deep (Middle3/Palm) NOT allowed
+lead5/follow6 main pivot key 22/24 5.16 mm deep (Index3/Palm) NOT allowed
+lead5/follow6 main pivot key 23/24 6.62 mm deep (Index3/Palm) NOT allowed
+lead5/follow6 main pivot key 24/24 7.31 mm deep (Middle3/Thumb1) NOT allowed
+lead5/follow6 main pivot half way 1/24 and 2/24 2.98 mm deep (Middle3/Ring3) NOT allowed
+lead5/follow6 main pivot half way 3/24 and 4/24 touch 0.9 cm2 NOT allowed
+lead5/follow6 main pivot half way 4/24 and 5/24 5.52 mm deep (Middle3/Middle3) NOT allowed
+lead5/follow6 main pivot half way 7/24 and 8/24 sandwiched NOT allowed
+lead5/follow6 main pivot half way 8/24 and 9/24 5.17 mm deep (Middle3/Index3) NOT allowed
+lead5/follow6 main pivot half way 9/24 and 10/24 2.71 mm deep (Middle3/Pinky3) NOT allowed
+lead5/follow6 main pivot half way 11/24 and 12/24 2.07 mm deep (Ring3/Index3) NOT allowed
+lead5/follow6 main pivot half way 13/24 and 14/24 4.38 mm deep (Pinky3/Index3) NOT allowed
+lead5/follow6 main pivot half way 15/24 and 16/24 2.06 mm deep (Pinky3/Thumb1) NOT allowed
+lead5/follow6 main pivot half way 16/24 and 17/24 2.26 mm deep (Pinky3/Thumb1) NOT allowed
+lead5/follow6 main pivot half way 19/24 and 20/24 2.13 mm deep (Middle3/Palm) NOT allowed
+lead5/follow6 main pivot half way 20/24 and 21/24 9.65 mm deep (Middle3/Palm) NOT allowed
+lead5/follow6 main pivot half way 21/24 and 22/24 7.17 mm deep (Middle3/Palm) NOT allowed
+lead5/follow6 main pivot half way 22/24 and 23/24 7.43 mm deep (Index3/Palm) NOT allowed
+lead5/follow6 main pivot half way 23/24 and 24/24 5.91 mm deep (Index3/Palm) NOT allowed
+lead6/follow0 main M key 9/10 + 2/6 touch 0.0 cm2 NOT allowed
+lead6/follow0 main M key 9/10 + 3/6 9.75 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow0 main M key 9/10 + 4/6 4.15 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow0 main M half way 9/10 + 1/6 and 9/10 + 2/6 touch 0.0 cm2 NOT allowed
+lead6/follow0 main M half way 9/10 + 2/6 and 9/10 + 3/6 12.22 mm deep (Index3/Palm), index on back 1.1 cm2 NOT allowed
+lead6/follow0 main M half way 9/10 + 3/6 and 9/10 + 4/6 6.84 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow0 main M half way 9/10 + 4/6 and 9/10 + 5/6 3.15 mm deep (Palm/Index3) allowed (slide-under)
+lead6/follow0 other M key 9/10 + 1/6 11.11 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow0 other M key 9/10 + 3/6 touch 0.02 cm2 NOT allowed
+lead6/follow0 other M key 9/10 + 4/6 touch 0.35 cm2 NOT allowed
+lead6/follow0 other M key 9/10 + 5/6 touch 0.81 cm2 NOT allowed
+lead6/follow0 other M half way 9/10 and 9/10 + 1/6 6.35 mm deep (Index3/Palm), index on back 0.36 cm2 NOT allowed
+lead6/follow0 other M half way 9/10 + 1/6 and 9/10 + 2/6 8.07 mm deep (Index3/Palm) NOT allowed
+lead6/follow0 other M half way 9/10 + 2/6 and 9/10 + 3/6 touch 0.42 cm2 NOT allowed
+lead6/follow0 other M half way 9/10 + 3/6 and 9/10 + 4/6 touch 0.1 cm2 NOT allowed
+lead6/follow0 other M half way 9/10 + 4/6 and 9/10 + 5/6 touch 0.1 cm2 NOT allowed
+lead6/follow0 other M half way 9/10 + 5/6 and end sandwiched NOT allowed
+lead6/follow1 main M key 9/10 touch 0.77 cm2 NOT allowed
+lead6/follow1 main M key 9/10 + 1/6 touch 0.37 cm2 NOT allowed
+lead6/follow1 main M key 9/10 + 2/6 touch 0.43 cm2 NOT allowed
+lead6/follow1 main M key 9/10 + 3/6 13.11 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 main M key 9/10 + 4/6 8.43 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 main M key 9/10 + 5/6 4.10 mm deep (Palm/Index2) allowed (slide-under)
+lead6/follow1 main M half way 9/10 and 9/10 + 1/6 touch 0.84 cm2 NOT allowed
+lead6/follow1 main M half way 9/10 + 1/6 and 9/10 + 2/6 touch 0.46 cm2 NOT allowed
+lead6/follow1 main M half way 9/10 + 2/6 and 9/10 + 3/6 13.07 mm deep (Index3/Palm), index on back 2.07 cm2 NOT allowed
+lead6/follow1 main M half way 9/10 + 3/6 and 9/10 + 4/6 11.26 mm deep (Index3/Palm) NOT allowed
+lead6/follow1 main M half way 9/10 + 4/6 and 9/10 + 5/6 6.28 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 main M half way 9/10 + 5/6 and end 2.71 mm deep (Index2/Palm) allowed (slide-under)
+lead6/follow1 other M key 9/10 + 1/6 3.51 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M key 9/10 + 2/6 3.99 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M key 9/10 + 3/6 3.68 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M key 9/10 + 4/6 2.96 mm deep (Palm/Index3) allowed (slide-under)
+lead6/follow1 other M key 9/10 + 5/6 2.25 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M half way 8/10 and the added key 3.54 mm deep (Index3/Palm) NOT allowed
+lead6/follow1 other M half way the added key and 9/10 5.17 mm deep (Index3/Palm) NOT allowed
+lead6/follow1 other M half way 9/10 and 9/10 + 1/6 2.48 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M half way 9/10 + 1/6 and 9/10 + 2/6 3.94 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M half way 9/10 + 2/6 and 9/10 + 3/6 3.91 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M half way 9/10 + 3/6 and 9/10 + 4/6 3.31 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow1 other M half way 9/10 + 4/6 and 9/10 + 5/6 2.67 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 main M key 9/10 touch 0.2 cm2 NOT allowed
+lead6/follow6 main M key 9/10 + 1/6 13.55 mm deep (Index3/Palm), index on back 3.3 cm2 NOT allowed
+lead6/follow6 main M key 9/10 + 2/6 12.59 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 main M key 9/10 + 3/6 2.80 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 main M half way 9/10 and 9/10 + 1/6 5.40 mm deep (Index3/Palm), index on back 3.39 cm2 NOT allowed
+lead6/follow6 main M half way 9/10 + 1/6 and 9/10 + 2/6 14.59 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 main M half way 9/10 + 2/6 and 9/10 + 3/6 7.51 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 other M key 9/10 + 1/6 11.52 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 other M key 9/10 + 2/6 5.98 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 other M key 9/10 + 4/6 sandwiched, 2.74 mm deep (Ring3/Middle3) NOT allowed
+lead6/follow6 other M key 9/10 + 5/6 4.28 mm deep (Middle3/Ring3) NOT allowed
+lead6/follow6 other M half way 9/10 and 9/10 + 1/6 7.70 mm deep (Index3/Palm), index on back 0.51 cm2 NOT allowed
+lead6/follow6 other M half way 9/10 + 1/6 and 9/10 + 2/6 11.71 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 other M half way 9/10 + 2/6 and 9/10 + 3/6 2.38 mm deep (Index3/Palm) allowed (slide-under)
+lead6/follow6 other M half way 9/10 + 3/6 and 9/10 + 4/6 2.20 mm deep (Middle3/Ring3) NOT allowed
+lead6/follow6 other M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched, 3.86 mm deep (Ring3/Middle3) NOT allowed
+lead6/follow6 other M half way 9/10 + 5/6 and end 3.45 mm deep (Ring3/Middle3) NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M key 9/10 + 1/6 17.40 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow main M key 9/10 + 2/6 9.52 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow main M key 9/10 + 3/6 touch 0.81 cm2 NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M key 9/10 + 5/6 sandwiched, touch 0.94 cm2 NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M half way 9/10 and 9/10 + 1/6 sandwiched, 8.56 mm deep (Index3/Palm), index on back 2.32 cm2 NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M half way 9/10 + 1/6 and 9/10 + 2/6 sandwiched, 17.29 mm deep (Index3/Palm) NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M half way 9/10 + 2/6 and 9/10 + 3/6 3.91 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow main M half way 9/10 + 3/6 and 9/10 + 4/6 touch 0.04 cm2 NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched NOT allowed
+final:fl.clone_lead/final:fl.clone_follow main M half way 9/10 + 5/6 and end sandwiched NOT allowed
+final:fl.clone_lead/final:fl.clone_follow other M key 9/10 + 1/6 sandwiched, 4.11 mm deep (Index3/Palm) NOT allowed
+final:fl.clone_lead/final:fl.clone_follow other M key 9/10 + 2/6 4.65 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M key 9/10 + 3/6 4.12 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M key 9/10 + 4/6 3.41 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M key 9/10 + 5/6 2.16 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M half way 8/10 and the added key 5.83 mm deep (Index3/Palm), index on back 0.21 cm2 NOT allowed
+final:fl.clone_lead/final:fl.clone_follow other M half way the added key and 9/10 5.60 mm deep (Index3/Palm) NOT allowed
+final:fl.clone_lead/final:fl.clone_follow other M half way 9/10 and 9/10 + 1/6 2.82 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M half way 9/10 + 1/6 and 9/10 + 2/6 4.77 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M half way 9/10 + 2/6 and 9/10 + 3/6 4.50 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M half way 9/10 + 3/6 and 9/10 + 4/6 3.89 mm deep (Index3/Palm) allowed (slide-under)
+final:fl.clone_lead/final:fl.clone_follow other M half way 9/10 + 4/6 and 9/10 + 5/6 2.72 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow main M key 9/10 + 1/6 17.40 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow main M key 9/10 + 2/6 9.52 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow main M key 9/10 + 3/6 touch 0.81 cm2 NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow main M key 9/10 + 5/6 sandwiched, touch 0.94 cm2 NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow main M half way 9/10 and 9/10 + 1/6 sandwiched, 8.56 mm deep (Index3/Palm), index on back 2.32 cm2 NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow main M half way 9/10 + 1/6 and 9/10 + 2/6 sandwiched, 17.29 mm deep (Index3/Palm) NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow main M half way 9/10 + 2/6 and 9/10 + 3/6 3.91 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow main M half way 9/10 + 3/6 and 9/10 + 4/6 touch 0.04 cm2 NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow main M half way 9/10 + 4/6 and 9/10 + 5/6 sandwiched NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow main M half way 9/10 + 5/6 and end sandwiched NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow other M key 9/10 + 1/6 sandwiched, 4.11 mm deep (Index3/Palm) NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow other M key 9/10 + 2/6 4.65 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M key 9/10 + 3/6 4.12 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M key 9/10 + 4/6 3.41 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M key 9/10 + 5/6 2.16 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M half way 8/10 and the added key 5.83 mm deep (Index3/Palm), index on back 0.21 cm2 NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow other M half way the added key and 9/10 5.60 mm deep (Index3/Palm) NOT allowed
+clones:fl.clone_lead/clones:fl.clone_follow other M half way 9/10 and 9/10 + 1/6 2.82 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M half way 9/10 + 1/6 and 9/10 + 2/6 4.77 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M half way 9/10 + 2/6 and 9/10 + 3/6 4.50 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M half way 9/10 + 3/6 and 9/10 + 4/6 3.89 mm deep (Index3/Palm) allowed (slide-under)
+clones:fl.clone_lead/clones:fl.clone_follow other M half way 9/10 + 4/6 and 9/10 + 5/6 2.72 mm deep (Index3/Palm) allowed (slide-under)
+```
+
+#### The near misses
+
+- **The four I down_chains that missed by a hair now pass** (`m6/chain_fix6.py`, into `m6/chains_I/`):
+  - lead1/follow2 main: key 1/10, 2.05 mm, polished again to 1.62.
+  - lead1/follow3 main and final: fl.lead1/fl.follow3 main: a key added between the level end and key 1. Both halves pass.
+  - lead5/follow6 other: a key added between keys 3 and 4.
+- **lead5/follow5 main's angled I now passes** at her line -20 (9.39 cm2; -22, -38 and -40 still fail "tips in cup"). Its I down_chain
+  was run again to the new end and passes (`m6/chains_I/lead5__follow5__main__I__down.json`).
+- **lead3/follow5 main's switch now passes** at 24 keys, plus one key added between keys 15 and 16 (`m6/switch_final/`).
+- **The scattered 2.0 to 2.5 mm keys in the M chains before the slide:** `m6/chain_fix6.py` polishes each such key again, pressing the
+  skins apart harder, and adds a key at any failing half-way pose before the slide (`m6/chains_fixed/`). - **Keys polished again:** 20 across the 34 chains, from 2.0 to 7.7 mm down to 1.4 to 1.6 mm. Two are still just over: lead0/follow1
+  4/10 at 2.04 mm and lead3/follow4 5/10 at 2.02 mm.
+- **Keys added:** 17, at failing half-way poses. In 10 of them a half still fails: one-point sandwiches, or the palm-on-index overlap
+  one step early.
+
+#### The tuck's upright palms
+
+**The 7.6 mm spot** in round 5's offset try was her middle finger's middle phalanx pressed into his ring finger's (finger pad on
+finger pad, 7.6 mm), with his ring finger's pad 6 cm2 of the contact. Her hand offset 2 cm toward his little finger lays her fingers
+across his.
+- **The fix:** polished from the start with her fingers set 8 degrees back (slightly extended) and held more loosely to straight (the
+  straight-finger term at a fifth of its weight), so her finger pads lie on his instead of sinking in (`m5/palms.py ... flatw=0.004
+  ext0=-8`, in `m5/palms_r6e/`).
+- **The entry passes:** 4.89 cm2 touching (3.09 on his palm), 1.62 mm deepest, never sandwiched, his thumb 20.6 mm off her.
+- **In plain views** it is palm to palm with her hand offset about 2 cm toward his little finger, fingers nearly straight and side by
+  side, thumbs apart.
+- **Three other tries** (moving her hand off his palm 3 or 6 mm, her fingers set back without loosening them) stayed at 7.0 to 7.8 mm.
+
+**`chain_I_to_palms`: NOT SOLVED.**
+- From the level I (her fingers hooked over his index) to palm to palm, her hand has to turn over. Every path I tried either goes 4 to
+  14.5 mm through (his fingers through her palm or her ring finger, sandwiching it) or loses touch for a third of the turn.
+- The tries:
+  - the straight blend, loose and held;
+  - her hand 3 mm to 1.5 cm up, 0.5 to 3 cm out from his palm, 1 to 4.5 cm along his fingers, her fingers opened to 30 to 60%;
+  - built backwards from the palms.
+- The best (9 of 19 poses failing) is in the table as `chain_I_to_palms` with "ok": false and a note: not a path to take.
+- Even letting go does not clear it. With her hand 3 cm out (`m6/chains_palms_k`), touch is lost for a third of the turn and her ring
+  finger is still caught between his index and middle on the way (8.2 mm).
+- The turnover needs its own path, not a blend: her fingers have to come off his index before her hand turns.
+
+#### The tuck's palms for three couples, and the pivot
+
+**`tuck_palms` for the three couples:**
+
+| couple | made with | within 1 mm | deepest | his thumb from her | result |
+|---|---|---|---|---|---|
+| lead2/follow3 | her hand 2 cm toward his little finger, fingers set 8 degrees back | 4.89 cm2 | 1.62 mm | 20.6 mm | pass |
+| lead5/follow6 | the same | 5.01 cm2 | 1.65 mm | 20.1 mm | pass |
+| lead3/follow3 | 2.5 cm over | 4.00 cm2 (just reaches 4) | 1.42 mm | 56 mm | pass |
+
+- None is sandwiched or interlaced.
+- lead3/follow3 at 2 cm went 5.4 mm in; at 1.5 cm it reached only 3.96 cm2.
+- **The rig's single rigid gap:** flat palms can reach 4 cm2 on these meshes without going 3 mm in, but only per couple, with her hand
+  offset toward his little finger and her fingers set slightly back (laid on his, not pressed in). I did not need her fingers curving
+  onto his. The thumbs are what an unoffset palm-to-palm runs into: his thumb goes into her palm.
+
+**`chain_pivot`** (`m6/pivot.py`): her hand turns 180 degrees on his, about his palm's normal through the middle of their touch, keys
+every 15 or 7.5 degrees, each polished with the turn held, the half-way poses checked and every mesh saved. **NOT SOLVED for any
+couple.** The best run per couple is in the table (`chain_pivot`, "ok": false; `m6/pivot_final/choice.json`):
+
+| couple | best run | failing poses | deepest |
+|---|---|---|---|
+| lead2/follow3 | 24 keys, fingers straight | 20 of 48 | 8.1 mm |
+| lead3/follow3 | 24 keys, fingers straight | 26 of 48 | 6.0 mm |
+| lead5/follow6 | 24 keys, fingers straight | 21 of 48 | 9.7 mm |
+
+**What fails:**
+- **The first three quarters:** half-way poses where her fingertips pass over his, 2 to 4 mm, and a few sandwiches (his ring and little
+  fingertips on both sides of her thumb or middle finger). The keys there pass.
+- **The last 30 degrees:** her fingertips come down onto the heel of his palm, 2.5 to 4.5 mm (8 mm on the last half way), and touch
+  drops to 0 to 0.5 cm2.
+- **The other runs did no better:**
+  - 12 keys with free fingers: lead2/follow3 16 of 24 failing, 5.3 mm;
+  - her hand 1.5 mm off his palm while turning: lead2/follow3 21 of 48, 6.5 mm.
+
+**What it needs:**
+- Turning about the middle of an offset touch carries her hand over his thumb's side and her fingertips onto his palm's heel. The turned
+  end should be posed as its own entry, the way the right-to-right handshake below was (it passes), and the turn should go between the
+  two.
+- Her hand should come 2 to 3 mm off his palm while the fingertips pass, with touch kept through the palms.
+
+**What's left for lead2/follow3 (the coordinator asked for its palms and pivot complete first):** the pivot (above) and
+`chain_I_to_palms` (above). Its palms pass.
+
+#### The right-to-right hold (lead6/follow1, verse3's side pass): an open handshake
+
+**My reading:** no table covered his right hand with her right hand, so I posed it as an open handshake, nobody gripping (`m6/rr2.py`).
+- His right hand is sideways, thumb up, palm toward her. Her right palm lies on his, her fingers along his toward his wrist, her thumb up
+  beside his, and both hands' fingers are nearly straight.
+- It is tested with the palms' tests.
+
+**Result:** her knuckles placed 11 cm out along his hand, it passes: 13.9 cm2 within 1 mm, 1.73 mm deepest, never sandwiched, his
+thumb 18 mm and hers 3.5 mm off the other's skin. In plain views the palms lie flat together, fingers crossed lengthwise, thumbs
+apart. In the table it is `pairs.lead6.follow1.right_to_right`.
+
+**The other tries:**
+- Placed at 9 cm it also passes (6.9 cm2).
+- At 13 cm it sandwiches her palm between his middle and little fingers.
+- Round 3's hold turned to her right hand (`m6/rr.py`) fails, M and I alike: thumbs, tips in cup, contact.
+
+**This is my reading of "right-to-right"; check it against the shot.**
+
+#### Pictures
+
+`renders/m5/grip2/round6/down_chain_lead2_follow3_main_slide_1.jpg` and `_2.jpg`: lead2/follow3 main's down_chain, every key and
+half-way pose in order, start to angled (31 poses), from his palm side, from below his index and from above. Each pose is labelled
+with its depth; those past 2 mm are boxed in red.
+- **Start to key 9 (all green, 1.3 to 1.8 mm):** her hand turns steadily down onto his, wrist rising. From above, his index stays beside
+  her hand along its back.
+- **The slide** (seven red, from the half way between +2/6 and +3/6 to the half way into the angled end, 14.5 down to 2.9 mm):
+  - from above, his index disappears under the edge of her palm at +3/6;
+  - from below, it goes up into the heel of her hand and comes out under her palm by the end;
+  - her hand rises a little and rolls over it (lift 1.5 cm, roll 16 degrees).
+- **Not palm on index** (not boxed, but failing): key +2/6 and the half way into +1/6 lose touch (0.5 and 0.9 cm2). The half way
+  before +3/6 has his index on the back of her hand (2.5 cm2): over.
+- **Tuck pictures:** I made no new pictures of the palms or the pivot beyond the plain-view checks in my scratchpad; the npz are saved
+  for each key and half way.
+
+#### Commands (repo root)
+
+```
+cat scratch/m3_dance/grip2/m6/slide_list.txt | xargs -P 10 -I{} .venv/bin/python scratch/m3_dance/grip2/m6/slide.py {}   (m6/chains)
+.venv/bin/python scratch/m3_dance/grip2/m6/chain_fix6.py <chain json> <out folder>       (keys past 2 mm polished again, keys added at failing half ways)
+.venv/bin/python scratch/m3_dance/grip2/m4/batch4.py 56 <line> ../m6/fix_I_line<line> 0.5              (lead5/follow5's angled I; folder relative to m4)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit5.py lead3__follow5__main__M2__compress_down 24 ../m5/final_down ../m6/switch24 loose even fast
+.venv/bin/python scratch/m3_dance/grip2/m5/palms.py lead2 follow3 main zoff=-2.0 tag=<t> [flatw=] [ext0=] [repolish=<json> out= ext=]
+.venv/bin/python scratch/m3_dance/grip2/m6/slide.py <name> polish out=chains_p ; ... wide out=chains_w ; ... wide from=8 out=chains_w8
+.venv/bin/python scratch/m3_dance/grip2/m6/select_slide.py                               (m6/chains_best, choice.json)
+.venv/bin/python scratch/m3_dance/grip2/m6/chain_fix6.py scratch/m3_dance/grip2/m6/chains_best/<name>.json chains_fixed
+.venv/bin/python scratch/m3_dance/grip2/m5/chain6.py <level I json> <angled I json> <name> 10 ../m6/chains_I held   (lead5/follow5's new I end)
+.venv/bin/python scratch/m3_dance/grip2/m5/chain6.py <level I json> <palms json> lead2__follow3__main__I__palms 10 ../m6/chains_palms_b held over=0.6 out=1.5 open=0.4   (the best I-to-palms try)
+.venv/bin/python scratch/m3_dance/grip2/m6/pivot.py scratch/m3_dance/grip2/m6/palms_final/<couple>__main__palms.json 24 flat out=pivot_flat [lift=0.15]
+.venv/bin/python scratch/m3_dance/grip2/m6/select_pivot.py                               (m6/pivot_final)
+.venv/bin/python scratch/m3_dance/grip2/m6/rr2.py lead6 follow1 11.0 _a                    (the right-to-right handshake; m6/rr_final)
+.venv/bin/python scratch/m3_dance/grip2/m6/chain_view6.py scratch/m3_dance/grip2/m6/chains_fixed/lead2__follow3__main__M__down.json scratch/m3_dance/grip2/m6/chains_fixed renders/m5/grip2/round6/down_chain_lead2_follow3_main_slide "<title>"
+.venv/bin/python scratch/m3_dance/grip2/m6/aggregate6.py                                 (rig_table6.json)
+.venv/bin/python scratch/m3_dance/grip2/m6/summary6.py                                   (totals and every failing pose)
+scripts/manifest.sh
+```
+
+#### Slips
+
+- **`m6/chain_fix6.py` wrote into round 3's table folder.** `batch.py`'s own `OUT` (m3/tables) replaced mine on import, so its first
+  four runs wrote their chains and npz into `scratch/m3_dance/grip2/m3/tables/`. All 138 files were new names (`*__I__down*`), nothing
+  was overwritten, and I moved them to `m6/chains_I/`. Fixed.
+- **Wrong job index.** I launched lead5/follow5's angled-I re-polishes on index 58 instead of 56 and stopped them by PID within seconds
+  (logs in `archive/m3_grip2_round6/fixI_wrong_index/`).
+- **Crashed first runs.** Two runs of `m6/pivot.py` crashed at the start (an option read before it was defined, then an indentation).
+  `chain6.py` could not start from the palms until I let a palms job count as I; the two crashed logs are archived.
+- **Pass 2 of the slide** (the wider grid) was stopped by its xargs PID after 8 of 39 chains, because the polished pass was the better
+  use of the time. Its 8 chains stayed in the selection.
+- **lead3/follow5's switch fix was archived into round 5's folder** (`archive/m3_grip2_round5/switch_before_fix/`, 14:54); its
+  transit_fix took that path from round 5's flag.
+- **The two depth measures differ a little.** The slide's fast overlap measure and contact.py's sampling disagree near 2 mm, so 18 M
+  poses pass the usual tests yet fail "ok_with_slide_under". The totals above use the failing list, which counts them as passing.
+- **The machine was loaded** with the rig agent's runs (load 25 to 55).
+
+#### Not looked at
+
+- **The crowd** (item 4).
+- **`chain_I_to_palms`** for lead3/follow3 and lead5/follow6 (it isn't solved for lead2/follow3), and **from M** where the low hold is
+  M.
+- **The slide's overlap on the dancers' arms and in the shots' cameras.** It is in his hand's frame; the rig places it and you check
+  it by eye.
+- **No other lab's audit.**
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` on all 1,736 meshes in `m6/chains_fixed/`, `chains_I/`, `switch_final/`, `pivot_final/`, `palms_final/` and `rr_final/`; `contact.py --no-slip` on the palms and the right-to-right entry; outputs in `scratch/m5_review/r6/`):
+  - **M down_chains with the slide-under:** 30 of 34 chains still have a pose that is sandwiched (61 poses) or has his index on her back (35), counting the superseded half-way poses still in the folder. The agent counts 46 and 31 on its final poses. Either way, the human's two absolute rules break in most chains, so the slide-under isn't usable yet.
+  - **I chains:** the only failures are the half-way poses that the agent's added keys replaced (`h1_r6`, `h4_r6`). The new halves pass. All 18 pass, as the agent says.
+  - **lead3/follow5's 24-key switch:** 23 of 23 pass.
+  - **The upright palms:** all three pass never-sandwiched and never-over, at 4.0 to 5.0 cm2 within 1 mm and at most 1.65 mm deep. contact.py's low-hold criteria (fingers on his middle and ring, tips in the cup) don't apply to palms.
+  - **Right-to-right:** passes, 13.9 cm2, 1.73 mm.
+  - **The pivot:** 3 of 3 chains fail (12 sandwiched, 1 over), as the agent says.
+- **By eye** (`down_chain_lead2_follow3_main_slide_1.jpg` and `_2.jpg`):
+  - From below his index, the red poses show his index inside her palm's heel, plainly. From above, her hand hides it.
+  - So the overlap faces down and toward his little-finger side, and any camera below the hands would see it.
+  - Before the slide, her hand turns down onto his steadily.
+- **Taken:**
+  - the I chains;
+  - the near-miss fixes, lead5/follow5's angled I and lead3/follow5's switch;
+  - the three upright palms entries;
+  - the right-to-right entry, to be checked in the rig against verse3's side pass.
+- **Not taken:** the slide-under, the pivot and the hand-off into the palms, for the reasons above.
+- **Next** (decisions 164): round 7 builds the slide-under in stages: her palm rises with her fingers keeping touch, then his index alone moves in under it, then she settles. Also the pivot from a turned-round end, and the hand-off. Then the crowd.
