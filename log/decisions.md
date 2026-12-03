@@ -3201,3 +3201,22 @@ Decisions 154, 156, 157.
   - The hold agent builds the angled compression entries and the switch's keys per pairing, as `rig_table4.json`, offline.
   - The rig agent, in parallel, builds the angle with closeness into the rig. It also fixes the wrists (moving the arm where the wrist would pass its limit, lead5 first), S4.2's see-through at its end and the mirrored pair's dip at 1444 to 1448, and lays the switch's plumbing.
   - Then S3.2 is solved with the switch, and the human sees S4.2 and S3.2 again.
+
+## 159. 2026-12-03 — Rig round 42, stage 3c: the hands lowered, not angled, until the angled poses come; no wrist goes past its limit for the angle (agent, from production log 137; for M5)
+
+Decisions 157, 158.
+- **Taken:**
+  - As the partners close, the joined hands drop (6 to 8 cm at S4.2's compression), and both wrists stay within what they did in 3b.
+  - S4.2 still passes never-sandwiched and never-over in every joined frame, on both pairs (checked again by the agent).
+  - S4.2's see-through at its end is under 1 cm: the joined hands roll 10 degrees about his fingers' line as the partners close.
+  - The mirrored pair settles in two stages (her hand down with her fingers open, then her fingers curled), which took away its sandwich at 1440 to 1449.
+  - lead6 and follow1's right-hand pair is I throughout, in place of the blend across the tension.
+  - The switch's marks are taken from the plan (tuck starts, underarm passes, side-pass pivots, free-spin catches). The underarm passes' marks start near count 0.5, not 1.5 (proposal 299).
+- **Not taken:**
+  - The stronger angle (his forearm 24 degrees down). It angles his side only, her forearm still rises into the hands, and her wrist goes further past its limit. The angle the human asked for (decisions 158) comes from rig_table4's angled compression poses, where both forearms slope (proposal 298).
+- **Still to fix:**
+  - lead6 and follow1's I while letting go (verse3, 4099 to 4102): sandwiched, his index on her back, her hand 7.7 mm into his. The agent's report left it out.
+  - lead5's wrists on I (up to 22.7 degrees past) and lead4/follow6's and lead3/follow5's (13.4 and 12.9).
+  - lead6 and follow1's M short of contact (5.8 to 7.6 cm2, above the 5.5 floor).
+- **Not sent to the human:** S4.2 doesn't show the angle yet. They see S4.2 and S3.2 together once the angled poses and the switch are in.
+- **Nothing installed.**
