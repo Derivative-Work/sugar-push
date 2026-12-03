@@ -25744,3 +25744,81 @@ cat scratch/m3_dance/grip2/m3/run<N>.txt | xargs -P 10 -I{} .venv/bin/python scr
   - M forms with her fingers arriving on his offered hand;
   - no switch until the human answers;
   - every joined frame checked at any weight.
+
+
+## 136. 2026-12-03 — M3/M5: rig round 42, stage 3b: every couple on its own table, M only: S4.2 passes never-sandwiched and never-over in every joined frame; S3.2's short hold into the tuck does not; not installed (built by a subagent, reviewed by the agent; decisions 155 to 157; Blender 5.2.5)
+
+### Round 42, stage 3b: per-couple M from rig_table3, no switch, at the gate (decisions 155, 156) — draft log section
+
+2026-12-03 08:59 to about 10:40, in `scratch/m3_dance/r42/fz2` (code) and `cfg/S3s.json` (stage 3's S3f, the table now `scratch/m3_dance/grip2/rig_table3.json` per couple, the forming below). Window solves only (chorus1 71 to 78, rotation1 57 to 66, verse3 201 to 212), with and without the lean; the reference is `cfg/BX.json` (the same with no table). Nothing installed, nothing committed; no class, D, clone or crowd solve.
+
+**Answer first.** On the rendered skins (the installed bakes' meshes posed with the windows' bones), every joined frame tested with `scripts/m5/sandwich.py` and `contact.py`:
+- **S4.2 (chorus1, lead2 and follow3, his left and her right): passes never sandwiched and never over in all 91 joined frames** (all at full weight; her skin within 1 mm of his 7.7 to 8.0 cm2, deepest 1.7 mm). The mirrored pair (his right, her left) passes in its 71 full-weight frames and is sandwiched at 1444 to 1448, where its weight dips and comes back (before S4.2's frames, 1472 to 1516).
+- **S3.2 (rotation1): does not pass.** The hold is short there (formed by about 1204, let go into the tuck from 1213). Sandwiched at 1185 (forming), 1207 to 1211 and 1213 (her pinky or ring between his middle and ring tips as she settles: 4 to 1090 point pairs), 1214 and 1217 (758 and 24451) and 1299 to 1300 (re-forming after the tuck); his index on the back of her hand at 1214 to 1217 (4.07, 2.75, 0.76, 1.41 cm2) as she lets go into the tuck. From 1218 the tuck's own palms (G) fail the same way with no table: the reference fails 1216 to 1228 too. The mirrored pair at S3.2: his index on her back at 1182 (1.06 cm2) as it forms.
+- verse3 (lead1 and follow3, on I): no sandwich and no index over at full weight (57 and 15 frames); sandwiched at 4168 and 4169 as it forms.
+- See-through from the shots' cameras (his thumb's V left out, 1 cm allowed): S4.2 over 1 cm at 1505 to 1516 (1.01 to 1.25 cm; the same with the thumb), the end of the compression; under it at 1472 to 1504. S3.2's main pair at full weight 0.72 cm at most; over 1 cm while forming (11 of 30 frames, up to 1.82) and in the tuck's palms (41 of 65 frames with no table, up to 2.64, as in the reference).
+
+**What changed (code, `table_hold`):**
+- Each pairing's own entries (`rig_table3.json` "pairs", the hold per pair and tension from "use"); none of the class pairings is missing. No switch: M couples stay M (lead1 and lead5 are I, from the table); lead6 with follow1, his right hand, is M at stretch and I at compression by "use", so it blends between the two (100 frames in verse3; not in the bakes, so not measured).
+- Forming in three parts of the hold's weight: his hand turned to the pair's M pose and his fingers set first (full at 0.4); her hand to a point 6 cm off his toward her thumb side, a little off the back of her hand and up (mix 0.7, 0.2, 0.1), her fingers at 0.85 of the table's curl (from 0.15 to 0.75); then settling onto his middle and ring, no faster than 3 a second and only once her hand has arrived (her lag under 0.5 to 2 cm; the lag only holds it back, never undoes it). Letting go runs the other way: she lifts and opens first, his hand stays open.
+- Once formed, the nearness gate holds while the connection is whole (in the compression the table puts her hand 10 to 12 cm from the dance's own, and the gate took the hold down to 0.88).
+- His yaw and pitch: searched 42 and 21 degrees either way, past the rig's wrist limits (less 2 degrees) costed steeply, refined to 0.75 degrees and followed at 0.3 a frame (on the 3 degree grid alone it flipped frame to frame and her elbow shook 4 cm a frame a frame).
+- Her fingers no faster than 150 degrees a second, her hand's turn from the dance's own no faster than 240 (also after it lets go): let go in one frame, her hand spun her fingertips at 3 m/s.
+
+**Between the tensions** (full weight, 0.05 < s < 0.95, measured frames only): 89 pair-frames on the captured couples, no sandwich, no index over, nothing over 2 mm deep.
+
+**Wrists at full weight** (the rig's limits: flexion and extension 25, radial 10, ulnar 15): S4.2's pair past them in 66 (his) and 28 (hers) of 151 frames by up to 4.1 and 4.5 degrees; S3.2's by up to 1.2 and 0.7; lead1's by up to 1.0. Larger: lead5 on I, his wrist up to 27.4 degrees past (ulnar, both pairs, rotation1 and verse3); lead6 with follow1, his right (M and I) 14.1; lead4 with follow6, his right 11.2; lead3 with follow4, hers 7.9. The yaw and pitch can't take these out; his wrist's place or elbow would have to move as well.
+
+**Speeds** against the reference: the fastest fingertips are the dance's own (3.09 m/s, lead0 at 1223, the same in both); follow4's right at 1515 is now under the reference's 1.72 (was 2.75 and 3.07). Where the table adds speed: his fingertips up to 1.84 m/s (lead5, from 1.12), her wrists up to 1.31 (follow3 in verse3, from 0.97; follow2 1.24, follow0 1.25, follow4 1.23).
+
+**Unchanged where it should be:** the lean diff, every follower's joints 0.00000 cm in all three windows (lead1's own whip hand 8.4 cm, as before); the tuck at 60: the cue the same (his hand 15 cm up at count 2.27; wrists 1.22 and 1.74 m/s) and every joint the same from frame 1226 to 1298 (counts 2.4 to 6.1); before that the hold and its ease-out into the tuck's start differ (1205 to 1225: her hand up to 12.4 cm in the hold, 6.1 in the ease-out; his fingers up to 8.4 and 4.4), and at 1299 to 1300 as it forms again; whip_arms on 203 identical (36 frames, gap median 9.8 cm, least 8.7, his arm under hers); wing_check: none folded, wings 8, 3, 11 (11, 3, 12 in the reference); kinks 14 items at most 3.8 cm (11 elbows, 3 wrists, no finger snaps); nothing outside the hand windows moved but follow4's right arm 2.5 cm at 1528, the ease-out 13 frames after it lets go (the hand windows are the table's frames, 3 before and 12 after), and bodies 0.001 cm.
+
+**Rounds:** S3g (yaw flipping: elbow kinks 4.3 cm), S3h (the nearness gate dipping mid-hold; settling before her hand arrived), S3i (her hand's turn snapping at the let-go), S3j (lag and settling feeding each other), S3k (all of those fixed; S3.2 still failing while she settles), then trials on rotation1 only (`trial3.sh`, frames 1175 to 1230): her hand off his up and out of his palm, along the back of her hand, straight up with her fingers 25 to 85% curled, toward her thumb side. Straight up and along the back of her hand put his index on the back of her hand as she comes down (2 to 5 cm2), whatever her fingers do; toward her thumb side clears his index but her pinky goes into the gap between his middle and ring tips. S3s (thumb side) had the fewest failing frames (19 of 35 against 20 to 27) and none with his index over while forming.
+
+**Slips:** (a) I stopped my own shell once: a pattern listing the S3g post pass's script by name matched my own command line, which named the script in a `sed` (exit 144); I then confirmed and stopped the leftover Blenders and tests by explicit PID, and wrote later listings so they could not match themselves. (b) Superseded windows, bakes and pictures moved to `old_*` and `rx/old_trials/`, nothing deleted; the trial `S3sr` had the final window's name and was moved before the final run. (c) The sheets of S3h to S3k first carried a wrong config label; the final sheets say S3s. (d) My "between the tensions" and M-and-I tables first counted couples that are not in the bakes as passing; corrected to measured frames only.
+
+**Not looked at:** couples other than lead2/follow3 and lead1/follow3 on the meshes (the bakes hold the captured couple; the others only by wrists, kinks and speeds); the crowd, D and the clones (not solved); the thumb tuck stand-in in the animatic's dressing; S3.2 and S4.2 in the animatic's look (plain-lit Eevee).
+
+**Commands** (repo root; D = scratch/m3_dance/r42):
+```
+$D/gate3s_all.sh            # the six windows (launchS6.sh: winS.py with GRIP_JSON=$D/cfg/S3s.json, LEAN=0 for the no-lean runs), then gate3s_post.sh:
+.venv/bin/python $D/gate3_checks.py S3s BX                      # lean diff, outside the hand windows, speeds; kinks roots
+blender -b --factory-startup -t 4 --python $D/bakeK.py -- $D/rx/S3sc/cap.pkl chorus1 lead2,follow3 scratch/m5_through/bake/chorus1 $D/bk8/c1 write 1440:1469   # (11 ranges)
+.venv/bin/python scripts/m5/contact.py --bake $D/bk8/c1 --every 1 --json $D/bk8/ct_c1.json ; .venv/bin/python scripts/m5/sandwich.py --bake $D/bk8/c1 --every 1 --json $D/bk8/sw_c1.json
+.venv/bin/python -B $D/bake2npz.py $D/bk8/c2 lead2 follow3 Left Right S4.2 $D/out/see8_S42a 1470:1499:1 ; then contact.py on each npz (see-through)
+blender -b --factory-startup -t 4 --python $D/shotcam.py -- $D/rx/S3sc/cap.pkl chorus1 lead2,follow3 S4.2 renders/m5/hold_stage3b/S4.2_cam4 cam4 camera   (HALF=1 TRACK=1 for S3.2)
+OUTD=renders/m5/hold_stage3b/ .venv/bin/python $D/gate3_media.py                 # sheets and the two MP4s
+.venv/bin/python -I scripts/m5/kinks.py $D/rx/kr_S3s_base $D/rx/kr_S3s_new ; scripts/m5/wing_check.py ; scripts/m5/whip_arms.py base=$D/rx/wa_BX new=$D/rx/wa_S3s
+.venv/bin/python $D/gate3b_sum.py S3s bk8 ; .venv/bin/python $D/gate3b_more.py S3s bk8 see8_    # by phase; tuck, tensions, see-through
+$D/trial3.sh <cfg> <tag>    # the rotation1-only trials
+```
+
+- 296. **S3.2's forming and letting go do not pass.** Neither path I tried brings her hand in clean in that short hold. Options: a slower forming there (the dance's timing), a path from the other agent's way-out search run backwards per couple, or the switch to I for that move (which waits on the human).
+- 297. **lead5 on I:** his wrist 18 to 27 degrees past its ulnar limit at full weight; the arm, not only the hand, has to move.
+
+#### Lead agent's review
+
+- **Looked at:**
+  - `sheet_S4.2_4x_every2nd.jpg`, `sheet_S3.2_4x_every2nd_frame.jpg` and `sheet_chorus1_side.jpg` in full;
+  - S4.2 at 1477, 1491, 1506 and 1514, and chorus1's side and above views at 1506, at full size;
+  - a frame of the quarter-speed copy.
+- **Measured myself:**
+  - `scripts/m5/sandwich.py --bake` on `bk8/c2` and `bk8/c3` (dance 1470 to 1530, both pairs, every baked frame): 122 joined pairs and times, 0 failing.
+  - `contact.py --bake bk8/c2 --every 6`: 8.4 to 9.0 cm2 within 1 mm, deepest 1.7 mm, no fails. The camera's see-through is not in the bake mode; that number (1.01 to 1.25 cm at 1505 to 1516) is the agent's.
+- **By eye, S4.2:**
+  - From the shot's camera, his hand holds hers. His index curls round the edge of her hand, with none of it on her back, and nothing moves suddenly.
+  - From the side and above, his thumb is up, his fingers are open, her fingers lie on his middle and ring, and his index lies beside her hand.
+  - This is the hold the human described, moving.
+- **By eye, S3.2:**
+  - While the hold forms (1181 to 1199), his open fingers pass among hers, a tangle at 4x.
+  - The few frames of M (1205 to 1213) read right.
+  - Going into the tuck (1215 to 1221), her hand turns over his.
+  - The checks agree: sandwiched at 1185, 1207 to 1217 and 1299 to 1300; his index on her back at 1214 to 1217.
+  - This is a move where her hand turns in his: the switch the human is asked about, or a slower way in.
+- **Wrists:** past the rig's limits by up to 4.5 degrees in S4.2. lead5 on I is 27 degrees past, so his arm has to move (proposal 297).
+- **Sent to the human:**
+  - S4.2's hands at the shot's speed (`renders/m5/hold_stage3b/S4.2_hands_halfspeed.mp4`, 2.7 s);
+  - a quarter-speed copy (`S4.2_hands_quarterspeed.mp4`, 10.9 s, `ffmpeg -i S4.2_hands_halfspeed.mp4 -vf setpts=4.0*PTS -r 30 -c:v libx264 -crf 18 -pix_fmt yuv420p S4.2_hands_quarterspeed.mp4`);
+  - the 4x sheet.
+  - All three are plain-lit, not the animatic's look.
+- **Next:** S3.2's way in and out waits on the human's answer about the switch. Then the tucks (decisions 150), the whip's fixes, and the class, D, the clones and the crowd solved once.

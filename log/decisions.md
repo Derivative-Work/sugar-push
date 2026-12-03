@@ -3167,3 +3167,21 @@ Decisions 154, 155.
   - the hold forms with her fingers arriving on his offered hand;
   - no switch;
   - where a move in the windows needs one, the frames are reported.
+
+## 157. 2026-12-03 — Rig round 42, stage 3b: the hold in S4.2 is taken as the hold; S3.2's short hold into the tuck waits on the switch (agent, from production log 136; for M5)
+
+Decisions 155, 156.
+- **Taken:**
+  - Every couple dances its own entries in `rig_table3.json`, M only, no switch.
+  - S4.2 passes never-sandwiched and never-over in every joined frame (checked again by the agent), with 8.4 to 9.0 cm2 of skin within 1 mm.
+  - Its clip goes to the human.
+- **Not yet:**
+  - S3.2's hold forms and goes into the tuck within about 30 frames. It is sandwiched or has his index on her back in 13 frames.
+  - The human's answer on the switch decides the way in (her fingers rolling onto his index, a lift, or his index round her fingertips).
+- **Still to fix before the class solve:**
+  - S4.2's see-through at its end (1.01 to 1.25 cm against 1);
+  - the wrists, up to 4.5 degrees past their limits in S4.2;
+  - lead5 on I, 27 degrees past (his arm has to move);
+  - the mirrored pair's dip at 1444 to 1448;
+  - lead6 and follow1's M-to-I blend across the tension, unmeasured.
+- **Nothing installed.**
