@@ -1,0 +1,50 @@
+{
+ "now_S3.2_1195": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.515,
+  "hands_at": [
+   0.504,
+   0.316
+  ]
+ },
+ "now_S3.2_1207": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.487,
+  "hands_at": [
+   0.494,
+   0.388
+  ]
+ },
+ "A_S3.2_1195": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.533,
+  "hands_at": [
+   0.518,
+   0.318
+  ]
+ },
+ "A_S3.2_1207": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.516,
+  "hands_at": [
+   0.508,
+   0.393
+  ]
+ },
+ "I_S3.2_1195": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.504,
+  "hands_at": [
+   0.523,
+   0.299
+  ]
+ },
+ "I_S3.2_1207": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.485,
+  "hands_at": [
+   0.514,
+   0.376
+  ]
+ }
+}

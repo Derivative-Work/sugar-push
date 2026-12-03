@@ -97,3 +97,140 @@ The thumbs were set by hand after `cands.py mirror` (his: A 64,0,-19,3,4; B 64,0
 - Not looked at: other frames of the two shots, S3.2a, other couples by eye (measured only), the crowd, the clones, the raised holds, sleeves and cuffs against the hands, the skin extra on B or C. `rig_vs_joints` was not run (the arms are moved on purpose). No other lab's audit.
 - `others.py` ran on A before the last polish (joint backs). The other pair in C fails see-through at S4.2 1516 and S3.2 1195.
 - 0.97 GB in `scratch/m3_dance/grip2` (two .blend files 0.65 GB), 78 MB in `renders/m5/grip2`; `scripts/manifest.sh` not run.
+
+# Round 2: the hold re-posed to the human's photos and answers (human interventions 54, decisions 152) — draft log section
+
+Built by a subagent, 2026-12-02 22:45 to 23:55, in `scratch/m3_dance/grip2/m2/` (code shared with round 1 in `scratch/m3_dance/grip2/`); pictures in `renders/m5/grip2/round2/`. Stills only. Nothing in the rig, no solve, no config, no camera; nothing committed; nothing deleted (everything replaced is in `archive/m3_grip2_round2/`). The photos were looked at by eye, twice, and used for nothing else.
+
+## The photos, in words (geometry only)
+
+- **Both:**
+  - **His hand:** his left hand at the left, palm toward the camera, thumb straight up with several centimetres of air between it and her hand. His fingers point toward her, but they are hidden behind her hand in both photos.
+  - **Her hand:** her right hand comes in from the right, the back of it up and rolled toward the camera (not flat). Her knuckles are above the top edge of his hand. Her fingers bend down over that edge, and their tips show on his palm side with the nails toward the camera, so her finger pads face the palm side of his fingers.
+  - **Her thumb** hangs below his fingers, nearest the camera, relaxed and touching nothing.
+- **Tension:** her hand further out; the middle joint of her nearest finger over the top edge, her fingertips about halfway down his palm side.
+- **Compression:** her hand further in. That middle joint is right beside his thumb's web, her fingertips are deeper (near the bases of his fingers), and his thumb leans toward her but stays clear above.
+- **What the photos don't show:** which of his fingers is under hers, and where his index is. Both are hidden, so the photos don't decide between M and I. What can be seen fits both.
+- **Your reading, checked:**
+  - Right: the hand sideways with the palm toward the line, the thumb straight up and clear, her fingers hooked down into his hand with the tips toward his palm, her thumb below and away, and in compression her hand further in with her fingers deeper.
+  - Not shown: "his fingers point toward her, mostly flat, lightly curled" can't be seen (they're behind her hand); it comes from the human's words.
+  - Not quite: her hand's back faces up and partly toward the camera, so it is not flat.
+  - Not seen: "the wrists closer" in compression. Her wrist is at the frame's edge in the compression photo.
+
+## The two holds
+
+- **His hand (M and I):**
+  - The palm is 15 degrees up from square to the middle line. The photos look close to square; round 1 had 30.
+  - The thumb points straight up in the world and a little forward (base 40, -30, -40, flexion 10 and 0; `m2/thumb_up.py`). It is 46 to 65 mm from her skin.
+  - The fingers are flatter than round 1's A: middle and ring 40 to 45 at the knuckle, 35 to 47 at the middle joint, 15 to 25 at the end joint.
+- **M (taught):** A lowered by one finger.
+  - **His index** is straight (about 1 to 3, 16 and 9 degrees) and spread 7 to 11 toward his thumb. It runs along the little-finger edge of her hand: 1 to 4 mm from the heel of her palm on that side, 11 to 15 mm from her pinky's knuckle. Nothing of her hand rests on it, and none of her skin is within 1 mm of it.
+  - **Her fingers** hook over his middle finger (and ring as they fall) into his cup, the pads on their palm side. Her index finger hangs past his middle fingertip and touches nothing.
+  - From S4.2's camera (his outside) his straight index lies in front of her wrist. Whether that reads as "out of the way" is for the human.
+- **I:** round 1's A, with the thumb straight up and the fingers flatter: her fingers over his index (8 to 10 cm2 of the contact) and middle.
+- **Tension:**
+  - Stretch is her hand 5 mm out from the middle pose. Compression is 9 mm in, her fingers 8 degrees deeper at the middle joint, and her wrist drawn in.
+  - Her knuckles end 1.0 cm further in, and her middle and ring tips 0.5 to 0.7 cm deeper.
+  - Her wrist comes only 0.6 to 0.9 cm nearer (M 18.7 to 18.1 cm along his hand, I 20.5 to 19.6), because her hand pivots about her knuckles.
+
+| his left, her right | M stretch / compression | I stretch / compression | round 1's A | now |
+|---|---|---|---|---|
+| her skin within 1 mm of his, cm2 (8 wanted) | 9.5 / 9.3 | 15.6 / 17.1 | 14.9 / 15.8 | 0.1 / 0 |
+| on his index, middle, ring, cm2 | 0, 6.2, 3.2 / 0, 6.6, 2.6 | 8.0, 4.7, 2.4 / 10.0, 4.5, 2.2 | 7.7, 4.4, 2.6 | — |
+| her middle, ring, pinky, cm2 | 2.7, 3.1, 1.5 / 2.9, 3.3, 0.8 | 2.9, 3.5, 4.3 / 2.9, 3.2, 4.0 | | |
+| on the palm side of his middle and ring, cm2 | 3.4 / 3.5 | 5.3 / 4.8 | 5.2 / 5.0 | 0 |
+| deepest press, mm (2 allowed) | 1.7 / 1.7 | 1.7 / 1.9 | 1.6 / 1.8 | 0 |
+| his thumb to her skin, mm (10 wanted) | 65 / 57 | 51 / 47 | | 24 / 12 |
+| his fingertips to his palm, less her finger, mm | 12.9 / 11.7 | 15.1 / 17.0 | 11.0 / 9.6 | -4.5 / -3.0 |
+| her wrist over his, cm | 1.8 / 0.9 (S3.2: 2.2 to 2.4) | 3.4 / 2.4 | 3.4 / 1.9 | 9.4 / 5.7 |
+| see-through, cm: corner open above / closed hole | 0.2 / 0.2; **1.9** / 0.2 | 0.8 / 0; **2.5** / 0 | 0.4 / 0.3 | 1.9 / 1.9 |
+| fingers held between fingers | none | none | none | none |
+| slides out (her fingers opening, his hand still) | yes, up 4.5 cm and 2.5 across, at most 1.9 mm in | yes, straight up | yes | |
+
+- **All 12 criteria pass** for M and I at S3.2 1195 and 1207 and at S4.2 1516.
+- **At S4.2 1548 (compression)** both fail only the see-through, and the other pair (his right, her left) fails it too at 2 of 3 frames in M and 3 of 3 in I (1.1 to 2.7 cm). In every case it is the V between his upright thumb and her hand, open above. The closed holes are 0.7 cm at most everywhere.
+- **The criterion is at odds with "thumb straight up",** and the human's own photos show the same V. I counted it as a fail and did not shrink it.
+- **Wrists and arms:**
+  - **M:** wrist bends 9 to 19 degrees (his) and 14 to 19 (hers). His wrist moves 1 to 2.4 cm, hers 5 to 7 cm (mostly down, as in round 1), elbows 0.7 to 5.3 cm.
+  - **I:** bends up to 22 degrees each, elbows up to 9 cm.
+  - **Clearance:** the arms' axes stay 6.4 cm or more from their own bodies and 21 cm or more from the partner.
+  - **The forearms are further from one line in M** at S4.2 (74 and 84 degrees; I 62 and 66; A 52 and 55; now about 47). Her hand comes across his at about 60 degrees.
+
+## Per couple
+
+Polished on each couple's own skin (`m2/others2.py`, M's stretch; about 2 min a couple):
+
+| | M raw | M polished | I raw | I polished |
+|---|---|---|---|---|
+| lead0 and follow0 | 6.5 cm2, 2.8 mm | 9.6 cm2, 1.6 mm, all pass | | |
+| lead4 and follow4 | 8.1 cm2, 4.4 mm | 9.3 cm2, 1.7 mm, all pass | | |
+| lead5 and follow5 | 9.7 cm2, 6.5 mm | 9.6 cm2, 1.6 mm, all pass | 17.0 cm2, 7.2 mm | 14.9 cm2, 1.7 mm, all pass |
+| lead1 and follow1 | 15.5 cm2, 8.7 mm | 11.0 cm2, 1.6 mm, **fails** (his ring fingertip between her index and middle, in three polishes) | 18.8 cm2, 10.9 mm | 17.6 cm2, 1.7 mm, all pass |
+
+**I would give I to:**
+- **In the class: lead1** (his hands don't take M; I fits) **and lead5** (both fit; the second, for variety). The hold goes with the lead's hand, since a follow puts her fingers where he offers them, so whoever dances with them in the rotation takes I.
+- **In the crowd, about one lead in four:** lead_C1, lead_E03a and b, E07a and b, E11a and b, W02a and b, W06a and b, W10a and b (13 of 57). Untested on their hands.
+- **The main couple (lead2)** keeps M.
+
+## What the rig needs (M and I)
+
+`rig_table2.json` (both tensions and both pairs: her hand's 4x4 in his hand bone's frame, every finger joint's quaternion), `logs/rig_table2.txt` in words. In short (real flexion knuckle/middle/end; s = spread toward the thumb):
+- **M, his:**
+  - stretch: index 3/16/9 s+7, middle 39/44/24, ring 41/35/15 s+10, pinky 27/31/16
+  - compression: index 1/16/9 s+11, middle 45/46/25, ring 42/37/16, pinky 28/31/16
+  - thumb as above
+- **M, hers:**
+  - stretch: index 62/48/36, middle 58/55/38, ring 55/48/38 s-8, pinky 61/56/20
+  - compression: index 57/57/36, middle 53/62/36, ring 52/54/43, pinky 56/64/26
+- **M, her wrist in his palm's axes (along, out of his palm, up):** 18.7, -1.7, 1.7 cm (stretch), 18.1, -1.4, 2.9 (compression).
+- **I, his:**
+  - stretch: index 31/31/5 s-12, middle 40/41/18, ring 40/30/10, pinky 26/31/16
+  - compression: index 43/21/1
+- **I, hers:** stretch 58/37/32, 57/44/33, 58/48/21, 49/54/26.
+- **I, her wrist:** 20.5, -0.7, 4.3 and 19.6, -0.4, 6.0.
+- **The same as round 1 otherwise:**
+  - the fingers' own flexion axis, not the bone's Z;
+  - a small table per lead, pair and tension;
+  - `grip_hands` steps 3, 6, 7, 8, 9, 10, 13 and 14 replaced;
+  - his thumb set once, not per frame.
+- **M's index needs to be exempt from the rule that his fingers curl alike.** It's straighter than his middle finger by design. With that rule on, the index was pulled into a curl and the hold fell apart (below).
+
+## Commands (repo root)
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m2/thumb_up.py 15
+.venv/bin/python scratch/m3_dance/grip2/m2/seed_low.py <png>              (M's seed: I's middle pose lowered one finger, his index raised)
+.venv/bin/python scratch/m3_dance/grip2/m2/mcands.py I ; ... I mirror     (I, from round 1's A_mid)
+.venv/bin/python scratch/m3_dance/grip2/m2/mcands.py M ; ... M compressonly pinkyclear ; ... M mirror pinkyclear [compressonly]
+.venv/bin/python scratch/m3_dance/grip2/plan.py M scratch/m3_dance/grip2/m2/pose/M_stretch.json scratch/m3_dance/grip2/m2/pose/M_compress.json 15   (I the same)
+blender -b scratch/m3_dance/grip2/blend/S4.2.blend -t 4 --python scratch/m3_dance/grip2/apply.py -- --shot S4.2 --names now,A,M,I --what shot,crop,plain,photo --out renders/m5/grip2/round2/stills   (S3.2 the same)
+.venv/bin/python scratch/m3_dance/grip2/table.py now A M I --two ; slipfk.py <pose> 15 ; armclear.py M I ; m2/rig_table2.py ; m2/others2.py M stretch lead0,follow0 pinkyclear [sw3] ; m2/sheets2.py
+```
+
+## Slips
+
+- **M took six tries.**
+  - **First, her hand beside his straight index**, across his hand: contact 1.2 to 2.3 cm2. Two things were wrong. My rule that neighbouring fingers curl alike pulled his index into a curl and his other fingers flatter. Seeds with a hooked middle joint and a straight end joint were not a human cascade, and the cascade rule pulled them closed.
+  - **Then A lowered one finger** (her hand from I moved down by his index-to-middle spacing, his index raised out of the way), with the index exempt from the rule. That worked first time.
+- **The fingers-between-fingers test changed.** Round 1's test (a bone crossing the web between two neighbouring fingers) also flags a hand next to a straightened index; the pass is now a finger held between two neighbouring fingers from opposite sides within 21 mm axis to axis. Both are reported, and the old one is kept in `archive/m3_grip2_round2/contact_round1.py`.
+  - The new test catches round 1's three interlaced poses and passes A, B and C.
+  - **It passes M's compression although the old web test flags it** (her middle fingertip crossing the web between his ring and pinky). That is a judgment call for the lead.
+- **The optimiser gained terms during the run:** a no-sandwich term, a "nothing of hers within 6.5 mm of his pinky" term (`pinkyclear`), and a pull on her wrist in compression. M and I's middle and stretch poses were made before the sandwich term (they pass the test anyway); the compressions and their mirrors after it.
+- **The compression's wrist pull was too weak at first** (her wrist 0.2 cm in). Raised and re-run: 0.6 to 0.9 cm.
+- **Her pinky is not literally beside his index in M.** The heel of her palm on the pinky side is (1 to 4 mm); her pinky's knuckle is 11 to 15 mm off. At compression that heel is 1.2 mm from his index, inside my own 2.5 mm keep-off for everything but her pinky.
+- **Two shell mistakes, no harm:**
+  - `pkill -f` matched my own shell's command and killed it.
+  - A glob (`M_stretch_m*`) moved `M_stretch_measure.json` into the archive with the mirror files. Moved back.
+- **The photo-angle views are set by eye** (12 degrees above and 6 toward her for tension; 46 above and 16 toward her for compression; 50 mm lens at 34 cm), not measured from the photos. In "now" and A, the other pair's hands come into them.
+- **lead1 fails M** after three polishes, so it is recommended for I. Not solved.
+- **The crowd list for I is a proposal.** None of those hands were tried.
+
+## Not looked at
+
+- Motion: forming, letting go, the raise, speed.
+- Other frames, S3.2a, other couples by eye (only lead0, 1, 4 and 5 were measured).
+- The crowd.
+- The skin extra on M or I.
+- `rig_vs_joints`.
+- The other pair's numbers in compression in the sheets (they're in `table2.json`).
+- No other lab's audit.

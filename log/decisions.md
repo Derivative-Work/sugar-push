@@ -3117,3 +3117,11 @@ Decisions 148, 151.
 - **His thumb** points up, clear of her hand by at least 1 cm everywhere (no accidental grab); **his fingers** mostly flat, the index out to let her rest on the middle (in M).
 - **Tension and compression** as in the photos: compression with her hand further in and the wrists closer.
 - **First the stills** (the same moments as the last sheet, both tensions, M and I), for the human to compare with their photos; then the rig, as decisions 151 planned. Nothing else resumes until the human says so.
+
+## 153. 2026-12-02 — M or I for the main couple: the human compares the stills with their photos; I is closest by eye (agent, from production log 133; for M5)
+
+Decisions 151, 152.
+- **For the human:** M (on his middle finger, as taught) or I (on his index) for the main couple and most couples. I reads closest to the photos on the agent's eye; M on this hand model shows his straight index past her wrist from S4.2's camera, like pointing. If M, a little more curl in his index would hide it, and the agent tries that before the rig.
+- **Variety:** whichever the main couple has, the other goes to some couples (the agent proposes lead1, who doesn't fit M, and lead5 in the class; about one lead in four in the crowd).
+- **The see-through rule** excludes the open V under an upright thumb (the human's photos show it).
+- **Waits on the human.** Nothing else resumed.

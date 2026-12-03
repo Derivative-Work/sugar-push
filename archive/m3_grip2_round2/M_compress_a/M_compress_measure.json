@@ -1,0 +1,99 @@
+{
+ "hers": {
+  "area_1mm_cm2": 9.3,
+  "area_abs1mm_cm2": 8.42,
+  "area_2mm_cm2": 13.91,
+  "area_5mm_cm2": 32.11,
+  "deepest_mm": 1.6,
+  "deepest_at": [
+   "Middle1",
+   "Middle3"
+  ],
+  "nearest_mm": -1.6,
+  "by_part_cm2": {
+   "Middle1": 0.72,
+   "Middle2": 1.14,
+   "Middle3": 1.07,
+   "Palm": 2.11,
+   "Pinky3": 0.84,
+   "Ring1": 1.27,
+   "Ring2": 1.16,
+   "Ring3": 0.99
+  },
+  "knuckle_backs_depth_mm": 0.0
+ },
+ "his": {
+  "area_1mm_cm2": 9.1,
+  "area_abs1mm_cm2": 8.25,
+  "area_2mm_cm2": 13.42,
+  "area_5mm_cm2": 29.0,
+  "deepest_mm": 1.63,
+  "deepest_at": [
+   "Middle3",
+   "Middle1"
+  ],
+  "nearest_mm": -1.63,
+  "by_part_cm2": {
+   "Middle1": 0.16,
+   "Middle2": 2.69,
+   "Middle3": 3.47,
+   "Ring3": 2.74
+  },
+  "knuckle_backs_depth_mm": 0.0
+ },
+ "her_finger_area_cm2": {
+  "Index": 0.0,
+  "Middle": 2.93,
+  "Ring": 3.42,
+  "Pinky": 0.84
+ },
+ "her_underside_area_cm2": 4.1,
+ "pads_on_inner_mid_ring_cm2": 3.68,
+ "all_fingers_on_mid_ring_cm2": 9.3,
+ "pad_to_inner_mid_ring_mm": {
+  "Middle": -1.5,
+  "Ring": -1.5
+ },
+ "tip_below_index_top_cm": {
+  "Index": 6.65,
+  "Middle": 6.46,
+  "Ring": 5.82,
+  "Pinky": 4.56
+ },
+ "tip_in_cup": {
+  "Index": false,
+  "Middle": true,
+  "Ring": true,
+  "Pinky": true
+ },
+ "knuckles_over_index_top_cm": -0.75,
+ "wrist_over_his_cm": 2.29,
+ "palm_centres_dz_cm": 3.2,
+ "palm_centres_cm": 11.74,
+ "wrists_cm": 18.82,
+ "his_tips_to_his_palm_mm": 29.1,
+ "her_finger_thick_mm": 17.7,
+ "mouth_minus_finger_mm": 11.4,
+ "his_thumb_to_her_skin_mm": 56.7,
+ "her_thumb_to_his_skin_mm": 34.9,
+ "fingers_through": [
+  "hers through his: Middle3 between Ring and Pinky"
+ ],
+ "fingers_sandwiched": [
+  "hers between his: Middle3 between Ring and Pinky",
+  "his between hers: Middle3 between Middle and Ring"
+ ],
+ "pass": {
+  "contact hers": true,
+  "contact his": true,
+  "fingers": true,
+  "underside": true,
+  "depth": true,
+  "tips below index": true,
+  "tips in cup": true,
+  "pads inner": true,
+  "no grab": true,
+  "no through": false,
+  "thumbs": true
+ }
+}

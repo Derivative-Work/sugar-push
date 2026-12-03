@@ -1,0 +1,91 @@
+{
+ "hers": {
+  "area_1mm_cm2": 1.6,
+  "area_abs1mm_cm2": 1.6,
+  "area_2mm_cm2": 2.7,
+  "area_5mm_cm2": 10.01,
+  "deepest_mm": 0.96,
+  "deepest_at": [
+   "Middle2",
+   "Middle3"
+  ],
+  "nearest_mm": -0.96,
+  "by_part_cm2": {
+   "Middle2": 0.88,
+   "Ring2": 0.46,
+   "Ring3": 0.26
+  },
+  "knuckle_backs_depth_mm": 0.36
+ },
+ "his": {
+  "area_1mm_cm2": 1.64,
+  "area_abs1mm_cm2": 1.64,
+  "area_2mm_cm2": 2.77,
+  "area_5mm_cm2": 9.75,
+  "deepest_mm": 0.97,
+  "deepest_at": [
+   "Middle3",
+   "Middle2"
+  ],
+  "nearest_mm": -0.97,
+  "by_part_cm2": {
+   "Middle2": 0.75,
+   "Middle3": 0.89
+  },
+  "knuckle_backs_depth_mm": 0.0
+ },
+ "her_finger_area_cm2": {
+  "Index": 0.0,
+  "Middle": 0.88,
+  "Ring": 0.72,
+  "Pinky": 0.0
+ },
+ "her_underside_area_cm2": 0.0,
+ "pads_on_inner_mid_ring_cm2": 0.0,
+ "all_fingers_on_mid_ring_cm2": 1.6,
+ "pad_to_inner_mid_ring_mm": {
+  "Middle": 1.0,
+  "Ring": 3.7
+ },
+ "tip_below_index_top_cm": {
+  "Index": 3.81,
+  "Middle": 4.04,
+  "Ring": 5.04,
+  "Pinky": 5.02
+ },
+ "tip_in_cup": {
+  "Index": false,
+  "Middle": false,
+  "Ring": false,
+  "Pinky": false
+ },
+ "knuckles_over_index_top_cm": -0.21,
+ "wrist_over_his_cm": 3.57,
+ "palm_centres_dz_cm": 4.21,
+ "palm_centres_cm": 16.97,
+ "wrists_cm": 26.31,
+ "his_tips_to_his_palm_mm": 31.4,
+ "her_finger_thick_mm": 16.9,
+ "mouth_minus_finger_mm": 14.5,
+ "his_thumb_to_her_skin_mm": 86.9,
+ "her_thumb_to_his_skin_mm": 43.0,
+ "fingers_through": [
+  "hers through his: Middle1 between Index and Middle",
+  "hers through his: Middle2 between Index and Middle",
+  "hers through his: Ring1 between Index and Middle",
+  "hers through his: Ring2 between Index and Middle"
+ ],
+ "pass": {
+  "contact hers": false,
+  "contact his": false,
+  "fingers": false,
+  "underside": false,
+  "depth": true,
+  "tips below index": true,
+  "tips in cup": false,
+  "pads inner": false,
+  "no grab": true,
+  "no through": false,
+  "thumbs": true
+ }
+}
