@@ -737,3 +737,14 @@ Append-only. Every human action: when, what, and why.
   - His fingers are mostly flat; the index stands out only so her fingers sit on the middle.
   - In the photos his hand is sideways, palm toward the partner's line, thumb up; her hand comes over with its back up, her fingers hooked down into his hand on the palm side, her thumb relaxed below and away. In compression her hand is further in and the two wrists closer.
 - **Done by the agent:** decisions 152; the hold's stills redone to this before any rig work (the photos taken as the signal to resume, for the stills only).
+
+## 55. 2026-12-03 — Where M doesn't fit, his index goes under her hand, never over
+
+- **Shown before:** the hold posed again from the human's photos, M (on his middle finger) and I (on his index), with the question which the main couple should have.
+- **Note** (verbatim): "If M doesn't geometrically work (i.e. during rotation) the lead's index finger then goes under the follow's hand (becoming I during that move). It should not go *over* the follow's hand."
+- **Read as:**
+  - M is the hold: the main couple's and most couples'.
+  - Where M can't hold (her hand turning in his, during a rotation or a turn), his index goes under her hand, and the hold becomes I for that move, then back to M.
+  - His index never goes over her hand (across the back of her hand or her fingers).
+  - Some couples dancing I throughout, for variety (human interventions 54), still stands.
+- **Done by the agent:** decisions 154. The rig build waits for the human's go.

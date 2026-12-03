@@ -3125,3 +3125,12 @@ Decisions 151, 152.
 - **Variety:** whichever the main couple has, the other goes to some couples (the agent proposes lead1, who doesn't fit M, and lead5 in the class; about one lead in four in the crowd).
 - **The see-through rule** excludes the open V under an upright thumb (the human's photos show it).
 - **Waits on the human.** Nothing else resumed.
+
+## 154. 2026-12-03 — M is the hold; it becomes I, his index under her hand, where M can't hold; never over (human interventions 55; for M5)
+
+Decisions 152, 153.
+- **M** for the main couple and most couples; **I** throughout for a few (lead1, whose hands don't fit M, lead5, and about one lead in four in the crowd).
+- **M to I and back:** where M can't hold (her hand turning in his: the tuck's pivot, the underarm pass, a rotation's hand-off, a free spin's catch), his index moves under her hand and the hold is I for that move, eased in and out over a few frames, then M again.
+- **Never over:** his index is never on the back of her hand or across her fingers' backs. A check, frame by frame: his index's segments stay on her palm's side of her hand (or beside it, not above it), every couple, every joined frame.
+- **M's look:** his index a little more curled, so it lies beside her hand instead of pointing past her wrist from S4.2's camera (the agent's note in 153).
+- **Next, on the human's go:** the rig carries M and I as per-couple tables (decisions 151), the switch and the never-over check, then the tucks (150), the whip's fixes (146, 150), and the class, D, the clones and the crowd solved, installed and re-rendered once.
