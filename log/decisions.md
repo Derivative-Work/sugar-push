@@ -3281,3 +3281,22 @@ Decisions 158, 160, 161.
   - the tuck's upright palms and the keys from I into them;
   - then the crowd.
 - **Nothing installed.**
+
+## 163. 2026-12-03 — Rig round 42, stage 3f: the tuck's palms and pivot get their own per-couple entries and chain; the human isn't asked to choose between a gap and an overlap (agent, from production log 141; for M5)
+
+Decisions 147, 150, 161.
+- **Taken into the rig's base (S3GI):**
+  - Through an upright tuck, the table keeps her hand on his. In the palms and the pivot it is never sandwiched and never over.
+  - The tuck's elbow pole applies only in upright tucks: the neighbour's arm is fixed.
+  - The kink at counts 3.5 to 3.9 is fixed.
+- **Not met:**
+  - In the palms, the hands barely touch (under 1 cm2 within 1 mm, target 4).
+  - In the pivot, his hand goes up to 17.8 mm into hers.
+  - The hand-off from the low hold into the palms is sandwiched or over in 7 to 9 frames per tuck.
+  - lead5/follow6's palms don't meet at all.
+- **The fix** (the agent's proposal 303), from the hold agent:
+  - per-couple entries for the upright palms (4 cm2 within 1 mm, at most 3 mm in, his thumb clear);
+  - keys from the low hold into them;
+  - a chain for the pivot, her hand turning on his and going under it above her head while keeping touch.
+- **Not asked of the human** (the agent's proposal 304): a choice between the gap and the overlap. Both fail the hold's own rules, and the entries above are the way to meet them.
+- **Nothing installed.**
