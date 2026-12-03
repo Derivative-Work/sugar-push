@@ -1,0 +1,18 @@
+K lead0__follow0__main__M2__stretch 1/8 ok 2.11 1.25 [] 0.0 81 s
+K lead0__follow0__main__M2__stretch 2/8 ok 3.34 1.48 [] 0.0 155 s
+K lead0__follow0__main__M2__stretch 3/8 ok 1.34 1.35 [] 0.0 233 s
+K lead0__follow0__main__M2__stretch 4/8 ok 2.96 1.46 [] 0.0 307 s
+K lead0__follow0__main__M2__stretch 5/8 ok 2.56 1.5 [] 0.0 386 s
+K lead0__follow0__main__M2__stretch 6/8 ok 2.43 1.47 [] 0.0 467 s
+K lead0__follow0__main__M2__stretch 7/8 ok 3.39 1.5 [] 0.0 541 s
+K lead0__follow0__main__M2__stretch 8/8 ok 6.3 1.53 [] 0.0 611 s
+B lead0__follow0__main__M2__stretch M 1/8 ok 3.37 1.58 [] 0.0
+B lead0__follow0__main__M2__stretch 1/8 2/8 ok 2.45 1.3 [] 0.0
+B lead0__follow0__main__M2__stretch 2/8 3/8 ok 1.94 1.4 [] 0.0
+B lead0__follow0__main__M2__stretch 3/8 4/8 ok 1.8 1.55 [] 0.0
+B lead0__follow0__main__M2__stretch 4/8 5/8 ok 2.71 1.52 [] 0.0
+B lead0__follow0__main__M2__stretch 5/8 6/8 ok 2.5 1.49 [] 0.0
+B lead0__follow0__main__M2__stretch 6/8 7/8 ok 2.46 1.5 [] 0.0
+B lead0__follow0__main__M2__stretch 7/8 8/8 ok 3.67 1.85 [] 0.0
+I lead0__follow0__main__M2__stretch 8/8 to the table's I: FAIL 12.14 7.21 {'her_hand_moved_mm': 21.9, 'his_index_deg': [-23.9, -2.4, -2.6, 16.2]}
+T lead0__follow0__main__M2__stretch ok 661 s

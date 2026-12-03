@@ -1,0 +1,12 @@
+K lead0__follow0__main__M2__stretch 1/6 ok 4.63 1.42 [] 0.0 58 s
+K lead0__follow0__main__M2__stretch 2/6 ok 4.08 1.44 [] 0.0 114 s
+K lead0__follow0__main__M2__stretch 3/6 FAIL 0.0 0.0 [] 0.0 173 s
+K lead0__follow0__main__M2__stretch 4/6 FAIL 0.0 0.0 [] 0.0 232 s
+K lead0__follow0__main__M2__stretch 5/6 ok 2.97 1.35 [] 0.0 288 s
+B lead0__follow0__main__M2__stretch M 1/6 ok 5.1 1.57 [] 0.0
+B lead0__follow0__main__M2__stretch 1/6 2/6 ok 4.33 1.44 [] 0.0
+B lead0__follow0__main__M2__stretch 2/6 3/6 FAIL 0.49 0.97 [] 0.0
+B lead0__follow0__main__M2__stretch 3/6 4/6 FAIL 0.0 0.0 [] 0.0
+B lead0__follow0__main__M2__stretch 4/6 5/6 FAIL 0.0 0.0 [] 0.0
+B lead0__follow0__main__M2__stretch 5/6 I FAIL 9.93 12.08 [] 7.58
+T lead0__follow0__main__M2__stretch FAIL 314 s

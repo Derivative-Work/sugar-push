@@ -1,0 +1,105 @@
+{
+ "contact": {
+  "hers": {
+   "area_1mm_cm2": 4.13,
+   "area_abs1mm_cm2": 3.44,
+   "area_2mm_cm2": 6.07,
+   "area_5mm_cm2": 12.79,
+   "deepest_mm": 1.62,
+   "deepest_at": [
+    "Middle3",
+    "Ring3"
+   ],
+   "nearest_mm": -1.62,
+   "by_part_cm2": {
+    "Middle2": 0.54,
+    "Middle3": 0.88,
+    "Ring2": 0.73,
+    "Ring3": 1.98
+   },
+   "knuckle_backs_depth_mm": 0.0
+  },
+  "his": {
+   "area_1mm_cm2": 4.18,
+   "area_abs1mm_cm2": 3.5,
+   "area_2mm_cm2": 5.87,
+   "area_5mm_cm2": 10.73,
+   "deepest_mm": 1.62,
+   "deepest_at": [
+    "Ring3",
+    "Middle3"
+   ],
+   "nearest_mm": -1.62,
+   "by_part_cm2": {
+    "Middle3": 2.44,
+    "Ring3": 1.74
+   },
+   "knuckle_backs_depth_mm": 0.0
+  },
+  "her_finger_area_cm2": {
+   "Index": 0.0,
+   "Middle": 1.42,
+   "Ring": 2.71,
+   "Pinky": 0.0
+  },
+  "her_underside_area_cm2": 0.0,
+  "pads_on_inner_mid_ring_cm2": 3.54,
+  "all_fingers_on_mid_ring_cm2": 4.13,
+  "pad_to_inner_mid_ring_mm": {
+   "Middle": -1.6,
+   "Ring": -1.6
+  },
+  "tip_below_index_top_cm": {
+   "Index": 6.83,
+   "Middle": 6.82,
+   "Ring": 5.55,
+   "Pinky": 4.1
+  },
+  "tip_in_cup": {
+   "Index": false,
+   "Middle": true,
+   "Ring": true,
+   "Pinky": true
+  },
+  "knuckles_over_index_top_cm": -0.77,
+  "wrist_over_his_cm": 0.54,
+  "palm_centres_dz_cm": 2.28,
+  "palm_centres_cm": 12.84,
+  "wrists_cm": 19.45,
+  "his_tips_to_his_palm_mm": 34.2,
+  "her_finger_thick_mm": 17.8,
+  "mouth_minus_finger_mm": 16.4,
+  "his_thumb_to_her_skin_mm": 68.6,
+  "her_thumb_to_his_skin_mm": 35.6,
+  "fingers_through": [],
+  "fingers_sandwiched": [],
+  "pass": {
+   "contact hers": false,
+   "contact his": false,
+   "fingers": false,
+   "underside": false,
+   "depth": true,
+   "tips below index": true,
+   "tips in cup": true,
+   "pads inner": true,
+   "no grab": true,
+   "no through": true,
+   "thumbs": true
+  }
+ },
+ "sandwich": {
+  "his_touching_points": 577,
+  "sandwich_pairs": 8,
+  "sandwiches": [
+   "his Middle3 and Ring3 across her Ring3 (8 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 16.5,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": false
+ }
+}

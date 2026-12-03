@@ -1,0 +1,240 @@
+{
+ "scratch/m3_dance/grip2/m3/controls/index_over.npz": {
+  "his_touching_points": 726,
+  "sandwich_pairs": 5305,
+  "sandwiches": [
+   "his Index3 and Middle2 across her Ring1 (4116 point pairs)",
+   "his Index3 and Middle3 across her Ring1 (1037 point pairs)",
+   "his Index3 and Middle2 across her Pinky1 (88 point pairs)",
+   "his Index3 and Middle2 across her Pinky2 (64 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 2.42,
+  "mouth_minus_her_finger_mm": 3.7,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": false
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/m3/controls/interlaced1.npz": {
+  "his_touching_points": 1850,
+  "sandwich_pairs": 66869,
+  "sandwiches": [
+   "his Index3 and Middle2 across her Ring3 (30241 point pairs)",
+   "his Index2 and Middle2 across her Ring3 (26524 point pairs)",
+   "his Index3 and Middle2 across her Middle2 (9622 point pairs)",
+   "his Index3 and Middle3 across her Middle2 (381 point pairs)",
+   "his Index2 and Middle3 across her Ring3 (64 point pairs)",
+   "his Index3 and Middle3 across her Ring3 (28 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 2.91,
+  "mouth_minus_her_finger_mm": 1.1,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": false
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/m3/controls/interlaced2.npz": {
+  "his_touching_points": 1426,
+  "sandwich_pairs": 68407,
+  "sandwiches": [
+   "his Middle3 and Ring2 across her Middle3 (18080 point pairs)",
+   "his Middle2 and Ring2 across her Middle3 (11124 point pairs)",
+   "his Index3 and Middle2 across her Ring1 (8348 point pairs)",
+   "his Index2 and Middle3 across her Ring2 (5824 point pairs)",
+   "his Index2 and Middle2 across her Ring2 (5757 point pairs)",
+   "his Middle3 and Ring3 across her Middle3 (4748 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 3.39,
+  "mouth_minus_her_finger_mm": 2.7,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": false
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/m3/controls/thumb_closed_A.npz": {
+  "his_touching_points": 2761,
+  "sandwich_pairs": 42264,
+  "sandwiches": [
+   "his Index3 and Thumb3 across her Ring2 (5661 point pairs)",
+   "his Middle3 and Thumb3 across her Ring2 (5067 point pairs)",
+   "his Ring3 and Thumb3 across her Ring3 (3973 point pairs)",
+   "his Middle2 and Thumb3 across her Ring2 (3795 point pairs)",
+   "his Index2 and Thumb3 across her Pinky2 (3166 point pairs)",
+   "his Index2 and Thumb3 across her Ring2 (2921 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.34,
+  "mouth_minus_her_finger_mm": -1.3,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": false
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/pose/A_stretch.npz": {
+  "his_touching_points": 2695,
+  "sandwich_pairs": 7291,
+  "sandwiches": [
+   "his Index1 and Middle2 across her Pinky3 (1386 point pairs)",
+   "his Index1 and Middle3 across her Pinky3 (1241 point pairs)",
+   "his Index1 and Ring3 across her Pinky3 (835 point pairs)",
+   "his Middle2 and Ring3 across her Ring3 (563 point pairs)",
+   "his Index2 and Middle1 across her Pinky3 (560 point pairs)",
+   "his Middle2 and Middle3 across her Ring3 (470 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.34,
+  "mouth_minus_her_finger_mm": 11.3,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/m2/pose/M_stretch.npz": {
+  "his_touching_points": 1575,
+  "sandwich_pairs": 18,
+  "sandwiches": [
+   "his Middle3 and Ring3 across her Middle2 (13 point pairs)",
+   "his Middle3 and Ring2 across her Pinky3 (5 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 13.2,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/m2/pose/I_stretch.npz": {
+  "his_touching_points": 2826,
+  "sandwich_pairs": 2861,
+  "sandwiches": [
+   "his Index2 and Middle1 across her Pinky3 (476 point pairs)",
+   "his Index1 and Ring3 across her Pinky3 (418 point pairs)",
+   "his Index2 and Ring3 across her Pinky3 (362 point pairs)",
+   "his Index1 and Middle2 across her Pinky3 (272 point pairs)",
+   "his Middle2 and Ring3 across her Ring3 (235 point pairs)",
+   "his Index2 and Middle2 across her Pinky3 (207 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.09,
+  "mouth_minus_her_finger_mm": 15.9,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": false
+ },
+ "scratch/m3_dance/grip2/m3/pose/M2_stretch.npz": {
+  "his_touching_points": 1504,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 14.0,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/M2_compress.npz": {
+  "his_touching_points": 1520,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 13.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/I_stretch.npz": {
+  "his_touching_points": 2127,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 14.6,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/I_compress.npz": {
+  "his_touching_points": 2455,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 16.3,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/M2_stretch_m.npz": {
+  "his_touching_points": 1458,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 984.0,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/M2_compress_m.npz": {
+  "his_touching_points": 1499,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 984.0,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/I_stretch_m.npz": {
+  "his_touching_points": 2161,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 984.0,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "scratch/m3_dance/grip2/m3/pose/I_compress_m.npz": {
+  "his_touching_points": 1815,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 984.0,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ }
+}

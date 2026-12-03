@@ -1,0 +1,112 @@
+{
+ "contact": {
+  "hers": {
+   "area_1mm_cm2": 8.94,
+   "area_abs1mm_cm2": 8.11,
+   "area_2mm_cm2": 13.25,
+   "area_5mm_cm2": 28.82,
+   "deepest_mm": 1.65,
+   "deepest_at": [
+    "Ring2",
+    "Middle3"
+   ],
+   "nearest_mm": -1.65,
+   "by_part_cm2": {
+    "Middle1": 0.61,
+    "Middle2": 1.04,
+    "Middle3": 0.85,
+    "Palm": 1.56,
+    "Pinky3": 1.57,
+    "Ring1": 1.03,
+    "Ring2": 1.22,
+    "Ring3": 1.07
+   },
+   "knuckle_backs_depth_mm": 0.0
+  },
+  "his": {
+   "area_1mm_cm2": 8.83,
+   "area_abs1mm_cm2": 7.93,
+   "area_2mm_cm2": 13.07,
+   "area_5mm_cm2": 26.08,
+   "deepest_mm": 1.68,
+   "deepest_at": [
+    "Middle3",
+    "Middle1"
+   ],
+   "nearest_mm": -1.68,
+   "by_part_cm2": {
+    "Middle2": 2.43,
+    "Middle3": 3.51,
+    "Ring2": 0.46,
+    "Ring3": 2.39
+   },
+   "knuckle_backs_depth_mm": 0.0
+  },
+  "her_finger_area_cm2": {
+   "Index": 0.0,
+   "Middle": 2.49,
+   "Ring": 3.32,
+   "Pinky": 1.57
+  },
+  "her_underside_area_cm2": 3.2,
+  "pads_on_inner_mid_ring_cm2": 3.24,
+  "all_fingers_on_mid_ring_cm2": 8.94,
+  "pad_to_inner_mid_ring_mm": {
+   "Middle": -1.5,
+   "Ring": -1.6
+  },
+  "tip_below_index_top_cm": {
+   "Index": 7.02,
+   "Middle": 6.85,
+   "Ring": 6.23,
+   "Pinky": 4.94
+  },
+  "tip_in_cup": {
+   "Index": false,
+   "Middle": true,
+   "Ring": true,
+   "Pinky": true
+  },
+  "knuckles_over_index_top_cm": -1.12,
+  "wrist_over_his_cm": -0.03,
+  "palm_centres_dz_cm": 1.83,
+  "palm_centres_cm": 12.53,
+  "wrists_cm": 19.38,
+  "his_tips_to_his_palm_mm": 31.8,
+  "her_finger_thick_mm": 17.8,
+  "mouth_minus_finger_mm": 14.0,
+  "his_thumb_to_her_skin_mm": 67.9,
+  "her_thumb_to_his_skin_mm": 39.4,
+  "fingers_through": [],
+  "fingers_sandwiched": [],
+  "pass": {
+   "contact hers": true,
+   "contact his": true,
+   "fingers": true,
+   "underside": true,
+   "depth": true,
+   "tips below index": true,
+   "tips in cup": true,
+   "pads inner": true,
+   "no grab": true,
+   "no through": true,
+   "thumbs": true
+  }
+ },
+ "sandwich": {
+  "his_touching_points": 1504,
+  "sandwich_pairs": 18,
+  "sandwiches": [
+   "his Ring2 and Ring3 across her Pinky3 (14 point pairs)",
+   "his Middle3 and Ring2 across her Pinky3 (4 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 14.2,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": false
+ }
+}

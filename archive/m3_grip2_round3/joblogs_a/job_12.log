@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/batch.py", line 69, in <module>
+    if __name__ == "__main__": run(J)
+                               ^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/batch.py", line 64, in run
+    "sandwich": m["sandwich"], "his_thumb_to_her_mm": m["his_thumb_to_her_skin_mm"], "mouth_mm": m["mouth_minus_finger_mm"], "wrist_over_his_cm": m["wrist_over_his_cm"]},
+                ~^^^^^^^^^^^^
+KeyError: 'sandwich'

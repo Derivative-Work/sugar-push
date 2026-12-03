@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/batch.py", line 76, in <module>
+    if __name__ == "__main__": run(J)
+                               ^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/batch.py", line 49, in run
+    r0, _ = _chk(H, q)
+            ^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/fixup.py", line 13, in check
+    fd, p = tempfile.mkstemp(suffix=".npz"); os.close(fd); mesh(H, q, p, tilt)
+                                                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/stages.py", line 48, in mesh
+    np.savez(path, A=VL.numpy() @ R.T, B=VF.numpy() @ R.T, AF=H.L.T, BF=H.F.T, kL=kp66(H.L, f(ML), 0), kF=kp66(H.F, f(MF), 0))
+                                                                                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/plan.py", line 57, in kp66
+    k = np.full((66, 3), np.nan); b0 = 24 if P.side == "Left" else 45; k[b0] = M[f"{P.side}Hand"][:3, 3]; tl = tips(P)
+                                                                                                               ^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/plan.py", line 28, in tips
+    Z = np.load(ROOT / f"renders/m3/dance/{P.span}/joints.npz"); k = Z[f"kp_{P.who}"][len(Z["frames"]) // 2].astype(float); h = k[(24 if P.side == "Left" else 45):][:21]
+                                                                     ~^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'kp_lead_E11a is not a file in the archive'

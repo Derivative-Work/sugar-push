@@ -3152,3 +3152,18 @@ Decisions 148, 154.
   2. Form and let go with her fingers arriving on his offered hand, checked at every weight.
   3. Keep the wrists within their limits and bring fingertip speeds back to the reference's.
   4. Then the human sees S4.2 and S3.2 moving.
+
+## 156. 2026-12-03 — The hold's tables: M is round 3's (index curled), every couple on its own; the switch from M to I waits on the human (agent, from production log 135; for M5)
+
+Decisions 154, 155.
+- **Taken:**
+  - Round 3's M (his index curled, lying beside her hand) is the M in `scratch/m3_dance/grip2/rig_table3.json`. It passes never-sandwiched, never-over and the way out on all ten stills.
+  - Every pairing has its own polished entries, in both pairs and both tensions: lead2's pose on other hands went 2.6 to 6 mm deep and was sandwiched in 5 of 6.
+  - `scripts/m5/sandwich.py` and `contact.py` are standing checks on every solve.
+- **The crevice is a sandwich:** one of her fingertips held between two of his fingers fails. It is held there from both sides (human interventions 56).
+- **Contact short:** an entry with 5.5 to 8 cm2 of her skin within 1 mm of his is danced as M if every other check passes. The 5.5 floor is the agent's, kept for now. Under 5.5, or with another check failing, the pair dances I, and 13 crowd entries fail outright. Four crowd couples have no table, because no bake has their figures.
+- **The switch from M to I is not solved.** Moving his index from beside her hand to under it either goes 12 to 14 mm through her fingers or loses touch for a quarter to a third of the switch. The agent's way forward makes it her move (her fingers roll from his middle onto his index), and the human is asked whether her hand stays in touch.
+- **Meanwhile the rig reruns the gate** (decisions 155) on the tables, M only:
+  - the hold forms with her fingers arriving on his offered hand;
+  - no switch;
+  - where a move in the windows needs one, the frames are reported.

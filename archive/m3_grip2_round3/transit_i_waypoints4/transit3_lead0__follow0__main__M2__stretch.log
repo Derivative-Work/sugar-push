@@ -1,0 +1,98 @@
+use ('D and clones', 'I', 'pass') 8
+use ('D and clones', 'M', 'pass') 8
+use ('class', 'I', 'contact short') 1
+use ('class', 'I', 'pass') 23
+use ('class', 'M', 'I instead of M') 3
+use ('class', 'M', 'contact short') 19
+use ('class', 'M', 'pass') 38
+use ('crowd', 'I', 'contact short') 3
+use ('crowd', 'I', 'not computed') 16
+use ('crowd', 'I', 'pass') 13
+use ('crowd', 'M', 'I instead of M') 33
+use ('crowd', 'M', 'contact short') 25
+use ('crowd', 'M', 'fails') 5
+use ('crowd', 'M', 'not computed') 88
+use ('crowd', 'M', 'pass') 13
+bad ('crowd', 'lead_C0', 'follow_C0') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_C1', 'follow_C1') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_C3', 'follow_C3') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E01a', 'follow_E01a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E01b', 'follow_E01b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E02a', 'follow_E02a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E02b', 'follow_E02b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E03a', 'follow_E03a') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_E03b', 'follow_E03b') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_E04a', 'follow_E04a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E04b', 'follow_E04b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E05a', 'follow_E05a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E06a', 'follow_E06a') ['main compress: M (not computed)', 'main stretch: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E06b', 'follow_E06b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E08a', 'follow_E08a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E08b', 'follow_E08b') ['main compress: M (not computed)', 'main stretch: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E09a', 'follow_E09a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E09b', 'follow_E09b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E10a', 'follow_E10a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E10b', 'follow_E10b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E12a', 'follow_E12a') ['main compress: M (not computed)', 'other compress: M (not computed)', 'other stretch: M (not computed)']
+bad ('crowd', 'lead_E12b', 'follow_E12b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E13a', 'follow_E13a') ['main compress: M (not computed)', 'main stretch: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_E13b', 'follow_E13b') ['main compress: M (not computed)', 'other compress: M (not computed)', 'other stretch: M (not computed)']
+bad ('crowd', 'lead_W00a', 'follow_W00a') ['main compress: M (not computed)', 'main stretch: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W00b', 'follow_W00b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W01a', 'follow_W01a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W01b', 'follow_W01b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W02a', 'follow_W02a') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_W03a', 'follow_W03a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W03b', 'follow_W03b') ['main compress: M (not computed)', 'other compress: M (not computed)', 'other stretch: M (fails: depth)']
+bad ('crowd', 'lead_W04a', 'follow_W04a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W04b', 'follow_W04b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W05a', 'follow_W05a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W05b', 'follow_W05b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W06a', 'follow_W06a') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_W06b', 'follow_W06b') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_W07a', 'follow_W07a') ['main compress: M (not computed)', 'main stretch: M (fails: contact hers, contact his)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W07b', 'follow_W07b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W08a', 'follow_W08a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W08b', 'follow_W08b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W09a', 'follow_W09a') ['main compress: M (not computed)', 'main stretch: M (fails: contact hers, contact his, tips in cup)', 'other compress: M (not computed)', 'other stretch: M (fails: contact hers, contact his, fingers, tips in cup)']
+bad ('crowd', 'lead_W09b', 'follow_W09b') ['main compress: M (not computed)', 'other compress: M (not computed)', 'other stretch: M (fails: contact hers, contact his, fingers)']
+bad ('crowd', 'lead_W10a', 'follow_W10a') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_W10b', 'follow_W10b') ['main compress: I (not computed)', 'other compress: I (not computed)']
+bad ('crowd', 'lead_W11a', 'follow_W11a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W12a', 'follow_W12a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W13a', 'follow_W13a') ['main compress: M (not computed)', 'other compress: M (not computed)']
+bad ('crowd', 'lead_W13b', 'follow_W13b') ['main compress: M (not computed)', 'other compress: M (not computed)']
+switch ('D and clones', 'not computed', None) 4
+switch ('class', 'not computed', None) 30
+switch ('crowd', 'not computed', None) 82
+missing pairings [('lead_E05b', 'follow_E05b'), ('lead_W02b', 'follow_W02b'), ('lead_W11b', 'follow_W11b'), ('lead_W12b', 'follow_W12b')]
+missing jobs 157
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/transit3.py", line 15, in <module>
+    from batch import *
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m3/batch.py", line 10, in <module>
+    _sp = _iu.spec_from_file_location("contact_m5", str(Path(__file__).resolve().parents[4] / "scripts/m5/contact.py")); CM = _iu.module_from_spec(_sp); _sp.loader.exec_module(CM)          # (scripts/m5/contact.py, not the stills' own)
+                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scripts/m5/contact.py", line 17, in <module>
+    import handgeo as geo
+  File "/home/antiai-aiclub/Projects/sugar-push/scripts/m5/handgeo.py", line 6, in <module>
+    import numba as nb
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/__init__.py", line 92, in <module>
+    from numba.core.decorators import (cfunc, jit, njit, stencil,
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/core/decorators.py", line 13, in <module>
+    from numba.stencils.stencil import stencil
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/stencils/stencil.py", line 11, in <module>
+    from numba.core import types, typing, utils, ir, config, ir_utils, registry
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/core/ir_utils.py", line 14, in <module>
+    from numba.core.extending import _Intrinsic
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/core/extending.py", line 20, in <module>
+    from numba.core.pythonapi import box, unbox, reflect, NativeValue  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/core/pythonapi.py", line 12, in <module>
+    from numba.core import (
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/core/lowering.py", line 19, in <module>
+    from numba.misc.coverage_support import get_registered_loc_notify
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/misc/coverage_support.py", line 114, in <module>
+    class NumbaTracer(coverage.types.Tracer):
+                      ^^^^^^^^^^^^^^
+AttributeError: module 'coverage' has no attribute 'types'

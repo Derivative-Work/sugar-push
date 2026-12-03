@@ -1,0 +1,17 @@
+K lead0__follow0__other__M2__stretch 1/8 ok 4.42 1.08 [] 0.0 40 s
+K lead0__follow0__other__M2__stretch 2/8 ok 2.82 0.62 [] 0.0 125 s
+K lead0__follow0__other__M2__stretch 3/8 ok 1.04 1.19 [] 0.03 195 s
+K lead0__follow0__other__M2__stretch 4/8 FAIL 0.88 1.23 [] 0.18 252 s
+K lead0__follow0__other__M2__stretch 5/8 FAIL 0.0 0.0 [] 0.15 307 s
+K lead0__follow0__other__M2__stretch 6/8 FAIL 0.0 0.0 [] 0.0 369 s
+K lead0__follow0__other__M2__stretch 7/8 ok 1.03 1.31 [] 0.0 425 s
+K lead0__follow0__other__M2__stretch 8/8 ok 4.24 1.65 [] 0.0 483 s
+B lead0__follow0__other__M2__stretch M 1/8 ok 4.59 1.15 [] 0.0
+B lead0__follow0__other__M2__stretch 1/8 2/8 ok 3.32 0.71 [] 0.0
+B lead0__follow0__other__M2__stretch 2/8 3/8 FAIL 0.08 0.0 [] 0.0
+B lead0__follow0__other__M2__stretch 3/8 4/8 FAIL 0.92 1.18 [] 0.01
+B lead0__follow0__other__M2__stretch 4/8 5/8 FAIL 0.0 0.0 [] 0.16
+B lead0__follow0__other__M2__stretch 5/8 6/8 FAIL 0.0 0.0 [] 0.0
+B lead0__follow0__other__M2__stretch 6/8 7/8 FAIL 0.0 0.0 [] 0.0
+B lead0__follow0__other__M2__stretch 7/8 8/8 ok 1.7 1.53 [] 0.0
+T lead0__follow0__other__M2__stretch FAIL 515 s

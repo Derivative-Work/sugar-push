@@ -1,0 +1,125 @@
+{
+ "contact": {
+  "hers": {
+   "area_1mm_cm2": 6.87,
+   "area_abs1mm_cm2": 6.66,
+   "area_2mm_cm2": 13.42,
+   "area_5mm_cm2": 31.87,
+   "deepest_mm": 1.74,
+   "deepest_at": [
+    "Palm",
+    "Index3"
+   ],
+   "nearest_mm": -1.74,
+   "by_part_cm2": {
+    "Index3": 0.74,
+    "Middle1": 0.08,
+    "Middle2": 0.34,
+    "Palm": 3.83,
+    "Pinky1": 0.9,
+    "Pinky2": 0.48,
+    "Ring1": 0.49
+   },
+   "knuckle_backs_depth_mm": 0.0
+  },
+  "his": {
+   "area_1mm_cm2": 6.62,
+   "area_abs1mm_cm2": 6.46,
+   "area_2mm_cm2": 12.39,
+   "area_5mm_cm2": 28.48,
+   "deepest_mm": 1.65,
+   "deepest_at": [
+    "Index3",
+    "Palm"
+   ],
+   "nearest_mm": -1.65,
+   "by_part_cm2": {
+    "Index2": 2.7,
+    "Index3": 2.84,
+    "Middle3": 0.84,
+    "Ring3": 0.22
+   },
+   "knuckle_backs_depth_mm": 0.0
+  },
+  "her_finger_area_cm2": {
+   "Index": 0.75,
+   "Middle": 0.42,
+   "Ring": 0.49,
+   "Pinky": 1.38
+  },
+  "her_underside_area_cm2": 5.3,
+  "pads_on_inner_mid_ring_cm2": 0.34,
+  "all_fingers_on_mid_ring_cm2": 1.09,
+  "pad_to_inner_mid_ring_mm": {
+   "Middle": 0.3,
+   "Ring": 1.6
+  },
+  "tip_below_index_top_cm": {
+   "Index": 4.14,
+   "Middle": 4.6,
+   "Ring": 4.29,
+   "Pinky": 2.76
+  },
+  "tip_in_cup": {
+   "Index": false,
+   "Middle": true,
+   "Ring": true,
+   "Pinky": true
+  },
+  "knuckles_over_index_top_cm": 2.01,
+  "wrist_over_his_cm": 4.0,
+  "palm_centres_dz_cm": 5.21,
+  "palm_centres_cm": 13.3,
+  "wrists_cm": 21.21,
+  "his_tips_to_his_palm_mm": 32.1,
+  "her_finger_thick_mm": 17.7,
+  "mouth_minus_finger_mm": 14.4,
+  "his_thumb_to_her_skin_mm": 52.1,
+  "her_thumb_to_his_skin_mm": 26.8,
+  "fingers_through": [],
+  "fingers_sandwiched": [],
+  "sandwich": {
+   "his_touching_points": 1769,
+   "sandwich_pairs": 0,
+   "sandwiches": [],
+   "his_index_on_her_back_cm2": 0.06,
+   "mouth_minus_her_finger_mm": 15.1,
+   "pass": {
+    "never sandwiched": true,
+    "index never over": true,
+    "way out": true
+   },
+   "ok": true
+  },
+  "pass": {
+   "contact hers": false,
+   "contact his": false,
+   "fingers": true,
+   "underside": true,
+   "depth": true,
+   "tips below index": true,
+   "tips in cup": true,
+   "pads inner": false,
+   "no grab": true,
+   "no sandwich": true,
+   "index never over": true,
+   "thumbs": true
+  }
+ },
+ "fix": [
+  {
+   "it": 0,
+   "pairs": 55,
+   "her_fingers_opened": [
+    "Middle",
+    "Pinky",
+    "Ring"
+   ],
+   "his": [
+    "Index2",
+    "Middle3",
+    "Ring3"
+   ]
+  }
+ ]
+}
