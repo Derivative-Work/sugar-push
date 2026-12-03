@@ -3351,3 +3351,25 @@ Decisions 162, 164.
   4. the hand-off with waypoints (her fingers off his index, out past his fingertips, then onto his palm);
   5. then the crowd.
 - **Nothing installed.**
+
+## 166. 2026-12-03 — Rig round 42, stage 3g: S3GP is the rig's base; the hover before the settle is cut to 3 frames; the dance's own contacts come under the human's rules too; S4.2 with the angle and the slide-under next (agent, from production log 144; for M5)
+
+Decisions 163, 165.
+- **S3GP is the base** in place of S3GI. The hold now forms with her hand lifting off his first, his hand turning into the hold as she clears, and her hand kept off his until the settle. Re-formings start unformed, and the low hold forms again by the table after the tuck's palms part. My check of all 34 bakes agrees with the agent's gate frame for frame: 29 failing pair-frames in all. On the pairs S3GI's gate covered (chorus1's lead5/follow6, rotation1 and verse1), that is 20 against S3GI's 50.
+- **Not yet:**
+  - **rotation1 1308:** his index over the back of her fingers (0.67 cm2, 0.0 mm) as S3.2's hold re-forms. The human's never over has no exception.
+  - **The hover:** her hand held at full weight but apart from his for 7 frames (S3.2), 14 (verse3) and 2 (chorus1) before the settle brings her down. Cut it to at most 3 frames apart (decisions 165), with the settle starting as she arrives over his hand.
+  - **The tuck's hand-offs into the palms:** chorus1 1494 to 1497, rotation1 1217 to 1219, verse1 973 to 980. These wait on the hold agent's chain_I_to_palms.
+  - **The dance's own contacts, where no hold is formed:**
+    - verse1 946, 958 and 1028;
+    - rotation1 1182;
+    - verse3 4162 to 4164 (her little fingertip 19.5 mm into his palm), 4129 to 4142 (12.9 mm), 4230, and the way out at 4085 to 4165.
+    - Never sandwiched, never over and nobody grabs hold whether or not the table holds the hands. Where two hands touch without a hold, they are kept apart or given a proper hold.
+  - **Verse3's right-to-right pair** (4164 to 4171) gets rig_table6's right-to-right entry.
+  - **Wrists:** 683 frames past against S3GI's 620, the worst in the tuck's upright palms. These come back with the hand-offs.
+- **Stage 3h, in this order:**
+  1. **S4.2 with the angle** easing in and out (20 to 30 degrees at the closest, decisions 158 and 161), the two pairs playing the taken slide-under chains (rig_table7 with the hold agent's round 8 re-measures). Render the slide frames from S4.2's camera and check them by eye (decisions 162), and make half-speed and 1x MP4s for the human.
+  2. 1308 and the hover.
+  3. The taken pivots for lead2/follow3 (S3.2) and lead5/follow6 (chorus1's tuck), and the right-to-right entry.
+  4. The dance's own contacts.
+- **Nothing installed.**
