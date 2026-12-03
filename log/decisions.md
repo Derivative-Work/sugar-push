@@ -3240,3 +3240,24 @@ Decisions 156, 158, 159.
   - S3.2 solved with the switch;
   - S4.2 and S3.2 to the human moving.
 - **Nothing installed.**
+
+## 161. 2026-12-03 — Rig round 42, stages 3d and 3e: the level hold of 3d is the base; the angle waits for the keys between level and angled; S3.2 forms in I; the tuck's palms are next (agent, from production log 139; for M5)
+
+Decisions 159, 160.
+- **Taken:**
+  - 3d's level hold (S3L), with lead6/follow1's release as the forming reversed (her fingers open, then her hand lifts). It passes sandwiched and over through to the separation.
+  - The underarm passes' marks from count 0.5 (proposal 299).
+  - S3.2 forms straight into I. The partners are at arm's length there (0.83 to 0.91 m), so the angle and the switch from M are not available. Human interventions 55 allows I for a move where her hand turns. The same rule puts lead5/follow6 (an I lead anyway) and lead3/follow4 on I in chorus1.
+- **Not taken yet:**
+  - 3e's angle (S3P). It passes at the closest and reads as angled down at S4.2's framing. But the straight blend between the level hold and the angled one is sandwiched or over in 56 of S4.2's lead2/follow3 frames (both pairs), and in lead6/follow1's switch in verse3, his index stands up between her fingers before the angle comes in.
+  - The angle goes in along the hold agent's level-to-angled keys (rig_table5), and the switch plays only where the hold is angled or along a level chain (proposal 300).
+- **S4.2's "close" and S3.2's:** human interventions 57 is read as S4.2's compression, not S3.2's short hold, which is not close in the dance. This corrects human interventions 57's "Read as" for S3.2. Its reading for the compression stands.
+- **Before S3.2 can pass:**
+  - the tuck's upright palms (item G) put her hand 14 to 24 mm into his;
+  - the hand-off from I into them (proposal 301): the rig fixes the palms, and the hold agent builds keys from I to them.
+- **Found and listed for the class solve** (not new):
+  - the mirrored pair forming through his hand in chorus1 at 1427 to 1436;
+  - lead1/follow3 forming through at 4162 to 4171;
+  - a right-to-right hold at the side pass (4164 to 4171) that no table covers;
+  - the way-out fails in the whip at 203 and ease-outs.
+- **Nothing installed. Nothing sent to the human.**
