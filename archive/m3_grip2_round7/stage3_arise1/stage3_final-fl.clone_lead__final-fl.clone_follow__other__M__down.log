@@ -1,0 +1,23 @@
+G final-fl.clone_lead__final-fl.clone_follow__other__M__down rise 0.6 out 0.3 duck 0.0 [{'rise_cm': 0.6, 'out_cm': 0.3, 'duck_deg': 0.0, 'palm_overlap_mm': 0.0, 'other_mm': 0.96, 'index_on_back_cm2': 0.0, 'poses_past_2mm': 0, 'min_gap_mm': 0.02}] 51 s
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down start pre ok 9.95 0.0 1.82 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 1/10 pre ok 5.93 0.0 1.8 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 2/10 pre ok 5.7 0.0 1.89 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 3/10 pre ok 5.64 0.0 1.88 ['Middle3', 'Middle1'] [] 0.01
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 4/10 pre ok 4.24 0.0 1.67 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 5/10 pre ok 5.59 0.0 1.73 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 6/10 pre ok 6.25 0.0 1.94 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 7/10 pre ok 5.24 0.0 1.51 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 8/10 pre ok 6.43 0.0 1.88 ['Middle3', 'Middle1'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down between 8/10 and 9/10 pre ok 4.24 0.0 1.82 ['Index3', 'Palm'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down 9/10 pre ok 4.67 0.0 1.51 ['Index3', 'Palm'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down A 1/4 A ok 4.25 0.0 1.7 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down A 2/4 A ok 2.21 0.0 1.55 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down A 3/4 A ok 2.87 0.0 1.58 ['Ring3', 'Middle3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down A 4/4 A ok 4.45 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down B 1/6 B ok 4.53 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down B 2/6 B ok 4.15 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down B 3/6 B ok 3.29 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down B 4/6 B ok 3.14 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down B 5/6 B ok 3.14 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+P final-fl.clone_lead__final-fl.clone_follow__other__M__down B 6/6 B ok 3.14 0.0 1.89 ['Middle3', 'Ring3'] [] 0.0
+Terminated

@@ -1,0 +1,26 @@
+G lead0__follow2__main__M__down rise 0.6 out 0.0 duck 0.0 [{'rise_cm': 0.6, 'out_cm': 0.0, 'duck_deg': 0.0, 'palm_overlap_mm': 0.0, 'other_mm': 4.72, 'index_on_back_cm2': 0.14, 'poses_past_2mm': 0, 'min_gap_mm': 0.01}] 50 s
+P lead0__follow2__main__M__down start pre ok 9.57 0.0 1.72 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down 1/10 pre ok 6.58 0.0 1.72 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down 2/10 pre ok 4.46 0.0 1.73 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down 3/10 pre ok 5.26 0.0 1.74 ['Ring3', 'Ring3'] [] 0.0
+P lead0__follow2__main__M__down 4/10 pre ok 5.25 0.0 1.87 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down 5/10 pre ok 5.12 0.0 1.98 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down between 5/10 and 6/10 pre ok 4.83 0.0 1.55 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down 6/10 pre ok 4.95 0.0 1.48 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down 7/10 pre ok 3.07 0.0 1.42 ['Ring3', 'Ring3'] [] 0.0
+P lead0__follow2__main__M__down 8/10 pre ok 1.96 0.0 1.29 ['Ring3', 'Ring3'] [] 0.0
+P lead0__follow2__main__M__down between 8/10 and 9/10 pre ok 2.9 0.0 1.4 ['Pinky3', 'Middle2'] [] 0.0
+P lead0__follow2__main__M__down 9/10 pre ok 5.6 0.0 1.54 ['Index3', 'Palm'] [] 0.0
+P lead0__follow2__main__M__down A 1/4 A ok 2.7 0.0 1.54 ['Ring3', 'Middle2'] [] 0.0
+P lead0__follow2__main__M__down A 2/4 A ok 2.11 0.0 1.6 ['Ring3', 'Middle2'] [] 0.0
+P lead0__follow2__main__M__down A 3/4 A ok 2.0 0.0 1.52 ['Ring3', 'Middle2'] [] 0.0
+P lead0__follow2__main__M__down A 4/4 A ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down B 1/6 B ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down B 2/6 B ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down B 3/6 B ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down B 4/6 B ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down B 5/6 B ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down B 6/6 B ok 2.65 0.0 1.29 ['Pinky3', 'Middle1'] [] 0.0
+P lead0__follow2__main__M__down C 1/4 C ok 6.65 0.0 1.66 ['Middle3', 'Ring3'] [] 0.0
+P lead0__follow2__main__M__down C 2/4 C ok 8.83 0.0 1.56 ['Index3', 'Palm'] [] 0.0
+Terminated

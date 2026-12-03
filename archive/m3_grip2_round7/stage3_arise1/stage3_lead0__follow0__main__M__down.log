@@ -1,0 +1,26 @@
+G lead0__follow0__main__M__down rise 1.5 out 0.3 duck 50.0 [{'rise_cm': 1.5, 'out_cm': 0.3, 'duck_deg': 50.0, 'palm_overlap_mm': 0.28, 'other_mm': 8.81, 'index_on_back_cm2': 7.39, 'poses_past_2mm': 0, 'min_gap_mm': 0.0}] 46 s
+P lead0__follow0__main__M__down start pre ok 9.26 0.0 1.7 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow0__main__M__down 1/10 pre ok 6.82 0.0 1.78 ['Middle3', 'Middle1'] [] 0.0
+P lead0__follow0__main__M__down 2/10 pre ok 3.94 0.0 1.46 ['Middle3', 'Middle2'] [] 0.0
+P lead0__follow0__main__M__down 3/10 pre ok 5.04 0.0 1.58 ['Middle3', 'Ring2'] [] 0.0
+P lead0__follow0__main__M__down 4/10 pre ok 3.26 0.0 1.66 ['Middle3', 'Ring2'] [] 0.0
+P lead0__follow0__main__M__down 5/10 pre ok 3.52 0.0 1.61 ['Middle3', 'Ring2'] [] 0.0
+P lead0__follow0__main__M__down 6/10 pre ok 1.6 0.0 0.78 ['Ring3', 'Ring3'] [] 0.0
+P lead0__follow0__main__M__down 7/10 pre ok 2.12 0.0 1.52 ['Pinky3', 'Ring3'] [] 0.0
+P lead0__follow0__main__M__down 8/10 pre ok 2.3 0.0 1.59 ['Pinky3', 'Ring3'] [] 0.0
+P lead0__follow0__main__M__down 9/10 pre - 0.95 0.0 0.19 ['Middle3', 'Ring2'] [] 0.0
+P lead0__follow0__main__M__down A 1/4 A ok 1.04 0.0 1.61 ['Pinky3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down A 2/4 A - 3.11 0.0 4.06 ['Index3', 'Palm'] [] 0.0
+P lead0__follow0__main__M__down A 3/4 A ok 2.47 0.0 1.8 ['Index3', 'Palm'] [] 0.0
+P lead0__follow0__main__M__down A 4/4 A - 2.86 0.0 2.21 ['Index3', 'Palm'] [] 0.0
+P lead0__follow0__main__M__down B 1/6 B - 0.96 0.0 2.19 ['Middle3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down B 2/6 B - 5.35 0.0 5.29 ['Pinky3', 'Index2'] ['his Index2 and Middle3 across her Ring3 (1599 point pairs)'] 0.48
+P lead0__follow0__main__M__down B 3/6 B - 12.86 0.0 8.96 ['Pinky3', 'Index2'] ['his Index3 and Middle3 across her Ring3 (14734 point pairs)'] 3.72
+P lead0__follow0__main__M__down B 4/6 B - 11.49 0.0 8.85 ['Pinky3', 'Index2'] ['his Index3 and Middle3 across her Ring3 (10415 point pairs)'] 3.56
+P lead0__follow0__main__M__down B 5/6 B - 1.28 0.0 2.19 ['Middle3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down B 6/6 B - 0.96 0.0 2.19 ['Middle3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down C 1/4 C ok 1.43 0.0 1.58 ['Middle3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down C 2/4 C ok 1.72 0.0 1.72 ['Middle3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down C 3/4 C ok 3.31 0.0 1.38 ['Middle3', 'Middle3'] [] 0.0
+P lead0__follow0__main__M__down end C ok 8.26 0.0 1.72 ['Middle3', 'Middle2'] [] 0.0
+T lead0__follow0__main__M__down FAIL failing 13 [('half', '9/10 and A 1/4', 'A', 'index on her back, 3.59 mm (Index3/Palm)'), ('half', 'A 1/4 and A 2/4', 'A', '16.58 mm (Index3/Palm)'), ('key', 'A 2/4', 'A', '4.06 mm (Index3/Palm)'), ('half', 'A 2/4 and A 3/4', 'A', '11.10 mm (Index3/Palm)'), ('half', 'A 3/4 and A 4/4', 'A', '4.48 mm (Index3/Palm)'), ('key', 'A 4/4', 'A', '2.21 mm (Index3/Palm)')] B overlap 0.0 489 s

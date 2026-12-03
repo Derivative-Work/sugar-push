@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m7/pivot_fix7.py", line 51, in <module>
+    k, lab, q, r_old = seq[i]; emit_key(i, lab, q, r_old if r_old is None or seq[i][3] is r_old else None)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m7/pivot_fix7.py", line 48, in emit_key
+    order.append(("key", lab, r)); keys.append(dict(at=lab, pose=rel(q), **r)) if 0 < i < len(seq) - 1 or "+" in lab else None
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'at'

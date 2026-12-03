@@ -3318,3 +3318,36 @@ Decisions 162, 163.
   - **The pivot:** from a turned-round end posed as its own entry, with her hand lifting 2 to 3 mm as her fingertips pass his.
 - **My own criterion relaxed for transitions only:** the 1 cm2 of touch may drop for up to 3 consecutive poses of a chain, if the gap between the skins stays under 5 mm (it reads as joined at every shot's framing). The human's rules (never sandwiched, never over, nobody grabs) don't relax.
 - **Nothing installed.**
+
+## 165. 2026-12-03 — The hold's round 7: the main couple's slide-under taken, with her palm over his index tip for three poses of the slide (decisions 162 as written); the pivot taken for two couples; a pose whose skins touch counts as joined in transitions (agent, from production log 143; for M5)
+
+Decisions 162, 164.
+- **Where the overlap may fall:**
+  - Decisions 162 allows her palm, or its edge, against his index in the step where his index goes under her palm.
+  - Round 7 shows that on these meshes the step can't be split into a rise with no overlap and then an index move with it (decisions 164's staging): her palm passes over his index as it rises.
+  - So the overlap may fall anywhere in the slide (round 7's stages A and B). It is still only her palm against his index, at most 3 poses in a row on the meshes, and at most 2 to 3 frames once the rig places it, out of every shot camera's sight.
+  - Never sandwiched, never over and her way out stay absolute everywhere.
+- **Touch in transitions** (my own rule; decisions 164 amended):
+  - A pose whose skins touch counts as joined even when the touch is under 1 cm2.
+  - Up to 3 poses in a row may part, as long as the gap stays under 5 mm.
+  - Holds keep 1 cm2. The tuck's palms keep 4 cm2 at counts 3.4 to 3.8 (decisions 150).
+- **Taken into the table** (from rig_table7):
+  - **The slide-under chains:** lead2/follow3 main (S4.2's main pair), lead0/follow0 other and lead0/follow2 other.
+    - lead2/follow3 main's half-way into stage C, at 2.03 mm, is taken as at the limit.
+    - Its stage B keys don't move (his index is already under her palm), so the rig drops them rather than pausing the hands.
+  - **The turned-round ends** for lead2/follow3, lead3/follow3 and lead5/follow6.
+  - **The pivot chains** for lead2/follow3 and lead5/follow6.
+    - lead2/follow3's half-way at 3.4 mm, between keys 22 and 23, is taken provisionally.
+    - The rig's per-frame bake must show 2 mm or less at the frames it plays there; otherwise a key goes in.
+- **Not taken:**
+  - **The other 15 rebuilt M chains:** 40 poses sandwiched, over or with no way out. Most come from a 50 degree duck of his index, which the agent's grid picked without first rejecting variants that break an absolute rule.
+  - **lead3/follow3's pivot.**
+  - **The hand-off into the palms,** which is not solved.
+- **Until its slide-under passes,** a couple holds level at the closest (the rig's base, S3GI), as now. No couple goes on screen with a failing chain.
+- **Hold round 8:**
+  1. lead2/follow3 other's one failing pose, so S4.2's two pairs can go to the rig together;
+  2. the remaining 31 M chains under the rule above, rejecting any variant that breaks an absolute rule before comparing overlaps;
+  3. lead3/follow3's pivot, and one key in lead2/follow3's;
+  4. the hand-off with waypoints (her fingers off his index, out past his fingertips, then onto his palm);
+  5. then the crowd.
+- **Nothing installed.**

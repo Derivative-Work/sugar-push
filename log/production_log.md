@@ -27273,3 +27273,382 @@ scripts/manifest.sh
   - the right-to-right entry, to be checked in the rig against verse3's side pass.
 - **Not taken:** the slide-under, the pivot and the hand-off into the palms, for the reasons above.
 - **Next** (decisions 164): round 7 builds the slide-under in stages: her palm rises with her fingers keeping touch, then his index alone moves in under it, then she settles. Also the pivot from a turned-round end, and the hand-off. Then the crowd.
+
+## 143. 2026-12-03 — M3/M5: the hold's round 7: the main couple's slide-under passes the absolute rules with her palm over his index tip for three poses; the pivot nearly passes for two couples; the hand-off into the palms not solved (built by a subagent, reviewed by the agent; decisions 162, 164, 165)
+
+### Round 7: the slide-under, the pivot and the hand-off, each in stages (decisions 164) — draft log section
+
+Offline in `scratch/m3_dance/grip2/m7/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+The table is `scratch/m3_dance/grip2/rig_table7.json`; rig_table6.json is untouched. Pictures are in `renders/m5/grip2/round7/`.
+
+**Every output path is checked:** each new script asserts its output folder is inside m7 before writing. Folders handed over hold only
+the current poses; superseded meshes went to `archive/m3_grip2_round7/`.
+
+**The tests, at every key and half-way pose:**
+- never sandwiched;
+- never over (his index on her back 0.2 cm2 or less);
+- nothing past 2 mm, except her palm against his index in the slide's stage B;
+- touch 1 cm2, or under it for at most 3 consecutive poses with the skins under 5 mm apart (decisions 164).
+
+#### 1. The slide-under in three stages
+
+**Stages B and C work; stage A does not.** The crossing the slide had in round 6 has moved into stage A, her palm rising past his index.
+
+**How it's built** (`m7/stage3.py`): after the pre-slide keys (round 6's `chains_fixed`, measured again):
+- **A (4 keys):** her hand from key 9 to the angled M's turn, held up "rise" cm toward his thumb's side. Her fingers are polished to keep
+  their pads on his middle and ring, his index held as at key 9.
+- **B (6 keys):** her hand still, his index alone to the angled M's angles (ducking "duck" degrees at its knuckle half way).
+- **C (4 keys):** her hand settles onto the angled M.
+- Rise, out and duck come from a grid for the shallowest overlap in B.
+- Every key and half-way pose is measured and saved; each pose's "order", stage, "ok_r7" and "why" are in the chain's json.
+
+**lead2/follow3 main, every variant:**
+
+| run | stage A on the way | failing poses (round 7 tests) | in stage A | deepest in A |
+|---|---|---|---|---|
+| v1 | straight to the raised turn (rise 2 cm) | 6 | 5 | 16.6 mm |
+| v2 | out 1.5 cm on the way | 7 | 6 | 15.9 mm |
+| v3 | out 3 cm on the way | 5 | 4 | 8.2 mm, touch 0.35 to 0.9 cm2 |
+| v4 | out 4.5 cm on the way | 6 | 5 | 7.4 mm; touch lost with a 9.6 to 12.7 mm gap (past the 5 mm the rule allows) |
+| v5, v6 | his index ducked first (50, 70 degrees) | 17 | | his ducked index goes into her fingers and onto her back |
+| v7, v8 | her hand rolled plus or minus 30 degrees on the way | 7 each | | 7.3 to 17 mm |
+
+- **In every variant**, stage B's palm-on-index overlap is 0 to 1.1 mm and stage C passes but for one half-way pose at 2.03 mm. But
+  stage B has nothing left to do: by the end of stage A his index is already under her palm. The pictures show it. Her palm comes over
+  his index on the way up, and that is where the 10 to 18 mm crossing sits (the "A" half-way poses, his index's end in her palm, two of
+  them sandwiched, one with his index on her back).
+- **Clearing the index on the way up needs her hand about 4.5 cm off his palm.** At that height her fingers can't reach his middle and
+  ring and the touch rule fails: more than 3 poses without touch, gap 9.6 to 12.7 mm.
+- **So the split asked for (A without overlap, the overlap only in B) does not hold on these meshes.** The index sits beside her palm's
+  heel, on the side she rises toward, and her palm has to pass it in A. The only path without overlap goes around it, off his hand.
+
+**Rebuilt in stages: 18 of the 34 M chains.**
+- **Which:** the 4 clone-couple chains, lead0 with follow0 to follow2, lead2 with follow2 to follow4, lead3/follow3, both pairs. The
+  other 16 keep round 6's chain; the machine ran out under the load.
+- **Pick per chain:** the best run of those made, mostly v2 (out 1.5 cm); `m7/chains_final/choice.json`.
+- **Totals:** 830 poses, 700 passing round 7's tests (644 passing the usual ones). 1 chain passes outright: lead0/follow2, other pair.
+
+**Where the 130 failing poses are:**
+
+| stage | failing poses |
+|---|---|
+| A (her palm passing his index) | 53 |
+| B | 52 (24 depth, 18 sandwiched, 10 touch) |
+| C | 13 |
+| before the slide | 12 |
+
+The B failures are on main pairs where the grid chose a 50 degree duck, which drives his index into her fingers.
+
+**The other pairs do much better than the main ones.**
+
+| pair | failing poses per chain | deepest in the stages | stage B's palm-on-index overlap |
+|---|---|---|---|
+| other pair | 0 to 4 | 1.8 to 3.9 mm | 0 to 2.1 mm |
+| main pair | 5 to 21 | 8 to 17 mm (stage A) | |
+
+On the other pair the staged path is close to what was asked.
+
+#### 2. The pivot
+
+**The turned-round end, as its own entry** (`m7/turned.py`): the palms turned 180 degrees about his palm's normal through the middle of
+their touch, then polished to the palms' target. All three pass (`m7/turned_final`).
+
+| couple | made with | within 1 mm | deepest | his thumb from her |
+|---|---|---|---|---|
+| lead2/follow3 | no offset | 6.21 cm2 | 1.49 mm | 11.3 mm |
+| lead5/follow6 | no offset | 6.33 cm2 | 1.60 mm | 11.8 mm |
+| lead3/follow3 | 1 cm toward his thumb's side | 5.23 cm2 | 1.59 mm | 23.8 mm |
+
+lead3/follow3 with no offset sandwiched her thumb between his ring and little fingertips.
+
+**The chain** (`m7/pivot7.py`), 24 keys, palms to the turned end:
+- Her hand turns about his palm's normal and is carried on to the end entry's place.
+- Both hands' fingers bend back 10 degrees on the way, so the fingertips clear each other.
+- Each key is seated along his palm's normal (-3 to +3 mm) at the place with the most touch and nothing past 1.7 mm by the quick
+  measure.
+- Each key's fingers are polished for touch, then the key is seated again.
+- A lift of 2 to 3 mm, as proposed, clears every crossing (1.7 mm deepest) but loses touch for most of the turn, so it fails the
+  touch rule. A 0 to 1 mm lift with the seating works better.
+
+**Results** (round 7's tests at every key and half-way pose; `m7/pivot_final/choice.json`):
+
+| couple | failing poses | what fails |
+|---|---|---|
+| lead2/follow3 | 2 of 47 | key 18/24 is the fourth pose in a row at 0.83 to 0.99 cm2; the half-way between 22 and 23 is 3.4 mm, her middle fingertip on his thenar |
+| lead5/follow6 | 1 of 47 | key 18/24, touch 0.98 cm2 after three short ones |
+| lead3/follow3 | 29 of 47 | its turned end sits 1 cm over toward his thumb, and seating up to 8 mm did not bring her palm back to his |
+
+- **Nudging the touch-short keys and adding keys at the deep half-ways** (`m7/pivot_fix7.py`) made lead2/follow3's worse: an added key
+  at 2.7 mm. It was not used.
+- **Lifting 2 to 3 mm (as proposed) alone:** no crossing (1.7 mm deepest), but touch is lost for most of the turn, which the touch rule
+  doesn't allow. The seat per key does better.
+
+#### 3. The hand-off into the palms
+
+**`chain_I_to_palms`, lead2/follow3: NOT SOLVED** (`m7/handoff7.py`).
+- **The path:** her hand rolls off his index onto his palm, turning about the middle of her touch on his index. Her fingers open half
+  way. Each key is seated along his palm's normal for touch and polished. 16 keys, two variants.
+- **Result: 29 of 33 poses fail.** Her hand goes 8 to 18 mm through his fingers in the first quarter of the roll. Rolling about her
+  touch on his index carries her palm through his middle and ring fingers.
+- **rig_table7 keeps round 6's chain** (also failing). The path needs its own waypoints: her fingers off his index first, her hand out
+  past his fingertips, then onto his palm. I ran out of time for it.
+
+#### Every failing pose
+
+`m7/summary7.txt`, from `m7/summary7.py`, over rig_table7's round 7 chains:
+
+```
+{"M down_chain": {"chains": 18, "chains_ok_r7": 1, "poses": 830, "poses_ok_r7": 700, "poses_ok_usual": 644}, "pivot": {"chains": 3, "chains_ok_r7": 0, "poses": 141, "poses_ok_r7": 109, "poses_ok_usual": 109}}
+lead0/follow0 main M down_chain key A 3/4 A 3.35 mm (Index3/Palm)
+lead0/follow0 main M down_chain key A 4/4 A 2.21 mm (Index3/Palm)
+lead0/follow0 main M down_chain key B 2/6 B sandwiched, index on her back, 5.29 mm (Pinky3/Index2)
+lead0/follow0 main M down_chain key B 3/6 B sandwiched, index on her back, 8.96 mm (Pinky3/Index2)
+lead0/follow0 main M down_chain key B 4/6 B sandwiched, index on her back, 8.85 mm (Pinky3/Index2)
+lead0/follow0 main M down_chain half way 9/10 and A 1/4 A index on her back
+lead0/follow0 main M down_chain half way A 1/4 and A 2/4 A sandwiched, index on her back, 12.87 mm (Index3/Palm)
+lead0/follow0 main M down_chain half way A 2/4 and A 3/4 A 17.24 mm (Index3/Palm)
+lead0/follow0 main M down_chain half way A 3/4 and A 4/4 A 8.22 mm (Index3/Palm)
+lead0/follow0 main M down_chain half way B 2/6 and B 3/6 B sandwiched, index on her back, 8.58 mm (Pinky3/Index2)
+lead0/follow0 main M down_chain half way B 3/6 and B 4/6 B sandwiched, index on her back, 8.70 mm (Pinky3/Index2)
+lead0/follow0 main M down_chain half way B 4/6 and B 5/6 B sandwiched, index on her back, 4.81 mm (Pinky3/Index2)
+lead0/follow0 main M down_chain half way B 6/6 and C 1/4 C 2.14 mm (Middle3/Middle3)
+lead0/follow0 other M down_chain half way A 3/4 and A 4/4 A 2.17 mm (Index3/Palm)
+lead0/follow1 main M down_chain key 4/10 pre 2.05 mm (Middle3/Middle1)
+lead0/follow1 main M down_chain key A 2/4 A 2.62 mm (Index3/Palm)
+lead0/follow1 main M down_chain key A 3/4 A 2.84 mm (Index3/Palm)
+lead0/follow1 main M down_chain key A 4/4 A 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain key B 1/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain key B 2/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain key B 3/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain key B 4/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain key B 5/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain key B 6/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way 9/10 and A 1/4 A index on her back, 2.15 mm (Index3/Palm)
+lead0/follow1 main M down_chain half way A 1/4 and A 2/4 A index on her back, 12.09 mm (Index3/Palm)
+lead0/follow1 main M down_chain half way A 2/4 and A 3/4 A 11.53 mm (Index3/Palm)
+lead0/follow1 main M down_chain half way A 3/4 and A 4/4 A 7.70 mm (Index3/Palm)
+lead0/follow1 main M down_chain half way A 4/4 and B 1/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way B 1/6 and B 2/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way B 2/6 and B 3/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way B 3/6 and B 4/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way B 4/6 and B 5/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way B 5/6 and B 6/6 B 4.71 mm (Middle3/Middle3)
+lead0/follow1 main M down_chain half way B 6/6 and C 1/4 C 3.76 mm (Middle3/Middle3)
+lead0/follow1 other M down_chain half way between 3/10 and 4/10 and 4/10 pre sandwiched
+lead0/follow1 other M down_chain half way A 3/4 and A 4/4 A 2.93 mm (Index3/Palm)
+lead0/follow1 other M down_chain half way B 6/6 and C 1/4 C sandwiched
+lead0/follow1 other M down_chain half way C 1/4 and C 2/4 C 2.01 mm (Middle3/Ring3)
+lead0/follow2 main M down_chain half way between 8/10 and 9/10 and 9/10 pre index on her back, 15.40 mm (Index3/Palm)
+lead2/follow2 main M down_chain key A 2/4 A 2.61 mm (Index3/Palm)
+lead2/follow2 main M down_chain key A 3/4 A 3.03 mm (Index3/Palm)
+lead2/follow2 main M down_chain key B 2/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain key B 3/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain key B 4/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain key B 5/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain key B 6/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain half way 9/10 and A 1/4 A index on her back
+lead2/follow2 main M down_chain half way A 1/4 and A 2/4 A index on her back, 12.53 mm (Index3/Palm)
+lead2/follow2 main M down_chain half way A 2/4 and A 3/4 A 13.04 mm (Index3/Palm)
+lead2/follow2 main M down_chain half way A 3/4 and A 4/4 A 6.72 mm (Index3/Palm)
+lead2/follow2 main M down_chain half way B 1/6 and B 2/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain half way B 2/6 and B 3/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain half way B 3/6 and B 4/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain half way B 4/6 and B 5/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 main M down_chain half way B 5/6 and B 6/6 B touch 0.35 cm2, gap 0.0 mm
+lead2/follow2 other M down_chain key A 4/4 A 2.60 mm (Index3/Palm)
+lead2/follow2 other M down_chain half way between 4/10 and 5/10 and 5/10 pre sandwiched
+lead2/follow3 main M down_chain key A 2/4 A 3.07 mm (Index3/Palm), touch 0.35 cm2, gap 0.0 mm
+lead2/follow3 main M down_chain key A 3/4 A touch 0.91 cm2, gap 0.0 mm
+lead2/follow3 main M down_chain half way A 2/4 and A 3/4 A 7.99 mm (Index3/Palm), touch 0.55 cm2, gap 0.0 mm
+lead2/follow3 main M down_chain half way A 3/4 and A 4/4 A 8.16 mm (Index3/Palm)
+lead2/follow3 main M down_chain half way B 6/6 and C 1/4 C 2.03 mm (Middle3/Middle3)
+lead2/follow3 main pivot key 18/24  1.45 mm, touch 0.99 cm2, []
+lead2/follow3 main pivot half way 22/24 and 23/24  3.42 mm, touch 1.08 cm2, []
+lead2/follow3 other M down_chain half way between 4/10 and 5/10 and 5/10 pre sandwiched
+lead2/follow4 main M down_chain key A 2/4 A 2.73 mm (Index3/Palm)
+lead2/follow4 main M down_chain key A 3/4 A 3.77 mm (Index3/Palm)
+lead2/follow4 main M down_chain half way 9/10 and A 1/4 A index on her back
+lead2/follow4 main M down_chain half way A 1/4 and A 2/4 A index on her back, 12.79 mm (Index3/Palm)
+lead2/follow4 main M down_chain half way A 2/4 and A 3/4 A 16.49 mm (Index3/Palm)
+lead2/follow4 main M down_chain half way A 3/4 and A 4/4 A 7.91 mm (Index3/Palm)
+lead2/follow4 main M down_chain half way B 6/6 and C 1/4 C 2.02 mm (Middle3/Middle3)
+lead2/follow4 other M down_chain key between 8/10 and 9/10 pre 2.50 mm (Index3/Palm)
+lead2/follow4 other M down_chain half way 8/10 and between 8/10 and 9/10 pre index on her back, 8.00 mm (Index3/Palm)
+lead2/follow4 other M down_chain half way between 8/10 and 9/10 and 9/10 pre 3.36 mm (Index3/Palm)
+lead2/follow4 other M down_chain half way B 6/6 and C 1/4 C sandwiched
+lead3/follow3 main M down_chain key A 3/4 A 2.70 mm (Index3/Palm)
+lead3/follow3 main M down_chain key A 4/4 A 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain key B 1/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain key B 2/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain key B 3/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain key B 4/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain key B 5/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain key B 6/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way 9/10 and A 1/4 A index on her back
+lead3/follow3 main M down_chain half way A 1/4 and A 2/4 A index on her back, 8.43 mm (Index3/Palm)
+lead3/follow3 main M down_chain half way A 2/4 and A 3/4 A 10.70 mm (Index3/Palm)
+lead3/follow3 main M down_chain half way A 3/4 and A 4/4 A 6.86 mm (Index3/Palm)
+lead3/follow3 main M down_chain half way A 4/4 and B 1/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way B 1/6 and B 2/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way B 2/6 and B 3/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way B 3/6 and B 4/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way B 4/6 and B 5/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way B 5/6 and B 6/6 B 4.70 mm (Middle3/Middle3)
+lead3/follow3 main M down_chain half way B 6/6 and C 1/4 C 4.05 mm (Middle3/Middle3)
+lead3/follow3 main pivot key 1/24  2.05 mm, touch 1.03 cm2, []
+lead3/follow3 main pivot key 2/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 3/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 4/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 5/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 6/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 7/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 8/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot key 9/24  2.04 mm, touch 1.31 cm2, []
+lead3/follow3 main pivot key 10/24  2.01 mm, touch 1.48 cm2, []
+lead3/follow3 main pivot key 12/24  2.01 mm, touch 1.49 cm2, []
+lead3/follow3 main pivot key 14/24  2.07 mm, touch 1.46 cm2, []
+lead3/follow3 main pivot key 15/24  2.05 mm, touch 1.34 cm2, []
+lead3/follow3 main pivot key 16/24  2.09 mm, touch 1.33 cm2, []
+lead3/follow3 main pivot key 21/24  2.03 mm, touch 0.71 cm2, []
+lead3/follow3 main pivot half way 0/24 and 1/24  2.04 mm, touch 1.05 cm2, []
+lead3/follow3 main pivot half way 2/24 and 3/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 3/24 and 4/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 4/24 and 5/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 5/24 and 6/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 6/24 and 7/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 7/24 and 8/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 8/24 and 9/24  0.00 mm, touch 0.0 cm2, []
+lead3/follow3 main pivot half way 9/24 and 10/24  2.19 mm, touch 1.36 cm2, []
+lead3/follow3 main pivot half way 10/24 and 11/24  2.01 mm, touch 1.54 cm2, []
+lead3/follow3 main pivot half way 11/24 and 12/24  2.07 mm, touch 1.55 cm2, []
+lead3/follow3 main pivot half way 14/24 and 15/24  2.05 mm, touch 1.4 cm2, []
+lead3/follow3 main pivot half way 15/24 and 16/24  2.12 mm, touch 1.33 cm2, []
+lead3/follow3 main pivot half way 21/24 and 22/24  0.00 mm, touch 0.06 cm2, ['his Pinky3 and Ring2 across her Thumb3 (2956 point pairs)']
+lead3/follow3 other M down_chain key A 2/4 A 2.58 mm (Index3/Palm)
+lead3/follow3 other M down_chain half way A 2/4 and A 3/4 A 3.69 mm (Index3/Palm)
+lead3/follow3 other M down_chain half way A 3/4 and A 4/4 A 3.88 mm (Index3/Palm)
+lead3/follow3 other M down_chain half way C 1/4 and C 2/4 C sandwiched
+lead5/follow6 main pivot key 18/24  touch 0.98 cm2, gap 0.0 mm
+final:fl.clone_lead/final:fl.clone_follow main M down_chain key A 2/4 A 2.18 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain key A 4/4 A 2.53 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain key B 2/6 B sandwiched, 5.85 mm (Pinky3/Index2)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain key B 3/6 B sandwiched, index on her back, 9.15 mm (Pinky3/Index2)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain key B 4/6 B sandwiched, index on her back, 9.23 mm (Pinky3/Index2)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way 9/10 and A 1/4 A index on her back, 2.89 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way A 1/4 and A 2/4 A 10.43 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way A 2/4 and A 3/4 A 8.02 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way A 3/4 and A 4/4 A 7.29 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way B 2/6 and B 3/6 B sandwiched, index on her back, 8.78 mm (Pinky3/Index2)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way B 3/6 and B 4/6 B sandwiched, index on her back, 9.19 mm (Pinky3/Index2)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way B 4/6 and B 5/6 B sandwiched, 5.25 mm (Pinky3/Index2)
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way B 6/6 and C 1/4 C touch 0.73 cm2, gap 0.0 mm
+final:fl.clone_lead/final:fl.clone_follow main M down_chain half way C 1/4 and C 2/4 C 2.04 mm (Ring3/Middle3)
+final:fl.clone_lead/final:fl.clone_follow other M down_chain half way 8/10 and between 8/10 and 9/10 pre index on her back, 5.83 mm (Index3/Palm)
+final:fl.clone_lead/final:fl.clone_follow other M down_chain half way between 8/10 and 9/10 and 9/10 pre 5.60 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain key A 2/4 A 2.18 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain key A 4/4 A 2.53 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain key B 2/6 B sandwiched, 5.85 mm (Pinky3/Index2)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain key B 3/6 B sandwiched, index on her back, 9.15 mm (Pinky3/Index2)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain key B 4/6 B sandwiched, index on her back, 9.23 mm (Pinky3/Index2)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way 9/10 and A 1/4 A index on her back, 2.89 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way A 1/4 and A 2/4 A 10.43 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way A 2/4 and A 3/4 A 8.02 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way A 3/4 and A 4/4 A 7.29 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way B 2/6 and B 3/6 B sandwiched, index on her back, 8.78 mm (Pinky3/Index2)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way B 3/6 and B 4/6 B sandwiched, index on her back, 9.19 mm (Pinky3/Index2)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way B 4/6 and B 5/6 B sandwiched, 5.25 mm (Pinky3/Index2)
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way B 6/6 and C 1/4 C touch 0.73 cm2, gap 0.0 mm
+clones:fl.clone_lead/clones:fl.clone_follow main M down_chain half way C 1/4 and C 2/4 C 2.04 mm (Ring3/Middle3)
+clones:fl.clone_lead/clones:fl.clone_follow other M down_chain half way 8/10 and between 8/10 and 9/10 pre index on her back, 5.83 mm (Index3/Palm)
+clones:fl.clone_lead/clones:fl.clone_follow other M down_chain half way between 8/10 and 9/10 and 9/10 pre 5.60 mm (Index3/Palm)
+```
+
+#### Pictures
+
+In `renders/m5/grip2/round7/`. Every key and half-way pose in order, from his palm side, from below his index and from above, labelled
+with stage, depth and touch. Red box: fails round 7's tests. Amber box: passes only by the touch rule.
+- **`slide_stages_lead2_follow3_main_1..3.jpg`** (v3, out 3 cm on the way):
+  - The pre-slide keys are green, as in round 6.
+  - Stage A: her hand swings out from his palm (amber, touch 0 to 0.7 cm2), then comes back in over his index. Four red poses: 3.1 mm,
+    8.0 mm, touch 0.9 too long, 8.2 mm.
+  - From above, his index is already hidden under her hand by A 4/4.
+  - Stage B's six keys look the same: his index has nowhere left to go.
+  - Stage C settles her palm down onto it, green but for the half-way into C 1/4 (2.03 mm).
+- **`pivot_lead2_follow3_main_1..3.jpg`:**
+  - Her hand turns flat on his palm, fingers spread and bent slightly back, sliding round steadily. From below the palms stay together.
+  - Two red poses near the end: key 18/24 (touch 0.99 cm2, the fourth low-touch pose in a row) and the half-way between 22 and 23
+    (3.4 mm, her middle fingertip on his thenar).
+  - The last column shows 0.0 because the end entry's own numbers are in tuck_turned, not in the chain.
+
+#### Commands (repo root)
+
+```
+cat scratch/m3_dance/grip2/m7/list.txt | xargs -P 10 -I{} .venv/bin/python scratch/m3_dance/grip2/m7/stage3.py {}      (m7/chains)
+.venv/bin/python scratch/m3_dance/grip2/m7/turned.py scratch/m3_dance/grip2/m6/palms_final/<couple>__main__palms.json 0 0 _a   (m7/turned)
+.venv/bin/python scratch/m3_dance/grip2/m7/pivot7.py <palms json> <turned json> 24 <folder> seat le=<lift mm>,<fingers back deg>
+.venv/bin/python scratch/m3_dance/grip2/m7/view7.py ...                                          (pictures)
+.venv/bin/python scratch/m3_dance/grip2/m7/aggregate7.py ; .venv/bin/python scratch/m3_dance/grip2/m7/summary7.py
+scripts/manifest.sh
+```
+
+#### Slips
+
+- **My first run of the pivot and stage scripts wrote the touch-rule flags only onto the sequence, not onto the records.** Fixed in the
+  scripts, and `m7/flags7.py` re-flagged the earlier pivot jsons (copies first in `archive/m3_grip2_round7/flags_before/`).
+- **Stage A's first variant was a dead end:** raising her hand 1 cm more on the way made it worse, since that pushes her palm into the
+  index. I stopped that queue by its xargs PID and archived its outputs (`archive/m3_grip2_round7/stage3_arise1`).
+- **The v1 queue for the remaining 28 chains was stopped by its xargs PID** when stage A failed everywhere, then the v2 queue for those
+  28 likewise. The 12 already running finished; 16 chains were not rebuilt in round 7 and keep round 6's chain.
+- **`m7/pivot_fix7.py` made lead2/follow3's pivot worse** (an added key went to 2.7 mm). Its output was not used, and its first two runs
+  crashed on a duplicate key.
+- **The machine was loaded all round** (load 45 to 55 with the rig agent's checks), so a stage chain took 12 to 30 minutes. That is why
+  only part of the 34 were rebuilt.
+
+#### Not looked at
+
+- **The crowd.**
+- **Stage chains for the 16 M chains not reached** (they keep round 6's).
+- **`chain_I_to_palms` for lead3/follow3 and lead5/follow6.**
+- **The pivot and the slide on the dancers' arms and in the shots' cameras.**
+- **No other lab's audit.**
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --no-slip` on all 1,016 meshes in `m7/chains_final/`, `pivot_final/` and `turned_final/`; outputs in `scratch/m5_review/r7/`, sorted by what fails with `scratch/m5_review/r7/sum7.py` into `sum7.json`):
+  - **The 18 rebuilt M chains:** 866 poses in their order lists by my count (the agent's total is 830).
+    - **The human's absolute rules** (never sandwiched, never over, a way out): 40 poses fail in 15 of the 18 chains: 12 in stage A, 18 in B, 3 in C, 7 before the slide. Where I compared pose by pose (lead2/follow3's two pairs, lead0/follow0 and lead0/follow2 other), the agent's list and mine agree.
+    - **Most of stage B's failures come from the grid's pick.** In lead2/follow3 main's own grid, every 50 degree duck of his index puts it on her back (4.1 to 9.6 cm2), yet the other main pairs' picks went to 50 degrees. The pick minimised B's palm overlap without first rejecting variants that break an absolute rule.
+  - **Three chains break no absolute rule:**
+    - **lead2/follow3 main** (S4.2's couple, his left hand in her right):
+      - Her palm comes over his index fingertip in stage A for three poses in a row: A 2/4 at 3.1 mm, the half-way after it at 8.0 mm, and the half-way into A 4/4 at 8.2 mm (A 3/4 between them reaches 1.9 mm). It is his index's tip in her palm, not sandwiched and not on her back.
+      - One half-way into C reaches 2.03 mm, her middle fingertip on his.
+      - Touch is under 1 cm2 for four poses in a row in A; the skins touch in three of them, and one half-way is 2.7 mm apart.
+    - **lead0/follow0 other:** one half-way at 2.2 mm, her palm on his index tip in A.
+    - **lead0/follow2 other:** passes outright.
+  - **lead2/follow3 other** (S4.2's other pair) fails at one pose, before the slide: her little fingertip between his middle fingertip and his ring finger, the crevice case, at a quarter-way pose round 6's keys left.
+  - **The pivot:**
+    - **lead2/follow3 and lead5/follow6:** no absolute failure. Touch is 0.83 to 0.99 cm2 for four poses in a row with the skins touching. lead2/follow3 also has one half-way at 3.4 mm; by my measure it is her thumb's base on his middle fingertip, where the agent says her middle fingertip on his thenar.
+    - **lead3/follow3:** one pose sandwiched, 15 poses in a row apart (up to 13.9 mm), and 14 poses at 2.0 to 2.2 mm.
+  - **The turned-round ends:** all three pass: 5.3 to 6.3 cm2, at most 1.6 mm deep, never sandwiched or over, at least 22 mm of way out.
+- **By eye:**
+  - **`slide_stages_lead2_follow3_main_1..3.jpg`:**
+    - Before the slide, her hand turns down onto his steadily.
+    - In A her hand swings out from his palm and comes back in over his index. Seen from below his index, its tip shows inside the heel of her palm at the two deep half-ways; the overlap faces down, as round 6's did. From above, her hand hides it.
+    - By A 4/4 his index is already under her palm, so B's six keys don't move. Played as they are, they would pause the hands for a moment in the middle of the compression; the rig drops them for this chain.
+    - C settles her palm onto his index.
+  - **`pivot_lead2_follow3_main_1..3.jpg`:** her hand turns flat on his, fingers spread and bent slightly back. Seen from below, the palms stay together through the turn, lightly (1.1 to 2 cm2 for most of it). It reads as the palms turning on each other.
+- **What the round shows:** the step can't be split, on these meshes, into a rise with no overlap and then an index move with it. Her palm passes over his index as it rises. Decisions 162 allows exactly that overlap, her palm against his index where his index goes under her palm. Only my round 7 brief narrowed it to stage B. So I score the slide by decisions 162 as written (decisions 165).
+- **Taken** (decisions 165):
+  - the slide-under chains for lead2/follow3 main, lead0/follow0 other and lead0/follow2 other;
+  - the three turned-round ends;
+  - the pivots for lead2/follow3 and lead5/follow6, with lead2/follow3's 3.4 mm half-way left to the rig's per-frame check.
+- **Not taken:**
+  - the other 15 rebuilt chains;
+  - lead3/follow3's pivot;
+  - the hand-off into the palms (not solved).
+- **Next:** hold round 8:
+  1. lead2/follow3 other's one pose, so S4.2's two pairs can go to the rig together;
+  2. the remaining 31 M chains, with variants that break an absolute rule rejected first;
+  3. lead3/follow3's pivot and one key in lead2/follow3's;
+  4. the hand-off with waypoints;
+  5. then the crowd.

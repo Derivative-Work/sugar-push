@@ -1,0 +1,26 @@
+G clones-fl.clone_lead__clones-fl.clone_follow__main__M__down rise 1.5 out 0.3 duck 50.0 [{'rise_cm': 1.5, 'out_cm': 0.3, 'duck_deg': 50.0, 'palm_overlap_mm': 0.0, 'other_mm': 9.1, 'index_on_back_cm2': 6.96, 'poses_past_2mm': 0, 'min_gap_mm': 0.0}] 51 s
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down start pre ok 9.66 0.0 1.83 ['Middle3', 'Middle1'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 1/10 pre ok 7.83 0.0 1.71 ['Middle3', 'Middle1'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 2/10 pre ok 3.87 0.0 1.56 ['Ring3', 'Ring3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 3/10 pre ok 3.74 0.0 1.66 ['Middle3', 'Middle1'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 4/10 pre ok 3.09 0.0 1.83 ['Middle3', 'Ring2'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 5/10 pre ok 4.33 0.0 1.74 ['Middle3', 'Middle1'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 6/10 pre ok 3.99 0.0 1.58 ['Ring3', 'Ring3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 7/10 pre ok 2.34 0.0 1.46 ['Ring3', 'Ring3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 8/10 pre ok 2.74 0.0 1.74 ['Middle3', 'Ring2'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down 9/10 pre ok 2.36 0.0 1.39 ['Middle3', 'Ring2'] [] 0.16
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down A 1/4 A ok 1.27 0.0 1.46 ['Pinky3', 'Middle2'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down A 2/4 A - 2.82 0.0 4.35 ['Index3', 'Palm'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down A 3/4 A ok 1.78 0.0 1.77 ['Index3', 'Palm'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down A 4/4 A - 1.51 0.0 2.53 ['Index3', 'Palm'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down B 1/6 B - 0.22 0.0 0.19 ['Middle3', 'Middle3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down B 2/6 B - 4.51 0.0 5.85 ['Pinky3', 'Index2'] ['his Index3 and Middle3 across her Ring3 (24 point pairs)'] 0.09
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down B 3/6 B - 12.69 0.0 9.15 ['Pinky3', 'Index2'] ['his Index3 and Middle3 across her Ring3 (1220 point pairs)'] 3.62
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down B 4/6 B - 10.85 0.0 9.23 ['Pinky3', 'Index2'] ['his Index3 and Middle3 across her Ring3 (848 point pairs)'] 2.31
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down B 5/6 B - 0.85 0.0 0.85 ['Index2', 'Pinky3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down B 6/6 B - 0.22 0.0 0.19 ['Middle3', 'Middle3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down C 1/4 C ok 1.58 0.0 1.56 ['Middle3', 'Middle3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down C 2/4 C ok 2.55 0.0 1.87 ['Ring3', 'Middle3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down C 3/4 C ok 3.49 0.0 1.42 ['Ring3', 'Middle3'] [] 0.0
+P clones-fl.clone_lead__clones-fl.clone_follow__main__M__down end C ok 9.33 0.0 1.58 ['Ring3', 'Middle3'] [] 0.0
+T clones-fl.clone_lead__clones-fl.clone_follow__main__M__down FAIL failing 14 [('half', '9/10 and A 1/4', 'A', 'sandwiched, index on her back, 6.29 mm (Index3/Palm)'), ('half', 'A 1/4 and A 2/4', 'A', '17.39 mm (Index3/Palm)'), ('key', 'A 2/4', 'A', '4.35 mm (Index3/Palm)'), ('half', 'A 2/4 and A 3/4', 'A', '10.90 mm (Index3/Palm)'), ('half', 'A 3/4 and A 4/4', 'A', '4.39 mm (Index3/Palm)'), ('key', 'A 4/4', 'A', '2.53 mm (Index3/Palm)')] B overlap 0.0 528 s
