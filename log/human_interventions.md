@@ -748,3 +748,9 @@ Append-only. Every human action: when, what, and why.
   - His index never goes over her hand (across the back of her hand or her fingers).
   - Some couples dancing I throughout, for variety (human interventions 54), still stands.
 - **Done by the agent:** decisions 154. The rig build waits for the human's go.
+
+## 56. 2026-12-03 — The follow's hand is never sandwiched by the lead's
+
+- **Note** (verbatim): "(i.e. the follow's hand should never be sandwiched by the lead)"
+- **Read as:** the reason for human interventions 55, and the general rule: no part of her hand is ever held between two parts of his from opposite sides (his index over and his middle under, his thumb over and his fingers under, or any other pair). She can always lift her hand out.
+- **Done by the agent:** decisions 154 widened from "his index never over" to this.
