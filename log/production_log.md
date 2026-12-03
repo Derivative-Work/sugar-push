@@ -26229,3 +26229,312 @@ $D/pics3P.sh S3P 4127:4145 ; OUTD=renders/m5/hold_stage3e/ .venv/bin/python $D/g
   - the rig agent: item G, the tuck's palms (stage 3f, on S3L);
   - the hold agent (round 5): the level-to-angled keys, the failing entries, keys from I to the upright palms, then the crowd;
   - then S4.2 with the angle along the keys, and S3.2 through the tuck, to the human.
+
+## 140. 2026-12-03 — M3/M5: the hold's round 5: level to angled passes for I and fails for M at the step where his index goes under her palm; the failing angled entries mostly fixed (70 of 84 pass); the tuck's palms not done; the human chose the slide-under (built by a subagent, reviewed by the agent; human interventions 58, decisions 160, 162)
+
+### Round 5: keys from the level hold to the angled one, and the failing angled entries; the crowd not reached (decisions 160) — draft log section
+
+Offline in `scratch/m3_dance/grip2/m5/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+The table is `scratch/m3_dance/grip2/rig_table5.json`; rig_table4.json is untouched. Pictures are in `renders/m5/grip2/round5/`.
+
+#### Level to angled: down_chain
+
+**The level-to-angled chains pass for I and fail for M, at one step.**
+
+**How each chain is built** (`m5/chain6.py`, "held"): ten steps from round 3's level compression (rig_table3) to the angled entry
+(m5/final_down).
+- Each key starts on the straight blend of the two entries, plus half the last key's offset, and is polished with her hand and her turn
+  held to the path, the fingers free.
+- Every key, and the pose half way between every two neighbouring keys, is checked with the switch's tests and saved as npz: keys as
+  `m5/chains/<name>__k<i>.npz`, half-way poses as `<name>__h<i>.npz` (`h1` is between the start and key 1).
+
+**Totals over all 52 chains** (34 M: every M pairing and pair, class and clone couples; 18 I: lead1, lead5, D's fl.lead1/fl.follow3,
+and lead6 with follow1 and follow6 on the other pair, which are I at the level):
+
+| | M chains | I chains | all |
+|---|---|---|---|
+| chains passing everything | 0 of 34 | 14 of 18 | 14 of 52 |
+| keys passing | | | 443 of 468 |
+| half-way poses passing | | | 452 of 520 |
+
+**Where they fail:**
+- **The M chains: all 34 at the last step**, the half-way pose between key 9 and the angled entry, 5.5 to 18.4 mm through (one,
+  lead0/follow2 main, one step earlier at 14.9 mm). Apart from that, there are scattered keys or half-way poses at 2.0 to 2.5 mm deep,
+  a few one-point crevice sandwiches, and the clone couples' other pair at 8.7 mm one step before the end.
+- **The 4 failing I chains fail by a hair:**
+  - final: fl.lead1/fl.follow3 main and lead1/follow3 main: one sandwiched half-way pose next to the level end;
+  - lead5/follow6 other: one sandwiched half-way pose, 3/10 to 4/10;
+  - lead1/follow2 main: one key at 2.05 mm.
+
+The full list follows. It is also in `m5/chains/summary.txt` (`m5/summary5.py`).
+
+```
+clones-fl.clone_lead__clones-fl.clone_follow__main__M__down half way 9/10 and end 17.82 mm deep
+clones-fl.clone_lead__clones-fl.clone_follow__other__M__down key 7/10 2.10 mm deep
+clones-fl.clone_lead__clones-fl.clone_follow__other__M__down half way 6/10 and 7/10 sandwiched, 2.08 mm deep
+clones-fl.clone_lead__clones-fl.clone_follow__other__M__down half way 7/10 and 8/10 2.06 mm deep
+clones-fl.clone_lead__clones-fl.clone_follow__other__M__down half way 8/10 and 9/10 8.72 mm deep
+clones-fl.clone_lead__clones-fl.clone_follow__other__M__down half way 9/10 and end 4.12 mm deep
+final-fl.clone_lead__final-fl.clone_follow__main__M__down half way 9/10 and end 17.82 mm deep
+final-fl.clone_lead__final-fl.clone_follow__other__M__down key 7/10 2.10 mm deep
+final-fl.clone_lead__final-fl.clone_follow__other__M__down half way 6/10 and 7/10 sandwiched, 2.08 mm deep
+final-fl.clone_lead__final-fl.clone_follow__other__M__down half way 7/10 and 8/10 2.06 mm deep
+final-fl.clone_lead__final-fl.clone_follow__other__M__down half way 8/10 and 9/10 8.72 mm deep
+final-fl.clone_lead__final-fl.clone_follow__other__M__down half way 9/10 and end 4.12 mm deep
+final-fl.lead1__final-fl.follow3__main__I__down half way start and 1/10 sandwiched
+lead0__follow0__main__M__down key 9/10 touch 0.95 cm2
+lead0__follow0__main__M__down half way 9/10 and end 15.49 mm deep, index on back 0.78 cm2
+lead0__follow0__other__M__down key 1/10 2.05 mm deep
+lead0__follow0__other__M__down key 3/10 2.02 mm deep
+lead0__follow0__other__M__down key 6/10 2.46 mm deep
+lead0__follow0__other__M__down half way 5/10 and 6/10 2.10 mm deep
+lead0__follow0__other__M__down half way 6/10 and 7/10 2.21 mm deep
+lead0__follow0__other__M__down half way 9/10 and end 16.35 mm deep
+lead0__follow1__main__M__down key 4/10 2.31 mm deep
+lead0__follow1__main__M__down half way 9/10 and end 16.00 mm deep, index on back 0.26 cm2
+lead0__follow1__other__M__down half way 3/10 and 4/10 sandwiched
+lead0__follow1__other__M__down half way 9/10 and end 17.16 mm deep
+lead0__follow2__main__M__down key 6/10 2.07 mm deep
+lead0__follow2__main__M__down key 9/10 7.72 mm deep
+lead0__follow2__main__M__down half way 5/10 and 6/10 2.23 mm deep
+lead0__follow2__main__M__down half way 8/10 and 9/10 14.93 mm deep, index on back 3.45 cm2
+lead0__follow2__main__M__down half way 9/10 and end 3.96 mm deep
+lead0__follow2__other__M__down key 6/10 2.11 mm deep
+lead0__follow2__other__M__down half way 6/10 and 7/10 2.03 mm deep
+lead0__follow2__other__M__down half way 9/10 and end 16.17 mm deep
+lead1__follow2__main__I__down key 1/10 2.05 mm deep
+lead1__follow3__main__I__down half way start and 1/10 sandwiched
+lead2__follow2__main__M__down key 4/10 2.35 mm deep
+lead2__follow2__main__M__down half way 9/10 and end 15.75 mm deep, index on back 0.49 cm2
+lead2__follow2__other__M__down key 3/10 2.05 mm deep
+lead2__follow2__other__M__down key 7/10 2.08 mm deep
+lead2__follow2__other__M__down half way 4/10 and 5/10 sandwiched
+lead2__follow2__other__M__down half way 5/10 and 6/10 sandwiched
+lead2__follow2__other__M__down half way 6/10 and 7/10 2.06 mm deep
+lead2__follow2__other__M__down half way 7/10 and 8/10 2.07 mm deep
+lead2__follow2__other__M__down half way 9/10 and end 17.43 mm deep
+lead2__follow3__main__M__down key 3/10 2.03 mm deep
+lead2__follow3__main__M__down half way 9/10 and end 15.54 mm deep, index on back 0.54 cm2
+lead2__follow3__other__M__down key 6/10 2.20 mm deep
+lead2__follow3__other__M__down half way 4/10 and 5/10 sandwiched
+lead2__follow3__other__M__down half way 6/10 and 7/10 2.06 mm deep
+lead2__follow3__other__M__down half way 9/10 and end 16.15 mm deep
+lead2__follow4__main__M__down half way 9/10 and end sandwiched, 15.47 mm deep, index on back 0.57 cm2
+lead2__follow4__other__M__down key 9/10 4.63 mm deep
+lead2__follow4__other__M__down half way start and 1/10 sandwiched
+lead2__follow4__other__M__down half way 8/10 and 9/10 12.50 mm deep, index on back 0.36 cm2
+lead2__follow4__other__M__down half way 9/10 and end 7.81 mm deep
+lead3__follow3__main__M__down half way 9/10 and end 15.22 mm deep, index on back 0.28 cm2
+lead3__follow3__other__M__down half way 9/10 and end 18.13 mm deep
+lead3__follow4__main__M__down key 5/10 2.04 mm deep
+lead3__follow4__main__M__down half way 9/10 and end 15.29 mm deep, index on back 0.48 cm2
+lead3__follow4__other__M__down half way 4/10 and 5/10 sandwiched
+lead3__follow4__other__M__down half way 9/10 and end 18.43 mm deep, index on back 0.26 cm2
+lead3__follow5__main__M__down half way 9/10 and end 14.72 mm deep, index on back 0.61 cm2
+lead3__follow5__other__M__down half way 9/10 and end 18.00 mm deep
+lead4__follow4__main__M__down half way 9/10 and end 15.14 mm deep, index on back 0.38 cm2
+lead4__follow4__other__M__down key 6/10 2.35 mm deep
+lead4__follow4__other__M__down half way 5/10 and 6/10 2.05 mm deep
+lead4__follow4__other__M__down half way 6/10 and 7/10 2.10 mm deep
+lead4__follow4__other__M__down half way 9/10 and end sandwiched, 18.36 mm deep
+lead4__follow5__main__M__down key 5/10 2.17 mm deep
+lead4__follow5__main__M__down key 9/10 touch 0.97 cm2
+lead4__follow5__main__M__down half way 4/10 and 5/10 2.11 mm deep
+lead4__follow5__main__M__down half way 9/10 and end 14.87 mm deep, index on back 0.41 cm2
+lead4__follow5__other__M__down key 8/10 2.01 mm deep
+lead4__follow5__other__M__down half way 7/10 and 8/10 2.03 mm deep
+lead4__follow5__other__M__down half way 8/10 and 9/10 8.35 mm deep
+lead4__follow5__other__M__down half way 9/10 and end sandwiched, 3.64 mm deep
+lead4__follow6__main__M__down half way 9/10 and end 14.88 mm deep, index on back 0.27 cm2
+lead4__follow6__other__M__down key 9/10 2.41 mm deep
+lead4__follow6__other__M__down half way 6/10 and 7/10 2.03 mm deep
+lead4__follow6__other__M__down half way 8/10 and 9/10 8.32 mm deep
+lead4__follow6__other__M__down half way 9/10 and end 4.34 mm deep
+lead5__follow6__other__I__down half way 3/10 and 4/10 sandwiched
+lead6__follow0__main__M__down half way 9/10 and end 15.65 mm deep, index on back 0.27 cm2
+lead6__follow0__other__M__down half way 9/10 and end 16.77 mm deep
+lead6__follow1__main__M__down key 9/10 touch 0.77 cm2
+lead6__follow1__main__M__down half way 8/10 and 9/10 touch 0.58 cm2
+lead6__follow1__main__M__down half way 9/10 and end 15.08 mm deep
+lead6__follow1__other__M__down half way 8/10 and 9/10 5.48 mm deep
+lead6__follow1__other__M__down half way 9/10 and end 3.68 mm deep
+lead6__follow6__main__M__down key 9/10 touch 0.2 cm2
+lead6__follow6__main__M__down half way 8/10 and 9/10 touch 0.76 cm2
+lead6__follow6__main__M__down half way 9/10 and end 14.39 mm deep, index on back 0.4 cm2
+lead6__follow6__other__M__down half way 9/10 and end 17.14 mm deep
+```
+
+**Why M fails.**
+- In level M, his index lies beside her hand, level with her little-finger edge. In angled M, it lies under her palm.
+- To get from one to the other, her palm has to come over his index, while her fingers stay on his middle finger.
+- Every M chain runs clean (the odd key or half-way pose 2.0 to 2.5 mm deep) until the last step. There, her hand can't reach the angled
+  turn without going through his index, so the polish holds it back, and the half-way pose to the angled entry is 15 to 18 mm through.
+
+**What I tried, on lead2/follow3 and lead0/follow1** (all archived with logs):
+- her hand loose;
+- held to the path;
+- his index ducking straight out of her way;
+- her hand lifted 1 or 2 cm on the way;
+- her hand up and over his index at 2, 3 and 3.5 cm;
+- the angled M re-made with his index straight under her palm (so it never has to curl back under her).
+
+Every one either keeps the 15 to 18 mm crossing, moves it to the middle, or loses touch. Going over his index needs her hand about
+3.5 cm up, and at that height touch falls under 1 cm2.
+
+**The I chains** (her fingers on his index at both ends) turn her hand about 27 degrees with nothing in the way. They pass or fail
+only by hundredths of a millimetre.
+
+**What it needs, as I see it:** an answer from the human.
+- Either her hand may leave his for a moment as the partners close (the over path, without the 1 cm2 rule for 2 or 3 keys);
+- or the hold closes in from I, where it is already I at the level: level I to angled I passes, and round 4's switch takes it on to M
+  at the angle. For M pairings that would need a switch at the level, which round 3 did not solve.
+
+#### The failing entries
+
+Each failing round 4 entry was polished again with other settings (`m4/batch4.py`, into `m5/fix_*`):
+- **Angled M:** her hand 0.4, 0.6, 1.0 or 1.2 cm below the angled I instead of round 4's 0.8.
+- **Angled I:** her line at -25, -28, -33 or -36 instead of -30.
+
+`m5/select5.py` took the best for each entry: one that passes every check, the most contact; otherwise only if it beats round 4. Choices
+are in `m5/final_down/choice.json`; entries that already passed in round 4 are unchanged.
+
+**18 entries changed; 70 of the 84 angled entries now pass (round 4: 58).**
+
+| entry | round 4 | round 5 | made with |
+|---|---|---|---|
+| lead5/follow0 main, I | 9.03 cm2, tips in cup | 10.19, passes | line -28 |
+| lead5/follow0 other, I | 10.14, tips in cup | 10.77, passes | line -25 |
+| lead5/follow6 main, I | 9.81, tips in cup | 11.49, passes | line -28 |
+| lead5/follow5 main, I | 8.81, tips in cup | 9.65, **still tips in cup** | line -33 |
+| lead4/follow4 main, M | 5.39 (its I fails) | 7.14, short of contact only | drop 1.0 |
+| lead3/follow4 main, M | 4.95 (I in place) | 8.69, passes: M again | drop 1.0 |
+| clones: fl.lead1/fl.follow3 other, I | 9.99, tips in cup | 8.91, passes | line -25 |
+| final: clone couple other, M | 6.95 | 10.15, passes | drop 1.2 |
+| clones: clone couple other, M | 6.95 | 10.15, passes | drop 1.2 |
+| lead0/follow2 main, M | 7.76 | 8.03, passes | drop 0.6 |
+| lead2/follow3 main, M | 7.28 | 8.52, passes | drop 0.4 |
+| lead2/follow4 main, M | 6.75 | 8.44, passes | drop 0.4 |
+| lead3/follow5 main, M | 6.91 | 8.25, passes | drop 1.0 |
+| lead6/follow1 other, M | 7.2 | 9.16, passes | drop 1.0 |
+| lead4/follow5 main, M | 7.01 | 7.09, short | drop 1.2 |
+| lead4/follow6 main, M | 5.88 | 7.10, short | drop 1.2 |
+| lead6/follow0 main, M | 6.8 | 7.22, short | drop 0.6 |
+| lead6/follow1 main, M | 7.09 | 7.18, short | drop 1.0 |
+
+**Still failing (14):**
+- **lead6/follow6 main, M:** 6.78 cm2, no re-polish better.
+- **Angled I ends of M pairings** (round 3's checks; the switch's four pass):
+  - "fingers": lead0/follow0 main, lead4/follow4 other, lead6/follow0 main.
+  - "tips in cup": lead3/follow5 main, lead4/follow4 main, lead4/follow5 main, lead4/follow6 main.
+- **lead5/follow5 main, I:** tips in cup.
+- **Short of contact only:** lead4 with follow4, follow5 and follow6, lead6/follow0 and lead6/follow1 main. Every hard check passes;
+  the contact is 7.1 to 7.2 cm2.
+
+**The switch was run again** (`m4/transit5.py`, into `m5/switch/`) for the 13 M entries that changed. **33 of the 34 switches pass.** lead2/follow4 and lead0/follow2 main needed 16 keys, and lead6/follow1 other one added key.
+**lead3/follow5 main fails at one half-way pose, 1 to 2 point pairs** (her ring fingertip in the crevice of his middle finger). Two
+added keys and a 16-key chain did not clear it. Its chain in the table is the 10-key one with its added key.
+
+#### The tuck's upright palms (added during the round): NOT DONE
+
+Tried only on lead2/follow3's main pair (`m5/palms.py`).
+- **The setup.** Her hand turned so her palm faces his and her fingers lie along his, both hands' fingers nearly straight, set on his
+  palm and polished to touch.
+- **The tests:** at least 4 cm2 within 1 mm, at most 3 mm in, never sandwiched (no interlacing), his thumb 10 mm or more off.
+
+**Four tries, none passing:**
+
+| try | touching | his thumb from her | deepest | sandwiched |
+|---|---|---|---|---|
+| his thumb straight up (round 3's) | 2.7 cm2 | 0.6 mm (in her way) | | no |
+| both thumbs at the rig's rest | | his thumb 11 mm into her palm | 18 to 19.5 mm | yes |
+| her hand 2 cm toward his little finger's side, thumbs up, and the same polished again with the skins pressed apart harder | 9.7 then 10.6 cm2 | 15 to 17 mm (clear) | 7.9 then 7.6 mm | no |
+| her hand 3 cm over | | | 15 mm | yes, his little finger across her index |
+
+**Why.** The thumbs are on the same side palm to palm, so his thumb is in the way unless her hand moves off toward his little finger.
+Off by 2 cm it nearly works, but something still sits 7.6 mm in, and I ran out of time to find where.
+
+- **No `chain_I_to_palms` was built.**
+- The best try is in rig_table5 as `tuck_palms_try`, marked NOT A TARGET; the picture is `tuck_palms_try_lead2_follow3_main.jpg`.
+
+#### Pictures
+
+- **`down_chain_lead2_follow3_main_M.jpg`** (level M to angled M, plain skins, the camera fixed to his hand).
+  - Her hand turns over steadily, wrist rising, from level to key 9. Through key 9, his index stays beside her hand: from above it
+    still points along her hand's back.
+  - On the last step, her hand rises over it and his index is suddenly under her palm. That is the failing step, plainly a jump.
+- **`down_chain_lead1_follow1_main_I.jpg`** (level I to angled I). Her fingers stay on his index the whole way while her hand turns
+  about 27 degrees down onto his. Nothing jumps; it reads as one smooth roll.
+- **`tuck_palms_try_lead2_follow3_main.jpg`**: the best upright-palms try, plain views. Her hand lies on his palm and fingers, offset
+  toward his little finger, the fingers not quite flush. It is not a pass (7.6 mm in).
+
+#### Commands (repo root)
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m5/chain6.py <level json> <angled json> <name> 10 chains held [duck] [lift=cm] [over=cm out=cm open=f]   (one chain; keys and half way poses saved as npz)
+.venv/bin/python scratch/m3_dance/grip2/m5/run_chains.py 10 held                (every chain, into m5/chains)
+.venv/bin/python scratch/m3_dance/grip2/m5/summary5.py                           (the totals and every failing key and half way pose)
+.venv/bin/python scratch/m3_dance/grip2/m5/run_switch.py 6                       (switches whose M end changed, into m5/switch)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit_fix.py <key> ../m5/switch ../m5/final_down   (a key added where a half way pose fails)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit5.py <key> 16 ../m5/final_down ../m5/switch16 loose even fast   (lead0/follow2, lead2/follow4, lead3/follow5 main; the first two moved into m5/switch)
+.venv/bin/python scratch/m3_dance/grip2/m5/palms.py lead2 follow3 main zoff=-2.0 tag=_z-2.0 ; ... repolish=scratch/m3_dance/grip2/m5/palms_z-2.0/lead2__follow3__main__palms.json tag=_rp   (the tuck's palms tries)
+cat scratch/m3_dance/grip2/m5/fixjobs*.txt | xargs -P 8 -L 1 .venv/bin/python scratch/m3_dance/grip2/m4/batch4.py   (the re-polishes, into m5/fix_*)
+.venv/bin/python scratch/m3_dance/grip2/m5/select5.py                            (m5/final_down: the angled entries to use, choice.json)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit5.py <key> 10 ../m5/final_down ../m5/switch loose even   (switches whose M end changed)
+.venv/bin/python scratch/m3_dance/grip2/m5/chain_view5.py <name> <jpg> chains "<title>"
+.venv/bin/python scratch/m3_dance/grip2/m5/aggregate5.py                          (rig_table5.json)
+scripts/manifest.sh
+```
+
+#### Slips
+
+- **A queue I thought I had stopped kept running.** I stopped the re-polish queue's shell, not the xargs under it, so the first queue
+  went on beside the second for about half an hour. Some re-polishes ran twice and wrote the same files; the polish is deterministic,
+  so the results are the same. I stopped that xargs by PID at 13:03.
+- **The first chain run crashed on a relative path.** It wrote nothing; the logs are in `archive/m3_grip2_round5/chain_logs_crash/`.
+- **The level-to-angled path took five tries on lead2/follow3 (and lead0/follow1),** all archived with their logs
+  (`chains_a_loose`, `chains_b_held`, `chains_c_lift`, `chains_d_over2`, `chains_e_over35`):
+  - her hand loose (the polish drifted, and the last step went 15 mm through her);
+  - held to the path, with and without his index ducking out of the way;
+  - her hand lifted 1 or 2 cm on the way;
+  - her hand up and over his index at 2, 3 and 3.5 cm (the crossing moved to the middle, or touch was lost, or her palm went between
+    his index and middle).
+
+  I stopped the 3 and 3.5 cm tries by PID once they failed.
+- **The chain runner started (13:21) three minutes before the second selection of angled entries (13:24).** The entries that
+  selection changed (lead6/follow1 main and other; both clone couples, other pair) come late in its queue, so their chains read the
+  final ends. Checked: each changed entry's chain measures the same at its end as the entry (7.18 to 10.15 cm2).
+- **The never-over test allows 0.2 cm2.** `sandwich.py` passes his index on her back up to 0.2 cm2, and several keys sit at 0.03 to
+  0.19.
+- **The machine was loaded** (load 30 to 70, with the rig agent's runs), so the chains took 10 to 16 minutes each.
+
+#### Not looked at
+
+- **The crowd** (priority 3): no angled entries, no switch, no chains.
+- **The tuck's palms** for the other class pairings, and the chain from I to them.
+- **The level-to-angled chains on the dancers' arms**, and the blend with closeness: the chains are in his hand's frame.
+- **The re-polished angled entries on lead2/follow3's arms.** Round 4's placement and sheet stand; lead2/follow3 main's entry changed
+  (drop 0.4) and was not placed again.
+- **No other lab's audit.**
+
+#### Lead agent's review
+
+- **Measured myself** (`scripts/m5/sandwich.py` on all 1,305 meshes the round wrote: the 84 angled entries in `m5/final_down/`, the 1,092 chain keys and half-way poses in `m5/chains/`, and the 129 re-run switch meshes in `m5/switch/`, the other pair with `--his Right --hers Left`; `contact.py --no-slip` on the 84 entries; outputs in `scratch/m5_review/r5/`):
+  - **Entries:** 84 of 84 pass never-sandwiched, never-over and way out. Contact: M 28 pass and 6 short of area; I 42 pass, 5 "tips in cup" and 3 "fingers". That is the agent's 70 of 84.
+  - **I chains:** 3 of 378 poses sandwiched, the agent's three. Its fourth failing I chain is a 2.05 mm key, which sandwich.py doesn't test.
+  - **M chains:** 27 of 714 poses fail. Most are the last half-way pose (`h10`) with his index on the back of her hand. A few are one-point crevice sandwiches earlier in the chain. **So the crossing isn't only deep: in several chains his index goes over her hand on the way.** The human's never-over still holds for the slide-under.
+  - **The switch's meshes:** 129 of 129 pass. lead3/follow5 main's failing half-way pose (in the agent's report) isn't among the saved meshes, so that one is the agent's.
+  - I didn't run contact.py's depth on the chains. The 5.5 to 18.4 mm at the last step is the agent's number.
+- **By eye:**
+  - `down_chain_lead2_follow3_main_M.jpg`: through key 9 her hand turns steadily on his with his index beside it. On the last step her hand jumps up and over, and his index ends under her palm. The jump is plain in all three views.
+  - `down_chain_lead1_follow1_main_I.jpg`: smooth, her fingers stay on his index as her hand rolls down.
+  - The human's compression photo (looked at by eye only, private): his index is under her hand when close, which is where round 4's angled M has it. The tension photo has it beside, so real hands make this change. Soft hands can; rigid models can't without lifting or overlapping.
+- **Asked the human** (human interventions 58) with that picture: slide under with a brief hidden overlap (recommended), lift and resettle, or index stays beside. **Answer: slide under.**
+- **Taken** (decisions 162):
+  - the replaced angled entries;
+  - the I down_chains (14 of 18 pass, the rest by a hair);
+  - the slide-under as the way M closes in, made as small as it can be (round 6), with never-over kept.
+- **Not taken:** `tuck_palms_try` (7.6 mm in); the agent marked it not a target.
+- **Next:**
+  - the hold agent's round 6: the slide-under, the near misses, the tuck's palms, then the crowd;
+  - the rig agent's stage 3f (item G);
+  - then the angle along the chains in the rig, checked at each shot's camera.

@@ -1,0 +1,1 @@
+T lead2 follow3 main FAIL {'touching_cm2': 2.71, 'on_his_palm_cm2': 0.31, 'deepest_mm': 2.55, 'sandwiches': [], 'his_thumb_to_her_mm': 0.6, 'index_on_her_back_cm2': 0.0} {'4 cm2 touching': False, 'at most 3 mm in': True, 'never sandwiched (no interlacing)': True, 'his thumb clear (10 mm)': False} 424 s

@@ -1,0 +1,20 @@
+K lead2__follow3__other__M__down 1/10 ok 6.5 1.9 [] 0.0 25 s
+K lead2__follow3__other__M__down 2/10 ok 6.16 1.67 [] 0.2 46 s
+K lead2__follow3__other__M__down 3/10 ok 4.82 1.75 [] 0.06 82 s
+K lead2__follow3__other__M__down 4/10 ok 4.34 1.64 [] 0.18 128 s
+K lead2__follow3__other__M__down 5/10 ok 4.89 1.76 [] 0.0 171 s
+K lead2__follow3__other__M__down 6/10 ok 4.58 1.83 [] 0.0 229 s
+K lead2__follow3__other__M__down 7/10 ok 4.8 1.6 [] 0.0 297 s
+K lead2__follow3__other__M__down 8/10 ok 6.35 1.7 [] 0.18 392 s
+K lead2__follow3__other__M__down 9/10 ok 5.83 1.55 [] 0.0 495 s
+B lead2__follow3__other__M__down start 1/10 ok 7.86 1.78 [] 0.0
+B lead2__follow3__other__M__down 1/10 2/10 ok 6.34 1.69 [] 0.0
+B lead2__follow3__other__M__down 2/10 3/10 ok 5.73 1.65 [] 0.13
+B lead2__follow3__other__M__down 3/10 4/10 ok 4.2 1.76 [] 0.03
+B lead2__follow3__other__M__down 4/10 5/10 ok 4.57 1.77 [] 0.0
+B lead2__follow3__other__M__down 5/10 6/10 FAIL 4.72 1.85 ['his Middle3 and Ring2 across her Pinky3 (2 point pairs)'] 0.0
+B lead2__follow3__other__M__down 6/10 7/10 ok 4.55 1.75 [] 0.0
+B lead2__follow3__other__M__down 7/10 8/10 ok 5.64 1.7 [] 0.0
+B lead2__follow3__other__M__down 8/10 9/10 FAIL 6.32 11.14 [] 0.21
+B lead2__follow3__other__M__down 9/10 end FAIL 7.45 3.28 [] 0.0
+T lead2__follow3__other__M__down FAIL ends True step mm 17.4 626 s

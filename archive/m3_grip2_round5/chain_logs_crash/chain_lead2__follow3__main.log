@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m5/chain6.py", line 48, in <module>
+    out = {"name": NAME, "from": str(FA.relative_to(M5.parents[3])), "to": str(FB.relative_to(M5.parents[3])), "pairing": J3["pairing"], "pair": J3["pair"], "keys": [], "between": []}
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'scratch/m3_dance/grip2/m3/tables/lead2__follow3__main__M2__compress.json' is not in the subpath of '/home/antiai-aiclub/Projects/sugar-push'

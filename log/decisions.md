@@ -3261,3 +3261,23 @@ Decisions 159, 160.
   - a right-to-right hold at the side pass (4164 to 4171) that no table covers;
   - the way-out fails in the whip at 203 and ease-outs.
 - **Nothing installed. Nothing sent to the human.**
+
+## 162. 2026-12-03 — M closes in with his index sliding under her palm; a brief overlap is allowed there only, out of every shot camera's sight (human interventions 58; agent, from production log 140; for M5)
+
+Decisions 158, 160, 161.
+- **The human's choice:** in M, as the partners close and the hands angle down, his index slides under her palm (beside her hand at stretch, under it at the closest, as in their two photos).
+- **On the rigid models:**
+  - That step may overlap: the edge of her palm, or her palm, against his index, for at most 2 to 3 frames.
+  - Never sandwiched and never over still hold through it; his index may not touch the back of her hand.
+  - Every other pose keeps the 2 mm limit.
+- **Shown nowhere:** in each shot where a couple closes in M, the rig agent renders the slide-under frames from the shot's camera, and I look at them. If the overlap shows, that shot's couple closes in I instead (level I to angled I passes, round 5), or the camera's cut is moved. Each case is logged.
+- **Round 5 taken:**
+  - the replaced angled entries (70 of 84 pass every check; the rest are short of contact area, or I's fingertip checks);
+  - the I down_chains;
+  - the re-run switches.
+- **The hold agent's round 6:**
+  - the slide-under made as small and short as it can be, with the overlap's place and direction recorded per chain;
+  - the near misses;
+  - the tuck's upright palms and the keys from I into them;
+  - then the crowd.
+- **Nothing installed.**

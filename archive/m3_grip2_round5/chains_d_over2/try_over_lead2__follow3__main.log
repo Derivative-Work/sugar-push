@@ -1,0 +1,20 @@
+K lead2__follow3__main__M__down 1/10 ok 3.35 1.54 [] 0.0 111 s
+K lead2__follow3__main__M__down 2/10 ok 2.44 1.14 [] 0.0 193 s
+K lead2__follow3__main__M__down 3/10 ok 2.83 1.28 [] 0.0 306 s
+K lead2__follow3__main__M__down 4/10 ok 1.08 1.66 [] 0.0 419 s
+K lead2__follow3__main__M__down 5/10 ok 1.16 1.49 [] 0.0 490 s
+K lead2__follow3__main__M__down 6/10 ok 1.76 1.63 [] 0.0 524 s
+K lead2__follow3__main__M__down 7/10 FAIL 1.84 2.07 [] 0.0 579 s
+K lead2__follow3__main__M__down 8/10 ok 1.59 1.5 [] 0.0 628 s
+K lead2__follow3__main__M__down 9/10 ok 7.29 1.65 [] 0.0 673 s
+B lead2__follow3__main__M__down start 1/10 ok 4.12 1.66 [] 0.0
+B lead2__follow3__main__M__down 1/10 2/10 ok 2.81 1.36 [] 0.0
+B lead2__follow3__main__M__down 2/10 3/10 ok 2.66 1.27 [] 0.0
+B lead2__follow3__main__M__down 3/10 4/10 ok 1.71 1.53 [] 0.0
+B lead2__follow3__main__M__down 4/10 5/10 FAIL 0.77 1.35 [] 0.0
+B lead2__follow3__main__M__down 5/10 6/10 ok 1.33 1.27 [] 0.0
+B lead2__follow3__main__M__down 6/10 7/10 FAIL 3.34 13.93 [] 0.0
+B lead2__follow3__main__M__down 7/10 8/10 ok 1.21 1.75 [] 0.0
+B lead2__follow3__main__M__down 8/10 9/10 FAIL 2.33 2.07 [] 0.0
+B lead2__follow3__main__M__down 9/10 end ok 7.17 1.53 [] 0.0
+T lead2__follow3__main__M__down FAIL ends True step mm 23.4 730 s

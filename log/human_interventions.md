@@ -763,3 +763,9 @@ Append-only. Every human action: when, what, and why.
   - From there his index slides under her hand without passing through her fingers. The switch keeps touch, so it is the agent's option 1 made possible by the angle, not a lift and not his index going round her fingertips.
   - "Somewhat" is taken as about 20 to 30 degrees below level at the closest, eased with the partners' distance. It is the agent's choice, shown to the human by eye.
 - **Done by the agent:** decisions 158; the hold's tables and the rig get the angle in compression, and the switch is built from it.
+
+## 58. 2026-12-03 — His index slides under her palm as she presses in
+
+- **Asked by the agent** (production log 140, decisions 162): in M his index is beside her hand at stretch and under her palm at the angled closest point, as in the human's compression photo. On the rigid hand models it can't get there without her hand lifting about 3 cm, or the hands overlapping up to about 1.5 cm for a couple of frames. The agent sent the round 5 chain picture (`renders/m5/grip2/round5/down_chain_lead2_follow3_main_M.jpg`) and offered three ways: slide under (recommended), her hand lifts and resettles, or the index stays beside.
+- **Answer** (chosen option, verbatim): "Slide under (Recommended)". The option read: "His index slides under her palm as she presses in, as soft hands do. On our models the edge of her palm overlaps his index for 2–3 frames; I'd keep the overlap where no camera in the shot sees it and check each shot by eye."
+- **Done by the agent:** decisions 162. The step where his index goes under her palm may overlap; every other pose keeps the 2 mm limit, and each shot is checked by eye for it.
