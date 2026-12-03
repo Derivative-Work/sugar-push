@@ -1,0 +1,20 @@
+K lead6__follow1__main__M2__compress_down 1/10 ok 6.65 1.58 [] 0.0 28 s
+K lead6__follow1__main__M2__compress_down 2/10 ok 6.57 1.68 [] 0.0 54 s
+K lead6__follow1__main__M2__compress_down 3/10 ok 6.52 1.76 [] 0.0 80 s
+K lead6__follow1__main__M2__compress_down 4/10 ok 5.7 1.64 [] 0.0 107 s
+K lead6__follow1__main__M2__compress_down 5/10 ok 5.8 1.61 [] 0.0 137 s
+K lead6__follow1__main__M2__compress_down 6/10 ok 6.35 1.77 [] 0.0 164 s
+K lead6__follow1__main__M2__compress_down 7/10 ok 9.04 1.68 [] 0.0 196 s
+K lead6__follow1__main__M2__compress_down 8/10 ok 11.56 1.74 [] 0.0 234 s
+K lead6__follow1__main__M2__compress_down 9/10 ok 11.42 1.83 [] 0.0 263 s
+B lead6__follow1__main__M2__compress_down M 1/10 ok 6.9 1.55 [] 0.0
+B lead6__follow1__main__M2__compress_down 1/10 2/10 ok 6.64 1.65 [] 0.0
+B lead6__follow1__main__M2__compress_down 2/10 3/10 ok 6.5 1.72 [] 0.0
+B lead6__follow1__main__M2__compress_down 3/10 4/10 ok 6.14 1.71 [] 0.0
+B lead6__follow1__main__M2__compress_down 4/10 5/10 ok 5.84 1.64 [] 0.0
+B lead6__follow1__main__M2__compress_down 5/10 6/10 ok 6.11 1.73 [] 0.0
+B lead6__follow1__main__M2__compress_down 6/10 7/10 ok 7.52 1.8 [] 0.0
+B lead6__follow1__main__M2__compress_down 7/10 8/10 ok 10.28 1.55 [] 0.0
+B lead6__follow1__main__M2__compress_down 8/10 9/10 ok 11.48 1.8 [] 0.0
+B lead6__follow1__main__M2__compress_down 9/10 I ok 10.82 1.95 [] 0.0
+T lead6__follow1__main__M2__compress_down FAIL frames 1 step mm 2.8 319 s

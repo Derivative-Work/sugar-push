@@ -1,0 +1,4 @@
+K lead0__follow0__other__M2__compress_down 1/10 ok 7.89 1.77 [] 0.17 57 s
+K lead0__follow0__other__M2__compress_down 2/10 ok 5.76 1.8 [] 0.0 108 s
+K lead0__follow0__other__M2__compress_down 3/10 FAIL 4.47 2.07 [] 0.0 161 s
+K lead0__follow0__other__M2__compress_down 4/10 FAIL 0.98 1.51 [] 0.0 268 s

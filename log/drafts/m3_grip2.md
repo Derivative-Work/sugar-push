@@ -519,3 +519,193 @@ cat scratch/m3_dance/grip2/m3/run<N>.txt | xargs -P 10 -I{} .venv/bin/python scr
   lead1/follow1 (I) and lead3/follow3 (compression).
 - **The skin extra on M.**
 - **No other lab's audit.**
+
+
+# Round 4: the compression angled down, and the switch from M to I built from it (human interventions 57, decisions 158) — draft log section
+
+Offline in `scratch/m3_dance/grip2/m4/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+Pictures are in `renders/m5/grip2/round4/`. The table is `scratch/m3_dance/grip2/rig_table4.json`; rig_table3.json is untouched.
+
+## The switch
+
+**The switch passes on the class pairings: all 30 chains (15 M pairings, both pairs), and the 4 clone couples' chains too.** D's own
+couple (fl.lead1/fl.follow3) is on I throughout and needs no switch.
+
+**The test, at every key and every pose half way between neighbouring keys:**
+- never sandwiched;
+- his index never on her back;
+- nothing more than 2 mm through anything;
+- at least 1 cm2 touching.
+
+**Results across all 34 chains:**
+- Touch never falls below 3.6 cm2.
+- Nothing goes deeper than 1.98 mm.
+- His index on her back is never more than 0.03 cm2.
+
+**What the switch is** (`m4/transit5.py`, "even"):
+- From the angled M, his index, which already lies under her palm, flexes up into her fingers while her fingers draw in onto it, and
+  her hand settles into the angled I. Her hand stays in touch the whole way.
+- Ten keys (plus the two ends), each polished from the one before and held to the path.
+
+**The way back, I to M, is the same keys in reverse.** The rig interpolates both ways through the same poses, so the same checks hold.
+
+**Speed.** The most any fingertip (his or hers, in his hand's frame) moves between neighbouring keys is 3.3 to 5.4 mm. Spread evenly,
+the whole switch keeps every fingertip under 1.5 m/s in 2 frames at 30 fps. Any length the dance gives it from 2 frames up is sane;
+6 to 10 frames (0.2 to 0.33 s) keeps the fingertips under 0.5 m/s. This is the hands' motion against each other only. The hands'
+motion through the room is the rig's.
+
+**Chains that needed more than the ten keys:**
+- **Six got one key added** half way along a step whose half-way pose had a small sandwich (1 to 12 point pairs, her ring or pinky
+  fingertip in the crevice of his middle and ring): `m4/transit_fix.py`, recorded in each chain's `keys_added_by_transit_fix`.
+  - lead0/follow0 main
+  - lead2/follow2 other
+  - lead2/follow3 other
+  - lead6/follow0 main
+  - both clone couples' main pair
+- **Three needed 16 keys** (`transit5.py ... 16 ... fast`), because the added key left the same 2 to 5 point pairs: lead0/follow2
+  other, lead3/follow4 main and lead3/follow5 main.
+- **lead6/follow1** (both pairs): its angled I was 2.02 to 2.03 mm deep. It was polished again at her line -28 instead of -30 (both
+  pass), and the two chains were run again; they passed without added keys.
+
+## The angle
+
+**How the angle is measured.** "Her line" is the angle of her hand's line (wrist to knuckles) in his hand bone's frame, toward his
+thumb's side. It is 0 when her hand lies back along his, and below 0 when her wrist is up and her fingers come down into his cup. In
+round 3's level hold it was +17 to +20 degrees in M (her hand came up from below) and -3 in I.
+
+**Choosing it.** I placed lead2 and follow3 at S4.2 1548 and S3.2 1207 with both forearms held to 25 degrees below level (`m4/angle.py`
+place_down: the joined hands dropped, his hand's line free to pitch, elbows near the dance's, wrists against the rig's limits).
+- With round 3's level relationship, her forearm hardly sloped (-1.5 degrees at S4.2, his -18), and both wrists went past the rig's
+  limits: her extension 28, ulnar 19; his radial 16.
+- Turning her hand down in his frame takes that bend out of the wrists. The further down, the better both forearms slope and the
+  nearer the wrists come to their limits, up to her line at about -40 (`m4/logs/try_beta*.log`).
+- The polish holds the hold best near -30, so I aimed there.
+- So the angled entries hold her line near -30 (I) and -31 to -36 (M, as they settle).
+
+**lead2/follow3 placed** (`plans/M4.json`):
+
+| | his forearm | her forearm | his wrist (flex / dev) | her wrist (flex / dev) | hands dropped | elbows moved |
+|---|---|---|---|---|---|---|
+| S4.2 1548, main pair | -27.3 deg | -18.4 | -10.8 / 8.9 | -27.4 / -12.7 | 16.4 cm | 18.5 / 14.9 cm |
+| S4.2 1548, other pair | -27.3 | -20.7 | -18.8 / 3.6 | -25.7 / -13.7 | 16.4 | 19.5 / 16.3 |
+| S3.2 1207, main pair | -24.5 | -21.5 | -6.6 / 11.4 | -26.1 / -9.3 | 9.8 | 3.4 / 5.0 |
+
+(Flexion below 0 is extension; deviation above 0 is toward the thumb, radial.)
+
+**Where the wrists can't stay inside the rig's limits:**
+- **Her wrist is extended 25.7 to 27.4 degrees** everywhere, against the limit of 25. The level hold already needed 28 at S4.2 1548 in
+  this placement, so it is not new.
+- **His radial deviation is 11.4 at S3.2 1207**, against the limit of 10.
+- Her forearm slopes 18 to 22 degrees and his 24 to 27: her elbow is lower, so her slope is the shallower.
+- At S4.2 the hands drop 16 cm and the elbows move 15 to 20 cm from the dance's. That is the price of the angle at that distance.
+- S3.2 1207's other pair is not joined in the dance there (51 cm between the wrists).
+
+## The angled hold: what it turned out to be
+
+**M at the angle is not round 3's M turned down.**
+- Turned and polished, round 3's M lost its contact (1.1 to 7 cm2). Her fingertips came round past his ring finger (fails "tips in
+  cup") in every pairing, at every angle I tried (her line -10 to -40), with and without opening her fingers to suit.
+- M built one finger lower than the angled I (her hand moved 2.2 cm down onto his middle) failed "tips in cup" in all 34 entries.
+
+**What works is her hand over his index, her fingers reaching past it to his middle and ring.**
+- Built from the angled I with her hand only 0.8 cm lower, his fingers as in round 3's M, then polished.
+- Her fingers' pads are on his middle and ring (2.4 to 3.2 cm2), and her palm rests over his index (3.1 to 4.6 cm2 of her skin within
+  1 mm of it).
+- His index lies under her palm, not over her hand: index-on-back 0 everywhere.
+
+That is how I read "positions the hands to go under smoothly": at the angle, his index is already under her hand, and the switch is his
+index flexing up into her fingers. **Please check by eye that this still reads as M** (`sheet_compress_down.jpg`; the switch pictures
+show it from three sides).
+
+**The angled I** is round 3's I turned so her line is -30, then polished. It needed nothing else.
+
+## The tables: rig_table4.json
+
+`scratch/m3_dance/grip2/rig_table4.json` is rig_table3.json, copied unchanged, plus three things:
+- **compress_down entries** for the class pairings, D and the clone couples, both pairs (84 entries).
+- **`use.compress_down`**: which hold to dance at the angle.
+- **`switch_down`** for every M pairing and pair (34 chains).
+
+The format is documented at the top, in `_doc_round4`, and summed up in `round4_notes`.
+
+**Coverage**, per pair:
+
+| | entries | the pairing's own hold passes | short only of contact area (5.5 to 8 cm2) | I instead of M | fails |
+|---|---|---|---|---|---|
+| class, M (15 pairings) | 30 | 18 | 10 | 1 (lead3/follow4 main, M at 4.95 cm2) | 1 (lead4/follow4 main: M 5.39 cm2; I fails tips in cup) |
+| class, I (lead1, lead5) | 12 | 8 | | | 4 (lead5 with follow0 both pairs, follow5 main, follow6 main: tips in cup) |
+| D and clones, M (the clone couples) | 4 | 2 | 2 | | 0 |
+| D and clones, I (fl.lead1/fl.follow3) | 4 | 3 | | | 1 (clones:, other pair: tips in cup) |
+
+**Shortfalls overall:**
+- **The 34 angled M entries:** 20 pass. The other 14 are short only of contact area (4.95 to 7.8 cm2), all but one of them (D's clone
+  couple, other pair) on the main pair; two of those also fail "fingers".
+- **The 50 angled I entries:** 38 pass. 9 have her tips not in the cup, and 3 fail "fingers". Most of these are the I ends of M
+  pairings' switches; the I pairings themselves are in the table above.
+
+**The switch's ends are the entries themselves, so some chains start or end on an entry that is short of contact area or fails a
+round 3 check other than the switch's four.**
+
+## Pictures
+
+- `renders/m5/grip2/round4/sheet_compress_down.jpg`: S4.2 1548 and S3.2 1207, lead2 and follow3.
+  - **Rows:** the rig now, round 3's level hold, and round 4's angled M. Round 3's plan has the stretch at S3.2 1207, so that row is the
+    level stretch.
+  - **Columns:** the shot's camera at 1x and 4x, plain from the side, plain from above.
+  - The arms are placed by `m4/plan4.py` (place_down).
+- `renders/m5/grip2/round4/switch_down_lead2_follow3_main.jpg` and `switch_down_lead0_follow1_main.jpg`: the chain from his palm side, from
+  below his index and from above, M, the keys and I (plain skins).
+
+## Commands (repo root)
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m4/try_beta.py 25 [slope weight] [betas]       (the turn of her hand against the forearms' slope and the wrists)
+.venv/bin/python scratch/m3_dance/grip2/m4/jobs4.py                                     (m4/jobs4.json: 84 entries)
+cat scratch/m3_dance/grip2/m4/runI.txt | xargs -P 10 -I{} .venv/bin/python scratch/m3_dance/grip2/m4/batch4.py {} -30 tables 0.5
+cat scratch/m3_dance/grip2/m4/runM.txt | xargs -P 10 -I{} .venv/bin/python scratch/m3_dance/grip2/m4/batch4.py {} -30 tables 0 fromI drop=0.8
+.venv/bin/python scratch/m3_dance/grip2/m4/transit_run5.py 4800 10                      (m4/transit5.py <key> 10 tables transit loose even, per M pairing and pair)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit_run5.py 4000 12 fast                 (the other 24 chains, 35 polish steps per key)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit_fix.py <key>                          (a key added where a half-way pose fails)
+.venv/bin/python scratch/m3_dance/grip2/m4/transit5.py <key> 16 tables transit16 loose even fast   (lead0/follow2 other, lead3/follow4 and follow5 main; moved into m4/transit)
+.venv/bin/python scratch/m3_dance/grip2/m4/batch4.py <65|67> -28 try7_line-28 0.5        (lead6/follow1's angled I again; copied into m4/tables)
+.venv/bin/python scratch/m3_dance/grip2/m4/plan4.py M4 scratch/m3_dance/grip2/m4/tables/lead2__follow3__{main,other}__M2__compress_down.json 25
+blender -b scratch/m3_dance/grip2/blend/S4.2.blend -t 4 --python scratch/m3_dance/grip2/apply.py -- --shot S4.2 --names now,M2,M4 --what shot,crop,plain --frames 1548 --out renders/m5/grip2/round4/stills   (S3.2: --frames 1207)
+.venv/bin/python scratch/m3_dance/grip2/m4/sheet4.py ; .venv/bin/python scratch/m3_dance/grip2/m4/chain_view.py <key> <png> transit "<title>"
+.venv/bin/python scratch/m3_dance/grip2/m4/aggregate4.py                                 (rig_table4.json)
+scripts/manifest.sh
+```
+
+## Slips
+
+- **The no-rm rule.** No file was deleted. I renamed or replaced nothing in place: every replaced table, chain, plan, still and log went
+  to `archive/m3_grip2_round4/` first. The stills of the first angled M (`render_a_M_drop2.2`) and the first M tables are there.
+  - The PNGs of the two switch pictures were moved there after converting to JPEG.
+  - The scripts' own temporary meshes are now made in memory (`m4/angle.py` mesh_mem), not in temporary files.
+  - Round 3's `m3/fixup.py` still makes and removes its own temporary file when it is imported unpatched (round 3's batch). Round 4
+    patches it out.
+- **Three argument bugs in my own scripts** (`transit5.py` read its own options after `batch.py` had replaced `sys.argv`):
+  - One run of the first switch tries wrote into `m4/transit/`, not its try folder.
+  - The first "wp" run ran without its waypoints.
+
+  I stopped both by PID within a minute, moved their outputs and logs to the archive, and ran them again.
+- **The angle took seven tries for M**, all archived (`tables_a_*` to `tables_c_*`, `try_line*`, `try2_*` to `try6_*`): round 3's M
+  turned by 60, by the line -40, -30, -25, -20, -15 and -10 (with and without her fingers opened); M one finger lower than I; M with
+  her tips not pushed low. Only M built over his index (0.8 cm lower than I) holds.
+- **The switch took six tries** before "even": index first then her hand (12 mm through at the end); index first with her hand loose;
+  index then hand in sequence; waypoints with her hand rising past his index (touch held to s = 0.6, then 14 to 16 mm through when
+  his index curled up into her fingers), in five offsets. All archived, with their logs (`transit_a_strict`, `transit_b_wp_bug`,
+  `try_transit_*`, `try_wp_*`).
+- **Two speeds of polish.** The first 10 chains (lead0 and lead2) used 60 polish steps per key; the other 24 used 35 with a larger
+  step ("fast"), so they would finish inside the time box. Both pass the same checks.
+- **lead6/follow1's angled I is at her line -28**, not -30 like the rest. At -30 it was 2.03 mm deep.
+- **The rig agent's four Blenders and my runs shared the CPU** (load up to 48). My Blenders were two, each about a minute.
+
+## Not looked at
+
+- **The crowd.** No angled entries and no switch.
+- **The angle easing with distance.** That is the rig's; my entries are the closest.
+- **The tables on their own arms:** only lead2/follow3 were placed (the sheet).
+- **The two tensions joined:** the angled M and round 3's level compression are not checked in between.
+- **The switch on the dancers' arms and in time:** the chain is in his hand's frame; the rig spreads it over frames.
+- **The skin extra on M.**
+- **No other lab's audit.**

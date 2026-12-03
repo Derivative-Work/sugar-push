@@ -1,0 +1,20 @@
+K lead0__follow1__main__M2__compress_down 1/10 ok 6.43 1.75 [] 0.0 80 s
+K lead0__follow1__main__M2__compress_down 2/10 ok 4.34 1.56 [] 0.0 167 s
+K lead0__follow1__main__M2__compress_down 3/10 ok 4.22 1.64 [] 0.0 258 s
+K lead0__follow1__main__M2__compress_down 4/10 FAIL 0.88 1.07 [] 0.0 350 s
+K lead0__follow1__main__M2__compress_down 5/10 FAIL 0.89 1.19 [] 0.0 432 s
+K lead0__follow1__main__M2__compress_down 6/10 FAIL 0.6 0.51 [] 0.07 498 s
+K lead0__follow1__main__M2__compress_down 7/10 FAIL 0.0 0.0 [] 0.11 543 s
+K lead0__follow1__main__M2__compress_down 8/10 FAIL 0.0 0.0 [] 0.03 586 s
+K lead0__follow1__main__M2__compress_down 9/10 FAIL 6.45 10.22 ['his Index2 and Middle2 across her Palm (298 point pairs)'] 5.12 639 s
+B lead0__follow1__main__M2__compress_down M 1/10 ok 7.43 1.57 [] 0.0
+B lead0__follow1__main__M2__compress_down 1/10 2/10 ok 4.76 1.68 [] 0.0
+B lead0__follow1__main__M2__compress_down 2/10 3/10 ok 4.2 1.59 [] 0.0
+B lead0__follow1__main__M2__compress_down 3/10 4/10 ok 1.01 1.33 [] 0.0
+B lead0__follow1__main__M2__compress_down 4/10 5/10 FAIL 0.87 1.13 [] 0.0
+B lead0__follow1__main__M2__compress_down 5/10 6/10 FAIL 0.73 0.85 [] 0.0
+B lead0__follow1__main__M2__compress_down 6/10 7/10 FAIL 0.27 0.0 [] 0.09
+B lead0__follow1__main__M2__compress_down 7/10 8/10 FAIL 0.0 0.0 [] 0.07
+B lead0__follow1__main__M2__compress_down 8/10 9/10 FAIL 3.74 3.65 [] 5.99
+B lead0__follow1__main__M2__compress_down 9/10 I FAIL 11.57 12.62 [] 0.5
+T lead0__follow1__main__M2__compress_down FAIL frames 9 step mm 41.8 684 s

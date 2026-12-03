@@ -3220,3 +3220,23 @@ Decisions 157, 158.
   - lead6 and follow1's M short of contact (5.8 to 7.6 cm2, above the 5.5 floor).
 - **Not sent to the human:** S4.2 doesn't show the angle yet. They see S4.2 and S3.2 together once the angled poses and the switch are in.
 - **Nothing installed.**
+
+## 160. 2026-12-03 — The hold's round 4: at the closest, her hand lies over his index, and the switch to I is his index rising into her fingers; rig_table4 is the rig's source (agent, from production log 138; for M5)
+
+Decisions 156, 158, 159.
+- **Taken:**
+  - The angled compression from `rig_table4.json` (`compress_down`). Both forearms slope down into the hands, her line about -30 degrees in his hand's frame. Placed on lead2 and follow3, his forearm is 24 to 27 degrees below level and hers 18 to 22.
+  - At the angle, M is her hand over his index: her finger pads on his middle and ring, his index under her palm, his thumb up and clear. Round 3's M (index curled beside her hand) turned down didn't hold at any angle tried (her fingertips came round past his ring finger).
+  - The switch is his index rising into her fingers while her fingers close onto it, about 10 keys in his hand's frame. It passes never-sandwiched, never-over, 2 mm and 1 cm2 at every key and half-way pose (the agent's check), and at every key (mine). Back to M is the same keys in reverse. 6 to 10 frames at 30 fps keeps the fingertips under 0.5 m/s against each other.
+- **Open with the human:** whether her hand over his index at the closest still reads as their hold. Sent as a still, not blocking. If it doesn't, the switch has to be built again from another M.
+- **Still to do:**
+  - the crowd;
+  - lead5's I ends, lead4/follow4 and lead3/follow4's main pairs;
+  - the contact-short entries (14 of 34 angled M, 5 to 8 cm2);
+  - keys from the level M to the angled M, so the hold changes cleanly as the partners close.
+- **The rig takes it next:**
+  - the angle eased with distance through those keys;
+  - the switch at the marks;
+  - S3.2 solved with the switch;
+  - S4.2 and S3.2 to the human moving.
+- **Nothing installed.**

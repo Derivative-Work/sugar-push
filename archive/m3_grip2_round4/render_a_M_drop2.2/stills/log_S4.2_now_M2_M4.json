@@ -1,0 +1,26 @@
+{
+ "now_S4.2_1548": {
+  "bones_off_plan_mm": 0.0,
+  "focus_m": 2.271,
+  "hands_at": [
+   0.485,
+   0.531
+  ]
+ },
+ "M2_S4.2_1548": {
+  "bones_off_plan_mm": 0.001,
+  "focus_m": 2.282,
+  "hands_at": [
+   0.477,
+   0.472
+  ]
+ },
+ "M4_S4.2_1548": {
+  "bones_off_plan_mm": 0.001,
+  "focus_m": 2.201,
+  "hands_at": [
+   0.435,
+   0.071
+  ]
+ }
+}
