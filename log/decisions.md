@@ -3135,3 +3135,20 @@ Decisions 152, 153.
 - **Never sandwiched** (human interventions 56): no part of her hand between two parts of his from opposite sides, by any of his fingers, thumb or palm. The check, every couple and joined frame: wherever her hand's skin is within 3 mm of his, his touching surfaces may not face each other across her (normals more than 120 degrees apart within 4 cm), and a way up and out for her fingers stays open (the mouth-width test of production log 132). It replaces the agent's narrower "held between two fingers within 21 mm" test.
 - **M's look:** his index a little more curled, so it lies beside her hand instead of pointing past her wrist from S4.2's camera (the agent's note in 153).
 - **Next, on the human's go:** the rig carries M and I as per-couple tables (decisions 151), the switch and the never-over check, then the tucks (150), the whip's fixes (146, 150), and the class, D, the clones and the crowd solved, installed and re-rendered once.
+
+## 155. 2026-12-03 — Rig round 42, stage 3 at the gate: the table-driven hold works in the rig, but its M breaks never-over; the human sees the next gate (agent, from production log 134; for M5)
+
+Decisions 148, 154.
+- **Taken:**
+  - The rig places the low hold from a table (`table_hold`, after the arms plan and `wrist_last`, by weight). The hands touch: 9 cm2 of skin within 1 mm in S4.2, against under 1 before.
+  - The lean, the whip's arms, the wings and the tuck at 60 are untouched.
+- **Not taken:**
+  - The table it used (rig_table2's M, lead2's on every couple) lays his index over her hand through nearly all of S4.2 and sandwiches her hand.
+  - Where the hold forms and lets go in S3.2 his index lies along her wrist (index over 1.7 to 7 cm2), which reads as a grab.
+  - lead1 is 11 mm deep on lead2's table.
+- **Not sent to the human:** clips that break human interventions 55 and 56.
+- **Next:**
+  1. Rerun the same gate on rig_table3: per couple, M2 with the index curled (passes the sandwich, never-over and way-out tests on all ten stills), I fixed (round 2's I sandwiches her little finger's tip).
+  2. Form and let go with her fingers arriving on his offered hand, checked at every weight.
+  3. Keep the wrists within their limits and bring fingertip speeds back to the reference's.
+  4. Then the human sees S4.2 and S3.2 moving.
