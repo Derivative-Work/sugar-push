@@ -31573,3 +31573,232 @@ The chain's samples at the same u (s056, s060, s063) are brought into that frame
   - So the hold agent's checks now skin her hand with the rig's forearm (decisions 177).
 - **Her forearm over his as the hands go up** (up to 29.9 mm at 1253) is not solved. Moving the palms 6 cm toward him brings it to 5 to 7 mm, but bends her wrist 15 to 17 degrees past through the palms.
 - **Taken** (decisions 177): ML as the base, not installed.
+
+## 155. 2026-12-04 — M3/M5: the hold's round 12: the checks now skin her palm with her forearm; one more class hand-off and the first crowd palms entries pass; most hand-offs fail where the fix rounds skipped close in-betweens (built by a subagent, reviewed by the agent; decisions 177, 178)
+
+### Round 12: the class's hand-offs with her wrist held, lead3/follow3's swivel from the turned-round entry, the crowd's tucks (draft log section)
+
+Offline in `scratch/m3_dance/grip2/m12/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+The rig's files were only read: forearm_tucks_H4I.json, forearm_others_KF.json, upright_tucks.json and handoff_frames_LW.json.
+
+**The output:**
+- `scratch/m3_dance/grip2/rig_table12.json`, with "_doc_round12" at the top. rig_table11.json is untouched.
+- Pictures are in `renders/m5/grip2/round12/`.
+- Superseded and rejected work is in `archive/m3_grip2_round12/`.
+- At most 10 workers. I found PIDs only with bracketed `ps` patterns.
+
+**The output folder is named only by out=.** Every round 12 script takes its output folder from "out=" and asserts its name (handoff...,
+swivel..., palms or palms_<tag>) and that it sits inside m12, so a flag word can no longer become a folder.
+
+**The limits:** decisions 173 (depth to 3 mm; in the swivel, parted up to 8 mm for up to 6 frames; never sandwiched, never over, a way
+out) and human interventions 59 for the hand-offs (apart at most 7 frames, 2 cm). The 7 frames are counted at each pairing's own tempo:
+the fewest frames any of its tucks gives the hand-off in upright_tucks.json. Every class tuck has 28, and one of lead5/follow0's has 29.
+Every chain is checked at its keys, half-way poses and every 0.01 of u.
+
+**The rig's finding** (handoff_frames_LW.json, z2 played in S3.2):
+- Frame 1222 (u about 0.60) has his middle fingertip 16 mm into her palm, where my rigid-hand sample said 0.8 mm apart.
+- Her wrist is past the palms limits at 1218 to 1222, up to 17.9 degrees (mostly radial deviation: 34 to 37 degrees against 20).
+- The bent wrist's skin is what goes into him.
+
+So round 12 holds her wrist inside the limits against the forearm file wherever it can, above all in the first half of the apart
+stretch.
+
+#### What changed in the checks this round
+
+1. **Her forearm's share is skinned on her forearm** (`m12/faskin12.py`, the coordinator's 1222 lesson). The check no longer lets that
+   share ride her hand bone (hm.skin's default). Her forearm comes from the forearm file's row at the pose's frame:
+   - its 3x3 in his hand bone's frame;
+   - rolled about its own axis to her hand, as the rig's hand_to rolls it (wrist12.reading's roll);
+   - its tail at her wrist joint as the chain places it;
+   - then Kf = its world matrix times her forearm bone's rest inverse, which goes into hm.skin.
+
+   Self-test (`faskin12.py selftest lead2__follow3`): a forearm in her rest relation gives the rigid skin to 0.0 mm. A 30-degree
+   sideways bend moves 21 vertices at the heel of her palm by up to 5.4 mm, the same picture the rig saw (21 vertices, 7.5 mm at 36.7
+   degrees).
+2. **Every tuck of a couple is checked.** The forearm file is the rig's MI file for all 19 class tucks (forearm_class_tucks_MI.json,
+   wrist12 forearm=). Each pose is checked and measured against every one of its couple's tucks at the pose's frame, and the worst is
+   kept, saved and reported ("worst_tuck"). This covers lead2/follow3 at 60 and 84, lead6/follow6 at 22, 28 and 48, lead5/follow0 at
+   173, 179 and 185, lead0/follow1 at 92 and 126, lead4/follow5 at 93 and 137, and lead3/follow5 at 179 and 209.
+
+   With the MI file, lead2/follow3's S3.2 tuck at u 0.60 (frame 1222) reads a sideways bend of 36.7 degrees, as the rig found. H4I read
+   0.1 past there.
+3. **Her wrist is held** (`wristhold`). A key whose wrist reads past the palms limits against any of the couple's tucks at its frame is
+   turned back inside them, about the middle of her palm, against the worst tuck. This repeats until every tuck reads inside, or 4
+   times, then the key is seated or cleared. If that fails, 3/4 and then 1/2 of the turn back is tried.
+4. **Fix rounds** (`fixpass=N`). Each round:
+   - a key that fails is repaired in place: turned back if the wrist is the fault, then seated (0 to 3 mm), her fingers opened
+     (fixup), her thumb (8 single changes), or, while apart, moved to the nearest clear place;
+   - then a key goes in at every 0.01 sample or half-way pose that fails, repaired the same way.
+
+   Failing means, against every tuck: past 2.8 mm by the quick measure; contact.py's or sandwich.py's absolute checks; more than 2 cm
+   apart; apart outside the apart stretch; or, with wristhold, her wrist past the limits in the apart stretch's first half.
+5. **Each pairing's own frames:** "7 frames apart" counts the hand-off's frames at the pairing's own tempo (the fewest any of its tucks
+   gives in upright_tucks.json).
+6. **The output folder is named only by out=**, and each script asserts the name and that the folder is inside m12.
+
+#### How the round went
+
+The brief's order was: the class's hand-offs, lead3/follow3's swivel from 180, the crowd's tucks, then the crowd's angled entries. Three
+messages from the coordinator changed the checks partway through:
+1. the class forearm files are coming;
+2. 1222's cause was her forearm's share of the skin, not my chain;
+3. the MI file for all 19 class tucks is ready, and every tuck of a couple must be checked.
+
+So the first pass over the hand-offs (`handoff_a`) uses the rigid skin and H4I or a stand-in forearm. The second (`handoff_s`, z2's
+`handoff_z3`) uses MI and the skinned forearm against every tuck. Only the second counts below. Every pass keeps its chain's own timing.
+
+#### 1. The hand-offs
+
+| pairing | chain | skin, forearm | result | poses / samples | failing (absolute) | deepest mm | apart frames (over 0.5 mm) | wrist past in the apart stretch's first half |
+|---|---|---|---|---|---|---|---|---|
+| lead0/follow0 | handoff_s | skinned, MI | FAIL | 89 / 101 | 2 (0) | 14.21 | 10.4 (6.7) | 0 samples, worst 0.0 |
+| lead0/follow1 | handoff_a | rigid (first pass) | FAIL | 109 / 101 | 3 (0) | 7.18 | 6.4 (6.2) | 0 samples, worst 0.0 |
+| lead0/follow2 | handoff_s | skinned, MI | FAIL | 107 / 101 | 1 (0) | 15.02 | 6.4 (4.2) | 0 samples, worst 0.0 |
+| lead2/follow3 | handoff_z4 | skinned, MI | FAIL | 49 / 101 | 7 (0) | 17.44 | 7.0 (7.0) | 7 samples, worst 31.9 |
+| lead3/follow3 | handoff_s | skinned, MI | FAIL | 73 / 101 | 2 (0) | 22.56 | 6.4 (6.4) | 1 samples, worst 1.1 |
+| lead3/follow5 | handoff_a | rigid (first pass) | FAIL | 87 / 101 | 1 (0) | 3.28 | 5.3 (4.2) | 0 samples, worst 0.0 |
+| lead4/follow5 | handoff_s | skinned, MI | pass | 51 / 101 | 0 (0) | 2.5 | 6.2 (5.9) | 0 samples, worst 0.0 |
+| lead4/follow6 | handoff_s | skinned, MI | FAIL | 45 / 101 | 2 (0) | 6.13 | 6.7 (6.2) | 0 samples, worst 0.0 |
+| lead5/follow0 | handoff_a | rigid (first pass) | FAIL | 107 / 101 | 3 (1) | 8.7 | 6.4 (6.4) | 0 samples, worst 0.0 |
+| lead5/follow6 | handoff_s | skinned, MI | FAIL | 81 / 101 | 8 (7) | 8.53 | 7.3 (6.2) | 0 samples, worst 0.0 |
+| lead6/follow6 | handoff_a | rigid (first pass) | FAIL | 91 / 101 | 42 (0) | 19.88 | 21.8 (21.6) | 0 samples, worst 0.0 |
+
+**lead2/follow3 (z2, the coordinator's u 0.53 to 0.62):** not passing yet. All three runs use the skinned forearm against both of its
+tucks:
+- **z3** (MI, wristhold and two fix rounds): her wrist is now inside the limits at u 0.50 to 0.60, and only 3.4 degrees past at 0.61 to
+  0.62 (it read 4 to 36 degrees past before). Contact there is at most 1.7 mm. But the lift-off before the apart stretch (u 0.42 to 0.48)
+  now goes 5 to 10 mm into him, and is sandwiched at 0.44 to 0.46 (his index and middle across her thumb, with the skinned forearm). A
+  half at 0.534 to 0.538 is 5.5 mm. All of these are at the tuck at 60, which is the same in ML.
+- **z4** (MI, wristhold only): 7 failing; the key at 0.603 could not be turned back.
+- **z5** (ML, wristhold only): 11 failing, 2 absolute; in the apart stretch's first half 9 samples are past, up to 28.5 degrees.
+
+No chain was built for the beat at 84 (b84). Spreading her turn over more u was not tried.
+
+**What still fails in the others:**
+- **Half way poses between keys closer than 0.004 u** go 6 to 20 mm (lead0/follow0 14.2, lead0/follow2 15.0, lead4/follow6 6.1 and one
+  20.3 mm apart, lead3/follow3 14.8 and a sample at 22.6). Fixpass does not probe those halves, but the measure does: the repaired keys
+  either side jump. The fix is to probe every half, or to stop a repair making a key jump.
+- **lead5/follow6:** her thumb sandwiched at the lift (W1) against the skinned forearm, 7 absolute.
+- **lead0/follow0:** apart 10.4 frames by any gap, 6.7 over 0.5 mm.
+- **lead0/follow1, lead3/follow5, lead5/follow0, lead6/follow6:** their MI passes were stopped unfinished at the time box. Their entries
+  are the first (rigid) pass, and lead6/follow6's is broken by the re-timing (keys missing from u 0.46 to 0.87).
+
+
+### The swivels
+
+| pairing | chain | result | poses / samples | failing (absolute) | deepest mm | failing to 195 (poses / samples) |
+|---|---|---|---|---|---|---|
+| lead2/follow3 | swivel_r | pass | 91 / 101 | 0 (0) | 2.65 | [0, 0] |
+| lead3/follow3 | swivel_t2 | FAIL | 129 / 101 | 68 (58) | 26.18 | [0, 1] |
+| lead4/follow6 | swivel_c46 | FAIL | 81 / 0 | 20 (4) | 2.97 | None |
+| lead5/follow6 | swivel_r | FAIL | 91 / 101 | 1 (0) | 2.84 | [0, 0] |
+| lead6/follow6 | swivel_r | pass | 121 / 101 | 0 (0) | 2.91 | [0, 0] |
+
+- **lead2/follow3** (round 11's swivel_b) passes against MI's tucks 60 and 84 with the skinned forearm. Its ML re-read was stopped
+  unfinished; `archive/m3_grip2_round12/partial/swivel_rl` holds its partial files.
+- **lead6/follow6** passes against all three of its tucks.
+- **lead5/follow6** fails only on the parting rule: with the forearm skinned, her heel stands 0.3 to 5.8 mm off from 147 to 218 degrees,
+  14 MI frames. Seating keys there (swivel_rf) made it worse (7 failing).
+- **The class's other six swivels** were not re-read; the re-read queue was stopped to give the hand-offs the workers.
+
+
+#### 2. lead3/follow3's swivel from the turned-round entry, and lead4/follow6
+
+**lead3/follow3** (`m12/swivel_t2`, then `swivel_t3` where it finished):
+- Round 8's turned-round entry (rig_table11 tuck_turned) sits at 179.7 degrees of the swivel's turn.
+- The key at 180 is that entry, turned 0.3 degrees, with her thumb and fingers as posed there ("nobend": the swivel's crossing bend is
+  not applied to it).
+- From 187.5 to 420 the keys are the same entry turned about his palm's normal through the middle of her palm, each seated.
+- The jump from round 11's key at 176.25 to the entry is 1.3 cm, so the kept keys from 150 on are blended into the entry (the blend
+  weight 0 at 150 and 1 at 180, turn slerped, the middle of her palm interpolated), then seated.
+
+Fixed with her thumb and seats, the skinned forearm against lead3/follow3's H4I tuck:
+- **Up to 195 degrees every key and half passes.**
+- The keys that needed her thumb changed: 159.6 (rx -30, rz +30), 163.8 and 165 (ry +45, rz +30), with keys added at 180.6 to 197.4.
+- One 0.01 sample still fails, at 172.2 (her Thumb3 between his ring fingers, 5.9 mm).
+- From 202.5 to 420 the turned-entry keys are not fixed yet: 67 poses fail, up to 26 mm (her thumb and palm into his fingers as she
+  turns past him). The pass on 170 to 232 (swivel_t3) was stopped unfinished: no thumb change clears 210.
+
+**lead4/follow6:**
+- **Raised palms entry** (`m12/palms_f`: zoff -2, ext0 -8, the turn held harder, rotpri 1.0): 5.11 cm2 touching, 1.51 mm deep.
+  - Her thumb tip now sits 1.1 cm toward his thumb from his hand's middle line and 2.7 cm in front of his palm. Round 11's entry had it
+    6.4 cm toward his little finger and 1.9 cm behind his palm.
+  - Measured with `m12/thumbhang12.py`. The other class entries sit at about +1 and +2.8.
+- **Its swivel is built again from the raised entry** (`m12/swivel_c46`, 0 to 420): 81 poses, 20 failing at the 2 mm build check,
+  sandwiches at 135 to 142.5 (her thumb).
+- **Its fix passes** (0 to 195, then 195 on, skinned against MI) were stopped before they ran, or unfinished.
+- **Its hand-off is built again too:**
+  - `handoff_b46` (handoff12 B recipe): 2 failing.
+  - Then `handoff_a` (rigid timing, stand-in forearm, skinned): 2 failing, a half 6.06 mm and a half 20.3 mm apart.
+  - The MI re-check (`handoff_s`: 2 failing, a half 6.13 mm and a half 20.3 mm apart).
+
+#### 3. The crowd's upright tucks
+
+- 36 crowd pairings have upright tucks. 3 have no hands in the figure set (lead_E05b, lead_W11b, lead_W12b; round 10's
+  "missing_pairings_no_hands").
+- For the other 33:
+  - The palms entry is built with round 6's recipe (zoff -2, flatw 0.004, ext0 -8).
+  - Where that fails, three variants run: zoff -2.5 ext0 -8, zoff -3 ext0 -8, zoff -2.5 ext0 -10.
+  - The pick takes a pass first, then the most touching.
+  - The thumb rule applies to the crowd as to lead4/follow6: her thumb tip must be inside his little finger's knuckle line and in front
+    of his palm.
+- 17 of the 33 have a palms entry run so far; 8 pass (E02a, E02b, E03a, E07b, E12a, E13a, E13b, W00a). The failing ones (C3, E01b, E04a, E05a, E06b, E07a, E09a, E09b, E10a) go 5 to 6.6 mm deep or, with the variants, leave her thumb past his palm's edge; 16 pairings were not reached
+- The crowd's swivels (built to 210, 0 to 195 first) were queued behind the class work and none started. The crowd's hand-offs were not
+  reached.
+
+#### 4. The crowd's angled M entries: not reached
+
+#### Totals by kind under decisions 173 and human interventions 59
+
+- **Hand-offs:** 11 chains, 1 pass (lead4/follow5); 889 poses and 1111 samples; 71 failing, 8 of them absolute.
+- **Swivels:** 5 chains, 2 pass (lead2/follow3 and lead6/follow6, both re-read against MI); 513 poses and 404 samples; 89 failing, 62 of them absolute. Most are lead3/follow3's past 200; lead4/follow6's chain is a build only.
+- **Palms entries:** 18 picked, 9 pass: lead4/follow6 raised, and 8 crowd entries.
+- **Every failing pose** is in `scratch/m3_dance/grip2/m12/summary12.txt` and each chain's "failing11".
+
+#### Slips
+
+1. **Three changes of check mid-round.** I started the hand-offs with the rigid skin and H4I or stand-in forearms, then the part files,
+   then MI. Each change meant stopping and restarting runs, and about 40 minutes of worker time was thrown away.
+2. **The first turned-entry build of lead3/follow3's swivel referenced functions before they were defined** and crashed. Its second form
+   bent the entry's fingers for the crossing and could not clear 180. Its third form had a 1.3 cm jump at 176.25 to 180, until I blended
+   from 150.
+3. **The first re-timing broke lead6/follow6's chain** (keys missing from u 0.46 to 0.87, 19.9 mm deep), and lead3/follow3 and
+   lead5/follow6 got worse in the first pass. Those were then re-run from their round 10 and 11 chains with keeptime.
+4. **wristhold first used the full repair on every key** and ran for over 10 minutes per chain. I limited it to the apart stretch's first
+   half with a light repair.
+5. **Two schedulers at the same limit started the same lead4/follow5 run twice**. I stopped one. Some queues were also re-made several
+   times and starved each other: the crowd's palms waited, and its swivels never started.
+6. **fixpass skips half way poses between keys closer than 0.004 u.** Most of the remaining hand-off failures are there.
+7. **I stopped lead2/follow3's ML swivel re-read and lead5/follow0's MI pass at the time box**, a few minutes short.
+
+#### Commands (repo root)
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m12/handofffix12.py <chain json> <couple> apartby=gap closegaps keeptime wristhold fixpass=2 faskin forearm=scratch/m3_dance/r42/out/forearm_class_tucks_ML.json out=handoff_<x>
+.venv/bin/python scratch/m3_dance/grip2/m12/swivelfix12.py <swivel json> <couple> [auto wide] [upto= fromdeg=] [turnedfrom=180 blendfrom=150 nobend] faskin forearm=<file> out=swivel_<x>
+.venv/bin/python scratch/m3_dance/grip2/m12/faskin12.py selftest lead2__follow3
+.venv/bin/python scratch/m3_dance/grip2/m12/palms12.py <lead> <follow> main zoff=-2.0 flatw=0.004 ext0=-8 [rotpri=1.0] [tag=_x] ; .venv/bin/python scratch/m3_dance/grip2/m12/pickpalms12.py thumb <couple> ...
+.venv/bin/python scratch/m3_dance/grip2/m12/thumbhang12.py <palms npz> ...
+.venv/bin/python scratch/m3_dance/grip2/m12/swivel12.py <couple> out=swivel_<x> [to=210] bend=25 centre=1.5 slide=1.0 addhalf
+.venv/bin/python scratch/m3_dance/grip2/m12/handoff12.py <level I json> <palms json> out=handoff_<x> pivot=palm lift=1.0 land=1.0 spans=0.42,0.55,0.70,0.74 wrist=<couple>:1.4:2.8 pullback rigturn fixhalves=3 fixquarters=2 measurequarters liftdir=her hisflat apartmax=6.8
+bash scratch/m3_dance/grip2/m12/sched12.sh <queue> <max> ; bash scratch/m3_dance/grip2/m12/crowdtick12.sh <queue>
+.venv/bin/python scratch/m3_dance/grip2/m12/summary12.py ; .venv/bin/python scratch/m3_dance/grip2/m12/aggregate12.py ; scripts/manifest.sh
+```
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --no-slip` on the handed-over meshes, which are skinned with her forearm for each pose's worst tuck; `scratch/m5_review/r12/`):
+  - **lead4/follow5's hand-off** (152 meshes): no absolute failure, nothing past 3 mm, largest gap 13.4 mm, within human interventions 59's 2 cm.
+  - **lead4/follow6's raised palms entry:** passes, 5.11 cm2 and 1.51 mm.
+  - **The crowd's palms entries:** the same 8 pass as the agent's (E02a, E02b, E03a, E07b, E12a, E13a, E13b, W00a), at 4.15 to 4.99 cm2 and at most 2.23 mm.
+    - Of the other 9, six go 5.3 to 6.6 mm deep, E05a and E09a touch only 2.3 to 2.7 cm2, and E10a is just under 4 cm2.
+- **Not checked by me:** the swivel re-reads with the skinned forearm (lead2/follow3 and lead6/follow6 pass by the agent's measure). They are the chains I checked before, measured the new way.
+- **What the round shows:**
+  - The skinned check is right: it reproduces the rig's 1222.
+  - Most of what still fails sits at in-betweens closer together than 0.004 of the chain. The agent's fix rounds skip those, while its final measure checks them, so a repair on either side makes them jump.
+  - lead2/follow3's hand-off now fails at the lift-off (u 0.42 to 0.48): her thumb between his index and middle.
+- **Taken** (decisions 178):
+  - lead4/follow5's hand-off;
+  - lead4/follow6's raised palms entry;
+  - the 8 crowd palms entries.
+  - rig_table12 is the table.

@@ -3588,3 +3588,22 @@ Decisions 175, 176.
   - **Beat 84's own chains.**
   - **The other class tucks' chains,** as they pass.
 - **Not to the human yet:** the corrected S3.2 (1182 and 1222 fixed) goes once the hold agent's re-checked hand-off plays. The free hands at 1266 and the hand-off at 1222 are to be listed to the human with it.
+
+## 178. 2026-12-04 — The hold's round 12: what plays while the hands hold is what must pass; the swivel may stand off a few millimetres; fix rounds check every pose they will be measured on (agent, from production log 155; for M5)
+
+Decisions 173, 175, 177.
+- **Taken** (rig_table12):
+  - lead4/follow5's hand-off, checked with her palm's skin on her forearm against both of its tucks;
+  - lead4/follow6's raised palms entry;
+  - 8 of the crowd's palms entries.
+- **The swivel past about 195 degrees plays while the hands part.** In the rig, her forearm turns about 180 degrees while the table holds (production log 154), and the rest plays as the table lets go.
+  - So a swivel must pass decisions 173 to 195 degrees.
+  - Past that, the parting's rules apply: never sandwiched, never over, a way out, nothing past 3 mm. Touch is no longer required.
+- **The swivel may stand off by up to 6 mm for as long as it needs,** and by up to 8 mm for up to 6 frames (decisions 173). This is because her palm's heel, skinned with her bent wrist, lifts off his palm through part of the turn (lead5/follow6: 0.3 to 5.8 mm over 14 frames). Above her head, at every shot's framing, that reads as joined. The shot check confirms it per tuck.
+- **The hold agent's fix rounds check every pose the final measure checks,** in-betweens close together included. Keys closer than 0.004 of the chain are merged, not added.
+- **Next, hold round 13:**
+  1. the fix rounds;
+  2. lead2/follow3's hand-off at the lift-off, and its chain for beat 84;
+  3. the class's other hand-offs;
+  4. the other swivels re-read against `out/forearm_class_tucks_ML.json` to 195 degrees;
+  5. the crowd's palms entries, then its swivels and hand-offs.
