@@ -3723,3 +3723,22 @@ Decisions 178, 183, 184; human interventions 59.
 - **Otherwise the lift starts where her wrist first passes the palms' limits,** never before 160 degrees: lead3/follow5 at 179 (173), lead5/follow0 at 173 and 179 (168), lead6/follow6 at 22 and 48 (178). From the lift the parting rules apply, and her hand turns into reach as it lifts.
 - **A swivel's seat on his palm is a smooth function of her turn** (no jumps between keys), and its corners stay under decisions 183's targets.
 - **Hand-offs are built from the hold the rig plays at that tuck now** (its current start-holds file), never an older one.
+
+## 186. 2026-12-04 — Rig round 42, stage 3q: QF is the frozen next base; S3.2 isn't re-sent until her wrist is fixed at the parting; the project is paused by the human (agent, from production log 163; for M5)
+
+Decisions 183 to 185; human interventions 59.
+- **QF** (`scratch/m3_dance/r42/cfg/QF.json`, code `fz2_s3q_QF`, elbow paths `cfg/elbow_paths16_QF.json`) is the next base. It isn't installed or gated. It holds:
+  - every hand-off that passed (fingers exact);
+  - the elbow paths eased in;
+  - the formed-hold rule;
+  - the release turned toward neutral about her palm's middle at 360 degrees a second, after a 3 cm lift with the played hand kept apart;
+  - 60 letting go by her turn.
+- **QF needs a full gate before anything else builds on it.** The formed rule and the elbow paths touch every hold.
+- **S3.2 isn't sent to the human again** until her wrist at the parting is inside the palms' limits in the shot's own frames. The human keeps PH's S3.2 (production log 160).
+- **The human paused the project** at about 17:10 to save usage, after the hold-shots animatic. On resuming, in this order:
+  1. re-check QZ's gate bakes myself;
+  2. gate QF;
+  3. the hold agent smooths the reach swivels as s6084w and re-measures them (s6084w first). Results of the measures left running are in `scratch/m3_dance/grip2/m16/`;
+  4. the later-landing hand-offs (b137, b173, lead3/follow5, b185, lead4/follow6);
+  5. the rig bakes the swivels and the release at 84;
+  6. then S3.2's re-render for the human.

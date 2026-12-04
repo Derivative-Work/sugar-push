@@ -12570,6 +12570,413 @@ The chain's samples at the same u (s056, s060, s063) are brought into that frame
 
 **Housekeeping:** the manifest was run at the end with no time limit (`mf2.py`, 13:50 to 13:58): rc 0, 118369 files in MANIFEST.sha256. None of my Blenders, gates or bakes is left running.
 
+### Round 42, stage 3q: the arm's return, the rebuilt hand-offs, after the let-go on the played hand, her wrist (the reach file, elbow paths, the release toward neutral), the frame before a hand-off, and QF's animatic (for decisions 184-ish)
+
+2026-12-04, 14:00 to 17:09 (manifest: rc 0, 122418 files), in `scratch/m3_dance/r42/fz2` (backup from before the stage: `fz2_pre_s3q`). Base: PG (stage 3p's final) plus the rebuilt hand-offs. Window solves, spot bakes and a full gate, at most 4 of my Blenders through one lock. The hold agent's round 15 ran until 15:30 (load 34 to 48 before then). Nothing installed or committed. After the gate, the coordinator's tests ran on a code copy, `fz2q`. Palm on index is a failure only as a run of more than 3 frames past 3 mm; past 2 mm is information (the coordinator's reading).
+
+**Configs:**
+- **QA:** PG plus the rebuilt hand-offs b60, b84, lead0/follow0's and lead3/follow3's at 48, and lead0/follow2's at 171, each with its fingers played exactly.
+- **QB:** QA plus lead4/follow5's at 93 and 137. QB is the base.
+- **QC:** QB plus jobs 1, 3, 5, 6 and 7.
+- **QD:** QC with 60 by turn. Its window failed (below) and wasn't run again.
+- **QE:** QC without job 5's settings, and with the keep-apart ending as the re-form takes weight.
+- **QF1, QF2:** job 5's variants, at 179 only.
+- **QG:** QE with 60 by turn.
+- **QH:** QE plus lead6/follow6's rebuilt hand-off at 28.
+- **QI:** QE with the play-on capped at 0.5 counts, after the continuity fix.
+- **QJ:** QG with her palm's heel in the keep-apart, which stays on until the re-form takes 30 per cent.
+- **QK:** the final plus lead0/follow1's hand-off at 92 and 126 and lead6/follow6's smoothed swivel (jobs 2 and 8); not gated.
+- **The final is `cfg/QZ.json`, gated in full (`g3p_gate.sh QZ bkQZ`; the code it ran is copied as `fz2_s3q_QZ`).** It is:
+  - QB (PG plus every rebuilt hand-off forwarded before the gate: b60, b84, 48 for lead0/follow0 and lead3/follow3, 171, 93 and 137, and 28), fingers exact;
+  - job 1's play-on (0.5 counts, only for a tuck played the frame before);
+  - job 3's lift first and keep-apart (heel included, until 30 per cent), with 60 back on the release by her turn;
+  - job 6's palm keep-off for 192;
+  - job 7's own range for 1926.
+  - Not in it: job 5's twist, lead0/follow1's hand-off and the smoothed swivel (they came after the gate started; QK).
+- **After the gate** (code `fz2q`; windows and spot bakes only):
+  - **QL:** QK without b28. b28 starts from I, but the rig plays M at 568.
+  - **QN:** QL with her hand toward wrist-neutral as the table's weight goes.
+  - **QP, QQ, QS, QT, QW, QW2, QY:** the elbow paths at 60 and 84, and the release variants (below).
+  - **QR:** QP plus round 16's hand-offs at 28 and 74.
+  - **QU:** QR plus lead5/follow0's at 173 and 179.
+  - **QV/QX:** QU plus lead6/follow6's at 22 and 48, every elbow path, QW's release and the formed-hold rule. QV's solves were stopped; QX is the same config solved again.
+  - **QXb:** QX with the formed-hold rule fixed.
+  - **QXc:** QXb with 74's later-landing hand-off.
+  - **QXd:** QXc with the paths eased in.
+  - **QXe:** QXd with b126.
+- **QF, frozen for the animatic, is QXe** (`cfg/QF.json`, code `fz2_s3q_QF`, the paths frozen as `cfg/elbow_paths16_QF.json`):
+  - QZ;
+  - lead0/follow1's shared hand-off at 92, lead6/follow6's smoothed swivel;
+  - round 16's hand-offs (lead6/follow6 at 22, 28 and 48; lead5/follow6 at 74 from `handoff_d`; lead5/follow0 at 173 (interim) and 179; b126), fingers exact;
+  - every elbow path, eased in over 6 frames;
+  - QW's release;
+  - the formed-hold rule.
+  - Not in it: b28's I version, QW2's keep-off (no effect), m6084 (failed its bake test), b173.
+  - Not to be confused with QF1 and QF2, job 5's earlier variants at 179.
+
+**Job 1, 48's 23 cm elbow snap: no tuck stops playing while her arm's return is unfinished.**
+- **What cut it** (a debug run, `rx/QAdbgw`, `RET_DBG`): the nearness gate.
+  - After 48's release (ended 1059), her arm solve's return had her elbow 48 to 60 degrees off the dance's own (the wrist limits held it there).
+  - At 1066 her hand was far enough from his that the hold's nearness gate went to 0. The table's weight was 0, the frame was skipped, the arm solve with it, and her elbow went to the dance's own in a frame.
+  - It wasn't the tuck's count 7, and it wasn't the turn-step cap itself. The cap only moved the release so the return was still under way there.
+- **Code** (`tuck_palms.return_hold`; general, every tuck):
+  - while her elbow's swivel or her forearm's twist is more than 2 degrees off the dance's own, the tuck plays on: its window runs up to 2 counts past its end;
+  - at every point where the table would skip the frame (no weight, or the nearness gate at 0), the hold keeps 0.6 per cent of the weight;
+  - her elbow is sent back to the dance's own (the let-go flag) at the swivel's rate until it is.
+- **First version** (QC, QE): it re-entered a tuck after a gap too, because the arm solve's state is shared with the later holds. Re-entered, the tuck replayed its release from nothing and its keep-apart pushed her hand 2.7 cm in a frame, which brought new snaps at 84 (1800 to 1811) and 209 (4311 to 4344).
+  - **Fixed:** only a tuck played the frame before plays on.
+  - QI also caps the play-on at 0.5 counts. In the final.
+- **Result** (QI, the final's setting; largest step change in her elbow, frame to frame):
+  - 48 at 1050 to 1077: 2.9 cm (PG: 20.5, the 23 cm snap);
+  - 126 at 2640 to 2657: 4.7 cm (PG: 13.0, 2653's 14 cm).
+  - The other tucks are in the gate below.
+
+**Job 2, the rebuilt hand-offs in the base** (fingers played exactly, `chain_fingers_exact` per tuck; each baked over the hand-off plus 5 frames either side):
+
+| Hand-off | Config | Sandwiched / over / no way out | Past 3 mm | Deepest | Apart | Her wrist past the palms' limits | New snaps |
+|---|---|---|---|---|---|---|---|
+| lead4/follow5 at 93 | QB | none | none | 1.92 mm | 1879 to 1884 (6) | 9 frames, up to 49.0 deg | 1 (1875, 3.1 cm) |
+| lead4/follow5 at 137 | QB | none | none | 1.90 mm | 2762 to 2767 (6) | 8, up to 39.4 | 1 (2767, 5.4) |
+| lead6/follow6 at 28 | QH | sandwiched 567 to 574, over 568 to 574 | 567 to 578, up to 11.9 mm | 11.9 mm at 574 | 583 to 589 (7) | 6, up to 44.8 | 5 (586 to 589, up to 4.2) |
+| lead0/follow1 at 92 | QK | none | none | 2.82 mm at 1866 | 1858 to 1864 (7) | 8, up to 44.5 at 1858 | 5 against QE (1854 to 1864, up to 4.2) |
+| lead0/follow1 at 126 | QK | none | none | 2.81 mm at 2548 | 2541 to 2546 (6) | 12, up to 42.0 at 2541 | 5 against QE (2540 to 2546, up to 5.3) |
+
+- **28 fails at its start:** the chain starts from I, but the rig plays M at 568 since PG (OF held I). Lead6/follow6's tuck at 22 now lets go by her turn, which moves the re-form before 28. It's in QZ anyway; PG's stand-in was sandwiched there too (567 to 571, 579 to 581).
+- **3p's rebuilt b60, b84, 48 (both) and 171:** as in 3p, now in the base.
+- **His rise at 126 against 92** (lead0/follow1's chain is timed on 92's): he passes 10, 35 and 60 degrees at hand-off frames 12, 17 and 19 at 126, against 11, 16 and 19 at 92. That's within a frame.
+- **Clips** (side views at 0.75 m, half speed, `renders/m5/hold_stage3p/`):
+  - `side075_QB_lead4_follow5_93_handoff_hands_halfspeed_1858_1896.mp4`, `..._137_..._2741_2779.mp4`;
+  - `side075_QH_lead6_follow6_28_handoff_hands_halfspeed_563_601.mp4`;
+  - `side075_QK_lead0_follow1_92_..._1838_1876.mp4`, `..._126_..._2520_2558.mp4`.
+  - S4.6a and S5.7 start after 93's and 137's hand-offs, so their cameras have no keys there.
+
+**Job 8, lead6/follow6's smoothed swivel** (`m15/swivel_m3`, a key every degree, at 22, 28 and 48, under the finger cap; QK):
+- Her right-arm snaps in the pivot fall on the same frames as with round 14's chain:
+  - 22: 510, 514, 515;
+  - 28: 634 and 636, plus 637;
+  - 48: 1027, 1028, 1031, 1032, 1035.
+- At 22 her joints at 510 to 515 are the same as with round 14's chain; they differ from 517 on, by up to 1.4 cm. So the snaps don't come from the chain's key corners. They come from her forearm's own turn speeding and slowing (13, 17 and 15 degrees a frame at 514 to 516), with the arm solve following it.
+- Kept, under the cap (the coordinator), and in QF. The hold agent's reach rebuild will re-solve that swivel.
+
+**Job 3, after the let-go, on the hand actually played** (decisions 181 (a), (b)).
+- **(a) Lift first** (`part_turn.lift_first` 0.4, `lift_m` 0.03):
+  - the release's first part (about 3 of its 8 frames) lifts her hand straight off his palm along his palm's normal to 3 cm, at full table weight;
+  - only then does the weight go, over the rest.
+- **(b) Keep-apart on the hand as played** (`tuck_palms.part_keep`):
+  - from the release's start until the re-form takes 30 per cent of the weight, her hand is kept 2.5 cm off his finger bones (3.5 off his palm's heel and thumb base), on the side the table holds her, pushed at up to 1.0 m/s;
+  - it acts on her rate-limited place and turn, after the blend, and stays in her offset;
+  - her palm's heel is among its points (`heel_points`).
+- **What it takes, at 60** (S3.2; bakes 1270 to 1316):
+  - **QG** (lift first, keep-apart until 10 per cent, no heel): 1294 clears, but 1300 to 1301 are sandwiched, 20.9 mm at 1300. That was his middle fingertip in the heel of her palm, where the keep-apart's points weren't.
+  - **QJ** (heel points, until 30 per cent): nothing sandwiched, over or past 3 mm from 1270 to 1316, but 1275 (3.1 mm, the pivot, unchanged).
+  - **So 60 lets go by her turn again in the final.**
+- **(c), unwinding her turn about her own wrist:** not needed at 60. Not tried.
+- **Every tuck:** in QZ's gate below.
+- **QE's spot bakes** (keep-apart until 10 per cent, no heel, every tuck from its parting through its re-form; `out/q_check_QE.txt`):
+  - the release itself is clean at most tucks;
+  - the re-form's first frames are still sandwiched at nearly every tuck, 15 to 22 mm, his fingertips in the heel of her palm, as at 60's 1300 before the heel points: 542, 662, 1060, 1577, 1777, 1938, 1958, 2839 to 2841, 3522 to 3523, 3562, 3683, 3944 to 3945, 4287 to 4288;
+  - the heel points and the longer keep-apart that cleared 60 are in QZ, so its gate shows whether they clear the rest.
+
+**Job 4, lead6/follow6's wrist in verse1** (PG; her wrist past the palms' limits by the gate's own measure, `gate3f_wrists.py`'s, flexion 25, radial 10, ulnar 15):
+- **Where:** at the tuck at 48's parting, 1047 to 1051, where her turn runs 201 to 296 degrees: 74.0, 97.1, 111.9, 104.2 and 86.5 degrees past. From 1042 to 1046 it's 41.8 to 59.2, the same as OF's 41.8 to 58.4.
+- **The cause:** round 14's swivel lets go by her turn, which holds her hand on his through 201 to 296 degrees. By count, OF had let go by 1046.
+- **Shots:** S2.8 (1019 to 1077) sees follow6's right wrist at 1047 to 1051, in frame about 9.2 m from its camera (its own framing, small); not checked against S2.8's hidden list.
+- **Fix:** job 5's wider, faster twist through the parting didn't reach it (below). In the final, QZ, it's unchanged at 1049: 112.2 past the gate's limits, 62.2 past the palms', a 76-degree bend from her forearm's line; S2.8 has it in frame.
+
+**Jobs 4 and 5, her wrist at the partings: not fixed.** A wider, faster twist doesn't reach it.
+- **QC** (twist search to 150 degrees at 900 a second, elbow at 480 a second, through the parting): her wrist got worse at 179, at 175.5 and 223.7 degrees past the gate's limits (PG: 147.7, 145.5), with 32 new snaps there. Not taken.
+- **QF1** (twist to 120 at 600 a second, at 179 only): no change, 148.4 and 146.0.
+  - At 3670 to 3672 the twist's best goes to -105, -115 and -120, always the search's end, and the played twist follows faster. But the wrist's cost after the best twist stays the same (3.55 to 3.76 against 3.58 to 4.01).
+  - Her elbow's best swivel there is 5 to 15 degrees, at the same cost.
+- **QF2** (twist to 90 at 720 a second, elbow at 360 a second): worse, 167.3 and 194.7 degrees past, with 15 new snaps against QE.
+- **Why:** at 196 to 245 degrees of her turn the swivel's pose holds her hand on his at full weight (with the lift past 195), in a place no turn of her forearm and no swing of her elbow can reach.
+  - Her wrist is at about -90 degrees flexion and -90 deviation there (3671: -92.8 and -94.9).
+  - At 48 for lead6/follow6 (job 4) it's the same, at 1047 to 1051: 74 to 112 degrees past, while her turn runs 201 to 296 and the table holds at 1.0 to 0.62.
+- **What would fix it:**
+  - Swivel keys past 195 that her arm can reach (the hold agent), or
+  - the table's weight eased off by how far past its limits her wrist would go (a guard in the rig).
+  - The second is quick to try, but it changes the release again. I didn't try it this stage.
+
+**Her wrist at every tuck in the final** (QZ's windows, `out/wrists_tucks_QZ.json`, `wrist3q.py`; the worst frame of each tuck past both limit sets, the table's flexion and deviation, and her hand's bend from her forearm's line from the joints; a shot counts if its own camera has her wrist in frame there):
+
+| Tuck | Worst | Past the gate's / palms' limits (deg) | Flexion / deviation | Bend | In frame in |
+|---|---|---|---|---|---|
+| lead6/follow6 at 22 | 531 | 124.6 / 74.6 | -84.3 / -80.3 | 78.8 | S2.2 |
+| lead6/follow6 at 28 | 652 | 119.2 / 69.2 | -82.3 / -76.9 | 77.1 | none |
+| lead0/follow0 at 48 | 1053 | 311.7 / 261.7 | -178.1 / -173.6 | 174.9 | none (behind S2.8's camera) |
+| lead6/follow6 at 48 | 1049 | 112.2 / 62.2 | -81.1 / -71.1 | 76.0 | S2.8 |
+| lead3/follow3 at 48 | 982 | 62.2 / 38.2 | 39.0 / 58.2 | 66.5 | S2.7 |
+| lead2/follow3 at 60 | 1293 | 102.9 / 52.9 | -80.0 / -62.9 | 75.8 | S3.2 |
+| lead5/follow6 at 74 | 1569 | 158.4 / 108.4 | -96.0 / -102.4 | 89.3 | none (S4.3's frames, behind its camera; corrected, see the animatic) |
+| lead2/follow3 at 84 | 1771 | 137.2 / 87.2 | -89.7 / -87.5 | 86.4 | S4.5 |
+| lead0/follow1 at 92 | 1928 | 110.4 / 60.4 | -81.0 / -69.4 | 76.2 | none |
+| lead4/follow5 at 93 | 1950 | 145.7 / 95.7 | -90.3 / 90.4 | 91.4 | S4.6a |
+| lead0/follow1 at 126 | 2613 | 124.2 / 74.2 | -82.1 / -82.1 | 77.9 | none |
+| lead4/follow5 at 137 | 2832 | 109.5 / 59.5 | -72.9 / 71.6 | 79.5 | S5.7 |
+| lead0/follow2 at 171 | 3515 | 103.0 / 53.0 | -78.9 / -64.1 | 74.4 | S6.4 |
+| lead5/follow0 at 173 | 3551 | 158.6 / 108.6 | -97.1 / -101.5 | 90.3 | S6.5 |
+| lead3/follow5 at 179 | 3671 | 147.7 / 97.7 | -92.8 / -94.9 | 86.1 | S6.6 |
+| lead5/follow0 at 179 | 3673 | 141.5 / 91.5 | -90.5 / -91.0 | 85.1 | none |
+| lead5/follow0 at 185 | 3793 | 174.2 / 124.2 | -106.0 / -108.2 | 95.8 | S6.8 |
+| lead4/follow6 at 192 | 3937 | 83.5 / 33.5 | -72.4 / 46.1 | 72.3 | none |
+| lead3/follow5 at 209 | 4277 | 111.2 / 61.2 | -81.3 / -69.9 | 76.6 | none |
+
+- **Past both sets on many frames:** her wrist is past the gate's limits on 73 to 94 frames of each tuck (hand-off to the release's end), and past the palms' on 19 to 41.
+- **Where the worst frames are:** nearly all at the parting, as the table lets go by her turn.
+- **The measure overstates near a 90-degree bend.** Flexion and deviation are each an angle against her forearm's line, so both run toward 90 together: -84/-80 is a bend of about 79 degrees toward the palm and the little-finger side. The bend column is the cleaner figure, and it's past any wrist's reach at every tuck.
+- **The 288 at 48 is not a wrap:** lead0/follow0's hand is folded back on her forearm at its release, 174.9 degrees at 1053 and 162.3 at 1054, by the joints. No shot sees it.
+
+**Job 6, 192's palm** (`form.clear.keep_palms_pairs` for lead4/follow6's main hands: the keep-off covers her knuckles and mid-palm and his palm): **not fixed.**
+- **QE** (`bkW_QE` j2, 3830 to 3870): her palm on his index past 3 mm at 3840 to 3844, 3.7 to 11.8 mm, as in PD.
+- **Why:** the keep-off fades as her settle grows (`keep_fade_w` 0.5), and the settle runs from 0.4 to 1.0 over those frames. Her palm comes down onto his index as the settle lets it.
+- **What would fix it:** this pair's keep-off held until the settle ends. Not tried.
+
+**Job 7, 1926 to 1927** (a range with its own settings: 95.9 to 96.9, kept direction, 10 cm, 1.5 m/s; 137 keeps NE's):
+- **QE** (`bkW_QE` j7): 1926 clear; 1927 is over with no depth (0.0 mm; it was 6.9 mm in 3p's PD, 8.5 sandwiched in OF).
+- **Snaps:** 137 has no new snaps on her left arm (3p's PD had 5 at 2810 to 2814). At 93 there's one, her left wrist at 1933 (5.5 cm).
+
+**PG's snaps against H3L by source** (`kq.py`, the four main windows, PG's 85 against ND's 68): all 17 more are in verse1, at 48.
+- **Follower 0, lead0/follow0's tuck** (round 14's swivel, the release by her turn, the turn-step cap): 4 more. Her right elbow at 1000, 1054 and 1065 (23.0 cm at 1065, job 1), and her right wrist at 1053, 1054, 1065 and 1066. ND had her elbow at 1064 and 1068 and her wrist at 1050.
+- **Follower 6, lead6/follow6's tuck:**
+  - 9 more on her right elbow (999 to 1035, 1062, 1068): round 14's swivel and its 15-degree keys, which the hold agent is smoothing;
+  - 4 on her left arm (1028 to 1032): 3p's job 3 push on the free hands at 1027.
+- verse3's follower 5 at 4227 is the same frame, at 3.5 cm against 3.2.
+
+**Job 9, the full gate on the final, QZ** (`g3p_gate.sh QZ bkQZ`, 14:53 to 16:17):
+- **What it covered:** 17 windows, 104 bakes, sandwich.py and contact.py on every frame. Report: `out/report_QZ.txt` (`s3p_report.sh`). Summaries: `out/sum3g_QZ.txt`, `out/checks_QZ.txt`, `out/wrists_QZ.txt`, `out/whip_QZ.txt`, `out/wing_QZ.txt`.
+- **The brief over every baked window:**
+
+| | Sandwiched | Over | No way out | Past 2 mm | Palm on index past 2 mm | Apart against the touch rule |
+|---|---|---|---|---|---|---|
+| PG | 212 | 112 | 93 | 398 | 243 | 594 |
+| QZ | 107 | 45 | 94 | 258 | 252 | 608 |
+
+  The windows overlap, so these are the brief's own counts.
+- **By window** (sandwiched / over, PG then QZ):
+
+| Window | PG | QZ |
+|---|---|---|
+| 84 | 12 / 10 | 0 / 1 |
+| 92 and 93 | 25 / 22 | 9 / 7 |
+| 137 | 8 / 8 | 1 / 1 |
+| 22 | 10 / 6 | 6 / 4 |
+| 28 | 15 / 6 | 8 / 8 |
+| 74 | 6 / 4 | 1 / 0 |
+| 126 | 14 / 11 | 7 / 7 |
+| 171 | 11 / 6 | 1 / 0 |
+| 173 | 16 / 7 | 9 / 3 |
+| 179, lead3/follow5 | 12 / 6 | 8 / 4 |
+| 179, lead5/follow0 | 23 / 8 | 15 / 4 |
+| 185 | 18 / 6 | 11 / 1 |
+| 209 | 14 / 8 | 8 / 4 |
+| verse1 (48) | 11 / 4 | 6 / 1 |
+
+  Unchanged: chorus1 (4 / 0), rotation1 (0 / 0), verse3 (7 / 0) and 192 (6 / 0).
+
+- **After the let-go** (job 3's measure; `after3p.py` from each parting through its re-form, every frame):
+  - **Clean:** 28, 48 (lead0/follow0), 60.
+  - **Past 3 mm, not sandwiched:** 22 (542, 12.8 mm), lead6/follow6 at 48 (1060, 6.7), 126 (2618 at 4.2, 2646 at 7.5, then 2647 over and 2648 no way out), 185 (3802, 4.6), 84 (1777, 4.0).
+  - **Sandwiched or over at the re-form's first frames:** 74 (1578, 9.0 mm), 93 (1958, 9.0), 137 (2840, 7.2; 2841 over), 171 (3523), 179 lead3/follow5 (3684, 21.2), 192 (3944 to 3945, 19.4), 185 (3830).
+  - **Palm on index runs longer than 3 frames:** 84 (1782 to 1786, 5, with 1786 over), 93 (1962 to 1965), 137 (2844 to 2846 after 2841 to 2842), 171 (3522 to 3529, 8), 179 lead3/follow5 (3684 to 3692, 9), 209 (4290 to 4297, 8).
+  - **Next tuck's hand-off start:** 3587 to 3590 (173's window) and 3706 to 3710 (179's) are the frame before the next hand-off and that hand-off's start, sandwiched. That's the formed-hold lag found at 567 (below).
+  - **Against QE** (no heel points, keep-apart until 10 per cent): 28's 662, 92's 1938, 22's 542 and 48's 1060 no longer sandwiched. The rest are the same frames, mostly shallower.
+
+- **Snaps against H3L** (`kq.py`, the four main windows):
+  - QZ 88, max 6.0; PG 85, max 23.0; ND 68.
+  - **By source, against PG:**
+    - **60** (b60 rebuilt, lift and keep-apart, 60 by turn): 10 fewer. Her right elbow is 7 against 14, her wrist 7 against 10.
+    - **lead0/follow0 at 48:** 3 more, but the largest is 5.0 cm, against PG's 23.0 at 1065.
+      - Her right elbow has 8 against 3: 983, 1000, 1001, 1055, and 1071 to 1074, the return now playing out.
+      - Her right wrist has 2 against 4: 981 and 1055 (6.0).
+    - **lead3/follow3 at 48** (its rebuilt hand-off): 8 more in its hand-off, at 978 to 987. Her right elbow is 11 against 9, her wrist 8 against 2.
+    - **lead6/follow6 at 48:** 2 more: her right wrist at 1054 and 1060, and her right elbow at 1061.
+  - **Not brought back down:** QZ is 20 above ND.
+    - verse1 at 48 has 30 more than ND: follower 6's arms 15, follower 0's 7, follower 3's 8. Those are the three couples whose hand-offs were rebuilt, plus round 14's swivel there.
+    - rotation1 has 10 fewer.
+- **Unchanged against PG:** the wings, whips and joint checks (`wing_QZ.txt`, `whip_QZ.txt`, `checks_QZ.txt`), and his arms (lead6's left at most 2.57 cm, against 2.66).
+- **Job 6, 192:** unchanged. Her palm on his index 3840 to 3847 (8 frames) and sandwiched 3861 to 3864, as in PG.
+- **Job 7, 1926 to 1927:** PG had 1927 sandwiched (8.5 mm) and 1926 to 1927 over. QZ has 1927 over only, with no depth.
+
+**For the hold agent** (asked mid-stage):
+- **Start holds:** `out/tuck_start_holds_QZ.json` (`tuckstart3q.py`), the hold the rig plays at each of the 19 class tucks' hand-off start.
+  - **M, formed, level:** 22, 28, 48 (all three couples), 84, 92, 93, 126, 137, 171, 179 (lead3/follow5) and 209.
+  - **I, formed:** 74, 173, 179 and 185 (lead5/follow0), and 192.
+  - **I, not yet settled:** 60, at 1205 (settle 0.67).
+- **Each hand-off against the hold it starts from** (`startcheck3q.py`, QZ and QL):
+  - **Match:** b60 (built from the rig's own unsettled I row), b84, 48 (lead0/follow0 and lead3/follow3), 93, 137, 92, 126 and 171.
+  - **Mismatch:** b28. It starts from I where the rig plays M; it's in QZ, out of QL.
+  - **Unused:** the unkeyed fallbacks for lead2/follow3 (`m11/handoff_z2`) and lead4/follow5 (`m12/handoff_s`). Every class tuck of those couples has its own key.
+- **Reach file:** `out/reach_QZ.json` (`reach3q.py`), for the 18 class tucks that play a swivel (all but lead3/follow3 at 48).
+  - **Frames:** from the hand-off's start (count 1.4) to the release's end.
+  - **Per frame, in his left hand bone's frame:** her shoulder, elbow and wrist.
+  - **Per frame, also:**
+    - her upper arm and forearm lengths;
+    - the arm solve's elbow swivel and forearm twist, best and played, and their costs;
+    - her wrist's flexion and deviation;
+    - the joints' bend;
+    - her turn, the hand-off's u and the table's weight.
+  - **Trimmed:** a first pass ran 22, 173 and 179 (lead5/follow0) into the couple's next tuck. Trimmed to each tuck's own release; the untrimmed copy is `out/old_reach_QZ_untrimmed.json`.
+
+**The coordinator's two tests at 60 and 84** (asked mid-stage; on a code copy `fz2q`, since the gate ran on `fz2`; `test3q.sh`, tables in `out/test3q_<cfg>.txt`):
+
+**1. Her elbow in the hand-offs** (`tuck_palms.arm_solve.elbow_path`, keyed couple@beat):
+- **How it works:** for each frame of the hold agent's round 16 path (`grip2/m16/arm_paths/elbow_paths16.json`, her elbow in his hand bone's frame):
+  - the arm solve takes the point of her elbow's circle nearest the path as its best;
+  - while steered, the swing may run at up to 1500 degrees a second. At the rig's 240, the swing would lag a path moving up to 7.6 cm a frame.
+- **QP** (QN, plus the paths, plus the release below):
+  - 60 (1200 to 1240): her elbow within 2.4 cm of the path; her wrist inside the palms' limits on every frame (QZ: 7 frames past, up to 56.4 at 1221); her hand's bend at most 50.5 (QZ: 72.3).
+  - 84 (1678 to 1716): her elbow within 1.0 cm; 2 frames past, 0.4 at 1698 and 7.9 at 1699 (QZ: 7, up to 45.9); bend at most 45.1 (QZ: 70.5).
+  - **Contact and armmesh:** both clean, at both tucks.
+  - **New snaps against QZ:** 1221 (her elbow 3.2 cm, her wrist 3.0) and 1684 (her elbow 3.6).
+  - **Accepted by the coordinator:** in the 4x clip her forearm rises with her hand into the high five, instead of her wrist bending at the end of a flat forearm.
+- **QQ** (QP with her forearm's turn freer while steered, 120 at 900 a second): 84 worse (22.1 at 1699). Dropped.
+- **Clips** (`renders/m5/hold_stage3p/`):
+  - `S3.2_QP_60_handoff_hands_halfspeed_1200_1240.mp4` (S3.2's camera, 4x);
+  - `side075_QP_lead2_follow3_84_handoff_hands_halfspeed_1678_1716.mp4` (S4.5 starts at 1756, after the hand-off).
+
+**2. Her wrist in the release** (`tuck_palms.release_neutral`): from the release's start until the re-form holds her, her hand turns toward wrist-neutral on her forearm as played the frame before.
+
+| Config | How | 60: wrist | 60: contact | 84: wrist | 84: contact |
+|---|---|---|---|---|---|
+| QN | the neutral enters only as the table's weight goes | 1288 to 1293 unchanged | adds 1301 at 5.1 mm | unchanged, 13 frames, up to 87.2 | palm on index 1783 to 1785 (3 frames) |
+| QP | the played hand turned about her wrist by the release's progress, full at 0.4 | 1289 on inside | sandwiched 1290 (16.5 mm), over 1291 | 5 frames, up to 41.4 | sandwiched 1769 (24.2), palm on index 1782 to 1785 |
+| QS | QP's turn only after the lift (0.4 to the release's end) | 1288 to 1293 still past (up to 43.9) | 1301 at 8.7 mm | 13 frames, up to 70.9 | palm on index 1783 to 1785 (3) |
+| QT | turned about her palm's middle, through the lift (full at 0.4) | 1290 on inside (1289: 10.1) | sandwiched 1290 (6.9 mm) | 5 frames, up to 41.4 | 1771 at 8.2 mm; palm on index 1779 to 1785 (7) |
+| QW | QT, the turn capped at 360 degrees a second through its blend | 1290 on inside (1289: 13.3) | clean (1275 only) | inside from 1777 (8.6 at 1775, as the weight goes) | palm on index 1783 to 1786 (4) |
+| QY | QW at 480 degrees a second, plus the palm keep-off for lead2/follow3 | as QW | 1292 at 6.0 mm | inside from 1775 | 1777 at 6.7 mm; palm on index 1784 to 1786 (3) |
+| QW2 | QW plus the palm keep-off for lead2/follow3 | as QW | as QW | as QW | as QW: the keep-off changed nothing |
+
+- **Why QT failed:** at full weight her hand's own turn limit is off (formed), so the turn followed the release's progress: 40 degrees in a frame at 1290. The keep-apart pushed at its full 3.3 cm a frame and still couldn't clear her fingers. QW caps it.
+- **Why the turn has to come early:** at 60 the release runs from about 1288 to 1295. The lift takes its first 40 per cent at full weight, so a turn that waits for the lift starts at about 1291 and can't bring her wrist in before the weight goes.
+- **Taken for QF (the coordinator's rule: contact first; at 60 one frame past is accepted):** QW.
+  - 84 keeps the 4-frame palm run (1783 to 1786, up to 8.2 mm) open.
+  - QY's faster turn brings her wrist in as the weight goes, but adds 1292 (6.0 mm) and 1777 (6.7 mm).
+- **Not the release:** 1284 to 1288 are past before it starts, in the swivel's own hold. The hold agent's reach rebuild covers them.
+
+**The next base** (on `fz2q`, not gated; each piece baked over its own frames):
+- **Round 16's hand-offs, fingers exact** (bakes, the hand-off plus 5 frames either side; per-frame tables `out/handoff_frames_<cfg>_<couple>_<beat>.json`):
+
+| Hand-off | Config | Sandwiched / over | Past 3 mm | Deepest | Apart | Her wrist past the palms' limits | New snaps against QZ |
+|---|---|---|---|---|---|---|---|
+| lead6/follow6 at 28 (from M) | QR | 567 only (3.33 mm, before the hand-off; fixed in QXb) | 567 | 3.33 at 567 | 583 to 589 | 7, up to 52.1 | 4, up to 4.3 cm |
+| lead5/follow6 at 74 (handoff_a) | QR | none | none | 2.84 | 1499 to 1504 | 8, up to 44.0 | 4, up to 5.8 |
+| lead5/follow0 at 173 (interim) | QU | none | none | 2.81 | 3483 to 3488 | 7, up to 47.4 | 2, up to 5.0 |
+| lead5/follow0 at 179 | QU | 3587 only (4.07, before the hand-off; fixed in QXb) | 3587 | 4.07 | 3604 to 3609 | 11, up to 41.9 | 2, up to 3.5 |
+| lead6/follow6 at 22 (from M) | QX | none | none | 1.8 | 464 to 469 | 1, 2.6 (with its elbow path) | 3, up to 4.3 |
+| lead6/follow6 at 48 (from M) | QX | none | none | 1.8 | 982 to 987 | none (with its path) | 2, up to 4.2 |
+
+  - Shots: S2.2 has 28's hand-off in frame at 9.7 m. S4.2, whose camera runs on slowed rig frames 1472 to 1516, has 74's in frame at 9.5 m (I first said S4.1, behind its camera: wrong). S6.4 has 173's behind its camera. S6.5 has 179's in frame at 11.6 m for 3588 to 3600.
+  - Clips (`renders/m5/hold_stage3p/`): `side075_QR_lead6_follow6_28_..._563_601.mp4`, `S2.2_QR_lead6_follow6_28_..._563_601.mp4`, `side075_QR_lead5_follow6_74_..._1478_1516.mp4`.
+- **Every elbow path in `elbow_paths16.json`** (QX, 13 paths; `out/qv_report_QX.txt`, the 15 hand-offs baked):
+  - **Wrists:** the paths take her wrist inside the palms' limits at 60, 48 (lead0/follow0 and lead6/follow6), 92, 171 and 179. Her elbow stays within 1.0 to 2.4 cm of the path.
+  - **Small residues:** 22 (2.6 at 464), 28 (0.2), 84 (7.9 at 1699), 93 (1.0) and 137 (6.9 at 2767). QZ had 3 to 9 frames past at each, up to 56.4.
+  - **Contact:** never sandwiched or over in any hand-off, except 567 and 3587 (below); 994 at 3.01 mm.
+  - **Confounded in QX:**
+    - **126:** the path file was rewritten at 16:24 while QX was solving, so the old chain played with b126's new path.
+    - **74:** now played on handoff_d (QXc).
+  - **A path that starts away from her elbow jumped there in a frame:** 92 (8.8 cm, snaps of 7.9 and 7.0 at 1843 to 1844), 126 (10.2 cm; 6.8 and 6.1), 28 (5.2; 3.7 and 4.2), 74 (3.3; 3.4 and 4.6).
+    - **Fix:** `ramp_in`, 6 frames eased in from each path's first row (QXd).
+    - At 92 and 28: never sandwiched, over or past 3 mm, and no new snaps against QX. 1843's 7.9 cm is gone.
+    - 1844 is still 5.4 cm against QZ. Steering lifts her elbow's speed limit to 1500 degrees a second from the path's first frame, while the ramp only eases the target. Ramping the limit with it should take it out; untested, not in QF.
+- **The frame before a hand-off, sandwiched in formed holds** (567 at 28, 3587 at 179, in every version since PG): not the fingers.
+  - Her place is kept to its offset from her own dance's hand, changing by at most 0.35 m/s (11.7 mm a frame). At 567 her own dance's hand steps 12.5 mm against his as the tuck's own steps begin. The limit held her 1.4 to 1.6 mm behind her place for one frame, and her pinky tip went between his ring and middle fingers.
+  - **Fix:** `hold_table.her_rate_formed_free`. In a settled hold (her weight, the settle and the nearness all at 1 on both frames; no chain, no release in progress, no re-form, no tuck "in" phase) her place may move 1 cm a frame more.
+    - The first version tested for "no release state". Through a whole tuck's window that state exists before the release starts, so it never fired (QX).
+    - Fixed in QXb: 28 and 179 have nothing sandwiched, over or past 3 mm, and no new snaps against QX.
+  - **A scan of QZ:** 1325 plain-held frames have her place behind by 0.5 mm or more, many up to 8 cm. The big ones are holds still settling, where the lag is how she forms. The rule leaves those alone.
+- **lead5/follow6's later-landing hand-off at 74** (`m16/handoff_d`, QXc): never sandwiched, over or past 3 mm (deepest 2.84 at 1494), apart 1500 to 1505.
+  - Her wrist is inside the palms' limits on every frame (at most a 46.5-degree bend), with its new path.
+  - 6 new snaps against QZ: the path's start at 1483 to 1484 (3.4 and 4.6 cm, before ramp_in), and 1500 to 1505 up to 5.6.
+- **b126** (`m16/handoff_d/lead0__follow1__b126`, with its path and ramp_in; QXe): never sandwiched, over or past 3 mm (deepest 2.42 at 2548), apart 2542 to 2547.
+  - Her wrist is inside the palms' limits on every frame (at most 38.4).
+  - 7 new snaps against QZ (the old chain without a path): the path's start at 2526 (4.1 cm, against 6.8 without the ramp), and 2541 to 2547 up to 5.3.
+
+**m6084, the hold agent's reach-rebuilt lead2/follow3 swivel at 60 and 84** (under the finger cap; QM6 is QF with it; bakes `bkW_QM6`, 1270 to 1300 and 1750 to 1780):
+- **Her wrist past the palms' limits:**
+  - 60: at most 24.7 (1283), against QF's 40.3 (1288).
+  - 84: at most 16.3 (1767), inside from 1769, against QW's 47.5.
+- **Contact:** never sandwiched or over, but new depth past 3 mm at 1288 (9.8 mm) and 1777 (12.4). Her palm on his index at 1780 (12.3, one frame).
+- **New snaps against QF at 60:** her right elbow 6.9 cm at 1293, 3.4 at 1295 and 3.3 at 1297.
+- **Not in QF**, by the coordinator's rule (nothing new sandwiched, over, past 3 mm or snapping). S3.2, S4.4 and S4.5 aren't re-rendered with it.
+
+**QF's animatic** (asked at the end of the stage; `renders/m5/hold_stage3q/animatic_QF/<shot>.mp4`, list in `shots_QF.txt`):
+- **How it was made:** each shot from its own camera over its plan's edit frames (the camera's first keys for them), 1x, 30 fps, plain-lit Eevee.
+  - It shows the shot's tuck couples, several at once where the shot has them (`shotcamq.py`, a copy of `shotcam.py`), with the rest of the class and the crowd hidden.
+  - Windows solved on QF (`animq.sh`): verse1 19 to 35 (`QFv1`), w, r, t74, z, chorus1 89 to 103 (`QFa`; S4.6a runs to 2015), b, chorus2 168 to 183 with three couples (`QFs6`), t179, chorus2 182 to 194 (`QFt185`).
+
+| Shot | Edit frames | Rig frames | Couples |
+|---|---|---|---|
+| S2.2 | 521 to 619 | same | lead6/follow6 (22, 28's hand-off) |
+| S2.7 | 939 to 1018 | same | lead0/follow0, lead3/follow3, lead6/follow6 (48) |
+| S2.8 | 1019 to 1077 | same | the same three (48's pivot and parting) |
+| S3.2 | 1163 to 1296 | same | lead2/follow3 (60) |
+| S4.2 | 1516 to 1595 | 1472.25 to 1515.74 (slowed) | lead5/follow6 (74's hand-off) |
+| S4.4 | 1676 to 1755 | same | lead2/follow3 (84) |
+| S4.5 | 1756 to 1835 | same | lead2/follow3 (84's parting) |
+| S4.6a | 1916 to 2015 | same | lead0/follow1, lead4/follow5 (92, 93) |
+| S5.7 | 2798 to 2858 | same | lead4/follow5 (137) |
+| S6.4 | 3440 to 3519 | same | lead0/follow2, lead5/follow0 (171, 173) |
+| S6.5 | 3520 to 3600 | same | lead0/follow2, lead5/follow0, lead3/follow5 |
+| S6.6 | 3601 to 3680 | same | lead5/follow0, lead3/follow5 (179) |
+| S6.8 | 3762 to 3841 | same | lead5/follow0 (185) |
+
+- **S4.1 to S4.3's cameras run on slowed rig frames.**
+  - **S4.2** shows rig frames 1472 to 1516, which is 74's hand-off, in frame at 9.5 m.
+  - **74's parting at 1569** falls in S4.3's frames, behind its camera.
+  - **The correction this forces:** my wrist tables (PG's and QZ's) and the QR message took shot frames as rig frames. So "74's worst at 1569 in S4.2" is wrong: no shot sees it. And 74's hand-off is in S4.2 (in frame), not behind S4.1.
+- **Two first-pass slips, fixed:**
+  - animq.sh's own mp4s failed: their frame lists were relative paths, which ffmpeg resolves from the list's folder.
+  - The camera files carry keys past the plan's last frame.
+  - `enc3q.sh` encoded every shot again, with absolute paths, from the plan's frame count. The first lists are kept as `old_shots_render.txt` and `old_shots_QF_first.txt`.
+- **Checked by eye:** S3.2 at 1289 and 1292, S4.6a's last frame, S6.5's middle. The dancers are posed and in frame.
+- **S3.2 here is QF's:** b60 with its elbow path, QW's release, and the old swivel (m6084 failed its bake). It isn't the render the coordinator's three conditions ask for.
+
+**Open:**
+- **Her wrist at the partings** (every tuck, 33 to 124 degrees past the palms' limits in QZ): the hold agent's reach-rebuilt swivels are the fix (60 and 84's m6084 is the first. It brings her wrist down to at most 24.7 and 16.3 there, but it adds depth at 1288, 1777 and 1780 and a 6.9 cm elbow snap at 1293, so it's out of QF; a smoothed version is being built).
+- **84's re-form:** her palm on his index 1783 to 1786, 4 frames, in QF. Neither the palm keep-off (QW2) nor anything else tried shortened it without adding depth elsewhere (QY).
+- **60's release:** 1289 is 13.3 degrees past the palms' limits for one frame (accepted). 1284 to 1288 are the old swivel's own hold, up to 40.3.
+- **The elbow path's start:** her elbow's speed limit should ramp in with the path (1844 at 5.4 cm).
+- **173:** waits for b173 and its path. lead5/follow0's interim hand-off there is 47.4 past the palms' limits at 3483 without a path.
+- **lead3/follow3 at 48:** no path yet; 12 frames past the palms' limits, up to 38.2.
+- **The re-forms still sandwiched or over in QZ:** 74 (1578), 93 (1958), 137 (2840 to 2841), 171 (3523), 179 lead3/follow5 (3684), 192 (3944 to 3945). Also the palm runs at 171 (8 frames), 179 lead3/follow5 (9) and 209 (8).
+- **192:** her palm on his index 3840 to 3847 and sandwiched 3861 to 3864, as in PG. Job 6's keep-off fades with the settle; holding it until the settle ends is untried.
+- **The frozen QF isn't gated.** The formed-hold rule touches every settled hold, and every elbow path every steered hand-off. Its windows outside the animatic's (crowd, clones, verse3, 185 to 209's) haven't been solved on it.
+- **Snaps against H3L:** QZ 88 (ND 68). verse1 at 48 carries the rise, from the rebuilt hand-offs.
+- **Job 5's guard** (easing the table's weight by how far past her wrist would go): not tried.
+
+**Slips:**
+- **I killed my own shell:** I stopped two mis-argued side clips (their frame range was given as 1858 to 93) with a `ps | grep` whose text was in my own command line, so it matched my shell and killed it. The two QB windows and QB's spot run survived; I queued the clips again with the right frames.
+- **QC's and QD's windows with hand-offs failed:** my new variable for the return's play-on (`RH9_`) had the same name as the hand-off chain's, so the six windows that play a hand-off failed. I renamed it (`RHq9_`), stopped QC's and QD's queued solves and spots by PID, and QE took their place.
+- **Code changed under queued solves:** each change was off unless a config switches it on. The rename fixed a crash only in configs with `return_hold`.
+- **The gate ran on `fz2` itself, not a copy.**
+  - From 14:53 every later change went into a copy, `fz2q`, so the gate's code stayed as `fz2_s3q_QZ` (no difference, checked at 15:17 and at the end).
+  - QF's code is frozen as `fz2_s3q_QF`.
+- **QR's first windows failed:** I wrote the two round 16 chain paths relative. Both windows failed to load them, and they were solved again with absolute paths. The broken config is kept as `cfg/old_QR_relpaths.json`.
+- **The formed-hold rule, twice wrong:**
+  - **QV's version** would have freed holds still settling, where her place lags up to 8 cm on purpose. I stopped QV's solves by PID before any finished, and the same config went again as QX with the rule narrowed.
+  - **QX's version** tested for "no release state", which exists through the whole tuck's window, so it never fired. Found with a debug solve, fixed in QXb.
+- **QX's 126 and 74 are confounded:** the hold agent rewrote the path file at 16:24 while QX was solving. QF uses a frozen copy of the paths for that reason.
+- **Two misstatements to the coordinator, both corrected in the next message:**
+  - I called QN's release result at 60 a bake when it was the table's rows.
+  - I said QN keeps QZ's contact at 60; it adds 1301 at 5.1 mm.
+  - I also gave QZ's hand-off wrist frames as 1219 to 1223; they are 1218 to 1224.
+
+**Code** (`fz2/blender/dance.py`; backup `fz2_pre_s3q`):
+- `tuck_palms.return_hold` (`floor`, `max_counts`, `eps_deg`): her arm's return played to its end (job 1).
+- `part_turn.lift_first`, `part_turn.lift_m`: the lift first, at full weight (job 3 (a)).
+- `tuck_palms.part_keep` (`m`, `heel_extra_m`, `rate_mps`, `until_set` or `until_tw`): her played hand kept off his (job 3 (b)); `_ht_clear_of` takes her played hand's transform.
+- `arm_solve.twist_part`, `twist_part_lead`, `swivel_dps_part`: the parting's twist and elbow (job 5).
+- `form.clear.keep_palms_pairs` (job 6).
+- `own_apart.pairs` ranges as dicts with their own settings (job 7).
+- `RET_DBG` debug prints.
+
+**Code after the gate** (`fz2q`, frozen for QF as `fz2_s3q_QF`; each piece off unless a config turns it on):
+- `arm_solve.elbow_path` (keyed couple@beat: `file`, `key`, `field`, `weight`, `dps`, `acc_dps2`, `twist`, `ramp_in`): her elbow steered to the hold agent's path. The swivel scan's best becomes the circle's point nearest the target.
+- `tuck_palms.release_neutral` (`until_w_her`, `weight`, `on_played`, `from`, `full_at`, `pivot: palm`, `dps`): her hand toward wrist-neutral on her played forearm through the release. The played forearm is stored each frame (`_ht_fa_played`).
+- `hold_table.her_rate_formed_free`: her place 1 cm a frame freer in a settled hold.
+- `LAGDBG` debug prints.
+- Scripts: `reach3q.py`, `tuckstart3q.py`, `startcheck3q.py`, `wrist3q.py`, `wristpf3q.py`, `test3q.sh`, `qv_report.sh`, `launchS4f.sh` and `spotf.sh` (the code directory from `FZ`), `shotcamq.py` (several couples at once), `animq.sh`.
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
