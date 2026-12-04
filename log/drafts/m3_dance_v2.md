@@ -11302,6 +11302,247 @@ lead2/follow3's swivel (m11/swivel_b) arrived at about 01:12 and is in the final
 - `.venv/bin/python -B scratch/m3_dance/r42/tuck173.py <window> <bakes> <forearm file> <key>`
 - `./pics3k.sh KF final; ./pics3k.sh JL before` (KG's S3.2 by shotcam.py directly)
 
+### Round 42, stage 3l: S3.2's re-form in I, hand-off z2, S3.2 for the human, her forearm and wrist (for decisions 175-ish)
+
+2026-12-04, 02:28 to about 04:06, in `scratch/m3_dance/r42/fz2` (backup from before the stage: `fz2_pre_s3l`). Base: KG (stage 3k's final). Window solves and spot bakes only, at most 4 of my Blenders through one lock. Nothing installed or committed.
+
+**The final config is `cfg/MI.json`.** It is KG plus:
+- **S3.2's low hold re-forms in I after the tuck** (`tuck_palms.reform_I`, lead2/follow3 only).
+  - Its table weight comes in over counts 5.62 to 6.4 for this couple only (`reform_by_couple`; every other couple keeps 5.62 to 6.12).
+  - It forms by its own settings (`reform_form`):
+    - her way over runs from 0 to 0.45 of the weight, at up to 6 a second;
+    - the clearing runs at 10 a second;
+    - her hand keeps up at 0.8 m/s;
+    - the settle starts from 0.35 of the weight, at 6 a second, from 0.4 to 0.7 of her way over, with her up to 1 to 3 cm behind.
+  - Job 1.
+- **The hold agent's hand-off z2 for lead2/follow3** (m11/handoff_z2, in place of m10/handoff_e). It is played by u_time, with her forearm leading by 0.1 u (`handoff_look_u`, 3 frames). Her hand's offset may move up to 3 times faster while the chain plays (`handoff_rate_mul`). Job 4.
+
+**How MI was gated:**
+- **rotation1:** MI's window is MH's to 0.0 cm. MH is the config S3.2's media and bakes were made from; `bkS_MH` covers 1163 to 1316 every frame.
+- **chorus1, chorus1 without the lean, verse1, verse3:** MI's windows are LU's to 0.0 cm. LU is LT under its own name (LT = KG plus LR's re-form and z2 without the rate multiplier).
+- So LU's full gate (`bkLU`, `out/report_LU.txt`) stands for those four windows. Nothing new plays outside S3.2's couple.
+
+**Answer first.**
+- **Job 1: done for the absolute rules. The touch rule still breaks for 5 frames.**
+  - S3.2 re-forms in I: never sandwiched, never over (KG had over at 1310 to 1313, up to 5.1 mm), and always with a way out from 1290 to 1316.
+  - The hover at full table weight has gone (KG: 11 frames, 1299 to 1309). She touches at 1306, as the weight reaches 1.0, and has settled by 1308.
+  - Before that she comes down from 25 to 8 mm over 1301 to 1305, at weights 0.62 to 0.99. That is 5 frames apart with gaps of 5 mm or more, so the brief's touch rule (weight 0.5 or more) still breaks there.
+  - The 19 trials either came down sooner with sandwiches, or bent her wrist up to 55 degrees past its limit (table below).
+  - verse1's and chorus1's tucks re-form in M without the over, so they keep M:
+    - verse1's low hold never re-forms after its tuck (the link lets go; the weight peaks at 0.8 at 1059);
+    - chorus1's re-form is past the window's end (1555).
+- **Job 2: done.** S3.2's clips and sheets are in `renders/m5/hold_stage3l/`, and their paths went to the coordinator. The head tilt reads as a dancer ducking under her arm.
+- **Job 3: not fixed. Both are traded against her wrist.**
+  - Her forearm into his (29.9 mm at 1253): keeping it off his harder gets 7.3 mm, but bends her wrist up to 29.5 degrees past its limit through the palms. Not taken.
+  - Her wrist as they part (13.6, 22.0, 10.3 at 1282 to 1284) is as in KG.
+- **Job 4:** lead2/follow3's hand-off z2 is in.
+  - It is clean except 1222: his middle fingertip is 16.1 mm into her palm, with her wrist 16.7 degrees past its limit.
+  - The knuckle steps 6.89 cm at 1221, which kinks.py counts as a 7.5 cm wrist snap.
+  - The other two tuck couples' chains didn't arrive.
+- **Job 5:** not reached.
+- **S4.2** still matches H3J (0.0 cm).
+- **Gate:**
+  - Never sandwiched in S3.2.
+  - Over: 5 in all (KG 9). The only one in rotation1 is his right hand's 1182, as in KG.
+  - 63 snaps (KG 61).
+
+**Job 1, S3.2's re-form in I.**
+- **Code** (`tuck_palms.reform_I`): once the tuck's palms have parted (count 5.6), the couple's hold forms in I (`formI`) and stays in I to its end, as a hold that formed in I does. The table's level I (`_ht_level` "I") comes in by the closeness. S3.2 isn't close there (closeness 0.02 to 0.1), so it stays level; rig_table9's I entries for this couple are rig_table7's.
+- **Trials.** Every config is KG with `reform_I` plus the settings listed; each was spot-baked every frame from 1280 to 1316 (`bkL1_<cfg>`, `reform3l.py`).
+  - Columns: apart at full weight (1.0); the touch rule's apart runs (weight 0.5 or more) with their largest gap; sandwiched; over; the deepest; her wrist's most past its limit, 1289 to 1316.
+  - KG, for comparison: apart 1299 to 1309 at full weight; over 1310 to 1313 (5.1 mm); her wrist 7.8 at most.
+
+| Config | Apart at full weight | Touch-rule runs | Sandwiched | Over | Deepest mm | Wrist past |
+|---|---|---|---|---|---|---|
+| LA | 1299 to 1313 | 1295 to 1313 (30 mm) | none | none | 2.8 at 1314 | 8.0 |
+| LB | 1301 to 1311 | 1295 (3 mm); 1301 to 1311 (29 mm) | 1297, 1299 | 1299 | 10.6 at 1299 | 19.1 |
+| LC | 1302 to 1307 | 1302 to 1307 (10 mm) | 1295 to 1298 | 1296 to 1298 | 13.7 at 1299 | 4.4 |
+| LD | none | none | 1294 to 1299 | 1296 to 1297 | 14.0 at 1294 | 4.7 |
+| LE | 1299 to 1302 | 1295 to 1302 (26 mm) | none | none | 6.8 at 1305 | 13.6 |
+| LF | none | none | 1295 to 1296 | none | 7.0 at 1295 | 8.2 |
+| LG | none | none | 1294 to 1297 | 1301 | 12.8 at 1296 | 8.4 |
+| LH | none | none | 1295 to 1296 | none | 7.0 at 1295 | 8.2 |
+| LI | 1299, 1301 to 1302 | 1295 to 1296 (18 mm); 1298 to 1299 (2 mm); 1301 to 1302 (3 mm) | 1297 | none | 9.5 at 1297 | 26.6 |
+| LJ (taken) | none | 1301 to 1305 (25 mm) | none | none | 3.5 at 1306 | 6.6 |
+| LK | 1302 | 1295 (4 mm); 1302 (1 mm) | 1296 to 1297 | none | 12.9 at 1297 | 22.1 |
+| LL | 1299 to 1301 | 1295 (14 mm); 1297 to 1301 (16 mm) | none | 1296 | 6.6 at 1296 | 47.3 |
+| LM | 1299 to 1301 | 1295 (14 mm); 1297 to 1301 (23 mm) | none | 1296 | 6.6 at 1296 | 47.3 |
+| LN | none | 1297 to 1301 (16 mm) | none | none | 2.5 at 1305 | 55.3 |
+| LO | 1299 to 1302 | 1295 to 1302 (26 mm) | none | none | 3.0 at 1304 | 13.6 |
+| LP | 1299 to 1303 | 1295 to 1303 (26 mm) | none | none | 3.1 at 1304 | 13.6 |
+| LQ | 1299 to 1306 | 1295 to 1306 (28 mm) | none | none | 5.8 at 1308 | 9.3 |
+| LR | 1299 | 1295 to 1299 (30 mm) | none | none | 4.3 at 1300 | 17.4 |
+| LS | 1299 | 1295 to 1299 (30 mm) | none | none | 4.3 at 1300 | 16.7 |
+
+- **What the settings were:**
+  - **LA:** the forming as before.
+  - **LB:** her way over at 6 a second, the settle from half way, the lift 3 cm, the settle at 8.
+  - **LC, LD:** no clearing lift, the keep-off at 0.8 cm, the lift at 1.5 cm (LD also catches up at 0.8 m/s).
+  - **LE:** catching up at 0.8 m/s, with the settle from half way and up to 1 to 3 cm behind.
+  - **LF to LH:** LE with lower lifts (LG also comes over at 4; LH settles at 4).
+  - **LI:** her way over, the clearing and the settle all inside the first half of the table weight.
+  - **LJ:** LI with the weight over 5.62 to 6.4. This is the one taken.
+  - **LK:** LI with lifts of 3 cm.
+  - **LL, LM, LN:** her way over by 0.35 of the weight at 10 a second (LM settles at 4; LN has the weight over 5.62 to 6.3).
+  - **LO, LP:** LE with the keep-off fading over a lag of 0.5 to 3 cm (LP settles at 4).
+  - **LQ:** LE catching up at 0.5 m/s.
+  - **LR, LS:** LO coming over by 0.6 of the weight at 4.5 a second (LS clears at 8).
+- **What the table shows:**
+  - With the clearing kept, she clears 2 to 10 cm above his hand before she comes over. Every way of coming down sooner either puts her fingers through his (sandwiched at 1294 to 1299) or bends her wrist (LN 55 degrees, LL 47).
+  - LJ is the only one with no apart frame at full weight, no sandwich, no over, her wrist at most 6.6 degrees past (less than KG's 7.8), and depth at most 3.5 mm.
+  - What remains is her 5-frame descent at weights 0.62 to 0.99.
+- **In the final** (`bkS_MH`, every frame):
+  - Apart at 1301 to 1305 (21.6, 24.8, 22.6, 16.9, 8.4 mm).
+  - Her fingers on his index from 1306: 3.52, 3.0, 2.69, 2.32, 2.08 mm at 1306 to 1310 (her palm on his index tip), then 1.6 mm with 8.5 cm2 from 1312.
+  - Her wrist past its limit at 1296 to 1300: 2.2, 6.6, 2.4, 0, 1.2.
+  - Snaps in the re-form: her right wrist at 1294 and 1296, her right elbow at 1294, 1296, 1300 and 1303 (KG: her elbow at 1294, 1305 and 1307).
+- **The first final** (MG, with LN's re-form) was rendered before I saw its wrist 55 degrees past at 1297. Its media are in `old_MG/`. LW's partial renders (LR's re-form) are in `old_LW_S3.2_cam1/` and `old_LW_S3.2_cam4/`.
+
+**Job 2, S3.2 for the human** (`renders/m5/hold_stage3l/`; plain-lit Eevee; MH, which is MI in rotation1):
+- **Clips:**
+  - `S3.2_MH_shot_1x_realspeed.mp4` (137 keys) and `S3.2_MH_shot_1x_halfspeed.mp4` (273): the shot's camera at its own framing, 1163 to 1299.
+  - `S3.2_MH_hands_4x_halfspeed.mp4` and `S3.2_MH_hands_4x_realspeed.mp4`: 4x, following the joined hands.
+  - The four `_to1316` versions carry on to 1316 with the camera held at its last key (the shot ends at 1299, before the re-form settles).
+- **Sheets:**
+  - `sheet_S3.2_MH_apart_or_past2mm_shot2x.jpg`: the shot camera at 2x, every frame from 1163 to 1316 where the hands are apart (table weight 0.5 or more, or joined by the tools, and not touching) or past 2 mm. 44 frames, labelled.
+  - `sheet_S3.2_MH_turn_shot1x.jpg`: the turn, every 3rd frame from 1245 to 1290 at the shot's framing.
+- **The 2x sheet** was first rendered with the 4x clip's smoothed tracking. Over these scattered frames the hands left the frame at 1249 to 1287. It was rendered again with each frame's own hands (`TRACK_SMOOTH=0`); the first is in `old_MH_cam2_smoothed/`.
+- **What I see:**
+  - **The head tilt:**
+    - At 1251 to 1263 she looks up at the joined hands, chin up, her head a little off her raised arm. It reads as a dancer ducking under her arm, not as more.
+    - From 1266 to 1278 her back is to the camera, so the tilt can't be seen.
+    - At 1281 to 1284 her arm comes down across her face (the turn's end).
+  - **The hand-off:** 1214 to 1219, her fingers slide off his index along his fingers. At 1221 to 1222 her fingers cross between his as her hand turns over his palm; at 2x this shows. They rise to the palms at 1223 to 1225, and the palms are upright together from 1228.
+  - **The re-form:** 1292 to 1298, her hand comes up from below and in front of his palm, 6 to 10 cm nearer the camera, not touching. At 1300 to 1305 it hovers over his index, coming down. From 1306 her fingers hook his index (I).
+  - **1188 to 1202,** the hold before the tuck, show her hand above his index while the table holds them. This is as in KG.
+  - **Not the rig:** the plain render shows her shirt through gaps in her hair cards at 1269 to 1275.
+
+**Job 3, her forearm into his, and her wrist as they part.**
+- **Her forearm:** in the final it is 28.8 to 29.9 mm into his forearm at 1252 to 1253, up to 24.6 into his upper arm (1253), and over 10 mm from 1245 to 1256 (armmesh, every frame). The arm solve's avoidance is the only lever on her elbow there:
+
+| Config | Forearm into his (mm) | Her wrist past, 1241 to 1263 |
+|---|---|---|
+| MH (the final) | 29.9 at 1253 | 5.0 at 1250 |
+| LY: her forearm and his kept apart along 0.95 of each forearm (was 0.7) | 41.7 at 1250 | |
+| ME: avoid_weight 1000 (was 200), a 1.5 cm pad | 7.3 at 1245 | 29.5 at 1250; over 15 from 1244 to 1262 |
+| MF: 3000 with a 2.5 cm pad | 6.6 at 1246 | 39.7 at 1250; over 18 from 1242 to 1262 |
+
+  - With the palms where they are, she can have the overlap or the bent wrist, not neither. My reading is that the palms' place (rig_table8's palms entry against the dance's raised hands) is what would fix both. Not taken.
+- **Her wrist as they part:** 13.6, 22.0, 10.3 degrees past at 1282 to 1284, as in KG.
+  - It goes past while the table still holds at 0.98 to 0.71, in KF (without the swivel) too.
+  - ME and MF make it worse (ME 26.4 and 43.5 at 1283 to 1284; MF 72.3 and 88.4).
+  - No fix tried beyond that.
+
+**Job 4, hand-off z2** (per frame: `out/handoff_frames_MH.json`, with `knuckle_step_cm` and `knuckle_second_diff_cm`; the swivel: `out/swivel_frames_MH.json`):
+- **Under decisions 173,** the hand-off from 1206 to 1233:
+  - never sandwiched, never over, always a way out;
+  - past 3 mm only at 1222, his Middle3 16.1 mm into her palm (KG had 12.5 at 1221 with handoff_e);
+  - apart 1223 to 1225 (3 frames, 5.9 mm).
+- **Her wrist** goes past at 1218 to 1222 (3.8, 17.9, 14.4, 7.8, 16.7), 1225 (10.5) and 1231 to 1232 (6.0, 3.6). The hold agent measured it 11.4 at most against H4I's forearm.
+- **Knuckle steps** (cm a frame): 1219 2.76, 1220 3.77, 1221 6.89, 1222 1.93, 1223 3.69, then about 3.1 to 1232. The second difference is 6.87 at 1221 and under 4.3 elsewhere. kinks.py counts 1221 as a 7.5 cm wrist snap, the stage's largest.
+- **Her hand keeping up** (`handoff_rate_mul` 3): without it (LZ and LV), her hand fell 0.6 to 1.3 cm behind the chain. That put her palm 5.5 mm onto his index at 1221 and her thumb 13 mm into his palm at 1226. With it those frames are 1.3 and 2.0 mm. 5 times faster (LX) is the same as 3.
+- **1222 is not explained.**
+  - Her hand is where the chain puts it (lag 0), and the chain's own sample at u 0.60 is 0.8 mm apart.
+  - Making both hands' fingers 3 or 8 times faster (MA, MB; `handoff_finger_mul`) changes nothing at 1222. At 8 times, without the rate multiplier (LV), 1206 became sandwiched.
+  - Her elbow swinging at 720 or 1200 degrees a second (MC, MD; `arm_solve.handoff_swivel_dps`, `handoff_acc_dps2`) takes her wrist only from 16.7 to 13.1 and 11.6 there, and 1222 stays 15.9 mm.
+  - My guess is the skin of her palm, bent at the wrist past its limit. It isn't checked.
+- **The swivel** in the final is as in KG: past 3 mm at 1275 only (3.1), apart 1265 (1.9 mm), and her forearm's turn reaches 225 degrees by 1288.
+- **Not in this stage:** the other two couples' chains.
+
+**The gate** (MI: rotation1 from `bkS_MH`; the rest from LU's `bkLU` and `out/report_LU.txt`):
+- **The brief, all four windows:**
+
+| | joined | sandwiched | over | no way out | past 2 mm | palm on index | apart (touch rule) |
+|---|---|---|---|---|---|---|---|
+| KG | 1066 | 22 | 9 | 86 | 64 | 74 | 155 |
+| MI | 1070 | 22 | 5 | 86 | 61 | 78 | 144 |
+
+  - **rotation1** (MI): 96 joined; never sandwiched; over 1 (his right hand's 1182, as in KG); no way out 2 (1182, 1183); past 2 mm 9; palm on index 9; apart 34.
+  - **S3.2's own line:** joined 93 from 1183 to 1316.
+    - Never sandwiched, never over; way out only 1183.
+    - Past 2 mm at 1217, 1222, 1249, 1255, 1266 to 1267, 1273 and 1275 (16.1 at 1222).
+    - Palm on index at 1204 to 1207 and 1306 to 1310.
+    - Apart 1188 to 1202 (as KG), 1223 to 1225 and 1301 to 1305.
+  - **rotation1's bake range:** MI's starts at 1163; LU's and KG's start at 1176. 1163 to 1175 add nothing joined.
+- **Snaps against H3L:** 63, largest 7.5 (KG 61, largest 5.8).
+  - rotation1 follow3's right wrist: 10, at 1220 to 1226, 1284, 1288, 1294 and 1296; 7.5 at 1221.
+  - Her right elbow: 14, at 1217, 1218, 1222, 1223, 1238 to 1240, 1270 to 1272, 1294, 1296, 1300 and 1303.
+  - Everything outside rotation1 is LU's, which is KG's.
+- **Wings:** rotation1 4 (KG 7). chorus1 12, verse1 25, verse3 11, as KG.
+- **The lead-only lean:** 0.00 cm.
+- **The whip at 203:** as KG.
+- **Her arm on the skin** (armmesh):
+  - S3.2: 0 into her head; 28.8 into his arm at 1252, every 2nd frame (29.9 at 1253, every frame).
+  - verse1 lead3/follow3: 6.6 at 1036 / 10.5.
+  - chorus1: 0 / 4.1.
+  - The other couples: 0 into her head; his arm 6.7, 0 and 11.5. All as KG.
+- **Decisions 173 on S3.2:** every phase passes.
+  - Hand-off: past 3 mm only at 1222 (16.1); apart 1223 to 1225, 3 frames, 5.9 mm.
+  - Palms: clean.
+  - Pivot: 3.1 at 1275; apart 1265.
+  - Turned: clean.
+  - Parting: not limited.
+  - The other tucks are as KG's (`out/report_LU.txt`).
+- **S4.2:** lead2 and follow3 match H3L to 0.0 cm over 1455 to 1535.
+- **Not covered:** lead2/follow3's second upright tuck, chorus1's beat 84 (parting 1759 to 1767), lies outside every gate window. The chains, the I re-form and the slower re-form are keyed by couple, so they would play there too.
+
+**Trials** (configs `cfg/L*.json`, `cfg/M*.json`; windows `rx/L*r`, `rx/M*r`):
+- **Job 1:** LA to LS (`bkL1_*`).
+- **The finals and their copies:**
+  - LT: LR plus z2. Its media were stopped.
+  - LU: LT, for the full gate.
+  - LZ: LO plus z2.
+  - LW: LT plus the rate multiplier (its media were stopped).
+  - MG: LN plus z2 plus the rate multiplier (rendered, set aside).
+  - MH: LJ plus z2 plus the rate multiplier.
+  - MI: MH with the slower re-form for S3.2's couple only.
+- **Job 4:**
+  - LV (fingers 8 times faster);
+  - LW and LX (her hand 3 and 5 times faster);
+  - MA and MB (LW with fingers 3 and 8 times faster);
+  - MC and MD (her elbow faster).
+  - Hand-off spot bakes: `bkH_*`, 1196 to 1250.
+- **Job 3:** LY, ME, MF (`bkL3_*`).
+
+**Stopped by PID:**
+- LT's media script before it rendered.
+- LW's two renders, its media script, its spot script and its sandwich tests (`bkS_LW` holds bakes and sandwich results only).
+
+**Slips:**
+- **The LW tests:** my first stop of LW's tests matched its own command line with `ps | grep`. It ended that shell (exit 144) before listing anything; the tests had already finished.
+- **The 2x sheet's tracking,** above.
+- **MG** was rendered before its wrist was read.
+- **Timeouts:** several wait loops ran past their timeouts and were checked again explicitly. The gate on LU was read only after GATE_DONE.
+- **dance.py edits while windows were running:**
+  - LU's windows had already loaded the code before the stage's later edits.
+  - LU's bakes ran after them, but every edit is inert without its config key, and LU sets none of them.
+
+**Debug prints:** none added. ARM_DIAG_FULL only adds a diagnostic.
+
+**Housekeeping:** the manifest was run at the end with no time limit: rc 0, 112740 files in `MANIFEST.sha256` (04:02 to 04:05).
+
+**Code** (`fz2/blender/dance.py`):
+- `tuck_palms.reform_I` (the re-form in I) and `reform_form` (the re-form's own forming settings, merged into `hold_table.form`);
+- `reform_by_couple`;
+- `handoff_rate_mul` and `swivel_rate_mul` (her hand's offset rate while a chain plays);
+- `handoff_finger_mul` and `swivel_finger_mul` (fingers' speed while a chain plays; not in the final);
+- `arm_solve.handoff_swivel_dps` and `handoff_acc_dps2` (not in the final);
+- `shotcam.py`: `FRAMES`, `HOLD_TO`, `TRACK_SMOOTH` and a `cam2` mode.
+- **Scripts:**
+  - `reform3l.py` (the re-form frame by frame);
+  - `s3l_s32.sh` (S3.2's renders and bakes);
+  - `media3l.py` (clips, the frame list, the 2x sheet).
+
+**Commands:**
+- `./s3l_s32.sh MH`
+- `.venv/bin/python -B scratch/m3_dance/r42/media3l.py mp4 MH`, then `list MH`; then `FRAMES=$(...) HOLD_TO=1316 TRACK=1 TRACK_SMOOTH=0 blender ... shotcam.py -- rx/MHr/cap.pkl rotation1 lead2,follow3 S3.2 renders/m5/hold_stage3l/S3.2_MH_cam2 cam2 camera`; then `media3l.py sheet MH`
+- `.venv/bin/python -B scratch/m3_dance/r42/handoff_frames.py MH bkS_MH lead2/follow3 1196 1250`
+- `.venv/bin/python -B scratch/m3_dance/r42/swivel_frames.py MH bkS_MH lead2/follow3 1246 1292`
+- `.venv/bin/python -B scratch/m3_dance/r42/reform3l.py <cfg> bkL1_<cfg>`
+- `ARM_DIAG_FULL=1 ./g3j_gate.sh LU bkLU; ./s3k_report.sh LU scratch/m3_dance/r42/bkLU`
+- `.venv/bin/python -B scratch/m3_dance/r42/g3h_brief.py MH bkS_MH`
+- `.venv/bin/python -B scratch/m3_dance/r42/kq.py MI H3L`
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the

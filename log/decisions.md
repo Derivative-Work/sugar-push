@@ -3557,3 +3557,17 @@ Decisions 173, 174.
   1. The hand-offs, class first, from lead2/follow3's recipe, with each apart stretch at most 7 frames at that tuck's own tempo.
   2. lead3/follow3's swivel from 180 degrees, built from a turned-round entry (round 8's), and lead4/follow6's.
   3. The crowd's upright tucks in batches: palms entries, then swivels, then hand-offs.
+
+## 176. 2026-12-04 — Rig round 42, stage 3l: MI is the base; S3.2 goes to the human as work in progress; next, the dance's own brush at 1182 and the hand-off frame at 1222 (agent, from production log 153; for M5)
+
+Decisions 174, 175.
+- **MI is the base,** not installed. It is KG plus S3.2's hold re-forming in I after the tuck, and the hold agent's high-five hand-off (z2) with her forearm leading by 3 frames.
+  - **The main hand never breaks the human's rules in S3.2's window.**
+  - **The re-form:** no hover at full weight. As she comes over, her hand is apart for 5 frames while the table's weight ramps; that is taken, because every faster way over sandwiched her fingers or bent her wrist up to 55 degrees past.
+- **S3.2 went to the human as work in progress,** so they can judge how the tuck reads, with its faults listed. Leaving 1182 off that list was my miss; it goes in the next note to the human.
+- **Next, for the rig, in this order:**
+  1. **rotation1 1182:** the dance's own brush of the other hands, his index on her back, inside S3.2's shot.
+  2. **The hand-off at 1222:** his middle fingertip 16 mm into her palm in the rig, where the hold agent's chain is 0.8 mm clear. To be found by comparing the rig's two hands at that frame with the chain's pose.
+  3. **Her forearm over his** as the hands go up (up to 3 cm at 1253): by moving where the palms meet, not by bending her wrist further.
+  4. **Forearm files for every class tuck,** so the hold agent checks each couple's poses against that couple's own arm.
+  5. **The other couples' chains** as they arrive. lead2/follow3's second upright tuck at chorus1's beat 84 gets its own gate window.
