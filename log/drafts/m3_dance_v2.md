@@ -11074,6 +11074,234 @@ Wrists come from `out/forearm_others_{H3Lx,JL}.json` (exportfa.py); the rest fro
 - `./pics3j.sh JK final` (JL's S3.2 by shotcam.py directly)
 - the exports, with `exp_fa.sh` and `exp_other.sh` from the session scratchpad: `out/forearm_tucks_JL.json`, `out/forearm_others_JL.json` (and `_H3Lx`).
 
+### Round 42, stage 3k: 1311, her arm through her head, chorus1's entry, the first swivel, every upright tuck (for decisions 174-ish)
+
+2026-12-04 00:23 to about 02:15, in `scratch/m3_dance/r42/fz2` (backup before: `fz2_pre_s3k`). Base: JL (stage 3j's final). Window solves only, at most 4 of my Blenders through one lock. Nothing installed or committed. The tuck checks use decisions 173's limits from now on (`tuck173.py`).
+
+**The final config is `cfg/KG.json`, full gate `bkKG`.** It is JL plus:
+- **The swing isn't eased once the tuck's arm solve is over** (`arm_solve.acc_return_dps2` 100000; speed still at most 120 degrees a second): job 1's fix, which holds alone but not with the tilt and the swivel (below).
+- **Her head tilted up to 12 degrees away from her raised arm** through the turn (`arm_solve.head_tilt_deg`): job 2.
+- **The entry's lift at 0.7 cm** (`entry_lift_m`, was 1.2): job 3.
+- **The hold agent's swivel for S3.2** (m11/swivel_b, `swivel_chains`), played by her forearm's own turn: job 4.
+
+KF is the same without the swivel; KS is KG under another name (its per-frame tables and bakes).
+
+**Answer first.**
+- **Job 1: the cause is found and the fix works alone, but the final is still over.**
+  - Both JL changes (the swing eased at 4000, avoidance at 200) bring the over back, through her arm's eased return after the tuck. Not easing that return (K9) removes it.
+  - With the head tilt as well (KF), 1312 is over again, with the hands not touching. With the swivel too (KG, the final), 1310 to 1313 are over, up to 5.1 mm deep (JL 1311 to 1313, up to 2.1).
+  - Eight more tries (spot bakes) didn't clear it: the re-form later or slower, her elbow's swing back faster, the chain held at 180 degrees, and the forming's settle faster or waiting less. The fastest swing back cut it to 1311 to 1312, up to 0.3 mm, but made elbow snaps up to 10 cm. Open.
+- **Job 2:** the head tilt does it; raising the hands didn't.
+  - 12 degrees takes her upper arm out of her head on the skin in S3.2 and chorus1, and to 6.6 mm in verse1 (JL 25.5, 31.5, 13.0).
+  - His arm and her wrist in the pivot are unchanged.
+  - Raising the joined hands 6 or 10 cm took 7 to 11 mm off, but put her forearm 10 mm further into his arm, her wrist past in the turned pose, and his shoulder past its own window's range.
+- **Job 3:** the 8 frames apart are the old hand-off's 4 cm lift (apart 1498 to 1512 in every version, H4J included), not the entry's.
+  - At 0.7 cm the entry's lift adds no apart frame and brings no sandwich back.
+  - Getting to 3 frames needs the hold agent's hand-off for lead5/follow6.
+- **Job 4:** S3.2's swivel plays and passes decisions 173 through the pivot and turned pose: never sandwiched or over, past 3 mm at 1275 only (3.1), apart 1 frame (1.9 mm), her wrist in range. Table: `out/swivel_frames_KS.json`.
+  - Her forearm's turn in the rig reaches about 180 degrees while the table holds, not the 420 the chain assumes.
+  - The other chains hadn't arrived.
+- **Job 5:** done, `out/upright_tucks.json`, sent: 86 upright tucks (19 class, 67 crowd), 23 flat.
+- **Job 6:** not reached.
+- **S4.2:** still matches H3J: lead2's and follow3's joints as H3L's to 0.0 cm over 1455 to 1535.
+- **Gate on KG:** the brief's counts are JL's or better except 1 more over (S3.2's re-form) and 1 more past 2 mm. rotation1 has no sandwich (JL 1), and 16 fewer apart frames. 61 snaps (JL 52), max 5.8 as JL. The lean holds, and no follower's head is in her arm on the skin except verse1's 6.6 mm.
+
+**Job 1, rotation1 1311 to 1313** (his index over the back of her fingers as S3.2's hold re-forms). Each config's re-form (1296 to 1316) baked every frame (`spot.sh`, `bkK1_*`):
+
+| Config | What differs | 1311 to 1313 |
+|---|---|---|
+| JF (stage 3j) | swing eased at 2000, avoidance 100, old hand-off | clean |
+| JH | JF plus the hand-off chain | clean |
+| J10 | JF with the swing eased at 4000 | over 1311 to 1313 |
+| J11 | J10 with avoidance at 200 | over 1311 to 1313 |
+| K10 | JL with the swing eased at 2000 (avoidance 200, chain) | over 1311 to 1313 |
+| K1 | JL with the swing easing back after the tuck (after count 5.6) at 2000 | over 1311 to 1313 |
+| K2 | the same at 1000 | over 1311 to 1314 |
+| K9 | JL with the swing not eased after the tuck (acc_return 100000) | clean |
+
+- **Both JL changes bring it back:** the faster easing (J10) and the stronger avoidance (K10). Either one leaves her elbow further from the dance's own at count 5.6, where the tuck's arm solve ends.
+- **Why:** her arm's eased swing back to the dance's own elbow is still under way when the low hold re-forms (counts 5.62 to 6.12 and the settle after). Through that swing her hand comes onto his index from the back.
+- **The fix** (in the final): the swing isn't eased once the tuck's arm solve is over (`arm_solve.acc_return_dps2` 100000; its speed is still at most 120 degrees a second there).
+  - K9 has no over at 1311 to 1313 and nothing past 2 mm.
+  - Her hand reaches his 3 frames later: apart to 1313 (JL to 1310, then the over).
+  - Easing it more slowly (K1, K2) made it worse.
+
+**Job 1 in the final:** the tilt and the swivel bring the over back. Same spot bakes:
+
+| Config | What differs | Over |
+|---|---|---|
+| KF (gate) | K9 plus the head tilt and the entry's 0.7 cm | 1312, hands not touching |
+| KG (gate, the final) | KF plus the swivel | 1310 to 1313, up to 5.1 mm deep |
+| KH | KG, the re-form slower (counts 5.7 to 6.4; was 5.62 to 6.12) | 1311 to 1314, up to 6.1 mm |
+| KI | KG, the re-form later (5.9 to 6.5) | 1313 to 1315, up to 7.7 mm |
+| KJ | KG, her elbow's swing back after the tuck up to 240 degrees a second (`arm_solve.return_dps`; was 120) | 1310 to 1313, up to 5.9 mm |
+| KK | the same at 480 | 1311 to 1312, up to 0.3 mm; elbow snaps up to 10.0 cm at 1296 to 1301 |
+| KL, KM | KG and KK with the chain held at 180 degrees beyond it (`swivel_cap_deg`) | KL 1310 to 1313, up to 5.9 mm; KM 1311 to 1312, up to 0.2 mm |
+| KN | KG, the forming's settle up to 12 a second (`form.settle_rate`; was 6) | 1310 to 1312, up to 6.3 mm |
+| KO | KG, the settle waiting less for her to arrive (`form.arrive_m` 0.5 to 4 cm; was 2) | 1309 to 1310, up to 4.3 mm; sandwiched at 1312 |
+
+- **Where it happens:** the over comes as her hand settles onto his. She is over his hand by 1303, and the settle waits for her to arrive (set 0.21 from 1305, 0.41 from 1309). `strip_final_S32reform.jpg` shows it frame by frame.
+- **What's left:** none of the re-form's, the swing's or the settle's settings moves it off, only along. The settle's path itself would have to change, and its settings reach every forming in the dance. Not started inside the box.
+
+**Job 2, her arm through her head in the turn.** Measured on the skin (`armmesh.py`, every 2nd frame), mm into her head / into his arm:
+
+| Config | S3.2 | verse1 | chorus1 |
+|---|---|---|---|
+| JL | 25.5 / 29.6 | 31.5 / 10.5 | 13.0 / 4.1 |
+| K5: the joined hands 6 cm higher through the turn | 17.9 / 39.8 | 20.7 / 0 | 13.0 / 4.1 |
+| K6: 10 cm higher | 17.8 / 40.4 | 23.6 / 0 | 13.5 / 4.2 |
+| K8: her head tilted 8 degrees away from her raised arm | 9.5 / 29.6 | (S3.2 only) | |
+| K11: 6 cm higher and tilted 8 | 5.0 / 39.8 | 6.1 / 0 | 7.4 / 4.1 |
+| K12: tilted 12 (the final's) | 0 / 29.6 | 6.6 / 10.1 | 0 / 4.1 |
+
+- **Raising the hands** (`tuck_up.over_extra_m`: the raised point over her head that much higher, eased in over counts 2.8 to 3.5 and out over 5.2 to 5.8):
+  - It takes 7 to 11 mm off her head in S3.2 and verse1, but puts her forearm 10 mm further into his arm in S3.2.
+  - Her wrist goes past in the turned pose (verse1: 18.9 at 1041 with 6 cm, 24.7 at 1042 with 10 cm; JL 4.9).
+  - His shoulder goes past the elevation his own arm reaches in that window: S3.2 up to 142 degrees (H3L's highest there 135; JL 137.7), on 13 frames, and verse1 up to 136 (H3L 132), on 8. That is still well inside what his arm does elsewhere (168 in chorus1).
+- **The head tilt** (`arm_solve.head_tilt_deg`): her neck turned about her facing line, away from her raised arm, eased in over counts 3.5 to 4.2 and out over 5.0 to 5.6, the side chosen each frame to take her head further from her shoulder.
+  - 8 degrees takes S3.2's head overlap from 25.5 to 9.5 mm, with his arm and her wrist unchanged.
+  - Her wrist by phase is JL's to the tenth of a degree in S3.2.
+- **12 degrees (K12, the final):**
+  - her upper arm clear of her head in S3.2 and chorus1, and 6.6 mm in verse1 (JL 25.5, 31.5 and 13.0);
+  - his arm as in JL;
+  - her wrist as JL's through the pivot (S3.2 4 frames up to 4.2; verse1 none; chorus1 14 up to 16.2). In the turned pose it is a little further past: S3.2 5 frames up to 4.9 (JL 1, 2.6), chorus1 2 up to 8.0 (JL 1, 3.1).
+- **Raising the hands as well** (K11: 6 cm and 8 degrees) gets her head less far than 12 degrees alone, and costs his arm 10 mm and her wrist in verse1's turned pose. Not taken.
+- **Is 12 degrees more than "a few"?** It is visible as a lean of her head away from the raised arm, as she ducks under. The final tuck strips show it; if it reads as too much, 8 degrees gets S3.2 to 9.5 mm.
+
+**Job 3, chorus1's palms entry** (lead5/follow6). The hands are apart 1498 to 1512 in every version (H4J 1498 to 1511, JL 1498 to 1513). That stretch is the old hand-off's own: it lifts her hand 4 cm off his (`handoff_lift_m`) from about count 1.7. The entry's lift adds 1513 in JL.
+- K3, lift 0.4 cm: apart 1498 to 1512; past 2 mm at 1514 to 1515.
+- K4, lift 0.7 cm: apart 1498 to 1512; nothing past 2 mm after the hand-off (1495 only, the old hand-off's); never sandwiched or over at 1498 to 1530.
+- The final takes 0.7 cm. To bring the apart stretch to 3 frames needs the hold agent's hand-off for this couple in place of the old one (job 4). The old one's lift is what keeps them apart.
+
+**Job 4, the hold agent's new chains.**
+
+lead2/follow3's swivel (m11/swivel_b) arrived at about 01:12 and is in the final.
+- **How it plays** (code: `_ht_swivel_chain` and the swivel block in `table_hold`; config `tuck_palms.swivel_chains`, `swivel_key_field`):
+  - keyed by turn, 0 to 420; its 0-degree start is the palms entry it turns from (`from`);
+  - played by her forearm's own turn about the pivot axis from count 3.5 (the stand-in's angle), in place of the entry turned whole;
+  - both hands' fingers are the chain's;
+  - her arm is solved to it as before, by the palms limits, which is the test the chain's reach ranges are built from. I didn't read the ranges themselves.
+- **Per frame:** `out/swivel_frames_KS.json` (sent at about 01:20). KS is KF with the chain; KG is KS under its own name for the gate.
+- **Through the pivot and the turned pose (1259 to 1283):**
+  - never sandwiched, never over, always a way out;
+  - past 3 mm only at 1275 (3.1);
+  - apart only at 1265 (1 frame, 1.9 mm);
+  - her wrist inside the palms limits (past only at 1258 to 1259, 1.3 to 1.5, before the turn, and in the parting at 1282 to 1284, up to 22.0);
+  - her upper arm clear of her head on the skin.
+  - KF, with the stand-in: sandwiched at 1262, 9.7 mm at 1267, apart 1268 to 1275 for 8 frames up to 8.8 mm (over decisions 173's 6 frames).
+- **What the swivel costs elsewhere:**
+  - S3.2's re-form is over at 1310 to 1313 (job 1).
+  - Four more elbow snaps on follow3's right arm: 1270 to 1272 in the pivot and 1305 and 1307 in the re-form; 1303 has gone.
+- **The rig's turn is smaller than the chain assumes:** her forearm's own turn is 0 at 1260, 99 at 1271, 151 at 1275 and 179 at 1282, then 187 to 225 as they part. The chain's frames assume 7.5 degrees at 1263, 187.5 at 1285 and 420 at 1293. So its 0 to 180 plays while the table holds, and the rest as they part.
+- **Not in this stage:** the other two couples' swivels and all three new hand-offs (roll-first, re-spaced) hadn't arrived. The hand-off player with her forearm leading by 3 frames (`handoff_look_u` 0.1) and `handoff_frames.py` are ready for them.
+
+**Job 5, every upright tuck:** `out/upright_tucks.json` (sent at about 00:37). `tucklist.py` reads each floor's own plan with the rig's `_tuck_ups` under JL's config; nothing is solved.
+- **86 upright tucks:** 19 in the class, 67 in the crowd's 8 groups. The clones have none upright.
+- **23 flat ones** listed apart (4 class, 17 crowd, 2 clones).
+- **Per tuck:** floor, lead, follow, hands (his left with her right), beat, ears apart, and the frames of the hand-off, palms, pivot, turned pose and parting. For the class, also the config span holding the hand-off's start, its window, and whether the whole tuck fits.
+- Two class tucks run past their span's end: lead0/follow1 at 92 and lead4/follow5 at 93, both in chorus1.
+- The first version had every class tuck under verse1's window; it is moved to `out/old_upright_tucks_v1.json`.
+
+**The gate on KG** (`g3j_gate.sh KG bkKG`, then `s3k_report.sh KG`: all of it in `out/report_KG.txt`). Read after GATE_DONE.
+- **The brief, all four windows:**
+
+| | joined | sandwiched | over | no way out | past 2 mm | palm on index | apart (touch rule) |
+|---|---|---|---|---|---|---|---|
+| JL | 1049 | 23 | 8 | 86 | 63 | 74 | 174 |
+| KF | 1049 | 23 | 6 | 86 | 62 | 74 | 174 |
+| KG | 1066 | 22 | 9 | 86 | 64 | 74 | 155 |
+
+  - Only rotation1 differs between KF and KG; the other windows match to 0.0 cm.
+  - rotation1's over in KG: 1310 to 1313 (job 1), plus his right hand's 1182 as in JL.
+  - S3.2 (lead2/follow3): joined 89 frames (JL 73); apart 1188 to 1202, 1223 to 1225 and 1295 to 1310. The pivot's 1268 to 1284 has gone.
+- **Snaps against H3L:** 61, max 5.8 (JL 52, KF 57; max 5.8 in each).
+  - KG's are KF's plus follow3's right elbow at 1270 to 1272 and 1305 and 1307 (1303 gone).
+  - KF's are JL's plus verse1 follow3's elbow (1053, 1056 to 1058), rotation1's 1303 and chorus1 follow6's 1549 to 1550.
+- **Wings, the lean, the whip:**
+  - Wings as JL: rotation1 7, chorus1 12, verse1 25, verse3 11. KF had 6 in rotation1.
+  - The lead-only lean is 0.00 cm.
+  - The whip at 203 is as JL.
+- **Her arm on the skin** (armmesh, every 2nd frame; into her head / into his arm, mm):
+  - S3.2: 0 / 29.6 at 1252 (before the turn, as JL).
+  - verse1 lead3/follow3: 6.6 at 1036 / 10.5.
+  - chorus1: 0 / 4.1.
+  - The other couples, which have no table (lead0/follow0, lead6/follow6, lead3/follow5): 0 in her head. His arm as JL: 6.7, 0 and 11.5.
+
+**Decisions 173's limits on the tucks, KG** (`tuck173.py` on the gate's bakes, with every tuck piece's gaps from `handgap.py`; the palms at most 3 frames apart under 5 mm, as decisions 165's transitions; the parting not limited, since they part): 
+- **S3.2, lead2/follow3: every phase passes.**
+  - Hand-off: past 3 mm at 1206, 1220, 1221 (12.5) and 1226, as in KF. Apart 1223 to 1225, 3 frames, 9.2 mm.
+  - Palms: clean.
+  - Pivot: 3.1 mm at 1275 only; apart 1265, 1 frame, 1.9 mm.
+  - Turned: clean.
+  - KF broke the pivot (apart 1268 to 1275, sandwiched 1262).
+- **verse1, lead3/follow3** (the old hand-off, no swivel chain yet):
+  - The hand-off breaks: apart 981 to 990, 10 frames, 33.1 mm; sandwiched 973 to 980; over 974 to 976.
+  - Past 3 mm: the palms at 997 to 1002 (up to 13.3), the pivot 6 frames (up to 10.7).
+  - Sandwiched 1026 in the pivot and 1048 to 1049 in the parting.
+- **chorus1, lead5/follow6:**
+  - The hand-off breaks: apart 1498 to 1512, 15 frames, 26.4 mm (job 3); sandwiched 1494 to 1497.
+  - The pivot breaks: apart 1546 to 1553, 8 frames, 7.7 mm; past 3 mm 1541 to 1545 (up to 11.7).
+- **The other upright tucks, without the table** (lead0/follow0 and lead6/follow6 at verse1's 48, lead3/follow5 at verse3's 209; as KF):
+  - Every hand-off breaks: 10 to 15 frames apart, up to 33 mm, with sandwiches and overs.
+  - lead0/follow0 sits 10.6 mm deep through its palms and pivot.
+  - lead6/follow6 is apart by 1 to 2 mm for 14 and 17 frames.
+  - lead3/follow5 sits 8.4 mm deep through its palms and pivot.
+  - These are the tucks the hold agent's chains are for.
+
+**S4.2:** lead2's and follow3's joints match H3L's (H3J's base) to 0.0 cm over 1455 to 1535 in KF and in KG.
+
+**Pictures** (`renders/m5/hold_stage3k/`, 4x, side over above, every 3rd frame, labelled):
+- **Before (JL):** `strip_before_tuck_{S32,v1,c1,v1_l0f0,v1_l6f6,v3_l3f5}.jpg` and `strip_before_S32reform.jpg`.
+- **Final (KG):** `strip_final_tuck_*.jpg` and `strip_final_S32reform.jpg`.
+  - S3.2's are rendered from KG.
+  - The others are from KF, which is KG to 0.0 cm outside rotation1.
+- `old_KF_final_tuck_S32/` and `old_KF_final_S32reform/` hold KF's S3.2 renders, made before the swivel came.
+
+**Trials** (configs `cfg/K*.json`; windows `rx/K*`; spot bakes `bkK1_*`, `bkK3_*`, `bkK5_*`):
+- **Job 1 (1311):** K1 and K2 (the return eased at 2000 or 1000), K9 (not eased: taken), K10 (eased at 2000 throughout), K13 (the return at 8000: over at 1312).
+- **Job 3:** K3 (lift 0.4 cm: 2 frames past 2 mm at 1514 to 1515), K4 (0.7 cm: taken).
+- **Job 2:** K5 and K6 (hands 6 and 10 cm higher), K8 (tilt 8), K11 (6 cm and tilt 8), K12 (tilt 12: taken).
+- **Job 1 again, after KG's gate:** KH (the re-form slower), KI (later), KJ and KK (her elbow's swing back at 240 and 480 degrees a second), KL and KM (the chain held at 180), KN and KO (the settle faster, or waiting less). Spot bakes `bkK1_KH` to `bkK1_KO`.
+- **The finals:** KF (jobs 1 to 3), KS (KF plus the swivel), KG (KS for the gate).
+- JF's, JH's, J10's and J11's re-forms were baked again for job 1 (`bkK1_J10`, `bkK1_J11`, `bkK1_JH`).
+- No process was stopped this stage.
+
+**Slips:**
+- The first upright tuck list put every class tuck under verse1's window. The class's plan is the whole dance's, so each tuck was first seen from verse1's floor. Corrected (each tuck's span by its hand-off's start); the first version is moved to `out/old_upright_tucks_v1.json`, and the path went to the coordinator only after the fix.
+- `tuck173.py`'s first version held the turned pose and the parting to the palms' 3 frames. Now the turned pose is under the swivel's 6 frames and 8 mm and the parting isn't limited. Every number here is from the second version.
+- `handgap.py` added `gap_LeftRight.json` files into stage 3j's `bkJL` and `bkJLh` bake folders. Nothing there changed.
+- The KF gate's last contact test (verse3's lead3/follow5) ran about 10 minutes after the others. The report waited for GATE_DONE in the log.
+- KL's config was written with its note garbled ("KG is KL: ...") and corrected a few seconds after its window was launched. Its settings were checked equal to KG's plus the cap.
+- KF has 5 more snaps than JL (57 against 52): verse1 follow3's right elbow at 1053 and 1056 to 1058, rotation1's at 1303, chorus1 follow6's at 1549 to 1550. They come with the un-eased return (K13, eased at 8000, has them too) and the tilt's new elbow places.
+
+**Debug prints:** KEEPDBG, LINKDBG and HTDBG print only when their variables are set. ARM_DIAG_FULL only adds a diagnostic.
+
+**Housekeeping:** the manifest was run at the end with no time limit: rc 0, 109341 files in `MANIFEST.sha256` (02:10 to 02:13).
+
+**Code** (`fz2/blender/dance.py`):
+- `arm_solve.acc_return_dps2` (the swing's easing after the tuck);
+- `arm_solve.head_tilt_deg` and `head_tilt_counts` (her neck turned about her facing line, away from her raised arm);
+- `tuck_up.over_extra_m`, `over_in` and `over_out` (the raised point higher through an upright tuck's turn; not in the final);
+- `_ht_swivel_chain`, `swivel_chains` and `swivel_key_field` (the swivel chain played by her forearm's turn, its start the palms entry);
+- `arm_solve.return_dps` (her elbow's swing back after the tuck; not in the final) and `tuck_palms.swivel_cap_deg` (the chain held beyond an angle; not in the final).
+- **Scripts:**
+  - `tucklist.py` (every upright tuck);
+  - `hisshoulder.py` (his shoulder against his own window's range);
+  - `handgap.py` (the hands' gap on every baked frame);
+  - `tuck173.py` (decisions 173's limits);
+  - `swivel_frames.py`;
+  - `s3k_report.sh`;
+  - `pics3k.sh`.
+
+**Commands:**
+- `ARM_DIAG_FULL=1 ./g3j_gate.sh KG bkKG`
+- `./s3k_report.sh KG scratch/m3_dance/r42/bkKG`
+- `BL=$D/fz2/blender GRIP_JSON=$D/cfg/JL.json blender -b --factory-startup -t 4 --python $D/tucklist.py -- $D/out/upright_tucks.json class clone crowd`
+- `.venv/bin/python -B scratch/m3_dance/r42/swivel_frames.py KS bkKS lead2/follow3 1246 1292`
+- `.venv/bin/python -B scratch/m3_dance/r42/handgap.py <bake> <lead> <follow>`
+- `.venv/bin/python -B scratch/m3_dance/r42/tuck173.py <window> <bakes> <forearm file> <key>`
+- `./pics3k.sh KF final; ./pics3k.sh JL before` (KG's S3.2 by shotcam.py directly)
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the

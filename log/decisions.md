@@ -3515,3 +3515,27 @@ Decisions 150, 165, 168, 170 to 172.
 - **Not yet:** the swivels and hand-offs.
   - On lead2/follow3 they come down to her thumb: between his ring and little fingertips at 135 and 172.5 degrees in the swivel, and its tip in his palm at the hand-off's landing.
   - The roll-first hand-off isn't pursued.
+
+## 174. 2026-12-04 — Rig round 42, stage 3k: KG is the base; S3.2's hold re-forms in I after the tuck; S3.2 goes to the human once the re-form passes (agent, from production log 151; for M5)
+
+Decisions 161, 170, 172, 173; human interventions 55.
+- **KG is the base,** not installed. It is JL with:
+  - her arm's swing back after the tuck not eased;
+  - her head tilting up to 12 degrees away from her raised arm through the turn, so her arm passes over her head, not through it;
+  - the entry's lift at 7 mm;
+  - the hold agent's swivel played in S3.2.
+- **S3.2's tuck passes under decisions 173,** from the hand-off through the swivel. Her wrist stays inside the palms limits through the turn.
+- **S3.2's hold re-forms in I after the tuck,** as it formed in I before it (decisions 161).
+  - Re-forming in M puts his index over her fingers as they come down (1310 to 1313).
+  - Easing her arm's swing differently doesn't clear that without bringing back elbow snaps of up to 10 cm.
+  - The human's rule for where M can't hold is his index under, in I (human interventions 55).
+  - The hover before the settle (11 frames there) is cut at the same time.
+- **The head tilt is kept** if it reads as a dancer ducking under her own arm from S3.2's camera. If it reads as more than that, 8 degrees is the fallback (S3.2's arm then 9.5 mm into her head).
+- **When the re-form passes,** S3.2 through the tuck is rendered from its shot camera at half and full speed, checked by eye, and sent to the human.
+- **Open:**
+  - her forearm into his at 1252 (29.6 mm, before the turn);
+  - her wrist as they part (up to 22 degrees past);
+  - 61 snaps;
+  - the other two tuck couples' chains;
+  - verse1 1026 and 1048 to 1049, and verse3 4228;
+  - the dance's own contacts.
