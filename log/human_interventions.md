@@ -786,3 +786,13 @@ Append-only. Every human action: when, what, and why.
   - Human interventions 49's "they do tip" meant this slight turn, not a turn to palm down.
   - The agent read it as his palm facing down through her turn (decisions 147, 170). That reading was wrong, and every swivel since round 9 was built on it.
 - **Done by the agent:** decisions 187. No work started, as the human asked.
+
+## 61. 2026-12-04 — As she turns under, her fingers pivot around his
+
+- **Asked by the agent** (decisions 187): with his palm facing forward, how does her hand stay with his while she turns under? Three options were offered: her palm turning on his, her fingers pivoting around his, or her hand coming off briefly as in the hand-off.
+- **Answer** (verbatim): "Follow's fingers pivot around lead's. Keep going for just the tuck fix, and send me animatics for them as you have progress"
+- **Read as:**
+  - From the palms (palm to palm, his fingers up), her hand rises until her fingers lie loosely over his fingertips. As she turns under, they pivot around his fingers, about the line his fingers point along.
+  - His hand keeps facing forward. Nobody grabs, and her fingertips never sit between two of his fingers (human interventions 56).
+  - The work resumes for the tuck fix only. Animatics go to the human as it progresses.
+- **Done by the agent:** decisions 188; the rig and hold agents restarted on the tuck fix alone.

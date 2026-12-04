@@ -3765,3 +3765,19 @@ Decisions 147, 170, 178, 184, 185, 186; human interventions 48, 49, 59, 60.
   - her fingers pivoting round his;
   - her hand coming off briefly as in the hand-off.
 - **The resume order of decisions 186 changes.** First come stills of the tuck's turn with his palm forward, for the human, and the question above. Then the rig drops the tip-over and the hold agent rebuilds the turn. QF's gate and the parting's wrist are judged after that.
+
+## 188. 2026-12-04 — The tuck's turn is her fingers pivoting around his, his palm forward; work resumes for the tuck fix only (agent, from human interventions 61; for M5)
+
+Decisions 183 to 187; human interventions 48, 56, 59, 60, 61.
+- **The turn:**
+  - The hand-off lands palm to palm, his fingers up (as built).
+  - From about count 3.0 her hand rises along his palm until her fingers lie loosely over his fingertips, her palm on top.
+  - Through her turn, her fingers pivot around his fingers, about the line they point along, by her own turn. His hand keeps facing forward. Her hand turns with her body, so her forearm doesn't have to twist through the turn.
+  - She lets go by lifting her fingers up off his, then the rig hands her back as before: lift first, played hand kept apart, turned toward neutral.
+- **The rules:**
+  - Nobody grabs: her fingers loose, his fingers together, his thumb clear.
+  - Her fingertips never between two of his fingers.
+  - Contact at 3 mm or less, stand-off as decisions 178 set it, her arm in reach from her shoulder.
+  - Fingertips at 2 cm a frame or less, and corners within decisions 183's targets.
+- **The slight downward turn for a much shorter follower** (human interventions 60). My default, to be shown in the first animatic and changed if the human says so: none while she is within 12 cm of his height; past that, 1 degree per extra centimetre, at most 15 degrees.
+- **Scope:** only the tuck fix (palm forward, the finger pivot, its release). Animatics of the hold shots go to the human as each step plays, S3.2 first. The other open items wait.
