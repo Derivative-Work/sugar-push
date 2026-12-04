@@ -31802,3 +31802,279 @@ bash scratch/m3_dance/grip2/m12/sched12.sh <queue> <max> ; bash scratch/m3_dance
   - lead4/follow6's raised palms entry;
   - the 8 crowd palms entries.
   - rig_table12 is the table.
+
+## 156. 2026-12-04 — M3/M5: rig round 42, stage 3n: S3.2's free hands kept apart; the hold agent's swivels play in six tucks and pass through the turn; the partings fail because the rig lets go by count; not installed (built by a subagent, reviewed by the agent; decisions 178, 179; Blender 5.2.5)
+
+### Round 42, stage 3n: S3.2's free hands at 1266, whether the forearm overlap shows, round 12's chains, the holds at the hand-offs' starts — draft log section
+
+2026-12-04, 06:14 to about 09:00, in `scratch/m3_dance/r42/fz2` (backup from before the stage: `fz2_pre_s3n`). Base: ML (stage 3m's final). Window solves and spot bakes only, at most 4 of my Blenders through one lock. Nothing installed or committed. The tucks are now checked against decisions 178's swivel rules (`tuck178.py`).
+
+**The final config is `cfg/NI.json`.** It is ML plus:
+- **S3.2's free hands kept apart at 1266** (`hold_table.own_apart.pairs`: lead2's right and follow3's left kept 7 cm apart bone to bone, pushed at up to 1.0 m/s, eased at 15 m/s2, between beats 62.7 and 64.0): job 1.
+- **lead4/follow5's hand-off from round 12** at its tucks at 93 and 137 (`chain_beats`), and lead4/follow5's, lead4/follow6's and lead6/follow6's palms entries from rig_table12 (`tuck_palms.entry_files`): job 3.
+- **The hold agent's round 13 swivels, keyed by couple and beat:** lead2/follow3 at 60 and 84, lead5/follow6 at 74, lead4/follow6 at 192, lead4/follow5 at 93 and 137, lead6/follow6 at 22, 28 and 48. An entry with no pivot chain takes its turn axis from the swivel (new code). Job 3.
+- **lead4's free hands kept apart** as at 1266 (`own_apart.pairs`, a list of beat ranges per pairing).
+- **The hold agent's swivels with the lift past 195** (`m13/swivel_b`) for lead5/follow6 at 74, lead4/follow6 at 192 and lead2/follow3 at 60 and 84 (configs NG, NH, NI). Only 192's moves anything (below).
+
+**How it was gated, window by window** (the box didn't hold a full gate on NI):
+- **ND's full gate** (`g3n_gate.sh ND bkND`, `out/report_ND.txt`, read after GATE_DONE) stands for chorus1, chorus1 without the lean, rotation1, verse3 and beat 84. NE to NI change nothing there but lead2/follow3's swivels, which play the same in NI as in ND (`rx/NIr`, `rx/NIz` equal `rx/NCr`, `rx/NCz`, and those equal `rx/NDr`, `rx/NDz`, to 0.00 mm). Their other settings act only at lead4's beats and lead6/follow6's tucks.
+- **verse1:** ND's gate for every couple but lead6/follow6. NF's verse1 window differs from ND's only in lead6 and follow6 (up to 18.2 cm); their tuck at 48 is NF's spot bake (`bkW_NF` x1 to x3).
+- **lead4/follow5 at 93 and 137:** NF's spot bakes (`bkW_NF` a, b). **lead4/follow6 at 192:** NH's (`bkW_NH` e); NF matches NE's (`bkW_NE` e). **lead6/follow6 at 22 and 28** (new windows `rx/NFt22`, `rx/NFt28`): NF's spot bakes (p, q).
+- Every bake covers each tuck from 10 frames before its hand-off to 10 after its parting, every frame.
+
+**Answer first.**
+- **Job 1:** S3.2's free hands at 1266 are kept apart. Over every frame of S3.2's shot (1163 to 1316) they are never within 4 mm (closest 5.8 mm), neither hand pair is ever sandwiched or over, and the only frame with no way out is 1183 (the main hands, as before). The cost is 3 snaps on her left arm, up to 4.0 cm.
+- **Job 2:** her forearm over his is hidden from S3.2's camera (her sleeve in front of his, outlines clean). It stays, as agreed.
+- **Job 3:** round 12's and round 13's chains play.
+  - All the swivels pass decisions 178 in the pivot and the turned pose, with one frame past 3 mm (1275 at 60, 3.09 mm), except lead6/follow6's, which has one sandwiched pivot frame in each tuck, goes past 3 mm in its partings and adds 3 to 4.9 cm snaps on her right arm.
+  - The lifts past 195 barely play in the rig: it lets go of the table by count (5.2 to 5.6) while her turn crosses 195, so the lift acts at 38 per cent of the table's weight or less, and not at all at 74. Letting go by the turn would fix it; that's for the next stage.
+  - lead4's arm through her head (up to 58.1 mm) came from rig_table12's entries having no pivot axis, so her hand never turned on his. Fixed in the code; her head is now clear in every tuck.
+  - lead4/follow5's hand-off breaks at its start, because it starts from M while the chain starts from I; the hold agent rebuilds it from M. The holds at all 19 hand-off starts are in `out/tuck_start_holds_NB.json`.
+- **Job 4:** not reached. lead2/follow3's re-checked hand-offs hadn't arrived; its lifted swivel is in NI for the re-render.
+- **Job 5:** not reached.
+- **S4.2:** still matches H3J, 0.0 cm.
+- **The gate's four windows** (ND's): joined 1076, sandwiched 22, over 4, no way out 85, past 2 mm 56, palm on index 78, apart 132 (ML: 1069/22/4/85/61/78/133). 68 snaps (ML 63): 3 at 1266, 2 more on follow6's right elbow at 1548 and 1551 in lead5/follow6's swivel.
+
+**Job 1, S3.2's free hands at 1266** (his right, her left; no link joins them there).
+- **Cause:** her left hand swings past his right in the turn at 6 to 7 cm a frame (1266 to 1267). The wrists are 16 to 18 cm apart, the skins 33.5 mm at 1265, then 18.5 mm through at 1266.
+  - The table's keep-apart from 1182 works on a link, so it can't act here.
+  - What keeps unlinked hands apart is `own_apart` (stage 3i): her hand pushed at least 1.7 cm (bone to bone) off his fingers at up to 0.3 m/s, about 1 cm a frame. Her hand closes the last 3 cm in a frame, faster than the push can follow.
+- **Code:** `hold_table.own_apart.pairs` (new) gives a pairing its own distance (`m`), push rate (`rate_mps`) and easing (`acc_mps2`) between given beats.
+- **Trials** (spot bakes `bkF_<cfg>`, every frame 1250 to 1290; snaps against H3L in rotation1; ML has 29 there):
+
+| Config | m, rate, easing, beats | Free hands, closest | New snaps |
+|---|---|---|---|
+| R1 | 3 cm, 1.2 m/s, 62.9 to 63.9 | 0.8 mm deep at 1266 | 3 |
+| R2 | 4 cm, 2.0 m/s | 8.5 mm (1266) | 4: her left wrist 1265 to 1266 (7.5 cm), elbow 1266 to 1267 |
+| **R3** | **7 cm, 1.0 m/s, eased at 15 m/s2, 62.7 to 64.0** | **5.8 mm (1266)** | **3: her left elbow 1267, 1270 (4.0 cm), wrist 1269 (3.1)** |
+| R4 | 10 cm, 0.8 m/s, eased at 10, 62.5 to 64.1 | 6.3 mm deep (1266), 1.0 (1267) | 1 |
+| R5 | 6 cm, 1.5 m/s, not eased | 27.9 mm | 3: her left wrist 1265 to 1266 (7.9 cm), elbow 1266 (5.4) |
+| R6 | 7 cm, 1.0 m/s, eased at 8 | 12.0 mm deep (1266) | 1 |
+| R7 | 8 cm, 1.2 m/s, eased at 12 | 0.6 mm deep (1266) | 2 |
+
+- **R3 is taken.** It keeps them apart with the smallest snaps. Easing more lets them touch; pushing harder snaps her wrist by 7.5 to 7.9 cm.
+- **The cost:** 3 snaps on her left arm, up to 4.0 cm, while it swings at 7 to 10 cm a frame anyway. Nothing else moves: only follow3 differs from ML (her left arm, up to 5.2 cm), and his arms and every other dancer are ML's to 0.0 cm.
+- **Every frame of S3.2's shot** (`bkS_R3`, 1163 to 1316, both hand pairs): the free hands are never within 4 mm, closest 5.8 mm at 1266. Neither pair is ever sandwiched or over, and the only frame with no way out is 1183 (the main hands, as in ML). The main hands' line is ML's.
+
+**Job 2, her forearm over his as the hands go up: hidden from S3.2's camera, so it stays.**
+- **Sheets** (`renders/m5/hold_stage3n/`), every frame 1240 to 1260, labelled with her arm's depth into his (armmesh on `bkMK`'s r11 and r12, every frame, skin and sleeve):
+  - `sheet_S3.2_overlap_1240_1260_shot1x.jpg`: S3.2's camera at its own framing;
+  - `sheet_S3.2_overlap_1240_1260_shot2x.jpg`: 2x, following the hands.
+- **What they show:**
+  - Through 1244 to 1256 her right forearm is the nearer arm: her blue sleeve crosses in front of his black one, and both outlines stay clean.
+  - The deepest frames (1251 to 1254: 22.5 to 29.9 mm into his forearm, up to 24.6 into his upper arm) are where her arm is wholly in front of his.
+  - His sleeve doesn't come through hers at any frame. From 1257 it is 5.7 to 6.3 mm.
+- **Agreed with the coordinator:** left as it is, and no N7/N9 split tried. It is hidden from S3.2's camera only. Any other shot that shows a tuck from another side gets the same check when its tuck is gated.
+
+**Job 3, the hold agent's round 12 chains** (`rig_table12.json`):
+- **What plays** (config NB):
+  - lead4/follow5's hand-off (`m12/handoff_s`) at its tucks at 93 and 137, by `chain_beats` `{"lead2/follow3": [60], "lead4/follow5": [93, 137]}`, with her forearm leading by 0.1 u and her hand's rate multiplier, as S3.2's does.
+  - lead4/follow6's raised palms entry for its tuck at 192.
+  - lead4/follow5's palms entry, the one its hand-off lands on.
+- **Code:**
+  - `tuck_palms.entry_files` (new): a couple's own palms-entry file. rig_table8, the base entry file, has no entry for either couple; rig_table12 has both.
+  - Chains may be keyed `"lead/follow@beat"` (new), which takes precedence over the couple's own key, for the hold agent's second chains named by beat.
+  - `tuck178.py` holds the tucks to decisions 173 as decisions 178 changed it: the swivel only to 195 degrees of her forearm's turn (the table's "fa"), past that the parting; in the swivel, up to 6 mm off his palm for as long as it needs, up to 8 for 6 frames.
+- **Windows and bakes:** `rx/NBt92` (beats 89 to 100, lead0/follow1 and lead4/follow5), `rx/NBt137` (134 to 144), `rx/NBt192` (189 to 199). Every frame of each tuck baked, from 10 before its hand-off to 10 after its parting (`bkT_NB`). The same from MI's windows for the before (`bkT_MI`).
+
+| Tuck | Phase | MI (stand-in) | NB |
+|---|---|---|---|
+| lead4/follow5 at 93 | hand-off | sandwiched 1874 to 1877, over 1871 to 1874, up to 20.9 mm | sandwiched 1864 to 1868, over 1864 to 1869, 7.5 to 10.7 mm |
+| | palms | 8.1 to 8.4 mm deep; apart 1892 to 1898 (breaks) | clean |
+| | pivot | 8.3 to 8.4 mm throughout | clean |
+| | turned | apart 5.5 mm | clean |
+| | parting | | 5.4 mm at 1944 |
+| lead4/follow5 at 137 | hand-off | sandwiched 2753 to 2760, over 2753 to 2756, up to 20.4 mm | sandwiched 2746 to 2751, over 2746 to 2752, up to 10.1 mm |
+| | palms | 8.1 to 8.4 mm; apart 2775 to 2780 (breaks) | clean |
+| | pivot | 8.3 to 8.4 mm | clean |
+| | parting | | 6.0 mm at 2827 |
+| lead4/follow6 at 192 | hand-off | sandwiched 3861 to 3864, up to 13.2 mm | as MI (stand-in) |
+| | palms | 8.5 to 8.9 mm | apart 3879 to 3880 at 8.2 mm (breaks) |
+| | pivot | 8.7 mm | clean |
+| | parting | sandwiched 3934 | sandwiched and over 3931 to 3934, up to 13.1 mm |
+
+- **lead4/follow5's hand-off breaks at its start in both tucks, from a hold mismatch.**
+  - The rig holds that couple in M right up to the hand-off ("MM", settled). The chain starts from the level I. Over u 0 to 0.34 the rig's carry blends M into the chain's start, and that puts his index over her fingers and her fingers through his.
+  - From u 0.36 the hand-off is under 3 mm except 2766 at 137 (3.25 mm, her wrist 45 degrees past its limit there).
+  - Per frame: `out/handoff_frames_NB_l4f5_93.json` and `out/handoff_frames_NB_l4f5_137.json` (`handoff_frames2.py`).
+  - Her knuckle's largest step: 4.49 cm at 93, 5.07 at 137.
+  - S3.2 has no such mismatch: its hold forms in I, with a turn's switch due within 1.5 beats (`form_I_before_mark_b`).
+  - **The fix proposed:** the hold agent builds lead4/follow5's hand-off from M (sent). The rig's alternative, forming the hold in I ahead of these tucks, goes against human interventions 55, and the level switch from M to I is unsolved.
+  - **The coordinator chose the first:** every hand-off is built from the hold the rig plays at its tuck's start.
+- **The hold at each class tuck's hand-off start:** `out/tuck_start_holds_NB.json` (`tuckstart.py`, sent). It gives the table's row for the main pair at count 1.4 and either side, from the window holding the tuck.
+  - **All 19 are level and at full table weight.**
+  - **M, formed (12):** lead0/follow0, lead3/follow3 and lead6/follow6 at 48; lead6/follow6 at 22; lead0/follow1 at 92 and 126; lead0/follow2 at 171; lead2/follow3 at 84; lead4/follow5 at 93 and 137; lead3/follow5 at 179 and 209.
+  - **I, formed (4):** lead6/follow6 at 28, lead5/follow6 at 74, lead5/follow0 at 173 and 179.
+  - **I, still settling (3):** lead2/follow3 at 60 (settle 0.67), lead5/follow0 at 185 (0.20), lead4/follow6 at 192 (0.40).
+- **lead4/follow6's raised entry** clears the palms and the pivot (they were 8.5 to 8.9 mm). It adds a 2-frame gap at the palms' start (8.2 mm) and turns the parting's one sandwich into 4 frames sandwiched and over (3931 to 3934, as the table lets go from a weight of 0.38). The hand-off is still the stand-in. The coordinator kept it in the build; the parting (the stand-in, its swivel past 195) and the gap go on the hold agent's list.
+- **The 8 crowd palms entries** wait for the crowd's swivels and hand-offs, as the coordinator said. Nothing in the crowd changes: the class-only `entry_files` doesn't reach the crowd's floors.
+
+**Job 3, continued: the round 13 swivels, lead4's arm through her head, and the axis fix.**
+- **What NB's gate found:** with rig_table12's entries, her arm went through her own head in lead4's tucks, 41.7 mm at 1935 (93), 58.1 at 2818 (137) and 22.6 at 3920 (192). On MI's stand-in it was 0.
+  - I first told the coordinator the arm solve and head tilt didn't reach lead4. That was wrong: they run for every couple whose tuck the table plays, on the main hands.
+  - **The cause:** the table turns the palms entry by her forearm's own turn about the entry's pivot axis, and takes that axis from the entry's pivot chain in its table. rig_table12's entries for lead4 have no pivot chain, so there was no axis.
+  - So the turn stayed at 0 ("entry 0" through the turn). Her hand was held in the unturned palms pose while she turned under, her wrist went to 112 to 160 degrees, her arm wound through her head, and no swivel could play.
+- **Code (from ND):** an entry with no pivot chain takes its axis from the tuck's own swivel chain (her fingers' line at 0 and at 45 degrees), as the pivot chain's is taken.
+- **The swivels played** (configs NC and ND, keyed by couple and beat in `swivel_chains`):
+  - lead2/follow3's round 13 swivel at 60 and 84 (in place of round 11's at 60);
+  - lead5/follow6's at 74;
+  - lead4/follow6's at 192, from its raised entry;
+  - lead4/follow5's round 11 swivel at 93 and 137 (provisional; not yet re-read against ML with her forearm skinned).
+  - Every one starts at the entry the rig plays (0.0).
+- **Per frame:** `out/swivel_frames_NC_lead2-follow3_60.json`, `_84`, `out/swivel_frames_NC_lead5-follow6_74.json`, `out/swivel_frames_ND_lead4-follow5_93.json`, `_137` and `out/swivel_frames_ND_lead4-follow6_192.json` (`swivel_frames2.py`, `swv3n.sh`; spot bakes `bkW_NC`, `bkW_ND`, every frame of each tuck).
+- **Under decisions 178, all six pass the pivot and the turned pose:**
+  - never sandwiched, never over, always a way out;
+  - nothing past 3 mm but 1275 in 60's pivot (3.09 mm);
+  - apart only at single frames up to 3.3 mm, and 1556 to 1559 at 74 (4.4 mm);
+  - beat 84's pivot, sandwiched 1733 to 1738 on the stand-in, is clean.
+- **The partings:**
+  - 84: 8.1 mm at 1766.
+  - 74: 7.3 mm at 1564.
+  - 192: sandwiched at 3931 only, up to 11.0 mm at 3933 (was sandwiched and over 3931 to 3934).
+  - The rest pass.
+- **lead4's arm with its swivels playing** (ND, armmesh every 2nd frame):
+  - into her head: 0 in all three tucks;
+  - into his forearm as the hands go up: 32.0 mm at 1905 (93), 42.9 at 2794 (137), 31.8 at 3898 (192). MI's stand-in had 9.9, 13.2 and 6.3. It is the same rise as S3.2's, and isn't checked here against those shots' cameras.
+- **Still failing, all outside the swivels:**
+  - lead4/follow5's hand-offs (the start from M);
+  - the stand-in hand-offs at 84 and 192, and lead5/follow6's old one at 74;
+  - the palms gaps at 1712 to 1713 (84, 5.9 mm) and 3879 to 3880 (192, 8.2 mm).
+
+**The free hands in lead4's tucks** (the coordinator's list, after the swivels): lead4's right hand and his follower's left, the dance's own, with single over frames.
+- **Config NE:** ND plus `own_apart.pairs` as at 1266 (7 cm, 1.0 m/s, eased at 15 m/s2):
+  - lead4's right with follow5's left at beats 92.6 to 93.2, 96.2 to 96.8 and 140.2 to 140.8;
+  - with follow6's left at 191.6 to 192.2 and 195.1 to 195.7.
+  - The code now takes a list of beat ranges per pairing.
+- **Spot bakes** of the three tucks (`bkW_NE` against `bkW_ND`):
+
+| Frame | ND | NE |
+|---|---|---|
+| 1855 (93, the two-hand hold letting go, table weight 0.29) | over, 2.07 cm2 | clean |
+| 1926 to 1927 (93, in the turn, unlinked) | sandwiched and over at 1926, 10.0 mm | over at 1926, sandwiched at 1927 (8.5 mm) |
+| 2809 (137) | over, 0.65 cm2 | clean (1.1 mm) |
+| 3842 (192, the hold letting go, weight 0.34) | over, 1.88 cm2 | over, 0.91 cm2 (5.9 mm) |
+| 3911 (192, in the turn) | sandwiched and over, 7.3 mm | clean |
+
+- **NE against ND:** only the followers' left arms move, by up to 6.1 cm. The main hands are ND's to 0.000 cm.
+- **New snaps:** 4 on the pushed arms (kinks.py, NE against ND): follow5's left elbow at 1928 and 1929 (4.8, 4.2 cm), left wrist at 1931 (3.7); follow6's left elbow at 3911 (4.0).
+- **Taken in the final; not finished:** 1926 to 1927 and 3842 remain.
+- **Main-hand frames new to ND and NE:** sandwiched at 1956 (93) and 2838 to 2839 (137), at the ends of the baked range, as the low hold re-forms after the swivel's parting. They weren't there with the stand-in turn. Not looked into.
+
+**Round 13's swivels for lead4/follow5 and lead6/follow6** (config NF; lead6/follow6's entry from rig_table12; spot bakes `bkW_NF`; tables `out/swivel_frames_NF_lead4-follow5_93.json`, `_137`, `out/swivel_frames_NF_lead6-follow6_22.json`, `_28`, `_48`):
+- **lead4/follow5** (in place of round 11's): the pivot, the turned pose and the parting pass decisions 178. The parting has nothing past 3 mm and no sandwich or over (as with round 11's: see below on why the lift barely plays). Her head is clear; her forearm 32.0 and 42.9 mm into his as the hands go up. No new snaps against NE.
+- **lead6/follow6 at 22, 28 and 48:**
+  - the pivot is sandwiched for one frame in each tuck (511, 634, 1025);
+  - the palms are past 3 mm at 479 (4.0) and 996 to 998 (3.3 to 4.8);
+  - the parting goes past 3 mm at 528 to 530 (up to 14.8), 649 to 650 (11.5) and 1047 to 1048 (13.1), with no lift past 195 yet;
+  - her arm is clear of her head and of his arms in all three;
+  - **new snaps on her right arm** (kinks.py against MI's stand-in in `rx/MIt22`, `rx/MIt28`, and against ND in verse1), 3.0 to 4.9 cm:
+    - at 22: elbow 485, 510, 514, 515 and 530; wrist 527;
+    - at 28: elbow 634, 636 and 650; wrist 531;
+    - at 48: elbow 999, 1001, 1003, 1027, 1028, 1031, 1032, 1035 and 1063; wrist 1045 (ND had one elbow snap at 1000 and one wrist snap at 1050).
+  - At 48 the stand-in had broken the palms (apart 995 to 1008) and the pivot (apart 1009 to 1025).
+
+**The swivels with the lift past 195** (the hold agent's `m13/swivel_b`, forwarded during the box; each config is the last plus one swivel):
+- **NG** plays lead5/follow6's at 74 (window `rx/NGt74`, bakes `bkW_NG`, table `out/swivel_frames_NG_lead5-follow6_74.json`).
+  - **Result:** NG's window is NC's to 0.00 mm; nothing moved. The parting is as before: 7.3 mm at 1564, apart 1560 to 1563 and 1566 to 1567. S4.2 is still 0.0 cm.
+- **NH** plays lead4/follow6's at 192 (window `rx/NHe`, bakes `bkW_NH`, table `out/swivel_frames_NH_lead4-follow6_192.json`).
+  - **Result:** the parting's sandwich at 3931 is gone, but 3931 to 3934 are still past 3 mm: 6.5, 7.2, 10.2 and 6.5 mm (NE: 8.8, 7.7, 11.0, 6.5).
+  - Only lead4 (up to 0.9 cm) and follow6 (up to 1.7 cm) move against NE.
+  - **Snaps:** the lift adds none (kinks.py, NH against NE: no new elbow, wrist, shoulder or neck snap). Her right wrist doesn't snap as the hand comes off. So the turn's rate at the parting was left as it is.
+  - Her arm: 0 into her head; 31.8 mm into his forearm at 3898, as before.
+- **NI** plays lead2/follow3's at 60 and 84 (windows `rx/NIr`, `rx/NIz`, bakes `bkW_NI`, tables `out/swivel_frames_NI_lead2-follow3_60.json`, `_84`).
+  - **Result:** NI's windows are NC's to 0.00 mm; nothing moved.
+  - At 84 the parting is still 8.1 mm at 1766 (apart 1762 to 1765). The table's weight there is 0.03; it was 0.31 at 1764 and 0.13 at 1765.
+  - At 60 the parting passes, as before: apart 1284 to 1289, as the hands part.
+  - The palms gap at 1712 to 1713 (5.9 mm) still breaks.
+- **Why the lift barely shows:** the rig lets go of the table over the parting's counts (`tuck_palms.part`, 5.2 to 5.6: the table's weight eases to 0). Her forearm's turn crosses 195 degrees in the middle of that ease.
+  - The lift changes the swivel only from 202.5 degrees (lead5/follow6) or 210 (lead4/follow6, lead2/follow3).
+  - **At 74:** the turn is 195 at 1564 with the table's weight at 0.22, 201 at 1565 (0.07) and 211 at 1566 (0.01). So the lift never plays, and 1564's 7.3 mm is the dance's own hand, blended in at 78 per cent.
+  - **At 192:** 191 degrees at 3930 (weight 0.61), 208 at 3931 (0.38), 229 at 3932 (0.18), 253 at 3933 (0.05), 278 at 3934 (0). The lift plays at 38 per cent and less.
+  - **The hold agent's check** reads the swivel at full weight, which is why its frames clear where the rig's don't.
+  - **A fix, for the next stage:** let the table go by her forearm's turn for a tuck whose swivel lifts (from about 225 to 260 degrees, past the lift), instead of by count, so the lift has separated the hands before the dance's own hand takes over. Not tried: it needs code and a full gate, and the box was ending.
+
+**Job 4, S3.2's corrected clips:** not made. lead2/follow3's re-checked hand-off for 60 (z5, from the rig's unsettled I) and its beat-84 hand-off (from M) were still in the hold agent's fix rounds when the box ended. `s3n_s32.sh` and `media3n.py` (copies of 3l's, writing to `hold_stage3n/`) are ready for them.
+
+**Job 5:** not reached. The snaps are 68 in the gate's four windows (ND's): ML's 63, plus 3 on S3.2's free left arm at 1267 to 1270 and 2 on follow6's right elbow in lead5/follow6's swivel. Most of the rest are on tucks still waiting for their chains (follow3's right arm in S3.2's hand-off, verse1's lead3/follow3, verse3's lead3/follow5).
+
+**The gate's numbers.**
+- **The four windows (ND's gate):**
+
+| | joined | sandwiched | over | no way out | past 2 mm | palm on index | apart (touch rule) |
+|---|---|---|---|---|---|---|---|
+| ML | 1069 | 22 | 4 | 85 | 61 | 78 | 133 |
+| ND | 1076 | 22 | 4 | 85 | 56 | 78 | 132 |
+
+  - chorus1's past 2 mm went from 7 to 3 with lead5/follow6's swivel.
+  - rotation1: never sandwiched or over; no way out only at 1183 (main hands); the free hands' 1266 gone.
+- **Snaps against H3L:** 68 (ML 63), largest 7.5.
+  - 3 are S3.2's free left arm at 1267 to 1270.
+  - 2 are follow6's right elbow at 1548 and 1551 in lead5/follow6's swivel; its 1549 to 1550 snaps were there before.
+- **Wings:** as ML (chorus1 12, rotation1 4, verse1 25, verse3 11).
+- **The lead-only lean:** 0.00 cm.
+- **S4.2:** lead2 and follow3 match H3L to 0.0 cm over 1455 to 1535.
+- **Her arm on the skin:** S3.2, verse1 and the other couples as ML.
+- **lead4's and lead6's tucks:** above (job 3).
+
+**Pictures** (`renders/m5/hold_stage3n/`):
+- `sheet_S3.2_overlap_1240_1260_shot1x.jpg` and `_shot2x.jpg` (job 2);
+- the renders they are made from, `S3.2_ML_camfull_1240_1260/` and `S3.2_ML_cam2_1240_1260/`.
+
+**Trials** (configs `cfg/<name>.json`, windows `rx/<name><window>`):
+- **Job 1:** R1 to R7 (`bkF_*`); R3 taken; `bkS_R3` is every frame of S3.2's shot on R3.
+- **Job 3:**
+  - NB (round 12; `bkT_NB` against `bkT_MI`, and NB's full gate `bkNB`);
+  - NC (round 13 swivels; `bkW_NC`);
+  - ND (the axis fix, lead4/follow5's round 11 swivel; `bkW_ND` and the full gate `bkND`);
+  - NE (lead4's free hands; `bkW_NE`);
+  - NF (lead4/follow5's and lead6/follow6's round 13 swivels, lead6/follow6's entry; `bkW_NF`).
+  - NG, NH and NI (the swivels with the lift past 195; job 3).
+
+**Slips:**
+- **lead4's head:** I told the coordinator the arm solve and the head tilt didn't reach lead4's tucks. They do. The cause was the missing turn axis (job 3); I corrected it in the next message.
+- **NC** played lead4/follow6's round 13 swivel in name only: with no axis, the swivel never started. Found with ND's table ("entry 0").
+- **Overwritten windows:** NB's and ND's full gates solved their rotation1 and lead4 windows again into the `rx` folders the spot runs had made (`rx/NBr`, `rx/NDa` and so on), with the same config each time.
+- **Snaps on lead4's windows:** my first kinks.py run against ND named the folders by window letter, so kinks.py read no spans and printed nothing. I took that as "no new snaps" for NE. Re-run with the spans' names, it shows 4 (job 3).
+- **1275 at 60:** I told the coordinator all six swivels had nothing past 3 mm in the pivot; 1275 at 60 is 3.09 mm in NC's table too.
+- **Waiters:** two background waiters ran on the same log for a while. Both ended when it was written.
+- **`handoff_frames2.py`** refused to overwrite its own earlier tables in NB's report; those from `bkT_NB` stand.
+
+**Code** (`fz2/blender/dance.py`; backup `fz2_pre_s3n`):
+- `hold_table.own_apart.pairs`: a pairing's own distance, push rate and easing between beats, one range or a list;
+- `tuck_palms.entry_files`: a couple's own palms-entry file;
+- chains keyed `"lead/follow@beat"`, ahead of the couple's own key;
+- an entry with no pivot chain takes its turn axis from the tuck's swivel chain.
+- **Scripts:**
+  - `tuck178.py` (decisions 178's swivel rules);
+  - `handoff_frames2.py`, `swivel_frames2.py`, `swv3n.sh`;
+  - `g3n_gate.sh`, `g3n_brief.py`, `s3n_report.sh`;
+  - `tuckstart.py`;
+  - `s3n_s32.sh`, `media3n.py` (ready for S3.2's clips).
+
+**Commands:**
+- `ARM_DIAG_FULL=1 ./g3n_gate.sh ND bkND; ./s3n_report.sh ND scratch/m3_dance/r42/bkND`
+- `./spot.sh <cfg> bkW_<cfg> "<piece> <window> <span> <lead,follow> <a> <b>" ...`
+- `./swv3n.sh`, and `swivel_frames2.py <cfg> <bakes> <lead/follow@beat> <f0> <f1> <window> <tag>`
+- `.venv/bin/python -B scratch/m3_dance/r42/tuck178.py <cfg><window> <bakes> out/forearm_class_tucks_ML.json "<tuck key>"`
+- `.venv/bin/python -B scratch/m3_dance/r42/tuckstart.py scratch/m3_dance/r42/out/tuck_start_holds_NB.json`
+- `FRAMES=1240.00,...,1260.00 TRACK=1 TRACK_SMOOTH=0 ... shotcam.py -- rx/MLr/cap.pkl rotation1 lead2,follow3 S3.2 renders/m5/hold_stage3n/S3.2_ML_<mode>_1240_1260 <camfull|cam2> camera`
+
+**Housekeeping:** the manifest was run at the end with no time limit (`mf2.py`, 08:52 to 08:54): rc 0, 82384 files in MANIFEST.sha256. No Blenders of mine left running.
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --bake --every 1` on ND's full gate, 60 bakes, and on the spot bakes `bkS_R3`, `bkW_NE` to `bkW_NI`, 38 more; `scratch/m5_review/s3n/`):
+  - **S3.2 (`bkS_R3`):** no pair-frame sandwiched or over on either pair from 1163 to 1316. Past 3 mm at 1222 (the hand-off), 1275 (3.09 mm in the swivel) and 1306 (the re-form). No way out at 1183. The free hands are kept apart from each other at 1266.
+  - **The swivels where they play:** clean through the pivot and turned pose in lead2/follow3's tucks (60, 84), lead5/follow6's (74) and lead4's (93, 137, 192). lead6/follow6's (22, 28, 48) are sandwiched on one frame each at 511, 634 and 1025.
+  - **Where it fails:**
+    - the stand-in hand-offs of the tucks without a passing hand-off;
+    - lead4/follow5's hand-off starting from I where the rig holds M;
+    - and the partings. After the table lets go, the dance's own hands come back. At 74 they are sandwiched at 1569 to 1570 and 1574; at 84 at 1769 to 1772; at 192 at 3931. The re-form after lead4/follow5's turn is sandwiched at 1956 and 2838 to 2839.
+  - **Agreement:** the frames agree with the agent's report.
+- **By eye:** the 2x sheet from S3.2's camera at 1240 to 1260. Her blue sleeve crosses in front of his black one, with both outlines clean, so the forearm overlap (up to 3 cm) stays.
+- **The parting:** the rig lets go of the table over counts 5.2 to 5.6, by the count. Her forearm passes 195 degrees halfway through that, so the hold agent's lift past 195 plays at a table weight of 0.2 or less and hardly shows. Its own check measures the swivel at full weight. The fix is to let go by her turn instead (decisions 179).
+- **Taken** (decisions 179): NI as the base, not installed. It is ML plus:
+  - S3.2's free hands kept apart;
+  - the swivel's turn axis for entries with no pivot chain;
+  - chains keyed by couple and beat;
+  - the hold agent's swivels in six tucks.

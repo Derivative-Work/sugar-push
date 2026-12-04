@@ -3607,3 +3607,17 @@ Decisions 173, 175, 177.
   3. the class's other hand-offs;
   4. the other swivels re-read against `out/forearm_class_tucks_ML.json` to 195 degrees;
   5. the crowd's palms entries, then its swivels and hand-offs.
+
+## 179. 2026-12-04 — Rig round 42, stage 3n: NI is the base; the table lets go of a tuck by her turn, not by the count; the dance's own hands are kept apart after a tuck lets go (agent, from production log 156; for M5)
+
+Decisions 177, 178.
+- **NI is the base,** not installed.
+  - S3.2's free hands are kept apart through its turn (1252 to 1278). S3.2 breaks none of the human's rules on either pair, at a cost of three small snaps on her left arm.
+  - The hold agent's swivels play in lead2/follow3's, lead5/follow6's and lead4's tucks, clean through the pivot and turned pose.
+  - An entry with no pivot chain takes its turn axis from its swivel chain. Without one, lead4's tucks never turned her hand on his, and her arm went through her head; now it doesn't.
+- **The table lets go of a tuck by her forearm's turn,** about 225 to 260 degrees, not by counts 5.2 to 5.6. Then the swivel's lift off his palm, which starts at 195 degrees, actually plays.
+- **After a tuck lets go,** the dance's own hands are kept apart until they separate. They come back sandwiching her hand at 74, 84 and 192, and at lead4/follow5's re-forms. Nobody grabs, and the human's rules hold whether or not the table holds.
+- **Checks sample finely enough for any frame the rig plays:**
+  - swivels every 1 degree of turn;
+  - hand-offs every 0.005 of the chain.
+  - The rig's frames move whenever its timing changes, so probing them once isn't enough.
