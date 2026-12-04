@@ -3399,3 +3399,16 @@ Decisions 165, 166.
   3. the crowd;
   4. the hand-off for lead2/follow3, lead3/follow3 and lead5/follow6 once the human answers.
 - **Nothing installed.**
+
+## 168. 2026-12-03 — The hand-off into the tuck's palms: her hand comes off his for a moment and meets his palm to palm (human interventions 59; for M5)
+
+Decisions 147, 167.
+- **The human's answer:** in a tuck, her fingers leave his index, and her hand meets his palm to palm, fingers up, like a high five.
+  - The hands are apart for about a quarter second at most, and a couple of centimetres at most.
+  - Nothing grips.
+- **The hand-off's own rules:**
+  - Never sandwiched, never over and a way out still hold through it.
+  - My transition touch rule (decisions 165) gives way for this move only: the hands may part for up to about a quarter second at the shot's frame rate (the hold agent counts it in poses once the rig's timing is known), with the gap at most about 2 cm.
+  - The palms' own contact at counts 3.4 to 3.8 (decisions 150) is unchanged.
+- **Her arm has to reach it.** Round 42's stage 3h found that the hold agent's pivot poses, played in the rig, bend her wrist 129 to 152 degrees, and sandwich her hand on the way. The hand-off is built with her forearm as the dance carries it, so the rig can play it without breaking her wrist.
+- **Next:** the hold agent builds the hand-off for lead2/follow3, lead3/follow3 and lead5/follow6, ahead of the crowd.
