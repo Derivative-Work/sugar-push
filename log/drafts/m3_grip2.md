@@ -4058,3 +4058,164 @@ Fixed with her thumb and seats, the skinned forearm against lead3/follow3's H4I 
 bash scratch/m3_dance/grip2/m12/sched12.sh <queue> <max> ; bash scratch/m3_dance/grip2/m12/crowdtick12.sh <queue>
 .venv/bin/python scratch/m3_dance/grip2/m12/summary12.py ; .venv/bin/python scratch/m3_dance/grip2/m12/aggregate12.py ; scripts/manifest.sh
 ```
+
+
+# Round 13: fix rounds that check what the final measure checks, the hand-offs from the rig's own starting hold, the swivels to 195 (draft log section)
+
+Offline in `scratch/m3_dance/grip2/m13/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+The rig's files were only read: forearm_class_tucks_ML.json, tuck_start_holds_NB.json, upright_tucks.json.
+
+**The output:**
+- `scratch/m3_dance/grip2/rig_table13.json`, with "_doc_round13" at the top. rig_table12 is untouched.
+- Pictures: `renders/m5/grip2/round13/`.
+- Archive: `archive/m3_grip2_round13/`.
+- One scheduler (`m13/sched13.py`, at most 10 workers). It reads its queue again every 10 s and starts the lines in file order; a
+  "WAITFILE" line does not hold up the lines after it.
+- Every script asserts its output folder (out=). I found PIDs only with bracketed `ps` patterns.
+
+**The checks:**
+- ML's forearm file, with her forearm's share skinned.
+- Every tuck of a couple is checked and the worst kept, unless the chain is for one beat (tucks=).
+- Decisions 173, human interventions 59 for the hand-offs, and decisions 178 for the swivels:
+  - decisions 173 in full to 195 degrees, with her hand allowed to stand off up to 6 mm for as long as it needs, and up to 8 mm for up
+    to 6 frames;
+  - past 195 only the parting's rules: never sandwiched, never over, a way out, nothing past 3 mm.
+
+## 1. The fix rounds now check what the final measure checks (m13/handofffix13.py)
+
+The fix rounds (fixpass) now work in this order:
+- **Merge:** two keys closer than 0.004 u become one, at their middle, repaired if it fails.
+- **Check:** every key (the start and the held end too), every half way pose (however close its keys) and every 0.01 sample is judged by
+  the loop's verdict (`diag`), against every tuck with the skinned forearm. A pose fails on any of these:
+  - past 2.8 mm by the quick measure;
+  - more than 2 cm apart;
+  - apart outside the apart stretch;
+  - sandwich.py;
+  - contact.py's own sandwich or depth;
+  - with wristhold, her wrist past the limits in the apart stretch's first half.
+- **Repair:**
+  - a failing key is repaired in place;
+  - a failing half or sample gets a key there;
+  - where its two keys are closer than 0.004 u, they are merged into that one instead of adding a third.
+- **Before and after:** "checkonly" writes the loop's verdict ("loop_check") beside the final measure, changing nothing. "aftercheck"
+  writes it again after the rounds.
+
+**On round 12's z3, checked against ML** (m13/handoff_chk, cmpcheck13.py):
+- The loop finds 19 failing poses, the final measure 8.
+- All 8 are among the loop's 19; nothing fails in the measure that the loop misses.
+- The loop's 11 extra are its stricter rules: her wrist in the apart stretch's first half (keys 0.603 to 0.62, halves 0.568 to 0.623),
+  and apart outside the apart stretch (u 0.49 to 0.50, 7 to 12 mm).
+
+## Starting holds (tuck_start_holds_NB.json)
+
+Each hand-off starts from the hold the rig plays at its tuck's start, recorded as "from_hold":
+- **M (fromhold=M):** the chain's touching legs before its first apart key are replaced by the level M (m3 tables, stretch), plus three
+  keys on the way off his middle and ring fingers, with her hand lifted up to 1 cm. Each is repaired.
+- **I:** the level I, as before.
+- **An I not yet settled (fromhold=Irow):** the start is the rig's own hand at count 1.4, from the forearm file's
+  her_hand_in_his_hand_bone, with her fingers as the level I's.
+
+A couple whose tucks start in different holds gets a chain per start, keyed by beat ("b60", "b84", "b28", "b185"), each checked
+against its own tuck only (tucks=). The rest are checked against all their tucks.
+
+## The swivels (m13/swivelfix13.py)
+
+- **The rules:** decisions 178, as listed at the top. "recheck" finds again the keys and 0.01 samples to fix, with the skinned forearm
+  at every tuck, instead of from the chain's own records.
+- **The parting (the coordinator's lift):** "liftfrom=195" moves each key past 195 off his palm along his palm's normal, eased in with
+  a smoothstep over 45 degrees to 3 cm, while the chain keeps turning and nothing seats it.
+
+## 2 and 3. The hand-offs, from each tuck's own starting hold
+
+| chain | folder | starts from | beats checked | result | poses / samples | failing (absolute) | deepest mm | apart frames (over 0.5 mm) | wrist past in the apart stretch's first half |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0/follow0 | handoff_e | M | all | FAIL | 61 / 101 | 6 (3) | 12.37 | 18.2 (14.6) | 0 |
+| lead0/follow2 | handoff_e | M | all | FAIL | 111 / 101 | 12 (6) | 12.84 | 17.4 (17.4) | 0 |
+| lead2/follow3/b60 | handoff_c | Irow | [60] | FAIL | 65 / 101 | 9 (5) | 10.07 | 6.7 (6.7) | 0 |
+| lead2/follow3/b84 | handoff_d | M | [84] | FAIL | 85 / 101 | 19 (13) | 11.5 | 18.8 (18.8) | 0 |
+| lead3/follow3 | handoff_e | M | all | FAIL | 67 / 101 | 11 (6) | 19.32 | 15.4 (15.1) | 0 |
+| lead4/follow5 | handoff_m | M | all | FAIL | 47 / 101 | 7 (6) | 2.49 | 10.1 (9.5) | 0 |
+| lead5/follow6 | handoff_b | I | all | FAIL | 67 / 101 | 7 (1) | 7.42 | 7.3 (7.3) | 0 |
+
+**None passes yet.**
+- **lead2/follow3 at 60** (b60, from the rig's own unsettled I at frame 1206): her wrist is inside the limits through the apart stretch's
+  first half. But the lift-off at u 0.42 to 0.48 still goes 5 to 10 mm through his index and middle, and is sandwiched at 0.44 to 0.46.
+  No thumb change clears it (thumbrange 0.40:0.50, singles to 40 and pairs to 30 degrees, with seats).
+- **The M starts** (b84; lead0/follow0, lead0/follow2, lead3/follow3, lead4/follow5): the first form lifted the keys leaving M into his
+  hand (slip 1). The second form ("e", "d", one fix round) still passes through his fingers on the way from M to the air: 5 to 19 mm.
+  Its apart stretch also runs 15 to 19 frames, because everything from M to the landing is now apart.
+- **lead5/follow6** (from I, three fix rounds): 7 failing, most of them half way poses among keys 0.003 to 0.005 u apart at the lift
+  (u 0.468 to 0.490, 4.7 to 7.4 mm). The loop's after-check found 6 of the 7; the seventh is the apart stretch's length, which the
+  loop does not count.
+- **Stopped at the time box, unfinished:** lead0/follow1 (M), lead3/follow5 (M), lead6/follow6 (M at 22 and 48, and I at 28 as b28),
+  lead5/follow0 (I at 173 and 179, and from the rig's hand at 185 as b185), lead4/follow6 (from the rig's hand at 192). Their partial
+  files are in archive/m3_grip2_round13/partial.
+- **The palms-start gaps** the rig found at 84 (1712 to 1713) and 192 (3879 to 3880) are not addressed. Both chains end exactly on the
+  palms entry, at u 0.98.
+
+## 4. The swivels, against ML to 195 (decisions 178)
+
+Passing, each with her forearm skinned at every one of its tucks:
+
+| couple | chain | poses / samples | failing | deepest mm | notes |
+|---|---|---|---|---|---|
+| lead2/follow3 | m13/swivel_b (round 11's swivel_b, with the lift) | 91 / 153 | 0 | 2.66 | tucks 60 and 84; 52 rig frames (NC). At 84's parting, 1764-1765 (184-190 deg) are 2.0 and 1.8 mm, touching; 1766 (203 deg) is 2.2 mm clear (the rig saw 8.1 mm) |
+| lead5/follow6 | m13/swivel_b (with the lift) | 91 / 130 | 0 | 2.84 | 29 rig frames (NC 74); 1564 (195 deg) is 0 mm deep, 1.9 mm clear (the rig saw 7.3 mm) |
+| lead4/follow6 | m13/swivel_b (rebuilt from the raised entry, with the lift) | 93 / 127 | 0 | 2.5 | 26 rig frames (ND 192); 3931 to 3934 (208-278 deg) are 4 to 27 mm clear, none sandwiched |
+| lead4/follow5 | m13/swivel_a (round 11's, with the lift) | 91 / 101 | 0 | 2.42 | tucks 93 and 137 |
+| lead6/follow6 | m13/swivel_a (round 11's re-read) | 121 / 101 | 0 | 2.91 | at my samples; the rig's NF play fails, see below |
+
+**lead6/follow6 at the rig's frames** (`m13/swivel_b`, stopped at the time box after adding those two keys; its partial files are in archive/m3_grip2_round13/partial):
+- The three pivot frames that sandwich in the rig sit between my 0.01 samples, which are 4.2 degrees apart:
+  - 1025 at 19 degrees (my samples are at 16.8 and 21.0);
+  - 634 at 110 (samples at 109.2 and 113.4);
+  - 511 at 62.
+- Now the fix probes the rig's own turn angles and adds a key where one fails. Keys went in at 18.98 and 110.
+- Frames 479 and 996 to 998 are the palms before the pivot (no turn angle): the palms entry with the skinned forearm, 3.3 to 4.8 mm. That
+  is the palms entry's own depth with the forearm's share skinned.
+
+**lead3/follow3** (`m13/swivel_a`):
+- To 195 it now passes every key, half and sample; the sample at 172.2 is fixed with a key.
+- Past 195 it still fails 67 poses, up to 26.6 mm. The lift run on it (m13/swivel_b) was stopped at the time box before it measured.
+
+**Not re-read this round:** lead0/follow0, lead3/follow5 (stopped to make room for lead2/follow3's hand-offs), lead0/follow1, lead0/follow2
+and lead5/follow0. They stay as rig_table12 has them.
+
+## 5. The crowd: not reached
+
+The crowd's palms lines were queued last and never started. The crowd stays as round 12 left it: 8 palms entries pass, 9 fail and 16
+were not reached. Its figures with no hands (E05b, W11b, W12b) are report only.
+
+## Totals by kind (decisions 173 and 178, human interventions 59; ML, skinned, every tuck)
+
+- **Hand-offs:** 7 chains measured, 0 pass; 503 poses and 707 samples; 71 failing, 40 of them absolute.
+- **Swivels:** 6 chains, 5 pass; 618 poses and 713 samples; 67 failing, 57 of them absolute. All 67 failures are lead3/follow3's past 195.
+- **Every failing pose** is in `scratch/m3_dance/grip2/m13/summary13.txt` and each chain's "failing11".
+
+## Slips
+
+1. **The lift off M went the wrong way.** In the first form of fromhold=M, the three keys leaving M were lifted along the minus side of
+   his palm's normal, which is into his hand. lead2/follow3's b84 went 11 to 13 mm into him at u 0.13 to 0.23. The M-start chains for
+   lead0/follow0, lead3/follow3 and lead4/follow5 failed the same way.
+   - The side is now tested: whichever side opens the gap at 1 cm, with a 2 cm lift.
+   - The M chains were run again as "e" (and b84 as "d") with one fix round, so the time box would hold. The other first-form M runs
+     were stopped.
+2. **thumbrange=0:1 on the class hand-offs** searched her thumb at every failing key, at up to 8 minutes a key, before the starting
+   holds came in. I stopped those runs and ran them again without it.
+3. **The scheduler kept starting lines from the list it had already read.** It began five swivels ahead of lead2/follow3's
+   hand-offs, so I stopped two (lead0/follow0, lead3/follow5) and queued them again.
+4. **Re-queued lines need a different text** (a trailing "#2"), because the scheduler remembers lines by their text.
+5. **"aftercheck" doubles a run's last stretch** (lead4/follow5's M run took 90 minutes). I dropped it from the later runs.
+6. **The fix rounds still cannot clear lead2/follow3's lift-off at u 0.42 to 0.48.** No thumb change or seat repairs it, because her
+   hand passes through his index and middle as it turns. That needs a new path through the lift, not more keys.
+7. **The crowd (job 5) was not reached.** Its palms lines were queued last and never started. The crowd stays as round 12 left it.
+
+## Commands (repo root)
+
+```
+nohup .venv/bin/python scratch/m3_dance/grip2/m13/sched13.py scratch/m3_dance/grip2/m13/queue13.txt 10 > scratch/m3_dance/grip2/m13/logs/sched13.log 2>&1 &
+.venv/bin/python scratch/m3_dance/grip2/m13/handofffix13.py <chain> <couple> apartby=gap closegaps keeptime wristhold fixpass=N faskin forearm=scratch/m3_dance/r42/out/forearm_class_tucks_ML.json [fromhold=M liftm=2.0 | fromhold=Irow] [tucks=84 tag=b84] [thumbrange=a:b] [checkonly | aftercheck] out=handoff_<x>
+.venv/bin/python scratch/m3_dance/grip2/m13/cmpcheck13.py <chain json>
+.venv/bin/python scratch/m3_dance/grip2/m13/swivelfix13.py <swivel json> <couple> [auto wide recheck upto=195] faskin forearm=<ML> [liftfrom=195 liftmax=3.0 lramp=45] [rigframes=<swivel_frames tables>] out=swivel_<x>
+.venv/bin/python scratch/m3_dance/grip2/m13/summary13.py ; .venv/bin/python scratch/m3_dance/grip2/m13/aggregate13.py ; scripts/manifest.sh
+```

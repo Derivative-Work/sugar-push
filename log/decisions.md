@@ -3621,3 +3621,14 @@ Decisions 177, 178.
   - swivels every 1 degree of turn;
   - hand-offs every 0.005 of the chain.
   - The rig's frames move whenever its timing changes, so probing them once isn't enough.
+
+## 180. 2026-12-04 — The hold's round 13: four swivels taken; every hand-off follows one shape, unhook, turn clear, land (agent, from production log 157; for M5)
+
+Decisions 168, 173, 178, 179; human interventions 59.
+- **Taken** (rig_table13): the swivels of lead2/follow3, lead5/follow6, lead4/follow6 (with the lift off his palm past 195 degrees) and lead4/follow5. All pass decisions 178 with her palm skinned on her forearm, at every one of the couple's tucks.
+- **Every hand-off follows one shape,** built from the hold the rig plays at its start (M or I):
+  1. **Unhook, touching:** her fingers straighten and slide off his (off his middle and ring from M, off his index from I). Her hand moves off along her own palm's normal no faster than her fingers clear.
+  2. **Turn clear:** her hand keeps a steady 1 to 1.5 cm from his skin while it turns to the palms' orientation, mostly about the palms' normal. At most 7 frames apart and 2 cm, as the human chose.
+  3. **Land:** along his palm's normal onto the palms entry, over about 2 frames.
+- **This replaces adding keys to the old paths,** which hasn't produced a passing hand-off out of M since round 10.
+- **Sampling:** swivels every 1 degree and hand-offs every 0.005 of the chain (decisions 179), so a rig frame always falls within half a step of a checked pose.
