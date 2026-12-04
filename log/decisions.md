@@ -3412,3 +3412,24 @@ Decisions 147, 167.
   - The palms' own contact at counts 3.4 to 3.8 (decisions 150) is unchanged.
 - **Her arm has to reach it.** Round 42's stage 3h found that the hold agent's pivot poses, played in the rig, bend her wrist 129 to 152 degrees, and sandwich her hand on the way. The hand-off is built with her forearm as the dance carries it, so the rig can play it without breaking her wrist.
 - **Next:** the hold agent builds the hand-off for lead2/follow3, lead3/follow3 and lead5/follow6, ahead of the crowd.
+
+## 169. 2026-12-03 — Rig round 42, stage 3h: H3P is the rig's base, with S4.2's angle and slide-under; the pivots wait for poses her arm can reach; the keep-off covers the heel of his hand (agent, from production log 146; for M5)
+
+Decisions 162, 166, 168.
+- **S4.2 passes with the angle and the slide-under on both hands,** checked by me on every frame:
+  - nothing sandwiched or over, and a way out throughout;
+  - her palm over his index tip on 2 frames each way (main hand, up to 3.4 mm) or 1 (other hand, 2.2 mm);
+  - the overlap hidden under her palm at the shot's framing.
+  - The clips went to the human (the H3J set, after the H3G set it replaces).
+- **The base is H3L, re-solved as H3P** (the hold agent's chains moved to `m8/*_final`; H3P = H3L to 0.0 cm in chorus1).
+  - It is S3GP with S4.2's chains played (the slide in 5 frames at the closest, her hand's and fingers' rates tripled while a chain plays), and the 1308 fix (the settle waits until she is over his hand).
+  - Its gate fails on 28 pair-frames, against S3GP's 29.
+- **Open:**
+  - **The hover:** 10 to 13 frames apart before the settle; the target stays at most 3.
+  - **verse1 923 to 924:** 2.3 and 5.4 mm, from the 1308 fix.
+  - **S4.2's wrists:** hers up to 26.4 degrees past the rig's limits, his 15.5.
+  - **The dance's own contacts.**
+- **verse3 4162 to 4164 is a real 19 mm penetration** (her little fingertip in the heel of his hand), not a fault of contact.py. The keep-off is extended to his palm's heel and his wrist, for held and unheld hands alike.
+- **The pivots are not played until they are re-posed within her wrist's reach** (stage 3i's forearm file; decisions 168). Played as built, they bend her wrist 129 to 152 degrees and sandwich.
+- **The right-to-right entry** needs a new pair kind in the table's code.
+- **Nothing installed.**

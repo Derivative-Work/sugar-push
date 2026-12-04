@@ -28076,3 +28076,249 @@ scripts/manifest.sh
   2. lead2/follow4 main's run;
   3. the crowd;
   4. the hand-off once the human has answered.
+
+## 146. 2026-12-03 — M3/M5: rig round 42, stage 3h: S4.2 plays the angle and the slide-under on both hands and passes, sent to the human; 1308 fixed; the hover, the pivots and the dance's own contacts not; not installed (built by a subagent, reviewed by the agent; decisions 166, 169; Blender 5.2.5)
+
+### Round 42, stage 3h: S4.2 with the angle and the slide-under; 1308; the hover; the taken pivots (decisions 166) — draft log section
+
+2026-12-03 18:04 to about 21:00, in `scratch/m3_dance/r42/fz2` (backup before: `fz2_pre_s3h`). The config is `cfg/H3L.json`: S3GP on rig_table7 (whose level holds are rig_table3's to the digit, 788 entries compared), plus the below. To solve it again, use `cfg/H3P.json`, which is H3L with the chains' new paths. The hold agent moved m8/chains to m8/chains_final and m8/pivot to m8/pivot_final at 19:27, and added path fields. H3P's chorus1 window is H3L's to 0.0 cm for all four captured dancers over all 140 frames. Window solves only. The gate runs as in 3g, with the way out counted (`g3h_brief.py`). Nothing installed or committed.
+
+**Answer first.**
+- **Job 1 is done.** S4.2's two pairs close in by the hold agent's round 8 down chains, angling down at the closest and back as they part. On every frame of both pairs:
+  - never sandwiched, never over, always a way out;
+  - nothing past 2 mm but her palm on his index, at most two frames in a row (3.3, 2.6, 2.7 and 3.4 mm for the main pair at 1485, 1486, 1512 and 1513; 2.2 mm for the other pair at 1486 and 1512);
+  - the skins always touching.
+  - At the shot's own framing the overlap is under her palm in every key; I can't see it. The clips went to the coordinator.
+- **Job 2: 1308 is fixed,** but by holding her hand off his longer.
+- **Job 3, the hover, is not met:** in the final config it is about as long as before, within two frames either way (frames not touching while the table holds at 0.5 or more: S3.2 1300 to 1309 against S3GP's 1300 to 1310; verse3 4172 to 4184 against 4172 to 4182; chorus1's mirrored pair 1439 to 1446 against 1439 to 1448).
+- **Job 4:** the taken pivots fail on the rig. Played by the dance's counts against the dance's own forearm, her wrist bends to 137 degrees and her palm sinks between his fingers (S3.2 1259 to 1266 sandwiched, 1262 to 1265 over; chorus1 lead5/follow6 1537 to 1543 sandwiched, 1540 to 1542 over). So the final config leaves them out (H3J had them, H3L doesn't). The right-to-right entry is not done.
+- **Job 5:** only the cause of verse3's little fingertip is found; nothing is fixed.
+
+**Job 1, S4.2 with the angle and the slide-under** (chorus1, lead2/follow3, both pairs; made in `cfg/H3G.json`, window `rx/H3Gc`, S4.2 baked 1455 to 1535 every frame in `bkH_H3G`; the final H3L's S4.2 is H3J's to 0.0 cm, and the gate's bakes of it (`bk31`, `bk32`) give the same frames and depths):
+- **How it plays** (code: `_ht_chain` and the chain block in `table_hold`; config `hold_table.chains`): each pair's M down_chain from the table's level M at the closest (its compress entry) to its angled M (compress_down), through the hold agent's round 8 keys: main `m8/chains/lead2__follow3__main__M__down.json` (re-measured, B kept), other `m8/chains/lead2__follow3__other__M__down.json` (B kept). Between keys the rig blends her hand's 4x4 and every finger joint straight, as the agent's plain midpoints assume. The keys are spaced by how much moves between them (her hand's move in cm, plus her hand's and the largest finger joint's turn at 5 degrees to the cm).
+  - The keys before the slide follow the closeness (the connection's spring, s 0.2 to 0.95, eased) times the settle: 1467 to 1484 going in, 1514 to 1524 coming out. The chain's motion is carried onto the level hold as it is at that closeness (at the closest the two are the same pose).
+  - The slide (from stage A's first key to the end) plays through at a fixed speed, 5 frames, once the partners are at the closest (s 0.95 and over, still closing, the hold settled): 1485 to 1489. It plays back the same way once they start to part (s under 0.985 and opening): 1510 to 1513. It never parks part way.
+  - Her hand's rate and both hands' finger rates are three times the hold's own while a chain plays and for 0.3 s after it (without this, 1516, 1517, 1523 and 1525 failed on the way out as her fingers and hand lagged the chain: sandwiched and over, 2.0 to 3.6 mm; H3A, H3B, H3E).
+  - The arms are as in S3GP (their slope already eases down 20 degrees with the closeness); only the hands' hold angles by the chain (her hand's line about 30 degrees down in his hand's frame at the end).
+- **The rules on every frame, both pairs, 1455 to 1535** (sandwich.py and contact.py, `h3check.py`): never sandwiched, never over, a way out everywhere; nothing past 2 mm but her palm on his index: main 3.3 mm at 1485, 2.6 at 1486, 2.7 at 1512, 3.4 at 1513 (two frames in a row each way); other 2.2 at 1486 and 2.2 at 1512 (single frames); every other frame at most 1.9 mm. The skins touch at every frame of both pairs (no frame apart).
+- **The camera** (decisions 162): S4.2's 81 camera keys (1476.7 to 1516.4, half a frame apart) rendered at the shot's own framing, plus a key between each two; I looked at every key from 1484.5 to 1487 and 1511.5 to 1514 at the shot's framing and the hands' area enlarged 2x (H3G: `sheet_S4.2_H3G_overlap_frames_shot.jpg`, `sheet_S4.2_H3G_overlap_frames_shot_crop.jpg`; final, H3J: `sheet_S4.2_H3J_overlap_frames_shot_crop.jpg`). The overlap is her palm on the tip of his index: from this camera his index lies along under her hand, its tip under her palm, and her hand covers it in every one of those keys. No skin shows through skin, at 1x or 2x. The far pair is behind the near one through the slide in; on the way out both pairs show, and in both his index runs in under her palm.
+- **Pictures and clips** (`renders/m5/hold_stage3h/`), the final set from H3J:
+  - `S4.2_H3J_shot_1x_realspeed.mp4` (the shot's own framing at speed, its 81 keys) and `S4.2_H3J_shot_1x_halfspeed.mp4` (161 frames);
+  - `S4.2_H3J_hands_4x_realspeed.mp4` and `S4.2_H3J_hands_4x_halfspeed.mp4` (4x following both pairs of hands);
+  - `strip_S4.2_slide_{in,out}_{main,other}_H3J.jpg` (every frame at 4x, side and above, 1483 to 1491 and 1508 to 1516, labelled);
+  - `sheet_S4.2_H3J_overlap_frames_shot_crop.jpg`.
+  - The H3G set was sent to the coordinator first, at about 18:45, and the H3J set about 19:07. They differ by up to 1.5 cm in the mirrored pair's arms at 1474 to 1488; the chains are the same.
+  - In the final config both pairs' wrists go past the rig's limits through S4.2 (see Wrists).
+- What the strips show: going in, from 1483 her fingers sit over his middle and ring with his index beside her hand; at 1485 to 1486 her palm passes over his index's tip as her hand rolls toward her little finger's side; by 1489 his index lies under her palm and her fingers hook over his, the hold angled down. Going out, the reverse at 1510 to 1513.
+
+**Job 2, rotation1 1308** (his index over the back of her fingers as S3.2's hold re-forms):
+- **Cause:** her hand comes over at the hold's own rate (0.35 m/s) and falls 2 to 5 cm behind its place across. The settle came in anyway, because 3g's keep_lag counted the keep-off out of her lag. Then the keep-off faded with the settle (gone at 0.5), and her hand came down onto his while still crossing toward its place, over his index (S3GP 1307 to 1308: settle 0.4, 2.1 and 1.4 cm behind).
+- **Fix** (config `form.arrive_over`, `form.arrive_lateral`, `form.clear.keep_until_arrived`):
+  - The settle starts only once she has come over (her weight 0.85 to 0.98) and is over his hand: her lag measured across only, so the lift or the keep-off holding her up doesn't count.
+  - The keep-off stays full while she is 1.5 cm or more behind across, fading by 0.5 cm.
+- **Result:** In S3.2 the main pair has no frame over now (rotation1 lead2/follow3, 1183 to 1316; S3GP: 1308).
+- Her hand waits about 2 cm off his index while she catches up (1303 to 1308) and comes down at 1309, 0.0 to 2.0 mm from then on.
+- The settle stays at 0.30 from 1304 to the window's end at 1316, so she lies on his index but the hold's own settle hasn't finished inside the window. I didn't solve past 1316.
+- The same rule puts verse1's forming 2.3 and 5.4 mm into his middle finger at 923 to 924 (S3GP: 0.5 at most). That's not an absolute rule, but it is new.
+
+**Job 3, the hover** (her hand held at full weight but apart from his before the settle): **Not met.** By the gate's count (frames not touching while the table holds at 0.5 or more), in H3L against S3GP: S3.2 1300 to 1309 (S3GP 1300 to 1310; by the brief's count, frames at full weight before the settle, 1300 to 1306 in S3GP); verse3 4172 to 4184 (S3GP 4172 to 4182); chorus1's mirrored pair 1439 to 1446 (S3GP 1439 to 1448). Within two frames of before either way, so none is down to 3.
+- **Why:**
+  - The hover has two parts. The lift and the keep-off hold her off while she comes over and until the settle. Her hand also can't keep up with its place as the hold forms: the hold's 0.35 m/s leaves her 2 to 5 cm behind.
+  - The settle has to wait for her (it was coming in early that gave 1308). So the faster the settle runs once she is over, the more she is still crossing when she comes down.
+- **What I tried:**
+  - **H3C:** the settle on arrival, measured across only. Over at S3.2 1300 to 1303 and chorus1 1434 to 1436.
+  - **H3F:** she comes over at 6 a second, catching up at 0.6 m/s. She dips 7.0 mm into his index at chorus1 1432 and 2.1 to 3.7 mm at verse3 4178 to 4183; S3.2 apart 10 frames.
+  - **H3K:** catching up at 0.7 m/s with the keep-off kept while she's behind. S3.2 settles by 1308 but is sandwiched at 1306.
+  - None cuts the hover to 3 frames without bringing back a frame through. The final config keeps the slower settle that fixes 1308.
+- **What I think it needs:** her hand coming over along a path that stays near his hand (not lifted 5 cm and kept 2.6 cm bone to bone), so it touches as it arrives. That is a forming path, as for the slide-under, not a rate.
+
+**Job 4, the taken pivots** (code: `_ht_pivot_chain` and the pivot block in the tuck's palms; config `tuck_palms.pivot_chains`): through an upright tuck, from the end of the hand-off (count 2.8) to 3.4 her hand goes from the palms as 3f builds them to the table's own tuck_palms entry. From the dance's pivot counts (3.5 to 4.9) her hand plays the hold agent's round 8 pivot chain (m8/pivot, the palms to tuck_turned, 24 and 23 keys at 7.5 degrees, the added key in lead2/follow3's) by the counts' progress, and both hands' fingers are the chain's. It holds tuck_turned to the parting. The couples are lead2/follow3 (S3.2's tuck at 60: pivot 1248 to 1275) and lead5/follow6 (chorus1's tuck at 74). The hand-off into the palms is left as it was. **On the rig (H3J) they fail:**
+- S3.2 is sandwiched at 1259 to 1266 and over at 1262 to 1265: his fingers across her palm, 2,000 to 14,000 point pairs.
+- Chorus1's lead5/follow6 is sandwiched at 1537 to 1543 and over at 1540 to 1542, 18.5 mm deep at 1539.
+- Why: the chain turns her hand on his by the counts, but her forearm turns with the dance's own arm. Between the two her wrist is bent to 136.7 degrees one way and 129.2 the other at 1260 (S3GP, her hand following her forearm, has 10.3 and 10.5 there, and at most 53.5 degrees of flexion through the pivot, at 1264). Her hand is placed where the chain says (miss 0.0 mm) but sits in his fingers.
+- Played instead by her forearm's own turn on his palm (H3O, `by_forearm`: her fingers' line on his palm as her forearm sets it, its turn added up frame to frame): no better. Her wrist goes to 151.7 and 148.5 degrees at S3.2 1260, and 141.1 and 133.7 at chorus1 1538 (gate `bk34`, by sandwich.py: S3.2 sandwiched at 1260 to 1261 and 1263 to 1264; chorus1 lead5/follow6 sandwiched at 1536 to 1543 and over at 1540 to 1542).
+- Her wrist is already past its limits on the table's own tuck_palms entry, before the pivot starts. At chorus1 1523 to 1529 it is 35.9 to 43.8 degrees of extension and 43.9 to 61.1 of radial deviation. In H3L, her hand following her forearm, it is 0.9 to 22.9 and up to 6.2 there.
+- So the hold agent's palms and pivot poses place her hand where her forearm, as the dance has it, can't follow. For the rig they need her arm solved to them (her elbow and forearm turning with the hand), or they need remaking around the dance's own forearm in the tuck.
+- The final config (H3L) leaves the pivots out, so S3.2's and chorus1's pivots are as in S3GP: never sandwiched, never over, 10 to 22 mm deep, as 3f left them. Pictures: `strip_pivot_S32_before.jpg`, `strip_pivot_S32_H3J.jpg`: with the chain, her hand turns flat across his palm from 1258 and his fingers come up through it to 1266.
+- **The right-to-right entry** (rig_table6, lead6/follow1 at verse3 4164 to 4171): not done. The table skips right-to-right pairs entirely (`table_hold` only takes left-to-right and right-to-left links), so the entry needs a third pair kind in the table's code, its own forming and letting go. I did not reach it.
+
+**Job 5, the dance's own contacts where no hold is formed:** not done. One finding, on why the keep-off misses verse3's little fingertip at 4162 to 4164:
+- The keep-off works on bone lines and joint points: her finger bones and her palm's point, at the place the table is taking her hand to, against his finger bones (S3GL added the lines from his wrist to his knuckles).
+- A debug solve of S3GP's verse3 window (`rx/dbgK3v`, env KEEPDBG, `logs/win_dbgK3v.log`) prints, at 4162 to 4164, the nearest of her points to his finger bones as 2.26, 3.10 and 3.98 cm, against the 2.6 cm it keeps. It pushes 0.34 cm at 4162 and nothing after. Her little fingertip is 3.27, 3.41 and 3.98 cm from his hand's joint points (his wrist and his finger roots).
+- contact.py finds that fingertip 19.5 to 19.7 mm into his palm.
+- So the fingertip is in the flesh of his palm, which is 3 to 4 cm from every bone line and joint the keep-off knows. The keep-off cannot see a fingertip sunk in his palm. To catch it, his palm has to be tested as a surface (a slab through his palm's point along his palm's normal, his palm's thickness either side), not as lines.
+- The grip that puts it there is the dance's own cup (grip_hands, which runs before the table each frame). The table's weight there is 0.02 to 0.07, so the table hardly moves her hand.
+- A trial with his palm tested as a slab (`cfg/H3N.json`, `keep_slab`: his palm's outline, 1.6 cm either side of its middle plane, verse3 only, `trialV.sh`, `bkV_H3N`) changed nothing: the keep-off measured exactly as before at every frame, and contact.py still has 19.5 to 19.7 mm at 4162 to 4164.
+- So none of the keep-off's three measures (bone lines, joint points, the palm as a slab) puts her hand within reach of his palm where the table sends it.
+- The 19.5 to 19.7 mm also comes and goes in one frame, between frames 2.3 mm apart (4161) and 8.3 mm apart (4165).
+- I suspect contact.py's depth there measures across a fold of his mesh (the web between his thumb and index) rather than a 2 cm penetration. I haven't confirmed that: the side view is behind his sleeve there, and I didn't render a close view.
+- The rest of job 5 is not touched: verse1 946, 958 and 1028, rotation1 1182, verse3 4129 to 4142 and 4230, and the way out at 4085 to 4165. They are as in S3GP.
+
+**Trials:**
+- **S4.2** (chorus1 window, S4.2 baked 1455 to 1535, `trialH.sh`, `bkH_<cfg>`, both pairs, failing frames):
+
+| config | what | main | other |
+|---|---|---|---|
+| H3A | rig_table7's main chain without B; m8 other | sandwiched 1517 | sandwiched 1517, 1523; over 1516 to 1517 |
+| H3B | both m8 chains, B kept | 1517 past 2 mm | sandwiched 1517, 1523; over 1516 to 1517 |
+| H3E | H3B, her hand and fingers 3x through the whole chain | none | sandwiched 1525 (one point pair; 2.0 mm) |
+| H3G | H3E, and for 0.3 s after the chain; with the pivots and the faster settle of H3F | none | none |
+| H3J, H3L | the final forming (S4.2 identical in both, 0.0 cm) | none | none |
+
+- **The formings** (`trialF.sh`, `bkF_<cfg>`; S3.2's re-forming 1290 to 1318, verse3 4155 to 4192, chorus1's mirrored pair 1420 to 1445):
+  - **H3C:** the settle on arrival measured across only, at 6 a second, her catch-up at 0.6 m/s. The settle came in while she was still coming over: over at S3.2 1300 to 1303 and chorus1 1434 to 1436, sandwiched at 1303 and 1436.
+  - **H3F:** H3C, but the settle waits until she has come over (arrive_over), and she comes over at 6 a second.
+    - 1308 passes, but she now dips in as she comes: her palm on his index 7.0 mm at chorus1 1432, and 2.1 to 3.7 mm at verse3 4178 to 4183.
+    - S3.2 is apart 1295 to 1304 at full weight, 10 frames.
+  - **H3H, H3I:** S3GP's own approach (her_rate 3), with arrive_over and arrive_lateral; settle 3 and 6 a second. Over at S3.2 1311 (H3H) and 1308 to 1311 (H3I).
+    - Cause: the settle faded the keep-off while she was 3 to 5 cm behind across. Her hand's 0.35 m/s held her back as the settle lowered her place, and she came down across his index.
+  - **H3J:** H3I, with the keep-off kept full while she is 1.5 cm or more behind across. S3.2 passes, but it is apart 1300 to 1311 (12 frames): she waits, held off, until she catches up.
+  - **H3K:** H3J, with her catch-up at 0.7 m/s while the hold forms. S3.2 settles by 1308 but is sandwiched at 1306 and apart 1295 to 1304. Verse3 is apart 4168 to 4179. Chorus1's mirrored pair is apart only 1435 to 1437 (3 frames).
+    - It traded 1308's absolute failure for another (1306), so it is not taken.
+  - **H3D** (S3GP's forming with the pivots) was not run on its own; H3J carries the same pivots.
+  - **H3L:** H3J without the pivots. This is the final config.
+  - **H3M:** H3L with the pivots played by her forearm. Its gate was stopped when the chain files moved; it was rerun as H3O.
+  - **H3N:** H3L with the keep-off's palm slab (verse3 only). No change.
+  - **H3O:** H3M on the new paths, gated (`bk34`): the pivots still fail.
+  - **H3P:** H3L on the new paths. Its chorus1 window is the same as H3L's to 0.0 cm.
+
+**The gate (H3L; `g3g_gate.sh H3L bk32`, `out/sum3g_H3L.txt`, `g3h_brief.py H3L bk32`):**
+- Every captured pair is baked every frame: chorus1 1404 to 1555, rotation1 1176 to 1316, verse1 890 to 1077, verse3 4011 to 4244.
+- Both tools run on every frame. Depth is the larger of hers in his and his in hers.
+- "Apart" counts only frames where the table holds the pair at 0.5 or more and the skins don't touch. The touch rule is broken by a run of more than 3 such frames, or by a gap of 5 mm or more.
+
+- **Totals:** 1081 joined pair-frames.
+  - Sandwiched 23 and over 7 (S3GP 23 and 8). No way out 90 (S3GP 90).
+  - Past 2 mm: 219 pair-frames by contact.py's depth. Of these, 84 have her palm on his index, and 6 of those 84 are S4.2's allowed slide frames (S3GP: 133 and 85).
+  - Apart while held, breaking the touch rule: 181 (S3GP 175).
+- **chorus1** (350 joined; sandwiched 4, over 0, way out 1):
+  - lead2:Left/follow3:Right (S4.2's main pair): 152 joined. Nothing failing; her palm on his index at 1485 to 1486 and 1512 to 1513 (the slide); never apart.
+  - lead2:Right/follow3:Left: 114 joined, nothing absolute.
+    - Her palm on his index past 2 mm at 1436 to 1437 (the forming, 2.8 mm, as S3GP) and at 1486 and 1512 (the slide).
+    - Apart 1439 to 1446 (S3GP 1439 to 1448).
+  - lead5:Left/follow6:Right: sandwiched 1494 to 1497 (the tuck's hand-off, as before).
+    - Past 2 mm at 1495 and 1538 to 1551 (the palms and pivot, up to 18.0 mm), and her palm on his index at 1461 to 1462, 1485 to 1491, 1493 to 1494 and 1496 to 1497.
+    - Apart 1498 to 1535 (the palms barely touching, as in 3f).
+  - lead5:Right/follow6:Left: way out 1464 (the dance's own, as S3GP).
+- **rotation1** (90 joined; sandwiched 3, over 1, way out 2):
+  - lead2:Left/follow3:Right: sandwiched 1217 to 1219 (the hand-off into the palms); over none (S3GP 1308); way out 1183.
+    - Past 2 mm at 1218, 1229 to 1244 and 1252 to 1279 (the palms and pivot, up to 22.0 mm), 1298 to 1299 (3.7, 3.8: her fingertips as she comes over, as S3GP), and her palm on his index at 1204 to 1217 and 1219.
+    - Apart 1188 to 1202, 1220 to 1228, 1295 to 1297 and 1300 to 1309.
+  - lead2:Right/follow3:Left: over and way out at 1182 (the dance's own, 19.5 mm at 1266).
+- **verse1** (121 joined; sandwiched 8, over 5, way out 3):
+  - lead3:Left/follow3:Right: sandwiched 973 to 975 and 977 to 980, over 974 to 976 (the tuck's hand-off, as before).
+    - Past 2 mm at 923 to 924, new: her palm on his middle finger, 2.3 and 5.4 mm, as the settle comes in on arrival. Also 969 to 980, 991 to 1001, 1012 to 1038 and 1046 to 1047 (the hand-off, palms and pivot).
+    - Apart 918 to 922, 981 to 990 and 1041 to 1045.
+  - lead3:Right/follow3:Left: over and way out at 946 and 958 (way out 947 too), sandwiched 1028 (the dance's own, as before).
+- **verse3** (520 joined; sandwiched 8, over 1, way out 84):
+  - lead1:Left/follow3:Right: the way out at 4011, 4085 to 4118, 4122, 4129 to 4145, 4148 to 4158 and 4161 to 4165, the same 69 frames as S3GP.
+    - Past 2 mm at 4011 and 4162 to 4164 (19.7, the dance's own), and her palm on his index at 4026 to 4031, 4085 to 4106, 4129 to 4142 and 4185 to 4188.
+    - Apart 4012 to 4024, 4075 to 4078 and 4172 to 4184 (S3GP 4172 to 4182).
+  - lead1:Right/follow3:Left: apart 4217 to 4242.
+  - lead6:Left/follow1:Right: over 4230; way out 4227 to 4228, 4230 to 4231 and 4234 to 4244 (as S3GP).
+  - lead6:Right/follow1:Right: sandwiched 4164 to 4171 (right to right, no table, as S3L).
+- **With the pivots (H3J, `bk31`):** the same, plus:
+  - rotation1 lead2/follow3: sandwiched 1259 to 1266 and over 1262 to 1265 (11 and 4 in all);
+  - chorus1 lead5/follow6: sandwiched 1537 to 1543 and over 1540 to 1542, 18.5 mm at 1539.
+
+**Wrists** (`out/wrists_H3L.txt`, past the rig's limits where the table holds, against S3L): 1336 frames past by more than allowed over every pair, against S3GP's 1229.
+- Most of the rise is S4.2's angle. Her wrists go past their limits from 1478 to 1532: at most 18.1 degrees past (main) and 26.4 (other), the worst on the way out at 1523 to 1524. His right wrist (other) goes up to 15.5 past at 1492.
+- Her flexion on the way out reaches 43.8 degrees at 1524 (S3GP has 26.3 there). It stays at 32 to 34 after the chain has ended, as her wrist eases back.
+- Round 4's notes said the angled hold can't keep her wrist inside 25 degrees. On the rig it is worse than that on the way out. Not looked into further.
+- Elsewhere the changes are small: chorus1 lead0/follow1 her 14 to 37 frames, at most 4.8; rotation1 lead3/follow4 her 1 to 6 frames, at most 3.2.
+
+**Unchanged where it should be** (`out/checks_H3L.txt`, `kinks_`, `wing_`, `whip_`):
+- The lean diff in chorus1 is 0.00000 for every follower; whip_arms on 203 is identical.
+- Nothing outside the hand windows moved, except as in 3g: follow4's right arm 5.3 cm at chorus1 1528, follow1's 21.2 at rotation1 1249, follow6's 15.0 at verse3 4239, and bodies 0.001.
+- Wings: none folded; 12, 5, 11 and 25 (S3GP 13, 5, 11, 25).
+- Kinks: 63 lines (S3GP 62), none over 6.3 cm a frame a frame. Against S3GP one is new (rotation1 lead5's right elbow, 3.4 at 1314) and one is gone (chorus1 follow4's right elbow, 4.7 at 1487).
+- With the pivots (H3J), S3.2 follow3's right wrist kinks 4.8 at 1284 and her right elbow 3.0 at 1267, and chorus1 follow6's right elbow kinks 3.2 to 3.8 at 1549 to 1552.
+
+**Pictures** (`renders/m5/hold_stage3h/`, plain-lit Eevee):
+- S4.2 (job 1): `S4.2_H3J_shot_1x_realspeed.mp4`, `S4.2_H3J_shot_1x_halfspeed.mp4`, `S4.2_H3J_hands_4x_realspeed.mp4` and `S4.2_H3J_hands_4x_halfspeed.mp4`. These are the final ones: H3J's S4.2 is H3L's to 0.0 cm. The H3G set sent first differs by up to 1.5 cm in the mirrored pair's arm at 1474 to 1488.
+- `strip_S4.2_slide_{in,out}_{main,other}_H3J.jpg`.
+- `sheet_S4.2_H3J_overlap_frames_shot_crop.jpg` and the H3G ones.
+- Jobs 2 and 3, before (S3GP) and after (H3L), every frame at 4x, side and above: `strip_before_S32reform.jpg` with `strip_after_S32reform.jpg`, `strip_before_v3form.jpg` with `strip_after_v3form.jpg`, and `strip_before_c1mirrored.jpg` with `strip_after_c1mirrored.jpg`.
+- The pivot, every 2nd frame: `strip_pivot_S32_before.jpg` (S3GP) and `strip_pivot_S32_H3J.jpg` (with the chain).
+- What I saw (before S3GP, after H3L):
+- **S3.2's re-forming:** in both, the palms part at 1290 to 1293 and his hand turns down at 1294 to 1298 while hers comes over. Her fingertips touch his index at 1298 to 1299 (3.7, 3.8 mm).
+  - Before, she hangs a few millimetres over his index to 1306, touches at 1307, and at 1308 his index is over the back of her fingers.
+  - After, she hangs over his index to 1308, a little further off, and comes down onto it at 1309 to 1316 with her fingers draped over it (0.0 to 2.0 mm). No frame over.
+- **Verse3:** the side view is behind his sleeve to about 4171 in both. From above, her fingers are in his palm at 4158 to 4165 in both (the dance's own). Then she is clear of his hand to 4182 before and to 4184 after, and settles onto it (4.2 down to 1.6 mm before; after, 4185 to 4188 her palm on his index past 2 mm as she settles).
+- **Chorus1's mirrored pair:** in both her hand stays clear to 1434, comes down onto his fingers at 1435 to 1438 and lifts just off at 1439 to 1446 before the settle. After is two frames shorter.
+- **S3.2's pivot:** see job 4.
+
+**Slips:**
+- I ran a free-name check in the same command as the write twice, against the rule:
+  - `bkH_H3E`'s check went in the command that launched `trialH.sh H3E`, which creates it;
+  - `sheet_S4.2_H3J_overlap_frames_shot_crop.jpg`'s check went in the command that wrote it (behind an assert).
+  - Both names were free.
+- I wrote one stray file outside the scratchpad's folder, in the session's temp folder (not the project): `/tmp/claude-1000/-home-antiai-aiclub-Projects-sugar-push/scratchpad_placeholder.txt` (one line). It is left there, not removed.
+- The S4.2 clips sent first (H3G) were not the final config's; I sent the H3J set as a correction.
+- The code changed under some configs after their windows were solved, so they no longer reproduce those windows:
+  - H3E: the 0.3 s tail was added after it ran;
+  - H3A to H3D: the settle and keep-off options came later. They are off in those configs, so only the 0.3 s tail (which needs `_whole`) could differ, and it doesn't apply to them.
+- The `KEEPDBG` debug print is left in `table_hold`, behind its environment variable.
+- The manifest: my run (`mf2.py`, rc 0) overlapped another session's run of scripts/manifest.sh, which started at 19:54. Mine wrote 57,048 lines. The other run, finishing at 19:57, rewrote MANIFEST.sha256 with 103,490 files, including all 1,485 of `renders/m5/hold_stage3h/`. I didn't run it again.
+- One process lookup (a count of processes naming the manifest) could match its own shell. It was only a count, nothing was stopped by it.
+- Every config before H3O names the chains' old paths (m8/chains, m8/pivot), which the hold agent moved during the stage. Those configs no longer solve as written; H3P and H3O name the new paths.
+- The gate on H3M (H3L with the pivots played by her forearm) lost its chorus1 and rotation1 windows to the move. I stopped it by PID (3979789) while it waited for them, and ran the same as H3O on the new paths (`bk34`). `rx/H3Mv` and `rx/H3Mw` are kept.
+
+**Not done / open:**
+- Job 3: the hover.
+- Job 4: the pivots don't fit the rig as played, and the right-to-right entry is not done.
+- Job 5: all of it but the finding above.
+- The 1x look at S4.2 is still to be had by the human. The wrists on S4.2's way out need looking into.
+- Verse3's 4162 to 4164 depth and the way out at 4085 to 4165 are the dance's own and unchanged.
+
+**Commands** (in `scratch/m3_dance/r42`):
+- `./trialH.sh <cfg>` (S4.2's window and bakes);
+- `./trialF.sh <cfg>` (the formings);
+- `./g3g_gate.sh <cfg> <bk>` (H3J `bk31`, H3L `bk32`, H3O `bk34`; H3M stopped before `bk33`); `./trialV.sh <cfg>` (verse3's forming alone);
+- `.venv/bin/python -B scratch/m3_dance/r42/g3h_brief.py <cfg> <bk>` and `h3check.py <window> <bk> <pair> <f0> <f1>`;
+- `./pics3h.sh <cfg> <slide in> <slide out>` then `media3h.py <cfg> 1483 1491 1508 1516 <bk>`;
+- `./pics3h2.sh <cfg> <tag>`, then `strip3e.py` for the strips;
+- the debug window `KEEPDBG=lead1:follow3 ./launchS4.sh cfg/S3GP.json rx/dbgK3v 201 212 verse3 lead1,follow3 1`.
+
+#### Lead agent's review
+
+- **Measured myself:**
+  - **S4.2's own bake** (`bkH_H3G`, 1455 to 1535, both pairs, every frame; `scratch/m5_review/s3h/`):
+    - 162 joined pair-frames: none sandwiched, none over, no failure of the way out.
+    - Past 2 mm only her palm on his index:
+      - main: 3.3 mm at 1485, 2.6 at 1486, 2.7 at 1512, 3.4 at 1513;
+      - other: 2.2 at 1486 and 1512.
+    - The skins touch on every frame: the frames under 1 cm2 (main 1480 to 1484, 1514 to 1515) are touching at 0.1 to 1.4 mm.
+  - **The gate's bakes,** chorus1 of `bk31` (H3J) and all 34 of `bk32` (H3L; `scratch/m5_review/s3h/bk31/`, `bk32/`): the same failing frames as the agent's, frame for frame.
+    - Sandwiched or over on 28 pair-frames, against S3GP's 29. 1308 is gone.
+    - The way out fails on 90.
+    - verse1 923 to 924 is new past 2 mm.
+    - In H3J, with the pivots played, chorus1's lead5/follow6 was sandwiched or over at 1537 to 1543. H3L leaves the pivots out, and they are gone.
+  - **verse3 4162 to 4164** (`bk32` v25, lead1's left hand against follow3's right, with `handgeo` directly): the agent suspected contact.py was measuring across the fold of his thumb. It isn't.
+    - 73, 50 and 15 of her vertices are more than 3 mm inside his skin (winding 1.00 with the wrist capped), up to 19.2 mm.
+    - The deepest is her little fingertip, about 10 mm from his wrist cut near his thumb's base: in the heel of his hand.
+    - At 4161 and 4165 she is 2.4 and 8.1 mm clear.
+    - The keep-off misses it because it looks only at his finger bones and one palm point.
+- **By eye:**
+  - **S4.2 at the shot's framing** (`sheet_S4.2_H3J_overlap_frames_shot_crop.jpg`, every key 1484 to 1487 and 1511.5 to 1514 at 2x): his index tip is under her palm and her hand covers it at every key.
+  - **The 1x clip, every 4th frame:** both hands angle down at the closest with her hand over his, then come back up as they part.
+  - **Sent to the human** (decisions 162's check met for S4.2):
+    - first the H3G set;
+    - then the H3J set, because the final config moves the second pair's arms by up to 1.5 cm at 1474 to 1488.
+- **Not met:**
+  - **The hover:** 10 to 13 frames apart before the settle, against the 3 asked. Every trial that shortened it brought a frame of through-ness back.
+  - **The pivots.** Played in the rig, they bend her wrist 129 to 152 degrees and sandwich. The hold agent posed them in his hand's frame with nothing holding her wrist to what her forearm allows. That gap is now closed by the forearm file of stage 3i's job 1 (decisions 168).
+  - **The right-to-right entry,** which needs a new kind of pair in the table code.
+  - **S4.2's wrists:**
+    - hers up to 18.1 degrees (main) and 26.4 (other) past the rig's limits, with flexion 43.8 at 1524;
+    - his right up to 15.5 at 1492.
+    - In the clips the human has, her wrists bend more than the rig allows on the way out.
+- **Taken** (decisions 169): H3L (re-solved as H3P with the hold agent's final paths) as the rig's base, with S4.2's angle and slide-under in it.
+- **Next:** stage 3i, already briefed:
+  1. the forearm export (done);
+  2. the keep-off extended to the heel of his hand and his wrist;
+  3. the dance's own contacts;
+  4. the hover by a forming path;
+  5. verse1 923 to 924;
+  6. S4.2's wrists;
+  7. the right-to-right pair kind.
