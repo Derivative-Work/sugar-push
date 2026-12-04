@@ -3456,3 +3456,22 @@ Decisions 147, 150, 163, 168, 169; human interventions 48 and 49.
   - the dance's own contacts at verse1 958 and 1028 and rotation1 1182;
   - the right-to-right pair (no link in the dance there: kept apart);
   - S4.2's wrists.
+
+## 171. 2026-12-03 — The hold's round 9: every slide-under chain passes; the hand-off and the swivel go round again; the crowd's angled I entries taken (agent, from production log 148; for M5)
+
+Decisions 167, 168, 170.
+- **All 34 M down_chains now pass** (rig_table9): lead6/follow6 other on a re-posed level M (round 3's was sandwiched), and lead2/follow4 main with one key added.
+- **The crowd's angled I entries:**
+  - 92 of 94 are taken, all within the human's rules by my check. 27 of them miss round 3's finger-shape checks (tips in the cup, pads on his inner fingers, the underside) or 8 cm2 of contact; they are taken as round 5's angled entries were (decisions 162), since the crowd is seen small.
+  - lead_E08b/follow_E08b other and lead_W00b/follow_W00b other are sandwiched and go round again.
+  - The crowd's angled M entries and its chains are still to come.
+  - Four crowd pairings (lead_E05b, W02b, W11b, W12b) have a figure with no hand mesh, so they can't be posed. They are noted here, to be framed so their hands don't read, or given hands, when the crowd is placed.
+- **Not yet:**
+  - **The hand-off as a high five** (human interventions 59): built for the three tuck couples. It still has his index on her back as she lands (lead2/follow3), absolute failures round the lift (lead5/follow6), and 3.3 to 5.5 mm and half a frame too long apart (lead3/follow3).
+  - **The swivel** (decisions 170): built every 15 degrees with its reach ranges. Her fingers cross his thumb and wrist at about 150 to 255 and 315 to 345 degrees, parting up to 6.3 mm or going 12 to 16 mm in.
+- **For the swivel's crossings,** in this order:
+  1. her fingers bent back at those angles;
+  2. the swivel's centre moved toward his fingers;
+  3. her hand slid along his palm;
+  4. last, a brief lift within decisions 165's transition rule.
+- **Nothing installed.**

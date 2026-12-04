@@ -1,0 +1,34 @@
+K lead3__follow3__main__swivel 15 15: seated 2.5 then -0.5 mm 46 s
+K lead3__follow3__main__swivel 30 30: seated 4.0 then 0.0 mm 94 s
+K lead3__follow3__main__swivel 45 45: seated 1.0 then 0.0 mm 148 s
+K lead3__follow3__main__swivel 60 60: seated 2.5 then 0.0 mm 201 s
+K lead3__follow3__main__swivel 75 75: seated 6.5 then 0.0 mm 255 s
+K lead3__follow3__main__swivel 90 90: seated 5.5 then -0.5 mm 307 s
+K lead3__follow3__main__swivel 105 105: seated 8.0 then 0.0 mm 345 s
+K lead3__follow3__main__swivel 120 120: seated 8.0 then 0.0 mm 370 s
+K lead3__follow3__main__swivel 135 135: seated 8.0 then 0.0 mm 395 s
+K lead3__follow3__main__swivel 150 150: seated 8.0 then 0.0 mm 422 s
+K lead3__follow3__main__swivel 165 165: seated 8.0 then 0.0 mm 451 s
+K lead3__follow3__main__swivel 180 180: seated 8.0 then 3.0 mm 477 s
+K lead3__follow3__main__swivel 195 195: seated -6.0 then 8.0 mm 519 s
+K lead3__follow3__main__swivel 210 210: seated 7.0 then 8.0 mm 552 s
+K lead3__follow3__main__swivel 225 225: seated 1.5 then 5.5 mm 603 s
+K lead3__follow3__main__swivel 240 240: seated 6.5 then -8.0 mm 678 s
+K lead3__follow3__main__swivel 255 255: seated 8.0 then -4.0 mm 706 s
+K lead3__follow3__main__swivel 270 270: seated 6.5 then 3.5 mm 728 s
+K lead3__follow3__main__swivel 285 285: seated 4.5 then 4.5 mm 751 s
+K lead3__follow3__main__swivel 300 300: seated 7.0 then 8.0 mm 774 s
+K lead3__follow3__main__swivel 315 315: seated 8.0 then 8.0 mm 797 s
+K lead3__follow3__main__swivel 330 330: seated 6.5 then 8.0 mm 819 s
+K lead3__follow3__main__swivel 345 345: seated 8.0 then 2.5 mm 842 s
+K lead3__follow3__main__swivel 360 360: seated 0.0 then 0.0 mm 867 s
+K lead3__follow3__main__swivel 375 375: seated 2.5 then -0.5 mm 889 s
+K lead3__follow3__main__swivel 390 390: seated 4.0 then 0.0 mm 911 s
+K lead3__follow3__main__swivel 405 405: seated 1.0 then 0.0 mm 932 s
+K lead3__follow3__main__swivel 420 420: seated 2.5 then 0.0 mm 953 s
+P lead3__follow3__main__swivel 0 deg 4.0 0.0 1.42 [] reach 0.062
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m9/swivel9.py", line 97, in <module>
+    keys.append(dict(at=labels[j], turn_deg=angles[j], seat_mm=seats[j], **entry(kq[j]), **r)) if 0 < j else None
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'turn_deg'
