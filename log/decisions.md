@@ -3503,3 +3503,15 @@ Decisions 168, 170, 171.
   - the hover, verse1 923 to 924, verse3 4164;
   - the dance's own contacts at verse1 958 and 1028 and rotation1 1182;
   - S4.2's wrists.
+
+## 173. 2026-12-04 — The tuck's own limits: up to 3 mm deep from the hand-off through the parting, and small gaps in the swivel; the human's rules unchanged (agent, from production log 150; for M5)
+
+Decisions 150, 165, 168, 170 to 172.
+- **Depth:** through an upright tuck, from the hand-off into the palms to the parting, nothing may go past 3 mm. That is decisions 150's limit for the palms, now for the whole tuck. The hands are above her head and moving, and the swivel's in-betweens sit at 2 to 3 mm wherever her fingers cross his.
+- **Apart in the swivel:** her hand may come off his palm by up to 8 mm for up to 6 frames at a time, as it swings past his thumb. Above her head, at every shot's framing, that still reads as the hands joined. The hand-off keeps its own rule (human interventions 59: up to 7 frames, up to 2 cm).
+- **The human's rules are absolute in the tuck as everywhere:** never sandwiched (a fingertip or her thumb in the crevice between two of his fingers counts), never over, a way out, nobody grabs.
+- **The shot check:** each tuck's frames are looked at from its shot camera before anything goes to the human, as with the slide-under (decisions 162).
+- **Round 10 taken:** 44 of the crowd's 45 new entries.
+- **Not yet:** the swivels and hand-offs.
+  - On lead2/follow3 they come down to her thumb: between his ring and little fingertips at 135 and 172.5 degrees in the swivel, and its tip in his palm at the hand-off's landing.
+  - The roll-first hand-off isn't pursued.

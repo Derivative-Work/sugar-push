@@ -29810,3 +29810,687 @@ Wrists come from `out/forearm_others_{H3Lx,JL}.json` (exportfa.py); the rest fro
   3. chorus1's 8 frames apart;
   4. the hold agent's new hand-offs and swivel when they come;
   5. a list of every couple's upright tucks for the hold agent.
+
+## 150. 2026-12-04 — M3/M5: the hold's round 10: the main couple's swivel and hand-off come close; the roll-first hand-off fails; the crowd moves on (built by a subagent, reviewed by the agent; decisions 171 to 173)
+
+### Round 10: the swivel's crossings, the hand-offs again, the crowd (decisions 171) — draft log section
+
+Offline in `scratch/m3_dance/grip2/m10/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed. The
+rig's forearm file `forearm_tucks_H4I.json` was only read. The table is `scratch/m3_dance/grip2/rig_table10.json` ("_doc_round10" at the
+top); rig_table9.json is untouched. Pictures are in `renders/m5/grip2/round10/`; superseded work is in `archive/m3_grip2_round10/`.
+
+**Every output path is checked:** each script asserts its output folder is inside m10 (the pictures' script: inside
+renders/m5/grip2/round10) before writing. Workers ran under `m10/sched10.sh` (two queues, at most 10 in all). I found PIDs only with
+bracketed `ps` patterns.
+
+**Rules:** decisions 165's, as in rounds 8 and 9, with every half-way pose at the plain midpoint of its keys (her Hand bone's 4x4 half
+way, the turn slerped, her wrist joint straight). Her wrist is read against H4I as a reference.
+
+#### 1. The swivel's crossings (m10/swivel10.py)
+
+**The chain is round 9's swivel** (keys every 15 degrees from 0 to 420 about his palm's normal through the palms' touch, each key seated
+and its fingers polished), changed only at the crossings. A crossing is 150-255 and 315-345 degrees, repeating every 360, eased in and out
+over one key either side. I tried the coordinator's steps in order:
+- **(a)** her fingers bent back 25 (or 40) degrees at their knuckles, straight at their middle and end joints, and held there through the
+  polish;
+- **(b)** the swivel's centre moved toward his fingers;
+- **(c)** her hand slid toward his fingers;
+- **(d)** in a crossing, the seat may leave her up to 4 mm off.
+
+A key went in at 7.5 degrees between any two keys whose half-way pose still broke a rule.
+
+**First pass, lead2/follow3:**
+
+| variant | poses | failing | absolute | past 2 mm | parted | crossings: failing of poses | deepest in crossings |
+|---|---|---|---|---|---|---|---|
+| round 9 | 57 | 27 | 1 | 16 | 24 | 13 of 20 | 12.3 mm |
+| (a) bend 25 | 91 | 40 | 2 | 20 | 33 | 23 of 32 | 8.2 |
+| (a) bend 40 | 91 | 41 | 2 | 20 | 33 | 23 of 32 | 8.2 |
+| (a+b) centre 1.5 cm | 91 | 32 | 6 | 18 | 15 | 11 of 30 | 2.6 |
+| (a+b+c) centre 1.5, slide 1.0 | 87 | 26 | 3 | 15 | 14 | 9 of 28 | 2.1 |
+
+**What the numbers say:**
+- **Bending her fingers back does not clear a crossing on its own.** What crosses his thumb's base is her palm's heel and thumb, not her
+  fingertips, as `before_swivel_lead2_follow3_150_345_*.jpg` shows.
+- **Moving the centre toward his fingers is what clears most of it.**
+- **What is left after (a+b+c):**
+  - near misses of 2.1 to 3.0 mm at half-way poses all round the turn (fingertip on fingertip, his Middle3 on hers), outside the
+    crossings too;
+  - her thumb between his ring and little fingertips at 135 and 172.5 degrees;
+  - at 307-345 degrees, the seat could not touch without going past 1.7 mm, so she parts by 6 mm, more than the 5 the rule allows.
+
+**Second pass** (the polish pressing less, deep 1.0 mm instead of 1.35; and (d), the lift):
+
+| couple, variant | poses | failing | absolute | past 2 mm | deepest | parted (largest gap) | crossings: failing of poses, deepest |
+|---|---|---|---|---|---|---|---|
+| lead2/follow3, (a+b+c) centre 1.5, slide 1.0 (first pass) | 87 | **26** | 3 | 15 | 3.0 | 14 (6.9) | 9 of 28, 2.1 |
+| lead2/follow3, (a+b+c+d) + lift, deep 1.0 | 87 | 28 | 5 | 18 | 6.8 | 14 (4.5) | 13 of 30, 6.8 |
+| lead2/follow3, (a+b+c) centre 2.0, slide 1.5, deep 1.0 | 91 | 28 | 8 | 19 | 4.2 | 12 (7.6) | |
+| lead5/follow6, (a) bend 25 | 83 | 35 | 1 | 13 | 9.4 | 37 (8.4) | 21 of 30, 9.4 |
+| lead5/follow6, (a+b+c) centre 1.5, slide 1.0, deep 1.0 | 85 | 37 | 12 | 12 | 2.9 | 20 (8.4) | 17 of 30, 2.6 |
+| lead3/follow3, (a) bend 25 | 103 | 62 | 30 | 54 | 15.5 | 2 (0.7) | 33 of 36, 15.5 |
+
+- **(d), the lift,** kept the parting under 5 mm (4.5), but let the crossings go deeper (6.8 mm) and failed more. A bigger shift of the
+  centre (2 cm, slide 1.5) did worse than 1.5 and 1.
+- **None of the swivels passes.** For lead2/follow3 the best is (a+b+c): what is left is mostly near misses at half-way poses (2.1 to 3.0
+  mm, fingertip on fingertip), her thumb between his ring and little fingertips at 135 and 172.5 degrees, and a 6 to 7 mm parting at
+  307-345.
+- **lead5/follow6 and lead3/follow3 do worse than lead2/follow3** with the same changes.
+  - lead3/follow3's first pass sandwiches her thumb and fingers all through.
+  - lead5/follow6 gains depth (2.9 instead of 9.4 mm) but sandwiches 12 times.
+
+Pictures, lead2/follow3 at 150 to 345 degrees:
+- before (round 9): `before_swivel_lead2_follow3_150_345_1..2.jpg`;
+- after ((a+b+c)): `after_swivel_lead2_follow3_150_345_1..2.jpg`.
+
+**The chosen swivels** (`m10/swivel_final`: lead2/follow3 (a+b+c), lead3/follow3 (a), lead5/follow6 (a); "chain_swivel_round10"):
+
+Each pose's reach range (slants of her forearm from his palm's normal, 0 to 90 degrees, with any direction inside the palms limits) and her wrist against H4I at the frame where the rig's own turn reaches its angle:
+
+**lead2/follow3** (`m10/swivel_final/lead2__follow3__main__swivel.json`):
+- 87 poses, 26 failing: 3 absolute, 15 past 2 mm (deepest 3.0 mm), 73 touching, 14 parted (largest gap 6.87 mm).
+- Poses with no reachable slant anywhere: 0. Poses with none between 40 and 80 degrees: 0.
+- Her wrist against the H4I forearm (placed by the rig's own turn): 48 of 87 out of range.
+    FAIL half way 30 deg and 37.5 deg: 2.25 mm (Middle3/Middle3)
+    FAIL half way 37.5 deg and 45 deg: 2.12 mm (Middle3/Middle3)
+    FAIL half way 45 deg and 52.5 deg: 2.65 mm (Middle3/Ring3)
+    FAIL half way 52.5 deg and 60 deg: 2.08 mm (Ring3/Middle3)
+    FAIL half way 60 deg and 67.5 deg: 2.39 mm (Middle3/Index3)
+    FAIL half way 75 deg and 82.5 deg: sandwiched: his Index3 and Middle3 across her Ring3 (1 point pairs), 2.97 mm (Middle3/Pinky3)
+    FAIL half way 82.5 deg and 90 deg: 2.47 mm (Index3/Ring3)
+    FAIL half way 105 deg and 112.5 deg: 3.04 mm (Index3/Pinky3)
+    FAIL half way 120 deg and 127.5 deg: 2.22 mm (Pinky3/Thumb1)
+    FAIL key 135 deg: sandwiched: his Pinky3 and Ring3 across her Thumb1 (120 point pairs)
+    FAIL half way 165 deg and 172.5 deg: 2.08 mm (Thumb3/Pinky3)
+    FAIL key 172.5 deg: sandwiched: his Pinky3 and Ring3 across her Thumb3 (3 point pairs)
+    FAIL half way 270 deg and 285 deg: 2.06 mm (Thumb3/Middle1)
+    FAIL key 307.5 deg: touch 0.0 cm2, gap 6.48 mm
+    FAIL half way 307.5 deg and 315 deg: touch 0.0 cm2, gap 5.93 mm
+    FAIL key 315 deg: touch 0.0 cm2, gap 6.18 mm
+    FAIL half way 315 deg and 322.5 deg: touch 0.0 cm2, gap 6.05 mm
+    FAIL key 322.5 deg: touch 0.0 cm2, gap 6.32 mm
+    FAIL half way 322.5 deg and 330 deg: touch 0.0 cm2, gap 6.77 mm
+    FAIL key 330 deg: touch 0.0 cm2, gap 6.87 mm
+    FAIL half way 330 deg and 345 deg: touch 0.0 cm2, gap 4.33 mm
+    FAIL key 345 deg: touch 0.0 cm2, gap 2.48 mm
+    FAIL half way 390 deg and 397.5 deg: 2.25 mm (Middle3/Middle3)
+    FAIL half way 397.5 deg and 405 deg: 2.12 mm (Middle3/Middle3)
+    FAIL half way 405 deg and 412.5 deg: 2.65 mm (Middle3/Ring3)
+    FAIL half way 412.5 deg and 420 deg: 2.08 mm (Ring3/Middle3)
+
+  Turn | touching cm2 | deepest mm | slants (deg off his palm's normal) with any direction inside the limits | wrist vs H4I (f/d, past)
+     0 deg |  4.89 | 1.62 | 40,50,60,70,80,90 | -33.8/-28.6 past 3.6
+   7.5 deg |  2.88 | 1.57 | 40,50,60,70,80,90 | -42.0/-23.2 past 0.0
+    15 deg |  2.95 | 1.46 | 40,50,60,70,80,90 | -41.9/-21.6 past 0.0
+    30 deg |  0.71 | 0.86 | 40,50,60,70,80,90 | -36.1/-26.9 past 1.9
+  37.5 deg |  0.81 | 1.40 | 40,50,60,70,80,90 | -35.9/-18.2 past 0.0
+    45 deg |  2.34 | 1.73 | 40,50,60,70,80,90 | -32.6/-25.5 past 0.5
+  52.5 deg |  0.79 | 1.36 | 40,50,60,70,80,90 | -33.2/-28.7 past 3.7
+    60 deg |  1.61 | 1.35 | 40,50,60,70,80,90 | -32.9/-20.3 past 0.0
+  67.5 deg |  0.89 | 1.32 | 40,50,60,70,80,90 | -34.4/-22.4 past 0.0
+    75 deg |  1.68 | 1.60 | 40,50,60,70,80,90 | -35.7/-25.8 past 0.8
+  82.5 deg |  1.52 | 1.61 | 40,50,60,70,80,90 | -35.5/-17.2 past 0.0
+    90 deg |  1.92 | 1.42 | 40,50,60,70,80,90 | -36.0/-23.1 past 0.0
+   105 deg |  2.17 | 1.49 | 40,50,60,70,80,90 | -36.6/-18.8 past 0.0
+  112.5 deg |  2.59 | 1.52 | 40,50,60,70,80,90 | -36.5/-9.8 past 0.0
+   120 deg |  2.76 | 1.67 | 40,50,60,70,80,90 | -34.9/-22.3 past 0.0
+  127.5 deg |  2.19 | 1.62 | 40,50,60,70,80,90 | -34.7/-13.6 past 0.0
+   135 deg |  2.35 | 1.65 | 40,50,60,70,80,90 | -34.8/-20.9 past 0.0
+   150 deg |  2.94 | 1.60 | 40,50,60,70,80,90 | -34.9/-16.7 past 0.0
+   165 deg |  2.78 | 1.75 | 40,50,60,70,80,90 | -34.6/-23.9 past 0.0
+  172.5 deg |  2.20 | 1.68 | 40,50,60,70,80,90 | -37.4/-21.8 past 0.0
+   180 deg |  2.24 | 1.85 | 40,50,60,70,80,90 | -44.4/-33.6 past 8.6
+  187.5 deg |  1.25 | 1.75 | 40,50,60,70,80,90 | -40.1/-36.7 past 11.7
+   195 deg |  2.66 | 1.50 | 40,50,60,70,80,90 | -32.9/-31.0 past 6.0
+   210 deg |  2.46 | 1.60 | 40,50,60,70,80,90 | -30.8/-29.7 past 4.7
+  217.5 deg |  1.47 | 1.49 | 40,50,60,70,80,90 | -30.7/-21.6 past 0.0
+   225 deg |  1.23 | 1.59 | 40,50,60,70,80,90 | -30.5/-13.3 past 0.0
+   240 deg |  3.25 | 1.44 | 40,50,60,70,80,90 | -35.1/-20.2 past 0.0
+   255 deg |  2.36 | 1.73 | 40,50,60,70,80,90 | -41.4/-34.5 past 9.5
+   270 deg |  1.29 | 1.70 | 40,50,60,70,80,90 | -40.9/-16.6 past 0.0
+   285 deg |  0.96 | 1.38 | 40,50,60,70,80,90 | -47.6/-37.7 past 45.3
+   300 deg |  0.71 | 1.64 | 40,50,60,70,80,90 | -47.2/-18.9 past 26.1
+  307.5 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | -46.9/-8.6 past 21.9
+   315 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | -46.9/1.8 past 21.9
+  322.5 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | -55.1/-39.4 past 54.5
+   330 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | -54.9/-29.5 past 44.5
+   345 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | -54.6/-6.7 past 29.6
+   360 deg |  4.92 | 1.62 | 40,50,60,70,80,90 | -47.4/-52.9 past 60.3
+  367.5 deg |  2.88 | 1.57 | 40,50,60,70,80,90 | -47.1/-45.3 past 52.4
+   375 deg |  2.95 | 1.46 | 40,50,60,70,80,90 | -46.8/-37.0 past 43.8
+   390 deg |  0.71 | 0.86 | 40,50,60,70,80,90 | 6.9/-43.4 past 28.4
+  397.5 deg |  0.81 | 1.40 | 40,50,60,70,80,90 | 7.2/-35.9 past 20.9
+   405 deg |  2.34 | 1.73 | 40,50,60,70,80,90 | 7.4/-28.3 past 13.3
+  412.5 deg |  0.79 | 1.36 | 40,50,60,70,80,90 | 7.6/-20.7 past 5.7
+   420 deg |  1.61 | 1.35 | 40,50,60,70,80,90 | 7.8/-13.0 past 0.0
+
+**lead3/follow3** (`m10/swivel_final/lead3__follow3__main__swivel.json`):
+- 103 poses, 62 failing: 30 absolute, 54 past 2 mm (deepest 15.5 mm), 101 touching, 2 parted (largest gap 0.68 mm).
+- Poses with no reachable slant anywhere: 0. Poses with none between 40 and 80 degrees: 0.
+- Her wrist against the H4I forearm (placed by the rig's own turn): 76 of 103 out of range.
+    FAIL key 15 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (33 point pairs)
+    FAIL half way 15 deg and 22.5 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (69 point pairs)
+    FAIL half way 22.5 deg and 30 deg: 2.04 mm (Middle3/Ring3)
+    FAIL half way 45 deg and 52.5 deg: 2.47 mm (Ring3/Ring3)
+    FAIL half way 90 deg and 97.5 deg: sandwiched: his Middle3 and Ring3 across her Pinky3 (158 point pairs)
+    FAIL half way 97.5 deg and 105 deg: 2.31 mm (Pinky3/Middle3)
+    FAIL key 105 deg: sandwiched: his Pinky3 and Ring3 across her Palm (31 point pairs)
+    FAIL half way 105 deg and 112.5 deg: sandwiched: his Pinky3 and Ring3 across her Palm (61 point pairs)
+    FAIL key 112.5 deg: sandwiched: his Pinky3 and Ring3 across her Palm (63 point pairs)
+    FAIL half way 142.5 deg and 150 deg: 3.42 mm (Pinky3/Thumb2)
+    FAIL key 150 deg: 2.02 mm (Palm/Pinky3)
+    FAIL half way 165 deg and 172.5 deg: 3.07 mm (Middle3/Palm)
+    FAIL key 172.5 deg: 2.20 mm (Thumb3/Ring2)
+    FAIL half way 172.5 deg and 180 deg: 3.01 mm (Thumb3/Ring2)
+    FAIL key 180 deg: 3.96 mm (Thumb3/Ring2)
+    FAIL half way 180 deg and 187.5 deg: sandwiched: his Middle3 and Ring3 across her Thumb1 (4516 point pairs), 11.60 mm (Ring3/Thumb2)
+    FAIL key 187.5 deg: sandwiched: his Middle3 and Ring3 across her Thumb1 (33767 point pairs), 8.06 mm (Middle3/Palm)
+    FAIL half way 187.5 deg and 195 deg: sandwiched: his Middle2 and Ring2 across her Thumb2 (28512 point pairs), 11.46 mm (Middle3/Palm)
+    FAIL key 195 deg: sandwiched: his Middle2 and Ring2 across her Thumb2 (1157 point pairs), 15.53 mm (Middle3/Thumb1)
+    FAIL half way 195 deg and 202.5 deg: sandwiched: his Index3 and Middle3 across her Palm (5675 point pairs), 15.21 mm (Middle3/Thumb1)
+    FAIL key 202.5 deg: sandwiched: his Index3 and Middle3 across her Thumb1 (6323 point pairs), 12.56 mm (Middle2/Thumb2)
+    FAIL half way 202.5 deg and 210 deg: sandwiched: his Index3 and Middle3 across her Thumb1 (81 point pairs), 9.59 mm (Thumb3/Middle1)
+    FAIL key 210 deg: sandwiched: his Middle1 and Middle2 across her Thumb2 (53 point pairs), 9.77 mm (Thumb3/Middle1)
+    FAIL half way 210 deg and 217.5 deg: sandwiched: his Middle2 and Ring1 across her Thumb2 (136 point pairs), 10.00 mm (Thumb3/Middle1)
+    FAIL key 217.5 deg: sandwiched: his Middle1 and Ring1 across her Thumb3 (4958 point pairs), 10.30 mm (Thumb3/Middle1)
+    FAIL half way 217.5 deg and 225 deg: sandwiched: his Middle1 and Ring1 across her Thumb3 (1180 point pairs), 12.88 mm (Thumb3/Middle1)
+    FAIL key 225 deg: sandwiched: his Middle1 and Middle2 across her Thumb2 (2 point pairs), 14.17 mm (Thumb3/Palm)
+    FAIL half way 225 deg and 232.5 deg: sandwiched: his Index2 and Middle1 across her Thumb2 (194 point pairs), 13.49 mm (Thumb2/Palm)
+    FAIL key 232.5 deg: sandwiched: his Index2 and Middle1 across her Thumb2 (6313 point pairs), 12.37 mm (Thumb2/Middle1)
+    FAIL half way 232.5 deg and 240 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (11334 point pairs), 12.65 mm (Thumb2/Middle1)
+    FAIL key 240 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (11515 point pairs), 12.27 mm (Thumb2/Middle1)
+    FAIL half way 240 deg and 247.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (7643 point pairs), 13.77 mm (Thumb2/Middle1)
+    FAIL key 247.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (4299 point pairs), 14.07 mm (Thumb2/Palm)
+    FAIL half way 247.5 deg and 255 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (3843 point pairs), 14.17 mm (Thumb2/Palm)
+    FAIL key 255 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (1789 point pairs), 13.95 mm (Thumb2/Palm)
+    FAIL half way 255 deg and 262.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (2970 point pairs), 14.29 mm (Thumb2/Palm)
+    FAIL key 262.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (2283 point pairs), 14.33 mm (Thumb2/Palm)
+    FAIL half way 262.5 deg and 270 deg: 14.35 mm (Thumb2/Palm)
+    FAIL key 270 deg: 13.22 mm (Thumb3/Palm)
+    FAIL half way 270 deg and 277.5 deg: 13.26 mm (Thumb3/Palm)
+    FAIL key 277.5 deg: 13.13 mm (Thumb3/Palm)
+    FAIL half way 277.5 deg and 285 deg: 13.30 mm (Thumb3/Palm)
+    FAIL key 285 deg: 13.47 mm (Thumb3/Palm)
+    FAIL half way 285 deg and 292.5 deg: 13.48 mm (Thumb3/Palm)
+    FAIL key 292.5 deg: 13.35 mm (Thumb3/Palm)
+    FAIL half way 292.5 deg and 300 deg: 12.86 mm (Thumb3/Palm)
+    FAIL key 300 deg: 12.60 mm (Thumb3/Palm)
+    FAIL half way 300 deg and 307.5 deg: 12.25 mm (Thumb3/Palm)
+    FAIL key 307.5 deg: 11.46 mm (Thumb3/Palm)
+    FAIL half way 307.5 deg and 315 deg: 10.55 mm (Thumb3/Palm)
+    FAIL key 315 deg: 9.60 mm (Thumb3/Palm)
+    FAIL half way 315 deg and 322.5 deg: 10.35 mm (Thumb3/Palm)
+    FAIL key 322.5 deg: 10.81 mm (Thumb2/Palm)
+    FAIL half way 322.5 deg and 330 deg: 8.43 mm (Thumb2/Palm)
+    FAIL key 330 deg: 5.87 mm (Palm/Thumb2)
+    FAIL half way 330 deg and 337.5 deg: 4.08 mm (Palm/Thumb2)
+    FAIL key 337.5 deg: 2.05 mm (Thumb2/Palm)
+    FAIL half way 337.5 deg and 345 deg: 2.37 mm (Thumb2/Palm)
+    FAIL key 375 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (33 point pairs)
+    FAIL half way 375 deg and 382.5 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (69 point pairs)
+    FAIL half way 382.5 deg and 390 deg: 2.04 mm (Middle3/Ring3)
+    FAIL half way 405 deg and 412.5 deg: 2.47 mm (Ring3/Ring3)
+
+  Turn | touching cm2 | deepest mm | slants (deg off his palm's normal) with any direction inside the limits | wrist vs H4I (f/d, past)
+     0 deg |  4.00 | 1.42 | 40,50,60,70,80,90 | -52.7/-30.5 past 5.5
+   7.5 deg |  0.71 | 0.96 | 40,50,60,70,80,90 | -45.8/-29.8 past 4.8
+    15 deg |  0.92 | 1.66 | 40,50,60,70,80,90 | -44.2/-32.3 past 7.3
+  22.5 deg |  1.12 | 1.32 | 40,50,60,70,80,90 | -44.3/-22.9 past 0.0
+    30 deg |  1.18 | 1.42 | 40,50,60,70,80,90 | -44.0/-27.4 past 2.4
+    45 deg |  1.82 | 1.44 | 40,50,60,70,80,90 | -45.1/-20.3 past 0.0
+  52.5 deg |  1.66 | 1.47 | 40,50,60,70,80,90 | -47.1/-22.3 past 0.0
+    60 deg |  2.98 | 1.47 | 40,50,60,70,80,90 | -46.5/-31.0 past 6.0
+    75 deg |  2.48 | 1.53 | 40,50,60,70,80,90 | -44.3/-31.5 past 6.5
+  82.5 deg |  2.51 | 1.45 | 40,50,60,70,80,90 | -41.3/-40.9 past 15.9
+    90 deg |  2.52 | 1.69 | 40,50,60,70,80,90 | -41.3/-32.5 past 7.5
+  97.5 deg |  2.24 | 1.46 | 40,50,60,70,80,90 | -41.5/-23.4 past 0.0
+   105 deg |  2.81 | 1.48 | 40,50,60,70,80,90 | -39.8/-30.9 past 5.9
+  112.5 deg |  2.64 | 1.51 | 40,50,60,70,80,90 | -39.9/-21.9 past 0.0
+   120 deg |  2.70 | 1.43 | 40,50,60,70,80,90 | -38.4/-30.2 past 5.2
+   135 deg |  3.09 | 1.72 | 40,50,60,70,80,90 | -36.6/-34.8 past 9.8
+  142.5 deg |  3.41 | 1.49 | 40,50,60,70,80,90 | -34.4/-37.1 past 12.1
+   150 deg |  1.55 | 2.02 | 40,50,60,70,80,90 | -31.4/-39.7 past 14.7
+   165 deg |  2.65 | 0.92 | 40,50,60,70,80,90 | -23.7/-28.6 past 3.6
+  172.5 deg |  3.91 | 2.20 | 40,50,60,70,80,90 | -20.2/-27.9 past 2.9
+   180 deg |  4.09 | 3.96 | 40,50,60,70,80,90 | -18.0/-32.5 past 7.5
+  187.5 deg |  8.07 | 8.06 | 30,40,50,60,70,80,90 | -13.3/-23.9 past 0.0
+   195 deg | 11.49 | 15.53 | 30,40,50,60,70,80,90 | -12.2/-33.5 past 8.5
+  202.5 deg | 15.38 | 12.56 | 30,40,50,60,70,80,90 | -13.4/-25.2 past 0.2
+   210 deg | 13.79 | 9.77 | 30,40,50,60,70,80,90 | -16.0/-41.9 past 16.9
+  217.5 deg | 16.10 | 10.30 | 30,40,50,60,70,80,90 | -16.9/-34.7 past 9.7
+   225 deg | 20.83 | 14.17 | 30,40,50,60,70,80,90 | -16.2/-27.0 past 2.0
+  232.5 deg | 19.07 | 12.37 | 40,50,60,70,80,90 | -26.7/-48.6 past 23.6
+   240 deg | 22.29 | 12.27 | 40,50,60,70,80,90 | -26.9/-41.4 past 16.4
+  247.5 deg | 32.10 | 14.07 | 40,50,60,70,80,90 | -25.3/-32.4 past 7.4
+   255 deg | 20.60 | 13.95 | 40,50,60,70,80,90 | -27.3/-25.6 past 0.6
+  262.5 deg | 37.65 | 14.33 | 40,50,60,70,80,90 | -25.6/-44.3 past 19.3
+   270 deg | 18.37 | 13.22 | 40,50,60,70,80,90 | -25.3/-36.3 past 11.3
+  277.5 deg | 18.76 | 13.13 | 40,50,60,70,80,90 | -25.4/-27.8 past 2.8
+   285 deg | 18.90 | 13.47 | 40,50,60,70,80,90 | -31.1/-50.6 past 25.6
+  292.5 deg | 16.03 | 13.35 | 40,50,60,70,80,90 | -31.7/-44.0 past 19.0
+   300 deg | 10.92 | 12.60 | 40,50,60,70,80,90 | -31.1/-36.0 past 11.0
+  307.5 deg |  8.69 | 11.46 | 40,50,60,70,80,90 | -30.5/-27.5 past 2.5
+   315 deg |  6.79 | 9.60 | 40,50,60,70,80,90 | -39.0/-45.2 past 20.2
+  322.5 deg |  8.57 | 10.81 | 40,50,60,70,80,90 | -37.5/-34.3 past 9.3
+   330 deg |  4.51 | 5.87 | 30,40,50,60,70,80,90 | -35.8/-23.3 past 0.0
+  337.5 deg |  1.29 | 2.05 | 40,50,60,70,80,90 | -43.9/-39.9 past 14.9
+   345 deg |  1.30 | 1.63 | 40,50,60,70,80,90 | -45.3/-35.7 past 10.7
+  352.5 deg |  1.61 | 1.72 | 40,50,60,70,80,90 | -46.9/-28.7 past 3.7
+   360 deg |  4.01 | 1.45 | 40,50,60,70,80,90 | -23.6/-32.2 past 17.2
+  367.5 deg |  0.71 | 0.96 | 40,50,60,70,80,90 | -23.7/-24.3 past 9.3
+   375 deg |  0.92 | 1.66 | 40,50,60,70,80,90 | -23.8/-16.3 past 1.3
+  382.5 deg |  1.12 | 1.32 | 40,50,60,70,80,90 | -23.9/-8.1 past 0.0
+   390 deg |  1.18 | 1.42 | 40,50,60,70,80,90 | -24.0/0.1 past 0.0
+   405 deg |  1.82 | 1.44 | 40,50,60,70,80,90 | -0.4/5.4 past 0.0
+  412.5 deg |  1.66 | 1.47 | 40,50,60,70,80,90 | 20.7/5.8 past 0.0
+   420 deg |  2.98 | 1.47 | 40,50,60,70,80,90 | 20.7/13.7 past 3.7
+
+**lead5/follow6** (`m10/swivel_final/lead5__follow6__main__swivel.json`):
+- 83 poses, 35 failing: 1 absolute, 13 past 2 mm (deepest 9.4 mm), 46 touching, 37 parted (largest gap 8.37 mm).
+- Poses with no reachable slant anywhere: 0. Poses with none between 40 and 80 degrees: 0.
+- Her wrist against the H4I forearm (placed by the rig's own turn): 19 of 83 out of range.
+    FAIL half way 7.5 deg and 15 deg: 2.07 mm (Index3/Middle3)
+    FAIL half way 30 deg and 37.5 deg: 2.33 mm (Middle3/Middle3)
+    FAIL half way 37.5 deg and 45 deg: 2.08 mm (Middle3/Middle3)
+    FAIL half way 60 deg and 67.5 deg: 2.47 mm (Index3/Middle3)
+    FAIL half way 82.5 deg and 90 deg: 2.84 mm (Middle3/Pinky2)
+    FAIL key 135 deg: sandwiched: his Pinky3 and Ring3 across her Thumb1 (17 point pairs)
+    FAIL half way 165 deg and 172.5 deg: touch 0.02 cm2, gap 0.81 mm
+    FAIL key 172.5 deg: touch 0.0 cm2, gap 2.1 mm
+    FAIL half way 172.5 deg and 180 deg: touch 0.0 cm2, gap 1.81 mm
+    FAIL key 180 deg: touch 0.05 cm2, gap 0.56 mm
+    FAIL half way 180 deg and 187.5 deg: touch 0.06 cm2, gap 0.36 mm
+    FAIL half way 187.5 deg and 195 deg: 4.52 mm (Index3/Palm)
+    FAIL key 195 deg: 8.25 mm (Index3/Palm)
+    FAIL half way 195 deg and 202.5 deg: 9.42 mm (Index3/Thumb1)
+    FAIL key 202.5 deg: touch 0.0 cm2, gap 1.58 mm
+    FAIL half way 202.5 deg and 210 deg: touch 0.05 cm2, gap 0.45 mm
+    FAIL key 210 deg: 7.77 mm (Index3/Thumb1), touch 0.21 cm2, gap 0.28 mm
+    FAIL half way 210 deg and 225 deg: touch 0.31 cm2, gap 0.57 mm
+    FAIL key 225 deg: 2.13 mm (Index2/Thumb1)
+    FAIL key 270 deg: touch 0.0 cm2, gap 6.24 mm
+    FAIL key 285 deg: touch 0.08 cm2, gap 0.59 mm
+    FAIL half way 285 deg and 300 deg: touch 0.0 cm2, gap 1.62 mm
+    FAIL key 307.5 deg: touch 0.0 cm2, gap 8.37 mm
+    FAIL half way 307.5 deg and 315 deg: touch 0.0 cm2, gap 5.86 mm
+    FAIL key 315 deg: touch 0.0 cm2, gap 3.62 mm
+    FAIL half way 315 deg and 322.5 deg: touch 0.0 cm2, gap 3.95 mm
+    FAIL key 322.5 deg: touch 0.0 cm2, gap 4.28 mm
+    FAIL half way 322.5 deg and 330 deg: touch 0.0 cm2, gap 4.35 mm
+    FAIL key 330 deg: touch 0.0 cm2, gap 4.41 mm
+    FAIL half way 330 deg and 337.5 deg: touch 0.0 cm2, gap 3.46 mm
+    FAIL key 337.5 deg: touch 0.0 cm2, gap 2.43 mm
+    FAIL half way 337.5 deg and 345 deg: touch 0.05 cm2, gap 0.6 mm
+    FAIL half way 367.5 deg and 375 deg: 2.07 mm (Index3/Middle3)
+    FAIL half way 390 deg and 397.5 deg: 2.33 mm (Middle3/Middle3)
+    FAIL half way 397.5 deg and 405 deg: 2.08 mm (Middle3/Middle3)
+
+  Turn | touching cm2 | deepest mm | slants (deg off his palm's normal) with any direction inside the limits | wrist vs H4I (f/d, past)
+     0 deg |  5.01 | 1.65 | 40,50,60,70,80,90 | -33.1/-33.1 past 8.1
+   7.5 deg |  1.91 | 1.61 | 40,50,60,70,80,90 | -43.5/-32.7 past 7.7
+    15 deg |  3.18 | 1.52 | 40,50,60,70,80,90 | -43.4/-23.6 past 0.0
+    30 deg |  0.73 | 1.49 | 40,50,60,70,80,90 | -40.9/-24.1 past 0.0
+  37.5 deg |  0.92 | 1.44 | 40,50,60,70,80,90 | -40.8/-14.8 past 0.0
+    45 deg |  2.26 | 1.48 | 40,50,60,70,80,90 | -40.8/-18.7 past 0.0
+    60 deg |  1.63 | 1.68 | 40,50,60,70,80,90 | -40.0/-16.3 past 0.0
+  67.5 deg |  0.63 | 0.95 | 40,50,60,70,80,90 | -40.3/-21.8 past 0.0
+    75 deg |  1.29 | 1.48 | 40,50,60,70,80,90 | -40.4/-27.6 past 2.6
+  82.5 deg |  3.83 | 1.22 | 40,50,60,70,80,90 | -37.1/-39.4 past 14.4
+    90 deg |  3.51 | 1.54 | 40,50,60,70,80,90 | -37.0/-31.2 past 6.2
+   105 deg |  1.24 | 1.49 | 40,50,60,70,80,90 | -37.3/-27.3 past 2.3
+   120 deg |  1.91 | 1.55 | 40,50,60,70,80,90 | -34.9/-31.9 past 6.9
+   135 deg |  1.63 | 1.21 | 40,50,60,70,80,90 | -34.5/-33.2 past 8.2
+  142.5 deg |  0.47 | 0.90 | 40,50,60,70,80,90 | -33.8/-24.5 past 0.0
+   150 deg |  0.14 | 0.00 | 40,50,60,70,80,90 | -33.7/-29.3 past 4.3
+   165 deg |  0.04 | 0.00 | 30,40,50,60,70,80,90 | -32.6/-25.0 past 0.0
+  172.5 deg |  0.00 | 0.00 | 30,40,50,60,70,80,90 | -31.8/-26.8 past 1.8
+   180 deg |  0.05 | 0.00 | 30,40,50,60,70,80,90 | / past 
+  187.5 deg |  0.11 | 0.74 | 30,40,50,60,70,80,90 | / past 
+   195 deg |  0.00 | 8.25 | 30,40,50,60,70,80,90 | / past 
+  202.5 deg |  0.00 | 0.00 | 30,40,50,60,70,80,90 | / past 
+   210 deg |  0.21 | 7.77 | 30,40,50,60,70,80,90 | / past 
+   225 deg |  1.01 | 2.13 | 40,50,60,70,80,90 | / past 
+   240 deg |  1.16 | 1.92 | 40,50,60,70,80,90 | / past 
+   255 deg |  0.87 | 1.51 | 40,50,60,70,80,90 | / past 
+   270 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | / past 
+   285 deg |  0.08 | 0.00 | 40,50,60,70,80,90 | / past 
+   300 deg |  0.45 | 0.39 | 40,50,60,70,80,90 | / past 
+  307.5 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | / past 
+   315 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | / past 
+  322.5 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | / past 
+   330 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | / past 
+  337.5 deg |  0.00 | 0.00 | 40,50,60,70,80,90 | / past 
+   345 deg |  0.63 | 0.41 | 40,50,60,70,80,90 | / past 
+   360 deg |  5.01 | 1.64 | 40,50,60,70,80,90 | / past 
+  367.5 deg |  1.91 | 1.61 | 40,50,60,70,80,90 | / past 
+   375 deg |  3.18 | 1.52 | 40,50,60,70,80,90 | / past 
+   390 deg |  0.73 | 1.49 | 40,50,60,70,80,90 | / past 
+  397.5 deg |  0.92 | 1.44 | 40,50,60,70,80,90 | / past 
+   405 deg |  2.26 | 1.48 | 40,50,60,70,80,90 | / past 
+   420 deg |  1.63 | 1.68 | 40,50,60,70,80,90 | / past 
+
+
+#### 2. The hand-offs (m10/handoff10.py, round 9's handoff9 taken further)
+
+**What's new in handoff10:**
+- **Failing keys placed again**, with her thumb's pose tried too: one angle at a time, 10 to 30 degrees each way.
+- **"apartmax":** the apart stretch's proposed times are squeezed about its middle to under 7 frames of 28.
+- **"liftdir=her":** she lifts straight off her own palm (against its outward normal) instead of along his skin's normal.
+- **"hisflat":** from the lift on, his fingers are already at the palms', nearly straight, so none curls over her hand as she lands.
+- **"addat":** one key added between two named keys, placed in 3D so that it and its two new halves are within 3 mm and under 1.8 mm deep.
+
+| couple | run | from | poses | failing | absolute | past 2 mm | apart (u, frames of 28) | largest gap |
+|---|---|---|---|---|---|---|---|---|
+| lead2/follow3 | a | round 9's i, 2 more fix rounds | 73 | 5 | 5 (index on her back, landing) | 0 | 0.58-0.74, 4.2 | 16.8 |
+| lead2/follow3 | b | new, liftdir=her, hisflat | 31 | 1 | 0 | 1 (2.78) | 0.50-0.73, 6.4 | 14.0 |
+| lead2/follow3 | **c** | b + 2 fix rounds | **37** | **0** | 0 | 0 | 0.50-0.73, 6.4 | 14.0 |
+| lead2/follow3 | **e** | c + one key at the landing (the coordinator's flicker) | **39** | **0** | 0 | 0 (deepest 1.79) | 0.50-0.73, 6.4 | 7.0 (mid-turn) |
+| lead3/follow3 | **a** | round 9's i, 2 more fix rounds, apart squeezed | 51 | 5 | 0 | 5 (3.3-5.3, his index and middle tips in her palm as she lifts) | 0.46-0.71, 6.8 | 9.0 |
+| lead3/follow3 | b, c | new, liftdir=her (lift 1.0, 1.5) | 49 | 17 | 15 | 4 (to 12.6) | 0.55-0.73 | 10.4 |
+| lead3/follow3 | d | new, hisflat | 41 | 6 | 4 | 4 (to 11.9) | 0.47-0.71 | 12.1 |
+| lead5/follow6 | a | round 9's h, 2 more fix rounds | 65 | 12 | 7 | 6 (to 8.9) | 0.46-0.72, 7.3 | 4.4 |
+| lead5/follow6 | **b** | new, liftdir=her, hisflat | 41 | 6 | 1 | 6 (to 9.4) | 0.49-0.72, 6.4 | 10.1 |
+
+**lead2/follow3 passes** (run e, `m10/handoff_final`).
+- **The landing flicker:** run c had touch, then 14 mm off, then touch at the landing. A key placed in 3D there (moved 3 cm from the
+  midpoint) brings it to: touch; 1.8 mm off; 0.5 mm off; touch; 0.06 mm off; touch.
+- **Wrist against H4I** (reference, for c): 7 of 37 poses out, worst 23 degrees past.
+- **With the arm free:** 1 of 37 unreachable, by 0.3.
+- The coordinator checked c (0 absolute, nothing past 2 mm, way out at least 13.0 mm) and sent it to the rig. e is c with the landing
+  key added.
+
+**lead3/follow3 and lead5/follow6 still fail at the lift-off.** His index and middle fingertips go into her palm as she leaves his index;
+lead5/follow6 also has a thumb sandwich at W1. The two changes that fixed lead2/follow3 make lead3/follow3 worse, and only halve
+lead5/follow6's failures.
+
+#### 3. The rig's frame table (JL) and the hand-off with the turn moved out of the air (m10/handoffroll10.py)
+
+**What the rig found** (handoff_frames_JL.json): handoff_e played by its own u_time at frames 1204-1236 fails at:
+- u 0.02 and 0.06, the start, which comes from the rig's low hold;
+- 0.53 (4.9 mm);
+- 0.56 (12.5 mm, a single fingertip);
+- 0.74 (the landing: 4.0 mm, and her wrist 31.9 degrees past).
+
+Her knuckle also jumps 6.1 cm in a frame at the lift and 7.3 at the landing.
+
+**Checking between keys.** handoff10 now:
+- adds keys at the worst of the quarter, half and three-quarter poses between keys where any fails ("fixquarters", two rounds);
+- measures the quarter poses too ("quarters" in the json).
+
+lead2/follow3's chain with those keys is run g: 49 poses and 48 quarter poses. Two fail, both right at the landing: 5.5 mm and 6.7 mm,
+her Thumb3 into his palm.
+
+**`m10/samples10.py`** measures a chain at every 0.01 of u by its own u_time, as the rig plays it, in the rig's table's fields:
+- contact and sandwich.py;
+- her wrist against H4I;
+- her knuckle's step, per 0.01 and per frame at 0.036 u a frame, and its second difference.
+
+**The roll-first build** (`m10/handoffroll10.py`, the coordinator's 1 to 4):
+1. Her hand turns ROLL1 of the way while her fingers come off his index and she slides out along his fingers, touching.
+2. She turns AIR of the way in the air, his fingers already flat.
+3. She lands on his palm with the rest to go, and turns that touching his palm into tuck_palms.
+4. u_time follows her knuckle's travel plus her turn (5 degrees counted as 1 cm), then the apart stretch is squeezed to 6.8 frames.
+5. Every 0.01 sample that fails gets a key at its u (one round).
+6. The chain is measured at its keys, its halves and every 0.01, with a per-0.01 table.
+
+I ran it for all three couples (roll1 0.4, air 0.3), plus a lead2/follow3 variant (roll1 0.5, air 0.25).
+
+**Result: the roll-first build fails in this first form.**
+
+lead2/follow3, roll1 0.5 and air 0.25 (`m10/handoff_roll_b`):
+- 113 poses, 94 failing, 53 of them absolute; deepest 20 mm.
+- 32 of the 101 0.01 samples fail, even after 43 keys were added at failing samples.
+- The apart stretch is 10 frames; her knuckle's largest step is 15 cm a frame.
+
+Where it fails:
+- **u 0.28 to 0.45 (the roll on his fingers):** her fingers lie between his as she rolls (sandwiched, only 1.3 to 1.8 mm deep).
+  Turning her hand on his fingers while her fingers are open interlaces them; seating along his skin can't separate them.
+- **u 0.58 to 0.60:** the air turn goes through him, 15 to 20 mm.
+- **u 0.76 to 0.84 and 0.97 to 0.99 (the settle on his palm):** 2 to 9 mm.
+
+What it would need: her fingers held together and lifted off his (bent back, as the swivel's crossings) through the roll, and the settle
+seated per sample. I ran out of time for a second form. The lead2/follow3 (0.4, 0.3), lead3/follow3 and lead5/follow6 runs are reported
+below as far as they got.
+
+**What is handed over for the hand-off: run g** (`m10/handoff_final`; "chain_I_to_palms_round10").
+- **lead2/follow3:** c plus the landing key plus quarter-point keys. 49 poses, 2 failing at the landing (5.5 mm, and a quarter pose at
+  6.7 mm). Every 0.01 sample passes.
+- **lead3/follow3:** 57 poses, 4 failing at the lift (3.6 to 5.3 mm). One 0.01 sample fails (u 0.61).
+- **lead5/follow6:** 69 poses, 22 failing (8 absolute). Three 0.01 samples fail.
+
+**None has even spacing:** her knuckle steps up to 14 to 24 cm a frame at 0.036 u. The per-0.01 tables are in `m10/samples/`.
+
+**The other roll runs fail the same way** (the same three places):
+- lead2/follow3, roll1 0.4 and air 0.3: 129 poses, 117 failing, 79 absolute; 36 of 101 samples fail; apart 6.7 frames; largest knuckle
+  step 11 cm a frame.
+- lead3/follow3: 137 poses, 123 failing, 84 absolute; 36 samples fail.
+- lead5/follow6: 141 poses, 107 failing, 63 absolute; 37 samples fail; apart 9.0 frames.
+
+All four roll runs are archived in `archive/m3_grip2_round10/variants/handoff_roll` and `handoff_roll_b`.
+
+#### 4. The crowd (m10/batch10.py, round 9's batch9 in m10)
+
+**E08b other and W00b other** (sandwiched in round 9): their angled I posed again at her line -25, -28, -33 and -36 degrees.
+- **lead_E08b/follow_E08b other passes at -25** (15.51 cm2, no sandwich); taken into m10/crowd_final.
+- **lead_W00b/follow_W00b other sandwiches at every line:** his Index2 or Middle2 and his palm across her Pinky2 or Pinky3, 9 to 62
+  point pairs. Not solved.
+
+**The queue from job 94** (`m10/jobs10.json`, `m10/queue10crowd.txt`) ran in the spare slots, behind the swivel and the hand-offs, and
+was paused whenever priority runs needed the room.
+
+| what | built | pass every check | pass the absolute ones |
+|---|---|---|---|
+| angled I steps left (the M pairs') | 12 of 12 | 8 | 12 |
+| angled M | 32 of 71 | 11 | 31 (lead_E08a/follow_E08a main sandwiched: his Middle1 and palm across her Pinky3, 27 point pairs) |
+
+- The M entries' soft failures are mostly contact under 8 cm2 (6.7 to 7.8) and "tips in cup", as round 5's.
+- **Left:** 39 angled M (`m10/queue10crowd_d.txt` from line 12) and every crowd chain.
+
+#### 5. Totals per chain by kind, and every failing pose
+
+From `m10/summary10.txt`: the hand-offs (run g) and the chosen swivels. The quarter poses and the 0.01 samples are in each chain's json and in `m10/samples/`.
+
+```
+lead2__follow3__main__I__palms (hand-off): poses 49, failing 1, absolute_failures 0, palm_on_index_poses 0, palm_on_index_longest_run 0, other_depth_over_2mm 1, deepest_mm 5.52, touching 29, parted 20, max_gap_mm 7.01, min_way_out_mm 13.0, wrist_fixed_forearm_out 0, reach_free_arm_unreachable 0, reach_max_excess_deg 0.0, apart_frames None
+    FAIL half way between between W3 and W4 the palms and between between W3 and W4 the palms and W4 the palms and at 0.75 from between between W3 and W4 the palms and between between W3 and W4 the palms and W4 the palms to at 0.75 from between between W3 and W4 the palms and between between W3 and W4 the palms and W4 the palms to between between W3 and W4 the palms and W4 the palms: 5.52 mm (Thumb3/Palm)
+lead3__follow3__main__I__palms (hand-off): poses 57, failing 4, absolute_failures 0, palm_on_index_poses 0, palm_on_index_longest_run 0, other_depth_over_2mm 4, deepest_mm 5.3, touching 34, parted 23, max_gap_mm 17.41, min_way_out_mm 12.5, wrist_fixed_forearm_out 0, reach_free_arm_unreachable 0, reach_max_excess_deg 0.0, apart_frames None
+    FAIL key between between between W1 and W2 and W2 and W2: 3.62 mm (Middle3/Palm)
+    FAIL half way between between between W1 and W2 and W2 and W2 and between between between between W1 and W2 and W2 and W2 and between between between between W1 and W2 and W2 and W2 and W2: 4.68 mm (Middle3/Palm)
+    FAIL key between between between between W1 and W2 and W2 and W2 and between between between between W1 and W2 and W2 and W2 and W2: 5.29 mm (Middle3/Palm)
+    FAIL half way between between between between W1 and W2 and W2 and W2 and between between between between W1 and W2 and W2 and W2 and W2 and between between between between between W1 and W2 and W2 and W2 and between between between between W1 and W2 and W2 and W2 and W2 and between between between between W1 and W2 and W2 and W2 and W2: 5.30 mm (Middle3/Palm)
+lead5__follow6__main__I__palms (hand-off): poses 69, failing 10, absolute_failures 8, palm_on_index_poses 0, palm_on_index_longest_run 0, other_depth_over_2mm 10, deepest_mm 8.78, touching 47, parted 22, max_gap_mm 10.07, min_way_out_mm 12.8, wrist_fixed_forearm_out 0, reach_free_arm_unreachable 0, reach_max_excess_deg 0.0, apart_frames None
+    FAIL half way leg 1 3/4 and between leg 1 3/4 and between leg 1 3/4 and W1: 2.01 mm (Index3/Palm)
+    FAIL half way between between between leg 1 3/4 and W1 and W1 and W1 and at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1: 2.99 mm (Middle3/Thumb3)
+    FAIL half way at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1 and at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1: sandwiched: his Index3 and Middle3 across her Thumb3 (10 point pairs), 6.46 mm (Middle3/Thumb3)
+    FAIL key at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1: sandwiched: his Middle3 and Ring3 across her Thumb3 (985 point pairs), index on her back 0.22 cm2, 6.36 mm (Middle3/Thumb3)
+    FAIL half way at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1 and at 0.75 from at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1 to W1: sandwiched: his Middle2 and Ring3 across her Thumb3 (778 point pairs), index on her back 0.92 cm2, 7.71 mm (Index2/Index1)
+    FAIL key at 0.75 from at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1 to W1: sandwiched: his Middle2 and Ring2 across her Thumb3 (2821 point pairs), index on her back 1.52 cm2, 8.53 mm (Thumb3/Middle2)
+    FAIL half way at 0.75 from at 0.75 from between between between leg 1 3/4 and W1 and W1 and W1 to W1 to W1 and W1: sandwiched: his Index2 and Ring3 across her Thumb3 (1330 point pairs), index on her back 1.27 cm2, 8.60 mm (Index2/Index1)
+    FAIL key W1: sandwiched: his Index3 and Ring3 across her Thumb3 (1090 point pairs), index on her back 0.8 cm2, 8.78 mm (Index3/Index1)
+    FAIL half way W1 and at 0.25 from W1 to at 0.25 from W1 to between W1 and between W1 and between W1 and W2: sandwiched: his Middle2 and Ring3 across her Thumb3 (412 point pairs), index on her back 0.38 cm2, 7.61 mm (Thumb3/Middle2)
+    FAIL half way at 0.25 from W1 to between W1 and between W1 and between W1 and W2 and at 0.5 from at 0.25 from W1 to between W1 and between W1 and between W1 and W2 to between W1 and between W1 and between W1 and W2: sandwiched: his Index3 and Middle3 across her Thumb3 (14992 point pairs), 3.74 mm (Index3/Thumb3)
+lead2__follow3__main__swivel (swivel): poses 87, failing 26, absolute_failures 3, palm_on_index_poses 0, palm_on_index_longest_run 0, other_depth_over_2mm 15, deepest_mm 3.04, touching 73, parted 14, max_gap_mm 6.87, min_way_out_mm 22.2, poses_with_no_reachable_slant 0, reach_fraction_min 0.054
+    FAIL half way 30 deg and 37.5 deg: 2.25 mm (Middle3/Middle3)
+    FAIL half way 37.5 deg and 45 deg: 2.12 mm (Middle3/Middle3)
+    FAIL half way 45 deg and 52.5 deg: 2.65 mm (Middle3/Ring3)
+    FAIL half way 52.5 deg and 60 deg: 2.08 mm (Ring3/Middle3)
+    FAIL half way 60 deg and 67.5 deg: 2.39 mm (Middle3/Index3)
+    FAIL half way 75 deg and 82.5 deg: sandwiched: his Index3 and Middle3 across her Ring3 (1 point pairs), 2.97 mm (Middle3/Pinky3)
+    FAIL half way 82.5 deg and 90 deg: 2.47 mm (Index3/Ring3)
+    FAIL half way 105 deg and 112.5 deg: 3.04 mm (Index3/Pinky3)
+    FAIL half way 120 deg and 127.5 deg: 2.22 mm (Pinky3/Thumb1)
+    FAIL key 135 deg: sandwiched: his Pinky3 and Ring3 across her Thumb1 (120 point pairs)
+    FAIL half way 165 deg and 172.5 deg: 2.08 mm (Thumb3/Pinky3)
+    FAIL key 172.5 deg: sandwiched: his Pinky3 and Ring3 across her Thumb3 (3 point pairs)
+    FAIL half way 270 deg and 285 deg: 2.06 mm (Thumb3/Middle1)
+    FAIL key 307.5 deg: touch 0.0 cm2, gap 6.48 mm
+    FAIL half way 307.5 deg and 315 deg: touch 0.0 cm2, gap 5.93 mm
+    FAIL key 315 deg: touch 0.0 cm2, gap 6.18 mm
+    FAIL half way 315 deg and 322.5 deg: touch 0.0 cm2, gap 6.05 mm
+    FAIL key 322.5 deg: touch 0.0 cm2, gap 6.32 mm
+    FAIL half way 322.5 deg and 330 deg: touch 0.0 cm2, gap 6.77 mm
+    FAIL key 330 deg: touch 0.0 cm2, gap 6.87 mm
+    FAIL half way 330 deg and 345 deg: touch 0.0 cm2, gap 4.33 mm
+    FAIL key 345 deg: touch 0.0 cm2, gap 2.48 mm
+    FAIL half way 390 deg and 397.5 deg: 2.25 mm (Middle3/Middle3)
+    FAIL half way 397.5 deg and 405 deg: 2.12 mm (Middle3/Middle3)
+    FAIL half way 405 deg and 412.5 deg: 2.65 mm (Middle3/Ring3)
+    FAIL half way 412.5 deg and 420 deg: 2.08 mm (Ring3/Middle3)
+lead3__follow3__main__swivel (swivel): poses 103, failing 62, absolute_failures 30, palm_on_index_poses 0, palm_on_index_longest_run 0, other_depth_over_2mm 54, deepest_mm 15.53, touching 101, parted 2, max_gap_mm 0.68, min_way_out_mm 21.4, poses_with_no_reachable_slant 0, reach_fraction_min 0.05
+    FAIL key 15 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (33 point pairs)
+    FAIL half way 15 deg and 22.5 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (69 point pairs)
+    FAIL half way 22.5 deg and 30 deg: 2.04 mm (Middle3/Ring3)
+    FAIL half way 45 deg and 52.5 deg: 2.47 mm (Ring3/Ring3)
+    FAIL half way 90 deg and 97.5 deg: sandwiched: his Middle3 and Ring3 across her Pinky3 (158 point pairs)
+    FAIL half way 97.5 deg and 105 deg: 2.31 mm (Pinky3/Middle3)
+    FAIL key 105 deg: sandwiched: his Pinky3 and Ring3 across her Palm (31 point pairs)
+    FAIL half way 105 deg and 112.5 deg: sandwiched: his Pinky3 and Ring3 across her Palm (61 point pairs)
+    FAIL key 112.5 deg: sandwiched: his Pinky3 and Ring3 across her Palm (63 point pairs)
+    FAIL half way 142.5 deg and 150 deg: 3.42 mm (Pinky3/Thumb2)
+    FAIL key 150 deg: 2.02 mm (Palm/Pinky3)
+    FAIL half way 165 deg and 172.5 deg: 3.07 mm (Middle3/Palm)
+    FAIL key 172.5 deg: 2.20 mm (Thumb3/Ring2)
+    FAIL half way 172.5 deg and 180 deg: 3.01 mm (Thumb3/Ring2)
+    FAIL key 180 deg: 3.96 mm (Thumb3/Ring2)
+    FAIL half way 180 deg and 187.5 deg: sandwiched: his Middle3 and Ring3 across her Thumb1 (4516 point pairs), 11.60 mm (Ring3/Thumb2)
+    FAIL key 187.5 deg: sandwiched: his Middle3 and Ring3 across her Thumb1 (33767 point pairs), 8.06 mm (Middle3/Palm)
+    FAIL half way 187.5 deg and 195 deg: sandwiched: his Middle2 and Ring2 across her Thumb2 (28512 point pairs), 11.46 mm (Middle3/Palm)
+    FAIL key 195 deg: sandwiched: his Middle2 and Ring2 across her Thumb2 (1157 point pairs), 15.53 mm (Middle3/Thumb1)
+    FAIL half way 195 deg and 202.5 deg: sandwiched: his Index3 and Middle3 across her Palm (5675 point pairs), 15.21 mm (Middle3/Thumb1)
+    FAIL key 202.5 deg: sandwiched: his Index3 and Middle3 across her Thumb1 (6323 point pairs), 12.56 mm (Middle2/Thumb2)
+    FAIL half way 202.5 deg and 210 deg: sandwiched: his Index3 and Middle3 across her Thumb1 (81 point pairs), 9.59 mm (Thumb3/Middle1)
+    FAIL key 210 deg: sandwiched: his Middle1 and Middle2 across her Thumb2 (53 point pairs), 9.77 mm (Thumb3/Middle1)
+    FAIL half way 210 deg and 217.5 deg: sandwiched: his Middle2 and Ring1 across her Thumb2 (136 point pairs), 10.00 mm (Thumb3/Middle1)
+    FAIL key 217.5 deg: sandwiched: his Middle1 and Ring1 across her Thumb3 (4958 point pairs), 10.30 mm (Thumb3/Middle1)
+    FAIL half way 217.5 deg and 225 deg: sandwiched: his Middle1 and Ring1 across her Thumb3 (1180 point pairs), 12.88 mm (Thumb3/Middle1)
+    FAIL key 225 deg: sandwiched: his Middle1 and Middle2 across her Thumb2 (2 point pairs), 14.17 mm (Thumb3/Palm)
+    FAIL half way 225 deg and 232.5 deg: sandwiched: his Index2 and Middle1 across her Thumb2 (194 point pairs), 13.49 mm (Thumb2/Palm)
+    FAIL key 232.5 deg: sandwiched: his Index2 and Middle1 across her Thumb2 (6313 point pairs), 12.37 mm (Thumb2/Middle1)
+    FAIL half way 232.5 deg and 240 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (11334 point pairs), 12.65 mm (Thumb2/Middle1)
+    FAIL key 240 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (11515 point pairs), 12.27 mm (Thumb2/Middle1)
+    FAIL half way 240 deg and 247.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (7643 point pairs), 13.77 mm (Thumb2/Middle1)
+    FAIL key 247.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (4299 point pairs), 14.07 mm (Thumb2/Palm)
+    FAIL half way 247.5 deg and 255 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (3843 point pairs), 14.17 mm (Thumb2/Palm)
+    FAIL key 255 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (1789 point pairs), 13.95 mm (Thumb2/Palm)
+    FAIL half way 255 deg and 262.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (2970 point pairs), 14.29 mm (Thumb2/Palm)
+    FAIL key 262.5 deg: sandwiched: his Index1 and Middle1 across her Thumb2 (2283 point pairs), 14.33 mm (Thumb2/Palm)
+    FAIL half way 262.5 deg and 270 deg: 14.35 mm (Thumb2/Palm)
+    FAIL key 270 deg: 13.22 mm (Thumb3/Palm)
+    FAIL half way 270 deg and 277.5 deg: 13.26 mm (Thumb3/Palm)
+    FAIL key 277.5 deg: 13.13 mm (Thumb3/Palm)
+    FAIL half way 277.5 deg and 285 deg: 13.30 mm (Thumb3/Palm)
+    FAIL key 285 deg: 13.47 mm (Thumb3/Palm)
+    FAIL half way 285 deg and 292.5 deg: 13.48 mm (Thumb3/Palm)
+    FAIL key 292.5 deg: 13.35 mm (Thumb3/Palm)
+    FAIL half way 292.5 deg and 300 deg: 12.86 mm (Thumb3/Palm)
+    FAIL key 300 deg: 12.60 mm (Thumb3/Palm)
+    FAIL half way 300 deg and 307.5 deg: 12.25 mm (Thumb3/Palm)
+    FAIL key 307.5 deg: 11.46 mm (Thumb3/Palm)
+    FAIL half way 307.5 deg and 315 deg: 10.55 mm (Thumb3/Palm)
+    FAIL key 315 deg: 9.60 mm (Thumb3/Palm)
+    FAIL half way 315 deg and 322.5 deg: 10.35 mm (Thumb3/Palm)
+    FAIL key 322.5 deg: 10.81 mm (Thumb2/Palm)
+    FAIL half way 322.5 deg and 330 deg: 8.43 mm (Thumb2/Palm)
+    FAIL key 330 deg: 5.87 mm (Palm/Thumb2)
+    FAIL half way 330 deg and 337.5 deg: 4.08 mm (Palm/Thumb2)
+    FAIL key 337.5 deg: 2.05 mm (Thumb2/Palm)
+    FAIL half way 337.5 deg and 345 deg: 2.37 mm (Thumb2/Palm)
+    FAIL key 375 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (33 point pairs)
+    FAIL half way 375 deg and 382.5 deg: sandwiched: his Pinky3 and Ring3 across her Middle3 (69 point pairs)
+    FAIL half way 382.5 deg and 390 deg: 2.04 mm (Middle3/Ring3)
+    FAIL half way 405 deg and 412.5 deg: 2.47 mm (Ring3/Ring3)
+lead5__follow6__main__swivel (swivel): poses 83, failing 35, absolute_failures 1, palm_on_index_poses 0, palm_on_index_longest_run 0, other_depth_over_2mm 13, deepest_mm 9.42, touching 46, parted 37, max_gap_mm 8.37, min_way_out_mm 20.6, poses_with_no_reachable_slant 0, reach_fraction_min 0.046
+    FAIL half way 7.5 deg and 15 deg: 2.07 mm (Index3/Middle3)
+    FAIL half way 30 deg and 37.5 deg: 2.33 mm (Middle3/Middle3)
+    FAIL half way 37.5 deg and 45 deg: 2.08 mm (Middle3/Middle3)
+    FAIL half way 60 deg and 67.5 deg: 2.47 mm (Index3/Middle3)
+    FAIL half way 82.5 deg and 90 deg: 2.84 mm (Middle3/Pinky2)
+    FAIL key 135 deg: sandwiched: his Pinky3 and Ring3 across her Thumb1 (17 point pairs)
+    FAIL half way 165 deg and 172.5 deg: touch 0.02 cm2, gap 0.81 mm
+    FAIL key 172.5 deg: touch 0.0 cm2, gap 2.1 mm
+    FAIL half way 172.5 deg and 180 deg: touch 0.0 cm2, gap 1.81 mm
+    FAIL key 180 deg: touch 0.05 cm2, gap 0.56 mm
+    FAIL half way 180 deg and 187.5 deg: touch 0.06 cm2, gap 0.36 mm
+    FAIL half way 187.5 deg and 195 deg: 4.52 mm (Index3/Palm)
+    FAIL key 195 deg: 8.25 mm (Index3/Palm)
+    FAIL half way 195 deg and 202.5 deg: 9.42 mm (Index3/Thumb1)
+    FAIL key 202.5 deg: touch 0.0 cm2, gap 1.58 mm
+    FAIL half way 202.5 deg and 210 deg: touch 0.05 cm2, gap 0.45 mm
+    FAIL key 210 deg: 7.77 mm (Index3/Thumb1), touch 0.21 cm2, gap 0.28 mm
+    FAIL half way 210 deg and 225 deg: touch 0.31 cm2, gap 0.57 mm
+    FAIL key 225 deg: 2.13 mm (Index2/Thumb1)
+    FAIL key 270 deg: touch 0.0 cm2, gap 6.24 mm
+    FAIL key 285 deg: touch 0.08 cm2, gap 0.59 mm
+    FAIL half way 285 deg and 300 deg: touch 0.0 cm2, gap 1.62 mm
+    FAIL key 307.5 deg: touch 0.0 cm2, gap 8.37 mm
+    FAIL half way 307.5 deg and 315 deg: touch 0.0 cm2, gap 5.86 mm
+    FAIL key 315 deg: touch 0.0 cm2, gap 3.62 mm
+    FAIL half way 315 deg and 322.5 deg: touch 0.0 cm2, gap 3.95 mm
+    FAIL key 322.5 deg: touch 0.0 cm2, gap 4.28 mm
+    FAIL half way 322.5 deg and 330 deg: touch 0.0 cm2, gap 4.35 mm
+    FAIL key 330 deg: touch 0.0 cm2, gap 4.41 mm
+    FAIL half way 330 deg and 337.5 deg: touch 0.0 cm2, gap 3.46 mm
+    FAIL key 337.5 deg: touch 0.0 cm2, gap 2.43 mm
+    FAIL half way 337.5 deg and 345 deg: touch 0.05 cm2, gap 0.6 mm
+    FAIL half way 367.5 deg and 375 deg: 2.07 mm (Index3/Middle3)
+    FAIL half way 390 deg and 397.5 deg: 2.33 mm (Middle3/Middle3)
+    FAIL half way 397.5 deg and 405 deg: 2.08 mm (Middle3/Middle3)
+```
+
+#### Commands (repo root)
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m10/swivel10.py <couple> <folder> bend=25 [centre=1.5 slide=1.0 lift deep=1.0] addhalf
+.venv/bin/python scratch/m3_dance/grip2/m10/swivelwrist10.py <couple> <folder>
+.venv/bin/python scratch/m3_dance/grip2/m10/handoff10.py <level I json> <palms json> <folder> pivot=palm lift=1.0 land=1.0 spans=<..> wrist=<couple>:1.4:2.8 pullback rigturn [fixhalves=N fixquarters=N measurequarters liftdir=her hisflat apartmax=6.8 addat=<a>|<b>] [from=<json>]
+.venv/bin/python scratch/m3_dance/grip2/m10/handoffroll10.py <couple> <folder> [roll1= air= dx1= lift= apmax=]
+.venv/bin/python scratch/m3_dance/grip2/m10/wrist10.py chain|reach <json> <couple> 1.4 2.8 u_time
+bash scratch/m3_dance/grip2/m10/sched10.sh <queue file> <max>     (m10/batch10.py <i> <line> <folder> <comp> [fromI drop=0.8])
+.venv/bin/python scratch/m3_dance/grip2/m10/aggregate10.py ; .venv/bin/python scratch/m3_dance/grip2/m10/summary10.py
+.venv/bin/python scratch/m3_dance/grip2/m10/view10.py <chain json> renders/m5/grip2/round10/<stem> [title] [per] [from:to]
+scripts/manifest.sh
+```
+
+#### Slips
+
+- **Workers went over 10 three times** (up to 13 for a few minutes). Each time it was priority runs started beside the crowd's queue. I
+  stopped the crowd's scheduler by its PID each time and started it again on the lines left.
+- **A stray empty file:** a `cat >` with no input hung, and while doing so made an empty file in the session's temp folder (outside the
+  repo and the scratchpad). I stopped it.
+- **The landing key for lead2/follow3 took three tries:**
+  - first, seated along the normal within 1 cm: it stayed 4.7 mm off;
+  - then within 2.5 cm: the key touched, but its next half was 4.4 mm deep;
+  - then placed in 3D with both new halves checked.
+  The first two are archived.
+- **The swivel's variants repeat work:** every lead2/follow3 variant re-built the first keys, which are the same outside the
+  crossings.
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --no-slip`; `scratch/m5_review/r10/` and `r10f/`):
+  - **lead2/follow3's hand-offs `c` and `e`:** pass at keys and halves (37 and 39 poses).
+  - **lead2/follow3's swivel, the chosen (a+b+c)** (87 poses): three absolute failures.
+    - Her thumb's base between his ring and little fingertips at 135 degrees (120 point pairs).
+    - Her thumb tip there at 172.5 (3 point pairs).
+    - Her ring fingertip in the crevice of his index and middle at the half between 75 and 82.5 (1 point pair).
+    - Otherwise 15 poses go past 2 mm, only one past 3 (3.04). It parts on 7 poses, up to 6.9 mm.
+  - **lead2/follow3's hand-off `g`** (97 poses with its quarter points):
+    - no absolute failure;
+    - two poses at the landing 5.5 and 6.7 mm deep, her thumb tip in his palm;
+    - apart up to 7.7 mm.
+  - **The crowd's 45 new entries:** 43 pass the human's rules, touch, and nothing past 2 mm.
+    - lead_E08a/follow_E08a main is sandwiched.
+    - lead_W11a/follow_W11a other is 2.04 mm deep, at the limit.
+- **By eye:** the swivel's before and after sheets for lead2/follow3 at 150 to 345 degrees show her palm's heel and thumb sweeping past his thumb's base instead of over it, once the centre moves toward his fingers.
+- **What the round shows:**
+  - On the main couple, the swivel and the hand-off are down to her thumb.
+  - The other two couples are far off: lead3/follow3's swivel is sandwiched from 15 degrees on, and lead5/follow6's hand-off has 8 absolute failures.
+  - The roll-first hand-off cost most of the round and interlaces their fingers. That form doesn't work on these meshes.
+- **Taken** (decisions 173):
+  - 44 of the crowd's 45 new entries (W11a's 2.04 mm as at the limit);
+  - nothing from the swivels or hand-offs yet.
+- **Next:** hold round 11:
+  1. lead2/follow3's swivel and hand-off finished, under the tuck's limits in decisions 173;
+  2. the other two couples from that recipe;
+  3. the rig's list of every upright tuck;
+  4. the crowd.
