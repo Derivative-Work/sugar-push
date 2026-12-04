@@ -3539,3 +3539,21 @@ Decisions 161, 170, 172, 173; human interventions 55.
   - the other two tuck couples' chains;
   - verse1 1026 and 1048 to 1049, and verse3 4228;
   - the dance's own contacts.
+
+## 175. 2026-12-04 — The hold's round 11: palms entries for every class tuck, nine swivels and the main couple's hand-off taken (agent, from production log 152; for M5)
+
+Decisions 173, 174.
+- **Taken into the table** (rig_table11):
+  - **Palms entries** for the 8 class tuck pairings that had none. The class's 11 pairings now all have one.
+  - **Swivels** for lead2/follow3, lead5/follow6, lead6/follow6, lead0/follow0, lead0/follow1, lead0/follow2, lead3/follow5, lead4/follow5 and lead5/follow0. All pass decisions 173 at every 0.01 of the turn.
+  - **lead2/follow3's high-five hand-off** (human interventions 59), timed by her hand's travel and apart under 7 frames.
+- **The rig plays them in the class's tucks** as they come, with the old hand-off where a new one hasn't passed. Each tuck's frames are checked from its shot camera before anything goes to the human.
+- **Not yet:**
+  - lead3/follow3's swivel past 180 degrees;
+  - lead4/follow6's past 202.5, and its palms entry raised;
+  - nine hand-offs;
+  - the crowd's 67 upright tucks.
+- **Hold round 12:**
+  1. The hand-offs, class first, from lead2/follow3's recipe, with each apart stretch at most 7 frames at that tuck's own tempo.
+  2. lead3/follow3's swivel from 180 degrees, built from a turned-round entry (round 8's), and lead4/follow6's.
+  3. The crowd's upright tucks in batches: palms entries, then swivels, then hand-offs.

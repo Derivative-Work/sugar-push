@@ -3532,3 +3532,319 @@ scripts/manifest.sh
   The first two are archived.
 - **The swivel's variants repeat work:** every lead2/follow3 variant re-built the first keys, which are the same outside the
   crossings.
+
+
+# Round 11: her thumb in the swivel and the hand-off, and the class's tucks, under decisions 173 (draft log section)
+
+Offline in `scratch/m3_dance/grip2/m11/`. Nothing went into the rig, `blender/`, or `scratch/m3_dance/r42/`, and nothing was committed.
+The rig's files (forearm_tucks_H4I.json, forearm_others_KF.json, upright_tucks.json) were only read. The table is `scratch/m3_dance/grip2/rig_table11.json`
+("_doc_round11" at the top); rig_table10.json is untouched. Pictures are in `renders/m5/grip2/round11/`; superseded work is in
+`archive/m3_grip2_round11/`. Every script asserts its output folder is inside m11. At most 10 workers. I found PIDs only with bracketed
+`ps` patterns.
+
+**The limits (decisions 173):**
+- **In the tuck:** depth up to 3 mm, from the hand-off into the palms through the parting.
+- **In the swivel:** her hand may part from his palm by up to 8 mm for up to 6 frames at a time.
+- **The hand-off:** keeps human interventions 59's rule, apart at most 7 frames and 2 cm.
+- **Absolute:** never sandwiched (her thumb or a fingertip in a crevice of his counts), never over, a way out.
+
+Every chain is checked at its keys, its half-way poses (plain midpoints, as the rig plays them) and every 0.01 of u.
+
+**The output:**
+- `rig_table11.json`, with "_doc_round11" at the top.
+- The chains taken are copied into `m11/swivel_final` and `m11/handoff_final`. Their npz stay where each json's npz_dir says.
+- The 8 new palms entries are in `m11/palms_final`.
+- `m11/summary11.txt` and `.json` give the totals and every failing pose.
+- Rejected runs are in `archive/m3_grip2_round11/rejects`, stopped runs in `archive/m3_grip2_round11/partial`, and superseded files in
+  `archive/m3_grip2_round11/superseded`.
+- The draft before this section is copied to `archive/m3_grip2_round11/m3_grip2_draft_before_round11.md`.
+- Round 11 ran from about 00:41 to 03:15. The crowd (job 5) was not reached.
+
+## 1. lead2/follow3's swivel (job 1): passes, sent to the coordinator
+
+`m11/swivel_b/lead2__follow3__main__swivel.json`: round 10's swivel_abc with four changes and nothing else.
+
+| where | round 10 | change | round 11 |
+|---|---|---|---|
+| key 135 | sandwiched: his Pinky3/Ring3 across her Thumb1 (her thumb's base between his ring and little fingertips), 1.65 mm | her thumb's ry +20 degrees | 2.53 mm, none |
+| key 172.5 | sandwiched: his Pinky3/Ring3 across her Thumb3 (its tip), 1.68 mm | her thumb's rx +10 degrees | 0.77 mm, none |
+| half 75 to 82.5 | sandwiched: his Index3/Middle3 across her Ring3 (her ring tip in his index/middle crevice), 2.97 mm | key added at 78.75: the played midpoint, her ring finger opened (fixup), seated 0.5 mm | 2.60 mm, none |
+| half 105 to 112.5 | 3.04 mm (seen by the first round 11 measure) | key added at 108.75, seated 0.5 mm | 2.56 mm |
+
+**Totals under decisions 173:**
+- 91 poses (keys and halves) and 101 samples (every 0.01 of u).
+- 0 absolute failures; deepest 2.65 mm.
+- Parted at frames 1265, 1271-1272, 1275 and 1290-1292 (the rig's turn on H4I). The longest run is 3 frames and the largest gap
+  6.94 mm.
+- The reach ranges are kept per pose.
+- Her wrist against H4I is reference only, as in round 10: 47 of 90 poses past, worst 67.7 degrees.
+
+**The coordinator played it in the rig** (config KS, swivel_frames_KS.json). Through 1259 to 1283 it is never sandwiched or over and
+always has a way out. It is 3.1 mm at 1275 only, apart only at 1265 (1 frame, 1.9 mm), and her wrist is inside the palms limits
+throughout.
+
+Picture: `renders/m5/grip2/round11/job1_swivel_lead2_before_after.jpg` (before left, after right; from his palm side, from below his
+index, from above).
+
+## 2. lead2/follow3's hand-off (job 2)
+
+**The landing thumb is fixed** (`m11/handoff_u`). Round 10's run g failed at the landing:
+- the half between the keys at u 0.725 and 0.7278 was 5.52 mm (her Thumb3 in his palm);
+- a quarter pose was 6.67 mm.
+
+Her thumb's rz -30 degrees at the key at u 0.725 clears it. Checked with contact.py at that key and at its quarter, half and
+three-quarter poses each side, everything is at most 1.72 mm. Every one of the 49 poses and 101 samples passes, and she is apart 4.2
+frames.
+
+Picture: `renders/m5/grip2/round11/job2_handoff_lead2_landing_before_after.jpg`.
+
+**The spacing.** Her knuckle's largest step per played frame (0.036 u) was 18.3 cm in run g. Where it comes from:
+- In run g the apart keys carry 365 degrees of turn path for 164 degrees of net turn. Her hand turns back and forth: the keys that
+  fixed the landing (u 0.72 to 0.74) carry 188 degrees of turn and 16 cm of knuckle travel in 0.02 u.
+- Her knuckle's path through the air is about 24 cm long, against 8.9 cm in a straight line from lift-off to landing.
+
+What I tried:
+
+| run | what | poses / samples failing | apart, frames (gap over 0 / over 0.5 mm) | largest knuckle step, cm a frame | her wrist against H4I |
+|---|---|---|---|---|---|
+| round 10 g | (before) | 2 / 0 | 4.2 | 18.3 | 30 of 101 past, worst 23 degrees |
+| u | g, her thumb at the landing; re-timed by labelled apart keys | 0 / 0 | 4.2 | 10.4 | 44 past, worst 30 |
+| v | u re-timed by measured gaps | 0 / 0, but apart 8.4 (a 0.06 mm sliver at u 0.51) | 8.4 / 5.6 | 8.3 | (as w) |
+| w | v with the sliver seated (closegaps) | 0 / 0 | 5.6 / 5.6 | 8.3 | 84 past, worst 251 |
+| x | w with her turn counted 10 degrees to the cm | 0 / 0 | 5.6 / 5.6 | 6.8 | 84 past, worst 241 |
+| y | the apart keys replaced by 8 on a smooth lifted path (smoothair) | 3 (a half 11 mm) / 1 | 10.6 / 7.6 | 5.9 | |
+| y2 | y with a third round at the halves, and every key within 1 mm of his skin seated first | 3 (a half 15 mm) / 2 | 10.6 | 7.0 | |
+| **z2** | u re-timed by travel (turn counted 10 degrees to the cm), the apart stretch starting where it was (keepstart), the settle given its share (the palms at u 0.98) | **0 / 0** | **5.6 / 5.6** | **6.8** | **39 past, worst 11.4** |
+| roll | the roll-first build with the turn-light keys (handoffroll11) | 173 of 203 / 52 | 7.8 | 17.2 | |
+
+**Why her wrist reads so far past in w and x.** Re-timing by travel gives the short pull-back on his index very little time, so the turn
+comes earlier: apart at u 0.21 to 0.40 (counts 1.7 to 2.0) instead of 0.53 to 0.67. H4I's forearm is the rig's solve for round 10's
+timing and still points the I hold's way then. So the rig would have to turn her forearm earlier, up to about 24 degrees a frame. This
+is the rig's call. z2 keeps round 10's timing, and its wrist reads better than round 10's.
+
+**The roll-first build fails again, for a new reason.** Setting his fingers flat at the start of the roll pushes his index into her
+palm (12 mm, his index on her back), because in the I hold his index is under her fingers. Lifting her fingers alone does not keep
+them apart. Flattening his fingers would have to wait until her hand has left his index, and that is the air leg again.
+
+**Handed over: z2** (`m11/handoff_z2`, sent to the coordinator). It is in rig_table11.json as "chain_I_to_palms_round11" and replaces
+"chain_I_to_palms". Picture of its lift, air turn and landing: `renders/m5/grip2/round11/job2_handoff_lead2_z2_air_1.jpg` and `_2.jpg`.
+
+## 3. The class's other tucks (job 3)
+
+### Palms entries: all 8 pass (m11/palms_final)
+
+Built as round 6 did, with m11/palms11.py (= m5/palms.py): zoff -2, flatw 0.004, ext0 -8. Three went too deep at those settings
+(5.4 to 6.5 mm) and were run again with zoff and ext0 varied; the pass is taken, then the most touching.
+
+| pairing | run | touching cm2 | on his palm cm2 | deepest mm | his thumb off mm |
+|---|---|---|---|---|---|
+| lead6/follow6 | zoff -2.5, ext0 -8 | 6.35 | 3.45 | 1.45 | 31.7 |
+| lead0/follow0 | zoff -2, ext0 -8 | 4.57 | 3.12 | 3.00 | 17.4 |
+| lead0/follow1 | zoff -2, ext0 -8 | 5.37 | 3.63 | 2.42 | 20.2 |
+| lead4/follow5 | zoff -2, ext0 -8 | 4.89 | 3.43 | 1.60 | 20.6 |
+| lead0/follow2 | zoff -2, ext0 -8 | 4.88 | 3.43 | 2.65 | 20.9 |
+| lead5/follow0 | zoff -2, ext0 -8 | 4.79 | 3.41 | 1.62 | 20.2 |
+| lead3/follow5 | zoff -2, ext0 -10 | 4.90 | 3.51 | 1.74 | 21.0 |
+| lead4/follow6 | zoff -3, ext0 -8 | 4.22 | 2.43 | 1.34 | 54.8 |
+
+None is sandwiched and none has his index on her back. lead0/follow0 is exactly at 3.00 mm.
+
+lead4/follow6 (zoff -3) sits lower on his palm than the others, with her thumb below his palm's edge. It passes the tests, but the
+rig may want it raised. Picture: `renders/m5/grip2/round11/job3_class_palms.jpg`.
+
+### The swivels: the class built with lead2/follow3's recipe, fixed 0 to 195 first
+
+Each was built with m11/swivel11.py (bend 25, centre 1.5, slide 1.0, half keys), then fixed with m11/swivelfix11.py in three passes:
+- "cf": auto, wide, upto=195 (keys and halves);
+- "cg": the same at the failing 0.01 samples;
+- "ch": fromdeg=195 for the rest.
+
+The coordinator's message (the rig holds the table only to about 180 degrees) came while the builds were already half done, so all
+eight were built over 0 to 420. The exception is lead4/follow6, which started later and was built only to 210.
+
+| pairing | folder | result | poses / samples | failing (to 195 deg: poses / samples) | deepest mm | longest parted, frames | what fails |
+|---|---|---|---|---|---|---|---|
+| lead2/follow3 | swivel_b | pass | 91 / 101 | 0 (0 / 0) | 2.65 | 3 |  |
+| lead5/follow6 | auto | pass | 91 / 101 | 0 (0 / 0) | 2.84 | 4 |  |
+| lead3/follow3 | swivel_j4g | FAIL | 117 / 101 | 83 (5 / 4) | 16.39 | 2 | half 180 deg and 187.5 deg; half 187.5 deg and 195 deg; half 195 deg and 202.5 deg; half 202.5 deg and 210 deg; half 210 deg and 217.5 deg; half 217.5 deg and 225 deg; half 225 deg |
+| lead6/follow6 | swivel_ch | pass | 121 / 101 | 0 (0 / 0) | 2.91 | 4 |  |
+| lead0/follow0 | swivel_ch | pass | 103 / 101 | 0 (0 / 0) | 3.0 | 2 |  |
+| lead3/follow5 | swivel_cf | pass | 85 / 101 | 0 (0 / 0) | 2.65 | 1 |  |
+| lead0/follow1 | swivel_ch | pass | 85 / 101 | 0 (0 / 0) | 2.86 | 3 |  |
+| lead4/follow5 | swivel_ch | pass | 91 / 101 | 0 (0 / 0) | 2.42 | 3 |  |
+| lead0/follow2 | swivel_ch | pass | 93 / 101 | 0 (0 / 0) | 2.87 | 3 |  |
+| lead5/follow0 | swivel_ch | pass | 89 / 101 | 0 (0 / 0) | 2.58 | 3 |  |
+| lead4/follow6 | swivel_cg | FAIL | 61 / 101 | 6 (0 / 0) | 10.57 | 2 | half 202.5 deg and 210 deg; key 210 deg; sample u 0.97; sample u 0.98; sample u 0.99; sample u 1.0 |
+
+**Up to 195 degrees, every class swivel passes** at its keys, halves and 0.01 samples. What is left is past 195:
+- Her thumb between his index and middle fingers at 195 to 217.5 degrees (lead6/follow6, lead0/follow2, lead5/follow0, lead4/follow5,
+  lead4/follow6) and at 240 (lead4/follow5). The "ch" pass clears most of it with a seat alone.
+- The 405 to 420 end (lead0/follow0).
+
+### The hand-offs: round 10's recipe, then re-timed with keepstart
+
+For each class pairing:
+1. **"B":** m11/handoff11.py with the recipe lead2/follow3's g came from (pivot palm, liftdir=her, hisflat, apartmax 6.8, 3 fix
+   rounds at halves, 2 at quarter poses, with the 3 mm limit). The wrist is held against the rig's forearm, where the rig has one
+   (lead0/follow0, lead6/follow6, lead3/follow5 in forearm_others_KF.json); elsewhere lead2/follow3's tuck stands in.
+2. **"C":** two more fix rounds.
+3. **"D":** re-timed as lead2/follow3's z2 (by travel, the apart stretch starting where it was), with the per-0.01 table.
+4. **"E" / "F":** "D" plus a key at each 0.01 sample that still failed (samplekeys). In "F" the check uses contact.py's own measure.
+
+| pairing | folder | result | poses / samples | failing | absolute | deepest mm | apart frames (gap over 0 / 0.5 mm) | largest knuckle step cm/frame | what fails |
+|---|---|---|---|---|---|---|---|---|---|
+| lead2/follow3 | handoff_z2 | pass | 49 / 101 | 0 | 0 | 2.29 | 5.6 / 5.6 | 6.8 |  |
+| lead6/follow6 | handoff_D | FAIL | 41 / 101 | 2 | 0 | 6.14 | 6.2 / 6.2 | 7.06 | half 5.44 mm; sample 6.14 mm, gap 1.42, sandwiched False, ove |
+| lead0/follow0 | handoff_D | FAIL | 37 / 101 | 7 | 0 | 10.05 | 12.6 / 7.6 | 5.65 | half 6.90 mm; key 10.05 mm; half gap 22.68 mm; sample 0.0 mm, gap 21.57, sandwiched False, ove |
+| lead3/follow5 | handoff_D | FAIL | 63 / 101 | 3 | 1 | 12.68 | 10.1 / 3.9 | 9.22 | key 12.68 mm; sample 0.39 mm, gap -0.39, sandwiched True, ove; apart stretch 10.1 frames |
+| lead0/follow1 | handoff_F | FAIL | 61 / 101 | 1 | 0 | 2.72 | 12.3 / 12.0 | 4.54 | apart stretch 12.3 frames |
+| lead4/follow5 | handoff_D | FAIL | 39 / 101 | 1 | 0 | 2.61 | 10.4 / 4.8 | 7.96 | apart stretch 10.4 frames |
+| lead0/follow2 | handoff_F | FAIL | 53 / 101 | 1 | 0 | 2.84 | 12.3 / 9.8 | 5.26 | apart stretch 12.3 frames |
+| lead5/follow0 | handoff_D | FAIL | 81 / 101 | 3 | 1 | 7.82 | 5.3 / 5.3 | 11.02 | half sandwiched: his Index3 and Middle3 acros; half 6.01 mm; sample 7.82 mm, gap 0.32, sandwiched False, ove |
+| lead4/follow6 | handoff_D | FAIL | 41 / 101 | 1 | 0 | 2.5 | 12.6 / 11.8 | 5.72 | apart stretch 12.6 frames |
+| lead3/follow3 | handoff_D | FAIL | 57 / 101 | 4 | 0 | 5.3 | 6.4 / 6.4 | 9.5 | key 3.62 mm; half 4.68 mm; key 5.29 mm; half 5.30 mm |
+| lead5/follow6 | none |
+
+**What fails in the hand-offs** is mostly at the lift-off, as round 10 found for lead3/follow3 and lead5/follow6: his index and middle
+fingertips going into her palm as she leaves his index (lead6/follow6 5.4 to 6.1 mm, lead3/follow5 12.7 mm, lead5/follow0 6 to 7.8 mm).
+The 0.01 samples also find shallow spots between keys (3.2 to 4.0 mm) that the keys, halves and quarter poses miss.
+
+**"Apart frames" counts every 0.01 sample with any gap.** A 0.03 mm sliver far from the air turn (lead4/follow5 at u 0.29) stretches it
+to 10.4 frames, while with gaps over 0.5 mm it is 4.8. I flag these as failing, and the second number shows the real air time.
+lead0/follow1, lead0/follow2 and lead4/follow6 are different: they stand 0.5 to 2 mm off his skin for a long stretch around the air
+turn (12.0, 9.8 and 11.8 frames over 0.5 mm). Every key and sample touches or stays within 2 cm, but under human interventions 59 she
+is apart too long. Those keys would need seating onto his skin before the timing (closegaps=all, tried on lead2/follow3 in y2); there was no time left to run
+it on them.
+
+
+## 4. lead3/follow3 and lead5/follow6 (job 4)
+
+**lead5/follow6's swivel passes** (`m11/auto/lead5__follow6__main__swivel.json`; the folder name is a slip, see below). It is round
+10's swivel_a fixed with m11/swivelfix11.py (auto, wide), which also covered 195 to 420.
+
+The fixes:
+- **Key 135:** seated 0.5 mm (it was sandwiched across her Thumb1).
+- **Key 195:** her thumb rx -30, ry -45 degrees, seated 1 mm (it was 8.3 mm deep).
+- **Keys 210 and 307.5:** seated 0.5 and -0.5 mm.
+- **Added keys:** at 146.25, 176.25, 183.75 and 341.25.
+
+Totals: 91 poses and 101 samples, 0 failing; deepest 2.84 mm. The longest parted run is 4 frames (1552-1555) and the largest gap
+7.89 mm.
+
+**lead3/follow3's swivel passes up to 177 degrees and fails from 180** (`m11/swivel_j4g`).
+- **Up to 177:**
+  - keys 15, 105 and 112.5 seated 1 to 2 mm;
+  - keys added at 93.75 and 168.75;
+  - keys added at 146.25 (her thumb's Thumb2 +30) and 176.25 (her thumb ry +15, Thumb2 -15);
+  - keys at the 0.01 samples that still failed (63, 159.6 and 163.8 degrees).
+- **From 180 to 195:** her thumb is between his middle and ring fingers, 4 to 16 mm deep. No thumb change clears it (singles to 60 and
+  pairs to 45 degrees, seats to 2 mm), and neither does the turned end's own thumb, in place or moved toward the turned entry's place.
+  - This is the stretch the rig holds the table through (to about 180).
+  - The round 8 turned entry has her hand 1.3 cm further along his palm with the turn at about 180. The swivel's key at 180 would need
+    to be that entry, with keys between it and 172.5.
+- **Past 195:** her thumb is in his palm, 6 to 16 mm, as in round 10.
+
+**The hand-offs.** Round 10's run g was given two more fix rounds at the 3 mm limit (m11/handoff_C), then re-timed with keepstart
+(m11/handoff_D where it finished): lead3/follow3 fails at 4 poses, 3.6 to 5.3 mm (his index and middle fingertips in her palm at the lift-off, as in round 10); apart 6.4
+frames; largest knuckle step 9.5 cm a frame. lead5/follow6's extra fix rounds were still running at the time box and were stopped; its
+partial files are in `archive/m3_grip2_round11/partial`, and round 10's g stays its round 11 chain (none in rig_table11).
+
+## 5. The crowd (job 5): not reached
+
+No time was left. W00b other, E08a main, the 39 angled M left from round 10's queue, and the crowd's 67 upright tucks are as round 10
+left them.
+
+## Totals by kind under decisions 173
+
+- **Palms entries:** 8 built, 8 pass.
+- **Swivels:** 11 chains, 9 pass; 1027 poses and 1111 samples; 89 failing, 48 of them absolute. 83 of the failures are lead3/follow3's (from 180 degrees on) and 6 are lead4/follow6's (past 195).
+- **Hand-offs:** 10 chains, 1 pass (lead2/follow3); 522 poses and 1010 samples; 23 failing, 2 of them absolute. lead5/follow6's round 11 hand-off was stopped unfinished.
+- **Every failing pose** is listed in `scratch/m3_dance/grip2/m11/summary11.txt` and in each chain's "failing11" (or "failing8").
+
+## Slips
+
+1. **Wrong output folders.** swivelfix11 and handofffix11 took a flag word ("auto", "closegaps") as the output folder:
+   - lead5/follow6's swivel went to `m11/auto`, not `m11/swivel_j4`;
+   - lead2/follow3's hand-off run w went to `m11/closegaps`.
+   I fixed this for later runs. The two folders stay as they are, since their npz_dir points there.
+2. **The first thumb fix of the hand-off picked keys by u values** that matched the wrong keys (the failing half was between 0.725 and
+   0.7278), so it changed nothing (m11/handoff, and handoff_t in the archive). The quick measure also read her thumb tip 3 mm short, so the
+   thumb check now uses contact.py's own measure.
+3. **lead0/follow0's first hand-off ran with the 2 mm limit**, before handoff11 had decisions 173's 3 mm. It is archived and was run again.
+4. **I stopped lead6/follow6's 195-to-420 swivel fix during its final measure**, by mistake (I took it for a slow one). It was run again
+   ("ch2").
+5. **Run z's keepstart squeezed the settle on his palm into nothing**: a 23 cm knuckle jump at u 0.75. z2 lets the palms be reached later
+   (u 0.98). z is archived.
+6. **lead3/follow3's swivel fix spent about 25 minutes** on keys 180 and 187.5, where no thumb change works, before I limited it to 177.
+7. **I re-queued the wrong lines once** and missed lead5/follow0's swivel, then caught it.
+8. **The D scheduler sat at 9 for about 10 minutes** while others held the slots.
+9. **The turn-light roll-first build took one worker for 63 minutes** and failed. I had planned it as the main job 2 answer.
+10. **The 0.01 checks in samplekeys first used only the quick measure**, so run E added keys that contact.py still found deep. F uses both.
+11. **An empty folder**, `archive/m3_grip2_round11/superseded/handoff_roll_failed`, was made early. The failed roll run was moved into it
+    at the end.
+
+## Scripts (m11)
+
+- `m11/swivelfix11.py <swivel json> <couple> [thumbs=a,b] [halves=a:b,..] [auto] [wide] [turnedthumb] [upto=] [fromdeg=] <folder>`
+  - Fixes a swivel chain's faults and changes nothing else in it.
+  - **At a key:** first a seat along his palm's normal (0 to 4 mm each way). If that is not enough, her thumb's pose changes:
+    - one angle at a time, 10 to 40 degrees (60 with "wide");
+    - then pairs, at 15 and 30 (45 with "wide");
+    - each with a seat of up to 2 mm.
+    It takes the first change after which the key and its two halves pass the absolute checks (sandwich.py), are at most 2.8 mm deep
+    by the quick measure, and at most 8 mm apart.
+  - **The change that cleared the key before** is tried first.
+  - **"turnedthumb"** tries the couple's round 8 tuck_turned thumb first, in place and moved toward the turned entry's place.
+  - **At a failing half or 0.01 sample:** a key goes in at the played pose, with her finger opened where it sandwiches (fixup.py) and a
+    seat. Her thumb is changed if that is not enough.
+  - **"auto"** takes the keys, halves and 0.01 samples to fix from the chain's own records. Halves are taken only where they still fail
+    once the keys are fixed.
+  - **"upto" and "fromdeg"** limit the fixes to a stretch of the turn (the coordinator's 0 to 195 first).
+  - **The measure** covers every key, every half and every 0.01 of u (u = turn / 420), played as the rig plays a chain, under
+    decisions 173.
+  - **Parted runs** are counted in frames by the rig's own turn: H4I for the three main couples, the rig's forearm_others_KF.json for
+    lead0/follow0, lead6/follow6 and lead3/follow5, and lead2/follow3's tuck standing in for the rest.
+  - **Reach ranges and her wrist against the forearm file** are kept per pose. Totals give the failures up to 195 degrees separately.
+- `m11/handofffix11.py <hand-off json> <couple> [thumbs=u,..|thumbidx=i,..] [smoothair=N lift=L airrounds=R] [apartby=gap] [closegaps] [closegaps=all] [turnw=W] [apmax=6.8] <folder>`
+  - **Thumbs:** her thumb's pose at the given keys, as above. The check is contact.py's own measure at the key and at its quarter, half
+    and three-quarter poses each side.
+  - **"smoothair":** the apart keys are replaced by N keys on a smooth path, lifted L sin(pi s) cm and each moved to the nearest clear
+    place. Then R rounds add a cleared key at each half that still fails.
+  - **"closegaps=all":** before the timing, keys standing up to 1 mm off his skin are seated onto it.
+  - **The timing:** u is set by travel, her knuckle's cm plus her turn / W degrees (W 5 as the rig counts, or 10). The apart stretch is
+    squeezed to 6.8 frames of 28 and the touching legs carry their own travel. With "apartby=gap", the apart stretch is where the keys or
+    their halves are really apart (over 0.5 mm), not where they are labelled apart.
+  - **"closegaps":** after the timing, the keys past the apart stretch are seated the same way.
+  - **The measure:** keys, halves and every 0.01 of u, with the per-0.01 table in the rig's fields. The table gives contact, sandwich.py,
+    her wrist against the forearm file at count 1.4 + 1.4 u, and her knuckle's step per 0.01 and per frame at 0.036 u.
+- `m11/handoffroll11.py`: round 10's roll-first build with the turn-light keys. Through the roll, her fingers are held together and lifted
+  off his (bent back 25 degrees) and his fingers are flat. There are 5 air keys, and the settle is seated per sample.
+- `m11/palms11.py`: m5/palms.py writing into m11.
+- `m11/handoff11.py`: m10/handoff10.py with the 3 mm limit and wrist11.
+- `m11/swivel11.py`: m10/swivel10.py taking the palms entry from m11/palms_final.
+- `m11/wrist11.py`: m10/wrist10.py plus forearm_others_KF.json, with a stand-in for couples without a forearm file.
+- `m11/ba11.py`: the before/after sheets.
+- `m11/view11.py`: view10 into round11.
+- `m11/summary11.py`: picks the chains, copies them to swivel_final and handoff_final, and writes the totals.
+- `m11/aggregate11.py`: writes rig_table11.json.
+- `m11/sched11.sh` and `m11/sched11b.sh`: the queues. sched11b's "WAITFILE <path> ::: <command>" waits for a file first.
+
+## Commands (repo root)
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m11/palms11.py <lead> <follow> main zoff=-2.0 flatw=0.004 ext0=-8 [tag=_x]
+.venv/bin/python scratch/m3_dance/grip2/m11/swivel11.py <couple> swivel_c [to=210] bend=25 centre=1.5 slide=1.0 addhalf
+.venv/bin/python scratch/m3_dance/grip2/m11/swivelfix11.py <swivel json> <couple> auto wide [turnedthumb] upto=195|fromdeg=195 <folder>
+.venv/bin/python scratch/m3_dance/grip2/m11/swivelfix11.py scratch/m3_dance/grip2/m10/swivel_final/lead2__follow3__main__swivel.json lead2__follow3 thumbs=135,172.5 halves=75:82.5 swivel
+.venv/bin/python scratch/m3_dance/grip2/m11/swivelfix11.py scratch/m3_dance/grip2/m11/swivel/lead2__follow3__main__swivel.json lead2__follow3 halves=105:112.5 swivel_b
+.venv/bin/python scratch/m3_dance/grip2/m11/handofffix11.py scratch/m3_dance/grip2/m10/handoff_final/lead2__follow3__main__I__palms.json lead2__follow3 thumbidx=19,20 handoff_u
+.venv/bin/python scratch/m3_dance/grip2/m11/handofffix11.py scratch/m3_dance/grip2/m11/handoff_u/lead2__follow3__main__I__palms.json lead2__follow3 apartby=gap closegaps turnw=10 keepstart handoff_z2
+.venv/bin/python scratch/m3_dance/grip2/m11/handoff11.py <level I json> <palms json> handoff_B pivot=palm lift=1.0 land=1.0 spans=0.42,0.55,0.70,0.74 wrist=<couple>:1.4:2.8 pullback rigturn fixhalves=3 fixquarters=2 measurequarters liftdir=her hisflat apartmax=6.8 [from=<json>]
+.venv/bin/python scratch/m3_dance/grip2/m11/handofffix11.py <hand-off json> <couple> apartby=gap closegaps turnw=10 keepstart [samplekeys] <folder>
+.venv/bin/python scratch/m3_dance/grip2/m11/handoffroll11.py lead2__follow3 handoff_roll bend=25 airn=5 settlen=4
+.venv/bin/python scratch/m3_dance/grip2/m11/ba11.py <spec json> renders/m5/grip2/round11/<name>.jpg ; .venv/bin/python scratch/m3_dance/grip2/m11/view11.py <chain json> renders/m5/grip2/round11/<stem> [title] [per] [from:to]
+.venv/bin/python scratch/m3_dance/grip2/m11/sheet11.py <spec json> renders/m5/grip2/round11/<name>.jpg
+.venv/bin/python scratch/m3_dance/grip2/m11/summary11.py handoff_z2 ; .venv/bin/python scratch/m3_dance/grip2/m11/aggregate11.py
+bash scratch/m3_dance/grip2/m11/sched11b.sh <queue file> <max>
+scripts/manifest.sh
+```
