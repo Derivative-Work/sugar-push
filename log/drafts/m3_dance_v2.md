@@ -10371,6 +10371,407 @@ The dance's own hands pass 1 m/s in every tuck, the wrists in the same frames wi
 - `./pics3h2.sh <cfg> <tag>`, then `strip3e.py` for the strips;
 - the debug window `KEEPDBG=lead1:follow3 ./launchS4.sh cfg/S3GP.json rx/dbgK3v 201 212 verse3 lead1,follow3 1`.
 
+### Round 42, stage 3i: the forearm export, the heel, the dance's own contacts, the tucks' palms with her arm solved and the tip-over (for decisions 169-ish)
+
+2026-12-03, about 20:02 to 23:00, in `scratch/m3_dance/r42/fz2`. The backup from before the stage is `fz2_pre_s3i`; `dance_H4E.py` in the session scratchpad is a copy taken mid-stage.
+
+- **Base:** `cfg/H3P.json` (H3L with the m8 paths).
+- **Final configs:**
+  - `cfg/H4F.json` for everything but the three tucks, with the stage's full gate (`bk47`);
+  - `cfg/H4I.json` for the tucks and the stage's final: H4F plus the earlier tip-over and her hand's swivel by her forearm, with a tuck-only gate (`bk49`) and the full gate (as H4J, `bk51`).
+  - H4I moves the dance against H4F only where the earlier tip re-times an upright tuck. Elsewhere it is H4F's to 0.0 cm.
+    - rotation1: lead2/follow3 1232 to 1316, the re-form to the window's end included.
+    - verse1: the class's tuck at 48, 983 to 1070 (lead3/follow3, and lead0/follow0 and lead6/follow6 with no table entry, follow6 up to 51.9 cm).
+    - chorus1: lead5/follow6 1509 to 1555.
+    - verse3: lead3 and follow5 at 4219 to 4244, up to 49.8 cm.
+    - S4.2 and lead2/follow3's chorus1 are untouched.
+  - So the stage's full gate is also run on H4I (as `cfg/H4J.json`, the same config, `bk51`).
+- Window solves only, at most 4 of my Blenders (the picture scripts and the exporter now take the same launch lock as the windows). Nothing installed or committed. The coordinator's two added jobs (A: her arm solved to the table's palms entry; B: the tip-over) came in mid-stage and went ahead of jobs 3 to 7.
+
+**Answer first.**
+- **Job 1 is done.** The forearm file was sent at about 20:05. Further files: H3Y, H4F and H4G at about 21:00 and 21:36, H4I with the normals (below).
+- **Job 2:** verse3 4162 and 4163 are clear (4.7 and 7.4 mm apart, were 19.5 and 19.6 mm in); 4164 is still 19.7 mm in.
+- **Job 3:**
+  - Fixed: verse1 946's over, and verse3 4230's over and the 6.5 mm at 4228 (3.0 mm at 4223 at most now).
+  - lead6/follow1's right hands at 4164 to 4171: sandwiched on 6 frames (was 8), and still 9.1 mm deep.
+  - Unchanged: verse1 958 (over, no way out) and 1028 (sandwiched), and rotation1 1182 (over, no way out).
+  - Verse3 4085 to 4165 is lead1/follow3's whip at 203, inside the whip's own grip, which the keep-apart leaves alone by design.
+- **Job 4 (the hover):** not met.
+- **Job 5 (verse1 923 to 924):** not fixed, 2.3 and 5.4 mm as in H3L.
+- **Job 6 (S4.2's wrists):** no better. The forearm's turn isn't a free joint in this rig.
+- **Job 7 (right to right):** the pair kind is in the code, but the dance has no right-to-right link there to play it.
+- **Job A** (the table's palms entry, her arm solved to it): with his hand tipping over at the counts the rig had (3.9 to 4.3), the entry couldn't be reached without her arm going through his arm or her head (H4F, H4G).
+- **Job B** (the tip-over at 3.0 to 3.5, her hand swivelling by her forearm's own turn, H4I): her wrist is inside the palms' limits through the pivot in S3.2 (4 frames up to 5.3 degrees past) and verse1 (none), but 14 frames up to 14.5 in chorus1. Her arm into his arm is down to 3.0 cm at most, and into her head 4.6 cm at most (the capsules); decisions 150's contact test passes on every frame at counts 3.4 to 3.8 in all three tucks; the pivot's second half is apart in S3.2 and chorus1, from the stand-in turn, which the hold agent's swivel chain replaces.
+- **S4.2:** H4F's (and H4I's) S4.2 is H3L's to 0.0 cm for both lead2 and follow3 at 1455 to 1535, so it passes exactly as in H3J. Its clips are not re-rendered.
+- **The gate on the final** (H4I, run as H4J, `bk51`), all four spans, against H3L: sandwiched 26 (H3L 23), over 5 (7), no way out 86 (90), past 2 mm 81 (135), her palm on his index past 2 mm 85 (84), apart while the table holds 174 (181). The frames, by pair, are under "The full gate on H4I" below.
+- **Gate (H4F, `bk47`), all four spans, against H3L (`bk32`):**
+
+  | | H4F | H3L |
+  |---|---|---|
+  | joined pair-frames | 1,013 | 1,081 |
+  | sandwiched | 32 | 23 |
+  | over | 5 | 7 |
+  | no way out | 86 | 90 |
+  | past 2 mm (not her palm on his index) | 76 | 135 |
+  | her palm on his index past 2 mm | 85 | 84 |
+  | apart while the table holds at 0.5 or more | 196 | 181 |
+
+  The rise in sandwiched is the tucks' palms in H4F (S3.2 1235 to 1236 and 1251, verse1 1013 to 1014, 1051 and 1054, chorus1 1513 to 1514 and 1529). The fall in depth is 3f's pivot, 10 to 22 mm through, gone.
+
+**Job A (added at about 20:50, then changed at about 21:03): her arm solved to her hand through the tucks, on the table's own palms entry.**
+
+The coordinator's change: play rig_table8's per-couple tuck_palms entry through the palms (palm to palm, 4.0 to 5.0 cm2, at most 1.65 mm; the same as rig_table7's for these three couples), not 3f's construction, with her arm solved to it.
+
+- **Before** (H3L, the dance's own arm, 3f's palms; `out/tuckrep_before_H3L_{S32,v1,c1}.txt`, gate bakes `bk32`): her wrist against the palms' limits (flexion 40, extension 65, radial 20, ulnar 25), counts 1.4 to 5.6:
+  - S3.2: past on 4 frames, all in the hand-off, worst 10.5 at 1222;
+  - verse1: past on 6, all in the hand-off, worst 19.1 at 983;
+  - chorus1 (lead5/follow6): past on 4, all in the hand-off, worst 9.7 at 1500.
+  - So in the rig as it plays now her wrist is in range through the palms and the pivot. The hold agent's 17, 18 and 13 frames out of reach are its table entry held against the forearm the rig plays.
+  - The contact through the palms is what the coordinator said: under 1 cm2 on 14 of 14 frames in S3.2 and verse1 and 12 of 14 in chorus1, and 10 to 22 mm through in the pivot (S3.2 1252 to 1275, verse1 1012 to 1036, chorus1 1538 to 1551). Decisions 150's test at counts 3.4 to 3.8: 0 of 8, 0 of 8, 0 of 7 frames pass.
+- **The code** (`table_hold`'s palms block, `_ht_palms_entry`, `_arm_back`; config `tuck_palms.entry`, `entry_file`, `entry_in`, `arm_solve`):
+  - the hand-off as before, into 3f's palms (counts 1.4 to 2.8), then over to the entry between counts 2.6 and 3.1; both hands' fingers go to the entry's joints over the same counts;
+  - through the pivot (counts 3.5 to 4.9) the entry turned whole about the hold agent's own pivot axis (from its chain_pivot's 45 degree key, in his hand bone's frame) through her palm's centre, by the dance's pivot counts, 180 degrees by 4.9. This is a stand-in: the hold agent's pivot poses are not played;
+  - from count 1.4 to 5.6 her arm is solved to her hand: her elbow swung on the circle her shoulder and wrist allow, to where her wrist is inside the palms' limits nearest last frame's swing, at most 240 degrees a second; after 5.6 it eases back to the dance's own.
+- **The trials, by her wrist against the palms' limits** (frames past, worst degrees past; window solves `rx/<cfg>{r,w,c}`; `tuckwrists.py`, `tuckrep.py`):
+  - **H3Y**: her arm solved, on 3f's palms. Arm solve: elbow swing up to 75 degrees at 240 a second, forearm turn up to 90 degrees at 360 a second.
+    - S3.2: 3 frames, worst 8.3.
+    - verse1: 4 frames, worst 11.9.
+    - chorus1: 7 frames, worst 8.8.
+    - All of these are in the hand-off.
+    - Its forearm file went to the coordinator at about 21:00 (`out/forearm_tucks_H3Y.json`); this was before the change to the table's entry.
+  - **H3Z**: the entry from the start of the hand-off, turned by the counts.
+    - The blend from the low hold straight to the entry turns her hand the wrong way round. Her wrist reaches 228.8 past at S3.2 1223, 222.2 at verse1 983 and 221.3 at chorus1 1500, through 14 frames of each hand-off.
+  - **H4A**: as H3Z, but turned by her forearm's own turn about the pivot axis (0 to 180).
+    - The pivot is worse: S3.2 20 frames, worst 17.8; verse1 15, worst 51.1; chorus1 19, worst 27.6.
+  - **H4B**: as H4A, turned up to 360. After 1272 it is worse still (44 to 46 degrees radial at S3.2 1272 to 1275).
+    - The dance's own forearm turns about the pivot axis about 270 degrees by count 5.0 and 330 to 420 by 5.5 to 6.0 (`out/forearm_tucks_H3P.json` measured about the hold agent's axis), not 180.
+  - **H4E** (= H4F's tucks): the old hand-off into 3f's palms, then to the entry between counts 2.6 and 3.1, turned by the counts.
+
+    | Phase | S3.2 | verse1 | chorus1 |
+    |---|---|---|---|
+    | hand-off | 3, 8.3 | 5, 11.9 | 6, 8.7 |
+    | palms | 0 | 0 | 4, 7.2 at 1525 |
+    | pivot | 13, 17.8 at 1264 | 10, 16.1 at 1025 | 18, 15.4 at 1528 |
+    | turned | 6, 10.5 | 6, 13.3 | 2, 19.9 at 1555 (window's end) |
+    | parting | 0 | 4, 27.1 at 1044 | not in the window |
+
+- **H4E's arm goes through bodies.** These are the rig's own capsules (dance_body.capsules: upper arm 4.5 cm, forearm 3.5 cm, torso 12 cm, head 9 cm, the head taken as 10 cm about her ears), measured against the dance's own arm with `armclear.py` on the windows' keypoints:
+  - **Her arm into his left arm:**
+    - S3.2 1242 to 1258, up to 7.9 cm;
+    - verse1 1006 to 1013, up to 4.1 cm;
+    - chorus1 1520 to 1534, up to 8.2 cm.
+  - **Her upper arm into her own head in the pivot:**
+    - S3.2 1266 to 1272, up to 4.8 cm;
+    - verse1 1027 to 1034, up to 6.5 cm;
+    - chorus1 1545 to 1550, up to 5.3 cm.
+  - **Her shoulder** stays inside the range of elevation and azimuth the dance's own arm covers in the window, except:
+    - chorus1 1534 to 1542, 10 to 37 degrees round from any azimuth the dance's arm has;
+    - single frames at S3.2 1263, 1279 and 1282 to 1283 (10 to 13 degrees);
+    - single frames at verse1 1041 (11 degrees).
+  - The dance's own arm (H3L against itself) has none of these.
+- **H4G: her arm kept off bodies** (`arm_solve.avoid`: her upper arm, and her forearm short of the wrist, against her head, her torso, his torso, his head, his upper arms and his forearms short of the hand; 1 cm through costs as much as the wrist at its limit). Her elbow may swing 120 degrees from the dance's own (`swivel_max_deg`).
+  - **The wrist goes much further past:**
+    - S3.2: palms 3 frames, worst 43.5 at 1247; pivot 24, worst 54.9 at 1249;
+    - verse1: palms 1, worst 4.6; pivot 16, worst 22.9 at 1031;
+    - chorus1: palms 5, worst 56.8 at 1525; pivot 23, worst 66.1 at 1534.
+  - **Overlap still left:**
+    - up to 7.5 cm into his arms at chorus1 1520 to 1537, mostly forearm to forearm near the hands, where palm to palm puts the forearms within the capsules' 7 cm anyway;
+    - 7.1 cm at verse1 1008;
+    - her upper arm up to 3.9 cm into her head at chorus1 1546 to 1549 and 3.3 cm at verse1 1032.
+  - **Not the final.**
+- **Which limit binds** (the arm solve's diagnostic, `table.arm_diag` in the forearm files; run with ARM_DIAG_FULL=1):
+  - **The forearm's turn is not free.** After the solve, the table moves the wrist's roll into her forearm (`hold_table.twist` 1.0, `_ht_twist`). So her pronation and supination follow her hand's turn, and any turn the solve picks is put back (H3Y's twist search changed nothing in the end). The same holds for job 6's trial.
+  - **The elbow's swing is the one free joint.** In H4E's pivot it sits at its 75 degree bound (S3.2 1260 to 1269, the best wrist cost there 1.1 to 1.8). Over the elbow's whole circle there is a place at -90 to -115 degrees that brings the wrist inside (cost 0.43 to 1.08), but those places are the ones in his arm or her head.
+  - **So, with her arm kept clear, her shoulder binds,** where the dance puts it.
+  - **The swing's rate (240 a second) binds only for a few frames,** when the best place jumps (H4G S3.2 1257 to 1263: played -20 to -68 degrees against the best -70 to -75).
+- **H4F plays H4E's tucks**, with her arm through his arm and her head as above. Reported to the coordinator at about 21:36 (H4G as the evidence that, with his hand still upright through the pivot, the entry and a clear arm can't both be had with her shoulder where it is). The coordinator then pointed to human interventions 48 and 49 (the hands tip over as they go above her head): job B, which replaces H4F's tucks.
+- **The forearm files:**
+  - `out/forearm_tucks_H4F.json` (sent at about 21:36);
+  - `out/forearm_tucks_H4G.json` (her arm kept clear);
+  - `out/forearm_tucks_H3P_shoulder.json`: the before, with the new fields (her shoulder, the arm diagnostic's place holder).
+- **H4F's tucks with contact** (`bk47`, `out/tuckrep_H4F_{S32,v1,c1}.txt`): decisions 150's test passes on 7 of 8 frames (S3.2), 4 of 8 (verse1) and 5 of 7 (chorus1); past 2 mm in the palms up to 7.0, 13.6 and 0 mm and in the pivot up to 14.0, 11.0 and 15.6; sandwiched S3.2 1235 to 1236 and 1251, verse1 1013 to 1014, chorus1 1513 to 1514 and 1529; not touching on 17, 10 and 17 pivot frames (the entry turned rigidly by the counts lifts off his palm).
+
+**Job B (added at about 21:38): the tip-over, and her hand swivelling on his palm by her forearm's own turn.**
+
+- **The measure first** (`tipmeasure.py`, from the windows' keypoints: his palm's normal from his wrist and finger roots, signed toward her palm at count 3.0; sent at about 21:40): the tip-over was in the rig already, but late.
+  - It is tuck_up's "out" ramp: counts 3.4 to 4.7, smoothed, from the upright palms back to the dance's own raised hand, palm down.
+  - His palm's normal from straight up:
+    - S3.2: 98 to 108 degrees to count 3.9, 133 at 4.1, 169 to 173 from 4.3;
+    - verse1: 98 to 107, 135, 167 to 176;
+    - chorus1: 98 to 118, 146, 163 to 170.
+  - So his hand was still upright through the first half of the pivot.
+  - Her forearm (the dance's own) was 45 to 90 degrees from that normal all through, and sloped 60 to 80 degrees up in the palms and 15 to 40 after.
+- **H4I** (`cfg/H4I.json`; H4H is the same without keeping her arm off bodies):
+  - the tip at counts 3.0 to 3.5 (`tuck_up.out`; was 3.4 to 4.7), through his own wrist and arm as the grip rig places them;
+  - the entry held in his hand's frame through the tip;
+  - through the pivot her hand turns on his palm, about the hold agent's axis through her palm's centre, by her forearm's own turn about that axis since count 3.5, added up frame to frame, up to 420 degrees (`entry` forearm, `entry_max_deg` 420);
+  - her arm solved to it and kept off bodies (as H4G).
+  - Through the pivot his palm is 159 to 172 degrees from up in all three tucks (the contact within 8 to 21 degrees of vertical). Her forearm is 50 to 70 degrees from the contact's normal.
+  - Her palm stays parallel to his within 1.0 to 3.4 degrees through the whole swivel (the normals in the forearm file).
+- **Her wrist against the palms' limits** (frames past, worst degrees past; counts 2.3 to 5.6; `out/tuckrep_H4I_{S32,v1,c1}.txt`; against H4F):
+
+  | Tuck | Palms | Pivot | Turned | Parting |
+  |---|---|---|---|---|
+  | S3.2 | 3, 5.1 at 1245 (H4F 0) | 4, 5.3 at 1250 (H4F 13, 17.8) | 0 (H4F 6, 10.5) | 4, 21.9 at 1284 (H4F 0) |
+  | verse1 | 2, 1.9 (H4F 0) | 0 (H4F 10, 16.1) | 3, 6.1 (H4F 6, 13.3) | 0 (H4F 4, 27.1) |
+  | chorus1 | 6, 13.2 at 1523 (H4F 4, 7.2) | 14, 14.5 at 1529 (H4F 18, 15.4) | 0 | – |
+
+  - H4H (her arm not kept off bodies) has none past in any of the three pivots, and at most 5.6 degrees in the palms and 1.1 in the parting. Its arm goes further into bodies (below).
+- **His wrist** inside the palms' limits on every frame, counts 2.5 to 5.6, all three tucks. Against his base limits (flexion and extension 25, ulnar 15, radial 10) it is past on 18, 18 and 16 frames, worst 34.9 (S3.2 1228), 35.6 (verse1 990) and 23.9 (chorus1 1507). Those are all in the upright palms before the tip, the same frames and degrees as before (H4F 31 frames each: the earlier tip shortens the run).
+- **Bodies** (`armclear.py`, against the dance's own arm, more than 5 mm deeper):
+  - **H4I:**
+    - S3.2: his upper arm up to 3.0 cm (1247 to 1249, 1255), her forearm on his near the hands 0.8 to 1.1 cm (1246, 1250); her head up to 3.7 cm (1273 to 1276), 1.0 and 0.6 at 1279 to 1280.
+    - verse1: her head up to 4.6 cm (1035 to 1038).
+    - chorus1: forearm to forearm 1.1 to 1.3 cm near the hands (1523 to 1531); her head up to 4.6 cm (1551 to 1554).
+  - **H4H:**
+    - S3.2: his upper arm up to 3.6 cm; her head up to 7.9 cm (1274 to 1285).
+    - verse1: her head up to 6.3 cm.
+    - chorus1: his upper arm up to 3.6 cm; her head up to 4.6 cm.
+  - The head capsule is coarse (10 cm about the middle of her ears, against a 4.5 cm upper arm). The dance's own arm overlaps it by 2 to 3.9 cm itself in the same pivots.
+  - **Her shoulder** goes 10 to 16 degrees round from any azimuth the dance's own arm has: S3.2 1272 to 1281 (6 frames), chorus1 1524 to 1534 (11 frames); verse1 none.
+- **Contact** (the tuck-only gate `g3i_tuckgate.sh H4I bk49 H4F`: the tuck couple baked 1222 to 1290, 983 to 1051 and 1500 to 1555, sandwich.py and contact.py every frame; `bk49x` adds the re-forms 1291 to 1316 and 1052 to 1077):
+  - **Decisions 150's test** (4 cm2 within 1 mm, at most 3 mm through, counts 3.4 to 3.8) passes on every frame: S3.2 8 of 8, verse1 8 of 8, chorus1 7 of 7. H4F: 7 of 8, 4 of 8, 5 of 7. H3L: 0 of 8, 0 of 8, 0 of 7.
+  - **S3.2:**
+    - palms: past 2 mm 1234 to 1237 (6.2);
+    - pivot: sandwiched 1262; past 2 mm on 12 frames (deepest 10.8); apart 1268 to 1275;
+    - turned (1276 to 1281) and parting: apart.
+  - **verse1:**
+    - palms: past 2 mm 995 to 1002 (13.4);
+    - pivot: past 2 mm on 6 frames (11.2); never apart;
+    - turned: apart 1038 to 1043;
+    - parting: sandwiched 1048, 16.1 mm at 1046 to 1048.
+  - **chorus1:**
+    - palms: sandwiched 1513 to 1514 (2.7 mm);
+    - pivot: past 2 mm 1540 to 1545 (12.5); apart 1546 to 1555.
+  - Never over and never without a way out in any tuck's palms, pivot or turned.
+  - **The apart frames** have her hand placed exactly where the table says (miss 0.0 mm) and parallel to his. The tools find the skins more than 4 mm apart once she has turned about 60 degrees or more on his palm (S3.2 from 1268, chorus1 from 1546). The stand-in turns the entry whole about the hold agent's axis without re-seating it, and the entry's contact is where its fingers lie. The hold agent's swivel chain, seated at each angle, is what replaces it.
+  - **The hand-off** (the old one, into 3f's palms, then to the entry over counts 2.6 to 3.1): S3.2 past 2 mm 1229 to 1233 (8.8), apart 1224 to 1228; verse1 991 to 994 (7.5), apart 985 to 989; chorus1 apart 1503 to 1506. Reported, not fixed.
+  - **The re-forms after the tuck** (`bk49x`): S3.2 1291 to 1316: never sandwiched, never over, a way out on every frame; 1315 past 2 mm (3.2, her palm on his middle finger as the settle comes in); not touching to 1311 and at 1313 to 1314 (H4F: to 1310 and at 1312 to 1313); verse1 1052 to 1077: nothing failing, but not touching through to the window's end (H4F: sandwiched and 2 mm past at 1054, then not touching).
+- **Kinks and wings** in the three windows against H4F (`out/kinks_tuck_H4I.txt`, `out/wing_tuck_H4I.txt`): 51 kink lines (`kinks.py` against H4F's same windows), up to 7.4 cm a frame (verse1 follow6's right elbow at 1001). They are the tucks' followers' elbows (follow3 at 1240 to 1255 up to 6.3, follow6 at 1518 to 1519 up to 5.8) and, in verse1, the leads' left elbows through the earlier tip (lead0, lead3 and lead6 at 1001 to 1070, up to 4.4: the tip in half a count). Wings: chorus1 12 to 12, rotation1 7 to 6, verse1 24 to 25.
+- **The forearm file:** `out/forearm_tucks_H4I.json`, sent at about 21:52. New per row: `normals` (his palm's normal, hers and the contact's in world, his palm's and the contact's angle from up, her forearm against the contact's normal) and `his_wrist_deg`. The coordinator's hold agent is to build the swivel as a chain keyed by turn angle, 0 to 420, for the rig to play by her forearm's own turn.
+- **Pictures:**
+  - `strip_before_tuck_{S32,v1,c1}.jpg` (H3L, counts 1.4 to 5.6);
+  - `strip_H4F_tuck_{S32,v1,c1}.jpg` (H4F);
+  - `strip_tip_tuck_{S32,v1,c1}.jpg` (H4I, counts 2.5 to 5.6).
+  - All 4x, side over above, every 3rd frame, labelled with the count and phase, her wrist and degrees past, the contact and the tools' verdicts.
+  - Folders: `before_tuck_*`, `after_tuck_*` (H4F), `tip_tuck_*` (H4I).
+- **What the S3.2 strip shows (H4I):**
+  - the upright palms like a high five to 1242;
+  - his hand tipped over, palm down, by 1248, hers flat under it, her forearm coming up at a slant;
+  - her hand turning on his palm from about 1263;
+  - from 1269 the gap between the palms shows in the side view (the apart frames above).
+
+**The gate by pair, H4F** (`g3h_brief.py H4F bk47`; frames past 2 mm exclude her palm on his index, which is listed apart; "apart" is frames not touching while the table holds at 0.5 or more):
+
+- **chorus1:**
+  - lead2/follow3 main (1404 to 1555) and other (1435 to 1555), that is S4.2: as H3J. Never sandwiched, never over, always a way out. Her palm on his index past 2 mm at 1485 to 1486 and 1512 to 1513 (main) and 1436 to 1437, 1486 and 1512 (other); the other pair apart 1439 to 1446.
+  - lead5/follow6 main: sandwiched 1494 to 1497 (the hand-off, as H3L), 1513 to 1514 and 1529 (the palms); past 2 mm 1495 and 1528 to 1536, deepest 18.0 at 1495; her palm on his index 13 frames, 1461 to 1497; apart 1498 to 1512.
+- **rotation1, lead2/follow3:**
+  - main: sandwiched 1217 to 1219 (the hand-off), 1235 to 1236 and 1251 (the palms entry); no way out 1183; past 2 mm 16 frames (1229 to 1258, deepest 14.0 at 1258); her palm on his index 1204 to 1219; apart 1188 to 1202, 1220 to 1228, 1259 to 1284, 1295 to 1310 and 1312 to 1313.
+  - other: over and no way out at 1182; 18.5 mm at 1266.
+- **verse1:**
+  - lead3/follow3 main: sandwiched 973 to 980 (the hand-off, as H3L), 1013 to 1014, 1051 and 1054; over 974 to 976; past 2 mm on 32 frames (923 to 924, the hand-off 969 to 980, the palms 991 to 1002, the pivot 1011 to 1025, 1051, 1054; deepest 22.4 at 979, in the hand-off); apart 918 to 922, 981 to 989 and 1027 to 1045.
+  - other: sandwiched 1028; over 958; no way out 946 and 958; past 2 mm 958 and 1027 to 1028 (15.6 at 1027, as H3L).
+- **verse3:**
+  - lead1/follow3 main: no way out on 69 frames (4011, 4085 to 4165); past 2 mm 4011 and 4164 (19.7); her palm on his index 46 frames (4026 to 4031, 4085 to 4106, 4129 to 4142, 4185 to 4188); apart 4012 to 4024, 4075 to 4078 and 4172 to 4184.
+  - lead1/follow3 other: apart 4217 to 4242.
+  - lead6/follow1 main: sandwiched 4228; no way out 4228 to 4244 (12 frames); past 2 mm 4223 and 4240 (3.0 at 4223).
+  - lead6/follow1 right to right: sandwiched 4165 to 4170; past 2 mm 4164 to 4173 (9.1 at 4169).
+
+**Job 1, her forearm in his hand's frame** (`out/forearm_tucks_H3P.json`; `exportfa.py`, run in Blender on the windows' captured poses):
+- Sent to the coordinator at about 20:05. Taken from the dance after the table, as H3P carries it (rx/H3Lr, rx/H3Lw (H3L is H3P to 0.0 cm), rx/H3Pc).
+- The tucks covered:
+  - lead2/follow3, S3.2's tuck at 60: 1196 to 1300 (counts 0.91 to 6.14);
+  - lead3/follow3, verse1's tuck at 48: 956 to 1062 (counts 0.85 to 6.17);
+  - lead5/follow6, chorus1's tuck at 74: 1476 to 1555 (counts 0.99 to 4.95; the chorus1 window ends at 1555, before the parting).
+- Per frame:
+  - the count;
+  - her forearm's axis, its x axis and its 3x3 in his left hand bone's frame (rig_table's frame);
+  - the rig's forearm twist reading;
+  - her wrist joint and elbow in that frame;
+  - her hand's 4x4 as placed;
+  - the rig's wrist angles (equal to the table's own her_wrist at 1210, 1240 and 1260);
+  - the table's weight, palms weight and hold;
+  - her wrist's limits (base flexion 25, extension 25, ulnar 15, radial 10; in a tuck's palms flexion 40, extension 65, ulnar 25, radial 20, blended by the palms weight).
+- Later files add per row:
+  - the arm solve's diagnostic (`table.arm_diag`: the elbow swing's best and played degrees, its wrist cost, the forearm turn's best and played, the final cost, the best cost over the elbow's whole circle and where, the capsule overlap);
+  - her shoulder (her upper arm's rotation from rest, its elevation from her chest's down line, its line in her chest's frame);
+  - from H4I, the normals (below) and his wrist.
+
+**Job 2, verse3 4162 to 4164: his palm's heel and wrist in the keep-off** (config `form.clear.keep_heel`, `below_w` 0.5):
+- **What changed:** the keep-off also sees his Hand bone from his wrist joint to each finger's base and to his thumb's base, and his thumb's base bone, kept off 1.2 cm more than his fingers.
+- **Result (H4F):**
+  - 4162 and 4163 are clear of his hand (4.7 and 7.4 mm apart, were 19.5 and 19.6 mm in);
+  - 4164 is still 19.7 mm in, her little fingertip in his palm's heel.
+  - The keep-off pushes her target off, but at 4164 the table holds at 0.07 and the dance's own hands close faster than her hand's rate (0.35 m/s) lets the push follow.
+- **The held-hold case:** in a held hold the heel's extra did harm (H3Q): at S3.2 1310 to 1316 it pushed her palm along onto his middle finger, 2.2 to 2.9 mm (H3L 0.0 to 2.0). So the final keeps the heel only while the table holds under 0.5.
+
+**Job 3, the dance's own contacts** (`own_apart`, run after the table every frame): her hand is kept off his wherever the table holds the pair under 0.5 or not at all.
+- **Which pairs:** every side pairing of a couple holding hands, linked or not, within 30 cm.
+- **The distance:** her palm's point, knuckles and finger joints are kept 1.7 cm from his finger bones and 2.7 cm from his palm's heel, bone line to point, so it acts only where the skins meet.
+- **The push:** along the line between the nearest points, eased in and out at 0.3 m/s, her arm to the dance's own elbow. Where her hand is held by his other hand, his free hand moves instead. Not in a whip.
+- **The trials:**
+  - The first version (H3Q, H3T) pushed in full at once with the elbow swing scan. It made 66 (H3Q) and 99 (H3T) new kinks across the class's followers, and follow2's right arm moved 12.3 cm at rotation1 1240.
+  - Eased in and out with the dance's own elbow (H3X), it made 13 new kinks.
+  - H4F's 32 new kinks (below) are those plus the tucks' arm solve.
+  - H4F also lists every couple the table has held at all (`table_pairs`). That changed nothing: H4F is H4E to 0.0 cm in every window. Verse3 4085 to 4165 is lead1/follow3's whip (the table eases off for it at 4078 to 4088 and back from 4165), and own_apart stays out of whips by design.
+- **Result (H4F against H3L), frame by frame:**
+  - **verse1 946** (lead3's right with follow3's left): over gone; still no way out.
+  - **verse1 958:** still over and no way out (the table holds that pair at 0.32 there, so the keep-apart runs). His index rests on the back of her hand: touching, not through, so a 1.7 cm keep-off doesn't see it. 2.2 cm did (H3Q), with the kinks above.
+  - **verse1 1028:** still sandwiched.
+  - **rotation1 1182** (lead2's right with follow3's left): still over and no way out; nothing past 2 mm now (H3L 1182 was).
+  - **verse3 4129 to 4142 and the way out at 4085 to 4165** (lead1/follow3): unchanged; they are inside the whip at 203, in the whip's own grip (the grip rig's cup). Giving that grip a hold that has a way out is the grip rig's job, not the table's.
+  - **verse3 4230** (lead6/follow1): over gone; past 2 mm at 4223 and 4240, 3.0 mm at most (H3L 4223, 4228 and 4230, 6.5 at 4228); a sandwich at 4228 is new; no way out on 12 frames (H3L 15).
+  - **verse3 4164 to 4171** (lead6's right with follow1's right, job 7): sandwiched 4165 to 4170 (H3L 4164 to 4171); still past 2 mm 4164 to 4173, 9.1 at 4169 (H3L 8.7 at 4168).
+- **Nobody grabbing:** in no case does the keep-apart close a hand. It only moves hers (or his free one) off.
+
+**Job 4, the hover: not met.** In H4F, frames apart while the table holds at 0.5 or more:
+- S3.2: 1295 to 1310 and 1312 to 1313 (H3L 1300 to 1309);
+- verse3: 4172 to 4184 (as H3L);
+- chorus1's mirrored pair: 1439 to 1446 (as H3L).
+
+I tried a nearer forming as settings (the clearing lift 2 cm (was 5), the forming lift 3 cm (was 6), the keep-off 2.2 cm (was 2.6); H3R, H3T):
+- It settles S3.2 by 1309 and shortens verse3 to 4172 to 4177 and chorus1 to 1439 to 1441.
+- But it brings the through-ness back: verse1's forming 12 to 19 mm into his index at 911 to 916 and over at 915 to 917; S3.2 sandwiched and over at 1296 to 1297 and over at 1304 to 1305; chorus1's mirrored pair 16.6 mm at 1436 and over at 1437 to 1438; verse3 19.9 mm at 4165 (H3T, `bk37`).
+- It also moved S4.2 (lead2 0.14 cm at 1455, follow3 0.76 cm at 1458). Not taken.
+- With the keep-off fading over the whole settle (`keep_fade_w` 1.0, H3U), S3.2's settle stuck at 0.30 to the window's end. Not taken; that gate was stopped.
+
+It still needs a real forming path (keys, as for the slide-under) along his fingers at touching distance.
+
+**Job 5, verse1 923 to 924:** not fixed (2.3 and 5.4 mm, as H3L). Only the nearer forming (H3T) cut it, to 1.3 and 1.8 mm, and that wasn't taken (job 4).
+
+**Job 6, S4.2's wrists: no better.**
+- **The trial** (H3R, `chains._twist`): the arm solve may also turn the forearm about its own line, up to 60 degrees at 120 a second, wherever a chain pair's wrist is past its limits, his arm and hers, with the elbow's swing scan (75 degrees) as before. Result: her wrist (main) 18.9 degrees past at most (H3L 18.1), hers (other) 26.9 (26.4), his (other) 15.7 (15.5).
+- **Why:**
+  - A turn about the forearm's own line only shares the wrist's bend out between flexion and deviation.
+  - Then the table moves the wrist's roll back into the forearm (`hold_table.twist` 1.0), which puts the turn back.
+  - The overshoot is mostly flexion (up to 43.8 degrees at 1524).
+- **What it would take:** straightening it with the hand fixed needs the forearm's line itself to change, so her elbow or her shoulder, and the elbow is already at its best within 75 degrees.
+- **Pictures:**
+  - before: `strip_before_S42wrists.jpg` (H3L);
+  - the trial: `strip_twist_S42wrists.jpg` (H3R), 4x, every 2nd frame 1478 to 1530, both pairs, labelled with all four wrists' readings and degrees past.
+  - H4F's and H4I's S4.2 is H3L's to 0.0 cm, so its "after" is the before.
+
+**Job 7, the right-to-right pair kind:** the code is in (`table_hold` pair "rr", rig_table6's `right_to_right` entry; config `right_to_right`). It doesn't play.
+- A debug solve of verse3 (`rx/dbgL6v`, env LINKDBG) lists only his left with her right from 4150 to 4189, at weight 1.0, and the table holds that pair at full weight 4011 to 4219. Her right hand is in his left's hold all through 4164 to 4171, and his free right hand comes over it.
+- A right-to-right hold would take her hand out of the one it is in. I haven't made one.
+- The keep-apart doesn't reach it: his right fingers still close round hers on 6 frames, up to 9.1 mm deep. Whether the dance means a handshake there is a question for the dance or the human.
+
+**The unchanged-checks** (`gate3f_checks.py`, `kinks.py`, `wing_check.py`, `whip_arms.py`):
+- **H4F against H3L:**
+  - lean diff 0.00 (chorus1 with and without the lean);
+  - arms moved outside their hand windows: H3L's own (follow1 21.2 cm at 1249, follow6 15.0 at 4239, follow4 5.3 at 1528) plus 1.0 to 2.0 cm for lead4, lead6, follow2, follow3, follow4 and follow6 (the keep-apart);
+  - kinks: 32 new against H3L, 10 gone, up to 5.5 cm a frame. They are the keep-apart's (follow0, follow2, follow4: H3X alone made 13) and the tucks' arm solve (follow3 at 1014, 1027, 1047 to 1057, 1224, 1253, 1267; follow6 at 1502, 1544);
+  - wings: chorus1 11 to 12, rotation1 3 to 7, verse1 23 to 24, verse3 12 to 11;
+  - whip 203 the same.
+- **H4I (H4J) against H3L:** lean diff 0.00; arms moved outside their hand windows as H4F; kinks 73 new against H3L, 12 gone, up to 7.4 cm a frame. They are H4F's plus the tip's: the tucks' followers' elbows (follow3 in rotation1 and verse1, 12 each; follow6 in verse1 and chorus1, 8 each; follow0 8), the leads' left elbows in the tip (lead0 and lead3 4 each, lead2 3, lead6 2) and follow5 in verse3 (3). Wings: chorus1 11 to 12, rotation1 3 to 6, verse1 23 to 25, verse3 12 to 11. Whip 203 the same.
+
+**The full gate on H4I** (run as `cfg/H4J.json`, `bk51`, the whole of 3h's gate with the way out counted): all four spans, every captured couple, sandwich.py and contact.py on every frame (`g3h_brief.py H4J bk51`).
+
+| | H4J (= H4I) | H4F | H3L |
+|---|---|---|---|
+| joined pair-frames | 1,046 | 1,013 | 1,081 |
+| sandwiched | 26 | 32 | 23 |
+| over | 5 | 5 | 7 |
+| no way out | 86 | 86 | 90 |
+| past 2 mm (not her palm on his index) | 81 | 76 | 135 |
+| her palm on his index past 2 mm | 85 | 85 | 84 |
+| apart while the table holds at 0.5 or more | 174 | 196 | 181 |
+
+By span (H4J):
+- chorus1: 344 joined pair-frames; sandwiched 6, over 0, no way out 1, past 2 mm 10, her palm on his index 21, apart 22.
+- rotation1: 67; sandwiched 4, over 1, no way out 2, past 2 mm 23, her palm on his index 16, apart 68.
+- verse1: 119; sandwiched 9, over 4, no way out 2, past 2 mm 34, her palm on his index 2, apart 28.
+- verse3: 516; sandwiched 7, over 0, no way out 81, past 2 mm 14, her palm on his index 46, apart 56.
+
+By pair, H4J differs from H4F only in the three tuck couples (every other pair's line is the same):
+- **lead5/follow6** (chorus1, 1460 to 1545):
+  - sandwiched 1494 to 1497 (the hand-off, as H3L) and 1513 to 1514 (the palms);
+  - past 2 mm 1495, 1513 to 1514, 1525 and 1540 to 1545 (deepest 18.0 at 1495, the hand-off);
+  - her palm on his index 13 frames, 1461 to 1497 (as H3L);
+  - apart 1498 to 1511.
+- **lead2/follow3 main** (rotation1, 1183 to 1316):
+  - sandwiched 1217 to 1219 (the hand-off, as H3L) and 1262 (the pivot);
+  - no way out at 1183 (as H3L);
+  - past 2 mm on 22 frames: 1229 to 1237, 1249, 1251, 1255, 1257 to 1262, 1265 to 1267 and 1315 (deepest 10.8 at 1267);
+  - her palm on his index 1204 to 1219 (as H3L);
+  - apart 1188 to 1202, 1220 to 1228, 1268 to 1284, 1295 to 1296 and 1298 to 1311.
+  - H3L: sandwiched 1217 to 1219; past 2 mm 47 frames, deepest 22.0; apart 1188 to 1202, 1220 to 1228, 1295 to 1297 and 1300 to 1309.
+- **lead3/follow3 main** (verse1, 916 to 1050):
+  - sandwiched 973 to 980 (the hand-off, as H3L) and 1048 (the parting);
+  - over 974 to 976 (as H3L);
+  - past 2 mm on 31 frames: 923 to 924, the hand-off 969 to 980, the palms 991 to 1002, the pivot 1025 to 1035, and 1046 to 1048 (deepest 22.4 at 979, the hand-off);
+  - apart 918 to 922, 981 to 990 and 1036 to 1045.
+  - H3L: past 2 mm 50 frames.
+
+So the hover in the final is S3.2 1295 to 1296 and 1298 to 1311, verse3 4172 to 4184, and chorus1's mirrored pair 1439 to 1446 (job 4, not met). The tuck pairs' failures that remain are in the old hand-off (which the hold agent's replaces), the palms' first frames as the entry comes in, and the stand-in swivel (S3.2 1262, the depth in the pivot, and the apart frames from about 60 degrees of turn).
+
+**S4.2:** H4F's chorus1 window (and H4I's, H4J's) is H3L's to 0.0 cm for lead2 and follow3 over 1455 to 1535, so S4.2 passes exactly as in H3J and its clips are not re-rendered. The chain pair's wrists are as in H3L (job 6).
+
+**Pictures** (`renders/m5/hold_stage3i/`, plain-lit, 4x, side over above):
+- **Before** (H3L): `strip_before_{S42wrists,S32reform,v3form,c1mirrored,v1form,v1own,v3own,v3rr,tuck_S32,tuck_v1,tuck_c1}.jpg`.
+- **After:**
+  - H4F (outside the tucks): `strip_after_{S32reform,v3form,c1mirrored,v1form,v1own,v3own,v3rr}.jpg`;
+  - H4I (the tucks and S3.2's re-form): `strip_tip_tuck_{S32,v1,c1}.jpg` and `strip_tip_S32reform.jpg`;
+  - `strip_H4F_tuck_*.jpg` (job A's H4F tucks);
+  - `strip_twist_S42wrists.jpg` (job 6's trial).
+- **Folders:** `before_*`, `after_*` (H4F), `tip_*` (H4I), `twist_S42wrists` (H3R). `old_H3Y_armsolve_3f/` holds H3Y's two finished tuck folders and an empty one, moved aside.
+
+**Trials** (configs in `cfg/`, windows in `rx/`):
+- **H3Q:** keep_heel plus the first keep-apart; gate `bk35`.
+- **H3R:** with the forearm turn for chains, right_to_right and the nearer forming. Its gate was stopped by PID: 337542, its xargs 475505 and its contact processes.
+- **H3S:** H3R without the nearer forming; windows only.
+- **H3T:** H3R without the turn, keep-apart on all sides; gate `bk37`.
+- **H3U:** H3S the same way. Its gate was stopped by PID (470513 and Blenders 495124, 495127, 495218, 495221).
+- **H3V:** keep-apart v2 with the nearer forming. Gate stopped by PID (497652 and children).
+- **H3W:** keep-apart v2 without it. Gate stopped by PID (506174, 506717, then the four window solves 506184, 506187, 506294, 506297, 506405, 506408, 506594, 506597).
+- **H3X:** keep_heel only below 0.5; gate `bk41`, complete.
+- **H3Y:** her arm solved on 3f's palms. Gate stopped by PID (513080 and children), and its pictures (536454 and children).
+- **H3Z:** the entry from the hand-off's start, turned by the counts. Gate stopped by PID (549298 and children; `bk43` holds 13 partial files).
+- **H4A:** turned by her forearm to 180. Gate stopped (559518 and children).
+- **H4B:** to 360; window solves stopped (575722, 577509 and their timeouts).
+- **H4C:** the old hand-off, then the entry, by her forearm. Gate stopped (582793 and children) and its windows (582806, 585863, 587619 and their timeouts).
+- **H4D:** H4C with the diagnostic; windows stopped (587379 and children).
+- **H4E:** the old hand-off, then the entry, by the counts. Gate stopped after its windows (589100, and window 598815 and its timeout).
+- **H4F:** H4E plus table_pairs; gate `bk47`, complete.
+- **H4G:** her arm kept off bodies; windows r, w, c; gate stopped after them (608951; windows 626474 and 627973, and their timeouts 626471 and 627966).
+- **H4H, H4I:** the tip; tuck windows and tuck-only gates `bk50`, `bk49`; `bk49x` for H4I's re-forms.
+- **H4J:** H4I's full gate, `bk51`.
+- All stops were by PID.
+
+**Slips:**
+- The first H4F brief was read while contact.py's last files were still being written (at about 21:43; they finished 21:45). Its depth and palm numbers for verse1 and verse3 were too low (past 2 mm 31, not 76). I re-ran it and every number above is from the finished gate.
+- My picture scripts lost their execute bit when I rewrote them atomically. The first after-run failed at once (logs moved to `logs/old_pics3i*_after_noexec.log`) and ran again.
+- The extra re-form bake's verse1 piece was tested before it was written. Its empty results were moved to `bk49x/old_early_*` and the tests re-run.
+- A queued export once waited on a window's first file (joints.npz) instead of its last (table_hold.json). I stopped the waiting shell (759737) before it launched and re-queued it.
+- The forearm file sent at about 21:00 (H3Y) was before the coordinator's change to the table's entry, so it describes 3f's palms.
+
+**Debug prints:** KEEPDBG (from 3h), LINKDBG and HTDBG print only when their environment variables are set. ARM_DIAG_FULL adds the whole-circle diagnostic to `arm_diag`. By construction it doesn't change what's played: the scan ends by placing the chosen elbow again. That is not checked by a solve: H4D, meant to check it, was stopped. H4E, H4F, H4I and H4J all ran with it.
+
+**Housekeeping:**
+- The stray `/tmp/claude-1000/scratchpad_placeholder.txt` is in the session scratchpad folder; nothing was deleted.
+- The manifest was run at the end with no time limit (`mf2.py`, `logs/mf2_3i.log`): rc 0, 105,677 files, finished 21:57, with 1,632 entries under renders/m5/hold_stage3i/ and nothing there newer than it; no other manifest run was going when it started.
+
+**Code** (all in `fz2/blender/dance.py` unless named):
+- `_ht_palms_entry`;
+- the palms block's `entry`, `entry_file`, `entry_in` and `entry_max_deg`;
+- `arm_solve` (`counts`, `twist`, `swivel_dps`, `swivel_max_deg`, `avoid`, `lim`);
+- `_arm_back`'s `lim_override`, `avoid`, `sw_max_steps` and twist search;
+- `_seg_dist`, `_ARM_DIAG`, `_AVOID_PEN`;
+- `own_apart` (`m`, `heel_extra_m`, `rate_mps`, `rate_both`, `swivel`, `all_sides`, `near_m`, `table_below`, `table_pairs`);
+- `form.clear.keep_heel` (`extra_m`, `below_w`) and `keep_fade_w`;
+- `right_to_right`.
+- Scripts: `exportfa.py`, `tuckwrists.py`, `tuckrep.py`, `tuckstrip.py`, `armclear.py`, `tipmeasure.py`, `wriststrip.py`, `g3i_tuckgate.sh`, `pics3i.sh`, `pics3i2.sh`, `shotcam.py` (HANDS=rr).
+
+**Commands:**
+- **Gates:**
+  - `./g3g_gate.sh H4F bk47`, `ARM_DIAG_FULL=1 ./g3g_gate.sh H4J bk51`;
+  - `./g3i_tuckgate.sh H4I bk49 H4F`, `./g3i_tuckgate.sh H4H bk50 H4F`;
+  - `.venv/bin/python -B scratch/m3_dance/r42/g3h_brief.py H4F bk47`.
+- **Exports:** `BL=$D/fz2/blender GRIP_JSON=$D/cfg/H4I.json blender -b --factory-startup -t 4 --python $D/exportfa.py -- $D/out/forearm_tucks_H4I.json H4I $D/rx/H4Ir/cap.pkl rotation1 lead2,follow3 60 1196:1300 $D/rx/H4Ir/table_hold.json $D/rx/H4Iw/cap.pkl verse1 lead3,follow3 48 956:1062 $D/rx/H4Iw/table_hold.json $D/rx/H4Ic/cap.pkl chorus1 lead5,follow6 74 1476:1555 $D/rx/H4Ic/table_hold.json` (the same for H3P, H3Y, H4F, H4G).
+- **Reports:** `tuckrep.py H4Ir bk49 "lead2/follow3 tuck at 60 (rotation1)" 2.3 5.6`; `armclear.py H3Lr H4Ir lead2 follow3 1206 1290`; `tipmeasure.py H4Fr lead2 follow3 "lead2/follow3 tuck at 60 (rotation1)" 2.5 5.6 4`.
+- **Pictures:** `./pics3i2.sh H4I tip`; `./pics3i.sh H4F after nos42`.
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the

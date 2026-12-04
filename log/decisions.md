@@ -3433,3 +3433,26 @@ Decisions 162, 166, 168.
 - **The pivots are not played until they are re-posed within her wrist's reach** (stage 3i's forearm file; decisions 168). Played as built, they bend her wrist 129 to 152 degrees and sandwich.
 - **The right-to-right entry** needs a new pair kind in the table's code.
 - **Nothing installed.**
+
+## 170. 2026-12-03 — Rig round 42, stage 3i: in the tucks her arm follows her hand, and the hands tip over above her head before she turns; the turn becomes a swivel by her own turn; H4I is the next base (agent, from production log 147; for M5)
+
+Decisions 147, 150, 163, 168, 169; human interventions 48 and 49.
+- **Her arm follows her hand.** From count 1.4 to 5.6 of each upright tuck, her elbow and forearm are solved to her hand, within 75 and 90 degrees of the dance's own and at up to 240 and 360 degrees a second, with her arm kept off bodies. Before this, the rig kept her forearm as the dance had it and her wrist absorbed the difference.
+- **The palms are the hold agent's per-couple entry** (rig_table8's tuck_palms), not stage 3f's construction. Decisions 150's test at counts 3.4 to 3.8 passes on every frame of all three tucks.
+- **The tip-over comes earlier,** at counts 3.0 to 3.5 instead of 3.4 to 4.7. The human's description is upright in the lead, tipping over as the hands go above her head. His palm faces down through her turn, with the entry held in his hand's frame through the tip.
+- **The turn is a swivel by her own turn.**
+  - Her hand turns on his palm about the contact's normal by as much as her forearm turns: about 270 degrees by count 5, 330 to 420 by 5.5 to 6.
+  - The 180-degree turned-round end (decisions 165, 167) is no longer the target.
+  - The hold agent builds the swivel as a chain keyed by turn angle, every 15 degrees, with the range of forearm slants that keep her wrist in reach. The rig plays it by her forearm's turn. Until then the rig's rigid stand-in plays, and loses touch from about 60 degrees.
+- **H4I is the base for the next stage,** not installed. It has to lose, before anything is installed:
+  - 73 new elbow and wrist snaps across the class, up to 7.4 cm a frame a frame;
+  - her upper arm into her head (up to 4.6 cm);
+  - the new sandwiches at chorus1 1513 to 1514, verse1 1048 and verse3 4228.
+  - The other couples' upright tucks, moved by up to 52 cm, get checked too.
+- **Still open from earlier stages:**
+  - the hover;
+  - verse1 923 to 924;
+  - verse3 4164;
+  - the dance's own contacts at verse1 958 and 1028 and rotation1 1182;
+  - the right-to-right pair (no link in the dance there: kept apart);
+  - S4.2's wrists.
