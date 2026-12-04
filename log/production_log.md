@@ -33377,3 +33377,237 @@ These carry into round 16; the queue is in m15/queue15.txt.
 - **Taken** (decisions 184, rig_table15):
   - the eight hand-offs above;
   - lead6/follow6's smooth swivel, under the finger cap.
+
+## 162. 2026-12-04 — M3/M5: the hold's round 16: her arm solved from her shoulder; steered elbows keep her wrist in reach through the hand-offs; landings a frame later; swivels turned into reach past their lift; paused by the human (built by a subagent, reviewed by the agent; decisions 184, 185)
+
+### Round 16: her arm from her shoulder (decisions 184), the seated hand-offs, the roll builds (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m16/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`; the rig's
+files were only read. Nothing was committed.
+
+**Outputs.**
+- The table: `scratch/m3_dance/grip2/rig_table16.json`, with "_doc_round16" at the top. rig_table15 is untouched.
+- The archive: `archive/m3_grip2_round16/`, moved by exact names.
+
+**Machine.** The rig ran its gate on QZ, so there was one scheduler (`m16/sched16.py`) with at most 8 workers. No worker started while
+the 1-minute load was over 30. Threads were capped at 2.
+
+**His rise.** It came from the rig's newest windows: QHt28, QEt22, QEt179, QEt171, QEt185, QZc (74) and QEe (192). In every one, his
+hand rises 15 degrees by frame 14-16 of the hand-off, as before, so the timing u stays (lift-off 0.536, landing 0.786).
+
+#### 1. Her arm from her shoulder (decisions 184; m16/reach16.py, m16/reachread16.py)
+
+The rig's reach file, out/reach_QZ.json, gives every frame of each tuck that plays a swivel, from the hand-off's start to the release's
+end. Each frame has her shoulder, elbow and wrist in his left hand bone's frame, her arm's lengths, her turn or the hand-off's u, and
+her wrist as played.
+
+**The solve.** At each frame, the chain's pose there is taken as the rig plays it: the hand-off's at u, or the swivel's at her turn,
+slerped between keys. Her arm is then two links from the shoulder, with the elbow anywhere on its swivel circle (every 2-5 degrees).
+- The forearm's roll is left free to turn her palm the wanted way (wrist14.reading's roll), with the frame set from the elbow's hinge.
+- Her wrist is read against the palms' limits (40 flexion, 65 extension, 20 radial, 25 ulnar) and against the gate's (25/25/10/15).
+- Check: with the rig's own elbow and wrist, my reading reproduces the rig's played flexion and deviation. At 1221 the rig has
+  +48.5/+67.9 and mine on its elbow is +47.3/+71.4.
+
+**The elbow path** is chosen over all frames together, in the world, with his hand placed from the rig's QZ joints (m16/kpoff16.py gives
+his hand bone in his keypoint frame).
+- **dp:** a Viterbi path; the cost is past the palms' limits, then the gate's, then distance from the rig's elbow, plus each step squared.
+- **dp2:** a Viterbi over pairs of frames, with the elbow's second difference as the cost (steep over 2.5 cm). The palms' limits are a
+  wall, and the gate is weighed in lightly.
+
+**Hand-offs 60 and 84.** The chains stay; the rig steers her elbow toward my path through its arm_solve.elbow_path.
+- Her wrist is inside the palms' limits at every frame of both.
+- The lift-off's radial 64-68 came from the rig's elbow, not the chain. My elbow at lift-off is 12-19 cm from the rig's.
+- **@84:** elbow second difference at most 2.08 cm; gate at most 25.8 past (the landing's extension).
+- **@60:** at most 3.1 cm at 1226. The palms entry's orientation puts her wrist on the 25-degree ulnar limit there, which pins the
+  elbow. The coordinator accepted it.
+- The files are m16/arm_paths/elbow_paths16.json (keyed couple@beat), with per-tuck copies alongside.
+
+**Swivels.** Where reach runs out, read on the taken chains:
+
+| couple @ tuck | past the palms' limits before 195 | after 195 |
+|---|---|---|
+| lead2/follow3 @60 | 179 deg, up to 7.5 | the parting and release |
+| lead2/follow3 @84 | 185 deg, 1.6 | the parting and release |
+| lead3/follow5 @179 | 173 deg, up to 11.6 | the parting and release |
+| lead3/follow5 @209 | 179 deg, up to 7.2 | the parting and release |
+| lead5/follow0 @173 | 168 deg, up to 9.2 | the parting and release |
+| lead5/follow0 @179 | 180 deg, up to 12.8 | the parting and release |
+| lead5/follow0 @185 | 161 deg, up to 4.9 | the parting and release |
+| lead6/follow6 @22 | 183 deg, up to 9.0 | the parting and release |
+| lead6/follow6 @28 | 181 deg, up to 8.6 | the parting and release |
+| lead6/follow6 @48 | 178 deg, up to 11.4 | the parting and release |
+
+- At most 0.6 past at the palms entry itself (0 degrees) at some tucks.
+- Past 195 the wrist goes up to 32-76 past, in the parting and the release.
+- Travel in the world through the turn, steps of at least 3 degrees: her elbow about 5-6.5 mm a degree (median; 10-16 at the 90th
+  percentile), her wrist about 2.4-3.2 (median).
+
+**Swivel (a): turned into reach past 195 (m16/swarm16.py).**
+- Past 195 her hand has lifted and nothing holds its turn. Each key's hand is turned the least amount about her palm's middle, in her
+  flexion and deviation senses (2.5-degree grid to 45). The turn must put her wrist inside the palms' limits from every tuck's shoulder
+  where the chain plays, preferring the gate's.
+- The turns ramp in from 0 at 195, at most 1.5 degrees a degree.
+- Her hand moves off his palm by the upper envelope of what each key needs, at most 1 mm a degree, so nothing touches.
+- On lead2/follow3 @60, 204-315 degrees are inside the palms' limits (gate 1-6 past).
+- The release frames are the rig's: it is testing a wrist-neutral release.
+
+#### 2. Hand-offs from QZ's start holds (m16/build16.py, measured by m16/handofffix16.py)
+
+QZ's start holds (out/tuck_start_holds_QZ.json) are M at 22, 28, 48, 92, 93, 126, 137, 171, 179 (lead3/follow5) and 209, and I formed at
+173, 179 (lead5/follow0), 185, 74 and 192. 60 is the unsettled I (Irow).
+
+Every chain below is built on round 15's world path with even fingers, bridge, bridge2 and qegap=3. M starts are seated (seat=1.0 k1=10);
+roll=12 is used where the coordinator asked. His rise comes from the newest windows: QHt28, QEt22, QEt179, QEt171, QEt185, QZc and QEe.
+
+| chain | from | contact | deepest | apart | stand-off | his / her fingertips | world turn / forearm | kinks over 3 cm |
+|---|---|---|---|---|---|---|---|---|
+| lead6/follow6 b28 (seated) | M | PASS, 87 + 201 | 1.79 mm | 6.9 | 12.9 | 1.22 / 1.06 | 26.6 / 15.3 | none |
+| lead6/follow6 (22, 48; seated) | M | PASS, 87 + 201 | 1.79 | 6.9 | 12.8 | 1.22 / 1.06 | 26.8 / 16.4 | none |
+| lead5/follow6 (74; roll) | I | PASS, 79 + 201 | 2.84 | 7.0 | 12.8 | 1.19 / 0.90 | 27.0 / 15.8 | 1499-1505, max 4.22 |
+| lead5/follow0 (173, 179; roll) | I | PASS, 79 + 201 | 2.82 | 7.0 | 12.6 | 1.15 / 0.89 | 26.7 / 16.2 | 3489 (4.49) |
+| lead3/follow5 (179, 209; seated, roll) | M | PASS, 87 + 201 | 1.98 | 7.0 | 13.1 | 1.28 / 1.07 | 25.7 / 16.6 | none |
+| lead4/follow6 (Irow; roll) | Irow | FAIL: the start pose 11.7 mm into his hand | - | - | - | - | - | - |
+
+**lead4/follow6.** The Irow start was the wrong hold: QZ plays I formed at 192. It and b185 were rebuilt from I formed (m16/build_c).
+
+**The landing pin.** At several tucks the last turn key (u 0.75), which carries the palms entry's own orientation, is out of her
+shoulder's reach at that frame:
+
+| tuck | frame | past the palms' limits |
+|---|---|---|
+| 137 | 2767 | 25.5 |
+| 173 | 3488 | 9.5 |
+| 179 (lead3/follow5) | 3609 | 23.3 |
+| 209 | 4213 | 19.3 |
+| 74 | 1504 | 0.5 |
+| 126 | 2546 | at the ulnar limit |
+
+Her shoulder sweeps 9-11 cm a frame in his hand's frame around those frames. The fix being tried is to land a frame later: lift-off u
+0.571, last turn key 0.786, touch 0.821, still 7 frames apart. That is applied as beat chains b137, b126 and b173, and as single chains for
+lead5/follow6 and lead3/follow5.
+
+#### 3. Swivels within her reach (decisions 184, 185; m16/swarm16.py)
+
+**Decision 185's lift rule.** A swivel stays touching to 195 when, before 195, her wrist goes no more than 8 deg past the palms' limits.
+Otherwise it lifts where her wrist first passes them, never before 160. One chain per couple must meet this at every tuck it plays.
+The lifts this gives:
+
+| couple | lift from | why |
+|---|---|---|
+| lead2/follow3 | 195 | 60 and 84 are within 8 |
+| lead3/follow5 | 173 | 179 is 11.6 past from 173 |
+| lead5/follow0 | 168 | 173 is 9.2 past from 168; 179 is 12.8 past |
+| lead6/follow6 | 178 | 48 is 11.4 past from 178; 22 is 9.0 past |
+
+**Past the lift.** Each key's hand is turned the least amount about her palm's middle (her flexion's and deviation's senses, a 2.5 deg grid
+to 45). The turn must put her wrist inside the palms' limits from every tuck's shoulder where the chain plays, then the gate's if it can.
+The turn ramps in at most 1.5 deg per degree. Her hand moves off his palm along its normal by the upper envelope of each key's need (at
+most 1 mm a degree), so nothing touches. The contact measure (swivelfix16, hold= the lift) applies the parting rules past the lift.
+
+**The heel pivot (before the lift).** The turn's fixed point is fitted by least squares from her wrist's places (about 16 mm residual on
+lead2/follow3). It is moved toward her wrist in his palm's plane, every key is re-placed about it, and then seated again.
+- The geometric test on lead2/follow3 (contact not checked):
+
+  | heel | elbow mm/deg, median / p90 | wrist mm/deg, median | past the palms' limits to 195 |
+  |---|---|---|---|
+  | 0 cm | 6.9 / 12.9 | 3.5 | 7.5 |
+  | 2 cm | 6.4 / 12.0 | 3.2 | 0.6 |
+  | 4 cm | 5.8 / 10.7 | 2.9 | 0 |
+
+  Most of the elbow's travel is her forearm swinging round as her hand turns, so the heel trims it only 10-16%.
+- **Seats.** The first seat search took each key's best seat on its own, and the seats jumped from -8 to +8 mm between keys 7.5 deg
+  apart (the coordinator: a centimetre-a-frame jitter). The seat is now one smooth path through all keys: a Viterbi over pairs of keys,
+  with the change of slope (mm per degree) at each key as the cost, steep over 0.5 (× 19 deg a frame ≈ 1 cm). Each seat keeps nothing
+  past 1.7 mm by the quick measure and a stand-off of at most 6 mm.
+- At 2 cm, lead2/follow3 could not be seated at 165, 172.5 and 195 within ±8 mm: her palm slides up to 4 cm on his around 180. The
+  builds were redone at 1 cm with seats searched over ±12 mm.
+
+#### 4. Taken, forwarded and running at the hand-back
+
+The human paused the project after this step. My scheduler is stopped; the measures already running were left to finish on their own.
+
+**Forwarded or taken by the coordinator:**
+- **Elbow paths for 60 and 84** (m16/arm_paths/elbow_paths16.json, keyed couple@beat) went to the rig's arm_solve.elbow_path. 60's 3.1 cm
+  at 1226 is accepted: the palms' ulnar limit pins it there.
+- **lead2/follow3's reach swivel without the heel** (m16/swivel_m6084: 91 poses + 421 samples, 0 failing, deepest 2.81 mm) is the interim
+  chain for 60/84 and is in the coordinator's re-check.
+- **Being re-checked by the coordinator:** b28 from M, lead5/follow6 at 74, lead6/follow6 M at 22/48, and b126. The coordinator's
+  fingertip reads already pass for b28 and lead5/follow6.
+
+**rig_table16.json:**
+- chain_swivel_round16 for lead2/follow3 is m6084.
+- The passing hand-offs go in as chain_I_to_palms_round16 / _b<beat>_round16. Only those with the landing in her reach replace
+  chain_I_to_palms: lead6/follow6 M, lead5/follow6 at 74, b28 and b126.
+- lead5/follow0, lead3/follow5, lead4/follow6 and b185 pass contact, but their landing is out of her reach. They carry
+  "reach_pin_round16" and replace nothing.
+- elbow_paths_round16 holds 13 tucks.
+
+**Still running at the hand-back, and where each result lands:**
+- **lead2/follow3, smoothed (corners 0.69 / 0.61):** m16/swivel_ms6084w/ (parts 0-1 running; parts 2-3 and the merge are queued). It is
+  m6084's replacement.
+- **lead2/follow3 with the 1 cm heel:** m16/swivel_mh23t/ (parts 2-3 done, 0-1 running; the merge is queued).
+- **lead5/follow0:** m16/swivel_mh50t/.
+- **lead6/follow6:** m16/swivel_mh66t/. For it and lead5/follow0, parts 0-1 are running and parts 2-3 plus the merge are queued.
+- **lead3/follow5:** m16/swivel_mh35t/, not started.
+- **Later-landing hand-offs:** b137, b173 and lead3/follow5 are built in m16/build_d and their measures are queued (handoff_d). The b185
+  and lead4/follow6 later landings are not built (build_e).
+- The pending lines are the unstarted lines in m16/queue16.txt (those not in queue16.txt.started). Merge a swivel with:
+  `.venv/bin/python scratch/m3_dance/grip2/m16/swivelfix16.py <chain> <couple> faskin forearm=<ML> hold=<lift> mergeparts=4 out=<folder>`
+
+**Next round's first jobs:**
+1. Smooth the three reach swivels (lead5/follow0, lead6/follow6, lead3/follow5) the way s6084w was smoothed: lam 3, with past the lift
+   weighted 0.05, so the turn into reach is C1. Then re-measure.
+2. The later-landing hand-offs: b137, b173, lead3/follow5, b185 and lead4/follow6. lead3/follow5 @179 still reads 3.3-3.9 cm at
+   3605-3611, with the radial limit pinning 3604.
+3. Spread her crossing bends in the chain itself. Smoothing her finger angles alone breaks contact (round 15), and her fingertips read
+   2.5 cm a frame.
+4. lead3/follow3's swivel at 48, within reach under the new lift rule, once the rig adds its reach rows.
+5. The crowd.
+
+#### Slips
+
+- **lead4/follow6 and b185 started from the wrong hold.** They were first built from the rig's unsettled row (Irow), before QZ's start
+  holds arrived. QZ plays I formed at both, and the Irow start was 11.7 mm into his hand. Both were rebuilt from I formed.
+- **b185's first seated build was not touching.** Its unhook keys stood 0.2-3.4 mm off (a gap opening from u 0.1), so it was rebuilt
+  seated.
+- **The heel swivels were built twice before a seat held.**
+  - First, each key was seated on its own, and the seats jumped -8 to +8 mm between keys. That would show as jitter.
+  - Then the seat was smoothed, but at 2 cm the keys at 165-195 could not be seated within ±8 mm and went 12-18 mm deep.
+  - Their contact measures were stopped both times; the third build is at 1 cm with ±12 mm seats.
+- **The no-heel lead2/follow3 measure was stopped and restarted.** I stopped its last two parts to free slots for the heel version, then
+  requeued them as the fallback.
+- **The reach reads ran outside the scheduler.** reachread16, kpoff16 and the elbow batch each took under a minute or two, but at times
+  they put my process count above 8.
+- **Files written into round 15's folders.** None this round.
+- **Machine.** From 15:29 to 15:46 my queue was stalled under the load ceiling of 30 (the rig's gate). The coordinator then raised it
+  to 48.
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --no-slip` on every mesh the agent saved, plus my fingertip read; `scratch/m5_review/r16/`). Every hand-off reads 1.5 cm a frame or less for his fingertips and 1.3 for hers. All have 0 failing poses.
+
+  | chain | poses | deepest | apart | stand-off at most |
+  |---|---|---|---|---|
+  | b28 from M (`handoff_a`) | 288 | 1.79 mm | 6.6 frames | 13.0 mm |
+  | lead5/follow6 at 74 (`handoff_a`, superseded) | 280 | 2.84 | 6.7 | 12.8 |
+  | lead5/follow0 at 173 and 179 (`handoff_a`) | 280 | 2.82 | 6.7 | 12.6 |
+  | lead6/follow6 M at 22 and 48 (`handoff_a`) | 288 | 1.79 | 6.6 | 12.8 |
+  | lead5/follow6 at 74, later landing (`handoff_d`) | 280 | 2.84 | 6.7 | 13.1 |
+  | b126, later landing (`handoff_d`) | 280 | 2.42 | 6.7 | 12.6 |
+
+  - **The start holds:** each starts from the hold the rig plays (`out/tuck_start_holds_QZ.json`). The I version of b28, which I forwarded from the stale NB file, didn't. My slip.
+  - **m6084** (lead2/follow3's swivel turned into reach past 195): 487 poses, 0 failing, deepest 2.81 mm, stand-off to 195 at most 3.2 mm.
+    - **Its corners are large,** by my measure in his hand's frame: 2.88 mm a degree to 195, 3.90 at 270 where the turn into reach ramps in, and 2.73 past 300.
+    - The rig bakes it before it plays. s6084w, the smoothed one, was still measuring at the hand-back.
+- **The reach work is the round's result.**
+  - The rig's elbow, not the chains, bent her wrist at the lift-off.
+  - Steered to the agent's elbow paths in the rig (QX), her wrist is inside the palms' limits at 60, both couples at 48, 92, 171 and 179, and within 0 to 8 degrees at 22, 28, 84, 93 and 137, against up to 56 degrees before.
+  - By eye (S3.2_QP's 4x clip), her forearm rises with her hand into the high five, which reads more natural than her wrist bending at the end of a flat forearm.
+- **Landing a frame later** clears the reach pins at 74, 126 and 173 and reads clear for 137. It's the fix for every landing out of reach.
+- **The swivels can't all stay touching and in reach to 195 degrees.** Decisions 185 sets where each lifts.
+- **My mistake this round:** I blamed lead6/follow6's pivot snaps on the swivel keys' corners, from arithmetic alone. The rig's frames showed her joints identical with the smoothed chain at 510 to 515. The cause is her forearm's uneven turn, as the rig had said at first.
+- **Taken** (decisions 185, rig_table16):
+  - the hand-offs b28 from M, lead6/follow6 M at 22 and 48, lead5/follow6 at 74 (later landing) and b126 (later landing);
+  - lead5/follow0 at 173 and 179 as an interim;
+  - m6084 for 60 and 84 if the rig's bake is clean;
+  - the elbow paths for 13 tucks.

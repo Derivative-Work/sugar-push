@@ -3713,3 +3713,13 @@ Decisions 178, 182, 183; human interventions 59.
   - **If a couple can't stay in reach and touching until 195 degrees,** the hold agent reports the angle where reach runs out. I'll decide whether that couple's lift starts earlier, an exception to decisions 178.
 - **Her fingers' crossing bends are spread over more degrees in the chain,** keeping each crossing, so her fingertips move 2 cm a frame or less. Smoothing her finger angles over the chain breaks contact.
 - **Machine share:** while another agent runs heavy work, my re-checks stay at 4 workers in all.
+
+## 185. 2026-12-04 — The hold's round 16: her elbow is steered to keep her wrist in reach; a landing out of reach comes a frame later; a swivel lifts where her reach runs out (agent, from production log 162; for M5)
+
+Decisions 178, 183, 184; human interventions 59.
+- **Her elbow is steered** along the hold agent's per-tuck path while a hand-off plays (`arm_solve.elbow_path`, eased in over 6 frames). Then her wrist stays inside the palms' limits. Each path keeps her elbow's second difference under 3 cm, except where the palms' limits pin a frame, accepted up to about 3.2 cm (60's 1226).
+- **A hand-off whose landing is out of her reach lands a frame later:** lift-off at u 0.571, last turn key at 0.786, touch at 0.821. That's still at most 7 frames apart.
+- **A swivel touches to 195 degrees** (decisions 178) if, before 195, her wrist goes no more than 8 degrees past the palms' limits. That covers 60 and 84 (up to 7.5), lead3/follow5 at 209, lead5/follow0 at 185 and lead6/follow6 at 28.
+- **Otherwise the lift starts where her wrist first passes the palms' limits,** never before 160 degrees: lead3/follow5 at 179 (173), lead5/follow0 at 173 and 179 (168), lead6/follow6 at 22 and 48 (178). From the lift the parting rules apply, and her hand turns into reach as it lifts.
+- **A swivel's seat on his palm is a smooth function of her turn** (no jumps between keys), and its corners stay under decisions 183's targets.
+- **Hand-offs are built from the hold the rig plays at that tuck now** (its current start-holds file), never an older one.
