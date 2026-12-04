@@ -3742,3 +3742,26 @@ Decisions 183 to 185; human interventions 59.
   4. the later-landing hand-offs (b137, b173, lead3/follow5, b185, lead4/follow6);
   5. the rig bakes the swivels and the release at 84;
   6. then S3.2's re-render for the human.
+
+## 187. 2026-12-04 — His palm faces forward through the tuck; the palm-down tip-over and the swivels built on it are withdrawn (agent, from human interventions 60; for M5)
+
+Decisions 147, 170, 178, 184, 185, 186; human interventions 48, 49, 59, 60.
+- **Withdrawn:**
+  - decisions 170's tip-over: his palm facing down through her turn, the contact within 30 degrees of vertical by count 3.5;
+  - the swivel by her own turn about that contact's normal;
+  - every swivel chain built on it (rounds 9 to 16);
+  - their reach rebuilds and the lift angles of decisions 178 and 185.
+  - The wrist far past its limits at the partings (decisions 184, 186) came from this pose: her hand palm up under his while she turns.
+- **His palm faces forward through the tuck,** fingers up, as in the lead. It turns down only for a follower significantly shorter than her lead, and only slightly.
+  - How much, and from what height difference, I'll propose from the cast's heights and show the human as stills before building.
+- **What stays:**
+  - the hand-off into the upright palms entry (human interventions 59; decisions 180, 182, 183);
+  - the elbow paths for the hand-offs;
+  - the fingertip rule;
+  - solving her arm from her shoulder;
+  - the release lifting off before it turns back.
+- **Open for the human when work resumes:** with his palm facing forward, how her hand stays with his while she turns under. Options to show:
+  - her palm turning on his;
+  - her fingers pivoting round his;
+  - her hand coming off briefly as in the hand-off.
+- **The resume order of decisions 186 changes.** First come stills of the tuck's turn with his palm forward, for the human, and the question above. Then the rig drops the tip-over and the hold agent rebuilds the turn. QF's gate and the parting's wrist are judged after that.

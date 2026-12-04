@@ -775,3 +775,14 @@ Append-only. Every human action: when, what, and why.
 - **Asked by the agent** (production log 145, decisions 167). The question: in a tuck the couple goes from the low hold (her fingers on his index) to palm to palm, fingers up, "like the high five you described". On the rigid hand models there is no way to make that change with her hand touching his throughout: her palm has to cross his fingers, and every crossing found so far sandwiches her hand. In the real move, does her hand stay in touch, or can it come off his for a moment? Two options were offered: comes off briefly (recommended), or stays in touch.
 - **Answer** (chosen option, verbatim): "Comes off briefly (Recommended)". The option read: "Her fingers leave his index and her hand meets his palm to palm, like a high five, apart for about a quarter second and a couple of centimetres at most. Nothing grips. This passes every rule, and the hold agent can build it next round."
 - **Done by the agent:** decisions 168.
+
+## 60. 2026-12-04 — In the tuck his hand faces forward; it turns down only slightly, and only for a much shorter follower
+
+- **Shown before:** the hold-shots animatic from the rig's config QF (production log 163), and S3.2's clips (production log 160).
+- **Note** (verbatim): "Don't start yet, but I see the problem: the rig is insisting on rotating the tucks so that the lead's hand is facing down. It should be facing forward -- it only ever rotates downwards if the follow is significantly shorter, and even then, only slightly downwards"
+- **Read as:**
+  - Through the tuck his hand stays facing forward, palm toward her and fingers up, as in the lead (human interventions 48).
+  - It turns downward only when the follower is significantly shorter than her lead, and then only slightly.
+  - Human interventions 49's "they do tip" meant this slight turn, not a turn to palm down.
+  - The agent read it as his palm facing down through her turn (decisions 147, 170). That reading was wrong, and every swivel since round 9 was built on it.
+- **Done by the agent:** decisions 187. No work started, as the human asked.
