@@ -3700,3 +3700,16 @@ Decisions 173, 178, 181, 182; human interventions 59.
   - the hands above the frame during the turn;
   - the shirt through her hair;
   - the parting by count.
+
+## 184. 2026-12-04 — The hold's round 15: eight hand-offs taken with their fingers opening evenly; a swivel must be in her arm's reach from her shoulder; her crossing bends are spread in the chain, not smoothed away (agent, from production log 161; for M5)
+
+Decisions 178, 182, 183; human interventions 59.
+- **Taken** (rig_table15):
+  - the hand-offs of lead2/follow3 at 60 and 84, lead0/follow0, lead0/follow2, lead3/follow3, lead4/follow5, lead6/follow6 at 28 and lead0/follow1;
+  - lead6/follow6's smooth swivel (lam 3, a key every degree), which plays under the rig's finger cap until her fingertips read 2 cm a frame or less.
+- **A swivel must be in her arm's reach.**
+  - Each key is solved from her shoulder, using her arm's lengths and the rig's own frames (its reach file). Her wrist stays within the palms' limits; report against the gate's.
+  - Swivels built only against a stale forearm put her wrist 140 to 148 degrees past its limits at 173 and 179. That reads as an injury.
+  - **If a couple can't stay in reach and touching until 195 degrees,** the hold agent reports the angle where reach runs out. I'll decide whether that couple's lift starts earlier, an exception to decisions 178.
+- **Her fingers' crossing bends are spread over more degrees in the chain,** keeping each crossing, so her fingertips move 2 cm a frame or less. Smoothing her finger angles over the chain breaks contact.
+- **Machine share:** while another agent runs heavy work, my re-checks stay at 4 workers in all.

@@ -4426,3 +4426,194 @@ Picture: `renders/m5/grip2/round14/job1_lead2_b60_short_way_three_legs.jpg`. It 
 5 and 6; turn keys every 3; land; the palms. Each is seen from his palm's side, from below his index, and from above. It was drawn from
 build_i's keys, which are the same as build_u's apart from the bridge. The long-way picture, `job1_lead2_b60_three_legs.jpg`, is
 superseded.
+
+
+# Round 15: fingers that open evenly in the hand-off, smooth swivels at every degree, the landings, the rest of the class (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m15/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`; the rig's
+files were only read. Nothing was committed.
+
+**Outputs.** The table is `scratch/m3_dance/grip2/rig_table15.json`, with "_doc_round15" at the top; rig_table14 is untouched.
+Pictures are in `renders/m5/grip2/round15/` and the archive is `archive/m3_grip2_round15/`, both by exact names.
+
+**Machine (decisions 182).**
+- One scheduler, `m15/sched15.py`, which reads its queue fresh before each start.
+- Until 14:25 the rig ran its full gate, so at most 8 workers. After that, up to 10 while the 1-minute load stayed under 30.
+- Every worker was capped at two threads: OMP and MKL through the environment, and torch.set_num_threads(2) in every script that imports
+  torch.
+- A WAITFILE line may list several files.
+
+**The checks.**
+- As in round 14: ML's forearm file with her palm skinned, every tuck of the couple, the worst kept.
+- Hand-offs at keys, halves and every 0.005 u. Swivels at every 1 degree, plus keys and halves.
+- New from this round (decisions 182): in each hand's own frame, no fingertip may move more than 2 cm a frame at the frames the rig
+  plays.
+  - For hand-offs, the frames are the u_time times 28 frames. m15/world15.py reads it from the measured samples, for both hands.
+  - For swivels, the read is her played turn rate by band: to 195, 195 to 300, and past 300 (read only).
+  - m15/swstep15.py reads it from the measured 1-degree samples.
+
+## 1. The hand-offs' fingers open evenly (decisions 182's fingertip rule)
+
+The rig played lead0/follow0's round-14 hand-off and found her fingers coming down between his at 987-988 (sandwiched at 988), although
+every one of my poses passed. The cause was in my chains. His middle and ring tips moved 55-72 mm, almost all of it at u 0.705-0.745,
+at 6-7 cm a frame in his own frame. That happened in all four taken chains: lead0/follow0, b60, b84 and lead0/follow2. The rig slows
+fingers, so his lag and hers land between them.
+
+**The fix (m15/build15.py "fingereven"):**
+- His fingers keep the start hold while she is on them. From her lift-off they open evenly over the turn, reaching the palms entry's
+  pose at the last turn key.
+- Her fingers straighten through the unhook while touching, then go evenly to the palms entry's pose.
+
+With his fingers no longer snapping open at the end, the turn's path stopped running into them. The four rebuilt turns have no pose
+touching or over 2 cm, and the last six keys' pushes off his skin are at most 0.5-0.9 cm, down from 2.
+
+**The read (m15/world15.py):** each hand's fingertips in its own frame, frame to frame, at the frames the rig plays (u x 28).
+- On round 14's b60 it reproduces the coordinator's 5.9 cm at 1226.
+- The rebuilt chains are at most 1.2-1.5 cm (his) and 0.9-1.1 cm (hers).
+
+| chain (m15/handoff_w) | from | poses + samples | deepest | apart | stand-off | his / her fingertips max | world turn max | forearm-line max | kinks over 3 cm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead2/follow3 b60 | Irow | 73 + 201, PASS | 2.68 mm | 6.9 frames | 13.1 mm | 1.23 / 0.89 cm | 28.3 | 15.7 | 1224-1227, max 5.61 |
+| lead2/follow3 b84 | M | 73 + 201, PASS | 1.71 | 7.0 | 14.2 | 1.34 / 1.01 | 27.3 | 17.7 | 1705 (3.43) |
+| lead0/follow0 | M | 73 + 201, PASS | 3.00 | 6.9 | 12.7 | 1.54 / 1.02 | 26.6 | 17.1 | 988 (3.65) |
+| lead0/follow2 | M | 73 + 201, PASS | 2.87 | 7.0 | 13.8 | 1.36 / 1.05 | 27.3 | 17.6 | 3443 (3.46), 3449 |
+
+All four are taken and forwarded. In the rig:
+- **b60:** plays clean, apart 6 frames. S3.2 was re-rendered from it, and by eye it reads as the human described: her fingers come off his
+  index and the hands meet palm to palm. Her wrist from the rig's arm solve goes past the palms' limits at 1218-1224, worst 56.4 at 1221.
+- **b84:** plays clean, with her wrist up to 45.9 past the limits and one new kink of 4.8 cm at 1704.
+- **lead0/follow0 and lead0/follow2:** play clean, with her wrist peaking at 44 and 47 at lift-off.
+
+**from_hold.** handofffix15 no longer writes its fromhold= default over the build's from_hold. The four _w files, which ran before that
+fix, were patched from their builds.
+
+## 3. The landings and the rest of the class (m15/build_x, measured into m15/handoff_x)
+
+These chains use round 14's world path with the even fingers, plus three things:
+- **bridge2:** bridge keys also between the last turn key and the landing's first key.
+- **qegap=3:** the key 12.5 mm above the palms entry is taken as the last turn key whenever it is 3 mm clear.
+- **seat=1.0 k1=10 (M starts):** ten unhook keys, each seated about 1 mm deep on his fingers along her palm's normal, so her fingers stay
+  on his while they straighten until the lift-off at u 0.536.
+
+Each chain's rise comes from the rig's OF windows (OFw, OFa, OFt22, OFt28, OFt74, OFt171, OFt179, OFe). The exception is 185, which has
+only MIt185.
+
+| chain | from | result | deepest | apart | stand-off | his / her fingertips | world turn | forearm line | kinks over 3 cm | wrist vs ML (past, worst) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lead3/follow3 | M (OFw) | PASS, 79 + 201; taken | 1.58 mm | 6.6 | 12.8 | 1.38 / 1.03 | 26.5 | 18.4 | 988 (3.62) | 133, 47.2 |
+| lead4/follow5 (seat) | M (OFa) | PASS, 87 + 201; taken | 1.89 | 7.0 | 12.9 | 1.24 / 1.06 | 27.7 | 18.4 | 1879, 1885 (3.11) | 150, 41.2 |
+| lead6/follow6 b28 | I (OFt28) | PASS, 79 + 201; taken | 2.81 | 6.7 | 12.8 | 1.16 / 0.93 | 28.6 | 15.3 | 584-590 (4.39) | 45, 50.6 |
+| lead0/follow1 | M (OFa, 92) | PASS, 79 + 201 | 2.42 | 7.0 | 13.7 | 1.43 / 1.08 | 27.6 | 17.4 | 1860, 1865 (3.35) | 128, 52.3 |
+| lead6/follow6 (22, 48) | M (OFt22) | FAIL: apart 15.5 frames from u 0.23 | 1.79 | 15.5 | 12.7 | - | - | - | - | 118, 53.1 |
+
+**lead6/follow6 M** loses touch in the unhook, as lead4/follow5 did. It was rebuilt with the seated unhook and roll=12 (m15/build_y), but
+not measured in time. Its build puts the last touching key 38 mm out along her palm's normal: with the roll, the nearest seated touch is
+on another part of his hand. The next round should rebuild it seated without the roll and check that key first.
+
+**Earlier roll (the coordinator's idea for her wrist peak at lift-off).** roll=<deg> in build15 turns her hand about his palm's normal,
+in the short way's sense: half the roll at the last touching unhook key, all of it at the clear key, each still seated or cleared. It is
+in the builds queued for lead3/follow5, lead5/follow0 (173, 179), b185, lead5/follow6 and lead4/follow6. None of them was built or
+measured in the time box, so they carry into round 16.
+
+## 2. Smooth swivels (decisions 182)
+
+**Method (m15/swsmooth15.py).**
+- The taken chain is sampled every degree as the rig plays it, linear between its keys.
+- Each pose parameter, and her rotation's quaternion parts, are put through an approximating smoothing spline (scipy's
+  make_smoothing_spline at lam). `flam` sets a separate lam for every finger's angles.
+- Both ends are anchored to the chain's own end poses, with the difference faded out over 30 degrees.
+- A key is written at every degree, so the rig's linear play keeps only the curve's own bend.
+
+**Measure (m15/swivelfix15.py).** Every key and half (841 poses) is measured against ML with her palm skinned at every tuck. The run is
+split into 4 parts by key index (`pb=`), with the touching turn to 195 measuring about twice as slowly as the rest, and joined by
+`mergeparts=4`. A 1-degree sample that is a key reuses the key's measure.
+
+**Fingertip read (decisions 182).**
+- m15/swstep15.py reads it from the measured samples.
+- swsmooth15 reads it from the model before any measure (plan.kp66's tips in each hand's own bone frame). On lead0/follow0 the two
+  agree: 2.39 against 2.39 cm a frame.
+- The rates are the coordinator's: 19 degrees a frame to 195, 33 from 195 to 300, 70 past 300 (read only).
+
+**The corner target** changed mid-round. It started as 0.25 mm. Then it became kinks.py's 3 cm at the played rate, with margin: at most
+1.3 mm a degree to 195, and at most 0.75 from 195 to 300.
+
+**lam 300 fails contact.** It moves her hand up to 4.2 mm.
+- lead6/follow6: 106 of 841 fail. They include sandwiches at 17-20 degrees (his Pinky3 and Ring3 across her Middle2), and depths up
+  to 3.89 mm.
+- lead0/follow0: 44 fail. Depth 3.07-3.97 mm, and his index on her back at 98-100+ degrees.
+- I held the other eight. The quick screen (fast measure plus sandwich.py) was dropped as a way to choose: it flags the palms entry
+  itself at 4.0 mm, which the full measure passes.
+
+**Corners by lam** (lead6/follow6, wrist / knuckle mm a degree; to 195, 195-300):
+
+| lam | to 195 | 195-300 | moves her hand by at most |
+|---|---|---|---|
+| 100 | 0.32 / 0.29 | 0.25 / 0.25 | 3.05 mm |
+| 30 | 0.42 / 0.39 | 0.32 / 0.32 | 2.15 mm |
+| 10 | 0.55 / 0.52 | 0.41 / 0.42 | 1.6 mm |
+| 3 | 0.73 / 0.70 | 0.56 / 0.57 | 1.14 mm |
+| 1 | 0.94 / 0.91 | 0.75 / 0.75 | 0.83 mm |
+
+**Choice of lam per swivel.**
+- lam 3 meets both targets for six swivels: lead6/follow6, lead0/follow0, lead0/follow2, lead5/follow0, lead2/follow3 and
+  lead5/follow6.
+- lam 5 is set for the four at or just over 0.75 from 195 to 300 at lam 3: lead0/follow1, lead3/follow5, lead4/follow6 and
+  lead4/follow5.
+
+**Her fingertips.**
+- Every taken swivel moves her fingertips about 2.4-2.6 cm a frame in her own frame. The cause is her crossing bend: flex1 goes from
+  about -24 to -8 degrees within 19 degrees of turn, at 133, 253 and 298.
+- lam 3 does not change that.
+- Smoothing her finger angles harder works, but only at a cost:
+  - lam 60 or 300 on the fingers barely changes it.
+  - About 1e5 is needed to spread the bend over about 20 degrees. That model-reads 0.85 / 1.18 cm a frame (to 195 / to 300).
+  - 3e4 reads 1.09 / 1.66.
+  - 1e4 reads 2.11 from 195 to 300.
+- Contact decides. lead0/follow0 at lam 2 on place and turn with finger lam 1e5 (m15/swivel_mg) fails 78 of 841 poses, at 3.5-12
+  degrees (3.56 mm deep), 28.5-31, 58.5-59 (sandwich), 71.5-83 and 95.5-108.5 (6.3 mm deep, his index over her back 0.79 cm2).
+- So either a milder finger lam, or the coordinator's fallback: spread the crossing bends over more degrees in the chain itself.
+
+## 4. Not reached
+
+These carry into round 16; the queue is in m15/queue15.txt.
+- **Job 3:**
+  - lead5/follow0 (173, 179), b185, lead5/follow6, lead4/follow6 and lead3/follow5. Each has roll=12 queued; lead3/follow5 is also
+    seated.
+  - lead6/follow6 M, seated, measured. The roll=12 build put its last touching key 38 mm out, so rebuild it without the roll.
+- **Job 4:** lead3/follow3's swivel at 172 degrees.
+- **Job 5:** the crowd.
+- **Smooth swivels:**
+  - the finger lam 3e4 measure for lead0/follow0 (m15/swivel_ft30000);
+  - the other eight swivels at lam 3 or 5;
+  - the coordinator's fallback, spreading the crossing bends over more degrees in the chain itself.
+- **Machine.** From 14:40 the load stayed at 37-49, mostly not mine. The scheduler held new starts while it was over 30, so nothing new
+  started after about 14:35.
+
+## 5. Slips
+
+- **Two read-only files went into round 14's folders.** The first world15 test wrote `m14/handoff_u/check_world15_b60.json`; swstep15's
+  first run wrote `m14/swivel_a/lead6__follow6__main__swivel__steps15.json`. Both are left in place.
+- **Uneven parts.** The first swivel parts were split evenly by key index, but the touching turn to 195 measures about twice as slowly,
+  so two of the four parts ran about twice as long. `pb=` now sets bounds of even cost.
+- **Expensive misses on smoothing.** lam 300 was measured on two swivels before I knew it broke contact, about 35 minutes each.
+- **The quick screen didn't work.** It took 16 minutes a chain under the load and was too noisy to choose by.
+- **handofffix15 overwrote from_hold** on the four _w chains, which ran before the fix. They were patched from their builds.
+- **Superseded runs stopped** by bracketed patterns: lead0/follow2 lam 300, the screens, lead0/follow0 lam 2 and lam 2 with flam 60,
+  lead0/follow1 lam 5 with flam 1e5, and lead6/follow6 lam 3 with flam 1e5 after its first quarter failed. Their files are archived
+  by exact chain name, listed in archive/m3_grip2_round15/partial/moved_round15.json.
+- **Two direct runs outside the scheduler:** short model-only fingertip reads (swsmooth15 at flam 1e5, 1e6, 1e4 and 3e4 for
+  lead0/follow0) and lead0/follow0's mg merge. Each took about a minute.
+
+## 6. Commands
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m15/sched15.py scratch/m3_dance/grip2/m15/queue15.txt 8
+.venv/bin/python scratch/m3_dance/grip2/m15/build15.py <lead>__<follow> start=M|I|Irow [tucks=.. tag=b..] faskin forearm=<ML> rise=scratch/m3_dance/r42/rx/<OF win>/joints.npz:<lead>:<first frame>:28 worldpath uoff=0.536 ute=0.75 uland=0.786 bridge [bridge2 qegap=3] fingereven [seat=1.0 k1=10] [roll=12] out=build_<x>
+.venv/bin/python scratch/m3_dance/grip2/m15/handofffix15.py <build json> <couple> apartby=gap keeptime faskin forearm=<ML> [tucks=.. tag=..] out=handoff_<x>
+.venv/bin/python scratch/m3_dance/grip2/m15/world15.py <measured chain> scratch/m3_dance/r42/rx/<win>/joints.npz <lead> <first frame> 28
+.venv/bin/python scratch/m3_dance/grip2/m15/swsmooth15.py <couple> <taken swivel json> approx=<lam>[,..] [flam=<finger lam>] [all] out=swivel_l<x>
+.venv/bin/python scratch/m3_dance/grip2/m15/swivelfix15.py <smooth chain> <couple> faskin forearm=<ML> pb=0,79,158,262,421 part=<i>/4 out=swivel_m<x>   (then mergeparts=4)
+.venv/bin/python scratch/m3_dance/grip2/m15/swstep15.py <measured swivel> rate195=19 rate300=33
+.venv/bin/python scratch/m3_dance/grip2/m15/swreport15.py <measured swivel>
+.venv/bin/python scratch/m3_dance/grip2/m15/summary15.py ; .venv/bin/python scratch/m3_dance/grip2/m15/aggregate15.py ; scripts/manifest.sh
+```
