@@ -32840,3 +32840,314 @@ superseded.
   - the hand-offs b60, b84, lead0/follow0 and lead0/follow2;
   - the six swivels above.
   - Each was forwarded to the rig as it passed my re-check.
+
+## 160. 2026-12-04 — M3/M5: rig round 42, stage 3p: the rebuilt hand-offs play clean with their own fingers and S3.2 is re-rendered with the new move into the palms; the hands after the let-go still sandwich; the full gate finds a 23 cm elbow snap at 48; not installed (built by a subagent, reviewed by the agent; decisions 181 to 183; Blender 5.2.5)
+
+### Round 42, stage 3p: after the let-go, 192's hold, the free hands, the new swivels and hand-off, the shot sheets — draft log section
+
+2026-12-04, 11:48 to 13:58, in `scratch/m3_dance/r42/fz2` (backup from before the stage: `fz2_pre_s3p`). Base: OF (stage 3o's final). Window solves, spot bakes and a full gate, at most 4 of my Blenders through one lock, with the hold agent's round 14 still loading the machine (load average 45 to 51). Nothing installed or committed. From this stage any palm-on-index run longer than 3 frames counts as a failure (decisions 162, 165).
+
+**Configs** (each adds to the one before):
+- **PA:** OG (OF plus round 14's four swivels), without 3o's keep-apart of the main hands after the let-go (job 2 of 3o, which did nothing). Adds:
+  - **Job 1** (`tuck_palms.part_clear`): her blend target cleared of his hand from the release by her turn through the re-form.
+  - **Job 5:** lead6/follow6's round 14 swivel at 22, 28 and 48, and lead5/follow0's at 173, 179 and 185 (entry from rig_table12). Both lift past 195, so all six tucks let go by her turn.
+- **PB:** PA plus lead0/follow0's new hand-off at 48 (job 4).
+- **PC:** PA plus job 2 (192's hold), job 3 (the free hands) and job 7 (1926). Superseded by PD before any of its solves ran.
+- **PD:** PC with the re-form's clearing lasting until her hand settles. In PA it stopped wherever the hold had formed before the tuck.
+- **PE:** PD with the clearing coming and going no faster than 1.2 m/s.
+- **PF:** PD plus the four round 14 hand-offs (job 4).
+- **PH, PI:** PG plus the rebuilt b60 and then b84 (job 4, round 15), fingers played exactly.
+- **The final is `cfg/PG.json`, gated in full (`g3p_gate.sh PG bkPG`):**
+  - OG (OF plus round 14's four swivels), plus lead6/follow6's and lead5/follow0's round 14 swivels (job 5), all letting go by her turn, except 60, back to the count (job 1);
+  - job 2's settle at 192;
+  - job 3's free hands;
+  - her turn's step capped at 60 degrees a frame (48's jump);
+  - without 3o's keep-apart after the let-go, job 1's clearing, job 7's push direction and the four round 14 hand-offs.
+- **Not yet in the final:** the rebuilt b60 (PH) is clean and S3.2 is re-rendered from it, but it isn't in PG's gate.
+
+**Answer first.**
+- **Job 1: not solved.** Her blend target cleared of his hand doesn't clear the hands after the let-go.
+  - Her hand runs 5 to 7 cm behind its target, and its turn back off the swivel's 300 to 400 degrees is rate-limited, so the hand that's played crosses his.
+  - S3.2's 1294 and 1301 didn't clear, so 60 is back to the release by count. S3.2 is then 3n's again, and in PG's gate it has nothing sandwiched or over.
+  - Every other tuck keeps the release by turn and its after-let-go sandwiches (gate below).
+- **Job 2: better, not done.** 192's hold is the low I stalled in its settle: the keep-off's push counted as her lag, a deadlock. With that fixed, the hold settles, and her palm on his index past 3 mm is 5 frames (3840 to 3844, up to 11.8 mm) instead of 17. It's still a held run past 3 mm.
+- **Job 3:** the free hands at 510, 629 and 1745 are clear. 1027 is down to 5.3 mm. Cost: 5 snaps on the followers' left arms.
+- **Job 4:** round 14's four hand-offs landed between his fingers (the rig's finger speed cap). Round 15's rebuilt b60, b84, 48 and 171 play clean with their fingers played exactly: never sandwiched or over, 6 frames apart each, nothing past 3 mm but three 3.01 to 3.02 mm frames at 48. S3.2 is re-rendered on PH with b60.
+- **Job 5:** both swivels play and let go by her turn. Their pivot snaps stay until the hold agent's 1-degree chains come, and their partings sandwich as every tuck's do (job 1).
+- **Job 6:** her wrist at 179 and 171 goes past its limits because her forearm's best twist flips sides at the parting, beyond the twist search's 90 degrees, and the played twist and swivel lag behind. The other three items weren't worked on.
+- **Job 7:** a push keeping its first direction clears 1926, but 1927 is still over (6.9 mm), at a cost of 7 snaps. Not in the final.
+- **Job 8:** sheets made. S6.8a's camera doesn't see lead4/follow6 at 3842 to 3856.
+- **Her turn's 138-degree jump at 48** wasn't a wrap but her forearm's projection swinging near the axis. It's capped at 60 degrees a frame.
+- **The gate on PG (full, every window baked):**
+  - The four main windows are ND's numbers; S3.2 has nothing sandwiched or over; S4.2 matches; the lean is 0.00; whip 203 is as before.
+  - 85 snaps against H3L (ND 68). One of them is a 23 cm elbow snap at 48 (1065 to 1066), new to PG: the turn-step cap changed 48's release and her arm's return got cut. It needs fixing before PG is installed.
+  - The tuck windows carry the release-by-turn sandwiches after every parting (job 1), the stand-in hand-offs, and job 5's pivot snaps.
+
+**Job 1, after the let-go (decisions 181): not solved.**
+- **Code** (`tuck_palms.part_clear`): her blend target is the dance's own hand moved clear of his, from the release's start through the re-form.
+  - Her palm point, knuckles and finger joints are kept 2.5 cm from his finger bones and 3.5 cm from his palm's heel and thumb base.
+  - It's pushed along the line between their nearest points, bent toward his palm's normal on the side where the table holds her.
+  - Never toward the dance's own hand while it's inside his.
+  - `until_set` keeps it on through the re-form until her hand settles (PD). In PA it stopped wherever the hold had formed before the tuck.
+  - `rate_mps` and `acc_mps2` bring it on and off no faster than 1.2 m/s (PE).
+- **It does push the target clear:** 4 to 7 cm in the release's first half (the table's `clr` 4.0 to 7.0 cm at 1290 to 1292 and 1569 to 1572).
+- **The hand doesn't follow the target.** From the parting through the re-form (PE's bakes, every frame), the main hands are as in OF:
+  - 60: sandwiched and over at 1293 to 1294 and 1301, 21.4 mm at 1300;
+  - 74: sandwiched or over 1572 to 1578, 21.2 mm at 1577;
+  - 84: 1773 to 1778, 22.3 mm at 1777, and over at 1786 to 1787;
+  - 137: 2839 to 2840 sandwiched, 18.9 mm.
+- **Why:** her hand runs up to 7 cm behind its target as the release blends (`lag` 5 to 7 cm at 1290 to 1292 and 1570 to 1572).
+  - Her hand's offset and turn are rate-limited (`her_rate_mps`, `her_turn_dps` 240 a second).
+  - The swivel has turned her hand on his palm by 300 to 400 degrees by the release. So the straight path back from the table's pose to the cleared target passes through his hand, and her hand's turn back lags many frames behind.
+  - Where the table already reads the target as clear (`clr` 0 at 1294 to 1300), the hand's actual pose isn't.
+- **Snaps:** the clearing adds 1 at 60, 1 at 84 and 3 at 137 (7.0 cm at 2834) against OF.
+- **Taken out of the final:** the clearing.
+- **S3.2:** 60 goes back to the release by count, as decided. lead2/follow3 at 60 is out of `part_turn.keys`, so S3.2 is 3n's again from 1282 on. The other tucks keep the release by turn.
+- **What it needs:** clear the hand that's actually played, not the target, every frame of the release (its rate-limited place and turn). Or let her hand's turn back off the swivel happen before the release, not after.
+
+**Job 2, 192's hold at 3840 to 3856.**
+- **Which hold plays there:** none of the three named. It's the low hold in I, still settling: the table's row reads "II", weight 1.0, its settle at 0.4 from 3838 to 3858.
+  - It isn't the two-hand hold letting go, and it isn't the angled M (angled weight 0) or a table entry: the entry and the hand-off only start at 3850 to 3852, at weight 0.
+  - This is the "I, still settling (0.40)" that `out/tuck_start_holds_NB.json` reported for 192 in 3n.
+- **Why it stalls:** a deadlock in the forming.
+  - The keep-off holds her hand 2.1 cm off his fingers (bone line to bone line) until she arrives. Arrival is measured by her lag across (`arrive_lateral`), which counts the keep-off's own push as lag.
+  - So she never arrives, the keep-off stays (`keep_until_arrived`), and the settle never comes.
+  - Meanwhile her palm, which the keep-off's points don't cover (her palm point and fingers only), is 11.7 to 13.2 mm into his index.
+  - It only frees up when the tuck's palms begin, at 3858 to 3860.
+- **Code:** `form.clear.keep_lagl_pairs` measures her lag across without the keep-off's push, for given hand pairs between given beats (lead4/follow6's main hands, beats 190.5 to 192.6).
+- **Result** (PD's bake `bkW_PD` v1, every frame 3826 to 3870): the hold now settles at 3844 to 3846 (settle 0.84 then 1.0, the keep-off gone).
+  - Her palm on his index past 3 mm is down from 17 frames (11.7 to 13.2 mm) to 5: 3.7, 7.5, 11.8, 6.1 and 3.1 mm at 3840 to 3844.
+  - That run is still longer than 3 frames, so **it still fails**.
+  - The stand-in hand-off that follows is as before: 4.5 to 7.9 mm at 3854 to 3858, sandwiched 3861 to 3864, up to 20.7 mm.
+- **What would finish it:** keep her palm off his index while she comes over: the keep-off's points (`keep_palms`) for this pair, or a settle that starts before her palm reaches his index. Not tried.
+- **In the final:** yes (`keep_lagl_pairs`).
+
+**Job 3, the other overlaps past 3 mm.**
+- **The free hands** (`own_apart.pairs`, 7 cm, 1.0 m/s, eased at 15 m/s2, as at 1266; PD's bakes):
+  - lead6's right with follow6's left at beats 24.9 to 26.1, 30.85 to 32.05 and 50.85 to 52.05: 510 and 629 clear; 1027 is down to 5.3 mm at 1028 (past 3 mm, not sandwiched or over).
+  - lead2's right with follow3's left at 86.9 to 88.1: 1745 to 1746 clear.
+  - **Cost:** her left arm snaps at 512, 515, 629 and 1028 to 1032 (follow6), and 1744 (follow3), 3.1 to 4.3 cm.
+- **The re-forms' runs** go with job 1, which didn't clear them.
+- **lead6/follow6's partings:** its round 14 swivel lifts past 195, so in PD its tucks let go by her turn. Its partings then sandwich after the parting, as every tuck's do (job 1): 537 to 543 (22), 655 to 662 (28) and 1052 to 1060 (48).
+
+**Job 7, 1926 to 1927: a push that keeps its first direction** (`own_apart.pairs` with `keep_dir`, code new; lead4's right with follow5's left, at up to 1.5 m/s; PD).
+- **Result:**
+  - 1926 is clear (it was over, and 4.0 mm deep).
+  - 1927 is still over, 6.9 mm (it was sandwiched and over, 8.5).
+- **Cost:** 7 snaps on follow5's left arm: 1926 and 1930 (3.1 cm), and 2810 to 2814 at 137 (up to 4.5 cm). The pairing's one setting covers its three beat ranges, so it pushed at 137 too.
+- **Left out of the final:** it trades a sandwich for an over at a cost of 7 snaps.
+- **Next:** a pairing's setting per beat range (so 137 keeps NE's push), and a larger distance in the kept direction.
+
+**Job 4, the hold agent's new hand-offs** (config PB for 48, PF for all four; played by each chain's own u_time over counts 1.4 to 2.8, arm solve on; bakes every frame of each hand-off plus 5 either side; per frame `out/handoff_frames_PB_l0f0_48.json` and `out/handoff_frames_PF_l2f3_60.json`, `_l2f3_84`, `_l0f2_171`, `_l0f0_48`):
+
+| Hand-off | Sandwiched | Past 3 mm | Apart | Her wrist past the palms' limits | New snaps |
+|---|---|---|---|---|---|
+| 48, lead0/follow0 | 988 | 7.95 and 8.1 mm at 987 to 988 (his index tip into her middle finger) | 982 to 986 | 979 to 985, up to 44.3 deg | 6: 981 to 987, up to 5.1 cm |
+| 60, lead2/follow3 | 1227 | 6.6 mm at 1227 | 9 frames to 1226 | 7 frames, up to 56.4 deg at 1221 | 2 at 1227 (5.9, 3.8 cm) |
+| 84, lead2/follow3 | 1705 | 6.6 mm at 1705 | 1699 to 1703 | 7 frames, up to 46.1 deg | 6 at 1699 to 1705, up to 5.8 cm |
+| 171, lead0/follow2 | 3449 to 3450 | 6.9 mm at 3449 | 3443 to 3448 | 8 frames, up to 47.1 deg | 6 at 3443 to 3461, up to 6.5 cm |
+
+- **Elsewhere in the hand-offs:** never over and always a way out; everywhere else 3 mm or less.
+- **Why the landings fail** (the coordinator's measure, confirmed): the chains open his fingers 55 to 72 mm in about one frame, and the rig caps finger speed. His fingers are capped at `finger_dps`, 300 degrees a second (10 a frame); hers at `finger_dps_her`, 150 (5 a frame). No hand-off multiplier is set. So his fingers lag 6 to 8 frames and hers land between them.
+- **Code:**
+  - `tuck_palms.chain_fingers_exact`: while a chain of the listed kinds plays (`["handoff"]`, `["swivel"]`, or `true` for every chain), its own finger joints play exactly, both hands, with no cap. Off in the final; on for each rebuilt hand-off as it comes.
+  - b60's start file has no `joints`, so the rig takes its start's fingers from the chain's first key.
+- **Clips** (`renders/m5/hold_stage3p/`):
+  - 48 from the side, because S2.7's camera doesn't see lead0/follow0: `side075_PB_lead0_follow0_48_handoff_hands_halfspeed_960_1000.mp4`;
+  - 60: `S3.2_PF_lead2_follow3_60_handoff_hands_4x_halfspeed_1200_1238.mp4`;
+  - 84: `S4.4_PF_lead2_follow3_84_handoff_hands_4x_halfspeed_1678_1716.mp4`;
+  - 171: `S6.3_PF_..._3422_3439.mp4` then `S6.4_PF_..._3440_3460.mp4`.
+- **Round 14's four are not in the final.** In PG, 60 keeps z2, and 84 and 171 keep their stand-ins.
+- **Round 15's rebuilt hand-offs** (his fingers opening about 1 cm a frame across the apart stretch; played with `chain_fingers_exact` for each one):
+
+| Hand-off (config) | Sandwiched / over / no way out | Past 3 mm | Deepest | Apart | Her wrist past the palms' limits | New snaps |
+|---|---|---|---|---|---|---|
+| b60 (PH) | none | none | 2.87 mm at 1205 | 1221 to 1226 (6 frames) | 1218 to 1224, up to 56.4 deg at 1221 | none against PG |
+| b84 (PI) | none | none | 1.71 mm | 1699 to 1704 (6) | 1697 to 1702, up to 45.9 deg at 1699 | 1: 1704, her wrist 4.8 cm |
+| 48 (PJ) | none | 3.01 to 3.02 mm at 989, 994 and 999 (single frames, the palms entry at its 3 mm) | 3.02 mm | 982 to 987 (6) | 9 frames, up to 44.2 deg at 982 | 2: 981, 983 (3.5 to 3.6 cm) |
+| 171 (PJ) | none | none | 2.88 mm | 3443 to 3448 (6) | 9 frames, up to 47.1 deg at 3443 | 3: 3443 to 3448 (3.5 to 4.3 cm) |
+| lead3/follow3 at 48 (PK, `m15/handoff_x`) | none | none | 1.58 mm | 982 to 987 (6) | 12 frames, up to 38.2 deg at 982 | 9: 981 to 987, 3.0 to 3.9 cm |
+
+- **b84's clips:** `S4.4_PI_lead2_follow3_84_b84w_hands_4x_halfspeed_1678_1716.mp4`, and from the side `side075_PI_lead2_follow3_84_b84w_hands_halfspeed_1678_1716.mp4`. It lands palm to palm at 1705.
+- **lead3/follow3 at 48 (PK):** after the palms, it plays rig_table8's palms entry turned whole by her forearm's turn about its pivot chain's axis (the stand-in turn; no swivel taken yet), and lets go by count. The hand-off lands on m6's palms entry, 0.2 degrees and 0.0 mm from rig_table8's. Side clip: `side075_PK_lead3_follow3_48_b48x_hands_halfspeed_960_1000.mp4`.
+- **Clips of 48 and 171:** `side075_PJ_lead0_follow0_48_b48w_hands_halfspeed_960_1000.mp4`; `S6.3_PJ_lead0_follow2_171_b171w_hands_4x_halfspeed_3422_3439.mp4` and `S6.4_PJ_..._3440_3460.mp4`. Both land palm to palm.
+- **S3.2, re-rendered on PH** (the clips are `S3.2_PH_shot_1x_realspeed.mp4`, `S3.2_PH_shot_1x_halfspeed.mp4`, `S3.2_PH_hands_4x_halfspeed.mp4`, the `_to1316` versions, and the 4x real-speed versions; bakes `bkS_PH`, every frame 1163 to 1316, both pairs):
+  - never sandwiched, never over; no way out only at 1183;
+  - past 3 mm only at 1275 (3.1, his thumb in her little finger) and 1306 (3.5, palm on index, after the shot's last frame 1296);
+  - her palm on his index at 1.8 to 2.9 mm through b60's unhook, 1204 to 1220. That's 3 mm or less, the I hold's own touch (the coordinator: the threshold is 3 mm);
+  - the other hands never touch.
+  - **PH is S3.2's config, not yet the final's:** the gate is PG's.
+
+**Job 5, lead6/follow6's and lead5/follow0's round 14 swivels** (PA and PD; both lift past 195, so their tucks let go by her turn):
+- **Snaps against OF:**
+  - lead6/follow6: with the release by turn, her right wrist snaps at 536 to 539 (22), 656 to 657 (28) and 1054 to 1055 (48), up to 5.3 cm. The pivot's snaps stay as in OF (the 15-degree keys, which the hold agent is smoothing).
+  - lead5/follow0 at 173, 179 and 185: 4 at 171's window and 14 elbow and 4 wrist snaps in 185's window on follow0's right arm. These are the pivot's keys, as the coordinator found, and the release (3677, 6.6 to 6.8 cm; 3797, 5.9).
+- **The partings:** after them, the main hands sandwich as at every tuck (job 1). lead5/follow0: 3554 to 3562 (21.3 mm), 3676 to 3683 (16.3) and 3795 to 3803 (15.7).
+- **Entries:** lead5/follow0's palms entry is in rig_table12 (its round 11 entry, 0.000 from the swivel's start).
+
+**Her turn's jump at 48** (the coordinator's check): her forearm's turn stepped 227 to 365 degrees in one frame at 1051 (OG, PA, PB and PD alike), and 311 to 381 at 2613 (126). No other tuck has a step over 55 degrees.
+- **It isn't a wrap.** The turn adds up each frame's angle, from -180 to 180, of her forearm projected on the turn's plane. Near the parting her forearm lies close to the turn's axis, so its projection swings.
+- **What it did:** at 1051 the release was at 0.13, and the swivel's lift played from 365 degrees at once: her hand jumped 138 degrees on his palm, already lifting off it.
+- **Code:** `tuck_palms.turn_step_cap_deg`. A step past 60 degrees is taken as the step before it. In the final at 60.
+
+**Job 6, OG's questions** (OG's tucks are gated in PG's full gate below):
+- **Why her wrist goes past the palms' limits at 179 and 171** (the arm solve's own diagnostics, `arm_diag`, OGt179 and OGt171):
+  - **179, 3669 to 3674:** her forearm's best twist flips from +60 to -90 degrees (the search's end, 90 from the dance's own) as her turn passes 183 to 245.
+    - Her played twist, limited to 360 degrees a second (12 a frame), runs 60, 48, 36, 24, so it lags the flip by 4 frames.
+    - Even the best twist, at the range's end, leaves her wrist past its limits (cost 3.4 to 3.7).
+    - So the twist range (90) is too short there, and the twist rate too slow for the flip.
+  - **171, 3504 to 3506:** her elbow's best swivel moves 45 to 30 to 10 degrees in two frames. The played swivel, limited by `swivel_dps` (240 a second) and its easing, is 56 to 70, up to 46 behind.
+  - **Fix:** a wider twist range and faster twist for these tucks' partings, or swivels keyed so her forearm doesn't need the flip. Not tried.
+- **2653's 12.3 cm elbow snap (126), her forearm 17 to 40 mm into his as the hands go up, her head at 3506 (11.2 mm):** not worked on this stage. They're measured again in PG's gate.
+
+**Job 8, camera sheets** (`renders/m5/hold_stage3p/`, from each shot's own camera; renders `<shot>_<cfg>_<camfull|cam2>_<f0>_<f1>/`):
+- **S4.6a, 1916 to 1923:** `sheet_S4.6a_forearm_overlap_1916_1923_camfull.jpg` and `_cam2.jpg` (OF; lead4/follow5's joints there are PG's too). At its own framing the couple fills about half the frame's height. At 2x, their raised forearms meet by the hands above his head, one sleeve passing in front of the other, with no clipping I can see at that size. The depth is 8.8 to 19.0 mm on every frame, so the coordinator's eye should decide.
+- **S5.7, 2798 to 2805:** `sheet_S5.7_forearm_overlap_2798_2805_camfull.jpg` and `_cam2.jpg`. The couple is far off (about 90 px tall at 2x), so the overlap (12.6 to 19.1 mm) can't be read at this framing. At the shot's size it doesn't show.
+- **S6.8a, 3842 to 3856** (job 2 didn't clear it): `sheet_S6.8a_192_hold_3842_3856_camfull.jpg` and `_cam2.jpg` (PG).
+  - From S6.8a's own camera neither lead4 nor follow6 is in view at 3842 to 3856: the frames show the floor and the wall only.
+  - The camera is at (0.89, -1.24, 1.7) with a 66 mm lens; lead4's hips are at (-0.04, 2.42), 3.8 m away and behind its view.
+  - So in this camera plan S6.8a doesn't show this hold. Worth a look at whether the coordinator's reading of S6.8a was for another camera pass.
+- **S3.2's 1275:** `sheet_S3.2_1275_camfull.jpg` and `_cam2.jpg` (PG, whose rotation1 is NI's to 0.000 cm). 3.1 mm at 1275 is his thumb tip in her little finger, between 2.2 and 1.1 mm before and 1.9 and 1.8 after.
+- **S3.2a's 1306:** `sheet_S3.2a_1306_camfull.jpg` and `_cam2.jpg`. 3.5 mm at 1306 is his index tip in her palm as the re-form lands (apart at 1304 to 1305, 3.0 and 2.7 mm after). At 2x his index tip meets her palm side-on, with no clipping I can see.
+
+**The gate on PG** (`g3p_gate.sh PG bkPG`: 17 windows; 102 bakes, every frame of every window's couples, sandwich.py and contact.py on each; read after GATE_DONE; `out/report_PG.txt`).
+- **The four main windows** (chorus1, rotation1, verse1's lead3/follow3, verse3): joined 1076, sandwiched 22, over 4, no way out 85, past 2 mm 56, palm on index 78, apart 132, as ND's.
+  - PG's chorus1 and rotation1 windows equal ND's and NI's to 0.000 cm.
+  - S3.2 (60 by count) has nothing sandwiched or over.
+- **The tuck windows** (`g3p_brief.py`: sandwiched / over / no way out / past 2 mm):
+
+| Tuck | Sandwiched | Over | No way out | Past 2 mm |
+|---|---|---|---|---|
+| 22 | 10 | 6 | 1 | 22 |
+| 28 | 15 | 6 | 0 | 23 |
+| 74 to its re-form | 6 | 4 | 0 | 10 |
+| 84 | 12 | 10 | 0 | 27 |
+| 92 and 93 | 25 | 22 | 2 | 56 |
+| 126 | 14 | 11 | 0 | 39 |
+| 137 | 8 | 8 | 0 | 13 |
+| 171 | 11 | 6 | 3 | 46 |
+| 173 | 16 | 7 | 0 | 18 |
+| 179 (lead3/follow5) | 12 | 6 | 1 | 24 |
+| 179 (lead5/follow0) | 23 | 8 | 1 | 23 |
+| 185 | 18 | 6 | 0 | 18 |
+| 192 | 6 | 0 | 0 | 3 |
+| 209 | 14 | 8 | 0 | 20 |
+
+  - **Where they are:**
+    - the stand-in hand-offs (until the rebuilt ones go in);
+    - after the parting at every tuck that lets go by her turn (job 1), 1 to 10 frames each, up to 21 mm (`after3p.py`, in the report);
+    - lead6/follow6's and lead5/follow0's pivots (the 15-degree keys).
+  - **Palm on index past 3 mm, runs longer than 3 frames** (decisions 181):
+    - 192's 3840 to 3844 (5 frames, job 2);
+    - the re-forms' 1783 to 1786 (84), 1962 to 1965 (93) and 2841 to 2846 (137). 74's 1593 to 1595 is 3 frames;
+    - 4085 to 4106 in verse3 is past 2 mm only, as ND's.
+- **Snaps against H3L** (rotation1, chorus1, verse1, verse3): 85, largest 23.0 cm (ND 68, OF 71).
+  - The new ones are in verse1: follow0 at 48 (1054 to 1066, 23.0 cm at 1065 to 1066), follow6 at 48 (her right arm 1054 and 1062 to 1068; her left 1028 to 1032 from job 3's push).
+  - **23 cm at 1065 to 1066** is new to PG: her turn's step cap (60 a frame) changed 48's release.
+    - Her turn now ends at 338 degrees, not 459, and the release at 1059.
+    - At count 7, where the tuck's own table play ends, her arm solve's return hadn't finished, so her elbow went to the dance's own in a frame.
+    - **The cap should come out at 48, or the tuck's play run on until her arm is back.** Not fixed; found at the gate.
+- **New snaps by tuck window** against OF's (or MI's where OF had none):
+  - 22: 4; 28: 7; 48: 14 (as above);
+  - 74: 0; 84: 1; 92 and 93: 6; 137: 0; 192: 4;
+  - 126: 7, up to 14.0 cm (2653's kind); 171 and 173: 10; 179: 16; 185: 20; 209: 4;
+  - rotation1: equal to NI.
+- **Wings:** chorus1 12, rotation1 4, verse3 11, verse1 21 (ND 25).
+- **The lean:** 0.00 cm.
+- **Whip 203:** as OF's.
+- **S4.2:** lead2 and follow3 match H3L to 0.0 cm over 1455 to 1535.
+- **Her wrist past its limits** (`wrists_PG.txt`): as OF's but verse1's lead6/follow6, up to 111.9 degrees (OF 58.4; the new swivel let go by her turn).
+- **Her arm on the skin** (armmesh, every 2nd frame):
+  - **Her head:** 8.5 mm at 3505 (171), 3.9 at 3543 and 4.0 at 3784 (lead5/follow0).
+  - **Her forearm into his as the hands go up:** 24.6 mm (48), 31.5 (126), 38.5 (171), 23.4 and 28.4 and 39.3 (lead5/follow0), 30.2 (179) and 27.1 (209).
+
+**Trials** (configs `cfg/<name>.json`, windows `rx/<name><window>`, bakes `bkW_<name>`):
+- **PA:** windows r, t74, z, e, b, t126, t171, t179, t185, t209. Bakes at b, t126, t171, t173, t179 (two couples), t185 and t209, each from its parting through its re-form.
+- **PB:** window w; 960 to 1000.
+- **PD:** windows e, a, w, t22, t28, z, r, t74; every tuck from its parting through its re-form, plus jobs 2, 3 and 7's frames.
+- **PE:** windows r, t74, z, b; their partings and re-forms.
+- **PF:** windows r, z, t171, w; each hand-off plus 5 frames either side.
+- **PH:** window r; 1195 to 1240, then S3.2 (`bkS_PH`, 1163 to 1316).
+- **PI:** window z; 1678 to 1716.
+- **PJ:** windows w, t171; each hand-off plus 5 either side.
+- **PG:** the gate (`bkPG`).
+
+**Pictures** (`renders/m5/hold_stage3p/`):
+- job 8's sheets (above);
+- the hand-off clips (job 4);
+- S3.2's clips on PH.
+
+**Slips:**
+- **Configs and solves stopped before they ran:**
+  - PC (superseded by PD within a minute: the re-form's clearing condition);
+  - PA's windows at 93, 48, 22 and 28 (PC and then PD covered them);
+  - PA's first spot run, restarted on the windows PD didn't cover.
+- **PF's rotation1 failed** on b60's start file (no `joints`). I fixed the rig and solved it again; the failed logs are kept as `logs/old_win*_PFr_keyerror.log`.
+- **S2.7's 4x clip for 48 came out empty** (the camera doesn't see lead0/follow0). Kept, and replaced by the side view.
+- **The code copies `fz2_s3p_PG` (the gate's code) and `fz2_pre_s3p`** were made without a name check in their own command. Neither existed before.
+- **Code changed while the gate ran:** the exact-finger switch by tuck, the chain kinds, and the start-file fallback. All are inert for PG (PG sets no `chain_fingers_exact` and plays none of those chains).
+- **The S6.8a sheet** shows no dancers: S6.8a's camera doesn't see lead4/follow6 at 3842 to 3856 (job 8).
+
+**Code** (`fz2/blender/dance.py`; backup `fz2_pre_s3p`; the gate's copy `fz2_s3p_PG`):
+- `tuck_palms.part_clear` with `m`, `heel_extra_m`, `side`, `until_set`, `rate_mps`, `acc_mps2` (job 1; not in PG), and `_ht_clear_of`.
+- `form.clear.keep_lagl_pairs` (job 2).
+- `own_apart.pairs`: `keep_dir` (job 7), and a pairing's own `table_below` (3o).
+- `tuck_palms.turn_step_cap_deg` (48's jump).
+- `tuck_palms.chain_fingers_exact`: `true`, chain kinds, or `"lead/follow@beat:kind"` (job 4).
+- A hand-off start without `joints` takes its first key's fingers.
+- `shotcam.py`: `PLAIN_TAGS`, `PLAIN_FINE` (side views at half frames).
+- **Scripts:**
+  - `g3p_gate.sh`, `g3p_brief.py`, `s3p_report.sh`;
+  - `after3p.py`, `handoff_frames3.py`;
+  - `pics3p.sh`, `sheet3p.py`, `clip3p.sh`, `clip3p_side.sh`;
+  - `s3p_s32.sh`, `media3p.py`.
+
+**Commands:**
+- `ARM_DIAG_FULL=1 ./g3p_gate.sh PG bkPG; ./s3p_report.sh PG scratch/m3_dance/r42/bkPG`
+- `./spot.sh <cfg> bkW_<cfg> "<piece> <window> <span> <lead,follow> <a> <b>" ...`
+- `.venv/bin/python -B scratch/m3_dance/r42/after3p.py <bakes> <piece> <lead/follow> <from>`
+- `.venv/bin/python -B scratch/m3_dance/r42/handoff_frames3.py <cfg> <bakes> <lead/follow@beat> <f0> <f1> <window> <tag>`
+- `./clip3p.sh <cfg> <window> <span> <lead,follow> <shot> <f0> <f1> <name>`; `./clip3p_side.sh ...` (0.75 m side view)
+- `./pics3p.sh <cfg> <overlap|open>`; `.venv/bin/python -B scratch/m3_dance/r42/sheet3p.py <renders> <out.jpg> <title> <frame=label ...>`
+- `./s3p_s32.sh PH; .venv/bin/python -B scratch/m3_dance/r42/media3p.py mp4 PH`
+
+**Housekeeping:** the manifest was run at the end with no time limit (`mf2.py`, 13:50 to 13:58): rc 0, 118369 files in MANIFEST.sha256. None of my Blenders, gates or bakes is left running.
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --bake --every 1` on all 104 pieces of `bkPG`, on `bkS_PH` and on the hand-offs' spot bakes; `scratch/m5_review/s3p/`, summary `sum_pg.txt`):
+  - **The four main windows match the agent's report exactly:**
+    - chorus1: 4 sandwiched (1494 to 1497), no way out at 1464;
+    - rotation1: no way out at 1183 only;
+    - verse1: 11 sandwiched and 4 over;
+    - verse3: 7 sandwiched and 81 with no way out.
+  - **Every tuck window in its table matches too.**
+  - **Two pieces are missing from its table,** as 48's was from 3o's:
+    - **x (48):** lead0/follow0 sandwiched 7 and over 4 (the stand-in hand-off at 973 to 980, and 997 to 998); lead6/follow6 sandwiched 12 and over 5 (the stand-in hand-off, and its parting at 1052 to 1060).
+    - **y (209, 4196 to 4223):** lead3/follow5 sandwiched 7 and over 3.
+    - They are the same kinds as the other tucks', but they belong in the totals.
+  - **S3.2 on PH (`bkS_PH`):** never sandwiched or over, no way out only at 1183. Past 3 mm only at 1275 (3.09 mm) and 1306 (3.52 mm, after the shot's last frame, 1296).
+- **The hand-offs' landings** (round 14's four, on PB and PF): I found the cause by comparing the bake with the chain at the same u, in his hand's own frame.
+  - At 987 his middle and ring fingertips were 43 to 44 mm from the chain's, while her wrist matched within 0.4 mm.
+  - The chains opened his fingers 55 to 72 mm in about one frame, and the rig caps finger speed.
+  - Every pose had passed, so neither the hold agent's measure nor mine could see it.
+  - Rebuilt with the fingers opening about 1 cm a frame and played exactly, all five play clean (b60, b84, 48 twice, 171).
+- **By eye:**
+  - **S3.2's clips on PH:**
+    - her fingers come off his index, her hand turns, and the hands meet upright, palm to palm, as the human chose;
+    - the wrist bend at 1221 is hidden by her sleeve, and at 1222 it reads as a flick;
+    - at 1223 to 1224 her hand is edge-on and looks briefly like a loose fist.
+    - **Sent to the human** (13:20) as work in progress, with the list of what's still wrong.
+  - **S4.6a's forearm overlap (1916 to 1923):** accepted. At the shot's framing the couple is small at the frame's edge, and one sleeve reads as passing in front of the other.
+  - **S5.7:** the couple is too small to read.
+  - **S6.8a doesn't see 192's hold.** My review of 3o said it "opens S6.8a", from the shot's list of hidden dancers, not from its view. I was wrong; the agent's sheet shows floor and wall only.
+- **The palm-on-index threshold is 3 mm** (decisions 183). Her palm on his index at 1.8 to 2.9 mm through b60's unhook is the I hold's own touch.
+- **Job 1 (after the let-go) isn't solved.**
+  - Clearing the target doesn't move the hand that's played. That hand runs 5 to 7 cm behind its target, and its turn back off the swivel's 300 to 400 degrees is rate-limited.
+  - 60 went back to the release by count, as decisions 181 allowed.
+  - The next try lifts her hand off his palm first, then keeps her played hand clear (decisions 183).
+- **PG can't be the installed config:**
+  - **A 23 cm elbow snap at 48 (1065 to 1066):** the 60-degree turn-step cap cut 48's release short, and her arm's return was cut off at count 7.
+  - **lead6/follow6's wrist,** 111.9 degrees past its limits (OF's: 58.4).
+  - **85 snaps against H3L** (ND's: 68).
+- **Taken** (decisions 183): PG plus the rebuilt hand-offs as the base for stage 3q, not installed.

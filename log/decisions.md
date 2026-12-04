@@ -3675,3 +3675,28 @@ Decisions 173, 178 to 181; human interventions 59.
   - The target is a corner of 0.25 mm a degree or less, using the smallest smoothing that passes every rule.
   - The taken swivels stay taken until their smooth versions pass.
 - **Machine share:** while the rig gates, the hold agent runs at most 8 workers with torch's threads capped, and my re-checks at most 4.
+
+## 183. 2026-12-04 — Rig round 42, stage 3p: the rebuilt hand-offs play with their own fingers; 3 mm is the touch limit for her palm on his index; no tuck stops while her arm is still returning; after the let-go she lifts off before she turns back (agent, from production log 160; for M5)
+
+Decisions 173, 178, 181, 182; human interventions 59.
+- **The base for stage 3q** is PG plus the rebuilt hand-offs (lead2/follow3 at 60 and 84, lead0/follow0 and lead3/follow3 at 48, lead0/follow2 at 171), not installed. PG itself isn't installable:
+  - a 23 cm elbow snap at 48;
+  - lead6/follow6's wrist 112 degrees past its limits;
+  - 85 snaps against ND's 68.
+- **Fingers in a chain move no faster than 2 cm a frame,** in each hand's own frame, at the rate the rig plays.
+  - The rig plays a passing chain's fingers exactly: hand-offs now, swivels once their fingertip read passes.
+  - Everywhere else its finger cap stays.
+  - Every chain is read for this before it's sent, by the hold agent and by me.
+- **Her palm or fingers resting on his index at 3 mm or less is the I hold's touch.** Decisions 181's failure is a run of more than 3 frames past 3 mm.
+- **No tuck stops playing its hold while her arm's return is unfinished.**
+- **After the let-go,** at full table weight, her hand first lifts straight off his palm along its normal to 3 cm. Only then does the table hand her back, with the keep-apart acting on the hand actually played.
+- **A wrist far enough past its limits to read as an injury blocks installing,** whether or not a shot sees it. The partings get a wider and faster forearm twist.
+- **Swivel smoothing** (replacing decisions 182's 0.25 mm): a corner times the rate the rig plays must stay under about 2.5 cm. That is a corner of at most 1.3 mm a degree to 195 degrees and 0.75 mm from 195 to 300.
+- **S3.2 was sent to the human** as work in progress (PH), with what's still wrong:
+  - no way out at 1183;
+  - the hover at 1188 to 1202;
+  - the wrist flick at 1221 to 1222 and the edge-on hand at 1223 to 1224;
+  - 1275 at 3.1 mm;
+  - the hands above the frame during the turn;
+  - the shirt through her hair;
+  - the parting by count.
