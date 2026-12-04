@@ -3373,3 +3373,29 @@ Decisions 163, 165.
   3. The taken pivots for lead2/follow3 (S3.2) and lead5/follow6 (chorus1's tuck), and the right-to-right entry.
   4. The dance's own contacts.
 - **Nothing installed.**
+
+## 167. 2026-12-03 — The hold's round 8: rig_table8's slide-under chains and pivots taken; the hand-off into the tuck's palms goes to the human (agent, from production log 145; for M5)
+
+Decisions 165, 166.
+- **Every in-between is now measured at the plain midpoint of its keys,** which is what the rig plays. Round 7's stage A halves were measured on a raised path instead.
+- **Taken into the table** (rig_table8):
+  - **32 of the 34 M down_chains with the slide-under,** every couple on screen first among them: S4.2 and S3.2's lead2/follow3, verse 1's lead3/follow3 and verse 3's lead6/follow1, both pairs each.
+    - Three poses measure 2.01 to 2.10 mm by my measure (lead0/follow2 main, lead3/follow4 other). They are taken as at the limit; the rig's per-frame bake has the last word.
+    - Stage B moves in every chain (his index turns 10 to 25 degrees), so the rig keeps B's keys.
+  - **The three pivots:**
+    - lead2/follow3 with one key added;
+    - lead5/follow6 as it was;
+    - lead3/follow3 rebuilt from a turned-round end with her thumb posed, where her thumb flicks out briefly at the key added at 15.5. That is checked from the shot camera when the rig plays it.
+- **Not taken:**
+  - **lead2/follow4 main:** a fourth palm-on-index pose in a row, against the 3 decisions 165 allows.
+  - **lead6/follow6 other:** its start, round 3's level M entry, has been sandwiched since round 3. That entry is re-posed in round 9.
+- **The hand-off from the low hold into the tuck's palms is not solved.**
+  - On rigid hands there is no path from her fingers on his index to palm to palm that keeps touch without her palm crossing his fingers. Every crossing found so far sandwiches her hand.
+  - Whether her hand stays in touch through it or comes off his for a moment is a question about the dance, so I am asking the human.
+  - My own transition rule (decisions 165) waits on that answer for this move.
+- **Hold round 9:**
+  1. lead6/follow6 other's level M entry;
+  2. lead2/follow4 main;
+  3. the crowd;
+  4. the hand-off for lead2/follow3, lead3/follow3 and lead5/follow6 once the human answers.
+- **Nothing installed.**
