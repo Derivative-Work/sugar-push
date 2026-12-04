@@ -11543,6 +11543,217 @@ lead2/follow3's swivel (m11/swivel_b) arrived at about 01:12 and is in the final
 - `.venv/bin/python -B scratch/m3_dance/r42/g3h_brief.py MH bkS_MH`
 - `.venv/bin/python -B scratch/m3_dance/r42/kq.py MI H3L`
 
+### Round 42, stage 3m: the other hands at 1182, the cause at 1222, forearm files for every class tuck, the palms' place, beat 84's window (for decisions 177-ish)
+
+2026-12-04, 04:21 to about 06:00, in `scratch/m3_dance/r42/fz2` (backup from before the stage: `fz2_pre_s3m`). Base: MI (stage 3l's final). Window solves and spot bakes only, at most 4 of my Blenders through one lock. Nothing installed or committed.
+
+**The final config is `cfg/ML.json`.** It is MI plus two things.
+
+**S3.2's other hands kept apart:**
+- `hold_table.keep_apart` `["lead2/follow3/other"]`: the table never brings her left hand over his right and gives it no clearing lift;
+- `keep_apart_m` 0.06: her hand held 6 cm off his along the line between them, by the link's own weight;
+- `near_by_pair` 12 to 40 cm: the table takes that pair from 40 cm (the gate was 9 to 19);
+- `pair_beats` 58 to 61: all three only between beats 58 and 61 (about 1158 to 1218). (Job 1.)
+
+**S3.2's own settings kept to S3.2's tuck** (`tuck_palms.chain_beats` `{"lead2/follow3": [60]}`): hand-off z2, the swivel, the I re-form and the slower re-form. Keyed by the couple alone, they also played at lead2/follow3's second upright tuck, chorus1's beat 84. (Job 5.)
+
+**Gate:**
+- **The full gate is MK's** (`g3m_gate.sh MK bkMK`: 3l's gate plus a window for beat 84, `rx/MKz`, bakes `z*`). MK is ML without `chain_beats`.
+- **ML's rotation1 window** is MK's to 0.0 cm. MK's own windows are P6's in rotation1 and MI's in chorus1, chorus1 without the lean, verse1 and verse3, all to 0.0 cm.
+- **ML differs from MK only at beat 84** (16.4 cm). That window is solved, baked and tested on its own (`rx/MLz`, `bkML`).
+- So the main hands, every other dancer and every other window are MI's.
+
+**Answer first.**
+- **Job 1:** fixed. S3.2's other hands (his right, her left) are kept apart from 1174 to 1207: never joined, at least 8.5 mm apart, 1.5 to 2 cm through the dance's two-hand moment. The brush at 1182 (his index on the back of her hand, no way out) is gone. The main hands and everyone else are unchanged.
+- **Job 2:** the cause is her skin, bent by her wrist.
+  - The rig's hands at 1222 are where the chain puts them: her hand bone within 2.1 mm and 2.6 degrees of the chain's sample, every finger joint within 0.9 mm.
+  - With her forearm's share of the skin carried by her hand bone (the hold agent's way), the hands are 1.55 mm apart.
+  - As rendered, her wrist 16.7 degrees past its limit moves the heel of her palm up to 7.5 mm onto his middle fingertip. That is the 16 mm.
+  - The fix is the hold agent's: check against MI's forearm with the forearm's share skinned, and keep her wrist inside there (sent).
+- **Job 3:** done: `out/forearm_class_tucks_MI.json` (19 tucks), with beat 84's entry corrected in `out/forearm_class_tucks_ML.json`. Both sent.
+- **Job 4:** not taken. Moving the palms toward her or higher doesn't reduce the overlap (29.9 to 38.8 mm). Only 6 cm toward him does (5 to 7 mm from 1249 on, 17.7 at 1245), and that bends her wrist 15 to 17 degrees past through the palms.
+- **Job 5:** no chains were forwarded. Beat 84 now has its own gate window, and it breaks the human's rules either way: 18 frames sandwiched or over with S3.2's chain playing there (as in MI), and 18 with the stand-ins (ML). It needs its own chains. ML keeps S3.2's to beat 60, and the forearm file's beat-84 entry is re-exported from ML (`out/forearm_class_tucks_ML.json`, sent).
+- **Job 6:** her wrist as they part isn't helped by a longer arm solve or a slower parting (the latter breaks the re-form). The snap at 1221 is the chain's own step.
+- **S4.2:** still matches H3J, 0.0 cm (lead2 and follow3, 1455 to 1535).
+- **Gate:** the four windows are MI's except S3.2's 1182 (no over in rotation1 now). 63 snaps, as MI.
+
+**Job 1, rotation1 1182, S3.2's other hands (his right, her left).**
+- **What happens:**
+  - The dance joins both pairs of hands from about 1180; its link weight is 0.74 to 0.84 at 1180 to 1182 for each pair (`LINKDBG`, `logs/win_MIdbg.log`).
+  - The table only takes the other pair once her hand is within 19 cm of its place (the nearness gate, 9 to 19 cm), from 1183.
+  - So at 1182 the grip's own seating has the other hands together: his index on the back of her hand, 1.14 to 1.57 mm, no way out.
+  - From 1183 the table's forming lifts her hand clear and never settles it, and the hands stay apart while the link runs (to about 1210).
+  - `strip_before_1182_other.jpg` shows 1176 to 1190 at 4x.
+- **Trials** (spot bakes `bkJ1_<cfg>`, every frame 1174 to 1215 or 1210, both hand pairs):
+
+| Config | What | Other hands |
+|---|---|---|
+| P1 | the table takes the pair from 30 cm (`near_by_pair` 9 to 30) | 1182 clear; 1183 over (3.46 cm2) and 5.5 mm deep |
+| P2 | from 40 cm (12 to 40) | 1182 clear; the table brings her over and never settles her: 9.0 to 12.6 mm deep at 1188 to 1192 |
+| P3, P4 | P2 or P1, kept apart by the forming's clearing (`keep_apart`) | 1182 over again (0.93, 0.23 cm2): the clearing lifts her hand along its back and up, into his index |
+| P5 | P2 kept apart, her hand pushed 4 cm off his (`keep_apart_m`) | 1183: his index on her back 0.01 cm2, no way out |
+| **P6** | **the same at 6 cm (taken)** | **never joined; at least 8.5 mm apart (1184), 1.5 to 2 cm from 1185 to 1197** |
+
+- **P6 against MI:** the main pair's hands are MI's to 0.000 cm and every other dancer's to 0.0 cm. Only the other hands move, by up to 9.4 cm (his right) and 14.2 cm (her left), from 1177 to 1211.
+- rotation1's snaps are MI's (29), its wings 4 as MI.
+- `strip_after_1182_other.jpg` shows 1176 to 1200 at 4x: her fingers above his thumb and index, not touching.
+- The table still lists the other pair as held (weight to 0.98 at 1189 to 1193), so the brief's touch rule counts its apart frames, as it did in MI (1189 to 1199).
+
+**Job 2, the hand-off at 1222: the cause is her skin bending with her wrist.** `cmp1222.py` exports the rig's two hands from `bkS_MH` at 1221, 1222 and 1223 in the hold agent's format (A, B, AF, BF, kL, kF; also `M_his`, `M_her`), in his hand bone's frame (`out/rig1222/rig_<frame>_<full|rigid>.npz`). Each frame is exported two ways:
+- **full:** as rendered, with every bone's share, her forearm's included;
+- **rigid:** with the forearm's share riding the hand bone, as the hold agent's `hm.skin` builds its hands.
+
+The chain's samples at the same u (s056, s060, s063) are brought into that frame by his hand's rigid points (the hand bone and his four knuckles; fit 0.0 mm). Then compared:
+- **Her hand bone's place and turn:** within 2.1 to 8.0 mm and 2.6 degrees of the chain's. The rig's u at each frame isn't exactly the sample's u (1222 plays 0.597 to 0.60).
+- **Each finger's rotation, both hands:** each finger's second and third joints are within 0.9 mm of the chain's. The tips' keypoints differ by up to 7 mm only because the two tools draw tips at different lengths.
+- **The skin** (contact.py on the exports, `out/rig1222/contact_1222*.json`, `contact_1221_1223.json`) at 1222:
+
+| | His skin into hers | Nearest |
+|---|---|---|
+| Rig, full | 16.08 mm (his Middle3 into her palm; one sample, 0.05 cm2) | |
+| Rig, rigid | 0 | 1.55 mm |
+| Chain s060 | 0 | 0.81 mm |
+| His full, hers rigid | 0 | |
+| His rigid, hers full | 16.08 mm | |
+
+  - 1221 is 1.28 mm either way; 1223 is clear (4.94 mm).
+- **So it is her skin, bent by her forearm,** not her hand's place or either hand's fingers.
+  - Her wrist at 1222 is at 36.7 degrees of deviation, 16.7 past the palms' limit.
+  - 33 of her hand's 1568 vertices carry a share of her forearm (up to 0.48). The wrist bend moves 21 of them over 2 mm, up to 7.5 mm, at the heel of her palm, onto his middle fingertip.
+  - One sample point 16 mm inside, with the rest of the hands 1.5 mm apart, reads as her heel's skin folding rather than a hand going through.
+- **What would fix it, at the hold agent's end** (sent to the coordinator):
+  1. Check the chains with her forearm's share skinned from the rig's forearm (`hm.skin`'s `Kf`), not riding the hand bone.
+  2. Read her wrist against MI's forearm (the class forearm file of job 3), not H4I's. MI's is 17.9, 14.4, 7.8 and 16.7 past at 1219 to 1222, where H4I's read 0.1 at u 0.60.
+  3. Between u 0.53 and 0.62, keep her wrist inside the limits against it, or spread her hand's turn over more u so her forearm can follow.
+- **At my end,** her arm solve was the only lever. Last stage's faster elbow swings took 1222's wrist only to 13.1 and 11.6, and no more rates were tried.
+
+**Job 3, forearm files for every class tuck:** `out/forearm_class_tucks_MI.json` (sent at about 04:46). All 19 tucks from `out/upright_tucks.json`, in forearm_tucks' format (`exportfa.py`), config MI.
+- **Rows:** 104 to 106 per tuck, counts about 0.9 to 6.1.
+- **Windows** (each holds the whole tuck):
+  - `rx/MIw` (verse1, beats 44 to 54) for the three tucks at 48;
+  - `rx/MIr` (rotation1, 57 to 66) for 60;
+  - a new window from 3 beats before each other tuck to 7 to 11 after, `rx/MIt<beat>`: 22, 28, 74, 84, 92 (and 93), 126, 137, 171 (and 173), 179 (both), 185, 192, 209.
+  - chorus1's and verse3's gate windows end before the partings of 74 and 209.
+- **Her wrist past the palms' limits** (counts 1.4 to 5.6):
+  - lead2/follow3 60: 20 frames, worst 22.0;
+  - lead5/follow6 74: 35, 27.0;
+  - lead2/follow3 84: 19, 19.6;
+  - lead5/follow0 179: 5, 21.5;
+  - lead6/follow6 28: 5, 18.2;
+  - the other 14 tucks: 3 to 11 frames each, worst 8.8 to 15.9.
+- **Script:** `exp_class.sh` (three Blender runs to `out/forearm_class_part{1,2,3}.json`, merged).
+
+**Job 4, her forearm over his as the hands go up** (MI: 29.9 mm into his forearm at 1253 and 24.6 into his upper arm; over 10 mm from 1245 to 1256).
+- **Code:** `tuck_up.palms.toward_her_m` (new) moves where the upright palms meet along the line between their shoulders; `up_m` (existing) moves it up. Both are weighted by the palms' own weight, which fades over counts 2.8 to 3.6 (1241 to 1252).
+- **Trials:** rotation1 windows and spot bakes `bkL3_<cfg>`, 1236 to 1290 every frame. Columns: her forearm into his (armmesh), her wrist past its limit from 1236 to 1263, failures.
+
+| Config | What | Forearm into his | Wrist past, 1236 to 1263 | Failures |
+|---|---|---|---|---|
+| MI | | 29.9 at 1253 | 5.0 at 1250 (6 frames) | none |
+| N1 | palms 6 cm higher | 34.1 at 1252 | 5.0 (7) | none |
+| N2 | palms 6 cm toward her | 29.9 at 1253 | 5.0 (5) | none |
+| N3 | palms 10 cm toward her | 38.8 at 1251 | 9.1 (7) | none |
+| N4 | 6 higher and 6 toward her | 30.0 at 1253 | 4.9 (8) | none |
+| N5 | the raise over her head earlier (`tuck_up.to` 2.8 to 4.2; was 3.0 to 4.4) | 23.6 at 1251 | 14.0 (15) | sandwiched 1274 |
+| N6 | the raise later (3.3 to 4.6) | 50.6 at 1253 (his upper arm) | 8.7 (3) | sandwiched 1268, 1273 |
+| N7 | palms 6 cm toward him | 17.7 at 1245 to 1246; 5.2 to 7.4 from 1249 to 1261 | 17.2 at 1250 (16) | none |
+| N8 | palms 3 cm toward him | 41.2 at 1251 | 3.4 (4) | none |
+| N9 | 6 toward him and 4 higher | 17.9 at 1245; 5.3 to 7.2 from 1249 | 15.3 at 1250 (16) | none |
+
+- **Toward her side or higher doesn't help.**
+  - At 6 cm the palms' offset has faded by 1250 (his hand there is MI's to 0.0 cm).
+  - 10 cm toward her, or 6 cm higher, makes it worse.
+  - The raise earlier helps the forearm but puts his fingers across her thumb at 1274.
+- **Only 6 cm toward him helps the forearm** (N7, N9: 30 down to 5 to 7 mm from 1249 on). It costs her wrist 15 to 17 degrees past through the palms (16 frames), the bend the brief said not to add.
+- **3 cm toward him is worse** (N8, 41.2 mm). Her elbow's choice flips between the two sides of his arm, so the trend isn't smooth.
+- **His shoulder** is the same in every trial: past H3L's own range in this window by up to 2.7 degrees at 1261 to 1265, as in MI.
+- **Not taken.** My reading is that what's left is her arm's length against where the dance's own raise takes the hands. The palms' meeting would have to move toward him, with her elbow lower, for her wrist to stay in range; that is the arm solve's trade, not the palms' place.
+
+**Job 5, the other couples' chains:** none were forwarded in this stage.
+- **Beat 84's gate window:** lead2/follow3's second upright tuck (chorus1) now has one. `g3m_gate.sh` solves `rx/<cfg>z` (beats 81 to 91, lead2/follow3 captured) and bakes `z*` (1674 to 1790); `g3m_brief.py` reads it.
+- **What it showed:** S3.2's settings, keyed by the couple alone, played there too. `tuck_palms.chain_beats` (new) keeps them to the tucks at the listed beats. ML lists beat 60 only, so beat 84 plays the stand-ins every uncharted tuck plays.
+- **Beat 84, every frame 1674 to 1790:**
+
+| | Sandwiched | Over | Past 2 mm | Apart (touch rule) | Her forearm into his |
+|---|---|---|---|---|---|
+| MK (S3.2's chain played there, as in MI) | 9: 1684 to 1689, 1770 to 1772 | 9: same | 13, deepest 12.9 | 6 | 36.4 at 1727 |
+| ML (the stand-ins) | 13: 1690 to 1691, 1694 to 1697, 1733 to 1738, 1770 | 5: 1691 to 1694, 1771 | 28, deepest 21.8 at 1696 | 42 | 37.4 at 1727 |
+
+- **Under decisions 173 (ML):**
+  - hand-off: sandwiched 1690 to 1697, over 1691 to 1694, past 3 mm up to 21.8;
+  - palms: apart 1712 to 1713 at 5.9 mm, which breaks the rule;
+  - pivot: sandwiched 1733 to 1738, apart 1746 to 1753 (8 frames), which breaks the rule;
+  - her head 3.2 mm at 1760.
+- **Neither is right.** Beat 84 needs its own hand-off and swivel. The forearm file's beat-84 entry is re-exported from ML's window, so the hold agent builds on the stand-in arm, not on S3.2's chain played there (`out/forearm_class_tucks_ML.json`, `exp84.sh`; sent).
+
+**Job 6, as time allowed:**
+- **Her wrist as they part** (13.6, 22.0, 10.3 degrees past at 1282 to 1284; spot bakes `bkL6_*`, 1270 to 1316):
+  - Q1, her arm solved to the palms' limits on to count 5.9 (was 5.6): unchanged. The solve is already running there and can't get her wrist inside.
+  - Q2, the parting over counts 5.1 to 5.7 (was 5.2 to 5.6): 13.1, 20.9, 6.2. It also sandwiches the re-form at 1296 to 1297 (his fingers across her palm).
+  - Neither taken.
+- **The hand-off's snap at 1221** (7.5 cm at her wrist): it is the chain's own step, her knuckle 6.89 cm in a frame where the chain's u_time spacing puts it. Not touched, since no more rates were wanted; it is the hold agent's spacing.
+
+**The gate** (MK's: `g3m_gate.sh MK bkMK`, then `s3m_report.sh MK`, all in `out/report_MK.txt`, read after GATE_DONE; ML's beat 84 from `bkML`, above):
+- **The brief, the four windows:**
+
+| | joined | sandwiched | over | no way out | past 2 mm | palm on index | apart (touch rule) |
+|---|---|---|---|---|---|---|---|
+| MI | 1070 | 22 | 5 | 86 | 61 | 78 | 144 |
+| ML (MK) | 1069 | 22 | 4 | 85 | 61 | 78 | 133 |
+
+  - The difference is all S3.2's other hands.
+  - **rotation1:** 95 joined; never sandwiched; never over (MI: 1182); no way out only at 1183 (the main hands, as in MI); past 2 mm 9; palm on index 9; apart 23 (MI 34).
+  - **The main hands' line** is MI's.
+  - **The other hands** are joined only at 1266 to 1267: 18.5 mm deep at 1266, 13.5 cm2 within 1 mm. That is the dance's own free hands passing in the turn. No link joins them there (`LINKDBG`, `logs/win_MIdbg2.log`), and it is in KG and MI too. Not touched; it is inside S3.2's shot.
+- **Snaps against H3L:** 63, largest 7.5, MI's to the frame.
+- **Wings, lean, whip:** wings as MI (rotation1 4, chorus1 12, verse1 25, verse3 11); the lead-only lean 0.00 cm; the whip at 203 as KG.
+- **Her arm on the skin, and decisions 173 on every tuck in the four windows:** as MI. S3.2: 28.8 into his arm every 2nd frame; the hand-off past 3 mm only at 1222.
+- **S4.2:** lead2's and follow3's joints match H3L's to 0.0 cm over 1455 to 1535.
+
+**Pictures** (`renders/m5/hold_stage3m/`, plain-lit, 4x, side over above, labelled):
+- `strip_before_1182_other.jpg`: MI, 1176 to 1190.
+- `strip_after_1182_other.jpg`: P6, which is MK's rotation1 to 0.0 cm, 1176 to 1200.
+- The hands at 1221 to 1223 are npz, not pictures: `scratch/m3_dance/r42/out/rig1222/`.
+
+**Trials** (configs `cfg/<name>.json`, windows `rx/<name>r`):
+- **Job 1:** P1 to P6 (`bkJ1_*`); `MIdbg` and `MIdbg2` (link weights; `LINKDBG`).
+- **Job 4:** N1 to N9 (`bkL3_*`).
+- **Job 6:** Q1, Q2 (`bkL6_*`).
+- **Job 3's windows:** `rx/MIt<beat>`.
+- **The finals:**
+  - MJ: P6's settings for the whole dance. Stopped by PID during its bakes: it kept S4.2's other hands apart too.
+  - MK: the same kept to beats 58 to 61; the full gate.
+  - ML: MK with `chain_beats`; beat 84's window and bakes (`rx/MLz`, `bkML`).
+
+**Stopped by PID:**
+- MJ's gate script and its four bakes then running (`bkMJ` holds 5 partial bakes, untested).
+- My two background wait loops on MJ's gate log.
+
+**Slips:**
+- **MJ, the first final, put the kept-apart settings on the couple's hand pair for the whole dance.** S4.2 is the same couple in chorus1, and its window came out 25 cm off MI's, the other hands held apart in the sugar push. I caught it comparing MJ's windows with MI's before any test was read, stopped the gate, and added `pair_beats`. MK's windows are MI's to 0.0 cm outside rotation1, and P6's inside it.
+- **A safety check refused one command:** the line that re-ran `cmp1222.py` at 1221 to 1223, after the edit to its finger measure, because a nested `$(...)` made it unreadable. The command deleted nothing; it was split into the edit and a plain loop and sent again.
+- **The first class forearm file** (`out/forearm_class_tucks_MI.json`, sent at 04:46) had lead2/follow3's beat-84 entry with S3.2's chain playing on it, since MI keyed the chain by couple. I found it with beat 84's gate window. The entry was re-exported from ML (`out/forearm_class_tucks_ML.json`, sent).
+- **Wait loops:** several ran past their timeouts and were checked again.
+
+**Code** (`fz2/blender/dance.py`; backup `fz2_pre_s3m`):
+- `hold_table.near_by_pair`, `keep_apart`, `keep_apart_m` and `pair_beats` (a hand pair's own nearness gate; a pair kept apart, her hand pushed off his along the line between them, no clearing; both only between the given beats);
+- `tuck_palms.chain_beats` (a couple's chains, I re-form and own re-form counts only at the tucks starting at these beats);
+- `tuck_up.palms.toward_her_m` (where the upright palms meet, along the line between the shoulders; not in the final).
+- **Scripts:**
+  - `cmp1222.py` (the rig's hands against the chain's in the hold agent's format);
+  - `exp_class.sh` (the class forearm file) and `exp84.sh` (beat 84's entry from ML);
+  - `g3m_gate.sh` and `g3m_brief.py` (beat 84's window);
+  - `s3m_report.sh`.
+
+**Commands:**
+- `ARM_DIAG_FULL=1 ./g3m_gate.sh MK bkMK; ./s3m_report.sh MK scratch/m3_dance/r42/bkMK`
+- `.venv/bin/python -B scratch/m3_dance/r42/cmp1222.py scratch/m3_dance/r42/bkS_MH/r2 <frame> <chain sample npz>`
+- `.venv/bin/python -I scripts/m5/contact.py out/rig1222/rig_<frame>_<full|rigid>.npz <chain sample npz> --no-slip --json ...`
+- `./exp_class.sh`
+- `LENS=200 DIST=0.9 HANDS=other ... shotcam.py -- rx/<cfg>r/cap.pkl rotation1 lead2,follow3 - renders/m5/hold_stage3m/<name> plain 1176:1200:1 360 360`, then `strip3e.py`
+
+**Housekeeping:** the manifest was run at the end with no time limit: rc 0, 112823 files in `MANIFEST.sha256` (05:57 to 05:59).
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the

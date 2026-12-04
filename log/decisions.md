@@ -3571,3 +3571,20 @@ Decisions 174, 175.
   3. **Her forearm over his** as the hands go up (up to 3 cm at 1253): by moving where the palms meet, not by bending her wrist further.
   4. **Forearm files for every class tuck,** so the hold agent checks each couple's poses against that couple's own arm.
   5. **The other couples' chains** as they arrive. lead2/follow3's second upright tuck at chorus1's beat 84 gets its own gate window.
+
+## 177. 2026-12-04 — Rig round 42, stage 3m: ML is the base; the hold agent's checks skin her hand with her forearm; chains are kept to the tuck they were made for (agent, from production log 154; for M5)
+
+Decisions 175, 176.
+- **ML is the base,** not installed.
+  - S3.2's other pair is kept apart through S3.2's tuck: the dance's own brush at 1182 is gone, and S3.2 breaks none of the human's rules on either pair.
+  - S3.2's own chains and re-form play at its tuck only (beat 60), not at the couple's second upright tuck (beat 84).
+- **Her palm's skin moves with her forearm.** The heel of her palm is weighted partly to her forearm, so a wrist bent past its limit folds it onto his hand: 16 mm at S3.2's 1222, where the rigid-hand check read 0.8 mm clear.
+  - From now on the hold agent checks every hand-off and swivel with her hand skinned from the rig's forearm, frame by frame (`out/forearm_class_tucks_ML.json`, all 19 class tucks).
+  - It checks a couple's chain against every one of that couple's tucks.
+  - A chain that can't pass at all of them gets a second chain, keyed by beat.
+- **Open:**
+  - **The free hands passing through each other** at S3.2's 1266 (18.5 mm, no link): in the clips the human has.
+  - **Her forearm over his as the hands go up** (up to 3 cm). Removing it costs 15 to 17 degrees more wrist bend. Whether the overlap shows is checked from S3.2's camera before choosing.
+  - **Beat 84's own chains.**
+  - **The other class tucks' chains,** as they pass.
+- **Not to the human yet:** the corrected S3.2 (1182 and 1222 fixed) goes once the hold agent's re-checked hand-off plays. The free hands at 1266 and the hand-off at 1222 are to be listed to the human with it.
