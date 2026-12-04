@@ -10772,6 +10772,308 @@ So the hover in the final is S3.2 1295 to 1296 and 1298 to 1311, verse3 4172 to 
 - **Reports:** `tuckrep.py H4Ir bk49 "lead2/follow3 tuck at 60 (rotation1)" 2.3 5.6`; `armclear.py H3Lr H4Ir lead2 follow3 1206 1290`; `tipmeasure.py H4Fr lead2 follow3 "lead2/follow3 tuck at 60 (rotation1)" 2.5 5.6 4`.
 - **Pictures:** `./pics3i2.sh H4I tip`; `./pics3i.sh H4F after nos42`.
 
+### Round 42, stage 3j: the snaps, the other couples' tucks, her arm against her head, the new sandwiches, the hand-off (for decisions 171-ish)
+
+2026-12-03 22:19 to 2026-12-04 00:11, in `scratch/m3_dance/r42/fz2` (backup before: `fz2_pre_s3j`). Base: H4I (stage 3i's final).
+
+**The final config is `cfg/JL.json`, with its full gate in `bkJL`.** It is H4I plus:
+- **The tip's ramp longer:** tuck_up.out 2.8 to 3.6 (was 3.0 to 3.5).
+- **The tuck's arm solve eases its swing in and out:** `arm_solve.acc_dps2` 4000, top speed still 240 degrees a second.
+- **Her arm kept off bodies a little harder:** `avoid_weight` 200 a metre (was 100).
+- **The keep-apart's push fades instead of stopping:** `own_apart.fade`.
+- **Her hand lifted off his palm along its normal:** up to 1.2 cm through the entry's blend and 1.5 cm through the parting (`entry_lift_m`, `part_lift_m`).
+- **The hold agent's hand-off chain for S3.2** (lead2/follow3, m10/handoff_e) in place of the old hand-off, played by its own u_time over counts 1.4 to 2.8 (`handoff_chains`, `handoff_carry_u` 0.45).
+
+JL plays exactly as JK, which used handoff_c (0.0 cm in all four windows). handoff_e's new key, at u 0.725, falls between two played frames.
+
+Window solves only. At most 4 of my Blenders, every launch through one lock. Nothing installed or committed.
+
+**Answer first.**
+- **Job 1, the snaps.** 52 new kinks against H3L, up to 5.8 cm a frame a frame (kq.py; the gate's own count: 47 new, 13 gone). H4J had 76, up to 7.4.
+  - 11 of the 52 are the hand-off chain's (rotation1 follow3, 1218 to 1226), where her hand's path jogs: 6.1 cm at 1220 and 7.3 cm at 1226.
+  - Without the chain the same settings gave 36 in three spans (J11).
+  - Not back to H3L's count. Each one left is listed below with its cause.
+- **Job 2, the other couples' tucks.** Captured, baked and checked against a before (H3L solved again with them captured):
+  - their hand-off and palms are the dance's own grip, as bad before as after: sandwiched, over, 11 to 23 mm through, decisions 150's test failing on every frame;
+  - the earlier tip doesn't make them worse;
+  - lead3/follow5's wrist and every couple's arm against his arm and her head got better.
+- **Job 3, her upper arm into her head and his arm.** Measured on the skin with a new check:
+  - the final is about where H4J was: her head 13 to 32 mm, his arm 4 to 30 mm;
+  - the dance's own arm (H3L) already goes 19.5 and 21.9 mm into her head (S3.2, verse1) and 35 to 46 mm into his arm;
+  - not solved: with her shoulder where the dance puts it, there is no elbow place that keeps her arm out of her head with her wrist in range.
+- **Job 4, the new sandwiches.**
+  - chorus1 1513 to 1514: fixed (the entry's lift), leaving 8 frames apart at 1506 to 1513.
+  - verse1 1048 to 1049: not fixed; her hand is already the dance's own there.
+  - verse3 4228: not fixed; the dance's own hands letting go.
+- **Job 5, the hand-off for S3.2.** Played, and the per-frame tables written for the hold agent (`out/handoff_frames_{JL,JM,JN,JO}.json`):
+  - never sandwiched or over, apart 1223 to 1225 only;
+  - 12.5 mm at 1221 and 4.0 mm at the landing (1226);
+  - her wrist 31.9 past at 1226.
+  - Re-spacing it by her hand's travel (JM) made it worse.
+  - Letting her forearm lead by 3 frames (JN) takes the landing's bend from 31.9 to 13.9, spread over 5 frames.
+  - The other two couples' hand-offs hadn't arrived.
+- **Job 6:** not reached.
+- **S4.2:** JL's is H3L's to 0.0 cm for lead2 and follow3 over 1455 to 1535. It still matches H3J; the clips are not re-rendered.
+- **The gate on JL, all four spans** (g3h_brief; the other couples are in the tuck tables):
+
+  | | JL | H4J | H3L |
+  |---|---|---|---|
+  | joined pair-frames | 1,049 | 1,046 | 1,081 |
+  | sandwiched | 23 | 26 | 23 |
+  | over | 8 | 5 | 7 |
+  | no way out | 86 | 86 | 90 |
+  | past 2 mm | 63 | 81 | 135 |
+  | her palm on his index past 2 mm | 74 | 85 | 84 |
+  | apart while held | 174 | 174 | 181 |
+
+  The overs went up because S3.2's re-form after the tuck is over again at 1311 to 1313 (his index on the back of her fingers, 0.6 to 1.9 cm2, 2.1 mm at 1312). H4J and JF had none there. JL differs from JF by the faster easing (4000), the harder avoidance (200) and the hand-off chain. I haven't traced which of them brought it back.
+
+**The trials** (configs `cfg/J1.json` to `cfg/J11.json`, `JF`, `JH` to `JO`; windows `rx/J*{r,w,c,v}`; kinks by `kq.py`, which runs kinks.py against H3L's own windows, so every kink listed is new against H3L; H4J (= H4I) by the same count: 76, up to 7.4 cm):
+
+| Config | What changed from H4I | New kinks (spans) | S3.2 pivot wrist (frames, worst) | Head (capsules, S3.2) |
+|---|---|---|---|---|
+| J1 | tip 2.8-3.7; her swing 120/s, eased at 600/s2 for every table hold; push eased at 3 m/s2 | 46 (all), up to 11.4 | 8, 13.3 | 9.0 |
+| J2 | tip 2.7-3.9; swing 90/s at 300/s2; push 0.2 m/s at 1.5 m/s2 | 51, up to 16.0 | 14, 11.9 | - |
+| J3 | J1 + the push fading + lifts | 46, up to 11.4 | as J1 | 9.0 |
+| J4 | J3 + harder avoidance | 46, up to 11.4 | as J1 | 1.9 |
+| J5 | tip 2.8-3.6; only the tuck's swing eased (240/s, 2000/s2); push fading; lifts; harder avoidance | 42, up to 5.8 | 21, 63.0 | 6.4 |
+| J6 | J5 with 4000/s2 and tip 2.9-3.6 | 44 (r, w), up to 6.1 | - | - |
+| J7 | J5 with tip 2.6-3.8 | 23 (r, w), up to 5.2 | 23, 48.6 | 6.0 |
+| J8 (= JF, gated) | J5 with H4I's avoidance | 34, up to 5.8 | 12, 10.2 | 6.7 |
+| J9 | J8 with tip 2.7-3.7 | 27 (r, w, c), up to 5.2 | 5, 1.9 | 5.7 |
+| J10 | J8 with the tuck's swing eased at 4000/s2 | 38 (r, w, c), up to 5.3 | 4, 4.2 | 4.3 |
+| J11 | J10 with her arm kept off bodies at 200 a metre | 36 (r, w, c), up to 5.2 | 4, 4.2 | 4.3 |
+| JH | JF plus the hold agent's hand-off chain for S3.2 | rotation1 only | 13, 8.9 | - |
+| JK, JL (final) | J11 plus the hand-off chain (handoff_c, then handoff_e), its carry-over faded by u 0.45 | 52 (all four), up to 5.8 | 4, 4.2 | 4.3 |
+| JM, JN, JO | JL with the hand-off re-spaced, or her forearm leading by 3 or 6 frames | rotation1 only | (job 5) | - |
+
+- **Easing every table hold's swing (J1 to J4) made a new kind of snap.** Held back, the swing lagged its best by up to 30 degrees, and when the table let the hand go the elbow went back to the dance's own in one frame: follow2's left elbow 9.6 cm at verse1 964, and follow3's left 6.7 cm at rotation1 1206. So J5 on eases only the tuck's arm solve.
+- **Slowing the tuck's swing to 120 or 90 a second** took most of the tucks' elbow kinks out but put her wrist past again, up to 37 degrees in verse1's pivot (J1).
+- **The harder avoidance** (1 cm through costing three times the wrist at its limit, the sleeve's centimetre, a 10 cm head) put S3.2's wrist up to 63 degrees past (J5) and still left her upper arm 6.4 cm into her head's capsule. So J8 keeps H4I's.
+- **The longer tip** takes the leads' elbow kinks and the other couples' followers' kinks down, but by 3.5 his hand isn't fully over, so S3.2's pivot starts with her wrist further past (J7: 2.6 to 3.8).
+- **Easing at 4000 instead of 2000** (J10, J11): the arm keeps up. Her upper arm in S3.2's pivot is back near H4J's on the skin (25.5 mm into her head against JF's 48.9), and the wrist is better, for about 5 more kinks.
+
+**Job 1, the snaps** (`kq.py`: kinks.py run against H3L's own windows, so every kink counted is new against H3L; the gate's own kinks file against H3L's gives 47 new and 13 gone).
+
+What JL changes from H4I to take them out:
+- the tip's ramp, 2.8 to 3.6 (0.8 counts, not 0.5);
+- the tuck's arm solve easing its swing (speed changes by at most 4000 degrees a second a second, top speed 240);
+- the keep-apart's push fading instead of stopping (every pairing seen in the span kept; the push fading with the hands' distance near 30 cm, in a whip, and as the table takes the hands).
+
+JL has 52, up to 5.8 cm a frame a frame (H4J 76, up to 7.4). Each one left:
+- **The hand-off chain (11):**
+  - rotation1 follow3's right wrist at 1218 to 1222 and 1225 to 1226 (up to 5.6);
+  - her right elbow at 1218, 1220, 1221 and 1225 (up to 5.2).
+  - Her middle knuckle steps 6.1 cm at 1220 (the lift-off) and 7.3 cm at 1226 (the landing), against 1 to 3.6 elsewhere. The chain's own timing puts about 7 cm of travel in its last 0.03 of u.
+  - Without the chain (J11) these frames don't kink.
+- **The tip** (the hands turning over in 0.8 counts). The leads' left elbows and the followers' that follow them:
+  - verse1, the class's tuck at 48:
+    - lead0 at 1000 and 1018 (3.9);
+    - lead3 at 1001, 1010, 1016 and 1026 (3.4);
+    - lead6 at 1027 (3.0);
+    - follow6's right elbow at 1000 (4.3);
+    - follow3's at 1000 to 1001 and its wrist at 1009;
+  - rotation1: lead2's left elbow at 1239 (3.2) and follow3's right elbow at 1238 to 1240;
+  - verse3: lead3's left elbow at 4240 to 4241 (5.8) and follow5's right elbow at 4227 (3.2), their tuck at 209.
+  - A longer ramp takes more of them out (J7, 2.6 to 3.8: 23 in rotation1 and verse1, against 30). But then his hand isn't over by count 3.5 and S3.2's pivot starts with her wrist further past.
+- **A step at count 5.6 in verse1's tuck at 48:** follow0's right wrist at 1050 (5.2), follow6's at 1050 (3.3), follow3's right elbow at 1043, 1047 and 1050 (4.7) and wrist at 1046.
+  - H3L has the step too (follow0's wrist moves 5.7 cm at 1050 against 4.2 either side). The tip's change makes it bigger.
+  - I didn't find what moves at that count for couples the table doesn't hold.
+- **The keep-apart,** as in stage 3i's H3X: rotation1 follow2's right wrist at 1201, 1203 and 1222 (3.4); verse1 follow4's right elbow at 935 (3.7), follow2's right wrist at 1005 (3.2), follow0's left elbow at 1028 (3.4). Fading the push didn't take these out: they are the push itself, not its stopping.
+- **The parting and the re-form after the tuck:**
+  - rotation1 follow3's right wrist at 1284 and 1286 and elbow at 1294;
+  - verse1 follow0's right elbow at 1064 and 1068, follow6's at 1055 and 1068;
+  - lead3's left elbow at 1043 and 1053.
+- **The arm solve:** chorus1 follow6's right elbow at 1517 (3.1, the swing starting in the palms).
+- **Others:** rotation1 lead2's left shoulder at 1265 (2.0, in H4J too).
+
+**Job 2, the other couples' tucks.**
+
+The windows now capture three more couples, and the gate bakes them (pieces x and y in `bkJL`):
+- verse1's lead0/follow0 and lead6/follow6, the class's tuck at 48;
+- verse3's lead3/follow5, its tuck at 209; the window ends at its count 3.9, so its pivot is cut short.
+
+Their before is H3L solved again with them captured (`cfg/H3Lx.json`, H3L's windows to 0.0 cm; bakes `bkH3Lx`).
+
+None of the three is a table couple, so their hands are the grip rig's own throughout. The changes that reach them are the tip's new counts (they tip with the rest) and the keep-apart.
+
+Wrists come from `out/forearm_others_{H3Lx,JL}.json` (exportfa.py); the rest from `tuckrep2.py`, `armclear.py` and `armmesh.py`.
+
+| Couple | Phase | Before (H3L) | After (JL) |
+|---|---|---|---|
+| lead0/follow0 | hand-off | sandwiched 5, over 4, past 2 mm 15 (21.4) | sandwiched 5, over 4, past 2 mm 15 (21.3) |
+| | palms | past 2 mm 14 of 14 (11.7) | 14 of 14 (11.4) |
+| | pivot | past 2 mm 28 of 28 (16.7); her wrist past on 7 (10.5) | 28 of 28 (16.4); her wrist past on 1 (1.4) |
+| | parting | sandwiched 1050 | sandwiched 1050 |
+| lead6/follow6 | hand-off | sandwiched 6, over 3, past 2 mm 10 (22.6) | sandwiched 6, over 3, past 2 mm 10 (22.5) |
+| | palms | under 1 cm2 on 11 of 14 | under 1 cm2 on 14 of 14 |
+| | pivot | past 2 mm 8 (10.9), under 1 cm2 on 22; his wrist past the palms' limits on 4 (3.1) | 7 (10.9), under 1 cm2 on 28; his wrist inside |
+| lead3/follow5 | hand-off | sandwiched 6, over 3, past 2 mm 10 (21.4) | sandwiched 6, over 3, past 2 mm 10 (21.5) |
+| | palms | under 1 cm2 on 12 of 14 | past 2 mm 8 (8.4), under 1 cm2 on 14 |
+| | pivot (to count 3.9) | past 2 mm 4 (8.4); her wrist past on 5, 169.9 at 4241 | 9 (8.4); her wrist past on 2 (2.8) |
+| all three | skin into his arm / her head (mm) | lead0/follow0 7.3 / 0; lead6/follow6 31.5 / 0; lead3/follow5 13.0 / 59.4 | 6.7 / 0; 0 / 0; 11.5 / 0 |
+
+- **Their hand-off** (counts 1.4 to 2.8) is the dance's own grip turning over:
+  - sandwiched on 5 to 6 frames, over on 3 to 4, and up to 21 to 23 mm through in each;
+  - the same frames and depths before and after: the earlier tip doesn't reach it.
+- **Their palms and pivot don't make a hold:**
+  - lead0/follow0: through by 11 to 17 mm the whole way, before and after;
+  - lead6/follow6: under 1 cm2 on most frames, before and after;
+  - lead3/follow5: through by up to 8.4 mm.
+  - Decisions 150's test fails on every frame, before and after.
+  - They have no table entry. A palms entry and the hold agent's swivel for them would be the fix; the rig can play them as it does lead2/follow3's.
+- **Wrists:**
+  - Hers are inside the palms' limits through the pivot, with lead3/follow5 much better than before: 2.8 degrees past at most, against 169.9 at 4241 before.
+  - His are past his base limits in the upright palms, as for every couple, and inside the palms' limits throughout.
+- **Bodies:**
+  - Capsules: only forearm against forearm near the hands, 1.5 to 1.7 cm.
+  - On the skin, better after than before: his arm 0 to 11.5 mm (before 7.3 to 31.5); her head 0 (before 59.4 mm for lead3/follow5 at 4240).
+
+**Job 3, her upper arm into her head and into his arm.**
+- **A new check on the skin** (`armmesh.py`, on a gate's bakes, every 2nd frame): her right upper arm and forearm (skin and sleeve together) against her own head and neck (skin, closed at the cut; her hair left out) and his upper arms and forearms (skin and sleeve, closed). Depth is how far her vertices are inside, by winding number (handgeo.signed).
+  - The capsules the rig solves with (`armclear.py`) are coarse: a 10 cm head against a 4.5 cm upper arm. They say 2 to 4 cm where the skin says 1 to 3.
+- **Deepest, mm, into her head / into his arm:**
+
+  | Config | S3.2 | verse1 | chorus1 (lead5/follow6) |
+  |---|---|---|---|
+  | H3L, the dance's own arm | 19.5 (1272) / 45.6 (1258) | 21.9 (1034) / 35.4 (1013) | 0 / 39.0 (1536) |
+  | H4J (= H4I) | 22.0 (1274) / 25.9 (1248) | 32.3 (1036) / 9.3 (1048) | 13.1 (1551) / 4.0 (1524) |
+  | JF (= J8: swing eased at 2000) | 48.9 (1276) / 30.0 (1258) | 39.3 (1036) / 39.4 (1011) | 14.3 (1551) / 4.0 (1526) |
+  | J10 (eased at 4000) | 25.5 (1274) / 29.6 (1252) | 31.5 (1036) / 10.5 (1011) | 12.9 (1552) / 4.1 (1530) |
+  | J11 (4000, avoidance at 200) | 25.5 / 29.6 | 31.5 / 10.5 | 9.1 (1552) / 4.1 |
+  | JL (final, = JK) | 25.5 (1274) / 29.6 (1252) | 31.5 (1036) / 10.5 (1011) | 13.0 (1551) / 4.1 (1526) |
+
+- **Into his arm:** the arm solve already took this from 35 to 46 mm (the dance's own) down to 4 to 30.
+- **Into her head:** it went up, at the end of the pivot and the turned pose (counts 4.6 to 5.3), as her hand passes over her head.
+- **Easing the swing slowly** (JF) makes both worse: the arm lags its best place. That is why the final eases it at 4000, not 2000.
+- **Keeping her arm off harder** (J4, J5: 1 cm through costing three times the wrist at its limit, the sleeve's centimetre, a 10 cm head) lowered S3.2's head overlap (capsules 1.9 cm in J4), but S3.2's wrist went to 63 degrees past (J5), and verse1 and chorus1 didn't move.
+- **So with her shoulder where the dance puts it,** her elbow's circle has no place that keeps her upper arm out of her head while her wrist stays in range at counts 4.6 to 5.3.
+- **What would get her elbow to circle above her head:** her shoulder rising and her body turning under (the dance's own), or the swivel chain choosing a slant that lets her forearm stand more upright under his palm.
+
+**Job 4, the new sandwiches** (JK's bakes):
+- **chorus1 1513 to 1514** (lead5/follow6, the palms entry's blend): fixed. Lifted off his palm by up to 1.2 cm through the blend (`entry_lift_m`), never sandwiched or over at 1506 to 1518, but apart at 1506 to 1513 (8 frames, above the touch rule's 3).
+- **verse1 1048 to 1049** (lead3/follow3, the parting): still sandwiched, 13.9 mm at 1046 to 1048.
+  - Her hand's weight is already 0 by 1047, so the hand there is the dance's own.
+  - The parting lift (`part_lift_m`) moves the table's target, which her hand no longer follows by then. So it does nothing.
+  - What it needs is the parting itself: her hand off his before her weight goes.
+- **verse3 4228** (lead6/follow1 letting go): still sandwiched, 0.5 mm deep, no way out at 4228 and 4231.
+  - The table holds nothing there (weight 0 from 4225); it is the dance's own hands as they let go, and the keep-apart's push is too small to clear it.
+  - H3L had 6.5 mm and an over at 4230 there.
+
+**Job 5, the hold agent's hand-off for S3.2** (m10/handoff_c, `cfg/JH.json` then the final JK; code: `_ht_handoff_chain` and the hand-off block in `table_hold`; config `tuck_palms.handoff_chains`, `handoff_carry_u`):
+- **How it plays:**
+  - over the hand-off's counts 1.4 to 2.8, u by the counts, the chain's own keys at their u_time (37 poses, 17 keys plus its start, the level I from its "from" entry);
+  - it lands on the palms entry at u 0.74 and holds it to 2.8;
+  - the rig's low hold as it is at count 1.4 is carried onto the chain's start and faded out by u 0.45 (by its end in JH), so the apart leg (u 0.50 to 0.73) is the chain's own;
+  - both hands' fingers are the chain's;
+  - from 2.8 the entry plays straight (no blend from 3f's palms);
+  - her arm is solved to it as in the tucks.
+- **The first try crashed:** the finger weight went over 1 with the chain, and mathutils' slerp refused it (`logs/old_win_JHr_slerp_error.log`). The weight is now capped at 1; that changes nothing where it was 1 or under before.
+- **Played in JH** (`bkJH`, every frame, 1196 to 1316):
+  - never sandwiched, never over, always a way out;
+  - past 2 mm at 1206 (2.4), 1220 (4.9), 1221 (12.7 with no area within 1 mm: a single fingertip), 1226 (3.9) and 1227 (2.0);
+  - not touching at 1224 to 1225 only (2 frames);
+  - her wrist past the palms' limits on 7 hand-off frames, worst 26.7 at 1226 (the landing's turn).
+- **In the final (JL, handoff_e; per frame in `out/handoff_frames_JL.json`; bake of every frame `bkJLh`):**
+  - never sandwiched, never over, always a way out;
+  - past 2 mm at 1206 (3.4), 1207 (2.4), 1220 (4.9), 1221 (12.5) and 1226 (4.0); 2.0 at 1227;
+  - not touching at 1223 to 1225 only (4.9 mm at 1223, over 4 mm at 1224 to 1225);
+  - her wrist past at 1222 (2.5), 1226 (31.9) and 1227 (10.7).
+  - The landing lands well: from 1227 on, 4.9 cm2 at 1.6 mm.
+  - Her middle knuckle's path jogs at 1220 (6.1 cm) and 1226 (7.3 cm), which is 11 of the stage's new kinks. Sent to the coordinator (about 23:45).
+- **Re-spaced by her hand's travel** (JM; `handoff_frames_JM.json`):
+  - by distance the apart stretch would be 15.9 frames, so I compressed it to 7 and let the touching parts stretch;
+  - the path is even (steps at most 4.5 cm), but it is sandwiched at 1216 (13.8 mm) and 1219 (7.7 mm), and her wrist is 30 to 224 degrees past at 1217 to 1225: the arm can't follow the faster turn. Not taken.
+- **Her forearm leading** (`handoff_look_u`: her arm's swing chosen for where the chain will have her hand ahead):
+  - JN, 0.1 ahead (about 3 frames): her wrist past on 5 frames, worst 13.9 (JL: 3 frames, worst 31.9);
+  - JO, 0.2 ahead: 8 frames, worst 19.7.
+  - With the lead her wrist's skin touches his at 1223 (16.4 mm at a point).
+  - The coordinator's (b), a faster forearm turn in the apart stretch, changes nothing here: the table moves the wrist's roll into the forearm every frame, so the forearm's turn is already unlimited.
+  - Not in the final; reported for the next chain.
+- **Against the old hand-off** (JF, 1204 to 1236): sandwiched 1217 to 1219, her palm through his index 2.0 to 21.9 mm on 1206 to 1219, apart 1220 to 1228 (9 frames) and 1232 to 1235.
+
+**The unchanged-checks on JL** (`gate3f_checks.py`, `kinks.py`, `wing_check.py`, `whip_arms.py`): lean diff 0.00; arms moved outside their hand windows as H3L's own (follow1 21.2 cm at 1249, follow6 15.0 at 4239, follow4 5.3 at 1528) plus 1.0 to 2.0 cm for lead4, lead6, follow2, follow3, follow4 and follow6 (the keep-apart, as in 3i); kinks: 47 new against H3L's gate kinks, 13 gone, up to 5.8 (job 1); wings: chorus1 11 to 12, rotation1 3 to 7, verse1 23 to 25, verse3 12 to 11; whip 203 the same.
+
+**The gate on JL** (`g3j_gate.sh JL bkJL`: 3h's gate, every captured couple baked over its window and tested every frame, plus the other couples' pieces x and y; `g3h_brief.py`, which leaves the x and y pieces to the tuck tables): the totals are in the answer above. By pair against H4J (bk51), only the tuck couples change:
+- **S3.2's main pair:**
+  - sandwiched only at 1262 (the pivot; H4J also 1217 to 1219, the old hand-off);
+  - over 1311 to 1313 (new, the re-form);
+  - past 2 mm 10 frames, deepest 12.5 at 1221 (H4J 22 frames);
+  - apart 1188 to 1202, 1223 to 1225, 1268 to 1284, 1295 to 1296 and 1298 to 1310.
+- **verse1's lead3/follow3:**
+  - sandwiched 973 to 980 (the old hand-off, as H3L), 1026 and 1048 to 1049;
+  - over 974 to 976;
+  - past 2 mm 28 frames (deepest 22.4 at 979, the hand-off; H4J 31).
+- **chorus1's lead5/follow6:**
+  - sandwiched 1494 to 1497 (the hand-off, as H3L);
+  - past 2 mm at 1495 and 1540 to 1545;
+  - apart 1498 to 1513 and 1546.
+- **Every other pair** is as in H4J, frame for frame (S4.2's, verse3's, the dance's own contacts).
+
+**The tucks by phase on JL** (`s3j_report.sh JL`, all of it in `out/report_JL.txt`; frame by frame in `out/tuckrep_JL_{S32,v1,c1,v1l0f0,v1l6f6,v3l3f5}.txt`; counts 1.4 to 5.6): 
+
+| Tuck, phase | Her wrist past (frames, worst) | Past 2 mm (frames, deepest) | Sandwiched / over | Decisions 150 (3.4 to 3.8) |
+|---|---|---|---|---|
+| S3.2 hand-off (the chain) | 3, 31.9 at 1226 | 6, 12.5 | 0 / 0 | |
+| S3.2 palms | 0 | 0 | 0 / 0 | 2 of 2 |
+| S3.2 pivot | 4, 4.2 | 6, 9.7 | 1262 / 0 | 6 of 6 |
+| S3.2 turned, parting | 1, 2.6; 4, 23.7 at 1284 | 0 | 0 / 0 | |
+| verse1 hand-off (old) | 4, 13.4 | 11, 22.4 | 973 to 980 / 974 to 976 | |
+| verse1 palms | 0 | 6, 13.3 | 0 / 0 | 2 of 2 |
+| verse1 pivot | 0 | 8, 10.7 | 1026 / 0 | 6 of 6 |
+| verse1 turned, parting | 6, 4.9; 0 | 0; 3, 13.9 | 0; 1048 to 1049 / 0 | |
+| chorus1 hand-off (old) | 5, 10.2 | 12, 20.5 | 1494 to 1497 / 0 | |
+| chorus1 palms | 7, 15.7 | 0 | 0 / 0 | 2 of 2 |
+| chorus1 pivot | 14, 16.2 at 1527 | 6, 11.7 | 0 / 0 | 5 of 5 |
+| chorus1 turned (to the window's end) | 1, 3.1 | 0 | 0 / 0 | |
+
+- A way out on every one of these frames.
+- Apart (not joined): S3.2 2 hand-off frames, 7 pivot, the turned and parting; verse1 11, 1, 0, 5, 2; chorus1 12, 0, 7, 2.
+- His wrist is inside the palms' limits throughout (counts 2.5 to 5.6) for all six couples. Against his base limits it is past in the upright palms, as before.
+- The other couples' rows are in job 2.
+
+**S4.2:** JL's chorus1 window is H3L's to 0.0 cm for lead2 and follow3 over 1455 to 1535 (and so H3J's). It passes exactly as before; its clips are not re-rendered.
+
+**Pictures** (`renders/m5/hold_stage3j/`):
+- `strip_final_tuck_{S32,v1,c1}.jpg` (JL, counts 2.5 to 5.6) and `strip_final_tuck_{v1_l0f0,v1_l6f6,v3_l3f5}.jpg` (the other couples), 4x, side over above, every 3rd frame, labelled;
+- folders `final_tuck_*`: S3.2's rendered from JL; the others from JK, which is JL to 0.0 cm. The before for the three tucks is stage 3i's `strip_tip_tuck_*` (H4I).
+- `old_JF/` and `old_JK_final_tuck_S32/` hold renders of configs that are not the final (JF; JK's S3.2 before JL).
+
+**Trials and stops** (all by PID):
+- J6's spot bakes and verse3 window were stopped once J5 was better (spot.sh 1281077 and its children; window 1289263 and its timeout 1289260).
+- J9's verse3 window was stopped to free a slot for JF's gate (1312933 and its timeout 1312930).
+- JF's gate ran to the end.
+- JK's gate was stopped in its bakes when handoff_e came (gate 1362352 and its children; bakes 3, by PID). JK is JL to 0.0 cm.
+- H3Lx is H3L solved again to capture the other couples, as their before (H3L to 0.0 cm).
+
+**Slips:**
+- Twice a wait loop timed out and I took its following line for the gate's end. JF's first brief was read with 11 of 45 contact files written: its verse1 and verse3 depths were zero. I re-ran it once GATE_DONE was in the log, and every number here is from finished gates.
+- The hand-off's first window crashed on a finger weight over 1 (now capped).
+- The scripts now wait for each bake's meta.json, its last file, before testing (3i's `bk49x` race).
+
+**Debug prints:** KEEPDBG, LINKDBG and HTDBG print only when their variables are set. ARM_DIAG_FULL adds the whole-circle diagnostic and doesn't change what's played (by construction).
+
+**Housekeeping:** the manifest was run at the end with no time limit: rc 0, 106,435 files, finished 00:10, with every renders/m5/hold_stage3j/ file in it and none newer than it; no other manifest run going.
+
+**Code** (`fz2/blender/dance.py`):
+- `_SWIVEL_ACC`, `_SWIVEL_VEL`: the swing's acceleration limit, used only by the tuck's arm solve (`arm_solve.acc_dps2`; `hold_table.swivel_acc_dps2` for every hold, which made snaps);
+- `_AVOID_OPT` (`avoid_weight`, `avoid_arm_pad`, `avoid_fa_frac`, `avoid_head_r`);
+- the keep-apart's `acc_mps2` and `fade`;
+- the palms' `entry_lift_m` and `part_lift_m`;
+- `_ht_handoff_chain` (with `handoff_respace` and `handoff_apart_max_u`), `handoff_chains`, `handoff_carry_u` and `handoff_look_u` (`_arm_back`'s `look`);
+- the finger weight capped at 1.
+- Scripts: `kq.py`, `armmesh.py`, `tuckrep2.py`, `spot.sh`, `g3j_gate.sh`, `pics3j.sh`, `s3j_report.sh`, `handoff_frames.py`; `tuckstrip.py` takes `FTF`.
+
+**Commands:**
+- `ARM_DIAG_FULL=1 ./g3j_gate.sh JL bkJL`
+- `./s3j_report.sh JL scratch/m3_dance/r42/bkJL`
+- `.venv/bin/python -B scratch/m3_dance/r42/kq.py JL`
+- `.venv/bin/python -B scratch/m3_dance/r42/handoff_frames.py JL bkJLh lead2/follow3 1204 1236`
+- `.venv/bin/python -B scratch/m3_dance/r42/armmesh.py <bake> <lead> <follow> 2`
+- `./spot.sh <cfg> <bk> "<piece> <window> <span> <lead,follow> <a> <b>" ...`
+- `./pics3j.sh JK final` (JL's S3.2 by shotcam.py directly)
+- the exports, with `exp_fa.sh` and `exp_other.sh` from the session scratchpad: `out/forearm_tucks_JL.json`, `out/forearm_others_JL.json` (and `_H3Lx`).
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the

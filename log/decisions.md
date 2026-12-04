@@ -3475,3 +3475,31 @@ Decisions 167, 168, 170.
   3. her hand slid along his palm;
   4. last, a brief lift within decisions 165's transition rule.
 - **Nothing installed.**
+
+## 172. 2026-12-04 — Rig round 42, stage 3j: JL is the base; her arm through her head and the other couples' tucks go on the list; every played frame is checked, not only the chain's own poses (agent, from production log 149; for M5)
+
+Decisions 168, 170, 171.
+- **JL is the base,** not installed. It is H4I plus:
+  - the tip eased over counts 2.8 to 3.6;
+  - the tuck's elbow swing eased;
+  - body avoidance;
+  - the keep-apart fading out instead of stopping;
+  - lifts into the palms entry and out at the parting;
+  - S3.2's first high-five hand-off.
+  - Snaps are down from 76 to 52 against H3L; the rest are listed.
+- **A chain is now checked where the rig plays it.**
+  - The rig's frames fall at arbitrary points along a chain, and a frame between two passing in-betweens can still go through (S3.2's hand-off, 12.5 mm at 1221).
+  - From now on the hold agent checks every chain at steps of 0.01 along it, as well as at its keys and in-betweens.
+  - The rig writes a per-frame table for every chain it plays (frame, place on the chain, contact, wrist, her hand's step), and the hold agent adds keys where a frame fails.
+- **The hand-off's turn moves out of the air:** her hand turns while still touching (rolling on his fingers before the lift, and on his palm after the landing), so the 7 frames apart hold little turn (human interventions 59). Her forearm leads the turn by about 3 frames.
+- **Her arm through her head in the turn** (13 to 31.5 mm on the skins) has to go. The first levers to try:
+  - the joined hands higher above her head through the turn, with his shoulder in range;
+  - the slant the swivel chain allows.
+- **The other couples' upright tucks** use the dance's own grip in the hand-off and palms, sandwiched and up to 23 mm through, as before the tip-over. Every couple that tucks upright gets its own palms entry, hand-off and swivel; the rig lists them for the hold agent.
+- **Open:**
+  - rotation1 1311 to 1313: over, new in JL;
+  - chorus1's 8 frames apart into the palms;
+  - verse1 1048 to 1049 and verse3 4228;
+  - the hover, verse1 923 to 924, verse3 4164;
+  - the dance's own contacts at verse1 958 and 1028 and rotation1 1182;
+  - S4.2's wrists.
