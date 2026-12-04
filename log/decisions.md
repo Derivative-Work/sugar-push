@@ -3632,3 +3632,22 @@ Decisions 168, 173, 178, 179; human interventions 59.
   3. **Land:** along his palm's normal onto the palms entry, over about 2 frames.
 - **This replaces adding keys to the old paths,** which hasn't produced a passing hand-off out of M since round 10.
 - **Sampling:** swivels every 1 degree and hand-offs every 0.005 of the chain (decisions 179), so a rig frame always falls within half a step of a checked pose.
+
+## 181. 2026-12-04 — Rig round 42, stage 3o: OF is the base; after a tuck lets go, her hand heads for a place clear of his, never for the dance's own hand; a held palm-on-index overlap is a failure (agent, from production log 158; for M5)
+
+Decisions 162, 165, 178, 179; human interventions 56, 58.
+- **OF is the base,** not installed. It is NI with the table letting go of a tuck by her forearm's turn (225 to 260 degrees). All six partings with the lift now pass decisions 178.
+- **Between letting go and the re-form, the table blends her hand toward a place clear of his:**
+  - the re-form's own approach where a re-form follows;
+  - otherwise the dance's own hand moved clear of his first.
+  - Never toward the dance's own hand while it is inside his. Blending toward that target sandwiched her hand 15 to 22 mm at every tuck that lets go. A push applied after the blend works at half strength or less there.
+  - The 18 snaps at the release are measured again with the new target.
+- **S3.2 is re-rendered only when:**
+  - its after-the-let-go frames (1294, 1301) are clean;
+  - and lead2/follow3's new hand-off at 60 plays.
+  - If the new target doesn't clear 1294 and 1301, 60 alone goes back to the release by count. Its parting passed that way.
+- **A held palm-on-index overlap is a failure.**
+  - Her palm over his index is allowed only inside the slide under, for at most 3 frames in a row, out of every camera's sight (decisions 162, 165).
+  - The checks count any longer run as a failure, not as "palm on index".
+  - 192's hold at 3840 to 3856 (11.7 to 13.2 mm for 17 frames, since 3n's ND at least, in S6.8a's first frames) is fixed in the next stage.
+- **Every bake runs in a gate.** This stage's cut gate is accepted, because the windows it didn't bake equal 3n's to 0.000 cm. The next gate bakes every window.

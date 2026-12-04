@@ -12010,6 +12010,296 @@ The chain's samples at the same u (s056, s060, s063) are brought into that frame
 
 **Housekeeping:** the manifest was run at the end with no time limit (`mf2.py`, 08:52 to 08:54): rc 0, 82384 files in MANIFEST.sha256. No Blenders of mine left running.
 
+### Round 42, stage 3o: the table lets go by her turn, the dance's own hands after the let-go, lead4's free hands, lead6/follow6's snaps (for decisions 180-ish)
+
+2026-12-04, 09:27 to 11:31, in `scratch/m3_dance/r42/fz2` (backup from before the stage: `fz2_pre_s3o`; the code the gate ran, copied: `fz2_s3o_OF`). Base: NI (stage 3n's final). Window solves, spot bakes and a full gate, at most 4 of my Blenders through one lock. Nothing installed or committed. The hold agent's round 14 shared the machine through the stage (load average up to 61), so window solves took 4 to 6 minutes instead of 3.
+
+**The final config is `cfg/OF.json`.** It is NI plus:
+- **Job 1, decisions 179:** the table lets go by her forearm's turn (225 to 260 degrees) at the tucks whose swivel lifts past 195.
+  - Never earlier than counts 5.2 to 5.6, and by counts 5.7 to 6.1 if her turn doesn't get there.
+  - Over at least 0.4 counts once it starts, with her arm solve running on until it has let go.
+  - The release's last frame and the re-form's first keep a little weight, so no frame is skipped (`tuck_palms.part_turn`).
+- **Job 2:** those tucks' main hands are kept 3 cm apart, bone to bone, from count 5.7 to 6.4 of the tuck, whatever the table's weight under 1.0 (`own_apart.pairs`, with a pairing's own `table_below`).
+- **Job 3:** lead4's right hand and follow6's left are pushed apart while the table's weight is under 1.0 (3842).
+
+**The gate on OF: every window solved, not every window baked.** The windows' solves and checks are full; the bakes cover only the windows that changed.
+- **Solved:** `g3o_gate.sh` solved all 12 windows: 3n's nine, plus lead6/follow6's tucks at 22 and 28 (`rx/OFt22`, `rx/OFt28`) and lead5/follow6's at 74 through its re-form (`rx/OFt74`).
+- **Checks on every window** (kinks, wings, whip 203, wrists, the lean).
+- **Why the bakes were cut:** with the hold agent's round 14 on the machine, the gate's 71 bakes wouldn't have fitted the box. I stopped it before its bakes.
+- **Baked** (`g3o_lite.sh OF bkOF`): only the windows that changed: S3.2 (r), 84 (z), 93 (a), 137 (b), 192 (e), lead6/follow6 at 22, 28 and 48 (p, q, x), and 74 through its re-form (s). Every frame, sandwich.py and contact.py.
+  - The bakes at 84, 93, 137 and 192 run on to their re-forms' ends.
+- **Not baked again, because the joints match:**
+  - OF's chorus1 (c), chorus1 without the lean (c0) and verse3 (v) windows equal ND's to 0.000 cm.
+  - Its verse1 window (w) equals NF's, which differs from ND's only in lead6 and follow6.
+  - So those windows' bakes are bkND's (3n's gate), and their numbers below are ND's.
+
+**Answer first.**
+- **Job 1: the lifts play.**
+  - With the table letting go by her turn, every parting of the six tucks passes decisions 178 in the gate: nothing past 3 mm, never sandwiched, never over, always a way out.
+    - Before (by count): 74 at 1564 was 7.3 mm, 84 at 1766 was 8.1 mm, and 192 at 3931 to 3934 was 6.5 to 10.2 mm.
+  - **The cost:** 18 new snaps on the followers' right wrists and elbows as the table lets go (3.1 to 5.6 cm): 1 at 60, 5 at 74, 5 at 84, 1 at 93, 3 at 137 and 2 at 192.
+    - Her turn runs 17 to 25 degrees a frame there, so the release can't follow it frame by frame. It takes at least 0.4 counts (8 frames) once it starts.
+    - A release eased in and out snapped more (O8, O9).
+  - **S3.2:** the release puts a sandwich inside S3.2's shot at 1294 (and at 1301 in S3.2a). By count, S3.2 had none.
+- **Job 2: not solved.** The main hands are still sandwiched 15 to 22 mm as the table lets go and the low hold re-forms, at every one of the six tucks. Keeping them apart by own_apart, at any table weight under 1.0, hardly changes it. A proposal is in job 2.
+- **Job 3:** 3842 is clear. 1926 to 1927 is not: a stronger, earlier push made it worse. A proposal is in job 3.
+- **Job 4: what brings lead6/follow6's snaps is its swivel chain** played by her forearm's uneven turn. None of seven softer settings helps at both tucks, so nothing changed; a proposal is in job 4.
+- **Job 5:** no hand-off arrived (the coordinator: lead2/follow3's at 60 is being rebuilt). His rise at 1216 to 1230 is untouched in OF.
+- **Job 6:** not reached, but lead4's forearm overlap runs into S4.6a's and S5.7's first frames (job 6).
+- **Round 14's four swivels (OG, not gated):** they play at all six tucks, each letting go by her turn. From the pivot through the parting they're never sandwiched, never over and always have a way out, with nothing past 3 mm (48's pivot sits at 3.0). But each tuck's palms has a sandwiched frame or two (179: a 6.7 mm gap), and after the parting the main hands are sandwiched for 1 to 10 frames, up to 19.4 mm (job 2's problem, longer here). New snaps: 28 (4, 5, 7, 6, 2, 4), one of 12.3 cm at 2653.
+- **S4.2:** still matches H3J (0.0 cm).
+- **The lean, wings, whip 203 and her wrists:** as 3n's. The differences are verse1's lead6/follow6 from 3n's NF: one more wing; her wrist past its limits in 127 frames against 112.
+
+**Job 1, the table lets go by her turn** (decisions 179).
+- **Code** (`tuck_palms.part_turn`):
+  - For the tucks listed in `keys`, the table lets go by her forearm's turn over `deg` (225 to 260 degrees), not by counts 5.2 to 5.6.
+  - **Never earlier than the counts:** the release is the smaller of the count's and the turn's.
+  - **If her turn doesn't get there:** the release goes by the later counts in `late` (5.7 to 6.1).
+  - **Only grows:** the release never comes back once it has started.
+  - **The re-form waits:** it starts when the release ends, moved back by however late that was.
+  - **The lift off his palm** (`part_lift_m`) follows the release.
+  - **Her arm solve** runs on until the table has let go (`arm`), and the return to the dance's own arm starts there.
+  - The release is computed once her turn is known each frame. Its state is kept per hand pair and tuck.
+- **The listed tucks:** those whose swivel lifts past 195 degrees.
+  - lead2/follow3 at 60 and 84;
+  - lead5/follow6 at 74;
+  - lead4/follow6 at 192;
+  - lead4/follow5 at 93 and 137.
+  - lead6/follow6's swivel has no lift yet, so its tucks still let go by count.
+- **Trials** (windows `rx/<cfg><r, t74, z, e, a, b>`; snaps by kinks.py against NI's own windows, NG's at 74 and NH's at 192):
+  - **O1: by turn alone.** Her turn races through 225 to 260 degrees in one or two frames as they part (17 to 25 degrees a frame), so the table let go in a frame.
+    - Her wrist snapped 9.3 and 14.1 cm at 1289 to 1290 (60), up to 7.7 cm at 1567 to 1570 (74), 10.6 cm at 1767 (84), and 5.8 and 6.9 cm at 3932 and 3935 (192).
+  - **O2: the release takes at least 0.4 counts once it starts** (`min_counts`, 8 frames), and her arm solve runs on until it ends (`arm`).
+    - The partings pass decisions 178 at all six tucks (spot bakes `bkW_O2`, below).
+    - But her elbow snapped 10 to 15 cm one frame after the release ended (1575, 1774 to 1775, 1954, 3939 to 3940).
+    - **The cause:** the release's last frame had no weight, so the table's path skipped that frame, arm solve and all. Her elbow went to the dance's own for that one frame and came back as the re-form began.
+    - A debug run (`rx/O2dbg74`, `PT_DBG=1`) showed it. The solve runs the window in several passes, so a skipped frame keeps an earlier pass's row in `table_hold.json`: the row at 1575 (weight 0.72) comes from an earlier pass, in which the release had ended at 1568.
+  - **O4: the release's last frame keeps 0.5 per cent of the weight** (`r_cap` 0.995), so no frame is skipped. The 10 to 15 cm snaps are gone.
+    - 3.0 to 5.6 cm wrist and elbow snaps remain at the release's ends: 1293 (60); 1572, 1573 and 1575 (74); 1769 to 1779 (84); 3938 (192).
+  - **O5:** O4 with her arm solve ending at count 5.6 as before. The same at 74, plus one more elbow snap at 3946 (192). The arm solve running on (O4) is kept.
+  - **O8:** the release eased in and out (`smooth`, smoothstep of the ramp) over at least 0.5 counts.
+    - The re-form's first frame had no weight, so a frame was skipped again: her wrist snapped 3.8 to 5.0 cm at 1300 to 1303 (60).
+  - **O9:** O8 with the re-form's first frames keeping 0.6 per cent of the weight (`reform_floor`). 1300 to 1303 are gone.
+    - The eased release snaps more than the straight one: 84 has 9 snaps (O4: 5), 60 has 2 (O4: 1), and 74 and 192 the same.
+  - **Not taken:** the eased release.
+  - **Taken (the final, OF):** O4's straight ramp over at least 0.4 counts, with both floors (`r_cap` 0.995, `reform_floor` 0.006) and her arm solve running on.
+- **The lifts play** (O2's spot bakes `bkW_O2`, every frame from the parting to the re-form; the final's gate below). At all six tucks the parting passes decisions 178: nothing past 3 mm, never sandwiched, never over, always a way out.
+  - 74 at 1564 was 7.3 mm (by count);
+  - 84 at 1766 was 8.1 mm;
+  - 192 at 3931 to 3934 was 6.5 to 10.2 mm.
+
+**Job 2, the dance's own hands after the let-go.**
+- **Before** (O2's spot bakes, the release by her turn without the keep-apart): the main hands were sandwiched after the let-go at:
+  - 1292 to 1294 (60);
+  - 1572 to 1574 and 1577 to 1578 (74);
+  - 1772 to 1774 and 1778 to 1779 (84);
+  - 1958 (93), 2840 (137) and 3945 (192).
+  - The coordinator's frames from bkND and bkW (1569 to 1570, 1574, 1769 to 1772, 3931, 1956, 2838 to 2839) moved with the release.
+- **Setting:** the main hands of the six tucks kept 3 cm apart bone to bone (plus own_apart's 1 cm at his palm's heel) from count 5.7 to 6.4 (beats b0+4.7 to b0+5.4), pushed at up to 1.0 m/s, eased at 15 m/s2. It acts whatever the table's weight under 1.0, fading as the re-form takes the hands.
+- **Result: not solved.** The keep-apart hardly changes them (OF's gate against O2's and O4's spot bakes, which had none):
+  - 60: sandwiched and over at 1294 and 1301, 16.5 mm deep at 1300 (O2: sandwiched 1292 to 1294, 16.0 at 1300).
+  - 74: sandwiched 1571 to 1574 and 1577, 17.3 mm at 1577 (O4: 1572 to 1575 and 1577 to 1578, 21.2).
+  - 84: sandwiched 1773 to 1775 and 1777, 22.0 mm at 1777 (O4: 1772 to 1775 and 1777 to 1778, 22.1).
+  - 93: 1958 to 1959, 21.1 mm (O2: 1958, 21.6).
+  - 137: 2840 to 2841, 21.2 mm (O2: 2840, 9.0).
+  - 192: 3944, 15.7 mm (O2: 3945).
+- **Why:** these frames are the release's second half and the re-form's first frames.
+  - The table still holds her hand there (weight 0.5 down to 0, then up from 0), so the keep-apart works at half strength or less.
+  - The dance's own hand, which the release blends toward, is through his.
+  - It's 17 to 22 mm deep, beyond what a 1.0 m/s push catches.
+- **It stays in OF**, though it isn't the fix. Against O4 (the same release, without it or the re-form floor), OF has the same snaps at 60 and 84 and two more at 74 (1571 and 1574, her right wrist, 4.1 and 3.5 cm). It can come out with nothing else lost.
+- **Proposal:** in the release's second half, blend toward the dance's own hand moved clear of his (own_apart's push applied to the target the table blends toward, not after the blend), or hold the table until the dance's own hands are apart.
+- **S3.2:** the release by her turn puts a sandwich inside S3.2's shot, at 1294 (and at 1301 in S3.2a). By count (3n's ND), S3.2's shot had none. So S3.2 needs this fixed before its re-render, or 60 goes back to the count release.
+
+**Job 3, the rest of lead4's free hands** (his right hand and his follower's left, no link between them).
+- **3842** (192, the two-hand hold letting go, the table's weight 0.34): **cleared.**
+  - **Cause:** the keep-apart fades as the table takes hands, and at 0.34 it was down to about a quarter.
+  - **Code:** a pairing's own `table_below` in `own_apart.pairs`.
+  - **Fix:** lead4's right with follow6's left is pushed apart while the table's weight is under 1.0 (was 0.5), between its beats (191.6 to 192.2, 195.1 to 195.7).
+  - **Result** (O3, spot bake `bkW_O3` f2, every frame 3834 to 3852): no sandwich, no over and no contact between the pair. They come 1.7 cm apart bone to bone at 3843.
+  - **Cost:** one new snap, follow6's left wrist at 3840 (3.6 cm).
+- **1926 to 1927** (93, in the turn): **not solved.**
+  - Her hand closes on his at 5 to 8 cm a frame (11.5 cm bone to bone at 1924, 5.3 at 1925, 1.5 at 1926, 0.6 at 1927). The keep-apart only starts pushing inside its distance, and then at up to 3.3 cm a frame.
+  - **Starting the range earlier** (95.9 for 96.2, O3) changed nothing: the push was already fully on.
+  - **Pushing from 14 cm at 1.5 m/s** (O6, then O8) brought them closer: 0.6 and 0.4 cm bone to bone at 1926 to 1927. It also added two snaps on her left wrist at 1932 to 1933 (3.7, 3.1 cm). The push along the line between their nearest points sends her hand into his other side as it passes.
+  - **The final keeps NE's setting** (7 cm, 1.0 m/s): sandwiched at 1927 (8.5 mm), over at 1926 to 1927.
+  - **Proposal:** keep her hand to its own side of his by the side it comes from (a push that keeps its first direction), or slow her arm's swing past his hand there.
+
+**Job 4, lead6/follow6's new snaps** (her right elbow and wrist, 3.0 to 4.9 cm).
+- **Where they are:** two groups, in the windows `rx/<cfg>t22` and `rx/<cfg>t28`, counted against MI's stand-in in the same windows. The t28 window also holds the end of the tuck at 22.
+  - **In the pivot**, with her hand held on his: 510 to 518 at 22, 634 to 637 at 28.
+    - There her forearm's turn speeds up and slows in steps of 4 to 6 degrees a frame (13, 17 and 11 degrees a frame at 514 to 517).
+    - Her hand on his palm follows the turn. Her wrist moves 3.5 cm while her fingers move 1.4.
+  - **At the parting**, as the table lets go by count: 527 to 531 and 650.
+- **Trials** (configs on NI, setting only lead6/follow6's own except OQ7; snaps at 22 / at 28, against MI):
+
+| Config | Setting | Snaps at 22 | Snaps at 28 |
+|---|---|---|---|
+| NF (NI) | as 3n | 6 | 7 |
+| OQ1 | arm solve's swing eased harder (`acc_dps2` 4000 to 1500) | 2 | 10 |
+| OQ2 | arm solve's swing slower (`swivel_dps` 240 to 120) | 6 | 7 |
+| OQ3 | arm solve without avoidance (`avoid` off) | 7 | 8 |
+| OQ4 | her played turn smoothed (rate eased 0.5 a frame, pulled back 0.3) | 5 | 7 |
+| OQ5 | the same, softer (0.35, 0.2) | 6 | 9 |
+| OQ6 | no swivel chain: rig_table12's entry turned whole | 4 | 4 |
+| OQ7 | her hand's rate through every swivel doubled (`swivel_rate_mul` 2.0) | 9 | 13 |
+
+- **What brings them:** the swivel chain, played through the pivot by her forearm's uneven turn.
+  - Without it (OQ6), the pivot's snaps at 510 to 518 and 634 to 637 are gone. Only 485 is left (the pivot's start, there in every trial) and the partings'.
+  - None of the settings that would soften it helps at both tucks: the arm solve's easing, speed or avoidance, smoothing her played turn, or her hand's rate. Doubling her hand's rate through the swivel (OQ7) nearly doubles them.
+  - **Nothing for job 4 is in the final config.** The swivel is the hold agent's passing chain, and dropping it would bring back the stand-in's gaps (the palms and pivot apart at 48).
+  - **The partings' snaps** (527 to 531, 649 to 650, 1045) come from the release by count. They move to the release by her turn once lead6/follow6's swivel gets its lift past 195.
+  - **Proposal:** the hold agent keys lead6/follow6's swivel so her hand's turn on his palm doesn't follow her forearm's speed changes step for step (a chain played by a smoothed turn didn't do it in the rig: OQ4, OQ5).
+- **Code:** `tuck_palms.arm_solve_by_couple` (a couple's own arm-solve settings) and `tuck_palms.turn_smooth_by_couple` (her played turn smoothed). Neither is in the final config.
+
+**The hold agent's round 14 swivels** (forwarded during the box; config OG = OF plus these, not gated).
+- **Swivels:** lead0/follow0, lead0/follow1, lead0/follow2 and lead3/follow5, from `grip2/m14/swivel_a/`.
+  - Each is keyed by couple and beat for every one of the couple's tucks: 48; 92 and 126; 171; 179 and 209.
+  - Each tuck lets go by her turn (added to `part_turn.keys`).
+- **Entries:** each swivel starts from its couple's round 11 palms entry, which is in rig_table12 (0.000 apart), not rig_table8. So the four couples' entries come from rig_table12 (`entry_files`).
+  - Until now these tucks had no palms entry: the stand-in.
+  - None has a pivot chain, so each takes its turn axis from its swivel (3n's code).
+- **Windows:** `rx/OGw` (verse1), `rx/OGa` (chorus1), `rx/OGt126` (verse2, 123 to 133), `rx/OGt171` (chorus2, 168 to 180), `rx/OGt179` (176 to 186), `rx/OGt209` (verse3, 206 to 217).
+- **Bakes:** `bkW_OG`, every frame from each tuck's palms (count 2.8) to its re-form's end. The hand-offs are still the stand-ins and weren't baked.
+- **Per frame:** `out/swivel_frames_OG_<couple>_<beat>.json`.
+- **By tuck** (the bakes run from count 2.8, palms, through the re-form; `tuck178.py`, swivel to 195 degrees under decisions 173 and 178, the parting past it).
+
+| Tuck | Palms | Pivot | Turned | Parting | Her wrist past the palms' limits (swivel to 195 / the rest) | New snaps (kinks.py) |
+|---|---|---|---|---|---|---|
+| lead0/follow0 at 48 | sandwiched 997 to 998, 5.3 mm at 997 | 3.0 mm at 7 frames (1010 to 1022, at the limit) | passes | passes | 2 frames, 7.7 deg / 19, 49.9 | 4 (1054 to 1068) |
+| lead0/follow1 at 92 | sandwiched 1873 | passes | passes | passes | 8 frames, 35.9 / 18, 60.0 | 5 (1878 to 1935) |
+| lead0/follow1 at 126 | sandwiched 2555 | passes | passes | passes | 7, 10.9 / 12, 68.9 | 7 (2558 to 2617, and 2653 at 12.3 cm) |
+| lead0/follow2 at 171 | sandwiched 3457 to 3458 | passes | passes | passes | 6, 44.3 / 14, 25.6 | 6 (3460 to 3516) |
+| lead3/follow5 at 179 | apart 6.7 mm at 3617 (breaks the 5 mm limit) | passes | passes | passes | 6, 69.7 / 21, 97.7 | 2 (3652, 3676) |
+| lead3/follow5 at 209 | sandwiched 4223 | passes | passes | passes | 9, 24.6 / 17, 64.1 | 4 (4266 to 4285) |
+
+  - **Never sandwiched, never over, always a way out** from the pivot through the parting at all six. Nothing past 3 mm there, except 48's pivot, which sits at 3.0 mm for 7 frames.
+  - **The palms' single sandwiched frames** come as the hand-off's stand-in lands on the entry.
+  - **Her wrist:** OF's six tucks for comparison: swivel up to 24.7 degrees (60), the rest up to 108.3 (74, at the release).
+- **Her arm on the skin:**
+  - **Her head:** clear but 11.2 mm at 3506 (171, at the parting) and 0.1 mm at 1921 (92).
+  - **His arms:** her forearm or upper arm into his as the hands go up, as lead4's: 16.9 (1016), 40.3 (1887, his upper arm), 37.6 (2573), 37.4 (3475), 22.9 (3636) and 29.7 mm (4240).
+- **2653's 12.3 cm elbow snap** (126) comes after the low hold re-forms and lets go again (2643 to 2647). Her arm solve's return, which now starts at the release's end, hadn't finished. Her elbow went to the dance's own when the easing out ended. Not fixed.
+- **After the parting** (the release's second half and the re-form, job 2's frames), the main hands are sandwiched at:
+  - 48: 1056 (8.4 mm; its bake reached only 1056);
+  - 92: 1930 to 1939 (up to 19.4 mm);
+  - 126: 2613 to 2619 (18.4);
+  - 171: 3515 and 3521 to 3522 (15.6);
+  - 179: 3675 to 3678 and 3683 (18.6);
+  - 209: 4281 to 4284 and 4287 to 4288 (12.6).
+  - These are longer runs than the six tucks of OF. Job 2 is the same problem, and the release by turn makes it longer at these tucks.
+- **OG isn't gated.** Its verse1, chorus1 and verse3 windows change (lead0/follow0, lead0/follow1, and lead3/follow5 at 209's start), so it needs its own gate before it's the base.
+
+**Job 5, the hold agent's new hand-offs:** none was forwarded during the box, so S3.2's clips weren't re-rendered.
+- `s3n_s32.sh` and `media3n.py` are ready to be copied for `hold_stage3o`.
+- OF changes S3.2 itself: 60's table now lets go by her turn, from 1289 to 1297, and the hold re-forms from 1298.
+
+**Job 6:** S3.2's 1275 and the re-form's 1306 were not reached, and no camera sheets were made. But the forearm-over-forearm check found where lead4's overlap meets shots that show lead4 (camera plan `config/m5_cameras.json`, read only; armmesh on OF's bakes, every frame):
+- **93:** her forearm is into his from 1899 to 1923, up to 39.4 mm at 1912 (3n's every-second-frame reading had 32.0 at 1905).
+  - S4.6a (1916 to 2015, which names lead4/follow5) opens on its last eight frames, 1916 to 1923, at 8.8 to 19.0 mm.
+- **137:** 0.5 to 42.9 mm from 2782 to 2805 and on (42.9 at 2794).
+  - S5.7 (2798 to 2858, which names lead4/follow5) opens on 2798 to 2805 at 12.6 to 19.1 mm.
+- **192:** its hands-up (31.8 mm at 3898) falls in no shot that names lead4: S6.8 ends at 3841.
+- **Next:** S4.6a's and S5.7's first frames need the overlap sheet from their own cameras (1x and 2x), as S3.2's had. It isn't made.
+
+**The gate's numbers on OF** (`out/report_OF.txt`, read after GATE_DONE; `bkOF`).
+- **The baked windows** (every frame; ND's are 3n's gate, release by count, baked over shorter ranges at 84, 93, 137 and 192):
+
+| Window | Joined | Sandwiched | Over | No way out | Past 2 mm | Palm on index | ND's sandwiched / over |
+|---|---|---|---|---|---|---|---|
+| rotation1 (S3.2, 1176 to 1316) | 94 | 2 (1294, 1301) | 2 | 1 (1183) | 13 | 4 | 0 / 0 |
+| 84 (1674 to 1800) | 112 | 10 | 9 | 0 | 27 | 11 | 11 / 12 |
+| 93 (1853 to 1972) | 100 | 8 | 10 | 1 | 9 | 12 | 7 / 8 |
+| 137 (2736 to 2860) | 105 | 8 | 8 | 0 | 13 | 12 | 8 / 8 |
+| 192 (3840 to 3962) | 88 | 5 | 0 | 0 | 1 | 29 | 6 / 2 |
+| 74 to its re-form (1540 to 1600) | 43 | 5 | 4 | 0 | 9 | 6 | (new) |
+| 22 (439 to 545) | 90 | 8 | 3 | 0 | 24 | 2 | (new) |
+| 28 (559 to 665) | 87 | 13 | 5 | 0 | 17 | 8 | (new) |
+
+  - The hand-offs' sandwiches are those still waiting for the hold agent's hand-offs: 84's 1690 to 1697, 93's 1864 to 1868, 137's 2746 to 2751, 192's 3861 to 3864, 22's 455 to 462 and 28's 567 to 581.
+  - The rest are the let-go's (job 2) and the free hands at 1927 (job 3).
+  - All baked windows together: joined 719, sandwiched 59, over 41, no way out 2, past 2 mm 113.
+- **Decisions 178, every swivel tuck** (`tuck178.py`):
+  - The pivots, turned poses and partings pass at 60, 74, 84, 93, 137 and 192, except 1275 at 60 (3.09 mm, as in 3n).
+  - lead6/follow6 (22, 28, 48) is as in 3n: one sandwiched pivot frame each, and partings past 3 mm. Its tucks are NF's to 0.000 cm.
+- **Snaps against H3L** (the four windows rotation1, chorus1, verse1, verse3): 71, largest 7.5 (ND 68, ML 63).
+  - The 3 new are follow3's right wrist at 1293, 1294 and 1296 (60's release).
+  - **By tuck window, against 3n's (kinks.py):** 60: 1; 74: 5; 84: 5; 93: 1; 137: 3; 192: 3 (2 at the release, 1 from job 3's push at 3840). So 18 new in all, 3.1 to 5.6 cm, all the followers' right wrists and elbows at the release, but 3840.
+- **Unchanged against 3n's:**
+  - The lean differs by 0.00 cm.
+  - The wings are chorus1 12, rotation1 4, verse3 11. verse1 has 26 (25 in ND's gate): NF's lead6/follow6 entry from 3n, not this stage.
+  - Whip 203 is as ND's.
+  - S4.2 matches H3L to 0.0 cm over 1455 to 1535 (H3J's match). OF's chorus1 window is ND's to 0.000 cm.
+- **Her wrist past its limits** (`wrists_OF.txt`): as ND's except verse1's lead6/follow6, again from 3n's NF.
+  - Her right wrist is past its limits in 127 frames, up to 58.4 degrees, beyond what's allowed in 90 (ND: 112, 37.7, 75).
+- **Her arm on the skin:** lead6/follow6 at 22 and 28 is clear of her head and his arms. lead4's forearm into his: job 6.
+- **His rise at 1216 to 1230** (the coordinator's note for the new 60 hand-off): OF's rotation1 equals NI's to 0.000 cm up to 1281. It changes from 1282 (her arm, as the lift off his palm now waits for the release) and from 1286 (his).
+
+**Trials** (configs `cfg/<name>.json`, windows `rx/<name><window>`, spot bakes `bkW_<name>`):
+- **Job 1:**
+  - O1: release by turn alone;
+  - O2: at least 0.4 counts, arm solve running on (`bkW_O2`, every tuck's parting and re-form);
+  - `rx/O2dbg74`: the debug run;
+  - O4: the release's last frame keeps weight (`bkW_O4` at 74 and 84, the comparison for job 2);
+  - O5: O4 without the arm solve running on;
+  - O8: eased over 0.5 counts, with job 2's keep-apart;
+  - O9: O8 with the re-form floor;
+  - OF: the final.
+- **Job 3:** O3 (`bkW_O3`, 1926 and 3842), O6 (14 cm at 1926; its window only).
+- **Job 4:** OQ1 to OQ7 (windows at 22 and 28).
+- **Round 14's swivels:** OG (`bkW_OG`).
+- **Stopped before they ran:** O7 (superseded by O8), O4's a and b windows, O6's a window.
+
+**Pictures:** none this stage (`renders/m5/hold_stage3o/` not made). Job 6's sheets weren't reached, and no S3.2 clips were due.
+
+**Slips:**
+- **Configs written over old names, nearly:** my first job 4 trial configs were named Q1 to Q3. Q1 and Q2 already existed from an earlier stage, and the write stopped at its check before writing anything.
+  - But the same command went on to queue six window solves of the old Q1, Q2 and a missing Q3.
+  - I stopped all six by PID while they waited for the lock; none started a Blender. The trials ran as OQ1 to OQ3.
+- **Superseded runs stopped while queued:**
+  - O1's spot bakes, after one piece (`bkW_O1/r4`) was baked, when the one-frame release was found;
+  - O4's a and b windows and O6's a window;
+  - O7's six windows, before any ran, when the eased release (O8) was written;
+  - O8's and O9's spot bakes, before any piece ran (the final's gate bakes the same frames).
+- **The code copy `fz2_s3o_OF`** (the code the gate runs) was made without a name check in its own command. It didn't exist before (it holds the copy, not a nested one).
+- **Code changed under queued solves:** I changed `dance.py` while solves were queued or running. Each Blender reads the code when it starts. Every change was inert for the configs already queued (a setting off unless its config names it), except the debug print, which needs `PT_DBG`.
+- **Code read wrong at first:** I took the row at 1575 (weight 0.72, the re-form's values) as the rig's last pass. It was an earlier pass's (see job 1). The debug run settled it.
+- **The gate cut** (above): I stopped `g3o_gate.sh` by PID before its bakes, and the reduced `g3o_lite.sh` baked only the windows that changed. I also stopped my waiter on the stopped gate's log.
+
+**Code** (`fz2/blender/dance.py`; backup `fz2_pre_s3o`; as the gate ran it, `fz2_s3o_OF`):
+- `tuck_palms.part_turn`:
+  - `keys`, `deg`, `late`, `min_counts`, `arm`, `r_cap`, `reform_floor`, `smooth` (off in OF);
+  - the release's state per hand pair and tuck;
+  - the re-form moved back with a late release;
+  - the arm solve's counts running on to the release's end;
+  - the lift off his palm following the release.
+- `own_apart.pairs`: a pairing's own `table_below`.
+- `tuck_palms.arm_solve_by_couple` and `tuck_palms.turn_smooth_by_couple` (job 4's trials; not in OF).
+- A debug print of the release's state behind `PT_DBG=1`.
+- **Scripts:**
+  - `kq3o.sh` (kinks.py on one window against another);
+  - `g3o_gate.sh`, `g3o_lite.sh`, `g3o_brief.py`, `s3o_report.sh`.
+
+**Commands:**
+- `ARM_DIAG_FULL=1 ./launchS4.sh cfg/<cfg>.json rx/<cfg><w> <b0> <b1> <span> '<couples>' 1` (each trial window);
+- `./spot.sh <cfg> bkW_<cfg> "<piece> <window> <span> <lead,follow> <a> <b>" ...`;
+- `./kq3o.sh <ref window> <new window> <span>`;
+- `ARM_DIAG_FULL=1 ./g3o_gate.sh OF bkOF` (stopped after the windows), `ARM_DIAG_FULL=1 ./g3o_lite.sh OF bkOF`, `./s3o_report.sh OF scratch/m3_dance/r42/bkOF`;
+- `PT_DBG=1 ./launchS4.sh cfg/O2.json rx/O2dbg74 71 82 chorus1 'lead5,follow6' 1` (the debug run).
+
+**After the handback: windows for the hold agent's hand-offs at 171 and 179.**
+- **The windows:** `rx/OFt171` (chorus2, beats 168 to 180, frames 3360 to 3600) and `rx/OFt179` (176 to 186, frames 3520 to 3721), solved on OF.
+  - Each `joints.npz` holds every dancer's `kp_` arrays, all 15, every frame.
+  - Both equal MI's windows (`rx/MIt171`, `rx/MIt179`) to 0.000 cm for every dancer.
+  - Round 14's swivels (OG: `rx/OGt171`, `rx/OGt179`) move only lead0, follow2, lead3 and follow5, after the hand-off.
+- **His rise has moved at no class tuck in 3o** (`rise3o.py`). This is his left hand's fingers above level through each hand-off's 28 frames, OF against NI's windows (or the window NI equals there).
+  - The difference is 0.00 degrees at every frame of every tuck with a window: 22, 28, 48 (three couples), 60, 74, 84, 92, 93, 137, 171, 173, 179 (both), 192 and 209.
+  - It passes 10, 35 and 60 degrees on the same frames. At 60: 1218, 1222 and 1224, with hand-off frames 11 and 21 at 5.9 and 69.8 degrees.
+  - OG's round 14 swivels leave it unchanged at 48, 92, 126, 171, 179 and 209 too.
+  - 185 (lead5/follow0) has no 3o window. No 3o setting acts there.
+
+**Housekeeping:** the manifest was run at the end with no time limit (`mf2.py`, 11:27 to 11:30: rc 0, 114005 files in MANIFEST.sha256; again after the two windows above, 11:38 to 11:47: rc 0, 114007 files) (3n's: 82384; this stage's bakes and windows, and the hold agent's round 14). None of my Blenders, gates or bakes is left running.
+
 ## Open questions for the human
 
 1. Does the connection now read as springy, with the stretch on 1 and the compression on 4 visible from across the
