@@ -3651,3 +3651,27 @@ Decisions 162, 165, 178, 179; human interventions 56, 58.
   - The checks count any longer run as a failure, not as "palm on index".
   - 192's hold at 3840 to 3856 (11.7 to 13.2 mm for 17 frames, since 3n's ND at least, in S6.8a's first frames) is fixed in the next stage.
 - **Every bake runs in a gate.** This stage's cut gate is accepted, because the windows it didn't bake equal 3n's to 0.000 cm. The next gate bakes every window.
+
+## 182. 2026-12-04 — The hold's round 14: four hand-offs and six swivels taken; a hand-off turns the short way, with his rise, evenly in the world; every chain is read in the world; swivels go on a smooth curve keyed every degree (agent, from production log 159; for M5)
+
+Decisions 173, 178 to 181; human interventions 59.
+- **Taken** (rig_table14):
+  - the hand-offs of lead2/follow3 at 60 and 84, lead0/follow0 and lead0/follow2;
+  - the swivels of lead0/follow0, lead0/follow1, lead0/follow2, lead3/follow5, lead6/follow6 and lead5/follow0.
+  - All pass the human's rules, decisions 173 and decisions 178 at every pose I re-checked.
+- **A hand-off turns the short way,** the way his own rise turns.
+  - **The angle:** her fingers' angle about his palm normal goes from the hold (150 to 170 degrees) through 90 to 0, never through 180.
+  - **The apart stretch:** it sits on his rise, about frames 15 to 22 of the hand-off's 28.
+  - **Her turn:** spread evenly across that stretch in the world, so she turns about 120 to 136 degrees there and he turns the rest.
+  - **Why:** turned the other way, her hand had to turn about 300 degrees in under 5 frames.
+- **Every chain is read in the world before it is sent.** Each pose goes on his hand from the rig's joints, frame by frame. The read gives:
+  - her turn per frame;
+  - the part of it about her forearm's line, against the rig's 24 degrees a frame;
+  - her knuckle's step and second difference.
+  A chain checked only in his hand's frame isn't finished.
+- **A landing over kinks.py's 3 cm** counts as passing motion only after I've seen it in the rig's half-speed 4x clip.
+- **The swivels' arm snaps come from the corners at their 15-degree keys,** which the rig plays linearly.
+  - Each swivel goes on a smooth curve with a key every degree, and every key is checked.
+  - The target is a corner of 0.25 mm a degree or less, using the smallest smoothing that passes every rule.
+  - The taken swivels stay taken until their smooth versions pass.
+- **Machine share:** while the rig gates, the hold agent runs at most 8 workers with torch's threads capped, and my re-checks at most 4.

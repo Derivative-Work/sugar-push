@@ -32589,3 +32589,254 @@ nohup .venv/bin/python scratch/m3_dance/grip2/m13/sched13.py scratch/m3_dance/gr
   - The unchanged windows equal ND's or NF's joints to 0.000 cm, so their bakes carry over.
   - The next stage runs every bake.
 - **Taken** (decisions 181): OF as the base, not installed.
+
+## 159. 2026-12-04 — M3/M5: the hold's round 14: the hand-off turned the short way, evenly in the world on his rise; four hand-offs and six swivels pass; the swivels' 15-degree keys are the arm snaps (built by a subagent, reviewed by the agent; decisions 180, 182)
+
+### Round 14: the hand-off in one shape, turned the short way and evenly in the world on his rise; the swivels at 1 degree (draft log section)
+
+This round's work was done offline in `scratch/m3_dance/grip2/m14/`. Nothing went into the rig, `blender/` or
+`scratch/m3_dance/r42/`; I only read the rig's files. Nothing was committed.
+
+**Outputs.**
+- The table: `scratch/m3_dance/grip2/rig_table14.json`, with `"_doc_round14"` at the top. rig_table13 is untouched.
+- Pictures: `renders/m5/grip2/round14/`.
+- Archive: `archive/m3_grip2_round14/`. Archive moves went by exact file names only.
+
+**How it ran.**
+- One scheduler (`m14/sched14.py`) ran at most 10 workers. Before each start it read the queue fresh.
+- Every script asserts its out= folder.
+- PIDs were found only with bracketed `ps` patterns.
+
+**The checks.**
+- Her forearm's share is skinned from ML's forearm file.
+- Every one of the couple's tucks is checked, and the worst is kept; a beat chain is checked against its own tuck only.
+- Sampling (decisions 179):
+  - hand-offs at keys, halves and every 0.005 of u;
+  - swivels at keys, halves and every 1 degree.
+
+#### 1. The hand-off in one shape (m14/build14.py, decisions 180, and the coordinator's direction and timing rule)
+
+Each chain is built from the hold the rig plays at its tuck's start, recorded as "from_hold". That hold is one of three:
+- M;
+- I;
+- Irow: the rig's own hand, where its I is not settled.
+
+**The first build turned the long way.** It took the twist to the palms' orientation as the rotation's own part about the palms'
+normal, and for b60 that came out as +206 degrees through 180 (m14/handoff_p). The coordinator measured the rig's rise in rx/NIr:
+- His fingers rise from level at 1216 to about 70 degrees up by 1228.
+- Meanwhile his hand turns 5 to 13 degrees a frame about his palm normal, the short way's sense.
+- So the long way asked her hand for 206 degrees plus the 107 his rise does on its own. That is where the 263-degree wrist and the
+  17 cm knuckle step came from.
+
+**The build now runs in three legs.** All the u values below are for the tuck's 28 frames; for b60, u 0 is frame 1205.
+
+1. **Unhook, touching (u 0 to 0.536, frame 1220).**
+   - Her fingers' flexions go to 0, keeping the spread, and her thumb goes toward the palms'.
+   - Her hand moves out along her own palm's normal only as far as each key needs: nothing past 2.8 mm, and sandwich.py passes.
+     There is no turn.
+   - The out side is the one that opens the gap with her fingers straight.
+   - The last key (u 0.556) stands 10 mm clear.
+2. **Turn clear (u 0.556 to 0.75, frames 1220.6 to 1226).**
+   - It turns the short way: her fingers' angle about his palm normal goes from 169 through 92 to 3, never through 180.
+   - Her orientation is set in the world. His left hand at each key's frame comes from the rig's joints, and her world orientation
+     slerps from the lift-off to the landing at a steady rate. Each key's turn in his hand's frame is that orientation taken back
+     onto his hand.
+   - Her palm's middle follows a cubic in the world, from his hand's own motion at the lift-off to his motion at the landing.
+   - Each key is then moved off his skin, along the normal of his skin where she is nearest, to 10 to 15 mm. That move is carried
+     into the next key so the path stays on one side of him, and it fades out by the landing.
+3. **Land (u 0.75 to 0.786, frame 1227).** A key 6 mm off along his palm's normal, then the palms entry, held to u 1.
+
+The apart stretch is u 0.536 to 0.786, which is 7.0 frames.
+
+**The world read.**
+- `m14/world14.py` works on measured samples. It puts each sample's relative pose on his hand from the rig's joints, frame by
+  frame.
+- `m14/worldkeys14.py` does the same on built keys, before the measure.
+- Both report, per frame:
+  - her world turn;
+  - the part of that turn about her forearm's line, against TWIST_STEP 24;
+  - her middle knuckle's world step and its second difference (kinks.py flags over 3 cm).
+- On the long-way b60, world14 gives back the coordinator's own numbers.
+
+Each chain is then measured by m14/handofffix14.py (keeptime, no fixes) at keys, halves and every 0.005 of u.
+
+**Landing.** The first world-path builds failed at a single half each, between turn keys 23 and 24 (u 0.742 to 0.75), where the path
+snaps back to 12.5 mm above the palms entry. In b60 her index tip went 4.07 mm into his middle tip; in b84 the same half was 4.35 mm deep.
+The cause is the 10 to 15 mm clearance. Each key is pushed 1 to 2 cm off his fingertips, about 20 cm in all, and the push carries from key
+to key. Only the last key lets go of it.
+
+None of these changed it by more than a centimetre:
+- choosing which point of her hand follows the world path (her wrist, her palm's middle, her knuckles, or 3 cm toward her index);
+- fading the push out by the landing;
+- start and end tangents on the path;
+- keeping keys that are already 6 mm clear in the last quarter;
+- a 2 cm end stand-off.
+
+The fix is a bridge. Three keys go between turn keys 23 and 24, at u 0.744, 0.746 and 0.748. Each is placed as the rig plays that step,
+then moved off his skin to 5 mm where it touches. The half that was 4.0 mm deep now stands 4.8 mm clear (m14/build_u, measured into
+m14/handoff_u).
+
+Two things were not done, by the coordinator's call:
+- The two-frame landing (12, then 5, then 0 mm) is not built. It would cost the turn a frame, at about 30 degrees a frame, to stay
+  within 7 frames apart.
+- The landing kinks (second difference 4.4 to 5.6 cm) are sent as they are. The coordinator judges them in the rig's half-speed 4x clip.
+
+**Results** (world reads from m14/world14.py, written as `<name>__world.json` beside each chain). The rig's rise is the same in OF as in
+NI at every class tuck (the coordinator), and OFt171/OFt179 equal MIt171/MIt179.
+
+| chain | from | result | deepest | apart | stand-off max | world turn max | forearm-line max | landing kinks over 3 cm |
+|---|---|---|---|---|---|---|---|---|
+| lead2/follow3 b60 (handoff_u) | Irow 1205 | PASS (73 poses, 201 samples); taken | 2.68 mm | 6.9 frames | 12.8 mm | 28.3 deg/frame | 15.7 | 1224 3.45, 1226 5.64, 1227 5.52 cm |
+| lead2/follow3 b84 (handoff_u) | M 1683 | PASS (73, 201); taken | 1.71 | 7.0 | 14.2 | 27.3 | 17.7 | 1700-1705, max 4.37 |
+| lead0/follow0 (handoff_t) | M 966 | PASS (67, 201); taken | 3.00 | 6.9 | 13.3 | 26.6 | 17.1 | 987-988, max 4.59 |
+| lead0/follow2 (handoff_t) | M 3427 (MIt171) | PASS (67, 201); taken | 2.87 | 7.0 | 13.8 | 27.3 | 17.6 | 3446-3450, max 7.47 |
+| lead3/follow3 (handoff_t) | M 966 | FAIL 2 | 6.37 | 6.3 | - | - | - | - |
+| lead4/follow5 (handoff_t) | M 1863 | FAIL 3 | 5.90 | 15.5 | - | - | - | - |
+
+None of these is over the rig's TWIST_STEP of 24 degrees a frame about her forearm's line. Steady 20 degrees a frame does not fit in human
+interventions 59's 7 frames: she has to turn 118 to 136 degrees in the world between lift-off and landing.
+
+**The failing poses:**
+- **lead3/follow3:**
+  - the half between turn clear 24/24 and land 1/2: 5.81 mm;
+  - the sample at u 0.76: 6.37 mm.
+  - Cause: its last turn key could not be the clear key 12.5 mm above the palms entry (that key is not clear there), so the landing
+    from the pushed key cuts into him.
+- **lead4/follow5:**
+  - the same half: 5.90 mm;
+  - u 0.76: 5.63 mm;
+  - apart stretch: u 0.235 to 0.78, 15.5 frames. From M, her fingers lose touch early as they straighten.
+
+**Not built on the world path this round:** lead5/follow0 (173 and 179), b185, b28, lead5/follow6 and lead4/follow6. lead3/follow5 was
+built, but its measure was stopped twice to give b60 the machine; the partial is archived.
+
+#### 2. The swivels at 1 degree (decisions 178, 179)
+
+**Passing, keys and halves plus every 1 degree, 421 samples each, in m14/swivel_a/:**
+
+| couple | poses | deepest | status |
+|---|---|---|---|
+| lead0/follow0 | 105 | 3.00 mm | taken by the coordinator |
+| lead0/follow1 | 87 | 2.42 mm | taken |
+| lead0/follow2 | 101 | 2.89 mm | taken |
+| lead3/follow5 | 85 | 2.76 mm | taken |
+| lead6/follow6 | 133 | 2.82 mm | taken |
+| lead5/follow0 | 99 | 2.67 mm | taken |
+
+The 1-degree recheck added keys where samples between the old 4.2-degree grid failed, for example lead6/follow6 at 61, 107 and 110.
+
+**lead3/follow3:** past 195 the lift passes. To 195, 8 of 9 failing samples were fixed (swivel_b). The one left is at 172 degrees
+(frame 1042): her thumb tip goes 9.11 mm into his ring finger. It sits between the key the fix added at 171 (her thumb turned 30 degrees)
+and the key at 172.2. swivel_c's recheck found nothing to fix: the quick check passes that degree, but the measure fails it. swivel_d (a
+key at the failing sample, thumb searched wide) was still running at the time box and is archived as partial.
+
+**Steps in his hand's frame (m14/swstep14.py, `<name>__steps.json`)**, asked for after the rig's lead6/follow6 arm snaps:
+- No swivel has a degree whose step is more than twice its neighbours'.
+- Her wrist moves about 1.9 mm a degree, her knuckle about 0.7.
+- Every second difference over 1 mm (up to 3.07) falls on a key of the 15-degree grid. Those are corners where the rig's linear play
+  between keys changes direction.
+
+The coordinator's reading is that the corners are the snaps: about 2.9 mm a degree at 15 degrees a frame is a 4.3 cm second difference.
+
+**Smoothing (m14/swsmooth14.py), lead6/follow6:**
+- A C1 curve through the existing keys only brings the corner from 2.61 to 2.03 mm. The keys themselves zigzag where the fix rounds
+  added them.
+- An approximating smoothing spline over the chain as played, at 1 degree:
+
+  | lam | wrist corner | knuckle corner | moves her hand by at most |
+  |---|---|---|---|
+  | 30 | 0.42 mm | 0.39 mm | 2.15 mm |
+  | 100 | 0.32 mm | 0.29 mm | 3.05 mm |
+  | 300 | 0.237 mm | 0.209 mm | 4.2 mm |
+
+- lam 300 is written with a key at every degree: m14/swivel_s2/lead6__follow6__main__swivel.json. It is not contact-checked; that
+  measure is next round's first swivel job. If lam 300 breaks a rule, the smallest passing lam is to be used.
+
+#### 3. The crowd
+
+Not reached.
+
+#### 4. Slips
+
+- **The first b60 went the long way round** (+206 degrees through 180). The coordinator caught it, and the build now takes the short
+  way. I had checked the build only in his hand's frame, never in the world.
+- **The first leg-1 builds chose the out side with her fingers still bent**, so both sides kept contact and the hand went 13 mm deep at
+  4 cm. The side is now chosen with her fingers straight.
+- **The first measures checked a different skin from the builds**: the builds used the rigid skin, the measures the skinned forearm.
+  They disagreed by up to 25 mm mid-turn. The builds now skin her forearm too.
+- **Archive move took a live file.** Moving b60's old json to the archive also took the new build's __start.json, and its measure
+  crashed. I copied the file back and requeued the measure.
+- **Superseded builds and measures were stopped by bracketed patterns** as each correction came in (build_a, build_c, build_d,
+  build_e, build_f, handoff_r, handoff_s). Their partial files are archived by exact chain name, with the list in
+  archive/m3_grip2_round14/partial/moved_round14.json.
+- **The landing fix took five tries before the bridge worked**: the turn's point, fading the push, the path's tangents, a relaxed last
+  quarter, and a higher end stand-off.
+- **handofffix14 wrote its fromhold= default (I) over every build's from_hold.** The coordinator found it on lead0/follow0, then on b84 and
+  lead0/follow2. summary14 now restores it from the build. In the wrap-up, every chain in m14/handoff_t and m14/handoff_u was patched
+  from its build: b60 is Irow; b84, lead0/follow0, lead0/follow2, lead3/follow3 and lead4/follow5 are M.
+- **The machine was oversubscribed**: 10 workers, each with torch's default threads, ran at load 67 on 24 cores. That slowed the last
+  measures enough that lead0/follow1's and lead6/follow6's hand-offs and lead3/follow3's swivel_d did not finish. They are archived as
+  partial.
+
+#### 5. Commands
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m14/sched14.py scratch/m3_dance/grip2/m14/queue14.txt 10
+.venv/bin/python scratch/m3_dance/grip2/m14/build14.py <lead>__<follow> start=M|I|Irow [tucks=<beats> tag=b<beat>] faskin forearm=scratch/m3_dance/r42/out/forearm_class_tucks_ML.json rise=scratch/m3_dance/r42/rx/<win>/joints.npz:<lead>:<first frame>:28 worldpath uoff=0.536 ute=0.75 uland=0.786 [bridge] out=build_<x>
+.venv/bin/python scratch/m3_dance/grip2/m14/handofffix14.py <build json> <couple> apartby=gap keeptime faskin forearm=<ML> [tucks=<beats> tag=b<beat>] out=handoff_<x>
+.venv/bin/python scratch/m3_dance/grip2/m14/world14.py <measured chain json> scratch/m3_dance/r42/rx/<win>/joints.npz <lead> <first frame> 28
+.venv/bin/python scratch/m3_dance/grip2/m14/worldkeys14.py <build json> <couple> <joints npz>:<lead>:<first frame>:28
+.venv/bin/python scratch/m3_dance/grip2/m14/swivelfix14.py <swivel json> <couple> auto [wide] recheck upto=195 faskin forearm=<ML> [liftfrom=195 liftmax=3.0 lramp=45] out=swivel_<x>
+.venv/bin/python scratch/m3_dance/grip2/m14/swstep14.py <measured swivel json>
+.venv/bin/python scratch/m3_dance/grip2/m14/swsmooth14.py <lead>__<follow> <swivel json> approx=30,100,300,1000,3000 out=swivel_s2
+.venv/bin/python scratch/m3_dance/grip2/m14/sheet14.py scratch/m3_dance/grip2/m14/sheet_b60_i.json renders/m5/grip2/round14/job1_lead2_b60_short_way_three_legs.jpg
+.venv/bin/python scratch/m3_dance/grip2/m14/summary14.py ; .venv/bin/python scratch/m3_dance/grip2/m14/aggregate14.py ; scripts/manifest.sh
+```
+
+Picture: `renders/m5/grip2/round14/job1_lead2_b60_short_way_three_legs.jpg`. It shows lead2/follow3 b60's three legs: the start; unhook 3,
+5 and 6; turn keys every 3; land; the palms. Each is seen from his palm's side, from below his index, and from above. It was drawn from
+build_i's keys, which are the same as build_u's apart from the bridge. The long-way picture, `job1_lead2_b60_three_legs.jpg`, is
+superseded.
+
+#### Lead agent's review
+
+- **Measured myself** (`sandwich.py` and `contact.py --no-slip` on every mesh the agent saved for each chain, skinned for each pose's worst tuck; `scratch/m5_review/r14/`, summary `sum14.py`). All taken chains have 0 failing poses.
+  - **Hand-offs, keys, halves and every 0.005 of u.** My apart frames run from the first apart sample to the last, so they come 0.2 to 0.5 frames under the agent's.
+
+    | chain | poses | deepest | apart | stand-off at most |
+    |---|---|---|---|---|
+    | b60 (`handoff_u`) | 274 | 2.68 mm | once, 6.5 frames | 12.9 mm |
+    | b84 (`handoff_u`) | 274 | 1.71 mm | once, 6.7 frames | 14.2 mm |
+    | lead0/follow0 (`handoff_t`) | 268 | 3.00 mm | once, 6.6 frames | 13.3 mm |
+    | lead0/follow2 (`handoff_t`) | 268 | 2.87 mm | once, 6.7 frames | 13.8 mm |
+
+  - **Swivels, keys, halves and every 1 degree** (`swivel_a`). 3,130 poses in all, with the stand-off to 195 degrees at most 3.8 mm:
+    - lead0/follow0: 525 poses, 3.00 mm;
+    - lead0/follow1: 507, 2.42;
+    - lead0/follow2: 521, 2.89;
+    - lead3/follow5: 505, 2.76;
+    - lead6/follow6: 553, 2.82;
+    - lead5/follow0: 519, 2.67.
+  - **The start holds:** each hand-off starts from the hold the rig plays there (`out/tuck_start_holds_NB.json`): M at 966, 1683 and 3427, and the rig's own unsettled I at 1205 for b60.
+- **The first b60 turned the long way round** (`handoff_p`). Its contact passed in my re-check: 268 poses, 2.68 mm, apart 6.5 frames, but 19.9 mm away.
+  - **My own measure:** I took her fingers' angle about his palm normal, at every sample in his hand's frame. It went +206 degrees, from 154 through 180 to 0.9.
+  - **His rise:** in the rig (`rx/NIr`, lead2's left hand), his fingers go from level at 1216 to about 70 degrees up by 1228. With her hand frozen at 1216, his rise alone takes the same angle from 153.7 to 47. That is 107 degrees of the short way, done by him.
+  - **The cost:** the long way asked her hand for about 300 degrees in the world in under 5 frames. That is where the 263-degree wrist and the 17 cm knuckle step came from.
+  - **The fix:** the build now goes the short way, evenly in the world. My measure on the taken b60: -153 degrees, 154 to 0.9, never through 180.
+  - **The world read:** the agent's check had worked only in his hand's frame. The build and measure now read every chain in the world on the rig's joints (`world14.py`).
+- **The motion isn't judged yet:**
+  - **What's in range:** her world turn is 26.6 to 28.3 degrees a frame. About her forearm's line it's at most 17.7, under the rig's 24.
+  - **Over kinks.py's 3 cm:** the landings, at 4.4 to 5.6 cm, and 7.5 cm for lead0/follow2.
+  - **Next:** the rig plays each with its arm solve and renders the half-speed 4x hands clip, and I judge the landings there (decisions 182).
+- **The swivels' arm snaps are the keys' corners.** The agent's own reading put them on the rig's uneven played turn; the numbers don't support that.
+  - **The rate:** (17 - 13) degrees a frame times her wrist's 1.9 mm a degree is 0.8 cm.
+  - **The corners:** the corner at a 15-degree key (2.6 to 3.1 mm a degree), at about 15 degrees a frame, is a 4.3 cm second difference. That matches the rig's 3.0 to 4.9 cm, nearly every frame through the pivot.
+  - **The fix:** a smooth curve keyed every degree. lam 300 meets the 0.25 mm target for lead6/follow6, but moves her hand up to 4.2 mm, so it is measured next round before anything plays.
+- **Not taken:**
+  - lead3/follow3's and lead4/follow5's hand-offs (5.8 to 6.4 mm at the landing; lead4/follow5 apart 15.5 frames out of M);
+  - lead3/follow3's swivel (172 degrees, her thumb tip 9.11 mm into his ring finger).
+- **The machine:** 10 workers with torch's default threads ran the load to 67 on 24 cores. Three measures didn't finish, and the rig's gate was squeezed. The next round runs at most 8 workers with torch threads capped while the rig gates (decisions 182).
+- **Taken** (decisions 182, rig_table14):
+  - the hand-offs b60, b84, lead0/follow0 and lead0/follow2;
+  - the six swivels above.
+  - Each was forwarded to the rig as it passed my re-check.
