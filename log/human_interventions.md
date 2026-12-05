@@ -796,3 +796,16 @@ Append-only. Every human action: when, what, and why.
   - His hand keeps facing forward. Nobody grabs, and her fingertips never sit between two of his fingers (human interventions 56).
   - The work resumes for the tuck fix only. Animatics go to the human as it progresses.
 - **Done by the agent:** decisions 188; the rig and hold agents restarted on the tuck fix alone.
+
+## 62. 2026-12-04 — Her hand turns clockwise to point outward, and his push turns her; work stopped
+
+- **Shown before:** the tuck fix's second progress clips, QG8 (the drape, her fingers hooked over his fingertips, unwinding back round them): the side view of 60 at half speed, S3.2 and S4.5 (production log 165).
+- **Note** (verbatim): "Still not quite and it's getting worse -- just stop for now and record the following for when we pick this back up: the follow's hand is supposed to rotate clockwise so it's pointing outwards. The lead then effectively pushes the follow, providing a torque that actually effects the rotation."
+- **Read as** (to be confirmed with stills before anything is built; human interventions 49 and 60 showed what reading too much into a short answer costs):
+  - In the tuck, her hand turns clockwise until her fingers point outward. The drape, with her fingers hooked over his fingertips, isn't it.
+  - **Open 1:** clockwise as seen from where? From behind her hand, or from her own view?
+  - **Open 2:** outward means away from the couple, toward the side she'll turn to.
+  - Then he pushes her hand, palm to palm. The push is the torque that turns her: the lead drives the turn through the hand, rather than her turning while her hand rides on his.
+  - So the connection through the turn is his palm pressing hers, not fingers pivoting around fingers. That reads human interventions 61 ("her fingers pivot around his") as the pivot of her outward-pointing hand on his palm while he pushes.
+  - The palm forward of human interventions 60 still stands.
+- **Done by the agent:** decisions 190; both agents stopped; the tuck fix paused until the human picks it back up.

@@ -3796,3 +3796,23 @@ Decisions 185, 187, 188; human interventions 56, 60, 61.
   - For the human's animatic, the table lets go at 183, with a small lift toward her, the keep-apart and the turn toward neutral.
   - Next to try: her fingers open off his fingertip ends (which works), then her hand stops turning and is carried over his fingertips toward her side.
 - **The class's drapes are rebuilt at a fixed 75** once the parting is decided.
+
+## 190. 2026-12-04 — The tuck is driven by his push on her outward-turned hand; the drape is withdrawn; the tuck fix is paused (agent, from human interventions 62; for M5)
+
+Decisions 187 to 189; human interventions 48, 56, 59, 60, 61, 62.
+- **Withdrawn:**
+  - the drape (decisions 189), her fingers hooked over his fingertips with her hand turning about his fingers' line, and its exit back round them (round 18's chain ed, rig QG8);
+  - the rig's turn key by her forearm's angle about his fingers' line, which runs 10 to 15 frames ahead of her body and winds back at four tucks.
+- **The tuck, as the human describes it:** her hand turns clockwise until her fingers point outward. He then pushes her palm with his, palm forward (human interventions 60), and that push is the torque that turns her. Nobody grabs; never sandwiched.
+- **Kept:**
+  - the hand-off into the upright palms (human interventions 59);
+  - his upright palm and the slight downward turn for much shorter followers;
+  - her arm solved from her shoulder, and the elbow paths;
+  - the fingertip rule;
+  - the release lifting off before it turns back;
+  - the body-yaw turn measure (her shoulders' yaw), which is the better key for her turn.
+- **On resuming, in order:**
+  1. A still sheet of the hand's clockwise turn to point outward, from her view and from behind her hand, at two amounts, plus his push. The human confirms the direction, the amount and where "outward" points before anything is built.
+  2. Then the hold agent builds it from her shoulder, keyed by her body's turn.
+  3. Then the rig plays the push. This may need his arm to drive her turn, which is new to the rig.
+- **Paused** at about 23:00 at the human's request. Nothing is to run until they pick it back up.
