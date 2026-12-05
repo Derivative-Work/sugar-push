@@ -4820,3 +4820,195 @@ The human paused the project after this step. My scheduler is stopped; the measu
 - **Files written into round 15's folders.** None this round.
 - **Machine.** From 15:29 to 15:46 my queue was stalled under the load ceiling of 30 (the rig's gate). The coordinator then raised it
   to 48.
+
+
+# Round 17: the tuck's pivot, her fingers around his: the drape (human interventions 60, 61; decisions 187, 188) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m17/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`; the rig's
+files were only read. Nothing was committed.
+
+**The correction.** In the tuck, his hand faces forward: palm toward her, fingers up. The palm-down tip-over of decisions 170 is
+withdrawn, and with it every swivel of rounds 9-16. The human's turn is that her fingers pivot around his.
+
+**The builder: m17/pivot17.py**, one chain per couple, keyed by the rig's turn_deg.
+- **The key.** turn_deg is her turn under, positive about his left hand bone's -y (the rig's entry_axis_sign -1 frame), the same angle as
+  out/reach_QG0.json. Confirmed with one read: the rig's placeholder wrist at 60 turns with it (count 3.65 turn 22, wrist azimuth 21.6;
+  3.8 turn 91, 90.6; 4.4 turn 245, 244.4).
+- **His hand.** His fingers are together and straight, and his thumb is as at the palms entry. Her hand turns about his fingers' line
+  (fingertips minus knuckles, the mean of four) through the middle of his fingertips. That point is raised to his skin's top, because
+  the joints' tip lengths stop about 1.6 cm short. The line is (0.297, 0.918, 0.263) in his hand bone's frame, 23 degrees off his +y.
+  So the turn is applied as -turn_deg about it.
+- **The drape.** Her hand is built in four steps:
+  1. Laid on top of his fingertips: palm down, fingers toward his far side.
+  2. Turned about his fingers' line by phi.
+  3. Tilted by beta about her own lateral axis through her middle knuckle, so her wrist comes down on her side (beta 0 = on top,
+     90 = upright).
+  4. Her knuckle joints bent by 0.85 x beta, so her fingers lie back over his fingertips.
+- **Her fingers.** Nearly straight (0/5/0 at her three joints before the drape's knuckle bend). They are flat where they cross his
+  bundle's width.
+- **Her middle knuckle.** It sits 1 cm above his fingertips' top. It is out from his fingers' line by 1 cm on top, easing to the
+  bundle's depth at that angle plus 1.2 cm when upright.
+- **phi and beta from her shoulder.** They are chosen from her shoulder rows in out/reach_QG0.json at both of the couple's tucks at once,
+  with a Viterbi over turns every 10 degrees:
+  - The states: phi = turn plus a lead or lag of up to 30 degrees, and beta from bmin= to bmax= (the taken chain holds beta at 75; a
+    beta flipping between 60 and 75 snapped her fingers).
+  - The order of costs: past the palms' limits first, then the gate's, then her wrist's whole bend, then her forearm's twist from her
+    elbow's hinge past 70.
+  - Smoothing: 0.5 per squared degree of change in the lead/lag, 0.05 per squared degree in beta.
+- **The rise (its own chain, prerise=90).** From the palms entry, her hand slides up his palm and hooks over his fingertips, blended by a
+  smoothstep, to the hooked pose at turn 0. It is written as `<chain>__rise.json`, keyed by count_u 0..1, for the rig to play from about
+  count 3.0 to her turn's start: 12 frames at both tucks (1237-1249, 1715-1727). Its last pose is the pivot chain's start.
+- **Place and seat.**
+  - At every 5 degrees, her hand is first pushed out from his fingers' sides by the least of 0, 0.5, 1, 1.5, 2 and 3 cm at which some
+    height clears.
+  - It then gets the lowest height, -1 to 4 cm along his fingers' line (bisected), at which the quick depth is at most 1.5 mm. The push
+    is smoothed as the upper envelope over 10 degrees.
+  - It is then seated down his fingers' line by a Viterbi with the change of slope as the cost: no deeper than 2.8 mm and standing off at
+    most 6 mm.
+  - Keys are written at every 1 degree.
+- **The lift (from lift=, 170 for the main couple).** Several ways out were built and measured (see below). None passes both contact and
+  reach. The taken chain's keys past 170 are a stand-in: toward her shoulder, level, 0.3 parts up, 12 cm over 60 degrees.
+
+**What did not work first, in order.**
+1. **On top, turned with her (phi = turn).** Her loosely curled fingers cross his bundle's 8 cm width at 60-120. Her index went between
+   his index and middle, 5-7 mm deep however high it was seated. Near-flat fingers were still 5-7 mm deep.
+2. **The wrist-only read held her hand still.** It chose a fixed hand on top for every turn. The coordinator answered that the read sees
+   where her shoulder is, not which way her torso faces, so her hand turns with her (phi = turn, with a lead or lag of up to 30 for
+   reach).
+3. **The turn's sense was reversed.** My first reach table turned her hand the opposite way to the rig. The rig's turn is positive about
+   his hand bone's -y, and I corrected it. With the right sense, the on-top hand still ran out of reach mid-turn: her wrist was 3-6 cm
+   past her arm's length at 120-260, because her shoulder only swings 47-89 degrees round his fingers' line. The drape reaches.
+4. **The drape's first build wrapped her fingers.** It added her knuckle bend on top of the on-top pose's own curl (30/25/10). Her
+   fingers went down his far side and round the front of his fingers: 14-20 mm into his knuckles, with her thumb sandwiched between his
+   middle and ring fingers. Pushing her out sideways did not clear it. The fix was near-straight fingers (0/5/0) with the knuckle bend
+   from the drape alone, plus a height search along his fingers' line (the collisions were her fingertips over his fingertips' ends, cleared
+   by 1.5-2.5 cm of height).
+5. **The rise inside the turn was too fast.** With the rise keyed to turn 0-90, the rig plays it in about 5 frames, and her fingertips went
+   2.9 cm a frame at turn 22. The rise is now its own chain keyed by count (the coordinator: from about count 3.0 to her turn's start).
+6. **The lift went the wrong way.** Lifting up his fingers' line moved her hand away from her shoulder (10 cm past reach), and lifting out
+   toward "her side" was worse (her side turns with her hand, her shoulder does not). The lift now goes toward her shoulder at the first
+   tuck (12 cm over 60 degrees, 0.15 parts up), so she parts toward herself.
+
+**Tools added or changed (all in m17).**
+- **pivot17.py: the chain builder.** Options added through the round:
+  - drape (the shape);
+  - phiturn;
+  - reach= tucks= (the Viterbi over phi lead or lag and drape);
+  - bmin=/bmax= (the drape's range), mcpk=, kr=, khx=, curlflat=;
+  - prerise= (the separate rise chain __rise.json, keyed by count_u);
+  - lift options: liftsh=, liftmode= (sh, shh, two, around, slide), liftout_cm=, liftup=, liftphik=, liftbeta=;
+  - seatsfrom= (reuse an earlier build's push-out, height and seats when only the lift differs; the keys to the lift then match it to 0.05 mm);
+  - debug modes: plainview, seatdebug, posedebug, cleardebug, reachdebug, reachdebug2.
+- **swivelfix17.py.**
+  - reachrows=<reach file> tucks=: frames come from the rig's own turn_deg in out/reach_QG0.json, not from the old ML forearm file.
+  - The wrist is no longer read there (reachread17 reads it from her shoulder).
+  - The measure is otherwise as round 16, without faskin: the ML forearm is the withdrawn geometry.
+- **reachsum17.py.** A summary of the reach reads (frames out of reach, past the palms' limits up to and after the lift).
+- **mksheet17.py and sheet17.py.**
+  - The key sheet gains a fourth row, from her shoulder's side (tuck 60's shoulder).
+  - The rise keys come first, labelled by count_u.
+- **elbowput17.py.** Writes the reachread17 dp2 elbow path into m17/arm_paths/elbow_paths17.json under couple@beat.
+
+**Result: lead2/follow3 (60 and 84, one chain for both), chain ds.**
+- **Files.** `m17/pivot_ds/lead2__follow3__main__pivot.json` (the pivot) and `…__rise.json` (the rise), built with these options:
+  - prerise=90, drape held at 75, phi = turn - 30 throughout (reach's choice);
+  - fingers 0/5/0, knuckle bend 0.85 x 75, knuckle 1 cm above his fingertips' top;
+  - lift from 170.
+- **Seat.** Corner 0.1 mm a degree (x19 = 1.9 mm). No seat is infeasible. Height 0.8-2.2 cm through the turn; push-out 0 except 0.5 cm
+  at 110.
+- **Key sheet.** `renders/m5/grip2/round17/pivot_ds_lead2__follow3_keys.jpg`.
+- **Contact.** Measured at every degree, at the halves and every 0.01 u: `m17/swivel_mds/…pivot.json` and `m17/swivel_mdsr/…rise.json`.
+  - The pivot to turn 183: no absolute failures (never sandwiched, never over, a way out), deepest 2.92 mm, largest gap 3.69 mm, touch
+    0-3.84 cm2.
+  - It fails from 184 to 202, in the lift: her palm, then her thumb, sandwiched between his middle and ring fingers, up to 22 mm.
+  - The rise: no failures, deepest 1.62 mm, largest gap 2.03 mm.
+- **Fingertips** (each hand's own frame).
+  - The pivot: 0.32 cm a frame at 19 degrees a frame. A drape flipping between 60 and 75 gave 2.12 at turn 31.
+  - The rise: 1.32 cm a frame, played evenly over the 12 frames.
+- **Reach** (m17/reachread17.py, her shoulder rows in out/reach_QG0.json, every frame of her turn, both tucks).
+  - In reach at every frame.
+  - Past the palms' limits only at 159 (1.1 degrees, tuck 60) and 156 (0.3, tuck 84).
+- **The elbow path** (dp dp2, cap 2.5): `m17/arm_paths/elbow_paths17.json`, keys lead2__follow3@60 and @84. To 183, its step is at most
+  3.4 cm and its second difference at most 2.7 cm (60) and 2.6 cm (84). It trades a little wrist for smoothness: 4.9 degrees past at 183
+  (60) and 6.9 at 181 (84).
+- **rig_table17.json** = rig_table16 plus pivot_chains_round17 and elbow_paths_round17 (m17/table17.py). It notes that the swivels of
+  rounds 9-16 are withdrawn, and that the chain is valid to turn 183 with the parting open.
+
+**The parting is not solved.** At turn 181-203 her hand hangs on the far side of his fingers from her shoulder, with her arm at 52.7-53.8
+of its 54.3 cm. The exits, every one measured (contact) and read (reach), with the seats of the same build so that only the lift differs:
+
+| Exit | Chain | Contact | Reach |
+|---|---|---|---|
+| Up his fingers' line, from 220 | dg | passes to 220 | 0.1-1.5 cm short at 202-225; up to 10 cm short after |
+| Toward her shoulder | dk | fails at 181+ (her palm sandwiched, 22.7 mm) | in reach |
+| Toward her shoulder, level, 0.3 parts up | dq, ds | fails at 184-202 | in reach |
+| Up 1.5 cm first, then toward her shoulder | dp | fails at 194-221 | 0.12 cm short at 183 |
+| Out 3 cm from his fingers, her turn 1.5x | du | fails at 210-240 | 1-3.4 cm short at 181-203 |
+| Out 4 cm | dv | fails at 211-250 | 1.4-3.8 cm short at 181-203 |
+| Out 3 cm from 160, her turn 1.5x | dw | fails at 200-237 | 2.4-2.5 cm short at 181-183 |
+| Sliding sideways round his fingers | dx, dy | not measured (stopped) | 0.3-5 cm short at 181-290 |
+
+Slowing her hand's turn and relaxing the drape after the lift (dl, dm) made reach much worse (out of reach at 239-305, 180-200 degrees
+past the palms' limits).
+
+The rig plays 183 → 202 in one frame at 60 and 181 → 203 at 84, so ds fails at only one played frame (1258, turn 202 at 60). A lift half
+a degree earlier would put the whole failing window between frames. That holds only for these exact turn values and is not a fix.
+
+Options sent to the coordinator:
+1. The rig lets go at the end of turn 183, and her arm solve carries her hand from the hooked pose.
+2. Her shoulder comes about 3-4 cm nearer over turn 180-230, so she can lift up and over.
+3. The rule is relaxed for the one frame between.
+
+**The class.**
+- All ten couples are built twice, with no infeasible seats:
+  - m17/pivot_dk: drape 60-75, rise as its own chain, lift toward her shoulder from just before reach runs out, never before 160;
+  - m17/pivot_dq: the same seats, with the level shoulder lift.
+- The lifts: lead3/follow3 160, lead5/follow0 160, lead6/follow6 180, lead5/follow6 180, lead3/follow5 195, lead4/follow5 205,
+  lead0/follow0 220. lead0/follow1, lead0/follow2 and lead4/follow6 use 190, because reach had not been read for them.
+- Where reach ran out with the lift at 220, up his fingers' line (dg reads): lead3/follow3 at 160; lead5/follow0 at 173-199;
+  lead6/follow6 at 192-209; lead5/follow6 at 196; lead3/follow5 at 208-220; lead4/follow5 at 221-225; lead0/follow0 never.
+- lead6/follow6 (dq) is measured: it passes to 190 (deepest 2.52 mm, gap 0.69 mm) and fails at 191-214 in its lift, as the main couple's
+  does.
+- They still use the flipping drape (60-75). They need a rebuild at a fixed 75 and the parting decided before they can be taken.
+
+**Measures run without faskin.** Her forearm's skin share from the ML forearm file belongs to the withdrawn geometry. The frames are the
+rig's own turn_deg in out/reach_QG0.json (reachrows=).
+
+**Seeds.** No random process.
+
+**The coordinator's last exit: she opens her fingers (chain dz, liftmode=open, lift 180).**
+- **The shape.** ds through 180. From 180 her knuckle bend goes from 64 to 5 degrees and her finger curls go straight over 18 degrees of
+  turn, her hand staying where it was (0.5 cm out). From 198 she moves toward her shoulder: 12 cm over 42 degrees, 0.2 parts up, with
+  the part of that direction toward his fingers' line taken out. Her hand keeps turning with her.
+- **Contact, every degree from 175 to 260.**
+  - 175-180: hooked and touching, 0.9-1.0 mm deep.
+  - 185-205: the opening works. Her fingers come up off his fingertip ends: gap 3.9 mm at 185, 8.1 at 190, 6.4 at 195, 4.2 at 200,
+    then touching again at 205.
+  - 207-219 fails. Her palm, then her index, then her middle finger lie between his middle and ring fingertips (sandwiched, up to 8.2 mm),
+    as her open hand turns on with her and heads for her shoulder.
+  - 240-245 fails: her little finger between his ring and little fingers, up to 8 mm.
+  - 250 on: clear (27-33 mm).
+- **Reach.** In reach to 239 (at 202, exactly her arm's 54.3 cm). Out by 0.7-1.6 cm at 240-269 (60) and 0.2-1.0 cm at 246-260 (84).
+  Her wrist is 14-68 degrees past the palms' limits from 183 on.
+- **Variants.**
+  - Her open hand turning at 0.3x or 0.6x her turn (dz3, dz4), and a 15-degree opening with 0.8 cm out (dzb), all read worse on reach.
+  - They were not measured.
+- **The coordinator's call for the animatic:** the rig lets go at 183 (ds as sent) and the parting stays open. The lead for next round:
+  once her fingers are open, stop her hand's turn about his fingers' line and carry it over the top of his fingertips toward her side.
+  That needs about 1-2 cm more reach at 200-240 than her shoulder rows give.
+
+**Process notes.**
+- **Machine.** One scheduler (m17/sched17.py, at most 8 workers, threads capped at 2, load ceiling 40; the load ran 5-25).
+- **Over the limit.** For about 20 seconds at 20:31 I started ten measure parts by hand next to the scheduler's three (13 workers). I
+  stopped five at once and the other five soon after, as their chains (dz3, dz4) read worse on reach.
+- **Stopped at hand-back:** the scheduler and dz's last three measure parts (0-90, 90-175, 260-421; its 175-260 parts were done).
+- **Stopped work.**
+  - The on-top builds and their measures, at the coordinator's word.
+  - The class's measures at 20:17: lead6/follow6 finished; the rest are listed in m17/queue17_class_measures_dropped.txt.
+- **Archived** to archive/m3_grip2_round17/:
+  - m17: pivot_a, pivot_t, pivot_r, pivot_u, pivot_v, pivot_da, pivot_db, pivot_dc, pivot_de, pivot_df, pivot_dh, pivot_di, pivot_dj,
+    pivot_dn, pivot_do, pivot_dbg, swivel_mdg, swivel_mdgtest, swivel_pmv;
+  - renders: debug_pivot_plain.jpg, debug_drape_plain.jpg, pivot_da_lead2__follow3_keys.jpg, pivot_di_lead2__follow3_keys.jpg;
+  - the draft before this round: m3_grip2.md.before_round17.
+- **Kept in m17 for the record:** dg, dk, dl, dm, dp, dq, dr, ds (taken to 183), dt, du, dv, dw, dx, dy, dz, dzb, dz3, dz4 and their
+  measures.

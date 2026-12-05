@@ -3781,3 +3781,18 @@ Decisions 183 to 187; human interventions 48, 56, 59, 60, 61.
   - Fingertips at 2 cm a frame or less, and corners within decisions 183's targets.
 - **The slight downward turn for a much shorter follower** (human interventions 60). My default, to be shown in the first animatic and changed if the human says so: none while she is within 12 cm of his height; past that, 1 degree per extra centimetre, at most 15 degrees.
 - **Scope:** only the tuck fix (palm forward, the finger pivot, its release). Animatics of the hold shots go to the human as each step plays, S3.2 first. The other open items wait.
+
+## 189. 2026-12-04 — The hold's round 17: the tuck's turn is a drape, her fingers hooked over his fingertips and turning with her; the main couple's passes to 183 degrees; the parting is open (agent, from production log 164; for M5)
+
+Decisions 185, 187, 188; human interventions 56, 60, 61.
+- **The pivot is a drape:**
+  - her hand near-upright beside his fingertips (held at 75 degrees from on top);
+  - her fingers nearly straight, with the knuckle joints bent so they hook loosely over his fingertip ends;
+  - her hand turning about his fingers' line with her own turn, lagging it by 30 degrees where reach asks.
+  - A hand on top of his fingertips is out of her reach.
+- **The rise from the palms to the hook is its own chain,** played by count from 3.0 to her turn's start.
+- **Taken** (rig_table17): lead2/follow3's drape (pivot_ds and its rise, with the measured exports swivel_mds and swivel_mdsr) and its elbow paths, valid to turn 183 at 60 and 84.
+- **The parting after 183 is open.**
+  - For the human's animatic, the table lets go at 183, with a small lift toward her, the keep-apart and the turn toward neutral.
+  - Next to try: her fingers open off his fingertip ends (which works), then her hand stops turning and is carried over his fingertips toward her side.
+- **The class's drapes are rebuilt at a fixed 75** once the parting is decided.

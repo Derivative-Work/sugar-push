@@ -1,0 +1,2191 @@
+{
+ "chain": "scratch/m3_dance/grip2/m17/pivot_dj/lead2__follow3__main__pivot.json",
+ "tuck": "lead2/follow3 at 84",
+ "kind": "swivel",
+ "summary": {
+  "frames": 85,
+  "unreachable_frames": [
+   1684,
+   1685,
+   1686,
+   1687,
+   1688,
+   1689,
+   1690,
+   1691,
+   1692,
+   1693,
+   1694,
+   1695,
+   1696,
+   1697,
+   1698,
+   1699
+  ],
+  "past_palms_max": 231.4,
+  "past_gate_max": 256.4,
+  "frames_past_palms": [
+   1700,
+   1701,
+   1702,
+   1703,
+   1704,
+   1734,
+   1735,
+   1736,
+   1744,
+   1745,
+   1746,
+   1747,
+   1748,
+   1749,
+   1750,
+   1751,
+   1752,
+   1753,
+   1754,
+   1755,
+   1756,
+   1757
+  ],
+  "frames_past_gate": [
+   1700,
+   1701,
+   1702,
+   1703,
+   1704,
+   1705,
+   1706,
+   1707,
+   1708,
+   1709,
+   1710,
+   1711,
+   1712,
+   1713,
+   1714,
+   1715,
+   1716,
+   1717,
+   1718,
+   1719,
+   1720,
+   1721,
+   1722,
+   1723,
+   1724,
+   1725,
+   1727,
+   1728,
+   1729,
+   1730,
+   1731,
+   1732,
+   1733,
+   1734,
+   1735,
+   1736,
+   1737,
+   1738,
+   1739,
+   1740,
+   1741,
+   1742,
+   1743,
+   1744,
+   1745,
+   1746,
+   1747,
+   1748,
+   1749,
+   1750,
+   1751,
+   1752,
+   1753,
+   1754,
+   1755,
+   1756,
+   1757,
+   1758,
+   1765,
+   1766,
+   1767,
+   1768,
+   1769
+  ],
+  "elbow_step_cm_max": 40.2,
+  "wrist_step_cm_max": 7.91,
+  "elbow_second_diff_cm_max": 0.0,
+  "elbow_from_rig_cm_max": 38.43,
+  "dp": false,
+  "reach_runs_out_at_turn_deg": 0,
+  "elbow_mm_per_deg_max": 37.7,
+  "wrist_mm_per_deg_max": 24.6,
+  "second_diff_cm_for_5deg_rate_change": 18.85
+ },
+ "rows": [
+  {
+   "frame": 1684,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -31.5,
+    -13.0
+   ],
+   "reach": false,
+   "short_cm": 14.47,
+   "dist_cm": 68.79,
+   "my_read_of_rig_elbow": [
+    -136.9,
+    165.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1685,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -30.2,
+    -9.3
+   ],
+   "reach": false,
+   "short_cm": 15.2,
+   "dist_cm": 69.52,
+   "my_read_of_rig_elbow": [
+    -139.0,
+    171.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1686,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -28.1,
+    -3.0
+   ],
+   "reach": false,
+   "short_cm": 15.82,
+   "dist_cm": 70.14,
+   "my_read_of_rig_elbow": [
+    -142.8,
+    -179.8
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1687,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -27.4,
+    2.1
+   ],
+   "reach": false,
+   "short_cm": 16.28,
+   "dist_cm": 70.6,
+   "my_read_of_rig_elbow": [
+    -146.6,
+    -175.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1688,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -27.5,
+    5.9
+   ],
+   "reach": false,
+   "short_cm": 16.31,
+   "dist_cm": 70.63,
+   "my_read_of_rig_elbow": [
+    -149.8,
+    -173.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1689,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -28.1,
+    3.4
+   ],
+   "reach": false,
+   "short_cm": 16.26,
+   "dist_cm": 70.58,
+   "my_read_of_rig_elbow": [
+    -148.1,
+    -175.6
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1690,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -28.2,
+    0.6
+   ],
+   "reach": false,
+   "short_cm": 15.9,
+   "dist_cm": 70.22,
+   "my_read_of_rig_elbow": [
+    -145.8,
+    -177.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1691,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -27.2,
+    0.1
+   ],
+   "reach": false,
+   "short_cm": 15.25,
+   "dist_cm": 69.57,
+   "my_read_of_rig_elbow": [
+    -144.9,
+    -176.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1692,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -25.2,
+    -2.6
+   ],
+   "reach": false,
+   "short_cm": 14.63,
+   "dist_cm": 68.95,
+   "my_read_of_rig_elbow": [
+    -141.8,
+    -174.8
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1693,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -22.8,
+    -6.6
+   ],
+   "reach": false,
+   "short_cm": 14.14,
+   "dist_cm": 68.46,
+   "my_read_of_rig_elbow": [
+    -137.1,
+    -173.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1694,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -18.4,
+    -8.8
+   ],
+   "reach": false,
+   "short_cm": 13.42,
+   "dist_cm": 67.75,
+   "my_read_of_rig_elbow": [
+    -133.4,
+    -164.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1695,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -11.6,
+    -8.2
+   ],
+   "reach": false,
+   "short_cm": 12.33,
+   "dist_cm": 66.65,
+   "my_read_of_rig_elbow": [
+    -132.0,
+    -148.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1696,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -2.3,
+    2.8
+   ],
+   "reach": false,
+   "short_cm": 10.17,
+   "dist_cm": 64.5,
+   "my_read_of_rig_elbow": [
+    -140.7,
+    -133.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1697,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    9.5,
+    7.2
+   ],
+   "reach": false,
+   "short_cm": 7.93,
+   "dist_cm": 62.25,
+   "my_read_of_rig_elbow": [
+    -146.2,
+    -120.0
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1698,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    20.8,
+    20.5
+   ],
+   "reach": false,
+   "short_cm": 5.39,
+   "dist_cm": 59.71,
+   "my_read_of_rig_elbow": [
+    -160.4,
+    -113.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 20.6
+  },
+  {
+   "frame": 1699,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    29.9,
+    27.9
+   ],
+   "reach": false,
+   "short_cm": 2.51,
+   "dist_cm": 56.83,
+   "my_read_of_rig_elbow": [
+    -172.5,
+    -101.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 22.27
+  },
+  {
+   "frame": 1700,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    22.0,
+    10.8
+   ],
+   "reach": true,
+   "phi": 6.0,
+   "flex": 151.4,
+   "dev": -145.0,
+   "twist": 89.1,
+   "past_palms": 231.4,
+   "past_gate": 256.4,
+   "dist_cm": 53.26,
+   "elbow_bend_deg": 22.8,
+   "my_read_of_rig_elbow": [
+    0.3,
+    -88.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 21.29,
+   "elbow_from_rig_cm": 16.78
+  },
+  {
+   "frame": 1701,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    14.0,
+    6.9
+   ],
+   "reach": true,
+   "phi": 22.0,
+   "flex": 127.1,
+   "dev": -114.5,
+   "twist": 83.4,
+   "past_palms": 176.5,
+   "past_gate": 201.5,
+   "dist_cm": 49.57,
+   "elbow_bend_deg": 48.6,
+   "my_read_of_rig_elbow": [
+    -10.0,
+    -70.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 19.06,
+   "elbow_from_rig_cm": 17.38,
+   "elbow_step_cm": 12.44,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1702,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -2.2,
+    4.5
+   ],
+   "reach": true,
+   "phi": 350.0,
+   "flex": -50.4,
+   "dev": -87.1,
+   "twist": 141.1,
+   "past_palms": 62.1,
+   "past_gate": 97.5,
+   "dist_cm": 45.92,
+   "elbow_bend_deg": 65.1,
+   "my_read_of_rig_elbow": [
+    -21.9,
+    -55.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 14.57,
+   "elbow_from_rig_cm": 6.08,
+   "elbow_step_cm": 12.78,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1703,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -22.5,
+    -5.5
+   ],
+   "reach": true,
+   "phi": 181.0,
+   "flex": -50.4,
+   "dev": -67.8,
+   "twist": 159.6,
+   "past_palms": 42.8,
+   "past_gate": 78.2,
+   "dist_cm": 42.52,
+   "elbow_bend_deg": 77.6,
+   "my_read_of_rig_elbow": [
+    -32.8,
+    -46.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 9.01,
+   "elbow_from_rig_cm": 2.79,
+   "elbow_step_cm": 8.86,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1704,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -47.4,
+    -25.0
+   ],
+   "reach": true,
+   "phi": 220.0,
+   "flex": -70.5,
+   "dev": -24.2,
+   "twist": 171.5,
+   "past_palms": 5.5,
+   "past_gate": 54.7,
+   "dist_cm": 40.63,
+   "elbow_bend_deg": 83.9,
+   "my_read_of_rig_elbow": [
+    -46.5,
+    -39.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 2.37,
+   "elbow_from_rig_cm": 10.2,
+   "elbow_step_cm": 14.41,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1705,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -48.1,
+    -10.8
+   ],
+   "reach": true,
+   "phi": 208.0,
+   "flex": -54.4,
+   "dev": 2.3,
+   "twist": -172.7,
+   "past_palms": 0.0,
+   "past_gate": 29.4,
+   "dist_cm": 39.15,
+   "elbow_bend_deg": 88.6,
+   "my_read_of_rig_elbow": [
+    -47.7,
+    -13.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.12,
+   "elbow_from_rig_cm": 4.18,
+   "elbow_step_cm": 7.1,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1706,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -41.5,
+    3.8
+   ],
+   "reach": true,
+   "phi": 199.0,
+   "flex": -41.7,
+   "dev": 6.4,
+   "twist": -162.1,
+   "past_palms": 0.0,
+   "past_gate": 16.7,
+   "dist_cm": 38.02,
+   "elbow_bend_deg": 92.0,
+   "my_read_of_rig_elbow": [
+    -41.4,
+    5.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.37,
+   "elbow_step_cm": 5.39,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1707,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -35.3,
+    9.9
+   ],
+   "reach": true,
+   "phi": 123.0,
+   "flex": -34.7,
+   "dev": 11.6,
+   "twist": -153.7,
+   "past_palms": 0.0,
+   "past_gate": 11.3,
+   "dist_cm": 36.83,
+   "elbow_bend_deg": 95.6,
+   "my_read_of_rig_elbow": [
+    -34.8,
+    11.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.11,
+   "elbow_step_cm": 3.39,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1708,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -29.5,
+    13.9
+   ],
+   "reach": true,
+   "phi": 123.0,
+   "flex": -28.5,
+   "dev": 15.2,
+   "twist": -147.2,
+   "past_palms": 0.0,
+   "past_gate": 8.8,
+   "dist_cm": 35.44,
+   "elbow_bend_deg": 99.5,
+   "my_read_of_rig_elbow": [
+    -28.7,
+    15.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.1,
+   "elbow_step_cm": 2.95,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1709,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -24.1,
+    16.1
+   ],
+   "reach": true,
+   "phi": 123.0,
+   "flex": -23.1,
+   "dev": 17.0,
+   "twist": -142.5,
+   "past_palms": 0.0,
+   "past_gate": 7.0,
+   "dist_cm": 34.3,
+   "elbow_bend_deg": 102.7,
+   "my_read_of_rig_elbow": [
+    -23.3,
+    16.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.09,
+   "elbow_step_cm": 2.44,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1710,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -19.1,
+    17.3
+   ],
+   "reach": true,
+   "phi": 123.0,
+   "flex": -18.1,
+   "dev": 17.7,
+   "twist": -139.2,
+   "past_palms": 0.0,
+   "past_gate": 7.7,
+   "dist_cm": 33.18,
+   "elbow_bend_deg": 105.8,
+   "my_read_of_rig_elbow": [
+    -18.3,
+    17.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.08,
+   "elbow_step_cm": 2.16,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1711,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -14.0,
+    17.6
+   ],
+   "reach": true,
+   "phi": 123.0,
+   "flex": -13.1,
+   "dev": 17.8,
+   "twist": -136.7,
+   "past_palms": 0.0,
+   "past_gate": 7.8,
+   "dist_cm": 32.0,
+   "elbow_bend_deg": 109.0,
+   "my_read_of_rig_elbow": [
+    -13.3,
+    17.8
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.07,
+   "elbow_step_cm": 2.06,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1712,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -8.9,
+    18.1
+   ],
+   "reach": true,
+   "phi": 124.0,
+   "flex": -8.2,
+   "dev": 18.4,
+   "twist": -135.1,
+   "past_palms": 0.0,
+   "past_gate": 8.4,
+   "dist_cm": 30.77,
+   "elbow_bend_deg": 112.2,
+   "my_read_of_rig_elbow": [
+    -8.4,
+    18.0
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.13,
+   "elbow_step_cm": 2.09,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1713,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    -3.7,
+    18.4
+   ],
+   "reach": true,
+   "phi": 125.0,
+   "flex": -3.2,
+   "dev": 18.3,
+   "twist": -134.4,
+   "past_palms": 0.0,
+   "past_gate": 8.3,
+   "dist_cm": 29.5,
+   "elbow_bend_deg": 115.5,
+   "my_read_of_rig_elbow": [
+    -3.5,
+    18.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.06,
+   "elbow_step_cm": 2.08,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1714,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    1.8,
+    18.8
+   ],
+   "reach": true,
+   "phi": 127.0,
+   "flex": 2.0,
+   "dev": 18.7,
+   "twist": -134.6,
+   "past_palms": 0.0,
+   "past_gate": 8.7,
+   "dist_cm": 28.2,
+   "elbow_bend_deg": 118.9,
+   "my_read_of_rig_elbow": [
+    1.7,
+    18.8
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.08,
+   "elbow_step_cm": 2.19,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1715,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    7.7,
+    19.3
+   ],
+   "reach": true,
+   "phi": 130.0,
+   "flex": 7.4,
+   "dev": 20.0,
+   "twist": -135.8,
+   "past_palms": 0.0,
+   "past_gate": 10.0,
+   "dist_cm": 26.99,
+   "elbow_bend_deg": 121.9,
+   "my_read_of_rig_elbow": [
+    7.2,
+    19.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.12,
+   "elbow_step_cm": 2.32,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1716,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    13.4,
+    15.6
+   ],
+   "reach": true,
+   "phi": 130.0,
+   "flex": 13.1,
+   "dev": 18.4,
+   "twist": -135.3,
+   "past_palms": 0.0,
+   "past_gate": 8.4,
+   "dist_cm": 25.96,
+   "elbow_bend_deg": 124.5,
+   "my_read_of_rig_elbow": [
+    12.9,
+    16.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.79,
+   "elbow_step_cm": 2.49,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1717,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    17.1,
+    18.3
+   ],
+   "reach": true,
+   "phi": 132.0,
+   "flex": 16.6,
+   "dev": 19.5,
+   "twist": -136.0,
+   "past_palms": 0.0,
+   "past_gate": 9.5,
+   "dist_cm": 25.65,
+   "elbow_bend_deg": 125.2,
+   "my_read_of_rig_elbow": [
+    16.3,
+    19.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.03,
+   "elbow_step_cm": 1.5,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1718,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    19.8,
+    16.8
+   ],
+   "reach": true,
+   "phi": 132.0,
+   "flex": 19.3,
+   "dev": 18.7,
+   "twist": -135.3,
+   "past_palms": 0.0,
+   "past_gate": 8.7,
+   "dist_cm": 25.68,
+   "elbow_bend_deg": 125.2,
+   "my_read_of_rig_elbow": [
+    19.0,
+    18.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.13,
+   "elbow_step_cm": 1.19,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1719,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    22.0,
+    14.0
+   ],
+   "reach": true,
+   "phi": 132.0,
+   "flex": 21.7,
+   "dev": 17.9,
+   "twist": -134.4,
+   "past_palms": 0.0,
+   "past_gate": 7.9,
+   "dist_cm": 25.91,
+   "elbow_bend_deg": 124.6,
+   "my_read_of_rig_elbow": [
+    21.5,
+    15.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.84,
+   "elbow_step_cm": 1.08,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1720,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    24.3,
+    13.8
+   ],
+   "reach": true,
+   "phi": 132.0,
+   "flex": 24.0,
+   "dev": 17.3,
+   "twist": -133.4,
+   "past_palms": 0.0,
+   "past_gate": 7.3,
+   "dist_cm": 26.21,
+   "elbow_bend_deg": 123.9,
+   "my_read_of_rig_elbow": [
+    23.7,
+    15.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.59,
+   "elbow_step_cm": 1.01,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1721,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    26.9,
+    11.7
+   ],
+   "reach": true,
+   "phi": 131.0,
+   "flex": 26.8,
+   "dev": 16.3,
+   "twist": -131.9,
+   "past_palms": 0.0,
+   "past_gate": 8.1,
+   "dist_cm": 25.45,
+   "elbow_bend_deg": 125.7,
+   "my_read_of_rig_elbow": [
+    26.4,
+    13.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.89,
+   "elbow_step_cm": 1.24,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1722,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    30.4,
+    16.5
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 29.7,
+   "dev": 19.1,
+   "twist": -132.9,
+   "past_palms": 0.0,
+   "past_gate": 13.8,
+   "dist_cm": 24.95,
+   "elbow_bend_deg": 127.0,
+   "my_read_of_rig_elbow": [
+    29.4,
+    19.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 0.21,
+   "elbow_step_cm": 1.4,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1723,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    35.1,
+    28.4
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 32.7,
+   "dev": 19.3,
+   "twist": -131.9,
+   "past_palms": 0.0,
+   "past_gate": 17.0,
+   "dist_cm": 24.54,
+   "elbow_bend_deg": 128.0,
+   "my_read_of_rig_elbow": [
+    31.4,
+    34.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 4.43,
+   "elbow_step_cm": 1.25,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1724,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    40.7,
+    45.8
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 35.6,
+   "dev": 19.4,
+   "twist": -130.8,
+   "past_palms": 0.0,
+   "past_gate": 20.0,
+   "dist_cm": 24.43,
+   "elbow_bend_deg": 128.3,
+   "my_read_of_rig_elbow": [
+    29.7,
+    52.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 10.48,
+   "elbow_step_cm": 1.22,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1725,
+   "t": 0,
+   "rig_wrist_flex_dev": [
+    46.6,
+    61.8
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 38.3,
+   "dev": 19.3,
+   "twist": -129.5,
+   "past_palms": 0.0,
+   "past_gate": 22.6,
+   "dist_cm": 24.72,
+   "elbow_bend_deg": 127.5,
+   "my_read_of_rig_elbow": [
+    24.2,
+    67.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.13,
+   "elbow_from_rig_cm": 16.33,
+   "elbow_step_cm": 1.13,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1727,
+   "t": 7,
+   "rig_wrist_flex_dev": [
+    42.3,
+    71.8
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 39.2,
+   "dev": 19.5,
+   "twist": -127.3,
+   "past_palms": 0.0,
+   "past_gate": 23.7,
+   "dist_cm": 26.87,
+   "elbow_bend_deg": 122.2,
+   "my_read_of_rig_elbow": [
+    19.8,
+    74.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 0.84,
+   "elbow_from_rig_cm": 20.22,
+   "elbow_step_cm": 0.49,
+   "wrist_step_cm": 0.12,
+   "elbow_mm_per_deg": 0.7,
+   "wrist_mm_per_deg": 0.17
+  },
+  {
+   "frame": 1728,
+   "t": 22,
+   "rig_wrist_flex_dev": [
+    28.0,
+    64.9
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 38.2,
+   "dev": 19.6,
+   "twist": -128.4,
+   "past_palms": 0.0,
+   "past_gate": 22.8,
+   "dist_cm": 28.66,
+   "elbow_bend_deg": 117.7,
+   "my_read_of_rig_elbow": [
+    26.7,
+    65.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 2.21,
+   "elbow_from_rig_cm": 16.47,
+   "elbow_step_cm": 1.24,
+   "wrist_step_cm": 1.32,
+   "elbow_mm_per_deg": 0.83,
+   "wrist_mm_per_deg": 0.88
+  },
+  {
+   "frame": 1729,
+   "t": 42,
+   "rig_wrist_flex_dev": [
+    16.9,
+    56.4
+   ],
+   "reach": true,
+   "phi": 130.0,
+   "flex": 39.0,
+   "dev": 19.3,
+   "twist": -139.7,
+   "past_palms": 0.0,
+   "past_gate": 23.3,
+   "dist_cm": 31.41,
+   "elbow_bend_deg": 110.6,
+   "my_read_of_rig_elbow": [
+    26.6,
+    51.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 4.96,
+   "elbow_from_rig_cm": 12.7,
+   "elbow_step_cm": 4.34,
+   "wrist_step_cm": 5.07,
+   "elbow_mm_per_deg": 2.17,
+   "wrist_mm_per_deg": 2.54
+  },
+  {
+   "frame": 1730,
+   "t": 66,
+   "rig_wrist_flex_dev": [
+    24.0,
+    41.2
+   ],
+   "reach": true,
+   "phi": 257.0,
+   "flex": -53.6,
+   "dev": 19.8,
+   "twist": 83.5,
+   "past_palms": 0.0,
+   "past_gate": 38.4,
+   "dist_cm": 37.26,
+   "elbow_bend_deg": 94.3,
+   "my_read_of_rig_elbow": [
+    28.0,
+    39.6
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 10.12,
+   "elbow_from_rig_cm": 38.43,
+   "elbow_step_cm": 40.2,
+   "wrist_step_cm": 7.91,
+   "elbow_mm_per_deg": 16.75,
+   "wrist_mm_per_deg": 3.3
+  },
+  {
+   "frame": 1731,
+   "t": 89,
+   "rig_wrist_flex_dev": [
+    25.4,
+    20.7
+   ],
+   "reach": true,
+   "phi": 241.0,
+   "flex": -32.2,
+   "dev": -24.1,
+   "twist": 68.7,
+   "past_palms": 0.0,
+   "past_gate": 16.3,
+   "dist_cm": 41.39,
+   "elbow_bend_deg": 81.4,
+   "my_read_of_rig_elbow": [
+    33.3,
+    24.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 12.52,
+   "elbow_from_rig_cm": 37.37,
+   "elbow_step_cm": 7.92,
+   "wrist_step_cm": 6.55,
+   "elbow_mm_per_deg": 3.44,
+   "wrist_mm_per_deg": 2.85
+  },
+  {
+   "frame": 1732,
+   "t": 111,
+   "rig_wrist_flex_dev": [
+    21.2,
+    7.1
+   ],
+   "reach": true,
+   "phi": 205.0,
+   "flex": -23.0,
+   "dev": -25.0,
+   "twist": 77.4,
+   "past_palms": 0.0,
+   "past_gate": 10.0,
+   "dist_cm": 44.56,
+   "elbow_bend_deg": 70.4,
+   "my_read_of_rig_elbow": [
+    28.3,
+    9.8
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 12.46,
+   "elbow_from_rig_cm": 31.15,
+   "elbow_step_cm": 11.24,
+   "wrist_step_cm": 3.76,
+   "elbow_mm_per_deg": 5.11,
+   "wrist_mm_per_deg": 1.71
+  },
+  {
+   "frame": 1733,
+   "t": 133,
+   "rig_wrist_flex_dev": [
+    14.7,
+    -18.1
+   ],
+   "reach": true,
+   "phi": 168.0,
+   "flex": 6.2,
+   "dev": -24.9,
+   "twist": 91.9,
+   "past_palms": 0.0,
+   "past_gate": 9.9,
+   "dist_cm": 49.18,
+   "elbow_bend_deg": 50.7,
+   "my_read_of_rig_elbow": [
+    41.9,
+    6.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.52,
+   "elbow_from_rig_cm": 24.09,
+   "elbow_step_cm": 9.18,
+   "wrist_step_cm": 3.84,
+   "elbow_mm_per_deg": 4.17,
+   "wrist_mm_per_deg": 1.75
+  },
+  {
+   "frame": 1734,
+   "t": 156,
+   "rig_wrist_flex_dev": [
+    -37.8,
+    23.1
+   ],
+   "reach": true,
+   "phi": 107.0,
+   "flex": 40.0,
+   "dev": -25.2,
+   "twist": 126.0,
+   "past_palms": 0.2,
+   "past_gate": 25.2,
+   "dist_cm": 52.07,
+   "elbow_bend_deg": 33.4,
+   "my_read_of_rig_elbow": [
+    53.9,
+    34.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 14.0,
+   "elbow_from_rig_cm": 16.85,
+   "elbow_step_cm": 10.56,
+   "wrist_step_cm": 3.7,
+   "elbow_mm_per_deg": 4.59,
+   "wrist_mm_per_deg": 1.61
+  },
+  {
+   "frame": 1735,
+   "t": 181,
+   "rig_wrist_flex_dev": [
+    -29.5,
+    42.0
+   ],
+   "reach": true,
+   "phi": 102.0,
+   "flex": 53.6,
+   "dev": -28.8,
+   "twist": 109.8,
+   "past_palms": 17.4,
+   "past_gate": 42.4,
+   "dist_cm": 53.69,
+   "elbow_bend_deg": 17.6,
+   "my_read_of_rig_elbow": [
+    55.2,
+    73.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 14.11,
+   "elbow_from_rig_cm": 17.48,
+   "elbow_step_cm": 2.93,
+   "wrist_step_cm": 3.51,
+   "elbow_mm_per_deg": 1.17,
+   "wrist_mm_per_deg": 1.4
+  },
+  {
+   "frame": 1736,
+   "t": 203,
+   "rig_wrist_flex_dev": [
+    -15.4,
+    50.2
+   ],
+   "reach": true,
+   "phi": 133.0,
+   "flex": 50.7,
+   "dev": -2.9,
+   "twist": 48.8,
+   "past_palms": 10.7,
+   "past_gate": 25.7,
+   "dist_cm": 52.62,
+   "elbow_bend_deg": 28.9,
+   "my_read_of_rig_elbow": [
+    43.3,
+    86.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.21,
+   "elbow_from_rig_cm": 17.8,
+   "elbow_step_cm": 2.73,
+   "wrist_step_cm": 2.74,
+   "elbow_mm_per_deg": 1.24,
+   "wrist_mm_per_deg": 1.25
+  },
+  {
+   "frame": 1737,
+   "t": 218,
+   "rig_wrist_flex_dev": [
+    6.2,
+    54.8
+   ],
+   "reach": true,
+   "phi": 125.0,
+   "flex": 40.0,
+   "dev": 16.9,
+   "twist": 31.6,
+   "past_palms": 0.0,
+   "past_gate": 21.8,
+   "dist_cm": 49.54,
+   "elbow_bend_deg": 48.8,
+   "my_read_of_rig_elbow": [
+    -142.1,
+    93.8
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.7,
+   "elbow_from_rig_cm": 17.16,
+   "elbow_step_cm": 4.55,
+   "wrist_step_cm": 3.52,
+   "elbow_mm_per_deg": 3.03,
+   "wrist_mm_per_deg": 2.35
+  },
+  {
+   "frame": 1738,
+   "t": 227,
+   "rig_wrist_flex_dev": [
+    19.9,
+    59.7
+   ],
+   "reach": true,
+   "phi": 126.0,
+   "flex": 34.6,
+   "dev": 18.2,
+   "twist": 21.1,
+   "past_palms": 0.0,
+   "past_gate": 17.7,
+   "dist_cm": 47.6,
+   "elbow_bend_deg": 58.1,
+   "my_read_of_rig_elbow": [
+    -150.0,
+    100.6
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.31,
+   "elbow_from_rig_cm": 18.61,
+   "elbow_step_cm": 1.91,
+   "wrist_step_cm": 2.32,
+   "elbow_mm_per_deg": 2.12,
+   "wrist_mm_per_deg": 2.58
+  },
+  {
+   "frame": 1739,
+   "t": 234,
+   "rig_wrist_flex_dev": [
+    21.1,
+    64.7
+   ],
+   "reach": true,
+   "phi": 126.0,
+   "flex": 31.6,
+   "dev": 18.2,
+   "twist": 14.4,
+   "past_palms": 0.0,
+   "past_gate": 14.8,
+   "dist_cm": 46.24,
+   "elbow_bend_deg": 63.8,
+   "my_read_of_rig_elbow": [
+    -154.6,
+    105.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.29,
+   "elbow_from_rig_cm": 19.77,
+   "elbow_step_cm": 1.16,
+   "wrist_step_cm": 1.66,
+   "elbow_mm_per_deg": 1.66,
+   "wrist_mm_per_deg": 2.37
+  },
+  {
+   "frame": 1740,
+   "t": 239,
+   "rig_wrist_flex_dev": [
+    22.5,
+    68.8
+   ],
+   "reach": true,
+   "phi": 127.0,
+   "flex": 30.1,
+   "dev": 17.6,
+   "twist": 9.3,
+   "past_palms": 0.0,
+   "past_gate": 12.8,
+   "dist_cm": 45.5,
+   "elbow_bend_deg": 66.8,
+   "my_read_of_rig_elbow": [
+    -157.4,
+    109.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.46,
+   "elbow_from_rig_cm": 20.75,
+   "elbow_step_cm": 0.53,
+   "wrist_step_cm": 1.04,
+   "elbow_mm_per_deg": 1.06,
+   "wrist_mm_per_deg": 2.08
+  },
+  {
+   "frame": 1741,
+   "t": 245,
+   "rig_wrist_flex_dev": [
+    23.1,
+    70.6
+   ],
+   "reach": true,
+   "phi": 129.0,
+   "flex": 30.7,
+   "dev": 17.1,
+   "twist": 3.3,
+   "past_palms": 0.0,
+   "past_gate": 12.8,
+   "dist_cm": 45.57,
+   "elbow_bend_deg": 66.5,
+   "my_read_of_rig_elbow": [
+    -159.4,
+    111.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.65,
+   "elbow_from_rig_cm": 20.58,
+   "elbow_step_cm": 0.55,
+   "wrist_step_cm": 1.4,
+   "elbow_mm_per_deg": 0.92,
+   "wrist_mm_per_deg": 2.33
+  },
+  {
+   "frame": 1742,
+   "t": 249,
+   "rig_wrist_flex_dev": [
+    28.4,
+    71.9
+   ],
+   "reach": true,
+   "phi": 131.0,
+   "flex": 32.7,
+   "dev": 18.8,
+   "twist": -2.0,
+   "past_palms": 0.0,
+   "past_gate": 16.5,
+   "dist_cm": 47.05,
+   "elbow_bend_deg": 60.5,
+   "my_read_of_rig_elbow": [
+    -159.5,
+    113.0
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.45,
+   "elbow_from_rig_cm": 17.93,
+   "elbow_step_cm": 2.74,
+   "wrist_step_cm": 2.67,
+   "elbow_mm_per_deg": 6.85,
+   "wrist_mm_per_deg": 6.67
+  },
+  {
+   "frame": 1743,
+   "t": 251,
+   "rig_wrist_flex_dev": [
+    37.8,
+    72.3
+   ],
+   "reach": true,
+   "phi": 144.0,
+   "flex": 40.0,
+   "dev": 19.9,
+   "twist": -14.6,
+   "past_palms": 0.0,
+   "past_gate": 24.8,
+   "dist_cm": 47.88,
+   "elbow_bend_deg": 56.8,
+   "my_read_of_rig_elbow": [
+    -157.7,
+    115.0
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.35,
+   "elbow_from_rig_cm": 17.47,
+   "elbow_step_cm": 2.96,
+   "wrist_step_cm": 0.24,
+   "elbow_mm_per_deg": 14.8,
+   "wrist_mm_per_deg": 1.2
+  },
+  {
+   "frame": 1744,
+   "t": 250,
+   "rig_wrist_flex_dev": [
+    47.1,
+    72.4
+   ],
+   "reach": true,
+   "phi": 147.0,
+   "flex": 40.0,
+   "dev": 24.5,
+   "twist": -20.4,
+   "past_palms": 4.5,
+   "past_gate": 29.5,
+   "dist_cm": 48.36,
+   "elbow_bend_deg": 54.6,
+   "my_read_of_rig_elbow": [
+    -155.6,
+    117.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.4,
+   "elbow_from_rig_cm": 16.29,
+   "elbow_step_cm": 1.18,
+   "wrist_step_cm": 0.12,
+   "elbow_mm_per_deg": 11.8,
+   "wrist_mm_per_deg": 1.2
+  },
+  {
+   "frame": 1745,
+   "t": 248,
+   "rig_wrist_flex_dev": [
+    51.5,
+    72.8
+   ],
+   "reach": true,
+   "phi": 152.0,
+   "flex": 39.8,
+   "dev": 26.6,
+   "twist": -25.7,
+   "past_palms": 6.6,
+   "past_gate": 31.3,
+   "dist_cm": 48.4,
+   "elbow_bend_deg": 54.4,
+   "my_read_of_rig_elbow": [
+    -155.2,
+    118.6
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.47,
+   "elbow_from_rig_cm": 16.08,
+   "elbow_step_cm": 0.71,
+   "wrist_step_cm": 0.24,
+   "elbow_mm_per_deg": 3.55,
+   "wrist_mm_per_deg": 1.2
+  },
+  {
+   "frame": 1746,
+   "t": 245,
+   "rig_wrist_flex_dev": [
+    53.5,
+    73.6
+   ],
+   "reach": true,
+   "phi": 154.0,
+   "flex": 40.0,
+   "dev": 31.2,
+   "twist": -29.2,
+   "past_palms": 11.2,
+   "past_gate": 36.2,
+   "dist_cm": 47.86,
+   "elbow_bend_deg": 56.9,
+   "my_read_of_rig_elbow": [
+    -155.4,
+    119.7
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.66,
+   "elbow_from_rig_cm": 18.0,
+   "elbow_step_cm": 1.76,
+   "wrist_step_cm": 2.59,
+   "elbow_mm_per_deg": 5.87,
+   "wrist_mm_per_deg": 8.63
+  },
+  {
+   "frame": 1747,
+   "t": 245,
+   "rig_wrist_flex_dev": [
+    48.7,
+    73.0
+   ],
+   "reach": true,
+   "phi": 147.0,
+   "flex": 37.8,
+   "dev": 38.6,
+   "twist": -29.1,
+   "past_palms": 18.6,
+   "past_gate": 41.4,
+   "dist_cm": 48.42,
+   "elbow_bend_deg": 54.3,
+   "my_read_of_rig_elbow": [
+    -156.3,
+    117.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.66,
+   "elbow_from_rig_cm": 16.38,
+   "elbow_step_cm": 2.26,
+   "wrist_step_cm": 0.0
+  },
+  {
+   "frame": 1748,
+   "t": 246,
+   "rig_wrist_flex_dev": [
+    37.8,
+    70.8
+   ],
+   "reach": true,
+   "phi": 141.0,
+   "flex": 37.2,
+   "dev": 44.3,
+   "twist": -28.6,
+   "past_palms": 24.3,
+   "past_gate": 46.4,
+   "dist_cm": 49.49,
+   "elbow_bend_deg": 49.1,
+   "my_read_of_rig_elbow": [
+    -155.9,
+    114.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.51,
+   "elbow_from_rig_cm": 11.92,
+   "elbow_step_cm": 3.77,
+   "wrist_step_cm": 2.46,
+   "elbow_mm_per_deg": 37.7,
+   "wrist_mm_per_deg": 24.6
+  },
+  {
+   "frame": 1749,
+   "t": 250,
+   "rig_wrist_flex_dev": [
+    28.4,
+    66.3
+   ],
+   "reach": true,
+   "phi": 130.0,
+   "flex": 34.0,
+   "dev": 52.7,
+   "twist": -29.2,
+   "past_palms": 32.7,
+   "past_gate": 51.7,
+   "dist_cm": 50.21,
+   "elbow_bend_deg": 45.2,
+   "my_read_of_rig_elbow": [
+    -154.0,
+    109.0
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.39,
+   "elbow_from_rig_cm": 7.63,
+   "elbow_step_cm": 2.79,
+   "wrist_step_cm": 0.49,
+   "elbow_mm_per_deg": 6.97,
+   "wrist_mm_per_deg": 1.23
+  },
+  {
+   "frame": 1750,
+   "t": 260,
+   "rig_wrist_flex_dev": [
+    19.3,
+    60.7
+   ],
+   "reach": true,
+   "phi": 118.0,
+   "flex": 26.7,
+   "dev": 59.7,
+   "twist": -32.0,
+   "past_palms": 39.7,
+   "past_gate": 51.4,
+   "dist_cm": 51.06,
+   "elbow_bend_deg": 40.2,
+   "my_read_of_rig_elbow": [
+    -154.5,
+    101.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 13.25,
+   "elbow_from_rig_cm": 2.25,
+   "elbow_step_cm": 3.19,
+   "wrist_step_cm": 0.96,
+   "elbow_mm_per_deg": 3.19,
+   "wrist_mm_per_deg": 0.96
+  },
+  {
+   "frame": 1751,
+   "t": 275,
+   "rig_wrist_flex_dev": [
+    2.1,
+    64.3
+   ],
+   "reach": true,
+   "phi": 110.0,
+   "flex": 17.0,
+   "dev": 60.8,
+   "twist": -36.6,
+   "past_palms": 40.8,
+   "past_gate": 50.8,
+   "dist_cm": 51.12,
+   "elbow_bend_deg": 39.8,
+   "my_read_of_rig_elbow": [
+    -165.6,
+    99.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 12.76,
+   "elbow_from_rig_cm": 2.53,
+   "elbow_step_cm": 2.04,
+   "wrist_step_cm": 1.53,
+   "elbow_mm_per_deg": 1.36,
+   "wrist_mm_per_deg": 1.02
+  },
+  {
+   "frame": 1752,
+   "t": 291,
+   "rig_wrist_flex_dev": [
+    -16.4,
+    65.9
+   ],
+   "reach": true,
+   "phi": 104.0,
+   "flex": 7.0,
+   "dev": 56.1,
+   "twist": -40.1,
+   "past_palms": 36.1,
+   "past_gate": 46.1,
+   "dist_cm": 50.13,
+   "elbow_bend_deg": 45.6,
+   "my_read_of_rig_elbow": [
+    -177.1,
+    96.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 12.42,
+   "elbow_from_rig_cm": 4.34,
+   "elbow_step_cm": 1.35,
+   "wrist_step_cm": 1.87,
+   "elbow_mm_per_deg": 0.84,
+   "wrist_mm_per_deg": 1.17
+  },
+  {
+   "frame": 1753,
+   "t": 300,
+   "rig_wrist_flex_dev": [
+    -61.5,
+    64.9
+   ],
+   "reach": true,
+   "phi": 100.0,
+   "flex": 2.1,
+   "dev": 52.0,
+   "twist": -41.0,
+   "past_palms": 32.0,
+   "past_gate": 42.0,
+   "dist_cm": 49.18,
+   "elbow_bend_deg": 50.6,
+   "my_read_of_rig_elbow": [
+    177.8,
+    93.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 12.25,
+   "elbow_from_rig_cm": 5.81,
+   "elbow_step_cm": 1.05,
+   "wrist_step_cm": 1.13,
+   "elbow_mm_per_deg": 1.17,
+   "wrist_mm_per_deg": 1.26
+  },
+  {
+   "frame": 1754,
+   "t": 304,
+   "rig_wrist_flex_dev": [
+    -81.6,
+    62.9
+   ],
+   "reach": true,
+   "phi": 99.0,
+   "flex": 1.6,
+   "dev": 48.5,
+   "twist": -41.1,
+   "past_palms": 28.5,
+   "past_gate": 38.5,
+   "dist_cm": 48.41,
+   "elbow_bend_deg": 54.4,
+   "my_read_of_rig_elbow": [
+    177.1,
+    101.6
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.88,
+   "elbow_from_rig_cm": 10.63,
+   "elbow_step_cm": 1.57,
+   "wrist_step_cm": 0.66,
+   "elbow_mm_per_deg": 3.93,
+   "wrist_mm_per_deg": 1.65
+  },
+  {
+   "frame": 1755,
+   "t": 307,
+   "rig_wrist_flex_dev": [
+    70.6,
+    -29.9
+   ],
+   "reach": true,
+   "phi": 99.0,
+   "flex": 2.0,
+   "dev": 43.6,
+   "twist": -40.9,
+   "past_palms": 23.6,
+   "past_gate": 33.6,
+   "dist_cm": 47.41,
+   "elbow_bend_deg": 58.9,
+   "my_read_of_rig_elbow": [
+    178.6,
+    106.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 11.32,
+   "elbow_from_rig_cm": 14.59,
+   "elbow_step_cm": 2.26,
+   "wrist_step_cm": 0.67,
+   "elbow_mm_per_deg": 7.53,
+   "wrist_mm_per_deg": 2.23
+  },
+  {
+   "frame": 1756,
+   "t": 313,
+   "rig_wrist_flex_dev": [
+    73.2,
+    49.6
+   ],
+   "reach": true,
+   "phi": 98.0,
+   "flex": 0.4,
+   "dev": 35.3,
+   "twist": -41.7,
+   "past_palms": 15.3,
+   "past_gate": 25.3,
+   "dist_cm": 45.87,
+   "elbow_bend_deg": 65.3,
+   "my_read_of_rig_elbow": [
+    179.4,
+    107.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 10.82,
+   "elbow_from_rig_cm": 18.56,
+   "elbow_step_cm": 2.85,
+   "wrist_step_cm": 0.94,
+   "elbow_mm_per_deg": 4.75,
+   "wrist_mm_per_deg": 1.57
+  },
+  {
+   "frame": 1757,
+   "t": 316,
+   "rig_wrist_flex_dev": [
+    72.5,
+    81.2
+   ],
+   "reach": true,
+   "phi": 99.0,
+   "flex": 2.4,
+   "dev": 28.0,
+   "twist": -41.7,
+   "past_palms": 8.0,
+   "past_gate": 18.0,
+   "dist_cm": 44.09,
+   "elbow_bend_deg": 72.1,
+   "my_read_of_rig_elbow": [
+    -176.8,
+    111.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 10.72,
+   "elbow_from_rig_cm": 21.89,
+   "elbow_step_cm": 2.65,
+   "wrist_step_cm": 0.45,
+   "elbow_mm_per_deg": 8.83,
+   "wrist_mm_per_deg": 1.5
+  },
+  {
+   "frame": 1758,
+   "t": 323,
+   "rig_wrist_flex_dev": [
+    71.0,
+    86.1
+   ],
+   "reach": true,
+   "phi": 96.0,
+   "flex": 0.6,
+   "dev": 18.8,
+   "twist": -42.4,
+   "past_palms": 0.0,
+   "past_gate": 8.8,
+   "dist_cm": 41.8,
+   "elbow_bend_deg": 80.1,
+   "my_read_of_rig_elbow": [
+    -173.9,
+    111.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 10.12,
+   "elbow_from_rig_cm": 25.36,
+   "elbow_step_cm": 2.77,
+   "wrist_step_cm": 1.12,
+   "elbow_mm_per_deg": 3.96,
+   "wrist_mm_per_deg": 1.6
+  },
+  {
+   "frame": 1759,
+   "t": 330,
+   "rig_wrist_flex_dev": [
+    56.4,
+    87.0
+   ],
+   "reach": true,
+   "phi": 93.0,
+   "flex": -0.2,
+   "dev": 9.3,
+   "twist": -43.5,
+   "past_palms": 0.0,
+   "past_gate": 0.0,
+   "dist_cm": 39.68,
+   "elbow_bend_deg": 86.9,
+   "my_read_of_rig_elbow": [
+    -169.1,
+    108.2
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 9.52,
+   "elbow_from_rig_cm": 27.83,
+   "elbow_step_cm": 2.78,
+   "wrist_step_cm": 1.15,
+   "elbow_mm_per_deg": 3.97,
+   "wrist_mm_per_deg": 1.64
+  },
+  {
+   "frame": 1760,
+   "t": 336,
+   "rig_wrist_flex_dev": [
+    56.8,
+    81.5
+   ],
+   "reach": true,
+   "phi": 91.0,
+   "flex": 0.4,
+   "dev": 2.4,
+   "twist": -45.5,
+   "past_palms": 0.0,
+   "past_gate": 0.0,
+   "dist_cm": 38.99,
+   "elbow_bend_deg": 89.1,
+   "my_read_of_rig_elbow": [
+    -160.9,
+    100.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 8.23,
+   "elbow_from_rig_cm": 28.18,
+   "elbow_step_cm": 2.06,
+   "wrist_step_cm": 1.03,
+   "elbow_mm_per_deg": 3.43,
+   "wrist_mm_per_deg": 1.72
+  },
+  {
+   "frame": 1761,
+   "t": 341,
+   "rig_wrist_flex_dev": [
+    47.4,
+    68.0
+   ],
+   "reach": true,
+   "phi": 89.0,
+   "flex": 1.2,
+   "dev": -2.9,
+   "twist": -47.0,
+   "past_palms": 0.0,
+   "past_gate": 0.0,
+   "dist_cm": 38.32,
+   "elbow_bend_deg": 91.1,
+   "my_read_of_rig_elbow": [
+    -149.6,
+    91.0
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 7.66,
+   "elbow_from_rig_cm": 27.84,
+   "elbow_step_cm": 1.64,
+   "wrist_step_cm": 0.9,
+   "elbow_mm_per_deg": 3.28,
+   "wrist_mm_per_deg": 1.8
+  },
+  {
+   "frame": 1762,
+   "t": 345,
+   "rig_wrist_flex_dev": [
+    41.5,
+    50.2
+   ],
+   "reach": true,
+   "phi": 87.0,
+   "flex": 1.3,
+   "dev": -6.5,
+   "twist": -48.4,
+   "past_palms": 0.0,
+   "past_gate": 0.0,
+   "dist_cm": 37.66,
+   "elbow_bend_deg": 93.1,
+   "my_read_of_rig_elbow": [
+    29.6,
+    83.1
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 6.39,
+   "elbow_from_rig_cm": 27.3,
+   "elbow_step_cm": 0.84,
+   "wrist_step_cm": 0.65,
+   "elbow_mm_per_deg": 2.1,
+   "wrist_mm_per_deg": 1.62
+  },
+  {
+   "frame": 1763,
+   "t": 347,
+   "rig_wrist_flex_dev": [
+    37.1,
+    34.8
+   ],
+   "reach": true,
+   "phi": 87.0,
+   "flex": 2.5,
+   "dev": -8.3,
+   "twist": -49.2,
+   "past_palms": 0.0,
+   "past_gate": 0.0,
+   "dist_cm": 36.78,
+   "elbow_bend_deg": 95.7,
+   "my_read_of_rig_elbow": [
+    35.3,
+    77.3
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 5.75,
+   "elbow_from_rig_cm": 26.29,
+   "elbow_step_cm": 0.41,
+   "wrist_step_cm": 0.25,
+   "elbow_mm_per_deg": 2.05,
+   "wrist_mm_per_deg": 1.25
+  },
+  {
+   "frame": 1764,
+   "t": 348,
+   "rig_wrist_flex_dev": [
+    32.5,
+    23.6
+   ],
+   "reach": true,
+   "phi": 87.0,
+   "flex": 3.4,
+   "dev": -12.0,
+   "twist": -49.2,
+   "past_palms": 0.0,
+   "past_gate": 0.0,
+   "dist_cm": 35.08,
+   "elbow_bend_deg": 100.6,
+   "my_read_of_rig_elbow": [
+    38.8,
+    73.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 5.9,
+   "elbow_from_rig_cm": 26.17,
+   "elbow_step_cm": 1.38,
+   "wrist_step_cm": 0.27,
+   "elbow_mm_per_deg": 13.8,
+   "wrist_mm_per_deg": 2.7
+  },
+  {
+   "frame": 1765,
+   "t": 347,
+   "rig_wrist_flex_dev": [
+    25.6,
+    15.5
+   ],
+   "reach": true,
+   "phi": 90.0,
+   "flex": 5.6,
+   "dev": -15.6,
+   "twist": -50.5,
+   "past_palms": 0.0,
+   "past_gate": 0.6,
+   "dist_cm": 33.72,
+   "elbow_bend_deg": 104.3,
+   "my_read_of_rig_elbow": [
+    41.3,
+    69.5
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 5.7,
+   "elbow_from_rig_cm": 25.67,
+   "elbow_step_cm": 1.86,
+   "wrist_step_cm": 0.27,
+   "elbow_mm_per_deg": 18.6,
+   "wrist_mm_per_deg": 2.7
+  },
+  {
+   "frame": 1766,
+   "t": 345,
+   "rig_wrist_flex_dev": [
+    18.6,
+    -7.6
+   ],
+   "reach": true,
+   "phi": 95.0,
+   "flex": 7.3,
+   "dev": -18.3,
+   "twist": -55.2,
+   "past_palms": 0.0,
+   "past_gate": 3.3,
+   "dist_cm": 32.45,
+   "elbow_bend_deg": 107.8,
+   "my_read_of_rig_elbow": [
+    41.1,
+    57.9
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 4.2,
+   "elbow_from_rig_cm": 27.02,
+   "elbow_step_cm": 1.77,
+   "wrist_step_cm": 0.25,
+   "elbow_mm_per_deg": 8.85,
+   "wrist_mm_per_deg": 1.25
+  },
+  {
+   "frame": 1767,
+   "t": 348,
+   "rig_wrist_flex_dev": [
+    -72.4,
+    -57.6
+   ],
+   "reach": true,
+   "phi": 99.0,
+   "flex": 9.5,
+   "dev": -21.8,
+   "twist": -66.3,
+   "past_palms": 0.0,
+   "past_gate": 6.8,
+   "dist_cm": 30.87,
+   "elbow_bend_deg": 112.0,
+   "my_read_of_rig_elbow": [
+    42.7,
+    47.6
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 8.09,
+   "elbow_from_rig_cm": 28.05,
+   "elbow_step_cm": 1.01,
+   "wrist_step_cm": 0.43,
+   "elbow_mm_per_deg": 3.37,
+   "wrist_mm_per_deg": 1.43
+  },
+  {
+   "frame": 1768,
+   "t": 347,
+   "rig_wrist_flex_dev": [
+    -98.1,
+    -152.1
+   ],
+   "reach": true,
+   "phi": 104.0,
+   "flex": 10.8,
+   "dev": -23.0,
+   "twist": -75.3,
+   "past_palms": 0.0,
+   "past_gate": 8.0,
+   "dist_cm": 29.25,
+   "elbow_bend_deg": 116.2,
+   "my_read_of_rig_elbow": [
+    43.6,
+    40.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 7.94,
+   "elbow_from_rig_cm": 25.52,
+   "elbow_step_cm": 0.8,
+   "wrist_step_cm": 0.27,
+   "elbow_mm_per_deg": 8.0,
+   "wrist_mm_per_deg": 2.7
+  },
+  {
+   "frame": 1769,
+   "t": 343,
+   "rig_wrist_flex_dev": [
+    -56.1,
+    -24.5
+   ],
+   "reach": true,
+   "phi": 111.0,
+   "flex": 8.7,
+   "dev": -19.8,
+   "twist": -87.8,
+   "past_palms": 0.0,
+   "past_gate": 4.8,
+   "dist_cm": 28.68,
+   "elbow_bend_deg": 117.6,
+   "my_read_of_rig_elbow": [
+    25.4,
+    31.4
+   ],
+   "chain_wrist_vs_rig_wrist_cm": 7.19,
+   "elbow_from_rig_cm": 23.79,
+   "elbow_step_cm": 0.59,
+   "wrist_step_cm": 0.51,
+   "elbow_mm_per_deg": 1.47,
+   "wrist_mm_per_deg": 1.27
+  }
+ ]
+}
