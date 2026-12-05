@@ -3815,4 +3815,4 @@ Decisions 187 to 189; human interventions 48, 56, 59, 60, 61, 62.
   1. A still sheet of the hand's clockwise turn to point outward, from her view and from behind her hand, at two amounts, plus his push. The human confirms the direction, the amount and where "outward" points before anything is built.
   2. Then the hold agent builds it from her shoulder, keyed by her body's turn.
   3. Then the rig plays the push. This may need his arm to drive her turn, which is new to the rig.
-- **Paused** at about 23:00 at the human's request. Nothing is to run until they pick it back up.
+- **Paused** at about 21:30 at the human's request. Nothing is to run until they pick it back up.

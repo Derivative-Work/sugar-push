@@ -799,7 +799,7 @@ Append-only. Every human action: when, what, and why.
 
 ## 62. 2026-12-04 — Her hand turns clockwise to point outward, and his push turns her; work stopped
 
-- **Shown before:** the tuck fix's second progress clips, QG8 (the drape, her fingers hooked over his fingertips, unwinding back round them): the side view of 60 at half speed, S3.2 and S4.5 (production log 165).
+- **Shown before:** the tuck fix's second progress clips, QG8 (the drape, her fingers hooked over his fingertips, unwinding back round them): the side view of 60 at half speed, S3.2 and S4.5 (production logs 165 and 166).
 - **Note** (verbatim): "Still not quite and it's getting worse -- just stop for now and record the following for when we pick this back up: the follow's hand is supposed to rotate clockwise so it's pointing outwards. The lead then effectively pushes the follow, providing a torque that actually effects the rotation."
 - **Read as** (to be confirmed with stills before anything is built; human interventions 49 and 60 showed what reading too much into a short answer costs):
   - In the tuck, her hand turns clockwise until her fingers point outward. The drape, with her fingers hooked over his fingertips, isn't it.
