@@ -34407,3 +34407,100 @@ meets it: "she unwinds the way she came".
   - the knowledge that her shoulder doesn't circle his hand.
 - **Slips:** two brief breaks of the 8-worker limit (the agent's).
 - **Taken:** nothing new. rig_table18 holds ed as a record only.
+
+## 166. 2026-12-04 — M3/M5: rig round 42, stage 3r: his hand upright through the tuck with a slight downward turn for much shorter followers; the drape played (QG7c, QG8, sent as progress); her turn keyed by her body, not her forearm; stopped by the human (built by a subagent, reviewed by the agent; decisions 187 to 190; Blender 5.2.5)
+
+### Round 42, stage 3r: the tip-over withdrawn, the drape at 60 and 84, her body's turn — draft log section
+
+2026-12-04, about 17:55 to 21:31, in `scratch/m3_dance/r42/fz2r` (a copy of QF's code). Human interventions 60 and 61; decisions 187 and 188. Windows, spot bakes and renders only; no gate. Paused by the human: everything stopped by PID at 21:31. Nothing installed or committed. No private photos read.
+
+**QG0, the base** (`cfg/QG0.json`, code `fz2r`), is QF with:
+- **No tip-over.** The grip layer's upright override (`tuck_up.out`) runs to counts 5.6 to 6.1 instead of 2.8 to 3.6. His hand stays upright through the turn, palm toward her and fingers up; his arm's raise is unchanged.
+- **The downward turn** where she's more than 12 cm shorter (`tuck_up.down_by_couple`, 1 degree a centimetre past 12, at most 15).
+- **The swivel chains built on the tip-over removed.**
+- **The palms entry turned about his fingers' line** by her forearm's turn (`entry_axis: fingers`, `entry_axis_sign: -1`).
+
+**Heights** (`out/heights_3r.json`). The downward turn goes to four couples:
+
+| Couple | She is shorter by | Turn |
+|---|---|---|
+| lead0/follow0 | 19.1 cm | 7.1 deg |
+| lead4/follow5 | 15.1 cm | 3.1 deg |
+| lead0/follow2 | 13.7 cm | 1.7 deg |
+| lead4/follow6 | 12.2 cm | 0.2 deg |
+
+The other seven couples are under 12 cm, from 11.9 down to -0.5.
+
+**The reach file** (`out/reach_QG0.json`):
+- 19 tucks, count 1.4 to the release's end, in his hand bone's frame, his hand upright;
+- `turn_deg` is her forearm's turn about his fingers' line;
+- the four tucks below also carry `turn_body_deg` and `hips_turn_deg`;
+- copy before that change: `out/old_reach_QG0_before_bodyturn.json`.
+
+**Each config:** contact is at 60 and 84 from the bakes, and her wrist is degrees past the palms' limits.
+
+| Config | What | Result |
+|---|---|---|
+| QG1 | on-top stand-in, a fixed turn | wrist 100 to 228 through the turn |
+| QG2 | on-top, her fingers by her forearm's lean | sandwiched 1253 to 1282 and 1727 to 1766 (her palm between his fingers) |
+| QG3 | QG2 2.2 cm higher | 28 and 36 frames sandwiched or over, up to 28.3 mm |
+| QG4 | on-top over his played fingertips | stopped (the drape replaced it) |
+| QG5 | the interim drape `m17/swivel_mdg2` (a test, not taken) | sandwiched through the turn at both tucks |
+| QG6 | QG5 with fingers exact | same as QG5; the causes were reach (misses up to 100 mm) and her place's rate limit (lag up to 8.6 cm) |
+| QG7 | the forwarded drape (`swivel_mds` and `swivel_mdsr`), let go at 183 | rise and drape clean; sandwiched at the let-go, 1258 to 1262 and 1737 to 1740 |
+| QG7a | the turn toward neutral after the lift | sandwiched 1261 to 1262 and 1740 |
+| QG7b | the lift up his fingertips, then toward her | sandwiched 1260 to 1261 and 1738 to 1740 |
+| QG7c | a 3 cm lift toward her, and her hand's neutral from her own forearm after the let-go | both let-gos clean; 84's re-form sandwiched 1777 to 1780; 13.4 and 13.7 cm snaps at 1740; wrist after the let-go up to 173 |
+| QG8 | the full chain with its exit (`m18/swivel_med`, `elbow_paths18`), let go over turns 280 to 295 | clean through rise, drape and exit at both tucks; only 84's re-form 1779 to 1780 sandwiched; 1740 gone; new snaps include her elbow 14.0 cm at 1270 |
+
+- **Renders:** `renders/m5/hold_stage3q/animatic_QG7/` (QG7c, sent to the human) and `animatic_QG8/`. Each has S3.2 and S4.5 at 1x, plus a side view of 60 at 0.75 m, half speed.
+- **The shoulder-rise test** (`tuck_palms.shoulder_rise`, her collarbone raised toward the hands): written, stopped before any result.
+
+**Her body's turn** (`out/bodyturn_QG0.json`):
+- **turn_deg runs ahead of her body by 10 to 15 frames.** Her forearm sweeps over above his hand while her shoulders are still in their 25 to 30 degree counter-turn. At 60, turn_deg is 216 at 1259 with her shoulders at -4.
+- **At four tucks turn_deg winds back while her body turns a full circle** (shoulders 363 to 370, hips 351 to 357):
+
+| Tuck | turn_deg peak | turn_deg end |
+|---|---|---|
+| lead0/follow0 at 48 | 134 | -66 |
+| lead5/follow6 at 74 | 239 | 22 |
+| lead5/follow0 at 173 | 201 | -28 |
+| lead5/follow0 at 185 | 178 | -69 |
+
+  Her forearm passes near his fingers' line there, so its turn about it swings.
+- **The switch:** `turn_key_by_key: turn_body_deg` (code in `fz2r`) keys a tuck by her shoulders' yaw, with the turn-0 pose through her counter-turn. Its check solve (QGB) was stopped.
+
+**Stopped at 21:31:**
+- **QG9:** QG8 with the elbow path keyed by her turn through the pivot, and after the let-go a faster turn toward neutral, 720 degrees a second beyond 10 cm. Its windows were solved, and at 60 they read her wrist 21 at 1290 (QG8: 102). Its bakes and renders were not done.
+- **QGB:** the body-key check, at the four tucks' windows.
+
+**Code** (`fz2r`, frozen per config as `fz2_s3q_QG*`):
+- `tuck_up.down_by_couple`;
+- `tuck_palms.entry_axis`/`entry_axis_sign`, `standin_ontop`, `rise_chains`, `by_key`, `swivel_exit`, `turn_key_by_key`, `shoulder_rise`, `swivel_rate_mul`;
+- `part_turn.lift_dir`, `lift_off_keys`, `lift_two`;
+- `release_neutral.after_release` and `after_dps`;
+- `elbow_path` `by_turn`/`until_turn`;
+- a chain's start file in another layout is skipped.
+
+**Slips** (each kept under `old_` names):
+- the turn's sign at first;
+- the forwarded `pivot_ds` files had no joints (the hold agent's exports were played instead, confirmed);
+- the release by turn can't come before the tuck's part counts;
+- the elbow path ran on after the let-go.
+
+#### Lead agent's review
+
+- **Not re-measured by me.** The rig's bakes for QG7c and QG8 weren't re-checked by my own scripts before the stop. The chains it played were (production logs 164 and 165).
+- **By eye:**
+  - QG7c's and QG8's side views of 60 and their S3.2 and S4.5 frames, at the shots' framing.
+  - **QG7c:** the drape reads as her fingers hooked over his fingertips; after the let-go her hand flips for about half a second (her wrist up to 173 past the palms' limits).
+  - **QG8:** her open hand unwinds back beside his, with no flip.
+  - Both were sent to the human as progress, with their faults listed.
+- **Taken from this stage:**
+  - **his hand upright through the turn** (QG0). The palm-down tip-over was the grip layer's upright override ending at count 2.8 to 3.6, after which his hand went back to the dance's own flat pose;
+  - **the slight downward turn for the four couples more than 12 cm apart;**
+  - **the reach file;**
+  - **the body-turn finding:** her forearm's angle about his fingers runs 10 to 15 frames ahead of her body, and at four tucks it winds back while she turns a full circle. Her shoulders' yaw is the turn key to use.
+- **The rig played an interim chain (dg) before I'd forwarded it,** as a test. It was told to play only re-checked chains, and it did from then on.
+- **Stopped at the human's request** (human interventions 62), with QG9 solved but not baked. QG9 brings her wrist at 1290 from 102 to 21, with the elbow keyed by her turn and a faster turn toward neutral after the let-go. The drape it plays is withdrawn (decisions 190).
+- **Taken** (decisions 190): QG0 as the base for the next tuck work, with no chain in it. Not installed.
