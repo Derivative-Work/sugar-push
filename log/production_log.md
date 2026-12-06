@@ -34504,3 +34504,21 @@ The other seven couples are under 12 cm, from 11.9 down to -0.5.
 - **The rig played an interim chain (dg) before I'd forwarded it,** as a test. It was told to play only re-checked chains, and it did from then on.
 - **Stopped at the human's request** (human interventions 62), with QG9 solved but not baked. QG9 brings her wrist at 1290 from 102 to 21, with the elbow keyed by her turn and a faster turn toward neutral after the let-go. The drape it plays is withdrawn (decisions 190).
 - **Taken** (decisions 190): QG0 as the base for the next tuck work, with no chain in it. Not installed.
+
+## 167. 2026-12-05 — Housekeeping: the old review renders' frame images deleted to free disk (human interventions 63)
+
+The human asked what superseded, regenerable files could be deleted to free disk for other projects. The disk was at 97% (35 GB free). They chose the old review frames only.
+- **Deleted:** 339,648 frame images (PNG and EXR), 83.7 GB, inside the frame folders of the old dance rounds (`renders/m3/dance_round*`) and the hold-review stages (`renders/m5/hold_stage*`).
+- **Kept:**
+  - all 366 videos made from them;
+  - every contact sheet and JPEG;
+  - the 31 single review plots directly inside `strips/` folders;
+  - every list, config and log.
+  - The current renders (`renders/m3/dance`, `renders/m5/animatic` and the rest of `renders/m5`) weren't touched.
+- **The list of every deleted path:** `log/deleted/2026-12-05_review_frames.txt.gz`.
+- **Commands:**
+  - `find renders/m3/dance_round* renders/m5/hold_stage* -mindepth 2 -type f \( -name '*.png' -o -name '*.exr' \) ! -path '*/strips/*.png'` (plus the frame sequences under `strips/*/`) → the list;
+  - `xargs -d '\n' -a <list> rm -f`.
+- **Regenerating:** each review render can be rebuilt from its logged config and command (the production log entry of its round), at hours of Blender each. The videos already hold what was reviewed.
+- **Manifest:** `scripts/manifest.sh` re-run. The committed MANIFEST.sha256 drops the 65,246 entries for deleted files; the other deleted frames were never in it.
+- **Result:** 113 GB free (89% used).

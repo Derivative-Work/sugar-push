@@ -809,3 +809,14 @@ Append-only. Every human action: when, what, and why.
   - So the connection through the turn is his palm pressing hers, not fingers pivoting around fingers. That reads human interventions 61 ("her fingers pivot around his") as the pivot of her outward-pointing hand on his palm while he pushes.
   - The palm forward of human interventions 60 still stands.
 - **Done by the agent:** decisions 190; both agents stopped; the tuck fix paused until the human picks it back up.
+
+## 63. 2026-12-05 — Delete the old review renders' frame images to free disk for other projects
+
+- **Asked by the human:** "Is there anything here that's superseded and regenerable that can be deleted to save space for other projects"
+- **Offered by the agent** (disk at 97%, 35 GB free), noting CLAUDE.md's "nothing is deleted":
+  - the frame images of superseded review renders (about 84 GB);
+  - the bulky data of rig rounds 14 to 39 (about 20 GB);
+  - the hold agent's meshes from rounds 3 to 16 (about 12 GB).
+- **Answer** (chosen option, verbatim): "Old review frames (~84 GB)".
+- **Read as:** an exception to "nothing is deleted" for these files only. The frame images inside the old dance rounds' and the hold-review stages' frame folders are deleted. Every video, contact sheet, review plot, log and config stays.
+- **Done by the agent:** production log 167. The list of every deleted path is in `log/deleted/2026-12-05_review_frames.txt.gz`.
