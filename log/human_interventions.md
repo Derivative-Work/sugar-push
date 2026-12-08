@@ -853,3 +853,13 @@ Append-only. Every human action: when, what, and why.
   - **His push is his body stepping forward on count 4.** His arm holds its frame and his hand goes with his body. There's no push in his arm.
   - Work resumes on the tuck.
 - **Done by the agent:** decisions 192; the rig and hold agents restarted.
+
+## 66. 2026-12-08 — In the turn her elbow goes out too
+
+- **Shown before:** the main couple's tuck end to end (the rig's QH7x: side views of 60 and 84 at half speed, S3.2, S4.5).
+- **Note** (verbatim): "the hand movements look correct but the follow's elbow is going the wrong way -- it should also be going out during the turn"
+- **Read as:**
+  - Her hand's movements stand: the hand-off, the 45 degrees, the palm turning on his into the inverted hold, the exit.
+  - During her turn her elbow should go out as her hand does: away from her body, to her right side, the side her hand turns toward. Today it goes inward.
+  - Her elbow's place was chosen only to keep her wrist within reach (the elbow paths, the arm solve). From now on it also points out through the turn, within the wrist's limits.
+- **Done by the agent:** decisions 194; the turn's elbow paths rebuilt with her elbow out, the main couple first, then shown to the human.

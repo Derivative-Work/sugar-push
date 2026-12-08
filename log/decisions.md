@@ -3873,3 +3873,11 @@ Human interventions 59, 62, 64, 65; decisions 183, 191, 192.
   - The rig lets the next hold settle late enough for the hook to take 8 to 9 frames.
 - **Every chain is read for her whole hand's turn and her palm's step per played frame,** relative to his hand and in the world. Over about 25 degrees or 3 cm a frame fails, as does any fingertip over 2 cm a frame in its own hand's frame.
 - **Accepted:** lead6/follow6 at 22 and 28 end 2.7 and 5.9 degrees past the palms' limits, inside the 8-degree allowance.
+
+## 194. 2026-12-08 — Her elbow goes out through the turn (agent, from human interventions 66; for M5)
+
+Decisions 185, 193; human interventions 65, 66.
+- **Through her turn** (the palm chain, from her turn's start to the inverted hold), her elbow sits on the OUTWARD side of the line from her shoulder to her wrist: away from her body, toward her right, as far out as her wrist's limits allow. The hand's path stays as it is.
+- **Measured** as her elbow's offset from that line along her torso's sideways axis (positive is out), each frame. It's reported with every turn's elbow path, beside her wrist against the palms' limits and her elbow's world second difference.
+- **If out-and-in-reach can't both hold at a frame,** the hand's angle on his palm may shift a few degrees to make room, and the change is reported. Out wins over the gate's tighter limits, never over the palms'.
+- **The hand-offs and exits** keep their elbow paths for now. Whether her elbow should go out there too is for the human to say when they see the turn.
