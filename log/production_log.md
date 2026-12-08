@@ -34522,3 +34522,60 @@ The human asked what superseded, regenerable files could be deleted to free disk
 - **Regenerating:** each review render can be rebuilt from its logged config and command (the production log entry of its round), at hours of Blender each. The videos already hold what was reviewed.
 - **Manifest:** `scripts/manifest.sh` re-run. The committed MANIFEST.sha256 drops the 65,246 entries for deleted files; the other deleted frames were never in it.
 - **Result:** 113 GB free (89% used).
+
+## 168. 2026-12-08 — M3/M5: the hold's round 19: a still sheet of the tuck's hand turn for the human (built by a subagent, reviewed by the agent; human interventions 62, 64; decisions 190, 191)
+
+### Round 19: a still sheet of her hand's clockwise turn and his push (human interventions 62, decisions 190) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m19/`. It is a pose sheet for the human: no chains, no measures of motion.
+Nothing went into the rig; nothing was committed. The tuck work stays paused (decisions 190).
+
+**The sheet.** `renders/m5/grip2/round19/tuck_hand_turn_still.jpg` (2890 x 2390), lead2/follow3: his left hand, her right.
+- **Start.** The m6 palms entry, palm to palm, both hands' fingers up.
+- **The turn.** Her hand turns in the plane of the palms about the line from her toward him. "Clockwise as she sees it", from behind
+  her own hand looking toward him, moves her fingers to her right, outward. Her right is the way she faces times up (his fingers).
+- **Columns.**
+  1. The start.
+  2. 45 degrees clockwise.
+  3. 90 degrees clockwise: her fingers point to her right.
+  4. The same with his push. Both hands are drawn 1.5 cm toward her, on column 3's camera. A straight arrow marks the push. From
+     above, a curved arrow marks the turn it gives her: her front swinging to her right, drawn from the 3D arc.
+  5. 90 degrees counter-clockwise for contrast: her fingers point to her left, inward. This column is framed on its own hands.
+- **Rows.** From her side (behind her hand), from his side (behind his hand), from above (her side at the top), from her right side.
+  "her right / outward" is marked on every view, as an arrow or as "toward you".
+- **Her hand in columns 2-5.** Her fingers are lightly bent and together (8/5/3 at her three finger joints) so her palm lies on his. With
+  the entry's own curl, her fingers crossing his at an angle were sandwiched. The start keeps the entry's own fingers: flattened, her
+  index tip fell between his middle and ring fingers.
+- **Seating.** Each turned hand is moved along his palm's normal to where her palm rests on his. The measure's deepest point is at most
+  1.5 mm, with some touch and the touch largest. Every column was checked with the contact measure:
+
+| Column | Deepest | Sandwiched |
+|---|---|---|
+| 1 | 1.62 mm | no |
+| 2 | 1.44 mm | no |
+| 3 and 4 | 1.15 mm | no |
+| 5 | 1.14 mm | no |
+
+- **The counter-clockwise contrast.** It could not rest on his palm turned about her own palm's middle. Her hand went 11-23 mm into his
+  fingers' bases with her ring fingertip between his ring and little fingers, however it was seated or slid 1-4 cm to her right. A small
+  grid (m19/ccw19.py: pivot x slides, seated by the quick depth, confirmed by the measure) found one resting place: turned about his
+  palm's middle and slid 3 cm to her left. The sheet's footnote says so.
+
+**Commands and files.**
+- **Sheet.** `.venv/bin/python scratch/m3_dance/grip2/m19/still19.py`. It writes the sheet, `m19/still19.json` (per column: the seat,
+  the measure, her fingers' direction) and `m19/still19_poses.json` (each column's pose, a cache).
+- **Read only.** `m19/ccw19.py` (the contrast's grid) and `m19/dbg19.py` (seat candidates).
+- **Machine.** One process at a time.
+- **Process note.** The first runs used the quick measure for the seat. It reads 19-20 mm with no contact at some poses, so the seat
+  now uses the contact measure. One run was stopped at 22 minutes, partway through a slow search, and rerun with the cache.
+- **Archived.** The draft before this round: archive/m3_grip2_round19/m3_grip2.md.before_round19.
+
+#### Lead agent's review
+
+- **By eye:** the sheet reads clearly.
+  - From behind her hand, her fingers tilt and then point to her right (outward) at 45 and 90 degrees. The opposite turn sits beside them for contrast, and his push and her turn are marked with arrows.
+  - Her hand mesh is cut at the wrist, which shows as an open end in some views. That's cosmetic, for a pose sheet.
+- **The agent's contact measure:** her palm rests on his in every column, 1.14 to 1.62 mm deep, never sandwiched.
+  - Column 5 could rest only turned about his palm's middle and slid 3 cm to her left. It's a contrast pose only.
+- **Sent to the human,** who chose column 3's direction and column 2's amount (human interventions 64, decisions 191).
+- **Waited for:** the sheet was made after the human's other project (Sitting On It) went idle, as they asked.

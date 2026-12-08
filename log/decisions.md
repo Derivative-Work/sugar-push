@@ -3816,3 +3816,19 @@ Decisions 187 to 189; human interventions 48, 56, 59, 60, 61, 62.
   2. Then the hold agent builds it from her shoulder, keyed by her body's turn.
   3. Then the rig plays the push. This may need his arm to drive her turn, which is new to the rig.
 - **Paused** at about 21:30 at the human's request. Nothing is to run until they pick it back up.
+
+## 191. 2026-12-08 — The tuck's hand turn is 45 degrees clockwise as she sees it, then his push turns her (agent, from human interventions 64; for M5)
+
+Decisions 187, 190; human interventions 60, 62, 64.
+- **The tuck, settled:**
+  1. The hand-off lands palm to palm, his fingers up.
+  2. Her hand turns about 45 degrees clockwise as she sees it. Her fingers tilt out toward her right, and her palm stays on his. (Column 2 of `renders/m5/grip2/round19/tuck_hand_turn_still.jpg`.)
+  3. He pushes her palm. The push turns her to her right (clockwise from above), and the hands stay palm to palm through the turn.
+- **Not yet settled, to ask or show when work resumes:**
+  - how the hands part at the end of her turn;
+  - whether her hand keeps its 45 degrees through the turn or turns further with her;
+  - where his push comes from in his arm.
+- **When work resumes:**
+  - the hold agent builds the 45-degree turn from the palms entry, read from her shoulder (reach_QG0, keyed by her body's turn), with the rules as before;
+  - the rig plays his push as his arm's own motion, which may need new rig work.
+- **The pause continues:** nothing runs until the human picks the tuck fix back up.

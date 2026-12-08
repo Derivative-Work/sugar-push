@@ -820,3 +820,22 @@ Append-only. Every human action: when, what, and why.
 - **Answer** (chosen option, verbatim): "Old review frames (~84 GB)".
 - **Read as:** an exception to "nothing is deleted" for these files only. The frame images inside the old dance rounds' and the hold-review stages' frame folders are deleted. Every video, contact sheet, review plot, log and config stays.
 - **Done by the agent:** production log 167. The list of every deleted path is in `log/deleted/2026-12-05_review_frames.txt.gz`.
+
+## 64. 2026-12-08 — Her hand turns clockwise, about 45 degrees, before his push turns her
+
+- **Shown before:** the tuck's hand-turn still sheet (production log 168, `renders/m5/grip2/round19/tuck_hand_turn_still.jpg`). The columns:
+  1. palm to palm, fingers up;
+  2. her hand turned 45 degrees clockwise as she sees it;
+  3. turned 90 degrees, her fingers pointing outward to her right;
+  4. 90 degrees plus his push;
+  5. the opposite turn.
+- **Asked by the agent:** which column has her hand turned the right way, and how far it turns before his push starts the rotation.
+- **Answers** (chosen options, verbatim):
+  - direction: "Column 3 (clockwise)";
+  - amount: "About 45° (column 2)".
+- **Read as:**
+  - Her hand turns clockwise as she sees it, from behind her own hand looking toward him: her fingers tilt out toward her right, away from the couple. The direction is column 3's.
+  - It turns about 45 degrees, not to level: column 2's diagonal.
+  - Her palm stays on his, his fingers up (human interventions 60).
+  - Then his push on her palm gives the torque that turns her to her right (human interventions 62).
+- **Done by the agent:** decisions 191. Nothing built: the tuck fix stays paused until the human resumes it.
