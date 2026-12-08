@@ -863,3 +863,10 @@ Append-only. Every human action: when, what, and why.
   - During her turn her elbow should go out as her hand does: away from her body, to her right side, the side her hand turns toward. Today it goes inward.
   - Her elbow's place was chosen only to keep her wrist within reach (the elbow paths, the arm solve). From now on it also points out through the turn, within the wrist's limits.
 - **Done by the agent:** decisions 194; the turn's elbow paths rebuilt with her elbow out, the main couple first, then shown to the human.
+
+## 67. 2026-12-08 — Her hand turns further on his palm so her elbow can stay out
+
+- **Shown before:** the rig's QH7y. Her elbow-out turn paths at 60 and 84 (decisions 194, option (a)): a view from in front of her at 50 degrees to her right through 60's turn, plus side views of 60 and 84. Her elbow goes out early in the turn but still crosses her body mid-turn (counts 3.9-4.8) and in the inverted hold, because her wrist's palms' limits bind with the hand angles approved in human interventions 64/65.
+- **Asked:** how to get her elbow out for the whole turn: (b) turn her hand further on his palm (20-60 degrees in those stretches; the inverted hold at about 175 instead of 135), (c) let her wrist bend past its limits, or (a) keep it as is.
+- **Answer:** "Turn her hand further (Recommended)".
+- **Done by the agent:** decisions 195; her hand on his palm is re-pathed with her elbow out (main couple first), measured for contact, then shown to the human.

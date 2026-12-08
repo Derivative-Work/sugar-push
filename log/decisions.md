@@ -3881,3 +3881,19 @@ Decisions 185, 193; human interventions 65, 66.
 - **Measured** as her elbow's offset from that line along her torso's sideways axis (positive is out), each frame. It's reported with every turn's elbow path, beside her wrist against the palms' limits and her elbow's world second difference.
 - **If out-and-in-reach can't both hold at a frame,** the hand's angle on his palm may shift a few degrees to make room, and the change is reported. Out wins over the gate's tighter limits, never over the palms'.
 - **The hand-offs and exits** keep their elbow paths for now. Whether her elbow should go out there too is for the human to say when they see the turn.
+
+## 195. 2026-12-08 — Her hand's path on his palm is chosen with her elbow out (agent, from human interventions 67; for M5)
+
+Decisions 191, 192, 194; human interventions 64-67.
+- **Her hand's turn on his palm** through the tuck (psi, keyed by her body's turn) is chosen again. The reach cost gains a term for her elbow out: the most-out elbow inside the palms' limits at each pose, from elbowprobe21.
+- **The entry stays:** palms, her hand turned about 45 degrees clockwise as she sees it, before his push (human interventions 64).
+- **Where her elbow can't be out at the approved angle,** her hand turns further, by 20-60 degrees. This happens at counts 3.9-4.8, at the turn's end, and in the inverted hold, which goes to about 175 degrees in place of 135.
+- **Her hand's turn** stays smooth and one way where the dance allows. Within 6 frames at 4.5-4.8 the needed direction flips, and the build reports how it handles that.
+- **Limits:**
+  - her whole hand within 25 degrees a frame relative to his, her palm within 3 cm a frame;
+  - fingertips within 2 cm a frame;
+  - contact (3 mm or less, never sandwiched) at every pose, checked by a new contact table and measure;
+  - her wrist inside the palms' limits;
+  - her elbow's world second difference under about 3.5 cm.
+- **The exits and hand-offs** are re-fitted to the new inverted-hold angle where they meet it.
+- **Main couple first,** then shown to the human from in front and from the side, then the class.
