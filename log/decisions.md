@@ -3851,3 +3851,25 @@ Decisions 183, 185, 190, 191; human interventions 59, 60, 62, 64, 65.
   1. The main couple's tucks at 60 and 84: the hold agent's chain, the rig plays it, and an animatic goes to the human.
   2. The inverted hold's exit in the next move.
   3. The class.
+
+## 193. 2026-12-08 — The tuck's chains keyed by her body's turn; a free spin parts, a step back keeps the hold with his arm reaching; the inverted hold's exit is a brief release; every chain is read for her whole hand's turn per frame (agent, from production logs 168 to 169; for M5)
+
+Human interventions 59, 62, 64, 65; decisions 183, 191, 192.
+- **Every tuck chain is keyed by her body's turn** (her shoulders' yaw from her counter-turn's low point, turn_body_deg), not her forearm's angle.
+- **The palm chain:**
+  - her hand holds 45 degrees clockwise on his palm while she turns;
+  - it turns on to about 135 as she comes round to face him, along the path her reach chooses;
+  - she ends in the inverted hold.
+- **His push:**
+  - his raise ends by count 3.5;
+  - his hand holds its place in his chest's frame through counts 3.5 to 4.5, then eases back to his own arm over 4.5 to 5.0;
+  - his turn into the next hold is eased at 10 degrees a frame at most.
+- **At beat 48** (applying human interventions 65's rule):
+  - lead0/follow0's turn runs on into a spin, so the hands part where her tuck turn ends;
+  - lead3/follow3 and lead6/follow6 stop turning and step back, so the hands stay joined and his arm reaches out with her (to 93% of its length).
+- **The inverted hold's exit:** turning back on his palm is out of her reach, so it's a brief release.
+  - Her hand leaves his for at most 12 frames, travels clear of his fingers, and hooks into the next move's hold: I before the left side pass after 60, M before the sugar push after 84.
+  - Human interventions 59's 7 frames and 2 cm were for the hand-off. The human is told the exit's length.
+  - The rig lets the next hold settle late enough for the hook to take 8 to 9 frames.
+- **Every chain is read for her whole hand's turn and her palm's step per played frame,** relative to his hand and in the world. Over about 25 degrees or 3 cm a frame fails, as does any fingertip over 2 cm a frame in its own hand's frame.
+- **Accepted:** lead6/follow6 at 22 and 28 end 2.7 and 5.9 degrees past the palms' limits, inside the 8-degree allowance.
