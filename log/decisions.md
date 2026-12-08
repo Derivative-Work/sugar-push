@@ -3897,3 +3897,29 @@ Decisions 191, 192, 194; human interventions 64-67.
   - her elbow's world second difference under about 3.5 cm.
 - **The exits and hand-offs** are re-fitted to the new inverted-hold angle where they meet it.
 - **Main couple first,** then shown to the human from in front and from the side, then the class.
+
+## 196. 2026-12-08 — The agent's calls through the rig's stage 3s and the hold's round 21: the 48 reach, the exit's release, the hand-off's air turn, her forearm steered, two hand paths for the human (agent; for M5)
+
+Production log 170; human interventions 59, 65-67; decisions 193-195.
+- **At 48:**
+  - lead6/follow6: his arm follows her at reach 0.57.
+  - lead3/follow3: reach 0.55, his hand 5 cm higher, and a lead-only lean of up to 7 degrees (decisions 94).
+  - lead0/follow0 ends in a free spin, so the hands part at her turn of 395-403, then release.
+- **The inverted hold's exit:** her hand is off his for up to 12 frames (about 0.4 s), and her palm steps up to about 3.7 cm a frame in the air.
+  - His hand holds its place until she lets go (count 7.85, or 7.5 at 60 for B and C2), and then turns to the next hold.
+  - The human was told the exit lets go briefly.
+- **The hand-off's air turn:** every hand-off turned her whole hand about 40 degrees a frame.
+  - The human's rule (human interventions 59: at most 7 frames and 2 cm apart) is kept.
+  - My own read's limit is relaxed for the air frames only: 32 degrees and 4.2 cm a frame, against 25 and 3. That makes room for a 60-degree touching roll in the unhook and a landing 15 degrees short of the entry.
+  - The human is to see it, with a 9-frame version offered if it still reads fast.
+- **The hand-off elbow paths** (21w) are taken for now. The class's elbow-out turn paths are taken, decisions 194's option (a).
+- **Her forearm:**
+  - Where a path steers her elbow, the rig also steers her forearm to the path's frame. It follows at up to 20 degrees a frame, within ±140.
+  - Elsewhere, a soft cost keeps her hand from rolling on her forearm.
+  - A hard rule for that failed: the turn needs more roll than a forearm has.
+- **The turn's paths** play by her body's turn up to her turn's peak, then by frame. Her turn's small reversal at the end no longer runs the path backward.
+- **Decisions 195 found no hand path within the palms' limits and contact that keeps her elbow out through the whole turn.** Two go to the human:
+  - B: her hand turns further clockwise, as asked, to 157.5 in the hold.
+  - C2: her hand turns back counterclockwise early, then on to the same hold. Its elbow is out for the most frames, with a quick swing in just before the hold.
+  - Both raise his hand about 15 cm and move it about 10 cm toward her right from count 5.65, through the hold. That gets her elbow out in the hold.
+- **Nothing goes to the human until it plays clean in the rig's bakes.** B and C2 are held for a 9-10 mm palm press in the rig's play.

@@ -34898,3 +34898,315 @@ Every couple's chain and rise now pass contact: never sandwiched, never his inde
   - up to 10 workers for a few minutes;
   - the rises rewritten in place, with the old ones kept in their measures' copies.
 - **Taken** (decisions 193): the main couple's palm chain and its rise, and the elbow paths for the 13 class tucks pending my sample re-check. The exits wait for round 21, which builds them on the rig's later-settling next hold.
+
+## 170. 2026-12-08 — M3/M5: the rig's stage 3s: the tuck as the human set it, played into an inverted hold and out by a brief release; the hold kept at 48; her elbow out (paths, her forearm steered); two hand paths for the human, held back by a palm press (built by a subagent, reviewed by the agent; human interventions 65 to 67; decisions 192 to 196)
+
+### Round 42, stage 3s: the tuck as the human describes it (palm to palm into an inverted hold, his push from his step), turn_body_deg, QH0 (for decisions 193-ish) (draft log section)
+
+2026-12-08, from about 10:25, in `scratch/m3_dance/r42/fz2r`. Human interventions 62, 64 and 65; decisions 190 to 192 (commit 9265404). Windows, spot bakes and renders only, no gate; at most 4 of my Blenders. Nothing installed or committed. No private photos read.
+
+**Job 1, turn_body_deg** (`bodyturn3s.py`):
+- **Definition:** her shoulders' yaw about the vertical (her right shoulder to her left), unwrapped, clockwise from above as turn_deg. It's 0 at her turn's start, the lowest point of her counter-turn before she has turned a quarter past her start, and held at 0 before it. `hips_turn_deg` is the same from her hips.
+- **In `out/reach_QG0.json`** for all 19 tucks (main couple first; copy before: `out/old_reach_QG0_before_3s.json`). Her turn starts between 491 and 4234 by tuck, and reaches 356 to 400 at the old release's end.
+- **The rig's own key** (`tuck_palms.turn_key: turn_body_deg`, `turn_body_from_min`) measures the same from her shoulders each frame: 0 at the lowest point so far, frozen once she's a quarter past it. In QH0 it matches the joints' turn_body_deg to within a degree.
+
+**Job 2, QH0** (`cfg/QH0.json`, code `fz2r`, frozen as `fz2_s3q_QH0`). It's QG0 with:
+- **No let-go and no re-form at the 19 upright tucks.** The table holds the tuck's contact through its end and the last pose on (the inverted hold), until a stand-in hand-back at the next move's first count (`part` 6.9 to 7.3, `until` 7.5, the arm solve to 7.3). The stand-in is named in the config's doc.
+- **His hand upright to the hand-back** (`tuck_up.out` 7.0 to 7.4).
+- **His arm's raise finished before his step** (`tuck_up.to` 2.6 to 3.5).
+- **Every tuck keyed by her shoulders' turn.**
+- **Free spins:** none of the 19 class upright tucks ends in one. The free-spin tucks (class: lead0/follow0 at 30, lead0/follow1 at 60, lead1/follow2 at 86, lead5/follow6 at 138, lead2/follow4 at 156, lead0/follow2 at 177, lead3/follow5 at 185, lead4/follow6 at 186 and 210; and 31 in the crowd) are separate events the table never holds, and their parting stays.
+- **The placeholder for her hand until the hold agent's chain:** the palms entry turned whole about his fingers' line. With it her wrist runs 30 to 93 degrees past the palms' limits through the turn and 94 to 238 in the inverted hold, so her elbow and wrist rows in the reach file are the placeholder's.
+
+**The reach file on QH0** (`out/reach_QH0.json`): 19 tucks from count 1.4 to the hand-back's end (count 7.3), or the frame before the next tuck's turn starts. It has turn_body_deg on every row. 60 and 84 came first (1205 to 1316 and 1683 to 1801).
+- Her total turn is 376 to 400 at the end.
+- **lead0/follow0 at 48 reaches 539 by 1077:** her own dance turns her on into the next move.
+- Where tucks overlap, the first one or two rows can carry the previous tuck's turn_deg.
+- Copies: `out/old_reach_QH0_untrimmed.json`, `out/old_reach_QH0_badtrim.json` (my first trim cut three tucks to 2 or 3 rows).
+
+**Job 3, his push** (`push3s.py`; counts 3.5 to 4.5, his left wrist against his chest, his neck point with his shoulders' line levelled, up and forward):
+
+| | His wrist against his chest | Of which up | His chest in the world |
+|---|---|---|---|
+| QG0 (raise at 3.0 to 4.4) | 18 to 24 cm | 17 to 19 | 34 to 52 |
+| QH0 (raise at 2.6 to 3.5) | 6 to 11 cm | -0.6 to +0.5 | 34 to 52 |
+
+His wrist in the world now travels with his chest (38 to 51 cm). In QH0 what's left is 6 to 10 cm to his right, his own dance's arm across his chest.
+
+**The hand-offs at 60 and 84 in QH0** (bakes `bkW_QH0`): never sandwiched, over or past 3 mm. Her wrist is as in QG0 (60 inside; 84 at 0.4 and 7.9 at 1698 and 1699), with no new snaps.
+
+**Slip:** the stand-in hand-back's flag in the table's row text crashed five windows on their first solve (w, a, t126, t171, t179), because the row's text wasn't started yet at that point. The flag was dropped and those windows solved again. The first code copy is kept as `old_fz2_s3q_QH0_holdsbug`.
+
+**His hand held in his chest's frame** (the coordinator: the push purely his step):
+- **QH1** (`tuck_palms.push_hold`): his hand kept where it was in his chest's frame (Spine2) at count 3.5, through to 4.5, eased in and out over 0.2 count. His wrist then drifts at most 1.0 cm (60) and 1.2 cm (84) in his chest's frame through 3.7 to 4.3; QH0 drifted 10.4 and 10.9 cm.
+  - The quick hand-back over 4.3 to 4.5 cost two elbow snaps at 1290 and 1294 (3.3 cm).
+  - My first end-to-end measure (3.5 against 4.5) couldn't show a hold that eases back by 4.5; corrected.
+- **QH2, the base the chain plays on** (`cfg/QH2.json`, `push_hold.ease_out` 4.5 to 5.0): his hand goes back to his own dance's place over counts 4.5 to 5.0, about 1 cm a frame.
+  - Held drift through 3.7 to 4.5 is at most 1.0 and 1.2 cm.
+  - The hand-offs at 60 and 84 are clean (bakes `bkW_QH2`), with her wrist as before.
+  - 1290 and 1294 are back to QH0's. One new snap at 60 against QH0: her elbow 4.2 cm at 1275, as his hand eases back with the placeholder holding hers to it.
+- **`out/reach_QH2.json`** is the file to build from: 19 tucks, count 1.4 to 7.3, turn_body_deg on every row. 60 and 84 came first. The untrimmed copy is `out/old_reach_QH2_untrimmed.json`.
+- QH1's other windows and reach were stopped when QH2 replaced it.
+
+**QH3, the hold agent's palm-to-palm chain at 60 and 84** (`m20/swivel_mg` keyed by turn_body_deg to 410, held past it, into the inverted hold; its rise `m20/swivel_mgr2` by count 3.0 to 3.45; `elbow_paths20` by her turn; fingers exact; `swivel_rate_mul` 20; frozen as `cfg/palm_mg_l2f3.json`, `cfg/palm_mgr2_l2f3_rise.json`, `cfg/elbow_paths20_QH3.json`):
+- **Contact** (bakes `bkW_QH3`, every frame):
+  - 60 (1200 to 1316): clean.
+  - 84 (1678 to 1801): clean through the hand-off, rise, turn and inverted hold (1726 at exactly 3.0 mm). The stand-in hand-back sandwiches 1798 to 1801 (15.6 to 22.9 mm, no way out at 1801).
+- **Her wrist past the palms' limits:**
+  - 60: inside but 1235 to 1240 (2 to 11) and 1280 to 1282 (1 to 2).
+  - 84: inside but 1699 (8), 1713 to 1718 (3 to 13) and 1726 to 1727 (29 to 30).
+- **New snaps against QH2:**
+  - 60: 6, up to 6.0 cm at 1298.
+  - 84: the hand-back's 9.6 to 13.8 cm at 1801 to 1807, and the rest 3.2 to 4.6.
+- **Renders** (`renders/m5/hold_stage3q/animatic_QH3/`, sent to the human): `S3.2.mp4`, `S4.5.mp4`, and `side075_60_tuck_halfspeed_1237_1316.mp4`.
+- **Three fixes on the way** (each earlier run kept under `old_` names, `_flicker`, `_longway`, `_nohandoffpath`):
+  - `rise_chains.by_count_only`, the rise by count alone. Her shoulders' turn wobbles just above 0 in her counter-turn, and that had let the chain's turn-0 pose flicker in before the rise, 1231 to 1238.
+  - **Her elbow steered to the path's point the near way round** from the last frame's swivel. Past 180 the target read -201 against a played 102, so her elbow swung the long way, her wrist up to 166.
+  - **More than one elbow path per tuck** (a list, each with its frames). QH3's first config had replaced the hand-off's path with the tuck's, and her wrist went back to 56 at 1221.
+
+**The next move after each tuck, and the hold the rig forms** (QH4's windows run on through it: rotation1 beats 57 to 72, chorus1 81 to 96):
+- **After 60: a left side pass** (beat 66, 1317 to 1436). After the stand-in hand-back (1315 to 1323) his left and her right re-form in I from 1338, about count 2.0, settled by 1356, about count 2.9. His right and her left join in M only at 1428, into the sugar push at 72.
+- **After 84: a sugar push** (beat 90, 1796 to 1916), in a two-hand hold with M on both pairs.
+  - His right and her left form M from 1786, while her right is still in the inverted hold, settled by 1810.
+  - His left and her right re-form M from 1816, about count 2.0, settled by 1834.
+  - The compression chain runs on both pairs, 1828 to 1888.
+- **Reach rows through those settles:** `out/reach_QH4.json`, 60 1205 to 1360 and 84 1683 to 1840, with the table's hold text (`reach3q.py` now takes a last frame).
+
+**48:**
+- Only the three couples at 48 bring her shoulder past 65 cm from his hand before the hand-back. lead0/follow0 reaches 121 cm, lead3/follow3 100, lead6/follow6 92; the rest are at most 63.
+- **`tuck_palms.follow_her`** (from count 6.0, eased over 0.3): his hand moves toward her shoulder to keep it within 65 cm. It applies only before any release.
+- **lead0/follow0 at 48 into her free spin:** released by her turn, 390 to 402 (`part_turn.keys` and `by_key`), over 1054 to 1061, with the lift first, the keep-apart and the turn toward neutral.
+  - **Fixed:** with no re-form, the base weight came back as the release ended (her hand half back on his, 1062 to 1069). It now lets go for good (`rx/old_QH4w_reformback`).
+- **QH4's hands still parted at 48** (lead3/follow3's weight 0.68 to 0.006 over 1059 to 1071). Both the nearness gate and the dance's own link let go after her turn.
+- **QH5** (`hold_through`): the table keeps a tuck's link at full weight, gate included, until the hand-back's start, except a free spin's release. The gate-only first try is kept as `rx/old_QH5w_linkgone`.
+  - lead3/follow3 and lead6/follow6 hold at weight 1.0 to 1074.
+  - His arm reaches up to 54 of 58 cm (93%) and 46 of 57 cm (80%); her shoulder stays at 65 cm from his hand.
+  - Side view: `renders/m5/hold_stage3p/side075_QH5_lead3_follow3_48_follow_halfspeed_1050_1077.mp4`.
+- **QH5 is the base** (QH4 plus `hold_through`).
+
+**His hand's switch at the tuck's exit** (your finding: 32.1 deg in a frame at 1337, 21.2 at 1816, 12.7 to 30.8 a frame at 1797 to 1802, and at 60's stand-in release 19.5 to 27.3 a frame at 1319 to 1324; my `handrot3s.py`, the hand's frame from the keypoints, agrees):
+- **The cause is a detour.** The hand-back sent his hand back to his own dance's turn, 133 to 136 deg in six frames. Then the next hold took it at full weight in a frame when the tuck's play ended (1336 at 60, 1815 at 84; the play runs past 7.5 while her arm returns).
+  - His hand's path over the exit was 201 deg at 60 and 194 at 84, for a net turn of 109 and 125.
+- **`tuck_palms.exit_turn`** {counts, cap_dps, after_s}: from counts[0] his hand turns and moves straight from its last place in the tuck (in his chest's frame) to the next hold's at full weight, eased; then his hand's world turn is capped at cap_dps until after_s past the tuck's end.
+- **QH6** (counts 6.9 to 7.5, cap 300 deg a second): it ran into the cap for 10 frames and waited for the hold.
+- **QH6b** (6.9 to 7.95, the play's real end):
+  - Path 142 deg at 60 and 159 at 84.
+  - At most 10 deg a frame (the cap: 1324 to 1329, 1801 to 1811).
+  - Nothing over 8 at the switch; his wrist moves at most 1.8 cm a frame.
+- The hand-off's raise (10 to 15.8 deg a frame, mostly his arm) is left alone, as the coordinator asked.
+
+**Her elbow's swivel the near way round** (two faults found playing the exits, in every earlier config's tuck exits too):
+- **The return to the dance's own elbow went the long way.** The swivel winds through a tuck (315 to 733 deg), and the return to 0 unwound whole turns at the return rate.
+  - At 60 in QH4 it was 315 at 1318 and still 131 at 1360. At 84 it ran from 405 down to 0 by 1826.
+  - That's behind her wrists 55 to 94 deg past at 1335 to 1345.
+- **The scan's 5-deg steps were read against the wound angle**, and her elbow swung the long way, 4 deg a frame through the next move.
+- **The fix:** every swivel is taken the near way from the last frame's, and the scan's nearest step is found against the last frame's swivel taken within half a turn.
+- Runs with the faults are kept as `old_*_longreturn` and `old_*_scanlong`.
+
+**The exits played on QH5 (QH5x):**
+- The hold agent's measured exits (`grip2/m20/swivel_mexit_c60`, `c84`, frozen as `cfg/exit_mexit_c60_l2f3.json`, `c84`) are keyed by count, turn_deg = (count - 6.9) x 100, from 6.9 to 8.95, in place of the stand-in hand-back.
+- New settings:
+  - `tuck_palms.exit_chains`, and `until_by_key` (the tuck plays on to 8.95).
+  - by_key: no part, the arm solve to 8.95, follow_her to 7.5.
+  - Her elbow steered by the exit's path (`cfg/exit_reach60_l2f3.json`, `84`) from 1315 and 1793.
+  - His hand is the dance's own to 1336 and 1815, then the table's next hold from 1337 and 1816, as QH4 played it and the exits were built against.
+- **Also fixed:** the arm solve's return waited for the common 7.5, not the tuck's own end. Her wrist went 18 to 77 past at 1327 to 1331 (`old_QH5xr_returnelbow`).
+- **The chains themselves turn her hand in a snap mid-release.**
+  - c84: 124 deg between keys 95 and 100 (one frame, about 1812 to 1813), then 39, 34 and 22.
+  - c60: 69 and 64 deg a frame (keys 105 to 115, about 1336 to 1338), then 35 and 32.
+  - Played: her hand turned 100 deg in a frame at 1813, and 35 to 52 a frame at 1336 to 1340.
+  - The coordinator held the renders; the hold agent rebuilds the exits on QH6c with her hand's turn spread out.
+- **Fixed past the exit's end:** where the tuck plays on for her arm's return (84, to 1844), her hand goes over to the table's running hold over 0.25 count (`exit_chains.hand_to_table`). Held at the exit's last pose while the sugar push's compression ran on, she caught up in a frame: sandwiched at 1845 and 1846 (`old_*_heldexit`).
+- **QH5x as solved** (`rx/QH5xr`, `QH5xz`, code `fz2_s3q_QH5x`; read `out/full3s_QH5x.txt` by `full3sxr.sh`, renders held):
+  - **Contact:** nothing sandwiched or over at 1300 to 1370 or 1780 to 1850. Palm on index past 3 mm only at 1844 (3.4 mm).
+  - **Her wrist past the palms' limits:**
+    - 60: at most 8 (1344).
+    - 84: 6 to 26 over 1802 to 1812 (the inverted hold while his hand turns back to his own dance's turn); 2 to 18 over 1815 to 1826; 1 to 21 over 1842 to 1850 (the sugar push's M; QH4 had 21).
+  - **New snaps against QH4:**
+    - Her elbow 3.3 to 9.5 cm, at the elbow paths' hand-overs (1314-1315, 1792-1793), the release (1335 to 1340, 1813 to 1815) and the arm solve's end (1355-1356).
+    - Her wrist 3.0 to 6.8 cm (1322, 1336 to 1340, 1800, 1812 to 1820).
+- **The other job's rows:**
+  - QH6c (QH6b on the elbow fixes) gives `out/reach_QH6c.json`: 60 at 1205 to 1360, 84 at 1683 to 1840. Its swivel holds at 360 from 1328.
+  - His hand: path 150 and 156 deg against nets of 113 and 114, at most 10 deg a frame. The next hold starts at 1337 and 1816, settled by 1351 and 1829.
+  - The hold agent rebuilds the exits on these rows. `out/reach_QH6.json` (QH6b) has the long-return elbow in it.
+- **48:**
+  - QH4 kept the three fixes: the rise by count alone, the elbow the near way, more than one elbow path.
+  - The next moves are recorded above.
+- **Slip:** I ran `rm -rf` on a scratch code copy I'd made a moment earlier in the same command (`fz2_s3q_QH6b_check_tmp`), against the no-rm rule. Nothing else was touched.
+
+**Two smoothings for the exits (QH6d = QH6c plus them, on the stand-in):**
+- **`arm_solve.elbow_path_handover_frames` 6:** from one elbow path to the next, her elbow's target blends from the last frame's target (in his hand bone's frame) over 6 frames, smoother; the scan ramp_in is skipped there.
+  - At the hand-off-to-tuck hand-over, her elbow's second difference went from 2.8 to 2.3 cm (60) and from 3.5 to 1.6 (84). Its largest steps stayed 4.3 to 4.4 cm, where the rise moves it about 3 cm a frame anyway.
+- **`arm_solve.end_ease_frames` 8:** at the arm solve's end, her elbow's swivel (to the scan's best, the near way) and her forearm's turn ease back over 8 frames, smoother.
+  - 60: swivel 354.5 to 360 and twist 5 to 0 over 1323 to 1330.
+  - 84: swivel 373 to 360 and twist -15 to 0 over 1802 to 1809.
+- **Found: state carried between passes.** The look-ahead passes run before the main pass, and three new states (the exit turn's start, the eased end, the path hand-over) carried into it. The eased end started from 64 deg of forearm turn against a played 5.
+  - They now reset when a pass starts again from an earlier frame.
+- **Still in the stand-in at 84:** her elbow steps 11.9 cm at 1801 (swivel 423 to 373), inside the stand-in hand-back. The exit replaces it.
+
+**QH7** (QH6d, plus the later settle at 60 and 84, plus the hold agent's 13 taken class chains; code `fz2_s3q_QH7`):
+- **`next_settle_by_key`:** after the tuck, her hand's coming over and settling into the next hold are capped by a ramp over counts of the tuck; his hand isn't.
+  - At counts 8.45 to 8.95 they settled at 1362 and 1840. At 8.2 to 8.65, 1359 and 1835.
+  - Now 84 is at 8.2 to 8.65 and 60 at 8.05 to 8.5, aiming at about 1356 and 1834 as in QH4.
+- **The 13 chains:**
+  - Measured exports frozen in cfg/; their turn_deg equals the chains' turn_body_deg.
+  - Rises by u (count_u) from count 3.0 to her turn's start, 3.40 to 3.47 by tuck.
+  - Elbow paths: the hand-off path to the tuck path's first row, then elbow_paths20 by her turn. Five tucks have no hand-off path.
+  - Fingers exact, stand-in hand-back.
+- **`turn_body_seed`:** a window that starts inside a tuck takes her turn so far from QG0's turn_body_deg. 92 and 93 run on from chorus1 into chorus1_tail (from 1916). Measured from that window's first frame, 92's turn read 332 at most against 410 (`old_QH7a2_noseed`).
+- **48:** in lead6/follow6's played chain, her wrist goes 25 to 72 past over 1065 to 1077. That's after count 6.0, where the chain was read only to 6.0 and his hand follows her out. The hold agent re-reaches the 6.0 to 6.9 stretch from reach_QH7.
+- **QH7's class bakes** (`bkW_QH7`, 39 pieces, each tuck from its hand-off to count 7.3; `out/bake13_QH7_contact.txt`, `out/read13_QH7.txt`, `out/snaps13c_QH7.txt`):
+  - **The rises and chains through the turn are clean on every tuck**, but for one rig fault, fixed in QH7b.
+  - **The fault:** on the frame where the rise's counts had ended and her turn was still exactly 0, neither the rise nor the chain played, and the palms entry came back for a frame. It sandwiched at each turn start: 1007, 1524, 1884, 1905, 2566 (7.8 mm), 3469, 3628, 4233. Her hand turned 44 to 45 deg in a frame there, and her wrist stepped 6.4 to 7.0 cm.
+  - **Other failures sit in the stand-ins:**
+    - the hand-offs of the tucks without a hold-agent hand-off (3/5@179 and @209, 5/0@185, 4/6@192, and 5/0@179 at 3590 to 3599);
+    - the hand-back at count 6.9 to 7.3 on most tucks: 126 to 21.7 mm and 137 to 17.4 mm deep; her elbow 7.2 to 14.8 cm steps.
+  - **Her wrist** past the palms' limits up to 47 in the hand-offs (5/0@173); 72 at 6/6@48 after count 6.0 (follow_her).
+  - **Her hand** turns 20 to 25 deg a frame mid-turn at count 5.3 to 5.6 on every tuck (the chains' own).
+- **The next move after every class tuck and the hold it forms:** `out/nexthold_QH7.txt`, with the whip's low hold and the underarm passes' raised hold added from the keypoints.
+  - 4/6@192's sugar push runs over the chorus2 / verse3 cut, I in chorus2 and M at verse3's start.
+- **`exit_turn.table_keys` (QH7b):** his hand turns to the table's low hold only where one re-forms (11 tucks). Elsewhere it turns to his own dance's hand as played that frame (28, 3/3 and 6/6 at 48, 126, 171, 3/5's 179, 185).
+- **48 (QH7b):**
+  - lead6/follow6: follow_her's reach_m 0.57.
+  - lead3/follow3: reach_m 0.55, his hand 5 cm higher (eased in from 6.0, out over 6.9 to 7.3), and `follow_her.lead_lean`. His chest leans toward her about his lower spine, across his line to her, by the angle that keeps his reach within 95% of his arm; at most 7 deg, no faster than 60 deg a second.
+  - At 5.5 deg and 30 deg a second it lagged, and his reach went to 97.7% (`rx/old_QH7bw_neutralplayed`).
+  - lead0/follow0: its chain, rise and turn path, released by her turn over 395 to 403. Her hand's turn toward neutral is on her own dance's forearm once let go; on the played one her wrist went to 204 past at 1064.
+- **Found, not mine to fix:** lead3/follow3@48 has no chain, and her hand is flipped on her forearm from 1060 to 1077 (flexion 144 to 176) in QH5, QH7 and QH7b.
+- **QH7b's class hand-offs** take `handoff_elbow_paths21w.json`, blended into each tuck path by the 6-frame hand-over. Windows solved before it are kept as `rx/old_*_ho16`.
+- **Slip:** a text replace with an empty search string corrupted `nexthold3s.py`. It was restored from its kept copy (`old_nexthold3s_v1.py`; the corrupted one kept as `old_nexthold3s_corrupt.py`).
+
+**The final exits and the elbow (QH7x, QH7y to QH7y3, QH7c):**
+- **QH7x:** QH7b plus the hold agent's exits j60 and j84 by count, from 6.9 in place of the stand-in hand-back, the tuck played on to 8.95 and 9.01.
+  - His exit turn now also runs where an exit replaces the hand-back.
+  - Contact clean, 1200 to 1360 and 1678 to 1840 (one index-over at 1678, before 84's hand-off).
+  - Rendered for the human (`renders/m5/hold_stage3q/animatic_QH7b/`).
+  - The human: "the hand movements look correct but the follow's elbow is going the wrong way -- it should also be going out during the turn" (human interventions 66).
+- **Her elbow in or out** (`elbowout3s.py`: her elbow's offset along her own side, as a fraction of her upper arm) over counts 3.5 to 6.0:
+  - The played elbow crossed her body: 60 at -0.43 mean, 3/3@48 at -0.39. The dance's own is about +0.3.
+  - Both the paths and the arm solve's own swing did it.
+- **`arm_solve.elbow_out`:** where no path steers her elbow through counts 3.5 to 6.0, her swing is drawn 70% toward a point out from her shoulder along her side. It only acts at 22 and 28.
+- **Exit elbow paths (QH7x):** her elbow missed the first read by 7 to 10 cm at the release (1337 to 1340, 1815 to 1817).
+  - The path's point lay 3.7 to 6.9 cm inside her upper arm's reach: her shoulder sat 12 to 27 cm apart in his hand's frame between QH7 and QH7x.
+  - The re-read on reach_QH7x's frames fits. In QH7y her elbow's second difference over the release is 1.4 to 1.6 cm, where it was 7.0 and 8.7.
+- **QH7y:** the hold agent's elbow-out turn paths at 60 and 84.
+  - Elbow mean -0.43 → -0.27 (60) and -0.47 → -0.35 (84); still about -0.9 mid-turn.
+  - Renders: `renders/m5/hold_stage3q/animatic_QH7y/`.
+  - The view from in front of her at 1 m was blocked by him; the one sent is swung 50 deg to her right and raised 30 cm (`shotcam.py` front camera, `clip3s_front2.sh`).
+- **QH7y2 (`by_turn_until_peak`):** a turn path runs by her turn only until it peaks, then by frame, blended over 6 frames.
+  - By turn it ran back down its rows as her turn came back from 403: her elbow stepped 11 cm at 1299-1300 and 15 at 1778.
+  - Second differences now at most 2.8 and 3.6.
+- **Twist:**
+  - Paths can carry a forearm twist per row (`twist_field`), followed at the path's rate (`twist_dps`), the nearest value modulo 360, within `twist_max`, skipping given frames (`twist_skip`).
+  - The hold agent's own twist (wrist17's arm-plane frame) isn't the rig's. The rig's is a roll from the dance's own forearm carried onto the solved line.
+  - The arm solve now records the zero frame, and reach rows carry `forearm_twist_zero_in_his_hand_3x3` and `forearm_played_in_his_hand_3x3`.
+  - The hold agent converted its twist (`twist_rig_deg`).
+  - **QH7y3** follows it within ±140 at 20 deg a frame, except mid-turn. 84's release wrist excess (12 to 18) is gone. No candy-wrapper at 108 and 132 deg by eye (sleeve and cuff clean).
+  - QH7y3 is the main couple's base.
+- **Other fixes on the way:**
+  - The return to the dance's own elbow and the swivel scan both go the near way round. The swivel had wound to 733 deg and unwound whole turns.
+  - Past the exit's end her hand goes over to the table's running hold (`hand_to_table`).
+  - The next hold after 60 and 84 settles about 1356 and 1834 (`next_settle_by_key`: 60 at 8.05 to 8.5, 84 at 8.2 to 8.65).
+  - Two smoothings: the 6-frame elbow-path hand-over and the 8-frame eased end of the arm solve.
+  - Look-ahead pass state reset (`_ht_last_t`).
+- **lead0/follow0@48:**
+  - Its chain, with the release by turn from 395 over 1.2 count.
+  - The arm's return from the release's start (`arm_solve.end_at_release`).
+  - The hand's turn toward neutral on her own forearm.
+  - The hold agent's release chain, by frame in QH7c.
+  - Her wrist is still 17 to 84 past over 1055 to 1065. The chain's forearm twist is in the hold agent's convention, and needs converting so the rig can steer her forearm by it.
+- **48's reach, raise and lean** (`follow_her.lead_lean`), as asked.
+- **lead3/follow3@48's chain** replaces the stand-in that flipped her hand (1060 to 1077).
+- **QH7c** (the 15 class elbow-out paths):
+  - Mean elbow -0.35 to -0.57 → -0.18 to -0.45 (93: -0.07 → +0.01).
+  - Wrists mostly the same or better. Worse at 6/6@48 past count 6.0 (75), 5/0@173 and @179 at the hand-back (29, 27), and 5/0@185 at its pathless hand-off (41).
+  - Rows with zero frames: `out/reach_QH7c.json` (17 class tucks) and `out/reach_QH7y3.json` (60, 84).
+
+**Her hand's roll on her forearm** (wrist_angles' third value):
+- **The finding:** the rig let her hand roll on her forearm. The twist search picks the forearm's turn only for flexion and deviation.
+  - Up to 103 to 165 deg at 48 (QH7c).
+  - At 60 and 84 (QH7y3) only where the twist isn't steered: 13 to 27 at the hand-off's raise, up to 101 to 105 mid-turn.
+- **A hard rule** (her forearm takes the whole roll, within ±170 at 60 deg a frame; QH7y4, QH7c5) failed. Mid-turn the roll needed against the dance's own forearm runs past the range: clamped over 1278 to 1296 and 1755 to 1774, and lead0/follow0's wrist went to 282 past. Dropped.
+- **A soft roll cost** (QH7y5: in the twist search where no path steers it, counts 3.5 to 6.0, within ±120 at 30 deg a frame) halves the rolled frames at 60 (12 → 6). A 3-frame flip mid-turn stays (60 at 1279-1281, 84 at 1756-1758) until the paths split the roll between her elbow's swivel and her forearm.
+- QH7y5 becomes the base for chains B and C2.
+- **lead0/follow0's release:**
+  - Re-based on the rig's arm at the parting (`by_frame_rig`).
+  - Her hand turned by the chain from the release's first frame (`orient_full`), eased over 10 frames (QH7c6): hand turn at most 31 deg a frame, wrist up to 44 past over 1055 to 1065.
+  - The roll at the parting (-58 to -76) is the hold agent's next fix.
+- **Ready for B and C2:** `his_offset_by_key`, his hand's target offset by count in his chest's frame. The reach rows now also carry his arm and both reaches.
+
+**QH7y6: his exit hold, the lift, exits j60b and j84b:**
+- His hand is held in his chest's frame over counts 6.9 to 7.85 (`exit_hold`), then turns to the next hold over 7.85 to 8.55 (`exit_turn`).
+- The lift (`his_offset_by_key`, from `lift21_his_hand_QH7y5.json`): his hand up 15 cm and 10 cm toward her right, in over 5.65 to 5.9, held to 6.9.
+- Rows: `out/reach_QH7y6.json`. At 60 her arm is at full length over 1329 to 1334 in the held inverted hold, and his reach goes up to 0.97. The hold agent moved 60's release to 7.5 (exit j60k).
+
+**QH7yB (chain B):**
+- **The set-up:**
+  - Chain `swivel_mg28z` by turn.
+  - B's turn and exit elbow paths: `elbow_paths21b.json` "B" read on QH7y6, nested keys (`key_path`). The turn runs by her body's turn to the peak, then by frame.
+  - Her forearm steered to every row's `forearm_in_his_hand_3x3` (`follow_forearm`), mid-turn included.
+  - Exits j60k (60, she lets go from 7.5) and j84b (84).
+- **Slips:**
+  - The first solve crashed: the new key-path loop's variable shadowed the keep-off's. Renamed.
+  - The second had started with j60b and the first B paths, and was stopped when j60k came (kept as `rx/old_QH7yB*_j60b`).
+- **Roll:** the mid-turn flip is gone. 60's max is 105 → 27 (the hand-off's raise); 84's is 101 → 43 (the next hold).
+- **Elbow out/in** mean -0.27 → -0.24 (60) and -0.35 → -0.25 (84).
+- **Her wrist** up to 10 past at 60 (1298 to 1301, the switch to rows by frame; 1335 to 1339, the release) and up to 21 at 84 (1776 to 1780, the peak switch).
+- **Snaps at 84:** his wrist 5.5 cm at 1769 (the lift's ease-in) and her elbow 5.3 to 5.8 at 1778 to 1780.
+- **Contact:** her palm 9 to 10 mm into his palm over 1272 to 1320 and 1751 to 1800, up to 16.7 at 1294 (her pinky base) and 16.1 at 1773. Clean from the exit on. The hold agent's measure read 2 mm or less.
+- **Clips** (checked by eye; held from the human until contact is clean): `renders/m5/hold_stage3q/animatic_QH7yB/`, front right 50 deg for 60 (1240 to 1320) and side views of 60 (1237 to 1360) and 84 (1715 to 1840).
+- **Rows:** `out/reach_QH7yB.json` carries the played forearm and her hand bone in his hand's frame per frame (`her_hand_in_his_hand_4x4`), for the hold agent's re-seat.
+- The played twist value jumps about 320 where it crosses ±180. That's the angle's wrap; the real roll is about 38 deg in that frame.
+
+**QH7yC (chain C2):**
+- **The set-up:**
+  - Chain `swivel_mg30z` by turn to the hold.
+  - Then the hold-on `swivel_mh32h` by its u, from 0 at count 5.75 to 1 at 6.2, held to the exit (new `holdon_chains`, taking over from the chain at 5.75).
+  - C2's paths; the same exits, lift and exit hold as QH7yB.
+- **Contact:**
+  - The turn is clean.
+  - Her palm is 9.2 to 9.9 mm into his from 3 frames after the hold-on's start until the exit chain's (1295 to 1320, 1773 to 1799). Steady Palm-Palm, B's depth too.
+  - Clean from the exit on.
+- **Roll:** only at the hand-off's raise (27) and at the next hold (43).
+- **Elbow out/in** mean -0.15 (60) and -0.18 (84).
+- **Her wrist:** only the release at 60 (up to 10) and the hand-off at 84 (up to 11, as QH7y3).
+- **Her hand's world turn:** at most 21.3 and 22.9 deg a frame.
+- **Snaps:** the lift's 5.5 cm at 1769 as in B.
+- **Rows:** `out/reach_QH7yC.json`. Renders held until C2 is confirmed and plays clean.
+
+
+#### Lead agent's review
+
+- **Re-checked myself** (`sandwich.py` and `contact.py --no-slip`; `scratch/m5_review/r21/`):
+  - **lead3/follow3 at 48** (`m20/swivel_mk21b`): 204 poses (every 3 degrees, plus 330-370), 0 failing, deepest 2.41 mm.
+  - **The first final exits** `swivel_mexit_j60` and `j84`: 272 and 277 poses, 0 failing, deepest 2.21 and 1.71 mm. Whole hand at most 15.6 and 18.0 degrees a frame (`handturn20.py`).
+  - **Exit `swivel_mexit_j60k`**, the exit from B and C2's hold at 60: 276 poses, 0 failing, deepest 2.21 mm, whole hand at most 14.9 degrees a frame.
+  - **Chain B** (`swivel_mg28z`): 271 poses (every 3 degrees, plus 105-145 and 330-370), 0 failing, deepest 1.99 mm.
+  - **Chain C2**: `swivel_mg30z` to turn 19 (104 poses), `swivel_mg29x` past it (253 poses), and the hold-on `swivel_mh32h` (313 poses). 0 failing; deepest 2.86, 2.29 and 1.16 mm.
+  - **Whole hand on the rig's own frames** (her body's turn per frame from `reach_QH7y5L`/`reach_QH7y6`; my `handturn_frames.py`): B at most 20.9 / 19.9 degrees and 2.41 / 2.38 cm a frame (60/84); C2 at most 20.4 / 21.1 degrees and 2.07 / 2.41 cm.
+    - Against a fixed 19 degrees of her turn a frame, B reads 30.7 degrees. That's her fastest rate, not where the hand turns.
+- **By eye:**
+  - **QH7x's four clips** (side views of 60 and 84, S3.2, S4.5): sent to the human as the tuck end to end.
+    - Human interventions 66: the hands look right; her elbow should go out in the turn.
+  - **QH7y's view from in front of her, 50 degrees to her right:** sent with the side views. Her elbow is out early and crosses her body mid-turn and in the hold.
+    - Human interventions 67: turn her hand further.
+  - **Her forearm at 84's peak twist** (QH7y2 against QH7y3, side by side): the sleeve and cuff are clean, with no pinch.
+- **Not sent:** QH7yB's clips, and QH7yC's renders, which are held. The rig's bakes find her palm 9-10 mm into his (B up to 16.7):
+  - B: through the late turn and the held hold;
+  - C2: from the hold-on's turn to the 157.5 seat until the exit takes over.
+  - The hold agent's measure read 2 mm or less, so measure and play skin her palm differently once the rig steers her forearm to the paths' frames.
+  - Being fixed in the hold's round 21 before anything goes to the human.
+- **The stage's shape:**
+  - The tuck plays as the human set it: palm to palm into an inverted hold, his push from his step.
+  - The hold is kept at 48 by his arm reaching.
+  - The exit is a brief release, with his hand held until it.
+  - The roll that wasn't her forearm's, found by the rig, is now carried by her forearm wherever a path steers it. A hard rule for that failed, because the turn needs more roll than a forearm has.
+- **Slips (the agent's), each kept:**
+  - a crashed solve (a shadowed loop variable);
+  - two runs stopped by PID when a newer exit came;
+  - a render script with renders queued before my OK, stopped by PID.
+- **Open:**
+  - the palm press;
+  - the lift's ease-in (his wrist 5.5 cm at 1769);
+  - 84's switch from her turn to frames (her wrist 21 in B; gone in C2);
+  - lead0/follow0 at 48's release (her wrist up to 44 with the 10-frame ease; the fix is unrolling her hand in the parting);
+  - the class's twist and paths, after the human's choice of hand path.
