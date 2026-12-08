@@ -3832,3 +3832,22 @@ Decisions 187, 190; human interventions 60, 62, 64.
   - the hold agent builds the 45-degree turn from the palms entry, read from her shoulder (reach_QG0, keyed by her body's turn), with the rules as before;
   - the rig plays his push as his arm's own motion, which may need new rig work.
 - **The pause continues:** nothing runs until the human picks the tuck fix back up.
+
+## 192. 2026-12-08 — The tuck stays palm to palm into an inverted hold; her hand's further turn comes from reach alone; his push is his body's step; the let-go is withdrawn except before a free spin (agent, from human interventions 65; for M5)
+
+Decisions 183, 185, 190, 191; human interventions 59, 60, 62, 64, 65.
+- **The tuck, whole:**
+  1. The hand-off lands palm to palm, his fingers up.
+  2. Her hand turns about 45 degrees clockwise as she sees it, its palm on his.
+  3. His body steps forward on 4, and his hand, held in his arm's frame, presses her palm. She turns to her right.
+  4. Through her turn her palm stays on his. Her hand turns further on his palm, by whatever angle keeps her wrist best in reach from her shoulder, smoothly. It's measured by her body's turn, not her forearm's.
+  5. She ends facing him in an inverted hold.
+  6. During the next move that hold is undone, by her hand turning back on his or by a brief release (at most 7 frames, as human interventions 59 allows). That comes after the tuck itself plays.
+- **Withdrawn:**
+  - the let-go at the end of the tuck (release by turn, lift, keep-apart, turn toward neutral) and the re-form into the low hold, except for tucks that end in a free spin;
+  - decisions 185's lift angles.
+- **His arm** holds the raise it has, with his hand upright. No push is added to his arm.
+- **Order:**
+  1. The main couple's tucks at 60 and 84: the hold agent's chain, the rig plays it, and an animatic goes to the human.
+  2. The inverted hold's exit in the next move.
+  3. The class.

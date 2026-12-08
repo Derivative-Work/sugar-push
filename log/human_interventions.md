@@ -839,3 +839,17 @@ Append-only. Every human action: when, what, and why.
   - Her palm stays on his, his fingers up (human interventions 60).
   - Then his push on her palm gives the torque that turns her to her right (human interventions 62).
 - **Done by the agent:** decisions 191. Nothing built: the tuck fix stays paused until the human resumes it.
+
+## 65. 2026-12-08 — The hands don't part; her hand turns on into an inverted hold; his push is his step forward on 4
+
+- **Answering the three things decisions 191 left open.**
+- **Note** (verbatim): "Let's keep going.
+  * The hands do not part (unless exiting via a free spin). This typically results in an inverted hold, which can be exited by rotating or temporarily releasing during the next move.
+  * The follow's hand turns further as they return to face the lead -- no constraints should be necessary on this other than the ones that are already present as it should follow a natural-feeling path.
+  * The lead's push is from the step forward on 4. The work is in their leg, not their arm."
+- **Read as:**
+  - **Through the tuck the hands stay palm to palm.** They part only where the tuck exits into a free spin. Otherwise the tuck ends in an inverted hold, and that hold is undone during the next move, by turning back or by a brief release.
+  - **After the first 45 degrees, her hand keeps turning on his palm** as she comes round to face him, along whatever path feels natural. That means only the rules already in force: her wrist in reach from her shoulder, contact, never sandwiched or over, the fingertip rule, smoothness. No new rule.
+  - **His push is his body stepping forward on count 4.** His arm holds its frame and his hand goes with his body. There's no push in his arm.
+  - Work resumes on the tuck.
+- **Done by the agent:** decisions 192; the rig and hold agents restarted.
