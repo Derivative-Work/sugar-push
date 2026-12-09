@@ -922,3 +922,18 @@ Append-only. Every human action: when, what, and why.
 - **Asked:** take the safe path?
 - **Answer** (verbatim): "It's hard to visualize from this -- it sounds reasonable on the surface, but make a render for me to make a final call"
 - **Done by the agent:** the rig renders the re-animated tuck at 60 with D's hand on the safe path (QH8b: front view, side view, and a wide shot of her turn), and the forced-out arm's front view beside it (QH8bOut), for the human's call.
+
+## 72. 2026-12-09 — Her hand rotates gradually counterclockwise against his through her turn, into the inverted hold
+
+- **Shown before** (renders/m5/hold_stage3v/), the re-animated tuck at 60, half speed:
+  - QH8b, the safe arm: her elbow in across her face at 4.35-5.3;
+  - QH8bOut, her elbow forced out, with injury frames;
+  - a wide shot of the push-driven turn;
+  - a side view through the exit.
+- **Asked:** which arm, and how the push-driven turn reads.
+- **Answer** (verbatim): "Ah I see it now -- it looks like you're not including the ability for the follow's hand to rotate relative to the lead's during the move in the search space, which is how they end up in the inverted hold at the end. It should rotate gradually counterclockwise during the follow's turn"
+- **Read as:** her hand's angle on his palm turns gradually and continuously counterclockwise (as she sees it, human interventions 68) through her whole turn, from the entry to the inverted hold. That is how the hold comes about.
+  - The search had held her hand near -45 through the turn and then unwound it clockwise to about +150.
+  - Its contact table had no seats about his palm past -180, so the counterclockwise way round to the same hold (-210 is +150's orientation) wasn't open to it.
+  - Neither arm in these renders is taken. The wide shot's turn wasn't commented on.
+- **Done by the agent:** decisions 200.

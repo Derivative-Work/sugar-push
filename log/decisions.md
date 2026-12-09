@@ -3983,3 +3983,24 @@ Decisions 198; production log 175 (the rig's stage 3u).
   - the joint check (decisions 198) on both bodies.
 - **The hands are then re-fitted on the new rows:** D's chain (keyed by her turn), its rise, hold-on and lift by count, and the hand-off, turn and exit paths. Each passes the joint check, contact, and the whole-hand read per frame.
 - **Shown to the human** (front view and side views) at 60 before 84 is done the same way. The class tucks keep the keyed turn unless the human asks.
+
+## 200. 2026-12-09 — Her hand rotates gradually counterclockwise through her turn, from the entry to the inverted hold (agent, from human interventions 72; for M5)
+
+Decisions 195-199; human interventions 68, 72.
+- **Her hand's angle on his palm** (psi, + clockwise as she sees it) turns counterclockwise continuously through her turn: from D's entry (about -45 at count 3.75) to the inverted hold.
+  - The hold is about -210 (+150's orientation, the angle the joint check allows in the hold), or wherever the joint check settles, reached counterclockwise. No hold-then-unwind, no clockwise reversal.
+  - Its rate is spread over the turn: about 4-7 degrees a frame, shaped by the joint check, contact and her elbow.
+- **The search space is widened:**
+  - the contact table about his palm's middle (and the other pivots) extended counterclockwise past -180 to about -240;
+  - the slides kept;
+  - the seat-and-elbow search allowed every resting seat on the way, with a gradual, monotone counterclockwise prior in place of the one-way-from-a-held-entry path.
+- **Kept:**
+  - the joint check is a hard constraint (no injury frames);
+  - contact (never sandwiched or over, 3 mm or less);
+  - the whole-hand limits;
+  - her elbow out where the joint check allows (human interventions 66).
+- **The safe arm (QH8b) and forced-out arm (QH8bOut) are both set aside.** The new path is rendered front-on beside QH8b for the human.
+- **Unchanged and carried on beside it:**
+  - the hand-off (the joint check opens no palm seat before count 2.6; next try: the hands joined in the unhook to about 2.4, landing 2.6);
+  - the exit by rotating (next try: his hand keeps turning through the air);
+  - the re-animated dance (QH8a6).
