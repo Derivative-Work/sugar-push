@@ -1,0 +1,4 @@
+SW SW|M|0,1.5,-30,90 12.53 {'deepest': 0.8, 'touch': 0.64, 'gap': 0.0, 'sandwiched': False, 'index_on_back': 0.0} 35 s
+SW SW|M|0,1.5,0,90 11.2 {'deepest': 0.98, 'touch': 0.62, 'gap': 0.0, 'sandwiched': False, 'index_on_back': 0.0} 64 s
+SW SW|M|0,1.5,30,90 10.19 {'deepest': 0.62, 'touch': 0.26, 'gap': 0.0, 'sandwiched': False, 'index_on_back': 0.0} 87 s
+SW SW|M|0,3.5,-30,90 10.97 {'deepest': 0.55, 'touch': 0.75, 'gap': 0.0, 'sandwiched': False, 'index_on_back': 0.0} 115 s

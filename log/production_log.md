@@ -37104,3 +37104,351 @@ body at the end of her turn, or (a') his turn and the shapes together. D25 isn't
   answer was human interventions 73, "Her hand swivels on his", built in round 26 (production log 180).
 - **The slip (the agent's):** the first shape tables' logs were shared by several workers through a shell variable in the log name.
   The outputs are by tag and complete.
+
+## 180. 2026-12-09 — M3/M5: the hold's round 26: D26, her hand swivelling on his (about 15 degrees with her spin) and settling palm to palm into the inverted hold; injury-free and contact-clean at 60, but it reaches the hold turning clockwise, not counterclockwise; the machine ran out of memory once (built by a subagent, reviewed by the agent; human interventions 73; decisions 201)
+
+### Round 26: her hand swivels on his (human interventions 73, decisions 201) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m20/` and `m23/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`.
+Nothing was committed or deleted. Up to 8 workers while the other project's render was idle, 3 while it ran; one search at a time
+after the crash below.
+
+**The brief.** The human chose where the spin's twist goes: "Her hand swivels on his". Overhead, her hand turns around his upright
+fingers about the vertical as she spins. His fingers are the pin (palm forward, fingers up, human interventions 60); hers wrap or cup
+them. Then she settles palm to palm into the inverted hold. Options (a') and (c) are dropped.
+1. A swivel family for the contact table: her hand around his fingers' axis all the way round, with her finger shapes, her palm's
+   offset and tilt, and the transitions palm to swivel and back. His index never over her back, never sandwiched, 3 mm deep at most,
+   touching throughout.
+2. The joint check's free map on QH8a6 over 3.75-6.4 with both families. Then seatelbow23: palm to palm counterclockwise from -45, into
+   the swivel once the hands are overhead (about 4.0), swivelling with her spin, back to palm to palm into the inverted hold by about
+   6.2.
+3. If it's injury-free: build the count-keyed hand (her finger joints per key), contact-measure it (ok11), and export D26. Make a key
+   sheet of the swivel (from above and from her side, every 0.25 count).
+
+**palm20 swtable** (new mode).
+- The pin: the line from the middle of his four knuckles along his fingers (UP).
+- Her palm faces the pin from azimuth phi (clockwise from above; 0 = palm to palm from her side). Her hand is turned about its palm's
+  normal by psiw from fingers-up (+-90: fingers across, wrapping round), tilted tau about the across axis, her palm's middle h cm up his
+  fingers from his knuckles.
+- Seated by bisecting her palm's distance r from the pin (3-13 cm) to a deepest point of about 1 mm. Each entry stores the measure, r,
+  her hand in his hand bone's frame, her palm's middle and the pose.
+- Grid: phi 0..345 every 15; h 2 and 4 cm; tau -30 and 0 (+30 for curled); psiw +-90; shapes C (8/5/3), M (18/22/14), K (30/40/25);
+  5 bisection steps. 672 poses, 422 at rest.
+  - At least 6 rest at every 15 degrees all the way round, usually 15-25. Contact for the swivel is fine.
+  - A first, larger grid (h 1.5/3.5/5.5, tau -30/0/30, flatter too, 7 steps) ran at about 27 s a pose. It was stopped after a few
+    poses (logs in archive/m3_grip2_round21/m23/logs_sw26_first/).
+  - At 6 cm the hands still overlapped: the contact distance from the pin is about 7-9 cm (her palm's middle is a bone-line point
+    inside her hand), so r runs 3-13.
+- All seats: m23/seats26_sw.json (the 422) and m23/seats26_all.json (1207 with the palm and shape seats).
+
+**The joint check's free map** (QH8a6, her arm, his hand as played; m23/freemap26_sw.json). Free swivel angles, with her body's turn:
+
+| Count | Her body (deg) | Free swivel angles |
+|---|---|---|
+| 3.75-3.95 | 12-72 | -30..+45 |
+| 4.05-4.35 | 106-197 | -60..+45/60 |
+| 4.45-4.75 | 222-283 | 0..+105 (with the spin) |
+| 4.85-5.15 | 300-351 | 0..+60/90 |
+| 5.25-5.65 | 366-394 | -30..+90 |
+| 5.75-6.05 | 398-400 | -105..+60 |
+| 6.15-6.35 | 397-394 | -90..0 |
+
+- The back of his fingers (+105..+255) is never free: her wrist blocks it (ulnar or radial deviation, supination).
+- So a full swivel with her spin isn't injury-free on these bodies. The hand follows the spin about +100 by about 4.7, then comes back
+  past 0 to about -90 by 6.0-6.2: a back-and-forth swivel. Her arm overhead takes most of the spin at the shoulder.
+- The coordinator: run the search anyway; the human judges the back-and-forth from a render. Keep the reversal smooth.
+
+**seatelbow23 for the swivel.**
+- New: swwin/swov (the swivel family inside a window, the palm family outside, overlapping by swov), cphi with tb0 (a corridor about
+  her body's turn; 180 = none), rategeo (her hand's turn between frames as the angle between the two orientations, for any family).
+  Shape keys for swivel seats.
+- **A slip: the machine ran out of memory and rebooted at about 09:58**, losing every process.
+  - Two searches (SW1, SW2) ran at once. Each kept every injury-free state (up to 7,403 a frame), so the step between frames built
+    7,403 x 7,403 matrices, about 0.4 GB each with a dozen temporaries, twice over on a 38 GB machine.
+  - Nothing was lost on disk: the seat tables, seats26_all.json and freemap26_sw.json survived.
+  - The fix: a beam (beam=400: after each frame only the 400 cheapest states go on, so a step is 400 x states), one search at a time,
+    each run under /usr/bin/time -v with ulimit -v 12 GB, after checking free memory.
+
+**The searches after the restart** (one at a time; each under ulimit -v 12 GB and /usr/bin/time -v; both families; his hand -15/0/+15
+over 4.0-6.2, at most 15 a frame; curl at most 20 a frame; her hand's turn at most 22.5 degrees a frame as the angle between
+orientations; her palm's middle at most 3.3 cm a frame; the joint check hard; no one-way constraint):
+
+| Run | Beam | Peak memory | Time | Frames without a free elbow | Broken steps |
+|---|---|---|---|---|---|
+| SW1b | 400 | 0.96 GB | 6:00 | 0 | 1264 palm 7.2 cm; 1298 a 174-degree flip; 1303 a 95-degree turn |
+| SW1c (keepbad 300) | 2500 | 1.96 GB | 6:12 | 0 | 1296 (5.95): a 180-degree flip |
+
+- SW1c (2.75-6.9):
+  - palm to palm counterclockwise 0 to -37.5 by 3.5, held to 4.15, -52.5 and -67.5 at 4.25-4.3;
+  - the swivel from 4.35, phi 0 to +30 by 4.5, held to 4.9, +15 at 5.05-5.45, 0 at 5.5, -15 at 5.9;
+  - at 5.95 her hand flips from wrapping his fingers one way (psiw -90) to the other (+90): 180 degrees in one frame;
+  - back to palm to palm in the hold: -255 at 6.1, -232.5 at 6.2, -217.5 (curled, about her fingers' line) from 6.25.
+- The swivel's back-and-forth is only about +-30 degrees, not the free map's +-100: her elbow has room only inside that.
+- The flip: the table had no swivel seats with her fingers pointing down (psiw between -90 and -270) to pass through.
+
+**Fingers-down swivel seats** (swtable, tags _sw26fC and _sw26fK):
+- phi 300-30 every 15; psiw -112.5..-247.5 every 22.5; h 2 and 4; tau -30 and 0; shapes C and K; 5 bisection steps. 392 poses, 8
+  workers, about 20 minutes.
+- 196 at rest:
+  - C: -112.5 x11, -135 x5, -157.5 x2, -180 none, -202.5 x7, -225 x13, -247.5 x21. Her current shape can't pass -180: her fingers dig
+    into his.
+  - K (curled): 16-24 at every psiw.
+- m23/seats26_fd.json (the 196); m23/seats26_all2.json (1403).
+- The search also gets the palm family's whole circle over 5.6-6.25 (cpsiwin), so it can turn her hand back the other way (through
+  fingers up) if that's the injury-free way.
+
+**seatelbow23 made exact and memory-safe.** The beam can drop the states a later frame needs (beam = greedy). So the step between frames
+is now taken in chunks of 400 states of the later frame: memory is states x 400, and the search is exact with no beam (beam=0, the
+default). With save=/load= the enumerated states (the slow part, 10-13 minutes) are pickled in m23/cache/, so the search with other costs
+takes about 20 s. freeonly drops the injured states, to see which limits an injury-free path has to break. Peak memory 1.0-2.1 GB.
+Archived before: seatelbow23_before_beam.py, seatelbow23_before_chunked.py.
+
+| Run (all with the fingers-down seats) | What's different | Result |
+|---|---|---|
+| SW2d (beam 2500), SW2e (exact) | palm family from 5.7, whole circle 5.6-6.25 | continuous, but 10 frames without a free elbow (1296-1305, 5.95-6.4) and a 30.7 cm elbow step |
+| SW2f (exact, injury-free states only) | the same | one broken step: 98 degrees at 6.0 (palm to palm at -7.5, fingers up, to the swivel at +90) |
+| SW2g (exact), SW2gf (injury-free only) | palm family from 5.5, whole circle 4.9-6.25 | the same as SW2e and SW2f |
+| SW2gs (injury-free only, the turn's limit soft) | over 22.5 a frame costs 20 per square degree | every step within the limits but two: 84 degrees at 5.75 (palm to palm at +15 to the swivel at +90, phi 300) and 30 at 6.1 |
+
+**Why (reachability, m23/cache/se26_SW2g.pkl, limits as above and the elbow at most 9 cm a frame).**
+- Forward from the swivel at 5.45: her hand can reach every palm angle from -232.5 to +7.5 by 5.8-5.9, and the fingers-down swivel
+  seats. But the fingers-down and hold angles (-157.5 to -232.5) are free only with her elbow in (out -11 to -17 cm). Nothing is left
+  at 6.15, even with elbow steps of 30 cm.
+- Backward from the hold at 6.9: the hold (elbow out) is reachable only from the swivel's other side, fingers across the other way
+  (psiw +90, phi 255-345, elbow out 3-18), back to 5.7 and no further, and from the -247.5 fingers-down seats at 5.95-6.2.
+- The two sets never meet. The joints (m23/why26.py: every elbow on her circle, with joints.py's reasons):
+  - Elbow out, 5.75-6.05: the fingers-down and hold angles are past wrist extension, 76-141 against 70 (radial deviation 55-76 against
+    20 at 6.15). The swivel's own -90 side runs out of pronation: 82-136 against 80 by 5.95-6.15.
+  - Elbow in, 6.1-6.25: the same angles are past ulnar deviation, 32-56 against 30.
+  - So her elbow would have to swing from in to out (about 20 cm across her circle) between 6.1 and 6.15. Her hand meanwhile would
+    be on a different seat on his hand (her palm's middle about 10 cm away).
+
+**The last missing orientations: the swivel with her fingers between up and across** (swtable _sw26uC, _sw26uM; phi 300-15 every
+15; psiw +22.5, +45, +67.5; h 2 and 4; tau -30 and 0; shapes C and M; 5 bisection steps).
+- 144 poses, 85 at rest, 1-4 at every phi and psiw except M at phi 300/+22.5. m23/seats26_up.json; with the rest m23/seats26_all3.json
+  (1488).
+- m2_lectern started rendering at 10:53, so this ran on 3 workers.
+- **A slip:** at 11:05 I launched it on 8 workers without checking for m2_lectern. I stopped them by PID within a minute and relaunched
+  on 3. The stopped logs are in archive/m3_grip2_round21/m23/logs_sw26u_stopped/.
+
+**SW3** (one enumeration, 18 minutes, m23/cache/se26_SW3.pkl):
+- all 1488 seats;
+- the swivel allowed 3.7-6.9 (swwin 4.0:6.6, swov 0.3);
+- the palm family everywhere except 4.4-5.0 (new palmex), the whole circle over 4.9-6.6 (cpsiwin);
+- his hand -15/0/+15 over 4.0-6.6;
+- psiref with the hold at 6.5.
+
+Then searches from the cache (about 20 s each). The coordinator's two levers, separately:
+
+| Run | Seats | Swivel seats allowed to | Result |
+|---|---|---|---|
+| SW3a | all | 6.5 (the later hold) | injury-free, no broken step; palm to palm in the hold at 6.55 |
+| SW3b | without the fingers-between seats | 6.5 | 7 frames without a free elbow (1296-1302), a 31 cm elbow step |
+| SW3c | all | 6.25 | injury-free, no broken step; in the hold at 6.3 |
+
+- So the new seats close the gap and the later hold doesn't, on its own or needed.
+- The way through: her hand comes off the -90 side onto palm to palm, turns back clockwise through fingers-up to +7.5, onto the
+  swivel's other side at +22.5, then turns on about her palm's normal through +45, +67.5 and +90 (fingers across the other way) into
+  palm to palm at -255 and on to the hold. With her elbow out all the way, the hold side is reached without passing fingers-down.
+- SW3a and SW3c barely swivel: phi stays at -15 (her hand fixed on his fingers 15 degrees off palm to palm) from 4.4 to 6.0.
+
+**Making it swivel, and smooth** (new seatelbow23 costs):
+- phiref/wphi: a reference for the swivel angle;
+- wturn: his hand's turn changing;
+- wrate with rsoft 0: every degree of her hand's turn between frames costs.
+
+| Run | wphi | wturn | wrate | Swivel (phi) | His hand | Hand turn: max a frame, total | Out mean |
+|---|---|---|---|---|---|---|---|
+| SW3t0.2 | 0.05 | 0.2 | 0 | -30..+45, wobbles 45-30-45 at 4.85-4.95 | never turned | 22.5, 478 | 7.0 |
+| SW3x | 0.05 | 2 | 0.1 | -15..+45, wobbles 30-45-30 at 4.9-5.2 | never turned | 22.5, 446 | 6.8 |
+| SW3w0.1 (the first D26 build) | 0.05 | 0.2 | 0.1 | -15..+45, out and back once | -15 at 4.95-5.1 | 22.5, 419 | 7.3 |
+| SW3w0.5 | 0.05 | 0.2 | 0.5 | -15..+30 | -15 at 4.2-5.15 | 22.5, 392 | 7.8 |
+
+- The swivel reference was 0 at 4.4, +90 at 4.75, +45 at 5.1, 0 at 5.5, -30 at 5.9-6.3. +45 is as far as a continuous injury-free path
+  gets: wphi 0.2 or 1.0 with a +105 reference still stops at +45.
+- The first D26 build was SW3w0.1: the largest swivel without a wobble. The final D26 (below) swivels less.
+
+**The first build and measure** (SW3w0.1):
+- m23/handpath26_D26_60.json, then palm20 holdpath, out=palm_hs26: 94 keys, 42 seats. Each key matches its seat within 0.18 (degrees
+  plus mm).
+- Contact measure: swivelfix20 with reachrows=m23/reach_QH8a6_hold25.json turnkey=holddeg hold=999, 3 parts (m2_lectern rendering),
+  then mergeparts=3, out=swivel_mhs26. **FAIL**: 32 failing, 15 absolute, 27 over 3 mm, deepest 7.8 mm. Every key rests; the failures
+  are all between keys, where the rig slerps her hand from one seat to the next:
+  - 2.75-2.8 (0,0,1.5 to mid:-7.5): his middle and ring fingers across her index;
+  - 3.0 and 3.15-3.2: the -15/-22.5 changes;
+  - 3.45-3.5: his:-26.25 to his:-37.5, his index on her back, 7.8 mm;
+  - 5.2-5.3: the same pair on the way back;
+  - 5.4-5.5: into the +22.5 swivel side.
+  The swivel stretches and the hold were clean.
+- So the search needs to know which changes of seat are clean in between.
+  - New m23/pairscreen26.py: builds a path's hand, keeps one key per change of seat, and screens each change not seen before with
+    swivelfix20's screen at u = 0.2, 0.4, 0.5, 0.6, 0.8. The screen is the quick depth past 2.8 mm, parted over 8 mm, or sandwich.py.
+  - swivelfix20.py: screenu= (archived before: swivelfix20_before_round26_screenu.py).
+  - The results go into m23/pairscreen26.json (good and bad pairs), and seatelbow23 forbids the bad ones (badpairs=).
+  - Repeat until a path's changes are all clean, then the full measure.
+  - First screen: 9 of the path's 45 changes bad, the same places as the measure.
+
+**The screen loop** (searches from the SW3 cache, end= the exit turn's first seat 142.5,1.5,-3, so the hold meets the exit turn without
+a change):
+- About 30 rounds of search then screen. The bad list grew to about 100 pairs, the good to about 120.
+- It converged slowly while the search could reach for any untried change. Two fixes:
+  - **Aliases:** seats with the same pose (psi 0 about any pivot: 0,0,1.5 = his:0,0,1.5 = mid:0,0,1.5; 131 such groups) share their
+    results. Before that, the search kept "finding" the same bad change under another name.
+  - **What fails:** of the screened changes, a plain turn (psi only, same pivot and slide) failed 3 of 18. A pivot alone failed 0 of 5.
+    The swivel's phi, psiw and h changes failed 1 of 21. Slides failed 8 of 16; slide with pivot and turn, 33 of 53; shape changes
+    18 of 21. So seatelbow23 got wslide/wshape/wpiv: a cost per change of slide, finger shape or pivot (50/50/10).
+- With those it converged in 6 rounds.
+- The first clean path (SW3kbf) failed the full measure at just two samples: 3.7 and 4.9 mm at 6.73-6.74. That was a 3 cm slide in
+  one frame in the hold (142.5,1.5,0 to 142.5,1.5,-3), which the screen had passed (its quick measure reads shallower). Moved to the
+  bad list by hand; two more rounds gave SW3kdb, which goes through -1.5. Its build and measure are archived as _SW3kbf.
+
+**D26, the final path (SW3kdb).** The same SW3 cache and costs as SW3w0.1, with swend 6.25, end 142.5,1.5,-3, the bad-pairs list and
+wslide/wshape/wpiv 50/50/10 (m23/seatelbow23_QH8a6_60_SW3kdb.json). Injury-free at every frame (2.75-6.9), no broken step, the
+elbow's step at most 8.99 cm, her hand's turn at most 22.5 degrees a frame (357 in all), out 5.8 cm on average.
+
+Her hand by count (palm seats psi,right,up with psi clockwise as she sees it and read past 100 as psi - 360; swivel seats
+SW|shape|phi,h,tau,psiw with phi clockwise from above, 0 = palm to palm from her side):
+
+| Count | Her hand |
+|---|---|
+| 2.75-2.85 | palm to palm, 0 |
+| 2.9-4.15 | -15 (counterclockwise), held |
+| 4.2-4.3 | back clockwise: 0, +7.5, +15 |
+| 4.35 | onto the swivel, phi -15, fingers +22.5 off up, 2 cm up his fingers |
+| 4.4 | phi 0 |
+| 4.45-4.5 | phi +15 (with her spin), sliding to 4 cm up |
+| 4.55-4.85 | phi 0 |
+| 4.9-4.95 | phi -15, back to 2 cm |
+| 5.0-5.1 | palm to palm: +15, +7.5, 0 |
+| 5.15-5.35 | -7.5 |
+| 5.4-5.5 | 0, +7.5, +15 |
+| 5.55-5.75 | the swivel again, phi -15, fingers +22.5 |
+| 5.8 | fingers +45 |
+| 5.85 | phi -30 |
+| 5.9-5.95 | fingers +67.5 |
+| 6.0 | fingers +90 (across his) |
+| 6.05 | phi -15 |
+| 6.1-6.2 | palm to palm at -255, -247.5, -240 |
+| 6.25-6.35 | -232.5, -225 (curl relaxed, slide 0) |
+| 6.4-6.7 | -217.5, the hold's angle |
+| 6.75-6.9 | the hold settles: -217.5 sliding up 1.5 and 3 cm, meeting the exit turn at 6.9 with no change of seat |
+
+- The swivel: phi -15 -> 0 -> +15 -> 0 -> -15 over 4.35-4.95, and -15/-30 over 5.55-6.05 while her fingers turn round to across.
+  About +-15 degrees with her spin, out and back once, no wobble.
+- His hand: +15 about his forearm from 4.4 to 6.55, 0 otherwise (m23/histurn26_D26_60_path.json, 103 rows).
+- Her elbow, out from his hand's line (cm; negative = in):
+
+  | Counts | Out |
+  |---|---|
+  | 2.75-3.75 | 15-17 |
+  | 3.95-4.15 | 10 to 5 |
+  | 4.35 | -2 |
+  | 4.4-5.15 | -10 to -16 (in, through the first swivel) |
+  | 5.2-5.35 | swinging in to out, at most 9 cm a frame |
+  | 5.35-5.55 | 15-18 |
+  | 5.75-6.2 | 8-10 |
+  | 6.25-6.55 | 7 to 3 |
+  | 6.75-6.9 | about 0.5 |
+
+**Built and measured.**
+- m23/handpath26_D26_60.json (95 entries), then palm20 holdpath with seats26_all3.json, out=palm_hs26: 94 keys, 27 seats, her finger
+  joints per key (m20/palm_hs26/lead2__follow3__main__holdon.json).
+- Contact measure (swivelfix20, reachrows=m23/reach_QH8a6_hold25.json turnkey=holddeg hold=999, 3 parts because m2_lectern was
+  rendering, then mergeparts=3, out=swivel_mhs26): **ok11.** 189 poses, 471 samples, 0 failing, 0 absolute failures, 0 over 3 mm,
+  deepest 2.67 mm, largest gap 3.57 mm, never parted. Log m23/logs/sf26_hs26c_merge.log.
+- The joint check:
+  - the search: no frame without a free elbow;
+  - se2eo24 (m20/arm_paths/elbowout21_lead2__follow3_60_D26_se.json, his hand turned as the search turns it): injury frames none, out
+    -16.1 to 18.5 cm, past the palms 0, matched to the search's elbows within 0.01 mm;
+  - handjoint23 (m23/logs/hj26_D26.log): 85 frames, 0 without a free elbow.
+
+**D26 for the rig.**
+- Her hand: m20/palm_hs26/lead2__follow3__main__holdon.json (94 keys, the finger joints per key).
+- Her elbow and forearm: "D26" in m20/arm_paths/elbow_paths21b.json: 84 turn rows (1232-1315), 0 injury rows, 44 with his hand
+  turned, with the forearm fields (forearm_in_his_hand_3x3, twist_rig_deg, forearm_roll_step_deg); 31 exit rows from exit_e60d.
+- His hand's turn: m23/exitexport23_QH8a6_60_D26.json (103 rows) and m23/histurn26_D26_60_path.json.
+- The key sheet, counts 4.0-6.5 every 0.25, from above and from her side:
+  renders/m5/grip2/round26/d26_swivel_keys_lead2__follow3_60.jpg. Its footer still carries palm20's default line about the rise
+  (count_u); the title and subtitle are this round's.
+
+**For the human.**
+- The swivel is small: about +-15 degrees with her spin, out and back once. The bigger back-and-forth (to +45, SW3w0.1) is joint-free,
+  but its changes between palm to palm and the swivel around -75..-90 aren't contact-clean in between. Going bigger would need the
+  swivel's +22.5 side tabled at phi 30-105 (about 40 minutes) and another screen loop.
+- Her hand reaches the hold by turning on clockwise (from +15 through fingers across, +90, to -217.5 = +142.5), the opposite way from
+  decisions 200. Counterclockwise through fingers-down is blocked by her joints at 5.75-6.25 (above).
+- It starts counterclockwise only to -15 (not -45) and comes back to +15 before the swivel: the contact-clean changes and the costs
+  per change kept it there.
+- The hold is reached at 6.4, settles at 6.75-6.8 and meets the exit turn at 6.9. The coordinator's later hold (6.1-6.4 on a free
+  side, then the hold by 6.5) wasn't needed: with the fingers-between seats the elbow swings in to out at 5.15-5.35, a count before
+  the hold, at most 9 cm a frame.
+
+**Slips (round 26).**
+- The machine ran out of memory and rebooted at about 09:58: two unpruned searches at once (above). Fixed: one search at a time, the
+  exact chunked search, ulimit -v 12 GB and /usr/bin/time -v, free memory checked first. Peak memory since, 1.0-2.1 GB.
+- At 11:05 I launched the fingers-between tables on 8 workers while m2_lectern was rendering. Stopped by PID within a minute,
+  relaunched on 3 (logs in archive/m3_grip2_round21/m23/logs_sw26u_stopped/).
+- A shell quoting slip: "${@:2}" inside a bash -c string split the arguments, so the SW3b and SW3d runs lost their tag and wrote an
+  untagged m23/seatelbow23_QH8a6_60.json. Archived as archive/m3_grip2_round21/m23/seatelbow23_QH8a6_60_untagged_SW3d_quoting_slip.json
+  (no file had that name before); SW3b rerun with its tag.
+- A line-edit slip in seatelbow23: a substring replacement put the palmex assignment inside a comment, then inside a loop. It touched
+  only the enumeration; the cached runs read it after the fix (lines 33-35 rewritten). No result changed.
+- The first clean screen (SW3kbf) failed the full measure at 6.73-6.74 (above): the screen's quick measure reads shallower than the
+  full one on a slide. Its files are archived with _SW3kbf.
+
+**Process (round 26).**
+- Changed (archived before in archive/m3_grip2_round21/m20/):
+  - palm20.py: the swtable mode, swivel seats in holdpath (palm20_before_round26_swivel.py);
+  - m23/seatelbow23.py: swwin/swov, cphi, rategeo, the exact chunked search, beam, save/load caches (several merged), freeonly, swend,
+    drop, palmfrom, palmex, cpsiwin, phiref/wphi, wturn, badpairs, wslide/wshape/wpiv (seatelbow23_before_round26.py,
+    _before_beam.py, _before_chunked.py);
+  - m23/se2eo24.py: seats=, his hand turned as the search turns it, rows with his turn (archive/m3_grip2_round21/m23/
+    se2eo24_before_round26.py);
+  - m20/swivelfix20.py: screenu= (swivelfix20_before_round26_screenu.py).
+- New: m23/pairscreen26.py (before the aliases: archive/m3_grip2_round21/m23/pairscreen26_before_alias.py), m23/why26.py.
+- Tables (m20/table, lead2__follow3__swivel_*): _sw26C, _sw26M, _sw26K, _sw26Kt (the swivel all round), _sw26fC, _sw26fK
+  (fingers down), _sw26uC, _sw26uM (fingers between up and across). Free map: m23/freemap26_sw.json.
+- Seats: m23/seats26_sw.json, seats26_all.json, seats26_fd.json, seats26_all2.json, seats26_up.json, seats26_all3.json.
+- Caches: m23/cache/se26_SW2d.pkl, se26_SW2g.pkl, se26_SW3.pkl (the SW3 enumeration takes 18 minutes to rebuild).
+- Screen results: m23/pairscreen26.json (136 good, 106 bad), m23/badpairs26.json (198 with aliases).
+- Archived rejects (archive/m3_grip2_round21/): the first build and measure (m20/palm_hs26_SW3w0.1_contact_fail/,
+  m20/swivel_mhs26_SW3w0.1_fail/, m23/handpath26_D26_60_SW3w0.1.json, m23/histurn26_D26_60_path_SW3w0.1.json); SW3kbf's
+  (m20/palm_hs26_SW3kbf_measure_2fail/, m20/swivel_mhs26_SW3kbf_2fail/, m23/handpath26_D26_60_SW3kbf.json,
+  m23/histurn26_D26_60_path_SW3kbf.json, m23/exitexport23_QH8a6_60_D26_SW3kbf.json,
+  m20/elbowout21_lead2__follow3_60_D26_se_SW3kbf.json, m20/elbow_paths21b_with_D26_SW3kbf.json); the export file before D26
+  (m20/elbow_paths21b_before_D26.json, _before_D26b.json); the screen file before the hand-moved pair
+  (m23/pairscreen26_before_fullmeasure_fix.json).
+- Logs: m23/logs/se26_*, sw26f_*, sw26u_*, ps26_*, iter26_*, sf26_hs26*, sheet26.log.
+- Workers: one search at a time; tables on up to 8 workers, 3 while m2_lectern rendered; measures on at most 6 (3 while m2_lectern
+  rendered).
+- Nothing deleted, nothing committed. The rig's files and r42 only read.
+
+#### Lead agent's review
+
+- **Re-checked by me** (my own runs):
+  - `sandwich.py` and `contact.py` on all 566 measured poses of `m20/swivel_mhs26/` (`scratch/m5_review/r21/one.sh`; summary by the
+    new `scratch/m5_review/r21/sum26.py`, which reads count-keyed chains): 566 of 566, **0 failing**, deepest 2.67 mm, largest gap
+    3.48 mm, way out at least 23.4 mm, no stand-off over 6 mm.
+  - Her whole hand against his, per rig frame (`scratch/m5_review/r21/handframe26.py`, new): at most 18.2 degrees and 2.78 cm a frame
+    (1293-1299, her fingers turning to across his), no step over 25 degrees.
+- **By eye:** the key sheet. Through 4.0-5.5 her hand stays near palm to palm, up on his fingers at the swivel, and the swivel barely
+  shows. At 5.75-6.0 her fingers turn round to across his. From 6.25 her hand lies under his fingers in the hold.
+- **Calls (mine):**
+  - the back-and-forth swivel run anyway, for the human to judge from a render;
+  - a later hold suggested as a second lever; it wasn't needed;
+  - D26 taken to the rig for the render (QH8c, stage 3w) rather than another 40-minute table for a bigger swivel. The human judges
+    first.
+- **Against the human's direction, so to the human with the render:**
+  - Her hand reaches the inverted hold turning **clockwise** (as she sees it, through fingers across his), not counterclockwise
+    (human interventions 72, decisions 200). The counterclockwise way, through fingers down, is past her wrist's injury line at
+    5.75-6.25 on these bodies, with her elbow either side.
+  - The swivel is about +-15 degrees, not a swivel that follows her spin (human interventions 73).
+  - Counterclockwise at the entry only to -15, not -45.
+  - Her elbow is still in at 4.35-5.3 (human interventions 66, 71).
+- **Not yet re-checked:** the joint check and contact on the rig's bake (QH8c), next.
+- **The slips (the agent's), each kept:**
+  - the out-of-memory reboot at about 09:58 (two unpruned searches at once). My brief allowed up to 8 workers but said nothing about
+    memory; memory is now budgeted (one big search at a time, `ulimit -v` about 12 GB, free memory checked first);
+  - 8 workers launched at 11:05 beside the other project's render, stopped within a minute;
+  - the quoting slip and the line-edit slip;
+  - SW3kbf passing the quick screen but failing the full measure.
