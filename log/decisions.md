@@ -3960,3 +3960,26 @@ Decisions 192-197; human interventions 65, 69.
 - **First:** a diagnostic of the dance as it is, at 60: his step and push, her hand, her shoulders' and hips' yaw, and her centre's path, on one timeline. Then the model's version beside it, as a still and a timeline for the human, before anything is re-animated.
 
 **3. The hand path** (D or C2) is re-fitted to the new turn. D is the working basis meanwhile, because it best keeps her elbow out (human interventions 66, 68). The human chooses when the turn is right.
+
+## 199. 2026-12-08 — Her tuck turn from his push, as modelled: the main couple at 60, then 84 (agent, from human interventions 70; for M5)
+
+Decisions 198; production log 175 (the rig's stage 3u).
+- **Her turn in `pat_TUCK`, for the main couple only (by b0):** made by the stage 3u model in place of the time-keyed trapezoid.
+  - The torque is his step's forward velocity through his held frame, at her hand's lever from her left pivot ball.
+  - Rate: w' = k·tau − 0.4·w − friction, with the anchor's brake from 5.5.
+  - Fitted so she turns the dance's 390 degrees and rests at about 5.85: gain and friction 22,207 and 70 at 60; 48,630 and 60 at 84.
+  - Her hips follow her shoulders 0.12 count behind, and her chest's unwind is timed into the push.
+- **Her footwork:**
+  - 3: R steps in to the pivot place.
+  - 4: the L ball plants under where the hands will be, her centre over it, and she spins on it to about 5.0.
+  - 5: R is a step back into the anchor's place, not a second pivot.
+  - &5 L, 6 R: the anchor in place.
+  - Her travel is held from 4 to 5, and the foot solver's pivot is checked so her planted ball spins in place.
+- **Checks on the re-animated dance before any hands:**
+  - her centre over her ball through the spin (within about 3 cm);
+  - the ball planted with no slide;
+  - her hips and shoulders lag in order;
+  - her turn starting with his step;
+  - the joint check (decisions 198) on both bodies.
+- **The hands are then re-fitted on the new rows:** D's chain (keyed by her turn), its rise, hold-on and lift by count, and the hand-off, turn and exit paths. Each passes the joint check, contact, and the whole-hand read per frame.
+- **Shown to the human** (front view and side views) at 60 before 84 is done the same way. The class tucks keep the keyed turn unless the human asks.

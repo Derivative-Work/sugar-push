@@ -906,3 +906,12 @@ Append-only. Every human action: when, what, and why.
      - she pivots on her own axis under the joined hands.
   3. The choice between D and C2 waits until her body's turn is right, since the hand paths depend on it.
 - **Done by the agent:** decisions 198.
+
+## 70. 2026-12-08 — Go: re-animate her tuck turn driven by his push, 60 then 84
+
+- **Shown before:** the rig's stage 3u model at 60, two plots (renders/m5/hold_stage3u/model_QH7yD5_60_timeline.png, model_QH7yD5_60_topdown.png).
+  - Her turn as the dance has it: keyed by time, peaking after his step, stopping abruptly, drifting 50 cm with a change of pivot foot.
+  - Her turn driven by his push: it starts with his step's push, peaks with it, carries on momentum to rest at 5.85, and she pivots on her left ball under the joined hands, then steps back into the anchor.
+- **Asked:** go ahead with re-animating the main couple this way (about 5-7 hours of machine time at 60, then 3-4 at 84, then the hands re-fitted with the joint checks)?
+- **Answer:** "Go: 60 then 84 (Recommended)".
+- **Done by the agent:** decisions 199. The rig re-animates the main couple's tuck turn at 60, then 84; the hold agent re-fits the hands with the joint checks.
