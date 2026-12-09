@@ -915,3 +915,10 @@ Append-only. Every human action: when, what, and why.
 - **Asked:** go ahead with re-animating the main couple this way (about 5-7 hours of machine time at 60, then 3-4 at 84, then the hands re-fitted with the joint checks)?
 - **Answer:** "Go: 60 then 84 (Recommended)".
 - **Done by the agent:** decisions 199. The rig re-animates the main couple's tuck turn at 60, then 84; the hold agent re-fits the hands with the joint checks.
+
+## 71. 2026-12-09 — The elbow-in trade-off: make a render for the final call
+
+- **Shown before:** renders/m5/grip2/round24/elbow_conflict_QH8a6.png. Her right arm from in front, in the re-animated tuck at 60 (QH8a6), at counts 4.5, 4.75 and 5.0: the safe path (no injury, elbow 5-12 cm in through 4.35-5.3) beside the elbow forced out (her forearm 111-176 deg, wrist deviation 55-70 deg; injury).
+- **Asked:** take the safe path?
+- **Answer** (verbatim): "It's hard to visualize from this -- it sounds reasonable on the surface, but make a render for me to make a final call"
+- **Done by the agent:** the rig renders the re-animated tuck at 60 with D's hand on the safe path (QH8b: front view, side view, and a wide shot of her turn), and the forced-out arm's front view beside it (QH8bOut), for the human's call.
