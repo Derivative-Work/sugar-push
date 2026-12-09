@@ -2,8 +2,13 @@
 log 132, 133 and 135). Any npz with A (his hand's vertices), B (hers), AF and BF (faces, quads or triangles), kL and kF (the two dancers' 66 joints:
 24..44 left hand, 45..65 right hand), world metres, z up; or a solved span as scripts/m5/skin_bake.py baked it.
   .venv/bin/python scripts/m5/contact.py <mesh.npz ...> [--his Left --hers Right] [--cams cams.json] [--json out.json] [--no-slip]
-  .venv/bin/python scripts/m5/contact.py --bake scratch/m5_through/bake/<span> [--every 4] [--json out.json]
+  .venv/bin/python scripts/m5/contact.py --bake scratch/m5_through/bake/<span> [--every 4] [--json out.json] [--arm-skin]
       every joined lead-follow hand pair (skins within 4 mm) at every `every`-th baked time; no camera, no slip search
+      --arm-skin (opt-in, bakes only; stage 3s of round 42): each hand's skin is measured against the other dancer's hand AND forearm skin
+      (the vertices whose dominant bone is a hand bone or that side's forearm, cut at the elbow) instead of the hand-only skin cut at the
+      wrist. Near his cut wrist the hand-only measure leaves the cut ring's triangles out of the nearest-surface search but counts the capped
+      cut as inside, so a point a fraction of a mm under the heel of his palm reads as deep as the ring is wide (9 to 17 mm). The contact
+      areas and depths then count his wrist and forearm skin too; everything else (parts, sandwich, fingertips, grabs) is as before.
 The see-through gap leaves out the V under his upright thumb (decisions 153): it is measured with his thumb taken out of the picture, and
 also reported with it. "no sandwich" is scripts/m5/sandwich.py's (decisions 154), with its index-never-over and way-out tests.
 cams.json: {name: {"M": 4x4, "lens": mm, "sw": mm}} for the see-through test (or "cams" inside the npz is not needed).
@@ -150,12 +155,29 @@ def slip(A, TA, B, TB, up, line, free_mm=2.0, step=0.0025):
     return {"out": False, "searched": len(done)}
 
 
-def measure(z, his="Left", hers="Right", cams=None, do_slip=True):
+class ArmSkin:
+    """(--arm-skin) one dancer's hand and forearm skin (side) in a bake: the vertices whose dominant bone is a hand bone or the forearm, cut at the elbow"""
+    def __init__(self, bake, who, side):
+        d = np.load(Path(bake) / f"mesh_{who}.npz"); meta = json.loads((Path(bake) / "meta.json").read_text()); nb = meta["mesh"][who][0][2]
+        bones = [b.split(":")[-1] for b in d["bones"]]
+        V, I, X = d["V"][:nb].astype(float), d["I"][:nb].astype(int), d["X"][:nb].astype(float); X = X / np.maximum(X.sum(1, keepdims=True), 1e-12)
+        T = d["T"][d["K"] == 0]; T = T[(T < nb).all(1)]
+        dom = np.array([bones[I[v][X[v].argmax()]] if X[v].max() > 0 else "" for v in range(nb)]); arm = np.array([s_.startswith(f"{side}Hand") or s_ == f"{side}ForeArm" for s_ in dom])
+        Ta = T[arm[T].all(1)]; idx = np.unique(Ta); rm = -np.ones(nb, int); rm[idx] = np.arange(len(idx))
+        self.T = rm[Ta].astype(np.int64); self.V4 = np.c_[V[idx], np.ones(len(idx))]; self.I, self.X = I[idx], X[idx]; self.K = np.load(Path(bake) / "poses.npz")[f"K_{who}"]
+
+    def at(self, i):
+        K = self.K[i].astype(float); A = (np.where((self.I >= 0)[..., None, None], K[np.maximum(self.I, 0)], 0) * self.X[..., None, None]).sum(1)
+        return np.einsum("nij,nj->ni", A, self.V4)[:, :3], self.T
+
+
+def measure(z, his="Left", hers="Right", cams=None, do_slip=True, arm=None):
     A, B, TA, TB = np.asarray(z["A"], float), np.asarray(z["B"], float), geo.tri(z["AF"]), geo.tri(z["BF"]); hl, hf = hand21(z["kL"], his), hand21(z["kF"], hers)
     out = {}; R = {}
     yl, nl, tl = palm_axes(hl, his); yf, nf, tf = palm_axes(hf, hers); vl, vf = volar(hl, nl), volar(hf, nf); SL, SF = segs(hl), segs(hf)
     # ---- the two skins
     for key, (V, T, h, v), (Vo, To, ho) in (("hers", (B, TB, hf, vf), (A, TA, hl)), ("his", (A, TA, hl, vl), (B, TB, hf))):
+        if arm is not None: Vo, To = arm["his"] if key == "hers" else arm["hers"]      # (--arm-skin: against the other's hand and forearm skin)
         ti, bc, ar = geo.sample(V, T, 0.0015); bd = geo.boundary(T, len(V)); keep = ~bd[T[ti]].any(1); ti, bc, ar = ti[keep], bc[keep], ar[keep]
         Q = geo.at(V, T, ti, bc); d, j, b = geo.signed(Q, Vo, To); pt = parts(Q, h); C = geo.at(Vo, To, j, b); po = parts(C, ho)
         N = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12); N = N[ti]
@@ -235,11 +257,12 @@ def measure(z, his="Left", hers="Right", cams=None, do_slip=True):
     if cams: p["see-through"] = all(v["largest_gap_cm"] <= PASS["gap_cm"] for v in out["see_through"].values())
     if do_slip: p["slip"] = bool(out["slip"]["out"])
     out["pass"] = {k: bool(v) for k, v in p.items()}
+    if arm is not None: out["depth_against"] = "hand and forearm skin"
     return out
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("npz", nargs="*"); ap.add_argument("--bake"); ap.add_argument("--every", type=int, default=4); ap.add_argument("--his", default="Left"); ap.add_argument("--hers", default="Right"); ap.add_argument("--cams"); ap.add_argument("--json"); ap.add_argument("--no-slip", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("npz", nargs="*"); ap.add_argument("--bake"); ap.add_argument("--every", type=int, default=4); ap.add_argument("--his", default="Left"); ap.add_argument("--hers", default="Right"); ap.add_argument("--cams"); ap.add_argument("--json"); ap.add_argument("--no-slip", action="store_true"); ap.add_argument("--arm-skin", action="store_true")
     a = ap.parse_args(); cams = json.loads(Path(a.cams).read_text()) if a.cams else None; res = {}
     for f in a.npz:
         with np.load(f) as z_: z = {k: z_[k] for k in z_.files}
@@ -247,7 +270,13 @@ if __name__ == "__main__":
         if "cam_M" in z: own = {"its camera": {"M": z["cam_M"].tolist(), "lens": float(z["cam_lens"]), "sw": float(z["cam_sw"])}}
         res[f] = measure(z, a.his, a.hers, cams or own, not a.no_slip); print(f, json.dumps(res[f], indent=None), flush=True)
     if a.bake:
+        AS = {}
         for i, t, l, ls, fo, fs, VA, TA, kA, VB, TB, kB in geo.joined(a.bake, a.every):
-            m = measure({"A": VA, "B": VB, "AF": TA, "BF": TB, "kL": kA, "kF": kB}, ls, fs, None, False); k = f"{t:.2f} {l}:{ls}/{fo}:{fs}"; res[k] = m
+            arm = None
+            if a.arm_skin:
+                for w_, s_ in ((l, ls), (fo, fs)):
+                    if (w_, s_) not in AS: AS[(w_, s_)] = ArmSkin(a.bake, w_, s_)
+                arm = {"his": AS[(l, ls)].at(i), "hers": AS[(fo, fs)].at(i)}
+            m = measure({"A": VA, "B": VB, "AF": TA, "BF": TB, "kL": kA, "kF": kB}, ls, fs, None, False, arm); k = f"{t:.2f} {l}:{ls}/{fo}:{fs}"; res[k] = m
             print(k, "within 1 mm", m["hers"]["area_1mm_cm2"], "deepest", m["hers"]["deepest_mm"], "FAILS", [x for x, v in m["pass"].items() if not v], flush=True)
     if a.json: Path(a.json).write_text(json.dumps(res, indent=1, default=float))

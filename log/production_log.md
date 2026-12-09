@@ -35725,3 +35725,63 @@ limit relaxed to 32/4.2 for the air frames only; the human to be told and offere
   - duplicate read-only waiters;
   - `risereach20` overwrote the `__rise__reach48` reads with QH7's;
   - killed partial folders moved by name to the archive.
+
+## 172. 2026-12-08 — M3/M5: the rig's stage 3s, continued: the palm "press" was contact.py's cut wrist; contact.py gains an opt-in hand-and-forearm measure; B2 and C2 play clean and go to the human (built by a subagent, reviewed by the agent; human interventions 68; decisions 196, 197)
+
+### Round 42, stage 3s, continued (draft log section, appended to stage 3s's draft after production log 170)
+
+**The press re-read (after QH7yC):**
+- B's and C2's 9 to 17 mm "press" is contact.py's measure, not a press.
+- Her deepest point lies on the heel of his palm, pinky side: 2.4 to 2.7 cm from his wrist joint, 3.1 to 3.4 cm to the pinky side; his skin there is 99% LeftHand.
+- That point is at the cut edge of contact.py's hand-only mesh (the vertices dominated by a hand bone): 0.4 mm from it at 1294 and 1773, 7 to 8 mm at the other frames.
+- The measure leaves the cut ring's triangles out of the nearest-surface search but counts the capped cut as inside. A point 0.04 to 0.2 mm under his skin there reads 9 to 17 mm deep.
+- **Against his hand and forearm skin together** (cut at the elbow; `diag_press3s.py`, every frame of the pressing spans, `out/press_sweep_QH7yBC.txt`):
+  - her deepest is at most 1.47 and 1.52 mm in QH7yB and 1.98 in QH7yC;
+  - none over 2 mm;
+  - every frame contact.py read over 3 mm had its deepest point within 10 mm of his cut wrist.
+- His wrist there is bent back about 49 deg (his_wrist -55, 19 at 1294; -56, 16 at 1773). The lift's ease-in bends him back about 32 deg in 8 frames.
+- Both frames' skins in his hand bone's frame: `out/press_QH7yB_1294.npz` and `out/press_QH7yB_1773.npz`.
+- Whether `scripts/m5/contact.py` should measure against his hand-and-forearm skin near his cut wrist is the coordinator's call.
+
+**QH7yB2 and QH7yC2:**
+- **The set-up:** QH7yB and QH7yC with the hold agent's re-exported B and C2 paths (rows by frame on the rig's frames; frozen as `cfg/elbow_paths21b_QH7y2BC.json`), played by frame throughout with no switch at the turn's peak, and the lift eased in over 5.4 to 5.9 (`cfg/lift21_his_hand_5459.json`).
+- **Contact, by contact.py `--arm-skin`:**
+  - Through the turn's end and the held hold, at most 1.47 mm (60) and 1.52 (84) in both.
+  - Over 2 mm only at the hand-off's raise (up to 2.68 at 1220), 1342 (2.06), 1836 (2.19) and, in C2, 1255 (2.86). These read the same with or without the flag.
+  - No sandwich. Index over only at 1678, as always.
+- **Her wrist** past the palms' limits only at 60's release (up to 10) and 84's hand-off (up to 11). The peak-switch frames of QH7yB are gone.
+- **His wrist joint's snap at 1769 is gone:** second difference at most 1.3 cm.
+- **His wrist** bends back about 30 deg over 4 frames as the lift comes in (-26 to -54 over 1290 to 1294; -21 to -53 over 1768 to 1772), 7 to 8 deg a frame.
+- **Elbow out/in mean:** -0.21 and -0.23 (B2), -0.13 and -0.14 (C2).
+- **Roll:** only at the hand-off's raise and the next hold.
+- **Clips**, checked by eye: `renders/m5/hold_stage3q/animatic_QH7yB2/` and `animatic_QH7yC2/` (front right 50 deg for 60, 1240 to 1320; side views of 60, 1237 to 1360, and 84, 1715 to 1840).
+- QH7yC's first renders were stopped when these paths came. Their frames are kept as `renders/m5/hold_stage3p/old_*QH7yC*_frames_stopped`.
+
+**contact.py `--arm-skin`** (opt-in, bakes only; the old file kept as `scratch/m3_dance/r42/old_contact_pre_armskin_3s.py`; the default unchanged):
+- Each hand's skin is measured against the other dancer's hand and forearm skin (dominant bone a hand bone or that side's forearm, cut at the elbow) instead of the hand-only skin cut at the wrist.
+- **On bkW_QH7yB, bkW_QH7yC and bkW_QH7x, every frame** (`out/armcmp3s.txt`, read by `armread3s.py`):
+  - **QH7x** (a known-clean hold): identical. No frame differs by more than 0.5 mm, and the areas are the same.
+  - **QH7yB:** the 9 to 17 mm frames (1272 to 1320, 1751 to 1799) read at most 1.47 and 1.52. Her area within 1 mm rises from 0.39 to 1.62 cm2 to 1.05 to 2.47 there, as her palm against his wrist's skin now counts.
+  - **QH7yC:** the 9 to 10 mm frames read at most 1.47 and 1.52.
+  - Everywhere else, every piece reads the same.
+
+
+#### Lead agent's review
+
+- **Reproduced the cut-wrist artifact myself:** `diag_press3s.py` on `bkW_QH7yB` at 1278, 1280, 1281 and 1294.
+  - contact.py reads 9.3-16.7 mm.
+  - The nearest triangle of his hand mesh, cut ring included, is 0.04-0.14 mm away.
+  - Against his hand and forearm skin, her deepest is 0.26-1.44 mm.
+- **Read the `--arm-skin` change** in `scripts/m5/contact.py`: an opt-in `ArmSkin` measure against the other dancer's hand and forearm skin, cut at the elbow. The default is unchanged, and the old file is kept.
+  - On a known-clean bake (QH7x) it reads the same on every frame.
+  - **Taken:** from QH7yB2 on, a bake's depth of record is `--arm-skin`'s. The chains' pose measures keep the default, since their meshes are hands only.
+- **By eye:**
+  - QH7yB2's and QH7yC2's front views, frame by frame side by side;
+  - the side views' frames at the hold and exit.
+  - Sent to the human, who answered with human interventions 68.
+- **Open:**
+  - his wrist bends back about 30 degrees in 4 frames as the lift comes in (7-8 degrees a frame);
+  - his elbow steps 3.2 cm at 1287;
+  - C2's own wrist and elbow steps of 3.0-3.9 cm;
+  - 60's release wrist (up to 10) and 84's hand-off wrist (up to 11).
+- **Slips (the agent's):** QH7yC's first renders were stopped by PID when the new paths came, with their frames kept; a diagnostic loop was run with the wrong arguments; a `tail -2` was refused.
