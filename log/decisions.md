@@ -4034,3 +4034,36 @@ Decisions 198-200; human interventions 60, 61, 65, 72, 73.
 **The drape withdrawn in human interventions 62** (her fingers hooked over his fingertips with his hand tipped) isn't brought back. Here his fingers stay upright, and her hand turns around them.
 
 **The finished hand is measured, then played by the rig on the re-animated dance (QH8a6) and rendered front-on, from the side and wide** for the human.
+
+## 202. 2026-12-09 — The tuck's hold solved from a realistic shoulder and a connected-hands constraint, the hold falling out of the solution; her elbow not in (agent, from human interventions 74; for M5)
+
+Decisions 199-201; human interventions 60, 65, 66, 69, 71-74.
+
+**Confirmed:** her hand's direction into the inverted hold as in QH8c3 is right. Seen from behind the back of her hand, it's clockwise, through her fingers across his. Decisions 200's "counterclockwise as she sees it" is withdrawn as a prescription.
+
+**The faults:**
+- Her whole arm rotates well ahead of her body's turn.
+- Her elbow comes in across her front (4.35-5.3 at 60). Not acceptable.
+
+**The method changes.** The hold is no longer chosen from a table of hand-on-hand seats along a prescribed path (the counterclockwise turn of decisions 200, the swivel of decisions 201). Instead, one continuous solve per frame over the tuck (at 60 first) gives her arm (shoulder to hand) and her hand's pose on his together, under:
+1. **A realistic shoulder.** Beyond the joint check's ranges (`scripts/m5/joints.py`), how a shoulder actually moves:
+   - her arm's motion tied to her torso: it doesn't lead her body's turn. The lead is measured on QH8c3, and QH8b, to set the limit;
+   - the coupling of elevation, plane and axial rotation, and the shoulder girdle when the arm is overhead;
+   - angular rates at the shoulder.
+   Taken from published shoulder kinematics, with sources, as joints.py's limits were.
+2. **The hands connected in some form:** her hand touching his anywhere workable (palm, fingers wrapping, fingertips), measured continuously, not from fixed seats. The human's rules stay:
+   - never sandwiched;
+   - his index never over her hand's back;
+   - 3 mm deep at most;
+   - touching throughout;
+   - the whole-hand and fingertip limits.
+3. **The joint check hard** (no injury frames).
+4. **Her elbow not in across her front.** Out where the joints allow (human interventions 66), and never across.
+
+**His hand** stays as played (palm forward, fingers up, human interventions 60), with the small turn about his forearm the joints need. His push still drives her turn (decisions 199). The rig's dance (QH8a6) is the body; if the solve can't meet the shoulder constraints on it, the rig changes her body, not the rules.
+
+**The hold falls out:**
+- the hands' relation through the turn;
+- how far her hand swivels or turns on his;
+- the inverted hold's final angle.
+All three are outputs, shown to the human in the same five views as QH8c3.

@@ -953,3 +953,27 @@ Append-only. Every human action: when, what, and why.
   - It then settles palm to palm in the inverted hold.
   - His palm stays facing forward with his fingers up (human interventions 60). The rotation against his stays counterclockwise as she sees it where the palms are together (human interventions 72).
 - **Done by the agent:** decisions 201.
+
+## 74. 2026-12-09 — The direction is right, but her arm turns ahead of her body: constrain the shoulder and keep the hands connected, and let the hold fall out
+
+- **Shown before** (renders/m5/hold_stage3w/animatic_QH8c3/, the tuck at 60 with D26b, half speed, cut to 1235-1320, counts 2.8-7.0):
+  - close-ups from behind the back of her hand and from his side behind his hand;
+  - the side view, the wide shot, and the front-right view in QH8b's framing.
+  - Joints and contact passed over the cut. Named faults: the hand-off and exit cut out (injury frames), her elbow's 9.01 cm step at 1264-1265, and the front-right framing.
+- **Asked:**
+  1. Is the turn into the inverted hold right? Her hand turns about 120 degrees, clockwise seen from behind the back of her hand, over counts 5.1-6.4. That's against the counterclockwise of human interventions 72, because every counterclockwise route takes her wrist past the injury line.
+  2. Is the small swivel (about 15-30 degrees) enough?
+  3. Is her elbow coming in across her front over 4.35-5.3 acceptable?
+- **Answers** (verbatim):
+  1. "The direction seems correct but the whole arm is rotating way ahead of the follow's body. See about adding constraints on how a shoulder can realistically move, one on the hands being connected in some form, and then the actual hold itself can fall out of the solution"
+  2. "see previous comment"
+  3. "Not acceptable"
+- **Read as:**
+  - Her hand's direction into the inverted hold in these clips is right.
+  - The fault is her whole arm rotating well ahead of her body's turn.
+  - Rather than prescribing the hold's path (the counterclockwise turn, the swivel, the seat table), solve her arm and hand together, under:
+    - constraints on how a real shoulder moves;
+    - a constraint that the hands stay connected in some form.
+  - The hold, the hands' relation through the turn and the swivel's size, are then outputs of the solve.
+  - Her elbow coming in across her front isn't acceptable.
+- **Done by the agent:** decisions 202.
