@@ -36048,3 +36048,74 @@ to her right; C2 read the same way at its own seats. Upper bounds: no path smoot
   - D's exits rebuilt on the rig's own rows: her wrist is still up to 21.9 past at 60 and 11.7 at 84 at the hook;
   - 84's hand-off within 32 degrees and 4.2 cm a frame;
   - then the class, if the human chooses D.
+
+## 174. 2026-12-08 — M3/M5: the rig's stage 3t: D played clean, her elbow out on average; C2 re-played at its built speed after a 2.5x slip (built by a subagent, reviewed by the agent; human interventions 68, 69; decisions 197, 198)
+
+### Round 42, stage 3t: her hand turned counterclockwise (D), and C2's hold-on at its built speed (for decisions 197-ish) (draft log section)
+
+**A slip in stage 3s (C2's hold-on speed):**
+- The hold-on file's u runs linearly over the whole hold-on, counts 5.75 to 6.9 (its keys' frames, 1293 to 1315 at 60). C2's turn on his palm (22 deg, with a 4.4 cm slide) ends at u 0.37, about count 6.2, then holds.
+- QH7yC and QH7yC2 mapped u over 5.75 to 6.2, so that turn played in about 3.5 frames (5.75 to about 5.92) instead of about 9, about 2.5 times too fast. Her hand's turn read stayed under 15 deg a frame there, so nothing flagged it.
+- QH7yC2's clips went to the human with it. The coordinator told the human.
+- **QH7yC3** plays the hold-on over 5.75 to 6.9.
+
+**QH7yD** (human interventions 68: her hand counterclockwise, so her elbow can be out):
+- QH7yC2's set-up (lift 5.4 to 5.9, exit hold, paths by frame, forearm steered) with D:
+  - chain `swivel_mgd1` by turn: -45 about his palm's middle, slid 3 cm to her left, to 5.75;
+  - hold-on `swivel_mgdh` by u over 5.75 to 6.9: by its keys, 58 deg on by u 0.19 (about 6.0) and 89 by u 0.68 (about 6.55), then held;
+  - paths `elbow_paths21b.json` "D";
+  - 84's exit `swivel_mexit_d84`.
+- Stand-ins until the hold agent's fixes pass: the rise `swivel_mrgd1` (his index on her back) and 60's exit `swivel_mexit_d60i` (her index tip into his palm at 1335).
+
+**QH7yD with the stand-ins** (`out/arm3s_QH7yD.txt`):
+- **Contact:** clean. At most 1.45 mm through the turn, hold-on and held hold; over 2 mm only at the hand-off's raise (2.68), 1341 and 1836.
+- **Her elbow sits out on average:** mean +0.06 (60) and +0.05 (84), against C2's -0.13 and -0.14.
+- **C2 at its built speed (QH7yC3)** reads clean the same way. Clips in `renders/m5/hold_stage3q/animatic_QH7yC3/`.
+
+**QH7yD2 to QH7yD4:**
+- **QH7yD2:** h23a/h23b, which land on D's -45 seat; the held rise `palm_gd1h` (poses only, so each key takes `swivel_mgd1`'s first key's joints, the same pose: `cfg/rise_hold_gd1h_l2f3.json`); d60j; the re-read paths.
+  - Two one-frame jumps of 45 deg in her hand (1234 and 1238; 1712 and 1716): between the hand-off's end and the rise's start at 3.0, the table's palms entry came back.
+  - Her wrist past 16 to 27 through the hand-off's end, on the old hand-off elbow path (built for `handoff_w`).
+- **QH7yD3:** the rise from 2.82. It was never solved (the slip below).
+- **QH7yD4:** QH7yD3 with h23a/h23b's own hand-off elbow paths (forearm steered).
+- **60's release wrist** (past 8 to 29 over 1336 to 1340) is not her forearm's roll: the rig doesn't cap the steering by frame, and the roll follows.
+  - It is her elbow, 2.9 to 5.2 cm off D's exit path over 1337 to 1342. The path's elbow there is 32 to 35 cm from her shoulder; her upper arm is 30.4.
+  - The exit rows were read on QH7y6. His exit turn aims each frame at the table's turn for the pair, which follows her hand as the exit chain places it. With d60j in place of j60b, his hand turns differently from 7.85 (his wrist's flexion 21 deg apart by 1341), while his arm's joints stay where they were. Her shoulder in his hand's frame drifts 0.5 to 27 cm over 1335 to 1344.
+  - The hold agent re-reads the rows on `out/reach_QH7yD2.json`.
+- **Slip (a deadlock):** a wrapper written to start QH7yD3's windows when two Blender slots were free held `launch4.lock` while `runQ.sh`'s launcher (`launchS4f.sh`) waited for the same lock.
+  - QH7yD3 never started, and QH7yD2's bake queue waited behind it.
+  - Stopped by PID, each checked against its args (one window Blender, which had just started once the lock was freed, by its OUT): the wrapper, QH7yD3's queue, launcher and that Blender, and QH7yD2's bake, read and contact scripts.
+  - No rx/QH7yD3 was written. Earlier notes said `runQ.sh` doesn't take the lock; its launcher does.
+
+**QH7yD5** (QH7yD4 with D's exit rows re-read on `out/reach_QH7yD2.json`):
+- **Clips** (checked by eye): `renders/m5/hold_stage3q/animatic_QH7yD5/`, the front view of 60 and the side views of 60 and 84. QH7yD4 was not rendered, at the coordinator's word.
+- **Contact (`--arm-skin`):** nothing over 3 mm. Over 2 mm only at 1205 (2.09), 1341 (2.06) and 1836 (2.19). No sandwich. Index over only at 1678.
+- **The hand-off is clean:** no jumps, her wrist inside the palms' limits, no roll.
+- **Her elbow out/in mean:** +0.06 and +0.05.
+- **60's release:** her wrist is past 11, 22, 28, 16, 4 over 1336 to 1340.
+  - Her elbow is on the re-read path within 0.5 cm and her forearm's axis within 4 deg. The path itself is past up to 21.9.
+  - The extra 6 deg at 1336 to 1338 is the release blend keeping her hand 6 to 10 deg off d60j's pose. Over 1339 to 1341 the rig matches the path.
+- **84:** only 6 past, at 1825.
+- **Rows for the exits' rebuild:** `out/reach_QH7yD5.json`.
+
+
+#### Lead agent's review
+
+- **Re-checked by me before the rig played them:** every part of D (production log 173's table).
+  - The rig's bake reads them with `contact.py --arm-skin`: nothing over 3 mm, no sandwich; index over only at 1678, before the hand-off, as in every config.
+- **By eye:**
+  - QH7yD5's and QH7yC3's front views, frame by frame side by side;
+  - QH7yD5's 60 release frame by frame: her hand drops visibly bent at the wrist at 1336-1339, the known fault;
+  - the hook-ins read right.
+- **Sent to the human:**
+  - D5 and C3, in pairs. They were told that the C2 clips sent earlier (QH7yC2) played its hold-on 2.5 times too fast, and were told D's two known faults.
+  - The human answered with human interventions 69: joint-viability checks, and her body's turn doesn't follow his push or her arm.
+- **The slips (the agent's), each kept:**
+  - C2's hold-on mapped over 5.75-6.2 in place of 5.75-6.9, in clips the human saw;
+  - a launch-lock deadlock (QH7yD3 never solved; stopped by PID, each process checked);
+  - stopped renders kept as partial frames.
+- **Open:**
+  - D's exits rebuilt on `reach_QH7yD5.json`;
+  - 84's hand-off;
+  - the exact-pose release play;
+  - now overtaken by decisions 198: the joint checks, and her turn re-made as a response to his push.
