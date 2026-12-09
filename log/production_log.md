@@ -36617,3 +36617,219 @@ the elbow path export.
 - **Process:**
   - The machine was shared with another project's render from about 00:21; I asked both agents to step down to about 8 and 3 cores while it runs.
   - The hold agent's fix to `elbowout21` (its flag read through `_a`, because wrist17 resets sys.argv) is noted.
+
+## 177. 2026-12-09 — M3/M5: the hold's round 24: D re-fitted on the re-animated turn with the joint check; safe through the turn and hold only with her elbow in at 4.35-5.3; no palm seat is injury-free before count 2.6 at the hand-off; the exit by rotating (built by a subagent, reviewed by the agent; human interventions 70, 71; decisions 199)
+
+### Round 24: D on the re-animated dance, joint-checked (QH8a5, QH8a6) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m23/` and `m20/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`.
+Nothing was committed or deleted. While another project's Blender render (m2_lectern) ran, I used at most 3 workers.
+
+**The brief** (the coordinator):
+1. On QH8a5:
+   - the hand-off: h24d with her hand turned 15-45 degrees about its long axis over 2.3-2.65, keyed, contact-measured, read with
+     handjoint23;
+   - the rise to -45 by 3.75;
+   - the exit by rotating, re-searched on QH8a5;
+   - the air path by position and turn, hooking by 8.15, at most 13 frames apart;
+   - the export for the rig.
+2. On QH8a6: the turn and hold (seat and elbow together, joint check hard). Re-check the elbow-out conflict with the out-cost. If the
+   safe path still has her elbow in through 4.35-5.3, make a picture for the human: her arm from in front at 4.5 and 5.0, the safe path
+   against the best forced-out one, with the injury reason on the forced one.
+3. Export D's full set for the rig (hand-off, rise, chain, hold-on, exit turn, exit, paths), each read with handjoint23 (target 0 injury
+   frames) and against the whole-hand limits.
+
+**QH8a5** (the rig's round 5): her body is up to 54 mm off QH8a2's over 1239-1310. Before 1239 and after 1310 it's within a few mm.
+- The seat probe at 2.2-3.8 reads as QH8a2's:
+  - no palm-to-palm seat is free at 2.25-2.6, except -135/-142.5 at 2.35 and 2.45;
+  - the first free seats are +15..+30 and -90 at 2.65;
+  - D's -45 is free from 2.85.
+
+**palm20 keyedit** (new mode): every key of a chain turned at her wrist about her hand's long axis (wrist to middle knuckle) and then
+about her palm's normal, by a profile over the key's field (u_time or count), optionally shifted in his hand's frame. Extra keys can be
+held after the last. The folder's other files are copied. Checked on h24d: each key turned by exactly the profile, the wrist unmoved.
+
+**The hand-off on QH8a5** (h24d's keys turned).
+- airjoint23 on h24d's keys by count on QH8a5 reads as on QH8a2. With her hand turned about its long axis 15, 30, 30, 45, 30 degrees at
+  2.3-2.5, and 30, 15, 15 at 2.55-2.65 (after h24d's landing at 2.51, as held keys), every frame from 2.2 to 2.95 has a free elbow.
+- h25a = h24d keyedit with that profile (u_time; extra held keys at u 0.81-0.96). Contact (handofffix21) FAILS: 57 absolute failures,
+  deepest 6.12 mm. Rolling her hand about its long axis in the turn-clear leg (10-15 mm off his fingers) puts his middle and ring
+  fingertips across her little finger (sandwiched) at turn clear 14-16/24.
+- h25b = the same turns with her hand also lifted off his palm along its normal (1.5 cm from u 0.64, 2.5 cm 0.67-0.745, back to 0 at
+  the landing 0.786). FAILS: 31 absolute failures, deepest 5.99 mm (turn clear 14-16/24 and the landing), apart 6.4 frames.
+- The free poses at 2.4-2.6 all need her hand rolled +15..+30 or more about its long axis. Rolled the other way, nothing is free. That
+  roll brings her little-finger side into his fingers.
+- h25c (the roll with -30 about her palm's normal and the lift) was stopped part-way when the coordinator moved the hand-off upstream.
+  Its partial output isn't used.
+- The coordinator: option (a) goes to the rig, which tries his raise later (QH8a7a: the joined hands' raise 1.4-3.25 instead of
+  1.1-2.95) and the hand-off sooner (QH8a7b: in 1.15-2.55). I read free seats at 2.25-2.6 on each. Option (b), accepting frames past
+  the injury line, is out. The hand-off builds wait for the new raise.
+- The rise to -45 (seatelbow23 on QH8a5 from h24d's landing seat 0,0,1.5 to his:-45,-3,1.5 by 3.75; palm at most 3.3 cm a frame, the
+  accepted step): free at every frame. It goes through mid:-7.5, mid:-15 (2.9), mid:-22.5 (3.35), his:-26.25/-37.5/-33.75 to -45 at 3.7.
+  Elbow out +11..+17 cm, elbow step at most 3.6 cm. Built as palm20 holdpath palm_r25 (counts 2.75-3.75).
+
+**The exit on QH8a5.**
+- exitturn23 (his hand about his forearm -30..90, about his palm's normal -30..30, her seat 90-270; release; hook 8.15) reads as on
+  QH8a2. His hand turned 15 degrees about his forearm from 6.95; her hand 142.5, 150 (7.0-7.3), 157.5 (7.35-7.45); both arms free
+  every frame; release at 7.5, hook at 8.15: 13 frames apart. Export: m23/exitexport23_QH8a5_60.json.
+- exit_e60b (palm20 exit: holdfrom the 157.5 seat, c0 7.45, cr 7.5, relen 0.65, bulge 9, round 22's base options; on QH8a5): release
+  6/13 at 7.8, 12/13 at 8.1, hook in by 8.43, the I hold from 8.80. In reach, none past the palms (on the rig's unturned hand), whole
+  hand at most 12.1 degrees and 3.36 cm a frame relative to his hand (one frame over 3).
+- Its air path by position and turn (airjoint23: her hand turned about its long axis -60..60 and palm normal -45..45, moved toward her
+  shoulder 0-12 cm and up/down -8..4 cm; his hand turned per the export):
+  - free states per frame 304, 295, 258, 197, 126, 79, 46, 15, 5, 7, 28, 157, 360 ... at 7.45-8.05: never none.
+  - The best path at 25 degrees and 4 cm a frame leaves one frame (7.9) without a free elbow. The free poses form two islands:
+    rolled -45..-90 through 7.85-7.95, and rolled 0..+30 from 7.8. They're 45-60 degrees apart at 7.8-7.95, more than one frame
+    allows (agrid/bgrid probes to +-90 confirm).
+  - exit_e60c (exit_e60b keyedit with that path, turned at her wrist): handjoint23 = 1 frame (1335). But contact FAILS (swivelfix20
+    on reach_QH8a5_exit24, exitdeg = (count - 7.45) x 100): up to 23.7 mm deep at 7.45-7.6, where turning at her wrist swings her
+    fingers through his palm.
+  - The coordinator: pivot at her palm's middle near contact. keyedit and airjoint23 now take pivot=palm and rolllift=cm: her hand
+    lifted off his palm by cm x |sin(roll)|.
+- exit_e60d: e60b keyed with airjoint23's path at pivot=palm and rolllift=4.5 (toward/updown -12..4 and +-25 degrees a frame). Still one
+  frame without a free elbow (7.9). Contact still FAILS: 5-20 mm deep at 7.45-7.6 (swivel_mexit_e60d).
+- The baseline exit_e60b (unedited) is clean on depth (deepest 2.21 mm). Its only flags are the parted run: 13 frames apart, the
+  release the coordinator accepted. So the depth comes from turning her hand while it's still in the inverted hold's grip at 7.5-7.6.
+- exit_e60e: e60d with her hand also lifted 1.5 cm off his palm from 7.5 to 7.7, easing out by 7.85 (lift first, as the release rule
+  has it). handjoint23: 1 frame (1335) without a free elbow, as before. Contact:
+
+  | Version | Lift | Deepest | Where |
+  |---|---|---|---|
+  | e60e | 1.5 cm | 17 mm | at 7.5-7.6, 13.8 mm at 7.5 |
+  | e60f | 3 cm | 15.8 mm | 13.8 mm at 7.5, deeper at 7.55 |
+  | e60g | lift the other way | 24.9 mm | |
+
+- So her hand can't turn on her side while her fingers are still hooked in the inverted hold's grip. Lifting drags the hooked fingers
+  into his hand. The joint check wants it turned (about 15 degrees about her palm's normal, then rolled) from 7.5.
+- Proposal (to the coordinator): let his hand keep turning through the air instead (the exit turn continued past the release), and
+  search his turn and her hand together after the release.
+- Meanwhile the rig plays exit_e60b's air path (contact clean, deepest 2.21 mm; parted 13 frames, accepted) with the exported turn.
+  Its joint read has no free elbow at 7.5-8.1.
+
+**QH8a6** (no hips' sway through her spin; her body up to 46 mm off QH8a5 over 1249-1277, otherwise within 5 mm).
+
+**The turn and hold** (seatelbow23, corridors about QH8a2's seat paths):
+
+| Run | Corridor, wout | Without a free elbow | Elbow out 4.35-4.8 / 4.8-5.3 | Elbow step max |
+|---|---|---|---|---|
+| G | 45 deg / 6 cm, 2 | 0 | -5.0 / -11.8 | 8.9 |
+| D50 | 60 / 8 about _qD, 50 | 0 | -5.1 / -11.1 | 8.9 |
+| H45 (-45 held to 5.3) | 30 / 6, 50 | 0 | -8.6 / -9.0 | 11.9 |
+| Gout (out at any cost) | 60 / 8, 2000 | 19 (1264-1275, 1309-1315) | +14.3 / +17.5 | 8.5 |
+| D6 (from -45 at 3.75) | 50 / 8 about _qD, 2 | 0 | -5.0 / -6.9 | 7.0 |
+
+- D6's elbow out by stretch: 3.75-4.35 +7.0; 4.35-4.8 -5.0; 4.8-5.3 -6.9; 5.3-5.7 +16.4; hold +4.3.
+- The conflict stands on QH8a6. An injury-free, continuous path has her elbow in through 4.35-5.3. The forced-out path injures at
+  4.3-4.9: forearm rotation 111-176 and radial deviation 55-70, with the arm overhead (elevation 150-160). It also injures in the hold
+  at 6.6-6.9.
+- Picture for the human (m23/pic24.py): renders/m5/grip2/round24/elbow_conflict_QH8a6.png. Her right arm from in front at counts 4.5,
+  4.75 and 5.0, the safe path against the forced-out one, each with its joints.py reading and the forced one's injury reasons in red.
+  At 5.0 the forced-out arm is free again, but it can only be reached through the injured frames at 4.3-4.9 (said in the caption).
+  The QH8a2 preview is elbow_conflict_QH8a2_preview.png.
+
+**D's set for the rig** (60):
+
+| Part | File | Notes |
+|---|---|---|
+| Hand-off | handoff_h24d | contact ok11, apart 7.0; no free elbow at 1224-1230, waiting on the rig's raise |
+| Rise, turn and hold | m20/palm_hd6 (holdpath, counts 2.75-7.45; carrier m23/handpath24_D_60.json) | the rise (_rise2, QH8a5) to 3.7, D6 (QH8a6) 3.75-6.85, the exit turn's seats 6.9-7.45 |
+| Exit turn | m23/exitexport23_QH8a5_60.json | |
+| Exit | m20/exit_e60d | |
+| Elbow paths | m20/arm_paths/elbow_paths21b.json "D24" | see below |
+
+- The elbow paths (export21b):
+  - Turn rows 1234-1316: elbowout21 jointcheck on QH8a6 with palm_hd6. 0 injury frames to 1315; second difference at most 2.75 cm,
+    step at most 7.5, forearm roll at most 22.7 degrees a frame.
+  - Exit rows: exitreach20 on QH8a6, his hand unturned, so approximate.
+  - Archived before: archive/m3_grip2_round21/m20/elbow_paths21b_before_D24.json.
+- handjoint23 on the whole hand with his hand turned as exported: 8 of 145 frames without a free elbow on QH8a6 and on QH8a5. That's
+  the hand-off's 1224-1230 and the exit's 1335; 0 elsewhere.
+
+**The hand-off variants for the rig's raise** (the coordinator: option (a); seatjoint23 over the 422 resting seats at counts 2.0-2.9):
+- QH8a5 (as QH8a2): none free 2.2-2.3 and 2.4-2.55, except -135/-142.5 at 2.35 and 2.45. From 2.6: +15..+30 and -90. From 2.7:
+  -26..+22.5 too. D's -45 from 2.85.
+- a2, QH8a7b2 (the hand-off 0.25 count sooner, landing at frame 1228): none free at 2.0-2.45. 2.5: +22.5..+37.5 only. 2.55:
+  +15..+37.5. 2.6: +7.5..+37.5 and -90. 2.65: -15..0 too. The window opens at the same counts; landing sooner doesn't help.
+- a1: QH8a7a2, the rig's tuck_up raise 0.3 count later, his wrist 8-9 cm lower at 2.25-2.45. (QH8a7a's plan change was overridden
+  by tuck_up and is identical to QH8a6.)
+  - None free at 2.0-2.55. 2.6: +22.5 only. 2.65: +15..+37.5. D's -45 isn't free at all through 2.9. At 2.25 most seats are out of her
+    reach.
+  - The blockers vary seat by seat: wrist extension with deviation, pronation, external rotation, ulnar deviation. The rig's own solve
+    of her arm has her forearm at pronation 106-170 through the hand-off on QH8a5 and a1.
+- Conclusion (sent to the coordinator and the rig): on all of these bodies, palm-to-palm can't start before about count 2.6 without
+  injury. The I-hold/unhook frames (touching, palm down) are joint-free (8-23 free elbows on h24d's keys at 2.05-2.25). So the hand-off
+  would have to stay touching to about 2.4, have an air leg of at most 4 frames (her hand rolled +15..+30) and land at 2.6-2.65 on
+  +15..+30. That needs his hand to stay with hers to about 2.4. The coordinator decides the next variant.
+
+**For the human's render** (the human, on the picture: "It's hard to visualize from this -- it sounds reasonable on the surface, but
+make a render for me to make a final call"; the rig renders both arms).
+- "D24out" in m20/arm_paths/elbow_paths21b.json (lead2__follow3@60, turn rows 1234-1315, as D24's). Every row carries joints.py's
+  joint_injury reasons and joint_angles, plus forearm_in_his_hand_3x3 and twist_rig_deg. Sent to the rig directly.
+- With palm_hd6's own hand the elbow can't be out at 4.35-4.8: no elbow on her circle there is out.
+  - elbowout21 with the new jointcost=0 (reasons recorded, no penalty) and wout 2000 still gives -5 cm.
+  - So the forced-out arm has its own hand, m20/palm_hdo6: the same rise to -45 (2.75-3.7) and the same exit turn's seats (6.9-7.45);
+    in between, the seats seatelbow23 picks with her elbow kept out at any cost (_D6out: from -45 at 3.75, wout 2000).
+- The rows come from m23/se2eo24.py (a seatelbow path as elbowout21-format rows; each elbow matched to its reach17 candidate within
+  0.01 mm). D24's rise rows go first.
+- D24out: elbow out +8..+18 cm throughout; 17 injury frames:
+  - 1266-1275 (4.45-4.9): pronation 100-176 past 80, radial deviation up to 71 past 20, the arm overhead (elevation about 155);
+  - 1309-1315 (6.6-6.9): supination about 100 with radial deviation about 57;
+  - her wrist up to 57 degrees past the palms' limits.
+- D24 (safe): 0 injury frames to 1315, elbow in -4..-9 cm through 4.35-5.3. 1316 reads one only without the rig's 15-degree exit turn.
+- Archived before writing: archive/m3_grip2_round21/m20/elbow_paths21b_before_D24out.json. elbowout21.py before jointcost:
+  elbowout21_before_jointcost.py.
+
+**Round 24 in short.**
+- Turn and hold (QH8a6): joint-checked, continuous, 0 frames without a free elbow. Her elbow is in through 4.35-5.3. The forced-out
+  alternative injures at 4.45-4.9 and 6.6-6.9. The human decides from the rig's render of D24 against D24out.
+- Hand-off: no palm-to-palm seat is free before about count 2.6 on QH8a5, a2 (QH8a7b2) or a1 (QH8a7a2). The extended-unhook proposal:
+  the hands stay joined in the unhook (palm down, joint-free) to about 2.4, an air leg of at most 4 frames, landing at 2.6-2.65 on
+  +15..+30. That needs his hand to stay with hers to about 2.4. Next round, after the human's call.
+- Exit: by rotating (his hand 15 degrees about his forearm from 6.95; release 7.5, hook 8.15, 13 apart, accepted). The air path can't
+  be made joint-free by turning her hand: her fingers are still hooked at 7.5-7.65 and every turned version goes 11-25 mm into his hand.
+  The proposal: his hand keeps turning through the air instead. Next round. Until then the rig plays exit_e60b's air path (contact
+  clean) with the exported turn.
+
+**Process (round 24).**
+- New or changed:
+  - palm20.py: keyedit mode (pivot=, rolllift=, awayaxis=, shift=, extra=). Archived before: palm20_before_round24_keyedit.py.
+  - m23/airjoint23.py: shifts toward/updown/away, pivot=palm, rolllift, agrid/bgrid, amax/bmax, free_states. Archived before the
+    shifts: airjoint23_before_shift.py.
+  - m23/seatelbow23.py: end=, keepbad=, Gram-matrix distances.
+  - m23/pic24.py and m23/se2eo24.py (new).
+  - elbowout21.py: jointcost=.
+- New data: reach_QH8a5_exit24.json (exitdeg rows). Builds:
+  - build_h25a, build_h25b, build_h25c;
+  - palm_r25, palm_hg6, palm_hd6;
+  - exit_e60b to exit_e60g;
+  - their swivel_mexit_* measures;
+  - elbow_paths21b "D24" and "D24out";
+  - palm_hgo6, palm_hdo6.
+- Workers: at most 3 while m2_lectern rendered. One measure (h25c) was stopped part-way by its own PID when the coordinator moved the
+  hand-off upstream.
+- Nothing deleted, nothing committed. The rig's files and r42 were only read.
+
+**Next** (waiting on the coordinator and the rig):
+- The hand-off on a variant where the hands stay joined to about 2.4.
+- The exit air path with his hand turning on through the air.
+- The elbow-out conflict to the human with the picture.
+- 84.
+
+
+#### Lead agent's review
+
+- **By eye:** the elbow-conflict picture (`renders/m5/grip2/round24/elbow_conflict_QH8a6.png`): the safe arm against the forced-out one at 4.5, 4.75 and 5.0, each with its joint reading.
+  - Sent to the human, who asked for a render to make the final call (human interventions 71). The rig is rendering QH8b (safe) and QH8bOut (forced) for it.
+- **Not yet re-checked by me:**
+  - **`palm_hd6`**, the count-keyed hand from 2.75 to 7.45: it's built only from resting seats (each measured in the contact table), so the motion between seats isn't measured. The rig's bake reads its contact with `--arm-skin`; its own measure is next round's first job.
+  - `palm_r25`, `palm_hdo6`, and the measured hand-off and exit sets are the same.
+- **Calls:**
+  - option (b) at the hand-off (her wrist past the injury line) refused;
+  - the rig asked to try his raise later and the hand-off sooner. Neither opened a seat.
+  - The extended unhook (the hands joined to about 2.4) and his hand turning through the exit's air are taken as next round's tries.
+- **Open:**
+  - the human's call on the elbow from the render;
+  - the hand-off at 1224-1230;
+  - the exit's air frame at 1335;
+  - the measures above;
+  - then 84.
