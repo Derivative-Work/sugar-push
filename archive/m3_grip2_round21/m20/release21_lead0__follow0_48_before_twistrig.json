@@ -1,0 +1,126 @@
+{
+ "lead0__follow0@48": {
+  "doc": "Round 21: lead0/follow0's release at 48, after the free spin's parting (the chain's last key, turn 395, count 5.85, frame 1055). From there her hand is hers: her wrist eases from its reading at the parting's end (flexion -51.3 = extension 51, deviation +19.2 radial; forearm twist -105.1, wrist17.reading at the dp2 elbow on reach_QH7) back to neutral (0, 0), keyed to her forearm's unwinding (its twist from -105 back to 0), smoothstep in the unwound fraction. 'by_frame' is the same over 9 frames (1056-1064, the rig's 12 deg a frame twist search covers 105 deg in 9) for a rig that keys by frame. Wrist flexion + = flexion, - = extension; deviation + = radial, - = ulnar, as the palms' limits (40/65/20/25).",
+  "from_frame": 1055,
+  "from_reading": {
+   "wrist_flex_deg": -51.3,
+   "wrist_dev_deg": 19.2,
+   "forearm_twist_deg": -105.1
+  },
+  "by_forearm_unwinding": [
+   {
+    "unwound": 0.0,
+    "forearm_twist_deg": -105.1,
+    "wrist_flex_deg": -51.3,
+    "wrist_dev_deg": 19.2
+   },
+   {
+    "unwound": 0.1429,
+    "forearm_twist_deg": -90.1,
+    "wrist_flex_deg": -48.5,
+    "wrist_dev_deg": 18.1
+   },
+   {
+    "unwound": 0.2857,
+    "forearm_twist_deg": -75.1,
+    "wrist_flex_deg": -41.1,
+    "wrist_dev_deg": 15.4
+   },
+   {
+    "unwound": 0.4286,
+    "forearm_twist_deg": -60.1,
+    "wrist_flex_deg": -31.1,
+    "wrist_dev_deg": 11.6
+   },
+   {
+    "unwound": 0.5714,
+    "forearm_twist_deg": -45.0,
+    "wrist_flex_deg": -20.2,
+    "wrist_dev_deg": 7.6
+   },
+   {
+    "unwound": 0.7143,
+    "forearm_twist_deg": -30.0,
+    "wrist_flex_deg": -10.2,
+    "wrist_dev_deg": 3.8
+   },
+   {
+    "unwound": 0.8571,
+    "forearm_twist_deg": -15.0,
+    "wrist_flex_deg": -2.8,
+    "wrist_dev_deg": 1.1
+   },
+   {
+    "unwound": 1.0,
+    "forearm_twist_deg": 0.0,
+    "wrist_flex_deg": -0.0,
+    "wrist_dev_deg": 0.0
+   }
+  ],
+  "by_frame": [
+   {
+    "frame": 1056,
+    "count": 5.9,
+    "forearm_twist_deg": -93.4,
+    "wrist_flex_deg": -49.5,
+    "wrist_dev_deg": 18.5
+   },
+   {
+    "frame": 1057,
+    "count": 5.95,
+    "forearm_twist_deg": -81.7,
+    "wrist_flex_deg": -44.8,
+    "wrist_dev_deg": 16.8
+   },
+   {
+    "frame": 1058,
+    "count": 6.0,
+    "forearm_twist_deg": -70.1,
+    "wrist_flex_deg": -38.0,
+    "wrist_dev_deg": 14.2
+   },
+   {
+    "frame": 1059,
+    "count": 6.05,
+    "forearm_twist_deg": -58.4,
+    "wrist_flex_deg": -29.9,
+    "wrist_dev_deg": 11.2
+   },
+   {
+    "frame": 1060,
+    "count": 6.1,
+    "forearm_twist_deg": -46.7,
+    "wrist_flex_deg": -21.4,
+    "wrist_dev_deg": 8.0
+   },
+   {
+    "frame": 1061,
+    "count": 6.15,
+    "forearm_twist_deg": -35.0,
+    "wrist_flex_deg": -13.3,
+    "wrist_dev_deg": 5.0
+   },
+   {
+    "frame": 1062,
+    "count": 6.2,
+    "forearm_twist_deg": -23.4,
+    "wrist_flex_deg": -6.5,
+    "wrist_dev_deg": 2.4
+   },
+   {
+    "frame": 1063,
+    "count": 6.25,
+    "forearm_twist_deg": -11.7,
+    "wrist_flex_deg": -1.8,
+    "wrist_dev_deg": 0.7
+   },
+   {
+    "frame": 1064,
+    "count": 6.3,
+    "forearm_twist_deg": 0.0,
+    "wrist_flex_deg": -0.0,
+    "wrist_dev_deg": 0.0
+   }
+  ]
+ }
+}

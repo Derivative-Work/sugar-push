@@ -1,0 +1,3924 @@
+{
+ "lead2__follow3@withdrawn_c60": {
+  "chain": "scratch/m3_dance/grip2/m20/exit_c60/lead2__follow3__b60__exit.json",
+  "key_field": "count",
+  "target": "I (round 3's, rig_table16 chain_I_to_palms_b60's start)",
+  "rig_target": "I re-formed at 1338, settled by 1356",
+  "inverted_hold_to_count": 7.85,
+  "release_counts": [
+   7.9,
+   8.34365
+  ],
+  "hook_counts": [
+   8.36165,
+   8.74757
+  ],
+  "target_from_count": 8.84405,
+  "held_to_count": 8.94405,
+  "frames_apart": [
+   1336,
+   1337,
+   1338,
+   1339,
+   1340,
+   1341,
+   1342,
+   1343,
+   1344
+  ],
+  "measure": "scratch/m3_dance/grip2/m20/swivel_mexit_c60/lead2__follow3__b60__exit.json",
+  "exitsum": "scratch/m3_dance/grip2/m20/swivel_mexit_c60/lead2__follow3__b60__exit__exitsum.json",
+  "deepest_on_mm": 2.68,
+  "min_gap_in_air_mm": 11.52,
+  "fingertip_step_cm_per_frame_max": {
+   "his": 1.47,
+   "hers": 1.32
+  },
+  "reach": "scratch/m3_dance/grip2/m20/exit_c60/lead2__follow3__b60__exit__reach60.json",
+  "elbow_path_world": "scratch/m3_dance/grip2/m20/exit_c60/lead2__follow3__b60__exit__reach60__world.json",
+  "elbow_world_step_cm_max": 9.16,
+  "elbow_world_second_diff_cm_max": 3.94,
+  "reach_rows": "scratch/m3_dance/r42/out/reach_QH4.json",
+  "snapwin_frames": "1335,1340",
+  "built_with": "palm20.py lead2__follow3 exit beat=60 cr=7.85 relen=0.45 plan2=6,6 ftime=18 smoothpath armpath rotwin=0.0,1.0 appn=4 appod=3 bulge=4 snapwin=1335,1340",
+  "withdrawn": "Her whole hand snaps mid-release in the chain's own keys (found by the coordinator): up to 69 deg (60) and 124 deg (84) in one frame; her elbow was put at the point of its circle nearest a straight line, which jumps. Replaced by the QH6c rebuild."
+ },
+ "lead2__follow3@withdrawn_c84": {
+  "chain": "scratch/m3_dance/grip2/m20/exit_c84/lead2__follow3__b84__exit.json",
+  "key_field": "count",
+  "target": "M (round 3's, rig_table16 chain_I_to_palms_b84's start)",
+  "rig_target": "M re-formed from 1816, settled by 1834",
+  "inverted_hold_to_count": 7.7,
+  "release_counts": [
+   7.75,
+   8.22182
+  ],
+  "hook_counts": [
+   8.23982,
+   8.62574
+  ],
+  "target_from_count": 8.72222,
+  "held_to_count": 8.92223,
+  "frames_apart": [
+   1811,
+   1812,
+   1813,
+   1814,
+   1815,
+   1816,
+   1817,
+   1818,
+   1819,
+   1820
+  ],
+  "measure": "scratch/m3_dance/grip2/m20/swivel_mexit_c84/lead2__follow3__b84__exit.json",
+  "exitsum": "scratch/m3_dance/grip2/m20/swivel_mexit_c84/lead2__follow3__b84__exit__exitsum.json",
+  "deepest_on_mm": 1.71,
+  "min_gap_in_air_mm": 11.91,
+  "fingertip_step_cm_per_frame_max": {
+   "his": 1.26,
+   "hers": 1.55
+  },
+  "reach": "scratch/m3_dance/grip2/m20/exit_c84/lead2__follow3__b84__exit__reach84.json",
+  "elbow_path_world": "scratch/m3_dance/grip2/m20/exit_c84/lead2__follow3__b84__exit__reach84__world.json",
+  "elbow_world_step_cm_max": 7.31,
+  "elbow_world_second_diff_cm_max": 3.18,
+  "reach_rows": "scratch/m3_dance/r42/out/reach_QH4.json",
+  "snapwin_frames": "1814,1819",
+  "built_with": "palm20.py lead2__follow3 exit beat=84 cr=7.7 relen=0.5 plan2=6,3 ftime=18 smoothpath armpath rotwin=0.0,1.0 appn=4 appod=3 bulge=4 snapwin=1814,1819",
+  "withdrawn": "Her whole hand snaps mid-release in the chain's own keys (found by the coordinator): up to 69 deg (60) and 124 deg (84) in one frame; her elbow was put at the point of its circle nearest a straight line, which jumps. Replaced by the QH6c rebuild."
+ },
+ "lead2__follow3@candidate_f60": {
+  "chain": "scratch/m3_dance/grip2/m20/exit_f60/lead2__follow3__b60__exit.json",
+  "key_field": "count",
+  "target": "I (round 3's, rig_table16 chain_I_to_palms_b60's start)",
+  "rig_target": "I from 1337, settled by 1351",
+  "reach_rows": "scratch/m3_dance/r42/out/reach_QH6c.json",
+  "inverted_hold_to_count": 7.85,
+  "release_counts": [
+   7.9,
+   8.45364
+  ],
+  "hook_counts": [
+   8.46264,
+   8.6556
+  ],
+  "target_from_count": 8.70384,
+  "held_to_count": 8.90384,
+  "frames_apart": [
+   1335,
+   1336,
+   1337,
+   1338,
+   1339,
+   1340,
+   1341,
+   1342,
+   1343,
+   1344,
+   1345,
+   1346
+  ],
+  "measure": "scratch/m3_dance/grip2/m20/swivel_mexit_f60/lead2__follow3__b60__exit.json",
+  "measure_totals": {
+   "poses": 85,
+   "samples": 201,
+   "absolute_failures": 0,
+   "depth_over_3mm": 0,
+   "deepest_mm": 2.68,
+   "longest_parted_run_frames": 11,
+   "max_gap_mm": 48.68,
+   "failing": 79,
+   "failing_poses_to_195_deg": 24,
+   "failing_samples_to_195_deg": 54
+  },
+  "exitsum": "scratch/m3_dance/grip2/m20/swivel_mexit_f60/lead2__follow3__b60__exit__exitsum.json",
+  "deepest_on_mm": 2.68,
+  "min_gap_in_air_mm": 6.87,
+  "fingertip_step_cm_per_frame_max": {
+   "his": 0.54,
+   "hers": 2.45
+  },
+  "reach": "scratch/m3_dance/grip2/m20/exit_f60/lead2__follow3__b60__exit__reach60.json",
+  "world_read": "scratch/m3_dance/grip2/m20/exit_f60/lead2__follow3__b60__exit__reach60__world.json",
+  "her_hand_turn_deg_per_frame_max": {
+   "relative_to_his_hand": 15.23,
+   "world": 12.97
+  },
+  "her_palm_step_cm_per_frame_max": {
+   "relative_to_his_hand": 2.91,
+   "world": 3.37
+  },
+  "elbow_world_step_cm_max": 3.45,
+  "elbow_world_second_diff_cm_max": 1.11,
+  "built_with": "palm20.py lead2__follow3 exit beat=60 cr=7.85 relen=0.6 ftime=9 plan2=2,1 bulge=6 appn=4 appod=2 trap=0.1 rotwin=0.0,1.0 smoothpath armpath swivelpath qh=QH6c",
+  "status": "candidate, not taken: her fingertips step over 2 cm a frame in the quick hook (the hook is quick because the hook and I/M poses are out of reach on QH6c until about count 8.45 and the hold settles by 8.7); the lift-off frame 1336 stands only 6.9 mm off his skin"
+ },
+ "lead2__follow3@60": {
+  "chain": "scratch/m3_dance/grip2/m20/exit_j60/lead2__follow3__b60__exit.json",
+  "key_field": "count",
+  "target": "I (round 3's, rig_table16 chain_I_to_palms_b60's start)",
+  "rig_target": "I from 1337, her hand coming over 1339-1349, settled 1355",
+  "reach_rows": "scratch/m3_dance/r42/out/reach_QH7.json",
+  "inverted_hold_to_count": 7.85,
+  "release_counts": [
+   7.9,
+   8.45646
+  ],
+  "hook_counts": [
+   8.47246,
+   8.8155
+  ],
+  "target_from_count": 8.90126,
+  "held_to_count": 8.90126,
+  "parted_run_frames": [
+   [
+    1336,
+    1347
+   ]
+  ],
+  "measure": "scratch/m3_dance/grip2/m20/swivel_mexit_j60/lead2__follow3__b60__exit.json",
+  "measure_totals": {
+   "poses": 77,
+   "samples": 201,
+   "absolute_failures": 0,
+   "depth_over_3mm": 0,
+   "deepest_mm": 2.21,
+   "longest_parted_run_frames": 12,
+   "max_gap_mm": 50.89,
+   "failing": 80,
+   "failing_poses_to_195_deg": 24,
+   "failing_samples_to_195_deg": 55
+  },
+  "deepest_on_mm": 2.19,
+  "fingertip_step_cm_per_frame_max": {
+   "his": 0.54,
+   "hers": 0.96
+  },
+  "reach": "scratch/m3_dance/grip2/m20/exit_j60/lead2__follow3__b60__exit__reach60.json",
+  "world_read": "scratch/m3_dance/grip2/m20/exit_j60/lead2__follow3__b60__exit__reach60__world.json",
+  "her_hand_turn_deg_per_frame_max": {
+   "relative_to_his_hand": 15.63,
+   "world": 13.34
+  },
+  "her_palm_step_cm_per_frame_max": {
+   "relative_to_his_hand": 2.91,
+   "world": 3.72
+  },
+  "elbow_world_step_cm_max": 3.43,
+  "elbow_world_second_diff_cm_max": 1.34,
+  "built_with": "palm20.py lead2__follow3 exit beat=60 cr=7.85 relen=0.6 ftime=16 plan2=2,1 bulge=6 appn=4 appod=2 trap=0.1 rotwin=0.0,1.0 smoothpath armpath swivelpath precurl=4,0.3 qh=QH7",
+  "status": "sent to the coordinator, round 21",
+  "elbow_path": {
+   "doc": "her elbow's path for the rig's arm_solve.elbow_path through the exit, count 6.9 to 8.95 (the inverted hold, his exit turn, the release, the hook and the held target), keyed by frame on reach_QH7x: elbow_in_his_hand (metres, his left hand bone's frame; field for the arm solve), chosen in the world (exitreach20: his hand bone fitted per frame from the rig's capture, dp2) and read in the world (exitworld20); twist_deg: her forearm's twist at that elbow as the arm model (wrist17.reading) has it, with flex_deg and dev_deg her wrist's reading there (round 21, for the rig to follow); re-read on reach_QH7x's rows and capture (rx/QH7xr, rx/QH7xz), the frames the rig plays",
+   "field": "elbow_in_his_hand",
+   "rows": [
+    {
+     "frame": 1315,
+     "count": 6.9,
+     "elbow_in_his_hand": [
+      0.05088,
+      0.24626,
+      0.23797
+     ],
+     "elbow_world": [
+      0.73116,
+      -2.40933,
+      1.09617
+     ],
+     "past_palms": 0.0,
+     "past_gate": 3.29,
+     "twist_deg": -32.4,
+     "flex_deg": 21.0,
+     "dev_deg": 13.5,
+     "elbow_world_step_cm": null,
+     "elbow_world_second_diff_cm": null
+    },
+    {
+     "frame": 1316,
+     "count": 6.95,
+     "elbow_in_his_hand": [
+      0.05499,
+      0.25014,
+      0.23491
+     ],
+     "elbow_world": [
+      0.72899,
+      -2.40615,
+      1.09815
+     ],
+     "past_palms": 0.0,
+     "past_gate": 5.27,
+     "twist_deg": -33.3,
+     "flex_deg": 21.2,
+     "dev_deg": 15.4,
+     "elbow_world_step_cm": 0.43,
+     "elbow_world_second_diff_cm": 0.23
+    },
+    {
+     "frame": 1317,
+     "count": 7.0,
+     "elbow_in_his_hand": [
+      0.05929,
+      0.25485,
+      0.23081
+     ],
+     "elbow_world": [
+      0.72664,
+      -2.40084,
+      1.10085
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.59,
+     "twist_deg": -34.2,
+     "flex_deg": 21.6,
+     "dev_deg": 17.6,
+     "elbow_world_step_cm": 0.64,
+     "elbow_world_second_diff_cm": 0.16
+    },
+    {
+     "frame": 1318,
+     "count": 7.05,
+     "elbow_in_his_hand": [
+      0.06274,
+      0.25855,
+      0.22737
+     ],
+     "elbow_world": [
+      0.72375,
+      -2.39627,
+      1.10488
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.42,
+     "twist_deg": -35.1,
+     "flex_deg": 21.8,
+     "dev_deg": 19.4,
+     "elbow_world_step_cm": 0.67,
+     "elbow_world_second_diff_cm": 0.35
+    },
+    {
+     "frame": 1319,
+     "count": 7.1,
+     "elbow_in_his_hand": [
+      0.06477,
+      0.26127,
+      0.22468
+     ],
+     "elbow_world": [
+      0.72068,
+      -2.39342,
+      1.11192
+     ],
+     "past_palms": 0.68,
+     "past_gate": 10.68,
+     "twist_deg": -35.6,
+     "flex_deg": 22.1,
+     "dev_deg": 20.7,
+     "elbow_world_step_cm": 0.82,
+     "elbow_world_second_diff_cm": 0.37
+    },
+    {
+     "frame": 1320,
+     "count": 7.15,
+     "elbow_in_his_hand": [
+      0.06446,
+      0.26438,
+      0.22141
+     ],
+     "elbow_world": [
+      0.71762,
+      -2.39256,
+      1.12207
+     ],
+     "past_palms": 1.69,
+     "past_gate": 11.69,
+     "twist_deg": -35.8,
+     "flex_deg": 23.0,
+     "dev_deg": 21.7,
+     "elbow_world_step_cm": 1.06,
+     "elbow_world_second_diff_cm": 0.25
+    },
+    {
+     "frame": 1321,
+     "count": 7.2,
+     "elbow_in_his_hand": [
+      0.06012,
+      0.27132,
+      0.21345
+     ],
+     "elbow_world": [
+      0.71469,
+      -2.39224,
+      1.13465
+     ],
+     "past_palms": 3.48,
+     "past_gate": 13.94,
+     "twist_deg": -35.9,
+     "flex_deg": 25.5,
+     "dev_deg": 23.5,
+     "elbow_world_step_cm": 1.29,
+     "elbow_world_second_diff_cm": 0.21
+    },
+    {
+     "frame": 1322,
+     "count": 7.25,
+     "elbow_in_his_hand": [
+      0.05067,
+      0.2796,
+      0.20231
+     ],
+     "elbow_world": [
+      0.7117,
+      -2.39061,
+      1.14888
+     ],
+     "past_palms": 5.39,
+     "past_gate": 19.77,
+     "twist_deg": -35.4,
+     "flex_deg": 29.4,
+     "dev_deg": 25.4,
+     "elbow_world_step_cm": 1.46,
+     "elbow_world_second_diff_cm": 0.54
+    },
+    {
+     "frame": 1323,
+     "count": 7.3,
+     "elbow_in_his_hand": [
+      0.0356,
+      0.28753,
+      0.18823
+     ],
+     "elbow_world": [
+      0.70807,
+      -2.38397,
+      1.16134
+     ],
+     "past_palms": 7.16,
+     "past_gate": 26.83,
+     "twist_deg": -33.7,
+     "flex_deg": 34.7,
+     "dev_deg": 27.2,
+     "elbow_world_step_cm": 1.46,
+     "elbow_world_second_diff_cm": 0.33
+    },
+    {
+     "frame": 1324,
+     "count": 7.35,
+     "elbow_in_his_hand": [
+      0.01978,
+      0.28768,
+      0.18282
+     ],
+     "elbow_world": [
+      0.70432,
+      -2.37471,
+      1.17182
+     ],
+     "past_palms": 5.07,
+     "past_gate": 28.27,
+     "twist_deg": -30.2,
+     "flex_deg": 38.2,
+     "dev_deg": 25.1,
+     "elbow_world_step_cm": 1.45,
+     "elbow_world_second_diff_cm": 0.09
+    },
+    {
+     "frame": 1325,
+     "count": 7.4,
+     "elbow_in_his_hand": [
+      0.00567,
+      0.28254,
+      0.18446
+     ],
+     "elbow_world": [
+      0.70065,
+      -2.36462,
+      1.182
+     ],
+     "past_palms": 0.0,
+     "past_gate": 24.59,
+     "twist_deg": -25.7,
+     "flex_deg": 39.8,
+     "dev_deg": 19.7,
+     "elbow_world_step_cm": 1.48,
+     "elbow_world_second_diff_cm": 0.81
+    },
+    {
+     "frame": 1326,
+     "count": 7.45,
+     "elbow_in_his_hand": [
+      -0.00064,
+      0.27397,
+      0.19359
+     ],
+     "elbow_world": [
+      0.70012,
+      -2.35888,
+      1.1861
+     ],
+     "past_palms": 0.0,
+     "past_gate": 16.47,
+     "twist_deg": -17.1,
+     "flex_deg": 38.6,
+     "dev_deg": 13.7,
+     "elbow_world_step_cm": 0.71,
+     "elbow_world_second_diff_cm": 0.06
+    },
+    {
+     "frame": 1327,
+     "count": 7.5,
+     "elbow_in_his_hand": [
+      -0.0056,
+      0.26359,
+      0.20424
+     ],
+     "elbow_world": [
+      0.69932,
+      -2.35361,
+      1.19036
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.74,
+     "twist_deg": -9.1,
+     "flex_deg": 36.5,
+     "dev_deg": 7.8,
+     "elbow_world_step_cm": 0.68,
+     "elbow_world_second_diff_cm": 0.11
+    },
+    {
+     "frame": 1328,
+     "count": 7.55,
+     "elbow_in_his_hand": [
+      -0.00782,
+      0.25079,
+      0.21718
+     ],
+     "elbow_world": [
+      0.69807,
+      -2.34921,
+      1.19521
+     ],
+     "past_palms": 0.0,
+     "past_gate": 3.63,
+     "twist_deg": -2.1,
+     "flex_deg": 33.3,
+     "dev_deg": 2.5,
+     "elbow_world_step_cm": 0.67,
+     "elbow_world_second_diff_cm": 0.17
+    },
+    {
+     "frame": 1329,
+     "count": 7.6,
+     "elbow_in_his_hand": [
+      -0.00584,
+      0.23675,
+      0.23111
+     ],
+     "elbow_world": [
+      0.69623,
+      -2.34547,
+      1.20156
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": 3.5,
+     "flex_deg": 29.2,
+     "dev_deg": -1.0,
+     "elbow_world_step_cm": 0.76,
+     "elbow_world_second_diff_cm": 0.14
+    },
+    {
+     "frame": 1330,
+     "count": 7.65,
+     "elbow_in_his_hand": [
+      0.00087,
+      0.22135,
+      0.24568
+     ],
+     "elbow_world": [
+      0.69366,
+      -2.34175,
+      1.20907
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": 7.8,
+     "flex_deg": 24.1,
+     "dev_deg": -3.0,
+     "elbow_world_step_cm": 0.88,
+     "elbow_world_second_diff_cm": 0.32
+    },
+    {
+     "frame": 1331,
+     "count": 7.7,
+     "elbow_in_his_hand": [
+      0.00339,
+      0.21136,
+      0.25318
+     ],
+     "elbow_world": [
+      0.6892,
+      -2.33543,
+      1.21637
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": 7.5,
+     "flex_deg": 21.3,
+     "dev_deg": -4.5,
+     "elbow_world_step_cm": 1.06,
+     "elbow_world_second_diff_cm": 0.57
+    },
+    {
+     "frame": 1332,
+     "count": 7.75,
+     "elbow_in_his_hand": [
+      -0.00026,
+      0.20432,
+      0.25615
+     ],
+     "elbow_world": [
+      0.6815,
+      -2.32441,
+      1.22328
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": 3.0,
+     "flex_deg": 20.3,
+     "dev_deg": -6.6,
+     "elbow_world_step_cm": 1.51,
+     "elbow_world_second_diff_cm": 0.67
+    },
+    {
+     "frame": 1333,
+     "count": 7.8,
+     "elbow_in_his_hand": [
+      -0.0103,
+      0.2014,
+      0.25402
+     ],
+     "elbow_world": [
+      0.6704,
+      -2.30824,
+      1.22756
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -5.8,
+     "flex_deg": 21.4,
+     "dev_deg": -9.5,
+     "elbow_world_step_cm": 2.01,
+     "elbow_world_second_diff_cm": 1.02
+    },
+    {
+     "frame": 1334,
+     "count": 7.85,
+     "elbow_in_his_hand": [
+      -0.02435,
+      0.2079,
+      0.24373
+     ],
+     "elbow_world": [
+      0.65847,
+      -2.28621,
+      1.2235
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -19.2,
+     "flex_deg": 25.6,
+     "dev_deg": -11.9,
+     "elbow_world_step_cm": 2.54,
+     "elbow_world_second_diff_cm": 0.93
+    },
+    {
+     "frame": 1335,
+     "count": 7.9,
+     "elbow_in_his_hand": [
+      -0.03864,
+      0.22296,
+      0.225
+     ],
+     "elbow_world": [
+      0.64657,
+      -2.26264,
+      1.21023
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -34.8,
+     "flex_deg": 30.1,
+     "dev_deg": -14.2,
+     "elbow_world_step_cm": 2.95,
+     "elbow_world_second_diff_cm": 1.22
+    },
+    {
+     "frame": 1336,
+     "count": 7.95,
+     "elbow_in_his_hand": [
+      -0.05073,
+      0.24553,
+      0.19523
+     ],
+     "elbow_world": [
+      0.6342,
+      -2.23786,
+      1.18488
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -59.1,
+     "flex_deg": 32.2,
+     "dev_deg": -12.6,
+     "elbow_world_step_cm": 3.76,
+     "elbow_world_second_diff_cm": 0.38
+    },
+    {
+     "frame": 1337,
+     "count": 8.0,
+     "elbow_in_his_hand": [
+      -0.06636,
+      0.27131,
+      0.16562
+     ],
+     "elbow_world": [
+      0.62089,
+      -2.20948,
+      1.16004
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -76.9,
+     "flex_deg": 28.7,
+     "dev_deg": -10.2,
+     "elbow_world_step_cm": 4.0,
+     "elbow_world_second_diff_cm": 0.4
+    },
+    {
+     "frame": 1338,
+     "count": 8.05,
+     "elbow_in_his_hand": [
+      -0.08076,
+      0.29808,
+      0.14057
+     ],
+     "elbow_world": [
+      0.61117,
+      -2.18291,
+      1.13534
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -89.7,
+     "flex_deg": 24.7,
+     "dev_deg": -6.4,
+     "elbow_world_step_cm": 3.76,
+     "elbow_world_second_diff_cm": 0.37
+    },
+    {
+     "frame": 1339,
+     "count": 8.1,
+     "elbow_in_his_hand": [
+      -0.09111,
+      0.32621,
+      0.12518
+     ],
+     "elbow_world": [
+      0.60344,
+      -2.15585,
+      1.11377
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -98.2,
+     "flex_deg": 17.6,
+     "dev_deg": -2.2,
+     "elbow_world_step_cm": 3.54,
+     "elbow_world_second_diff_cm": 0.84
+    },
+    {
+     "frame": 1340,
+     "count": 8.15,
+     "elbow_in_his_hand": [
+      -0.10456,
+      0.35003,
+      0.11382
+     ],
+     "elbow_world": [
+      0.59193,
+      -2.13277,
+      1.09862
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -101.1,
+     "flex_deg": 8.6,
+     "dev_deg": -0.2,
+     "elbow_world_step_cm": 2.99,
+     "elbow_world_second_diff_cm": 0.43
+    },
+    {
+     "frame": 1341,
+     "count": 8.2,
+     "elbow_in_his_hand": [
+      -0.11264,
+      0.37428,
+      0.09956
+     ],
+     "elbow_world": [
+      0.57958,
+      -2.11316,
+      1.08111
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -102.0,
+     "flex_deg": 0.3,
+     "dev_deg": 2.3,
+     "elbow_world_step_cm": 2.9,
+     "elbow_world_second_diff_cm": 0.62
+    },
+    {
+     "frame": 1342,
+     "count": 8.25,
+     "elbow_in_his_hand": [
+      -0.1173,
+      0.39668,
+      0.08344
+     ],
+     "elbow_world": [
+      0.56752,
+      -2.09898,
+      1.06058
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -102.9,
+     "flex_deg": -8.6,
+     "dev_deg": 5.1,
+     "elbow_world_step_cm": 2.77,
+     "elbow_world_second_diff_cm": 0.85
+    },
+    {
+     "frame": 1343,
+     "count": 8.3,
+     "elbow_in_his_hand": [
+      -0.11876,
+      0.41459,
+      0.05743
+     ],
+     "elbow_world": [
+      0.55127,
+      -2.09086,
+      1.04423
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -101.4,
+     "flex_deg": -15.3,
+     "dev_deg": 7.5,
+     "elbow_world_step_cm": 2.44,
+     "elbow_world_second_diff_cm": 0.59
+    },
+    {
+     "frame": 1344,
+     "count": 8.35,
+     "elbow_in_his_hand": [
+      -0.11806,
+      0.42829,
+      0.03368
+     ],
+     "elbow_world": [
+      0.53558,
+      -2.08855,
+      1.02717
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -99.1,
+     "flex_deg": -22.3,
+     "dev_deg": 10.0,
+     "elbow_world_step_cm": 2.33,
+     "elbow_world_second_diff_cm": 1.59
+    },
+    {
+     "frame": 1345,
+     "count": 8.4,
+     "elbow_in_his_hand": [
+      -0.12949,
+      0.42921,
+      0.01186
+     ],
+     "elbow_world": [
+      0.5089,
+      -2.08611,
+      1.02163
+     ],
+     "past_palms": 0.0,
+     "past_gate": 4.99,
+     "twist_deg": -94.0,
+     "flex_deg": -30.4,
+     "dev_deg": 8.5,
+     "elbow_world_step_cm": 2.74,
+     "elbow_world_second_diff_cm": 0.88
+    },
+    {
+     "frame": 1346,
+     "count": 8.45,
+     "elbow_in_his_hand": [
+      -0.13745,
+      0.42121,
+      -0.0086
+     ],
+     "elbow_world": [
+      0.47917,
+      -2.09182,
+      1.01768
+     ],
+     "past_palms": 0.0,
+     "past_gate": 6.64,
+     "twist_deg": -92.0,
+     "flex_deg": -32.9,
+     "dev_deg": 7.7,
+     "elbow_world_step_cm": 3.05,
+     "elbow_world_second_diff_cm": 0.13
+    },
+    {
+     "frame": 1347,
+     "count": 8.5,
+     "elbow_in_his_hand": [
+      -0.14227,
+      0.41225,
+      -0.02497
+     ],
+     "elbow_world": [
+      0.44901,
+      -2.09874,
+      1.01408
+     ],
+     "past_palms": 0.0,
+     "past_gate": 1.66,
+     "twist_deg": -94.2,
+     "flex_deg": -26.7,
+     "dev_deg": 9.9,
+     "elbow_world_step_cm": 3.12,
+     "elbow_world_second_diff_cm": 0.68
+    },
+    {
+     "frame": 1348,
+     "count": 8.55,
+     "elbow_in_his_hand": [
+      -0.14625,
+      0.40512,
+      -0.04179
+     ],
+     "elbow_world": [
+      0.41538,
+      -2.10022,
+      1.00852
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -96.0,
+     "flex_deg": -24.0,
+     "dev_deg": 5.7,
+     "elbow_world_step_cm": 3.41,
+     "elbow_world_second_diff_cm": 0.12
+    },
+    {
+     "frame": 1349,
+     "count": 8.6,
+     "elbow_in_his_hand": [
+      -0.14785,
+      0.40107,
+      -0.05004
+     ],
+     "elbow_world": [
+      0.38186,
+      -2.10047,
+      1.00273
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -97.3,
+     "flex_deg": -22.7,
+     "dev_deg": 3.7,
+     "elbow_world_step_cm": 3.4,
+     "elbow_world_second_diff_cm": 0.34
+    },
+    {
+     "frame": 1350,
+     "count": 8.65,
+     "elbow_in_his_hand": [
+      -0.14795,
+      0.39764,
+      -0.05786
+     ],
+     "elbow_world": [
+      0.34573,
+      -2.09974,
+      0.99886
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -98.0,
+     "flex_deg": -21.3,
+     "dev_deg": 2.1,
+     "elbow_world_step_cm": 3.64,
+     "elbow_world_second_diff_cm": 0.12
+    },
+    {
+     "frame": 1351,
+     "count": 8.7,
+     "elbow_in_his_hand": [
+      -0.14818,
+      0.39478,
+      -0.0639
+     ],
+     "elbow_world": [
+      0.30906,
+      -2.09813,
+      0.99562
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -98.5,
+     "flex_deg": -20.2,
+     "dev_deg": 0.9,
+     "elbow_world_step_cm": 3.68,
+     "elbow_world_second_diff_cm": 0.09
+    },
+    {
+     "frame": 1352,
+     "count": 8.75,
+     "elbow_in_his_hand": [
+      -0.14838,
+      0.39264,
+      -0.06805
+     ],
+     "elbow_world": [
+      0.27244,
+      -2.09583,
+      0.9929
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -98.9,
+     "flex_deg": -19.4,
+     "dev_deg": 0.1,
+     "elbow_world_step_cm": 3.68,
+     "elbow_world_second_diff_cm": 0.28
+    },
+    {
+     "frame": 1353,
+     "count": 8.8,
+     "elbow_in_his_hand": [
+      -0.14882,
+      0.39045,
+      -0.07182
+     ],
+     "elbow_world": [
+      0.23832,
+      -2.094,
+      0.99145
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -99.1,
+     "flex_deg": -18.7,
+     "dev_deg": -0.8,
+     "elbow_world_step_cm": 3.42,
+     "elbow_world_second_diff_cm": 0.13
+    },
+    {
+     "frame": 1354,
+     "count": 8.85,
+     "elbow_in_his_hand": [
+      -0.14906,
+      0.38908,
+      -0.07412
+     ],
+     "elbow_world": [
+      0.20547,
+      -2.09232,
+      0.9902
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -99.3,
+     "flex_deg": -18.2,
+     "dev_deg": -1.3,
+     "elbow_world_step_cm": 3.29,
+     "elbow_world_second_diff_cm": 0.1
+    },
+    {
+     "frame": 1355,
+     "count": 8.9,
+     "elbow_in_his_hand": [
+      -0.14907,
+      0.3878,
+      -0.07644
+     ],
+     "elbow_world": [
+      0.1733,
+      -2.09076,
+      0.98961
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -99.2,
+     "flex_deg": -17.8,
+     "dev_deg": -1.8,
+     "elbow_world_step_cm": 3.22,
+     "elbow_world_second_diff_cm": 0.18
+    },
+    {
+     "frame": 1356,
+     "count": 8.95,
+     "elbow_in_his_hand": [
+      -0.14966,
+      0.38654,
+      -0.07805
+     ],
+     "elbow_world": [
+      0.14296,
+      -2.08935,
+      0.98888
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -99.3,
+     "flex_deg": -17.5,
+     "dev_deg": -2.2,
+     "elbow_world_step_cm": 3.04,
+     "elbow_world_second_diff_cm": null
+    }
+   ],
+   "rows_file": "scratch/m3_dance/r42/out/reach_QH7x.json",
+   "past_palms_max": 7.16,
+   "frames_past_palms": [
+    1319,
+    1320,
+    1321,
+    1322,
+    1323,
+    1324
+   ],
+   "elbow_world_second_diff_cm_max": 1.59,
+   "elbow_world_step_cm_max": 4.0,
+   "twist_deg_step_max": 24.300000000000004
+  },
+  "elbow_path_QH7": {
+   "doc": "her elbow's path for the rig's arm_solve.elbow_path through the exit, count 6.9 to 8.95 (the inverted hold, his exit turn, the release, the hook and the held target), keyed by frame on reach_QH7: elbow_in_his_hand (metres, his left hand bone's frame; field for the arm solve), chosen in the world (exitreach20: his hand bone fitted per frame from the rig's capture, dp2) and read in the world (exitworld20); twist_deg: her forearm's twist at that elbow as the arm model (wrist17.reading) has it, with flex_deg and dev_deg her wrist's reading there (round 21, for the rig to follow)",
+   "field": "elbow_in_his_hand",
+   "rows": [
+    {
+     "frame": 1315,
+     "count": 6.9,
+     "elbow_in_his_hand": [
+      0.05088,
+      0.24626,
+      0.23797
+     ],
+     "elbow_world": [
+      0.73116,
+      -2.40933,
+      1.09617
+     ],
+     "past_palms": 0.0,
+     "past_gate": 3.29,
+     "elbow_world_step_cm": null,
+     "elbow_world_second_diff_cm": null,
+     "twist_deg": -32.4,
+     "flex_deg": 21.0,
+     "dev_deg": 13.5
+    },
+    {
+     "frame": 1316,
+     "count": 6.95,
+     "elbow_in_his_hand": [
+      0.05499,
+      0.25014,
+      0.23491
+     ],
+     "elbow_world": [
+      0.729,
+      -2.40615,
+      1.09815
+     ],
+     "past_palms": 0.0,
+     "past_gate": 5.27,
+     "elbow_world_step_cm": 0.43,
+     "elbow_world_second_diff_cm": 0.22,
+     "twist_deg": -33.3,
+     "flex_deg": 21.2,
+     "dev_deg": 15.4
+    },
+    {
+     "frame": 1317,
+     "count": 7.0,
+     "elbow_in_his_hand": [
+      0.05929,
+      0.2548,
+      0.23086
+     ],
+     "elbow_world": [
+      0.72663,
+      -2.40084,
+      1.10085
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.57,
+     "elbow_world_step_cm": 0.64,
+     "elbow_world_second_diff_cm": 0.16,
+     "twist_deg": -34.2,
+     "flex_deg": 21.5,
+     "dev_deg": 17.6
+    },
+    {
+     "frame": 1318,
+     "count": 7.05,
+     "elbow_in_his_hand": [
+      0.06276,
+      0.25809,
+      0.22783
+     ],
+     "elbow_world": [
+      0.72373,
+      -2.39621,
+      1.10488
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.28,
+     "elbow_world_step_cm": 0.68,
+     "elbow_world_second_diff_cm": 0.34,
+     "twist_deg": -35.0,
+     "flex_deg": 21.7,
+     "dev_deg": 19.3
+    },
+    {
+     "frame": 1319,
+     "count": 7.1,
+     "elbow_in_his_hand": [
+      0.0649,
+      0.25974,
+      0.22625
+     ],
+     "elbow_world": [
+      0.72062,
+      -2.39325,
+      1.11192
+     ],
+     "past_palms": 0.2,
+     "past_gate": 10.2,
+     "elbow_world_step_cm": 0.82,
+     "elbow_world_second_diff_cm": 0.37,
+     "twist_deg": -35.4,
+     "flex_deg": 21.8,
+     "dev_deg": 20.2
+    },
+    {
+     "frame": 1320,
+     "count": 7.15,
+     "elbow_in_his_hand": [
+      0.06511,
+      0.25978,
+      0.22621
+     ],
+     "elbow_world": [
+      0.71748,
+      -2.39217,
+      1.12211
+     ],
+     "past_palms": 0.25,
+     "past_gate": 10.25,
+     "elbow_world_step_cm": 1.07,
+     "elbow_world_second_diff_cm": 0.28,
+     "twist_deg": -35.3,
+     "flex_deg": 21.7,
+     "dev_deg": 20.3
+    },
+    {
+     "frame": 1321,
+     "count": 7.2,
+     "elbow_in_his_hand": [
+      0.06246,
+      0.25988,
+      0.22603
+     ],
+     "elbow_world": [
+      0.71435,
+      -2.39174,
+      1.13506
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.81,
+     "elbow_world_step_cm": 1.33,
+     "elbow_world_second_diff_cm": 0.27,
+     "twist_deg": -34.8,
+     "flex_deg": 22.2,
+     "dev_deg": 19.8
+    },
+    {
+     "frame": 1322,
+     "count": 7.25,
+     "elbow_in_his_hand": [
+      0.05632,
+      0.25962,
+      0.22592
+     ],
+     "elbow_world": [
+      0.71112,
+      -2.39068,
+      1.15064
+     ],
+     "past_palms": 0.0,
+     "past_gate": 8.61,
+     "elbow_world_step_cm": 1.6,
+     "elbow_world_second_diff_cm": 0.43,
+     "twist_deg": -33.6,
+     "flex_deg": 23.2,
+     "dev_deg": 18.6
+    },
+    {
+     "frame": 1323,
+     "count": 7.3,
+     "elbow_in_his_hand": [
+      0.04495,
+      0.26172,
+      0.22249
+     ],
+     "elbow_world": [
+      0.70716,
+      -2.38535,
+      1.16632
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.61,
+     "elbow_world_step_cm": 1.7,
+     "elbow_world_second_diff_cm": 0.35,
+     "twist_deg": -31.5,
+     "flex_deg": 25.8,
+     "dev_deg": 17.2
+    },
+    {
+     "frame": 1324,
+     "count": 7.35,
+     "elbow_in_his_hand": [
+      0.03399,
+      0.2566,
+      0.22575
+     ],
+     "elbow_world": [
+      0.70299,
+      -2.37679,
+      1.18055
+     ],
+     "past_palms": 0.0,
+     "past_gate": 4.02,
+     "elbow_world_step_cm": 1.71,
+     "elbow_world_second_diff_cm": 0.18,
+     "twist_deg": -28.7,
+     "flex_deg": 26.5,
+     "dev_deg": 13.5
+    },
+    {
+     "frame": 1325,
+     "count": 7.4,
+     "elbow_in_his_hand": [
+      0.02644,
+      0.24545,
+      0.23448
+     ],
+     "elbow_world": [
+      0.69879,
+      -2.36646,
+      1.19456
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.79,
+     "elbow_world_second_diff_cm": 0.18,
+     "twist_deg": -26.0,
+     "flex_deg": 25.2,
+     "dev_deg": 8.5
+    },
+    {
+     "frame": 1326,
+     "count": 7.45,
+     "elbow_in_his_hand": [
+      0.02155,
+      0.23116,
+      0.24496
+     ],
+     "elbow_world": [
+      0.69454,
+      -2.35456,
+      1.20761
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.82,
+     "elbow_world_second_diff_cm": 0.2,
+     "twist_deg": -24.1,
+     "flex_deg": 22.6,
+     "dev_deg": 3.8
+    },
+    {
+     "frame": 1327,
+     "count": 7.5,
+     "elbow_in_his_hand": [
+      0.01918,
+      0.21489,
+      0.25563
+     ],
+     "elbow_world": [
+      0.69022,
+      -2.34148,
+      1.21906
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.79,
+     "elbow_world_second_diff_cm": 0.21,
+     "twist_deg": -23.0,
+     "flex_deg": 19.3,
+     "dev_deg": -0.3
+    },
+    {
+     "frame": 1328,
+     "count": 7.55,
+     "elbow_in_his_hand": [
+      0.01989,
+      0.19725,
+      0.26593
+     ],
+     "elbow_world": [
+      0.68582,
+      -2.32773,
+      1.22851
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.73,
+     "elbow_world_second_diff_cm": 0.24,
+     "twist_deg": -22.8,
+     "flex_deg": 15.2,
+     "dev_deg": -3.6
+    },
+    {
+     "frame": 1329,
+     "count": 7.6,
+     "elbow_in_his_hand": [
+      0.02388,
+      0.17893,
+      0.27529
+     ],
+     "elbow_world": [
+      0.68129,
+      -2.31332,
+      1.23572
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.67,
+     "elbow_world_second_diff_cm": 0.26,
+     "twist_deg": -23.4,
+     "flex_deg": 10.7,
+     "dev_deg": -5.9
+    },
+    {
+     "frame": 1330,
+     "count": 7.65,
+     "elbow_in_his_hand": [
+      0.03148,
+      0.16015,
+      0.28348
+     ],
+     "elbow_world": [
+      0.6765,
+      -2.29847,
+      1.24037
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.63,
+     "elbow_world_second_diff_cm": 0.64,
+     "twist_deg": -24.6,
+     "flex_deg": 5.7,
+     "dev_deg": -7.4
+    },
+    {
+     "frame": 1331,
+     "count": 7.7,
+     "elbow_in_his_hand": [
+      0.03247,
+      0.15098,
+      0.2863
+     ],
+     "elbow_world": [
+      0.66995,
+      -2.27785,
+      1.24307
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.18,
+     "elbow_world_second_diff_cm": 0.6,
+     "twist_deg": -30.1,
+     "flex_deg": 3.7,
+     "dev_deg": -8.6
+    },
+    {
+     "frame": 1332,
+     "count": 7.75,
+     "elbow_in_his_hand": [
+      0.03246,
+      0.14809,
+      0.28706
+     ],
+     "elbow_world": [
+      0.6636,
+      -2.26197,
+      1.24207
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.71,
+     "elbow_world_second_diff_cm": 0.73,
+     "twist_deg": -35.4,
+     "flex_deg": 3.2,
+     "dev_deg": -9.0
+    },
+    {
+     "frame": 1333,
+     "count": 7.8,
+     "elbow_in_his_hand": [
+      0.02704,
+      0.15529,
+      0.28416
+     ],
+     "elbow_world": [
+      0.65543,
+      -2.24091,
+      1.2363
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.33,
+     "elbow_world_second_diff_cm": 0.74,
+     "twist_deg": -45.1,
+     "flex_deg": 5.4,
+     "dev_deg": -9.0
+    },
+    {
+     "frame": 1334,
+     "count": 7.85,
+     "elbow_in_his_hand": [
+      0.0256,
+      0.16766,
+      0.27992
+     ],
+     "elbow_world": [
+      0.64853,
+      -2.22452,
+      1.22489
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.11,
+     "elbow_world_second_diff_cm": 0.65,
+     "twist_deg": -55.0,
+     "flex_deg": 8.1,
+     "dev_deg": -7.3
+    },
+    {
+     "frame": 1335,
+     "count": 7.9,
+     "elbow_in_his_hand": [
+      0.02139,
+      0.18996,
+      0.27164
+     ],
+     "elbow_world": [
+      0.64118,
+      -2.20463,
+      1.20801
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.71,
+     "elbow_world_second_diff_cm": 0.65,
+     "twist_deg": -67.1,
+     "flex_deg": 11.3,
+     "dev_deg": -4.8
+    },
+    {
+     "frame": 1336,
+     "count": 7.95,
+     "elbow_in_his_hand": [
+      0.01117,
+      0.21288,
+      0.26719
+     ],
+     "elbow_world": [
+      0.63097,
+      -2.18343,
+      1.1968
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.61,
+     "elbow_world_second_diff_cm": 0.33,
+     "twist_deg": -77.1,
+     "flex_deg": 9.1,
+     "dev_deg": -1.8
+    },
+    {
+     "frame": 1337,
+     "count": 8.0,
+     "elbow_in_his_hand": [
+      -0.00996,
+      0.2544,
+      0.24853
+     ],
+     "elbow_world": [
+      0.61851,
+      -2.16062,
+      1.18739
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.76,
+     "elbow_world_second_diff_cm": 0.32,
+     "twist_deg": -82.7,
+     "flex_deg": 5.7,
+     "dev_deg": 0.8
+    },
+    {
+     "frame": 1338,
+     "count": 8.05,
+     "elbow_in_his_hand": [
+      -0.03323,
+      0.2935,
+      0.22739
+     ],
+     "elbow_world": [
+      0.60694,
+      -2.13656,
+      1.17514
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.94,
+     "elbow_world_second_diff_cm": 0.37,
+     "twist_deg": -87.1,
+     "flex_deg": 2.5,
+     "dev_deg": 3.9
+    },
+    {
+     "frame": 1339,
+     "count": 8.1,
+     "elbow_in_his_hand": [
+      -0.05207,
+      0.33292,
+      0.19897
+     ],
+     "elbow_world": [
+      0.59589,
+      -2.11354,
+      1.15939
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.0,
+     "elbow_world_second_diff_cm": 0.86,
+     "twist_deg": -90.6,
+     "flex_deg": -0.4,
+     "dev_deg": 7.5
+    },
+    {
+     "frame": 1340,
+     "count": 8.15,
+     "elbow_in_his_hand": [
+      -0.06282,
+      0.36804,
+      0.16463
+     ],
+     "elbow_world": [
+      0.58424,
+      -2.09553,
+      1.1367
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.12,
+     "elbow_world_second_diff_cm": 0.87,
+     "twist_deg": -93.2,
+     "flex_deg": -3.1,
+     "dev_deg": 11.6
+    },
+    {
+     "frame": 1341,
+     "count": 8.2,
+     "elbow_in_his_hand": [
+      -0.07848,
+      0.3915,
+      0.13952
+     ],
+     "elbow_world": [
+      0.5676,
+      -2.081,
+      1.12019
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.76,
+     "elbow_world_second_diff_cm": 0.43,
+     "twist_deg": -91.3,
+     "flex_deg": -8.1,
+     "dev_deg": 12.8
+    },
+    {
+     "frame": 1342,
+     "count": 8.25,
+     "elbow_in_his_hand": [
+      -0.08816,
+      0.4115,
+      0.10868
+     ],
+     "elbow_world": [
+      0.549,
+      -2.07006,
+      1.1023
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.8,
+     "elbow_world_second_diff_cm": 0.52,
+     "twist_deg": -89.3,
+     "flex_deg": -13.0,
+     "dev_deg": 14.4
+    },
+    {
+     "frame": 1343,
+     "count": 8.3,
+     "elbow_in_his_hand": [
+      -0.0939,
+      0.42676,
+      0.0781
+     ],
+     "elbow_world": [
+      0.53024,
+      -2.06372,
+      1.08212
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.86,
+     "elbow_world_step_cm": 2.83,
+     "elbow_world_second_diff_cm": 0.53,
+     "twist_deg": -87.0,
+     "flex_deg": -18.0,
+     "dev_deg": 15.9
+    },
+    {
+     "frame": 1344,
+     "count": 8.35,
+     "elbow_in_his_hand": [
+      -0.09613,
+      0.43724,
+      0.04921
+     ],
+     "elbow_world": [
+      0.51194,
+      -2.06253,
+      1.06104
+     ],
+     "past_palms": 0.0,
+     "past_gate": 6.3,
+     "elbow_world_step_cm": 2.79,
+     "elbow_world_second_diff_cm": 1.34,
+     "twist_deg": -84.5,
+     "flex_deg": -23.3,
+     "dev_deg": 17.5
+    },
+    {
+     "frame": 1345,
+     "count": 8.4,
+     "elbow_in_his_hand": [
+      -0.10938,
+      0.4379,
+      0.03093
+     ],
+     "elbow_world": [
+      0.48605,
+      -2.06218,
+      1.05095
+     ],
+     "past_palms": 0.0,
+     "past_gate": 13.06,
+     "elbow_world_step_cm": 2.78,
+     "elbow_world_second_diff_cm": 0.65,
+     "twist_deg": -79.2,
+     "flex_deg": -31.5,
+     "dev_deg": 17.3
+    },
+    {
+     "frame": 1346,
+     "count": 8.45,
+     "elbow_in_his_hand": [
+      -0.12001,
+      0.43166,
+      0.01522
+     ],
+     "elbow_world": [
+      0.45797,
+      -2.06774,
+      1.04237
+     ],
+     "past_palms": 0.0,
+     "past_gate": 16.52,
+     "elbow_world_step_cm": 2.99,
+     "elbow_world_second_diff_cm": 0.23,
+     "twist_deg": -77.3,
+     "flex_deg": -34.8,
+     "dev_deg": 17.5
+    },
+    {
+     "frame": 1347,
+     "count": 8.5,
+     "elbow_in_his_hand": [
+      -0.12832,
+      0.42333,
+      0.00112
+     ],
+     "elbow_world": [
+      0.42985,
+      -2.07564,
+      1.03385
+     ],
+     "past_palms": 0.0,
+     "past_gate": 13.25,
+     "elbow_world_step_cm": 3.04,
+     "elbow_world_second_diff_cm": 0.52,
+     "twist_deg": -81.3,
+     "flex_deg": -29.6,
+     "dev_deg": 18.6
+    },
+    {
+     "frame": 1348,
+     "count": 8.55,
+     "elbow_in_his_hand": [
+      -0.13994,
+      0.41516,
+      -0.01678
+     ],
+     "elbow_world": [
+      0.3995,
+      -2.07926,
+      1.02349
+     ],
+     "past_palms": 0.0,
+     "past_gate": 5.13,
+     "elbow_world_step_cm": 3.23,
+     "elbow_world_second_diff_cm": 0.14,
+     "twist_deg": -85.3,
+     "flex_deg": -28.0,
+     "dev_deg": 12.2
+    },
+    {
+     "frame": 1349,
+     "count": 8.6,
+     "elbow_in_his_hand": [
+      -0.14833,
+      0.4079,
+      -0.02848
+     ],
+     "elbow_world": [
+      0.36838,
+      -2.08261,
+      1.01424
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.71,
+     "elbow_world_step_cm": 3.26,
+     "elbow_world_second_diff_cm": 0.21,
+     "twist_deg": -88.7,
+     "flex_deg": -27.0,
+     "dev_deg": 7.7
+    },
+    {
+     "frame": 1350,
+     "count": 8.65,
+     "elbow_in_his_hand": [
+      -0.1539,
+      0.40254,
+      -0.03553
+     ],
+     "elbow_world": [
+      0.33627,
+      -2.08479,
+      1.0064
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.31,
+     "elbow_world_second_diff_cm": 0.17,
+     "twist_deg": -91.4,
+     "flex_deg": -26.5,
+     "dev_deg": 4.8
+    },
+    {
+     "frame": 1351,
+     "count": 8.7,
+     "elbow_in_his_hand": [
+      -0.15843,
+      0.39831,
+      -0.04018
+     ],
+     "elbow_world": [
+      0.3036,
+      -2.08579,
+      0.9997
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.34,
+     "elbow_world_second_diff_cm": 0.25,
+     "twist_deg": -93.6,
+     "flex_deg": -26.2,
+     "dev_deg": 2.6
+    },
+    {
+     "frame": 1352,
+     "count": 8.75,
+     "elbow_in_his_hand": [
+      -0.1619,
+      0.39424,
+      -0.04539
+     ],
+     "elbow_world": [
+      0.26962,
+      -2.08572,
+      0.99481
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.43,
+     "elbow_world_second_diff_cm": 0.37,
+     "twist_deg": -95.4,
+     "flex_deg": -25.7,
+     "dev_deg": 0.6
+    },
+    {
+     "frame": 1353,
+     "count": 8.8,
+     "elbow_in_his_hand": [
+      -0.16539,
+      0.39113,
+      -0.04744
+     ],
+     "elbow_world": [
+      0.23929,
+      -2.08587,
+      0.99075
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.06,
+     "elbow_world_second_diff_cm": 0.2,
+     "twist_deg": -97.2,
+     "flex_deg": -25.7,
+     "dev_deg": -0.8
+    },
+    {
+     "frame": 1354,
+     "count": 8.85,
+     "elbow_in_his_hand": [
+      -0.16797,
+      0.39027,
+      -0.04511
+     ],
+     "elbow_world": [
+      0.21078,
+      -2.08519,
+      0.98688
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.88,
+     "elbow_world_second_diff_cm": 0.12,
+     "twist_deg": -98.7,
+     "flex_deg": -26.5,
+     "dev_deg": -1.2
+    },
+    {
+     "frame": 1355,
+     "count": 8.9,
+     "elbow_in_his_hand": [
+      -0.16983,
+      0.39033,
+      -0.04148
+     ],
+     "elbow_world": [
+      0.18278,
+      -2.08388,
+      0.98395
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.82,
+     "elbow_world_second_diff_cm": 0.17,
+     "twist_deg": -99.7,
+     "flex_deg": -27.5,
+     "dev_deg": -1.1
+    },
+    {
+     "frame": 1356,
+     "count": 8.95,
+     "elbow_in_his_hand": [
+      -0.17191,
+      0.3907,
+      -0.03619
+     ],
+     "elbow_world": [
+      0.15642,
+      -2.08221,
+      0.98108
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.66,
+     "elbow_world_second_diff_cm": null,
+     "twist_deg": -100.9,
+     "flex_deg": -28.9,
+     "dev_deg": -0.7
+    }
+   ],
+   "past_palms_max": 0.25,
+   "frames_past_palms": [
+    1319,
+    1320
+   ],
+   "elbow_world_second_diff_cm_max": 1.34,
+   "elbow_world_step_cm_max": 3.43,
+   "twist_deg_step_max": 12.099999999999994
+  }
+ },
+ "lead2__follow3@candidate_f84": {
+  "chain": "scratch/m3_dance/grip2/m20/exit_f84/lead2__follow3__b84__exit.json",
+  "key_field": "count",
+  "target": "M (round 3's, rig_table16 chain_I_to_palms_b84's start)",
+  "rig_target": "M from 1816, settled by 1829",
+  "reach_rows": "scratch/m3_dance/r42/out/reach_QH6c.json",
+  "inverted_hold_to_count": 7.85,
+  "release_counts": [
+   7.9,
+   8.45283
+  ],
+  "hook_counts": [
+   8.45983,
+   8.60991
+  ],
+  "target_from_count": 8.64743,
+  "held_to_count": 8.94743,
+  "frames_apart": [
+   1814,
+   1815,
+   1816,
+   1817,
+   1818,
+   1819,
+   1820,
+   1821,
+   1822,
+   1823,
+   1824
+  ],
+  "measure": "scratch/m3_dance/grip2/m20/swivel_mexit_f84/lead2__follow3__b84__exit.json",
+  "measure_totals": {
+   "poses": 89,
+   "samples": 205,
+   "absolute_failures": 0,
+   "depth_over_3mm": 0,
+   "deepest_mm": 1.71,
+   "longest_parted_run_frames": 11,
+   "max_gap_mm": 75.6,
+   "failing": 79,
+   "failing_poses_to_195_deg": 24,
+   "failing_samples_to_195_deg": 54
+  },
+  "exitsum": "scratch/m3_dance/grip2/m20/swivel_mexit_f84/lead2__follow3__b84__exit__exitsum.json",
+  "deepest_on_mm": 1.71,
+  "min_gap_in_air_mm": 11.54,
+  "fingertip_step_cm_per_frame_max": {
+   "his": 0.76,
+   "hers": 3.53
+  },
+  "reach": "scratch/m3_dance/grip2/m20/exit_f84/lead2__follow3__b84__exit__reach84.json",
+  "world_read": "scratch/m3_dance/grip2/m20/exit_f84/lead2__follow3__b84__exit__reach84__world.json",
+  "her_hand_turn_deg_per_frame_max": {
+   "relative_to_his_hand": 18.94,
+   "world": 15.91
+  },
+  "her_palm_step_cm_per_frame_max": {
+   "relative_to_his_hand": 3.35,
+   "world": 4.05
+  },
+  "elbow_world_step_cm_max": 3.28,
+  "elbow_world_second_diff_cm_max": 1.57,
+  "built_with": "palm20.py lead2__follow3 exit beat=84 cr=7.85 relen=0.6 ftime=7 plan2=3,1 bulge=6 appn=6 appod=3 trap=0.1 rotwin=0.0,0.92 rotease=0.7 smoothpath armpath swivelpath qh=QH6c",
+  "status": "candidate, not taken: her fingertips step over 2 cm a frame in the quick hook (the hook is quick because the hook and I/M poses are out of reach on QH6c until about count 8.45 and the hold settles by 8.7)"
+ },
+ "lead2__follow3@84": {
+  "chain": "scratch/m3_dance/grip2/m20/exit_j84/lead2__follow3__b84__exit.json",
+  "key_field": "count",
+  "target": "M (round 3's, rig_table16 chain_I_to_palms_b84's start)",
+  "rig_target": "M from 1816, her hand coming over 1820-1830, settled 1835",
+  "reach_rows": "scratch/m3_dance/r42/out/reach_QH7.json",
+  "inverted_hold_to_count": 7.85,
+  "release_counts": [
+   7.9,
+   8.45727
+  ],
+  "hook_counts": [
+   8.47527,
+   8.86119
+  ],
+  "target_from_count": 8.95767,
+  "held_to_count": 8.95767,
+  "parted_run_frames": [
+   [
+    1813,
+    1824
+   ]
+  ],
+  "measure": "scratch/m3_dance/grip2/m20/swivel_mexit_j84/lead2__follow3__b84__exit.json",
+  "measure_totals": {
+   "poses": 77,
+   "samples": 206,
+   "absolute_failures": 0,
+   "depth_over_3mm": 0,
+   "deepest_mm": 1.71,
+   "longest_parted_run_frames": 12,
+   "max_gap_mm": 76.33,
+   "failing": 69,
+   "failing_poses_to_195_deg": 19,
+   "failing_samples_to_195_deg": 49
+  },
+  "deepest_on_mm": 1.69,
+  "fingertip_step_cm_per_frame_max": {
+   "his": 0.72,
+   "hers": 1.18
+  },
+  "reach": "scratch/m3_dance/grip2/m20/exit_j84/lead2__follow3__b84__exit__reach84.json",
+  "world_read": "scratch/m3_dance/grip2/m20/exit_j84/lead2__follow3__b84__exit__reach84__world.json",
+  "her_hand_turn_deg_per_frame_max": {
+   "relative_to_his_hand": 17.98,
+   "world": 15.32
+  },
+  "her_palm_step_cm_per_frame_max": {
+   "relative_to_his_hand": 3.15,
+   "world": 4.0
+  },
+  "elbow_world_step_cm_max": 3.78,
+  "elbow_world_second_diff_cm_max": 1.57,
+  "built_with": "palm20.py lead2__follow3 exit beat=84 cr=7.85 relen=0.6 ftime=18 plan2=3,1 bulge=6 appn=6 appod=3 trap=0.05 rotwin=0.0,0.92 rotease=0.7 smoothpath armpath swivelpath precurl=4,0.3 qh=QH7",
+  "status": "sent to the coordinator, round 21",
+  "elbow_path": {
+   "doc": "her elbow's path for the rig's arm_solve.elbow_path through the exit, count 6.9 to 8.95 (the inverted hold, his exit turn, the release, the hook and the held target), keyed by frame on reach_QH7x: elbow_in_his_hand (metres, his left hand bone's frame; field for the arm solve), chosen in the world (exitreach20: his hand bone fitted per frame from the rig's capture, dp2) and read in the world (exitworld20); twist_deg: her forearm's twist at that elbow as the arm model (wrist17.reading) has it, with flex_deg and dev_deg her wrist's reading there (round 21, for the rig to follow); re-read on reach_QH7x's rows and capture (rx/QH7xr, rx/QH7xz), the frames the rig plays",
+   "field": "elbow_in_his_hand",
+   "rows": [
+    {
+     "frame": 1793,
+     "count": 6.9,
+     "elbow_in_his_hand": [
+      0.07607,
+      0.2387,
+      0.24507
+     ],
+     "elbow_world": [
+      -0.76275,
+      -2.40578,
+      1.07791
+     ],
+     "past_palms": 0.0,
+     "past_gate": 4.22,
+     "twist_deg": -20.6,
+     "flex_deg": 15.0,
+     "dev_deg": 16.2,
+     "elbow_world_step_cm": null,
+     "elbow_world_second_diff_cm": null
+    },
+    {
+     "frame": 1794,
+     "count": 6.95,
+     "elbow_in_his_hand": [
+      0.08008,
+      0.23774,
+      0.24564
+     ],
+     "elbow_world": [
+      -0.7602,
+      -2.40423,
+      1.08034
+     ],
+     "past_palms": 0.0,
+     "past_gate": 4.73,
+     "twist_deg": -21.3,
+     "flex_deg": 14.2,
+     "dev_deg": 16.8,
+     "elbow_world_step_cm": 0.38,
+     "elbow_world_second_diff_cm": 0.49
+    },
+    {
+     "frame": 1795,
+     "count": 7.0,
+     "elbow_in_his_hand": [
+      0.08199,
+      0.24108,
+      0.24283
+     ],
+     "elbow_world": [
+      -0.75704,
+      -2.40744,
+      1.08196
+     ],
+     "past_palms": 0.0,
+     "past_gate": 6.2,
+     "twist_deg": -21.7,
+     "flex_deg": 14.6,
+     "dev_deg": 18.0,
+     "elbow_world_step_cm": 0.48,
+     "elbow_world_second_diff_cm": 0.09
+    },
+    {
+     "frame": 1796,
+     "count": 7.05,
+     "elbow_in_his_hand": [
+      0.08323,
+      0.24371,
+      0.24056
+     ],
+     "elbow_world": [
+      -0.75354,
+      -2.41029,
+      1.08432
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.31,
+     "twist_deg": -22.1,
+     "flex_deg": 15.0,
+     "dev_deg": 18.9,
+     "elbow_world_step_cm": 0.51,
+     "elbow_world_second_diff_cm": 0.3
+    },
+    {
+     "frame": 1797,
+     "count": 7.1,
+     "elbow_in_his_hand": [
+      0.08324,
+      0.24568,
+      0.23887
+     ],
+     "elbow_world": [
+      -0.74971,
+      -2.41271,
+      1.08968
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.96,
+     "twist_deg": -22.1,
+     "flex_deg": 15.4,
+     "dev_deg": 19.4,
+     "elbow_world_step_cm": 0.7,
+     "elbow_world_second_diff_cm": 0.55
+    },
+    {
+     "frame": 1798,
+     "count": 7.15,
+     "elbow_in_his_hand": [
+      0.07678,
+      0.25097,
+      0.23457
+     ],
+     "elbow_world": [
+      -0.74457,
+      -2.41369,
+      1.10016
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.04,
+     "twist_deg": -26.8,
+     "flex_deg": 17.7,
+     "dev_deg": 19.7,
+     "elbow_world_step_cm": 1.17,
+     "elbow_world_second_diff_cm": 0.2
+    },
+    {
+     "frame": 1799,
+     "count": 7.2,
+     "elbow_in_his_hand": [
+      0.06993,
+      0.25584,
+      0.23016
+     ],
+     "elbow_world": [
+      -0.7397,
+      -2.41642,
+      1.11149
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.7,
+     "twist_deg": -31.3,
+     "flex_deg": 20.0,
+     "dev_deg": 19.9,
+     "elbow_world_step_cm": 1.26,
+     "elbow_world_second_diff_cm": 0.23
+    },
+    {
+     "frame": 1800,
+     "count": 7.25,
+     "elbow_in_his_hand": [
+      0.06288,
+      0.2609,
+      0.225
+     ],
+     "elbow_world": [
+      -0.73501,
+      -2.42124,
+      1.12373
+     ],
+     "past_palms": 0.22,
+     "past_gate": 10.22,
+     "twist_deg": -35.9,
+     "flex_deg": 22.4,
+     "dev_deg": 20.2,
+     "elbow_world_step_cm": 1.4,
+     "elbow_world_second_diff_cm": 0.59
+    },
+    {
+     "frame": 1801,
+     "count": 7.3,
+     "elbow_in_his_hand": [
+      0.05195,
+      0.26762,
+      0.217
+     ],
+     "elbow_world": [
+      -0.72878,
+      -2.42712,
+      1.14152
+     ],
+     "past_palms": 0.64,
+     "past_gate": 11.64,
+     "twist_deg": -34.4,
+     "flex_deg": 26.0,
+     "dev_deg": 20.6,
+     "elbow_world_step_cm": 1.98,
+     "elbow_world_second_diff_cm": 1.06
+    },
+    {
+     "frame": 1802,
+     "count": 7.35,
+     "elbow_in_his_hand": [
+      0.03086,
+      0.27747,
+      0.20118
+     ],
+     "elbow_world": [
+      -0.71848,
+      -2.43977,
+      1.16633
+     ],
+     "past_palms": 1.15,
+     "past_gate": 18.87,
+     "twist_deg": -36.5,
+     "flex_deg": 32.7,
+     "dev_deg": 21.1,
+     "elbow_world_step_cm": 2.97,
+     "elbow_world_second_diff_cm": 1.21
+    },
+    {
+     "frame": 1803,
+     "count": 7.4,
+     "elbow_in_his_hand": [
+      0.01679,
+      0.27935,
+      0.19404
+     ],
+     "elbow_world": [
+      -0.71189,
+      -2.4534,
+      1.17966
+     ],
+     "past_palms": 0.0,
+     "past_gate": 18.94,
+     "twist_deg": -33.4,
+     "flex_deg": 36.3,
+     "dev_deg": 19.7,
+     "elbow_world_step_cm": 2.02,
+     "elbow_world_second_diff_cm": 0.19
+    },
+    {
+     "frame": 1804,
+     "count": 7.45,
+     "elbow_in_his_hand": [
+      0.00291,
+      0.27721,
+      0.1909
+     ],
+     "elbow_world": [
+      -0.70547,
+      -2.4679,
+      1.19135
+     ],
+     "past_palms": 0.0,
+     "past_gate": 14.87,
+     "twist_deg": -29.4,
+     "flex_deg": 38.8,
+     "dev_deg": 16.1,
+     "elbow_world_step_cm": 1.97,
+     "elbow_world_second_diff_cm": 1.02
+    },
+    {
+     "frame": 1805,
+     "count": 7.5,
+     "elbow_in_his_hand": [
+      -0.00315,
+      0.27138,
+      0.19574
+     ],
+     "elbow_world": [
+      -0.70249,
+      -2.47862,
+      1.19426
+     ],
+     "past_palms": 0.0,
+     "past_gate": 12.88,
+     "twist_deg": -21.3,
+     "flex_deg": 38.4,
+     "dev_deg": 11.9,
+     "elbow_world_step_cm": 1.15,
+     "elbow_world_second_diff_cm": 0.84
+    },
+    {
+     "frame": 1806,
+     "count": 7.55,
+     "elbow_in_his_hand": [
+      -0.01524,
+      0.26458,
+      0.19765
+     ],
+     "elbow_world": [
+      -0.69652,
+      -2.49485,
+      1.20281
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.54,
+     "twist_deg": -17.0,
+     "flex_deg": 39.1,
+     "dev_deg": 5.8,
+     "elbow_world_step_cm": 1.93,
+     "elbow_world_second_diff_cm": 0.21
+    },
+    {
+     "frame": 1807,
+     "count": 7.6,
+     "elbow_in_his_hand": [
+      -0.02566,
+      0.25586,
+      0.20154
+     ],
+     "elbow_world": [
+      -0.6907,
+      -2.51197,
+      1.20949
+     ],
+     "past_palms": 0.0,
+     "past_gate": 5.95,
+     "twist_deg": -13.3,
+     "flex_deg": 38.9,
+     "dev_deg": -0.6,
+     "elbow_world_step_cm": 1.93,
+     "elbow_world_second_diff_cm": 0.11
+    },
+    {
+     "frame": 1808,
+     "count": 7.65,
+     "elbow_in_his_hand": [
+      -0.0334,
+      0.24553,
+      0.20767
+     ],
+     "elbow_world": [
+      -0.68478,
+      -2.52955,
+      1.21512
+     ],
+     "past_palms": 0.0,
+     "past_gate": 2.29,
+     "twist_deg": -10.5,
+     "flex_deg": 37.6,
+     "dev_deg": -6.4,
+     "elbow_world_step_cm": 1.94,
+     "elbow_world_second_diff_cm": 0.07
+    },
+    {
+     "frame": 1809,
+     "count": 7.7,
+     "elbow_in_his_hand": [
+      -0.03845,
+      0.23362,
+      0.21583
+     ],
+     "elbow_world": [
+      -0.67845,
+      -2.54718,
+      1.22016
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -9.0,
+     "flex_deg": 35.2,
+     "dev_deg": -11.0,
+     "elbow_world_step_cm": 1.94,
+     "elbow_world_second_diff_cm": 0.17
+    },
+    {
+     "frame": 1810,
+     "count": 7.75,
+     "elbow_in_his_hand": [
+      -0.03896,
+      0.22187,
+      0.22546
+     ],
+     "elbow_world": [
+      -0.67152,
+      -2.56478,
+      1.22358
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -9.2,
+     "flex_deg": 32.1,
+     "dev_deg": -13.6,
+     "elbow_world_step_cm": 1.92,
+     "elbow_world_second_diff_cm": 0.13
+    },
+    {
+     "frame": 1811,
+     "count": 7.8,
+     "elbow_in_his_hand": [
+      -0.03373,
+      0.20936,
+      0.23773
+     ],
+     "elbow_world": [
+      -0.66378,
+      -2.58128,
+      1.22689
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -11.1,
+     "flex_deg": 27.8,
+     "dev_deg": -14.2,
+     "elbow_world_step_cm": 1.85,
+     "elbow_world_second_diff_cm": 0.51
+    },
+    {
+     "frame": 1812,
+     "count": 7.85,
+     "elbow_in_his_hand": [
+      -0.0322,
+      0.20413,
+      0.24195
+     ],
+     "elbow_world": [
+      -0.65635,
+      -2.59806,
+      1.22511
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -17.4,
+     "flex_deg": 26.2,
+     "dev_deg": -14.7,
+     "elbow_world_step_cm": 1.84,
+     "elbow_world_second_diff_cm": 0.94
+    },
+    {
+     "frame": 1813,
+     "count": 7.9,
+     "elbow_in_his_hand": [
+      -0.03917,
+      0.21659,
+      0.23061
+     ],
+     "elbow_world": [
+      -0.65199,
+      -2.6148,
+      1.2144
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -29.3,
+     "flex_deg": 24.6,
+     "dev_deg": -15.1,
+     "elbow_world_step_cm": 2.03,
+     "elbow_world_second_diff_cm": 0.61
+    },
+    {
+     "frame": 1814,
+     "count": 7.95,
+     "elbow_in_his_hand": [
+      -0.04989,
+      0.23283,
+      0.21046
+     ],
+     "elbow_world": [
+      -0.64662,
+      -2.63279,
+      1.19784
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -50.9,
+     "flex_deg": 20.8,
+     "dev_deg": -13.7,
+     "elbow_world_step_cm": 2.5,
+     "elbow_world_second_diff_cm": 0.63
+    },
+    {
+     "frame": 1815,
+     "count": 8.0,
+     "elbow_in_his_hand": [
+      -0.06444,
+      0.25413,
+      0.18525
+     ],
+     "elbow_world": [
+      -0.64323,
+      -2.65525,
+      1.17731
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -66.7,
+     "flex_deg": 16.5,
+     "dev_deg": -13.9,
+     "elbow_world_step_cm": 3.06,
+     "elbow_world_second_diff_cm": 0.35
+    },
+    {
+     "frame": 1816,
+     "count": 8.05,
+     "elbow_in_his_hand": [
+      -0.07908,
+      0.27725,
+      0.16178
+     ],
+     "elbow_world": [
+      -0.64184,
+      -2.67608,
+      1.15913
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -76.5,
+     "flex_deg": 6.1,
+     "dev_deg": -13.9,
+     "elbow_world_step_cm": 2.77,
+     "elbow_world_second_diff_cm": 0.48
+    },
+    {
+     "frame": 1817,
+     "count": 8.1,
+     "elbow_in_his_hand": [
+      -0.09057,
+      0.30059,
+      0.14154
+     ],
+     "elbow_world": [
+      -0.64127,
+      -2.6928,
+      1.14327
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -82.6,
+     "flex_deg": -6.0,
+     "dev_deg": -14.6,
+     "elbow_world_step_cm": 2.3,
+     "elbow_world_second_diff_cm": 0.93
+    },
+    {
+     "frame": 1818,
+     "count": 8.15,
+     "elbow_in_his_hand": [
+      -0.09688,
+      0.32639,
+      0.12018
+     ],
+     "elbow_world": [
+      -0.64339,
+      -2.7029,
+      1.12151
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -89.8,
+     "flex_deg": -18.6,
+     "dev_deg": -15.4,
+     "elbow_world_step_cm": 2.41,
+     "elbow_world_second_diff_cm": 0.58
+    },
+    {
+     "frame": 1819,
+     "count": 8.2,
+     "elbow_in_his_hand": [
+      -0.09877,
+      0.35361,
+      0.09861
+     ],
+     "elbow_world": [
+      -0.64897,
+      -2.70841,
+      1.09923
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -96.9,
+     "flex_deg": -31.8,
+     "dev_deg": -16.3,
+     "elbow_world_step_cm": 2.36,
+     "elbow_world_second_diff_cm": 0.6
+    },
+    {
+     "frame": 1820,
+     "count": 8.25,
+     "elbow_in_his_hand": [
+      -0.09784,
+      0.37976,
+      0.07616
+     ],
+     "elbow_world": [
+      -0.65512,
+      -2.70914,
+      1.0805
+     ],
+     "past_palms": 0.0,
+     "past_gate": 11.74,
+     "twist_deg": -102.3,
+     "flex_deg": -45.0,
+     "dev_deg": -17.4,
+     "elbow_world_step_cm": 1.97,
+     "elbow_world_second_diff_cm": 0.97
+    },
+    {
+     "frame": 1821,
+     "count": 8.3,
+     "elbow_in_his_hand": [
+      -0.09584,
+      0.40393,
+      0.04779
+     ],
+     "elbow_world": [
+      -0.65851,
+      -2.71099,
+      1.07096
+     ],
+     "past_palms": 0.0,
+     "past_gate": 22.51,
+     "twist_deg": -102.2,
+     "flex_deg": -53.0,
+     "dev_deg": -14.1,
+     "elbow_world_step_cm": 1.03,
+     "elbow_world_second_diff_cm": 0.8
+    },
+    {
+     "frame": 1822,
+     "count": 8.35,
+     "elbow_in_his_hand": [
+      -0.10113,
+      0.41755,
+      0.0112
+     ],
+     "elbow_world": [
+      -0.65732,
+      -2.70626,
+      1.06134
+     ],
+     "past_palms": 0.0,
+     "past_gate": 25.59,
+     "twist_deg": -101.6,
+     "flex_deg": -54.7,
+     "dev_deg": -9.3,
+     "elbow_world_step_cm": 1.08,
+     "elbow_world_second_diff_cm": 0.31
+    },
+    {
+     "frame": 1823,
+     "count": 8.4,
+     "elbow_in_his_hand": [
+      -0.10286,
+      0.42548,
+      -0.02227
+     ],
+     "elbow_world": [
+      -0.65354,
+      -2.70132,
+      1.05337
+     ],
+     "past_palms": 0.0,
+     "past_gate": 25.25,
+     "twist_deg": -98.7,
+     "flex_deg": -52.3,
+     "dev_deg": 0.6,
+     "elbow_world_step_cm": 1.01,
+     "elbow_world_second_diff_cm": 1.54
+    },
+    {
+     "frame": 1824,
+     "count": 8.45,
+     "elbow_in_his_hand": [
+      -0.11378,
+      0.41423,
+      -0.05298
+     ],
+     "elbow_world": [
+      -0.63682,
+      -2.69286,
+      1.05288
+     ],
+     "past_palms": 0.0,
+     "past_gate": 21.16,
+     "twist_deg": -96.7,
+     "flex_deg": -49.2,
+     "dev_deg": 0.3,
+     "elbow_world_step_cm": 1.87,
+     "elbow_world_second_diff_cm": 0.89
+    },
+    {
+     "frame": 1825,
+     "count": 8.5,
+     "elbow_in_his_hand": [
+      -0.11778,
+      0.39378,
+      -0.07714
+     ],
+     "elbow_world": [
+      -0.61194,
+      -2.68079,
+      1.05293
+     ],
+     "past_palms": 0.0,
+     "past_gate": 17.77,
+     "twist_deg": -91.1,
+     "flex_deg": -38.9,
+     "dev_deg": 15.0,
+     "elbow_world_step_cm": 2.77,
+     "elbow_world_second_diff_cm": 0.88
+    },
+    {
+     "frame": 1826,
+     "count": 8.55,
+     "elbow_in_his_hand": [
+      -0.12583,
+      0.37672,
+      -0.10542
+     ],
+     "elbow_world": [
+      -0.59335,
+      -2.67353,
+      1.04908
+     ],
+     "past_palms": 0.0,
+     "past_gate": 5.67,
+     "twist_deg": -93.0,
+     "flex_deg": -32.8,
+     "dev_deg": 6.7,
+     "elbow_world_step_cm": 2.03,
+     "elbow_world_second_diff_cm": 0.64
+    },
+    {
+     "frame": 1827,
+     "count": 8.6,
+     "elbow_in_his_hand": [
+      -0.12697,
+      0.364,
+      -0.12507
+     ],
+     "elbow_world": [
+      -0.57494,
+      -2.67179,
+      1.04835
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -92.1,
+     "flex_deg": -28.1,
+     "dev_deg": 2.8,
+     "elbow_world_step_cm": 1.85,
+     "elbow_world_second_diff_cm": 0.4
+    },
+    {
+     "frame": 1828,
+     "count": 8.65,
+     "elbow_in_his_hand": [
+      -0.12535,
+      0.35301,
+      -0.14101
+     ],
+     "elbow_world": [
+      -0.55611,
+      -2.6737,
+      1.04921
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -90.0,
+     "flex_deg": -23.8,
+     "dev_deg": 0.4,
+     "elbow_world_step_cm": 1.9,
+     "elbow_world_second_diff_cm": 0.2
+    },
+    {
+     "frame": 1829,
+     "count": 8.7,
+     "elbow_in_his_hand": [
+      -0.12267,
+      0.34237,
+      -0.15488
+     ],
+     "elbow_world": [
+      -0.53722,
+      -2.67755,
+      1.05068
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -87.4,
+     "flex_deg": -19.9,
+     "dev_deg": -1.3,
+     "elbow_world_step_cm": 1.93,
+     "elbow_world_second_diff_cm": 0.11
+    },
+    {
+     "frame": 1830,
+     "count": 8.75,
+     "elbow_in_his_hand": [
+      -0.11982,
+      0.33385,
+      -0.16506
+     ],
+     "elbow_world": [
+      -0.51915,
+      -2.68194,
+      1.05177
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -84.9,
+     "flex_deg": -16.8,
+     "dev_deg": -2.5,
+     "elbow_world_step_cm": 1.86,
+     "elbow_world_second_diff_cm": 0.23
+    },
+    {
+     "frame": 1831,
+     "count": 8.8,
+     "elbow_in_his_hand": [
+      -0.11806,
+      0.32816,
+      -0.17115
+     ],
+     "elbow_world": [
+      -0.5028,
+      -2.68539,
+      1.05164
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -83.4,
+     "flex_deg": -14.9,
+     "dev_deg": -3.3,
+     "elbow_world_step_cm": 1.67,
+     "elbow_world_second_diff_cm": 0.21
+    },
+    {
+     "frame": 1832,
+     "count": 8.85,
+     "elbow_in_his_hand": [
+      -0.1176,
+      0.32379,
+      -0.17495
+     ],
+     "elbow_world": [
+      -0.48775,
+      -2.68758,
+      1.0504
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -82.6,
+     "flex_deg": -13.7,
+     "dev_deg": -4.0,
+     "elbow_world_step_cm": 1.53,
+     "elbow_world_second_diff_cm": 0.26
+    },
+    {
+     "frame": 1833,
+     "count": 8.9,
+     "elbow_in_his_hand": [
+      -0.11732,
+      0.32398,
+      -0.17498
+     ],
+     "elbow_world": [
+      -0.47524,
+      -2.68991,
+      1.04856
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -82.5,
+     "flex_deg": -13.7,
+     "dev_deg": -3.9,
+     "elbow_world_step_cm": 1.29,
+     "elbow_world_second_diff_cm": 0.43
+    },
+    {
+     "frame": 1834,
+     "count": 8.95,
+     "elbow_in_his_hand": [
+      -0.11988,
+      0.32514,
+      -0.17239
+     ],
+     "elbow_world": [
+      -0.46469,
+      -2.68954,
+      1.04399
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "twist_deg": -84.2,
+     "flex_deg": -14.6,
+     "dev_deg": -4.1,
+     "elbow_world_step_cm": 1.15,
+     "elbow_world_second_diff_cm": null
+    }
+   ],
+   "rows_file": "scratch/m3_dance/r42/out/reach_QH7x.json",
+   "past_palms_max": 1.15,
+   "frames_past_palms": [
+    1800,
+    1801,
+    1802
+   ],
+   "elbow_world_second_diff_cm_max": 1.54,
+   "elbow_world_step_cm_max": 3.06,
+   "twist_deg_step_max": 21.599999999999998
+  },
+  "elbow_path_QH7": {
+   "doc": "her elbow's path for the rig's arm_solve.elbow_path through the exit, count 6.9 to 8.95 (the inverted hold, his exit turn, the release, the hook and the held target), keyed by frame on reach_QH7: elbow_in_his_hand (metres, his left hand bone's frame; field for the arm solve), chosen in the world (exitreach20: his hand bone fitted per frame from the rig's capture, dp2) and read in the world (exitworld20); twist_deg: her forearm's twist at that elbow as the arm model (wrist17.reading) has it, with flex_deg and dev_deg her wrist's reading there (round 21, for the rig to follow)",
+   "field": "elbow_in_his_hand",
+   "rows": [
+    {
+     "frame": 1793,
+     "count": 6.9,
+     "elbow_in_his_hand": [
+      0.07607,
+      0.2387,
+      0.24507
+     ],
+     "elbow_world": [
+      -0.76275,
+      -2.40578,
+      1.07791
+     ],
+     "past_palms": 0.0,
+     "past_gate": 4.22,
+     "elbow_world_step_cm": null,
+     "elbow_world_second_diff_cm": null,
+     "twist_deg": -20.6,
+     "flex_deg": 15.0,
+     "dev_deg": 16.2
+    },
+    {
+     "frame": 1794,
+     "count": 6.95,
+     "elbow_in_his_hand": [
+      0.08008,
+      0.23774,
+      0.24564
+     ],
+     "elbow_world": [
+      -0.7602,
+      -2.40423,
+      1.08034
+     ],
+     "past_palms": 0.0,
+     "past_gate": 4.73,
+     "elbow_world_step_cm": 0.38,
+     "elbow_world_second_diff_cm": 0.49,
+     "twist_deg": -21.3,
+     "flex_deg": 14.2,
+     "dev_deg": 16.8
+    },
+    {
+     "frame": 1795,
+     "count": 7.0,
+     "elbow_in_his_hand": [
+      0.082,
+      0.24108,
+      0.24284
+     ],
+     "elbow_world": [
+      -0.75704,
+      -2.40744,
+      1.08196
+     ],
+     "past_palms": 0.0,
+     "past_gate": 6.2,
+     "elbow_world_step_cm": 0.48,
+     "elbow_world_second_diff_cm": 0.09,
+     "twist_deg": -21.7,
+     "flex_deg": 14.6,
+     "dev_deg": 18.0
+    },
+    {
+     "frame": 1796,
+     "count": 7.05,
+     "elbow_in_his_hand": [
+      0.08323,
+      0.24365,
+      0.24061
+     ],
+     "elbow_world": [
+      -0.75353,
+      -2.4103,
+      1.08432
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.29,
+     "elbow_world_step_cm": 0.51,
+     "elbow_world_second_diff_cm": 0.3,
+     "twist_deg": -22.1,
+     "flex_deg": 15.0,
+     "dev_deg": 18.9
+    },
+    {
+     "frame": 1797,
+     "count": 7.1,
+     "elbow_in_his_hand": [
+      0.08326,
+      0.24541,
+      0.23911
+     ],
+     "elbow_world": [
+      -0.7497,
+      -2.41276,
+      1.08968
+     ],
+     "past_palms": 0.0,
+     "past_gate": 7.89,
+     "elbow_world_step_cm": 0.7,
+     "elbow_world_second_diff_cm": 0.55,
+     "twist_deg": -22.1,
+     "flex_deg": 15.4,
+     "dev_deg": 19.3
+    },
+    {
+     "frame": 1798,
+     "count": 7.15,
+     "elbow_in_his_hand": [
+      0.0768,
+      0.25069,
+      0.23482
+     ],
+     "elbow_world": [
+      -0.74456,
+      -2.41373,
+      1.10016
+     ],
+     "past_palms": 0.0,
+     "past_gate": 8.95,
+     "elbow_world_step_cm": 1.17,
+     "elbow_world_second_diff_cm": 0.2,
+     "twist_deg": -26.7,
+     "flex_deg": 17.6,
+     "dev_deg": 19.6
+    },
+    {
+     "frame": 1799,
+     "count": 7.2,
+     "elbow_in_his_hand": [
+      0.06996,
+      0.25552,
+      0.23046
+     ],
+     "elbow_world": [
+      -0.73968,
+      -2.41646,
+      1.11148
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.61,
+     "elbow_world_step_cm": 1.26,
+     "elbow_world_second_diff_cm": 0.23,
+     "twist_deg": -31.3,
+     "flex_deg": 19.9,
+     "dev_deg": 19.8
+    },
+    {
+     "frame": 1800,
+     "count": 7.25,
+     "elbow_in_his_hand": [
+      0.06291,
+      0.26045,
+      0.22546
+     ],
+     "elbow_world": [
+      -0.73499,
+      -2.4213,
+      1.12373
+     ],
+     "past_palms": 0.08,
+     "past_gate": 10.08,
+     "elbow_world_step_cm": 1.4,
+     "elbow_world_second_diff_cm": 0.62,
+     "twist_deg": -35.8,
+     "flex_deg": 22.3,
+     "dev_deg": 20.1
+    },
+    {
+     "frame": 1801,
+     "count": 7.3,
+     "elbow_in_his_hand": [
+      0.05245,
+      0.26373,
+      0.22131
+     ],
+     "elbow_world": [
+      -0.72858,
+      -2.42728,
+      1.14187
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.31,
+     "elbow_world_step_cm": 2.01,
+     "elbow_world_second_diff_cm": 0.52,
+     "twist_deg": -34.0,
+     "flex_deg": 24.9,
+     "dev_deg": 19.3
+    },
+    {
+     "frame": 1802,
+     "count": 7.35,
+     "elbow_in_his_hand": [
+      0.04035,
+      0.26656,
+      0.21649
+     ],
+     "elbow_world": [
+      -0.72163,
+      -2.43816,
+      1.15835
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.05,
+     "elbow_world_step_cm": 2.09,
+     "elbow_world_second_diff_cm": 0.12,
+     "twist_deg": -31.7,
+     "flex_deg": 27.9,
+     "dev_deg": 18.2
+    },
+    {
+     "frame": 1803,
+     "count": 7.4,
+     "elbow_in_his_hand": [
+      0.02847,
+      0.26393,
+      0.21679
+     ],
+     "elbow_world": [
+      -0.71468,
+      -2.45002,
+      1.17411
+     ],
+     "past_palms": 0.0,
+     "past_gate": 6.38,
+     "elbow_world_step_cm": 2.09,
+     "elbow_world_second_diff_cm": 0.13,
+     "twist_deg": -28.5,
+     "flex_deg": 29.5,
+     "dev_deg": 15.0
+    },
+    {
+     "frame": 1804,
+     "count": 7.45,
+     "elbow_in_his_hand": [
+      0.01852,
+      0.25567,
+      0.22267
+     ],
+     "elbow_world": [
+      -0.70773,
+      -2.46307,
+      1.18933
+     ],
+     "past_palms": 0.0,
+     "past_gate": 2.0,
+     "elbow_world_step_cm": 2.12,
+     "elbow_world_second_diff_cm": 0.24,
+     "twist_deg": -25.3,
+     "flex_deg": 29.3,
+     "dev_deg": 10.1
+    },
+    {
+     "frame": 1805,
+     "count": 7.5,
+     "elbow_in_his_hand": [
+      0.011,
+      0.24392,
+      0.23137
+     ],
+     "elbow_world": [
+      -0.70101,
+      -2.47828,
+      1.20344
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.18,
+     "elbow_world_second_diff_cm": 0.25,
+     "twist_deg": -22.5,
+     "flex_deg": 27.7,
+     "dev_deg": 4.8
+    },
+    {
+     "frame": 1806,
+     "count": 7.55,
+     "elbow_in_his_hand": [
+      0.00652,
+      0.22969,
+      0.24158
+     ],
+     "elbow_world": [
+      -0.69456,
+      -2.49538,
+      1.21596
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.22,
+     "elbow_world_second_diff_cm": 1.05,
+     "twist_deg": -20.8,
+     "flex_deg": 25.0,
+     "dev_deg": 0.2
+    },
+    {
+     "frame": 1807,
+     "count": 7.6,
+     "elbow_in_his_hand": [
+      -0.00268,
+      0.21718,
+      0.24723
+     ],
+     "elbow_world": [
+      -0.68582,
+      -2.52202,
+      1.23216
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.24,
+     "elbow_world_second_diff_cm": 0.62,
+     "twist_deg": -23.9,
+     "flex_deg": 23.7,
+     "dev_deg": -4.7
+    },
+    {
+     "frame": 1808,
+     "count": 7.65,
+     "elbow_in_his_hand": [
+      -0.00826,
+      0.205,
+      0.25276
+     ],
+     "elbow_world": [
+      -0.67818,
+      -2.55198,
+      1.24321
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.28,
+     "elbow_world_second_diff_cm": 0.58,
+     "twist_deg": -28.3,
+     "flex_deg": 21.9,
+     "dev_deg": -8.4
+    },
+    {
+     "frame": 1809,
+     "count": 7.7,
+     "elbow_in_his_hand": [
+      -0.0103,
+      0.19349,
+      0.25832
+     ],
+     "elbow_world": [
+      -0.6716,
+      -2.58358,
+      1.24878
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.28,
+     "elbow_world_second_diff_cm": 0.66,
+     "twist_deg": -33.6,
+     "flex_deg": 19.7,
+     "dev_deg": -10.8
+    },
+    {
+     "frame": 1810,
+     "count": 7.75,
+     "elbow_in_his_hand": [
+      -0.00672,
+      0.18424,
+      0.2642
+     ],
+     "elbow_world": [
+      -0.66608,
+      -2.61465,
+      1.24784
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.16,
+     "elbow_world_second_diff_cm": 0.68,
+     "twist_deg": -40.0,
+     "flex_deg": 17.0,
+     "dev_deg": -11.5
+    },
+    {
+     "frame": 1811,
+     "count": 7.8,
+     "elbow_in_his_hand": [
+      0.0028,
+      0.17626,
+      0.27089
+     ],
+     "elbow_world": [
+      -0.66162,
+      -2.6423,
+      1.24109
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.88,
+     "elbow_world_second_diff_cm": 0.86,
+     "twist_deg": -47.0,
+     "flex_deg": 13.6,
+     "dev_deg": -10.7
+    },
+    {
+     "frame": 1812,
+     "count": 7.85,
+     "elbow_in_his_hand": [
+      0.01027,
+      0.18067,
+      0.27126
+     ],
+     "elbow_world": [
+      -0.65952,
+      -2.66927,
+      1.22615
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.09,
+     "elbow_world_second_diff_cm": 0.96,
+     "twist_deg": -58.4,
+     "flex_deg": 13.3,
+     "dev_deg": -8.4
+    },
+    {
+     "frame": 1813,
+     "count": 7.9,
+     "elbow_in_his_hand": [
+      0.01114,
+      0.20194,
+      0.26413
+     ],
+     "elbow_world": [
+      -0.66073,
+      -2.68817,
+      1.20719
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.68,
+     "elbow_world_second_diff_cm": 0.63,
+     "twist_deg": -70.5,
+     "flex_deg": 11.7,
+     "dev_deg": -5.5
+    },
+    {
+     "frame": 1814,
+     "count": 7.95,
+     "elbow_in_his_hand": [
+      0.00933,
+      0.23208,
+      0.25165
+     ],
+     "elbow_world": [
+      -0.66398,
+      -2.70881,
+      1.18255
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.23,
+     "elbow_world_second_diff_cm": 0.51,
+     "twist_deg": -86.5,
+     "flex_deg": 7.7,
+     "dev_deg": -0.5
+    },
+    {
+     "frame": 1815,
+     "count": 8.0,
+     "elbow_in_his_hand": [
+      0.00944,
+      0.26699,
+      0.23903
+     ],
+     "elbow_world": [
+      -0.67085,
+      -2.7277,
+      1.15483
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 3.42,
+     "elbow_world_second_diff_cm": 0.89,
+     "twist_deg": -95.9,
+     "flex_deg": 1.9,
+     "dev_deg": 4.3
+    },
+    {
+     "frame": 1816,
+     "count": 8.05,
+     "elbow_in_his_hand": [
+      0.00298,
+      0.3123,
+      0.20925
+     ],
+     "elbow_world": [
+      -0.67732,
+      -2.73855,
+      1.13084
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 2.71,
+     "elbow_world_second_diff_cm": 0.93,
+     "twist_deg": -99.6,
+     "flex_deg": -5.1,
+     "dev_deg": 8.2
+    },
+    {
+     "frame": 1817,
+     "count": 8.1,
+     "elbow_in_his_hand": [
+      -0.00635,
+      0.34953,
+      0.1806
+     ],
+     "elbow_world": [
+      -0.68097,
+      -2.74531,
+      1.11474
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 1.78,
+     "elbow_world_second_diff_cm": 1.3,
+     "twist_deg": -98.2,
+     "flex_deg": -13.7,
+     "dev_deg": 10.0
+    },
+    {
+     "frame": 1818,
+     "count": 8.15,
+     "elbow_in_his_hand": [
+      -0.02233,
+      0.37634,
+      0.155
+     ],
+     "elbow_world": [
+      -0.67812,
+      -2.74899,
+      1.10951
+     ],
+     "past_palms": 0.0,
+     "past_gate": 0.0,
+     "elbow_world_step_cm": 0.7,
+     "elbow_world_second_diff_cm": 0.37,
+     "twist_deg": -93.6,
+     "flex_deg": -24.5,
+     "dev_deg": 9.3
+    },
+    {
+     "frame": 1819,
+     "count": 8.2,
+     "elbow_in_his_hand": [
+      -0.03686,
+      0.39843,
+      0.12544
+     ],
+     "elbow_world": [
+      -0.67459,
+      -2.74916,
+      1.10503
+     ],
+     "past_palms": 0.0,
+     "past_gate": 10.5,
+     "elbow_world_step_cm": 0.57,
+     "elbow_world_second_diff_cm": 0.42,
+     "twist_deg": -89.9,
+     "flex_deg": -35.7,
+     "dev_deg": 8.9
+    },
+    {
+     "frame": 1820,
+     "count": 8.25,
+     "elbow_in_his_hand": [
+      -0.05028,
+      0.4146,
+      0.09333
+     ],
+     "elbow_world": [
+      -0.66912,
+      -2.74591,
+      1.10219
+     ],
+     "past_palms": 0.0,
+     "past_gate": 21.92,
+     "elbow_world_step_cm": 0.7,
+     "elbow_world_second_diff_cm": 0.31,
+     "twist_deg": -87.3,
+     "flex_deg": -46.9,
+     "dev_deg": 8.8
+    },
+    {
+     "frame": 1821,
+     "count": 8.3,
+     "elbow_in_his_hand": [
+      -0.06513,
+      0.4248,
+      0.06399
+     ],
+     "elbow_world": [
+      -0.66183,
+      -2.74022,
+      1.09927
+     ],
+     "past_palms": 0.0,
+     "past_gate": 30.36,
+     "elbow_world_step_cm": 0.97,
+     "elbow_world_second_diff_cm": 0.22,
+     "twist_deg": -85.9,
+     "flex_deg": -55.4,
+     "dev_deg": 8.7
+    },
+    {
+     "frame": 1822,
+     "count": 8.35,
+     "elbow_in_his_hand": [
+      -0.08241,
+      0.42935,
+      0.03821
+     ],
+     "elbow_world": [
+      -0.6524,
+      -2.73434,
+      1.09679
+     ],
+     "past_palms": 0.0,
+     "past_gate": 35.06,
+     "elbow_world_step_cm": 1.14,
+     "elbow_world_second_diff_cm": 0.29,
+     "twist_deg": -85.3,
+     "flex_deg": -60.1,
+     "dev_deg": 8.7
+    },
+    {
+     "frame": 1823,
+     "count": 8.4,
+     "elbow_in_his_hand": [
+      -0.10064,
+      0.428,
+      0.01574
+     ],
+     "elbow_world": [
+      -0.64141,
+      -2.72748,
+      1.09207
+     ],
+     "past_palms": 0.0,
+     "past_gate": 36.05,
+     "elbow_world_step_cm": 1.38,
+     "elbow_world_second_diff_cm": 1.43,
+     "twist_deg": -85.1,
+     "flex_deg": -61.0,
+     "dev_deg": 9.1
+    },
+    {
+     "frame": 1824,
+     "count": 8.45,
+     "elbow_in_his_hand": [
+      -0.12495,
+      0.41281,
+      0.00527
+     ],
+     "elbow_world": [
+      -0.61968,
+      -2.71957,
+      1.09671
+     ],
+     "past_palms": 0.0,
+     "past_gate": 35.8,
+     "elbow_world_step_cm": 2.36,
+     "elbow_world_second_diff_cm": 1.55,
+     "twist_deg": -85.0,
+     "flex_deg": -63.5,
+     "dev_deg": 1.6
+    },
+    {
+     "frame": 1825,
+     "count": 8.5,
+     "elbow_in_his_hand": [
+      -0.15175,
+      0.38422,
+      0.00672
+     ],
+     "elbow_world": [
+      -0.58583,
+      -2.71056,
+      1.11101
+     ],
+     "past_palms": 0.0,
+     "past_gate": 39.78,
+     "elbow_world_step_cm": 3.78,
+     "elbow_world_second_diff_cm": 1.57,
+     "twist_deg": -77.1,
+     "flex_deg": -60.7,
+     "dev_deg": 16.6
+    },
+    {
+     "frame": 1826,
+     "count": 8.55,
+     "elbow_in_his_hand": [
+      -0.17408,
+      0.36589,
+      -0.0013
+     ],
+     "elbow_world": [
+      -0.56293,
+      -2.70727,
+      1.11568
+     ],
+     "past_palms": 0.0,
+     "past_gate": 28.22,
+     "elbow_world_step_cm": 2.36,
+     "elbow_world_second_diff_cm": 1.19,
+     "twist_deg": -82.7,
+     "flex_deg": -59.9,
+     "dev_deg": -6.7
+    },
+    {
+     "frame": 1827,
+     "count": 8.6,
+     "elbow_in_his_hand": [
+      -0.18368,
+      0.3562,
+      -0.01415
+     ],
+     "elbow_world": [
+      -0.54707,
+      -2.70533,
+      1.11083
+     ],
+     "past_palms": 0.0,
+     "past_gate": 21.6,
+     "elbow_world_step_cm": 1.67,
+     "elbow_world_second_diff_cm": 1.4,
+     "twist_deg": -86.6,
+     "flex_deg": -57.0,
+     "dev_deg": -15.6
+    },
+    {
+     "frame": 1828,
+     "count": 8.65,
+     "elbow_in_his_hand": [
+      -0.1813,
+      0.35666,
+      -0.03384
+     ],
+     "elbow_world": [
+      -0.53927,
+      -2.70349,
+      1.09459
+     ],
+     "past_palms": 0.0,
+     "past_gate": 17.14,
+     "elbow_world_step_cm": 1.81,
+     "elbow_world_second_diff_cm": 0.1,
+     "twist_deg": -89.5,
+     "flex_deg": -52.3,
+     "dev_deg": -13.1
+    },
+    {
+     "frame": 1829,
+     "count": 8.7,
+     "elbow_in_his_hand": [
+      -0.17514,
+      0.35943,
+      -0.0503
+     ],
+     "elbow_world": [
+      -0.53221,
+      -2.70187,
+      1.07901
+     ],
+     "past_palms": 0.0,
+     "past_gate": 14.05,
+     "elbow_world_step_cm": 1.72,
+     "elbow_world_second_diff_cm": 0.19,
+     "twist_deg": -91.6,
+     "flex_deg": -48.2,
+     "dev_deg": -9.3
+    },
+    {
+     "frame": 1830,
+     "count": 8.75,
+     "elbow_in_his_hand": [
+      -0.16696,
+      0.3627,
+      -0.0654
+     ],
+     "elbow_world": [
+      -0.52544,
+      -2.69838,
+      1.06321
+     ],
+     "past_palms": 0.0,
+     "past_gate": 12.03,
+     "elbow_world_step_cm": 1.75,
+     "elbow_world_second_diff_cm": 0.24,
+     "twist_deg": -93.5,
+     "flex_deg": -44.4,
+     "dev_deg": -5.6
+    },
+    {
+     "frame": 1831,
+     "count": 8.8,
+     "elbow_in_his_hand": [
+      -0.15677,
+      0.3664,
+      -0.07937
+     ],
+     "elbow_world": [
+      -0.51886,
+      -2.69259,
+      1.04806
+     ],
+     "past_palms": 0.0,
+     "past_gate": 10.15,
+     "elbow_world_step_cm": 1.75,
+     "elbow_world_second_diff_cm": 0.56,
+     "twist_deg": -95.2,
+     "flex_deg": -40.7,
+     "dev_deg": -2.0
+    },
+    {
+     "frame": 1832,
+     "count": 8.85,
+     "elbow_in_his_hand": [
+      -0.14515,
+      0.37289,
+      -0.08589
+     ],
+     "elbow_world": [
+      -0.51438,
+      -2.68208,
+      1.03066
+     ],
+     "past_palms": 0.0,
+     "past_gate": 10.47,
+     "elbow_world_step_cm": 2.08,
+     "elbow_world_second_diff_cm": 0.35,
+     "twist_deg": -97.5,
+     "flex_deg": -38.6,
+     "dev_deg": 2.4
+    },
+    {
+     "frame": 1833,
+     "count": 8.9,
+     "elbow_in_his_hand": [
+      -0.13338,
+      0.37846,
+      -0.09204
+     ],
+     "elbow_world": [
+      -0.5099,
+      -2.6681,
+      1.01397
+     ],
+     "past_palms": 0.0,
+     "past_gate": 10.09,
+     "elbow_world_step_cm": 2.22,
+     "elbow_world_second_diff_cm": 0.42,
+     "twist_deg": -100.1,
+     "flex_deg": -36.5,
+     "dev_deg": 6.2
+    },
+    {
+     "frame": 1834,
+     "count": 8.95,
+     "elbow_in_his_hand": [
+      -0.1221,
+      0.38341,
+      -0.09662
+     ],
+     "elbow_world": [
+      -0.50554,
+      -2.65,
+      0.9978
+     ],
+     "past_palms": 0.0,
+     "past_gate": 9.7,
+     "elbow_world_step_cm": 2.47,
+     "elbow_world_second_diff_cm": null,
+     "twist_deg": -103.4,
+     "flex_deg": -34.7,
+     "dev_deg": 9.6
+    }
+   ],
+   "past_palms_max": 0.08,
+   "frames_past_palms": [
+    1800
+   ],
+   "elbow_world_second_diff_cm_max": 1.57,
+   "elbow_world_step_cm_max": 3.78,
+   "twist_deg_step_max": 16.0
+  }
+ }
+}

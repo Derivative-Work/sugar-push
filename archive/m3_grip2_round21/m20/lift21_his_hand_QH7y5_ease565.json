@@ -1,0 +1,1762 @@
+{
+ "_doc": "Round 21 (the coordinator, option (b)): his left hand raised and moved toward her right through the end of lead2/follow3's turn and\nthe inverted hold, so her elbow can sit out there. Offset in the world: up (world z) by UP cm and toward her right (her torso's sideways\naxis, made level) by RT cm, times a weight by count: smoothstep in over c0..c1 (default 5.65..5.9), held to 6.9, smoothstep out over the\nexit's release 6.9..7.85 (her hand is off his then). Reach: at every frame of the ease-in and the hold her arm must reach his moved hand\nwith her wrist inside the palms' limits, for her hand as B (palm_g28z by turn) and C2 (palm_g25x by turn to 5.75, then its hold-on by\ncount); where it can't, the ease-in starts later or the offset is smaller (tried in that order) until every frame reaches.",
+ "up_cm": 15.0,
+ "right_cm": 10.0,
+ "ease_in": [
+  5.65,
+  5.9
+ ],
+ "ease_out": [
+  6.9,
+  7.85
+ ],
+ "lead2__follow3@60": {
+  "scale": 1.0,
+  "ease_in": [
+   5.65,
+   5.9
+  ],
+  "ease_out": [
+   6.9,
+   7.85
+  ],
+  "full_offset_world_cm_at_scale": "up 15.0, toward her right 10.0",
+  "frames": [
+   {
+    "frame": 1291,
+    "count": 5.7,
+    "weight": 0.104,
+    "offset_world_m": [
+     -0.0027,
+     0.01,
+     0.0156
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0054,
+     0.0109,
+     -0.0142
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0097,
+     -0.0037,
+     0.0156
+    ]
+   },
+   {
+    "frame": 1292,
+    "count": 5.75,
+    "weight": 0.352,
+    "offset_world_m": [
+     -0.0044,
+     0.0349,
+     0.0528
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0217,
+     0.0388,
+     -0.0453
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0343,
+     -0.008,
+     0.0528
+    ]
+   },
+   {
+    "frame": 1293,
+    "count": 5.8,
+    "weight": 0.648,
+    "offset_world_m": [
+     -0.0027,
+     0.0647,
+     0.0972
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0421,
+     0.0749,
+     -0.0791
+    ],
+    "offset_in_his_level_chest_m": [
+     0.064,
+     -0.0102,
+     0.0972
+    ]
+   },
+   {
+    "frame": 1294,
+    "count": 5.85,
+    "weight": 0.896,
+    "offset_world_m": [
+     -0.0001,
+     0.0896,
+     0.1344
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0569,
+     0.1065,
+     -0.1073
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0888,
+     -0.0116,
+     0.1344
+    ]
+   },
+   {
+    "frame": 1295,
+    "count": 5.9,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0027,
+     0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0599,
+     0.12,
+     -0.1205
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0994,
+     -0.0113,
+     0.15
+    ]
+   },
+   {
+    "frame": 1296,
+    "count": 5.95,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0039,
+     0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0558,
+     0.1203,
+     -0.1221
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0994,
+     -0.0109,
+     0.15
+    ]
+   },
+   {
+    "frame": 1297,
+    "count": 6.0,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0041,
+     0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0517,
+     0.1202,
+     -0.124
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0994,
+     -0.0112,
+     0.15
+    ]
+   },
+   {
+    "frame": 1298,
+    "count": 6.05,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.004,
+     0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.047,
+     0.1194,
+     -0.1266
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0993,
+     -0.0114,
+     0.15
+    ]
+   },
+   {
+    "frame": 1299,
+    "count": 6.1,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0013,
+     0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0414,
+     0.117,
+     -0.1307
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0991,
+     -0.0135,
+     0.15
+    ]
+   },
+   {
+    "frame": 1300,
+    "count": 6.15,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0023,
+     0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0366,
+     0.1141,
+     -0.1347
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0987,
+     -0.016,
+     0.15
+    ]
+   },
+   {
+    "frame": 1301,
+    "count": 6.2,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0062,
+     0.0998,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0328,
+     0.1112,
+     -0.138
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0983,
+     -0.0183,
+     0.15
+    ]
+   },
+   {
+    "frame": 1302,
+    "count": 6.25,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0099,
+     0.0995,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0295,
+     0.1084,
+     -0.141
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0979,
+     -0.0204,
+     0.15
+    ]
+   },
+   {
+    "frame": 1303,
+    "count": 6.3,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0134,
+     0.0991,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.026,
+     0.1057,
+     -0.1437
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0974,
+     -0.0225,
+     0.15
+    ]
+   },
+   {
+    "frame": 1304,
+    "count": 6.35,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.016,
+     0.0987,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0238,
+     0.1034,
+     -0.1458
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0971,
+     -0.024,
+     0.15
+    ]
+   },
+   {
+    "frame": 1305,
+    "count": 6.4,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0162,
+     0.0987,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0231,
+     0.1021,
+     -0.1468
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0972,
+     -0.0237,
+     0.15
+    ]
+   },
+   {
+    "frame": 1306,
+    "count": 6.45,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0162,
+     0.0987,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0221,
+     0.1006,
+     -0.148
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0973,
+     -0.0233,
+     0.15
+    ]
+   },
+   {
+    "frame": 1307,
+    "count": 6.5,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0159,
+     0.0987,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0212,
+     0.0993,
+     -0.149
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0974,
+     -0.0229,
+     0.15
+    ]
+   },
+   {
+    "frame": 1308,
+    "count": 6.55,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0153,
+     0.0988,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0202,
+     0.0983,
+     -0.1498
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0975,
+     -0.0224,
+     0.15
+    ]
+   },
+   {
+    "frame": 1309,
+    "count": 6.6,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0146,
+     0.0989,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0192,
+     0.0975,
+     -0.1504
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0976,
+     -0.022,
+     0.15
+    ]
+   },
+   {
+    "frame": 1310,
+    "count": 6.65,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0136,
+     0.0991,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0183,
+     0.0969,
+     -0.1509
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0976,
+     -0.0216,
+     0.15
+    ]
+   },
+   {
+    "frame": 1311,
+    "count": 6.7,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0126,
+     0.0992,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0175,
+     0.0965,
+     -0.1513
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0977,
+     -0.0211,
+     0.15
+    ]
+   },
+   {
+    "frame": 1312,
+    "count": 6.75,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0117,
+     0.0993,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0168,
+     0.0963,
+     -0.1515
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0978,
+     -0.0208,
+     0.15
+    ]
+   },
+   {
+    "frame": 1313,
+    "count": 6.8,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0107,
+     0.0994,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.016,
+     0.0964,
+     -0.1515
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0979,
+     -0.0204,
+     0.15
+    ]
+   },
+   {
+    "frame": 1314,
+    "count": 6.85,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0098,
+     0.0995,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0152,
+     0.0968,
+     -0.1513
+    ],
+    "offset_in_his_level_chest_m": [
+     0.098,
+     -0.02,
+     0.15
+    ]
+   },
+   {
+    "frame": 1315,
+    "count": 6.9,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0091,
+     0.0996,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0143,
+     0.0972,
+     -0.1511
+    ],
+    "offset_in_his_level_chest_m": [
+     0.098,
+     -0.0197,
+     0.15
+    ]
+   },
+   {
+    "frame": 1316,
+    "count": 6.95,
+    "weight": 0.992,
+    "offset_world_m": [
+     -0.0085,
+     0.0988,
+     0.1488
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0135,
+     0.0968,
+     -0.1498
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0973,
+     -0.0193,
+     0.1488
+    ]
+   },
+   {
+    "frame": 1317,
+    "count": 7.0,
+    "weight": 0.9691,
+    "offset_world_m": [
+     -0.0082,
+     0.0966,
+     0.1454
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.01,
+     0.0953,
+     -0.1461
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0951,
+     -0.0188,
+     0.1454
+    ]
+   },
+   {
+    "frame": 1318,
+    "count": 7.05,
+    "weight": 0.9331,
+    "offset_world_m": [
+     -0.008,
+     0.093,
+     0.14
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0028,
+     0.0932,
+     -0.14
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0915,
+     -0.0181,
+     0.14
+    ]
+   },
+   {
+    "frame": 1319,
+    "count": 7.1,
+    "weight": 0.8857,
+    "offset_world_m": [
+     -0.0081,
+     0.0882,
+     0.1329
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.008,
+     0.0909,
+     -0.1311
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0868,
+     -0.0175,
+     0.1329
+    ]
+   },
+   {
+    "frame": 1320,
+    "count": 7.15,
+    "weight": 0.8287,
+    "offset_world_m": [
+     -0.0082,
+     0.0825,
+     0.1243
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0218,
+     0.0869,
+     -0.1196
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0811,
+     -0.0171,
+     0.1243
+    ]
+   },
+   {
+    "frame": 1321,
+    "count": 7.2,
+    "weight": 0.7638,
+    "offset_world_m": [
+     -0.0086,
+     0.0759,
+     0.1146
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0376,
+     0.0792,
+     -0.1062
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0746,
+     -0.0166,
+     0.1146
+    ]
+   },
+   {
+    "frame": 1322,
+    "count": 7.25,
+    "weight": 0.6928,
+    "offset_world_m": [
+     -0.0089,
+     0.0687,
+     0.1039
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0524,
+     0.0686,
+     -0.0903
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0674,
+     -0.0161,
+     0.1039
+    ]
+   },
+   {
+    "frame": 1323,
+    "count": 7.3,
+    "weight": 0.6174,
+    "offset_world_m": [
+     -0.009,
+     0.0611,
+     0.0926
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0639,
+     0.0543,
+     -0.0732
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0599,
+     -0.0152,
+     0.0926
+    ]
+   },
+   {
+    "frame": 1324,
+    "count": 7.35,
+    "weight": 0.5394,
+    "offset_world_m": [
+     -0.0087,
+     0.0532,
+     0.0809
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0689,
+     0.0418,
+     -0.0545
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0521,
+     -0.0138,
+     0.0809
+    ]
+   },
+   {
+    "frame": 1325,
+    "count": 7.4,
+    "weight": 0.4606,
+    "offset_world_m": [
+     -0.0081,
+     0.0453,
+     0.0691
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0679,
+     0.0306,
+     -0.0366
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0444,
+     -0.0121,
+     0.0691
+    ]
+   },
+   {
+    "frame": 1326,
+    "count": 7.45,
+    "weight": 0.3826,
+    "offset_world_m": [
+     -0.0072,
+     0.0376,
+     0.0574
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0622,
+     0.0207,
+     -0.0213
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0369,
+     -0.0102,
+     0.0574
+    ]
+   },
+   {
+    "frame": 1327,
+    "count": 7.5,
+    "weight": 0.3072,
+    "offset_world_m": [
+     -0.006,
+     0.0301,
+     0.0461
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0532,
+     0.0126,
+     -0.0091
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0296,
+     -0.0083,
+     0.0461
+    ]
+   },
+   {
+    "frame": 1328,
+    "count": 7.55,
+    "weight": 0.2362,
+    "offset_world_m": [
+     -0.0049,
+     0.0231,
+     0.0354
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0421,
+     0.0063,
+     -0.0007
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0227,
+     -0.0064,
+     0.0354
+    ]
+   },
+   {
+    "frame": 1329,
+    "count": 7.6,
+    "weight": 0.1713,
+    "offset_world_m": [
+     -0.0037,
+     0.0167,
+     0.0257
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0306,
+     0.002,
+     0.004
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0165,
+     -0.0046,
+     0.0257
+    ]
+   },
+   {
+    "frame": 1330,
+    "count": 7.65,
+    "weight": 0.1143,
+    "offset_world_m": [
+     -0.0025,
+     0.0111,
+     0.0171
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0199,
+     -0.0003,
+     0.0054
+    ],
+    "offset_in_his_level_chest_m": [
+     0.011,
+     -0.0031,
+     0.0171
+    ]
+   },
+   {
+    "frame": 1331,
+    "count": 7.7,
+    "weight": 0.0669,
+    "offset_world_m": [
+     -0.0016,
+     0.0065,
+     0.01
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0113,
+     -0.0008,
+     0.0041
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0064,
+     -0.0018,
+     0.01
+    ]
+   },
+   {
+    "frame": 1332,
+    "count": 7.75,
+    "weight": 0.0309,
+    "offset_world_m": [
+     -0.0007,
+     0.003,
+     0.0046
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0051,
+     -0.0005,
+     0.0022
+    ],
+    "offset_in_his_level_chest_m": [
+     0.003,
+     -0.0008,
+     0.0046
+    ]
+   },
+   {
+    "frame": 1333,
+    "count": 7.8,
+    "weight": 0.008,
+    "offset_world_m": [
+     -0.0002,
+     0.0008,
+     0.0012
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0013,
+     -0.0001,
+     0.0006
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0008,
+     -0.0002,
+     0.0012
+    ]
+   }
+  ]
+ },
+ "lead2__follow3@84": {
+  "scale": 1.0,
+  "ease_in": [
+   5.65,
+   5.9
+  ],
+  "ease_out": [
+   6.9,
+   7.85
+  ],
+  "full_offset_world_cm_at_scale": "up 15.0, toward her right 10.0",
+  "frames": [
+   {
+    "frame": 1769,
+    "count": 5.7,
+    "weight": 0.104,
+    "offset_world_m": [
+     0.003,
+     -0.01,
+     0.0156
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0049,
+     0.011,
+     -0.0144
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0096,
+     -0.0041,
+     0.0156
+    ]
+   },
+   {
+    "frame": 1770,
+    "count": 5.75,
+    "weight": 0.352,
+    "offset_world_m": [
+     0.0047,
+     -0.0349,
+     0.0528
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0209,
+     0.0388,
+     -0.0457
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0341,
+     -0.0087,
+     0.0528
+    ]
+   },
+   {
+    "frame": 1771,
+    "count": 5.8,
+    "weight": 0.648,
+    "offset_world_m": [
+     0.0024,
+     -0.0648,
+     0.0972
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0417,
+     0.0748,
+     -0.0794
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0639,
+     -0.0105,
+     0.0972
+    ]
+   },
+   {
+    "frame": 1772,
+    "count": 5.85,
+    "weight": 0.896,
+    "offset_world_m": [
+     -0.0007,
+     -0.0896,
+     0.1344
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0578,
+     0.1076,
+     -0.1057
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0888,
+     -0.0117,
+     0.1344
+    ]
+   },
+   {
+    "frame": 1773,
+    "count": 5.9,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0038,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0625,
+     0.1225,
+     -0.1165
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0994,
+     -0.0113,
+     0.15
+    ]
+   },
+   {
+    "frame": 1774,
+    "count": 5.95,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.005,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0586,
+     0.1231,
+     -0.118
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0994,
+     -0.011,
+     0.15
+    ]
+   },
+   {
+    "frame": 1775,
+    "count": 6.0,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0053,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0546,
+     0.123,
+     -0.1199
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0994,
+     -0.0113,
+     0.15
+    ]
+   },
+   {
+    "frame": 1776,
+    "count": 6.05,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0051,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0511,
+     0.1223,
+     -0.1222
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0993,
+     -0.0114,
+     0.15
+    ]
+   },
+   {
+    "frame": 1777,
+    "count": 6.1,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0044,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0472,
+     0.1204,
+     -0.1256
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0995,
+     -0.0105,
+     0.15
+    ]
+   },
+   {
+    "frame": 1778,
+    "count": 6.15,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0,
+     -0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0419,
+     0.1169,
+     -0.1307
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0992,
+     -0.0124,
+     0.15
+    ]
+   },
+   {
+    "frame": 1779,
+    "count": 6.2,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0047,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0371,
+     0.1128,
+     -0.1356
+    ],
+    "offset_in_his_level_chest_m": [
+     0.099,
+     -0.014,
+     0.15
+    ]
+   },
+   {
+    "frame": 1780,
+    "count": 6.25,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0093,
+     -0.0996,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0328,
+     0.1084,
+     -0.1403
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0989,
+     -0.015,
+     0.15
+    ]
+   },
+   {
+    "frame": 1781,
+    "count": 6.3,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0125,
+     -0.0992,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0294,
+     0.1045,
+     -0.144
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0989,
+     -0.0148,
+     0.15
+    ]
+   },
+   {
+    "frame": 1782,
+    "count": 6.35,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0125,
+     -0.0992,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0283,
+     0.1021,
+     -0.1459
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0993,
+     -0.0118,
+     0.15
+    ]
+   },
+   {
+    "frame": 1783,
+    "count": 6.4,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0111,
+     -0.0994,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0276,
+     0.1004,
+     -0.1471
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0995,
+     -0.0097,
+     0.15
+    ]
+   },
+   {
+    "frame": 1784,
+    "count": 6.45,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0096,
+     -0.0995,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0272,
+     0.0991,
+     -0.1481
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0997,
+     -0.0078,
+     0.15
+    ]
+   },
+   {
+    "frame": 1785,
+    "count": 6.5,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0082,
+     -0.0997,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0269,
+     0.0983,
+     -0.1487
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0998,
+     -0.0061,
+     0.15
+    ]
+   },
+   {
+    "frame": 1786,
+    "count": 6.55,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0067,
+     -0.0998,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0259,
+     0.098,
+     -0.1491
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0999,
+     -0.0046,
+     0.15
+    ]
+   },
+   {
+    "frame": 1787,
+    "count": 6.6,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0052,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0242,
+     0.0983,
+     -0.1492
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0999,
+     -0.0033,
+     0.15
+    ]
+   },
+   {
+    "frame": 1788,
+    "count": 6.65,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0037,
+     -0.0999,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0222,
+     0.0987,
+     -0.1492
+    ],
+    "offset_in_his_level_chest_m": [
+     0.1,
+     -0.0022,
+     0.15
+    ]
+   },
+   {
+    "frame": 1789,
+    "count": 6.7,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0023,
+     -0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0204,
+     0.0991,
+     -0.1492
+    ],
+    "offset_in_his_level_chest_m": [
+     0.1,
+     -0.0013,
+     0.15
+    ]
+   },
+   {
+    "frame": 1790,
+    "count": 6.75,
+    "weight": 1.0,
+    "offset_world_m": [
+     0.0009,
+     -0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0188,
+     0.0996,
+     -0.1491
+    ],
+    "offset_in_his_level_chest_m": [
+     0.1,
+     -0.0006,
+     0.15
+    ]
+   },
+   {
+    "frame": 1791,
+    "count": 6.8,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0002,
+     -0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0173,
+     0.1001,
+     -0.1489
+    ],
+    "offset_in_his_level_chest_m": [
+     0.1,
+     0.0001,
+     0.15
+    ]
+   },
+   {
+    "frame": 1792,
+    "count": 6.85,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0012,
+     -0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0143,
+     0.1001,
+     -0.1493
+    ],
+    "offset_in_his_level_chest_m": [
+     0.1,
+     0.0006,
+     0.15
+    ]
+   },
+   {
+    "frame": 1793,
+    "count": 6.9,
+    "weight": 1.0,
+    "offset_world_m": [
+     -0.0018,
+     -0.1,
+     0.15
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0146,
+     0.1012,
+     -0.1485
+    ],
+    "offset_in_his_level_chest_m": [
+     0.1,
+     0.001,
+     0.15
+    ]
+   },
+   {
+    "frame": 1794,
+    "count": 6.95,
+    "weight": 0.992,
+    "offset_world_m": [
+     -0.0022,
+     -0.0992,
+     0.1488
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0149,
+     0.101,
+     -0.1468
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0992,
+     0.0013,
+     0.1488
+    ]
+   },
+   {
+    "frame": 1795,
+    "count": 7.0,
+    "weight": 0.9691,
+    "offset_world_m": [
+     -0.0023,
+     -0.0969,
+     0.1454
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0129,
+     0.0993,
+     -0.1432
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0969,
+     0.0014,
+     0.1454
+    ]
+   },
+   {
+    "frame": 1796,
+    "count": 7.05,
+    "weight": 0.9331,
+    "offset_world_m": [
+     -0.0022,
+     -0.0933,
+     0.14
+    ],
+    "offset_in_his_hand_bone_m": [
+     0.0077,
+     0.0968,
+     -0.1374
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0933,
+     0.0014,
+     0.14
+    ]
+   },
+   {
+    "frame": 1797,
+    "count": 7.1,
+    "weight": 0.8857,
+    "offset_world_m": [
+     -0.0019,
+     -0.0885,
+     0.1329
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0009,
+     0.0941,
+     -0.129
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0886,
+     0.0011,
+     0.1329
+    ]
+   },
+   {
+    "frame": 1798,
+    "count": 7.15,
+    "weight": 0.8287,
+    "offset_world_m": [
+     -0.0015,
+     -0.0829,
+     0.1243
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0013,
+     0.0879,
+     -0.1208
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0829,
+     0.0004,
+     0.1243
+    ]
+   },
+   {
+    "frame": 1799,
+    "count": 7.2,
+    "weight": 0.7638,
+    "offset_world_m": [
+     -0.0009,
+     -0.0764,
+     0.1146
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0022,
+     0.0809,
+     -0.1114
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0764,
+     -0.0005,
+     0.1146
+    ]
+   },
+   {
+    "frame": 1800,
+    "count": 7.25,
+    "weight": 0.6928,
+    "offset_world_m": [
+     -0.0002,
+     -0.0693,
+     0.1039
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0034,
+     0.0731,
+     -0.1012
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0693,
+     -0.0014,
+     0.1039
+    ]
+   },
+   {
+    "frame": 1801,
+    "count": 7.3,
+    "weight": 0.6174,
+    "offset_world_m": [
+     0.0004,
+     -0.0617,
+     0.0926
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0224,
+     0.0655,
+     -0.0871
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0617,
+     -0.0021,
+     0.0926
+    ]
+   },
+   {
+    "frame": 1802,
+    "count": 7.35,
+    "weight": 0.5394,
+    "offset_world_m": [
+     0.0009,
+     -0.0539,
+     0.0809
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.036,
+     0.0549,
+     -0.0718
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0539,
+     -0.0024,
+     0.0809
+    ]
+   },
+   {
+    "frame": 1803,
+    "count": 7.4,
+    "weight": 0.4606,
+    "offset_world_m": [
+     0.0011,
+     -0.046,
+     0.0691
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0437,
+     0.0436,
+     -0.0555
+    ],
+    "offset_in_his_level_chest_m": [
+     0.046,
+     -0.0024,
+     0.0691
+    ]
+   },
+   {
+    "frame": 1804,
+    "count": 7.45,
+    "weight": 0.3826,
+    "offset_world_m": [
+     0.0011,
+     -0.0382,
+     0.0574
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0459,
+     0.0327,
+     -0.0398
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0382,
+     -0.0021,
+     0.0574
+    ]
+   },
+   {
+    "frame": 1805,
+    "count": 7.5,
+    "weight": 0.3072,
+    "offset_world_m": [
+     0.001,
+     -0.0307,
+     0.0461
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0434,
+     0.0228,
+     -0.0258
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0307,
+     -0.0018,
+     0.0461
+    ]
+   },
+   {
+    "frame": 1806,
+    "count": 7.55,
+    "weight": 0.2362,
+    "offset_world_m": [
+     0.0009,
+     -0.0236,
+     0.0354
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0374,
+     0.0144,
+     -0.0144
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0236,
+     -0.0014,
+     0.0354
+    ]
+   },
+   {
+    "frame": 1807,
+    "count": 7.6,
+    "weight": 0.1713,
+    "offset_world_m": [
+     0.0007,
+     -0.0171,
+     0.0257
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0292,
+     0.008,
+     -0.0062
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0171,
+     -0.001,
+     0.0257
+    ]
+   },
+   {
+    "frame": 1808,
+    "count": 7.65,
+    "weight": 0.1143,
+    "offset_world_m": [
+     0.0005,
+     -0.0114,
+     0.0171
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0203,
+     0.0036,
+     -0.0011
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0114,
+     -0.0007,
+     0.0171
+    ]
+   },
+   {
+    "frame": 1809,
+    "count": 7.7,
+    "weight": 0.0669,
+    "offset_world_m": [
+     0.0003,
+     -0.0067,
+     0.01
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.012,
+     0.001,
+     0.0011
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0067,
+     -0.0004,
+     0.01
+    ]
+   },
+   {
+    "frame": 1810,
+    "count": 7.75,
+    "weight": 0.0309,
+    "offset_world_m": [
+     0.0002,
+     -0.0031,
+     0.0046
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0054,
+     -0.0001,
+     0.0013
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0031,
+     -0.0002,
+     0.0046
+    ]
+   },
+   {
+    "frame": 1811,
+    "count": 7.8,
+    "weight": 0.008,
+    "offset_world_m": [
+     0.0,
+     -0.0008,
+     0.0012
+    ],
+    "offset_in_his_hand_bone_m": [
+     -0.0013,
+     -0.0002,
+     0.0005
+    ],
+    "offset_in_his_level_chest_m": [
+     0.0008,
+     -0.0001,
+     0.0012
+    ]
+   }
+  ]
+ },
+ "rows_from": "QH7y5"
+}
