@@ -36961,3 +36961,146 @@ make a render for me to make a final call"; the rig renders both arms).
 - **Process:**
   - It ran beside another project's render (`m2_lectern`) from about 00:21, at 6 plan jobs and 2 Blenders once I asked. Before that it was running 19 plan workers.
   - `MAXBL` now caps Blenders in its scripts.
+
+## 179. 2026-12-09 — M3/M5: the hold's round 25: her hand turning counterclockwise through her turn is injury-free to about count 5.6, then her forearm runs past its range at the end of her turn for every angle; finger shapes and his hand turned to 45 degrees don't close it; the question went to the human (built by a subagent, reviewed by the agent; human interventions 72, 73; decisions 200, 201)
+
+### Round 25: her hand turns counterclockwise through her turn (human interventions 72, decisions 200) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m23/` and `m20/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`.
+Nothing was committed or deleted. While another project's render (m2_lectern) ran, I used at most 3 workers.
+
+**The brief.** The human, after the rig's render of QH8b (safe) and QH8bOut (forced): "Ah I see it now -- it looks like you're not
+including the ability for the follow's hand to rotate relative to the lead's during the move in the search space, which is how they
+end up in the inverted hold at the end. It should rotate gradually counterclockwise during the follow's turn".
+The coordinator, on QH8a6 at 60:
+1. Extend the contact table counterclockwise past -180 to about -240, with slides.
+2. seatelbow23 with a gradual, one-way counterclockwise prior (reversal penalised hard; about 4-7 degrees a frame, at most 20). Joint
+   check hard, contact, whole-hand limits, elbow out where allowed. Report the injury frames, elbow out by stretch against D24, the rate
+   per frame, and the hold's angle.
+3. If it passes, build one count-keyed hand (from the rise at 2.75 through the hold to the exit's seats), contact-measure it, and
+   export the paths ("D25") with forearm fields.
+4. Fix palm_hd6's index-over at 1246 (count 3.4, in the rise).
+
+**The contact table, counterclockwise.**
+- palm20 table psimin=-247.5 psimax=-217.5 psistep=7.5, slides -3..3, pivots hers/his/mid (tag _ccw25; 375 seats). With
+  m23/seats23.py: 468 resting seats (the 422 kept as m23/seats23_422.json). By unwrapped angle: -255: 16, -247.5: 24, -240: 23,
+  -232.5: 18, -225: 17, -217.5: 14, -210: 8, -202.5: 8.
+- That still left a hole: -195 and -187.5 had nothing resting, and -180..-150 only 2-4 each. On the round 22 table (_ccw22) almost
+  every seat there reads "deep" at nu 10 mm, the seat search's cap (round 22 had noted that the seats past -90 about his palm rest at
+  15-20 mm). Re-tabled with seathi=20: psi -202.5..-135, slides -3..3, the three pivots (tag _ccw25b; 750 seats).
+
+**Variant 2 of the rig's raise** (QH8v2: the low hold to 2.4, a squeezed hand-off 2.4-2.65, his raise held to 2.3): no palm-to-palm seat is
+free before 2.7. At 2.0-2.5 almost every seat is out of her reach; 2.55-2.65 are blocked by wrist flexion or extension with deviation.
+First free: 2.7 (+15, +22.5). Over QH8a5, a1, a2 and v2, palm to palm first works at about 2.6-2.7.
+- The _ccw25b re-table added only 5 resting seats (473 in all). -195 and -187.5 rest nowhere even at 20 mm, because her fingers go
+  through his at those angles, so one 22.5-degree step (-180 to -202.5) stays (allowed by the coordinator).
+
+**The free map on QH8a6** (seatjoint23 over the 473 seats, his hand as played; free = an elbow injury-free and inside the palms):
+- Counterclockwise seats are free most of the way:
+
+  | Count | Free down to |
+  |---|---|
+  | 4.3-4.6 | -180 |
+  | 4.7-4.9 | -135 |
+  | 5.0 | -75 |
+  | 5.1-5.75 | -180 |
+
+- At the end of her turn they close: 5.8 only to -120; 5.95 only to -112.5; 6.0 only -255 or above -60. The blocker is her forearm's
+  pronation for every seat from -120 to -200. The hold seats (-202.5..-255) are free from 6.05-6.1, with a flicker at 5.85-5.9.
+- His hand turned (exitturn23 over 5.6-6.2: about his forearm -30..60, in his palm's plane +-30; her seat -255..-45; both arms checked):
+  free states at every frame. The smallest turn (+-15 about his forearm at 5.65-6.0) takes her hand -180 (5.6), -202.5, -210, -217.5,
+  -232.5 (6.0), one frame short (5.95).
+
+**seatelbow23, counterclockwise.**
+- New: wrap=, mono=ccw (one way), psiref= and wref= (a reference angle by count), wrate and rsoft (the rate spread), hard= (a finite
+  penalty, so a path that has to break a limit shows where), histurns, turnwin and turnstep (his hand turning about his forearm as a
+  state, his arm checked with his elbow free), and broken_steps in the output.
+- Runs C1-C4 (his hand as played) and E1-E9 (his turn +-15, and +-30 in E9):
+  - Injury-free from 0 at 2.75 through 5.6: -45 at 3.75, about -75 to 5.15, -120 by 5.45-5.6.
+  - Elbow out about +13.5 (2.75-3.75), +7.6 (3.75-4.35), -4..-7 (4.35-5.3), +11 (5.3-5.7). Rate 2-4 degrees a frame, at most 15.
+  - At 5.65-6.05 (8-9 frames) there is no continuous injury-free state. E8 and E9 keep turning to -172.5 (pronation 130-177, radial
+    deviation 54-75), then jump 45 degrees and 15.5 cm of palm to the hold seat at 142.5 (-217.5): supination 117-127 and wrist
+    extension 82-90 at 5.95-6.05. The hold is free from 6.1.
+  - Why:
+    - her forearm at the end of her turn;
+    - 15 cm of palm between the counterclockwise seats about his palm's middle and the hold seats about hers, with nothing resting at
+      -195/-187.5;
+    - the free elbows switching sides frame to frame.
+- Sent to the coordinator with the options: (a) his hand turning more (45-60 about his forearm, -30 in-plane, free frame by frame
+  from 5.6), (b) the hold reached earlier, (c) a body change at the end of her turn (the rig), (d) accepting frames past the injury
+  line (out). Nothing built or measured until the coordinator decides.
+
+**(e) Her finger shape as a state** (the coordinator: real hands get through the inverted angle by reshaping their fingers).
+- Shapes: flatter F (2/1/0), current C (8/5/3), mid M (18/22/14), curled K (30/40/25); spread not varied. A new pivot about her fingers'
+  line ("fing": her middle finger's middle joint) in palm20 (pivot_pt). Archived before: palm20_before_round25_fing.py.
+- Tables (seat cap 20 mm, slides -3/0/3):
+  - -232.5..-172.5 for F/M/K about hers, his and her fingers' line, and C about her fingers' line (_shF25, _shM25, _shK25, _shC25);
+  - extended about her fingers' line to -165..-45 (_fgC25, _fgM25, _fgK25) and -37.5..0 (_fzC25, _fzM25, _fzK25).
+  - m23/seats25.py (seats23.py per shape, keyed "SHAPE|key", her fingers set to that shape): 312 shape seats, 785 with seats23.
+  - Curled seats about her fingers' line rest at every 7.5 degrees from 0 to -232.5. The -187.5/-195 hole is closed.
+- The joint check on QH8a6 (his hand as played), seats about her fingers' line:
+
+  | Counts | Free hand angles |
+  |---|---|
+  | 4.25-5.05 | -37.5..0 only |
+  | 5.35 | -75 |
+  | 5.45 | -97.5 |
+  | 5.55 | -90, or -157.5..-172.5 |
+  | 5.65 | -112.5, or -165..-180 |
+  | 5.85 | -127.5, or -195..-210 |
+  | 5.95 | -127.5, or -187.5..-217.5 |
+  | 6.05 | -195..-210 |
+  | 6.15 | nothing |
+  | 6.25 on | -210..-232.5 |
+
+  The free bands alternate. A one-way counterclockwise path needs a 60-degree jump at about 5.55, and 6.15 is closed.
+- Mixing families doesn't help: the usual seats and the fingers'-line seats at the same angle are 16-18 cm of palm apart. They meet
+  only near 0.
+- seatelbow23 (shape and pivot as state; finger curl at most 20 degrees a frame; his hand +-15; one way; runs S1-S7): the best (S7)
+  is injury-free from 2.75 to 5.3 (0, -45 at 3.7, -75 held 4.15-5.05, -97.5 at 5.3; elbow in -7..-17 at 4.6-4.9), then 22 frames
+  (5.35-6.4) with no continuous injury-free state.
+
+**(a) His hand turned more** (the usual seats): E10 (up to 45 about his forearm): 8 frames without a free elbow. E11 (plus +-30 in his
+palm's plane): 4 frames (5.75-5.9) and one broken step at 5.95. Not a pass; his palm's facing not worked out yet.
+
+**Where it stands.** On QH8a6 her forearm runs past its range for most hand angles as her turn ends (5.75-6.15). Which angles are free
+flips within a few frames. That's her body against his hand, not the table or the search. To the coordinator: (c) the rig changes her
+body at the end of her turn, or (a') his turn and the shapes together. D25 isn't built or measured.
+
+**Process (round 25, so far).**
+- Changed:
+  - m23/seatelbow23.py: wrap, mono, psiref/wref, wrate/rsoft, hard, histurns/histurns2/turnwin/turnstep with his arm checked, shape
+    states (curlstep), broken_steps. Archived before: seatelbow23_before_round25.py, seatelbow23_before_histurn.py.
+  - palm20.py: the "fing" pivot.
+- New: m23/seats25.py.
+- Tables (m20/table): _ccw25, _ccw25b, _shF25, _shM25, _shK25, _shC25, _fgC25, _fgM25, _fgK25, _fzC25, _fzM25, _fzK25.
+- Seats: m23/seats23.json now 473 (seats23_422.json and seats23_468.json kept), m23/seats25_shapes.json, seats25_all.json,
+  seats25_fing.json.
+- Rows: m23/reach_QH8a6_hold25.json (holddeg from 2.75, for the measure).
+- A logging slip: the first shape tables' logs (m23/logs/table250.log, table251.log) were shared by several workers, because of a shell
+  variable written straight against "_p" in the log name. Their outputs are by tag and complete; the logs aren't usable.
+- Workers: at most 6 (m2_lectern not running).
+- Nothing deleted, nothing committed.
+- For the rig, if option (c): m23/endturn25_reasons.json. Per frame 1289-1301 and per 30-degree band of hand angle (-240..-120), the
+  joint check's commonest reasons:
+  - -180..-120 go pronation-blocked from 5.75;
+  - -240..-210 are blocked by external rotation, ulnar deviation or wrist extension until 6.05-6.15;
+  - only -120 (5.8-5.85) and -210 (5.9) stay open in between.
+
+
+#### Lead agent's review
+
+- **Read:** the free maps and the search runs against the joint check's reasons (`m23/endturn25_reasons.json`).
+  - The block at 5.75-6.15 is her forearm (pronation for -120..-200; external rotation, ulnar deviation or wrist extension for the
+    hold's angles). It sits in her body at the end of her turn, not in the table or the search: with the finger shapes the free bands
+    alternate frame to frame.
+  - Nothing was built, so there's nothing of this round's to re-check by contact.
+- **Calls (mine):**
+  - one 22.5-degree step (-180 to -202.5) allowed, since -195 and -187.5 rest nowhere (her fingers go through his);
+  - her finger shape as a state (option e), since real hands reshape through the inverted angle;
+  - his hand turned up to 45 degrees (option a) tried only as a probe. It would bend human interventions 60 (his palm forward), so it
+    would have gone to the human with a picture. It didn't pass (4 frames without a free elbow and a broken step).
+- **To the human:** where the spin's twist goes (her hand swivelling on his, his hand turning with her, or her arm and shoulder). The
+  answer was human interventions 73, "Her hand swivels on his", built in round 26 (production log 180).
+- **The slip (the agent's):** the first shape tables' logs were shared by several workers through a shell variable in the log name.
+  The outputs are by tag and complete.
