@@ -3935,3 +3935,28 @@ Decisions 191, 195, 196; human interventions 64, 67, 68.
   3. **If the probe shows her elbow out for more of the turn than C2:** a counterclockwise chain (entry, turn and hold), elbow-out paths and exits, measured and re-checked, played by the rig, and shown beside C2.
 - **His push stays his step on 4** (human interventions 65). Whether a counterclockwise hand still reads as his push turning her goes to the human with the still.
 - **B2 and C2 are kept** (QH7yB2, QH7yC2). Nothing is withdrawn until the human chooses.
+
+## 198. 2026-12-08 — Joint-viability checks for shoulder, elbow and forearm; her tuck turn re-made as a response to his push (agent, from human interventions 69; for M5)
+
+Decisions 192-197; human interventions 65, 69.
+
+**1. Joint viability, per frame, both dancers' arms** (a new check beside contact, the wrist's palms' limits and the whole-hand read):
+- **Shoulder** (humerus against the chest, the thoraco-humeral angles, ISB Y-X-Y):
+  - elevation, plane of elevation (0 = out to the side, 90 = forward, past 90 = across the body, below 0 = behind), axial rotation (internal/external);
+  - the rotation limits depend on elevation.
+- **Elbow:** flexion 0 to about 145-150, with no hyperextension past about 5 (her) / 0 (him).
+- **Forearm:** pronation and supination from neutral (thumb up with the elbow bent), about 80 each.
+- **The wrist:** as now, the palms' limits (40/65/20/25) for comfort.
+- **Two tiers for each:**
+  - **natural:** what a dancer does under a partner's light load, about 80% of normal active range. Excess is reported, not failed.
+  - **injury:** past normal active range (AAOS-style normal values), or a loaded combination that injures (high elevation with full internal rotation; full external rotation with the arm out and back; the arm forced behind the back while raised). Any frame there fails.
+- **Applied to every candidate the agents build and every bake the rig reads,** and re-read on what the human has seen (B2, C3, D5).
+
+**2. Her body's turn in the tuck** (main couple first, 60, then 84, then the class), re-made from the dance's own animation into a response to his push:
+- **Start:** her turn starts from his push on 4. Before it there's no turn of her own (the counter-turn's settle only).
+- **Led by her arm:** her hand goes where the push sends it, then her shoulders follow her arm, and her hips her shoulders. Her hand traces its path over or beside her head, and her body turns under it.
+- **Speed:** her turn picks up through the push, is carried by momentum after, and settles into the anchor. It comes from a simple model (his push's torque about her axis, then momentum and friction), not from the dance's own curve.
+- **Pivot:** she turns on her own vertical axis under the joined hands. Her centre stays over her support foot, and her footwork is re-placed to suit.
+- **First:** a diagnostic of the dance as it is, at 60: his step and push, her hand, her shoulders' and hips' yaw, and her centre's path, on one timeline. Then the model's version beside it, as a still and a timeline for the human, before anything is re-animated.
+
+**3. The hand path** (D or C2) is re-fitted to the new turn. D is the working basis meanwhile, because it best keeps her elbow out (human interventions 66, 68). The human chooses when the turn is right.

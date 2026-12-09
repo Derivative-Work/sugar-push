@@ -884,3 +884,25 @@ Append-only. Every human action: when, what, and why.
   1. a probe of a counterclockwise hand turn through the whole tuck, the entry included, for her elbow out within her wrist's limits and contact;
   2. a still of the counterclockwise entry, so the human can confirm it's the direction they mean;
   3. if it holds, a playable version beside C2.
+
+## 69. 2026-12-08 — Check viable shoulder and elbow movement for injury; her body's turn must follow his push and her arm
+
+- **Shown before:** the rig's QH7yD5 (D, her hand turned counterclockwise the whole way; renders/m5/hold_stage3q/animatic_QH7yD5/) beside QH7yC3 (C2 at its correct speed; animatic_QH7yC3/), front view of 60 and side views of 60 and 84, half speed.
+- **Told:** the C2 clips sent earlier (QH7yC2) played its hold-on turn about 2.5 times too fast.
+- **Asked:** which to finish and carry to the class (D, C2, or neither).
+- **Answer** (verbatim): "Add checks around viable shoulder and elbow movements so the attempts can measure when things would actually result in injury. In all of these the rotation of the follow's body doesn't seem to be following the lead's push or the arm movements"
+- **Then asked:** which mismatches in her body's turn (pick all). The options were:
+  - it starts on its own;
+  - it's not led by her arm;
+  - its speed doesn't match the push;
+  - it has the wrong pivot.
+- **Answer:** all four: "Starts on its own, Not led by her arm, Speed doesn't match, Wrong pivot".
+- **Read as:**
+  1. **A per-frame check of her (and his) shoulder, elbow and forearm** against what a body can do, with the wrist's existing limits. Every attempt is measured against it, and a frame that would injure fails.
+  2. **Her body's turn in the tuck is re-made as a response to him:**
+     - it starts from his push (his step on 4), not before;
+     - it's led by her arm: her body follows where her hand and arm are sent;
+     - its speed comes from the push: picking up as he pushes, carried by momentum after, settling into the anchor;
+     - she pivots on her own axis under the joined hands.
+  3. The choice between D and C2 waits until her body's turn is right, since the hand paths depend on it.
+- **Done by the agent:** decisions 198.
