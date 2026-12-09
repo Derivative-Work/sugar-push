@@ -870,3 +870,17 @@ Append-only. Every human action: when, what, and why.
 - **Asked:** how to get her elbow out for the whole turn: (b) turn her hand further on his palm (20-60 degrees in those stretches; the inverted hold at about 175 instead of 135), (c) let her wrist bend past its limits, or (a) keep it as is.
 - **Answer:** "Turn her hand further (Recommended)".
 - **Done by the agent:** decisions 195; her hand on his palm is re-pathed with her elbow out (main couple first), measured for contact, then shown to the human.
+
+## 68. 2026-12-08 — Maybe her hand turns counterclockwise after all, so her elbow can be out
+
+- **Shown before:** the rig's QH7yB2 and QH7yC2, the tuck at 60 and 84 two ways, each with a view from in front of her at 60 and side views of 60 and 84, half speed (renders/m5/hold_stage3q/animatic_QH7yB2/, animatic_QH7yC2/).
+  - B2: her hand turns further clockwise on his palm (human interventions 67).
+  - C2: her hand turns back counterclockwise early, then on to the same inverted hold.
+  - In both, his hand rises about 15 cm in the hold.
+- **Asked:** which reads right (B2, C2, or neither).
+- **Answer** (verbatim): "Hm maybe the follow's is supposed to be counterclockwise after all so that the elbow can be out..."
+- **Read as:** tentative. Her hand's turn on his palm may belong counterclockwise as she sees it (her fingers tilting to her left), not clockwise as chosen in human interventions 64, so that her elbow can stay out. Human interventions 64's direction is in question, not yet withdrawn.
+- **Done by the agent** (decisions 197):
+  1. a probe of a counterclockwise hand turn through the whole tuck, the entry included, for her elbow out within her wrist's limits and contact;
+  2. a still of the counterclockwise entry, so the human can confirm it's the direction they mean;
+  3. if it holds, a playable version beside C2.

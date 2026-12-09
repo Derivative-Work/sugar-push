@@ -3923,3 +3923,15 @@ Production log 170; human interventions 59, 65-67; decisions 193-195.
   - C2: her hand turns back counterclockwise early, then on to the same hold. Its elbow is out for the most frames, with a quick swing in just before the hold.
   - Both raise his hand about 15 cm and move it about 10 cm toward her right from count 5.65, through the hold. That gets her elbow out in the hold.
 - **Nothing goes to the human until it plays clean in the rig's bakes.** B and C2 are held for a 9-10 mm palm press in the rig's play.
+
+## 197. 2026-12-08 — A counterclockwise hand turn is tested before anything is built on it (agent, from human interventions 68; for M5)
+
+Decisions 191, 195, 196; human interventions 64, 67, 68.
+- **The human's tentative note** (counterclockwise "after all") is tested before anything is rebuilt.
+- **"Counterclockwise"** is read in human interventions 64's frame: as she sees her own hand, her fingers tilting to her LEFT (inward), the mirror of round 19's column 3.
+- **Built in the hold's round 22:**
+  1. **A probe:** the most-out elbow within the palms' limits, per stretch of the tuck (the rise, counts 3.9-4.35, 4.35-4.8, 4.8-5.3, 5.3-5.7, the hold), for her hand turned from -210 to +60 degrees about his palm's normal (+ is clockwise as she sees it). The contact table is extended to the counterclockwise angles.
+  2. **A still sheet** for the human: the entry turned 45 degrees counterclockwise, beside the 45 clockwise they chose, from her view and from behind, with her elbow drawn.
+  3. **If the probe shows her elbow out for more of the turn than C2:** a counterclockwise chain (entry, turn and hold), elbow-out paths and exits, measured and re-checked, played by the rig, and shown beside C2.
+- **His push stays his step on 4** (human interventions 65). Whether a counterclockwise hand still reads as his push turning her goes to the human with the still.
+- **B2 and C2 are kept** (QH7yB2, QH7yC2). Nothing is withdrawn until the human chooses.
