@@ -37635,3 +37635,163 @@ contact measures stand: swivel_mhs26 ok11, and e60b's own clean read. Nothing to
   - the exit with e60b's hand is left open: no elbow is injury-free at 7.55-7.8 (1328-1333) for any turn of his hand. Its hand has to
     change, which is the exit's own round. The clips for the human stop at 1320 (count 7.0), before it.
 - **Open:** the exit hand; the hand-off (1225-1234); 84; the class tucks; the human's call on the direction into the hold.
+
+## 182. 2026-12-09 — M3/M5: the rig's stage 3w: the hold's D26 and D26b played at 60 (QH8c, QH8c2, QH8c3); his elbow's faster swing clears his arm; close-up cameras; QH8c3 rendered for the human, cut to counts 2.8-7.0 (built by a subagent, reviewed by the agent; human interventions 72-74; decisions 200-202)
+
+### Round 42, stage 3w: her hand turning counterclockwise through her whole turn (D26, QH8c), and the hands kept joined to 2.4 (for decisions 200-ish)
+
+**The human's call (human interventions 72, decisions 200):** her hand rotates gradually counterclockwise against his through her whole turn, which is how they end up in the inverted hold. Neither QH8b's arm nor QH8bOut's is taken. The hold agent builds that hand (D25).
+
+**Variant 2 (QH8v2), for the hold agent's seat read at 2.25-2.65:**
+- QH8a6's dance with the table keeping the hands in the low hold until 2.4.
+- The hand-off over 2.4-2.65: h23a squeezed in, a stand-in for the hold agent's air leg.
+- The held rise from 2.67.
+- His tuck raise held at 0 from 1.1 to 2.3, then up over 2.3-3.05 and over to the plan's own over 2.75-3.5. This uses `tuck_up.window_by_key`: `_UpCurve` takes a 5-tuple (a0, a, b, c, d) holding 0 from a0 to a (`dance.py`, old copy `old_dance_pre_upwindow_3w.py`).
+- **His wrist against QH8a6:** 13 / 23 / 25 / 22 / 14 cm lower at 2.25 / 2.45 / 2.55 / 2.65 / 2.8, the same from 3.65.
+- **Her reach:** 0.78 at 2.25, 0.65-0.66 at 2.55-2.65, 0.47-0.48 at 2.8-2.95.
+- Rows `out/reach_QH8v2.json`, sent to the hold agent.
+- **Variant 2's seat read** (the hold agent, 468 seats, counts 2.0-2.9):
+  - no free palm seat before 2.7;
+  - at 2.0-2.5 almost every seat is out of her reach;
+  - at 2.55-2.65 every seat is blocked by her wrist (flexion or extension with deviation);
+  - first free: 2.7 (+15, +22.5), 2.75-2.8 (+7.5..+45), 2.85 (-15..+45); D's -45 is not free through 2.9.
+  - That is later than QH8a6 (2.6). Across QH8a5, a1, a2 and v2, palm to palm first works at about 2.6-2.7, on +15..+30.
+
+**QH8c: QH8a6's dance with the hold's round 26 (D26) at 60 (human interventions 71-73).** The checks failed, so nothing was rendered (the coordinator's rule).
+- **Inputs, frozen in `scratch/m3_dance/r42/cfg/`:**
+  - Her hand: `hold_hs26_l2f3.json`, which is grip2/m20/palm_hs26 (94 keys, counts 2.75-7.45). Each key carries the finger joints of the matching key in its measured chain, swivel_mhs26 (same u, turn and pose key by key). The finger pose is the same on every key. The table and the measured chain differ by at most 0.01 mm (rounding).
+  - Her elbow: `elbow_paths21b_QH8c.json`, a copy of grip2's elbow_paths21b, key D26.
+    - Turn rows 1232-1315, ramped in over 6 frames.
+    - Exit rows 1326-1356.
+    - The rig aims her elbow from his hand bone as played after his hand's turn. The 44 rows given in his turned hand's frame (frame_note, 1265-1308) therefore play as given.
+  - His hand's turn: `exitturn26_QH8a6_60_D26.json`, a copy of m23/exitexport23_QH8a6_60_D26.
+    - 103 rows over 2.75-7.85, applied as a turn in his chest's frame and eased out over 7.85-8.55.
+    - The turn is +15 about his forearm over 4.4-6.55, then the exit turn from 6.95.
+    - Each of its three changes happens in one key: 0 to 15 at 4.35-4.4, 15 to 0 at 6.55-6.6, 0 to 15 at 6.9-6.95.
+  - As in QH8b: hand-off h24d, exit chain e60b from 7.45, his joint cost (injury 5, natural 1).
+  - Code `fz2_s3q_QH8c` (= fz2r). Its only change since QH8b's copy, the 5-tuple raise window, is not used here.
+- **Contact of record, 1225-1345** (`contact.py --arm-skin`, per frame by the new `ct3w.py`): passes, except at the hand-off.
+  - Never sandwiched, his index never over, deepest 2.06 mm (1343).
+  - Not touching:
+    - 1225-1226 (no record) and 1227 (1.2 mm), in the hand-off;
+    - 1328-1339, the exit air.
+  - QH8b's index over and 5.83 mm at 1246 are gone.
+- **Joints, 1225-1345** (joints.py via the new `joints3w.py`, natural-tier frames counted): **fails.**
+  - His left arm, 23 injury frames:
+    - 1289-1295: pronation 82-88 past 80. This is new, from D26's +15 turn. Swivels of his elbow 5-11 degrees from the played one clear it, but his elbow swing (120 degrees a second) lags.
+    - 1323-1338: ulnar deviation and wrist extension in the exit turn, as in QH8b.
+    - Natural tier: 80 frames, worst ulnar deviation 35.4, pronation 23.5.
+  - Her right arm, 35 injury frames:
+    - 1225-1234: external rotation and pronation, in the hand-off and the ramp into D26's first row. Her elbow is 15.8 / 13.5 / 8.7 cm off the row at 1232 / 1233 / 1234. At 1226 and 1230 no swivel of her elbow clears it.
+    - 1267: arm behind the body 34, at its limit of 34. The rig is within 0.13 cm of D26's row; a swivel 3 degrees off clears it.
+    - 1315 and 1317-1319: supination 80-82. D26 has no rows for 1316-1325.
+    - 1322-1341: the exit (below).
+    - Natural tier: 102 frames.
+  - Her left arm: 0 injury frames, 7 natural-tier (elbow flexion 7.8). His right arm: clean.
+- **Her hand against his** (the new `hand3w.py`, 1232-1326): passes.
+  - Turn: at most 19.58 degrees a frame (1292), limit 25. The chain itself, slerped at the frames' counts, reaches 19.05.
+  - Palm step: at most 2.99 cm (1276), limit 3.4. The chain reaches 2.46.
+  - The rig's hand stays within 6.73 degrees and 1.3 cm of the chain.
+  - Outside the hold: 25.07 degrees and 4.59 cm at 1225-1226 (the hand-off), 3.45 cm at 1328 (the release).
+- **Her elbow step:** over the 9 cm limit.
+  - In the hold: 9.61 cm at 1325-1326, into the exit rows after the gap; 9.01 cm at 1265, with his hand's 15-degree turn.
+  - In the exit air: 13.48 cm at 1336-1337, 9.12 cm at 1337.
+- **His hand:**
+  - It turns 14.1 degrees in one frame at 1264-1265, 11.5 at 1308 and 10.8 at 1315.
+  - Against the hold agent's rows (his hand in his chest's frame), it is within 4.04 degrees (1315).
+  - Her elbow's snaps against QH8b: 10.3 at 1267, 7.8 at 1264, 7.3 at 1281.
+- **Why the exit fails:** D26's exit rows were made for e60d's hand, but the rig plays QH8b's exit chain, e60b (measured).
+  - e60d is e60b's keys turned by a keyedit: 15-74 degrees and 12-154 mm apart over 7.5-8.05.
+  - The rig's wrist is up to 16.8 cm off the rows' wrist (1336). At 1330 and 1336, no swivel of her elbow is free for e60b's hand.
+  - Playing swivel_mexit_e60d instead would match the rows, but its own measure fails contact: 18 samples past 3 mm, deepest 19.94 mm.
+  - This is for the hold agent.
+- **QH8c2: QH8c with his elbow's swing rate at 480 degrees a second for lead2/follow3.** The table's 120 still applies elsewhere.
+  - The rate is a new `his_joint_cost.swivel_dps` (`dance.py`, old copy `old_dance_pre_hisswdps_3w.py`; code `fz2_s3q_QH8c2`).
+  - His arm: 0 injury frames 1225-1345. Both 1289-1295 and the exit's 1323-1338 are cleared. Natural tier: 72 frames, worst pronation 13.9.
+  - His elbow's step is at most 4.50 cm (QH8c: 4.45). His elbow snaps 4.1 at 1308 (QH8c: 1.2).
+  - Her arm, contact and hand against his: the same as QH8c, the same 35 injury frames on her right arm.
+- **For the hold agent (all upstream of the rig):**
+  1. The hand-off h24d at 1225-1234.
+  2. Her elbow rows for 1316-1325.
+  3. The exit chain against its rows (e60b against e60d).
+  4. 1267 at its limit.
+  5. His hand's 15-degree one-key turns at 4.4, 6.6 and 6.95: eased over a few frames, they would take her elbow's 9.01 cm step at 1265 with them.
+- **Ready for the renders once the checks pass** (none run):
+  - `shotcam.py` takes camera paths (`CAMPATH`; old copy `old_shotcam_pre_path_3w.py`).
+  - `handcam3w.py` builds the close-up from her side, behind her hand, and the view from above.
+    - On QH8c, her head is in the close-up's line of sight at 1226-1235 (6 cm at 1230).
+    - The back of her hand points 51-75 degrees down after 1305.
+    - Both need a camera choice before rendering.
+  - `stamp3w.py` burns in the frame and count.
+- **Machine:** m2_lectern ended at about 13:25. QH8c's solve and bakes ran at 2 Blenders. QH8c2's ran at up to 4. Free memory stayed at 24-35 GB.
+- **The close-up camera sheet** (QH8c2's capture, no video): `renders/m5/hold_stage3w/closeup_cameras_QH8c2.png`.
+  - Layout: five cameras by frames 1240 / 1265 / 1280 / 1295 / 1305 / 1315.
+  - Each panel is marked with:
+    - the frame and count;
+    - an orange arc showing clockwise as she sees it (a turn about her palm's normal, seen from her eyes);
+    - dots on her palm (magenta) and his (cyan);
+    - where her eyes are on her hand;
+    - her hand's turn against his.
+  - The cameras:
+    - herright and above see her palm edge-on through the swivel.
+    - hisside and herside are fixed, 42 degrees up over the heads, and read throughout.
+    - herback tracks the back of her hand (smoothed, raised only to clear her head, at most 4.9 degrees a frame) and is lit from the camera. The unlit first try is `old_closeup_cameras_QH8c2_herback_unlit.png`.
+  - Her hand against his about her palm's normal, clockwise seen from its back positive, from 1240: +32 at 1265, +7 at 1280, +61 at 1295, +126 at 1305-1315. Her eyes are on the back of her hand to 1292, edge-on at 1295, and on its palm side from 1300.
+  - The coordinator's call: herback and hisside close-ups for QH8c3, labelled "behind the back of her hand" and "from his side, behind his hand", with no arc in the clips.
+  - Scripts: `sheetcam3w.py`, `sheet3w.sh`, `sheet3w.py`, `clip3w.sh` (a clip with the frame, count and a view label burned in by `stamp3w.py`). `shotcam.py` gained CAMLIGHT_AT (old copy `old_shotcam_pre_camlight_3w.py`).
+- **QH8c3: QH8c2 with the hold's round 26b (D26b), the version for the human.**
+  - **Inputs, frozen in cfg:**
+    - `elbow_paths21b_QH8c3.json`, a copy of elbow_paths21b, key D26b. Turn rows 1232-1325 (frames [1232, 1325], ramped in over 6) and exit rows 1326-1356, with no gap between them. The forearm fields are in his turned hand's frame.
+    - `exitturn26b_QH8a6_60_D26b.json`, a copy of m23/exitexport23_QH8a6_60_D26b: 103 rows, at most 2.5 degrees a frame.
+    - Her hand: palm_hs26, as in QH8c.
+    - Code `fz2_s3q_QH8c3` (= fz2r).
+  - **Solve:** 1 Blender while m2_lectern ran.
+  - **Joints, 1235-1320 (the cut):** 0 injury frames on all four arms.
+    - Natural tier: his left 46 frames (worst pronation 6.3), her right 68 (worst external rotation 17.2), her left 7 (elbow flexion 7.8), his right 0.
+  - **Joints, 1225-1345:**
+    - His arms: 0 injury frames.
+    - Her right arm: 17 injury frames, at 1225-1234 (the hand-off) and 1326-1332 (the exit; the hold agent's rows have no injury-free elbow at 1328-1333 for e60b's hand).
+  - **Contact of record, 1235-1320:** every frame touching, never sandwiched, no index over, deepest 1.93 mm (1313).
+    - Over 1225-1345: not touching at 1225-1227 (the hand-off, 1.2 mm at 1227) and 1328-1339 (the exit air); deepest 2.06 mm (1343).
+  - **Her hand against his (1232-1326):** turn at most 19.58 degrees a frame (1292), palm step at most 2.99 cm (1276).
+    - Her elbow step: 9.01 cm at 1264-1265, 0.01 cm over the 9 cm limit, inside the cut. The rig is 4.7 / 3.4 cm off D26b's rows at 1264 / 1265 and within 0.76 cm elsewhere in 1238-1320. In the exit: 9.04 at 1328 and 11.28 at 1329.
+    - His hand: it turns at most 5.0 degrees a frame in the hold (QH8c: 14.1) and stays within 0.98 degrees of the hold agent's rows.
+  - **Her wrist past the palms' limits:** 1220-1223 (the hand-off) and 1328-1334 (the exit, up to 50).
+  - **Clips** in `renders/m5/hold_stage3w/animatic_QH8c3/`, cut to 1235-1320 at half speed, with the frame, count and view burned in: front_right50, side075, herback ("behind the back of her hand", lit from the camera), hisside ("from his side, behind his hand"), wide3m. There is no orange arc in the clips.
+  - **Scripts:** `render3w.sh` (MAXBL by m2_lectern before each clip; at least 10 GB free); `read3w.sh` now takes HOLD_JSON / HISTURN_JSON and builds the close-up cameras (old copy `old_read3w_pre_env.sh`).
+  - **Renders:** 14:15-14:22, one Blender at a time. m2_lectern was off at each launch, so MAXBL was 2. Each clip is 172 frames at 1280x704.
+  - **By eye:**
+    - herback keeps her hand centred through the swivel and the turn to the hold.
+    - hisside frames the hands with her face behind them.
+    - The wide shot has both bodies whole and the feet in frame.
+    - front_right50 (QH8b's framing) has his arm and the back of his head across the picture at about 1240, and at 1315 the hands are out of its frame.
+  - **Manifest:** `mf2.py`, 14:24, rc 0, 70,730 files (`logs/mf2_3w_b.log`). Another session's shell had a loop that runs scripts/manifest.sh, but it was sleeping, not running, at the time.
+
+#### Lead agent's review
+
+- **QH8c held back:** I'd told the rig to report and not render if a check failed. It did, and the fixes went to the hold agent as
+  round 26b (production log 181). QH8c2's faster elbow swing for him (480 degrees a second) is taken as the base: his arm has no
+  injury frames from 1225 to 1345.
+- **Re-checked by me on QH8c3's bake** (`rx/QH8c3r/joints.npz`): `scripts/m5/joints.py` over 1235-1320 on all four arms, 0 injury
+  frames, with natural-tier frames 68 (her right), 7 (her left), 46 (his left) and 0 (his right). These agree with the rig's.
+- **By eye:** contact sheets of all five clips at 14 frames each (1240-1318).
+  - The side view reads the hold best: palm to palm, fingers up, through 1288, then her fingers turn across his into the inverted hold by
+    1302.
+  - herback and hisside show the same turn from both sides.
+  - The wide shot shows his step, her spin and the hands coming down to chest height.
+  - front_right50 loses the hands by 1306 (QH8b's framing, kept for comparison).
+  - No visible jerk at 1264-1265 in the stills.
+- **Camera call (mine):** the close-ups from behind the back of her hand and from his side. Seen from behind her hand the turn into the
+  hold is clockwise, but from her eyes (on her palm side from 1300) it reads the other way, so the human got both sides rather than a
+  word.
+- **Sent to the human** with the faults named:
+  - the hand-off and exit cut out;
+  - her elbow's 9.01 cm step;
+  - the front-right framing.
+- **Asked:** the direction into the hold, the swivel's size, and her elbow coming in.
+- **The human's answer** (human interventions 74):
+  - the direction is right;
+  - her whole arm turns well ahead of her body;
+  - constrain the shoulder realistically, keep the hands connected, and let the hold fall out;
+  - the elbow coming in isn't acceptable.
+  That's decisions 202, and the hold's round 27.
