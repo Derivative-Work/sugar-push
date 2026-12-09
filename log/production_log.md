@@ -35785,3 +35785,266 @@ limit relaxed to 32/4.2 for the air frames only; the human to be told and offere
   - C2's own wrist and elbow steps of 3.0-3.9 cm;
   - 60's release wrist (up to 10) and 84's hand-off wrist (up to 11).
 - **Slips (the agent's):** QH7yC's first renders were stopped by PID when the new paths came, with their frames kept; a diagnostic loop was run with the wrong arguments; a `tail -2` was refused.
+
+## 173. 2026-12-08 — M3/M5: the hold's round 22: the counterclockwise probe and still; D, her hand turned counterclockwise about his palm's middle, with hand-offs landing on its seat; her elbow out at 73 of 82 frames (built by a subagent, reviewed by the agent; human interventions 68; decisions 197)
+
+### Round 22: counterclockwise after all? The probe, the contact table's counterclockwise side, a still (human interventions 68) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m22/`; the contact table's extension went into `m20/table/` beside the others.
+- Nothing was built past the probe: no chain, no measure.
+- Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`. Nothing was committed or deleted.
+- One scheduler (`m22/queue22.txt`, at most 4 workers for the table), with short reads beside it: 6 at most.
+
+**The brief** (the coordinator, after the human saw B and C2: "Hm maybe the follow's is supposed to be counterclockwise after all so that
+the elbow can be out..."; human interventions 68, decisions 197; tentative: human interventions 64's clockwise is in question, not
+withdrawn):
+1. A probe of her elbow over her hand's angle psi from -210 to +60 every 7.5 degrees (+ is clockwise as she sees it), on QH7y6's rows,
+   with and without the 5.4-5.9 lift, at both tucks, per stretch. Extend the contact table to the counterclockwise angles (-210 to -45).
+   Is there a one-way counterclockwise path (entry about -45, on counterclockwise through the turn to a counterclockwise hold) with her
+   elbow out for more of the turn than C2?
+2. A still for the human: the entry with her hand turned 45 counterclockwise beside the 45 clockwise she has now, from her view and
+   from behind, with her arm and elbow drawn.
+
+**The still** (m22/still22.py; renders/m5/grip2/round22/tuck_entry_ccw_still.jpg; m22/still22.json). lead2/follow3 at 60, frame 1246
+(count 3.45), his push about to start; her shoulder and his hand from QH7y6's own row. Her arm is drawn shoulder, elbow, wrist with her
+shoulders' line, from her side, from behind her and from above. Her elbow is the most out to her right inside her wrist's palms limits.
+- 45 degrees clockwise (as now): her palm rests (1.44 mm). Elbow at most +7.3 cm out (wrist 11.8/-23.7), and 22.5 cm ahead of her
+  shoulder, in front of her wrist: her arm points at him.
+- 45 degrees counterclockwise: it doesn't rest turned about her own palm's middle (as round 21's hand-off table found). It does rest
+  turned about his palm's middle, slid 3 cm to her left and 3 up his fingers (1.0 mm, from the new table). Elbow +16.0 cm out (wrist
+  7.6/19.8): 18 cm to her right of her shoulder, 4 ahead, 24 up.
+
+**The probe** (m22/probe22.py; m22/probe22_<beat>_<lift|nolift>.json). Her hand turned to every psi from -210 to +60 every 7.5 degrees,
+about her palm's middle at the entry, about his palm's normal, unseated. At every row from count 2.85 to 6.9 on the lifted rows (QH7y5's
+with the 5.4-5.9 lift, m20/reach_QH7y5L.json; the same as QH7y6's turn window but for the lift's timing) and without the lift (QH7y5):
+the most-out elbow inside the palms' limits, per stretch. 60 with the lift (84 is within about 2 cm everywhere):
+
+| Stretch | Best psi | Out cm, frames out | Clockwise 45 | Counterclockwise -45 |
+|---|---|---|---|---|
+| Entry 2.85-3.75 | -15 | +17.5, 18/18 | +7 | +17 |
+| 3.9-4.35 | -30 to -60 | +17-18, 9/9 | -4 | +18 |
+| 4.35-4.8 | -60 to -105 | +14-15, 9/9 | -8 | +14 |
+| 4.8-5.3 | +60 | +10, 9/10 | | -5 |
+| 5.3-5.7 | 0 to +30 | +16-18, 8/8 | | +1, 4/8 |
+| Hold 5.7-6.9 | -165 / -180 | +10 / +8, 24/25 | | |
+
+- 4.8-5.3: -210..-120 reach +6..+8, but have up to 7/10 frames with no elbow inside the limits.
+- 5.3-5.7: at -60 and below, 4-7 of 8 frames have no elbow inside.
+- Hold, unseated: -30..+60 have no elbow inside at 17-18 of 25 frames. Without the lift, -75..-105 reach +20 but at only 8-10 of 25.
+
+**The contact table's counterclockwise side** (palm20 table psimin=-210 psimax=-45 psistep=7.5, slides -3..3, pivots hers/his/mid, tag
+_ccw22: m20/table/lead2__follow3__table_ccw22.part0-3.json; 1,725 seats).
+- About her own palm's middle nothing rests from -45 to -195.
+- About his palm's middle seats rest at every psi from -45 to -180, mostly slid 1.5-3 cm to her left.
+- -202.5 and -210 rest about her palm (the clockwise 157.5 and 150).
+- With the other tables, lead2/follow3 has 235 resting seats (m22/seats22.py builds each as palm20's pose() does, her hand bone in his
+  hand bone's frame: m22/seats22.json). probe22's seat mode reads them all.
+
+**A one-way counterclockwise path against C2** (m22/ccwseat22.py, on the resting seats). From a -45 seat at her turn's start, one way
+down, at most 20 degrees and 3 cm of palm a frame. Chosen frame by frame for the most frames with the most-out elbow inside the limits out
+to her right; C2 read the same way at its own seats. Upper bounds: no path smoothing, the seats between not measured as a motion.
+
+| Tuck / rows | C2: frames out, mean | Counterclockwise: frames out, mean |
+|---|---|---|
+| 60, lift | 53/70, +3.6 cm | 61/70, +11.9 cm |
+| 84, lift | 49/67, +3.6 | 59/67, +11.5 |
+| 60, no lift | 54/70, +1.4 | 62/70, +12.1 |
+| 84, no lift | 41/67, +1.2 | 59/67, +11.9 |
+
+- By stretch at 60 (lift), C2 against counterclockwise:
+
+  | Stretch | C2 | Counterclockwise |
+  |---|---|---|
+  | 3.75-4.8 | +3..+6 | +12..+16 |
+  | 4.8-5.3 | +0.9 | -2.4 |
+  | 5.3-5.7 | +8.0 | +5.5 |
+  | Hold | +1.7, 16/25 | +17.0, 25/25 |
+
+- The path: her hand at -45 about his palm's middle, slid 3 cm left and 1.5-3 up, held to about count 5.6. Then on counterclockwise
+  through -60 and -75 to -105 by about 6.0 and -135 (the clockwise 225 seat) by 6.9.
+- Its rise would take her hand from the palms entry to -45 with that 3 cm slide; its exits would start from a -135 hold.
+- Nothing was built past the probe.
+
+**D, the counterclockwise version** (the coordinator, decisions 197: build it for the human beside C2; B and C2 kept intact).
+- **palm20 build, new options.**
+  - wrapccw: angles past 180 are read as negative, so his:285 is -75.
+  - ccwmono: one way, counterclockwise.
+  - psi0=, start0=, startpiv=: the start seat; D starts at his:-45,-3,1.5.
+  - outqh= now takes a lifted rows file.
+  - seatpose: a table seat as a pose file, for rise-mode carriers.
+  - exit mode holdfrom=: the inverted hold from a pose file.
+  - build21.py landpose=: a hand-off that lands on a given pose.
+- **Chain = palm_gd1.** Built on the lifted rows (m20/reach_QH7y5L.json, outqh=QH7y5L): wout 10, at most 20 degrees a frame, dpsimax 60,
+  wslide 8, tuckend 5.75.
+  - It holds -45 about his palm's middle, slid 3 cm to her left, through the turn (su +1.5 to +3, back to +1.5), to count 5.75, the
+    probe's path.
+  - Between 5.75 and 6.9 her turn plays to and fro; there the hold-on takes over.
+- **Hold-on = palm_gdh** (m22/holdon22.py), by count from the chain's pose at 5.75. Two seated segments, each palm20's rise mode between
+  table seats:
+  - -45 to his:255,-3,1.5 (-105) over 5.75-6.0;
+  - then to his:225,-3,1.5 (-135) over 6.0-6.6;
+  - held to 6.9.
+  The seats past -90 about his palm rest at 15-20 mm along his palm's normal on the older tables (whose seat search went to 20 mm); the
+  new table stopped at 10 mm and read them as not resting.
+- **Rise** (palm20 rise mode, seated): from the palms entry to D's start, -45 slid 3 cm to her left, count 3.0 to her turn's start.
+- **The hand-off meets the rise going the wrong way.** h22e's turn arrives clockwise (her hand at -158, -129, -92, -55, -23, then lands
+  at -15, 15 short). The old m15 handoff_w lands at 0. So D's rise has to turn her hand back counterclockwise 30-45 degrees right after
+  the hand-off turned it clockwise.
+  - The fix tried: the hand-off lands straight on D's entry seat (build21.py landpose=palm_gd1's start). That's 30-45 degrees less turn
+    in the air, and the rise only slides.
+  - h23a at 60 (h22e's options) and h23b at 84 (h22n's, no roll), each with its measure.
+- **Measures.**
+  - Chain (swivel_mgd1): ok11, 821 poses and 411 samples, deepest 1.06 mm, 0 failing.
+  - Hold-on (swivel_mgdh): ok11, deepest 1.76 mm, one frame up to 6.2 mm off his skin (within 8).
+  - Whole hand at most 17.8 degrees and 1.92 cm a frame, relative to his.
+- **D's realized elbow** (m20/arm_paths/elbowout21_lead2__follow3_<beat>_D2.json; lifted rows; forearm roll cost; nblend 8). cm out /
+  frames out, 60 then 84; C2's realized in brackets:
+
+  | Counts | D | (C2) |
+  |---|---|---|
+  | 2.85-3.75 | +17.4/18, +17.4/18 | (+8.6, +9.6) |
+  | 3.75-3.9 | +15.4, +14.8 | (+3.4, +4.0) |
+  | 3.9-4.35 | +14.4, +14.0 | (+4.1, +4.1) |
+  | 4.35-4.8 | +11.5, +12.3 | (+5.1, +6.6) |
+  | 4.8-5.3 | -5.2/4, -2.7/5 | (-5.2/2, -5.8/2) |
+  | 5.3-5.7 | +5.0/5, +1.3/4 | (+6.4/6, +7.1/6) |
+  | Hold | +16.5/25, +16.7/25 | (-7.2/0, -5.3/5) |
+  | Whole path to 6.9 | mean about +12, 73/82 frames out at both | (mean +0.7/+1.6, 47/83 and 60/96) |
+
+  - Forearm roll at most 24 degrees a frame. None past the palms' limits to 6.9.
+  - The one second-difference peak, 6.8 cm, is at count 2.95-3.0. That's the rise turning her hand from the palms entry to -45 with
+    the 3 cm slide, which the landing fix should take out.
+  - Exported as "D" in m20/arm_paths/elbow_paths21b.json (turn rows to 6.9, exit rows; forearm_in_his_hand_3x3 and twist_rig_deg on
+    QH7y6's zero frames). Sheets: renders/m5/grip2/round21/elbow_out_<beat>_D2.jpg (the hand row C2 grey, D orange).
+- **Exits from D's -135 hold** (exit mode holdfrom=palm_gdh/hold_end.json, on QH7y6 with the rig's exit hold to 7.85 and his exit turn
+  [7.85, 8.55]).
+  - exit_d84 (release 7.85): clean. In reach, none past the palms' limits, whole hand 22.4 degrees and palm 3.41 cm a frame, elbow step
+    at most 4.07 cm, second difference 2.1.
+  - exit_d60i (release 7.45, bulge 3): in reach, but her wrist goes up to 11.4 degrees past the palms' limits over 1336-1339 as she
+    hooks back in. Whole hand 24.2 degrees, palm 2.71 cm a frame.
+  - Releasing at 7.5 or later leaves the hold out of her reach at 1329-1330. Earlier releases are worse: up to 24-50 past.
+  - The coordinator accepted 11.4 past at the hook for showing the human; it goes on the fix list if D is chosen.
+- **The exits' contact.**
+  - exit_d84 (swivel_mexit_d84): no absolute failure, deepest 1.71 mm, apart 12 frames (the release, as accepted before).
+  - exit_d60i (swivel_mexit_d60i) fails on depth: her index fingertip 9-13 mm into his palm at 1335, where the release comes back toward
+    his hand. bulge 3 brought the path too close.
+  - Re-measured with bulge 6 (exit_d60f) and bulge 9 (exit_d60j): see below.
+- **The rise's contact.**
+  - palm_gd1's rise (swivel_mrgd1) fails: his index on the back of her hand at rise keys 31-34 (0.25-0.33 cm2, 17 absolute failures),
+    where her hand slides 3 cm to her left while it turns.
+  - palm_gd1r (palm20 rise rpiv=his): her palm's middle swings about his palm's middle with her hand's turn, as D's seats turn, with
+    the rest of the slide blended.
+  - exit_d60f (bulge 6): her index fingertip 8.2 mm into his palm at 1336.
+  - **exit_d60j** (bulge 9) passes: no absolute failure, nothing over 3 mm, deepest 2.21, apart 9 frames. Her wrist is past the palms'
+    limits at the hook as the others (at most 11.4 at 1338). Whole hand 25.0 degrees a frame; palm 3.82 cm a frame, over 3.
+  - D's exits are exit_d60j and exit_d84. "D" in elbow_paths21b.json is re-read on them (_D3) and on the new rise. The earlier export
+    is archived.
+  - palm_gd1r's rise still fails: his index on her back at keys 33-36 (0.21 cm2) and his index and middle tips across her middle
+    finger at 54.
+  - palm_gd1s stands keys 0.30-0.46 and 0.52-0.68 off 2 mm (risebump); its re-measure of parts 1-2 is below.
+- **The hand-offs landing on D's entry seat** (build21.py landpose=palm_gd1's start, his:-45,-3,1.5).
+  - **h23a at 60** (h22e's options): apart 7.0 frames, deepest 1.62 mm, no absolute failure. Its only fail is the end-pose touch: 0.60
+    cm2, the seat's own on the table. Whole hand at most 29.6 degrees and palm 3.39 cm a frame in the air, inside the coordinator's
+    32/4.2.
+  - **h23b at 84** (h22n's options, no roll): apart 7.0, deepest 1.71, no absolute failure, end-pose touch only. But 36.1 degrees a frame
+    in the air.
+  - With these, D's rise is a hold at the seat (m20/palm_gd1h: the rise's keys all at the -45 seat, played from the landing to her
+    turn's start). That removes the turn that put his index on her back, and the 6.8 cm elbow peak at count 3.0.
+  - palm_gd1s still had his index and middle tips across her middle finger at keys 54-56. palm_gd1t stands those keys off 4.5 mm and
+    passes (swivel_mrgd1t: ok11, 181 poses and 91 samples, deepest 1.62 mm, farthest 2.58 mm off). That's the palms-entry rise, needed
+    only with the old hand-offs that land at the palms entry.
+  - At 84, two more tries:
+    - h23c (no roll, evenhand 6,18) came out as h23b: it passes contact and turns 36.1 degrees a frame in the air.
+    - h23d (a 30-degree roll) gets the air to 31.1 degrees, but her palm steps 4.47 cm a frame. His index lies over the back of her
+      hand at the roll (unhook 12-15 of 21, up to 10.9 mm, 14 absolute failures), as at the palms entry.
+    - h23b stays in play for the showing; 84's air is the next round's.
+- **For the showing** (the coordinator): D plays with h23a at 60 and h23b at 84, her hand landing on -45 and held there to her turn's
+  start, with no rise turn. h23b's 36 degrees a frame is accepted for the showing only; the human is to be told.
+- D's paths were re-read with the held rise (_D4) and re-exported as "D". Elbow out, cm, 60/84:
+
+  | Counts | Elbow out |
+  |---|---|
+  | 2.85-3.75 | +17.5 |
+  | 3.75-3.9 | +15.4 / +14.8 |
+  | 3.9-4.35 | +14.4 / +14.0 |
+  | 4.35-4.8 | +11.5 / +12.3 |
+  | 4.8-5.3 | -5.2 / -2.7 |
+  | 5.3-5.7 | +5.0 / +1.3 |
+  | Hold | +16.5 / +16.7 |
+  | Whole path to 6.9 | mean +12.1, 73/82 frames out at both |
+
+  - Second difference at most 2.33 / 2.38 cm (the 6.8 peak gone).
+  - Forearm roll at most 13 degrees a frame. None past the palms' limits.
+- Sent to the rig directly; it was solving QH7yD.
+- scratch/m3_dance/grip2/rig_table22.json (m22/table22.py) = rig_table21 plus option_d_round22.
+
+- **The hand-offs' own elbow paths for the rig** (m22/hoexport22.py; "D"/<couple@beat>/"handoff" in elbow_paths21b.json).
+  - The rig played the old QF hand-off path under h23a/h23b with her forearm unsteered: her wrist 16-22 past at 60 and 11-27 at 84.
+  - The new ones: reachread20 in the world on QH7y6's capture (dp2, smooth2, gate 0.02) over 1206-1233 and 1684-1711. Every row has
+    forearm_in_his_hand_3x3 and twist_rig_deg.
+  - Never past the palms' limits. Elbow world step at most 3.96/4.67 cm, second difference 2.08/1.8, forearm roll at most 16.1/20.6
+    degrees a frame. 1.56/1.18 cm to D's first turn row.
+- **d60j against the rig's QH7yD2.** They agree to 1334 and part from 1335.
+  - Her shoulder in his hand's frame drifts from QH7y6's (2 cm at 1336, 8 at 1338, 21 by 1342): his exit turn in QH7yD2 isn't
+    QH7y6's.
+  - During the release her hand is 6-18 mm and 6-10 degrees off the chain's (the rig's release blend). Her forearm is 8-12 degrees
+    off.
+  - Together: the rig's radial deviation of 31-49 at 1336-1338 against my 24-31.
+  - The coordinator: both fixes. The rig plays the exit chain's pose exactly through the release (QH7yD3).
+  - At the rig's request, D's exit rows were re-read on QH7yD2's own rows (exit_d60jy, exit_d84y; elbow_paths21b "D"/"exit", twist_rig_deg
+    on QH7yD2's zero frames; the QH7y6 rows archived). The best elbow there is still past the palms' limits:
+    - 60: 5.6, 15.9, 21.9, 17.3, 5.2 degrees over 1336-1340;
+    - 84: 4.8, 3.6, 11.7, 3.0 degrees over 1823-1826.
+    So the exits need rebuilding on the rig's own rows: the next round's first job. The coordinator takes QH7yD4 to the human with the
+    release wrist as it stands.
+
+**Process (round 22).**
+- New scripts in m22: probe22.py, seats22.py, ccwpath22.py, ccwseat22.py, still22.py, holdon22.py, table22.py.
+- Changed:
+  - palm20.py: wrapccw, ccwmono, startpiv, seatpose, faskcheck, holdfrom, rise rpiv=his, outqh through _rqp. Archived before the
+    changes: archive/m3_grip2_round21/m20/palm20_before_round22_ccw.py.
+  - build21.py: landpose=.
+  - elbowout21.py: rise=.
+- One scheduler (m22/queue22.txt): 4 workers for the table, then 6. Short reads ran beside it.
+- elbow_paths21b.json was archived before each re-export of "D" (archive/m3_grip2_round21/m20/elbow_paths21b_before_D.json, _D2.json,
+  _D3.json).
+- Nothing deleted, nothing committed, the rig's files only read.
+- One slip: the first rise re-measure (palm_gd1r) started before its rise_start.json was copied into its folder; three parts failed
+  on the missing file and were rerun.
+
+**Next round.**
+- First (the coordinator):
+  - re-read d60j on QH7yD3's rows when the rig writes them (the rig now plays the exit chain's pose exactly through the release), and
+    rebuild it there if her wrist stays past;
+  - 84's hand-off to D's seat within 32 degrees and 4.2 cm a frame in the air (h23b stays in play for now).
+- If D is chosen:
+  - the hook at 60 (her wrist up to 11.4 past at 1336-1339; palm 3.82 cm a frame);
+  - 84's hand-off in the air (h23b's 36 degrees a frame; h23c/h23d below);
+  - the class done the same way.
+- If C2 or B is chosen: carry on from round 21's list.
+- Round 21's list otherwise stands.
+
+#### Lead agent's review
+
+- **Re-checked myself** (`sandwich.py` and `contact.py --no-slip`; `scratch/m5_review/r21/`):
+
+  | What | Poses | Failing | Deepest | Notes |
+  |---|---|---|---|---|
+  | D's chain (`swivel_mgd1`, every 3 degrees plus 320-410) | 288 | 0 | 1.03 mm | her hand doesn't turn on his palm through the turn; palm slide at most 1.9 cm a frame on the rig's frames |
+  | D's hold-on (`swivel_mgdh`, all) | 486 | 0 | 1.76 mm | whole hand at most 17.8 degrees and 2.1 cm a frame |
+  | Exit d84 | 277 | 0 | 1.71 mm | whole hand at most 22.4 degrees a frame |
+  | Exit d60j | 276 | 0 | 2.21 mm | whole hand at most 25.0 degrees a frame |
+  | The hand-offs onto D's seat, h23a / h23b | 304 each | 0 | 1.62 / 1.71 mm | apart one stretch of 6.7 frames, at most 13.9 mm, inside human interventions 59 |
+
+- **By eye:** the still sheet (`renders/m5/grip2/round22/tuck_entry_ccw_still.jpg`), sent to the human with the question whether its right column is the counterclockwise they meant. No answer yet.
+- **Calls (decisions 197, 196):**
+  - D is built because the probe beat C2.
+  - For the showing only:
+    - h23b's 36 degrees a frame in the air (the old hand-off had 42);
+    - exit d60j's wrist at the hook.
+  - The rise turn from the palms entry is dropped, since the hand-offs land on D's seat.
+  - His index on her back in the first rise (`palm_gd1`'s) was not accepted (human interventions 55, 56).
+- **Open:**
+  - D's exits rebuilt on the rig's own rows: her wrist is still up to 21.9 past at 60 and 11.7 at 84 at the hook;
+  - 84's hand-off within 32 degrees and 4.2 cm a frame;
+  - then the class, if the human chooses D.
