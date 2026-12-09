@@ -36211,3 +36211,409 @@ to her right; C2 read the same way at its own seats. Upper bounds: no path smoot
 - **Sent to the human:** the model's two plots, and the cost (about 5-7 hours at 60, 3-4 at 84). The human answered "Go: 60 then 84" (human interventions 70).
 - **My correction:** I'd assumed "turn on 5-6, anchor 7&8". This tuck is a 6-count pattern here (turn on 4-5, anchor 5 &5 6), so the model and decisions 199 use the pattern's own counts.
 - **No slips this stage.**
+
+## 176. 2026-12-09 — M3/M5: the hold's round 23: scripts/m5/joints.py, a per-frame joint-viability check (shoulder, elbow, forearm, wrist); every candidate shown had injury frames; the joint check now chooses her hand's seat, the hold's angle and the exit by rotating (built by a subagent, reviewed by the agent; human interventions 69, 70; decisions 198, 199)
+
+### Round 23: the joint check (human interventions 69, decisions 198) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m23/`, except for these:
+- the joint check itself, `scripts/m5/joints.py`;
+- the hooks added to `m20/elbowout21.py` and `m20/palm20.py`;
+- the contact table's extension, which went into `m20/table/` beside the others.
+
+Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`. Nothing was committed or deleted. There was one scheduler-free run at a
+time, with at most 6 workers (the table took 4).
+
+**The brief** (the coordinator; the human: "Add checks around viable shoulder and elbow movements so the attempts can measure when
+things would actually result in injury ..."):
+1. A per-frame joint-viability read from keypoints, for either dancer's arms, usable on arm-model rows, the rig's reach rows and bakes,
+   and the measured npz. It covers the shoulder (ISB thoraco-humeral), the elbow (flexion and hyperextension), the forearm
+   (pronation and supination) and the wrist (the palms' limits). There are two tiers: natural (about 80% of the active range;
+   reported) and injury (past the normal active range, or the loaded combinations; fails). It was validated on known poses.
+2. Run it on what the human saw (B2, C3, D5) and on my B, C2 and D path rows, 1200-1360 and 1678-1840, her arm and his.
+3. Build it into the path builders as a hard constraint.
+Then, after the first report:
+1. Put it into the HAND builders, so that her hand's turn on his palm leaves an injury-free elbow at every frame, and report the
+   hold's angle the check picks.
+2. Re-fit D on the rig's new 60 rows (the push-driven turn, human interventions 70) once they arrive.
+3. Give the rig his arm's injury frames.
+
+**scripts/m5/joints.py** (the joint check of record, decisions 198).
+- What it reads, from kp66 keypoints:
+  - the chest frame from the neck, both shoulders and both hips (ISB: Y up from the hips' middle to the neck, Z right, X forward);
+  - the arm's shoulder, elbow and wrist;
+  - the hand's index, middle and little knuckles.
+  The left arm is mirrored, so its angles read like the right's.
+- Shoulder: ISB Y-X-Y.
+  - Elevation and plane of elevation (0 = out to the side, 90 = forward) are reported.
+  - "Arm across the body" (at most 45 past the mid-plane) and "arm behind the body" (60 low, 45 at 90 of elevation, 30 overhead) are
+    read from the humerus's direction, so they hold at any elevation.
+  - Axial rotation: + internal, - external. The limits depend on elevation: internal 90 at the side falling to 70 at 90 and above;
+    external 65 rising to 90.
+  - Near straight up, the ISB plane and axial rotation are a gimbal. An arm passing over the top swings the axial reading by up to
+    180 between two frames while nothing turns. From 135 to 165 of elevation the reading eases over to rotation against the arm
+    raised forward (the flexion path), axial + 90 - plane. That also handles Codman's paradox: an arm taken up sideways in neutral
+    reads internal 90 at the top (it impinges), and one taken up sideways with 90 of external rotation reads neutral, as the same arm
+    raised forward does. The plain ISB value is kept as shoulder_axial_isb.
+  - With a straight elbow (flexion under 20), the forearm no longer fixes the humerus's rotation. The forearm's rotation is carried
+    from the nearest bent frame (neutral without one), and the elbow's flexion direction is taken from the hand's knuckle line at that
+    rotation. That also gives hyperextension. These frames are marked straight and carried.
+- Elbow: flexion up to 150. Hyperextension limit: 5 for her, 0 for him.
+- Forearm: pronation (+) and supination (-), 80 each. The angle is the knuckle line's turn about the forearm, from neutral (thumb up:
+  the knuckle line in the elbow's plane, pointing away from the upper arm).
+- Wrist: the natural tier is the palms' limits (40/65/20/25); injury is past AAOS (flexion 80, extension 70, radial 20, ulnar 30).
+- Natural tier: 80% of each limit.
+- Loaded combinations (injury):
+  - elevation over 120 with internal rotation over 50 (impingement);
+  - external rotation over 75 at elevation 60-120 with the arm more than 10 behind (apprehension);
+  - the arm more than 25 behind, raised over 60, with internal rotation over 40.
+- Sources are in the script's docstring: AAOS (Greene & Heckman 1994), AMA Guides 5th, Clarkson 2000, Norkin & White 2016, Neer 1972,
+  Hawkins & Kennedy 1980, Rowe & Zarins 1981, and ISB (Wu et al. 2005) for the angle definitions.
+- Interface: `read_kp(seq, side, who)` returns per-frame dicts (angles, `injury` reasons, `natural` excess). `arm_frame()` and
+  `tiers()` handle one frame of points. The command line takes `test` or `npz <joints.npz> <key> <side> [frames=] [who=]`.
+
+**Validation** (m23/validate23.py; m23/validate23.json). Every case reads within 2 degrees and every tier comes out right.
+1. Synthetic poses (joints.py test), both arms:
+
+| Pose | Reads |
+|---|---|
+| Arm at the side, elbow 90, neutral | 0/0/0, elbow 90, pronation 0 |
+| T-pose | elevation 90, plane 0 |
+| Forward 90 | elevation 90, plane 90 |
+| Overhead forward 175 | 175/90, axial 0; natural tier only |
+| Hand behind the back, internal rotation 75 | natural +10, not injury |
+| Elbow 90, pronation +80 / -80 | natural +16, not injury |
+| Elbow 90, pronation 95 | injury |
+| Out 90, external rotation 90 | natural +18 |
+| Apprehension (out 90, 30 back, external rotation 85) | injury |
+| Forward 150 with internal rotation 60 | injury (impingement) |
+| Elbow hyperextended 10 | reads -10, injury for her |
+| Forward 90, elbow bent 30 | right |
+| Up sideways to 175 with external rotation 90 | neutral |
+| Up sideways to 175 in neutral | internal 90, injury |
+| Over the top at 170 (plane 140, ISB axial 50) | axial 0 |
+
+2. The same poses placed on her own chest from the rig's skeleton (QH7yD5r frames 1200 and 1275, mid-turn): all right. There is no
+   rest skeleton among r42's outputs, so her live chest stands in for it.
+3. Real rows: the rig's free arms over all 358 frames of the 60 window read 0 injury frames (her left, his right, follow0's both and
+   the instructor's both). Her free left arm's pronation stays within -10..67.
+4. Her right arm at D5's moments:
+   - 1206 closed: clean;
+   - 1227 hand-off: pronation 134, injury;
+   - 1250 rise: elevation 152, clean;
+   - 1270 mid-turn: elevation 166, axial -29, clean;
+   - 1305 inverted hold: pronation 166, injury;
+   - 1325 exit: supination 143, injury;
+   - 1350: clean.
+- Her knuckles in her hand bone's frame were calibrated from the rig's own skeleton against its played hand bone (m23/knuckles23.json;
+  spread 0.001 mm). That lets arm-model rows be read with the hand the rig plays.
+
+**The read** (m23/joints23.py; m23/joints23.json). Injury frames by stretch:
+
+| Window, arm | Total | Hand-off | Rise | Turn 3.75-4.8 | Turn 4.8-5.7 | Hold 5.7-6.9 | Exit 6.9-7.85 | Release 7.85-8.6 | After |
+|---|---|---|---|---|---|---|---|---|---|
+| B2 at 60, her right | 114/161 | 10 (pron, ER) | 16 (pron, ER) | 21 (pron, ER) | 18 (pron, impingement) | 24 (IR, pron) | 19 (ER, IR) | 6 (IR, rad) | 0 |
+| C3 at 60, her right | 107/161 | 10 (pron, ER) | 16 (pron, ER) | 15 (pron) | 17 (ER, pron) | 24 (IR, pron) | 19 (ER, IR) | 6 (IR, rad) | 0 |
+| D5 at 60, her right | 66/161 | 10 (pron) | 7 (pron) | 0 | 6 (across, behind) | 21 (pron, sup) | 18 (sup) | 4 (rad) | 0 |
+| D5 at 60, his left (same in B2/C3) | 45/161 | 12 (ER, pron) | 8 (pron) | 0 | 0 | 0 | 12 (uln, pron) | 12 (ER, rad) | 1 (ER) |
+| B2 at 84, her right | 116/163 | 10 (pron, ER) | 17 (pron, ER) | 21 (pron, ER) | 18 (pron, impingement) | 24 (IR, impingement) | 19 (ER, sup) | 7 (IR) | 0 |
+| C3 at 84, her right | 108/163 | 10 (pron, ER) | 17 (pron, ER) | 15 (pron) | 16 (ER, across) | 24 (IR, pron) | 19 (ER, sup) | 7 (IR) | 0 |
+| D5 at 84, her right | 70/163 | 10 (pron) | 7 (pron) | 0 | 6 (across, behind) | 20 (pron) | 19 (sup, pron) | 8 (pron, sup) | 0 |
+| D5 at 84, his left (same in B2/C3) | 72/163 | 23 (ER, pron) | 8 (pron) | 0 | 0 | 3 (pron) | 15 (pron, uln) | 12 (ER, rad) | 11 (ER) |
+
+In each cell: injury frames (the two commonest reasons). Pron and sup are pronation and supination; ER and IR are external and
+internal rotation; uln and rad are ulnar and radial deviation.
+
+- My B, C2 and D path rows (my elbow, the rig's chest and hand) read within a frame or two of the rig's: B 101/105, C2 94/97, D 66/70.
+
+**Which frames an elbow path can save** (m23/freeelbow23.py; m23/freeelbow23_<rows>.json). With her hand as the rig plays it, every
+elbow on her circle (every 3 degrees) was tried.
+- D5 has no injury-free elbow at all at:
+  - the hand-off's end, 2.35-2.8 (1224-1233 and 1702-1711);
+  - the inverted hold and exit, 6.0-7.5 (1297-1327) and 6.05-8.15 (1776-1818). The best elbow there still needs pronation or
+    supination of 88-149.
+  - 7.95-8.1 at 60, from radial deviation.
+- D5's turn frames (4.8-5.7) do have free elbows.
+- B2 and C3 have no free elbow for 76-103 frames, through most of the turn and the hold.
+
+**His arm** (m23/his_arm23.json, sent to the rig with the poses). The same in B2, C3 and D5 (2 frames apart):
+- hand-off: external rotation to 115 with the elbow nearly straight;
+- rise and the hold's end: pronation 81-87;
+- exit: ulnar deviation 32-49 with the wrist extended 51-66;
+- release: external rotation to 107 (60) and 144 (84).
+- His turn and hold are clean.
+- The rig has added the check as a cost on his elbow's swing (its _arm_back; his_joint_cost) and a joints3v.py for both bodies.
+
+**The builders.**
+- m23/jointfree23.py: the joint check for the builders. For her hand at a row it says whether an elbow on her circle is free of injury
+  and inside the palms' limits.
+- elbowout21.py jointcheck: an elbow that injures costs 1e5 wherever an injury-free elbow inside the palms exists. Each row records
+  joint_injury and joint_injury_free_elbows.
+  - A bug was fixed along the way: wrist17 resets sys.argv on import, so the flag reads _a.
+  - D's turn path on reach_QH7y5L (_D5j): 0 injury frames through the turn. What's left is the hold and exit frames with no free elbow
+    (20 at 60, 32 at 84).
+- palm20.py build jointcheck: a hand state with no free elbow at a row costs 1e4 a row. The path records joint_injury_rows per node.
+  - D's chain rebuilt with it on the same rows (palm_gj1) comes out as palm_gd1, with 0 rows without a free elbow at every node to
+    5.75. D's chain passes.
+- palm20.py holdpath: the hold-on by count from the joint check's seat path. Each key is the resting seat m23/seatpath23 chose for
+  that frame.
+- m23/seatjoint23.py and seatpath23.py: the joint check over every resting seat at every frame, and a Viterbi over the seats.
+  - A frame without a free elbow costs 1000. Her elbow out is paid per cm short of 8.
+  - At most 20 degrees and 3 cm of palm a frame; optionally from a given seat, one way.
+- m23/handjoint23.py: the joint check on a built hand (hand-off by handoff_u, rise, turn chain, hold-on and exit by count), frame by
+  frame. D as built reads the same as the rig's hand: hand-off end 10 frames, hold-on 19/18, exit 18/26.
+
+**The hold's angle, as the joint check picks it** (QH7yD5's rows; m23/seatjoint23, m23/seatpath23).
+- Over the 235 resting seats, the seats that leave a free elbow sweep CLOCKWISE fast as her body comes round. At 60 the free range
+  starts at:
+
+  | Count | Free from |
+  |---|---|
+  | 5.85 | -120 |
+  | 6.0 | -60 |
+  | 6.05 | -30 |
+  | 6.1 | -22.5 |
+  | 6.15 | +75 |
+  | 6.25 | +112.5 |
+  | 6.5 on | only +142.5 and 150 |
+
+  At 84 it's the same, about a frame earlier.
+- D's counterclockwise hold (-105 by 6.0, -135 from 6.6) has no free elbow from 6.0. Going on counterclockwise to -210 (the same
+  orientation as +150) is blocked at 6.05-6.1.
+- The resting seats had a hole. Nothing rested about his palm between -45 and +90 (that range was never tabulated about his palm).
+  From D's -45 the clockwise seats about her palm were 9.5 cm of palm away.
+  - The table was extended (palm20 table psimin=-37.5 psimax=82.5 psistep=7.5, slides -3..3, pivots his,mid, tag _cw23; 850 seats, 93
+    resting; m23/seats23.py: 418 resting seats in all).
+- The joint-check path from D's -45 seat (seatpath23 start=his:-45,-3,1.5 rate=20 palm=3.9):
+  - It holds -45 through the turn: clean, with the elbow out +11..+14 cm to 4.8.
+  - From count 5.25 her hand unwinds clockwise through -37.5, -22.5 (mid), -7.5, 0, +15, +22.5..+37.5 (mid), +45 at 6.0, +90 at 6.15,
+    +120 at 6.25, to +142.5 by 6.4 (60) or 6.35 (84). It's held there (150 at 84).
+  - At most 15 degrees a frame.
+  - Built as palm20 holdpath (palm_gj60h, palm_gj84h; counts 5.3-7.05).
+- One frame at each beat needs her palm's middle to move 3.83 cm. That's the change from the seats about his palm to those about the
+  middle: his:-37.5,-1.5,3 to mid:-22.5,0,3, at 5.35 (60) and 5.5 (84). At 3.7 cm or under there's no path with these seats.
+  - The coordinator: first extend the table finer there. Failing a 3 cm bridge, accept up to 3.9 cm for that one frame and note it
+    for the human.
+- **D with the joint-check hold-on** (handjoint23: h23a/h23b, the held rise, palm_gd1, palm_gj<beat>h): 0 frames without a free elbow
+  from 2.85 to 7.05 at both beats. The hold's frames without one go from 19/18 to 0. What's left is the hand-off's end (10 frames each).
+- **The exit.** From count 7.1 (60) and 7.15 (84) to 7.85, no seat at all (of 418) leaves a free elbow with the rig's exit turn as it
+  is. The seats are blocked by wrist deviation and supination.
+  - The coordinator: not a 20-frame release. Exit by rotating first (human interventions 65 allows rotating or briefly releasing in
+    the next move). Search his hand's turn over 6.9-7.85 together with her seat, so that a free elbow exists at every frame, then a
+    brief release (12 frames or less) or none into I/M. The rig gets the turn as a per-count rotation of his hand in his chest frame.
+  - m23/exitturn23.py does that search: his hand turned about his forearm's axis through his wrist by theta, her hand at a seat, both
+    arms checked, and a Viterbi over (theta, seat).
+- **The hand-off's end** (2.35-2.8): with h23a/h23b's hand there is no free elbow. D's -45 seat isn't free at 2.6-2.8.
+  - The seats free over 2.6-3.3 at both beats are +22.5 about his palm (slid 3 up, elbow +7 cm). -90 works at 60 only.
+  - Hand-offs landing on them: h24a (60, +22.5), h24b (60, -90), h24c (84, +22.5) (build21 landpose= m20/seats23/seat_*.json). The
+    rise then turns her hand to -45 by 3.75.
+
+**The palm step** (the coordinator: extend the table finer first). A finer table (palm20 table psimin=-33.75 psimax=-26.25 psistep=3.75,
+slides -2.25..3 every 0.75, pivots his,mid, tag _fine23; 384 seats, 4 resting: his:-33.75,-2.25,3, his:-26.25,1.5,3,
+his:-26.25,0.75,3, mid:-26.25,3,3; m23/seats23.json now 422).
+- There's no 3 cm bridge. The least is one frame of 3.27 cm (his:-37.5,-1.5,3 to his:-26.25,0.75,3), within the 3.9 the coordinator
+  accepted.
+- On QH7yD5 that's palm_gk60h and palm_gk84h (counts 5.3-7.05). The 3.83 cm versions are palm_gj60h and palm_gj84h, kept.
+
+**The exit by rotating** (m23/exitturn23.py).
+- The search: his hand turned about his forearm's axis through his wrist (-30..90 every 15), and about his palm's normal through his
+  palm's middle (-30, 0, 30), with her hand at every resting seat from 90 to 270.
+  - Her arm: an elbow free of injury inside the palms.
+  - His arm: an elbow on his circle free of injury, since the rig re-solves his arm with the check as a cost.
+  - A Viterbi over (turn, seat): at most 15 degrees of his turn a frame; her seat as seatpath23.
+  - Option `release`: her hand may let go (an absorbing state, 50 a frame) and hooks in at 8.05.
+  - Turning his hand about his forearm alone with his elbow held fails on his own pronation from +15. The rig can re-place his elbow,
+    and with that it passes.
+- QH7yD5 at 60: his hand turned 15 degrees about his forearm from 7.1, her hand to 150/157.5 (-210/-202.5) on his palm. Free elbows
+  for both to 7.4, then a release at 7.45: 12 frames to the hook. After 7.75 nothing holds.
+- QH8a2 at 60: the same turn from 6.95, her hand 142.5, then 150 (7.0-7.3), then 157.5 (7.35-7.45). Release at 7.5: 11 frames apart
+  to the hook at 8.05. Both arms are free at every frame to the release.
+  - For the rig: m23/exitexport23_QH8a2_60.json. Per count: his left hand bone's 3x3 in his Spine2 frame (body3u's bones), the turn
+    as a delta 3x3 in Spine2's frame, his hand's head (it doesn't move: the turn is about his wrist) and her seat. Released frames hold
+    the turn.
+- The exit chain from there: exit_e60a. That's palm20 exit holdfrom = the -202.5,1.5,1.5 seat (m20/seats23/seat_202p5_1p5_1p5.json),
+  c0 7.45, cr 7.5, relen 0.55, bulge 9, the round 22 base options, on QH8a2.
+  - In reach. Whole hand at most 14.2 degrees and 3.94 cm a frame relative to his hand (one frame over 3).
+  - But its air path and hook have no free elbow at 7.5-8.1 (1327-1339): her radial deviation as her hand flies to the I hook, and
+    her wrist up to 12.3 past the palms at the hook (as exit_d60j had 11.4 at 1336-1339).
+  - From 8.15 the I hold has free elbows. The air path has to be chosen by her arm (the hand following her forearm), and the hook
+    lands at 8.15 rather than 8.05. That makes 13 frames apart, one over the 12. This is the open item for the exit.
+
+**D re-fitted on QH8a2 at 60** (the rig's push-driven turn; her turn starts at 3.62, her shoulders round 91/230/323/378 at counts
+4/4.5/5/5.5).
+- The rig's own arm solve with D's hand (as played) reads 97 injury frames of 161:
+  - 2.0-3.15: pronation;
+  - 4.25-5.65: radial deviation and wrist extension;
+  - 5.85-7.6: supination and pronation;
+  - 7.9-8.15: radial deviation.
+- The joint check's seats (seatjoint23 and seatpath23 on QH8a2, 422 seats):
+  - From D's -45 (path _qD, palm up to 3.27 at two frames): -45 held to 4.6, then unwound clockwise 4.65-5.05 to +15, held to 5.7,
+    then on clockwise to 142.5 by 6.35. 0 frames without a free elbow from 2.85 to 6.9. The landing frame 2.8 has none at -45.
+  - From a free start (path _qF, palm at most 2.41): -15 (his:-15,3,3) to 4.2, 0 to 4.9, then the same. 0 frames without a free elbow
+    from 2.8 to 6.9.
+  - From his:-7.5,1.5,3 (path _qG; 2.16 cm and 9.4 degrees from h22e's landing, so h22e's hand-off lands straight on it): the same
+    path with palm at most 3. 0 frames without a free elbow from 2.8 to 6.9.
+- Read with handjoint23, his hand turned as the exit turn turns it (histurn=):
+  - D (h23a, palm_gd1, palm_hd60 = _qD by count from 4.6, the exit turn's seats to 7.45): no free elbow at the hand-off's end (10
+    frames, 2.35-2.8); 0 from 2.85 to 7.45.
+  - G (h22e, palm_hg60 = _qG by count from 2.8, the exit turn's seats): no free elbow at 2.35-2.6 only (6 frames, ulnar deviation in
+    h22e's air leg). 0 from 2.65 to 7.45.
+- Her elbow path on G (elbowout21 jointcheck on QH8a2, _G8a): 0 injury frames 1234-1315. Mean out +8.0 cm, 73 of 83 frames out:
+  - 2.8-3.75: +16.1;
+  - 3.75-4.35: +9.9;
+  - 4.35-4.8: -5.7;
+  - 4.8-5.3: +7.5;
+  - 5.3-5.7: +15.8;
+  - hold: +4.5.
+  But it jumps 29 cm at 4.85-4.95. Where her hand's seat changes, the free elbows at consecutive frames lie on opposite sides (inside,
+  then outside). Seatpath23 only asks that some free elbow exist each frame.
+  - m23/seatelbow23.py chooses the seat and the elbow together: states are the seats in a corridor about the seat path times the
+    elbow on its circle, and the elbow's world step costs 1e3 per square cm over estep.
+  - On G (corridor 22.5 degrees and 3 cm, estep 6): free at every frame but 1279-1280 (5.1-5.15). Elbow step at most 7.08 cm, mean
+    out +5.9.
+  - With the corridor at 45 degrees and 6 cm and estep 7 (G2; faster: Gram-matrix distances, the free states plus the 150 most-out
+    of the others per frame), it's free at every frame from 2.8 to 6.95. Elbow step at most 7.0 cm. But her elbow is IN through
+    4.35-5.3:
+
+    | Counts | Elbow out | Frames out |
+    |---|---|---|
+    | 2.8-3.75 | +13.8 | 19/19 |
+    | 3.75-4.35 | +10.1 | 12/12 |
+    | 4.35-4.8 | -5.9 | 2/9 |
+    | 4.8-5.3 | -11.5 | 0/10 |
+    | 5.3-5.7 | +9.7 | 7/8 |
+    | Hold | +4.8 | 25/25 |
+
+    The seats stay about -26 from 3.65 to 5.4, then clockwise to 142.5 by 6.35. On QH8a2, an elbow that's injury-free and continuous
+    is inside through her turn's middle. Human interventions 66 (elbow out in the turn) and the joint check conflict there, and that
+    goes to the coordinator.
+- The rig: QH8a3 moved her body up to 58 mm over 1256-1310; QH8a4 is coming. The turn and the hold are to be fitted on QH8a4. Frames
+  before about 1255 and after about 1310 hold within a few mm, so the hand-off and the exit turn stand.
+
+**The hand-off on QH8a2** (handjoint23 with the built chains; m23/seatjoint23 _s23ho).
+- No palm-to-palm seat at all is free of injury at 2.25-2.6 (1221-1228) on QH8a2. Her arm is low as his hand rises, and her wrist would
+  be in ulnar deviation. The first free seats are at 2.65 (1229): +15..+30 and -90. From 2.75: -26..+22.5, -105..-60, -202.5/-180.
+- Hand-offs with h22e's options on QH8a2's raise, landing at the palms entry about 2.55 (1226): roll 30 (h24d), 90 (h24e), 60
+  (h24f; h22e itself). No free elbow at 7, 10 and 8 frames respectively, all ulnar deviation, 2.35-2.65 (the landing and its hold to
+  1230). h22e: 6 frames (1224-1229).
+- So the landing has to come later. Lift-off about 1222.5, landing about 1229 (7 frames apart): build21 uoff=0.6 ute=0.82 uland=0.85
+  on +22.5 about his palm (free from 1229). h24g (roll 60) and h24h (roll 30) are building.
+- On QH7yD5: h24a (60, landing +22.5) fails contact (deepest 5.4 mm, apart 19.2 frames). h24c (84, +22.5) is apart 13.2 frames, so
+  no. h24b (60, -90) passes contact (ok11, apart 7.0, deepest 1.62).
+
+**The coordinator's answers** (after the QH8a2 report):
+- 3.27 cm for one frame is accepted.
+- Exit by rotating is accepted, with 13 frames apart (the air path chosen by her arm, hooking at 8.15), noted for the human. The 12 was
+  the coordinator's own limit.
+- The elbow conflict: re-check on QH8a4, trying the seat-and-elbow search with an elbow-out cost and other seat families first. If no
+  injury-free continuous out-elbow path exists, report the best out-elbow path's injury frames beside the in-elbow path. Joint safety
+  comes first.
+- Hand-offs landing at 2.65: send h24g/h24h with handjoint23 and the contact measure.
+
+**The elbow conflict on QH8a2** (seatelbow23; the free states plus the keepbad most-out others per frame):
+
+| Run | Corridor | wout | Elbow out 4.35-4.8 / 4.8-5.3 | Frames without a free elbow |
+|---|---|---|---|---|
+| G2 | 45 deg, 6 cm about _qG | 2 | -5.9 / -11.5 | 0 |
+| D50 | 60 deg, 8 cm about _qD | 50 | -5.5 / -11.2 | 0 |
+| H45 (-45 held to 5.3) | 30 deg, 6 cm | 50 | -5.8 / -10.3 | 0 |
+| Gout (out at any cost) | 60 deg, 8 cm about _qG | 2000 | +15.3 / +17.6 | 20 |
+
+- No injury-free continuous path keeps her elbow out through 4.35-5.3 on QH8a2, whatever the seats or slides in those corridors. Each
+  run's seats drift to about -26 there whatever the centre.
+- The best out-elbow path (Gout) injures at 4.3-4.9 (1263-1275): forearm rotation 94-174 (supination then pronation through the
+  reversal) with radial deviation 22-74 and wrist extension 72-75, the arm overhead (elevation 142-175). Plus 1309-1315 in the hold:
+  supination 92-109 with radial deviation 56-60. That's a clear injury. The in-elbow path is free everywhere.
+- To be redone on QH8a4.
+
+**The exit's air path by her arm** (m23/airjoint23.py, exit_e60a re-timed to hook at 8.15; her hand turned at her wrist about its
+long axis, -60..60, and about her palm's normal, -45..45; his hand turned per the exit turn).
+- Free states per frame:
+
+  | Count | 7.5 | 7.55 | 7.6 | 7.65 | 7.7 | 7.75 | 7.8-7.95 | 8.0 | 8.05 | 8.1 | 8.15 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | Free (of 63) | 20 | 17 | 12 | 7 | 5 | 2 | 0 | 8 | 21 | 32 | 37 |
+
+- At the stretched air path's positions, no turn of her hand gives a free elbow at 7.8-7.95. Her hand's path itself has to move
+  (nearer her, or lower), not only turn. That's the next round's first exit job: a position-and-turn search for the air path.
+
+**The hand-offs on QH8a2** (handjoint23 frames 1200-1240 with the built chains, then the contact measure, handofffix21):
+
+| Hand-off | Landing | Contact | Frames without a free elbow |
+|---|---|---|---|
+| h24d (roll 30) | palms entry, about 2.55 | ok11, apart 7.0, deepest 1.62 | 7 (2.35-2.65, ulnar deviation) |
+| h24e (roll 90) | palms entry | FAIL (1) | 10 |
+| h24f (roll 60, h22e on QH8a2's raise) | palms entry | ok11, apart 7.0 | 8 |
+| h24g (roll 60, uoff 0.6 ute 0.82 uland 0.85) | +22.5 at about 2.6 | FAIL: apart 18.1 frames, deepest 4.99, 28 failing | 7 (2.2-2.55: wrist flexion, ulnar deviation, one with high elevation) |
+| h24h (roll 30, the same timing) | +22.5 at about 2.6 | FAIL: apart 15.5, deepest 5.59, 1 absolute | 4 (2.4-2.55, ulnar deviation) |
+
+- The air leg by her arm (airjoint23 without histurn, on h24h's keys by count): turning her hand at her wrist 15 degrees about her
+  palm's normal at 2.4-2.45 and 15 about its long axis at 2.5-2.55 leaves a free elbow at every frame from 2.25 to 2.75. That turn has
+  to go into the hand-off's keys and be measured for contact (her hand is 10-15 mm off his fingers there). Next.
+- Landing later (h24g/h24h) costs the hand-off's contact: 15-18 frames apart, against the human's 7. So the way in is h24d's timing
+  (ok11, apart 7.0) with her hand turned at her wrist. airjoint23 on h24d's keys (by count on QH8a2) finds a free elbow at every frame
+  from 2.2 to 2.95 with her hand turned about its own long axis by 15-45 degrees over 2.3-2.65 (at most 15 a frame), back to 0 by
+  2.7. That part of the turn comes after h24d's landing (2.51), so the seat changes there, and it must be built into the keys and
+  measured for contact.
+
+**QH8a4.** The rig's QH8a4 rows hadn't been written by 00:40; its bodies and joints were in. The fit is ready to run on them:
+`bash scratch/m3_dance/grip2/m23/q8a4_run.sh QH8a4` runs the in-elbow and out-at-any-cost seat-and-elbow searches with 2 workers,
+while another project's render limits this agent to 3; add `all` for the out-cost and -45-held runs. Then holdpath, handjoint23 and
+the elbow path export.
+- Another project's Blender render (m2_lectern) ran from about 00:28. The coordinator: at most 3 workers while it runs.
+
+**Process (round 23).**
+- New: scripts/m5/joints.py. In m23:
+  - validate23.py, joints23.py, freeelbow23.py, jointfree23.py, seats23.py (a copy of m22/seats22.py), seatjoint23.py,
+    seatpath23.py, handjoint23.py, exitturn23.py, exitexport23.py, seatelbow23.py;
+  - knuckles23.json, his_arm23.json, reach_QH7yD5_hold23.json, the handpath23_*.json carriers.
+- Changed:
+  - elbowout21.py: jointcheck; JCHK reads _a, since wrist17 resets sys.argv.
+  - palm20.py: build jointcheck, holdpath mode, holdpath's own table read.
+  Archived before the changes: archive/m3_grip2_round21/m20/elbowout21_before_jointcheck.py, palm20_before_round23_jointcheck.py,
+  joints_before_overhead_carry.py.
+- The joint check's own revisions during the round, all before the first report:
+  - unwrapping dropped: angles stay in -180..180;
+  - "behind" and "across" read from the humerus's direction;
+  - the overhead reading moved to the flexion path, eased in from 135 to 165;
+  - a carry of the plane from the way up was tried and dropped as wrong. The joint's state is its rotation, not the path; Codman is
+    handled by the flexion-path reference.
+- The contact table's extensions are in m20/table (_cw23: 850 seats; _fine23: 384). New seat poses are in m20/seats23/.
+- New builds:
+  - palm_gj1 (D's chain with jointcheck);
+  - palm_gj60h and palm_gj84h, palm_gk60h and palm_gk84h (QH7yD5 hold-ons);
+  - palm_hd60, palm_hf60 and palm_hg60 (QH8a2 hands);
+  - exit_e60a;
+  - build/handoff h24a-h24h.
+- Workers: at most 6, with the shared machine's other jobs left alone. The swivel measure of palm_gj60h was stopped part-way, after I
+  stopped its own processes by PID (bracketed ps), to make room for the finer table. Its partial output isn't used.
+- Nothing deleted, nothing committed. The rig's files and r42 were only read.
+
+**Next.**
+- QH8a4 (the rig, about 00:20): seatjoint23, seatelbow23 and holdpath for the turn and hold at 60. Then elbowout21 jointcheck or
+  seatelbow's elbow path, exported for the rig.
+- The hand-off landing about 2.65 on +22.5 (h24g/h24h), read with handjoint23 and measured.
+- The exit's air path chosen by her arm, hooking at 8.15. That's 13 frames: the coordinator's call.
+- Elbow out against the joint check in 4.35-5.3, if QH8a4 shows the same.
+- 84 the same way once the rig re-animates it.
+
+
+#### Lead agent's review
+
+- **Ran `joints.py test` myself:** all 30 validation poses read right, with the right tier:
+  - neutral, T-pose, forward and overhead;
+  - the forearm's extremes;
+  - the apprehension, impingement and hyperextension cases;
+  - the over-the-top gimbal;
+  - both readings of Codman's paradox.
+- **Read the limit table** in its docstring: normal active ranges from AAOS (Greene and Heckman), the AMA Guides, Clarkson, and Norkin and White; the loaded combinations after Neer, Hawkins and Kennedy, and Rowe and Zarins; the angles after the ISB (Wu et al. 2005). Taken as the joint check of record (decisions 198).
+- **Told the human** that every candidate they'd seen (B2, C2/C3, D5) has injury frames in her arm: 66-116 of about 161 a beat. Mostly her forearm turned past its range in the hand-off, the inverted hold and the exit; also his shoulder's external rotation at the hand-off.
+- **Calls:**
+  - one palm step of 3.27 cm a frame where her hand changes pivot (my 3 cm limit);
+  - the exit by rotating (his hand 15 degrees about his forearm from 6.95), with a release of up to 13 frames hooking at 8.15 (my 12). Both are noted for the human.
+  - The hold's angle is the joint check's: her hand unwinds clockwise to about +142.5.
+  - Not a 20-frame release.
+- **Open, to bring to the human after the re-check on QH8a5:** no injury-free, continuous path keeps her elbow out through 4.35-5.3. The best forced-out path has 20 injury frames; the safe path has her elbow 6-12 cm in there. Joint safety comes first (decisions 198).
+- **Process:**
+  - The machine was shared with another project's render from about 00:21; I asked both agents to step down to about 8 and 3 cores while it runs.
+  - The hold agent's fix to `elbowout21` (its flag read through `_a`, because wrist17 resets sys.argv) is noted.
