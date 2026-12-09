@@ -37452,3 +37452,186 @@ SW|shape|phi,h,tau,psiw with phi clockwise from above, 0 = palm to palm from her
   - 8 workers launched at 11:05 beside the other project's render, stopped within a minute;
   - the quoting slip and the line-edit slip;
   - SW3kbf passing the quick screen but failing the full measure.
+
+## 181. 2026-12-09 — M3/M5: the hold's round 26b: D26b, D26 fitted to the rig as it plays: the hold runs into the exit without a gap, his hand's turn eased to 2.5 degrees a frame, a 1-degree joint margin; a slip in D26's forearm export fixed; the exit hand e60b forces her past the injury line at 7.55-7.8 (built by a subagent, reviewed by the agent; human interventions 71, 73; decisions 201)
+
+### Round 26b: D26 as the rig plays it: the hold into the exit, his turn eased, the margin, e60b's rows (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m23/` and `m20/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`.
+Nothing was committed or deleted. m2_lectern was rendering the whole time, so everything ran as one process (single-threaded, under
+1 GB).
+
+**The brief** (the coordinator, after the rig played D26 as QH8c / QH8c2 on QH8a6). The rig's results: contact and her hand against his
+pass, his arm is clean in QH8c2, and her right arm has 35 injury frames:
+- 1225-1234: the hand-off (left for later, as asked);
+- 1267: arm behind the body exactly at its limit;
+- 1315 and 1317-1319: supination 80-82. D26 had no elbow rows for 1316-1325, and the rig jumped 9.61 cm onto the exit rows at 1325;
+- 1322-1341: the exit. D26's exit rows were made for exit_e60d's hand, but the rig plays e60b (the contact-clean one), up to 154 mm away;
+- his +15 turn changed in one key at 4.4, 6.55-6.6 and 6.95 (14.1, 11.5 and 10.8 degrees in a frame), with her elbow stepping 9.01 cm
+  at 1265.
+
+On QH8a6, with his hand turned as played and the joint check hard throughout:
+1. elbow rows for 1316-1325 into the exit rows, at most 9 cm a frame (aim for 8), with no gap;
+2. his turn eased over 4-6 frames at each change, her rows re-exported to match, her seats D26's;
+3. at least 1 degree of margin at 1267;
+4. exit rows that belong with e60b, joint-checked, with the injury frames left reported. If e60b's hand forces her past the line
+   whatever her elbow does, say so and stop there.
+
+Export as "D26b" with a new his-turn file.
+
+**A slip in round 26's export, found first.**
+- export21b built D26's forearm field (forearm_in_his_hand_3x3, which the rig follows) and twist_rig_deg from her shoulder and the
+  rig's twist zero in his UNTURNED hand's frame, also on the 44 rows where his hand is turned.
+- On those rows the forearm was off by 1-30 degrees: 30 at 4.4, 8-12 at 5.15-5.4, 19-21 at 5.65-5.9, 15-16 at 6.15-6.4.
+- Fixed: export21b now takes each row's own shoulder and twist zero where the row carries them. D26b's rows carry both in his turned
+  hand's frame.
+
+**m23/d26b.py** (new): D26's elbow path solved again as the rig plays it.
+- Her hand per frame is what the rig plays: the hold-on chain by count (the rig's copy, cfg/hold_hs26_l2f3.json, D26's seats) to 7.45,
+  then e60b (the rig's copy, cfg/exit_mexit_e60b_l2f3.json, keyed by (count - 7.45) x 100).
+- His hand turns about his forearm through his wrist, on a 1.25-degree grid from 0 to 15, at most 2.5 a frame. The rig plays his-turn
+  rows slerped by count, holds the last and fades it with its smoother over 7.85-8.55 (read from the rig's frozen dance.py, read only).
+- Per frame and turn: every elbow on her circle (every 5 degrees) in his turned hand's frame, read by joints.py, with:
+  - the margin: the least headroom in degrees to any injury limit or loaded combination;
+  - the palms' limits;
+  - his arm: some elbow of his free.
+- One exact path over 1232-1356:
+  - never broken: the elbow's step at most 8.9 cm, his turn's at most 2.5 a frame;
+  - injury, graded by depth, so a frame with nothing free gets the least-bad elbow;
+  - the 1-degree margin, hard wherever an injury-free elbow inside the palms has it;
+  - steps over 7.5 cm, changes of his turn, and the elbow out as before.
+- About 25 s per enumeration (cached in m23/cache/) and 3 s per solve.
+
+**What the joints allow his turn** (per frame, the turns with an injury-free elbow inside the palms):
+
+| Counts | His turn |
+|---|---|
+| 4.2-4.25 | not 15 |
+| 4.6 | 10 or more |
+| 4.65 and 4.8 | 15 only (at 4.8 with 0.8 of margin at most) |
+| 6.85 | 10 or less |
+| 6.9 | 6.25 or less (D26's 142.5,1.5,-3 seat) |
+| 7.0-7.1 | 7.5 or more (the exit turn's -210 seat) |
+| 7.45 | 12.5 or more |
+| 7.5-7.9 (the air leg) | see the exit below |
+
+So D26's two one-key changes at 6.6 and 6.95 become one forced dip: 15 down to 6.25 at 6.9 and back up.
+
+**D26b's turn for him** (m23/histurn26_D26b_60_path.json; for the rig m23/exitexport23_QH8a6_60_D26b.json, 103 rows 1232-1334):
+
+| Counts | His turn about his forearm (degrees) |
+|---|---|
+| 2.75-4.15 | 0 |
+| 4.2-4.45 | 2.5, 5, 7.5, 10, 12.5, 15 |
+| 4.45-5.05 | 15 |
+| 5.1-5.4 | 13.75, 11.25, 12.5, 15, 13.75, 13.75, 13.75 |
+| 5.45-6.7 | 15 |
+| 6.75-6.9 | 13.75, 11.25, 8.75, 6.25 |
+| 6.95-7.2 | 7.5, 10, then 11.25 |
+| 7.25-7.45 | 12.5 |
+| 7.5-7.7 | 10, 7.5, 5, 2.5, 0 (through the air leg) |
+| 7.7 on | 0 (so the rig's fade has nothing to do) |
+
+- At most 2.5 degrees a frame. Between rows his hand's delta in his chest's frame changes at most 2.72 a frame, his own body's motion
+  included.
+- The small back-and-forth at 5.1-5.4 is what buys the margin at 5.15-5.25, during her elbow's swing from in to out (arm behind the
+  body). I scanned 24 single dips (to 13.75 or 12.5, over 1278-1285): the best gives 0.24 there. Holding 15 throughout gives 0.06,
+  which is what failed at 1267 in the rig.
+- Through the air leg his turn now eases back to 0 instead of staying at 15 (exitexport23 holds the last turn once released, and the
+  rig fades it only over 7.85-8.55). At 15 the least-bad elbow at 7.65-7.95 is 9-22 degrees past; at 0 it's 1-12 past through 7.8 and free from 7.85.
+- exitexport23 got turnreleased, so released rows carry the path's own turn.
+
+**Her elbow (D26b).**
+- The margin is at least 1 degree at every frame 1232-1326 except 4.8 (1273: 0.8, the most any elbow gets there).
+  - 1267 now has 1.78 (arm behind the body), against 0.06 in D26.
+  - D26's own rows calibrate the rig: 1267 failed at 0.06, while rows at 0.1-0.2 mostly passed.
+- The elbow steps at most 8.86 cm a frame.
+  - Over 8 only at 5.3-5.45 (8.1-8.9): the swing from in to out happens in four frames whatever the step cost (esoft 6-7.5 tried).
+  - Over 8 also in the exit's crossing (below).
+- 1316-1325 (the hold into the exit): steps of 0.7-2.7 cm, margin 1.0-4.6, out 0.6-2.7 cm. 1325 to the exit's first row at 1326:
+  2.12 cm. No gap.
+- Against D26: the elbow moves 1.07 cm on average and 7.8 at most (4.35, the eased turn's start). It moves over 3 cm only at 4.1-4.45
+  and 5.25-5.35.
+- Elbow out by count:
+
+  | Count | 2.75-3.75 | 4.0 | 4.25 | 4.5 | 4.75 | 5.0 | 5.25 | 5.5 | 5.75 | 6.0 | 6.25 | 6.5 | 6.75 | 7.0-7.45 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Out (cm) | 15-18 | 7.2 | 2.6 | -9.1 | -15.6 | -12.6 | -4.3 | 16.3 | 9.9 | 8.3 | 6.9 | 3.7 | 1.9 | 0.6-2.7 |
+
+**The exit (e60b): its hand forces her past the line.**
+- At 7.55-7.8 (1328-1333) no elbow on her circle is injury-free, for any turn of his hand from 0 to 15.
+- At 7.5 and 7.85-7.9 the injury-free elbows are all past the palms' limits (handjoint23 counts 1327-1335 with no free elbow inside
+  them).
+- Worse, her least-bad elbow is low (under) through 7.6 and high from 7.65: two branches about 20 cm apart across her circle, and every
+  elbow between them is past the line.
+  - A continuous elbow (8.9 cm a frame at most) must cross there: supination 132 and pronation 134 (52-54 degrees past) at 7.55-7.6,
+    25 past at 7.65.
+  - Then it follows the high branch: 8, 4.5 and 1 degrees past (internal rotation, radial deviation) at 7.7-7.8.
+- So I stopped there, as the brief says. D26b's exit rows are that least-bad continuous path, with every row's injury reasons. They
+  belong with e60b's hand and his turn as exported.
+- Frames left past the line: 1328-1333 (7.55-7.8). 1327 (7.5) is injury-free but at the radial deviation limit (margin 0.0) and past the
+  palms.
+
+**Contact.** Her seats (palm_hs26) and e60b's keys are unchanged in his hand's frame, and easing his turn turns her hand with his. So the
+contact measures stand: swivel_mhs26 ok11, and e60b's own clean read. Nothing to re-measure.
+
+**Checks.**
+- handjoint23 on the chains the rig plays with exitexport23_QH8a6_60_D26b (m23/logs/hj26b_D26b.log): 0 frames without a free elbow
+  over 1232-1326; 9 in the exit (1327-1335).
+- An independent rebuild of every exported row in the world (scratchpad):
+  - his turn matches the rows as the rig plays them;
+  - her shoulder is within 0.008 mm;
+  - her wrist is the played hand's;
+  - the forearm axis is along elbow to wrist within 0.2 degrees;
+  - the injury frames are the same six.
+- The forearm turns at most 25.4 degrees a frame in the world on the turn rows (4.35, the eased turn's start).
+
+**D26b for the rig.**
+
+| Part | File | Notes |
+|---|---|---|
+| Elbow and forearm | m20/arm_paths/elbow_paths21b.json, "D26b" (lead2__follow3@60) | turn rows 1232-1325 (94, 0 injury, margin at least 1 but 0.8 at 1273, forearm fields in his turned hand's frame); exit rows 1326-1356 (31, e60b, injury 1328-1333) |
+| His turn | m23/exitexport23_QH8a6_60_D26b.json | 103 rows 1232-1334, delta in his chest's frame as before |
+| His turn's path | m23/histurn26_D26b_60_path.json | |
+| The solve | m23/d26b_QH8a6_60_D26b.json | per frame: his turn, elbow, out, margin and its limit, injury reasons |
+| Rows before export | m20/arm_paths/elbowout21_lead2__follow3_60_D26b_turn.json, _exit.json | |
+
+- The rig's elbow_path frames would become [1232, 1325] for the turn rows and [1326, 1356] for the exit.
+- D26 is kept as it was. elbow_paths21b.json was archived before the export as
+  archive/m3_grip2_round21/m20/elbow_paths21b_before_round26b.json; every other key is unchanged.
+
+**The solver's own slips** (caught before the final; none in the export):
+- The first runs priced the rate limits like an injury, so a path could break them (a 15-degree turn and a 21 cm step at 7.65). Now
+  the limits are never broken.
+- The margin's soft term was also charged on injured states. Charged quadratically, it steered where the exit crossing went. Now
+  injured states pay only their injury cost.
+
+**Process (round 26b).**
+- New: m23/d26b.py.
+- Changed (archived before): m20/export21b.py (rows' own shoulder and twist zero; exit rows from a file;
+  archive/m3_grip2_round21/m20/export21b_before_round26b.py), m23/exitexport23.py (turnreleased;
+  archive/m3_grip2_round21/m23/exitexport23_before_round26b.py).
+- Caches: m23/cache/d26b_QH8a6.pkl (the first split, 2.5-degree grid), d26b_QH8a6_b.pkl (2.5-degree grid), d26b_QH8a6_t125.pkl (the
+  final, 1.25-degree grid).
+- The exploration runs' outputs (24 settings and the 24-dip scan; 144 files) are archived in
+  archive/m3_grip2_round21/round26b_explore/. Logs are in m23/logs/d26b_*.log.
+- Read only: the rig's out files (joints3w, hand3w, read3w for QH8c2), cfg/QH8c2.json, cfg/hold_hs26_l2f3.json,
+  cfg/exit_mexit_e60b_l2f3.json, cfg/exitturn26_QH8a6_60_D26.json and the frozen fz2_s3q_QH8c/blender/dance.py (for the fade).
+- One process at a time, while m2_lectern rendered. Nothing deleted, nothing committed. The rig's files and r42 only read.
+
+#### Lead agent's review
+
+- **Why this round:** the rig played D26 as QH8c, then QH8c2 (stage 3w, production log to come). Contact and her hand against his
+  passed; her right arm had 35 injury frames (the hand-off, 1267, 1315-1319 and the exit), and his hand's turn jumped 14 degrees in a
+  frame. My brief to the rig had been to report and not render if any check failed, so nothing was rendered. I sent this round the
+  four fixes; the hand-off stays for later.
+- **Re-checked by me:** his turn in `m23/exitexport23_QH8a6_60_D26b.json`: at most 2.5 degrees a frame (1260-1266), 0 to 15 over
+  1260-1266, the dip to 6.25 at 1312-1318 and the ease to 0 over 1327-1331. The joint check of record is the rig's on its bake (QH8c3), next.
+- **The slip (the agent's, from round 26):** D26's forearm field on the 44 rows with his hand turned was built in his unturned hand's
+  frame, 1-30 degrees off. The rig followed those forearms in QH8c and QH8c2. Fixed in the export; D26b carries them in his turned hand's
+  frame. D26 itself is kept as it was.
+- **Calls (mine):**
+  - his turn's dip at 6.75-6.9 and its ease to 0 through the exit's air leg, both forced by the joints, are taken;
+  - the exit with e60b's hand is left open: no elbow is injury-free at 7.55-7.8 (1328-1333) for any turn of his hand. Its hand has to
+    change, which is the exit's own round. The clips for the human stop at 1320 (count 7.0), before it.
+- **Open:** the exit hand; the hand-off (1225-1234); 84; the class tucks; the human's call on the direction into the hold.
