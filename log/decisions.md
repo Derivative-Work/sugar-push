@@ -4004,3 +4004,33 @@ Decisions 195-199; human interventions 68, 72.
   - the hand-off (the joint check opens no palm seat before count 2.6; next try: the hands joined in the unhook to about 2.4, landing 2.6);
   - the exit by rotating (next try: his hand keeps turning through the air);
   - the re-animated dance (QH8a6).
+
+## 201. 2026-12-09 — Overhead her hand swivels around his upright fingers, then settles palm to palm into the inverted hold (agent, from human interventions 73; for M5)
+
+Decisions 198-200; human interventions 60, 61, 65, 72, 73.
+
+**The tuck's grip, in three parts, keyed by her body's turn and the count:**
+1. **The entry and the start of her turn:** palm to palm, her hand rotating gradually counterclockwise against his from about -45 (decisions 200).
+2. **Overhead** (the joined hands within about 15 cm of her vertical axis, roughly counts 4.0-5.6 at 60): her hand swivels around his upright fingers about the vertical, as she spins.
+   - His fingers are the pin, his palm forward and fingers up.
+   - Her fingers wrap or cup his fingers. Her palm turns off his as she swivels and back onto it after.
+   - The swivel takes up her spin, so her arm no longer winds up.
+3. **As she comes round** (about 5.6-6.2): her hand settles palm to palm into the inverted hold, at the angle the joint check allows.
+
+**The search space gains a swivel family:**
+- her hand around his fingers' axis at every 7.5-15 degrees of swivel, all the way round;
+- her fingers in the shapes from round 25 (flatter to curled, the fingers'-line pivot), and her palm's offset from his fingers;
+- each state measured for contact, then joint-checked.
+- The transitions palm to swivel and swivel to palm are states too.
+
+**Rules kept:**
+- his index never over her hand's back;
+- never sandwiched (her finger between two of his, or his between two of hers);
+- 3 mm deep at most, touching throughout (the hands don't part);
+- the whole-hand and fingertip limits;
+- the joint check hard (no injury frames);
+- her elbow out where it allows.
+
+**The drape withdrawn in human interventions 62** (her fingers hooked over his fingertips with his hand tipped) isn't brought back. Here his fingers stay upright, and her hand turns around them.
+
+**The finished hand is measured, then played by the rig on the re-animated dance (QH8a6) and rendered front-on, from the side and wide** for the human.

@@ -937,3 +937,19 @@ Append-only. Every human action: when, what, and why.
   - Its contact table had no seats about his palm past -180, so the counterclockwise way round to the same hold (-210 is +150's orientation) wasn't open to it.
   - Neither arm in these renders is taken. The wide shot's turn wasn't commented on.
 - **Done by the agent:** decisions 200.
+
+## 73. 2026-12-09 — Overhead, her hand swivels on his
+
+- **Context** (production log 177, the hold's round 25 so far):
+  - With her palm on his and his palm facing forward, her hand's rotation against his (counterclockwise, human interventions 72) is about a horizontal axis, while her body spins about a vertical one under the raised hands.
+  - So the spin's twist builds up in her arm. At the end of her turn (about counts 5.6-6.2), her forearm is past its range at every angle the search can reach, with her finger shape as a state, and within 4 frames with his hand turned up to 45 degrees.
+- **Asked:** where should that twist go?
+  - her hand swivels on his;
+  - his hand turns with her (his palm tilting up to about 45 degrees);
+  - her arm and shoulder (her body arriving differently).
+- **Answer:** "Her hand swivels on his".
+- **Read as:**
+  - Overhead, through her spin, her hand turns around his upright fingers about the vertical. His fingers are the pin, and hers wrap or cup them.
+  - It then settles palm to palm in the inverted hold.
+  - His palm stays facing forward with his fingers up (human interventions 60). The rotation against his stays counterclockwise as she sees it where the palms are together (human interventions 72).
+- **Done by the agent:** decisions 201.
