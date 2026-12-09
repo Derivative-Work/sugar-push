@@ -36833,3 +36833,131 @@ make a render for me to make a final call"; the rig renders both arms).
   - the exit's air frame at 1335;
   - the measures above;
   - then 84.
+
+## 178. 2026-12-09 — M3/M5: the rig's stage 3v: her tuck turn at 60 re-animated from his push (six rounds); the hand-off's raise variants; the safe and forced-out arms rendered for the human (built by a subagent, reviewed by the agent; human interventions 70 to 72; decisions 199, 200)
+
+### Round 42, stage 3v: the main couple's tuck turn re-animated by the push model, at 60 (for decisions 199-ish) (draft log section)
+
+**The code:**
+- `dance_steps.py`, with the old copy at `r42/old_dance_steps_pre_3v.py`. `TUCK_MODEL` holds the stage 3u model's tables per (follow, b0): her hips' share of the turn and her shoulders' lead over her hips. `TUCK_MODEL_ON = {(follow3, 60)}`.
+- In `pat_TUCK` for those tucks:
+  - her facing comes from the model from count 3, keyed every 1/16 count with no lag (`conn=False`), at the model's value 0.12 count on (`TUCK_MODEL_SHIFT`, her keys' KAPPA);
+  - her chest's wind-up unwinds over 3.4 to 3.95, into his push, and her shoulders' lead (scaled 0.5) is her chest's frame;
+  - her travel is held at a pivot place 0.62 of her way back, reached by 4.05, from 4.05 to 5.0, then taken on 5 to the anchor's end by 5.5;
+  - a brake of 10 times the anchor's holds her centre there over 4.15 to 4.95 (`TUCK_MODEL_BRAKE`);
+  - 5 R is a step, not a pivot; her steps of 4 and 5 are placed by `TUCK_MODEL_STEPS`.
+- `_pattern` takes the spec's `fol_yaw_conn` and `pivot_brake`. The foot placement takes `TUCK_MODEL_STEPS` for the model's tucks.
+- His step in (`TUCK_LEAD_IN`, 0.25 m over 3.7 to 4.3) is kept as the human's push (HI 65). It brings the bodies inside the plan's 0.58 m spacing, so her centre is carried back about 0.3 m over 3.7 to 4.35 (the coordinator: that is her following the push).
+- The plan cache is keyed by `dance_steps.py`, so each round rebuilds it: `plan3v.py` with Blender's Python, the whips in 22 jobs, 18 to 19 minutes. `simpeek3v.py` runs the plan's centre simulation without the feet pass in 13 seconds, to try settings.
+
+**Round 1 (QH8a):**
+- Her turn starts at 3.62 with his step at 3.57.
+- Shoulders: 97, 241, 330, 384 deg at 4 to 5.5 (model: 83, 216, 310, 371).
+- Her hips trail her shoulders by 0.14 count.
+- Her centre is 11 to 27 cm from her left ball (the push-back).
+- Her left ball's drift while planted is 6.7 mm, her right's on 5 is 13.9 mm.
+
+**Round 2 (QH8a2):** the pivot place and brake; her chest's lead halved.
+- Shoulders: 91, 230, 323, 378 deg. Hips trail by 0.11 count.
+- Her centre holds still from 4.45 to 4.95, but her left ball is planted 6.6 cm from it: the foot placement's stance offset (`PIVOT_W`) and the feet pass.
+- Her right ball drifts 9.9 mm on 5. Her leg is stretched as she travels past it to the anchor, and the heel lifts from 8.9 to 12.4 cm.
+
+**Round 3 (QH8a3):** her left ball of 4 moved under her held centre (-7.0 cm forward, 2.9 cm left in her frame as it lands); her right of 5 under where her centre goes.
+
+**His arm (decisions 198):**
+- `_arm_back` takes a joint cost, `joints_who`: the joint check of record (`scripts/m5/joints.py` tiers on the rig's keypoints) at 5 per injury reason and 1 per 30 deg of natural excess, on his elbow's swing.
+- It's switched on per pair by `tuck_palms.his_joint_cost` (old code at `old_dance_pre_jointcost_3v.py`).
+- `joints3v.py` reads a window's `joints.npz` for both arms of both dancers.
+- **His exit turn:** `tuck_palms.his_rot_by_key` plays the hold agent's per-count rotation of his hand in his chest's frame in place of the exit hold and turn (old code at `old_dance_pre_hisrot_3v.py`).
+
+**Round 3:** worse. The ball moved 2 cm the wrong way. Her spin makes an offset in her frame as the foot lands point elsewhere, and her pelvis (her simulated centre plus a sideways sway toward her standing foot's reference) moved with the foot, up to 58 mm (1256-1310).
+
+**Round 4 (QH8a4):**
+- **The cause found:** the pivot turns about the ball, which is `FOOT_BALL_M` (7 cm) ahead of the foot's reference. The plan had put the reference under her centre, with a sideways stance share (`PIVOT_W`).
+- **The fix:** the model's pivot of 4 now places the ball itself under her centre, worked out from the yaw the pivot turns by, with no stance share. The planned key was right.
+- **But** the feet passes (keeping her free foot apart) moved it 5.4 cm, so the ball is still 10 to 14 cm off.
+- **Her free left arm** is tucked in through the spin (`dance.py` `free_target`, in her tucks under `TUCK_MODEL_ON`; old code at `old_dance_pre_armsin_3v.py`). Held as before, the arm-avoid lifted her elbow to her shoulder with him close: 11 frames of 88 to 177 deg internal rotation and forearm 90 to 167 deg past (1256-1266). Now 11 frames at 1 to 3 deg past (humerus behind her side).
+
+**Round 5 (QH8a5):**
+- The model's pivot ball is pinned back after the feet passes (`_tuck_pin`).
+- Her tucked arm has its hand a little further out and its elbow a little forward.
+
+**Scheduling:** another project's Blender render (`m2_lectern.py`, about 12 cores) started about 00:21. While it runs, our share is about 8 cores (CLAUDE.md, the coordinator): plan builds at 6 jobs, at most 2 Blenders, and `pgrep -f m2_lectern` before each launch. Round 5's 22-job build, a minute in, was stopped and restarted at 6.
+
+**Slip:** that stop loop matched its own shell again (the plan's command line was in its text). It ended my own command shell after stopping the build, so the renames and the restart ran in a second command. Nothing else was touched.
+
+**Round 5 (QH8a5):**
+- Her left ball lands within 2 cm of her simulated centre, and her free arm is clean by the joint check.
+- Her body's centre is still 5 to 8 cm from the ball: the hips' sway toward the pivot foot's reference point (7 cm behind the ball).
+- Rows `out/reach_QH8a5.json`, sent to the hold agent. Her body moved up to 54 mm against QH8a2 over 1239-1310.
+
+**Round 6 (QH8a6):**
+- No hips' sway through the model's spin (4.15 to 4.95, in `_sway`).
+- **Her body's centre to her left ball:** 4.0, 3.6, 3.7, 3.3 cm at 4.47 to 4.85, and 7.8 at 4.35 as she arrives from his push. The last centimetre over target is between her centre of mass and her pelvis.
+- **Feet:** her left ball drifts 6.7 mm planted, her right on 5 drifts 2.8 mm.
+- **Turn:** her hips trail by 0.11 count, the onset is 3.62 with his step at 3.57, the total 384 deg.
+- **Joints:** her free arm is clean.
+- **Rows:** `out/reach_QH8a6.json`, against QH8a5 moved only over 1249-1277 (up to 46 mm). This is the base.
+
+**The seats at 2.25-2.6** (the hold agent: no palm seat there is injury-free, her arm low with his hand already up). Two variants on QH8a6:
+- **a2 (QH8a7b2):** the hand-off 0.25 count sooner (`tuck_palms` "in" 1.15 to 2.55), with the held rise from 2.57.
+  - Its first solve (QH8a7b) left the palms entry in between: the same gap as QH7yD2.
+  - Rows `out/reach_QH8a7b2.json`.
+- **a1 (QH8a7a):** the joined hands' raise 0.3 count later (1.4 to 3.25; `TUCK_MODEL_RAISE_DELAY` in its own code copy, so `fz2r` stays round 6's).
+  - Its plan builds in `fz2_s3q_QH8a7a`. Rows `out/reach_QH8a7a.json`.
+- The hold agent reads free seats on each with seatjoint23. The one that opens seats by about 2.45 with the least change to the dance is taken.
+
+**The seat variants' results:**
+- **a2 (QH8a7b2):** the hold agent's read found no free palm seat at 2.0-2.45. The free seats start at the same counts as on QH8a5 (2.5: +22.5..+37.5). The window is set by the bodies (her wrist in ulnar deviation, his hand too high or too far forward), not by the landing.
+- **a1 in the dance (QH8a7a) was a no-op:** its bodies matched QH8a6's to the millimetre. In the tuck the rig's `tuck_up` curve (`_UpCurve`: his hand up to 0.62 over 1.1-2.95, then over to the plan's raise over 2.6-3.5) replaces the plan's raise before 2.6. It cost a 25-minute plan build. Kept as a record.
+- **a1 in the rig (QH8a7a2):** `tuck_up.delay_by_key` delays that window by 0.3 count for lead2/follow3 at 60 (`dance.py` only, old copy `old_dance_pre_raisedelay_3v.py`; the plan cache still hits).
+  - His wrist is 8.0 / 9.1 / 6.8 cm lower at 2.25 / 2.45 / 2.65, and 12 / 10 lower at 3.15 / 3.4.
+  - Her reach at 2.25-2.45 is 0.737-0.743 (QH8a6: 0.709-0.712).
+  - Rows `out/reach_QH8a7a2.json`, with the hold agent for its seat read.
+
+**QH8b and QH8bOut** (the human's elbow call: in on the safe path mid-turn, or forced out with injury):
+- **QH8b:** QH8a6's dance with the hold agent's round-24 D set:
+  - hand-off h24d;
+  - rise, turn and hold as one hand keyed by count, 2.75-7.45 (`palm_hd6`, which carries no finger joints, so it takes `swivel_mgd1`'s first key's, the same finger pose; `holdon_chains` value "count");
+  - exit e60b from 7.45;
+  - his exit turn (`exitexport23_QH8a5_60`, as a delta on the exit hold's hand);
+  - the D24 turn and exit elbow paths;
+  - his joint cost.
+- **QH8bOut:** the same with the forced-out arm's own hand (`palm_hdo6`) and the D24out turn paths (1234-1315).
+- **Joint check:**
+  - QH8b's turn and hold (1238-1314) are injury-free on both dancers.
+  - QH8b's injury frames are all at the hand-off and the exit. Her right arm: 1220-1237; 1315-1320 (the gap between D24's turn and exit rows, 1317-1325); 1322-1341 (D24's exit rows, read without his exit turn); 1346-1349. His left arm: 1219-1221 and 1323-1337.
+  - QH8bOut adds 1266-1275 and 1309-1315 (her right arm, as the hold agent's read).
+  - Her elbow mean is +0.18 (QH8b) against +0.40 (QH8bOut).
+- **Contact (`--arm-skin`):** 5.8 mm with an index-over at 1246 in both (`palm_hd6`'s rise). QH8bOut adds a sandwich at 1266, where its hand jumps 93 deg in a frame.
+- **Renders** (`renders/m5/hold_stage3v/`, checked by eye):
+  - QH8b: front right 50 (labelled "safe: no injury"), side 60, and a still wide shot 3 m off (`shotcam` "wide", 24 mm), both bodies and feet;
+  - QH8bOut: front right 50 (labelled "elbow forced out: injury frames").
+  - Rendered at 2 Blenders (`MAXBL`).
+
+
+#### Lead agent's review
+
+- **Read the round-by-round checks.** Round 6 (QH8a6) is taken as the dance's base at 60:
+  - her turn starts at 3.62 with his step at 3.57;
+  - her shoulders run within 15 degrees of the model's;
+  - her hips trail by 0.11 count;
+  - her left ball stays within 6.7 mm while planted, and her right on 5 within 2.8 mm;
+  - her centre is 3.3-4.0 cm from her ball over 4.47-4.85 (target about 3; the last centimetre is her arms and free leg).
+  - Her centre carried back about 30 cm by his step over 3.7-4.35 was kept as her following his push (human interventions 65), not cut.
+- **By eye:**
+  - QH8b's and QH8bOut's front views, frame by frame side by side;
+  - the wide shot, frame by frame: his step, her spin on her left ball under the joined hands, her step back and the anchor read as described.
+  - Sent to the human with the known faults named:
+    - the hand-off's ends and the exit (injury frames);
+    - the index-over at 1246.
+  - The human answered with human interventions 72, a gap in the hand search. Neither arm is taken.
+- **The slips (the agent's), each kept:**
+  - round 3's foot offset in her turning frame went the wrong way;
+  - a1 done in the dance was a no-op, because the rig's `tuck_up` overrides the plan's raise (a 25-minute build). It was redone in the rig.
+  - QH8a7b left a 5-frame gap at the palms entry; it was redone;
+  - its stop loop matched its own shell once;
+  - a script built a wrong Blender path once.
+- **Process:**
+  - It ran beside another project's render (`m2_lectern`) from about 00:21, at 6 plan jobs and 2 Blenders once I asked. Before that it was running 19 plan workers.
+  - `MAXBL` now caps Blenders in its scripts.
