@@ -36119,3 +36119,95 @@ to her right; C2 read the same way at its own seats. Upper bounds: no path smoot
   - 84's hand-off;
   - the exact-pose release play;
   - now overtaken by decisions 198: the joint checks, and her turn re-made as a response to his push.
+
+## 175. 2026-12-08 — M3/M5: the rig's stage 3u: her tuck turn measured against his push (all four of the human's mismatches confirmed), and a push-driven turn model (built by a subagent, reviewed by the agent; human interventions 69, 70; decisions 198, 199)
+
+### Round 42, stage 3u: does her turn follow his push? The tuck at 60 as played (QH7yD5), and a turn model (for decisions 198-ish) (draft log section)
+
+**Where her turn comes from:**
+- It is keyed, not captured: `dance_steps.pat_TUCK`, the follow's `fol(b)`, sampled every 0.125 count. The counts here are the pattern's (count 1 at the tuck's beat); the rig's count is the same.
+  - **Her facing:** `y = 190 - 370 x trap((b - 3.91) / 1.94, 0.25, 0.25)`, a trapezoid of speed: 370 deg from 3.91 to 5.85 at an even rate in between, keyed by time alone. Her keys sit KAPPA (0.08) after the count, plus her response lag.
+  - **Her chest:** winds 32 deg against the turn over 1.8 to 2.45 and unwinds over 3.45 to 4.05 (`fframe`).
+  - **Her travel along the slot:** `a(b)` goes from her compression point to the anchor's end over 3.7 to 5.75, so she drifts back during the turn.
+  - **Her footwork:** `fsteps` = 1 R, 2 L, 3 R step, 4 L pivot, 5 R pivot, &5 L anchor, 6 R anchor. In this 6-count pattern the turn is on 4 to 5 and the anchor 5 &5 6. The exit runs on into the next pattern's 1 and 2 (the rig's 7 and 8).
+- **His push:** `pat_TUCK.lead` moves him forward 0.25 m over 3.7 to 4.3 (`TUCK_LEAD_IN`), holds, and eases back over 5.3 to 6.5. His frame is held through it (HI 65).
+
+**The diagnostic** (`body3u.py` dumps both bodies per frame from QH7yD5's windows; `ana3u.py`). Stills in `renders/m5/hold_stage3u/`: `diag_QH7yD5_60_timeline.png` and `diag_QH7yD5_60_topdown.png`, the same for 84, and the series in `diag_QH7yD5_60.json`.
+
+| | 60 | 84 |
+|---|---|---|
+| His step (pelvis forward): onset, peak | 3.57, 1.24 m/s at 4.08; back to 0 by 4.5 | 3.62, 4.07 |
+| His hand in his chest's frame through the step | still (frame held), so the push is the step | the same |
+| Her shoulders' rate | 80 deg a count at 3.7 to 4.2, then a plateau of 245 to 290 from 4.4 to 5.6, stopped over 5.6 to 5.9 | 250 to 260 over 4.5 to 5.5 |
+| Her hips' rate | a first rise at 3.1 (the counter-wind), the main turn with the shoulders | 3.22, peak 302 |
+| Joined hands from her axis | 18 cm at 3.6, 9 at 3.8, 5 at 4.0, 3 to 10 through 4 to 5 (overhead) | 16, 9, 5 |
+| Her centre from her support ball through the turn | 12.9 cm on average, up to 20.5 | 12.8, up to 18.7 |
+| Her centre's travel, count 4 to 6 | 50 cm along the slot | 51 cm |
+| Support | L from 3.97, R from 4.98 (a second pivot), anchor L 5.69, R 6.09 | the same |
+
+**The four mismatches the human named:**
+1. **It starts on its own.** Her hips start at 3.1. Her shoulders' main rise (4.2 to 4.4) comes after his step has peaked (4.08). The keys start at 3.91 whatever he does.
+2. **It's not led by her arm.** By 4.0 the joined hands are over her axis (5 cm), so there is no lever left. Her body turns under a hand that leads nothing.
+3. **Its speed doesn't match the push.** His step is over by 4.5. Her rate keeps a flat 250 deg a count from 4.4 to 5.6, with no build in the push and no decay after, then stops in 0.3 count.
+4. **It has the wrong pivot.** Her centre stays 13 cm off her support ball and travels 50 cm back along the slot during the turn, over two pivot feet (L on 4, R on 5).
+
+**The model** (`model3u.py`; stills `model_QH7yD5_60_timeline.png` and `_topdown.png`, and 84):
+- **The torque:** the force his step puts through his held frame (his pelvis' forward velocity along his facing, times a gain), at her hand's lever from her pivot ball (the left ball where it plants on 4). The cross product, signed along her turn.
+- **Her rate:** `w' = k tau - 0.4 w - mu`, with the ball's friction resisting only her turn. The anchor's brake ramps the friction to 6 times over 5.5 to 5.9.
+- **Fitted:** the gain and friction, so she turns as far as the dance (390 deg to the anchor's facing) and comes to rest at 5.85.
+  - 60: gain 22,207, friction 70 deg/count^2, rest at 5.84.
+  - 84: 48,630 and 60, rest at 5.82.
+- **Hips** follow the shoulders with a 0.12-count lag.
+- **Her centre** moves onto the pivot ball over 3.9 to 4.1, holds there to 5.0, then steps back to the anchor's place over 5.0 to 5.5.
+- **Result at 60:**
+  - the torque peaks at 3.75 (the lever shrinks as the hand goes overhead);
+  - she starts with the push at 3.57 (the dance: 3.72);
+  - her rate peaks at 4.08 (295 deg a count), at his step's peak, then carries and decays to rest at 5.84;
+  - she is 80 deg round at 4.0 (the dance: 15) and 310 at 5.0 (the dance: 220).
+- **84** is the same in shape: peak 308 at 3.87, rest 5.82.
+
+**Footwork to match the model** (a proposal):
+- 3: R steps in to the pivot place.
+- 4: the L ball plants under where the joined hands will be, with her centre over it, and she spins on it to about 5.0 (about 310 deg).
+- 5: R steps back, which is her travel to the anchor's end: a step, not a second pivot, while the turn's last 80 deg decays.
+- &5 L and 6 R: the anchor in place.
+- Her hand leads: D's -45 seat turns first, and her shoulders follow it into the push.
+
+**What it touches in fz2r:**
+- `dance_steps.pat_TUCK`, for the main couple only (by b0, as `TUCK_LEAD_IN_LATE` does):
+  - `fol()`'s yaw: the model from the lead's own step curve and a lever curve, with her response lag 0 for these keys;
+  - `fol()`'s travel: held at the pivot place 4 to 5, then on 5;
+  - `fsteps`: 5 R a step;
+  - `fframe`: its unwind timed into the push.
+- The foot solver's pivot: her planted ball spins in place.
+- The rig's table hold: no new code.
+
+**Cost and downstream:**
+- **The dance change and window re-solves:** 2 to 3 hours. Each round is a 7-minute solve and body checks.
+- **The hold agent:** 2 to 3 hours. Its joint check (`joints.py`), and every elbow path re-read on the new rows: the turn's for certain, the hand-off's if the raise moves, and the exits'.
+- **Rig play, bake, read and renders:** about 1 hour a round, likely two.
+- **Totals:** 60 about 5 to 7 hours of wall time, then 84 3 to 4.
+- **Downstream:**
+  - D's chain is keyed by her body's turn, so it carries over, but its hand turn per frame rises early. Check it against the 25-deg rule.
+  - The hold-on and lift are by count and still fit, since the turn ends at 5.84 as before. Her place at 5.75 is the anchor's.
+  - The exits are rebuilt anyway.
+  - The class tucks keep the keyed turn.
+  - S3.2 and S4.5 stay on the same frames.
+
+**For the hold agent's joint check:** `out/reach_QH7yB2.json`, `out/reach_QH7yC3.json` and `out/reach_QH7yD5.json`, and the whole bodies in `out/body3u_QH7yD5_*.npz`.
+
+
+#### Lead agent's review
+
+- **Read by eye:** the diagnostic timeline at 60, and the model's timeline and top-down at 60.
+  - The diagnostic agrees with the human's four points:
+    - her turn is keyed by time in `pat_TUCK`, a trapezoid of speed from 3.91 to 5.85, whatever he does;
+    - her shoulders' main rise comes after his step's peak;
+    - the joined hands are over her axis by 4.0;
+    - she drifts 50 cm and changes pivot foot at 4.98.
+  - The model starts her with his push (3.57) and peaks her rate with his step (4.08). It carries her on momentum to rest at 5.84, at the dance's total turn, and keeps her centre on her left ball from 4.1 to 5.0.
+- **Checked:** the model's end time and total turn match the dance's, so the hold-on, the lift and the shots' frames still fit.
+  - Her early turn (80 degrees by 4.0, against 15) will raise her hand's turn per frame on D's chain early on, so it's read again on the new rows.
+- **Sent to the human:** the model's two plots, and the cost (about 5-7 hours at 60, 3-4 at 84). The human answered "Go: 60 then 84" (human interventions 70).
+- **My correction:** I'd assumed "turn on 5-6, anchor 7&8". This tuck is a 6-count pattern here (turn on 4-5, anchor 5 &5 6), so the model and decisions 199 use the pattern's own counts.
+- **No slips this stage.**
