@@ -4111,3 +4111,12 @@ It stays for the tuck's entry and exit, beat 84 and the class tucks.
 - letting go after the J for a whip, after which his hand is on her back.
 
 Which one applies depends on the move after the tuck in the dance (QH8a6 at 60: e60b), and comes after the tuck itself.
+
+## 204. 2026-12-09 — The tuck's connection: the cup at the push, palm to palm through the pivot, the cup again at the end from its other end (agent, from human interventions 76; for M5)
+
+Amends decisions 203's first point ("the cup throughout"). The hands stay connected the whole tuck:
+- **At the push (2.75 at 60):** the cup. His palm faces forward with his fingers up, and her fingers hook loosely over his fingertips into the curl (human interventions 60, 61).
+- **Through the pivot, mid-move:** palm to palm. Her palm lies flat on his while it turns about his palm's normal, through a point just above his palm. His fingers may open from the curl.
+- **At the end:** her fingers back in his cup, at its other end. His hand is inverted, as decisions 203 sets it.
+
+When the palms meet and when the cup re-forms are the solve's output, shown on the key sheets. Everything else in decisions 203 stands.

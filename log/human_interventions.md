@@ -1013,3 +1013,18 @@ Append-only. Every human action: when, what, and why.
     - a free spin;
     - letting go after the J to start a whip, after which the connection is his hand on her back.
 - **Done by the agent:** decisions 203.
+
+## 76. 2026-12-09 — The hands become palm to palm mid-move, during the rotation
+
+- **Context:** a note added after human interventions 75 and decisions 203. Decisions 203 had the cup as the connection throughout the tuck, with her fingers in his cup from the push to the end.
+- **The human** (verbatim, unprompted): "the hands do become palm to palm mid-move during the rotation"
+- **Read as:**
+  - The connection changes through the tuck:
+    - at the push, the cup (her fingers hooked loosely over his fingertips);
+    - mid-move, during the pivot, palm to palm (her palm flat on his while it turns about his palm's normal; his fingers may open from the curl);
+    - at the end, her fingers back in his cup at its other end, with his hand inverted and the cup facing down.
+  - The hands stay connected throughout. The pivot is still about 180 degrees about his palm's normal.
+  - When the palms meet and when the cup re-forms are the solve's output.
+- **Done by the agent:**
+  - decisions 203 amended (decisions 204);
+  - passed to the hold agent before its round 28 checkpoint.
