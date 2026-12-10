@@ -38746,3 +38746,134 @@ Running it again replaces mid27_D27.json; use another `out=` to keep this one.
   - the skin through her shirt;
   - the herback and front_right50 framing;
   - the hold that fell out isn't D26's palm-to-palm inverted hold.
+
+## 185. 2026-12-10 — M3/M5: the rig's stage 3y: her skin kept under her shirt at render (follow3 only, no shared kit file changed) and the herback close-up held at the hands' height; fixes for the next render, no new clips (built by a subagent, reviewed by the agent; human interventions 75; production log 184)
+
+### Round 42, stage 3y: her skin kept under her shirt, and herback held at the hands' height (fixes for the next render; no new clips)
+
+**Why (the coordinator, while the hold agent runs round 28):** on QH8d's renders, her skin showed through her shirt at her right shoulder (front_right50 at 1308 and 1320) and as flecks on her back (herback at 1284). From about 1296, herback looked down past the hands to his legs and the floor. Both are fixed for the next render; nothing in the dance changed.
+
+**Fix 1, her skin through her shirt: the cause.**
+- **follow3's figure:**
+  - Her body is `Human.154` (mesh base.017, linked from `assets/figures/figures.blend`, 19,158 vertices). Its modifiers are an Armature, then a Mask keeping the `body` group (which drops the helper geometry), then inverted Masks on `Delete.male_casualsuit01` and `Delete.shoes06` (which hide the skin under the suit and the shoes).
+  - Her shirt and trousers are one mesh, `Human.male_casualsuit01.028` (male_casualsuit01.003, 8,426 vertices). Its only modifier is an Armature: no shrinkwrap, no cloth, no smoothing.
+- **It isn't the hidden body pushing through** (new `skin3y.py`). At rest, 5,976 body vertices under the suit are hidden by its Delete group. None of them matter here: the masks drop them at render whatever their pose.
+- **It is skin the Delete group leaves visible.**
+  - 236 visible vertices of her torso and upper arms lie 0-3 cm under the shirt at rest: Spine2 204, RightArm 17, LeftArm 15. They sit at the tops of her shoulders and her upper back, where the group stops short of the collar.
+  - With her arm high, her body and her shirt deform differently there, because that skin follows Spine2 alone. The skin comes out through the cloth.
+- **What the ray casts hit** (new `ray3y.py` and `diag3y.py`: the shotcam camera rebuilt at the frame, the ray through the pixel, every surface it crosses):
+  - front_right50 at 1308, pixel (755, 385): body skin at 110.7 cm, then the shirt at 111.1 cm. The skin is 4 mm in front of the cloth. The nearest vertex is 1478 (Spine2 only, not in the Delete group).
+  - herback at 1284, pixel (372, 565): skin at 125.2 cm, then the shirt at 125.7 cm (5 mm). Same vertex.
+  - herback's small fleck at (430, 612): the skin is 0.8 mm under the cloth at the hit, with vertex 1397 only 0.21 mm out. Eevee still draws the skin over the cloth at that separation.
+- **How much, over QH8d 1190-1360 (every 2nd frame, 86 frames; `skinfix3y.py`):**
+  - Skin vertices out through the cloth at 60 frames, worst 5.54 mm.
+  - Faces out through the cloth anywhere (corners, edge middles, middle), not counting points past an open edge, at 62 frames, worst 17.31 mm.
+- **QH8a6 1080-1432** (every 4th frame, 89 frames): faces out at 35 frames, worst 17.12 mm.
+
+**Fix 1: what changed (render only, follow3 only, no shared kit file touched).**
+- `blender/ep/` and `assets/figures/figures.blend` are unchanged. The library's sha256 still matches MANIFEST, a587ce45…, mtime 2026-11-14.
+- **New `scratch/m3_dance/r42/skinpush3y.py`.** For the one dancer its push file names, at render:
+  - Her body object gets a local copy of its mesh data. The library's base.017, and any dancer sharing it, stay as they were.
+  - It adds a vertex group `rig3y_push` and an inverted Mask `rig3y_push`, after the figure's own masks.
+  - After every pose, `update()` refills the group with the candidate skin of every face that is out through the cloth, or within 2 mm under it. A face counts if any of its corners, edge middles or middle is out.
+  - Points whose nearest cloth point is within 15 mm of the shirt's open edges (collar, cuffs, hems) don't count: that skin is past an edge, not through the cloth.
+  - The candidates are the 202 of those 236 vertices that are at least about 14 mm from the open edges at rest (weight ≥ 0.5 on an 8-20 mm ramp). Her neck is left out.
+- **The push file is `cfg/skinpush3y_follow3.json`** (md5 18dd89a1): dancer follow3, mesh base.017, 19,158 vertices, clothes the suit, 202 candidates, out_m -0.002, far_m 0.02, edge_m 0.015.
+  - Built by `SKIN_MODE=dynamic HIDE_MIN_W=0.5 TORSO_BONES=Spine,Spine1,Spine2,LeftShoulder,RightShoulder,LeftArm,RightArm ./bl3y.sh skinfix3y_build skinfix3y.py rx/QH8dr/cap.pkl rotation1 lead2,follow3 build cfg/skinpush3y_follow3.json 1190:1360:2 out/skinfix3y_QH8d.json`.
+- **`shotcam.py`** (old copies `old_shotcam_pre_skinpush_3y.py`, `old_shotcam_pre_skindyn_3y.py`):
+  - `SKINPUSH=<push file>` applies the fix and refills the mask after every pose. It logs `SKINHIDE <frame> <vertices>`.
+  - `PLAIN_FRAMES=<list>` renders only the listed frames.
+  - Without either, nothing changes.
+- **For the next render,** put `SKINPUSH=$D/cfg/skinpush3y_follow3.json` in clip3x.sh's environment. Its env passes through to Blender. The reads (contact, joints) don't use it.
+- **After the fix:**
+  - QH8d: no candidate face out at any frame. 3-65 vertices are hidden per frame; at calm frames 3-4 are hidden, all under the shirt.
+  - QH8a6: the same, 0 candidate faces out, 3-67 vertices hidden per frame.
+  - What's left is the edge band, which isn't touched because hiding it could open holes at the collar. Faces there with no candidate vertex still come out at 28 of 86 QH8d frames (1224-1280, 1-3 faces, worst 12.59 mm) and 19 of 89 QH8a6 frames (worst 12.71 mm). Vertex 931, near the collar, is out up to 3.13 mm at 46 QH8d frames.
+  - None of it shows in the stills below. Where those faces are isn't pinned down.
+  - Hidden skin past an open edge or more than 2 cm out: 0.
+- **Before/after stills,** rendered the same way (deterministic: unchanged pixels match to 0-2 of 255), in `renders/m5/hold_stage3y/`.
+  - Folders: `QH8d_front_skin_{before,after}`, `QH8d_herback3w_skin_{before,after}`, `QH8a6_front_skin_{before,after}`, `QH8a6_side_skin_{before,after}`.
+  - Sheets (before | after | difference x4): `QH8d_front_skin_before_after.png`, `QH8d_herback3w_skin_before_after.png`, `QH8a6_front_skin_before_after.png`, `QH8a6_side_skin_before_after.png`.
+
+  | Still | Pixels changed (> 8 of 255) | Where |
+  |---|---|---|
+  | QH8d front_right50 1284 | 0 | (39 vertices hidden, all behind cloth) |
+  | QH8d front_right50 1296 | 1 pixel (14 of 255) | (812, 351) |
+  | QH8d front_right50 1308 | 0.083% | the shoulder patch only, box (741, 345)-(767, 407); patch gone |
+  | QH8d front_right50 1320 | 0.042% | the shoulder patch, box (746, 369)-(765, 393), plus 1 pixel at (835, 317); patch gone |
+  | QH8d herback (3w camera) 1284 | 0.167% | both flecks on her back, box (351, 531)-(434, 618); gone |
+  | QH8d herback 1296, 1308, 1320 | 0 | |
+  | QH8a6 front_right50 1213 (her highest arm outside the tuck, 73°) | 1 pixel (11 of 255) | (825, 311); 4 vertices hidden |
+  | QH8a6 front_right50 1267 (her highest arm, 173°, QH8a6's own tuck) | 0 | 47 vertices hidden, all behind cloth |
+  | QH8a6 side 1213, 1267 | 0 | |
+
+- **Tries rejected on the way, archived as old_* in cfg/, out/, logs/ and renders/m5/hold_stage3y/:**
+  1. A Displace pushing that skin inward along its normals. 21 mm with her neck made it worse (86 of 86 frames out, worst 19.69 mm; `_push21`). At 4 mm with her neck, or 8 mm without, the push drove skin through the far side of folds (worst 17.67 and 10.89 mm; `_test_t4`, `_test_t8`, `_push8`).
+  2. A fixed hide of all 202. The patch went, but it cut notches in her V-neck (`_hide1`).
+  3. The same, eroded by a ring to 87 vertices. The neckline was fine, but the skin behind her left collar went (vertices 8170, 8189 and 7492, seen through the neck opening), and the collar's inside got lighter (`_hide2`).
+  4. Per frame, only vertices out by 0.5 mm. That missed the faces crossing the cloth between vertices, and 1320's patch stayed (`_dyn1`).
+  5. Per frame, faces, without the edge rule. That hid 6-9 vertices at calm frames, faces past the collar's edge (`_dyn2`, not rendered).
+  6. Faces, with the edge rule, from 0.5 mm out. The front patch went and nothing else changed, but herback's small fleck at 1284 stayed (`_dyn3`). Hence the 2 mm margin.
+
+**Fix 2: herback's framing.**
+- **The cause:** sheetcam3w's herback looks along the back of her hand, raised for her head, so it followed her hand as it turned up:
+  - 18° at 1275, 41° at 1280, 56° at 1285, 67-69° at 1290-1295, 63° at 1300, 57° → 42° at 1305-1325.
+  - At 1290-1300 it was within 30° of straight down, so its up switched to the couple's line.
+- **The fix, `ELEV_CAP=20` in `sheetcam3w.py`** (old copy `old_sheetcam3w_pre_elevcap_3y.py`; a first version that split the bearing from the elevation changed 1230-1274 and was never written out, `old_sheetcam3w_elevcap_split_3y.py`):
+  - Each frame keeps the stage 3w camera's compass bearing.
+  - Its elevation is unchanged up to 15° and eased into 20° above that (20 - 5 + 5 tanh((e - 15) / 5)).
+  - The up is always the world's.
+  - Where her head would come closer than 17 cm to the line of sight (or than its stage 3w distance), the bearing would turn. No frame needed it.
+- **The new path is `out/sheetcam3y_QH8d.json`** (md5 44b18972; `python -I sheetcam3w.py out/body3u_QH8d_lead2_follow3_60.npz 1230 1325 out/sheetcam3y_QH8d.json ELEV_CAP=20`, printout in `out/sheetcam3y_QH8d.txt`).
+  - 1230-1274 is the same as stage 3w (45 of 96 frames, to the digit), and 1275 is the same (18°).
+  - From 1280, the elevation is 20°. The camera's height at 1320 is 1.84 → 1.55 m, with the hands at 1.27 m.
+  - Her head is at least 0.19 m off the line of sight over 1275-1325 (0.190 at 1310).
+  - Without ELEV_CAP, the script reproduces `sheetcam3w_QH8d.json` exactly (tags and marks).
+- **Stills 1290-1320 (every 3rd frame), the skin fix on:** `renders/m5/hold_stage3y/QH8d_herback3y_after/`. The sheet `QH8d_herback_framing_3w_vs_3y_1290_1320.png` has the stage 3x clip's frames beside them.
+  - From 1296 to 1320, the hands are centred against his chest and jacket, as the arms come down, with no floor and no legs.
+  - At 1290-1293, the hands are high and a little left of centre, and her hair is at the left edge (as at 1280 before).
+  - front_right50 keeps QH8b's framing.
+- **For the next render,** render3x's herback line takes `path:$D/out/sheetcam3y_<cfg>.json:herback`, made as above from the config's body dump.
+
+**For round 28 (not done, nothing to add yet):** the rig's elbow rows (`elbow_path` in fz2_s3q_QH8d/blender/dance.py, about line 5138) steer her elbow only, keyed couple@beat, with the elbow in his hand bone's frame. Rows for his left elbow will need a lead-side hook in the solve; his hand per frame can go through his_rot as the exit turn does. This waits for the hold agent's keys.
+
+**Machine:**
+- Every Blender ran one at a time through the launch lock and `MAXBL=1 blgate.sh`, under ulimit -v 12 GB: the builds, scans, ray casts and stills (`bl3y.sh`, `stills3y.sh`).
+- m2_lectern was off at each check; available memory 20-33 GB, disk 63 GB free.
+
+**Slips:**
+- `bl3y.sh` first ran with `$D` unset, so skin3y.py got no arguments (IndexError). The log is archived as `logs/old_skin3y_QH8d_noargs.log`.
+- skin3y.py first used scipy, which Blender's Python doesn't have. It was changed to mathutils before it ran.
+- skin3y.py's first clothes pick took the hair and the low-poly proxy along with the suit. It's now the meshes the body's Delete masks name, shoes left out (old copy `old_skin3y_pre_clothes.py`).
+- I started a second waiter on the stills chain while a monitor already watched it. It was harmless.
+- The fix-2 stills have the skin fix on as well. The before frames come from the stage 3x clip.
+
+**Manifest:** `mf2.py`, rc 0, 73,635 files (`logs/mf2_3y.log`). No other manifest run was going. Nothing committed.
+
+**Scripts** (all in scratch/m3_dance/r42):
+- `skin3y.py`, `ray3y.py`, `diag3y.py` (diagnosis);
+- `skinpush3y.py` (the fix; old copies `old_skinpush3y_pre_hide.py`, `_pre_dynamic`, `_pre_faces`, `_pre_edgefilter`);
+- `skinfix3y.py` (build and scan, before and after; old copies `old_skinfix3y_pre_detail.py`, `_pre_hide`, `_pre_enclose`, `_pre_orient`, `_pre_dynamic`);
+- `bl3y.sh` (one Blender through the gate);
+- `stills3y.sh` (stills at listed frames, any clip3x view, with or without SKINPUSH);
+- `cmp3y.py` (before | after | difference sheets, and the share of pixels changed);
+- `sheetcam3w.py` (ELEV_CAP).
+
+#### Lead agent's review
+
+- **Asked for** after QH8d's faults (production log 184), while the hold agent works on round 28 (human interventions 75-77,
+  decisions 203-205).
+- **By eye:**
+  - **QH8d_front_skin_before_after:**
+    - the patch at her right shoulder is gone at 1308 and 1320;
+    - 1284 and 1296 are unchanged (0.000%);
+    - the difference images show only the patch.
+  - **QH8d_herback_framing_3w_vs_3y_1290_1320:**
+    - before, from 1296 the camera looked down at his legs and shoes;
+    - after, the hands sit against his chest and jacket to 1320, at the same bearing, with world up;
+    - at 1290-1293 the hands are high and a little left, with her hair at the edge.
+- **Accepted as built.** The fix is render-only and only on follow3's own copy of the mesh. The figure library's sha256 is unchanged
+  in the manifest, and nothing outside the patch moved by more than 2 of 255. The faces left near the shirt's open edges (worst 12.6 mm
+  at 1224-1280) don't show in any still. I'll look for them in the next clips.
+- **For his arm in round 28:** the rig's elbow rows only steer her elbow, so his left elbow will need a lead-side hook. His hand per
+  frame can go through his_rot, as the exit turn does. That waits for the hold agent's keys.
