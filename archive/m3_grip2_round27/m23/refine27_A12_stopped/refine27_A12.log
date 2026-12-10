@@ -1,0 +1,30 @@
+iteration 0 current path's frames failing the arm read: []
+iteration 0 frames with the turn rate jumping more than 4.0 : [1252, 1253, 1257, 1258, 1259, 1260, 1261, 1262, 1263, 1264, 1267, 1268, 1276, 1277, 1278, 1281, 1282, 1284, 1285, 1286, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1304, 1305, 1306]
+iteration 0 hops between frames (frame, mm): [(1271, 6.5), (1277, 15.2)]
+iteration 0 hops between frames (frame, mm): [(1277, 15.1)]
+iteration 0 hops between frames (frame, mm): [(1277, 14.9)]
+iteration 0 hops between frames (frame, mm): [(1277, 15.1)]
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m23/refine27.py tag=A12 path=scratch/m3_dance/grip2/m23/window27_W2r20.json iters=4 sigma=2.5 rot=2,4,8 wpalm=10 workers=8 arm=1 shapes=C wide=2.4 jerkwide=4 rotmax=20 hopguard=6 hoprot=6"
+	User time (seconds): 416.08
+	System time (seconds): 58.19
+	Percent of CPU this job got: 53%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:51.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1666132
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 8885871
+	Voluntary context switches: 26182
+	Involuntary context switches: 3957
+	Swaps: 0
+	File system inputs: 208
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

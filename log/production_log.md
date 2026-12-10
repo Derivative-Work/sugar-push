@@ -37795,3 +37795,793 @@ contact measures stand: swivel_mhs26 ok11, and e60b's own clean read. Nothing to
   - constrain the shoulder realistically, keep the hands connected, and let the hold fall out;
   - the elbow coming in isn't acceptable.
   That's decisions 202, and the hold's round 27.
+
+## 183. 2026-12-09 — M3/M5: the hold's round 27: D27, one continuous solve of her arm and her hand on his under a realistic shoulder model and hand-plus-forearm contact; her elbow never comes in and her arm no longer runs ahead of her body; her hand turns -340 degrees about his upright fingers and ends with her palm across his fingertips; checked between frames too (built by a subagent, reviewed by the agent; human interventions 74; decisions 202)
+
+### Round 27: one continuous solve of her arm and her hand on his (human interventions 74, decisions 202) (draft log section)
+
+The work was done offline in `scratch/m3_dance/grip2/m23/` and `m20/`. Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`.
+Nothing was committed. m2_lectern was not rendering at any check. The runs used 6 workers until the coordinator allowed 8 (from refine27
+A10 on).
+
+**The brief** (the coordinator, after human interventions 74 on QH8c3). The human:
+- "The direction seems correct but the whole arm is rotating way ahead of the follow's body."
+- They asked for constraints on how a shoulder can realistically move and on the hands being connected in some form, so that the hold
+  itself falls out of the solution.
+- On her elbow coming in across her front at 4.35-5.3: "Not acceptable".
+
+So the seat-table search along a prescribed path gives way to one continuous solve of her arm and her hand on his together, on QH8a6 at 60
+(lead2/follow3). The hold, the hands' relation through the turn and the swivel's size are outputs. The phases:
+- A: measure the fault;
+- B: a realistic shoulder model;
+- C: the solve;
+- D: the count-keyed hand, D27, the key sheet and the timeline redone.
+
+#### Phase A: how her arm runs ahead of her body
+
+**m23/armlead27.py** (new) measures it on the rig's bakes, read only: rx/QH8c3r (D26b at 60) and rx/QH8br. The first version's elbow
+azimuth was unstable near her axis; it's archived (archive/m3_grip2_round27/m23/armlead27_first.py).
+
+Per frame it reads:
+- her chest's yaw;
+- the whole arm's swivel (her elbow about the shoulder-to-hand line, in the world) and the swivel against her chest;
+- her elbow's azimuth about her vertical against her chest's yaw, in degrees and in frames;
+- her elbow in her chest frame;
+- her upper arm's angles (joints.arm_frame) and the humerus's turn against her chest.
+
+Picture: renders/m5/grip2/round27/armlead27_QH8c3_QH8b.png. Numbers: m23/armlead27_A.json.
+
+**Her body and her arm:**
+- Her chest turns 388 degrees, counts 3.6-5.9, at most 17.4 a frame at 4.0.
+- Her arm doesn't turn with her body. Its world swivel ends at +105 (QH8c3) and +120 (QH8b). Against her chest it falls about 280 behind:
+  her body turns under a held arm, and relative to her, the arm goes round her head through her midline.
+
+**Where QH8c3's arm runs ahead** (the arm-vs-chest bursts):
+
+| Counts | Ahead by | How |
+|---|---|---|
+| 4.15-4.25 | +30 in 2 frames | arm 61 in the world against chest 31: twice her rate |
+| 4.5-4.7 | +59 over 4 frames | arm 100 against chest 41: 2.4 times her rate, 5.7 frames of her chest's turn |
+| 3.25-3.45 | +24 | her chest still |
+
+- Between and after, the arm whips back: -169 in 4 frames at 4.25-4.45 (peak -65 a frame), then -191 over 5.1-5.7 (peak -32) as her
+  hand turns into the hold.
+- QH8b has no ahead burst in the turn: one smooth unwinding of -363 over 4.25-5.85, at most 26 a frame.
+
+**Her elbow's azimuth lead about her vertical:**
+- QH8c3's runs at about twice her chest's rate at 4.15-4.3.
+- It then flips by about 180 at 4.3-4.35 and again at 4.65-4.8, where her elbow passes within 1-4 cm of her vertical axis (over her head,
+  on her midline).
+- In frames: about +2 at 4.25, then -8 to -12 after the flip.
+
+**Rates against her chest:**
+
+| Rate | QH8c3 | QH8b |
+|---|---|---|
+| Humerus direction (deg a frame) | 20.6 (4.4) | 13.5 (5.2) |
+| Humerus twist about its own axis (deg a frame) | 59.7 (4.4) | 22.0 (5.2) |
+| Elbow relative to her chest (cm a frame) | 10.9 | 7.3 |
+
+**Her elbow across:**
+- QH8c3: medial of her sternum's plane at 4.35-4.85 (up to 4.8 cm), and over or by her head (under 10 cm right of her midline,
+  22-30 cm above her shoulder line) over 4.05-5.2.
+- QH8b: medial at 4.05-5.1, up to 3.6 cm.
+
+**Why it happens:**
+- His hand is 14-22 cm off her turning axis and 50-55 cm above her shoulders.
+- Relative to her it goes round her head: on her left at 3.95-4.15, behind at 4.35-4.55, on her right at 4.75-5.15, in front by 5.5.
+- Her shoulder to his knuckles peaks at 61.5 cm at 4.15, against 54.3 cm from her shoulder to her wrist.
+
+#### Phase B: the shoulder model
+
+**m23/shoulder27.py** (new). The model's sources are in its docstring. Everything is read in her chest frame after ISB (Wu et al. 2005):
+X forward, Y up, Z right, about the middle of her shoulders. The model is vectorised and matches joints.arm_frame within 0.05 degrees
+(`shoulder27.py test`).
+
+**Static, per frame (hard):**
+- **S1:** joints.py unchanged, with at least 1 degree of headroom to every injury limit and loaded combination.
+- **S2, the reach cone overhead:**
+  - The humerus may point at most 45 degrees across her mid-plane up to 90 of elevation, falling linearly to 20 at 150 and above.
+  - joints.py's behind limits (60/45/30) already narrow the same way.
+  - Sources for the cone: Engin & Chen 1986; Klopcar, Tomsic & Lenarcic 2007.
+  - Sources for the girdle it needs past about 120: McClure et al. 2001 (bone pins: the scapula rotates up about 50, tilts back about 30
+    and turns out about 24); Inman, Saunders & Abbott 1944 (about 1 of scapula to 2 of humerus); Ludewig et al. 2009 (the clavicle).
+  - The rig doesn't move her girdle, so the cone is a limit on the humerus's direction.
+- **S3, axial range by where the humerus points:** Wang et al. 1998 (94-157 degrees across the cone). joints.py's limits stand, and the
+  comfort terms keep her off both ends.
+- **S4, her elbow never in across her front:**
+  - never medial to her sternum's sagittal plane (right >= 0);
+  - wherever it's more than 5 cm above her shoulder line, beside her head: right >= half her head's width (8.3 cm) + 2 cm;
+  - at least 14 cm from her head's centre, with her forearm's and upper arm's centre lines at least 12.5 cm from it.
+
+**Kinematic, against her chest at 30 fps (hard).** Each limit sits below what Phase A measured:
+- **K1:** the humerus's direction at most 10 degrees a frame.
+- **K2:** its twist about its own axis at most 12 a frame, read by swing and twist. The angles' own difference jumps by up to 59 overhead
+  (joints.py's gimbal), so it isn't used.
+- **K3:** her elbow at most 5 cm a frame in her chest frame, and at most 9 cm in the world (aim 8).
+- **K4, not leading:** her elbow's azimuth about her vertical gains on her chest's yaw by at most 3 degrees a frame, and 15 in all from
+  2.75.
+  - It applies throughout, his raise included. The coordinator's checkpoint reply moved it from the turn's start (1247) to 2.75: the arm
+    going round before her body (2.9-3.6) is likely part of what the human saw.
+  - It's held both ways: in her chest frame (atan2(right, forward)) and as check27 reads keypoints (about the world's up through her
+    shoulders' middle, against her chest's yaw).
+  - The second reading was added after the first D27 candidate failed it at 4.25 (3.9 a frame), where her chest tilts and the elbow is
+    near her head.
+
+**Comfort (costs):**
+- headroom under 10 degrees to any S1/S2 limit;
+- axial rotation off neutral (joints.py's flexion-path reading overhead);
+- elbow flexion outside 15-110;
+- wrist and forearm off neutral;
+- elbow out to her right under 18 cm (human interventions 66);
+- rates over 60% of K1-K3.
+- Fixed before use: the hyperextension headroom (a constant 5) no longer counts toward comfort unless she is hyperextended.
+
+**The bakes against it** (m23/check27.py, on keypoints; m23/check27_A.json):
+
+| Bake | K4 from the turn's start | K4 from 2.75 |
+|---|---|---|
+| QH8c3 | fails 40 of 89 frames | fails 53 |
+| QH8b | fails 45 | fails 65 |
+
+QH8c3's failures:
+- S2 by up to 17 degrees at 4.1-5.05;
+- S4 at 24 frames (4.05-5.2);
+- K1 at 11 frames, K2 at 14, K3 at 15;
+- K4 at 27 frames from 2.8 (the raise and the turn).
+
+#### Checkpoint (message to the coordinator) and the reply
+
+I sent Phase A's numbers and picture, and the model, as a message. The coordinator took the model with two changes:
+1. **K4 from 2.75, throughout, not from the turn's start.** Applied: shoulder27's K4 and check27's ref=1232.
+2. **Path feasibility early, by the DP's continuity over the seated states, before any refinement.**
+   - The coordinator pointed out that with S4 and K4, her arm has to turn with her body, so the hands' relation must absorb roughly
+     200-390 of her 388 degrees. QH8c3 absorbed about 125, all after 5.4.
+   - If the path were blocked, the levers within the human's rules were looser contact forms or her elbow lagging more. His hand turning
+     more than the small forearm turn (human interventions 60) would go to the human as an option, not be used.
+
+#### Phase C: the solve
+
+**The hand kit** (m23/hk27.py, new; m23/cache/hk27.npz, hk27.json, hk27_sdf.npz):
+- The skin sample points of both hands in each hand bone's frame, from the hold model palm20 uses (m3/batch.build, the palms pose's his
+  fingers):
+  - his: 25,872 points;
+  - hers: 21,174 per finger shape: C 8,5,3; M 18,22,14; K 30,40,25; H 40,55,35; F flat.
+- **Contact** (KD trees, point to plane):
+  - the cut wrist is left out (2.2 cm), and the sign isn't trusted beyond 6 mm;
+  - sandwich.py's rules apply: touching within 3 mm, the pair rule, his index on her back at most 0.2 cm².
+  - It reproduces round 26's 1488 seats' depths within 0.12 mm on average, at 11 ms a measure.
+- **Fast**: signed distance grids at 2 mm with trilinear lookup, 0.6 ms a reading, within 0.16 mm of the seats on average (0.92 at the
+  99th percentile). It's used for the seat's inner loop. Deep readings are trusted only within 1.5 cm of the skin and above the cut
+  wrist; the first grids read 30 mm deep past the wrist.
+
+**Stage 1, feasibility** (m23/feas27.py, new):
+- A lattice of her hand touching his at one point pair, in his hand's frame:
+  - his skin every 1.5 cm, no thumb;
+  - her palm's middle and the pads of her index, middle and ring fingers;
+  - spun every 20 degrees, tilted 0 or 30 four ways;
+  - shapes C and H: 230,580 poses.
+- Her elbow every 15 degrees on its circle, through S1, S2 and S4.
+- Result: every frame 1232-1320 has free states. The tightest are 4.15-4.25 (about 1,000-1,500 poses, best elbow 17.5-18 cm out).
+- 124,804 poses are free with some slack at some frame. Those go to the seats.
+
+**Stage 2, seats** (m23/seat27.py, new; 6 workers, about 3 minutes):
+- Each pose slides along his skin's normal from 3 cm out to the first contact about 1 mm deep (the grids), then the KD proxy reads it.
+- 29,456 seated; 28,131 pass (touching, never sandwiched, his index never on her back, at most 3 mm).
+
+**Stage 3, the path** (m23/path27.py, new):
+- States per frame: every seated pose with her elbow every 10 degrees through S1, S2 and S4 (27-34 thousand free), thinned to 4,000.
+  The thinning is deterministic: the best per cell, round-robin over the hand's cells.
+- One exact Viterbi path over 1232-1320, with every step limit hard (hand 25 degrees and 3.4 cm, elbow 9 cm, K1-K4).
+- The start:
+  - the hold-on chain's seat at 2.75 within one step;
+  - D26b's elbow at 2.75 within 9 cm;
+  - the first frame's elbow azimuth binned (40-80), so K4's total is exact.
+- **Found at the limits as written.** The same path also comes out with 1.2 and 1.4 times the limits.
+- With the end held within 30 degrees of D26's hold-on key at 7.15 (QH8c3's family) there is also a path, at cost 759 against 633.
+  I reported both to the coordinator. The coordinator chose the free end ("the human asked for the hold to fall out"), with the
+  D26-family path as the fallback, unbuilt.
+
+**Stage 4, refinement** (m23/refine27.py, new; a tube search, 6 workers, about 3 minutes an iteration). Each iteration:
+- smooths the path (her hand's quaternions, her palm's middle and her elbow, Gaussian);
+- around it, per frame, tries her hand turned about her palm's middle (0, 3 and 6 degrees about his hand's axes, 4.5 on the diagonals;
+  later 2, 4 and 8), slid 0.4 cm across the contact, with her finger shape and its neighbours, each seated afresh and read;
+- puts her elbow on its circle every 3 degrees near the smoothed one (7 positions);
+- runs the exact path again with every limit hard, costing comfort, the distance from the smoothed path and the steps.
+- The current path is always among the states, so an iteration never loses the path.
+
+The runs:
+- A2: 5 iterations from the lattice path. Her hand's largest turn in a frame went from 22 to 12.6 degrees, with no holds.
+- A3: 3 iterations with the palms' wrist limits priced as round 26 priced them (wrist17's reading, reach17's PALMS: flexion 40,
+  extension 65, radial 20, ulnar 25). A2 was 1-8 degrees past them (wrist flexion 41-48) at 5.45-5.8. A3 has none.
+- A5: 3 iterations from A3 with K4 also held as check27 reads keypoints (above), sigma 2.5, turns 2, 4 and 8.
+  - Hand at most 11.1 degrees a frame. Its rate changes at most 3.9 a frame.
+  - The run that was going when I added that reading (A4) was stopped by PID with its workers. Its log is in
+    archive/m3_grip2_round27/m23/refine27_A4_stopped/; it wrote no result.
+
+**Stage 5, the spline pass** (m23/spline27.py, new):
+- Smoothing of 3, 2.5, 2, 1.5, 1, 0.75 and 0.5 frames, each frame re-seated afresh and its elbow put on its circle nearest the smoothed
+  one.
+- Every hard rule is checked per frame and step, and the palms' limits are never further past than the refined path's.
+- A frame or step that fails keeps the refined state. The smoothest result is kept: 2 frames (71 smoothed, 18 refined).
+
+#### The first D27 failed the full measure
+
+The final from stage 5 (spline27_A5) was keyed and measured. It was archived as D27-failed:
+- archive/m3_grip2_round27/D27_failed/ holds its chain, measure, rows, his-turn file, check, keypoints, exit export, sheets, timeline and
+  logs;
+- archive/m3_grip2_round27/m20_elbow_paths21b_before_D27.json is the export file from before;
+- …/D27_failed/m20/arm_paths/elbow_paths21b_with_D27_failed.json is the export file with it.
+
+The stages were:
+- keys27 (`rows=…/spline27_A5.json out=palm_hs27`): 88 keys, fitted to 0.0 mm and 0.0 degrees, all shape C.
+- export27 tag=D27: joints.py no injury, margin at least 4.8 (supination at 5.4), K4 total 14.4 in the chest frame and 13.4 in the world.
+- export21b and exitexport23 (turn 0, released 0) as round 26b.
+- The key sheets every 0.25 count.
+- check27: 0 of 89 frames fail.
+- armlead27 beside QH8c3: the arm-against-chest panel is flat-ish, and the hand-on-his panel takes the turn.
+
+The full measure failed:
+- **swivelfix20 (hand-only, ok11): FAIL.** 230 of 441 samples failed and 9 failed absolutely; the deepest was 15.6 mm.
+  - The first launch stopped at once: `reachrows=` needs `tucks=` too. Its six logs are in archive/m3_grip2_round27/m23/logs_sf27_no_tucks/.
+  - The relaunch used `"tucks=lead2/follow3 at 60"`.
+- Where it failed:
+  - 2.80-3.90: her thumb base and palm heel at the heel of his palm next to his cut wrist, 9.5-15.5 mm.
+  - 4.85-5.45: his index, middle and ring bases inside her capped hand at her cut wrist, 6.6-9.6 mm.
+  - 5.33-5.39: his Pinky3 and Ring3 across her palm, 2-78 point pairs.
+- **cut27** (m23/cut27.py, new) classes each failure. A failure sits at a cut wrist when every point deeper than 3 mm, both ways, lies
+  within 2.5 cm of the other hand's cut ring. Run on the first D27's measure (m23/cut27_D27failed_b.json; the first reading,
+  cut27_D27failed.json, left out the halves, under Slips):
+  - 196 failures (keys, halves and samples), 190 of them at a cut wrist and none not;
+  - the other 6 are the sandwich alone, at 5.33-5.39 (more at a cut wrist are sandwiched too);
+  - the first stretch's deep points lie 0.5-0.9 cm from his cut ring.
+
+Why: hk27's proxy left out both hands' skin within 2.2 cm of the cut wrists and had no forearms, so the solve slid into the region it
+couldn't see. Its sandwich test also trusted the sign of her skin only within 6 mm, so a segment through the middle of her palm read as
+outside. The hand-only measure reads near a cut as the rig found at stage 3s: the capped ring reads as deep as it is wide.
+
+**The coordinator's correction:**
+- The solve's contact model becomes hand plus forearm skin for both dancers, with no capped cut, as scripts/m5/contact.py --arm-skin
+  measures a bake (the depth of record for bakes since QH7yB2).
+- Steer away from failures of the arm-skin read and of sandwich.py, not from the hand-only depth at a cut.
+- His fingers through her forearm are a real fault, so fix them with forearm capsules.
+- The sandwich is real, so add the record's "across" pairs to the proxy.
+- Report both on the final: ok11 naming every failure at a cut wrist, and the arm-skin read on every pose.
+
+#### The arm model (m23/arm27.py, new)
+
+**The skins** are the rig's own body meshes from the QH8b bake (r42/bkW_QH8b/c60b, read only). These are contact.ArmSkin's vertices:
+those whose dominant bone is a hand bone or the forearm.
+- The hold model's hands are these meshes' 1568 hand vertices with the forearm moving with the hand: checked to 0.0 mm for his and
+  0.66 mm for hers.
+- One stray weight is left out: 0.0006 of her left middle finger on a right index vertex.
+- Each skin is skinned here with the hold model's hand and finger bones, plus a forearm bone:
+  - **His forearm** is the QH8b bake's as played. QH8b's hand of his is QH8a6's to 0.03 degrees and 0 mm through 1312. At 1313-1320 it
+    isn't, so the axis comes from QH8a6's elbow and wrist and the roll from 1312. QH8b supplies 83 of 89 frames.
+  - **Her forearm** is the rig's bone as export21b gives it: the arm plane's normal turned by wrist17's twist, with the head at her
+    elbow.
+    - Checked on the QH8c3 bake against D26b's rows: rotation within about 1-4 degrees, head within 1 mm.
+    - Its formula matches the D27 export's forearm field to 0.1 degrees.
+
+**The forearm skin stops short of the elbow.** Both dancers wear suits, and the bodies' forearm skin under the sleeves is only the last
+part before the wrist: 10 cm on his arm (16.5-26.5 cm from his elbow) and 3 cm on hers (20.6-23.4). Beyond it, each forearm is a
+**capsule**:
+- the skin's first ellipse toward the elbow;
+- growing 25 % over 15 cm (a forearm thickens toward the elbow);
+- from 3 cm out of the elbow to 5 mm over the skin's start;
+- the depth inside is the smaller half-width × (1 - the ellipse radius), at most 3 mm.
+
+**The proxy (Arms.measure_hand and measure_fore):**
+- Her hand's skin points (2 mm sampling) are read against his hand plus wrist and forearm skin at the frame. His hand's are read against
+  hers: her hand alone beyond 5 cm of her wrist, and her wrist and forearm skin as her elbow places it within 5 cm.
+- Signed distance is point to plane within 6 mm (the search stops at 6.5 mm).
+- Past 6 mm, a point is inside when it is inside the capped hand's winding grid (2 mm), or within 3.5 cm of the wrist joint the posed arm
+  skin's own winding number (the straight-wrist cap isn't the arm there), or more than 3 mm into the capsule.
+  - The first version's skin tube (ellipses fitted to the forearm skin) read 15 mm inside where the exact read was outside: her forearm
+    skin near the wrist bends with her hand, so a tube rigid in the forearm's frame isn't it. That version is dropped (archived as
+    m23/arm27_first.py).
+- The sandwich follows sandwich.py: two of his points within 3 mm of her, within 4 cm, normals more than 120 degrees apart and facing,
+  with a point of the segment between them inside her capped hand by the winding grid.
+- Touch: any of either hand's points within 1 mm of the other's skin. His index on her back comes from hk27.
+
+**The exact read (Arms.exact)** poses the skins in full, his hand bone where QH8a6 has it in the world. It runs contact.measure with
+arm= and sandwich.check on the hand meshes, as contact.py --bake --arm-skin reads a bake. The scripts/m5 modules are loaded by path
+because grip2/ has an older contact.py.
+
+**The first D27 under the arm model** (arm27 read, `rows=…/spline27_A5.json`: m23/arm27read_A5_a.json and _b.json). The proxy agrees
+with the exact read to about 0.1 mm wherever both read skin.
+- **2.85-3.65 fails the arm-skin read too.** Her Thumb1 is 3.2-8.9 mm inside his palm heel, as the skin there moves with his bent wrist
+  (worst 8.9 at 3.40). This isn't the cut artifact: with his forearm skin in place there's no cut, and the hand verts with forearm
+  weights follow his real wrist.
+- **4.95-5.35:** the arm-skin read passes (his fingers at most 2.7 mm into her skin) because her forearm skin is only 3 cm long. The
+  capsule finds his fingers 7-16 mm into her forearm at 5.1-5.35. That's the real fault the coordinator named.
+- **5.35:** the sandwich (his Pinky3 and Ring3 across her palm) in the exact read; the proxy finds it at 5.35 and 5.40.
+- Everything else passes.
+
+**The sleeves** (m23/sleeve27.py, new; a reading, not a rule). The suits' forearm-dominant vertices form a tube along each forearm bone,
+read to the wrist joint. On the first D27:
+- his hand goes into her sleeve up to 39.6 mm at 4.90-5.40;
+- her hand goes into his sleeve up to 37.1 mm at 3.05-4.00.
+These tubes take the cloth's farthest vertex, so they're generous where it folds.
+
+#### The second solve, on the arm model
+
+**refine27 and spline27 gain `arm=1`** (archived before: archive/m3_grip2_round27/m23/refine27_before_arm.py and
+spline27_before_arm.py; the version that ran A6 as refine27_A6_as_run.py). Under arm=1:
+- Each candidate seat is read by arm27.measure_hand. A seat deeper than 3 mm is pushed out 1.5, 3 and 4.5 mm along its normal.
+- Each hand and elbow state gets arm27.measure_fore. States where his hand is 5.5 cm or more from her wrist-to-elbow segment pass unread.
+- A frame whose current state fails gets wider moves: slides of 0.8 and 1.2 cm and turns of 10 degrees. With `wide=2.4` it also gets
+  slides of 1.8 and 2.4 cm and turns of 16.
+- The current state stays a candidate at a cost of 10000 + 100 a mm past, so the path can leave it.
+- `shapes=C` holds her fingers' shape at C. That's the only shape the solve has chosen, and it halves the reads.
+- spline27 needs each smoothed state's forearm read to pass as well.
+
+The first A6 launch crashed at the end of its first iteration: KeyError 'deep_his', from the current state's tuple. Its log is in
+archive/m3_grip2_round27/m23/refine27_A6_keyerror/. Fixed, then dry-run on frames 1232-1236 (archived:
+…/m23/refine27_T6test/): all five frames passed, though 1234-1236 had failed on the first D27.
+
+**refine27 A6** (`tag=A6 path=…/spline27_A5.json iters=4 sigma=2.5 rot=2,4,8 wpalm=10 workers=6 arm=1 shapes=C`). Frames failing the arm
+model, per iteration:
+- iteration 0: 1234-1250 and 1277-1285;
+- iteration 1: 1237-1248 (10 frames) and 1278-1283 and 1285;
+- iteration 2: 1246, 1247, 1278-1283, 1285.
+The early stretch (her thumb base in his palm heel as his wrist bends) came out under the local moves. 5.05-5.30 didn't: his fingers
+stay 12-16 mm into her forearm's capsule.
+
+**Why the local moves can't clear 5.05-5.30** (a probe at 1278, 1280 and 1282):
+- Her elbow anywhere on its circle that the shoulder model allows (40 to 70 degrees of it) leaves the capsule 15 mm. The overlap is just
+  behind her wrist, where every forearm direction passes.
+- Sliding her hand along his fingers toward his fingertips leaves it 15-17 mm.
+- Sliding it toward his wrist by 3 cm lowers it to 8-10 mm, but her hand goes 6.5 mm or more into his.
+So the hand's orientation there has to change, beyond what the tube search reaches from the current path.
+
+**window27.py (new)** re-searches a window over path27's whole lattice (cache/path27_t0.pkl: every seated pose and elbow the shoulder
+model allows, 4000 a frame):
+- every state read by the arm model;
+- K4 against the first frame in both of her frames, at most 14 above;
+- Viterbi from the refined path's state on the frame before the window to its state on the frame after;
+- every step limit hard, costed as refine27;
+- spliced into the refined path for the next refinement.
+
+**window27 W1** (`path=…/refine27_A6.json f0=1266 f1=1296 shapes=C workers=6 wpalm=10`, 4.45-5.95; 9 minutes):
+- Of the lattice's 4000 states a frame, 1200-3400 are shape C within K4.
+- Of their poses, 72-98 % pass measure_hand.
+- Of the states near enough to need the forearm read, 0-49 % fail it. The worst is 4.85-4.95 (about 550 of 1100-1200 read), and at
+  5.05-5.3 it's 15-38 %.
+- 1170-2580 states a frame are left.
+- There is a path from A6's state at 1265 to its state at 1297:
+  - hand turn at most 24.9 degrees a frame, palm at most 3.39 cm, elbow at most 6.83 cm;
+  - K4 gaining at most 2.52 a frame;
+  - her elbow azimuth 7-22 degrees below the first frame's throughout.
+  It's a lattice path, rough, so it goes to the refinement for smoothing.
+
+**refine27 A7** (`path=…/window27_W1.json`, as A6 plus `wide=2.4`; the version that ran it is archived as
+archive/m3_grip2_round27/m23/refine27_A7_as_run.py). No frame failed the arm model in any of its four iterations. The rates came out
+steady except 4.95-5.1, where her hand turned 15.7, 22.3, 8.5 and 21.3 degrees a frame (the lattice's steps, kept because nothing near
+the smoothed path there passed the arm model). The rest of the swivel ran 6-13 degrees a frame.
+
+**refine27 gains `jerkwide=`.** Frames where her hand's turn rate jumps by more than that many degrees a frame against a neighbour also
+get the wide moves.
+
+**refine27 A8** (`path=…/refine27_A7.json`, as A7 plus `jerkwide=4`; four iterations; no frame failing). The worst jump in the turn
+rate fell from 14.2 to 10.9 degrees a frame. The spike moved to 5.05: 12.4, 23.3 and 18.0 degrees a frame at 1277-1279.
+
+**Her hand hops through his fingers between frames there.** A probe at 1278 slerped her hand between A8's states at 1277 and 1279 (a
+quarter to three quarters of the way), seated it as refine27 does and read it with the arm model. The hand passes, but his fingers are
+11.6-15.4 mm into her forearm's capsule at every fraction. Each frame passes, but the motion between them goes through his fingers. The
+lattice can step 25 degrees a frame (the brief's limit), so the path hopped a band of failing turns more than 20 degrees wide.
+
+So two changes:
+- window27 gains `rotmax=` (and `palmmax=`) and a states cache (`save=`/`load=`, m23/cache/window27_<name>.pkl), so other limits can be
+  tried without reading again;
+- a new between-frames read, **m23/mid27.py**. At a quarter, a half and three quarters of each step: her hand's turn slerped; her palm's
+  middle, shoulder and elbow (in his hand's frame) moved straight; his forearm as at the earlier frame; not seated afresh. Read by the
+  arm model's proxy.
+
+**mid27 on A8** (m23/mid27_A8.json): between 1277 and 1278, his fingers are 11.5-15.4 mm into her forearm's capsule, and 6.5 mm or more
+into her wrist skin, from a quarter to a half of the step. That's the hop. Elsewhere it reads within about 3.5 mm: the interpolated hand
+isn't re-seated, so 1-2.4 mm is usual. There are also two lesser marks between 1282 and 1283: a sandwich at a half and three quarters of
+the step (13 and 54 point pairs), and her capsule at 3.2-3.5 mm.
+
+**window27 W2** (`path=…/refine27_A8.json f0=1256 f1=1304 rotmax=12 save=W2`, 3.95-6.35; reads 20 minutes; 1250-3400 states a frame).
+- At 12 degrees a frame the path is blocked at 4.35. Only one state was left reachable at 4.3, from A8's single state at 3.9. That's the
+  lattice's coarseness (her hand spun every 20 degrees about each contact), not the wall.
+- From the saved states at 16 degrees a frame (W2r16) and 20 (W2r20), there are paths in seconds.
+- mid27 on W2r16 (m23/mid27_W2r16.json): it crosses 5.0-5.15 with her capsule at most 3.5 mm between frames. 18 of 264 between-frame
+  reads are past 3 mm, at 3-5.2 mm, from seats not redone at the midpoints; the worst is 6.5 mm into her wrist skin a quarter of the way
+  from 1279 to 1280.
+So a route around the wall exists, turning at most 16 degrees a frame.
+
+**refine27 gains `rotmax=`**, her hand's turn a frame held below the brief's 25 so the refinement can't hop it again (archived before:
+…/m23/refine27_A8_as_run.py).
+
+**The coordinator, on mid27:**
+- It's a guard against hops (a hand that would look as if it passed through his fingers at 24 fps), not a depth of record.
+- Flag over about 6 mm mid-step, or a side flip.
+- Report the worst mid-step per frame.
+- Make it run on the final chain from the command line.
+- Show her arm against her chest beside QH8c3. If the 16-a-frame route makes her arm trail her body badly, say so with numbers rather
+  than tuning past it.
+
+mid27 was rewritten for that:
+- It takes `chain= elbows=` (the D27 chain and its elbow export, as the rig keys them) or `rows=`.
+- It gives each step's worst (mm) and flags a step deeper than 6 mm (flag=) or a side flip. A side flip is the outward normal of his
+  skin nearest her palm's middle and three knuckles turning more than 120 degrees within the step.
+- Tested on the first D27's archived chain (m23/mid27_D27failed.json): 17 steps flagged.
+  - 1238-1246: those frames themselves fail, her thumb in his palm heel.
+  - 1277-1284: 10-16 mm mid-step, her capsule.
+  - Sandwiched mid-step at 1283-1285.
+
+**Her arm trails her body on the 16-a-frame route.** Her elbow's azimuth against her chest, from the first frame (minimum):
+| path | minimum |
+|---|---|
+| spline27_A5 (the first D27) | -15.4 |
+| A6 | -15.3 |
+| A8 | -16.1 |
+| W2r20 | -15.1 |
+| W2r16 | -34.4 at 5.25 |
+| A9 (refined from W2r16, stopped after two iterations; archived in archive/m3_grip2_round27/m23/refine27_A9_stopped/) | -33.6 at 5.3 |
+| A13 and A15 (the final's route at 20 a frame) | -14.4 at 5.3 (as check27 reads keypoints: -15.4) |
+
+That's a swing from +13.9 at 3.75 to -33.6 at 5.3 in about 30 frames: her body turns while her hand stays on his.
+
+window27 gains `lagmax=`, a probe and not a rule of the brief: her elbow's azimuth at most that far below the first frame's. At 16 a
+frame from the saved states:
+- lagmax 16: blocked at 5.1;
+- lagmax 20: blocked at 5.15;
+- lagmax 25: blocked at 5.25;
+- lagmax 30: a path, trailing at most 27.0.
+So at 16 a frame the lattice needs her arm 27 degrees or more behind.
+
+**At 20 a frame it doesn't** (W2r20, trailing at most 15.1). mid27 on W2r20 (m23/mid27_W2r20.json): no step flagged, worst mid-step 4.84
+mm (her hand's skin, not re-seated), never sandwiched mid-step, her hand's side of his turning at most 66 degrees within a step. So the
+route around the wall at 20 a frame neither hops nor trails, and the solve carries it: refine27 A10 from W2r20 with `rotmax=20`
+(8 workers, as the coordinator allowed).
+
+**refine27 A10** (`path=…/window27_W2r20.json`, as A8 plus `rotmax=20`, 8 workers; 4 iterations, about 4-8 minutes each; no frame failing):
+- The turn rates smoothed except one frame, 5.0 (1277): 10.4, 19.6 and 12.8 degrees a frame at 1276-1278.
+- Her arm trails at most 12.8 degrees.
+- The version that ran it is archived as …/m23/refine27_A10_as_run.py.
+
+**refine27 gains `hopguard=` (and `hoprot=`).** Each iteration's path is read between the frames, as mid27 reads it, wherever her hand
+turns hoprot degrees or more in a step. A step deeper than hopguard mm is banned, and the path is found again, up to 10 times. If the
+bans block it, the path with the hops is kept and reported.
+
+**refine27 A11** (`path=…/refine27_A10.json`, as A10 plus `hopguard=6 hoprot=8`; stopped after its first iteration and archived in
+…/m23/refine27_A11_stopped/). The guard found A10's step into 1277 hopping: 14.8 mm mid-step, her capsule. Banned, the next path hopped
+there too (15.0, then 14.9). With those banned the path was blocked at 1277, so it kept the hop. From A10's tube, the only way past 5.0
+is a hop: the refinement had drifted from W2r20's route onto one through his fingers.
+
+**refine27 A12** (`path=…/window27_W2r20.json`, as A10 plus `hopguard=6 hoprot=6`): the guard holds the solve from its first iteration.
+- The first version banned one pair of states at a time. Even from W2r20, A12's first path hopped at 1277 (15.2 mm), and at 1271
+  (6.5). Each ban found a neighbouring pair that hopped the same way (15.1, 14.9, 15.1). A12 was stopped there (log in
+  …/m23/refine27_A12_stopped/; the version as run is …/m23/refine27_A12_as_run.py).
+- The guard now bans a hop with its neighbours: every pair of states within `hopnb=6` degrees of its two ends.
+- **refine27 A13**, as A12 with `hopnb=6`.
+  - Four iterations, 4-11 minutes each, no frame failing.
+  - The guard found and banned hops of 6.3-15.2 mm at 4.8-5.0 in each iteration, and the path after each ban stayed hop-free.
+  - Her hand turns at most 19.75 degrees a frame, at 4.9 (1275), and its rate changes at most 6.6 degrees a frame.
+  - The swivel runs fastest at 4.75-4.95 (13-20 degrees a frame) and at 7-11 elsewhere through 4.0-5.7.
+  - Her arm trails at most 12.8 degrees and leads at most 13.9.
+  - Her hand turns -339.4 degrees in all about his fingers' line.
+
+**spline27 gains `rotmax=` and `hopguard=`/`hoprot=`.** A smoothed step that reads past the guard between frames sends both its frames
+back to the refined state (archived before: …/m23/spline27_before_rotmax.py and spline27_before_hopguard.py).
+
+**spline27 A13** (`path=…/refine27_A13.json sigmas=3,2.5,2,1.5,1,0.75,0.5 arm=1 rotmax=20 hopguard=6 hoprot=6`, 8 workers; one minute):
+- Every sigma passed with no step failing and no hop. The smoothest, sigma 0.75, is kept: 82 frames smoothed, 7 refined (1232, 1260,
+  1261, 1276, 1277, 1293, 1295).
+- Her hand turns at most 15.7 degrees a frame (4.9), its rate changing at most 2.5 a frame. The swivel rises steadily from about 7 a
+  frame at 4.0 to 15.7 at 4.9, then eases to 7 by 5.75.
+- Her arm trails at most 14.4 (5.3) and leads at most 14.3 (K4's total, at most 15).
+- -339.6 degrees in all.
+- Every frame passes the arm model's proxy.
+- The first launch failed: the workers forked after the main process had started arm27's model, which uses OpenMP ("fork() called from
+  a process already using GNU OpenMP"), so they died and were restarted in a loop. It was stopped by PID, and its log is in
+  …/m23/spline27_A13_forkfail/. Fixed by starting the workers first, as refine27 does.
+
+**The second D27 candidate, from A13** (final27.sh on spline27_A13; archived whole as archive/m3_grip2_round27/D27_A13/):
+- Every frame passes the arm model, the shoulder model and joints.py.
+- The between-frames read flags nothing: no step past 6 mm and no side flip. The worst mid-step is 4.45 mm at 5.0 (1277).
+- The step 6.2-6.25 (1301 to 1302) is sandwiched between the frames: her index's middle bone sits between his index and middle
+  fingertips, up to 659 point pairs at the half-way read. Her hand moves 0.65 cm there and turns 1.65 degrees.
+- The hand-only measure's absolute failures were the same step: the samples at 6.21-6.24 ("his Index3 and Middle3 across her
+  Index2").
+- This is the kind of sandwich the coordinator called real at 5.33-5.39. So it was fixed.
+
+**The sandwich comes from the refined path itself.** spline27 gained `midsand=1`, which reads every step between the frames and counts
+a sandwich there as a hop. Every sigma still failed at 1302, because 1301 and 1302 are refined states there. (Archived before:
+…/m23/spline27_before_midsand.py. The run's log is in …/m23/spline27_A13s_failed/. It wrote no result, because with no sigma passing it
+stopped at its last line, a TypeError.)
+
+**refine27 A14** gained the same `midsand=1`. Every step of each iteration's path is read between the frames, and a sandwiched step
+is banned with its neighbours, as a hop is. (A13's options, 2 iterations from refine27_A13.json; archived before:
+…/m23/refine27_A13_as_run.py.)
+- **A14** re-refined the whole path. Its first iteration's guard banned the sandwich at 1302 and a hop at 1277 (15.0 mm). The next
+  paths hopped at 1276-1277 (6.5 mm), and with those banned the path was blocked, so it kept the hops. Re-refining the whole path took it
+  off A13's hop-free route at 5.0 again. Stopped by PID after one iteration; log and result in …/m23/refine27_A14_stopped/.
+- **refine27 gains `free=f0:f1`:** only those frames move, and the rest keep the input path's states, hand and elbow.
+- **A15** (`path=…/refine27_A13.json free=1294:1310`, otherwise as A14; 2 iterations, 3 minutes):
+  - The guard banned the sandwiched step into 1302 in the first iteration and one into 1303 in the second. Each path after the bans was
+    clean.
+  - Outside the window the path is A13's, exactly.
+- **A16** (from A15, `free=1294:1312 jerkwide=2`, 3 iterations) tried to even out the rates there. Every iteration's guard banned
+  sandwiched steps at 1301-1306, again and again. The rates came out rougher (7.1 and 6.1 degrees a frame at 1300-1301, then 5.8 and
+  6.6 at 1305-1306). It was stopped by PID in its third iteration; log and result are in …/m23/refine27_A16_stopped/.
+- **spline27 A15** (`path=…/refine27_A15.json`, as A13 plus `midsand=1`):
+  - Every sigma passed. Sigma 0.75 is kept: 77 frames smoothed, 12 refined (1232, 1260, 1261, 1276, 1277, 1293, 1295, and 1299-1301,
+    1303 and 1304 by the guard).
+  - Her hand turns at most 15.7 degrees a frame (4.9). Its rate changes at most 5.1 a frame, at 6.4: the swivel's tail quickens to 4.3
+    and 6.4 degrees a frame at 6.35-6.4 (1303-1304), then drops to 1.3.
+  - That's where her index crosses his index and middle fingertips. Smoothed slower, it dips between them between frames.
+  - Her arm trails at most 14.4 (5.3) and leads at most 14.3 (3.75). Her hand turns -339.8 in all.
+
+#### Phase D: D27
+
+**The run:** `bash scratch/m3_dance/grip2/m23/final27.sh scratch/m3_dance/grip2/m23/spline27_A15.json`, about 20 minutes, the measure on 8
+workers. Log: m23/logs/final27_D27.log; mid27's log is m23/logs/mid27_D27.log.
+
+The stages were:
+- keys27 → m20/palm_hs27/ (88 keys after the start, fitted to 0.0 mm and 0.0 degrees, all shape C);
+- swivelfix20 (hand-only, ok11) → m20/swivel_mhs27/;
+- cut27 → m23/cut27_D27.json;
+- arm27 read on every pose → m23/arm27read_D27_a.json and _b.json;
+- sleeve27 → m23/sleeve27_D27.json;
+- export27 → m20/arm_paths/elbowout21_lead2__follow3_60_D27_turn.json. Its 89 rows run 1232-1320 only, with the forearm fields in his
+  hand's frame as played (forearm_twist_zero_in_his_hand_3x3, elbow_in_his_hand, wrist_in_his_hand, her_shoulder_in_his_hand);
+- mid27 → m23/mid27_D27.json;
+- export21b → D27 in m20/arm_paths/elbow_paths21b.json;
+- the his-turn file → m23/histurn27_D27_60_path.json (turn 0 at every frame 1232-1320, 89 rows) and
+  m23/exitexport23_QH8a6_60_D27.json;
+- check27 → m23/check27_D27.json and _rows.json; note27 → m23/note27_D27.csv and .json;
+- armlead27 → renders/m5/grip2/round27/armlead27_D27_QH8c3.png;
+- the key sheets → renders/m5/grip2/round27/d27_keys_a_lead2__follow3_60.jpg (2.75-4.75) and d27_keys_b_…jpg (5.0-7.0).
+
+**What D27 does** (the key sheets, every 0.25 count from her side, his side and above):
+- **2.75-4.0:** her palm on his palm, her fingers along his. Her hand turns about 1 degree a frame to 3.5, then 3 a frame.
+- **4.0-4.75:** her hand turns onto its edge beside his index, then over his fingers, at 7-12 degrees a frame.
+- **4.75-5.0:** the fastest stretch, at 14-15.7 degrees a frame.
+- **5.0-5.75:** over and behind his fingers, at 10, then 6.5 degrees a frame.
+- **6.0-7.15:** her palm settles across the tips of his upright fingers, her fingers crossing his. From 6.5 it moves under 1 degree a
+  frame.
+
+**The hold it reaches** (a reading of her palm's and fingers' lines against his, from the hand kit's palm points):
+- At 7.15 her palm's normal is 94.5 degrees from his and her fingers 71 degrees from his.
+- D26's hold-on key at 7.15 has 124 and 113.5.
+- The two holds are 171.6 degrees apart: about half a turn of her hand on his.
+- Her hand turns -339.8 degrees in all about his fingers' line (QH8c3: +85).
+
+**The hand-only measure (swivelfix20, ok11): FAIL on depth, every key's failure at a cut wrist.**
+- Totals: 177 poses and 441 samples; 159 failing; no absolute failure (no sandwich, nothing past the absolute limits); deepest 15.45 mm;
+  no parted run of frames.
+- cut27 classes 137 failures (the other 22 are samples that repeat their keys).
+- **131 are at a cut wrist,** in these runs of counts:
+
+  | Counts | Deepest | Where |
+  |---|---|---|
+  | 2.79-2.95, 3.14-3.16, 3.39-3.44, 3.47-3.53, 3.56-3.61 | 15.2-15.45 mm | her Thumb1 in his palm, every deep point within 0.5 cm of his cut ring |
+  | 3.69-4.24 | 15.27 mm | her Thumb3 and Thumb1, within 1.0 cm of his ring |
+  | 5.24-5.38 | 9.98 mm | his fingers' bases in her capped hand, within 0.8 cm of her ring |
+
+  Every failing key (22) and every failing frame is among them.
+- **6 are not at a cut wrist,** all between frames (halves and samples):
+  - 4.52-4.525: her Thumb3 3.2-3.28 mm into his palm;
+  - 5.02-5.04: their index and ring fingertips, 3.1-4.55 mm both ways.
+- **The hand-only measure parts:**
+  - 2.96-3.65, up to 5.05 mm: there her hand's contact is on his wrist skin past the hand mesh's cut. The arm-skin read touches there.
+  - 4.86-4.89, between 1274 and 1275, up to 5.39 mm.
+  - 6.325, 1.17 mm.
+
+**The arm-skin read on every pose** (Arms.exact, as `contact.py --bake --arm-skin` reads a bake: the hand and forearm skins posed in
+full, sandwich.check on the hand meshes):
+- Of 89 poses, 88 pass and one is over. At 3.7 (1251) her Thumb2 is 3.03 mm into his palm, 0.03 past.
+- Her hand into his: deepest 3.03 (3.7), and 2.5-3.0 mm at 2.85-3.6.
+- His into hers: deepest 1.44 mm (5.1).
+- Her forearm's capsule: at most 2.98 mm (5.0).
+- Every pose touches (at least 0.5 cm², at 4.4) and none is sandwiched.
+- His index is never on her back.
+- The proxy at full sampling marks 2-3 sandwich pairs at 5.95 and 6.2. The exact read finds no sandwich at either. The solve reads at
+  half sampling.
+
+**Between the frames** (mid27, the command below; `exact=1` is new: a between-frames read with any sandwich pair is also read exactly,
+as above):
+- No step is flagged: nothing past 6 mm and no side flip. Her hand's side of his turns at most 59.6 degrees in a step, at 6.3.
+- The worst mid-step is 4.45 mm, his hand's skin into hers, at 5.0 (1277). The reads past 3 mm are at 4.5 (3.21), 4.95 (4.37) and 5.0
+  (4.45). Everywhere else it's 0.4-3.0 mm, the interpolated hand not re-seated.
+- The proxy finds 1-4 sandwich pairs between frames at 5.9, 5.95, 6.1 and 6.3. The exact read clears the first three.
+- At 6.3 (1303 to 1304), three quarters of the way, it finds one point pair: his Index3 and Middle3 across her Index2. Her hand is just
+  off his there (no touch at a half and three quarters), crossing the gap between his index and middle fingertips. The hand-only
+  measure's samples there (five a frame) find no sandwich.
+- Her hand is off his between 1274 and 1275 (4.85-4.9; no touch at any of the three reads, up to 5.4 mm in the hand-only measure). That's
+  the fastest step, 15.7 degrees.
+- **Per frame, the step's worst (mm), frame: value:**
+  1232: 1.75, 1233: 2.39, 1234: 2.7, 1235: 2.67, 1236: 2.19, 1237: 2.48, 1238: 2.73, 1239: 2.92, 1240: 2.97, 1241: 2.85, 1242: 2.66,
+  1243: 2.54, 1244: 2.82, 1245: 2.95, 1246: 2.83, 1247: 2.75, 1248: 2.87, 1249: 2.73, 1250: 2.53, 1251: 2.74, 1252: 1.86, 1253: 1.63,
+  1254: 1.63, 1255: 1.77, 1256: 1.97, 1257: 1.97, 1258: 1.75, 1259: 1.59, 1260: 1.63, 1261: 1.26, 1262: 1.98, 1263: 1.44, 1264: 1.78,
+  1265: 1.4, 1266: 1.09, 1267: 3.21, 1268: 1.55, 1269: 1.41, 1270: 1.77, 1271: 1.68, 1272: 2.08, 1273: 1.48, 1274: 0.0 (off his),
+  1275: 1.44, 1276: 4.37, 1277: 4.45, 1278: 2.18, 1279: 0.73, 1280: 1.88, 1281: 2.45, 1282: 2.15, 1283: 1.24, 1284: 1.38, 1285: 1.48,
+  1286: 1.44, 1287: 0.89, 1288: 1.1, 1289: 1.14, 1290: 1.11, 1291: 1.16, 1292: 1.13, 1293: 1.36, 1294: 1.06, 1295: 1.27, 1296: 1.25,
+  1297: 1.25, 1298: 1.13, 1299: 1.19, 1300: 1.27, 1301: 1.26, 1302: 1.55, 1303: 0.42, 1304: 1.05, 1305: 1.08, 1306: 1.11, 1307: 1.1,
+  1308: 1.11, 1309: 1.11, 1310: 1.08, 1311: 1.04, 1312: 1.07, 1313: 1.09, 1314: 1.14, 1315: 1.27, 1316: 1.26, 1317: 1.2, 1318: 1.21,
+  1319: 1.23.
+
+**The sleeves** (a reading): his hand goes into her sleeve up to 21.7 mm at 4.95-5.35, and hers into his up to 23.9 mm at 3.7-4.0
+(the first D27: 39.6 and 37.1).
+
+**Her arm against her body, beside QH8c3** (check27 on keypoints, note27; per frame in m23/note27_D27.csv):
+- **D27: no frame fails.**
+  - joints.py: no injury, margin at least 5.0 (elbow hyperextension at 2.75, the start's elbow).
+  - S2: the reach cone's headroom at least 9.05 degrees (4.25).
+  - S4: her elbow never medial. It's at least 10.7 cm right of her sternum's plane (4.25); QH8c3 is medial at 10 frames, at most 4.8 cm
+    across, at 4.4. Beside her head, the spare over half her head's width plus 2 cm is at least 0.4 cm (4.2). Her elbow is at least
+    18.8 cm from her head's centre, her forearm's line 18.8 and her upper arm's 14.5.
+  - K1: the humerus at most 7.5 degrees a frame (3.8); QH8c3 20.6.
+  - K2: its twist at most 11.27 (5.0); QH8c3 59.7.
+  - K3: her elbow at most 4.04 cm a frame in her chest frame (3.8); QH8c3 10.9.
+  - In the world her elbow moves at most 8.11 cm a frame (4.05): under 9, and 0.11 over the aim of 8.
+  - K4 gain: at most 2.93 degrees a frame (6.05) in her chest frame, 2.92 in the world.
+  - K4 total: at most 14.3 in her chest frame (3.75) and 12.8 in the world (3.5). QH8c3: 51.7 a frame and 45.1 in all.
+- **Her arm doesn't run ahead of her body anywhere.** It trails at most 14.4 degrees in her chest frame (15.4 in the world) at 5.3.
+- Its fastest fall behind is 4.1-5.8 degrees a frame over 3.9-4.05 (1255-1258), as her chest starts its turn at about 17 a frame:
+  her body turning a little ahead of her arm for four frames. Nowhere else is it more than 3 a frame.
+- QH8c3's arm runs 45 ahead by 3.6, then flips round her head (its azimuth falls to -369 by 5.8).
+
+| Count | D27 K4 a frame, chest / world | D27 K4 in all, chest / world | D27 elbow right (cm) | QH8c3 K4 a frame | QH8c3 K4 in all | QH8c3 elbow right (cm) |
+|---|---|---|---|---|---|---|
+| 2.75 | - | 0.0 / 0.0 | 44.9 | - | 0.0 | 33.1 |
+| 3.0 | 0.58 / 0.52 | 6.3 / 6.1 | 45.3 | 1.26 | 25.8 | 44.6 |
+| 3.25 | 1.27 / 1.15 | 9.7 / 9.0 | 42.3 | 3.14 | 33.8 | 40.8 |
+| 3.5 | 0.03 / 0.03 | 13.7 / 12.8 | 39.1 | 1.0 | 43.3 | 35.9 |
+| 3.75 | 0.15 / -0.18 | 14.3 / 12.4 | 31.1 | -5.98 | 33.4 | 29.3 |
+| 4.0 | -5.49 / -5.52 | -4.0 / -7.0 | 17.4 | -7.77 | -10.3 | 12.5 |
+| 4.25 | 1.14 / 2.31 | -4.9 / -5.8 | 10.7 | 39.62 | 6.3 | 3.6 |
+| 4.5 | -1.59 / -1.6 | -3.6 / -3.1 | 24.1 | -7.59 | -241.9 | 1.7 |
+| 4.75 | 0.31 / 0.2 | -8.7 / -8.4 | 30.3 | 23.56 | -122.6 | -2.6 |
+| 5.0 | -0.17 / -0.22 | -5.1 / -5.6 | 31.4 | -5.64 | -246.2 | 2.8 |
+| 5.25 | -1.42 / -1.52 | -13.5 / -14.4 | 27.4 | -9.96 | -282.1 | 14.6 |
+| 5.5 | 1.33 / 1.29 | -8.5 / -9.8 | 29.0 | -10.77 | -354.0 | 32.4 |
+| 5.75 | -0.88 / -0.74 | -11.1 / -11.8 | 29.8 | -0.14 | -368.5 | 27.5 |
+| 6.0 | 2.81 / 2.81 | -9.7 / -9.9 | 36.8 | 1.14 | -367.7 | 29.5 |
+| 6.25 | 0.37 / 0.34 | -1.6 / -2.0 | 41.4 | 1.73 | -360.1 | 32.8 |
+| 6.5 | -0.17 / -0.16 | -3.6 / -3.9 | 41.5 | -0.4 | -362.0 | 30.8 |
+| 6.75 | 0.36 / 0.38 | -1.7 / -1.9 | 43.1 | -1.87 | -364.7 | 30.0 |
+| 7.0 | -1.02 / -1.01 | -2.7 / -2.8 | 43.5 | 0.24 | -365.3 | 29.6 |
+
+**The timeline** (armlead27_D27_QH8c3.png):
+- Her whole arm's swivel (her elbow about the shoulder-to-hand line) follows her chest's yaw to 4.0. It trails by up to about 70 at
+  4.4 and closes to about -15 by 5.6. Through her turn, it's never ahead.
+- **After her chest stops turning (5.9), the swivel against her chest rises from about -15 to about +80 by 6.6, at up to about 10
+  degrees a frame (5.95-6.3).** By Phase A's measure, that's her arm running ahead of a body that's standing still.
+- It happens as her arm lowers into the hold: elevation from about 145 to 100, her elbow going out to her right from 30 to 43 cm and
+  down from 25 to 5 cm above her shoulders. Her elbow's azimuth (K4) gains about 9 degrees there (from -11 to -2, at most 2.9 a frame).
+- So it's the shoulder-to-hand line tipping from overhead toward level more than her elbow going round her. The swivel isn't bounded by
+  the model; the render should show whether it reads as her arm turning ahead.
+- QH8c3's arm is 70 ahead by 3.5 and whips through -65 a frame at 4.4.
+
+**The fallback** (the D26 family: the end held within 30 degrees of D26's hold-on key at 7.15, path27 cost 759 against 633) is still
+unbuilt.
+
+**The between-frames read on D27, as the coordinator runs it** (about a minute; writes m23/mid27_D27.json, log to stdout):
+
+```
+.venv/bin/python scratch/m3_dance/grip2/m23/mid27.py chain=scratch/m3_dance/grip2/m20/palm_hs27/lead2__follow3__main__holdon.json elbows=scratch/m3_dance/grip2/m20/arm_paths/elbowout21_lead2__follow3_60_D27_turn.json out=mid27_D27.json exact=1
+```
+
+Running it again replaces mid27_D27.json; use another `out=` to keep this one.
+
+#### Open
+
+- **3.7 (1251): 3.03 mm in the arm-skin read,** her Thumb2 in his palm: 0.03 past, about the proxy's agreement with the exact read
+  (0.1 mm). If the rig's bake reads it past 3, a 0.2 mm push of her hand at 3.65-3.75 clears it.
+- **Between the frames:**
+  - her hand is off his at 4.85-4.9 (up to 5.4 mm) and at 6.3-6.35 (about 1.2 mm);
+  - the exact read finds one sandwich point pair at 6.3375, with her hand just off his;
+  - the frames themselves touch and aren't sandwiched.
+- **Her elbow moves 8.11 cm a frame in the world at 4.05,** under the limit of 9 and 0.11 over the aim of 8.
+- **Her arm's swivel against her chest rises about 95 degrees at 5.9-6.6,** after her body has stopped. K4 holds there, and it's her
+  arm lowering into the hold (the timeline, above). The render will show how it reads.
+- **The swivel's tail quickens to 4.3 and 6.4 degrees a frame at 6.35-6.4, then drops to 1.3.** Smoothed slower, her index dips between
+  his index and middle fingertips between the frames (A16).
+- **The solve reads contact at half sampling** (Arms sub=2) and the record reads at full. At full, the proxy marks 2-3 sandwich pairs at
+  5.95 and 6.2 that the exact read doesn't confirm.
+- **The D26-family fallback** is unbuilt.
+
+#### Slips and fixes
+
+- **An archive overwrite (phase C).** I moved the second refine27 A1 run's outputs into the same archive folder as the first's, which
+  overwrote the first A1 run's json and log. Its numbers survive only as read in the session. It was a reject; the path didn't use it.
+- **Phase C's first runs:**
+  - path27 was blocked at frame 0: the start was applied after thinning, so it's now applied before;
+  - refine27 had every frame empty: `J._n` normalised the whole array, now SH._n;
+  - refine27 had no seat at 1248-1249: there are now three seating directions, and the current state stays a candidate;
+  - keys27 looked for m12/palms_final, which doesn't exist; it now uses palm20's fallback list.
+- **The first full measure's launch** omitted `"tucks=lead2/follow3 at 60"`, which `reachrows=` needs. It stopped at once (StopIteration).
+  Its logs are in archive/m3_grip2_round27/m23/logs_sf27_no_tucks/.
+- **The arm read's first launches:**
+  - NUMBA_NUM_THREADS=2 fails, because handgeo sets 4 threads; runs use 4 (logs in …/logs_arm27read_numba/).
+  - grip2/contact.py shadowed scripts/m5's contact.py; scripts/m5's is now loaded by path (logs in …/logs_arm27read_shadow/).
+- **arm27's first skin tube** read 15 mm inside where the exact read was outside: her wrist skin bends with her hand. It was replaced by
+  the posed skin's winding near the wrist (archive/m3_grip2_round27/m23/arm27_first.py).
+- **sleeve27's `out=`** was ignored on the first run, which wrote m23/sleeve27.json; that file was renamed to m23/sleeve27_A5.json. The
+  cause wasn't found: hk27 and arm27 swap sys.argv only while they build the hold model, and they restore it. The arguments are now
+  copied at the start (archived before: …/m23/sleeve27_before_argv.py).
+- **refine27 A6's first launch** crashed with KeyError 'deep_his' at the end of its first iteration (log in
+  …/m23/refine27_A6_keyerror/).
+- **spline27's first arm=1 launch** forked its workers after arm27's model had started OpenMP. They died in a loop. It was stopped by PID
+  (log in …/m23/spline27_A13_forkfail/).
+- **cut27 left out the halves.** It classed failing keys and samples, but not the measure's 88 halves (swivelfix20's "between"), though
+  its docstring says halves. On the first D27 candidate (A13) it listed 118 of the measure's 164 failures. Fixed. The as-run copy is
+  archive/m3_grip2_round27/m23/cut27_before_halves.py, and that reading is …/m23/cut27_D27_without_halves.json. The first D27's reading
+  is redone with the halves as m23/cut27_D27failed_b.json.
+- **mid27 on the chain** stopped with KeyError 'count' on the chain's start key, which has no label or count. It now takes the first
+  frame. final27.sh stopped there (set -e) and gained `from=mid` to resume at that step (as run: …/m23/final27_first_run.sh). Log in
+  …/m23/logs_mid27_D27_keyerror/.
+- **Runs stopped by PID with their workers:** A9 (the trailing route), A11 (A10's hop that couldn't be banned) and A12 (single-pair
+  bans). Their logs and partial results are archived, as listed above.
+- Every changed script was archived before its change, as listed with each.
+
+#### Process
+
+- Machine:
+  - m2_lectern was not rendering at any check.
+  - Another job of this project (Blender stills, blender/set_exterior.py) ran during A10-A13. Nothing of it was touched.
+  - Available memory stayed at 19-35 GB, with every job under ulimit -v 12 GB (6 GB for the small ones) and /usr/bin/time -v.
+  - Disk: 66 GB free.
+- Workers: 6 until the coordinator's note, then 8 (refine27 A10-A13, spline27 A13, the final measure's 8 parts).
+- PIDs were found with bracketed ps patterns, and only my own processes were stopped.
+- No randomness is used.
+- Nothing was deleted and nothing committed. Rejects and stopped runs are in archive/m3_grip2_round27/.
+- Untouched: the rig, `blender/` and `scratch/m3_dance/r42/` (read only). The rig's bakes are read for the skins (bkW_QH8b), the
+  keypoints (rx/QH8a6r, QH8c3r) and the hold model.
+- Not read: `assets/reference/` and `scratch/m3_dance/ref/`.
+- No web fetches.
+
+#### Lead agent's review
+
+- **My corrections during the round:**
+  - K4 (no lead) counts from 2.75 throughout, not from the turn's start. Path feasibility comes early, by the path search's continuity
+    over the seated states: with S4 and K4, her hand on his has to absorb most of her body's turn.
+  - When the first D27 failed the hand-only measure, the agent proposed teaching the solver the hand-only cut-wrist depth. I said no.
+    The solve reads contact on hand plus forearm skin, as `scripts/m5/contact.py --arm-skin` reads the bakes (the depth of record since
+    QH7yB2). The hand-only failures at a cut wrist are the known capped-ring artifact. The real faults (his fingers in her forearm at
+    4.85-5.45, the sandwich at 5.33-5.39) were to be fixed, and were.
+  - The between-frames read (mid27) is a guard against her hand hopping through his fingers. It isn't a depth of record: frames are
+    what render. Mid-step 3.5 mm stands; it flags past 6 mm or a side flip.
+  - The hand-back had to show her arm against her chest beside QH8c3 (K4, S2/S4, K1-K3, her elbow never medial). It does.
+- **Re-checked by me:**
+  - **Hand-only measure.** `scratch/m5_review/r21/one.sh` (contact.py, sandwich.py) over all 529 poses of m20/swivel_mhs27, then
+    `sum26.py`:
+    - 137 failing, all on depth. None on the human's rules (never sandwiched, his index never over, her way out at least 23.4 mm).
+    - The hands are at most 5.34 mm apart, with no stand-off run.
+    - It matches the agent's cut27_D27 pose for pose, to 0.00 mm.
+    - 131 are at a cut wrist: within 1.0 cm of the other hand's cut ring, her thumb in his palm at 2.85-4.25 and his finger bases in her
+      capped hand at 5.25-5.4.
+    - 6 aren't at a cut, and all are between frames: 1268 (her Thumb3 in his palm, 3.20-3.28 mm) and 1278 (fingertips, 3.13-4.55 mm).
+  - **Between frames.** I ran `mid27.py ... exact=1` (out m23/mid27_D27_leadcheck.json). It gives the same as the agent's: nothing
+    flagged, worst 4.45 mm at 1277, and one exact sandwich point pair between 1303 and 1304, with her hand just off his.
+  - **Her hand against his** (`handframe26.py`): it turns at most 15.2 degrees a frame (1275-1276), and her palm steps at most
+    2.29 cm. The rate rises steadily from 1 degree a frame at 1250 to 15 at 1274-1275 and eases back to 1 by 1305.
+  - **The arm-skin read of record comes from the rig's bake.** contact.py's `--arm-skin` reads bakes only. That's the rig's stage 3x,
+    which includes frame 1251 (the hold agent's 3.03 mm).
+- **By eye:**
+  - **Key sheets** (d27_keys_a/b):
+    - palm on palm, her fingers on his, through 4.0;
+    - her hand onto its edge beside his index at 4.25-4.5;
+    - over and behind his fingers at 4.75-5.5;
+    - from 5.75, her palm lies across his upright fingertips with her fingers draped over them.
+    It reads as human interventions 61's fingertip pivot, with his fingers up (not the drape withdrawn in human interventions 62).
+  - **Timeline** (armlead27_D27_QH8c3.png):
+    - her elbow's azimuth against her chest stays within about 15 degrees all the way (QH8c3 runs to -365);
+    - her elbow stays to her right throughout;
+    - her arm against her chest dips while her chest turns fastest, then rises as she lowers it into the hold.
+- **The hold that falls out** isn't D26's inverted hold, palm to palm. It's her palm across his fingertips, 171.6 degrees from D26's at
+  7.15. Human interventions 74 left the hold to the solution, so it goes to the human as it is, with this said plainly. The D26-family
+  end, path27_t0_eh30, remains as a fallback, unbuilt.
+- **Open, to watch in the render:**
+  - her arm swivelling about 95 degrees against her chest at 5.9-6.6 as it lowers;
+  - the swivel's tail quickening at 6.35-6.4;
+  - the 0.03 mm at 1251.
+- **Machine.** Another job of this project (blender/set_exterior.py, not mine) ran during A10-A13. Nothing of it was touched.
+- **Git:** the path search's archived lattice pickle (archive/m3_grip2_round27/m23/path27_t0_a/path27_t0.pkl, 125 MB) is kept out of
+  git by a new `.gitignore` line (`archive/**/*.pkl`), the way the archived npz are, and is in the manifest.
+- **Next:** the rig's stage 3x plays D27 as QH8d and renders the five views cut to 1235-1320.

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m23/arm27.py", line 302, in <module>
+    Fm = fa_matrix(S_h, E_h, M); px = A.measure(f, M[:3, :3], M[:3, 3], r["shape"], Fm); ex = A.exact(f, M[:3, :3], M[:3, 3], r["shape"], Fm)
+                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m23/arm27.py", line 271, in exact
+    m = CM.measure(z, "Left", "Right", None, False, arm); sw = SWC.check(A, TA, Bv, TB, kA, kB, "Left", "Right")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: measure() takes from 1 to 5 positional arguments but 6 were given

@@ -63,5 +63,7 @@ scratch/
 
 # Regenerable binaries in archived takes (joints): in the manifest
 archive/**/*.npz
+# the path search's lattice pickles (round 27 on, 125 MB): in the manifest
+archive/**/*.pkl
 # the whisper candidates' full contact sheets (27 MB; the key frames are in review/m5_whisper_key_frames.jpg)
 review/m5_whispers/

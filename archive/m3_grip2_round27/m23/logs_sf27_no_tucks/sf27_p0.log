@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m20/swivelfix20.py", line 112, in <module>
+    _RQ = json.loads((ROOT / _RR).read_text()); TKEYS = next(a.split("=", 1)[1] for a in _a0 if a.startswith("tucks=")).split(";")
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

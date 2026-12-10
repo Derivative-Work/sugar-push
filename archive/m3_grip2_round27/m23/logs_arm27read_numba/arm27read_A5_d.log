@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m23/arm27.py", line 33, in <module>
+    import handgeo as geo
+  File "/home/antiai-aiclub/Projects/sugar-push/scripts/m5/handgeo.py", line 7, in <module>
+    nb.set_num_threads(4)
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/np/ufunc/parallel.py", line 612, in set_num_threads
+    snt_check(n)
+  File "/home/antiai-aiclub/Projects/sugar-push/.venv/lib/python3.12/site-packages/numba/np/ufunc/parallel.py", line 574, in snt_check
+    raise ValueError(msg)
+ValueError: The number of threads must be between 1 and 2

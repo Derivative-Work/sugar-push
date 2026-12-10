@@ -1,0 +1,31 @@
+sigma 3.0 {'smoothed_frames': 48, 'kept_refined': {'1232': 'static', '1247': 'static', '1248': 'static', '1249': 'static', '1250': 'static', '1251': 'static', '1252': 'static', '1253': 'static', '1254': 'static', '1261': 'static', '1262': 'static', '1276': 'static', '1277': 'static', '1278': 'static', '1282': 'seat', '1292': 'static', '1293': 'static', '1294': 'static', '1295': 'static', '1296': 'static', '1297': 'seat', '1298': 'seat', '1299': 'seat', '1300': 'seat', '1301': 'seat', '1302': 'seat', '1256': 'step', '1257': 'step', '1260': 'step', '1263': 'step', '1264': 'step', '1275': 'step', '1255': 'step', '1258': 'step', '1259': 'step', '1265': 'step', '1274': 'step', '1266': 'step', '1273': 'step', '1272': 'step', '1271': 'step'}, 'steps_failing': [], 'hand_turn_max': 19.75, 'hand_turn_jerk_max': 6.57, 'palm_step_max': 3.1, 'elbow_step_max': 8.18, 'seconds': 7}
+sigma 2.5 {'smoothed_frames': 56, 'kept_refined': {'1232': 'static', '1248': 'static', '1249': 'static', '1250': 'static', '1251': 'static', '1252': 'static', '1253': 'static', '1261': 'static', '1262': 'static', '1276': 'static', '1277': 'static', '1278': 'static', '1292': 'static', '1293': 'static', '1294': 'static', '1295': 'static', '1296': 'seat', '1297': 'seat', '1298': 'seat', '1299': 'seat', '1300': 'seat', '1301': 'seat', '1302': 'seat', '1260': 'step', '1263': 'step', '1264': 'step', '1275': 'step', '1259': 'step', '1265': 'step', '1274': 'step', '1266': 'step', '1273': 'step', '1272': 'step'}, 'steps_failing': [], 'hand_turn_max': 19.75, 'hand_turn_jerk_max': 6.57, 'palm_step_max': 3.1, 'elbow_step_max': 8.99, 'seconds': 6}
+sigma 2.0 {'smoothed_frames': 65, 'kept_refined': {'1232': 'static', '1234': 'seat', '1248': 'static', '1249': 'static', '1250': 'static', '1251': 'static', '1252': 'static', '1253': 'static', '1261': 'static', '1262': 'static', '1276': 'static', '1277': 'static', '1278': 'static', '1282': 'seat', '1293': 'static', '1294': 'static', '1295': 'static', '1296': 'static', '1299': 'seat', '1301': 'seat', '1302': 'seat', '1260': 'step', '1275': 'step', '1259': 'step'}, 'steps_failing': [], 'hand_turn_max': 19.38, 'hand_turn_jerk_max': 6.78, 'palm_step_max': 3.1, 'elbow_step_max': 8.22, 'seconds': 7}
+sigma 1.5 {'smoothed_frames': 70, 'kept_refined': {'1232': 'static', '1249': 'static', '1250': 'static', '1251': 'static', '1252': 'static', '1253': 'static', '1261': 'static', '1276': 'static', '1277': 'static', '1278': 'static', '1282': 'static', '1293': 'static', '1294': 'static', '1295': 'static', '1301': 'seat', '1302': 'seat', '1260': 'step', '1275': 'step', '1259': 'step'}, 'steps_failing': [], 'hand_turn_max': 18.19, 'hand_turn_jerk_max': 5.01, 'palm_step_max': 3.1, 'elbow_step_max': 8.09, 'seconds': 6}
+sigma 1.0 {'smoothed_frames': 78, 'kept_refined': {'1232': 'static', '1252': 'static', '1276': 'static', '1277': 'static', '1278': 'static', '1293': 'static', '1295': 'static', '1301': 'seat', '1302': 'seat', '1260': 'step', '1261': 'step'}, 'steps_failing': [], 'hand_turn_max': 14.57, 'hand_turn_jerk_max': 3.07, 'palm_step_max': 3.29, 'elbow_step_max': 8.05, 'seconds': 7}
+sigma 0.75 {'smoothed_frames': 82, 'kept_refined': {'1232': 'static', '1276': 'static', '1277': 'static', '1293': 'static', '1295': 'static', '1260': 'step', '1261': 'step'}, 'steps_failing': [], 'hand_turn_max': 15.67, 'hand_turn_jerk_max': 2.47, 'palm_step_max': 3.0, 'elbow_step_max': 8.11, 'seconds': 7}
+sigma 0.5 {'smoothed_frames': 85, 'kept_refined': {'1232': 'static', '1277': 'static', '1278': 'static', '1295': 'static'}, 'steps_failing': [], 'hand_turn_max': 17.86, 'hand_turn_jerk_max': 5.43, 'palm_step_max': 3.03, 'elbow_step_max': 8.15, 'seconds': 7}
+kept sigma 0.75 /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m23/spline27_A13.json
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m23/spline27.py tag=A13 path=scratch/m3_dance/grip2/m23/refine27_A13.json workers=8 sigmas=3,2.5,2,1.5,1,0.75,0.5 arm=1 rotmax=20 hopguard=6 hoprot=6"
+	User time (seconds): 107.50
+	System time (seconds): 1.26
+	Percent of CPU this job got: 196%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:55.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 960216
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 1223324
+	Voluntary context switches: 2434
+	Involuntary context switches: 841
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

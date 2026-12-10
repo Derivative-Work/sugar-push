@@ -1,0 +1,45 @@
+iteration 0 current path's frames failing the arm read: []
+iteration 0 frames with the turn rate jumping more than 2.0 : [1251, 1252, 1253, 1254, 1268, 1269, 1274, 1275, 1276, 1304, 1305]
+iteration 0 hops between frames (frame, mm): [(1304, inf)]
+iteration 0 hops between frames (frame, mm): [(1304, inf)]
+iteration 0 hops between frames (frame, mm): [(1304, inf)]
+iteration 0 hops between frames (frame, mm): [(1305, inf)]
+iteration 0 {'it': 0, 'cost': 447.1276993035431, 'states_min': 1, 'hand_turn_max': 19.75, 'palm_step_max': 3.1, 'elbow_step_max': 8.18, 'hand_turn_jerk_max': 6.57, 'palm_jerk_max': 1.1900000000000002, 'elbow_jerk_max': 2.8600000000000003, 'lead_total_max': 13.9, 'turn_total': -339.7, 'seconds': 146, 'humerus_dpf_max': 8.06, 'twist_dpf_max': 11.27, 'elbow_rel_cm_max': 4.34, 'lead_dpf_max': 2.75}
+iteration 1 current path's frames failing the arm read: []
+iteration 1 frames with the turn rate jumping more than 2.0 : [1251, 1252, 1253, 1254, 1268, 1269, 1274, 1275, 1276, 1293, 1294, 1295, 1296, 1302, 1303, 1304, 1305]
+iteration 1 hops between frames (frame, mm): [(1301, inf), (1305, inf)]
+iteration 1 hops between frames (frame, mm): [(1305, inf)]
+iteration 1 hops between frames (frame, mm): [(1305, inf)]
+iteration 1 hops between frames (frame, mm): [(1305, inf)]
+iteration 1 hops between frames (frame, mm): [(1305, inf)]
+iteration 1 {'it': 1, 'cost': 451.48999161225237, 'states_min': 1, 'hand_turn_max': 19.75, 'palm_step_max': 3.1, 'elbow_step_max': 8.18, 'hand_turn_jerk_max': 6.57, 'palm_jerk_max': 1.1900000000000002, 'elbow_jerk_max': 2.8600000000000003, 'lead_total_max': 13.9, 'turn_total': -340.0, 'seconds': 246, 'humerus_dpf_max': 8.06, 'twist_dpf_max': 11.27, 'elbow_rel_cm_max': 4.34, 'lead_dpf_max': 2.62}
+iteration 2 current path's frames failing the arm read: []
+iteration 2 frames with the turn rate jumping more than 2.0 : [1251, 1252, 1253, 1254, 1268, 1269, 1274, 1275, 1276, 1293, 1294, 1295, 1296, 1299, 1300, 1301, 1302, 1304, 1305, 1306, 1307]
+iteration 2 hops between frames (frame, mm): [(1306, inf)]
+iteration 2 hops between frames (frame, mm): [(1306, inf)]
+iteration 2 hops between frames (frame, mm): [(1306, inf)]
+iteration 2 hops between frames (frame, mm): [(1306, inf)]
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m23/refine27.py tag=A16 path=scratch/m3_dance/grip2/m23/refine27_A15.json iters=3 sigma=2.5 rot=2,4,8 wpalm=10 workers=8 arm=1 shapes=C wide=2.4 jerkwide=2 rotmax=20 hopguard=6 hoprot=6 hopnb=6 midsand=1 free=1294:1312"
+	User time (seconds): 484.06
+	System time (seconds): 35.98
+	Percent of CPU this job got: 79%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:58.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1526064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 117
+	Minor (reclaiming a frame) page faults: 6363799
+	Voluntary context switches: 8124
+	Involuntary context switches: 3423
+	Swaps: 0
+	File system inputs: 412080
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

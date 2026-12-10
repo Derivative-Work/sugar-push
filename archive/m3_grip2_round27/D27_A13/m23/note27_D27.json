@@ -1,0 +1,1808 @@
+{
+ "from": "m23/check27_D27_rows.json",
+ "frames": [
+  1232,
+  1320
+ ],
+ "fails": {
+  "injury": [],
+  "static": [],
+  "steps": [],
+  "K4_total": []
+ },
+ "worst": {
+  "joints_margin_deg": {
+   "value": 5.0,
+   "frame": 1232,
+   "count": 2.75,
+   "of": "elbow hyperextension"
+  },
+  "S1_margin_deg": {
+   "value": 5.0,
+   "frame": 1232,
+   "count": 2.75
+  },
+  "S2_cone_headroom_deg": {
+   "value": 9.05,
+   "frame": 1262,
+   "count": 4.25
+  },
+  "S4_right_spare_cm": {
+   "value": 0.4,
+   "frame": 1261,
+   "count": 4.2
+  },
+  "S4_elbow_head_cm": {
+   "value": 18.8,
+   "frame": 1261,
+   "count": 4.2
+  },
+  "S4_forearm_head_cm": {
+   "value": 18.8,
+   "frame": 1261,
+   "count": 4.2
+  },
+  "S4_upper_head_cm": {
+   "value": 14.5,
+   "frame": 1261,
+   "count": 4.2
+  },
+  "humerus_dpf": {
+   "value": 7.5,
+   "frame": 1253,
+   "count": 3.8
+  },
+  "twist_dpf": {
+   "value": 11.27,
+   "frame": 1277,
+   "count": 5.0
+  },
+  "elbow_rel_cm": {
+   "value": 4.04,
+   "frame": 1253,
+   "count": 3.8
+  },
+  "lead_dpf": {
+   "value": 2.58,
+   "frame": 1297,
+   "count": 6.0
+  },
+  "K4_lead_total_deg": {
+   "value": 14.3,
+   "frame": 1252,
+   "count": 3.75
+  },
+  "lead_world_dpf": {
+   "value": 2.64,
+   "frame": 1260,
+   "count": 4.15
+  },
+  "K4w_lead_total_deg": {
+   "value": 12.8,
+   "frame": 1247,
+   "count": 3.5
+  },
+  "hand_turn_deg": {
+   "value": 15.67,
+   "frame": 1275,
+   "count": 4.9
+  },
+  "palm_step_cm": {
+   "value": 3.0,
+   "frame": 1276,
+   "count": 4.95
+  },
+  "elbow_step_cm": {
+   "value": 8.11,
+   "frame": 1258,
+   "count": 4.05
+  },
+  "past_palms_deg": {
+   "value": 0.0,
+   "frame": 1232,
+   "count": 2.75
+  }
+ },
+ "beside": {
+  "D27": {
+   "frames_failing": [],
+   "why": [],
+   "joints_margin_deg_min": {
+    "value": 5.0,
+    "frame": 1232,
+    "count": 2.75
+   },
+   "elbow_right_cm_min (below 0 = medial)": {
+    "value": 10.7,
+    "frame": 1262,
+    "count": 4.25
+   },
+   "K1_humerus_dpf_max": {
+    "value": 7.5,
+    "frame": 1253,
+    "count": 3.8
+   },
+   "K2_axial_dpf_max_abs": {
+    "value": 11.27,
+    "frame": 1277,
+    "count": 5.0
+   },
+   "K3_elbow_rel_cm_max": {
+    "value": 4.04,
+    "frame": 1253,
+    "count": 3.8
+   },
+   "elbow_world_cm_max": {
+    "value": 8.11,
+    "frame": 1258,
+    "count": 4.05
+   },
+   "K4_rate_dpf_max": {
+    "value": 2.64,
+    "frame": 1260,
+    "count": 4.15
+   },
+   "K4_rate_dpf_min": {
+    "value": -5.82,
+    "frame": 1256,
+    "count": 3.95
+   },
+   "K4_total_deg_max": {
+    "value": 12.8,
+    "frame": 1247,
+    "count": 3.5
+   },
+   "K4_total_deg_min (her arm behind her body)": {
+    "value": -15.4,
+    "frame": 1283,
+    "count": 5.3
+   },
+   "per_frame": [
+    {
+     "frame": 1232,
+     "count": 2.75,
+     "K4_rate_dpf": null,
+     "K4_total_deg": 0.0,
+     "elbow_right_cm": 44.9,
+     "ok": true
+    },
+    {
+     "frame": 1233,
+     "count": 2.8,
+     "K4_rate_dpf": 2.04,
+     "K4_total_deg": 2.0,
+     "elbow_right_cm": 45.4,
+     "ok": true
+    },
+    {
+     "frame": 1234,
+     "count": 2.85,
+     "K4_rate_dpf": 1.71,
+     "K4_total_deg": 3.8,
+     "elbow_right_cm": 45.7,
+     "ok": true
+    },
+    {
+     "frame": 1235,
+     "count": 2.9,
+     "K4_rate_dpf": 1.19,
+     "K4_total_deg": 4.9,
+     "elbow_right_cm": 45.7,
+     "ok": true
+    },
+    {
+     "frame": 1236,
+     "count": 2.95,
+     "K4_rate_dpf": 0.67,
+     "K4_total_deg": 5.6,
+     "elbow_right_cm": 45.6,
+     "ok": true
+    },
+    {
+     "frame": 1237,
+     "count": 3.0,
+     "K4_rate_dpf": 0.52,
+     "K4_total_deg": 6.1,
+     "elbow_right_cm": 45.3,
+     "ok": true
+    },
+    {
+     "frame": 1238,
+     "count": 3.05,
+     "K4_rate_dpf": 0.1,
+     "K4_total_deg": 6.2,
+     "elbow_right_cm": 44.8,
+     "ok": true
+    },
+    {
+     "frame": 1239,
+     "count": 3.1,
+     "K4_rate_dpf": -0.01,
+     "K4_total_deg": 6.2,
+     "elbow_right_cm": 44.0,
+     "ok": true
+    },
+    {
+     "frame": 1240,
+     "count": 3.15,
+     "K4_rate_dpf": 0.31,
+     "K4_total_deg": 6.5,
+     "elbow_right_cm": 43.2,
+     "ok": true
+    },
+    {
+     "frame": 1241,
+     "count": 3.2,
+     "K4_rate_dpf": 1.36,
+     "K4_total_deg": 7.9,
+     "elbow_right_cm": 42.8,
+     "ok": true
+    },
+    {
+     "frame": 1242,
+     "count": 3.25,
+     "K4_rate_dpf": 1.15,
+     "K4_total_deg": 9.0,
+     "elbow_right_cm": 42.3,
+     "ok": true
+    },
+    {
+     "frame": 1243,
+     "count": 3.3,
+     "K4_rate_dpf": 1.07,
+     "K4_total_deg": 10.1,
+     "elbow_right_cm": 41.6,
+     "ok": true
+    },
+    {
+     "frame": 1244,
+     "count": 3.35,
+     "K4_rate_dpf": 1.11,
+     "K4_total_deg": 11.2,
+     "elbow_right_cm": 41.0,
+     "ok": true
+    },
+    {
+     "frame": 1245,
+     "count": 3.4,
+     "K4_rate_dpf": 0.93,
+     "K4_total_deg": 12.2,
+     "elbow_right_cm": 40.2,
+     "ok": true
+    },
+    {
+     "frame": 1246,
+     "count": 3.45,
+     "K4_rate_dpf": 0.58,
+     "K4_total_deg": 12.7,
+     "elbow_right_cm": 39.5,
+     "ok": true
+    },
+    {
+     "frame": 1247,
+     "count": 3.5,
+     "K4_rate_dpf": 0.03,
+     "K4_total_deg": 12.8,
+     "elbow_right_cm": 39.1,
+     "ok": true
+    },
+    {
+     "frame": 1248,
+     "count": 3.55,
+     "K4_rate_dpf": -0.19,
+     "K4_total_deg": 12.6,
+     "elbow_right_cm": 38.4,
+     "ok": true
+    },
+    {
+     "frame": 1249,
+     "count": 3.6,
+     "K4_rate_dpf": 0.02,
+     "K4_total_deg": 12.6,
+     "elbow_right_cm": 37.1,
+     "ok": true
+    },
+    {
+     "frame": 1250,
+     "count": 3.65,
+     "K4_rate_dpf": 0.16,
+     "K4_total_deg": 12.8,
+     "elbow_right_cm": 35.4,
+     "ok": true
+    },
+    {
+     "frame": 1251,
+     "count": 3.7,
+     "K4_rate_dpf": -0.14,
+     "K4_total_deg": 12.6,
+     "elbow_right_cm": 33.6,
+     "ok": true
+    },
+    {
+     "frame": 1252,
+     "count": 3.75,
+     "K4_rate_dpf": -0.18,
+     "K4_total_deg": 12.4,
+     "elbow_right_cm": 31.1,
+     "ok": true
+    },
+    {
+     "frame": 1253,
+     "count": 3.8,
+     "K4_rate_dpf": -0.84,
+     "K4_total_deg": 11.6,
+     "elbow_right_cm": 27.6,
+     "ok": true
+    },
+    {
+     "frame": 1254,
+     "count": 3.85,
+     "K4_rate_dpf": -2.57,
+     "K4_total_deg": 9.0,
+     "elbow_right_cm": 24.1,
+     "ok": true
+    },
+    {
+     "frame": 1255,
+     "count": 3.9,
+     "K4_rate_dpf": -4.73,
+     "K4_total_deg": 4.3,
+     "elbow_right_cm": 21.6,
+     "ok": true
+    },
+    {
+     "frame": 1256,
+     "count": 3.95,
+     "K4_rate_dpf": -5.82,
+     "K4_total_deg": -1.5,
+     "elbow_right_cm": 19.5,
+     "ok": true
+    },
+    {
+     "frame": 1257,
+     "count": 4.0,
+     "K4_rate_dpf": -5.52,
+     "K4_total_deg": -7.0,
+     "elbow_right_cm": 17.4,
+     "ok": true
+    },
+    {
+     "frame": 1258,
+     "count": 4.05,
+     "K4_rate_dpf": -4.16,
+     "K4_total_deg": -11.2,
+     "elbow_right_cm": 15.0,
+     "ok": true
+    },
+    {
+     "frame": 1259,
+     "count": 4.1,
+     "K4_rate_dpf": -1.75,
+     "K4_total_deg": -13.0,
+     "elbow_right_cm": 13.0,
+     "ok": true
+    },
+    {
+     "frame": 1260,
+     "count": 4.15,
+     "K4_rate_dpf": 2.64,
+     "K4_total_deg": -10.3,
+     "elbow_right_cm": 11.7,
+     "ok": true
+    },
+    {
+     "frame": 1261,
+     "count": 4.2,
+     "K4_rate_dpf": 2.2,
+     "K4_total_deg": -8.1,
+     "elbow_right_cm": 10.8,
+     "ok": true
+    },
+    {
+     "frame": 1262,
+     "count": 4.25,
+     "K4_rate_dpf": 2.31,
+     "K4_total_deg": -5.8,
+     "elbow_right_cm": 10.7,
+     "ok": true
+    },
+    {
+     "frame": 1263,
+     "count": 4.3,
+     "K4_rate_dpf": 1.35,
+     "K4_total_deg": -4.5,
+     "elbow_right_cm": 11.9,
+     "ok": true
+    },
+    {
+     "frame": 1264,
+     "count": 4.35,
+     "K4_rate_dpf": 0.56,
+     "K4_total_deg": -3.9,
+     "elbow_right_cm": 14.1,
+     "ok": true
+    },
+    {
+     "frame": 1265,
+     "count": 4.4,
+     "K4_rate_dpf": 1.49,
+     "K4_total_deg": -2.4,
+     "elbow_right_cm": 17.5,
+     "ok": true
+    },
+    {
+     "frame": 1266,
+     "count": 4.45,
+     "K4_rate_dpf": 0.87,
+     "K4_total_deg": -1.5,
+     "elbow_right_cm": 21.0,
+     "ok": true
+    },
+    {
+     "frame": 1267,
+     "count": 4.5,
+     "K4_rate_dpf": -1.6,
+     "K4_total_deg": -3.1,
+     "elbow_right_cm": 24.1,
+     "ok": true
+    },
+    {
+     "frame": 1268,
+     "count": 4.55,
+     "K4_rate_dpf": -1.42,
+     "K4_total_deg": -4.5,
+     "elbow_right_cm": 26.3,
+     "ok": true
+    },
+    {
+     "frame": 1269,
+     "count": 4.6,
+     "K4_rate_dpf": -1.37,
+     "K4_total_deg": -5.9,
+     "elbow_right_cm": 28.0,
+     "ok": true
+    },
+    {
+     "frame": 1270,
+     "count": 4.65,
+     "K4_rate_dpf": -1.61,
+     "K4_total_deg": -7.5,
+     "elbow_right_cm": 29.2,
+     "ok": true
+    },
+    {
+     "frame": 1271,
+     "count": 4.7,
+     "K4_rate_dpf": -1.05,
+     "K4_total_deg": -8.6,
+     "elbow_right_cm": 29.9,
+     "ok": true
+    },
+    {
+     "frame": 1272,
+     "count": 4.75,
+     "K4_rate_dpf": 0.2,
+     "K4_total_deg": -8.4,
+     "elbow_right_cm": 30.3,
+     "ok": true
+    },
+    {
+     "frame": 1273,
+     "count": 4.8,
+     "K4_rate_dpf": 1.78,
+     "K4_total_deg": -6.6,
+     "elbow_right_cm": 30.1,
+     "ok": true
+    },
+    {
+     "frame": 1274,
+     "count": 4.85,
+     "K4_rate_dpf": 1.15,
+     "K4_total_deg": -5.5,
+     "elbow_right_cm": 30.3,
+     "ok": true
+    },
+    {
+     "frame": 1275,
+     "count": 4.9,
+     "K4_rate_dpf": -0.33,
+     "K4_total_deg": -5.8,
+     "elbow_right_cm": 30.6,
+     "ok": true
+    },
+    {
+     "frame": 1276,
+     "count": 4.95,
+     "K4_rate_dpf": 0.37,
+     "K4_total_deg": -5.4,
+     "elbow_right_cm": 30.0,
+     "ok": true
+    },
+    {
+     "frame": 1277,
+     "count": 5.0,
+     "K4_rate_dpf": -0.22,
+     "K4_total_deg": -5.6,
+     "elbow_right_cm": 31.4,
+     "ok": true
+    },
+    {
+     "frame": 1278,
+     "count": 5.05,
+     "K4_rate_dpf": -1.83,
+     "K4_total_deg": -7.5,
+     "elbow_right_cm": 30.4,
+     "ok": true
+    },
+    {
+     "frame": 1279,
+     "count": 5.1,
+     "K4_rate_dpf": -1.84,
+     "K4_total_deg": -9.3,
+     "elbow_right_cm": 29.7,
+     "ok": true
+    },
+    {
+     "frame": 1280,
+     "count": 5.15,
+     "K4_rate_dpf": -1.61,
+     "K4_total_deg": -10.9,
+     "elbow_right_cm": 28.9,
+     "ok": true
+    },
+    {
+     "frame": 1281,
+     "count": 5.2,
+     "K4_rate_dpf": -1.96,
+     "K4_total_deg": -12.9,
+     "elbow_right_cm": 28.0,
+     "ok": true
+    },
+    {
+     "frame": 1282,
+     "count": 5.25,
+     "K4_rate_dpf": -1.52,
+     "K4_total_deg": -14.4,
+     "elbow_right_cm": 27.4,
+     "ok": true
+    },
+    {
+     "frame": 1283,
+     "count": 5.3,
+     "K4_rate_dpf": -1.01,
+     "K4_total_deg": -15.4,
+     "elbow_right_cm": 27.4,
+     "ok": true
+    },
+    {
+     "frame": 1284,
+     "count": 5.35,
+     "K4_rate_dpf": 1.12,
+     "K4_total_deg": -14.3,
+     "elbow_right_cm": 28.2,
+     "ok": true
+    },
+    {
+     "frame": 1285,
+     "count": 5.4,
+     "K4_rate_dpf": 1.73,
+     "K4_total_deg": -12.5,
+     "elbow_right_cm": 29.0,
+     "ok": true
+    },
+    {
+     "frame": 1286,
+     "count": 5.45,
+     "K4_rate_dpf": 1.49,
+     "K4_total_deg": -11.1,
+     "elbow_right_cm": 29.3,
+     "ok": true
+    },
+    {
+     "frame": 1287,
+     "count": 5.5,
+     "K4_rate_dpf": 1.29,
+     "K4_total_deg": -9.8,
+     "elbow_right_cm": 29.0,
+     "ok": true
+    },
+    {
+     "frame": 1288,
+     "count": 5.55,
+     "K4_rate_dpf": -0.17,
+     "K4_total_deg": -9.9,
+     "elbow_right_cm": 28.3,
+     "ok": true
+    },
+    {
+     "frame": 1289,
+     "count": 5.6,
+     "K4_rate_dpf": -1.38,
+     "K4_total_deg": -11.3,
+     "elbow_right_cm": 27.9,
+     "ok": true
+    },
+    {
+     "frame": 1290,
+     "count": 5.65,
+     "K4_rate_dpf": 0.62,
+     "K4_total_deg": -10.7,
+     "elbow_right_cm": 28.9,
+     "ok": true
+    },
+    {
+     "frame": 1291,
+     "count": 5.7,
+     "K4_rate_dpf": -0.36,
+     "K4_total_deg": -11.1,
+     "elbow_right_cm": 29.5,
+     "ok": true
+    },
+    {
+     "frame": 1292,
+     "count": 5.75,
+     "K4_rate_dpf": -0.72,
+     "K4_total_deg": -11.8,
+     "elbow_right_cm": 29.8,
+     "ok": true
+    },
+    {
+     "frame": 1293,
+     "count": 5.8,
+     "K4_rate_dpf": -0.73,
+     "K4_total_deg": -12.5,
+     "elbow_right_cm": 29.8,
+     "ok": true
+    },
+    {
+     "frame": 1294,
+     "count": 5.85,
+     "K4_rate_dpf": -0.57,
+     "K4_total_deg": -13.1,
+     "elbow_right_cm": 30.8,
+     "ok": true
+    },
+    {
+     "frame": 1295,
+     "count": 5.9,
+     "K4_rate_dpf": 0.13,
+     "K4_total_deg": -13.0,
+     "elbow_right_cm": 32.0,
+     "ok": true
+    },
+    {
+     "frame": 1296,
+     "count": 5.95,
+     "K4_rate_dpf": 1.35,
+     "K4_total_deg": -11.6,
+     "elbow_right_cm": 34.4,
+     "ok": true
+    },
+    {
+     "frame": 1297,
+     "count": 6.0,
+     "K4_rate_dpf": 2.58,
+     "K4_total_deg": -9.0,
+     "elbow_right_cm": 36.7,
+     "ok": true
+    },
+    {
+     "frame": 1298,
+     "count": 6.05,
+     "K4_rate_dpf": 2.51,
+     "K4_total_deg": -6.5,
+     "elbow_right_cm": 38.7,
+     "ok": true
+    },
+    {
+     "frame": 1299,
+     "count": 6.1,
+     "K4_rate_dpf": 1.9,
+     "K4_total_deg": -4.6,
+     "elbow_right_cm": 40.0,
+     "ok": true
+    },
+    {
+     "frame": 1300,
+     "count": 6.15,
+     "K4_rate_dpf": 1.43,
+     "K4_total_deg": -3.2,
+     "elbow_right_cm": 40.7,
+     "ok": true
+    },
+    {
+     "frame": 1301,
+     "count": 6.2,
+     "K4_rate_dpf": 1.12,
+     "K4_total_deg": -2.1,
+     "elbow_right_cm": 41.1,
+     "ok": true
+    },
+    {
+     "frame": 1302,
+     "count": 6.25,
+     "K4_rate_dpf": 0.47,
+     "K4_total_deg": -1.6,
+     "elbow_right_cm": 41.2,
+     "ok": true
+    },
+    {
+     "frame": 1303,
+     "count": 6.3,
+     "K4_rate_dpf": -0.8,
+     "K4_total_deg": -2.4,
+     "elbow_right_cm": 41.2,
+     "ok": true
+    },
+    {
+     "frame": 1304,
+     "count": 6.35,
+     "K4_rate_dpf": -0.76,
+     "K4_total_deg": -3.2,
+     "elbow_right_cm": 41.3,
+     "ok": true
+    },
+    {
+     "frame": 1305,
+     "count": 6.4,
+     "K4_rate_dpf": -0.32,
+     "K4_total_deg": -3.5,
+     "elbow_right_cm": 41.3,
+     "ok": true
+    },
+    {
+     "frame": 1306,
+     "count": 6.45,
+     "K4_rate_dpf": -0.22,
+     "K4_total_deg": -3.7,
+     "elbow_right_cm": 41.4,
+     "ok": true
+    },
+    {
+     "frame": 1307,
+     "count": 6.5,
+     "K4_rate_dpf": -0.16,
+     "K4_total_deg": -3.9,
+     "elbow_right_cm": 41.6,
+     "ok": true
+    },
+    {
+     "frame": 1308,
+     "count": 6.55,
+     "K4_rate_dpf": 0.2,
+     "K4_total_deg": -3.7,
+     "elbow_right_cm": 41.8,
+     "ok": true
+    },
+    {
+     "frame": 1309,
+     "count": 6.6,
+     "K4_rate_dpf": 0.42,
+     "K4_total_deg": -3.2,
+     "elbow_right_cm": 42.1,
+     "ok": true
+    },
+    {
+     "frame": 1310,
+     "count": 6.65,
+     "K4_rate_dpf": 0.5,
+     "K4_total_deg": -2.7,
+     "elbow_right_cm": 42.4,
+     "ok": true
+    },
+    {
+     "frame": 1311,
+     "count": 6.7,
+     "K4_rate_dpf": 0.46,
+     "K4_total_deg": -2.3,
+     "elbow_right_cm": 42.8,
+     "ok": true
+    },
+    {
+     "frame": 1312,
+     "count": 6.75,
+     "K4_rate_dpf": 0.38,
+     "K4_total_deg": -1.9,
+     "elbow_right_cm": 43.1,
+     "ok": true
+    },
+    {
+     "frame": 1313,
+     "count": 6.8,
+     "K4_rate_dpf": 0.33,
+     "K4_total_deg": -1.6,
+     "elbow_right_cm": 43.3,
+     "ok": true
+    },
+    {
+     "frame": 1314,
+     "count": 6.85,
+     "K4_rate_dpf": 0.23,
+     "K4_total_deg": -1.4,
+     "elbow_right_cm": 43.5,
+     "ok": true
+    },
+    {
+     "frame": 1315,
+     "count": 6.9,
+     "K4_rate_dpf": 0.07,
+     "K4_total_deg": -1.3,
+     "elbow_right_cm": 43.7,
+     "ok": true
+    },
+    {
+     "frame": 1316,
+     "count": 6.95,
+     "K4_rate_dpf": -0.5,
+     "K4_total_deg": -1.8,
+     "elbow_right_cm": 43.7,
+     "ok": true
+    },
+    {
+     "frame": 1317,
+     "count": 7.0,
+     "K4_rate_dpf": -1.01,
+     "K4_total_deg": -2.8,
+     "elbow_right_cm": 43.5,
+     "ok": true
+    },
+    {
+     "frame": 1318,
+     "count": 7.05,
+     "K4_rate_dpf": -0.98,
+     "K4_total_deg": -3.8,
+     "elbow_right_cm": 43.3,
+     "ok": true
+    },
+    {
+     "frame": 1319,
+     "count": 7.1,
+     "K4_rate_dpf": -1.09,
+     "K4_total_deg": -4.9,
+     "elbow_right_cm": 43.1,
+     "ok": true
+    },
+    {
+     "frame": 1320,
+     "count": 7.15,
+     "K4_rate_dpf": -1.22,
+     "K4_total_deg": -6.1,
+     "elbow_right_cm": 42.7,
+     "ok": true
+    }
+   ]
+  },
+  "QH8c3": {
+   "frames_failing": [
+    1232,
+    1233,
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245,
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251,
+    1252,
+    1253,
+    1255,
+    1258,
+    1259,
+    1260,
+    1261,
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271,
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279,
+    1280,
+    1281,
+    1282,
+    1283,
+    1284,
+    1285,
+    1286,
+    1287
+   ],
+   "why": [
+    "K1 humerus 12.3/frame",
+    "K1 humerus 12.5/frame",
+    "K1 humerus 13.9/frame",
+    "K1 humerus 14.0/frame",
+    "K1 humerus 16.4/frame",
+    "K1 humerus 17.3/frame",
+    "K1 humerus 17.7/frame",
+    "K1 humerus 17.9/frame",
+    "K1 humerus 19.5/frame",
+    "K1 humerus 20.5/frame",
+    "K1 humerus 20.6/frame",
+    "K2 axial 12.0/frame",
+    "K2 axial 14.4/frame",
+    "K2 axial 15.6/frame",
+    "K2 axial 17.3/frame",
+    "K2 axial 18.5/frame",
+    "K2 axial 19.9/frame",
+    "K2 axial 20.4/frame",
+    "K2 axial 21.5/frame",
+    "K2 axial 23.0/frame",
+    "K2 axial 25.4/frame",
+    "K2 axial 27.0/frame",
+    "K2 axial 33.8/frame",
+    "K2 axial 56.2/frame",
+    "K2 axial 59.7/frame",
+    "K3 elbow vs chest 10.3 cm",
+    "K3 elbow vs chest 10.9 cm",
+    "K3 elbow vs chest 5.1 cm",
+    "K3 elbow vs chest 5.2 cm",
+    "K3 elbow vs chest 5.4 cm",
+    "K3 elbow vs chest 6.5 cm",
+    "K3 elbow vs chest 6.6 cm",
+    "K3 elbow vs chest 7.4 cm",
+    "K3 elbow vs chest 7.5 cm",
+    "K3 elbow vs chest 8.7 cm",
+    "K3 elbow vs chest 9.2 cm",
+    "K3 elbow vs chest 9.4 cm",
+    "K3 elbow vs chest 9.5 cm",
+    "K3 elbow world 9.0 cm",
+    "K4 lead 21",
+    "K4 lead 24",
+    "K4 lead 26",
+    "K4 lead 27",
+    "K4 lead 31",
+    "K4 lead 33",
+    "K4 lead 34",
+    "K4 lead 37",
+    "K4 lead 39",
+    "K4 lead 40",
+    "K4 lead 41",
+    "K4 lead 42",
+    "K4 lead 43",
+    "K4 lead 44",
+    "K4 lead 45",
+    "K4 lead rate 3.1/frame",
+    "K4 lead rate 3.4/frame",
+    "K4 lead rate 3.6/frame",
+    "K4 lead rate 4.8/frame",
+    "K4 lead rate 7.4/frame",
+    "K4 lead rate 8.7/frame",
+    "elbow across/over (right -0.5 cm at up 21.8; head 21.5/21.5/18.2)",
+    "elbow across/over (right -0.6 cm at up 28.3; head 10.7/10.7/8.3)",
+    "elbow across/over (right -0.7 cm at up 24.9; head 17.4/17.4/14.6)",
+    "elbow across/over (right -2.1 cm at up 24.7; head 8.9/8.9/8.1)",
+    "elbow across/over (right -2.2 cm at up 26.2; head 12.3/12.3/10.4)",
+    "elbow across/over (right -2.3 cm at up 26.8; head 10.2/10.2/8.5)",
+    "elbow across/over (right -2.5 cm at up 26.8; head 9.1/9.1/7.5)",
+    "elbow across/over (right -2.6 cm at up 26.4; head 8.3/8.3/6.9)",
+    "elbow across/over (right -3.0 cm at up 25.1; head 8.1/8.1/7.1)",
+    "elbow across/over (right -4.8 cm at up 23.4; head 12.7/12.7/10.6)",
+    "elbow across/over (right 0.5 cm at up 23.4; head 14.3/14.3/13.3)",
+    "elbow across/over (right 1.2 cm at up 22.2; head 15.6/15.6/14.5)",
+    "elbow across/over (right 1.7 cm at up 24.1; head 21.4/21.4/17.4)",
+    "elbow across/over (right 10.2 cm at up 27.0; head 18.7/18.7/16.8)",
+    "elbow across/over (right 2.5 cm at up 29.6; head 12.8/12.8/9.2)",
+    "elbow across/over (right 2.8 cm at up 22.7; head 16.3/16.3/15.1)",
+    "elbow across/over (right 3.6 cm at up 30.7; head 13.3/13.3/10.0)",
+    "elbow across/over (right 3.8 cm at up 30.8; head 14.1/14.1/11.1)",
+    "elbow across/over (right 3.9 cm at up 23.7; head 15.9/15.9/14.8)",
+    "elbow across/over (right 4.0 cm at up 29.2; head 15.7/15.7/11.9)",
+    "elbow across/over (right 5.2 cm at up 24.7; head 15.9/15.9/14.7)",
+    "elbow across/over (right 6.1 cm at up 29.6; head 18.3/18.3/14.1)",
+    "elbow across/over (right 8.0 cm at up 25.8; head 17.6/17.6/16.1)",
+    "elbow across/over (right 9.2 cm at up 30.3; head 21.4/21.0/16.6)",
+    "injury: external rotation 89 past 86; pronation 91 past 80",
+    "injury: external rotation 96 past 85; pronation 98 past 80",
+    "injury: pronation 83 past 80",
+    "margin -0.0 (reach cone across (S2))",
+    "margin -11.4 (pronation)",
+    "margin -12.4 (reach cone across (S2))",
+    "margin -13.1 (reach cone across (S2))",
+    "margin -13.7 (reach cone across (S2))",
+    "margin -14.7 (reach cone across (S2))",
+    "margin -15.1 (reach cone across (S2))",
+    "margin -16.9 (reach cone across (S2))",
+    "margin -18.4 (pronation)",
+    "margin -2.4 (reach cone across (S2))",
+    "margin -2.8 (pronation)",
+    "margin -2.9 (reach cone across (S2))",
+    "margin -3.6 (reach cone across (S2))",
+    "margin -4.7 (reach cone across (S2))",
+    "margin -4.8 (reach cone across (S2))",
+    "margin -5.1 (reach cone across (S2))",
+    "margin -5.6 (reach cone across (S2))",
+    "margin -7.3 (reach cone across (S2))",
+    "margin -8.7 (reach cone across (S2))",
+    "margin 0.2 (reach cone across (S2))",
+    "margin 0.4 (ulnar deviation)",
+    "margin 0.6 (ulnar deviation)"
+   ],
+   "joints_margin_deg_min": {
+    "value": -18.39,
+    "frame": 1232,
+    "count": 2.75
+   },
+   "elbow_right_cm_min (below 0 = medial)": {
+    "value": -4.8,
+    "frame": 1265,
+    "count": 4.4
+   },
+   "K1_humerus_dpf_max": {
+    "value": 20.64,
+    "frame": 1265,
+    "count": 4.4
+   },
+   "K2_axial_dpf_max_abs": {
+    "value": 59.7,
+    "frame": 1265,
+    "count": 4.4
+   },
+   "K3_elbow_rel_cm_max": {
+    "value": 10.9,
+    "frame": 1265,
+    "count": 4.4
+   },
+   "elbow_world_cm_max": {
+    "value": 9.01,
+    "frame": 1265,
+    "count": 4.4
+   },
+   "K4_rate_dpf_max": {
+    "value": 51.71,
+    "frame": 1271,
+    "count": 4.7
+   },
+   "K4_rate_dpf_min": {
+    "value": -125.84,
+    "frame": 1265,
+    "count": 4.4
+   },
+   "K4_total_deg_max": {
+    "value": 45.1,
+    "frame": 1249,
+    "count": 3.6
+   },
+   "K4_total_deg_min (her arm behind her body)": {
+    "value": -369.0,
+    "frame": 1293,
+    "count": 5.8
+   },
+   "per_frame": [
+    {
+     "frame": 1232,
+     "count": 2.75,
+     "K4_rate_dpf": null,
+     "K4_total_deg": 0.0,
+     "elbow_right_cm": 33.1,
+     "ok": false
+    },
+    {
+     "frame": 1233,
+     "count": 2.8,
+     "K4_rate_dpf": 4.82,
+     "K4_total_deg": 4.8,
+     "elbow_right_cm": 36.2,
+     "ok": false
+    },
+    {
+     "frame": 1234,
+     "count": 2.85,
+     "K4_rate_dpf": 7.4,
+     "K4_total_deg": 12.2,
+     "elbow_right_cm": 40.5,
+     "ok": false
+    },
+    {
+     "frame": 1235,
+     "count": 2.9,
+     "K4_rate_dpf": 8.68,
+     "K4_total_deg": 20.9,
+     "elbow_right_cm": 44.1,
+     "ok": false
+    },
+    {
+     "frame": 1236,
+     "count": 2.95,
+     "K4_rate_dpf": 3.6,
+     "K4_total_deg": 24.5,
+     "elbow_right_cm": 44.8,
+     "ok": false
+    },
+    {
+     "frame": 1237,
+     "count": 3.0,
+     "K4_rate_dpf": 1.26,
+     "K4_total_deg": 25.8,
+     "elbow_right_cm": 44.6,
+     "ok": false
+    },
+    {
+     "frame": 1238,
+     "count": 3.05,
+     "K4_rate_dpf": 0.57,
+     "K4_total_deg": 26.3,
+     "elbow_right_cm": 44.0,
+     "ok": false
+    },
+    {
+     "frame": 1239,
+     "count": 3.1,
+     "K4_rate_dpf": 0.38,
+     "K4_total_deg": 26.7,
+     "elbow_right_cm": 43.2,
+     "ok": false
+    },
+    {
+     "frame": 1240,
+     "count": 3.15,
+     "K4_rate_dpf": 0.62,
+     "K4_total_deg": 27.3,
+     "elbow_right_cm": 42.3,
+     "ok": false
+    },
+    {
+     "frame": 1241,
+     "count": 3.2,
+     "K4_rate_dpf": 3.39,
+     "K4_total_deg": 30.7,
+     "elbow_right_cm": 41.7,
+     "ok": false
+    },
+    {
+     "frame": 1242,
+     "count": 3.25,
+     "K4_rate_dpf": 3.14,
+     "K4_total_deg": 33.8,
+     "elbow_right_cm": 40.8,
+     "ok": false
+    },
+    {
+     "frame": 1243,
+     "count": 3.3,
+     "K4_rate_dpf": 3.08,
+     "K4_total_deg": 36.9,
+     "elbow_right_cm": 39.7,
+     "ok": false
+    },
+    {
+     "frame": 1244,
+     "count": 3.35,
+     "K4_rate_dpf": 3.15,
+     "K4_total_deg": 40.1,
+     "elbow_right_cm": 38.4,
+     "ok": false
+    },
+    {
+     "frame": 1245,
+     "count": 3.4,
+     "K4_rate_dpf": 1.13,
+     "K4_total_deg": 41.2,
+     "elbow_right_cm": 37.6,
+     "ok": false
+    },
+    {
+     "frame": 1246,
+     "count": 3.45,
+     "K4_rate_dpf": 1.13,
+     "K4_total_deg": 42.3,
+     "elbow_right_cm": 36.7,
+     "ok": false
+    },
+    {
+     "frame": 1247,
+     "count": 3.5,
+     "K4_rate_dpf": 1.0,
+     "K4_total_deg": 43.3,
+     "elbow_right_cm": 35.9,
+     "ok": false
+    },
+    {
+     "frame": 1248,
+     "count": 3.55,
+     "K4_rate_dpf": 0.94,
+     "K4_total_deg": 44.3,
+     "elbow_right_cm": 35.0,
+     "ok": false
+    },
+    {
+     "frame": 1249,
+     "count": 3.6,
+     "K4_rate_dpf": 0.8,
+     "K4_total_deg": 45.1,
+     "elbow_right_cm": 33.7,
+     "ok": false
+    },
+    {
+     "frame": 1250,
+     "count": 3.65,
+     "K4_rate_dpf": -2.24,
+     "K4_total_deg": 42.8,
+     "elbow_right_cm": 32.3,
+     "ok": false
+    },
+    {
+     "frame": 1251,
+     "count": 3.7,
+     "K4_rate_dpf": -3.47,
+     "K4_total_deg": 39.4,
+     "elbow_right_cm": 30.7,
+     "ok": false
+    },
+    {
+     "frame": 1252,
+     "count": 3.75,
+     "K4_rate_dpf": -5.98,
+     "K4_total_deg": 33.4,
+     "elbow_right_cm": 29.3,
+     "ok": false
+    },
+    {
+     "frame": 1253,
+     "count": 3.8,
+     "K4_rate_dpf": -9.44,
+     "K4_total_deg": 23.9,
+     "elbow_right_cm": 26.6,
+     "ok": false
+    },
+    {
+     "frame": 1254,
+     "count": 3.85,
+     "K4_rate_dpf": -9.15,
+     "K4_total_deg": 14.8,
+     "elbow_right_cm": 22.9,
+     "ok": true
+    },
+    {
+     "frame": 1255,
+     "count": 3.9,
+     "K4_rate_dpf": -10.01,
+     "K4_total_deg": 4.8,
+     "elbow_right_cm": 19.0,
+     "ok": false
+    },
+    {
+     "frame": 1256,
+     "count": 3.95,
+     "K4_rate_dpf": -7.29,
+     "K4_total_deg": -2.5,
+     "elbow_right_cm": 15.7,
+     "ok": true
+    },
+    {
+     "frame": 1257,
+     "count": 4.0,
+     "K4_rate_dpf": -7.77,
+     "K4_total_deg": -10.3,
+     "elbow_right_cm": 12.5,
+     "ok": true
+    },
+    {
+     "frame": 1258,
+     "count": 4.05,
+     "K4_rate_dpf": -8.21,
+     "K4_total_deg": -18.5,
+     "elbow_right_cm": 9.2,
+     "ok": false
+    },
+    {
+     "frame": 1259,
+     "count": 4.1,
+     "K4_rate_dpf": -8.97,
+     "K4_total_deg": -27.4,
+     "elbow_right_cm": 6.1,
+     "ok": false
+    },
+    {
+     "frame": 1260,
+     "count": 4.15,
+     "K4_rate_dpf": -6.58,
+     "K4_total_deg": -34.0,
+     "elbow_right_cm": 4.0,
+     "ok": false
+    },
+    {
+     "frame": 1261,
+     "count": 4.2,
+     "K4_rate_dpf": 0.67,
+     "K4_total_deg": -33.3,
+     "elbow_right_cm": 2.5,
+     "ok": false
+    },
+    {
+     "frame": 1262,
+     "count": 4.25,
+     "K4_rate_dpf": 39.62,
+     "K4_total_deg": 6.3,
+     "elbow_right_cm": 3.6,
+     "ok": false
+    },
+    {
+     "frame": 1263,
+     "count": 4.3,
+     "K4_rate_dpf": 20.28,
+     "K4_total_deg": 26.6,
+     "elbow_right_cm": 3.8,
+     "ok": false
+    },
+    {
+     "frame": 1264,
+     "count": 4.35,
+     "K4_rate_dpf": -105.2,
+     "K4_total_deg": -78.6,
+     "elbow_right_cm": -0.6,
+     "ok": false
+    },
+    {
+     "frame": 1265,
+     "count": 4.4,
+     "K4_rate_dpf": -125.84,
+     "K4_total_deg": -204.5,
+     "elbow_right_cm": -4.8,
+     "ok": false
+    },
+    {
+     "frame": 1266,
+     "count": 4.45,
+     "K4_rate_dpf": -29.81,
+     "K4_total_deg": -234.3,
+     "elbow_right_cm": -0.5,
+     "ok": false
+    },
+    {
+     "frame": 1267,
+     "count": 4.5,
+     "K4_rate_dpf": -7.59,
+     "K4_total_deg": -241.9,
+     "elbow_right_cm": 1.7,
+     "ok": false
+    },
+    {
+     "frame": 1268,
+     "count": 4.55,
+     "K4_rate_dpf": 8.65,
+     "K4_total_deg": -233.2,
+     "elbow_right_cm": -0.7,
+     "ok": false
+    },
+    {
+     "frame": 1269,
+     "count": 4.6,
+     "K4_rate_dpf": 14.86,
+     "K4_total_deg": -218.4,
+     "elbow_right_cm": -2.2,
+     "ok": false
+    },
+    {
+     "frame": 1270,
+     "count": 4.65,
+     "K4_rate_dpf": 20.47,
+     "K4_total_deg": -197.9,
+     "elbow_right_cm": -2.3,
+     "ok": false
+    },
+    {
+     "frame": 1271,
+     "count": 4.7,
+     "K4_rate_dpf": 51.71,
+     "K4_total_deg": -146.2,
+     "elbow_right_cm": -2.5,
+     "ok": false
+    },
+    {
+     "frame": 1272,
+     "count": 4.75,
+     "K4_rate_dpf": 23.56,
+     "K4_total_deg": -122.6,
+     "elbow_right_cm": -2.6,
+     "ok": false
+    },
+    {
+     "frame": 1273,
+     "count": 4.8,
+     "K4_rate_dpf": -81.4,
+     "K4_total_deg": -204.0,
+     "elbow_right_cm": -3.0,
+     "ok": false
+    },
+    {
+     "frame": 1274,
+     "count": 4.85,
+     "K4_rate_dpf": -16.13,
+     "K4_total_deg": -220.2,
+     "elbow_right_cm": -2.1,
+     "ok": false
+    },
+    {
+     "frame": 1275,
+     "count": 4.9,
+     "K4_rate_dpf": -18.6,
+     "K4_total_deg": -238.8,
+     "elbow_right_cm": 0.5,
+     "ok": false
+    },
+    {
+     "frame": 1276,
+     "count": 4.95,
+     "K4_rate_dpf": -1.78,
+     "K4_total_deg": -240.6,
+     "elbow_right_cm": 1.2,
+     "ok": false
+    },
+    {
+     "frame": 1277,
+     "count": 5.0,
+     "K4_rate_dpf": -5.64,
+     "K4_total_deg": -246.2,
+     "elbow_right_cm": 2.8,
+     "ok": false
+    },
+    {
+     "frame": 1278,
+     "count": 5.05,
+     "K4_rate_dpf": -4.35,
+     "K4_total_deg": -250.5,
+     "elbow_right_cm": 3.9,
+     "ok": false
+    },
+    {
+     "frame": 1279,
+     "count": 5.1,
+     "K4_rate_dpf": -5.14,
+     "K4_total_deg": -255.7,
+     "elbow_right_cm": 5.2,
+     "ok": false
+    },
+    {
+     "frame": 1280,
+     "count": 5.15,
+     "K4_rate_dpf": -9.01,
+     "K4_total_deg": -264.7,
+     "elbow_right_cm": 8.0,
+     "ok": false
+    },
+    {
+     "frame": 1281,
+     "count": 5.2,
+     "K4_rate_dpf": -7.5,
+     "K4_total_deg": -272.2,
+     "elbow_right_cm": 10.2,
+     "ok": false
+    },
+    {
+     "frame": 1282,
+     "count": 5.25,
+     "K4_rate_dpf": -9.96,
+     "K4_total_deg": -282.1,
+     "elbow_right_cm": 14.6,
+     "ok": false
+    },
+    {
+     "frame": 1283,
+     "count": 5.3,
+     "K4_rate_dpf": -15.18,
+     "K4_total_deg": -297.3,
+     "elbow_right_cm": 23.7,
+     "ok": false
+    },
+    {
+     "frame": 1284,
+     "count": 5.35,
+     "K4_rate_dpf": -15.06,
+     "K4_total_deg": -312.4,
+     "elbow_right_cm": 31.2,
+     "ok": false
+    },
+    {
+     "frame": 1285,
+     "count": 5.4,
+     "K4_rate_dpf": -14.47,
+     "K4_total_deg": -326.9,
+     "elbow_right_cm": 35.5,
+     "ok": false
+    },
+    {
+     "frame": 1286,
+     "count": 5.45,
+     "K4_rate_dpf": -16.38,
+     "K4_total_deg": -343.3,
+     "elbow_right_cm": 35.2,
+     "ok": false
+    },
+    {
+     "frame": 1287,
+     "count": 5.5,
+     "K4_rate_dpf": -10.77,
+     "K4_total_deg": -354.0,
+     "elbow_right_cm": 32.4,
+     "ok": false
+    },
+    {
+     "frame": 1288,
+     "count": 5.55,
+     "K4_rate_dpf": -5.39,
+     "K4_total_deg": -359.4,
+     "elbow_right_cm": 30.2,
+     "ok": true
+    },
+    {
+     "frame": 1289,
+     "count": 5.6,
+     "K4_rate_dpf": -2.76,
+     "K4_total_deg": -362.2,
+     "elbow_right_cm": 29.4,
+     "ok": true
+    },
+    {
+     "frame": 1290,
+     "count": 5.65,
+     "K4_rate_dpf": -3.34,
+     "K4_total_deg": -365.5,
+     "elbow_right_cm": 28.3,
+     "ok": true
+    },
+    {
+     "frame": 1291,
+     "count": 5.7,
+     "K4_rate_dpf": -2.81,
+     "K4_total_deg": -368.3,
+     "elbow_right_cm": 27.2,
+     "ok": true
+    },
+    {
+     "frame": 1292,
+     "count": 5.75,
+     "K4_rate_dpf": -0.14,
+     "K4_total_deg": -368.5,
+     "elbow_right_cm": 27.5,
+     "ok": true
+    },
+    {
+     "frame": 1293,
+     "count": 5.8,
+     "K4_rate_dpf": -0.58,
+     "K4_total_deg": -369.0,
+     "elbow_right_cm": 27.6,
+     "ok": true
+    },
+    {
+     "frame": 1294,
+     "count": 5.85,
+     "K4_rate_dpf": 0.06,
+     "K4_total_deg": -369.0,
+     "elbow_right_cm": 27.9,
+     "ok": true
+    },
+    {
+     "frame": 1295,
+     "count": 5.9,
+     "K4_rate_dpf": 0.14,
+     "K4_total_deg": -368.8,
+     "elbow_right_cm": 28.3,
+     "ok": true
+    },
+    {
+     "frame": 1296,
+     "count": 5.95,
+     "K4_rate_dpf": -0.02,
+     "K4_total_deg": -368.9,
+     "elbow_right_cm": 28.7,
+     "ok": true
+    },
+    {
+     "frame": 1297,
+     "count": 6.0,
+     "K4_rate_dpf": 1.14,
+     "K4_total_deg": -367.7,
+     "elbow_right_cm": 29.5,
+     "ok": true
+    },
+    {
+     "frame": 1298,
+     "count": 6.05,
+     "K4_rate_dpf": 1.4,
+     "K4_total_deg": -366.3,
+     "elbow_right_cm": 30.1,
+     "ok": true
+    },
+    {
+     "frame": 1299,
+     "count": 6.1,
+     "K4_rate_dpf": 1.29,
+     "K4_total_deg": -365.0,
+     "elbow_right_cm": 30.6,
+     "ok": true
+    },
+    {
+     "frame": 1300,
+     "count": 6.15,
+     "K4_rate_dpf": 2.36,
+     "K4_total_deg": -362.7,
+     "elbow_right_cm": 31.6,
+     "ok": true
+    },
+    {
+     "frame": 1301,
+     "count": 6.2,
+     "K4_rate_dpf": 0.84,
+     "K4_total_deg": -361.8,
+     "elbow_right_cm": 31.7,
+     "ok": true
+    },
+    {
+     "frame": 1302,
+     "count": 6.25,
+     "K4_rate_dpf": 1.73,
+     "K4_total_deg": -360.1,
+     "elbow_right_cm": 32.8,
+     "ok": true
+    },
+    {
+     "frame": 1303,
+     "count": 6.3,
+     "K4_rate_dpf": 0.91,
+     "K4_total_deg": -359.2,
+     "elbow_right_cm": 33.3,
+     "ok": true
+    },
+    {
+     "frame": 1304,
+     "count": 6.35,
+     "K4_rate_dpf": -0.8,
+     "K4_total_deg": -360.0,
+     "elbow_right_cm": 32.6,
+     "ok": true
+    },
+    {
+     "frame": 1305,
+     "count": 6.4,
+     "K4_rate_dpf": -1.16,
+     "K4_total_deg": -361.1,
+     "elbow_right_cm": 31.5,
+     "ok": true
+    },
+    {
+     "frame": 1306,
+     "count": 6.45,
+     "K4_rate_dpf": -0.45,
+     "K4_total_deg": -361.6,
+     "elbow_right_cm": 31.1,
+     "ok": true
+    },
+    {
+     "frame": 1307,
+     "count": 6.5,
+     "K4_rate_dpf": -0.4,
+     "K4_total_deg": -362.0,
+     "elbow_right_cm": 30.8,
+     "ok": true
+    },
+    {
+     "frame": 1308,
+     "count": 6.55,
+     "K4_rate_dpf": -0.21,
+     "K4_total_deg": -362.2,
+     "elbow_right_cm": 30.5,
+     "ok": true
+    },
+    {
+     "frame": 1309,
+     "count": 6.6,
+     "K4_rate_dpf": -0.06,
+     "K4_total_deg": -362.3,
+     "elbow_right_cm": 30.4,
+     "ok": true
+    },
+    {
+     "frame": 1310,
+     "count": 6.65,
+     "K4_rate_dpf": 0.06,
+     "K4_total_deg": -362.2,
+     "elbow_right_cm": 30.4,
+     "ok": true
+    },
+    {
+     "frame": 1311,
+     "count": 6.7,
+     "K4_rate_dpf": -0.66,
+     "K4_total_deg": -362.9,
+     "elbow_right_cm": 30.2,
+     "ok": true
+    },
+    {
+     "frame": 1312,
+     "count": 6.75,
+     "K4_rate_dpf": -1.87,
+     "K4_total_deg": -364.7,
+     "elbow_right_cm": 30.0,
+     "ok": true
+    },
+    {
+     "frame": 1313,
+     "count": 6.8,
+     "K4_rate_dpf": -1.78,
+     "K4_total_deg": -366.5,
+     "elbow_right_cm": 29.3,
+     "ok": true
+    },
+    {
+     "frame": 1314,
+     "count": 6.85,
+     "K4_rate_dpf": -0.38,
+     "K4_total_deg": -366.9,
+     "elbow_right_cm": 29.1,
+     "ok": true
+    },
+    {
+     "frame": 1315,
+     "count": 6.9,
+     "K4_rate_dpf": 0.09,
+     "K4_total_deg": -366.8,
+     "elbow_right_cm": 29.0,
+     "ok": true
+    },
+    {
+     "frame": 1316,
+     "count": 6.95,
+     "K4_rate_dpf": 1.25,
+     "K4_total_deg": -365.6,
+     "elbow_right_cm": 29.6,
+     "ok": true
+    },
+    {
+     "frame": 1317,
+     "count": 7.0,
+     "K4_rate_dpf": 0.24,
+     "K4_total_deg": -365.3,
+     "elbow_right_cm": 29.6,
+     "ok": true
+    },
+    {
+     "frame": 1318,
+     "count": 7.05,
+     "K4_rate_dpf": -0.84,
+     "K4_total_deg": -366.1,
+     "elbow_right_cm": 29.3,
+     "ok": true
+    },
+    {
+     "frame": 1319,
+     "count": 7.1,
+     "K4_rate_dpf": -1.1,
+     "K4_total_deg": -367.2,
+     "elbow_right_cm": 28.5,
+     "ok": true
+    },
+    {
+     "frame": 1320,
+     "count": 7.15,
+     "K4_rate_dpf": -1.24,
+     "K4_total_deg": -368.5,
+     "elbow_right_cm": 27.6,
+     "ok": true
+    }
+   ]
+  }
+ }
+}
