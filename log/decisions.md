@@ -4120,3 +4120,9 @@ Amends decisions 203's first point ("the cup throughout"). The hands stay connec
 - **At the end:** her fingers back in his cup, at its other end. His hand is inverted, as decisions 203 sets it.
 
 When the palms meet and when the cup re-forms are the solve's output, shown on the key sheets. Everything else in decisions 203 stands.
+
+## 205. 2026-12-09 — Through the pivot the hands are fingers to fingers, turning about the index and middle fingers' proximal phalanges (agent, from human interventions 77; for M5)
+
+Amends decisions 204's middle phase. Through the pivot, mid-move, her fingers lie flat against his, fingers to fingers, not palm to palm. Her hand turns against his about the normal to that contact, through the proximal phalanges of the index and middle fingers (both hands' index and middle fingers overlap there).
+
+That is the "slightly above the palm" of human interventions 75. The pivot point is marked on round 28's checkpoint still. The cup at the push, the cup again at the end from its other end with his hand inverted, about 180 degrees of pivot, and the hands always connected all stand (decisions 203, 204).

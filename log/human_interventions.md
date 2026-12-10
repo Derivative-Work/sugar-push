@@ -1028,3 +1028,16 @@ Append-only. Every human action: when, what, and why.
 - **Done by the agent:**
   - decisions 203 amended (decisions 204);
   - passed to the hold agent before its round 28 checkpoint.
+
+## 77. 2026-12-09 — Fingers to fingers mid-move, pivoting about the index and middle fingers' proximal phalanges
+
+- **Context:** a refinement of human interventions 76, unprompted.
+- **The human** (verbatim): "or rather, fingers-to-fingers? they're flat and rotating about the index/middle fingers' proximal"
+- **Read as:**
+  - Mid-move, during the pivot, the contact is fingers to fingers, not palm to palm: her fingers lie flat against his.
+  - The pivot axis is normal to that flat contact (out of his hand, as human interventions 75 set). It runs through the proximal phalanges of the index and middle fingers, between the knuckles and the first finger joints, where the two hands' index and middle fingers overlap.
+  - That's where human interventions 75's "slightly above the palm" sits: just past the palm, at the fingers' base.
+  - "Proximal" is read as the proximal phalanges. If the human meant the joints, that's the knuckles or the first finger joints, a centimetre or two either way.
+- **Done by the agent:**
+  - decisions 205 (amends decisions 204);
+  - passed to the hold agent before its round 28 checkpoint, with the pivot point to be marked on the mid-move still.
