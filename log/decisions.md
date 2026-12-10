@@ -4067,3 +4067,47 @@ Decisions 199-201; human interventions 60, 65, 66, 69, 71-74.
 - how far her hand swivels or turns on his;
 - the inverted hold's final angle.
 All three are outputs, shown to the human in the same five views as QH8c3.
+
+## 203. 2026-12-09 — The tuck ends with his hand inverted and the cup facing down, her fingers still in his cup at its other end, her hand pivoting in the cup about his palm's normal; the shoulder model stays (agent, from human interventions 75; for M5)
+
+Decisions 108, 111, 202; human interventions 42, 60, 61, 64-66, 69, 74, 75.
+
+**Confirmed:** round 27's shoulder model:
+- her arm turns with her body;
+- her elbow is out, never across her front.
+
+It stays for the tuck's entry and exit, beat 84 and the class tucks.
+
+**Withdrawn:**
+- decisions 202's "the hold falls out" for the tuck's end hold;
+- its "his hand stays as played, with the small turn about his forearm the joints need".
+
+**The tuck (at 60 first), as the human set it:**
+1. **The connection is the cup throughout.**
+   - Her fingers are in his cup from the push to the end: his fingers curled, as decisions 108/111 define the grip, with nobody grabbing.
+   - At the push his palm faces forward with his fingers up, and her fingers hook loosely over his fingertips into the cup (human interventions 60, 61).
+   - The hands don't part (human interventions 64/65).
+2. **Her hand pivots in his cup about his palm's normal,** through a point just above his palm's surface. Her fingers swivel flat in the cup like a compass needle, about 180 degrees in all, and come out at the cup's other end. That pivot is the hands' only large relative motion; their contact and finger shapes may adjust within the human's rules.
+3. **His hand turns over as a result.** At the end:
+   - his palm faces away from her;
+   - his fingers point away from both partners;
+   - his thumb is down;
+   - the cup faces down, with her fingers still in it at its other end.
+   His arm (shoulder, elbow, forearm, wrist) is solved for it, under a shoulder model like hers.
+4. **Joints.**
+   - Both arms stay inside the injury line (`scripts/m5/joints.py`, hard).
+   - His end pose is expected past the natural tier: "at the edge of what feels comfortable for the lead". That's reported, not failed.
+   - If no injury-free arm reaches the inverted hand, that goes to the human with the numbers. The limits don't move.
+5. **Unchanged:**
+   - her shoulder model (S1-S4, K1-K4);
+   - the contact of record on hand plus forearm skin;
+   - the human's rules: never sandwiched, his index never over her hand's back, at most 3 mm deep, touching throughout;
+   - the between-frames guard.
+
+**The ways out of the inverted hold:**
+- rotating the hand during an underarm pass;
+- a brief release during a sugar push;
+- a free spin;
+- letting go after the J for a whip, after which his hand is on her back.
+
+Which one applies depends on the move after the tuck in the dance (QH8a6 at 60: e60b), and comes after the tuck itself.

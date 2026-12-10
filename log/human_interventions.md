@@ -977,3 +977,39 @@ Append-only. Every human action: when, what, and why.
   - The hold, the hands' relation through the turn and the swivel's size, are then outputs of the solve.
   - Her elbow coming in across her front isn't acceptable.
 - **Done by the agent:** decisions 202.
+
+## 75. 2026-12-09 — Her arm now turns with her body; a correct tuck ends with the lead's hand inverted, the cup facing down, her hand still in it from the other end
+
+- **Shown before** (renders/m5/hold_stage3x/animatic_QH8d/, the tuck at 60 with the hold's round 27 (D27), half speed, cut to 1235-1320, counts 2.9-7.15), plus round 27's chart of her arm against her body (D27 against QH8c3):
+  - side075, wide3m, herback ("behind the back of her hand"), hisside ("from his side, behind his hand") and front_right50.
+  - Joints and contact passed over the cut: no injury frames, every frame touching, never sandwiched, his index never over, deepest 2.93 mm.
+  - Named faults:
+    - the hand-off and exit cut out (injury frames there; her elbow arrives 20 cm off, and the ease after 7.15 is violent);
+    - her skin through her shirt at her right shoulder;
+    - the herback and front_right50 framing;
+    - the hold that fell out (her palm across his upright fingertips) isn't the previous clips' palm-to-palm inverted hold.
+- **Asked** (production log 184):
+  1. Does her arm now turn with her body instead of running ahead of it?
+  2. Which hold should the tuck end in: this one (her palm across his fingertips), the previous clips' palm-to-palm inverted hold, or something else?
+- **Answers:**
+  1. "Yes, fixed" (the option: her arm moves with her body now; keep this shoulder model for the entry, the exit, beat 84 and the class tucks).
+  2. Verbatim: "A correctly executed tuck results in the lead's hand inverted: the cup is facing down. This happens entirely due to keeping the hands connected during the move, where the follow's hand rotates relative to the lead's (axis of rotation is slightly above the palm). At the end of the move, the follow's hand is still in the cup (albeit the other end, as if it were a two-sided cup). Exiting this hold can be done by rotating the hand during an underarm pass, temporarily letting go of that hand during a sugar push, a free spin, letting go after the J to initiate a whip (the connection point is the lead's hand on the follow's back from then on)"
+- **Then asked:**
+  1. Which way does the pivot axis point?
+  2. What does his inverted hand look like at the end?
+- **Answers:**
+  1. "Out of his palm". The option as offered: the axis sticks straight out of his palm, just above its surface; her fingers swivel flat in his cup like a compass needle, about 180 degrees, so they come out the cup's other end.
+  2. Verbatim: "lead's palm faces away from the follow. fingers point away from both partners. thumb is facing down. yes, it's awkward and in practice is at the edge of what feels comfortable for the lead (and may be borderline on the current safety checks)"
+- **Read as:**
+  - The shoulder model of round 27 is confirmed, for her arm and from here on.
+  - The tuck's end isn't left to the solve any more; it's prescribed:
+    - his hand inverted (palm away from her, fingers pointing away from both partners, thumb down), the cup facing down;
+    - her fingers still in his cup, at its other end.
+  - It comes about only because the hands stay connected (her fingers in his cup throughout). Her hand pivots against his about his palm's normal, through a point just above his palm, by about 180 degrees. His hand turning over is the result.
+  - That end is awkward for him and at the edge of his comfort. It may sit near the joint check's limits, and the human expects that: past the natural tier is fine, while the injury line still holds.
+  - The ways out of the inverted hold:
+    - rotating the hand during an underarm pass;
+    - letting go of that hand briefly during a sugar push;
+    - a free spin;
+    - letting go after the J to start a whip, after which the connection is his hand on her back.
+- **Done by the agent:** decisions 203.
