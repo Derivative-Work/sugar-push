@@ -1,0 +1,30 @@
+iteration 0 sig 8.0 end {'total': 398478.124, 'path': 398409.732, 'end_terms': 68.392, 'thumb_up': 0.109, 'cup_dot_in': 0.105, 'cup_z': -0.993, 'u': 35.0, 'u_end': 35.0} min margins her 3.4 his -105.3 short 4 [(1270, 5.0, -105.3), (1271, 5.0, -101.7), (1272, 4.5, -95.6), (1273, 3.4, -90.3)] over limits 0 [] 25
+iteration 1 sig 6.0 end {'total': 397786.385, 'path': 397723.707, 'end_terms': 62.677, 'thumb_up': 0.197, 'cup_dot_in': 0.194, 'cup_z': -0.979, 'u': 35.0, 'u_end': 35.0} min margins her 1.3 his -105.2 short 4 [(1270, 5.0, -105.2), (1271, 5.0, -101.8), (1272, 1.3, -94.7), (1273, 1.3, -90.4)] over limits 0 [] 51
+iteration 2 sig 4.0 end {'total': 391327.406, 'path': 391262.471, 'end_terms': 64.935, 'thumb_up': 0.162, 'cup_dot_in': 0.159, 'cup_z': -0.986, 'u': 35.0, 'u_end': 35.0} min margins her 1.8 his -101.5 short 4 [(1270, 3.2, -101.5), (1271, 3.4, -100.3), (1272, 2.6, -93.9), (1273, 1.8, -90.1)] over limits 0 [] 81
+iteration 3 sig 3.0 end {'total': 389617.129, 'path': 389551.145, 'end_terms': 65.985, 'thumb_up': 0.146, 'cup_dot_in': 0.143, 'cup_z': -0.988, 'u': 35.0, 'u_end': 35.0} min margins her 1.0 his -100.7 short 4 [(1270, 3.6, -100.2), (1271, 5.0, -100.7), (1272, 1.4, -93.3), (1273, 1.0, -89.9)] over limits 0 [] 115
+iteration 4 sig 3.0 end {'total': 388737.315, 'path': 388670.647, 'end_terms': 66.668, 'thumb_up': 0.135, 'cup_dot_in': 0.133, 'cup_z': -0.99, 'u': 35.0, 'u_end': 35.0} min margins her 1.2 his -101.3 short 4 [(1270, 5.0, -98.3), (1271, 5.0, -101.3), (1272, 5.0, -93.7), (1273, 1.2, -90.0)] over limits 0 [] 146
+iteration 5 sig 2.0 end {'total': 410326.764, 'path': 410261.893, 'end_terms': 64.871, 'thumb_up': 0.163, 'cup_dot_in': 0.161, 'cup_z': -0.987, 'u': 35.0, 'u_end': 35.0} min margins her 1.0 his -101.3 short 4 [(1270, 5.0, -97.7), (1271, 5.0, -101.3), (1272, 5.0, -94.4), (1273, 1.0, -90.9)] over limits 2 [{'frame': 1234, 'her_turn': 8.91, 'his_turn': 15.57, 'anchor_cm': 0.94}, {'frame': 1236, 'her_turn': 8.87, 'his_turn': 15.45, 'anchor_cm': 0.87}] 178
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/ref28_b2.json 178
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/ref28.py tag=b2 dp=dp28b.json init=ref28_b.json elbref=elbref28_b.json er=0.06 band=-40,15 psi0=89 du=3 sigs=8,6,4,3,3,2 sigds=0.02,0.015,0.01,0.0075,0.0075,0.005 workers=7"
+	User time (seconds): 1193.18
+	System time (seconds): 10.80
+	Percent of CPU this job got: 677%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:57.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 223440
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10360560
+	Voluntary context switches: 20844
+	Involuntary context switches: 16910
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

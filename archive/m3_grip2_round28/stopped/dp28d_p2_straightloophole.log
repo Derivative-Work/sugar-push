@@ -1,0 +1,96 @@
+frames from - []
+library 58 entries, 14 not passing: [('A', 1, np.float64(-45.5488674754033)), ('A', 3, np.float64(-45.32932048524198)), ('F', 0, np.float64(-150.0)), ('F', 0, np.float64(-175.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-190.0)), ('F', 0, np.float64(-195.0)), ('F', 0, np.float64(-200.0)), ('F', 0, np.float64(-205.0)), ('F', 0, np.float64(-210.0)), ('B', 2, np.float64(-120.0)), ('B', 3, np.float64(-120.0)), ('B', 4, np.float64(-120.0)), ('B', 3, np.float64(-135.0))]
+frames 45 every 2 lattice 4000 neighbours <= 129 1
+start: lattice orientation 8.1 deg from start28's; her margin there -95.0, his 10.0
+start free: {'n': 516, 'best_cost': 298.44729990574393, 'her_humerus': 24.82092964820681, 'her_forearm': 69.73548451608195, 'his_humerus': 37.74866769589804, 'his_forearm': 11.249057895652978, 'his_hand': 13.178348610548877}
+1234 states 274 phases {'A': 274, 'F': 0, 'B': 0} 38
+1236 states 333 phases {'A': 333, 'F': 0, 'B': 0} 38
+1238 states 427 phases {'A': 412, 'F': 15, 'B': 0} 38
+1240 states 700 phases {'A': 409, 'F': 291, 'B': 0} 38
+1242 states 1678 phases {'A': 449, 'F': 1229, 'B': 0} 39
+1244 states 3120 phases {'A': 514, 'F': 2606, 'B': 0} 39
+1246 states 4727 phases {'A': 489, 'F': 3821, 'B': 417} 40
+1248 states 4742 phases {'A': 270, 'F': 3888, 'B': 584} 41
+1250 states 6523 phases {'A': 216, 'F': 4749, 'B': 1558} 42
+1252 states 9263 phases {'A': 214, 'F': 5844, 'B': 3205} 42
+1254 states 10398 phases {'A': 282, 'F': 5495, 'B': 4621} 43
+1256 states 9070 phases {'A': 356, 'F': 4496, 'B': 4218} 45
+1258 states 7605 phases {'A': 469, 'F': 4115, 'B': 3021} 45
+1260 states 5883 phases {'A': 565, 'F': 3709, 'B': 1609} 46
+1262 states 5501 phases {'A': 669, 'F': 3864, 'B': 968} 47
+1264 states 5658 phases {'A': 836, 'F': 4153, 'B': 669} 47
+1266 states 6339 phases {'A': 950, 'F': 4584, 'B': 805} 48
+1268 states 6591 phases {'A': 956, 'F': 4728, 'B': 907} 48
+1270 states 5996 phases {'A': 843, 'F': 4175, 'B': 978} 49
+1272 states 4989 phases {'A': 707, 'F': 3488, 'B': 794} 50
+1274 states 4529 phases {'A': 559, 'F': 3133, 'B': 837} 50
+1276 states 5638 phases {'A': 455, 'F': 4042, 'B': 1141} 51
+1278 states 7777 phases {'A': 433, 'F': 5488, 'B': 1856} 52
+1280 states 8342 phases {'A': 360, 'F': 5392, 'B': 2590} 54
+1282 states 7380 phases {'A': 276, 'F': 4391, 'B': 2713} 55
+1284 states 7128 phases {'A': 238, 'F': 4419, 'B': 2471} 57
+1286 states 8066 phases {'A': 207, 'F': 5146, 'B': 2713} 59
+1288 states 8099 phases {'A': 138, 'F': 5181, 'B': 2780} 61
+1290 states 7595 phases {'A': 59, 'F': 4618, 'B': 2918} 63
+1292 states 7030 phases {'A': 31, 'F': 4110, 'B': 2889} 64
+1294 states 5435 phases {'A': 22, 'F': 3521, 'B': 1892} 66
+1296 states 4368 phases {'A': 30, 'F': 3247, 'B': 1091} 66
+1298 states 4217 phases {'A': 63, 'F': 3341, 'B': 813} 67
+1300 states 4320 phases {'A': 76, 'F': 3575, 'B': 669} 68
+1302 states 4705 phases {'A': 106, 'F': 3961, 'B': 638} 68
+1304 states 4809 phases {'A': 138, 'F': 4137, 'B': 534} 69
+1306 states 4938 phases {'A': 150, 'F': 4256, 'B': 532} 70
+1308 states 4872 phases {'A': 154, 'F': 4191, 'B': 527} 71
+1310 states 4942 phases {'A': 152, 'F': 4232, 'B': 558} 71
+1312 states 4659 phases {'A': 159, 'F': 4023, 'B': 477} 72
+1314 states 4467 phases {'A': 145, 'F': 3900, 'B': 422} 73
+1316 states 4159 phases {'A': 143, 'F': 3696, 'B': 320} 74
+1318 states 3807 phases {'A': 143, 'F': 3411, 'B': 253} 74
+1320 states 3469 phases {'A': 130, 'F': 3142, 'B': 197} 75
+1232 A 169 -45.7 delta [-20.0, 10.0, -10.0] m her 5.0 his 17.5 thumb.up -0.56 axis 94.8 pn.z -0.08
+1234 A 162 -45.4 delta [-20.0, 10.0, -10.0] m her 5.0 his 11.0 thumb.up -0.56 axis 93.1 pn.z -0.05
+1236 A 163 -45.2 delta [-20.0, 0.0, -20.0] m her 5.0 his 6.7 thumb.up -0.86 axis 93.0 pn.z -0.05
+1238 A 58 -45.1 delta [-20.0, 0.0, -20.0] m her 5.0 his 6.9 thumb.up -0.86 axis 78.8 pn.z 0.19
+1240 F 116 -45.0 delta [-10.0, -10.0, -20.0] m her 5.0 his 9.3 thumb.up -0.96 axis 83.9 pn.z 0.11
+1242 F 155 -70.0 delta [-20.0, -10.0, -20.0] m her 4.7 his 7.3 thumb.up -0.96 axis 78.1 pn.z 0.21
+1244 F 65 -85.0 delta [-20.0, -10.0, -20.0] m her 5.0 his 2.3 thumb.up -0.86 axis 55.0 pn.z 0.57
+1246 F 66 -90.0 delta [-20.0, -10.0, -20.0] m her 5.0 his 4.1 thumb.up -0.85 axis 55.0 pn.z 0.57
+1248 F 66 -90.0 delta [-20.0, -10.0, -20.0] m her 5.0 his 3.7 thumb.up -0.85 axis 55.0 pn.z 0.57
+1250 F 66 -90.0 delta [-20.0, -10.0, -20.0] m her 5.0 his 2.8 thumb.up -0.85 axis 55.0 pn.z 0.57
+1252 F 66 -90.0 delta [-20.0, 0.0, -10.0] m her 5.0 his 1.1 thumb.up -0.60 axis 31.8 pn.z 0.85
+1254 F 66 -90.0 delta [-20.0, 10.0, -10.0] m her 5.0 his 10.0 thumb.up -0.61 axis 32.8 pn.z 0.84
+1256 F 66 -90.0 delta [-10.0, 20.0, -10.0] m her 3.9 his 7.3 thumb.up -0.58 axis 32.4 pn.z 0.84
+1258 F 66 -90.0 delta [0.0, 20.0, -10.0] m her 5.0 his 5.5 thumb.up -0.59 axis 34.4 pn.z 0.83
+1260 F 66 -90.0 delta [10.0, 20.0, -10.0] m her 5.0 his 10.0 thumb.up -0.54 axis 29.7 pn.z 0.87
+1262 F 106 -105.0 delta [10.0, 20.0, -10.0] m her 5.0 his 1.5 thumb.up -0.22 axis 16.0 pn.z 0.96
+1264 F 162 -125.0 delta [20.0, 20.0, -10.0] m her 5.0 his 7.5 thumb.up -0.22 axis 25.0 pn.z 0.91
+1266 F 162 -125.0 delta [20.0, 20.0, -10.0] m her 5.0 his 7.4 thumb.up -0.22 axis 25.0 pn.z 0.91
+1268 F 162 -125.0 delta [20.0, 20.0, -10.0] m her 5.0 his 7.0 thumb.up -0.22 axis 25.0 pn.z 0.91
+1270 F 58 -135.0 delta [20.0, 20.0, -10.0] m her 5.0 his 1.1 thumb.up 0.10 axis 14.5 pn.z 0.97
+1272 B 73 -135.0 delta [10.0, 10.0, -10.0] m her 5.0 his 8.9 thumb.up -0.14 axis 22.1 pn.z 0.93
+1274 B 73 -135.0 delta [10.0, 10.0, 0.0] m her 5.0 his 9.6 thumb.up -0.14 axis 22.1 pn.z 0.93
+1276 B 73 -135.0 delta [10.0, 0.0, 0.0] m her 5.0 his 10.0 thumb.up -0.29 axis 45.8 pn.z 0.70
+1278 B 163 -135.0 delta [0.0, -10.0, -10.0] m her 5.0 his 13.0 thumb.up -0.39 axis 74.1 pn.z 0.27
+1280 B 108 -135.0 delta [-10.0, -10.0, 10.0] m her 5.0 his 10.9 thumb.up -0.43 axis 92.9 pn.z -0.05
+1282 B 108 -135.0 delta [-20.0, 0.0, 0.0] m her 2.7 his 20.0 thumb.up -0.75 axis 75.3 pn.z 0.25
+1284 B 108 -135.0 delta [-10.0, 0.0, 10.0] m her 3.7 his 10.4 thumb.up -0.57 axis 62.9 pn.z 0.45
+1286 B 108 -135.0 delta [-10.0, 10.0, 10.0] m her 5.0 his 10.0 thumb.up -0.65 axis 50.5 pn.z 0.64
+1288 B 108 -135.0 delta [-10.0, 10.0, 10.0] m her 5.0 his 9.5 thumb.up -0.65 axis 50.5 pn.z 0.64
+1290 B 108 -135.0 delta [-10.0, 10.0, 10.0] m her 5.0 his 10.0 thumb.up -0.50 axis 46.8 pn.z 0.68
+1292 B 108 -135.0 delta [-10.0, 10.0, 10.0] m her 5.0 his 10.0 thumb.up -0.39 axis 47.3 pn.z 0.68
+1294 B 108 -135.0 delta [-10.0, 20.0, 0.0] m her 5.0 his 8.1 thumb.up -0.14 axis 34.9 pn.z 0.82
+1296 B 108 -135.0 delta [-10.0, 20.0, 0.0] m her 5.0 his 6.2 thumb.up -0.02 axis 60.2 pn.z 0.50
+1298 B 108 -135.0 delta [-10.0, 10.0, 10.0] m her 5.0 his 11.9 thumb.up -0.20 axis 59.9 pn.z 0.50
+1300 B 108 -135.0 delta [-10.0, 10.0, 10.0] m her 5.0 his 11.7 thumb.up -0.20 axis 59.9 pn.z 0.50
+1302 B 108 -135.0 delta [0.0, 10.0, 20.0] m her 5.0 his 12.8 thumb.up -0.20 axis 81.0 pn.z 0.16
+1304 B 108 -135.0 delta [0.0, 10.0, 20.0] m her 5.0 his 19.8 thumb.up -0.20 axis 81.0 pn.z 0.16
+1306 B 108 -135.0 delta [0.0, 10.0, 20.0] m her 5.0 his 19.4 thumb.up -0.20 axis 81.0 pn.z 0.16
+1308 B 108 -135.0 delta [0.0, 0.0, 20.0] m her 4.6 his 14.3 thumb.up -0.41 axis 92.2 pn.z -0.04
+1310 B 108 -135.0 delta [0.0, -10.0, 20.0] m her 5.0 his 12.1 thumb.up -0.65 axis 78.6 pn.z 0.20
+1312 B 108 -135.0 delta [0.0, -10.0, 20.0] m her 5.0 his 10.0 thumb.up -0.65 axis 78.6 pn.z 0.20
+1314 B 108 -135.0 delta [0.0, -10.0, 20.0] m her 5.0 his 9.5 thumb.up -0.65 axis 78.6 pn.z 0.20
+1316 B 108 -135.0 delta [0.0, -10.0, 20.0] m her 5.0 his 8.0 thumb.up -0.65 axis 78.6 pn.z 0.20
+1318 B 108 -135.0 delta [0.0, -10.0, 20.0] m her 5.0 his 7.5 thumb.up -0.65 axis 78.6 pn.z 0.20
+1320 B 108 -135.0 delta [0.0, -10.0, 20.0] m her 5.0 his 5.9 thumb.up -0.65 axis 78.6 pn.z 0.20
+end {'o': 337, 'total': 5575.976852048325, 'path': 5463.27929099536, 'thumb': 49.52493721784731, 'cup': 58.172623835118735, 'nocup': 0.0, 'th': 5.0}
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/dp28d_p2.json

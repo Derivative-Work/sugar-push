@@ -1,0 +1,53 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/guard28.py", line 44, in one
+    r = CT.measure({"A": Vl, "B": Vf, "AF": KL.T, "BF": KF.T, "kL": geo.kp66(kl, "Left"), "kF": geo.kp66(kf, "Right")}, "Left", "Right", None, False, {"his": (A_, T_), "hers": (Vf, KF.T)})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: measure() takes from 1 to 5 positional arguments but 6 were given
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/guard28.py", line 62, in <module>
+    main()
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/guard28.py", line 55, in main
+    with Pool(NW, initializer=_init) as pool: st = pool.map(one, list(zip(rows[:-1], rows[1:])), chunksize=1)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+TypeError: measure() takes from 1 to 5 positional arguments but 6 were given
+Command exited with non-zero status 1
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/guard28.py fin=fin28_b.json workers=7"
+	User time (seconds): 2.98
+	System time (seconds): 0.37
+	Percent of CPU this job got: 566%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 156720
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 282721
+	Voluntary context switches: 615
+	Involuntary context switches: 40
+	Swaps: 0
+	File system inputs: 200
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

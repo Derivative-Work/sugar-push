@@ -1,0 +1,30 @@
+frames from - []
+higher hands: +50 offsets at 21 frames
+swivel states 378 edges 9524 S-F edges 208
+library 454 entries, 27 not passing: [('A', 1, np.float64(-45.5488674754033)), ('A', 3, np.float64(-45.32932048524198)), ('F', 0, np.float64(-150.0)), ('F', 0, np.float64(-175.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-190.0)), ('F', 0, np.float64(-195.0)), ('F', 0, np.float64(-200.0)), ('F', 0, np.float64(-205.0)), ('F', 0, np.float64(-210.0)), ('B', 2, np.float64(-120.0)), ('B', 3, np.float64(-120.0)), ('B', 4, np.float64(-120.0)), ('B', 3, np.float64(-135.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-190.0)), ('F', 0, np.float64(-195.0)), ('F', 0, np.float64(-200.0)), ('F', 0, np.float64(-205.0)), ('F', 0, np.float64(-210.0)), ('F', 0, np.float64(-215.0)), ('F', 0, np.float64(-225.0)), ('F', 0, np.float64(-235.0)), ('F', 0, np.float64(-240.0)), ('F', 0, np.float64(-245.0)), ('F', 0, np.float64(-250.0)), ('F', 0, np.float64(-255.0))]
+frames 45 every 2 lattice 4000 neighbours <= 129 7
+start: lattice orientation 8.1 deg from start28's; her margin there -95.0, his 10.0
+start free: {'n': 516, 'best_cost': 298.44729990574393, 'her_humerus': 24.82092964820681, 'her_forearm': 69.73548451608195, 'his_humerus': 37.74866769589804, 'his_forearm': 11.249057895652978, 'his_hand': 13.178348610548877}
+1234 states 269 phases {'A': 269, 'F': 0, 'B': 0} 485
+1236 states 311 phases {'A': 311, 'F': 0, 'B': 0} 485
+1238 states 413 phases {'A': 398, 'F': 15, 'B': 0} 485
+1240 states 441 phases {'A': 388, 'F': 53, 'B': 0} 485
+1242 states 516 phases {'A': 418, 'F': 95, 'B': 0} 485
+1244 states 617 phases {'A': 469, 'F': 123, 'B': 0} 486
+1246 states 637 phases {'A': 443, 'F': 190, 'B': 0} 489
+1248 states 627 phases {'A': 224, 'F': 328, 'B': 59} 490
+1250 states 2252 phases {'A': 305, 'F': 995, 'B': 297} 493
+1252 states 6281 phases {'A': 315, 'F': 2001, 'B': 1017} 505
+1254 states 12117 phases {'A': 369, 'F': 2755, 'B': 1692} 521
+1256 states 19822 phases {'A': 364, 'F': 3384, 'B': 2414} 540
+1258 states 22510 phases {'A': 361, 'F': 3278, 'B': 2276} 562
+1260 states 24266 phases {'A': 226, 'F': 2663, 'B': 1285} 586
+1262 states 30145 phases {'A': 359, 'F': 3082, 'B': 889} 611
+1264 states 36820 phases {'A': 684, 'F': 3428, 'B': 707} 636
+1266 states 39035 phases {'A': 937, 'F': 3671, 'B': 824} 664
+1268 states 41689 phases {'A': 1029, 'F': 4034, 'B': 940} 691
+1270 states 42167 phases {'A': 965, 'F': 3784, 'B': 912} 719
+1272 states 45989 phases {'A': 880, 'F': 3707, 'B': 699} 747
+1274 states 52157 phases {'A': 810, 'F': 4125, 'B': 884} 776
+1276 states 60740 phases {'A': 834, 'F': 5518, 'B': 1345} 809
+1278 states 69540 phases {'A': 889, 'F': 7030, 'B': 2047} 847

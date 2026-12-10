@@ -1,0 +1,27 @@
+his_cup_loose her_hook_light 3 False {'nearest_mm': 276.78, 'deepest_mm': 0.0, 'area_1mm_cm2': 0.0, 'never_sandwiched': True, 'sandwiches': [], 'index_never_over': True, 'index_on_back_cm2': 0.0} 60
+his_cup_loose her_hook_light 2 False {'nearest_mm': 276.53, 'deepest_mm': 0.0, 'area_1mm_cm2': 0.0, 'never_sandwiched': True, 'sandwiches': [], 'index_never_over': True, 'index_on_back_cm2': 0.0} 120
+his_cup_loose her_hook 3 False {'nearest_mm': 284.4, 'deepest_mm': 0.0, 'area_1mm_cm2': 0.0, 'never_sandwiched': True, 'sandwiches': [], 'index_never_over': True, 'index_on_back_cm2': 0.0} 180
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/endrel28.py"
+	User time (seconds): 348.63
+	System time (seconds): 4.22
+	Percent of CPU this job got: 151%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:53.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1935776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4288367
+	Voluntary context switches: 139
+	Involuntary context switches: 1531
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

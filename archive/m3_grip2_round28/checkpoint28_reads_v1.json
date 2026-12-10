@@ -1,0 +1,363 @@
+{
+ "start": {
+  "him_injury": [],
+  "him_natural": {
+   "pronation": 0.1,
+   "ulnar deviation": 0.6
+  },
+  "him_angles": {
+   "shoulder_elevation": 84.5,
+   "shoulder_plane": 113.9,
+   "shoulder_axial": -53.5,
+   "elbow_flexion": 44.5,
+   "pronation": 64.1,
+   "wrist_flexion": -52.1,
+   "wrist_deviation": -25.6
+  },
+  "her_injury": [],
+  "her_natural": {
+   "elevation": 8.7,
+   "wrist flexion": 20.2
+  },
+  "her_angles": {
+   "shoulder_elevation": 152.7,
+   "shoulder_plane": 4.0,
+   "shoulder_axial": 34.0,
+   "elbow_flexion": 87.7,
+   "pronation": -8.6,
+   "wrist_flexion": 60.2,
+   "wrist_deviation": -18.1
+  },
+  "his_static": {
+   "ok": true,
+   "margin": 4.4,
+   "binding": "ulnar deviation"
+  },
+  "her_static": {
+   "ok": true,
+   "margin": 5.0,
+   "binding": "elbow hyperextension",
+   "elbow_out_cm": 29.6
+  },
+  "contact": {
+   "touching": true,
+   "nearest_mm": -1.58,
+   "deepest_mm": 1.6,
+   "area_1mm_cm2": 1.31,
+   "never_sandwiched": true,
+   "sandwiches": [],
+   "index_never_over": true,
+   "his_index_on_her_back_cm2": 0.0,
+   "by_part_cm2": {
+    "Middle2": 1.3
+   },
+   "fingers_through": [
+    "hers through his: Middle1 between Index and Middle",
+    "hers through his: Middle2 between Index and Middle"
+   ]
+  }
+ },
+ "mid": {
+  "him_injury": [],
+  "him_natural": {
+   "pronation": 8.9
+  },
+  "him_angles": {
+   "shoulder_elevation": 66.9,
+   "shoulder_plane": 110.6,
+   "shoulder_axial": -36.3,
+   "elbow_flexion": 113.2,
+   "pronation": 72.9,
+   "wrist_flexion": -64.4,
+   "wrist_deviation": -19.7
+  },
+  "her_injury": [],
+  "her_natural": {
+   "wrist flexion": 9.4
+  },
+  "her_angles": {
+   "shoulder_elevation": 142.0,
+   "shoulder_plane": -44.4,
+   "shoulder_axial": 27.5,
+   "elbow_flexion": 82.0,
+   "pronation": -12.3,
+   "wrist_flexion": 49.4,
+   "wrist_deviation": 19.2
+  },
+  "his_static": {
+   "ok": true,
+   "margin": 5.6,
+   "binding": "wrist extension"
+  },
+  "her_static": {
+   "ok": false,
+   "margin": 0.8,
+   "binding": "radial deviation",
+   "elbow_out_cm": 29.4
+  },
+  "contact": {
+   "touching": true,
+   "nearest_mm": -3.59,
+   "deepest_mm": 3.59,
+   "area_1mm_cm2": 5.89,
+   "never_sandwiched": false,
+   "sandwiches": [
+    "his Index3 and Middle3 across her Pinky2 (1 point pairs)"
+   ],
+   "index_never_over": false,
+   "his_index_on_her_back_cm2": 0.42,
+   "by_part_cm2": {
+    "Palm": 0.78,
+    "Pinky3": 0.83,
+    "Ring2": 1.93,
+    "Thumb3": 2.36
+   },
+   "fingers_through": []
+  }
+ },
+ "endA": {
+  "him_injury": [],
+  "him_natural": {
+   "wrist flexion": 34.0
+  },
+  "him_angles": {
+   "shoulder_elevation": 114.4,
+   "shoulder_plane": 45.6,
+   "shoulder_axial": 44.9,
+   "elbow_flexion": 30.6,
+   "pronation": 52.9,
+   "wrist_flexion": 74.0,
+   "wrist_deviation": -20.1
+  },
+  "her_injury": [
+   "internal rotation 111 past 70",
+   "radial deviation 35 past 20"
+  ],
+  "her_natural": {
+   "internal rotation": 54.9,
+   "wrist flexion": 25.4,
+   "radial deviation": 15.4
+  },
+  "her_angles": {
+   "shoulder_elevation": 111.4,
+   "shoulder_plane": 57.8,
+   "shoulder_axial": 110.9,
+   "elbow_flexion": 0.0,
+   "pronation": 0.0,
+   "wrist_flexion": 65.4,
+   "wrist_deviation": 35.4
+  },
+  "his_static": {
+   "ok": true,
+   "margin": 5.6,
+   "binding": "high elevation with internal rotation"
+  },
+  "her_static": {
+   "ok": false,
+   "margin": -40.9,
+   "binding": "internal rotation",
+   "elbow_out_cm": 30.9
+  },
+  "contact": {
+   "touching": true,
+   "nearest_mm": -4.61,
+   "deepest_mm": 5.14,
+   "area_1mm_cm2": 12.84,
+   "never_sandwiched": false,
+   "sandwiches": [
+    "his Middle2 and Ring3 across her Middle2 (16767 point pairs)",
+    "his Middle2 and Ring2 across her Middle2 (14974 point pairs)",
+    "his Middle2 and Pinky3 across her Middle2 (9880 point pairs)",
+    "his Middle2 and Pinky3 across her Ring3 (4433 point pairs)",
+    "his Pinky3 and Ring2 across her Ring3 (3244 point pairs)",
+    "his Middle1 and Ring3 across her Middle3 (3089 point pairs)"
+   ],
+   "index_never_over": true,
+   "his_index_on_her_back_cm2": 0.06,
+   "by_part_cm2": {
+    "Index1": 1.7,
+    "Index2": 1.89,
+    "Middle2": 3.05,
+    "Middle3": 2.0,
+    "Palm": 0.07,
+    "Ring2": 1.91,
+    "Ring3": 2.13,
+    "Thumb3": 0.08
+   },
+   "fingers_through": [
+    "hers through his: Index2 between Index and Middle",
+    "hers through his: Middle2 between Middle and Ring",
+    "hers through his: Ring3 between Ring and Pinky",
+    "his through hers: Middle2 between Index and Middle",
+    "his through hers: Ring2 between Middle and Ring"
+   ]
+  },
+  "seat": {
+   "her_in_his_mm": 4.06,
+   "his_in_hers_mm": 4.13,
+   "nearest_mm": -4.13,
+   "cost": 0.72,
+   "anchor_cm": 1.57
+  }
+ },
+ "endB": {
+  "him_injury": [],
+  "him_natural": {
+   "pronation": 0.8,
+   "wrist flexion": 1.4
+  },
+  "him_angles": {
+   "shoulder_elevation": 99.0,
+   "shoulder_plane": 18.7,
+   "shoulder_axial": 31.4,
+   "elbow_flexion": 20.7,
+   "pronation": 64.8,
+   "wrist_flexion": 41.4,
+   "wrist_deviation": -18.3
+  },
+  "her_injury": [
+   "internal rotation 110 past 70"
+  ],
+  "her_natural": {
+   "internal rotation": 54.1,
+   "wrist flexion": 30.4
+  },
+  "her_angles": {
+   "shoulder_elevation": 95.3,
+   "shoulder_plane": 53.4,
+   "shoulder_axial": 110.1,
+   "elbow_flexion": 0.0,
+   "pronation": 0.0,
+   "wrist_flexion": 70.4,
+   "wrist_deviation": 6.9
+  },
+  "his_static": {
+   "ok": true,
+   "margin": 11.7,
+   "binding": "ulnar deviation"
+  },
+  "her_static": {
+   "ok": false,
+   "margin": -40.1,
+   "binding": "internal rotation",
+   "elbow_out_cm": 46.8
+  },
+  "contact": {
+   "touching": true,
+   "nearest_mm": -4.61,
+   "deepest_mm": 5.14,
+   "area_1mm_cm2": 12.86,
+   "never_sandwiched": false,
+   "sandwiches": [
+    "his Middle2 and Ring3 across her Middle2 (16767 point pairs)",
+    "his Middle2 and Ring2 across her Middle2 (14974 point pairs)",
+    "his Middle2 and Pinky3 across her Middle2 (9880 point pairs)",
+    "his Middle2 and Pinky3 across her Ring3 (4433 point pairs)",
+    "his Pinky3 and Ring2 across her Ring3 (3244 point pairs)",
+    "his Middle1 and Ring3 across her Middle3 (3089 point pairs)"
+   ],
+   "index_never_over": true,
+   "his_index_on_her_back_cm2": 0.06,
+   "by_part_cm2": {
+    "Index1": 1.72,
+    "Index2": 1.89,
+    "Middle2": 3.05,
+    "Middle3": 2.0,
+    "Palm": 0.07,
+    "Ring2": 1.91,
+    "Ring3": 2.13,
+    "Thumb3": 0.08
+   },
+   "fingers_through": [
+    "hers through his: Index2 between Index and Middle",
+    "hers through his: Middle2 between Middle and Ring",
+    "hers through his: Ring3 between Ring and Pinky",
+    "his through hers: Middle2 between Index and Middle",
+    "his through hers: Ring2 between Middle and Ring"
+   ]
+  },
+  "seat": {
+   "her_in_his_mm": 4.06,
+   "his_in_hers_mm": 4.13,
+   "nearest_mm": -4.13,
+   "cost": 0.72,
+   "anchor_cm": 1.57
+  }
+ },
+ "endC": {
+  "him_injury": [],
+  "him_natural": {
+   "pronation": 11.2,
+   "wrist flexion": 8.6,
+   "ulnar deviation": 1.5
+  },
+  "him_angles": {
+   "shoulder_elevation": 103.1,
+   "shoulder_plane": 77.9,
+   "shoulder_axial": -12.9,
+   "elbow_flexion": 26.3,
+   "pronation": 75.2,
+   "wrist_flexion": 48.6,
+   "wrist_deviation": -26.5
+  },
+  "her_injury": [
+   "ulnar deviation 32 past 30"
+  ],
+  "her_natural": {
+   "supination": 15.7,
+   "ulnar deviation": 6.5
+  },
+  "her_angles": {
+   "shoulder_elevation": 71.9,
+   "shoulder_plane": 61.7,
+   "shoulder_axial": -64.3,
+   "elbow_flexion": 59.3,
+   "pronation": -79.7,
+   "wrist_flexion": 32.5,
+   "wrist_deviation": -31.5
+  },
+  "his_static": {
+   "ok": true,
+   "margin": 3.5,
+   "binding": "ulnar deviation"
+  },
+  "her_static": {
+   "ok": false,
+   "margin": -1.5,
+   "binding": "ulnar deviation",
+   "elbow_out_cm": 28.9
+  },
+  "contact": {
+   "touching": true,
+   "nearest_mm": -2.5,
+   "deepest_mm": 2.5,
+   "area_1mm_cm2": 6.55,
+   "never_sandwiched": false,
+   "sandwiches": [
+    "his Middle2 and Ring3 across her Index3 (17921 point pairs)",
+    "his Middle2 and Ring2 across her Index3 (15629 point pairs)",
+    "his Palm and Ring3 across her Index2 (2434 point pairs)",
+    "his Middle2 and Palm across her Middle3 (366 point pairs)",
+    "his Middle3 and Ring2 across her Index3 (358 point pairs)",
+    "his Index1 and Middle1 across her Middle3 (350 point pairs)"
+   ],
+   "index_never_over": false,
+   "his_index_on_her_back_cm2": 0.28,
+   "by_part_cm2": {
+    "Index3": 1.91,
+    "Middle2": 0.35,
+    "Middle3": 2.34,
+    "Palm": 0.58,
+    "Thumb3": 1.37
+   },
+   "fingers_through": []
+  },
+  "seat": {
+   "her_in_his_mm": 2.2,
+   "his_in_hers_mm": 2.2,
+   "nearest_mm": -2.2,
+   "cost": 0.01,
+   "anchor_cm": 1.62
+  }
+ }
+}

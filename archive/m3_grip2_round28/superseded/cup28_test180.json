@@ -1,0 +1,591 @@
+{
+ "ths": [
+  -180.0
+ ],
+ "clear_mm": 3.5,
+ "spec_x": {
+  "his_cup_open": {
+   "Index": [
+    15,
+    20,
+    10
+   ],
+   "Middle": [
+    25,
+    30,
+    20
+   ],
+   "Ring": [
+    25,
+    30,
+    20
+   ],
+   "Pinky": [
+    15,
+    20,
+    10
+   ],
+   "Thumb": [
+    0,
+    8,
+    8
+   ],
+   "thumb1_x": 30
+  },
+  "her_curl_light": {
+   "Index": [
+    10,
+    15,
+    10
+   ],
+   "Middle": [
+    10,
+    15,
+    10
+   ],
+   "Ring": [
+    10,
+    15,
+    10
+   ],
+   "Pinky": [
+    10,
+    15,
+    10
+   ],
+   "Thumb": [
+    0,
+    10,
+    10
+   ],
+   "thumb1_x": 0
+  }
+ },
+ "rows": [
+  {
+   "th": -180.0,
+   "candidates": 465,
+   "reads": [
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_flat",
+     "tilt": 10,
+     "lift_cm": 2.7,
+     "slide_cm": -4.0,
+     "across_cm": 0.5,
+     "clear_mm": 11.63,
+     "depth_mm": 2.29,
+     "tip_pts": 14,
+     "all_pts": 14,
+     "ok": false,
+     "read": {
+      "nearest_mm": -4.25,
+      "deepest_mm": 4.29,
+      "area_1mm_cm2": 6.31,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Pinky3 and Ring2 across her Ring3 (16829 point pairs)",
+       "his Middle2 and Ring2 across her Middle3 (9316 point pairs)",
+       "his Pinky2 and Ring2 across her Ring3 (3537 point pairs)",
+       "his Middle1 and Ring2 across her Middle3 (3510 point pairs)",
+       "his Middle2 and Pinky3 across her Middle3 (2505 point pairs)",
+       "his Middle2 and Pinky3 across her Ring3 (1949 point pairs)"
+      ],
+      "index_never_over": false,
+      "index_on_back_cm2": 0.35,
+      "way_out_mm": 14.1,
+      "by_part_cm2": {
+       "Index3": 1.25,
+       "Middle3": 2.31,
+       "Ring3": 2.75
+      },
+      "his_by_part_cm2": {
+       "Index1": 0.77,
+       "Index2": 0.37,
+       "Middle1": 0.28,
+       "Middle2": 1.78,
+       "Pinky3": 1.28,
+       "Ring2": 1.33
+      },
+      "by_part_tips_cm2": 6.31
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_hook_light",
+     "tilt": -10,
+     "lift_cm": 2.4,
+     "slide_cm": -2.0,
+     "across_cm": -1.0,
+     "clear_mm": 10.82,
+     "depth_mm": 2.57,
+     "tip_pts": 14,
+     "all_pts": 15,
+     "ok": false,
+     "read": {
+      "nearest_mm": -4.12,
+      "deepest_mm": 4.12,
+      "area_1mm_cm2": 4.11,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Index1 and Middle1 across her Middle3 (13239 point pairs)",
+       "his Index1 and Middle2 across her Middle3 (8747 point pairs)",
+       "his Middle1 and Ring1 across her Ring3 (2990 point pairs)",
+       "his Index2 and Middle1 across her Middle3 (625 point pairs)",
+       "his Middle1 and Ring2 across her Ring3 (329 point pairs)",
+       "his Index2 and Middle2 across her Middle3 (152 point pairs)"
+      ],
+      "index_never_over": false,
+      "index_on_back_cm2": 0.68,
+      "way_out_mm": 15.1,
+      "by_part_cm2": {
+       "Middle2": 0.16,
+       "Middle3": 2.43,
+       "Ring3": 1.52
+      },
+      "his_by_part_cm2": {
+       "Index1": 1.31,
+       "Middle1": 1.08,
+       "Middle2": 0.43,
+       "Ring1": 0.78
+      },
+      "by_part_tips_cm2": 3.95
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_flat",
+     "tilt": 0,
+     "lift_cm": 1.2,
+     "slide_cm": -4.0,
+     "across_cm": 0.5,
+     "clear_mm": 10.31,
+     "depth_mm": 2.07,
+     "tip_pts": 12,
+     "all_pts": 12,
+     "ok": false,
+     "read": {
+      "nearest_mm": -3.37,
+      "deepest_mm": 3.46,
+      "area_1mm_cm2": 5.47,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Pinky3 and Ring2 across her Ring3 (18285 point pairs)",
+       "his Middle2 and Ring2 across her Middle3 (11171 point pairs)",
+       "his Middle2 and Pinky3 across her Ring3 (3615 point pairs)",
+       "his Middle2 and Pinky3 across her Middle3 (3422 point pairs)",
+       "his Pinky3 and Ring3 across her Ring3 (1696 point pairs)",
+       "his Pinky2 and Ring2 across her Ring3 (849 point pairs)"
+      ],
+      "index_never_over": false,
+      "index_on_back_cm2": 0.25,
+      "way_out_mm": 14.1,
+      "by_part_cm2": {
+       "Index3": 0.8,
+       "Middle3": 1.96,
+       "Ring3": 2.71
+      },
+      "his_by_part_cm2": {
+       "Index1": 0.2,
+       "Index2": 0.6,
+       "Middle2": 1.87,
+       "Pinky3": 1.26,
+       "Ring2": 1.35
+      },
+      "by_part_tips_cm2": 5.47
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_flat",
+     "tilt": 0,
+     "lift_cm": 0.9,
+     "slide_cm": -4.0,
+     "across_cm": 0.5,
+     "clear_mm": 7.76,
+     "depth_mm": 2.47,
+     "tip_pts": 12,
+     "all_pts": 12,
+     "ok": false,
+     "read": {
+      "nearest_mm": -4.16,
+      "deepest_mm": 4.23,
+      "area_1mm_cm2": 6.98,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Pinky3 and Ring2 across her Ring3 (16248 point pairs)",
+       "his Middle2 and Ring2 across her Middle3 (8937 point pairs)",
+       "his Pinky2 and Ring2 across her Ring3 (5577 point pairs)",
+       "his Middle2 and Pinky3 across her Ring3 (2621 point pairs)",
+       "his Middle1 and Ring2 across her Middle3 (2605 point pairs)",
+       "his Middle2 and Pinky3 across her Middle3 (2357 point pairs)"
+      ],
+      "index_never_over": false,
+      "index_on_back_cm2": 0.43,
+      "way_out_mm": 14.1,
+      "by_part_cm2": {
+       "Index3": 1.75,
+       "Middle3": 2.32,
+       "Ring3": 2.91
+      },
+      "his_by_part_cm2": {
+       "Index1": 0.91,
+       "Index2": 0.58,
+       "Middle1": 0.21,
+       "Middle2": 1.94,
+       "Pinky2": 0.16,
+       "Pinky3": 1.19,
+       "Ring2": 1.45
+      },
+      "by_part_tips_cm2": 6.98
+     }
+    },
+    {
+     "spec_l": "his_cup_loose",
+     "spec_f": "her_curl_light",
+     "tilt": -10,
+     "lift_cm": 1.8,
+     "slide_cm": -4.0,
+     "across_cm": -1.0,
+     "clear_mm": 9.36,
+     "depth_mm": 1.48,
+     "tip_pts": 11,
+     "all_pts": 11,
+     "ok": false,
+     "read": {
+      "nearest_mm": -3.05,
+      "deepest_mm": 3.05,
+      "area_1mm_cm2": 2.58,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Middle2 and Ring2 across her Ring3 (13 point pairs)"
+      ],
+      "index_never_over": true,
+      "index_on_back_cm2": 0.0,
+      "way_out_mm": 9.8,
+      "by_part_cm2": {
+       "Middle3": 1.7,
+       "Ring3": 0.87
+      },
+      "his_by_part_cm2": {
+       "Middle1": 1.05,
+       "Middle2": 0.66,
+       "Ring1": 0.14,
+       "Ring2": 0.74
+      },
+      "by_part_tips_cm2": 2.57
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_flat",
+     "tilt": 0,
+     "lift_cm": 1.5,
+     "slide_cm": -4.0,
+     "across_cm": 0.5,
+     "clear_mm": 12.97,
+     "depth_mm": 1.56,
+     "tip_pts": 11,
+     "all_pts": 11,
+     "ok": false,
+     "read": {
+      "nearest_mm": -3.02,
+      "deepest_mm": 3.05,
+      "area_1mm_cm2": 4.36,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Pinky3 and Ring2 across her Ring3 (14281 point pairs)",
+       "his Middle2 and Ring2 across her Middle3 (9757 point pairs)",
+       "his Pinky3 and Ring3 across her Ring3 (6764 point pairs)",
+       "his Middle2 and Pinky3 across her Middle3 (3437 point pairs)",
+       "his Middle2 and Pinky3 across her Ring3 (2071 point pairs)",
+       "his Middle2 and Ring3 across her Middle3 (770 point pairs)"
+      ],
+      "index_never_over": true,
+      "index_on_back_cm2": 0.12,
+      "way_out_mm": 14.1,
+      "by_part_cm2": {
+       "Index3": 0.18,
+       "Middle3": 1.67,
+       "Ring3": 2.51
+      },
+      "his_by_part_cm2": {
+       "Index2": 0.2,
+       "Middle2": 1.65,
+       "Pinky3": 1.17,
+       "Ring2": 1.04,
+       "Ring3": 0.23
+      },
+      "by_part_tips_cm2": 4.36
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_flat",
+     "tilt": 10,
+     "lift_cm": 3.0,
+     "slide_cm": -4.0,
+     "across_cm": 0.5,
+     "clear_mm": 14.43,
+     "depth_mm": 1.88,
+     "tip_pts": 10,
+     "all_pts": 10,
+     "ok": false,
+     "read": {
+      "nearest_mm": -3.53,
+      "deepest_mm": 3.57,
+      "area_1mm_cm2": 4.88,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Pinky3 and Ring2 across her Ring3 (16690 point pairs)",
+       "his Middle2 and Ring2 across her Middle3 (11241 point pairs)",
+       "his Middle2 and Pinky3 across her Middle3 (3405 point pairs)",
+       "his Pinky3 and Ring3 across her Ring3 (2677 point pairs)",
+       "his Middle2 and Pinky3 across her Ring3 (2460 point pairs)",
+       "his Middle1 and Ring2 across her Middle3 (809 point pairs)"
+      ],
+      "index_never_over": true,
+      "index_on_back_cm2": 0.2,
+      "way_out_mm": 14.1,
+      "by_part_cm2": {
+       "Index3": 0.38,
+       "Middle3": 1.94,
+       "Ring3": 2.56
+      },
+      "his_by_part_cm2": {
+       "Index1": 0.13,
+       "Index2": 0.28,
+       "Middle2": 1.81,
+       "Pinky3": 1.23,
+       "Ring2": 1.17
+      },
+      "by_part_tips_cm2": 4.88
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_hook_light",
+     "tilt": -10,
+     "lift_cm": 3.0,
+     "slide_cm": -1.5,
+     "across_cm": -1.0,
+     "clear_mm": 18.4,
+     "depth_mm": 2.7,
+     "tip_pts": 10,
+     "all_pts": 10,
+     "ok": false,
+     "read": {
+      "nearest_mm": -2.78,
+      "deepest_mm": 2.8,
+      "area_1mm_cm2": 3.39,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Index2 and Middle2 across her Middle3 (13373 point pairs)",
+       "his Index1 and Middle2 across her Middle3 (11258 point pairs)",
+       "his Middle1 and Ring2 across her Ring3 (2945 point pairs)",
+       "his Index2 and Middle3 across her Middle3 (2127 point pairs)",
+       "his Index1 and Middle3 across her Middle3 (1988 point pairs)",
+       "his Index2 and Middle1 across her Middle3 (1605 point pairs)"
+      ],
+      "index_never_over": false,
+      "index_on_back_cm2": 0.4,
+      "way_out_mm": 15.1,
+      "by_part_cm2": {
+       "Middle2": 0.62,
+       "Middle3": 2.13,
+       "Ring3": 0.64
+      },
+      "his_by_part_cm2": {
+       "Index1": 0.37,
+       "Index2": 0.46,
+       "Middle1": 0.36,
+       "Middle2": 1.81,
+       "Ring2": 0.35
+      },
+      "by_part_tips_cm2": 2.77
+     }
+    },
+    {
+     "spec_l": "his_cup_loose",
+     "spec_f": "her_flat",
+     "tilt": 0,
+     "lift_cm": 2.4,
+     "slide_cm": -5.0,
+     "across_cm": 0.0,
+     "clear_mm": 19.79,
+     "depth_mm": 1.96,
+     "tip_pts": 9,
+     "all_pts": 9,
+     "ok": false,
+     "read": {
+      "nearest_mm": -3.35,
+      "deepest_mm": 3.35,
+      "area_1mm_cm2": 2.42,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Pinky3 and Ring3 across her Ring3 (5429 point pairs)",
+       "his Pinky3 and Ring2 across her Ring3 (81 point pairs)",
+       "his Middle2 and Pinky3 across her Ring3 (16 point pairs)"
+      ],
+      "index_never_over": true,
+      "index_on_back_cm2": 0.0,
+      "way_out_mm": 8.9,
+      "by_part_cm2": {
+       "Middle3": 1.24,
+       "Ring3": 1.18
+      },
+      "his_by_part_cm2": {
+       "Middle2": 1.12,
+       "Ring3": 1.03
+      },
+      "by_part_tips_cm2": 2.42
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_hook_light",
+     "tilt": -10,
+     "lift_cm": 1.8,
+     "slide_cm": -1.0,
+     "across_cm": -1.0,
+     "clear_mm": 6.42,
+     "depth_mm": 2.65,
+     "tip_pts": 9,
+     "all_pts": 14,
+     "ok": false,
+     "read": {
+      "nearest_mm": -5.42,
+      "deepest_mm": 5.47,
+      "area_1mm_cm2": 10.34,
+      "never_sandwiched": false,
+      "sandwiches": [
+       "his Middle1 and Ring2 across her Ring3 (23219 point pairs)",
+       "his Middle1 and Ring1 across her Ring3 (13486 point pairs)",
+       "his Index1 and Middle2 across her Middle3 (11785 point pairs)",
+       "his Index2 and Middle2 across her Middle3 (9591 point pairs)",
+       "his Index1 and Middle1 across her Middle3 (7617 point pairs)",
+       "his Middle2 and Ring2 across her Ring3 (7457 point pairs)"
+      ],
+      "index_never_over": false,
+      "index_on_back_cm2": 1.17,
+      "way_out_mm": 15.1,
+      "by_part_cm2": {
+       "Index2": 0.06,
+       "Index3": 0.09,
+       "Middle2": 2.93,
+       "Middle3": 2.33,
+       "Pinky3": 0.16,
+       "Ring2": 0.55,
+       "Ring3": 4.21
+      },
+      "his_by_part_cm2": {
+       "Index1": 0.99,
+       "Index2": 0.49,
+       "Middle1": 2.2,
+       "Middle2": 3.5,
+       "Middle3": 0.13,
+       "Ring1": 1.1,
+       "Ring2": 1.79
+      },
+      "by_part_tips_cm2": 6.79
+     }
+    },
+    {
+     "spec_l": "his_cup_open",
+     "spec_f": "her_flat",
+     "tilt": 0,
+     "lift_cm": 2.1,
+     "slide_cm": -5.5,
+     "across_cm": 1.0,
+     "clear_mm": 15.26,
+     "depth_mm": 1.02,
+     "tip_pts": 8,
+     "all_pts": 8,
+     "ok": true,
+     "read": {
+      "nearest_mm": -1.8,
+      "deepest_mm": 1.8,
+      "area_1mm_cm2": 1.42,
+      "never_sandwiched": true,
+      "sandwiches": [],
+      "index_never_over": true,
+      "index_on_back_cm2": 0.0,
+      "way_out_mm": 14.1,
+      "by_part_cm2": {
+       "Middle3": 0.93,
+       "Ring3": 0.5
+      },
+      "his_by_part_cm2": {
+       "Pinky3": 0.49,
+       "Ring2": 0.38,
+       "Ring3": 0.43
+      },
+      "by_part_tips_cm2": 1.43
+     }
+    }
+   ],
+   "chosen": {
+    "spec_l": "his_cup_open",
+    "spec_f": "her_flat",
+    "tilt": 0,
+    "lift_cm": 2.1,
+    "slide_cm": -5.5,
+    "across_cm": 1.0,
+    "clear_mm": 15.26,
+    "depth_mm": 1.02,
+    "tip_pts": 8,
+    "all_pts": 8,
+    "ok": true,
+    "read": {
+     "nearest_mm": -1.8,
+     "deepest_mm": 1.8,
+     "area_1mm_cm2": 1.42,
+     "never_sandwiched": true,
+     "sandwiches": [],
+     "index_never_over": true,
+     "index_on_back_cm2": 0.0,
+     "way_out_mm": 14.1,
+     "by_part_cm2": {
+      "Middle3": 0.93,
+      "Ring3": 0.5
+     },
+     "his_by_part_cm2": {
+      "Pinky3": 0.49,
+      "Ring2": 0.38,
+      "Ring3": 0.43
+     },
+     "by_part_tips_cm2": 1.43
+    }
+   },
+   "R_rel": [
+    [
+     0.3136070367596161,
+     -0.14317436223940408,
+     -0.9386968245883187
+    ],
+    [
+     0.13238266148168282,
+     0.9855052062562456,
+     -0.10608637698055731
+    ],
+    [
+     0.9402794570944741,
+     -0.09099774963796985,
+     0.3280151705743902
+    ]
+   ],
+   "W_rel": [
+    0.06280468326502826,
+    -0.04336770092608454,
+    0.03735604502631958
+   ],
+   "d": [
+    -0.14819268066444183,
+    0.9871891329812054,
+    0.05913159156747989
+   ],
+   "seconds": 399.434538602829
+  }
+ ],
+ "seconds": 399.86069440841675
+}

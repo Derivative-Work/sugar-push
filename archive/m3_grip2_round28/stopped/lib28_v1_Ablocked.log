@@ -1,0 +1,82 @@
+A 0 -45.7 -45.7 True {}
+A 1 -45.5 -52.7 False {'deepest_mm': 7.08, 'area_1mm_cm2': 7.91, 'never_sandwiched': True, 'sandwiches': []}
+A 2 -45.4 -55.8 False {'deepest_mm': 8.66, 'area_1mm_cm2': 10.68, 'never_sandwiched': False, 'sandwiches': ['his Index2 and Middle3 across her Middle1 (4820 point pairs)', 'his Middle1 and Ring2 across her Ring3 (3398 point pairs)', 'his Middle2 and Ring2 across her Ring3 (3027 point pairs)', 'his Index2 and Middle2 across her Ring2 (2295 point pairs)', 'his Middle2 and Ring1 across her Ring3 (2240 point pairs)', 'his Middle1 and Ring1 across her Ring3 (1539 point pairs)']}
+A 3 -45.3 -56.0 False {'deepest_mm': 5.92, 'area_1mm_cm2': 16.85, 'never_sandwiched': False, 'sandwiches': ['his Index3 and Middle3 across her Palm (5528 point pairs)', 'his Index3 and Middle3 across her Middle1 (431 point pairs)', 'his Index2 and Palm across her Middle3 (48 point pairs)', 'his Index2 and Middle3 across her Middle1 (13 point pairs)', 'his Index1 and Index2 across her Middle3 (6 point pairs)']}
+A 4 -45.2 -54.0 False {'deepest_mm': 8.59, 'area_1mm_cm2': 6.7, 'never_sandwiched': False, 'sandwiches': ['his Index3 and Middle3 across her Palm (318 point pairs)']}
+A 5 -45.1 -50.2 True {'deepest_mm': 2.83, 'area_1mm_cm2': 2.23, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -45 -45.0 True {'deepest_mm': 2.3, 'area_1mm_cm2': 4.37, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -50 -50.0 True {'deepest_mm': 2.1, 'area_1mm_cm2': 5.84, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -55 -55.0 True {'deepest_mm': 2.06, 'area_1mm_cm2': 5.96, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -60 -60.0 True {'deepest_mm': 2.61, 'area_1mm_cm2': 7.08, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -65 -65.0 True {'deepest_mm': 2.49, 'area_1mm_cm2': 2.65, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -70 -70.6 True {'deepest_mm': 2.56, 'area_1mm_cm2': 3.5, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -75 -75.6 True {'deepest_mm': 2.39, 'area_1mm_cm2': 4.67, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -80 -80.6 True {'deepest_mm': 2.61, 'area_1mm_cm2': 7.26, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -85 -85.6 True {'deepest_mm': 2.6, 'area_1mm_cm2': 6.16, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -90 -90.6 True {'deepest_mm': 2.45, 'area_1mm_cm2': 3.04, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -95 -95.6 True {'deepest_mm': 3.0, 'area_1mm_cm2': 2.1, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -100 -100.6 True {'deepest_mm': 2.77, 'area_1mm_cm2': 2.19, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -105 -105.6 True {'deepest_mm': 2.36, 'area_1mm_cm2': 2.8, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -110 -110.6 True {'deepest_mm': 1.52, 'area_1mm_cm2': 1.55, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -115 -115.6 True {'deepest_mm': 2.01, 'area_1mm_cm2': 3.23, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -120 -120.6 True {'deepest_mm': 2.68, 'area_1mm_cm2': 5.07, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -125 -125.6 True {'deepest_mm': 2.13, 'area_1mm_cm2': 3.04, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -130 -130.6 True {'deepest_mm': 2.31, 'area_1mm_cm2': 2.76, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -135 -135.6 True {'deepest_mm': 1.61, 'area_1mm_cm2': 2.36, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -140 -140.0 True {'deepest_mm': 2.2, 'area_1mm_cm2': 1.79, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -145 -145.6 True {'deepest_mm': 1.2, 'area_1mm_cm2': 1.69, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -150 -150.6 False {'deepest_mm': 0.78, 'area_1mm_cm2': 2.45, 'never_sandwiched': False, 'sandwiches': ['his Index3 and Middle3 across her Middle3 (492 point pairs)']}
+F 0 -155 -155.6 True {'deepest_mm': 2.95, 'area_1mm_cm2': 2.86, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -160 -160.6 True {'deepest_mm': 2.53, 'area_1mm_cm2': 2.72, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -165 -165.6 True {'deepest_mm': 2.2, 'area_1mm_cm2': 3.16, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -170 -170.6 True {'deepest_mm': 1.28, 'area_1mm_cm2': 2.39, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -175 -174.4 False {'deepest_mm': 2.61, 'area_1mm_cm2': 4.02, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -180 179.4 True {'deepest_mm': 0.0, 'area_1mm_cm2': 0.23, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -185 174.4 False {'deepest_mm': 1.38, 'area_1mm_cm2': 4.4, 'never_sandwiched': True, 'sandwiches': []}
+F 0 -190 169.4 False {'deepest_mm': 2.86, 'area_1mm_cm2': 14.26, 'never_sandwiched': False, 'sandwiches': ['his Middle2 and Ring2 across her Middle2 (32725 point pairs)', 'his Index2 and Middle2 across her Index2 (22493 point pairs)', 'his Middle2 and Ring3 across her Middle3 (19790 point pairs)', 'his Index2 and Middle1 across her Index2 (17186 point pairs)', 'his Index1 and Middle2 across her Index2 (12150 point pairs)', 'his Middle2 and Ring3 across her Middle2 (11941 point pairs)']}
+F 0 -195 165.0 False {'deepest_mm': 1.63, 'area_1mm_cm2': 3.32, 'never_sandwiched': False, 'sandwiches': ['his Middle2 and Ring3 across her Middle3 (14299 point pairs)', 'his Index2 and Middle2 across her Index3 (2573 point pairs)', 'his Index3 and Middle2 across her Index3 (969 point pairs)', 'his Middle3 and Ring3 across her Middle3 (770 point pairs)', 'his Middle2 and Ring2 across her Middle3 (372 point pairs)', 'his Index2 and Middle2 across her Index2 (100 point pairs)']}
+F 0 -200 160.6 False {'deepest_mm': 2.09, 'area_1mm_cm2': 5.08, 'never_sandwiched': False, 'sandwiches': ['his Index3 and Middle2 across her Index3 (1 point pairs)']}
+F 0 -205 155.6 False {'deepest_mm': 1.88, 'area_1mm_cm2': 3.69, 'never_sandwiched': False, 'sandwiches': ['his Index3 and Middle2 across her Index3 (4 point pairs)']}
+F 0 -210 150.6 False {'deepest_mm': 1.29, 'area_1mm_cm2': 3.17, 'never_sandwiched': False, 'sandwiches': ['his Middle2 and Ring3 across her Middle3 (2754 point pairs)', 'his Middle3 and Ring3 across her Middle3 (420 point pairs)']}
+B 1 -120 -121.6 True {'deepest_mm': 2.73, 'area_1mm_cm2': 3.59, 'never_sandwiched': True, 'sandwiches': []}
+B 2 -120 -122.7 False {'deepest_mm': 2.49, 'area_1mm_cm2': 2.62, 'never_sandwiched': True, 'sandwiches': []}
+B 3 -120 -123.7 False {'deepest_mm': 1.28, 'area_1mm_cm2': 1.24, 'never_sandwiched': False, 'sandwiches': ['his Middle2 and Ring2 across her Pinky3 (1888 point pairs)', 'his Middle2 and Ring3 across her Pinky3 (363 point pairs)']}
+B 4 -120 -124.7 False {'deepest_mm': 1.32, 'area_1mm_cm2': 1.31, 'never_sandwiched': False, 'sandwiches': ['his Middle2 and Ring2 across her Pinky3 (874 point pairs)']}
+B 5 -120 -125.7 False {'deepest_mm': 1.05, 'area_1mm_cm2': 0.56, 'never_sandwiched': True, 'sandwiches': []}
+B 6 -120 -126.7 True {'deepest_mm': 1.4, 'area_1mm_cm2': 1.71, 'never_sandwiched': True, 'sandwiches': []}
+B 1 -135 -136.3 True {'deepest_mm': 2.45, 'area_1mm_cm2': 2.24, 'never_sandwiched': True, 'sandwiches': []}
+B 2 -135 -137.1 True {'deepest_mm': 1.55, 'area_1mm_cm2': 1.79, 'never_sandwiched': True, 'sandwiches': []}
+B 3 -135 -137.8 False {'deepest_mm': 2.72, 'area_1mm_cm2': 2.68, 'never_sandwiched': False, 'sandwiches': ['his Index2 and Middle2 across her Ring3 (2439 point pairs)', 'his Middle2 and Ring2 across her Pinky3 (1423 point pairs)']}
+B 4 -135 -138.6 True {'deepest_mm': 2.86, 'area_1mm_cm2': 1.73, 'never_sandwiched': True, 'sandwiches': []}
+B 5 -135 -139.4 True {'deepest_mm': 2.42, 'area_1mm_cm2': 1.39, 'never_sandwiched': True, 'sandwiches': []}
+B 6 -135 -140.2 True {'deepest_mm': 1.71, 'area_1mm_cm2': 1.26, 'never_sandwiched': True, 'sandwiches': []}
+B 1 -180 -179.6 True {'deepest_mm': 1.33, 'area_1mm_cm2': 1.12, 'never_sandwiched': True, 'sandwiches': []}
+B 2 -180 -178.5 False {'deepest_mm': 3.06, 'area_1mm_cm2': 2.25, 'never_sandwiched': True, 'sandwiches': []}
+B 3 -180 -177.4 False {'deepest_mm': 3.74, 'area_1mm_cm2': 1.44, 'never_sandwiched': True, 'sandwiches': []}
+B 4 -180 -176.3 True {'deepest_mm': 2.94, 'area_1mm_cm2': 1.37, 'never_sandwiched': True, 'sandwiches': []}
+B 5 -180 -175.2 True {'deepest_mm': 2.78, 'area_1mm_cm2': 1.36, 'never_sandwiched': True, 'sandwiches': []}
+B 6 -180 -174.1 True {'deepest_mm': 2.39, 'area_1mm_cm2': 1.63, 'never_sandwiched': True, 'sandwiches': []}
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/lib28.json 58 entries
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/lib28.py workers=8"
+	User time (seconds): 1341.38
+	System time (seconds): 2.67
+	Percent of CPU this job got: 1918%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:10.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 347336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 954367
+	Voluntary context switches: 6961
+	Involuntary context switches: 143596
+	Swaps: 0
+	File system inputs: 2640
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

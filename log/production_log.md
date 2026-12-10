@@ -38877,3 +38877,525 @@ Running it again replaces mid27_D27.json; use another `out=` to keep this one.
   at 1224-1280) don't show in any still. I'll look for them in the next clips.
 - **For his arm in round 28:** the rig's elbow rows only steer her elbow, so his left elbow will need a lead-side hook. His hand per
   frame can go through his_rot, as the exit turn does. That waits for the hold agent's keys.
+
+## 186. 2026-12-10 — M3/M5: the hold's round 28: the tuck's pivot with his arm solved too (checkpoint, b, c, c4, c5); no variant passes both arms, so no D28 and nothing to the rig; the checkpoint led to human interventions 78 and the c4 stop to 79; his forearm's winding found and held; the joined hands can rise only about 5-10 cm on these bodies (built by a subagent, reviewed by the agent; human interventions 75-79; decisions 203-207)
+
+### Round 28: the tuck ends in the inverted cup, his arm solved too (human interventions 75-77, decisions 203-205)
+
+The work was done offline in `scratch/m3_dance/grip2/m28/` (new). Nothing went into the rig, `blender/` or `scratch/m3_dance/r42/`, which
+were only read. Nothing was committed. At most 6 workers, `ulimit -v` 12 GB per job.
+
+#### Checkpoint (before the long solve)
+
+**The reading.** These are the human's words as the hold agent took them, all in his hand's frame:
+- f is wrist to middle knuckle; n is out of his palm; x is little to index knuckle.
+- **Start, 2.75.** The cup: his hand as the rig played it at 1232 (QH8d: palm forward, fingers up), his fingers in a loose cup.
+  Her fingers hook over his fingertips into the curl. Her metacarpals point at his palm, tipped down 30 degrees and turned 30 degrees.
+- **Mid.** Fingers to fingers. Her straight fingers lie flat across his straight fingers. Her hand turns about the normal n_p of his
+  index and middle fingers' proximal phalanges, through their palmar skin p (the pivot). The point of her hand on p is her own proximal
+  phalanges' palmar skin.
+- **End, 7.15.** His hand is prescribed against the level line between their chests: fingers out to his left, palm toward him (away
+  from her), thumb down (his index side down). His hand turns 180 degrees from the cup, about the axis up-and-out-to-his-left in his
+  frontal plane. A 180-degree pivot about n_p then puts her hand palm on his palm side, her fingers the way his point, her fingertips
+  under his curled fingers from the heel of his hand ("the other end").
+- **Why her arm suffers.** In the world her hand ends out to her right, palm toward her own body, thumb down. Her body has turned 360
+  degrees, but her hand has turned 180 about the up-and-right diagonal.
+
+**New tools** (all in m28):
+- body28: QH8a6's bodies from the QH8d bake, frames 1200-1360. Forward kinematics on the bake's own bones, an arm re-posed by elbow,
+  wrist and hand bone, and the rig's finger flexion (dance_body.flex_matrix). The whole figure is skinned by linear blending as the bake
+  skins it. A re-posed arm with the bake's own elbow, wrist and hand reproduces her bake (her hand carries no twist). His bake has 51
+  degrees of twist at the wrist; the re-pose puts it in the forearm.
+- hold28: hand kits in the hand-bone frame, the finger specs and the pivot points.
+- arm28: his left arm under a shoulder model like hers:
+  - S1 is joints.py mirrored, checked against arm_frame("Left") to 0.05 degrees, with his hyperextension limit of 0;
+  - S2 the cone and S3 the axial range;
+  - his head clear (shoulder27's distances), and her body clear by 6 cm (her right hand and forearm left out);
+  - no S4, no K4.
+- place28: seats one hand on the other in the hand frame (a grid, then contact.py's rules read).
+- phase28: one phase on the bodies, with both elbows solved round their circles and joints.py plus contact (hand and forearm skin).
+- view28: the rig's herback and hisside sheet-camera directions at 0.8 m, shotcam's side075, and above.
+- Scans: end28, near28, gap28, theta28, frames28.
+- Poses: start28, mid28, endrel28.
+- The sheet: checkpoint28.
+
+**A bug found and fixed.** Hand skins in the hand frame first left the wrist's forearm-weighted skin at its world place. Kit._at_origin
+now expresses the whole base pose in the hand frame. The seats made before the fix are archived (archive/m3_grip2_round28/stopped/).
+
+**Findings** (renders/m5/grip2/round28/checkpoint28.png; the reads are in m28/checkpoint28_reads.json):
+
+His arm reaches the prescribed inverted hand injury-free:
+- 6151 wrists of the 2 cm lattice (end28_1320.json), with best margins up to 20 degrees.
+- The end drawn at 7.15 has a margin of 1.2 (wrist flexion 78.8). Past the natural tier there: wrist flexion 38.8, pronation 10.1.
+
+Her arm can't follow it at 7.15:
+- **The prescribed end, static, per frame** (frames28b.json; the seated hands, both elbows round their circles):
+  - reachable at 2.95-3.95 and 4.95-5.75, while the couple is close (shoulders 0.47-0.82 m);
+  - not at 2.75;
+  - not at 4.15-4.75 (her S2 cone, arm behind, internal rotation);
+  - not from 5.95 to 7.15 (shoulders 0.97-1.08 m; her shoulder's internal rotation, best margin -31 degrees).
+- **With his hand prescribed at 7.15, no pivot angle works** (theta28_1320.json). Her best is -24 at a pivot of -150 (radial
+  deviation), -32 at 180 (internal rotation) and -139 at 0.
+- **How much closer she would have to be** (gap28_1320.json): a 180-degree end at 7.15 becomes reachable with her whole body 20 cm
+  nearer (shoulders 0.88 m), but only at 3 wrists. A 150-degree end needs 30 cm.
+- **The nearest feasible end at 7.15** (near28_1320.json and near28_1320_b.json: his hand turned off the prescription by every rotation
+  vector out to 90 degrees on a 15-degree lattice, her pivot from -150 to 210):
+  - nothing within 90 degrees for a pivot of 90 or more either way;
+  - the nearest needs her pivot at 30 or less: his palm 67 degrees off away-from-her, fingers 66 off out-to-his-side, thumb 40 off down;
+  - with no pivot: 75, 75 and 0.
+  - It binds on her arm (internal rotation, radial and ulnar deviation). His arm never binds.
+
+The end's contact fails the human's rules wherever her fingers sit in his curl from the heel side (endrel28.json):
+- 8 seats tried: 2 curls of his, 2 hooks of hers, and her point on her middle or distal phalanges;
+- every one is sandwiched by sandwich.py (his index and middle proximal phalanges and his palm or curled fingers across her fingertips)
+  and 4.8-8.7 mm deep;
+- the closest is drawn (his loose cup, her light hook, 4.77 mm, his index over 0.82 cm2).
+
+The start and the mid pass:
+- **Start.** Both arms injury-free. Hers is raised (elevation 152.7, natural tier past by 8.7) with wrist flexion 60.2. Touching, 1.6 mm
+  deep, never sandwiched, his index never over. Contact.py's web test does flag her middle finger between his index and middle.
+- **Mid at 4.95.**
+  - Her hand turned -90, her fingers across his toward his index side; +90 fails her supination by 27 degrees.
+  - Both arms injury-free, at 29 of his wrists. His hand is 37 cm from the rig's played wrist, beside his head, so herback and hisside
+    see the back of his head.
+  - The hold: 2.73 mm deep, never sandwiched, his index over 0.14 cm2.
+
+**Feasibility read (c).** No injury-free path reaches the prescribed end at 7.15 on QH8a6's bodies:
+- The couple is 0.97-1.08 m apart at the shoulders from 5.95, and the inverted cup can't be held at that distance.
+- The pivot and his hand's turn could complete while the couple is close (static at 4.95-5.75). The rates are not checked.
+- In this reading, "her fingers in his cup from the other end" reads as sandwiched.
+
+Asked of the coordinator, by SendMessage, before the long solve.
+
+#### The long solve, b (human interventions 78, decisions 206)
+
+**The end as a soft target.**
+- His cup faces inwards: its opening (her fingers reversed) points level toward the middle between the chests.
+- Her thumb is up, and her fingers are back in his cup at its other end.
+- How far his hand turns over and how far her hand pivots fall out.
+- The motions, the sandwich rule (the cup loose) and the hard lines stand. Not this round: the hand-off and the exit.
+
+**The tools** (all in m28):
+- tab28: both arms' static rules for every hand orientation (a 4000-rotation lattice) and anchor offset, frame by frame.
+- lib28: the hold's relative poses. A eases the cup to fingers to fingers, F is the pivot every 5 degrees, B eases to the cup at its other end. Each pose is seated and read by contact.py.
+- dp28: the coarse Viterbi over frames, orientations and library poses.
+- ref28: the exact refinement at every frame. It uses a factored Viterbi over her turn, the library position u and all anchors, with soft rate limits and soft margins that are reported.
+- elb28: both elbows with K1-K4 hard; a soft run shows where a blocked arm breaks.
+- fin28: the per-frame record (joints.py, both shoulder models, contact on hand plus forearm skin).
+- guard28: the between-frames guard.
+- still28: the end still and key sheets. tl28: the arm-against-body timeline beside QH8d. notes28: per-frame notes and the turn split. exp28: D28's exports.
+- elbref28: elbow reference paths.
+
+**b's path** (ref28_b, from dp28b with her elbow held out in a band about her chest, -40 to +15 degrees of the start's azimuth):
+- The pivot runs -46 → -174 (128 degrees about the normal of his index and middle proximal phalanges).
+- The fingers-to-fingers contact begins about count 3.1 (1239-1240). The cup has re-formed by 6.4 (1305).
+- Her chest turns -388 (counterclockwise from above positive). That splits into her arm -116, the pivot +54 in the world, and his hand -326.
+- His hand stays fingers up and spins about the vertical. Down his arm: chest -24, shoulder +79, elbow and forearm -254, wrist -127.
+
+**b's end at 7.15**, in his chest frame (forward, up, right):
+
+| Direction | Vector | Reading |
+|---|---|---|
+| His palm | [1.0, -0.07, -0.04] | toward her, 7.6 off |
+| His fingers | [0.05, 0.93, -0.35] | 68.5 up |
+| His thumb side | [0.07, 0.35, 0.93] | |
+| The cup's opening | [0.12, -0.96, 0.24] | 75.5 down; level, 14.7 off the middle |
+| The cup's mouth | [0.57, -0.78, 0.25] | 54 down |
+| Her thumb side | [0.06, 0.25, 0.97] | 14 above level |
+
+- Both arms are injury-free at the end. Each is past the natural tier on external rotation, 7.0 for him and 7.5 for her.
+- The contact passes at the end: 2.39 mm deep, never sandwiched, his index never over.
+
+**The human's end isn't reachable at the played hand position.**
+- Her thumb up with the cup opening level to the middle needs about 90 degrees of wrist extension from both. The best margins are her -10 and his -12, with the hands 1.256 m between the partners and the shoulders 1.12 m apart.
+- It is reachable only with the hands carried about 25 cm out to his left and 8 cm up, with the fingers 30 up.
+- Every statically feasible end at the played hands has the fingers up: thumb·up at most 0.27, opening·inward at most 0.28.
+
+**b fails hard lines.**
+- **His elbow** flips at 1271-1272 (humerus 49.5 degrees a frame, elbow 26.8 cm). joints.py reads injury there: supination 103 and radial deviation 28; then pronation 85 and radial deviation 25.
+- **Contact:**
+  - his index is over and 5.18 mm deep at 1234-1235, a seated half-step;
+  - his index is over and 3.26 mm deep at 1270-1272;
+  - only just touching (0.0 mm) at 1273-1289.
+- **Her arm** breaks only K2, 15 against 12 at 1262.
+- **The guard** flags 75 of 88 steps (worst mid-step 16.2 mm, side flips at 1232-1242 and 1265-1268).
+- The fixes tried for his elbow didn't help:
+  - an elbow reference held through 1258-1276 (ref28_b2) blocked;
+  - a table held to that reference (tab28c, dp28c) blocked at 1288;
+  - his hand's turn cost raised to 0.05 and 0.15 (dp28b_wrh*) still left his hand spinning about -330.
+
+**Shown.**
+- The renders: renders/m5/grip2/round28/end28_b.png, keys28_b_1.png, keys28_b_2.png and tl28_b.png.
+- The data: m28/notes28_b.json/.csv and m28/guard28_b.json.
+- D28 was exported from b, then withdrawn at the coordinator's word.
+  - Its files are in archive/m3_grip2_round28/d28_from_b/: the chain palm_hs28, the _turn rows, exitexport23 and hiselbow28, and elbow_paths21b.json with D28 merged.
+  - elbow_paths21b.json was restored from the copy taken before the merge.
+
+#### The pivot's sense: no flip
+
+c's brief from the coordinator had his palm coming over to face down under the raised hands, so the pivot's axis would lie along her turn's.
+- The hold agent's check said that the library's pivot (θ decreasing) turns her hand counterclockwise from above when his palm faces down, against her clockwise turn. With his palm up it turns her hand with her turn.
+- The coordinator challenged this from decisions 200 (counterclockwise as she sees it).
+- A convention-free check (world axis-angles) confirmed the geometry:
+  - from θ -45 to -120 the turn is 76 degrees about an axis with axis·pn = -0.98;
+  - at the entry that is clockwise as she sees it (axis·toward her eyes -0.99);
+  - with pn straight down it is counterclockwise from above (axis·up +0.98);
+  - her chest's turn over 1252-1276 is about -z, in four spans of 94, 91, 68 and 53 degrees.
+
+The hold agent first reported this as a flip against the human's sense. **That was wrong, and so was the challenge.**
+- Human interventions 74 put QH8c3's clockwise turn (seen from behind her hand, about 120 degrees over counts 5.1-6.4) to the human, explicitly against 72's counterclockwise. The human answered "The direction seems correct".
+- Decisions 202 then withdrew decisions 200's counterclockwise.
+- The challenge read decisions 200 without 202. The hold agent's report read human interventions 72 as standing.
+- Measured on the bake, QH8c3 turns θ -187 → -298 over counts 5.45-7.25, palm to palm. That is round 28's library sense.
+- There was no sign flip. The library's sense and b's are right.
+
+**QH8d (D27), which the human has seen, is mixed.**
+- It is counterclockwise at the entry (θ -179 → -125 by 4.25).
+- Then comes a swivel stretch with the palms parting.
+- Then it is counterclockwise again at 5.15-6.95 (θ -203 → -104) with the palms edge-on. That is against decisions 202, and the human wasn't told. The coordinator will name it when c is shown.
+
+**The checkpoint's "inverted end out of her reach" doesn't depend on the direction.**
+- It was static at 7.15: theta28 tried every pivot angle and near28 every angle from -150 to 210, with both elbows round their circles.
+- joints.py reads the pose alone, and θ ±180 is one pose.
+
+#### The long solve, c (the coordinator's re-solve after b)
+
+**c's terms.**
+- **The joined hands** are free up to 30 cm off the played path (the coordinator's call).
+  - tab28d tabulates offsets on a 10 cm grid within ±30 cm, with her elbow band about the played start's azimuth (55.2).
+  - The offset is costed per (|offset|/15 cm)^2 and held within 30 cm.
+  - Its change is held within 1.5 cm a frame, eased (wdv, dvmax). The anchor's speed limit is 4.5 cm a frame.
+- **The pivot's axis** is held near the vertical while her chest turns fast (1252-1276, counts 3.75-4.95, at half her peak of 17 degrees a frame or more).
+  - The cost is 50 per (angle/30)^2, on the palm-up pole (the library's sense) and on either pole beside it.
+  - wpw costs the pivot's step times the sine of its axis's angle from the vertical, so the pivot turns where its axis is upright.
+- **The arms' yaw.**
+  - His hand's yaw about the vertical, against his chest's, is costed per (degrees a frame)^2 (wyh).
+  - Her arm's yaw (her chest's less her hand's) is costed too (warm). The static tables can't see an arm winding: a path with her hand fixed in the world and her arm "taking" -391 passed every frame's static rules.
+- **K4 is on his arm too** (elb28 k4=both).
+- **The start is free:** the cup at the push (start28's seat, θ -45.7) on any orientation and offset. It is costed against the rig's incoming pose at 1232 (QH8d): both humeri per (degrees/10)^2, both forearms a quarter per (degrees/12)^2, and his hand's turn off the played per (degrees/15)^2.
+- **The lead-in** (leadin28) runs from the rig's incoming pose at 1225 (2.4) into c's first frame.
+  - His hand turns and moves by w of c's offset at 1232; her hand slerps from the played palm to palm into the cup; the specs ease with a lag.
+  - Each step is seated and read. elb28's pin0 holds the first elbows at the bake's.
+
+**The incoming pose isn't a cup.**
+- QH8d at 1232 has her hand 125 degrees off the cup seat on his hand, her wrist 7 cm from his (the cup has 22 cm).
+- The cup with his hand as played puts her elbow overhead (b: elevation 155 against the incoming 72.6).
+- The best compromise on the lattice is her humerus 25 degrees off and his 38, with the forearms 70 and 11 off. That is at least 4 frames at K1.
+- The coordinator ruled: the cup at the push stays, and the difference goes into a lead-in from 1225, about 7 frames.
+
+**The runs.**
+Shares are her chest's -388 split three ways. "Fast-part axis" is the pivot axis's angle from the vertical over 1252-1276.
+
+| Run | Her arm | Pivot (world) | His hand | Fast-part axis | Outcome |
+|---|---|---|---|---|---|
+| c (palm up, warm 0.5) | -132 | -15 | -241 | 11-44 | his arm blocked: flip at 1276-1277 (humerus 47, twist 108 a frame), K4 18.5 at 1245-1252; her arm blocked at 1234-1238 |
+| c3 (palm up, his yaw 2, warm 0.5, wpw 0.5) | -168 | -20 | -200 | — | see below |
+| cu0 (palm up, warm 0) | -429 | — | peaks -73 at 1264, +7 at the end | — | his arm nearly passes (static at 1240, K4 rate steps at 1237-1238 and 1281); her arm fails at 1275-1279 (S2 reach cone across, external rotation, twist 35 a frame) and 1233-1239 |
+| either pole | -294 | (never pivots) | -42 | — | picks palm down; θ holds -45 to -54; his arm fails only at 1235-1252 (ulnar deviation, K1 13-15); her arm at 7 frames |
+
+- **c3** is where his arm runs out.
+  - From 1252 to 1276 his forearm turns from pronation 55 to supination 79 (limit 80): 134 degrees.
+  - His shoulder goes to external rotation -88.5, his wrist extended about 60, and his hand's yaw reaches -89 against his chest.
+  - Down his arm that is shoulder +11.5, elbow and forearm -96, wrist -4.
+  - At 1277 joints.py reads injury (supination 103, radial deviation 48). At 1278 the elbow flips: humerus 43 and twist 116 degrees a frame, elbow 24 cm.
+- **The pivot's yaw is small in every palm-up run.**
+  - The cup-to-fingers ease at the push (A) adds +40 to +80 of counterclockwise relative yaw. His palm is partly down there after the free start.
+  - The 135-degree pivot gives only -82 to -92, its axis 32-57 off the vertical at 1252-1262.
+- **Her arm can take far more than assumed.** With her hand carried over her head, her arm circles it (a halo) with little twist.
+
+**Stopped, at the coordinator's rule**: his arm can't take about 140 degrees of hand yaw within the hard lines; palm up, it takes about 90 by 4.95. The numbers went to the coordinator by SendMessage, with a proposed next pass:
+- her arm costed lightly;
+- his hand's yaw against his chest capped at about 75;
+- the A ease with his palm forward;
+- the start's pull toward the incoming pose only as far as the lead-in absorbs.
+
+Waiting on the coordinator.
+
+#### The long solve, c4 (the coordinator's five levers, an hour's box)
+
+The coordinator answered the stop with five levers to try side by side, about an hour of wall clock:
+1. her arm costed lightly, still under her K1-K4, and his hand's yaw against his chest capped hard at about 75;
+2. the cup-to-flat ease (A) done with his palm forward, so it doesn't eat the pivot;
+3. the start drifting toward the incoming pose only as far as the lead-in absorbs;
+4. his shoulder's yaw checked: forced or only uncosted;
+5. the pivot run where its axis is upright, about 1264-1290, with her arm taking the early part.
+
+Not negotiable: the pivot's ~135 of travel and fingers to fingers through it (decisions 204-205), the bodies and feet as danced, every hard line.
+
+**The new terms** (dp28 and ref28):
+- ycap: his hand's yaw against his chest, held within ycap of the rig's incoming hand at 1232, hard. It's measured as the twist about the world's up of his hand against the incoming hand, less his chest's turn.
+- wra: the cup-to-flat ease's relative yaw (her hand's against his), per (degrees a frame)^2.
+- pivax: pivot steps only where the axis is within pivax of the up, hard.
+- axlim: his palm never further down than axlim from the up, hard.
+
+The coarse solve takes about 15 seconds a run, so it was gridded. Each refinement takes about 7 minutes on 3 workers, two at a time.
+
+**What each lever did.**
+
+- **The cap (lever 1) isn't a usable static.**
+  - His palm tilts about 90 degrees from forward at the push to up for the pivot, so the twist about the up wraps. c3 reads -161 at 1276 by the twist, where the per-frame sum reads -89.
+  - Capped at 60-90 with the pivot window at 30-35 (v9-v12), the pivot never runs: θ stays at -45.
+  - Capped at 90-120 without the window (v13, v15), the pivot reaches only -135 and her arm takes -380.
+  - The cap was dropped. His yaw rate against his chest is costed (wyh) instead, and his yaw is reported as the per-frame sum.
+- **The ease with his palm forward (lever 2) is backwards.**
+  - With his palm forward the ease adds about +70 of counterclockwise relative yaw: v24, +73 over 1234-1238.
+  - With his palm down (135-150 from the up) it adds about 0: v16, w1, w2.
+  - So the ease avoids eating the pivot only with his palm down, and the upright pivot then needs his palm to roll about 135 degrees to face up.
+- **The start (lever 3).** ws 10, 20 and 30 leave the start where it was: his hand 13 off the incoming, the humeri 25 and 38 off, the forearms 70 and 11 off. Every run fails early (1233-1252) on one arm or both.
+- **His shoulder (lever 4) is forced.**
+  - Along c3's fast part, only 1-5 of 72 swivels pass his static rules at each frame from 1252 to 1276.
+  - Their humerus yaw (twist about the up against his chest, from 1252) spans 6-8 degrees a frame, and all of it is against the turn: +13 to +23 by 1272.
+  - The elbow solve already takes the best of them. Where the hand is sets the shoulder's share, not a missing cost.
+- **The pivot where its axis is upright (lever 5).**
+  - Window 30: the pivot reaches only -135, and his hand turns +58.
+  - Window 40-45 (v16, v17, v19): the best ledger of the round. Her arm takes -143 to -176, the pivot -101 to -117 in the world, his hand -111 to -128 (-87 to -104 against his chest).
+    - But it needs his palm down (axis 149) at 1248-1256, rolling to palm up by 1270.
+    - Holding his palm above 110, 120 or 130 from the up blocks the solve at 1250, 1256 and 1260. At 140 the pivot gets only 50 degrees (v20-v23).
+    - Refined (c4a), the roll breaks his K4: the lead rate is 4-6 a frame over 1253-1269, and his elbow flips at 1272-1273.
+  - Window 50-60 (v24, v25, w3, w5, w7): the pivot runs early, -46 → -90 to -120 at 1240-1248 (axis 45-75), and the rest at 1260-1284.
+    - w7 gives her arm -221, the pivot -83, his hand -84.
+    - Refined, as c4b and c4c, his hand first yaws +30 against the turn at 1252-1256, then -134 in all.
+
+**His elbow flips at 1277 in every palm-up run that pivots through there:** c, c3, c4b and c4c; c4a at 1272-1273.
+- In those runs θ runs from about -143 to -171 over 1276-1280, with his palm up.
+- In every one of them the exact refinement finds no passing state for his arm at 1276-1278: margins -99 to -107, no swivel passes. That holds whatever his hand's total: in c4c his hand had yawed only about -22 in the world by 1272.
+- The coarse table, which has only the even frames, shows margins of 1.6-2.8 at 1274-1278 along w3: a narrow corridor that 1277 falls out of.
+- cu0 holds θ at -133..-136 from 1272 to 1288 with the axis 33-66, and his arm passes there.
+
+**The ledger is bimodal.** The coarse solve either puts her turn in her arm (about -390, his hand about 0, the pivot to -135 only) or in his hand (-180 to -240). Light costs on her arm (warm 0.02-0.1) don't find a middle: m1-m3, cu1, cu2.
+
+**The two closest:**
+
+| | c4c (w7, the pivot from 60 off the up, ease without relative yaw, his yaw rate x2) | cu0 (palm up, her arm uncosted) |
+|---|---|---|
+| Split of her -388 | her arm -184, pivot -71, his hand -134 (his chest -24; -110 against it) | her arm -429, pivot +34, his hand +7 (+30 against his chest; peak -51 at 1269) |
+| Pivot | θ -56 → -180 | θ -47 → -140 (93 of travel; no end cup: thumb·up -0.48) |
+| Axis, 1252-1276 | 2-52 from the up | 30-58 |
+| His arm | 9 frames over: K4 lead rate 4.5 at 1240-1244, static at 1238 and 1241; the flip at 1277-1279 (joints -26.4 radial deviation at 1277; K1 43.3, K2 110.5, K3 23.6 cm at 1278) | 4 frames over: K4 lead rate 3.5-3.7 at 1237-1238, joints -0.6 (ulnar deviation) at 1240, K3 5.3 cm at 1281 |
+| Her arm | 11 frames over: 1233-1236 (K1 32.5, K2 98.7, K3 17 cm at 1236); 1251-1257 (joints -6.3, high elevation with internal rotation, at 1251; K4 lead rate 20.5 at 1253) | 21 frames over: 1233-1240 (K4 total 17.2 at 1237); 1257-1259 (K3 world 10.2); 1275-1285 (joints -32.4 external rotation at 1277; K2 92.3, K4 rate 19.6 at 1284) |
+
+**Nothing passes both arms.** The numbers and a key sheet for each went to the coordinator, for the human.
+
+**Why his elbow flips at 1277: his forearm's winding, which no table sees.**
+- 1277 isn't a static bottleneck. tab28d_odd tabulates 1275, 1277 and 1279. At 1277, with his palm within 30 of the up, both arms pass statically at 28-44 lattice orientations for each pivot angle from -145 to -180. That's as many as at 1276 and 1278.
+- What breaks is continuity. In c4c his forearm reaches supination 79 at 1276, against a limit of 80, while the hand keeps turning.
+  - At 1277 his forearm needs supination 104, an injury.
+  - At 1278 the only passing elbow is on the pronated branch, pronation 96. That is the flip: humerus 43 and twist 110 degrees a frame.
+- The tables hold each arm's static rules per hand pose. They can't see how far a forearm has wound, as they couldn't see her arm's yaw before warm.
+- The fix would be his pronation (and her own) in the table per state, with its change a frame costed or held, and the same in the refinement. That means re-tabulating (about 35 minutes on 6 workers) and another cycle. It wasn't started within the box.
+
+**A reader slip.** At 1276 in c4c, fin28's seat moved the hands 5 mm, and her elbow read landed on the far side of its circle: elbow 1 cm out against 23 cm on either side, ulnar deviation 110, an injury read. elb28 passes that frame with margin 5. It's an artefact of the reader, not of the path. fin28 should hold the elbow nearest the solved one when the seat moves the wrist.
+
+**Shown to the coordinator:**
+- the key sheets, renders/m5/grip2/round28/keys28_c4c_1.png and _2.png, and keys28_cu0_1.png and _2.png;
+- the notes, m28/notes28_c4c.json/.csv and notes28_cu0.json/.csv.
+
+**Both variants' ends at 7.15**, in his chest frame (forward, up, right):
+
+| | His palm | His fingers | His thumb side | The cup's opening | Her thumb·up |
+|---|---|---|---|---|---|
+| c4c | [0.97, -0.08, -0.22] (toward her) | [0.05, 0.99, -0.14] (up) | [0.23, 0.13, 0.97] | [0.06, -0.99, 0.11], 84 down | 0.11 |
+| cu0 | [0.98, 0.08, 0.21] | [-0.06, 0.99, -0.11] | [-0.21, 0.09, 0.97] | 56 down | -0.55 |
+
+- c4c reaches B1/6, so the cup at its other end is barely begun.
+- **His hand's yaw down his arm:**
+  - c4c: chest -23.8, shoulder +30.3, elbow and forearm -122.0, wrist -18.0, sum -133.5;
+  - cu0: chest -23.8, shoulder +38.5, elbow and forearm -14.1, wrist +6.0, sum +6.6.
+
+#### The long solve, c5: the forearms' winding, the higher hands and her hand turning more (human interventions 79, decisions 207)
+
+**The coordinator's brief after c4.** Put the forearm-winding fix in now; whatever the human answers, the next solve has to see winding.
+- Each arm's pronation goes in the table per state, and its change a frame is costed or held in dp28 and ref28, for both arms.
+- fin28 keeps the elbow nearest the solved one when the seat moves the wrist.
+- Then one cycle on c4c's settings and on cu0's.
+
+**The human's answer, human interventions 79 and decisions 207.** The human picked "Hands go higher" and "Her hand turns more in his", not "her arm circles more" or "his arm at its edge".
+- The joined hands may go up to about 45 cm above the played path through her turn (about 1250-1290), eased in and out. Across and forward/back stay within 30 cm.
+- The pivot's seats run past the cup's other end, to about -270, and her hand's freer swivel round his fingers comes in as states.
+- Her arm's share isn't pushed up. His arm doesn't buy its pass past the natural tier; past-natural is only reported.
+
+**The winding in the tables.**
+- tabpr28.py adds each arm's pronation (joints.py's, + pronated) at every table state's own elbow, the table's stored swivel. It writes tab28d_pr/, 45 frames at about 5 s a frame.
+- Where the elbow is straighter than 20 degrees, it's NaN. joints.py carries the forearm's rotation there rather than reading it.
+- tab28 now stores the same natively. A rebuilt frame (tab28_prcheck, 1276) matches the supplement exactly: largest difference 0.0, with the same margins and swivels.
+
+**The winding in the solves.**
+- dp28 and ref28: `pr`, `wpr` (per (degrees a frame)^2 of each forearm's change) and `prmax` (degrees a frame, hard) apply to both arms.
+  - dp28 takes each state's pronation at its own offset.
+  - ref28 takes each (turn, u) candidate's pronation at its cheapest anchor; the anchor moves a few cm, the forearm with the hand's turn.
+- Both exclude straight elbows when the winding is on. The first runs let a winding reset through a straight frame: her forearm went from -64 at 1276 to +76 at 1284 across one. Those runs are in stopped/ as dp28d_p*_straightloophole.
+- elb28 costs the change between swivels (`wpr`) and reports each frame's pronation and its step.
+- **The played rates (QH8d, 1200-1320):**
+  - his forearm peaks at 14.7 degrees a frame (99th percentile 13.7);
+  - hers peaks at 21.0 (99th percentile 19.7).
+  - Her played pronation reaches 127, past joints.py's 80.
+
+**fin28's elbow.** It now takes, on the seated wrist's circle, the elbow nearest the solved one (half-degree steps) and records how far that is from the solved elbow. The swivel's zero turns with the circle's axis, and most quickly overhead, so the same swivel angle on a wrist moved 5 mm can land on the far side. That was c4c's slip at 1276.
+
+**What the winding does to the hold as it was** (the coarse solve, the old library):
+
+| Run | Winding held | End | Split of her -388 (her arm, pivot in the world, his hand) |
+|---|---|---|---|
+| p1 (c4c's settings) | 15 a frame | θ -85 | -267, -29, -92 |
+| p2 (cu0's settings) | 15 a frame | θ -105 | -212, +48, -224 |
+| p1b | 20 a frame | θ -90 | -256, -33, -99 |
+| p1e, p2e (end forced: end-angle weight 2000, no-cup penalty 20000) | 15 a frame | θ -105 and -125; the no-cup penalty paid | -241, -44, -103 and -212, +77, -253 |
+| s0 (end forced, no winding) | none | the cup at -180 | -232, -82, -74 |
+| s1 (end forced, straight elbows excluded) | none | the cup at -180 | -213, -80, -95 |
+| s2 (end forced) | 40 a frame | the cup at -180 | -333, -102, +47 |
+
+- In p1, p1b, p2 and p2e both forearms sit at -40 to -75 pronation, close to full supination, from 1264 onward.
+- Holding the winding at the played rates stops the full pivot.
+- The old default end terms (end-angle weight 5, no-cup penalty 200) were small against the paths' costs, so a solve could also stop short by choice. The forced runs separate the two.
+
+**The higher hands' table.**
+- tab28h covers 1250-1290 every 2 frames, at offsets 35 and 45 cm above the played path, within ±20 cm across and forward/back. It has 50 offsets and stores pronation natively.
+- dp28's `tabhi` appends these offsets to each frame's table (absent, so failing, outside those frames).
+- Both solves take a per-frame region (`zwin`, `zcap`, `hcap`):
+  - through her turn, horizontal within 30 cm and up to 45 cm above;
+  - outside it, within 30 cm every way as before.
+- Height is costed per (up/30 cm)^2 (`dscz`); the rest is costed per (offset/15 cm)^2 as before.
+- With the winding held at 15 or 40 a frame, the coarse solve didn't take the higher hands: its hands stayed 10-30 cm below (h1, h1p25, h1p40).
+
+**Her hand turning more.**
+- **Fingers to fingers past the cup's other end** (flat28x, -215 to -270, with flat28's own -185 to -210):
+  - passing: -220, -230, -260, -265 and -270;
+  - failing:
+    - -185 to -210 (flat28: his index over her back);
+    - -215 and -225 (sandwiched; also -235 at 3.3 mm deep);
+    - -240 to -255 (sandwiched).
+  - The pivot chain steps at most 30 degrees a coarse step, so -180 can't reach -220 through fingers to fingers alone.
+- **The swivel round his fingers.** swv28.py re-reads round 26's 422 swivel seats (m23/seats26_sw.json) under round 28's hand rules: his hand his_flat, her fingers each at the seat's own curl, her hand bone in his hand-bone frame as stored. Any that fail are re-seated along her palm's normal ±12 mm and along and across his fingers ±6 mm.
+- **libx28.py** appends both to lib28.json, keeping every entry's index. The old library is kept as lib28_before_c5.json.
+  - The swivel states take edges to each other and to fingers-to-fingers seats, both ways, where the relative pose turns at most 30 degrees and her hand moves at most 4 cm on his.
+  - A path through them is refined along its own entries: ref28's route is the path's own entry sequence, with the pivot seats between two fingers-to-fingers entries filled in.
+- The coarse solve's end-angle term can be one-sided (`wth1`): the pivot's ~135 at least, with past the other end free.
+
+**How high the joined hands can go.**
+- **Her arm** (0.543 m) is the limit. Through her turn the played hands are already near the top of her reach. At 1252-1290 her wrist is 37-49 cm above her shoulder, using 70-94% of her reach. With her arm straight it could rise only 3-16 cm: 6 at 1260, 3 at 1276, 5 at 1284-1290.
+- **His arm** (0.571 m): his wrist is 23-30 cm above his shoulder, using 83-89% of his reach. It could rise 9-14 cm.
+- **The tables** (tab28d and tab28h, within ±20 cm across) give the hand orientations at which each arm passes its static rules:
+
+| Above the played hands | Her arm | His arm |
+|---|---|---|
+| +0 | 265-886 | 844-1013 (43-61 palm up) |
+| +10 cm | 33-666 | 575-871 |
+| +20 cm | 0 (28 at 1284) | 38-447 (0-14 palm up) |
+| +30 cm and above | none at any frame | none at any frame |
+
+- **His shoulder:** along c4c's hand path with both wrists raised 15 cm, his arm has no passing elbow from 1256 to 1284 (hiprobe in the scratchpad). His shoulder's yaw range doesn't open: it closes.
+- **What this means.** With the bodies, feet and distance as danced, the 45 cm allowance means about 5-10 cm in practice, and her arm is the limit. Real height would take a change in the bodies (her rising onto the balls of her feet, or the two closer), which decisions 207 keeps as danced. The coordinator was told at once.
+
+**The swivel seats under round 28's rules** (swv28.json, 12:41 on 5 workers).
+- 378 of round 26's 422 pass, 266 of them after re-seating.
+- The 44 that fail:
+  - 18 more than 3 mm deep;
+  - 17 sandwiched;
+  - 5 not touching;
+  - 2 with his index over;
+  - 2 deep, sandwiched and index over.
+- His hand reads as his_flat. Round 26's own hand was a looser curl, about 4, 4 and 2 degrees.
+- Their pivot angles as read run from -180 to +180. Above +45 the library counts them past the other end (th - 360, so -315 to -180).
+- **Links to fingers to fingers.** Within 30 degrees and 4 cm, the swivel links only to F -85 to -100 (5 pairs). Within 45 degrees and 6 cm it links to F -70 to -130 and to F -260 to -270 (104 pairs). That gives a way round the failing seats at -185 to -255.
+
+**The cycle on c4c's settings and on cu0's** (dp28 -> ref28 -> elb28 k4=both wpr=0.1 -> fin28 -> notes28).
+- **Both settings share:**
+  - the winding held: his forearm 15 degrees a frame and hers 21 (`prmax=15 prmaxf=21`), costed 0.1 per (degrees a frame)^2 (`wpr=0.1`), no straight elbows;
+  - the higher-hands region;
+  - the end at least the pivot's ~135 (`wth1=2000`, one-sided);
+  - the library with the seats past the other end and the swivel (S-S and S-F within 30 degrees and 4 cm).
+- **c4c's settings** cost her arm (`warm=0.15`); **cu0's** don't.
+- Each was run with the swivel (q1s, q2s) and without it (q1n, q2n: `rs=0`, no swivel edges). The coarse solve with the swivel was cheaper on both settings: 14809 against 21408, and 4760 against 6604.
+- First, with the swivel seats' angles wrapped past -180, both coarse solves claimed the far end by the label alone. dp28d_q2a ended at "-307" for a hand turned back to +53, with the pivot's world share -3. Those runs are in stopped/ as dp28d_q*_labelwrap. The swivel's angles are now as read (-180..180).
+
+**The split of her chest's -388** (notes28; about the world's up, clockwise negative):
+
+| Run | Her arm | Pivot (world) | Swivel (world) | His hand (against his chest's -24) | Pivot θ | The end |
+|---|---|---|---|---|---|---|
+| c5q1s (c4c's, swivel) | -267 | -9 | -46 | -66 (-42) | -46 -> -94 | in the swivel at 1271-1320, no cup |
+| c5q1n (c4c's) | -214 | -42 | 0 | -133 (-109) | -46 -> -105 | fingers to fingers, no cup |
+| c5q2s (cu0's, swivel) | -474 | +48 | -6 | +44 (+67) | -48 -> -174 | the cup at its other end (1317) |
+| c5q2n (cu0's) | -473 | +49 | 0 | +36 (+60) | -48 -> -174 | the cup at its other end (1316) |
+
+**Where each fails** (elb28, both arms with K4 on both; fin28's reads):
+
+| Run | His arm | Her arm | Hand rules | Injury frames |
+|---|---|---|---|---|
+| c5q1s | 9 frames over from 1261. Joints -0.8 at 1261 (ulnar deviation). K1 9.2, K2 10.2, K3 5.1 at 1264. K4 rate 5.6 at 1264 (3), total 9.1. Forearm 14.6 a frame at most. | 5 frames over: 1252, 1254-1256, 1300. Joints -1.9 at 1252 (wrist flexion). K2 16.3 at 1254 (12). K1 8.5, K3 4.7, K4 rate 3.2 at 1300. Forearm 11.9. | Fail at 1251-1258 (7 frames) | His 1261 and 1268; hers 1252, 1306 and 1308 |
+| c5q1n | 12 frames over from 1255. Joints -1.2 at 1269 (radial deviation). K1 9.1, K3 5.1 at 1261. K4 rate 6.2 at 1267, total 14.7. Forearm 16.7. | 8 frames over from 1252. Joints -1.8 at 1252 (wrist flexion). K1 10.8 at 1266. K2 21.1 at 1254. K3 5.7 at 1266. K4 rate 3.7 at 1290. Forearm 17.5. | Fail at 1235-1257 (23 frames, in the cup's ease) | His 1269; hers 1252 |
+| c5q2s | 51 frames over from 1234. Joints -17.5 at 1256 (wrist extension). K4 total 29.1 at 1282. | 47 frames over from 1233. Joints -53.6 at 1274 (external rotation). K1 15.2, K2 39.3, K3 8.0 at 1285-1286. K4 rate 29.5. Forearm 33.2. | 1233, 1234 and 1316 | 47 frames |
+| c5q2n | 35 frames over from 1233. Joints -6.7 at 1252 (wrist extension). K4 total 26.1. | 46 frames over from 1233. Joints -48.0 at 1275 (external rotation). K2 36.2 at 1276. K4 rate 26.8. | 1233, 1234 and 1314 | 26 frames |
+
+**The hands' height** (ref28, cm above the played path). The solves don't take the higher hands: every solve lowers them through her turn.
+- c4c's settings: 16 at 1232 falling to 0 by 1255, then -20 at 1277 (c5q1s) or -29 at 1283 (c5q1n), held about -10 to -20 to the end.
+- cu0's settings: -12 to -28 through her turn, rising to +26 at 1320, outside the window.
+- Lowering gives her nearly straight arm room overhead. Within the turn, the hands could only go 3-16 cm up in any case.
+
+**What c5 shows.**
+- **With the winding held at the played rates,** the cup at the other end is reached only by her arm turning more than her chest: about -474 against -388, so her hand turns back the other way in the world. Her shoulder fails badly when it does (external rotation 48-54 past its margin, K2 36-39).
+- **With her arm costed** (c4c's), the pivot stops at -94 to -105 and the end isn't the cup. The closest is c5q1s, with the swivel carrying -46 of her turn from 1271: his arm fails at 9 frames and hers at 5, the hand rules at 7.
+- **Neither of the human's two picks opens the hold:**
+  - The higher hands are past her reach.
+  - Past the other end, the seats fail from -185 to -215, so the pivot can't get there through fingers to fingers.
+  - The swivel's two families (her wrist rolled -90 and +90) aren't joined, so it can't bridge to -260 either. It takes up to about -46 of her turn in the world.
+- **His arm** binds at 1255-1269, as in c4: ulnar or radial deviation, and K4's rate at 5.6-6.2 against 3.
+- **Her arm** binds at 1252-1256: wrist flexion, and K2 at 16-21 against 12.
+- No D28.
+
+#### Slips and fixes (the long solve)
+
+- **guard28** imported fin28, which reads its arguments on import, and then picked grip2's older contact.py. It now has its own pool initializer and asserts scripts/m5's contact.py. The failed logs are in stopped/.
+- **exp28** read a blocked arm's "rows"; it now takes the soft run, as fin28 does.
+- **leadin28** hung with its pool forked after the parent had started its threads (0% CPU, killed by PID). It now spawns its pool.
+- **notes28** now keeps lead-in rows out of the split, reads blocked arms' soft rows, and adds the axis, the offset and his hand's yaw down his arm. Its humerus frame is put into world coordinates.
+- **A static loophole.** The tables can't see an arm winding, so dp28 put -391 of her turn into her arm. The arm's yaw is now costed per step.
+- **The straight-elbow loophole (c5).** Her forearm reset from -64 to +76 through a frame with her elbow straighter than 20 degrees, where joints.py carries the rotation instead of reading it. dp28 and ref28 now exclude straight states when the winding is held. The runs are in stopped/ as dp28d_p*_straightloophole.
+- **fin28 and NUMBA_NUM_THREADS (c5).** fin28 crashed with the cap at 2: handgeo sets 4 threads. The logs are in stopped/.
+- **A comment slip in ref28 (c5).** The higher-hands edit left `+ PENM * short; nr, nu, nd = c.shape` behind a comment. The first c5 refinements stopped at once on the undefined `nu` (logs in stopped/ as ref28_c5q*n_commentslip). It was fixed before any result was read.
+- **The swivel's angle label (c5).** libx28 first counted swivel seats read above +45 as past the other end (th - 360). Both coarse solves then ended "at -307" or "-296" by the label alone; the hand had turned back. The angles are now as read, and the runs are in stopped/ as dp28d_q*_labelwrap.
+- **The c4c reader slip (c4/c5).** At 1276 the seat moved her wrist 5 mm, and the same swivel angle put her elbow on the far side of its circle. fin28 now takes the elbow nearest the solved one; it moved at most 2.6 cm in c5.
+
+#### Lead agent's review
+
+- **Asked for:** after human interventions 75-77 (decisions 203-205), the tuck at 60 with his arm solved as well as hers. First came
+  a checkpoint (sent; it led to human interventions 78 and decisions 206), then the long solve. Through the day I redirected it three
+  times: after b, after c's stop, and after c4's hour, which went to the human as human interventions 79 (decisions 207).
+- **By eye:**
+  - **end28_b:** the hands finish palm to palm, fingers up. That's the mid-move state, not the human's end. **keys28_b:** both hands
+    stay fingers up through the turn under. That keeps the pivot's axis horizontal while she turns about the vertical, which is why
+    his hand had to spin.
+  - **keys28_c4c_1 (sent to the human):** from count 3.5 his palm is up overhead with her hand flat on his, fingers to fingers. It
+    reads as an underarm hold. At 5.0 the hands are back to fingers up, palm to palm.
+- **Re-checked myself:**
+  - **c4c's flip,** from fin28_c4c and notes28_c4c. His pronation runs -57.6 (1272), -70.6 (1275), -79.0 (1276), -103.5 (1277,
+    injury) and +95.7 (1278). His elbow moves 23.7 cm in the frame to 1278. Her elbow's 21 and 24 cm steps at 1276-1277 in fin28
+    are the reader slip, since fixed.
+  - **The hands' height,** on QH8dr's keypoints (arms 0.543 m hers, 0.571 m his). At 1252-1288 her wrist is 37-49 cm above her
+    shoulder at 70-94% of her reach. Keeping its horizontal offset, it can rise 4-16 cm; his can rise 9-19 cm.
+  - one.sh/sum26, mid27, handframe26 and joints weren't run: there's no D28 to check.
+- **My errors, logged here:**
+  1. **I challenged the pivot's sense from decisions 200 without reading 202,** which had withdrawn its counterclockwise after
+     human interventions 74. That cost about half an hour of the agent's time. Nothing was built on it, and the human was told
+     the same day.
+  2. **I extended shoulder27's K4 to his arm** ("K1-K4, his as well as hers") in my brief for c. K4 is "her arm doesn't lead her
+     turn", the answer to human interventions 74. His chest turns only about 24 degrees while his arm has to go round with her, so on
+     him it forbids what a lead's arm does. His K4 breaks are among the binding ones in c, c4c and c5. It's dropped for his arm in
+     round 29; his statics, K1-K3 and winding stay hard.
+  3. **The "hands go higher" option in human interventions 79's question offered up to 45 cm without checking reach.** On these
+     bodies it is about 5-10 cm. I told the human as soon as the agent found it.
+- **Not accepted as D28.** Nothing goes to the rig, and elbow_paths21b.json is restored. b's D28 exports are archived in
+  archive/m3_grip2_round28/d28_from_b/.
+- **Kept for the next round:**
+  - the winding fix: pronation per table state, held at 15/21 degrees a frame, straight elbows excluded;
+  - fin28's elbow pick;
+  - the library's added seats (-220, -230, -260 to -270) and the 378 re-read swivel seats;
+  - tab28h and the lead-in tool (not yet run on a solve).
+- **Still to name to the human with the next clips:** QH8d's late turn ran counterclockwise at 5.15-6.95, against decisions 202,
+  with the palms edge-on (decisions 207).
+- **Next:** round 29, one cycle of about an hour (my brief):
+  - his K4 dropped;
+  - the hands held no lower than 5 cm below the danced path through her turn, since the human picked higher and c5 lowered them
+    20-29 cm;
+  - the seats at -185 to -215 re-seated with finger shapes as states.
+  If nothing passes both arms, the trade-off goes to the human: more from her arm, an end without the cup, or a body change such
+  as a rise or finishing closer.
