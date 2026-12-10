@@ -4142,3 +4142,22 @@ How far his hand turns over and how far her hand pivots fall out of the solve, o
 - her fingertips rest against the inside of his curled fingers, not pinched against his palm or thumb;
 - nobody grabs (decisions 108/111).
 If no loose cup seat passes sandwich.py, that goes to the human with the numbers; the rule isn't exempted.
+
+## 207. 2026-12-10 — Her turn is carried by the hands rising and her hand turning further in his; the agent's calls in round 28 (agent, from human interventions 79; for M5)
+
+Decisions 202-206; human interventions 74-79.
+
+**From the human (human interventions 79).** Her chest turns about 388 degrees clockwise from above. The connected hands carry it between three things: her arm circling over her head, her hand's pivot in his, and his hand turning. In round 28, his forearm runs out first.
+- **The joined hands rise.** Through her turn (about frames 1250-1290 at 60) they may go up to about 45 cm above the danced path, eased in and out. That lets his shoulder turn with her.
+- **Her hand turns further in his.** The pivot may run past the cup's other end, with seats to about -270 in the library's sense. Her hand may also swivel more freely around his fingers. The end still falls out of the solve with decisions 206's soft targets.
+- **Not chosen:** more from her arm, and his arm at the edge of its range. Past the natural tier stays reported, but the solve isn't steered there.
+
+**The agent's calls in round 28, kept:**
+- **The direction.** Her hand pivots clockwise as she sees it, as confirmed in human interventions 74 (decisions 202), not decisions 200's counterclockwise. So under the raised hands the pivot carries her turn with his palm facing up and her hand flat on his. The pivot axis is a soft target near the vertical while she turns fast.
+- **The joined hands** may move off the danced path. Sideways and forward/back stay within 30 cm; up now goes to about 45 cm (above). The bodies, feet and the distance between them stay as danced.
+- **The cup at the push** stays near the played seat (θ about -45.7). It may move up to 30 degrees if the turn or the lead-in needs it, and any move is reported.
+- **A lead-in** of about 7 frames from the rig's incoming pose (1225, count 2.4) into the cup at the push. It runs under the same hard lines. The rig's incoming pose isn't a cup: her hand is 125 degrees off the seat. This takes the place of the hand-off item left open in production log 184.
+- **Forearm winding is tracked.** Each arm's pronation is carried per state, and its change per frame is limited, so a forearm can't wind past its range and flip the elbow between frames. Round 28's tables couldn't see this, and every palm-up run flipped his elbow at 1272-1279.
+- **Hard at every frame and between frames, for both arms:** the injury tier, the shoulder models K1-K4, no flips, his index never over, never sandwiched, and the cup loose.
+
+**To name to the human with the next clips:** QH8d's late turn, at 5.15-6.95, ran counterclockwise, against decisions 202, with the palms edge-on. The human wasn't told when QH8d was shown.

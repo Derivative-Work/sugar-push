@@ -1066,3 +1066,22 @@ Append-only. Every human action: when, what, and why.
   - Her thumb is up at the end.
   - The exact end isn't prescribed. It falls out of the solve on the dance's own bodies and distances, with no body change.
 - **Done by the agent:** decisions 206; round 28 resumed with it.
+
+## 79. 2026-12-10 — The rest of her turn goes into the hands rising higher and her hand turning further in his
+
+- **Shown before:** round 28's closest version so far, c4c (renders/m5/grip2/round28/keys28_c4c_1.png, counts 2.75-5.00, from her side, his side and above; a key sheet, not a clip). From about 3.5, his palm is up overhead with her hand flat on his, fingers to fingers, pivoting.
+  - Her chest turns about 388 degrees clockwise from above.
+  - c4c splits it about 184 to her arm, 71 to the pivot (in world yaw, 124 degrees of pivot about his palm's normal) and 134 to his hand (110 against his chest).
+  - His forearm reaches the end of its turn at count 4.95 (supination 79 against 80). At 1277 he is past the injury line (supination 104), and at 1278 his elbow flips (23.7 cm in a frame).
+  - No version in round 28 passes both arms (production log to come).
+- **Asked:** "In a real tuck, where does the rest of her turn go?" (pick all that apply). The options:
+  - the joined hands go higher, so his whole arm can turn, up to about 45 cm above the danced path (the agent had capped it at 30);
+  - her arm circles more over her head;
+  - her hand turns more in his, past where the cup's other end would be, or slides around his fingers more freely;
+  - his arm goes to its edge, past the natural range but not into injury.
+- **Answer:** "Hands go higher" and "Her hand turns more in his".
+- **Read as:**
+  - The joined hands rise well above her head through her turn, so his shoulder turns with her, not his forearm alone. Up to about 45 cm higher than danced.
+  - Her hand pivots further in his loose cup than about 125 degrees, past the cup's other end if the solve needs it, or swivels more freely around his fingers.
+  - Not chosen: her arm taking more of the turn, or his arm at the edge of its range. The solve doesn't buy its pass there.
+- **Done by the agent:** decisions 207; round 28 resumed with it.
