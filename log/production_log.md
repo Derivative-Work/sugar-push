@@ -39551,3 +39551,368 @@ The coarse solve takes about 15 seconds a run, so it was gridded. Each refinemen
 - **His elbow's swing cap** (DPS_HIS 1500, about 49 degrees a frame) only showed on b's flip. D29 has no flip, so it stays.
 - **Next:** play D29 as QH8e_<x> once my re-check passes, and render the five views cut to 1235-1320 with SKINPUSH and herback's
   ELEV_CAP=20.
+
+## 188. 2026-12-10 — M3/M5: the hold's round 29: D29, the first hold with both arms passing at every frame (his K4 dropped, the hands not below the danced path, the seats past the cup's other end with the fingers' shapes as states); her hand pivots 225 degrees in his, his palm up overhead with her hand flat on it; it ends fingers to fingers, not in the cup; mid-step sandwiches at 1279-1286 and the lead-in still to fix; sent to the rig for clips (built by a subagent, reviewed by the agent; human interventions 79; decisions 207)
+
+### Round 29: his arm without K4, the hands not below the danced path, the seats past the other end with the fingers' shapes as states (coordinator, after round 28 c5; human interventions 79, decisions 207)
+
+One cycle, time-boxed to about an hour, from 14:54. Run on c5q1s's settings (her arm costed, the swivel in) and on an in-between her-arm weight, side by side within 6 workers.
+
+**The coordinator's three changes:**
+- **His arm drops K4.** shoulder27's K4 is "her arm doesn't lead her turn", added for human interventions 74's complaint about her arm. The coordinator had extended it to him in round 28 c; on him it forbids what a lead's arm does, since his chest turns only about 24 degrees while his arm goes round with her. His K4 breaks were among the binding ones (c4c 1240-1244; c5q1s, rate 5.6 at 1264; c5q1n, 6.2 at 1267).
+  - Everything else on his arm stays hard: injury, S1-S4 statics, K1-K3, the winding.
+  - Her K1-K4 are unchanged.
+  - elb28 now runs with `k4=her`, its default.
+- **The hands are not lower than danced through her turn.** The human picked "hands go higher", but the c5 solves lowered the hands 20-29 cm through her turn.
+  - Through 1250-1290 the offset's up component is held at -5 cm or more (dp28 and ref28 `zmin=-0.05`, hard).
+  - Up is free as far as the reach allows.
+  - Outside the window, 30 cm in any direction as before, eased by the anchor's step limits.
+  - The coordinator checked the height finding on QH8dr's keypoints and it holds.
+- **The seats at -185 to -215 get the fingers' shapes as states.** With fixed fingers these failed only the hand rules (his index over, or sandwiched). The never-over and never-sandwiched rules stay hard.
+  - flat28.py's `combos=his:her,...` runs each angle with each combination:
+    - his index curled (his_ixc: index 30, 40, 25, round 25's K) or lifted (his_ixl: -20, -15, 0), his other fingers flat;
+    - her fingers flat (her_flat), flatter (her_flatter: -15, -10, 0) or curled (her_M: 18, 22, 14, round 25's M).
+  - The output is flat29s.json, at -190, -200 and -210.
+  - libx28's `fs=` appends the passing ones as F entries with their own specs.
+  - ref28's route is then the path's own entries, filled between two fingers-to-fingers seats only with seats of the same shapes.
+
+**A check before the cycle: c5's elbow solves with K4 on her arm only** (elb28_c5q1s_k4her, elb28_c5q1n_k4her).
+- **His arm nearly passes.**
+  - c5q1s: 2 frames over, at 1262 and 1264 (K3 5.1 at 1264 against 5). Joints at least +1.0 (supination).
+  - c5q1n: 1 frame over, at 1261 (K3 5.1). Joints at least +2.1.
+- **Her arm is now what binds:**
+  - c5q1s: 1252, 1254-1256 and 1300 (wrist flexion -1.9 at 1252; K2 16.3 at 1254 against 12);
+  - c5q1n: 8 frames (K2 21.1 at 1254, K1 10.8 at 1266).
+
+**The shaped seats** (flat29s.json: -190, -200 and -210, six combinations, 4 workers, 9:30).
+
+| th | his index curled, her flat | his index lifted, her flat | his flat, her flatter | his flat, her M | his curled, her flatter | his lifted, her flatter |
+|---|---|---|---|---|---|---|
+| -190 | **passes** (2.7 mm) | sandwiched, index over | sandwiched, index over | no candidate | index over | sandwiched, 3.1 mm |
+| -200 | **passes** (1.2 mm) | **passes** (2.7 mm) | **passes** (1.0 mm) | sandwiched, index over | index over | sandwiched, 3.6 mm |
+| -210 | **passes** (2.2 mm) | sandwiched | sandwiched | no candidate | index over | **passes** (2.9 mm) |
+
+- His index curled with her fingers flat passes at all three angles. With flat28's -220, -230 and -260 to -270, that joins the chain past the cup's other end.
+- No seat passes with his index over or sandwiched; those rules stay hard.
+- The six passing seats go into lib28.json after the swivel, so every earlier index stays valid. libx28 `fs=flat29s.json`; the c5 library is kept in the scratchpad.
+
+**The coarse solves.** Both use c5q1s's settings: winding 15 and 21, her arm costed, the swivel in, the hands at least -5 cm through her turn.
+
+| Run | Her arm weight | Library | θ | Split of her -388 (her arm, pivot in the world, his hand) |
+|---|---|---|---|---|
+| r29a0 | 0.15 | c5's | -46 -> -168, held at -45 to 1300, then the swivel | -314, +55, -129 |
+| r29b0 | 0.05 | c5's | the same | -334, +68, -122 |
+| r29a | 0.15 | + the shaped seats | -46 -> **-270** | -191, -99, -99 |
+| r29b | 0.05 | + the shaped seats | -46 -> **-270** | -192, -96, -100 |
+
+- Holding the hands at the danced height, the old library's pivot doesn't move through her turn.
+- With the shaped seats, both coarse paths walk the pivot:
+  - fingers to fingers -45 to -120 by 1248, resting to 1266;
+  - then -120 to -180 by 1280;
+  - -200 at 1282-1284 (his index lifted in r29a, curled in r29b);
+  - -230, -260 and -265 by 1290;
+  - -270 from 1294 to the end.
+- The end is fingers to fingers at -270, not a cup: the library has no cup seat past -180. The end terms pay the no-cup 200.
+
+**The cycle** (ref28 -> elb28 `wpr=0.1`, K4 on her arm only -> fin28). Both settings give much the same path:
+
+| Run | Her arm | Pivot (world) | His hand (against his chest's -24) | θ |
+|---|---|---|---|---|
+| r29a (her arm 0.15) | -158 | -166 | -64 (-40) | -46 -> -270 |
+| r29b (her arm 0.05) | -163 | -165 | -61 (-37) | -46 -> -270 |
+
+**Her elbow on the 5-degree swivel grid.**
+- His arm passes in both.
+- Her arm is 1 frame over in both: K2 12.8 at 1254 against 12. It spikes from 9.8 at 1253 to 12.8, then 4.0 at 1255. A lighter winding cost (`wpr` 0 or 0.03) doesn't change it.
+
+**On a 2.5-degree grid** (elb28 `dphi=2.5`, elb28_r29a_d2.5 and elb28_r29b_d2.5), both arms pass in both.
+
+| | r29a | r29b |
+|---|---|---|
+| His joints (min margin) | 5.5 | 5.5 |
+| His K1 | 5.6 | 6.8 |
+| His K2 | 6.7 | 7.2 |
+| His K3 (world) | 3.2 (4.5) | 3.8 (4.7) |
+| His forearm (degrees a frame) | 8.9 | 8.9 |
+| Her joints (min margin) | 1.5 at 1254 (ulnar deviation) | 1.5 |
+| Her K1 | 6.3 | 6.3 |
+| Her K2 | 11.9 at 1285 | 11.6 at 1252 |
+| Her K3 (world) | 3.4 (8.6) | 3.4 (9.0, at its limit) |
+| Her K4 rate | 2.9 | 2.9 |
+| Her K4 total | 8.5 | 8.5 |
+| Her forearm (degrees a frame) | 14.5 | 13.2 |
+
+The fin28 reads on these elbows were stopped and started again as fin28_r29ad and fin28_r29bd; the first reads used the 5-degree elbows and are in stopped/.
+
+**The frame reads** (fin28_r29ad, fin28_r29bd).
+- **r29a** passes:
+  - the hand rules at every frame;
+  - no injury frame;
+  - the statics at every frame;
+  - both elbows solved hard.
+  - Past the natural tier, reported only: his arm 78 frames, hers 70.
+- **r29b** fails the hand rules at 1281, between -180 and the shaped seat at -200.
+- **Both moved the push.** ref28's free start had moved u at 1232 to 5.5: fingers to fingers at -57.5 at the push, where c5 held the cup at the push (u 0). Decisions 207 keeps the cup at the push near the played seat. So:
+  - ref28's `u0hold=1` holds u at 0 at 1232;
+  - the two cycles run again with it and with the 2.5-degree elbow grid, as r29c (her arm 0.15, from dp28d_r29a) and r29d (0.05, from dp28d_r29b).
+
+**r29c and r29d** (the cup held at the push, the 2.5-degree elbow grid). Her hand rests at θ -110 to -115 through 1250-1266, then pivots -120 to -270 from 1266 to 1292.
+
+| | r29c (her arm 0.15) | r29d (her arm 0.05) |
+|---|---|---|
+| Her arm | -168 | -168 |
+| Pivot (world) | -101 | -100 |
+| His hand (against his chest's -24) | -119 (-95) | -120 (-97) |
+| The cup at the push | held at 1232; eased to fingers to fingers by 1239 | the same |
+| His arm | passes. Joints 1.6 at 1251 (ulnar deviation). K1 8.2, K3 4.7 at 1242 | passes. Joints 2.9. K1 8.5, K3 4.8 at 1240 |
+| Her arm | passes. Joints 1.0 at 1252 (wrist flexion). K2 11.6 at 1255. K4 rate 3.0 at 1299, total 15.0 at 1262 (both at their limits). K3 world 8.7 | passes. Joints 1.5. K2 12.0 at 1233. K4 total 14.9. K3 world 9.0 |
+| Hand rules | fail at 1234 | fail at 1234, 1235 and 1281 |
+| Injury | none | none |
+| Statics | all pass | all pass |
+
+**Why the hand rules fail.**
+- **1234-1235.** The coarse path visits A0, A2 and A4 of the cup's ease, and ref28's route, being the path's own entries, skipped A1, A3 and A5. Between A2 and A4 his index read over her back, 5.2 mm deep. The route now keeps every A seat from the first one visited to the first fingers-to-fingers seat.
+- **1281 in r29d.** Between F -170 and F -180, past -175, which flat28 failed: his index is over, 3.3 mm.
+- With the route fixed, the two cycles run again as r29e (her arm 0.15) and r29f (0.05).
+
+**r29e, r29f and r29g.**
+- **The route.** A1 and A3 fail the hand rules in lib28 (as in every round 28 run). So the cup's ease runs A0, A2, A4, A5, and its midpoint between A2 and A4 (u 1.5) is where his index reads over.
+- **r29e** (her arm 0.15, the route kept through A5) was stopped: its u at 1234 was still 1.5. It is in stopped/.
+- **r29f** (her arm 0.05):
+  - His arm passes.
+  - Her arm's hard solve is blocked, though its soft run is over no K limit (joints 1.0 at 1252).
+  - The hand rules fail at 1234 and 1281.
+- **r29g** (her arm 0.15, ref28 `ubad=1.5`, so u jumps A2 -> A4 in one frame at 1234-1235):
+  - Both arms are within the K limits.
+  - His forearm turns 29.5 degrees in that frame, against the winding's 15. It fails the winding.
+  - Its hand rules fail at 1233 instead (u 0.5, the midpoint of A0 -> A2, past the failing A1). Both midpoints of the ease fail.
+
+**Where round 29 stops (the hour).** Nothing passes every hard line, so there is no D29.
+- **Closest at her arm 0.15: r29c.**
+  - Both arms pass: joints, statics, K1-K3 for both, her K4, the winding, no injury.
+  - Through her turn, the hands are held at -5 cm or above except at 1290 (-6.2).
+  - It fails the hand rules at 1234 only, in the cup's ease (A2 -> A4): his index is over her back (2.7 cm²), 5.2 mm deep.
+- **Closest at her arm 0.05: r29d.**
+  - Both arms pass.
+  - The hand rules fail at 1234 and 1235 (the same ease), and at 1281, between F -170 and F -180 past the failing -175 (his index over, 3.3 mm).
+  - Hands -5.7 and -7.7 at 1289-1290.
+- **Both splits:**
+  - her arm -168;
+  - the pivot -101 in the world, θ -46 -> -270 about his palm's normal (notes28's "pivot_about_pn" reads +135 because its end angle wraps to +89.4);
+  - his hand -119 (-95 against his chest).
+- **Where both end:** fingers to fingers at θ -270, not a cup.
+  - His palm faces up and inward, 46-52 degrees above level and 103-106 degrees from her.
+  - His fingers are level, 58-64 degrees from outward. His thumb side is up 38-44 degrees.
+  - Her fingers lie across his, pointing down 38-44 degrees.
+  - Her thumb side is 10 degrees below level (up·-0.17), not up.
+  - The cup's mouth (his curled fingertips) opens upward, 45-51 degrees.
+- **What's left:**
+  - The cup's ease past A3: re-seating A1 and A3, or a finer ease, so the midpoint passes without his forearm jumping.
+  - -175, for r29d's path.
+  - An end seat past -180 that meets decisions 206's targets: his cup facing inward, her thumb up.
+
+#### Round 29, finishing r29c into D29 (coordinator, after the hour)
+
+**The cup's ease at 1234** (a29.py, a29.json: the ease's steps at k = 2.5, 3 and 3.5, each as eased or with his index held back, under five tips, seated wider).
+
+| k | Passes | Fails |
+|---|---|---|
+| 2.5 | as eased, untipped | |
+| 3 | as eased, tipped 6 degrees either way | untipped (his index over) |
+| 3.5 | as eased, untipped and every tip | |
+
+- Holding his index back made it worse at 3 and 3.5: his index read over her back.
+- The passing steps went into lib28.json after every other entry: indices 460-462, and an alternate 3 at 481, kept out of routes as "A_alt".
+- **Rerunning r29c's whole cycle through them (r29i)** changed the path: the ease got more route steps, so u moved faster at the push. Her arm failed 18 frames (K4 rate 5.5 at 1233, total 17.8). That run is set aside.
+- **Instead, r29c's solve was kept and only its route was changed** (ref28_r29j/k/m/n: r29c's rows, u remapped onto a route with the new steps between A2 and A4; the moved row takes the step's pose and specs, her hand placed from his). Her elbows were re-solved each time:
+
+| Run | 1234 on | Her arm |
+|---|---|---|
+| r29j | A3, tipped about his palm's side | K4 rate 3.2 at 1235 |
+| r29k | A3, tipped about her fingers | K4 rate 3.5 |
+| r29n | A2.5 | 7 frames over; pronation -7.4 at 1234 |
+| **r29m** | **A3.5, untipped** | **passes** |
+
+- In the first r29j read, fin28 took the rows' old specs with the new pose (reading 8.8 mm deep). That read is archived as superseded fin28_r29j_specslip.
+- **r29m passes fin28 at every frame:**
+  - the hand rules;
+  - no injury;
+  - the statics;
+  - both elbows hard;
+  - winding: his 12.7, hers 14.1 degrees a frame at most.
+  - Its ease runs A0 at 1232, A2 at 1233, A3.5 at 1234, then A4 at 1235.
+
+**The hands at 1290.** -6.2 against the -5 hold. ref28's `zmin=-0.04` (in r29i) didn't hold it either (-6.3), so it's left and reported, as the coordinator allowed.
+
+**The end, one short try** (about 30 minutes).
+- **The cups past the other end** (cup29.json, cup28 at -230, -260 and -270): all three pass.
+  - -230: his loose cup, her fingers flat.
+  - -260: his loose cup, her fingers lightly curled.
+  - -270: his open cup, her fingers lightly curled.
+- **The eases into them** (b29.py, appended to lib28.json):
+  - -230: steps 3-5 pass;
+  - -260: steps 2-5 pass;
+  - -270: only step 5 passes;
+  - so only -260 can be entered from fingers to fingers.
+- **dp28** now keeps a29's steps out of its A chain: there they made the ease one step per coarse step. Those runs are in stopped/ as *_slowease.
+- **The coarse solve (r29h)** settles into the cup at -260: fingers to fingers at -260 by 1288, the ease 1294-1302, the cup held 1302-1320. Its end terms: thumb 14, cup 16, no-cup 0.
+- **Its cycle (r29h)** is the same as r29c's from ref28 on.
+  - His arm passes.
+  - Her arm is blocked for 16 frames: K4 rate 4.4 at 1233, total 16.8 at 1252.
+  - The hand rules fail at 1234 and 1280, and her wrist has an injury at 1233.
+  - Its coarse path through the push isn't r29c's, so the ease rushes her arm.
+- **Its end** (renders/m5/grip2/round28/end28_r29h.png) comes nearer decisions 206:
+
+  | | r29h (fails) | D29 (r29c's end) |
+  |---|---|---|
+  | His palm up | 47.5° | 46.4° |
+  | His fingers up | 21° | level |
+  | His thumb side up | 35° | 43.6° |
+  | Her thumb up | 27.5° | -10° |
+  | The cup's opening, from toward the partners' middle | 72° | 131° |
+
+- The box closed at about 16:18, so **D29 keeps r29c's end:** fingers to fingers at -270. It goes to the human as a named fault, not a blocker.
+
+#### D29
+
+**What it is.** r29m's hold (1232-1320) with a lead-in from 1225.
+
+| Stage | Files | Notes |
+|---|---|---|
+| The lead-in | leadin28 → ref28_r29mL; elb28 pin0=1 → elb28_r29mL | |
+| The elbows | elb28_r29mS.json | 1225-1231 from r29mL's run, 1232-1320 from r29m's hard rows |
+| The frame read | fin28_r29mS.json | |
+| The guard | guard28_D29.json | |
+| The notes | notes28_D29.json/.csv | |
+| The key sheets | keys28_D29_1/2.png | |
+| The end still | end28_D29.png | |
+| The lead-in stills | lead28_D29_1225.png and lead28_D29_1227.png | |
+| The timeline | tl28_D29.png/.json | its title still reads "r29mL"; the legend says D29 |
+
+- Her lead-in run is blocked, so its rows are elb28's soft run. The rig's incoming pose has her forearm past pronation 80 there.
+- The splice: her elbow moves 2.6 cm and her pronation 12.2 degrees from 1231 to 1232; his elbow moves 0.7 cm.
+
+**The split** (notes28, from the push):
+- Her chest turns -388.1 = her arm -168.5 + the pivot -100.5 in the world + his hand -119.0.
+- His hand turns -119.0 against the world; against his chest, -95 (chest -23.8, shoulder +20.6, elbow and forearm -99.5, wrist -16.2).
+- The pivot about pn, unwrapped: -45.7 → -270.6 (-225.0). The whole relative turn is 168.8.
+
+**The hold, 1232-1320, at every frame** (fin28 and elb28; first to bind):
+
+| Check | His arm | Her arm |
+|---|---|---|
+| Joints | 1.6 at 1251 (ulnar deviation) | 1.0 at 1252 (wrist flexion) |
+| K1 | 8.2 at 1242 (limit 10) | 7.5 at 1237 |
+| K2 | 7.2 at 1298 (limit 12) | 11.9 at 1235 |
+| K3 | 4.7 at 1242 (limit 5); world 5.4 at 1263 (limit 9) | 4.0 at 1237; world 8.7 at 1258 |
+| K4 | | rate 3.0 at 1299 (limit 3); total 15.0 at 1262 (limit 15) |
+| Forearm step, degrees a frame | 12.7 (limit 15) | 14.1 (limit 21) |
+
+- The hand rules pass at every frame.
+- No injury.
+- The statics pass.
+- The hands are at -6.2 cm at 1290 against the -5 hold. It isn't free (r29i's zmin -0.04 didn't hold it), so it's left and reported.
+
+**The end at 1320** (end28_D29.png; his chest's frame):
+- His palm faces up and inward: elevation 46.4, 105.7 degrees from her.
+- His fingers are level, 63.8 degrees from outward.
+- His thumb side is up 43.6.
+- Her fingers point down 43.6, so the opening (her fingers reversed) is up 43.6 and 131.3 degrees from toward the partners' middle.
+- Her thumb side is -10.1 (up·-0.175).
+- It is fingers to fingers, not a cup.
+
+**The lead-in, 1225-1231** (the hand-off, outside the clips' 1235-1320). It fails:
+- **Not touching** at 1225 (the bake's own hands, 30 mm apart) and at 1226 (6.5 mm).
+- **Sandwiched** at 1228-1230.
+- **His index over** at 1228-1229.
+- **Too deep**, 4.9-5.3 mm, at 1228-1230.
+- **Her pronation is past 80** at 1225-1230: 126 at 1225, the bake's, down to 77 at 1231. QH8d's own hand-off is injured over 1225-1233.
+- **Her elbow** follows the soft run there: humerus 16.5 at 1226.
+- **What causes it:** her hand turns about 125 degrees in his, slerped from palm to palm into the cup. On the way it crosses his fingers edge-on, and no lift within 25 mm clears it.
+  - A try that let her hand come off his (`apart=0.015`, ref28_r29mA) found no passing seat at 1228-1230. It is in superseded/ as *_apart_nohelp.
+
+**guard28 had a bug, now fixed.**
+- **The bug.** guard28 moved only his forearm and hand bones and left his finger bones at the bake's. With his hand turned off the played (b and D29), a phantom of the played fingers read into her hand.
+  - On single frames it read 11.57 mm at 1254 and 9.1 at 1280, where fin28 reads 1.7 and 0.0.
+- **The fix.** It now poses his arm as fin28 does (set_arm with the spec) and takes only the forearm's own skin. It agrees with fin28 on single frames (1254, 1280, 1232, 1228: the same depth and verdicts).
+- The faulty read is in superseded/ as guard28_r29mL_phantomfingers. Round 28 b's guard28_b.json had the same bug.
+
+**Between the frames** (the fixed guard28 over D29). Flagged steps: 1225-1230, 1232, 1233, 1241, 1242, 1244, 1262, 1268, 1273-1275, 1277, 1279, 1280, 1282, 1284, 1285.
+
+| Steps | What the guard reads |
+|---|---|
+| 1232→1233 (A0→A2) | 11.38 mm, sandwiched |
+| 1233→1234 (A2→A3.5) | 12.27 mm, sandwiched and index over; her hand turns 36.2 degrees in his in that frame |
+| 1279→1280 (F-170→F-180) | 7.72 mm, sandwiched and index over (his Index3 and Middle3 across her Middle3) |
+| 1282→1283 | sandwiched (86 point pairs at three quarters) |
+| 1284→1285 (F-220→F-230) | 6.86 mm, sandwiched (his Index2 and Middle2 across her Index3) |
+| 1285→1286 | sandwiched |
+| 1241→1242 | index over, 2.2 mm |
+
+- Side flips over 120 degrees at 1241-1244 and 1262-1280: her palm's middle and knuckles' nearest skin changes side, with no depth past 3.9 mm.
+- The lead-in's steps 1225-1230 are flagged too.
+- So **D29 doesn't meet the between-frames rules** at 1232-1234 (the cup's ease) or 1279-1286 (the pivot's last part, -170 to -260).
+
+**The coordinator's re-check tools:**
+- **mid27** stops on D29's chain (KeyError 'her_A2/6_bones': arm27 loads named finger shapes, and D29's keys carry specs). guard28 is the between-frames read for this hold.
+- **dump29.py** (new) writes fin28's frames as measured poses for one.sh/sum26 and handframe26: m20/swivel_mhs29/ (96 npz and the chain json).
+- **handframe26 on it:** her hand turns at most 36.2 degrees a frame (1233→1234); 2 steps over 25; palm step at most 5.29 cm (lead-in).
+  - In the hold: 24 at 1237 and 21 at 1238 (A4 into fingers to fingers), and 16 at 1285 and 1287.
+  - Her hand is still in his over 1247-1261 and 1292-1320.
+
+**The exports** (exp28 `tag=D29 chd=palm_hs29 merge=1`):
+- **The chain:** m20/palm_hs29/lead2__follow3__main__holdon.json, 95 keys at 2.45-7.15. Its start (__start.json) is frame 1225, count 2.40, so the rig needs FROM_KEY 2.4.
+- **Her elbow rows:** m20/arm_paths/elbowout21_lead2__follow3_60_D29_turn.json, 96 rows, 1225-1320, merged as D29 into elbow_paths21b.json (the earlier file archived each time as elbow_paths21b_before_D29_*).
+  - The forearm fields are filled in every row.
+  - forearm_in_his_hand_3x3 runs along elbow→wrist to 1e-4 and is a proper rotation.
+  - twist_deg matches the turn file.
+- **His hand:** m28/exitexport23_QH8a6_60_D29.json.
+- **His elbow rows:** m28/hiselbow28_QH8a6_60_D29.json, 96 rows. The rig key is `hold_table.tuck_palms.arm_solve.elbow_path_lead["lead2/follow3@60"]` with:
+  - field elbow_in_spine2_m, frame_of Spine2, key_path ["rows"];
+  - frames [1225, 1320], ramp_in 6;
+  - dps 1500 (cfg3z's DPS_HIS), acc_dps2 1e5.
+- **All of it gathered** for cfg3z in m28/d29_export/: `cfg3z.py cfg/QH8d.json QH8e_<x> D29 <abs path>/scratch/m3_dance/grip2/m28/d29_export D29 FROM_KEY=2.4`.
+- exp28's labels and the hook's frame range now follow the tag and rows. The first export's D28 labels are in superseded/ (exp28_D29_d28labels.log), and so is the start note's export (d29_export_startnote).
+
+**Slips:**
+- **dp28's chain patch:** a stray line break gave an IndentationError on the first restart. The logs are in stopped/ as *_indent.
+- **r29j's first read:** the moved row kept its old specs with the new pose. It is in superseded/ as fin28_r29j_specslip.
+- **exp28's D28 labels and its start note** (described above).
+- **guard28's phantom fingers** (described above).
+
+#### Lead agent's review
+
+- **Asked for** after round 28 (production log 186), as one hour's cycle:
+  - his K4 dropped (my error in round 28);
+  - the hands held no lower than 5 cm below the danced path through her turn (human interventions 79's "higher");
+  - the seats at -185 to -215 re-seated with finger shapes.
+  Then D29 from r29c: the cup's ease at 1234 fixed, and one short try for decisions 206's end.
+- **By eye:**
+  - **keys28_r29c_2:** from 5.5 her hand lies across his upturned palm, fingers across. It reads as connected, but not as the
+    cup.
+  - **keys28_D29_1:** from 3.25 the hands rise with her fingers over his. From 4.0 her hand lies flat across his palm up overhead,
+    and her arm stays with her body. The herback panels at 2.75-3.25 look from inside her hair; that's the key sheet's camera, not
+    the dance.
+  - **tl28_D29:** her elbow's lead on her chest stays at 25-27 degrees from the start through 4.0. Counted from 1232 as K4 is,
+    that's a gain of 15, where QH8d (seen by the human) was at 50. His hand's yaw curve goes to -150 at 3.5. That's his palm
+    turning from forward to up, where yaw about the vertical is ill-defined.
+- **Re-checked myself:**
+  - **one.sh + sum26** over swivel_mhs29's 96 frames (1m22s, 6 workers). It fails only at 1225 (stand-off 30.4 mm), 1228-1230
+    (sandwiched, his index over, 4.9-5.3 mm deep) and 1232 (way out). Nothing fails in the clips' window, 1235-1320.
+  - **guard28_D29** (between frames), read myself. Flags at 1227-1233 (lead-in and the cup's ease), at 1241 (his index over, 2.2 mm)
+    and at 1279, 1282, 1284 and 1285 (sandwiched mid-step, up to 7.7 mm). Side turns stay under 4 mm. mid27 can't read D29's
+    chain (KeyError on named finger shapes), so guard28 stands in for it. Its posing fix (his fingers now posed with his hand)
+    agrees with fin28 on single frames.
+  - joints and contact on the rig's bake will come with the clips.
+- **Accepted for the human's clips, not as final.** Every frame in 1235-1320 passes every hard line, and both arms pass for the first
+  time. The faults to name when the clips go out:
+  - the end is fingers to fingers at -270, not his cup facing inwards with her thumb up (her thumb side is 10 degrees below level);
+  - the mid-step sandwiches at 1279-1286 and his index over mid-step at 1241;
+  - her hand turns 24 and 21 degrees a frame at 1237-1238;
+  - the lead-in (1225-1231) and the push frame's way-out rule, outside the cut;
+  - QH8d's late counterclockwise turn (decisions 207).
+- **The 1290 hands at -6.2 cm** against my -5 are left as they are. The number was mine, and 1.2 cm won't show.
+- **Next, in parallel:**
+  - the rig plays D29 as QH8e_D29 and renders the five views (stage 3z, part 2);
+  - the hold agent builds D29b in about 1.5 hours: a between-frames check inside ref28, a finer cup ease, a slower last part of
+    the pivot, and the -260 cup end tried again under it; the lead-in only if time is left.

@@ -1,0 +1,32 @@
+chain /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m20/palm_hs29/lead2__follow3__main__holdon.json 95 keys
+turn rows /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m20/arm_paths/elbowout21_lead2__follow3_60_D29_turn.json {'injury_frames': [1225, 1226, 1227, 1228, 1229, 1230], 'out_cm': [10.4, 37.2], 'past_palms_max': 81.77, 'margin_min': -45.8}
+archived /home/antiai-aiclub/Projects/sugar-push/archive/m3_grip2_round28/elbow_paths21b_before_D29_20261210162552.json
+/home/antiai-aiclub/Projects/sugar-push/.venv/bin/python /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m20/export21b.py scratch/m3_dance/r42/out/reach_QH8a6.json D29=scratch/m3_dance/grip2/m20/arm_paths/elbowout21_lead2__follow3_60_D29_turn.json|-|scratch/m3_dance/r42/out/reach_QH8a6.json
+D29 lead2__follow3@60 turn rows 96 exit rows 0 roll step max None twist_rig rows 96
+/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m20/arm_paths/elbow_paths21b.json
+elbow_paths21b D28 rows 96 consistent with elbowout21_lead2__follow3_60_D29_turn.json
+his hand /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/exitexport23_QH8a6_60_D29.json
+his elbow /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/hiselbow28_QH8a6_60_D29.json 4
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/exp28.py fin=fin28_r29mS.json elb=elb28_r29mS.json merge=1 tag=D29 chd=palm_hs29"
+	User time (seconds): 2.58
+	System time (seconds): 0.57
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 764944
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2410
+	Minor (reclaiming a frame) page faults: 171118
+	Voluntary context switches: 3646
+	Involuntary context switches: 157
+	Swaps: 0
+	File system inputs: 2068264
+	File system outputs: 5472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

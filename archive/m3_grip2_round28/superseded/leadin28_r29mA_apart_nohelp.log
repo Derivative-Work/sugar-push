@@ -1,0 +1,32 @@
+1225 w 0.00 pivot -158.3 moved 0.0 mm {'nearest_mm': 36.8, 'deepest_mm': 0.0, 'never_sandwiched': True, 'index_never_over': True}
+1226 w 0.06 pivot -172.4 moved 14.7 mm {'nearest_mm': 13.42, 'deepest_mm': 0.0, 'never_sandwiched': True, 'index_never_over': True}
+1227 w 0.20 pivot -167.5 moved 3.0 mm {'nearest_mm': -0.26, 'deepest_mm': 0.26, 'never_sandwiched': False, 'index_never_over': True}
+1228 w 0.39 pivot -154.0 moved 10.9 mm {'nearest_mm': -7.6, 'deepest_mm': 7.6, 'never_sandwiched': False, 'index_never_over': False}
+1229 w 0.61 pivot -130.3 moved 25.9 mm {'nearest_mm': -5.68, 'deepest_mm': 5.76, 'never_sandwiched': False, 'index_never_over': False}
+1230 w 0.80 pivot -89.9 moved 18.3 mm {'nearest_mm': -5.04, 'deepest_mm': 5.04, 'never_sandwiched': False, 'index_never_over': True}
+1231 w 0.94 pivot -56.1 moved 11.2 mm {'nearest_mm': -2.69, 'deepest_mm': 2.78, 'never_sandwiched': True, 'index_never_over': True}
+relative turn a frame [20.7, 14.5, 24.5, 26.7, 24.5, 17.9, 6.9]
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/ref28_r29mA.json 96 rows 101
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/leadin28.py ref=ref28_r29m.json tag=r29mA apart=0.015 workers=6"
+	User time (seconds): 1169.56
+	System time (seconds): 1.16
+	Percent of CPU this job got: 1154%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:41.42
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 407328
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 714466
+	Voluntary context switches: 1684
+	Involuntary context switches: 23162
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 544
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

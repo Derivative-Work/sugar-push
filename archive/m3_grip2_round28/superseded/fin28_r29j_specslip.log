@@ -1,0 +1,114 @@
+elbows: {'his': 'hard', 'her': 'hard'}
+1232 0.0 inj [] [] static True True contact True 1.6 True True None
+1233 1.0 inj [] [] static True True contact True 2.42 True True None
+1234 3.0 inj [] [] static True True contact True 8.79 True False None
+1235 5.0 inj [] [] static True True contact True 2.63 True True None
+1236 5.0 inj [] [] static True True contact True 2.63 True True None
+1237 5.0 inj [] [] static True True contact True 2.63 True True None
+1238 5.5 inj [] [] static True True contact True 0.45 True True 2.0
+1239 8.5 inj [] [] static True True contact True 2.15 True True 0.0
+1240 10.5 inj [] [] static True True contact True 2.63 True True 2.0
+1241 12.5 inj [] [] static True True contact True 2.44 True True 0.0
+1242 14.0 inj [] [] static True True contact True 2.6 True True None
+1243 15.5 inj [] [] static True True contact True 2.74 True True 0.0
+1244 16.5 inj [] [] static True True contact True 2.86 True True 0.0
+1245 18.0 inj [] [] static True True contact True 2.36 True True None
+1246 18.5 inj [] [] static True True contact True 1.27 True True 0.0
+1247 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1248 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1249 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1250 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1251 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1252 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1253 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1254 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1255 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1256 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1257 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1258 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1259 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1260 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1261 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1262 19.5 inj [] [] static True True contact True 1.7 True True 0.0
+1263 21.0 inj [] [] static True True contact True 2.68 True True None
+1264 21.0 inj [] [] static True True contact True 2.68 True True None
+1265 21.0 inj [] [] static True True contact True 2.68 True True None
+1266 21.0 inj [] [] static True True contact True 2.68 True True None
+1267 21.0 inj [] [] static True True contact True 2.68 True True None
+1268 21.5 inj [] [] static True True contact True 1.81 True True 0.0
+1269 22.0 inj [] [] static True True contact True 2.13 True True None
+1270 23.0 inj [] [] static True True contact True 2.31 True True None
+1271 23.5 inj [] [] static True True contact True 1.89 True True 0.0
+1272 24.0 inj [] [] static True True contact True 1.61 True True None
+1273 24.5 inj [] [] static True True contact True 1.87 True True 0.0
+1274 25.5 inj [] [] static True True contact True 2.1 True True 5.0
+1275 26.0 inj [] [] static True True contact True 1.2 True True None
+1276 26.5 inj [] [] static True True contact True 1.88 True True 0.0
+1277 27.0 inj [] [] static True True contact True 2.95 True True None
+1278 28.5 inj [] [] static True True contact True 2.4 True True 0.0
+1279 30.0 inj [] [] static True True contact True 1.28 True True None
+1280 31.0 inj [] [] static True True contact True 0.0 True True None
+1281 31.5 inj [] [] static True True contact True 0.22 True True 1.0
+1282 32.0 inj [] [] static True True contact True 2.67 True True None
+1283 32.5 inj [] [] static True True contact True 0.19 True True 3.0
+1284 33.0 inj [] [] static True True contact True 1.27 True True None
+1285 34.0 inj [] [] static True True contact True 2.98 True True None
+1286 34.5 inj [] [] static True True contact True 2.52 True True 1.0
+1287 34.5 inj [] [] static True True contact True 2.52 True True 1.0
+1288 35.0 inj [] [] static True True contact True 2.6 True True None
+1289 35.5 inj [] [] static True True contact True 2.64 True True 0.0
+1290 36.0 inj [] [] static True True contact True 2.04 True True None
+1291 36.5 inj [] [] static True True contact True 2.07 True True 0.0
+1292 37.0 inj [] [] static True True contact True 2.08 True True None
+1293 37.0 inj [] [] static True True contact True 2.08 True True None
+1294 37.0 inj [] [] static True True contact True 2.08 True True None
+1295 37.0 inj [] [] static True True contact True 2.08 True True None
+1296 37.0 inj [] [] static True True contact True 2.08 True True None
+1297 37.0 inj [] [] static True True contact True 2.08 True True None
+1298 37.0 inj [] [] static True True contact True 2.08 True True None
+1299 37.0 inj [] [] static True True contact True 2.08 True True None
+1300 37.0 inj [] [] static True True contact True 2.08 True True None
+1301 37.0 inj [] [] static True True contact True 2.08 True True None
+1302 37.0 inj [] [] static True True contact True 2.08 True True None
+1303 37.0 inj [] [] static True True contact True 2.08 True True None
+1304 37.0 inj [] [] static True True contact True 2.08 True True None
+1305 37.0 inj [] [] static True True contact True 2.08 True True None
+1306 37.0 inj [] [] static True True contact True 2.08 True True None
+1307 37.0 inj [] [] static True True contact True 2.08 True True None
+1308 37.0 inj [] [] static True True contact True 2.08 True True None
+1309 37.0 inj [] [] static True True contact True 2.08 True True None
+1310 37.0 inj [] [] static True True contact True 2.08 True True None
+1311 37.0 inj [] [] static True True contact True 2.08 True True None
+1312 37.0 inj [] [] static True True contact True 2.08 True True None
+1313 37.0 inj [] [] static True True contact True 2.08 True True None
+1314 37.0 inj [] [] static True True contact True 2.08 True True None
+1315 37.0 inj [] [] static True True contact True 2.08 True True None
+1316 37.0 inj [] [] static True True contact True 2.08 True True None
+1317 37.0 inj [] [] static True True contact True 2.08 True True None
+1318 37.0 inj [] [] static True True contact True 2.08 True True None
+1319 37.0 inj [] [] static True True contact True 2.08 True True None
+1320 37.0 inj [] [] static True True contact True 2.08 True True None
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/fin28_r29j.json 196
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/fin28.py ref=ref28_r29j.json elb=elb28_r29c.json workers=3 out=fin28_r29j.json"
+	User time (seconds): 1913.39
+	System time (seconds): 6.69
+	Percent of CPU this job got: 981%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:15.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 311628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1618249
+	Voluntary context switches: 7066
+	Involuntary context switches: 49203
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2832
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,121 @@
+1225 6.8   side turn 135.4 FLAG
+1226 8.46   side turn 22.0 FLAG
+1227 11.46 sandwiched index over side turn 144.7 FLAG
+1228 11.28 sandwiched index over side turn 139.2 FLAG
+1229 11.65 sandwiched  side turn 171.6 FLAG
+1230 8.05 sandwiched  side turn 53.9 FLAG
+1231 5.14   side turn 133.6 FLAG
+1232 11.38 sandwiched  side turn 152.2 FLAG
+1233 11.12 sandwiched index over side turn 151.1 FLAG
+1234 2.7   side turn 0.0 
+1235 2.63   side turn 0.0 
+1236 2.63   side turn 0.0 
+1237 1.3   side turn 150.1 FLAG
+1238 6.4   side turn 145.3 FLAG
+1239 6.64   side turn 135.3 FLAG
+1240 6.48   side turn 172.2 FLAG
+1241 2.2  index over side turn 138.3 FLAG
+1242 3.83   side turn 23.7 
+1243 2.86   side turn 7.8 
+1244 2.75   side turn 17.3 
+1245 2.2   side turn 125.2 FLAG
+1246 2.5   side turn 12.3 
+1247 1.7   side turn 0.0 
+1248 1.7   side turn 0.0 
+1249 1.7   side turn 0.0 
+1250 3.83   side turn 0.0 
+1251 7.1   side turn 0.0 FLAG
+1252 10.45   side turn 0.0 FLAG
+1253 10.89   side turn 0.0 FLAG
+1254 11.57   side turn 0.0 FLAG
+1255 11.59   side turn 0.0 FLAG
+1256 11.43   side turn 0.0 FLAG
+1257 11.3   side turn 0.0 FLAG
+1258 10.39   side turn 0.0 FLAG
+1259 8.81   side turn 0.0 FLAG
+1260 9.02   side turn 0.0 FLAG
+1261 8.92   side turn 0.0 FLAG
+1262 10.1   side turn 49.5 FLAG
+1263 8.58   side turn 0.0 FLAG
+1264 8.31   side turn 0.0 FLAG
+1265 7.54   side turn 0.0 FLAG
+1266 6.45   side turn 0.0 FLAG
+1267 3.63   side turn 54.1 
+1268 2.69   side turn 48.4 
+1269 3.62   side turn 13.1 
+1270 5.12   side turn 22.0 
+1271 3.36   side turn 10.3 
+1272 6.52   side turn 7.1 FLAG
+1273 6.76   side turn 112.9 FLAG
+1274 6.52   side turn 159.9 FLAG
+1275 6.79   side turn 159.9 FLAG
+1276 6.72   side turn 16.2 FLAG
+1277 6.98   side turn 136.2 FLAG
+1278 6.45   side turn 70.7 FLAG
+1279 7.72 sandwiched index over side turn 168.2 FLAG
+1280 10.09   side turn 84.3 FLAG
+1281 10.0   side turn 98.1 FLAG
+1282 7.45 sandwiched  side turn 84.7 FLAG
+1283 7.25   side turn 67.0 FLAG
+1284 6.86 sandwiched  side turn 106.7 FLAG
+1285 6.71 sandwiched  side turn 166.0 FLAG
+1286 7.63   side turn 0.0 FLAG
+1287 5.99   side turn 137.8 FLAG
+1288 5.51   side turn 149.5 FLAG
+1289 6.78   side turn 111.5 FLAG
+1290 3.29   side turn 11.8 
+1291 2.14   side turn 131.4 FLAG
+1292 2.23   side turn 0.0 
+1293 2.08   side turn 0.0 
+1294 2.08   side turn 0.0 
+1295 2.08   side turn 0.0 
+1296 2.08   side turn 0.0 
+1297 2.08   side turn 0.0 
+1298 2.08   side turn 0.0 
+1299 2.08   side turn 0.0 
+1300 2.08   side turn 0.0 
+1301 2.08   side turn 0.0 
+1302 2.08   side turn 0.0 
+1303 2.08   side turn 0.0 
+1304 2.08   side turn 0.0 
+1305 2.08   side turn 0.0 
+1306 2.08   side turn 0.0 
+1307 2.08   side turn 0.0 
+1308 2.08   side turn 0.0 
+1309 2.08   side turn 0.0 
+1310 2.08   side turn 0.0 
+1311 2.08   side turn 0.0 
+1312 2.08   side turn 0.0 
+1313 2.08   side turn 0.0 
+1314 2.08   side turn 0.0 
+1315 2.08   side turn 0.0 
+1316 2.08   side turn 0.0 
+1317 2.08   side turn 0.0 
+1318 2.08   side turn 0.0 
+1319 2.08   side turn 0.0 
+flagged [(1225, 6.8, 135.4, False), (1226, 8.46, 22.0, False), (1227, 11.46, 144.7, True), (1228, 11.28, 139.2, True), (1229, 11.65, 171.6, True), (1230, 8.05, 53.9, True), (1231, 5.14, 133.6, False), (1232, 11.38, 152.2, True), (1233, 11.12, 151.1, True), (1237, 1.3, 150.1, False), (1238, 6.4, 145.3, False), (1239, 6.64, 135.3, False), (1240, 6.48, 172.2, False), (1241, 2.2, 138.3, False), (1245, 2.2, 125.2, False), (1251, 7.1, 0.0, False), (1252, 10.45, 0.0, False), (1253, 10.89, 0.0, False), (1254, 11.57, 0.0, False), (1255, 11.59, 0.0, False), (1256, 11.43, 0.0, False), (1257, 11.3, 0.0, False), (1258, 10.39, 0.0, False), (1259, 8.81, 0.0, False), (1260, 9.02, 0.0, False), (1261, 8.92, 0.0, False), (1262, 10.1, 49.5, False), (1263, 8.58, 0.0, False), (1264, 8.31, 0.0, False), (1265, 7.54, 0.0, False), (1266, 6.45, 0.0, False), (1272, 6.52, 7.1, False), (1273, 6.76, 112.9, False), (1274, 6.52, 159.9, False), (1275, 6.79, 159.9, False), (1276, 6.72, 16.2, False), (1277, 6.98, 136.2, False), (1278, 6.45, 70.7, False), (1279, 7.72, 168.2, True), (1280, 10.09, 84.3, False), (1281, 10.0, 98.1, False), (1282, 7.45, 84.7, True), (1283, 7.25, 67.0, False), (1284, 6.86, 106.7, True), (1285, 6.71, 166.0, True), (1286, 7.63, 0.0, False), (1287, 5.99, 137.8, False), (1288, 5.51, 149.5, False), (1289, 6.78, 111.5, False), (1291, 2.14, 131.4, False)]
+worst step 11.65
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/guard28_r29mL.json
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/guard28.py fin=fin28_r29mS.json workers=5"
+	User time (seconds): 3058.19
+	System time (seconds): 2.25
+	Percent of CPU this job got: 1508%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:22.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 409036
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1221691
+	Voluntary context switches: 11407
+	Involuntary context switches: 90409
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

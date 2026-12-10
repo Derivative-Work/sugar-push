@@ -1,0 +1,24 @@
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/ref28.py tag=r29e dp=dp28d_r29a.json u0hold=1 band=-40,15 psi0=55.2 du=3 sigs=8,6,4,3,3,2,2 sigds=0.02,0.015,0.01,0.0075,0.0075,0.005,0.005 wax=50 pole=up dmax=0.3 dsc=0.15 wdv=0.5 dvmax=0.015 vmax=0.045 start=free ws=10 wpr=0.1 prmax=15 prmaxf=21 wth1=2000 zwin=1250,1290 zcap=0.45 hcap=0.3 dscz=0.3 zmin=-0.05 warm=0.15 wpw=0.5 wyh=2 wra=10 pivax=60 workers=3"
+	User time (seconds): 0.33
+	System time (seconds): 0.06
+	Percent of CPU this job got: 2%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 114852
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 63919
+	Voluntary context switches: 1068
+	Involuntary context switches: 52
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

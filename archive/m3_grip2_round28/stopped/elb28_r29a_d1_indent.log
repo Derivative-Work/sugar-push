@@ -1,0 +1,5 @@
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/elb28.py", line 22
+    K4W = ("her", "his") if opt("k4", "her") == "both" else ("her",); PIN0 = opt("pin0", "0") == "1"
+IndentationError: unexpected indent
+Command exited with non-zero status 1
+0.02 s

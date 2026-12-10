@@ -1,0 +1,31 @@
+iteration 0 sig 8.0 end {'total': 626175.998, 'path': 625883.813, 'end_terms': 292.185, 'thumb_up': -0.163, 'cup_dot_in': -0.6, 'cup_z': 0.788, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 36.58350591019629, 'her_forearm': 59.54120833806742, 'his_humerus': 40.019600707500786, 'his_forearm': 30.078336955787282, 'his_hand': 37.1779954563284}, 'axis_fast_max': 70.758, 'offset_max_cm': 27.613} min margins her 1.2 his 1.1 short 0 [] over limits 7 [{'frame': 1233, 'her_turn': 19.59, 'his_turn': 28.17, 'anchor_cm': 1.81}, {'frame': 1239, 'her_turn': 13.63, 'his_turn': 23.84, 'anchor_cm': 2.25}, {'frame': 1254, 'her_turn': 0.0, 'his_turn': 0.0, 'anchor_cm': 9.3}, {'frame': 1256, 'her_turn': 10.05, 'his_turn': 10.05, 'anchor_cm': 7.73}] 27
+iteration 1 sig 6.0 end {'total': 393810.145, 'path': 393516.235, 'end_terms': 293.911, 'thumb_up': -0.26, 'cup_dot_in': -0.588, 'cup_z': 0.751, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 32.69974351493338, 'her_forearm': 61.251205176809236, 'his_humerus': 41.78471557162598, 'his_forearm': 29.14135519312093, 'his_hand': 30.31311326259415}, 'axis_fast_max': 64.261, 'offset_max_cm': 26.769} min margins her 1.2 his 2.9 short 0 [] over limits 5 [{'frame': 1253, 'her_turn': 4.71, 'his_turn': 4.71, 'anchor_cm': 6.6}, {'frame': 1255, 'her_turn': 1.57, 'his_turn': 1.57, 'anchor_cm': 8.94}, {'frame': 1258, 'her_turn': 3.43, 'his_turn': 3.43, 'anchor_cm': 5.13}, {'frame': 1259, 'her_turn': 4.91, 'his_turn': 4.91, 'anchor_cm': 5.52}] 52
+iteration 2 sig 4.0 end {'total': 265611.423, 'path': 265317.641, 'end_terms': 293.783, 'thumb_up': -0.24, 'cup_dot_in': -0.633, 'cup_z': 0.711, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 33.58203049657662, 'her_forearm': 61.320587295651954, 'his_humerus': 41.317165720208884, 'his_forearm': 34.053782548347264, 'his_hand': 31.521501255027776}, 'axis_fast_max': 59.753, 'offset_max_cm': 26.185} min margins her 1.0 his 1.9 short 0 [] over limits 3 [{'frame': 1255, 'her_turn': 4.45, 'his_turn': 4.45, 'anchor_cm': 7.82}, {'frame': 1258, 'her_turn': 6.74, 'his_turn': 6.74, 'anchor_cm': 4.79}, {'frame': 1260, 'her_turn': 5.38, 'his_turn': 5.38, 'anchor_cm': 4.87}] 79
+iteration 3 sig 3.0 end {'total': 240253.375, 'path': 239961.568, 'end_terms': 291.807, 'thumb_up': -0.189, 'cup_dot_in': -0.606, 'cup_z': 0.728, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 35.3944970653668, 'her_forearm': 60.522980092852926, 'his_humerus': 39.846972193239694, 'his_forearm': 34.95280062910468, 'his_hand': 32.08362273918947}, 'axis_fast_max': 61.716, 'offset_max_cm': 25.706} min margins her 1.0 his 1.1 short 0 [] over limits 3 [{'frame': 1255, 'her_turn': 4.29, 'his_turn': 4.29, 'anchor_cm': 7.14}, {'frame': 1258, 'her_turn': 3.37, 'his_turn': 3.37, 'anchor_cm': 4.51}, {'frame': 1260, 'her_turn': 4.32, 'his_turn': 4.32, 'anchor_cm': 4.5}] 104
+iteration 4 sig 3.0 end {'total': 201721.303, 'path': 201428.926, 'end_terms': 292.377, 'thumb_up': -0.173, 'cup_dot_in': -0.666, 'cup_z': 0.693, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 35.45257157973917, 'her_forearm': 60.02745219377907, 'his_humerus': 37.53356308349943, 'his_forearm': 35.50462560616306, 'his_hand': 31.521501255027776}, 'axis_fast_max': 61.848, 'offset_max_cm': 24.985} min margins her 1.1 his 1.2 short 0 [] over limits 1 [{'frame': 1254, 'her_turn': 2.81, 'his_turn': 2.81, 'anchor_cm': 6.1}] 128
+iteration 5 sig 2.0 end {'total': 186666.287, 'path': 186374.092, 'end_terms': 292.195, 'thumb_up': -0.175, 'cup_dot_in': -0.661, 'cup_z': 0.69, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 36.77791086338936, 'her_forearm': 59.50496191679252, 'his_humerus': 36.65626918597258, 'his_forearm': 35.968391659441906, 'his_hand': 31.86676339973944}, 'axis_fast_max': 64.97, 'offset_max_cm': 24.887} min margins her 1.0 his 1.1 short 0 [] over limits 1 [{'frame': 1235, 'her_turn': 10.17, 'his_turn': 15.12, 'anchor_cm': 0.54}] 151
+iteration 6 sig 2.0 end {'total': 177627.822, 'path': 177335.522, 'end_terms': 292.3, 'thumb_up': -0.174, 'cup_dot_in': -0.666, 'cup_z': 0.688, 'u': 35.0, 'u_end': 35.0, 'start_off_deg': {'her_humerus': 36.71546922367503, 'her_forearm': 59.143604886540395, 'his_humerus': 36.155198261787866, 'his_forearm': 37.664574443094814, 'his_hand': 32.59688973128949}, 'axis_fast_max': 62.406, 'offset_max_cm': 24.656} min margins her 1.0 his 1.3 short 0 [] over limits 2 [{'frame': 1234, 'her_turn': 10.26, 'his_turn': 15.88, 'anchor_cm': 0.71}, {'frame': 1261, 'her_turn': 7.22, 'his_turn': 7.22, 'anchor_cm': 5.24}] 174
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/ref28_r29e.json 174
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/ref28.py tag=r29e dp=dp28d_r29a.json u0hold=1 band=-40,15 psi0=55.2 du=3 sigs=8,6,4,3,3,2,2 sigds=0.02,0.015,0.01,0.0075,0.0075,0.005,0.005 wax=50 pole=up dmax=0.3 dsc=0.15 wdv=0.5 dvmax=0.015 vmax=0.045 start=free ws=10 wpr=0.1 prmax=15 prmaxf=21 wth1=2000 zwin=1250,1290 zcap=0.45 hcap=0.3 dscz=0.3 zmin=-0.05 warm=0.15 wpw=0.5 wyh=2 wra=10 pivax=60 workers=3"
+	User time (seconds): 502.38
+	System time (seconds): 6.28
+	Percent of CPU this job got: 291%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:54.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 234996
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6078334
+	Voluntary context switches: 31853
+	Involuntary context switches: 4940
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
