@@ -1041,3 +1041,28 @@ Append-only. Every human action: when, what, and why.
 - **Done by the agent:**
   - decisions 205 (amends decisions 204);
   - passed to the hold agent before its round 28 checkpoint, with the pivot point to be marked on the mid-move still.
+
+## 78. 2026-12-10 — The cup faces inwards at the end, not straight down; her thumb up; the end falls out of the solve
+
+- **Shown before:** round 28's checkpoint stills (renders/m5/grip2/round28/checkpoint28.png). The hold agent built them before the long solve, from human interventions 75-77 (decisions 203-205). Five rows:
+  - the start in his cup;
+  - the middle, fingers to fingers, pivoting at the index and middle proximal phalanges;
+  - the end as prescribed while the couple is close (5.75);
+  - the end as prescribed at 7.15, where her arm can't reach it: shoulders 1.08 m apart, her shoulder's internal rotation 103 against the 70 limit;
+  - the nearest end reachable at 7.15.
+  The agent read her hand at the end as on his palm side, fingers parallel to his, palm toward herself, thumb down. It found every cup seat there sandwiched and 4.8-8.7 mm deep.
+- **Asked:**
+  1. Is that where her hand is at the end?
+  2. If so, how should the tuck at 60 handle 7.15? The options: the couple closer at the end; the inversion done early, then eased; the nearest reachable end.
+- **Answers** (verbatim):
+  1. "hm maybe it's cup facing inwards rather than directly down then -- less awkward at the end, follows the same motions. the follow's thumb is up."
+  2. "see previous, let it fall out of the solution with that change"
+- **Read as:**
+  - At the end, his cup faces inwards, toward the middle between the partners, rather than straight down. His hand turns over less than the full inversion of human interventions 75, which is less awkward.
+  - The motions are the same:
+    - the cup at the push;
+    - fingers to fingers through the pivot, about the index and middle fingers' proximal phalanges;
+    - her fingers back in his cup at its other end.
+  - Her thumb is up at the end.
+  - The exact end isn't prescribed. It falls out of the solve on the dance's own bodies and distances, with no body change.
+- **Done by the agent:** decisions 206; round 28 resumed with it.

@@ -4126,3 +4126,19 @@ When the palms meet and when the cup re-forms are the solve's output, shown on t
 Amends decisions 204's middle phase. Through the pivot, mid-move, her fingers lie flat against his, fingers to fingers, not palm to palm. Her hand turns against his about the normal to that contact, through the proximal phalanges of the index and middle fingers (both hands' index and middle fingers overlap there).
 
 That is the "slightly above the palm" of human interventions 75. The pivot point is marked on round 28's checkpoint still. The cup at the push, the cup again at the end from its other end with his hand inverted, about 180 degrees of pivot, and the hands always connected all stand (decisions 203, 204).
+
+## 206. 2026-12-10 — The tuck's end: his cup facing inwards and her thumb up, the rest falling out of the solve (agent, from human interventions 78; for M5)
+
+Amends decisions 203's point 3: his hand inverted with palm away from her, fingers out, thumb down and the cup facing down.
+
+At round 28's checkpoint that end was out of her arm's reach at 7.15 on QH8a6's bodies: shoulders 1.08 m apart, her internal rotation 103 against 70. The human revised it:
+- his cup faces inwards (toward the middle between the partners), not straight down;
+- her thumb is up;
+- the motions stay those of decisions 203-205: the cup at the push, fingers to fingers through the pivot about the index and middle proximal phalanges, her fingers back in his cup at its other end.
+
+How far his hand turns over and how far her hand pivots fall out of the solve, on the dance's own bodies and distances, with no body change. The joint check's injury line is hard, and past the natural tier is reported.
+
+**The cup and the sandwich rule (the agent's call).** The human's rule stands: never sandwiched. The cup stays loose:
+- her fingertips rest against the inside of his curled fingers, not pinched against his palm or thumb;
+- nobody grabs (decisions 108/111).
+If no loose cup seat passes sandwich.py, that goes to the human with the numbers; the rule isn't exempted.
