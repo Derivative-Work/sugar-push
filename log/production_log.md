@@ -39916,3 +39916,121 @@ The fin28 reads on these elbows were stopped and started again as fin28_r29ad an
   - the rig plays D29 as QH8e_D29 and renders the five views (stage 3z, part 2);
   - the hold agent builds D29b in about 1.5 hours: a between-frames check inside ref28, a finer cup ease, a slower last part of
     the pivot, and the -260 cup end tried again under it; the lead-in only if time is left.
+
+## 189. 2026-12-10 — M3/M5: the rig's stage 3z, part 2: D29 played as QH8e_D29 and rendered in five views for the human (half speed, cut to 1235-1320); no injury on either arm and contact clean in the cut except one point pair at 1289; by eye the overhead reads palm to palm, the hands tip over at 1265-1271, her hand lies flat on his upturned palm only at 1280-1288, and the end is her fingertips curled onto his palm, not the cup; his palm renders partly see-through (built by a subagent, reviewed by the agent; decisions 207; production log 188)
+
+### Round 42, stage 3z, part 2: D29 played and rendered (QH8e_D29)
+
+**Part 2 (the coordinator, D29 ready): play D29 and render the five views, unless anything fails inside 1235-1320. Stopped before rendering: contact.py finds her index finger sandwiched at 1289.**
+- **Played:** `cfg3z.py cfg/QH8d.json QH8e_D29 D29 scratch/m3_dance/grip2/m28/d29_export D29 FROM_KEY=2.4` (cfg md5 d2517df2).
+  - Copies: `hiselbow_D29.json` 1db503ba, `hishand_D29.json` 7a3077a4, `elbow_paths21b_D29.json` ee23c233, `palm_D29_l2f3.json` 0a89e0c2 and its start b0d5391a.
+  - The chain has 95 keys at 2.45-7.15, with its start (D29's first row, the rig's incoming pose) keyed at 2.4.
+  - His elbow rows run 1225-1320, with ramp_in 6, dps 1500 and acc 1e5.
+- **Solved** 16:46-16:53 (`rx/QH8e_D29r`), at 1 Blender of mine beside the other session's. **Read** with `read3z.sh QH8e_D29 fz2_s3q_QH8e D29 D29` (body dump, bakes c60a-c, contact, joints); the reads were done at 16:58.
+- **The table:** `hrot`, `hrx`, `epl`, `ep` and `hon>ho holdon 2.40` from 1225 (epl 1.00 from 1230), to 1320.
+
+**Against the export, 1225-1320 (`out/play3z_QH8e_D29.txt`, `out/circ3z_QH8e_D29.txt`):**
+- **His hand:** max 0.01 mm and 0.05° (1247), mean 0.00 mm and 0.01°.
+- **His elbow:** max 3.31 mm (1226, in the ramp-in), mean 0.07 mm; 0.0 mm from 1229. The rows' points are on his elbow's circle at every frame.
+- **His shoulder and wrist:** within 0.01 mm.
+- **Her hand in his:** max 0.01 mm and 0.18° (1239). At 1225 it is 0.00 mm and 0.08° from D29's start.
+- **Her elbow:** 75.3, 11.1, 29.9, 22.0 and 4.2 mm at 1225-1229 (her elbow path's 6-frame ramp-in; the points are on her circle), then 0.0 from 1230.
+- **Between frames:** his hand's steps are the export's within 0.01 mm and 0.00°, his elbow's within 0.21 cm (1226), and mean 0.00.
+- **Finger joints at 1288-1290 and 1300:** all 30 match D29's chain keys to 0.00°.
+
+**joints.py (joints3w), 1235-1320:**
+- Him (lead2 Left): no injury; natural tier at 1235-1246 and 1249-1320, worst external rotation 15.6, supination 7.8.
+- Her (follow3 Right): no injury; natural worst wrist flexion 39.0, elevation 24.2.
+- 1225-1234: her injury at 1225-1230 (pronation, ulnar), as expected for the lead-in. Him none.
+
+**Contact of record (contact.py --arm-skin, every frame, `bkW_QH8e_D29`, ct3w 1225-1320; 94 records):**
+- **Inside 1235-1320:**
+  - Sandwiched at 1289 only. contact.py and sandwich.py both give "his Middle1 and Ring2 across her Index3 (1 point pair)".
+  - Index never over.
+  - Nothing deeper than 3 mm: the deepest is 2.97 mm at 1285; 1289 is 2.63 mm hers and 2.54 his, at the tips of her thumb and index.
+  - Always touching.
+  - 1288 and 1290 have no sandwich pairs.
+- **Outside the window (the coordinator's expected fails):**
+  - 1225-1226 have no record (her hand off his);
+  - 1228-1230 are sandwiched, with his index over at 1228-1229 (1.03 cm²) and depth over 3 mm at 1228-1230 (5.26 mm at 1229);
+  - sandwich.py fails 1232 on the way-out rule (mouth minus her finger 3.6 mm);
+  - after 1320: his hand turns 161° at 1321 (his pronation past injury there), her hand 161° at 1321 and 93° at 1326, and her injury frames run 1321-1340.
+- **Since the rig plays D29's hands and fingers exactly at 1289**, the sandwich is D29's pose as these meshes bake it. It is a single point pair, and it's for the hold agent and the coordinator to judge. The rule was to stop, so no clips were rendered.
+
+**Ready for the render, not run:**
+- `clip3z.sh` (bf99730e): clip3x.sh into hold_stage3z, passing SKINPUSH.
+- `render3z.sh` (ea1dbbb5): the five views, one at a time, then a sheet per view, with SKINPUSH `cfg/skinpush3y_follow3.json` and herback/hisside from `out/sheetcam3y_QH8e_D29.json`. Run it as `./render3z.sh QH8e_D29`.
+- `out/sheetcam3y_QH8e_D29.json` (6ed83e73) comes from `sheetcam3w.py out/body3u_QH8e_D29_lead2_follow3_60.npz 1230 1325 out/sheetcam3y_QH8e_D29.json ELEV_CAP=20`.
+  - With D29's hands overhead, the cap holds herback at 20° on all 96 frames (stage 3w's own path would have been 29-35°).
+  - Her head stays at least 0.27 m off every camera's line of sight. His head comes within 0.068 m of hisside's line of sight at 1230, before the cut.
+
+**Slips (part 2):**
+- Two extra waiters on events the Monitor already covered. They ended, and nothing ran twice.
+
+**Manifest (part 2):** `mf2.py`, rc 0, 73,671 files (`logs/mf2_3z2.log`). Nothing committed.
+
+**Part 2, continued (the coordinator): render anyway.** The coordinator judged 1289 a named fault for the human, not a blocker. Their reasons:
+- it is a single point pair, with 1288 and 1290 clean;
+- their own hand-only measure of D29's pose at 1289 finds 0 pairs;
+- D29 is a preview of the first hold that passes both arms, and D29b (a between-frames check and a slower late pivot) will replace it.
+
+**Render:** `./render3z.sh QH8e_D29`, 17:02-17:09, one clip at a time. No other Blender was running at the start; ulimit -v 12 GB in each.
+- **The clips**, in `renders/m5/hold_stage3z/animatic_QH8e_D29/`, cut to 1235-1320 at half speed:
+  - `QH8e_D29_herback_60_halfspeed_1235_1320.mp4`
+  - `QH8e_D29_hisside_60_halfspeed_1235_1320.mp4`
+  - `QH8e_D29_side075_60_halfspeed_1235_1320.mp4`
+  - `QH8e_D29_wide3m_60_halfspeed_1235_1320.mp4`
+  - `QH8e_D29_front_right50_60_halfspeed_1235_1320.mp4`
+- Each is 172 frames, 1280x704 at 30 fps (171 stills).
+- **SKINPUSH was on in every clip:** "SKINPUSH follow3 dynamic", and SKINHIDE on all 171 stills, hiding up to 66 vertices.
+- **herback and hisside** use `out/sheetcam3y_QH8e_D29.json` (ELEV_CAP=20; herback with CAMLIGHT_AT 0.3).
+- **Sheets:** `QH8e_D29_<view>_sheet_1235_1320.png` (frames 1235, 1247, 1259, 1271, 1284, 1296, 1308, 1320).
+  - Extra sheets: `QH8e_D29_side075_at1289_…`, `QH8e_D29_herback_at1289_…`, `QH8e_D29_hisside_at1289_…` (1286-1293), `QH8e_D29_side075_overhead_…` (1262-1283), `QH8e_D29_hisside_start_…` (1235-1246).
+- **Slip:** render3z.sh still called `sheet3x.py`, which asserts its output is under hold_stage3x, so the five sheets failed in the run. They were made after with `sheet3z.py` (31bd5f81, sheet3x.py for hold_stage3z). render3z.sh now calls it (ca990aa5; `old_render3z_pre_sheet3z.sh` kept).
+
+**By eye (the sheets and crops):**
+- **About 3.5-5.0, overhead: not yet her hand flat on his upturned palm.**
+  - From 1247 to about 1262 (3.5-4.25), the hands are palm to palm, upright, fingers up, overhead, a high-five shape.
+  - From 1265 to 1271 (4.4-4.7) they tip over together, her wrist bending and the fingers in a knot.
+  - From about 1271 to 1277 (4.7-5.0) her forearm hides them in the side view.
+  - Her hand reads flat on his upturned palm from about 1280 (5.15) to 1288 (5.55). Even then the palms meet at the fingers and part toward the wrists, a wedge a few centimetres open at the heels.
+  - His wrist is bent back about a right angle there: the hand lies flat on a near-upright forearm. joints.py has it in the natural tier only.
+- **The end from about 5.5:** fingers across his palm, but her hand arches. From about 1290 her fingers curl down so that her fingertips rest on his palm and fingers, with her palm well above his: a claw over his palm rather than fingers lying flat on fingers. From 1296 the hands come down to chest and then hip height (wide), and her fingers cross his at an angle to the end.
+- **1289 (side, herback, hisside 1286-1293):** nothing shows that 1288 and 1290 don't. Her index tip sits among his fingers, and no finger is visibly through another.
+- **What does show there is his palm rendering partly see-through.**
+  - In herback at 1286-1293, her eyes and nose show through his upturned palm and fingers (crop at 1288). In the side view, his palm has a stippled lighter patch at 1235-1259 and 1286-1293.
+  - The figures' skin materials (`Human.body.*` in `assets/figures/figures.blend`) are Dithered (alpha hashed), with alpha from a texture (`logs/mats3z.log`).
+  - QH8d's side sheet has a fainter patch on a palm at 1259, so this predates D29. D29 makes it prominent by putting his palm in front of her face.
+  - A render-only opaque skin, like SKINPUSH, would fix it. Not done; not asked.
+- **Skin through her shirt:** none seen in any view. front_right50's 1296-1320 shoulder, where QH8d showed it, is clean.
+- **herback's framing:** the hands are in frame throughout, with no look past them to the floor. Her face is behind the hands from about 1284.
+- **front_right50** loses the hands above the frame from about 1247 to 1290 (they are overhead). His head blocks her face at 1247, and his forearm crosses her face at 1284. QH8d's lower hands kept that framing.
+- **hisside:** his head blocks the hands at the cut's start, 1235-1238. They clear by about 1242. From about 1242 to 1259 her right forearm crosses in front of her face.
+- **The cut's first frame:** no pop. Each view's first steps of image change are near its median (herback 5.5 against 4.8, side 4.9 against 4.1, front 6.2 against 6.1, wide 0.56 against 0.71).
+  - The largest changes are later and follow the motion: herback 1293-1296, side 1240-1243, front 1279-1281 where his arm passes her face.
+  - His hand turns 18.2° in his chest's frame between 1234 and 1235, just before the cut; that is the export's own step.
+  - Inside the cut his hand's turn is uneven, 3.8°, 4.2°, 14.2° and 15.0° at 1236-1239, also the export's.
+- **Slips (render):** `logs/mats3z.log` was a short Blender read of the figure kit's materials, run through the lock and gate under ulimit, and nothing was changed.
+
+**Manifest (render):** `mf2.py`, rc 0, 75,401 files (`logs/mf2_3z3.log`; the clips' frames and stamped stills added). Nothing committed.
+
+#### Lead agent's review
+
+- **Re-checked myself** on the bake (rx/QH8e_D29r, bkW_QH8e_D29):
+  - joints.py, both arms, 1225-1320: no injury on his arm; hers is injured only at 1225-1230, the lead-in.
+  - ct3w over 1235-1320: 1 sandwiched (1289, one point pair, her index tip between his Middle1 and Ring2, 2.63 mm deep), 0 index
+    over, nothing deeper than 3 mm (2.97 at 1285), always touching. My hand-only read of D29's own pose at 1289 has no pairs.
+  - I judged 1289 a named fault, not a blocker. This is the first both-arms preview, and D29b is being built.
+- **By eye** (side075 and herback sheets):
+  - **1235:** her fingers hook over his fingertips, the cup at the push.
+  - **1247-1259:** palm to palm, fingers up, overhead, like a high five.
+  - **1271:** the hands tip over together, knotted, her wrist bent.
+  - **1284:** her hand flat on his upturned palm, the fingers to fingers the human described, with a wedge open at the heels.
+  - **1296-1320:** her fingertips curl down onto his upturned palm with her palm arched above it. It reads as a claw, not as fingers
+    on fingers or as the cup.
+  - **His palm** shows a lighter, see-through patch at 1235-1259: the figure kit's alpha-hashed skin. It's older than D29 (faint in
+    QH8d), but D29 puts his palm in front of her face.
+  - Nothing at 1289 shows that isn't at 1288 and 1290. No skin shows through her shirt.
+- **Sent to the human** with the faults named. Their read of the path through the turn and of the end decides what D29b keeps.
+- **For the next render (my call):** opaque skin at render time, applied like stage 3y's skin fix, so his palm stops showing her face
+  through it. render3z.sh's sheet step is fixed (sheet3z.py).
