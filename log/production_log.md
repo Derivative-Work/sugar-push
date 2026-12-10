@@ -39399,3 +39399,155 @@ The coarse solve takes about 15 seconds a run, so it was gridded. Each refinemen
   - the seats at -185 to -215 re-seated with finger shapes as states.
   If nothing passes both arms, the trade-off goes to the human: more from her arm, an end without the cup, or a body change such
   as a rise or finishing closer.
+
+## 187. 2026-12-10 — M3/M5: the rig's stage 3z: the rig made ready to play the hold with his arm solved too (a lead-side elbow hook, his hand per frame through his_rot, the lead-in from 1225); a dry run on round 28 b's export plays his hand within 0.01 mm and 0.05 degrees and his elbow within 5 mm outside the ramp-in and b's own flip; no clips (built by a subagent, reviewed by the agent; decisions 207; production log 186)
+
+### Round 42, stage 3z: the rig ready to play D29 with his arm solved as well as hers (plumbing and a dry run on round 28 b; no clips)
+
+**Why (the coordinator, while the hold agent builds D29):** the hold now solves his left arm too. Through her turn (about 1250-1290) his palm comes up overhead with her hand flat on his, fingers to fingers. Her hand pivots about 224° in his (θ -45.7 → -270), and his hand turns about 95° against his chest. Until now the rig's elbow rows only steered her elbow. D29 will also carry a lead-in from 1225 (count 2.4) into the cup at the push. Round 28 b (rejected) is used only as a format sample.
+
+**What changed: a new code copy, `scratch/m3_dance/r42/fz2_s3q_QH8e/`.**
+- It is copied from `fz2r` (QH8d's code, `dance.py` md5 a20396d4). Only `blender/dance.py` differs: 114 lines, all new options, all off unless a config names them. Nothing shared was touched.
+- Final `dance.py` md5 a1eb4aee. Kept beside it: `old_dance_run1_3z.py` (eb3479da, the code dry run 1 solved with) and `old_dance_run2_3z.py` (600ac8ff, dry run 2's).
+- **1. His elbow hook, `arm_solve.elbow_path_lead[couple@beat]`.** It mirrors her `elbow_path`:
+  - a list of `{file, key_path, field, frame_of, frames, ramp_in, dps, acc_dps2, weight}`;
+  - each row's point (`elbow_in_spine2_m`) is read in his posed Spine2 each frame (`frame_of` "hand" reads it in his hand target instead), at the frame t·fps, linear between the rows' whole frames;
+  - it goes into `_ELBOW_TGT[(id(fl), "ht", lead, Left)]` before his `_arm_back`, by the row's weight times the ramp-in (smootherstep over `ramp_in` frames from the first row);
+  - `dps` replaces his swivel cap (`his_joint_cost.swivel_dps`, 480) while it plays, and `acc_dps2` sets his swing's acceleration limit (cleared when no row applies);
+  - the table's `holds` shows `epl <weight>`.
+- **2. His hand, `his_rot_by_key` (absolute mode), three new options:**
+  - `by_frame`: rows keyed by `frame` (count_field "frame") and read at t·fps, not at the rig's count. The rig's count runs -0.01 to +0.02 count (up to 0.4 frame) off (frame - 1177)/20 through the tuck.
+  - `ease_in` / `ease_out` apart (0 for none; in frames when by_frame).
+  - `exact`: his hand target is the rows' (3x3 and head, in his Spine2), over the table's carry blend, `his_offset_by_key` and `follow_her`. Without it those still moved his hand off the rows (the carry blend still had 20 per cent of the table's turn at 2.4; QH8d's offsets raise his hand up to 18 cm from 1290). The table shows `hrx <weight>`.
+- **3. The lead-in, `holdon_chains`, three new options:**
+  - `value: "frame"` (with `frame0` 1177 and `frames_per_count` 20): the chain read at each frame's own count, its start judged the same way.
+  - `over_handoff`: from the chain's first count (2.4 for D29), the hand-off chain (which held to `in[1]` = 2.8) and the low hold's blend into the palms give way, and the chain plays at full weight. The table shows `hon>ho`.
+  - `from_key`: a count-keyed chain's `from` start keyed at its own count (2.75, the cup at the push) instead of 0. Before this, a chain starting at 2.8 was blended from its start at count 0, so at 2.4 it was 86 per cent of the way to its first key.
+- **4. The chain's start found beside it.** If a chain's `from` file is missing, the rig reads `<chain>__start.json` beside the chain, says `CHAINFROM …` in the log, and raises if neither exists.
+
+**Does round 28 b's palm chain load as is? No.**
+- Its `from` names `scratch/m3_dance/grip2/m20/palm_hs28/lead2__follow3__main__holdon__start.json`, which doesn't exist (the start ships beside the chain, in `archive/m3_grip2_round28/d28_from_b/palm_hs28/`).
+- The rig reads `from` whenever a chain's first key is past its start's key (b's first key is count 2.8). With QH8d's code, the solve would stop with FileNotFoundError at the hold-on's first frame.
+- **Two fixes, both in place:**
+  - The config builder points `from` at the copy beside the chain copy.
+  - The rig now finds `<chain>__start.json` beside the chain (fix 4 above).
+- **Tested in Blender** (`logs/chainfrom3z.log`), on the archive's chain as is:
+  - CHAINFROM found the start beside it;
+  - 89 keys, the start at 0.0, or at 2.75 with from_key 2.75, then 2.8 … 7.15;
+  - the cfg copy loads the same.
+
+**New scripts (all in `scratch/m3_dance/r42/`):**
+- **`cfg3z.py`** (md5 2ef87ff1) builds a config from a base and an export dir: `python -I cfg3z.py <base cfg> <out> <tag> <export dir> <her elbow key> [F0=1225] [F1=1320] [C0=2.4] [EASE_OUT=0] [DPS_HIS=1500] [FROM_KEY=]`.
+  - **It copies the export's files into `cfg/`** with md5 checks: `hiselbow_<tag>.json`, `hishand_<tag>.json` (the exitexport23-format file), `elbow_paths21b_<tag>.json`, `palm_<tag>_l2f3.json` (its `from` pointed at `palm_<tag>_l2f3_start.json`, the original path kept in `_rig_note`) and the start.
+  - **It sets, for lead2/follow3@60:**
+    - the hold-on `{key count, value frame, frame0 1177, frames_per_count 20, counts [C0, 7.45], over_handoff}`;
+    - her `elbow_path` as QH8d's (dps 1500, acc 1e5, ramp_in 6, follow_forearm) on the export's rows, frames [F0, F1];
+    - his `elbow_path_lead` `{field elbow_in_spine2_m, frame_of Spine2, frames [F0, F1], ramp_in 6, dps DPS_HIS, acc_dps2 1e5}`;
+    - `his_rot_by_key` `{count_field frame, rot_field hand_in_spine2_3x3, pos_field hand_head_in_spine2_m, by_frame, exact, ease_in 0, ease_out EASE_OUT}`.
+  - The rest is as the base (QH8d's, with the hand-off, the exit hold and the exit chain from 7.45).
+  - It expects the export dir to hold one each of `hiselbow*`, `exitexport23*`, `elbow_paths21b*` (rows at `[<key>]["lead2__follow3@60"]["turn"]["rows"]`) and a `palm_hs*/` dir with the chain and its `__start`.
+- **`lead3z.py`** (db6bfde6): a MOCK lead-in for testing only (not a hold).
+  - Each row file gets rows 1225-1231, running from where QH8d had his hand, his elbow and her elbow at 1225 (smootherstep) to b's first row.
+  - The chain gets keys at 2.4-2.75, from QH8d's hand in his at 1225 to b's start, with the start's finger joints.
+  - Written to `mock3z_D28bL/` with the export's file names.
+- **`play3z.py`** (ffe01dab): his hand (3x3 and head in his Spine2), his elbow, wrist and shoulder (in his Spine2), her elbow (in his hand bone) and her hand in his (against the chain at (frame - 1177)/20), per frame against the export from a body dump. It also compares the steps between frames, the rig's against the export's.
+  - Checked on QH8d's own dump: his shoulder matches b's rows within 0.01 mm at every frame, and QH8d against its own chain (hs27) is within 1.7 mm and 1.3° past the hand-off. So the conventions agree with the export's.
+- **`circ3z.py`** (79ab5027): splits an elbow miss into the part no swivel can reach (the target off the elbow's circle) and the part the swivel missed.
+- **`read3z.sh`** (9e09a945) runs the full reads, with no clips: body dump, play3z, hand3w, bakes c60a-c (1200-1320), contact `--arm-skin`, ct3w, joints3w and joints3v, handrot3s. **`read3zb.sh`** (e335ab1c) is the lighter read, with no bake.
+- **For D29:** `python -I cfg3z.py cfg/QH8d.json QH8e_<x> <tag> <D29 export dir> <its key>`, then `FZ=fz2_s3q_QH8e ./launchS4f.sh $D/cfg/QH8e_<x>.json $D/rx/QH8e_<x>r 54 72 rotation1 "lead2,follow3;lead5,follow6" 1`, then `./read3z.sh QH8e_<x> fz2_s3q_QH8e <tag> <key>`.
+  - The stage 3y render fixes stand for the clips: SKINPUSH=`cfg/skinpush3y_follow3.json` and herback from `sheetcam3w.py <body npz> 1230 1325 out/sheetcam3y_<cfg>.json ELEV_CAP=20`.
+
+**The dry run on b (bake only, no clips): two solves of the 60 window, each at 1 Blender of mine** (the other session's `set_*` Blender counted against the cap; launched through `launch4.lock` and `blgate.sh` under `ulimit -v 12 GB`, with at least 10 GB free).
+- **Run 1, `QH8e_b`** (cfg md5 ce6a05de, from `cfg3z.py cfg/QH8d.json QH8e_b D28b archive/m3_grip2_round28/d28_from_b D28`): b as is. b's rows begin at 1232; the hold-on plays b's chain from 2.4 over the hand-off.
+  - Solved 15:54-16:02 (`rx/QH8e_br`). Reads from `read3z.sh QH8e_b fz2_s3q_QH8e D28b D28` → `out/play3z_QH8e_b.txt` and `.json`, `out/hand3w_QH8e_b.txt`, `out/read3z_QH8e_b.txt`, `bkW_QH8e_b/` (c60a-c, 1200-1320), `out/circ3z_QH8e_b.txt`.
+- **Run 2, `QH8e_bL`** (ed838516, from the mock dir with FROM_KEY=2.75): b with lead3z's MOCK lead-in rows from 1225. It tests only that the rig takes rows from 1225.
+  - Solved 16:02-16:10 (`rx/QH8e_bLr`). Reads from `read3zb.sh` → `out/play3z_QH8e_bL.*`, `out/hand3w_QH8e_bL.txt`, `out/read3zb_QH8e_bL.txt`, `out/circ3z_QH8e_bL.txt`. No bake.
+- **What the rig played (table_hold's holds):**
+  - Run 1: `hon>ho holdon 2.40` from 1225, then `hrot 1.00 … hrx 1.00 epl 0.04` from 1232 (his elbow's ramp-in to 1.00 at 1237), `ep` (her elbow rows) from 1232.
+  - Run 2: all of them from 1225. `epl` is 0.04 at 1225, 0.79 at 1228, 1.00 from 1230.
+
+**His hand against the export (the tolerance asked: about 5 mm and 2°).**
+- Run 1, 1232-1320 (89 frames): max 0.01 mm and 0.05° (at 1242), mean 0.00 mm and 0.01°.
+- Run 2, 1225-1320 (96 frames): the same, max 0.01 mm and 0.05°. So the rows from 1225 are played.
+- His wrist (hand head) is within 0.01 mm, and his shoulder in his Spine2 within 0.01 mm of b's rows at every frame of run 1: the body the rows were solved on is the rig's.
+- **Between frames:** his hand's step in his Spine2 is the export's to within 0.01 mm and 0.00° at every frame. The largest step is 40.51 mm and 15.52° at 1271, in both the rig and the export.
+
+**His elbow against the export.** Mean 3.71 mm in run 1 (3.04 in run 2). Within 5 mm at every frame except these:
+- **1232-1235 in run 1:** 8.4, 14.2, 21.9 and 12.7 mm (2.5 at 1236, 0.0 from 1237). This is his elbow's 6-frame ramp-in from b's first row, 1232; b has no row before it.
+  - In run 2, with rows from 1225, the ramp-in is at 1225-1230. The misses are 0.0-6.1 mm (6.0 at 1228, 6.1 at 1229) and 0.0 from 1232.
+  - There, the mock's points are up to 6.1 mm off his elbow's circle (a blend of points, not a solved arm), and the swivel is within 1.3 mm of the nearest reachable point (`circ3z`).
+- **1272-1273 in both runs: 182.3 and 87.6 mm.** b's rows swing his elbow 140° round its circle in one frame at 1271→1272 (27 cm in the world: b's known failure there).
+  - The rig swings at its cap, 49.2° and 49.3° a frame (dps 1500 = 50° a frame), and is back on the rows at 1274 (a 41.5° step).
+  - The rows' points are on the circle at every frame (0.0 mm off), so the whole miss is the swing cap.
+  - `DPS_HIS` in `cfg3z.py` raises the cap; I left it at hers, 1500.
+- **Between frames:** the rig's elbow step in the world is 12.91 cm at 1272 against the export's 26.95, then 10.53 and 7.75 cm at 1273-1274 against 1.51 and 1.05. Elsewhere the steps are the export's (mean |difference| 0.38 cm).
+
+**Her side as played.**
+- **Her hand in his against the chain**, at the frame's own count: 1233-1320 max 0.01 mm and 0.18° (1240). Run 2 is the same from 1225, mock keys included.
+  - hand3w's own "rig against the chain" read says 14.6° at 1234, but it reads the chain at the rig's count, which is 0.02 count (0.4 frame) off the frame's own.
+- **Her elbow against her rows:** within 5 mm from 1236 (3.9 at 1236, 0.0 after).
+  - Run 1, 1232-1235: 364, 352, 248 and 123 mm, her elbow path's 6-frame ramp-in from b's first row. Her hand had been at b's start since 1225 with her elbow unsteered.
+  - Run 2, 1225-1231: 74-164 mm, because the mock's elbow points are up to 164 mm off her elbow's circle (her hand moved 160 mm and 104° in his over the mock lead-in, and a straight-line blend of her elbow doesn't stay on her arm).
+- **Her hand from 1225 in run 1** is 11-12 mm and 4-5° from b's start. Without from_key, the start sat at count 0, so 2.4 was 86 per cent of the way to the 2.8 key. Run 2 used from_key 2.75.
+
+**joints.py (joints3w, 1225-1320).**
+- **Him (lead2 Left), both runs:**
+  - injury frames 3, 1271-1273 (pronation, radial, supination);
+  - natural tier at 1229-1232, 1266-1278 and 1309-1320, worst supination 115.4, pronation 48.9, radial deviation 36.9, wrist flexion 26.5;
+  - QH8d had no injury frames on his arm.
+  - These are b's frames, played where b put them: b failed his arm at 1271-1278.
+- **Her (follow3 Right):**
+  - Run 1: injury frames 11, 1225-1235; natural worst wrist flexion 129.3, pronation 106.3, wrist extension 97.9.
+  - Run 2: injury frames 5, 1225-1229 (pronation, ulnar); natural worst pronation 57.9, wrist flexion 35.9.
+  - QH8d: injury at 1225-1233; natural worst pronation 61.7, external rotation 32.6.
+  - Run 1's lead-in frames have her hand at b's start with her elbow unsteered (b has no rows before 1232). Run 2's are the mock's.
+- **Her left arm:** natural tier only, 1253-1259 elbow flexion, 7.8.
+
+**Contact (contact.py --arm-skin, every frame, run 1, 1225-1320, 96 records; `ct3w`).**
+- Sandwiched 0. Not touching 0.
+- **Index over at 5 frames:** 1234-1235 and 1270-1272. His index on her back is at most 2.69 cm² at 1234. sandwich.py (hand-only) fails the same 5 frames.
+- **Deeper than 3 mm at 13 frames:**
+  - 1225-1232, falling from 10.46 to 3.34 mm: the lead-in, hand-only (the arm-skin read is the same), with her wrist past its injury limits there;
+  - 1234-1235 at 5.18 mm;
+  - 1270-1272 at 3.27 mm;
+  - 1281-1320 at most 2.99 mm.
+- **QH8d (bkW_QH8d) over 1225-1320:** 0 sandwiched, 0 index over, 0 deeper than 3 mm, deepest 2.93 mm.
+- From 1233 on, both hands are played to within 0.01 mm and 0.2° of b's, so the index-over and depth frames there are b's own.
+
+**Past the dry run's window (for the render, not asked):**
+- **At 1321** his hand steps 124 mm and 45.3°, and his elbow 10.9 cm. b's rows end at 1320 with ease_out 0, and his hand goes back to the table's, with QH8d's offsets.
+- **At 1326** her hand turns 163.7° in a frame, where the hold-on (held at b's last key, 7.15, to 7.45) gives way to QH8d's exit chain (e60b). QH8d's own exit turned 46.6-47.6° a frame at 1323-1324.
+- So D29's clips need its rows through the exit, or an exit chain keyed from D29's end. `EASE_OUT` (frames) is there if a fade back is wanted.
+
+**Slips:**
+- **Several waiters on the same events** (background until-loops and two Monitors) overlapped. One until-loop's condition would have ended at the first gap between Blenders. All ended; nothing was started twice.
+- **A `tail` ran in the wrong directory** (the `cd` was inside a backgrounded list). No effect.
+- **The new scripts were written with the Write tool** (`cfg3z.py`, `play3z.py`, `lead3z.py`, `read3z.sh`, `circ3z.py`) with no name check in the same command. The tool reported each as newly created, so nothing was overwritten. `read3zb.sh`, the cfg copies, the mock dir and the code copy had their checks.
+- **`lead3z.py` copied b's 1232 `shoulder_in_spine2_m` into the mock rows.** So run 2's shoulder read shows 12.8 mm at 1225 (his clavicle moves 12.8 mm in his Spine2 over 1225-1232), which is the mock's error, not the rig's.
+- **It also dropped the mock rows' wrist and world-elbow fields, which made `play3z.py` stop** on run 2's first read. `play3z.py` now skips a missing field (`old_play3z_pre_missing.py` kept). Run 1's output is unchanged on re-run (cmp same).
+- **The code changed while the runs went:**
+  - from_key was added after run 1 launched, and the chain-start fallback after run 2 launched;
+  - both are inert for the earlier runs' configs;
+  - each run's code is kept (`old_dance_run1_3z.py`, `old_dance_run2_3z.py`).
+- **`cfg3z.py` got FROM_KEY after run 1's config was built** (`old_cfg3z_pre_fromkey.py` kept).
+
+**Manifest:** `mf2.py`, 16:19-16:23, rc 0, 73,664 files (`logs/mf2_3z.log`). No other manifest run was going. Nothing committed.
+
+#### Lead agent's review
+
+- **Asked for** while the hold agent finishes round 29 (D29), so the rig is ready when the export lands. b's export (rejected in
+  production log 186) was used only as a format sample and a test signal.
+- **Re-checked myself:** joints.py on rx/QH8e_br/joints.npz, 1225-1320.
+  - His arm (lead2 Left): injury at 1271-1273 only. That is b's own flip, played where b put it.
+  - Her arm (follow3 Right): injury at 1225-1235, the ramp-in onto b's rows, with her elbow not steered before 1232. D29's lead-in
+    from 1225 replaces this.
+  - These match the agent's report.
+- **Accepted as built.** The new code is a separate copy (fz2_s3q_QH8e), with every new option off unless a config names it.
+  - Two things matter most: `his_rot_by_key.exact`, which stops QH8d's offsets lifting his hand by up to 18 cm, and `by_frame`.
+  - The missing chain start (b's `from`) is handled both in cfg3z.py and by the rig's fallback, which prints `CHAINFROM` when used.
+- **Open, outside the clips' window (1235-1320):** at 1321 his hand jumps 124 mm / 45 degrees as the rows end. At 1326 her hand turns
+  164 degrees as the held chain hands over to QH8d's exit. Both belong to the exit, still open (the human's options, human
+  interventions 75). They will be named if a longer cut is shown.
+- **His elbow's swing cap** (DPS_HIS 1500, about 49 degrees a frame) only showed on b's flip. D29 has no flip, so it stays.
+- **Next:** play D29 as QH8e_<x> once my re-check passes, and render the five views cut to 1235-1320 with SKINPUSH and herback's
+  ELEV_CAP=20.
