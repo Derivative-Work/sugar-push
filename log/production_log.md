@@ -41248,3 +41248,457 @@ At most one of this rig's Blenders ran at a time beside the set_library Blender,
   - screen T1 and T2 first, then T3;
   - the full solve on the best.
   - Round 32 is logged next.
+
+## 195. 2026-12-11 — M3/M5: the hold's round 32 on the re-timed bodies: only T1 (her spin earlier and gentler, his upper body as danced) has a route, and only with the hold's speed limits loosened; even then her arm crosses the injury line where the hands' turn starts and in the settle, as in round 31, while his arm stays natural at every frame; at the cup's other end her thumb can't be up with the cup facing in, though cups 50-90 degrees further round can; no D32 (built by a subagent, reviewed by the agent; human interventions 83; decisions 211; production log 194)
+
+### Round 32 (the hold agent, after human intervention 83 and production log 194; about 3 hours at up to 8 processes)
+
+**The coordinator's brief** (00:0x): human interventions 83 / decisions 211, "Re-time the bodies (Recommended)". The hold's rules stay.
+- The rig's stage 4b is making three variants of the tuck at 60. Each comes as a bake plus a capture in bkW_QH8d / rx/QH8dr's formats, frames 1200-1360.
+  - **T1:** her chest's turn from about 1240, at most 12 a frame; his upper body as danced.
+  - **T2:** T1 plus his upper body about -45 more with her.
+  - **T3:** her turn from about 1236, about 10 a frame; his upper body about -70 more.
+  - In all three, the feet, the distance between them, everything to 1232 and everything from about 1310 stay as danced.
+- **The prep, before the bodies arrive:**
+  - the bodies from options or the environment, today's as defaults, checked against h19n's frame read;
+  - one screen script per variant (the tables, the single-frame halo reads, the theta-alone bound) with a one-screen summary;
+  - an estimate of the tables' time.
+- 4 workers for now, ulimit -v about 12 GB.
+- **Correction for the record:** h19n's end has her thumb down (notes28 up_dot -0.967), not up as I wrote in round 31's hand-back. Production log 193.
+
+**The bodies from the environment.**
+- **body28.py:** HOLD_BAKE (a bake folder), HOLD_PIECES (default c60a..c60d, else every subfolder with a poses.npz) and HOLD_CAP (a capture's joints.npz). Relative paths are from the repo root.
+  - The defaults are today's: bkW_QH8d and rx/QH8dr. B.BODIES records them.
+- **view28.py:** HOLD_SHEETCAM (the sheet cameras, default sheetcam3w_QH8d).
+- **exp28.py:** HOLD_REACH (default reach_QH8a6, now also passed to export21b).
+- Every other step (tab28, tabpr28, dp28, ref28, elb28, fin28, guard28, hop29, still28, notes28, tl28, halo31*) reads the bodies through body28.
+- **Records:**
+  - tab28 records the bodies in every table frame;
+  - dp28 refuses a table frame built on other bodies, and records the bodies (and axhard/axwin) in its output;
+  - ref28 records the bodies.
+- **Check:** fin28 rerun on ref28_h19n/elb28_h19n with the defaults (logs/fin28_h19n_check32.log; the JSON is in superseded/) is identical to fin28_h19n.json in every row and key except the timings.
+- The same paths given through the environment resolve to the same BODIES.
+
+**The screen.**
+- **m28/screen32.sh `<tag> <bake> <capture> [pieces]`**; wrappers screen32_T1.sh, _T2.sh and _T3.sh (tags 32T1-32T3) take the bake and the capture.
+  - **0. The bodies** (sum32.py mode=bodies):
+    - the capture's keypoints and the bake's skinning matrices against today's: it stops if anything up to 1232 differs by more than 1 mm, and notes a difference from 1310;
+    - the hand kits (meshes, knuckles, axes, finger poses at 1260) against today's: if identical, lib31d1ps and its hop cache hold;
+    - her and his chests: her onset (3 a frame), last frame at 3 a frame, peak, and the turn by frame.
+  - **1. The natural-tier tables,** as tab30 / tab30_e (nat=1, 1232-1300 every 2) → tab<tag>, tab<tag>_e.
+  - **2. The reads on the full circle** (lib31d1xs):
+    - halo31d: theta allowed per frame, soft and strict. New options: downwin (his palm within 60 of down only through her spin, from step 0) and zwin (the floor, 1250-1290); the defaults reproduce round 31's map exactly.
+    - halo31e at 10, 15 and 20 a frame. New: start=any (the pivot may leave -45 at any frame), out=. It returns the lowest peak, the pivot's start, the peak frame and when it rests at +180.
+    - halo31b: his hand's turn.
+    - halo31 elev=1: her least elevation.
+  - **3. The summary** (sum32.py mode=screen) → screen<tag>.json and logs/screen<tag>_summary.log.
+  - **4. STAGE=full** also builds the base table tab<tag>d (1232-1320) and its pronations, for the full solve.
+- **The baseline on today's bodies** (TABS=tab30 screen32.sh 32D0 ...; screen32D0.json, logs/screen32D0_summary.log):
+  - Her spin runs 1251-1289 (her onset at 3 a frame), with a peak of -17.4 a frame at 1256 and -388 by 1320.
+  - Soft: no route at 10 a frame. At 15 and 20 a frame it peaks at **+285 at 1274 (overshoot 105)**, leaves -45 at 1244-1246 (5-7 frames before her onset), and rests at +180 from 1294-1296.
+  - Strict: no route.
+  - This matches round 31.
+- **For the full solve** (written, tested only as far as the coarse on today's tables):
+  - m28/bodies32.sh: sourced; exports the variant's bodies, his palm-down window and whether the kits are as today's, from screen<tag>.json.
+  - m28/dp32.sh `<tag> <out> "<extras>"`: tab<tag>d, its pronations and tab<tag>_e; lib31d1ps; pole down with axhard 60 over her spin; wyh 0; D29's steps; the floor.
+    - Test on today's tables (TBASE=tab28d TO=tab30_e): it blocks at 1252 as round 31 did, and records the bodies and axwin. The test outputs are in superseded/round32_tests/.
+  - m28/chain32.sh `<tag> <name> <dp.json> "<ref extras>"`: hop29 → ref28 (her elevation soft, du=4, axlim 60 over her spin) → elb28 → fin28 → base30 → still28 keys → guard28. The hop cache is hopcache31ps.json when the kits are identical, else hopcache32_<tag>.json.
+  - m28/finish32.sh `<tag> <name>`: D32 in D29's layout (swivel_mhs32, palm_hs32, d32_export, guard28_D32, notes28_D32, keys, end, timeline).
+- **Time per variant** (measured now: three nat=1 table frames at once, 170 s each, load about 11-15, 24 cores):
+
+| Step | 4 workers | 6 workers |
+|---|---|---|
+| Natural-tier tables (35 frames) | about 26 min | about 17 min |
+| Reads and summary | about 2 min | about 2 min |
+| **The screen** | **about 30 min** | |
+| Base table (45 frames at about 260 s) | about 52 min | about 35 min |
+| Pronations | about 2 min | |
+
+  - Under round 30's heavier load, the natural-tier tables took 26 min at 6 workers. So allow up to about 40 min at 4.
+  - The full solve after the tables: dp about 3 min; hop29 up to about 30 min for a new route (less with cache hits); ref28 about 17 min; elb28/fin28/guard28 about 10 min; the D32 export about 5 min.
+- The timing run's three frames (tab32time) are in superseded/.
+
+**The rig's bodies** (the coordinator, about 00:44): scratch/m3_dance/r42/bkW_QH8d_T{1,2,3}/ (pieces c60a-d, made with fz2r as bkW_QH8d was) and rx/QH8d_T{1,2,3}r/joints.npz; the rig's tables are in out/retime4b_QH8d_T*.json.
+
+| | Her chest | His body | Changed frames |
+|---|---|---|---|
+| T1 | peaks at -11.1 a frame | as danced | 1241-1289 |
+| T2 | as T1 | extra turn up to -45 (chest) and -25 (pelvis) | 1241-1305 |
+| T3 | from 1236, peaks at -9.9 a frame | extra turn up to -70 and -45 | 1237-1305 |
+
+- Everything outside the changed frames is bit-identical to bkW_QH8d; her landing is the danced yaw at 1290.
+- **The floor:** ZWIN per variant is her spin's window (from step 0), never narrower than 1250-1290.
+- **Order:** T1 and T2, then T3, at 4 workers (6 if the load allows).
+- **The pick:** the pivot leaving -45 with her onset, not before; the smallest overshoot past +180; the fewest frames of her elevation past 144; prefer T1 or T2 when close (the rig flags T3's legs).
+- Send the summaries, start the full solve on the best at once, and hand back by about 04:00.
+
+- **Changes for this:**
+  - The screen (screen32.sh), dp32.sh, chain32.sh and bodies32.sh take ZW, her spin widened to at least 1250-1290. halo31.py and halo31b.py gain zwin=; halo31b now reads from 1236.
+  - sum32.py counts her elevation frames past 144 through her spin, and treats the kits as identical to 1e-4. The knuckles are read in the world at 1260, so a re-timed hand there leaves about 2e-6 of rounding.
+- **The base table, assembled (base32.py) rather than rebuilt.** dp28 reads the base only where tabover has no frame (1302-1320), for both the arms and the forearms. So tab<tag>d/ and tab<tag>d_pr/ link tab<tag>_e's frames at 1232-1300 (listed only), and tab28d / tab28d_pr's at 1302-1320 where the bodies are bit-identical, and build the rest.
+  - The captures differ from today's only at T1 1241-1289, T2 1241-1305 and T3 1237-1305 (checked frame by frame over every dancer's keypoints). So T1 builds nothing and T2/T3 build 1302 and 1304.
+  - STAGE=full now runs base32.py, which saves the 45-frame build (about 50 min).
+- **A near miss:** I edited screen32.sh's header while the T1/T2 screens were running it; bash reads scripts by byte offset. The header line was restored to its exact text, so everything up to step 4 is byte-identical to what they started with. Only step 4, which they skip, changed.
+- **Running:** the T1 screen (4 workers) and the T2 screen (2 workers), from 00:45.
+- **Re-using today's table frames where the bodies are identical: tried for the natural-tier tables and withdrawn.**
+  - link32.py wrote T1's 1290-1300 from tab30 / tab30_e with T1's bodies record, after the bit-identity check.
+  - But T1's freshly built 1234 and 1238 (unchanged bodies) differ from tab30_e's in her arrays: cost in 1.4% of states, swivel in 1.9%, forearms in 2.4%, her_m by up to 0.125 in 0.08%. His arrays are identical. So tab30 was built before a later change to her comfort cost, and the current code doesn't reproduce it.
+  - The 12 linked files went to superseded/round32_linked_T1 before the build reached them; T1 builds every frame with today's code. link32.py is kept but unused.
+- **The base table does reproduce:** tab28d's 1310 rebuilt with today's code equals tab28d in every shared array, and its forearms equal tab28d_pr's. The test is in superseded/tab32repro_base_reproducibility. So base32.py's links to tab28d / tab28d_pr at the identical frames hold.
+- **Speed now:** about 310 s a frame (6 of my workers plus the other project's Blender), so T1 is about 45 min at 4 workers and T2 about 90 min at 2.
+
+**T1's screen** (tables 35 frames at 4 workers in 42:25, 00:45-01:28; the reads at 01:29-01:32):
+- **A bug, fixed:** the first pass died at step 2 on a bash syntax error in the window line (a `$(...)` with nested quotes inside `${:-}`).
+  - I replaced it with a `read DW0 ZW0 <<< "$(...)"`. The edit sits after the step-1 command, and the file's bytes up to "# 2." are unchanged (checked with cmp), so the running T2 and T3 screens pick up the fixed line when their tables finish.
+  - The rerun skipped the built tables. The first output is kept in the scratchpad as screen32T1_first.out.
+- **Windows:** palm-down 1246-1285; the floor 1246-1290 (her spin widened to at least 1250-1290). The kits are as today's (1e-4), so lib31d1ps and hopcache31ps.json hold.
+- **Theta alone:**
+  - Soft at dth 15: peak +270 at 1272 (overshoot **90**), leaves -45 at 1240 (**6 before** her onset at 1246), at +180 from 1286.
+  - Soft at dth 20: the same peak, leaves at 1242 (**4 before**), at +180 from 1280.
+  - Soft at dth 10: no route. Strict: no route at any dth.
+- **Her elevation past 144** (his palm down) through her spin: **6 frames** (1262-1268, 1272-1274), worst 13.7.
+- **What closes the low pivot angles:** 1252 allows only +130 or more (soft), and 1260-1272 allow only -45..+25 or +205..+385. The spin itself is still a high-angle corridor.
+- **Today's bodies, re-read with the current sum32 for a like-for-like count** (the first summary is in superseded/round32_screen32D0_first):
+  - peak +285 (overshoot **105**), leaving -45 at 1244-1246 (**5-7 before** her onset at 1251);
+  - **7 frames** past 144 (1262-1268, 1272-1276), worst 13.2.
+- **So T1 against today's:** overshoot 105 to 90; the pivot's lead on her onset 5-7 to 4-6 frames (both moved about 5 frames earlier); elevation 7 to 6 frames.
+
+**T1's coarse, early** (while T2 and T3 screen; base32T1: all 45 base frames linked, none built):
+
+| Run | Settings | Result |
+|---|---|---|
+| dp32T1a | D29's steps | blocked at 1252: the forward seats reach only -20 at 1246 and -30 at 1248; at 1250 only -45A is live (as on today's bodies) |
+| dp32T1p14 | dth 20, na 3, both hands' turns at 40 | blocked at 1276: the rise reaches +25..+30 at 1248 and dies at 1250; then only the before-pivot -45A survives, and it dies at 1274 |
+| dp32T1p17 | p14 plus anchor 0.13 | the same as p14 (so the anchor isn't next) |
+| dp32T1p19 | p17 plus the forearms free in the coarse | **passes end to end** |
+
+- **dp32T1p19's route:** -45 at 1240 → +35 at 1244, +70 at 1246, +100 at 1248, +140 at 1250, +175 at 1252, +215 at 1256, +255 at 1264, peak +300 at about 1270 → the settle: +285 at 1272, +235 at 1276, +205 at 1280, +180 at 1284 → the cup (B) from 1312.
+  - His palm is 28-60 from down through 1244-1284.
+  - Her forearm swings 52 to -38 between 1244 and 1246, about 45 a frame, against the cap of 15.
+- **So on T1, after the turn rates, the forearm cap binds at the pivot's start** (1246-1250). On today's bodies, p14 got through the start and died at the peak (1276).
+- **Two more rungs:**
+  - **dp32T1p16** (turns 40, forearms free, anchor as D29's): the rise gets through, reaching +130..+140 at 1250 and +170..+180 at 1252. Then it dies at 1276, the step down from the peak. So that is where the anchor binds, as on today's bodies (round 31's p14/p16 against p17).
+  - **dp32T1f** (D29's steps with only the forearms free): the pivot never rises (forward seats reach only -20 at 1246) and it dies at 1276.
+- **So on T1 what binds first is still the hands' world-turn rates at the pivot's start (1246-1252)**, as on today's bodies. Next come the forearm caps at the start, which today's bodies didn't hit at turns 40, and then the anchor speed at the step down from the peak (1274-1276).
+- **The fine chain on dp32T1p19, early: h32T1** (chain32.sh, 2 workers, from 01:47; a labelled diagnostic since its coarse is p19's).
+  - The between-frames table reuses hopcache31ps.json: the kits are identical, and the cache is keyed by library poses read on the hands alone, so it doesn't depend on the bodies.
+  - 4 half-step seats and 230 of 754 steps to read. A copy of the cache from before is in the scratchpad.
+  - hop29 took 12:15 at 2 workers (hop29_h32T1.json).
+  - ref28 started at 2 workers. Its six seconds were stopped and it was restarted at 4 workers (01:59), reusing the hop table. The stopped log is in superseded/round32_stopped.
+
+**T2's screen** (tables 35 frames at 2 workers, 00:45-02:05):
+- Its first pass died on the old window line, like T1's; the rerun skipped the tables. T3 started after the fix landed and ran through.
+- **Windows:** palm-down 1246-1285, the floor 1246-1290, the kits as today's. His chest: -19 at 1248, -58 at 1256, -73 at 1264-1272, -62 at 1288, -24 by 1304.
+- **Theta alone: no route, soft or strict, at any dth.** 1260 and 1264 allow nothing; 1256 allows only +170..+240, and 1268 only +215..+300.
+- **What closes 1260-1264** (halo31d on tab32T2_e, 1252-1272):
+  - without the palm-down rule, still none;
+  - **without the floor, +195..+285 with his palm down**;
+  - without both, +130..+305.
+  - So the floor alone closes T2's spin middle (decisions 210's rule, not relaxed).
+- **Her elevation past 144:** 4 frames (1254-1256, 1268-1270), worst 16.8.
+
+**T3's screen** (tables 35 frames at 4 workers in 37:12, 01:28-02:05):
+- **Windows:** her spin 1242-1285 (peak -10.0 a frame at 1252); palm-down 1242-1285; the floor 1242-1290. His chest: -46 at 1248, -89 at 1256, -98 at 1264, -85 at 1288, -24 by 1304.
+- **Theta alone: no route.** 1252-1268 allow nothing.
+- **What closes them:** 1252-1264 stay closed without the floor, without palm-down, and without both (halo31d, 1248-1272). So no halo seat passes both arms' natural tiers there at all. 1268 opens with the floor off (+160..+275).
+- **Her elevation past 144:** 3 frames (1270, 1282-1284), worst 2.6.
+
+**The pick: T1, the only variant with a route.** The D29-step coarse and the ladder are above.
+- The summaries went to the coordinator at about 02:08.
+- The fine chain h32T1 (on dp32T1p19, a labelled diagnostic) is running.
+- **h32T1's fine (ref28, 6:55 at 4 workers):**
+  - The hop table has 163 bad steps of 754; positions never held: 1.5, 4.5, 24.5, 31.5, 32.5, 45.5, 88.5.
+  - The end: thumb_up -0.98, cup_dot_in 0.97.
+- **h32T1's elbows (elb28): both arms blocked at every rate (0.7, 0.85, 1).**
+  - **His arm:** soft run cost 1559; every frame ok in the soft run.
+  - **Her arm:** soft run cost 802886; 17 frames not ok (round 31's h19n had 27):
+
+| Frames | Binding (margin) |
+|---|---|
+| 1233-1234 | high elevation with internal rotation / internal rotation (-20, -71), the A seat before the pivot, as h19n's 1234 |
+| **1246-1249** | **external rotation** -64 / -35 / -17, then elbow hyperextension -4.9; twist 47 a frame at 1246. The pivot's start, now at her onset rather than at h19n's 1240-1245 |
+| 1261-1264 | elbow hyperextension (margin 5.0; not ok on the steps) |
+| 1267 | ulnar deviation -0.2 |
+| **1273-1276** | radial deviation -4.7, **external rotation -14 / -45**, radial deviation -6.0; twist 61 a frame at 1276. The step down from the peak, as h19n |
+| 1285-1286 | high elevation with internal rotation -36 / -9.6; twist 72 a frame, pronation 62 a frame |
+
+  - So the re-timing moved the pivot-start failure with her onset (1240-1245 to 1246-1249) and the settle's failure stayed (1273-1276, 1283-1286).
+- **Running:** fin28's frame read on h32T1. Also tab32T1x, T1's all-tier table at 1248-1254 (4 workers), for halo31f on T1.
+  - halo31f gains tabe=, tabd= and thmax= (defaults: today's tables, seats to +60), to read what forces T1's theta to +130 by 1252.
+
+**The coordinator's third message** (about 02:09):
+- p19 is outside the hold's rules and ends with her thumb down, so it can't become D32.
+- Finish h32T1 as a labelled diagnostic, with no d32_export.
+- HI 83 keeps the rules, so D29's caps stand: rotf 20, roth 15, vmax 0.06, prmax 15, prmaxf 21.
+- **Asks, by about 04:00:**
+  1. h32T1's chain (fin28, guard28, notes28 split), reported as "h32T1 (diagnostic, caps relaxed)", with its rate table checked.
+  2. The smallest relaxation that passes on T1: bisect each cap family from D29's toward p19's (turns, anchor, forearms); for the tightest set, the frames where each cap binds and the peaks against the played peaks.
+  3. The end on T1's bodies: is there an end seat at 1312-1320 (lib28 B/S or the lib31d1 libraries) with the cup's to_middle under 45, her thumb's up_dot over +0.5, and both arms natural?
+  - 2-4 dp runs at a time; fin28 at 4 workers; under about 8 processes. Nothing is D32 unless it passes under D29's caps with the end as HI 78 has it.
+- **Stopped for that budget:** tab32T1x (the all-tier table for halo31f), after 1:12 with no frames written. Its log is in superseded/round32_stopped. halo31f keeps its new options, unused.
+
+**h32T1 (diagnostic, caps relaxed): the chain on dp32T1p19**
+- **Times:** hop29 12:15 (2 workers), ref28 6:55, elb28 at three rates, fin28 2:25, guard28 2:06 (4 workers each).
+- **The coarse route's rates** (rates32.py, new: per-frame steps of the dp path against D29's caps; it writes nothing). They match the coordinator's read:
+
+| Measure | p19's peak | Cap | Steps over the cap |
+|---|---|---|---|
+| Her hand's world turn | 26.7 at 1244-1246 | rotf 20 | 1246, 1250, 1254, 1282 |
+| His hand's world turn | 25.4 at 1244-1246 | roth 15 | 1240, 1244, 1246, 1254, 1270, 1274, 1280, 1282 |
+| Her pronation | 45.0 at 1246 | prmaxf 21 | 34.4 at 1282, 21.8 at 1274, 33.2 at 1236 (the A seat) |
+| His pronation | 25.5 at 1246 | prmax 15 | 22.4 at 1240 |
+| The anchor | 0.149 m at 1272-1274 | vmax 0.06 (the coarse holds 1.5x) | 0.07-0.08 at 1244-1246 and 1284-1298 |
+
+- **The frame read (fin28):** her arm is past injury at:
+  - 1233-1234: internal rotation 77 / 127 past 70, with high elevation 139 / 153;
+  - **1246-1248: external rotation 137 / 108 / 90 past 90**;
+  - **1275: external rotation 118 past 90 and radial deviation 30 past 20; 1276: radial deviation 26 past 20**;
+  - **1285-1286: internal rotation 93 past 70 with high elevation 154; then high elevation 153 with internal rotation 60.**
+  - Her static rules also fail at 1261-1264 (the elbow). His arm is clean at every frame.
+- **base30:**
+  - Hers: 50 of 69 frames past natural: elevation 45 frames (worst 18.6 at 1267), external rotation 8 (64.9 at 1246), internal rotation 4 (71.2 at 1234). Least margin -57.2 at 1234.
+  - His: none past natural; least margin 1.4 at 1239 (radial deviation); K2 at 99% at 1237.
+- **guard28:** 29 steps flagged; over 6 mm at 1232 (8.12), 1236 (9.49), 1246 (7.58), 1253 (7.86) and 1310 (8.48). The worst is 9.49.
+- **notes28 split:** her chest -388.1 = her arm **-174.3** + the pivot **-183.1** + his hand **-30.7** (h19n: -169 / -186 / -33). The pivot about its axis: -45.7 to +185.9.
+- **The end (1320):** cup opening to_middle 12.7 (mouth 25.1), his palm 4.0 from facing her, **her thumb up_dot -0.971 (down)**, his hand 90.7 from as played. The same seat as h19n, against HI 78.
+- **So against h19n:** the re-timing moved the start's failure with her onset (1241-1244 to 1246-1248). The settle's failures stay (1275-1276 and 1285-1286), and so does the end.
+
+**The bisection on T1** (dp32.sh extras, each family from D29's toward p19's with the others at p19's: dth 20, na 3, turns 40/40, vmax 0.13, forearms 90/90):
+
+| Run | Family at | Result |
+|---|---|---|
+| b1a | turns 20/15 | blocked: the rise dies at 1250 (forward to +30 at 1248) |
+| b1b | dth 15, na 2 | blocked: the rise dies at 1250 |
+| b1c | vmax 0.095 | blocked at 1276: the rise passes; the step down from the peak dies |
+| b1d | forearms 30/45 | passes |
+| b2a | turns 30/28 | passes |
+| b2b | dth 15, na 3 | blocked at 1276 |
+| b2c | vmax 0.11 | passes |
+| b2d | forearms 22/33 | passes |
+| b3a | turns 25/21 | passes |
+| b3b | dth 20, na 2 | blocked at 1276 |
+| b3c | vmax 0.10 | passes |
+| b3d | forearms 15/33 | blocked at 1282 (the settle) |
+
+- dth and na aren't in the coordinator's list of caps; dp28's defaults (15, 2) are what D32 would use. So I bisect them as a fourth family: both are needed (dth 20 and na 3).
+- The end table (tab28 nat=1 at 1312-1320, tab32end/tab32end_e, 4 workers) is running for ask 3.
+| b4a | turns 20/21 | passes |
+| b4b | turns 25/15 | passes |
+| b4c | dth 17.5, na 3 | passes |
+| b4d | forearms 22/21 | blocked at 1276 |
+| b5a | turns 20/18 | passes |
+| b5b | turns 22.5/15 | passes |
+| b5c | forearms 22/27 | blocked at 1282 |
+| b5d | forearms 18.5/33 | passes |
+| b6a | turns 20/16.5 | blocked at 1276 |
+| b6b | turns 21/15 | passes |
+| b6c | forearms 22/30 | passes |
+| b6d | forearms 16.5/33 | blocked at 1282 |
+
+- **Each family's tightest pass, the others at p19's:**
+  - **Turns:** her hand 21 with his at D29's 15, or hers at D29's 20 with his 18. Both at D29's (20/15) blocks the rise at 1250.
+  - **The pivot step:** dth 17.5. The seats are 5 apart, so that is 35 per 2-frame step; dth 15 is 30, and 16 is the same as 15. **na 3**: na 2 blocks at 1276.
+  - **The anchor:** vmax 0.10 (0.095 blocks at 1276, the step down from the peak). The coarse holds 1.5x.
+  - **The forearms:** his 18.5 (16.5 blocks at 1282) with hers at 33; hers 30 (27 blocks at 1282) with his at 22.
+- **The played hands** (no pivot; every 2 frames over 1232-1320):
+  - T1: her hand's world turn peaks at 15.9 at 1274 (today's 14.5); his at 4.0 at 1286; the anchor at 0.041 m at 1260.
+  - The coordinator's played forearm peaks: hers 21.0, his 14.7. D29's route peaked at 17.8 (her hand) and 14.7 (his).
+- **Running:** the combinations c1-c4, at 02:24.
+  - c1: everything at its tightest, with turns 21/15;
+  - c2: the same with turns 20/18;
+  - c3: c1 with dth 20;
+  - c4: c1 with forearms 22/33.
+
+**Ask 3, the end on T1's bodies (end32.py, new; tab32end / tab32end_e, tab28 nat=1 at 1312-1320, 8:59 at 4 workers).**
+- T1's bodies at 1312-1320 are bit-identical to today's, so this holds for today's bodies too.
+- **Seats:** 245 distinct (R_rel to 3 decimals): lib28's B (36) and S (120 distinct of 378), and the lib31d1 libraries' entries (A 9, F 80; their 12 B seats are lib28's B -180, so they're counted there).
+- **Criteria:** the cup's to_middle under 45, her thumb's up_dot over +0.5, both margins at least 1. This is over the lattice of her hand's world turns and every anchor offset in the table's box (±0.3 m), as single frames with no route.
+- **Many states meet all three at every frame:**
+  - 1312: 2339 states in 173 seats; 1320: 1443 in 141 seats. Strict and elevation-soft agree: her elevation isn't high at the end.
+  - At 1320: lib28 S 83 seats (830 states), lib28 B 10 (19), lib31d1 F 41 (570), A 7 (24).
+- **But no cup at the halo's end (B at -180 = +180) meets all three at any frame.** The cups that do are lib28 B -270 (k1-k6), -260 (k1-k6, not at 1320) and -230 (k1-k4), i.e. +90, +100 and +130 on the halo's scale.
+- A test on tab28d (the injury tier) at 1320 is kept as end32_test_injtier.json: 6590 states in 218 seats.
+- Rerunning with every B seat's row kept, for the cup at +180's best states. The first output is in superseded/round32_end32_first.
+- **The cups at the end, per seat** (end32.json, B_seats; tab32end_e; margins of -100 or so mean no swivel passes at all, flagged by the table):
+
+| Cup (lib28 B) | Halo scale | 1312: all three / both natural | 1316 | 1320 | Best natural state |
+|---|---|---|---|---|---|
+| -270 | +90 | 52 / 1313 | 30 / 873 | 15 / 569 | to_middle 31-33, up_dot 0.78, worst margin 1.4-2.5 (or 5.0 at to_middle 31-45) |
+| -260 | +100 | 11 / 507 | 6 / 298 | 0 / 193 | 1312: 28.9 / 0.51 / 1.2; 1320: 57.8 / 0.55 |
+| -230 | +130 | 8 / 295 | 4 / 180 | 4 / 121 | 38 / 0.78 / 4.5-5.0 |
+| **-180** | **+180 (the halo's end, h19n and h32T1)** | **0 / 176** | **0 / 117** | **0 / 82** | **1312: to_middle 58.8, up_dot 0.52; 1316: 74.9 / 0.27; 1320: 57.7 / 0.59**. With the cup in and the thumb up, no swivel passes for either arm (her -101..-103, his -102..-109) |
+| -135 | +225 | 0 | 0 | 0 | 73 / 0.26 |
+| -120 | +240 | 0 | 0 | 0 | 66-83 / 0.03-0.16 |
+
+  - So with the cup at +180, the end can't meet HI 78 in the natural tier. The nearest natural states miss the inward cup by about 13 degrees (to_middle 58 against 45), with her thumb only just up (0.52-0.59). With the cup in and her thumb up, both arms fail outright.
+  - The cups at -270 / -230 (+90 / +130) meet all three at every end frame. Their best states sit 10-20 cm off the danced anchor (D about [0, +0.2, 0..+0.2] m).
+  - **This is the conflict for the human:** the halo settles clockwise to the cup at +180, and that cup's end can't have her thumb up with the cup facing in. An end that meets HI 78 needs the settle to run on to +130..+90, about 50-90 degrees more, or the end seat to change.
+- **The combinations fail:** c1, c2 and c3 block at 1252, and c4 at 1276. In every one the rise reaches only +30 at 1248 and dies at 1250. Then T1d1-d4 (c4 plus one family loosened: vmax 0.13, turns 25/21, dth 20, forearms 30/45) all still die at the rise.
+  - So the families' single minima don't add up: the rise needs two or more loosened together.
+- **Next, a greedy search in the order turns, anchor, forearms.** dth 20 and na 3 are kept as round 31's halo base: they aren't among the coordinator's caps, though dth 15 / na 2 block on their own. Turns are fixed at 21/15, and the anchor runs at 0.06 / 0.08 / 0.10 / 0.115 (g2a-d).
+- **The greedy search, turns first** (dth 20, na 3, turns 21/15; the others at p19's until fixed):
+
+| Run | Anchor | Forearms (his/hers) | Result |
+|---|---|---|---|
+| g2a / g2b | 0.06 / 0.08 | free | blocked at 1276 (the rise passes; the step down from the peak dies) |
+| g3a | 0.09 | free | blocked at 1276 |
+| **g2c** / g2d | **0.10** / 0.115 | free | passes |
+| g3b / g3c / g3d | 0.10 | 18.5/30, 22/33, 30/45 | all die at the rise (1250) |
+| g4a | 0.10 | free/45 | dies at the rise |
+| g4b, g4c, g4d | 0.10 | 30/free, 45/60, 60/60 | pass |
+| **g5a** / g5b / g5d | 0.10 | **15/60** (D29's for his), 22/60, 30/60 | pass |
+| g5c | 0.10 | 30/52.5 | dies at the rise |
+
+  - With the turns at 21/15 the rise carries her forearm instead. g2c's route (rates32) has her pronation at **59.8 a frame at 1242-1244** and 44.4 at 1280-1282, his at 21.1 at 1238-1240. Her turn peaks at 20.1, his at 14.5, the anchor at 0.149 m (1272-1274).
+- **Running** (02:35): g6a (forearms 15/56), and a forearms-first set at forearms 22/33 (f1: turns 25/21 with anchor 0.13; f2: turns 30/28 with anchor 0.13; f3: turns 25/21 with anchor 0.10).
+- **More runs:**
+
+| Run | Turns | Anchor | Forearms | Result |
+|---|---|---|---|---|
+| g6a | 21/15 | 0.10 | 15/56 | dies at the rise |
+| a1 | 20/15 | 0.10 | 15/60 | dies at the rise (so her hand's turn needs 21 here) |
+| f1 / f3 | 25/21 | 0.13 / 0.10 | 22/33 | die at the rise |
+| f2 | 30/28 | 0.13 | 22/33 | dies at the rise |
+| f4 | 35/35 | 0.13 | 22/33 | passes |
+| f5 | 40/28 | 0.13 | 22/33 | passes |
+| f6 | 28/40 | 0.13 | 22/33 | dies at the rise |
+| f7 | 40/40 | 0.10 | 22/33 | passes |
+| f8 / f9 / f10 | 35/15, 35/21, 32/28 | 0.10 | 22/33 | die at the rise |
+| f11 / f12 | 35/35, 40/28 | 0.10 | 22/33 | pass |
+| f13 | 35/28 | 0.13 | 22/33 | passes |
+| f14 | 40/21 | 0.13 | 22/33 | the rise passes; dies at 1282 (the settle) |
+
+- **Set A (turns first): rotf 21, roth 15, vmax 0.10, prmax 15, prmaxf 60** (dth 20, na 3), dp32T1g5a. Each value is the tightest that passes with the others at theirs: her hand 20, her forearm 56, and the anchor 0.09 each block.
+  - **Where each cap binds** (rates32 on g5a):
+    - her hand's turn 20.1 at 1242-1244 (and 20.0 at 1256-1258 and 1274-1276);
+    - his hand's turn 14.5 at 1240-1242;
+    - the anchor 0.149 m at 1272-1274 (the coarse holds vmax at 1.5x);
+    - **her forearm 59.8 at 1242-1244** (44.4 at 1280-1282, 34.5 at 1234-1236);
+    - his forearm 14.6 at 1278-1280.
+  - **Against the played peaks:** her hand 15.9, his hand 4.0, the anchor 0.041, her forearm 21.0, his 14.7.
+  - The route: -45 at 1240, +35 at 1244, +100 at 1248, +150 at 1252, +175 at 1256, +250 at 1264, peak about +300 at 1270, back to +250 at 1276, +215 at 1280, +180 at 1284. **The end is B6 with her thumb -0.96, the same seat.** His palm is 38-60 from down through 1246-1284.
+- **Set B (forearms first), being narrowed:** forearms 22/33 need turns of about 35/28 to 35/35. With the anchor at 0.10, 35/35 and 40/28 pass, and 32/28 dies at the rise.
+- **Running** (02:42):
+  - the fine chain h32T1g5a on set A's route (4 workers), a labelled diagnostic for the frame read;
+  - f15-f17: turns 35/28 with the anchor at 0.10 and forearms 22/33, 18.5/33 and 22/30.
+- **Set B narrowed** (dth 20, na 3, anchor 0.10):
+
+| Run | Turns | Forearms | Result |
+|---|---|---|---|
+| f15 | 35/28 | 22/33 | passes |
+| f16 | 35/28 | 18.5/33 | passes |
+| f17 | 35/28 | 22/30 | passes |
+| **f18** | 35/28 | **18.5/30** | passes |
+| f19 | 35/28 | 15/33 | blocked at 1276 |
+| f20 | 35/28 | 22/27 | blocked at 1282 |
+| f21 | 35/28, anchor 0.09 | 18.5/30 | blocked at 1276 |
+| f22 / f23 | 35/25, 33/28 | 18.5/30 | pass |
+| **f24** | **33/25** | 18.5/30 | **passes** |
+| f25 / f26 | 33/21, 30/25 | 18.5/30 | blocked at 1252 |
+
+- **Set B (forearms first): rotf 33, roth 25, vmax 0.10, prmax 18.5, prmaxf 30** (dth 20, na 3), dp32T1f24.
+  - **Where each cap binds** (rates32 on f24):
+    - her hand's turn 32.9 at 1238-1240 (the A seat's ease, before the pivot leaves), 30.9 at 1280-1282, 25.5 at 1240-1242;
+    - his hand's turn 24.5 at 1280-1282, 23.4 at 1240-1242;
+    - the anchor 0.149 m at 1272-1274;
+    - her forearm 28.3 at 1280-1282 (27.4 at 1234-1236);
+    - his forearm 17.8 at 1280-1282.
+  - The route is as set A's, with the settle a step later: +240 at 1276, +230 at 1280, +180 at 1284. **The end is again B6 with her thumb -0.96.**
+- **So the trade-off on T1:** either the hands' turns stay near D29's and her forearm takes about 60 a frame at the rise (set A, 2.9x the played 21.0), or the forearms stay near 1.2-1.4x D29's and both hands turn about 1.65x (hers) and 1.7x (his) D29's caps (set B). Both need the anchor at 0.10 against 0.06, for the step down from the peak at 1272-1276.
+  - dth 20 / na 3 are needed in both (round 31's halo base).
+  - Nothing under D29's caps passes, and every route ends in the same B6 seat with her thumb down.
+- **h32T1g5a (diagnostic, caps relaxed to set A): the fine chain on dp32T1g5a** (chain32.sh at 4 workers, 02:42-02:54; hop29 reused most of hopcache31ps, with 30 steps to read).
+  - **elb28:** her arm blocked at every rate. His arm passes at rate 1 (blocked at 0.7 and 0.85). Her 19 frames not ok:
+    - 1233-1234 (high elevation with internal rotation);
+    - **1241-1243** (external rotation -40, twist 83 a frame and pronation -70 a frame at 1241; wrist extension);
+    - 1260-1265 (elbow / the reach cone);
+    - **1271-1275** (external rotation -35 at 1273; twist 59 a frame at 1274);
+    - **1284-1285** (high elevation with internal rotation -37).
+  - **The frame read (fin28):** her arm is past injury at:
+    - 1233-1234: internal rotation 92 past 70, high elevation 153;
+    - **1241-1243: external rotation 113 / 91 past 90, wrist extension 76 / 72 past 70**;
+    - **1272-1274: external rotation 92 / 108 past 90, then radial deviation 23 past 20 with high elevation 152**;
+    - **1284-1285: internal rotation 94 past 70 with high elevation 156.**
+    - Her static rules also fail at 1260-1265. His arm is clean.
+  - **base30:** hers 43 of 69 frames past natural (elevation 39, worst 16.1; external rotation 7, worst 40.7 at 1241); his none, least margin 5.0.
+  - **guard28:** 29 steps flagged; over 6 mm at 1233, 1237 (9.49), 1246, 1256, 1259 and 1310.
+  - **notes28 split:** -388.1 = her arm -177.0 + the pivot -182.6 + his hand -28.5.
+  - **The end:** cup to_middle 12.3, **her thumb -0.97**.
+  - **So set A moves the start's failure earlier again (1241-1243), and the settle's (1272-1274, 1284-1285) stays.** Holding the hands' turns near D29's in the coarse doesn't keep her arm out of injury in the fine.
+
+**Where round 32 stands** (about 03:00):
+- **The screens:** T1 is the only variant with a route. T2's spin middle (1260-1264) is closed by the floor alone. T3's (1252-1264) is closed in the natural tier itself, with or without the floor and palm-down.
+- **T1 under D29's caps:** blocked at 1252. The hands' world-turn rates bind first at the pivot's start, as on today's bodies. **No D32.**
+- **h32T1 (diagnostic, caps relaxed to p19):** her arm past injury at 1233-1234, 1246-1248, 1275-1276 and 1285-1286; the end B6 with her thumb down (-0.97). The coordinator's rate table checks out.
+- **The smallest relaxations that pass on T1 (coarse):**
+
+| Set | Turns (rotf/roth) | Anchor | Forearms (prmax/prmaxf) |
+|---|---|---|---|
+| A, turns first | 21/15 | 0.10 | 15/60 |
+| B, forearms first | 33/25 | 0.10 | 18.5/30 |
+
+  - Both need dth 20 and na 3. The single-family minima with the rest loose don't combine.
+  - Set A's fine (h32T1g5a) still breaks her arm at injury at the start (1241-1243) and in the settle (1272-1274, 1284-1285).
+- **The end (T1's bodies at 1312-1320 = today's):** the halo's cup at +180 can't meet HI 78 in the natural tier. Its nearest natural states have the cup 58 from inward with her thumb at 0.52-0.59, and the cup inward with the thumb up fails both arms outright. lib28's cups at -270 / -260 / -230 (+90 / +100 / +130) and many S seats meet all three. So the end conflict holds whatever the re-timing, and it goes to the human.
+- **New and changed files** (all in m28; nothing in blender/, scratch/m3_dance/r42/ or sibling projects):
+  - new: base32.py, link32.py (unused), rates32.py, end32.py;
+  - changed: halo31f.py (tabe/tabd/thmax, defaults as before), screen32.sh (the window line; step 4 runs base32), chain32.sh (its closing line).
+- **Outputs:**
+  - screen32T1/T2/T3.json and the logs;
+  - halo31*_32T{1,2,3}* (including halo31d_32T2_e_{nodown,nofloor,neither} and _32T3_);
+  - base32T1.json, tab32T1d/ and tab32T1d_pr/ (links);
+  - dp32T1{a,p14,p16,p17,p19,f,b1a..b6d,c1..c4,d1..d4,g2a..g6a,a1,f1..f26}.json;
+  - hop29 / ref28 / elb28 / fin28 / base30 / guard28 / notes28 for h32T1 and h32T1g5a, and still28 keys for both;
+  - tab32end/, tab32end_e/, end32.json, end32_test_injtier.json.
+- **In archive/m3_grip2_round28/superseded/:**
+  - round32_linked_T1, tab32repro_base_reproducibility and round32_screen32D0_first;
+  - round32_end32_first;
+  - round32_stopped (ref28_h32T1 at 2 workers, tab32T1x).
+- No commits.
+
+#### Lead agent's review
+
+- **Asked for** after human intervention 83 and decisions 211:
+  - screen the rig's T1-T3 (production log 194);
+  - run the full solve on the best;
+  - build D32 in D29's layout if it passes;
+  - otherwise report what binds.
+  - My calls:
+    - the floor per variant over her spin's window, never narrower than 1250-1290;
+    - T1 or T2 preferred when close.
+  - My third message (about 02:09):
+    - dp32T1p19 is outside the hold's rules, so no D32 from it;
+    - the h32T1 chain is to be reported as a diagnostic;
+    - the smallest relaxation that passes is to be found by bisection;
+    - the end seats at 1312-1320 are to be screened for HI 78.
+- **My re-checks:**
+  - **p19's rates** (my own per-frame read of the coarse path, before the agent's `rates32.py`):
+    - the hands' world turn peaks at 26.7 (hers) and 25.4 (his) at 1246;
+    - her pronation reaches 45.0 at 1246 and 34.4 at 1282, his 25.5 at 1246;
+    - D29's route peaked at 17.8 and 14.7 (hands) and 20.1 and 14.0 (forearms).
+    - The agent's table agrees.
+  - **The frame reads** (fin28 rows, my read of `her_injury` / `him_injury` / `him_natural`):
+    - h19n: her arm past injury at 1234, 1241-1244, 1276, 1283-1284;
+    - h32T1: 1233-1234, 1246-1248, 1275-1276, 1285-1286;
+    - h32T1g5a: 1233-1234, 1241-1243, 1272-1274, 1284-1285.
+    - In all three his arm has no injury frame and no frame past natural.
+  - **The end** (end32.json, B seats per frame):
+    - lib28 B -180, the halo's end at +180, has 0 seats meeting all three criteria at every frame 1312-1320. Its best natural states are to_middle 58.8 with up_dot 0.52 (1312), and 74.9 with 0.27 (1314-1318).
+    - B -270 (+90) meets all three in 12 of 12 seats at every frame.
+    - B -230 (+130) meets them in 8-12 seats.
+  - **The ends of p19, h32T1 and h32T1g5a** are all the same B6 seat with her thumb down: her_thumb_up -0.96 from 1312 in p19, and notes28 -0.971 and -0.97.
+- **By eye** (`keys28_h32T1_1.png`, `_2.png`):
+  - Through the spin his hand lies flat on hers, palm to palm. It is a high five at counts 3.50-4.00 from his side, and his hand lies flat over hers through 4.25-5.25.
+  - From 5.50 to the end (7.15), his hand lies across hers with the palms together and the fingers opposed. That is not a cup, and her thumb is underneath.
+  - It reads like round 31's h19n (production log 193), not the cup human intervention 80 asked for. Not shown to the human: it is a diagnostic with injury frames.
+- **What round 32 shows:**
+  - Re-timing her body gains a little: overshoot 105 → 90, frames of her elevation past 144 7 → 6. But the start's failure moves with her onset, and the settle's failure and the end don't change.
+  - The speed caps are not the root. With the caps relaxed to either smallest set, the fine read still puts her arm past injury at the start and in the settle.
+  - In every chain since round 30, his arm stays inside its natural range at every frame while hers crosses injury. The hold leans entirely on her arm.
+  - Round 31 found that his natural range forces the pivot up to +70 by 1250, ahead of her body. T1's screen shows the same corridor: 1252 allows only +130 or more. The agent's halo31f read of which arm closes it on T1 was stopped for the time budget, so that is round 31's finding, not re-confirmed on T1.
+- **The end:** HI 75 ("the cup's other end") and HI 78 ("his cup faces inwards and her thumb is up") can't both hold on these bodies with both arms natural. HI 79 allowed her hand to turn past the other end. Even so, the two are the human's own instructions in conflict, so the choice goes to them.
+- **No agent finding rejected.** The agent added dth/na as a fourth family to the bisection. dp28's defaults (15, 2) block on their own, so both sets need round 31's halo base (20, 3). Noted, not a rule change.
+- **The agent's near miss** (editing screen32.sh's header while two screens ran it) was caught and restored byte for byte; recorded in the draft.
+- **To the human:**
+  1. Her arm through the spin's start and settle: his arm past natural where needed (soft and costed, injury hard for both), her hand sliding in his at those moments, or parking the main couple's tuck.
+  2. The end: the cup facing in with her thumb up 50-90 degrees past the cup's other end, or the cup's other end with her thumb down.

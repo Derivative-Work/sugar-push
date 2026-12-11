@@ -1,0 +1,35 @@
+245 distinct seats {'A': 9, 'F': 80, 'B': 36, 'S': 120}
+1312 tab32end states meeting all three: 2339 in 173 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 43.5, 'up_dot': 0.923, 'her_m': 5.0, 'his_m': 6.7, 'miss': 0.0, 'o': 2439, 'k': 99, 'D': [-0.1, -0.3, -0.2]} | cup+thumb, best margin: ('S', -93.7, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 6.7, 'to_middle_deg': 43.5, 'up_dot': 0.923})
+1312 tab32end_e states meeting all three: 2339 in 173 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 43.5, 'up_dot': 0.923, 'her_m': 5.0, 'his_m': 6.7, 'miss': 0.0, 'o': 2439, 'k': 99, 'D': [-0.1, -0.3, -0.2]} | cup+thumb, best margin: ('S', -93.7, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 6.7, 'to_middle_deg': 43.5, 'up_dot': 0.923})
+1314 tab32end states meeting all three: 2112 in 177 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 27.6, 'up_dot': 0.878, 'her_m': 4.8, 'his_m': 11.4, 'miss': 0.0, 'o': 2448, 'k': 99, 'D': [-0.1, -0.3, -0.2]} | cup+thumb, best margin: ('S', 97.3, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 5.3, 'to_middle_deg': 36.4, 'up_dot': 0.832})
+1314 tab32end_e states meeting all three: 2112 in 177 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 27.6, 'up_dot': 0.878, 'her_m': 4.8, 'his_m': 11.4, 'miss': 0.0, 'o': 2448, 'k': 99, 'D': [-0.1, -0.3, -0.2]} | cup+thumb, best margin: ('S', 97.3, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 5.3, 'to_middle_deg': 36.4, 'up_dot': 0.832})
+1316 tab32end states meeting all three: 1997 in 173 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 44.3, 'up_dot': 0.879, 'her_m': 1.6, 'his_m': 2.8, 'miss': 0.0, 'o': 2429, 'k': 105, 'D': [-0.1, -0.2, -0.3]} | cup+thumb, best margin: ('S', -93.7, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 8.9, 'to_middle_deg': 28.4, 'up_dot': 0.878})
+1316 tab32end_e states meeting all three: 1997 in 173 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 44.3, 'up_dot': 0.879, 'her_m': 1.6, 'his_m': 2.8, 'miss': 0.0, 'o': 2429, 'k': 105, 'D': [-0.1, -0.2, -0.3]} | cup+thumb, best margin: ('S', -93.7, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 8.9, 'to_middle_deg': 28.4, 'up_dot': 0.878})
+1318 tab32end states meeting all three: 1806 in 154 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 39.0, 'up_dot': 0.923, 'her_m': 1.3, 'his_m': 7.3, 'miss': 0.0, 'o': 2439, 'k': 106, 'D': [-0.1, -0.2, -0.2]} | cup+thumb, best margin: ('S', 76.8, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 6.1, 'to_middle_deg': 32.1, 'up_dot': 0.781})
+1318 tab32end_e states meeting all three: 1806 in 154 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 39.0, 'up_dot': 0.923, 'her_m': 1.3, 'his_m': 7.3, 'miss': 0.0, 'o': 2439, 'k': 106, 'D': [-0.1, -0.2, -0.2]} | cup+thumb, best margin: ('S', 76.8, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 6.1, 'to_middle_deg': 32.1, 'up_dot': 0.781})
+1320 tab32end states meeting all three: 1443 in 141 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 36.8, 'up_dot': 0.878, 'her_m': 1.6, 'his_m': 8.3, 'miss': 0.0, 'o': 2448, 'k': 107, 'D': [-0.1, -0.2, -0.1]} | cup+thumb, best margin: ('S', 97.3, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 13.4, 'to_middle_deg': 32.9, 'up_dot': 0.781})
+1320 tab32end_e states meeting all three: 1443 in 141 seats; best S -93.7 lib28.json 76 {'to_middle_deg': 36.8, 'up_dot': 0.878, 'her_m': 1.6, 'his_m': 8.3, 'miss': 0.0, 'o': 2448, 'k': 107, 'D': [-0.1, -0.2, -0.1]} | cup+thumb, best margin: ('S', 97.3, 'lib28.json', {'worst_m': 5.0, 'her_m': 5.0, 'his_m': 13.4, 'to_middle_deg': 32.9, 'up_dot': 0.781})
+wrote end32.json
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/end32.py"
+	User time (seconds): 106.11
+	System time (seconds): 8.26
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:54.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 253868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2487802
+	Voluntary context switches: 33
+	Involuntary context switches: 237
+	Swaps: 0
+	File system inputs: 32600
+	File system outputs: 3248
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

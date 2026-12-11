@@ -1,0 +1,49 @@
+frames from tab30_e [1232, 1234, 1236, 1238, 1240, 1242, 1244, 1246, 1248, 1250, 1252, 1254, 1256, 1258, 1260, 1262, 1264, 1266, 1268, 1270, 1272, 1274, 1276, 1278, 1280, 1282, 1284, 1286, 1288, 1290, 1292, 1294, 1296, 1298, 1300]
+library 125 entries, 19 not passing: [('A', 1, np.float64(45.5488674754033)), ('A', 3, np.float64(45.32932048524198)), ('F', 0, np.float64(-105.0)), ('F', 0, np.float64(-110.0)), ('F', 0, np.float64(-115.0)), ('F', 0, np.float64(-120.0)), ('F', 0, np.float64(-125.0)), ('F', 0, np.float64(-135.0)), ('F', 0, np.float64(-145.0)), ('F', 0, np.float64(-150.0)), ('F', 0, np.float64(-155.0)), ('F', 0, np.float64(-160.0)), ('F', 0, np.float64(-165.0)), ('F', 0, np.float64(-170.0)), ('F', 0, np.float64(-175.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-210.0)), ('F', 0, np.float64(-390.0)), ('F', 0, np.float64(-415.0))]
+frames 45 every 2 lattice 4000 neighbours <= 129 1
+start: lattice orientation 8.1 deg from start28's; her margin there -107.6, his 1.9
+start free: {'n': 45, 'best_cost': 724.6673083658557, 'her_humerus': 59.07226619270527, 'her_forearm': 82.85715999299339, 'his_humerus': 42.31981820340173, 'his_forearm': 27.815165644924523, 'his_hand': 37.94613060533546}
+1234 live seats (th_true:phase, back marked b): -46A
+1234 states 62 phases {'A': 62, 'F': 0, 'B': 0} 42
+1236 live seats (th_true:phase, back marked b): -46A -45A
+1236 states 136 phases {'A': 136, 'F': 0, 'B': 0} 42
+1238 live seats (th_true:phase, back marked b): -46A -45A
+1238 states 194 phases {'A': 194, 'F': 0, 'B': 0} 42
+1240 live seats (th_true:phase, back marked b): -46A -45A
+1240 states 173 phases {'A': 173, 'F': 0, 'B': 0} 42
+1242 live seats (th_true:phase, back marked b): -46A -45A
+1242 states 312 phases {'A': 312, 'F': 0, 'B': 0} 42
+1244 live seats (th_true:phase, back marked b): -46A -45F -45A
+1244 states 408 phases {'A': 380, 'F': 28, 'B': 0} 42
+1246 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F -25F -20F -15F
+1246 states 371 phases {'A': 245, 'F': 126, 'B': 0} 42
+1248 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F -25F -20F -15F -10F -5F 0F 5F 10F 15F
+1248 states 71 phases {'A': 17, 'F': 54, 'B': 0} 42
+1250 live seats (th_true:phase, back marked b): -46A -45A
+1250 states 10 phases {'A': 10, 'F': 0, 'B': 0} 42
+1252 live seats (th_true:phase, back marked b): 
+1252 states 0 phases {'A': 0, 'F': 0, 'B': 0} 42
+blocked at 1252
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/dp28.py tab=tab28d pr=tab28d_pr tabover=tab30_e axhard=60 axwin=1251,1289 wcf=5 wfg=10 wax=20 pole=down wyh=0 wpw=0.5 wra=10 pivax=60 dmax=0.3 dsc=0.15 start=free ws=10 vmax=0.06 wpr=0.1 prmax=15 prmaxf=21 wth1=2000 zmin=-0.05 warm=0.15 wcup=5000 thlog=1 out=dp32D0test.json"
+	User time (seconds): 41.21
+	System time (seconds): 0.56
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:42.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1155732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 401551
+	Voluntary context switches: 64
+	Involuntary context switches: 277
+	Swaps: 0
+	File system inputs: 12200
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
