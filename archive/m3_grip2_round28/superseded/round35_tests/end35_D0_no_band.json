@@ -1,0 +1,3385 @@
+{
+ "frames": [
+  1312,
+  1314,
+  1316,
+  1318,
+  1320
+ ],
+ "cups": [
+  {
+   "label": "lib28 -270 k6",
+   "th": -270,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true
+  },
+  {
+   "label": "lib28 -260 k6",
+   "th": -260,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true
+  },
+  {
+   "label": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+   "th": -230.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+   "th": -230.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+   "th": -230.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+   "th": -260.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+   "th": -260.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+   "th": -260.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+   "th": -270.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+   "th": -250.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+   "th": -255.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+   "th": -255.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+   "th": -265.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+   "th": -265.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+   "th": -265.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+   "th": -275.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+   "th": -275.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+   "th": -275.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+   "th": -275.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+   "th": -280.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+   "th": -280.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+   "th": -280.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  }
+ ],
+ "rstep": 5.0,
+ "pstep": 0.025,
+ "seedm": 200.0,
+ "out": [
+  {
+   "frame": 1312,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 726615,
+     "n_geometry": 396066,
+     "n_her_natural": 36835,
+     "n_his_injury_free": 6914,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -0.2,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 23,
+      "radial deviation": 5470,
+      "ulnar deviation": 82,
+      "wrist flexion": 1339
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3063,
+      "internal rotation": 74,
+      "pronation": 2,
+      "supination": 12149,
+      "ulnar deviation": 21547
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 716210,
+     "n_geometry": 361513,
+     "n_her_natural": 62038,
+     "n_his_injury_free": 14202,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.7,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 4,
+      "radial deviation": 11219,
+      "wrist flexion": 2979
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 1,
+      "external rotation": 1427,
+      "internal rotation": 47,
+      "pronation": 1,
+      "supination": 15384,
+      "ulnar deviation": 45178
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 758590,
+     "n_geometry": 200973,
+     "n_her_natural": 70080,
+     "n_his_injury_free": 5795,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -80.4,
+     "his_best_margin_where_her_ok": -15.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 30,
+      "internal rotation": 121,
+      "pronation": 3,
+      "radial deviation": 3706,
+      "wrist extension": 609,
+      "wrist flexion": 1326
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 481,
+      "pronation": 57,
+      "supination": 2359,
+      "ulnar deviation": 67183
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 758590,
+     "n_geometry": 200973,
+     "n_her_natural": 71603,
+     "n_his_injury_free": 5795,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -82.7,
+     "his_best_margin_where_her_ok": -15.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 30,
+      "internal rotation": 98,
+      "pronation": 4,
+      "radial deviation": 3700,
+      "wrist extension": 625,
+      "wrist flexion": 1338
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 465,
+      "pronation": 59,
+      "supination": 2528,
+      "ulnar deviation": 68551
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 737415,
+     "n_geometry": 227518,
+     "n_her_natural": 90017,
+     "n_his_injury_free": 10426,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -18.5,
+     "his_best_margin_where_her_ok": -7.8,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 8628,
+      "ulnar deviation": 342,
+      "wrist flexion": 1456
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 811,
+      "internal rotation": 3,
+      "pronation": 159,
+      "supination": 7396,
+      "ulnar deviation": 81648
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 716210,
+     "n_geometry": 361513,
+     "n_her_natural": 62038,
+     "n_his_injury_free": 14202,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.7,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 4,
+      "radial deviation": 11219,
+      "wrist flexion": 2979
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 1,
+      "external rotation": 1427,
+      "internal rotation": 47,
+      "pronation": 1,
+      "supination": 15384,
+      "ulnar deviation": 45178
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 731850,
+     "n_geometry": 384779,
+     "n_her_natural": 32254,
+     "n_his_injury_free": 10574,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -7.3,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 17,
+      "radial deviation": 8359,
+      "ulnar deviation": 5,
+      "wrist flexion": 2193
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 936,
+      "internal rotation": 4,
+      "supination": 7527,
+      "ulnar deviation": 23787
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 734175,
+     "n_geometry": 390295,
+     "n_her_natural": 34042,
+     "n_his_injury_free": 7730,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -4.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 30,
+      "radial deviation": 6654,
+      "ulnar deviation": 22,
+      "wrist flexion": 1024
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1862,
+      "internal rotation": 68,
+      "supination": 9846,
+      "ulnar deviation": 22266
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 726615,
+     "n_geometry": 396066,
+     "n_her_natural": 36835,
+     "n_his_injury_free": 6914,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -0.2,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 23,
+      "radial deviation": 5470,
+      "ulnar deviation": 82,
+      "wrist flexion": 1339
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3063,
+      "internal rotation": 74,
+      "pronation": 2,
+      "supination": 12149,
+      "ulnar deviation": 21547
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 750590,
+     "n_geometry": 348405,
+     "n_her_natural": 91156,
+     "n_his_injury_free": 27382,
+     "n_all": 1,
+     "n_all_outside_box": 38,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 7.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 55,
+      "radial deviation": 21152,
+      "wrist flexion": 6136
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 4,
+      "external rotation": 1436,
+      "internal rotation": 21,
+      "pronation": 11,
+      "radial deviation": 18,
+      "supination": 21731,
+      "ulnar deviation": 67896
+     },
+     "best": {
+      "her_m": 1.1,
+      "his_m": 1.5,
+      "to_middle": 40.7,
+      "up_dot": 0.914,
+      "palm": 149.2,
+      "anchor_off_play_cm": [
+       -2.5,
+       -27.5,
+       5.0
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -3.0,
+       -27.4,
+       5.0
+      ],
+      "anchor_norm_cm": 28.1,
+      "Rf": [
+       [
+        -0.5985133194597122,
+        -0.4044696139953164,
+        0.6915100417085761
+       ],
+       [
+        0.26733742128551724,
+        -0.9145458607349402,
+        -0.30354006620707896
+       ],
+       [
+        0.7551903797121138,
+        0.0031937387287915356,
+        0.6554977425004649
+       ]
+      ],
+      "P": [
+       0.48475233458622935,
+       -2.4508090488009437,
+       1.3352632780986837
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 793905,
+     "n_geometry": 267940,
+     "n_her_natural": 50103,
+     "n_his_injury_free": 8719,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -9.2,
+     "his_best_margin_where_her_ok": -3.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 8476,
+      "wrist flexion": 243
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1142,
+      "internal rotation": 49,
+      "pronation": 10,
+      "supination": 11724,
+      "ulnar deviation": 37178
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 716515,
+     "n_geometry": 365253,
+     "n_her_natural": 58126,
+     "n_his_injury_free": 10100,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.3,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 7,
+      "radial deviation": 7415,
+      "wrist flexion": 2678
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 3,
+      "external rotation": 1533,
+      "internal rotation": 43,
+      "pronation": 2,
+      "supination": 15426,
+      "ulnar deviation": 41119
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 781565,
+     "n_geometry": 271803,
+     "n_her_natural": 46501,
+     "n_his_injury_free": 7616,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -9.9,
+     "his_best_margin_where_her_ok": -3.8,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 7323,
+      "wrist flexion": 293
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1550,
+      "internal rotation": 34,
+      "supination": 12565,
+      "ulnar deviation": 32352
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 735300,
+     "n_geometry": 384471,
+     "n_her_natural": 67462,
+     "n_his_injury_free": 14502,
+     "n_all": 0,
+     "n_all_outside_box": 1,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 1.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 11,
+      "radial deviation": 12147,
+      "ulnar deviation": 4,
+      "wrist flexion": 2339
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 1,
+      "external rotation": 3170,
+      "internal rotation": 25,
+      "pronation": 1,
+      "supination": 19896,
+      "ulnar deviation": 44368
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 735300,
+     "n_geometry": 384471,
+     "n_her_natural": 83353,
+     "n_his_injury_free": 14502,
+     "n_all": 0,
+     "n_all_outside_box": 7,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 2.5,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 11,
+      "radial deviation": 12092,
+      "supination": 2,
+      "ulnar deviation": 4,
+      "wrist flexion": 2386
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 1,
+      "external rotation": 4803,
+      "internal rotation": 17,
+      "pronation": 1,
+      "supination": 26494,
+      "ulnar deviation": 52030
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 732835,
+     "n_geometry": 402311,
+     "n_her_natural": 40416,
+     "n_his_injury_free": 7290,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": 0.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 25,
+      "radial deviation": 5874,
+      "ulnar deviation": 65,
+      "wrist flexion": 1326
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3038,
+      "internal rotation": 68,
+      "pronation": 2,
+      "supination": 13102,
+      "ulnar deviation": 24206
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 760150,
+     "n_geometry": 348214,
+     "n_her_natural": 29858,
+     "n_his_injury_free": 5267,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -9.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4752,
+      "wrist flexion": 515
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1846,
+      "internal rotation": 6,
+      "supination": 8602,
+      "ulnar deviation": 19404
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 732835,
+     "n_geometry": 402311,
+     "n_her_natural": 38465,
+     "n_his_injury_free": 7290,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": 0.2,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 25,
+      "radial deviation": 5753,
+      "ulnar deviation": 68,
+      "wrist flexion": 1444
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2962,
+      "internal rotation": 67,
+      "pronation": 2,
+      "supination": 12486,
+      "ulnar deviation": 22948
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 722705,
+     "n_geometry": 338088,
+     "n_her_natural": 24115,
+     "n_his_injury_free": 3219,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -6.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2787,
+      "wrist flexion": 432
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2026,
+      "internal rotation": 3,
+      "pronation": 1,
+      "supination": 8241,
+      "ulnar deviation": 13844
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 728130,
+     "n_geometry": 335376,
+     "n_her_natural": 24891,
+     "n_his_injury_free": 3485,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -7.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 3027,
+      "wrist flexion": 458
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1998,
+      "internal rotation": 3,
+      "supination": 8418,
+      "ulnar deviation": 14472
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 728130,
+     "n_geometry": 335376,
+     "n_her_natural": 34249,
+     "n_his_injury_free": 3485,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 3025,
+      "wrist flexion": 460
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3420,
+      "internal rotation": 4,
+      "supination": 12234,
+      "ulnar deviation": 18591
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 714210,
+     "n_geometry": 328087,
+     "n_her_natural": 22558,
+     "n_his_injury_free": 1903,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.3,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 1461,
+      "ulnar deviation": 4,
+      "wrist flexion": 438
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2844,
+      "internal rotation": 4,
+      "pronation": 13,
+      "supination": 9010,
+      "ulnar deviation": 10687
+     }
+    }
+   ],
+   "seconds": 560.5
+  },
+  {
+   "frame": 1314,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 743660,
+     "n_geometry": 350881,
+     "n_her_natural": 34503,
+     "n_his_injury_free": 7358,
+     "n_all": 5,
+     "n_all_outside_box": 7,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 5.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 35,
+      "radial deviation": 2403,
+      "ulnar deviation": 328,
+      "wrist flexion": 4580
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3641,
+      "internal rotation": 5,
+      "pronation": 2,
+      "radial deviation": 1,
+      "supination": 11329,
+      "ulnar deviation": 19513
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.5,
+      "to_middle": 20.2,
+      "up_dot": 0.791,
+      "palm": 143.0,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -4.8,
+       -27.5,
+       -5.0
+      ],
+      "anchor_norm_cm": 28.4,
+      "Rf": [
+       [
+        -0.5723270440251573,
+        -0.6048646565701747,
+        0.5536971210957038
+       ],
+       [
+        0.06289308176100633,
+        -0.7056086076780623,
+        -0.7058051806534366
+       ],
+       [
+        0.8176100628930819,
+        -0.36912767439311744,
+        0.4418806909711032
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 729595,
+     "n_geometry": 336272,
+     "n_her_natural": 58818,
+     "n_his_injury_free": 5785,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -4.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 32,
+      "radial deviation": 3104,
+      "ulnar deviation": 87,
+      "wrist flexion": 2562
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 3,
+      "external rotation": 2045,
+      "internal rotation": 244,
+      "pronation": 7,
+      "radial deviation": 158,
+      "supination": 12880,
+      "ulnar deviation": 43481
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 744320,
+     "n_geometry": 212158,
+     "n_her_natural": 86483,
+     "n_his_injury_free": 8686,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -81.9,
+     "his_best_margin_where_her_ok": -24.7,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 28,
+      "internal rotation": 104,
+      "pronation": 7,
+      "radial deviation": 4383,
+      "supination": 1,
+      "wrist extension": 554,
+      "wrist flexion": 3609
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 96,
+      "pronation": 43,
+      "supination": 2888,
+      "ulnar deviation": 83456
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 744320,
+     "n_geometry": 212158,
+     "n_her_natural": 88598,
+     "n_his_injury_free": 8686,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -83.1,
+     "his_best_margin_where_her_ok": -24.0,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 28,
+      "internal rotation": 90,
+      "pronation": 16,
+      "radial deviation": 4334,
+      "wrist extension": 544,
+      "wrist flexion": 3674
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 90,
+      "pronation": 47,
+      "supination": 3082,
+      "ulnar deviation": 85379
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 727560,
+     "n_geometry": 234349,
+     "n_her_natural": 108142,
+     "n_his_injury_free": 8752,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -35.0,
+     "his_best_margin_where_her_ok": -10.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 8749,
+      "wrist flexion": 3
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 196,
+      "internal rotation": 1,
+      "pronation": 70,
+      "supination": 7611,
+      "ulnar deviation": 100264
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 729595,
+     "n_geometry": 336272,
+     "n_her_natural": 58818,
+     "n_his_injury_free": 5785,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -4.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 32,
+      "radial deviation": 3104,
+      "ulnar deviation": 87,
+      "wrist flexion": 2562
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 3,
+      "external rotation": 2045,
+      "internal rotation": 244,
+      "pronation": 7,
+      "radial deviation": 158,
+      "supination": 12880,
+      "ulnar deviation": 43481
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 749750,
+     "n_geometry": 354325,
+     "n_her_natural": 29218,
+     "n_his_injury_free": 6520,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -6.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 13,
+      "radial deviation": 2921,
+      "ulnar deviation": 178,
+      "wrist flexion": 3408
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 1,
+      "external rotation": 1178,
+      "internal rotation": 105,
+      "pronation": 4,
+      "radial deviation": 57,
+      "supination": 6343,
+      "ulnar deviation": 21530
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 752185,
+     "n_geometry": 361207,
+     "n_her_natural": 30769,
+     "n_his_injury_free": 6770,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -2.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 33,
+      "radial deviation": 2636,
+      "ulnar deviation": 197,
+      "wrist flexion": 3904
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2103,
+      "internal rotation": 117,
+      "supination": 8391,
+      "ulnar deviation": 20158
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 743660,
+     "n_geometry": 350881,
+     "n_her_natural": 34503,
+     "n_his_injury_free": 7358,
+     "n_all": 5,
+     "n_all_outside_box": 7,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 5.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 35,
+      "radial deviation": 2403,
+      "ulnar deviation": 328,
+      "wrist flexion": 4580
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3641,
+      "internal rotation": 5,
+      "pronation": 2,
+      "radial deviation": 1,
+      "supination": 11329,
+      "ulnar deviation": 19513
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.5,
+      "to_middle": 20.2,
+      "up_dot": 0.791,
+      "palm": 143.0,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -4.8,
+       -27.5,
+       -5.0
+      ],
+      "anchor_norm_cm": 28.4,
+      "Rf": [
+       [
+        -0.5723270440251573,
+        -0.6048646565701747,
+        0.5536971210957038
+       ],
+       [
+        0.06289308176100633,
+        -0.7056086076780623,
+        -0.7058051806534366
+       ],
+       [
+        0.8176100628930819,
+        -0.36912767439311744,
+        0.4418806909711032
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 758605,
+     "n_geometry": 333099,
+     "n_her_natural": 97837,
+     "n_his_injury_free": 7651,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -0.4,
+     "his_best_margin_where_her_ok": 0.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 153,
+      "radial deviation": 6520,
+      "ulnar deviation": 4,
+      "wrist flexion": 974
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 41,
+      "external rotation": 2654,
+      "internal rotation": 366,
+      "pronation": 4,
+      "radial deviation": 37,
+      "supination": 19704,
+      "ulnar deviation": 75031
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 794430,
+     "n_geometry": 280261,
+     "n_her_natural": 61033,
+     "n_his_injury_free": 2524,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -9.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2524
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2474,
+      "internal rotation": 154,
+      "pronation": 21,
+      "supination": 13000,
+      "ulnar deviation": 45384
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 744070,
+     "n_geometry": 353885,
+     "n_her_natural": 57882,
+     "n_his_injury_free": 5897,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -3.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 23,
+      "radial deviation": 3074,
+      "ulnar deviation": 87,
+      "wrist flexion": 2713
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 5,
+      "external rotation": 2125,
+      "internal rotation": 237,
+      "pronation": 8,
+      "radial deviation": 141,
+      "supination": 13334,
+      "ulnar deviation": 42032
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 798200,
+     "n_geometry": 282644,
+     "n_her_natural": 54434,
+     "n_his_injury_free": 2008,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -7.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2008
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3147,
+      "internal rotation": 109,
+      "pronation": 2,
+      "supination": 13613,
+      "ulnar deviation": 37563
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 751895,
+     "n_geometry": 357261,
+     "n_her_natural": 68582,
+     "n_his_injury_free": 6386,
+     "n_all": 0,
+     "n_all_outside_box": 11,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 5.7,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 14,
+      "radial deviation": 2934,
+      "ulnar deviation": 161,
+      "wrist flexion": 3266
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 7,
+      "external rotation": 4589,
+      "internal rotation": 207,
+      "pronation": 8,
+      "radial deviation": 240,
+      "supination": 18599,
+      "ulnar deviation": 44921
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 751895,
+     "n_geometry": 357261,
+     "n_her_natural": 85491,
+     "n_his_injury_free": 6386,
+     "n_all": 3,
+     "n_all_outside_box": 39,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 6.9,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 13,
+      "radial deviation": 2854,
+      "ulnar deviation": 154,
+      "wrist flexion": 3323
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 8,
+      "external rotation": 6959,
+      "internal rotation": 213,
+      "pronation": 8,
+      "radial deviation": 274,
+      "supination": 25779,
+      "ulnar deviation": 52208
+     },
+     "best": {
+      "her_m": 4.4,
+      "his_m": 6.4,
+      "to_middle": 18.6,
+      "up_dot": 0.764,
+      "palm": 146.2,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -10.0
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -4.8,
+       -27.5,
+       -10.0
+      ],
+      "anchor_norm_cm": 29.7,
+      "Rf": [
+       [
+        -0.582129425911756,
+        -0.5191045253883065,
+        0.6258241152344886
+       ],
+       [
+        -0.04885993459603005,
+        -0.7459566318987506,
+        -0.6641998269478421
+       ],
+       [
+        0.8116267850920897,
+        -0.4172279892908104,
+        0.4088798927233108
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.1873493864384304
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 738745,
+     "n_geometry": 358222,
+     "n_her_natural": 38618,
+     "n_his_injury_free": 7192,
+     "n_all": 10,
+     "n_all_outside_box": 15,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 6.5,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 33,
+      "radial deviation": 2537,
+      "ulnar deviation": 263,
+      "wrist flexion": 4334
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3672,
+      "internal rotation": 96,
+      "radial deviation": 1,
+      "supination": 11662,
+      "ulnar deviation": 23162
+     },
+     "best": {
+      "her_m": 4.9,
+      "his_m": 4.4,
+      "to_middle": 28.4,
+      "up_dot": 0.748,
+      "palm": 149.9,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -4.8,
+       -27.5,
+       -5.0
+      ],
+      "anchor_norm_cm": 28.4,
+      "Rf": [
+       [
+        -0.6802767754390118,
+        -0.5412612463002999,
+        0.49422643803397126
+       ],
+       [
+        -0.04352572151624984,
+        -0.6432706589300059,
+        -0.7644006612544539
+       ],
+       [
+        0.7316618210381014,
+        -0.5415155792894628,
+        0.41404330331742745
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 755470,
+     "n_geometry": 362710,
+     "n_her_natural": 28834,
+     "n_his_injury_free": 1270,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -7.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 530,
+      "ulnar deviation": 3,
+      "wrist flexion": 737
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2177,
+      "internal rotation": 13,
+      "supination": 8110,
+      "ulnar deviation": 18534
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 738745,
+     "n_geometry": 358222,
+     "n_her_natural": 36391,
+     "n_his_injury_free": 7192,
+     "n_all": 2,
+     "n_all_outside_box": 2,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 2.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 29,
+      "radial deviation": 2357,
+      "ulnar deviation": 269,
+      "wrist flexion": 4533
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3447,
+      "internal rotation": 99,
+      "supination": 11022,
+      "ulnar deviation": 21819
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.1,
+      "to_middle": 27.0,
+      "up_dot": 0.657,
+      "palm": 140.3,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -7.5
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -4.8,
+       -27.5,
+       -7.5
+      ],
+      "anchor_norm_cm": 28.9,
+      "Rf": [
+       [
+        -0.534494689454706,
+        -0.6315386983976231,
+        0.5616709885430738
+       ],
+       [
+        -0.09530613978546881,
+        -0.6152879308139176,
+        -0.7825199690192708
+       ],
+       [
+        0.8397810230434543,
+        -0.47178346158058987,
+        0.2686786160361966
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2123493864384303
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 747705,
+     "n_geometry": 361185,
+     "n_her_natural": 23964,
+     "n_his_injury_free": 1690,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -4.9,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 348,
+      "ulnar deviation": 16,
+      "wrist flexion": 1326
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2587,
+      "internal rotation": 1,
+      "pronation": 5,
+      "supination": 7867,
+      "ulnar deviation": 13504
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 771035,
+     "n_geometry": 369318,
+     "n_her_natural": 25526,
+     "n_his_injury_free": 1522,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -6.5,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 321,
+      "ulnar deviation": 7,
+      "wrist flexion": 1194
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2636,
+      "internal rotation": 8,
+      "pronation": 10,
+      "supination": 8102,
+      "ulnar deviation": 14770
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 771035,
+     "n_geometry": 369318,
+     "n_her_natural": 36104,
+     "n_his_injury_free": 1522,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -3.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 299,
+      "ulnar deviation": 6,
+      "wrist flexion": 1217
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 4562,
+      "internal rotation": 11,
+      "pronation": 27,
+      "supination": 12236,
+      "ulnar deviation": 19268
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 737725,
+     "n_geometry": 345748,
+     "n_her_natural": 21972,
+     "n_his_injury_free": 1984,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -2.2,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 232,
+      "ulnar deviation": 37,
+      "wrist flexion": 1715
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3369,
+      "internal rotation": 17,
+      "pronation": 31,
+      "supination": 8252,
+      "ulnar deviation": 10303
+     }
+    }
+   ],
+   "seconds": 546.5
+  },
+  {
+   "frame": 1316,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 727005,
+     "n_geometry": 341176,
+     "n_her_natural": 23969,
+     "n_his_injury_free": 7004,
+     "n_all": 0,
+     "n_all_outside_box": 1,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 1.2,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 21,
+      "radial deviation": 2444,
+      "ulnar deviation": 179,
+      "wrist flexion": 4359
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2549,
+      "internal rotation": 47,
+      "pronation": 2,
+      "supination": 7251,
+      "ulnar deviation": 14119
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 723280,
+     "n_geometry": 307848,
+     "n_her_natural": 44287,
+     "n_his_injury_free": 3257,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.3,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 33,
+      "radial deviation": 807,
+      "ulnar deviation": 21,
+      "wrist flexion": 2396
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 5,
+      "external rotation": 1660,
+      "internal rotation": 382,
+      "pronation": 20,
+      "radial deviation": 119,
+      "supination": 9373,
+      "ulnar deviation": 32728
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 99,
+     "n_states": 744275,
+     "n_geometry": 179677,
+     "n_her_natural": 70585,
+     "n_his_injury_free": 6852,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -86.1,
+     "his_best_margin_where_her_ok": -25.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 9,
+      "internal rotation": 42,
+      "pronation": 5,
+      "radial deviation": 4776,
+      "supination": 1,
+      "wrist extension": 343,
+      "wrist flexion": 1676
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 69,
+      "pronation": 27,
+      "supination": 1923,
+      "ulnar deviation": 68566
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 99,
+     "n_states": 744275,
+     "n_geometry": 179677,
+     "n_her_natural": 72479,
+     "n_his_injury_free": 6852,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -87.4,
+     "his_best_margin_where_her_ok": -25.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 10,
+      "internal rotation": 28,
+      "pronation": 9,
+      "radial deviation": 4758,
+      "wrist extension": 295,
+      "wrist flexion": 1752
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 69,
+      "pronation": 28,
+      "supination": 2071,
+      "ulnar deviation": 70311
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 699925,
+     "n_geometry": 206585,
+     "n_her_natural": 96873,
+     "n_his_injury_free": 7388,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -17.8,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 7388
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 135,
+      "pronation": 54,
+      "supination": 5160,
+      "ulnar deviation": 91524
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 723280,
+     "n_geometry": 307848,
+     "n_her_natural": 44287,
+     "n_his_injury_free": 3257,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.3,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 33,
+      "radial deviation": 807,
+      "ulnar deviation": 21,
+      "wrist flexion": 2396
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 5,
+      "external rotation": 1660,
+      "internal rotation": 382,
+      "pronation": 20,
+      "radial deviation": 119,
+      "supination": 9373,
+      "ulnar deviation": 32728
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 738970,
+     "n_geometry": 314628,
+     "n_her_natural": 18044,
+     "n_his_injury_free": 4688,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -7.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 8,
+      "radial deviation": 1409,
+      "ulnar deviation": 79,
+      "wrist flexion": 3192
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 609,
+      "internal rotation": 238,
+      "radial deviation": 40,
+      "supination": 3262,
+      "ulnar deviation": 13895
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 765145,
+     "n_geometry": 357589,
+     "n_her_natural": 21325,
+     "n_his_injury_free": 6025,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -3.9,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 27,
+      "radial deviation": 2071,
+      "ulnar deviation": 98,
+      "wrist flexion": 3829
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1385,
+      "internal rotation": 209,
+      "supination": 5054,
+      "ulnar deviation": 14677
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 727005,
+     "n_geometry": 341176,
+     "n_her_natural": 23969,
+     "n_his_injury_free": 7004,
+     "n_all": 0,
+     "n_all_outside_box": 1,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 1.2,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 21,
+      "radial deviation": 2444,
+      "ulnar deviation": 179,
+      "wrist flexion": 4359
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2549,
+      "internal rotation": 47,
+      "pronation": 2,
+      "supination": 7251,
+      "ulnar deviation": 14119
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 736920,
+     "n_geometry": 299177,
+     "n_her_natural": 81067,
+     "n_his_injury_free": 3709,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -2.2,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 132,
+      "radial deviation": 2695,
+      "ulnar deviation": 2,
+      "wrist flexion": 880
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 36,
+      "external rotation": 2755,
+      "internal rotation": 397,
+      "pronation": 44,
+      "radial deviation": 6,
+      "supination": 16661,
+      "ulnar deviation": 61168
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 785540,
+     "n_geometry": 255358,
+     "n_her_natural": 48954,
+     "n_his_injury_free": 2090,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -10.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2090
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2561,
+      "internal rotation": 165,
+      "pronation": 37,
+      "supination": 9435,
+      "ulnar deviation": 36756
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 729250,
+     "n_geometry": 311323,
+     "n_her_natural": 41864,
+     "n_his_injury_free": 3484,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.7,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 27,
+      "radial deviation": 895,
+      "ulnar deviation": 24,
+      "wrist flexion": 2538
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 2,
+      "external rotation": 1664,
+      "internal rotation": 371,
+      "pronation": 30,
+      "radial deviation": 106,
+      "supination": 9227,
+      "ulnar deviation": 30464
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 790400,
+     "n_geometry": 262107,
+     "n_her_natural": 45088,
+     "n_his_injury_free": 1601,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -8.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 1601
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3357,
+      "internal rotation": 148,
+      "pronation": 8,
+      "supination": 10431,
+      "ulnar deviation": 31144
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 724385,
+     "n_geometry": 312923,
+     "n_her_natural": 50225,
+     "n_his_injury_free": 4409,
+     "n_all": 0,
+     "n_all_outside_box": 3,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 2.4,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 10,
+      "radial deviation": 1296,
+      "ulnar deviation": 70,
+      "wrist flexion": 3030
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 2,
+      "external rotation": 3703,
+      "internal rotation": 407,
+      "pronation": 3,
+      "radial deviation": 230,
+      "supination": 12922,
+      "ulnar deviation": 32955
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 724385,
+     "n_geometry": 312923,
+     "n_her_natural": 65710,
+     "n_his_injury_free": 4409,
+     "n_all": 0,
+     "n_all_outside_box": 24,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 4.0,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 9,
+      "radial deviation": 1210,
+      "ulnar deviation": 68,
+      "wrist flexion": 3098
+     },
+     "his_binding_lines_where_her_ok": {
+      "elbow hyperextension": 2,
+      "external rotation": 6028,
+      "internal rotation": 448,
+      "pronation": 3,
+      "radial deviation": 250,
+      "supination": 18518,
+      "ulnar deviation": 40437
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 740640,
+     "n_geometry": 353820,
+     "n_her_natural": 27888,
+     "n_his_injury_free": 6756,
+     "n_all": 5,
+     "n_all_outside_box": 3,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 2.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 25,
+      "radial deviation": 2542,
+      "ulnar deviation": 137,
+      "wrist flexion": 4044
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2830,
+      "internal rotation": 208,
+      "pronation": 1,
+      "radial deviation": 1,
+      "supination": 8008,
+      "ulnar deviation": 16832
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.6,
+      "to_middle": 31.9,
+      "up_dot": 0.709,
+      "palm": 144.3,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "anchor_off_cm_toher_left_up": [
+       -4.1,
+       -27.6,
+       -5.0
+      ],
+      "anchor_norm_cm": 28.4,
+      "Rf": [
+       [
+        -0.5855447212673948,
+        -0.5980353602922388,
+        0.5472577886481118
+       ],
+       [
+        -0.05935072211822897,
+        -0.6416546836922462,
+        -0.7646938986809355
+       ],
+       [
+        0.8084645144840522,
+        -0.48024262069909623,
+        0.34022368242691486
+       ]
+      ],
+      "P": [
+       0.4647202189335718,
+       -2.47411444909291,
+       1.2365876859867992
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 737370,
+     "n_geometry": 331858,
+     "n_her_natural": 18389,
+     "n_his_injury_free": 1103,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -7.9,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 315,
+      "ulnar deviation": 2,
+      "wrist flexion": 786
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1295,
+      "internal rotation": 26,
+      "pronation": 5,
+      "supination": 5049,
+      "ulnar deviation": 12014
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 740640,
+     "n_geometry": 353820,
+     "n_her_natural": 25876,
+     "n_his_injury_free": 6756,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": 0.7,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 24,
+      "radial deviation": 2351,
+      "ulnar deviation": 145,
+      "wrist flexion": 4236
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2584,
+      "internal rotation": 178,
+      "pronation": 1,
+      "supination": 7559,
+      "ulnar deviation": 15554
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 739705,
+     "n_geometry": 340037,
+     "n_her_natural": 14815,
+     "n_his_injury_free": 1789,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.9,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 440,
+      "ulnar deviation": 4,
+      "wrist flexion": 1345
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1423,
+      "internal rotation": 15,
+      "pronation": 7,
+      "supination": 4773,
+      "ulnar deviation": 8597
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 730085,
+     "n_geometry": 329252,
+     "n_her_natural": 15365,
+     "n_his_injury_free": 1656,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -6.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 375,
+      "ulnar deviation": 4,
+      "wrist flexion": 1277
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1433,
+      "internal rotation": 16,
+      "pronation": 1,
+      "supination": 4837,
+      "ulnar deviation": 9078
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 730085,
+     "n_geometry": 329252,
+     "n_her_natural": 24686,
+     "n_his_injury_free": 1656,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -4.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 344,
+      "ulnar deviation": 3,
+      "wrist flexion": 1309
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3022,
+      "internal rotation": 20,
+      "pronation": 11,
+      "supination": 8545,
+      "ulnar deviation": 13088
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 735250,
+     "n_geometry": 338799,
+     "n_her_natural": 14853,
+     "n_his_injury_free": 2087,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -2.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 269,
+      "ulnar deviation": 16,
+      "wrist flexion": 1802
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2128,
+      "internal rotation": 45,
+      "pronation": 2,
+      "supination": 5228,
+      "ulnar deviation": 7450
+     }
+    }
+   ],
+   "seconds": 503.9
+  },
+  {
+   "frame": 1318,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 715820,
+     "n_geometry": 321225,
+     "n_her_natural": 23740,
+     "n_his_injury_free": 3124,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 32,
+      "radial deviation": 2840,
+      "ulnar deviation": 53,
+      "wrist flexion": 199
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2259,
+      "internal rotation": 135,
+      "pronation": 13,
+      "supination": 6293,
+      "ulnar deviation": 15040
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 704860,
+     "n_geometry": 287132,
+     "n_her_natural": 41864,
+     "n_his_injury_free": 1501,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -10.5,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 8,
+      "radial deviation": 1469,
+      "wrist flexion": 24
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1339,
+      "internal rotation": 120,
+      "pronation": 24,
+      "supination": 7283,
+      "ulnar deviation": 33098
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 70,
+     "n_states": 538325,
+     "n_geometry": 111500,
+     "n_her_natural": 41564,
+     "n_his_injury_free": 3845,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -90.5,
+     "his_best_margin_where_her_ok": -28.9,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 3,
+      "internal rotation": 8,
+      "radial deviation": 2091,
+      "wrist extension": 174,
+      "wrist flexion": 1569
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 67,
+      "pronation": 15,
+      "supination": 737,
+      "ulnar deviation": 40737,
+      "wrist flexion": 8
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 70,
+     "n_states": 538325,
+     "n_geometry": 111500,
+     "n_her_natural": 42666,
+     "n_his_injury_free": 3845,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -92.2,
+     "his_best_margin_where_her_ok": -28.9,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 2,
+      "internal rotation": 4,
+      "radial deviation": 2087,
+      "wrist extension": 127,
+      "wrist flexion": 1625
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 66,
+      "pronation": 17,
+      "supination": 798,
+      "ulnar deviation": 41777,
+      "wrist flexion": 8
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 676930,
+     "n_geometry": 178528,
+     "n_her_natural": 76636,
+     "n_his_injury_free": 201,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -24.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 201
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 78,
+      "pronation": 36,
+      "supination": 2416,
+      "ulnar deviation": 74105,
+      "wrist flexion": 1
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 704860,
+     "n_geometry": 287132,
+     "n_her_natural": 41864,
+     "n_his_injury_free": 1501,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -10.5,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 8,
+      "radial deviation": 1469,
+      "wrist flexion": 24
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1339,
+      "internal rotation": 120,
+      "pronation": 24,
+      "supination": 7283,
+      "ulnar deviation": 33098
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 734115,
+     "n_geometry": 302575,
+     "n_her_natural": 19507,
+     "n_his_injury_free": 4667,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -13.9,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 10,
+      "radial deviation": 4383,
+      "ulnar deviation": 2,
+      "wrist flexion": 272
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 647,
+      "internal rotation": 102,
+      "pronation": 7,
+      "supination": 3329,
+      "ulnar deviation": 15422
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 748000,
+     "n_geometry": 326862,
+     "n_her_natural": 20815,
+     "n_his_injury_free": 4063,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -10.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 34,
+      "radial deviation": 3722,
+      "ulnar deviation": 10,
+      "wrist flexion": 297
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1384,
+      "internal rotation": 288,
+      "pronation": 9,
+      "supination": 4402,
+      "ulnar deviation": 14732
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 715820,
+     "n_geometry": 321225,
+     "n_her_natural": 23740,
+     "n_his_injury_free": 3124,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 32,
+      "radial deviation": 2840,
+      "ulnar deviation": 53,
+      "wrist flexion": 199
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2259,
+      "internal rotation": 135,
+      "pronation": 13,
+      "supination": 6293,
+      "ulnar deviation": 15040
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 770510,
+     "n_geometry": 281893,
+     "n_her_natural": 67747,
+     "n_his_injury_free": 9359,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -9.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 8474,
+      "wrist flexion": 885
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1723,
+      "internal rotation": 141,
+      "pronation": 75,
+      "supination": 10715,
+      "ulnar deviation": 55093
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 759395,
+     "n_geometry": 201849,
+     "n_her_natural": 35784,
+     "n_his_injury_free": 2647,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -14.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2604,
+      "wrist flexion": 43
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1261,
+      "internal rotation": 79,
+      "pronation": 63,
+      "supination": 6267,
+      "ulnar deviation": 28114
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 725235,
+     "n_geometry": 295879,
+     "n_her_natural": 40368,
+     "n_his_injury_free": 1481,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -11.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 7,
+      "radial deviation": 1447,
+      "wrist flexion": 27
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1365,
+      "internal rotation": 135,
+      "pronation": 25,
+      "supination": 7436,
+      "ulnar deviation": 31407
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 772820,
+     "n_geometry": 210850,
+     "n_her_natural": 32861,
+     "n_his_injury_free": 2336,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -12.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2283,
+      "wrist flexion": 53
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1653,
+      "internal rotation": 68,
+      "pronation": 25,
+      "supination": 7043,
+      "ulnar deviation": 24072
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 716335,
+     "n_geometry": 303929,
+     "n_her_natural": 47276,
+     "n_his_injury_free": 4758,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -3.8,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 11,
+      "radial deviation": 4511,
+      "ulnar deviation": 1,
+      "wrist flexion": 235
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2507,
+      "internal rotation": 207,
+      "pronation": 15,
+      "supination": 11065,
+      "ulnar deviation": 33482
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 716335,
+     "n_geometry": 303929,
+     "n_her_natural": 60896,
+     "n_his_injury_free": 4758,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -1.5,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 10,
+      "radial deviation": 4503,
+      "ulnar deviation": 1,
+      "wrist flexion": 244
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 3738,
+      "internal rotation": 199,
+      "pronation": 15,
+      "supination": 15932,
+      "ulnar deviation": 41012
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 717430,
+     "n_geometry": 324504,
+     "n_her_natural": 24996,
+     "n_his_injury_free": 3274,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.1,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 33,
+      "radial deviation": 3044,
+      "ulnar deviation": 33,
+      "wrist flexion": 164
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2182,
+      "internal rotation": 346,
+      "pronation": 12,
+      "supination": 6556,
+      "ulnar deviation": 15900
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 739780,
+     "n_geometry": 290860,
+     "n_her_natural": 18146,
+     "n_his_injury_free": 993,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -13.0,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 993
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1213,
+      "internal rotation": 44,
+      "pronation": 9,
+      "supination": 4400,
+      "ulnar deviation": 12480
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 717430,
+     "n_geometry": 324504,
+     "n_her_natural": 23827,
+     "n_his_injury_free": 3274,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -6.0,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 31,
+      "radial deviation": 3017,
+      "ulnar deviation": 34,
+      "wrist flexion": 192
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2138,
+      "internal rotation": 325,
+      "pronation": 13,
+      "supination": 6312,
+      "ulnar deviation": 15039
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 720170,
+     "n_geometry": 304807,
+     "n_her_natural": 14575,
+     "n_his_injury_free": 497,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -11.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 497
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1424,
+      "internal rotation": 38,
+      "pronation": 10,
+      "supination": 4116,
+      "ulnar deviation": 8987
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 735320,
+     "n_geometry": 301514,
+     "n_her_natural": 15397,
+     "n_his_injury_free": 628,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -12.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 628
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1450,
+      "internal rotation": 46,
+      "pronation": 12,
+      "supination": 4246,
+      "ulnar deviation": 9643
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 735320,
+     "n_geometry": 301514,
+     "n_her_natural": 23216,
+     "n_his_injury_free": 628,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -8.5,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 628
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2684,
+      "internal rotation": 27,
+      "pronation": 51,
+      "supination": 7013,
+      "ulnar deviation": 13441
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 752790,
+     "n_geometry": 319430,
+     "n_her_natural": 15292,
+     "n_his_injury_free": 199,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -9.2,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 193,
+      "wrist flexion": 6
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 2259,
+      "internal rotation": 194,
+      "pronation": 51,
+      "supination": 4459,
+      "ulnar deviation": 8329
+     }
+    }
+   ],
+   "seconds": 470.4
+  },
+  {
+   "frame": 1320,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 719605,
+     "n_geometry": 282429,
+     "n_her_natural": 18160,
+     "n_his_injury_free": 2470,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -11.2,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2310,
+      "wrist flexion": 160
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1038,
+      "internal rotation": 180,
+      "pronation": 3,
+      "supination": 3278,
+      "ulnar deviation": 13661
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 743020,
+     "n_geometry": 244556,
+     "n_her_natural": 30839,
+     "n_his_injury_free": 6066,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -16.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4657,
+      "wrist flexion": 1409
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 536,
+      "internal rotation": 15,
+      "pronation": 4,
+      "supination": 3447,
+      "ulnar deviation": 26837
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 43,
+     "n_states": 324750,
+     "n_geometry": 65462,
+     "n_her_natural": 18008,
+     "n_his_injury_free": 2341,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -94.9,
+     "his_best_margin_where_her_ok": -27.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 1146,
+      "wrist extension": 120,
+      "wrist flexion": 1075
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 136,
+      "supination": 16,
+      "ulnar deviation": 17855,
+      "wrist flexion": 1
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 43,
+     "n_states": 324750,
+     "n_geometry": 65462,
+     "n_her_natural": 18639,
+     "n_his_injury_free": 2341,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -98.2,
+     "his_best_margin_where_her_ok": -27.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 1147,
+      "wrist extension": 119,
+      "wrist flexion": 1075
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 140,
+      "supination": 18,
+      "ulnar deviation": 18480,
+      "wrist flexion": 1
+     }
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 97,
+     "n_states": 647690,
+     "n_geometry": 139198,
+     "n_her_natural": 45846,
+     "n_his_injury_free": 535,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -18.8,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 269,
+      "wrist extension": 10,
+      "wrist flexion": 256
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 474,
+      "pronation": 8,
+      "supination": 274,
+      "ulnar deviation": 45090
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 743020,
+     "n_geometry": 244556,
+     "n_her_natural": 30839,
+     "n_his_injury_free": 6066,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -16.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4657,
+      "wrist flexion": 1409
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 536,
+      "internal rotation": 15,
+      "pronation": 4,
+      "supination": 3447,
+      "ulnar deviation": 26837
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 752450,
+     "n_geometry": 270697,
+     "n_her_natural": 15789,
+     "n_his_injury_free": 5796,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -18.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4245,
+      "wrist flexion": 1551
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 303,
+      "internal rotation": 1,
+      "pronation": 3,
+      "supination": 1700,
+      "ulnar deviation": 13782
+     }
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 715765,
+     "n_geometry": 260455,
+     "n_her_natural": 16320,
+     "n_his_injury_free": 2955,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -15.2,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2766,
+      "wrist flexion": 189
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 586,
+      "internal rotation": 27,
+      "pronation": 2,
+      "supination": 2366,
+      "ulnar deviation": 13339
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 719605,
+     "n_geometry": 282429,
+     "n_her_natural": 18160,
+     "n_his_injury_free": 2470,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -11.2,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2310,
+      "wrist flexion": 160
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1038,
+      "internal rotation": 180,
+      "pronation": 3,
+      "supination": 3278,
+      "ulnar deviation": 13661
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 705770,
+     "n_geometry": 204641,
+     "n_her_natural": 43354,
+     "n_his_injury_free": 7031,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -17.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 6719,
+      "wrist flexion": 312
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 252,
+      "internal rotation": 30,
+      "pronation": 39,
+      "supination": 4985,
+      "ulnar deviation": 38048
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 661745,
+     "n_geometry": 156197,
+     "n_her_natural": 23998,
+     "n_his_injury_free": 909,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -24.0,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 909
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 238,
+      "internal rotation": 16,
+      "pronation": 19,
+      "supination": 2231,
+      "ulnar deviation": 21494
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 732445,
+     "n_geometry": 242115,
+     "n_her_natural": 29265,
+     "n_his_injury_free": 6066,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -15.9,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4617,
+      "wrist flexion": 1449
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 534,
+      "internal rotation": 12,
+      "pronation": 6,
+      "supination": 3543,
+      "ulnar deviation": 25170
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 695170,
+     "n_geometry": 159344,
+     "n_her_natural": 21871,
+     "n_his_injury_free": 733,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -22.8,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 733
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 362,
+      "internal rotation": 19,
+      "pronation": 16,
+      "supination": 2770,
+      "ulnar deviation": 18704
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 755355,
+     "n_geometry": 264728,
+     "n_her_natural": 34572,
+     "n_his_injury_free": 5900,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -12.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4410,
+      "wrist flexion": 1490
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1032,
+      "internal rotation": 85,
+      "pronation": 7,
+      "supination": 5486,
+      "ulnar deviation": 27962
+     }
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 755355,
+     "n_geometry": 264728,
+     "n_her_natural": 44256,
+     "n_his_injury_free": 5900,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -12.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 4350,
+      "wrist flexion": 1550
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1453,
+      "internal rotation": 100,
+      "pronation": 14,
+      "supination": 8332,
+      "ulnar deviation": 34357
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 710035,
+     "n_geometry": 277208,
+     "n_her_natural": 19770,
+     "n_his_injury_free": 2648,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -10.5,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2512,
+      "wrist flexion": 136
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 995,
+      "internal rotation": 165,
+      "pronation": 1,
+      "supination": 3408,
+      "ulnar deviation": 15201
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 708745,
+     "n_geometry": 233744,
+     "n_her_natural": 12931,
+     "n_his_injury_free": 1308,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -18.0,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 1017,
+      "wrist flexion": 291
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 575,
+      "internal rotation": 51,
+      "supination": 1960,
+      "ulnar deviation": 10345
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 710035,
+     "n_geometry": 277208,
+     "n_her_natural": 18975,
+     "n_his_injury_free": 2648,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -12.0,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 2481,
+      "wrist flexion": 167
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 981,
+      "internal rotation": 136,
+      "pronation": 1,
+      "supination": 3311,
+      "ulnar deviation": 14546
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 712170,
+     "n_geometry": 235232,
+     "n_her_natural": 10103,
+     "n_his_injury_free": 585,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -16.2,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 497,
+      "wrist flexion": 88
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 690,
+      "internal rotation": 53,
+      "supination": 2040,
+      "ulnar deviation": 7320
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 705920,
+     "n_geometry": 235515,
+     "n_her_natural": 11131,
+     "n_his_injury_free": 680,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -16.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 580,
+      "wrist flexion": 100
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 733,
+      "internal rotation": 70,
+      "supination": 2059,
+      "ulnar deviation": 8269
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 100,
+     "n_states": 705920,
+     "n_geometry": 235515,
+     "n_her_natural": 16610,
+     "n_his_injury_free": 680,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -12.8,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 580,
+      "wrist flexion": 100
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1251,
+      "internal rotation": 149,
+      "supination": 3450,
+      "ulnar deviation": 11760
+     }
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 100,
+     "n_states": 726355,
+     "n_geometry": 242669,
+     "n_her_natural": 10515,
+     "n_his_injury_free": 217,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -14.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 158,
+      "wrist flexion": 59
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1037,
+      "internal rotation": 71,
+      "supination": 2425,
+      "ulnar deviation": 6982
+     }
+    }
+   ],
+   "seconds": 291.6
+  }
+ ],
+ "seconds": 762.5
+}

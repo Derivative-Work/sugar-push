@@ -1,0 +1,12 @@
+== 35R2: Fri Dec 11 03:07:56 PM EST 2026 bake scratch/m3_dance/r42/bkW_QH8d_R2 capture scratch/m3_dance/r42/rx/QH8d_R2r/joints.npz workers 4 lib lib35_0S.json
+  hand kits (meshes, knuckles, axes, finger poses at 1260) as today's: True
+  her chest: turns from 1251 (3 a frame) to 1289, peak -17.4 a frame at 1256, -388.1 by 1320; by frame {'1240': 0.1, '1248': 6.5, '1256': -65.6, '1264': -190.0, '1272': -276.0, '1280': -344.0, '1288': -381.9, '1296': -394.5, '1304': -386.6, '1312': -385.3, '1320': -388.1}
+  his chest: -23.6 by 1320; by frame {'1240': -0.1, '1248': -6.3, '1256': -23.4, '1264': -30.8, '1272': -30.8, '1280': -29.8, '1288': -26.0, '1296': -25.7, '1304': -22.8, '1312': -21.8, '1320': -23.6}
+wrote screen35R2.json
+tables to build 1246-1300 (the capture changes ), the rest linked from tab33D0h
+tables done Fri Dec 11 03:29:41 PM EST 2026 21:43.01
+bodies 35R2: /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bkW_QH8d_R2 | /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/rx/QH8d_R2r/joints.npz | palm-down window 1251,1289 | floor 1250,1290 | kits as today's 1
+coarse failed
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

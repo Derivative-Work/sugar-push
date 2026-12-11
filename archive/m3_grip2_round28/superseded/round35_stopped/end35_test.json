@@ -1,0 +1,100 @@
+{
+ "frames": [
+  1314
+ ],
+ "cups": [
+  {
+   "label": "lib28 -270 k6",
+   "th": -270,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true
+  },
+  {
+   "label": "lib28 -260 k6",
+   "th": -260,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true
+  }
+ ],
+ "rstep": 5.0,
+ "pstep": 0.025,
+ "seedm": 60.0,
+ "out": [
+  {
+   "frame": 1314,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 6090,
+     "n_her_natural": 555,
+     "n_his_injury_free": 2018,
+     "n_all": 5,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 5.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 1,
+      "radial deviation": 149,
+      "ulnar deviation": 27,
+      "wrist flexion": 1836
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 113,
+      "radial deviation": 1,
+      "supination": 64,
+      "ulnar deviation": 372
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.5,
+      "to_middle": 20.2,
+      "up_dot": 0.791,
+      "palm": 143.0,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "Rf": [
+       [
+        -0.5723270440251573,
+        -0.6048646565701747,
+        0.5536971210957038
+       ],
+       [
+        0.06289308176100633,
+        -0.7056086076780623,
+        -0.7058051806534366
+       ],
+       [
+        0.8176100628930819,
+        -0.36912767439311744,
+        0.4418806909711032
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    }
+   ],
+   "seconds": 0.6
+  }
+ ],
+ "seconds": 0.9
+}

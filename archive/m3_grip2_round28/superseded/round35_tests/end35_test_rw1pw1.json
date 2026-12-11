@@ -1,0 +1,51 @@
+{
+ "frames": [
+  1314
+ ],
+ "cups": [
+  {
+   "label": "lib28 -270 k6",
+   "th": -270,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true
+  }
+ ],
+ "rstep": 5.0,
+ "pstep": 0.025,
+ "seedm": 200.0,
+ "out": [
+  {
+   "frame": 1314,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 300,
+     "n_states": 137133,
+     "n_geometry": 66285,
+     "n_her_natural": 6188,
+     "n_his_injury_free": 338,
+     "n_all": 0,
+     "n_all_outside_box": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -8.1,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 167,
+      "ulnar deviation": 1,
+      "wrist flexion": 170
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 369,
+      "pronation": 1,
+      "supination": 2441,
+      "ulnar deviation": 3377
+     }
+    }
+   ],
+   "seconds": 3.9
+  }
+ ],
+ "seconds": 4.1
+}

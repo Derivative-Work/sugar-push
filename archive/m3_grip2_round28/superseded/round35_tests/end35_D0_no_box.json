@@ -1,0 +1,1672 @@
+{
+ "frames": [
+  1312,
+  1314,
+  1316,
+  1318,
+  1320
+ ],
+ "cups": [
+  {
+   "label": "lib28 -270 k6",
+   "th": -270,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true
+  },
+  {
+   "label": "lib28 -260 k6",
+   "th": -260,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true
+  },
+  {
+   "label": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+   "th": -230.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+   "th": -230.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+   "th": -230.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+   "th": -260.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+   "th": -260.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+   "th": -260.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+   "th": -270.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+   "th": -250.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+   "th": -255.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+   "th": -255.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+   "th": -265.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_flat",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+   "th": -265.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+   "th": -265.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+   "th": -275.0,
+   "spec_l": "his_cup_loose",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+   "th": -275.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  },
+  {
+   "label": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+   "th": -275.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+   "th": -275.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+   "th": -280.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+   "th": -280.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": false
+  },
+  {
+   "label": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+   "th": -280.0,
+   "spec_l": "his_cup_open",
+   "spec_f": "her_curl_light",
+   "ok": true,
+   "chosen": true
+  }
+ ],
+ "rstep": 5.0,
+ "pstep": 0.025,
+ "seedm": 60.0,
+ "out": [
+  {
+   "frame": 1312,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 2405,
+     "n_her_natural": 0,
+     "n_his_injury_free": 629,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 604,
+      "wrist flexion": 25
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 2405,
+     "n_her_natural": 0,
+     "n_his_injury_free": 291,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 265,
+      "wrist flexion": 26
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 2405,
+     "n_her_natural": 32,
+     "n_his_injury_free": 1525,
+     "n_all": 19,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 7.4,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 1459,
+      "wrist flexion": 47
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 10,
+      "ulnar deviation": 3
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 4.7,
+      "to_middle": 39.4,
+      "up_dot": 0.711,
+      "palm": 134.3,
+      "anchor_off_play_cm": [
+       0.0,
+       -35.0,
+       0.0
+      ],
+      "Rf": [
+       [
+        -0.337748344370861,
+        -0.38044312662550644,
+        0.8609233899007224
+       ],
+       [
+        0.03973509933774849,
+        -0.9196205407425097,
+        -0.39079301800962807
+       ],
+       [
+        0.9403973509933774,
+        -0.0977808184045476,
+        0.32571726051404676
+       ]
+      ],
+      "P": [
+       0.5097523345862294,
+       -2.5258090488009435,
+       1.2852632780986837
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 2405,
+     "n_her_natural": 0,
+     "n_his_injury_free": 686,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -0.3,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 667,
+      "wrist flexion": 19
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 2405,
+     "n_her_natural": 10,
+     "n_his_injury_free": 686,
+     "n_all": 4,
+     "her_best_margin_where_his_ok": 3.6,
+     "his_best_margin_where_her_ok": 2.5,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 651,
+      "wrist flexion": 31
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 1,
+      "supination": 5
+     },
+     "best": {
+      "her_m": 2.6,
+      "his_m": 2.5,
+      "to_middle": 44.7,
+      "up_dot": 0.711,
+      "palm": 134.3,
+      "anchor_off_play_cm": [
+       0.0,
+       -32.5,
+       -2.5
+      ],
+      "Rf": [
+       [
+        -0.337748344370861,
+        -0.38044312662550644,
+        0.8609233899007224
+       ],
+       [
+        0.03973509933774849,
+        -0.9196205407425097,
+        -0.39079301800962807
+       ],
+       [
+        0.9403973509933774,
+        -0.0977808184045476,
+        0.32571726051404676
+       ]
+      ],
+      "P": [
+       0.5097523345862294,
+       -2.5008090488009436,
+       1.2602632780986838
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    }
+   ],
+   "seconds": 1.1
+  },
+  {
+   "frame": 1314,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 6090,
+     "n_her_natural": 555,
+     "n_his_injury_free": 2018,
+     "n_all": 5,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 5.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 1,
+      "radial deviation": 149,
+      "ulnar deviation": 27,
+      "wrist flexion": 1836
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 113,
+      "radial deviation": 1,
+      "supination": 64,
+      "ulnar deviation": 372
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.5,
+      "to_middle": 20.2,
+      "up_dot": 0.791,
+      "palm": 143.0,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "Rf": [
+       [
+        -0.5723270440251573,
+        -0.6048646565701747,
+        0.5536971210957038
+       ],
+       [
+        0.06289308176100633,
+        -0.7056086076780623,
+        -0.7058051806534366
+       ],
+       [
+        0.8176100628930819,
+        -0.36912767439311744,
+        0.4418806909711032
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 6090,
+     "n_her_natural": 341,
+     "n_his_injury_free": 1764,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -2.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 91,
+      "ulnar deviation": 11,
+      "wrist flexion": 1662
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 41,
+      "supination": 28,
+      "ulnar deviation": 272
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 6090,
+     "n_her_natural": 555,
+     "n_his_injury_free": 2018,
+     "n_all": 5,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 5.6,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 1,
+      "radial deviation": 149,
+      "ulnar deviation": 27,
+      "wrist flexion": 1836
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 113,
+      "radial deviation": 1,
+      "supination": 64,
+      "ulnar deviation": 372
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.5,
+      "to_middle": 20.2,
+      "up_dot": 0.791,
+      "palm": 143.0,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "Rf": [
+       [
+        -0.5723270440251573,
+        -0.6048646565701747,
+        0.5536971210957038
+       ],
+       [
+        0.06289308176100633,
+        -0.7056086076780623,
+        -0.7058051806534366
+       ],
+       [
+        0.8176100628930819,
+        -0.36912767439311744,
+        0.4418806909711032
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 6090,
+     "n_her_natural": 667,
+     "n_his_injury_free": 1954,
+     "n_all": 10,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 6.5,
+     "her_binding_lines_where_his_ok": {
+      "external rotation": 1,
+      "radial deviation": 163,
+      "ulnar deviation": 19,
+      "wrist flexion": 1761
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 146,
+      "radial deviation": 1,
+      "supination": 67,
+      "ulnar deviation": 443
+     },
+     "best": {
+      "her_m": 4.9,
+      "his_m": 4.4,
+      "to_middle": 28.4,
+      "up_dot": 0.748,
+      "palm": 149.9,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "Rf": [
+       [
+        -0.6802767754390118,
+        -0.5412612463002999,
+        0.49422643803397126
+       ],
+       [
+        -0.04352572151624984,
+        -0.6432706589300059,
+        -0.7644006612544539
+       ],
+       [
+        0.7316618210381014,
+        -0.5415155792894628,
+        0.41404330331742745
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2373493864384304
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 6090,
+     "n_her_natural": 535,
+     "n_his_injury_free": 1954,
+     "n_all": 1,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 1.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 135,
+      "ulnar deviation": 19,
+      "wrist flexion": 1799
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 101,
+      "supination": 51,
+      "ulnar deviation": 382
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 1.7,
+      "to_middle": 32.8,
+      "up_dot": 0.663,
+      "palm": 146.5,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -7.5
+      ],
+      "Rf": [
+       [
+        -0.6432706589300059,
+        -0.5854050960938132,
+        0.4934609739656722
+       ],
+       [
+        -0.10845571565139027,
+        -0.5683382893894856,
+        -0.8156156855752461
+       ],
+       [
+        0.7579183446139177,
+        -0.578180302571116,
+        0.3021048172679013
+       ]
+      ],
+      "P": [
+       0.4650458775972825,
+       -2.4621131761578523,
+       1.2123493864384303
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    }
+   ],
+   "seconds": 2.7
+  },
+  {
+   "frame": 1316,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 5760,
+     "n_her_natural": 354,
+     "n_his_injury_free": 1856,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": 0.5,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 149,
+      "ulnar deviation": 10,
+      "wrist flexion": 1697
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 99,
+      "supination": 27,
+      "ulnar deviation": 228
+     }
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 5760,
+     "n_her_natural": 196,
+     "n_his_injury_free": 1630,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": -5.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 100,
+      "ulnar deviation": 2,
+      "wrist flexion": 1528
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 32,
+      "supination": 9,
+      "ulnar deviation": 155
+     }
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 5760,
+     "n_her_natural": 354,
+     "n_his_injury_free": 1856,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": 0.5,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 149,
+      "ulnar deviation": 10,
+      "wrist flexion": 1697
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 99,
+      "supination": 27,
+      "ulnar deviation": 228
+     }
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 5760,
+     "n_her_natural": 438,
+     "n_his_injury_free": 1797,
+     "n_all": 2,
+     "her_best_margin_where_his_ok": 5.0,
+     "his_best_margin_where_her_ok": 2.6,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 164,
+      "ulnar deviation": 7,
+      "wrist flexion": 1624
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 120,
+      "radial deviation": 1,
+      "supination": 31,
+      "ulnar deviation": 284
+     },
+     "best": {
+      "her_m": 5.0,
+      "his_m": 2.6,
+      "to_middle": 31.9,
+      "up_dot": 0.709,
+      "palm": 144.3,
+      "anchor_off_play_cm": [
+       -5.0,
+       -27.5,
+       -5.0
+      ],
+      "Rf": [
+       [
+        -0.5855447212673948,
+        -0.5980353602922388,
+        0.5472577886481118
+       ],
+       [
+        -0.05935072211822897,
+        -0.6416546836922462,
+        -0.7646938986809355
+       ],
+       [
+        0.8084645144840522,
+        -0.48024262069909623,
+        0.34022368242691486
+       ]
+      ],
+      "P": [
+       0.4647202189335718,
+       -2.47411444909291,
+       1.2365876859867992
+      ]
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 7375,
+     "n_geometry": 5760,
+     "n_her_natural": 342,
+     "n_his_injury_free": 1797,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": 0.7,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 139,
+      "ulnar deviation": 7,
+      "wrist flexion": 1651
+     },
+     "his_binding_lines_where_her_ok": {
+      "external rotation": 87,
+      "supination": 27,
+      "ulnar deviation": 228
+     }
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    }
+   ],
+   "seconds": 2.3
+  },
+  {
+   "frame": 1318,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    }
+   ],
+   "seconds": 0.4
+  },
+  {
+   "frame": 1320,
+   "rows": [
+    {
+     "cup": "lib28 -270 k6",
+     "th": -270,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 489,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 485,
+      "wrist flexion": 4
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "lib28 -260 k6",
+     "th": -260,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 956,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 952,
+      "wrist flexion": 4
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup29 -230 his_cup_open/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 10 yaw 6 lift 3.0 slide -5.5 across 0.0",
+     "th": -230.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -230 his_cup_loose/her_flat tilt 0 yaw 6 lift 1.2 slide -6.0 across 0.0",
+     "th": -230.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup29 -260 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -260.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 956,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 952,
+      "wrist flexion": 4
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw 0 lift 2.4 slide -3.5 across 1.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 799,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 796,
+      "wrist flexion": 3
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup29 -260 his_cup_open/her_curl_light tilt -10 yaw -6 lift 2.4 slide -4.0 across 0.0",
+     "th": -260.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 650,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 645,
+      "wrist flexion": 5
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup29 -270 his_cup_open/her_curl_light tilt -10 yaw 0 lift 1.5 slide -4.5 across 0.5",
+     "th": -270.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 489,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 485,
+      "wrist flexion": 4
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -250 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.0 across 0.0",
+     "th": -250.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 807,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 804,
+      "wrist flexion": 3
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_flat tilt 10 yaw 0 lift 2.4 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -255 his_cup_loose/her_curl_light tilt -10 yaw 0 lift 3.0 slide -5.0 across 0.5",
+     "th": -255.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 941,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 937,
+      "wrist flexion": 4
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -265 his_cup_open/her_flat tilt 10 yaw 6 lift 2.4 slide -5.0 across 0.75",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.5 slide -5.5 across 0.75",
+     "th": -265.0,
+     "chosen": true,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 842,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 839,
+      "wrist flexion": 3
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -265 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.8 slide -6.5 across 0.25",
+     "th": -265.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 842,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 837,
+      "wrist flexion": 5
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -275 his_cup_loose/her_curl_light tilt -10 yaw 6 lift 1.2 slide -4.5 across 1.25",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 563,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 561,
+      "wrist flexion": 2
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt -10 yaw 6 lift 1.8 slide -4.5 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 1,
+     "n_states": 5375,
+     "n_geometry": 1575,
+     "n_her_natural": 0,
+     "n_his_injury_free": 563,
+     "n_all": 0,
+     "her_best_margin_where_his_ok": -1000.0,
+     "his_best_margin_where_her_ok": null,
+     "her_binding_lines_where_his_ok": {
+      "radial deviation": 559,
+      "wrist flexion": 4
+     },
+     "his_binding_lines_where_her_ok": {}
+    },
+    {
+     "cup": "cup35 -275 his_cup_open/her_curl_light tilt 0 yaw 0 lift 1.8 slide -4.0 across 1.0",
+     "th": -275.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 2.4 slide -4.0 across 1.25",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 6 lift 3.0 slide -5.0 across 1.0",
+     "th": -280.0,
+     "chosen": false,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    },
+    {
+     "cup": "cup35 -280 his_cup_open/her_curl_light tilt 0 yaw 0 lift 2.1 slide -4.5 across 0.75",
+     "th": -280.0,
+     "chosen": true,
+     "seeds": 0,
+     "n_states": 0,
+     "n_all": 0
+    }
+   ],
+   "seconds": 1.8
+  }
+ ],
+ "seconds": 2.9
+}

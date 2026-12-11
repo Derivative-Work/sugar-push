@@ -42498,3 +42498,251 @@ R2e keeps R2 through count 5.5, then holds his reach on to the end, so that his 
   - his keypoints differ from QH8d at 1249-1335 and from R2 only at 1288-1335, as reported.
 - **Not looked at by eye:** no clips or sheet were asked for.
 - **Next:** the hold's end35 read on R2e at 1312-1320, with the anchor box centred on the played point as carried.
+
+## 200. 2026-12-11 — M3/M5: the hold's round 35 on his reach (R1, R2), with the push's ease rebuilt to turn each hand its own way: the pivot now starts, but every body is blocked at count 3.65, before his reach begins, under the direction rule whatever the caps; her forearm at 2.8 times its cap opens that frame only by winding it in the push's cup, and it blocks again at 4.45; with his reach held on through the end (R2e) the turned-over end is solvable; no D35 (built by a subagent, reviewed by the agent; human interventions 86; decisions 213-214; production logs 197-199)
+
+### Round 35 (the hold agent, after human interventions 86 and production logs 197-199; about 4 hours at 4 workers)
+
+Brief (the coordinator, after human intervention 86 / decisions 214, commit 407d5ee; round 34 is production log 197, 6cd8036): he reaches in over her spin (R1: his upper body leans, feet as danced; R2: a lean with a small step), through counts 4-5.5 (about 1257-1287), eased in before and out after, back to the danced pose by about 1300; her body bit-identical to QH8d. The rig makes the bodies (paths about 16:30). Until then:
+1. The push's ease rebuilt so each hand turns its own way seen from above (hers clockwise, his counterclockwise), then on QH8d's own tables at 1232-1264 with decisions 213's strict step rules: does the pivot start, and what binds next.
+2. The end (it fits at 1314 and 1316 only, one state each, both wrists at their limits): what widens it within the rules (finer seats or finger shapes near -270's cup, anchor offsets, the cup's drift ease, her thumb's and the cup's windows used fully); states per end frame and the binding wrist lines. His arm may be past natural at the end (injury hard); hers natural.
+3. A screen script for R1/R2 with a time estimate.
+Then on the bodies: screen R1 and R2, pick one, the full solve and the fine chain; D35 in D29's layout if the fine passes (no injury on either arm; the hand rules at every frame and between frames; the end as decisions 213; the directions holding in the fine), with by-eye notes, the turn table per quarter count and still labels with the turns and the hands' distance from her axis.
+Unchanged: decisions 213's rule and end; his natural lines soft; her elevation soft; the floor; the hand rules; the forearms' winding; D29's caps; round 31's halo base (dth 20, na 3). Machine: 4 workers (a ComfyUI job, and up to 2 Blenders for the rig); check before each launch. Interim when 1-3 are done (about 16:00). No commits.
+
+#### Round 35: 1. the push's ease, each hand its own way
+
+### The ease (ease35.py)
+`ease35.py targets=-45L,0S,30S,60S,90S,130S,140S nt=6 workers=4` (245 s; logs/ease35.log; ease35.json, lib35_<target>.json).
+- Each ease runs from the push's cup (start28_1232.json) into lib34's flat fingers-to-fingers seat at theta, the short way (S) or the long way (L), in 6 steps, each seated as lib28's A steps were (the seat's grid, the hand rules: nearest at most 1 mm, deepest at most 3 mm, never sandwiched, the index never over). lib35_<target>.json is lib34 with A replaced by the new ease and the F seats below its theta dropped (the pivot runs forward only).
+- **Seen from above, the direction of her hand on his depends on his hand's own orientation**, so each ease was read at two: his hand as at the push (his palm to the side) and as at round 33's 1256 (palm down). Her hand's twist on his (counterclockwise positive), the worst step:
+
+| ease | steps passing the hand rules | at the push's orientation | at 1256's (palm down) |
+|---|---|---|---|
+| -45 the long way | 2 of 6 (k3, k6) | clockwise, to -129 | clockwise, to -51 |
+| 0 short | 5 of 6 (k1 fails) | counterclockwise, to +105 | clockwise, to -35 |
+| 30 short | 4 of 6 | counterclockwise, to +123 | clockwise, to -96 |
+| 60 short | 4 of 6 | counterclockwise, to +153 | clockwise, to -156 |
+| 90 short | 3 of 6 | clockwise, to -149 | counterclockwise, to +160 |
+| 130 / 140 short | 3 of 6 | clockwise | counterclockwise, to +128..+130 |
+
+So no ease turns her hand clockwise on his at both orientations and passes the hand rules; the short eases to 0..60 do it once his palm is down (from about 1244 in every route so far), and the turn the rule is about is the world's. The solve reads the world turns directly (dp28's dir=1), so the eases were screened there.
+
+### The strict coarse with each ease (QH8d, 1232-1264)
+`diag35.sh` (scratchpad): `LIB=lib35_<target>.json dp34.sh 32D0 D0 35D0_<target> "share=-10,180 ahead=999 aeps=5 hisrange=-20,250 herrange=-20,270 endwin=99999 f1=1264"` (D29's caps, dth 20, na 3, axhard 60, the floor from 1250; decisions 213's strict step rules as round 34; logs/dp3435D0_<target>a.log).
+- -45 long, 90, 130, 140: blocked at 1248; they never leave the cup (the ease's failing steps leave no way into the seats).
+- 30, 60: blocked at 1250, also never leaving the cup.
+- **0 short: the pivot starts.** Blocked at 1250, but the route leaves the cup at 1242 and runs 0 -> +30 -> +50 -> +40 by 1248 (dp3435D0_0S_to1248.json, the same rules to 1248). Seen from above (dirs34.py):
+
+| frame | her body (cw) | her hand (cw) | her arm's share | his hand (ccw) | sum |
+|---|---|---|---|---|---|
+| 1234 | 0.3 | -4.2 | 4.5 | -1.8 | -5.9 |
+| 1240 | -0.1 | -0.5 | 0.4 | 1.0 | 0.6 |
+| 1242 | -2.6 | -2.3 | -0.2 | 13.0 | 10.7 |
+| 1244 | -4.9 | -1.5 | -3.4 | 27.2 | 25.7 |
+| 1246 | -6.7 | -1.9 | -4.7 | 27.6 | 25.7 |
+| 1248 | -6.5 | -1.9 | -4.6 | 57.2 | 55.3 |
+
+  His hand goes counterclockwise first (13 by 1242, 57 by 1248); hers holds within 4 degrees (worst back-turn a frame 2.1). Her body's prep turns 6.5 counterclockwise before her spin; her hand doesn't follow it back (that would break 'never back counterclockwise'), so it ends 4.6 clockwise of her body, inside the share's floor of -10 (the lattice's allowance). Her spin starts at 1251 (her chest turning 3 a frame or more).
+
+### What binds next: 1250, the floor's first frame
+- **One family loosened at a time, 0 short, to 1262-1264** (diag35.sh; logs/dp3435D0_0S_<family>.log): her forearm (prmaxf 60), his forearm (prmax 60), the turn caps (rotf 40, roth 30), the anchor's speed (vmax 0.12), the halo (dth 40), his palm down (axhard off), her share (-30..330), the back-turn allowance (deps 20, aeps 15), the floor (zmin -0.3): **every one still blocked at 1250** (her forearm loosened keeps the push's cup alive to 1258, blocked at 1260). **All of them loosened together** (zmin -0.3, vmax 0.12, rotf 40, roth 30, prmax 60, prmaxf 60): through to 1264. (A first batch of four shared one output name: stopped at once, its partial log in archive/m3_grip2_round28/superseded/round35_stopped/.)
+- **Single-frame counts** (bind35.py, new; logs/bind35_D0.log): her arm natural with her hand inside the share's band, his arm passing in a flat seat at the same hand, the anchor in the region; no transitions:
+
+| frame | anchor | seat 0 | seat +20 | seat +40 | seat +60 |
+|---|---|---|---|---|---|
+| 1248 | the sphere (before the floor's window) | 16 | 33 | 38 | 116 |
+| 1250 | the region (the floor, 30 cm across) | 0 | 0 | 0 | 7 |
+| 1250 | 10 cm below the played point | 0 | 3 | 6 | 48 |
+| 1250 | 20 cm below | 13 | 23 | 30 | 83 |
+| 1252 | the region | 0 | 0 | 0 | 4 |
+| 1254 | the region | 2 | 3 | 9 | 8 |
+
+  At 1250-1252 the arms agree at the played height or above only with the pivot already at +60 or more, and only in a handful of states; below the floor there are more. The route reaches +30..+55 by 1248, so it would have to land on one of those few states with every step cap met at once. **So what binds next is the arms' joint reach at the start of her spin, at the danced height** (her hand held back while her body starts to turn, his hand still far): no single cap, nor the floor alone. R2's body changes from 1249, so its screen answers whether his reach opens it.
+
+#### Round 35: 2. the end, widened
+- **More cup seats:** `cup28.py ths=-250,-255,-265,-275,-280,-285 workers=4 out=cup35.json` (16:00 min; logs/cup35.log): seats at -250 (1 of 8 reads passing), -255 (2), -265 (3), -275 (4), -280 (3), -285 (none); the finger shapes are cup28's (his cup open or loose, her fingers flat or lightly curled), with her hand pitched -10..10 and turned -6..6 on his.
+- **end35.py** (new): at each end frame, for each cup seat (lib28's -270 and -260, cup29's and cup35's passing reads rebuilt from their parameters), the tables' states (tab32end for her, tab28d for him) with the end's geometry, best first (up to 100 a seat, near misses included), then a local search around each: her hand turned within 10 degrees (5-degree steps) and the anchor moved within 5 cm (2.5 cm steps), each state read exactly with the cup's own seat (his wrist from the contact point, hers from his hand). Her arm natural (strict, with the tables' elbow band), his arm free of injury (his natural lines may be past), the end's geometry with the windows used fully (to_middle < 45, up_dot > 0.5, his palm more than 90 from her), and the anchor's box at the end (within 0.3 m of the played contact point, dp28's dmax).
+  - `end35.py cups=lib28:-270,lib28:-260,cup35:all frames=1312,1314,1316,1318,1320 rstep=5 rw=2 pw=2 seedm=200 nseed=100 workers=4 out=end35_D0.json` (9:43; logs/end35_D0.log). A first run with cup29's seats too and without the elbow band gave the same counts (archive/m3_grip2_round28/superseded/round35_tests/end35_D0_no_band.*); cup29's -230 and -260 seats never come near.
+- **States meeting everything, per end frame** (inside the anchor's box; in brackets, those just outside it):
+
+| end frame | states | by cup seat | outside the box |
+|---|---|---|---|
+| 1312 | 1 | -250 loose (new) 1 | 46 |
+| 1314 | 20 | -275 loose (new) 10, -270 (lib28) 5, -265 loose (new) 3, -275 open (new) 2 | 74 |
+| 1316 | 5 | -275 loose (new) 5 | 31 |
+| 1318 | 0 | none | 0 |
+| 1320 | 0 | none | 0 |
+
+- **What widens it:** the new seats near -270's cup (-265 and -275 with his cup loose, -250 at 1312) and the finer anchor offsets (2.5 cm). Every passing state has the anchor at the box's edge, about 27.5 cm to his right of the played contact point (and 4-5 cm back toward him, 5-10 cm lower; 28-30 cm in all). The played point is 23-26 cm to his left of his chest's middle, so the anchor sits about on the line between the chests, in front of his sternum, about 8 cm below his shoulders (the rig agent's reading; my interim first said 'left': the offset is along up x toher, which is his left, and it is negative): **round 34's states at 1314/1316 were 33 cm off (lattice offset -0.1, -0.3, -0.1), outside dmax's 0.3, which the coarse would have refused.** A larger box would add the bracketed states at 1312-1316, none at 1318-1320. The cup's drift ease ends in -270's own seat, so it adds nothing at the end; the windows are used fully already.
+- **What binds, by frame:**
+  - 1312-1316: both wrists at their lines: where his arm is free of injury, her best margin is 5.0 and her binding lines are wrist flexion and radial deviation; where her arm is natural, his binding lines are his wrist's ulnar deviation (most), then supination and external rotation.
+  - **1318 and 1320: his wrist's ulnar deviation past injury.** Where her arm is natural, his best margin is -1.5 to -5.1 at 1318 and -10.5 to -12.7 at 1320; where his arm is free of injury, her arm can't reach the hand at all. Injury is hard, so with the end window hard from 1312 to 1320 no route can end on these bodies: the end holds at most 1312-1316 (1314-1316 in one seat, -275 loose). R1/R2/R2h are as danced from 1300, so this stands on them. **A choice for the coordinator:** the end window shortened (the turned-over cup from 1312 to 1316), or his body changed at 1316-1320.
+
+#### Round 35: 3. the screen script for R1/R2 (screen35.sh)
+`scratch/m3_dance/grip2/m28/screen35.sh <V e.g. 35R1> <bake folder> <capture joints.npz> [pieces]` (env W table workers, default 4; LIB, default lib35_0S.json; X extra coarse options; F1).
+0. sum32.py mode=bodies: the variant against QH8d (screen<V>.json). It stops if anything differs up to 1232, if the hand kits differ, or if the bodies differ after 1300 (then the base and end tables would be needed too).
+1. The tables at 1232-1300 every 2: his natural lines a cost, her elevation soft (tab28.py hisnat=cost hermode=elev, one pass: the same arrays tab33D0h got from herfrom=<the _e table>; hermode= is new, default strict). Only the frames where the capture differs (+-2) are built; the rest are linked from tab33D0h -> tab35<V>h/.
+2. The tabover tab35<V>o/: tab35<V>h at 1232-1300, tab34end_D0 at 1312-1320 (her strict, his injury only), the base table tab28d at 1302-1310.
+3. The coarse (dp28 on lib35_0S): decisions 213's directions with the strict step rules (dir=1 deps=10; her step never more than her body's plus 5, ahead=999 aeps=5; her arm's share -10..180; his own turn -20..250), the end (endwin 1312, to_middle < 45, up_dot > 0.5, his palm away endpalm=90), D29's caps (rotf 20, roth 15, vmax 0.06, prmax 15, prmaxf 21), dth 20, na 3, axhard 60 over her spin, the floor over ZW, his natural lines soft (the tables).
+   - **Her own turn through the whole spin (new, herlo=):** round 34's herrange (her hand's turn from the push, mod 360, at most 270) only works to about 1272; she must reach about 386. dp28's herlo=-20 instead takes her hand's branch from the share's band (her body's turn less a share of -10..180 is unambiguous) and holds her own turn there at -20 or more; ref28 gets the same (herlo= with share=, under dirf). Defaults off.
+4. The reads: if blocked, the live seats before the block; else the turns from above (dirs34) and the anchor against her axis (anc34).
+- **Time:** tab33D0h took 28:40 for 35 frames on 4 workers, about 3.3 worker-minutes a frame. If his body changes over about 1244-1300 (29 frames): about 24 min on 4 workers, 30-35 with the machine's other loads; the coarse 2-4 min; the reads 1-2 min. R1 and R2 one after the other: about 1 h 10 min. Then the full solve and the fine chain on the one picked: hop29 about 36 min, ref28 about 9, elb28 and fin28 about 8, base30, stills and guard28 about 8: about 1 h more.
+
+#### Round 35: the bodies and the end (a)
+- **The reach bodies (the rig's stage 4c, on QH8d; the coordinator, 15:00):** her body bit-identical to QH8d's; his bases changed over 1249-1299 only.
+  - R1: a 29.6° lean from his hips and spine, feet as danced.
+  - R2: a 14.2° lean, his landings at 1257 (L) and 1278 (R) 10 cm toward her.
+  - R2h: as R2, leaning on to 27.5°.
+  - His shoulder to the point over her axis at the played height, the largest over 1257-1287: 59.5 cm (R1, R2), 54.0 (R2h); danced 73.5.
+  - Paths: scratch/m3_dance/r42/bkW_QH8d_{R1,R2,R2h}/, rx/QH8d_{R1,R2,R2h}r/joints.npz.
+  - Order: R2 first, then R1, then R2h; prefer R2, then R1, R2h only if it alone opens.
+- **The end, the coordinator's call (a):**
+  - the turned-over end window hard at 1314-1316 (formed by count 6.85);
+  - at 1318-1320 no window, but every frame legal: no injury on either arm, the hand rules at and between frames, the directions held; kept as close to 1316's state as the arms allow (soft); report how far the hands move off it and which line binds.
+  - (b) is tested in parallel: the rig's R2e (his reach held through the end), end35 only.
+- **Code for (a):**
+  - dp28.py `endw1=` (default off): the end window hard from endwin to endw1. After it, only the end's cup with both arms legal (the end's tables: her natural, his injury only), the window's conditions a cost: `wes` (default 50) per (degrees past / 10)² for to_middle and his palm, per (up_dot short / 0.1)² for her thumb.
+  - ref28.py: `endw1=` and `endpalm=` in the fine's end window (his palm away, as dp28's; the fine had no palm condition before); `natfromhis=0`: from natfrom only her arm natural, his injury only (decisions 213). elb28.py: `natfromhis=` the same.
+  - All default off; backups in the session's scratchpad.
+- **chain35.sh** `<V> <tag> <dp json> [ref extras]`: chain33.sh's fine chain with the directions in the fine (dirf=2 aef=2 share=-10,180 herlo=-20 hisrange=-20,250), endwin=1314 endw1=1316 endpalm=90, natfrom=1312 natfromhis=0, LIB lib35_0Sc.json.
+- **head35.py** (new): her head and neck (her skin) against his arm in a fine. His forearm, upper arm and hand are capsules, each with the radius of his own skin about the played bone; the played arm is measured too.
+
+#### Round 35: the R2 screen
+`W=4 F1=1310 screen35.sh 35R2 scratch/m3_dance/r42/bkW_QH8d_R2 scratch/m3_dance/r42/rx/QH8d_R2r/joints.npz` (logs/screen35R2.out, screen35R2_*.log; tab3535R2h/, tab3535R2o/; the coarse to 1310, before the end window).
+- The bodies: kits as QH8d's; his chest turns -30.8 by 1264-1272 (QH8d's -27.9/-27.3), -23.6 by 1320 as danced; her chest as QH8d's.
+- The tables: 1246-1300 built (28 frames, 21:43 on 4 workers, 2.7 min a frame with the machine's other loads); 1232-1244 and the end frames copied from QH8d's.
+- The first coarse stopped at once: dp28 asserts every table's bodies record, and the linked frames carried QH8d's. link35.py (new) now writes those frames as copies with the variant's record after checking the bodies are bit-identical there (as link32.py), and screen35.sh uses it. The first run's logs are in archive/m3_grip2_round28/superseded/round35_stopped/; its table log was overwritten by the rerun, which built nothing (the 21:43 is in screen35R2_first.out).
+- **R2: blocked at 1250, exactly as QH8d.** The live seats at 1248 are 0..+40 (and the cup); none at 1250. R2's body differs from QH8d's only from 1249, so at 1250 his lean has hardly begun, and the block is the one found on QH8d (task 1).
+- **What opens 1250 on R2** (diag35.sh with V=35R2 TO=tab3535R2o, to 1264, everything loosened but one family; logs/dp3435D0_R2_*.log):
+
+| loosened | result |
+|---|---|
+| all (zmin -0.3, vmax 0.12, rotf 40, roth 30, prmax 60, prmaxf 60) | through 1264 |
+| all but the floor | through 1264 |
+| all but the turn caps | through 1264 |
+| all but his forearm (prmax) | through 1264 |
+| all but the anchor's speed (vmax) | past 1250, blocked at 1260 |
+| **all but her forearm (prmaxf)** | **blocked at 1250** |
+
+  With QH8d's one-at-a-time runs (her forearm alone loosened: past 1250, blocked at 1260), **her forearm's rotation cap (prmaxf 21 a step) is what closes 1250**, and the anchor's speed (vmax) is next by 1260. On the loosened routes her forearm turns +112 in one step at 1246-1248 (-58 to +54, a winding the cap is there to stop) while her hand stays in the push's cup. The routes that live past 1252 are the ones that stay in the cup through 1260 and start the pivot at 1262; the early pivots (+60 at 1250-1252) die at 1254.
+- **R1, a partial screen** (`W=3 TF1=1252 F1=1252 screen35.sh 35R1 ...`, the tables 1246-1252 only; logs/screen35R1p.out): only the push's cup lives at 1250, blocked at 1252. screen35.sh's TF1 builds the tables only to TF1.
+- **lib35_0Sc.json** (`lib35c.py lib=lib35_0S.json src=cup35.json cups=-275:his_cup_loose:her_curl_light:-10:6:1.2,-265:his_cup_loose:her_curl_light:-10:6:1.8,-275:his_cup_open:her_curl_light:-10:6:1.8,-265:his_cup_loose:her_curl_light:-10:6:1.5 workers=1`; 6:58; logs/lib35c.log): the eases from the flat seats at +445 and +455 into the four cups, lib28's way.
+  - The -275 eases fail the hand rules at k1-k4 (sandwiched, 2-5 mm deep), as -270's do, so with na 3 the route can't reach them.
+  - -265 (lift 1.8) fails k2-k3, -265 (lift 1.5) k1-k2: both reachable.
+  - No single reachable cup holds both 1314 and 1316 inside the box (-265 lift 1.8: 3 states at 1314, none at 1316; -270: 5 and none). A drift ease from -265's steps into -275's last two (as round 34's -260 into -270) would be next, once the start opens.
+- **Diagnostic, outside D29's caps (not a candidate):** her forearm loosened (prmaxf 60), with and without the anchor's speed (vmax 0.12), to 1310, QH8d and R2 (diag35.sh; her own turn by herlo=-20, not herrange; logs/dp3435D0_{D0,R2}_prf{,v}.log; a first batch still had round 34's 270 cap on her turn, stopped and archived in round35_stopped/herrange_cap/):
+
+| | her forearm loosened | and the anchor's speed |
+|---|---|---|
+| QH8d | blocked at 1260 | blocked at 1266 |
+| R2 | blocked at 1258 | blocked at 1266 |
+
+  The routes that live keep the push's cup to 1260 and start the pivot at 1262. By 1266 her body is about 210 round and her hand would lag it by more than her arm's share of 180, so the late start can't catch up. The reach doesn't change this.
+
+#### Round 35: the coordinator's two strict tests (after the screens)
+The coordinator (15:45): her forearm's cap is the human's, not loosened without asking; no R2h partial screen; no loosened diagnostic fine. Two strict tests (D29's caps, decisions 213's step rules), then hand back:
+1. The push's ease done earlier: fingers to fingers from 1234, 1236, 1238 or 1240 instead of 1242-1244 (0S eases, or the nearest that pass the hand rules); the strict coarse to 1264 on QH8d. Anything past 1250 with her forearm at 21 goes on to R2 to the end with end (a).
+2. lib35_0S on T1 (tab34T1o; her spin starts at 1240 with no counter-turn), to 1264.
+- **Code:** dp28.py `fby=` (default off): from that frame no A entry is a state, so the ease is done (fingers to fingers or past) by then. ease35.py `sfx=` names its outputs (lib35_<target><sfx>.json, ease35<sfx>.json).
+- **The ease's pace:** the coarse walks the A chain up to na 3 entries a step (2 frames), so with 6 steps (k0..k5, then the seat) the earliest fingers to fingers is 1236. For 1234 the ease needs 3 steps (nt=3).
+- dp28 applies prmaxf per frame (the change over a 2-frame step, halved): 21 a frame. The loosened routes' +112 at 1246-1248 is 56 a frame.
+
+#### Round 35: (b) the end on R2e (a test, not a candidate)
+- **R2e** (the rig's stage 4d, a99e7131's note): R2 with his lean (about 14 degrees) held on into the end. It is bit-identical to R2 through 1287; over 1288-1311 his lean turns toward the end's anchor, held at 13.9 degrees over 1312-1320, back to danced by 1336. His feet are as danced from 1298, her body is as QH8d's, and his arms keep their played world direction.
+  - His left shoulder is at most 50.0 cm from the end's anchor (danced 57.7).
+  - His played hand moves about 8 cm toward her, so the anchor is still 27.8-28.0 cm from the played point as carried.
+  - The rig agent's correction, taken: -27.5 along up x toher is to his right. The anchor sits about on the line between the chests, in front of his sternum.
+- **Its end tables** (`r2e35.sh` in the session's scratchpad):
+  - `tab28.py nat=1 outd=tab35R2eend f0=1312 f1=1320 every=2 band=-40,15 psi0=55.2 dbox=0.3 dstep=0.1 workers=2` (her strict; also tab35R2eend_e);
+  - `tab28.py outd=tab35R2ed ...` (his injury only);
+  - both at once, 2 workers each, about 7 min.
+- **The read:** `end35.py tabn=tab35R2eend tabh=tab35R2ed cups=lib28:-270,lib28:-260,cup35:all frames=1312,...,1320 rstep=5 rw=2 pw=2 seedm=200 nseed=100 workers=4 out=end35_R2e.json` (12:26; logs/end35_R2e.log).
+
+| end frame | states (inside the box) | just outside | best cups (states) | his best margin where her arm is natural |
+|---|---|---|---|---|
+| 1312 | 24,489 | 97,258 | -265 loose 3,545 / 3,444, -275 loose 3,101, -270 2,839 | 17.5-20.0 |
+| 1314 | 13,243 | 77,929 | -265 loose 2,136 / 2,029, -275 loose 1,703, -250 1,635 | 17.8-20.0 |
+| 1316 | 9,366 | 52,938 | -265 loose 1,539 / 1,422, -275 loose 1,399, -270 1,250 | 17.0-19.2 |
+| 1318 | 7,546 | 28,518 | -265 loose 1,555 / 1,376, -275 loose 1,076, -250 965 | 15.2-20.0 |
+| 1320 | 6,487 | 8,257 | -265 loose 1,652 / 1,344, -250 803, -275 loose 793 | 10.0-17.3 |
+
+  - **With his reach held, the end is wide open at every frame 1312-1320 in every cup near -270**; QH8d's bodies had 1/20/5/0/0. His wrist is no longer at its line (his best margins 10-20 against -1.5..-12.7 at 1318-1320 on QH8d).
+  - What binds now is her wrist: her best margin is 5.0 everywhere (the margin's cap), her lines wrist flexion and radial deviation, his supination, ulnar deviation and external rotation.
+  - The anchor still sits near the box's edge (27-30 cm from the played point as carried), as the rig expected; most of the states found lie just outside it.
+- **Test 2, T1 on lib35_0S** (`LIB=lib35_0S.json OT=1 dp34.sh 32T1 T1 35T1_0S "share=-10,180 ahead=999 aeps=5 hisrange=-20,250 herlo=-20 endwin=99999 f1=1264"`; logs/dp3435T1_0S.log): **blocked at 1250.** The pivot runs further than on QH8d before it (live seats up to +85 at 1248, against +40), but nothing lives at 1250.
+- **Test 1, the 6-step ease done earlier** (QH8d, lib35_0S, fby=; logs/dp3435D0_D0_fby*.log): done by 1238, blocked at 1238; done by 1240, blocked at 1240. With this ease nothing reaches fingers to fingers before 1242.
+- **The 3-step ease** (`ease35.py targets=0S nt=3 sfx=_n3 workers=1`; 34 s; logs/ease35_n3.log; lib35_0S_n3.json): both middle steps pass the hand rules (her hand's twist on his, at the push's orientation and at 1256's: k1 +4.1 / -1.0, k2 +47.8 / -12.1, the seat +105.2 / -34.9, as the 6-step ease).
+- **Test 1, the 3-step ease** (QH8d, lib35_0S_n3, strict, to 1264; logs/dp3435D0_D0n3_*.log):
+  - free: it never leaves the push's cup (only the cup lives to 1248), blocked at 1250;
+  - done by 1234 / 1236 / 1238 / 1240: blocked at that frame.
+  - **Nothing gets past 1250 with her forearm at 21**, so nothing went on to R2's end.
+- **What stops the ease being done by 1240** (lib35_0S, fby=1240, to 1242, one family loosened at a time): only his forearm (prmax 60) lets it; her forearm, the anchor's speed, the turn caps, the halo, the back-turn allowances and her share, and his palm down do not.
+- **Diagnostic, outside D29's caps:** with the pivot started by 1238-1240 (fby), what opens 1250?
+
+| loosened (with fby=1240 or 1238) | result |
+|---|---|
+| his forearm | blocked at 1250 |
+| everything but her forearm (and the floor) | blocked at 1250 |
+| everything: forearms 60, turn caps 40/30, anchor 0.12, dth 40, the floor -0.3, back-turns 30, share -40..180 | blocked at 1250 |
+| and his palm-down rule off | blocked at 1250 |
+| and the share -180..330, no ahead rule, her own and his own turn unbounded | blocked at 1250 |
+| and the back-turn allowance 45, 60, 90, 120 a step | blocked at 1250 |
+| the directions off (dir=0) | through (the pivot races to the end's cup by 1250: meaningless) |
+
+  So **a pivot already running at 1250 can't continue under the direction rule at all, whatever the caps.** Static states exist at 1250 for both arms (189-388 per seat at 0..+80 with the floor lowered, almost none with a straight elbow), so it is the steps into them, under the direction rule, that close. The only way through 1250 found is to keep her hand in the push's cup through the start of her spin.
+- **Her forearm's step at 1250** (R2, strict, prmaxf swept, to 1256; logs/dp3435D0_R2_pf*.log):
+
+| prmaxf (a frame) | 21 (D29) | 25 | 30 | 40 | 56 | 57 | 58 | 59 |
+|---|---|---|---|---|---|---|---|---|
+| result | blocked 1250 | blocked 1250 | blocked 1250 | blocked 1250 | blocked 1250 | blocked 1250 | through 1256 | through 1256 |
+
+  **Her forearm needs 58 a frame at 1246-1250 (2.8 times the cap of 21)**: the +112-116 winding over one 2-frame step while her hand stays in the push's cup. The routes that pass keep the cup to 1256.
+- **Head check** (head35.py on R2's played arm, 1270-1290, no fine to read; head35_R2_played.json): her head and neck skin against his played forearm. Nearest skin to skin: 7.5 cm at 1276, 6.1 at 1280, 4.4 at 1284, 3.7 at 1286, 5.3 at 1288. As capsules (radius 2.9 cm): 6.7, 5.4, 3.5, 3.1, 5.0. This is more room than the rig's 1.4-1.5 cm: the rig's figure may be to the face's front or another surface. His hand's capsule (9.4 cm from the fingers' spread) overstates it, so its negative clearance isn't a reading. The check is ready for a fine; none exists.
+
+#### Round 35: result
+- **No candidate, no D35.** Under D29's caps and decisions 213's step rules, every body is blocked at the start of her spin:
+  - QH8d and R2 at 1250, R1 at 1252, T1 at 1250;
+  - the 3-step ease and every "done earlier" timing: blocked by 1250.
+  - His reach (decisions 214) starts later, so it can't act on this.
+- **What binds at 1250:**
+  - A pivot already running can't step into 1250's states under the direction rule, even with every cap loosened.
+  - The only way through found keeps her hand in the push's cup, and that needs her forearm to turn 58 a frame at 1246-1250 against the cap of 21.
+  - Even then (her forearm and the anchor's speed loosened), QH8d and R2 both block at 1266: the late pivot can't keep her hand within 180 of her body.
+- **The end:**
+  - On QH8d's bodies: 1/20/5/0/0 states at 1312-1320. At 1318-1320 his wrist's ulnar deviation is past injury, which led to (a) and (b).
+  - Round 34's end states were outside the anchor's box.
+  - The anchor sits to his right of the played point, on the line between the chests.
+  - On R2e (his reach held into the end): thousands of states at every end frame (his margins 10-20); her wrist binds there.
+- **The ease:** the 0S ease starts the pivot (his hand counterclockwise first, hers held), but only from 1242. The -275 cup eases fail the hand rules at k1-k4; the -265 eases are reachable.
+- **Machine:** at most 4 workers throughout (a ComfyUI job and the rig's contact runs alongside). dp28 ran with 1-3 OpenMP threads; the cup and ease builders' numba threads (4 each) made single workers use up to 3.8 cores. Disk 30 GB free at the end; round 35's new tables about 0.5 GB (tab3535R2h, tab3535R1h partial, tab35R2eend/_e, tab35R2ed).
+- **New or changed (m28):**
+  - new: ease35.py, end35.py, bind35.py, lib35c.py, link35.py, head35.py, screen35.sh, chain35.sh;
+  - changed (default off): dp28.py (herlo, endw1/wes, fby), ref28.py (herlo with share under dirf, endw1, endpalm, natfromhis), elb28.py (natfromhis), tab28.py (hermode).
+  - Libraries: lib35_<target>.json, lib35_0S_n3.json, lib35_0Sc.json; cup35.json; end35_D0.json, end35_R2e.json; head35_R2_played.json; hopcache35.json (a copy of hopcache33, unused).
+  - Rejects and stopped runs: archive/m3_grip2_round28/superseded/round35_tests/, round35_stopped/ (incl. herrange_cap/, tab35test_hermode_check).
+
+#### Lead agent's review
+
+- **Asked for** after human interventions 86 and decisions 214:
+  - the push's ease rebuilt to turn each hand its own way;
+  - the end widened;
+  - R2, R1 and R2h screened;
+  - D35 if the fine passed.
+  - My calls:
+    - end (a), the turned-over end held at 1314-1316 with 1318-1320 legal;
+    - (b) tested on the rig's R2e;
+    - two strict tests: the ease done earlier, and the new ease on T1.
+- **My re-checks** (the coarse logs):
+  - on R2 with her forearm's cap at 57 a frame it is blocked at 1250; at 58 it passes (dp3435D0_R2_pf57/pf58);
+  - with every family loosened, the back-turn allowance at 120 a step and fingers to fingers forced by 1240, it is still blocked at 1250 (dp3435D0_E40_d120).
+  - The rest I take from the agent's logs.
+- **Nothing to look at by eye:** no fine was run, so there are no new stills.
+- **What round 35 shows:**
+  - **The new ease (0 short) starts the pivot**, with his hand counterclockwise first and hers within 4 degrees of her body. But under decisions 213's direction rule nothing continues past 1250 (count 3.65), on any body.
+  - **His reach starts at 1249 and doesn't touch this.**
+  - **With her forearm at 58 a frame (2.8 times its cap)**, 1250 opens only by keeping her hand in the push's cup while her forearm winds about 112 degrees in one step. With that and the anchor's speed loosened, it blocks again at 1266, when the pivot starts too late for her hand to stay with her body.
+  - **The end is solvable with his reach held on (R2e):** thousands of states at every end frame, and his wrist clear. On the danced bodies it is 1/20/5/0/0 states.
+  - **Rounds 28-35 (eight rounds)** have each moved where it fails. On these bodies, the seat-and-pivot model can't start her hand turning in his under the human's rules.
+- **No agent finding rejected.** The agent's right-not-left correction of its own interim is accepted, as in production log 199.
+- **To the human:** park the tucks, or build a different hold model.

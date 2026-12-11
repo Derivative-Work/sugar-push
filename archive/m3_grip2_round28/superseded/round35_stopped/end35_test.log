@@ -1,0 +1,26 @@
+2 cup seats: ['lib28 -270 k6', 'lib28 -260 k6']
+1314 0.6 s | lib28 -270 k6: all 5 (geo 6090, her 555, his 2018) ; lib28 -260 k6: all 0 (geo None, her None, his None)
+wrote end35_test.json
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/end35.py cups=lib28:-270,lib28:-260 frames=1314 rstep=5 seedm=60 workers=1 out=end35_test.json"
+	User time (seconds): 0.92
+	System time (seconds): 0.13
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 240648
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 65042
+	Voluntary context switches: 28
+	Involuntary context switches: 39
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
