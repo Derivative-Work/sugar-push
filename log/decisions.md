@@ -4195,3 +4195,33 @@ Decisions 202-207; human interventions 74-80.
 **D29b** (built before this answer, production log 190) refines D29's path and isn't shown. Its between-frames check and finer ease carry over.
 
 **For the next render (the agent's call):** the figure kit's skin rendered opaque at render time, so his palm no longer shows her face through it.
+
+## 209. 2026-12-10 — Through her spin, the halo: his hand above hers, her hand turning in his with her body; clockwise only for the settle into the inverted hold (agent, from human interventions 81; for M5)
+
+Decisions 202, 207, 208; human interventions 72, 74, 79-81.
+
+**Why it was asked** (production log 192):
+- His palm's facing decides whether her hand's turn in his helps or fights her spin.
+- Round 30 freed it for comfort. Comfort turned his palm down or upright, and the library's sense (clockwise seen from behind her hand) then turned her hand against her spin, by +80 in the world. Her arm had to wind -480 for her body's -388.
+- D29 kept his palm up, and the same sense carried her spin (pivot -100, his hand -119, her arm -168), but his arm was past natural at 65 of 69 frames.
+- Human interventions 74 confirmed the clockwise sense for the turn into the inverted hold, with his palm forward. Carrying it through the spin with his palm up was the agent's extension in decisions 207. That extension is withdrawn.
+
+**Through her fast spin** (about 1248-1284 at 60, counts 3.75-5):
+- His hand is above hers, his palm facing down over her fingers: the pivot's axis near the vertical, pointing down.
+- Her hand turns in his with her body, clockwise from above: θ increasing about his palm's normal, counterclockwise seen from behind her hand. That carries her spin, so her arm doesn't have to wind.
+- Fingers to fingers through the pivot (decisions 205), flat. The library gets flat seats from -45 to about +225.
+
+**Into the end:** her hand settles into the cup at its other end (θ ±180) in whichever sense the solve finds. A clockwise settle from past +180 is in keeping with human interventions 74. The end's targets stay decisions 206's (his cup facing inwards, her thumb up).
+
+**Unchanged from decisions 208:**
+- through the turn: both arms inside the natural tier (hard), comfort costs and rates under 70%;
+- at the end: past natural allowed and reported, injury hard;
+- the hand rules at every frame and between frames;
+- the forearms' winding limits;
+- the bodies, feet and distance as danced;
+- the hands within 30 cm sideways or forward/back, and up to 45 cm higher (decisions 207).
+
+**Round 31:**
+- D1 (the halo) becomes the main line.
+- D2 (palm up with his arm's natural tier as a cost) is kept only as a comparison, if it's cheap.
+- If the halo can't be held relaxed either, the solve reports what binds before anything is loosened, and that goes to the human.

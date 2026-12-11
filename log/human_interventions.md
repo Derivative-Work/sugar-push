@@ -1118,3 +1118,22 @@ Append-only. Every human action: when, what, and why.
   - None of D29's stretches is kept: the overhead high five, the tip-over, the hand flat on his palm, and the fingertips curled at the end. The solve looks for a more relaxed path.
   - The end stays decisions 206's cup: his cup facing inwards, her thumb up, her fingers in his cup.
 - **Done by the agent:** decisions 208; the hold's round 30.
+
+## 81. 2026-12-10 — Through her spin, his hand is above hers and her hand turns with her body
+
+- **Shown before:** round 30's most relaxed version, r30h40 (renders/m5/grip2/round28/keys28_r30h40_1.png, counts 2.75-5.00, from her side, his side and above; a key sheet, not a clip). Production log 192.
+  - His arm stays inside its natural range at every frame. From 3.75 the hands are upright palm to palm, the overhead high five again.
+  - Her arm can't be held: with his palm down or upright, her hand's turn in his (clockwise seen from behind her hand) runs against her spin. Her arm has to wind about 480 degrees, more than her body's 388, and crosses the injury line where her elbow flips over.
+  - With his palm up (D29), the same direction carries her spin, but his arm is past its natural range.
+- **Asked:** "In the tuck at beat 60, she spins about 388° clockwise (seen from above) under the raised hands, mostly over counts 3.75-5. Round 30 found that if her hand turns in his against that spin, her arm has to wind about 480° and can't stay relaxed. In a real tuck, during that spin, where is his hand and which way does her hand turn in it?" The options:
+  - his hand above, hers turning with her: his palm down over her fingers like a halo; her hand clockwise seen from above, with her body (counterclockwise seen from behind her hand, as human interventions 72 first described it); settling clockwise into the inverted hold at the end; untested (the agent's recommendation);
+  - his palm up, hers on top (D29's way), his arm past natural unless higher hands relieve it;
+  - her hand swivelling round his upright fingers, the connection loosened overhead.
+- **Answer:** "His above, hers turns with her (Recommended)".
+- **Read as:**
+  - Through her fast spin (about counts 3.75-5, 1248-1284 at 60), his hand is above hers, his palm facing down over her fingers.
+  - Her hand turns in his the same way as her body, clockwise seen from above. Seen from behind her hand, that is counterclockwise: the library's θ increasing about his palm's normal.
+  - The clockwise turn confirmed in human interventions 74 still holds for the settle into the inverted hold at the end, where his palm faced forward.
+  - Not chosen: his palm up under her hand (D29's way), and her hand swivelling round his fingers.
+  - Everything in decisions 208 stands: both arms relaxed through the turn, unusual only at the end, the cup as the end's target.
+- **Done by the agent:** decisions 209; round 31's halo run (D1) becomes the main line.
