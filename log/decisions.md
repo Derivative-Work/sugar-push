@@ -4377,3 +4377,36 @@ Decisions 211-213; human interventions 83-86.
 **Unchanged:** decisions 213's rule and end; his natural lines soft; her elevation soft; the floor; the hand rules; the forearms' winding; D29's speed caps; round 31's halo base (dth 20, na 3).
 
 If his reach opens the spin, beat 84 and the class tucks follow the same way.
+
+## 215. 2026-12-11 — The tucks parked; rig round 42 goes on past the tuck gate to the install (agent, from human interventions 87; for M5)
+
+Decisions 148, 154, 208-214; production logs 188-200.
+
+**Why** (production log 200): eight rounds (28-35) each moved where the tuck's hold fails, and none passed.
+- Under human interventions 85's directions, nothing continues past count 3.65 at beat 60, on any body.
+- Her forearm at 2.8 times its cap opens that frame only by winding in the push's cup, and it blocks again at 4.45.
+- The solver's model (her hand stepping between fixed seats on his) can't start the turn under the human's rules.
+
+**Parked:**
+- **Beat 60** (lead2/follow3) plays D29 (the rig's QH8e_D29, production log 189).
+  - It has no injury frame in 1235-1320.
+  - Its faults are named when shown: human interventions 80's four stretches, the past-natural frames, the sandwich at 1289.
+- **Beat 84 and the class tucks** keep the rig's hands as played (QH8d).
+- **The install gate still applies to every tuck:**
+  - no wrist past the injury line, whether or not a shot sees it (decisions 178);
+  - never over and never sandwiched (decisions 154).
+  - The rig reports any parked tuck that fails it, and the agent decides that one before anything is installed.
+
+**Kept for the return** (in the logs and `scratch/m3_dance/grip2/m28/`, not played):
+- human interventions 85's opposite rotation;
+- the push's ease 0 short (lib35_0S), which starts the pivot;
+- his reach (R1, R2, R2h) and R2e's end, solvable with his lean held on;
+- the end's anchor in front of his sternum;
+- the binds by frame;
+- the idea not tried: her hand turning freely in his loosely closed fingers, with no fixed seats.
+
+**Next:** rig round 42 goes on past the tuck gate (decisions 148, 154):
+- the rest of its open items;
+- then the class, D, the clones and the crowd solved, installed and the animatic re-rendered once.
+
+The rig scopes it first, and the agent reviews the plan before the build.

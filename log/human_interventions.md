@@ -1250,3 +1250,19 @@ Append-only. Every human action: when, what, and why.
     - the floor;
     - D29's speed caps.
 - **Done by the agent:** decisions 214; the rig's stage 4c (his reach) and the hold's round 35.
+
+## 87. 2026-12-11 — The tucks parked
+
+- **Shown before:** nothing new; round 35's results in words (production logs 199-200).
+- **Asked** (verbatim): "Round 35 (his reach-in) has no passing hold. The hands now start turning your way, his counterclockwise first. But at count 3.65, just as her spin starts and before his reach begins, nothing can carry on on any body, even with every speed limit loosened. The one way past lets her forearm snap about 112° in a single step while her hand stays in the cup, and that blocks again at 4.45. The end with his hand turned over does solve when he keeps leaning in through it. Eight rounds in, the solver's model (her hand stepping between fixed seats on his) is what can't start the turn under your rules. How should I go on?"
+  - **Park the tucks (Recommended):** "The animatic keeps D29's hold at beat 60 (the one you saw) with its faults named; beat 84 and the class tucks keep the hands as played. I go on with the rest of M5 and come back later with what rounds 33-35 found: your opposite rotation, his reach, and the end solved with his lean held on."
+  - **A different hold model:** "Rebuild the hold so her hand turns freely in his loosely closed fingers through the spin, contact kept but no fixed seats, with the cup only at the push and the end. The rest carries over: your directions, his reach, the end with his lean held on. About half a day to build; untested."
+- **Answer** (chosen option, verbatim): "Park the tucks (Recommended)".
+- **Read as:**
+  - The hold rounds stop. Nothing from rounds 28-35 is played except D29 at beat 60, which the human has seen (production log 189), with its faults named wherever it is shown:
+    - the four stretches human interventions 80 rejected (the overhead high five, the tip-over, her hand flat on his palm, the end claw);
+    - its past-natural frames;
+    - the sandwich at 1289.
+  - Beat 84 and the class tucks keep the rig's hands as played.
+  - The rest of M5 goes on (decisions 68, 148, 154): rig round 42 past the tuck gate, then the class, D, the clones and the crowd solved, installed and re-rendered once.
+- **Done by the agent:** decisions 215.
