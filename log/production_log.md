@@ -40231,3 +40231,131 @@ The fin28 reads on these elbows were stopped and started again as fin28_r29ad an
 - **The lead-in** can't fix the pose it starts from, which comes from the bake (her pronation 126 and external rotation 96 at 1225).
   The real fix is upstream in the hand-off, which stays an open item outside the clips.
 - **Helper scripts** for this step were only in the scratchpad. Copy them into scratch/m3_dance/grip2/m28/ if round 30 reuses them.
+
+## 191. 2026-12-10 — M3/M5: the rig's stage 4a: the see-through patches on his palm traced to the camera light's soft shadows (not the skin, which is opaque) and cured by jittered shadows; front_right50 given a path that keeps the joined hands in frame and clears his head; ready for D30, no clips (built by a subagent, reviewed by the agent; decisions 208; production log 189)
+
+### Round 42, stage 4a: the see-through patches and front_right50's framing (render fixes for D30; no clips)
+
+**Why (the coordinator, while the hold agent works on round 30 after human intervention 80):** two fixes before D30's render.
+1. Opaque skin at render time, for his palm showing her face through it in herback at 1286-1293 and the stippled patch on his palm in side at 1235-1259.
+2. A path for front_right50 that keeps the joined hands in frame: they leave the top of the frame from about 1247 to 1290.
+
+Both are render-only and off unless named. Nothing in `figures.blend` changed: its sha256 is still a587ce45… in the manifest. At most 2 Blenders ran at once, each through `launch4.lock` and `blgate.sh` under ulimit -v 12 GB. Another job's `set_library.py` Blender started during the variants; the gate counted it and held my second launch until a slot was free.
+
+**1. Opaque skin: done, and it changes nothing, because the skin was never transparent.**
+- **The materials (`mat4a.py`, `logs/mat4a.log`, one Blender read of the floor as shotcam builds it):**
+  - lead2's body `Human.397` (mesh base.044) and follow3's `Human.154` (base.017) each use 7 materials: `Human.body / nipple / lips / fingernails / toenails / ears / genitals`, `.044` and `.017`.
+  - All 7 take Alpha from the same skin diffuse texture (`middleage_lightskinned_{male,female}_diffuse.png`, 2048², RGBA). Both textures' alpha is 1.0 at every pixel: min 1.0, mean 1.0, 0 pixels below 0.99.
+  - Hair (`Human.short02.004`, `Human.long01`), eyebrows (`eyebrow008.004`, `eyebrow011.002`), eyelashes (`eyelashes01.044 / .017`), eyes (`low-poly`), clothes and shoes are separate materials on separate objects. All are Dithered / Hashed too, each with its own texture.
+- **The hook:** `render4a.py` `opaque_skin(d)` replaces only the 7 skin materials, by name, on that dancer's objects. It uses object-level slots holding copies (`<name>.rig4a`) with Alpha unlinked and set to 1. Hair, eyebrows, eyelashes and eyes are untouched; the log lists exactly the 7 (object, material) pairs per dancer.
+  - shotcam.py runs it when `OPAQUE_SKIN=lead2,follow3` (`old_shotcam_pre_render4a.py` kept).
+- **Before/after:** stills of QH8e_D29 at 1247, 1259, 1288 and 1289 in side075 and herback, with SKINPUSH on in both. Changed pixels: **0.000% in all 8, largest change 1/255** (`test_cmp_side.png`, `test_cmp_herback.png`).
+- **My stage 3z diagnosis was wrong (slip).** I called the patches alpha-hashed skin, and this task was built on that. The skin can't be alpha-hashed with an alpha of 1.0 everywhere.
+
+**What the patches are: the camera light's soft shadows.** The camera light is shotcam's `rv`: a 300 W, 3 m area light at the camera (1 m above it, or 0.3 m along its up with CAMLIGHT_AT).
+- **Eevee's default soft shadow is an estimate:** shadow-map tracing, 1 ray and 6 steps, unjittered, at 16 samples. With a 3 m light and two hands a centimetre or two apart, it darkens the near hand in the outline of the hand just behind it. On screen that reads as seeing through.
+  - side 1247: a band in the shape of her fingers across his palm.
+  - herback 1247 and 1259: her finger outlines on his palm.
+  - herback 1288 and 1289: a stippled band across her face, and finger outlines on his palm.
+- **Proof:** with the camera light's shadow off (`rv_shadow=0`), every patch is gone.
+- **Variants:** through `SHADOW4A` (`render4a.shadows`), the same 8 stills each. Changed is the share of pixels over 8/255, against the 3z settings. The crops sheet is `skin_patches_QH8e_D29_crops.png`; the full-frame sheets are `test_cmp_<view>_<variant>.png`.
+
+| SHADOW4A | side, % changed | herback, % changed | the patches |
+|---|---|---|---|
+| `samples=32` | 0.14-0.41 | 0.13-0.56 | grain less, outlines stay |
+| `samples=64` | 0.20-0.64 | 0.18-0.94 | grain gone, outlines stay as smooth shade |
+| `samples=128` | 0.28-0.91 | 0.24-1.33 | same as 64 |
+| `samples=64,filter=0` | 0.34-0.87 | 0.23-1.06 | same as 64 |
+| `rays=4,steps=16` (± `samples=64`) | 4.1-6.7 | 2.5-7.4 | softer, outlines stay |
+| `rv_size=0.5` | 20-31 | 29-41 | darker and harder: worse |
+| **`samples=64,jitter=1`** | 4.9-13.4 | 4.2-15.3 | **gone by eye in all 8** (faint at herback 1247) |
+| `samples=128,jitter=1` | 5.0-13.5 | 4.2-15.5 | same as jitter 64, marginally cleaner |
+| `samples=64,jitter=1,overblur=0` | 7.3-17.6 | 6.4-19.9 | gone; shadows harder elsewhere |
+| `rv_shadow=0` | 4.4-11.9 | 5.2-18.6 | gone; the camera light's shadows all gone |
+
+- **Recommendation: `SHADOW4A=samples=64,jitter=1`.** It is Eevee's true soft shadow, the light's shadow map jittered over the samples.
+  - It doesn't meet "nothing else changes". Every shadow of the camera light changes a little: mean change 1.4-4.4 of 255 per still, and 0.35-3.4% of pixels by more than 24/255 (faces, sleeves, hand edges).
+  - Before and after look the same at full size except the patches.
+  - `samples=64` alone meets the "nothing else" test (0.18-0.94%, all grain), but it leaves the outlines.
+  - Cost: about 0.4-0.6 s a still at any of these settings; Blender's start dominates.
+- OPAQUE_SKIN stays in the code, off. Turning it on does nothing on these figures.
+
+**2. front_right50: a camera path, `front4a.py` (tag `front50`, LENS 35, the light as the plain front's).**
+- **Before:** the 3x front, from her shoulders' middle, 1.1 m along her front turned 50° to her right, raised 0.3 m, aimed at her right shoulder. In 1225-1330 the palms' middle is out of frame on 76 of 106 frames, from 1245 on: above the top to about 1295, then past the right and bottom edges to the end.
+- **A (same bearing): `python -I front4a.py out/body3u_QH8e_D29_lead2_follow3_60.npz 1225 1330 out/front4a_QH8e_D29.json`.**
+  - The camera turns its aim by the least yaw and pitch that keep the hands (a 0.08 m sphere round the palms' middle) and her face within 0.8 of the half frame. Where no turn can hold both, it backs off along the same bearing.
+  - The turn and the distance are smoothed: the largest within ±8 frames, then the mean over ±8.
+  - In the cut: distance 1.10-1.67 m (the back-off is at the end, where the hands are low and her face high), yaw up to 12.0°, pitch up to 13.3°.
+  - Hands' middle out of frame: 0 frames. Hands' sphere out: 0 inside the cut (1230-1233 before it). Her face's middle out: 0.
+  - Frame-to-frame turn: max 17.01°, mean 4.31; the 3x front's own is max 17.17° at 1256, mean 4.07, as the camera turns with her shoulders.
+  - Check: a no-move replica of the path (`MARGIN=99`) rendered at 1259 and 1300 matches the 3z clip's frames, 0.03% of pixels changed (`front50_replica_check_1259_1300.png`).
+- **By eye, A:** the hands are in frame at every one of the 13 stills. His head is between the camera and the hands or her face at 1235-1251 and 1277-1283, as in the 3x front. At 1241 and 1247 only her fingertips show over his head.
+  - The geometry agrees: his head's middle is within 0.17 m of the line to the hands or her face on 28 frames, 1229-1282, the same before and after. No aim turn or back-off at this bearing clears it.
+- **C (A plus head clearance): `… out/front4a_QH8e_D29_hc4.json HEAD_CLEAR=0.17 RAISE_MAX=0.8`.**
+  - For each run of frames with his head in the way, one bearing turn and one rise, the least by cost (|turn|/40° + rise/0.5 m). It must clear every frame of the run, and every frame of the ±16-frame ramps at their share, by 0.17 m or by as much as before.
+  - Result: **+25° bearing over 1229-1252**, back to 50° by 1268. **Raised 0.4 m (0.3 → 0.7) over 1279-1282** at the same bearing, ramped over 1263-1298.
+  - Head in the way after: 0 frames (least clearance 0.17 m at 1243). Hands and face in frame at every frame.
+  - Frame-to-frame turn: max 14.62°, mean 3.93.
+- **By eye, C:** the joined hands show at all 14 stills.
+  - 1235-1253: the hands are in front of his face, nothing over them.
+  - 1277-1283: the camera looks over his head to the hands, and at 1281 his head is at the bottom edge where 3x showed only his back.
+  - 1300-1320: the same as A.
+- **Two tries before C, kept as records:**
+  - **B** (`old_front4a_v4.py`, `out/front4a_QH8e_D29_hc.json`, rendered `front50hc_QH8e_D29/`): a turn chosen frame by frame. It flips side at 1280-1281 (−15°, +12.5°) and the smoothing averaged it away, so his head blocked 1283 instead.
+  - **hc2** (`old_front4a_v5.py`): one turn per run, but −30° ramping out over 1283-1287 blocked them. Not rendered.
+  - **hc3** (RAISE_MAX 0.6): 2 frames short by 0.03 m. Not rendered.
+- **Recommendation: C**, by `FRONT4A=<json>` in `render4a.sh`. For D30, run `front4a.py` on its body dump with `HEAD_CLEAR=0.17 RAISE_MAX=0.8`.
+- **Sheets, in `renders/m5/hold_stage4a/`:**
+  - `front50_QH8e_D29_before_after_AC_1235_1320.png`: before | A | C at 1235, 1241, 1247, 1253, 1259, 1265, 1271, 1277, 1281, 1283, 1290, 1300, 1310 and 1320 (A has no 1281).
+  - `front50_QH8e_D29_before_after_1235_1320.png`: before | A, through cmp4a, NODIFF.
+  - `front50_QH8e_D29_three_1235_1320.png`: before | A | B.
+
+**Ready for D30's render, not run (no clips this time):**
+- `clip4a.sh` (clip3z.sh into hold_stage4a; passes OPAQUE_SKIN and SHADOW4A when set; DRY=1 prints the launch).
+- `render4a.sh` (render3z.sh with clip4a.sh and sheet4a.py; FRONT4A=<json> swaps the plain front for the path).
+- `sheet4a.py` (sheet3z.py into hold_stage4a).
+- The dry run, `DRY=1 SHADOW4A=samples=64 FRONT4A=$PWD/out/front4a_QH8e_D29_hc4.json ./render4a.sh QH8e_D29`, printed the five launches with the env as expected and made no folder.
+
+**Files (scratch/m3_dance/r42/, md5):**
+- **New:**
+  - `render4a.py` 972945c4 (`old_render4a_pre_rv.py` 60318b6f, `old_render4a_pre_overblur.py` acedee14)
+  - `front4a.py` e3dfd490 (`old_front4a_v1.py` … `old_front4a_v5.py`)
+  - `stills4a.sh` 513fdcd5, `cmp4a.py` 740b40ac, `mat4a.py` a237cf1d
+  - `clip4a.sh` db488f36, `render4a.sh` e143173b, `sheet4a.py` ce4610c6
+- **Changed:** `shotcam.py` d2dfb3fd (the OPAQUE_SKIN / SHADOW4A hook after the lights; `old_shotcam_pre_render4a.py` fa4572cf).
+- **Paths:** `out/front4a_QH8e_D29.json` (A, 3ee5b217), `_hc4.json` (C, 3a1ad8f9), `_hc.json` (B), `_hc2`, `_hc3`, `_replica`, and `_v4check / _v5check / _v6check`. Each version with HEAD_CLEAR off reproduces A exactly. Each has a .txt of its printout. The first two versions are kept as `out/old_front4a_QH8e_D29_v1 / _v2`: the first marked every frame as needing a move, the second was centred rather than least-turn.
+- **Stills:** `renders/m5/hold_stage4a/test_{side,herback}_<variant>/` (13 settings × 2 views, the 3z settings and OPAQUE_SKIN among them, 4 stills each), `front50_QH8e_D29/` (A, 13), `front50hc_QH8e_D29/` (B, 13), `front50hc4_QH8e_D29/` (C, 14), `front50_replica_QH8e_D29/` (2). Logs are `logs/stills4a_*.log`.
+
+**Slips:**
+- The stage 3z alpha diagnosis, above.
+- Redundant waiters on the variants' second round: a background until-loop and a Monitor on the same event, plus a pointless 1-second Monitor.
+- `front4a.py`'s first version was written with the Write tool, with no name check in the same command.
+- Code changed between runs, old copies kept: `render4a.py` twice, `front4a.py` five times.
+- The variant lists for the `while read` loops were scratchpad files; their contents are the SHADOW4A strings in the table.
+- `mat4a.py`'s per-hand alpha lines printed nothing (the hand vertex groups aren't named `LeftHand*`). The whole-texture minimum of 1.0 covers it.
+- One blocked `sleep 60` command (nothing ran).
+- A second waiter on the manifest run, after the first was moved to the background.
+
+**Manifest:** `mf2.py`, rc 0, 75,582 files (`logs/mf2_4a.log`; 175 entries under `renders/m5/hold_stage4a/`). `assets/figures/figures.blend` is still a587ce45… Nothing committed.
+
+#### Lead agent's review
+
+- **Asked for** after QH8e_D29 (production log 189, decisions 208): opaque skin at render time, and front_right50's framing.
+- **By eye:**
+  - **skin_patches_QH8e_D29_crops:** the patches show in the before and opaque columns and stay as outlines with samples=64. They're
+    gone with samples=64,jitter=1 and with the camera light's shadow off, in side075 and herback at 1247, 1259, 1288 and 1289.
+    Herback 1288-1289 had her eyes and nose showing through his palm before; with jitter they don't.
+  - **front50_QH8e_D29_before_after_AC:** in the before column the hands are out of frame or behind his head from 1241 to 1283.
+    In C the hands and her face are in frame, with his head clear, at every still shown.
+- **Correction to production log 189's review and decisions 208.** I wrote there that the see-through palm was the figure kit's
+  alpha-hashed skin, taken from the rig's stage 3z diagnosis. The skin textures are opaque at every pixel. The cause is the camera
+  light `rv`'s soft shadows (Eevee's default, unjittered), drawing one hand's outline onto the other when they are a centimetre or
+  two apart. OPAQUE_SKIN stays in the code, off, unused.
+- **My calls for the next render:**
+  - `SHADOW4A=samples=64,jitter=1`. It softens every camera-light shadow a little (mean change 1.4-4.4 of 255), which fails my
+    "nothing else changes" test. That test was set for a skin fix, and softer shadows from a camera light are no loss in an
+    animatic.
+  - front_right50 on path C (`front4a.py` with `HEAD_CLEAR=0.17 RAISE_MAX=0.8`, made from D30's own body dump). The bearing turns
+    +25 degrees over 1229-1252 and is back by 1268, and the camera rises up to 0.4 m over 1263-1298. Its largest frame-to-frame turn,
+    14.6 degrees, is under the 3x front's own 17.2.
+- **Kept off by default** unless a config names them. figures.blend is unchanged in the manifest.
