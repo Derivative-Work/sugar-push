@@ -1,0 +1,1767 @@
+{
+ "bodies": {
+  "bake": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bkW_QH8d",
+  "pieces": [
+   "c60a",
+   "c60b",
+   "c60c",
+   "c60d"
+  ],
+  "capture": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/rx/QH8dr/joints.npz"
+ },
+ "start": {
+  "fin": "fin28_h33D0t25f60.json",
+  "pivot_deg": -45.7
+ },
+ "body_turn_cw": {
+  "1232": 0.0,
+  "1236": 0.6,
+  "1240": -0.1,
+  "1244": -4.9,
+  "1248": -6.5,
+  "1252": 5.2,
+  "1256": 65.6,
+  "1260": 130.9,
+  "1264": 190.0,
+  "1268": 237.1,
+  "1272": 276.0,
+  "1276": 311.2,
+  "1280": 344.0,
+  "1284": 368.6,
+  "1288": 381.9,
+  "1292": 391.0,
+  "1296": 394.5,
+  "1300": 389.8,
+  "1304": 386.6,
+  "1308": 384.6,
+  "1312": 385.3,
+  "1316": 387.4,
+  "1320": 388.1
+ },
+ "criteria": {
+  "to_middle_below": 45,
+  "up_dot_above": 0.5,
+  "his_palm_to_her_above": 90.0,
+  "her": "natural (strict)",
+  "his": "injury only"
+ },
+ "frames": {
+  "1312": {
+   "body_cw": 385.3,
+   "rows": [
+    {
+     "lib": "lib28.json",
+     "i": 45,
+     "th_mod": 240,
+     "label": -120,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 85018,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 408,
+      "his_no_injury": 56,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 51,
+     "th_mod": 225,
+     "label": -135,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 85099,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 896,
+      "his_no_injury": 147,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 57,
+     "th_mod": 180,
+     "label": -180,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 86788,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 389,
+      "his_no_injury": 57,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 478,
+     "th_mod": 130,
+     "label": -230.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 80992,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 2,
+     "drop_one": {
+      "her_natural": 281,
+      "his_no_injury": 55,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 2
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 479,
+     "th_mod": 100,
+     "label": -260.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 83200,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 7,
+     "drop_one": {
+      "her_natural": 233,
+      "his_no_injury": 139,
+      "cup_in": 7,
+      "thumb_up": 0,
+      "palm_away": 7
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 480,
+     "th_mod": 90,
+     "label": -270.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 82506,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 11,
+     "drop_one": {
+      "her_natural": 170,
+      "his_no_injury": 140,
+      "cup_in": 12,
+      "thumb_up": 0,
+      "palm_away": 11
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 94,
+     "th_mod": 180,
+     "label": -180.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 86788,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 389,
+      "his_no_injury": 57,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 150,
+     "th_mod": 180,
+     "label": -420.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 86788,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 389,
+      "his_no_injury": 57,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 156,
+     "th_mod": 130,
+     "label": -470.0,
+     "seat_ok": true,
+     "src": "lib28 B -230 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 80992,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 2,
+     "drop_one": {
+      "her_natural": 281,
+      "his_no_injury": 55,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 2
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 162,
+     "th_mod": 100,
+     "label": -500.0,
+     "seat_ok": true,
+     "src": "lib28 B -260 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 83200,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 7,
+     "drop_one": {
+      "her_natural": 233,
+      "his_no_injury": 139,
+      "cup_in": 7,
+      "thumb_up": 0,
+      "palm_away": 7
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 168,
+     "th_mod": 90,
+     "label": -510.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 82506,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 11,
+     "drop_one": {
+      "her_natural": 170,
+      "his_no_injury": 140,
+      "cup_in": 12,
+      "thumb_up": 0,
+      "palm_away": 11
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 174,
+     "th_mod": 90,
+     "label": -503.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, the drift -260->-270 as k6)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22809,
+      "his_no_injury": 82506,
+      "cup_in": 170359,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 11,
+     "drop_one": {
+      "her_natural": 170,
+      "his_no_injury": 140,
+      "cup_in": 12,
+      "thumb_up": 0,
+      "palm_away": 11
+     }
+    }
+   ]
+  },
+  "1314": {
+   "body_cw": 386.3,
+   "rows": [
+    {
+     "lib": "lib28.json",
+     "i": 45,
+     "th_mod": 240,
+     "label": -120,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 82694,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 380,
+      "his_no_injury": 80,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 51,
+     "th_mod": 225,
+     "label": -135,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 82608,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 807,
+      "his_no_injury": 155,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 57,
+     "th_mod": 180,
+     "label": -180,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 84350,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 365,
+      "his_no_injury": 72,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 478,
+     "th_mod": 130,
+     "label": -230.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 78848,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 3,
+     "drop_one": {
+      "her_natural": 284,
+      "his_no_injury": 68,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 3
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 479,
+     "th_mod": 100,
+     "label": -260.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 81035,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 6,
+     "drop_one": {
+      "her_natural": 201,
+      "his_no_injury": 153,
+      "cup_in": 7,
+      "thumb_up": 0,
+      "palm_away": 6
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 480,
+     "th_mod": 90,
+     "label": -270.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 1,
+     "n_all_ignoring_seat": 1,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 80422,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 9,
+     "turns": {
+      "her_hand_cw": [
+       386.0,
+       386.0
+      ],
+      "her_arm_share": [
+       0.4,
+       0.4
+      ],
+      "his_hand_ccw": [
+       162.5,
+       162.5
+      ],
+      "sum": [
+       548.4,
+       548.4
+      ],
+      "pivot_needed": [
+       502.7,
+       502.7
+      ],
+      "his_palm_to_her_deg": [
+       148.4,
+       148.4
+      ],
+      "to_middle": [
+       17.6,
+       17.6
+      ],
+      "up_dot": [
+       0.736,
+       0.736
+      ],
+      "his_m": [
+       6.7,
+       6.7
+      ],
+      "her_m_max": 5.0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 94,
+     "th_mod": 180,
+     "label": -180.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 84350,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 365,
+      "his_no_injury": 72,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 150,
+     "th_mod": 180,
+     "label": -420.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 84350,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 365,
+      "his_no_injury": 72,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 156,
+     "th_mod": 130,
+     "label": -470.0,
+     "seat_ok": true,
+     "src": "lib28 B -230 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 78848,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 3,
+     "drop_one": {
+      "her_natural": 284,
+      "his_no_injury": 68,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 3
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 162,
+     "th_mod": 100,
+     "label": -500.0,
+     "seat_ok": true,
+     "src": "lib28 B -260 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 81035,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 6,
+     "drop_one": {
+      "her_natural": 201,
+      "his_no_injury": 153,
+      "cup_in": 7,
+      "thumb_up": 0,
+      "palm_away": 6
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 168,
+     "th_mod": 90,
+     "label": -510.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, after settling back)",
+     "n_all": 1,
+     "n_all_ignoring_seat": 1,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 80422,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 9,
+     "turns": {
+      "her_hand_cw": [
+       386.0,
+       386.0
+      ],
+      "her_arm_share": [
+       0.4,
+       0.4
+      ],
+      "his_hand_ccw": [
+       162.5,
+       162.5
+      ],
+      "sum": [
+       548.4,
+       548.4
+      ],
+      "pivot_needed": [
+       502.7,
+       502.7
+      ],
+      "his_palm_to_her_deg": [
+       148.4,
+       148.4
+      ],
+      "to_middle": [
+       17.6,
+       17.6
+      ],
+      "up_dot": [
+       0.736,
+       0.736
+      ],
+      "his_m": [
+       6.7,
+       6.7
+      ],
+      "her_m_max": 5.0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 174,
+     "th_mod": 90,
+     "label": -503.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, the drift -260->-270 as k6)",
+     "n_all": 1,
+     "n_all_ignoring_seat": 1,
+     "n_each": {
+      "her_natural": 22558,
+      "his_no_injury": 80422,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 9,
+     "turns": {
+      "her_hand_cw": [
+       386.0,
+       386.0
+      ],
+      "her_arm_share": [
+       0.4,
+       0.4
+      ],
+      "his_hand_ccw": [
+       162.5,
+       162.5
+      ],
+      "sum": [
+       548.4,
+       548.4
+      ],
+      "pivot_needed": [
+       502.7,
+       502.7
+      ],
+      "his_palm_to_her_deg": [
+       148.4,
+       148.4
+      ],
+      "to_middle": [
+       17.6,
+       17.6
+      ],
+      "up_dot": [
+       0.736,
+       0.736
+      ],
+      "his_m": [
+       6.7,
+       6.7
+      ],
+      "her_m_max": 5.0
+     }
+    }
+   ]
+  },
+  "1316": {
+   "body_cw": 387.4,
+   "rows": [
+    {
+     "lib": "lib28.json",
+     "i": 45,
+     "th_mod": 240,
+     "label": -120,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 81070,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 371,
+      "his_no_injury": 76,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 51,
+     "th_mod": 225,
+     "label": -135,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 80990,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 747,
+      "his_no_injury": 148,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 57,
+     "th_mod": 180,
+     "label": -180,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 82714,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 291,
+      "his_no_injury": 86,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 478,
+     "th_mod": 130,
+     "label": -230.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 77480,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 251,
+      "his_no_injury": 69,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 479,
+     "th_mod": 100,
+     "label": -260.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 79738,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 3,
+     "drop_one": {
+      "her_natural": 177,
+      "his_no_injury": 147,
+      "cup_in": 5,
+      "thumb_up": 0,
+      "palm_away": 3
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 480,
+     "th_mod": 90,
+     "label": -270.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 1,
+     "n_all_ignoring_seat": 1,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 79114,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 7,
+     "turns": {
+      "her_hand_cw": [
+       386.0,
+       386.0
+      ],
+      "her_arm_share": [
+       1.5,
+       1.5
+      ],
+      "his_hand_ccw": [
+       162.5,
+       162.5
+      ],
+      "sum": [
+       548.4,
+       548.4
+      ],
+      "pivot_needed": [
+       502.7,
+       502.7
+      ],
+      "his_palm_to_her_deg": [
+       149.3,
+       149.3
+      ],
+      "to_middle": [
+       17.5,
+       17.5
+      ],
+      "up_dot": [
+       0.736,
+       0.736
+      ],
+      "his_m": [
+       4.2,
+       4.2
+      ],
+      "her_m_max": 5.0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 94,
+     "th_mod": 180,
+     "label": -180.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 82714,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 291,
+      "his_no_injury": 86,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 150,
+     "th_mod": 180,
+     "label": -420.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 82714,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 291,
+      "his_no_injury": 86,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 156,
+     "th_mod": 130,
+     "label": -470.0,
+     "seat_ok": true,
+     "src": "lib28 B -230 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 77480,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 251,
+      "his_no_injury": 69,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 162,
+     "th_mod": 100,
+     "label": -500.0,
+     "seat_ok": true,
+     "src": "lib28 B -260 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 79738,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 3,
+     "drop_one": {
+      "her_natural": 177,
+      "his_no_injury": 147,
+      "cup_in": 5,
+      "thumb_up": 0,
+      "palm_away": 3
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 168,
+     "th_mod": 90,
+     "label": -510.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, after settling back)",
+     "n_all": 1,
+     "n_all_ignoring_seat": 1,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 79114,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 7,
+     "turns": {
+      "her_hand_cw": [
+       386.0,
+       386.0
+      ],
+      "her_arm_share": [
+       1.5,
+       1.5
+      ],
+      "his_hand_ccw": [
+       162.5,
+       162.5
+      ],
+      "sum": [
+       548.4,
+       548.4
+      ],
+      "pivot_needed": [
+       502.7,
+       502.7
+      ],
+      "his_palm_to_her_deg": [
+       149.3,
+       149.3
+      ],
+      "to_middle": [
+       17.5,
+       17.5
+      ],
+      "up_dot": [
+       0.736,
+       0.736
+      ],
+      "his_m": [
+       4.2,
+       4.2
+      ],
+      "her_m_max": 5.0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 174,
+     "th_mod": 90,
+     "label": -503.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, the drift -260->-270 as k6)",
+     "n_all": 1,
+     "n_all_ignoring_seat": 1,
+     "n_each": {
+      "her_natural": 22085,
+      "his_no_injury": 79114,
+      "cup_in": 170331,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 7,
+     "turns": {
+      "her_hand_cw": [
+       386.0,
+       386.0
+      ],
+      "her_arm_share": [
+       1.5,
+       1.5
+      ],
+      "his_hand_ccw": [
+       162.5,
+       162.5
+      ],
+      "sum": [
+       548.4,
+       548.4
+      ],
+      "pivot_needed": [
+       502.7,
+       502.7
+      ],
+      "his_palm_to_her_deg": [
+       149.3,
+       149.3
+      ],
+      "to_middle": [
+       17.5,
+       17.5
+      ],
+      "up_dot": [
+       0.736,
+       0.736
+      ],
+      "his_m": [
+       4.2,
+       4.2
+      ],
+      "her_m_max": 5.0
+     }
+    }
+   ]
+  },
+  "1318": {
+   "body_cw": 388.1,
+   "rows": [
+    {
+     "lib": "lib28.json",
+     "i": 45,
+     "th_mod": 240,
+     "label": -120,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 81272,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 373,
+      "his_no_injury": 37,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 51,
+     "th_mod": 225,
+     "label": -135,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 81218,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 784,
+      "his_no_injury": 126,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 57,
+     "th_mod": 180,
+     "label": -180,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 83119,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 234,
+      "his_no_injury": 44,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 478,
+     "th_mod": 130,
+     "label": -230.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 78171,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 211,
+      "his_no_injury": 28,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 479,
+     "th_mod": 100,
+     "label": -260.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 80246,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 180,
+      "his_no_injury": 112,
+      "cup_in": 3,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 480,
+     "th_mod": 90,
+     "label": -270.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 79561,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 4,
+     "drop_one": {
+      "her_natural": 130,
+      "his_no_injury": 111,
+      "cup_in": 4,
+      "thumb_up": 0,
+      "palm_away": 4
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 94,
+     "th_mod": 180,
+     "label": -180.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 83119,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 234,
+      "his_no_injury": 44,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 150,
+     "th_mod": 180,
+     "label": -420.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 83119,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 234,
+      "his_no_injury": 44,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 156,
+     "th_mod": 130,
+     "label": -470.0,
+     "seat_ok": true,
+     "src": "lib28 B -230 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 78171,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 211,
+      "his_no_injury": 28,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 162,
+     "th_mod": 100,
+     "label": -500.0,
+     "seat_ok": true,
+     "src": "lib28 B -260 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 80246,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 180,
+      "his_no_injury": 112,
+      "cup_in": 3,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 168,
+     "th_mod": 90,
+     "label": -510.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 79561,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 4,
+     "drop_one": {
+      "her_natural": 130,
+      "his_no_injury": 111,
+      "cup_in": 4,
+      "thumb_up": 0,
+      "palm_away": 4
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 174,
+     "th_mod": 90,
+     "label": -503.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, the drift -260->-270 as k6)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 21893,
+      "his_no_injury": 79561,
+      "cup_in": 170478,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 4,
+     "drop_one": {
+      "her_natural": 130,
+      "his_no_injury": 111,
+      "cup_in": 4,
+      "thumb_up": 0,
+      "palm_away": 4
+     }
+    }
+   ]
+  },
+  "1320": {
+   "body_cw": 388.1,
+   "rows": [
+    {
+     "lib": "lib28.json",
+     "i": 45,
+     "th_mod": 240,
+     "label": -120,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 81408,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 1,
+     "drop_one": {
+      "her_natural": 439,
+      "his_no_injury": 32,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 1
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 51,
+     "th_mod": 225,
+     "label": -135,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 81172,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 881,
+      "his_no_injury": 88,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 57,
+     "th_mod": 180,
+     "label": -180,
+     "seat_ok": true,
+     "src": "cup28",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 83184,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 225,
+      "his_no_injury": 45,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 478,
+     "th_mod": 130,
+     "label": -230.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 78673,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 163,
+      "his_no_injury": 31,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 479,
+     "th_mod": 100,
+     "label": -260.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 80652,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 200,
+      "his_no_injury": 93,
+      "cup_in": 3,
+      "thumb_up": 1,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib28.json",
+     "i": 480,
+     "th_mod": 90,
+     "label": -270.0,
+     "seat_ok": true,
+     "src": "cup29",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 79966,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 6,
+     "drop_one": {
+      "her_natural": 161,
+      "his_no_injury": 92,
+      "cup_in": 4,
+      "thumb_up": 1,
+      "palm_away": 6
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 94,
+     "th_mod": 180,
+     "label": -180.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 83184,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 225,
+      "his_no_injury": 45,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 150,
+     "th_mod": 180,
+     "label": -420.0,
+     "seat_ok": true,
+     "src": "lib28 B -180 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 83184,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 225,
+      "his_no_injury": 45,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 156,
+     "th_mod": 130,
+     "label": -470.0,
+     "seat_ok": true,
+     "src": "lib28 B -230 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 78673,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 163,
+      "his_no_injury": 31,
+      "cup_in": 0,
+      "thumb_up": 0,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 162,
+     "th_mod": 100,
+     "label": -500.0,
+     "seat_ok": true,
+     "src": "lib28 B -260 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 80652,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 0,
+     "drop_one": {
+      "her_natural": 200,
+      "his_no_injury": 93,
+      "cup_in": 3,
+      "thumb_up": 1,
+      "palm_away": 0
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 168,
+     "th_mod": 90,
+     "label": -510.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, after settling back)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 79966,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 6,
+     "drop_one": {
+      "her_natural": 161,
+      "his_no_injury": 92,
+      "cup_in": 4,
+      "thumb_up": 1,
+      "palm_away": 6
+     }
+    },
+    {
+     "lib": "lib33.json",
+     "i": 174,
+     "th_mod": 90,
+     "label": -503.0,
+     "seat_ok": true,
+     "src": "lib28 B -270 k6 (+360, the drift -260->-270 as k6)",
+     "n_all": 0,
+     "n_all_ignoring_seat": 0,
+     "n_each": {
+      "her_natural": 22879,
+      "his_no_injury": 79966,
+      "cup_in": 172858,
+      "thumb_up": 274400,
+      "palm_away": 686000
+     },
+     "n_without_palm": 6,
+     "drop_one": {
+      "her_natural": 161,
+      "his_no_injury": 92,
+      "cup_in": 4,
+      "thumb_up": 1,
+      "palm_away": 6
+     }
+    }
+   ]
+  }
+ }
+}

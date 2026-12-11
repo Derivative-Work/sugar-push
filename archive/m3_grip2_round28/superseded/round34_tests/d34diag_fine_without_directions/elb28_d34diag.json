@@ -1,0 +1,1832 @@
+{
+ "ref": "ref28_d34diag.json",
+ "frames": [
+  1232,
+  1233,
+  1234,
+  1235,
+  1236,
+  1237,
+  1238,
+  1239,
+  1240,
+  1241,
+  1242,
+  1243,
+  1244,
+  1245,
+  1246,
+  1247,
+  1248,
+  1249,
+  1250,
+  1251,
+  1252,
+  1253,
+  1254,
+  1255,
+  1256,
+  1257,
+  1258,
+  1259,
+  1260,
+  1261,
+  1262,
+  1263,
+  1264
+ ],
+ "k4": [
+  "her"
+ ],
+ "pin0": false,
+ "nat": "elev",
+ "hisnat": "cost",
+ "natend": 1300,
+ "natfrom": 1312,
+ "wel": 50.0,
+ "rate": 1.0,
+ "prcap": {
+  "his": 60.0,
+  "her": 60.0
+ },
+ "his": {
+  "blocked": false,
+  "cost": 2417.3746628816934,
+  "rows": [
+   {
+    "swivel": 45,
+    "E": [
+     0.039911216374770034,
+     -2.1301918990335715,
+     1.3001313933571619
+    ],
+    "ok": true,
+    "margin": 13.29,
+    "binding": "ulnar deviation",
+    "comfort": 4.57,
+    "elbow_chest_cm": [
+     32.0,
+     -0.3,
+     -18.7
+    ],
+    "psi": -30.29,
+    "psiw": -30.35,
+    "pronation": 54.4
+   },
+   {
+    "swivel": 52,
+    "E": [
+     0.030529722337048648,
+     -2.106514767994908,
+     1.3323398036633
+    ],
+    "ok": true,
+    "margin": 17.81,
+    "binding": "ulnar deviation",
+    "comfort": 2.26,
+    "elbow_chest_cm": [
+     31.7,
+     2.8,
+     -21.2
+    ],
+    "psi": -33.81,
+    "psiw": -33.74,
+    "pronation": 49.6,
+    "humerus_dpf": 7.16,
+    "twist_dpf": 4.81,
+    "pronation_dpf": -4.8,
+    "elbow_rel_cm": 4.09,
+    "elbow_world_cm": 4.11
+   },
+   {
+    "swivel": 62,
+    "E": [
+     0.014240551284003089,
+     -2.0791310630872637,
+     1.3668135546526758
+    ],
+    "ok": true,
+    "margin": 18.51,
+    "binding": "ulnar deviation",
+    "comfort": 1.61,
+    "elbow_chest_cm": [
+     30.8,
+     6.3,
+     -24.3
+    ],
+    "psi": -38.36,
+    "psiw": -38.11,
+    "pronation": 46.0,
+    "humerus_dpf": 8.28,
+    "twist_dpf": 7.52,
+    "pronation_dpf": -3.6,
+    "elbow_rel_cm": 4.72,
+    "elbow_world_cm": 4.69
+   },
+   {
+    "swivel": 67,
+    "E": [
+     -0.002011770512819741,
+     -2.068450795523342,
+     1.4107613257459122
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.31,
+    "elbow_chest_cm": [
+     29.2,
+     10.6,
+     -25.8
+    ],
+    "psi": -41.47,
+    "psiw": -40.95,
+    "pronation": 41.5,
+    "humerus_dpf": 8.45,
+    "twist_dpf": 1.32,
+    "pronation_dpf": -4.5,
+    "elbow_rel_cm": 4.81,
+    "elbow_world_cm": 4.81
+   },
+   {
+    "swivel": 67,
+    "E": [
+     -0.008914572860775127,
+     -2.0646901679781315,
+     1.4245185017879889
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.34,
+    "elbow_chest_cm": [
+     28.6,
+     11.9,
+     -26.4
+    ],
+    "psi": -42.7,
+    "psiw": -42.07,
+    "pronation": 34.2,
+    "humerus_dpf": 2.63,
+    "twist_dpf": 1.24,
+    "pronation_dpf": -7.2,
+    "elbow_rel_cm": 1.56,
+    "elbow_world_cm": 1.58
+   },
+   {
+    "swivel": 72,
+    "E": [
+     -0.029117264844453823,
+     -2.052315957364088,
+     1.4518222685615902
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.27,
+    "elbow_chest_cm": [
+     26.9,
+     14.5,
+     -28.1
+    ],
+    "psi": -46.25,
+    "psiw": -45.39,
+    "pronation": 27.0,
+    "humerus_dpf": 6.17,
+    "twist_dpf": 2.1,
+    "pronation_dpf": -7.2,
+    "elbow_rel_cm": 3.54,
+    "elbow_world_cm": 3.61
+   },
+   {
+    "swivel": 75,
+    "E": [
+     -0.04820034835467752,
+     -2.0444965808244873,
+     1.474935527088977
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.3,
+    "elbow_chest_cm": [
+     25.3,
+     16.6,
+     -29.3
+    ],
+    "psi": -49.2,
+    "psiw": -48.14,
+    "pronation": 19.8,
+    "humerus_dpf": 5.09,
+    "twist_dpf": 0.1,
+    "pronation_dpf": -7.2,
+    "elbow_rel_cm": 2.94,
+    "elbow_world_cm": 3.1
+   },
+   {
+    "swivel": 75,
+    "E": [
+     -0.06132475991656621,
+     -2.0410459388301407,
+     1.490262819909426
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.49,
+    "elbow_chest_cm": [
+     24.2,
+     18.0,
+     -29.9
+    ],
+    "psi": -50.95,
+    "psiw": -49.76,
+    "pronation": 12.4,
+    "humerus_dpf": 3.09,
+    "twist_dpf": 1.65,
+    "pronation_dpf": -7.5,
+    "elbow_rel_cm": 1.83,
+    "elbow_world_cm": 2.05
+   },
+   {
+    "swivel": 75,
+    "E": [
+     -0.07965882099469404,
+     -2.0320334207937583,
+     1.50365768720826
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.72,
+    "elbow_chest_cm": [
+     22.8,
+     19.2,
+     -31.1
+    ],
+    "psi": -53.72,
+    "psiw": -52.4,
+    "pronation": 5.4,
+    "humerus_dpf": 3.74,
+    "twist_dpf": 0.96,
+    "pronation_dpf": -6.9,
+    "elbow_rel_cm": 2.19,
+    "elbow_world_cm": 2.44
+   },
+   {
+    "swivel": 77,
+    "E": [
+     -0.10272946537368846,
+     -2.0241196537819954,
+     1.5210314178867328
+    ],
+    "ok": true,
+    "margin": 19.08,
+    "binding": "ulnar deviation",
+    "comfort": 1.97,
+    "elbow_chest_cm": [
+     20.8,
+     20.7,
+     -32.5
+    ],
+    "psi": -57.34,
+    "psiw": -55.85,
+    "pronation": -0.2,
+    "humerus_dpf": 4.97,
+    "twist_dpf": 0.23,
+    "pronation_dpf": -5.6,
+    "elbow_rel_cm": 2.87,
+    "elbow_world_cm": 2.99
+   },
+   {
+    "swivel": 77,
+    "E": [
+     -0.122869579674326,
+     -2.0163742594777334,
+     1.5326379189583357
+    ],
+    "ok": true,
+    "margin": 18.32,
+    "binding": "ulnar deviation",
+    "comfort": 2.25,
+    "elbow_chest_cm": [
+     19.0,
+     21.6,
+     -33.8
+    ],
+    "psi": -60.68,
+    "psiw": -59.08,
+    "pronation": -5.1,
+    "humerus_dpf": 4.28,
+    "twist_dpf": 0.69,
+    "pronation_dpf": -4.9,
+    "elbow_rel_cm": 2.46,
+    "elbow_world_cm": 2.45
+   },
+   {
+    "swivel": 80,
+    "E": [
+     -0.1430793009513442,
+     -2.0167963026486637,
+     1.5501586841334978
+    ],
+    "ok": true,
+    "margin": 16.09,
+    "binding": "external rotation with the arm out and back",
+    "comfort": 2.55,
+    "elbow_chest_cm": [
+     16.8,
+     23.1,
+     -34.5
+    ],
+    "psi": -64.06,
+    "psiw": -62.25,
+    "pronation": -10.0,
+    "humerus_dpf": 4.85,
+    "twist_dpf": 0.06,
+    "pronation_dpf": -4.9,
+    "elbow_rel_cm": 2.78,
+    "elbow_world_cm": 2.68
+   },
+   {
+    "swivel": 82,
+    "E": [
+     -0.16077511985332227,
+     -2.02159438939401,
+     1.567327428195482
+    ],
+    "ok": true,
+    "margin": 16.92,
+    "binding": "ulnar deviation",
+    "comfort": 9.29,
+    "elbow_chest_cm": [
+     14.5,
+     24.6,
+     -34.7
+    ],
+    "psi": -67.28,
+    "psiw": -65.26,
+    "pronation": -14.3,
+    "humerus_dpf": 4.78,
+    "twist_dpf": 0.0,
+    "pronation_dpf": -4.3,
+    "elbow_rel_cm": 2.72,
+    "elbow_world_cm": 2.51
+   },
+   {
+    "swivel": 85,
+    "E": [
+     -0.1761343632737068,
+     -2.0283927092114538,
+     1.5824353293356797
+    ],
+    "ok": true,
+    "margin": 18.41,
+    "binding": "ulnar deviation",
+    "comfort": 27.3,
+    "elbow_chest_cm": [
+     12.3,
+     26.0,
+     -34.7
+    ],
+    "psi": -70.51,
+    "psiw": -68.26,
+    "pronation": -19.3,
+    "humerus_dpf": 4.61,
+    "twist_dpf": 1.1,
+    "pronation_dpf": -5.0,
+    "elbow_rel_cm": 2.6,
+    "elbow_world_cm": 2.26
+   },
+   {
+    "swivel": 92,
+    "E": [
+     -0.1999563125251604,
+     -2.0384129976370633,
+     1.5999127157925592
+    ],
+    "ok": true,
+    "margin": 17.46,
+    "binding": "ulnar deviation",
+    "comfort": 53.08,
+    "elbow_chest_cm": [
+     8.9,
+     27.5,
+     -34.6
+    ],
+    "psi": -75.62,
+    "psiw": -73.05,
+    "pronation": -25.8,
+    "humerus_dpf": 6.64,
+    "twist_dpf": 4.18,
+    "pronation_dpf": -6.5,
+    "elbow_rel_cm": 3.72,
+    "elbow_world_cm": 3.12
+   },
+   {
+    "swivel": 105,
+    "E": [
+     -0.22988921972027637,
+     -2.050994772191861,
+     1.615170000144828
+    ],
+    "ok": true,
+    "margin": 17.4,
+    "binding": "ulnar deviation",
+    "comfort": 65.15,
+    "elbow_chest_cm": [
+     4.6,
+     28.7,
+     -34.4
+    ],
+    "psi": -82.42,
+    "psiw": -79.5,
+    "pronation": -32.5,
+    "humerus_dpf": 8.02,
+    "twist_dpf": 7.52,
+    "pronation_dpf": -6.7,
+    "elbow_rel_cm": 4.48,
+    "elbow_world_cm": 3.59
+   },
+   {
+    "swivel": 122,
+    "E": [
+     -0.2583527606105642,
+     -2.073649413902329,
+     1.6296631303727258
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 94.74,
+    "elbow_chest_cm": [
+     0.0,
+     29.8,
+     -33.0
+    ],
+    "psi": -89.92,
+    "psiw": -86.59,
+    "pronation": -37.2,
+    "humerus_dpf": 8.73,
+    "twist_dpf": 9.26,
+    "pronation_dpf": -4.7,
+    "elbow_rel_cm": 4.87,
+    "elbow_world_cm": 3.92
+   },
+   {
+    "swivel": 142,
+    "E": [
+     -0.27632100185347824,
+     -2.1044423140116075,
+     1.641765574380205
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 139.07,
+    "elbow_chest_cm": [
+     -3.6,
+     30.8,
+     -30.5
+    ],
+    "psi": -96.83,
+    "psiw": -93.05,
+    "pronation": -44.5,
+    "humerus_dpf": 8.21,
+    "twist_dpf": 10.64,
+    "pronation_dpf": -7.3,
+    "elbow_rel_cm": 4.58,
+    "elbow_world_cm": 3.77
+   },
+   {
+    "swivel": 167,
+    "E": [
+     -0.28458248483007476,
+     -2.145803667069753,
+     1.6520541778197857
+    ],
+    "ok": true,
+    "margin": 18.14,
+    "binding": "arm behind the body",
+    "comfort": 208.06,
+    "elbow_chest_cm": [
+     -6.6,
+     31.5,
+     -26.6
+    ],
+    "psi": -103.89,
+    "psiw": -99.5,
+    "pronation": -50.0,
+    "humerus_dpf": 8.81,
+    "twist_dpf": 8.65,
+    "pronation_dpf": -5.5,
+    "elbow_rel_cm": 4.91,
+    "elbow_world_cm": 4.34
+   },
+   {
+    "swivel": 192,
+    "E": [
+     -0.29966456714631357,
+     -2.182213280469591,
+     1.6517535861250991
+    ],
+    "ok": true,
+    "margin": 7.72,
+    "binding": "ulnar deviation",
+    "comfort": 176.7,
+    "elbow_chest_cm": [
+     -10.2,
+     31.3,
+     -23.2
+    ],
+    "psi": -113.7,
+    "psiw": -109.03,
+    "pronation": -57.8,
+    "humerus_dpf": 8.91,
+    "twist_dpf": 9.62,
+    "pronation_dpf": -7.8,
+    "elbow_rel_cm": 4.96,
+    "elbow_world_cm": 3.94
+   },
+   {
+    "swivel": 200,
+    "E": [
+     -0.27984071098676294,
+     -2.2152364076406164,
+     1.653756880099364
+    ],
+    "ok": true,
+    "margin": 7.11,
+    "binding": "arm behind raised with internal rotation",
+    "comfort": 195.28,
+    "elbow_chest_cm": [
+     -10.5,
+     31.5,
+     -19.7
+    ],
+    "psi": -118.13,
+    "psiw": -112.87,
+    "pronation": -62.2,
+    "humerus_dpf": 6.26,
+    "twist_dpf": 8.95,
+    "pronation_dpf": -4.3,
+    "elbow_rel_cm": 3.49,
+    "elbow_world_cm": 3.86
+   },
+   {
+    "swivel": 185,
+    "E": [
+     -0.22653479722589942,
+     -2.1846489203182147,
+     1.656551367075657
+    ],
+    "ok": true,
+    "margin": 1.92,
+    "binding": "ulnar deviation",
+    "comfort": 297.5,
+    "elbow_chest_cm": [
+     -7.7,
+     32.1,
+     -22.5
+    ],
+    "psi": -108.9,
+    "psiw": -103.76,
+    "pronation": -51.1,
+    "humerus_dpf": 7.22,
+    "twist_dpf": 11.6,
+    "pronation_dpf": 11.1,
+    "elbow_rel_cm": 4.04,
+    "elbow_world_cm": 6.15
+   },
+   {
+    "swivel": 165,
+    "E": [
+     -0.15530700796319752,
+     -2.1606935563168483,
+     1.6555889898432177
+    ],
+    "ok": true,
+    "margin": 4.84,
+    "binding": "ulnar deviation",
+    "comfort": 326.67,
+    "elbow_chest_cm": [
+     -3.8,
+     32.4,
+     -24.9
+    ],
+    "psi": -98.64,
+    "psiw": -93.77,
+    "pronation": -37.2,
+    "humerus_dpf": 8.22,
+    "twist_dpf": 4.79,
+    "pronation_dpf": 13.9,
+    "elbow_rel_cm": 4.59,
+    "elbow_world_cm": 7.52
+   },
+   {
+    "swivel": 145,
+    "E": [
+     -0.0730469674427034,
+     -2.1439545647174647,
+     1.6484538394675907
+    ],
+    "ok": true,
+    "margin": 9.35,
+    "binding": "high elevation with internal rotation",
+    "comfort": 276.43,
+    "elbow_chest_cm": [
+     0.7,
+     32.2,
+     -26.8
+    ],
+    "psi": -88.54,
+    "psiw": -84.16,
+    "pronation": -36.6,
+    "humerus_dpf": 8.72,
+    "twist_dpf": 1.76,
+    "pronation_dpf": 0.7,
+    "elbow_rel_cm": 4.87,
+    "elbow_world_cm": 8.42
+   },
+   {
+    "swivel": 130,
+    "E": [
+     0.006770548943584788,
+     -2.1273624025812863,
+     1.6346181519262883
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 170.58,
+    "elbow_chest_cm": [
+     4.4,
+     31.3,
+     -29.0
+    ],
+    "psi": -81.42,
+    "psiw": -77.69,
+    "pronation": -28.8,
+    "humerus_dpf": 7.88,
+    "twist_dpf": 6.1,
+    "pronation_dpf": 7.7,
+    "elbow_rel_cm": 4.4,
+    "elbow_world_cm": 8.27
+   },
+   {
+    "swivel": 115,
+    "E": [
+     0.09022268912219933,
+     -2.120356485472323,
+     1.6187639712661204
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 95.07,
+    "elbow_chest_cm": [
+     8.1,
+     29.9,
+     -30.5
+    ],
+    "psi": -75.05,
+    "psiw": -71.88,
+    "pronation": -21.0,
+    "humerus_dpf": 7.62,
+    "twist_dpf": 10.41,
+    "pronation_dpf": 7.9,
+    "elbow_rel_cm": 4.26,
+    "elbow_world_cm": 8.52
+   },
+   {
+    "swivel": 100,
+    "E": [
+     0.17476106152485849,
+     -2.108799964006036,
+     1.5944634481187157
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 51.97,
+    "elbow_chest_cm": [
+     11.8,
+     27.6,
+     -32.4
+    ],
+    "psi": -69.98,
+    "psiw": -67.42,
+    "pronation": -15.8,
+    "humerus_dpf": 8.53,
+    "twist_dpf": 8.75,
+    "pronation_dpf": 5.1,
+    "elbow_rel_cm": 4.77,
+    "elbow_world_cm": 8.87
+   },
+   {
+    "swivel": 87,
+    "E": [
+     0.25687268753046333,
+     -2.1096870520665147,
+     1.567851699377167
+    ],
+    "ok": true,
+    "margin": 19.41,
+    "binding": "ulnar deviation",
+    "comfort": 13.5,
+    "elbow_chest_cm": [
+     15.4,
+     25.4,
+     -33.0
+    ],
+    "psi": -65.02,
+    "psiw": -62.91,
+    "pronation": -8.7,
+    "humerus_dpf": 7.6,
+    "twist_dpf": 9.26,
+    "pronation_dpf": 7.1,
+    "elbow_rel_cm": 4.25,
+    "elbow_world_cm": 8.63
+   },
+   {
+    "swivel": 87,
+    "E": [
+     0.3080954428759974,
+     -2.112576245097446,
+     1.5597081031036069
+    ],
+    "ok": true,
+    "margin": 19.97,
+    "binding": "ulnar deviation",
+    "comfort": 11.46,
+    "elbow_chest_cm": [
+     15.9,
+     25.2,
+     -32.7
+    ],
+    "psi": -64.1,
+    "psiw": -62.0,
+    "pronation": -11.3,
+    "humerus_dpf": 1.09,
+    "twist_dpf": 1.11,
+    "pronation_dpf": -2.6,
+    "elbow_rel_cm": 0.61,
+    "elbow_world_cm": 5.19
+   },
+   {
+    "swivel": 87,
+    "E": [
+     0.3611000746588225,
+     -2.1087233802891974,
+     1.5556776204936857
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 4.46,
+    "elbow_chest_cm": [
+     16.6,
+     24.4,
+     -33.1
+    ],
+    "psi": -63.28,
+    "psiw": -61.27,
+    "pronation": -8.6,
+    "humerus_dpf": 2.02,
+    "twist_dpf": 0.42,
+    "pronation_dpf": 2.7,
+    "elbow_rel_cm": 1.15,
+    "elbow_world_cm": 5.33
+   },
+   {
+    "swivel": 85,
+    "E": [
+     0.4111896813998046,
+     -2.109599992095745,
+     1.551987348745787
+    ],
+    "ok": true,
+    "margin": 20.0,
+    "binding": "radial deviation",
+    "comfort": 1.61,
+    "elbow_chest_cm": [
+     17.6,
+     23.7,
+     -33.0
+    ],
+    "psi": -61.84,
+    "psiw": -59.93,
+    "pronation": -7.8,
+    "humerus_dpf": 2.15,
+    "twist_dpf": 0.84,
+    "pronation_dpf": 0.8,
+    "elbow_rel_cm": 1.23,
+    "elbow_world_cm": 5.02
+   },
+   {
+    "swivel": 85,
+    "E": [
+     0.4518859113403021,
+     -2.1061497688948783,
+     1.5457991799842767
+    ],
+    "ok": true,
+    "margin": 19.7,
+    "binding": "ulnar deviation",
+    "comfort": 1.15,
+    "elbow_chest_cm": [
+     18.3,
+     22.8,
+     -33.3
+    ],
+    "psi": -61.13,
+    "psiw": -59.31,
+    "pronation": -9.6,
+    "humerus_dpf": 2.03,
+    "twist_dpf": 1.11,
+    "pronation_dpf": -1.9,
+    "elbow_rel_cm": 1.16,
+    "elbow_world_cm": 4.13
+   },
+   {
+    "swivel": 80,
+    "E": [
+     0.48636440429905525,
+     -2.1131851568173343,
+     1.539019858254848
+    ],
+    "ok": true,
+    "margin": 17.7,
+    "binding": "ulnar deviation",
+    "comfort": 1.38,
+    "elbow_chest_cm": [
+     19.6,
+     22.1,
+     -32.8
+    ],
+    "psi": -59.16,
+    "psiw": -57.45,
+    "pronation": -9.9,
+    "humerus_dpf": 2.67,
+    "twist_dpf": 4.52,
+    "pronation_dpf": -0.3,
+    "elbow_rel_cm": 1.51,
+    "elbow_world_cm": 3.58
+   }
+  ]
+ },
+ "her": {
+  "blocked": true,
+  "soft": [
+   {
+    "swivel": 237,
+    "E": [
+     0.38914453634436896,
+     -2.327604995069157,
+     1.4535147532263002
+    ],
+    "ok": true,
+    "margin": 1.26,
+    "binding": "elbow hyperextension",
+    "comfort": 49.19,
+    "elbow_chest_cm": [
+     13.9,
+     20.3,
+     33.6
+    ],
+    "psi": 67.49,
+    "psiw": 67.07,
+    "pronation": 48.4
+   },
+   {
+    "swivel": 225,
+    "E": [
+     0.40390076322835405,
+     -2.3327112949959106,
+     1.4864027613997257
+    ],
+    "ok": true,
+    "margin": 1.92,
+    "binding": "elbow hyperextension",
+    "comfort": 43.36,
+    "elbow_chest_cm": [
+     11.1,
+     23.5,
+     31.4
+    ],
+    "psi": 70.64,
+    "psiw": 70.09,
+    "pronation": 38.2,
+    "humerus_dpf": 9.09,
+    "twist_dpf": 10.38,
+    "pronation_dpf": -10.2,
+    "elbow_rel_cm": 4.84,
+    "elbow_world_cm": 3.64,
+    "lead_dpf": 3.15,
+    "lead_world_dpf": 3.02,
+    "lead_total": 3.15,
+    "lead_world_total": 3.02
+   },
+   {
+    "swivel": 220,
+    "E": [
+     0.416143229124722,
+     -2.3329904601954183,
+     1.507396071647522
+    ],
+    "ok": false,
+    "margin": -0.48,
+    "binding": "high elevation with internal rotation",
+    "comfort": 114.91,
+    "elbow_chest_cm": [
+     8.1,
+     25.6,
+     29.9
+    ],
+    "psi": 74.76,
+    "psiw": 74.05,
+    "pronation": 31.5,
+    "humerus_dpf": 7.4,
+    "twist_dpf": 3.9,
+    "pronation_dpf": -6.7,
+    "elbow_rel_cm": 3.93,
+    "elbow_world_cm": 2.43,
+    "lead_dpf": 4.12,
+    "lead_world_dpf": 3.96,
+    "lead_total": 7.27,
+    "lead_world_total": 6.98
+   },
+   {
+    "swivel": 222,
+    "E": [
+     0.4343156358403248,
+     -2.314453353064619,
+     1.519190918026482
+    ],
+    "ok": false,
+    "margin": -6.45,
+    "binding": "radial deviation",
+    "comfort": 305.26,
+    "elbow_chest_cm": [
+     3.8,
+     26.8,
+     29.5
+    ],
+    "psi": 82.77,
+    "psiw": 81.89,
+    "pronation": 39.1,
+    "humerus_dpf": 8.57,
+    "twist_dpf": 2.6,
+    "pronation_dpf": 7.6,
+    "elbow_rel_cm": 4.54,
+    "elbow_world_cm": 2.85,
+    "lead_dpf": 8.0,
+    "lead_world_dpf": 7.84,
+    "lead_total": 15.28,
+    "lead_world_total": 14.81
+   },
+   {
+    "swivel": 227,
+    "E": [
+     0.42587528298688315,
+     -2.2961765056444525,
+     1.5153071124799693
+    ],
+    "ok": true,
+    "margin": 2.1,
+    "binding": "radial deviation",
+    "comfort": 87.26,
+    "elbow_chest_cm": [
+     1.8,
+     26.4,
+     30.6
+    ],
+    "psi": 86.72,
+    "psiw": 85.8,
+    "pronation": 43.6,
+    "humerus_dpf": 4.34,
+    "twist_dpf": 2.97,
+    "pronation_dpf": 4.5,
+    "elbow_rel_cm": 2.3,
+    "elbow_world_cm": 2.05,
+    "lead_dpf": 3.95,
+    "lead_world_dpf": 3.92,
+    "lead_total": 19.23,
+    "lead_world_total": 18.73
+   },
+   {
+    "swivel": 227,
+    "E": [
+     0.4072200252978953,
+     -2.2942513296375178,
+     1.5143127921066297
+    ],
+    "ok": true,
+    "margin": 2.56,
+    "binding": "radial deviation",
+    "comfort": 76.92,
+    "elbow_chest_cm": [
+     1.6,
+     26.4,
+     30.7
+    ],
+    "psi": 86.93,
+    "psiw": 85.98,
+    "pronation": 44.4,
+    "humerus_dpf": 0.3,
+    "twist_dpf": 1.38,
+    "pronation_dpf": 0.7,
+    "elbow_rel_cm": 0.16,
+    "elbow_world_cm": 1.88,
+    "lead_dpf": 0.22,
+    "lead_world_dpf": 0.17,
+    "lead_total": 19.45,
+    "lead_world_total": 18.9
+   },
+   {
+    "swivel": 232,
+    "E": [
+     0.3809790034270701,
+     -2.2836762389434107,
+     1.5068591321199927
+    ],
+    "ok": true,
+    "margin": 1.21,
+    "binding": "radial deviation",
+    "comfort": 87.38,
+    "elbow_chest_cm": [
+     1.9,
+     25.7,
+     31.8
+    ],
+    "psi": 86.62,
+    "psiw": 85.69,
+    "pronation": 51.4,
+    "humerus_dpf": 2.31,
+    "twist_dpf": 3.66,
+    "pronation_dpf": 7.0,
+    "elbow_rel_cm": 1.23,
+    "elbow_world_cm": 2.93,
+    "lead_dpf": -0.31,
+    "lead_world_dpf": -0.29,
+    "lead_total": 19.13,
+    "lead_world_total": 18.61
+   },
+   {
+    "swivel": 240,
+    "E": [
+     0.3491736018789057,
+     -2.2698778767314516,
+     1.494069218358713
+    ],
+    "ok": true,
+    "margin": 1.55,
+    "binding": "radial deviation",
+    "comfort": 74.29,
+    "elbow_chest_cm": [
+     2.5,
+     24.7,
+     33.2
+    ],
+    "psi": 85.67,
+    "psiw": 84.81,
+    "pronation": 59.4,
+    "humerus_dpf": 3.62,
+    "twist_dpf": 6.34,
+    "pronation_dpf": 8.0,
+    "elbow_rel_cm": 1.92,
+    "elbow_world_cm": 3.7,
+    "lead_dpf": -0.95,
+    "lead_world_dpf": -0.88,
+    "lead_total": 18.18,
+    "lead_world_total": 17.74
+   },
+   {
+    "swivel": 242,
+    "E": [
+     0.31722597239261907,
+     -2.2655034814436563,
+     1.490211332750664
+    ],
+    "ok": true,
+    "margin": 2.08,
+    "binding": "radial deviation",
+    "comfort": 71.59,
+    "elbow_chest_cm": [
+     3.4,
+     24.4,
+     33.8
+    ],
+    "psi": 84.24,
+    "psiw": 83.37,
+    "pronation": 60.4,
+    "humerus_dpf": 2.08,
+    "twist_dpf": 1.2,
+    "pronation_dpf": 1.0,
+    "elbow_rel_cm": 1.09,
+    "elbow_world_cm": 3.25,
+    "lead_dpf": -1.43,
+    "lead_world_dpf": -1.44,
+    "lead_total": 16.76,
+    "lead_world_total": 16.29
+   },
+   {
+    "swivel": 247,
+    "E": [
+     0.28591738383270876,
+     -2.2507822995146394,
+     1.4918492965501113
+    ],
+    "ok": true,
+    "margin": 1.11,
+    "binding": "radial deviation",
+    "comfort": 89.86,
+    "elbow_chest_cm": [
+     3.1,
+     24.3,
+     34.9
+    ],
+    "psi": 84.92,
+    "psiw": 83.95,
+    "pronation": 63.9,
+    "humerus_dpf": 2.06,
+    "twist_dpf": 3.76,
+    "pronation_dpf": 3.5,
+    "elbow_rel_cm": 1.12,
+    "elbow_world_cm": 3.46,
+    "lead_dpf": 0.68,
+    "lead_world_dpf": 0.58,
+    "lead_total": 17.43,
+    "lead_world_total": 16.88
+   },
+   {
+    "swivel": 245,
+    "E": [
+     0.26603241584918347,
+     -2.243080082574405,
+     1.504957924912496
+    ],
+    "ok": true,
+    "margin": 2.12,
+    "binding": "elbow hyperextension",
+    "comfort": 54.26,
+    "elbow_chest_cm": [
+     2.5,
+     25.1,
+     34.6
+    ],
+    "psi": 85.78,
+    "psiw": 84.67,
+    "pronation": 62.5,
+    "humerus_dpf": 1.55,
+    "twist_dpf": 2.74,
+    "pronation_dpf": -1.4,
+    "elbow_rel_cm": 1.05,
+    "elbow_world_cm": 2.5,
+    "lead_dpf": 0.86,
+    "lead_world_dpf": 0.72,
+    "lead_total": 18.3,
+    "lead_world_total": 17.59
+   },
+   {
+    "swivel": 245,
+    "E": [
+     0.2425778544042121,
+     -2.2347869769013347,
+     1.5142563697245255
+    ],
+    "ok": true,
+    "margin": 1.42,
+    "binding": "elbow hyperextension",
+    "comfort": 54.94,
+    "elbow_chest_cm": [
+     2.4,
+     25.7,
+     34.5
+    ],
+    "psi": 85.94,
+    "psiw": 84.72,
+    "pronation": 63.6,
+    "humerus_dpf": 0.53,
+    "twist_dpf": 0.48,
+    "pronation_dpf": 1.1,
+    "elbow_rel_cm": 0.56,
+    "elbow_world_cm": 2.66,
+    "lead_dpf": 0.16,
+    "lead_world_dpf": 0.06,
+    "lead_total": 18.45,
+    "lead_world_total": 17.65
+   },
+   {
+    "swivel": 242,
+    "E": [
+     0.2264718261860211,
+     -2.2287184415636583,
+     1.5261222259987588
+    ],
+    "ok": true,
+    "margin": 2.01,
+    "binding": "elbow hyperextension",
+    "comfort": 42.75,
+    "elbow_chest_cm": [
+     2.1,
+     26.5,
+     33.8
+    ],
+    "psi": 86.46,
+    "psiw": 85.13,
+    "pronation": 63.0,
+    "humerus_dpf": 1.9,
+    "twist_dpf": 1.77,
+    "pronation_dpf": -0.6,
+    "elbow_rel_cm": 1.16,
+    "elbow_world_cm": 2.09,
+    "lead_dpf": 0.52,
+    "lead_world_dpf": 0.41,
+    "lead_total": 18.97,
+    "lead_world_total": 18.05
+   },
+   {
+    "swivel": 240,
+    "E": [
+     0.21170849599475725,
+     -2.224790559884687,
+     1.5356905934301908
+    ],
+    "ok": true,
+    "margin": 2.12,
+    "binding": "elbow hyperextension",
+    "comfort": 44.86,
+    "elbow_chest_cm": [
+     2.0,
+     27.3,
+     32.9
+    ],
+    "psi": 86.52,
+    "psiw": 85.12,
+    "pronation": 62.9,
+    "humerus_dpf": 2.0,
+    "twist_dpf": 1.33,
+    "pronation_dpf": -0.1,
+    "elbow_rel_cm": 1.15,
+    "elbow_world_cm": 1.8,
+    "lead_dpf": 0.07,
+    "lead_world_dpf": -0.0,
+    "lead_total": 19.03,
+    "lead_world_total": 18.05
+   },
+   {
+    "swivel": 240,
+    "E": [
+     0.19695366314330556,
+     -2.2170515828390336,
+     1.5386382516503716
+    ],
+    "ok": true,
+    "margin": 1.58,
+    "binding": "elbow hyperextension",
+    "comfort": 51.99,
+    "elbow_chest_cm": [
+     1.9,
+     27.5,
+     32.6
+    ],
+    "psi": 86.6,
+    "psiw": 85.22,
+    "pronation": 63.4,
+    "humerus_dpf": 0.79,
+    "twist_dpf": 0.58,
+    "pronation_dpf": 0.5,
+    "elbow_rel_cm": 0.43,
+    "elbow_world_cm": 1.69,
+    "lead_dpf": 0.08,
+    "lead_world_dpf": 0.09,
+    "lead_total": 19.11,
+    "lead_world_total": 18.14
+   },
+   {
+    "swivel": 242,
+    "E": [
+     0.18456274314153545,
+     -2.20936084178443,
+     1.5381687978070064
+    ],
+    "ok": true,
+    "margin": 2.12,
+    "binding": "elbow hyperextension",
+    "comfort": 48.51,
+    "elbow_chest_cm": [
+     1.9,
+     27.5,
+     32.4
+    ],
+    "psi": 86.57,
+    "psiw": 85.21,
+    "pronation": 62.9,
+    "humerus_dpf": 0.46,
+    "twist_dpf": 3.86,
+    "pronation_dpf": -0.5,
+    "elbow_rel_cm": 0.22,
+    "elbow_world_cm": 1.46,
+    "lead_dpf": -0.03,
+    "lead_world_dpf": -0.01,
+    "lead_total": 19.08,
+    "lead_world_total": 18.14
+   },
+   {
+    "swivel": 245,
+    "E": [
+     0.18092422228786878,
+     -2.1982404886607267,
+     1.537975125712994
+    ],
+    "ok": true,
+    "margin": 2.79,
+    "binding": "elbow hyperextension",
+    "comfort": 46.37,
+    "elbow_chest_cm": [
+     1.2,
+     27.7,
+     32.0
+    ],
+    "psi": 87.9,
+    "psiw": 86.52,
+    "pronation": 62.2,
+    "humerus_dpf": 1.62,
+    "twist_dpf": 3.38,
+    "pronation_dpf": -0.7,
+    "elbow_rel_cm": 0.85,
+    "elbow_world_cm": 1.17,
+    "lead_dpf": 1.33,
+    "lead_world_dpf": 1.31,
+    "lead_total": 20.41,
+    "lead_world_total": 19.45
+   },
+   {
+    "swivel": 250,
+    "E": [
+     0.17336431006419473,
+     -2.18355123878747,
+     1.5331731017474644
+    ],
+    "ok": true,
+    "margin": 2.45,
+    "binding": "elbow hyperextension",
+    "comfort": 46.16,
+    "elbow_chest_cm": [
+     0.7,
+     27.7,
+     32.4
+    ],
+    "psi": 88.82,
+    "psiw": 87.45,
+    "pronation": 62.5,
+    "humerus_dpf": 1.18,
+    "twist_dpf": 7.14,
+    "pronation_dpf": 0.3,
+    "elbow_rel_cm": 0.62,
+    "elbow_world_cm": 1.72,
+    "lead_dpf": 0.92,
+    "lead_world_dpf": 0.92,
+    "lead_total": 21.33,
+    "lead_world_total": 20.37
+   },
+   {
+    "swivel": 260,
+    "E": [
+     0.1492358819083493,
+     -2.172258706509108,
+     1.5204902065029273
+    ],
+    "ok": false,
+    "margin": -2.56,
+    "binding": "elbow hyperextension",
+    "comfort": 93.72,
+    "elbow_chest_cm": [
+     2.3,
+     27.0,
+     33.7
+    ],
+    "psi": 86.04,
+    "psiw": 84.76,
+    "pronation": 67.6,
+    "humerus_dpf": 4.37,
+    "twist_dpf": 11.22,
+    "pronation_dpf": 5.0,
+    "elbow_rel_cm": 2.25,
+    "elbow_world_cm": 2.95,
+    "lead_dpf": -2.78,
+    "lead_world_dpf": -2.69,
+    "lead_total": 18.55,
+    "lead_world_total": 17.68
+   },
+   {
+    "swivel": 262,
+    "E": [
+     0.14469302763198058,
+     -2.1672660747256725,
+     1.5183898982616006
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 16.25,
+    "elbow_chest_cm": [
+     3.9,
+     27.3,
+     33.6
+    ],
+    "psi": 83.45,
+    "psiw": 82.13,
+    "pronation": 59.4,
+    "humerus_dpf": 2.89,
+    "twist_dpf": 10.89,
+    "pronation_dpf": -8.2,
+    "elbow_rel_cm": 1.56,
+    "elbow_world_cm": 0.71,
+    "lead_dpf": -2.59,
+    "lead_world_dpf": -2.63,
+    "lead_total": 15.96,
+    "lead_world_total": 15.06
+   },
+   {
+    "swivel": 257,
+    "E": [
+     0.16775091623147703,
+     -2.1529869637282766,
+     1.5244552230201251
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 8.78,
+    "elbow_chest_cm": [
+     4.6,
+     28.2,
+     32.7
+    ],
+    "psi": 82.08,
+    "psiw": 80.61,
+    "pronation": 57.2,
+    "humerus_dpf": 2.25,
+    "twist_dpf": 6.0,
+    "pronation_dpf": -2.2,
+    "elbow_rel_cm": 1.45,
+    "elbow_world_cm": 2.78,
+    "lead_dpf": -1.37,
+    "lead_world_dpf": -1.53,
+    "lead_total": 14.59,
+    "lead_world_total": 13.53
+   },
+   {
+    "swivel": 240,
+    "E": [
+     0.2221346450155512,
+     -2.1653090413018736,
+     1.5397341285672006
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 51.05,
+    "elbow_chest_cm": [
+     5.9,
+     30.4,
+     28.3
+    ],
+    "psi": 78.14,
+    "psiw": 76.31,
+    "pronation": 47.0,
+    "humerus_dpf": 9.57,
+    "twist_dpf": 1.66,
+    "pronation_dpf": -10.2,
+    "elbow_rel_cm": 5.14,
+    "elbow_world_cm": 5.78,
+    "lead_dpf": -3.94,
+    "lead_world_dpf": -4.29,
+    "lead_total": 10.65,
+    "lead_world_total": 9.24
+   },
+   {
+    "swivel": 230,
+    "E": [
+     0.31075046847111576,
+     -2.15805681603236,
+     1.5425644890171513
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 110.02,
+    "elbow_chest_cm": [
+     5.1,
+     31.4,
+     26.1
+    ],
+    "psi": 78.94,
+    "psiw": 76.83,
+    "pronation": 43.2,
+    "humerus_dpf": 4.8,
+    "twist_dpf": 3.91,
+    "pronation_dpf": -3.8,
+    "elbow_rel_cm": 2.56,
+    "elbow_world_cm": 8.9,
+    "lead_dpf": 0.81,
+    "lead_world_dpf": 0.52,
+    "lead_total": 11.46,
+    "lead_world_total": 9.76
+   },
+   {
+    "swivel": 225,
+    "E": [
+     0.3974956685687328,
+     -2.160971754420103,
+     1.5364255001284237
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 122.78,
+    "elbow_chest_cm": [
+     5.9,
+     31.6,
+     25.2
+    ],
+    "psi": 76.91,
+    "psiw": 74.76,
+    "pronation": 49.3,
+    "humerus_dpf": 2.26,
+    "twist_dpf": 11.37,
+    "pronation_dpf": 6.1,
+    "elbow_rel_cm": 1.2,
+    "elbow_world_cm": 8.7,
+    "lead_dpf": -2.03,
+    "lead_world_dpf": -2.07,
+    "lead_total": 9.42,
+    "lead_world_total": 7.68
+   },
+   {
+    "swivel": 222,
+    "E": [
+     0.48014570702403714,
+     -2.1938181611509786,
+     1.5321059634477991
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 152.32,
+    "elbow_chest_cm": [
+     7.2,
+     31.9,
+     22.8
+    ],
+    "psi": 72.45,
+    "psiw": 70.25,
+    "pronation": 48.4,
+    "humerus_dpf": 5.16,
+    "twist_dpf": 9.44,
+    "pronation_dpf": -0.8,
+    "elbow_rel_cm": 2.74,
+    "elbow_world_cm": 8.9,
+    "lead_dpf": -4.46,
+    "lead_world_dpf": -4.51,
+    "lead_total": 4.96,
+    "lead_world_total": 3.18
+   },
+   {
+    "swivel": 222,
+    "E": [
+     0.5506296994746049,
+     -2.243178243952239,
+     1.5263454835011816
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 170.04,
+    "elbow_chest_cm": [
+     8.7,
+     32.1,
+     19.4
+    ],
+    "psi": 65.92,
+    "psiw": 63.7,
+    "pronation": 47.6,
+    "humerus_dpf": 7.02,
+    "twist_dpf": 7.79,
+    "pronation_dpf": -0.8,
+    "elbow_rel_cm": 3.72,
+    "elbow_world_cm": 8.62,
+    "lead_dpf": -6.53,
+    "lead_world_dpf": -6.56,
+    "lead_total": -1.57,
+    "lead_world_total": -3.38
+   },
+   {
+    "swivel": 222,
+    "E": [
+     0.6155953630521016,
+     -2.2992458884248332,
+     1.5195569643113653
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 173.27,
+    "elbow_chest_cm": [
+     9.1,
+     32.2,
+     15.8
+    ],
+    "psi": 60.03,
+    "psiw": 57.77,
+    "pronation": 44.6,
+    "humerus_dpf": 6.89,
+    "twist_dpf": 9.24,
+    "pronation_dpf": -3.0,
+    "elbow_rel_cm": 3.65,
+    "elbow_world_cm": 8.61,
+    "lead_dpf": -5.89,
+    "lead_world_dpf": -5.92,
+    "lead_total": -7.46,
+    "lead_world_total": -9.3
+   },
+   {
+    "swivel": 220,
+    "E": [
+     0.6825669635071664,
+     -2.3538411795765333,
+     1.5126156663000636
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 169.21,
+    "elbow_chest_cm": [
+     8.7,
+     32.2,
+     13.3
+    ],
+    "psi": 56.74,
+    "psiw": 54.55,
+    "pronation": 39.1,
+    "humerus_dpf": 4.86,
+    "twist_dpf": 3.52,
+    "pronation_dpf": -5.5,
+    "elbow_rel_cm": 2.55,
+    "elbow_world_cm": 8.67,
+    "lead_dpf": -3.29,
+    "lead_world_dpf": -3.22,
+    "lead_total": -10.75,
+    "lead_world_total": -12.52
+   },
+   {
+    "swivel": 212,
+    "E": [
+     0.7498602927716976,
+     -2.415511724573984,
+     1.509692258564093
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 199.66,
+    "elbow_chest_cm": [
+     7.3,
+     32.5,
+     12.1
+    ],
+    "psi": 59.09,
+    "psiw": 57.04,
+    "pronation": 27.6,
+    "humerus_dpf": 3.58,
+    "twist_dpf": 4.53,
+    "pronation_dpf": -11.5,
+    "elbow_rel_cm": 1.89,
+    "elbow_world_cm": 9.13,
+    "lead_dpf": 2.35,
+    "lead_world_dpf": 2.49,
+    "lead_total": -8.4,
+    "lead_world_total": -10.03
+   },
+   {
+    "swivel": 210,
+    "E": [
+     0.7937585109804881,
+     -2.469939296999501,
+     1.5018180199846654
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 195.33,
+    "elbow_chest_cm": [
+     6.1,
+     32.5,
+     10.4
+    ],
+    "psi": 59.77,
+    "psiw": 58.22,
+    "pronation": 19.2,
+    "humerus_dpf": 4.02,
+    "twist_dpf": 2.94,
+    "pronation_dpf": -8.4,
+    "elbow_rel_cm": 2.1,
+    "elbow_world_cm": 7.04,
+    "lead_dpf": 0.68,
+    "lead_world_dpf": 1.18,
+    "lead_total": -7.72,
+    "lead_world_total": -8.86
+   },
+   {
+    "swivel": 210,
+    "E": [
+     0.8299077198217583,
+     -2.5119987261050816,
+     1.5055732595863704
+    ],
+    "ok": false,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 187.9,
+    "elbow_chest_cm": [
+     5.7,
+     32.4,
+     9.7
+    ],
+    "psi": 59.63,
+    "psiw": 59.05,
+    "pronation": 11.8,
+    "humerus_dpf": 1.52,
+    "twist_dpf": 4.52,
+    "pronation_dpf": -7.4,
+    "elbow_rel_cm": 0.78,
+    "elbow_world_cm": 5.56,
+    "lead_dpf": -0.14,
+    "lead_world_dpf": 0.83,
+    "lead_total": -7.86,
+    "lead_world_total": -8.02
+   },
+   {
+    "swivel": 210,
+    "E": [
+     0.8592942506813692,
+     -2.5515703402538485,
+     1.5137677267244518
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 201.44,
+    "elbow_chest_cm": [
+     5.8,
+     32.4,
+     10.4
+    ],
+    "psi": 60.83,
+    "psiw": 61.13,
+    "pronation": 5.0,
+    "humerus_dpf": 1.31,
+    "twist_dpf": 5.93,
+    "pronation_dpf": -6.8,
+    "elbow_rel_cm": 0.69,
+    "elbow_world_cm": 5.0,
+    "lead_dpf": 1.2,
+    "lead_world_dpf": 2.08,
+    "lead_total": -6.66,
+    "lead_world_total": -5.94
+   },
+   {
+    "swivel": 210,
+    "E": [
+     0.8645153547466832,
+     -2.580061497455777,
+     1.521056269491256
+    ],
+    "ok": true,
+    "margin": 5.0,
+    "binding": "elbow hyperextension",
+    "comfort": 209.65,
+    "elbow_chest_cm": [
+     5.5,
+     32.4,
+     10.4
+    ],
+    "psi": 62.12,
+    "psiw": 62.96,
+    "pronation": -0.6,
+    "humerus_dpf": 0.6,
+    "twist_dpf": 8.08,
+    "pronation_dpf": -5.7,
+    "elbow_rel_cm": 0.32,
+    "elbow_world_cm": 2.99,
+    "lead_dpf": 1.29,
+    "lead_world_dpf": 1.83,
+    "lead_total": -5.37,
+    "lead_world_total": -4.11
+   }
+  ]
+ },
+ "seconds": 1.577993392944336
+}

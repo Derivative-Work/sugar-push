@@ -41940,3 +41940,212 @@ Coarse runs to the end with the end window. dp33<body>y_<name>; everything else 
 - **Workers:** three chains ran at once (12 workers) for 8 minutes at 11:19-11:27, over my budget of 8. The machine had no other project's job then. Noted for the next brief.
 - **No agent finding rejected.**
 - **To the human:** whether to park the tucks with D29 as the placeholder at beat 60 and go on with M5, or make one more time-boxed try with a different hold model.
+
+## 197. 2026-12-11 — M3/M5: the hold's round 34, the hands turning opposite ways seen from above (hers clockwise with her body, his counterclockwise into the turned-over hold): no route on either body even with every speed limit loosened; the library's ease out of the push's cup turns her hand the wrong way, from about count 4.5 she spins too far from him for his hand to be over her head (a point over her axis is at or past his reach), and the turned-over end fits at only two frames with both wrists at their limits; no D34 (built by a subagent, reviewed by the agent; human interventions 85; decisions 213; production log 196)
+
+### Round 34 (the hold agent, after human interventions 85 and production log 196; about 3.5 hours at 4 workers)
+
+Brief (the coordinator, after human intervention 85 / decisions 213, commit 2afe942; round 33 is production log 196, aea6f52): the hands turn in opposite directions, seen from above, through her turn (1232 to the end; world turns about the vertical).
+- Her hand turns clockwise with her body: never back counterclockwise beyond a small allowance, never ahead of her body, close enough that her arm stays in range (report her arm's share).
+- His hand turns counterclockwise, never back clockwise beyond the same allowance.
+- The hands slide past each other by the sum; the pivot about his palm's normal runs on past a full turn (tracked cumulatively). The contact stays as HI 75-77; the halo stays.
+- The end: his hand turned over, palm away from her (HI 75); his cup facing in (to_middle < 45); her thumb up (up_dot > +0.5); her fingers in his cup's other end; her arm natural. His arm may be past natural at the end; injury hard for both.
+- Unchanged: his natural lines soft through the turn; her elevation soft, her other lines hard; the floor; the hand rules; the forearms' winding; D29's caps; round 31's halo base. dth may bind: report, don't loosen.
+- Bodies: QH8d and T1 (QH8d preferred if about equal).
+- Order: a checkpoint first (the corridor per frame from the tables, the end screen with his hand turned over, the cumulative pivot the end needs; interim by about 14:00). If there is a corridor, the full solve with the directions hard and the fine chain; D34 if the fine passes, with by-eye notes and a per-quarter-count table of the turns, the cumulative turns in each still's label. If it fails, what binds, where, on which arm.
+- Machine: 4-6 workers (another project's Blender and a Remotion render were running). Hand back by about 16:30. No commits.
+
+#### Round 34: the set-up
+- **Turns seen from above:** each hand's world turn is the twist about the up (swing-twist) against its own orientation at the push (the cup at 1232: h33D0t25f60's fin28 row 1232 for the screens, start28_1232.json in the coarse solve), clockwise positive for her, counterclockwise positive for his. Her body is her chest's, unwrapped frame by frame: -0.1 at 1240, 65.6 at 1256, 190.0 at 1264, 276.0 at 1272, 344.0 at 1280, 381.9 at 1288, 394.5 at 1296, 388.1 at 1320 on today's bodies (T1: 102.3 at 1256, 190.9 at 1264, 352.2 at 1280). Her arm's share is body less hand, on the branch [-20, 340).
+- **The noise allowance:** 10 degrees a coarse step (2 frames) in the coarse solve, for the lattice's spacing (about 15 degrees between neighbouring turns). For the fine I'd use 2 degrees a frame.
+- **tab34<tag>o** (over34.py): the his-cost tables at 1232-1300 (tab33<tag>h); at 1312-1320 tab34end_<tag>: her arrays strict natural (tab33end_<tag>) and his injury-only (tab28d, tab28d_pr), since his arm may be past natural at the end.
+- **lib34.json** (lib31.py fwd=1): `lib31.py out=lib34.json peak=480 shaped=flat29s.json,flat29t.json new=flat31.json fwd=1 fcups=-270,-260,-230 fdrift=-260,-270`.
+  - The pivot runs only forward, from the push's cup (-45) to +480; no way back.
+  - The cups are lib28's eases at +450 (-270), +460 (-260) and +490 (-230), plus the drift ease from the +460 seat into -270's last two steps (+450), and the cup at its other end at +180, kept.
+  - 155 entries, 95 of 114 F seats passing. Failing: +105..+125, +135, +145..+175 flat (the shaped seats pass), +185, +210, +465..+480.
+- **dp28.py:**
+  - `dir=1 deps= share=lo,hi`: her hand's step never counterclockwise beyond deps, his never clockwise beyond deps (exact turns, qh); her arm's share within [lo, hi] per state (unary).
+  - `endpalm=`: at the end window his palm's normal more than endpalm degrees from the level direction from his chest to hers.
+  - Defaults unchanged: dp32T1g5a reproduced exactly; lib31.py's defaults reproduce lib33 exactly (tests in superseded/round34_tests).
+- **dp34.sh** (`<V> <tag> <out> [extras]`): lib34, tabover tab34<tag>o, dir=1 deps=10 share=-10,270, endwin=1312, endtm 45, endup 0.5, endpalm 90; otherwise dp33.sh's settings: D29's caps, dth 20, na 3, axhard 60 over her spin, the floor.
+
+#### Round 34: the checkpoint
+
+### The end screen with his hand turned over
+end34.py: lib28's and lib33's full cups (k6) at 1312-1320. Her arm natural (strict, tab32end), his arm free of injury (tab28d), cup to_middle < 45, her thumb up_dot > 0.5, his palm's normal more than 90 deg from the level direction from his chest to hers. Over the lattice and offsets; the seats' hand-rule flags reported. The bodies are the same on QH8d and T1 at 1312-1320.
+- **Everything is met by one lattice state at 1314 and one at 1316, and by none at 1312, 1318 or 1320.**
+  - Both are in -270's cup (+90 mod 360, a full turn on: +450), with her arm's margin 5.0.
+  - The turns from the push there: her hand 386 cw against her body's 386-387 (her arm's share 0.4-1.5), his hand 162.5 ccw, his palm 148-149 deg from her.
+- **Without the palm condition** (cup in, thumb up, her natural, his free of injury): -270's cup has 11/9/7/4/6 states at 1312-1320, -260's 7/6/3/1/0, -230's 2/3/1/1/0, the rest none. So his palm turning away is what the end adds. Among those states his palm's best angle from her is 78.6 at 1312, 148 at 1314-1316, and 59 at 1318-1320 (it needs over 90).
+- **Drop one condition at a time** (-270's cup):
+  - without her natural: 170 / ~140 / ~130 / 130 / 161 states;
+  - without his injury: 140 / ~140 / ~110 / 111 / 92;
+  - without cup in, thumb up or palm away: 0-12.
+  So with his palm away, his cup in and her thumb up there are plenty of hands, but **one arm or the other is past its line.**
+- **Which lines** (end34b.py, the best three states each way):
+  - **Her arm, where his is free of injury:** her wrist flexion 15.6 past natural at 1312 (no injury); her ulnar deviation 0.8 past natural at 1318; radial deviation 18.5 past injury at 1320.
+  - **His arm, where hers is natural:** ulnar deviation 4.3 past injury at 1312, ulnar deviation 4.1 at 1318, external rotation 18.9 at 1320. Supination is past natural (12-35) throughout.
+  - So the end binds at both wrists, by a few degrees at 1312-1318 and by about 19 at 1320.
+- With her elevation soft as well (tab32end_e), the counts are identical: her elevation isn't what binds.
+- **The cumulative pivot the end needs:** -270's cup a full turn on, +450 against the push's -45.7: 496 deg about his palm's normal. From the turns: her hand 386 cw (her arm's share about 0) plus his 162.5 ccw = 548.5. (Yaw about the up isn't the pivot about his palm's normal; the difference is about 50 deg.)
+
+### The corridor per frame from the tables (corr34.py; each arm alone, turns about the up only)
+- **Her arm alone:** at every frame some lattice turn passes at every share, except at her spin's fastest. There **her hand must lag her body by at least 30 at 1256, 50 at 1258, 40-60 at 1260-1262 and 80 at 1264-1266** (QH8d; T1 60-80 at 1256-1266). Her arm can't keep her hand with her body there. A monotone clockwise path with her share never below -10 exists through to 1320 on both bodies.
+- **His arm alone:** every counterclockwise turn from -60 to +300 passes at every frame, and a monotone counterclockwise path reaches all of them by 1248.
+- So each arm alone has a corridor. What closes it is the two together, through the seats, under the caps.
+
+### The corridor with the hands joined (the coarse solve, dp34.sh, D29's caps, the directions hard)
+- **dp34D0a: blocked at 1250** (round 33 without the directions: 1254). The pivot reaches +50 at 1248 and nothing survives into 1250.
+- **dp34T1a:** the pivot dies at 1250; only the push's cup holds through 1274.
+- **One limit at a time** (dp34<body>x_*, to 1276):
+  - the allowance 30 a step, her share -30..330, the turn caps 40/30, the anchor 0.12, his palm-down off, or **his** forearm 60: none opens 1250 on either body;
+  - **her forearm's rate (prmaxf 21 -> 60) opens it on both.** With it the pivot reaches +205 by 1256 on QH8d and +380 by 1274 on T1. At 30 or 40 the block stays (on T1 the pivot sits at -20).
+  - Then it closes again: QH8d at 1266 (her forearm alone) or 1276 (both forearms); T1 at 1276.
+  - With the forearms and the anchor both loosened (60/60, 0.12), QH8d reaches 1300; T1 still closes at 1280.
+- **The end window closes every loosened route at 1312,** even with every family loosened (dp34D0y_all: allowance 30, share -30..330, turn 40/30, anchor 0.12, forearms 60/60), as the end screen predicts. Without the end window (D0y_fa_noend, D0y_all_noend) the routes run to 1320.
+- **The share's wrap:** the coarse solve sees her arm's share only mod 360, so share=-10,270 also admits her hand up to 90 deg ahead of her body. In D0y_all_noend (share -30..330) the route had her hand 150 ahead at 1248. The tighter bound (-10..180) can only close the corridor further, so the blocks above stand.
+
+### The checkpoint, continued (13:10-13:30)
+- **dirs34.py** reads the turns from above along a coarse path or a fine, every frame: each step's twist about the up, summed from the push; her body (chest) and her hand cw positive, his hand ccw positive; her arm's share; the pivot; each step's turn back. On h33D0t25f60 it gives the coordinator's figures closely: her hand about 130 at count 3.75 and 368 at 5.15, his 150 cw at 5.15.
+- **The routes that open 1250 with her forearm loosened run her hand ahead of her body before it turns.** Per frame (summed steps):
+  - D0x_herfore60: her hand +89 cw at 1250 with her body at -4.5, +151 at 1256 against 65.6;
+  - T1x_herfore60: +143 at 1250 against 36.9.
+  The twist from the push is larger still (143-169 at 1250-1252). Her hand is tilted 60-89 deg off vertical there.
+  - The coarse solve's share check sees this mod 360: a hand 147 ahead reads as 213 behind and passes -10..270. **So those openings break the rule.**
+  - Her forearm's rate on those routes: 44.7-60 deg a frame at 1244-1248.
+- **Without the directions** (the same set-up, dir=0, which also drops the share bound): QH8d is blocked at 1254 and T1 at 1276, with T1's pivot dead at 1250. That's round 33's finding: D29's caps already had no route; the directions bring QH8d's block from 1254 to 1250.
+- **Her forearm's cap:** 50 also opens 1250, and 30 and 40 don't.
+- **dth 40** (a diagnostic) moves no block: QH8d 1266 / 1276 and T1 1276 with the forearm(s) at 60. The loosened routes do run at dth's 20 a frame at 1244-1250 and 1288, so it's met but not what closes the corridor.
+- **Her hand held between 10 ahead and 180 behind (share -10..180):**
+
+| run | QH8d | T1 |
+|---|---|---|
+| D29's caps | blocked at 1250 | push's cup alone 1250-1268, blocked at 1270 |
+| her forearm 60 | blocked at 1260 | blocked at 1270 |
+| forearms 60/60 + anchor 0.12 | blocked at 1270 | blocked at 1270 |
+| everything (allowance 30, turns 40/30, anchor 0.12, forearms 60/60, dth 40) | pivot to about +310 by 1266; push's cup alone at 1268-1270; blocked at 1272 | the same |
+
+  So, with her hand kept from running ahead of her body or more than half a turn behind it, **no loosening of the caps gets through the fastest part of her spin (1266-1272, counts 4.45-4.75)**. What closes it there is her hand following her body with the hands joined, on her arm.
+- **The allowance's creep:** the allowance is per step, so the hands can creep backwards over several steps. On the loosened routes his hand went 42 cw by 1276 and hers 37 ccw by 1252. The coarse is therefore looser than the rule; its blocks hold under any stricter reading.
+- The interim went to the coordinator at 13:30.
+
+### After the interim (the coordinator: the diagnostic sheet, then the anchor read; 13:31-)
+- **The share's measure, again:** dirs34 on the -10..180 loosened route (D0x_all_s180_to1266) still had her hand 169 deg ahead of her body at 1250 (her hand +168.9 cw, body -4.5). For a tilted hand the twist from the push and the summed per-step twist differ by tens of degrees, so a lag bound on the twist from the push isn't watertight.
+- **So the coarse got step rules** (dp28.py, round 34 options, all off by default):
+  - `ahead=999 aeps=5`: her hand's step no more than 5 deg (2.5 a frame) faster clockwise than her body's step, at every step. (`ahead=<lag>` would release it where her hand is already behind by that much; untested with release.)
+  - `hisrange=-20,250`: his hand's own turn from the push (ccw, branch [lo, lo+360)) within [-20, 250], so the per-step allowance can't creep him more than 20 deg clockwise.
+  - `herrange=-20,270`: the same for her hand (cw within [-20, 270]).
+- **Strict reading** (directions per step, allowance 10 a step; her hand never ahead; neither hand creeping back; share -10..180; endwin off):
+
+| run | QH8d | T1 |
+|---|---|---|
+| D29's caps (no creep bound on her yet) | blocked at 1250; the pivot reaches 0 at 1248 | the pivot reaches 30 at 1248; then only the push's cup (both hands still) to 1264; blocked at 1266 |
+| every family loosened (turns 40/30, anchor 0.12, forearms 60/60, dth 40) | the pivot reaches 40 at 1248, then the push's cup or a pivot at -45..-10 to 1264; blocked at 1266 | the pivot reaches 90 at 1248, then the cup; blocked at 1266 |
+| loosened, his palm-down rule off (no creep bound, diagnostic) | the pivot holds 70 through 1258; dead by 1260 | |
+
+  - Before her body turns (1232-1252, her chest -6.7..+5), her hand can't turn. So all of the pivot has to come from his hand turning counterclockwise, and with his palm held down that reaches 40-90 deg by 1248.
+  - From 1250 the fingers-to-fingers seats die. Only the push's cup survives, with both hands still, until her body has turned more than her arm's share allows (1266).
+  - With her hand's own back-turn also bounded (herrange -20..270), no fingers-to-fingers seat is live at any frame (dp34<body>x_sx_all). The push's cup alone runs to 1264 and is blocked at 1266 on both bodies, with every family loosened, and with his palm-down rule off as well (D0).
+  - At the push his palm faces sideways (his palm's normal 0.09 below level) and hers faces down (0.52). The ease from the cup to fingers to fingers turns her hand about 93 deg about the up relative to his (his hand held as at the push; the whole turn is 101 deg).
+  - So under the strict reading the hold can't leave the push's cup: the ease itself needs a relative turn that the two directions (with their 10 deg allowances) don't leave room for.
+
+### The anchor against her spin axis (anc34.py; QH8d; her axis = the capture's neck keypoint, in the plane)
+- **Danced, the capture's right wrist off her axis:** 6.4 cm at 1256, 5.4 at 1258, 6.6 at 1260, 7.7 at 1262, 10.2 at 1264, 13.4 at 1266, 17.5 at 1268, 20.4 at 1270, 21.9 at 1272, 23.4 at 1274, 29.8 at 1276, 28.0 at 1280. Matches the coordinator's read.
+- **The rig's played contact point (his palm at the index and middle proximal phalanges, the anchor's origin) off her axis:** 15-20 cm all through 1254-1284 (15.2 at 1256, 19.4 at 1264, 19.5 at 1268, 17.9 at 1272, 19.4 at 1276, 21.5 at 1284), then 24-28 at 1286-1290 and 51-59 at the end.
+  - Its height is 25-38 cm above her ears through her spin (1250-1284).
+  - So the rig's hands sit over her head but 15-20 cm off her axis, and from 1268 the capture's wrist is further off still.
+- **Her axis's own speed:** at most 0.053 m a frame (1260), at most 0.012 from 1264 to 1284. So an anchor following her axis stays inside the anchor's speed (D29 0.06).
+- **The box:** her axis is 15-20 cm across from the played point through 1268-1284, inside hcap 0.3. Heights from the floor (-5 cm) to +30 cm (the tables' grid; zcap 0.45) are allowed. **So the box itself could keep the joined hands over her axis and over her head through 1268-1284.**
+- **Single frames with the anchor exactly over her axis** (1264-1284; the whole lattice; her arm natural with her elevation soft; the share from the twist from the push):
+
+| height (above the played point) | her arm alone | his arm |
+|---|---|---|
+| +5 / +10 cm | natural states with her hand turning with her body: least lag -7..+16 at 1264-1280; 3-18 states within 30 deg, 21-55 within 80 | **no state at all**: the point is 0.75-0.83 m from his shoulder, his arm 0.571 m to the wrist plus 0.122 m wrist to contact |
+| 0 cm (the played height) | least lag 16-52 (1268-1276: 35-52) | none (0.72-0.76 m) |
+| -5 cm (the floor) | least lag 46-62 | none, except 14 hands at 1268 (0.69 m) |
+| +15 cm | none (her reach) | none |
+| 15 cm over her ears (19-22 cm below the played point, below the floor) | least lag 76-90 | 118-273 hands; joined in a fingers-to-fingers seat: 29-69 states, least lag 78-107 |
+
+  - **So with the anchor over her axis her arm can turn with her body (a lag of a few degrees, 5-10 cm above the played height). But his arm can't reach there:** his shoulder is 69-83 cm from that point, past his arm plus hand (about 69 cm).
+  - He reaches her axis only about 20 cm lower, under the box's floor, and there her hand has to lag 78+ deg.
+  - The rig's played point (15-20 cm off her axis toward him) is about as far over as he reaches.
+
+### The diagnostic sheet (QH8d; DIAGNOSTIC, outside D29's caps, not a candidate)
+- **Route:** `dp34.sh 32D0 D0 D0diag "share=-10,180 ahead=999 aeps=5 hisrange=-20,250 herrange=-20,270 endwin=99999 rotf=40 roth=30 vmax=0.12 prmax=60 prmaxf=60 dth=40 f1=1264"`. That's the strict reading with every cap family loosened, to its last frame (1264; blocked at 1266). It never leaves the push's cup.
+- **Chain:** `scratch/m3_dance/grip2/m28/diag34.sh`:
+  - ref28 with f1=1264, the same loosened caps, the end's soft targets off (wt/wo/wh 0), and the directions as steep penalties (new ref28 options: dirf=2 a frame, aef=2, herrange/hisrange);
+  - no hop table, so the between-frames hand rules weren't read;
+  - then elb28 (rate 1, forearms 60/60; her arm blocked, soft run), fin28, and still34.py.
+  - Logs: logs/{ref28,elb28,fin28,still34}_d34diag.log.
+  - ref28 also got `f1=` and takes a route without fingers-to-fingers seats.
+- **Sheet:** renders/m5/grip2/round28/keys34_d34diag.png, every quarter count 2.75-4.25 and 1264 (4.35), plus the end state at 1314. Each still is labelled with the cumulative turns from above (summed frame by frame) and the joined hands' distance from her axis.
+  - The end state: lib28's -270 cup at 1314, the state meeting everything (lattice 2726, offset (-0.1, -0.3, -0.1) m): her margin 5.0, his 0.8 exact (the table's 1+), her hand 382 cw, his 154 ccw, his palm 148 deg from her, the cup 17.6 from the middle, thumb 0.74, the hands 62 cm off her axis. Shown from her side, side075 and above, because her head hides his side.
+- **The fine doesn't hold the directions even as penalties.** Per quarter count (dirs34 on fin28_d34diag; her body and hand clockwise, his hand counterclockwise, from the push):
+
+| count (frame) | her body | her hand | his hand | her arm's share | hands off her axis |
+|---|---|---|---|---|---|
+| 2.75 (1232) | 0 | 0 | 0 | 0 | 66 cm |
+| 3.00 (1237) | 1 | -12 | 12 | 13 | 56 |
+| 3.25 (1242) | -3 | -18 | 21 | 15 | 54 |
+| 3.50 (1247) | -7 | -36 | 39 | 29 | 49 |
+| 3.75 (1252) | 5 | -48 | 51 | 53 | 37 |
+| 4.00 (1257) | 83 | -29 | 32 | 112 | 19 |
+| 4.25 (1262) | 162 | -26 | 30 | 188 | 20 |
+| 4.35 (1264) | 190 | -25 | 29 | 216 | 19 |
+
+  - Worst a frame: her hand back counterclockwise 13.5, his back clockwise 15.0.
+  - In the cup the two hands are one rigid pair, so they can only turn together. Between 2.75 and 3.75, as the anchor travels from 66 to 37 cm off her axis toward her, the arms turn the pair about 50 deg counterclockwise: his the right way, hers the wrong way. Holding the pair still is penalised more by the arms' costs and caps than the direction penalties (10^4 a frame) are worth.
+  - From 3.75 her body turns 185 deg under the still pair. The pair comes back about 22 deg clockwise (his hand the wrong way).
+- **By eye, per quarter count:**
+  - 2.75-3.25: the push's cup, his hand over her fingers, the pair rolling slowly counterclockwise from above.
+  - 3.5-3.75: the pair rolled further counterclockwise and drawn in over her head as he leads her in; her hand still in his cup, nothing sliding.
+  - 4.0: she has turned a quarter under the pair; the hands sit about 20 cm off her axis, over the side of her head.
+  - 4.25-4.35: she has turned half round under the still pair; her arm goes up and over her head to the pair, which sits above the side of her head. The hands haven't slid past each other at all (the pivot stays at -46).
+  - End still: his hand turned over, palm away from her, cupping her fingers from above; her thumb up; the cup facing in. It's a long way from 4.35's pose: her hand another 400 deg clockwise, his 125 more counterclockwise.
+- **No fingers-to-fingers sliding appears** on any strict-directions route. That's the picture: under the rules, the hold stays in the push's cup and her arm takes her body's turn until it runs out.
+
+#### Round 34: result (no D34)
+- **No route with the hands turning opposite ways, at D29's caps or with every cap family loosened, on either body.**
+  - At D29's caps the round 34 set-up without the directions already has none (QH8d blocked at 1254, T1 at 1276; round 33's finding). With the directions, QH8d is blocked at 1250.
+  - Read strictly (her hand never ahead of her body, neither hand creeping back), the hold can't leave the push's cup on either body even with every cap family loosened. The cup holds with the pair still until her body has turned past her arm's share, at 1264, and is blocked at 1266.
+  - The looser readings that got further all had her hand running 50-170 deg ahead of her body before it turned (the coarse saw her hand's turn only mod 360).
+- **What binds, and on which arm:**
+  - At 1250 (count 3.65), with the looser reading, her forearm's rate on her arm.
+  - Read strictly: the cup-to-fingers ease turns her hand about 93 deg counterclockwise relative to his, which the directions don't allow. Before her body turns (to 1252), any pivot has to come from his hand alone (40-90 deg by 1248 with his palm held down).
+  - Through 1266-1272, her arm keeping her hand with her body while the hands stay joined.
+  - dth: met (20 a frame at 1244-1250 and 1288 on the loosened routes), but loosening it moves no block.
+- **The end** (his hand turned over, cup in, thumb up, her arm natural, his free of injury) is met at only 1314 and 1316, one lattice state each in -270's cup (+450: 496 deg of pivot from the push). It binds at both wrists: hers in flexion and deviation, his in ulnar deviation and external rotation, about 19 deg past injury on either arm at 1320.
+- **The anchor:**
+  - The box could hold the hands over her axis.
+  - Her arm alone could then turn with her body (a lag of a few degrees, 5-10 cm above the played height).
+  - His arm can't reach there: 0.72-0.83 m from his shoulder against about 0.69 m of arm and hand.
+  - The rig's played point sits 15-20 cm off her axis toward him through her spin.
+- Scripts (m28): end34.py, end34b.py, over34.py, corr34.py, dirs34.py, anc34.py, still34.py, dp34.sh, diag34.sh. Changed: lib31.py (fwd=1), dp28.py (dir, deps, share, endpalm, ahead, aeps, hisrange, herrange), ref28.py (f1, dirf, aef, herrange, hisrange; a route without fingers-to-fingers seats). All are off by default, and dp32T1g5a and lib33 reproduce exactly.
+- Superseded/stopped: archive/m3_grip2_round28/superseded/round34_tests/ (first end-screen outputs, the regression checks, the first anchor read, the fine without the directions, its first failed start), round34_stopped/ (four coarse runs stopped to hold the worker budget; the fine stopped to drop the end's soft targets).
+- Machine: 4 dp28 or ref28 workers at a time, plus one single-process read, with one slip: at 13:20 a second batch of four coarse runs started on top of four, so there were 8 for about 30 s before I stopped it (archived in round34_stopped). OMP 1-4, ulimit -v 12 GB.
+
+#### Lead agent's review
+
+- **Asked for** after human interventions 85 and decisions 213: the hands turning opposite ways, seen from above (hers clockwise with her body, his counterclockwise), with neither turning back, and the end with his hand turned over.
+  - The order: a checkpoint, then the full solve, D34 if it passed, and turn tables per quarter count.
+  - After the interim (about 14:10) I asked for a diagnostic sheet of the furthest route, labelled with the turns and the hands' distance from her axis, and a single-frame read of the anchor over her axis.
+- **My re-checks:**
+  - **The hands' place against her axis** (QH8dr capture, her right wrist against her neck's vertical): 6.4 cm off at 1256, 10.2 at 1264, 17.5 at 1268, 21.9 at 1272, 29.8 at 1276. The agent's read matches.
+  - **His reach** (my rough read from the capture's keypoints: shoulder to elbow to wrist 57.1 cm, wrist to the middle knuckle 10.8):
+    - a point over her axis at the joined hands' height is 67-69 cm from his left shoulder at 1264-1272, 70.9 at 1276 and 72-73 at 1280-1284;
+    - the danced joined point is 51-58 cm away.
+    - So from about count 4.5 a hand over her head needs his arm straight or more. That agrees with the agent's 0.72-0.83 m against 0.69 at its read height, 5-10 cm higher.
+  - The rest (the coarse blocks, the end at two frames) I take from the agent's logs. I didn't rerun them.
+- **The agent's correction of its interim is accepted.** The routes that "opened 1250" had her hand running 50-170 degrees ahead of her body. The coarse solve sees her hand's turn only mod 360. The strict reading (step rules, each hand's own turn kept in range) never reaches fingers to fingers.
+- **By eye** (`keys34_d34diag.png`, a diagnostic outside D29's caps):
+  - from 2.75 to 3.75 the push's cup rolls about 50 degrees as one rigid pair while he draws it in over her head;
+  - from 4.0 to 4.35 she turns about 185 degrees under the still pair, about 20 cm off her axis, her arm going up and over;
+  - the hands never turn in each other;
+  - the end still (1314) shows the target: his hand turned over, palm away from her, cupping her fingers from above, her thumb up.
+- **What round 34 shows:** with the hands turning as the human says, three things close it.
+  1. **The start:** the library's ease from the cup to fingers to fingers turns her hand about 93 degrees the wrong way, against his, and before her body turns any pivot has to come from his hand alone. This one is the solve's library, not the dance, and is fixable on my side.
+  2. **The spin, from about count 4.5:** she spins too far from him for his hand to be over her head, so the joined hands sit 15-30 cm off her axis toward him. With the anchor over her axis her arm has natural states turning with her body, but his arm can't reach. This is the dance's spacing (human interventions 83 kept the distance as danced).
+  3. **The end:** with his hand turned over, the end is met at only two frames (1314 and 1316, one state each), with both wrists at their limits.
+- **Workers:** 4 at a time, except about 30 s at 8 at 13:20, stopped by the agent. The other project's Blender was running.
+- **No agent finding rejected.**
+- **To the human,** with the sheet: whether to park the tucks, or let her spin closer to him so his hand can be over her head, which is a change to the dance's spacing, with the start's ease fixed on my side.

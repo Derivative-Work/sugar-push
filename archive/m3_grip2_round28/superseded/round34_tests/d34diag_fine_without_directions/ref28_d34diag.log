@@ -1,0 +1,31 @@
+iteration 0 sig 8.0 end {'total': 811188.841, 'path': 760793.498, 'end_terms': 50395.343, 'thumb_up': -0.767, 'cup_dot_in': -0.651, 'cup_z': -0.625, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 60.364764963689524, 'her_forearm': 78.5542007995724, 'his_humerus': 25.72044092894927, 'his_forearm': 55.53470096369518, 'his_hand': 46.16483321096862}, 'axis_fast_max': 28.394, 'offset_max_cm': 22.811} min margins her -98.8 his 4.7 short 4 [(1234, -98.8, 20.0), (1250, -95.0, 15.7), (1251, -95.0, 7.4), (1252, -95.0, 9.1)] over limits 0 [] 19
+iteration 1 sig 6.0 end {'total': 629371.742, 'path': 578976.398, 'end_terms': 50395.343, 'thumb_up': -0.824, 'cup_dot_in': -0.581, 'cup_z': -0.517, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 62.48685986842883, 'her_forearm': 75.61450338855411, 'his_humerus': 28.13384582108474, 'his_forearm': 55.475229149090595, 'his_hand': 43.73127736287998}, 'axis_fast_max': 28.945, 'offset_max_cm': 23.858} min margins her -98.5 his 5.9 short 3 [(1234, -98.5, 20.0), (1251, -95.0, 6.0), (1252, -95.0, 6.5)] over limits 0 [] 35
+iteration 2 sig 4.0 end {'total': 557710.115, 'path': 507314.772, 'end_terms': 50395.343, 'thumb_up': -0.86, 'cup_dot_in': -0.619, 'cup_z': -0.445, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 64.71359901807377, 'her_forearm': 74.33544757158002, 'his_humerus': 26.4880647971294, 'his_forearm': 53.75953764208942, 'his_hand': 43.99946671806292}, 'axis_fast_max': 28.346, 'offset_max_cm': 23.899} min margins her -101.4 his 4.7 short 3 [(1234, -101.4, 20.0), (1251, -95.0, 7.3), (1252, -95.0, 6.7)] over limits 0 [] 56
+iteration 3 sig 3.0 end {'total': 540398.275, 'path': 490002.932, 'end_terms': 50395.343, 'thumb_up': -0.886, 'cup_dot_in': -0.643, 'cup_z': -0.403, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 64.66987728031144, 'her_forearm': 74.81930204892205, 'his_humerus': 24.980789267155544, 'his_forearm': 53.565694412674176, 'his_hand': 42.20800026487856}, 'axis_fast_max': 30.28, 'offset_max_cm': 24.308} min margins her -99.9 his 4.1 short 3 [(1234, -99.9, 20.0), (1251, -95.0, 10.4), (1252, -95.0, 8.0)] over limits 0 [] 80
+iteration 4 sig 3.0 end {'total': 538993.138, 'path': 488597.795, 'end_terms': 50395.343, 'thumb_up': -0.906, 'cup_dot_in': -0.663, 'cup_z': -0.387, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 66.48768072112786, 'her_forearm': 75.54117940172229, 'his_humerus': 22.46160794500469, 'his_forearm': 54.707685063475, 'his_hand': 41.402623615905796}, 'axis_fast_max': 30.209, 'offset_max_cm': 24.648} min margins her -101.1 his 5.8 short 3 [(1234, -101.1, 20.0), (1251, -95.0, 10.4), (1252, -95.0, 7.9)] over limits 0 [] 104
+iteration 5 sig 2.0 end {'total': 534314.39, 'path': 483919.047, 'end_terms': 50395.343, 'thumb_up': -0.889, 'cup_dot_in': -0.628, 'cup_z': -0.438, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 65.4734862474508, 'her_forearm': 75.88150677779186, 'his_humerus': 22.454952823450714, 'his_forearm': 55.682065628657405, 'his_hand': 41.40262361590578}, 'axis_fast_max': 30.349, 'offset_max_cm': 24.749} min margins her -100.5 his 4.0 short 3 [(1234, -100.5, 20.0), (1251, -95.0, 9.0), (1252, -95.0, 8.4)] over limits 0 [] 128
+iteration 6 sig 2.0 end {'total': 622305.354, 'path': 571910.011, 'end_terms': 50395.343, 'thumb_up': -0.896, 'cup_dot_in': -0.665, 'cup_z': -0.438, 'u': 3.0, 'u_end': 3.0, 'start_off_deg': {'her_humerus': 65.60533934291908, 'her_forearm': 74.13128132640449, 'his_humerus': 22.75814198160621, 'his_forearm': 55.45013399820439, 'his_hand': 41.61456218579723}, 'axis_fast_max': 30.262, 'offset_max_cm': 24.918} min margins her -100.6 his 5.9 short 4 [(1234, -100.6, 20.0), (1251, -95.0, 12.1), (1252, -95.0, 9.4), (1253, -95.0, 7.6)] over limits 0 [] 151
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/ref28_d34diag.json 151
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/ref28.py tag=d34diag f1=1264 rotf=40 roth=30 vmax=0.12 prmax=60 prmaxf=60 wt=0 wo=0 wh=0 du=4 hisnat=cost natfrom=1312 axlim=60 axwin=1251,1289 zwin=1250,1290 dp=dp34D0diag.json nat=elev natend=1300 wcf=5 wfg=10 u0hold=1 band=-40,15 psi0=55.2 du=2 sigs=8,6,4,3,3,2,2 sigds=0.02,0.015,0.01,0.0075,0.0075,0.005,0.005 dmax=0.3 dsc=0.15 wdv=0.5 dvmax=0.015 vmax=0.045 start=free ws=10 wpr=0.1 prmax=15 prmaxf=21 wth1=2000 zwin=1250,1290 zcap=0.45 hcap=0.3 dscz=0.3 zmin=-0.05 fany=1 rrel=15 warm=0.15 wpw=0.5 wyh=2 wra=10 pivax=60 wax=20 pole=down workers=4"
+	User time (seconds): 571.61
+	System time (seconds): 2.64
+	Percent of CPU this job got: 378%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:31.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 231976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2892898
+	Voluntary context switches: 10944
+	Involuntary context switches: 1717
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

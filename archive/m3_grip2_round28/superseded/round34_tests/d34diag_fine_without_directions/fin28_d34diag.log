@@ -1,0 +1,58 @@
+elbows: {'his': 'hard', 'her': 'soft run (blocked)'}
+1232 0.0 inj [] [] static True True contact True 1.6 True True None
+1233 0.0 inj [] [] static True True contact True 1.6 True True None
+1234 0.0 inj [] ['radial deviation 20 past 20', 'high elevation 148 with internal rotation 50'] static True False contact True 1.6 True True None
+1235 1.0 inj [] ['radial deviation 26 past 20', 'high elevation 152 with internal rotation 52'] static True False contact True 2.95 True True None
+1236 1.0 inj [] [] static True True contact True 2.95 True True None
+1237 1.5 inj [] [] static True True contact True 6.62 True True 9.0
+1238 1.5 inj [] [] static True True contact True 6.62 True True 9.0
+1239 1.5 inj [] [] static True True contact True 6.62 True True 9.0
+1240 2.0 inj [] [] static True True contact True 2.59 True True None
+1241 2.0 inj [] [] static True True contact True 2.59 True True None
+1242 2.0 inj [] [] static True True contact True 2.59 True True None
+1243 2.0 inj [] [] static True True contact True 2.59 True True None
+1244 2.0 inj [] [] static True True contact True 2.59 True True None
+1245 2.0 inj [] [] static True True contact True 2.59 True True None
+1246 2.0 inj [] [] static True True contact True 2.59 True True None
+1247 2.0 inj [] [] static True True contact True 2.59 True True None
+1248 2.0 inj [] [] static True True contact True 2.59 True True None
+1249 2.0 inj [] [] static True True contact True 2.59 True True None
+1250 2.0 inj [] [] static True True contact True 2.59 True True None
+1251 2.0 inj [] [] static True True contact True 2.59 True True None
+1252 2.0 inj [] [] static True True contact True 2.59 True True None
+1253 2.0 inj [] [] static True True contact True 2.59 True True None
+1254 2.5 inj [] [] static True True contact True 2.89 True True 6.08
+1255 2.5 inj [] [] static True True contact True 2.89 True True 6.08
+1256 2.5 inj [] [] static True True contact True 2.89 True True 6.08
+1257 2.5 inj [] [] static True True contact True 2.89 True True 6.08
+1258 2.5 inj [] [] static True True contact True 2.89 True True 6.08
+1259 2.5 inj [] [] static True True contact True 2.89 True True 6.08
+1260 3.0 inj [] [] static True True contact True 2.42 True True None
+1261 3.0 inj [] [] static True True contact True 2.42 True True None
+1262 3.0 inj [] [] static True False contact True 2.42 True True None
+1263 3.0 inj [] [] static True True contact True 2.42 True True None
+1264 3.0 inj [] [] static True True contact True 2.42 True True None
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/fin28_d34diag.json 44
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/fin28.py ref=ref28_d34diag.json elb=elb28_d34diag.json workers=4"
+	User time (seconds): 507.34
+	System time (seconds): 1.04
+	Percent of CPU this job got: 1162%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:43.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 303876
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 726824
+	Voluntary context switches: 2665
+	Involuntary context switches: 1638
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1072
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

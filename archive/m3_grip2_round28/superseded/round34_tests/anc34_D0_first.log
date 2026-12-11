@@ -1,0 +1,105 @@
+frame count body wrist_off play_off route_off axis_speed head_above_play
+1232 2.75 0.0 43.7 44.9 66.6 None -2.5
+1234 2.85 0.3 42.9 41.8 63.7 0.021 -5.9
+1236 2.95 0.6 40.6 39.2 52.0 0.0197 -9.7
+1237 3.0 0.6 39.6 38.2 None 0.019 -11.9
+1238 3.05 0.6 38.7 37.3 50.0 0.0188 -14.3
+1240 3.15 -0.1 37.1 35.9 53.2 0.0193 -19.5
+1242 3.25 -2.6 35.2 34.1 59.9 0.0222 -23.8
+1244 3.35 -4.9 32.7 31.7 53.6 0.0223 -26.8
+1246 3.45 -6.7 29.3 28.5 40.8 0.0196 -28.2
+1247 3.5 -6.7 27.5 26.6 None 0.0169 -28.4
+1248 3.55 -6.5 25.5 24.6 34.6 0.0149 -28.7
+1250 3.65 -4.5 20.5 21.3 31.3 0.0101 -30.0
+1252 3.75 5.2 15.6 18.7 29.0 0.0031 -31.6
+1254 3.85 31.6 10.0 16.3 15.8 0.0091 -32.9
+1256 3.95 65.6 6.4 15.2 13.9 0.0277 -34.1
+1257 4.0 82.9 5.7 15.2 None 0.0365 -34.9
+1258 4.05 99.5 5.4 15.5 14.4 0.0445 -35.8
+1260 4.15 130.9 6.6 17.0 16.4 0.0533 -36.5
+1262 4.25 161.7 7.7 18.7 10.7 0.0445 -38.1
+1264 4.35 190.0 10.2 19.4 11.5 0.0247 -37.3
+1266 4.45 214.7 13.4 19.6 11.5 0.0071 -36.2
+1267 4.5 226.2 15.4 19.5 None 0.0013 -35.0
+1268 4.55 237.1 17.5 19.5 None 0.0023 -34.3
+1270 4.65 257.8 20.4 19.0 None 0.0021 -32.7
+1272 4.75 276.0 21.9 17.9 None 0.0014 -31.2
+1274 4.85 292.6 23.4 18.2 None 0.002 -29.7
+1276 4.95 311.1 29.8 19.4 None 0.0037 -28.8
+1277 5.0 320.2 29.7 19.9 None 0.0044 -28.6
+1278 5.05 328.4 28.3 20.3 None 0.0051 -28.4
+1280 5.15 344.0 28.0 21.2 None 0.0074 -28.1
+1282 5.25 358.8 27.2 21.1 None 0.0054 -27.7
+1284 5.35 368.6 26.0 21.5 None 0.0115 -24.8
+1286 5.45 375.4 25.7 23.9 None 0.015 -20.8
+1288 5.55 381.9 27.0 26.8 None 0.0201 -19.2
+1290 5.65 387.6 28.8 28.5 None 0.0248 -18.9
+1292 5.75 391.0 32.2 32.0 None 0.026 -18.7
+1294 5.85 393.2 36.2 37.6 None 0.0218 -16.6
+1296 5.95 394.5 40.4 43.1 None 0.0175 -10.6
+1298 6.05 392.6 43.7 47.5 None 0.0107 -2.9
+1300 6.15 389.8 46.4 50.9 None 0.0027 3.4
+1302 6.25 387.2 48.7 53.9 None 0.0008 7.8
+1304 6.35 386.6 50.0 56.1 None 0.0047 11.5
+1306 6.45 385.4 50.3 57.1 None 0.0129 14.6
+1308 6.55 384.6 50.6 57.5 None 0.0063 17.0
+1310 6.65 384.6 50.7 57.4 None 0.0005 18.3
+1312 6.75 385.2 50.9 57.3 None 0.0083 18.6
+1314 6.85 386.3 51.4 57.6 None 0.0147 18.4
+1316 6.95 387.4 52.4 58.4 None 0.0131 18.5
+1318 7.05 388.1 53.1 59.4 None 0.0037 19.9
+1320 7.15 388.1 51.9 59.2 None 0.0038 21.3
+{"frame": 1268, "count": 4.55, "height": "head+0.15", "anchor_z_m": 1.562, "her_body_cw": 237.1, "her_natural_states": 136, "her_injury_free_states": 324, "her_natural_least_lag": 76.4, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 2, "her_natural_lag_-10..180": 81, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 42, "joined_his_natural_lag_-10..80": 0, "best_joined": {"her_hand_cw": 130.5, "lag": 106.6, "seats_pivot": [100, 105, 140, 460, 465]}}
+{"frame": 1268, "count": 4.55, "height": "head+0.25", "anchor_z_m": 1.662, "her_body_cw": 237.1, "her_natural_states": 187, "her_injury_free_states": 365, "her_natural_least_lag": 68.6, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 8, "her_natural_lag_-10..180": 116, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 21, "joined_his_natural_lag_-10..80": 0, "best_joined": {"her_hand_cw": 149.0, "lag": 88.1, "seats_pivot": [225, 230, 235, 240]}}
+{"frame": 1268, "count": 4.55, "height": "play+0", "anchor_z_m": 1.755, "her_body_cw": 237.1, "her_natural_states": 199, "her_injury_free_states": 369, "her_natural_least_lag": 41.0, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 30, "her_natural_lag_-10..180": 141, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1268, "count": 4.55, "height": "play+0.1", "anchor_z_m": 1.855, "her_body_cw": 237.1, "her_natural_states": 149, "her_injury_free_states": 215, "her_natural_least_lag": 2.1, "her_natural_lag_-10..30": 7, "her_natural_lag_-10..80": 47, "her_natural_lag_-10..180": 124, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1268, "count": 4.55, "height": "play+0.2", "anchor_z_m": 1.955, "her_body_cw": 237.1, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1268, "count": 4.55, "height": "play+0.3", "anchor_z_m": 2.055, "her_body_cw": 237.1, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1270, "count": 4.65, "height": "head+0.15", "anchor_z_m": 1.578, "her_body_cw": 257.8, "her_natural_states": 147, "her_injury_free_states": 350, "her_natural_least_lag": 84.2, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 96, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 29, "joined_his_natural_lag_-10..80": 0, "best_joined": {"her_hand_cw": 166.4, "lag": 91.4, "seats_pivot": [170, 175, 200]}}
+{"frame": 1270, "count": 4.65, "height": "head+0.25", "anchor_z_m": 1.678, "her_body_cw": 257.8, "her_natural_states": 193, "her_injury_free_states": 373, "her_natural_least_lag": 66.5, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 8, "her_natural_lag_-10..180": 143, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 1, "joined_his_injury_free_lag_-10..180": 11, "joined_his_natural_lag_-10..80": 1, "best_joined": {"her_hand_cw": -168.8, "lag": 66.5, "seats_pivot": [150]}}
+{"frame": 1270, "count": 4.65, "height": "play+0", "anchor_z_m": 1.756, "her_body_cw": 257.8, "her_natural_states": 194, "her_injury_free_states": 367, "her_natural_least_lag": 35.4, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 20, "her_natural_lag_-10..180": 150, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1270, "count": 4.65, "height": "play+0.1", "anchor_z_m": 1.856, "her_body_cw": 257.8, "her_natural_states": 186, "her_injury_free_states": 259, "her_natural_least_lag": -2.5, "her_natural_lag_-10..30": 10, "her_natural_lag_-10..80": 49, "her_natural_lag_-10..180": 157, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1270, "count": 4.65, "height": "play+0.2", "anchor_z_m": 1.956, "her_body_cw": 257.8, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1270, "count": 4.65, "height": "play+0.3", "anchor_z_m": 2.056, "her_body_cw": 257.8, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1272, "count": 4.75, "height": "head+0.15", "anchor_z_m": 1.595, "her_body_cw": 276.0, "her_natural_states": 170, "her_injury_free_states": 385, "her_natural_least_lag": 79.0, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 1, "her_natural_lag_-10..180": 121, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 1, "joined_his_injury_free_lag_-10..180": 41, "joined_his_natural_lag_-10..80": 0, "best_joined": {"her_hand_cw": -163.0, "lag": 79.0, "seats_pivot": [185]}}
+{"frame": 1272, "count": 4.75, "height": "head+0.25", "anchor_z_m": 1.695, "her_body_cw": 276.0, "her_natural_states": 205, "her_injury_free_states": 395, "her_natural_least_lag": 69.4, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 4, "her_natural_lag_-10..180": 155, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1272, "count": 4.75, "height": "play+0", "anchor_z_m": 1.757, "her_body_cw": 276.0, "her_natural_states": 207, "her_injury_free_states": 378, "her_natural_least_lag": 52.4, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 14, "her_natural_lag_-10..180": 161, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1272, "count": 4.75, "height": "play+0.1", "anchor_z_m": 1.857, "her_body_cw": 276.0, "her_natural_states": 204, "her_injury_free_states": 290, "her_natural_least_lag": -6.0, "her_natural_lag_-10..30": 8, "her_natural_lag_-10..80": 43, "her_natural_lag_-10..180": 174, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1272, "count": 4.75, "height": "play+0.2", "anchor_z_m": 1.957, "her_body_cw": 276.0, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1272, "count": 4.75, "height": "play+0.3", "anchor_z_m": 2.057, "her_body_cw": 276.0, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1274, "count": 4.85, "height": "head+0.15", "anchor_z_m": 1.61, "her_body_cw": 292.6, "her_natural_states": 221, "her_injury_free_states": 410, "her_natural_least_lag": 85.9, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 163, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 50, "joined_his_natural_lag_-10..80": 0, "best_joined": {"her_hand_cw": -153.3, "lag": 85.9, "seats_pivot": [175, 180, 185, 190, 195, 200, 205]}}
+{"frame": 1274, "count": 4.85, "height": "head+0.25", "anchor_z_m": 1.71, "her_body_cw": 292.6, "her_natural_states": 232, "her_injury_free_states": 415, "her_natural_least_lag": 58.2, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 5, "her_natural_lag_-10..180": 178, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1274, "count": 4.85, "height": "play+0", "anchor_z_m": 1.757, "her_body_cw": 292.6, "her_natural_states": 225, "her_injury_free_states": 396, "her_natural_least_lag": 50.0, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 11, "her_natural_lag_-10..180": 182, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1274, "count": 4.85, "height": "play+0.1", "anchor_z_m": 1.857, "her_body_cw": 292.6, "her_natural_states": 202, "her_injury_free_states": 275, "her_natural_least_lag": -1.4, "her_natural_lag_-10..30": 6, "her_natural_lag_-10..80": 38, "her_natural_lag_-10..180": 177, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1274, "count": 4.85, "height": "play+0.2", "anchor_z_m": 1.957, "her_body_cw": 292.6, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1274, "count": 4.85, "height": "play+0.3", "anchor_z_m": 2.057, "her_body_cw": 292.6, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1276, "count": 4.95, "height": "head+0.15", "anchor_z_m": 1.616, "her_body_cw": 311.1, "her_natural_states": 232, "her_injury_free_states": 427, "her_natural_least_lag": 78.2, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 1, "her_natural_lag_-10..180": 167, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 1, "joined_his_injury_free_lag_-10..180": 38, "joined_his_natural_lag_-10..80": 1, "best_joined": {"her_hand_cw": -127.0, "lag": 78.2, "seats_pivot": [160, 165, 170, 175, 180, 185, 190]}}
+{"frame": 1276, "count": 4.95, "height": "head+0.25", "anchor_z_m": 1.716, "her_body_cw": 311.1, "her_natural_states": 245, "her_injury_free_states": 444, "her_natural_least_lag": 56.2, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 6, "her_natural_lag_-10..180": 190, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1276, "count": 4.95, "height": "play+0", "anchor_z_m": 1.754, "her_body_cw": 311.1, "her_natural_states": 242, "her_injury_free_states": 423, "her_natural_least_lag": 46.2, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 11, "her_natural_lag_-10..180": 191, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1276, "count": 4.95, "height": "play+0.1", "anchor_z_m": 1.854, "her_body_cw": 311.1, "her_natural_states": 198, "her_injury_free_states": 283, "her_natural_least_lag": 7.8, "her_natural_lag_-10..30": 9, "her_natural_lag_-10..80": 40, "her_natural_lag_-10..180": 171, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1276, "count": 4.95, "height": "play+0.2", "anchor_z_m": 1.954, "her_body_cw": 311.1, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+{"frame": 1276, "count": 4.95, "height": "play+0.3", "anchor_z_m": 2.054, "her_body_cw": 311.1, "her_natural_states": 0, "her_injury_free_states": 0, "her_natural_least_lag": null, "her_natural_lag_-10..30": 0, "her_natural_lag_-10..80": 0, "her_natural_lag_-10..180": 0, "joined_his_injury_free_lag_-10..30": 0, "joined_his_injury_free_lag_-10..80": 0, "joined_his_injury_free_lag_-10..180": 0, "joined_his_natural_lag_-10..80": 0}
+wrote anc34_D0_first.json
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/anc34.py dp=dp34D0x_all_s180_to1266.json out=anc34_D0_first.json"
+	User time (seconds): 14.44
+	System time (seconds): 0.28
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 389248
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 212574
+	Voluntary context switches: 1
+	Involuntary context switches: 107
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
