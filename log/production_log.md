@@ -41005,3 +41005,246 @@ Two diagnostics were briefed:
     - With his palm down or upright and the old direction, her arm winds 480.
     - With the halo, her arm takes the pivot before she turns and the settle while she still turns.
   - Decisions 202 left the rig free to change her body if her shoulder can't follow; decisions 208 kept the bodies as danced. That is the human's choice, so it goes to them.
+
+## 194. 2026-12-11 — M3/M5: the rig's stage 4b: the tuck's bodies re-timed at beat 60 for the hold solve, in three variants (T1 her spin earlier and gentler; T2 and T3 with his upper body also turning 45 and 70 degrees more with her); her total turn, her landing and the frames outside the turn unchanged, his feet as danced; her wind-up before the turn mostly lost; the arms as played, so the joined hands part mid-turn until the hold re-poses them (built by a subagent, reviewed by the agent; human interventions 83; decisions 211)
+
+### Round 42, stage 4b: the tuck's bodies re-timed at 60 (T1, T2, T3) for the hold solve
+
+**Why (the coordinator, from human intervention 83 and decisions 211):** in QH8d her chest barely turns until about 1252, then spins at 15-17° a frame, about -388° in all by 1290, while his chest turns about -24°. The brief asked for three re-timings of the bodies for the hold solve to read:
+- her turn starts earlier, peaks at 10-12° a frame, with the same total and the same pose by the same count;
+- his upper body turns more with her, from his hips and spine, his feet as danced;
+- everything else stays: the feet, the distance between the hips, the push at 1232, the frames up to 1232 and from about 1310, the music.
+
+Arms are as played in QH8d; they ride the turned chests, so the joined hands come apart in the middle of the turn. The hold re-poses them.
+
+**Method: the capture itself is re-timed, not re-solved.** The rig's TUCK_MODEL places TUCK_STEPS in her own frame, so a re-solve would move her landings.
+- `retime4b.py` reads QH8d's bases (rx/QH8dr/cap.pkl, the bodies body28.py reads) and writes a new capture with the same layout.
+- The bone transforms come from `fk4b.py`, a numpy copy of the rig's FK. Its rest data comes from `rig4b_dump.py` (out/rig4b_rest.npz). Against QH8d's body dump at 1200, 1250, 1265, 1290 and 1340, joint heads agree to 6.5e-7 m and rotations to 2.7e-7.
+- **Her chest's yaw** (her shoulder line) gets a new per-frame step:
+  - it eases (half cosine) from the danced step at F_ON to a plateau over R1 frames, and from the plateau to the danced step at F_JOIN = 1290 over R2 frames;
+  - the plateau is solved so she reaches the danced yaw at 1290 exactly.
+- **Her hips' yaw** gets a profile of the same kind, built from the danced hips' own speeds and total over the window.
+  - Its ramps are 2 × LAG frames longer in and shorter out, so at full speed her hips follow her chest 2.4 frames behind. Decisions 199's model has her hips 0.12 count behind her shoulders.
+  - Her hips never turn back.
+- **Her pose:** her pelvis turns about the vertical through her hips' head, and her spine takes the chest-to-hips difference, a third per bone.
+- **Her feet:**
+  - A planted foot turns with her about its ball: the ball stays and the heel goes round.
+  - A free foot is blended between ball-anchored and carried round her pivot (the other foot's ball while that one is planted) by sin² over the swing. Every lift and landing is as danced.
+  - Her legs are re-solved two-bone, with the danced knee plane turned.
+- **His extra turn** E (A = 0, -45 or -70):
+  - It eases in over 22 frames from F_ON and out over 1284-1306.
+  - The spine takes 45% of it, capped so his chest-to-pelvis twist stays within 40°, then smoothed over ±3 frames. The pelvis takes the rest.
+  - His feet are as danced at every frame; his legs are re-solved to them.
+- Hips' heads stay as danced, and the frames outside the window keep their bases bit for bit.
+- `joints4b.py` (one Blender) rebuilds joints.npz:
+  - It recomputes the pair's keypoints (dance_body.keypoints, as the rig writes them) on the frames whose bases changed and copies everything else.
+  - On unchanged frames the recomputed keypoints match QH8dr's exactly (0.00e+00 m).
+
+**The variants** (`python -I retime4b.py <name> ...`). Every variant: frames changed only inside the window; the frames before and after bit-identical to QH8d; hips' distance unchanged at every frame (0.0000 cm); his feet unchanged (0.0000 cm); her planted balls unchanged (0.000 cm).
+
+| | T1 | T2 | T3 |
+|---|---|---|---|
+| args | `F_ON=1240 F_JOIN=1290 R1=13 R2=20 A=0` | `F_ON=1240 F_JOIN=1290 R1=13 R2=20 A=-45` | `F_ON=1236 F_JOIN=1290 R1=13 R2=21 A=-70` |
+| her turn starts | 1240 (count 3.12) | 1240 | 1236 (count 2.92) |
+| frames changed | 1241-1289 | 1241-1305 | 1237-1305 |
+| her chest: total, peak step | -387.7° (danced -387.7), -11.12°/frame (danced -17.41) | same as T1 | -387.0° (danced -387.0), -9.91 |
+| her chest: largest change of step, 1232-1310 | 1.40°/frame² (danced 4.69) | 1.40 | 1.25 |
+| her hips: peak step, largest change of step | -10.09, 0.94 (danced -13.43, 1.65) | same as T1 | -9.16, 0.94 |
+| her hips' largest step back against the turn | 0.00 (danced 0.00) | 0.00 | 0.00 |
+| her chest-to-hips twist, 1232-1310 | -26.6 to +20.6 (danced -22.1 to +38.8) | same as T1 | -26.8 to +18.5 |
+| her turn on her R ball (1240-1260) / L ball (1261-1282), hips | -114 / -204 (danced -111 / -193) | same as T1 | -137 / -184 |
+| heel of a planted foot off danced (pivoting about the ball) | up to 3.4 cm | 3.4 cm | 8.9 cm |
+| free foot's ball off danced mid-swing | up to 3.6 cm (L, 1252) | 3.6 cm | 10.0 cm (L, 1252) |
+| legs over-stretched (IK clamped) | 0 | 0 | 1 leg-frame: her R at 1262 (lifting), ankle 0.30 cm short |
+| his chest / pelvis extra, at most | 0 / 0 | -45.0 / -25.0 | -70.0 / -45.4 |
+| his chest-to-pelvis twist | -15.6 to +13.3 (danced) | -35.8 to +13.3 | -41.1 to +13.3 |
+| his feet's yaw against his pelvis (danced L +5..+14, R -14..+5) | as danced | L +7..+38, R -7..+28 | L +7..+52, R -7..+43 |
+| his knees against his pelvis (danced L +12..+22, R -21..-2) | as danced | L +15..+33, R -17..+9 | L +15..+41, R -15..+17 |
+
+**Per frame, every 5th** (full tables at every frame 1225-1320 in `out/retime4b_QH8d_T{1,2,3}.txt`, 1200-1360 in the .json; T2's her columns equal T1's):
+
+| frame | her chest yaw: danced / T1, T2 / T3 | her step: danced / T1, T2 / T3 | her hips: danced / T1, T2 / T3 | his chest, pelvis, twist: danced | T2 | T3 |
+|---|---|---|---|---|---|---|
+| 1230 | +123 / +123 / +123 | +0.7 / +0.7 / +0.7 | +104 / +104 / +104 | -73, -84, +12 | -73, -84, +12 | -73, -84, +12 |
+| 1235 | +123 / +123 / +123 | -0.1 / -0.1 / -0.1 | +105 / +105 / +105 | -74, -84, +11 | -74, -84, +11 | -74, -84, +11 |
+| 1240 | +123 / +123 / +119 | +0.6 / +0.6 / -1.8 | +104 / +104 / +103 | -73, -84, +11 | -73, -84, +11 | -79, -87, +8 |
+| 1245 | +129 / +120 / +94 | +1.0 / -2.6 / -7.3 | +98 / +100 / +90 | -76, -86, +11 | -81, -89, +8 | -101, -100, -1 |
+| 1250 | +128 / +87 / +48 | -1.5 / -9.2 / -9.9 | +90 / +80 / +57 | -83, -90, +7 | -102, -100, -2 | -132, -117, -15 |
+| 1255 | +75 / +32 / -2 | -16.7 / -11.1 / -9.9 | +56 / +40 / +12 | -92, -93, +1 | -127, -113, -14 | -159, -131, -28 |
+| 1260 | -7 / -23 / -52 | -15.6 / -11.1 / -9.9 | -7 / -10 / -34 | -99, -92, -7 | -143, -116, -27 | -169, -132, -37 |
+| 1265 | -79 / -79 / -101 | -12.7 / -11.1 / -9.9 | -65 / -60 / -79 | -101, -86, -15 | -146, -111, -36 | -171, -130, -41 |
+| 1270 | -135 / -134 / -151 | -10.1 / -11.1 / -9.9 | -116 / -111 / -125 | -101, -86, -15 | -146, -110, -35 | -171, -131, -40 |
+| 1275 | -178 / -188 / -197 | -9.0 / -10.0 / -8.6 | -162 / -161 / -171 | -100, -86, -15 | -145, -110, -35 | -170, -130, -40 |
+| 1280 | -221 / -229 / -232 | -7.8 / -6.9 / -5.9 | -200 / -209 / -213 | -99, -88, -10 | -144, -113, -31 | -169, -129, -40 |
+| 1285 | -249 / -253 / -253 | -3.4 / -3.5 / -3.2 | -235 / -242 / -243 | -95, -94, -1 | -140, -119, -20 | -164, -133, -31 |
+| 1290 | -264 / -264 / -264 | -2.2 / -1.9 / -1.9 | -263 / -263 / -263 | -94, -94, +1 | -131, -115, -16 | -152, -127, -25 |
+| 1295 | -271 / -271 / -271 | -0.8 / -0.8 / -0.8 | -272 / -272 / -272 | -97, -89, -8 | -119, -102, -18 | -132, -108, -23 |
+| 1300 | -267 / -267 / -267 | +1.5 / +1.5 / +1.5 | -266 / -266 / -266 | -98, -88, -10 | -106, -92, -13 | -110, -94, -16 |
+| 1305 | -263 / -263 / -263 | +0.6 / +0.6 / +0.6 | -270 / -270 / -270 | -95, -94, -1 | -96, -94, -2 | -96, -94, -2 |
+| 1310 | -261 / -261 / -261 | -0.1 / -0.1 / -0.1 | -274 / -274 / -274 | -95, -94, -0 | -95, -94, -0 | -95, -94, -0 |
+
+**Self-checks against QH8d:**
+- **Feet within 1 cm where planted:**
+  - his feet: unchanged in every variant;
+  - her planted balls: unchanged;
+  - her heels on a planted foot go round the ball by design ("her pivot foot turns with her"): up to 3.4 cm in T1 and T2, 8.9 cm in T3.
+- **Frames up to 1232 and from 1310 unchanged:**
+  - the bases are bit-identical outside 1241-1289 (T1), 1241-1305 (T2) and 1237-1305 (T3);
+  - T1's bake pieces c60a (1200-1240) and c60d (1321-1360) are equal to bkW_QH8d's: K and meshes identical, 0.00e+00.
+- **Her spin smooth:** the largest change of her chest's step between frames is 1.40 / 1.40 / 1.25 (danced 4.69). Her hips' is 0.94 (danced 1.65).
+- **Intersections, capsules on the bones (`check4b.py`, 1225-1320):**
+  - body to body between the partners (torso, head, legs): no new overlap in any variant;
+  - the deepest overlap stays below 0 (apart): -5.2 cm danced, -5.2 (T1, T2) and -5.9 (T3).
+  - arms (as played; the hold re-poses them): new overlaps at 13 frames in T1 (1258-1281; deepest his left and her right forearm, 6.2 cm at 1281, danced 3.3), 5 in T2 (1273-1277; his left upper arm and her right, 6.8 cm at 1274, danced -20.3), and 2 in T3 (1251-1252; his spine and her left hand, 1.2 cm).
+  - her legs against each other (her crossed-leg pivot, already overlapping as danced: 9.8 cm at 1261): deepest 9.7 cm in T1 and T2, 7.1 in T3. New at 2 frames in T1 and T2 (1259-1260; shins 8.7 cm at 1260, danced 7.6) and at 3 in T3 (1255-1259; shins 7.1 cm at 1258, danced -4.3). The crossing comes 1-3 frames earlier and is no deeper than the danced one.
+  - his legs: nothing new (-2.1 cm, apart, in all).
+  - feet to floor (ankle, ball and toe tip): the lowest stays her 1.17 cm and his 1.25 cm; no frame lower than danced.
+- **Intersections on the baked skins (`mesh4b.py`):** skin, clothes and shoes, the nearest vertex along its normal, within 3 cm, frame by frame against bkW_QH8d.
+  - Body to body (torso, head, legs, with clothes): no vertex within 3 cm of the other's surface, danced or re-timed; 0 new frames in all three.
+  - Arms: already at the check's 3 cm limit as danced (29.8 mm at 1283, the joined hands). Frames 2 mm or more deeper than danced: 14 in T1 (1257-1280), 10 in T2 (1272-1304) and 5 in T3 (1250-1304), with arms as played.
+  - Her legs (jeans, shoes): already at the limit as danced (29.9 mm at 1259). Frames 2 mm or more deeper than danced: 9 in T1 and T2 and 10 in T3, 1255-1286. The worst is 1258: 15.7 mm in T1 and T2 and 29.5 mm in T3, against -15.4 danced, as her shins cross a frame or two earlier.
+  - His legs: 1.1 mm at 1318 in all, unchanged.
+  - Floor: the lowest shoe vertex is already below the floor as danced (her -27.2 mm, his -19.2 mm).
+    - Her largest drop against danced at a frame: 0.54 mm (T1, T2) and 2.03 mm (T3).
+    - His: 0 (T1), 2.92 mm (T2, 1262) and 4.57 mm (T3, 1262; his lowest -20.7 mm). His ankles and balls are as danced, so this probably comes from shoe vertices partly weighted to his re-solved shins.
+- **The hold's hand reads on the bakes** (spotf.sh's sandwich and contact, contact --arm-skin; `cmp4b.py`):
+  - QH8d already fails the whole-hand contact at every frame;
+  - in the re-timed bakes the joined hands come apart during the turn, so fewer frames count as joined (T1 c60b: 25 of 40).
+  - **T1:** c60a and c60d read the same as danced.
+    - c60b counts 25 joined frames of 40, sandwich failing 2 of 25 (danced 0 of 40), contact deepest median 6.0 mm (danced 1.4).
+    - c60c counts 34 of 40, sandwich failing 0.
+  - **T2:** c60b counts 5 joined frames; c60c counts 20, sandwich failing 2.
+  - **T3:** c60b counts 0 joined frames; c60c counts 19, sandwich failing 3. c60a changes a little (1237-1240 are in it): contact area 2.19 cm², danced 1.98.
+  - All of this is with arms as played. The numbers are in `bkW_QH8d_T*/sw_*, ct_*, ct_arm_*`.
+
+**What the push model leans on (decisions 199), and where the re-timing touches it:**
+- **Her turn starting with his step:** his L step lifts at 1239.
+  - T1 and T2 start at 1240.
+  - T3 starts at 1236, 3 frames before his step and 4 after the push at 1232. Her chest has turned -3.9° by 1240.
+- **Hips following the shoulders 0.12 count behind:** kept by construction (2.4 frames at full speed, never turning back). The chest leads the hips by up to 26.6°; danced is 22.1°.
+- **Her chest's unwind timed into the push:** danced, her chest winds +6.8° more over 1240-1247 (to +130 at 1247) before it turns.
+  - T1 and T2 keep 1240-1242 of it (+1.3°) and then turn: -12.9° by 1247.
+  - T3 has none: -42.4° by 1247.
+  - **The wind-up is mostly gone in all three.** It is the one push-model feature the brief's start frames remove. I did not force it back; it is for the human or the hold agent to judge.
+- **Her centre over her ball:** her hips' positions are unchanged, so the centre-to-ball distances are as danced.
+  - Danced is 14.0 / 7.5 / 5.1 / 9.6 cm from the R ball at 1244 / 1248 / 1252 / 1256, and 4.3 / 1.9 / 1.0 cm from the L ball at 1264 / 1270 / 1276.
+  - T3 turns about 25° more of the spin on her R ball (-137 against -111 danced) while her centre is 5-14 cm off it. T1 and T2 split the turn between the feet as danced.
+- **Her travel held from 4 to 5, and her ball planted with no slide:** unchanged (hips and balls as danced).
+
+**Concerns for the human (none forced):**
+- **His feet step through the window as danced:** L 1239-1257, R 1260-1277, L 1281-1291.
+  - They aren't planted, so in T2 and T3 his pelvis turns while he steps. His feet point up to 38° (T2) or 52° (T3) off his pelvis, against 14° danced, and his knees follow at up to 33° or 41°.
+  - T3 is at the edge of what reads as a natural hip turn-out in a step.
+- **T3's her side:**
+  - the heel of her R foot swings 8.9 cm round the ball at 1254;
+  - her free L foot's path bows 10 cm off danced at 1252;
+  - her shins pass closer at 1255-1259 (capsules 7.1 cm deep at 1258, danced -4.3 there);
+  - these stay within the danced crossed-leg pivot's own depths (danced 9.8 cm at 1261).
+- Each of T1-T3 is workable as briefed; T3 is the furthest from the danced legs.
+
+**Clips** (`clip4b.sh`, a copy of clip4a.sh into hold_stage4b; wide 3 m, 24 mm, half speed, 1225-1320, bodies with arms as played; SKINPUSH=cfg/skinpush3y_follow3.json, OPAQUE_SKIN=lead2,follow3, SHADOW4A=samples=64,jitter=1):
+- `renders/m5/hold_stage4b/retime4b_wide/QH8d_wide3m_60_halfspeed_1225_1320.mp4` (danced, for comparison)
+- `.../QH8d_T1_wide3m_60_halfspeed_1225_1320.mp4`, `..._T2_...`, `..._T3_...`
+- Sheet: `.../retime4b_wide_sheet_1245_1285.png` (rows danced, T1, T2, T3; columns 1245, 1252, 1260, 1268, 1276, 1285).
+- The run: `SKINPUSH=$D/cfg/skinpush3y_follow3.json OPAQUE_SKIN=lead2,follow3 SHADOW4A=samples=64,jitter=1 ./clip4b.sh QH8d_T1 retime4b_wide QH8d_T1_wide3m_60_halfspeed_1225_1320 1225 1320 wide "<label>"`, the same for QH8d, T2 and T3.
+- **By eye on the sheet:**
+  - T1 is close to the danced from 1260 on. At 1245-1252 her chest is already round where the danced one is still wound back.
+  - T2 and T3 show his chest more to the camera from 1252 to 1276, and back to the danced pose by 1285-1300.
+  - The pale patches on her hair and his trouser leg are in all four clips, the danced one included. They come from the render settings, not the re-timing.
+- **Body dumps against the re-time tables:** her and his chest yaw agree within 0.0001° at every frame 1225-1320, in all three.
+
+**For the hold (body28 pointed at a variant):**
+- the capture is `rx/QH8d_T{1,2,3}r/` (cap.pkl, joints.npz, switch_marks.json, table_hold.json, table_missing.json, as rx/QH8dr);
+- the bake is `bkW_QH8d_T{1,2,3}/` (c60a-d, sw_/ct_/ct_arm_ as bkW_QH8d), made with QH8d's code copy fz2r;
+- the body dump is `out/body3u_QH8d_T{1,2,3}_lead2_follow3_60.npz`;
+- cfg/QH8d_T{1,2,3}.json are copies of cfg/QH8d.json, for GRIP_JSON.
+
+**Reads chain:** `./read4b.sh QH8d_T1 QH8d_T2 QH8d_T3`, logged in logs/read4b.log. Per variant it runs:
+- joints4b;
+- body3u;
+- `spotf.sh <cfg> bkW_<cfg>` with c60a-d (FZ=fz2r);
+- contact --arm-skin per piece.
+
+At most one of this rig's Blenders ran at a time beside the set_library Blender, through launch4.lock and blgate.sh, under ulimit -v 12 GB. Checks ran on 4 workers.
+
+**Slips and dead ends (all outputs kept in `archive/m3_dance_r42_stage4b/`; each script version kept as old_retime4b_v*.py):**
+1. **v1 (old_retime4b_v1.py; archive v1_whole_body_turn):** her whole body turned as one, with the danced chest-to-hips twist kept.
+   - Her hips stuttered at 1251-1254: largest change of step 2.84, against 1.65 danced.
+   - The smoothness check also spanned frames outside the window. Its 2.62 was the danced 1225→1226, not the re-timing. It now covers 1232-1310 only.
+2. **v2 (old_retime4b_v2.py; archive v2_T3_peak9.6, v3_swing_about_hips):** hips and spine apart, LEAD 8°.
+   - T3's first run with R1=12 / R2=19 peaked at 9.57; it was rerun with R1=13 / R2=21 (9.91).
+   - Her free foot was carried round her hips. It passed through her standing leg: capsules up to 8.5 cm, new at 10 (T1) and 12 (T3) frames.
+   - Carrying it round her pivot ball (v3) brought that to 7 frames, and the final hips profile to 2-3.
+3. **v3 (old_retime4b_v3.py; archive v4_hips_lead8):** with LEAD 8° her hips ran almost locked to her chest (≤4°), not 0.12 count behind.
+   - Before I saw this, the reads chain had already baked, sandwiched and contact-checked T1. That run is archived as v4_hips_lead8/bkW_QH8d_T1. Tests at LEAD 16 and 27 are in test_lead/.
+4. **v4 (old_retime4b_v4.py; archive v5_hips_lag_linear):** a speed-proportional lead of 2.4 frames.
+   - Her hips turned back up to +0.6° a frame at 1241-1244 in T1 and T2.
+   - I stopped the chain (by PID) after T1's joints and body dump; those are archived.
+5. **v5 (old_retime4b_v5.py; archive v6_hips_lag_delay):** a true 2.4-frame delay of her chest. It still stepped back +0.62 at the start, because the danced chest is still winding up at 1240.
+   - The final version gives her hips their own profile (above).
+6. **The final retime4b.py:** only its docstring changed after the runs.
+   - A rerun of T3 gave a byte-identical cap.pkl (archive verify_after_docstring).
+7. **A background waiter used `pgrep -f` with a pattern in its own command line**, so it matched itself and never ended. I stopped it by PID (exit 144).
+   - I first took another session's waiter (PID 3588162, set_library notes) for mine. I read its command line before acting and left it alone.
+
+**Files (scratch/m3_dance/r42; md5 first 8):**
+- Code:
+  - retime4b.py 0970ed4b, with old_retime4b_v1-v5.py (e9cb5d54, 8a2aaddd, 8aaf9aca, 73aa04b9, 80c3458b)
+  - fk4b.py c28ee097
+  - rig4b_dump.py 77eb9fba
+  - check4b.py 4a39fc83
+  - joints4b.py 0a725f0c
+  - read4b.sh e59d047c
+  - mesh4b.py f41824e3
+  - cmp4b.py 187ad4c1
+  - clip4b.sh b86a499c
+  - sheet4b.py dbacc155
+- Data:
+  - out/rig4b_rest.npz
+  - rx/QH8d_T{1,2,3}r/
+  - bkW_QH8d_T{1,2,3}/
+  - out/body3u_QH8d_T{1,2,3}_lead2_follow3_60.npz
+  - out/retime4b_QH8d_T{1,2,3}.{json,txt}
+  - out/check4b_QH8d_T{1,2,3}.{json,txt}
+  - out/mesh4b_QH8d_T{1,2,3}.{json,txt}
+  - cfg/QH8d_T{1,2,3}.json
+- Logs: logs/read4b.log, joints4b_*, body3u_QH8d_T*, spot_W_QH8d_T*, bkW_QH8d_T*_c60*, clip4b_*.
+- **Manifest:** `mf2.py`, rc 0, 77,205 files (`logs/mf2_4b.log`; 1,537 entries under `renders/m5/hold_stage4b/`, 69 under `archive/m3_dance_r42_stage4b/`). `assets/figures/figures.blend` is still a587ce45…
+- Nothing committed.
+
+#### Lead agent's review
+
+- **Asked for** in human intervention 83 and decisions 211:
+  - her spin earlier and gentler, about 10-12 degrees a frame, with the same total, end and music timing;
+  - his upper body turning more with her;
+  - the feet, the distance between them, everything up to 1232 and from about 1310 as danced.
+- **My re-check** (`verify4b.py`, my own script, on the captures' keypoints, kp66 indices). Her chest's yaw is read by her shoulder line, which differs from the rig's chest bone by a few degrees over the turn:
+
+  | | danced | T1 | T2 | T3 |
+  |---|---|---|---|---|
+  | her turn 1232-1310 | -384.7 | -384.7 | -384.7 | -384.7 |
+  | her peak step (degrees a frame) | -17.41 | -11.12 | -11.12 | -9.91 |
+  | frames changed (any keypoint, any figure) | | 1241-1289 | 1241-1305 | 1237-1305 |
+  | his feet and ankles off danced | | 0.00 cm | 0.00 cm | 0.00 cm |
+  | his shoulder line's extra turn, at most | | 0.0 | 45.0 | 70.0 |
+  | her leg points off danced, at most | | 8.3 cm (left heel, 1255); knees 8.1 | as T1 | 22.2 cm (left heel, 1255); knees 21.0 |
+
+  - These agree with the rig's tables.
+  - The rig's 3.6 and 10 cm are the free foot's ball. The heel and the knee swing further.
+  - T3's 21 cm at her knees is the largest change to the danced legs in any variant.
+- **My slip:** my first check of the feet read the captures with BODY25 indices and showed his feet moving 9-15 cm. The captures are kp66. With its indices his ankles and feet are 0.00 cm off, as the rig said.
+- **By eye** on `retime4b_wide_sheet_1245_1285.png` (sent to the human, noting that the arms are still as played):
+  - the bodies read as plausible in all three variants;
+  - T1 is close to the danced bodies from 1260 on;
+  - T2 and T3 show his chest turned with her at 1252-1276;
+  - in all three the joined hands drift apart mid-turn, as expected with the arms as played. The hold re-poses them.
+- **For the human (named, not forced):**
+  - Her wind-up into the push is mostly gone: +1.3 of the danced +6.8 degrees in T1 and T2, none in T3.
+  - T3 starts 3 frames before his step.
+  - T3 puts about 25 degrees more of the turn on her right ball while her centre is 5-14 cm off it.
+  - His feet point up to 38 (T2) and 52 (T3) degrees off his pelvis, against 14 danced.
+- **My call to the hold agent:**
+  - ZWIN per variant to her spin's window, never narrower than 1250-1290;
+  - screen T1 and T2 first, then T3;
+  - the full solve on the best.
+  - Round 32 is logged next.

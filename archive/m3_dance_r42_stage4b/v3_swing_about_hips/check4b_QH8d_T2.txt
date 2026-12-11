@@ -1,0 +1,9 @@
+== rx/QH8d_T2r against rx/QH8dr, 1225-1320
+body: new overlaps (capsules, over 0 and 1 cm deeper than danced) at 0 frames
+arms: new overlaps (capsules, over 0 and 1 cm deeper than danced) at 5 frames, 1273-1277; deepest 1274 LeftArm/RightArm 6.5 cm (danced -20.3), 1274 LeftForeArm/RightArm 5.5 cm (danced -19.4), 1275 LeftArm/RightArm 5.4 cm (danced -18.4), 1273 LeftForeArm/RightArm 5.2 cm (danced -20.7)
+follow3_legs: new overlaps (capsules, over 0 and 1 cm deeper than danced) at 10 frames, 1255-1286; deepest 1259 LeftLeg/RightLeg 8.5 cm (danced 2.3), 1258 LeftLeg/RightLeg 5.4 cm (danced -4.3), 1255 LeftFoot/RightLeg 3.3 cm (danced 0.5), 1255 LeftToeBase/RightLeg 2.5 cm (danced 0.4)
+lead2_legs: new overlaps (capsules, over 0 and 1 cm deeper than danced) at 0 frames
+deepest overlap, danced -> re-timed (cm): body -5.2 -> -5.6, follow3_legs 9.8 -> 8.5, lead2_legs -2.1 -> -2.1
+his Left foot's yaw against his pelvis: danced +5 to +14, re-timed +7 to +38; his knee's: danced +12 to +22, re-timed +15 to +33
+his Right foot's yaw against his pelvis: danced -14 to +5, re-timed -7 to +28; his knee's: danced -21 to -2, re-timed -17 to +9
+lowest foot point (ankle, ball, toe tip), danced -> re-timed: her 1.17 -> 1.17 cm, his 1.25 -> 1.25 cm; largest drop at a frame 0.000 cm
