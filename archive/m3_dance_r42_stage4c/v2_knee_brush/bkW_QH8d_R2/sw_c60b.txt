@@ -1,0 +1,9 @@
+FAIL 1251.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 1.22, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1252.00 lead2:Left/follow3:Right {"sandwiches": ["his Index1 and Middle1 across her Ring3 (17 point pairs)"], "his_index_on_her_back_cm2": 0.48, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1253.00 lead2:Left/follow3:Right {"sandwiches": ["his Palm and Thumb2 across her Index3 (19 point pairs)"], "his_index_on_her_back_cm2": 0.69, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1261.00 lead2:Left/follow3:Right {"sandwiches": ["his Palm and Thumb2 across her Ring1 (19 point pairs)", "his Palm and Thumb2 across her Palm (6 point pairs)"], "his_index_on_her_back_cm2": 0.92, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1262.00 lead2:Left/follow3:Right {"sandwiches": ["his Palm and Thumb2 across her Palm (383 point pairs)"], "his_index_on_her_back_cm2": 0.54, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1264.00 lead2:Left/follow3:Right {"sandwiches": ["his Palm and Thumb2 across her Palm (110 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1265.00 lead2:Left/follow3:Right {"sandwiches": ["his Palm and Thumb2 across her Palm (874 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1266.00 lead2:Left/follow3:Right {"sandwiches": ["his Palm and Thumb2 across her Thumb1 (1160 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 23.5}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bkW_QH8d_R2/c60b 29 joined hand pairs and times, 8 failing

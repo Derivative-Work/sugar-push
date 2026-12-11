@@ -1,0 +1,390 @@
+SKINPUSH follow3 dynamic
+OPAQUE_SKIN lead2 [('Human.397', 'Human.body.044'), ('Human.397', 'Human.nipple.044'), ('Human.397', 'Human.lips.044'), ('Human.397', 'Human.fingernails.044'), ('Human.397', 'Human.toenails.044'), ('Human.397', 'Human.ears.044'), ('Human.397', 'Human.genitals.044')]
+OPAQUE_SKIN follow3 [('Human.154', 'Human.body.017'), ('Human.154', 'Human.nipple.017'), ('Human.154', 'Human.lips.017'), ('Human.154', 'Human.fingernails.017'), ('Human.154', 'Human.toenails.017'), ('Human.154', 'Human.ears.017'), ('Human.154', 'Human.genitals.017')]
+SHADOW4A {'samples': 64, 'jitter': True, 'lights': [('fill', 'SUN', 1.0, None, False, 1.0, True), ('fill.001', 'SUN', 1.5, None, True, 1.0, True), ('rv', 'AREA', 300.0, 3.0, True, 1.0, True), ('sun', 'SUN', 3.0, None, True, 1.0, True)], 'eevee': (64, 1, 6, False)}
+SKINHIDE 1225.00 3
+00:19.515  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1225.00.png'
+SKINHIDE 1225.50 3
+00:20.197  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1225.50.png'
+SKINHIDE 1226.00 3
+00:20.862  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1226.00.png'
+SKINHIDE 1226.50 3
+00:21.520  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1226.50.png'
+SKINHIDE 1227.00 7
+00:22.194  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1227.00.png'
+SKINHIDE 1227.50 3
+00:22.851  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1227.50.png'
+SKINHIDE 1228.00 7
+00:23.507  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1228.00.png'
+SKINHIDE 1228.50 7
+00:24.130  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1228.50.png'
+SKINHIDE 1229.00 3
+00:24.536  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1229.00.png'
+SKINHIDE 1229.50 3
+00:24.925  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1229.50.png'
+SKINHIDE 1230.00 3
+00:25.405  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1230.00.png'
+SKINHIDE 1230.50 3
+00:26.141  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1230.50.png'
+SKINHIDE 1231.00 5
+00:26.863  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1231.00.png'
+SKINHIDE 1231.50 3
+00:27.562  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1231.50.png'
+SKINHIDE 1232.00 3
+00:28.214  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1232.00.png'
+SKINHIDE 1232.50 3
+00:28.816  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1232.50.png'
+SKINHIDE 1233.00 3
+00:29.527  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1233.00.png'
+SKINHIDE 1233.50 9
+00:30.246  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1233.50.png'
+SKINHIDE 1234.00 11
+00:30.935  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1234.00.png'
+SKINHIDE 1234.50 9
+00:31.595  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1234.50.png'
+SKINHIDE 1235.00 22
+00:32.243  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1235.00.png'
+SKINHIDE 1235.50 25
+00:32.853  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1235.50.png'
+SKINHIDE 1236.00 28
+00:33.546  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1236.00.png'
+SKINHIDE 1236.50 28
+00:34.259  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1236.50.png'
+SKINHIDE 1237.00 28
+00:34.923  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1237.00.png'
+SKINHIDE 1237.50 28
+00:35.595  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1237.50.png'
+SKINHIDE 1238.00 28
+00:36.349  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1238.00.png'
+SKINHIDE 1238.50 28
+00:37.071  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1238.50.png'
+SKINHIDE 1239.00 28
+00:37.718  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1239.00.png'
+SKINHIDE 1239.50 26
+00:38.363  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1239.50.png'
+SKINHIDE 1240.00 26
+00:39.008  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1240.00.png'
+SKINHIDE 1240.50 23
+00:39.482  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1240.50.png'
+SKINHIDE 1241.00 26
+00:40.111  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1241.00.png'
+SKINHIDE 1241.50 23
+00:40.769  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1241.50.png'
+SKINHIDE 1242.00 25
+00:41.418  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1242.00.png'
+SKINHIDE 1242.50 23
+00:42.058  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1242.50.png'
+SKINHIDE 1243.00 24
+00:42.729  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1243.00.png'
+SKINHIDE 1243.50 25
+00:43.461  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1243.50.png'
+SKINHIDE 1244.00 26
+00:44.186  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1244.00.png'
+SKINHIDE 1244.50 29
+00:44.828  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1244.50.png'
+SKINHIDE 1245.00 29
+00:45.454  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1245.00.png'
+SKINHIDE 1245.50 29
+00:46.094  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1245.50.png'
+SKINHIDE 1246.00 29
+00:46.658  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1246.00.png'
+SKINHIDE 1246.50 29
+00:47.285  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1246.50.png'
+SKINHIDE 1247.00 29
+00:47.917  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1247.00.png'
+SKINHIDE 1247.50 29
+00:48.556  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1247.50.png'
+SKINHIDE 1248.00 26
+00:49.200  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1248.00.png'
+SKINHIDE 1248.50 26
+00:49.824  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1248.50.png'
+SKINHIDE 1249.00 26
+00:50.474  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1249.00.png'
+SKINHIDE 1249.50 29
+00:51.235  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1249.50.png'
+SKINHIDE 1250.00 26
+00:51.873  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1250.00.png'
+SKINHIDE 1250.50 29
+00:52.510  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1250.50.png'
+SKINHIDE 1251.00 29
+00:53.148  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1251.00.png'
+SKINHIDE 1251.50 32
+00:53.791  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1251.50.png'
+SKINHIDE 1252.00 33
+00:54.494  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1252.00.png'
+SKINHIDE 1252.50 31
+00:55.175  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1252.50.png'
+SKINHIDE 1253.00 30
+00:55.825  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1253.00.png'
+SKINHIDE 1253.50 27
+00:56.467  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1253.50.png'
+SKINHIDE 1254.00 29
+00:57.173  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1254.00.png'
+SKINHIDE 1254.50 30
+00:57.914  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1254.50.png'
+SKINHIDE 1255.00 32
+00:58.610  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1255.00.png'
+SKINHIDE 1255.50 32
+00:59.262  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1255.50.png'
+SKINHIDE 1256.00 32
+00:59.919  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1256.00.png'
+SKINHIDE 1256.50 32
+01:00.419  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1256.50.png'
+SKINHIDE 1257.00 32
+01:01.092  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1257.00.png'
+SKINHIDE 1257.50 32
+01:01.740  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1257.50.png'
+SKINHIDE 1258.00 43
+01:02.403  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1258.00.png'
+SKINHIDE 1258.50 43
+01:03.051  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1258.50.png'
+SKINHIDE 1259.00 43
+01:03.673  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1259.00.png'
+SKINHIDE 1259.50 43
+01:04.425  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1259.50.png'
+SKINHIDE 1260.00 34
+01:05.116  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1260.00.png'
+SKINHIDE 1260.50 43
+01:05.766  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1260.50.png'
+SKINHIDE 1261.00 34
+01:06.438  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1261.00.png'
+SKINHIDE 1261.50 33
+01:07.103  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1261.50.png'
+SKINHIDE 1262.00 31
+01:07.775  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1262.00.png'
+SKINHIDE 1262.50 35
+01:08.427  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1262.50.png'
+SKINHIDE 1263.00 35
+01:09.086  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1263.00.png'
+SKINHIDE 1263.50 35
+01:09.771  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1263.50.png'
+SKINHIDE 1264.00 35
+01:10.456  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1264.00.png'
+SKINHIDE 1264.50 43
+01:11.152  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1264.50.png'
+SKINHIDE 1265.00 43
+01:11.952  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1265.00.png'
+SKINHIDE 1265.50 43
+01:12.630  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1265.50.png'
+SKINHIDE 1266.00 34
+01:13.291  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1266.00.png'
+SKINHIDE 1266.50 29
+01:13.930  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1266.50.png'
+SKINHIDE 1267.00 60
+01:14.546  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1267.00.png'
+SKINHIDE 1267.50 57
+01:15.244  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1267.50.png'
+SKINHIDE 1268.00 57
+01:15.932  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1268.00.png'
+SKINHIDE 1268.50 59
+01:16.614  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1268.50.png'
+SKINHIDE 1269.00 58
+01:17.289  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1269.00.png'
+SKINHIDE 1269.50 58
+01:17.816  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1269.50.png'
+SKINHIDE 1270.00 61
+01:18.464  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1270.00.png'
+SKINHIDE 1270.50 61
+01:19.105  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1270.50.png'
+SKINHIDE 1271.00 59
+01:19.739  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1271.00.png'
+SKINHIDE 1271.50 59
+01:20.387  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1271.50.png'
+SKINHIDE 1272.00 61
+01:21.061  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1272.00.png'
+SKINHIDE 1272.50 61
+01:21.695  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1272.50.png'
+SKINHIDE 1273.00 61
+01:22.393  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1273.00.png'
+SKINHIDE 1273.50 61
+01:23.072  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1273.50.png'
+SKINHIDE 1274.00 61
+01:23.733  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1274.00.png'
+SKINHIDE 1274.50 61
+01:24.399  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1274.50.png'
+SKINHIDE 1275.00 66
+01:25.017  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1275.00.png'
+SKINHIDE 1275.50 64
+01:25.660  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1275.50.png'
+SKINHIDE 1276.00 65
+01:26.371  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1276.00.png'
+SKINHIDE 1276.50 71
+01:27.030  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1276.50.png'
+SKINHIDE 1277.00 65
+01:27.687  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1277.00.png'
+SKINHIDE 1277.50 62
+01:28.223  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1277.50.png'
+SKINHIDE 1278.00 63
+01:28.824  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1278.00.png'
+SKINHIDE 1278.50 61
+01:29.510  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1278.50.png'
+SKINHIDE 1279.00 62
+01:30.153  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1279.00.png'
+SKINHIDE 1279.50 67
+01:30.798  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1279.50.png'
+SKINHIDE 1280.00 62
+01:31.445  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1280.00.png'
+SKINHIDE 1280.50 59
+01:32.120  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1280.50.png'
+SKINHIDE 1281.00 55
+01:32.787  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1281.00.png'
+SKINHIDE 1281.50 54
+01:33.447  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1281.50.png'
+SKINHIDE 1282.00 54
+01:34.082  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1282.00.png'
+SKINHIDE 1282.50 49
+01:34.758  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1282.50.png'
+SKINHIDE 1283.00 49
+01:35.341  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1283.00.png'
+SKINHIDE 1283.50 39
+01:36.006  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1283.50.png'
+SKINHIDE 1284.00 39
+01:36.677  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1284.00.png'
+SKINHIDE 1284.50 37
+01:37.349  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1284.50.png'
+SKINHIDE 1285.00 36
+01:38.014  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1285.00.png'
+SKINHIDE 1285.50 36
+01:38.568  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1285.50.png'
+SKINHIDE 1286.00 36
+01:39.245  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1286.00.png'
+SKINHIDE 1286.50 37
+01:39.952  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1286.50.png'
+SKINHIDE 1287.00 37
+01:40.590  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1287.00.png'
+SKINHIDE 1287.50 37
+01:41.253  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1287.50.png'
+SKINHIDE 1288.00 42
+01:41.944  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1288.00.png'
+SKINHIDE 1288.50 47
+01:42.606  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1288.50.png'
+SKINHIDE 1289.00 47
+01:43.372  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1289.00.png'
+SKINHIDE 1289.50 48
+01:44.023  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1289.50.png'
+SKINHIDE 1290.00 50
+01:44.670  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1290.00.png'
+SKINHIDE 1290.50 48
+01:45.322  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1290.50.png'
+SKINHIDE 1291.00 47
+01:45.933  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1291.00.png'
+SKINHIDE 1291.50 48
+01:46.552  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1291.50.png'
+SKINHIDE 1292.00 48
+01:47.210  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1292.00.png'
+SKINHIDE 1292.50 48
+01:47.895  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1292.50.png'
+SKINHIDE 1293.00 48
+01:48.543  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1293.00.png'
+SKINHIDE 1293.50 48
+01:49.030  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1293.50.png'
+SKINHIDE 1294.00 47
+01:49.650  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1294.00.png'
+SKINHIDE 1294.50 44
+01:50.327  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1294.50.png'
+SKINHIDE 1295.00 38
+01:51.014  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1295.00.png'
+SKINHIDE 1295.50 35
+01:51.699  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1295.50.png'
+SKINHIDE 1296.00 35
+01:52.395  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1296.00.png'
+SKINHIDE 1296.50 40
+01:53.077  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1296.50.png'
+SKINHIDE 1297.00 35
+01:53.822  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1297.00.png'
+SKINHIDE 1297.50 34
+01:54.519  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1297.50.png'
+SKINHIDE 1298.00 34
+01:55.198  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1298.00.png'
+SKINHIDE 1298.50 25
+01:55.863  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1298.50.png'
+SKINHIDE 1299.00 25
+01:56.447  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1299.00.png'
+SKINHIDE 1299.50 36
+01:57.225  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1299.50.png'
+SKINHIDE 1300.00 33
+01:57.884  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1300.00.png'
+SKINHIDE 1300.50 33
+01:58.546  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1300.50.png'
+SKINHIDE 1301.00 35
+01:59.183  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1301.00.png'
+SKINHIDE 1301.50 35
+01:59.878  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1301.50.png'
+SKINHIDE 1302.00 35
+02:00.627  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1302.00.png'
+SKINHIDE 1302.50 35
+02:01.281  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1302.50.png'
+SKINHIDE 1303.00 35
+02:01.946  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1303.00.png'
+SKINHIDE 1303.50 33
+02:02.676  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1303.50.png'
+SKINHIDE 1304.00 33
+02:03.117  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1304.00.png'
+SKINHIDE 1304.50 33
+02:03.503  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1304.50.png'
+SKINHIDE 1305.00 33
+02:03.950  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1305.00.png'
+SKINHIDE 1305.50 33
+02:04.571  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1305.50.png'
+SKINHIDE 1306.00 33
+02:05.253  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1306.00.png'
+SKINHIDE 1306.50 33
+02:05.987  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1306.50.png'
+SKINHIDE 1307.00 33
+02:06.640  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1307.00.png'
+SKINHIDE 1307.50 24
+02:07.282  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1307.50.png'
+SKINHIDE 1308.00 24
+02:08.109  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1308.00.png'
+SKINHIDE 1308.50 24
+02:08.988  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1308.50.png'
+SKINHIDE 1309.00 24
+02:09.890  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1309.00.png'
+SKINHIDE 1309.50 24
+02:10.774  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1309.50.png'
+SKINHIDE 1310.00 27
+02:11.620  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1310.00.png'
+SKINHIDE 1310.50 24
+02:12.353  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1310.50.png'
+SKINHIDE 1311.00 26
+02:13.061  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1311.00.png'
+SKINHIDE 1311.50 24
+02:13.756  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1311.50.png'
+SKINHIDE 1312.00 24
+02:14.453  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1312.00.png'
+SKINHIDE 1312.50 24
+02:15.165  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1312.50.png'
+SKINHIDE 1313.00 24
+02:15.929  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1313.00.png'
+SKINHIDE 1313.50 24
+02:16.597  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1313.50.png'
+SKINHIDE 1314.00 24
+02:17.239  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1314.00.png'
+SKINHIDE 1314.50 24
+02:17.883  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1314.50.png'
+SKINHIDE 1315.00 27
+02:18.616  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1315.00.png'
+SKINHIDE 1315.50 23
+02:19.291  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1315.50.png'
+SKINHIDE 1316.00 23
+02:20.004  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1316.00.png'
+SKINHIDE 1316.50 23
+02:20.766  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1316.50.png'
+SKINHIDE 1317.00 23
+02:21.446  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1317.00.png'
+SKINHIDE 1317.50 23
+02:22.282  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1317.50.png'
+SKINHIDE 1318.00 23
+02:22.975  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1318.00.png'
+SKINHIDE 1318.50 23
+02:23.641  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1318.50.png'
+SKINHIDE 1319.00 23
+02:24.271  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1319.00.png'
+SKINHIDE 1319.50 23
+02:24.902  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1319.50.png'
+SKINHIDE 1320.00 23
+02:25.548  render           | Saved: 'renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames/wide_1320.00.png'
+DONE renders/m5/hold_stage4c/reach4c_wide/QH8d_R2h_wide3m_60_halfspeed_1225_1320_frames
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit

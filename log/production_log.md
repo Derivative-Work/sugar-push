@@ -42149,3 +42149,216 @@ end34.py: lib28's and lib33's full cups (k6) at 1312-1320. Her arm natural (stri
 - **Workers:** 4 at a time, except about 30 s at 8 at 13:20, stopped by the agent. The other project's Blender was running.
 - **No agent finding rejected.**
 - **To the human,** with the sheet: whether to park the tucks, or let her spin closer to him so his hand can be over her head, which is a change to the dance's spacing, with the start's ease fixed on my side.
+
+## 198. 2026-12-11 — M3/M5: the rig's stage 4c: his upper body reaches in over her spin at beat 60, so a point over her head comes within about 60 cm of his shoulder (danced: 73.5): R1 leans 30 degrees with his feet as danced, R2 leans 14 degrees with his steps landing 10 cm closer, R2h leans further for higher hands; her body unchanged; balance and clearances hold (built by a subagent, reviewed by the agent; human interventions 86; decisions 214)
+
+### Round 42, stage 4c: his upper body reaches in over her spin at 60 (R1, R2, and R2h)
+
+**Why (the coordinator, from human intervention 86 and decisions 214):** the hold needs the joined hands over her head, on her spin axis, through her fastest spin. On the danced bodies he can't reach: a point over her axis at the joined hands' height is 67-73 cm from his left shoulder over 1264-1284, and his arm and hand reach about 68-70.
+
+The brief: through counts 4-5.5 (about 1257-1287), that point, at the played height and up to 10 cm above it, should sit within about 60 cm of his left shoulder, so his elbow stays bent.
+- The change eases in from about 1248 and out to the danced pose by about 1300.
+- Her body is bit-identical to QH8d at every frame.
+- R1 is a lean from his hips and spine, his feet as danced. R2 is a smaller lean plus his steps' landings moved up to 10 cm toward her.
+
+**The point.** These definitions reproduce the coordinator's 67.0 / 68.6 / 70.9 / 72.9 / 72.3 cm at 1264 / 1272 / 1276 / 1280 / 1284 exactly, from QH8dr's keypoints.
+- **His left shoulder:** keypoint 5, his LeftArm head.
+- **Her axis:** her neck keypoint (0.6 × her shoulders' middle + 0.4 × her Neck head), taken vertical.
+- **P0:** on her axis at the played joined hands' height, the mean of his left wrist and her right wrist (his LeftHand head and her RightHand head) as danced.
+- **P10:** 10 cm above P0.
+
+**Method (`reach4c.py`, on QH8d's bases, rx/QH8dr):**
+- **The lean** is one rotation of his upper body about the axis that turns his shoulder most directly toward P0: the cross product of (shoulder − hips) and (P0 − hips), through his hips' head.
+  - 35% goes in his pelvis, about his hips' head; the rest spreads over Spine, Spine1 and Spine2, a third each.
+  - His neck and head turn back by half of it, so his head stays nearer upright.
+  - Because of that axis, the lean is mostly forward toward her with a little side bend. His chest also turns toward her by up to 15.6° in R1 (6.9° in R2): that is the turn the reach needs.
+- **The angle** is the least, per frame, that brings shoulder-to-P0 down to the target (bisection) over 1257-1287.
+  - That curve is smoothed: a running max over ±6 frames, then the mean over ±6, eased in (half cosine) over 1248-1257 and out over 1287-1300.
+  - Frames outside 1249-1299 keep their bases bit for bit.
+- **His arms (ARMS=world, the final version):** each upper arm keeps its played world rotation; the forearm and hand follow as they do. His arms move with his shoulders instead of swinging down with the lean.
+  - The first version let the arms ride the chest, as in 4b. His raised forearm then came down across her face: capsules -1.9 cm into her head at 1258, and visibly at 1276 in that clip. That version is archived as v1_arms_ride.
+- **R2's steps:**
+  - his L landing at 1257 (planted to 1280) and his R landing at 1278 (planted to 1291) each move 10 cm toward her;
+  - the direction is his hips to her axis at the landing: L -3.5°, R -6.8° in world yaw;
+  - each offset eases in (sin²) over the swing before the plant and back out (cos²) over the next swing, to the danced landings at 1291 and 1298;
+  - the L offset comes in from 1248 (the foot lifts at 1239). The R offset comes in over only the swing's last 6 frames, 1272-1278 (SWING_R=6; the foot lifts at 1261). Over the whole swing, his right thigh brushed her right knee at 1275 (skins 6.0 mm into each other in R2, 9.2 in R2h), so that version is archived as v2_knee_brush. The late offset adds up to about 1.6 m/s sideways to the swing foot at its fastest;
+  - lifts and landings stay on the danced frames, and the planted balls don't slide: 0.29 cm frame to frame, as danced.
+- **R2's pelvis** is carried by half the two feet's offsets, smoothed over ±4 frames and eased by the window. Where a leg would over-stretch it is lowered, at most 1.90 cm (R2) and 1.86 (R2h), smoothed and inside the window. The lean is then solved again on top.
+- **His legs** are re-solved two-bone to his feet, with the knee in the danced knee's plane and the feet's rotations as danced.
+
+**The variants:**
+- **QH8d_R1:** `MODE=R1 TARGET=0.595`
+- **QH8d_R2:** `MODE=R2 TARGET=0.595 STEP=0.10 SWING_R=6`
+- **QH8d_R2h:** `MODE=R2 TARGET=0.54 STEP=0.10 SWING_R=6`. It is extra to the brief: the same step, with the lean taken on until P10, not just P0, is within about 60 cm.
+
+| | R1 | R2 | R2h |
+|---|---|---|---|
+| shoulder to P0, largest over 1257-1287 (danced 73.5) | 59.5 cm | 59.5 | 54.0 |
+| shoulder to P10, largest (danced 78.7) | 66.1 | 65.5 | 60.5 |
+| lean, largest; trunk tilt from vertical (danced 1.3) | 29.6°; 21.5° | 14.2°; 10.7° | 27.5°; 19.8° |
+| pelvis tilt (danced 9.7) / head tilt (danced 8.6) | 18.8 / 15.4 | 13.9 / 12.2 | 18.0 / 17.1 |
+| chest yaw against danced, at most | 15.6° | 6.9° | 14.1° |
+| pelvis carried toward her / lowered | 0 / 0 | 9.5 cm / 1.90 cm | 9.5 / 1.86 |
+| feet | as danced | L and R landings 10.0 cm toward her | as R2 |
+| frames changed (his) | 1249-1299 | 1249-1299 | 1249-1299 |
+
+**Per frame, every 4th** (full tables at every frame 1240-1310 in `out/reach4c_QH8d_R{1,2,2h}.txt`, 1200-1360 in the .json):
+
+| frame | shoulder to P0 / P10 (cm): danced | R1 | R2 | R2h | R1: lean, trunk tilt, pelvis tilt, chest yaw vs danced (deg) | R2: lean, trunk tilt, pelvis tilt (deg); pelvis shift (cm); feet off L / R (cm, P planted) | COM outside the support (cm): danced / R1 / R2 / R2h | head and chest clearance, capsules (cm): danced / R1 / R2 / R2h |
+|---|---|---|---|---|---|---|---|---|
+| 1248 | 75.7 / 80.3 | 75.7 / 80.3 | 75.7 / 80.3 | 75.7 / 80.3 | 0.0, 1.3, 9.7, +0.0 | 0.0, 1.3, 9.7; 0.0; 0.0 / 0.0P | +1.4 / +1.4 / +1.4 / +1.4 | 40.6 / 40.6 / 40.6 / 40.6 |
+| 1252 | 67.9 / 72.9 | 64.4 / 69.6 | 65.2 / 70.4 | 62.8 / 68.1 | 5.9, 4.9, 11.3, -2.6 | 3.4, 3.2, 10.6; 0.9; 4.1 / 0.0P | +1.0 / +0.4 / +0.6 / +0.1 | 34.8 / 32.3 / 32.4 / 30.4 |
+| 1256 | 62.1 / 67.6 | 54.5 / 60.5 | 55.1 / 61.4 | 50.1 / 56.9 | 13.8, 10.4, 13.6, -6.6 | 8.0, 6.4, 11.8; 4.1; 9.7 / 0.0P | +0.8 / -0.9 / -0.5 / -1.6 | 29.0 / 23.6 / 21.8 / 17.7 |
+| 1260 | 64.1 / 69.5 | 56.1 / 62.0 | 56.6 / 62.8 | 51.2 / 57.9 | 14.8, 11.3, 13.6, -7.1 | 8.3, 6.8, 11.7; 5.0; 10.0P / 0.0P | -5.6 / -2.6 / -2.8 / -0.7 | 29.4 / 23.8 / 21.3 / 17.3 |
+| 1264 | 67.0 / 72.3 | 58.1 / 64.0 | 59.3 / 65.4 | 53.7 / 60.2 | 16.7, 12.8, 13.9, -8.1 | 8.5, 7.1, 11.6; 5.0; 10.0P / 0.0 | +6.2 / +9.0 / +6.7 / +8.3 | 32.0 / 25.6 / 23.8 / 19.7 |
+| 1268 | 67.2 / 72.6 | 56.8 / 63.0 | 58.9 / 65.0 | 53.2 / 59.8 | 20.1, 15.2, 14.8, -10.0 | 8.9, 7.4, 11.7; 5.0; 10.0P / 0.0 | +7.1 / +10.4 / +7.3 / +9.4 | 32.1 / 23.9 / 23.7 / 19.2 |
+| 1272 | 68.6 / 74.0 | 56.4 / 62.9 | 58.6 / 64.7 | 52.9 / 59.7 | 24.5, 18.2, 16.2, -12.5 | 10.0, 8.1, 12.0; 5.9; 10.0P / 0.0 | +7.1 / +11.2 / +7.8 / +9.9 | 33.8 / 23.2 / 23.8 / 18.9 |
+| 1276 | 70.9 / 76.4 | 57.7 / 64.4 | 58.5 / 64.9 | 53.0 / 60.0 | 27.7, 20.4, 17.2, -14.5 | 11.4, 9.1, 12.3; 8.1; 10.0P / 7.5 | +6.7 / +11.2 / +8.4 / +10.5 | 35.9 / 24.0 / 23.0 / 18.2 |
+| 1280 | 72.9 / 78.2 | 59.0 / 65.6 | 58.3 / 64.7 | 52.9 / 60.0 | 29.5, 21.5, 18.0, -15.5 | 12.9, 10.0, 13.0; 9.5; 10.0P / 10.0P | -11.8 / -9.3 / -11.1 / -9.5 | 39.4 / 26.5 / 24.3 / 19.4 |
+| 1284 | 72.3 / 77.4 | 58.3 / 64.7 | 58.1 / 64.3 | 52.6 / 59.5 | 29.6, 21.3, 18.6, -15.5 | 13.6, 10.3, 13.5; 8.3; 7.1 / 10.0P | +1.5 / -1.1 / +0.3 / -1.0 | 40.8 / 27.6 / 26.5 / 21.5 |
+| 1288 | 75.1 / 79.6 | 61.2 / 67.0 | 62.2 / 67.6 | 56.7 / 62.8 | 29.2, 20.9, 18.7, -14.7 | 14.0, 10.6, 13.9; 6.1; 1.7 / 10.0P | +0.9 / -0.9 / -0.2 / -1.1 | 46.5 / 32.8 / 33.7 / 28.1 |
+| 1292 | 88.5 / 92.2 | 78.2 / 82.6 | 80.7 / 84.8 | 76.3 / 80.8 | 20.0, 14.4, 15.7, -9.3 | 9.6, 7.3, 12.5; 2.7; 0.0P / 9.5 | +8.4 / +10.5 / +10.3 / +11.3 | 61.8 / 51.2 / 54.0 / 49.4 |
+| 1296 | 100.5 / 103.0 | 97.0 / 99.5 | 98.4 / 101.0 | 96.9 / 99.4 | 6.4, 4.9, 10.8, -2.7 | 3.1, 2.6, 9.8; 0.4; 0.0P / 1.9 | +5.8 / +6.4 / +6.2 / +6.5 | 77.1 / 73.7 / 75.2 / 73.6 |
+| 1300 | 106.6 / 107.9 | 106.6 / 107.9 | 106.6 / 107.9 | 106.6 / 107.9 | 0.0, 0.4, 8.2, +0.0 | 0.0, 0.4, 8.2; 0.0; 0.0 / 0.0P | +5.7 / +5.7 / +5.7 / +5.7 | 85.3 / 85.3 / 85.3 / 85.3 |
+
+**Checks:**
+- **The target:** shoulder to P0 ≤ 59.5 cm at every frame of 1257-1287 in R1 and R2.
+  - P10 is not within 60 in R1 or R2: up to 66.1 and 65.5. I read "up to 10 cm above it" as the range the hold may lift the hands within; its nearest point is P0.
+  - **P10 within about 60 holds only with the step (R2h: 60.5).** R1 can't get there: with the lean at its 60° limit, P10 is still 64.4 and P0 56.1 (the lean lowers his shoulder).
+  - The point's height is the played one. His wrists move with his shoulders, so a point recomputed from R1's own keypoints reads 54.3-59.1 cm over 1257-1287. With the played wrists' height, the Blender keypoints (joints4b) match the table to 0.0000 cm.
+- **Unchanged:**
+  - her bases are bit-identical at every frame in all three;
+  - his bases are bit-identical outside 1249-1299;
+  - joints4b recomputed 51 dancer-frames (1249-1299) in each, with the unchanged frames' keypoints 0.00e+00 m from QH8d's;
+  - bake pieces c60a and c60d equal bkW_QH8d's (K 0.00e+00) in R1, R2 and R2h.
+- **His feet:**
+  - R1: as danced;
+  - R2 and R2h: the two landings offset 10.0 cm, no slide while planted (0.29 cm a frame at most, the same as danced), lifts and landings on the danced frames.
+- **His legs:** no leg over-stretched (ankle miss 0.000 cm).
+  - Knees over 1248-1300: flexion at most 53-57° (danced 56-57); the lean adds up to +5.9° (R1), +5.6° (R2) and +7.9° (R2h).
+  - Hips: flexion at most 47° (L) and 34° (R; 37 in R2h), danced 47 and 28; the lean adds up to +15.2° (R1, R hip at 1279: 24 against 9), +9.6° (R2) and +15.5° (R2h).
+  - All are well inside natural (knee 0-140°, hip flexion to about 120°).
+- **His legs to hers** (the least distance between the thigh and shank bones' axes, a new line in reach4c's report): 24.8 cm (R1), 19.3 (R2) and 19.0 (R2h), danced 25.5. The v2 step that brushed her knee read 15.8 and 15.4.
+- **Balance:** whole-body centre of mass from segment masses (de Leva) at the bones; support is the planted feet, heel to toe tip, 4.5 cm round.
+  - **Double support:** his COM stays inside the support at every frame, by at least 2.6 cm (R1), 2.8 (R2) and 0.7 (R2h); danced 5.6.
+  - **Single support:** the danced COM is already outside the stance foot, by up to 8.4 cm (he is walking). Taking the stance foot and the swing foot's next landing together, every variant's COM is inside except 1248-1249, the same edge (+0.0 to +0.4) as danced at 1248.
+  - **Against the stance foot alone,** the COM sits further out than danced by up to 4.6 cm (R1, 1277, just before his R lands), 3.5 (R2, 1258) and 5.6 (R2h, 1258). It is the lean carrying him into the next step.
+  - **If balance has to mean the COM no further out than danced** over the stance foot alone, the trade-off table below gives the most that holds: about +1.5 cm needs R1 at 68 cm, which is no reach.
+- **Clearance, his head and chest to her body and head:**
+  - capsules: least 22.9 cm (R1), 20.4 (R2) and 16.4 (R2h), danced 28.3, all at chest to torso near 1258;
+  - heads' centres: least 46.5 / 45.0 / 39.7 cm, danced 54.8.
+- **Skins (mesh4c on the bakes against bkW_QH8d, 1225-1320; out/mesh4c_QH8d_R{1,2,2h}.txt):**
+  - body to body (torso, head and legs): no frame over 2 mm deep and 2 mm deeper than danced in any of the three. The nearest they come is 5.3 mm apart (R2, 1261) and 5.2 (R2h, 1260); R1's least is as danced. Each dancer's own legs: no new frame.
+  - his head and chest skin to her body: least 17.9 cm (R1, 1257), 13.8 (R2, 1257) and 12.5 (R2h, 1258), danced 19.1. To her hair: 20.3, 18.7 and 14.0 cm, danced 24.8.
+  - the floor: his lowest foot vertex sits at most 1.33 mm (R1), 3.75 (R2) and 4.33 (R2h) lower than danced at a frame (lowest -20.3 / -22.9 / -23.5 mm, danced -19.2). Hers is unchanged.
+  - arms, as played: 33-34 frames in 1252-1298 in each variant are over 2 mm deep and 2 mm deeper than danced, up to the check's 3 cm limit. His played arm, carried in by his shoulders, runs into her arm and hand; the hold re-poses the arms.
+- **His forearms and hands (as played, kept in the world) to her head, capsules:** least 1.4 cm (R1, 1286), 1.5 (R2, 1258) and -4.2 (R2h, 1258: his forearm into her head), danced 10.2. The hold re-poses his arm.
+- **The hand reads (cmp4b, the hands as played):**
+  - c60a and c60d (outside the window) read exactly as bkW_QH8d's in all three.
+  - c60b (1241-1280): contact deepest 19.2 mm (R1), 17.7 (R2) and 15.2 (R2h), against danced 1.4. The sandwich fails at 4/28, 8/30 and 2/13 frames, against 0/40 danced.
+  - c60c: contact deepest 1.2 mm, against 1.1; the sandwich fails at 2/27, 3/29 and 2/27 frames, against 0/40.
+  - The played joined hands no longer meet as danced, because his hand moves with his shoulder. These are not reads of the hold, which re-poses both arms. contact.py lists only frames where the hands are near, so the frame counts differ.
+
+**The reach against balance and clearance** (R1 and R2 at gentler targets, as the final scripts; tests in archive/m3_dance_r42_stage4c/tests_arms_world):
+
+| variant, target (P0) | lean, trunk tilt (deg) | P0 / P10 largest over 1257-1287 (cm) | COM further outside the stance foot than danced, largest (cm) | COM in double support, largest (cm; danced -5.6) | head and chest clearance, capsules (cm; danced 28.3) | his forearm and hand (as played) to her head (cm; danced 10.2) |
+|---|---|---|---|---|---|---|
+| R1, 59.5 | 29.6, 21.5 | 59.5 / 66.1 | +4.6 | -2.6 | 22.9 | 1.4 |
+| R1, 62 | 22.8, 16.8 | 62.0 / 68.2 | +3.5 | -3.6 | 24.8 | 5.1 |
+| R1, 64 | 18.2, 13.6 | 64.0 / 70.0 | +2.8 | -4.4 | 26.2 | 7.3 |
+| R1, 66 | 13.9, 10.7 | 66.0 / 71.8 | +2.1 | -5.1 | 27.5 | 9.1 |
+| R1, 68 | 9.9, 7.9 | 68.0 / 73.6 | +1.5 | -5.6 | 28.3 | 10.2 |
+| R1, 54 | 60.0, 42.4 | 56.1 / 64.4 | +9.2 | -0.1 | 17.1 | -7.4 |
+| R2, 59.5 | 14.2, 10.7 | 59.5 / 65.5 | +3.5 | -2.8 | 20.4 | 1.5 |
+| R2, 62 | 9.2, 7.3 | 62.0 / 67.9 | +2.7 | -3.6 | 22.0 | 3.6 |
+| R2, 64 | 5.4, 4.7 | 64.0 / 69.8 | +2.8 | -4.3 | 23.3 | 5.2 |
+| R2h, 54 | 27.5, 19.8 | 54.0 / 60.5 | +5.6 | -0.7 | 16.4 | -4.2 |
+
+**Clips:** `clip4c.sh`, a copy of clip4b.sh into hold_stage4c: wide 3 m, 24 mm, half speed, 1225-1320. SKINPUSH=cfg/skinpush3y_follow3.json, OPAQUE_SKIN=lead2,follow3, SHADOW4A=samples=64,jitter=1.
+- `renders/m5/hold_stage4c/reach4c_wide/QH8d_R1_wide3m_60_halfspeed_1225_1320.mp4`, and the same for `QH8d_R2_...` and `QH8d_R2h_...`.
+- The danced reference is stage 4b's `renders/m5/hold_stage4b/retime4b_wide/QH8d_wide3m_60_halfspeed_1225_1320.mp4`: the same view, settings and range, not rendered again.
+- Sheet: `renders/m5/hold_stage4c/reach4c_wide/reach4c_wide_sheet_1252_1292.png`. Rows are QH8d, R1, R2 and R2h; columns 1252, 1260, 1268, 1276, 1284 and 1292.
+- **What the clips and sheet show:**
+  - R1 leans from the hips into her through 1260-1288 and is upright again by 1296.
+  - R2 is the same picture with about half the lean and his feet nearer her. R2h leans about as far as R1.
+  - In all three his raised hand, as played, now sits over her head rather than meeting her hand.
+  - At 1276-1286 his played forearm passes in front of her face: 1.4-1.5 cm clear by capsules in R1 and R2, and into her head in R2h.
+  - The light spots on his right shin and in her hair are in the danced clip too.
+
+**For the hold (body28 pointed at a variant):**
+- the capture is `rx/QH8d_R{1,2,2h}r/` (cap.pkl, joints.npz, switch_marks.json, table_hold.json, table_missing.json);
+- the bake is `bkW_QH8d_R{1,2,2h}/` (c60a-d, sw_/ct_/ct_arm_), made with fz2r as bkW_QH8d;
+- the body dump is `out/body3u_QH8d_R{1,2,2h}_lead2_follow3_60.npz`;
+- the configs are `cfg/QH8d_R{1,2,2h}.json`, copies of cfg/QH8d.json.
+
+The reads ran as `./read4b.sh QH8d_R1 QH8d_R2 QH8d_R2h > logs/read4c.log` (R1's read is the one kept; that log's R2 and R2h are v2's) and `./read4b.sh QH8d_R2 QH8d_R2h > logs/read4c_v3.log`. The clips ran as `./clips4c_run2.sh > logs/clip4c_run2.log` (R1's clip kept) and `./clips4c_run3.sh > logs/clip4c_run3.log` (R2, R2h): one clip4c.sh per variant once its body dump is written. Each read runs joints4b, body3u, spotf c60a-d and contact --arm-skin, one variant after another. Blenders went through launch4.lock and blgate.sh under ulimit -v 12 GB; checks ran on 4 workers.
+
+**Slips and dead ends (outputs in `archive/m3_dance_r42_stage4c/`; the first script kept as old_reach4c_v1.py):**
+1. **The first test's report crashed** on an empty max(): the slide check compared offsets, not positions. Its capture is archived as tests/test4c_R1ar_first_run_crashed_in_report.
+2. **My first knee measure was 180° minus the flexion.** The first two tests' knee lines are wrong; they are in tests/.
+3. **R2's first plant frames were hand-picked**, and his R landing was one frame off. The offset jumped 10 cm between two planted frames (a 10.0 cm slide in test4c_R2b). The plants now come from the data.
+4. **R2's first pelvis carry over-stretched his trailing leg** at 3 leg-frames (0.72 cm short). The pelvis now comes down where needed, at most 1.96 cm.
+   - Its smoothing first reached 1246, before the window. It is now kept inside the window.
+5. **v1, arms riding the chest:** his played forearm came down through her face. R1 was read in full (bake, contact, clip) and R2 in part before I stopped the chain by PID.
+   - Everything is archived as v1_arms_ride: captures, bakes, body dumps, logs and clips.
+   - Two of my background waiters for that chain were stopped by PID (exit 144).
+6. **The balance and P10 trade-off tests** first ran with the arms riding (tests/); they were rerun with the final arms (tests_arms_world/).
+7. **The final clips' launcher was started without its execute bit**, so nothing ran. The failure is kept in logs/clip4c_run.log, and the rerun is logged in logs/clip4c_run2.log. I stopped the waiter watching the failed log by PID.
+8. **A `sleep 60` was blocked** by the tool, as in stage 4a. Nothing ran.
+9. **v2, his right step's offset over the whole swing:** his right thigh brushed her right knee at 1275 (skins 6.0 / 9.2 mm). It was read in full (bakes, contact, mesh4c, clips) before I saw it.
+   - It is archived as v2_knee_brush: captures, bakes, body dumps, reach4c and mesh4c reports, logs and clips (a copy of logs/read4c.log with it).
+   - The leg tests are in tests_legs/: SWING_R 8 left 17.9 cm between the leg axes at 1275, and STEP_R 6 or 4 cm cleared but leaned 17.9° or 19.9°, against 14.2°.
+10. **Adding SWING_L/R, my edit put a comment in front of the steps' record on the same line.** The steps line of the first final R2/R2h reports came out empty; only the report was affected.
+   - The script now has REPORT_ONLY=1, which checks an existing capture is what the run makes, bit for bit, and writes only the report.
+   - The three reports were regenerated that way; all three captures matched. The earlier reports are in reports_before_fix/.
+   - The first REPORT_ONLY run tripped the script's own guard against an existing capture, so nothing was written; the guard now allows it in that mode only.
+
+**Files (scratch/m3_dance/r42; md5 first 8):**
+- Code: reach4c.py 04577715, mesh4c.py b7d14d89, clip4c.sh d4631d88, and the clips' launchers clips4c_run2.sh 21ca0757 and clips4c_run3.sh 55f171db. The first, clips4c_run.sh 161b2762, is in v1_arms_ride/.
+- Earlier reach4c versions: old_reach4c_v1.py 66049286 (arms riding), old_reach4c_v2.py 31e1841a (the R step over the whole swing), old_reach4c_v3.py c57b73e4 (the empty steps line).
+- Data:
+  - rx/QH8d_R{1,2,2h}r/
+  - bkW_QH8d_R{1,2,2h}/
+  - out/body3u_QH8d_R{1,2,2h}_lead2_follow3_60.npz
+  - out/reach4c_QH8d_R{1,2,2h}.{json,txt}
+  - out/mesh4c_QH8d_R{1,2,2h}.{json,txt}
+  - cfg/QH8d_R{1,2,2h}.json
+- Logs: logs/read4c.log, read4c_v3.log, clip4c_run.log (the failed start), clip4c_run2.log, clip4c_run3.log, joints4b_QH8d_R*, body3u_QH8d_R*, spot_W_QH8d_R*, bkW_QH8d_R*_c60*, clip4c_QH8d_R*.
+- Archive (archive/m3_dance_r42_stage4c/): v1_arms_ride/, v2_knee_brush/, reports_before_fix/, tests/ (37 items, the first scripts' tests), tests_arms_world/ and tests_legs/.
+- **Manifest:** `mf2.py`, rc 0, 80,032 files (`logs/mf2_4c.log`; 1,153 entries under `renders/m5/hold_stage4c/`, 1,645 under `archive/m3_dance_r42_stage4c/`). `assets/figures/figures.blend` is still a587ce45…
+- Disk: 32 GB free on / (97% used) after the stage.
+- Nothing committed.
+
+#### Lead agent's review
+
+- **Asked for** in human interventions 86 and decisions 214: his upper body reaching in over her spin through counts 4-5.5 on the danced bodies:
+  - R1, a lean with his feet as danced;
+  - R2, a smaller lean with a small step;
+  - the target: a point over her axis within about 60 cm of his left shoulder;
+  - her body unchanged.
+- **My re-check** (my own read of the captures' keypoints, kp66):
+  - Every figure but his is identical to QH8d's at every frame (max difference 0.00). His keypoints change only over 1249-1299.
+  - His feet: 0.0 cm off danced in R1, and up to 10.0 cm in R2 and R2h, as designed.
+  - The largest distance from his left shoulder to the point over her axis over 1257-1287, at the played height and 10 cm above it:
+    - R1 59.5 / 66.1 cm;
+    - R2 59.5 / 65.5 cm;
+    - R2h 54.0 / 60.5 cm;
+    - danced 73.5 / 78.7.
+  - These match the rig's tables.
+- **By eye** (`reach4c_wide_sheet_1252_1292.png`):
+  - R2 is the gentlest: a modest lean, with his steps landing a little closer.
+  - R1 and R2h hunch noticeably toward her at 1276-1284 (counts 4.9-5.3); his head comes over her shoulder line.
+  - All three read as a lead reaching in, not as a fall.
+  - His played arm crosses in front of her face at 1284 in R1 and R2h. The hold re-poses it.
+- **Accepted from the brief's deviations:**
+  - **His arms keep their played direction in the world.** Riding the chest put his forearm 1.9 cm into her head.
+  - **R2's right step offset comes in over the last 6 frames of the swing.** Spread over the whole swing, his thigh brushed her knee. It adds up to about 1.6 m/s sideways to his swing foot. Watch it in the clips.
+  - **The extra R2h**, for the hold's higher hands.
+- **For the human, if a variant is used:**
+  - R1's 30° lean;
+  - his centre of mass further out than danced over the stance foot (up to 4.6 cm in R1);
+  - R2's swing foot.
+- **Archive:** archive/m3_dance_r42_stage4c (1.5 GB).
+  - Its 111 hold-table JSON copies are byte-identical to rx/QH8dr's (one blob in git).
+  - Disk is at 97% (32 GB free). Large outputs from here are to be kept lean.
+- **Next:** the hold's round 35 screens R2, then R1, then R2h.

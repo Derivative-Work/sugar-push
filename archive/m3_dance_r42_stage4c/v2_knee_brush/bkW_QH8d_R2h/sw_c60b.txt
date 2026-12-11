@@ -1,0 +1,3 @@
+FAIL 1250.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.64, "mouth_minus_her_finger_mm": 23.5}
+FAIL 1251.00 lead2:Left/follow3:Right {"sandwiches": ["his Pinky1 and Pinky1 across her Pinky3 (825 point pairs)", "his Middle1 and Pinky1 across her Pinky3 (767 point pairs)", "his Pinky1 and Ring1 across her Pinky3 (230 point pairs)", "his Palm and Pinky1 across her Pinky3 (147 point pairs)"], "his_index_on_her_back_cm2": 0.38, "mouth_minus_her_finger_mm": 23.5}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bkW_QH8d_R2h/c60b 13 joined hand pairs and times, 2 failing
