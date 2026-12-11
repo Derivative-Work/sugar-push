@@ -41702,3 +41702,241 @@ At most one of this rig's Blenders ran at a time beside the set_library Blender,
 - **To the human:**
   1. Her arm through the spin's start and settle: his arm past natural where needed (soft and costed, injury hard for both), her hand sliding in his at those moments, or parking the main couple's tuck.
   2. The end: the cup facing in with her thumb up 50-90 degrees past the cup's other end, or the cup's other end with her thumb down.
+
+## 196. 2026-12-11 — M3/M5: the hold's round 33, with his arm allowed past natural through the spin and the end at a cup facing in with her thumb up: no route under the hold's speed limits on any of the four bodies; with them loosened (diagnostics) every route reaches the new end, which by eye is the first end to read as a cup, but her arm still crosses the injury line in the push's ease, at the spin's start, late in the spin and at its end, and the spin still reads as an overhead high five and palm on palm; the new end leaves her arm about 245 degrees of her turn; no D33 (built by a subagent, reviewed by the agent; human interventions 84; decisions 212; production log 195)
+
+### Round 33 (the hold agent, after human interventions 84 and production log 195; about 2.5 hours at up to 12 workers)
+
+**The coordinator's brief** (09:13): human interventions 84 / decisions 212 (0135228); round 32 is production log 195 (3899b04).
+- **His arm's natural lines are heavy costs through her turn** (1232 to about 1300), as her elevation's (nat30 "cost": wel (excess/10)^2 per line, injury hard). Report every frame he's past natural, with the line and the amount.
+- **The end's target at 1312-1320:** the cup's to_middle under 45, her thumb's up_dot over +0.5, both arms natural.
+  - The cup may sit past its other end, clockwise: lib28 B -230..-270, +130..+90 on the halo's scale.
+  - The settle may run on after her spin (about 1290-1312).
+- **Stays:** the halo (clockwise only for the settle), the floor, the hand rules at every frame and between frames, the forearms' winding.
+  - D29's caps: rotf 20, roth 15, vmax 0.06, prmax 15, prmaxf 21. Round 31's halo base: dth 20, na 3. Nothing outside the caps is a candidate.
+- **Bodies:** screen QH8d (today's), T1, T2 and T3. The pick: a route with the end; no injury in the fine; the least of his arm past natural, then her elevation. Prefer QH8d over T1, and T1 over T2/T3.
+- Then the full solve and the fine chain on the best, checking 1233-1234 (her arm at the A seat). D33 only if the fine passes; otherwise report what binds.
+- Up to 8 workers. An interim about 10:30; hand back about 12:30.
+
+**Set-up:**
+- **His-cost tables** (tab33h.sh: tab28 hisnat=cost herfrom=<the variant's elevation-soft table> → tab33<tag>h, 1232-1300): his arm only, recomputed; her arrays copied.
+  - Started at 09:17: D0 (herfrom tab30_e, as rounds 30-32 used for today's bodies; built before a later change to her comfort cost, so about 1-2% of her cost/swivel entries differ from the current code) and T1 (tab32T1_e), at 4 workers each.
+- **A correction to round 32's end screen.** end32 counted states without filtering seats by the hand rules, and across every ease step. **For the full cup (k6), which the solve ends in, only B -270 k6 (+90) meets all three at every end frame,** with 8 / 6 / 5 / 2 / 2 states at 1312-1320.
+  - B -260 k6 (+100) meets them only at 1312 and 1316 (1 each), and B -230 k6 (+130) only at 1314.
+  - **lib28's ease into the -270 cup fails the hand rules at k1-k4** (sandwiches at k1, k3 and k4; 3.4 mm deep at k2). So with na 3 the -270 cup can't be reached along its own ease: from the flat seat at +90 the first three steps all fail.
+  - -260's ease fails only at k1 (4.9 mm), and -230's at k1-k2.
+- **lib33.json** (lib31.py with new options; the defaults reproduce lib31d1ps exactly, entries compared with peak=300 shaped=flat29s.json,flat29t.json new=flat31.json; the test copy is in superseded/round33_tests): `lib31.py out=lib33.json peak=300 shaped=flat29s.json,flat29t.json new=flat31.json settle=90 backshaped=1 cups=-230,-260,-270 drift=-260,-270`.
+  - 175 entries; 128 F seats, 98 passing.
+  - **The way back** runs clockwise from +295 to +90 (labels -305..-510), 50 seats with 35 passing. The flat seats fail at +185, +175..+145 (except +140), +135 and **+125..+105**; the shaped seats (backshaped=1) cover +150..+175 on the way back too.
+    - +130 to +100 is one 30-degree step, within dth 20 (40 a coarse step). The forward way has the same gap.
+  - **The cups:** the cup at its other end at +180 (forward -180 and back -420, kept), and lib28's eases at +130 (-470), +100 (-500) and +90 (-510), with lib28's hand-rule passes.
+  - **The drift ease** (label -503, from_th -500): it starts from the flat seat at +100 on -260's k2..k5 and finishes in -270's k5 and k6. It is the only way into the -270 cup at na 3, since -270's own k1-k4 fail the hand rules. Its pivot goes 100 to 90, clockwise, as the settle allows.
+- **dp28.py** (defaults unchanged: dp32T1g5a reproduced exactly; check in round33_tests):
+  - a B chain's start seat from from_th;
+  - **endwin=1312 endtm=45 endup=0.5**: from 1312 only the full cup, with the cup's to_middle under 45 and her thumb's up_dot over 0.5, hard per state (the anchor's offset sets the direction to the middle).
+- **ref28.py:** natfrom= (both arms natural strict from that frame); endwin/endtm/endup (from endwin, only the route's end, facing in with her thumb up, hard).
+- **elb28.py:** natfrom=.
+- **over33.py:** the tabover tab33<tag>o = the his-cost tables at 1232-1300 + round 32's natural end table (tab32end, strict both) at 1312-1320. Each end frame is rewritten with the variant's bodies record after a bit-identity check (tab33end_<tag>). 1302-1310 come from the base table: tab28d for D0, tab32<tag>d for the variants.
+- **dp33.sh** (`<V> <tag> <out> [extras]`): lib33, the base, tabover tab33<tag>o, dth 20, na 3, D29's caps (dp28's defaults: rotf 20, roth 15; dp32.sh's vmax 0.06, prmax 15, prmaxf 21), axhard 60 over her spin, the floor, and the end window.
+- **chain33.sh:** chain32.sh with lib33, hopcache33.json (the cache is keyed by library indices), ref28 `hisnat=cost natfrom=1312 endwin=1312`, and elb28 `hisnat=cost natfrom=1312`.
+- **path33.py:** a coarse route's arms read again at its own states, as the table reads them. It gives his lines past natural, her elevation past 144, and the end's to_middle and up_dot. Checked on round 32's set A route: his arm natural except 3.8 of wrist flexion at 1244 (the cost mode's swivel choice); her elevation past at 20 frames, worst 14.7; the end with her thumb at -0.96.
+
+#### Round 33: the screens
+
+- **His-cost tables** (`tab33h.sh <V> <tag> <her table> 4`: tab28 `hisnat=cost herfrom=<her table>`, 1232-1300 every 2, her arrays copied from the variant's elevation-soft table): tab33D0h (her table tab30_e, today's bodies; 28:40 at 4 workers), tab33T1h (tab32T1_e), tab33T2h (tab32T2_e), tab33T3h (tab32T3_e).
+- **Today's bodies (D0, QH8d), dp33D0a under D29's caps: blocked at 1254.**
+  - The pivot gets going at 1244-1248 (forward seats to +95), but at 1250 only +55..+70 survive, at 1252 +55..+65, and at 1254 nothing.
+  - One family at a time, to 1270 (dp33D0x_*): the turn caps alone (rotf 40, roth 30) open it; the anchor alone (vmax 0.12) opens it; the forearms alone (prmax 60, prmaxf 60) open it. The floor off or the palm-down off does not. So at 1252-1254 the hands' turn, the anchor's speed and the forearms bind together: each, loosened alone, lets the pivot through.
+- **T1, dp33T1a under D29's caps: blocked at 1276.** His cost carries the forward seats to +70 at 1246-1248 (round 32's strict table reached only -20 and -30), but they all die at 1250 and the pivot never rises again: only the push's cup (A) and seats up to +40 live through 1250-1274, and at 1276, near the end of her spin, those go too.
+- **T2, dp33T2a: blocked at 1258.** The pivot reaches +30 at 1248 and dies at 1250; the push's cup holds to 1256.
+- **T3, dp33T3a: blocked at 1250.** The pivot never starts: only -45 F at 1242.
+- **T1, one family at a time, run to 1290 (dp33T1x_*):** the anchor alone (vmax 0.12), the forearms alone (60/60) or the floor off alone each gets through her spin. The turn caps alone (40/30) or the palm-down off alone stays blocked at 1276. (The diagnostic's line says "passes to 1270"; the runs went to f1=1290.) In the anchor's run the push's cup holds to 1274 and the pivot starts only at 1276: a late pivot, not the halo.
+- **So no body has a route under D29's caps, and nothing is a candidate.** Today's bodies get the pivot furthest (+55..+70 at 1250-1252).
+- **The end, reachable once the caps are loosened** (diagnostic, dp33D0y_all: rotf 40, roth 30, vmax 0.12, prmax 60, prmaxf 60): at 1312 only the full cups at +90 and +100 are live; at 1314-1320 only +90 (the -270 cup or the drift's end). This agrees with the end screen (below).
+- **The anchor alone (dp33D0y_anchor, vmax 0.12): blocked at 1294.** Through her spin to the peak (+300 at 1270-1288), the settle back to +220..+280 at 1290-1292, and nothing at 1294.
+- **Interim sent to the coordinator at 10:27.**
+
+#### Round 33: the loosenings (diagnostics, not candidates)
+
+Coarse runs to the end with the end window. dp33<body>y_<name>; everything else as D29's caps. The floor is never loosened (HI 82). The coarse holds the anchor at 1.5 x vmax, so 0.09 a frame at D29's 0.06. The peaks are the coarse's per-frame rates (rates32.py). Played peaks (the coordinator): the hands' world turn hers 15.9, his 4.0; the joined hands 0.041 m a frame; the forearms hers 21.0, his 14.7.
+
+| run | loosened | result | worst over D29 (coarse) |
+| --- | --- | --- | --- |
+| D0y_anchor | vmax 0.12 | blocked at 1294 (the settle) | |
+| D0y_turn | rotf 40, roth 30 | blocked at 1294 | |
+| D0y_fore | prmax 60, prmaxf 60 | blocked at 1278 | |
+| D0y_turnanchor | turn 40/30, vmax 0.12 | reaches the end | turn hers 36.7, his 30.0; anchor 0.154 |
+| D0y_anchorfore | vmax 0.12, forearms 60/60 | reaches the end | anchor 0.144; forearms hers 53.2, his 24.2 |
+| D0y_turnfore | turn 40/30, forearms 60/60 | reaches the end | turn 38.2/29.6; forearms 52.1/27.4 |
+| D0y_all | all three | reaches the end | turn 38.2/29.6; anchor 0.138; forearms 38.1/27.4 |
+| D0y_t25f30 | turn 25/20, forearms 25/30 | blocked at 1294 | |
+| D0y_a08f30 | vmax 0.08, forearms 25/30 | blocked at 1278 | |
+| D0y_f15_60 | her forearm 60 | blocked at 1278 | |
+| **D0y_t25f15_60** | turn 25/20, her forearm 60 | **reaches the end** | turn hers 24.0, his 20.0; her forearm 47.1 (his 14.8 and the anchor 0.089 within D29) |
+| D0y_a08f15_60 | vmax 0.08, her forearm 60 | reaches the end | anchor 0.115; her forearm 52.7 (turn within D29) |
+| T1y_anchor | vmax 0.12 | blocked at 1312 (the end window) | |
+| T1y_fore | forearms 60/60 | reaches the end | forearms 60.0/24.3 (turn within D29) |
+| T1y_anchorfore | vmax 0.12, forearms 60/60 | reaches the end | anchor 0.149; forearms 60.0/24.2 |
+| T1y_f15_40, f20_30, f20_40, f25_30 | | blocked at 1276 | |
+| T1y_f25_45 | | blocked at 1278 | |
+| T1y_f15_50 | her forearm 50 | blocked at 1276 | |
+| **T1y_f15_55** | her forearm 55 | **reaches the end** | her forearm 51.7 at 1244-1246, 47.8 at 1276-1278, 38.9 at 1286-1288; everything else within D29 |
+| T1y_f15_60 | her forearm 60 | reaches the end | the same route but for +30/+55/+90 at 1244-1248 (55: +35/+65/+100) |
+
+- Every route that reaches the end ends the same way: the drift ease into -270's full cup (+90), her thumb's up_dot 0.78.
+- **The smallest loosening is on T1: her forearm's cap 21 -> 55 alone (50 is blocked at 1276).** Everything else stays within D29. Today's bodies need two families: the turn caps 25/20 with her forearm 60 is the closest to the played peaks.
+
+#### Round 33: the diagnostic fines (caps loosened; not candidates, no D33)
+
+`chain33.sh <V> <tag> <dp>`: hop29 (new caches for lib33: hopcache33.json, hopcache33_D0.json), then ref28 with D29's fine settings (as round 32's diagnostic: vmax 0.045, prmax 15, prmaxf 21 as costs) plus `hisnat=cost natfrom=1312 endwin=1312`, elb28, fin28, base30, still28 keys, guard28. Then `post33.sh <V> <tag>`: notes28, rates33.py (the rules, rates and end read; writes rates33_<tag>.json), still28 end, and base30's summary.
+
+### h33T1f60 (T1, coarse dp33T1y_f15_60: her forearm's coarse cap 60, everything else D29)
+- **Hop:** 810 steps, 201 bad; 36:16 at 4 workers alongside today's (37:30); ref28 8:03. **Elbows:** blocked on both arms at every rate (soft runs: his cost 5056, hers 775982, which is her injury).
+- **The end, met:** to_middle 41.6 / 36.4 / 36.5 / 33.1 / 30.6 / 26.2 / 25.4 / 24.5 / 26.6 at 1312-1320; her thumb's up_dot 0.655 / 0.702 / 0.712 / 0.742 / 0.776 / 0.818 / 0.834 / 0.841 / 0.839; both arms natural at every end frame. It is the drift ease into -270's full cup (θ +90). (still28 labels it "cup at its other end (pivot +503)"; +503 is the drift's label.)
+- **Injury, on her arm only, at 9 frames:**
+  - 1233: internal rotation 90 past 70; high elevation 152 with internal rotation 90. **1234 clears.**
+  - 1246-1248: external rotation 133 / 108 / 94 past 90.
+  - 1277-1278: external rotation 99 / 118.
+  - 1284-1286: high elevation 157-168 with internal rotation 65-107; radial deviation 24 at 1286.
+- **His arm:** never injured; past natural at 19 frames:
+  - wrist flexion at 1242-1249 and 1276-1277 (worst 28.3 at 1244);
+  - elevation at 1243-1250 (worst 18.1 at 1247);
+  - supination at 1277-1280 (worst 13.1 at 1279);
+  - pronation at 1304-1308 (worst 4.0 at 1305).
+  (base30 1232-1300: 14 of 69 frames.)
+- **Her arm:** elevation past 144 at 44 frames, worst 24.0. Her other lines past natural at 1233, 1246-1249, 1276-1278, 1284-1286, 1288, 1292 and 1304-1309.
+- **Rates after the fine, per frame** (played / D29's cap):
+  - her hand's world turn: peak 26.1 at 1252 (15.9 / 20); over the cap at 1238, 1252, 1294;
+  - his: 28.2 at 1238 (4.0 / 15); over the cap at 1238, 1240, 1252, 1294, and over the played peak almost throughout;
+  - the joined hands: 0.044 m a frame = 1.32 m/s at 1279 in the world, and the same off the danced path (0.041 / 0.06);
+  - her forearm: 37.5 at 1234 (21 / 21); over at 1234, 1246, 1279, 1285;
+  - his forearm: 14.7 at 1238 (14.7 / 15).
+- **Hand rules:** at every frame none sandwiched, his index never over, touching, nothing deeper than 3 mm. Between frames (guard28) 30 mid-steps are flagged:
+  - sandwiched at 1234, 1237, 1246, 1256, 1291, 1304;
+  - his index over at 1237, 1256, 1259, 1291;
+  - the rest are side turns over 120.
+  - (D29: 22 flagged; round 32's h32T1g5a: 29.)
+- **Turn split (notes28):** her chest -388.1; her hand -135.9; her arm's share -252.1; the pivot's share in the world -140.8; his hand +4.9. The pivot goes -45.7 -> +88.9 (134.6 about pn).
+
+### h33T1f55 (T1, coarse dp33T1y_f15_55: her forearm's coarse cap 55, the smallest that reaches the end)
+- **Hop and route:** the same as f60's (the route's library entries are the same; the hop was read from the cache in 0.6 s). ref28 8:32. **Elbows:** at rate 1 one arm still blocked (soft run).
+- **The end, met:** to_middle 42.6 -> 30.7 and up_dot 0.626 -> 0.808 over 1312-1320; both arms natural at every end frame.
+- **Injury, on her arm only, at 9 frames:**
+  - 1233: internal rotation 76 past 70; high elevation 151 with internal rotation 76. **1234 clears.**
+  - 1246-1247: external rotation 120 / 98.
+  - 1277-1279: external rotation 92 / 112; radial deviation 21; high elevation 154 with internal rotation 56.
+  - 1286-1287: high elevation 156-164 with internal rotation 58-100.
+  - 1292: ulnar deviation 33 past 30.
+- **His arm:** never injured; past natural at 17 frames:
+  - elevation at 1242-1250 (worst 18.7 at 1247);
+  - wrist flexion at 1242-1248 and 1276-1278 (worst 27.7 at 1245);
+  - supination at 1276-1280 (5.1);
+  - ulnar deviation at 1279-1280 (2.4);
+  - pronation at 1304-1306 (3.7).
+- **Her arm:** elevation past at 47 frames, worst 19.8.
+- **Rates** (played / cap):
+  - her hand's turn 20.1 at 1251 (15.9 / 20);
+  - his 21.1 at 1294 (4.0 / 15; over the cap at 1237, 1245, 1294);
+  - the joined hands 0.045 m a frame = 1.35 m/s at 1258 in the world, 0.040 = 1.20 m/s off the path;
+  - her forearm 53.1 at 1234 (21; over at 1234, 1246, 1278-1279, 1287-1288);
+  - his 12.9.
+- **Hand rules:** at every frame none sandwiched, his index never over, touching. Between frames 31 flagged: sandwiched at 1234, 1236, 1244, 1245, 1255, 1291, 1304; index over at 1236, 1255, 1291.
+- **Turn split:** her hand -142.8; her arm's share -245.3; the pivot's share -155.1; his hand +12.3.
+
+### h33D0t25f60 (today's bodies, coarse dp33D0y_t25f15_60: the turn caps 25/20 and her forearm 60)
+- **Hop:** 818 steps, 197 bad; 37:30 (hopcache33_D0.json). ref28 8:47; fin28 5:47; guard28 3:47. **Elbows:** at rate 1 one arm still blocked.
+- **The end, met:** to_middle 26.6-31.7 and up_dot 0.747-0.834 over 1312-1320; both arms natural at every end frame.
+- **Injury, on her arm only, at 11 frames:**
+  - **1233 clears**; 1234: internal rotation 89; high elevation 152 with internal rotation 89.
+  - 1247: radial deviation 42 past 20.
+  - 1248-1250: external rotation 128 / 109 / 97.
+  - 1279: radial deviation 24.
+  - 1281: external rotation 119.
+  - 1284-1287: high elevation 156-165 with internal rotation 51-100.
+- **His arm:** never injured; past natural at 17 frames:
+  - wrist flexion at 1246-1252 and 1276-1279 (worst 26.5 at 1278);
+  - elevation at 1248-1252 (12.1 at 1250);
+  - supination at 1277 and 1279 (3.3);
+  - external rotation at 1303-1304 (7.5);
+  - pronation at 1303-1308 (7.9 at 1305).
+- **Her arm:** elevation past at 38 frames, worst 20.9.
+- **Rates** (played / cap):
+  - her hand's turn 24.9 at 1247 (over the cap at 1247, 1248, 1258, 1293);
+  - his 23.1 at 1248 (over at 1238, 1247, 1248, 1250, 1255);
+  - **the joined hands 0.075 m a frame = 2.25 m/s at 1255 in the world** (over D29's 0.06 at 1255, 1257, 1259), 0.046 = 1.38 m/s off the path;
+  - her forearm 49.6 at 1282 (over at 1235, 1248, 1281-1282, 1285-1286);
+  - his 14.8.
+- **Hand rules:** at every frame none sandwiched, his index never over, touching, nothing deeper than 3 mm. Between frames 28 flagged: sandwiched at 1235, 1237, 1249, 1257, 1292, 1304; index over at 1237, 1257, 1260, 1274, 1292.
+- **Turn split:** her hand -144.7; her arm's share -243.3; the pivot's share -142.5; his hand -2.2.
+
+### By eye (key sheets keys28_<tag>_1/_2, end28_<tag>; T1 and today's look alike count by count)
+- **2.75:** the cup at the push (his fingers over hers, at her face).
+- **3.00:** the cup easing out: his fingers open, hers into his palm.
+- **3.25:** fingers to fingers, his hand flat over her fingers at her head.
+- **3.50:** fingers to fingers (today's); on T1 his hand already stands up, palm to her.
+- **3.75-4.25:** **his palm up and open with her hand pressed flat on it, fingers spread, overhead. From her back and from his side this reads as an overhead high five / palm on palm**, which HI 80 rejected.
+- **4.50:** palm on palm, fingers crossing.
+- **4.75-5.25:** fingers to fingers, his hand flat and palm down over her fingers, overhead and then at her head.
+- **5.50:** palm on palm (her palm up under his).
+- **5.75-6.50** (θ +180 to +100 on the way back): **from his side his palm stands upright with the fingers up and her hand behind it, at her head and then her chest: it reads as a high five.** From her back his fingers hook over her upturned hand.
+- **6.75-7.15:** the cup (the drift into -270's cup): his fingers curled over her fingers, her hand under, her thumb up, facing in.
+- At 1320 (end28): no injury and nothing past natural on either arm; the cup's opening 26.6 deg from the partners' middle; her thumb 57 deg above level.
+
+### What binds
+- **No body has a route under D29's caps, even with his natural lines soft.** Today's bodies stop at 1254; T1, T2 and T3 at 1250, where the pivot dies.
+- **Loosened, every route reaches the new end, but her arm is injured in every fine,** in the same four places on both bodies:
+  1. the push's cup easing out (1233 on T1, 1234 on today's): internal rotation with high elevation;
+  2. the pivot's start (1246-1250): external rotation past 90;
+  3. the late spin (1277-1281): external rotation and radial deviation;
+  4. the spin's end (1284-1287): high elevation with internal rotation.
+- **His arm is never injured;** it goes past natural at 17-19 frames (wrist flexion to 26-28, elevation to 12-19).
+- **The end costs her arm about 70 degrees more of her turn.** Her chest turns -388. With the end at +90, the pivot's net share in the world is about -140 to -155, her hand turns -136 to -145, and her arm takes -243 to -252. Round 32's end at +180 left her arm -174 to -177, and D29 -168.5. In D29 his hand took -119 of the turn; here his hand's net turn is about zero (-2 to +12). So his hand turning with her is the lever that would take that share off her arm.
+- **Workers:** 11:19-11:27 the T1 f55 chain started early (its wait matched the elbow pass's "blocked" line), so three chains ran at once (12 workers) for about 8 minutes.
+- **Where the end's cup sits:** at 1320 all three fines open the cup 19-20 degrees anticlockwise (from above) of the direction toward the partners' middle, and about 18 below level (to_middle 27-30). The end window would allow about 40 degrees clockwise of the middle. A cup there would have her hand turning about 60 degrees more with her body and take that much off her arm's share (about -190, near D29's). This is not tested: it needs his hand's net turn to follow (about -60 more), with his arm natural at the end.
+
+#### Lead agent's review
+
+- **Asked for** after human interventions 84 and decisions 212:
+  - his natural lines soft through the turn, injury hard for both arms;
+  - the end at a cup facing in with her thumb up, past the cup's other end;
+  - D29's caps;
+  - screens of T1, QH8d, T2 and T3, then a fine on the best, and D33 if it passed.
+  - After the interim (about 10:40) I added:
+    - T1 beside QH8d;
+    - loosenings ranked by what shows on screen;
+    - per-frame peaks against the played peaks;
+    - by-eye notes per quarter count.
+- **My re-checks** (fin28 rows and notes28, my own read):
+
+  | | h33T1f55 | h33T1f60 | h33D0t25f60 |
+  |---|---|---|---|
+  | her injury frames | 1233, 1246-1247, 1277-1279, 1286-1287, 1292 | 1233, 1246-1248, 1277-1278, 1284-1286 | 1234, 1247-1250, 1279, 1281, 1284-1287 |
+  | his injury frames | none | none | none |
+  | his frames past natural | 17 | 19 | 17 |
+  | end at 1320: cup to_middle, her thumb up_dot | 30.7, 0.808 | 26.6, 0.839 | 29.7, 0.834 |
+  | her arm / pivot (world) / his hand, of her chest's -388.1 | -245.3 / -155.1 / +12.3 | -252.1 / -140.8 / +4.9 | -243.3 / -142.5 / -2.2 |
+
+  The agent's report agrees. Its list for f55 leaves out 1292, though its count of 9 includes it.
+- **By eye** (`keys28_h33D0t25f60_1.png`, `_2.png`):
+  - **The end (6.75-7.15) is the first in these rounds that reads as a cup.** From her back his fingers curl over her upturned, cupped hand. From his side his hand stands with her fingers around its edge.
+  - **Through the spin the look human interventions 80 rejected is still there:**
+    - an overhead high five at 3.75-4.25;
+    - palm on palm, crossing, at 4.50-5.00;
+    - his hand flat over hers at 5.25-5.75;
+    - his open palm upright, a wave, from his side at 6.00-6.50.
+  - Not shown to the human: these are diagnostics with injury frames.
+- **The correction to round 32's end screen is accepted** (only -270's full cup, reached by the drift ease, meets the end at every frame). It corrects three earlier statements:
+  - production log 195's review, which said -230 meets it in 8-12 seats;
+  - decisions 212's "lib28 B -230 to -270";
+  - the wording of my question in human interventions 84 ("cups 50-90° further round meet HI 78 at every end frame").
+  - The human's choice stands. The end is now the cup 90 degrees past the other end.
+- **What round 33 shows (my reading; the geometry is mine and not yet tested):**
+  - The new end costs her arm about 70 degrees more of her turn. Her chest turns -388.
+    - With his cup facing in and her thumb up, both hands' orientations at the end are nearly fixed, and so are their net turns in the world, to within the end window.
+    - So her arm's share comes out near -245, or near +112 if her hand turns a full extra turn in his.
+    - Her arm held -168 in D29, the only hold with no injury.
+  - His hand turning about 60 more with her (the agent's untested lever) would bring her arm to about -190. But round 32 had her arm at -174 in all and still crossed injury at the spin's start and in the settle. The total is not the only cause: her hand's turn in his runs out of time with her body there.
+  - Rounds 28-33 have each moved where her arm fails, and none has passed under the human's rules.
+- **Workers:** three chains ran at once (12 workers) for 8 minutes at 11:19-11:27, over my budget of 8. The machine had no other project's job then. Noted for the next brief.
+- **No agent finding rejected.**
+- **To the human:** whether to park the tucks with D29 as the placeholder at beat 60 and go on with M5, or make one more time-boxed try with a different hold model.

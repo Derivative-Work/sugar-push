@@ -1,0 +1,163 @@
+frames from tab32T1_e [1232, 1234, 1236, 1238, 1240, 1242, 1244, 1246, 1248, 1250, 1252, 1254, 1256, 1258, 1260, 1262, 1264, 1266, 1268, 1270, 1272, 1274, 1276, 1278, 1280, 1282, 1284, 1286, 1288, 1290, 1292, 1294, 1296, 1298, 1300]
+library 125 entries, 19 not passing: [('A', 1, np.float64(45.5488674754033)), ('A', 3, np.float64(45.32932048524198)), ('F', 0, np.float64(-105.0)), ('F', 0, np.float64(-110.0)), ('F', 0, np.float64(-115.0)), ('F', 0, np.float64(-120.0)), ('F', 0, np.float64(-125.0)), ('F', 0, np.float64(-135.0)), ('F', 0, np.float64(-145.0)), ('F', 0, np.float64(-150.0)), ('F', 0, np.float64(-155.0)), ('F', 0, np.float64(-160.0)), ('F', 0, np.float64(-165.0)), ('F', 0, np.float64(-170.0)), ('F', 0, np.float64(-175.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-210.0)), ('F', 0, np.float64(-390.0)), ('F', 0, np.float64(-415.0))]
+frames 45 every 2 lattice 4000 neighbours <= 150 2
+start: lattice orientation 8.1 deg from start28's; her margin there -107.6, his 1.9
+start free: {'n': 45, 'best_cost': 724.6669563355056, 'her_humerus': 59.0722476922866, 'her_forearm': 82.85711360481154, 'his_humerus': 42.31981820340173, 'his_forearm': 27.815165644924523, 'his_hand': 37.94613060533546}
+1234 live seats (th_true:phase, back marked b): -46A -45A
+1234 states 112 phases {'A': 112, 'F': 0, 'B': 0} 182
+1236 live seats (th_true:phase, back marked b): -46A -45A
+1236 states 241 phases {'A': 241, 'F': 0, 'B': 0} 182
+1238 live seats (th_true:phase, back marked b): -46A -45A
+1238 states 290 phases {'A': 290, 'F': 0, 'B': 0} 182
+1240 live seats (th_true:phase, back marked b): -46A -45F -45A
+1240 states 302 phases {'A': 286, 'F': 16, 'B': 0} 182
+1242 live seats (th_true:phase, back marked b): -46A -45A -45F -40F -35F -30F -25F -20F -15F -10F -5F
+1242 states 651 phases {'A': 384, 'F': 267, 'B': 0} 182
+1244 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F -25F -20F -15F -10F -5F 0F 5F 10F 15F 20F 25F 30F 35F
+1244 states 468 phases {'A': 306, 'F': 162, 'B': 0} 182
+1246 live seats (th_true:phase, back marked b): -46A -45A -45F -40F -35F -30F -25F -20F -10F -5F 0F 5F 10F 50F 65F
+1246 states 61 phases {'A': 34, 'F': 27, 'B': 0} 182
+1248 live seats (th_true:phase, back marked b): -46A -45A -45F -40F -35F -30F 25F 30F 85F 90F 100F
+1248 states 38 phases {'A': 29, 'F': 9, 'B': 0} 182
+1250 live seats (th_true:phase, back marked b): -46A -45A 85F 90F 100F 130F 140F
+1250 states 25 phases {'A': 19, 'F': 6, 'B': 0} 182
+1252 live seats (th_true:phase, back marked b): -46A -45A 130F 140F 150F 160F 170F 175F
+1252 states 147 phases {'A': 95, 'F': 52, 'B': 0} 182
+1254 live seats (th_true:phase, back marked b): -46A -45A 150F 160F 170F 175F 180F 190F 195F 200F 205F 215F
+1254 states 184 phases {'A': 85, 'F': 99, 'B': 0} 182
+1256 live seats (th_true:phase, back marked b): -46A -45A -45F 150F 160F 170F 175F 180B 180F 190F 195F 200F 205F 215F 220F 225F 230F 235F 240F 245F
+1256 states 187 phases {'A': 113, 'F': 68, 'B': 6} 182
+1258 live seats (th_true:phase, back marked b): -46A -45A -45F 180B 200F 205F 215F 220F 225F 230F 235F 240F 245F 250F 255F 260F 265F 270F
+1258 states 152 phases {'A': 69, 'F': 80, 'B': 3} 182
+1260 live seats (th_true:phase, back marked b): -46A -45A -45F -40F -35F 205F 215F 220F 225F 230F 235F 240F 245F 250F 255F 260F 265F 270F 275F 280F 285F 290F
+1260 states 211 phases {'A': 69, 'F': 142, 'B': 0} 182
+1262 live seats (th_true:phase, back marked b): -46A -45A -45F -40F 235F 245F 250F 255F 260F 265F 270F 275F 280F 285F 290F 295F 300F 270Fb 275Fb 280Fb 285Fb 290Fb 295Fb
+1262 states 231 phases {'A': 35, 'F': 196, 'B': 0} 182
+1264 live seats (th_true:phase, back marked b): -46A -45A -45F -40F -35F 245F 250F 255F 260F 265F 270F 275F 280F 285F 290F 295F 300F 245Fb 250Fb 255Fb 260Fb 265Fb 270Fb 275Fb 280Fb 285Fb 290Fb 295Fb
+1264 states 197 phases {'A': 32, 'F': 165, 'B': 0} 182
+1266 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F 245F 250F 255F 260F 265F 270F 275F 280F 285F 290F 295F 300F 230Fb 235Fb 240Fb 245Fb 250Fb 255Fb 260Fb 265Fb 270Fb 275Fb 280Fb 285Fb 290Fb 295Fb
+1266 states 247 phases {'A': 44, 'F': 203, 'B': 0} 182
+1268 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F -25F -20F -15F 245F 250F 255F 260F 265F 270F 275F 280F 285F 290F 295F 300F 230Fb 235Fb 240Fb 245Fb 250Fb 255Fb 260Fb 265Fb 270Fb 275Fb 280Fb 285Fb 290Fb 295Fb
+1268 states 307 phases {'A': 48, 'F': 259, 'B': 0} 182
+1270 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F -25F -20F -15F -10F 250F 255F 260F 265F 270F 275F 280F 285F 290F 295F 300F 245Fb 250Fb 255Fb 260Fb 265Fb 270Fb 275Fb 280Fb 285Fb 290Fb 295Fb
+1270 states 172 phases {'A': 43, 'F': 129, 'B': 0} 182
+1272 live seats (th_true:phase, back marked b): -46A -45F -45A -40F -35F -30F -25F -20F -15F -10F -5F 0F 5F 10F 15F 20F 25F 270F 275F 280F 285F 290F 295F 300F 270Fb 275Fb 280Fb 285Fb 290Fb 295Fb
+1272 states 87 phases {'A': 24, 'F': 63, 'B': 0} 182
+1274 live seats (th_true:phase, back marked b): -45A 295F 300F 275Fb 295Fb
+1274 states 5 phases {'A': 1, 'F': 4, 'B': 0} 182
+1276 live seats (th_true:phase, back marked b): 235Fb 240Fb 245Fb 250Fb 255Fb 260Fb 265Fb 270Fb
+1276 states 32 phases {'A': 0, 'F': 32, 'B': 0} 182
+1278 live seats (th_true:phase, back marked b): 195Fb 200Fb 205Fb 215Fb 220Fb 225Fb 230Fb 235Fb 240Fb 245Fb 250Fb 255Fb 260Fb 265Fb 270Fb
+1278 states 251 phases {'A': 0, 'F': 251, 'B': 0} 182
+1280 live seats (th_true:phase, back marked b): 190Fb 195Fb 200Fb 205Fb 215Fb 220Fb 225Fb 230Fb 235Fb 240Fb 245Fb 250Fb 255Fb 260Fb
+1280 states 63 phases {'A': 0, 'F': 63, 'B': 0} 183
+1282 live seats (th_true:phase, back marked b): 180Fb 190Fb 195Fb 200Fb
+1282 states 4 phases {'A': 0, 'F': 4, 'B': 0} 183
+1284 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1284 states 16 phases {'A': 0, 'F': 13, 'B': 3} 183
+1286 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1286 states 143 phases {'A': 0, 'F': 78, 'B': 65} 183
+1288 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1288 states 325 phases {'A': 0, 'F': 140, 'B': 185} 183
+1290 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1290 states 529 phases {'A': 0, 'F': 218, 'B': 311} 183
+1292 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1292 states 885 phases {'A': 0, 'F': 347, 'B': 538} 183
+1294 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1294 states 628 phases {'A': 0, 'F': 240, 'B': 388} 183
+1296 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1296 states 358 phases {'A': 0, 'F': 127, 'B': 231} 183
+1298 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1298 states 213 phases {'A': 0, 'F': 75, 'B': 138} 183
+1300 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1300 states 188 phases {'A': 0, 'F': 66, 'B': 122} 183
+1302 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1302 states 437 phases {'A': 0, 'F': 162, 'B': 275} 183
+1304 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1304 states 368 phases {'A': 0, 'F': 128, 'B': 240} 183
+1306 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1306 states 378 phases {'A': 0, 'F': 127, 'B': 251} 183
+1308 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1308 states 390 phases {'A': 0, 'F': 140, 'B': 250} 183
+1310 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1310 states 377 phases {'A': 0, 'F': 130, 'B': 247} 183
+1312 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1312 states 325 phases {'A': 0, 'F': 119, 'B': 206} 183
+1314 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1314 states 305 phases {'A': 0, 'F': 105, 'B': 200} 183
+1316 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1316 states 225 phases {'A': 0, 'F': 79, 'B': 146} 183
+1318 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1318 states 176 phases {'A': 0, 'F': 60, 'B': 116} 183
+1320 live seats (th_true:phase, back marked b): 180Bb 180Fb 190Fb 195Fb 200Fb
+1320 states 160 phases {'A': 0, 'F': 53, 'B': 107} 183
+1232 A 0 45.7 delta [-20.0, 10.0, 0.0] m her 5.0 his 3.5 thumb.up -0.98 axis 42.6 pn.z -0.74
+1234 A 1.5 45.5 delta [-20.0, 10.0, 0.0] m her 5.0 his 11.0 thumb.up -0.98 axis 50.6 pn.z -0.63
+1236 A 2.5 45.4 delta [-10.0, 0.0, 10.0] m her 5.0 his 7.9 thumb.up -0.91 axis 37.0 pn.z -0.80
+1238 A 3.5 45.3 delta [-10.0, 0.0, 10.0] m her 5.0 his 2.9 thumb.up -0.65 axis 19.1 pn.z -0.95
+1240 F 0 45.0 delta [-10.0, 10.0, 0.0] m her 3.0 his 7.2 thumb.up -0.20 axis 12.9 pn.z -0.97
+1242 F 0 5.0 delta [-10.0, 20.0, -10.0] m her 1.8 his 12.9 thumb.up 0.06 axis 11.5 pn.z -0.98
+1244 F 0 -35.0 delta [-20.0, 20.0, -10.0] m her 5.0 his 3.0 thumb.up 0.24 axis 36.4 pn.z -0.81
+1246 F 0 -65.0 delta [-20.0, 20.0, 0.0] m her 5.0 his 3.1 thumb.up 0.43 axis 46.9 pn.z -0.68
+1248 F 0 -100.0 delta [-10.0, 20.0, 0.0] m her 2.5 his 10.5 thumb.up 0.20 axis 52.9 pn.z -0.60
+1250 F 0 -130.0 delta [0.0, 30.0, 0.0] m her 4.8 his 11.2 thumb.up -0.05 axis 52.4 pn.z -0.61
+1252 F 0 -150.0 delta [0.0, 30.0, 0.0] m her 5.0 his 15.7 thumb.up -0.14 axis 48.1 pn.z -0.67
+1254 F 0 -160.0 delta [10.0, 20.0, 0.0] m her 5.0 his 8.1 thumb.up -0.50 axis 43.1 pn.z -0.73
+1256 F 0 -175.0 delta [10.0, 20.0, 0.0] m her 5.0 his 17.2 thumb.up -0.37 axis 53.7 pn.z -0.59
+1258 F 0 -205.0 delta [10.0, 10.0, 0.0] m her 3.6 his 8.7 thumb.up -0.50 axis 46.8 pn.z -0.68
+1260 F 0 -220.0 delta [10.0, 10.0, 0.0] m her 5.0 his 12.4 thumb.up -0.64 axis 54.8 pn.z -0.58
+1262 F 0 -235.0 delta [10.0, 0.0, 0.0] m her 5.0 his 19.4 thumb.up -0.56 axis 58.3 pn.z -0.53
+1264 F 0 -250.0 delta [10.0, 0.0, 0.0] m her 5.0 his 18.6 thumb.up -0.72 axis 58.7 pn.z -0.52
+1266 F 0 -270.0 delta [10.0, 0.0, 0.0] m her 5.0 his 9.9 thumb.up -0.60 axis 46.1 pn.z -0.69
+1268 F 0 -280.0 delta [10.0, 0.0, 0.0] m her 5.0 his 15.7 thumb.up -0.78 axis 59.4 pn.z -0.51
+1270 F 0 -295.0 delta [0.0, 0.0, 0.0] m her 4.0 his 9.3 thumb.up -0.65 axis 41.9 pn.z -0.74
+1272 F 0 -305.0 delta [0.0, 0.0, 0.0] m her 1.5 his 13.9 thumb.up -0.74 axis 48.8 pn.z -0.66
+1274 F 0 -325.0 delta [-30.0, 0.0, 0.0] m her 5.0 his 1.4 thumb.up -0.42 axis 37.8 pn.z -0.79
+1276 F 0 -350.0 delta [-20.0, -20.0, 0.0] m her 5.0 his 12.6 thumb.up -0.42 axis 54.9 pn.z -0.57
+1278 F 0 -370.0 delta [-30.0, 0.0, 0.0] m her 5.0 his 8.7 thumb.up -0.53 axis 51.7 pn.z -0.62
+1280 F 0 -385.0 delta [-30.0, 0.0, 0.0] m her 5.0 his 14.2 thumb.up -0.60 axis 48.4 pn.z -0.66
+1282 F 0 -405.0 delta [-30.0, 0.0, 0.0] m her 2.7 his 10.2 thumb.up -0.64 axis 59.6 pn.z -0.51
+1284 F 0 -420.0 delta [-30.0, 0.0, 0.0] m her 2.1 his 15.3 thumb.up -0.64 axis 59.6 pn.z -0.51
+1286 F 0 -420.0 delta [-20.0, 10.0, 10.0] m her 5.0 his 12.5 thumb.up -0.68 axis 76.6 pn.z -0.23
+1288 F 0 -420.0 delta [-20.0, 0.0, 0.0] m her 5.0 his 10.8 thumb.up -0.90 axis 78.8 pn.z -0.19
+1290 F 0 -420.0 delta [-20.0, 0.0, 0.0] m her 5.0 his 17.5 thumb.up -0.83 axis 99.6 pn.z 0.17
+1292 F 0 -420.0 delta [-10.0, -10.0, 0.0] m her 5.0 his 13.1 thumb.up -0.85 axis 92.8 pn.z 0.05
+1294 F 0 -420.0 delta [-10.0, -20.0, 0.0] m her 5.0 his 18.0 thumb.up -0.85 axis 92.8 pn.z 0.05
+1296 F 0 -420.0 delta [-10.0, -20.0, 0.0] m her 5.0 his 18.4 thumb.up -0.85 axis 92.8 pn.z 0.05
+1298 F 0 -420.0 delta [0.0, -10.0, 0.0] m her 5.0 his 14.4 thumb.up -0.88 axis 86.6 pn.z -0.06
+1300 F 0 -420.0 delta [0.0, -10.0, 0.0] m her 5.0 his 13.5 thumb.up -0.88 axis 86.6 pn.z -0.06
+1302 F 0 -420.0 delta [0.0, -20.0, 10.0] m her 5.0 his 19.2 thumb.up -0.88 axis 86.6 pn.z -0.06
+1304 F 0 -420.0 delta [0.0, -20.0, 10.0] m her 5.0 his 16.5 thumb.up -0.88 axis 86.6 pn.z -0.06
+1306 F 0 -420.0 delta [0.0, -20.0, 10.0] m her 5.0 his 15.5 thumb.up -0.88 axis 86.6 pn.z -0.06
+1308 F 0 -420.0 delta [0.0, -20.0, 10.0] m her 5.0 his 9.9 thumb.up -0.99 axis 88.6 pn.z -0.02
+1310 F 0 -420.0 delta [0.0, -20.0, 10.0] m her 5.0 his 7.7 thumb.up -0.99 axis 88.6 pn.z -0.02
+1312 B 3 -420.0 delta [0.0, -30.0, 0.0] m her 5.0 his 20.0 thumb.up -0.96 axis 86.9 pn.z -0.05
+1314 B 6 -420.0 delta [0.0, -30.0, 0.0] m her 5.0 his 20.0 thumb.up -0.96 axis 85.0 pn.z -0.09
+1316 B 6 -420.0 delta [0.0, -30.0, 0.0] m her 5.0 his 16.6 thumb.up -0.96 axis 85.0 pn.z -0.09
+1318 B 6 -420.0 delta [0.0, -30.0, 0.0] m her 5.0 his 18.5 thumb.up -0.96 axis 85.0 pn.z -0.09
+1320 B 6 -420.0 delta [0.0, -30.0, 0.0] m her 5.0 his 19.8 thumb.up -0.96 axis 85.0 pn.z -0.09
+end {'o': 434, 'total': 16941.72102828418, 'path': 16876.305834909872, 'thumb': 58.851575664097815, 'cup': 6.563617710210624, 'nocup': 0.0, 'th': 0.0}
+wrote /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/dp32T1g5a_r33check.json
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/dp28.py dth=20 na=3 rotf=21 roth=15 vmax=0.10 prmax=15 prmaxf=60 tab=tab32T1d pr=tab32T1d_pr tabover=tab32T1_e axhard=60 axwin=1246,1285 zwin=1246,1290 wcf=5 wfg=10 wax=20 pole=down wyh=0 wpw=0.5 wra=10 pivax=60 dmax=0.3 dsc=0.15 start=free ws=10 vmax=0.06 wpr=0.1 prmax=15 prmaxf=21 wth1=2000 zmin=-0.05 warm=0.15 wcup=5000 thlog=1 out=dp32T1g5a_r33check.json"
+	User time (seconds): 181.63
+	System time (seconds): 3.94
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:06.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1424092
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 53
+	Minor (reclaiming a frame) page faults: 470738
+	Voluntary context switches: 701
+	Involuntary context switches: 448
+	Swaps: 0
+	File system inputs: 612696
+	File system outputs: 264
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
