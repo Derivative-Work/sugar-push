@@ -1137,3 +1137,20 @@ Append-only. Every human action: when, what, and why.
   - Not chosen: his palm up under her hand (D29's way), and her hand swivelling round his fingers.
   - Everything in decisions 208 stands: both arms relaxed through the turn, unusual only at the end, the cup as the end's target.
 - **Done by the agent:** decisions 209; round 31's halo run (D1) becomes the main line.
+
+## 82. 2026-12-10 — Her arm may rise past its natural elevation during the spin; the hands stay at or above the danced path
+
+- **Context** (the hold's round 31, D1, the halo of human interventions 81, run under decisions 208):
+  - With his hand above and hers turning with her, every natural line can be held at every frame of her spin but one: her shoulder's elevation, with the hands at or above the danced path (the -5 cm floor, the agent's reading of human interventions 79's "higher").
+  - Her least elevation over the natural 144: +22.8 at 1262, +19.0 at 1264, +12.0 at 1266, +3.7 to +6.6 at 1268-1276, +0.5 at 1278. In the ease out of the push (1236-1242) it is +1 to +5.
+  - Without the floor her arm stays inside, but the hands have to drop 10 cm below the danced path at 1262-1274 and 20 cm at 1276. That leaves the joined hands 8.8-28 cm over her ears, against the danced 28.8-38.1.
+- **Asked:** "With the halo (his hand above, hers turning with her), her spin can be held with both arms relaxed except for one joint: her shoulder has to raise her arm higher than its natural range, i.e. her arm closer to straight up overhead. That's up to about 23° past natural at counts 4.0-4.3 (1262-1266), under 7° from about 4.4 on, and 1-6° during the ease out of the push at 3.0-3.4. Nothing reaches the injury line. The only other way is to drop the joined hands below the danced path through the spin, which goes against your earlier 'hands go higher' and leaves less room over her head. Which should the solve do?" The options:
+  - her arm higher (the agent's recommendation): past natural elevation during the spin and the ease, costed so it stays as low as the solve can manage, injury hard, the hands at or above the danced path;
+  - hands lower instead: her arm inside natural, the hands dropping below the danced path through the spin.
+- **Answer:** "Her arm higher (Recommended)".
+- **Read as:**
+  - Through her spin and the ease out of the push, her shoulder's elevation may go past the natural 144. It is costed heavily so that it stays as low as the solve can manage, it is reported, and the injury line holds.
+  - Every other natural line stays hard through the turn, for both arms.
+  - The joined hands stay at or above the danced path, with the -5 cm tolerance.
+  - Not chosen: lowering the hands.
+- **Done by the agent:** decisions 210.

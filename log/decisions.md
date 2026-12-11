@@ -4225,3 +4225,25 @@ Decisions 202, 207, 208; human interventions 72, 74, 79-81.
 - D1 (the halo) becomes the main line.
 - D2 (palm up with his arm's natural tier as a cost) is kept only as a comparison, if it's cheap.
 - If the halo can't be held relaxed either, the solve reports what binds before anything is loosened, and that goes to the human.
+
+## 210. 2026-12-10 — Her shoulder's elevation soft through the spin and the push's ease; the hands at or above the danced path (agent, from human interventions 82; for M5)
+
+Decisions 207-209; human interventions 79-82.
+
+**Changed from decisions 208** (through her turn, 1232 to about 1300):
+- **Her shoulder's elevation is no longer a hard natural line.** Past 144 is a heavy cost, so the solve keeps it as low as it can, and it is reported per frame.
+  - Expected from round 31's single-frame minima: up to about +23 at 1262-1266, under 7 from 1268, and 1-5 in the ease at 1236-1242.
+  - The injury tier holds, including high elevation with internal rotation.
+- **The hands' floor stays:** through 1250-1290 the joined hands are no lower than 5 cm below the danced path. That is decisions 207's reading of "hands go higher", now confirmed against the alternative.
+
+**Unchanged:**
+- every other natural line, hard for both arms through the turn;
+- comfort costs and rates under about 70%;
+- past natural allowed at the end, injury hard;
+- the hand rules at every frame and between frames;
+- the forearms' winding;
+- the bodies, feet and distance as danced;
+- the halo through the spin (decisions 209);
+- the cup at its other end as the end's target (decisions 206).
+
+**Round 31's no-floor route** (dp31p9) is a diagnostic only, not a candidate. The candidate path is the one with the floor.
