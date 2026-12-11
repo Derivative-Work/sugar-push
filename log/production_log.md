@@ -42362,3 +42362,139 @@ The reads ran as `./read4b.sh QH8d_R1 QH8d_R2 QH8d_R2h > logs/read4c.log` (R1's 
   - Its 111 hold-table JSON copies are byte-identical to rx/QH8dr's (one blob in git).
   - Disk is at 97% (32 GB free). Large outputs from here are to be kept lean.
 - **Next:** the hold's round 35 screens R2, then R1, then R2h.
+
+## 199. 2026-12-11 — M3/M5: the rig's stage 4d, a test: R2e, his reach held on through the tuck's end at beat 60 so the turned-over hold is within reach (his shoulder within 50 cm of the hold's end anchor, a 14-degree lean, no new step); the end's anchor is to his right, in front of his sternum, not to his left as briefed, so reach isn't what fails there, his wrist is; not a candidate until the human sees it (built by a subagent, reviewed by the agent; human interventions 86; decisions 214)
+
+### Round 42, stage 4d: R2e, his reach held on into the hold's end (a test for the end's read)
+
+**Why (the coordinator):** on the danced bodies, the hold's end fits only at 1314-1316. The end is his hand turned over, palm away from her, the cup facing in and her thumb up.
+- At 1318-1320 his wrist passes the injury line (ulnar deviation).
+- Every passing state sits at the anchor box's edge, about 28-30 cm from the played point. The partners are too far apart at 7.0-7.15.
+
+R2e keeps R2 through count 5.5, then holds his reach on to the end, so that his left hand comfortably reaches the end's anchor at 1312-1320. It eases back to the danced pose over 1320-1336.
+- A lean, and a shoulder turn if needed; no new step unless the lean can't do it.
+- Her body is unchanged.
+- The deliverables are the capture, bake, body dump and cfg. No clips or sheet.
+
+**The end's anchor, and which side it is on.**
+- **The hold's contact point** is a fixed offset in his LeftHand bone's frame: (-0.99, 11.72, 3.25) cm. I recovered it from end35_D0.json (P less its anchor offset) at 1312, 1314 and 1316; it is the same at all three to 0.01 cm.
+- **The hold's end frame** (end35.py):
+  - toher: from his chest's middle (between the shoulders) to hers, level;
+  - left: UP × toher;
+  - up.
+- **The passing anchors** sit at (-3.0, -27.4, +5.0) cm from the played point at 1312, (-4.8, -27.5, -5 to -10) at 1314, and (-4.1, -27.6, -5.0) at 1316. So the end anchor T = the played contact point + (-4.5, -27.5, -5) cm in that frame (`ANC`).
+- **-27.5 on UP × toher is to his right, not his left.** On the danced bodies:
+  - the played contact point is 57-58 cm in front of his chest's middle and 23-26 cm to his left (his left shoulder is 18 cm to the left);
+  - the anchor is 2-4 cm to the right of the middle: on the line between their chests, in front of his sternum, about 8 cm below his shoulders;
+  - round 35's note and the brief say "to his left". A point 27.5 cm to his literal left is 60-62 cm from his shoulder (a 12-15° lean brings it to 56).
+- **The reach to the anchor is already within 60 cm on the danced bodies:** 55.5-57.7 cm from his left shoulder at 1312-1320, within stage 4c's 60. Their chests' middles are 107.6-111.5 cm apart.
+
+**Method (`reach4d.py`, a copy of reach4c.py with MODE=R2e):**
+- **Through 1287 (X0):** R2's bases exactly (checked against rx/QH8d_R2r bit for bit).
+- **1288-1311:** the lean's angle goes from R2's at 1287 (14.2°) to the end's, and its axis from R2's (toward the point over her axis) to the anchor's: the cross product of (shoulder − hips) and (T − hips), through his hips. Both use the same half cosine.
+- **1312-1320:** the least angle that brings his left shoulder within TARGET_E = 50 cm of T at every frame. It needs 9.8-13.9°, and the lean holds the most, 13.9°.
+  - As in 4c, the axis also turns his chest toward the point: at most 6.8° of yaw against danced.
+- **1321-1335:** eased out (half cosine) to the danced pose by 1336.
+- **His feet** are R2's: back on the danced landings from 1298, so as danced through the end. His pelvis is R2's (its carry and drop end by 1299). His arms keep their played world direction, as in 4c.
+- **Why 50 cm:** it is R2's own lean (14.2°) held on. The lean needed at 1312-1320 for other targets:
+
+| shoulder to the anchor at most (cm) | 56 | 54 | 52 | 50 | 48 | 46 | 44 | 42 | 40 |
+|---|---|---|---|---|---|---|---|---|---|
+| lean needed over 1312-1320 (deg) | 0-3.2 | 2.6-6.8 | 6.2-10.3 | 9.8-13.9 | 13.4-17.5 | 17.0-21.1 | 20.6-24.8 | 24.3-28.4 | 28.1-32.2 |
+
+- **Command:** `python -I reach4d.py QH8d_R2e MODE=R2e TARGET=0.595 STEP=0.10 SWING_R=6 TARGET_E=0.50`. The probe is the same with `PROBE=1` (and `ANC=-4.5,27.5,-5` for the literal left). The cfg is `cfg/QH8d_R2e.json`, a copy of cfg/QH8d.json. The read was `./read4b.sh QH8d_R2e > logs/read4d.log`.
+
+**R2e, 1288-1340** (every frame 1240-1345 in `out/reach4d_QH8d_R2e.txt`, 1200-1360 in the .json):
+
+| frame | lean (deg) | trunk tilt, pelvis tilt (deg; danced) | chest yaw vs danced | shoulder to the end anchor (cm; danced) | chests' middles apart (cm; danced) | the anchor from his played contact point as carried (cm; danced) | COM outside the support (cm; danced) / with the next landing | head and chest clearance, capsules (cm; danced) | feet planted L, R |
+|---|---|---|---|---|---|---|---|---|---|
+| 1288 | 14.2 | 10.7, 14.0 (1.3, 9.7) | -6.8 | 50.8 (61.4) | 56.4 (67.7) | 29.2 (28.3) | -0.2 (+0.9) / -8.6 | 33.6 (46.5) | -, P |
+| 1292 | 14.2 | 10.4, 13.8 (0.9, 9.5) | -6.5 | 54.5 (63.9) | 74.9 (83.1) | 28.0 (28.3) | +10.9 (+8.4) / -4.0 | 51.8 (61.8) | P, - |
+| 1296 | 14.1 | 10.2, 13.1 (0.5, 8.9) | -6.2 | 54.6 (62.5) | 92.4 (98.3) | 27.5 (28.3) | +7.5 (+5.8) / -13.3 | 69.2 (77.1) | P, - |
+| 1300 | 14.1 | 10.1, 12.4 (0.4, 8.2) | -5.9 | 51.6 (59.4) | 99.8 (105.4) | 27.6 (28.3) | +5.1 (+5.7) / -9.9 | 77.7 (85.3) | -, P |
+| 1302 | 14.0 | 10.0, 12.3 (0.4, 8.1) | -5.8 | 49.3 (57.2) | 100.6 (106.2) | 27.6 (28.3) | +4.1 (+4.7) / -10.6 | 79.0 (86.6) | -, P |
+| 1304 | 14.0 | 9.9, 12.3 (0.5, 8.0) | -5.8 | 47.6 (55.5) | 101.2 (106.7) | 27.6 (28.3) | +3.5 (+4.1) / -11.0 | 79.4 (86.9) | -, P |
+| 1306 | 14.0 | 9.9, 12.3 (0.5, 8.0) | -5.7 | 46.9 (54.7) | 101.4 (106.9) | 27.6 (28.3) | +3.4 (+3.9) / -11.0 | 79.5 (87.0) | -, P |
+| 1308 | 14.0 | 9.9, 12.3 (0.5, 8.0) | -5.7 | 46.7 (54.5) | 101.6 (107.1) | 27.6 (28.3) | +3.4 (+3.8) / -10.9 | 79.6 (87.1) | -, P |
+| 1310 | 13.9 | 9.9, 12.3 (0.5, 7.9) | -5.6 | 47.2 (54.9) | 101.8 (107.3) | 27.7 (28.3) | +3.3 (+3.7) / -10.9 | 79.7 (87.3) | -, P |
+| 1312 | 13.9 | 9.8, 12.2 (0.5, 7.9) | -5.6 | 47.7 (55.5) | 102.1 (107.6) | 27.8 (28.3) | +3.1 (+3.4) / -10.9 | 80.0 (87.6) | -, P |
+| 1314 | 13.9 | 9.8, 12.2 (0.5, 7.8) | -5.6 | 48.3 (56.0) | 102.7 (108.3) | 27.9 (28.3) | +2.7 (+3.2) / -10.8 | 80.6 (88.3) | -, P |
+| 1316 | 13.9 | 9.8, 12.1 (0.4, 7.8) | -5.6 | 48.7 (56.5) | 103.8 (109.3) | 27.9 (28.3) | +2.3 (+2.8) / -9.7 | 81.7 (89.3) | -, P |
+| 1318 | 13.9 | 9.8, 12.0 (0.4, 7.7) | -5.6 | 48.8 (56.6) | 104.9 (110.5) | 27.9 (28.3) | +2.0 (+2.5) / -8.9 | 82.8 (90.5) | -, P |
+| 1320 | 13.9 | 9.8, 12.0 (0.4, 7.7) | -5.7 | 50.0 (57.7) | 106.0 (111.5) | 27.8 (28.3) | +3.1 (+1.7) / -8.8 | 83.9 (91.4) | P, - |
+| 1322 | 13.4 | 9.5, 11.7 (0.3, 7.7) | -5.4 | 52.1 (59.5) | 106.9 (112.2) | 27.5 (28.3) | +5.0 (+3.6) / -8.0 | 85.0 (92.2) | P, - |
+| 1324 | 11.9 | 8.5, 11.2 (0.3, 7.7) | -4.8 | 55.1 (61.6) | 108.0 (112.6) | 27.3 (28.3) | +7.3 (+6.1) / -7.3 | 86.3 (92.5) | P, - |
+| 1326 | 9.6 | 6.9, 10.5 (0.3, 7.7) | -3.9 | 58.5 (63.7) | 109.1 (112.8) | 27.3 (28.3) | +9.9 (+8.9) / -6.6 | 87.8 (92.7) | P, - |
+| 1328 | 7.0 | 5.1, 9.7 (0.3, 7.7) | -2.8 | 62.1 (65.8) | 110.2 (112.9) | 27.4 (28.3) | +12.6 (+12.0) / -5.9 | 89.3 (92.8) | P, - |
+| 1330 | 4.3 | 3.3, 9.0 (0.3, 7.7) | -1.7 | 65.3 (67.6) | 111.2 (112.8) | 27.7 (28.3) | +15.8 (+15.4) / -5.1 | 90.7 (92.7) | P, - |
+| 1332 | 2.0 | 1.7, 8.3 (0.3, 7.7) | -0.8 | 67.9 (69.0) | 111.7 (112.5) | 28.0 (28.3) | +18.9 (+18.7) / -4.2 | 91.6 (92.4) | P, - |
+| 1334 | 0.5 | 0.7, 7.9 (0.3, 7.7) | -0.2 | 69.3 (69.6) | 111.7 (111.9) | 28.2 (28.3) | +21.7 (+21.7) / -3.0 | 91.6 (91.7) | P, - |
+| 1336 | 0.0 | 0.4, 7.8 (0.4, 7.8) | +0.0 | 69.4 (69.4) | 110.8 (110.8) | 28.3 (28.3) | +24.6 (+24.6) / -1.9 | 90.4 (90.4) | P, - |
+| 1340 | 0.0 | 0.5, 8.2 (0.5, 8.2) | +0.0 | 66.7 (66.7) | 105.4 (105.4) | 28.3 (28.3) | +13.5 (+13.5) / -1.4 | 85.0 (85.0) | -, P |
+
+**Checks:**
+- **The target:** his left shoulder is at most 50.0 cm from the anchor over 1312-1320 (danced 57.7), and at most 49.3 over 1302-1318.
+  - Their chests' middles come 5.5 cm closer: 102.1-106.0 cm apart over 1312-1320 (danced 107.6-111.5).
+- **The lean alone does it**, with no new step. Over 1288-1336:
+  - lean at most 14.2° (R2's own);
+  - trunk tilt 10.7° (danced 1.3), pelvis tilt 14.0 (danced 9.7), head tilt 8.6 (danced 2.2);
+  - chest yaw against danced at most 6.8°.
+- **Unchanged:**
+  - her bases are bit-identical at every frame;
+  - his differ from QH8d's at 1249-1335 (87 frames) and from QH8d_R2's at 1288-1335 (48 frames) only.
+  - joints4b recomputed 87 dancer-frames (1249-1335), with the unchanged frames' keypoints 0.00e+00 m from QH8d's;
+  - bake piece c60a equals bkW_QH8d's (K 0.00e+00), and c60b equals bkW_QH8d_R2's;
+  - in c60d (1321-1360) his poses differ at 1321-1335 only, and hers are unchanged.
+- **Skins (mesh4c, 1225-1340, out/mesh4c_QH8d_R2e.txt):**
+  - body to body and each dancer's own legs: no frame over 2 mm deep and 2 mm deeper than danced;
+  - his head and chest skin at least 29.8 cm from her body over 1288-1340 (danced 40.3) and 33.8 cm from her hair (danced 47.9). The 13.8 cm least over the whole range is R2's, at 1257;
+  - the floor: his lowest foot vertex sits at most 3.75 mm lower than danced (R2's).
+  - arms, as played: R2's 33 frames in 1252-1298, plus 24 more in 1299-1322 (the check counts 53 in all). In those 24, his played arm, carried about 8 cm toward her, goes up to 10.0 mm into her arm and hand (1322). The hold re-poses the arms.
+- **The hand reads (cmp4b, the hands as played, carried):**
+  - c60c (1281-1320): contact deepest 8.4 mm (danced 1.1), sandwich failing 22/26 (danced 0/40);
+  - c60d: deepest 1.7 mm (danced 1.6), sandwich failing 2/24 (danced 0/25);
+  - c60a and c60b read as before. These are not reads of the hold.
+- **His feet:** as R2's (as danced from 1298). The slide while planted is 0.29 cm a frame, as danced. No leg over-stretched (ankle miss 0.000).
+- **Knees and hips, 1288-1336:**
+  - knees at most 56° (L) and 61° (R), danced 57 and 61, with at most +1.7° added;
+  - hips at most 35° (L) and 40° (R), danced 35 and 36, with at most +10.6° added (R, 1293). All are well inside natural.
+- **Balance, 1288-1336:**
+  - his COM sits further out than danced by at most +2.5 cm (1292, just after his L lands, danced +8.4 there);
+  - in single support on his R (1300-1318) it is 0.3-0.6 cm less far out than danced;
+  - it is never outside where the danced is inside;
+  - with the next landing it is always inside (by at least 1.9 cm); in double support, inside by at least 7.0.
+- **Clearance, 1288-1336:**
+  - his head and chest capsules are at least 33.6 cm from her head, neck and torso (danced 46.5);
+  - heads' centres at least 58.6 cm apart (danced 73.2);
+  - his forearms and hands (as played) at least 5.7 cm from her head (danced 19.3);
+  - his legs' bone axes at least 41.8 cm from hers (danced 44.8).
+- **The anchor against his played contact point as carried:** his played hand moves with his shoulder, about 8 cm toward her. So the anchor is still 27.8-28.0 cm from the played point (danced 28.3): it is now (-12.4, -24.6, -4.3) cm in the hold's frame, against (-4.5, -27.5, -5) danced.
+  - If the hold's box stays centred on the played point as carried, the anchor is still at its edge, now more behind his hand (toward him) than beside it.
+  - The hold may want the box at the played point as danced for this read, or a different anchor.
+
+**Files (scratch/m3_dance/r42):**
+- reach4d.py 5d20304f and mesh4c.py (unchanged, b7d14d89).
+- Data:
+  - rx/QH8d_R2er/ (cap.pkl, joints.npz, switch_marks.json, table_hold.json, table_missing.json);
+  - bkW_QH8d_R2e/ (c60a-d, sw_/ct_/ct_arm_);
+  - out/body3u_QH8d_R2e_lead2_follow3_60.npz;
+  - out/reach4d_QH8d_R2e.{json,txt} and out/mesh4c_QH8d_R2e.{json,txt};
+  - cfg/QH8d_R2e.json.
+- Logs: logs/read4d.log, joints4b_QH8d_R2e.log, body3u_QH8d_R2e.log, spot_W_QH8d_R2e.log, bkW_QH8d_R2e_c60*.log.
+- Archive: archive/m3_dance_r42_stage4d/tests/ (the one test, test4d_R2e_t50, the same capture as QH8d_R2e bit for bit; no test bakes). The two probes wrote nothing.
+- **Manifest:** `mf2.py`, rc 0, 80,034 files (`logs/mf2_4d.log`; 1 entry under `archive/m3_dance_r42_stage4d/`, the test's cap.pkl; scratch/ isn't listed, as before). `assets/figures/figures.blend` is still a587ce45…
+- Disk: 31 GB free on / (97% used).
+- The hold agent has the paths. It confirmed the anchor is to his right and is rebuilding R2e's end tables at 1312-1320 for end35, with the box centred on the played point as carried.
+- Nothing committed.
+
+#### Lead agent's review
+
+- **Asked for:** a test variant, R2e. It is R2 with his reach held on through the hold's end (1312-1320), so the turned-over end (decisions 213) is within his reach, eased back after 1320. Not a candidate until the human sees it: it changes his body past human interventions 86's counts 4-5.5.
+- **The rig's correction is accepted, and it corrects my brief.** I wrote that the end's anchor sits 25-30 cm to his left of the played point. It is to his right: in front of his sternum, on the line between their chests.
+  - His shoulder is already 55.5-57.7 cm from it on the danced bodies. So his reach isn't what fails at 1318-1320. His wrist is (ulnar deviation, his hand turned over across his body).
+  - The hold agent agrees and has corrected its draft.
+- **My re-check** (captures' keypoints):
+  - every figure but his is identical to QH8d's (0.0);
+  - his keypoints differ from QH8d at 1249-1335 and from R2 only at 1288-1335, as reported.
+- **Not looked at by eye:** no clips or sheet were asked for.
+- **Next:** the hold's end35 read on R2e at 1312-1320, with the anchor box centred on the played point as carried.
