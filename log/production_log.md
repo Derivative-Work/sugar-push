@@ -42746,3 +42746,625 @@ The coordinator (15:45): her forearm's cap is the human's, not loosened without 
   - **Rounds 28-35 (eight rounds)** have each moved where it fails. On these bodies, the seat-and-pivot model can't start her hand turning in his under the human's rules.
 - **No agent finding rejected.** The agent's right-not-left correction of its own interim is accepted, as in production log 199.
 - **To the human:** park the tucks, or build a different hold model.
+
+## 201. 2026-12-11 — M3/M5: the rig's stage 5 plan, the rest of round 42 to the install, with the install gate run on the parked base: the injury line fails on every tuck and hand-off but D29 and on 26,946 arm-frames of the installed song, her hand fixed in his while she turns, as at the parked tuck; about 5-7 working days to the four slices; her hand turning in his loosely closed fingers, rig-wide, goes to the human (built by a subagent, reviewed by the agent; human interventions 87; decisions 178, 215)
+
+### Round 42, stage 5 plan: the rest of round 42, to the install (a plan, not a build)
+
+2026-12-11, about 16:25 to 18:25, in `scratch/m3_dance/r42`. Human interventions 87 and decisions 215 (commit 50f0ff4): the tucks are parked, and round 42 goes on past the tuck gate.
+
+**What I did:**
+- A plan, read-only, with light checks:
+  - the full gate on the parked base, run as `XG` (a copy of QH8e_D29's cfg);
+  - an injury census of the whole song as installed;
+  - a count of skin through cloth.
+- Two read-only agents read the logs:
+  - the open items, from decisions 146-215 and human interventions 50-87;
+  - the install route, the re-render and the disk.
+- Where I quote one of them without checking it myself, the line says "(read)".
+- Nothing was fixed, installed or committed. Nothing was deleted.
+
+**The base, as parked:** QH8e_D29 is cfg/QH8e_D29.json (md5 d2517df2) on code `fz2_s3q_QH8e`.
+- **Beat 60 (lead2/follow3)** plays D29.
+- **Beat 84** plays QH8d's hands:
+  - the swivel `palm_mgd1_l2f3`;
+  - the hand-off `handoff_h23b_l2f3_b84`;
+  - the rise `rise_hold_gd1h_l2f3`;
+  - the hold-on `holdon_mgdh_l2f3`;
+  - the exit `exit_mexit_d84_l2f3`;
+  - QH7yD5's D elbow path.
+- **Every class tuck** plays as QH8d plays it.
+- `fz2_s3q_QH8e` is newer than `fz2r`: its dance.py has stage 3z's `from_key`. The gate used it.
+
+#### 1. Round 42's open items, the tucks' hold work aside
+
+Each item is marked **done** in the base, **before install**, or **deferrable** with the fault named. Where an item needs a ruling, it says so. D = decisions, HI = human interventions, PL = production log.
+
+**The whip** (D146's fixes; D150's order: "then A, B, E and the thumb, then the class once"). Last measured on final_AE, PL131. Every later cfg carries them unchanged (read).
+- **Done:**
+  - C, the release height: met in 17 of 22 whips; the other 5 equal the installed.
+  - D, her arrival: 4 and 7 mm.
+  - His forearm in her arm and ribs: left as it is and recorded per whip (D146).
+- **Before install:**
+  - A, his hand's one level turn on the way in: the wrist bend still changes direction 3-8 times a whip.
+  - E, her hand leaving through his arm: 24-34 mm in four whips (limit 5).
+  - His thumb in her ribs: 16-21 mm in nine whips (the 5 mm skin rule).
+  - **The whip grip has no way out** at verse3 4085-4165 (69 frames), and her palm is on his index at 4129-4142 (D161, D166). D154 applies to every joined frame, so this is needed, or a ruling.
+- **Deferrable, named:**
+  - B, a slower release: 16 of 22 whips are over by 0.03-0.15 m/s. The two speed measures disagree. A candidate to accept.
+  - The cloth rule: 20-38 mm in her shirt in five whips. Proposal 293 ("accept, or a further arm change?") is unanswered and goes to the human.
+  - Her wrist in the lean: his elbow alone never gets under 8 mm, which leaves "her fingers 5-17 mm in his arm at the lean's peak". Needs a ruling: lift her wrist (D146's fallback), or accept it.
+
+**The low hold, M and I** (D154-186):
+- **Done:**
+  - S4.2's angle and slide-under pass on every frame (H3P).
+  - Her arm through her head: D174's head tilt is kept. To check by eye at install.
+- **Before install:**
+  - verse1 923-924, past the 2 mm hold limit (2.3 and 5.4 mm).
+  - The dance's own unheld contacts (D166: "never sandwiched, never over … whether or not the table holds"). In this gate (part 2):
+    - verse1 lead3/follow3 R/L: 946 (no way out), 958 (over, no way out), 1028 (sandwiched). Its L/R hand-off now passes; QZ had 1026, 1048-1050 and 1054 there.
+    - verse3 lead6/follow1: 4228 (sandwiched, no way out), 4231, 4234-4235 and 4237-4244 (no way out).
+  - lead6/follow1 right to right, verse3 4165-4170: sandwiched 6 frames, 9.1 mm. The code exists but doesn't play (D170).
+  - Beat 192 (lead4/follow6): her palm on his index 3840-3847 (8 frames), sandwiched 3861-3864 (D181). S6.8a's camera doesn't see it, but D183 makes the check blind to the camera.
+  - 1927: over, with no depth (PL163). Trivial.
+  - The crowd's tables (D156, D171, D175):
+    - 13 crowd entries fail;
+    - 4 pairings have no hand mesh (lead_E05b, W02b, W11b, W12b; frame them so their hands don't read);
+    - the angled M entries and chains, and its 67 upright tucks.
+    - These are needed before the crowd is solved.
+  - The crowd's "table of its five worst whips and a cost" (D146): not found in any later log (read). Needed before the crowd is solved, or a ruling that drops it.
+- **Deferrable, named:**
+  - The level switch from M to I is unsolved. The holds let go or form in I instead (stage 3o).
+  - The contact-short M entries: 5-8 cm² against the 5.5 cm² floor. The floor is the agent's own.
+  - The hover before the settle: verse3 4172-4184 and chorus1 1439-1446 were last "not met" (H4F). S3.2 was accepted at 5 frames (D176).
+  - The wrists in the hold past the rig's own limits, which are tighter than the injury line:
+    - S4.2: hers up to 26.4°, his 15.5;
+    - lead5 on I: 22.7;
+    - lead4/follow6: 13.4;
+    - lead3/follow5: 12.9.
+    - These now fall under the injury census (part 2); past the rig's limits but under the injury line, they are deferrable.
+
+**Around the parked tucks** (D215: the install gate still applies to every tuck; "the rig reports any parked tuck that fails it, and the agent decides that one before anything is installed"):
+- **Beat 60's lead-in, 1220-1234** (my read on the base, joints.py):
+  - her right arm is past the injury line at 1220-1230: pronation 47 past, radial 30 past, external 12 past;
+  - sandwiched 1228-1230, index over 1228-1229 (1.03 cm²), 5.26 mm, no way out at 1232 (PL189).
+  - **For the agent to decide.**
+- **Beat 60's exit, 1321-1340** (my read on the base):
+  - her right wrist is past the line at 1321-1340: radial deviation up to 120 past, wrist flexion/extension 64 past, the forearm turning through about ±174;
+  - his left forearm is 1 past at 1321.
+  - This is QH8d's 176° stopgap bridge into e60b, not D29 itself.
+  - **For the agent to decide.** A bridge rebuilt over 1320-1340 would clear it without touching D29: about 1-2 h.
+- **Beat 84 as played:** the gate's window z (81-91) holds it; results are in part 2. D5 at 84 read 70 of 163 injury frames on her right arm and 72 on his left (PL176).
+- **The class tucks** (19; PL169-171, read):
+  - 13 chains taken, 4 held for reach;
+  - the stand-in hand-offs fail at 3/5@179 and @209, 5/0@185, 4/6@192 and 5/0@179;
+  - 5 later-landing hand-offs are held back;
+  - the stand-in hand-back sandwiches 21.7 mm (126) and 17.4 mm (137), with elbow steps of 7.2-14.8 cm;
+  - her wrist goes up to 47 past the palms' limits (5/0@173) and 72-75 (6/6@48);
+  - **the class's exits were never built.**
+  - All before install; part 2 has the gate's numbers.
+- **The free spins:** 9 class tucks and 31 crowd tucks "parting stays", never held by the table. lead0/follow0@48's release: her wrist up to 44 past the palms' limits, roll -58 to -76 (PL170).
+  - The injury read is needed before install.
+  - Their styling and number are deferrable: "still to be confirmed by the human" (D140).
+
+**Carried items:**
+- **Before install:**
+  - **Snaps:** "has to lose, before anything is installed" (D170). QZ had 88 against H3L (max 6.0 cm); never re-counted since. This gate re-counts them (part 2).
+  - **Skin through cloth:** QH8d's follow3 shoulder is fixed only at render, for follow3 only (`skinpush3y.py`, PL185). It needs every dancer at the re-render; part 2 has the numbers.
+  - **Lead 1's thumb-fold stand-in** (D142): off when round 42 installs (PL126's review), but only if the rig's thumb is fixed (the whip's thumb item above).
+  - **The prelude (new from the census):** every lead's left forearm is 112-140 supinated for all 322 frames, up to 60 past the line. D141 left the prelude off the grip; D183 makes injury block the install whether a shot sees it or not. The pose is to fix, not the grip: about 30 min.
+- **Deferrable, named:**
+  - D144's sweep spots: S2.1 444-449 and 506-510, S3.2 1264-1265, S6.2 3193-3199. The two crowd whips wait on the crowd.
+  - D140's standing faults: S3.2a 1300-1303, the underarm passes' overlaps, 2+3's chest frames, the pass at 210, hand steps 603/1442/1941, S6.2 3155, S8.4 4935/4938.
+  - The prelude's 58.7 cm swing at 249 (D141).
+  - Her forearm through his as the hands go up: S4.6a 1916-1923 (8.8-19 mm), S5.7 2798-2805; the 2653 elbow snap; her head at 3506. By eye, S4.6a shows no clipping.
+  - D188's slight downward turn for much shorter followers: not confirmed by the human.
+  - D140's free-spin styling and number.
+- **Waiting on the install, not rig work:**
+  - the rings' hand and cameras (D149). **Decide before the re-render, or it costs a second one.**
+  - the seven held re-renders (D143); five shots are stale against the ninth camera pass: S4.7, S4.7b, S6.8a, S6.9, S12.1 (read);
+  - route (b) (D145).
+
+#### 2. The install gate on the parked base (QH8e_D29, run as XG)
+
+**What it covers:**
+- **The full gate** (`g5_gate.sh XG bkXG`, from g3p_gate.sh, the code `fz2_s3q_QH8e`):
+  - 17 windows, 104 bakes, every couple the windows name;
+  - every joined frame in their bake ranges: S3.2 and beat 60, beat 84, every class tuck's window (22, 28, 48, 74, 92, 126, 137, 171, 173, 179, 185, 192, 209), the whip at 203, and verse1, verse3 and chorus1's hand-offs.
+  - Beat 60's 1317-1320 is in PL189's `bkW_QH8e_D29/c60c`.
+- **The injury line on every arm of every dancer**, every frame of the 17 windows (3,386 window frames, overlapping).
+- **The whole song as installed** (round 41's joints in `renders/m3/dance/`, 16 spans, 8,068 frames). These are the only whole-song joints. The base's own whole song doesn't exist until step 5's solve.
+- **Not covered until step 5:**
+  - the joined frames outside the windows: the class elsewhere, D, the clones, the crowd;
+  - the skin through cloth (see below).
+- **The window reproduces the base:**
+  - rx/XGr's lead2/follow3 are within 1.0 and 0.6 mm of rx/QH8e_D29r over 1138-1316.
+  - Other dancers differ by up to 3.5 cm (lead3 1244-1316, follow2 1307-1316, follow4 1262-1316), because the base's capture was solved over the whole span (1078-1435) and the window only over 1138-1316. The class's install solve will be whole-span, as the base's was.
+
+**The injury line** (joints.py, decisions 178, 183 and 198: "any frame there fails … applied to every candidate the agents build and every bake the rig reads", "whether or not a shot sees it"):
+- **Until now it was read at beat 60 and on the D5, B2 and C3 rows only.** Over the windows it fails on every window and on most dancers.
+- **The windows (the base), arms of 30 with any frame past the line:**
+
+| c | r | w | v | z | a | b | e | t22 | t28 | t74 | t126 | t171 | t179 | t185 | t209 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 9 | 19 | 15 | 20 | 18 | 17 | 16 | 18 | 24 | 17 | 10 | 15 | 15 | 13 | 17 |
+
+  - Arm-frames, windows summed (the overlaps counted twice): 12,855.
+  - By joint: forearm turn 8,670; shoulder 5,584; wrist 763; elbow 1.
+  - How far past:
+    - forearm: within 5° 2,966; 5-30 2,926 (13 at a near-straight elbow, where the measure is unsteady); over 30 2,778 (7);
+    - wrist: within 5° 339; 5-30 300; over 30 203;
+    - shoulder: within 5° 1,798 (748 with the arm at the side, where the rotation read is unsteady); 5-30 2,881; over 30 939; loaded combinations 1,042.
+    - `out/split5_XG.txt`.
+- **The installed song (round 41), the same reads:**
+  - 236 arm-spans with any frame; 26,946 arm-frames; 5,444 of 8,068 frames have at least one.
+  - By joint: forearm 25,020 (within 5° 13,744; 5-30 5,979; over 30 5,297); shoulder 2,074; wrist 505 (458 within 5°, 47 at 5-30); elbow 0.
+  - Three static poses are 7,597 of them:
+    - the freeze (436 frames) and the bridge (326): all 7 leads' right forearms at 80.5 supinated, 0.5 past, every frame (5,334 arm-frames);
+    - the prelude (322 frames): all 7 leads' left forearms 112-136 supinated, 32-56 past (60 at worst), every frame (2,254).
+  - final_freeze has none.
+  - `out/cen5_m3.txt`, `out/split5_m3/`.
+- **Real winds, not reads.** Two examples:
+  - follow3's right forearm (verse1, window w): turns smoothly from 95 through 157 (1019), back to 5 (1058), then through -160 to 179 by 1067;
+  - follow2's right (958-1003): from 57 through ±180 to -130 and back to 102.
+  - Her hand stays fixed in his while her body turns. It is the same bind the parked tuck hit, rig-wide.
+- **The tucks' own couples** (each window's named couple, every frame of the window; joints.py's reasons by run):
+  - **Beat 60 (r, lead2/follow3):** her right 11 frames, 1220-1230 (pronation 47 past, radial 30, external 12); his left none. 1235-1320 has none (PL189). Her right at 1321-1340, just past the window (the exit bridge), is part 1's.
+  - **Beat 84 (z, lead2/follow3):** her right 66 frames, forearm 60 of them, up to 100 past (her forearm through ±180).
+  - **Class 22 and 28 (lead6/follow6):**
+    - at 22: her right 100 frames (wrist 71: ulnar up to 130 past, radial 46);
+    - at 28: her right 190 frames (wrist 133: ulnar 143, radial 156);
+    - his left 55 and 84 frames (forearm and external rotation, up to 34 past).
+  - **74 (lead5/follow6):** her right 149 frames (forearm 112, shoulder 94); his left 69.
+  - **126 (lead0/follow1):** her right 124, his left 63.
+  - **171/173:**
+    - lead0/follow2: her right 185, his left 113;
+    - lead5/follow0: her right 112, his left 58.
+  - **179:**
+    - lead5/follow0: her right 193, his left 98;
+    - lead3/follow5: her right 119, his left 73.
+  - **185 (lead5/follow0):** her right 197, his left 93.
+  - **209 (lead3/follow5):** her right 134, his left 67.
+  - **192 (e, lead4/follow6):** her right 126, his left 65.
+  - **137 (b, lead4/follow5):** her right 123, her left 16, his left 59.
+  - **92/93 (a):**
+    - lead0/follow1: her right 134, his left 74;
+    - lead4/follow5: her right 168, her left 25, his left 83.
+- **On the frames that count under decisions 198** (`inj5.py`):
+  - **Every baked frame**, both dancers' arms: 24 baked couples, 3,308 couple-frames (13,232 arm-frames). 3,175 arm-frames are past the line, 398 of them at the wrist.
+  - **Every joined frame:** 47 hand pairs, 3,181 joined pair-frames. His joined arm is past on 825, hers on 1,804.
+- **By tuck**, joined frames past the line (his / hers):
+
+| Tuck | Couple | Joined | His past | Her past | Notes |
+|---|---|---|---|---|---|
+| Beat 60 (r) | lead2/follow3 | 109 | 0 | 5 | 1220 and 1227-1230 (the lead-in) |
+| Beat 84 (z) | lead2/follow3 | 118 | 0 | 47 | forearm |
+| 22 | lead6/follow6 | 117 | 43 | 78 | |
+| 28 | lead6/follow6 | 98 | 44 | 91 | |
+| 48 (w) | lead0/follow0 | 88 | 30 | 62 | |
+| 48 (w) | lead6/follow6 | 93 | 20 | 67 | |
+| verse1's hand-off (w) | lead3/follow3 | 123 | 19 | 75 | |
+| 74 (c) | lead5/follow6 | 89 | 15 | 49 | |
+| 74 (t74) | lead5/follow6 | 61 | 32 | 61 | |
+| 92/93 (a) | lead0/follow1 | 125 | 53 | 100 | |
+| 92/93 (a) | lead4/follow5 | 121 | 51 | 99 | |
+| 126 | lead0/follow1 | 128 | 59 | 101 | |
+| 137 (b) | lead4/follow5 | 120 | 49 | 99 | |
+| 171/173 | lead0/follow2 | 126 | 54 | 100 | |
+| 171/173 | lead5/follow0 | 125 | 52 | 99 | |
+| 179 | lead3/follow5 | 117 | 51 | 94 | |
+| 179 | lead5/follow0 | 122 | 63 | 115 | |
+| 185 | lead5/follow0 | 109 | 54 | 106 | |
+| 192 (e) | lead4/follow6 | 116 | 52 | 94 | |
+| 209 | lead3/follow5 | 116 | 41 | 96 | |
+| The whip at 203 (v) | lead6/follow1 | 226 | 0 | 111 | |
+| verse3 (v) | lead3/follow5 | 82 | 13 | 34 | |
+| verse3 (v) | lead1/follow3 | 183 | 30 | 0 | |
+| verse3 right to right | lead6/follow1 | 11 | 0 | 11 | |
+| chorus1 (c) | lead2/follow3 | 152 | 0 | 10 | |
+
+  - The pairs joined with the other hands (right to left) have none.
+  - The reasons per frame come from joints.py's runs (`out/inj5_XG.txt`); hers are mostly the forearm turn with the shoulder's rotation, overhead.
+- **What it means for the plan.** Apart from D29 at 1235-1320, built for beat 60 alone by the hold work, every tuck and hand-off in the base fails D198's line on most of its joined frames. Under decisions 183/198, nothing here can be installed one tuck at a time.
+  - **The common cause:** her hand is fixed in his while her body turns under or past it.
+  - **The fix it points to is rig-wide:** her hand turning in his loosely closed fingers, about the palm's normal, enough to keep her forearm and shoulder inside the line. That is the idea D215 kept for the return ("not tried"), and it is the cupped hold's own logic: nobody grabs.
+  - **It changes the grip the human chose,** so it goes to the human before it is built.
+  - **Its size, as a guess before the test:** one round to build and gate on the 17 windows (1-2 days); then the class tables re-cut.
+
+**Never over, never sandwiched, a way out** (sandwich.py on every joined frame of the 104 pieces; decisions 154, 166; `sw5.py` → `out/sw5_XG.txt`):
+- 3,181 joined pair-frames, each counted once. Sandwiched 130, index over 53, no way out 122.
+- **Against QZ**, the last full gate (before human interventions 60), counted per piece as its brief was: XG has 173, 70 and 122 on 3,734 joined; QZ had 107, 45 and 94 on 2,565.
+- By couple and frame:
+  - **22 (lead6/follow6):**
+    - L/R: sandwiched 509-512, 514-516, 518, 521-529 (17); over 509-513;
+    - R/L: over 560; no way out 548.
+  - **28 (lead6/follow6):**
+    - L/R: sandwiched 617, 628-637, 639-649 (22); over 628-632 and 635;
+    - R/L: over 560.
+  - **verse1 (lead3/follow3 R/L):** sandwiched 1028; over 958; no way out 946 and 958.
+    - Its L/R hand-off, and 48's lead0/follow0 and lead6/follow6, now pass.
+    - QZ had 1026, 1048-1050 and 1054 sandwiched there.
+  - **Beat 60 (lead2/follow3):**
+    - sandwiched 1228-1230 (the lead-in) and 1289 (D29's known point pair: his Middle1 and Ring2 across her Index3);
+    - over 1228-1229;
+    - no way out 1183 and 1232.
+  - **chorus1 (c):** all pass, except lead5/follow6 R/L's one joined frame, 1464, no way out.
+  - **74 (lead5/follow6):** 1600, sandwiched, over and no way out at once (the release).
+  - **Beat 84 (lead2/follow3):** over 1677-1678.
+  - **92/93:**
+    - lead0/follow1 L/R: sandwiched 1959-1964, over 1962-1964, no way out 1961-1965 (the re-form);
+    - R/L: sandwiched and over 1904-1905; no way out 1943;
+    - lead4/follow5: L/R sandwiched 1980; R/L over 1927 (the known "1927 over"), no way out 1963.
+  - **126 (lead0/follow1):**
+    - L/R: sandwiched 2640-2643, 2646 and 2650; over 2643-2644, 2646 and 2650; no way out 2643-2650 (the hand-back);
+    - R/L: sandwiched 2587; over 2587-2588.
+  - **137 (lead4/follow5 L/R):** sandwiched 2861-2862; over 2862.
+  - **171/173:**
+    - lead0/follow2: L/R sandwiched 3546, no way out 3546-3548; R/L no way out 3419, 3528 and 3540;
+    - lead5/follow0: L/R sandwiched 3585-3586 and 3590, over the same, no way out 3586-3587; R/L sandwiched 3529.
+  - **179:**
+    - lead3/follow5: L/R sandwiched 3595-3596, 3599-3602, 3618-3619 and 3704, over 3596-3598, no way out 3707; R/L sandwiched 3650, no way out 3689;
+    - lead5/follow0: L/R sandwiched 3585-3586, 3590, 3594-3597, 3599 and 3704-3706, over 3585-3586, 3590-3591 and 3596-3597, no way out 3586-3587 and 3706-3707; R/L no way out 3688.
+  - **185 (lead5/follow0):**
+    - L/R: sandwiched 3704-3706, 3717-3718, 3721-3722, 3824-3825 and 3827; over 3827; no way out 3706-3707 and 3827-3828;
+    - R/L: sandwiched 3770.
+  - **192 (lead4/follow6 L/R):** sandwiched 3861-3864 (D181's) and 3966-3967; over 3967.
+  - **verse3 and the whip at 203:**
+    - lead1/follow3 L/R: **no way out 69 frames** (4011, 4085-4118, 4122, 4129-4145, 4148-4158, 4161-4165): the whip grip;
+    - lead6/follow1 L/R: sandwiched 4228; no way out 4228, 4231, 4234-4235 and 4237-4244;
+    - lead6/follow1 right to right: sandwiched 4165-4170;
+    - lead3/follow5 L/R: sandwiched 4199-4200 and 4203-4206; over 4200-4202.
+  - **209 (lead3/follow5):**
+    - L/R: sandwiched 4199-4200, 4203-4206, 4223 and 4308-4310; over 4200-4202;
+    - R/L: sandwiched and over 4254.
+- **Most of these are the hand-offs and re-forms**, a few frames at each end of a hold. The long runs are the class's swivels at 22 and 28 (17 and 22 frames) and the whip grip's way out (69).
+
+**Contact** (contact.py `--every 1`, hand meshes, every joined frame of the 104 pieces; `ct5.py` → `out/ct5_XG.txt`):
+- **Limits:** 2 mm deep for holds (D158, D165), 3 mm for tucks (D173).
+- **Overall:** of 3,181 joined pair-frames, 502 are deeper than 2 mm and 342 deeper than 3 mm. Brief to brief, per piece: XG 451 past 2 mm, QZ 258.
+- **Beat 60 (lead2/follow3):** 60 frames past 2 mm, among them 1285-1316, D29's hold at 2-3 mm, within the tuck's 3 mm. Only 3 are past 3 mm, all in the lead-in (deepest 5.3 mm at 1229).
+- **Past 3 mm, by couple:**
+  - 22: L/R 60 frames (496-560; 21.8 mm at 514, thumb on thumb).
+  - 28: L/R 64 frames (559-560, 579, 615-679; 21.2 mm at 634).
+  - verse1 (w):
+    - lead3/follow3: 923-924 (5.4 mm), and R/L 958 and 1027-1028 (14.8 mm);
+    - lead0/follow0: 2 frames of 988-998;
+    - lead0/follow0 and lead6/follow6 R/L at 1028 (6.5 and 5.3 mm).
+  - chorus1 (c): lead2/follow3 2 frames (3.4 mm at 1513). lead5/follow6 is within 3 mm, but 12 frames are past 2 mm.
+  - 74: 1597-1600 (17.4 mm at 1600).
+  - Beat 84 (z): 1677 (3.4 mm); R/L 1745 and 1795-1797 (17.2 mm at 1745).
+  - 92/93 (a):
+    - lead0/follow1: 1865-1874 and 1957-1965, 9 past 3 mm (20.6 mm at 1960); R/L 1904-1905 and 1957-1959 (14.0 mm);
+    - lead4/follow5: 1951, 1978-1980 (16.9 mm at 1980); R/L 1977.
+  - 126: 2548-2556, 2639-2643 and 2645-2650, 11 past 3 mm (21.6 mm at 2640); R/L 2587-2588 (12.0 mm).
+  - 137 (b): 2860-2862 (16.4 mm); R/L 2860.
+  - 171/173:
+    - lead0/follow2: 3450-3459 and 3542-3547, 6 past 3 mm (24.0 mm at 3543);
+    - lead5/follow0: 3472-3480 and 3582-3587, 3590, 7 past 3 mm (20.6 mm); R/L 3529-3530 (14.1 mm).
+  - 179:
+    - lead3/follow5: 13 past 3 mm in 3590-3602 and 3703-3707 (21.7 mm at 3601);
+    - lead5/follow0: 22 past 3 mm in 3582-3601 and 3702-3707 (20.5 mm); R/L 3649-3650 (15.9 mm).
+  - 185: 14 past 3 mm in 3702-3707, 3715-3722, 3740 and 3823-3827 (23.9 mm at 3825); R/L 3770-3771 (10.8 mm).
+  - 192 (e): 3840-3847, 3852-3858, 3860-3864, 3931 and 3965-3967, 19 past 3 mm (20.7 mm at 3863).
+  - verse3 and the whip (v):
+    - lead1/follow3: 41 past 3 mm in 4011, 4026-4031, 4085-4106, 4129-4142, 4164 and 4185-4188 (19.7 mm at 4164);
+    - lead3/follow5: 10 past 3 mm (21.5 mm at 4205);
+    - right to right lead6/follow1: 4164-4173 (9.1 mm at 4169).
+  - 209: 12 past 3 mm in 4195-4206 and 4307-4310 (21.5 mm at 4205); R/L 4254 (9.9 mm).
+- **The pattern:** the depth fails sit where the sandwiches and overs do, at the hand-offs and re-forms, 15-24 mm deep for a few frames. The long runs are the class swivels at 22 and 28, the whip grip, and 192's palm (D181).
+- **The report's brief** (`g3p_brief.py` in `out/report_XG.txt`; it counts per piece, so the overlapping windows count twice):
+  - joined 3,734; sandwiched 173; over 70; no way out 122; past 2 mm 451;
+  - her palm on his index past 2 mm 130 (chorus1 20, verse3 46, the rest in the class windows);
+  - **apart, breaking the touch rule, 493.**
+  - QZ's same brief: joined 2,565; sandwiched 107; over 45; no way out 94; past 2 mm 258; palm on index 252; apart 608.
+- **The arm-skin contact of record** (PL172, `contact.py --arm-skin`) ran after the gate on 47 tuck pieces (`arm5.sh` → `bkXG/ct_arm_*`; `ct5.py ARM=1` → `out/ct5arm_XG.txt`):
+  - covered: r, z, and the class windows at 22, 28, 74, 126, 171/173, 179, 185 and 209;
+  - not covered: 48 (x), 92/93 (a), 137 (b) and 192 (e).
+  - It finds the same frames: 1,384 joined pair-frames, 315 past 2 mm, 230 past 3 mm.
+  - The deepest are 2-4 mm shallower than the hand-only read (18.0 against 21.8 mm at 22; 18.3 against 24.0 at 171).
+  - Beat 60 reads the same (3 frames past 3 mm, 5.3 mm at 1229).
+
+**Snaps** (kinks.py; D170: "has to lose, before anything is installed"):
+- **The count:** 108 new against H3L's windows (QZ: 88), worst 44.7 cm in a frame (QZ: 6.0). Totals over verse1, rotation1, chorus1 and verse3: R elbow 49, L elbow 18, R wrist 28, L wrist 7, R shoulder 4, L shoulder 2, finger snaps 6.
+- **The worst are in verse1, around 48's tucks and the hand-off:**
+  - follow3: right wrist 981-987 and 1075-1076, up to 44.7 cm; right elbow 966-967, 986-987, 1047-1048, 1060, 1069 and 1075-1076, up to 40.3;
+  - follow6: right wrist up to 36.5; right elbow up to 34.5, at 966-967, 987, 1047, 1061-1063 and 1075-1076;
+  - follow0: right elbow 6.7.
+  - These are her hand jumping between seats or tables in one frame. 1075-1076 sit at the window's end, so they may be the window edge; the whole-span solve will tell.
+- **Rotation1, follow3** (beat 60):
+  - right elbow 13 snaps, at 1224-1235 (the lead-in), 1252 and 1300-1301, up to 9.2 cm;
+  - right wrist 7, at 1225-1231, 1280 and 1284, up to 6.1;
+  - shoulders at 1253-1262, up to 2.4.
+- **Chorus1:** follow6 right 1500-1505, up to 5.5 cm.
+- `out/report_XG.txt`; `out/kinks_XG.txt` has the gate's own list against its base windows (R elbow 78, L elbow 26, R wrist 30, L wrist 16, shoulders 4 and 2, finger snaps 6).
+
+**The other standing checks** (`out/checks_XG.txt`, `out/wing_XG.txt`):
+- **The lean diff:** followers' joints and leads' hands are identical with and without the lean (all 0.00000, chorus1).
+- **Wings:**
+  - rotation1 has 19 wing arm-frames against the base windows' 3. The new run is follow3's right, 1229-1316: elbow up to 12 cm, 21° behind, angle 90. That is D29's hold, and it was known.
+  - chorus1 has 19 against 11: follow6's right, 1439-1500.
+  - verse1 has 24 against 23; verse3 11 against 12.
+
+**Skin through cloth: not checked on this gate, and how it will be.**
+- **The bakes can't show it.** Their body meshes aren't the render's: follow3's has 7,840 vertices against base.017's 19,158.
+  - A numeric check on the bakes (`skin5.py`) found only 1-2 neck and head vertices through her collar, up to 11.1 mm at 1258 on both QH8d and QH8e_D29.
+  - It missed the Spine2 and RightArm skin that stage 3y found on the render meshes over the same frames (60 of 86 frames, 5.54 mm). It is not used for any result.
+- **What is known:**
+  - Her own skin through her shirt: follow3 at 1190-1360 only (stage 3y, `skinfix3y.py`). It is fixed at render by `skinpush3y.py`, for follow3 only.
+  - Another body's skin through clothes, the wound guardrail (`skin_through.py`): the installed animatic had 56 hits (PL126); round 42's verse3 and D had 0 (PL129) (read).
+- **For the install:**
+  - `skinfix3y.py`'s scan for every figure on the whole solve (Blender, the render meshes; about 2 min for 86 frames of one dancer);
+  - the render-time push generalised to every figure that needs one;
+  - `skin_through.py gate` on the whole solve, about 75 min (part 5, step 5).
+- Scanning the 17 windows now would take about 14 dancers × 17 windows × 2-3 min, 2-3 h at 4 Blenders. Not in this plan's time.
+
+#### 3. The class, D, the clones and the crowd, solved from the base
+
+**The route** is PL123's frozen copy, read; it is how round 41 installed (decisions 138-140). One frozen code copy and one config of record solve every floor in scratch, under `run3.py` (at most 3 Blenders). Everything is then placed, checked and installed in one go.
+
+The jobs are in `scratch/m3_dance/r41i/jobs_final.txt`:
+- **The class, 8 spans:** `span_checks.py <span>`, with `CLASS_OUT` and the whip list.
+- **D:** `dance_clones.py -- solve`, with `CLONE_RIG=config/clone_rig_D.json`, and D's variants with `CLONE_VARIANT` = 0 and 2-6.
+- **The clones:** `dance_clones.py -- solve`.
+- **The crowd:** `dance_crowd.py -- solve <group> <span>`, 42 group-spans (groups 0-7 over five spans, plus group 0 over chorus2 and rotation2).
+- **Lean against no lean:** `LEAN=0` win.py and `nolean_D.py`.
+- **The scenes:** `dance_scenes.py -- door|s13|leavers|stranger`.
+- **Then:** `final_finish.sh` (the crowd merged; the clones, bridge, D and variants placed), `install_list.py` (335 rows), and `scratch/m5_review/r41i/install.py`, a dry run then `go`.
+
+**Reused:**
+- the code, `fz2_s3q_QH8e`, frozen again as one copy with whatever round 42 still fixes;
+- the config, cfg/QH8e_D29.json, frozen as the config of record;
+- r41i's runner, jobs format, `span_checks.py`, `final_finish.sh`, `install_list.py` and `install.py`. `span_checks.py` loads helpers from r41g, so r41g stays;
+- r42's gate scripts, `joints.py`, `sandwich.py` and `contact.py`.
+
+**Not reused:**
+- **The footwork plan caches.** Their key includes `dance_steps.py`'s bytes, and QH8e's differs from the installed one (follow3's tuck model at 60). The crowd's 8 groups, the clones, D and its variants all re-plan: 15-30 min a floor on one core, in parallel, so 30-45 min (read).
+- **The prelude.** It is still pre-grip (D141), and part 1's census fails it.
+
+**New since round 41 (read; the path count checked):**
+- **The code changes as well as the config.** QH8e's dance.py differs from the installed one by 3,881 diff lines, and its dance_steps.py differs too. In round 41 only the config changed.
+- **The config reads 58 data files (107.3 MB) by absolute scratch paths** (checked: 58 paths, all present). 41 are in r42/cfg and 17 in grip2:
+  - rig_table7, 8 and 12 (39 MB);
+  - the m8 chains;
+  - the m11, m12, m15 and m16 hand-offs.
+  - `scratch/` is git-ignored, so nothing pins them. They need a stable home outside scratch, listed in MANIFEST and kept out of git (107 MB), with the paths rewritten.
+  - Then one span is re-solved and compared to 0.0 against the original, the way `final2` was proved.
+- **The legs and hips against installed 0.000 check** will fail for follow3 at beat 60, by design: D29's body. It is listed as the one known exception.
+- **The crowd has never been solved on r42's code;** every r42 solve was a class window. Its 67 upright tucks fall under D215's gate, and its tables (part 1) come first.
+- **The crowd's built rig against its joints** didn't run in round 41. It runs this time.
+
+**Run times:**
+- **Round 41's queue (CPU seconds a job, 3 at once):**
+  - the class 3,088 s (verse1 563, chorus1 505, chorus2 467, verse2 437, verse3 373, rotation1 309, chorus1_tail 258, rotation2 176);
+  - D 159 s, its checks 153, no lean 149;
+  - D's variants 95-160 s each;
+  - the clones 123 s;
+  - the crowd 9,924 s (93-381 s a group-span);
+  - placing about 20 s.
+  - In all, 1 h 42 min, plus 10 min of re-solves under final2.
+- **r42's code is about 1.35-1.45 times slower:** rotation1 took 309 s in round 41 and 417-441 s on r42 (`win_QH8e_D29r.log`, `win_QH8dr.log`). This gate's 17 windows took about 20 min at 4 Blenders.
+- **The estimate:**
+  - plan caches 30-45 min;
+  - the solve about 2.5 h at 3 Blenders, or about 2 h at 4 (memory allows 4 at about 12 GB each);
+  - solve scratch about 1.5-2 GB.
+
+#### 4. The install and the re-render
+
+**The install** (read; PL117 and PL124's order):
+- **Before:** the install gate on the whole solve (part 5's step 5), then `install.py` dry run and `go`, with sha256 checked before and after.
+  - The replaced files are archived; round 41's archive was 214 files, 0.63 GB.
+  - The coordinator commits.
+- **The re-pin:** `config/m5_animatic.json` → `rig_pin`:
+  - `commit` (now 61ff588);
+  - 14 `files`: dance.py, dance_steps.py, dance_body.py, dance_crowd.py, dance_clones.py, dance_scenes.py, and the configs including grip_rig.json;
+  - `dir` = scratch/m5_animatic/pinroot.
+  - `animatic.py pin` copies those files from the commit, so the install has to be committed before the pin.
+  - The 58 data files have to be pinned as well, or put in a home that's fixed and under the manifest.
+- **After:**
+  1. `pin`, with the pinned hashes equal to the working copies;
+  2. `rig_vs_joints` from the pinroot;
+  3. `animatic.py poses --windows … --force`, then `pose_check` ("all newer and exact");
+  4. `hand_check.py` again: `repin.py plan` builds its list from the old hand check in `log/drafts/m5_cameras6.md`, and its FIRST and HAIR lists need updating;
+  5. `crowd_size.py`, and `renders/m5/animatic/logs/procs.txt` set to 3 or 4;
+  6. `repin.py run --queue N --commit H` for each queue;
+  7. per slice: `check`, `windowcheck`, `tracks`, `overlays`, `edit`, `sheet`;
+  8. the skin sweeps (`scratch/m5_poke/queue.sh`).
+
+**The re-render** (read): 960×540, 30 fps, 12 samples, in four slices:
+
+| Slice | Shots | Frames |
+|---|---|---|
+| 1 | S1.1-S4.7c, S4.7d | 0-2396 (79.9 s) |
+| 2 | S5.1-S7.6, S6.9a, S7.2a | 2397-4466 (69.0 s) |
+| 3 | S8.1-S9.9 | 4467-5781 (43.8 s) |
+| 4 | S10.1-S12.4, S11.8a | 5782-7967 (72.9 s) |
+
+- **The shots:** the 75 cut-list shots are 93 shot folders with the lettered inserts. Round 41 re-rendered 71 of them (70, plus S1.3 at the end). The shots without dancers, and S1.1/S1.2, stayed.
+- **Round 41's run (PL124):**
+  - pin 00:14;
+  - poses, 50 jobs, 00:23-01:24;
+  - three queues, 70 shots, 0 failed, 01:28-04:57 (3 h 29 min);
+  - edits and sheets to about 05:08;
+  - sweeps 05:11-05:33;
+  - about 5 h 20 min in all.
+  - The class solve inside each class shot was 67% of the shots' time.
+- **On r42's code, about 1.4 times slower:** about 4 h of shots at 3 queues, about 3 h at 4, and 6-7 h for the whole re-pin with its sweeps.
+- **Skin through cloth at render:** `skinpush3y.py`'s render-time fix is one dancer per push file, for follow3, through shotcam.py. For the animatic it has to be in the pinned render code (`blender/m5_animatic.py`), with a push file for every figure that needs one.
+  - Its scan (`skinfix3y.py`, Blender, on the render's own meshes) took about 2 min for 86 frames of one dancer.
+  - Generalising, building and scanning: about 2-3 h before the re-render.
+- **Decide before the re-render** (or it costs a second one):
+  - the rings (D149);
+  - the thumb stand-in (D142-143);
+  - D143's seven held re-renders, and the five shots stale against the ninth camera pass (S4.7, S4.7b, S6.8a, S6.9, S12.1);
+  - whether the prelude is solved (D141; `repin.py` leaves it out).
+- **Unproved (PL127):** the archiving of `poses --force` and of real renders. `timing/shot_times.json` says 3943 where the plan says 3939: don't re-run `scripts/shot_times.py` without the plan's `edit_cuts` (D144).
+
+**Disk:** 30 GB free of 1007 GB (97%), on one volume. The project takes about 144 GB: scratch 82, renders 44, archive 16 (checked), assets 1.9.
+- **What the rest of round 42 needs:**
+
+| Item | GB |
+|---|---|
+| Solve scratch | 1.5-2 |
+| Whole-solve gate bakes (this gate's bkXG is about 0.3 for 17 windows; the whole song is about 2-3) | 2-3 |
+| Skin bakes | 0.1-1.1 |
+| Install archive | about 0.6 |
+| Poses | 0.3 |
+| The re-render: 71 shot folders, frames plus frames_edit (`repin.py` moves each old folder into `archive/m5_animatic_superseded` on the same disk, so the new renders add their full size) | 6.8-7.8 |
+| Overlays, slices and sheets | about 0.5 |
+| **Total** | **about 12-15** |
+
+  That leaves about 15-18 GB, at 98%.
+- **What could go off the disk or be made lean.** Nothing is deleted. Each move needs space somewhere else, from the human, or a ruling. Largest and safest first:
+  1. **`renders/m5/hold_stage*/` frame PNGs, 15.6 GB** (read, GB: 3p 7.52, 3w 1.75, 3z 1.68, 3x 1.67, 4b 1.27, 4c 0.95, 3q 0.47, 4a 0.23, 3y 0.12). Frames of clips already encoded, sent and logged; the mp4s and sheets (about 0.3 GB) stay. Checked: `du -sh` gives 7.2G (GiB) for the whole of hold_stage3p.
+  2. **`scratch/m3_dance` r15-r41h, and render_par, render_par2 and render_ser: 32.8 GB.** Keep r41g (`span_checks.py`'s helpers) and r41i (the undo path) until round 42 is accepted.
+  3. **`scratch/m3_dance/grip2`: 31 GB** (checked). Freeze the 17 files the config reads first. Keep m28 (3.5 GB, "kept for the return", D215) and m3/controls (`sandwich.py`'s controls). About 27 GB.
+  4. **`archive/`: 16 GB** (checked; m5_animatic_superseded 7.3, the m3_grip2_round* folders about 4.3, r42_stage4b/4c 1.6, m4 1.2). Moving it off-disk breaks nothing.
+  5. **r42's bakes for superseded bases: 6.8 GB in 287 folders.** Keep QH8d, QH8e_D29, the R* and XG. Of `rx/` (5.8 GB), keep the same.
+  6. **Old review stills, about 7 GB:** scenes_review32-35, clones_review(31), skin, looktest(2), crowd.
+  7. **`scratch/m5_archtest`: 2.4 GB**, PL127's proof-of-archiving copy.
+  8. **`renders/m3/dance/<span>/preview|guides|strips`: about 5.9 GB.** Check first: they sit beside the installed npz and json, which stay.
+- **Lean from here on:**
+  - no frame folders kept for rig clips beyond the mp4 and sheet: frames written to scratch, encoded, then moved off with the rest;
+  - test bakes archived only when a result rests on them;
+  - the re-render's superseded shot folders moved off-disk once the new slices are approved.
+- **Before the re-render:** at least items 1 and 4 off the disk, about 31 GB, so the run doesn't end near 99%.
+
+#### 5. The order, the times, and what goes to the human
+
+Times are elapsed, with the machine free and at most 4 Blenders or 8 workers. The guesses get rougher the further down the list.
+
+**0. Now (this plan, to the agent): the rulings that set the size.**
+- **The injury line on the base.** Under decisions 183/198, every tuck and hand-off in the windows fails it, except D29's own 1235-1320. I propose:
+  - **(a) Her hand turns in his loosely closed fingers** about her palm's normal, wherever her joined arm would pass the line. Built once in the rig, for every joined pair. D215's untried idea; it changes the human's grip, so it goes to the human.
+  - **(b) Free arms get one generic limit** in the arm solve: the forearm's turn held inside the line, the rest carried by the shoulder and wrist.
+  - **(c) The static poses are fixed as poses:** the prelude leads' left forearm, and the freeze and bridge leads' right forearm.
+  - The alternative, clearing each tuck by hand as at beat 60, is many rounds.
+- **Beat 60's lead-in (1220-1230) and exit (1321-1340):** fixed in the bridges, or shown as named faults (D215 lets the agent decide).
+- **For the human, with the plan:**
+  - (a) above;
+  - proposal 293, the cloth rule;
+  - her wrist in the lean;
+  - the whip's B, as is;
+  - the rings, before the re-render (D149);
+  - the downward turn (D188);
+  - the free spins' styling and number (D140);
+  - storage off this disk for about 31 GB (part 4, items 1 and 4) before the re-render.
+
+**1. The hand turning in the grip (round 42, stage 6), about 1-2 days.**
+- Build it in `dance.py`'s hold solve.
+- Gate it on the 17 windows: about 45 min at 4 Blenders and 8 workers, as this one ran (windows 19 min, bakes 7, sandwich 4, contact 14).
+- The contact rules still hold: the cup, seated, nobody grabs, never over, never sandwiched.
+- **To the human:** one clip set with a sheet: beat 84, a class swivel (171), the whip at 203, a hand-off (179). 540p, as before.
+
+**2. What's left from parts 1 and 2 on the new base, about 1.5-2 days:**
+- **The joined frames that fail the gate:** the sandwiches and overs, the whip grip's way out at verse3 4085-4165, verse3 4165-4170 right to right, beat 192, 1927, verse1 923-924. About 4-6 h.
+- **Beat 60's two bridges**, D29 untouched. About 2 h.
+- **The class's stand-in hand-offs** (179, 185, 192, 209) and **hand-backs** (126, 137), and **the class's exits**, which were never built. About 6-8 h.
+- **The whip's A, E and the thumb** (D150), then lead 1's thumb stand-in off. About 3-4 h.
+- **The free arms' limit and the static poses.** About 2 h.
+- **Snaps** against D137's limits on the last gate. About 1 h.
+- One full gate at the end (about 45 min).
+- **To the human:** a clip set of the fixed spots, with a sheet.
+
+**3. The crowd's tables, about 4-6 h** (it can overlap step 2's solves):
+- the 13 failing entries;
+- the 4 pairings with no hand mesh, framed out;
+- the 67 upright tucks, under (a);
+- the five worst whips' table, or a ruling that drops it.
+
+**4. The freeze, about 1 h:**
+- one code copy and one config of record;
+- the 58 data files moved to a fixed home under the manifest, and the paths rewritten;
+- one span re-solved to 0.0 against the original.
+
+**5. The solve and its gate, about 5-6 h, unattended:**
+- plan caches, 30-45 min;
+- the class, D and its variants, the clones, the crowd and the scenes, about 2-2.5 h at 4 Blenders;
+- the gate on the whole solve, about 3 h:
+  - joints.py on every arm-frame, about 10 min;
+  - bakes of every joined frame, then sandwich.py and contact.py (`--arm-skin`);
+  - `skin_through.py gate`, about 75 min;
+  - kinks, wing_check, whip_arms, the lean diff, the built rig against the joints (the crowd's too);
+  - `skinfix3y.py`'s scan per figure.
+- **To the human, before anything is installed:** the gate's report, one contact sheet of the class at every tuck frame, and the named faults.
+
+**6. The install, about 30 min:** the dry run, then `go`, sha256 before and after, the replaced files archived. The coordinator commits.
+
+**7. The re-pin and re-render, about 6-7 h, unattended:**
+- the pin, the poses, the hand check;
+- the shots in 4 queues, about 3 h;
+- the edits, sheets and sweeps.
+- **To the human:** the four slices and their sheets.
+
+**In all:** about 5-7 working days to the four slices: 3-4 of rig rounds, then about one of unattended solve, gate and render.
+- **Four stops for the human:** the rulings now, the grip's clips, the fixes' clips, and the gate before the install.
+- **Disk:** none of it fits after the re-render without part 4's moves.
+
+#### What ran, files, slips
+
+**Commands** (in `scratch/m3_dance/r42`; my Blenders under `ulimit -v 12582912` through launch4.lock):
+- `cp -p cfg/QH8e_D29.json cfg/XG.json` (cmp equal).
+- `launchS5.sh` is launchS4.sh with:
+  - the code directory from `FZ` (default `fz2_s3q_QH8e`);
+  - `ulimit -v 12 GB`.
+- `g5_gate.sh` is g3p_gate.sh with:
+  - the same code directory;
+  - the rotation bake asked to 1320 (the window's capture ends at 1316, so it stops there);
+  - the ulimit.
+- `ARM_DIAG_FULL=1 ./g5_gate.sh XG bkXG`, 16:30:40 to 17:14:49, 44 min: windows to about 16:49, bakes to 16:56, sandwich to 17:00, contact to 17:14 (`logs/g5_gate_XG.log`), then `./s3p_report.sh XG scratch/m3_dance/r42/bkXG`.
+- **New `joints5.py`** (v2; old copy `old_joints5_v1.py`): joints.py on both arms of every dancer of a joints.npz, every frame. It reports:
+  - injury runs with their reasons;
+  - frames by joint group;
+  - each reason's worst excess. For the combined reasons (high, arm out and back) that is the value, not an excess.
+- **The census of the installed song:** `joints5.py renders/m3/dance/<span>` for 16 spans (xargs -P 2, about 4 min), then `cen5.py` → `out/cen5_m3.txt`. The windows: `out/joints5_XG/`, `out/cen5_XG.txt`.
+- **New `cen5.py`** (v2; old copy `old_cen5_v1.py`; the first summary is `out/old_cen5_m3_v1.txt`).
+- **New `split5.py`:** the injury arm-frames by joint, by how far past, and at the measure's singularity or not → `out/split5_XG.{txt,json}` and `out/split5_m3/`.
+- **New `inj5.py`** (v2; old copy `old_inj5_v1.py`): the injury line on the joined frames the gate's sandwich files list, and (v2) on every baked frame of both dancers' arms → `out/inj5_XG.{txt,json}`.
+- **New `sw5.py` and `ct5.py`:** sandwich.py's and contact.py's results by window, pair and frame → `out/sw5_XG.*`, `out/ct5_XG.*`, `out/ct5arm_XG.*`. ct5.py's first file match was a glob that also took the arm-skin files. It crashed on them before writing anything, and the match is now a regex.
+- **New `arm5.sh`:** `contact.py --arm-skin` on the tuck pieces, within the worker cap (see the slips).
+- **`./s3p_report.sh XG scratch/m3_dance/r42/bkXG`** (from 17:14; `out/report_XG.txt`): the 3j-3p reports' sections on XG, as for QZ. The snaps against H3L above are from it. It finished at 17:21, 1,377 lines (logs/s3p_report_XG.log: REPORT3P_DONE).
+- **New `skin5.py`** (v3; old copies `old_skin5_v1.py`, `old_skin5_v2.py`): skin through cloth on a bake, without Blender. **Not valid; not used for any result.** The bake's body mesh (7,840 vertices for follow3) isn't the render's (base.017, 19,158). On QH8d's bake it finds only 1-2 neck and head vertices through the collar (up to 11.1 mm at 1258) and misses the Spine2 and RightArm skin that stage 3y's `skinfix3y.py` found on the render meshes (60 frames, 5.54 mm).
+
+**Slips:**
+- `skin5.py`'s first version (minutes old) was changed in place before its old copy was made, so it isn't kept.
+  - It counted skin whose own nearest point was 15 mm from an open edge, and so flagged 20 mm "through" on every frame.
+  - The kept copies are the edge rule (v1) and the rest-pose candidates (v2).
+- `joints5.py`'s first census kept only the first word of each reason. It is moved aside whole to `out/joints5_m3_v1/` (32 files) and was rerun with v2. The no-lean window `XGc0` was read once with v1 and read again.
+- The rotation pieces: I asked for 1176-1320, but the window's capture ends at 1316, so `bkXG/r14` holds one frame (1316). 1317-1320 is in PL189's `bkW_QH8e_D29/c60c`.
+- A stage 4c wait loop (`until … ! pgrep -f "mesh4c.py bkW_QH8d_R2"`) never ended, because pgrep matched the loop's own command line. Stopped with TaskStop at about 16:38; it had started nothing.
+- The gate's contact step is `contact.py --every 1` as in QZ's gate, not PL172's `--arm-skin` of record. See part 2 for which pieces have the arm-skin read.
+- **`arm5.sh`, the arm-skin runner, took four versions** (old copies `old_arm5_v1.sh` to `old_arm5_v3.sh`; logs `logs/old_arm5_XG_v1.log` to `_v3`):
+  - v1 counted the bash and timeout wrappers as workers, so it never launched. Stopped by PID.
+  - **v2 ran alongside the gate's sandwich step and was still running when the gate's own 8-wide contact step started: 15 Python workers for about 2 minutes, over the 8 allowed.** I stopped its runner and its 7 contact processes by PID at about 17:00. Their partial logs are in `logs/old_arm5_partial/` (7 files); they wrote no json.
+  - v3 waits for the gate to end. It was stopped by PID before launching anything, to lower its cap.
+  - v4 caps itself at 7, leaving one worker for the report. It ran 17:14 to 17:21.
+
+**Manifest, disk, state:**
+- `mf2.py`: rc 0, 80,034 files (`logs/mf2_5.log`). The count is unchanged: everything this stage wrote is under scratch/, which isn't listed.
+- Disk: 29 GB free on / (98% used, from 30 GB at the start). bkXG is 287 MB.
+- No Blender or worker of mine is running. Nothing was installed, committed or deleted.
+- The two reading agents' reports are folded into parts 1, 3 and 4.
+
+#### Lead agent's review
+
+- **Asked for** (after human interventions 87 and decisions 215): a plan for the rest of round 42 to the install, with the install gate run on the parked base. No fixes, no install.
+- **The finding sets the size:** joints.py's injury line fails almost everywhere.
+  - On the base: every tuck and hand-off except D29's own 1235-1320.
+  - In the installed song (round 41, the dance the human has seen in the animatic): 26,946 arm-frames, mostly forearm turns.
+  - The cause is the one the parked tuck hit: her hand is fixed in his while she turns, so her forearm winds.
+- **My re-checks:**
+  - **The prelude.** I measured lead0's left forearm at frames 0 and 161 from the installed `renders/m3/dance/prelude/joints.npz` with my own geometry (the knuckle line, index to little, against the elbow's plane about the forearm). It reads 133 degrees supinated, the hand palm up with the elbow bent 54. That is 53 past the 80 limit, as the census says.
+    - My first pass had the knuckle line reversed and read 47; corrected.
+  - **The installed verse 1.** joints.py read directly on follow3's right arm gives pronation 80-91 at 1010-1042 and 125-153 at 1050-1054 (the line is 80).
+  - So the census's reads are real by the project's measure, not a fault of the reader.
+  - The rest I take from the rig's logs.
+- **My rulings** (within the standing rules; decisions 178, 215):
+  - **(b) Free arms get the generic limit:** the forearm's turn held inside the line, the rest carried by the shoulder and wrist.
+  - **(c) The static poses are fixed as poses:** the prelude leads' left forearms; the freeze and bridge leads' right forearms, 0.5 past.
+  - **Beat 60's lead-in (1220-1230) and exit (1321-1340, her wrist up to 120 past) are fixed, not named.** Under decisions 178 an injury blocks installing, and D29 itself is untouched.
+- **To the human:**
+  - **(a)**, her hand turning in his loosely closed fingers wherever she turns under a joined hand, built rig-wide. It is decisions 215's untried idea, and it changes the human's grip (human interventions 54-55), so it is the human's call.
+  - **The rest of the plan's questions wait for their step:** the cloth rule, her wrist in the lean, the whip's B, the rings, the downward turn, the free spins, and storage before the re-render.
+- **Disk:** the plan's own figures are about 12-15 GB for the rest of round 42 and the re-render, against 29 GB free. Its eight candidates to move off the disk need space from the human or a ruling; nothing is deleted.
+- **Machine:** the arm-skin runner overlapped the gate's contact step and ran 15 Python workers for about 2 minutes, over the 8 allowed. The rig found it and stopped 7. Noted.
+- **Not looked at by eye:** no clips were made. The plan's numbers are the gate's reports.
