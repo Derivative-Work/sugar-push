@@ -1085,3 +1085,36 @@ Append-only. Every human action: when, what, and why.
   - Her hand pivots further in his loose cup than about 125 degrees, past the cup's other end if the solve needs it, or swivels more freely around his fingers.
   - Not chosen: her arm taking more of the turn, or his arm at the edge of its range. The solve doesn't buy its pass there.
 - **Done by the agent:** decisions 207; round 28 resumed with it.
+
+## 80. 2026-12-10 — The hands should feel natural through the turn, never tense, and only unusual at the end; every stretch of D29 reads wrong; keep trying for the cup
+
+- **Shown before** (renders/m5/hold_stage3z/animatic_QH8e_D29/, production log 189): the rig's QH8e_D29, the tuck at 60 with D29.
+  - The first hold with both arms solved and passing at every frame.
+  - Half speed, cut to 1235-1320, in five views (side075, herback, hisside, wide3m, front_right50), plus the side view's still sheet.
+  - Named faults:
+    - the end is her fingertips on his upturned palm, not the cup, and her thumb isn't up;
+    - a sandwich at one point pair at 1289;
+    - mid-step sandwiches at 1279-1286, and his index over mid-step at 1241;
+    - her hand turning 24 and 21 degrees a frame at 1237-1238;
+    - his palm partly see-through;
+    - QH8d's earlier counterclockwise late turn.
+- **Asked:**
+  1. Which stretches read wrong? The stretches offered:
+     - the push (1235);
+     - palm to palm, fingers up, overhead like a high five (1247-1262);
+     - both hands tipping over together, her wrist bent (1265-1271);
+     - her hand flat on his upturned palm (1280-1288);
+     - her fingertips curled onto his upturned palm to the end (1290-1320).
+  2. What should the end be?
+- **Answers** (verbatim):
+  1. "put a bias for more natural feeling hand positions during the turn -- it shouldn't ever feel tense, just unusual at the end". All four stretches were picked: "Overhead high five", "The tip-over", "Flat on his palm" and "The end".
+  2. "Keep trying for the cup (Recommended)".
+- **Read as:**
+  - Through her turn, both partners' hands, wrists and arms stay in comfortable, relaxed positions:
+    - well inside their natural ranges, not just short of injury;
+    - no joint held near its limit;
+    - no fast twists.
+  - Only the end may be unusual: the inward-facing cup, which human interventions 75 already called the edge of what feels comfortable for the lead.
+  - None of D29's stretches is kept: the overhead high five, the tip-over, the hand flat on his palm, and the fingertips curled at the end. The solve looks for a more relaxed path.
+  - The end stays decisions 206's cup: his cup facing inwards, her thumb up, her fingers in his cup.
+- **Done by the agent:** decisions 208; the hold's round 30.

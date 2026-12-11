@@ -4161,3 +4161,37 @@ Decisions 202-206; human interventions 74-79.
 - **Hard at every frame and between frames, for both arms:** the injury tier, the shoulder models K1-K4, no flips, his index never over, never sandwiched, and the cup loose.
 
 **To name to the human with the next clips:** QH8d's late turn, at 5.15-6.95, ran counterclockwise, against decisions 202, with the palms edge-on. The human wasn't told when QH8d was shown.
+
+## 208. 2026-12-10 — A comfort bias through the turn: both arms inside their natural ranges and away from their limits until the end; the cup stays the end's target (agent, from human interventions 80; for M5)
+
+Decisions 202-207; human interventions 74-80.
+
+**Through her turn** (from the push at 1232 until her chest's turn is done, about 1300 at 60), for both arms:
+- **Inside joints.py's natural tier at every frame, as a hard line.** In D29 his wrist was bent back about 90 degrees at 1280-1288, and her wrist flexion and K4 sat within 0.1-1.4 of their limits. That is what "tense" looks like in the numbers.
+- **Comfort costs weighted heavily** (shoulder27's C1-C5, on him as well as her):
+  - headroom to every limit;
+  - shoulder axial rotation near neutral;
+  - the elbow inside 15-110 degrees of flexion;
+  - the wrist near neutral, against the palms' natural limits (flexion 40, extension 65, radial 20, ulnar 25);
+  - the forearm near neutral.
+- **The rates kept well under their limits** (C7: under about 70% of K1-K3, and of her K4).
+
+**At the end** (after her turn, to 7.15):
+- past the natural tier is allowed and reported;
+- the injury line stays hard;
+- "unusual at the end", as human interventions 75 described the lead's hand.
+
+**Unchanged:**
+- the hand rules, at every frame and between frames;
+- the forearms' winding;
+- the bodies, feet and distance as danced;
+- the human's motions (the cup at the push, fingers to fingers through the pivot, the cup at its other end);
+- the end's targets from decisions 206 (his cup facing inwards, her thumb up).
+
+**Not prescribed:** the hands' path through the turn and the shape of the connection between the push and the end. D29's overhead high five, tip-over, flat hand and curled fingertips all read wrong to the human, so the solve looks for a more relaxed path rather than refining D29's.
+
+**If comfort can't be met on these bodies** with the danced turn, the solve reports what binds (which joint, which frames, by how much) before anything is relaxed. That goes to the human.
+
+**D29b** (built before this answer, production log 190) refines D29's path and isn't shown. Its between-frames check and finer ease carry over.
+
+**For the next render (the agent's call):** the figure kit's skin rendered opaque at render time, so his palm no longer shows her face through it.
