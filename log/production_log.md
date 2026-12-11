@@ -40716,3 +40716,292 @@ Her arm is blocked under every cap, so her numbers are from the soft elbow run, 
     - D2, palm up as in D29, her arm natural and hard, his natural as a heavy cost with injury hard, the hands up to 45 cm higher. It prices the palm-up way in his arm.
   - The question to the human: through her spin, which way her hand turns in his and which way his palm faces.
   - Still open: the hand-off upstream (1225-1231) and the exit after 1320.
+
+## 193. 2026-12-11 — M3/M5: the hold's round 31, the halo (his hand above hers, her hand turning with her body): the pivot now carries her spin (-186 in the world), his arm stays inside its natural range at every frame and the cup's other end is reached, but her arm crosses the injury line where the hands' turn runs out of time with her body, before her spin and in the settle back; her thumb ends down; no D31 (built by a subagent, reviewed by the agent; decisions 209-210; production log 192)
+
+### Round 31 (the hold agent, after production log 192 and human interventions 81-82; about 1.5 hours at up to 6 workers)
+
+**The brief.** The coordinator re-read round 30's r30h40:
+- Its split is her arm -480, the pivot +80, his hand +12, against D29's -168 / -100 / -119.
+- Its pn_z is -0.6 to -0.95 at 1232-1248, then about 0 at 1252-1276: his palm down, then vertical.
+- So with pn down or level, the library's direction (theta decreasing) turned her hand against her spin, and her arm had to wind about 480 degrees.
+- Her swivel jumps between two families exactly at her injury frames.
+
+Two diagnostics were briefed:
+- **D1, the halo:** his hand above hers through her spin, her hand turning with her body (theta increasing about pn), then settling into the cup at its other end.
+- **D2:** palm up, with his natural tier as a heavy cost.
+
+**The human then chose the halo** (human interventions 81, decisions 209: "His above, hers turns with her (Recommended)"). D1 is the main line; D2 is a comparison, run only if it doesn't slow D1.
+- If D1 passes as a path: D31 in D29's layout.
+- If it binds: report what binds first.
+
+**D1's set-up:**
+- New flat seats at theta -15 to +85, every 5 (flat31.json).
+- The halo library lib31d1.json is built beside lib28.json (lib31.py; lib28.json untouched).
+  - th = -theta, so the solvers' downward walk turns theta up (thsign -1). theta is kept as th_true.
+  - A: lib28's.
+  - F, flat only: -45 (lib28), -40 to -20 (flat28.json), -15 to +85 (flat31.json), and +90 to +240 from lib28's flat seats at -270 to -120. theta and theta-360 are the same rotation, so they seat identically.
+  - B: lib28's eases into the cup from -270, -260, -230, -180, -135 and -120, as from +90, +100, +130, +180, +225 and +240. From +225 and +240 the settle is clockwise.
+- The solvers read the library named by the LIB28 environment variable (default lib28.json): dp28, ref28, fin28, hop29, still28, notes28, exp28.
+- fin28's labels show theta (signed).
+- hop29 gets its own cache (hopcache31.json), because the cache is keyed by library indices.
+
+**D2's set-up:**
+- nat30.combine has a "cost" mode: wel per (degrees past each natural line/10)^2, plus C1n with the headroom floored at 0.
+- tab28 takes hisnat=cost and herfrom=tab30 (her strict arrays copied, his recomputed) → tab31h.
+- ref28 and elb28 take hisnat=cost.
+- **flat31.json** (flat28, theta -15 to +85 every 5, 3 workers, 9 min): every seat passes, deepest 0-2.95 mm, never sandwiched.
+- **lib31d1.json:** 87 entries; 64 F seats, 47 passing. The flat seats can't make the halo end to end:
+  - **+145 to +175 fails** (≡ -215 to -185 in lib28; round 28's flat28/flat28x reads): sandwiched (his middle and ring across her middle at +150, +165, +170; his index across her index at +155, +160) or his index over (+175).
+  - **+105 to +125 and +135 fail too.** That gap is 30 degrees wide (+100 to +130), and the coarse solve can cross 30 a step.
+  - **+140 to +180 is a 40-degree gap** with no flat seat. dp28's default (dth 15, 30 a step) can't cross it.
+- **lib31d1s.json (a comparison only):** the same library plus round 29's passing shaped seats across that gap: his index curled (+150, +160, +170, +175), his index lifted (+160, +175), and her fingers flatter (+150, +160).
+- **Coarse runs (pole down, the strict tables, D29's steps):**
+  - dp31a: flat only;
+  - dp31s: with the shaped seats across +145 to +175.
+- **The halo coarse solves (pole down, the strict tables, D29's steps):** dp31a (flat) and dp31s (shaped seats across the gap) both die at **1242**, in the ease from the cup at the push to fingers to fingers at -45 (all states still A). This is the same block as round 30's strict dp30s, before any pivot.
+  - **Diagnostics at 1242** (labelled; one rule each):
+
+| Run | Rule loosened | Result |
+|---|---|---|
+| d1 | forearm steps to 40 | still 1242 |
+| d2 | hands' steps (vmax 0.09, rotf 25, roth 20) | still 1242 (its log was overwritten by a misnamed D2 start and is lost; the result was 18/8/5/2/0 states at 1234-1242) |
+| d3 | her elevation soft (tab30_e) | passes 1242, dies at 1252 |
+| d4 | elevation soft + the pivot-axis rule off | dies at 1252 |
+| d5 | elevation soft + forearms at 40 | dies at 1252 |
+| d6 | elevation soft, path to 1250 (dp28 f1=, new) | at 1250 still in the ease (A2), the cup barely opened |
+
+  - **So the strict tier first binds on her elevation in the ease** (1236-1242), by about 1-5 degrees: round 30's elevation-soft fine solves run her at 145-150 there.
+- **Single frames, the halo library** (halo31.py; F seats in a table, in the region with the floor; pn within 60 of straight down = his hand above):
+  - **Strict (tab30):**
+    - pn-down states at 1244-1260 (6-186), but only with theta +40 to +225; at 1250-1252 only theta ≥ +70 / +100.
+    - **None at 1262-1278 with pn down;** any pn: 0-12.
+    - The 5 cm grid (tab30f) at 1262-1266: 3-15 pn-down states, theta +220..+225 or -45..-35.
+  - **Elevation soft (tab30_e):** pn-down states at every frame. Her least elevation among them:
+
+| Frame | Least elevation | Over 144 |
+|---|---|---|
+| 1262 | 166.8 | +22.8 |
+| 1264 | 163.0 | +19.0 |
+| 1266 | 156.0 | +12.0 |
+| 1268 | 149.1 | +5.1 |
+| 1270 | 150.6 | +6.6 |
+| 1272 | 148.1 | +4.1 |
+| 1274 | 148.9 | +4.9 |
+| 1276 | 147.7 | +3.7 |
+| 1278 | 144.5 | +0.5 |
+
+  - At 1262-1274 those states sit at theta -45 (≡ +315); from 1280 her elevation is inside.
+  - **Strict without the -5 cm floor** (a diagnostic): pn-down states at every frame 1248-1290 (27-1025). Theta ≥ +55..+130 at 1250-1258, only -45..+70 at 1262-1276 (≡ +315..+430), ≥ +55 at 1280 (≡ +415 on).
+  - **So the halo asks for theta past a full turn:** about her chest's 388, ending near +345..+430, not +180.
+- **Sent to the coordinator** (about 22:47): both binds with the amounts; the floor's role; the angle past the library.
+- **lib31d1.json was rebuilt once by mistake** (lib31.py rerun with its default out, after the peak= change). Same entries, same order and same seats; only the src strings differ.
+- **lib31d1x.json** (peak=405): forward to +405 from the same seats (lib28 -130..-45, flat28 -40..-20, flat31 -15..+45 as +230..+405). A clockwise settle back from +405 through the same seats to +180 (labels -410..-630), and the cup at its other end at +180 both ways.
+- **lib31d1xs.json:** the same plus round 29's shaped seats across +145..+175. Without them no route passes +140 to +180 on flat seats; it's a comparison.
+- **Running:**
+  - dp31xe: lib31d1xs, elevation soft, floor on (diagnostic (a));
+  - dp31D2a: D2, lib28, pole up, tab31h (her strict, his natural a cost).
+
+**The coordinator's redirect** (about 22:49): don't build the +405 route; dp31xe had already blocked at 1252 (log in stopped/dp31xe_redirected.log). Instead:
+- the end is about a half turn of her hand in his (human interventions 75: the other end of a two-sided cup; his hand ends inverted);
+- the split to aim for: the pivot about +180 (the halo sense), his hand about -150 to -200 in the world turning with her, her arm small;
+- his hand's yaw free to follow her (wyh/ycap), his arm's natural tier hard through the turn;
+- her elevation soft as the main line for now, floor kept (the coordinator is asking the human about 23 degrees in the spin and 6 at the ease);
+- (b) strict without the floor as a cheap diagnostic;
+- the gap crossed with the shaped seats or a B ease from +140 (report which);
+- D2 at low priority.
+
+- **His hand's turn among the halo's single-frame states** (halo31b.py, tab30_e with the floor, lib31d1s; his hand's yaw from his played hand at 1232):
+  - **1250-1258:** pn-down states at theta +70..+225; his hand -122..+88. Only 4-49 states have it turned 45 or more past played (theta 160-225, his hand -44..-122).
+  - **1260:** 43 states, 4 at theta 90-180.
+  - **1262-1274: no state at theta +90 to +180 at all.** The only states are theta -45..+10 (≡ +315..+370), with his hand -18 to -89 (her chest -162 to -293).
+  - **1276-1280:** theta +175..+225, his hand down to -178.
+  - So the reads at 1262-1274 aren't his hand held near played (it's turned up to 89 with her). No state has his hand turned with her and theta +90 to +180 there.
+- **dp31h1** (lib31d1s, elevation soft, floor, pole down, wyh 0): still dies at **1252**.
+  - Still in the ease at 1250; the pivot states at 1250-1252 need theta ≥ +70 / +100 (any pn), before her chest turns (-5 at 1252).
+  - The ease reaches fingers to fingers at -45 at 1244 at the earliest; +70 by 1250 is 19 degrees a frame.
+- **(b), strict without the floor, single frames** (halo31c.py, tab30, lib31d1s, pn down):
+  - **1262-1274:** the hands' highest offset is 10 cm below the danced path; 1276 needs 20 cm, 1278 10 cm. Elsewhere they can stay at or above it.
+  - Her ears are then 19.7-28.1 cm below the joined hands at 1262-1274 (7-16 cm across), and 8.8 cm at 1276 (27 cm across). The danced hands are 28.8-38.1 cm above her ears at those frames.
+- **Diagnostics running:**
+  - dp31h2: as h1 without the floor (zmin -0.3);
+  - dp31h3: as h1 with the pivot at 20 a frame.
+- **dp31h1-h6** (lib31d1s, elevation soft, his hand's yaw free; each a diagnostic):
+
+| Run | Change | Result |
+|---|---|---|
+| h1 | none | dies at 1252 |
+| h2 | no floor | dies at 1252 |
+| h3 | pivot 20 a frame | dies at 1252 |
+| h4 | hand steps (vmax 0.13, rotf 30, roth 25) | dies at 1252 |
+| h5 | h4 + forearms 40 + pivot axis off + dth 20 | dies at 1252 |
+| h6 | a quicker ease (na 3) | dies at 1252 |
+
+- **What removes the low angles at 1250-1256** (offsets with a joint state, floor on): with her natural and his static rules, theta -45..+60 has 0-7; with his natural, 0. So **his arm's natural tier** removes fingers to fingers there, before her chest turns.
+- **halo31d.py / halo31e.py** (theta alone, offsets and steps ignored; full circle on lib31d1x; elevation soft, floor, pn within 60 of down):
+  - Allowed theta: 1250-1256 about +70..+280; 1258-1274 about +180..+370; 1276-1278 +180..+280.
+  - Under round 28's static rules (tab28d), the halo is open from -45 at every frame.
+  - halo31e: a rise-then-settle route needs a peak of at least **+285** (at 1274) and **20 a frame** (none at 15).
+- **lib31d1ps.json** (peak=300, shaped seats): forward to +300; back clockwise from +295 to +180 (labels -305..-420); the cup at its other end on both sides (B at -180 and -420).
+- **dp28.py diagnostic options (round 31; defaults unchanged):**
+  - f0= with startall=1: every F seat free at the first frame;
+  - thlog=1: the live seats per frame;
+  - axhard=/axwin=: the pivot axis held within axhard of the pole in axwin, hard.
+- **ref28.py:** axwin= windows axlim (default every frame, as before); params record axlim/axwin.
+- **The coarse binds** (lib31d1ps, tab30_e, dth 20, na 3, wcup 5000):
+  - **1250-1252, the pivot's start: the hands' world-turn rates.** The route reaches +40 by 1248, but 1250 needs +70 or more.
+    - p1-p6 (floor, no floor, dth 25, steps, 10 cm floor) all die at 1252.
+    - p9 (no floor) passes only with **both** rotf and roth at 40; p10 (rotf 40 alone) and p11 (roth 40 alone) die.
+    - p7 (everything loosened) passes.
+  - **With the floor: the settle.**
+    - q48/q50 (any seat free at 1248/1250) and p12 (turns at 40) die at 1282: the live seats narrow to 230-245 at 1276-1280.
+    - From any seat at 1278 it passes (s1-s3), but from any seat at 1274 it dies (s4, s5). So it is the step down from the +285 peak.
+    - From 1274, loosening any one of these passes: his forearm cap (s9), her forearm cap (s10), or the anchor at 0.08 (s11; s7 0.13). Partly the 10 cm grid.
+  - **p13** (floor, turns 40, anchor 0.08) passes end to end. But it holds theta +225 through 1260-1282 with his palm 65-113 from down (edge-on or up), then pivots +70 after the spin and settles. It isn't the halo.
+  - p9 (no floor) also has his palm 60-94 from down at 1268-1278.
+  - **His palm held down (axhard 60, 1248-1284):**
+
+| Run | Floor | Result |
+|---|---|---|
+| p14 | on | dies at 1276 (live only at the peak, +285..+300) |
+| p16 | on, forearms free | dies at 1276 |
+| p17 | on, anchor 0.13 | passes 1276, dies at 1292 (one state left from 1288) |
+| p18 | p17 with zwin to 1300 | dies at 1292 (so not the region; from any seat at 1290 it passes, s12) |
+| p20 | p17 with dth 25 | dies at 1292 |
+| p15 | none | dies at 1292 |
+| **p19** | on, anchor 0.13, forearms free in the coarse | **passes end to end** |
+
+- **dp31p19's route:**
+  - theta -45 at 1240;
+  - +35 at 1244, +100 at 1248, +170 at 1252 (shaped seat), +175 at 1254, +245 at 1262;
+  - a peak of +300 at 1270;
+  - the settle back: 285 at 1274, 250 at 1276, 205 at 1280, 180 at 1284;
+  - the cup at its other end (B) from 1312;
+  - his palm 27-60 from down through 1248-1284; the hands at or above the danced path.
+  - The coarse forearms jump (her 76 at 1280-1282, his 55), so the fine's caps 15/21 may not hold.
+- **Sent to the coordinator** (about 23:12): answers to 1-5 and these binds.
+- **The fine chain h19 on dp31p19** (chain31e.sh: nat=elev; ref28 axlim=60 axwin=1248,1284, floor, D29's steps as steep costs; elb28 forearms 15/21 hard) is running.
+- **Stopped:** chain p9nf (its route wasn't palm-down); the hop log is in stopped/.
+- **The fine solve h19n** (on dp31p19, without the between-frames table to save time; ref28 du=4, as du=2 blocks at 1242; nat=elev; axlim=60 axwin=1248,1284; floor; D29's turn rates and anchor speed as steep costs). A labelled diagnostic:
+  - **The route:** theta -45 at 1238 → +30 at 1244, +100 at 1248, +150 at 1252, +225 at 1260, +295 at 1270-1272 → back to +265 at 1276, +215 at 1280, +180 at 1284 → the cup at its other end (B k6).
+  - **His palm:** 35-57 from straight down through 1248-1284 (pn_z -0.57..-0.82).
+  - **The hands' height:** -4 cm or higher from 1252 (-12 at 1244 before the floor's window).
+  - **The split (vsum2, world yaw):** her chest -388 = her arm **-169** + the pivot **-186** + his hand **-33** (his chest -24). So the pivot carries her direction, but her arm winds as much as D29's -168 and his hand doesn't turn with her: the fine keeps wyh=2.
+  - **ref28 over limits:** his hand 28 a frame at 1238. Margins short at 1233-1235, 1243-1245 and 1275-1277 (hers, about -95..-110) and 1247 (his).
+  - **elb28 blocks both arms at every rate (0.7, 0.85, 1).**
+    - **His arm:** inside every joint line (min margin 1.3 at 1247, radial deviation), but K1 10.1 and K3 5.5 at 1238, K2 11.6 at 1237; forearm step 15.9 against 15.
+    - **Her arm:** 27 frames over:
+      - 1234: internal rotation with high elevation, -47..-50;
+      - 1240-1245: **external rotation to -55** at 1241, wrist extension to -30;
+      - 1261-1264: elbow nearly straight;
+      - 1273-1276: elbow straight, radial deviation -17, external rotation -30.
+      - K1 34 a frame at 1241, K2 80 at 1283, K3 17.6 at 1241; forearm step 57.8.
+  - So **her arm fails exactly at the coarse binds:** the pivot's fast start before she turns (1240-1245), and the step down from the peak into the settle (1273-1276).
+- **Stopped:** hop29 for h19, with the table, since the fine without it already fails her arm. Its cache entries are kept in hopcache31ps.json; the log is in stopped/.
+- **Running:** h19w, the same with wyh=0 in the fine (his hand's yaw free there too), to see whether his hand takes the turn.
+- **h19n's frame read (fin28, from elb28's soft rows, both arms blocked).** Her arm is past the **injury** tier at:
+
+| Frames | Past injury |
+|---|---|
+| 1234 | internal rotation 104 past 70, at elevation 156 |
+| 1241-1243 | external rotation 128 / 103 / 92 past 90 |
+| 1242, 1244 | wrist extension 70-72 past 70 |
+| 1276 | external rotation 103 past 90 |
+| 1283-1284 | internal rotation 77 past 70, at elevation 160-162 |
+
+  - Her static rules fail at 1234, 1241-1244, 1261-1264, 1275-1276 and 1283-1284. His arm is clean in the read.
+  - **So D1 doesn't pass, and there's no D31.**
+- **h19n's hand rules** (fin28 + guard28, margins29b; solved without the between-frames table):
+  - At the frames: touching at every frame; sandwiched at 1244 and 1246; his index over at 1236 and 1256; fingers through at 1232-1233, 1254-1255, 1257 and 1283. The deepest is 3.26 mm at 1256.
+  - Between frames: 16 hard steps (S, I or more than 6 mm) out of 88; the worst is 8.61 mm at 1236.
+  - His static rules pass at every frame (least 5.1, radial deviation, at 1245). Hers fail: external rotation -38 at 1241, high elevation with internal rotation -35.5 at 1234 and -27.1 at 1283.
+- **Key sheets:** renders/m5/grip2/round28/keys28_h19n_1.png and _2.png (still28 keys, LIB28=lib31d1ps.json).
+  - The labels past +300 are the settle's labels, not theta: theta = 600 - label. So F+305 is theta +295 on the way back, and F+350 is +250.
+  - The above views show his hand over hers through the spin.
+
+**The coordinator's second message** (about 23:56):
+- Human interventions 82 / decisions 210: her elevation soft is approved (a heavy cost, reported per frame); the floor is confirmed; p9 is a diagnostic only.
+- On (i): try spreading the pivot's start over 8-10 frames, or report which of his joints forces theta ≥ +70 at 1250.
+- On (ii): report it if the fine still binds.
+
+- **h19w** (h19n with wyh=0 in the fine as well):
+  - The split: her chest -388 = her arm **-168** + the pivot -180 + his hand **-40** (his chest -24). His hand turns up to -73 against his chest at 1272, then back to +16..+35 by the end.
+  - The fine still exceeds its turn rates: his hand 29 a frame at 1239; hers 21.6 at 1244, 18.8 at 1245 and 20.8 at 1282 (against 20/15).
+  - elb28 blocks both arms at every rate. Her arm has 29 frames over (external rotation -48.5 at 1241; K1 38 at 1241; K2 68 at 1276; forearm step 56.8). His has 1 (1242).
+  - Its frame read was stopped for time (log in stopped/).
+- **(i) is already a spread start in the fine:** h19n/h19w run -45 at 1238 to +100 at 1248, about 14.5 a frame over 10 frames. Her arm then fails at **injury** at 1241-1244 (external rotation 92-128 past 90, wrist extension 70-72 past 70).
+- **What forces theta ≥ +70 at 1250** (halo31f.py: her natural with elevation soft, his injury tier only, the floor; his arm's least amount past natural over his elbow's circle):
+
+| Frame | theta | His least past natural |
+|---|---|---|
+| 1250 | -45..+15 | wrist flexion 26-38, or elevation 28-32 |
+| 1250 | +20..+40 | 16-20 (wrist flexion / elevation) |
+| 1250 | **+45..+60** | **shoulder elevation 4.5-8.3** |
+| 1252 | -15..+40 | 19-30 |
+| 1252 | **+45..+60** | **3-7** (elevation, arm behind the body) |
+| 1254 | -10..0 | pronation 11.3 |
+| 1254 | +5..+60 | 1-4.4 |
+
+  - So **his shoulder elevation about 5-8 past natural at 1250-1252** would open theta +45..+60 there, and the start could spread at 15 a frame. Fingers to fingers at -45 would need his wrist flexion about 35 past natural.
+- **(ii) in the fine:** the coarse-grid double steps are resolved (ref28's anchor stays within its limits; no anchor excess is listed). But her arm fails at the step down from the peak: 1273-1276 (elbow straight, radial deviation -17, external rotation -30; injury: external rotation 103 past 90 at 1276), and K2 68-80 at 1276-1283.
+- **Where round 31 stands:**
+  - D1 doesn't pass the frame read, so there is no D31.
+  - The route with the floor and his palm held down exists coarse only with both hands' turn rates at 40 and the forearms free in the coarse. In the fine, her arm fails at injury at the pivot's start and at the settle.
+  - D2 dies at 1242 (strict, her elevation in the ease).
+
+**Files:**
+- In scratch/m3_dance/grip2/m28/:
+  - h19n: ref28_, elb28_ (with the _r0.7, _r0.85 and _r1 runs), fin28_, base30_, guard28_ and notes28_ (notes28 run by me);
+  - h19w: ref28_ and elb28_;
+  - the coarse routes dp31a, dp31s, dp31h1-h6, dp31p*, dp31q* and dp31D2a (logs in logs/);
+  - the libraries lib31d1.json, lib31d1s.json, lib31d1x.json, lib31d1xs.json and lib31d1ps.json (lib28.json untouched);
+  - flat31.json;
+  - halo31.py and halo31b-f.py, with their JSONs;
+  - new diagnostic options in dp28.py (f0/startall, thlog, axhard/axwin), ref28.py (axwin) and lib31.py (peak=), all off by default.
+- Key sheets: renders/m5/grip2/round28/keys28_h19n_1.png and _2.png.
+- Stopped runs: archive/m3_grip2_round28/stopped/. d2's log was overwritten by a misnamed start; its result is in the draft.
+
+**Manifest:** run by the subagent, 75,596 files. Nothing committed by the subagent.
+
+#### Lead agent's review
+
+- **Asked for:**
+  - D1, the halo, as the main line after human interventions 81;
+  - her elevation soft and the floor kept, after human interventions 82;
+  - his hand's yaw free to turn with her;
+  - the pivot's start spread over more frames rather than a 40-a-frame snap.
+- **Re-checked myself:** notes28 on fin28_h19n (notes28_h19n.json and .csv).
+  - The split: her chest -388.1 = her arm -168.7 + the pivot in the world -186.4 + his hand -33.0. For the first time the pivot carries her spin with his palm down: pn_z is -0.57 to -0.96 at 1238-1284.
+  - **His arm:** no frame past natural or injury anywhere in 1232-1300.
+  - **Her arm:**
+    - past injury at 1234, 1241-1244, 1276 and 1283-1284, as the agent says;
+    - past natural elevation by up to +17.9 (1284), within what human interventions 82 allows.
+- **Correction to the agent's report on the end.**
+  - The agent reported her thumb "up -0.97". notes28's up_dot is -0.967, so her thumb points down.
+  - The cup's opening is 14.8 degrees from the middle, facing inwards as decisions 206 asks. His thumb points down (-80) and his fingers point outward.
+  - So the end has the cup's orientation but not her thumb up.
+- **Why it binds (my read of the per-frame notes).** The hands' turn runs out of time with her body twice.
+  - **Before her spin.**
+    - θ goes from -42 at 1240 to +100 at 1248 while her chest turns 0 to +7, slightly the wrong way.
+    - Her arm has to take the whole pivot: external rotation 128 at 1241, her swivel running 117 to 2 over 1240-1243.
+    - His arm's natural tier is what forces θ to +70 by 1250. The agent's halo31f puts the price at 3-8 degrees of his shoulder's elevation past natural at 1250-1252, but that alone doesn't clear her arm at 1241-1244.
+  - **In the settle.**
+    - θ comes back clockwise from +297 (1270) to +180 (1284) while her chest still turns about -8 a frame. The pivot then runs against her spin, as in round 30, and her arm winds back.
+    - Injury at 1276, with her swivel jumping 27 to 100 at 1276-1277, and at 1283-1284, with it jumping 110 to 187 to 212.
+  - **Both come from the bodies as danced.** Her chest barely turns before 1252, then spins at 15-17 a frame. His chest turns only -24 in all, so his hand can't turn with her without his arm leaving its natural range.
+- **By eye** (keys28_h19n_1, _2):
+  - 3.25-3.75: his hand is over hers, palm down. That is the first stretch that reads as a halo.
+  - 4.00-5.00: the hands are upright palm to palm again, his palm tilted only a little down. It still reads close to the high five.
+  - 5.50-7.15: his hand lies flat over hers, both palms level, fingers pointing outward. It isn't the cup.
+  - Not a candidate. Nothing goes to the rig.
+- **Kept from round 31:**
+  - the halo library with its flat seats from -15 to +85;
+  - the settle library (lib31d1ps);
+  - the pivot-axis window (axhard/axwin);
+  - the evidence that his arm's natural tier is what forces the pivot ahead of her body at 1250.
+- **Next:**
+  - Every way of holding the hands tried over rounds 28-31 runs into the same wall: her spin's timing and his chest's small turn, both as danced.
+    - With his palm up, his arm leaves its natural range.
+    - With his palm down or upright and the old direction, her arm winds 480.
+    - With the halo, her arm takes the pivot before she turns and the settle while she still turns.
+  - Decisions 202 left the rig free to change her body if her shoulder can't follow; decisions 208 kept the bodies as danced. That is the human's choice, so it goes to them.
