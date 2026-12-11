@@ -1229,3 +1229,24 @@ Append-only. Every human action: when, what, and why.
   - His hand turning against hers is what turns it over. At the end it is turned over into the inverted hold: palm away from her, softened by human interventions 78 so the cup faces inwards, with her thumb up and her fingers in his cup's other end.
   - Every solve so far turned both hands the same way, so this changes the model, not a setting.
 - **Done by the agent:** decisions 213; the hold's round 34.
+
+## 86. 2026-12-11 — He reaches in over her spin, so his hand can be over her head
+
+- **Shown before:** round 34's diagnostic sheet (renders/m5/grip2/round28/keys34_d34diag.png; outside the hold's rules, not a candidate). Each still is labelled with the turns seen from above and the hands' distance from her spin axis, with the target end (his hand turned over) at the bottom. Production log 197.
+- **Asked:** "Round 34 tried your opposite rotation (hers clockwise with her spin, his counterclockwise), and no route fits even with every speed limit loosened. The main blocker is spacing: from about count 4.5 she spins too far from him for his hand to be over her head. A point above her spin axis is 70-73 cm from his shoulder; his arm and hand reach about 68-70. So the joined hands sit 15-30 cm off her axis toward him, and her arm has to swing round under them instead of turning with her. With the hands over her head, her arm can turn with her. (The push's ease turning her hand the wrong way is my library's fault, and fixable on my side.) How should I go on?" The options:
+  - **park the tucks** (the agent's recommendation);
+  - **she spins closer to him:** about 10-15 cm closer through counts 4-5.5;
+  - **he reaches in:** his upper body leans or steps toward her through counts 4-5.5, with his feet as danced or a small step.
+- **Answer:** "He reaches in".
+- **Read as:**
+  - Her spin, her feet and her path stay as danced.
+  - Through counts 4-5.5 (about 1257-1287), his upper body comes toward her so his hand can be over her head (over her spin axis): a lean from the hips and spine, or that plus a small step of his feet.
+  - It eases in and out around that window.
+  - Everything else carries over:
+    - the hands turning opposite ways, seen from above;
+    - the turned-over end;
+    - his natural lines soft through the turn;
+    - her elevation soft;
+    - the floor;
+    - D29's speed caps.
+- **Done by the agent:** decisions 214; the rig's stage 4c (his reach) and the hold's round 35.

@@ -4353,3 +4353,27 @@ Decisions 203-206, 209-212; human interventions 72-85.
 - clockwise-only for the settle (decisions 209) gives way to this rule: neither hand turns back.
 
 **The bodies:** the danced bodies (QH8d) and T1 (decisions 211) both. QH8d is preferred if they're about equal: it keeps her wind-up into the push.
+
+## 214. 2026-12-11 — His upper body reaches in over her spin; the push's ease turned the right way (agent, from human interventions 86; for M5)
+
+Decisions 211-213; human interventions 83-86.
+
+**Why** (production log 197): from about count 4.5 she spins too far from him for his hand to be over her head. A point over her spin axis at the joined hands' height is about 67-73 cm from his left shoulder over 1264-1284. His arm and hand reach about 68-70 cm to the contact. So the joined hands sit 15-30 cm off her axis, and her arm has to swing round under them. With the hands over her axis, her arm has natural states turning with her body.
+
+**The change** (the rig, on the danced bodies QH8d, which keep her wind-up):
+- **His reach:** through counts 4-5.5 (about 1257-1287), his upper body comes toward her so a point over her spin axis is comfortably inside his reach, with his elbow bent and not straight.
+  - The rig makes two variants:
+    - **R1:** a lean from his hips and spine, his feet as danced;
+    - **R2:** the lean with a small step of his feet toward her.
+  - Each eases in before count 4 and out after 5.5, back to the danced pose by about 1300.
+  - Her body, feet and path are as danced.
+- **The checks:**
+  - his head and chest clear of hers;
+  - his balance plausible: his centre of mass over his feet's support for R1, and the step placed as a step for R2;
+  - no new body overlaps;
+  - the distance from his shoulder to the point over her axis, frame by frame, set against his reach.
+- **The hold's start (the agent's own fix):** the library's ease from the push's cup into fingers to fingers turned her hand about 93 degrees against the rule of decisions 213. It is rebuilt to turn each hand its own way: hers clockwise, his counterclockwise, seen from above.
+
+**Unchanged:** decisions 213's rule and end; his natural lines soft; her elevation soft; the floor; the hand rules; the forearms' winding; D29's speed caps; round 31's halo base (dth 20, na 3).
+
+If his reach opens the spin, beat 84 and the class tucks follow the same way.
