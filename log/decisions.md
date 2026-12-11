@@ -4247,3 +4247,42 @@ Decisions 207-209; human interventions 79-82.
 - the cup at its other end as the end's target (decisions 206).
 
 **Round 31's no-floor route** (dp31p9) is a diagnostic only, not a candidate. The candidate path is the one with the floor.
+
+## 211. 2026-12-11 — The tuck's bodies re-timed for the hold: her spin earlier and gentler, his upper body turning with her (agent, from human interventions 83; for M5)
+
+Decisions 199, 202, 208-210; human interventions 69-70, 81-83.
+
+**Why** (production log 193): in rounds 28-31, every way of holding the hands broke on the bodies as danced.
+- Her chest barely turns before 1252, then spins at 15-17 degrees a frame.
+- His chest turns only -24 in all.
+- So her hand's turn in his can't keep time with her body:
+  - with his palm up, his arm leaves its natural range;
+  - with the halo, her arm takes the pivot before she turns, and the settle while she still spins.
+- Decisions 202 left the rig free to change her body when her shoulder can't follow. Decisions 208 had kept the bodies as danced. The human has now chosen the bodies.
+
+**The change** (the tuck at 60 first):
+- **Her chest's turn:**
+  - starts earlier, from the push's follow-through rather than about 1252;
+  - peaks at about 10-12 degrees a frame;
+  - has the same total (about -388) and arrives at the same pose by the same count;
+  - still reads as driven by his push (decisions 199).
+- **His upper body** (spine and shoulders) turns more with her through her spin, more than the danced -24. His feet stay planted.
+- **Kept:**
+  - both partners' feet;
+  - the distance between them;
+  - the push at 1232;
+  - the music timing;
+  - the poses from 1300 on;
+  - the lead-in before 1232.
+- **The rig delivers a few variants** of the onset, the peak and his turn, with their body dumps. The hold reads frame by frame which variant opens a halo path, and solves on the best.
+
+**The hold's rules are unchanged:**
+- the halo (decisions 209);
+- her elevation soft (decisions 210);
+- every other natural line hard through the turn, injury hard;
+- the hand rules at every frame and between frames;
+- the forearms' winding;
+- the hands at or above the danced path;
+- the cup at its other end as the end's target (decisions 206).
+
+Beat 84 and the class tucks follow the same re-timing once the tuck at 60 holds.

@@ -1154,3 +1154,22 @@ Append-only. Every human action: when, what, and why.
   - The joined hands stay at or above the danced path, with the -5 cm tolerance.
   - Not chosen: lowering the hands.
 - **Done by the agent:** decisions 210.
+
+## 83. 2026-12-11 — Re-time the bodies: her spin earlier and gentler, his upper body turning more with her
+
+- **Shown before:** round 31's halo, h19n (renders/m5/grip2/round28/keys28_h19n_1.png, counts 2.75-5.00; a key sheet, not a clip). Production log 193.
+  - Her hand turning in his carries her spin (-186 in the world), and his arm stays inside its natural range at every frame.
+  - Her arm crosses the injury line at 3.2-3.35, where her hand starts turning in his before her body turns. It crosses again at 4.95-5.35, where her hand settles back while she is still spinning.
+  - Her thumb ends down, and by eye the end is his hand flat over hers.
+- **Asked:** "Rounds 28-31 all hit the same wall in the tuck at beat 60. As danced, her body barely turns until count 3.75, then spins 15-17° a frame, and his chest turns only ~24° in total. So the hands' turn can't keep time with her body and keep both arms relaxed. With the halo, her arm crosses the injury line where her hand starts turning in his before she turns (3.2-3.35), and where it settles back while she's still spinning (4.95-5.35). How should I go on?" The options:
+  - re-time the bodies (the agent's recommendation): her spin starts a few frames earlier and peaks gentler (about 10-12° a frame), with the same total, end and music timing; his upper body turns a bit more with her; the feet and the distance between them as danced; then the halo re-solved;
+  - show the halo as a clip with its faults named;
+  - park the tuck and use the best version so far as a placeholder.
+- **Answer:** "Re-time the bodies (Recommended)".
+- **Read as:**
+  - The hold's rules stay. The bodies change:
+    - her chest's turn starts earlier and peaks gentler, with the same total turn, the same end and the same music timing;
+    - his upper body turns more with her.
+  - The feet and the distance between the partners stay as danced.
+  - The halo (human interventions 81) and her arm higher (human interventions 82) carry over.
+- **Done by the agent:** decisions 211; the rig re-times the bodies, then the hold re-solves the halo.
