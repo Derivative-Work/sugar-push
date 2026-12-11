@@ -4319,3 +4319,37 @@ Decisions 206, 209-211; human interventions 78, 81-84.
 - T1 (decisions 211, production log 194) stays the candidate.
 - Today's danced bodies (QH8d) and T2-T3 are screened beside it, because his arm's softer range may open them.
 - If the danced bodies pass as well as T1, they are preferred: they keep her wind-up into the push, the one thing the re-timing lost.
+
+## 213. 2026-12-11 — The hands turn in opposite directions through the tuck, seen from above: hers clockwise with her body, his counterclockwise into the turned-over hold (agent, from human interventions 85; for M5)
+
+Decisions 203-206, 209-212; human interventions 72-85.
+
+**Why:** in every hold from D29 to round 33, both hands turned clockwise with her spin (seen from above), and in the halo rounds both then unwound. Her hand ran ahead of her body at the spin's start and came back at its end, which is where her arm crossed the injury line. His hand never turned over. The human: "in practice they do rotate in opposite directions, which is how they end up in the inverted hold", seen from above.
+
+**The rule through her turn** (from the push at 1232 to the end), in world turns about the vertical, seen from above:
+- **Her hand turns clockwise, with her body.**
+  - It does not turn back counterclockwise beyond a small allowance for noise.
+  - It keeps to her body's turn closely enough that her arm stays in its range: round 27's shoulder model, "her arm turns with her body" (human interventions 75).
+  - It does not run ahead of her body before her body turns.
+- **His hand turns counterclockwise, against hers.** It does not turn back clockwise beyond the same allowance, and it reaches the turned-over end.
+- **The hands slide past each other by the sum.** The pivot about his palm's normal runs on past a full turn as the sum needs.
+  - The contact stays as human interventions 75-77 have it: the cup at the push, fingers to fingers through the pivot (about the index and middle proximal phalanges), her fingers in his cup's other end at the end.
+  - Human interventions 81's halo (his hand above hers through her spin) stands: it is where the hands are. Which way each turns is now set here.
+- **The end** (human interventions 75 as softened by 78):
+  - his hand turned over, palm away from her;
+  - his cup facing inwards;
+  - her thumb up;
+  - her fingers in his cup's other end.
+  - His arm may be past natural at the end (human interventions 75: "awkward ... at the edge of what feels comfortable for the lead"). Hers stays natural. Injury stays hard for both.
+  - This corrects decisions 212's end criteria, which left out his hand turning over.
+
+**Unchanged:**
+- his natural lines soft through the turn (decisions 212);
+- her elevation soft and her other lines hard (decisions 210);
+- the hands at or above the danced path;
+- the hand rules at every frame and between frames;
+- the forearms' winding;
+- D29's speed caps;
+- clockwise-only for the settle (decisions 209) gives way to this rule: neither hand turns back.
+
+**The bodies:** the danced bodies (QH8d) and T1 (decisions 211) both. QH8d is preferred if they're about equal: it keeps her wind-up into the push.

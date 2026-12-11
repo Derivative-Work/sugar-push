@@ -1198,3 +1198,34 @@ Append-only. Every human action: when, what, and why.
     - the re-timed bodies (human interventions 83);
     - the hold's speed limits as D29's.
 - **Done by the agent:** decisions 212; the hold's round 33.
+
+## 85. 2026-12-11 — The hands rotate in opposite directions, seen from above: hers clockwise with her spin, his counterclockwise, which turns his hand over into the inverted hold
+
+- **Shown before:**
+  - round 33's end still (renders/m5/grip2/round28/end28_h33D0t25f60.png): his cup facing in, her thumb up, both arms natural. Sent as a still from a diagnostic.
+  - Production log 196.
+- **Asked:** "Six rounds (28-33) on the tuck at beat 60 haven't produced a hold that passes your rules through the spin. Round 33 reached your end (the still I just sent), but her arm still crosses the injury line at the push's ease, at the spin's start, late in the spin and at its end. The spin still reads as an overhead high five and palm on palm. With this end, her arm has to take about 245° of her 388° turn. D29, the only hold without injury, had her arm at 168°. How should I go on?" The options:
+  - park the tucks (the agent's recommendation);
+  - one more try with a looser hold, then park;
+  - his hand turning more with her.
+- **Answer** (verbatim, in place of an option): "how are the hands rotating? it's a bit hard for me to tell right now from what you gave me, but in practice they do rotate in opposite directions, which is how they end up in the inverted hold"
+- **The agent's reply,** from round 33's notes28 (h33D0t25f60), seen from above, cumulative degrees from the push, clockwise (her spin's direction) positive:
+  - at count 5.0: her body 320, her hand 374, his hand 143;
+  - at the end (7.15): 388, 145 and -2.
+  - So both hands turn clockwise with her, then both unwind counterclockwise over 5.0-6.5.
+  - Her hand runs ahead of her body at the start: 125 at 3.75, when her body is at 5.
+  - His hand ends where it started (palm toward her, fingers up), not turned over.
+  - D29 is the same: both hands clockwise, hers 220 and his 119 at the end.
+  - The agent's own slip: the end criteria in decisions 212 checked only that his cup faces in and her thumb is up, not that his hand had turned over (human interventions 75 and 78).
+- **Then asked:** "You said in practice they rotate in opposite directions. Seen from where? (Two hands face to face can turn the same way from above and still look opposite when each is watched from behind its own back.)" The options:
+  - **opposite from above:** her hand clockwise with her spin, his counterclockwise; they slide past each other by the sum, and his hand turning against hers is what turns it over into the inverted hold;
+  - **opposite from each back:** both clockwise from above as now, and the fault lies elsewhere.
+- **Answer:** "Opposite from above".
+- **Read as:**
+  - Seen from above, through her turn:
+    - her hand turns clockwise with her body and doesn't turn back;
+    - his hand turns counterclockwise and doesn't turn back.
+  - The hands slide past each other by the sum of their turns. Her hand turns in his more than the about 180 degrees of human interventions 75.
+  - His hand turning against hers is what turns it over. At the end it is turned over into the inverted hold: palm away from her, softened by human interventions 78 so the cup faces inwards, with her thumb up and her fingers in his cup's other end.
+  - Every solve so far turned both hands the same way, so this changes the model, not a setting.
+- **Done by the agent:** decisions 213; the hold's round 34.
