@@ -1,0 +1,26 @@
+iteration 0 sig 8.0 end {'total': 989516.976, 'path': 989413.368, 'end_terms': 103.608, 'thumb_up': -0.558, 'cup_dot_in': -0.559, 'cup_z': -0.82, 'u': 41.0, 'u_end': 41.0, 'start_off_deg': {'her_humerus': 65.58855139835273, 'her_forearm': 83.71022693589923, 'his_humerus': 50.691722967394305, 'his_forearm': 35.769812727817595, 'his_hand': 52.99937445201034}, 'axis_fast_max': None, 'offset_max_cm': 27.83} min margins her -106.3 his 1.5 short 5 [(1233, -95.0, 18.0), (1272, -105.3, 18.2), (1274, -104.0, 1.5), (1275, -106.3, 14.6), (1276, -102.9, 16.8)] over limits 5 [{'frame': 1234, 'her_turn': 43.05, 'his_turn': 29.18, 'anchor_cm': 3.32}, {'frame': 1239, 'her_turn': 17.87, 'his_turn': 19.51, 'anchor_cm': 2.13}, {'frame': 1273, 'her_turn': 17.65, 'his_turn': 17.65, 'anchor_cm': 0.95}, {'frame': 1280, 'her_turn': 14.27, 'his_turn': 17.03, 'anchor_cm': 2.59}] 93
+iteration 1 sig 6.0 end {'total': 769996.216, 'path': 769893.351, 'end_terms': 102.866, 'thumb_up': -0.548, 'cup_dot_in': -0.531, 'cup_z': -0.836, 'u': 41.0, 'u_end': 41.0, 'start_off_deg': {'her_humerus': 65.34798703775505, 'her_forearm': 76.24118281748574, 'his_humerus': 54.616798596995665, 'his_forearm': 38.028851501240055, 'his_hand': 48.818269066030545}, 'axis_fast_max': None, 'offset_max_cm': 28.519} min margins her -105.9 his 1.8 short 4 [(1233, -97.4, 12.8), (1274, -103.3, 1.8), (1275, -105.9, 20.0), (1276, -101.5, 15.0)] over limits 1 [{'frame': 1239, 'her_turn': 20.27, 'his_turn': 16.16, 'anchor_cm': 3.11}] 201
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/ref28.py tag=r30v40 vmax=0.09 dvmax=0.03 dp=dp30e5.json nat=elev natend=1300 wcf=5 wfg=10 prmax=40 prmaxf=40 u0hold=1 band=-40,15 psi0=55.2 du=2 sigs=8,6,4,3,3,2,2 sigds=0.02,0.015,0.01,0.0075,0.0075,0.005,0.005 dmax=0.3 dsc=0.15 wdv=0.5 dvmax=0.015 vmax=0.045 start=free ws=10 wpr=0.1 wth1=2000 zwin=1250,1290 zcap=0.45 hcap=0.3 dscz=0.3 zmin=-0.05 fany=1 rrel=15 warm=0.15 wpw=0.5 wyh=2 wra=10 pivax=60 workers=2"
+	User time (seconds): 1.37
+	System time (seconds): 0.26
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:52.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 203448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 98848
+	Voluntary context switches: 17361
+	Involuntary context switches: 302
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

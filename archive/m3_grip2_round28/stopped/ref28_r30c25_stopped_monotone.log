@@ -1,0 +1,25 @@
+iteration 0 sig 8.0 end {'total': 1885621.427, 'path': 1885513.214, 'end_terms': 108.212, 'thumb_up': -0.667, 'cup_dot_in': -0.668, 'cup_z': -0.738, 'u': 41.0, 'u_end': 41.0, 'start_off_deg': {'her_humerus': 65.58855139835273, 'her_forearm': 83.71022693589923, 'his_humerus': 50.691722967394305, 'his_forearm': 35.769812727817595, 'his_hand': 52.99937445201034}, 'axis_fast_max': None, 'offset_max_cm': 24.928} min margins her -106.3 his 3.5 short 5 [(1233, -96.7, 17.8), (1272, -101.8, 17.7), (1274, -104.9, 3.5), (1275, -106.3, 14.6), (1276, -102.9, 16.8)] over limits 15 [{'frame': 1234, 'her_turn': 29.56, 'his_turn': 17.24, 'anchor_cm': 3.45}, {'frame': 1238, 'her_turn': 21.08, 'his_turn': 19.44, 'anchor_cm': 2.8}, {'frame': 1250, 'her_turn': 21.46, 'his_turn': 21.46, 'anchor_cm': 2.66}, {'frame': 1253, 'her_turn': 9.73, 'his_turn': 9.73, 'anchor_cm': 7.85}] 98
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/ref28.py tag=r30c25 dp=dp30e5.json nat=elev natend=1300 wcf=5 wfg=10 prmax=25 prmaxf=25 u0hold=1 band=-40,15 psi0=55.2 du=2 sigs=8,6,4,3,3,2,2 sigds=0.02,0.015,0.01,0.0075,0.0075,0.005,0.005 dmax=0.3 dsc=0.15 wdv=0.5 dvmax=0.015 vmax=0.045 start=free ws=10 wpr=0.1 wth1=2000 zwin=1250,1290 zcap=0.45 hcap=0.3 dscz=0.3 zmin=-0.05 fany=1 rrel=15 warm=0.15 wpw=0.5 wyh=2 wra=10 pivax=60 workers=2"
+	User time (seconds): 0.84
+	System time (seconds): 0.17
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:42.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 177196
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 91125
+	Voluntary context switches: 9428
+	Involuntary context switches: 187
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

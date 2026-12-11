@@ -40359,3 +40359,360 @@ Both are render-only and off unless named. Nothing in `figures.blend` changed: i
     +25 degrees over 1229-1252 and is back by 1268, and the camera rises up to 0.4 m over 1263-1298. Its largest frame-to-frame turn,
     14.6 degrees, is under the 3x front's own 17.2.
 - **Kept off by default** unless a config names them. figures.blend is unchanged in the manifest.
+
+## 192. 2026-12-10 — M3/M5: the hold's round 30: a comfort-biased solve, both arms held inside the natural tier through her turn; his arm stays inside it at every frame for the first time, but no path holds hers. With his palm turned down or upright, her hand's pivot runs against her spin and her arm has to wind about 480 degrees, more than her body turns; the forearm caps don't change that; no D30, nothing rendered (built by a subagent, reviewed by the agent; decisions 208; production log 190)
+
+### Round 30 (the hold agent, after human interventions 80 and decisions 208; about 2 hours at up to 8 workers)
+
+**The brief** (the coordinator, after human interventions 80 and decisions 208):
+- **The aim:** a comfort-biased solve of the tuck's hold.
+- **Through her turn** (1232 to about 1300), for both arms:
+  - joints.py's natural tier at every frame, as a hard line;
+  - shoulder27's comfort costs C1-C5, weighted heavily on both;
+  - the rates under about 70% of K1-K3 and of her K4;
+  - the fingers in a relaxed curl.
+- **At the end:** past natural is allowed and reported, injury stays hard. The target is decisions 206's cup.
+- **Unchanged:** the hand rules at every frame and between frames (the hop check in, with u 10-31 read this time); winding; the bodies, feet and distance as danced; the human's motions.
+- **The path isn't prescribed.** D29's route isn't refined.
+- **A second variant** (the coordinator's addition): her shoulder elevation's natural line as a heavy cost, not hard; injury hard; every other natural line hard.
+  - The strict variant stays the target.
+  - The hands may move sideways or forward/back within 30 cm; the -5 cm floor stays through 1250-1290.
+- D29b is kept as a record only. The coordinator's one.sh + sum26 on it fails only at 1225-1232, as D29 does.
+
+#### (a) D29's tension, the baseline
+
+The table is base30_D29.json/.csv (base30.py: fin28's reads and elb28's rows; C1 as shoulder27.comfort computes it, the margin to injury).
+
+**Through the turn (1232-1300, 69 frames):**
+
+| | His arm | Her arm |
+|---|---|---|
+| Frames past the natural tier | 65 | 69 |
+| By joint | external rotation 54 frames (+15.6 at 1262); supination 23 (+7.8); arm across the body 13 (+5.0); ulnar deviation 8 (+3.3) | wrist flexion 53 (+39.0 at 1252, 79 of injury's 80); elevation 38 (+24.2 at 1268); supination 15 (+7.8); external rotation 6 (+8.0); pronation 6 (+5.5); ulnar deviation 3 (+3.1) |
+| Comfort, mean (worst) | C1 4.8 (34.5 at 1251), C2 2.8, C3 0.0, C4 1.1, C5 0.6; total 9.2 (39.5) | C1 5.4 (40.5 at 1252), C2 1.0, C3 0.0, C4 2.6 (4.9), C5 0.7; total 9.6 (46.0) |
+| Least margin to injury | 1.7 (1251, ulnar deviation) | 1.0 (1252, wrist flexion) |
+| Worst rates, % of limit | K1 82, K2 60, K3 94, K3 world 60 | K1 75, K2 100, K3 80, K3 world 97, K4 rate 99, K4 total 100 |
+| Frames over 70% of a rate | 5 | 44 |
+
+**At the end (1301-1320):** his forearm is supinated past natural at every frame (+6.4); her wrist is past it once (+1.6).
+
+**Readings:**
+- His wrist is bent back 56-62 degrees at 1278-1288, near his natural 65.
+- His shoulder is turned out about 80 degrees from 1262, with his forearm near full supination.
+- Her wrist is folded 60-79 degrees through the overhead stretch and the tip-over.
+- Her arm is raised 160-170 degrees.
+
+Sent to the coordinator.
+
+#### (b) The comfort-biased solve
+
+**New and changed code** (backups of the old versions in the scratchpad):
+- **nat30.py:**
+  - joints.py's natural tier as margins, vectorised; tested against joints.tiers on 3,000 random arms, no mismatches.
+  - `combine()` folds the natural margin into the solvers' static margin as min(injury, 1 + natural), so the existing margin of 1 means inside the tier.
+  - It adds C1n, 0.5 (10 - natural headroom)^2, so no joint is held near its natural line.
+  - In the elevation-soft variant, her elevation past 144 costs wel (50) per (degrees/10)^2.
+  - `finger_cost()`: both hands' finger flexions off a relaxed curl (REL: index 15/20/10, middle 17/23/12, ring 19/26/13, little finger 21/29/14, as MCP/PIP/DIP), the mean of ((spec - REL)/25)^2.
+    - D29's pivot seats (both hands flat) score 1.8.
+    - The library has no relaxed pivot seat.
+- **tab28.py `nat=1`:** writes the strict tables to outd and the elevation-soft ones to outd_e, both arms' best elbow chosen under each.
+- **dp28.py:** `wcf=` (both arms' comfort weight), `wfg=` (the finger cost per library entry), and tabover's own forearms.
+- **ref28.py:** `nat=strict|elev natend=1300 wel= wcf= wfg=`.
+- **elb28.py:** `nat= natend= rate=` (rate=0.7: K1-K3 and her K4 rate and total at 70% of their limits through the turn).
+- **flat28.py:** relaxed shapes his_rel1/her_rel1 (a light curl) and his_rel2/her_rel2 (a little more).
+
+**First read:** at 1262, within ±8 cm of the played hands (a test table), her arm has no state inside the strict tier; the elevation-soft one has 0.4%.
+
+**Tables:** tab30 / tab30_e (1232-1300 every 2, the ±30 cm box at 10 cm, 8 workers with tab30h) and tab30h / tab30h_e (the higher hands, 1250-1290). Running.
+
+**Where the strict tier can be held** (feas30.py, elevmin30.py on tab30 / tab30_e).
+- A state counts where both arms pass (injury with 1 degree of headroom, her S2-S4 and band, his head, and the natural tier) for some library pose linking the hands, inside dp28's region: within 30 cm across or forward/back, up to 45 cm higher, and not below -5 cm through 1250-1290.
+- To 1278 (the tables to 1300 are still running):
+
+| Frame | Strict states in the region | Strict, the hands' highest (cm vs played) | Elevation-soft states | Her least elevation there (natural 144) |
+|---|---|---|---|---|
+| 1248 | 4,091 | +10 | 4,447 | 75.3 |
+| 1256 | 646 | 0 | 1,228 | 123.7 |
+| 1260 | 120 | 0 | 444 | 130.1 |
+| 1262 | **0** | -10 | 215 | 145.0 (+1.0) |
+| 1264 | **0** | -10 | 141 | 154.5 (+10.5) |
+| 1266 | **0** | -10 | 186 | 150.3 (+6.3) |
+| 1268 | 1 | 0 | 232 | 145.1 (+1.1) |
+| 1270 | 29 | 0 | 193 | 140.2 |
+| 1274 | 8 | 0 | 150 | 141.5 |
+| 1278 | 495 | +10 | 722 | 120.1 |
+
+- **So the strict tier binds at 1262-1266 (and nearly at 1268-1274) on her shoulder's elevation.**
+  - The strict states there have the hands at least 10 cm below the danced path (on the 10 cm grid), under the -5 cm floor.
+  - With the floor, her arm has to rise 1-10.5 degrees past the natural 144 (the most at 1264).
+  - Every other natural line can be held there (the elevation-soft tables have states).
+- 1280-1300: strict states at every frame (923-7,457 in the region), the hands up to 10-20 cm above played. So the strict tier fails only at 1262-1266.
+- A finer strict table there (tab30f: the floor's band at -5, -2.5, 0, +2.5 cm, 5 cm across) is running, to check the 10 cm grid isn't what binds.
+- **The coarse solves:** dp30e (elevation-soft) and dp30s (strict), from tab28d with tab30 / tab30_e over 1232-1300.
+  - Settings: `wcf=5 wfg=10 wax=20 pole=any`, the rest as D29's (the pivot axis free to go where comfort takes it).
+  - The relaxed pivot seats (flat30r: his_rel1:her_rel1 and his_rel2:her_rel2, every 15 degrees from -45 to -270) are still being seated.
+- **The relaxed pivot seats (flat30r) don't seat.**
+  - his_rel2:her_rel2 has no candidate at any angle.
+  - his_rel1:her_rel1 has candidates only at -150, -165 and -195 to -240, and every one is sandwiched: his middle, ring and little fingers' middle phalanges across her fingertips, 1.8-8.4 mm deep.
+  - With both hands curled, fingers to fingers can't lie flat enough to pass the hand rules.
+  - Next: one hand relaxed, the other flat (flat30r1: his_flat:her_rel1 and his_rel1:her_flat, every 30 degrees).
+- **dp30e and dp30s don't reach the end.** The coarse path's reachable states die out: elevation-soft at 1252 (52 states at 1250), strict at 1242 (1 state at 1240).
+  - The start (the cup at the push, start=free) has 45 natural states elevation-soft and 26 strict.
+  - Her forearm there is about 83 degrees off the rig's incoming pose.
+  - The step limits at the coarse lattice's 15 degrees and 10 cm cut the path: the anchor's 9 cm a coarse step (vmax 0.06 × 1.5) is under one 10 cm offset step plus the dance's own motion.
+  - Rerun with the coarse steps looser (the fine solve holds the exact limits): dp30e2 / dp30s2 (`vmax=0.1 rotf=25 roth=20`) and dp30e3 (`vmax=0.13 rotf=30 roth=25 dth=20 na=3`).
+- **The finer strict table at 1262-1266** (tab30f): strict states exist in the region at all three frames (569, 200 and 214).
+  - The hands are at -5 to 0 cm (mostly at the floor), moved 10-28 cm across or forward.
+  - So on the bodies, the strict tier can be held at every frame 1232-1300 as single frames. The 10 cm grid was what bound.
+- **The looser coarse steps don't reach either:**
+  - dp30e2 (elevation-soft) blocks at 1256; dp30s2 (strict) at 1242.
+  - dp30e3 (much looser) also blocks at 1256. Its reachable states turn from the pivot to the swivel at 1252-1254 (6 pivot states at 1252, none at 1254, only swivel states) and die at 1256.
+  - So the step limits alone aren't what binds. It's the path: holding both arms natural while her chest turns fast (from 1250), the hands' connection runs out of ways to absorb her turn.
+  - Diagnostics are running to find which rule cuts it: dp30e4 (the pivot axis's upright rule off), dp30e5 (the forearms' steps to 40 a frame), dp30e6 / dp30s6 (all of those and the steps looser). They are diagnostics only; none is a candidate.
+- **The diagnostics** (the coarse steps loosened as in dp30e3, plus one rule each):
+
+| Run | Changed | Reach |
+|---|---|---|
+| dp30e4 | the pivot axis's upright rule off | blocks at 1292 (3-4 states at 1288-1290) |
+| dp30e5 | the forearms' steps to 40 a frame (from his 15, her 21) | **reaches 1320** (867 states at the end, pivot and cup) |
+| dp30s6 | strict, all of the above | blocks at 1262 (179 states at 1260) |
+
+- So for the elevation-soft variant, what cuts the coarse path at 1256 is the forearms' rotation a step: holding both arms natural while her chest turns 15 degrees a frame needs the forearms to turn faster than 15/21 a frame between the coarse states.
+  - Those states' forearms are each state's own best elbow, so the fine solve may do better.
+- For the strict variant, the coarse path can't pass 1262 even then: on the 10 cm grid its states there are below the floor. The finer table has states at the floor.
+- dp30e5's first run hit a bug in dp28's trace: the free start reuses the name kk for its offsets, so the trace's k_lib indexed it. Fixed (k_lib from the library); D29's dp output carried wrong k_lib labels only. Rerun.
+- **The relaxed seats with one hand relaxed (flat30r1):**
+  - Pass: his_rel1:her_flat at -45, -75 and -255; his_flat:her_rel1 at -45.
+  - Fail: no candidate at -105 and -135; sandwiched at -165 to -225.
+  - Too sparse for a relaxed pivot, so not added to the library.
+- **dp30e5** (the forearms' steps to 40, elevation-soft; written after the two trace fixes) reaches 1320. Its route:
+  - the cup from 1232, the pivot from 1240 (-45 to -135 by 1248, -180 by 1288), the cup at the other end from 1292 (B k6 from 1300);
+  - the hands moved up to 30 cm across or forward, never below the floor or more than 20 cm up.
+- **The fine solves on dp30e5 at the exact limits** (chain30.sh: the forearms' steps 15/21 and the PEN rules as in D29):
+  - **r30e (elevation-soft):** his arm passes every frame, natural and K1-K3 under 70%. Her arm doesn't:
+    - margins below 1 at 1233, 1249-1250, 1272-1277 and 1284. Binding: high elevation with internal rotation (1233, 1249-1250, 1284), her elbow straight (1272-1273), external rotation (1274, -26.7), the reach cone across (1275-1277);
+    - her forearm's step reaches 81 a frame (1250) and 78 (1284);
+    - her elbows blocked at rates 0.7, 0.85 and 1.
+    - Its frame read was stopped to keep to 8 workers (log in stopped/fin28_r30e_overworkers.log). With her arm blocked it can't pass the read.
+  - **r30s (strict):** her arm short at 18-23 frames (1233, 1248-1253 and on) through iteration 5.
+- **The coordinator's addition at the hour:** grade dp30e5 (elevation-soft) under forearm caps of 25, 30 and 40 a frame, hard at each, to show the trade.
+  - The 15/21 limits are the dance's played peaks from round 28, not a human or physiology line.
+  - cap30.sh: ref28 with `prmax=prmaxf=<cap>`, then elb28 with a new hard `prcap=` (both arms), then fin28, base30, still28 keys and guard28.
+  - Fingers: the curl is now costed only outside the pivot (ref28's FGU is 0 where both ends of the route step are pivot seats; dp28's FG is 0 for pivot entries). The pivot keeps flat fingers.
+  - r30e and r30s started before that change. Their pivot seats are all flat, so the cost was nearly constant there.
+- **The caps on dp30e5:** all three fine solves start with her arm short at 1233 and 1272-1276 (iteration 0, identical across caps). So at the fine level the forearm isn't the binder on this coarse path.
+  - The path itself is: dp30e5's looser coarse steps let the hands' world speed reach about 19.5 cm a frame (vmax 0.13 × 1.5), against the fine limit of 4.5. Its offsets jump 20-45 cm in 4 frames (1252 to 1256, 1272 to 1276), which the hands' speed limit (the human's slow hand moves) can't follow.
+  - A tighter cap can only do worse than 40, so 25 and 30 were stopped (logs in stopped/ref28_r30c25/30_stopped_monotone.log). They rerun if 40 passes.
+  - **Coarse routes the fine solve can track, with the forearms at 40:**
+    - dp30e7: D29's coarse steps;
+    - dp30e8: vmax 0.09, rotf 25, roth 20.
+- **dp30e7** (forearms at 40, D29's coarse steps) blocks at 1278. The pivot dies at 1276; 2 cup states are left there.
+- **dp30e8** (forearms at 40, vmax 0.09, rotf 25, roth 20) reaches 1320 through a thin neck: 2-6 states at 1276-1284.
+  - It pivots to -130 by 1244 and holds there to 1296, then turns to -175.
+  - It ends in the pivot at -175 (her thumb up 0.27), not the cup.
+  - A pivot-axis diagnostic (dp30e9) was stopped to make room (stopped/dp30e9_pivax_diag.log).
+- **r30s, strict, at the exact limits: the closest strict variant** (fin28, base30, guard28 and keys28_r30s_1/2).
+  - **His arm:** 0/69 frames past natural through the turn (baseline 65/69). Comfort mean 2.4, max 18.6 at 1281 (baseline 9.2 / 39.5). Rates still over 70% at 12 frames (K3 100% at 1281, K1 90%).
+  - **Her arm is blocked:**
+    - 22/69 frames past natural through the turn (baseline 69/69): elevation 19 frames (+24.6 at 1253), external rotation 3 (+38.6 at 1275), radial deviation 3 (+22.4 at 1253), wrist flexion 3, internal rotation 2;
+    - injury at 1233, 1251-1255, 1274-1275 and 1284;
+    - her statics fail at 25 frames;
+    - her forearm flips (K2 844% at 1284, K4 867%).
+  - **Hands:** fingers through at 1232-1233 and 1281-1288; index over at 1235.
+  - **End:** her thumb down (-0.77), B k6 at -180.
+  - r30s between frames (guard28): 9 hard steps (S, I or over 6 mm) at 1232-1235, 1242, 1278, 1287-1288 and 1299. The worst depth on the clean steps is 3.07 mm.
+- **r30f40** (the fine solve at cap 40 on dp30e8) blocks at 1241 in its first iteration.
+  - dp30e8's pivot turns 55 degrees in 4 frames (-75 at 1240 to -130 at 1244). The fine route moves at most 2 entries a frame (du 2), so it can't follow.
+  - So dp30e8's looser coarse turns make a route the fine solve can't track. Logs in stopped/ref28_r30f40_blocked1241_dp30e8.log and elb28_r30f40_noref.log.
+- **r30v40 (a diagnostic, not a candidate):** cap 40 on dp30e5 with the hands' speed limits doubled (vmax 0.09, dvmax 0.03). It tests whether the hands' speed is what binds her arm at 1274-1277 once the forearm is free.
+- **r30c40** (cap 40 on dp30e5, elevation-soft). His arm passes; his forearm's peak is 12.4.
+  - Her arm is still blocked. Her forearm peaks at 46.9 (1283) in the soft run, with 6 frames above 21.
+  - Her margins below 1 at 1233, 1249-1250, 1272-1277 and 1283-1284.
+  - The cap at 40 doesn't clear her arm on this route. So 25 and 30, which can only do worse, weren't rerun.
+- **r30v40** (hands' speeds doubled) stopped after iteration 1 to make room (stopped/ref28_r30v40_handspeed_diag.log). It was still short at 1233 and 1274-1276, the same as r30c40's iteration 1.
+- **Single frames at 1268-1282, elevation-soft** (tab30_e, in the region):
+  - Through 1274, joint states exist only with the pivot at -45 to -145 (2-23 states each, most at -100 to -130).
+  - From 1276 they move towards -160 to -210 (1280-1282: most at -175 to -210), and the cup at the other end opens at -180 (95-546 states).
+  - So the pivot has to hold near -100 to -130 to 1274, then turn 50-80 degrees by 1282.
+  - dp30e5's route holds at -135 (5 states at 1274), which is why its fine solves are short there.
+- **dp30e10:** forearms at 40, vmax 0.09, rotf 25, roth 20, dth 20 (the pivot at the fine solve's 10 degrees a frame).
+- **r30e, elevation-soft at the exact limits: the closest elevation-soft variant** (fin28, base30, guard28 and keys28_r30e_1/2).
+  - **His arm:** 0/69 past natural; comfort mean 2.6 (max 24.8 at 1274); rates over 70% at 4 frames (K3 89%).
+  - **Her arm is blocked:**
+    - 55/69 frames past natural, 54 of them her elevation (soft by design, +26.5 at 1255); every hard natural line except elevation is broken at 1250-1284: external rotation 4 frames (+28.5 at 1274), internal rotation 2, pronation 1, radial deviation 1;
+    - injury at 1233, 1249-1250, 1274, 1276 and 1284;
+    - her statics fail (least -10.5 at 1274, external rotation);
+    - her forearm flips (K2 837%, K4 639%).
+  - **Hands:** touching at every frame, never sandwiched; index over at 1235; fingers through at 1232-1233 and 1288-1289; deepest 2.95 mm.
+  - **Between frames:** 8 hard steps (1232-1235, 1242, 1288-1289, 1298).
+  - **End:** the same as r30s (B k6 at -180, her thumb down -0.77).
+- **dp30e10 reaches 1320, but the fine solve can't track it.** dp28's dth is degrees a frame, so dth 20 still lets the pivot turn 60 degrees in 4 frames (-70 at 1240 to -130 at 1244). The fine route takes at most 2 entries a frame: 10 degrees where the pivot seats are 5 apart.
+  - The caps on it (r30g25/30/40) block at 1243 in their first iteration; their logs are in stopped/*_blocked_dp30e10.log.
+  - Rerun as **dp30e11:** dth 10, so the pivot moves at the fine solve's pace.
+
+#### Round 30: the comfort table beside the baseline (base30; turn 1232-1300, end 1301-1320; her rates in r30s/r30e/r30c40 are from the soft elbow run, her arm being blocked)
+
+| | D29 | r30s | r30e | r30c40 |
+|---|---|---|---|---|
+| turn his past | 65/69 | 0/69 | 0/69 | 0/69 |
+| turn his joints | external rotation 54f +15.6 @1262; supination 23f +7.8 @1292; arm across the body 13f +5.0 @1240; ulnar deviation 8f +3.3 @1251 | - | - | - |
+| turn his comfort | 9.23 (39.45 @1251) | 2.36 (18.58 @1281) | 2.64 (24.8 @1274) | 2.8 (42.05 @1274) |
+| turn his terms | C1 4.76 C2 2.79 C3 0.01 C4 1.07 C5 0.6 | C1 0.34 C2 1.36 C3 0.0 C4 0.44 C5 0.23 | C1 0.7 C2 1.31 C3 0.0 C4 0.45 C5 0.19 | C1 0.78 C2 1.34 C3 0.0 C4 0.47 C5 0.21 |
+| turn his rates | K1 82% K2 60% K3 94% K3w 60% | K1 90% K2 88% K3 100% K3w 77% | K1 78% K2 64% K3 89% K3w 59% | K1 80% K2 72% K3 91% K3w 57% |
+| turn his over70 | 5 | 12 | 4 | 7 |
+| turn her past | 69/69 | 22/69 | 55/69 | 55/69 |
+| turn her joints | wrist flexion 53f +39.0 @1252; elevation 38f +24.2 @1268; supination 15f +7.8 @1279; pronation 6f +5.5 @1233; external rotation 6f +8.0 @1279; ulnar deviation 3f +3.1 @1233 | elevation 19f +24.6 @1253; wrist flexion 3f +8.9 @1254; radial deviation 3f +22.4 @1253; external rotation 3f +38.6 @1275; internal rotation 2f +5.4 @1251 | elevation 54f +26.5 @1255; external rotation 4f +28.5 @1274; internal rotation 2f +3.6 @1284; pronation 1f +4.1 @1250; radial deviation 1f +3.9 @1250 | elevation 54f +25.7 @1254; internal rotation 4f +45.8 @1250; external rotation 3f +27.1 @1274 |
+| turn her comfort | 9.63 (45.97 @1252) | 42.18 (531.46 @1253) | 17.34 (215.75 @1274) | 66.15 (1410.26 @1250) |
+| turn her terms | C1 5.39 C2 0.97 C3 0.0 C4 2.59 C5 0.68 | C1 39.85 C2 1.38 C3 0.0 C4 0.68 C5 0.28 | C1 15.75 C2 0.84 C3 0.0 C4 0.52 C5 0.22 | C1 64.47 C2 1.02 C3 0.0 C4 0.48 C5 0.17 |
+| turn her rates | K1 75% K2 100% K3 80% K3w 97% K4 99% K4tot 100% | K1 382% K2 844% K3 399% K3w 224% K4 867% K4tot 54% | K1 415% K2 837% K3 431% K3w 240% K4 639% K4tot 52% | K1 343% K2 506% K3 359% K3w 202% K4 506% K4tot 48% |
+| turn her over70 | 44 | 39 | 41 | 41 |
+| end his past | 20/20 | 0/20 | 0/20 | 0/20 |
+| end his joints | supination 20f +6.4 @1301; external rotation 5f +2.1 @1305 | - | - | - |
+| end his comfort | 3.67 (4.17 @1301) | 2.07 (3.23 @1320) | 2.15 (3.23 @1320) | 2.48 (3.18 @1308) |
+| end his terms | C1 0.0 C2 1.85 C3 0.0 C4 0.64 C5 1.19 | C1 0.08 C2 0.59 C3 0.0 C4 0.86 C5 0.54 | C1 0.1 C2 0.6 C3 0.0 C4 0.87 C5 0.58 | C1 0.07 C2 0.85 C3 0.0 C4 0.89 C5 0.67 |
+| end his rates | K1 41% K2 55% K3 47% K3w 28% | K1 22% K2 22% K3 24% K3w 18% | K1 31% K2 34% K3 34% K3w 20% | K1 37% K2 34% K3 41% K3w 28% |
+| end his over70 | 0 | 0 | 0 | 0 |
+| end her past | 1/20 | 0/20 | 0/20 | 0/20 |
+| end her joints | wrist flexion 1f +1.6 @1301 | - | - | - |
+| end her comfort | 0.7 (1.41 @1301) | 1.8 (1.93 @1302) | 1.69 (1.91 @1309) | 1.54 (1.91 @1320) |
+| end her terms | C1 0.02 C2 0.24 C3 0.0 C4 0.43 C5 0.02 | C1 0.0 C2 0.26 C3 0.0 C4 1.01 C5 0.54 | C1 0.01 C2 0.13 C3 0.0 C4 1.11 C5 0.44 | C1 0.03 C2 0.17 C3 0.0 C4 1.0 C5 0.34 |
+| end her rates | K1 38% K2 66% K3 39% K3w 20% K4 48% K4tot 29% | K1 25% K2 39% K3 26% K3w 19% K4 35% K4tot -88% | K1 24% K2 21% K3 24% K3w 19% K4 30% K4tot -82% | K1 36% K2 39% K3 39% K3w 26% K4 66% K4tot -74% |
+| end her over70 | 0 | 0 | 0 | 0 |
+
+- **dp30e11** (forearms at 40, the pivot at 10 a frame, hands vmax 0.09 / rotf 25 / roth 20) blocks at 1276. 6 states are left at 1274.
+- **dp30e12** (as dp30e11 but with the hands' coarse steps as in dp30e5: vmax 0.13, rotf 30, roth 25, na 3) reaches 1320.
+  - So once the forearms are free and the pivot keeps the fine solve's pace, what cuts the elevation-soft route at 1276 is the hands' speed.
+  - dp30e12 ends in the pivot at -180 (fingers to fingers), not the cup.
+- **r30h25, r30h30, r30h40:** the three forearm caps on dp30e12, at the exact hand-speed limits.
+- **r30h40** (cap 40 on dp30e12, elevation-soft, at the exact hand speeds; fin28, base30, guard28, keys28_r30h40_1/2).
+  - **His arm:** passes, 0/69 past natural; his forearm peaks 17.9 (2 frames above 15); comfort mean 2.4; rates over 70% at 8 frames (K3 97%).
+  - **Her arm is blocked:**
+    - her forearm peaks 45.2 (1283) in the soft run, with 5 frames above 21;
+    - 55/69 frames past natural, 51 of them her elevation (+22.9). The hard lines broken: external rotation 5 frames (+26.5 at 1272), internal rotation 4 (+44.2 at 1250), arm across 3;
+    - injury at 1233-1234, 1249-1250, 1271-1272, 1275-1276 and 1283-1284 (high elevation with internal rotation, then the reach cone across).
+  - **Hands:** touching, never sandwiched; index over at 1290; fingers through at 1232 and 1289-1294.
+  - **Between frames:** 7 hard steps.
+  - **End:** B k6 at -180, her thumb down (-0.62).
+  - **Split:** her chest -388 = her arm -480, the pivot +80, his hand +12.
+
+#### Round 30: where it ends (about 22:15)
+
+**Both variants bind, so there is no D30.** Nothing in the target was relaxed; every relaxation above is a labelled diagnostic, apart from the forearm caps the coordinator asked for.
+
+**Strict:**
+- Holds frame by frame (1262-1266 only with the hands at the floor, 10-28 cm across or forward).
+- No coarse route passes 1242 at D29's steps, or 1262 with everything loosened.
+- On the elevation-soft route (r30s), her arm breaks the natural tier at 22 frames and injury at 9.
+
+**Elevation-soft:**
+- Holds frame by frame.
+- 1250-1256: the forearms' rotation steps (15/21) cut the route.
+- 1272-1278: with the forearms free, the pivot at the fine solve's pace and the hands at their speed limits, the route dies at 1276. At 1274 the pivot must be at -45 to -145, and by 1280 at -160 to -210.
+- The fine solves at the exact hand speeds (r30e at 15/21; r30c40; r30h25, r30h30 and r30h40) all leave her arm blocked at 1233-1234, 1248-1250, 1271-1277 and 1283-1284: high elevation with internal rotation, external rotation, the reach cone across, her elbow straight.
+- His arm passes in every one, inside natural at every frame.
+- The end in every fine variant: B k6 at -180 with her thumb down (-0.6 to -0.8), his hand over hers, not decisions 206's cup.
+
+**The forearm caps** (the coordinator's grade; dp30e12, the route with the pivot at the fine solve's pace; every other limit exact).
+
+Her arm is blocked under every cap, so her numbers are from the soft elbow run, which can exceed the cap.
+
+| | cap 25 (r30h25) | cap 30 (r30h30) | cap 40 (r30h40) |
+|---|---|---|---|
+| his forearm peak; frames over 15 | 13.8; 0 | 14.3; 0 | 17.9; 2 (1249, 1251) |
+| her forearm peak; frames over 21 | 44.7; 6 | 42.1; 6 | 45.2; 5 |
+| his arm | passes: 0/69 past natural, statics ok | passes: 0/69, statics ok | passes: 0/69, statics ok |
+| her arm | blocked: 56/69 past natural (elevation 54f +24.5; internal rotation 6f +50.8; external rotation 4f +35.8); injury at 1233, 1248-1250, 1274, 1276, 1283-1284 | blocked: 58/69 (elevation 56f +25.3; internal rotation 5f +50.7; external rotation 5f +40.5); injury at 1234, 1248-1249, 1273-1276, 1286-1287 | blocked: 55/69 (elevation 51f +22.9; external rotation 5f +26.5; internal rotation 4f +44.2); injury at 1233-1234, 1249-1250, 1271-1272, 1275-1276, 1283-1284 |
+| hands at every frame | touching, never sandwiched; index over 1235; through 1232-1233, 1289-1293 | touching, never sandwiched; index over 1289-1290; through 1232-1233, 1288, 1291-1293 | touching, never sandwiched; index over 1290; through 1232, 1289-1294 |
+| between frames (hard) | 9 (worst clean 4.73 mm) | 8 (worst clean 4.29 mm) | 7 (worst clean 5.85 mm) |
+| end | B k6 at -180, her thumb -0.62 | B k6 at -180, her thumb -0.67 | B k6 at -180, her thumb -0.62 |
+| split (her chest -388) | arm -475, pivot +81, his hand +6 | arm -487, pivot +87, his hand +11 | arm -480, pivot +80, his hand +12 |
+
+**The comfort table, every graded variant beside the baseline:**
+
+| | D29 | r30s | r30e | r30c40 | r30h25 | r30h30 | r30h40 |
+|---|---|---|---|---|---|---|---|
+| turn his past | 65/69 | 0/69 | 0/69 | 0/69 | 0/69 | 0/69 | 0/69 |
+| turn his joints | external rotation 54f +15.6 @1262; supination 23f +7.8 @1292; arm across the body 13f +5.0 @1240; ulnar deviation 8f +3.3 @1251 | - | - | - | - | - | - |
+| turn his comfort | 9.23 (39.45 @1251) | 2.36 (18.58 @1281) | 2.64 (24.8 @1274) | 2.8 (42.05 @1274) | 2.87 (28.34 @1274) | 3.3 (42.93 @1273) | 2.43 (10.43 @1283) |
+| turn his terms | C1 4.76 C2 2.79 C3 0.01 C4 1.07 C5 0.6 | C1 0.34 C2 1.36 C3 0.0 C4 0.44 C5 0.23 | C1 0.7 C2 1.31 C3 0.0 C4 0.45 C5 0.19 | C1 0.78 C2 1.34 C3 0.0 C4 0.47 C5 0.21 | C1 0.71 C2 1.46 C3 0.0 C4 0.49 C5 0.22 | C1 1.2 C2 1.41 C3 0.0 C4 0.46 C5 0.23 | C1 0.21 C2 1.46 C3 0.0 C4 0.53 C5 0.23 |
+| turn his rates | K1 82% K2 60% K3 94% K3w 60% | K1 90% K2 88% K3 100% K3w 77% | K1 78% K2 64% K3 89% K3w 59% | K1 80% K2 72% K3 91% K3w 57% | K1 81% K2 75% K3 92% K3w 54% | K1 88% K2 64% K3 100% K3w 55% | K1 87% K2 90% K3 97% K3w 65% |
+| turn his over70 | 5 | 12 | 4 | 7 | 4 | 5 | 8 |
+| turn her past | 69/69 | 22/69 | 55/69 | 55/69 | 56/69 | 58/69 | 55/69 |
+| turn her joints | wrist flexion 53f +39.0 @1252; elevation 38f +24.2 @1268; supination 15f +7.8 @1279; pronation 6f +5.5 @1233; external rotation 6f +8.0 @1279; ulnar deviation 3f +3.1 @1233 | elevation 19f +24.6 @1253; wrist flexion 3f +8.9 @1254; radial deviation 3f +22.4 @1253; external rotation 3f +38.6 @1275; internal rotation 2f +5.4 @1251 | elevation 54f +26.5 @1255; external rotation 4f +28.5 @1274; internal rotation 2f +3.6 @1284; pronation 1f +4.1 @1250; radial deviation 1f +3.9 @1250 | elevation 54f +25.7 @1254; internal rotation 4f +45.8 @1250; external rotation 3f +27.1 @1274 | elevation 54f +24.5 @1249; internal rotation 6f +50.8 @1249; external rotation 4f +35.8 @1274 | elevation 56f +25.3 @1248; internal rotation 5f +50.7 @1286; external rotation 5f +40.5 @1274; pronation 1f +0.6 @1249; ulnar deviation 1f +0.7 @1276; supination 1f +3.4 @1285 | elevation 51f +22.9 @1255; external rotation 5f +26.5 @1272; internal rotation 4f +44.2 @1250; arm across the body 3f +3.0 @1272 |
+| turn her comfort | 9.63 (45.97 @1252) | 42.18 (531.46 @1253) | 17.34 (215.75 @1274) | 66.15 (1410.26 @1250) | 77.94 (1717.05 @1249) | 81.18 (1764.05 @1248) | 87.26 (1452.66 @1250) |
+| turn her terms | C1 5.39 C2 0.97 C3 0.0 C4 2.59 C5 0.68 | C1 39.85 C2 1.38 C3 0.0 C4 0.68 C5 0.28 | C1 15.75 C2 0.84 C3 0.0 C4 0.52 C5 0.22 | C1 64.47 C2 1.02 C3 0.0 C4 0.48 C5 0.17 | C1 76.1 C2 1.19 C3 0.0 C4 0.44 C5 0.21 | C1 79.39 C2 1.06 C3 0.0 C4 0.52 C5 0.21 | C1 85.58 C2 1.08 C3 0.0 C4 0.41 C5 0.19 |
+| turn her rates | K1 75% K2 100% K3 80% K3w 97% K4 99% K4tot 100% | K1 382% K2 844% K3 399% K3w 224% K4 867% K4tot 54% | K1 415% K2 837% K3 431% K3w 240% K4 639% K4tot 52% | K1 343% K2 506% K3 359% K3w 202% K4 506% K4tot 48% | K1 258% K2 593% K3 271% K3w 152% K4 798% K4tot 98% | K1 302% K2 562% K3 317% K3w 180% K4 951% K4tot 70% | K1 272% K2 553% K3 286% K3w 158% K4 486% K4tot 105% |
+| turn her over70 | 44 | 39 | 41 | 41 | 45 | 39 | 47 |
+| end his past | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| end his joints | supination 20f +6.4 @1301; external rotation 5f +2.1 @1305 | - | - | - | - | - | - |
+| end his comfort | 3.67 (4.17 @1301) | 2.07 (3.23 @1320) | 2.15 (3.23 @1320) | 2.48 (3.18 @1308) | 1.98 (2.77 @1318) | 2.27 (3.68 @1320) | 1.96 (2.77 @1318) |
+| end his terms | C1 0.0 C2 1.85 C3 0.0 C4 0.64 C5 1.19 | C1 0.08 C2 0.59 C3 0.0 C4 0.86 C5 0.54 | C1 0.1 C2 0.6 C3 0.0 C4 0.87 C5 0.58 | C1 0.07 C2 0.85 C3 0.0 C4 0.89 C5 0.67 | C1 0.04 C2 0.58 C3 0.0 C4 0.83 C5 0.51 | C1 0.1 C2 0.66 C3 0.0 C4 0.89 C5 0.62 | C1 0.04 C2 0.57 C3 0.0 C4 0.83 C5 0.51 |
+| end his rates | K1 41% K2 55% K3 47% K3w 28% | K1 22% K2 22% K3 24% K3w 18% | K1 31% K2 34% K3 34% K3w 20% | K1 37% K2 34% K3 41% K3w 28% | K1 25% K2 22% K3 28% K3w 19% | K1 34% K2 33% K3 38% K3w 21% | K1 25% K2 20% K3 28% K3w 19% |
+| end his over70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| end her past | 1/20 | 0/20 | 0/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| end her joints | wrist flexion 1f +1.6 @1301 | - | - | - | - | - | - |
+| end her comfort | 0.7 (1.41 @1301) | 1.8 (1.93 @1302) | 1.69 (1.91 @1309) | 1.54 (1.91 @1320) | 1.94 (2.2 @1320) | 1.89 (2.17 @1311) | 1.95 (2.2 @1320) |
+| end her terms | C1 0.02 C2 0.24 C3 0.0 C4 0.43 C5 0.02 | C1 0.0 C2 0.26 C3 0.0 C4 1.01 C5 0.54 | C1 0.01 C2 0.13 C3 0.0 C4 1.11 C5 0.44 | C1 0.03 C2 0.17 C3 0.0 C4 1.0 C5 0.34 | C1 0.03 C2 0.26 C3 0.0 C4 1.14 C5 0.52 | C1 0.0 C2 0.26 C3 0.0 C4 1.13 C5 0.5 | C1 0.03 C2 0.25 C3 0.0 C4 1.16 C5 0.51 |
+| end her rates | K1 38% K2 66% K3 39% K3w 20% K4 48% K4tot 29% | K1 25% K2 39% K3 26% K3w 19% K4 35% K4tot -88% | K1 24% K2 21% K3 24% K3w 19% K4 30% K4tot -82% | K1 36% K2 39% K3 39% K3w 26% K4 66% K4tot -74% | K1 33% K2 22% K3 34% K3w 18% K4 45% K4tot -46% | K1 38% K2 36% K3 39% K3w 19% K4 66% K4tot -50% | K1 34% K2 21% K3 35% K3w 18% K4 49% K4tot 1% |
+| end her over70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Files:**
+- In scratch/m3_dance/grip2/m28/:
+  - per variant (r30s, r30e, r30c40, r30h25, r30h30, r30h40): ref28_, elb28_ (with the _r0.7, _r0.85 and _r1 runs), fin28_, base30_ (json, csv) and guard28_;
+  - D29's baseline: base30_D29.json and .csv;
+  - the coarse routes: dp30e5, e7, e8, e10, e11 and e12;
+  - feasibility: feas30_tab30f.json, feas30_tab30f_e.json and elevmin30.json;
+  - code: nat30.py, base30.py, feas30.py, elevmin30.py and bind30.py;
+  - round 30's helper scripts, copied by me from the scratchpad into scripts30/: chain30.sh, cap30.sh, fin30.sh, dp30.sh, cap30sum.py and cmp30.py.
+- Key sheets: renders/m5/grip2/round28/keys28_{r30s,r30e,r30c40,r30h25,r30h30,r30h40}_{1,2}.png.
+- Stopped and superseded runs: archive/m3_grip2_round28/stopped/ and superseded/.
+
+**Manifest:** run by the subagent, 75,594 files. Nothing committed by the subagent.
+
+#### Lead agent's review
+
+- **Asked for:**
+  - the comfort-biased solve of decisions 208;
+  - an elevation-soft second variant (my addition);
+  - at the hour, the elevation-soft route graded under forearm caps of 25, 30 and 40 a frame, so the human could weigh a quicker forearm turn against her arm past natural.
+- **Re-checked myself:**
+  - I ran notes28 on fin28_r30h40 (notes28_r30h40.json and .csv). The split matches the agent's: her chest -388.1 = her arm -479.5 + the pivot in the world +79.9 + his hand +11.5. Her thumb ends down (-0.62).
+  - Her chest turns 15.2-17.4 degrees a frame at 1254-1262 and stays above 8 a frame until 1280, as the agent says.
+  - There's no D30, so there was no swivel_mhs to measure with one.sh + sum26, and the rig played nothing.
+- **What actually binds.** The agent found where the solve breaks: the forearms' turn a frame, then the hands' speed. My re-check found why.
+  - **D29 (pole up):**
+    - pn_z (his palm's normal, up component) is +0.5 to +0.98 from 1240 to the end;
+    - the pivot carries -100 of her turn in the world, and his hand turns -119 with her;
+    - her arm takes only -168.
+  - **r30h40 (pole=any, comfort-biased):**
+    - pn_z is -0.6 to -0.95 at 1232-1248 (his palm down over hers), then about 0 at 1252-1276 (palms upright together);
+    - the same pivot about pn, θ -45.7 to -174 and clockwise as seen from behind her hand, comes out as +80 in the world, against her spin;
+    - so her arm has to take -480, more than her body's whole turn.
+  - **Her elbow's swivel** jumps between two families (about 100-120 and about 220-340) at 1233-1235, 1249-1251, 1273-1274 and 1282-1284. Every one of her injury frames is at one of those jumps. Her arm is circling over her head to wind, and the forearm steps of 40-80 a frame are that circling.
+  - **So the human's direction carries her spin only while his palm faces up.**
+    - His palm up is what puts his arm past natural (round 28's c3, D29).
+    - His palm down or upright relaxes his arm, but the pivot then turns against her spin (round 28's either-pole row, round 30).
+    - With both arms held to the natural tier, those two can't both hold. The forearm caps and the hands' speed are where that shows up, not the cause.
+  - **My brief let it happen.** Decisions 208's "the path isn't prescribed" freed the pole. Round 28 had already shown which sense carries the turn.
+- **The direction is the human's call, and I had extended it.**
+  - Human interventions 74 confirmed clockwise, seen from behind her hand, for the turn into the inverted hold in QH8c3. There, his hand was as played: palm forward, the pivot's axis about level.
+  - Carrying that sense through the fast spin with his palm up was my extension in decisions 207. The human didn't rule on it.
+  - In a halo, with his hand above hers, her hand turning with her body is counterclockwise seen from behind her hand. That stretch goes to the human.
+- **By eye** (keys28_r30h40_1, _2):
+  - 2.75-3.50: his hand lies flat over hers.
+  - 3.75-5.00: palms upright together, fingers up. That is the overhead high five that human interventions 80 said reads wrong.
+  - From 6.00 to the end: his palm is down over the back of her hand, both flat, with her thumb down. That is not decisions 206's cup.
+  - I looked at r30h40's sheets only. The agent reads r30e's first sheet the same way through 3.75-4.75.
+  - None of the variants is a candidate. Nothing goes to the rig.
+- **Kept from round 30:**
+  - his arm inside natural at every frame in every variant (D29: 65/69 frames past it);
+  - the frame-by-frame feasibility tables;
+  - the comfort costs and the forearm cap option in ref28 and elb28;
+  - the `kk` fix in dp28 (D29's dp output carried wrong k_lib labels only);
+  - fingers flat through the pivot, curl costed only outside it.
+- **Next:**
+  - Round 31: two diagnostics, briefed to the hold agent, neither a candidate:
+    - D1, the halo: his hand above hers through the fast spin, her hand turning with her body, with new flat seats from -45 to about +225;
+    - D2, palm up as in D29, her arm natural and hard, his natural as a heavy cost with injury hard, the hands up to 45 cm higher. It prices the palm-up way in his arm.
+  - The question to the human: through her spin, which way her hand turns in his and which way his palm faces.
+  - Still open: the hand-off upstream (1225-1231) and the exit after 1320.

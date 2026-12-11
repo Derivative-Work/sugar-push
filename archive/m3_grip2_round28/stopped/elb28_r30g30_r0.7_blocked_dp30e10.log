@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/elb28.py", line 121, in <module>
+    main()
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/elb28.py", line 102, in main
+    t0 = time.time(); ref = json.loads(REF.read_text()); rows = ref["rows"]; C = B.Couple(); KL, KF = H.Kit(C.L, "Left"), H.Kit(C.F, "Right")
+                                                                ~~~^^^^^^^^
+KeyError: 'rows'

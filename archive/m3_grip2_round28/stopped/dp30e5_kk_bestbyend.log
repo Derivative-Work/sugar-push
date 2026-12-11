@@ -1,0 +1,84 @@
+frames from tab30_e [1232, 1234, 1236, 1238, 1240, 1242, 1244, 1246, 1248, 1250, 1252, 1254, 1256, 1258, 1260, 1262, 1264, 1266, 1268, 1270, 1272, 1274, 1276, 1278, 1280, 1282, 1284, 1286, 1288, 1290, 1292, 1294, 1296, 1298, 1300]
+swivel states 378 edges 3724 S-F edges 10
+library 490 entries, 36 not passing: [('A', 1, np.float64(-45.5488674754033)), ('A', 3, np.float64(-45.32932048524198)), ('F', 0, np.float64(-150.0)), ('F', 0, np.float64(-175.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-190.0)), ('F', 0, np.float64(-195.0)), ('F', 0, np.float64(-200.0)), ('F', 0, np.float64(-205.0)), ('F', 0, np.float64(-210.0)), ('B', 2, np.float64(-120.0)), ('B', 3, np.float64(-120.0)), ('B', 4, np.float64(-120.0)), ('B', 3, np.float64(-135.0)), ('F', 0, np.float64(-185.0)), ('F', 0, np.float64(-190.0)), ('F', 0, np.float64(-195.0)), ('F', 0, np.float64(-200.0)), ('F', 0, np.float64(-205.0)), ('F', 0, np.float64(-210.0)), ('F', 0, np.float64(-215.0)), ('F', 0, np.float64(-225.0)), ('F', 0, np.float64(-235.0)), ('F', 0, np.float64(-240.0)), ('F', 0, np.float64(-245.0)), ('F', 0, np.float64(-250.0)), ('F', 0, np.float64(-255.0)), ('B', 1, np.float64(-230.0)), ('B', 2, np.float64(-230.0)), ('B', 1, np.float64(-260.0)), ('B', 1, np.float64(-270.0)), ('B', 2, np.float64(-270.0)), ('B', 3, np.float64(-270.0)), ('B', 4, np.float64(-270.0)), ('F', 0, np.float64(-175.0)), ('F', 0, np.float64(-185.0))]
+frames 45 every 2 lattice 4000 neighbours <= 325 5
+start: lattice orientation 8.1 deg from start28's; her margin there -107.6, his 1.9
+start free: {'n': 45, 'best_cost': 724.6673083658557, 'her_humerus': 59.07226619270527, 'her_forearm': 82.85715999299339, 'his_humerus': 42.31981820340173, 'his_forearm': 27.815165644924523, 'his_hand': 37.94613060533546}
+1234 states 74 phases {'A': 74, 'F': 0, 'B': 0} 124
+1236 states 219 phases {'A': 219, 'F': 0, 'B': 0} 124
+1238 states 261 phases {'A': 202, 'F': 59, 'B': 0} 125
+1240 states 395 phases {'A': 134, 'F': 261, 'B': 0} 125
+1242 states 926 phases {'A': 172, 'F': 630, 'B': 0} 125
+1244 states 2364 phases {'A': 181, 'F': 1172, 'B': 69} 125
+1246 states 3739 phases {'A': 118, 'F': 1356, 'B': 207} 127
+1248 states 3010 phases {'A': 8, 'F': 1215, 'B': 331} 128
+1250 states 1717 phases {'A': 4, 'F': 772, 'B': 329} 128
+1252 states 2669 phases {'A': 0, 'F': 1273, 'B': 740} 129
+1254 states 3900 phases {'A': 0, 'F': 2199, 'B': 1545} 130
+1256 states 3571 phases {'A': 0, 'F': 2028, 'B': 1543} 131
+1258 states 2432 phases {'A': 0, 'F': 1352, 'B': 1080} 132
+1260 states 845 phases {'A': 0, 'F': 477, 'B': 368} 132
+1262 states 224 phases {'A': 0, 'F': 135, 'B': 89} 132
+1264 states 96 phases {'A': 0, 'F': 56, 'B': 40} 132
+1266 states 228 phases {'A': 0, 'F': 144, 'B': 84} 132
+1268 states 298 phases {'A': 0, 'F': 169, 'B': 129} 132
+1270 states 170 phases {'A': 0, 'F': 95, 'B': 75} 132
+1272 states 111 phases {'A': 0, 'F': 54, 'B': 57} 132
+1274 states 49 phases {'A': 0, 'F': 25, 'B': 24} 132
+1276 states 116 phases {'A': 0, 'F': 62, 'B': 54} 132
+1278 states 456 phases {'A': 0, 'F': 261, 'B': 195} 132
+1280 states 573 phases {'A': 0, 'F': 338, 'B': 235} 133
+1282 states 705 phases {'A': 0, 'F': 459, 'B': 246} 133
+1284 states 2419 phases {'A': 0, 'F': 1559, 'B': 860} 134
+1286 states 3773 phases {'A': 0, 'F': 2465, 'B': 1308} 135
+1288 states 4999 phases {'A': 0, 'F': 2733, 'B': 2266} 136
+1290 states 4531 phases {'A': 0, 'F': 2485, 'B': 2046} 137
+1292 states 5077 phases {'A': 0, 'F': 2716, 'B': 2361} 138
+1294 states 3182 phases {'A': 0, 'F': 1701, 'B': 1481} 139
+1296 states 1971 phases {'A': 0, 'F': 1083, 'B': 888} 139
+1298 states 1367 phases {'A': 0, 'F': 776, 'B': 591} 140
+1300 states 1155 phases {'A': 0, 'F': 671, 'B': 484} 140
+1302 states 2649 phases {'A': 0, 'F': 1469, 'B': 1180} 141
+1304 states 2200 phases {'A': 0, 'F': 1249, 'B': 951} 141
+1306 states 2245 phases {'A': 0, 'F': 1224, 'B': 1021} 142
+1308 states 2215 phases {'A': 0, 'F': 1214, 'B': 1001} 142
+1310 states 2068 phases {'A': 0, 'F': 1156, 'B': 912} 143
+1312 states 1879 phases {'A': 0, 'F': 1065, 'B': 814} 144
+1314 states 1629 phases {'A': 0, 'F': 953, 'B': 676} 144
+1316 states 1349 phases {'A': 0, 'F': 807, 'B': 542} 144
+1318 states 1013 phases {'A': 0, 'F': 615, 'B': 398} 145
+1320 states 867 phases {'A': 0, 'F': 526, 'B': 341} 145
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/dp28.py", line 236, in <module>
+    main()
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/dp28.py", line 227, in main
+    best_by_end = sorted(({"e": int(e), "phase": ph[e], "k": kk[e], "th": th[e], **v} for e, v in parts.items()), key=lambda r: r["total"])[:20]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/dp28.py", line 227, in <genexpr>
+    best_by_end = sorted(({"e": int(e), "phase": ph[e], "k": kk[e], "th": th[e], **v} for e, v in parts.items()), key=lambda r: r["total"])[:20]
+                                                             ~~^^^
+IndexError: index 46 is out of bounds for axis 0 with size 45
+Command exited with non-zero status 1
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/dp28.py prmax=40 prmaxf=40 vmax=0.13 rotf=30 roth=25 dth=20 na=3 tab=tab28d tabover=tab30_e wcf=5 wfg=10 wax=20 pole=any wyh=2 wpw=0.5 wra=10 pivax=60 dmax=0.3 dsc=0.15 start=free ws=10 vmax=0.06 pr=tab28d_pr wpr=0.1 prmax=15 prmaxf=21 wth1=2000 rs=30 wsm=0.04 zmin=-0.05 warm=0.15 out=dp30e5.json"
+	User time (seconds): 146.10
+	System time (seconds): 0.52
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:26.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3731024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 182535
+	Voluntary context switches: 21
+	Involuntary context switches: 1511
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
