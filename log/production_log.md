@@ -40034,3 +40034,200 @@ The fin28 reads on these elbows were stopped and started again as fin28_r29ad an
 - **Sent to the human** with the faults named. Their read of the path through the turn and of the end decides what D29b keeps.
 - **For the next render (my call):** opaque skin at render time, applied like stage 3y's skin fix, so his palm stops showing her face
   through it. render3z.sh's sheet step is fixed (sheet3z.py).
+
+## 190. 2026-12-10 — M3/M5: the hold's round 29, D29b: a between-frames check inside the solve, a finer cup ease and her hand's fast turns spread; every frame passes and mid-step faults fall from 7 to 5; the end is still fingers to fingers; the -260 cup end doesn't pass; not shown, since human interventions 80 asks for a more relaxed path (built by a subagent, reviewed by the agent; decisions 207-208; production log 188)
+
+### D29b (coordinator, after D29: a between-frames check inside the solve; about 1.5 hours at up to 4 workers)
+
+**The between-frames check** (hop29.py, new; ref28 `hop=`).
+- **hop29.py** takes a coarse path's route (ref28.route_of) and seats every position as fin28 would:
+  - a library pose as built;
+  - a half step seated afresh on fin28's grid.
+- It reads every forward step of up to 2 route entries as guard28 reads a step: her turn slerped, her palm's middle moved in a straight line, both finger specs eased, at a quarter, a half and three quarters.
+- It reads the hands only, through cup28._read with scripts/m5's contact.py. His forearm is left to guard28 on the final path.
+- The reads are cached by pose (hopcache29.json), so a second route reads only its new steps.
+- `urange=` limits the reads to the stretches that matter. Steps it doesn't read are free.
+- **ref28 `hop=`** uses the table:
+  - a step read sandwiched, with his index over, or deeper than 6 mm mid-step costs PEN;
+  - a side flip costs `wside` (50);
+  - a position whose seat fails the hand rules is never held (added to ubad);
+  - the `du` cap (2) bounds the step.
+- **ref28 `fany=1`** fills every angle between two fingers-to-fingers entries with a passing seat of any shape, where no same-shape seat passes.
+
+**D29's route, read** (hop29_r29a.json: dp28d_r29a's route, the ease, 12-16 and 27.5-38).
+- **Every step out of the cup at the push is sandwiched**, 7.9-11.4 mm mid-step, even 2.4 degrees toward the A0-A2 midpoint.
+  - The cause is his fingers opening as the specs ease.
+  - With the cup's specs held, the same poses read 0.6 mm at a quarter and 0.0 at a half.
+  - A0 to A2 reads 3.97 mm at 5 per cent of the way and 6.25 at 10 per cent.
+  - So the ease needs smaller spec steps.
+- **Seats that fail the hand rules:** the A0-A2 midpoint, the A2.5-A3 midpoint, and the F-170 to F-180 midpoint (his index over).
+- **F-170 to F-180 can't be crossed:** every step across reads his index over or sandwiched. -175 failed in the original library (his index over).
+- **Past -180 there is a clean way:** 32 → 32.5 → 33.5 → 34.5 → 35.5 → 36. It goes through the half steps and avoids the integer seats at -200 (his_ixl), -220 and -230, every step out of which is sandwiched.
+- A2 → A3 and A3 → A5 and on are clean. Side flips are frequent and stay soft.
+
+**New seats.**
+- **a29b** (k 0.5, 1, 1.5 between the cup at the push and A2):
+  - k 0.5 passes (eased, untipped);
+  - k 1.5 passes (eased, tipped -6 about a);
+  - k 1 fails in every variant (sandwiched).
+  - Appended as lib28 482-483.
+- **a29c** (k 0.25, 0.75, 1.25): see below.
+- **flat29t** (-175 and -185):
+  - At -175, his index curled and her fingers flatter pass. His index lifted fails (3.17 mm).
+  - At -185, his index curled and his index lifted pass. Her fingers flatter fails (sandwiched).
+  - Appended as lib28 484-489. The two failing ones were appended by mistake and then marked not ok (libx28's fs= keeps only the passing ones).
+
+**The new route** (`fany=1`: dp28d_r29a's route with the finer ease and the shaped seats, 45 entries; hop29_r29a.json). There is still no clean way through either stretch.
+- **The ease:**
+  - The cup at the push → A0.5 is clean: no turn, his fingers open a sixth.
+  - A0.5 → A1.5 reads 7.1-7.8 mm, sandwiched. The midpoint seat fails.
+  - A1.5 → A2 → A2.5-way is clean.
+  - Into A2.5 (a29's) every step reads index over or sandwiched, and the A2.5-A3 midpoint seat fails.
+  - A3 onwards is clean.
+- **The late pivot:**
+  - Every step out of F-170 reads his index over (7.8-8.9 mm), into -175 (his index curled) or past it. The -170 to -175 midpoint fails.
+  - From the -175 to -180 midpoint on there are clean steps, but they don't join up.
+  - Every step out of -200 (his_ixl) and -220 reads sandwiched, and so does every step out of -230 but one.
+  - The half steps between them are clean.
+- So the hop costs can't all be met on these seats. ref28 takes the least bad crossing (the costs are PEN, not hard).
+- **a29c** (k 0.25, 0.75, 1.25): k 0.25 and 0.75 pass (eased, untipped); k 1.25 fails. So the cup's ease can't be seated anywhere from k 1 to 1.25: sandwiched in every variant. Not appended.
+
+**The solves** (cycle29b.sh: ref28 with `hop= fany=1 du=2 rrel=15` and r29c's weights, then elb28, fin28, guard28).
+- **r29pa** (dp28d_r29a, fresh).
+  - The hop table's bad steps on its path: 1232 (A0→A1.5, sandwiched and his index over, 8.1 mm), 1233 (A1.5→A2.5, 7.6 mm), 1234 (A2.5→A3.5, sandwiched and his index over, 9.5 mm), 1279 (F-170 → the -175/-180 midpoint, sandwiched and his index over, 8.5 mm).
+  - Past -180 it takes the table's clean way, with one 31.2-degree turn at 1283 (the -210/-220 midpoint → the -230/-260 midpoint). The seats between are all sandwiched.
+  - His arm passes.
+  - Her arm is blocked at 1234: K4 rate 3.5. The ease runs at the du cap, 0 → 2 → 4 → 6 over 1232-1235, because the coarse path's schedule (u_c) is fast and ref28 can only move it by ±1 an iteration.
+  - Its frame read was stopped (in stopped/).
+- **r29pb:** r29pa's rows as the start (`init=`), with the ease slowed to u 0, 1, 2, 2.5, 3, 3.5, 4, 5, 5.5, 6, 7, 8, 9 over 1232-1244.
+- **r29ph:** dp28d_r29h, the -260 cup end, with its own table (hop29_r29h.json). Its B ease into the cup reads clean.
+- **Results.** All four use dp28d_r29a's route except r29ph, and all show the same four bad steps from the hop table except where noted.
+
+| Run | Start | Bad steps (hop table) | Fastest turn | His arm | Her arm |
+|---|---|---|---|---|---|
+| r29pa | fresh | 1232 SI 8.1, 1233 7.6, 1234 SI 9.5, 1279 SI 8.5 | 31.2 at 1283 | passes | K4 rate 3.5 at 1234 |
+| r29pb | slowed ease, +2 a frame after | 1233 S 10.4 (A0.5→A2), 1235 SI 8.8 (A2.5→A3), 1279 SI 8.5, 1283 S 1.6 | 19.9 | passes | 2 frames over: K4 rate 4.3 at 1241 (the pivot's onset catching up) |
+| r29pc | slowed ease, +1 a frame after | the same four | 24.2 at 1243 | blocked 1244-1247: ulnar deviation -7.1, forearm 27.3 a frame | passes (K4 rate 3.0 at 1248, total 15.0) |
+| r29pd | as r29pc, warm 0.4 | the same | — | blocked 1244-1248: ulnar deviation -9.0 | K4 rate at 1242 |
+| r29ph | dp28d_r29h, the -260 cup end | r29pa's four | 31.2 | passes | K4 rate 3.5 at 1234 |
+
+- r29ph ends at u 42.5 (between F-260 and B2), not in the cup: thumb up 0.42, the opening 0.23 toward the middle.
+- **r29pe-r29pi** (17:30-17:37):
+  - r29pe and r29pf start from r29pa's rows with the ease at one step a frame (u 0-9 over 1232-1241), at his hand's yaw weight 2 and 5.
+  - r29pg and r29pi start from r29pe's rows with the pivot's onset spread (1.5 a frame from 1242), at weight 2 and 3.5.
+  - `init=` sets only the starting rows. ref28 re-solves u within du=2, so the onset went back to 2 a frame.
+
+| Run | Bad steps (hop table) | His arm | Her arm |
+|---|---|---|---|
+| r29pe | 1233 S 10.4 (A0.5→A2), 1235 SI 8.8 (A2.5→A3), 1279 SI 8.5, 1283 S 1.6 | K3 5.3 at 1242 (one frame); **passes with elb28 dphi=2** (elb28_r29pe_d2.json) | passes (K4 rate 2.9 at 1285, total 14.9) |
+| r29pf | the first three | passes | K4 rate 3.8 at 1241, and 1282 |
+| r29pg | the first three | passes | 14 frames over (K4 rate 5.9, total 16.3) |
+| r29pi | the four, with 1279 to u 35 (7.7) | passes | 18 frames over (wrist flexion -0.3) |
+
+- Elbow re-solves on r29pe: wpr 0.2 and 0.05 leave his K3 at 5.3; dphi 2 passes. r29pc with dphi 2 is still blocked (his arm across the body, -6.6).
+- **r29pe + elb28_r29pe_d2 passes both arms at every frame.** Next: its frame read and the between-frames guard.
+- **r29pe's frame read** (fin28_r29pe.json, 1232-1320, elb28_r29pe_d2): the hand rules fail at no frame, no injury, statics pass, the elbows within 0.6 cm of the solved.
+- **r29pe's between-frames guard** (guard28_r29pe.json) from 1232, against D29's (guard28_D29.json):
+  - The hard faults (sandwiched, his index over, or deeper than 6 mm) drop from 7 to 5.
+    - D29: 1232 S 11.4, 1233 SI 12.3, 1241 I 2.2, 1279 SI 7.7, 1282 S 2.3, 1284 S 6.9, 1285 S 2.4.
+    - r29pe: 1233 S 10.4 (A0.5→A2), 1235 SI 8.8 (A2.5→A3), 1244 I 6.0 (the pivot's onset), 1279 SI 8.5 (F-170 → the -175/-180 midpoint), 1283 S 1.6.
+  - The side turns (flagged alone) are all under 6 mm, worst 5.7 at 1234.
+  - Every one of r29pe's faults but 1244 is where the hop table said it would be: the seats can't be joined cleanly there.
+- **The lead-in for it** (leadin28 → ref28_r29peL; elb28 pin0=1 dphi=2 → spliced onto elb28_r29pe_d2 → elb28_r29peS, as D29's):
+  - leadin28 reads the same as D29's: relative turns 20.7, 14.5, 24.5, 26.7, 24.5, 17.9, 6.9 a frame, and sandwiched 5.0 mm at 1230.
+  - Her lead-in rows run soft at 1225-1230, as D29's do: the rig's incoming pose is past her pronation.
+  - The junction at 1231→1232: his elbow 0.7 cm, hers 2.7 cm with pronation -9.2 (D29's: 2.55 cm and -12.2).
+
+#### D29b: r29pe with the lead-in (exported)
+
+**The chain:**
+- ref28_r29pe: dp28d_r29a, `init=init29_r29pa_mid.json hop=hop29_r29a.json fany=1 rrel=15 warm=0.15 wpw=0.5 wyh=2 wra=10 pivax=60`, plus cycle29b's shared settings.
+- elb28_r29pe_d2 (`wpr=0.1 dphi=2`).
+- The lead-in: leadin28 → ref28_r29peL; elb28 pin0=1 dphi=2 → elb28_r29peL; spliced → elb28_r29peS.
+- fin28_r29peS.
+- guard28_D29b.json.
+- Scripts: scratchpad lead29b.sh and finish29b.sh.
+
+**The exports, in D29's layout:**
+- d29b_export/: exitexport23_QH8a6_60_D29b, hiselbow28_QH8a6_60_D29b, elbowout21_lead2__follow3_60_D29b_turn, elbow_paths21b_with_D29b, palm_hs29b/.
+- m20/swivel_mhs29b/ (dump29, 96 frames).
+- guard28_D29b.json, notes28_D29b.json/.csv, tl28_D29b.json, end28_D29b_dirs.json.
+- renders/m5/grip2/round28/{keys28_D29b_1, keys28_D29b_2, end28_D29b, tl28_D29b}.png.
+
+**The end:** the same as D29's, F-270 (u 44 from 1295).
+- Her palm is down on his upturned palm, fingers to fingers, not the cup.
+- At 1320: her thumb -5.0 degrees from level, his fingers +4.9, the cup opening 34.1 up.
+
+**The split** (her chest's -388): her arm -158, the pivot -111, his hand -119 (his chest -24, his hand against it -95).
+- D29's was -161 / -107 / -120.
+- The hands are 1-14 cm below the push's height all through.
+
+**The pivot:**
+- F-170 at 1279, -180/-185 at 1281, -200/-210 at 1283, -220/-230 at 1284-1285, -260 at 1287, -270 at 1295.
+- So -170 → -260 takes 8 frames, one more than D29's 7. It isn't slower than that: ref28 keeps the coarse path's pacing. `init=` sets only the starting rows, and u is re-solved within du=2, so a spread onset went back to 2 a frame (r29pg, r29pi).
+
+**At every frame, 1232-1320:**
+- The hand rules pass at every frame: never sandwiched, his index never over, touching. The deepest is 2.95 mm (1233, 1276) and the least area within 1 mm is 0.52 cm2 (1280).
+- No injury.
+- Statics pass for both. His least margin is 1.0 (1240, ulnar deviation); hers is 1.4 (1235, wrist flexion).
+- K1-K3 and her K4 are hard on both arms, with winding.
+  - His: joints margin 1.0 at 1240; K1 8.3/10; K2 9.6/12; K3 4.8/5; world 4.9/9.
+  - Hers: joints margin 1.4 at 1235; K1 9.1/10; K2 11.0/12; K3 4.8/5; K4 rate 2.9/3 (1285); total 14.9/15 (1252).
+- The elbows are within 0.9 cm of the solved.
+- The web test (contact.py's fingers through) reads his index tip in her index-middle web at 1278-1279, then hers in his at 1280-1281: the F-170 crossing. D29 reads it at 1279. Not a hand-rule failure, but one to look at.
+
+**Between frames, 1232-1320** (guard28_D29b), 5 hard faults where D29 has 7:
+- 1233→1234: sandwiched, 10.4 mm (A0.5→A2).
+- 1235→1236: sandwiched and his index over, 8.8 mm (A2.5→A3).
+- 1244→1245: his index over, 6.0 mm. This is the pivot's onset, where the hop table wasn't read (urange skipped u 10-31 for time).
+- 1279→1280: sandwiched and his index over, 8.5 mm (F-170 → the -175/-180 midpoint).
+- 1283→1284: sandwiched, 1.6 mm.
+- The side turns are flagged alone at 14 steps, all shallow: worst 5.7 mm at 1234, the rest 1.5-4.5 mm.
+- D29's 1232 (11.4) and 1282, 1284, 1285 (2.3, 6.9, 2.4) are gone. Its 1233 (12.3) moves to 1233 (10.4) and 1235 (8.8). 1241 (index over, 2.2) becomes 1244 (6.0).
+
+**Her hand's fastest turns** (handframe26 on swivel_mhs29b): from 1232 the most is 20 degrees a frame (1284), then 18 (1281) and 16 (1235, 1286).
+- D29's 36.2 at 1233 and 24 and 21 at 1237-1238 are spread to 5, 12, 16, 11, 12, 12 over 1233-1238.
+- The lead-in is unchanged: 27 at 1228, palm step 5.3 cm.
+
+**The lead-in, 1225-1231:**
+- It's the same as D29's: leadin28 eases from the rig's incoming pose to the same seat at 1232.
+- Her arm is past injury at 1225-1230 (the bake's pronation 126 at 1225, external rotation 96).
+- Sandwiched at 1228-1230, his index over at 1228-1229. Between frames: 1227 SI 5.2, 1228 SI 9.7, 1229 S 11.7, 1230 S 7.1.
+- What the lead-in can't fix: the pose it starts from. Her pronation at 1225 is the rig's bake, and the lead-in has to start there.
+- What it could fix, with work not done here: the path from that pose to the seat. The slerp from palm to palm crosses his fingers edge-on mid-way, and the apart, lift, slide and across tries didn't clear it.
+- The real fix is upstream: the hand-off's incoming pose, the hold's other open item.
+
+**What binds** (the faults left, from the hop table and the solves):
+- **The cup's ease** (A0 → A3).
+  - The finer seats (a29b k 0.5, 1.5; a29c k 0.25, 0.75) pass as single frames. Every step out of A0.5 and A2.5 is still sandwiched or his index over, and no seat passes at k 1.0-1.25 or between A2.5 and A3.
+  - Easing the specs is what does it: his fingers uncurl across her fingers mid-step. A clean ease needs his fingers to open in a different order, not finer steps.
+- **The F-170 crossing.** Every step out of F-170 reads his index over (7.7-8.9 mm), including into the shaped -175 seats (his index curled or her fingers flatter). The half step between -170 and -175 fails its seat.
+- **Her K4 against the ease's pace.**
+  - At 2 steps a frame (r29pa, r29ph) her K4 rate is 3.5 at 1234.
+  - At 1 a frame it passes, but then the pivot's onset has to catch up. His ulnar deviation and K3 bind at 1240-1248 (r29pc, r29pd), or her K4 rate does at 1241 (r29pb, r29pf).
+  - r29pe is the one that fits between them, with 0.1 margins on her K4 rate (2.9 of 3) and total (14.9 of 15).
+- **The -260 cup end (r29ph).**
+  - With the hop table in, its path doesn't reach the cup: it ends at u 42.5, between F-260 and B2 (thumb up 0.42, the opening 0.23 toward the middle).
+  - Its ease carries r29pa's faults, and her K4 rate is 3.5 at 1234.
+  - Kept D29's end, per the brief.
+
+#### Lead agent's review
+
+- **Asked for** after D29 (production log 188), while the rig rendered D29 for the human:
+  - a between-frames check inside ref28;
+  - a finer cup ease and a slower late pivot;
+  - the -260 cup end tried again;
+  - the lead-in, if time allowed.
+- **Re-checked myself:** one.sh + sum26 over swivel_mhs29b's 96 frames. It fails only at 1225 (stand-off 30.4 mm), 1228-1230 (sandwiched,
+  his index over, 4.9-5.3 mm) and 1232 (way out), as D29 does. Nothing fails in 1235-1320.
+- **Not looked at by eye, and not rendered.** The human's answer on D29's clips (human interventions 80) arrived before D29b was
+  read. Every stretch of D29's path reads wrong to them, and they ask for a comfort bias. D29b refines that same path, so it's kept
+  as a record.
+- **Carried into round 30:**
+  - the between-frames check (hopguard), with the u 10-31 table read this time;
+  - the finer ease seats;
+  - what binds the cup's ease: his fingers uncurl across hers mid-step, so they need to open in a different order;
+  - the F-170 crossing.
+- **The lead-in** can't fix the pose it starts from, which comes from the bake (her pronation 126 and external rotation 96 at 1225).
+  The real fix is upstream in the hand-off, which stays an open item outside the clips.
+- **Helper scripts** for this step were only in the scratchpad. Copy them into scratch/m3_dance/grip2/m28/ if round 30 reuses them.

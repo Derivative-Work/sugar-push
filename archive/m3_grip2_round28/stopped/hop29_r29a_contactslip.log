@@ -1,0 +1,52 @@
+route 39 positions 77 half-step seats to do 0
+steps 158 to read 158 0
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/hop29.py", line 51, in pair_job
+    r = CU._read(KL, KF, sl, sf, R, W); recs.append({"fraction": al, "nearest_mm": round(r["nearest_mm"], 2), "deepest_mm": round(r["deepest_mm"], 2), "never_sandwiched": bool(r["never_sandwiched"]), "index_never_over": bool(r["index_never_over"])})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/cup28.py", line 84, in _read
+    return {"nearest_mm": r["hers"]["nearest_mm"], "deepest_mm": max(r["hers"]["deepest_mm"], r["his"]["deepest_mm"]), "area_1mm_cm2": r["hers"]["area_1mm_cm2"], "never_sandwiched": r["sandwich"]["pass"]["never sandwiched"],
+                                                                                                                                                                                      ~^^^^^^^^^^^^
+KeyError: 'sandwich'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/hop29.py", line 102, in <module>
+    main()
+  File "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/hop29.py", line 88, in main
+    for k, r in pool.imap_unordered(pair_job, pj, chunksize=1):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'sandwich'
+Command exited with non-zero status 1
+	Command being timed: ".venv/bin/python scratch/m3_dance/grip2/m28/hop29.py dp=dp28d_r29a.json out=hop29_r29a.json workers=2 urange=0:7.5,12:16,27.5:38"
+	User time (seconds): 10.60
+	System time (seconds): 0.16
+	Percent of CPU this job got: 463%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 264536
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 162224
+	Voluntary context switches: 116
+	Involuntary context switches: 36
+	Swaps: 0
+	File system inputs: 656
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
