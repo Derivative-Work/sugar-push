@@ -1173,3 +1173,28 @@ Append-only. Every human action: when, what, and why.
   - The feet and the distance between the partners stay as danced.
   - The halo (human interventions 81) and her arm higher (human interventions 82) carry over.
 - **Done by the agent:** decisions 211; the rig re-times the bodies, then the hold re-solves the halo.
+
+## 84. 2026-12-11 — His arm takes more through the spin; the end is a cup facing in with her thumb up, past the cup's other end
+
+- **Shown before:**
+  - the re-timed bodies (renders/m5/hold_stage4b/retime4b_wide/retime4b_wide_sheet_1245_1285.png; production log 194);
+  - round 31's halo (keys28_h19n_1.png; production log 193).
+  - Round 32's diagnostic sheets were not sent: they have injury frames. Production log 195.
+- **Asked, first question:** "Round 32 (the tuck at beat 60) has no passing hold. Even on the re-timed bodies (T1, her spin earlier and gentler), her arm crosses the injury line at 3 moments: as the hands start turning at the spin's start, as her hand settles back near its end, and briefly as the push's cup eases out. Loosening the speed limits doesn't fix it. His arm stays inside its natural range at every frame, so hers takes all the strain. Round 31 found his natural range forces the hands to turn before her body does. How should her arm get through?" The options:
+  - **his arm takes more** (the agent's recommendation): his natural range a cost rather than a wall through the spin, as her shoulder's elevation since human interventions 82; injury a wall for both;
+  - **her hand slides in his:** the cup loosens for a few frames at the spin's start and in the settle;
+  - **park the main tuck:** keep D29's hold with its faults named and move on.
+- **Answer:** "His arm takes more (Recommended)".
+- **Asked, second question:** "The tuck's end: you asked for the end at the cup's other end (HI 75), and for his cup facing in with her thumb up (HI 78). On these bodies both can't hold with both arms natural. At the cup's other end her thumb points down. Cups 50-90° further round meet HI 78 at every end frame. That would mean her hand settles a little further in his after her spin stops. Which end?" The options:
+  - **cup in, thumb up** (the agent's recommendation): her hand settles 50-90° past the cup's other end, in the settle's clockwise direction (human interventions 81);
+  - **the cup's other end:** her thumb stays down, named as a fault.
+- **Answer:** "Cup in, thumb up (Recommended)".
+- **Read as:**
+  - Through her turn, his arm's natural lines are heavy costs, not hard limits. He stays natural wherever the solve can keep him there, and every frame past natural is reported. Injury stays hard for both arms.
+  - The end's target is human interventions 78's: his cup facing in and her thumb up, with both arms natural. The cup may sit past its other end, and the settle may run on after her spin stops.
+  - Everything else carries over:
+    - the halo (human interventions 81);
+    - her arm higher (human interventions 82);
+    - the re-timed bodies (human interventions 83);
+    - the hold's speed limits as D29's.
+- **Done by the agent:** decisions 212; the hold's round 33.

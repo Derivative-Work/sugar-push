@@ -4286,3 +4286,36 @@ Decisions 199, 202, 208-210; human interventions 69-70, 81-83.
 - the cup at its other end as the end's target (decisions 206).
 
 Beat 84 and the class tucks follow the same re-timing once the tuck at 60 holds.
+
+## 212. 2026-12-11 — His arm's natural range soft through the spin; the end a cup facing in with her thumb up, past the cup's other end (agent, from human interventions 84; for M5)
+
+Decisions 206, 209-211; human interventions 78, 81-84.
+
+**Why** (production log 195): in rounds 31 and 32 his arm stayed inside its natural range at every frame while hers crossed the injury line, at the spin's start, in the settle and as the push's cup eases out. The hold's speed limits weren't the cause: loosened, the fine read still injured her arm. Round 31 found his natural range forcing the hands' turn ahead of her body (the pivot at +70 or more by 1250). At the end, the cup at its other end can't have her thumb up with the cup facing in while both arms are natural; cups 50-90 degrees further on can.
+
+**Changed from decisions 210-211:**
+- **His arm's natural lines are heavy costs through her turn** (1232 to about 1300), as her shoulder's elevation has been since decisions 210.
+  - The solve keeps him natural where it can.
+  - Every frame past natural is reported with the line and the amount. These become faults named to the human.
+  - Injury stays hard for both arms, including high elevation with internal rotation.
+- **The end's target** (decisions 206 and human interventions 78):
+  - his cup facing in (to_middle under 45);
+  - her thumb up (up_dot over +0.5);
+  - both arms natural at 1312-1320.
+  - The cup may sit past its other end in the settle's clockwise direction. On round 32's end screen that means lib28 B -230 to -270, which is +130 to +90 on the halo's scale.
+  - The settle may run on after her spin stops (about 1290-1312).
+  - The cup at its other end is no longer the end's target. This replaces decisions 210-211's "the cup at its other end as the end's target".
+
+**Unchanged:**
+- the halo through the spin, with clockwise only for the settle (decisions 209);
+- her elevation soft and every other line of hers hard (decisions 210);
+- the hands at or above the danced path (decisions 210);
+- the hand rules at every frame and between frames;
+- the forearms' winding;
+- D29's speed limits: hands 20 (hers) and 15 (his) a frame, anchor 0.06, forearms 15 (his) and 21 (hers);
+- round 31's halo lattice: pivot steps to 20 a frame, 3 anchors a step.
+
+**The bodies:**
+- T1 (decisions 211, production log 194) stays the candidate.
+- Today's danced bodies (QH8d) and T2-T3 are screened beside it, because his arm's softer range may open them.
+- If the danced bodies pass as well as T1, they are preferred: they keep her wind-up into the push, the one thing the re-timing lost.
