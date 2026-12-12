@@ -43398,3 +43398,227 @@ The human asked again what superseded, regenerable files could be deleted. The d
 - **Regenerating:** each clip rebuilds from its logged config and command (the rig's stage logs, production logs 170-200), at minutes to hours of Blender each. The superseded shots rebuild from their rig pins (production logs 108-124). The videos already hold what was reviewed.
 - **Manifest:** the 12,034 committed entries for deleted files are dropped (77,223 → 65,189). The working manifest drops its 14,801 (80,034 → 65,233).
 - **Result:** 52 GiB free (95% used).
+
+## 203. 2026-12-12 — M3/M5: the rig's stage 6, her hand turning in his grip: the turn about her hand's own length (A21) clears beat 84's forearm and wrist (her arm's injury frames 51 to 6, the base's own shoulder frames), with never sandwiched and nobody grabs holding, but his hand stays open like a high five and the hands part on 15 more frames; his fingers closed round her hand (C) or round her fingers (D) break the hold rules on these hand models; at 171 the turn alone can't clear her shoulder, and the contact is worse than the base's; the open-hand turn and his index on the back of her turned hand go to the human (built by a subagent, reviewed by the agent; human interventions 88, 90; decisions 216-217)
+
+### Round 42, stage 6: her hand turning in his grip (A, the pencil turn), beat 84 and the class turn at 171 (for decisions 218-ish)
+
+2026-12-11 about 18:30 to 2026-12-12 about 05:00, in `scratch/m3_dance/r42`. Human interventions 88-90, decisions 216-217 (commit 109c37e). Code copy `fz6_gt` (a `cp -a` of `fz2_s3q_QH8e`, the original untouched); every code state kept as `fz6_gt/blender/old_dance_s6v*.py`. The base for every comparison is `XG` (stage 5's parked base on `fz2_s3q_QH8e`). Nothing installed, committed or deleted.
+
+**What I did:**
+- Built the grip's turn into the hold solve (`table_hold` calls `_grip_turn` before her arm's final solve), for every joined pair, with D29 pinned (1235-1320, lead2/follow3).
+- The first design (a turn about her palm's normal) hit a wall: with her palm on his, that turn is wrist deviation, not forearm twist. It cleared none of beat 84's failing frames. I reported it; the human chose A (human interventions 90): her hand turns about its own length, like a pencil in a loose fist. B (her elbow's swing scored by the joint check) was dropped.
+- Fixed the verse3 side effect (below).
+- Built A on beat 84 (lead2/follow3) and the class turn at 171 (lead0/follow2, lead5/follow0; the worst class tuck in XG, follow2 185 injury frames).
+- Clips: A21's clips were made (`renders/m5/hold_stage6/A21_84_*.mp4`) but held: the coordinator asked for his fingers loosely closed round her hand first (part C). None sent.
+
+#### 1. The verse3 side effect: cause and fix
+- **Seen:** with the grip turn on, verse3's dancers moved up to 21 mm (follow1) where no turn was played.
+- **Bisected** (dps 0, so no turn is ever played; `GT_BISECT`):
+  - turn off in the config: matches XG to 0.01 mm;
+  - turn on, no turn played, trial solves running: 21 mm (follow1), 14-17 mm (lead3, lead4, lead6, follow5, follow6);
+  - no trial solves: matches;
+  - trials with the arm solve only, or the post-solve twist only: both drift.
+- **Cause:** each trial solve left her upper arm, forearm and hand posed at the last turn it tried. The solver's module state was put back after each trial, but not her bones; the frame's real arm solve started from them, and the difference carried through the passes.
+- **Fix:** her three arm bones (their basis) put back after every trial. `XG6d0_bodyv` (no turn played, trials running) matches XG to 0.01 mm (follow5, 0.01).
+- Not chased: which step reads the leftover bones (the coordinator's ruling: not needed unless the all-window check drifts).
+- **Standing check from now on (coordinator, item 4):** at gate time, all 17 windows with no turn played and the trial solves running must match XG within 0.01 mm.
+- Two smaller fixes on the way: the planned turn starts at 0 where a hold starts in the span; the ease-out after a let-go carries the turn only when one was played.
+
+#### 2. A: the turn about her hand's own length
+- **Axis:** her hand bone's own line (Y) through her hand's middle (between her wrist and her middle finger's root), turned in the table's hand (`Hb`).
+- **Per frame:** a scan of turns ±180 in 15 degree steps (and 7.5 either side of the best) against `joints.py` (her arm solved for each, module state and her bones put back after each), the frame's record kept for the next pass.
+- **The plan across passes** (`_gt_plan`): runs of held frames, Whittaker smoothing (lam 100), pulled into each injured frame's set of safe turns (feas_w 50, 8 times; natural ones preferred by 20 degrees), pinned at D29, then no faster than dps (360 deg/s).
+- **A12-A13:** a frame that needs the turn only for the natural tier (her arm inside the injury line unturned) weighs 0.1, not 1, and isn't pulled into the safe set; a soft dead band under 4 degrees (played as b (|b|/4)^2).
+- **The seat (where her turned hand sits in his):** the hard part. In order:
+  - A1-A4: her hand moved along the line between the palms until the hands' contact spheres clear as the table's own do. Seats jumped -39 to +60 mm.
+  - A5: her hand's cross-section as an ellipse. Wrong both ways: 1698 sank 9.1 mm, 1702-1717 and 1773-1800 apart (joined 78 of XG's 118).
+  - A6: the spheres projected on the nearest pair. Seats to 50 mm, sign flipping.
+  - A7: the seat on the skins (each hand's skin as rigid parts riding the hand's and fingers' bones, `dance_body.body_parts`, signed by the nearest face). In every trial it made the window 8 times slower; stopped by PID (it would have hit the 900 s timeout).
+  - A8: the skin seat on the played hand only, the scan's trials on the ellipse.
+  - A9: her hand read with the table's own fingers for her (A8 read her dance fingers, 24 mm off his).
+  - A10: the sign checked (a point read inside a finger part only if it is inside: the parts are open where they were cut) and a search along his palm's normal (-20 to +40 mm, then halved 5 times) in place of Newton steps. Residuals under 0.3 mm on almost every frame; joined 118 as XG; 25 frames past 3 mm, 7 sandwiched.
+  - A11: the seat smoothed across passes (lam 20, 4 mm a frame): A10's seat stepped 10-15 mm and back between frames, 9 wrist kinks at 84 and 18-29 at 171.
+  - A12: the target 1.5 mm out from the table's own (no deeper than 1 mm): the rigid parts read 1-2 mm shallower than contact.py on the baked skins.
+  - A13: the margin eased in over the first 15 degrees of turn.
+  - A14: A13 with the seat smoothed less (lam 5, 6 mm a frame) and a 1 mm margin (A12: 33 frames apart, 16 past 3 mm where the smoothed seat lagged the skin's). Clip tests only (`archive/m5/hold_stage6/test_A14_*.mp4`).
+  - A15: the root nearest the table's own seat (0), not the least residual anywhere; the seat plan costs pressing (deeper than the skin's own seat) 30 times a gap, and never more than 1.5 mm deeper (press_tol). Beat 84: sandwiched 8 (1683-1689, 1694), the hand-off: a 3-5 degree turn for the natural tier alone sat her hand 15-38 mm off.
+  - A16 (no turn for the natural tier alone, w_nat 0): those frames had no anchor; the plan swung to -31 deg in the hand-off, her forearm past the line on 13 frames. A17 (planned as the table's own at w_free): swung to -24, 10 frames. A18: held at the table's own at weight 1: injuries 6 (the shoulder 6), the hand-off clear; sandwiched 3 (1690-1692) where a 1 degree turn's seat found a root 5 mm toward him.
+  - A19: the table's own seat kept where its residual is within 1 mm; the seat search to 40 mm toward him. The first part didn't take (the halving after it went on from the least-residual grid point; slip). A20: fixed (no halving after); no point read deeper than 12 mm inside a part of his; a failed seat search weighs 0.01 in the seat plan. Beat 84: sandwiched 0, past 3 mm 1 (XG's own, 1677), new-rule fails 1 (the same), joined 103 (XG 118).
+  - A21: the seat plan's rate 9 mm a frame (A20: 6). Joined 103 still: 15 frames 4-19 mm apart where XG touches (gap6.py: 1773 18.8, 1774 12.9, 1775 8.7; the rest 4-8), and 1699-1704, apart on XG (12 mm), 16-34 mm. Interim stills sent (A21_84_stills_sheet.jpg, XG_84_stills_sheet.jpg).
+
+#### 3. Results
+- **A21 (the turn, his hand as the table's), beat 84 (XG in brackets):** her right arm 6 injury frames, all shoulder, 1759-1761 and 1763-1765 (51); sandwiched 0; past 3 mm 1 (1677, 3.4 mm, XG's own); turned 33, old index-over on turned 9, new fails 1 (1677); narrowest mouth 12.7 mm; joined 103 (118); peak turn 10.9 degrees a frame (327 deg/s). His hand open and spread like a high five, as on XG; her hand edge-on beside his fingers (1708, 1716) or apart (1702, 1774).
+- **A21 at 171 (named faults):** follow2 171 injury frames (XG 185), follow0 95 (112); lead0/follow2 joined 99 (126), sandwiched 9 (3419-3424, 3427-3429), past 3 mm 48, new fails 7, mouth -1.4 mm at 3546; lead5/follow0 joined 99 (125), sandwiched 8 (3457-3463, 3585), past 3 mm 42, new fails 2; at the hold's start (3387) the turn is 144 degrees; follow2 elbow kinks 4, follow0 right hand over 1.3 m/s 17 (11).
+- **C (his fingers loosely closed round her turning hand): not reached within the time box.** What binds is below (part C); the coordinator decides.
+
+#### 4. The turn rate at 171 (coordinator, item 3)
+- At 360 deg/s (12 a frame; A8, `rx/XG6A8t171`), her in-hold forearm and wrist faults:
+  - follow2: 22 frames. 11 had a safe turn in the scan the plan didn't reach: 3396-3403 (forearm; the hold's start), 3448, 3547-3548 (its end). 11 no turn clears: 3449-3450, 3458-3459, 3461, 3463, 3465, 3508, 3539-3541.
+  - follow0: 15 frames. 4 the plan missed: 3588, 3592-3593, 3600 (the hold's end). 11 no turn clears: 3488-3490, 3548-3549, 3553, 3576, 3578-3581.
+- At 3600 deg/s (`rx/XG6A8ut171`, a probe): no better. follow2 30 frames (it whips 77 degrees in one frame at 3388, the hold's start, and still misses 3390-3404); follow0 11.
+- **So no rate clears them.** The misses sit where the hold starts and ends with her forearm already past the line (follow2 3360-3387 is the free arm, pronation 86 past, before the hold). They need her arm's path into and out of the hold: step 2, with 179.
+
+#### 5. The checks' readings (coordinator, items 1 and 2)
+- **Turned frames (`turned6.py`, the coordinator's ruling on human interventions 90):** a frame is turned when her palm side is less than half of her skin within 3 mm of his (4 mm when nothing is within 3; her thumb left out; sandwich.py's volar normals: palm side over 0.5, back under -0.5, edge between). On palm-to-palm frames sandwich.py's test stands. On turned frames his index and any of his fingers (thumb included) on the back of her hand pass only if on that frame (a) contact.py's deepest, hers and his, is within 3 mm, (b) the mouth of his hand less her finger's thickness is at least 5 mm, (c) never sandwiched. Both counts reported: the old index-over count on turned frames, and the new pass/fail.
+- **The facing (sandwich) test** still reads right with her palm off his: it needs two of his touching surfaces facing each other across her hand, whatever side of hers they touch.
+- **Nobody grabs (`grab6.py`):** per frame, the mouth of his hand (his fingertips to his own palm or thumb) less her finger's thickness, at least 5 mm (sandwich.py's), contact.py's own "no grab", and the sandwich test.
+
+#### 6. For step 2's list
+- Beat 84's 6 shoulder frames: 1759-1761 (arm across the body, to 8 past) and 1763-1765 (arm behind), in XG too; no hand turn reaches them (best 1 injury reason at every turn scanned).
+- 171: her shoulder's external rotation (to 123 past the line) and high elevation with internal rotation, about 80 frames each; follow2's free arm 3360-3387 (pronation 86 past) before the hold.
+- 179: her shoulder's external rotation (palm-normal turn: no gain). What it would take: her elbow's swing scored by the joint check through the hand-off (B's machinery, built and inert in `fz6_gt`: `her_joint_cost`, `_arm_back`'s `path_yield`), or the hand-off's arm path and timing re-planned so her upper arm doesn't roll out; about 4-6 h with a window per try.
+
+#### 7. Slips
+- A20's 171 bake took both pairs in one spec; bakeK splits one pair: ValueError. Stopped by PID (1247629, 1247625); the empty dir is `archive/m5/hold_stage6/bk6_A20t171_empty_failed`; re-baked one pair a spec.
+- The first interim sheet labels were written before I read them off the checks ("palm, joined"); archived (`*_first_labels.jpg`), remade from turned6.py and contact.py.
+- A background waiter for A7 looped on; stopped (TaskStop).
+- Both runners at once: bake checks (workers, first 8, then 4 and 2) ran while window Blenders ran, through A and C, and the C15 stills' Blenders while bake checks ran. Against "never both runners at once". Memory stayed under 8 of 38 GB; nothing failed from it.
+- A21's clips were rendered before the coordinator's hold came in; not sent, kept for the coordinator's decision.
+- A19's seat tolerance didn't take (the halving after it went on); fixed in A20.
+- C10 was launched before C9's result was read; stopped by PID (1351023) at 4 minutes; its log archived.
+- C11: I first read its second turn as the grip forming (from the bake's labels); the window's curl record shows his fingers 15-22 mm off her. Corrected before anything was sent.
+- C15's first sheet had its labels cut at the label column's edge; archived (`C15_84_stills_sheet_first_labels.jpg`), remade.
+- Harmless command slips: a wait loop matched Blender's arguments, which don't carry the output name (it ended at once; redone on the PID); this machine's `tail` refuses `-1` (re-run as `-n 1`); a stray `|| .venv/bin/python` in the sheet command did nothing.
+
+#### 8. Files
+- Code: `scratch/m3_dance/r42/fz6_gt/blender/dance.py`; every state kept as `old_dance_s6v*.py` (C: s6v21-s6v31).
+- Configs: `cfg/XG6A*.json`, `cfg/XG6C1.json`-`XG6C15.json` (each with its `_doc_*` note).
+- Windows: `rx/XG6A*`, `rx/XG6C*z`, `rx/XG6A*t171`, `rx/XG6C8t171`, `rx/XG6C15t171`. Command: `FZ=fz6_gt ./launch6t.sh $PWD/cfg/<cfg>.json $PWD/rx/<out> 81 91 chorus1 'lead2,follow3'` (171: `./launch6t60.sh ... 168 180 chorus2 'lead0,follow2;lead5,follow0'`).
+- Bakes and checks: `bk6_*`; `out/sw6_*`, `ct6_*`, `tn6_*` (`FZ=fz6_gt W=2 ./bake6w.sh <cfg> <bk> "z chorus1 lead2,follow3 1674 1800 z" && W=2 ./tn6w.sh <bk> <rx>`), `out/fs6_*.json` (farside6.py).
+- Scripts (stage 6): turned6.py, grab6.py, snap6.py, gap6.py, farside6.py, rate6.py, labels6.py, jcmp6.py, sheet6.py, still6.sh, bake6w.sh, tn6w.sh, launch6t.sh, launch6t60.sh.
+- Renders: `renders/m5/hold_stage6/` (sheets A4, A5, A10, A21, C2, C15, XG; A21's clips, held). Stills: `MAXBL=3 ./still6.sh <cfg> z chorus1 lead2,follow3 <name> 1702,1708,1716,1774,1790`; sheet: `sheet6.py`.
+- Archive: `archive/m5/hold_stage6/`.
+
+#### 9. C: his fingers loosely closed round her turning hand (the coordinator on A21's interim stills: HI 88 and 90 approved the loose fingers; the clips wait)
+- **Where the table's hold is:** at beat 84 his fingers are open and spread (on XG too), and the hands meet fingers to fingers in a V: her hand's middle 8 cm off his palm, over his finger roots (8.1 cm along his hand, his knuckles at 10.8). Her hand's length crosses his fingers at 39-42 degrees through the first turn (1697-1724), at 75-87 at the second (1776-1800) (`bkXG`, kp66 from the bake).
+- **The seat jump at 1772-1773:** the seat's residual along his palm's normal has one root each frame, on opposite sides (1772: about +12 mm, the residual -5.6 at the table's own seat; 1773: about -25, +15.1 at the table's own). The whole profile moves about 20 mm in a frame: the hold agent's chain (MM, 0.69 to 0 over 1771-1776) eases out there, his wrist flexes from -46 to -56 and his fingers go from the chain's to the table's. Hysteresis (`seat_hyst`, the root nearest the frame before's) is built and on, but there is no root on the frame before's side to keep.
+- C1: the curl (`_gt_curl`): each of his fingers flexed at its three joints from the table's until its skin is within 0.5 mm of hers (rigid parts), never within 6 mm of her far side; planned across passes (eased in 8 frames before her turn, out 6 after, 5 degrees a frame). The join target (no further than 0.5 mm out where the table's own is off). Beat 84: joined 113; his fingers curled to 60 degrees past her hand without touching it (ring, pinky): his hand closed on itself, the mouth -18 to -5 mm on 51 frames.
+- C2: her hand seated in his palm where she turns (on his palm's skin alone, 1.5 mm off, along his palm's normal, by the curl's weight). Injuries still 6. At the second turn his index and middle wrapped round her hand, touching (0.7-1.6 mm on the rigid parts, 1787-1799). But past 3 mm on 83 frames (her palm 12-16 mm into his thumb's root, 1772-1800), sandwiched 46 (her pinky between his index and middle, 1700-1718), mouth under 5 mm on 41.
+- C3: the mouth kept at 24 mm (rigid). C4: her hand on his finger roots too; the curl mostly at the middle and end joints: his fingers stopped 15-25 mm off her. C5: on his thumb too, 3 mm off, no finger touching her from the side opposite one already settled: the second turn passes contact and sandwich; mouth under 5 mm 1782, 1788-1800 (2.4 mm). C6: curl shared 0.7/1/0.7, 4 mm: the same, gaps 5-11 mm at 1773-1787 (her hand rests on his thumb, his fingers 21-30 mm off).
+- C7: the mouth at 32 mm (rigid), and the curl and cup only where her hand crosses his fingers past 50 degrees (full past 70). Bake: joined 104; mouth under 5 mm 0 (narrowest 9.4 at 1788); sandwiched 3 (1697-1698, 1700); past 3 mm 12 (deepest 11.4 at 1700, her palm in his middle finger's middle segment); gaps over 4 mm 22 (1702, 1717-1721, 1773-1787). His fingers stopped 12-30 mm off her at the second turn: the mouth binds before they reach her. The first turn kept the table's open hand (gated off at 40 degrees).
+- Where she is at the second turn (bk6_C6z, 1790, in his hand's frame): her hand lies across his palm 0-7 cm from his wrist (his knuckles at 10.8), and 4-16.5 cm across toward his index side, over his thumb, wholly past his index's side (his fingers span -4.8 to +3 cm across). His fingers curl to 10 cm along, 6 cm off his palm, 3 cm beyond her hand's edge. So no curl of his fingers can touch her there; she is seated over his thumb.
+- C8: slid along his hand to 85% of his wrist-to-knuckle (36 mm at the second turn): the cup seat then went 13-18 mm out (1785-1797), his fingers still 12-23 mm off her.
+- C9: her hand yawed about his palm's normal to cross his fingers at 80 degrees, by the curl's weight. Rejected: her right arm 6 injury frames to 59 (wrist 45, forearm 30, shoulder 24; radial 63 degrees past), the turn plan ran to -270 degrees, the yaw flipped from -44 to +49 degrees at 1697-1705 (the nearest way round changed side), 10 class arms differ from A21 (19 arms with injury against 16). C10 (C9 plus the slide to his finger roots' middle and the root laying) was stopped by PID at 4 minutes when C9's result came in; its log is in archive/m5/hold_stage6/win_XG6C10z_stopped.log.
+- C11: no yaw; her hand's middle slid to the middle of his four finger roots (1 cm out along his fingers) by the curl's weight, his finger roots laid toward 5 degrees from the rest before her hand is seated, his fingers curled at their middle and end joints only (0, 1, 0.8), never past straight, the mouth at 28 mm (rigid). Her right arm 10 injury frames (the 6 shoulder frames and 1773-1776 radial, 12 degrees past: the slide was 94-107 mm at the second turn). Bake: joined 111; sandwiched 12 (1694-1699, 1704-1705, 1769-1772); past 3 mm 28 (deepest 22.2 at 1699, her palm in his: the slide came after the all-parts seat, and their blend sank her); mouth under 5 mm 3 (1798-1800, narrowest 4.5); his fingers into her far side at 1695-1699 (to -21 mm) and 1704-1707, 1767-1773; gaps over 4 mm 15 (1700-1702 to 28 mm, 1717-1721, 1781-1784). At the second turn's hold (1786-1798) her hand's edge rests on his palm, finger roots and thumb, 0-2.1 mm deep, mouth 5-6 mm, no finger past her far side; but his fingers stay 15-22 mm off her (rigid parts): they don't close round her (read again against the window's curl record, after I first took this for the grip forming).
+- C12: C10 with the yaw kept one way round and capped at 20 degrees. Rejected: the yaw's weight comes from the curl plan, which the crossing gate holds at 0 where the crossing is 40 degrees, so the first turn stayed open; her arm 14 injury frames (radial 19 degrees past, 1767-1774).
+- C13: C11 with the curl planned at 8 degrees a frame (C11's index lagged its safe curl by up to 70 degrees at 4 a frame). C14: C13 with the slide capped at 50 mm. C15: C13 with the slide before both seats.
+- C13 (window): her arm 10 (as C11). Bake: joined 111; sandwiched 12; past 3 mm 28; mouth under 5 mm 15 (1786-1800, narrowest 4.5: the faster curl reaches the mouth limit); far side within 5 mm 22; gaps 15. C14 (window): her arm 9 (radial 7 degrees past, 1773-1775); bake: joined 112, sandwiched 12, past 3 mm 25 (deepest 22.5 at 1699), mouth under 5 mm 15, gaps 14 (1778-1781 to 11 mm: capped, she is held off his fingers), his fingers 30 mm off her at the second turn's hold.
+- C15 (window): her arm 10 (the 6 shoulder frames, 1773-1776 radial 12 past); 7 class arms differ from A21 (17 with injury; A21 16, XG 18): follow1 Right 10 to 43, follow1 Left 0 to 20, follow5 Right 65 to 80 worse; follow4 Right 50 to 39, follow6 Right 83 to 80, lead3 Left 29 to 25 better. Peak turn 10.9 degrees a frame (327 deg/s); his left hand over 1.3 m/s 3 (XG 4), fingertip snaps 0, but the curl steps 41.6 degrees in a frame at 1703 (index; the safe clamp). Bake: joined 111 (XG 118; 1700-1702 apart 19.6, 39.3, 29.1 mm); sandwiched 10 (1696-1699, 1704-1705, 1769-1772); past 3 mm 27 (deepest 22.1 at 1698, her palm in his ring finger's root); turned 49, old index-over on turned 17, new fails 22; mouth under 5 mm 15 (1786-1800, 4.5); far side within 5 mm 21 (1684-1689 XG's own hand-off; 1695-1699 to -19.4, 1704-1706, 1767-1773); gaps over 4 mm 15. Per frame, C15 (XG): 1702 apart 29 mm (12); 1708 edge, not pressed (0.9 deep), mouth 22 (24), fingers 1.9 mm off her; 1716 edge, not pressed (0.9), mouth 24 (24), 3.7 off; 1774 palm 8.2 deep (0.9), mouth 17 (24), his index 6.3 mm into her; 1790 edge 1.1 deep (1.4), mouth 4 (24), fingers 22 mm off her (58.6), his thumb 3.8 off her. No finger or thumb within reach of her far side on these five. The 1702 claw not reached (her hand apart there). Sheet: renders/m5/hold_stage6/C15_84_stills_sheet.jpg (C15 against XG, 6 views; the first labels' copy in archive/).
+- At 171, C8 (window, `rx/XG6C8t171`, 28 min): follow2 171 to 152 injury frames, follow0 95 to 99; elsewhere follow5 Left 5 to 62, follow5 Right 0 to 9, follow4 Left 11 to 19, follow4 Right 8 to 12 (9 arms differ from A21t171; 14 with injury against 13). C15 at 171 runs with launch6t60.sh (a 60-minute timeout: the curl took the 171 window to 28 of launch6t.sh's 30).
+- **What binds at 84 (sent to the coordinator at 2 h 35 min of the 4 h box, with the sheet):** (1) the first turn's hold has her hand along his fingers (39-40 degrees), fingers to fingers; a grip round it needs it across; the curl alone sandwiches her pinky (C2-C6), the yaw across costs her arm (C9 59 injury frames, C12 14). (2) At the second turn she turns 90-138 degrees about her length, so her hand stands edge- to back-on in his, 5.5-7 cm off his palm; his fingers reach round it only with their tips within about 18 mm of his own palm and thumb, so the mouth binds before they touch her (C11-C15: 15-22 mm off her, mouth 4.5 mm on 1786-1800). (3) On the table's hold she lies over his thumb, past his index's side; to put her over his fingers is a 94-107 mm slide, 12 degrees past radial at 1773-1776 (capped at 50 mm: 7 past, fingers 30 mm off). Options put to the coordinator, none built: her fingers in his grip, not her palm; the second turn's angle capped; A21's clips with the open hand named as a fault.
+- **Next (the coordinator, about 04:56):** C15 archived as a dead end; option (a) probed at beat 84 in a 3-hour box: her fingers held together inside his loosely closed hand, his hand moved to her (part D, below).
+
+#### 10. D: option (a), her fingers together inside his loosely closed hand, his hand brought to them (the coordinator after C15, about 04:56; a 3-hour box: the probe stopped at about 1 h 50 min, the standing check, log and manifest done by about 2 h 15)
+- **The build** (`_gt_fist` after her fingers, before his curl; `_gt_fist_after` after the curl): where her hand turns (the curl plan's weight: her turn's activity, eased in 10 frames before and 6 after), her finger joints flexed toward 20/25/12 degrees (relaxed, slightly curled), and his hand brought to them: his palm over the middle of her fingers, his palm's facing kept (down 0) or half way to facing down (0.5), his fingers crossing her fingers' line by at least 30-50 degrees (diagonal), his grip point (0.9 of the way from his wrist to his finger roots) set off along his palm's normal by 22 mm, corrected pass by pass from the rigid-part contact read after his curl (gain 0.8, 10 mm a pass, within 40 mm); his arm solved a second time to the moved hand; his fingers then curl round hers (C's curl), brought together by the weight. Her fingers were flexed only, not brought together: the sheet shows them still spread (a miss against item 1).
+- D1 (palm forced down, the whole move): his left arm 40 injury frames (radial deviation to 102 degrees past), her arm 16 (A21 6), 13 class arms differ from A21 (21 with injury against 16; lead0 Left 0 to 97). His hand moved 50-171 mm, turned 44-130 degrees and missed by up to 108 mm (out of his reach). Where it reached (1705-1714, 1777-1798) his palm read 0.7-1.0 mm off her fingers. Rejected.
+- D2 (D1, his palm's facing kept): his arm 50 injury frames (radial 109 past, pronation 99), her arm 12, 12 class arms differ. Her turn went to 108 degrees in the hand-off (1684-1692; A21 0): her seat was faded by the weight where she is played but not in the scan's trials. Rejected.
+- D3-D7 (his arm put back each frame to his first solve's, the trials' seat faded too, his move halved while his arm reads an injury; D5 his second solve from his first solve's arm; D6 facing kept; D7 grip point at 0.6): his move was scaled to 0 on almost every frame and lead0's arms read 58-101 injury frames with his hand unmoved. Two faults of mine: the put-back wrote the last frame's arm over this frame's fresh pose, and the planned fraction could only fall (a 0 never came back). Rejected.
+- D8, D9 (no put-back; her seat as A21's, not faded; his move's safe fraction searched from all of it each pass, bisected 4 times: no injury his unmoved arm doesn't read and his natural excess under 15 degrees; eased 0.15 a frame): his arm 0 injury frames, her arm 6 (A21 6: the shoulder frames 1759-1765). D8 (down 0.5): 4 class arms differ, 15 with injury (A21 16; follow1 Right 10 to 0); his fingertips step over 2 cm a frame in his hand's frame on 9 frames (to 7.1 cm at 1699; A21 0). D9 (down 0, crossing 30): 6 class arms differ, 17 with injury (follow1 Right 10 to 12, follow1 Left 0 to 1, follow6 Right 83 to 82, follow4 Right 50 to 45, lead3 Left 29 to 26, lead4 Left 45 to 43).
+- **D9 baked (`bk6_D9z`), against A21:** joined 119 (A21 103); sandwiched 10 (1681-1686, 1689-1690, 1776-1777; A21 0); past 3 mm 49 (A21 1), deepest 17.2 mm at 1786 (her pinky's tip into his thumb's root); mouth less her finger under 5 mm 20 (1697-1698, 1779-1796, narrowest 4.5; A21 0); turned 60, old index-over on turned 5, his fingers on her back on turned 40, new fails 34 (A21 1; his fingers pressing on her to 14.1-14.4 mm at 1694 and 1711-1712, to 17.2 mm at 1778-1788); his fingers within 5 mm of her far side 16 (to 9.8 mm inside at 1684), his thumb within 5 mm of it 1774-1789; gaps over 4 mm 8 (A21 23; 20.0 mm at 1700); fingertip steps over 2 cm 11 (to 5.8 cm at 1705; A21 0); his left hand over 1.3 m/s 10 (XG 4); peak turn 9.3 degrees a frame (279 deg/s; A21 10.9). Her hand against A21 (shift6.py): moved over 2 mm or turned over 2 degrees on 35 frames, the most 28.2 mm at 1696 and 22.0 degrees at 1688 (the hand-off, where her turn ran 12-25 degrees and A21's 0), her wrist's flexion changed up to 4.9 degrees, its deviation up to 9.1.
+- D10 (D9 with his fingers stopping 6 mm off her, and the correction reading his thumb and her palm too): joined 102, sandwiched 6, past 3 mm 41 (17.3 at 1786, the same pinky in his thumb), mouth under 5 mm 3 (4.5 at 1783), new fails 29, far side within 5 mm 7, gaps 25 (35.8 mm at 1700), fingertip steps 10 (6.2 cm at 1708); 8 class arms differ, 18 with injury (follow1 Left 0 to 26, follow1 Right 10 to 21, follow5 Right 65 to 70). D11 (D10, his fingers not brought together, his palm 2 mm off): joined 113, sandwiched 6, past 3 mm 42 (17.3 at 1786), mouth under 5 mm 4, new fails 20, far side within 5 mm 7 (9.7 inside at 1691), gaps 14 (26.2 at 1700), fingertip steps 10; 8 class arms differ, 18 with injury (follow1 Right 10 to 55).
+- **By eye (`D9_84_stills_sheet.jpg`, D9 against A21, 1702/1708/1716/1774/1790):** it doesn't read as her fingers inside his loosely closed hand. At 1702, 1716 and 1774 his hand stays open over hers, much as A21's; at 1708 his fingers spread over the back of her hand, 13.4 mm into it; at 1790 his fingers curl over her hand's edge with her fingers spread under them.
+- **What binds:** (1) his reach: at the first turn's start (1699-1702) his arm can't follow even 21-38 per cent of the move to her fingers on A21's path (it misses that by 18-23 mm), and at the hand-in (1770-1775) any move past 0-31 per cent of the way reads an injury or a natural excess over 15 degrees (D8, D9): the gaps stay there (D9 20 mm at 1700, D10 36). (2) Depth: the contact the solve reads on the rigid parts (his palm 1 mm off her fingers) is not the baked skin's: past 3 mm on 41-49 frames, her pinky's tip 17 mm into his thumb's root at 1786 in every variant. (3) Closing without a grab: fingers curled to her (D9) press on her to 17 mm and sandwich her on 10 frames, with the mouth under 5 mm on 20; fingers stopped 6 mm off (D10, D11) leave the mouth (3-4 frames under) but she is still between his thumb and fingers on 6 (1689-1694, 1776). (4) The class: the moved hands and curled fingers carry into the next frames' seats and the turn plan; her path in the hand-off moves (28 mm, 22 degrees, wrist deviation 9) and follow1's arms go from 10 to 12-55 injury frames. (5) His fingertips step 2-7 cm a frame on 9-11 frames: the played fraction follows the safe one down faster than the plan eases it. Each needs its own fix; none of D1-D11 holds the rules.
+- **The no-turn standing check on the D code** (`rx/XG6D9d0_v`, D9's settings with dps 0, verse3 windows 201-212, against `rx/XGv`): 222 frames (4023-4244); every dancer equal to XG but follow5, 0.0116 mm at 4217, the same as A's accepted check (`rx/XG6d0_bodyv`, logged as 0.01); the D code's and that check's joints agree to 0.0 mm. (On beat 84, D3d0 against XGz read follow3 0.034 mm at her spine, 1685-1815: D3's faded trial seat; D8 on took the fade out.)
+- **The fallback, A21 (the coordinator's order):** A21's close-ups with the open hand and gaps named, both sides, half speed, the turn cap 360 deg/s: beat 84 re-encoded from their kept frames (`A21_84_close_1696_1730_named.mp4`, `A21_84_close_1766_1800_named.mp4`, 1920x540, 69 frames; the unnamed ones kept), beat 171 rendered (`A21_171_close_lead0_follow2_3417_3550.mp4`, `A21_171_close_lead5_follow0_3457_3590.mp4`, 1920x540, 267 frames). A21's 171 numbers against XG are in part 5 above; gaps over 4 mm at 171 (gap6.py): lead0/follow2 34 (3439-3476 to 17.8 mm, 3508-3513, 3540-3550 to 81.7 at the hold's end), lead5/follow0 35 (3472-3516 to 24.2 mm, 3548-3589 to 78.9 at the end).
+- **Slips (D):** the put-back and the falling plan (D3-D7, five windows; D6 and D7 launched before D5 was read, with the same faults). tn6w.sh was given `rx/XG6D9z` for the window (it takes the name): the summary failed, redone by hand (one more failed try kept: `out/old_tn6_bk6_D9z_relpath.txt`, `out/old_tn6_bk6_D9z_dirpath.txt`). The single-process reads (farside6.py on D9-D11, dsum, jcmp6.py, snap6.py, shift6.py, labels6.py) ran beside Blenders (D11's bake, the windows, the standing check), as in A and C: against "never both runners at once". Another project's Blender (chapter-one) ran beside my four at about 06:20 (28 GB free). The fallback's A21 clips were rendered at about 06:20, beside D10 and D11, before the box's verdict (a hedge), against the order "stop and send ... then render". A blocked `sleep 60` (harmless). Her fingers flexed but not brought together (above).
+- **Files (D):** code `fz6_gt/blender/dance.py` (`_gt_fist`, `_gt_fist_after`, the curl's "together", the fist's restore left off), states `old_dance_s6v32_C15.py` (before D) to `old_dance_s6v37_D10a.py`; configs `cfg/XG6D1.json`-`XG6D11.json`, `XG6D3d0.json`, `XG6D9d0.json`; windows `rx/XG6D1z`-`XG6D11z`, `rx/XG6D3d0z`, `rx/XG6D9d0_v`; bakes `bk6_D9z`, `bk6_D10z`, `bk6_D11z` (`FZ=fz6_gt W=8 ./bake6w.sh XG6D9 bk6_D9z 'z chorus1 lead2,follow3 1674 1800 z' && W=8 ./tn6w.sh bk6_D9z XG6D9z`), `out/sw6_`, `ct6_`, `tn6_`, `fs6_bk6_D9z`-`D11z`; renders `renders/m5/hold_stage6/D9_84_stills_{sideA,sideB,above}/`, `D9_84_stills_sheet.jpg` (`MAXBL=4 ./still6.sh XG6D9 z chorus1 lead2,follow3 D9_84_stills 1702,1708,1716,1774,1790`, then sheet6.py), the four A21 clips above (`MAXBL=4 ./clip6.sh XG6A21 t171 chorus2 lead0,follow2 A21_171_close_lead0_follow2_3417_3550 3417 3550 close '<label>'`; 84: ffmpeg from the kept frames with clip6.sh's close encode). D8 was not baked.
+
+#### Lead agent's review
+
+- **Asked for** (human interventions 88 and 90, decisions 216-217): her hand turning in his grip, built once in the rig's hold solve. First on beat 84 and a class turn, with the clips going to the human before anything else in stage 6.
+- **My re-checks:**
+  - **joints.py**, run myself on `rx/XG6A21z` against `rx/XGz`, 1674-1800:
+    - follow3's right arm: 51 injury frames to 6. The 6 are the shoulder's, 1759-1761 (arm across the body) and 1763-1765 (behind it), and XG has them too.
+    - Her left arm: 0 in both.
+    - lead2's arms: 0 in both.
+  - **sw5.py and ct5.py**, run myself on `bk6_A21z`:
+    - sandwiched 0;
+    - the old index-over count 9 (1677-1678, 1705-1706, 1709-1713);
+    - past 3 mm 1 (1677, 3.4 mm, his palm against her index's tip, XG's own);
+    - joined 103.
+    - The other hand pair's 17.2 mm at 1745 is XG's own.
+  - **The same two**, run myself on `bk6_A21t171`:
+    - lead0/follow2: joined 99, sandwiched 9 (3419-3424, 3427-3429), past 3 mm 48, no way out at 3546.
+    - lead5/follow0: joined 99, sandwiched 8 (3457-3463, 3585), past 3 mm 42.
+    - These agree with the rig's numbers. The deepest point reads 20.5 mm by contact.py, where the rig's gap6.py on the skin reads 24.0.
+  - **The rest** I take from the rig's logs:
+    - the turned frames' new rule;
+    - the mouth;
+    - the far side;
+    - the gaps;
+    - the snaps;
+    - the class arms;
+    - the no-turn check.
+- **By eye:**
+  - **The A21 and XG sheets at beat 84.** The turn reads, and nothing looks like a wound. His hand is flat and spread like a high five, as on XG. Her hand is edge-on beside his fingers (1708, 1716) or apart from his (1702, 1774).
+  - **C15's sheet.** Worse than A21:
+    - her palm is 8 mm into his at 1774, with his index in her far side;
+    - at 1790 his fingers curl beside her hand without reaching it.
+  - **D9's sheet.** There is no grip. At 1708 his fingers spread over the back of her hand, 13 mm in.
+  - **The fallback clips.** I made contact sheets of every 8th frame of beat 84's two close-ups and every 20th of 171's.
+    - **Beat 84:** as the stills show, and the labels name the open hand and the gaps.
+    - **171:**
+      - through the turn the hands are mostly apart;
+      - at the hold's start and end, sandwiching and a grab (3419-3429, 3546);
+      - at 3527 and 3567 an arm passes right in front of the camera.
+      - Not clean, so held from the human.
+  - **A21's shot clips.**
+    - S4.4 (from above) is clean.
+    - In S4.5 the hands read as a high five overhead, and in the last frames her shirt shows through her hair. I haven't checked whether XG has it too; it's on the rig's list.
+- **My rulings in the stage** (within human interventions 88 and 90):
+  1. **His index on the back of her turned hand.**
+     - A frame is turned when her palm isn't the side touching him.
+     - On turned frames, his fingers on the back of her hand pass only if:
+       - they press no deeper than 3 mm;
+       - the mouth of his hand, less her finger's thickness, is at least 5 mm;
+       - nothing of his touches her from the opposite side.
+     - Palm-to-palm frames keep sandwich.py's test.
+     - This reads human interventions 55-56 (never over, so that she can always lift her hand out) against human interventions 90 (the back of her hand against his fingers). It goes to the human with the clips.
+  2. **Nobody grabs** is the mouth test plus the sandwich test, per frame.
+  3. **The clips use the 360 deg/s cap.**
+     - The rig had run 171 at 720.
+     - It found no rate clears 171's remaining forearm frames (3600 deg/s is no better). They sit where her arm enters and leaves the hold already past the line, so they go to step 2 with 179.
+  4. **The verse3 fix is accepted.**
+     - From now on, at gate time, all 17 windows with no turn played must match XG within 0.01 mm.
+     - The D code meets it on verse3 (follow5 0.0116 mm, as A's).
+  5. **C, closing his fingers loosely round her hand, wasn't a new call.** Human interventions 88 kept the cup, and human interventions 90 has her hand "inside his loosely closed fingers". Time-boxed at 4 h; stopped at 2 h 35 min.
+  6. **D, her fingers inside his loose hand, was within the approvals too.**
+     - Human interventions 81's halo is "his palm facing down over her fingers".
+     - Capping the turn (the rig's b) is out, because the injury line blocks installing.
+     - Time-boxed at 3 h; stopped at 1 h 50 min.
+- **What the stage shows:**
+  - The turn about her hand's own length does what human interventions 90 hoped for her forearm and wrist, and the contact rules hold.
+  - On these rigid hand models, his fingers can't close round her hand or her fingers without:
+    - pressing on her (to 17-22 mm);
+    - sandwiching her;
+    - closing on her;
+    - or taking his or her arm past the line.
+  - What binds is geometry:
+    - At the first turn her hand lies along his fingers.
+    - At the second it stands 5.5-7 cm tall in his.
+    - His arm can't reach her fingers on her path.
+    - The solve reads the rigid parts, not the baked skin.
+  - The rig names five separate fixes and none is small, so this goes to the human.
+- **The rig's slips:**
+  - **Both runners at once, again:**
+    - single-process reads ran beside the window Blenders through A, C and D;
+    - workers ran beside Blenders in A and C.
+    - Noted in production log 201 too. Memory stayed under 8 of 38 GB and nothing failed from it.
+    - The next brief makes the rule explicit for reads.
+  - **D3-D7, five windows of its own design faults:**
+    - the arm put back over the fresh pose;
+    - a safe fraction that could only fall.
+  - **The fallback clips were rendered** as a hedge before the box's verdict, against my order. No harm: nothing was sent.
+  - **Smaller ones:**
+    - a path given in place of a name;
+    - labels written before they were read off the checks, archived and remade;
+    - C10 launched before C9 was read.
+- **My slips:** none found. My C brief asked for contact on one side with 5 mm clear on the other. The geometry made that unreachable, and the time box held.
+- **To the human:**
+  - A21's two close-ups at beat 84, half speed, with the open hand and the gaps named.
+  - The question: her hand turning against his open hand rig-wide, or more work on the closed hand.
+  - My reading of his index on the back of her turned hand (1705-1713 in the first close-up).
+  - 171's clips are held (sandwiched 9 and 8 against the base's 1 and 3, past 3 mm 48 and 42 against 6 and 7) and described in words.
+- **Disk:** the stage is about 0.94 GB; 46 GB free.
+- **Manifest:** spliced for `renders/m5/hold_stage6` and `archive/m5/hold_stage6`.
