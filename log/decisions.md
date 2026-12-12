@@ -4453,3 +4453,27 @@ The rest of the plan's questions for the human are asked at their step:
 - the downward turn;
 - the free spins;
 - storage before the re-render.
+
+## 217. 2026-12-11 — The grip's turn is about her hand's own length, not her palm's normal (agent, from human interventions 90; for M5)
+
+Decisions 216.
+
+**Why** (the rig's stage 6 diagnostic, to be logged with the stage):
+- With her palm on his, a turn about her palm's normal is her wrist's radial and ulnar deviation. It doesn't change her forearm's twist.
+- At beat 84 it cleared none of the failing frames (51 to 50).
+- A turn about her hand's own length clears 1707, 1713, 1779, 1788 and 1797 at +45 to +165 degrees.
+
+**The change to decisions 216:**
+- **The turn's axis** is her hand's own length, through where the hands meet, inside his loosely closed fingers, his hand above hers.
+- **Her palm leaves his where the line needs it:** edge, then the back of her hand against his fingers.
+- **Where it isn't needed,** the hold stays palm to palm and the M/I tables stand.
+- **How much she turns, and when,** falls out of keeping both arms inside the line, with the natural tier preferred.
+- **The contact rules hold:** contact within 3 mm; never over; never sandwiched (now checked with her palm off his too); nobody grabs (his fingers loose round hers, not closed on them).
+
+**Not fixed by any hand turn:** beat 179's hand-off fails mostly on her shoulder's external rotation (to 126). That goes on step 2's list, in the hand-off's arm path or timing.
+
+**Unchanged:**
+- beat 60's D29 (1235-1320), pinned;
+- decisions 216's other rulings (the free arms' limit, the static poses, beat 60's bridges);
+- production log 201's order.
+- The first clips (beat 84, a class turn, slowed close-ups of the hands) go to the human before the rest of stage 6.

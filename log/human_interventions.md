@@ -1293,3 +1293,23 @@ Append-only. Every human action: when, what, and why.
 - **Not offered** (they are read by the installed configs or the rig's current work, so they wait for round 42's freeze): the old rig rounds' data (config/crowd_rig.json, clone_rig.json and box_rig.json read from them), the hold agent's grip2 folders, and round 42's superseded bakes.
 - **Answer** (chosen options, verbatim): "Hold-clip frames (15.0 GB),Old animatic frames (6.6 GB),Archive test copy (2.6 GB)".
 - **Done by the agent:** production log 202.
+
+## 90. 2026-12-11 — Her hand turns about its own length in his loose fingers, like a pencil
+
+- **Shown before:** nothing new; the rig's stage 6 diagnostic in words. At beat 84 a turn about her palm's normal clears none of the failing frames. A turn about her hand's own length clears them at +45 to +165 degrees.
+- **Asked** (verbatim): "The rig found why the loose-finger fix doesn't work as built. With her palm on his, turning her hand in the plane of the palms only tilts her fingers sideways; it can't untwist her forearm. Only turning her hand about its own length does that, like a pencil turning in a loose fist. Her palm comes off his: palm to palm, then edge, then the back of her hand against his fingers, and round again, with his fingers loosely around hers. That would replace 'palm to palm' and the cup through the turns (beat 60 keeps D29). Is that how her hand moves in his through a tuck and turns?"
+  - **Yes, like a pencil (Recommended):** "Where her forearm would over-twist, her hand turns about its own length inside his loosely closed fingers, his hand above hers like the halo you described. Elsewhere it stays palm to palm. Contact, nobody grabs, never over or sandwiched all hold. First clips of beat 84 and a class turn, with slowed close-ups of the hands, before anything else."
+  - **No, keep palm to palm:** "The rig keeps palm to palm and tries to hold her arm inside the limit with her elbow's path and her body's turn instead. That's being tried on beat 84 now, but it likely can't undo a forearm wound 130-175° past the limit."
+- **Answer** (chosen option, verbatim): "Yes, like a pencil (Recommended)".
+- **Read as:**
+  - Wherever her joined arm would pass the injury line as she turns, her hand turns about its own length inside his loosely closed fingers, his hand above hers (the halo of human interventions 81). Her palm leaves his and comes round: edge, then the back of her hand against his fingers.
+  - Elsewhere the hold stays palm to palm, and the M/I tables stand.
+  - Beat 60 keeps D29.
+  - Kept:
+    - contact;
+    - nobody grabs;
+    - never over;
+    - never sandwiched.
+  - "Palm to palm" and the cup through the turns give way to this where needed.
+  - The first clips (beat 84, a class turn, slowed close-ups of the hands) go to the human before anything else.
+- **Done by the agent:** decisions 217; the rig's stage 6.
