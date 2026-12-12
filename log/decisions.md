@@ -4546,3 +4546,21 @@ Decisions 216-218.
 2. The whip at 203.
 3. The 17-window gate against XG with the no-turn check.
 4. Production log 201's order.
+
+## 220. 2026-12-12 — The ramp's own frames may stay the base's; a turn ramping toward a need it can't reach cleanly drops that need; the leak across passes is found before the 17-window gate (agent, from production log 205; for M5)
+
+Decisions 218-219.
+
+**Why** (production log 205):
+- The flip at a hold's start (decisions 219) was what cleared two of the base's own injury frames (1723 at 84, 3568 at 171).
+- A ramp from the table's own hand can't clear them.
+- A ramp toward a need at a hold's last frame takes 1714 past the line where the base is clear.
+
+**Rulings:**
+- **The run of record is E22** (`cfg/XG6E22.json`) at both beats. Her arms: no arm over XG's count, none over E22's.
+- **Frames the ramp leaves past the line** may be XG's own, even where a flip had cleared them.
+- **A need a ramp can only reach** by turning a clear frame past the line is dropped: that frame stays the table's own. This is the end-side counterpart of `start_reach`.
+- **His arms stay XG's within 0.01 mm.**
+  - The leak across the window's passes (lead5 to 92 mm at 84 in some runs; lead6's 1.07 mm at 1800) is found and fixed before the 17-window gate.
+
+**Kept:** decisions 218-219.

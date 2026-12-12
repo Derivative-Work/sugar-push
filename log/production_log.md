@@ -43908,3 +43908,93 @@ The human asked again what superseded, regenerable files could be deleted. The d
   4. Then the 17-window gate against XG, with the no-turn check, and production log 201's order from there.
 - **Disk:** step 4 about 1.3 GB, the stage about 3.8 GB; 43 GB free. Step 5 gets 0.5 GB; a re-render that would pass it is reported first.
 - **Manifest:** spliced for `renders/m5/hold_stage6` and `archive/m5/hold_stage6`.
+
+## 205. 2026-12-12 — M3/M5: the rig's stage 6 step 5: her hand now comes into a hold at the turn's own rate (E22), and no hand flips anywhere in either window; one configuration for both beats, but one frame of follow6's arm at 84 goes past the line on the ramp (1714), one lead's hand is 1 mm off the base, and a leak across the window's passes can move a lead up to 92 mm; back to the rig for both (built by a subagent, reviewed by the agent; decisions 219-220)
+
+### Round 42, stage 6, part 13: her hand coming into a hold at the turn's own rate (E19-E22)
+
+2026-12-12 16:38 to 18:25, in `scratch/m3_dance/r42`, after production log 204 (commit 4ae7996). Nothing installed, committed, deleted or sent by the rig.
+
+#### 13. Stage 6 step 5: her hand coming into a hold at the turn's own rate (the coordinator after part 12; decisions 219)
+- **The order:** the flips the coordinator found (her hand turning 61-167 degrees in one frame at four hold starts: 84's follow4 Right 1723 and follow6 Right 1802, 171's follow2 Right 3387 and follow6 Right 3568, every run since A21) fixed in one configuration for both beats on the E16/E17 code; the turn comes in from the free frame's at no more than 12 degrees a frame; frames the ramp leaves past the line XG's own; the seat blend picked on the gates; a 2 h box of my own time. Gates at z and t171: his arms XG's to 0.01 mm; her arms none over XG's count and none over the best run's (E16 at z, E17 at t171); no hand over 45 degrees a frame where XG's isn't (`handflip6.py`, every hand); contact on the close pairs no worse than E16 (z) and E17 (t171).
+- **Why part 1's start pin didn't hold:** `_gt_plan` pins a hold's first frame in the span to the table's own hand (u 0, weight 1e4). The feasibility pull that follows skips raw pins and `pe9_` (the end and release pins, added in E4 when the pull undid E3's end pin), but not this pin: at a start frame whose unturned hand is past the injury line (ni0 1, all four), it set u to the scan's nearest clear turn at `feas_w` 50, and the smoothing played that. The frame before is free (no table record, the dance's own hand), so the hand flips; from the next frame the rate clamp's forward pass runs the turn down at 12 a frame. The table's record shows it: the first frame's played turn is near the pull's candidate, not the scan's best (1723 35.7 against best 50.7; 1802 140.7 against 163.2; 3387 141.7 against 171.7; 3568 144.7 against 167.2, lead4/follow6), and 12 a frame less each frame after. The window's diagnostic (`GTPLANDBG`) prints, per pass, each start's raw turn, the smoothed start and the pull's candidate there: in E19 the candidates are 37.5 (1723), 150.0-157.5 (1802), 157.5 (3387, 3568), the start held at 0.0.
+- **The fix, `start_ramp` (E19):** the start pin goes into `pe9_`, so the pull skips it and the rate clamp holds it; the turn comes in from the table's own hand at no more than 12 degrees a frame. No hand turns over 45 degrees in a frame where XG's doesn't, at either beat, in E19 and every run after it.
+- **What the ramp alone did (E19):** the needs one frame in are out of its reach (3388 needs 30 degrees; 1724 21; 1803 133; 3569 152), and the smoothing ran the ramp up toward them and carried the turn on where nothing needed it: 73 degrees at 3393-3395, unwinding through 3422, so her right wrist went past the line at 3390-3391 (ulnar deviation 31-32, not XG's) and her hand was sandwiched at 3417-3418 and 3420 and pressed to 8 mm at 3417-3420. **`start_reach` (E21):** a needing frame just after a start whose nearest clear turn is past 12 degrees a frame since the start is held at the table's own hand (weight 50) and left out of the pull. 3390-3391 and 3417-3420 go.
+- **`harm_free` (E20, dropped):** a frame where her played arm went past the line and her unturned hand was clear, in any pass, held at the table's own hand. It cleared 3390-3391, but at 171 lead0/follow2 went to 9 sandwiched (3439-3442, 3451-3452, 3460, 3544-3545) and follow0 Right took 3585 and 3592 back (XG's own).
+- **The seat blend, `seat_blend_deg` [0.05, 0.5] (E22):** with E17's [0.5, 2.0], 1677 at 84 plays a turn of 0.6 degrees with no seat, the table's own hand pressed 3.2 mm with a new-rule fail (XG's own frame, 3.4 mm). From a twentieth of a degree the seat comes in there, and 84's contact is E16's on every count; 171's unturned frames (b 0) stay unseated and 171 holds E17's contact, but for one joined frame and one apart frame.
+- **His arms at 84, a leak across passes (my reading, not proven):** in E19 lead5's left arm left XG's from the window's first frames (2 mm at 1616, 92 mm at 1665), as in E13-E16, while E17, E18, E20, E21 and E22 have it exact. lead5/follow6's table record diverges at 1605, the hold's second frame, at a played turn of 0 with no seat (her wrist angles first, then at 1609 the hold takes a tuck's body-turn path that E17 and XG don't). Nothing at 1605 differs between E17 and E19 but the plan of the same pair's last run (1802-1815), so the window's last frames reach its first through the passes: the runs with lead5 exact end that run unturned (E17's flip unwound by 1814; E22's plan 0 throughout 1802-1815), those with the drift don't (E16's seat, E19's ramp). The state that carries it is not found (the hold's state and the plan are keyed by time or frame).
+- **The best configuration is E22** (E17 + start_ramp + start_reach + seat_blend_deg [0.05, 0.5]; `cfg/XG6E22.json`). It does not pass every gate:
+  - **His arms:** 171 XG's to 0.01 mm; at 84 lead6's left arm is 1.07 mm from XG at 1800 (0.65 at 1801, 0.49, 0.35, 0.15, 0.08 to 1805), in lead6/follow0's hold that starts at 1791. E17 and E21 have it too (0.84 at 1801). Not found.
+  - **Her arms over XG:** follow6 Right at 84, 85 against 84: 1714 (ulnar deviation 33 past 30). The turn ramps at 12 a frame from 1708 toward 1715's need at the hold's last frame (1.3, 13.3 ... 73.3 at 1714, 85.3 at 1715), and 1714 goes past; 1715 is XG's own (XG pronation 105 there). E19 avoided it by chance; harm_free cleared it (E20) at the cost above.
+  - **Her arms over the best runs, the ramp's own frames:** follow4 Right at 84, 66 against E16's 65 (1723, pronation 109 past 80) and follow6 Right at 171, 66 against E17's 65 (3568, pronation 127 past 80). Both are XG's own: the flip cleared them in E16 and E17, and a ramp from the table's own hand can't, by the ruling (frames the ramp leaves past the line must be XG's own). The two gates can't both hold there; that is for the coordinator.
+  - **Contact:** 84 is E16's on every count (joined 120, sandwiched 1 at 1701, past 3 mm 3, new fails 0, kinks over XG 0, apart past 4 mm 7). 171 lead5/follow0 is E17's on every count. 171 lead0/follow2: joined 127 (E17 128), apart past 4 mm 7 (E17 6: 3456 at 5.4 mm added, 3445 5.9 against 4.7), both worse; sandwiched 3 (3422, 3544-3545; E17 3451, 3544-3545), past 3 mm 12 (13), new fails 7 (8), kinks over XG 4 (right wrist 3444, 3447, 3462, 3465; E17 5 with the elbow at 3449).
+- **Every arm, E22 (XG / the run of record: E16 at 84, E17 at 171):**
+  - **84:** his: lead0 Left 2 (2 / 2), lead1 Left 65 (65 / 65), lead3 Left 40 (40 / 40), lead3 Right 9 (9 / 9), lead4 Left 45 (45 / 45), lead4 Right 4 (4 / 4), lead5 Left 33 (33 / 33), lead6 Right 20 (20 / 20). Hers: follow0 Left 42 (42 / 42), follow0 Right 0 (10 / 0), follow1 Left 0 (6 / 0), follow1 Right 0 (59 / 0), follow2 Right 19 (19 / 19), follow3 Right 6 (66 / 6), follow4 Left 54 (54 / 54), follow4 Right 66 (68 / 65), follow5 Left 73 (73 / 73), follow5 Right 80 (86 / 80), follow6 Left 34 (34 / 34), follow6 Right 85 (84 / 85). Total 677 (819 / 676). Over XG: follow6 Right, 1714. Over E16: follow4 Right, 1723 (XG's own). follow6 Right trades E16's 1805-1806 (the flip's) for 1714-1715 (1715 XG's own).
+  - **171:** his: lead0 Left 113, lead1 Left 112, lead1 Right 75, lead2 Left 4, lead3 Left 9, lead4 Left 42, lead5 Left 58 (all XG's and E17's). Hers: follow0 Right 95 (112 / 95), follow2 Left 1 (1 / 1), follow2 Right 140 (185 / 140), follow4 Left 0 (6 / 0), follow4 Right 0 (40 / 0), follow5 Right 0 (33 / 0), follow6 Left 30 (30 / 30), follow6 Right 66 (161 / 65). Total 745 (981 / 744). Over XG: none. Over E17: follow6 Right, 3568 (XG's own).
+  - The other runs (`logs/gate7_E19.txt` to `gate7_E22.txt`): E19 84 674 (follow4 Right 66, follow6 Right 82), 171 746 (follow2 Right 141: 3390-3391 new, follow6 Right 66); E20 84 675, 171 747 (follow0 Right 97); E21 as E22 but 84's contact (1677 pressed 3.2 mm, a new fail) and lead6 0.84 mm.
+- **Hand flips (`handflip6.py`, every hand, over 45 degrees a frame):** XG: 84 none; 171 follow0 Right 3600 (80). E16 at 84: follow4 Right 1723 (61), follow6 Right 1802 (167). E17 at 171: follow0 Right 3600 (78), follow2 Right 3387 (166), follow6 Right 3568 (167). E19, E20, E21, E22: 84 none; 171 follow0 Right 3600 only (78; E20 69). No new flip in any of them.
+- **Close-ups not re-rendered:** E22's close couples move past 1 mm from the runs of record inside the clip ranges (84 follow3 to 2.18 mm at 1725 and 5.88 mm at 1768; 171 follow2 to 19.27 mm at 3417, 21 frames; lead5/follow0 0.00), so three of the four would be re-rendered, but E22 doesn't pass the gates; I left the renders for the configuration that does (about 100 MB as JPEG frames).
+- **For the coordinator:** the two ramp frames over the best runs (1723, 3568) against the ruling that lets them be XG's own; 1714 (a ramp toward a need at the hold's last frame: harm_free cleared it, at 171's cost); lead6's 1.07 mm at 1800 (also E17's); the leak across passes (lead5 at 84, E19), which any change to a window's last frames can set off.
+- **Disk:** step 5 used 188 MB (windows and bakes E19-E22; no renders). 43 GB free.
+- **Time:** about 97 minutes of my own (16:38-16:41 and 16:51-18:25); 16:41-16:51 waiting for chapter-one's Remotion render.
+- **Files:**
+  - Code: `fz6_gt/blender/dance.py` (E22's state); kept `old_dance_s6v53_E17.py` (before step 5), `old_dance_s6v54_E20.py` (before start_reach). New: `start_ramp`, `start_reach` (`start_hold_w`), `harm_free` (`harm_w`), the `GTPLANDBG` diagnostic.
+  - Configs: `cfg/XG6E19.json` to `cfg/XG6E22.json`.
+  - Windows `rx/XG6E19z` to `rx/XG6E22z`, `rx/XG6E19t171` to `rx/XG6E22t171`; bakes `bk6_E19z` to `bk6_E22t171`; checks `out/sw6_`, `ct6_`, `tn6_bk6_E19*` to `E22*`.
+  - Scripts: `gate7.sh` (decisions 219's gates for one configuration at both beats), `leads7.py` (every lead against XG), `flips7.py` (handflip6.py per run, new flips marked), `clipmove7.py` (the close couples' move in the clip ranges); `tmp6/look5_starts.py`, `tmp6/look5_1713.py`.
+  - Gate outputs: `logs/gate7_E19.txt` to `logs/gate7_E22.txt`.
+- **Commands:**
+  - Windows: `GTPLANDBG=1 FZ=fz6_gt ./launch6t60.sh $D/cfg/XG6E22.json $D/rx/XG6E22z 81 91 chorus1 'lead2,follow3'` and `... rx/XG6E22t171 168 180 chorus2 'lead0,follow2;lead5,follow0'`.
+  - Bakes and checks as part 11 (`W=4 ./chk6.sh`, two at a time).
+  - Gates: `./gate7.sh E22 > logs/gate7_E22.txt`.
+  - Manifest: `mf2.py > logs/mf2_9.log`, rc 0, 65760 files.
+- **Slips:**
+  - My wait loop on chapter-one's Remotion render matched its own command line with `pgrep -f` and never ended; I stopped it (task bisxduvbd) and checked the processes by hand.
+  - E20's harm_free and the code for it went in before E19's result was read, so E19 and E20 ran together; harm_free was dropped.
+  - E21's start_reach went into `dance.py` after E19 and E20's windows had ended (no window ran on edited code).
+  - Reads beside Blenders: none; every read ran with no Blender and no other project's render on the machine (checked before each).
+
+#### Lead agent's review
+- **What I checked myself** (18:24-18:35, no Blender or other project's render on the machine):
+  - **Hand flips:** `handflip6.py` on XG and E22 at both windows. E22 has only XG's own (follow0 Right 3600, 78 degrees, the window's last frame).
+  - **Every arm:** `joints.py` on all 28 arms (my `armcount.sh`), E22 against XG, E16 (z) and E17 (t171). Every count matches the rig's. Frame by frame against those runs, E22 adds:
+    - follow6 Right at z: 1714, the one frame over XG;
+    - follow4 Right at z: 1723, over E16 but XG's own;
+    - follow6 Right at t171: 3568, over E17 but XG's own.
+  - **His joints against XG:** every lead 0.00 mm at both windows except lead6 at z.
+    - lead6 is 1.07 mm off at 1800 (a left index-finger point), 0.65-0.08 mm through 1801-1805.
+    - The largest body point is his left wrist. His right hand is exact.
+    - E17 and E21: 0.84 mm at 1801.
+  - **Contact:** `sw5.py` and `ct5.py` on `bk6_E22z` and `bk6_E22t171` match the rig's numbers.
+  - **No clips this step:** none were rendered.
+- **My rulings:**
+  1. **The ramp's frames.** 1723 and 3568 are accepted under decisions 219: frames the ramp leaves past the line may be XG's own. E16 and E17 cleared them only through the flip.
+     - E22 becomes the run of record at both beats.
+     - Her-arm gate from here: no arm over XG's count, none over E22's.
+  2. **1714 must clear.** It is past the injury line where XG isn't, and the injury line blocks installing.
+     - Wanted: the end-side counterpart of `start_reach`. If a need at a held run's last frames can only be reached by turning a clear frame past the line, it is dropped, and that frame stays the table's own (XG's own).
+     - Scoped so 171 doesn't move. `harm_free` (E20) cost 171 too much.
+  3. **lead6's 1.07 mm and lead5's leak across passes are one job,** and it comes before the 17-window gate.
+     - That gate turns every window's ends, and lead5 has shown 92 mm.
+     - The 0.01 mm gate for his arms stands until the cause is known.
+     - My guess for the rig to test, not assume: a per-dancer or per-pair state not reset between passes (the arm solve's swing continuity, a last played turn or seat), carrying the window's last frame into the next pass's first.
+  4. **Not re-rendering the close-ups was right.** E22 fails a gate.
+  5. **The machine rule held all step.** No read ran beside a Blender or another project's render; the rig waited out the Remotion render.
+- **The rig's slips:**
+  - A wait loop matched its own command line.
+  - `harm_free` was coded before E19 was read.
+  - No harm from either.
+- **My slip:** my step 5 brief set two gates that contradict at the frames the flip had cleared: "none over the best run's" and "frames the ramp leaves past the line must be XG's own". The rig flagged it rather than picking one. Ruling 1 settles it.
+- **To the human:** nothing to send this step (no renders). A status line.
+- **Next (stage 6 step 6, a 2.5 h box of the rig's own time):**
+  1. 1714 (ruling 2).
+  2. The leak and lead6 (ruling 3).
+  3. At both beats, every gate must hold:
+     - his arms XG's to 0.01 mm;
+     - her arms none over XG, none over E22;
+     - no new flips;
+     - contact no worse than E22.
+  4. Then re-render the close couples' clips, and stop.
+  5. Then the whip at 203, the 17-window gate with the no-turn check, and production log 201's order.
+- **Disk:** step 5 188 MB, the stage about 4.0 GB; 43 GB free. Step 6 gets 0.5 GB.
+- **Manifest:** nothing new under `renders/` or `archive/` this step; no splice.
