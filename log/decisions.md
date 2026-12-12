@@ -4410,3 +4410,46 @@ Decisions 148, 154, 208-214; production logs 188-200.
 - then the class, D, the clones and the crowd solved, installed and the animatic re-rendered once.
 
 The rig scopes it first, and the agent reviews the plan before the build.
+
+## 216. 2026-12-11 — Her hand turns in his loosely closed fingers, rig-wide; free arms limited; the static poses and beat 60's bridges fixed (agent, from human interventions 88 and production log 201; for M5)
+
+Decisions 154, 178, 215.
+
+**Why** (production log 201): the install gate on the parked base fails joints.py's injury line on every tuck and hand-off except D29's own 1235-1320. It also fails on 26,946 arm-frames of the installed song. Her hand is fixed in his while she turns, so her forearm winds past its range. The agent re-measured two samples itself.
+
+**The grip (the human's call, human interventions 88):**
+- Wherever her joined arm would pass the line as she turns, her hand turns in his loosely closed fingers, about her palm's normal. It is built once in the rig's hold solve, for every joined pair.
+- Where it isn't needed, the M/I tables (decisions 154) stand.
+- Kept:
+  - the cup;
+  - seated;
+  - nobody grabs;
+  - never over;
+  - never sandwiched;
+  - contact within the tucks' 3 mm.
+- How much her hand turns, and when, falls out of keeping both arms inside the line, with the natural tier preferred.
+
+**The agent's rulings** (within decisions 178):
+- **Free arms** get one generic limit in the arm solve: the forearm's turn held inside the line, the rest carried by the shoulder and wrist.
+- **The static poses** are fixed as poses:
+  - the prelude leads' left forearms (about 130 supinated);
+  - the freeze and bridge leads' right forearms (0.5 past).
+- **Beat 60's lead-in (1220-1230) and exit (1321-1340) are fixed in the bridges, not named.** D29 itself is untouched.
+
+**Next** (production log 201's order):
+1. The rig's stage 6: the grip turning, gated on the 17 windows. Clips go to the human: beat 84, a class swivel (171), the whip at 203, a hand-off (179).
+2. The remaining fixes.
+3. The crowd's tables.
+4. The freeze.
+5. The solve and its gate, shown to the human before the install.
+6. The install.
+7. The re-pin and re-render.
+
+The rest of the plan's questions for the human are asked at their step:
+- the cloth rule;
+- her wrist in the lean;
+- the whip's B;
+- the rings;
+- the downward turn;
+- the free spins;
+- storage before the re-render.

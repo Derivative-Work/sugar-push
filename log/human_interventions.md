@@ -1266,3 +1266,19 @@ Append-only. Every human action: when, what, and why.
   - Beat 84 and the class tucks keep the rig's hands as played.
   - The rest of M5 goes on (decisions 68, 148, 154): rig round 42 past the tuck gate, then the class, D, the clones and the crowd solved, installed and re-rendered once.
 - **Done by the agent:** decisions 215.
+
+## 88. 2026-12-11 — Her hand turns in his loosely closed fingers, rig-wide
+
+- **Shown before:** nothing new; the rig's install gate in words (production log 201).
+- **Asked** (verbatim): "Before installing round 42, the rig ran the full arm-safety check on every couple. The problem isn't just the tuck. In nearly every joined turn and hand-off, and in the dance already in the animatic you've seen, a forearm winds past what a real arm can do (I confirmed samples myself). Her hand stays fixed in his while she turns, which is the same bind as the tuck. Some still poses are off too: every lead's left forearm in the prelude is twisted about 130° palm-up. The rig's fix is the model we skipped for the tuck: wherever she turns under joined hands, her hand turns in his loosely closed fingers. It keeps the cup, nobody grabs, and nothing goes over or sandwiched. Beat 60 keeps D29. How do you want to go on?"
+  - **Loose fingers, rig-wide (Recommended):** "Build it once for every couple. First clips in about 1-2 days (beat 84, a class turn, the whip, a hand-off). Then the remaining fixes, one solve, one install and the re-render: about 5-7 working days in all, with clips at each stop. The current animatic stays viewable for judging the cut meanwhile."
+  - **Install now, fix later:** "Install round 42 as it stands, with the over-twisted arms named as faults, and re-render the animatic in about 2 days. The arm fixes come before the final picture. This waives the rule that an injury blocks installing."
+  - **Judge the cut first:** "You approve the cut (cameras, counts, timing) on the animatic you've already seen. Round 42's fixes, install and re-render then run before the final picture."
+- **Answer** (chosen option, verbatim): "Loose fingers, rig-wide (Recommended)".
+- **Read as:**
+  - Wherever her joined arm would pass the injury line as she turns, her hand turns in his loosely closed fingers, about her palm's normal. It is built once in the rig, for every joined pair.
+  - The contact rules hold: the cup, seated, nobody grabs, never over, never sandwiched.
+  - Beat 60 keeps D29.
+  - The injury line still blocks installing.
+  - Then the plan of production log 201: the remaining fixes, the crowd's tables, the freeze, one solve and gate, one install and the re-render, with clips to the human at each stop.
+- **Done by the agent:** decisions 216; the rig's stage 6.
