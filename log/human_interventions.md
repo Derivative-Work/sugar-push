@@ -1282,3 +1282,14 @@ Append-only. Every human action: when, what, and why.
   - The injury line still blocks installing.
   - Then the plan of production log 201: the remaining fixes, the crowd's tables, the freeze, one solve and gate, one install and the re-render, with clips to the human at each stop.
 - **Done by the agent:** decisions 216; the rig's stage 6.
+
+## 89. 2026-12-11 — Delete the superseded frame images and the archiving test's copy to free disk
+
+- **Asked by the human:** "Like before, is there anything superseded and regenerable that can be deleted safely"
+- **Offered by the agent** (disk at 98%, 29 GB free), as an exception to "nothing is deleted" like human interventions 63. Each option kept its videos, sheets, stills, logs and configs:
+  - "Hold-clip frames (15.0 GB)": the frame images behind the tuck and hold clips rendered since 2026-12-05 (14,801 files in renders/m5/hold_stage3p-4c), each beside its video;
+  - "Old animatic frames (6.6 GB)": the frames and frames_edit of animatic shots replaced by newer renders, in archive/m5_animatic_superseded (12,260 files), each old shot's video kept;
+  - "Archive test copy (2.6 GB)": scratch/m5_archtest/root, the throwaway copy of production log 127's archiving proof; prove.py and its results kept.
+- **Not offered** (they are read by the installed configs or the rig's current work, so they wait for round 42's freeze): the old rig rounds' data (config/crowd_rig.json, clone_rig.json and box_rig.json read from them), the hold agent's grip2 folders, and round 42's superseded bakes.
+- **Answer** (chosen options, verbatim): "Hold-clip frames (15.0 GB),Old animatic frames (6.6 GB),Archive test copy (2.6 GB)".
+- **Done by the agent:** production log 202.

@@ -43368,3 +43368,33 @@ Times are elapsed, with the machine free and at most 4 Blenders or 8 workers. Th
 - **Disk:** the plan's own figures are about 12-15 GB for the rest of round 42 and the re-render, against 29 GB free. Its eight candidates to move off the disk need space from the human or a ruling; nothing is deleted.
 - **Machine:** the arm-skin runner overlapped the gate's contact step and ran 15 Python workers for about 2 minutes, over the 8 allowed. The rig found it and stopped 7. Noted.
 - **Not looked at by eye:** no clips were made. The plan's numbers are the gate's reports.
+
+## 202. 2026-12-11 — Housekeeping: superseded frame images and the archiving test's copy deleted to free disk (human interventions 89)
+
+The human asked again what superseded, regenerable files could be deleted. The disk was at 98% (29 GB free). They chose all three offered.
+- **Deleted:** 33,180 paths, 24.2 GB:
+  - **the hold clips' frame images:** 14,801 PNGs, 15.0 GB, inside the `*_frames` and `*_stamped` folders of `renders/m5/hold_stage3p`, `3q`, `3w`, `3x`, `3z`, `4b` and `4c`. Only folders whose video (same name, `.mp4`) sits beside them were taken.
+  - **the superseded animatic shots' frames:** 12,260 PNGs, 6.6 GB, in the `frames/` and `frames_edit/` folders of `archive/m5_animatic_superseded/<shot>/`, only where the shot's video is kept beside them. The montage variants' frames and the folders with no video were left.
+  - **production log 127's archiving test copy:** `scratch/m5_archtest/root/`, 2.6 GB.
+    - Its 220 links into the project (audio, node_modules and others) were removed as links only, without following them. `audio/` and `node_modules/` were checked unchanged afterwards.
+    - `prove.py` and its 31 result files stay.
+- **Kept:**
+  - every video;
+  - every sheet, still and test image outside those frame folders, including the sheets sent to the human (for example `reach4c_wide_sheet_1252_1292.png`);
+  - every log and config.
+- **Checked before deleting:**
+  - none of the paths is tracked in git;
+  - none is read by `config/`, `scripts/`, `blender/` or the rig's configs;
+  - no path has a space.
+- **Not offered** (read by the installed configs or the rig's current work, so they wait for round 42's freeze, plan step 4 of production log 201):
+  - the old rig rounds `scratch/m3_dance/r15`-`r41h` (`config/crowd_rig.json`, `clone_rig.json` and `box_rig.json` read from them);
+  - `scratch/m3_dance/grip2` (31 GB);
+  - round 42's superseded bakes.
+- **The list of every deleted path:** `log/deleted/2026-12-11_superseded_frames.txt.gz`.
+- **Commands:**
+  - the lists: `find renders/m3/dance_round* renders/m5 -type d \( -name '*_frames' -o -name '*_stamped' \)` keeping each folder whose `<name>.mp4` exists beside it; `archive/m5_animatic_superseded/*/{frames,frames_edit}/` where the folder has an `.mp4`; `find scratch/m5_archtest/root \( -type f -o -type l \)`;
+  - `xargs -d '\n' -a <list> rm -f`;
+  - then `find scratch/m5_archtest/root -depth -type d -empty -delete`.
+- **Regenerating:** each clip rebuilds from its logged config and command (the rig's stage logs, production logs 170-200), at minutes to hours of Blender each. The superseded shots rebuild from their rig pins (production logs 108-124). The videos already hold what was reviewed.
+- **Manifest:** the 12,034 committed entries for deleted files are dropped (77,223 → 65,189). The working manifest drops its 14,801 (80,034 → 65,233).
+- **Result:** 52 GiB free (95% used).
