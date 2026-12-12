@@ -1313,3 +1313,34 @@ Append-only. Every human action: when, what, and why.
   - "Palm to palm" and the cup through the turns give way to this where needed.
   - The first clips (beat 84, a class turn, slowed close-ups of the hands) go to the human before anything else.
 - **Done by the agent:** decisions 217; the rig's stage 6.
+
+## 91. 2026-12-12 — Her hand turns against his open hand; his fingers may rest on the back of her turned hand if they don't hold it
+
+- **Shown before** (production log 203): beat 84 with A21, two close-ups at half speed from her side and his side:
+  - `renders/m5/hold_stage6/A21_84_close_1696_1730_named.mp4`;
+  - `renders/m5/hold_stage6/A21_84_close_1766_1800_named.mp4`.
+  - Named faults: his hand is open like a high five, as on the parked base, and the hands part by up to 34 mm.
+  - 171's clips were held, not shown (contact worse than the base's).
+- **Asked, first question** (verbatim): "The rig can now turn her hand about its own length so her arm stays safe. At beat 84 that takes 51 over-twisted frames down to 6 shoulder frames the parked version already had, and her hand is never sandwiched or grabbed. But on these hand models his fingers can't close around her hand, or even around her fingers, without pressing into her, sandwiching her or closing on her. The rig tried about 25 ways in two time-boxed runs. In the clips just sent, her hand turns against his open, spread hand. How should her hand turn in his?"
+  - **Open hand (Recommended):** "Keep what the clips show: her hand turns against his open hand, and every hold rule holds. The loosely closed fingers are given up where she turns. Next the rig closes the gaps between the hands, fixes the class turn's contact, and builds it for every couple, with clips at each stop."
+  - **Keep at the closed hand:** "The rig takes on the five separate fixes it found: his arm reaching her, contact measured on the skin rather than the rigid parts, closing without a grab, the knock-on to other couples, and finger snaps. Several days, with no promise it works on these hand models."
+- **Answer** (chosen option, verbatim): "Open hand (Recommended)".
+- **Asked, second question** (verbatim): "In the first clip just sent (frames 1705-1713), while her hand is turned, his index rests on the back of her hand. It doesn't press, his fingers aren't closed on her, and nothing touches her palm side, so she could lift her hand out. Your rule from human interventions 55 is that his index never goes over her hand. Is this resting touch allowed?"
+  - **Allowed if it doesn't hold (Recommended):** "His fingers may rest on the back of her turned hand only if they don't press, don't close, and nothing touches the other side of her hand. Frames where her palm is on his keep the strict rule."
+  - **Not allowed:** "His index stays off the back of her hand everywhere. The rig re-plans those frames (her hand turns less there, or his index lifts away), which may cost some of the arm fix on them."
+- **Answer** (chosen option, verbatim): "Allowed if it doesn't hold (Recommended)".
+- **Read as:**
+  - Where her joined arm would pass the injury line as she turns, her hand turns about its own length against his open hand (A21's design). The loosely closed fingers and the cup are given up there.
+  - Elsewhere the hold stays palm to palm, and the M/I tables stand.
+  - On turned frames (her palm isn't the side touching him), his fingers may rest on the back of her hand only if:
+    - they press no deeper than 3 mm;
+    - the mouth of his hand, less her finger's thickness, is at least 5 mm;
+    - nothing of his touches her from the opposite side.
+  - On palm-to-palm frames, human interventions 55-56 stand as they were.
+  - Kept:
+    - contact;
+    - never sandwiched;
+    - nobody grabs;
+    - the injury line blocks installing;
+    - beat 60's D29.
+- **Done by the agent:** decisions 218; the rig's stage 6 goes on.

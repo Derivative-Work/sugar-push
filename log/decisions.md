@@ -4477,3 +4477,43 @@ Decisions 216.
 - decisions 216's other rulings (the free arms' limit, the static poses, beat 60's bridges);
 - production log 201's order.
 - The first clips (beat 84, a class turn, slowed close-ups of the hands) go to the human before the rest of stage 6.
+
+## 218. 2026-12-12 — Her hand turns against his open hand; his fingers may rest on the back of her turned hand if they don't hold it (agent, from human interventions 91 and production log 203; for M5)
+
+Decisions 154, 216, 217.
+
+**Why** (production log 203):
+- The turn about her hand's own length (A21) clears beat 84's forearm and wrist: 51 injury frames to 6, the base's own shoulder frames. Never sandwiched and nobody grabs hold.
+- On the rig's rigid hand models, his fingers closed round her hand (C1-C15) or round her fingers (D1-D11) press into her, sandwich her, close on her, or take an arm past the line.
+
+**The grip through the turns (the human's call, human interventions 91):**
+- **Where it applies:** wherever her joined arm would pass the line as she turns.
+- **The turn:** her hand turns about its own length against his open hand, his fingers as the table has them, as in A21.
+- **What gives way there:** decisions 216's cup, and decisions 217's "inside his loosely closed fingers".
+- **Elsewhere** the M/I tables stand.
+
+**His fingers on the back of her turned hand** (the agent's reading in stage 6, now the human's rule):
+- **A turned frame** is one where her palm isn't the side touching him. turned6.py reads this from the share of her palm side within 3 mm.
+- **On turned frames,** his fingers (the thumb included) on the back of her hand pass only if:
+  - contact.py's deepest is within 3 mm;
+  - the mouth of his hand, less her finger's thickness, is at least 5 mm;
+  - nothing of his touches her from the opposite side (sandwich.py's facing test).
+- **On palm-to-palm frames,** sandwich.py's "index never over" stands.
+
+**Kept:**
+- contact within 3 mm;
+- never sandwiched;
+- nobody grabs;
+- the injury line blocks installing;
+- beat 60's D29 (1235-1320), pinned;
+- the no-turn check: all 17 windows equal to XG within 0.01 mm;
+- the clips' turn cap of 360 deg/s;
+- decisions 216's other rulings.
+
+**Next** (the rig's stage 6, then production log 201's order):
+1. Beat 84 on A21 with the gaps closed: joined at least XG's 118, including 1699-1704 and 1770-1785.
+2. 171's contact brought to at least XG's (sandwiched 1 and 3, past 3 mm 6 and 7), with the gaps at the hold's end closed.
+3. The whip at 203.
+4. The grip built for every joined pair, and the 17-window gate against XG.
+5. Clips to the human at each stop.
+6. Her shoulder at 84, 171 and 179, and follow2's free arm before 171's hold, stay on step 2's list.
