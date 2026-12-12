@@ -1,0 +1,10 @@
+file '/tmp/claude-1000/s/302920549350/scratchpad/frames6/test_A14_shot/cam4_0000_1706.00.png'
+duration 0.033333
+file '/tmp/claude-1000/s/302920549350/scratchpad/frames6/test_A14_shot/cam4_0001_1706.50.png'
+duration 0.033333
+file '/tmp/claude-1000/s/302920549350/scratchpad/frames6/test_A14_shot/cam4_0002_1707.00.png'
+duration 0.033333
+file '/tmp/claude-1000/s/302920549350/scratchpad/frames6/test_A14_shot/cam4_0003_1707.50.png'
+duration 0.033333
+file '/tmp/claude-1000/s/302920549350/scratchpad/frames6/test_A14_shot/cam4_0004_1708.00.png'
+duration 0.033333

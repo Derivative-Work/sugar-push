@@ -4517,3 +4517,32 @@ Decisions 154, 216, 217.
 4. The grip built for every joined pair, and the 17-window gate against XG.
 5. Clips to the human at each stop.
 6. Her shoulder at 84, 171 and 179, and follow2's free arm before 171's hold, stay on step 2's list.
+
+## 219. 2026-12-12 — His side of the hold reads her unturned arm; the arm gate is the base's for him; her turned hand comes into a hold at the turn's own rate (agent, from production log 204; for M5)
+
+Decisions 216-218.
+
+**Why** (production log 204):
+- Her turned arm steered his hand's search: the table read her forearm, wrist and slope as played. That moved his elbow by whole scan steps; at 171, lead0 Left went from 113 to 130 injury frames.
+- A21's lower counts on three of his arms came through the same coupling. They were luck, not a fix.
+- Her hand flips 61-167 degrees in one frame at the first frame of four holds, in every run since A21. The played turn starts at the scan's best where the free frame before it is unturned.
+
+**Rulings:**
+- **His side of the hold** reads her arm solved to the table's own hand (`his_ref_arm`). Her played arm is untouched.
+- **The arm gate, every window:**
+  - his arms equal XG's within 0.01 mm;
+  - her arms no arm over XG's count, and none over the best run's;
+  - frames over XG named.
+- **Her turned hand comes into a hold** from the free frame's turn at no more than 12 degrees a frame, as it goes out. Frames the ramp leaves past the line must be XG's own.
+- **No new hand flips:** no hand turns over 45 degrees in a frame where XG's doesn't (`handflip6.py`, every hand, every window).
+- **At 171's release the injury line wins over the hands' contact:** the turn runs on through the release, and the early parting (to 84 and 72 mm) goes to step 2 with her arm's path into and out of holds.
+- **The skinned final pass is not built in stage 6.** The rigid-versus-skinned depth (lead5's 3526-3536 press) goes to step 2.
+- **The machine:** the time box gives way to the runner rule. While another project renders, the rig waits; if waiting would pass the box, it stops and reports.
+
+**Kept:** decisions 218 in full.
+
+**Next:**
+1. Stage 6 step 5: the ramp-in, one configuration for both beats, the gates above.
+2. The whip at 203.
+3. The 17-window gate against XG with the no-turn check.
+4. Production log 201's order.

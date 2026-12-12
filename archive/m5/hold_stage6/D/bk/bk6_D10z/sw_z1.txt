@@ -1,0 +1,8 @@
+FAIL 1689.00 lead2:Left/follow3:Right {"sandwiches": ["his Middle3 and Ring3 across her Pinky1 (1538 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 15.8}
+FAIL 1690.00 lead2:Left/follow3:Right {"sandwiches": ["his Middle2 and Middle3 across her Palm (278 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 13.7}
+FAIL 1696.00 lead2:Left/follow3:Right {"sandwiches": ["his Middle3 and Ring3 across her Palm (14939 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 5.5}
+FAIL 1697.00 lead2:Left/follow3:Right {"sandwiches": ["his Middle3 and Ring3 across her Palm (15254 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 5.0}
+FAIL 1698.00 lead2:Left/follow3:Right {"sandwiches": ["his Middle3 and Ring3 across her Palm (14674 point pairs)"], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 5.3}
+FAIL 1705.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.3, "mouth_minus_her_finger_mm": 19.9}
+FAIL 1706.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.44, "mouth_minus_her_finger_mm": 21.5}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bk6_D10z/z1 17 joined hand pairs and times, 7 failing

@@ -1,0 +1,5 @@
+FAIL 1772.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 2.2}
+FAIL 1776.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": -5.0}
+FAIL 1777.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": -5.0}
+FAIL 1778.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": -5.0}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bk6_C1z/z3 30 joined hand pairs and times, 4 failing

@@ -1,0 +1,473 @@
+{
+ "1709.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 14,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.01,
+  "mouth_minus_her_finger_mm": 16.9,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1710.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 84,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.17,
+  "mouth_minus_her_finger_mm": 14.9,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1711.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 166,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.44,
+  "mouth_minus_her_finger_mm": 12.3,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1712.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 225,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.79,
+  "mouth_minus_her_finger_mm": 10.4,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1713.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 268,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 1.03,
+  "mouth_minus_her_finger_mm": 8.1,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1714.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 279,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.98,
+  "mouth_minus_her_finger_mm": 9.0,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1715.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 225,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.84,
+  "mouth_minus_her_finger_mm": 9.1,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1716.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 318,
+  "sandwich_pairs": 6079,
+  "sandwiches": [
+   "his Index2 and Middle2 across her Pinky3 (4064 point pairs)",
+   "his Index2 and Middle2 across her Pinky2 (1998 point pairs)",
+   "his Index3 and Middle2 across her Pinky3 (17 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.99,
+  "mouth_minus_her_finger_mm": 9.4,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1717.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 435,
+  "sandwich_pairs": 1334,
+  "sandwiches": [
+   "his Index2 and Middle2 across her Pinky3 (1139 point pairs)",
+   "his Index3 and Middle2 across her Pinky3 (195 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.65,
+  "mouth_minus_her_finger_mm": 8.8,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1718.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 499,
+  "sandwich_pairs": 873,
+  "sandwiches": [
+   "his Index3 and Middle2 across her Pinky3 (582 point pairs)",
+   "his Index2 and Middle2 across her Pinky3 (291 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.59,
+  "mouth_minus_her_finger_mm": 9.3,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1719.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 601,
+  "sandwich_pairs": 954,
+  "sandwiches": [
+   "his Index2 and Middle2 across her Pinky3 (642 point pairs)",
+   "his Index3 and Middle2 across her Pinky3 (312 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.93,
+  "mouth_minus_her_finger_mm": 10.1,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1720.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 639,
+  "sandwich_pairs": 387,
+  "sandwiches": [
+   "his Index3 and Middle2 across her Pinky3 (240 point pairs)",
+   "his Index2 and Middle2 across her Pinky3 (147 point pairs)"
+  ],
+  "his_index_on_her_back_cm2": 0.83,
+  "mouth_minus_her_finger_mm": 11.4,
+  "pass": {
+   "never sandwiched": false,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1721.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 525,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.56,
+  "mouth_minus_her_finger_mm": 12.8,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1722.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 437,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.46,
+  "mouth_minus_her_finger_mm": 14.9,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1723.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 406,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.33,
+  "mouth_minus_her_finger_mm": 16.9,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": false,
+   "way out": true
+  },
+  "ok": false
+ },
+ "1724.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 326,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.01,
+  "mouth_minus_her_finger_mm": 19.4,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1725.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 278,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 21.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1726.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 253,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.04,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1727.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 250,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.06,
+  "mouth_minus_her_finger_mm": 24.4,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1728.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 280,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.1,
+  "mouth_minus_her_finger_mm": 23.8,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1729.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 309,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.11,
+  "mouth_minus_her_finger_mm": 23.6,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1730.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 326,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.1,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1731.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 278,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.03,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1732.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 227,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1733.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 176,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1734.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 153,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1735.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 141,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1736.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 138,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1737.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 138,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1738.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 140,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1739.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 141,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1740.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 142,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1741.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 143,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1742.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 143,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ },
+ "1743.00 lead2:Left/follow3:Right": {
+  "his_touching_points": 176,
+  "sandwich_pairs": 0,
+  "sandwiches": [],
+  "his_index_on_her_back_cm2": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "pass": {
+   "never sandwiched": true,
+   "index never over": true,
+   "way out": true
+  },
+  "ok": true
+ }
+}

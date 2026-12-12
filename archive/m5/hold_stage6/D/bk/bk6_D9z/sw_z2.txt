@@ -1,0 +1,3 @@
+FAIL 1711.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.37, "mouth_minus_her_finger_mm": 28.5}
+FAIL 1712.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.52, "mouth_minus_her_finger_mm": 28.6}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bk6_D9z/z2 34 joined hand pairs and times, 2 failing

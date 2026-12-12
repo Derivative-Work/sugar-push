@@ -1,0 +1,3848 @@
+{
+ "_doc": "Round 37 (decisions 108, 111; human interventions 42): West Coast Swing's grip at every joined hand, in the arm solve and after it (blender/dance.py: the joined hands' targets in _solve_frame_dance, then grip_hands). His hand sideways as if holding a cup: the palm toward the middle (his other hand, the line between them), tipped up by cup.lead_palm_up (0.6, about 30 degrees; square to the middle her fingers went into his in 1 to 2% of the held frames), the thumb laid back along the top (lead.thumb1_x), the middle and ring fingers curled round to make the cup's bottom and far wall, the index and pinky curled less (a little out) (lead: absolute flexion per joint, degrees, by the hand's weight on the connection). Her hand above it, palm down, fingers toward him and down (cup: the arm solve's targets; her palm sep_m [along the line, up] from his, no faster than sep_rate_mps). After the arms: her fingers set to a nominal hook (cup.hook) and her hand moved so her middle and ring fingertips meet cup.tips_at in his hand's own frame (along his fingers, out of his palm into the cup, up; from his palm's surface middle), over his curled middle finger inside the cup, then lifted straight up only as far as her middle and ring fingers need to be no more than seat.lift_tol_m into his (lift_fingers, lift_max_m); the move eased in by the connection's weight, rate-limited (rate_mps), bounded (max_m) and eased out at rate_mps after a hand lets go; her arm brought to it, her hand turning up to turn_hand_deg toward her forearm; where a finger of hers would still go into his, it straightens from the tip back; her thumb relaxed and out (follow.thumb1_x). Nobody grabs: his thumb stays along the top. Speed: her wrist's move for the grip held so the wrist goes no faster than seat.wrist_vmax_mps, or the dance's own wrist where that's faster, in the world and against her hips; his held wrist to wrist_vmax_mps in both. Raised (cup.raised_to_dance: by the raise weight, all of it from 0.3 up) the hands go back to the dance's own (facing, palm on palm, no seat; counted in checks grip_raised_frames): the cup turned with the hand put her shoulder past its limits under the turn and his wrist under the underarm pass's 0.1 m over her head. arm_swivel 'limit': where the grip moves her hand, her elbow stays where the dance has it unless her wrist would bend past its limits there, then the nearest swivel that keeps it within them, turning no faster than swivel_dps. checks: the audit's grip block (tips: her middle and ring fingertips within contact_m of his middle and ring fingers' axes; through: any of her finger bones more than 4 mm into any of his, finger radius finger_r_m; thumb_over: his thumb tip over the back of her hand by thumb_over_m; moved: her hand's move for the seat).",
+ "lead": {
+  "Middle": [
+   55.0,
+   60.0,
+   45.0
+  ],
+  "Ring": [
+   55.0,
+   60.0,
+   45.0
+  ],
+  "Index": [
+   30.0,
+   35.0,
+   25.0
+  ],
+  "Pinky": [
+   25.0,
+   30.0,
+   20.0
+  ],
+  "Thumb": [
+   0.0,
+   8.0,
+   8.0
+  ],
+  "thumb1_x": 50.0
+ },
+ "follow": {
+  "open": [
+   5.0,
+   10.0,
+   5.0
+  ],
+  "most": [
+   45.0,
+   90.0,
+   70.0
+  ],
+  "step_deg": 6.0,
+  "thumb1_x": 45.0,
+  "finger_dps": 350.0,
+  "thumb_clear": true,
+  "thumb_total_dps": 300.0,
+  "thumb_total_max_deg": 60.0
+ },
+ "cup": {
+  "sep_m": [
+   0.1,
+   0.07
+  ],
+  "sep_rate_mps": 0.3,
+  "fingers_up": 0.0,
+  "fingers_up_raised": 0.4,
+  "her_fingers_down": -0.2,
+  "her_palm_toward_him": -0.3,
+  "knuckles_out_m": 0.03,
+  "medial_m": 0.035,
+  "tips_at": [
+   0.03,
+   0.04,
+   0.018
+  ],
+  "hook": [
+   25.0,
+   55.0,
+   35.0
+  ],
+  "raised_to_dance": 0.3,
+  "lead_palm_up": 0.6,
+  "degenerate_to_dance": true,
+  "lead_share": 0.25,
+  "lead_body_clear_m": 0.28,
+  "body_clear_rate_mps": 0.15,
+  "share_to_dance": true,
+  "uap": {
+   "r_full": 0.8,
+   "turn_deg": 129.0,
+   "tip_along_m": 0.03,
+   "tip_out_m": 0.008,
+   "hook_reach_m": [
+    0.0525,
+    0.028
+   ],
+   "tips_at": [
+    0.03,
+    0.026,
+    -0.01
+   ],
+   "hook": [
+    35.0,
+    85.0,
+    65.0
+   ],
+   "out_by": 0.35,
+   "in_from": 0.5,
+   "wrist_fix_deg": 40.0,
+   "up_m": 0.05,
+   "seat_search": true,
+   "curl_most": 1.6,
+   "lead": {
+    "Middle": [
+     45.0,
+     48.0,
+     36.0
+    ],
+    "Ring": [
+     45.0,
+     48.0,
+     36.0
+    ],
+    "Index": [
+     35.0,
+     38.0,
+     28.0
+    ],
+    "Pinky": [
+     35.0,
+     38.0,
+     28.0
+    ],
+    "Thumb": [
+     0.0,
+     8.0,
+     8.0
+    ],
+    "thumb1_x": 50.0
+   },
+   "seat_margin_m": 0.0,
+   "seat_pen_weight": 8.0,
+   "curls": [
+    1.0,
+    0.7,
+    0.4,
+    0.1,
+    -0.2,
+    1.3,
+    1.6
+   ],
+   "pre_turn": true,
+   "seat_head_weight": 2.0,
+   "seat_rate_mps": 0.9,
+   "seat_tip_weight": 2.5,
+   "curl_range": 0.5,
+   "finger_dps": 550.0,
+   "inside_at": [
+    0.04,
+    0.04
+   ],
+   "inside_weight": 4.0,
+   "seat_smooth_k": 3,
+   "path_iters": 6,
+   "seat_his_m": 0.18,
+   "inside_r_m": 0.02,
+   "planner": 2,
+   "pen_weight": 10,
+   "pen_hard": 400,
+   "pen_hard_m": 0.003,
+   "fine": [
+    [
+     5,
+     0.005,
+     1
+    ],
+    [
+     5,
+     0.004,
+     1
+    ],
+    [
+     5,
+     0.0025,
+     0
+    ]
+   ],
+   "jitter_weight": 4,
+   "jitter_sq": 200,
+   "speed_weight": 400,
+   "max_m": 0.2,
+   "turn_hard": 30,
+   "tol_hard": 30,
+   "fine_tol": [
+    1,
+    0.5,
+    0,
+    0,
+    0
+   ],
+   "pen_free_m": 0.0025,
+   "out_m": 0.001,
+   "fine3": [
+    [
+     5,
+     0.0025,
+     0
+    ],
+    [
+     3,
+     0.0015,
+     0
+    ]
+   ],
+   "fine4": [
+    [
+     3,
+     0.0015,
+     0
+    ]
+   ],
+   "lead_wrist_fix_deg": 35.0,
+   "seat_head_m": 0.158,
+   "arm_out": {
+    "gap_m": 0.006,
+    "gain": 1.2,
+    "rate_mps": 0.14,
+    "cap_m": 0.085
+   },
+   "wrist_vmax_mps": 1.22,
+   "repair": true,
+   "end_m": [
+    0.08,
+    0.075
+   ],
+   "starts": [
+    {
+     "pen_hard": 100
+    },
+    {
+     "pen_hard": 60,
+     "seat_tip_weight": 1.5
+    }
+   ],
+   "thumb_weight": 0.0004,
+   "arm_up": {
+    "free_m": 0.002,
+    "gain": 2.6,
+    "rate_mps": 0.12,
+    "cap_m": 0.05,
+    "passes": [
+     [
+      "lead3",
+      20
+     ],
+     [
+      "lead0",
+      66
+     ],
+     [
+      "lead3",
+      70,
+      1.6
+     ]
+    ]
+   }
+  },
+  "tuck_turn": {
+   "her_fingers_up": 0.15,
+   "from_r": 0.5,
+   "lead": {
+    "Middle": [
+     -20.0,
+     -10.0,
+     -8.0
+    ],
+    "Ring": [
+     -20.0,
+     -10.0,
+     -8.0
+    ],
+    "Index": [
+     -16.0,
+     -10.0,
+     -8.0
+    ],
+    "Pinky": [
+     -20.0,
+     -10.0,
+     -8.0
+    ],
+    "Thumb": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "thumb1_x": 50.0
+   },
+   "follow": {
+    "Middle": [
+     -20.0,
+     -10.0,
+     -8.0
+    ],
+    "Ring": [
+     -20.0,
+     -10.0,
+     -8.0
+    ],
+    "Index": [
+     -16.0,
+     -10.0,
+     -8.0
+    ],
+    "Pinky": [
+     -20.0,
+     -10.0,
+     -8.0
+    ],
+    "Thumb": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "thumb1_x": 45.0
+   },
+   "max_m": 0.06,
+   "tol_m": 0.002,
+   "palm_gap_m": 0.03,
+   "rate_mps": 0.3,
+   "r_full": 0.8,
+   "end_gap_m": 0.0,
+   "close_m": 0.012,
+   "apart": [
+    [
+     "lead2",
+     64.15,
+     65.4,
+     0.05,
+     0.0,
+     0.0
+    ],
+    [
+     "lead1",
+     245.15,
+     246.4,
+     0.05,
+     0.0,
+     0.0
+    ],
+    [
+     "clone_lead",
+     245.15,
+     246.4,
+     0.05,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "low_search": "path",
+  "whip_off": {
+   "fwd_m": 0.055,
+   "half_s": 0.5,
+   "early_s": -0.25,
+   "late_s": 0.5,
+   "draw_m": 0.003,
+   "draw_early_s": 0.35,
+   "out_m": 0.1,
+   "low_m": 0.12,
+   "side_half_s": 0.75,
+   "side_early_s": -0.5
+  },
+  "low_curls": [
+   1.6,
+   1.4,
+   1.2,
+   1.0,
+   0.8,
+   0.6,
+   0.4,
+   0.2,
+   0.0,
+   -0.2,
+   -0.4
+  ],
+  "low_contact": null,
+  "back_hand": {
+   "across_m": 0.115,
+   "behind_m": 0.12,
+   "up_m": 0.02,
+   "off_m": 0.0085,
+   "y_down": 0.1,
+   "fingers": {
+    "Index": [
+     14,
+     18,
+     12
+    ],
+    "Middle": [
+     9,
+     13,
+     9
+    ],
+    "Ring": [
+     4,
+     8,
+     6
+    ],
+    "Pinky": [
+     0,
+     5,
+     4
+    ],
+    "Thumb": [
+     0,
+     0,
+     0
+    ],
+    "thumb1_x": 0.0,
+    "thumb1": [
+     [
+      "Z",
+      45.0
+     ]
+    ],
+    "spread": {
+     "Index": -6.0,
+     "Ring": 6.0,
+     "Pinky": 8.0
+    }
+   },
+   "wrist": {
+    "flex": 55.0,
+    "ext": 40.0,
+    "uln": 40.0,
+    "rad": 30.0
+   },
+   "fingers_deg": 35,
+   "elbow_deg": 312.0,
+   "fore_allow_m": 0.026,
+   "deep_m": 0.012,
+   "her_hand_vmax": 1.0,
+   "keep": 0.6,
+   "deep_form_m": -0.01,
+   "reach_out": null,
+   "his_hand_vmax": 1.3,
+   "her_hand_tau": 0.12,
+   "under": {
+    "his_elbow": [
+     0.32,
+     0.1,
+     0.125
+    ],
+    "her_elbow": [
+     0.285,
+     0.25,
+     0.23
+    ],
+    "on_arm": 0.15,
+    "outer": 0.35,
+    "rest_m": 0.012,
+    "rise": 0.06,
+    "lead_s": 0.32,
+    "half_s": 0.75,
+    "full": 0.6,
+    "az_deg": 80.0,
+    "gap_m": 0.0695,
+    "gap_up_m": 0.07,
+    "on_arm_arm": 2.2,
+    "her_elbow_tall": [
+     0.07,
+     -0.04,
+     -0.015
+    ],
+    "gap_rise": 1.0,
+    "gap_out": 0.4,
+    "his_elbow_tall": [
+     0.02,
+     0.0,
+     -0.065
+    ],
+    "az_from": 0,
+    "straight": [
+     0.78,
+     0.92,
+     0.12
+    ],
+    "counts": {
+     "elbow": [
+      -1.15,
+      -0.1
+     ],
+     "hand": [
+      -0.9,
+      0.2
+     ],
+     "hand_off": [
+      0.0,
+      1.35
+     ],
+     "elbow_off": [
+      0.1,
+      1.75
+     ],
+     "reach": 0.74,
+     "frame": [
+      0.6,
+      0.95
+     ],
+     "land": [
+      -0.2,
+      0.4
+     ],
+     "land_off": [
+      -0.15,
+      0.5
+     ],
+     "gap_tau": 0.06,
+     "shift": [
+      [
+       "lead1",
+       "follow3",
+       350,
+       -0.75
+      ],
+      [
+       "clone_lead",
+       "clone_follow",
+       350,
+       -0.75
+      ]
+     ]
+    }
+   },
+   "fit_m": 0.035,
+   "mesh": true,
+   "rest_tau": 0.1,
+   "turn_from": 0.9,
+   "path_m": 0.03,
+   "fit": "ray",
+   "roll_deg": -8.0,
+   "reach_adapt": [
+    0.955,
+    0.03,
+    0.035,
+    0.015,
+    1.5
+   ],
+   "place_dx": [
+    [
+     "lead3",
+     "follow3",
+     40,
+     0.032
+    ],
+    [
+     "lead5",
+     "follow5",
+     34,
+     0.032
+    ],
+    [
+     "lead4",
+     "follow5",
+     79,
+     0.032
+    ],
+    [
+     "lead3",
+     "follow5",
+     159,
+     0.032
+    ],
+    [
+     "clone_lead",
+     "clone_follow",
+     348,
+     0.032
+    ],
+    [
+     "lead_E04b",
+     "follow_E04b",
+     66,
+     0.032
+    ],
+    [
+     "lead_W12a",
+     "follow_W12a",
+     73,
+     0.032
+    ],
+    [
+     "lead_W00b",
+     "follow_W00b",
+     49,
+     0.032
+    ],
+    [
+     "lead_E07b",
+     "follow_E07b",
+     19,
+     0.032
+    ],
+    [
+     "lead_E04b",
+     "follow_E04b",
+     82,
+     0.032
+    ],
+    [
+     "lead_W06a",
+     "follow_W06a",
+     121,
+     0.032
+    ]
+   ],
+   "far_x": [
+    0.88,
+    0.95,
+    0.04,
+    0.15
+   ],
+   "finger_fit": {
+    "off_m": 0.011,
+    "ext": 28.0,
+    "flex": 14.0,
+    "step": 4.0
+   },
+   "guard_off": true,
+   "edge_m": 0.02,
+   "arrive": 0.6,
+   "way": {
+    "down_in": [
+     -1.2,
+     -0.65,
+     -0.2,
+     0.8
+    ],
+    "z_in": -0.05,
+    "z_e": 0.03,
+    "reach_soft": 0.84,
+    "reach_max": 0.94,
+    "el": 1.0,
+    "down_out": [
+     0.2,
+     0.7,
+     0.95,
+     1.6
+    ],
+    "down_out_m": 0.0,
+    "wlim": {
+     "flex": 50.0,
+     "ext": 38.0,
+     "uln": 34.0,
+     "rad": 26.0
+    },
+    "turn": 40.0,
+    "thumb_in": [
+     -1.3,
+     -0.95,
+     0.75,
+     1.15
+    ],
+    "thumb_out": [
+     -0.3,
+     0.0,
+     1.35,
+     1.7
+    ],
+    "thumb": {
+     "RightHandThumb1": [
+      0.92375,
+      0.241015,
+      0.294079,
+      -0.045998
+     ],
+     "RightHandThumb2": [
+      0.955682,
+      0.294401,
+      0.0,
+      0.0
+     ],
+     "RightHandThumb3": [
+      0.999986,
+      0.005341,
+      0.0,
+      0.0
+     ]
+    },
+    "side_out_m": 0.045,
+    "side_out": [
+     -0.1,
+     0.6,
+     1.0,
+     2.0
+    ],
+    "turn_to": {
+     "from": -1.9,
+     "to_end": 0.9,
+     "az_mid": 20.0,
+     "az_mid_b": [
+      -1.9,
+      -1.0
+     ],
+     "az": -62.0,
+     "az_b": [
+      0.05,
+      0.65
+     ],
+     "pitch_mid": 2.0,
+     "level_b": [
+      -1.9,
+      -1.1
+     ],
+     "pitch": -39.0,
+     "pitch_b": [
+      0.1,
+      0.65
+     ],
+     "roll_mid": 118.0,
+     "roll_mid_b": [
+      -1.9,
+      -0.9
+     ],
+     "roll": 143.0,
+     "roll_b": [
+      0.1,
+      0.65
+     ],
+     "join_b": [
+      0.5,
+      0.85
+     ]
+    },
+    "el_down": 0.06,
+    "side_in_m": 0.09,
+    "side_in": [
+     -1.2,
+     -0.6,
+     -0.2,
+     0.4
+    ],
+    "swivel": {
+     "max_deg": 45.0,
+     "lam": 0.0005,
+     "safe_m": 0.075,
+     "rate_deg": 3.0
+    },
+    "thumb_shut": [
+     [
+      "clone_lead",
+      "clone_follow",
+      349.73
+     ],
+     [
+      "lead3",
+      "follow4",
+      89.71
+     ],
+     [
+      "lead4",
+      "follow5",
+      80.73
+     ],
+     [
+      "lead6",
+      "follow0",
+      86.71
+     ],
+     [
+      "lead3",
+      "follow4",
+      63.71
+     ],
+     [
+      "lead3",
+      "follow5",
+      160.71
+     ],
+     [
+      "lead5",
+      "follow0",
+      160.69
+     ],
+     [
+      "lead1",
+      "follow1",
+      33.73
+     ],
+     [
+      "lead1",
+      "follow1",
+      41.73
+     ],
+     [
+      "lead4",
+      "follow4",
+      27.73
+     ],
+     [
+      "lead5",
+      "follow5",
+      35.69
+     ],
+     [
+      "lead6",
+      "follow6",
+      35.71
+     ],
+     [
+      "lead5",
+      "follow0",
+      210.69
+     ]
+    ]
+   },
+   "her_hand": {
+    "fin": [
+     -1.1,
+     -0.45,
+     0.3,
+     1.2
+    ],
+    "deg": {
+     "Index": [
+      -22,
+      0,
+      0
+     ],
+     "Middle": [
+      -26,
+      0,
+      0
+     ],
+     "Ring": [
+      -34,
+      0,
+      0
+     ],
+     "Pinky": [
+      -40,
+      0,
+      0
+     ]
+    },
+    "lift": [
+     [
+      "lead1",
+      "follow3",
+      349.73,
+      0.04,
+      [
+       -0.95,
+       -0.65,
+       -0.1,
+       0.15
+      ]
+     ],
+     [
+      "clone_lead",
+      "clone_follow",
+      349.73,
+      0.04,
+      [
+       -0.95,
+       -0.65,
+       -0.1,
+       0.15
+      ]
+     ],
+     [
+      "lead3",
+      "follow4",
+      89.71,
+      0.04,
+      [
+       2.4,
+       2.7,
+       3.0,
+       3.25
+      ]
+     ],
+     [
+      "lead5",
+      "follow0",
+      160.69,
+      0.04,
+      [
+       2.4,
+       2.7,
+       3.0,
+       3.25
+      ]
+     ],
+     [
+      "lead5",
+      "follow5",
+      35.69,
+      0.04,
+      [
+       2.4,
+       2.7,
+       3.0,
+       3.25
+      ]
+     ],
+     [
+      "lead5",
+      "follow0",
+      210.69,
+      0.04,
+      [
+       2.4,
+       2.7,
+       3.0,
+       3.25
+      ]
+     ],
+     [
+      "lead3",
+      "follow4",
+      63.71,
+      0.04,
+      [
+       2.4,
+       2.7,
+       3.0,
+       3.25
+      ]
+     ]
+    ],
+    "lift_tab": [
+     [
+      "clone_lead",
+      "clone_follow",
+      349.73,
+      [
+       [
+        -0.2,
+        0.0052
+       ],
+       [
+        -0.1,
+        0.0051
+       ],
+       [
+        0.0,
+        0.005
+       ],
+       [
+        0.1,
+        0.0052
+       ],
+       [
+        0.2,
+        0.0066
+       ],
+       [
+        0.3,
+        0.0106
+       ],
+       [
+        0.4,
+        0.0155
+       ],
+       [
+        0.5,
+        0.0187
+       ],
+       [
+        0.6,
+        0.0196
+       ],
+       [
+        0.7,
+        0.0185
+       ],
+       [
+        0.8,
+        0.0152
+       ],
+       [
+        0.9,
+        0.0102
+       ],
+       [
+        1.0,
+        0.0054
+       ],
+       [
+        1.1,
+        0.0022
+       ],
+       [
+        1.2,
+        0.001
+       ],
+       [
+        1.3,
+        0.0013
+       ],
+       [
+        1.4,
+        0.0024
+       ],
+       [
+        1.5,
+        0.0036
+       ],
+       [
+        1.6,
+        0.0043
+       ],
+       [
+        1.7,
+        0.0045
+       ],
+       [
+        1.8,
+        0.0042
+       ],
+       [
+        1.9,
+        0.0037
+       ],
+       [
+        2.0,
+        0.004
+       ],
+       [
+        2.1,
+        0.0064
+       ],
+       [
+        2.2,
+        0.0098
+       ],
+       [
+        2.3,
+        0.0104
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.5,
+        0.0
+       ],
+       [
+        2.6,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.8,
+        0.0
+       ]
+      ]
+     ],
+     [
+      "lead1",
+      "follow3",
+      349.73,
+      [
+       [
+        -0.2,
+        0.0
+       ],
+       [
+        -0.1,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.1,
+        0.0
+       ],
+       [
+        0.2,
+        0.0
+       ],
+       [
+        0.3,
+        0.0
+       ],
+       [
+        0.4,
+        0.0
+       ],
+       [
+        0.5,
+        0.0
+       ],
+       [
+        0.6,
+        0.0
+       ],
+       [
+        0.7,
+        0.0
+       ],
+       [
+        0.8,
+        0.0
+       ],
+       [
+        0.9,
+        0.0
+       ],
+       [
+        1.0,
+        0.0002
+       ],
+       [
+        1.1,
+        0.001
+       ],
+       [
+        1.2,
+        0.0034
+       ],
+       [
+        1.3,
+        0.0082
+       ],
+       [
+        1.4,
+        0.014
+       ],
+       [
+        1.5,
+        0.018
+       ],
+       [
+        1.6,
+        0.0195
+       ],
+       [
+        1.7,
+        0.0186
+       ],
+       [
+        1.8,
+        0.0151
+       ],
+       [
+        1.9,
+        0.0095
+       ],
+       [
+        2.0,
+        0.0045
+       ],
+       [
+        2.1,
+        0.0021
+       ],
+       [
+        2.2,
+        0.0018
+       ],
+       [
+        2.3,
+        0.002
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.5,
+        0.0
+       ],
+       [
+        2.6,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.8,
+        0.0
+       ]
+      ]
+     ],
+     [
+      "lead2",
+      "follow3",
+      100.73,
+      [
+       [
+        -0.2,
+        0.0
+       ],
+       [
+        -0.1,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.1,
+        0.0003
+       ],
+       [
+        0.2,
+        0.0013
+       ],
+       [
+        0.3,
+        0.004
+       ],
+       [
+        0.4,
+        0.0086
+       ],
+       [
+        0.5,
+        0.0139
+       ],
+       [
+        0.6,
+        0.0179
+       ],
+       [
+        0.7,
+        0.0196
+       ],
+       [
+        0.8,
+        0.0197
+       ],
+       [
+        0.9,
+        0.0184
+       ],
+       [
+        1.0,
+        0.016
+       ],
+       [
+        1.1,
+        0.0142
+       ],
+       [
+        1.2,
+        0.014
+       ],
+       [
+        1.3,
+        0.0155
+       ],
+       [
+        1.4,
+        0.0176
+       ],
+       [
+        1.5,
+        0.0192
+       ],
+       [
+        1.6,
+        0.0199
+       ],
+       [
+        1.7,
+        0.02
+       ],
+       [
+        1.8,
+        0.02
+       ],
+       [
+        1.9,
+        0.0197
+       ],
+       [
+        2.0,
+        0.0185
+       ],
+       [
+        2.1,
+        0.0158
+       ],
+       [
+        2.2,
+        0.0123
+       ],
+       [
+        2.3,
+        0.008
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.5,
+        0.0
+       ],
+       [
+        2.6,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.8,
+        0.0
+       ]
+      ]
+     ],
+     [
+      "lead2",
+      "follow3",
+      108.73,
+      [
+       [
+        -0.2,
+        0.0034
+       ],
+       [
+        -0.1,
+        0.0084
+       ],
+       [
+        0.0,
+        0.0149
+       ],
+       [
+        0.1,
+        0.0188
+       ],
+       [
+        0.2,
+        0.0199
+       ],
+       [
+        0.3,
+        0.0199
+       ],
+       [
+        0.4,
+        0.0193
+       ],
+       [
+        0.5,
+        0.0182
+       ],
+       [
+        0.6,
+        0.0171
+       ],
+       [
+        0.7,
+        0.0158
+       ],
+       [
+        0.8,
+        0.0141
+       ],
+       [
+        0.9,
+        0.0122
+       ],
+       [
+        1.0,
+        0.0115
+       ],
+       [
+        1.1,
+        0.0122
+       ],
+       [
+        1.2,
+        0.0141
+       ],
+       [
+        1.3,
+        0.0165
+       ],
+       [
+        1.4,
+        0.0187
+       ],
+       [
+        1.5,
+        0.0198
+       ],
+       [
+        1.6,
+        0.02
+       ],
+       [
+        1.7,
+        0.02
+       ],
+       [
+        1.8,
+        0.02
+       ],
+       [
+        1.9,
+        0.0197
+       ],
+       [
+        2.0,
+        0.0183
+       ],
+       [
+        2.1,
+        0.0157
+       ],
+       [
+        2.2,
+        0.0127
+       ],
+       [
+        2.3,
+        0.009
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.5,
+        0.0
+       ],
+       [
+        2.6,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.8,
+        0.0
+       ]
+      ]
+     ],
+     [
+      "lead1",
+      "follow3",
+      196.73,
+      [
+       [
+        -0.2,
+        0.0001
+       ],
+       [
+        -0.1,
+        0.0005
+       ],
+       [
+        0.0,
+        0.0023
+       ],
+       [
+        0.1,
+        0.0062
+       ],
+       [
+        0.2,
+        0.0117
+       ],
+       [
+        0.3,
+        0.0166
+       ],
+       [
+        0.4,
+        0.0192
+       ],
+       [
+        0.5,
+        0.0196
+       ],
+       [
+        0.6,
+        0.0183
+       ],
+       [
+        0.7,
+        0.0145
+       ],
+       [
+        0.8,
+        0.0089
+       ],
+       [
+        0.9,
+        0.004
+       ],
+       [
+        1.0,
+        0.0013
+       ],
+       [
+        1.1,
+        0.0007
+       ],
+       [
+        1.2,
+        0.0022
+       ],
+       [
+        1.3,
+        0.006
+       ],
+       [
+        1.4,
+        0.0117
+       ],
+       [
+        1.5,
+        0.017
+       ],
+       [
+        1.6,
+        0.0195
+       ],
+       [
+        1.7,
+        0.0196
+       ],
+       [
+        1.8,
+        0.0176
+       ],
+       [
+        1.9,
+        0.0132
+       ],
+       [
+        2.0,
+        0.0077
+       ],
+       [
+        2.1,
+        0.0033
+       ],
+       [
+        2.2,
+        0.001
+       ],
+       [
+        2.3,
+        0.0002
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.5,
+        0.0
+       ],
+       [
+        2.6,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.8,
+        0.0
+       ]
+      ]
+     ],
+     [
+      "lead1",
+      "follow3",
+      204.73,
+      [
+       [
+        -0.2,
+        0.0
+       ],
+       [
+        -0.1,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.1,
+        0.0
+       ],
+       [
+        0.2,
+        0.0
+       ],
+       [
+        0.3,
+        0.0
+       ],
+       [
+        0.4,
+        0.0
+       ],
+       [
+        0.5,
+        0.0
+       ],
+       [
+        0.6,
+        0.0
+       ],
+       [
+        0.7,
+        0.0
+       ],
+       [
+        0.8,
+        0.0
+       ],
+       [
+        0.9,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.1,
+        0.0003
+       ],
+       [
+        1.2,
+        0.0015
+       ],
+       [
+        1.3,
+        0.0043
+       ],
+       [
+        1.4,
+        0.0087
+       ],
+       [
+        1.5,
+        0.0132
+       ],
+       [
+        1.6,
+        0.0158
+       ],
+       [
+        1.7,
+        0.0159
+       ],
+       [
+        1.8,
+        0.0134
+       ],
+       [
+        1.9,
+        0.009
+       ],
+       [
+        2.0,
+        0.0045
+       ],
+       [
+        2.1,
+        0.0016
+       ],
+       [
+        2.2,
+        0.0003
+       ],
+       [
+        2.3,
+        0.0
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.5,
+        0.0
+       ],
+       [
+        2.6,
+        0.0
+       ],
+       [
+        2.7,
+        0.0
+       ],
+       [
+        2.8,
+        0.0
+       ]
+      ]
+     ]
+    ],
+    "fin_late_b": [
+     0.05,
+     0.5,
+     0.3,
+     1.2
+    ],
+    "fin_late": [
+     [
+      "lead1",
+      "follow3",
+      349.73
+     ],
+     [
+      "clone_lead",
+      "clone_follow",
+      349.73
+     ]
+    ],
+    "fin_scale": [
+     [
+      "lead3",
+      "follow4",
+      89.71,
+      0.45
+     ],
+     [
+      "lead6",
+      "follow0",
+      86.71,
+      0.45
+     ],
+     [
+      "lead3",
+      "follow4",
+      63.71,
+      0.45
+     ],
+     [
+      "lead3",
+      "follow5",
+      160.71,
+      0.45
+     ],
+     [
+      "lead3",
+      "follow3",
+      41.71,
+      0.45
+     ],
+     [
+      "lead6",
+      "follow6",
+      35.71,
+      0.33
+     ]
+    ]
+   }
+  },
+  "meet": {
+   "skin_m": 0.0155,
+   "tau": 0.022,
+   "far_m": 0.2,
+   "most_m": 0.14,
+   "back_m": 0.006,
+   "rate_m": 0.0185
+  }
+ },
+ "seat": {
+  "along_m": 0.0,
+  "gap_m": 0.012,
+  "max_m": 0.1,
+  "rate_mps": 0.35,
+  "lift_bones": 3,
+  "lift_max_m": 0.03,
+  "wrist_vmax_mps": 1.15,
+  "lift_tol_m": 0.0035,
+  "lift_fingers": [
+   "Middle",
+   "Ring",
+   "Thumb"
+  ],
+  "guard_dance_ref": true,
+  "lift_by_w": true,
+  "touch": null,
+  "wrist_vmax_whip": 1.22
+ },
+ "turn_hand_deg": 8.0,
+ "raised": {
+  "on": false
+ },
+ "checks": {
+  "finger_r_m": 0.0085,
+  "contact_m": 0.024,
+  "thumb_over_m": 0.008
+ },
+ "arm_swivel": "limit",
+ "swivel_dps": 120.0,
+ "swivel_to_dance": true,
+ "wrist_fix_deg": 15.0,
+ "turn_at_wrist": true,
+ "elbow_step_m": 0.05,
+ "elbow_wrist_fix": true,
+ "elbow_roles": [
+  "lead"
+ ],
+ "lookahead": {
+  "finger_share": 0.9,
+  "lift_rate_mps": 0.25,
+  "smooth_k": 3,
+  "skip": true,
+  "skip_tol_m": 0.0035,
+  "second_pass": true,
+  "uap_passes": 2
+ },
+ "wrist_last_deg": 30.0,
+ "wrist_last_dpf": 10.0,
+ "arms": {
+  "on": 1,
+  "own_w": 12.0,
+  "own_free_m": -0.012,
+  "partner_w": 20.0,
+  "partner_free_m": -0.01,
+  "turn_dpf": 14.0,
+  "wrist_free_deg": 8.0,
+  "shoulder_w": 0.12,
+  "shoulder_flat": 0.08,
+  "margin_deg": 1.5,
+  "cap_deg": 6.0,
+  "late": true
+ },
+ "start_held": true,
+ "lean_last": true,
+ "lean_ease": true,
+ "lean_hold_sides": [
+  "Left"
+ ],
+ "lean_shoulder": true,
+ "lean_elbow_k": 0.5,
+ "lean_clav_deg": 25.0,
+ "free_spin": {
+  "_doc": "part F",
+  "tucks": [
+   [
+    "lead0",
+    "follow0",
+    30
+   ],
+   [
+    "lead0",
+    "follow1",
+    60
+   ],
+   [
+    "lead1",
+    "follow2",
+    86
+   ],
+   [
+    "lead5",
+    "follow6",
+    138
+   ],
+   [
+    "lead2",
+    "follow4",
+    156
+   ],
+   [
+    "lead0",
+    "follow2",
+    177
+   ],
+   [
+    "lead3",
+    "follow5",
+    185
+   ],
+   [
+    "lead4",
+    "follow6",
+    186
+   ],
+   [
+    "lead4",
+    "follow6",
+    210
+   ],
+   [
+    "lead_E01a",
+    "follow_E01a",
+    16
+   ],
+   [
+    "lead_C0",
+    "follow_C0",
+    17
+   ],
+   [
+    "lead_E01b",
+    "follow_E01b",
+    17
+   ],
+   [
+    "lead_W09a",
+    "follow_W09a",
+    18
+   ],
+   [
+    "lead_E02b",
+    "follow_E02b",
+    19
+   ],
+   [
+    "lead_W06a",
+    "follow_W06a",
+    25
+   ],
+   [
+    "lead_W13b",
+    "follow_W13b",
+    26
+   ],
+   [
+    "lead_E07a",
+    "follow_E07a",
+    27
+   ],
+   [
+    "lead_W07b",
+    "follow_W07b",
+    27
+   ],
+   [
+    "lead_W04a",
+    "follow_W04a",
+    31
+   ],
+   [
+    "lead_E08b",
+    "follow_E08b",
+    32
+   ],
+   [
+    "lead_W10a",
+    "follow_W10a",
+    32
+   ],
+   [
+    "lead_E10a",
+    "follow_E10a",
+    37
+   ],
+   [
+    "lead_W04b",
+    "follow_W04b",
+    37
+   ],
+   [
+    "lead_E11a",
+    "follow_E11a",
+    38
+   ],
+   [
+    "lead_W00a",
+    "follow_W00a",
+    39
+   ],
+   [
+    "lead_W12a",
+    "follow_W12a",
+    39
+   ],
+   [
+    "lead_E06b",
+    "follow_E06b",
+    40
+   ],
+   [
+    "lead_W11a",
+    "follow_W11a",
+    40
+   ],
+   [
+    "lead_E12a",
+    "follow_E12a",
+    44
+   ],
+   [
+    "lead_W09b",
+    "follow_W09b",
+    44
+   ],
+   [
+    "lead_E03b",
+    "follow_E03b",
+    59
+   ],
+   [
+    "lead_E05b",
+    "follow_E05b",
+    60
+   ],
+   [
+    "lead_W03b",
+    "follow_W03b",
+    74
+   ],
+   [
+    "lead_E08a",
+    "follow_E08a",
+    78
+   ],
+   [
+    "lead_E03a",
+    "follow_E03a",
+    79
+   ],
+   [
+    "lead_W06b",
+    "follow_W06b",
+    80
+   ],
+   [
+    "lead_W03a",
+    "follow_W03a",
+    83
+   ],
+   [
+    "lead_W11b",
+    "follow_W11b",
+    86
+   ],
+   [
+    "lead_E12b",
+    "follow_E12b",
+    92
+   ],
+   [
+    "lead_W02b",
+    "follow_W02b",
+    96
+   ]
+  ],
+  "style": [
+   [
+    "lead4",
+    "follow4",
+    46,
+    {
+     "follow": "heart"
+    }
+   ],
+   [
+    "lead0",
+    "follow1",
+    60,
+    {
+     "lead": "sweep6",
+     "follow": "heart6"
+    }
+   ],
+   [
+    "lead2",
+    "follow4",
+    156,
+    {
+     "lead": "sweep6"
+    }
+   ],
+   [
+    "lead3",
+    "follow5",
+    185,
+    {
+     "lead": "sweep6"
+    }
+   ],
+   [
+    "lead0",
+    "follow2",
+    177,
+    {
+     "lead": "sweep6"
+    }
+   ]
+  ],
+  "styles": {
+   "heart": {
+    "p": [
+     -0.13,
+     0.15,
+     -0.13
+    ],
+    "y": [
+     -0.75,
+     -0.1,
+     0.65
+    ],
+    "n": [
+     0.1,
+     -1.0,
+     -0.1
+    ],
+    "elbow": [
+     0.07,
+     0.02,
+     -0.42
+    ],
+    "from": -0.3
+   },
+   "sweep": {
+    "p": [
+     0.34,
+     0.12,
+     -0.3
+    ],
+    "y": [
+     0.6,
+     0.4,
+     -0.5
+    ],
+    "n": [
+     -0.2,
+     -0.2,
+     -1.0
+    ],
+    "elbow": [
+     0.2,
+     -0.1,
+     -0.4
+    ],
+    "from": -0.3
+   },
+   "sweep6": {
+    "p": [
+     0.34,
+     0.12,
+     -0.3
+    ],
+    "y": [
+     0.6,
+     0.4,
+     -0.5
+    ],
+    "n": [
+     -0.2,
+     -0.2,
+     -1.0
+    ],
+    "elbow": [
+     0.2,
+     -0.1,
+     -0.4
+    ],
+    "from": -1.5
+   },
+   "heart6": {
+    "p": [
+     -0.13,
+     0.15,
+     -0.13
+    ],
+    "y": [
+     -0.75,
+     -0.1,
+     0.65
+    ],
+    "n": [
+     0.1,
+     -1.0,
+     -0.1
+    ],
+    "elbow": [
+     0.07,
+     0.02,
+     -0.42
+    ],
+    "from": -1.0
+   }
+  },
+  "invite": {
+   "off_her": 0.38,
+   "near": 0.28,
+   "far": 0.5,
+   "left": 0.2,
+   "up": 0.15
+  },
+  "compact": {
+   "side": 0.1,
+   "ahead": 0.21,
+   "up": 0.13
+  },
+  "raise": 0.24,
+  "r_full": 0.45,
+  "crowd_style": {
+   "prefix": "lead_",
+   "level": 0.7,
+   "share": 0.5,
+   "lead": "sweep6",
+   "follow": "heart6"
+  },
+  "r_full_tuck": 0.21,
+  "tuck_drop": [
+   4.0,
+   5.6,
+   0.16,
+   0.2
+  ],
+  "tuck_release": [
+   3.75,
+   5.0
+  ],
+  "palms": {
+   "in": [
+    1.6,
+    2.7
+   ],
+   "out": [
+    4.4,
+    5.2
+   ],
+   "tilt_deg": 10.0,
+   "gap_m": 0.0,
+   "up_m": 0.0,
+   "wrist": {
+    "flex": 40.0,
+    "ext": 65.0,
+    "uln": 25.0,
+    "rad": 20.0
+   }
+  }
+ },
+ "lean_clav_step_deg": 2.0,
+ "hold_table": {
+  "on": true,
+  "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table7.json",
+  "mi_form": [
+   0.4,
+   0.95
+  ],
+  "mi_rate": 4.0,
+  "s_rate": 3.0,
+  "yaw_deg": 42.0,
+  "pitch_deg": 21.0,
+  "step_deg": 3.0,
+  "turn_dps": 90.0,
+  "swivel_dps": 120.0,
+  "finger_dps": 300.0,
+  "her_rate_mps": 0.35,
+  "uap_off": 0.35,
+  "whip_off": 0.5,
+  "near_m": [
+   0.09,
+   0.19
+  ],
+  "near_rate": 2.5,
+  "twist": 1.0,
+  "per_couple": true,
+  "form": {
+   "his_full": 0.4,
+   "her_from": 0.15,
+   "her_full": 0.75,
+   "settle_from": 0.6,
+   "lift_m": 0.06,
+   "out": 0.5,
+   "open": 0.3,
+   "arrive_m": [
+    0.005,
+    0.02
+   ],
+   "settle_rate": 6.0,
+   "lift_mix": [
+    0.2,
+    0.7,
+    0.1
+   ],
+   "her_rate": 3.0,
+   "settle_split": 0.5,
+   "release_lead_s": 0.3,
+   "unsettle_rate": 3.0,
+   "release_split": 0.9,
+   "clear": {
+    "m": 0.05,
+    "rate": 5.0,
+    "mix": [
+     1.0,
+     0.0,
+     0.3
+    ],
+    "keep_m": 0.026,
+    "out_rate": 5.0,
+    "keep_env": "out",
+    "out_below": 0.6,
+    "keep_from_first": true,
+    "keep_lag": true,
+    "keep_until_arrived": [
+     0.005,
+     0.015
+    ],
+    "keep_heel": {
+     "extra_m": 0.012,
+     "below_w": 0.5
+    },
+    "keep_lagl_pairs": {
+     "lead4/follow6/main": [
+      190.5,
+      192.6
+     ]
+    },
+    "keep_palms_pairs": [
+     "lead4/follow6/main"
+    ]
+   },
+   "arrive_lateral": true,
+   "arrive_over": [
+    0.85,
+    0.98
+   ]
+  },
+  "wrist_hard": 2.0,
+  "refine": 0.3,
+  "near_hold": true,
+  "finger_dps_her": 150.0,
+  "her_turn_dps": 240.0,
+  "angle": {
+   "deg": 20.0,
+   "slope_fb": true,
+   "gain_m_per_deg": 0.004,
+   "drop_mps": 0.15,
+   "drop_max_m": 0.15,
+   "pitch_sd": 10.0,
+   "his_only": false,
+   "prev_forearm": true,
+   "pitch_free": true,
+   "wrist_guard": 0.01,
+   "relative": true
+  },
+  "wrist_move_sd": 0.05,
+  "wrist_move_alpha": 0.25,
+  "wrist_move_mps": 0.3,
+  "switch_on": true,
+  "switch_ramp_b": 0.5,
+  "use_override": {
+   "lead6/follow1/other": "I"
+  },
+  "mark_counts": {
+   "TUCK": [
+    1.5,
+    3.0
+   ],
+   "UAP": [
+    0.5,
+    3.5
+   ],
+   "LSP": [
+    2.75,
+    4.5
+   ],
+   "XLSP": [
+    2.75,
+    4.5
+   ],
+   "SPIN": [
+    6.0,
+    7.5
+   ]
+  },
+  "up_extra_deg": 10.0,
+  "_doc_s3d": "Stage 3d (S3L): letting go is the forming reversed: her fingers open, then her hand lifts off his, both by the link's weight release_lead_s (0.3 s) ahead and no faster than unsettle_rate (3/s); w_her and w_his by the weight now, as before. The underarm passes' marks from count 0.5 (proposal 299).",
+  "form_I_before_mark_b": 1.5,
+  "tuck_palms": {
+   "gap_m": 0.055,
+   "along_m": 0.0,
+   "open_deg": 0.0,
+   "turn_deg": 0.0,
+   "lift_mix": [
+    1.0,
+    0.0,
+    0.2
+   ],
+   "until": 7.5,
+   "his_lead": 1.0,
+   "fingers": "forearm",
+   "follow": 1.0,
+   "handoff_lift_m": 0.04,
+   "part": [
+    6.9,
+    7.3
+   ],
+   "in": [
+    1.4,
+    2.8
+   ],
+   "her_rate_mul": 3.0,
+   "side_m": 0.025,
+   "handoff_dorsal": true,
+   "adj": [
+    0,
+    0,
+    0,
+    0,
+    22,
+    0
+   ],
+   "handoff_land": 0.12,
+   "from": 0.5,
+   "reform": null,
+   "arm_solve": {
+    "counts": [
+     1.4,
+     7.3
+    ],
+    "twist": [
+     90.0,
+     360.0
+    ],
+    "swivel_dps": 240.0,
+    "avoid": true,
+    "swivel_max_deg": 120.0,
+    "acc_dps2": 4000.0,
+    "avoid_weight": 200.0,
+    "acc_return_dps2": 100000.0,
+    "head_tilt_deg": 12.0,
+    "head_tilt_counts": [
+     3.5,
+     4.2,
+     5.0,
+     5.6
+    ],
+    "elbow_path": {
+     "lead2/follow3@60": [
+      {
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "follow_forearm": true,
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths21b_D29.json",
+       "key_path": [
+        "D29",
+        "lead2__follow3@60",
+        "turn"
+       ],
+       "ramp_in": 6,
+       "frames": [
+        1225,
+        1320
+       ]
+      }
+     ],
+     "lead2/follow3@84": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths21b_QH7yD5.json",
+       "key_path": [
+        "D",
+        "lead2__follow3@84",
+        "handoff"
+       ],
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "follow_forearm": true,
+       "frames": [
+        1684,
+        1711
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths21b_QH7yD5.json",
+       "key_path": [
+        "D",
+        "lead2__follow3@84",
+        "turn"
+       ],
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "follow_forearm": true,
+       "frames": [
+        1712,
+        1792
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths21b_QH7yD5.json",
+       "key_path": [
+        "D",
+        "lead2__follow3@84",
+        "exit"
+       ],
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "follow_forearm": true,
+       "frames": [
+        1793,
+        1834
+       ]
+      }
+     ],
+     "lead0/follow0@48": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead0/follow0@48",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        967,
+        993
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7b.json",
+       "key": "lead0__follow0@48",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.5,
+       "frames": [
+        994,
+        1055
+       ]
+      }
+     ],
+     "lead0/follow2@171": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead0/follow2@171",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        3428,
+        3455
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead0__follow2@171",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.47,
+       "frames": [
+        3456,
+        3546
+       ]
+      }
+     ],
+     "lead4/follow5@93": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead4/follow5@93",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        1864,
+        1891
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead4__follow5@93",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.47,
+       "frames": [
+        1892,
+        1974
+       ]
+      }
+     ],
+     "lead4/follow5@137": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead4/follow5@137",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        2746,
+        2774
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead4__follow5@137",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        2775,
+        2864
+       ]
+      }
+     ],
+     "lead0/follow1@92": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead0/follow1@92",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        1843,
+        1870
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead0__follow1@92",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        1871,
+        1961
+       ]
+      }
+     ],
+     "lead0/follow1@126": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead0/follow1@126",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        2525,
+        2552
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead0__follow1@126",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        2553,
+        2643
+       ]
+      }
+     ],
+     "lead6/follow6@28": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead6/follow6@28",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        570,
+        595
+       ]
+      }
+     ],
+     "lead5/follow6@74": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead5/follow6@74",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        1484,
+        1510
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead5__follow6@74",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        1511,
+        1601
+       ]
+      }
+     ],
+     "lead6/follow6@22": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead6/follow6@22",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        449,
+        476
+       ]
+      }
+     ],
+     "lead6/follow6@48": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead6/follow6@48",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        967,
+        994
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead6__follow6@48",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        995,
+        1058
+       ]
+      }
+     ],
+     "lead5/follow0@179": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths16_QF.json",
+       "key": "lead5/follow0@179",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        3589,
+        3615
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead5__follow0@179",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.4,
+       "frames": [
+        3616,
+        3706
+       ]
+      }
+     ],
+     "lead3/follow5@179": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead3__follow5@179",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        3616,
+        3698
+       ]
+      }
+     ],
+     "lead3/follow5@209": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead3__follow5@209",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.42,
+       "frames": [
+        4220,
+        4311
+       ]
+      }
+     ],
+     "lead5/follow0@173": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w.json",
+       "key": "lead5/follow0@173",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        3468,
+        3495
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead5__follow0@173",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        3496,
+        3585
+       ]
+      }
+     ],
+     "lead5/follow0@185": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead5__follow0@185",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.42,
+       "frames": [
+        3736,
+        3827
+       ]
+      }
+     ],
+     "lead4/follow6@192": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7.json",
+       "key": "lead4__follow6@192",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.45,
+       "frames": [
+        3878,
+        3968
+       ]
+      }
+     ],
+     "lead3/follow3@48": [
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_elbow_paths21w_b.json",
+       "key": "lead3/follow3@48",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "frames": [
+        967,
+        994
+       ]
+      },
+      {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/elbow_paths20_QH7b2.json",
+       "key": "lead3__follow3@48",
+       "field": "elbow_in_his_hand",
+       "dps": 1500.0,
+       "acc_dps2": 100000.0,
+       "ramp_in": 6,
+       "by_turn": true,
+       "by_turn_from_count": 3.5,
+       "frames": [
+        995,
+        1058
+       ]
+      }
+     ]
+    },
+    "end_ease_frames": 8,
+    "elbow_path_handover_frames": 6,
+    "elbow_out": {
+     "counts": [
+      3.5,
+      6.0
+     ],
+     "ramp": 0.25,
+     "weight": 0.7,
+     "up_deg": 20.0
+    },
+    "roll_soft": {
+     "counts": [
+      3.5,
+      6.0
+     ],
+     "weight": 1.0,
+     "near": 0.2,
+     "dps": 900.0,
+     "range": 120.0
+    },
+    "elbow_path_lead": {
+     "lead2/follow3@60": [
+      {
+       "field": "elbow_in_spine2_m",
+       "frame_of": "Spine2",
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/hiselbow_D29.json",
+       "key_path": [
+        "rows"
+       ],
+       "frames": [
+        1225,
+        1320
+       ],
+       "ramp_in": 6,
+       "dps": 1500.0,
+       "acc_dps2": 100000.0
+      }
+     ]
+    }
+   },
+   "entry": "forearm",
+   "entry_file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table8.json",
+   "entry_in": [
+    2.6,
+    3.1
+   ],
+   "entry_max_deg": 420.0,
+   "entry_lift_m": 0.007,
+   "part_lift_m": 0.015,
+   "handoff_chains": {
+    "lead2/follow3": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m11/handoff_z2/lead2__follow3__main__I__palms.json",
+    "lead4/follow5": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m12/handoff_s/lead4__follow5__main__I__palms.json",
+    "lead2/follow3@60": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_h24d_l2f3_b60.json",
+    "lead2/follow3@84": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/handoff_h23b_l2f3_b84.json",
+    "lead0/follow0@48": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m15/handoff_w/lead0__follow0__main__I__palms.json",
+    "lead3/follow3@48": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m15/handoff_x/lead3__follow3__main__I__palms.json",
+    "lead0/follow2@171": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m15/handoff_w/lead0__follow2__main__I__palms.json",
+    "lead4/follow5@93": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m15/handoff_x/lead4__follow5__main__I__palms.json",
+    "lead4/follow5@137": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m15/handoff_x/lead4__follow5__main__I__palms.json",
+    "lead0/follow1@92": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m15/handoff_x/lead0__follow1__main__I__palms.json",
+    "lead0/follow1@126": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_d/lead0__follow1__b126__main__I__palms.json",
+    "lead6/follow6@28": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_a/lead6__follow6__b28__main__I__palms.json",
+    "lead5/follow6@74": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_d/lead5__follow6__main__I__palms.json",
+    "lead5/follow0@173": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_a/lead5__follow0__main__I__palms.json",
+    "lead5/follow0@179": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_a/lead5__follow0__main__I__palms.json",
+    "lead6/follow6@22": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_a/lead6__follow6__main__I__palms.json",
+    "lead6/follow6@48": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m16/handoff_a/lead6__follow6__main__I__palms.json"
+   },
+   "handoff_carry_u": 0.45,
+   "swivel_chains": {
+    "lead2/follow3@60": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/palm_mgd1_l2f3.json",
+    "lead2/follow3@84": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/palm_mgd1_l2f3.json",
+    "lead6/follow6@48": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk4_lead6_follow6.json",
+    "lead0/follow1@92": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk_lead0_follow1.json",
+    "lead0/follow1@126": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk_lead0_follow1.json",
+    "lead5/follow6@74": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead5_follow6.json",
+    "lead0/follow2@171": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead0_follow2.json",
+    "lead3/follow5@179": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead3_follow5.json",
+    "lead3/follow5@209": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead3_follow5.json",
+    "lead4/follow5@93": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead4_follow5.json",
+    "lead4/follow5@137": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead4_follow5.json",
+    "lead5/follow0@173": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead5_follow0.json",
+    "lead5/follow0@179": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead5_follow0.json",
+    "lead5/follow0@185": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk5_lead5_follow0.json",
+    "lead4/follow6@192": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk6_lead4_follow6.json",
+    "lead0/follow0@48": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk21_lead0_follow0.json",
+    "lead3/follow3@48": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mk21b_lead3_follow3.json"
+   },
+   "swivel_key_field": "turn_deg",
+   "reform_I": [],
+   "reform_form": {
+    "her_from": 0.0,
+    "her_full": 0.45,
+    "her_rate": 6.0,
+    "clear": {
+     "rate": 10.0,
+     "rate_mps": 0.8
+    },
+    "arrive_over": [
+     0.4,
+     0.7
+    ],
+    "arrive_m": [
+     0.01,
+     0.03
+    ],
+    "settle_from": 0.35,
+    "settle_rate": 6.0
+   },
+   "handoff_look_u": 0.1,
+   "handoff_rate_mul": 3.0,
+   "reform_by_couple": {},
+   "chain_beats": {
+    "lead2/follow3": [
+     60.0
+    ],
+    "lead4/follow5": [
+     93.0,
+     137.0
+    ]
+   },
+   "entry_files": {
+    "lead4/follow5": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead4/follow6": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead6/follow6": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead0/follow0": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead0/follow1": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead0/follow2": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead3/follow5": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json",
+    "lead5/follow0": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/rig_table12.json"
+   },
+   "part_turn": {
+    "deg": [
+     225.0,
+     260.0
+    ],
+    "late": [
+     5.7,
+     6.1
+    ],
+    "keys": [
+     "lead0/follow0@48"
+    ],
+    "min_counts": 0.4,
+    "arm": true,
+    "r_cap": 0.995,
+    "smooth": false,
+    "reform_floor": 0.006,
+    "lift_first": 0.4,
+    "lift_m": 0.03
+   },
+   "turn_step_cap_deg": 60.0,
+   "chain_fingers_exact": [
+    "lead2/follow3@60:handoff",
+    "lead2/follow3@84:handoff",
+    "lead0/follow0@48:handoff",
+    "lead3/follow3@48:handoff",
+    "lead0/follow2@171:handoff",
+    "lead4/follow5@93:handoff",
+    "lead4/follow5@137:handoff",
+    "lead0/follow1@92:handoff",
+    "lead0/follow1@126:handoff",
+    "lead6/follow6@28:handoff",
+    "lead5/follow6@74:handoff",
+    "lead5/follow0@173:handoff",
+    "lead5/follow0@179:handoff",
+    "lead6/follow6@22:handoff",
+    "lead6/follow6@48:handoff",
+    "lead2/follow3@60:swivel",
+    "lead2/follow3@84:swivel",
+    "lead6/follow6@48:swivel",
+    "lead0/follow1@92:swivel",
+    "lead0/follow1@126:swivel",
+    "lead5/follow6@74:swivel",
+    "lead0/follow2@171:swivel",
+    "lead3/follow5@179:swivel",
+    "lead3/follow5@209:swivel",
+    "lead4/follow5@93:swivel",
+    "lead4/follow5@137:swivel",
+    "lead5/follow0@173:swivel",
+    "lead5/follow0@179:swivel",
+    "lead5/follow0@185:swivel",
+    "lead4/follow6@192:swivel",
+    "lead0/follow0@48:swivel",
+    "lead3/follow3@48:swivel"
+   ],
+   "return_hold": {
+    "floor": 0.006,
+    "max_counts": 0.5,
+    "eps_deg": 2.0
+   },
+   "part_keep": {
+    "m": 0.025,
+    "heel_extra_m": 0.01,
+    "rate_mps": 1.0,
+    "until_set": 0.99,
+    "until_tw": 0.3,
+    "heel_points": true
+   },
+   "release_neutral": {
+    "until_w_her": 0.99,
+    "weight": 1.0,
+    "on_played": true,
+    "from": 0.0,
+    "full_at": 0.4,
+    "pivot": "palm",
+    "dps": 360.0
+   },
+   "entry_axis": "fingers",
+   "entry_axis_sign": -1.0,
+   "handback_standin": true,
+   "turn_key": "turn_body_deg",
+   "turn_body_from_min": true,
+   "push_hold": {
+    "counts": [
+     3.5,
+     4.5
+    ],
+    "ease": 0.2,
+    "ease_out": [
+     4.5,
+     5.0
+    ]
+   },
+   "rise_chains": {
+    "lead2/follow3@84": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/rise_hold_gd1h_l2f3.json",
+     "counts": [
+      2.82,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead6/follow6@48": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead6_follow6_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead0/follow1@92": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead0_follow1_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead0/follow1@126": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead0_follow1_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead5/follow6@74": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead5_follow6_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead0/follow2@171": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead0_follow2_rise.json",
+     "counts": [
+      3.0,
+      3.47
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead3/follow5@179": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead3_follow5_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead3/follow5@209": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead3_follow5_rise.json",
+     "counts": [
+      3.0,
+      3.42
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead4/follow5@93": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead4_follow5_rise.json",
+     "counts": [
+      3.0,
+      3.47
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead4/follow5@137": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead4_follow5_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead5/follow0@173": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead5_follow0_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead5/follow0@179": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead5_follow0_rise.json",
+     "counts": [
+      3.0,
+      3.4
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead5/follow0@185": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead5_follow0_rise.json",
+     "counts": [
+      3.0,
+      3.42
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead4/follow6@192": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkb_lead4_follow6_rise.json",
+     "counts": [
+      3.0,
+      3.45
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead0/follow0@48": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkr_lead0_follow0_rise.json",
+     "counts": [
+      3.0,
+      3.5
+     ],
+     "key": "u",
+     "by_count_only": true
+    },
+    "lead3/follow3@48": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/swivel_mkr_lead3_follow3_rise.json",
+     "counts": [
+      3.0,
+      3.5
+     ],
+     "key": "u",
+     "by_count_only": true
+    }
+   },
+   "swivel_rate_mul": 20.0,
+   "follow_her": {
+    "from": 6.0,
+    "ease": 0.3,
+    "reach_m": 0.65
+   },
+   "by_key": {
+    "lead0/follow0@48": {
+     "part": [
+      5.5,
+      5.9
+     ],
+     "part_turn": {
+      "deg": [
+       395.0,
+       403.0
+      ],
+      "late": [
+       6.0,
+       6.4
+      ],
+      "min_counts": 1.2
+     },
+     "release_neutral": {
+      "chain": {
+       "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/release21_l0f0_48.json",
+       "key": "lead0__follow0@48"
+      }
+     },
+     "arm_solve": {
+      "end_at_release": true
+     }
+    },
+    "lead6/follow6@48": {
+     "follow_her": {
+      "reach_m": 0.57
+     }
+    },
+    "lead3/follow3@48": {
+     "follow_her": {
+      "reach_m": 0.55,
+      "raise_m": 0.05,
+      "out": [
+       6.9,
+       7.3
+      ],
+      "lead_lean": {
+       "arm_frac": 0.95,
+       "max_deg": 7.0,
+       "dps": 60.0
+      }
+     }
+    },
+    "lead2/follow3@60": {
+     "part": null,
+     "arm_solve": {
+      "counts": [
+       1.4,
+       8.951
+      ]
+     },
+     "follow_her": {
+      "to": 7.5
+     },
+     "exit_turn": {
+      "counts": [
+       7.85,
+       8.55
+      ]
+     },
+     "exit_hold": {
+      "counts": [
+       6.9,
+       7.85
+      ],
+      "ease": 0.1,
+      "ease_out": 0.7
+     }
+    },
+    "lead2/follow3@84": {
+     "part": null,
+     "arm_solve": {
+      "counts": [
+       1.4,
+       9.008
+      ]
+     },
+     "follow_her": {
+      "to": 7.5
+     },
+     "exit_turn": {
+      "counts": [
+       7.85,
+       8.55
+      ]
+     },
+     "exit_hold": {
+      "counts": [
+       6.9,
+       7.85
+      ],
+      "ease": 0.1,
+      "ease_out": 0.7
+     }
+    }
+   },
+   "hold_through": true,
+   "exit_turn": {
+    "counts": [
+     6.9,
+     7.95
+    ],
+    "cap_dps": 300.0,
+    "after_s": 0.5,
+    "table_keys": [
+     "lead2/follow3@60",
+     "lead2/follow3@84",
+     "lead6/follow6@22",
+     "lead5/follow6@74",
+     "lead0/follow1@92",
+     "lead4/follow5@93",
+     "lead4/follow5@137",
+     "lead5/follow0@173",
+     "lead5/follow0@179",
+     "lead4/follow6@192",
+     "lead3/follow5@209"
+    ]
+   },
+   "next_settle_by_key": {
+    "lead2/follow3@60": [
+     8.05,
+     8.5
+    ],
+    "lead2/follow3@84": [
+     8.2,
+     8.65
+    ]
+   },
+   "turn_body_seed": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/turn_body_seed_QG0.json",
+   "exit_chains": {
+    "lead2/follow3@60": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/exit_mexit_e60b_l2f3.json",
+     "key": "turn_deg",
+     "from": 7.45,
+     "per_count": 100.0,
+     "hand_to_table": 0.25
+    },
+    "lead2/follow3@84": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/exit_mexit_d84_l2f3.json",
+     "key": "turn_deg",
+     "from": 6.9,
+     "per_count": 100.0,
+     "hand_to_table": 0.25
+    }
+   },
+   "until_by_key": {
+    "lead2/follow3@60": 8.951,
+    "lead2/follow3@84": 9.008
+   },
+   "his_offset_by_key": {
+    "lead2/follow3@60": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/lift21_his_hand_5459.json",
+     "key": "lead2__follow3@60",
+     "list": "frames",
+     "count_field": "count",
+     "offset_field": "offset_world_m",
+     "space": "world",
+     "zero_after_last": true
+    },
+    "lead2/follow3@84": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/lift21_his_hand_5459.json",
+     "key": "lead2__follow3@84",
+     "list": "frames",
+     "count_field": "count",
+     "offset_field": "offset_world_m",
+     "space": "world",
+     "zero_after_last": true
+    }
+   },
+   "holdon_chains": {
+    "lead2/follow3@60": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/palm_D29_l2f3.json",
+     "key": "count",
+     "value": "frame",
+     "frame0": 1177.0,
+     "frames_per_count": 20.0,
+     "counts": [
+      2.4,
+      7.45
+     ],
+     "over_handoff": true,
+     "from_key": 2.4
+    },
+    "lead2/follow3@84": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/holdon_mgdh_l2f3.json",
+     "key": "u",
+     "counts": [
+      5.75,
+      6.9
+     ]
+    }
+   },
+   "his_rot_by_key": {
+    "lead2/follow3@60": {
+     "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/cfg/hishand_D29.json",
+     "list": "rows",
+     "count_field": "frame",
+     "rot_field": "hand_in_spine2_3x3",
+     "pos_field": "hand_head_in_spine2_m",
+     "by_frame": true,
+     "exact": true,
+     "ease_in": 0.0,
+     "ease_out": 0.0
+    }
+   }
+  },
+  "_doc_s3f": "Stage 3f (S3G, item G): S3L plus S3.2's forming in I (proposal 302), the release's lift with the opening (release_split 0.9), and tuck_palms: through an upright tuck the table holds her hand palm to palm on his upright hand (the dance's own), from the low hold over counts 1.4 to 2.8 (her hand lifted 4 cm off along the back of her own hand on the way over, landing in the last 12%), her fingers along her forearm's line in the palms' plane, 5.5 cm bone line to bone line along his palm's normal, 1.5 cm off his thumb's side, rolled 22 degrees about his fingers' line (palmfit2's roll); her hand's offset three times as fast in the hand-off; the hands part at counts 5.2 to 5.6; the tuck's elbow pole only in upright tucks (pole_own_only). The tuck_palms mode from count 0.5 (S3GF started it at count 1, after the tuck's own reduction had begun: a dip in verse1's hold at 970). S3GH: the same settings, solved after the near gate was held open through a tuck's palms (verse1's hold, at weight 0.97, dipped to 0.81 at 970 by the near gate as her own hand left for the tuck). S3GI: the same settings again, the near gate held open through a tuck's palms also where the hold had fallen just under 0.98 (verse1, 0.97) and so no longer counted as formed.",
+  "_doc_s3g": "Stage 3g (S3GP): S3GI plus: forming, her hand comes off his first (form.clear: 5 cm along the back of her hand and up, at 5 a second), his hand turns to the hold only as she clears, she comes over only then, and from the hold's first weight her finger bones are kept 2.6 cm off his (bone line to bone line) until the settle (keep_m, keep_from_first), the keep-off not counted as her lag for the settle's arrival (keep_lag: in S3GO the keep-off held her 1.7 cm off, so she never arrived, so the hold never settled, so the keep-off never faded); a hold easing out before it settles un-clears at 5 a second once its weight falls below 0.6, the keep-off with it (out_rate, out_below, keep_env 'out'); easing out resets the forming state; after a tuck's palms part, the low hold forms again by the table from count 5.62 (tuck_palms.reform); her hand's turn limit off while it is fully held (her_turn_formed_free).",
+  "her_turn_formed_free": true,
+  "chains": {
+   "_her_rate_mul": 3.0,
+   "lead2/follow3/main": {
+    "zone_from": "A",
+    "s0": 0.2,
+    "s_in": 0.95,
+    "s_out": 0.985,
+    "zone_frames": 5.0,
+    "pre_frames": 6.0,
+    "settled": 0.99,
+    "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m8/chains_final/lead2__follow3__main__M__down.json"
+   },
+   "lead2/follow3/other": {
+    "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m8/chains_final/lead2__follow3__other__M__down.json",
+    "zone_from": "A",
+    "s0": 0.2,
+    "s_in": 0.95,
+    "s_out": 0.985,
+    "zone_frames": 5.0,
+    "pre_frames": 6.0,
+    "settled": 0.99
+   },
+   "_whole": true,
+   "_finger_mul": 3.0
+  },
+  "_doc_s3h": "Stage 3h (H3P): S3GP on rig_table7 (its level holds are rig_table3's to the digit), plus S4.2's angle by the down chains: both pairs of lead2/follow3 by the hold agent's round 8 chains (m8/chains, the main one re-measured at plain midpoints; B kept in both); the keys before the slide by the closeness (s 0.2 to 0.95), the slide (from stage A) at the closest in 5 frames, back as they part (closeness under 0.985 and opening), her hand's rate three times in the slide. H3E: her hand's rate and both hands' finger rates three times through the whole chain, not only the slide. H3J: S3GP's forming (her_rate 3, no faster offset) but the settle starts only once she has come over (w_her 0.85 to 0.98: arrive_over) and is over his hand (her lag across: arrive_lateral), at 6 a second; the tuck's pivots as H3G; rates kept up 0.3 s after a chain. The keep-off stays full while she is 1.5 cm or more behind her place across (keep_until_arrived, fading by 0.5 cm). H3L: H3J without the pivot chains (on the rig they sandwiched her palm between his fingers through the middle of S3.2's and chorus1's pivots). H3P: H3L with the chains' new paths (the hold agent moved m8/chains to m8/chains_final at 19:27).",
+  "own_apart": {
+   "m": 0.017,
+   "heel_extra_m": 0.01,
+   "rate_mps": 0.3,
+   "rate_both": true,
+   "swivel": false,
+   "all_sides": true,
+   "near_m": 0.3,
+   "table_below": 0.5,
+   "table_pairs": true,
+   "fade": true,
+   "pairs": {
+    "lead2:Right/follow3:Left": {
+     "beats": [
+      [
+       62.7,
+       64.0
+      ],
+      [
+       86.9,
+       88.1
+      ]
+     ],
+     "m": 0.07,
+     "rate_mps": 1.0,
+     "acc_mps2": 15.0
+    },
+    "lead4:Right/follow5:Left": {
+     "m": 0.07,
+     "rate_mps": 1.0,
+     "acc_mps2": 15.0,
+     "beats": [
+      [
+       92.6,
+       93.2
+      ],
+      {
+       "range": [
+        95.9,
+        96.9
+       ],
+       "keep_dir": true,
+       "m": 0.1,
+       "rate_mps": 1.5
+      },
+      [
+       140.2,
+       140.8
+      ]
+     ]
+    },
+    "lead4:Right/follow6:Left": {
+     "m": 0.07,
+     "rate_mps": 1.0,
+     "acc_mps2": 15.0,
+     "beats": [
+      [
+       191.6,
+       192.2
+      ],
+      [
+       195.1,
+       195.7
+      ]
+     ],
+     "table_below": 1.0
+    },
+    "lead6:Right/follow6:Left": {
+     "m": 0.07,
+     "rate_mps": 1.0,
+     "acc_mps2": 15.0,
+     "beats": [
+      [
+       24.9,
+       26.1
+      ],
+      [
+       30.85,
+       32.05
+      ],
+      [
+       50.85,
+       52.05
+      ]
+     ]
+    }
+   }
+  },
+  "right_to_right": [
+   "lead6/follow1"
+  ],
+  "_doc_s3i": "Stage 3i (H4I): H3P plus: the keep-off sees his palm's heel and wrist (keep_heel: the Hand bone from his wrist joint to each finger's base and his thumb's base bone, 1.2 cm more than his fingers, while the table holds under 0.5: in a held hold it pushed S3.2's palm onto his middle finger, 2.2 to 2.9 mm at 1310 to 1316); the dance's own contacts where the table holds under 0.5 kept apart (own_apart: every side pairing of a couple holding hands, and of every couple the table has held at all in the span, linked this frame or not (own_apart.table_pairs), within 30 cm; her palm's point, knuckles and finger joints 1.7 cm from his finger bones and 2.7 cm from his heel, bone line to point, so only where the skins meet; the push eased in and out at 0.3 m/s; the arm to the dance's own elbow; his free hand moved where hers is held by his other); the right-to-right pair kind ready (right_to_right) but with no link in the dance to play it. H3Y: through an upright tuck, from count 1.4 (the hand-off into the palms) to 5.6 (the parting's end), her arm is solved to her hand (tuck_palms.arm_solve): her elbow swung (the swivel scan, up to 75 degrees either way of the dance's own, at up to 240 a second) and her forearm turned about its own line (pronation, supination) within 90 degrees of the dance's own at up to 360 a second, both chosen to keep her wrist inside the palms' limits (flexion 40, extension 65, ulnar 25, radial 20); after 5.6 the turn eases back to the dance's own. H3Z: through the palms the rig plays the table's own per-couple tuck_palms entry (rig_table8, the same as rig_table7's for these three couples: palm to palm, 4.0 to 5.0 cm2, at most 1.65 mm) in place of 3f's construction (tuck_palms.entry), both hands' fingers the entry's, the hand-off as before (counts 1.4 to 2.8, into 3f's palms), then from 3f's palms over to the entry between counts 2.6 and 3.1 (tuck_palms.entry_in); through the pivot (counts 3.5 to 4.9) the entry turned whole about the hold agent's own pivot axis (its chain_pivot's 45 degree key) through her palm's centre by the dance's pivot counts, 180 degrees by 4.9 (by her forearm's own turn instead, H4A, her wrist went further past): a stand-in, the hold agent's pivot poses are not played; the arm solve as H3Y. H4I: the tip-over earlier (tuck_up.out 3.0 to 3.5, was 3.4 to 4.7: his hand from the upright palms to the dance's own raised hand, palm down, by the grip rig's own arm; the entry held in his hand's frame through it), and through the pivot her hand turned on his palm by her forearm's own turn about the hold agent's axis, up to 420 degrees (tuck_palms.entry forearm, entry_max_deg 420); her arm kept off bodies as H4G (avoid, swing to 120).",
+  "_doc_s3j": "Stage 3j (JL, the final): H4I with the tip's ramp longer (tuck_up.out 2.8 to 3.6, was 3.0 to 3.5); the tuck's arm solve easing its swing in and out (arm_solve.acc_dps2 4000: its speed, at most 240 degrees a second, changes by at most 4000 a second a second); her arm kept off bodies at 200 a metre (arm_solve.avoid_weight, was 100); the keep-apart's push fading instead of stopping (own_apart.fade); her hand lifted off his palm by up to 1.2 cm through the entry's blend and 1.5 cm through the parting (entry_lift_m, part_lift_m); and for lead2/follow3 (S3.2) the hold agent's hand-off chain (m10/handoff_e: handoff_c plus one key near the landing) over the hand-off's counts 1.4 to 2.8 in place of the old hand-off, landing on the palms entry itself, the rig's low hold carried onto its start and faded out by the chain's u 0.45 (handoff_chains, handoff_carry_u).",
+  "_doc_s3k": "Stage 3k (KG, the final): JL plus: her arm's swing not eased once the tuck's arm solve is over (arm_solve.acc_return_dps2 100000; its speed still at most 120 degrees a second): the eased return was still under way at S3.2's re-form and brought his index over her fingers at 1311 to 1313; her hand lifted off his palm by up to 0.7 cm through the entry's blend (entry_lift_m, JL 1.2 cm); her head tilted up to 12 degrees away from her raised arm, at the neck, about her facing line, through the turn (arm_solve.head_tilt_deg, in over counts 3.5 to 4.2, out over 5.0 to 5.6). KS: for lead2/follow3 (S3.2) the hold agent's swivel chain (m11/swivel_b, keyed by turn 0 to 420, its start the palms entry) in place of the entry turned whole, played by her forearm's own turn about the pivot axis from count 3.5 (tuck_palms.swivel_chains); both hands' fingers the chain's. KG is KS under its own name for the stage's full gate (bkKG).",
+  "_doc_s3l": "Stage 3l (MI, the final): KG with S3.2's low hold re-forming in I after the tuck (tuck_palms.reform_I), the re-form's table weight over counts 5.62 to 6.4 for S3.2's couple only (tuck_palms.reform_by_couple; the others' stay 5.62 to 6.12) and its forming by reform_form (her way over from 0 to 0.45 of the table's weight at up to 6 a second, the clearing at 10 a second, her hand keeping up at 0.8 m/s, the settle from 0.35 of the weight at 6 a second, as she comes over (0.4 to 0.7 of her way) and with her up to 1 to 3 cm behind); the hold agent's hand-off z2 for lead2/follow3 (m11/handoff_z2, in place of m10/handoff_e), her forearm leading by 0.1 of the hand-off (3 frames; handoff_look_u), her hand's offset up to 3 times faster while it plays (handoff_rate_mul). MI is MH with the slower re-form for lead2/follow3 only.",
+  "near_by_pair": {
+   "lead2/follow3/other": [
+    0.12,
+    0.4
+   ]
+  },
+  "keep_apart": [
+   "lead2/follow3/other"
+  ],
+  "keep_apart_m": 0.06,
+  "_doc_s3m": "Stage 3m (ML, the final): MI with S3.2's other hands (lead2's right, follow3's left) kept apart (hold_table.keep_apart: the table never brings her hand over his and gives it no clearing lift; her hand 6 cm off his along the line between them by the link's weight, keep_apart_m 0.06), the table taking that pair from 40 cm (near_by_pair, 12 to 40 cm; the gate was 9 to 19 cm): they brushed at 1182, his index on the back of her hand, the frame before the table took them. MK is MJ with those settings kept to beats 58 to 61 (hold_table.pair_beats; about 1158 to 1218): keyed by the couple's hand pair alone, MJ also kept S4.2's other hands apart in chorus1 (25 cm off MI's). ML is MK with lead2/follow3's chains (hand-off z2, the swivel), I re-form and slower re-form only for their tuck at beat 60, S3.2 (tuck_palms.chain_beats): keyed by the couple alone they also played at its second upright tuck (chorus1, beat 84), sandwiched and over at 1684 to 1689 and 1770 to 1772.",
+  "pair_beats": {
+   "lead2/follow3/other": [
+    58.0,
+    61.0
+   ]
+  },
+  "_doc_s3n": "Stage 3n (NI): ML with S3.2's free hands (his right, her left) kept 7 cm apart bone to bone, pushed at up to 1.0 m/s eased at 15.0 m/s2, between beats 62.7 and 64.0 (hold_table.own_apart.pairs): they passed through each other at 1266 to 1267. NB: R3 with the hold agent's round 12 (rig_table12): lead4/follow5's hand-off (m12/handoff_s) at its tucks at 93 and 137 (chain_beats), her forearm leading by 0.1 u as every hand-off chain, and lead4/follow5's and lead4/follow6's palms entries from rig_table12 (tuck_palms.entry_files; rig_table8 had none for them): lead4/follow6's raised entry for its tuck at 192, lead4/follow5's the entry its hand-off lands on. NC: NB with the hold agent's round 13 swivels (m13/swivel_a), keyed by couple and beat: lead2/follow3's at 60 and 84 (in place of m11/swivel_b at 60), lead4/follow6's at 192 (from its raised entry), lead5/follow6's at 74; played by her forearm's turn, as S3.2's was. ND: NC with lead4/follow5's round 11 swivel (m11/swivel_ch; provisional, not yet re-read against ML with the skinned forearm) at 93 and 137; in the code from ND on, an entry with no pivot chain (rig_table12's for lead4) takes its turn axis from the tuck's swivel chain, so her hand turns on his (NC's lead4/follow6 swivel never played: no axis). NE: ND with lead4's free hands kept apart as S3.2's at 1266 (own_apart.pairs, 7 cm, 1.0 m/s eased at 15 m/s2): lead4's right and follow5's left at beats 92.6 to 93.2, 96.2 to 96.8 and 140.2 to 140.8 (over at 1855, 1926 and 2809), lead4's right and follow6's left at 191.6 to 192.2 and 195.1 to 195.7 (over at 3842 and 3911). NF: NE with the hold agent's round 13 swivels for lead4/follow5 (93, 137; in place of round 11's) and lead6/follow6 (22, 28, 48), lead6/follow6's palms entry from rig_table12 (entry_files; rig_table8 had none). NG: NF with lead5/follow6's swivel with the lift past 195 (m13/swivel_b) at 74. NH: NG with lead4/follow6's swivel with the lift past 195 (m13/swivel_b) at 192. NI: NH with lead2/follow3's swivel with the lift past 195 (m13/swivel_b) at 60 and 84.",
+  "_doc_s3o": "Stage 3o (OG): NI plus (job 1, decisions 179) the table letting go by her forearm's turn (225 to 260 degrees; never earlier than counts 5.2 to 5.6; by counts 5.7 to 6.1 if her turn doesn't get there) at the tucks whose swivel lifts past 195 (lead2/follow3 at 60 and 84, lead5/follow6 at 74, lead4/follow6 at 192, lead4/follow5 at 93 and 137), over at least 0.4 counts once it starts, her arm solve running on until it has let go, the release's last frame and the re-form's first keeping a little weight (no frame skipped); (job 2) the main hands of those tucks kept 3 cm apart from count 5.7 to 6.4 whatever the table's weight under 1.0; (job 3) lead4's right with follow6's left pushed apart under a table weight of 1.0 (3842). lead4's right with follow5's left as NI (a stronger push, O6/O8, made 1926 worse). OG: OF with the hold agent's round 14 swivels for lead0/follow0 (48), lead0/follow1 (92, 126), lead0/follow2 (171) and lead3/follow5 (179, 209), their palms entries from rig_table12, and the table letting go by her turn at those tucks too.",
+  "_doc_s3p": "Stage 3p (PG, the final): OF plus round 14's swivels for lead0/follow0 (48), lead0/follow1 (92, 126), lead0/follow2 (171), lead3/follow5 (179, 209) (OG), lead6/follow6's round 14 swivel at 22, 28 and 48 and lead5/follow0's at 173, 179 and 185 (job 5), all letting go by her turn; lead2/follow3 at 60 back to the release by count (job 1: the after-let-go sandwiches at S3.2's 1294 and 1301 didn't clear); 3o's keep-apart of the main hands after the let-go out; (job 2) 192's I hold settles (her lag across without the keep-off's push, lead4/follow6 main, beats 190.5 to 192.6); (job 3) the free hands kept apart at 510, 629, 1027 (lead6's right, follow6's left) and 1745 (lead2's right, follow3's left); her turn's step capped at 60 degrees a frame (48's 138 at 1051). Not in it: job 1's clearing (part_clear), job 7's push direction, the four new hand-offs.",
+  "_doc_s3q": "Stage 3q (QL, the next base): PG plus the rebuilt hand-offs (b60, b84, lead0/follow0 and lead3/follow3 at 48, lead0/follow2 at 171, lead4/follow5 at 93 and 137, lead6/follow6 at 28), each with its finger joints played exactly; (job 1) a tuck played the frame before plays on at a little weight while her arm's return is unfinished, up to 0.5 counts past its end (return_hold); (job 3) at the release by her turn her hand is lifted 3 cm off his palm at full weight first (part_turn.lift_first, lift_m), then her played hand (palm's heel included) is kept 2.5 cm off his fingers until the re-form takes 30 per cent of the weight (part_keep), and 60 lets go by her turn again; (job 6) 192's keep-off covers her palm; (job 7) 1926's push its own range, kept direction. Not in it: job 5's parting twist (it made her wrist worse). QK: QZ plus lead0/follow1's rebuilt hand-off at 92 and 126 (fingers exact) and lead6/follow6's smoothed swivel (m15/swivel_m3, a key every degree) at 22, 28 and 48, under the finger cap. QL: QK without lead6/follow6's hand-off at 28 (it starts from I where the rig plays M; the hold agent rebuilds it from M). QN (test, code fz2q): QL plus release_neutral (her hand toward wrist-neutral on her played forearm from the release's start until the re-form holds her at 0.99). QP (test, code fz2q): QN with the played hand turned toward neutral by the release's progress (full by 0.4) and her elbow steered to the hold agent's round 16 paths at 60 and 84 (1500 deg/s). QR (code fz2q): QP plus the hold agent's round 16 hand-offs for lead6/follow6 at 28 (from M) and lead5/follow6 at 74 (from I), fingers exact. QU (code fz2q): QR plus the hold agent's round 16 hand-off for lead5/follow0 at 173 (interim) and 179, from I, fingers exact. QV (code fz2q): QU plus round 16's lead6/follow6 hand-off at 22 and 48 (from M), every elbow path in elbow_paths16.json (lead2/follow3@60, lead2/follow3@84, lead0/follow0@48, lead0/follow2@171, lead4/follow5@93, lead4/follow5@137, lead0/follow1@92, lead0/follow1@126, lead6/follow6@28, lead5/follow6@74, lead6/follow6@22, lead6/follow6@48, lead5/follow0@179), QW's release, and her place not rate-limited in a plain formed hold (her_rate_formed_free; verse1 567). QX: QV, solved again after the formed-hold rule was narrowed (settled and near too, and at most 1 cm a frame more); QV's solves were stopped before any finished. QXb: QX with the formed-hold rule fixed (the release state exists, unstarted, all through a tuck's window: 'no release' now means its progress is 0). QXc: QXb with lead5/follow6's later-landing hand-off at 74 (m16/handoff_d) in place of handoff_a. QXd: QXc with every elbow path eased in over its first 6 frames (ramp_in). QXe: QXd with b126 (m16/handoff_d, lead0/follow1 at 126) and its path. QF (stage 3q's frozen config, code fz2_s3q_QF, not installed, not gated): QXe as it stands: QZ, plus every round 16 hand-off forwarded (28, 74 from handoff_d, 173 interim, 179, 22 and 48 for lead6/follow6, b126), lead0/follow1's shared hand-off at 92, lead6/follow6's smoothed swivel, every elbow path in elbow_paths16.json eased in over 6 frames, QW's release (her hand turned toward wrist-neutral about her palm's middle, 360 deg/s, through the lift), and the formed-hold rule (her_rate_formed_free). Not in it: QW2's palm keep-off for lead2/follow3 (no change at 84), m6084. Its elbow paths are a frozen copy of elbow_paths16.json taken at 16:46 (cfg/elbow_paths16_QF.json). QG0 (stage 3r, code fz2r): QF without the tip-over (decisions 170 withdrawn; human interventions 60 and 61): his hand stays upright, palm toward her and fingers up, through the turn (tuck_up.out from [2.8, 3.6] to [5.6, 6.1], his arm's raise unchanged), turned down slightly where she is more than 12 cm shorter (tuck_up.down_by_couple, 1 degree a centimetre past 12, at most 15); the swivel chains built on the tip-over removed; the palms entry turned whole about his fingers' line by her turn (entry_axis fingers). (entry_axis_sign -1: her turn under reads negative about his fingers' +y; the first solve, with +1, never turned her hand: rx/old_QG0r_signplus.) QH0 (stage 3s, code fz2r; human interventions 62, 64 and 65, decisions 190 to 192): QG0 with no let-go and no re-form at the 19 upright tucks (none ends in a free spin): the table holds the tuck's contact to its end and the last pose on, into the inverted hold, until a stand-in hand-back at the next move's first count (part 6.9 to 7.3, flagged 'handback-standin'); his arm's raise finished before his step (tuck_up.to 2.6 to 3.5) so his hand goes with his chest through count 4; his hand upright to the hand-back (tuck_up.out 7.0 to 7.4); every tuck keyed by her shoulders' turn (turn_key turn_body_deg, 0 at the lowest point of her counter-turn). QH1 (stage 3s): QH0 with his hand held at its place in his chest's frame over counts 3.5 to 4.5, eased in and out over 0.2 count, so his push is purely his step. QH2 (stage 3s, the base the chain plays on): QH1 with his hand eased back to his own dance's arm over counts 4.5 to 5.0 (about 1 cm a frame) instead of 4.3 to 4.5. QH3 (stage 3s): QH2 with the hold agent's palm-to-palm tuck chain for lead2/follow3 at 60 and 84 (m20/swivel_mg, frozen as cfg/palm_mg_l2f3.json; keyed by turn_body_deg, to 410 and held past it, into the inverted hold), its rise (m20/swivel_mgr2, cfg/palm_mgr2_l2f3_rise.json) by count 3.0 to 3.45, fingers exact, her place following the chain (swivel_rate_mul 20), her elbow by elbow_paths20 (cfg/elbow_paths20_QH3.json) by her turn with ramp_in; the hold to the tuck's end, then the stand-in hand-back at 6.9 to 7.3. (rise_chains by_count_only: the rise by count alone, the chain by her turn only after it; the first QH3 solve let the chain's turn-0 pose flicker in before the rise at 1231 to 1238: rx/old_QH3r_flicker.) (Her elbow: the hand-off's path (elbow_paths16, as in QH2) over the hand-off's frames, then elbow_paths20 over the tuck's; the run before had only elbow_paths20 and lost the hand-off's path: her wrist up to 56 past at 1221 (old_QH3_nohandoffpath).) QH4 (stage 3s): QH3 with his hand following her from count 6.0 (eased over 0.3) wherever her shoulder is more than 65 cm from his hand (only the three couples at 48 reach that), and lead0/follow0 at 48 released into her free spin as her tuck turn ends (by her turn, 390 to 402, lift first, keep-apart, the turn toward neutral). (QH4 keeps QH3's fixes: the rise by count alone, her elbow the near way round, more than one elbow path per tuck. The release now lets go for good where nothing re-forms, and his hand follows her only before any release; the first verse1 solve without those is rx/old_QH4w_reformback.) QH5 (stage 3s): QH4 with the hands held through every tuck until the hand-back (hold_through: the nearness gate doesn't let go before it, but at a free spin's release); QH4's nearness gate let go of lead3/follow3 and lead6/follow6 at 48 as she backed away. (hold_through also keeps a tuck's link at full weight to the hand-back where the dance's own link lets go; the first QH5 verse1 solve, without that, still let go: rx/old_QH5w_linkgone.) QH6 (stage 3s prototype, not the base): QH5 with the tuck's exit turn: from count 6.9 to 7.5 his hand turns and moves straight from its last place in the tuck (in his chest's frame) to the next hold's at full weight, eased, then his hand's world turn capped at 300 degrees a second to 0.5 s past the tuck's end; QH5's hand-back sent his hand back to his own dance's turn and the next hold took it in a frame (32 degrees at 1337, 21 at 1816, 19.5 to 30.8 a frame at 1319-1324 and 1797-1802). QH6b: the exit turn over counts 6.9 to 7.95, to where the tuck's play really ends (1336 at 60, 1815 at 84: it plays on while her arm returns); over 6.9 to 7.5 (QH6, rx/QH6tr) the turn ran into the 300 degree-a-second cap for 10 frames (1319 to 1328). QH6c: QH6b on the code with her elbow's return to the dance's own the near way round (QH4's and QH6b's stand-in return unwound 315 degrees from 1318 at 60, still 131 at 1360, and 405 at 84 to 0 by 1826). QH6d (stage 3s): QH6c with two smoothings for the exits: her elbow's target blended from one elbow path to the next over 6 frames (arm_solve.elbow_path_handover_frames; the ramp_in from the scan is skipped there), and at the arm solve's end her elbow and forearm eased back to the dance's own over 8 frames (arm_solve.end_ease_frames); tested on the stand-in. QH7 (stage 3s): QH6d (QH6c with the elbow-path hand-over blend over 6 frames and the arm solve's end eased over 8) with the next hold after 60's and 84's exit forming and settling no earlier than counts 8.45 to 8.95 (next_settle_by_key; settled about 1356 and 1834, as in QH4), and the hold agent's 13 taken class chains (classpass20: grip2/m20 measured exports frozen in cfg/, keyed by turn_body_deg; each rise by count from 3.0 to her turn's start; each tuck's elbow path from elbow_paths20 by her turn after its hand-off path; fingers exact), with the stand-in hand-back. (next_settle at counts 8.2 to 8.65, so with the settle's own rate the hold settles about 1356 and 1834: at 8.45 to 8.95 it settled 1362 and 1840 (rx/old_QH7r_settle1362, old_QH7z_settle1840); the class windows are unaffected, the setting is for 60 and 84 only.) (turn_body_seed: a window starting inside a tuck takes her turn so far from QG0's turn_body_deg; the chorus1_tail window measured 92's turn from its first frame, 332 at most against 410: rx/old_QH7a2_noseed.) (60's next settle at 8.05 to 8.5: at 8.2 to 8.65 it settled at 1359, 84 at 1835 (rx/old_QH7r_settle1359).) QH7b (stage 3s): QH7 with the exit turn aimed at what his hand does next: the table's low hold for the 11 tucks where one re-forms (exit_turn.table_keys), his own dance's hand as played that frame for the rest (28 before a whip, 48's lead3/follow3 and lead6/follow6 before the rotation, 126 and 185 before an underarm pass, 171 and lead3/follow5's 179 before the dance's own tuck; lead0/follow0's 48 releases into its free spin and has no exit turn); the 10-degree cap kept. Also in QH7b: 48's follow_her within her reach: lead6/follow6 her shoulder 57 cm from his wrist (reach_m 0.57); lead3/follow3 55 cm, his hand 5 cm higher and his chest leaning toward her (lead-only, decisions 94) by the angle that keeps his reach within 95 per cent of his arm, at most 5.5 degrees, eased in from count 6.0 and out over the hand-back (6.9 to 7.3), no faster than 30 degrees a second (QH7's follow_her held his wrist 65 cm from her shoulder, beyond her arm: 54.3 and 55.8 cm). Only the verse1 window (w) was solved with it; the first w solve without it is rx/old_QH7bw_prelean. Also in QH7b: lead0/follow0 at 48's chain (grip2/m20/swivel_mk21, frozen as cfg/swivel_mk21_lead0_follow0.json; the parting at 380-395, 5 cm) by turn_body_deg, its rise (swivel_mkr) by count 3.0 to 3.5, its turn elbow path (elbow_paths20 lead0__follow0@48, frames 994-1055) after its hand-off path; her release by her turn over 395 to 403 (the chain's parting's end), lift first, let go for good. (lead0/follow0 at 48's release: once let go, her hand's turn toward neutral is on her own dance's forearm, not the played one: on the played one it chased her arm's return and her wrist went to 204 past at 1064; rx/old_QH7bw_neutralplayed.) (lead3/follow3's lean at most 7 degrees, 60 a second: at 5.5 and 30 a second it lagged the need a degree a frame and his reach went to 97.7 per cent at 1066.) Also in QH7b: the class hand-offs' elbow paths from grip2/m20/arm_paths/handoff_elbow_paths21w.json (chosen and smoothed in the world; frozen as cfg/handoff_elbow_paths21w.json) in place of elbow_paths16, each handed over to its tuck path by the 6-frame blend; the windows solved with the old ones kept as rx/old_*_ho16. Also in QH7b: lead3/follow3 at 48's chain (grip2/m20/swivel_mk21b, frozen as cfg/swivel_mk21b_lead3_follow3.json) by turn_body_deg in place of the stand-in that flipped her hand at 1060-1077, its rise (swivel_mkr, measured) by count 3.0 to 3.5, its turn elbow path (elbow_paths20 lead3__follow3@48, frames 995-1058; no hand-off path); rx/old_QH7bw_l3f3standin. (lead3/follow3 at 48's hand-off elbow path from handoff_elbow_paths21w as re-frozen (cfg/handoff_elbow_paths21w_b.json), ahead of its tuck path; rx/old_QH7bw_l3f3nohandoff.) QH7x (stage 3s): QH7b with the hold agent's final exits at 60 and 84 (grip2/m20/swivel_mexit_j60, j84, frozen as cfg/exit_mexit_j60_l2f3.json, j84), keyed by count (turn_deg = (count - 6.9) x 100) from 6.9 in place of the stand-in hand-back (no part), the tuck played on to 8.951 and 9.008 (until_by_key) with her arm solved to it (no exit elbow path in exits20.json: her arm solve alone), his hand's exit turn as on the stand-in, then her hand over to the table's I (60) and M (84) over 0.25 count. (QH7x: the exits' elbow paths (exits20.json lead2__follow3@60 and @84, elbow_path; extracted as cfg/exit_elbow_paths_QH7x.json), each its tuck's last path, 1315-1356 and 1793-1834, handed over from the tuck path by the 6-frame blend; the solve without them is rx/old_QH7xr_noexitpath, old_QH7xz_noexitpath.) QH7y (stage 3s, human interventions 66): QH7x with the hold agent's elbow-out turn paths for 60 and 84 (grip2/m20/arm_paths/elbow_paths20.json lead2__follow3@60 and @84, frozen as cfg/elbow_paths20_QH7y.json; by her turn; each row's twist_deg, her forearm's turn, followed), the exit paths after them, and arm_solve.elbow_out as in QH7b. (QH7y also: the exits' paths with her forearm's twist (cfg/exit_elbow_paths_QH7y.json), every steered twist followed at up to 20 degrees a frame (twist_dps 600); lead0/follow0 at 48 as QH7b (release over 1.2 count from turn 395, arm back from the release's start) with the hold agent's release chain (grip2/m20/release21_lead0__follow0_48.json, frozen as cfg/release21_l0f0_48.json): her wrist by her forearm's unwinding in place of wrist-neutral.) (QH7y as run: twist following off (the hold agent's twist_deg and the arm solve's forearm_twist_deg are defined differently; follow_twist unset), the exit paths as re-read on reach_QH7x's frames (cfg/exit_elbow_paths_QH7y2.json): read on reach_QH7, the path's elbow at the release lay 3.7 to 6.9 cm inside her upper arm's reach from her QH7x shoulder (her shoulder 14 to 27 cm apart in his hand's frame, his hand there the next hold's at full weight in QH7x), so her elbow missed it by 7 to 10 cm at 1337-1340 and 1815-1817.) QH7y2 (stage 3s): QH7y with 60's and 84's turn paths by her turn only until it peaks, then by their rows by frame, blended in over 6 frames (by_turn_until_peak): by turn the path ran back down its rows as her turn came back from 403, her elbow 11 cm a frame at 1299-1300 and 15 at 1778. QH7y3 (stage 3s): QH7y2 with her forearm's twist following the hold agent's twist_rig_deg (its twist converted to the rig's, on QH7y's zero frames; nearest value modulo 360) on the turn and exit paths' steered frames, at up to 20 degrees a frame, within +-140, except mid-turn (60 1264-1290, 84 1742-1766) where the path's twist turns up to 64 degrees a frame; paths frozen as cfg/elbow_paths20_QH7y3.json and cfg/exit_elbow_paths_QH7y3.json. QH7y5 (stage 3s): QH7y3 with a soft roll cost (arm_solve.roll_soft) through counts 3.5 to 6.0 wherever no path's twist steers (the mid-turn stretch): each 5-degree twist within +-120 scored by the wrist past its limits (x10), her hand's roll on her forearm (per 90 degrees) and the distance from the last frame's twist (0.2 per 90 degrees), the least kept, at up to 30 degrees a frame. The hard roll rule (QH7y4) is dropped. QH7y6 (stage 3s, for the hold agent's exit reads): QH7y5 with the exits from chain B's 157.5 inverted-hold seat (grip2/m20/swivel_mexit_j60b, j84b, frozen as cfg/exit_mexit_j60b_l2f3.json, j84b), his hand's exit turn from the release (exit_turn.counts [7.85, 8.55] at 60 and 84), and his hand's lift (grip2/m20/lift21_his_hand_QH7y5.json: 15 cm up and 10 cm toward her right, in over counts 5.65-5.9, held to 6.9, out over 6.9-7.85, world offsets by count); no exit elbow paths yet (the arm solve alone there); the turn chain is still QH7y5's, so at 6.9 her hand goes from its inverted hold to B's seat. (QH7y6: his hand held at its place in his chest's frame from 6.9 to the release at 7.85 (exit_hold), easing out with his exit turn to 8.55, the lift added on top.) QH7yB (stage 3s, human interventions 67): QH7y6 with the hold agent's chain B (grip2/m20/swivel_mg28z, frozen as cfg/palm_mg28z_l2f3.json; by turn_body_deg; the inverted hold at 157.5) and its turn elbow paths (m20/arm_paths/elbow_paths21b.json B / couple@beat / turn, frozen as cfg/elbow_paths21b_QH7yB.json; by her turn to the peak then by frame; her forearm steered to each row's forearm_in_his_hand_3x3, mid-turn included), his hand's lift and exit hold as QH7y6, B's exits j60b/j84b on the arm solve alone. (QH7yB as run: 60's exit j60k (release from 7.5; grip2/m20/swivel_mexit_j60k, frozen as cfg/exit_mexit_j60k_l2f3.json), 84's j84b; B's turn and exit elbow paths read on QH7y6 (elbow_paths21b.json B, re-frozen as cfg/elbow_paths21b_QH7yB2.json), her forearm steered to every row's forearm frame; the first QH7yB solve with j60b and no exit paths: rx/old_QH7yB*_j60b.) QH7yC (stage 3s, human interventions 67): QH7yB with chain C2 (grip2/m20/swivel_mg30z by turn, frozen as cfg/palm_mg30z_l2f3.json) to the hold, then the hold-on (swivel_mh32h, frozen as cfg/holdon_mh32h_l2f3.json) by count, u from 0 at 5.75 to 1 at 6.2, held to 6.9, taking over from the chain at 5.75; C2's paths (elbow_paths21b.json C2, frozen as cfg/elbow_paths21b_QH7yC.json); the same exits (j60k, j84b), lift and exit hold. QH7yC2 (stage 3s): QH7yC with the re-exported C2 paths (elbow_paths21b.json, rows by frame on the rig's frames; frozen as cfg/elbow_paths21b_QH7y2BC.json) played by frame throughout (no by-turn-to-peak switch), and the lift eased in over 5.4-5.9 (frozen as cfg/lift21_his_hand_5459.json). QH7yD (stage 3t, human interventions 68, decisions 197: her hand turned counterclockwise): QH7yC2's set-up (lift 5.4-5.9, exit hold, paths by frame, forearm steered) with D: chain grip2/m20/swivel_mgd1 by turn (-45 about his palm's middle, slid 3 cm to her left, to 5.75; cfg/palm_mgd1_l2f3.json), hold-on swivel_mgdh by u over counts 5.75-6.9 (-45 to -105 by 6.0, -135 by 6.6, held; cfg/holdon_mgdh_l2f3.json), paths elbow_paths21b.json D (cfg/elbow_paths21b_QH7yD.json); STAND-INS until the hold agent's fixes pass: the rise swivel_mrgd1 (palm_gd1's, fails: his index on her back) and 60's exit swivel_mexit_d60i (fails: her index tip into his palm at 1335); 84's exit swivel_mexit_d84 (passes). QH7yD2 (stage 3t): QH7yD with 60's exit d60j (passes; release 7.45; cfg/exit_mexit_d60j_l2f3.json) and D's paths re-exported to it (cfg/elbow_paths21b_QH7yD2.json); the hand-offs h23a/h23b landing on D's entry seat (cfg/handoff_h23a_l2f3_b60.json, cfg/handoff_h23b_l2f3_b84.json), the rise a hold at -45 (grip2/m20/palm_gd1h with swivel_mgd1's first key's joints: cfg/rise_hold_gd1h_l2f3.json), D's paths re-read with the held rise (cfg/elbow_paths21b_QH7yD2r.json). QH7yD3 (stage 3t): QH7yD2 with the held rise from count 2.82 (the frame after the hand-off's last, 1234 and 1712), not 3.0: h23a/h23b land on D's -45 seat, and between the hand-off's end and the rise's start the table's palms entry came in (her hand 45 deg a frame at 1234 and 1238, 1712 and 1716). QH7yD4 (stage 3t): QH7yD3 with h23a/h23b's own hand-off elbow paths (elbow_paths21b.json D handoff, 1206-1233 and 1684-1711, forearm steered) in place of elbow_paths16_QF's (built for handoff_w); all D paths from that file (cfg/elbow_paths21b_QH7yD4.json). QH7yD5 (stage 3t): QH7yD4 with D's exit rows re-read on out/reach_QH7yD2.json (his hand as the rig turns it from D's hold; cfg/elbow_paths21b_QH7yD5.json). QH8a (stage 3v, human interventions 70, decisions 199): the main couple's tuck at 60 re-animated in pat_TUCK by the turn model (dance_steps TUCK_MODEL, frozen in fz2_s3q_QH8a); QH7yD5's table hold, lift, exit hold, D's chain by turn, hold-on and exits kept; 60's elbow paths left out (they were read by frame on the old dance) until the hold agent re-fits them on this dance's rows. QH8a5 (stage 3v round 5): QH8a4's dance with the model's pivot ball pinned back under her held centre after the feet passes (they had moved it 5.4 cm), and her free arm tucked in through the spin (dance.py). QH8b (template): QH8a5 with his arm's joint cost (lead2/follow3) and the hold agent's exit turn (grip2/m23/exitexport23_QH8a2_60.json, a delta on the exit hold's hand by count, held to 7.85 and eased out into the exit turn); the re-fitted D paths, hand-offs, rise and hold seats to come. QH8b (stage 3v): the re-animated dance (QH8a6) with the hold agent's D set of round 24: hand-off h24d (cfg/handoff_h24d_l2f3_b60.json), rise, turn and hold as one hand keyed by count 2.75-7.45 (grip2/m20/palm_hd6, finger joints from swivel_mgd1's first key: cfg/hold_hd6_l2f3.json; holdon_chains value count; no separate rise), the exit e60b from 7.45 (release 7.5, hook 8.15; cfg/exit_mexit_e60b_l2f3.json), his exit turn (grip2/m23/exitexport23_QH8a5_60.json as a delta on the exit hold's hand, held to 7.85, eased out over 7.85-8.55), the D24 turn (1234-1316) and exit (1326-1356) elbow paths with her forearm steered (cfg/elbow_paths21b_QH8b.json; no hand-off path: h24d's arm on the arm solve), and his arm's joint cost.",
+  "her_rate_formed_free": true,
+  "his_joint_cost": {
+   "pairs": [
+    "lead2/follow3"
+   ],
+   "injury": 5.0,
+   "natural": 1.0,
+   "swivel_dps": 480.0
+  },
+  "_doc_s3w": "Stage 3w (QH8c, human interventions 71-73, decisions 200-201): QH8b with the hold's round 26: her hand palm_hs26 (turning counterclockwise against his through her turn into the inverted hold; finger joints from swivel_mhs26), D26's elbow paths (turn rows 1232-1315 in his turned hand's frame where frame_note says so; exit rows 1326-1356 from exit_e60d), and his hand's turn from exitexport23_QH8a6_60_D26 (+15 about his forearm over 4.4-6.55, then the exit turn from 6.95), as a delta in his chest's frame. Hand-off h24d, exit chain e60b from 7.45, his joint cost as in QH8b.",
+  "_doc_s3w2": "Stage 3w (QH8c2): QH8c with his elbow's swing rate 480 deg/s for lead2/follow3 (his_joint_cost swivel_dps; the table's 120 elsewhere): a test of whether his pronation past 80 at 1289-1295 (D26's +15 hand turn) is the rate limit's lag (joints.py: swivels 6-11 degrees from the played clear it).",
+  "_doc_s3x": "Stage 3x (QH8d, human intervention 74, decisions 202): QH8c2 (his elbow's swing at 480 deg/s for lead2/follow3) with the hold's round 27 (D27), the way QH8c3 was QH8c2 + D26b: her hand hold_hs27_l2f3 (palm_hs27 with swivel_mhs27's finger joints, counts 2.75-7.15, D27's last key held to 7.19 (the rig's count at 1320 is 7.165-7.17), then the rig's ease over 7.25-7.45 into exit chain e60b's first key, which plays from 7.45 as in QH8c2); her elbow and forearm from D27's rows (elbow_paths21b key D27, turn rows 1232-1320, ramped in over 6; no exit rows, so after 1320 her elbow is the arm solve's own); his hand's turn from exitexport23_QH8a6_60_D27 (turn 0 at every row, release_count 99).",
+  "grip_turn": {
+   "_doc": "stage 6 (human interventions 88, decisions 216): her hand turns in his loosely closed fingers about her palm's normal through where they meet, wherever the table's own hand would take her joined arm past joints.py's natural tier; planned from the pass before (smoothed by lam, no faster than dps); beat 60's D29 pinned to the table's own (skip: lead, follow, first and last frame)",
+   "on": true,
+   "skip": [
+    [
+     "lead2",
+     "follow3",
+     1235,
+     1320
+    ]
+   ],
+   "dps": 360,
+   "lam": 100.0,
+   "step_deg": 15.0,
+   "span_deg": 180.0,
+   "w_near": 0.3,
+   "w_zero": 0.1,
+   "w_free": 0.02,
+   "nat_tol": 0.5,
+   "soft_m": 0.01,
+   "axis": "y",
+   "seat_max_m": 0.05,
+   "_doc_A": "stage 6, A (human interventions 90, decisions 217): axis y, her hand turns about its own length like a pencil in a loose fist, about her hand's own line through her hand's middle, re-seated along the line between the palms' middles to the table's own clearance (the hands' spheres)",
+   "feas_iter": 8,
+   "feas_w": 50.0,
+   "feas_nat_deg": 20.0,
+   "_doc_A2": "stage 6, A2: the plan drawn into each needing frame's turns that keep her arm inside the line (feas_*), smoothed less (lam 100)",
+   "_doc_A3": "stage 6, A3: A2 with the turn's cap at 720 deg/s (A2's 360 binds at beat 84's 1700-1704)",
+   "_doc_A4": "stage 6, A4: A3 with the plan drawn harder into the safe turns (feas_w 50, 8 rounds): A2/A3's smoothing, not the cap, left 1700-1704 short",
+   "seat": "mesh",
+   "half_thick_m": 0.013,
+   "edge_r_m": 0.009,
+   "_doc_A5": "stage 6, A5: A4 on the fixed code (her arm's bones put back after each trial) with the ellipse re-seat (her hand back along his palm's normal by its cross-section's turn)",
+   "mesh_step": 2,
+   "mesh_reach_m": 0.025,
+   "_doc_A7": "stage 6, A7: the seat on the skins (her hand along his palm's normal until her deepest point into his skin, or nearest, is the table's own), at the 360 deg/s cap",
+   "_doc_A8": "stage 6, A8: A7 with the skin seat on the played hand only (the scan's trials on the ellipse seat); 360 deg/s",
+   "_doc_A9": "stage 6, A9: A8 with her hand's skin read with the table's own fingers for her (the seat's target is the table's contact)",
+   "_doc_A10": "stage 6, A10: A9 with the skin seat's sign checked (inside the part, not by the nearest face alone) and a search along his palm's normal",
+   "seat_plan": {
+    "lam": 5.0,
+    "rate_m": 0.009,
+    "irls": 4,
+    "press_w": 30.0,
+    "press_tol_m": 0.0015,
+    "exact_m": 0.0005,
+    "found_m": 0.003,
+    "found_w": 0.01
+   },
+   "_doc_A11": "stage 6, A11: A10 with the seat smoothed across passes (lam 20, no more than 4 mm a frame)",
+   "w_nat": 0.1,
+   "feas_inj_only": true,
+   "seat_margin_m": 0.001,
+   "seat_floor_m": 0.001,
+   "_doc_A12": "stage 6, A12: A11 with natural-only frames weighed 0.1 and kept out of the pull into the safe set, and the seat's target no deeper than 1 mm plus 1.5 mm",
+   "b_dead_deg": 4.0,
+   "seat_ramp_deg": 15.0,
+   "_doc_A13": "stage 6, A13: A12 with a soft dead band under 4 degrees and the seat's margin eased in over the turn's first 15 degrees",
+   "_doc_A14": "stage 6, A14: A13 with the seat smoothed less (lam 5, 6 mm a frame) and a 1 mm margin (A12: 33 frames apart, 16 past 3 mm where the smoothed seat lagged the skin's)",
+   "_doc_A15": "stage 6, A15: A14 with the seat's root nearest the table's own, and the seat smoothed without pressing (deeper than the skin's exact seat weighs 30, never more than 1.5 mm deeper)",
+   "nat_as_free": true,
+   "_doc_A17": "stage 6, A17: A15 with frames that need the turn only for the natural tier planned as the table's own hand (w_free); the natural tier still preferred among the turns that clear the injury line",
+   "nat_free_w": 1.0,
+   "_doc_A18": "stage 6, A18: A17 with the natural-only frames held at the table's own hand at weight 1 (A17's w_free let the smoothed plan run the turn's ramp backward to -24 at 1666-1696)",
+   "seat_tol_m": 0.001,
+   "seat_grid": [
+    -0.04,
+    -0.03,
+    -0.02,
+    -0.01,
+    -0.005,
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.04
+   ],
+   "_doc_A19": "stage 6, A19: A18 with the table's own seat kept where the residual is within 1 mm, and the seat's search to 40 mm toward him (A18: 1773-1777 saturated at -20 mm, 3-17 mm apart)",
+   "inside_max_m": 0.012,
+   "_doc_A20": "stage 6, A20: A19 with the table's own seat kept without halving after (the A19 fix didn't take), no point read deeper than 12 mm inside a part of his, and a frame whose seat search failed (residual over 3 mm) weighed 0.01 in the seat plan",
+   "_doc_A21": "stage 6, A21: A20 with the seat's rate 9 mm a frame (A20, 6 mm: the seat ramps 28 mm over 1772-1778 and her hand is 3-20 mm off his on the way, joined in XG)",
+   "curl": {
+    "share": [
+     0.6,
+     1.0,
+     0.8
+    ],
+    "reach_m": 0.03,
+    "step": 2,
+    "far_dot": 0.5,
+    "touch_m": 0.006,
+    "far_m": 0.006,
+    "smin": -30.0,
+    "smax": 90.0,
+    "sstep": 10.0,
+    "bisect": 3,
+    "act_deg": 15.0,
+    "pre": 10,
+    "post": 6,
+    "lam": 20.0,
+    "irls": 4,
+    "press_w": 30.0,
+    "rate_deg": 8.0,
+    "inside_max_m": 0.012,
+    "mouth_m": 0.026,
+    "cross": true,
+    "together": false
+   },
+   "fist": {
+    "her": {
+     "mcp": 20.0,
+     "pip": 25.0,
+     "dip": 12.0
+    },
+    "down": 0.0,
+    "cross_min_deg": 30.0,
+    "grip_at": 0.9,
+    "off_m": 0.022,
+    "gap_m": 0.002,
+    "gain": 0.8,
+    "step_m": 0.01,
+    "lim_m": 0.04,
+    "seat_fade": false,
+    "his_safe": true,
+    "halvings": 3,
+    "restore": false,
+    "nat_max_deg": 15.0,
+    "bisect": 4,
+    "after_thumb": true,
+    "after_her_palm": true
+   },
+   "_doc_D1": "stage 6, D1 (the coordinator, option (a)): A21's turn with, where she turns, her fingers together and slightly curled, his hand brought to them (palm down over them, crossing her fingers' line by 50 degrees at least, his grip point 22 mm off their middle, corrected each pass to 1 mm), his arm solved a second time, her seat faded out by the weight; his fingers together and curled round hers (rigid mouth 26 mm, never from both sides)",
+   "_doc_D11": "stage 6, D11: D10 with his fingers not brought together and his palm 2 mm off her fingers"
+  }
+ },
+ "tuck_up": {
+  "on": true,
+  "ears_m": 0.2,
+  "flat": [
+   [
+    "lead1"
+   ],
+   [
+    "clone_lead"
+   ]
+  ],
+  "up": [],
+  "r_lead": 0.62,
+  "to": [
+   2.6,
+   3.5
+  ],
+  "in": [
+   1.6,
+   2.6
+  ],
+  "out": [
+   7.0,
+   7.4
+  ],
+  "palms": {
+   "tilt_deg": 10.0,
+   "gap_m": -0.024,
+   "up_m": 0.0,
+   "wrist": {
+    "flex": 40.0,
+    "ext": 65.0,
+    "uln": 25.0,
+    "rad": 20.0
+   }
+  },
+  "her_pole": [
+   0.3,
+   0.6,
+   0.9
+  ],
+  "pivot": [
+   3.5,
+   4.9,
+   1.0
+  ],
+  "pole_own_only": true,
+  "down_by_couple": {
+   "lead0/follow0": 7.1,
+   "lead0/follow2": 1.7,
+   "lead4/follow5": 3.1,
+   "lead4/follow6": 0.2
+  }
+ },
+ "_doc_s3z": "stage 3z: QH8d.json with the hold agent's export /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/grip2/m28/d29_export (D29) for lead2/follow3@60, his arm solved as well as hers: her hand the palm chain from count 2.4 by each frame's own count over the hand-off; her elbow's rows (D29) and his elbow's (elbow_path_lead, his posed Spine2) by frame over 1225-1320; his hand the rows' (absolute, by frame, exact). Code fz2_s3q_QH8e."
+}

@@ -1,0 +1,13 @@
+FAIL 1767.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.46, "mouth_minus_her_finger_mm": 22.9}
+FAIL 1768.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.99, "mouth_minus_her_finger_mm": 22.4}
+FAIL 1769.00 lead2:Left/follow3:Right {"sandwiches": ["his Index3 and Middle3 across her Ring2 (36 point pairs)"], "his_index_on_her_back_cm2": 2.0, "mouth_minus_her_finger_mm": 22.1}
+FAIL 1770.00 lead2:Left/follow3:Right {"sandwiches": ["his Index3 and Middle3 across her Ring2 (552 point pairs)"], "his_index_on_her_back_cm2": 2.15, "mouth_minus_her_finger_mm": 21.8}
+FAIL 1771.00 lead2:Left/follow3:Right {"sandwiches": ["his Index3 and Middle3 across her Ring2 (1426 point pairs)"], "his_index_on_her_back_cm2": 1.38, "mouth_minus_her_finger_mm": 21.2}
+FAIL 1772.00 lead2:Left/follow3:Right {"sandwiches": ["his Index3 and Middle3 across her Pinky2 (10895 point pairs)", "his Index3 and Middle3 across her Ring1 (922 point pairs)", "his Index3 and Middle3 across her Ring2 (385 point pairs)", "his Index3 and Middle3 across her Pinky3 (44 point pairs)"], "his_index_on_her_back_cm2": 2.91, "mouth_minus_her_finger_mm": 20.5}
+FAIL 1773.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 3.06, "mouth_minus_her_finger_mm": 20.3}
+FAIL 1774.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 2.26, "mouth_minus_her_finger_mm": 16.7}
+FAIL 1775.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 2.01, "mouth_minus_her_finger_mm": 14.0}
+FAIL 1776.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 1.78, "mouth_minus_her_finger_mm": 11.7}
+FAIL 1777.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.94, "mouth_minus_her_finger_mm": 9.8}
+FAIL 1778.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.96, "mouth_minus_her_finger_mm": 7.4}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bk6_C13z/z3 36 joined hand pairs and times, 12 failing

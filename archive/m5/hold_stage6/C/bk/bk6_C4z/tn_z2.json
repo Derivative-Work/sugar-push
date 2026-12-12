@@ -1,0 +1,674 @@
+{
+ "1709.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.89,
+   "edge": 0.86,
+   "back": 1.33
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.33,
+  "his_fingers_on_her_back_cm2": 1.33,
+  "sw_index_on_back_cm2": 1.33,
+  "old_index_never_over": false,
+  "deepest_mm": 3.84,
+  "mouth_minus_her_finger_mm": 21.4,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 3.84 mm"
+  ]
+ },
+ "1710.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.23,
+   "edge": 0.69,
+   "back": 1.54
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.54,
+  "his_fingers_on_her_back_cm2": 1.54,
+  "sw_index_on_back_cm2": 1.54,
+  "old_index_never_over": false,
+  "deepest_mm": 5.71,
+  "mouth_minus_her_finger_mm": 20.1,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 5.71 mm"
+  ]
+ },
+ "1711.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.5,
+   "edge": 0.72,
+   "back": 1.67
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.67,
+  "his_fingers_on_her_back_cm2": 1.67,
+  "sw_index_on_back_cm2": 1.67,
+  "old_index_never_over": false,
+  "deepest_mm": 7.37,
+  "mouth_minus_her_finger_mm": 18.5,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 7.37 mm"
+  ]
+ },
+ "1712.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.64,
+   "edge": 1.53,
+   "back": 1.75
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.75,
+  "his_fingers_on_her_back_cm2": 1.75,
+  "sw_index_on_back_cm2": 1.75,
+  "old_index_never_over": false,
+  "deepest_mm": 9.04,
+  "mouth_minus_her_finger_mm": 17.4,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 9.04 mm"
+  ]
+ },
+ "1713.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.36,
+   "edge": 2.03,
+   "back": 1.46
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.46,
+  "his_fingers_on_her_back_cm2": 1.46,
+  "sw_index_on_back_cm2": 1.46,
+  "old_index_never_over": false,
+  "deepest_mm": 8.82,
+  "mouth_minus_her_finger_mm": 15.2,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 8.82 mm"
+  ]
+ },
+ "1714.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.0,
+   "edge": 1.71,
+   "back": 1.02
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.02,
+  "his_fingers_on_her_back_cm2": 1.02,
+  "sw_index_on_back_cm2": 1.02,
+  "old_index_never_over": false,
+  "deepest_mm": 9.05,
+  "mouth_minus_her_finger_mm": 13.9,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 9.05 mm"
+  ]
+ },
+ "1715.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 2.28,
+   "edge": 1.81,
+   "back": 2.29
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.54,
+  "his_fingers_on_her_back_cm2": 2.29,
+  "sw_index_on_back_cm2": 1.54,
+  "old_index_never_over": false,
+  "deepest_mm": 7.97,
+  "mouth_minus_her_finger_mm": 12.3,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 7.97 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1716.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 2.71,
+   "edge": 3.15,
+   "back": 1.95
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.46,
+  "his_fingers_on_her_back_cm2": 1.95,
+  "sw_index_on_back_cm2": 1.46,
+  "old_index_never_over": false,
+  "deepest_mm": 3.86,
+  "mouth_minus_her_finger_mm": 10.6,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 3.86 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1717.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 3.13,
+   "edge": 2.16,
+   "back": 1.65
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.26,
+  "his_fingers_on_her_back_cm2": 1.65,
+  "sw_index_on_back_cm2": 1.26,
+  "old_index_never_over": false,
+  "deepest_mm": 7.58,
+  "mouth_minus_her_finger_mm": 8.8,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 7.58 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1718.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 4.17,
+   "edge": 2.63,
+   "back": 2.6
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.91,
+  "his_fingers_on_her_back_cm2": 2.6,
+  "sw_index_on_back_cm2": 1.91,
+  "old_index_never_over": false,
+  "deepest_mm": 8.63,
+  "mouth_minus_her_finger_mm": 8.7,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 8.63 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1719.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 4.43,
+   "edge": 3.01,
+   "back": 3.05
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 2.26,
+  "his_fingers_on_her_back_cm2": 3.05,
+  "sw_index_on_back_cm2": 2.26,
+  "old_index_never_over": false,
+  "deepest_mm": 8.41,
+  "mouth_minus_her_finger_mm": 9.6,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 8.41 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1720.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 5.29,
+   "edge": 3.53,
+   "back": 2.91
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 2.37,
+  "his_fingers_on_her_back_cm2": 2.91,
+  "sw_index_on_back_cm2": 2.37,
+  "old_index_never_over": false,
+  "deepest_mm": 8.22,
+  "mouth_minus_her_finger_mm": 10.9,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 8.22 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1721.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 5.15,
+   "edge": 3.41,
+   "back": 2.62
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 2.44,
+  "his_fingers_on_her_back_cm2": 2.62,
+  "sw_index_on_back_cm2": 2.44,
+  "old_index_never_over": false,
+  "deepest_mm": 7.78,
+  "mouth_minus_her_finger_mm": 12.3,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 7.78 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1722.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 3.94,
+   "edge": 2.64,
+   "back": 2.37
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 2.37,
+  "his_fingers_on_her_back_cm2": 2.37,
+  "sw_index_on_back_cm2": 2.37,
+  "old_index_never_over": false,
+  "deepest_mm": 7.65,
+  "mouth_minus_her_finger_mm": 13.8,
+  "sandwiched": true,
+  "pass": false,
+  "why": [
+   "(a) presses 7.65 mm",
+   "(c) sandwiched"
+  ]
+ },
+ "1723.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 3.1,
+   "edge": 2.22,
+   "back": 2.07
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 2.07,
+  "his_fingers_on_her_back_cm2": 2.07,
+  "sw_index_on_back_cm2": 2.07,
+  "old_index_never_over": false,
+  "deepest_mm": 6.81,
+  "mouth_minus_her_finger_mm": 15.3,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 6.81 mm"
+  ]
+ },
+ "1724.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 3.08,
+   "edge": 1.95,
+   "back": 1.58
+  },
+  "face_window_mm": 3,
+  "turned": true,
+  "his_index_on_her_back_cm2": 1.58,
+  "his_fingers_on_her_back_cm2": 1.58,
+  "sw_index_on_back_cm2": 1.58,
+  "old_index_never_over": false,
+  "deepest_mm": 6.15,
+  "mouth_minus_her_finger_mm": 16.8,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "(a) presses 6.15 mm"
+  ]
+ },
+ "1725.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 2.39,
+   "edge": 1.1,
+   "back": 0.39
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.39,
+  "his_fingers_on_her_back_cm2": 0.39,
+  "sw_index_on_back_cm2": 0.39,
+  "old_index_never_over": false,
+  "deepest_mm": 6.14,
+  "mouth_minus_her_finger_mm": 18.6,
+  "sandwiched": false,
+  "pass": false,
+  "why": [
+   "palm frame: his index over"
+  ]
+ },
+ "1726.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.89,
+   "edge": 0.94,
+   "back": 0.18
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.18,
+  "his_fingers_on_her_back_cm2": 0.18,
+  "sw_index_on_back_cm2": 0.18,
+  "old_index_never_over": true,
+  "deepest_mm": 5.62,
+  "mouth_minus_her_finger_mm": 20.1,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1727.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.71,
+   "edge": 0.91,
+   "back": 0.13
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.13,
+  "his_fingers_on_her_back_cm2": 0.13,
+  "sw_index_on_back_cm2": 0.13,
+  "old_index_never_over": true,
+  "deepest_mm": 4.29,
+  "mouth_minus_her_finger_mm": 21.8,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1728.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.67,
+   "edge": 0.92,
+   "back": 0.11
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.11,
+  "his_fingers_on_her_back_cm2": 0.11,
+  "sw_index_on_back_cm2": 0.11,
+  "old_index_never_over": true,
+  "deepest_mm": 3.54,
+  "mouth_minus_her_finger_mm": 23.3,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1729.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.72,
+   "edge": 0.98,
+   "back": 0.11
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.11,
+  "his_fingers_on_her_back_cm2": 0.11,
+  "sw_index_on_back_cm2": 0.11,
+  "old_index_never_over": true,
+  "deepest_mm": 3.23,
+  "mouth_minus_her_finger_mm": 23.6,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1730.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.69,
+   "edge": 0.99,
+   "back": 0.09
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.09,
+  "his_fingers_on_her_back_cm2": 0.09,
+  "sw_index_on_back_cm2": 0.09,
+  "old_index_never_over": true,
+  "deepest_mm": 2.89,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1731.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.51,
+   "edge": 0.91,
+   "back": 0.03
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.03,
+  "his_fingers_on_her_back_cm2": 0.03,
+  "sw_index_on_back_cm2": 0.03,
+  "old_index_never_over": true,
+  "deepest_mm": 2.44,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1732.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.27,
+   "edge": 0.75,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 1.8,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1733.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 1.09,
+   "edge": 0.62,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 1.32,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1734.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.96,
+   "edge": 0.54,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 1.02,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1735.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.91,
+   "edge": 0.52,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.89,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1736.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.89,
+   "edge": 0.51,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.85,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1737.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.9,
+   "edge": 0.51,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.86,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1738.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.91,
+   "edge": 0.52,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.89,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1739.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.93,
+   "edge": 0.52,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.91,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1740.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.94,
+   "edge": 0.53,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.93,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1741.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.94,
+   "edge": 0.53,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.94,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1742.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.94,
+   "edge": 0.53,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.95,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ },
+ "1743.00 lead2:Left/follow3:Right": {
+  "face_cm2": {
+   "palm": 0.96,
+   "edge": 0.46,
+   "back": 0.0
+  },
+  "face_window_mm": 3,
+  "turned": false,
+  "his_index_on_her_back_cm2": 0.0,
+  "his_fingers_on_her_back_cm2": 0.0,
+  "sw_index_on_back_cm2": 0.0,
+  "old_index_never_over": true,
+  "deepest_mm": 0.0,
+  "mouth_minus_her_finger_mm": 23.5,
+  "sandwiched": false,
+  "pass": true,
+  "why": []
+ }
+}

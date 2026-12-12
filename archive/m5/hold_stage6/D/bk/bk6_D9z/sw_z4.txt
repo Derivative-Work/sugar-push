@@ -1,0 +1,23 @@
+FAIL 1779.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1780.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1781.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1782.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1783.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1784.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1785.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1786.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1787.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1788.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1789.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 1.12, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1790.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1791.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1792.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1793.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1794.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.5}
+FAIL 1795.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.6}
+FAIL 1796.00 lead2:Left/follow3:Right {"sandwiches": [], "his_index_on_her_back_cm2": 0.0, "mouth_minus_her_finger_mm": 4.9}
+FAIL 1796.00 lead2:Right/follow3:Left {"sandwiches": [], "his_index_on_her_back_cm2": 2.0, "mouth_minus_her_finger_mm": 14.1}
+FAIL 1797.00 lead2:Right/follow3:Left {"sandwiches": [], "his_index_on_her_back_cm2": 4.76, "mouth_minus_her_finger_mm": 14.2}
+FAIL 1798.00 lead2:Right/follow3:Left {"sandwiches": [], "his_index_on_her_back_cm2": 3.22, "mouth_minus_her_finger_mm": 14.4}
+FAIL 1799.00 lead2:Right/follow3:Left {"sandwiches": ["his Index2 and Middle3 across her Palm (4244 point pairs)", "his Index3 and Middle3 across her Palm (3298 point pairs)"], "his_index_on_her_back_cm2": 1.81, "mouth_minus_her_finger_mm": 14.4}
+bake /home/antiai-aiclub/Projects/sugar-push/scratch/m3_dance/r42/bk6_D9z/z4 31 joined hand pairs and times, 22 failing
