@@ -44,6 +44,13 @@ entries of `log/production_log.md` and `log/human_interventions.md`.
   `../all-systems-operational` has the latest shared scripts (captures, timing, Remotion, Blender sets, FK/IK posing
   and hand checks in `blender/perf.py`, `contact.py`, `poses.py`); `../ever-present` the depth-guided video route
   (`blender/depth_guide.py`, `scripts/depth_v2v.py`), image-to-video (`scripts/clips.py`) and stills.
+- **Power:** every heavy generation or render run logs GPU and UPS power every 1 s, after Ration Your RAM and Twelve
+  Months (human interventions 94). This covers ComfyUI batches, Blender renders and the rig's rounds of windows,
+  Remotion, WhisperX and the post-filter. Run them through `scripts/power_run.sh <name> '<command>' ...`, which uses
+  nvidia-smi, and `scripts/ups_log.py` for the UPS (apcupsd on the VM host, 192.168.122.1). It writes
+  `log/render_logs/<name>_*` (tracked): the GPU and UPS CSVs, RAM, swap and VRAM, and the energy and peaks per stage
+  in `<name>_power.json`. The production log entry quotes its "Power, whole run" line. Runs that overlap are logged
+  as one run, because the UPS measures the whole machine. A short single-process read isn't a heavy run.
 - **Tools:** Python steps run on this repo's `.venv` (`uv sync`; torch 2.8 cu128, WhisperX 3.8.6; WhisperX needs
   `NLTK_DATA=$PWD/.venv/nltk_data`, kept `go-w`). Captures use Puppeteer (`npm ci`; Chrome from `~/.cache/puppeteer`).
   Blender 5.2 (`blender`), ComfyUI in `~/ComfyUI` (LTX-2.3 22B with the union-control IC-LoRA and upscaler, FLUX.2

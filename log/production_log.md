@@ -43998,3 +43998,42 @@ The human asked again what superseded, regenerable files could be deleted. The d
   5. Then the whip at 203, the 17-window gate with the no-turn check, and production log 201's order.
 - **Disk:** step 5 188 MB, the stage about 4.0 GB; 43 GB free. Step 6 gets 0.5 GB.
 - **Manifest:** nothing new under `renders/` or `archive/` this step; no splice.
+
+## 206. 2026-12-14 — GPU and UPS power logged on every heavy run, after Ration Your RAM and Twelve Months (by the agent; human interventions 94)
+
+- **From Twelve Months** (same author, MIT; read only, nothing changed there):
+  - `scripts/ups_log.py` is byte-for-byte the same as Ration Your RAM's and Twelve Months' (`cmp`). It speaks apcupsd's
+    network protocol to the VM host, 192.168.122.1:3551, using only the standard library, and takes a reading every
+    1 s with a 5 s timeout.
+  - `scripts/power_summary.py` is Twelve Months' (which comes from Ration Your RAM's `gen.py`), with the docstring's
+    provenance line changed. It computes the trapezoid energy, and mean and peak power for the GPU and the UPS, for
+    the run and for each stage.
+  - `scripts/power_lib.sh` and `scripts/power_run.sh` are Twelve Months' with three changes:
+    - The paths are absolute, so the rig can call the wrapper from its scratch folders.
+    - A name can't be reused: the run refuses if any `log/render_logs/<name>_*` exists, so nothing is overwritten.
+    - The RAM sampler is stopped by its PID, not by a marker file.
+- **What a run writes:**
+  - `log/render_logs/<name>_gpu.csv`: nvidia-smi's timestamp, utilization, memory and power, every 1 s, from 3 s
+    before the work to 3 s after.
+  - `<name>_ups.csv`: status, load, watts, line voltage, battery and runtime.
+  - `<name>_stages.tsv`: one line per command.
+  - `<name>_mem.log`: available RAM, swap and VRAM every 2 s.
+  - `<name>_power.json`: the totals.
+  - It prints one memory line, one "Power, whole run" line and one line per stage.
+- **The rule** is in CLAUDE.md under **Power**, and is tracked in git, as Twelve Months does. It covers:
+  - ComfyUI batches, Blender renders and the rig's rounds of windows, Remotion, WhisperX and the post-filter.
+  - Runs that overlap count as one run, because the UPS measures the whole machine. A short single-process read
+    isn't a heavy run.
+- **Test**, while the human's other project had the GPU at 100%. That project is the only real load in these figures.
+  - `python3 -I scripts/ups_log.py --once` at 09:18:44 read ONLINE, 747 W of the 900 W rating (83% load), 100%
+    battery, 4.4 min of runtime. nvidia-smi read 100%, 25,713 MiB, 556 W.
+  - `scripts/power_run.sh power_selftest 'sleep 5' 'pwd'`, called from `scratch/`. The stages ran in the calling
+    directory, and all five files were written.
+  - Output: "Power, whole run: 11 s; GPU 1.65 Wh, mean 541.3 W, peak 559.85 W, peak 25777.0 MiB; UPS 2.035 Wh, mean
+    733.1 W, peak 747.0 W, ONLINE". Memory: lowest available 33.8 GB, peak swap 4.6 GB, peak VRAM 25.1 GB. No UPS
+    reading failed.
+  - Run again with the same name, it refused with exit code 2.
+- **Not changed:** the older ComfyUI and render scripts (`scripts/m4/comfy_up.sh`, `dial2_run.sh`,
+  `stage_render.sh`, `m4_look.sh`) keep their own RAM guards. From now on they're run inside `power_run.sh`.
+- **Held:** the rig's stage 6, step 6 (parts 14 and 15 of the draft section) is waiting for the human
+  (human interventions 93). When it resumes, it runs every round of windows through `power_run.sh`.

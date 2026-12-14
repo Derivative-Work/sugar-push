@@ -1344,3 +1344,33 @@ Append-only. Every human action: when, what, and why.
     - the injury line blocks installing;
     - beat 60's D29.
 - **Done by the agent:** decisions 218; the rig's stage 6 goes on.
+
+## 92. 2026-12-12 — Wait out chapter-one's render
+
+- **Context:** the rig had stopped step 6 of stage 6 (part 14 of the draft section, not yet logged) at 19:50, because
+  chapter-one began a long render at 19:42. The agent had set a wait of up to 6 hours for the machine to go quiet.
+- **What** (verbatim): "yeah it's going to take a lot longer than that, the estimate was at 10 hours when it started.
+  just keep waiting"
+- **Done by the agent:** the wait was extended to 20 hours. The machine was quiet for 15 minutes at 08:04 on
+  2026-12-13, and the rig resumed then.
+
+## 93. 2026-12-13 — Pause once the rig's run ends; the human's other project needs the whole machine
+
+- **What** (verbatim): "Pause work once that run is finished so I can push on a different project which will need the
+  whole machine"
+- **Done by the agent:**
+  - The rig was told to end its step inside the same box, with no optional runs, to stop its runs at once if another
+    project's render began, and to check that none of its Blenders or reads were left running.
+  - It stopped at 09:31:02, when another project's headless Chrome started. Nothing of this project's was left
+    running, and the agent checked this itself.
+  - Nothing has run since: no re-check, no logging of the rig's step, no new step. It all waits on the human.
+
+## 94. 2026-12-14 — Log GPU and UPS power on every heavy run, as Ration Your RAM and Twelve Months do
+
+- **What** (verbatim): "Don't start yet, but for future renders and generation runs, log the GPU and UPS power the same
+  way Ration and Twelve did"
+- **Read as:** every heavy generation or render run logs the GPU (nvidia-smi) and the UPS (apcupsd on the VM host)
+  every second, with energy and peaks per stage, as Twelve Months' `scripts/power_run.sh` does (built after Ration
+  Your RAM). The rig is not to be resumed yet.
+- **Done by the agent:** production log 206. The scripts are `scripts/ups_log.py`, `power_lib.sh`, `power_run.sh` and
+  `power_summary.py`, and the rule is in CLAUDE.md. The rig's next brief will run its windows through `power_run.sh`.
