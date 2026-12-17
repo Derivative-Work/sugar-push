@@ -4587,3 +4587,22 @@ Decisions 218-220.
 - **The leak across passes in E19** stays parked: it lies in the plans the passes build, not in carried state. The 17-window gate will show whether E25 meets it.
 
 **Kept:** decisions 218-220, with his arms XG's within 0.01 mm.
+
+## 222. 2026-12-17 — The whip at 203 keeps its turn and goes back for contact; right to right stays apart; his hand may move off her turned hand to keep apart; a survey of every window before more fixes (agent, from production log 209; for M5)
+
+Decisions 170, 218-221.
+
+**Why** (production log 209):
+- On window v (verse3, the whip at 203), E25n takes her arms from 592 injury frames to 361, with no frame past the line where the base is clear, and the null test passes.
+- But the whip's hold (lead6/follow1) has 12 sandwiched frames against 1, presses to 8.9 mm, and 7 kinks in her arm.
+- lead3/follow5 has three times the base's new fails and twice its presses.
+- lead6's right hand moves up to 23 mm where her right hand turns near it.
+- 84 and 171 each took five steps of fixes, one window at a time.
+
+**Rulings:**
+- **The turn stays at v; the contact is what gets fixed.** Nothing at v is shown or installed until the whip and lead3/follow5 are no worse than the base, under human interventions 91's rules.
+- **The right-to-right pair (lead6/follow1)** is kept apart, as decisions 170 has it, so fewer touching frames there is a gain.
+- **His arms stay the base's within 0.01 mm, with one exception:** his hand may move off her turned hand to keep apart, if his arm adds no injury frame, snap or kink. A read that pulls him toward her turned hand is not that exception; it reads her hand as the table had it (`meet_ref`).
+- **Survey before fixing:** E25n runs on all 17 windows, with the null tests (diagnostic on), and is baked over every joined pair. Holds the base's gate never baked are baked for the base too. The fixes are then grouped by cause, and the 17-window gate follows them.
+
+**Kept:** decisions 218-221.

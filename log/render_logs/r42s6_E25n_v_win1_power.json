@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E25n_v_win1",
+  "run": {
+    "window": [
+      "2026-12-17T10:57:49-05:00",
+      "2026-12-17T11:24:52-05:00"
+    ],
+    "seconds": 1623.0,
+    "gpu": {
+      "energy_wh": 7.567,
+      "samples": 1623,
+      "peak_power_w": 19.02,
+      "mean_power_w": 16.8,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 69.433,
+      "samples": 1624,
+      "failed_samples": 0,
+      "peak_power_w": 180.0,
+      "mean_power_w": 154.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T10:57:52-05:00",
+        "2026-12-17T11:24:50-05:00"
+      ],
+      "seconds": 1618.0,
+      "gpu": {
+        "energy_wh": 7.539,
+        "samples": 1617,
+        "peak_power_w": 19.02,
+        "mean_power_w": 16.8,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 69.191,
+        "samples": 1617,
+        "failed_samples": 0,
+        "peak_power_w": 180.0,
+        "mean_power_w": 154.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./win9.sh 'XG6E25n XG6E25nv 201 212 verse3 lead1,follow3;lead6,follow1;lead3,follow5' & sleep 20; ARM_DIAG_FULL=1 ./win9.sh 'XG6E25d0 XG6E25d0dv 201 212 verse3 lead1,follow3;lead6,follow1;lead3,follow5' & wait"
+    }
+  ]
+}

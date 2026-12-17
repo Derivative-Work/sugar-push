@@ -1,0 +1,82 @@
+{
+  "name": "r42s6_E25n_v_bake1",
+  "run": {
+    "window": [
+      "2026-12-17T11:28:33-05:00",
+      "2026-12-17T11:40:21-05:00"
+    ],
+    "seconds": 707.3,
+    "gpu": {
+      "energy_wh": 3.2,
+      "samples": 708,
+      "peak_power_w": 18.25,
+      "mean_power_w": 16.3,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 42.442,
+      "samples": 706,
+      "failed_samples": 0,
+      "peak_power_w": 324.0,
+      "mean_power_w": 216.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T11:28:36-05:00",
+        "2026-12-17T11:33:31-05:00"
+      ],
+      "seconds": 295.0,
+      "gpu": {
+        "energy_wh": 1.345,
+        "samples": 295,
+        "peak_power_w": 17.56,
+        "mean_power_w": 16.5,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 11.404,
+        "samples": 295,
+        "failed_samples": 0,
+        "peak_power_w": 153.0,
+        "mean_power_w": 139.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake6b.sh XG6E25n bk6_E25nv 'v verse3 lead1,follow3 4011 4244 v' 'v verse3 lead6,follow1 4011 4244 v' 'y verse3 lead3,follow5 4150 4244 v'"
+    },
+    {
+      "window": [
+        "2026-12-17T11:33:31-05:00",
+        "2026-12-17T11:40:18-05:00"
+      ],
+      "seconds": 407.0,
+      "gpu": {
+        "energy_wh": 1.82,
+        "samples": 406,
+        "peak_power_w": 18.25,
+        "mean_power_w": 16.2,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 30.841,
+        "samples": 407,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 273.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "W=4 ./chk6.sh bk6_E25nv XG6E25nv"
+    }
+  ]
+}

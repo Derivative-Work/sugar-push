@@ -44334,3 +44334,143 @@ The human asked again what superseded, regenerable files could be deleted. The d
 - **Next:** stage 6 step 8, the whip at 203 (window v, beats 201-212: lead6/follow1's whip, with lead1/follow3 and lead3/follow5 in the same window). Then the hand-off at 179 and the 17-window gate. Clips to the human at each, as decisions 216 set out.
 - **Disk:** 47 MB; 184 GB free.
 - **Manifest:** nothing new under `renders/` or `archive/`; no splice. The power logs are in git.
+
+## 209. 2026-12-17 — M3/M5: the rig's stage 6 step 8, the whip at 203 (window v): her arms drop from 592 injury frames to 361 with none new, and the null test passes, but the whip couple's contact is clearly worse than the base's (12 sandwiched frames against 1, presses to 8.9 mm, 7 kinks in her arm), as is lead3/follow5's, and lead6's right hand moves up to 23 mm; no clips; next, the 17-window survey before more fixes (built by a subagent, reviewed by the agent; decisions 222)
+
+### Round 42, stage 6, part 18: the whip at 203, E25n on the v window
+
+2026-12-17 10:56 to 11:47, in `scratch/m3_dance/r42`, after production log 208 (commit ba860f8). Nothing installed, committed, deleted or sent by the rig.
+
+#### 18. Stage 6 step 8: the whip at 203, E25n on the v window (the coordinator after part 17)
+- **The order:** part 17 is production log 208 (commit ba860f8), and E25n is the run of record at 84 and 171.
+  - This step runs E25n on the v window (verse3, 201-212, the whip at 203), without `ARM_DIAG_FULL`, and E25d0 there with it as the null test; then bakes and checks for every joined pair (the v and y pieces).
+  - Gates, against XG alone, since there's no E22 there:
+    - his arms XG's to 0.01 mm;
+    - no arm over XG's count, with every frame past the line where XG is clear listed (they block the install, decisions 220-221);
+    - no new flips;
+    - contact on every joined pair no worse than XG on joined, sandwiched, over (human interventions 91 on turned frames), no way out, past 2 and 3 mm, new fails, kinks and apart.
+  - If every gate passes: named close-ups of the whip (lead6/follow1) for the human, with XG's to compare, then mf2. If a gate fails: report and stop.
+  - XG's reference numbers: lead6/follow1 226 joined, her arm past the line on 111, his 0; lead1/follow3 183 joined, his 30, hers 0, with the whip grip's 69 "no way out" frames (4085-4165) XG's own; lead3/follow5 82 joined, his 13, hers 34. In the whip's closed hold his right hand on her back is the main connection, and the joined hands needn't sit in the cup.
+  - A box of 1 h 30 min; disk up to 1 GB.
+- **Method:**
+  - `gate9v.sh <E>` runs the gates against XG alone: `leads7.py`, `people8.py`, `allarms6.py` (XG twice as the references), `herframes9.py` (every arm's frames past the line where XG is clear), `flips7.py`, `cmp6.py` deep on the seven joined pairs, `sw5.py`/`ct5.py` on bkXG's v and y pieces against `out/sw6_`/`ct6_` of the bake, `turned6.py`'s summary, `gap6.py` and `snap6.py`.
+  - `guard6.sh` is guard5.sh with its own stop file.
+  - `herframes9.py <rx XG> <rx run>` lists every arm's frames past the line (joints.py's injury) where XG is clear.
+  - `gap9.py` is gap6.py that skips pieces without the pair, because the v window bakes two couples under the letter v (gap6.py stopped on the first piece without the pair).
+  - XG's own "new fails" come from `turned6.py` over bkXG's 17 v and y pieces through links in `tmp6/bkXGv/` (bkXG untouched), summed with `rx/XGv/table_hold.json` (`out/tn6_XGv.txt`).
+- **Runs** (all from `scratch/m3_dance/r42`, `FZ=fz6_gt`, the code of record):
+  - Windows, `r42s6_E25n_v_win1`: `env -u ARM_DIAG_FULL scripts/power_run.sh r42s6_E25n_v_win1 "./win9.sh 'XG6E25n XG6E25nv 201 212 verse3 lead1,follow3;lead6,follow1;lead3,follow5' & sleep 20; ARM_DIAG_FULL=1 ./win9.sh 'XG6E25d0 XG6E25d0dv 201 212 verse3 lead1,follow3;lead6,follow1;lead3,follow5' & wait"`, 10:57:52-11:24:57; both saved, and each Blender's environment was checked: E25n without the diagnostic, E25d0 with it.
+    - Power, whole run: 1623 s; GPU 7.567 Wh, mean 16.8 W, peak 19.02 W, peak 271.0 MiB; UPS 69.433 Wh, mean 154.0 W, peak 180.0 W, ONLINE.
+  - Bakes and checks, `r42s6_E25n_v_bake1`: `scripts/power_run.sh r42s6_E25n_v_bake1 "./bake6b.sh XG6E25n bk6_E25nv 'v verse3 lead1,follow3 4011 4244 v' 'v verse3 lead6,follow1 4011 4244 v' 'y verse3 lead3,follow5 4150 4244 v'" "W=4 ./chk6.sh bk6_E25nv XG6E25nv"`, 11:28:36-11:40:23 (17 pieces: bake 295 s, checks 407 s).
+    - Power, whole run: 707 s; GPU 3.2 Wh, mean 16.3 W, peak 18.25 W, peak 271.0 MiB; UPS 42.442 Wh, mean 216.8 W, peak 324.0 W, ONLINE.
+  - Reads: `people8.py`, `leads7.py`, `allarms6.py`, `herframes9.py`, `flips7.py`, then `./gate9v.sh E25n > out/gate9v_E25n.txt`, `gap9.py` (`out/gap9v_E25n.txt`, `out/gap9v_E25n_full.txt`) and XG's turned6. Each ran after `quiet.sh` with no Blender on the machine.
+- **Null test** (E25d0 at v with the diagnostic, against XG): every dancer within 0.01 mm. Passes.
+- **Gates, E25n at v against XG.** Gates fail, so there are no clips and no mf2.
+  - **His arms: fail.**
+    - lead6's right arm (elbow, wrist and every right-hand joint) is off XG's at 4161-4174 (14 frames), by 3.54-23.37 mm. The worst is 23.37 mm at 4167, on his right thumb tip.
+    - lead1 and lead3 are XG's to 0.01 mm.
+    - At 4161-4174 the table turns her right hand about 127 degrees in lead6:Left/follow1:Right. That same hand is the one his right hand touches right to right (lead6:Right/follow1:Right 4164-4174, no table, D170). His right hand seems to read her turned hand there, as cup_meet did at 84 before meet_ref. That is a guess, not traced.
+  - **Her arms: pass.**
+    - Total 361 frames past the line against XG's 592.
+    - follow1 Right: 49 (XG 119).
+    - follow5: Right 25 (XG 58), Left 0 (XG 4).
+    - follow6: Right 23 (XG 115), Left 0 (XG 32).
+    - Every other arm equals XG's.
+    - No frame past the line where XG is clear (`herframes9.py`: 0).
+  - **Flips: pass** (none in XG, none in E25n).
+  - **Contact, every joined pair, E25n (XG):**
+    - lead1:Left/follow3:Right: identical to XG. Joined 183, sandwiched 0, over 0, no way out 69 (4011, 4085-4118, 4122, 4129-4145, 4148-4158, 4161-4165), past 2 mm 48, past 3 mm 41, new fails 3 [4011, 4161, 4164] (XG's own 3), no kinks, apart 51 (the same frames).
+    - lead1:Right/follow3:Left: identical. Joined 12, passes, apart 220.
+    - **lead6:Left/follow1:Right, the whip: fails.**
+      - Joined 225 (226).
+      - Sandwiched 12 (1): 4041-4043, 4066-4067, 4071, 4073, 4125, 4127, 4220, 4222-4223.
+      - Index over, raw: 33 (0). Under human interventions 91, the new fails are 12 (0): 4043, 4065, 4067 (palm frame, his index over), 4125-4127, 4190-4192, 4220, 4222-4223. Each presses 3.65-8.92 mm and/or is sandwiched.
+      - No way out: 12, the same frames as XG's (4228, 4231, 4234-4235, 4237-4244).
+      - Past 2 mm 33 (2).
+      - Past 3 mm 15 (0): 4041-4043, 4064-4066, 4068, 4125-4127, 4190-4192, 4222-4223. The deepest is 8.9 mm at 4127 (XG 3.0 at 4223).
+      - Kinks on follow1, none in XG: right elbow 3 [4064-4065, 4223], right wrist 4 [4064-4065, 4127, 4222].
+      - Apart: 8, the same frames (4225-4236), within 1.2 mm of XG's gaps.
+    - lead6:Right/follow1:Left: identical. Joined 84, passes, apart 150.
+    - lead6:Right/follow1:Right (right to right, no table):
+      - Joined 5 (11). Sandwiched 0 (6). Past 3 mm 1, 4166 at 5.5 mm (10, deepest 9.1). New fails 1 [4166] (6 [4165-4170]).
+      - Apart 229 (223): new apart frames are 4164 (7.3 mm), 4165 (5.4), 4171 (6.4), 4172 (9.1), 4173 (20.0) and 4174 (29.6). That is where XG's touch pressed and was sandwiched.
+      - Under "no worse than XG", joined and apart fail here. Every fault count falls.
+    - **lead3:Left/follow5:Right (y): fails.**
+      - Joined 92 (82).
+      - Sandwiched 5 [4188, 4197-4200] (6 [4199-4200, 4203-4206]).
+      - Over 3 [4199-4201] (3 [4200-4202]).
+      - New fails 9 [4188, 4190, 4192, 4197-4200, 4221-4222] (3 [4200-4201, 4223]).
+      - Past 2 mm 23 (12).
+      - Past 3 mm 20 (10; cmp6 counts XG's as 8). The deepest is 22.1 mm at 4210 (XG 21.5 at 4205).
+      - Kinks on follow5, none in XG: right elbow 1 [4220], right wrist 7 [4188-4191, 4199, 4203-4204].
+      - Apart 3 [4206-4208] (13).
+    - lead3:Right/follow5:Left: identical. Joined 30, passes, apart 65.
+  - **Not measured:**
+    - follow6 moves up to 182.14 mm (4069-4242) and follow5 up to 110.00 mm (4023-4244).
+    - follow6 is held by lead4 in this window (lead4:Left/follow6:Right 4011-4225 and lead4:Right/follow6:Left 4011-4213 in the table), but XG's gate bakes no lead4/follow6 piece at v. Her contact there is unmeasured.
+    - follow5's hold with lead3 before 4150 is not baked either.
+- **Not done:** clips and mf2, because the gate fails. Nothing was fixed, committed, installed, deleted or sent.
+- **Estimate for the 17-window gate** (E25n on 17 windows and the 17 null tests with the diagnostic, on today's timings):
+  - Windows:
+    - Today an E25n window took 20-28 min and a null test about 14 min (2-3 at once). That makes 34 windows, or 28 if z, t171 and v stand from parts 17-18 (the same code).
+    - As a queue of 4: about 2.75-3.5 h.
+    - As blocking rounds of 4 (win9.sh's way, 2 E25n and 2 null tests a round, about 30 min each): 7-9 rounds, 3.5-4.5 h.
+    - About 0.6-0.9 kWh on the UPS (154-169 W mean with 2-3 windows).
+  - Bakes: XG's 104 pieces at about 17 s each per bake6b (295 s for 17 today), 4 at once: about 15 min.
+  - Checks (chk6.sh): 17 pieces took 407 s at W=4, so the 104 pieces at 8-12 workers in all take about 20-25 min.
+  - Gate reads: about 30 min, with XG's own turned6 over its 104 pieces through links.
+  - In all, about 4-4.5 h of machine time as a queue, or 5-5.5 h as rounds, plus about 45 min of mine before it starts:
+    - a 17-window gate script from g5_gate.sh's lists;
+    - gap9.py for pieces holding two couples;
+    - the c0 window's sixth field in win9.sh.
+  - Disk: about 0.6 GB (9 MB a window, 2.8 MB a piece).
+- **Files:**
+  - Code and configs: none changed.
+  - New scripts: `guard6.sh`, `gate9v.sh`, `herframes9.py`, `gap9.py`.
+  - Runs: `rx/XG6E25nv`, `rx/XG6E25d0dv`, `bk6_E25nv`, `tmp6/bkXGv/` (links and turned6's files), `out/gate9v_E25n.txt`, `out/gap9v_E25n*.txt`, `out/sw6_`, `ct6_` and `tn6_bk6_E25nv.txt`, `out/tn6_XGv.txt`.
+  - Power: `log/render_logs/r42s6_E25n_v_win1_*`, `r42s6_E25n_v_bake1_*`.
+  - Disk used: about 66 MB.
+- **Slips:**
+  - Some reads ran after `quiet.sh 30` instead of 60 (lead6's joint read, gap9.py, XG's turned6), and some with no fresh `quiet.sh`, only a check that no Blender ran (`allarms6.py`/`herframes9.py`/`flips7.py`, the table read, the full gap9.py read). All ran between 11:26 and 11:45 with no Blender on the machine, and the guard saw no other project.
+  - gate9v.sh's gap6.py calls stopped on the v pieces (two couples under one letter), so the apart gate was run again with gap9.py.
+  - Two wait loops read files not yet written and printed shell errors; they cost nothing.
+- **Time:** 10:55:57-11:46:31 (about 51 min of the 1 h 30 min box). guard6 stopped by its file at 11:46:30. At 11:46:31 no Blender, runner, check or guard of mine was running.
+
+#### Lead agent's review
+- **What I checked myself** (11:47-11:55; the machine quiet, nothing of the rig's running; reads only):
+  - **Joints** (`jdiff.py`):
+    - The null test `XG6E25d0dv` against XG: every dancer 0.000 mm.
+    - E25n against XG: lead6 up to 23.37 mm at 4167 (his right index root), 14 frames over 1 mm; every other lead 0.000 mm; follow0 0.003 mm.
+    - Her moves: follow1 up to 146 mm, follow5 110 mm, follow6 182 mm.
+  - **Every arm, frame by frame** (`armframes.sh`): 592 in XG, 361 in E25n.
+    - Gains: follow1 Right 119 to 49, follow5 Right 58 to 25 and Left 4 to 0, follow6 Right 115 to 23 and Left 32 to 0.
+    - Every other arm is XG's, and no arm has a frame XG lacks.
+  - **Hand flips** (`handflip6.py`): none in either run.
+  - **Contact** (`sw5.py` on `tmp6/bkXGv` and `bk6_E25nv`), every count as the rig found:
+    - the whip, lead6:Left/follow1:Right: sandwiched 1 to 12, over 0 to 33;
+    - lead3:Left/follow5:Right: sandwiched 6 to 5, over 3;
+    - right to right, lead6:Right/follow1:Right: joined 11 to 5, sandwiched 6 to 0;
+    - the rest as XG.
+- **My rulings** (decisions 222):
+  1. **The whip at 203 and lead3/follow5 at v fail, and v goes back for contact.** Neither can be shown or installed as it is.
+     - The whip: sandwiched 12 against 1, 15 frames past 3 mm (to 8.9 mm, against 3.0), 12 new fails under human interventions 91, 7 kinks in her right elbow and wrist.
+     - lead3/follow5: 9 new fails against 3, 20 frames past 3 mm against 10, 8 kinks.
+     - The gain on her arms is large (231 frames), so the turn stays. The contact is what's fixed.
+  2. **Right to right passes.** Decisions 170 keeps that pair apart (no link in the dance there), so fewer touching frames (5 against 11) and the sandwich gone (6 to 0) are what was wanted.
+  3. **lead6's right hand needs its read traced** before the 0.01 mm gate is judged.
+     - If it is the keep-apart moving his hand off her turned hand, it is allowed. His arm must add no injury frame, snap or kink: none so far (his right arm has no injury frames in either run). It is named as the one exception to his 0.01 mm gate.
+     - If a meeting or contact read pulls him toward her turned hand, it gets `meet_ref`'s treatment.
+  4. **Survey before fixing window by window.** 84 and 171 took five steps each, and v fails in new ways.
+     - So E25n now runs on the remaining 14 windows, with the null tests there, and is baked over every joined pair.
+     - That gives one table of what fails where, so the fixes can be grouped by cause. Then the fixes, then the 17-window gate.
+  5. **Holds the base's gate never baked are baked for both XG and E25n:** lead4/follow6 at v, lead3/follow5 before 4150, and any others the survey finds. The gate can't pass what it doesn't measure.
+- **The rig's slips:**
+  - Some reads ran after `quiet.sh 30` instead of 60, and some after only a check for Blenders. No other project was running (the guard saw none).
+  - `gate9v.sh` broke on two couples sharing a piece letter; the rig reran that part with `gap9.py`.
+- **Power:**
+  - the windows, `r42s6_E25n_v_win1`: 1623 s, UPS 69.4 Wh;
+  - the bakes and checks, `r42s6_E25n_v_bake1`: 707 s, UPS 42.4 Wh.
+- **To the human:** no whip clips. Not clean: 12 sandwiched frames, presses to 8.9 mm. A status line.
+- **Next:** stage 6 step 9 (ruling 4): lead6's read traced; the survey on E25n over the remaining windows, null tests and every joined pair. About 5 h of machine time.
+- **Disk:** 66 MB; 184 GB free.
+- **Manifest:** nothing new under `renders/` or `archive/`; no splice. The power logs are in git.

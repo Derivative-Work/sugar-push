@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-17T10:57:52-05:00	2026-12-17T11:24:50-05:00	./win9.sh 'XG6E25n XG6E25nv 201 212 verse3 lead1,follow3;lead6,follow1;lead3,follow5' & sleep 20; ARM_DIAG_FULL=1 ./win9.sh 'XG6E25d0 XG6E25d0dv 201 212 verse3 lead1,follow3;lead6,follow1;lead3,follow5' & wait
