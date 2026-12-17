@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E25n_survey_bake",
+  "run": {
+    "window": [
+      "2026-12-17T14:48:40-05:00",
+      "2026-12-17T14:49:29-05:00"
+    ],
+    "seconds": 49.0,
+    "gpu": {
+      "energy_wh": 0.237,
+      "samples": 50,
+      "peak_power_w": 18.52,
+      "mean_power_w": 17.4,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 1.913,
+      "samples": 50,
+      "failed_samples": 0,
+      "peak_power_w": 153.0,
+      "mean_power_w": 140.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T14:48:43-05:00",
+        "2026-12-17T14:49:26-05:00"
+      ],
+      "seconds": 43.0,
+      "gpu": {
+        "energy_wh": 0.203,
+        "samples": 43,
+        "peak_power_w": 18.45,
+        "mean_power_w": 17.4,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 1.638,
+        "samples": 43,
+        "failed_samples": 0,
+        "peak_power_w": 153.0,
+        "mean_power_w": 140.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "xargs -P 4 -L1 ./bake6b.sh < tmp6/bake10_all.txt > tmp6/bake10_run.log 2>&1; ls -d $(cat tmp6/bake10_dirs.txt) | wc -l"
+    }
+  ]
+}

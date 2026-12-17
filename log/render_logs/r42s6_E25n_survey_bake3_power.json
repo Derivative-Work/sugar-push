@@ -1,0 +1,82 @@
+{
+  "name": "r42s6_E25n_survey_bake3",
+  "run": {
+    "window": [
+      "2026-12-17T14:55:25-05:00",
+      "2026-12-17T17:17:54-05:00"
+    ],
+    "seconds": 8549.0,
+    "gpu": {
+      "energy_wh": 38.803,
+      "samples": 8542,
+      "peak_power_w": 18.4,
+      "mean_power_w": 16.3,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 30.0
+    },
+    "ups": {
+      "energy_wh": 697.422,
+      "samples": 8549,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 293.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T14:55:28-05:00",
+        "2026-12-17T15:28:50-05:00"
+      ],
+      "seconds": 2002.0,
+      "gpu": {
+        "energy_wh": 9.109,
+        "samples": 2002,
+        "peak_power_w": 18.33,
+        "mean_power_w": 16.4,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 104.665,
+        "samples": 2002,
+        "failed_samples": 0,
+        "peak_power_w": 225.0,
+        "mean_power_w": 188.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake10_all2.txt > tmp6/bake10_run3.log 2>&1"
+    },
+    {
+      "window": [
+        "2026-12-17T15:28:50-05:00",
+        "2026-12-17T17:17:51-05:00"
+      ],
+      "seconds": 6541.0,
+      "gpu": {
+        "energy_wh": 29.657,
+        "samples": 6533,
+        "peak_power_w": 18.4,
+        "mean_power_w": 16.3,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 30.0
+      },
+      "ups": {
+        "energy_wh": 592.42,
+        "samples": 6541,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 326.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./chk10.sh 12 $(cat tmp6/bake10_dirs2.txt)"
+    }
+  ]
+}

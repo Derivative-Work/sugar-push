@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-17T14:48:43-05:00	2026-12-17T14:49:26-05:00	xargs -P 4 -L1 ./bake6b.sh < tmp6/bake10_all.txt > tmp6/bake10_run.log 2>&1; ls -d $(cat tmp6/bake10_dirs.txt) | wc -l

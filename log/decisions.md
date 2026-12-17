@@ -4606,3 +4606,31 @@ Decisions 170, 218-221.
 - **Survey before fixing:** E25n runs on all 17 windows, with the null tests (diagnostic on), and is baked over every joined pair. Holds the base's gate never baked are baked for the base too. The fixes are then grouped by cause, and the 17-window gate follows them.
 
 **Kept:** decisions 218-221.
+
+## 223. 2026-12-17 — Every joined hold is the gate; the turned hand's fit in his cup is fixed first; lead6's hand at v is the keep-apart exception (agent, from production log 210; for M5)
+
+Decisions 170, 218-222.
+
+**Why** (production log 210):
+- The survey of all 17 windows on E25n passes every null test exactly.
+- Her arms come to 5878 frames past the line against XG's 8581, summed over the 16 windows (31% fewer). 89 frames are new, in 14 ranges. His arms are XG's.
+- But XG's gate measured only 14% of held frames: 153 of 200 holds were never baked.
+- On those holds her turned hand doesn't sit in his cup. E25n adds 1544 new fails, 1500 sandwiched frames and 1660 frames past 3 mm over XG, on 88 hand pairs. Nearly all fall where that pair's turn is played.
+- One new flip (b follow1 2758), and four of XG's own flips grow (to 4-12 degrees more).
+- lead6's right hand at v is the keep-apart (own_apart) pushing less than XG's, because her turned hand is less in the way. It adds no injury frame, snap or kink. It adds one elbow step over 3 cm (3.16 cm at 4162), inside XG's own run at 4159-4161 and under the window's largest (3.51 cm).
+- Correction to decisions 222's Why: 592 to 361 at v counts every arm. Her arms alone go from 443 to 212, and his are 149 in both.
+
+**Rulings:**
+- **lead6's right hand at v is decisions 222's exception.** His arm may add a one-frame step over 3 cm, if the step continues a run of the base's own steps and is no larger than the window's largest step. The other right-to-right moves (lead4 R at c, t74, r, t22, t126 and t179; lead6 R at t179) get the same ruling once each is traced to own_apart.
+- **Every joined hold is the gate,** not just XG's 104 pieces. A pass is judged per hand pair, over every held frame where either dancer is off the base. The 17-window gate before the install is this survey's.
+- **The fix order:**
+  1. Her turned hand's fit in his cup comes first. Fold in his left hand's small draw toward her turned hand, given meet_ref's treatment, and the turn's seat step on the release ramp. Develop it on the worst unbaked pairs and on v's whip and lead3/follow5, then judge it on the full survey. The ramps (24% of turned frames, where XG's arm was clear) are one lever.
+  2. His hand at the two hold edges (t179 3552, t185 3833-3834), in the same pass if it stays small.
+  3. Her arm under the turn, after 1: the 14 ranges, the new flip, the kinks, and XG's own flips that grow.
+  4. The right-to-right traces and the 0.011 mm at e, traced in the same step.
+- **The bar for the fit:**
+  - every hand pair no worse than the base on sandwiched, index over, new fails, no way out and past 3 mm;
+  - her arms with no new frame past the line beyond the 14 ranges, which go to step 3;
+  - his arms the base's, except under decisions 222's exception.
+
+**Kept:** decisions 218-222. Nothing is installed or shown before the 17-window gate passes.
