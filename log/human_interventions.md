@@ -1379,3 +1379,15 @@ Append-only. Every human action: when, what, and why.
 
 - **What** (verbatim): "Machine is free, keep going"
 - **Done by the agent:** checked the machine (no other project's render, GPU idle, 184 GB free) and resumed the rig at 09:25 to finish stage 6 step 6, with every round run through `scripts/power_run.sh` (human interventions 94). Production log 207.
+
+## 96. 2026-12-17 — Pause the rig before step 10 starts; the human needs the machine back
+
+- **What** (verbatim): "Pause it before it gets started so I can have the machine back"
+- **Done by the agent:**
+  - Stopped the rig at 17:47:55, minutes after sending it stage 6 step 10 (decisions 223). It had launched no run: no
+    power log, no window, no bake. Its last message was about writing a trace script, `winT2.py`, which it hadn't
+    yet saved.
+  - The agent checked the machine itself at 17:48. Nothing of this project's was running: no Blender, no power or
+    memory logger, no guard. The GPU was idle (271 MiB, 25.6 W).
+  - Step 10 waits until the human gives the machine back. The brief stands as sent (production log 210, decisions
+    223), and resuming means sending it again.
