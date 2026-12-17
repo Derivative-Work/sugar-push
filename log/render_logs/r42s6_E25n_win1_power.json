@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E25n_win1",
+  "run": {
+    "window": [
+      "2026-12-17T10:15:32-05:00",
+      "2026-12-17T10:43:50-05:00"
+    ],
+    "seconds": 1698.0,
+    "gpu": {
+      "energy_wh": 7.859,
+      "samples": 1698,
+      "peak_power_w": 18.49,
+      "mean_power_w": 16.7,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 29.0
+    },
+    "ups": {
+      "energy_wh": 75.187,
+      "samples": 1699,
+      "failed_samples": 0,
+      "peak_power_w": 189.0,
+      "mean_power_w": 159.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T10:15:35-05:00",
+        "2026-12-17T10:43:47-05:00"
+      ],
+      "seconds": 1692.0,
+      "gpu": {
+        "energy_wh": 7.832,
+        "samples": 1692,
+        "peak_power_w": 18.49,
+        "mean_power_w": 16.7,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 29.0
+      },
+      "ups": {
+        "energy_wh": 74.957,
+        "samples": 1692,
+        "failed_samples": 0,
+        "peak_power_w": 189.0,
+        "mean_power_w": 159.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./win9.sh 'XG6E25n XG6E25nz 81 91 chorus1 lead2,follow3' 'XG6E25n XG6E25nt171 168 180 chorus2 lead0,follow2;lead5,follow0'"
+    }
+  ]
+}

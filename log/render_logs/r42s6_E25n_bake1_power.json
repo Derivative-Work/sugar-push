@@ -1,0 +1,82 @@
+{
+  "name": "r42s6_E25n_bake1",
+  "run": {
+    "window": [
+      "2026-12-17T10:46:05-05:00",
+      "2026-12-17T10:52:10-05:00"
+    ],
+    "seconds": 365.2,
+    "gpu": {
+      "energy_wh": 1.736,
+      "samples": 366,
+      "peak_power_w": 18.55,
+      "mean_power_w": 17.1,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 21.206,
+      "samples": 364,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 210.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T10:46:08-05:00",
+        "2026-12-17T10:49:36-05:00"
+      ],
+      "seconds": 208.0,
+      "gpu": {
+        "energy_wh": 0.989,
+        "samples": 208,
+        "peak_power_w": 18.55,
+        "mean_power_w": 17.2,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 8.013,
+        "samples": 208,
+        "failed_samples": 0,
+        "peak_power_w": 153.0,
+        "mean_power_w": 139.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake6b.sh XG6E25n bk6_E25nz 'z chorus1 lead2,follow3 1674 1800 z' & ./bake6b.sh XG6E25n bk6_E25nt171 'h chorus2 lead0,follow2 3417 3550 t171' 'i chorus2 lead5,follow0 3457 3590 t171' & wait"
+    },
+    {
+      "window": [
+        "2026-12-17T10:49:36-05:00",
+        "2026-12-17T10:52:08-05:00"
+      ],
+      "seconds": 152.0,
+      "gpu": {
+        "energy_wh": 0.714,
+        "samples": 152,
+        "peak_power_w": 18.29,
+        "mean_power_w": 17.0,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 18.0
+      },
+      "ups": {
+        "energy_wh": 12.974,
+        "samples": 152,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 309.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "W=4 ./chk6.sh bk6_E25nz XG6E25nz & W=4 ./chk6.sh bk6_E25nt171 XG6E25nt171 & wait"
+    }
+  ]
+}

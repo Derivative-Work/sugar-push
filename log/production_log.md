@@ -44260,3 +44260,77 @@ The human asked again what superseded, regenerable files could be deleted. The d
      - the knife-edged turn table.
 - **Disk:** parts 14-16 used about 200 MB. `scratch/m3_dance/r42` is 18 GB in all; 184 GB are free.
 - **Manifest:** nothing new under `renders/` or `archive/`; no splice. The power logs are in git under `log/render_logs/`.
+
+## 208. 2026-12-17 — M3/M5: the rig's stage 6 step 7: E25 without the diagnostic (E25n) passes every gate and is the run of record at both beats; 171 is the approved E22 exactly, 84 is E22 with lead6 and follow6 back on the base; no clips, since no close couple moved (built by a subagent, reviewed by the agent; decisions 221)
+
+### Round 42, stage 6, part 17: E25 without the diagnostic (E25n)
+
+2026-12-17 10:14 to 10:54, in `scratch/m3_dance/r42`, after production log 207 (commit 58a8e9a). Nothing installed, committed, deleted or sent by the rig.
+
+#### 17. Stage 6 step 7: E25 without the diagnostic (E25n; the coordinator after part 16, decisions 221)
+- **The order:** parts 14-16 are production log 207, with decisions 221 (commit 58a8e9a).
+  - E25's code is the code of record (end_reach and meet_ref; E24's snapshot switches off).
+  - `ARM_DIAG_FULL` stays off on every run of record, gate run and install, and on in the null tests, because XG ran with it.
+  - Every gate is measured on the configuration that gets installed.
+  - follow0 Right 3594-3596 and 3600 at 171 block the install; they go to step 2 with her arm's path out of holds.
+  - This step: E25 at 84 and 171 without the diagnostic (E25n), one round of windows and one of bakes and checks, both power-logged, then `gate8.sh E25n` against XG and E22. Expected: at 171, E22's to 0.01 mm for every dancer; at 84, E22's but follow6 and lead6, which are XG's; his arms XG's at both. Clips only for a close couple that moved more than 1 mm from E22; if 171 doesn't come back to E22, report and stop. A box of 45 min; disk up to 0.5 GB.
+- **Method:**
+  - `cfg/XG6E25n.json` is a copy of `cfg/XG6E25.json` (cmp equal), so the windows and the bakes share its name.
+  - The power runs were started with `env -u ARM_DIAG_FULL`; the windows' environments have no `ARM_DIAG_FULL`.
+  - `guard5.sh` is guard4.sh with its own stop file.
+- **Round 1, windows** (`r42s6_E25n_win1`, 10:15:35 to 10:43:47): `rx/XG6E25nz` and `rx/XG6E25nt171`, both saved.
+  - Power, whole run: 1698 s; GPU 7.859 Wh, mean 16.7 W, peak 18.49 W, peak 271.0 MiB; UPS 75.187 Wh, mean 159.4 W, peak 189.0 W, ONLINE.
+  - Memory: lowest available 33.4 GB, peak swap 4.1 GB, peak VRAM 0.3 GB.
+- **Joints (10:45:00), as expected everywhere:**
+  - At 84, E25n is E22's for every dancer but two, both now XG's: follow6 (E22 125.11 mm off at 1715, 43 frames 1646-1726; end_reach) and lead6 (E22 1.07 mm at 1800, frames 1800-1805; meet_ref).
+  - At 171, every dancer is within 0.01 mm of E22.
+  - His arms are XG's to 0.01 mm at both beats.
+  - Against the diagnostic run E25a at 84, only follow3 differs (0.03 mm at 1800, 67 frames 1685-1815), the diagnostic's own. At 171, E25a's 11.58 mm (follow0) and 29.80 mm (follow2) were the diagnostic's.
+- **Round 2, bakes and contact checks** (`r42s6_E25n_bake1`, 10:46:08 to 10:52:12): stage 1 baked `bk6_E25nz` and `bk6_E25nt171` (`bake6b.sh`, `cfg/XG6E25n.json`); stage 2 ran `chk6.sh` on both (W=4 each).
+  - Power, whole run: 365 s; GPU 1.736 Wh, mean 17.1 W, peak 18.55 W, peak 271.0 MiB; UPS 21.206 Wh, mean 210.3 W, peak 333.0 W, ONLINE (stage 1: 208 s, UPS 8.013 Wh; stage 2: 152 s, UPS 12.974 Wh).
+  - Memory: lowest available 34.0 GB, peak swap 4.1 GB, peak VRAM 0.3 GB.
+- **`gate8.sh E25n`** (`logs/gate8_E25n.txt`, 10:53:15): every gate passes.
+  - **His arms:** every lead within 0.01 mm of XG at 84 and 171.
+  - **Her arms:** 84 totals 676 (XG 819, E22 677), with follow6 Right 84 (E22 85) and every other arm E22's; 171 totals 745 (XG 981, E22 745), every arm E22's. No arm is over XG's count or E22's.
+    - At 84 no frame is over XG's.
+    - At 171, follow0 Right's 3594, 3595, 3596 and 3600 are over XG's frames, as in E22. They block the install and go to step 2 with her arm's path out of holds (decisions 221).
+  - **Flips:** none new: 84 none; 171 only XG's own follow0 Right 3600 (78 degrees, as E22; XG 80).
+  - **Contact:** E22's exactly at every close pair.
+    - 84, lead2/follow3: joined 120, sandwiched 1 (1701), past 3 mm 3, new fails 0 and 1 (1745), apart 7, fingertip snap 1684.
+    - 171, lead0/follow2: joined 127, sandwiched 3 (3422, 3544-3545), past 3 mm 12, new fails 7, wrist kinks 4, apart 7, fingertip snap 3545.
+    - 171, lead5/follow0: joined 128, sandwiched 2, past 3 mm 24, new fails 6 and 1, wrist kinks 2, apart 6, fingertip snap 3585.
+  - **Clip ranges against E22:** 0.00 mm for every close couple at both beats.
+- **E25n is the run of record at both beats.** No close couple moved more than 1 mm from E22, so there are no clips and no mf2.
+- **Paths** (scratch/m3_dance/r42):
+  - `cfg/XG6E25n.json`, `guard5.sh`;
+  - `rx/XG6E25nz`, `rx/XG6E25nt171`, `bk6_E25nz`, `bk6_E25nt171`, `out/*_bk6_E25n*`;
+  - `logs/win_XG6E25nz.log`, `logs/win_XG6E25nt171.log`, `logs/gate8_E25n.txt`, `tmp6/power_E25n_win1.out`, `tmp6/power_E25n_bake1.out`, `tmp6/guard_r6.log`;
+  - `log/render_logs/r42s6_E25n_win1_*` and `log/render_logs/r42s6_E25n_bake1_*`.
+- **My time:** 10:14 to 10:54, about 40 min of the 45 min box. No other project ran; the guard saw nothing.
+- **Slips:** none.
+
+#### Lead agent's review
+- **What I checked myself** (10:54-11:00; the machine quiet, nothing of the rig's running; reads only):
+  - **Every dancer's joints** (`jdiff.py`):
+    - E25n against E22 at 171: every dancer 0.000 mm.
+    - At 84: follow6 up to 125.1 mm and lead6 1.07 mm (both now XG's), every other dancer 0.000 mm.
+    - Every lead is 0.000 mm from XG at both beats.
+  - **Every arm, frame by frame** (`armframes.sh`):
+    - 676 at 84 and 745 at 171, against XG's 819 and 981 and E22's 677 and 745.
+    - No arm is over XG's count or E22's, and none has a frame E22 lacks.
+    - Over XG's frames: none at 84; follow0 Right 3594-3596 and 3600 at 171, as in E22 (decisions 221: they block the install).
+  - **Hand flips** (`handflip6.py`): only XG's own follow0 Right 3600 (78 degrees).
+  - **Contact** (`sw5.py` on `bk6_E25nz` and `bk6_E25nt171`):
+    - lead2/follow3: joined 120, sandwiched 1 (1701);
+    - lead0/follow2: joined 127, sandwiched 3;
+    - lead5/follow0: joined 128, sandwiched 2;
+    - all as E22.
+- **Ruling:** E25n (`cfg/XG6E25n.json`, E25's code without `ARM_DIAG_FULL`) is the run of record at beats 84 and 171, as decisions 221 set out. Stage 6's turn is done at both beats, apart from follow0's four frames, which are on step 2's list.
+- **The rig:** every expectation met, inside the box, every heavy round power-logged; no slips.
+- **Power:**
+  - the windows, `r42s6_E25n_win1`: 1698 s, UPS 75.2 Wh (mean 159 W);
+  - the bakes and checks, `r42s6_E25n_bake1`: 365 s, UPS 21.2 Wh (peak 333 W).
+- **To the human:** no clips (no close couple moved); a status line.
+- **Next:** stage 6 step 8, the whip at 203 (window v, beats 201-212: lead6/follow1's whip, with lead1/follow3 and lead3/follow5 in the same window). Then the hand-off at 179 and the 17-window gate. Clips to the human at each, as decisions 216 set out.
+- **Disk:** 47 MB; 184 GB free.
+- **Manifest:** nothing new under `renders/` or `archive/`; no splice. The power logs are in git.
