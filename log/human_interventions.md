@@ -1374,3 +1374,8 @@ Append-only. Every human action: when, what, and why.
   Your RAM). The rig is not to be resumed yet.
 - **Done by the agent:** production log 206. The scripts are `scripts/ups_log.py`, `power_lib.sh`, `power_run.sh` and
   `power_summary.py`, and the rule is in CLAUDE.md. The rig's next brief will run its windows through `power_run.sh`.
+
+## 95. 2026-12-17 — The machine is free; go on
+
+- **What** (verbatim): "Machine is free, keep going"
+- **Done by the agent:** checked the machine (no other project's render, GPU idle, 184 GB free) and resumed the rig at 09:25 to finish stage 6 step 6, with every round run through `scripts/power_run.sh` (human interventions 94). Production log 207.

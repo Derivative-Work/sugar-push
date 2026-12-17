@@ -1,0 +1,82 @@
+{
+  "name": "r42s6_E25_bake1",
+  "run": {
+    "window": [
+      "2026-12-17T09:59:11-05:00",
+      "2026-12-17T10:05:19-05:00"
+    ],
+    "seconds": 368.2,
+    "gpu": {
+      "energy_wh": 1.692,
+      "samples": 369,
+      "peak_power_w": 18.04,
+      "mean_power_w": 16.5,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 21.263,
+      "samples": 366,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 210.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-17T09:59:14-05:00",
+        "2026-12-17T10:02:44-05:00"
+      ],
+      "seconds": 210.0,
+      "gpu": {
+        "energy_wh": 0.967,
+        "samples": 210,
+        "peak_power_w": 18.04,
+        "mean_power_w": 16.6,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 8.112,
+        "samples": 210,
+        "failed_samples": 0,
+        "peak_power_w": 153.0,
+        "mean_power_w": 139.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake6b.sh XG6E25a bk6_E25az 'z chorus1 lead2,follow3 1674 1800 z' & ./bake6b.sh XG6E25a bk6_E25at171 'h chorus2 lead0,follow2 3417 3550 t171' 'i chorus2 lead5,follow0 3457 3590 t171' & wait"
+    },
+    {
+      "window": [
+        "2026-12-17T10:02:44-05:00",
+        "2026-12-17T10:05:17-05:00"
+      ],
+      "seconds": 153.0,
+      "gpu": {
+        "energy_wh": 0.693,
+        "samples": 153,
+        "peak_power_w": 17.76,
+        "mean_power_w": 16.4,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 13.028,
+        "samples": 153,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 308.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "W=4 ./chk6.sh bk6_E25az XG6E25az & W=4 ./chk6.sh bk6_E25at171 XG6E25at171 & wait"
+    }
+  ]
+}

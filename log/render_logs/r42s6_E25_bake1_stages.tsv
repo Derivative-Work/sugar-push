@@ -1,0 +1,3 @@
+start	end	stage
+2026-12-17T09:59:14-05:00	2026-12-17T10:02:44-05:00	./bake6b.sh XG6E25a bk6_E25az 'z chorus1 lead2,follow3 1674 1800 z' & ./bake6b.sh XG6E25a bk6_E25at171 'h chorus2 lead0,follow2 3417 3550 t171' 'i chorus2 lead5,follow0 3457 3590 t171' & wait
+2026-12-17T10:02:44-05:00	2026-12-17T10:05:17-05:00	W=4 ./chk6.sh bk6_E25az XG6E25az & W=4 ./chk6.sh bk6_E25at171 XG6E25at171 & wait

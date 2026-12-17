@@ -4564,3 +4564,26 @@ Decisions 218-219.
   - The leak across the window's passes (lead5 to 92 mm at 84 in some runs; lead6's 1.07 mm at 1800) is found and fixed before the 17-window gate.
 
 **Kept:** decisions 218-219.
+
+## 221. 2026-12-17 — The diagnostic stays off on runs of record and null tests match the base's flags; the cup's meeting reads her unturned hand; installs use the gated bake itself; frames past the line after 171's release block the install (agent, from production log 207; for M5)
+
+Decisions 218-220.
+
+**Why** (production log 207):
+- The parked base XG was run with `ARM_DIAG_FULL=1`. That diagnostic's "not played" scan sets her arm bones, and moves her played arm by 0.01 to 0.14 mm.
+- The runs of record since E16 ran without it. That was the whole of the null test's misses: 0.03 mm at 84, 0.12 to 0.14 mm at 171.
+- At 171, E25 run with the diagnostic moved follow2's hand by up to 30 mm and follow0's by 12 mm against E22. lead0/follow2's sandwiched frames went from 3 to 7. The turn table's choices tip on a tenth of a millimetre.
+- lead6's 1.07 mm at 1800 was the last pass's cup meeting (round 41e) reading follow0's turned fingers.
+- follow0 Right at 171 is past the line at 3594-3596 and 3600, just after lead5/follow0's release, where XG is clear. This has been so since E22 at least. It is the turn running on through the release (decisions 219) as her hand unwinds.
+
+**Rulings:**
+- **The code of record is E25:** `end_reach` (decisions 220) and `meet_ref`. Where the grip turned her hand, the cup's meeting reads her hand as the table had it, so his hand doesn't follow her turn. The snapshot switches (E24) stay off; they changed nothing.
+- **`ARM_DIAG_FULL` stays off** on every run of record, gate run and install.
+  - Null tests run with it on, as XG was, so they test the machinery and not the flag.
+  - Its bug goes to step 2's list for the freeze. Once it is fixed, XG is re-run.
+- **The run of record becomes E25 without the diagnostic (E25n)** at both beats, if its bakes pass `gate8.sh` against E22.
+- **Every gate is measured on the configuration that is installed, and the install uses the gated bake itself.** Any change, even a diagnostic, means the gates are run again.
+- **follow0 Right 3594-3596 and 3600 at 171 block the install**, as 1714 did. They go to step 2 with her arm's path into and out of holds. 3600, the window's last frame, is checked in the 17-window gate's overlap.
+- **The leak across passes in E19** stays parked: it lies in the plans the passes build, not in carried state. The 17-window gate will show whether E25 meets it.
+
+**Kept:** decisions 218-220, with his arms XG's within 0.01 mm.
