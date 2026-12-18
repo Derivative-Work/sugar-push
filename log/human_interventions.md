@@ -1391,3 +1391,12 @@ Append-only. Every human action: when, what, and why.
     memory logger, no guard. The GPU was idle (271 MiB, 25.6 W).
   - Step 10 waits until the human gives the machine back. The brief stands as sent (production log 210, decisions
     223), and resuming means sending it again.
+
+## 97. 2026-12-18 — The machine is free; go on
+
+- **What** (verbatim): "Machine is free, keep going"
+- **Done by the agent:**
+  - Checked the machine at 12:00. No other project was rendering, no Blender was running, the GPU was idle (271
+    MiB, 18.9 W), the load average was 0.09, and 173 GB were free.
+  - Resumed the rig on stage 6 step 10 with the brief as sent (production log 210, decisions 223). Its time limits
+    start from the resume, and every heavy run goes through `scripts/power_run.sh` (human interventions 94).
