@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E26_dev1_chk",
+  "run": {
+    "window": [
+      "2026-12-18T15:29:44-05:00",
+      "2026-12-18T15:49:29-05:00"
+    ],
+    "seconds": 1185.9,
+    "gpu": {
+      "energy_wh": 5.278,
+      "samples": 1186,
+      "peak_power_w": 19.72,
+      "mean_power_w": 16.0,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 106.333,
+      "samples": 1184,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 323.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-18T15:29:47-05:00",
+        "2026-12-18T15:49:27-05:00"
+      ],
+      "seconds": 1180.0,
+      "gpu": {
+        "energy_wh": 5.251,
+        "samples": 1180,
+        "peak_power_w": 19.72,
+        "mean_power_w": 16.0,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 106.091,
+        "samples": 1180,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 323.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./chk11.sh 8 bk11_XG6E26a_t126 bk11_XG6E26a_v bk11_XG6E26a_z bk11_XG6E26a_t209 bk11_XG6E26a_w bk11_XG6E26b_t126 bk11_XG6E26b_v bk11_XG6E26b_z bk11_XG6E26b_a bk11_XG6E26b_t209 bk11_XG6E26b_w bk11X_XG6E26b_t126 bk11X_XG6E26b_v bk11X_XG6E26b_z bk11X_XG6E26b_a "
+    }
+  ]
+}

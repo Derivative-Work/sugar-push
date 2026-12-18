@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E26_dev1_bake",
+  "run": {
+    "window": [
+      "2026-12-18T15:23:48-05:00",
+      "2026-12-18T15:28:20-05:00"
+    ],
+    "seconds": 272.1,
+    "gpu": {
+      "energy_wh": 1.21,
+      "samples": 273,
+      "peak_power_w": 17.43,
+      "mean_power_w": 16.0,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 88.0
+    },
+    "ups": {
+      "energy_wh": 14.044,
+      "samples": 273,
+      "failed_samples": 0,
+      "peak_power_w": 207.0,
+      "mean_power_w": 185.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-18T15:23:51-05:00",
+        "2026-12-18T15:28:17-05:00"
+      ],
+      "seconds": 266.0,
+      "gpu": {
+        "energy_wh": 1.18,
+        "samples": 266,
+        "peak_power_w": 17.43,
+        "mean_power_w": 16.0,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 88.0
+      },
+      "ups": {
+        "energy_wh": 13.807,
+        "samples": 266,
+        "failed_samples": 0,
+        "peak_power_w": 207.0,
+        "mean_power_w": 187.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake11_dev1.txt"
+    }
+  ]
+}

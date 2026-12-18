@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E26_traces",
+  "run": {
+    "window": [
+      "2026-12-18T12:01:20-05:00",
+      "2026-12-18T13:39:40-05:00"
+    ],
+    "seconds": 5900.0,
+    "gpu": {
+      "energy_wh": 26.122,
+      "samples": 5899,
+      "peak_power_w": 23.14,
+      "mean_power_w": 15.9,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 314.928,
+      "samples": 5901,
+      "failed_samples": 0,
+      "peak_power_w": 234.0,
+      "mean_power_w": 192.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-18T12:01:23-05:00",
+        "2026-12-18T13:39:37-05:00"
+      ],
+      "seconds": 5894.0,
+      "gpu": {
+        "energy_wh": 26.094,
+        "samples": 5893,
+        "peak_power_w": 23.14,
+        "mean_power_w": 15.9,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 314.689,
+        "samples": 5894,
+        "failed_samples": 0,
+        "peak_power_w": 234.0,
+        "mean_power_w": 192.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./winq.sh tmp6/queue_e26tr.txt"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E26_dev2",
+  "run": {
+    "window": [
+      "2026-12-18T15:52:00-05:00",
+      "2026-12-18T16:38:08-05:00"
+    ],
+    "seconds": 2768.0,
+    "gpu": {
+      "energy_wh": 12.337,
+      "samples": 2768,
+      "peak_power_w": 20.62,
+      "mean_power_w": 16.0,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 84.0
+    },
+    "ups": {
+      "energy_wh": 140.556,
+      "samples": 2769,
+      "failed_samples": 0,
+      "peak_power_w": 216.0,
+      "mean_power_w": 182.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-18T15:52:03-05:00",
+        "2026-12-18T16:38:05-05:00"
+      ],
+      "seconds": 2762.0,
+      "gpu": {
+        "energy_wh": 12.306,
+        "samples": 2761,
+        "peak_power_w": 20.62,
+        "mean_power_w": 16.0,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 84.0
+      },
+      "ups": {
+        "energy_wh": 140.306,
+        "samples": 2762,
+        "failed_samples": 0,
+        "peak_power_w": 216.0,
+        "mean_power_w": 182.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./winq2.sh tmp6/queue_e26dev2.txt"
+    }
+  ]
+}

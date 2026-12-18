@@ -4634,3 +4634,37 @@ Decisions 170, 218-222.
   - his arms the base's, except under decisions 222's exception.
 
 **Kept:** decisions 218-222. Nothing is installed or shown before the 17-window gate passes.
+
+## 224. 2026-12-18 — No E26 passes and E25n stays the run of record; the right-to-right moves pass; the fit gets a new seat (E27: the roll, his fingers together); if that fails, the choice goes to the human (agent, from production log 211; for M5)
+
+Decisions 170, 218-223; human interventions 91.
+
+**Why** (production log 211):
+- The rig tried three fixes for the fit on the seven development pairs:
+  - gap slabs (E26a);
+  - his fingers opening (E26b);
+  - pushing out of the gap (E26c).
+- None meets decisions 223's bar. E26a and E26c barely change the poses. E26b cuts presses past 3 mm, but it adds sandwiches and index-over almost everywhere and moves his fingertips up to 66 mm.
+- The faults are her turned hand's edge between two of his fingers at 5 to 30 degrees of turn: his finger on the back of her hand and the next one on her palm. Turning about her hand's centre line drops one edge by half the hand's width times the sine of the turn (about 10 mm at 15 degrees) into the gaps of his open, spread hand. A push from the contact moves her into the next finger.
+- All six right-to-right moves (C) are own_apart and meet decisions 223's step rule. Checked by the agent.
+- His left hand's small moves (E) come from the table placing his arm from what the hold carried from the frame before. They are not the cup's meeting read, and they are at most 3.7 mm.
+- D's two spots are tuck edges with her hand turned. Their causes weren't found.
+
+**Rulings:**
+- **E25n stays the run of record.** E26's switches stay off, and its code stays in `fz6_e26/` as a record. meet_ref_any (F's fix at e) is kept for testing.
+- **C passes** as decisions 222's exception.
+- **E and D stay on the list, after the fit.** His 0.01 mm gate stands.
+- **E27, a new seat, on the same seven pairs, under the same bar:**
+  - **E27a, the roll:** her hand turns about the edge that stays on his fingers, not about its centre line.
+  - **E27b, his fingers together:** where her hand turns, his fingers close their spread toward his middle finger.
+    - His hand stays open and does not curl (human interventions 91).
+    - His fingertips may move off the base under decisions 222's exception (no injury frame, snap or kink), with the moves reported.
+    - The human sees it in a clip before any install.
+  - **E27c:** both.
+  - The full survey runs only if one of them meets the bar on the seven pairs.
+- **If no E27 meets the bar, the choice of how to go on goes to the human.** The options would change what the dance looks like:
+  - turn her hand only where contact holds;
+  - give up the turn on some holds;
+  - park the turn as the tucks were (human interventions 87).
+
+**Kept:** decisions 218-223. Nothing is installed or shown before the 17-window gate passes.

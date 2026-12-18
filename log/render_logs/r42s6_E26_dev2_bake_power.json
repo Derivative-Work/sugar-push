@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E26_dev2_bake",
+  "run": {
+    "window": [
+      "2026-12-18T16:41:50-05:00",
+      "2026-12-18T16:48:36-05:00"
+    ],
+    "seconds": 406.2,
+    "gpu": {
+      "energy_wh": 1.783,
+      "samples": 407,
+      "peak_power_w": 17.32,
+      "mean_power_w": 15.8,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 65.0
+    },
+    "ups": {
+      "energy_wh": 28.995,
+      "samples": 405,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 258.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-18T16:41:53-05:00",
+        "2026-12-18T16:48:33-05:00"
+      ],
+      "seconds": 400.0,
+      "gpu": {
+        "energy_wh": 1.751,
+        "samples": 400,
+        "peak_power_w": 17.32,
+        "mean_power_w": 15.8,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 65.0
+      },
+      "ups": {
+        "energy_wh": 28.779,
+        "samples": 400,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 259.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake11b_XG6E26c.txt && ./chk11.sh 8 bk11_XG6E26c_t126 bk11_XG6E26c_v bk11_XG6E26c_z bk11_XG6E26c_a bk11_XG6E26c_t209 bk11_XG6E26c_w "
+    }
+  ]
+}

@@ -44984,3 +44984,190 @@ Equal to XG's: lead2:R/follow4:L, lead4:L/follow6:L.
 - **Next:** stage 6 step 10 (part 20), as ruling 3 orders. The rig's estimate for a full survey pass is about 3.8 h of machine time.
 - **Disk:** 1.87 GB; 182 GB free.
 - **Manifest:** nothing new under `renders/` or `archive/`, so no splice. The power logs are in git.
+
+## 211. 2026-12-18 — M3/M5: the rig's stage 6 step 10: the right-to-right moves pass as the keep-apart; three tries at her turned hand's fit in his hand (E26) fail on the seven development pairs, because her hand's edge drops into the gaps between his spread fingers and a push can't get it out; E25n stays the run of record; next, a new seat (E27: the roll, his fingers together); no clips (built by a subagent, reviewed by the agent; decisions 224)
+
+### Round 42, stage 6, part 20: C, E, F and D traced, and E26 (her turned hand's fit in his cup) on the seven development pairs
+
+2026-12-18 12:00 to 16:52 (sent at 17:46 on 2026-12-17 and paused before anything launched; human interventions 96-97), in `scratch/m3_dance/r42`, after production log 210 (commit 0bcd6c5). Nothing installed, committed, deleted or sent by the rig.
+
+#### 20. Stage 6 step 10: C, E, F and D traced, and E26 (her turned hand's fit in his cup) developed on the seven pairs (the coordinator after part 19, decisions 223)
+- **The order:** part 19 is production log 210 (commit 0bcd6c5).
+  - Decisions 223:
+    - lead6's right hand at v is decisions 222's exception. His arm may add a one-frame step over 3 cm if the step continues a run of the base's own steps and is no larger than the window's largest. The other right-to-right moves (C) get the same ruling once each is traced to own_apart.
+    - Every joined hold is the gate, judged per hand pair over every held frame where either dancer is off XG.
+    - The fix order:
+      - the fit (A), with E's draw given meet_ref's treatment and F's seat step;
+      - D's two spots, if they stay small;
+      - B after A, with the growing flips;
+      - C and the leak traced.
+    - The bar for A:
+      - every hand pair no worse than XG on sandwiched, index over, new fails, no way out and past 3 mm;
+      - her arms with no new frame past the line outside part 19's 14 ranges;
+      - his arms XG's, but for the exception;
+      - no new or growing flip.
+  - Part 19's gates are corrected from now on:
+    - the null tests are exactly 0.000 mm;
+    - a base flip that grows counts like a new flip;
+    - her arms and his are counted apart.
+  - The step:
+    - traces of C, E, F and D in one power-logged queue;
+    - E26 developed on the seven pairs, reported against XG and E25n;
+    - only if they meet the bar, E26 on all 17 windows with null tests if the read changed, every joined hold baked, and the gates with E26, E25n and XG columns.
+  - Limits: 3 h of active work, 8 h of machine time, 3 GB of disk.
+  - The human paused the step at 17:47:55 on 2026-12-17, before anything launched (human interventions 96). It resumed at 12:00 on 2026-12-18 with the machine free (human interventions 97).
+- **The traces** (one queue, `r42s6_E26_traces`, 12:01:23 to 13:39:37; winT2.py, which traces several dancers and frame ranges in one run; calls10.py through tr11.py): E25n (E25nT10_<w>) and the null run without the diagnostic (E25d0T10_<w>: dps 0, ARM_DIAG_FULL off) in the 10 windows the traces need.
+  - The traced runs are E25n exactly: 0.000 mm in all 10 windows.
+  - The null run without the diagnostic is not XG: the diagnostic itself moves some hands. The largest: t22 lead6 0.5286 mm and follow6 0.9537; t179 lead5 0.2725, follow0 0.3491, follow2 0.1457, follow5 0.0212; a lead2 0.007 and lead4 0.0138; the rest followers' fingers under 0.09 mm. So each move below is split three ways (out/tr11_*.txt, out/calls11_*.txt): E25n against XG, E25n against the null run without the diagnostic (the turn's), and that null run against XG (the diagnostic's).
+  - **C, the right-to-right moves: all six are own_apart, and all six meet decisions 223's step rule** (cstep11.py, out/cstep11.txt; elbow and wrist steps over 3 cm, each new one checked for continuing a step of XG's at the frame before or after and being no larger than XG's largest in the window).
+
+    | move | frames own_apart parts them (through _arm_back; directly) | elbow steps over 3 cm, E25n (XG) | wrist steps over 3 cm | new step | rule |
+    |---|---|---|---|---|---|
+    | c lead4 R 1515-1527 | 12; 3 | 5 (5), largest 3.57 (3.57) | 3 (3) | none | met |
+    | r lead4 R 1274-1288 | 15; 4 | 5 (5), 3.66 (3.66) | 0 (0) | none | met |
+    | t22 lead4 R 460-471 | 12; 1 | 15 (15), 6.08 (6.08) | 15 (15) | none | met |
+    | t126 lead4 R 2532-2554 | 23; 6 | 0 (0), 3.00 (3.00) | 2 (2) | none | met |
+    | t179 lead4 R 3654-3672 | 19; 2 | 13 (12), 4.31 (4.31) | 1 (1) | elbow 3660, 3.04 cm (XG 2.73), continues XG's steps, within 4.31 | met |
+    | t179 lead6 R 3676-3690 | 15; 15 | 4 (5), 3.28 (3.34) | 0 (0) | none | met |
+    | v lead6 R (ruled in decisions 223) | | 10 (9), 3.51 (3.51) | 7 (7) | elbow 4162, 3.16 cm (XG 2.89), continues XG's steps, within 3.51 | met |
+  - **E, his left hand drawn toward her turned hand: none of the seven is the cup's meeting read.** The split of each move (his points, mm; frames over 0.01 mm):
+
+    | lead | E25n against XG | the turn's (E25n against the null run without the diagnostic) | the diagnostic's (that null run against XG) | the call |
+    |---|---|---|---|---|
+    | t22 lead6 | 2.508 at 575, 23 frames 457-579 | 2.508 at 575 (index tip), 10 frames 570-579 | 0.529 at 457, 13 frames 457-469 | 570-579 is t28's move (the windows overlap) |
+    | t28 lead6 | 3.742 at 575 (index tip), 21 frames 570-590 | the same | 0.002, none | table_hold > _arm_back, his left elbow 3.30 mm at 577-580, his hand's head 0.00 |
+    | a lead2 | 0.687 at 1840, 13 frames 1839-1851 | 0.690, 13 frames | 0.007, none | table_hold > _arm_back, 0.338 mm at 1839-1845 |
+    | a lead4 | 1.804 at 1988 (index), 14 frames 1982-1995 | 1.810, 12 frames 1984-1995 | 0.014, 4 frames 1982-1985 | none in his arm's bones; his hand's turn, as at e (not traced with his fingers) |
+    | e lead4 | 1.068 at 3981 (index), 13 frames 3970-3982 | the same | 0.000 | table_hold > _arm_back (traced again with his finger joints, winT3.py, rx/E25nT11f_e and rx/E25d0T11f_e): his elbow and wrist unchanged, his hand turned about a degree (at 3981 index 1.01 and 1.07 mm, middle 0.91 and 0.84, thumb 0.54 and 0.82) |
+    | t179 lead5 | 0.608 at 3718, 18 frames 3602-3721 | 0.608, 8 frames 3714-3721 | 0.272, 10 frames 3602-3611 | none in his arm's bones; his hand's turn, as at e (not traced with his fingers) |
+    | t209 lead3 | 0.042 at 4330, 1 frame | the same | 0.000 | table_hold > _arm_back, 0.042 mm at 4330 |
+
+    - Every move is largest at his index finger (its tip or last joint). Most are the turn's; t22's frames 457-469 and t179's 3602-3611 are the diagnostic's.
+    - Every one traced to a call is table_hold > _arm_back: the table placing his left arm, his elbow (t28, 3.30 mm) or his hand's turn (e).
+    - The table places his arm (dance.py line 5914) before the grip turns her hand in the same frame (line 6713), so where table_hold > _arm_back moves his elbow the turn reaches it only through what the hold carries from the frame before. I did not find which carried value this step; meet_ref's treatment can't apply to it as it stands, because it reads no turned hand in that frame.
+  - **F, e lead0 at 3808, is the cup's meeting:** cup_meet > _arm_back, 0.011 mm at his index root. The grip turned her hand by under a twentieth of a degree (recorded as 0.0), so no gt_off was set and meet_ref did not apply, but the seat moved her fingers 0.01 mm. E26 sets meet_ref_any: the cup reads the table's hand wherever the turn moved her hand at all.
+  - **D:** neither spot is small.
+    - t179 lead0: table_hold > _arm_back moves his left hand 58.826 mm at 3552 and 1.159 at 3560 (65.834 mm at his thumb tip, 9 frames 3552-3560, none of it the diagnostic's). The table's record shows why, though not what causes it: at 3552 XG is still in lead0/follow2's tuck exit (weight 0.006, "MM body fa 389 swivel 389 entry 389 xown exit 0.81 xcap"), and E25n has left the tuck a frame early (weight 1.0, "MM xcap"), with her hand turned -159.8 degrees; from 3553 the two records agree.
+    - t185 lead5: table_hold > _arm_back 3.0 to 3.2 mm at 3719-3725; at 3833-3834 XG's own table_hold moves his hand 51.014 and 40.951 mm, and E25n's does not (64.565 mm at his index tip at 3833). Here the table's records agree at 3830-3836 (the exit at 0.54 to 0.94, weight 0.006, her hand turned -475 to -517 degrees in E25n), so the difference is in his hand's placement, not the hold's state; the exit's turn cap stores his hand as the table placed it (line 5923), so it carries nothing from later calls.
+    - Both are in tucks with her hand turned: t179's in lead0/follow2's exit, t185's in lead5/follow0's entry (3719-3725, "II body fa 0 in 0.00 entry 0") and exit (3833-3834). Neither is small, so neither is in E26, and the cause of each is not found.
+- **Where E25n's new faults are on the seven pairs** (sand11.py, out/sand11_dev.txt, from part 19's checks):
+  - Sandwiched: 267 of the 274 new sandwiched frames (the seven pairs, v's and t209's lead3/follow5 both) are between two of his fingers, the other 7 one finger alone; 235 of 274 are at turns of 5 to 30 degrees. The sample sandwich reads "his Index2 and Middle2 across her Palm": her turned hand's edge in the gap between two of his fingers, one on the back of her hand and one on her palm.
+  - Index over: mostly turned-face frames at 5 to 30 degrees (t126 25 of 58, v lead4 35 of 50, z 32 of 44), with v lead6's 28 at 120-150 degrees.
+  - Past 3 mm: deepest at her palm against his middle finger's second joint, or her pinky's tip against his middle finger's tip; t209's and w's deepest are palm to palm at 60-120 degrees.
+  - No way out: 1 frame (a, at 0-5 degrees).
+- **E26, three tries at the fit** (the code fz6_e26: a copy of fz6_gt with switches that are off unless set; fz6_gt is untouched):
+  - **E26a (cfg/XG6E26a.json): the gaps between his fingers read as solid in the seat's check, and meet_ref_any.**
+    - The gap between each two neighbouring fingers of his (index-middle, middle-ring, ring-pinky; each phalanx) is a slab as thick as the fingers (half thicknesses 9.5, 8.5 and 7.5 mm by phalanx), between the two fingers' axes (10 to 90 per cent of the way across) and along them.
+    - The seat fix reads the deeper of his skin and the slabs. The slabs are measured against the table's own hand, so a turned hand may go no deeper into a gap than the table's did.
+    - meet_ref_any is F's fix: the cup's meeting reads the table's hand wherever the turn moved her hand at all.
+    - Why: the faults are her turned hand's edge in the gap between two of his fingers, at small turns, and the seat fix as it stood pushed her off one finger into the next. At t126 the fix hits its 12 mm cap with her hand still 4.2 to 5.3 mm deeper than its target (seat_res_mm, 2502, 2529, 2538, 2548, 2612).
+  - **E26b (cfg/XG6E26b.json): E26a, and his fingers open as her hand turns** (cup_open). His fingers straighten halfway, the thumb 0.3 of that, by a smooth step of her hand's turn from 3 to 25 degrees, no faster than 0.1 a frame; the cup's meeting reads his fingers as they were.
+    - This moves his hand off XG wherever her hand turns (25 to 66 mm at his fingertips), so it would need a ruling like decisions 222's exception.
+  - **E26c (cfg/XG6E26c.json): E26a with the gap's push preferred.** Where her hand is in a gap deeper than the table's hand by over 1 mm, the seat fix pushes out of the gap along the slab's normal. It also records the gap's depth (gt crev_mm: after the fix, the table's, before the fix; seat_fix_mm).
+- **The development runs** (`r42s6_E26_dev1`: E26a and E26b on v, t126, z, a, w and t209, plus e's finger trace; `r42s6_E26_dev2`: E26c on the same six; rx/XG6E26{a,b,c}s<w>).
+  - Against E25n: E26a moves only followers' hands, and only on a few frames (v follow5 and follow6 8 frames each, t126 follow5 101 and follow1 21, t209 follow5 52; no lead but t126 lead4, 0.20 mm on 5 frames, and t209 lead3, 0.26 mm on 1). E26c moves a few more (v follow1 132 frames). E26b moves every lead's fingers 25 to 66 mm, and every follower more.
+  - The bakes cover only the held frames where a run is not E25n (plan11b.py; elsewhere its contact is E25n's, dev11b.py). E26a needs 18 pieces, E26b 46 (8 of them XG's, where part 19 had no piece) and E26c 27. Checks: chk11.sh.
+  - **The seven pairs** (out/dev11b_XG6E26{a,b,c}.txt and .json): frames held and off XG; then each gate as E26a / E26b / E26c (E25n) [XG], over E26a's frames (where E26b's frames give E25n or XG a different count, "b:" gives it).
+
+    | pair | frames (a/b/c) | sandwiched | over | new fails | no way out | past3 |
+    |---|---|---|---|---|---|---|
+    | t126 lead6:Left/follow0:Right | 159/164/159 joined | 68 / 85 / 68 (68) [0] | 58 / 72 / 58 (58) [0] | 71 / 87 / 71 (71) [0] | 0 / 0 / 0 (0) [0] | 33 / 30 / 33 (33) [0] |
+    | v lead4:Left/follow6:Right | 147/147/147 joined | 51 / 120 / 51 (51) [3] | 51 / 103 / 50 (51) [1] | 55 / 108 / 54 (55) [1] | 0 / 0 / 0 (0) [0] | 53 / 19 / 53 (53) [2] b: (52) [2] |
+    | z lead0:Left/follow1:Right | 115/116/115 joined | 58 / 87 / 58 (58) [0] | 44 / 63 / 44 (44) [0] | 53 / 67 / 53 (53) [0] | 0 / 0 / 0 (0) [0] | 38 / 15 / 38 (38) [0] |
+    | a lead3:Left/follow4:Right | 89/86/89 joined | 39 / 52 / 39 (39) [0] | 22 / 44 / 22 (22) [0] | 39 / 47 / 39 (39) [0] | 1 / 0 / 1 (1) [0] | 37 / 11 / 37 (37) [1] |
+    | v lead6:Left/follow1:Right | 155/136/154 joined | 12 / 48 / 25 (12) [0] | 33 / 19 / 12 (33) [0] | 12 / 47 / 21 (12) [0] | 0 / 0 / 0 (0) [0] | 15 / 40 / 22 (15) [0] |
+    | v lead3:Left/follow5:Right | 106/103/106 joined | 14 / 33 / 15 (14) [6] b: (12) [6] | 8 / 25 / 7 (8) [3] b: (7) [3] | 18 / 36 / 19 (18) [3] b: (17) [3] | 0 / 0 / 0 (0) [0] | 28 / 33 / 28 (28) [10] b: (26) [10] |
+    | t209 lead3:Left/follow5:Right | 144/148/144 joined | 11 / 30 / 11 (13) [19] | 11 / 16 / 11 (11) [6] | 17 / 25 / 18 (18) [10] | 7 / 0 / 7 (8) [9] | 52 / 46 / 53 (52) [20] |
+    | w lead3:Left/follow3:Right | 111/106/111 joined | 29 / 25 / 29 (29) [0] b: (28) [0] | 18 / 14 / 18 (18) [0] b: (17) [0] | 28 / 22 / 28 (28) [0] b: (27) [0] | 0 / 0 / 0 (0) [0] | 19 / 19 / 19 (19) [1] |
+
+  - The couples' other hand pairs are also worse than XG, as they were in E25n: t126 lead6 R/follow0 L, v lead4 R/follow6 L, z lead0 R/follow1 L, v and t209 lead3 R/follow5 L (E26a: 5 pairs, E26b: 4, E26c: 5).
+  - **No E26 meets the bar on any of the seven pairs**, so there is no survey, null test or gate table this step. E25n stays the run of record.
+    - E26a is E25n but for a handful of frames. The gap slabs almost never decide the seat. In E26c's record (crev_mm), the table's own hand reads 13.0 to 19.3 mm into the slabs on every held frame of t126, v (lead4's and the whip's) and z (at w, 0.5 to 17.5), because in his cup her hand already sits inside the space the slabs mark.
+    - So the turned hand, before the seat fix, is never deeper than the table's by over 1 mm: 0 of 142, 141, 106 and 150 frames, 4 of 123 at w. E26c's changes come from the fix's own steps passing into a gap. The slabs as built can't tell the wedge from the cup.
+    - E26c's few pushes make the whip worse: v lead6:L/follow1:R sandwiched 25 against E25n's 12, new fails 21 against 12, past 3 mm 22 against 15.
+    - E26b, his fingers open, cuts past 3 mm where the cup was tight: v lead4 53 to 19, z 38 to 15, a 37 to 11, v lead4 R/follow6 L 24 to 2, z R/L 21 to 5. But it adds sandwiches and index over almost everywhere (v lead4 51 to 120 sandwiched, 51 to 103 over), and his fingers leave XG by up to 66 mm. Opening his fingers lets her turned hand slide between them rather than stop on them.
+    - Where XG has none (t126, z, a, w and the whip have 0 sandwiched on these frames), E25n has 12 to 68. No setting of these three switches comes near that: the fit at turns of 5 to 30 degrees needs a different seat, not a stronger push.
+  - Not done this step, for the next ruling: B (the growing flips), the leak in E's table_hold > _arm_back (which carried value of the hold's carries the turn into his arm the frame after), and D's two tuck exits.
+- **What is new on disk:**
+  - Code: fz6_e26/ (a copy of fz6_gt; dance.py with crevice, meet_ref_any, cup_open and the crevice record; old_dance_s6s10_E26a.py and old_dance_s6s10_E26c.py are its earlier states).
+  - Scripts: winT2.py, winT3.py, winq2.sh, tr11.py, tr11b.py, cstep11.py, sand11.py, gate11.py (written, not used: no run met the contact bar), plan11.py, plan11b.py, dev11.py, dev11b.py, chk11.sh, guard9.sh. guard8.sh is broken and was not used past 12:04:49.
+  - Configs: cfg/XG6E26a.json, XG6E26b.json, XG6E26c.json.
+  - Runs: rx/E25nT10_<w> and rx/E25d0T10_<w> (10 windows), rx/E25nT11f_e and rx/E25d0T11f_e, rx/XG6E26{a,b}s<w> and rx/XG6E26cs<w> (6 windows).
+  - Bakes: bk11_XG6E26{a,b,c}_<w>, bk11X_XG6E26b_<w>.
+  - Outputs: out/tr11_*.txt, out/calls11_*.txt, out/tr11f_e_lead4.txt, out/calls11f_e_lead4.txt, out/cstep11.txt, out/sand11_dev.txt, out/dev11b_XG6E26{a,b,c}.txt and .json.
+  - Queues and plans: tmp6/queue_e26tr.txt, queue_e26dev1.txt, queue_e26dev2.txt, bake11b_*.txt, plan11b_*.json, bake11_dev1.txt (plan11.py's first plans, bake11_XG6E26{a,b}.txt, were not baked).
+  - About 0.66 GB in all; 173 GB free.
+- **Power** (log/render_logs/r42s6_E26_*):
+  - traces: "Power, whole run: 5900 s; GPU 26.122 Wh, mean 15.9 W, peak 23.14 W, peak 271.0 MiB; UPS 314.928 Wh, mean 192.1 W, peak 234.0 W, ONLINE"
+  - dev1: "Power, whole run: 5360 s; GPU 23.727 Wh, mean 15.9 W, peak 23.34 W, peak 271.0 MiB; UPS 280.272 Wh, mean 188.3 W, peak 225.0 W, ONLINE"
+  - dev1_bake: "Power, whole run: 272 s; GPU 1.21 Wh, mean 16.0 W, peak 17.43 W, peak 271.0 MiB; UPS 14.044 Wh, mean 185.6 W, peak 207.0 W, ONLINE"
+  - dev1_chk: "Power, whole run: 1186 s; GPU 5.278 Wh, mean 16.0 W, peak 19.72 W, peak 271.0 MiB; UPS 106.333 Wh, mean 323.0 W, peak 333.0 W, ONLINE"
+  - dev2: "Power, whole run: 2768 s; GPU 12.337 Wh, mean 16.0 W, peak 20.62 W, peak 271.0 MiB; UPS 140.556 Wh, mean 182.8 W, peak 216.0 W, ONLINE"
+  - dev2_bake (bakes and checks): "Power, whole run: 406 s; GPU 1.783 Wh, mean 15.8 W, peak 17.32 W, peak 271.0 MiB; UPS 28.995 Wh, mean 258.1 W, peak 333.0 W, ONLINE"
+  - Machine time 15892 s (4.41 h) of the 8 h.
+- **Slips:**
+  - guard8.sh (the guard that stops my own Blenders if another project starts) read /proc/<pid>/stat wrongly and protected nothing from 12:01:20 to 12:04:49; guard9.sh replaced it. No other project ran.
+  - chk11.sh's first build dropped the ulimit line; it was put back before any use.
+  - tmp6/winT_src_for_T2.py is a stray copy of winT.py.
+  - Two counts written before they were checked: E26's code comment said 245 of 286 sandwiched frames between two fingers, 246 at 5 to 30 degrees (it is 267 of 274 and 235; corrected, with an old_ copy), and my first draft of this part said 254 of 268 and 230.
+  - The checks after dev1's bakes ran as their own power-logged run, but part 19 had run its checks without one.
+
+#### Lead agent's review
+- **What I checked myself** (16:52-17:10). The machine was quiet: `othbusy.sh` was empty, and nothing of the rig's was running; no Blender was up. Reads only.
+  - **The traces** (`jdiff.py`, `XG6E25ns<w>` against `E25nT10_<w>`): 0.000 mm in all 10 windows. The traced runs are E25n.
+  - **C, his right elbow** (my own count from the joints, steps over 3 cm, E25n (XG)):
+    - c 5 (5), r 5 (5), t22 15 (15), t126 0 (0);
+    - t179 lead4 13 (12): the new one is 3660 at 3.04 cm, right after XG's own run at 3655-3659, and under XG's largest, 4.31;
+    - t179 lead6 4 (5);
+    - v 10 (9).
+    - As the rig found: all seven meet decisions 223's step rule.
+  - **E26's poses against E25n** (joints, per development pair, either dancer over 0.01 mm):
+    - E26a is off E25n on 0 to 18 held frames per pair, but t209's 35. On a and the whip it's 0. So E26a reads as E25n because its poses barely change, not because of a counting shortcut.
+    - E26c is off on 1 to 124 held frames.
+    - E26b is off on 88 to 157. Its leads' fingers are up to 66 mm off XG (a lead0 66.0, t209 lead3 64.8), as the rig says.
+  - **The bakes' coverage:**
+    - E26a's and E26c's pieces cover every held frame where the run differs from E25n, but 1 to 2 at t209 and w.
+    - E26b's miss 24 at the whip and 3 to 12 elsewhere. I counted by E25n's held frames; E26b's own differ where his fingers open.
+    - None of this changes the verdict.
+  - **The seven pairs, whole holds** (my own count from the raw sw_/ct_/tn_ json, `devcount.py`):
+    - E26a and E26c are the rig's table to the frame.
+    - E26b is within 2 to 3 frames of it (its held frames differ).
+    - XG's whip has 1 sandwiched frame over the whole hold, 0 on E26a's frames, as part 19 had.
+  - **The guard** (`tmp6/guard_r10b.log`): no other project from 12:04 to 16:51. Its one line is our own Blender ending. guard8's 12:01-12:04 gap falls between my own checks at 12:00 and 12:12; neither found another project.
+  - **Power:** the six lines match their `_power.json`. In all: 15892 s, UPS 885.1 Wh.
+- **What it means:**
+  - The new faults are her turned hand's edge between two of his fingers at 5 to 30 degrees of turn: one of his fingers on the back of her hand and the next on her palm.
+  - That is what a turn about her hand's centre line does. One edge drops by half her hand's width times the sine of the turn: about 10 mm at 15 degrees and 19 at 30 for a 7.5 cm palm. It drops into the gaps of his open, spread hand (human interventions 91's high five).
+  - A push from the contact can't fix that: in a gap the nearest skin is the next finger, so the push moves her into it. The rig's slabs couldn't tell the gap from the cup, and opening his fingers wider let her hand slide further between them.
+  - The seat itself has to change, as the rig says.
+- **My rulings** (decisions 224):
+  1. **No E26 passes, so E25n stays the run of record.** E26's switches stay off. Its code stays in `fz6_e26/` as a record, and meet_ref_any (F's fix) is kept for testing at e.
+  2. **C passes.** All six right-to-right moves are own_apart and meet decisions 223's step rule, so they are decisions 222's exception.
+  3. **E isn't meet_ref's kind:** the table places his left arm from what the hold carried from the frame before. It's a leak of the turn into his arm, at most 3.7 mm (t28). His 0.01 mm gate stands, so E stays on the list after the fit.
+  4. **D stays on the list after the fit.** Both spots are tuck edges with her hand turned, and the causes aren't found.
+  5. **The fit gets a new seat, E27, with three switches on the same seven pairs and the same bar:**
+     - **E27a, the roll:** her hand turns about the edge that stays on his fingers, not about its centre line, so the other edge lifts off instead of dropping into his finger gaps.
+     - **E27b, his fingers together:** where her hand turns, his fingers close their spread toward his middle finger, so there's no gap to wedge into.
+       - His hand stays open and doesn't curl, as human interventions 91 has it.
+       - His fingertips may move off XG for this under decisions 222's exception (no injury frame, snap or kink), with the moves reported.
+       - The human sees it in a clip before any install.
+     - **E27c:** both.
+  6. **If no E27 meets the bar,** the choice of how to go on goes to the human. Ten steps of stage 6 have gone into the hold, and the alternatives change what the dance looks like: turn her hand only where it keeps contact, give up the turn on some holds, or park it as the tucks were.
+- **The rig's slips:**
+  - guard8 protected nothing for 3.5 min (12:01-12:04); no other project ran.
+  - It wrote two counts before checking them; they were corrected, and the code comment has an old_ copy.
+  - It left a stray copy of winT.py.
+  - chk11.sh's ulimit line was dropped and then restored before use.
+  - It stopped at the bar as briefed, and spent 4.4 h of machine time out of 8.
+- **Power** (one heavy run at a time):
+  - the traces, `r42s6_E26_traces`: 5900 s, UPS 314.9 Wh;
+  - E26a and E26b, `r42s6_E26_dev1`: 5360 s, UPS 280.3 Wh;
+  - their bakes, `r42s6_E26_dev1_bake`: 272 s, UPS 14.0 Wh;
+  - their checks, `r42s6_E26_dev1_chk`: 1186 s, UPS 106.3 Wh;
+  - E26c, `r42s6_E26_dev2`: 2768 s, UPS 140.6 Wh;
+  - its bakes and checks, `r42s6_E26_dev2_bake`: 406 s, UPS 29.0 Wh.
+  - In all: 15892 s, UPS 885.1 Wh.
+- **To the human:** no clips, since nothing is clean. A status line.
+- **Next:** stage 6 step 11 (part 21), E27, as ruling 5 orders.
+- **Disk:** 0.69 GB; 173 GB free.
+- **Manifest:** nothing new under `renders/` or `archive/`, so no splice. The power logs are in git.
