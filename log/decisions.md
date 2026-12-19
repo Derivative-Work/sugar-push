@@ -4751,3 +4751,42 @@ Decisions 218-225; human interventions 91, 98.
 - the injury line blocks installing;
 - beat 60 keeps D29;
 - nothing is installed or shown as final before the 17-window gate passes and the human has seen the clips.
+
+## 227. 2026-12-19 — The survey's stops are E25n's own faults; her kinks become named faults; the roll is tried on the run of record's turns (E27e); the gate against E27a is per window (agent, from production log 213; for M5)
+
+Decisions 218-226; human interventions 91, 98.
+
+**Why** (production log 213):
+- The survey of E27a on every window stopped on two of the brief's conditions.
+  - **A flip grows:** five flips, all E25n's (group B), one of them grown by the roll (follow4 Right 1495, 72 to 78 degrees; XG 67).
+  - **Palm-to-palm frames are off XG:** by under 0.62 mm on 275 frames, with XG's contact counts. E25n drifts the same way, to 2.11 mm (group E).
+  - The agent's brief was stricter than meant: the palm-to-palm rule is about contact.
+- **The null tests are exact, and his arms are XG's.** Her arms: 5603 frames past the line (E25n 5878, XG 8581), with seven new holds past the line outside the 14 ranges.
+- **Song-wide, the roll does less than on the seven development pairs.** Over all held frames against E25n: sandwiched a fifth fewer, index over two fifths fewer, new fails an eighth fewer, past 3 mm about the same.
+- **E27a's turn scan reads the rolled hand, so its turns differ from E25n's.** That makes the hand-off at 179 much worse (lead6:L/follow1:R sandwiched 31 against 0), and four of the seven new arm holds come from it.
+- **Her kinks are mostly the turn's:** E25n 472 new against XG, E27a 504 (the agent's count). They weren't on the gate's tables. Part 21's kink check read only the leads.
+
+**Rulings:**
+- **Part 22 is accepted.**
+- **Palm-to-palm frames pass when their contact counts are XG's.** Joint drift under 1 mm is named with E.
+- **Flips gate against E25n.** XG's are named under B.
+- **Her kinks are named per clip and reported against XG and E25n on every gate.** Fixing them is B's, after the clips.
+- **E27e: E27a with the turn's scan reading the unrolled hand.** The roll is played on the played hand only, so the turns are E25n's.
+  - **Development on eight windows:** w, a, b, t22, t171, t179, z and v. These hold the new arm frames or the clips.
+  - **Judged against E27a, in order:**
+    1. her new arm frames past the line;
+    2. contact over all held frames (sandwiched, index over, new fails, past 3 mm), in total and at the hand-off;
+    3. kinks.
+  - **If E27e is better, it is surveyed on the other windows and becomes the run of record.**
+  - **Then E28** (the roll cut, 2 h of machine time) on the arm frames left, then the clips with every named fault.
+- **The gate against E27a is per window, not per pair** (amending decisions 226):
+  - A run passes if no window's totals over all held frames (sandwiched, index over, new fails, past 3 mm) exceed E27a's.
+  - Any pair over E27a's is named with its frames.
+  - This is because a change of turn plan moves faults between pairs.
+
+**Kept:**
+- decisions 218-226;
+- the roll, the human's choice (human interventions 98);
+- palm-to-palm strict on contact, and nobody grabs;
+- the injury line blocks the install;
+- nothing installed before the human has seen the clips.

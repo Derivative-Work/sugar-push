@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27a_survey_bake",
+  "run": {
+    "window": [
+      "2026-12-19T15:05:13-05:00",
+      "2026-12-19T16:20:02-05:00"
+    ],
+    "seconds": 4488.7,
+    "gpu": {
+      "energy_wh": 25.42,
+      "samples": 4487,
+      "peak_power_w": 76.62,
+      "mean_power_w": 20.4,
+      "peak_mem_mib": 731.0,
+      "peak_util_pct": 65.0
+    },
+    "ups": {
+      "energy_wh": 377.535,
+      "samples": 4488,
+      "failed_samples": 0,
+      "peak_power_w": 378.0,
+      "mean_power_w": 302.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T15:05:16-05:00",
+        "2026-12-19T16:20:00-05:00"
+      ],
+      "seconds": 4484.0,
+      "gpu": {
+        "energy_wh": 25.358,
+        "samples": 4481,
+        "peak_power_w": 76.62,
+        "mean_power_w": 20.4,
+        "peak_mem_mib": 731.0,
+        "peak_util_pct": 65.0
+      },
+      "ups": {
+        "energy_wh": 377.204,
+        "samples": 4483,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 303.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake13_XG6E27a.txt && ./chk11.sh 7 bk13_XG6E27a_c bk13_XG6E27a_r bk13_XG6E27a_w bk13_XG6E27a_z bk13_XG6E27a_a bk13_XG6E27a_b bk13_XG6E27a_e bk13_XG6E27a_t22 bk13_XG6E27a_t28 bk13_XG6E27a_t74 bk13_XG6E27a_t126 bk13_XG6E27a_t171 bk13_XG6E27a_t179 bk13_XG6E27a_t185 bk13_XG6E27a_t209 bk13X_XG6E27a_c bk13X_XG6E27a_w bk13X_XG6E27a_z bk13X_XG6E27a_a bk13X_XG6E27a_e bk13X_XG6E27a_t22 bk13X_XG6E27a_t28 bk13X_XG6E27a_t74 bk13X_XG6E27a_t126 bk13X_XG6E27a_t171 bk13X_XG6E27a_t179 bk13X_XG6E27a_t185 "
+    }
+  ]
+}

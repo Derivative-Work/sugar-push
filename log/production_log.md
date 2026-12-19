@@ -45380,3 +45380,381 @@ Equal to XG's: lead2:R/follow4:L, lead4:L/follow6:L.
 - **To the human:** no clips, since nothing is clean. The choice under decisions 224.
 - **Disk:** 0.76 GB; 172 GB free.
 - **Manifest:** nothing new under `renders/` or `archive/`, so no splice. The power logs are in git.
+
+## 213. 2026-12-19 — M3/M5: the rig's stage 6 step 12, the survey of the roll (E27a) on every window: the null tests are exact and her arms come to 5603 frames past the line (E25n 5879, XG 8582), but the survey stops before the fix and the clips (a flip grows, the palm-to-palm frames drift under 0.62 mm); song-wide the roll cuts the finger-gap frames by a fifth, not half, and its plan changes the turns, which makes the hand-off at 179 worse; next, the roll on the run of record's turns (E27e); no clips (built by a subagent, reviewed by the agent; decisions 227)
+
+### Round 42, stage 6, part 22: the survey of E27a on every window, stopped before the fix and the clips
+
+2026-12-19 13:00 to 16:30 (started once Twelve Months' render had ended and the machine had been idle 15 minutes; human interventions 98), in `scratch/m3_dance/r42`, after production log 212 (commit 19286bc) and human interventions 98 (commit dfe00ec). Nothing installed, committed, deleted or sent by the rig.
+
+#### 22. Stage 6 step 12: the survey of E27a on every window, its added arm frames (E28), and the clips (the coordinator after part 21, decisions 226)
+- **The order:** part 21 is production log 212 (commit 19286bc), with decisions 225. Human interventions 98: "Keep the roll, faults named (option 1). Wait for Twelve Months to finish its render and go idle before you pick this back up." The coordinator restarted the step at 13:00 on 2026-12-19, with the machine free of other projects' renders for 15 minutes (load 0.08, GPU idle, 62 GB free on home).
+  - Decisions 226:
+    - E27a (cfg/XG6E27a.json, fz6_e27) is stage 6's run of record, in place of E25n.
+    - On turned frames the roll's contact faults are counted per hold and named, not gated: sandwiched, index over, new fails, no way out, past 2 and 3 mm with the deepest. No later change may add to them; every fix is gated against E27a's own counts, pair by pair. The human judges them by eye in clips before any install.
+    - On palm-to-palm frames the strict rules and XG's counts hold (human interventions 55-56, 91). Nobody grabs, anywhere.
+    - Her arms: no frame past the line that XG doesn't have, beyond production log 210's 14 ranges. His arms: XG's, but under decisions 222's exception and 223's step rule. No new or growing flip, and the null tests exact.
+  - The step: (1) the survey of E27a on all 17 windows, with null tests on fz6_e27, every joined hold baked, the counts per hold split into turned and palm-to-palm frames, arms, moves, flips, kinks and snaps, and what meet_ref_any does at e; (2) a fix for the arm frames the roll adds (E28, a switch, off by default; 2 h of machine time); (3) the clips (beat 84, the class swivel at 171, the whip at 203, the hand-off at 179), half-speed close-ups from her side and his, 540p, with XG twins and the named faults.
+  - Limits: 9 h of wall clock from the start (13:00), 8 h of machine time, 4 GB of disk; stop at a clean point 30 minutes before any limit.
+- **Method:**
+  - `guard12.sh`: guard11.sh with its own stop file (tmp6/guard12.stop) and PID list (tmp6/guard12.pids), and my check workers too (sandwich.py, contact.py, turned6.py), not only my Blenders. Tested before the first launch: a stand-in worker started under a listed PID was found as mine, and nothing else was.
+  - The survey's windows: `winq2.sh tmp6/queue_e27a_survey.txt` (up to 4 Blenders): E27a on the 11 windows step 11 hadn't run (t171, t74, t179, t185, b, e, t22, t28, r, c, c0; `rx/XG6E27as<w>`, every couple captured, as part 19's) and the 17 null tests (`cfg/XG6E27d0.json`: E27a with dps 0, the only change; `ARM_DIAG_FULL=1`; `rx/XG6E27d0s<w>`). The six development windows keep step 11's E27a runs (the same couples captured).
+  - `plan13.py`: the bake plan for every couple of the 16 windows (c0 is c): on each couple's held frames, where the lead or follow is off XG (hands, 0.01 mm), E27a is baked where it is off E25n (either dancer, any point), runs closer than 9 frames merged; elsewhere its contact is E25n's, from part 19's bakes. XG is baked where no earlier piece covers those frames. Step 11's E27a bakes (bk12) are reused.
+  - `gate13.py <w>`: the contact per hand pair over its held frames, split by the run's played turn (table_hold's gt b): turned frames (b not 0) and palm-to-palm frames (no turn played). Each count E27a (E25n) [XG]: joined, sandwiched, index over, new fails, no way out, past 2 and 3 mm, and the deepest. Read per frame from E27a's bakes where it is off E25n, E25n's (part 19's) where it is E25n's, XG's where its hands are XG's. Frames no piece covers on any side are XG's in all three and left out. On palm-to-palm frames the pair's two hands are checked against XG (0.01 mm), and every count there against XG's. `sum13.py` totals them (`out/g13/tables13.md`).
+  - `gate12.py` (gate11.py writing to out/g12): his moves off XG, arms past the line (hers and his apart, against part 19's 14 ranges), flips new and growing (handflip6.py), and the null test to 0.000 mm. `snap6.py` on every dancer against XG and against E25n; `cstep11.py` for each of his moves. `reads13.sh` runs them.
+- **The runs:** `r42s6_E27a_survey_win` (13:04:49-15:02:49): 28 launched, 28 saved, no error. Then `plan13.py XG6E27a`: 237 E27a pieces and 28 XG pieces, in 27 bake folders (bk13_XG6E27a_<w>, bk13X_XG6E27a_<w>); no couple uncaptured, and no held frame where E25n is off XG without part 19's bake. `r42s6_E27a_survey_bake`: `bake10.sh` (265 pieces, every one with its meta.json, 15:05:16-15:23:55), then `chk11.sh 7` on them. `reads13.sh` (one process at a time) ran beside the checks' 7 workers.
+- **Step 1 stops before step 2: flips grow and one is new, and palm-to-palm frames are off XG.** The order's stop conditions, against XG:
+  - **Null tests: exact.** E27d0 (fz6_e27, dps 0, the diagnostic on) is XG to 0.000 mm, every dancer, in all 17 windows (gate12.py's null test). c0 is c in every joint of every dancer: E27a's, E27d0's and XG's alike (0.0000 mm over 140 frames each).
+  - **Flips (handflip6.py): five, in five windows, all E25n's too (part 20's B), and one grows further under the roll.**
+    - c (and c0, and t74, which share the frames): follow4 Right at 1495 grows from XG's 67 degrees to 78 (E25n 72).
+    - t74: follow4 Right at 1614 grows from 72 to 84 (E25n 84).
+    - b: follow1 Right at 2758 is new, 46 degrees (E25n the same).
+    - e: follow0 Right at 3921 grows from 68 to 80 (E25n the same).
+    - t185: follow0 Right at 3729 grows from 56 to 60 (E25n the same).
+    - "A flip is new or grows" is one of the order's stop conditions, so I stopped before step 2: no E28 runs, and no clips. Only the 1495 growth (72 to 78) is the roll's own; the rest are E25n's, unchanged.
+  - **His arms past the line: XG's in every window** (E27a's counts equal XG's: c 138, r 106, w 255, v 149, z 218, a 332, b 294, e 328, t22 219, t28 357, t74 234, t126 103, t171 413, t179 388, t185 403, t209 336).
+  - **Palm-to-palm frames:** 275 off XG, to 0.62 mm, with XG's contact counts (below).
+- **Her arms (gate12.py; frames past the line, E27a (E25n) [XG]):** 5604 in all (E25n 5879, XG 8582). Eleven frames in seven holds are new past the line where XG is clear, outside part 19's 14 ranges (her arm's first reason, the turn played E27a (E25n), the roll):
+  - w follow0 Right 1068-1071 (held by lead0 Left): ulnar deviation 30 to 35 past 30; turn -36.9 to -42.3 degrees (E25n -23.5 to -12.2); roll 28 to 39 mm.
+  - a follow3 Right 1820 (lead2 Left): radial deviation 21 past 20; turn 71.2 (E25n 71.2); roll 0 (faded out past 70 degrees).
+  - b follow1 Right 2757 (lead0 Left): ulnar deviation 30; turn -310.3 (the same); roll 15.8 mm.
+  - t22 follow6 Right 494 (lead6 Left): ulnar deviation 31; turn 95.7 (E25n 111.9); roll 0.
+  - t171 follow2 Right 3443-3444 (lead0 Left): ulnar deviation 31 and 30; turn 64.3 and 76.3 (E25n 8.9 and 20.9); roll 0.6 and 0 mm.
+  - t179 follow1 Right 3720 (lead6 Left): pronation 82 past 80; turn 0.7 (E25n 111.9); roll 18.5 mm.
+  - t179 follow5 Right 3614 (lead3 Left): external rotation 84 past 84 (as joints.py rounds both); turn 36.2 (E25n 34.6); roll 40.0 mm.
+  - Four of the seven holds aren't the pivot at that frame: a 1820, t22 494 and t171 3443-3444 have no roll there (0 to 0.6 mm), and t179 3720's turn is 0.7 degrees, where the pivot moves her hand by about 0.2 mm; they come from the different turn (below) or what it carried. A cut of the roll there (E28 as I'd planned it: `fz6_e28`'s roll_cut, built and never run) could reach w 1068-1071, b 2757 and t179 3614 at most.
+
+  | window | her frames past the line, E27a (E25n) [XG] | past where XG is clear (E27a) | outside part 19's 14 ranges |
+  |---|---|---|---|
+  | c (c0 the same) | 267 (288) [526] | none | none |
+  | r | 201 (229) [265] | follow3 Right [1231-1237] | none |
+  | w | 371 (369) [523] | follow0 Right [1068-1071] | follow0 Right [1068-1071] |
+  | v | 178 (212) [443] | none | none |
+  | z | 460 (458) [601] | none | none |
+  | a | 327 (331) [552] | follow1 Right [1986]; follow3 Right [1820-1823] | follow3 Right [1820] |
+  | b | 338 (336) [413] | follow1 Right [2736-2751 2757] | follow1 Right [2757] |
+  | e | 454 (457) [580] | none | none |
+  | t22 | 462 (486) [630] | follow6 Right [494] | follow6 Right [494] |
+  | t28 | 520 (581) [738] | none | none |
+  | t74 | 416 (437) [732] | none | none |
+  | t126 | 94 (145) [367] | none | none |
+  | t171 | 328 (332) [568] | follow0 Right [3594-3596 3600]; follow2 Right [3443-3444] | follow2 Right [3443-3444] |
+  | t179 | 390 (409) [667] | follow0 Right [3594-3596 3600-3605]; follow1 Right [3720]; follow2 Right [3637-3663]; follow5 Right [3610-3611 3614] | follow1 Right [3720], follow5 Right [3614] |
+  | t185 | 376 (383) [443] | follow0 Right [3732-3733]; follow5 Right [3813-3823] | none |
+  | t209 | 422 (426) [534] | follow5 Right [4336] | none |
+
+- **The turn is not E25n's (a correction to part 21).** Part 21 said E27a keeps E25n's turn and moves only the pivot. In the code that is so for the played hand, but the turn's own scan (`trial`, the injury check that picks each frame's best turn for the next pass's plan) places her arm on the hand as `turned()` gives it, and `turned()` rolls it too. So the plan reads a different arm and picks different turns. Over the 16 windows (out/turn13_vs_E25n.txt, every frame in the runs' hold tables), of 8630 frames with a turn in either run, 5308 differ from E25n's by over 1 degree, 3353 by over 5 and 1241 by over 20 (the most, 129.9 degrees: t126 lead4:Left/follow5:Right at 2564, 29.6 against 159.5), and 678 are turned in one run only (652 within the windows' frames, gate13.py, in 81 hand pairs). The brief (part 21's order) said to keep the turn's angle and timing; E27a didn't, and I reported that it did. Step 11's roll12.py compared her hand's centre with E25n's at those different turns, so its "moves off E25n's" (7 to 23 mm) mix the two.
+- **His moves off XG (gate12.py), each with the exception and the step rule (cstep11.py, out/cstep13.txt):** Of the 17 moves (by window, lead and side; c0's is c's), 16 meet the step rule.
+  - The right-to-right keep-apart (decisions 222's exception and C): lead4 Right at c and c0 (22.55 mm at 1523; E25n 19.58), r (26.56 at 1282; 28.42; one new elbow step at 1276, 3.02 cm, continuing XG's and within its 3.66), t74 (21.77; 19.6), t126 (20.91; 22.67), t22 (23.86 at 462; 17.25), t179 (21.62; 26.05; one new elbow step at 3660, 3.07 cm, within XG's 4.31); lead6 Right at v (28.96 at 4168; 23.37; the step at 4162, 3.01 cm, within 3.51) and at t179 (24.96 at 3683; 15.25). Step rule met in each.
+  - Fingers only: lead4 Left at a (1.8 mm, as E25n) and at e (6.95 mm at 3982; E25n 1.07), lead6 Left at t22 (3.67; 2.51), lead5 Left at t179 (0.27; 0.61) and t185 (0.19).
+  - lead2 Left at a: 0.82 mm over 1839-1853 (E25n 0.69 over 1839-1851). lead3 Left at t209: 4.35 mm over 4313-4345 (E25n 0.04 at 4330 alone).
+  - lead0 Left at t179: 65.83 mm at 3552-3560, as E25n's. The step rule is not met: an elbow step at 3552 of 3.24 cm not next to an XG step, and a wrist step of 7.47 cm over XG's largest, 6.03. E25n has the same move.
+  - lead5 Left at e: 44.38 mm on the one frame 3834 (arm, wrist and fingers), which E25n doesn't have at e (E25n had a 64.56 mm move of lead5's left at 3833-3834 at t185, where E27a has 0.19 mm of fingers). No new step over 3 cm, but his largest steps grow (elbow 6.50 cm against XG's 6.21, wrist 8.80 against 7.85), and snap6 reads it as a new kink in his left elbow and wrist at 3833, against XG and E25n alike.
+- **What meet_ref_any does at e (F):** F was lead0 at e, 0.0111 mm off XG at 3808 in E25n (the cup's meeting reading her hand where the turn moved it by under a twentieth of a degree). In E27a lead0 is XG's at e to 0.01 mm: meet_ref_any clears F. E27a's other moves at e are lead4's fingers and lead5's left arm at 3834, above.
+- **Kinks and snaps (snap6.py on every dancer, out/snap13_<w>.txt against XG and snap13E_<w>.txt against E25n; out/snap13_both.txt):**
+  - Fingertip snaps: E27a's count is XG's on every hand in every window, and its 29 snap frames are E25n's frames too.
+  - Kinks: 489 kink frames new against XG, 350 of them new against E25n too, nearly all on her elbows and wrists (her hand held and turned). The most at a (follow0 Right 7 elbow and 9 wrist frames, follow5 Right 3 and 7), w (follow0 and follow3 Right), z (follow1, 23 frames on both arms), t179 (follow1 Right 7 elbow and 8 wrist frames) and t171 (follow6 Right 4 and 8). His: lead5 Left at e, 3833, elbow and wrist (above). Part 21 read kinks and snaps on the leads only (out/snap12_*), so it didn't see hers.
+  - Hand speeds over 1.3 m/s: more frames than XG on 39 hands, all hers (16 windows, c0 left out as c's twin), from one frame more to e follow0 Right's 21 against XG's 11 (E25n 18) and w follow6 Right's 24 against 16 (E25n 21). None of his.
+- **Palm-to-palm frames off XG (from the joints, out/palm13_joints.txt): 275 of 17313, in 64 hand pairs, so this stop condition holds too.** On the held frames where E27a plays no turn, the pair's two hands are off XG's by over 0.01 mm on 275 frames. All but two pairs stay within 0.09 mm:
+  - a lead2:Left/follow3:Right, 25 frames (1826, 1845-1854, 1933-1944, 1952-1953), to 0.62 mm;
+  - t22 lead6:Left/follow6:Right, 13 frames (449-453, 457, 524, 527, 557-561), to 0.61 mm (E25n's to 0.61 at 449-457 too).
+  - 152 of the 275 are within 3 frames of a turned frame of the same pair, 2 within 3 frames of the hold's ends, and 121 elsewhere (for example r lead2/follow3's 19 frames, the same 19 in E25n, and c lead5/follow6 at 1484-1497). E25n has the same pattern: 249 such frames in 65 pairs, to 2.11 mm (w lead0/follow0 at 1075-1077).
+- **The contact survey (gate13.py per window, sum13.py; out/g13/surv_<w>.txt and .json, out/g13/tables13.md, out/g13/sum13.json).** All 16 windows (c0 is c), every joined hold, 0 frames unresolved. Each cell is E27a (E25n) [XG]. The split into turned and palm-to-palm frames is E27a's: a frame is turned where E27a plays a turn, so on the 652 frames where E25n's turn plan differs (81 hand pairs), E25n's counts fall in the other column. The named frames of each count, hold by hold, are in out/g13/surv_<w>.json (`runs_run`, and the same for E25n and XG).
+  - **Turned frames, all windows:** joined 7034 (7001) [6842], sandwiched 1255 (1506) [261], index over 834 (1397) [124], new fails 1440 (1594) [261], no way out 76 (76) [107], past 2 mm 2591 (2501) [665], past 3 mm 1893 (1784) [525].
+  - **Palm-to-palm frames, all windows: E27a's counts are XG's in every window and pair** (joined 2890, sandwiched 78, index over 69, new fails 72, no way out 36, past 2 mm 305, past 3 mm 170; no pair's named frames differ from XG's). The hands themselves are off XG on 275 of those frames, to 0.62 mm (above).
+  - **Over all held frames (turned and palm-to-palm together, so the turn plans don't matter):** sandwiched 1333 (1667) [339], index over 903 (1514) [193], new fails 1512 (1726) [333], no way out 112 (113) [143], past 3 mm 2063 (2035) [695]. Against E25n, the roll cuts the sandwiched frames by a fifth and the index-over frames by two fifths, but has more frames past 3 mm, and more than E25n in 59 hand pairs on at least one count. In the clips' windows: at t179, six pairs are over E25n, the most lead6:Left/follow1:Right with 31 sandwiched (E25n 0), 36 new fails (6) and 34 past 3 mm (6), where E27a plays no turn at 3720-3721 and E25n turns 112 to 121 degrees; at t171, five pairs (lead3:Left/follow5:Right 38 sandwiched against 36, 39 new fails against 33; lead4:Left/follow6:Right 43 new fails against 23); at z, two (lead2:Left/follow3:Right 3 sandwiched against 1 and 4 new fails against 0; lead4:Left/follow5:Right 2 index over against 1); at v, none.
+
+  | window | turned: joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | palm-to-palm: sandwiched [XG] | index over [XG] | past 3 mm [XG] |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | c (c0 the same) | 422 (431) [423] | 118 (119) [9] | 96 (101) [0] | 140 (113) [0] | 0 (0) [0] | 190 (156) [14] | 146 (109) [6] | 0 [0] | 0 [0] | 3 [3] |
+  | r | 107 (107) [105] | 12 (31) [3] | 6 (19) [2] | 17 (32) [4] | 1 (1) [1] | 35 (25) [11] | 22 (17) [3] | 1 [1] | 0 [0] | 0 [0] |
+  | w | 427 (427) [402] | 61 (104) [4] | 36 (61) [2] | 64 (104) [2] | 0 (0) [0] | 119 (140) [19] | 84 (106) [7] | 4 [4] | 8 [8] | 15 [15] |
+  | v | 479 (475) [467] | 56 (98) [9] | 23 (106) [4] | 47 (104) [4] | 0 (0) [0] | 111 (159) [15] | 73 (113) [12] | 0 [0] | 0 [0] | 14 [14] |
+  | z | 341 (352) [345] | 75 (119) [1] | 53 (91) [5] | 56 (105) [3] | 0 (0) [0] | 134 (143) [18] | 70 (92) [17] | 1 [1] | 0 [0] | 4 [4] |
+  | a | 560 (557) [553] | 65 (129) [11] | 45 (110) [9] | 69 (137) [14] | 10 (10) [11] | 152 (205) [41] | 112 (153) [26] | 2 [2] | 4 [4] | 18 [18] |
+  | b | 356 (357) [345] | 67 (92) [12] | 40 (75) [10] | 58 (87) [8] | 6 (5) [5] | 130 (138) [21] | 85 (101) [17] | 36 [36] | 32 [32] | 39 [39] |
+  | e | 366 (364) [355] | 79 (72) [17] | 57 (46) [5] | 97 (84) [15] | 14 (13) [19] | 158 (137) [32] | 123 (116) [28] | 2 [2] | 0 [0] | 15 [15] |
+  | t22 | 434 (426) [367] | 81 (104) [18] | 49 (72) [9] | 122 (120) [41] | 1 (0) [1] | 199 (175) [75] | 144 (115) [66] | 3 [3] | 2 [2] | 9 [9] |
+  | t28 | 483 (499) [462] | 84 (81) [42] | 53 (76) [16] | 116 (121) [82] | 1 (3) [4] | 181 (164) [146] | 139 (118) [134] | 1 [1] | 1 [1] | 1 [1] |
+  | t74 | 583 (570) [578] | 120 (130) [17] | 103 (119) [6] | 169 (138) [6] | 8 (8) [6] | 242 (198) [39] | 190 (142) [23] | 0 [0] | 0 [0] | 2 [2] |
+  | t126 | 546 (537) [519] | 124 (136) [24] | 64 (158) [11] | 138 (140) [20] | 13 (13) [14] | 203 (173) [35] | 141 (99) [21] | 26 [26] | 21 [21] | 28 [28] |
+  | t171 | 583 (582) [578] | 97 (117) [17] | 57 (136) [13] | 122 (125) [13] | 2 (3) [6] | 210 (209) [51] | 150 (140) [37] | 2 [2] | 0 [0] | 0 [0] |
+  | t179 | 728 (699) [726] | 149 (86) [35] | 97 (148) [19] | 160 (89) [24] | 3 (4) [15] | 307 (249) [67] | 232 (181) [56] | 0 [0] | 0 [0] | 6 [6] |
+  | t185 | 326 (327) [330] | 32 (31) [20] | 41 (32) [2] | 40 (41) [12] | 9 (8) [16] | 125 (136) [48] | 109 (114) [45] | 0 [0] | 1 [1] | 14 [14] |
+  | t209 | 293 (291) [287] | 35 (57) [22] | 14 (47) [11] | 25 (54) [13] | 8 (8) [9] | 95 (94) [33] | 73 (68) [27] | 0 [0] | 0 [0] | 2 [2] |
+
+  The windows overlap (c inside t74; t22 with t28; t171, t179 and t185 with each other), so the per-window rows add to more than the frames played. The per-pair tables, which later changes are gated against pair by pair (decisions 226), follow.
+
+**Window c** (10 hand pairs held, 7 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow1:Right | 84 | 80 (80) [80] | 47 (34) [0] | 42 (28) [0] | 47 (32) [0] | 0 (0) [0] | 48 (36) [0] | 40 (26) [0] | 7.9 at 1483 (7.58) [1.74] |
+| lead0:Right/follow1:Left | 92 | 92 (92) [92] | 43 (53) [0] | 37 (41) [0] | 42 (43) [0] | 0 (0) [0] | 46 (45) [0] | 35 (29) [0] | 13.07 at 1534 (10.58) [1.89] |
+| lead2:Left/follow3:Right | 24 | 24 (24) [24] | 5 (3) [0] | 1 (0) [0] | 3 (3) [0] | 0 (0) [0] | 13 (8) [0] | 8 (4) [0] | 7.22 at 1452 (7.61) [1.82] |
+| lead3:Left/follow4:Right | 30 | 21 (26) [26] | 3 (3) [2] | 11 (14) [0] | 10 (9) [0] | 0 (0) [0] | 12 (13) [11] | 11 (11) [5] | 10.26 at 1505 (9.46) [10.02] |
+| lead4:Left/follow5:Right | 132 | 131 (130) [128] | 20 (21) [0] | 5 (18) [0] | 37 (25) [0] | 0 (0) [0] | 58 (34) [1] | 41 (21) [1] | 6.19 at 1480 (7.65) [4.06] |
+| lead4:Right/follow5:Left | 16 | 16 (16) [16] | 0 (3) [7] | 0 (0) [0] | 1 (0) [0] | 0 (0) [0] | 2 (3) [0] | 2 (1) [0] | 3.71 at 1429 (5.34) [1.76] |
+| lead5:Left/follow6:Right | 80 | 58 (63) [57] | 0 (2) [0] | 0 (0) [0] | 0 (1) [0] | 0 (0) [0] | 11 (17) [2] | 9 (17) [0] | 17.16 at 1547 (17.22) [2.79] |
+| **turned, all pairs** | | 422 (431) [423] | 118 (119) [9] | 96 (101) [0] | 140 (113) [0] | 0 (0) [0] | 190 (156) [14] | 146 (109) [6] | |
+| **palm-to-palm, all pairs** | | 329 (327) [329] | 0 (1) [0] | 0 (0) [0] | 0 (0) [0] | 2 (2) [2] | 19 (25) [19] | 3 (6) [3] | |
+
+**Window r** (10 hand pairs held, 2 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead2:Left/follow3:Right | 25 | 18 (17) [19] | 2 (1) [3] | 5 (5) [2] | 3 (2) [4] | 1 (1) [1] | 0 (0) [11] | 0 (0) [3] | 1.39 at 1216 (1.89) [5.26] |
+| lead4:Left/follow5:Right | 90 | 89 (90) [86] | 10 (30) [0] | 1 (14) [0] | 14 (30) [0] | 0 (0) [0] | 35 (25) [0] | 22 (17) [0] | 5.85 at 1236 (7.16) [1.81] |
+| **turned, all pairs** | | 107 (107) [105] | 12 (31) [3] | 6 (19) [2] | 17 (32) [4] | 1 (1) [1] | 35 (25) [11] | 22 (17) [3] | |
+| **palm-to-palm, all pairs** | | 90 (90) [90] | 1 (1) [1] | 0 (0) [0] | 0 (0) [0] | 1 (1) [1] | 49 (49) [49] | 0 (0) [0] | |
+
+**Window w** (14 hand pairs held, 8 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow0:Right | 100 | 70 (73) [66] | 3 (2) [0] | 0 (0) [0] | 7 (4) [0] | 0 (0) [0] | 5 (4) [11] | 4 (3) [2] | 6.96 at 989 (5.99) [3.02] |
+| lead0:Right/follow0:Left | 18 | 18 (18) [18] | 8 (9) [0] | 8 (8) [0] | 7 (11) [0] | 0 (0) [0] | 9 (14) [0] | 4 (8) [0] | 6.26 at 920 (7.48) [1.72] |
+| lead2:Left/follow2:Right | 66 | 47 (48) [44] | 21 (20) [1] | 18 (12) [1] | 21 (15) [1] | 0 (0) [0] | 23 (23) [2] | 14 (15) [1] | 7.39 at 954 (8.74) [5.12] |
+| lead2:Right/follow2:Left | 18 | 7 (7) [4] | 0 (0) [0] | 0 (0) [0] | 1 (1) [0] | 0 (0) [0] | 2 (3) [0] | 2 (2) [0] | 4.27 at 950 (5.05) [0.8] |
+| lead3:Left/follow3:Right | 158 | 110 (112) [107] | 8 (29) [0] | 2 (18) [0] | 10 (28) [0] | 0 (0) [0] | 28 (27) [3] | 21 (19) [1] | 12.26 at 1038 (13.18) [5.41] |
+| lead4:Left/follow4:Right | 48 | 47 (44) [46] | 6 (15) [2] | 0 (0) [1] | 5 (13) [1] | 0 (0) [0] | 12 (13) [3] | 7 (11) [3] | 5.7 at 900 (7.42) [10.68] |
+| lead4:Right/follow4:Left | 24 | 15 (15) [11] | 7 (5) [0] | 4 (0) [0] | 8 (9) [0] | 0 (0) [0] | 10 (11) [0] | 7 (9) [0] | 5.49 at 914 (5.95) [1.78] |
+| lead6:Left/follow6:Right | 135 | 113 (110) [106] | 8 (24) [1] | 4 (23) [0] | 5 (23) [0] | 0 (0) [0] | 30 (45) [0] | 25 (39) [0] | 14.78 at 1029 (14.79) [1.75] |
+| **turned, all pairs** | | 427 (427) [402] | 61 (104) [4] | 36 (61) [2] | 64 (104) [2] | 0 (0) [0] | 119 (140) [19] | 84 (106) [7] | |
+| **palm-to-palm, all pairs** | | 184 (184) [184] | 4 (5) [4] | 8 (8) [8] | 8 (8) [8] | 2 (2) [2] | 17 (18) [17] | 15 (15) [15] | |
+
+**Window v** (11 hand pairs held, 5 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead3:Left/follow5:Right | 129 | 129 (126) [116] | 10 (14) [6] | 3 (8) [3] | 9 (18) [3] | 0 (0) [0] | 33 (39) [12] | 25 (28) [10] | 21.78 at 4210 (22.1) [21.49] |
+| lead3:Right/follow5:Left | 12 | 12 (12) [12] | 4 (9) [0] | 2 (8) [0] | 4 (8) [0] | 0 (0) [0] | 8 (6) [0] | 3 (4) [0] | 6.97 at 4026 (6.03) [1.85] |
+| lead4:Left/follow6:Right | 139 | 139 (138) [139] | 22 (50) [3] | 9 (51) [1] | 16 (55) [1] | 0 (0) [0] | 28 (70) [2] | 21 (51) [2] | 8.11 at 4119 (7.92) [20.56] |
+| lead4:Right/follow6:Left | 58 | 58 (58) [58] | 9 (13) [0] | 5 (6) [0] | 7 (11) [0] | 0 (0) [0] | 14 (21) [0] | 9 (15) [0] | 7.44 at 4107 (7.94) [1.73] |
+| lead6:Left/follow1:Right | 142 | 141 (141) [142] | 11 (12) [0] | 4 (33) [0] | 11 (12) [0] | 0 (0) [0] | 28 (23) [1] | 15 (15) [0] | 6.75 at 4213 (8.92) [2.96] |
+| **turned, all pairs** | | 479 (475) [467] | 56 (98) [9] | 23 (106) [4] | 47 (104) [4] | 0 (0) [0] | 111 (159) [15] | 73 (113) [12] | |
+| **palm-to-palm, all pairs** | | 456 (459) [456] | 0 (8) [0] | 0 (1) [0] | 2 (10) [2] | 12 (12) [12] | 18 (43) [18] | 14 (25) [14] | |
+
+**Window z** (10 hand pairs held, 6 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow1:Right | 110 | 110 (110) [110] | 39 (58) [0] | 27 (44) [0] | 37 (53) [0] | 0 (0) [0] | 54 (60) [0] | 30 (38) [0] | 9.28 at 1743 (7.71) [1.74] |
+| lead0:Right/follow1:Left | 79 | 79 (79) [79] | 24 (34) [0] | 7 (19) [0] | 10 (27) [0] | 0 (0) [0] | 36 (35) [0] | 15 (21) [0] | 7.7 at 1735 (9.14) [1.86] |
+| lead2:Left/follow3:Right | 111 | 89 (101) [99] | 3 (1) [0] | 15 (17) [2] | 4 (0) [1] | 0 (0) [0] | 8 (9) [1] | 6 (3) [1] | 6.16 at 1681 (8.18) [3.36] |
+| lead3:Left/follow4:Right | 45 | 37 (39) [37] | 5 (18) [0] | 2 (10) [2] | 1 (17) [2] | 0 (0) [0] | 25 (27) [15] | 15 (22) [14] | 9.34 at 1738 (9.36) [12.22] |
+| lead4:Left/follow5:Right | 30 | 20 (17) [18] | 4 (6) [1] | 2 (1) [1] | 4 (6) [0] | 0 (0) [0] | 11 (10) [1] | 4 (6) [1] | 7.22 at 1729 (7.06) [3.04] |
+| lead6:Left/follow0:Right | 17 | 6 (6) [2] | 0 (2) [0] | 0 (0) [0] | 0 (2) [0] | 0 (0) [0] | 0 (2) [1] | 0 (2) [1] | 0.0 at None (5.86) [3.5] |
+| **turned, all pairs** | | 341 (352) [345] | 75 (119) [1] | 53 (91) [5] | 56 (105) [3] | 0 (0) [0] | 134 (143) [18] | 70 (92) [17] | |
+| **palm-to-palm, all pairs** | | 115 (115) [115] | 1 (11) [1] | 0 (5) [0] | 0 (6) [0] | 0 (0) [0] | 5 (19) [5] | 4 (10) [4] | |
+
+**Window a** (14 hand pairs held, 6 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow1:Right | 160 | 138 (134) [137] | 13 (23) [6] | 13 (23) [4] | 16 (25) [8] | 6 (5) [7] | 35 (42) [22] | 27 (31) [10] | 23.13 at 1959 (20.69) [20.58] |
+| lead0:Right/follow1:Left | 19 | 19 (19) [19] | 11 (15) [0] | 10 (15) [0] | 8 (15) [0] | 0 (0) [0] | 5 (11) [0] | 5 (9) [0] | 6.48 at 1983 (8.34) [1.89] |
+| lead2:Left/follow3:Right | 110 | 95 (94) [95] | 1 (7) [0] | 6 (12) [0] | 4 (10) [0] | 0 (0) [0] | 10 (18) [4] | 6 (10) [3] | 9.39 at 1841 (10.42) [4.77] |
+| lead3:Left/follow4:Right | 91 | 73 (83) [73] | 11 (39) [0] | 2 (22) [0] | 13 (39) [0] | 0 (1) [0] | 33 (55) [1] | 21 (37) [1] | 7.57 at 1912 (7.46) [6.01] |
+| lead4:Left/follow5:Right | 165 | 142 (145) [142] | 14 (11) [5] | 10 (15) [5] | 15 (12) [6] | 4 (4) [4] | 48 (50) [13] | 39 (42) [11] | 18.91 at 1978 (20.0) [18.29] |
+| lead6:Left/follow0:Right | 102 | 93 (82) [87] | 15 (34) [0] | 4 (23) [0] | 13 (36) [0] | 0 (0) [0] | 21 (29) [1] | 14 (24) [1] | 7.29 at 1872 (6.85) [3.51] |
+| **turned, all pairs** | | 560 (557) [553] | 65 (129) [11] | 45 (110) [9] | 69 (137) [14] | 10 (10) [11] | 152 (205) [41] | 112 (153) [26] | |
+| **palm-to-palm, all pairs** | | 302 (305) [302] | 2 (8) [2] | 4 (12) [4] | 4 (10) [4] | 1 (2) [1] | 24 (42) [24] | 18 (35) [18] | |
+
+**Window b** (13 hand pairs held, 5 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow1:Right | 63 | 45 (45) [42] | 8 (7) [0] | 18 (20) [4] | 13 (12) [2] | 1 (1) [0] | 18 (20) [10] | 17 (17) [7] | 10.7 at 2752 (10.57) [11.96] |
+| lead3:Left/follow4:Right | 33 | 32 (32) [32] | 4 (13) [1] | 0 (6) [1] | 2 (8) [1] | 0 (0) [0] | 12 (14) [1] | 5 (7) [1] | 6.17 at 2869 (7.12) [5.68] |
+| lead4:Left/follow5:Right | 162 | 150 (150) [145] | 23 (19) [8] | 14 (8) [5] | 23 (17) [5] | 5 (4) [5] | 53 (59) [10] | 38 (51) [9] | 18.15 at 2864 (17.57) [20.14] |
+| lead4:Right/follow5:Left | 47 | 40 (41) [37] | 10 (21) [3] | 4 (14) [0] | 8 (18) [0] | 0 (0) [0] | 13 (17) [0] | 9 (14) [0] | 5.95 at 2733 (6.11) [1.8] |
+| lead6:Left/follow0:Right | 89 | 89 (89) [89] | 22 (32) [0] | 4 (27) [0] | 12 (32) [0] | 0 (0) [0] | 34 (28) [0] | 16 (12) [0] | 7.57 at 2716 (5.99) [1.79] |
+| **turned, all pairs** | | 356 (357) [345] | 67 (92) [12] | 40 (75) [10] | 58 (87) [8] | 6 (5) [5] | 130 (138) [21] | 85 (101) [17] | |
+| **palm-to-palm, all pairs** | | 156 (156) [156] | 36 (42) [36] | 32 (37) [32] | 32 (37) [32] | 0 (0) [0] | 49 (58) [49] | 39 (45) [39] | |
+
+**Window e** (14 hand pairs held, 5 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow2:Right | 32 | 28 (27) [20] | 5 (2) [0] | 1 (2) [0] | 10 (9) [0] | 1 (1) [0] | 18 (12) [2] | 13 (9) [1] | 7.54 at 3782 (9.42) [6.89] |
+| lead2:Left/follow4:Right | 133 | 133 (130) [133] | 57 (47) [0] | 38 (24) [0] | 54 (44) [0] | 0 (0) [0] | 64 (51) [0] | 37 (38) [0] | 7.49 at 3856 (9.0) [1.74] |
+| lead3:Left/follow5:Right | 20 | 20 (20) [20] | 4 (0) [0] | 0 (0) [0] | 4 (0) [0] | 0 (0) [0] | 10 (1) [1] | 8 (1) [1] | 8.15 at 3977 (5.06) [5.06] |
+| lead4:Left/follow6:Right | 123 | 112 (113) [101] | 9 (10) [10] | 4 (3) [3] | 13 (12) [5] | 5 (4) [5] | 40 (43) [15] | 39 (38) [14] | 19.65 at 3970 (20.78) [20.73] |
+| lead5:Left/follow0:Right | 92 | 73 (74) [81] | 4 (13) [7] | 14 (17) [2] | 16 (19) [10] | 8 (8) [14] | 26 (30) [14] | 26 (30) [12] | 16.24 at 3823 (16.31) [24.14] |
+| **turned, all pairs** | | 366 (364) [355] | 79 (72) [17] | 57 (46) [5] | 97 (84) [15] | 14 (13) [19] | 158 (137) [32] | 123 (116) [28] | |
+| **palm-to-palm, all pairs** | | 100 (100) [100] | 2 (2) [2] | 0 (0) [0] | 0 (0) [0] | 5 (5) [5] | 20 (22) [20] | 15 (15) [15] | |
+
+**Window t22** (11 hand pairs held, 8 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow0:Right | 60 | 60 (60) [60] | 24 (21) [1] | 18 (12) [1] | 24 (18) [1] | 0 (0) [0] | 28 (26) [0] | 9 (11) [0] | 7.35 at 392 (7.56) [1.72] |
+| lead0:Right/follow0:Left | 41 | 41 (41) [41] | 15 (20) [0] | 6 (11) [0] | 10 (15) [0] | 0 (0) [0] | 23 (26) [0] | 10 (14) [0] | 10.21 at 555 (8.23) [1.72] |
+| lead1:Left/follow1:Right | 35 | 35 (35) [35] | 5 (3) [2] | 5 (0) [1] | 4 (0) [1] | 0 (0) [0] | 18 (14) [7] | 11 (2) [4] | 14.03 at 417 (14.46) [17.94] |
+| lead2:Left/follow2:Right | 11 | 6 (5) [3] | 0 (0) [0] | 1 (0) [0] | 0 (0) [0] | 0 (0) [0] | 0 (0) [0] | 0 (0) [0] | 1.1 at 572 (1.4) [1.05] |
+| lead3:Left/follow3:Right | 36 | 29 (29) [28] | 2 (4) [0] | 3 (3) [2] | 1 (2) [2] | 0 (0) [0] | 13 (19) [3] | 9 (11) [3] | 4.9 at 506 (4.19) [11.04] |
+| lead4:Left/follow4:Right | 154 | 152 (141) [87] | 20 (29) [0] | 10 (37) [0] | 67 (50) [1] | 0 (0) [0] | 92 (60) [6] | 86 (53) [2] | 6.26 at 502 (8.1) [4.68] |
+| lead5:Left/follow5:Right | 21 | 21 (20) [21] | 0 (1) [0] | 1 (2) [0] | 1 (1) [0] | 1 (0) [1] | 1 (1) [2] | 1 (1) [2] | 5.65 at 560 (11.66) [5.26] |
+| lead6:Left/follow6:Right | 114 | 90 (95) [92] | 15 (26) [15] | 5 (7) [5] | 15 (34) [36] | 0 (0) [0] | 24 (29) [57] | 18 (23) [55] | 20.78 at 514 (18.03) [21.81] |
+| **turned, all pairs** | | 434 (426) [367] | 81 (104) [18] | 49 (72) [9] | 122 (120) [41] | 1 (0) [1] | 199 (175) [75] | 144 (115) [66] | |
+| **palm-to-palm, all pairs** | | 138 (138) [138] | 3 (3) [3] | 2 (4) [2] | 4 (6) [4] | 2 (2) [2] | 10 (15) [10] | 9 (12) [9] | |
+
+**Window t28** (11 hand pairs held, 7 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow0:Right | 15 | 15 (15) [15] | 1 (4) [0] | 1 (1) [0] | 2 (3) [0] | 0 (0) [0] | 8 (5) [0] | 1 (3) [0] | 6.17 at 511 (7.29) [1.7] |
+| lead1:Left/follow1:Right | 18 | 18 (18) [18] | 1 (1) [1] | 0 (0) [1] | 1 (0) [1] | 0 (0) [0] | 5 (4) [4] | 2 (2) [2] | 7.55 at 537 (13.63) [17.94] |
+| lead2:Left/follow2:Right | 120 | 112 (112) [109] | 30 (13) [0] | 27 (29) [3] | 25 (15) [2] | 0 (0) [0] | 33 (33) [5] | 20 (14) [3] | 6.81 at 586 (7.5) [10.84] |
+| lead3:Left/follow3:Right | 70 | 70 (69) [70] | 16 (19) [0] | 14 (32) [0] | 19 (20) [0] | 0 (0) [0] | 28 (21) [0] | 20 (10) [0] | 7.28 at 698 (6.0) [1.72] |
+| lead4:Left/follow4:Right | 91 | 85 (86) [50] | 24 (23) [0] | 3 (6) [1] | 39 (54) [1] | 0 (0) [0] | 66 (65) [3] | 61 (60) [2] | 7.88 at 698 (7.17) [7.5] |
+| lead5:Left/follow5:Right | 55 | 40 (42) [40] | 3 (3) [0] | 1 (0) [0] | 1 (0) [0] | 1 (1) [1] | 4 (4) [6] | 1 (1) [3] | 4.63 at 560 (4.13) [5.4] |
+| lead6:Left/follow6:Right | 198 | 143 (157) [160] | 9 (18) [41] | 7 (8) [11] | 29 (29) [78] | 0 (2) [3] | 37 (32) [128] | 34 (28) [124] | 19.19 at 516 (21.1) [21.81] |
+| **turned, all pairs** | | 483 (499) [462] | 84 (81) [42] | 53 (76) [16] | 116 (121) [82] | 1 (3) [4] | 181 (164) [146] | 139 (118) [134] | |
+| **palm-to-palm, all pairs** | | 90 (90) [90] | 1 (8) [1] | 1 (1) [1] | 1 (2) [1] | 1 (1) [1] | 2 (9) [2] | 1 (3) [1] | |
+
+**Window t74** (10 hand pairs held, 7 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow1:Right | 110 | 106 (106) [106] | 42 (28) [0] | 32 (19) [0] | 45 (25) [0] | 0 (0) [0] | 52 (45) [0] | 43 (28) [0] | 7.97 at 1492 (7.67) [1.74] |
+| lead0:Right/follow1:Left | 113 | 113 (113) [113] | 41 (54) [0] | 31 (38) [0] | 35 (45) [0] | 0 (0) [0] | 46 (44) [0] | 28 (28) [0] | 7.54 at 1494 (7.34) [1.89] |
+| lead2:Left/follow3:Right | 24 | 24 (24) [24] | 5 (3) [0] | 1 (0) [0] | 3 (3) [0] | 0 (0) [0] | 13 (8) [0] | 8 (4) [0] | 7.22 at 1452 (7.61) [1.82] |
+| lead3:Left/follow4:Right | 60 | 43 (47) [50] | 9 (5) [2] | 23 (29) [0] | 20 (17) [0] | 0 (0) [0] | 22 (23) [18] | 21 (19) [7] | 10.99 at 1623 (10.84) [10.02] |
+| lead4:Left/follow5:Right | 165 | 162 (141) [152] | 17 (23) [0] | 5 (19) [0] | 51 (29) [0] | 0 (0) [0] | 76 (32) [2] | 59 (21) [1] | 6.21 at 1480 (6.41) [4.06] |
+| lead4:Right/follow5:Left | 16 | 16 (16) [16] | 0 (3) [7] | 0 (0) [0] | 1 (0) [0] | 0 (0) [0] | 2 (3) [0] | 2 (1) [0] | 3.71 at 1429 (5.34) [1.76] |
+| lead5:Left/follow6:Right | 155 | 119 (123) [117] | 6 (14) [8] | 11 (14) [6] | 14 (19) [6] | 8 (8) [6] | 31 (43) [19] | 29 (41) [15] | 19.3 at 1597 (19.2) [17.43] |
+| **turned, all pairs** | | 583 (570) [578] | 120 (130) [17] | 103 (119) [6] | 169 (138) [6] | 8 (8) [6] | 242 (198) [39] | 190 (142) [23] | |
+| **palm-to-palm, all pairs** | | 141 (140) [141] | 0 (6) [0] | 0 (0) [0] | 0 (3) [0] | 2 (2) [2] | 12 (22) [12] | 2 (7) [2] | |
+
+**Window t126** (13 hand pairs held, 6 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow1:Right | 144 | 136 (138) [135] | 26 (18) [9] | 23 (9) [4] | 28 (19) [13] | 13 (13) [14] | 43 (45) [25] | 33 (32) [15] | 18.71 at 2592 (21.45) [21.57] |
+| lead3:Left/follow4:Right | 39 | 39 (39) [39] | 9 (17) [0] | 6 (6) [0] | 7 (11) [0] | 0 (0) [0] | 18 (20) [0] | 5 (10) [0] | 5.85 at 2546 (7.25) [1.8] |
+| lead4:Left/follow5:Right | 189 | 188 (177) [162] | 40 (14) [0] | 5 (72) [0] | 58 (22) [0] | 0 (0) [0] | 91 (41) [4] | 76 (12) [3] | 7.13 at 2459 (5.41) [7.32] |
+| lead4:Right/follow5:Left | 24 | 18 (18) [18] | 5 (6) [3] | 5 (3) [0] | 5 (6) [0] | 0 (0) [0] | 6 (13) [0] | 3 (7) [0] | 7.06 at 2642 (7.04) [1.76] |
+| lead6:Left/follow0:Right | 147 | 147 (147) [147] | 33 (68) [0] | 17 (58) [0] | 30 (71) [0] | 0 (0) [0] | 40 (49) [0] | 19 (33) [0] | 6.82 at 2609 (6.16) [1.79] |
+| lead6:Right/follow0:Left | 21 | 18 (18) [18] | 11 (13) [12] | 8 (10) [7] | 10 (11) [7] | 0 (0) [0] | 5 (5) [6] | 5 (5) [3] | 6.89 at 2531 (7.85) [7.65] |
+| **turned, all pairs** | | 546 (537) [519] | 124 (136) [24] | 64 (158) [11] | 138 (140) [20] | 13 (13) [14] | 203 (173) [35] | 141 (99) [21] | |
+| **palm-to-palm, all pairs** | | 205 (205) [205] | 26 (29) [26] | 21 (21) [21] | 20 (20) [20] | 1 (1) [1] | 36 (46) [36] | 28 (37) [28] | |
+
+**Window t171** (12 hand pairs held, 6 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow2:Right | 144 | 128 (129) [129] | 11 (5) [3] | 3 (2) [2] | 11 (11) [3] | 2 (1) [4] | 21 (38) [24] | 19 (25) [13] | 24.15 at 3543 (23.67) [24.0] |
+| lead2:Left/follow4:Right | 85 | 82 (85) [85] | 19 (49) [0] | 8 (36) [0] | 15 (45) [0] | 0 (0) [0] | 29 (47) [0] | 14 (29) [0] | 7.4 at 3389 (7.51) [1.74] |
+| lead2:Right/follow4:Left | 26 | 26 (26) [26] | 11 (7) [2] | 6 (6) [0] | 10 (7) [0] | 0 (0) [0] | 10 (7) [0] | 5 (2) [0] | 7.3 at 3548 (7.41) [1.78] |
+| lead3:Left/follow5:Right | 99 | 96 (99) [99] | 38 (36) [4] | 31 (26) [3] | 39 (33) [2] | 0 (0) [0] | 53 (52) [7] | 31 (34) [6] | 7.23 at 3411 (8.04) [15.02] |
+| lead4:Left/follow6:Right | 145 | 132 (119) [117] | 17 (18) [0] | 4 (61) [2] | 43 (23) [0] | 0 (1) [0] | 60 (39) [4] | 48 (26) [2] | 7.14 at 3412 (6.55) [3.47] |
+| lead5:Left/follow0:Right | 131 | 119 (124) [122] | 1 (2) [8] | 5 (5) [6] | 4 (6) [8] | 0 (1) [2] | 37 (26) [16] | 33 (24) [16] | 22.07 at 3536 (20.07) [20.58] |
+| **turned, all pairs** | | 583 (582) [578] | 97 (117) [17] | 57 (136) [13] | 122 (125) [13] | 2 (3) [6] | 210 (209) [51] | 150 (140) [37] | |
+| **palm-to-palm, all pairs** | | 239 (240) [239] | 2 (10) [2] | 0 (6) [0] | 0 (6) [0] | 2 (2) [2] | 13 (19) [13] | 0 (2) [0] | |
+
+**Window t179** (13 hand pairs held, 8 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Left/follow2:Right | 78 | 46 (47) [52] | 6 (7) [6] | 6 (5) [5] | 4 (3) [7] | 1 (1) [8] | 14 (15) [17] | 8 (9) [11] | 20.71 at 3544 (19.16) [18.13] |
+| lead0:Right/follow2:Left | 20 | 20 (20) [20] | 11 (11) [0] | 6 (7) [0] | 8 (8) [0] | 0 (0) [0] | 15 (11) [1] | 8 (6) [0] | 7.63 at 3683 (7.53) [2.04] |
+| lead2:Left/follow4:Right | 114 | 114 (114) [114] | 49 (38) [0] | 36 (19) [0] | 46 (28) [0] | 0 (0) [0] | 48 (50) [0] | 32 (27) [0] | 7.46 at 3642 (7.43) [1.74] |
+| lead2:Right/follow4:Left | 22 | 22 (22) [22] | 15 (1) [2] | 14 (1) [0] | 14 (5) [0] | 0 (0) [0] | 8 (8) [0] | 6 (4) [0] | 4.11 at 3556 (7.3) [1.78] |
+| lead3:Left/follow5:Right | 143 | 120 (123) [120] | 11 (13) [12] | 3 (12) [3] | 15 (15) [4] | 1 (1) [3] | 46 (52) [17] | 40 (41) [16] | 21.62 at 3605 (22.14) [21.67] |
+| lead4:Left/follow6:Right | 141 | 132 (127) [128] | 22 (10) [1] | 0 (53) [3] | 29 (14) [3] | 0 (0) [0] | 56 (25) [5] | 36 (18) [4] | 6.81 at 3588 (7.83) [10.09] |
+| lead5:Left/follow0:Right | 201 | 179 (181) [183] | 4 (6) [14] | 14 (15) [6] | 8 (10) [10] | 1 (2) [4] | 72 (77) [27] | 68 (70) [25] | 21.33 at 3583 (21.05) [21.07] |
+| lead6:Left/follow1:Right | 98 | 95 (65) [87] | 31 (0) [0] | 18 (36) [2] | 36 (6) [0] | 0 (0) [0] | 48 (11) [0] | 34 (6) [0] | 6.8 at 3695 (15.85) [1.79] |
+| **turned, all pairs** | | 728 (699) [726] | 149 (86) [35] | 97 (148) [19] | 160 (89) [24] | 3 (4) [15] | 307 (249) [67] | 232 (181) [56] | |
+| **palm-to-palm, all pairs** | | 129 (129) [129] | 0 (13) [0] | 0 (11) [0] | 0 (10) [0] | 3 (3) [3] | 10 (25) [10] | 6 (14) [6] | |
+
+**Window t185** (13 hand pairs held, 5 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead0:Right/follow2:Left | 40 | 40 (40) [40] | 12 (16) [0] | 8 (14) [0] | 11 (17) [0] | 0 (0) [0] | 20 (19) [1] | 11 (7) [0] | 8.17 at 3686 (9.07) [2.04] |
+| lead1:Left/follow3:Right | 6 | 6 (6) [6] | 0 (0) [0] | 0 (0) [0] | 0 (0) [0] | 0 (0) [0] | 0 (0) [0] | 0 (0) [0] | 1.88 at 3659 (1.9) [1.9] |
+| lead2:Right/follow4:Left | 19 | 19 (19) [19] | 12 (0) [2] | 11 (0) [0] | 11 (5) [0] | 0 (0) [0] | 6 (6) [0] | 1 (5) [0] | 3.4 at 3796 (5.38) [1.78] |
+| lead3:Left/follow5:Right | 111 | 90 (91) [90] | 3 (5) [4] | 15 (11) [0] | 5 (7) [2] | 1 (2) [3] | 29 (36) [24] | 27 (32) [24] | 17.5 at 3704 (19.07) [18.23] |
+| lead5:Left/follow0:Right | 201 | 171 (171) [175] | 5 (10) [14] | 7 (7) [2] | 13 (12) [10] | 8 (6) [13] | 70 (75) [23] | 70 (70) [21] | 23.78 at 3730 (21.61) [23.86] |
+| **turned, all pairs** | | 326 (327) [330] | 32 (31) [20] | 41 (32) [2] | 40 (41) [12] | 9 (8) [16] | 125 (136) [48] | 109 (114) [45] | |
+| **palm-to-palm, all pairs** | | 137 (137) [137] | 0 (10) [0] | 1 (10) [1] | 1 (11) [1] | 2 (2) [2] | 18 (24) [18] | 14 (18) [14] | |
+
+**Window t209** (11 hand pairs held, 4 with turned frames; unresolved frames 0)
+
+| hand pair | turned frames baked | joined | sandwiched | index over | new fails | no way out | past 2 mm | past 3 mm | deepest mm |
+|---|---|---|---|---|---|---|---|---|---|
+| lead2:Left/follow4:Right | 36 | 30 (29) [31] | 7 (4) [0] | 4 (3) [4] | 1 (3) [2] | 0 (0) [0] | 15 (11) [6] | 11 (5) [5] | 4.74 at 4297 (5.58) [11.39] |
+| lead3:Left/follow5:Right | 159 | 141 (139) [132] | 8 (13) [19] | 7 (11) [6] | 13 (18) [10] | 8 (8) [9] | 48 (58) [25] | 42 (51) [20] | 21.43 at 4211 (22.25) [21.5] |
+| lead4:Left/follow6:Right | 88 | 86 (87) [88] | 11 (19) [3] | 2 (18) [1] | 7 (16) [1] | 0 (0) [0] | 20 (16) [2] | 9 (9) [2] | 11.13 at 4225 (7.09) [20.56] |
+| lead4:Right/follow6:Left | 36 | 36 (36) [36] | 9 (21) [0] | 1 (15) [0] | 4 (17) [0] | 0 (0) [0] | 12 (9) [0] | 11 (3) [0] | 5.71 at 4166 (7.1) [1.73] |
+| **turned, all pairs** | | 293 (291) [287] | 35 (57) [22] | 14 (47) [11] | 25 (54) [13] | 8 (8) [9] | 95 (94) [33] | 73 (68) [27] | |
+| **palm-to-palm, all pairs** | | 79 (79) [79] | 0 (4) [0] | 0 (1) [0] | 0 (3) [0] | 0 (0) [0] | 3 (12) [3] | 2 (7) [2] | |
+
+- **Steps 2 and 3 not done.** The survey meets two of the order's stop conditions: a flip grows (follow4 Right at 1495, 72 to 78 degrees, the roll's own; and the four of E25n's that it keeps), and palm-to-palm frames are off XG (275, to 0.62 mm, with XG's contact counts). Neither null test nor his arms stopped it. So no E28 runs and no clips. Built for step 2 and never run: `fz6_e28/` (fz6_e27 with a `roll_cut` switch, off by default; the pre-edit copy is `fz6_e28/blender/old_dance_s6s12_E27a.py`), `mk_e28.py` (writes cfg/XG6E28.json and XG6E28d0.json; not run, so neither exists), `plan14.py`, `gate14.py` (with gate13's window fix, never run); for step 3, `clip13.sh` and `clips13.sh` (never run). As the arms table shows, a roll cut could reach three of the seven new arm holds at most.
+- **For the coordinator (nothing done on these):**
+  - Whether the survey's stops hold E28 and the clips back: the one flip the roll grows (1495, 72 to 78 degrees, where XG has 67), E25n's four that it keeps, and the 275 palm-to-palm frames off XG by under 0.62 mm with XG's counts (E25n had 249, to 2.11 mm).
+  - The turn plan: E27a's scan reads the rolled hand, so its turns aren't E25n's. A run whose scan reads the unrolled hand (the roll in the played hand only) would keep E25n's turns, as part 21's order meant; its contact would need the survey again. Three of the seven new arm holds (a 1820, t22 494, t171 3443-3444) and t179 3720's carry come from the changed turns, not from the roll at that frame.
+- **Power:** `r42s6_E27a_survey_win`: "Power, whole run: 7085 s; GPU 36.911 Wh, mean 18.8 W, peak 74.93 W, peak 699.0 MiB; UPS 393.605 Wh, mean 200.0 W, peak 351.0 W, ONLINE". `r42s6_E27a_survey_bake` (bakes, then the sandwich, contact and turned-frame checks; reads13.sh, the joints read and cstep13 ran inside it, one process at a time beside the checks' 7 workers): "Power, whole run: 4489 s; GPU 25.42 Wh, mean 20.4 W, peak 76.62 W, peak 731.0 MiB; UPS 377.535 Wh, mean 302.9 W, peak 378.0 W, ONLINE". The GPU drew 50 to 77 W with 420 to 460 MiB more memory at 14:39-14:40, 14:56-15:02 and 15:05-15:19; my Blenders run in the background with no window and the guard saw no render, so I can't say what that was.
+- **Time, machine, disk:** the machine was free from 13:00; guard12.sh from 13:03:46, with no stop (one line: at 15:16:05 a Blender launcher of my own bake, gone within 3 s, read as not a render). Machine time 3 h 13 min in the two power runs (11574 s) and about 2 minutes of gates after them; disk 1.19 GB (the 28 window runs, 27 bake folders, fz6_e28 and the outputs), 60 GB free on home.
+- **Slips:**
+  - Part 21's "the turn's angle and timing are E25n's" was wrong (above). Its contact tables stand, as they were E27a's own frames read against E25n's.
+  - My first queue file named the runs wrongly (a substring slip); caught before launch, kept as `tmp6/old_queue_e27a_survey_badnames.txt`, never used.
+  - My first try at cfg/XG6E27d0.json stopped on its own check (the value appeared twice) and wrote nothing; the second set the one path E25n and E25d0 differ by.
+  - gate13.py stopped on 15 windows the first time (a hold table carries a few frames past its window); fixed to the window's frames (`old_gate13_v1.py` is the first version; r's first output, which it did write, is the same as the second, kept as out/g13/old_surv_r_v1.txt and .json).
+  - Before writing, I caught two numbers of my own in this part: E25n's palm frames off XG (249 in 65 pairs, not 264 in 71) and the largest turn difference (129.9 degrees at t126, not the 111 I'd first named).
+  - gate12.py's usage line still says gate11.py.
+
+#### Lead agent's review
+- **When I checked:** 17:23-17:30. I held my checks until Twelve Months' render had finished. Its `wait_idle.sh` was waiting from 16:04 for 10 quiet minutes, and the render ran 16:41-17:08, so my reads waited for it (human interventions 98). At 17:23 the machine had been idle 15 minutes: `othbusy.sh` empty, no Twelve Months worker, no Blender. Reads only.
+- **The null tests** (`jdiff.py`, XG<w> against XG6E27d0s<w>): 0.0000 mm, every dancer, in all 17 windows.
+- **Her arms** (`armframes.sh` on the 11 new runs; the six development runs from part 21):
+  - 5603 frames past the line over the 16 windows (E25n 5878, XG 8581). These are the rig's counts, one frame lower, the same w offset as before.
+  - Past the line where neither XG nor E25n is: the rig's seven holds exactly. They are w follow0 R 1068-1071, a follow3 R 1820, b follow1 R 2757, t22 follow6 R 494, t171 follow2 R 3443-3444, t179 follow1 R 3720 and t179 follow5 R 3614.
+  - His arms are XG's in every window.
+- **Flips** (`handflip6.py`): the rig's five. Only follow4 Right 1495 grows past E25n's (72 to 78; XG 67), at c, c0 and t74. XG's own flips at t171/t179 3600 and t185 3813 are smaller or the same.
+- **Kinks** (my own `kink12.py`: elbows and wrists over 3 cm, shoulders over 2, new where the base's is under the limit less 0.5):
+  - E27a has 504 new kink frames against XG, and 359 against both XG and E25n. All are hers but his lead5 L 3833 at e. The rig counts 489 and 350.
+  - But E25n has 472 against XG on the same count, and part 19 reported 422 of them under B. So most of her kinks are the turn's, not the roll's. The roll moves them and adds about a sixth: on the rig's count, 489 against 422.
+  - The worst are a follow0 R and t179 follow1 R (16 frames each), t28 follow6 R (15), and v, z, t74 and t171 (12 each).
+- **Contact, spot checks from the raw json:**
+  - t179 lead6:L/follow1:R, the hand-off, over E27a's baked frames: sandwiched 31 (E25n 0) [XG 0], new fails 36 (6) [0], past 3 mm 34 (6) [0], index over 18 (36) [2]. This is the rig's table.
+  - z lead2:L/follow3:R: sandwiched 3 (1), new fails 4 (0).
+- **Power and the guard:**
+  - The two power lines match their `_power.json` and don't overlap: 11574 s, UPS 771.1 Wh.
+  - `tmp6/guard_r12.log` runs 13:03:46-16:27:49 with no stop. Its one line is the rig's own bake launcher, gone within 3 s.
+  - The GPU's 50-77 W draws at 14:39-15:19 aren't explained. The guard saw no other render.
+- **My slips:**
+  - **My brief's palm-to-palm stop was stricter than I meant.** "A palm-to-palm frame is off XG" was meant as contact. The joints drift under 1 mm on these frames, as they did on E25n (to 2.11 mm; group E). The rig read it literally, which was right of it.
+  - **My review of part 21 (production log 212) didn't check kinks.** The rig's kink check there read the leads only.
+  - **I told the human after this report that the kinks had never been checked on her arms.** Part 19 had them, 422 frames under B. I correct this to the human.
+- **What it means:**
+  - **Song-wide, the roll does less than on the seven development pairs.** Over all held frames against E25n:
+    - sandwiched 1333 against 1667 (a fifth fewer);
+    - index over 903 against 1514 (two fifths fewer);
+    - new fails 1512 against 1726 (an eighth fewer);
+    - past 3 mm 2063 against 2035 (about the same).
+    - XG has 339, 193, 333 and 695.
+    - Her arms come to 5% fewer frames past the line than E25n.
+  - **Its plan changes the turns.** The turn's scan reads the rolled hand, so E27a picks different turns from E25n on thousands of frames. That makes the hand-off at 179 much worse, and four of the seven new arm holds come from it.
+  - Taking the roll was the human's choice. Which turn plan it rides on is mine.
+- **My rulings** (decisions 227):
+  1. **Part 22 is accepted, and stopping was right.** The flips and the palm-to-palm drift are E25n's (B and E), with one growth (1495) the roll's own. Palm-to-palm passes when its contact is XG's. Drift under 1 mm is named with E. Flips gate against E25n, with XG's named under B.
+  2. **Her kinks join the named faults per clip** and the gate's tables. Every run reports them against XG and E25n. They are B's to fix, after the clips.
+  3. **E27e:** E27a with the turn's scan reading the unrolled hand. The roll plays on the played hand only, so the turns are E25n's.
+     - It runs on the eight windows that hold the new arm frames or the clips: w, a, b, t22, t171, t179, z, v.
+     - Against E27a, in this order: her new arm frames past the line; contact over all held frames (the four gates, in total and at the hand-off); then kinks.
+     - The better one surveys the rest of the windows if it isn't E27a. Then E28 (the roll cut, 2 h) on the arm frames left, then the clips with every named fault.
+  4. **The gate against E27a is per window, not per pair.** A change of turn plan moves faults between pairs. So a run passes if no window's totals over all held frames (sandwiched, index over, new fails, past 3 mm) are over E27a's. Any pair over E27a's is named with its frames, for the clips.
+  5. **To the human:** the clips are at least another step away. Song-wide numbers and the kink correction go in a status message.
+- **The rig's slips:**
+  - Part 21 said E27a kept E25n's turns, and it doesn't. It found and reported this itself.
+  - Its first queue file had wrong names. Its first E27d0 config stopped on its own check. gate13.py's first version failed on 15 windows. It caught two of its own numbers. gate12.py's usage line is stale. Its guard's stop-wait loop matched its own command line.
+  - It kept within its limits: 3 h 30 min of 9 h wall, 3 h 15 min of 8 h machine, 1.19 GB of 4.
+- **Power** (one heavy run at a time):
+  - the 28 window runs, `r42s6_E27a_survey_win`: 7085 s, UPS 393.6 Wh;
+  - the bakes and checks, `r42s6_E27a_survey_bake`: 4489 s, UPS 377.5 Wh.
+  - In all: 11574 s, UPS 771.1 Wh.
+- **Disk:** 1.19 GB; 60 GB free. The re-render later will need space (production log 201's storage question).
+- **Manifest:** nothing new under `renders/` or `archive/`, so no splice. The power logs are in git.

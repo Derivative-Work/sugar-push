@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27a_survey_win",
+  "run": {
+    "window": [
+      "2026-12-19T13:04:46-05:00",
+      "2026-12-19T15:02:51-05:00"
+    ],
+    "seconds": 7085.0,
+    "gpu": {
+      "energy_wh": 36.911,
+      "samples": 7084,
+      "peak_power_w": 74.93,
+      "mean_power_w": 18.8,
+      "peak_mem_mib": 699.0,
+      "peak_util_pct": 58.0
+    },
+    "ups": {
+      "energy_wh": 393.605,
+      "samples": 7086,
+      "failed_samples": 0,
+      "peak_power_w": 351.0,
+      "mean_power_w": 200.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T13:04:49-05:00",
+        "2026-12-19T15:02:49-05:00"
+      ],
+      "seconds": 7080.0,
+      "gpu": {
+        "energy_wh": 36.849,
+        "samples": 7078,
+        "peak_power_w": 74.93,
+        "mean_power_w": 18.7,
+        "peak_mem_mib": 699.0,
+        "peak_util_pct": 58.0
+      },
+      "ups": {
+        "energy_wh": 393.284,
+        "samples": 7080,
+        "failed_samples": 0,
+        "peak_power_w": 351.0,
+        "mean_power_w": 200.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./winq2.sh tmp6/queue_e27a_survey.txt"
+    }
+  ]
+}
