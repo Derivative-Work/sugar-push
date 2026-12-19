@@ -4710,3 +4710,44 @@ Decisions 218-224; human interventions 87, 91.
 - **The rig waits for the answer.**
 
 **Kept:** decisions 218-224. Nothing is installed or shown before the 17-window gate passes.
+
+## 226. 2026-12-19 — The roll is stage 6's run of record, with its contact faults on turned frames named; it goes on all 17 windows once Twelve Months is idle (agent, from human interventions 98; for M5)
+
+Decisions 218-225; human interventions 91, 98.
+
+**Why:** the human chose "Keep the roll, faults named" (human interventions 98). The roll (E27a) halves E25n's contact faults on the seven development pairs, and no seat tried in stage 6 sits cleanly (decisions 224-225). The brief puts injury first and lets merged hands stand.
+
+**Rulings:**
+- **E27a (`cfg/XG6E27a.json`, code `fz6_e27`) is stage 6's run of record,** in place of E25n.
+  - E27b and E27c stay off (decisions 225).
+- **Decisions 223's bar, amended for turned frames:**
+  - On turned frames, the roll's contact faults are counted per hold and named, not gated:
+    - sandwiched;
+    - index over;
+    - new fails;
+    - no way out;
+    - presses past 3 mm, with the deepest.
+  - No later change may add to them. Every fix is gated against E27a's own counts, pair by pair.
+  - The human judges them by eye in clips before any install.
+  - Palm-to-palm frames keep the strict rules and XG's counts (human interventions 55-56, 91). Nobody grabs, anywhere.
+  - Her arms: no frame past the line that XG doesn't have, beyond the 14 ranges of production log 210.
+    - The roll's w follow0 Right 1068-1071 and a follow3 Right 1820 are fixed, or brought to the human as faults if they can't be.
+  - His arms: XG's, but under decisions 222's exception and 223's step rule.
+  - No new or growing flip.
+  - Null tests exact.
+- **Stage 6 step 12 (part 22):**
+  1. E27a on all 17 windows, as part 19 surveyed E25n:
+     - the runs and the null tests;
+     - bakes of every joined hold;
+     - the counts per hold against E25n and XG.
+  2. Fixes for the arm frames it adds, and for anything else the survey finds over the bar.
+  3. Then the clips to the human, with the faults named per clip: beat 84, a class swivel (171), the whip at 203 and a hand-off (179), with half-speed close-ups of the hands.
+  - About a day of machine time.
+  - B, D and E stay on the list, after the clips.
+- **When:** only once Twelve Months' render has finished and the machine has gone idle (human interventions 98). Then the rig is briefed.
+
+**Kept:**
+- decisions 218-225;
+- the injury line blocks installing;
+- beat 60 keeps D29;
+- nothing is installed or shown as final before the 17-window gate passes and the human has seen the clips.

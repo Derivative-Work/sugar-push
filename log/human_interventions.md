@@ -1400,3 +1400,23 @@ Append-only. Every human action: when, what, and why.
     MiB, 18.9 W), the load average was 0.09, and 173 GB were free.
   - Resumed the rig on stage 6 step 10 with the brief as sent (production log 210, decisions 223). Its time limits
     start from the resume, and every heavy run goes through `scripts/power_run.sh` (human interventions 94).
+
+## 98. 2026-12-19 — Keep the roll, its faults named; wait for Twelve Months' render first
+
+- **Shown before:** nothing new. Stage 6 step 11's results were given in words (production log 212, decisions 225). There were no clips, since nothing was clean.
+- **Asked** (verbatim): "Stage 6's last try failed. I tried three new ways for her turned hand to sit in his open hand, and none sits cleanly. The best has her hand roll on its edge. It halves the run of record's hand faults, but it's still far behind the hold as played. On the test holds, her hand's edge sits between two of his fingers on about 1 turned frame in 7 (as played: 1 in 40). It presses 5-12 mm into his hand on about 1 in 8 (as played: 1 in 50). In return, her arms pass the injury line on about a third fewer frames. The other two thirds stay past the line with or without the turn, so the install is blocked either way until her arm paths in and out of the holds are fixed. Stage 6 was planned at 1-2 days and has taken 11 steps since Dec 11. How should I go on?"
+  - **Keep the roll, faults named (Recommended):** "Her hand rolls on its edge as built. The finger-gap frames and the deeper presses become named faults, and you judge them by eye in clips before anything is installed. The brief puts injury first and lets merged hands stand. Next: the roll on all 17 windows, a fix for the few arm frames it adds, then clips. About a day."
+  - **Turn only where it fits:** "Her hand turns only as far as it sits cleanly in his hand, frame by frame. Her hand contact stays as clean as the hold as played, and more of her arm stays past the line. Untested, about a day. The angles that fail (5-30 degrees) lie on the way to every larger turn, so it may keep little of the arm fix."
+  - **Park the turn:** "As with the tucks: the holds stay as played, palm to palm with no turn. Her arm frames past the line wait for the arm-path work (the plan's step 2), and the roll is kept for later. The rest of M5 goes on."
+- **Answer** (verbatim): "Keep the roll, faults named (option 1). Wait for Twelve Months to finish its render and go idle before you pick this back up."
+- **Read as:**
+  - **The roll (E27a) becomes stage 6's run of record,** in place of E25n. Where her hand turns, it rolls on the edge that stays on his fingers.
+  - **On turned frames, the roll's contact faults are named, not blocking.** These are her hand's edge between two of his fingers (sandwiched, index over, new fails) and presses past 3 mm.
+    - The human judges them by eye in clips before anything is installed.
+    - No later change may add to them.
+  - **Palm-to-palm frames keep the strict rules** (human interventions 55-56, 91), as does "nobody grabs".
+  - **Next: the roll on all 17 windows, a fix for the arm frames it adds, then clips.**
+    - The arm frames it adds are w follow0 Right 1068-1071 and a follow3 Right 1820.
+    - The injury line still blocks the install, his arms stay the base's (decisions 222's exception aside), and beat 60 keeps D29.
+  - **Nothing of this project's starts until Twelve Months' render has finished and the machine has gone idle.**
+- **Done by the agent:** decisions 226. At 12:32 on 2026-12-19, Twelve Months' release rough cut was rendering (`rough_cut.py` and its ffmpeg, started at about 12:27), so the agent waits for it before briefing the rig.
