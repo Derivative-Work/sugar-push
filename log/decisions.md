@@ -4668,3 +4668,45 @@ Decisions 170, 218-223; human interventions 91.
   - park the turn as the tucks were (human interventions 87).
 
 **Kept:** decisions 218-223. Nothing is installed or shown before the 17-window gate passes.
+
+## 225. 2026-12-18 — No E27 passes and E25n stays the run of record; the choice of how to go on goes to the human (agent, from production log 212; for M5)
+
+Decisions 218-224; human interventions 87, 91.
+
+**Why** (production log 212):
+- The rig tried a new seat for her turned hand on the seven development pairs:
+  - her hand rolling on the edge that stays on his fingers (E27a);
+  - his fingers closing their spread (E27b);
+  - both (E27c).
+- None meets decisions 223's bar on any pair. Checked by the agent from the raw json.
+- **The roll is the best fit the turn has had.** Against E25n it about halves the contact faults: sandwiched 283 to 142, index over 244 to 71, new fails 289 to 139 (the agent's count). But it stays far worse than XG (25, 10, 13).
+  - On about 1 turned frame in 7, her hand's edge sits between two of his fingers.
+  - On about 1 in 8, it presses past 5 mm (XG: 1 in 50).
+  - The seat runs after the turn and sets her hand back to the table's depth, so the edge goes back toward his finger gaps.
+- **His fingers closing pinch the edge** that is already in the gap, so E27b and E27c are worse than E25n.
+- **The roll adds frames past the line on her arms:** w follow0 Right 1068-1071 and a follow3 Right 1820.
+- **The turn cuts her arms' frames past the line by about a third, not to zero:**
+  - 39% on these six windows (XG to E27a);
+  - 31% song-wide on E25n (production log 210).
+  - So the injury line blocks the install with or without the turn, until her arms' paths into and out of the holds are fixed (production log 201's step 2).
+- **Stage 6 has outrun its plan:** it was planned at 1-2 days and has taken 11 steps.
+- **The binding is the seat model:** her hand, a rigid body, set on his rigid open hand by a depth table. On these hand models that is what binds, as the solver's model did at the tucks (human interventions 87).
+
+**Rulings:**
+- **E25n stays the run of record; nothing is installed.** E27's switches stay off, and its code stays in `fz6_e27/` as a record. No survey, no clips.
+- **His fingers closing (E27b) is dropped.** If his fingers are used again, the switch's 30-degree cap and the joint reading (up to 35.6 degrees, two crossing frames) are settled first.
+- **The choice of how to go on goes to the human now** (decisions 224). The options:
+  - **Keep the roll, its faults named** (the agent's recommendation): her hand's edge between his fingers and the deeper presses become named faults, which the human judges by eye in clips before any install.
+    - The brief's guardrail puts injury first, and it lets merged hands stand.
+    - Next would be the roll on all 17 windows and the arm frames it adds, then clips.
+  - **Turn only where it fits:** her hand turns only as far as it sits cleanly in his hand, frame by frame, and more of her arm stays past the line.
+    - Untested.
+    - The angles that fail (5-30 degrees) lie on the way to every larger turn, so it may keep little of the arm fix.
+  - **Park the turn, as the tucks were:**
+    - The holds stay as played: palm to palm, no turn.
+    - Her arms' frames past the line wait for the arm-path work (production log 201's step 2), with the roll kept for later.
+    - The rest of M5 goes on.
+  - Giving up the turn on some holds (decisions 224) isn't offered on its own. The roll fails the fit on every development pair, so keeping the turn only on some holds would still need the first option's named faults there.
+- **The rig waits for the answer.**
+
+**Kept:** decisions 218-224. Nothing is installed or shown before the 17-window gate passes.

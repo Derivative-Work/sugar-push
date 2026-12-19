@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27_smoke2",
+  "run": {
+    "window": [
+      "2026-12-18T17:06:08-05:00",
+      "2026-12-18T17:11:07-05:00"
+    ],
+    "seconds": 299.1,
+    "gpu": {
+      "energy_wh": 1.399,
+      "samples": 300,
+      "peak_power_w": 18.56,
+      "mean_power_w": 16.8,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 11.694,
+      "samples": 300,
+      "failed_samples": 0,
+      "peak_power_w": 153.0,
+      "mean_power_w": 140.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-18T17:06:11-05:00",
+        "2026-12-18T17:11:04-05:00"
+      ],
+      "seconds": 293.0,
+      "gpu": {
+        "energy_wh": 1.367,
+        "samples": 293,
+        "peak_power_w": 18.56,
+        "mean_power_w": 16.8,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 11.447,
+        "samples": 293,
+        "failed_samples": 0,
+        "peak_power_w": 153.0,
+        "mean_power_w": 141.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./winq2.sh tmp6/queue_e27smoke2.txt"
+    }
+  ]
+}
