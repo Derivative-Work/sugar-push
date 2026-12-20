@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E28_fixclip",
+  "run": {
+    "window": [
+      "2026-12-20T00:17:41-05:00",
+      "2026-12-20T00:20:40-05:00"
+    ],
+    "seconds": 179.1,
+    "gpu": {
+      "energy_wh": 1.8,
+      "samples": 180,
+      "peak_power_w": 159.17,
+      "mean_power_w": 36.1,
+      "peak_mem_mib": 3421.0,
+      "peak_util_pct": 56.0
+    },
+    "ups": {
+      "energy_wh": 10.709,
+      "samples": 179,
+      "failed_samples": 0,
+      "peak_power_w": 405.0,
+      "mean_power_w": 214.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T00:17:44-05:00",
+        "2026-12-20T00:20:37-05:00"
+      ],
+      "seconds": 173.0,
+      "gpu": {
+        "energy_wh": 1.704,
+        "samples": 173,
+        "peak_power_w": 159.17,
+        "mean_power_w": 35.8,
+        "peak_mem_mib": 3421.0,
+        "peak_util_pct": 56.0
+      },
+      "ups": {
+        "energy_wh": 10.304,
+        "samples": 173,
+        "failed_samples": 0,
+        "peak_power_w": 405.0,
+        "mean_power_w": 214.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./tmp6/fix18b.sh"
+    }
+  ]
+}

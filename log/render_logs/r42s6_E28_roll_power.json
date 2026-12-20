@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E28_roll",
+  "run": {
+    "window": [
+      "2026-12-20T00:02:45-05:00",
+      "2026-12-20T00:03:07-05:00"
+    ],
+    "seconds": 22.0,
+    "gpu": {
+      "energy_wh": 0.139,
+      "samples": 23,
+      "peak_power_w": 62.16,
+      "mean_power_w": 23.3,
+      "peak_mem_mib": 606.0,
+      "peak_util_pct": 56.0
+    },
+    "ups": {
+      "energy_wh": 1.318,
+      "samples": 23,
+      "failed_samples": 0,
+      "peak_power_w": 279.0,
+      "mean_power_w": 216.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T00:02:48-05:00",
+        "2026-12-20T00:03:04-05:00"
+      ],
+      "seconds": 16.0,
+      "gpu": {
+        "energy_wh": 0.075,
+        "samples": 16,
+        "peak_power_w": 18.91,
+        "mean_power_w": 17.9,
+        "peak_mem_mib": 606.0,
+        "peak_util_pct": 7.0
+      },
+      "ups": {
+        "energy_wh": 0.889,
+        "samples": 16,
+        "failed_samples": 0,
+        "peak_power_w": 225.0,
+        "mean_power_w": 212.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./tmp6/roll14_t171.sh"
+    }
+  ]
+}

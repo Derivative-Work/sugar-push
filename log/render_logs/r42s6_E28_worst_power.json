@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E28_worst",
+  "run": {
+    "window": [
+      "2026-12-19T23:43:46-05:00",
+      "2026-12-19T23:50:59-05:00"
+    ],
+    "seconds": 433.2,
+    "gpu": {
+      "energy_wh": 6.897,
+      "samples": 434,
+      "peak_power_w": 120.86,
+      "mean_power_w": 57.3,
+      "peak_mem_mib": 2115.0,
+      "peak_util_pct": 38.0
+    },
+    "ups": {
+      "energy_wh": 30.314,
+      "samples": 434,
+      "failed_samples": 0,
+      "peak_power_w": 360.0,
+      "mean_power_w": 251.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T23:43:49-05:00",
+        "2026-12-19T23:50:56-05:00"
+      ],
+      "seconds": 427.0,
+      "gpu": {
+        "energy_wh": 6.797,
+        "samples": 427,
+        "peak_power_w": 120.86,
+        "mean_power_w": 57.4,
+        "peak_mem_mib": 2115.0,
+        "peak_util_pct": 38.0
+      },
+      "ups": {
+        "energy_wh": 29.856,
+        "samples": 427,
+        "failed_samples": 0,
+        "peak_power_w": 360.0,
+        "mean_power_w": 251.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./clips14.sh tmp6/clips18_worst.txt"
+    }
+  ]
+}

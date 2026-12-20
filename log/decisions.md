@@ -4831,3 +4831,43 @@ Decisions 218-227; human interventions 91, 98.
 - palm-to-palm strict on contact, and nobody grabs;
 - the injury line blocks the install;
 - nothing installed before the human has seen the clips.
+
+## 229. 2026-12-20 — A wrist twisted over 90 degrees counts as injury beside the injury line; the roll over 60 degrees moves into the forearm (W14c) on the run of record song-wide (E29), its contact changes named; the elbow is checked next (agent, from production log 215; for M5)
+
+Decisions 218-228; human interventions 91, 98.
+
+**Why** (production log 215):
+- **The wrist-twist check, set by eye at t171 follow0 Right:** plain at -63 and -72 degrees, a thin neck from -92, wrung at -130 to -145. At 90 degrees, her wrist is wrung on 505 frames of the run of record (E25n 516, XG 76), 480 of them where XG's isn't.
+  - Of the 2781 frames the turn takes off the injury line, 194 are wrung instead (7.0%). So stage 6's arm gains mostly stand, but not all of them.
+  - His wrists are wrung on 147 frames in every run, all of them XG's own: the dance as played has them.
+  - The agent's re-count, with the twist measured another way, gives every number the same.
+- **The cause:** the turn is played on her hand's bone alone, so the hand rolls about its length against the forearm, up to 180 degrees. The kit has no twist bones, so the wrist's skin pinches (the "candy wrapper"). Joints are heads and tails only, so the injury check can't see it.
+- **The fix (W14c), tried at t171:** wherever a hand's twist is over 60 degrees, the excess goes into the forearm about its own length, and the hand's matrix is put back.
+  - No joint moves past float rounding (0.0005 mm), and gate16 and kink16 are unchanged. Only the forearm's and hand's bases change.
+  - By eye the wrung neck is gone at 3585-3598.
+  - At t171 her forearms twist less after, not more (over 150 degrees on 73 arm-frames, against 119), and none passes 90 where it wasn't.
+  - One contact count moves: t171 lead0:L/follow2:R 3494 reads past 3 mm (17.76 mm on the hand cut, 1.27 mm on the arm skin, 0 before).
+- **The step's stop rule fired on that count.** The rule (every gate number unchanged) was the agent's, and stricter than decisions 228, which made contact on turned frames a named fault.
+
+**Rulings:**
+- **Part 24 is accepted.**
+- **A hand twisted about its length against the forearm by more than 90 degrees reads as wrung,** and it counts as injury beside the injury line: it blocks the install, his as hers. The counts at 60, 75 and 120 go beside it.
+- **W14c goes on the run of record, song-wide, as E29** (E28 on a, b, t179 and z, E27f elsewhere, then W14c with its line at 60).
+  - Its null is W14c on XG's null run.
+  - It must move no joint past 0.001 mm and leave the injury line, kinks, flips and his moves exactly as they are.
+  - Contact it moves is named, not gated (decisions 228): read on the hand cut as always, with the arm skin beside it, so a reading the cut's cap makes is named as one.
+  - Comparisons stay against XG as played.
+- **Shoulder jumps** (over 30 degrees a frame) are named faults, like kinks, and are looked at in clips.
+- **Step 15:**
+  1. E29 and its null on all 17 windows, with the joint gates;
+  2. the wrist count after;
+  3. the forearm's twist at the elbow on XG, E28 and E29, with sheets of the worst elbows by eye;
+  4. contact on every changed frame, hand cut and arm skin;
+  5. clips, fixed beside unfixed, of the worst wrung frames (t179 follow5 3700-3722, b 2740-2750) and of t171 3494, and of the largest new shoulder jumps (t179 follow1 3678-3692).
+
+**Kept:**
+- decisions 218-228;
+- the roll, the human's choice (human interventions 98), and E28's roll cut;
+- the injury line first;
+- palm-to-palm strict on contact, and nobody grabs;
+- nothing installed before the human has seen the clips.

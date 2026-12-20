@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E28_cal",
+  "run": {
+    "window": [
+      "2026-12-19T23:31:51-05:00",
+      "2026-12-19T23:34:32-05:00"
+    ],
+    "seconds": 161.1,
+    "gpu": {
+      "energy_wh": 1.783,
+      "samples": 162,
+      "peak_power_w": 156.59,
+      "mean_power_w": 39.7,
+      "peak_mem_mib": 3573.0,
+      "peak_util_pct": 44.0
+    },
+    "ups": {
+      "energy_wh": 9.779,
+      "samples": 159,
+      "failed_samples": 0,
+      "peak_power_w": 396.0,
+      "mean_power_w": 221.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T23:31:54-05:00",
+        "2026-12-19T23:34:30-05:00"
+      ],
+      "seconds": 156.0,
+      "gpu": {
+        "energy_wh": 1.732,
+        "samples": 156,
+        "peak_power_w": 156.59,
+        "mean_power_w": 40.3,
+        "peak_mem_mib": 3573.0,
+        "peak_util_pct": 44.0
+      },
+      "ups": {
+        "energy_wh": 9.629,
+        "samples": 156,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 222.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./clips14.sh tmp6/clips18_cal.txt"
+    }
+  ]
+}
