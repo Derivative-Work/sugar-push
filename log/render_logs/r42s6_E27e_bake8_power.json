@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27e_bake8",
+  "run": {
+    "window": [
+      "2026-12-19T19:19:53-05:00",
+      "2026-12-19T20:06:30-05:00"
+    ],
+    "seconds": 2796.5,
+    "gpu": {
+      "energy_wh": 12.525,
+      "samples": 2796,
+      "peak_power_w": 18.4,
+      "mean_power_w": 16.1,
+      "peak_mem_mib": 272.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 220.744,
+      "samples": 2797,
+      "failed_samples": 0,
+      "peak_power_w": 324.0,
+      "mean_power_w": 284.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T19:19:56-05:00",
+        "2026-12-19T20:06:27-05:00"
+      ],
+      "seconds": 2791.0,
+      "gpu": {
+        "energy_wh": 12.493,
+        "samples": 2789,
+        "peak_power_w": 18.4,
+        "mean_power_w": 16.1,
+        "peak_mem_mib": 272.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 220.522,
+        "samples": 2791,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 284.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake15_XG6E27f.txt && ./chk11.sh 7 bk15_XG6E27f_w bk15_XG6E27f_a bk15_XG6E27f_b bk15_XG6E27f_t22 bk15_XG6E27f_t171 bk15_XG6E27f_t179 bk15_XG6E27f_z bk15_XG6E27f_v "
+    }
+  ]
+}

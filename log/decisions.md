@@ -4790,3 +4790,44 @@ Decisions 218-226; human interventions 91, 98.
 - palm-to-palm strict on contact, and nobody grabs;
 - the injury line blocks the install;
 - nothing installed before the human has seen the clips.
+
+## 228. 2026-12-19 — The roll rides the run of record's turns (E27f), with the roll cut on its five arm frames (E28) as the run of record; the injury line outranks the contact gate; her wrung wrist at 171 blocks the install, and a wrist-twist check comes next (agent, from production log 214; for M5)
+
+Decisions 218-227; human interventions 91, 98.
+
+**Why** (production log 214):
+- **E27e as ordered can't give E25n's turns.** The turn's plan and its scan read her arm as played, and the roll changes it. The rig's E27f reads E25n's turns from E25n's own table and rolls the played hand. Its turns are E25n's on every frame: by the table, and by the agent's check of the hands' orientation.
+- **E27f against E27a:**
+  - her new arm frames: 5 against 11;
+  - song-wide: sandwiched 1303 against 1333, new fails 1328 against 1512, past 3 mm 1808 against 2063, kinks 441 against 500;
+  - index over 1267 against 903.
+  - It fails decisions 227's per-window contact gate against E27a in 13 of 16 windows.
+- **E28 (E27f with the roll cut on those five frames) has no new arm frame.** It adds contact faults at the cuts, a frame or two per count in four pairs, the deepest 8.38 mm at t179 3623. It also adds three elbow kinks.
+- **By eye, at t171 lead5/follow0 3585-3590, her wrist is wrung to a thin twisted neck.**
+  - It is the same turn as E25n's and E16's and E17's (12 December), unnamed until now.
+  - The injury check reads those frames as clear, where XG's arm is past the line. Her shoulder's rotation jumps by up to 80 degrees from frame to frame there.
+
+**Rulings:**
+- **Part 23 is accepted, with the E27f deviation.** Installing it takes E25n's run of the same frames first.
+- **The injury line comes first.**
+  - Decisions 227 ordered the tests (her new arm frames, then contact, then kinks) and also made the per-window contact totals a pass/fail.
+  - Where the two disagree, the arm frames decide: the brief puts injury before uncanny, and human interventions 98 names turned-frame contact faults rather than gating them.
+  - The per-window gate stays as the list of pairs whose faults are named.
+- **E28 is the run of record.**
+  - It is the only run with no new frame past the line, which the install needs.
+  - Its added contact frames (a 1827-1830, b 2738 and 2755-2756, t179 3609 and 3623, z 1726-1727) and its three elbow kinks are named. The human sees them in clips before any install.
+  - The rig put E27f against E28 to the human; under these rules it isn't open, and the human can overturn it.
+- **The wrung wrist blocks the install** (group B), as follow0 3594-3605 beside it does. Frames the injury check calls clear aren't proven safe until the wrist's twist is checked too.
+- **Step 14:**
+  1. a check of the twist at her wrist, per frame and arm, calibrated by eye at t171 3580-3592, on XG, E25n and E28 in every window, with frame sheets of the worst;
+  2. the frame-to-frame jumps of her shoulder's rotation, on the same runs;
+  3. the wrist's cause in the figure kit, and a time-boxed fix in the skin that moves no joint (null tests and every gate held);
+  4. clips of E28's cuts beside E27f.
+  - Then B: the wrists, kinks, flips and follow0 3594-3605.
+
+**Kept:**
+- decisions 218-227, but for the per-window gate's role;
+- the roll, the human's choice (human interventions 98);
+- palm-to-palm strict on contact, and nobody grabs;
+- the injury line blocks the install;
+- nothing installed before the human has seen the clips.

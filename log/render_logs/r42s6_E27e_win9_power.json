@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27e_win9",
+  "run": {
+    "window": [
+      "2026-12-19T20:08:58-05:00",
+      "2026-12-19T21:18:09-05:00"
+    ],
+    "seconds": 4151.1,
+    "gpu": {
+      "energy_wh": 18.686,
+      "samples": 4151,
+      "peak_power_w": 18.02,
+      "mean_power_w": 16.2,
+      "peak_mem_mib": 272.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 211.752,
+      "samples": 4152,
+      "failed_samples": 0,
+      "peak_power_w": 216.0,
+      "mean_power_w": 183.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T20:09:01-05:00",
+        "2026-12-19T21:18:07-05:00"
+      ],
+      "seconds": 4146.0,
+      "gpu": {
+        "energy_wh": 18.659,
+        "samples": 4145,
+        "peak_power_w": 18.02,
+        "mean_power_w": 16.2,
+        "peak_mem_mib": 272.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 211.554,
+        "samples": 4146,
+        "failed_samples": 0,
+        "peak_power_w": 216.0,
+        "mean_power_w": 183.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./winq2.sh tmp6/queue_e27f_9.txt"
+    }
+  ]
+}

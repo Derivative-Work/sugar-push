@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27e_e28bake",
+  "run": {
+    "window": [
+      "2026-12-19T22:51:54-05:00",
+      "2026-12-19T23:03:50-05:00"
+    ],
+    "seconds": 715.6,
+    "gpu": {
+      "energy_wh": 14.951,
+      "samples": 716,
+      "peak_power_w": 163.35,
+      "mean_power_w": 75.2,
+      "peak_mem_mib": 3745.0,
+      "peak_util_pct": 58.0
+    },
+    "ups": {
+      "energy_wh": 60.743,
+      "samples": 716,
+      "failed_samples": 0,
+      "peak_power_w": 432.0,
+      "mean_power_w": 304.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T22:51:57-05:00",
+        "2026-12-19T23:03:47-05:00"
+      ],
+      "seconds": 710.0,
+      "gpu": {
+        "energy_wh": 14.881,
+        "samples": 710,
+        "peak_power_w": 163.35,
+        "mean_power_w": 75.5,
+        "peak_mem_mib": 3745.0,
+        "peak_util_pct": 58.0
+      },
+      "ups": {
+        "energy_wh": 60.12,
+        "samples": 707,
+        "failed_samples": 0,
+        "peak_power_w": 432.0,
+        "mean_power_w": 305.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake17_XG6E28f.txt && ./clips13.sh tmp6/clips17_e27f.txt && ./clips13.sh tmp6/clips17_xg179.txt && { ./chk11.sh 6 bk17_XG6E28f_a bk17_XG6E28f_b bk17_XG6E28f_t179 bk17_XG6E28f_z & ./reads16.sh XG6E28f XG6E28fd0 a b t179 z; wait; }"
+    }
+  ]
+}

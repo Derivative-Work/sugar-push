@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27e_bake9",
+  "run": {
+    "window": [
+      "2026-12-19T21:22:17-05:00",
+      "2026-12-19T22:00:54-05:00"
+    ],
+    "seconds": 2317.4,
+    "gpu": {
+      "energy_wh": 10.432,
+      "samples": 2317,
+      "peak_power_w": 18.3,
+      "mean_power_w": 16.2,
+      "peak_mem_mib": 272.0,
+      "peak_util_pct": 26.0
+    },
+    "ups": {
+      "energy_wh": 186.943,
+      "samples": 2316,
+      "failed_samples": 0,
+      "peak_power_w": 342.0,
+      "mean_power_w": 290.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T21:22:20-05:00",
+        "2026-12-19T22:00:51-05:00"
+      ],
+      "seconds": 2311.0,
+      "gpu": {
+        "energy_wh": 10.4,
+        "samples": 2310,
+        "peak_power_w": 18.3,
+        "mean_power_w": 16.2,
+        "peak_mem_mib": 272.0,
+        "peak_util_pct": 26.0
+      },
+      "ups": {
+        "energy_wh": 186.591,
+        "samples": 2310,
+        "failed_samples": 0,
+        "peak_power_w": 342.0,
+        "mean_power_w": 290.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./bake10.sh tmp6/bake17_XG6E27f.txt && { ./chk11.sh 6 bk17_XG6E27f_c bk17_XG6E27f_e bk17_XG6E27f_t28 bk17_XG6E27f_t74 bk17_XG6E27f_t126 bk17_XG6E27f_t185 bk17_XG6E27f_t209 bk17_XG6E27f_r & ./reads16.sh XG6E27f XG6E27fd0 c c0 e t28 t74 t126 t185 t209 r; (ulimit -v 12582912; /home/antiai-aiclub/Projects/sugar-push/.venv/bin/python -I kink16.py kink16_XG6E27f_9 XG6E27f,XG6E27a c e t28 t74 t126 t185 t209 r; /home/antiai-aiclub/Projects/sugar-push/.venv/bin/python -I kink16.py kink16_XG6E25n_9 XG6E25n c e t28 t74 t126 t185 t209 r; echo KINKS9_DONE); wait; }"
+    }
+  ]
+}

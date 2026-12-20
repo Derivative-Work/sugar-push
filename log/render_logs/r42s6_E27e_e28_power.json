@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E27e_e28",
+  "run": {
+    "window": [
+      "2026-12-19T22:03:11-05:00",
+      "2026-12-19T22:49:03-05:00"
+    ],
+    "seconds": 2752.0,
+    "gpu": {
+      "energy_wh": 19.579,
+      "samples": 2752,
+      "peak_power_w": 161.48,
+      "mean_power_w": 25.6,
+      "peak_mem_mib": 3750.0,
+      "peak_util_pct": 56.0
+    },
+    "ups": {
+      "energy_wh": 165.577,
+      "samples": 2753,
+      "failed_samples": 0,
+      "peak_power_w": 423.0,
+      "mean_power_w": 216.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-19T22:03:14-05:00",
+        "2026-12-19T22:49:00-05:00"
+      ],
+      "seconds": 2746.0,
+      "gpu": {
+        "energy_wh": 19.519,
+        "samples": 2746,
+        "peak_power_w": 161.48,
+        "mean_power_w": 25.6,
+        "peak_mem_mib": 3750.0,
+        "peak_util_pct": 56.0
+      },
+      "ups": {
+        "energy_wh": 165.182,
+        "samples": 2746,
+        "failed_samples": 0,
+        "peak_power_w": 423.0,
+        "mean_power_w": 216.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./winq2.sh tmp6/queue_e28f.txt && ./clips13.sh tmp6/clips17_xg.txt"
+    }
+  ]
+}

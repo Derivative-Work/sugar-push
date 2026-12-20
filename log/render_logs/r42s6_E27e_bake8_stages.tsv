@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-19T19:19:56-05:00	2026-12-19T20:06:27-05:00	./bake10.sh tmp6/bake15_XG6E27f.txt && ./chk11.sh 7 bk15_XG6E27f_w bk15_XG6E27f_a bk15_XG6E27f_b bk15_XG6E27f_t22 bk15_XG6E27f_t171 bk15_XG6E27f_t179 bk15_XG6E27f_z bk15_XG6E27f_v 
