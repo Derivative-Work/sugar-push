@@ -4871,3 +4871,38 @@ Decisions 218-228; human interventions 91, 98.
 - the injury line first;
 - palm-to-palm strict on contact, and nobody grabs;
 - nothing installed before the human has seen the clips.
+
+## 230. 2026-12-21 — Step 15 drives to a candidate re-render of the whole animatic, for the human's review: the class re-solved in each shot from round 42's frozen code with stage 6's turn and the wrist fix built in (E29), everything else as installed; faults named on the way, not stops (agent, from human interventions 100; for M5)
+
+Decisions 218-229; human interventions 94, 98, 100.
+
+**Why:**
+- The human asked for a full video to judge, even if the work gets stuck (human interventions 100).
+- Round 42's plan put the full re-render at the end: the rest of the class's fixes, the crowd's tables, the freeze, the whole solve and its gate, then the install and re-pin. That is about 5-7 working days (production log 201, section 5), and stage 6 alone has run since 11 December.
+- The animatic re-solves the class inside each class shot, from rig code pinned into `scratch/m5_animatic/pinroot` (`config/m5_animatic.json` `rig_pin`). The crowd, the clones and solve D come from their installed solves. So a second pin with round 42's code renders the class's shots without installing anything.
+
+**Rulings:**
+- **Step 15 is the candidate render.**
+  - **What changes:** only the class. It is solved in each class shot from a frozen copy of round 42's code and a config of record, carrying stage 6's turn as built: E28, the roll on E25n's turns with its cuts, plus W14c, the wrist's roll over 60 degrees moved into the forearm, built into the hold solve. This is E29.
+  - **What stays as installed:** the crowd, the clones, solve D and its variants, the scenes, and every shot without the class (reused unchanged).
+  - **Untouched:** the installed animatic (`renders/m5/animatic`), `renders/m3/dance`, `config/`, the pin and every tracked script. The candidate gets its own pin folder, its own copy of the animatic's config and its own output folder (`renders/m5/candidate_r42`).
+  - **The deliverable:** the four slices and one whole video with the draft's audio, a contact sheet, and a list of named faults by shot and time.
+- **A ladder, so the render happens:**
+  - **E29** if it matches E28 with W14c applied after the solve on the 17 windows: at most 0.001 mm, with the same joint gates, and every hand twist at most 60;
+  - else **E28 with W14c applied to each shot's poses** after the solve, if the pipeline allows it;
+  - else **E28,** its wrung wrists named;
+  - else **round 42's base (XG), with no turn.**
+  - The render goes ahead on the highest rung that holds.
+- **Faults are named, not stops,** on the way to the render. These include the injury line, wrung wrists, elbows, kinks, shoulder jumps and contact. The hard stops are other projects, disk, the limits, and a broken null test with no rung below it.
+- **Lighter gates for a candidate:**
+  - the 17 windows' joint gates and the wrist count for E29;
+  - a whole-song census of the class from the candidate's own joints: the injury line, the wrist's and the elbow's twist, and kinks. No contact bakes.
+- **The choices due before the real re-render stay as installed for the candidate:** the rings (D149), the thumb stand-in (D142-143), the held re-renders and stale shots, and the prelude (D141). The real re-render comes after the human's review.
+- **Decisions 229's step 15** (the contact bakes on E29's changed frames, the elbow sheets and the window clips) waits. The census and the full video take the elbow's place for now.
+
+**Kept:**
+- decisions 218-229;
+- the injury line and the wrist line block the install, not the candidate;
+- nothing installed before the human has seen the video;
+- palm-to-palm strict, nobody grabs;
+- power logged on every heavy run (human interventions 94).

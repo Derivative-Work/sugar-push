@@ -1420,3 +1420,22 @@ Append-only. Every human action: when, what, and why.
     - The injury line still blocks the install, his arms stay the base's (decisions 222's exception aside), and beat 60 keeps D29.
   - **Nothing of this project's starts until Twelve Months' render has finished and the machine has gone idle.**
 - **Done by the agent:** decisions 226. At 12:32 on 2026-12-19, Twelve Months' release rough cut was rendering (`rough_cut.py` and its ffmpeg, started at about 12:27), so the agent waits for it before briefing the rig.
+
+## 99. 2026-12-20 — Pause before step 15 starts; the human needs the machine
+
+- **What** (verbatim): "pause before you start step 15 to free the machine"
+- **Done by the agent:**
+  - The message came in just after the agent had sent the rig stage 6 step 15 (decisions 229) at 00:50. The agent stopped the rig at 00:51, before it had launched anything.
+  - Checked at 00:51: nothing of this project's was running (no Blender, no power or memory logger, no guard), and nothing had been written since 00:50:40 under the rig's folder, `log/` or `renders/`. The GPU was idle (585 MiB, 44 W).
+  - Step 15 waits until the human gives the machine back. Its brief stands as sent (`scratchpad/s6/brief_step15_sent.md`), and resuming means sending it again.
+
+## 100. 2026-12-21 — The machine is free; drive for a full video the human can check, even if stuck
+
+- **What** (verbatim): "Machine is free, keep going. Try to drive for something that can be rendered so that I can check from a full video, even if you get stuck."
+- **Read as:**
+  - **The aim is now a render of the whole video** that the human can judge by eye, rather than more close clips of windows.
+  - **Getting stuck doesn't stop the render.** Faults found on the way are named and listed, and the render goes ahead on the best version that holds.
+  - **It is a candidate for review, not an install.** Nothing is installed before the human has seen it (decisions 226-229 stand).
+- **Done by the agent:**
+  - Checked the machine at 11:44. No other project was rendering, no Blender was running, the GPU was idle (428 MiB, 20 W), the load average was 0.11, and 125 GB were free.
+  - Decisions 230: the route to a candidate re-render of the animatic.
