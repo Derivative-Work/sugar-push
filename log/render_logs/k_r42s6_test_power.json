@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_test",
+  "run": {
+    "window": [
+      "2026-12-22T14:37:58-05:00",
+      "2026-12-22T14:41:24-05:00"
+    ],
+    "seconds": 206.0,
+    "gpu": {
+      "energy_wh": 2.244,
+      "samples": 205,
+      "peak_power_w": 95.43,
+      "mean_power_w": 39.1,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 54,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T14:38:01-05:00",
+        "2026-12-22T14:41:21-05:00"
+      ],
+      "seconds": 200.0,
+      "gpu": {
+        "energy_wh": 2.154,
+        "samples": 198,
+        "peak_power_w": 95.43,
+        "mean_power_w": 38.9,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 53,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "scratch/m5_review/r42_s8/ktest.sh"
+    }
+  ]
+}

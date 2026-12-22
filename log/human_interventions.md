@@ -1462,3 +1462,16 @@ Append-only. Every human action: when, what, and why.
   - **Yes to all five, not only the first round.** That includes the elbow before the turn, which takes the turn (human interventions 90, 91, 98) off most frames.
   - Nothing is installed before the human has seen the result.
 - **Done by the agent:** at 23:35 Ignore All had a Codex run going, with Blender jobs in it. The wait started at about 23:37 (`scratchpad/s6/waitidle_ia.sh 900 72000`). Its Codex runs count as work, and so does its own `wait_idle.sh`, so it goes first if it is queued for the machine.
+
+## 103. 2026-12-22 — This machine is busy; see whether `kepler` can carry on the work and bring it back here
+
+- **What** (verbatim): "This machine is busy, but `kepler` is available -- check to see if it is capable of continuing the work and bringing it back here as it completes"
+- **Before:** the wait for Ignore All (human interventions 102) had been stopped from outside the agent; it never reported the machine idle. Ignore All was still rendering here at 14:31.
+- **Read as:**
+  - Test `kepler` for step 16's work (decisions 232), and use it for the parts it can do, since human interventions 102 already said yes to those.
+  - Results come back here as each part finishes.
+  - This machine stays Ignore All's: only light copying here.
+- **Limits the agent set for `kepler`:**
+  - Everything goes in one new folder, `~/Projects/sugar-push`. Nothing else there is changed or installed, and its other projects aren't touched.
+  - The private photo folders (`assets/reference/`, `assets/reference_hands/`, `scratch/m3_dance/ref/`) don't go there, nor does the git history.
+- **Done by the agent:** tested, and `kepler` can do all of it (decisions 233). Step 16 starts there on 2026-12-22 at about 15:15.

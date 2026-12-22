@@ -4978,3 +4978,25 @@ Decisions 218, 226-231; human interventions 43, 48, 54, 60, 87, 90, 91, 98, 100,
 - palm to palm strict, nobody grabs, never sandwiched;
 - D29 at beat 60;
 - power logged on every heavy run (human interventions 94), and decisions 231's memory budget.
+
+## 233. 2026-12-22 — Step 16 runs on `kepler`: its solve is this machine's to the last digit and its render matches; this machine only copies and edits files while Ignore All has it (agent, from human interventions 103; for M5)
+
+Decisions 231, 232; human interventions 94, 102, 103.
+
+**Tested before relying on it:**
+- **The machine:** an i7-5820K (6 cores, 12 threads), 30 GB of memory, a GTX 970 with 4 GB, 116 GB free, idle.
+- **Its own Blender is 5.3.1.** Ours is 5.2.6, so a copy of our build runs from the project's folder there. The scripts' fixed paths are mapped with bubblewrap (`kx`). Nothing was installed or changed outside that folder.
+- **The replay:** the first candidate's saved poses, 0.0000000 off.
+- **The solver:** rotation 1 on XG's code and config, unchanged, against this machine's solve: 0.00000 mm on all 15 dancers over 358 frames. 1541 s there, 639 s here.
+- **The render:** S4.2's frame 1550 differs by at most 10 of 255 in any pixel, 0.015 on average, and looks the same by eye. 16 s a frame there against about 2.4 here. It fills the card (3.9 of 4 GB). I had expected it not to fit, since one shot took 8.7 GB here.
+- **Power** (GPU only; `kepler` has no UPS):
+  - `k_r42s6_test`: Power, whole run: 206 s; GPU 2.244 Wh, mean 39.1 W, peak 95.43 W, peak 4027.0 MiB; no UPS readings.
+  - `k_r42s6_test2`: 67 s, stopped on a missing table. Power, whole run: 67 s; GPU 0.488 Wh, mean 26.4 W, peak 45.71 W, peak 266.0 MiB; no UPS readings.
+  - `k_r42s6_test3`: Power, whole run: 1549 s; GPU 10.378 Wh, mean 24.1 W, peak 45.03 W, peak 268.0 MiB; no UPS readings.
+
+**Rulings:**
+- **Decisions 232's step runs on `kepler`,** in decisions 232's order. The first clips come first.
+- **Results come back here as each item finishes,** and count only once they are here.
+- **Limits there:** at most 3 solves at once and one render at a time. Nothing outside `~/Projects/sugar-push`, no sudo. The private photo folders and the git history never go; the copying script refuses them.
+- **This machine** does light copying and file edits only while Ignore All has it. If it comes free, the renders are split between the two, since they match. All 54 shots take about 20 h on `kepler` alone.
+- **Scripts:** `scratch/m5_review/r42_s8/` (`k.sh`, `kx`, `kepler_push.sh`, `kdeps.py`, `cmpk.py`).
