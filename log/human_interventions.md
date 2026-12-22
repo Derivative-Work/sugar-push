@@ -1475,3 +1475,11 @@ Append-only. Every human action: when, what, and why.
   - Everything goes in one new folder, `~/Projects/sugar-push`. Nothing else there is changed or installed, and its other projects aren't touched.
   - The private photo folders (`assets/reference/`, `assets/reference_hands/`, `scratch/m3_dance/ref/`) don't go there, nor does the git history.
 - **Done by the agent:** tested, and `kepler` can do all of it (decisions 233). Step 16 starts there on 2026-12-22 at about 15:15.
+
+## 104. 2026-12-22 — S2.7: their arms are intersecting
+
+- **Shown before:** the first two before/after clips of step 16 (S4.2 and S2.7, the first candidate beside the second), sent as progress at about 17:25. The agent had called S2.7 good: palms meeting, no finger through a finger.
+- **What** (verbatim): "S2.7: their arms are intersecting"
+- **Found by the agent:** they are, and it missed it, having looked at the palms and not the forearms. His left forearm runs through her right one from about frame 1003, on into S2.8 to about 1048. The first candidate has it too; the palm change made it worse; the installed version doesn't have it.
+- **Read as:** fix it in both shots, look for it in every other shot, and check arms against arms before any clip is sent.
+- **Done by the agent:** S2.8's render held, the song-wide passes held, the whole song scanned (decisions 234).

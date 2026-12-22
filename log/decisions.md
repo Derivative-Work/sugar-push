@@ -5000,3 +5000,24 @@ Decisions 231, 232; human interventions 94, 102, 103.
 - **Limits there:** at most 3 solves at once and one render at a time. Nothing outside `~/Projects/sugar-push`, no sudo. The private photo folders and the git history never go; the copying script refuses them.
 - **This machine** does light copying and file edits only while Ignore All has it. If it comes free, the renders are split between the two, since they match. All 54 shots take about 20 h on `kepler` alone.
 - **Scripts:** `scratch/m5_review/r42_s8/` (`k.sh`, `kx`, `kepler_push.sh`, `kdeps.py`, `cmpk.py`).
+
+## 234. 2026-12-22 — No arm runs through another arm: a signed check on every couple, the upright tuck lead with wrists apart, and the installed arms back for the spin and the let-go in S2.7 and S2.8 (agent, from human interventions 104; for M5)
+
+Decisions 232, 233; human interventions 48, 87, 102, 104.
+
+**What the human saw:** in step 16's S2.7 clip his left forearm runs through her right one. The agent had passed the clip.
+
+**Found** (`scratch/m5_review/r42_s8/armx.py`, `armscan.py`, `tuckbody.py`):
+- **S2.7 and S2.8, 989-1050:** 7.0 cm of overlap at 1045. The first candidate has it from 1003; the installed version has none.
+- **S3.2, 1278-1283:** his elbow goes through her sleeve, 6.6 cm, in both candidates.
+- **S2.5, 842-875:** 4.3 cm, up from 2.3, from the elbow swing of decisions 232.
+- **Behind them:** about 17 runs of 3-5 cm in the class.
+- **Why it got through:** the clearance rule only stopped an edit from bringing arms closer than they already were, so an overlap in the pose passed. No check looked for arms inside arms. The palm check measured the palm centres, and the heels of the hands were inside each other.
+
+**Rulings:**
+- **The check is signed** (sleeve radii from each dancer's own mesh) and is a hard limit in every pose edit, above the injury line. The pass line is no overlap over 1 cm for a couple on camera beyond the installed version's own, and none over 3 cm behind them.
+- **The tuck's lead stays upright** (human interventions 48), with the fingers and upper palms meeting and the wrists at least 7 cm apart.
+- **The spin and the let-go in S2.7 and S2.8 go back to the installed arms,** which human interventions 87 kept as played. The bodies nearly match there. This also removes the 42 cm jump at 1076.
+- **S3.2 and the class** get an elbow swing with the hands kept. What can't be cleared is named.
+- **No clip goes to the human** without this scan and a look at both arms, not only the hands.
+- **The song-wide passes wait** until S2.7, S2.8 and S3.2 have been redone and looked at.
