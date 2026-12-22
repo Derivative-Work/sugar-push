@@ -4906,3 +4906,39 @@ Decisions 218-229; human interventions 94, 98, 100.
 - nothing installed before the human has seen the video;
 - palm-to-palm strict, nobody grabs;
 - power logged on every heavy run (human interventions 94).
+
+## 231. 2026-12-21 — The candidate re-render goes to the human as it is, with its faults named; the stale and held shots read; a memory budget for render Blenders (agent, from production log 216; for M5)
+
+Decisions 218, 229, 230; human interventions 91, 94, 100.
+
+**Why:**
+- Step 15 delivered what decisions 230 set out: the class solved on E29 (rung 1 held, matching the fix after the solve to 0.0005 mm), replayed exactly in all 54 class shots, and one whole video on the draft wav, in sync, with a fault list (production log 216).
+- By eye the turn reads as a hold let go wherever the camera is close on the hands (S4.2 worst, then S3.2, S2.8, S2.7, S6.4, S5.8/S5.8a). The mid and wide shots look as installed. Nothing reads as a wound.
+- Whether the turn as built is the direction is the human's call, from the video.
+- Wave 3 ran four render Blenders at once under a rule set for solves. Available memory fell to 3.1 GB, and the 12 GiB cap on each process stopped 11 shots before the machine ran out. The re-runs, alone, peaked at 8.7-11.3 GiB each.
+
+**Rulings:**
+- **Parts 25-28 are accepted.**
+- **The candidate goes to the human as it is:** renders/m5/candidate_r42/m5_candidate_whole.mp4.
+  - It goes with the rig's fault list.
+  - It names one change the list doesn't: in S3.2 at 00:42.01 the follower has her back to the camera mid-turn, from rotation 1's re-timed tuck (round 42's stage 4b), not a fault.
+  - The camera changes are named too.
+  - Nothing is installed.
+- **Decisions 230's "stale shots stay as installed" held in effect.** S2.6, S7.4, S7.6 and the three inserts were re-rendered as class shots with their unchanged camera files. Five are pixel-identical to their installed renders; S7.6 differs only in the class out of focus behind her.
+- **The ninth camera pass's held re-renders** (D142-143: S4.7, S4.7b, S6.8a, S6.9) render in the candidate from their newer camera files, because the shot script reads the live ones.
+  - S4.7 and S4.7b go from 97.4 to 60 mm, the couple smaller and low in frame. The S6.8a/S6.9 cut moves 4 frames earlier.
+  - These are named as camera changes for the human, not class changes.
+- **The thumb stand-in stays off,** as installed (decisions 230). My 15:58 message said otherwise and was reversed before any render.
+- **A memory budget for render Blenders:**
+  - Class-shot renders run at most 2 at once, each under a 16 GiB `ulimit -v`, with at least 20 GB available before each launch.
+  - Solves stay at 4 at once under 12 GiB.
+  - Every queue names which kind it runs.
+- **The cache:** the two plan files the candidate's scene solves wrote into the repo's cache/dance_plan were new keys, not overwrites. They are moved to the candidate's own cache. Any later candidate run checks cache/ before and after.
+- **What waits for the human's answer:** the real re-render and its install; decisions 229's contact bakes and elbow sheets, held by decisions 230; and the deferred questions. The rig is stopped.
+
+**Kept:**
+- decisions 218-230;
+- the injury line and the wrist line block the install, not the candidate;
+- nothing installed before the human has seen the video;
+- palm-to-palm strict, nobody grabs;
+- power logged on every heavy run (human interventions 94).

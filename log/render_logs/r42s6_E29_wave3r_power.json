@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E29_wave3r",
+  "run": {
+    "window": [
+      "2026-12-21T20:24:53-05:00",
+      "2026-12-21T20:25:54-05:00"
+    ],
+    "seconds": 60.2,
+    "gpu": {
+      "energy_wh": 0.441,
+      "samples": 61,
+      "peak_power_w": 55.66,
+      "mean_power_w": 26.5,
+      "peak_mem_mib": 429.0,
+      "peak_util_pct": 30.0
+    },
+    "ups": {
+      "energy_wh": 2.547,
+      "samples": 61,
+      "failed_samples": 0,
+      "peak_power_w": 207.0,
+      "mean_power_w": 153.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-21T20:24:56-05:00",
+        "2026-12-21T20:25:51-05:00"
+      ],
+      "seconds": 55.0,
+      "gpu": {
+        "energy_wh": 0.4,
+        "samples": 55,
+        "peak_power_w": 55.66,
+        "mean_power_w": 26.5,
+        "peak_mem_mib": 429.0,
+        "peak_util_pct": 30.0
+      },
+      "ups": {
+        "energy_wh": 2.295,
+        "samples": 55,
+        "failed_samples": 0,
+        "peak_power_w": 207.0,
+        "mean_power_w": 153.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./rerun15.sh S4.7a"
+    }
+  ]
+}

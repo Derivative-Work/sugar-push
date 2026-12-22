@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E29_edit",
+  "run": {
+    "window": [
+      "2026-12-21T21:44:06-05:00",
+      "2026-12-21T21:46:58-05:00"
+    ],
+    "seconds": 171.6,
+    "gpu": {
+      "energy_wh": 1.165,
+      "samples": 172,
+      "peak_power_w": 60.81,
+      "mean_power_w": 24.5,
+      "peak_mem_mib": 429.0,
+      "peak_util_pct": 57.0
+    },
+    "ups": {
+      "energy_wh": 8.762,
+      "samples": 164,
+      "failed_samples": 0,
+      "peak_power_w": 324.0,
+      "mean_power_w": 181.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-21T21:44:09-05:00",
+        "2026-12-21T21:46:55-05:00"
+      ],
+      "seconds": 166.0,
+      "gpu": {
+        "energy_wh": 1.116,
+        "samples": 166,
+        "peak_power_w": 60.81,
+        "mean_power_w": 24.5,
+        "peak_mem_mib": 429.0,
+        "peak_util_pct": 57.0
+      },
+      "ups": {
+        "energy_wh": 8.443,
+        "samples": 161,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 181.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./../../m5_candidate/ed15.sh"
+    }
+  ]
+}

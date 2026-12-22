@@ -46074,3 +46074,450 @@ Equal to XG's: lead2:R/follow4:L, lead4:L/follow6:L.
 - **My slips:** the brief's stop rule above. The elbow wasn't in my brief either, and the fix moves twist straight towards it.
 - **Disk:** 145 GB free.
 - **Manifest:** spliced for `renders/m5/hold_stage6`: 26 new files (the fixed and unfixed clips at t171 lead5/follow0 3560-3600 with their XG twins, the three worst-frame clips with their XGd0 twins, and E28's four cuts with E27f's, each with a _named version). None replaces a file already in the manifest. The power logs are in git.
+
+## 216. 2026-12-21 — M3/M5: the rig's stage 6 step 15, a candidate re-render of the whole animatic for the human to judge: the wrist fix built into the solve (E29) matches the fix applied after it to 0.0005 mm, so the class is solved song-wide on E29, replayed exactly in all 54 class shots and cut into one video on the draft wav; the census finds no wrung wrist and 105 of her arm-frames newly past the injury line; four render Blenders at once nearly ran the machine out of memory, and the 11 shots the 12 GiB cap stopped were re-rendered alone; by eye the turn reads as a hold let go where the camera is close on the hands, worst in S4.2, and the mid and wide shots look as installed; nothing installed (built by a subagent, reviewed by the agent; decisions 231)
+
+### Round 42, stage 6, parts 25-28: the candidate re-render of the whole animatic
+
+2026-12-21 11:47 to 22:05 (the machine free, human interventions 100), in `scratch/m3_dance/r42` and `scratch/m5_candidate`, output in `renders/m5/candidate_r42`, after production log 215 (commit c23bcb9) and decisions 230 (commit d9348cc). Nothing installed, committed, deleted or sent by the rig.
+
+#### 25. Stage 6 step 15, phase A: the route to a candidate re-render of the whole animatic (the coordinator after part 24, decisions 230, human interventions 100)
+- **The order:** part 24 is production log 215 (commit c23bcb9), decisions 229. Human interventions 100: "Machine is free, keep going. Try to drive for something that can be rendered so that I can check from a full video, even if you get stuck." Decisions 230: a candidate re-render of the whole animatic for the human to judge by eye, not an install. Only the class changes: it is solved in each class shot from a frozen copy of round 42's code and a config of record carrying stage 6's turn as built (E28, plus W14c built into the hold solve: E29). Everything else stays as installed. The ladder: E29; E28 with W14c applied after the solve; E28; XG. Faults are named, not stops. Limits: 24 h of wall clock from 11:47:35 on 2026-12-21, 16 h of machine time, 15 GB of disk; 125 GB free at the start.
+- **Phase A, read-only (11:47-12:00):**
+  - **How a shot is made now:**
+    - `scripts/m5/animatic.py render` runs one Blender per shot: `blender/m5_animatic.py --what shot`.
+    - That script imports the pinned rig from `config/m5_animatic.json` `rig_pin` (scratch/m5_animatic/pinroot, 61ff588). Only dance.py, dance_steps.py, dance_body.py, dance_crowd.py, dance_clones.py, dance_scenes.py and seven configs are copies; the rest are links to the repo.
+    - In a class shot it calls `D.add_dancers(span)`, which re-solves the class's whole span (config spans: the span exactly, so the footwork's horizon is the span's end).
+    - The crowd comes from the installed poses (renders/m5/animatic/poses), the cameras from config/m5_cameras.json and renders/m5/cameras.
+    - `edit` makes per-shot mp4s with the burn-in label and the tape's pause, then each slice: the per-shot mp4s concatenated, the overlay layer (overlays/<slice>_overlay.mov) over them, the draft wav under them.
+  - **The cost:** the installed class shots took 8.8 Blender-hours, 5.7 of them in the class solve. Round 42's code solves at about 6 s a frame (the E27a survey's windows: 1209-1702 s for 220-250 frames, 4 at once). Re-solving each span in each of 54 shots would be about 45 Blender-hours.
+  - **The route taken:**
+    - Each span is solved once in scratch with my frozen copy of round 42's code: E25n's pass for the turns (TURN_FROM), then E29's.
+    - The candidate pin's dance.py, my copy, replays that solve inside the shot. Floor.solve restores each dancer's recorded bones (Rec's quaternions), the bones that aren't keyed, and the keypoints, then writes the keys as a solve would. Without a replay the shot stops.
+    - My scratch copy of the shot script changes only its root, its config (my copy of the animatic's, out renders/m5/candidate_r42, rig_pin my pin), the crowd poses' folder (the installed one, read-only), its PID folder, and the class's source in the rig-vs-joints check (the candidate span's joints, so the replay is checked on every rendered frame).
+    - My scratch copy of the driver renders and edits the candidate. The class shots take the candidate's mp4s; every other shot takes the installed mp4 and overlay layer.
+    - The plan cache (cache/dance_plan) is copied into the candidate's root, so nothing is written to cache/.
+    - Nothing tracked or installed changes.
+  - **The shots:**
+    - 57 shots hold the class. The prelude's three (S1.1-S1.3, frames 0-321) stay as installed (decisions 141: not re-solved).
+    - 54 are re-rendered, 4205 frames: S1.4 and S2.1-S2.8 (verse 1, 322-1077); S3.1-S3.2b (rotation 1, 1078-1435); S4.1-S4.6 (chorus 1, 1436-1915); S4.6a-S4.7c and the insert S4.7d (chorus 1's tail, 1916-2396); S5.1-S5.8a (verse 2, 2397-2998); S6.1-S6.2b (rotation 2, 2999-3359); S6.3-S6.9 and the insert S6.9a (chorus 2, 3360-4002); S7.1-S7.6 and the insert S7.2a (verse 3, 4003-4466).
+    - The stale ones (S2.6, S7.4 and S7.6 on d8c808d; the three inserts on 3d23d4b) are re-rendered too, with the cameras, the thumb fold and the rings as the config has them.
+    - Everything from S8.1 on (the clones, the kit, solve D) is reused.
+  - **Named, not changed:**
+    - The scenes (S1.3's, S5.1's stranger, the door in S5.2-S5.7) solve their own floors inside the shot with the pinned dance.py, so on round 42's code. The shot checks them against the installed scene exports (door/joints.npz, scenes_solve/stranger_floor.npz).
+    - Verse 3's box is keyed from the installed box.json, so it follows the installed hands.
+    - The REC frame in S2.2's overlay is drawn on the installed class's head.
+  - **The ladder in practice:** rung 1 (W14c inside the solve, after the turn is played) is tried on t171 first, against step 14's rx/XG6E27fW14cst171. If it isn't exact there, rung 2 applies W14c where each frame is recorded (Rec and the cap), the joints taken before it, which is the post-solve fix by construction. Song-wide, the E29 spans keep E28's cuts. Frames the roll newly puts past the injury line are named in the census; a third pass with more cuts comes only if time allows. XG's spans run last, for the census's "new against XG".
+  - **Estimate:** 8 spans of 4145 frames, about 7 Blender-hours a set (E25n, E29, XG); the t171 check, or the 17 windows if it holds (up to 7); the renders, about 4-5. In all 28-32 Blender-hours, about 8 h at 4 at once. About 6-7 GB of disk (the class shots' frames about 1 MB each, a span's solve about 0.3 GB).
+  - Note to the coordinator sent at 12:00.
+
+#### 26. Stage 6 step 15, phase B so far: E29 built and checked, rung 1 holds; E25n's spans solved; the replay test on S6.2a; wave 2 running (the coordinator after the interim reports)
+- **The order:** my interim report went at 12:36 with wave 1 running; the coordinator resumed me at 15:58 to go on in order: cmp15 and the rung; wave 2 (the replay test on S6.2a, the spans on the chosen rung, XG's spans); the census; wave 3, the 54 class shots; ed15.sh; the fault list. It confirms: S2.6, S7.4, S7.6 and the three inserts are re-rendered with the cameras, thumb fold and rings as configured, each named against its installed mp4; everything else as installed; nothing tracked, installed or in cache/ changes.
+- **Built:**
+  - **Code:**
+    - `scratch/m5_candidate/pinroot` is the installed pin's layout. Its dance.py and dance_steps.py are round 42's (fz6_e28f), and the old ones are kept as old_*_pin61ff588.py. Its grip_rig.json is cfg/XG6E29.json, and its cache is a link to `scratch/m5_candidate/cache` (a copy of cache/dance_plan, 519 plans).
+    - My dance.py adds two things:
+      - `_w14c_frame`: roll14c.py's fix at the end of each frame of the last pass (`_mesh_hold`), before `box_hands_open` and the frame's record, on every arm of every dancer whose hand is twisted past L about its length.
+      - `_cand_replay` in add_dancers, used when `CAND_REPLAY` is set.
+    - `scratch/m5_candidate/root_gt` is a frozen copy of fz6_gt, the code E25n was made with, for the E25n and XG spans. Its cache is the same copy.
+  - **Config of record:** cfg/XG6E29.json is XG6E28f plus `w14c: {on: true, L: 60}`.
+  - **Scripts:**
+    - `span15.py` solves a span as the shot does (`add_dancers(span, checks=False, contacts=True)`) and saves joints.npz, table_hold.json and rec15.pkl. rec15.pkl holds each dancer's keyed bones as Rec has them, the bones not keyed, the rig's world matrix, the keypoints, and every bone's armature-space matrix at three frames for the replay's own check. `W14C_POST=<L>` is rung 2.
+    - `q15.sh` and `q15b.sh` are the queue. The queue rules:
+      - `quiet14.sh 60` before each launch, fewer than 4 Blenders on the machine, the launch lock, `ulimit -v` 12 GB;
+      - QUEUE_BUSY_STOP after 30 minutes busy;
+      - NEED= files: the first launchable line goes next.
+    - `cmp15.py` is the rung 1 check. `guard15.sh` (stop file tmp6/guard15.stop, PIDs tmp6/guard15.pids) was tested with a stand-in and has been running since 12:00:50.
+- **Wave 1** (`r42s6_E29_wave1`, 12:06:34-15:57:34; Power, whole run: 13865 s; GPU 83.159 Wh, mean 21.6 W, peak 65.76 W, peak 428.0 MiB; UPS 796.157 Wh, mean 206.6 W, peak 306.0 W, ONLINE; lowest available memory 28.2 GB): 42 jobs, all saved, bad=0.
+  - **A smoke run of span15.py** on window c's bars (sx/C15smoke_c: E28's config, the pin's code, W14C_POST=60): 140 frames, 15 dancers, 1092 s, footwork restored from the cache, 69 arm-frames changed by the post fix.
+  - **E25n's 8 spans** (sx/C15E25n_<span>, root_gt, cfg/XG6E25n.json), every one restoring its footwork from the same cached plan (0d365455daced2208fe8bc70.pkl):
+
+    | Span | Frames | Solve |
+    |---|---|---|
+    | verse 1 | 756 | 5526 s |
+    | chorus 2 | 643 | 5130 s |
+    | verse 2 | 602 | 4551 s |
+    | chorus 1's tail | 481 | 5255 s |
+    | chorus 1 | 480 | 3358 s |
+    | verse 3 | 464 | 3203 s |
+    | rotation 2 | 361 | 1524 s |
+    | rotation 1 | 358 | 1298 s |
+
+    In all 8.3 Blender-hours, 4 at once.
+  - **E29 on the 17 windows** (rx/XG6E29s<w>: the pin's code, cfg/XG6E29.json, TURN_FROM E25n's window tables), and roll14c.py on the run of record in the 16 windows step 14 hadn't done (rx/<rec>W14cs<w>).
+- **Rung 1's check (cmp15.py, out/cmp15.json):** E29 against the run of record (XG6E28fs on a, b, t179 and z; XG6E27fs elsewhere) with roll14c applied after the solve.
+  - **Keypoints:** every keypoint of every dancer is within 0.000506 mm at most (t171, follow2 3548), within the 0.001 allowed.
+  - **Bases:** every captured bone's basis is identical to the roll14c capture's in all 17 windows (max difference 0.0, the same couples: 6 or 7 a window). So the fix inside the solve changes nothing the next frame reads.
+  - **Hand twist:** at most 60.003 degrees (t28 follow6 Right 662: single-precision rounding of the forearm's basis), and 0 of 94,728 hand-frames over 60.01.
+  - **gate16** (`r42s6_E29_gates`; Power, whole run: 51 s; GPU 0.315 Wh, mean 22.4 W, peak 53.79 W, peak 428.0 MiB; UPS 3.141 Wh, mean 222.1 W, peak 288.0 W, ONLINE): identical to the run of record's in all 17 windows, flips included. The only difference is the null line, which E29's gate run didn't ask for.
+  - **kink16:** identical in all 17 windows: hers 473 new against XG (267 also against E25n), his 5, the same as E27f's 342 plus E28's 131, and 3 plus 2.
+  - **So E29 is the rung rendered:** W14c built into the solve gives exactly the post-solve fix, and no joint, gate, kink or flip moves.
+- **Wave 2** (`r42s6_E29_wave2`, power_run PID 2088760, from 16:02:34, `q15b.sh tmp6/q15_wave2.txt`; still running when this was written). It runs 4 at once, longest first:
+  - the replay test on S6.2a;
+  - E29's 8 spans: `scratch/m5_candidate/spans_E29/<bars>`, linked as sx/C15E29_<span>, with TURN_FROM set to E25n's span tables;
+  - XG's 8 spans: sx/C15XG_<span>, on root_gt with cfg/XG6E25d0.json and ARM_DIAG_FULL=1, for the census's "new against XG" and as the bottom rung.
+
+  Launched by 16:07:54: the test at 16:03:38, verse 1 at 16:04:42, chorus 1's tail at 16:05:46, chorus 2 at 16:06:50 and verse 2 at 16:07:54. The end is due about 20:30. My second interim report went at about 16:04, with wave 2 running.
+- **The replay test on S6.2a** (scratch/m5_candidate/test_e25n/S6.2a, log test_e25n/logs/shot_S6.2a.log, 16:03:38-16:05:47, wall 127.1 s). The candidate shot script ran on E25n's rotation 2 span through spans_E25n_test. That span was ready from wave 1; the E29 spans were not.
+  - **The replay:** "CAND_REPLAY ('38.3', '43.1') from …/spans_E25n_test/38.3_43.1/rec15.pkl: 361 frames, 15 dancers; rig against the solve's at [2999, 3179, 3359]: max 0.0000000".
+  - **rig_vs_joints_cm** (the built rig against the span's joints on every rendered frame):
+    - max 0.006 cm over 11,706 comparisons, none over 0.5;
+    - skipped, as the shot script does in the thumb fold's windows: lead3's and lead5's RightHandThumb2, RightHandThumb3 and RightHandThumb3's tip at 3220, 3224, 3228 and 3232.
+  - **poses_vs_rig_export** (the crowd from the installed poses, 8 dancers of rotation2_g0): 0.0.
+  - **Render:** 60 frames, 3220-3279: 6.43 s for the first, then 1.08-1.2 s each.
+  - **By eye:** the coordinator stacked frame 3250 over the installed one and saw no difference. I haven't looked at the frames myself yet.
+  - **class_vs_accepted_joints 0.173478 m** over the shot's 60 frames.
+    - The shot compares the class's keypoints with renders/m3/dance/rotation2/joints.npz. Those joints are round 41's final solve (61ff588, decisions 140), and the installed S6.2a, rendered on that pin, read 0.0 there.
+    - So the 0.173 m measures E25n against round 41's class: all of round 42's changes, E25n's turns included. It is not a replay fault: the replay is exact against the solve, and the built rig is within 0.006 cm of it.
+    - The shot records only the maximum. Finding which dancer and which frame, and whether that frame is in one of E25n's turns, needs a read of the two joints files. That read waits until wave 2's Blenders end (no reads while they run); it comes first at the census.
+- **Found on the way: the thumb fold is new on screen.**
+  - The installed class shots have no thumb fold:
+    - none of the 90 installed shot.json files records one;
+    - the installed S6.2a's was written at 04:41 on 1 December;
+    - config/m5_thumb_tuck.json came in at 07:07 that morning (0d5427b);
+    - decisions 143 held the re-renders that would have shown it.
+  - So every candidate class shot with one of the config's 20 class windows folds his right thumb where the installed mp4 has none.
+    - In S6.2a these are lead3 with follow5 and lead5 with follow0, both at whip beat 159, frames 3202-3236, with 99 keys each.
+    - The windows were set on round 41's whips. Under round 42's code the fold may land on a thumb the rig has already moved. That is named, not changed.
+  - Rings are off in the config (`enabled: false`), as installed.
+  - Both follow the coordinator's reading, "as the config has them now". The fault list names the fold against each installed mp4.
+- **A slip: the wrong PIDs in guard15's list.** I listed each run's `$!`, which is the PID of the shell that launched power_run. That shell exits once power_run is under way.
+  - **Wave 1:** I listed 1025389; the coordinator found the real power_run was 1025393.
+  - **The gates run** (51 s): listed as 2082117, taken the same way.
+  - **Wave 2:** I listed 2088722; the real power_run is 2088760, and its parent is `systemd --user`.
+
+  So guard15 didn't count wave 1's Blenders as mine from 12:06:34 to 15:57:34, nor wave 2's until the coordinator appended 2088760 at 16:03. No other project started in that time (guard15's log has only "12:00:50 guarding"), so in effect nothing was missed. At 16:09:06, `guard15.sh test` sees 4 Blenders as mine (2096550, 2102643, 2108779 and 2116113) and no other project.
+
+  From now on the PID comes from `pgrep -f "power_run.sh <name>"`, taking the one whose parent isn't itself a power_run, and `guard15.sh test` runs after each launch. The dead PIDs stay listed. pid_max is 4,194,304 and new PIDs are near 2.1 million, so none will be reused during this step.
+- **Disk:** 124 GB free at 16:10. The test used 33 MB.
+- **Next, when wave 2 ends:**
+  - the 0.173 m's dancer and frame;
+  - census15 on the 8 spans (E29 against XG and E25n);
+  - wave 3, the 54 class shots, into renders/m5/candidate_r42;
+  - ed15.sh: the 4 slices, the sheets and m5_candidate_whole.mp4 on the draft wav;
+  - the fault list.
+
+#### 27. Stage 6 step 15, the end of phase B and phase C: the 0.173 m, E29 against round 41, the census, and the class shots rendered (the coordinator after wave 2, its rulings on the fold and the stale shots)
+- **The order:** the coordinator resumed me at 16:06 to read the S6.2a test and write part 26; that was done at 16:11 with interim report 3. It resumed me again at 19:00, after wave 2, with this order:
+  1. the 0.173 m: which dancer, which frame, and whether the frame is in a turn; then E29 against round 41's class per span, as a scale for the human;
+  2. census15;
+  3. wave 3 with M5_NO_THUMB_TUCK=1;
+  4. ed15.sh;
+  5. the fault list.
+
+  Its rulings:
+  - **The thumb fold:** off on every shot. Decisions 230 keeps the thumb stand-in (D142-143) as installed, and no installed shot has it. Its 15:58 message ("cameras, thumb and rings as configured") said otherwise; it names that as its own slip.
+  - **The stale class shots** (S2.6, S7.4, S7.6 and the three inserts) are re-rendered with today's cameras, because the shot script renders only from the live camera files. Each one's difference from its installed mp4 is named. Decisions 231 will record this as a reading of D230's "stale shots stay as installed".
+  - **The rings:** off, as installed and as the config has them.
+- **Wave 2** (`r42s6_E29_wave2`, 16:02:34-18:59:14):
+  - Power, whole run: 10604 s; GPU 66.455 Wh, mean 22.6 W, peak 139.6 W, peak 4820.0 MiB; UPS 616.401 Wh, mean 208.6 W, peak 369.0 W, ONLINE, 1 failed. The "1 failed" is one UPS sample missed out of 10,604.
+  - Lowest available memory 27.1 GB, peak swap 4.2 GB, peak VRAM 4.7 GB.
+  - 17 jobs, all saved (bad=0). Every span restored its footwork from the same cached plan (0d365455daced2208fe8bc70.pkl).
+
+  | Span | E29's solve | Arm-frames W14c turned into the forearm (largest turn moved) | XG's solve |
+  |---|---|---|---|
+  | verse 1 | 4906 s | 253 (104.3 degrees) | 2380 s |
+  | rotation 1 | 1226 s | 247 (118.0) | 639 s |
+  | chorus 1 | 3008 s | 263 (87.9) | 1572 s |
+  | chorus 1's tail | 4667 s | 99 (105.8) | 2083 s |
+  | verse 2 | 3971 s | 180 (85.7) | 2137 s |
+  | rotation 2 | 1326 s | 0 | 572 s |
+  | chorus 2 | 4538 s | 681 (119.6) | 2295 s |
+  | verse 3 | 2831 s | 92 (68.9) | 1462 s |
+
+  In all, E29 took 26,474 s and turned 1815 arm-frames into the forearm; XG took 13,140 s.
+- **The 0.173 m** (acc15.py, a new read-only script; out/acc15_E25n_S62a.json; the first run's output is kept as out/old_acc15_E25n_S62a_v1.json, from before the per-part breakdown was added):
+  - It is lead0's right elbow at 3242: 0.1735 m on y, 0.230 m in distance from round 41's accepted joints.
+  - At 3242 lead0 holds follow2 with both hands. The turn played there (gt b) is 0.8 degrees on his left and her right and 0.0 on the other pair, so it is not a turn. It is round 42's arm solve for him against round 41's.
+  - Over S6.2a's 60 frames, each dancer-frame's largest keypoint distance has a median of 0.088 m and a p95 of 0.160 m. 692 of 900 dancer-frames are over 5 cm and 340 over 10 cm.
+  - By part, the hips, neck, head, knees and feet are identical (0.0 m). Only the arms differ: elbows (median 0.024 m, p95 0.142), wrists (0.012 and 0.128) and fingers (0.086 and 0.142).
+  - The other four worst dancers: follow2 0.165 m (left thumb tip, 3240), follow3 0.157 (right thumb tip, 3243), lead1 0.129 (left elbow, 3278) and lead5 0.126 (right thumb tip, 3220).
+- **E29 against round 41's class, per span** (acc15.py; out/acc15_E29_spans.json). This is the class the candidate shows against the class the installed animatic shows. Each row gives the largest coordinate difference and where it falls; "gt b" is the turn played at that pair-frame.
+
+  | Span | Largest | Where | gt b there | Median, p95 of each dancer-frame's largest | Dancer-frames over 10 cm |
+  |---|---|---|---|---|---|
+  | verse 1 | 0.437 m | lead3's left middle fingertip, 1072 (0.454 m away) | -142.2 degrees (lead3 with follow3) | 0.095, 0.238 m | 5354 of 11,340 |
+  | rotation 1 | 0.779 m | follow3's left ring fingertip, 1261 (0.841 m) | 0.0 (with lead2) | 0.000, 0.207 m | 1184 of 5370 |
+  | chorus 1 | 0.404 m | follow3's right elbow, 1765 (0.415 m) | -2.0 (with lead2) | 0.091, 0.244 m | 3233 of 7200 |
+  | chorus 1's tail | 0.395 m | follow1's right elbow, 1933 (0.441 m) | 113.1 (with lead0) | 0.116, 0.224 m | 4510 of 7215 |
+  | verse 2 | 0.400 m | follow1's right elbow, 2581 (0.426 m) | 111.1 (with lead0) | 0.101, 0.216 m | 4565 of 9030 |
+  | rotation 2 | 0.216 m | lead3's right thumb tip, 3210 (0.220 m) | not in a hold (the whip's way in at beat 159) | 0.000, 0.148 m | 1029 of 5415 |
+  | chorus 2 | 0.419 m | follow6's right elbow, 3939 (0.466 m) | 122.2 (with lead4) | 0.111, 0.282 m | 5392 of 9645 |
+  | verse 3 | 0.396 m | follow5's right elbow, 4248 (0.419 m) | 105.2 (with lead3) | 0.088, 0.202 m | 2908 of 6960 |
+
+  - Hips, neck, head, knees and feet are the same as round 41's at the median in every span (p95 under 1.3 mm), except rotation 1. There the p95 is 2.4 cm for the feet, 1.2 cm for the knees and 2.4 mm for the head: round 42's tuck bodies, re-timed (stage 4b).
+  - What differs is the arms. In six spans the worst is her right elbow in a turn of 105-142 degrees, 0.40-0.47 m from round 41's: her arm turns over with the hand turning in his grip. Fingers differ by 9-11 cm at the median: round 42's grip.
+  - Rotation 1's 0.84 m is follow3's left hand at 1261, the class's rotation at beat 62, where round 42 re-timed the tuck's bodies.
+- **The census** (census15.py c15 RUN=C15E29 XG=C15XG E25N=C15E25n, all 8 spans; 19:07:13-19:15:16, 8 min 3 s, peak RSS 0.5 GB, alone on the machine; out/census15_c15.json and .txt). Counts are arm-frames (a dancer's arm in a frame), as hers, his and the instructor's:
+
+  | Count | Hers | His | Instructor |
+  |---|---|---|---|
+  | past the injury line | 6256 | 5014 | 2 |
+  | of those, where XG's arm is clear (new against XG) | 105 | 0 | 0 |
+  | of those, where E25n's is clear | 83 | 1 | 0 |
+  | wrist wrung past 90 degrees | 0 | 0 | 0 |
+  | wrist past 60.01 degrees | 2 | 0 | 0 |
+  | forearm twisted past 90 degrees | 5375 | 486 | 0 |
+  | of those, new against XG | 345 | 0 | 0 |
+  | forearm twisted past 150 degrees | 1381 | 5 | 0 |
+  | of those, new against XG | 113 | 0 | 0 |
+  | forearm turning over 45 degrees in a frame | 113 | 2 | 0 |
+  | shoulder's axial jump over 30 degrees a frame | 91 | 289 | 0 |
+  | of those, new against XG | 48 | 3 | 0 |
+  | kinks new against XG | 564 | 3 | 0 |
+  | of those, also new against E25n | 379 | 0 | 0 |
+
+  - **The wrist:** no wrist is wrung anywhere in the song. The 2 frames past 60.01 are follow3's right wrist at 1321 and 1322 (rotation 1), which round to 60.0: the float32 rounding cmp15 found too. Every worst wrist in the other spans reads 60.0, the cap.
+  - **The injury line:** most of the 6256 and 5014 are XG's own; the census doesn't measure round 41. The turn's own frames are the 105 new against XG. Of those, 42 are in chorus 2, 24 in chorus 1, 15 in rotation 1, 10 in verse 2, 7 in verse 1, 5 in chorus 1's tail, and 1 each in rotation 2 and verse 3.
+  - **The 379 kinks new against both XG and E25n** come from what E29 adds to E25n: the roll on E25n's turns (E27f), E28's cuts and W14c.
+- **Wave 3, the 54 class shots** (54 shots, 4205 frames). `mkspool15.py` on spans_E29 wrote tmp6/q15_wave3_base.txt, and a sed added ` M5_NO_THUMB_TUCK=1` to each shot line, giving tmp6/q15_wave3.txt. Shots run longest first, each waiting for its span's report15.json; all 8 were there.
+  - **A slip at the launch:** the first launch (`r42s6_E29_wave3`, 19:17:05) passed the queue and its spool to power_run as two arguments, so power_run made them two stages. Stage 1 ran `./q15b.sh` with no spool and waited on an empty queue.
+    - I stopped it by PID (3113115, the queue) at 19:17:31. power_run then stopped at that stage (exit 143) before the second "stage", the spool file, ran.
+    - Power, whole run: 25 s; GPU 0.171 Wh, mean 24.3 W, peak 53.18 W, peak 428.0 MiB; UPS 1.032 Wh, mean 147.5 W, peak 198.0 W, ONLINE.
+    - Nothing was launched or written except its render logs (log/render_logs/r42s6_E29_wave3_*, kept). Its PID, 3113024, is in guard15.pids.
+  - **The run:** `r42s6_E29_wave3b` (power_run PID 3116133 from `pgrep -f`; its parent is `systemd --user`), launched 19:18:34 with the command as one stage: `power_run.sh r42s6_E29_wave3b './q15b.sh tmp6/q15_wave3.txt'`. `guard15.sh test` at 19:19:48 and 19:22:58 saw its Blenders as mine.
+  - **Wave 3's result** (19:18:37-20:24:28):
+    - Power, whole run: 3956 s; GPU 121.6 Wh, mean 110.6 W, peak 246.08 W, peak 26991.0 MiB; UPS 352.649 Wh, mean 324.6 W, peak 540.0 W, ONLINE, 4 failed. The "4 failed" are UPS samples.
+    - 43 shots saved and 11 failed, all on memory. With bad_alloc: S1.4, S3.1, S3.2b, S4.7a and S4.7c. With "Malloc returns null" at about 6.9-7.7 GB of Blender's heap, then a crash in the NVIDIA EGL driver: S2.1, S2.2 (1 frame), S2.3 (20 frames), S2.4 (2 frames), S3.2a (1 frame) and S4.6a.
+    - All 11 are from verse 1, rotation 1 or chorus 1's tail, and 6 of them are wide.
+    - In every saved shot the replay matched the solve (max 0.0000000), and the fold and rings were off (`thumb_tuck: {}`, `rings: {}`).
+  - **A near miss on memory.** With four render Blenders at once, available memory fell to 3,099 MB at 19:54:06, from 33.9 GB idle. Swap peaked at 7.5 GB; VRAM peaked at 25.3 GB on the memory log and 26,991 MiB on the GPU log, and 34 two-second samples were under 6 GB available.
+    - Four renders of these scenes at once is too many for this 38 GB machine: a render Blender here holds about 7-8 GB, and S4.7a alone about 11 GB (below).
+    - The 12 GiB `ulimit -v` stopped the heaviest scenes before they could take the rest. That cap likely saved the machine from another OOM reboot like 9 December's.
+    - The queue's rule of 4 Blenders was set for the solves, which hold about 3 GB each. It isn't safe for renders.
+- **The re-runs of the 11 shots** (the coordinator's change at 20:25: strictly one Blender at a time, at 16 GiB directly, with no 12 GiB retry).
+  - **The script:** rerun15.sh, new. Before each shot it moves the failed outputs to renders/m5/candidate_r42/_failed/<shot>_w3b and the log to _failed/shot_<shot>_w3b.log (mv, no rm). It then waits for no Blender, for quiet14.sh and for at least 20 GB available. It runs the shot alone under `ulimit -v` 16 GiB and `/usr/bin/time -v` (logs/rerun15_<shot>_16.time), and logs available memory each second (tmp6/rerun15_<shot>_16.avail). It has the 30-minute busy stop. The first version, with the 12 GiB try first, is kept as old_rerun15_12then16.sh.
+  - **A slip at the first launch:** `r42s6_E29_wave3r` (power_run PID 3499120, 20:24:53) was launched with the 12 GiB try first, as approved at 19:44, before I had read the 20:25 change.
+    - I stopped it by PID (3499212 and 3499203, its queue and shell) at 20:25:55, before any Blender started. It had already moved S4.7a's failed outputs to _failed/S4.7a_w3b.
+    - Power, whole run: 60 s; GPU 0.441 Wh, mean 26.5 W, peak 55.66 W, peak 429.0 MiB; UPS 2.547 Wh, mean 153.6 W, peak 207.0 W, ONLINE.
+    - Because its name was taken by the stub, the run went out as `r42s6_E29_wave3r2`, not the `r42s6_E29_wave3r` the coordinator named. Both sets of render logs are kept.
+  - **The run:** `r42s6_E29_wave3r2` (power_run PID 3502227 from `pgrep -f`, parent `systemd --user`; in guard15.pids; `guard15.sh test` passed), 20:26:05-21:42:35. Nothing else of mine ran while it rendered.
+    - Power, whole run: 4592 s; GPU 96.827 Wh, mean 75.9 W, peak 200.39 W, peak 8749.0 MiB; UPS 318.813 Wh, mean 222.9 W, peak 441.0 W, ONLINE, 25 failed. The "25 failed" are UPS samples missed out of 4592.
+    - Lowest available memory 22.4 GB, peak swap 4.8 GB, peak VRAM 8.5 GB.
+    - All 11 shots saved (RERUN_OK) at 16 GiB. None needed the installed mp4, so no shot in the candidate is "not re-rendered".
+
+  | Shot | Peak RSS (GiB) | Lowest available during it (GiB) |
+  |---|---|---|
+  | S4.7a | 11.26 | 22.4 |
+  | S2.1 | 8.85 | 24.9 |
+  | S4.6a | 9.30 | 24.4 |
+  | S2.2 | 8.90 | 24.6 |
+  | S3.1 | 10.54 | 23.0 |
+  | S2.3 | 8.70 | 24.9 |
+  | S2.4 | 9.17 | 24.4 |
+  | S3.2a | 8.89 | 24.7 |
+  | S4.7c | 9.89 | 23.9 |
+  | S1.4 | 10.91 | 22.6 |
+  | S3.2b | 10.01 | 23.5 |
+
+  - **The 16 GiB is a departure from our own budget.** The 12 GiB `ulimit -v` on every Blender was set after the OOM reboot of 9 December; it is ours, not a human rule.
+    - It was raised to 16 GiB for these 11 shots, one Blender alone, with the coordinator's approval.
+    - It was safe because nothing else of mine ran. Available memory was 33.4-33.6 GiB before each shot and never fell below 22.4 GiB during one. The largest peak RSS was 11.26 GiB (S4.7a), 4.7 GiB under the cap.
+    - S4.7a, the heaviest shot, rendered at about 4.3 s a frame alone.
+  - **In all 54 shots** (wave 3b's 43 and the re-runs' 11):
+    - The replay matched the solve (max 0.0000000).
+    - Rig against joints was at most 0.011 cm over 749,938 comparisons, with none over 0.5 cm. S4.2 and S4.3 compare 0, as installed: the tape plays rig time.
+    - 4163 frames were rendered and 42 copied (S4.1's pause on the tape, as installed), 4205 in all.
+    - The fold and rings were off in every shot.
+    - The class's largest distance from round 41's, by shot: S3.2 0.779 m, S3.1 0.443, S2.8 0.437, S6.9 0.419, S6.8a 0.416 and S4.5 0.404.
+
+#### 28. Stage 6 step 15, phases D and E: the whole candidate video, what it shows, and the fault list
+- **The edit** (`r42s6_E29_edit`, power_run PID 3758988, in guard15.pids; 21:44:09-21:47:01; ed15.sh). Each slice of the installed animatic is re-cut with the candidate's 54 shots in place of the installed ones, then the four are joined on the draft wav.
+  - Power, whole run: 172 s; GPU 1.165 Wh, mean 24.5 W, peak 60.81 W, peak 429.0 MiB; UPS 8.762 Wh, mean 181.0 W, peak 324.0 W, ONLINE. Lowest available memory 32.7 GB.
+  - **The slices:**
+
+  | Slice | Frames | Seconds |
+  |---|---|---|
+  | slice 1 | 2397 | 79.900 |
+  | slice 2 | 2070 | 69.000 |
+  | slice 3 | 1315 | 43.833 |
+  | slice 4 | 2186 | 72.867 |
+
+    - Each slice is the same length as its installed slice. The overlays are in.
+    - The edit log says "not rendered: none", with no fallback lines.
+    - The inserts S4.7d, S6.9a and S7.2a are laid into S4.7, S6.9 and S7.2 from the candidate's own frames.
+  - **The sheets:** renders/m5/candidate_r42/m5_candidate_slice1.jpg to slice4.jpg. Slice 1 (S1.1-S4.7d) and slice 2 (S5.1-S7.6 with the inserts) hold all 54 of the candidate's shots. Slices 3 and 4 have no class shot: slice 3 is byte-identical to the installed one, and slice 4 is the same length, with video and audio as installed.
+  - **The whole video:** renders/m5/candidate_r42/m5_candidate_whole.mp4 (42 MB): 7968 frames at 30/1, video 265.600 s, audio 255.240 s, as installed. The video runs 10.36 s past the audio, as the installed slice 4 does (video 72.867 s, audio 62.506 s in both).
+  - **The sync** (sync15.py, new; out/sync15_whole.json): 12 windows across the song were cross-correlated against both the installed slices and the draft wav. All 12 lag +0.000 ms against both. Correlation is 0.9985-1.0000 against the slices and 0.9991-0.9999 against the wav.
+- **What changed against the installed shots** (cmpshots15.py, new; out/cmpshots15_all54.txt; side-by-sides in tmp6/sbs15/). The figure is the mean absolute pixel difference, out of 255, at each shot's first, middle and last frame.
+  - **The stale shots keep their installed cameras:** their camera files haven't changed since their installed renders.
+    - S2.6, S7.4, S4.7d, S6.9a and S7.2a are pixel-identical to their installed renders (0.0): window, seated and lamp shots with no class dancers in frame.
+    - S7.6 differs by 0.20-0.36: the class, out of focus behind her blue-lit face.
+    - So re-rendering them with "today's cameras" changed nothing visible. This is for decisions 231.
+  - **Four other shots have new cameras.** Their camera files changed after their installed renders: the ninth camera pass (D142-143), whose re-renders were held. These are not the class's doing.
+    - **S4.7** (01:07.06-01:09.05): the lens goes from 97.4 to 60.0 mm; difference 9.9-11.2.
+    - **S4.7b** (01:13.07-01:17.06): the lens goes from 97.4 to 60.0 mm; difference 12.9-13.9.
+    - **S6.8a:** same 66 mm lens, new camera file; difference 0.5-1.4.
+    - **S6.9:** same 99.3 mm lens, new camera file; difference 0.7-2.0. The cut from S6.8a to S6.9 moves 4 frames earlier, from 3943 to 3939 (02:11.09): S6.8a now ends at 3938, from the candidate config.
+  - **The class's own changes, by size:** S3.2 (5.5-6.9 at 1229 and 1296), S4.2 (5.3-6.5), S6.4 (about 4.0), S6.3 (2.2-3.5), S6.8 (2.7-3.4), S5.8a (2-3) and S5.8 (up to 2). The wide and mid shots differ by under 1.1.
+  - **The door scene is unchanged:** S5.2-S5.6 are identical (0.0) and S5.7 differs by 0.03. S1.1-S1.3 are installed shots, not class shots.
+- **How I looked** (phase E).
+  - I looked at the two slice sheets, the side-by-sides at each shot's first, middle and last frame, and 25 installed-over-candidate strips (strip15.py, new; tmp6/strips15/). The strips hold 4-8 frames each, some cropped close on the hands.
+  - Every class shot with a census fault on screen, or a large pixel difference, got a strip at the census's frames.
+  - **A limit:** I can't play video. I judged motion from frames 2-10 apart, so a pop between those frames would only show in the census.
+  - **The census runs, in shots:** faults15.py (new; out/faults15_c15.txt) places each census run in the shots that show it, through each shot's time map. It projects the arm through the shot's camera at each song frame, giving the frames the arm is on screen and its forearm length in pixels at 960x540.
+  - **The hold apart (gap15.py, new; out/census15_gap15.json and .txt):** the census doesn't measure whether the hands still meet, so I added a read.
+    - For every pair-frame with the hold full on, it takes the least distance between his hand's 21 keypoints and hers. These are joint centres, so touching hands read about 1-3 cm.
+    - Song-wide, 1350 of 26,828 full-hold pair-frames are over 4 cm apart. 161 of them are where XG's hands are within 4 cm. Placed in shots (out/faults15_gap15.txt), that is 37 runs, 23 with the arm on screen (89 frames).
+- **What I see** (the fault list). Timecodes are in the whole video (song frame / 30, as mm:ss.ff). The causes:
+  - **turn:** stage 6's turn of her hand about its length against his open hand (E25n's turns with E27f's roll, E28's cuts and W14c);
+  - **wrist, kink, contact:** as in the census;
+  - **hand:** round 42's hand pose, not the turn;
+  - **camera:** a camera file that is newer than the installed render.
+
+  Worst first:
+  1. **S4.2, the hands on the tape, 00:51.23-00:53.04** (song 1553-1594; rig 1495-1515, 21 rig frames over 42 song frames). The worst in the video.
+     - **What I see:** his hand is open and flat with the fingers spread. Hers slides under it, fingers threaded through his, her wrist bent sharply down over his fingers (00:51.25-00:52.00). By 00:53.00-00:53.05 her hand has turned palm-up beneath his, with the fingers loose and splayed.
+     - Nobody grips. The installed shot has her hand cupped over his, a firm hold. In the close-up the turn reads as her hand going limp in his rather than as a turn.
+     - **Census:** follow4's right arm (forearm up to 132.7 px) is past the injury line for all 42 frames where XG's is clear, and twisted past 90 degrees for 40. Her wrist kinks by 3.6-4.5 cm at 00:51.29-00:52.00, 00:52.15-00:52.18 and 00:53.01-00:53.02; these are new against XG and E25n. follow6, smaller in frame, turns past 150 and over 45 degrees in a frame at 00:53.03-00:53.04, and its hands are 4+ cm apart at 00:52.03-00:52.06.
+     - **Cause:** turn, wrist, kink.
+  2. **S3.2, 00:40.25-00:41.07** (1225-1237).
+     - **What I see:** two open hands raised, palms facing with a gap, fingers spread, at 00:40.25. Then her arm goes straight and her hand drapes over his, wrist bent down (00:41.03-00:41.07). The installed shot holds one raised hold throughout.
+     - **Census:** at 00:40.25 the nearest joints are 6.6 cm apart (XG's 3.8), with the turn at 106 degrees and her shoulder's axial turn jumping over 30 degrees in the frame. follow3's right arm is past the injury line at 1231-1237 where XG's is clear (forearm up to 144.6 px).
+     - **Cause:** turn, contact.
+  3. **S2.8, 00:34.00-00:35.20** (1020-1070).
+     - **What I see:** at 00:34.00-00:34.12 two open hands are raised side by side, palms out, like a high five. The installed shot has his palm over the back of her hand.
+     - **The joints:** they touch there (2.4-2.8 cm) with the turn at about 120 degrees. So this is the designed turn, and in the render it reads as the hold let go.
+     - **Census:** her forearm twisted past 150 degrees at 00:34.03 (92 px) and turning over more than 45 degrees in a frame at 00:34.12. The hands are 4.1-4.3 cm apart at 00:34.20 and 00:35.00 where XG's touch. There are elbow and wrist kinks at 00:35.01, 00:35.14 and 00:35.17, and her forearm is past 90 degrees at 00:35.08-00:35.09 and 00:35.20.
+     - **Cause:** turn.
+  4. **S2.7, 00:31.14-00:33.27** (944-1017).
+     - **What I see:** the hold opens at 00:32.23-00:33.07. At 00:32.27 the palms stand apart with a visible gap, while the nearest joints are 1.4 cm apart, so they touch at one point. At 00:33.26 her raised hand is open above his. The installed shot is joined throughout.
+     - **Census:** her forearm past 150 degrees at 00:33.26-00:33.27 (104.3 px) and past 90 at 00:33.23-00:33.27. Wrist kinks of up to 4.6 cm at 00:31.14-00:31.15 and 00:31.25.
+     - **Cause:** turn, kink.
+  5. **S6.4, the hands close, 01:54.26-01:57.05** (3446-3515).
+     - **What I see:** at 01:56.25-01:57.01 the hold loosens. Her fingertips rest at the edge of his open palm and his thumb stands up. At 01:57.06 (3516) her hand lies over his open hand, which reads as the designed turn.
+     - **Census:** her forearm past 150 degrees at 01:56.28-01:57.00 (104.6 px), turning over more than 45 degrees in a frame at 01:57.01-01:57.02 (94.7 px), and past 90 at 01:57.05. Elbow and wrist kinks at 01:54.26-01:54.27 and 01:55.06.
+     - **Cause:** turn, kink.
+  6. **S5.8 and S5.8a, 01:35.11-01:39.21** (2861-2991). These are placeholder shots for the staged fusing still to come, with the class's hands in them.
+     - **What I see:**
+       - **S5.8:** at 01:36.09 and 01:37.08 his hand is open, fingers spread, at her wrist or under her hand, where the installed hands are clasped.
+       - **S5.8a:** at 01:37.09 his fingers are spread under her open hand, and at 01:39.05 both hands are open and reaching, apart. The installed hands are clasped.
+     - **Census:** S5.8's forearm passes 150 degrees and turns over more than 45 in a frame at 01:35.11-01:35.13, and the hands are apart at 01:35.29-01:36.00. S5.8a has a wrist kink and a 45-degree turn-over at 01:39.20-01:39.21 (93 px).
+     - **Cause:** turn, contact.
+  7. **S2.5, 00:27.16-00:27.27** (826-837).
+     - **What I see:** her hand on his back has its fingers spread wide and lifted, where the installed hand lies flat and cupped. It reads as a clawed hand.
+     - **Cause:** hand (round 42's hand pose); not the turn.
+  8. **S7.2, the whip, 02:16.14-02:16.22** (4094-4102).
+     - **What I see:** Lead 1's right hand hovers open, fingers spread, beside her left forearm and at her side. The installed hand lies on her forearm, where D143 found his thumb through her sleeve.
+     - **The thumb:** at this size I can't see a thumb through her sleeve in the candidate, so the fold's main reason looks cleared here. What replaces it is a hand that doesn't touch her.
+     - **Census:** nothing in S7.2.
+     - **Cause:** hand, contact.
+  9. **The mid and wide shots.** The census has runs here. By eye, at a third of the frame, I could not tell them from the installed shots.
+     - **S4.5** (01:00.10-01:00.23): follow3 past the injury line at 01:00.21-01:00.23 (68 px), with a shoulder jump and the hands apart at 01:00.13.
+     - **S3.2a** (00:44.01-00:44.22): follow3's wrist at 60.0 degrees, which is rounding, with a 45-degree turn-over at 00:44.01; follow2's wrist kinks at 00:44.06-00:44.08 (70 px); follow1's elbow kinks by 6.2 cm at 00:44.21-00:44.22 (101.5 px).
+     - **S2.1** (00:13.16-00:17.03): follow3's elbow kinks by 9.2 cm at 00:13.22-00:13.23, with a shoulder jump at 00:13.23. By eye her forearm sits a little lower than installed. There are wrist and elbow kinks at 00:16.25 and 00:17.03 (118 px).
+     - **S6.8** (02:06.13-02:07.22): background couples (follow5 past the injury line at 02:07.03-02:07.14, 37 px; follow4's kinks), while the main couple looks as installed.
+     - **S6.2** (01:46.02-01:46.04, follow6's elbow kinks by 5.7 cm); S6.2a, S6.3, S6.5, S6.6, S6.7, S6.8a, S3.1 and S4.6a: small runs, 9-58 px forearms.
+  10. **The new cameras** (cause: camera, the ninth pass's files; not the class):
+      - **S4.7** (01:07.06-01:09.05) and **S4.7b** (01:13.07-01:17.06), at 60 mm instead of 97.4. The couple sits low and right and is cut by the bottom edge (S4.7 at 01:07.25 and 01:09.05; S4.7b from 01:15.26). More of the floor and crowd fills the frame where the installed shots fill it with them. This is the largest visible change in the video after the class's hands.
+      - **S6.8a and S6.9:** framing as installed. The cut is 4 frames earlier (02:11.09).
+  11. **D143's hand through her arm on the way into the whips** (S2.5 837, S4.6a 2012, S6.9 3940, S7.2 4102): I could not see it in either version at these sizes. S4.6a is a high wide shot, and in S2.5 the hands are behind her. I can't confirm it is gone.
+  12. **Not re-rendered:** none. All 54 class shots are the candidate's.
+- **How this reads overall.** The turn shows where the camera is close on the hands: S4.2, S6.4 and S3.2, and S2.7 and S2.8 at medium.
+  - It shows as open hands that don't grip. Wherever the installed shots showed a cupped or clasped hold, the candidate shows palms side by side, a hand sliding limp under an open one, or fingers spread.
+  - Only S4.2's and S3.2's bent wrists read near the injury line by eye. Nothing reads as a wound.
+  - In the mid and wide shots the candidate looks like the installed animatic.
+  - The census's new injury-line frames that are on screen (88 frames in 16 runs) are mostly S4.2's 42.
+- **The cache.** Wave 3b's scene solves wrote two new footwork-plan files into the repo's cache/dance_plan, against the rule to write nothing to cache/:
+  - scene_scene_door_362586c9132ba63aff3e.pkl (S5.6, 19:29:16);
+  - scene_stranger_floor_ed0b2fd668121890271f.pkl (S5.1, 19:34:53).
+
+  About them:
+  - They are git-ignored and untracked, 6786 and 4733 bytes.
+  - The candidate's pinned dance_scenes.py should have written to the pin's cache link (scratch/m5_candidate/cache). Why they went to the repo's is unconfirmed. The pinned copy is byte-identical to the repo's blender/dance_scenes.py, so the import may have found the repo's copy.
+  - Only a solve whose inputs hash the same would read them, and it would compute the same plan. They are left in place (no rm), for the coordinator to move.
+- **Slips in this part and the last:**
+  - wave 3's first launch as two stages (part 27);
+  - the re-run's first launch with the 12 GiB try, and the name `r42s6_E29_wave3r2` for the run the coordinator named `r42s6_E29_wave3r`;
+  - rerun15.sh prints its peak RSS and available memory in GiB, labelled "GB" (the table gives GiB);
+  - quiet14.sh called once with one argument, which gave an arithmetic error and BUSY, with nothing launched;
+  - gap15.py's first run read the joints archive again on every pair-frame. I stopped it by PID (3789534) after about 3 minutes on one core. It wrote nothing, and the fix keeps the arrays in memory (the first version is kept as old_gap15_slow.py);
+  - the two cache files above;
+  - I looked at frames, not playing clips.
+- **Where things are:**
+  - the video, renders/m5/candidate_r42/m5_candidate_whole.mp4;
+  - its slices and sheets, renders/m5/candidate_r42/m5_candidate_slice{1..4}.mp4 and .jpg;
+  - the shots, renders/m5/candidate_r42/<shot>/;
+  - wave 3b's failed outputs, renders/m5/candidate_r42/_failed/;
+  - the reads, scratch/m3_dance/r42/out/ (acc15_*, census15_c15*, census15_gap15*, faults15_*, cmpshots15_all54*, sync15_whole.json);
+  - the strips, scratch/m3_dance/r42/tmp6/strips15/;
+  - the render logs, log/render_logs/r42s6_E29_* (untracked).
+
+  On disk the candidate's renders take 4.6 GB (2.3 GB before the re-runs), E29's spans 229 MB, and my reads and strips in scratch/m3_dance/r42 (sx 463 MB, tmp6 1.4 GB, earlier steps included). 118 GB is free.
+- **Machine time** for step 15: 9.26 h in power runs, as the sum of eight runs' lengths: gates 51 s, wave 1 13,865 s, wave 2 10,604 s, the wave 3 stub 25 s, wave 3b 3956 s, the wave 3r stub 60 s, wave 3r2 4592 s and the edit 172 s. With the census's 8 minutes and the short reads, that is about 9.4 h of the 16.
+
+
+#### Lead agent's review
+- **When I checked:** during the runs, from my own waits on each run's process (wave 1 at 15:58, the S6.2a test at 16:05, wave 2 at 19:00, wave 3b at 20:25, the re-runs at 21:43). Then again from 22:06 to 22:50 on 2026-12-21, after the rig had stopped (`tmp6/guard15.stop` written at 22:05:42, the guard gone).
+  - At 22:06 the machine was quiet: no Blender, no ffmpeg, no reader of ours, nothing of another project's; 33 GB available, 118 GB free on disk.
+  - Reads only. All of them were single processes of a few seconds: shot.json and log greps, ffprobe, ffmpeg grabs, sums over the census text, the power jsons.
+- **The runs, from my waits:**
+  - wave 1 "15:57:34 Q15_DONE bad=0";
+  - wave 2 "18:59:14 Q15_DONE bad=0", 16 SAVED;
+  - wave 3b, 43 SAVED and 11 FAILED;
+  - the re-runs, all 11 with a shot.json and their full frame counts (S1.4 79 … S4.7a 121).
+- **The power lines:** the eight "Power, whole run" lines match their `_power.json`: seconds, GPU and UPS energy, peaks, and the missed UPS samples (1, 4 and 25 in wave 2, wave 3b and the re-runs). Their windows don't overlap. 40 render-log files, 5 a run.
+- **The memory:**
+  - wave 3b's memory log reaches its lowest at 3,099 MB available at 19:54:06;
+  - the re-runs' log at 22,936 MB at 20:28:36;
+  - the 11 `/usr/bin/time -v` files give peak RSS 8,903-11,529 MB (8.70-11.26 GiB), every exit status 0.
+  - The rig's figures.
+- **E29 against the fix after the solve (cmp15.json), my own walk over all 17 windows:** basis and arm-basis differences 0.0, hand twist at most 60.003, none over 60.01. The rig's.
+- **The census, summed by me over census15_c15.txt's 8 spans:**
+  - past the injury line, hers 6256 and his 5014;
+  - new against XG, 105 and 0;
+  - wrist past 60.01, 2 and 0, with no wrung line in any span;
+  - forearm past 150 new against XG, 113;
+  - kinks new against XG, 564 and 3, of them also new against E25n 379 and 0.
+  - Part 27's table.
+- **The replay and the rig, from all 54 shot.json files and shot logs:**
+  - every shot's CAND_REPLAY line ends 0.0000000;
+  - every rig_pin is candidate_r42_E29;
+  - rig against joints is at most 0.011 cm over 749,938 comparisons, with none over 0.5;
+  - S4.2 and S4.3 compare nothing, as their installed shot.json files don't either (the tape's inserts);
+  - no shot skips a thumb joint, so the fold is off everywhere.
+- **The video:**
+  - ffprobe gives h264 960x540 at 30/1, 7968 frames, 265.600 s; aac 255.240 s.
+  - From the concat list's durations, S4.2 starts at 50.53 s and S4.7 at 67.20 s, which is the rig's 01:07.06 in mm:ss.ff.
+  - The fault list's timecodes are in frames after the second, and land on the shots they name.
+- **By eye, candidate beside installed at the fault list's timecodes** (`scratchpad/s6/eye15/pair_*.jpg`, grabbed from the whole video and the installed slices):
+  - **S4.2 (00:51.26, 00:53.02):** the installed hands are clasped. The candidate's are a tangle: her hand curled over the side of his, his open beneath; then her fingers pinch at his while a second hand hangs open below. It is the worst in the video, as the rig says. It reads as uncanny, not as a wound.
+  - **S3.2 (00:40.28):** two raised open palms facing, apart, where the installed couple hold one raised hand.
+  - **S2.8 (00:34.05):** two raised hands side by side.
+  - **S2.7 (00:32.27):** two open palms raised and facing, apart.
+  - **S6.4 (01:57.01):** her fingertips at the edge of his open palm.
+  - **S2.5 (00:27.20):** her hand on his back spread and lifted.
+  - **S7.2 (02:16.18):** his right hand open beside her forearm, not on it.
+  - **S4.7 (01:07.12) and S4.7b (01:15.00):** the wider lens. The couple sits small, low and right, with more floor.
+  - All as part 28 says.
+- **One change the fault list doesn't name** (my own grab at 00:42.01, frame 1261, the 0.779 m of part 27's table):
+  - In S3.2 the candidate's follower has her back to the camera, mid-turn, her raised arm over her head, where the installed one faces him.
+  - That is rotation 1's re-timed tuck (round 42's stage 4b), part 27's feet p95 2.4 cm. It is a choreography change the human will see, not a fault.
+  - I name it to the human with the list.
+- **The cache:**
+  - The two stray files are new keys. Every other door and stranger plan in `cache/dance_plan` dates from 29-30 November, so nothing installed was overwritten.
+  - I moved both (`mv -n`, nothing deleted) into the candidate's own cache, `scratch/m5_candidate/cache/dance_plan/`, where they belonged.
+  - Why the pinned scenes wrote to the repo's cache stays unconfirmed. Any later candidate run checks `cache/` before and after.
+- **The draft:** parts 25-28 are one insert at draft lines 17215-17579 against the rig's before-copy of part 25 (`diff` shows `17214a17215,17579` and nothing else). Part 26's insert, checked at 16:12, was clean too.
+- **The near miss is partly mine:**
+  - Wave 3 ran under the queue's rule of 4 Blenders, which was set for solves of about 3 GB each.
+  - Neither my 19:00 message nor decisions 230 budgeted memory for render Blenders. They peaked at 8.7-11.3 GiB, so four at once needed more than the 38 GB machine has.
+  - The 12 GiB cap on each process stopped the heaviest before the machine ran out. Without it this would likely have been a second OOM reboot.
+- **My other slips:**
+  - My 15:58 message told the rig to render the thumb "as configured", against decisions 230's "the thumb stand-in … as installed". The rig found that the installed shots never showed the fold, and I reversed it at 16:20, before any render.
+  - The PID the rig gave me for wave 1 (1025389, the launching shell) was wrong, and I didn't check the guard's list against it. So the guard didn't count wave 1's Blenders as ours from 12:06 to 15:57, nor wave 2's until I added 2088760 at 16:03. The guard's log shows no other project started in that time.
+- **What the video shows, for the human:**
+  - In the mid and wide shots the candidate looks like the installed animatic.
+  - Where the camera is close on the hands (S4.2, S3.2, S2.7, S2.8, S6.4, S5.8), stage 6's turn reads as a hold let go: open palms side by side, a hand going limp under an open one, fingers spread. The installed clasp is gone.
+  - That runs against the cupped grip the dance's review has held to. It is stage 6's turn as decisions 218 set it, her hand turning about its length against his open hand (human interventions 91), built and seen whole for the first time.
+  - Whether this is the direction is the human's call. I don't take it.
+- **My rulings** (decisions 231):
+  1. **Parts 25-28 are accepted.**
+  2. **The candidate goes to the human as it is,** with the fault list, my addition at 00:42 and the camera changes named. Nothing is installed.
+  3. **Decisions 230's "stale shots stay as installed"** held in effect: re-rendered as class shots with their unchanged cameras, S2.6, S7.4 and the three inserts are pixel-identical and S7.6 differs only in the class behind her.
+  4. **The held re-renders of the ninth camera pass** (S4.7, S4.7b, S6.8a, S6.9) render from their newer camera files, because the shot script reads the live ones. They are named as camera changes, not class changes.
+  5. **A memory budget for renders:** class-shot render Blenders run at most 2 at once, each under a 16 GiB cap, with at least 20 GB available before each launch. Solves stay at 4 at once under 12 GiB.
+  6. **Next:** the human's review of the video. The rig is stopped. What follows waits for their answer:
+     - the real re-render with its install;
+     - the contact bakes and elbow sheets held by decisions 230;
+     - the deferred questions.

@@ -1,0 +1,56 @@
+{
+  "name": "r42s6_E29_wave2",
+  "run": {
+    "window": [
+      "2026-12-21T16:02:32-05:00",
+      "2026-12-21T18:59:16-05:00"
+    ],
+    "seconds": 10604.4,
+    "gpu": {
+      "energy_wh": 66.455,
+      "samples": 10602,
+      "peak_power_w": 139.6,
+      "mean_power_w": 22.6,
+      "peak_mem_mib": 4820.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 616.401,
+      "samples": 10604,
+      "failed_samples": 1,
+      "peak_power_w": 369.0,
+      "mean_power_w": 208.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-21T16:02:35-05:00",
+        "2026-12-21T18:59:14-05:00"
+      ],
+      "seconds": 10599.0,
+      "gpu": {
+        "energy_wh": 66.424,
+        "samples": 10596,
+        "peak_power_w": 139.6,
+        "mean_power_w": 22.6,
+        "peak_mem_mib": 4820.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 616.147,
+        "samples": 10598,
+        "failed_samples": 1,
+        "peak_power_w": 369.0,
+        "mean_power_w": 208.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "./q15b.sh tmp6/q15_wave2.txt"
+    }
+  ]
+}
