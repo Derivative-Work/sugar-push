@@ -4942,3 +4942,39 @@ Decisions 218, 229, 230; human interventions 91, 94, 100.
 - nothing installed before the human has seen the video;
 - palm-to-palm strict, nobody grabs;
 - power logged on every heavy run (human interventions 94).
+
+## 232. 2026-12-21 — Step 16 tries all five strategies as a second candidate of the whole video: the tuck memory reset, the elbow before the turn, the tuck leads' palms brought together, a check on the couple the camera is on, and the close-ups re-aimed with stiff hands relaxed; most of it as edits to the saved poses (agent, from human interventions 102 and production log 217; for M5)
+
+Decisions 218, 226-231; human interventions 43, 48, 54, 60, 87, 90, 91, 98, 100, 102.
+
+**Why:**
+- The human said to try all of the suggestions, once Ignore All is idle.
+- Production log 217 found that the closest shots' open hands don't come from the turn, and that an elbow swing with the hold kept leaves fewer frames past the injury line than the turn in a stick-figure test.
+- The candidate's renders replay each span's saved bones exactly (production log 216, part 25). An edit that keeps the joints consistent can be made on the saved poses and rendered, with no re-solve.
+
+**Read before the step (text and the saved hold records only):**
+- **The bug has two places.** `next_settle_by_key` has keys for Lead 2 and follow3's tucks at beats 60 and 84 only. The held-off weight ("nset 0.00") is on 1182-1187 in rotation 1 (S3.2, as Lead 2 takes her hand) and 1424-1665 in chorus 1, in XG and E29 alike. Each run starts at the couple's first frame and ends where that tuck's own hold starts, as the code says it would. No other span has it.
+- **The fix is one line:** `_ht_eg_last` is dropped for the couple at a new pass, in the block that already drops four other per-pass memories (dance.py 4938-4947). The memory's only other reader wants a tuck played the frame before, so nothing else should move.
+
+**Rulings:**
+- **The base is XG's spans,** with chorus 1 and rotation 1 re-solved on the fix. The turn is no longer the base.
+- **The elbow comes first.** Her hand stays in the hold, and her elbow swings about the shoulder-wrist line.
+  - Each run takes the elbow unless the turn leaves fewer frames past the injury line.
+  - Where the turn wins, that run is E29's as it stands (human interventions 91, 98).
+  - The beat 84 tuck is the one known case. This takes the turn off most of the frames human interventions 90 gave it, which the human's yes in 102 covers.
+- **The palms in the tuck leads:** both hands upright, palm to palm, meeting at one contact, with both arms solved from it.
+  - It covers the lead and the part of the exit where she faces him.
+  - The spin itself stays parked (human interventions 87), as played.
+  - The couple on camera comes first (S2.7, S2.8, S3.2), then the class if it holds.
+- **The check on the couple on camera** measures contact outright in every rendered frame, not against a base. Each rendered span is also compared with its gated windows.
+- **The cameras:** S6.4 and S5.8a (and S4.2 if its hands move) are re-aimed from the new hands by the camera plan's own tool, into a snapshot for the candidate. Lens, move and timing are kept.
+- **Relaxed hands** are for hands outside the hold tables only (her spread hand on his back in S2.5). The hold's fingers stay mostly flat with the thumb up (human interventions 54).
+- **The order:** clips of S4.2, S2.7, S2.8 and S3.2 first, before and after, sent to the human as progress. The work then goes on to the whole video without waiting for an answer.
+- **An idea that fails is dropped from the candidate and named.** It doesn't stop the others.
+
+**Kept:**
+- the injury line and the wrist line block the install, not the candidate;
+- nothing installed before the human has seen the video;
+- palm to palm strict, nobody grabs, never sandwiched;
+- D29 at beat 60;
+- power logged on every heavy run (human interventions 94), and decisions 231's memory budget.

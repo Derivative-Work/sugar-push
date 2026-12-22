@@ -1446,3 +1446,19 @@ Append-only. Every human action: when, what, and why.
 - **Note** (verbatim): "I switched you to a newer model. See if there's new strategies you'd like to try to resolve these and get this to look more natural (don't start the rig quite yet)"
 - **Read as:** diagnose and propose. The rig agent stays stopped, with no Blender run, until the human says so. The question about the turn isn't answered.
 - **Done by the agent:** production log 217 (reads of the saved solves only), and a proposal to the human.
+
+## 102. 2026-12-21 — Wait for Ignore All to go idle, then try all of the suggestions
+
+- **Shown before:** the proposal from production log 217. It took back the agent's claim that the turn caused the open hands in the closest shots, and offered five things to try:
+  1. Fix the solver's carried-over memory, then check every full solve against its test solves.
+  2. Move her elbow before turning her hand; the turn stays only where the elbow isn't enough.
+  3. Bring the palms together in the on-camera tuck leads, hands kept upright (the hardest, with no proven fix).
+  4. Check the couple in focus in each close shot for real finger and palm contact.
+  5. Re-aim the close-ups at the new hand height, and relax stiff poses like her clawed hand in S2.5.
+- **Asked:** whether to start the rig on a first round (the bug fix and the elbow, on chorus 1 and verse 1, with clips of S4.2, S2.7 and S2.8, nothing installed).
+- **Answer** (verbatim): "Wait for ignore-all to go idle the same way as the others, then try all of your suggestions"
+- **Read as:**
+  - **Nothing of this project's starts until Ignore All is idle:** 15 minutes in a row with none of its workers and no other project's render, as for Twelve Months (human interventions 98).
+  - **Yes to all five, not only the first round.** That includes the elbow before the turn, which takes the turn (human interventions 90, 91, 98) off most frames.
+  - Nothing is installed before the human has seen the result.
+- **Done by the agent:** at 23:35 Ignore All had a Codex run going, with Blender jobs in it. The wait started at about 23:37 (`scratchpad/s6/waitidle_ia.sh 900 72000`). Its Codex runs count as work, and so does its own `wait_idle.sh`, so it goes first if it is queued for the machine.
