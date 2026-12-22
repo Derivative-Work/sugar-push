@@ -1439,3 +1439,10 @@ Append-only. Every human action: when, what, and why.
 - **Done by the agent:**
   - Checked the machine at 11:44. No other project was rendering, no Blender was running, the GPU was idle (428 MiB, 20 W), the load average was 0.11, and 125 GB were free.
   - Decisions 230: the route to a candidate re-render of the animatic.
+
+## 101. 2026-12-21 — After the candidate video: a newer model, and new strategies for a more natural look; the rig not started yet
+
+- **Shown before:** the candidate video (production log 216) with its fault list, and the question whether the turn's open hands are the direction.
+- **Note** (verbatim): "I switched you to a newer model. See if there's new strategies you'd like to try to resolve these and get this to look more natural (don't start the rig quite yet)"
+- **Read as:** diagnose and propose. The rig agent stays stopped, with no Blender run, until the human says so. The question about the turn isn't answered.
+- **Done by the agent:** production log 217 (reads of the saved solves only), and a proposal to the human.

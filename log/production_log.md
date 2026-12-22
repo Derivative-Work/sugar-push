@@ -46521,3 +46521,26 @@ Equal to XG's: lead2:R/follow4:L, lead4:L/follow6:L.
      - the real re-render with its install;
      - the contact bakes and elbow sheets held by decisions 230;
      - the deferred questions.
+
+## 217. 2026-12-21 — M3/M5: why the candidate's hands look unnatural, read from its saved solves: the three closest hand shots have no turn in them; S4.2 is a solver bug that only the full-span solve shows; the turn often played where it wasn't needed, and an elbow swing with the hold kept does better in a stick-figure test; corrects production log 216's causes (the agent; human interventions 101)
+
+Reads only, in numpy, single processes (the longest about 17 minutes); no Blender, the rig not started. Scripts and outputs: `scratch/m5_review/r42_s7/`. "Turned" is the candidate (E29), "unturned" is XG, "installed" is round 41. Finger gaps are bone to bone, about 1 cm when fingers touch.
+
+- **Corrects production log 216 and decisions 231.** Both gave stage 6's turn as the cause of the close-ups' open hands, and I repeated that to the human. The rig's list took S4.2's evidence from follow4 and follow6, couples in the background. I passed it without checking who the camera was on.
+- **Who is on camera (`who.py`):** the closest hands are S6.4, S4.2 and S5.8a, all Lead 1 or 2 with follow3. Their turn is 0 on every frame and her hand is XG's exactly.
+- **S4.2 is a bug (`hold.py`, `unseated.py`, `winspan.py`):**
+  - Lead 2 and follow3's fingers are 6.1 cm apart (installed 1.3). The hold's record has `w_her` 0 and "nset 0.00" from 1424 to 1665; the fingers are open on 1472-1675, 204 frames.
+  - Cause, from the code: `next_settle_by_key` delays the hold after a tuck, using `_ht_eg_last`, which is never reset between the solver's passes. From the second pass it holds the span's last tuck (beat 84), so every earlier frame reads as before that tuck's settle and her weight is held at 0. A re-solve has yet to confirm it.
+  - The gated windows c and t74 stop before that tuck and solve the same frames with the fingers 1.0 cm apart. The windows passed; the span rendered was never compared with them.
+  - Over all 17 windows, her hand is more than 1 cm from the gated one on 3877 of 16,117 shared full-hold pair-frames. Most of those still touch.
+- **S6.4 and S5.8a are the resting hold of human interventions 54** (thumb up, fingers mostly flat). Fingers touch at 1.0 cm. The hands sit about 10 cm lower than installed, and the cameras were framed on the old height.
+- **S2.7, S2.8 and S3.2 are tuck leads.** Upright hands are what human interventions 48 asked for (hers 60-77 degrees up). The fault is the gap: mostly 8-15 cm between palm centres, turned or not, against about 4 installed.
+- **Was the turn needed (`need.py`):** of 7152 turned full-hold frames, XG's arm was inside the injury line on 2908 (41%). Where it was past, mostly on pronation, the median was 8 degrees over.
+- **The elbow instead of the hand (`elbow_dp.py`, `elbow_dp2.py`):** XG's hold kept, her elbow swung about the shoulder-wrist line by at most 60 degrees and 6 a frame, kept off both torsos.
+  - Over the turned runs and 15 frames either side (11,598 frames): past the line XG 5048, the turn 2253, the elbow 1639. Swing median 18 degrees, p90 36; no hand tilt at p90.
+  - Stricter (both ends on XG's arm, read as sequences; the Follow's 13 runs and a fifth of the others, 2461 frames): 985, 424, 361. The elbow does at least as well on 29 of 34 runs, up to about 7 cm higher, no faster.
+  - The exception is the tuck at beat 84 (1757-1839): XG 53, the turn 11, the elbow 42.
+  - It is a stick-figure test: no skin contact, no look by eye, and the swing isn't smoothed.
+- **Also found:** in verse 3 (4223-4466) his right and her left hand hover about 4.3 cm apart, turned or not (installed 1.3). In S7.5 the bodies hide it.
+- **Why the gates missed these:** they compared windows, not the spans rendered, and mostly against XG, so a fault XG already had couldn't show.
+- **Next:** the proposal goes to the human. The rig waits for their go.
