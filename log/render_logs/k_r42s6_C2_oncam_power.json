@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_oncam",
+  "run": {
+    "window": [
+      "2026-12-22T21:13:03-05:00",
+      "2026-12-22T21:15:07-05:00"
+    ],
+    "seconds": 123.9,
+    "gpu": {
+      "energy_wh": 2.661,
+      "samples": 124,
+      "peak_power_w": 100.09,
+      "mean_power_w": 77.3,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 35,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T21:13:06-05:00",
+        "2026-12-22T21:15:05-05:00"
+      ],
+      "seconds": 119.0,
+      "gpu": {
+        "energy_wh": 2.52,
+        "samples": 118,
+        "peak_power_w": 100.09,
+        "mean_power_w": 77.0,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 33,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_oncam.sh"
+    }
+  ]
+}

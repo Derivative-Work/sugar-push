@@ -46544,3 +46544,867 @@ Reads only, in numpy, single processes (the longest about 17 minutes); no Blende
 - **Also found:** in verse 3 (4223-4466) his right and her left hand hover about 4.3 cm apart, turned or not (installed 1.3). In S7.5 the bodies hide it.
 - **Why the gates missed these:** they compared windows, not the spans rendered, and mostly against XG, so a fault XG already had couldn't show.
 - **Next:** the proposal goes to the human. The rig waits for their go.
+
+## 218. 2026-12-22 — M3/M5: the rig's stage 6 step 16, the poses of a second candidate of the whole animatic, built on kepler: the solver bug behind S4.2 fixed, her elbow before the hand's turn, and the tuck leads' palms brought together; the human saw their arms intersect in S2.7 (human interventions 104) in a clip the agent had passed, so no arm goes through another arm now, song-wide; S3.2 plays the installed spin instead of D29 (decisions 235); one-frame jumps, jerks, hand flips and arm rolls eased; clips of S4.2, S2.7, S2.8 and S3.2 sent; the poses frozen as spans_G10q and the class shots rendering; nothing installed (built by a subagent, reviewed by the agent; decisions 232-235)
+
+### Round 42, stage 6, parts 29-38: the second candidate's poses
+
+2026-12-22 15:13 to 2026-12-23 00:08, on kepler (human interventions 103, decisions 233), in `scratch/m3_dance/r42/s16` and `scratch/m5_candidate`, output in `renders/m5/candidate2_r42`, after production log 217 (commit 147b067), decisions 232-235 and human interventions 102-104. Nothing installed, committed, deleted or sent by the rig. The render of the whole candidate goes on; it gets the next entry.
+
+#### 29. Stage 6 step 16, item A: the tuck memory reset at each pass, chorus 1 and rotation 1 re-solved on kepler, and the audit of the other per-pass states (decisions 232-233, human interventions 101-103)
+- **Where it runs.** Step 16 runs on kepler (decisions 233) through scratch/m5_review/r42_s8/k.sh. Runs are named `k_r42s6_C2_<name>`; `k.sh run` logs the GPU only, and kepler has no UPS, so every "Power, whole run" line below has "UPS 0.0 Wh, no readings". This box only edits files, looks at pictures and copies.
+- **The fix.** It is in a frozen copy of XG's solver, scratch/m5_candidate/root_gtA/blender/dance.py. That copy is root_gt with one change: in the block that runs when a link starts a new pass (about line 4531), `_ht_eg_last[k]` (the tuck last played) is dropped along with the exit turn, the eased end, the lean and the exit hold.
+  - The cause, from production log 217: the record was kept from the last pass, so it held the span's last tuck (beat 84) on every earlier frame of the next pass. `next_settle_by_key` read each frame as being before that tuck's settle, and her hand's weight stayed at 0 ("nset 0.00").
+  - Its other reader is the play-on of a tuck under her arm's return. That reader wants a tuck played 0 to 0.05 s before, and a reset at the pass start can't change that.
+- **The solves** (`k_r42s6_C2_solveA2`; span15.py, GRIP_JSON cfg/XG6E25d0.json, BL root_gtA/blender, `ulimit -v` 12 GB, `timeout --foreground`). Output: scratch/m5_candidate/spans_XGA/<bars>.
+
+  | Span | Wall | RSS | "nset 0.00" pair-frames, XG to XGA |
+  |---|---|---|---|
+  | rotation 1 | 26:48 | 1.65 GB | 6 to 0 (XG's were 1182-1187) |
+  | chorus 1 | 1:05:48 | 1.80 GB | 242 to 0 |
+
+  - Power, whole run: 3954 s; GPU 33.86 Wh, mean 30.8 W, peak 100.61 W, peak 4027.0 MiB; UPS 0.0 Wh, no readings (kepler has none).
+  - The first launch used `-t 6` without `--foreground`. I stopped it, killed its orphaned timeout by PID, kept its logs as old_t6_*, and relaunched (a slip).
+- **The pass line.**
+  - On 1424-1700, at every full-hold frame of lead2:Left/follow3:Right, her hand's 21 points (mean) are within 1 cm of the gated windows XG6E25d0sc (120 frames compared) and XG6E25d0st74 (200): median 0.00 cm, worst 0.58 cm, none over 1 cm.
+  - In S4.2 (rig 1476-1516) the fingers are 0.96 cm bone to bone (median; worst 1.45). XG had 6.74 (worst 7.70).
+  - The coordinator's own check (chkA.py, chkA2.py) agrees: her worst keypoint is at most 0.12 cm from sc and st74, against a median of 16 in XG; S4.2's fingers are 0.97 cm against 6.78.
+- **Where XGA differs from XG.** Only lead2 and follow3 move.
+  - Rotation 1: follow3 on 1184-1209 (most 37.8 mm, at 1189) and lead2 on 1187-1213 (most 11.5 mm). Her hand's weight now ramps from 0 to 1 over 1183-1194.
+  - Chorus 1: follow3 on 265 frames of 1424-1700 (most 233 mm) and lead2 on 262 (most 144 mm). Outside 1424-1700 the most either moves is 0.9 mm (at 1701), and no frame moves more than 1 mm.
+  - Everyone else is 0.0000 mm.
+- **Window sz (beat 84)** (the coordinator's finding) was itself solved with the bug: "nset 0.00" on 1604-1665. XGA differs from it by up to 15.4 cm on 29 frames of 1656-1684, and XGA is the better of the two there: the fingers are 0.9 cm apart against up to 6.4 in sz. D below doesn't count those frames as a fault against sz.
+- **Her arm on the injury line.** XGA puts her arm past the line on 12 full-hold frames of 1424-1665 and 1 of 1666-1700. XG had 0 there only because her hand was off. B takes them (part 30).
+- **The join at 1435/1436** (rotation 1's last frame, chorus 1's first): her wrist steps 3.8 cm (XG 15.4) and his 3.1 cm (unchanged). A cut covers it: S4.1 starts on 1436.
+- **The audit of the other per-pass states** (a read-only subagent on root_gtA's dance.py; nothing run or edited). How the passes run: `solve()` runs the look-ahead passes, then the final pass, each from frames[0] - LEAD_IN_FRAMES. Only the new-pass block and `_gt`'s own check reset anything.
+  - **Not safe:**
+    1. `_ht_push_hold` (his hand's place in his chest's frame at the push's counts[0]) is stored without a time and isn't reset. A link with one tuck in the span keeps pass 1's capture, and every later pass, the final one included, pulls his hand toward it. It eases in from 0, so there is no jump, only the wrong place. Its twin `_ht_exit_hold` is in the reset. XG's configs turn push_hold on.
+    2. `fl.report["table_hold"]` rows are written only when a link reaches the end of its loop, and they are never cleared between passes. Where the final pass skips a frame that an earlier pass held, own_apart reads the earlier pass's weight (6974, `held_()` 7051-7058), and table_hold.json keeps the stale row. So any diagnosis read from table_hold.json, the "nset" counts included, may show a look-ahead pass's row on a frame the final pass skipped.
+    3. `_ht_pv_st` (the pivot's state) is stored without a time and merged into each frame's record, so an old pvf can pass the age check. No table_hold row in E29 has a "pivot" token.
+    4. `_own_apart_pairs` and the table's pairs list only grow over the passes: later passes test pairings that first appear late in the span on earlier frames too. That matches the comments' intent ("every pairing seen in this span"). A stale entry gives a push of 0, with no effect on the geometry.
+    5. Smaller ones: the whisper lean's `_lean_state` (continuity only, eased), `_capped9` (a flag that can put his hand in "arrive" mode on the next pass's first capped approach), and `_ht_pe_st` (a stale direction stored when `ok9e_` is false).
+    6. A side effect of the fix itself: the reset is per link, but its two `_EP_LAST` pops are keyed by her hand alone. So if her hand passes from one lead's link to another's within a pass, the second link's first frame pops what the first wrote. That matters only if elbow paths run across a change of lead.
+  - **Safe** (age-checked, same frame only, set every frame, caches, or the final pass only): the rest, about 50 states, listed in the audit.
+  - **The test of what shows:** root_gtB, a copy of root_gtA's blender/ with two more pops in the new-pass block, for `_ht_push_hold` and `_ht_pv_st` (items 1 and 3), solved rotation 1 on kepler (k_r42s6_C2_solveB_rot1b, 27:46 wall, 1.62 GB RSS) into spans_XGB_test/14.3_19.1.
+    - Against XGA's rotation 1, every keypoint of every dancer on every frame is the same to 0.1 mm, and table_hold.json is identical. Only rec15.pkl's bytes differ (its time stamp).
+    - So neither state shows in rotation 1, and nothing was changed for them. Chorus 1 was not re-solved for the test.
+    - The first launch failed: root_gtB had only blender/, so config/world.json was missing. Its logs were kept as old_nocfg_*, and it was relaunched with root_gtA's other entries copied in.
+    - Power, whole run: 1672 s; GPU 31.844 Wh, mean 68.6 W, peak 105.48 W, peak 4027.0 MiB; no UPS readings (k.sh run logs the GPU only).
+
+#### 30. Stage 6 step 16, item B: her elbow before her hand's turn, on the saved poses, song-wide (v2 under items C, F and G's first edits; v3 with the signed overlap rule)
+- **The tool**, scratch/m3_dance/r42/s16/elbow16.py (my own; v1 to v3, the earlier versions kept as old_elbow16_v1.py and old_elbow16_v2.py). It works on the saved poses (span15.py's rec15.pkl), after the coordinator's stick-figure test (scratch/m5_review/r42_s7/elbow_dp2.py, production log 217).
+  - **The runs:** for each of her arms past the injury line in the base (scripts/m5/joints.py read_kp), the runs of past-line frames, gaps of up to 10 frames joined, each with 24 frames either side. Runs that never had a turn are included.
+  - **The swing:** her upper arm and forearm turned rigidly about the shoulder-wrist line by a swing w per frame, and her hand put back where it was, so the hand, fingers, shoulder and hold don't move.
+  - **The choice:** w by dynamic programming over the whole window. Fewest frames past the line first, then the least swing; |w| at most 60 degrees, at most 6 a frame and 2 a frame per frame (no visible start or stop), 0 at both ends.
+  - **The clearances, on the skin** (each vertex rigid on its heaviest bone): her elbow and forearm against her own torso and head, and against every other dancer's torso, head and arms within 1.2 m.
+  - **E29's record** for that couple on that run, where E29 leaves fewer frames past the line, joined where E29's arms are nearest the base's.
+  - Then W14c (L 60) on her arms: a hand's twist about its length over 60 degrees moved into the forearm.
+  - His arms are counted and left as the base has them.
+- **The base:** XG's spans (sx/C15XG_<span>), with rotation 1 and chorus 1 from item A's re-solve (spans_XGA, part 29).
+- **v1, verse 1 only** (k_r42s6_C2_elbow_v1, into spans_C2B; clearance min(1 cm, the base's less 3 mm)):
+  - 60 runs, E29 taken on 12. Frames past the line inside the runs: XG 2685, E29 1570, the elbow 1054.
+  - **A fault:** the keypoints it wrote were up to 27.7 mm off what the bones give, because the arm and hand keypoints weren't made again after the swing.
+- **v2:** every changed dancer's arm and hand keypoints are made again from the final poses (0.0 mm off the bones). It also checks the elbow's speed per run, against the span's p95 of the follows' elbow speed in the base (1.00-1.66 m/s by span) and against the base's own speed on the same frame.
+  - All 8 spans (k_r42s6_C2_elbow_xg6 for the six XG spans; k_r42s6_C2_elbow_rot1 and k_r42s6_C2_elbow_ch1 on XGA's rotation 1 and chorus 1) into scratch/m5_candidate/spans_C2B2.
+  - 280 runs, E29 taken on 65. Frames past the line inside the runs: XG 10,933, E29 6478, the elbow 4757.
+  - The elbow faster than both p95 and the base's own: 303 frames, named in each span's elbow16.json. W14c on 867 arm-frames.
+  - Items C, F and G's first edits (parts 31-34) were made on spans_C2B2.
+- **v3** (item G 1, part 33): the clearance is ov16.py's signed overlap.
+  - **Limits:** her swung arm against every other dancer's arms at most max(0.5 cm, the installed animatic's own for those two arms that frame); against their torso, head and shoulders, and her own torso and head (the forearm and the elbow half of the upper arm), at most 0.5 cm.
+  - **Cost:** 1e5 a cm over, so the overlap ranks above the injury line.
+  - **E29:** its record is taken only where it also has no more overlap over the limits.
+  - **The run:** all 8 spans (k_r42s6_C2_g1elbow) into scratch/m5_candidate/spans_G1, 3:00-12:10 a span wall, at most 356 MB RSS.
+  - **Results:**
+    - 280 runs: 255 take the elbow and 25 take E29. All 25 E29 runs are joined where E29 equals the base, 0.0 mm at both ends.
+    - Frames past the line inside the runs: the elbow 6822 (v2 4757). The overlap now outranks the line, so fewer swings are allowed.
+    - Overlap frames: 985 where no swing gets under the limits (over_named), and 1366 that the chosen path leaves over (over_after), each named in elbow16.json.
+    - The elbow faster than p95 and the base's own: 713 frames, named. W14c on 740 arm-frames.
+  - **A rule that wasn't in the brief (a slip, named):** v3 refuses E29 on a run where E29's arm sinks into her own torso, even when E29 has fewer frames past the line. That refused E29 on 68 runs. The coordinator ruled:
+    - beat 84's tuck (follow3 / lead2, the known case in decisions 232) takes E29's record (part 35, G7d), with its 1.5-2.5 cm into her own torso on 1751-1756 named;
+    - the other 67 runs keep the elbow.
+- **His arms**, counted in the base and left as they are: 5020 frames past the line over the 8 spans (lead0 left 99, lead1 left 80, lead5 left 31, lead3 left 21 and right 13, lead5 right 12, lead6 left 7, lead2 left 1). The census (part 35) gives his count in the whole candidate against XG's.
+- **The twist counts** (wrist and elbow, as in the census) are in part 35, for the whole candidate set.
+- **Merged under the accepted edits:** v3 went in under the shot edits the coordinator had already looked at by merge16.py (part 35), not on top of them.
+- Power, k.sh run, GPU only (kepler has no UPS). The GPU figures include whatever else kepler ran at the time (several overlapped the solves and the first renders).
+
+  | Run | What | Wall | GPU Wh |
+  |---|---|---|---|
+  | dump | dump16.py: the class's skeletons and rest skins (dump16_class.npz), which every saved-pose edit in step 16 reads | 47 s | 0.231 |
+  | elbow_v1 | v1, verse 1 | 601 s | 4.11 |
+  | elbow_xg6 | v2, six XG spans | 853 s | 5.6 |
+  | elbow_rot1 | v2, rotation 1 (XGA) | 235 s | 1.53 |
+  | elbow_ch1 | v2, chorus 1 (XGA) | 385 s | 7.94 |
+  | elbowg1t | v3 test, chorus 1 tail (test/elbow_g1_ct_t1) | 206 s | 4.224 |
+  | g1elbow | v3, all 8 spans (spans_G1) | 1229 s | 23.525 |
+
+#### 31. Stage 6 step 16, item C: the tuck leads' palms (S2.7 full, S3.2 and S2.8 partly closed after the coordinator's fallback)
+- **The tool**, scratch/m3_dance/r42/s16/palms16.py (my own; v1 to v10c, every earlier version kept as old_palms16_v*.py). It works on the saved poses.
+  - **The contact:** one palm normal per frame, from the two flattened hands (the SVD plane of the wrist and the four fingers' joints, fingers eased to rest), levelled and smoothed over 7 frames.
+  - **The turn:** the yaw and roll within ORI_MAX of square and upright, chosen by dynamic programming for the fewest arms past the line.
+  - **The meeting point:** shared between the arms by their room (0.3, 0.5 or 0.7 per frame, smoothed). Each palm's skin thickness is measured on its own mesh, and the palms are pressed 1 mm.
+  - **The fingers:** eased to rest, with the thumb tipped back 30 degrees at Thumb1 so it lies beside the other palm and not in it.
+  - **The arms:** both made again from the shoulders, the elbows by item B's swing (fewest frames past the line, then the least swing, at most 6 degrees a frame), with B's clearances. W14c follows.
+  - **The checks per frame:** the palms' skin gap along the normal, finger and thumb skin past the contact plane, the injury line now and before, and the wrist speeds.
+- **Bugs found and fixed on the way**, by eye on a still (still_t2) and in the checks:
+  - fingers didn't ride the moved hand;
+  - the fingers crossed in an X, because the contact plane came from the knuckle line;
+  - the thumbs went into the other palm;
+  - a world-space ease swept the wrist through extremes, so the arms' local rotations are now blended instead;
+  - the thickness measure differed from the check's;
+  - a window where one arm had no path was half applied (it is now dropped whole).
+- **S2.7, verse 1** (lead3:Left / follow3:Right). Base: B's verse 1 (spans_C2B2). Window 976-1012: the ease from 976, full contact on 994-1002, the ease out by 1012, before her spin (1012-1056), which stays parked (HI 87). Settings: ORI_MAX 45, THUMB_BACK 30.
+  - **Contact:** 9 full-weight frames (993-1002) at -1.0 mm, pressed 1 mm as set.
+  - **The line**, over 965-1023: his arm past on 11 frames (23 before), hers on 1 (20 before). His are in the ease-in, about 984-991, wrist extension and ulnar deviation.
+  - **Wrists:** his fastest 1.263 m/s (as before), hers 1.49 (1.688 before).
+  - **Thumbs:** 9 skin vertices each past 3 mm; no other finger.
+  - Output: test/palms_c2b2_verse1_t9, which became spans_C2/5.1_14.3.
+  - By eye at full size (990, 996, 999): before, two spread hands side by side; after, palms together and fingers up. The coordinator looked at 978-1012 and kept it: "a high five that stays put".
+- **S3.2, rotation 1** (lead2:Left / follow3:Right; 65 px, depth 2.5 m).
+  - Full contact fails. On the approach (1196-1232) both arms are at full length, so the palms can't meet: gaps of 41-95 mm, and wrist extension of 106-176 degrees. At the grid's best, 2 arms are past the line on every frame of 1197-1223.
+  - Inside D29 (1214-1246) the palms touch on 1226-1234, but his arm goes past on 1218-1227 and hers on 1219-1237, and the ease back into D29's cup sinks her palm 2-22 mm into his.
+  - **The coordinator's fallback, a partial closing** (palms16 v10, CLOSE=sweep):
+    - **Per frame, the largest level that adds no frame past the line.** Levels 0.1-1.0 of the closing are tried, largest first, with shares 0.5, 0.3 and 0.7. At each level the palm centres move that fraction of the way and the hands turn min(1, RG x level) of the way to face each other.
+    - **Opened in time:** the least over CSM frames either side, then the mean, so the closing is never above what was allowed at any frame.
+    - **Arms by B's method**, with a frame newly past the line costing ten times what one put back saves (v10b). Frames where the closing is 0 are left exactly as they were (v10c).
+  - **Kept:** RG 0.25, CSM 3 (test/palms_c2_rot1_t11_rg025c3), on windows 1182-1203 and 1218-1227. Over 1183-1226, the hands' least skin distance (as D measures it):
+
+    | | Before | After |
+    |---|---|---|
+    | Median | 18.6 mm | 1.5 mm |
+    | Mean | 23.1 mm | 4.5 mm |
+    | Max | 52.7 mm | 25.4 mm |
+    | Frames over 5 mm | 22 | 6 |
+
+    - No frame newly past the line, for either arm.
+    - Wrists: his 1.321 m/s (unchanged), hers 1.752 (1.789 before).
+    - No finger into a finger: the bone-to-bone minimum is 1.55 cm (1.48 before).
+    - The closing peaks at 0.61 on 1192-1193, with the palms turned 15 % of the way.
+    - Only 0.03-0.06 is allowed on 1219-1226: the frames on either side allow none.
+  - **Where D29 meets it:** D29 plays 1225-1320 at beat 60, unchanged. My second window eases out over 1225-1226 at weights 0.06 and 0.03, so D29's first two frames move by under 2 mm. From 1227, D29 is as it was. The 25 mm pop into D29's cup at 1225 stays.
+  - **Other variants**, gap median and mean after (from 18.6 and 23.1):
+
+    | Variant | Median | Mean |
+    |---|---|---|
+    | RG 1 (the full turn) | 15.4 | 18.3 |
+    | RG 0.5 | 12.7 | 16.4 |
+    | RG 0 (no turn) | 1.6 | 4.6 |
+
+    The turn is what puts the wrists past the line.
+  - The coordinator accepted it.
+- **S2.8's pick-up after the spin** (verse 1, lead3:Left / follow3:Right; 1053-1075, hands 41-79 mm apart at full hold weight).
+  - Full contact fails: her arm has no path, his reach is up to 92.6 mm short, and on B's poses the gap runs from -27.7 to +30.5 mm.
+  - The partial closing, from 18 variants: the best that adds no frame past the line is test/palms_c2_v1_t13_b (window 1053-1072, RG 0.15, CSM 3, the level capped at 0.3 on 1060-1067):
+
+    | | Before | After |
+    |---|---|---|
+    | Gap median | 49.2 mm | 30.0 mm |
+    | Gap mean | 52.3 mm | 31.5 mm |
+    | Frames over 5 mm | 18 | 16 |
+
+    - His wrist reaches 1.41 m/s at 1058, against 1.31 before. Hers is unchanged.
+    - Fuller closings get the median to 1.6-3.5 mm, but they put his arm past at 1063-1064 (radial deviation 34) and hers at 1073-1075 (elbow hyperextension 10, her arm near straight before the let-go).
+  - I first dropped it under the "neither wrist faster" rule. The coordinator then ruled that rule too strict: 1.41 m/s is under S3.2's own unedited 1.46. So it is kept and joined to F's release (part 32). Both are superseded for S2.7 and S2.8 by item G (part 33): S2.7's contact became the upright lead, and S2.8 plays the installed arms.
+- **The class's other tuck leads** were not run: the condition was "if it holds" on the on-camera couple, and it held fully only for S2.7.
+- Power, k.sh run, GPU only (kepler has no UPS). The figures include whatever else kepler ran at the time.
+
+  | Run | What | Wall | GPU Wh |
+  |---|---|---|---|
+  | palmstest1-5 | palms16 on XG's verse 1 (t1-t5, t4b, t5w) | 31, 37, 57, 135, 261 s | 0.129, 0.154, 0.391, 0.92, 1.674 |
+  | still_t2 | one still of S2.7 from palms_xg_verse1_t2, to look at | 240 s | 2.821 |
+  | palmstest6-7 | verse 1 t6-t7b and XGA's rotation 1 t6-t7 | 280, 265 s | 1.885, 1.729 |
+  | palmstest8-9 | on spans_C2B2's verse 1 (t8, t8p, t9, t9b) | 98, 311 s | 0.695, 2.057 |
+  | close32a | S3.2's full turn (palms_c2_rot1_t10_rg1) | 101 s | 2.066 |
+  | close_b to close_g | the partial closings for S3.2 and S2.8 (palms16 v10-v10c, close16chk.py) | 339, 398, 331, 153, 117, 76 s | 6.903, 8.242, 5.064, 3.126, 2.4, 1.6 |
+
+#### 32. Stage 6 step 16, item F: the release jumps (the 1321 pair eased; the verse 1 / rotation 1 cut handed to item G)
+- **What jumps.py names** in the second candidate (spans_C2): a wrist, taken relative to the neck, that steps over 10 cm and over 2.5 times both of its neighbours.
+  - 1075/1076: follow3 Right (S2.8, 43.0 cm) and follow6 Right (36.1 cm).
+  - 1079 lead3 Left and 1084 lead6 Left (S3.1, 48.5 and 48.9 cm), across the verse 1 / rotation 1 cut.
+  - 1320 lead2 Left and 1325 follow3 Right (S3.2a, 15.6 and 16.5 cm), inside a hold that goes on.
+- **The tool**, scratch/m3_dance/r42/s16/release16.py (my own; v1 to v8, each earlier version kept as old_release16_v*.py; v9 adds item G's overlap rule, part 33).
+  - A job names an arm and the frame its jump lands on. Over the N frames before the landing, the hand moves from where it is to where it lands, held in the frame of the chest (Spine2).
+  - BL=cart: the hand moves in a straight line, and the elbow's side is blended. BL=joint, a slerp of the three bones, swung the wrist up to 19 cm a frame and is not used.
+  - The elbow is placed by item B's swing. A frame newly past the line costs ten times what one put back saves.
+  - Options:
+    - J: frames from the jump on ease from the pose before it, so the base's jump doesn't leak through the blend.
+    - W: the hand rides the partner's eased hand.
+    - EB: the elbow turns toward its landing sooner.
+    - RF: a cap on reach.
+    - HL: the hand turned against the forearm.
+    - LAND: the landing comes from the next span.
+  - v4 caps the reach: the eased arm is never straighter than the straighter of its two ends.
+- **The 1321 pair, S3.2a** (lead2 Left / follow3 Right). Chosen: variant g, JOBS "follow3:Right:1340:23:hold:J1321;lead2:Left:1340:23:hold:J1321" (test/rel_rot1_t6g, re-run alone on spans_C2c as test/rel_rot1_t7 under item G).
+  - No frame newly past the line. On 1321-1339, 18 of her frames and 1 of his are put back.
+  - The two hands stay 5.0-10.6 cm apart (4.9-14.7 before).
+  - Wrist steps: hers at most 2.5 cm, his 4.0.
+  - Rejected:
+    - e, his hand riding hers: his arm goes straight and past the line on 1330-1338.
+    - h, her hand riding his: 9 of her frames go past.
+    - HL=1: lead2 goes newly past on 10 frames.
+- **The cut at 1077/1078 for couples 3 and 6** traded against S2.8's partial closing (part 31):
+  - t6c, her landing at 1080 with N 24: the cut's wrist steps drop to 0.5-3.3 cm and the elbows' to 1.1-7.7, from her elbows' 26.6 and 28.8 cm before. The closing is lost, though: the gap goes back to 39-54 mm.
+  - t6m (her landing at 1088 with N 28, his N 20 from 1060) and o, p and q (EB 2, landings at 1087 and 1092): the gap closes to 1-4 mm on 1063-1065, but 1080 goes newly past (ulnar deviation 35, against 30).
+  - None of these was used. Item G (part 33) puts back the installed arms for the spin and the let-go, which removes this jump and S2.8's closing.
+- **Check:** jumps16.py (jumps.py on a chosen spans folder) on the first delivery's poses (spans_C2g): no jump on any span.
+- Power, k.sh run, GPU only (kepler has no UPS reading). The GPU figures include whatever else kepler was running: several overlapped the first renders and the audit solve.
+
+  | Run | Wall | GPU Wh |
+  |---|---|---|
+  | rel1 | 35 s | 0.784 |
+  | rel2 | 218 s | 4.709 |
+  | rel3 | 41 s | 0.879 |
+  | rel4 | 53 s | 1.149 |
+  | rel5 | 7 s | 0.177 |
+  | rel5b | 59 s | 1.281 |
+  | rel6 | 80 s | 1.728 |
+  | rel7 | 72 s | 1.044 |
+  | rel8 | 44 s | 0.94 |
+  | rel9 | 42 s | 0.859 |
+  | rel10 | 46 s | 1.058 |
+  | rel11 | 45 s | 0.999 |
+  | rel12 | 91 s | 1.905 |
+  | rel13 | 127 s | 2.788 |
+  | rel14 | 9 s | 0.185 |
+  | rel14b | 89 s | 1.981 |
+  | rot1g (t7 and the first S3.2 swing) | 27 s | 0.114 |
+
+#### 33. Stage 6 step 16, item G: no arm through another arm (S2.7's upright lead, the installed arms for the spin and the let-go, S3.2's crossing, the overlap rule in every tool)
+- **Why.** The human saw that the arms intersect in S2.7 (HI 104). The coordinator's armscan.py (scratch/m5_review/r42_s8/) confirmed it in S2.7, S2.8 and S3.2: the second candidate reached 7.0 cm at 1045 and 6.6 at 1282.
+  - My palms16, elbow16 and release16 kept a skin distance of min(1 cm, the pose's own less 3 mm). Where the pose already overlapped, that limit went negative and let the overlap through.
+  - S2.7's contact was a V, with the heels of the hands and the cuffs inside each other (item C, part 31).
+- **The measure:** scratch/m3_dance/r42/s16/ov16.py (my own, after armscan.py). Each sleeve's radius is measured along the upper arm and the forearm on the dancer's own mesh. The overlap, signed, in cm, is taken arm against arm (capsules, leaving out the last 8 % of the forearm at the wrist) and arm against torso and head skin.
+- **G2, S2.7's lead, 976-1002** (lead3:Left / follow3:Right): scratch/m3_dance/r42/s16/lead16.py (my own; v1 to v4, the earlier versions kept as old_lead16_v*.py).
+  - Upright and facing (HI 48), but opened the other way: the four fingers straight and bent back phi at the knuckle, the thumbs tipped back 30 degrees, the fingers and upper palms meeting, the heels apart.
+  - The contact plane is t9's (part 31), turned about the vertical by a yaw and with the fingers leaned by rho.
+  - The arms are made again from the shoulders, the elbows swung by one search over (phi, rho, yaw, his swing, her swing).
+  - Hard limits on full frames: the wrists at least 7 cm apart; the heels behind the plane; no point of hand or cuff (the last 6 cm of the forearm) more than 3 mm past the plane inside the other hand's outline; each arm's overlap with the other dancer's arms, torso and head at most max(0.5 cm, installed's that frame).
+  - v3 added the yaw, but at 7.5 degrees a frame on a 15-degree grid it could never move, so it sat at +30 throughout and put his wrist past the line. v4 moves 10 a frame.
+  - **Result (test/lead_v1_t4):**
+    - On 987-1002: the opening 20-30 degrees (phi 10-15), rho -20 to 0, yaw -20 to -10; the wrists 12.2-13.9 cm apart; both hands 1.0 mm past the plane (pressed as set), the heels 27-31 mm behind it; the arms 4.4-9.6 cm clear of each other.
+    - His wrist is inside the line on 985-1002. The sequence read puts back his 985-992; t9 had him past on 989-1002.
+    - Hers is newly past on 982-989, in the ease-in, with pronation 91-121 and ulnar deviation 39-60. Every turn on the grid left her past there. The coordinator: "named is fine".
+    - Steps: his wrist at most 5.0 cm a frame, hers 5.5.
+- **G3, the installed arms for the spin and the let-go:** scratch/m3_dance/r42/s16/inst16.py (my own; v2 adds the held source, v1 kept as old_inst16_v1.py).
+  - Per frame, each hand is moved rigidly onto the installed hand (the wrist, the fingers' direction and the palm's normal from renders/m3/dance/<span>/joints.npz), so the palms meet where the bodies differ. The fingers are fitted bone by bone, and the arm is made again from the shoulder with the elbow toward the installed elbow. W14c follows.
+  - The arms are not changed for frames past the line: those are named.
+  - The bodies match installed closely enough on 1006-1077 (lead3 at most 4.2 cm at 1066, otherwise 0-1.1; follow3 0.1-1.0; lead6 at most 0.4; follow6 at most 0.3), so both couples get it.
+  - **Verse 1:** couple 3 eases in over 998-1018 and holds installed to 1077, from the lead held in each chest at 1002 (H1002). Couple 6 eases in over 998-1018 from B's poses.
+  - **The seam the coordinator found** (first version, test/inst_v1_t1 then swing_v1_t2, ease 1003-1015 from B's own frames): both elbows stepped 9-10 cm at 1002/1003, against 1.7-3.8 cm on either side, because the lead ended at 1002 and the ease began from B's 1003. The held source removes it.
+  - **Rotation 1:** both couples carry the installed arms on from 1078 and ease back to the base by 1092 (couple 3), or hold to 1086 and ease back by 1102 (couple 6, which jumps 48.9 cm at 1084 in the base).
+  - **The cut at 1077/1078** now matches installed: wrist steps of 1.0, 1.5, 1.8 and 1.9 cm, elbows 0.5-1.0 (installed's own: 0.9, 1.5, 1.8, 1.9 and 0.5-1.0), against 48.5 and 48.9 cm for the leads' wrists before.
+  - Past the line on the installed stretch (named, unchanged; past16.py on spans_C2k, 1003-1077): her right 1021-1033 and 1040-1057 (1021 and 1033 newly against C2h); his left none after 991. Couple 6: his left 989-999, her right 1002-1032, 1037-1050 and 1053-1062.
+- **The step test** the coordinator asked for (jumps16.py v2, STEP=1): shoulders, elbows and wrists, each relative to the neck; a step over 5 cm and over 1.5 times the larger of its two neighbours, on the couple on camera (ALL=1: every dancer); and any step over 6 cm.
+  - On spans_C2g (the first_c render): 1003 follow3's right elbow 9.8 cm (larger neighbour 3.8), 1003 lead3's left elbow 8.9 (1.7), and 1012 follow3's right elbow 7.2 (4.3).
+  - On the fix (test/swing_v1_t4), over 985-1077 and every dancer: no step flagged. Over 6 cm on 985-1020: 988 follow3's right elbow, 6.3 cm (its neighbour 5.4), in the lead's ease-in and already rendered; and 1009 follow6's right elbow, 6.5 (5.4), behind. On 1021-1077 the steps over 6 cm are her spin, the same in installed.
+- **The ease's overlap:** with the held source, couple 3's overlap stays at or under installed's own (at most 0.3 cm, at 1018-1019) without a swing. Couple 6 reached 1.7 cm at 1008, so swing16.py (PAST=0: the injury line left out, so the installed arms don't change for it) swings his elbow 4-12 degrees on 1006-1011: at most -0.3 cm.
+- **swing16.py** (my own; v1 to v9, the earlier versions kept as old_swing16_v*.py): a couple's two arms swung about the shoulder-wrist line, hands kept.
+  - The overlap over the limit costs 1e5 per cm (v7), so 0.1 cm outweighs ten frames past the line.
+  - v8's search keeps each swing's change to 8 degrees a frame and its change of change to 4, and both swings exactly at rest on the first and last frames. v6's could leave 12 degrees at the edge, which made the 5-1-5 elbow steps at 1018-1020.
+- **G1, the rule in the tools:** scratch/m3_dance/r42/s16/g1rule16.py (my own).
+  - Each arm against every other dancer within 1.2 m: their arms at most max(0.5 cm, installed's overlap for those two arms that frame), their torso, head and shoulders at most 0.5 cm, and its own torso and head (the forearm and the elbow half of the upper arm) at most 0.5 cm.
+  - 1e5 per cm over. The frames where nothing gets under are named.
+  - In elbow16.py v3, palms16.py v11 and release16.py v9; the earlier versions are kept as old_elbow16_v2, old_palms16_v10c and old_release16_v8.
+  - Tested on the chorus 1 tail (test/elbow_g1_ct_t1, 200 s): 22 runs. E29's record was taken on none, against 4 before: where E29 had fewer frames past the line, its arms sank into her own torso by up to 2.5 cm. The elbow's own paths come to 196 frames past (198 before).
+  - Over the limit and named: follow5's right arm at 1916-1920, 1.2-1.55 cm (lead4's left arm and her own torso).
+- **G4, S3.2's crossing, 1278-1282** (lead2:Left / follow3:Right; her body is 16-55 cm from installed here):
+  - **Elbows alone** (swing16.py, hands kept): his left forearm runs through her right forearm (1278-1280) and then her right upper arm (1281-1282). After the swing the overlap is 1.1, 3.3, 3.5, 6.0 and 3.2 cm (1.8, 3.9, 4.0, 6.5 and 6.6 before). Even an unlimited swing to 100 degrees on each frame alone leaves 0.2-0.7 cm, and the side that clears flips between 1280 and 1281.
+  - **The joined hands moved as one** (the coordinator's next step): four searches with hold16.py (v1 to v3), none cleared: the arms changed sides inside one frame every time (part 34). The coordinator then took the installed passage for S3.2 (part 34).
+- **The check, G's pass line** (armscan16.py: armscan.py on chosen folders; on camera, over max(1 cm, installed's); behind, over max(3 cm, installed's)):
+  - On the fixed verse 1, 939-1077: none. On camera, couples 3 and 6 have no frame over 1 cm.
+  - Rotation 1: on spans_C2q (S3.2 from the installed passage, part 34), none.
+  - Verse 1 elsewhere: S2.5 (lead3/follow3 843-875, 4.3 cm at 857), S2.4 (lead5/follow5 734-737, 3.6), S2.2 (lead6/follow6 529-533, 4.8) and S2.3 (lead6/follow6 644-647, 4.1). These are for G5 and G6, after the coordinator's look.
+- **Renders** (kepler, rq16.sh):
+  - renders/m5/candidate2_r42/first_c/S2.7, from spans_C2g: stopped at 997 when the coordinator's look began, 59 frames (939-997) kept. k_r42s6_C2_firstc has no closing power line.
+  - first_c2/S2.8, from spans_C2h: all 59 frames (1019-1077), 19.7 s a frame, 1302 s wall. first_c2's S2.7 996-1018 was not rendered; its log says it was superseded by the coordinator's 18:44 fixes. firstc2: 1320 s, 29.445 Wh.
+  - No sheets were made from these two. The coordinator's look at 966-1049 found the three faults of part 34 (the lead read as a steeple, the palms inside each other, the one-frame elbow jerks). Both shots were rendered again in first_e (part 34).
+
+#### 34. Stage 6 step 16, item G after the coordinator's look at S2.7 and S2.8: a flatter lead, the palms apart, the one-frame elbow jerks; S3.2 from the installed passage (D29 out of S3.2 in this candidate only)
+- **Why.** The coordinator looked at 966-1049 of the first G renders and found three faults on the couple on camera: the lead read as a steeple, not "almost, but not quite, a high five" (HI 48: wrists 13.9 cm apart, knuckles 8.7, tips 1.3, about 40 degrees open); the palms about 10 mm inside each other on 1004-1046 (scratch/m5_review/r42_s8/handdeep.py); and one-frame elbow jerks (jerks.py: a step over 5 cm and over 1.7 times both neighbours, relative to the neck) at 412, 837, 966, 1091, 1224 and 1982, none of them in the installed animatic.
+- **The lead, 984-1002** (lead16.py v5 and v6, my own; v4 and v5 kept as old_lead16_v4.py and old_lead16_v5.py):
+  - v5 adds the shape to the search's cost on full frames: 2e4 per cm outside wrists 7-8.5 cm, middle knuckles at most 5.5, fingertips 1-2.5 (from the placed hands' keypoints), and FT, the four fingers flexed back toward the other hand (FT 10 degrees), which brings the upper palms and pads together; XB measures each hand's rest curl (lead3 26.7, follow3 26.1 degrees).
+  - Chosen: phi 7.5 (an opening of 15 degrees, at most 20), FT 10 (test/lead_v1_t6d). On 987-1002: opening 15.0 (13.4 at 1002), wrists 7.4 cm, knuckles 4.7-5.0, tips 2.0-2.5; heels his 2.0 mm and hers 0.1 mm behind the plane; hand depth (handdeep.py) at most 1.9 mm; arms at least 0.4 cm apart.
+  - The other openings tried (from the same base): phi 10 (20 degrees) FT 8: wrists 8.3, knuckles 4.7, tips 2.5, his 5 and her 6 frames past the line on 984-1002; phi 8.75 (17.5) FT 10: 7.9, 4.7, 2.0, his 7 and hers 5; phi 7.5 FT 0 has no path (the heel isn't clear). Without FT the tips stayed 4.7 cm apart at every opening.
+  - Past the line on 984-1002: his 984-991 (8 frames; newly 985-991 against C2h), hers 984-986 (3). Fewer than the coordinator's 10, so rendered.
+  - v6 (FLEAD, the fingers' ease running ahead of the hand's) was tried for the ease-in's 978-979 and dropped: it left 979 at 4.2 mm; the hands' separation below did it instead.
+- **The palms, 939-1077:** apart16.py (my own; v1, v2 and v3, the earlier versions kept as old_apart16_v1.py and old_apart16_v2.py): the two hands moved apart, half each, where handdeep.py's depth is over 3 mm (THR, v3), to 2 mm (TGT), eased in and out (the largest within 3 frames either side, Gaussian 1.5), each arm re-made from its shoulder to its moved hand.
+  - The direction: along the palms' normal where they face each other; else the least of 26 directions and the line between the hands' skin centres (v2).
+  - The installed hold's own overlap was larger than the coordinator's estimate: 15-19 mm (palmgap16.py's column measure) on 1019-1040, so the separations there are 14-24 mm.
+  - The ease from the lead into the installed hold, 998-1018, could not be cleared by separation (the hands crossed 4-7 cm while each turned on its own). couple16.py (my own) lets her hand ride on his through it: her hand's place in his hand's frame blended from 997's to 1019's, her arm re-made; her hand moved up to 5.9 cm (1007). Its use on the lead's ease-in (976-986) made 978-984 worse and was dropped.
+  - Two passes: 976-986 and 998-1077 (test/apart_v1_t11), then 939-972 and 975-983 to 1.5 mm with up to 30 mm (test/apart_v1_t12; a pass to 2.5 mm moved less but left 939-957 at up to 8.9 mm, because the smoothing mixes the frames' directions). Joints moved up to 2.2 cm.
+- **The elbow jerks:** jerk16.py (my own): per frame a swing of the elbow about the shoulder-wrist line (-60..60 by 2 degrees), the hand kept, chosen by a second-order path over a window either side (20 per cm squared of the elbow's acceleration against the neck, the overlap rule, the injury line); 0 at the window's ends.
+  - 412 follow3 right, 9.4 to 3.1 cm; 966 follow3 right, 7.0 to 2.1; 992 follow3 right (new after the lead), 5.4, cleared; 1091 follow3 right, 7.2 to 2.3; 1224 follow3 right, flag gone (1228-1229 5.8, not flagged); 1982 lead2 right, 8.9 to 2.1.
+  - 837 (lead3 right, S2.5) failed: the swing hit 60 degrees, 8.7 to 8.6, against S2.5's own 2.1 cm arm overlap. It goes with G5.
+- **The set:** scratch/m5_candidate/spans_C2k (verse 1: test/apart_v1_t12, from spans_C2B2's verse 1 by lead16 t6d, inst16, swing16 (couple 6, 998-1018), couple16, apart16 twice, jerk16; rotation 1: test/jerk_rot1_t1; chorus 1 tail: test/jerk_ct_t1; the rest spans_C2c). spans_C2j is the same from 984 on.
+- **The pass on 939-1077:** armscan16.py: no failing couple-frame; handdeep.py on couple 3: nothing over 3 mm; jerks.py: none on camera (837 is S2.5's); jumps16.py STEP: one, follow4's right elbow at 948, 5.6 cm (XG's, behind).
+  - Past the line on 939-1077 against C2h: his left newly 978 and 985-991; her right newly 980-981, 1021 and 1033, put back 987-989 and 1004-1012. Couple 6 unchanged.
+  - Couple 6's hands (behind) are 3.1-4.7 mm deep at 967-968, 974-977, 988 and 999-1001; left as they are.
+- **Renders** (kepler, rq16.sh, one queue): renders/m5/candidate2_r42/first_e/S2.8 (1019-1077 from spans_C2j, 59 frames) and first_e/S2.7 (939-1018 from spans_C2k, all 80: the early frames' separation changed every frame of the shot). first_d was started and stopped before its first frame (old_first_d_stopped) so that S2.8 could go first while S2.7's early frames were fixed.
+- **By eye (cropped sheets, first_e/sheets, both arms of couple 3, brightened; every frame of 939-1077):**
+  - S2.7: 939-975 the two-hand hold at the waist, hands meeting, no arm through an arm; 976-986 the hands rise; 987-1002 the palms flat on each other, fingers up, heels just apart: a near high five, not a steeple; 1003-1018 the ease up into the raised hold, her hand riding his, the arms clear.
+  - S2.8: the raised hold over her turn (1019-1048), the hands at the chest (1049-1054) and the let-go (1055-1066), the arms clear.
+  - Her free left arm on 993-1018 is held out with the hand bent back, and reads stiff (the coordinator: into item E, part 35).
+  - The coordinator looked at both (full frames, and brightened crops of 976-1061) and accepted them; they went to the human.
+- **S3.2, the hold search** (hold16.py v1 to v3; the earlier versions kept as old_hold16_v1.py and old_hold16_v2.py): the joined hands moved as one piece (a shift of up to 12 cm, a turn of up to 30 degrees about the vertical), both arms re-made, both elbows swung, the in-between poses costed (v3), the wrists opened up to 15 degrees on 1274-1286 (OPEN). Every run's arms changed sides inside one frame:
+  - t2 (path): whole frames at most 0.57 cm, the quarter frames 6.6 between 1281 and 1282; her elbow 26.9 cm a frame.
+  - t3 (envelope): 2.8 at 1281, quarters 7.0; her elbow 21.7.
+  - t4 (path, wrists opened): whole 0.86, quarters 7.2 (1280-1281); her elbow 18.9, the hold changed up to 55 mm.
+  - t5 (envelope, wrists opened): 4.1, quarters 7.3; her elbow 13.3.
+  - Stopped on the coordinator's word; kept, none rendered.
+- **S3.2 from the installed passage** (the coordinator: "the hold itself has to pass through"; scratch/m5_review/r42_s8/chkS32.py and chkS32b.py: the installed pair has no overlap over 0.3 cm on 1236-1311, and only her body differs much there, D29's re-timed turn):
+  - **The installed's bones.** No saved solve had them: every rotation 1 solve on file (XG, XGA, E25n, E29, C2 to C2k) has her body up to 55 cm from the installed's on 1266-1270. Rotation 1 was solved again on kepler with the installed rig (scratch/m5_animatic/pinroot, 61ff588, grip_rig.json final2) by span15.py, from a copy of the pin (scratch/m3_dance/r42/s16/instroot: the pinned files copied, the rest linked, the footwork cache as links into a directory of its own so nothing could be written into cache/): test/inst_solve_rot1, 767 s, footwork restored. Its keypoints are the installed animatic's to 0.0 cm for every dancer.
+  - **The seams** (seam16.py, my own): his body is within 3.8 cm of the installed's throughout. Hers matches best before 1241 (5.5-7.5 cm, her hips 0.1-3.7) and after 1299 (hips 2.3-5.0). Her feet decide the eases: her right foot is 2.4 cm off on its plant from 1239, so its offset is taken up in its swing before 1239; her left is 4.9-5.5 cm off on its plant to 1240, taken up in its swing 1242-1245.
+  - **splice16.py** (my own): CORE 1246-1299, both dancers' bones the installed solve's; the eases 1229-1245 and 1300-1311, every bone slerped, the hips' place lerped (smootherstep); in the eases the joined hands move as one piece (his hand and her hand's place in his hand's frame each blended, both arms re-made from the blended shoulders); a planted foot held where it is planted (the runs from the installed's planted frames where the blend is at least half the installed's, else D29's; a run that reaches into the core held at the installed's place), its offset eased over the next swing, the leg re-made from the hip; W14c on the four arms (25 arm-frames); the keypoints made again from the bones (model error 0.001 cm against the installed's own).
+  - Two plants run on past the ease: his right (1298-1318, 2.3 cm off D29's) and her left (1292-1322, 8.4 cm). They are held at the installed's place, so the legs are re-made on 1312-1350 (legs only), her left eased back over her swing to 1341.
+  - **The push before it** (ride16.py, my own, after couple16.py): D29's contact on 1188-1200 has his fingers 10-14 mm into her palm and thumb, interlocked, which a rigid separation of up to 44 mm couldn't clear (and a wide one lost the touch). On 1182-1226 the contact is the installed's: her hand's place in his hand's frame and both hands' fingers blended to the installed solve's (in over 1182-1186, out over 1222-1226), her arm re-made. The hand depth there is then the installed's own.
+  - **Then** apart16.py on 1300-1340 (to 2 mm where over 3) and on 1240-1246 (to 9 mm where over the installed's 9.3; 1246's hands 2 mm apart from the installed's).
+  - **The set:** scratch/m5_candidate/spans_C2q (rotation 1: test/apart_rot1_t7; the rest as spans_C2k).
+  - **The pass on 1163-1340** (lead2/follow3, the couple on camera):
+    - arms (chkq16.py, my own: armscan.py's measure on whole and quarter frames): at most 0.26 cm (the installed 0.25); armscan16.py: no failing couple-frame.
+    - hands (handdeep.py): over 3 mm only where the installed is as deep: 1208, 1213-1215, 1217-1222, 1227-1233, 1237-1284 and 1299, at most 14.0 mm.
+    - jerks.py: none on camera. Steps over 10 cm: her left elbow 11.5 and wrist 10.1 at 1269, both the installed's own.
+    - feet: the largest slide over a planted run 0.64 cm (her left, 1229-1241); his 0.16 and 0.16, her right 0.20.
+  - **Reported beside the installed's:** past the line on 1235-1320: his left newly 1235-1241 (the ease-in; the installed and D29 have none); her right 53 frames, all the installed's own (1235-1253, 1259-1271, 1277-1289, 1292-1299; D29 none). Earlier, her right is newly past on 1186-1206 (the installed's contact on D29's forearm). The palm gap where the hands are within 2 cm: 2.75 mm mean against the installed's 2.02 (151 frames).
+  - **D29 is out of S3.2 in this candidate only.** The human chose D29 for beat 60 (HI 87); the coordinator tells them, and it goes back in if they say so.
+  - **Render:** renders/m5/candidate2_r42/first_f/S3.2, the 114 frames that differ from what first_b rendered (1183-1296; first_b's 1163-1182 are the same poses), queued behind S2.7.
+    - The whole shot: first_f_all/S3.2, 134 frames (first_b's 1163-1182 with first_f's 1183-1296); 22.8 s a frame, 2759 s wall. It has a before/after clip, first_f_all/S3.2_before_after.mp4, and six cropped sheets, first_f_all/sheets/S3.2_pair2-3_1-6.png (lead2/follow3, brightened, every frame).
+    - Looked at again while writing this part:
+      - On 1187-1199 her two hands are together at his near hand, while his other hand is lower and apart. From 1200 one of hers drops away.
+      - From 1235 the raised hold of the installed passage reads cleanly. The top of the hold leaves the picture on 1238-1258, as in the installed.
+    - After the coordinator's look at this shot, the lead-in was made again from the installed rig's arms (G8, part 37), and S3.2 was rendered again from G8.
+- **S2.7, 978-986, after the coordinator's look** (his left and her right came apart on the way into the high five: handdeep.py's nearest skin 12, 4, 20, 39, 21, 20, 30, 19 and 8 mm; E29 within 3 mm there; 40 minutes):
+  - close16.py (my own, from apart16.py; v1 and v2 kept as old_close16_v1.py and old_close16_v2.py): where the gap is over 2 mm, the two hands moved toward each other along the line between their nearest skin points, to 1 mm, never deeper than 3 mm; each step tries his share 0.5, 0.25, 0.75, 0 and 1 (v2: his arm is near straight there, 58.1 of 58.3 cm, so v1's half-and-half stopped after 2-4 mm on 983-986); the moves smoothed (Gaussian 1.0) and each frame scaled to the least that brings its gap to 2 mm, else its own move (v3: 977-978 and 984); the arms re-made from the shoulders.
+  - Result (test/close_v1_t3, spans_C2r): nearest skin on 977-986 2.0, 1.0, 1.3, 1.6, 0.8, 1.9, 1.7, 1.0, 1.5 and 1.3 mm; deepest 2.7 mm (978). The contact moves from his finger pads on her palm (977-980) to fingertip on fingertip (981-986), then into 987's high five. On 984-986 her hand does all of it (up to 2.9 cm at 984).
+  - Checks on 939-1077: armscan16.py none failing; chkq16.py on 975-990 the arms at least 2.9 cm apart on quarter frames; jerks.py nothing new; past the line, his left unchanged (978-991), her right put back on 980-981; the wrists' steps unchanged (his 3.6 cm, hers 4.3). Only 977-986 differ from C2k. Not rendered yet (the coordinator: pose edits only).
+  - Power: k_r42s6_C2_close1 19 s, GPU 0.415 Wh; close2 18 s, 0.399 Wh; close3 20 s, 0.431 Wh (GPU only).
+- **S3.2, how far past the line** (inj16.py, my own, read-only: joints.py's limits; the excess in degrees at each run's worst frame; the combined rules' excess is the least margin inside them):
+  - Her right arm, 1186-1206 (21 frames): forearm pronation 96.0 against 80 at 1198 (16.0 past); the wrist's ulnar deviation 30.6 against 30 at 1187. The installed and D29 have none there: the installed's contact on D29's forearm.
+  - Between them, 1214-1230: pronation 136.6 at 1218 (56.6 past; the installed reads 81 past at 1217); 1223-1230 are D29's own, ulnar deviation 66.2 at 1226 (36.2 past).
+  - The spin's 53 frames: 1234-1253 pronation 107.7 at 1241 (27.7 past) and radial deviation 35.3 against 20 at 1238 (15.3 past), where the installed's worst on the same frames is pronation 130.8 at 1234 (50.8 past); 1259-1271 pronation 89.5 at 1270 (9.5); 1277-1289 shoulder external rotation 109.5 against 90 at 1287 (19.5), pronation 97.1 at 1282 (17.1); 1292-1299 pronation 160.9 at 1296 (80.9). These last three are the installed's to the tenth of a degree.
+  - His left arm, 1235-1241 (7 frames): ulnar deviation 40.9 against 30 at 1238 (10.9 past). The installed and D29 have none.
+  - joints.py reads pronation in -180..180 and does not unwrap it, so the 130-161 readings (the installed's too) may be a forearm turned the other way read past the wrap.
+
+#### 35. Stage 6 step 16: the first delivery, item D (the couple the camera is on) and item E (cameras and relaxed hands)
+- **The first delivery** (rq16.sh on kepler, one class-shot render at a time; renders/m5/candidate2_r42/first/ and first_b/):
+  - **S2.7** (939-1018, all 80 frames, from spans_C2 = B plus C's t9): first/S2.7, clip first/S2.7_before_after.mp4.
+    - By eye: the palms together and the fingers up on 987-1002.
+    - Item G later found the arms intersecting here (HI 104; part 33).
+  - **S4.2** (1516-1595, 80 frames, from spans_C2): first/S4.2, clip first/S4.2_before_after.mp4.
+    - The couple on camera is lead2/follow3 (the brief's correction: the first fault list named follow4 and follow6, who are behind).
+    - By eye at 1530, 1565 and 1594: in the first candidate one of her hands drops away from the hold. In the new render both hands stay held, with her fingers lying on his palms.
+    - His thumbs stand up on both hands. Those fingers come from the hold tables (HI 54), so they were left.
+  - **S2.8:** stopped at 1045 (27 frames kept in first/S2.8; the job ended rc 143). C's closing for S2.8 had failed its pass line (part 31), and F's release was still open, so S2.8 waited for them. It was rendered later from item G's poses (part 34).
+  - **S3.2:** rendered into first_b/ from spans_C2c (C's partial closing), and stopped at 1232 (70 frames, 1163-1232) when item G began (HI 104). first_f_all takes its 1163-1182, the same poses (part 34).
+  - Power, GPU only:
+    - k_r42s6_C2_rfirst (S2.7, S2.8 to 1045, S4.2): 4099 s; GPU 80.226 Wh, mean 70.5 W, peak 105.48 W, peak 4027.0 MiB.
+    - k_r42s6_C2_rfirstb (first_b's S3.2) was stopped and has no closing line. From its 1 s samples: 2545 s; GPU 51.960 Wh, mean 73.5 W, peak 105.48 W, peak 4027 MiB.
+- **Item D:** scratch/m3_dance/r42/s16/oncam16.py (my own, read-only).
+  - **The pair on camera:** per class shot and rendered frame, from the shot's camera and time map (scratch/m5_review/r42_s7/who.py's projection). Every full-hold pair whose 42 hand points are wholly in the 960x540 frame is a candidate; the pair on camera is the one with the largest palm on screen (9 cm at the hands' depth, in pixels).
+  - **Measured for it:**
+    - the gap bone to bone (who.py's measure; about 1 cm when the fingers touch);
+    - the gap on the skin (her hand's and fingers' skin to his, each vertex rigid on its heaviest bone);
+    - the hands' depth from the camera;
+    - her arm against the injury line;
+    - her wrist's twist about its length;
+    - the turn the hold played.
+  - **Beside it, the gated windows:** every full-hold pair-frame where her hand (mean of 21 points) is more than 1 cm off XG's gated window, with the largest palm that pair shows on screen.
+  - **Run on all 57 class shots, three sets side by side:** the installed animatic, the first candidate, and the second candidate's poses as they then stood (spans_G7c with the cameras snapshot). k_r42s6_C2_oncam; scratch/m3_dance/r42/out/oncam16_G7c.txt and .json. (oncam16 writes to scratch/m3_dance/r42/out/.)
+  - **Close shots (palm 40 px or more) with a skin gap over 5 mm**, in G7c:
+    - S5.8a: 2972, 6.8 mm.
+    - S6.8a: 3891, 5.4 mm.
+    - S3.2: 11 frames, from the installed passage (1211, 1225, 1237-1240, 1291, 1293-1296); part 37 re-made its lead-in.
+    - S4.2, over 5 mm on all 80 frames in the first candidate, is now at most 1.7 mm.
+    - Just under the line: S2.7 (38 px) has 10 frames over 5 mm, up to 9.3 mm (949, 954, 1006-1008, 1010-1014), in the ease into the raised hold. S2.8 has 43, the installed let-go.
+  - **Her arm past the line, the couple on camera** (first candidate to G7c):
+
+    | Shot | First candidate | G7c |
+    |---|---|---|
+    | S4.5 | 11 | 48 (11 in G7d, part 36) |
+    | S4.4 | 0 | 4 (0 in G7d) |
+    | S2.3 | 16 | 18 |
+    | S3.2a | 16 | 23 |
+    | S5.8 | 1 | 4 |
+    | S6.6 | 64 | 72 |
+    | S6.7 | 54 | 59 |
+    | S3.2 | 11 | 44 (the splice; part 37) |
+    | S2.7 | 18 | 5 |
+    | S2.8 | 42 | 31 |
+
+    The increases come from elbow16 v3's own-torso tie-break (part 30). The coordinator kept the elbow on those runs.
+  - **The gated windows (XG6E29s*):** her hand is more than 1 cm off on 6230 of 16,117 full-hold pair-frames, against 3877 in the first candidate. The elbow pass does that: it moves her arm away from what the windows hold. The largest on screen are S3.2's 1188-1236 (part 37).
+  - **Verse 3's 4223-4466** (lead1 right, follow3 left; hidden in S7.5): on the skin the hands are 4.1-4.2 mm apart from 4232 on (8.5-45 mm on the approach, 4223-4231).
+    - What it takes: close16.py once, both hands 1.5-1.6 mm along the line between them, the gap to 1.9 mm at a depth of 2.9 mm, and no change in the arms' overlap (test/close_v3_t1, made from spans_G7c; inside k_r42s6_C2_census2).
+    - Not put in the set: the gap was already under 5 mm, the hold is hidden in S7.5, and G7d was what the coordinator accepted. Its effect on the injury line was not read.
+  - The coordinator's re-check of G7d (armscan.py, jerks.py and jumps.py, all 8 spans):
+    - 118 couple-frames over 1 cm (installed 316, first candidate 500), deepest 3.0 cm at 1482, behind;
+    - on camera: S2.5 2.3 cm, S6.9 1.3 and S7.3 1.5, none worse than the installed's in the same shots;
+    - no wrist jumps.
+  - Power, GPU only:
+    - oncamtest (S2.7, S2.8, S3.2, S3.2a, S3.2b, a trial): 21 s, 0.224 Wh.
+    - oncam (all 57 shots, three sets): 124 s; GPU 2.661 Wh, mean 77.3 W, peak 100.09 W.
+- **Item E, the cameras:** scratch/m3_dance/r42/s16/cam16.py (my own).
+  - **The method:** scripts/m5/camera_plan.py's own, imported, not copied. Each shot keeps its own spec (lens, move, side and timing), and the cameras are aimed from the candidate's joints laid out as a rig folder (s16/camrig_G7b).
+  - **Where they go:** a snapshot, scratch/m5_candidate/cameras_C2, a copy of config/m5_cameras.json and renders/m5/cameras made beforehand. The live files are not written.
+  - **The lens:** KEEPLENS=1 keeps the live lens. The method refits it by up to 0.2 mm on the new joints (S5.8a 99.5 against 99.3).
+  - **The check on the installed joints first** (k_r42s6_C2_cam1): the method misses the live cameras by 2.7-4.6 cm, so part of each move below is the method itself.
+
+    | Shot | Connection framed (the two hands nearest at the shot's middle) | Moved | Turned | Lens | Its points in frame, live / new | Least margin, live / new |
+    |---|---|---|---|---|---|---|
+    | S6.4 | follow3 R / lead1 L | 8.21 cm | 1.91 deg | 98.7 (kept) | 100 % / 100 % | 128 / 139 px |
+    | S5.8a | follow3 L / lead2 R | 5.09 cm | 1.20 deg | 99.3 (kept) | 97.2 % / 96.8 % | -252 / -282 px |
+
+    - **S5.8a's last 7 frames** part the hands at the frame's edge, through the live camera as through the new one (the let-go). Its middle frame's connection moves from (557, 462) to (612, 388), with the margin from 166 to 240 px.
+    - **S6.4:** the connection moves from (781, 470) to (680, 353) at the middle frame.
+    - hard_ok is true for both. Each shot's entry in the snapshot's config carries a "_cam16" note.
+  - **S4.2 is left live:** item A keeps its hands in frame. The coordinator ruled that S4.2 stays live and accepted the snapshot for S6.4 and S5.8a.
+  - **m5_animatic_cand.json now reads the snapshot:** "cameras_snapshot": {"dir": "scratch/m5_candidate/cameras_C2"}. The old config is kept as old_m5_animatic_cand_s16.json (sha f084fa12...; new 4fc87330...). The renderer reads CAM_ROOT from it.
+  - Power, GPU only:
+    - cam1: 28 s, 0.559 Wh.
+    - cam2 (dry run): 20 s, 0.441 Wh.
+    - cam3 (written): 15 s, 0.32 Wh.
+- **Item E, the relaxed hands.**
+  - **Finding them:** stiff16.py (my own, read-only) lists the followers' free hands in the class's medium, close and insert shots, frame by frame (k_r42s6_C2_stiff; scratch/m3_dance/r42/out/stiff16_c2c.txt).
+    - A hand counts if its palm is at least 15 px, it is free (no hold over weight 0.01, at least 6 cm from anyone), and it is stiff: the four fingers' mean flexion from the rig's rest is under 30 degrees.
+    - It found 3087 free hand-frames, flexion median 48 degrees, and 20 stiff runs. The largest on screen:
+      - S2.5's follow3 left, 823-878, 72 px (her hand on his back);
+      - S6.9's follow3 left, 3939-4000, 72 px;
+      - S5.8a's follow2 left, 2919-2936, 52 px;
+      - S7.2's follow3 left, 4084-4143, 48 px.
+  - **The tool:** scratch/m3_dance/r42/s16/handfix16.py (my own; v1 to v3, the earlier versions kept as old_handfix16_v1.py and old_handfix16_v2.py). It works on the saved poses.
+    - **together:** the index, ring and little fingers turned at the knuckle toward the middle finger.
+    - **lie:** together, plus each knuckle the hold bends back past 5 degrees brought up to it, so the fingers lie along him.
+    - **relax:** each finger joint bent toward the palm up to a relaxed curl, never straightened.
+    - **relaxw** (v2; the coordinator's point on S2.7's free left hand, part 34): relax, plus the wrist eased toward rest (flexion up to 10 degrees toward the palm, deviation within 8 of straight).
+    - **The weight per frame:** the largest of 1, 0.75, 0.5 and 0.25 that keeps the clearance, eased over 6 frames and opened in time.
+    - **The clearance:**
+      - for relax, her fingers' skin no nearer anyone's skin, or her own body's, than min(before, 5 mm);
+      - for together and lie (v3), her fingers' skin no deeper in his than before, or than 0.5 mm where it was less, with 0.2 mm to spare.
+      - v1-v2 used the distance to his body's middle lines for together and lie. That allowed nothing on S2.5, because fingers laid along his back come nearer his spine.
+  - **The jobs**, song-wide (k_r42s6_C2_hands, then hands2 and hands3 for S2.5 under v3; the sets spans_G7, G7b and G7c, part 36). Flexion is the four fingers' mean, before and after; "named" is frames where the clearance came out worse than before.
+
+    | Shot(s) | Hand | Frames | Mode | Frames eased | Most weight | Flexion | Named |
+    |---|---|---|---|---|---|---|---|
+    | S2.5 | follow3 L | 823-878 | lie | 54 | 0.5 | -13.7 to -8.5 | 0 |
+    | S2.7 | follow3 L | 990-1018 | relaxw | 27 | 0.764 | 48.0 to 52.2 | 0 |
+    | S2.2 | follow4 L | 538-617 | relax | 73 | 0.403 | -25.1 to -12.3 | 6 |
+    | S3.2, S3.2a | follow4 L | 1255-1333 | relax | 34 | 0.269 | -9.9 to -6.5 | 0 |
+    | S4.7 | follow3 L | 2016-2073 | relax | 27 | 0.115 | -26.4 to -24.1 | 5 |
+    | S4.7b | follow3 L | 2197-2234 | relax | 14 | 0.019 | -23.5 to -23.0 | 0 |
+    | S5.8a | follow2 L | 2919-2936 | relax | 15 | 0.035 | -15.4 to -13.5 | 0 |
+    | S6.2, S6.2a | follow5 L | 3197-3276 | relax | 35 | 0.423 | -9.7 to -4.8 | 0 |
+    | S6.2a | follow0 L | 3220-3273 | relax | 0 | 0 | unchanged | 0 |
+    | S6.8a | follow2 L | 3842-3879 | relax | 19 | 0.192 | -23.6 to -18.3 | 1 |
+    | S6.8a, S6.9 | follow3 L | 3920-4000 | relax | 48 | 0.635 | -25.0 to -13.2 | 0 |
+    | S7.2, S7.3 | follow3 L | 4084-4161 | relax | 42 | 0.481 | -26.8 to -16.4 | 0 |
+
+    - **S2.5:** her fingers now lie along his back, 2-8 mm off his skin (5.3-15.2 mm before). The weight stops at 0.5, where going further would press them in.
+    - **S2.7's free hand:** the wrist comes from bent back (flexion -10) to 6 degrees toward the palm at the middle of 990-1018, and its deviation from 21 to 10 degrees. No frame past the line, before or after.
+    - **Not eased:**
+      - S6.2a's follow0 left: no weight keeps her clear.
+      - Five stiff runs too short to ease: S6.2's follow3 right 3218-3219 and follow4 right 3186; S2.7's follow4 right 939 and 987-990; S4.5's follow2 right 1782-1787.
+    - The hold tables' fingers are left alone (HI 54).
+  - Power, GPU only:
+    - stiff: 25 s, 0.52 Wh.
+    - hands: 45 s, 0.947 Wh.
+    - hands2 (S2.5 on v3, test/handfix_v1_t3): 10 s, 0.204 Wh.
+    - hands3 (G7b's verse 1): 26 s, 0.55 Wh.
+
+#### 36. Stage 6 step 16: the song-wide set, spans_G1 to spans_G7d (G1's rule run on every span and merged under the accepted edits, G6's swings, the elbow jerks, G7's hands, beat 84's E29)
+- **G1 on every span:** elbow16.py v3 (the signed overlap rule, parts 30 and 33) from XG and E29 (sx/C15XG_*, sx/C15E29_*), all 8 spans, into scratch/m5_candidate/spans_G1 (k_r42s6_C2_g1elbow, 20:28-20:48). Part 30 has its counts.
+- **merge16.py** (my own; v1 kept as old_merge16_v1.py), so the new pass goes under the edits the coordinator had already looked at, not on top of them. Per span it takes three sets:
+  - A, the accepted set: verse 1 test/close_v1_t3, rotation 1 test/apart_rot1_t7, the chorus 1 tail test/jerk_ct_t1, the rest spans_C2c;
+  - B0, the set A's edits were made on: spans_C2B2 (elbow16 v2 alone);
+  - B1, the new pass: spans_G1.
+  - Per dancer and frame: A's pose where A differs from B0 (an edit), else B1's.
+  - v1 (spans_G1m) took B1 frame by frame, so a run of the new pass that met an edit was cut where it met it. v2 (spans_G1n, the one used) takes B1 by whole runs. A run that meets an edit within one frame is left out whole, and that dancer keeps A over it.
+  - **What G1n took:**
+
+    | Span | B1 runs taken | Left out | Frames where both had changed (A kept) |
+    |---|---|---|---|
+    | verse 1 | 42 | 10 | 202 |
+    | rotation 1 | 11 | 3 | 18 |
+    | chorus 1 | 28 | 0 | 0 |
+    | chorus 1 tail | 19 | 0 | 0 |
+    | verse 2 | 20 | 0 | 0 |
+    | rotation 2 | 11 | 0 | 0 |
+    | chorus 2 | 44 | 0 | 0 |
+    | verse 3 | 11 | 0 | 0 |
+
+  - The jump at each change of source (the frame before, against the new source there, the largest keypoint, fingers included) is at most 2.7 cm, except at three run ends: 2990 follow5 12.3 cm, 3456 follow6 14.0 and 772 follow3 9.9. These are elbow16's own joins into the base (part 38), not the merge's. 3455 is one of G9's eases (part 38); 772 and 2990 were not looked at one by one.
+- **G6, the arm overlaps on every hold couple** (the coordinator's item G 6, after S2.2-S2.5 in part 33):
+  - autojobs16.py (my own, read-only) finds swing16.py's jobs. For every hold couple it takes armscan.py's deepest arm-against-arm overlap, imported as is, on the span and on the installed animatic. Frames over max(0.5 cm, the installed's) are joined into runs (gaps up to 2 frames) and padded 8 frames. Verse 1's 939-1077 is left out (done in parts 33-34).
+  - 31 jobs: verse 1 8, rotation 1 1, chorus 1 7, chorus 1 tail 2, verse 2 4, rotation 2 0, chorus 2 8, verse 3 1.
+  - swing16.py, from spans_G1n, into spans_G6 (k_r42s6_C2_g6swing).
+  - **v10** (v9 kept as old_swing16_v9.py): in S2.5's closed hold his right forearm lies on her back, so the arm-torso term could not get under the limit. v9 raised the limit for both terms together, and the swing made the arm-arm overlap worse (1.0 to 1.9 cm at 866). v10 costs them apart: arm against arm over the limit, arm against torso over the larger of the limit and the least any swing reaches that frame.
+  - Verse 1 and chorus 1 were run again under v10, into spans_G6b (k_r42s6_C2_g6swing2). Those are the runs in the set.
+  - The table uses swing16's own measure (ov16.py's sleeves from the mesh), and "the limit" is max(0.5 cm, the installed's) that frame. The pass line is armscan16's (on camera over max(1 cm, the installed's), behind over max(3 cm, the installed's)), and it was met on all 8 spans afterwards (part 38, G9f).
+
+    | Span | Couple (his/her arm) | Frames | Shot(s) | Overlap max, cm | Frames over the limit after | Past the line, both | Elbow step max, cm (his; hers) |
+    |---|---|---|---|---|---|---|---|
+    | verse1 | lead0 L / follow0 R | 1007-1031 | S2.8 | 1.3 to -0.0 | 0 | 31 to 31 | 3.1; 3.5 |
+    | verse1 | lead1 R / follow1 L | 698-715 | S2.4 | 0.5 to 0.4 | 0 | 22 to 29 | 4.3; 6.0 |
+    | verse1 | lead1 R / follow1 L | 855-876 | S2.5 | 0.7 to 0.5 | 0 | 27 to 36 | 4.8; 6.6 |
+    | verse1 | lead2 R / follow2 L | 1017-1034 | S2.8 | 3.2 to -3.5 | 0 | 24 to 19 | 3.6; 9.6 |
+    | verse1 | lead3 R / follow3 L | 846-880 | S2.5 | 2.2 to 2.2 | 0 | 42 to 36 | 4.6; 5.5 |
+    | verse1 | lead4 R / follow4 L | 567-598 | S2.2 | 1.4 to 1.4 | 0 | 36 to 31 | 4.0; 5.9 |
+    | verse1 | lead6 L / follow6 R | 513-535 | S2.2 | 3.0 to 2.5 | 4 (521-524) | 33 to 33 | 5.5; 11.0 |
+    | verse1 | lead6 L / follow6 R | 633-654 | S2.3 | 2.5 to 2.8 | 3 (640-642) | 33 to 33 | 5.3; 11.0 |
+    | rotation1 | lead3 R / follow4 L | 1290-1314 | S3.2a | 0.9 to 2.2 | 18 (1293-1310) | 29 to 19 | 3.7; 6.1 |
+    | chorus1 | lead0 L / follow1 R | 1884-1915 | S4.6 | 1.6 to 0.3 | 0 | 35 to 35 | 4.4; 4.9 |
+    | chorus1 | lead1 R / follow2 L | 1479-1522 | S4.1 | 2.7 to 3.0 | 0 | 40 to 49 | 7.4; 7.0 |
+    | chorus1 | lead3 R / follow4 L | 1800-1826 | S4.5 | 1.7 to 1.6 | 0 | 32 to 35 | 3.8; 5.7 |
+    | chorus1 | lead4 R / follow5 L | 1622-1642 | S4.3 | 1.1 to 1.1 | 0 | 27 to 27 | 4.0; 5.5 |
+    | chorus1 | lead4 L / follow5 R | 1900-1915 | S4.6 | 2.3 to 2.3 | 4 (1912-1915) | 24 to 23 | 4.3; 3.6 |
+    | chorus1 | lead5 L / follow6 R | 1531-1572 | S4.2 | 1.8 to 0.4 | 0 | 56 to 54 | 4.6; 7.6 |
+    | chorus1 | lead6 R / follow0 L | 1756-1772 | S4.5 | 0.5 to 0.4 | 0 | 24 to 20 | 3.0; 5.1 |
+    | chorus1_tail | lead0 L / follow1 R | 1916-1931 | S4.6a | 2.6 to 1.6 | 3 (1917-1919) | 25 to 24 | 5.6; 7.6 |
+    | chorus1_tail | lead4 L / follow5 R | 1916-1933 | S4.6a | 2.0 to 1.9 | 3 (1916-1918) | 21 to 21 | 4.0; 6.0 |
+    | verse2 | lead0 L / follow1 R | 2568-2613 | S5.4 | 1.3 to 0.0 | 0 | 59 to 58 | 5.7; 8.7 |
+    | verse2 | lead1 R / follow2 L | 2881-2924 | S5.8 | 2.7 to 1.8 | 5 (2917-2921) | 40 to 41 | 7.0; 7.4 |
+    | verse2 | lead4 R / follow5 L | 2511-2529 | S5.2 | 1.4 to -0.2 | 0 | 0 to 0 | 2.6; 3.3 |
+    | verse2 | lead4 L / follow5 R | 2787-2836 | S5.7 | 1.9 to 0.4 | 0 | 66 to 61 | 3.3; 7.7 |
+    | chorus2 | lead0 L / follow2 R | 3464-3492 | S6.4 | 2.8 to 0.3 | 0 | 39 to 39 | 4.3; 5.3 |
+    | chorus2 | lead0 L / follow2 R | 3494-3516 | S6.4 | 1.7 to -0.0 | 0 | 35 to 33 | 5.7; 7.3 |
+    | chorus2 | lead0 R / follow2 L | 3834-3859 | S6.8a | 2.0 to 2.8 | 6 (3847-3852) | 32 to 37 | 3.7; 6.3 |
+    | chorus2 | lead3 L / follow5 R | 3624-3677 | S6.6 | 2.7 to 0.4 | 0 | 71 to 69 | 5.5; 10.2 |
+    | chorus2 | lead4 L / follow6 R | 3891-3937 | S6.8a | 2.1 to 0.4 | 0 | 57 to 56 | 5.9; 7.4 |
+    | chorus2 | lead5 L / follow0 R | 3511-3553 | S6.5 | 1.3 to 0.5 | 0 | 53 to 53 | 5.5; 10.5 |
+    | chorus2 | lead5 L / follow0 R | 3629-3672 | S6.6 | 1.0 to 0.1 | 0 | 52 to 52 | 5.5; 11.1 |
+    | chorus2 | lead5 L / follow0 R | 3753-3794 | S6.8 | 1.2 to 0.0 | 0 | 52 to 52 | 5.5; 10.4 |
+    | verse3 | lead3 L / follow5 R | 4226-4281 | S7.4 | 2.5 to 0.4 | 0 | 74 to 71 | 6.0; 9.4 |
+
+  - 23 of the 31 end with no frame over the limit.
+  - Her arm or his newly past the injury line: S2.4 (22 to 29), S2.5's couple 1 (27 to 36), S4.1 (40 to 49) and S4.5's couple 3/4 (32 to 35). The overlap outranks the line (part 33).
+- **The elbow jerks, song-wide** (jerk16.py, part 34, on jerks.py's flags):
+  - spans_G6j: verse 1, chorus 1, the chorus 1 tail, verse 2 and chorus 2. spans_G6k: verse 2 and chorus 2 again without 2519 and 3584. spans_G6m: verse 1 again with 837 on a 3-frame window.
+  - Largest elbow step in the window, before and after (cm a frame against the neck):
+
+    | Frame | Dancer | Shot | Before | After |
+    |---|---|---|---|---|
+    | 471 | follow6 R | | 11.3 | 3.3 |
+    | 569 | follow6 R | | 12.2 | 3.8 |
+    | 837 | lead3 R | S2.5 | 8.7 | 8.6 |
+    | 1599 | follow6 R | | 10.5 | 3.2 |
+    | 1960 | follow1 R | | 13.1 | 2.5 |
+    | 2642 | follow1 R | | 12.2 | 2.7 |
+    | 3544 | follow2 R | | 12.3 | 2.9 |
+    | 3705 | follow0 R | | 10.5 | 7.9 |
+    | 3826 | follow0 R | | 17.6 | 6.3 |
+    | 2519 | follow5 R | | 17.9 | 32.6, not taken |
+    | 3584 | follow0 R | S6.5 | 15.6 | 18.0, not taken |
+
+  - **2519 and 3584** got worse (the swing ran to its 60-degree end at 2519), so G6k leaves them as they were. The coordinator: they stay, named.
+  - **837** (S2.5, lead3's right elbow): the swing runs to its 60-degree end against S2.5's own 2.1 cm arm overlap. Nine windows and centres were tried (test/jerk837_*, k_r42s6_C2_jerk837 and jerk837b). Every one leaves the 8.6-8.7 cm step at 838. jerks.py no longer flags it because the step after rises (3.9 to 5.9). On the fault list.
+- **G7, her free hands relaxed** (item E's second half, part 35's table): handfix16.py into spans_G7 (all spans), G7b (verse 1 again under handfix16 v3, for S2.5's "lie"), and G7c (verse 1 again with G6m's 837 job, then the hands again).
+- **G7d, beat 84's tuck from E29** (the coordinator's ruling on part 30's slip): e29run16.py (my own) puts E29's record back for follow3 and lead2 on chorus 1's run 1735-1849. It's joined as elbow16 joins, at 1732 and 1861 (E29 within 0.01 mm of the base there). Inside, E29 is up to 136.6 mm from the base. The later passes had changed nothing there for the two of them, so nothing was undone. Her 1.5-2.5 cm into her own torso on 1751-1756 is named.
+  - spans_G7d = spans_G7c with that chorus 1. It's the set the first renders of this delivery came from (part 37).
+- **The census of the song-wide set** (census16.py on all 8 spans; hers / his / the instructor's; k_r42s6_C2_census3, G8 beside XG):
+
+    | Measure | XG | spans_G8 |
+    |---|---|---|
+    | Frames past the injury line | 10246 / 5018 / 2 | 6294 / 5018 / 2 |
+    | ...where XG is clear | | 388 / 87 / 0 |
+    | Wrist wrung over 90 | 76 / 133 / 0 | 0 / 39 / 0 |
+    | Wrist over 60 | 660 / 222 / 0 | 14 / 95 / 0 |
+    | Elbow twist over 90 | 7314 / 489 / 0 | 6957 / 472 / 0 |
+    | Elbow twist over 150 | 1769 / 5 / 0 | 1683 / 5 / 0 |
+    | ...where XG is under | | 128 / 1 / 0 (over 90); 36 / 0 / 0 (over 150) |
+    | Forearm turn over 45 in a frame | 94 / 4 / 0 | 86 / 4 / 0 |
+    | Shoulder axial jump over 30 | 72 / 289 / 0 | 95 / 288 / 0 |
+    | ...where XG has none | | 72 / 2 / 0 |
+    | Kinks where XG has none | | 201 / 8 / 0 |
+
+  - The frozen set's census (spans_G10q) is in part 38.
+- **Power,** GPU only (kepler):
+  - g1elbow 1229 s, 23.525 Wh; merge 10 s, 0.221 Wh; merge2 10 s, 0.221 Wh; autojobs 14 s, 0.284 Wh;
+  - g6swing 108 s, 2.235 Wh; g6swing2 71 s, 1.484 Wh; g6jerk 13 s, 0.291 Wh; g6jerk2 23 s, 0.494 Wh; g6jerk3 12 s, 0.265 Wh;
+  - hands 45 s, 0.947 Wh; hands2 10 s, 0.204 Wh; hands3 26 s, 0.55 Wh; jerk837 15 s, 0.294 Wh; jerk837b 20 s, 0.385 Wh; g7c 44 s, 0.959 Wh; e29run 8 s, 0.159 Wh;
+  - g7checks 997 s, 21.013 Wh; census2 156 s, 1.388 Wh; census3 1020 s, 19.821 Wh (both censuses; the queue's renders ran beside it).
+
+#### 37. Stage 6 step 16: G8 (S3.2's lead-in from the installed rig's arms), the reuse check, and the first queue's renders on G7d and G8
+- **Why** (the coordinator, after the look at S3.2's first_f_all): on the lead-in before the installed passage of part 34, her hand was off his (more than 1 cm off the gated windows on 1188-1236, part 35). The fix was to take the couple's arms there from the installed rig's own solve of the span.
+- **armsrc16.py** (my own, with splice16.py's helpers), on G7d's bodies and legs, over 1183-1245 for lead2/follow3:
+  - Every arm bone of both dancers (upper arm, forearm, hand, fingers, both sides) takes the local turns of test/inst_solve_rot1 (the installed rig's solve).
+  - Hands joined in that solve (his and hers within JOIN cm) move as one piece. They keep its world turns and places, shifted by the mean of the two shoulders' offsets, and both arms are solved from G7d's shoulders, each elbow on the side the source puts it.
+  - 6 frames of ease in. W14c on the four arms.
+  - test/armsrc_v1_t1, then t2 with JOIN 5 cm (the one used): the shoulders' offsets are under 0.4 cm, and nothing is short of reach.
+  - Frames past the line:
+    - his left: 7 in G7d (1235-1241), none after;
+    - her right: 53 in G7d (1186-1248), 36 after (1213-1248), the same 36 as the source's.
+  - Steps:
+    - his left wrist 4.9 to 3.9 cm a frame, his left elbow 5.6 to 2.4;
+    - her right wrist 6.5 to 4.2, her right elbow 5.8 to 3.3.
+- **The hands after that** (handdeep.py, his left against her right, 1181-1252):
+  - With the source's arms, the hands sat 3 mm or more inside each other on 40 frames, up to 12.4 mm (the installed rig's own). G7d had 33 such frames, up to 10.5.
+  - apart16.py (part 34), test/apart_s32_t1 to t5. The one used is t5: 1204-1241, R0, SIG 0.8, target 2.5 mm.
+  - close16.py (part 34) on 1209-1221: test/close_s32_t6.
+  - **Result:**
+    - deeper than 3 mm only on 1242-1252 (8.3-10.7 mm), the end of the ease into the installed passage (1246 on is part 34's splice);
+    - apart by more than 5 mm on 1181, 1184 and 1185 (21.1, 14.4 and 8.6 mm, the approach) and 1215 (7.3).
+  - Her right arm is past the line on 1213-1250 (38 frames, the source's own). The worst is 1219, her forearm pronated 83 degrees past the line.
+  - armscan16 on rotation 1: no failing couple-frame. jerks.py: none new on camera.
+  - The looks: renders/m5/candidate2_r42/look_g8/S3.2_inst_vs_g8b_1-5.png, S3.2_inst_vs_g8c_1-5.png and S3.2_v2_inst_vs_g8c_1-5.png (the installed's frames beside the new).
+- **spans_G8** = spans_G7d with rotation 1 = test/close_s32_t6. READY 21:42:58.
+  - S3.2 was rendered from it (below). The coordinator sent it to the human at about 22:57, with D29 out of S3.2 in this candidate only (part 34).
+- **The reuse check** (the coordinator's ruling: a shot whose dancers can't be seen keeps the first candidate's frames, if the projection is clean and the middle frame matches within 10 of 255):
+  - reuse16b.py (my own, read-only): each class dancer's 66 keypoints in the new set are projected through the shot's camera (960x540, a 20 px margin), with a 1.5 m disc on the floor round each ankle for the shadow.
+  - S2.6, S7.4, S4.7d, S6.9a and S7.2a: no body and no disc in the picture on any frame (out/reuse16b_G8.txt).
+  - The control (out/reuse16b_G8_control.txt): S2.5, S7.6 and S2.4 do show dancers.
+  - The middle frames, rendered on kepler from G7d into renders/m5/candidate2_r42/reusechk, against the first candidate's:
+
+    | Shot | Frame | Largest difference (of 255) | Pixels over 10 | Mean |
+    |---|---|---|---|---|
+    | S4.7d | 2035 | 1 | 0 | 0.000 |
+    | S6.9a | 3962 | 1 | 0 | 0.000 |
+    | S7.2a | 4123 | 3 | 0 | 0.002 |
+    | S2.6 | 908 | 36 | 15,345 of 518,400 | 2.27 |
+    | S7.4 | 4265 | 96 | 11,529 of 518,400 | 0.81 |
+
+  - **S2.6 and S7.4** are the window inserts.
+    - By eye (reusechk/sheets/S2.6_908_first_vs_new_diff.png and S7.4_4265_first_vs_new_diff.png), the difference is the grain of the view across the street: the haze, the walls and the windows. Nothing else in the picture differs, and no dancer is in it. S7.4's 96 is one small bright point at the top of the window.
+    - By the letter of the rule they fail (36 and 96 against 10). The coordinator looked at both difference sheets and passed them by eye: grain only, no shape or light moves, and the lit window across the street is the same in both. Whole shots leave no seam.
+  - **All five are reused whole** from the first candidate (the coordinator, 00:1x).
+  - diffrend16.py later found no frame of the five that differs between G7d and the frozen set (part 38).
+- **The first queue** (rq16.sh on kepler, k_r42s6_C2_rq, spool_G7d.txt, one class-shot render at a time, renders/m5/candidate2_r42/):
+
+  | Shot | Set | Frames | Rendered | Wall |
+  |---|---|---|---|---|
+  | S4.2 | G7d | 1516-1595 | 80 | 1275 s, 21:30-21:52 |
+  | S3.2 | G8 | 1163-1296 | 134 | 2618 s, 21:52-22:35 |
+  | S5.8a | G7d | 2919-2998 | 80 | 467 s, 22:35-22:43 |
+  | S6.4 | G7d | 3440-3519 | 80 | 429 s, 22:43-22:50 |
+  | S4.5 | G7d | 1756-1835 | 80 | 1961 s, 22:50-23:23 |
+  | The five reuse frames | G7d | 1 each | 5 | 105-120 s each, 23:23-23:37 |
+
+  - The rest were held for G9 and G10 (part 38). S5.8a, S6.4 and S4.5 get patches from the frozen set over the frames that differ (part 38).
+- **Power,** GPU only:
+  - armsrc1 8 s, 0.158 Wh; armsrc2 25 s, 0.538 Wh; armsrc2chk 21 s, 0.429 Wh; apart32 21 s, 0.449 Wh; g8bchk 19 s, 0.413 Wh; apart32b 20 s, 0.438 Wh; close32 44 s, 0.958 Wh; look32 10 s, 0.239 Wh; g8set 9 s, 0.188 Wh.
+  - The first queue: part 38.
+
+#### 38. Stage 6 step 16: G9 (the hands that flip at E29's joins), the twist run (G10, frozen), elbow16's joins, and the queue on the frozen set
+- **Why** (the coordinator, about 22:2x and 22:3x): handflip.py found 21 hands in G8 turning over 45 degrees in one frame, most of them at a switch into or out of E29's record (elbow16 copies E29's whole record, every bone, for the couple). The coordinator's rules:
+  - First try moving the join, at most 48 frames, to a frame where both arms and hands of both dancers agree within 5 degrees and 2 mm. Ease only where no such frame exists, joined pairs as one piece.
+  - The depth line is 3 mm, the gap line 5 mm, or the worse end where an end is already past.
+  - Fix every flip at 10 px or more in the picture. G9 passes when none is left.
+- **g9fix16.py** (my own; v1-v3 kept as old_g9fix16_v1.py to _v3.py, the first draft as old_g9fix16_draft1.py), on spans_G8:
+  - **Moving the join worked only at 2729** (moved to 2727: agreement 0.0 degrees, 2.3 cm given up). The other switches never agree within the window. The best agreement found: 480 69 degrees, 787 32 (the forearm, at 765), 900 6 (at 948), 1676 55, 3455 120, 3947 51, 3990 84.
+  - **The ease elsewhere:** N = ceil(1.875 x the largest turn / 12) frames, 4 to 24, before the switch, after it, or centred. A spike goes to its midpoint.
+    - A free hand: each bone's local step, smootherstep.
+    - Joined hands (nearest points under 3 cm on both frames) move as one piece. The relation's own step is turned about that frame's nearest point of the hand (v4), the arm solved from the shoulder. Of two eased dancers, the follower's hand is solved to the lead's.
+  - **Six builds** (spans_G9, G9b, G9c, G9d, G9e and G9f, all kept):
+    - v1 slerped each frame toward the far side and reversed in the middle: a 57-degree palm step at 2849.
+    - v2 used a fixed step in the hand's frame. v3 pivoted about the contact at the switch, and the gaps stayed (2856 opened to 43 mm). v4 pivots per frame.
+    - 2856's parting persisted, so its job was dropped (it stays, S5.7 at 5 px). 2990 and 3994 "after" ran into the span's end (palm 79-82 degrees), so they are centred.
+  - **spans_G9f = G8 + 29 jobs**, READY 22:54:03, accepted (coordinator, about 23:00).
+- **G9f's checks:**
+  - armscan16: 0 failing, all 8 spans.
+  - handflip: 1 left (2856 follow1 R, 64 degrees, S5.7 at 5 px).
+  - handjump16 against XG: 28 flags, 0 new.
+  - jerks: as G8 (2519 17.9 cm and 3584 15.6 cm stay, named).
+  - chkq16: no window over 0.5 cm.
+  - inj16: fewer frames past the line on 17 windows, the same on 8, more on 2990 (8 to 12, S5.8a) and 3994 (8 to 12, behind the camera).
+  - handdeep, within the line on 1676, 2005, 2863 and 3720. Past it on the in-picture windows G8 already failed:
+    - 480: 4.2 to 5.4 mm deep, gap 3.0 to 4.3;
+    - 579: 10.0 to 4.3 deep, gap 4.1 to 0;
+    - 787 her right and his left: 4.5 to 6.2 deep, gap 6.7 to 4.9;
+    - 787 her left and his right: 3.5 to 4.8 deep, gap 5.0 to 12.4 on 2 frames;
+    - 793: gap 8.2 to 15.8 (on the fault list, coordinator);
+    - 2888: 7.3 to 7.8 deep, gap 8.5 to 10.7;
+    - 3599: 7.9 to 8.9 deep, gap 5.8 to 6.8.
+  - Frames changed on camera, against G8 (px is a 9 cm palm at its depth):
+    - S2.1 follow4 471-480 (21 px)
+    - S2.4 follow4 767-779 (8)
+    - S2.5 follow4 780-787 (46) and follow6 787-793 (27)
+    - S2.2 follow6 572-579 (8)
+    - S3.2a lead2 1319-1325 (21, fingers only)
+    - S4.4 follow3 1676 (8)
+    - S4.6a follow5 1997-2005 (9)
+    - S5.7 follow5 2851-2858 (4)
+    - S5.8 follow5 2859-2888 (16)
+    - S5.8a follow1 2982-2997 (34, a patch)
+    - S6.5 follow0 3586-3599 (12)
+    - S6.6 follow2 3643-3644 (5)
+    - S6.7 follow0 3716-3728 (8)
+    - S6.8 follow5 3803-3812 (14)
+    - S6.8a follow2 3891-3896 (26)
+    - Behind the camera: 901-908, 1616-1624, 1970-1978, 2713-2736, 3433-3455, 3910-3920, 3940-3947, 3983-4001 and 4328-4335.
+- **handfore16.py** (my own; v1 kept), the coordinator's item 4: hands on camera turning over 45 degrees in one frame against the forearm, beside the installed dance.
+  - From the joints: the hand's frame against the forearm's (from the elbow's plane, read where the elbow bends 15 degrees or more). v2 adds "bone", the hand bone's recorded rotation under the forearm.
+  - G9f: 38 on camera, 19 at 10 px or more. G8 had 48. The installed has 0 (joints only).
+  - Of the 19:
+    - 15 are twist swaps: the forearm's recorded roll and the hand's twist step opposite ways by 110-180 degrees in one frame, the hand still in the world.
+    - 4 are the joints-frame measure, with the bone under 45: lead1 L 1333 (S3.2a), follow0 R 3584, 3589 and 3590 (S6.5).
+    - Traced to their source: XG's own at 514-515, 540, 1004, 1066, 1320, 1325 and 3763; E29's own at 1031.
+- **The twist run** (the coordinator, 23:0x and 23:2x: ease the roll about the bone's own length only, the joints don't move, the 360 degrees a second cap, no frame's skin wrung past the worse of its stretch's two ends; 60 minutes):
+  - **twist16.py** (my own; v1-v8 kept as old_twist16_v1.py to _v8.py; the final is v9):
+    - The bone's recorded rotation is turned about its own length, q' = q Ry(d). The bone below is made again so its world rotation is the old one, and what rides it (the hand, the fingers) is untouched.
+    - Both twists (census16.py's 2 atan2(qy, qw), part 24) move by exactly d: the bone's own against its parent by +d, the one below by -d. So BONE=ForeArm moves the elbow and wrist measures, and BONE=Arm moves the shoulder (against the clavicle) and elbow measures.
+    - **A swap** is the listed step, plus the steps beside it (up to 6 each side) where the bone still rolls over 12 degrees and the one below the other way over 5. Rolls are read as the twist of each frame's own step, q_k^-1 q_k+1.
+    - **The ease:** of both ways round and the lengths N = ceil(1.875 |D| / CAP) to 30, the first that leaves no frame of either twist past the worse of its window's two ends (or its own value). Smootherstep.
+    - **The cut-back:** a frame left past its bound has the roll cut back by the excess.
+    - **The cap on the result:** the roll each frame, the record's motion and the ease together, is held to CAP within both bounds. A stretch that can't be held is widened 2 frames each side, up to 3 times.
+  - **The tries:**
+    - spans_G10a-G10g, forearm only, wrist bound only:
+      - v1 eased the listed step alone, so neighbouring fast steps stayed (1039's 37 degrees, 1059-1063's 59-32);
+      - v2-v3 took clusters;
+      - v4-v5 lengthened against the wrist;
+      - v6 cut back 513-514's 1.6 degrees;
+      - v7 capped the result.
+      - **G10g was accepted (coordinator, 23:2x), but its cap was 15 degrees a frame: I had taken 24 frames a second.** The video is 30, so 360 a second is 12 a frame. That's a slip; v8 on is at 12.
+    - **armroll16.py** (my own, read-only): every upper arm and forearm rolling over 45 degrees in one frame on camera. On G10g: 37 on camera, 13 at 10 px or more, 9 of them upper arms.
+      - S2.8 follow3 R upper arm 1047-1048 (106 and 53 degrees, 35 px; her upper arm turns 102 degrees in the world in that frame, the forearm 15).
+      - S2.8 follow6 R 1048-1049 (10 px).
+      - S4.5 follow3 R 1767 (57, 27 px).
+      - S6.4 follow2 R 3510-3511 (57, 49-52 px) and her forearm at 3497 (77).
+      - S6.5 follow0 R upper arm 3550-3551 (65, 12 px) and forearm 3543-3544 (98).
+      - The coordinator added them to the run (23:2x), and set the order: follow3 first, then S6.4, S4.5, then those at 10-12 px.
+    - **G10h (forearm first, then G10i the upper arm) was wrong:** capping the forearm's local roll at 1047, where it only answered the upper arm's flip, turned her forearm 72 degrees in the world. So the upper arm goes first.
+    - **G10j (upper arm) with G10k (forearm, both bounds) or G10k2 (wrist bound only):**
+      - with both bounds, follow6's 1047-1076 keeps a 77-degree roll at 1059 (her forearm turns 86 in the world);
+      - with the wrist bound only, the cap holds, but her elbow twist goes past its ends on 11 frames (170 to 179 degrees).
+  - **The frozen set, spans_G10q** = spans_G9f + 3 upper-arm eases (spans_G10m) + 17 forearm eases at a working cap of 11.5 degrees (spans_G10q). READY 23:35:24.
+    - Upper arm:
+      - follow3 R 1047-1048 over 1044-1052: 105.8 to 11.7 degrees a frame. Her shoulder twist max goes from 106 to 57; the elbow is no worse than its ends. The upper arm's world turn goes from 102 to 15.
+      - follow2 R 3510-3511 over 3501-3521: 57.0 to 11.7.
+      - follow3 R 1767 over 1760-1774: 57.5 to 11.7.
+    - Forearm, every stretch 11.2 degrees a frame or less:
+      - follow3 R 1031, 1040 over 1023-1051: 115.4 to 11.2;
+      - 1066 over 1057-1075: 120.8 to 11.2;
+      - 1320, 1325 over 1311-1340: 122.6 to 11.2;
+      - follow6 R 514-516 over 513-519: 144.9 to 8.8;
+      - 1004-1026 over 996-1041: 117.4 to 11.2;
+      - follow2 R 3497: 76.7 to 11.2;
+      - follow0 R 3543-3544: 97.9 to 11.0;
+      - lead5 L 3589 over 3584-3595: 69.8 to 11.2, its wrist over 90 from 4 frames to 0.
+    - No eased frame of either twist is past the worse of its stretch's ends.
+    - The world rotation of the bone below and everything riding it is unchanged. Keypoints change by at most 0.0005 mm, 0.017 mm on chorus 1.
+    - Unchanged: armscan16 (0 on all changed spans); handdeep (identical on the 7 joined windows); handflip (2856 only); jerks (as G8).
+    - **Not taken, named** (the coordinator: they stay):
+      - follow6 R's forearm 1047-1076 (1059 bone 47 and 1069 bone 118; S2.8 at 10 and 9 px): neither bound choice passes.
+      - follow6 R's upper arm 1048-1049 (52.7 degrees after widening 3 times; S2.8 10 px).
+      - follow0 R's upper arm 3550-3551 (65 to only 31.6; her shoulder twist near 177 boxes it in; S6.5 12 px).
+      - The joints-measure four: lead1 1333 (S3.2a 27 px), follow0 3584/3589/3590 (S6.5 12 px), and lead5 3589's "rel" 62 (its bone 83 to 31).
+    - Frames changed against G9f:
+      - verse1: follow3 1023-1076 (upper arm 1044-1052), follow6 513-519 and 996-1041;
+      - rotation1: follow3 1311-1340;
+      - chorus1: follow3 1760-1774;
+      - chorus2: follow2 3495-3521, follow0 3541-3546, lead5 3584-3595.
+  - **The look** (the coordinator: look at the sleeve and shoulder on eased frames of follow3 before it goes in):
+    - The queue was paused at a shot boundary: S7.4's reuse check launched 23:25:27, SIGSTOP at 23:25:49, my render began when no Blender was running (23:27:25), SIGCONT at 23:32:07.
+    - S2.8 frames 1031, 1040, 1046-1049 and 1066 from spans_G10q went into renders/m5/candidate2_r42/look_g10/S2.8: 7 frames, 280 s wall.
+    - look16.py (my own) makes side-by-side sheets beside first_e's frames (spans_C2j), the same crop brightened: look_g10/sheets/S2.8_follow3R_firstE_vs_G10q.png and S2.8_follow6R_firstE_vs_G10q.png.
+    - **By eye:** her sleeve and shoulder on the upper-arm ease (1046-1049) and the forearm eases (1031, 1040, 1066) look the same as first_e's: no pinch, no twisted fold, no shoulder dent. The dark mark at her neck at 1046 is on both sides (her hair). follow6 is small and blurred.
+    - The coordinator passed the same sheet.
+- **S2.8 from the frozen set** (the first shot of the new queue, launched 23:37:49 by the first queue, 59 frames 1019-1077, 25.4 s a frame, 1627 s wall): sheets/S2.8_pair3-3_1.png (lead3/follow3, brightened, every third frame).
+  - By eye: the spin and the raised hold, her turn to face him at 1043, palm on palm at chest height on the let-go (1046-1055), then the part; no arm through an arm, no grab; her face at 1040 is blurred by the spin.
+  - The coordinator looked at 25 brightened crops (1019-1076): arms clear, no sleeve jump at 1031-1032 or 1046-1048. Accepted.
+- **elbow16's 0.0 mm joins** (the coordinator's question):
+  - elbow16.py lines 189-193 pick each join j0 and j1 by the couple's keypoint distance between E29 and the working copy. They then copy E29's record in over j0..j1 and only after that measure the join. So the reported join_mm compares E29 with itself: 0.0 every time. The coordinator's guess was right.
+  - **e29join16.py** (my own, read-only; v1 kept: it fell over at a join on the span's edge) looked at all 65 e29_joins in spans_G7d's elbow16.json files (130 join frames).
+    - What the joins really chose between, base (XG) against E29:
+      - keypoints: median 6 mm, 90th percentile 86, max 123. 57 of 130 are 0, where E29 is still XG.
+      - the largest local arm, hand or finger bone difference: median 2 degrees, 90th percentile 80, max 163. Over 30 at 34 join frames.
+    - The keypoint-only choice is why bones swap at the switches.
+  - At the 130 switches in G7d, 5 steps turn an arm bone over 45 degrees in the world and over twice the steps beside:
+    - 787 (follow4 R hand 130, S2.5);
+    - 480 (follow4 R hand 58, S2.1);
+    - 900 (follow4 R forearm 46);
+    - 3947 (follow1 R forearm 47);
+    - 3990 (follow1 R hand 80, S6.9).
+  - In the scans:
+    - handflip on G7d (handflip_G7d.log) has 480, 787 and 3990;
+    - handfore16 and armroll16 on G7d have 480 (forearm 57, S2.1 22 px) and 787 (forearm 84, S2.5 45 px) at a switch;
+    - 900 and 3947 are behind the camera.
+    - No other switch shows.
+  - In spans_G10q all five switch steps turn 4 degrees or less (G9's eases).
+- **The census of the frozen set** (census16.py, all 8 spans, k_r42s6_C2_census4; hers / his / the instructor's), beside spans_G8's (part 36):
+
+  | Measure | spans_G8 | spans_G10q |
+  |---|---|---|
+  | Frames past the injury line | 6294 / 5018 / 2 | 6261 / 5018 / 2 |
+  | ...where XG is clear | 388 / 87 / 0 | 388 / 87 / 0 |
+  | ...where E29 is clear | 1158 / 91 / 0 | 1139 / 91 / 0 |
+  | Wrist wrung over 90 | 0 / 39 / 0 | 0 / 35 / 0 |
+  | Wrist over 60 | 14 / 95 / 0 | 9 / 93 / 0 |
+  | Elbow twist over 90 | 6957 / 472 / 0 | 6913 / 472 / 0 |
+  | Elbow twist over 150 | 1683 / 5 / 0 | 1667 / 5 / 0 |
+  | ...over 90 where XG is under | 128 / 1 / 0 | 127 / 1 / 0 |
+  | ...over 150 where XG is under | 36 / 0 / 0 | 36 / 0 / 0 |
+  | Forearm turn over 45 in a frame | 86 / 4 / 0 | 61 / 3 / 0 |
+  | Shoulder axial jump over 30 | 95 / 288 / 0 | 94 / 288 / 0 |
+  | ...where XG has none | 72 / 2 / 0 | 72 / 2 / 0 |
+  | Kinks where XG has none | 201 / 8 / 0 | 195 / 8 / 0 |
+  | ...and E29 has none | 98 / 8 / 0 | 90 / 8 / 0 |
+
+  - XG has 10246 / 5018 / 2 past the line, 76 / 133 / 0 wrung and 94 / 4 / 0 forearm turns over 45 (part 36).
+  - census4: 979 s, 20.314 Wh, beside S2.8's render.
+- **The queue on the frozen set:**
+  - The coordinator's release order: S2.8, S2.7, S3.2a, S2.1, S6.5 from G10q; S4.5's 1760-1774 and S6.4's 3495-3521 as patches; then the rest in cut order. Then (23:4x): every shot not started from spans_G10q.
+  - The first queue had read its spool into memory. So:
+    1. It was paused at 23:37:52, with S2.8 from G10q launched at 23:37:49.
+    2. Its loop was ended at 23:38:34 (SIGKILL on the paused loop only); S2.8's Blender carries on.
+    3. The second queue (k_r42s6_C2_rq2, spool_G10q.txt, 46 lines, md5 b244131a) started at 23:38:51. Every line is from spans_G10q, and each waits for S2.8's shot.json.
+  - The 41 hold logs were moved to old_held4_shot_*.log, nothing deleted. The first spool's lines 72-119 (appended at 23:35, the copy before it old_spool_G7d_2336.txt) never ran.
+  - spans_G7d had no READY. A marker was written at 23:35:36 saying it came after the fact; the set is unchanged.
+  - **spoolcheck_G10q.py** (a copy of the coordinator's spoolcheck.py, pointed at spool_G10q.txt from its first line, with a count): "SPOOLCHECK lines 46 not from spans_G10q 0".
+  - **diffrend16.py** (my own, read-only): frames of shots already rendered where a dancer in the picture differs from G10q, by joints (over 1 mm) or bones (over 0.1 degree):
+    - S3.2 (from G8) 0; S4.2 (G7d) 0;
+    - S5.8a (G7d) 15 frames, 2983-2997, follow1 (joints 92.8 mm, bones 29.6), covered by the patch 2982-2997;
+    - S6.4 (G7d) 23 frames, 3495-3519, follow2 (bones only, 59.9 at her forearm), covered by the patch 3495-3521;
+    - S4.5 (G7d) 12 frames, 1760-1774, follow3 (bones only, 68.9 at her upper arm), covered by the patch 1760-1774;
+    - the five reused shots (S2.6, S7.4, S4.7d, S6.9a, S7.2a): 0.
+- **Power,** GPU only (kepler has no UPS), "Power, whole run":
+  - G9: handflip about 2 s; g9plan 9 s, 0.204 Wh; g9plan2 9 s, 0.171 Wh; g9build 14 s, 0.333 Wh; g9chk stopped, no closing line; sheetS32 7 s, 0.031 Wh; g9b 240 s, 5.908 Wh; handfore 9 s, 0.227 Wh; g9cd 56 s, 1.039 Wh; g9e 37 s, 0.886 Wh; g9f 227 s, 3.276 Wh; sheets2 9 s, 0.181 Wh.
+  - Twist: tw1 8 s, 0.184 Wh; tw2 8 s, 0.168 Wh; tw3 8 s, 0.158 Wh; twchk about 2 s; tw4 9 s, 0.207 Wh; tw5 11 s, 0.213 Wh; twchk2 27 s, 0.57 Wh; tw6 33 s, 0.674 Wh; tw7 34 s, 0.746 Wh; armroll 8 s, 0.183 Wh; tw8 19 s, 0.378 Wh; tw9 20 s, 0.427 Wh; tw10 42 s, 0.879 Wh; tw11 35 s, 0.329 Wh.
+  - The look: look10 383 s, 5.284 Wh (the wait for S7.4 included).
+  - Checks: diffrend 10 s, 0.07 Wh; e29join 8 s, 0.161 Wh (fell over); e29join2 12 s, 0.266 Wh; e29x 8 s, 0.176 Wh; census4 979 s, 20.314 Wh.
+  - The first queue, k_r42s6_C2_rq, 21:30:54 to 23:38:34 (S4.2, S3.2, S5.8a, S6.4, S4.5, the five reuse checks, S2.8's start): 7666 s, 147.375 Wh, mean 69.3 W, peak 129.32 W.
+- **Slips:**
+  - The 24 frames a second in G10a-G10g's cap (15 degrees a frame), and in my 23:1x note.
+  - The forearm-first order (G10h-G10i).
+  - The first queue stamps S7.4's SAVED at 23:32:07, the moment it resumed, not when its render ended (23:27:25).
+  - My hold markers once had different first words: 11 shots held earlier say "held on purpose". Released by name.
+  - spans_G7d's READY was missing until 23:35:36.
+  - A k.sh wait under timeout 100 s ended with exit 143.
+  - **elbow16's join report** (mine, since part 30): join_mm was measured after E29 had been copied in, so it compared E29 with itself and read 0.0 on every join. The real distances are above. The coordinator: G10q turns every one of the five switch steps 4 degrees or less, so nothing more is done.
+
+#### Lead agent's review
+- **How I checked:** my own scripts in `scratch/m5_review/r42_s8/`, run on kepler against the installed animatic, the base and the first candidate, and my own look at the rendered frames, brightened. My running notes are `review218_notes.md` there.
+- **What the human was sent:**
+  - S4.2 and S2.7, before and after, at about 17:25. **S2.7 was wrong and I had passed it** (human interventions 104, decisions 234). I had looked at crops of the palms.
+  - S2.7 with S2.8, one clip with the sound, at 20:38.
+  - S3.2 with the sound, at 22:57, saying it plays the installed spin and not D29 (decisions 235). No answer yet to that.
+  - The 20:38 clip has a fault I found later: her sleeve's folds jump from 1031 to 1032 in S2.8. Told at 22:58; gone in the frozen set.
+- **My figures for the frozen set, spans_G10q** (`chkFinal.sh`, `chkG10q.txt`), all 8 spans:
+
+  | Measure | Installed | First candidate | spans_G10q |
+  |---|---|---|---|
+  | Couple-frames with one arm over 1 cm into the other's | 316 | 500 | 118 |
+  | Deepest | 5.6 cm | 7.0 cm (S2.8, on camera) | 3.0 cm (1482, behind) |
+  | One-frame hand flips over 45 degrees | 0 | 16 | 1 (2856, 5 px) |
+  | Wrist jumps over 10 cm in a frame | 0 | 6 | 0 |
+
+  - From spans_G9f, no joint moves by more than 0.02 mm: the last run changed only the arms' rolls.
+- **By item:**
+  - **A, accepted.** Only lead2 and follow3 change. Against the gated windows sc and st74 the worst point is 0.12 cm off (16 cm median before). Beat 84's own gated window had been solved with the bug too.
+  - **B:** the elbow does more than the turn did inside its runs, and it costs 6230 of 16,117 hold frames over 1 cm off the gated windows. The overlap rule outranks the injury line, so some couples behind have a few more frames past it.
+  - **C:** my range for the lead's opening (0-40 degrees) let through a steeple. Tightened to about 15 degrees.
+  - **S2.7, 978-986:** the hands came apart on the way into the high five in the version I sent. Closed since, 0.8-2.0 mm.
+  - **S3.2:**
+    - The first splice passed every number and I rejected it by eye: her hand drooped, splayed, made a steeple, tipped into a claw and crossed his within about 20 frames. Part 37's "why" gives a number (1 cm off the windows); the reason was the look.
+    - G8 has the installed hand shapes in the installed order (62 frames of the first version and 48 of the final one looked at).
+    - Her arm past the injury line there (1213-1253, and in runs through the spin to 1299) is the installed's own.
+  - **E:** the two re-aimed cameras hold the hands in frame. S4.2, S5.8a and S6.4 looked at, 12 frames each: accepted.
+- **What my checks missed, and what found it:**
+  - Arms through arms: the human.
+  - One-frame elbow jerks: my own jerks.py, only after human interventions 104. Production log 216's fault list and my review of it have none of them, nor the six wrist jumps or the 16 hand flips.
+  - Hand flips and rolling forearms and upper arms: the rig. My scripts read joints, which don't show a bone turning about its own length.
+- **A correction to what I told the human** (about 21:35, "none are left on the couple in focus"): **837 is left.** In S2.5 lead3's right elbow still moves 8.6 cm in one frame. jerks.py stopped listing it because the step after it rose from 3.9 to 5.9 cm. It goes on the fault list.
+- **The fault list so far, for the whole video:**
+  - S2.5: lead3's elbow at 837 (8.6 cm in a frame); follow6's hand 15.8 mm off his at 793; the arms 2.3 cm into each other at 844, as in the installed.
+  - S3.2: the installed spin in place of D29; her arm past the line as in the installed; the hands over 5 mm apart at the let-go, 1291 and 1293-1296, as in the installed.
+  - S4.5: beat 84's tuck still has the turn; 1.5-2.5 cm into her own torso on 1751-1756.
+  - Behind the camera or small: 2519 follow5 (17.9 cm elbow step) and 3584 follow0 (15.6, S6.5, 12 px); follow6 1048-1049, 1059 and 1069 (S2.8, 9-10 px) and follow0 3550-3551 (S6.5, 12 px) rolling; follow1 2856 (S5.7, 5 px); S6.9 1.3 cm and S7.3 1.5 cm of arm overlap, no worse than the installed.
+- **S2.8 from the frozen set:** 25 brightened crops looked at, arms clear, no sleeve jump. Accepted. S2.6 and S7.4 fail my own 10-of-255 rule and are reused by eye: the difference is grain.
+- **Slips:** the rig's are in its parts. Also two class-shot renders at once on kepler, 18:27-18:39 (the limit is one; nothing failed), and a search of the rig's over its own transcript that ran at 100 % on this machine for 46 minutes while Ignore All was rendering; I stopped it by PID at 21:29.
+- **Power, all of step 16's runs on kepler up to 00:05** (their 1 s samples together, each second counted once): 29,447 s with a run going; GPU 496.1 Wh, mean 60.7 W, peak 129.32 W, peak 4027 MiB. No UPS on kepler. The two longest, as logged: `k_r42s6_C2_rq` "Power, whole run: 7666 s; GPU 147.375 Wh, mean 69.3 W, peak 129.32 W, peak 4027.0 MiB; no UPS readings"; `k_r42s6_C2_rfirst` "4099 s; GPU 80.226 Wh, mean 70.5 W, peak 105.48 W, peak 4027.0 MiB; no UPS readings".
+- **Next:** the class shots finish on kepler from spans_G10q. I look at each, then the whole video goes to the human with the fault list. The manifest takes the new renders then. Nothing is installed before the human has seen it.

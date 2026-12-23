@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_armsrc1",
+  "run": {
+    "window": [
+      "2026-12-22T21:33:18-05:00",
+      "2026-12-22T21:33:26-05:00"
+    ],
+    "seconds": 8.2,
+    "gpu": {
+      "energy_wh": 0.158,
+      "samples": 9,
+      "peak_power_w": 85.89,
+      "mean_power_w": 71.2,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 2,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T21:33:21-05:00",
+        "2026-12-22T21:33:23-05:00"
+      ],
+      "seconds": 2.0,
+      "gpu": {
+        "energy_wh": 0.017,
+        "samples": 2,
+        "peak_power_w": 59.72,
+        "mean_power_w": 59.7,
+        "peak_mem_mib": 3902.0,
+        "peak_util_pct": 0.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 1,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_armsrc1.sh"
+    }
+  ]
+}

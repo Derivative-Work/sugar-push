@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_stiff",
+  "run": {
+    "window": [
+      "2026-12-22T16:57:04-05:00",
+      "2026-12-22T16:57:29-05:00"
+    ],
+    "seconds": 24.7,
+    "gpu": {
+      "energy_wh": 0.52,
+      "samples": 25,
+      "peak_power_w": 95.58,
+      "mean_power_w": 76.3,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 7,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T16:57:07-05:00",
+        "2026-12-22T16:57:27-05:00"
+      ],
+      "seconds": 20.0,
+      "gpu": {
+        "energy_wh": 0.382,
+        "samples": 19,
+        "peak_power_w": 95.58,
+        "mean_power_w": 73.8,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 4,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_stiff.sh"
+    }
+  ]
+}

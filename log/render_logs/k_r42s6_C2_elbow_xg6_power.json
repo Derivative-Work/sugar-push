@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_elbow_xg6",
+  "run": {
+    "window": [
+      "2026-12-22T15:42:27-05:00",
+      "2026-12-22T15:56:40-05:00"
+    ],
+    "seconds": 853.1,
+    "gpu": {
+      "energy_wh": 5.6,
+      "samples": 852,
+      "peak_power_w": 45.39,
+      "mean_power_w": 23.6,
+      "peak_mem_mib": 268.0,
+      "peak_util_pct": 7.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 252,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T15:42:30-05:00",
+        "2026-12-22T15:56:38-05:00"
+      ],
+      "seconds": 848.0,
+      "gpu": {
+        "energy_wh": 5.575,
+        "samples": 846,
+        "peak_power_w": 45.39,
+        "mean_power_w": 23.7,
+        "peak_mem_mib": 268.0,
+        "peak_util_pct": 7.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 252,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_elbow_xg6.sh"
+    }
+  ]
+}

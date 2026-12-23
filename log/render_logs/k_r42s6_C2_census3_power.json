@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_census3",
+  "run": {
+    "window": [
+      "2026-12-22T21:43:11-05:00",
+      "2026-12-22T22:00:11-05:00"
+    ],
+    "seconds": 1020.3,
+    "gpu": {
+      "energy_wh": 19.821,
+      "samples": 1006,
+      "peak_power_w": 105.05,
+      "mean_power_w": 70.1,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 303,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T21:43:14-05:00",
+        "2026-12-22T22:00:09-05:00"
+      ],
+      "seconds": 1015.0,
+      "gpu": {
+        "energy_wh": 19.681,
+        "samples": 1000,
+        "peak_power_w": 105.05,
+        "mean_power_w": 70.0,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 301,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_census3.sh"
+    }
+  ]
+}

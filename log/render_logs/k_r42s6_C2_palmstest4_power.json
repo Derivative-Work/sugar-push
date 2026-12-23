@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_palmstest4",
+  "run": {
+    "window": [
+      "2026-12-22T15:41:09-05:00",
+      "2026-12-22T15:43:25-05:00"
+    ],
+    "seconds": 135.4,
+    "gpu": {
+      "energy_wh": 0.92,
+      "samples": 136,
+      "peak_power_w": 45.62,
+      "mean_power_w": 24.5,
+      "peak_mem_mib": 265.0,
+      "peak_util_pct": 7.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 34,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T15:41:12-05:00",
+        "2026-12-22T15:43:22-05:00"
+      ],
+      "seconds": 130.0,
+      "gpu": {
+        "energy_wh": 0.865,
+        "samples": 129,
+        "peak_power_w": 45.61,
+        "mean_power_w": 24.3,
+        "peak_mem_mib": 265.0,
+        "peak_util_pct": 7.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 34,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_palmstest4.sh"
+    }
+  ]
+}

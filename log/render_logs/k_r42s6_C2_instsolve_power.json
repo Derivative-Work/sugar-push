@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_instsolve",
+  "run": {
+    "window": [
+      "2026-12-22T20:00:04-05:00",
+      "2026-12-22T20:12:57-05:00"
+    ],
+    "seconds": 773.8,
+    "gpu": {
+      "energy_wh": 13.962,
+      "samples": 769,
+      "peak_power_w": 97.8,
+      "mean_power_w": 64.9,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 219,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T20:00:07-05:00",
+        "2026-12-22T20:12:55-05:00"
+      ],
+      "seconds": 768.0,
+      "gpu": {
+        "energy_wh": 13.859,
+        "samples": 763,
+        "peak_power_w": 97.8,
+        "mean_power_w": 65.0,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 219,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_instsolve.sh"
+    }
+  ]
+}

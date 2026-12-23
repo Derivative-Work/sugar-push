@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_handfore",
+  "run": {
+    "window": [
+      "2026-12-22T22:42:32-05:00",
+      "2026-12-22T22:42:41-05:00"
+    ],
+    "seconds": 9.0,
+    "gpu": {
+      "energy_wh": 0.227,
+      "samples": 10,
+      "peak_power_w": 125.94,
+      "mean_power_w": 87.7,
+      "peak_mem_mib": 4017.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 1,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T22:42:35-05:00",
+        "2026-12-22T22:42:38-05:00"
+      ],
+      "seconds": 3.0,
+      "gpu": {
+        "energy_wh": 0.043,
+        "samples": 3,
+        "peak_power_w": 124.7,
+        "mean_power_w": 82.7,
+        "peak_mem_mib": 4017.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 1,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_handfore.sh"
+    }
+  ]
+}

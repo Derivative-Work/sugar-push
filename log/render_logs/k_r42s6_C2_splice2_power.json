@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_splice2",
+  "run": {
+    "window": [
+      "2026-12-22T20:16:42-05:00",
+      "2026-12-22T20:16:51-05:00"
+    ],
+    "seconds": 9.0,
+    "gpu": {
+      "energy_wh": 0.2,
+      "samples": 10,
+      "peak_power_w": 93.97,
+      "mean_power_w": 80.4,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 7,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T20:16:45-05:00",
+        "2026-12-22T20:16:49-05:00"
+      ],
+      "seconds": 4.0,
+      "gpu": {
+        "energy_wh": 0.065,
+        "samples": 4,
+        "peak_power_w": 86.25,
+        "mean_power_w": 77.7,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 3,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_splice2.sh"
+    }
+  ]
+}

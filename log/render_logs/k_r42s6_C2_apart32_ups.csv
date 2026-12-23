@@ -1,0 +1,15 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-22T21:37:05.046-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:09.125-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:14.130-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T21:37:15.141-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:16.165-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:17.189-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:18.213-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:19.237-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:20.262-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:21.285-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:22.309-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:24.361-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:25.383-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:37:26.405-05:00,,,,,,,,,,OSError: [Errno 113] No route to host

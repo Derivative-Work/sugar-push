@@ -1,0 +1,3 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-22T21:41:41.403-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T21:41:46.408-05:00,,,,,,,,,,TimeoutError: timed out

@@ -1,0 +1,328 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-22T20:28:30.412-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:28:35.417-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:28:40.422-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:28:45.427-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:28:50.432-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:28:52.491-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:28:57.496-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:02.497-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:06.634-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:29:08.679-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:29:13.684-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:14.760-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:29:18.855-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:29:23.861-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:28.866-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:33.871-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:38.876-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:43.882-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:48.887-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:53.892-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:29:58.897-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:01.990-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:03.017-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:04.039-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:05.068-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:10.073-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:13.190-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:18.195-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:21.256-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:26.261-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:31.267-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:34.376-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:39.376-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:44.384-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:46.466-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:51.471-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:30:53.513-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:30:58.518-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:03.523-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:08.528-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:13.530-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:16.619-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:31:21.624-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:22.698-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:31:27.700-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:30.822-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:31:35.827-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:40.833-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:44.970-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:31:45.991-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:31:49.065-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:31:54.070-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:31:59.075-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:04.080-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:09.085-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:14.090-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:19.095-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:24.100-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:29.105-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:34.110-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:35.142-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:32:36.166-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:32:41.171-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:46.176-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:32:50.311-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:32:55.317-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:00.322-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:05.327-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:10.332-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:13.415-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:33:17.522-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:33:21.621-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:33:24.742-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:33:29.748-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:34.753-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:34.765-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:33:39.770-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:43.887-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:33:48.892-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:53.897-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:58.902-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:33:59.948-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:34:04.953-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:09.958-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:13.062-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:34:18.067-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:19.080-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:34:22.150-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:34:23.188-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:34:28.193-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:33.198-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:38.203-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:42.322-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:34:47.327-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:52.332-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:34:57.338-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:02.343-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:07.349-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:12.354-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:17.359-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:22.364-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:22.376-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:27.381-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:32.386-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:33.446-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:34.471-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:35.497-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:36.517-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:38.567-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:39.605-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:40.677-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:43.751-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:44.787-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:49.793-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:35:51.877-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:35:56.882-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:01.888-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:02.964-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:36:04.039-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:36:09.044-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:14.049-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:19.051-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:19.071-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:36:20.105-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:36:25.110-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:30.115-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:35.120-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:40.125-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:45.130-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:50.135-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:36:53.256-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:36:58.261-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:03.266-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:08.271-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:09.329-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:11.367-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:12.393-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:17.398-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:22.404-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:27.409-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:32.414-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:34.469-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:35.505-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:36.519-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:41.524-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:45.672-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:37:50.677-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:37:55.682-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:00.687-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:05.692-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:10.697-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:15.701-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:20.702-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:25.707-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:30.709-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:32.784-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:38:33.800-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:38:38.805-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:43.810-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:48.815-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:53.820-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:38:58.825-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:01.895-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:06.900-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:11.905-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:11.916-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:15.018-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:17.064-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:22.066-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:27.072-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:32.077-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:37.082-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:42.083-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:42.103-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:44.200-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:45.221-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:48.308-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:39:53.313-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:58.318-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:39:59.381-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:00.455-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:05.460-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:08.694-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:10.797-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:15.801-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:15.812-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:16.837-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:21.842-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:22.865-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:27.871-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:32.876-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:32.899-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:37.905-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:40.968-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:45.064-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:40:50.069-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:55.074-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:40:55.097-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:41:00.103-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:05.105-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:10.110-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:15.115-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:20.116-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:21.159-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:41:26.165-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:31.171-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:36.176-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:41.178-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:41.199-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:41:46.199-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:49.317-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:41:54.319-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:59.325-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:41:59.337-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:04.342-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:05.386-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:10.386-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:15.387-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:17.479-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:18.504-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:19.548-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:24.553-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:25.620-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:30.625-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:35.630-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:35.655-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:40.660-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:40.671-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:45.676-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:50.677-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:42:52.757-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:53.844-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:42:58.849-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:03.854-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:03.866-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:08.871-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:09.894-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:10.931-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:12.006-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:14.056-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:15.075-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:20.077-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:25.078-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:30.083-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:35.088-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:40.093-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:41.132-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:43:46.137-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:51.142-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:43:56.148-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:01.153-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:06.158-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:06.169-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:44:11.172-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:16.177-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:16.187-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:44:17.225-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:44:22.230-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:27.233-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:30.345-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:44:35.350-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:40.355-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:45.361-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:44:49.492-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:44:50.567-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:44:55.573-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:00.578-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:05.583-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:05.595-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:09.702-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:14.707-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:18.809-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:22.994-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:25.062-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:30.067-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:32.101-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:37.105-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:38.118-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:42.213-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:45:47.218-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:52.223-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:45:57.229-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:02.234-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:06.342-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:11.347-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:13.386-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:16.453-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:21.458-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:22.474-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:27.479-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:32.484-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:36.616-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:37.637-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:42.642-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:45.701-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:49.795-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:46:54.800-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:46:56.841-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:00.934-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:01.957-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:06.963-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:10.030-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:15.035-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:20.040-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:25.046-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:30.051-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:34.150-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:39.155-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:41.190-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:46.195-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:47:46.205-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:50.338-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:47:55.343-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:00.349-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:05.354-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:05.370-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:48:10.375-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:14.469-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:48:19.474-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:24.480-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:29.485-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:34.490-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:39.495-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:44.501-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:48:48.648-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:48:49.671-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:48:54.677-05:00,,,,,,,,,,TimeoutError: timed out

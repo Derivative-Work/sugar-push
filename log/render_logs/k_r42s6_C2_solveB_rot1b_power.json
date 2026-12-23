@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_solveB_rot1b",
+  "run": {
+    "window": [
+      "2026-12-22T16:43:39-05:00",
+      "2026-12-22T17:11:30-05:00"
+    ],
+    "seconds": 1671.7,
+    "gpu": {
+      "energy_wh": 31.844,
+      "samples": 1651,
+      "peak_power_w": 105.48,
+      "mean_power_w": 68.6,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 501,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T16:43:42-05:00",
+        "2026-12-22T17:11:28-05:00"
+      ],
+      "seconds": 1666.0,
+      "gpu": {
+        "energy_wh": 31.744,
+        "samples": 1645,
+        "peak_power_w": 105.48,
+        "mean_power_w": 68.7,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 500,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_solveB_rot1b.sh"
+    }
+  ]
+}

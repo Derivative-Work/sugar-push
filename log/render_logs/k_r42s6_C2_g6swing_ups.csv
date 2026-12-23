@@ -1,0 +1,29 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-22T20:52:39.554-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:52:45.550-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:52:50.555-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:52:51.594-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:52:54.660-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:52:56.710-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:53:01.715-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:06.720-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:06.730-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:53:11.736-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:13.802-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:53:18.808-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:23.813-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:23.836-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:53:28.841-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:33.846-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:38.851-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:42.982-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:53:47.987-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:52.992-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:53:57.997-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:54:03.003-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:54:08.008-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:54:13.009-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:54:13.020-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:54:18.025-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T20:54:19.088-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T20:54:24.093-05:00,,,,,,,,,,TimeoutError: timed out

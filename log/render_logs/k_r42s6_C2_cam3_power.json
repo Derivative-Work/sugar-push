@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_cam3",
+  "run": {
+    "window": [
+      "2026-12-22T21:12:06-05:00",
+      "2026-12-22T21:12:21-05:00"
+    ],
+    "seconds": 14.7,
+    "gpu": {
+      "energy_wh": 0.32,
+      "samples": 15,
+      "peak_power_w": 100.19,
+      "mean_power_w": 78.3,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 7,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T21:12:09-05:00",
+        "2026-12-22T21:12:19-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.181,
+        "samples": 9,
+        "peak_power_w": 91.06,
+        "mean_power_w": 80.8,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 4,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_cam3.sh"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_pass8",
+  "run": {
+    "window": [
+      "2026-12-22T19:19:12-05:00",
+      "2026-12-22T19:24:31-05:00"
+    ],
+    "seconds": 318.9,
+    "gpu": {
+      "energy_wh": 2.09,
+      "samples": 319,
+      "peak_power_w": 44.94,
+      "mean_power_w": 23.6,
+      "peak_mem_mib": 266.0,
+      "peak_util_pct": 7.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 89,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T19:19:15-05:00",
+        "2026-12-22T19:24:29-05:00"
+      ],
+      "seconds": 314.0,
+      "gpu": {
+        "energy_wh": 2.04,
+        "samples": 313,
+        "peak_power_w": 44.94,
+        "mean_power_w": 23.5,
+        "peak_mem_mib": 266.0,
+        "peak_util_pct": 7.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 87,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_pass8.sh"
+    }
+  ]
+}

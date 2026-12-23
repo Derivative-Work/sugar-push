@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_rel14",
+  "run": {
+    "window": [
+      "2026-12-22T17:34:46-05:00",
+      "2026-12-22T17:34:55-05:00"
+    ],
+    "seconds": 9.0,
+    "gpu": {
+      "energy_wh": 0.185,
+      "samples": 10,
+      "peak_power_w": 97.61,
+      "mean_power_w": 73.5,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 2,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T17:34:49-05:00",
+        "2026-12-22T17:34:52-05:00"
+      ],
+      "seconds": 3.0,
+      "gpu": {
+        "energy_wh": 0.037,
+        "samples": 3,
+        "peak_power_w": 77.5,
+        "mean_power_w": 66.9,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 54.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 0,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_rel14.sh"
+    }
+  ]
+}

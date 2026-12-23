@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_diffrend",
+  "run": {
+    "window": [
+      "2026-12-22T23:39:39-05:00",
+      "2026-12-22T23:39:49-05:00"
+    ],
+    "seconds": 10.0,
+    "gpu": {
+      "energy_wh": 0.07,
+      "samples": 11,
+      "peak_power_w": 45.52,
+      "mean_power_w": 25.5,
+      "peak_mem_mib": 1865.0,
+      "peak_util_pct": 1.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 3,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T23:39:42-05:00",
+        "2026-12-22T23:39:47-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.02,
+        "samples": 5,
+        "peak_power_w": 37.95,
+        "mean_power_w": 19.7,
+        "peak_mem_mib": 1375.0,
+        "peak_util_pct": 1.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 2,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_diffrend.sh"
+    }
+  ]
+}

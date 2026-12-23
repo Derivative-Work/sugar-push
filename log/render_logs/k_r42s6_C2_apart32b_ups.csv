@@ -1,0 +1,5 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-22T21:39:32.669-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T21:39:35.750-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-22T21:39:40.755-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-22T21:39:45.761-05:00,,,,,,,,,,TimeoutError: timed out
