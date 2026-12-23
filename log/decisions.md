@@ -5021,3 +5021,22 @@ Decisions 232, 233; human interventions 48, 87, 102, 104.
 - **S3.2 and the class** get an elbow swing with the hands kept. What can't be cleared is named.
 - **No clip goes to the human** without this scan and a look at both arms, not only the hands.
 - **The song-wide passes wait** until S2.7, S2.8 and S3.2 have been redone and looked at.
+
+## 235. 2026-12-22 — S3.2: the hold at beat 60 can't be cleared of the arm overlap, so the second candidate plays the installed passage there, bodies included; D29 is kept to go back in (agent, from human interventions 104; for M5)
+
+Decisions 215, 232, 234; human interventions 80, 87, 104.
+
+**Why:**
+- In D29, the hold parked at beat 60, his left forearm goes through her right arm on 1278-1283, up to 6.6 cm. That is D29's own; no later change made it.
+- The rig made four searches (path, envelope, wrists opened 15 degrees, both). The best leaves whole frames under 1 cm, but the arms change sides inside one frame: 6.6-7.3 cm deep between frames, with her elbow moving 13-27 cm in that frame. The rig stopped at the agent's two-hour limit.
+
+**Found** (`scratch/m5_review/r42_s8/chkS32.py`, `chkS32b.py`):
+- The installed version has no overlap over 0.3 cm on 1236-1311.
+- Its arms don't fit the new bodies: 6.6 cm of overlap at 1277. D29 turns her earlier, with her shoulders up to about 36 cm away.
+- The two versions' bodies match to about 1 cm at 1248 and 3 cm at 1299.
+
+**Rulings:**
+- **The second candidate plays the installed passage** for lead2 and follow3, both dancers whole, about 1249-1299, eased at both ends with the joined hands moving as one piece.
+- **This departs from human interventions 87,** where the human chose to keep D29 at beat 60 with its faults named. It applies to this candidate only and nothing is installed. The human is told with the clip, and D29 goes back in if they want it.
+- **What it may cost:** D29 had no arm past the injury line on 1235-1320. The installed passage's count is reported beside it.
+- **Decisions 234's wait is narrowed:** the song-wide pose edits may start once S3.2's poses pass. No class shot is rendered from them until S2.7, S2.8 and S3.2 have been looked at.
