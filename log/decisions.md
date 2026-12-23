@@ -5040,3 +5040,25 @@ Decisions 215, 232, 234; human interventions 80, 87, 104.
 - **This departs from human interventions 87,** where the human chose to keep D29 at beat 60 with its faults named. It applies to this candidate only and nothing is installed. The human is told with the clip, and D29 goes back in if they want it.
 - **What it may cost:** D29 had no arm past the injury line on 1235-1320. The installed passage's count is reported beside it.
 - **Decisions 234's wait is narrowed:** the song-wide pose edits may start once S3.2's poses pass. No class shot is rendered from them until S2.7, S2.8 and S3.2 have been looked at.
+
+## 236. 2026-12-23 — The jitter in the hands at 2:10: every let-go and catch becomes one finger movement; S6.8a first, then the same fault wherever the camera is on the couple (agent, from human interventions 105; for M5)
+
+Decisions 232-235; human interventions 54-56, 103, 105.
+
+**Why:** the human sees jitter in the hands around 2:10 (S6.8a, 3842-3938). Measured on the frozen poses (`handjit.py`, `fingerjit.py`, `curlcols.py` in `scratch/m5_review/r42_s8/`):
+- The fingers don't hold still or make one movement at a let-go; they go out and back:
+  - her left: bent 97 degrees, opens to 48 on 3886-3893, curls again to 70 by 3906, opens again;
+  - his right: ring finger 66, curls to 88 on 3903-3907, back to 72 by 3914;
+  - her right: 103, opens to 57 on 3910-3916, curls again to 88 by 3922;
+  - his left: middle and ring finger curl from 73 to 128 on 3920-3926.
+- His right wrist bobs by 1-3 cm on 3903-3918, and her left hand's turn jerks by 14.6 degrees at 3914-3915 (the installed has that jerk too).
+- The installed fingers keep one shape through all of it. The first candidate has the same flutter, so it is round 42's release and catch, not step 16's.
+- **Song-wide,** the main couple has about 48 such runs of 15 px or more, in about 20 shots, that the installed doesn't have. The largest are in the dark close-up S5.8a.
+- **Why it got through:** the checks read wrists, elbows, whole-hand flips and the fingertips of the four hands G11b changed. None compared the fingers' own movement with the installed. The rig's list named "hold transitions left" and I didn't look at them as movement.
+
+**Rulings:**
+- **One movement per let-go or catch:** each finger goes from the hold's shape to the next shape once, eased, without coming back. The hold itself (human interventions 54-56) doesn't change, and neither do arms or bodies, apart from the wrist bob.
+- **S6.8a first,** then a before/after clip to the human. The other shots follow as patches of the changed frames only, the couple on camera first.
+- **On `kepler`** (human interventions 103), under the same limits. `badframes.py` on every patch.
+- **Nothing is installed.** The human hasn't answered the two questions of production log 219.
+

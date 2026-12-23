@@ -1483,3 +1483,9 @@ Append-only. Every human action: when, what, and why.
 - **Found by the agent:** they are, and it missed it, having looked at the palms and not the forearms. His left forearm runs through her right one from about frame 1003, on into S2.8 to about 1048. The first candidate has it too; the palm change made it worse; the installed version doesn't have it.
 - **Read as:** fix it in both shots, look for it in every other shot, and check arms against arms before any clip is sent.
 - **Done by the agent:** S2.8's render held, the song-wide passes held, the whole song scanned (decisions 234).
+
+## 105. 2026-12-23 — The second candidate is much better, potentially good enough before the generated look layer in most shots; look into the jitter in the hands around 2:10
+
+- **Shown before:** the second candidate of the whole video (`renders/m5/candidate2_r42/m5_candidate2_whole_small.mp4`, sent at about 18:00) with the list of what's still wrong, and two questions: S3.2's spin or their hold back, and whether to put this version's dance shots into the current video.
+- **What** (verbatim): "It's much better - potentially good enough before the generated look layer in most of them, but look into the jitter in the hands around 2:10"
+- **Read as:** find what jitters in S6.8a (2:08-2:11), fix it, and look for the same fault in the other shots. The two questions aren't answered: "potentially good enough" isn't a yes to installing, so nothing is installed.
