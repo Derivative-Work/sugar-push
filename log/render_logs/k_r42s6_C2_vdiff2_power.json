@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_vdiff2",
+  "run": {
+    "window": [
+      "2026-12-23T17:58:53-05:00",
+      "2026-12-23T17:59:19-05:00"
+    ],
+    "seconds": 26.1,
+    "gpu": {
+      "energy_wh": 0.249,
+      "samples": 27,
+      "peak_power_w": 44.94,
+      "mean_power_w": 33.7,
+      "peak_mem_mib": 272.0,
+      "peak_util_pct": 1.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 6,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T17:58:56-05:00",
+        "2026-12-23T17:59:17-05:00"
+      ],
+      "seconds": 21.0,
+      "gpu": {
+        "energy_wh": 0.219,
+        "samples": 21,
+        "peak_power_w": 44.94,
+        "mean_power_w": 38.7,
+        "peak_mem_mib": 272.0,
+        "peak_util_pct": 1.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 5,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_vdiff2.sh"
+    }
+  ]
+}

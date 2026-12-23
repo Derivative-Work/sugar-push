@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_fing2",
+  "run": {
+    "window": [
+      "2026-12-23T05:37:34-05:00",
+      "2026-12-23T05:37:55-05:00"
+    ],
+    "seconds": 20.2,
+    "gpu": {
+      "energy_wh": 0.385,
+      "samples": 21,
+      "peak_power_w": 97.64,
+      "mean_power_w": 68.9,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 4,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T05:37:37-05:00",
+        "2026-12-23T05:37:52-05:00"
+      ],
+      "seconds": 15.0,
+      "gpu": {
+        "energy_wh": 0.262,
+        "samples": 15,
+        "peak_power_w": 97.64,
+        "mean_power_w": 68.2,
+        "peak_mem_mib": 4024.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 3,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_fing2.sh"
+    }
+  ]
+}

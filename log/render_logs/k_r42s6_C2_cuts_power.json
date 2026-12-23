@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_cuts",
+  "run": {
+    "window": [
+      "2026-12-23T17:51:07-05:00",
+      "2026-12-23T17:51:26-05:00"
+    ],
+    "seconds": 19.0,
+    "gpu": {
+      "energy_wh": 0.162,
+      "samples": 20,
+      "peak_power_w": 45.12,
+      "mean_power_w": 30.5,
+      "peak_mem_mib": 276.0,
+      "peak_util_pct": 0.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 6,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T17:51:10-05:00",
+        "2026-12-23T17:51:23-05:00"
+      ],
+      "seconds": 13.0,
+      "gpu": {
+        "energy_wh": 0.107,
+        "samples": 13,
+        "peak_power_w": 45.12,
+        "mean_power_w": 32.0,
+        "peak_mem_mib": 276.0,
+        "peak_util_pct": 0.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 6,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_cuts.sh"
+    }
+  ]
+}

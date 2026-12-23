@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_p2088",
+  "run": {
+    "window": [
+      "2026-12-23T17:18:32-05:00",
+      "2026-12-23T17:22:20-05:00"
+    ],
+    "seconds": 227.9,
+    "gpu": {
+      "energy_wh": 2.202,
+      "samples": 228,
+      "peak_power_w": 96.01,
+      "mean_power_w": 34.8,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 67,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T17:18:35-05:00",
+        "2026-12-23T17:22:17-05:00"
+      ],
+      "seconds": 222.0,
+      "gpu": {
+        "energy_wh": 2.122,
+        "samples": 221,
+        "peak_power_w": 96.01,
+        "mean_power_w": 34.6,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 66,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_p2088.sh"
+    }
+  ]
+}

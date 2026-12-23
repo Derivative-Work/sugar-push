@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_sheetq20",
+  "run": {
+    "window": [
+      "2026-12-23T11:53:09-05:00",
+      "2026-12-23T11:53:17-05:00"
+    ],
+    "seconds": 8.0,
+    "gpu": {
+      "energy_wh": 0.17,
+      "samples": 9,
+      "peak_power_w": 95.14,
+      "mean_power_w": 75.9,
+      "peak_mem_mib": 4017.0,
+      "peak_util_pct": 87.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 3,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T11:53:12-05:00",
+        "2026-12-23T11:53:14-05:00"
+      ],
+      "seconds": 2.0,
+      "gpu": {
+        "energy_wh": 0.02,
+        "samples": 2,
+        "peak_power_w": 83.29,
+        "mean_power_w": 72.6,
+        "peak_mem_mib": 3988.0,
+        "peak_util_pct": 76.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 0,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_sheetq20.sh"
+    }
+  ]
+}

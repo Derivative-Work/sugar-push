@@ -1,0 +1,52 @@
+{
+  "name": "k_helper_test2",
+  "run": {
+    "window": [
+      "2026-12-22T14:42:49-05:00",
+      "2026-12-22T14:42:56-05:00"
+    ],
+    "seconds": 7.0,
+    "gpu": {
+      "energy_wh": 0.029,
+      "samples": 8,
+      "peak_power_w": 15.08,
+      "mean_power_w": 15.1,
+      "peak_mem_mib": 266.0,
+      "peak_util_pct": 0.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 1,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T14:42:52-05:00",
+        "2026-12-22T14:42:54-05:00"
+      ],
+      "seconds": 2.0,
+      "gpu": {
+        "energy_wh": 0.004,
+        "samples": 2,
+        "peak_power_w": 15.08,
+        "mean_power_w": 15.1,
+        "peak_mem_mib": 266.0,
+        "peak_util_pct": 0.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 0,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_helper_test2.sh"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s6_C2_handcmp2",
+  "run": {
+    "window": [
+      "2026-12-23T05:33:42-05:00",
+      "2026-12-23T05:34:12-05:00"
+    ],
+    "seconds": 30.1,
+    "gpu": {
+      "energy_wh": 0.549,
+      "samples": 31,
+      "peak_power_w": 101.29,
+      "mean_power_w": 66.3,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 6,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T05:33:45-05:00",
+        "2026-12-23T05:34:10-05:00"
+      ],
+      "seconds": 25.0,
+      "gpu": {
+        "energy_wh": 0.417,
+        "samples": 25,
+        "peak_power_w": 101.29,
+        "mean_power_w": 62.5,
+        "peak_mem_mib": 4005.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 5,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s6_C2_handcmp2.sh"
+    }
+  ]
+}

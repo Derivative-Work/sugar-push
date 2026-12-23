@@ -47408,3 +47408,293 @@ Reads only, in numpy, single processes (the longest about 17 minutes); no Blende
 - **Slips:** the rig's are in its parts. Also two class-shot renders at once on kepler, 18:27-18:39 (the limit is one; nothing failed), and a search of the rig's over its own transcript that ran at 100 % on this machine for 46 minutes while Ignore All was rendering; I stopped it by PID at 21:29.
 - **Power, all of step 16's runs on kepler up to 00:05** (their 1 s samples together, each second counted once): 29,447 s with a run going; GPU 496.1 Wh, mean 60.7 W, peak 129.32 W, peak 4027 MiB. No UPS on kepler. The two longest, as logged: `k_r42s6_C2_rq` "Power, whole run: 7666 s; GPU 147.375 Wh, mean 69.3 W, peak 129.32 W, peak 4027.0 MiB; no UPS readings"; `k_r42s6_C2_rfirst` "4099 s; GPU 80.226 Wh, mean 70.5 W, peak 105.48 W, peak 4027.0 MiB; no UPS readings".
 - **Next:** the class shots finish on kepler from spans_G10q. I look at each, then the whole video goes to the human with the fault list. The manifest takes the new renders then. Nothing is installed before the human has seen it.
+
+## 219. 2026-12-23 — M3/M5: the second candidate of the whole animatic, rendered on kepler and sent to the human: every class shot from the frozen poses, four hands' fingers fixed (spans_G11b), S4.7a rendered in pieces because it crashes kepler's 4 GB card, three frames that saved whole but were rendered wrong found and redone, the edit checked frame by frame; what's better, what's still wrong; nothing installed (built by a subagent, reviewed by the agent; decisions 232-235)
+
+### Round 42, stage 6, parts 39-41: the second candidate's render, edit and fault list
+
+2026-12-22 23:38 to 2026-12-23 18:10, on kepler (human interventions 103, decisions 233), in `scratch/m3_dance/r42/s16`, output in `renders/m5/candidate2_r42`, after production log 218 (commit 8e6d57c) and decisions 235. Nothing installed, committed, deleted or sent by the rig.
+
+#### 39. Stage 6 step 16: G11 and G11b, the free hands (S2.5's clawed hand, the song-wide list, the per-finger rule)
+- **Why** (the coordinator, 05:3x, after group 2's sheets). The first fault list's item 7, S2.5's follow3 left hand on his back (fingers spread and lifted at 824-833, "reads as a clawed hand"), was still there in G10q. The coordinator's ruling was to fix it rather than list it (item 1), to find the hands like it across the song (item 2), and to stay inside the hour.
+- **fingers16.py** (my own; v1-v3 kept as old_fingers16_v1.py to _v3.py). It works on the saved poses (rec15.pkl) and changes only finger and thumb bones.
+  - The target is the installed round's finger shape, relative to the hand. The installed record has keypoints only, so its hand frame (wrist, middle knuckle, the knuckle line) is turned onto this hand's frame and the installed finger points carried with it. Each finger bone then takes the least turn about its head onto those directions (inst16.py's fit_fingers), children carried. The new local rotations are slerped in by the frame's weight.
+  - The arm, the wrist and every other bone are kept: other bones changed by under 4e-6 (1-|dot|), and no other keypoint moved.
+  - **The depth rule.** No finger's skin (each vertex rigid on its heaviest bone) may go deeper into any body than before or 0.5 mm, with 0.2 mm to spare. The bodies are the other dancer's torso, shoulders and arms, and her own hips, spine, legs and other arm. The rule is per finger, each finger with its own weight.
+    - v1 bounded the depth by the installed shape on this hand instead. That let S2.5's fingers go 27.5 mm into his back, because this hand sits nearer him than the installed one did. Kept as old_fingers16_v1.py.
+  - v3 added the installed wrist as an option (a job ending ":w"), for S2.7's check: there the fingers already matched the installed and the wrist differed, from handfix16's relaxw.
+  - v4 (the coordinator, 05:5x, after the fingertip flicks in v1-v3). The rule is tried in tenths. Each finger's allowed weight is eroded over 8 frames either side, then smoothed by a triangle of the same half-width, so it is smooth in time and never above what the rule allows. The job's ease is 14 frames (smootherstep), and 20 on verse 1 and chorus 2.
+- **The song-wide list:** handcmp16.py (my own, read-only; v2), keypoints of both sets.
+  - Three measures: the spread (index against little finger, in the palm's plane), the curl (knuckle-to-tip angle, the four fingers' mean) and the wrist (hand against forearm).
+  - A hand-frame is flagged when it is wider than the installed's by over 10 degrees, curls less by over 15, or is bent back further by over 20; the palm is at least 20 px; and the hand is at least 6 cm from any other hand. Runs of 5 frames or more are listed: 31 runs (out/handcmp16_G10q_v2.txt).
+  - **Free or resting hands with straighter fingers:**
+    - S2.5 follow3 L 823-878 (72 px) and follow5 L 831-835;
+    - S3.2 follow4 L 1256-1296;
+    - S4.7 follow3 L 2016-2073 and S4.7b 2197-2234;
+    - S5.8a follow2 L 2930-2935 and follow1 R 2981-2986;
+    - S6.2 follow5 L 3198-3219 and S6.2a follow0 L 3220-3273;
+    - S6.8a follow2 L 3842-3879;
+    - S6.8a/S6.9 follow3 L 3920-4000 (72 px);
+    - S7.2/S7.3 follow3 L 4084-4161.
+  - **Left alone as hand-to-hand** (two hands 6-7 cm apart, opening or closing a hold): S4.2 lead3 L / follow4 R 1539-1554; S3.2a follow1 R / lead0 L 1301-1312; S2.5 lead5 / follow5 783-789 and lead5 R 830-840; S4.5 follow3 R / lead2 L 1814-1821; S7.3 lead1 R / follow3 L 4217-4224.
+  - **Leads' right wrists 35-70 degrees off the installed, fingers equal:** S6.8a lead1 R 3907-3936, S7.2 lead1 R 4084-4097, S3.2 lead3 R 1240-1279, S6.2 lead3 R 3182-3210. Named, not changed.
+  - S2.7 was not flagged. Its fingers equal the installed's (spread 41.4-42.2 against 41.4, curl 57.7-63.7 against 57.7). Its wrist differs by up to 16 degrees (relaxw), under the 20-degree line, but by eye G10q's fingers read longer and more open at 998-1010 (patch_G11/sheets/S2.7_follow3L_installed_vs_G10q.png).
+- **spans_G11** (READY 05:42:41, verse 1 remade at 05:46:12): G10q plus fingers16 v2 on every hand of the list, and S2.7 follow3 L 990-1011:w (the installed wrist and fingers, eased 983-1018).
+  - The verse 1 remake was built in spans_G11v and moved in. The first verse 1 is kept as scratch/m5_candidate/old_spans_G11_5.1_14.3_v1.
+  - **S2.5** (job 806-878, eased 799-885): 806-835 at or near the installed shape (curl 42-57 degrees where G10q's was 13-21, installed 57.7; spread 37-41 where it was 25-31, installed 41.4). From 836 the hand is on his shoulder, and index and middle fall back to G10q's shape by 839-842, since bending them would push them into his shoulder.
+  - **Only partly taken.** These fingers already sit 9-28 mm inside a body in G10q (her left hand on his shoulder in the closed hold), so the depth rule held them:
+
+    | Shot | Weight | Curl before → after |
+    |---|---|---|
+    | S4.7, S4.7b | 0.14-0.28 | 1-2 → 9-12 |
+    | S6.9 3920-4000 | 0.31-0.45 | 10 → 23 |
+    | S7.2/S7.3 | 0.34-0.46 | 7 → 23 |
+    | S6.2a | 0.21-0.57 | -2 → 21 |
+    | S6.8a follow2 | 0.38-0.95 | 5 → 36 |
+
+  - One finger-frame broke the rule: 3270, follow0's middle finger, 20.7 to 24.3 mm (S6.2a, palm 30 px).
+  - G11 added fingertip flicks (the 7-frame ease, and a finger's weight switching between frames). It was superseded by G11b and never rendered.
+- **spans_G11b** (READY 05:53:45; PASS_coordinator 05:55:03): G10q plus fingers16 v4 on four hands, the other spans linked to G10q's:
+  - follow3 L 806-878 (S2.5; eased 786-898, so the ease-out ends inside S2.6, which shows no dancers);
+  - follow4 L 1256-1296 (S3.2/S3.2a);
+  - follow5 L 3198-3219 (S6.2/S6.2a);
+  - follow2 L 3842-3879 (S6.8a).
+  - **Dropped by the coordinator:** S4.7/S4.7a/S4.7b, S2.5's follow5, both S5.8a jobs and S2.7 (so S2.7 keeps G10q's relaxw). Named to stay as they are: S6.2a follow0, S6.9 follow3, S7.2/S7.3 follow3.
+  - **fingstep.py spans_G11b spans_G10q** (the coordinator's script; logs/fingstep_G11b2.log): no body or arm joint moved.
+
+    | Hand | Frames | Fingertip step, cm: new (G10q) | Jerk, cm: new (G10q) |
+    |---|---|---|---|
+    | verse1 follow3 L | 814-894 | 0.54 (0.86) | 0.78 (0.20) |
+    | rotation1 follow4 L | 1252-1309 | 0.74 (0.82) | 0.52 (0.32) |
+    | rotation2 follow5 L | 3194-3232 | 0.72 (0.80) | 0.65 (0.32) |
+    | chorus2 follow2 L | 3824-3883 | 0.76 (0.78) | 0.77 (0.22) |
+
+  - On S2.5 the largest finger turn in a frame is 2.8 degrees (G10q 4.9), and the largest tip step against the hand 0.54 cm (0.86).
+  - **S2.5's hand** (the installed: curl 57.7, spread 41.4):
+
+    | Frame | Curl (G10q) | Spread (G10q) | Index/middle weights |
+    |---|---|---|---|
+    | 820 | 57.7 (24.9) | 41.4 (32.9) | 1, 1 |
+    | 824 | 56.0 (13.3) | | |
+    | 828 | 50.4 (15.7) | 40.6 (28.3) | 0.89, 0.60 |
+    | 832 | 42.5 (18.7) | 37.9 (26.0) | 0.61, 0.22 |
+    | 836 | 37.8 (21.7) | | 0.25, 0.03 |
+
+    From 837 the hand is on his shoulder: index and middle at G10q's shape, ring about 0.4-0.6, thumb and little finger in full.
+  - **What G11b changes on screen** (diffrend16.py against G10q, the dancer in the picture; logs/diffrend16_G11b.log): S2.5 813-878, S3.2 1251-1296, S3.2a 1297-1309 (already rendered, so patched), and S6.2 3193-3219, S6.2a 3220-3232, S6.8a 3842-3884 (not yet rendered, so rendered from G11b whole). Nothing else.
+  - **A slip, caught before anything ran:** my 05:54 gating rewrote the gate path as spans_G11bb (a double replace), a gate that could never open. Fixed.
+- **The rendered result** (rq3, part 40): S2.5's patch, 813-878, 06:16-06:30. Crops looks/S2.5_follow3L_hand_3way_1.png to _4.png (rows installed, G10q, G11b, her left hand only, brightened):
+  - 814-829: G11b's hand matches the installed, fingers together and curled, a soft hand on his back. G10q's five fingers fan out straight at 817-829.
+  - 830-834: close to the installed, whose fingers also part a little as the hand reaches his shoulder; G11b's index and middle a touch more open than the installed's, far less than G10q's.
+  - 835-845: all three match, the hand flat on his shoulder and collar, then behind her hair. Nothing jumps from frame to frame.
+  - 871-878 (looks/S2.5_follow3L_hand_3way_end_1.png): her hand behind his shoulder, G11b's fingers closer together and curved, between G10q's spread and the installed's curled, lower and flatter hand. 878 is the shot's last frame.
+  - The coordinator accepted the patch. At 836-840 her hand hangs a little lower at the wrist than the installed's, which the coordinator judged not worth changing.
+  - S3.2's patch changes pixels only at 1257-1260 (up to 329 px) and 1267-1268 (16 px): at 1258-1259 follow4's left fingers are a little rounder than G10q's, and the installed hand sits further over his. S3.2a's patch changes no pixel (her hand is behind his head).
+- **Power**, GPU only, from the 1 s samples (all inside rq2's window, so already counted in rq2's figure; part 41):
+  - handcmp 28 s, 0.601 Wh; handcmp2 30 s, 0.549 Wh;
+  - fing1 15 s, 0.308 Wh; fing2 20 s, 0.385 Wh; fing3 11 s, 0.211 Wh;
+  - g11 138 s, 2.747 Wh; g11v 30 s, 0.627 Wh; diffg11 13 s, 0.192 Wh;
+  - g11b 59 s, 1.209 Wh; g11b2 40 s, 0.804 Wh; diffg11b 28 s, 0.586 Wh;
+  - look25 7 s, 0.168 Wh; look27 6 s, 0.134 Wh; lk32w 7 s, 0.119 Wh.
+
+#### 40. Stage 6 step 16: the queues on the frozen set and the class shots, group by group
+- **The queues** (rq16.sh on kepler, one class-shot render at a time; times are kepler's clock, the same as here; from spans_G10q unless named).
+  - The first queue, k_r42s6_C2_rq (part 38), ended at 23:38:34 with S2.8 from G10q running.
+  - **k_r42s6_C2_rq2** (spool_G10q.txt), 23:38:51-06:16. It saved S2.7 00:39, S3.2a 01:17, S2.1 02:03, S6.5 02:22, the S4.5 patch 1760-1774 (patch_G10) 02:30, the S6.4 patch 3495-3519 (patch_G10) 02:33, S1.4 03:21, S2.2 04:05, S2.3 04:32, S2.4 05:03, S2.5 05:23 and S3.1 06:14.
+    - rq16.sh keeps the spool lines it has read in memory and reads only lines added after its last one. My spool edits from 05:4x on (the G11b patches first) never reached it, and rqpend16.py, which I used to show the order, read the file, not the queue. At 06:14 it launched S3.2b from G10q instead of S2.5's patch.
+    - I stopped it at 06:15, S3.2b about a minute in with no frame saved, which is outside the stop rule. The partial is set aside as S3.2b_stopped_rq2 (logs/shot_S3.2b_stopped_rq2.log).
+  - **k_r42s6_C2_rq3** (spool_G11b.txt, 37 lines), 06:16-10:07. It saved the G11b patches S2.5 813-878 06:30, S3.2 1251-1296 06:50 and S3.2a 1297-1309 06:58 (patch_G11b), then S3.2b 07:35, S4.1 07:50, S4.3 08:10, S4.4 08:33, S4.6 08:53, S4.6a 09:41 and S4.7 09:55.
+    - S4.7a crashed at 10:01 (part 41). The queue had already launched S4.7b, and stopping it at 10:07 cut that off at 24 frames: S4.7b_stopped_rq3.
+  - **k_r42s6_C2_rq4** (spool_G11b_r4a.txt, 27 lines), 10:08-15:51. It retried S4.7a first, which crashed again (part 41), then saved S4.7b 10:43, S4.7c 11:21, S5.1 11:48, S5.2 11:55, S5.3 12:01, S5.4 12:07, S5.5 12:15, S5.6 12:28, S5.7 12:51, S5.8 12:58, the S5.8a patch 2982-2997 (patch_G10) 13:01, S6.1 13:35, S6.2 13:43 (G11b), S6.2a 13:50 (G11b), S6.2b 14:10, S6.3 14:19, S6.6 14:32, S6.7 14:49, S6.8 15:07, S6.8a 15:16 (G11b), S6.9 15:23, S7.1 15:29, S7.2 15:34, S7.3 15:40, S7.5 15:47 and S7.6 15:51. It ended "RQ16_DONE bad=1" (S4.7a).
+  - Rates on kepler: 2-34 s a frame (S7.2 about 2.2, S1.4 about 34); the card peaked at about 4027 of 4096 MiB on every shot.
+  - Every shot and patch was copied back here, and fc.sh compared the frame counts on both machines: all match, each equal to its shot.json "rendered" (S4.1: 38 rendered and 42 copied for the tape's pause).
+- **The checks per shot.** A brightened sheet of the couple the camera is on (sheetq16.py v2, the pair from oncam16's table; a whole sheet where no holding couple is on camera), in renders/m5/candidate2_r42/sheets/. Crops of the coordinator's ranges, every frame or every second, in .../looks/: look3_16.py where the installed camera matches, crop2_16.py (fixed boxes) where it doesn't (S4.7, S6.8a, S6.9). Where a close shot differs from the first candidate, the joints' movement in cm (jmove16.py) and the changed pixels (diffpix16.py).
+- **Group 1** (S2.8, and the first queue's S4.2, S3.2, S5.8a, S6.4, S4.5 in part 38):
+  - S2.8 (1019-1077, G10q, 25.4 s a frame; lead3/follow3): the spin and raised hold 1019-1040, her turn to face him 1043, palm meeting palm at chest height on the let-go 1046-1055, then the part. No arm through an arm and no grab; her face at 1040 is motion blur from the spin.
+- **Group 1b** (S2.7, S3.2a, S2.1, S6.5 and two patches):
+  - S2.7 (939-1018; lead3/follow3): two-hand hold, one hand, the upright lead on 983-999 with palms facing, then up into the raised hold. No arm through an arm, no grab.
+  - S3.2a (1297-1376; lead2/follow3): the couple is partly behind the foreground couple (follow4 in purple, a lead in stripes); follow4's raised arm on 1333-1341 is her underarm turn; 1361-1373 mostly the lead's back. At 1303-1309 the candidate shows a blue sleeve where the installed has a yellow arm (a pose difference, the same in G10q and G11b).
+  - S2.1 (401-520): oncam16 names couple 5, mostly foreground bodies in its crop, so a whole sheet and couple 3's (the big foreground couple) were made too. The underarm spin 406-466, hands apart briefly 471-486 as the turn ends, the two-hand hold at waist 491-516. Nothing through anything.
+  - S6.5 (3520-3600): a low shot of feet; the couples' arms are barely in the picture (lead5/follow0 is legs only).
+  - The S4.5 patch (1762-1772; follow3's raised right arm and sleeve) looks the same as G7d's frames; the S6.4 patch (follow2) is almost all out of the picture, and the edge that shows is identical.
+- **Group 2** (S1.4, S2.2-S2.5):
+  - S1.4 (322-400; couple 6, yellow and green stripes): two hands low throughout; the raised hand at the top of 322-346 belongs to a background dancer.
+  - S2.2 (521-619) and S2.3 (620-699; lead3/follow3): two-hand hold at waist, cupped; the camera moving round in S2.3.
+  - S2.4 (700-779, the overhead; lead2/follow2): the two-hand ring closes in; no arm crosses another.
+  - S2.5 (780-878): every frame of the coordinator's ranges. Couple 6 at 785-800 is behind and out of focus, and the 15.8 mm gap at 793 can't be seen; follow4's forearm switch at 787 makes no visible pop. Couple 3 at 834-848: the elbow at 837 doesn't read (her hand on his shoulder, then she turns away), and the 2.3 cm overlap at 842-849 is behind her hair and sleeve. Her clawed hand at 824-833 led to G11 and G11b (part 39).
+- **Group 3** (the G11b patches, S3.1, S3.2b, S4.1, S4.3, S4.4; accepted 10:1x with S4.6, S4.6a and S4.7):
+  - S3.1 (1078-1162): the wide crowd; the class pair is small and nothing reads.
+  - S3.2b (1377-1435; lead2/follow3 behind the foreground crowd): they join at 1398-1410, his right hand to her left, then a two-hand hold 1413-1434.
+  - S4.1 (1436-1515): a two-hand hold throughout; at the held frame both pairs of hands meet in front of them.
+  - S4.3 (1596-1675): the floor shot, legs and shoes only. Steps land on the floor, shadows follow, no foot through the boards.
+  - S4.4 (1676-1755, top-down; lead2/follow3): two-hand hold 1676-1700, the left dancer's free arm up 1704-1736, close hold 1740-1752.
+  - S4.6 (1836-1915; lead2/follow3, his back to camera): low hand hold at waist 1836-1880, two-hand hold 1884-1912. The coordinator: better than the installed (his elbow no longer into her chest at 1848-1872).
+  - S4.6a (1916-2015, from the balcony; lead1/follow2): hands joined low in front.
+  - S4.7 (2016-2075; lead2/follow3 in a close hold, bottom centre; the sheet tool's pair, lead3/follow4, is at the upper right edge). The installed used an older camera (sha 1591069c), so fixed-box crops: the poses follow the installed closely; her left hand on his upper arm 2034-2044 in both; on his shoulder 2046-2058, the installed's fingers curled over it, the candidate's more upright and spread, resting, nothing sunk. The camera's 60 mm is decisions 142-143's.
+- **Group 4** (S4.7b, S4.7c and S5.1, accepted 12:1x; S5.2-S5.6):
+  - S4.7b (2197-2316; lead2/follow3): close hold 2197-2222 (her hand at the back of his head), she turns out 2227-2242, then a low one-hand hold 2247-2312 with her free hand held out, fingers straight and stiff.
+  - S4.7c (2317-2396): the wide hall; the pair is about 7 px tall.
+  - S5.1 (2397-2477; lead2/follow3, side on). I sent it as a possible fault: at 2397-2453 his hands are open, palms up, fingers bent up, and her fingers lie across his fingertips, where the installed's hands cup hers. The coordinator's ruling: round 42's open hold (human interventions 54-55), as in the first candidate, and G11b's contact is better (her middle and ring fingers 1.15 cm from his, first candidate 1.92). Accepted. From here on, held hands are compared with the first candidate as well, and reported only if they differ from both, her fingers leave his middle and ring, or a change is sudden.
+  - S5.2-S5.6 (2478-2797, the exit door, the coat rack and the phone; no holding couple, whole sheets): the walks read; the coat comes down with her hand (S5.3, S5.4); the phone stays in her hand (S5.5); the see-through figure passes behind and comes up beside her (S5.6). Nothing crossing.
+- **Group 5** (S5.7-S6.6 and the S5.8a patch):
+  - S5.7 (2798-2858): lead0/follow1 every frame 2850-2858, a steady one-hand hold, no flip visible. Lead1's let-go 2853-2858: the second candidate matches the first; both have his right hand down with her hands at hip height where the installed's is up at his chest (the open hold).
+  - S5.8 (2859-2918; lead2/follow3): hands joined 2859-2874, two-hand open hold 2877-2916 (his hands palm up, her fingers on his). The coordinator measured 2867-2879 (part 41's fault list).
+  - The S5.8a patch is pixel-identical to the main S5.8a render (diffpix16: 0 px over 12/255 on all 16 frames).
+  - S6.1 (2999-3139; lead1/follow3): they walk side by side, she turns to face him at 3089, one hand joined 3095-3137.
+  - S6.2 (3140-3219, G11b; close on the striped-shirt man and follow3): his left hand takes her right up into an underarm turn 3148-3216. The change from the first candidate is step 16's elbow before the turn: follow3's right elbow up to 13.6 cm at 3212, over 1 cm at 3154-3167 and 3194-3219, her wrist within 1.0 cm; its largest step 8.8 cm a frame (first 9.1). From this camera her sleeve passes in front of her nose at 3158-3166; in space the arm stays at least 17.7 cm from it.
+  - S6.2a (3220-3279, G11b): follow0's left elbow up to 9.6 cm at 3222; her hand rests at his shoulder with the fingers spread, where the installed has a pale fist at her chest (the open hold).
+  - S6.2b (3280-3359; lead1/follow3): they come together, one hand, then two with his hands under hers.
+  - S6.3 (3360-3439; lead1/follow3): two-hand hold throughout, his hands under hers with thumbs up.
+  - S6.6 (3601-3680, from the ceiling; lead3/follow5): one-hand hold, her turn under his raised hand 3645-3669.
+- **Group 6** (S6.7-S7.3; accepted 15:5x):
+  - S6.7 (3681-3761; lead5/follow0, tiny in a low wide shot): her turn under his raised hand 3733-3761.
+  - S6.8 (3762-3841; lead1/follow3): two-hand hold at waist throughout. lead0's right elbow up to 7.3 cm at 3835-3841 against the first candidate; lead0 is 0.65 m from the camera and off screen, so his let-go at 3799-3804 can't be cropped. A gain the coordinator named: his elbow hangs down where the installed's arm is winged out.
+  - S6.8a (3842-3938, G11b; lead1/follow3): both arms 0.0 cm from the first candidate. The hands gap 3890-3924 is the open hold. His right hand leaves hers at 3919 and drops to his waist by 3921 (4.0 cm a frame, the first candidate the same).
+  - S6.9 (3939-4002; lead1/follow3, high and close): follow3's left elbow up to 13.7 cm at 3975, her wrist 0; her open hand on his upper arm 3945-3957, climbing to his shoulder 3960-3969, round his neck 3972-3999. Every frame 3974-3989: it moves steadily.
+  - S7.1 (4003-4083; lead1/follow3 small at the bottom, the "Sponsored" banner coming down): 0.0 cm; the hands about 10 px across.
+  - S7.2 (4084-4143; lead1/follow3): follow3's left elbow up to 13.0 cm at 4137. Her hand as in S6.9. A gain the coordinator named: the let-go at 4084-4092, his right hand goes low past her waist where the installed's sits in front of her chest.
+  - S7.3 (4144-4224; lead1/follow3 at the left edge): follow3's left elbow up to 2.4 cm at 4150. Her hand at her face 4144-4150 and the hands gap are on the fault list (part 41).
+- **S7.5 and S7.6** (sent with S4.7a before the edit): both dancers' arms 0.0 cm from the first candidate (S7.5 at most 403 px changed, S7.6 111). In S7.5 his right hand and her left lie side by side at his hip, small and in shadow; S7.6 is her face in profile, no hands in the picture.
+- **Accepted by the coordinator:** every rendered shot and every patch, group by group as above; S5.2-S5.6, S7.5 and S7.6 with the whole video, which passed the coordinator's check.
+- **Power**, GPU only, from the 1 s samples: in part 41.
+
+#### 41. Stage 6 step 16: S4.7a's crashes, the three bad frames, the pieces, the edit (m5_candidate2_whole.mp4), the fault list and power
+- **The crashes.** S4.7a (2076-2196, 121 frames, the wide shot of chorus 1's tail) is the only shot that failed on kepler's GTX 970 (4 GB).
+  - rq3, 10:01: rc 139 after saving 2076-2080, while rendering 2081. The trace is inside the NVIDIA driver (libnvidia-eglcore; renders/m5/candidate2_r42/logs/blender_crash_S4.7a_rq3.txt). The 1 s samples show the card's memory climbing to 4005 MiB just before. System memory was fine (17 GB available). The partial is S4.7a_stopped_rq3.
+  - rq4, 10:18:57: the same trace, at 2089. Its 13 frames, 2076-2088, are kept in crash_rq4/S4.7a (trace crash_rq4/logs/blender_crash_S4.7a_rq4.txt). The queue went on, as the crash rule says.
+- **The pieces** (piece16.sh, my own: 20-frame FRAMES= pieces, each in a fresh Blender with rq16's settings, its own folder pieces_S4.7a/p<k>; a crashed piece restarts at its first missing frame; it stops if one frame crashes twice). k_r42s6_C2_pieces, 15:51-17:18:
+  - p1 2089-2094 (crashed at 2095); p2 2095-2099 (crashed at 2100); p3 2100-2119; p4 2120-2139; p5 2140-2151 (crashed at 2152); p6 2152-2168 (crashed at 2169); p7 2169-2174 (crashed at 2175); p8 2175-2194; p9 2195-2196.
+  - No frame crashed twice. A finished piece writes shot_<a>-<b>.json; a crashed one writes none.
+- **The three bad frames.** Each opened whole at 960x540, so a clean open proves nothing:
+  - crash_rq4's 2088, the last frame that render saved before its crash: only the lights, the rest of the scene dark (mean 34.0 against 46.9; 12.96 off the first candidate, its neighbours 0.04). I had first reported all 13 crash_rq4 frames as usable; joins16.py v2's comparison with the first candidate found it.
+  - p5's 2149: the same lights-only picture (12.82 off), in the middle of a piece; p5's last frame before its crash, 2151, is fine.
+  - p6's 2165: black (47.0 off), also in the middle of a piece.
+  - The coordinator's badframes.py flags exactly 2149 and 2165 among the 108 pieces' frames.
+  - 2149 and 2165 were moved (mv) to pieces_S4.7a/bad_frames/p5_2149.png and p6_2165.png, so that piece16 wouldn't count them as done. Crash_rq4's 2088 stays where it is; the edit doesn't use it.
+  - All three were rendered again, each alone in a fresh Blender: p10 (2088, 17:18-17:22), p11 (2149) and p12 (2165) (17:23-17:31). None crashed.
+- **The checks on all 121 frames:**
+  - joins16.py (my own, read-only: one source a frame, each PNG opened whole, each frame against a reference, the steps across each join against the steps inside): 121 of 121 open whole; against the first candidate's S4.7a median 0.03, max 0.04; steps inside the sources median 0.39, max 0.49; the 14 joins 0.34-0.48.
+  - badframes.py on a folder of links to the 121 chosen frames: 0 flagged (brightness 46.9-47.1, off the first candidate at most 0.03, worst step 0.30); and 0 on p10, p11 and p12 alone.
+  - Provenance: every piece's log, like crash_rq4's, has CAND_REPLAY from spans_G10q/25.1_31.1, camera 7d1993d2 from cameras_C2, rig_pin candidate_r42_E29.
+  - The shot.json for the edit is p4's shot_2120-2139.json. It agrees with the first candidate's S4.7a on frames [2076, 2196], window chorus1_tail, camera 7d1993d2, the 121-entry time_map and every key, and it carries the record's 2136 checks (camera, the dark-skinned dancer); a single-frame piece's json carries neither. The coordinator agreed.
+  - Looks: looks/S4.7a_2076-2092_every_3way_2.png (every frame; the installed row is empty because its frames aren't on kepler) and looks/S4.7a_joins_every10_whole_2.png (every 10th frame and both sides of each join, first against second). By eye the two candidates are the same picture.
+- **The edit** (ed16.sh v2 and edit16_prep.py v2 on kepler; the arguments in scratch/m3_dance/r42/s16/ed16_args.sh, which both runs read):
+  - A check layout first, OUT=edit_check: "shots 54 laid out 54 reused 5 patched frames 302 missing 0". badframes.py on its 54 frames folders (4205 frames) flagged 4, all in the reused S4.7d (the first candidate's own frames, 0.00 off it): its picture holds, then steps 3.64 at 2030, 2033, 2038 and 2041. The first candidate's frames of most shots aren't on kepler, so for those the run checked brightness and steps only; the coordinator's own pass here had compared them.
+  - ed16.sh, 17:38-17:44: slice1 2397 f, 79.900 s; slice2 2070 f, 69.000 s; slice3 1315 f, 43.833 s; slice4 2186 f, 72.867 s; each "overlays in; not rendered: none". The layout's links and sources.json are identical to edit_check's.
+  - **renders/m5/candidate2_r42/m5_candidate2_whole.mp4:** h264 960x540, 30 fps, 7968 frames, video 265.600 s; AAC audio 255.240 s (the draft wav); container 265.621 s; 42,005,242 bytes (40.06 MiB); sha256 7ffe0ee9fe2bc744. The installed whole video: 7968 frames, video 265.6 s, audio 255.24 s, 42 MB.
+  - **The copy under 30 MiB** (ed16_small.sh): m5_candidate2_whole_small.mp4, two-pass x264 at 787 kbit/s, 30,162,712 bytes (28.77 MiB), 7968 frames, video 265.6 s, audio 255.253 s, sha256 01c52f291f0c2ada. The coordinator checked the whole video and sent the small copy to the human.
+  - **sources.json.** Reused (the first candidate's frames): S2.6 879-938, S4.7d 2026-2045, S6.9a 3953-3972, S7.2a 4114-4133, S7.4 4225-4305. Patched frames (302): S2.5 813-878, S3.2 1251-1296, S3.2a 1297-1309 from patch_G11b; S4.5 1760-1774, S5.8a 2982-2997, S6.4 3495-3519 from patch_G10; S4.7a all 121: 2076-2087 crash_rq4; 2088 p10; 2089-2094 p1; 2095-2099 p2; 2100-2119 p3; 2120-2139 p4; 2140-2148 p5; 2149 p11; 2150-2151 p5; 2152-2164 p6; 2165 p12; 2166-2168 p6; 2169-2174 p7; 2175-2194 p8; 2195-2196 p9.
+  - **Checks on the finished video** (my own, read-only; v2, decoding with -fps_mode passthrough, the coordinator's correction below):
+    - vidscan16.py (a frame that differs from both neighbours while they agree): 7968 frames and 0 flagged in the second candidate's whole video, its small copy and the first candidate's.
+    - vdiff16.py (the two whole videos frame by frame, mean difference at 240x135 grey): outside the class shots (3823 frames) at most 0.48; the reused shots at most 0.13 (S2.6 0.00, S7.4 0.07); the shots that differ throughout are S3.2 (median 5.57, max 13.83 at 1278), S4.2 (8.24), S5.8a (5.22) and S6.4 (9.16): the installed passage and lead-in, the new hold, and the two re-aimed cameras; smaller changes in S2.8 (max 2.23 at 1038), S6.2 (2.77 at 3161), S6.9 (1.57), S2.7 (1.41), S2.5 (1.21), S2.3 (1.17) and S4.1 (1.13); every other shot 0.95 or less (S3.2a, S4.3, S6.1 and S6.5, the shots after the four changed ones, at most 0.85, 0.59, 0.63 and 0.59).
+    - **Corrected (the coordinator):** my first run decoded without -fps_mode passthrough. The whole video's picture starts 21 ms after its sound, so the default decode doubled the first frame and every later index was one too high. That made the first frame after S3.2, S4.2, S5.8a and S6.4 (1297, 1596, 2999, 3520) look 5-8 off the first candidate, which I put down to the encoder; it was the previous shot's last frame. Decoded with passthrough there are exactly 7968 frames, none of the four differs from its own PNG, and the coordinator found the frames on both sides of all four cuts clean (scratch/m5_review/r42_s8/vidcheck.py, vidcheck_1.txt). vidscan16 and vdiff16 v2 use the flag (v1 kept as old_vidscan16_v1.py and old_vdiff16_v1.py).
+  - **A slip in the edit's config:** m5_animatic_cand2.json still sent the four slice contact sheets to renders/m5/candidate_r42/m5_candidate_slice<k>.jpg, so on kepler the edit wrote over kepler's copies of the first candidate's sheets. They were copied to edit/m5_candidate2_slice<k>.jpg, and this machine's originals pushed back (sha256 88ca2bc3, 97226fcc, d867d5ac, 953a317e, matching). Nothing reached this machine. The config now points the sheets into the edit folder; the used one is kept as old_m5_animatic_cand2_v1.json.
+- **The fault list.** By shot, worst first, the pair the camera is on named; timecodes are song frame / 30 as mm:ss.ff.
+  1. **S7.3** (4144-4224, 02:18.04-02:20.24; lead1/follow3, low and wide at the frame's left edge).
+     - The two-hand hold is open (the coordinator's handgap.py on spans_G11b, bone to bone; touching is about 1.25 cm): his left / her right 3.0-5.3 cm at 4164-4184 (02:18.24-02:19.14), installed 1.3, joined from 4192 (02:19.22); his right / her left 5.5-8.1 cm at 4216-4224 (02:20.16-02:20.24), installed 1.3-2.4, still 3.0 at 4232 (02:21.02, S7.4) and closing inside S7.4. The first candidate is the same. To close before the real re-render, together with S7.4-S7.6's right/left pair.
+     - 4144-4150 (02:18.04-02:18.10): her left hand, reaching for his right shoulder, crosses her nose and cheek from this camera; in space it is 14-23 cm from her nose. The first candidate's fingers reach her eye; the installed's hand covers her mouth and chin. Better than the first, a little worse than the installed. Minor.
+     - The arms overlap up to 1.5 cm at 4144-4148 (installed 1.3-1.8): no worse.
+  2. **S3.2** (1163-1296, 00:38.23-00:43.06; lead2/follow3).
+     - D29 is out in this candidate: the installed passage plays at beat 60, bodies included (decisions 235, departing from human interventions 87 for this candidate only; D29 is kept to go back in).
+     - From the measures on the frozen set: her right arm past the line 1213-1250 (00:40.13-00:41.20); the hands 8.3-10.7 mm deep at 1242-1252 (00:41.12-00:41.22); skin gaps over 5 mm at 1181 (00:39.11, 21.1 mm), 1184 (00:39.14, 14.4), 1185 (00:39.15, 8.6) and 1215 (00:40.15, 7.3).
+     - The couple in front, lead3/follow4, 1240-1258 (00:41.10-00:41.28): his right hand thumb up at her hip where the installed's cups under hers; at 1258 the installed holds her hand higher.
+  3. **S7.5 and S7.6** (4306-4466, 02:23.16-02:28.26; lead1/follow3): his right hand and her left about 3 cm apart throughout, as in the first candidate, S7.3's pair; small and in shadow at his hip in S7.5, out of the picture in S7.6. Rendered as they are, as ruled.
+  4. **S5.8** (2859-2918, 01:35.09-01:37.08; lead2/follow3): at 2867-2879 (01:35.17-01:35.29) both pairs of hands 1.9-3.4 cm apart bone to bone, settled by 2890 (01:36.10); the first candidate is the same. A small item for the human.
+  5. **S2.5** (780-878, 00:26.00-00:29.08; couple 3, lead3/follow3, in front; the tool's pair lead5/follow5 behind).
+     - 836-840 (00:27.26-00:28.00): her hand hangs a little lower at the wrist than the installed's (not worth changing, the coordinator).
+     - His right elbow steps 8.6 cm at 837-838 (00:27.27-00:27.28); the arms overlap 1.5-2.3 cm at 842-849 (00:28.02-00:28.09), installed 1.3-2.3; both behind her hair and sleeve by eye.
+     - Lead6/follow6, behind and out of focus: a 15.8 mm hand gap at 793 (00:26.13).
+  6. **S4.7 and S4.7b** (2016-2075, 2197-2316; lead2/follow3): her left hand rests on his shoulder, fingers a little spread, nothing sunk, at 2046-2058 (01:08.06-01:08.18); in S4.7b her free hand held out with the fingers straight and stiff at 2247-2312 (01:14.27-01:17.02). Minor.
+  7. **S4.4** (1676-1755; lead2/follow3, from above): beat 84's tuck takes E29's record (as ruled), her arm 1.5-2.5 cm into her own torso at 1751-1756 (00:58.11-00:58.16). Not visible at the shot's size (palms about 8 px).
+  8. **S6.9 and S7.2** (3939-4002, 4084-4143; lead1/follow3, high and close): her open left hand on his upper arm with the fingers spread where the installed's is curled, 3945-3957 (02:11.15-02:11.27) and 4099-4117 (02:16.19-02:17.07): the open hold. Her elbow (step 16's) moves steadily. The arms overlap up to 1.3 cm at 3958-3959 and 3976-3987 (installed 1.3-2.4).
+  9. **S6.8a** (3842-3938; lead1/follow3): his right hand leaves hers at 3919 and drops to his waist by 3921 (02:10.19-02:10.21), 4.0 cm a frame; the first candidate the same, the installed keeps it up to 3927. Quick, not a jump at normal speed.
+  10. **S5.8a** (2919-2998; lead2/follow3; re-aimed camera): at 2992-2998 (01:39.22-01:39.28) the hands part at the frame's edge on the let-go, as through the live camera.
+  11. **S6.2** (3140-3219; the striped-shirt man and follow3): at 3158-3166 (01:45.08-01:45.16) her sleeve passes in front of her nose from this camera (step 16's elbow, 17.7 cm from her nose in space): not a fault. At 3172-3184 (01:45.22-01:46.04) her upright forearm passes in front of his raised one, as in the installed and the first candidate.
+  12. **Named in the measures, not taken** (mostly behind or small): S6.5 3584 (01:59.14) follow0's right elbow jerk 15.6 cm (framed low); S5.2 2519 (01:23.29) follow5's right elbow jerk 17.9 cm (no holding couple on camera); jerks at 3705 (02:03.15, S6.7, 7.9 cm) and 3826 (02:07.16, S6.8, 6.3 cm); elbow16's joins at 2990 (01:39.20, S5.8a follow5, 12.3), 3456 (01:55.06, S6.4 follow6, 14.0) and 772 (00:25.22, S2.4 follow3, 9.9); S2.8 follow6's forearm 1047-1076 (00:34.27-00:35.26, 10 px); S3.2a 1333 (00:44.13) lead1's left hand (27 px); hand depth at S2.1 480 (00:16.00), S2.2 579 (00:19.09), S5.8 2888 (01:36.08), S6.5 3599 (01:59.29); S5.7 2856 follow1's right forearm (5 px); fingers already 9-28 mm into a body (S4.7/S4.7b follow3 L; S6.8a/S6.9 follow3 L 3920-4000; S7.2/S7.3 follow3 L 4084-4161; S6.2a follow0 L, 3270 (01:49.00) middle finger 24.3 mm; S6.8a follow2 L); hold transitions S4.2, S3.2a, S2.5's couple 5, S4.5 and S7.3 4217-4224.
+  - **The same list by timecode:**
+
+    | Time | Shot | Pair | Item (rank above) |
+    |---|---|---|---|
+    | 00:26.13 | S2.5 | lead6/follow6 | hand gap 15.8 mm, behind (5) |
+    | 00:27.26-00:28.09 | S2.5 | lead3/follow3 | her wrist low; his elbow step; arm overlap (5) |
+    | 00:39.11-00:39.15 | S3.2 | lead2/follow3 | skin gaps 8.6-21.1 mm (2) |
+    | 00:40.13-00:41.22 | S3.2 | lead2/follow3 | her arm past the line; hands 8.3-10.7 mm deep; gap 7.3 mm (2) |
+    | 00:41.10-00:41.28 | S3.2 | lead3/follow4 | his hand thumb up at her hip (2) |
+    | 00:38.23-00:43.06 | S3.2 | lead2/follow3 | D29 out (2) |
+    | 00:58.11-00:58.16 | S4.4 | lead2/follow3 | her arm into her own torso (7) |
+    | 01:08.06-01:08.18 | S4.7 | lead2/follow3 | her hand on his shoulder (6) |
+    | 01:14.27-01:17.02 | S4.7b | lead2/follow3 | stiff free hand (6) |
+    | 01:35.17-01:35.29 | S5.8 | lead2/follow3 | hands 1.9-3.4 cm apart (4) |
+    | 01:39.22-01:39.28 | S5.8a | lead2/follow3 | hands part at the frame's edge (10) |
+    | 01:45.08-01:46.04 | S6.2 | follow3 | sleeve before her nose; forearms cross (11) |
+    | 02:10.19-02:10.21 | S6.8a | lead1/follow3 | quick let-go drop (9) |
+    | 02:11.15-02:11.27 | S6.9 | lead1/follow3 | open hand on his arm (8) |
+    | 02:16.19-02:17.07 | S7.2 | lead1/follow3 | open hand on his arm (8) |
+    | 02:18.04-02:18.10 | S7.3 | lead1/follow3 | her hand across her face (1) |
+    | 02:18.24-02:19.14 | S7.3 | lead1/follow3 | his left / her right 3.0-5.3 cm (1) |
+    | 02:20.16-02:21.02 | S7.3, S7.4 | lead1/follow3 | his right / her left 5.5-8.1 cm, closing in S7.4 (1) |
+    | 02:23.16-02:28.26 | S7.5, S7.6 | lead1/follow3 | his right / her left about 3 cm (3) |
+
+  - **The open hold** (differs from the installed only, human interventions 54-55; noted, not faults): S5.1 2397-2453 (01:19.27-01:21.23); S5.7 2853-2858; S5.8 2877-2916; S6.2a 3223-3250; S6.3; S6.8a 3890-3924; S7.1 4003-4021 and 4075-4083; S6.9 and S7.2 (her hand on his arm); S7.3.
+  - **Gains to name:** S4.2 (her fingers 0.96 cm from his, against XG's 6.74; the first candidate over 5 mm on the skin on all 80 frames, now at most 1.7 mm); S2.5 (the clawed hand gone, G11b); S4.6 (his elbow no longer into her chest, 1848-1872); S6.8 (his elbow hangs down where the installed's arm is winged out); S7.2's let-go 4084-4092 (his right hand low past her waist, where the installed's sits in front of her chest); S2.7 (the upright lead, part 34).
+  - **Nothing seen** (sheets, brightened): S1.4, S2.1, S2.2, S2.3, S2.4, S2.7, S2.8, S3.1, S3.2b, S4.1, S4.3, S4.6a, S4.7a, S4.7c, S5.2-S5.6, S6.1, S6.2b, S6.6, S6.7, S7.1 (apart from the open hold).
+- **Power, GPU only, re-added from the 1 s samples** (pwr16.py, my own, read-only: the trapezoid over each run's log/render_logs/<run>_gpu.csv; kepler has no UPS). The power.json totals, where a run has one, are the same figures. A run that started inside a queue's window is already counted in the queue's figure, because the sample is the whole card's, so those are listed but not added.
+  - **The queues:**
+    - k_r42s6_C2_rq2: 12-22 23:38:48 to 06:16:12, 23844 s, 23548 samples; GPU 467.819 Wh, mean 70.6 W, peak 114.67 W, peak 4027 MiB. It was killed, so there is no power.json. My 11:3x note said 462.1 Wh: that counted each sample as one second and missed the gaps between them.
+    - k_r42s6_C2_rq3: 06:16:37 to 10:07:55, 13878 s, 13674 samples; GPU 269.360 Wh, mean 70.0 W, peak 106.68 W. Killed, no power.json. My 15:0x note said 265.7, the same way.
+    - k_r42s6_C2_rq4: 10:08:42 to 15:51:10, 20548 s; GPU 409.585 Wh, mean 71.8 W, peak 149.51 W, peak 4027 MiB; lowest available memory 8.2 GB.
+  - **S4.7a:**
+    - k_r42s6_C2_pieces: 15:51:33 to 17:18:23, 5210 s; GPU 86.372 Wh, mean 59.7 W, peak 105.99 W, peak 4027 MiB.
+    - k_r42s6_C2_p2088 (2088 alone): 17:18:32 to 17:22:20, 228 s; GPU 2.202 Wh, mean 34.8 W, peak 96.01 W.
+    - k_r42s6_C2_p2149 (2149, then 2165, each alone): 17:23:48 to 17:31:17, 449 s; GPU 4.185 Wh, mean 33.5 W, peak 100.32 W.
+  - **The edit:**
+    - k_r42s6_C2_edchk: 109 s; GPU 0.730 Wh, mean 24.1 W, peak 45.44 W.
+    - k_r42s6_C2_ed16: 17:38:34 to 17:44:42, 368 s; GPU 2.396 Wh, mean 23.4 W, peak 45.23 W.
+    - k_r42s6_C2_ed16s: 66 s; GPU 0.422 Wh, mean 22.8 W, peak 45.10 W.
+  - **The small runs on their own** (not inside a queue): jn3 16 s, 0.069 Wh; jn4 6 s, 0.026; jn5 16 s, 0.154; lk59 6 s, 0.025 (failed: crop2_16.py wasn't on kepler); lk60 9 s, 0.063; vscan 10 s, 0.042; vdiff 18 s, 0.076; cuts 19 s, 0.162; vdiff2 (the passthrough re-run) 26 s, 0.249.
+  - **The small runs inside a queue's window** (already in its figure):
+    - inside rq2: census4 979 s, 20.314 Wh; diffrend 10 s, 0.070; e29join 8 s, 0.161; e29join2 12 s, 0.266; e29x 8 s, 0.176; sheetS28 7 s, 0.091; sheetq1 11 s, 0.237; sheetq2 7 s, 0.030; sheetq3 7 s, 0.030; lookp 7 s, 0.051; sheetq4-6 7 s each, 0.170, 0.165, 0.150; sheetq7 8 s, 0.045; armscanq 19 s, 0.406; sheetq8 15 s, 0.307; sheetq9 12 s, 0.207; look25 7 s, 0.168; and the G11 runs of part 39 (handcmp, handcmp2, fing1-3, g11, look27, g11v, diffg11, g11b, g11b2, diffg11b, lk32w).
+    - inside rq3: lk25 8 s, 0.036; sheetq10 7 s, 0.090; lk32p 8 s, 0.035; dpx 12 s, 0.192; lk25e 7 s, 0.127; sheetq11-17 7-8 s each, 0.081-0.186.
+    - inside rq4: sheetq18-41 6-26 s each, 0.026-0.595; lk58 12 s, 0.051; dpx2 6 s, 0.148; dpx3 10 s, 0.269; jm1 6 s, 0.140; jm2 5 s, 0.111; jm3 11 s, 0.047; where1 6 s, 0.141; face1 6 s, 0.177; jn1 8 s, 0.147.
+    - inside the pieces: jn2 9 s, 0.056; where2 6 s, 0.092; sheetq42 9 s, 0.039.
+  - **Since the frozen-set queue began** (12-22 23:38): 18 runs of their own, 1243.937 Wh; the 79 inside a queue add 38.805 Wh if counted separately, which would count the card twice.
+- **Brought back here:** every render, patch, piece, look and sheet; edit/ and edit_check/ (links); both whole videos; log/render_logs/k_r42s6_C2_*; the pose sets spans_G10q, spans_G11b and spans_G11 with the spans they link to (spans_G10m, spans_G9f; spans_G7 was here already). Their joints match kepler's by sha256 (G10q 569eb6c1, G11b 5de3c5ad). The other intermediate sets (G10a-G10p, G11v) stay on kepler. scripts/manifest.sh has not been run: it reads every large file, and this machine belongs to Ignore All.
+- **Slips:**
+  - crash_rq4's frames: I first called all 13 usable; 2088 was rendered wrong.
+  - The video checks' first decode was one frame out (above), and I put the cut-frame differences down to the encoder.
+  - The edit's slice sheets went over kepler's copies of the first candidate's (above).
+  - The first S4.7a look job failed: crop2_16.py had only been made here.
+  - Corrected by the coordinator: S6.2's change called "small" from pixels alone (it is a 13.6 cm elbow); S7.3's hand at her face said to match the installed (it doesn't); S7.3's hands gap called only the open hold (it is a fault).
+  - The S7.5 joint comparison first ran on the wrong frames (4225-4324); look3_16 on S6.8's lead0 hit PIL's size limit (the lead is off screen beside the camera).
+  - rq2 stopped outside the stop rule, after my spool edits didn't reach it (part 40); rqpend16.py showed the file, not the queue.
+  - The rq2 and rq3 energy I first quoted counted samples, not time (above).
+  - S6.4's patch range: I wrote 3521 at first; the shot ends at 3519.
+  - sheetq13's second command stopped on an assertion (the sheet tool refusing to overwrite; nothing lost).
+
+#### Lead agent's review
+- **How I checked:** every shot beside the installed animatic as it finished, on brightened sheets of my own (whole frames, then hands and arms close up), and beside the first candidate wherever hands are held; my own scripts in `scratch/m5_review/r42_s8/` for the numbers. Notes: `review218_notes.md`, from 2026-12-23 02:38 on.
+- **All 49 rendered shots and the six patches accepted.** Two went back first:
+  - **S2.5:** her left hand on his back was a claw on 820-835 (item 7 of production log 216's fault list). The rig gave it the installed finger shape (spans_G11). My new `fingstep.py` found that version flicked fingers for a frame, on camera at 2193 (S4.7a) and at 3217 (S6.2), so G11b: smoothed, and only on four hands. None of my earlier checks had read the fingertips.
+  - **S5.1:** the rig reported a hold that doesn't read, and I first agreed. It is the open hold of human interventions 54-55, seen side-on, and closer to touching than in the first candidate (1.15 cm bone to bone against 1.92). Accepted, and the rule since: compare held hands with the first candidate too; a difference from the installed alone is the open hold.
+- **What I corrected in the rig's reports:** S6.2's elbow (13.6 cm, not "small"); S7.3's gap (a fault, not only the open hold); S7.3's hand at her face (not as in the installed). The draft above has them right.
+- **Frames that render wrong without failing.** The rig caught 2088 by its picture. If one can, any can, so `badframes.py` opened every frame of every finished shot and patch (4,077) and compared its brightness, its difference from the first candidate and its step from its neighbours. One flag, 2088. The rig then found 2149 and 2165 in S4.7a's pieces, and my script flags the same two. The five reused shots are the installed's, pixel for pixel. **Rule from here: a clean exit and a frame count don't prove a render; every render on a small card gets this check.**
+- **The finished video** (`vidcheck.py`, `vidcheck_1.txt`):
+  - 7968 frames, 265.6 s. Every frame of the video against the first candidate's, beside the difference between the two sets of rendered frames: at most 1.4 of 255 unexplained (S4.1's grain); outside the class shots at most 0.6. No grey card, no missing overlay.
+  - The sound is 0.0 ms off the draft wav at 20, 120 and 235 s in both copies. The picture starts 21 ms after it in the whole video (the first candidate the same) and 33 ms in the small copy: at most one frame.
+  - The four frames after a cut that the rig put down to the encoder were its count: a plain decode doubles the first frame, so its index was one high. Mine was too, at first. Decoded exactly, none differs; both sides of all four cuts looked at. The rig has since redone its own two checks the same way, and its part 41 has the corrected figures.
+  - The arms once more, in the small copy itself: S2.7 (16 frames), S2.8 (16), S3.2 (25), and the overlaps left in S2.5, S6.9 and S7.3 (12). Nothing goes through anything to the eye. S6.9's 3958-3959 is under the insert S6.9a, so off screen.
+- **Better than the installed,** by eye: S4.2 (the hands touch), S4.6 (his elbow out of her chest), S6.8 and S7.5 (his elbows hang down), S7.2's let-go.
+- **Still wrong, as told to the human:**
+  - S3.2: the installed spin in place of D29, her raised arm past the line as in the installed.
+  - S4.4-S4.5, 0:58: her hand still turns over on beat 84's tuck, about 2 cm into her own body.
+  - S5.8, 1:36: her hands hover over his for about half a second.
+  - S7.3, 2:18-2:21: her hand across her nose and cheek; their hands apart by 3-5 cm, then 5-8 cm (`handgap.py`), at the frame's edge.
+  - Arm overlaps of 1-2 cm at 0:28, 2:12 and 2:18, about as in the installed; one-frame twitches in small dancers behind.
+  - S5.1 named as the clearest side view of the open hold, theirs to judge.
+  - Before the real re-render: close S7.3-S7.6's right/left pair.
+- **Not told, small:** S3.2's hands are 8-11 mm into each other on 1242-1252, above the frame's top edge; two more background jerks (3705, 3826); S4.7b's stiff free hand, which the installed has too.
+- **Power, step 16 on kepler, all 245 runs to 17:51** (their 1 s samples together, each second counted once; GPU only, no UPS): 93,436 s with a run going, 1,721.4 Wh, mean 66.3 W, peak 149.51 W. The rig's 1,243.9 Wh is from 23:38 on. rq2 and rq3 re-added from their samples: 467.8 and 269.4 Wh, as the rig's part 41 has them.
+- **Time:** the rig's step 16 took 26 h 45 m of the 48 h I had allowed.
+- **Sent to the human** at about 18:00: `renders/m5/candidate2_r42/m5_candidate2_whole_small.mp4` (4:25, sound), with the list above and two questions: S3.2's spin or their hold back, and whether to put this version's dance shots into the current video.
+- **Also committed here:** `log/render_logs/k_helper_test*`, my tests of the kepler helper on 2026-12-22 (decisions 233); tests 3 and 4 have no closing power file.
+- **Next:** the human's answers. If yes: install the poses and shots, and log it.
