@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s7_C17uv",
+  "run": {
+    "window": [
+      "2026-12-23T22:00:14-05:00",
+      "2026-12-23T22:05:04-05:00"
+    ],
+    "seconds": 289.8,
+    "gpu": {
+      "energy_wh": 1.893,
+      "samples": 290,
+      "peak_power_w": 44.94,
+      "mean_power_w": 23.6,
+      "peak_mem_mib": 276.0,
+      "peak_util_pct": 2.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 94,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T22:00:17-05:00",
+        "2026-12-23T22:05:02-05:00"
+      ],
+      "seconds": 285.0,
+      "gpu": {
+        "energy_wh": 1.822,
+        "samples": 284,
+        "peak_power_w": 44.94,
+        "mean_power_w": 23.1,
+        "peak_mem_mib": 276.0,
+        "peak_util_pct": 2.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 94,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s7_C17uv.sh"
+    }
+  ]
+}

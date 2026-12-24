@@ -1,0 +1,10 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-23T22:42:04.812-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-23T22:42:09.817-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-23T22:42:10.891-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-23T22:42:15.892-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-23T22:42:20.895-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-23T22:42:25.901-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-23T22:42:30.906-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-23T22:42:30.929-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-23T22:42:31.947-05:00,,,,,,,,,,OSError: [Errno 113] No route to host

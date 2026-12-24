@@ -5062,3 +5062,20 @@ Decisions 232-235; human interventions 54-56, 103, 105.
 - **On `kepler`** (human interventions 103), under the same limits. `badframes.py` on every patch.
 - **Nothing is installed.** The human hasn't answered the two questions of production log 219.
 
+
+## 237. 2026-12-24 — Hand jitter: the fingers' rules after step C, a wrist pass over the saved poses (G13), and what may stay; the hold table's feedback must be fixed before the real re-render (agent, from human interventions 105; for M5)
+
+Decisions 236; human interventions 54-56, 105.
+
+**Why:** two things came out after decisions 236.
+- A finger change that goes one way can still snap: the first song-wide set (G12m) moved some fingers their whole way in one frame. My brief had let that through.
+- The wrists shake as well. On S6.4 and S6.8 (just before 2:10) the joined hands go up and down by about half a centimetre nearly every frame, and in S5.8a, S2.7, S5.1, S4.6 and S4.2 they jerk by 2-3 cm in one frame. Every version since the first candidate has it; the installed doesn't.
+
+**Rulings:**
+- **Fingers:** a change takes at least 8 frames, and no finger goes a different way from its neighbours. A finger may go up to 4 px on screen deeper than the old limit, never more than 10 mm: smooth movement is worth more than depth nobody sees.
+- **Wrists:** her hand and his move as one piece, smoothed towards the installed's path. The hold's shape and its touching points stay.
+- **G13 is the pose set of the third candidate.** It keeps S6.8a's let-go (G12b) and the finger pass (G12n).
+- **Accepted as it is:** the wobble left in S5.8a (2952-2965) and S2.7 (979-994), where smoothing more would push fingers into hands; 17 finger-frames up to 2.6 mm over the limit; S6.9's arm overlap 0.05 cm larger on 9 frames; the hand lifts of 2.5-2.7 cm in S6.9 and S7.2; S4.5's larger one, hidden behind her back.
+- **Before the real re-render,** the solver's hold table must be fixed (its slope feedback, `gain_m_per_deg` 0.004, overshoots and swings at the frame rate). The wrist pass only repairs the saved poses; a new solve would bring the shake back.
+- **From here on,** every pose set gets the finger and wrist movement scans (`fingerjit.py`, `fingodd.py`, `wristjit.py`) before any render, and every rendered hand shot is measured in the pictures (`pixshake.py`). Still pictures can't show a shake.
+- **Nothing is installed.**

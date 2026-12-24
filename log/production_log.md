@@ -47698,3 +47698,347 @@ Reads only, in numpy, single processes (the longest about 17 minutes); no Blende
 - **Sent to the human** at about 18:00: `renders/m5/candidate2_r42/m5_candidate2_whole_small.mp4` (4:25, sound), with the list above and two questions: S3.2's spin or their hold back, and whether to put this version's dance shots into the current video.
 - **Also committed here:** `log/render_logs/k_helper_test*`, my tests of the kepler helper on 2026-12-22 (decisions 233); tests 3 and 4 have no closing power file.
 - **Next:** the human's answers. If yes: install the poses and shots, and log it.
+
+## 220. 2026-12-24 — M3/M5: the jitter in the hands (human interventions 105), rebuilt on kepler: S6.8a's let-go as one movement (spans_G12b), the couple's fingers across the song (G12n), then a wrist shake nobody had seen, from the solver's own feedback (G13); 30 shots patched and the third candidate of the whole animatic sent to the human; nothing installed (built by a subagent, reviewed by the agent; decisions 236-237)
+
+### Round 42, stage 6, parts 42-44: step 17, the hands' movement and the third candidate
+
+2026-12-23 18:55 to 2026-12-24 04:45, on kepler (human interventions 103, decisions 233), in `scratch/m3_dance/r42/s17`, output in `renders/m5/candidate2_r42` (`patch_G12`, `patch_G12n`, `patch_G13`, `m5_candidate3_whole*.mp4`), after production log 219 (commit e95ab5d) and decisions 236. Nothing installed, committed, deleted or sent by the rig.
+
+#### 42. Stage 6 step 17: S6.8a's let-go traced and rebuilt (spans_G12b), rendered and clipped
+- **The brief:** scratch/m5_review/r42_s9/brief_step17.md, after human interventions 105 and decisions 236 (in S6.8a the fingers go out and back at every let-go and his wrist bobs; one movement per let-go or catch, S6.8a first). Everything heavy ran on kepler (GTX 970, no UPS there, so every power line below is the GPU alone).
+- **Step A, the trace** (trace17.py on spans_G11b, scratch/m3_dance/r42/s17/trace17_G11b_lead1.txt; accepted): dance.py's hold table opens the fingers to 30 % (open 0.3) while w_set ramps down, the pass-through, and then w_her and w_his hand the fingers to the dance's own shape: so each let-go opens and closes the fingers once before the dance's own movement. The same table lifts her hand about 5 cm (lift_m 0.06) and hands it back: the lift-and-return. Both together are the jitter at 2:10.
+- **The rule** (the coordinator's ruling (b)): two hands part once or don't part; her fingers go straight from the hold's shape to the dance's own, no opening between, unless one has to clear his hand as they part; the elbow solved with the wrist; no more overlap than now, no injury line crossed that isn't crossed now, elbow step at most 4 cm a frame beyond the body's own; eases of 8 frames or more; and anything that can't be met is reported, not traded. The pass lines measured: finger-shape second difference at most 0.3 cm a frame, no curl out-and-back over 5 degrees, hand-point second difference at most 1.0 cm where the body doesn't move, turn second difference at most 5 degrees, held gaps no larger than now, no new overlap, jerk or flip.
+- **The tool, letgo17.py** (mine; v1-v14 for S6.8a, every old copy kept as old_letgo17_v<n>.py): jobs WRIST (the wrist smoothed in the chest's frame, the elbow solved with it), HOLD (her hand's place and turn relative to his: stay, or leave along a line in his hand's frame), TURN, FING (each finger from the shape at A to the shape at K, one movement over S..B; no finger deeper into the partner's hand than max(now, the grip's own depth at A, 0) + 0.5 mm; the fallbacks O, the input's most open shape, and M, on toward K's shape only) and PULL (a held hand brought back to 1.6 cm). Checks: pass17.py, gaps17.py, arm17.py, instcmp17.py, chk19.py.
+- **What failed on the way** (each output moved aside, none deleted): a straight leave dipped the gap at 3904-3905 (v7); a world Hermite went through his hand, gap 0.31 cm (v9); a bump search flipped direction, 10 cm second difference (v10); a blend search read the input's fingers (v11); the installed's path still dipped (v12); v13's range took in the hold's end. v14's iterated push-and-smooth (ITLAM) worked. The superseded sets are scratch/m5_candidate/old_spans_G12b_v1..v7_43.1_51.1 and spans_G12 (option (a), never rendered); the superseded render renders/m5/candidate2_r42/old_patch_G12_v8.
+- **The final poses, spans_G12b** (chorus2 only; the other spans link to spans_G11b's):
+  - pass 1 (s17/try20_p1): `letgo17.py chorus2 IN=spans_G11b/43.1_51.1 WRIST="lead1:Right:3903-3922:follow3:Left" HOLD="follow3:Left:lead1:Right:leave:3886:3903:3913;follow3:Right:lead1:Left:stay:3908:3926" TURN="follow3:Left:3911-3918" FING="lead1:Right:3902:3923:3925:follow3:Left:S3909;follow3:Left:3886:3915:3932:lead1:Right:H:O:S3903;lead1:Left:3908:3926:3930:follow3:Right:H:O;follow3:Right:3908:3926:3928:lead1:Left:H:O:M=Index,Ring,Pinky" PULL="follow3:Right:lead1:Left:3909-3927:1.6"`
+  - pass 2 (s17/try20, copied to spans_G12b): `letgo17.py chorus2 IN=try20_p1 MOVE=0.05 ITLAM=6 ITN=100 WRIST="follow3:Left:3901-3915:lead1:Right:M3901-3914"`
+- **Results:**
+  - His right / her left (bone to bone; touching is about 1.25 cm): held 1.05-1.06 cm to 3900, then 1.20, 1.47, 1.62, 1.84, 1.86, 2.00, 3.29, 5.84, 8.34, 10.51, 12.23, 13.68, 14.74, 15.08 cm at 3914, growing every frame: they part once. From 3915 it closes to 9.61 cm at 3923, the dance's own. His left / her right: 0.92-1.67 cm, over 1.6 only at 3924 (1.66) and 3926 (1.67).
+  - Out-and-back: his right 1.4-1.9 degrees, her left 0, his left 0, her right's middle finger 8.6. Her left hand's second difference 1.01-1.40 cm on 3904-3913; his left fingers' shape 0.42-0.70 cm on 3924-3929.
+  - Her left wrist moves 6.0-7.2 cm from G11b on 3895-3909. No elbow step over 4 cm that the body doesn't already have; no arm overlap in the shot; his right arm crosses the injury line on 3913-3917 in G11b too.
+  - chkFinal against G11b: flips 0 in chorus2, jumps 0, jerks only at 2519 and 3584 (spans not changed), 118 frames with an overlap over 1 cm, as G11b.
+- **Not met, reported, all seven accepted by the coordinator**, among them: her left wrist over the coordinator's 6 cm on 3895-3909 (the hold is worth more); the leave's second difference and the slow slide (the gap rule kept); the depth read as the grip's own at the hold's first frame + 0.5 mm (to be used in step C too); his right hand passing back near hers on 3915-3923 (left).
+- **The render** (piece17.sh): renders/m5/candidate2_r42/patch_G12/S6.8a/p1-p3, 3886-3932, 47 frames. badframes.py flagged 0; every join within its neighbouring steps. Looks: renders/m5/candidate2_r42/looks/S6.8a_G11b_G12b_{3884-3899,3900-3915,3916-3930}.png and the link folder looks/G12b_S6.8a_frames (97 frames, 47 from the patch). Clip: renders/m5/candidate2_r42/clips/S6.8a_G11b_G12b_2m08-2m12.mp4 (clip17.py: 120 frames side by side, sound from 128.0 s). The coordinator checked it all and sent the clip to the human.
+- **Power** (kepler, GPU only): k_r42s7_C2_patchG12b2, the render: 570 s, 7.381 Wh, mean 46.5 W, peak 123.12 W (the superseded k_r42s7_C2_patchG12b: 583 s, 7.517 Wh). The solves letgo1-23: 8 to 71 s each, 0.034-1.483 Wh, about 8.3 Wh together (letgo11 and 12 overlapped the render). Checks: chkG12b 39 s, 0.216 Wh; chkG12b2 39 s, 0.215; arm1 6 s, 0.025; post1 32 s, 0.275.
+- **Slip:** I misread the clock once and reported a wrong time; kepler's clock was right.
+
+#### 43. Stage 6 step 17 C: the couple in focus across the song with one tool (spans_G12m, poses only), and S6.8a's arm drop
+- **The task** (the coordinator, after accepting G12b): the same rule on every run in fingerjit_G11b.txt of 15 px or more on the couple in focus that the installed doesn't have, and on the lift-and-returns of held hands, by size on screen; one general tool, not hand edits; a run that is a real movement stays; under about 15 px with no lift, left and listed; the hold the human accepted untouched; S7.3-S7.6's open pair only for flutter; and S6.8a's arm drop eased (lead1's right wrist stops dead at 3922). Poses only: nothing of step C is rendered before the coordinator approves.
+- **The list** (scanC17.py on spans_G12b, scanC17_G12b.json; k_r42s7_scanC1): 48 finger runs, 30 classed faults (a finger out-and-back over 5 degrees in the run's kp curls) and 18 movements, in 17 shots; 42 lift-and-returns (her hand's bone gap over 2.0 cm from 1.6 cm or less and back within 60 frames), 23 of them not in the installed.
+- **The tool** (all mine, in scratch/m3_dance/r42/s17): buildC17.py (v1-v8) turns the list into letgo17.py jobs per span: a FING job per fault run (from the shape at A to the shape at K, S..B at most 16 frames, the window within 8 frames of the run; windows on one hand that touch merged), and for each lift the installed doesn't have a HOLD stay on her hand (its place and turn relative to his blended once over the lift), a PULL to 1.6 cm and FING on both hands. dlimC17.py adds a dry run per span, pass2C17.py a second round of the finger jobs; pick17.py chose a fallback per job (used once, for G12i). Checks: checkC17.py (per shot), fjcmp17.py (fingerjit before and after per run), excess17.py (fingers over the depth limit), gapdrop17.py (hands pressed into each other: bone gap under 1.0 cm and 0.2 cm under G12b's), patches17.py, sumC17.py, diagC17.py, fingw17.py, chkB17.sh, and the coordinator's fingerjit.py and chkFinal.sh, read-only.
+- **The way there** (every set kept; those replaced moved to old_ names):
+  - G12c (letgo17 v14-v15, fingers and lifts): the open fallback itself went up to 11 mm into her hand, so v15 falls back toward the input's own shape where it must. Late-blended holds (LATE=6) moved her wrist up to 17-19 cm and crossed the injury line, so the holds blend over the whole lift. The lifts in S3.2a (1321-1345) and S4.7b (2231-2255) cross her right arm's injury line (1323-1340, 2235-2242) and are left.
+  - Why the leads' runs didn't clear (diagC17.py): in the sugar-push holds of S4.1, S4.2, S4.6, S5.1 and S5.8a her hand slides 4-5 cm in his hand's frame where the installed's slides 1-2 cm (lead2 R 1508-1525: 4.1 against 0.9 cm), so his fingers' straight path goes 2-11 mm into her hand.
+  - G12d and G12e: her hand also held in his over each fault's held stretch (buildC17 v3-v6, letgo17 v17: the fingers in step with the hold). In G12e the leads still didn't clear: the fallback's cuts were smoothed again every round and spread up to 12 frames (fixed in letgo17 v18).
+  - G12f, G12g and G12h, the three fallbacks (open; on toward K's shape only; that eased, letgo17 v19), and G12i, the best of them job by job (pick17.py). On toward K's shape left 2-29 frames per job deeper than allowed, so the open one was kept almost everywhere.
+  - **A loophole found:** the depth rule's "now" was read after the run's own HOLD jobs, so a hold that pressed one hand into the other counted as "now". gapdrop17 on G12i: 32 frames, least 0.13 cm. letgo17 v20 reads "now" from a dry run on spans_G12b (DRY=1, DLIM=). With that, G12j (holds on the held stretches and the lifts) has 253 finger-frames over the limit: his index up to 12.7 mm into her hand in the held stretches, and in the lifts his left middle finger 24.1 mm at 1818 (S4.5), her right thumb 24.0 mm at 3961 (S6.9) and 16.1 mm at 4122 (S7.2), his left index 2.6 mm at 863 (S2.5), her right pinky 2.2 mm at 945 (S2.7). So the held stretches' holds and those five lifts are out.
+  - G12k: fingers only, plus the three lifts that pass (S2.1 503-506, S5.8 2913-2916, S6.2a 3224-3241), with "now" from G12b. **spans_G12m**: a second round of the finger jobs on G12k with the same "now", since one job sees the partner's fingers as an earlier job left them. chorus2 in G12m is G12k's (only the arm drop).
+- **S6.8a's arm drop** (lead1 R, WRIST 3918-3928, MOVE=0.03; tried also 3916-3930, 3918-3930 and 3914-3932 in drop17.sh, no better): wrist steps 2.3, 2.2, 1.0, 1.0, 0.7, 1.6 cm over 3920-3926 (G12b 2.8, 2.4, 0.5, 0.4, 0.9, 1.0). Its second difference relative to his shoulder is 1.0 cm or less on 3918-3928 (0.7 at 3922; G12b 1.1). In the world it is 1.5 at 3922, where his body itself stops (neck and shoulder 1.0). The height falls 105.6, 105.0, 104.4 ... 103.1 cm without dipping below where it ends (G12b dipped to 103.2 at 3923 and rose to 104.3). 3925-3927 are better: world 0.9, 1.1, 0.6 (G12b 1.4, 2.0, 1.0). 3929 is worse in the world, 0.6 to 1.3 (relative 0.3 to 0.8). Largest wrist move 2.53 cm, elbow 2.15. No injury-line crossing on 3918-3928; the arms are clearer (deepest overlap -5.85 to -6.57 cm); his right hand comes to 7.89 cm from her left (9.61).
+- **Per shot, spans_G12m against G12b** (fingerjit worst-9-frame px before > after; gaps bone to bone; touching is about 1.25 cm):
+  - S5.8a 2919-2931, 2953-2988 (49 frames): lead2 R 104 > 47 and 84 > 44; lead2 L 90 > 30; follow3 R 81 > 12; follow3 L 77 > 10 and 36 > 10. Gaps up to 39.81 cm (G12b 39.86); least 0.52 and 0.63 (0.54, 0.80). No wrist moved.
+  - S4.6 1836-1848, 1870-1884 (28): lead2 R 46 > 20 and 38 > 21; lead2 L 31 > 11 and 23 > 12. Gaps at most 1.79 cm (1.76).
+  - S5.8 2863-2876, 2908-2918 (25): follow3 R 41 > 32; lead2 R 26 > 11; lead2 L 25 > 0. Her right wrist moved 2.6 cm (the 2913-2916 lift held).
+  - S2.5 803-844 (42): follow3 R 39 > 17. Least gap 0.17 cm at 819 (G12b 0.46 there; its least in the shot 0.21).
+  - S5.1 2404-2417, 2450-2470 (35): lead2 R 36 > 19 and 24 > 12. Gap at most 3.48 cm (3.92); least 0.35 (0.68).
+  - S4.2 1516-1524 (9): lead2 L 36 > 12.
+  - S4.7b 2211-2232, 2243-2259 (39): lead2 R 30 > 7; follow3 R 28 > 15. Its lift is left (above).
+  - S2.1 487-520 (34): lead3 L 30 > 7; lead3 R 25 > 11; the 503-506 lift held, her wrist moved 0.95 cm.
+  - S2.7 946-962 (17): lead3 R 30 > 27.
+  - S2.3 625-648 (24): lead3 R 26 > 9; follow3 L 20 > 10.
+  - S4.1 1483-1491, 1509-1515 (16): lead2 R 24 > 15 and 15 > 0.
+  - S7.3 4211-4223 (13): lead1 R 21 > 0. The open pair was not touched: its gap is up to 7.87 cm (8.22).
+  - S4.5 1783-1796, 1828-1835 (22): lead2 R 17 > 10. The big lift, 1811-1830 (gap 12.7 cm), is left.
+  - S6.2a 3224-3241 (18): the lift held. Gap at most 2.14 cm (7.3); her right wrist moved 5.2 cm, elbow 1.77; her right fingers' out-and-back 26.7 > 6.0 degrees.
+  - S6.8a 3918-3928 (11): the arm drop.
+  - S2.2 521 (1): the end of S2.1's lead3 R window.
+- **Checks on the whole set:**
+  - chkFinal against G12b: flips only verse2's 2856 follow1 R, which is in every set before this one (follow1 is not touched); jumps 0; jerks only 2519 and 3584 (spans not changed); 118 frames with an arm overlap over 1 cm (G12b 118).
+  - Per shot (checkC17): no frame with a deeper arm overlap.
+  - excess17: 19 finger-frames over the depth limit. The worst is 4.16 mm, her right pinky at 2914 (S5.8); then his right index 2.33 mm at 1485 (S4.1) and 1.85-1.86 mm at 1844, 2466 and 2928. The rest are 0.04-0.97 mm.
+  - gapdrop17: 15 frames, the least 0.17 cm at 819 (S2.5, G12b 0.46).
+- **Left, and why:**
+  - The 18 movements stay.
+  - The lifts the installed has too are the dance's own.
+  - The lifts in S4.5, S6.9, S7.2, S2.5 and S2.7: holding her hand there breaks the depth rule (above).
+  - The lifts in S3.2a and S4.7b: the injury line.
+  - S7.3's 4158-4189: the separate job.
+  - S4.4 1678-1681: under 3 px. S2.6: off screen.
+  - The leads' flutter left in the sugar-push holds (S5.8a up to 47 px, S4.6 21 px, S5.1 19 px, S2.7 27 px), and S5.8's follow3 R at 32 px: their straight paths go into her hand where her hand slides in his.
+- **Step B under the corrected reading** (chkB17.sh: dry runs of pass 1's finger jobs on G11b and on G12b's final poses): in the accepted S6.8a, 14 finger-frames are over the limit when "now" is G11b's. The worst is his left index 10.49 mm into her right hand at 3919, 5.93 mm over (G11b -17.09 mm, the hands apart there); his left index 3915-3921, her right thumb 3910 and 3917-3920 (worst 2.98 mm over at 3918), his right index at 3902 (3.48 mm over) and her left index at 3901 (0.66). gapdrop17 G11b > G12b: 3913 2.40 > 0.95 cm and 3914 2.79 > 0.92.
+- **The patch list** (patches17.py, spans_G12b > spans_G12m; runs closer than 8 frames joined; the frames either side are the old poses): S2.1 487-520; S2.2 521; S2.3 625-648; S2.5 803-844; S2.7 946-962; S4.1 1483-1491, 1509-1515; S4.2 1516-1524; S4.5 1783-1796, 1828-1835; S4.6 1836-1848, 1870-1884; S4.7b 2211-2232, 2243-2259; S5.1 2404-2417, 2450-2470; S5.8 2863-2876, 2908-2918; S5.8a 2919-2931, 2953-2988; S6.2a 3224-3241; S6.8a 3918-3928; S7.3 4211-4223. 383 frames in 16 shots, 30 pieces of at most 20 frames. On kepler about 85 min: about 8 s a frame plus about a minute's start per piece, from S6.8a's 47 frames in 570 s.
+- **Power** (kepler, GPU only; Wh), the step C runs:
+  - The scan: scanC1 14 s, 0.059.
+  - The builds:
+
+    | Run | Time | Energy (Wh) |
+    |---|---|---|
+    | C17a | 159 s | 1.185 |
+    | C17b | 214 s | 1.427 |
+    | C17d | 184 s | 1.186 |
+    | C17e | 193 s | 1.238 |
+    | C17f | 222 s | 1.498 |
+    | C17h | 234 s | 1.525 |
+    | C17i | 254 s | 1.738 |
+    | C17jg | 642 s | 4.243 |
+    | C17l | 382 s | 2.538 |
+    | C17p | 271 s | 1.846 |
+    | C17q | 576 s | 3.702 |
+    | C17s | 430 s | 2.796 |
+    | C17t | 260 s | 1.683 |
+
+    C17c, C17g and C17fg were stopped (below) and have no power line.
+  - The checks: chkC17d 41 s, 0.308; fjC17d 10 s, 0.099; chkC17h 38 s, 0.171; chkB17 62 s, 0.403; chkC17m 13 s, 0.133.
+  - The arm drop: drop1 7 s, 0.087.
+  - About 27.9 Wh together.
+- **Slips:**
+  - C17c ran with LATE=0, which still blended late. I stopped it, fixed the builder and ran it again (C17d).
+  - C17g's MERGE=0 split two lifts that belong together. It was stopped.
+  - In C17fg I reused the name runC17_f.sh: the builder refused to overwrite it, and the old script ran instead. letgo17 refused every existing OUT, so no set was touched, but the logs of the first held-stretch build (C17f_*.log) were overwritten by that run's refusal messages (moved to C17f_assert_logs). That build's letgo17.json files are in old_spans_G12d_v1.
+  - dlimC17.py v1 renamed spans_G12b in the link line too. I caught it before the run.
+  - The depth loophole above, in step B as well as in my first step C sets.
+
+#### 44. Stage 6 step 17: G12n (one more finger pass, rendered in part), the time-mapped shots, and G13 (the wrist pass)
+- **The task** (the coordinator, after G12m): one more finger pass, G12n. A finger may go over the old depth limit by up to 4 px on screen in its own shot, never more than 10 mm ("now" read from the input set, as v20 does). That room is for straight paths, not tighter holds. The asks:
+  - the A snaps spread over 8 frames or more, at most about 0.8 cm a frame (thumbs over 10-12 frames);
+  - the B odd fingers and snaps;
+  - S5.8a's let-go starting at 2972 or later and done by about 2985, his index out beside her hand while they hold.
+  - S6.8a (G12b) stays. The leads' sugar-push slide and the five lifts are listed as known faults.
+- **G12n's tools** (all mine, scratch/m3_dance/r42/s17):
+  - letgo17.py v21: FING ":X<mm>" (the allowance on every check) and ":G" (index to little fall back together); a new SPREAD job (a snap made one eased movement, its window searched for the least peak step, 8-14 frames).
+  - mkG12n.py: rounds 1 and 2 from G12b with each job's X. It drops S2.1's 503-506 jobs and the verse1 hold, and retimes S5.8a's let-go to 2972-2985.
+  - spreadC17.py v2: the spread jobs from fingodd's snaps. The first spread pass was set aside (old_spans_G12n_v1); two jobs were redone, all 17 applied.
+  - stepsC17.py, cutsC17.py, chkN17.sh: steps per frame; cuts per job; fingodd, chkC17, excess17 and gapdrop17 together.
+- **G12n's checks, as reported and confirmed by the coordinator:**
+  - fingodd: 0 ODD; 29 SNAP runs, max 7 px (G12m 55).
+  - fingerjit main-couple runs over 25 px that the installed lacks: two, both in S5.8a. lead2 L 2911-2933, 27 px: the index spread as one movement plus G12b's small steps. follow3 L 2919-2932, 26 px: G12b's own, her fingers opening once.
+  - chkFinal: 118 overlap frames; flips only 2856 follow1; jumps 0; jerks only 2519 and 3584.
+  - No new injury-line crossing; excess17 0; gapdrop17 78 frames.
+  - Leftovers, accepted: thumbs over 0.8 cm a frame; S2.7, S7.2 L and S5.8a fingers over it; S2.1's 4.2 px lift back; gapdrop's 78 frames; the known faults.
+- **The time maps** (found when S4.2's first G12n frames rendered identical to candidate 2's, mean difference 0.002):
+  - S4.1, S4.2 and S4.3 show slowed scene time (shot.json time_map). S4.1's song 1436-1515 shows scene 1436-1472.25. S4.2's 1516-1595 shows 1476.2-1515.7 in close-up, at half speed. S4.3's 1596-1675 shows 1516.4-1595.1.
+  - patches17.py, my X sizes and the coordinator's fingerjit and fingodd all took song frame = scene frame. Scene 1476-1515 was read as S4.1 at about 1.7 px/cm when it is S4.2's close-up at 10-12 px/cm.
+  - Consequences: the S4.2 (1516-1524) and S4.1 frames in the G12n render list show unchanged scene frames. One job broke the new rule: lead2 L's index spread at scene 1480-1488 had X 10 mm where S4.2 allows 3.4 mm. It went 2.0 mm past that at scene 1484 (xcheck17.py).
+  - Fixes: runC17_y.sh redid chorus1's spread pass with X3.4 (window 1482-1490, peak 0.65 cm a frame; the old chorus1 moved to old_spans_G12n_v2_19.1_25.1). patches17t.py reads the time maps; post17n.py v3 and args17n.py follow them. The coordinator's scans now use them too.
+  - Checks on the final G12n: fingodd 29 SNAP runs, max 7 px, 0 ODD; chkFinal 118; excess17 0; gapdrop17 77; xcheck17 0 jobs past the right X.
+- **The G12n render** (kepler, render17n.sh then render17n2.sh; piece17.sh, 20-frame pieces into renders/m5/candidate2_r42/patch_G12n/<shot>; badframes.py and post17n.py, which runs joins16 and the crops, on each shot):
+  - Shots done: S5.8a, S4.2 (the wrong frames, left out of the edit), S6.8a, S7.2, S2.5, S4.7, S6.2a, S7.1 and S7.3. Every shot flagged 0, every join rc 0.
+  - S6.8a's joins: 3917/3918 2.26 against neighbouring steps 1.76-2.56; 3933/3934 1.88 against 1.80-1.97.
+  - Crops, G12b over G12n: S5.8a, S4.2, S7.2 and S2.5 (looks/<shot>_G12b_G12n_*.png).
+  - The coordinator held the shots the wrist pass touches (below). render17n2.sh stopped render17n at S2.1 by its own process group, then rendered S4.7, S6.2a, S7.1 and S7.3.
+- **The wrist fault** (the coordinator, from its wristjit.py):
+  - A: a shake of about +-0.5 cm in height nearly every frame on joined hands (S6.3/S6.4, S6.8 into S6.8a, S2.2, S2.3, S7.5, S6.2b).
+  - B: single-frame jerks of 2-3 cm (S5.8a, S2.7, S5.1, S4.6, S4.2, S3.2, S6.9, S4.7b).
+  - Present in the first candidate, G11b and G12n.
+- **Traced (A):** already in sx/C15E25n_chorus2, the solve itself (span15.py, cfg/XG6E25n.json).
+  - The hold table's angle feedback, hold_table.angle {slope_fb: true, gain_m_per_deg 0.004, drop_mps 0.15}, sets each frame's drop from the last frame's forearm slope (root_gt/blender/dance.py 6752-6782, used at 5566-5569). Its loop gain is over 2, so it oscillates at the frame rate, clamped at the largest step: 0.15 m/s / 30 = 5 mm a frame.
+  - table_hold.json in S6.4: gt.P z 1.0517, 1.0468, 1.0511, 1.0461 ... and slope -8.4, -9.8, -8.6, -10.0.
+  - **Must fix before the real re-render** (the coordinator, accepting G13), one of three ways:
+    1. a lower gain_m_per_deg, about 0.001, so the loop gain is under 1;
+    2. a damped step: half of each frame's correction (or the drop low-passed), so it can't overshoot;
+    3. the drop solved per frame (a line search on the slope) without the last frame's feedback.
+    G13's smoothing only hides the fault in the saved poses; a new solve brings it back unless this is changed.
+- **The wrist pass, wrist17.py** (v1-v6; old_wrist17_v1-v5 kept):
+  - Per main-couple hand on a region: the wrist's offset from the installed's, both from their own necks, is smoothed by a Gaussian (sigma 2, +-5 frames, no overshoot) and added back to the installed's path. The hand's turn and the elbow reference are done the same way. The arm is re-made from the shoulder (letgo17's arm_to), the fingers riding.
+  - The change eases in over 5 frames at a region's edges. Into a spliced installed passage (S3.2; S5.8a 2989-2998) the offset eases to nothing, over 10 frames for S5.8a's end (v6).
+  - Held hands: her hand is kept exactly where it is in his hand as he moved (v3), so a rigid hold stays rigid. v1's mean of the two moved half of one hand's jerk into the other. Her place in his hand is smoothed only where it jerks itself, since the B jerks are slides inside the hold (S5.8a's rel y 4.6, 7.1, 8.8, 9.0, 9.0, 6.9 cm on 2927-2932). That smoothing is tried at 1, .75, .5, .25 and 0 of itself, and dropped where the gap would leave G12n's own +-3-frame range by over 0.2 cm, or a finger would go deeper than that range plus the step's allowance (kx17.py: min(4 px, 10 mm) through the time maps).
+  - The change is scaled back per hand where it would cross the injury line (v2).
+  - Regions from wristchk17.py (the coordinator's measure, main couple; regions where a 9-frame sum is over 10 px or a frame over 4 px, +-8). Left out: the shots rendering from G12n, and runs of 15 px or less with no frame over 6 px.
+  - The rounds: G13a (mean holds), G13b (her place smoothed everywhere: gaps and depths changed in nearly every hold), G13c (failed, a key error), G13d (rigid holds), G13e (windowed limits), G13f (the allowance), G13g (verse2 with the longer ease), G13h (chorus1 from 1473 so S4.1 stays, rotation2 to 3219 so S6.2a stays).
+  - **spans_G13** links G13f's spans, verse2 from G13g, and chorus1 and rotation2 from G13h.
+- **G13's checks against G12n:**
+  - wristchk17: 8 main-couple runs over 15 px (G12n 50; max 53, was 147); 8 frames more than 6 px over the installed (313; max 11.9, was 33.7). S6.3/S6.4, S6.8 and S2.2/S2.3 are clean.
+  - fingodd: 0 ODD, 29 SNAP runs, max 7 px, as G12n.
+  - fingerjit: 265 runs (G12n 265 under the time-mapped scan), turns 42 (60). The main-couple runs over 25 px are G12n's own.
+  - chkFinal: 117 overlap frames (118); jumps 0; flips only 2856 follow1; jerks only 2519 and 3584.
+  - No new injury-line crossing; other bones unchanged (under 4e-6); no reach fails.
+  - Hands that moved over 3 cm: follow3 R 3.11 and 3.18 cm at 1780 and 1825 (S4.5/S4.6), and 3.08-3.13 at 2987-2988 (S5.8a).
+  - **Left:**
+    - S5.8a follow3 R: 2953-2964 53 px, 2982-2985 17, 2928 16. S5.8a follow3 L: 2925-2931 20.
+    - S2.7 follow3 R: 979-994 32. S2.7 lead3 L: 987-994 18.
+    - Frames over 6 px: S5.8a 2929, 2956-2958, 2961; S2.7 979, 991; S5.1 2403. In each, the hold's slide can't be smoothed further without a finger going deeper than allowed.
+    - S6.9's arm overlap: 1.27 to 1.32 cm on 9 frames, the one shot worse in checkC17.
+    - gapdrop17: 94 frames against G12b (G12n 77). The closest is 0.09 cm, S2.7 lead3 L / follow3 R.
+    - excess17 doesn't read G13's sets (the input's finger jobs are kept aside as letgo17_in.json). So deprec17.py (runDep17.sh, k_r42s7_depG13) recomputes the check: every FING and SPREAD job of G12n (rounds 1 and 2 and the spread pass), each finger's depth on G13's poses (letgo17's bodies()) on the frames the wrist pass edited, against the job's limit_mm (G12n's "now" plus X). 4728 finger-frames checked; 17 over the limit, all in held slides where her place in his hand was smoothed. wrist17 judged those against G12n's own +-3-frame range plus X, and G12n's depth there jitters with the slide (3.9, 7.4, 1.1, 3.3 mm on 2927-2930). Accepted by the coordinator as they are (a smooth wrist is worth more), and added to the fault list. Scene frames; duplicates from rounds 1 and 2 merged:
+
+      | Shot | Frame | Finger | Over by (mm) | Depth (mm) | Limit (mm) | G12n (mm) |
+      |---|---|---|---|---|---|---|
+      | S4.2 | 1484 | lead2 L index | 2.62 | 6.52 | 3.90 | 3.88 |
+      | S4.2 | 1485 | lead2 L index | 0.51 | 8.08 | 7.57 | 7.40 |
+      | S4.2 | 1483 | lead2 L index | 0.40 | 4.30 | 3.90 | 0.03 |
+      | S4.6 | 1838 | lead2 R index | 1.64 | 11.04 | 9.40 | 8.96 |
+      | S5.1 | 2465 | lead2 L index | 1.62 | 10.52 | 8.90 | 5.90 |
+      | S5.1 | 2460 | lead2 R index | 0.06 | 9.86 | 9.80 | 8.91 |
+      | S5.8a | 2927 | lead2 L index | 2.50 | 6.40 | 3.90 | 3.89 |
+      | S5.8a | 2927 | lead2 R index | 1.23 | 6.62 | 5.39 | 4.59 |
+      | S5.8a | 2959 | lead2 L index | 1.20 | 10.48 | 9.28 | 7.37 |
+      | S5.8a | 2928 | lead2 L index | 0.86 | 8.44 | 7.58 | 7.41 |
+      | S5.8a | 2958 | lead2 R index | 0.75 | 9.64 | 8.89 | 8.12 |
+      | S5.8a | 2972 | follow3 L pinky | 0.68 | 5.93 | 5.25 | 5.15 |
+      | S5.8a | 2971 | follow3 L pinky | 0.62 | 5.87 | 5.25 | 3.25 |
+      | S5.8a | 2926 | lead2 R index | 0.53 | 6.14 | 5.61 | 4.07 |
+      | S5.8a | 2925 | follow3 R pinky | 0.46 | 5.75 | 5.29 | 4.67 |
+      | S5.8a | 2926 | lead2 L index | 0.27 | 4.17 | 3.90 | 0.06 |
+      | S5.8a | 2919 | lead2 R index | 0.08 | 4.48 | 4.40 | 2.21 |
+
+  - **Fault list additions (accepted):** the wrist leftovers above (S5.8a follow3 R 53, 17 and 16 px and follow3 L 20 px; S2.7 follow3 R 32 px and lead3 L 18 px; the 8 frames over 6 px), S6.9's arm overlap (+0.05 cm on 9 frames), gapdrop's 94 frames, and the 17 finger-frames in the table.
+- **The G13 render** (render17g.sh, plan13.py's list: G13 against G12b through the time maps, less the G12n-rendered frames G13 leaves alone; patch_G13/<shot>; post17n.py v4 with G13's pieces over G12n's; started 23:10:32 on kepler):
+
+  | Shot | Frames | Shot | Frames |
+  |---|---|---|---|
+  | S6.4 | 3440-3509 | S2.2 | 521, 563-611 |
+  | S6.3 | 3396-3439 | S2.3 | 626-648, 676-699 |
+  | S5.8a | 2919-2988 | S2.4 | 700-708 |
+  | S6.8 | 3772-3841 | S3.2 | 1165-1190, 1203-1225 |
+  | S6.8a | 3842-3856 | S3.2a | 1315-1351 |
+  | S2.7 | 939-1013 | S4.5 | 1773-1835 |
+  | S4.2 | 1516-1595 | S4.7b | 2211-2263 |
+  | S4.3 | 1596-1604 | S5.2 | 2478-2481 |
+  | S5.1 | 2404-2477 | S5.8 | 2861-2891, 2901-2918 |
+  | S4.6 | 1836-1895 | S6.2 | 3178-3219 |
+  | S2.1 | 487-520 | S6.9 | 3942-3990 |
+  |  |  | S7.5 | 4384-4405 |
+  |  |  | S7.6 | 4406-4416 |
+
+  plan13 lists 1107 frames in 25 shots; S7.3's 22 were already rendered among G12n's pieces, so 24 shots render. Crops for S6.4, S5.8a, S6.8, S2.7 and S4.2.
+  - **Longer pieces (the coordinator):** with 20-frame pieces, about 2 min of loading per piece would have cost more than the frames. render17g2.sh (k_r42s7_C2_patchG13b) stopped render17g at 23:17:11, after S6.4's second piece; the third, just launched, had saved nothing. It went on from 23:17:19 with one piece per run (piece17.sh N=80, which goes on from the first missing frame after a crash). S3.2 1165-1225 and S5.8 2861-2918 were rendered whole across their gaps of 12 and 9 frames; S2.2 and S2.3 stayed two pieces each.
+  - **Rates:** step 16's per-shot rates, read from its frames' file times on kepler, matched G13's: S6.4 3.9 s a frame, S5.8a 4.3, S6.8 11.7, S2.7 23.7, S3.2a 27.0, S4.5 22.9, S7.6 2.2. My first estimate (about 02:45) used 10-13 s for the S2 and S4 shots; the revised one was about 04:35.
+- **The G13 render, results:** all 24 shots done at 04:25:17, 5 h 08 min after the restart. No crashes; badframes flagged 0 on every shot; post17n's joins rc 0 on every shot.
+  - **Joins** (mean absolute difference between neighbouring frames; neighbouring steps in brackets). Every join is within its neighbours' range, or within 0.2 of it:
+
+    | Shot | Join | Value |
+    |---|---|---|
+    | S6.4 | 3459/3460, 3479/3480, 3509/3510 (into the second candidate's G10) | 1.60 (1.26-1.64), 2.35 (1.76-2.37), 2.49 (2.27-2.53) |
+    | S6.3 | 3395/3396 | 2.44 (2.21-2.65) |
+    | S5.8a | 2988/2989 | 2.04 (1.98-2.09) |
+    | S6.8 | 3771/3772 | 3.18 (3.15-3.36) |
+    | S6.8a | 3856/3857 (the patch's end), 3885/3886, 3905/3906, 3917/3918, 3933/3934 | 1.03 (0.89-1.01), 0.57 (0.59-0.78), 1.63 (1.59-1.66), 2.26 (1.76-2.56), 1.88 (1.80-1.97) |
+    | S2.7 | 1013/1014 | 2.63 (2.03-3.05) |
+    | S4.3 | 1604/1605 | 4.61 (3.07-4.61) |
+    | S5.1 | 2403/2404 | 0.90 (0.77-0.88) |
+    | S4.6 | 1895/1896 | 1.55 (1.49-1.67) |
+    | S2.1 | 486/487 | 2.34 (2.04-2.50) |
+    | S2.2 | 521/522, 562/563, 611/612 | 1.48, 1.76, 1.90 |
+    | S2.3 | 625/626, 648/649, 675/676 | 2.30, 6.64, 7.42 (a camera move, steps 6.3-7.5) |
+    | S2.4 | 708/709 | 0.42 |
+    | S3.2 | 1164/1165, 1225/1226 | 2.07, 3.89; the joined gap 1191-1202 renders the same as the second candidate (0.00-0.01) |
+    | S3.2a | 1314/1315, 1351/1352 | 1.12, 2.12 |
+    | S4.5 | 1772/1773 | 0.83 |
+    | S4.7b | 2210/2211, 2263/2264 | 0.81, 1.25 |
+    | S5.2 | 2481/2482 | 1.62 |
+    | S5.8 | 2860/2861 | 1.58 |
+    | S6.2 | 3177/3178 | 8.79 (7.64-8.76, a camera move) |
+    | S6.9 | 3941/3942, 3990/3991 | 6.43, 5.04 |
+    | S7.5 | 4383/4384 | 0.44 |
+    | S7.6 | 4416/4417 | 0.98 |
+
+  - **Shot cuts that a movement crosses:** G13 is on both sides of every one: S4.2/S4.3 (1595/1596), S4.5/S4.6, S5.1/S5.2, S5.8/S5.8a (2918/2919), S6.3/S6.4 (3439/3440), S6.8/S6.8a (3841/3842), S2.1/S2.2, S2.3/S2.4, S7.5/S7.6. At S6.4/S6.5 (3509/3510) and S6.2/S6.2a (3219/3220), G13 doesn't change the frames after the cut, so the frames already in the edit there are the new set's.
+  - **The same as the second candidate:** S4.3's 9 frames, S2.4's 9 and S5.2's 4 render the same as the second candidate (0.00 against it). G13's change there is too small to show, or is on a dancer the shot doesn't see.
+  - **Crops** G12b over G13: looks/S6.4_G12b_G13_*, S5.8a_*, S6.8_*, S2.7_* and S4.2_* (five sheets each). In S6.4 and S4.2 the G12b row's hands jump from frame to frame, and the G13 row's hold.
+  - **Side-by-side clips** (the second candidate left, the third right, normal speed with the draft's sound, 1920x540):
+    - From the raw frames, made straight after S6.8a (clip17b.py, k_r42s7_clips17): looks/m5_c2_vs_c3_113-118.mp4 (3390-3539, 5 s) and looks/m5_c2_vs_c3_124-132.mp4 (3720-3959, 8 s; S6.9 there was still the second candidate's).
+    - From the whole videos, captions and all, after the edit (clip17c.py): looks/m5_c2_vs_c3_113-118_whole.mp4 (150 frames) and looks/m5_c2_vs_c3_124-132_whole.mp4 (240 frames).
+- **The third candidate's edit** (edit17run.sh, k_r42s7_edit17: args17n.py v2 with SKIP=S4.1,S4.2, ed17.sh, ed17_small.sh, hash17n.py, clip17c.py):
+  - renders/m5/candidate2_r42/m5_candidate3_whole.mp4: 41,972,400 bytes, 7968 frames at 30 fps, 265.62 s, as the second candidate's. The slices are 2397, 2070, 1315 and 2186 frames, all overlays in, none unrendered.
+  - The small copy, m5_candidate3_whole_small.mp4: 30,161,508 bytes (28.8 MiB), 787 kbit/s, 7968 frames.
+  - **Edit frames per source** (class shots, 4205 frames, the three 20-frame inserts included):
+
+    | Source | Frames |
+    |---|---|
+    | G13 | 1107 |
+    | G12n | 152 |
+    | G12b (S6.8a 3886-3917) | 32 |
+    | Step 16's patches | 246 |
+    | The second candidate's own renders and the reused shots | 2668 |
+
+  - **Hash (hash17n.py):** of the 2914 edit frames outside step 17's patches, 2854 have the second candidate's source and the same md5 for the edit frame. The other 60 are the three inserts, S4.7d 2026-2045, S6.9a 3953-3972 and S7.2a 4114-4133. Neither candidate's edit has burned-in frames for them, so hash17n.py finds no file to compare. Their links lead to the same first-candidate files (0 source differences). The 1291 patch frames: 1249 differ from the second candidate and 42 are the same.
+  - **vidcheck.py** (against the first candidate's video, as for the second; k_r42s7_vidchk17b):
+    - On kepler it first failed (k_r42s7_vidchk17): 31 of the first candidate's frame folders were missing there. They were copied over (1.45 GB).
+    - The whole video: 7968 frames; flagged only S4.1 (surprise 1.36 at 1473) and S6.9 (1.16 at 3972). Outside the class shots: 3823 frames, median 0.000, max 0.595 at 6430, 47 over 0.5. No frame is flat in the new video only, and 14 are flat in both. All of this matches the coordinator's run on the second candidate (scratch/m5_review/r42_s8/vidcheck_1.txt: S4.1 1.36 at 1473, S6.9 1.01 at 3972, the same outside line). S6.9's rise to 1.16 is at the S6.9a insert's last frame, where S6.9's own frames, now changed by G13, are compared against a picture the insert covers.
+    - The small copy: flagged S3.1, S4.1, S4.6a, S6.2 and S6.9 at 1.04-1.54. The video differs from the reference by about 1 where the frames differ by 0.01-0.3, which is the copy's compression. The second candidate's small copy, run the same way (k_r42s7_vidchk17c), flags S2.2, S3.1, S4.1, S4.6a, S5.7 and S6.2 at 1.01-1.56. Outside the class shots: 267 over 0.5 (the second's small copy: 266); no frame flat in the new video only.
+- **Disk:** this box fell to 45 GB free while the edit ran (63 GB at the start; this session's copies back were about 1 GB), which is under the 60 GB line. The third candidate's edit folder (edit3, about 2.4 GB) stays on kepler only.
+- **Power** (kepler, GPU only, no UPS there; Wh):
+  - Finger rounds: C17uv 290 s, 1.893; C17w (set aside) 44 s, 0.296; C17x 43 s, 0.300; C17y 12 s, 0.259.
+  - Finger checks: chkN17n2 41 s, 0.189; chkN17n 41 s, 0.217; chkN17nf 45 s, 0.343.
+  - Wrist rounds:
+
+    | Run | Time | Energy (Wh) |
+    |---|---|---|
+    | G13t | 29 s | 0.492 |
+    | G13a | 96 s | 1.145 |
+    | G13b | 110 s | 1.136 |
+    | G13c | 124 s | 1.071 |
+    | G13d | 139 s | 2.786 |
+    | G13e | 133 s | 1.420 |
+    | G13dbg | 31 s | 0.630 |
+    | G13f | 130 s | 1.212 |
+    | G13g | 61 s | 1.037 |
+    | G13h | 58 s | 0.392 |
+
+  - Wrist checks: chkG13f 48 s, 1.268; chkG12nt 14 s, 0.092; chkG13 48 s, 0.912.
+  - The G12n render:
+    - k_r42s7_C2_patchG12n was stopped by render17n2 as planned and has no power line. Its follower k_r42s7_post17n, which ran over the same time, logged "Power, whole run: 1598 s; GPU 22.419 Wh, mean 50.4 W, peak 124.41 W".
+    - k_r42s7_C2_patchG12n2 logged "Power, whole run: 2210 s; GPU 31.645 Wh, mean 51.5 W, peak 145.68 W". It overlaps the wrist rounds, which ran beside it, so their GPU figures include the render's draw.
+  - k_r42s7_C2_patchG12nt (the first time-mapped S4.2/S4.3 render) was stopped before it began.
+  - The G13 render: k_r42s7_C2_patchG13 (20-frame pieces, S6.4 3440-3479) was stopped by render17g2 and has no power line. k_r42s7_C2_patchG13b logged "Power, whole run: 18505 s; GPU 349.117 Wh, mean 67.9 W, peak 141.46 W, peak 4027.0 MiB".
+  - Beside it: the depth recheck k_r42s7_depG13 73 s, 0.578; the raw clips k_r42s7_clips17 12 s, 0.051. Both ran during the render, so their GPU figures include the render's draw.
+  - After it: the edit and its checks k_r42s7_edit17 489 s, 3.473; vidcheck's failed first try k_r42s7_vidchk17 18 s, 0.119; vidcheck k_r42s7_vidchk17b 297 s, 1.973; the second candidate's small copy checked the same way, k_r42s7_vidchk17c 152 s, 1.016.
+- **Slips:**
+  - My time-map miss (above), and S4.2's first G12n frames rendered for nothing.
+  - post17n v1's crops split per piece: S5.8a's six sheets stay as made.
+  - wrist17 v3 failed in five spans on a missing follow side (G13c, nothing used).
+  - I edited wrist17.py for v5 before keeping v4. v4 was copied back from kepler's copy as old_wrist17_v4.py.
+  - G13g's links were made with kepler's own home path. spans_G13 links with the shared one.
+  - My render estimates: about 80-90 min at first, without the loading. After the restart I said 02:45 from the coordinator's per-frame figures; the S2-S4 shots render 18-27 s a frame, and the render ended at 04:25.
+  - render17g2 first called clip17.py, the name of my earlier S6.8a clip script. Its `test ! -e` guard had kept the new script from being written, so the call failed (KeyError) and nothing was overwritten. The new script is clip17b.py.
+  - edit17run.sh called vidcheck.py on kepler before it had been copied there, and then before the first candidate's frames were all there. Both runs failed without output; the third run (vidchk17b) is the one reported.
+
+#### Lead agent's review
+- **How I checked:** each pose set with my own scans before it was rendered, then the finished frames beside the second candidate's, cropped to the hands. Scripts in `scratch/m5_review/r42_s8/` and `r42_s10/`; notes in `r42_s9/review220_notes.md`.
+- **What the human saw at 2:10, and the cause:**
+  - The fingers opened, closed and opened again at each let-go: the release plays three finger poses one after another. S6.8a now parts once for each hand (G12b).
+  - The joined wrists shook, in S6.8 just before and in S6.8a's first ten frames. The solver sets each frame's hand height from the last frame's forearm angle, and overshoots every time.
+- **My misses:**
+  - I had passed S6.4, S5.8a and S6.8 from still pictures in production logs 218 and 219. A still can't show a shake, and my scans read single frames, or movement over 10 cm.
+  - The song-wide brief let one-way finger changes through even when they took one frame.
+  - The first 2:10 clip, sent at about 20:15, still had the wrist shake at its start. The clips sent at 23:58 don't.
+  - I passed on a render time of 85 minutes without checking it, then gave 03:30-04:30 from two shots' speeds. The render took 5 h 8 min.
+- **What the new scans say** (main couple, against the installed), before the song-wide passes and in G13:
+  - one-frame finger snaps: 120 runs to 29, none over 7 px; no odd fingers;
+  - S5.8a's worst finger run: 104 px to 27;
+  - wrist runs over about 10 px: 109 to 54; the worst 146 px to 53 (S5.8a);
+  - arm overlaps 118 couple-frames to 117; no jumps; no new hand flips.
+- **Measured in the pictures themselves** (`pixshake.py`: how unevenly the hands move up and down, px a frame), second candidate to third:
+
+  | Shot | Frames | Before | After |
+  |---|---|---|---|
+  | S6.4 | 3470-3482 | 11.05 | 0.25 |
+  | S6.4 | 3483-3509 | 3.36 | 0.55 |
+  | S6.8 | 3785-3799 | 2.95 | 0.15 |
+  | S6.8 | 3800-3816 | 3.01 | 0.10 |
+  | S6.8 | 3817-3832 | 2.15 | 0.15 |
+  | S6.8a | 3842-3856 | 1.03 | 0.23 |
+  | S5.8a | 2925-2936 | 8.30 | 1.22 |
+  | S5.8a | 2952-2966 | 6.47 | 2.22 |
+  | S4.2 | 1526-1550 | 0.96 | 0.33 |
+  | S4.2 | 1556-1594 | 0.50 | 0.19 |
+  | S5.1 | 2440-2465 | 0.71 | 0.31 |
+  | S4.6 | 1840-1880 | 1.21 | 0.41 |
+  | S2.7 | 985-1000 | 1.25 | 0.84 |
+  | S2.7 | 955-978 | 0.49 | 0.57 |
+
+- **All patched shots looked at and accepted,** arms and hands. In four (S2.4, S4.3, S5.2, S7.6) the change is too small to see.
+- **The finished video** (`editchk.py`, from the delivered files):
+  - 7968 frames, 265.6 s. In all 1291 patched frames, wherever the picture changed it is the patch's. The other 6677 differ from the second candidate's by at most 1.1 of 255, the encoder's noise.
+  - The sound track is the second candidate's bit for bit. In the small copy it is 0.0 ms off the draft wav at 20, 70, 130, 200 and 240 s.
+  - S6.8 and S6.8a looked at once more in the small copy itself.
+- **Still wrong, as told to the human:**
+  - 1:38 (S5.8a, 2952-2965) and 0:33 (S2.7, 979-994): a small slide of her hand in his is left.
+  - 2:11-2:18 (S6.9, S7.2): her hand lifts up to 2.7 cm off his arm for a moment.
+  - From production log 219, unchanged: 0:58 her hand turns over on the tuck; 1:36 her hands hover over his; 2:18-2:21 her hand across her face, their hands apart at the frame's edge.
+- **Not told, small:** the leads' slide on the sugar push; thumbs a little quick; the 17 finger-frames in part 44's table; S6.9's 0.05 cm.
+- **Disk:** the drop to 45 GB free on this machine is mostly Ignore All's own new assets (about 17 GB since 23:00), not this run. The final poses (spans_G13 and the sets it links to) and the rig's step 17 scripts are now on both machines; the third edit's folder is only on kepler.
+- **Power, step 17 on kepler, all 84 runs** (their 1 s samples together, each second counted once; GPU only, no UPS): 29,865 s with a run going, 456.2 Wh, mean 55.0 W, peak 145.94 W.
+- **Sent to the human** at about 04:50: `renders/m5/candidate2_r42/m5_candidate3_whole_small.mp4` (4:25, sound), with the list above and production log 219's two questions, still open: S3.2's spin or their hold back, and whether to put this version's dance shots into the current video.
+- **Next:** the human's answers. Before the real re-render: the hold table's feedback (decisions 237), and S7.3-S7.6's right/left pair.

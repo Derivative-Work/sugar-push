@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s7_C2_patchG12n2",
+  "run": {
+    "window": [
+      "2026-12-23T22:33:40-05:00",
+      "2026-12-23T23:10:30-05:00"
+    ],
+    "seconds": 2210.0,
+    "gpu": {
+      "energy_wh": 31.645,
+      "samples": 2192,
+      "peak_power_w": 145.68,
+      "mean_power_w": 51.5,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 617,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T22:33:43-05:00",
+        "2026-12-23T23:10:27-05:00"
+      ],
+      "seconds": 2204.0,
+      "gpu": {
+        "energy_wh": 31.612,
+        "samples": 2185,
+        "peak_power_w": 145.68,
+        "mean_power_w": 51.6,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 615,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s7_C2_patchG12n2.sh"
+    }
+  ]
+}

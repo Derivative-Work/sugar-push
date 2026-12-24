@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s7_letgo7",
+  "run": {
+    "window": [
+      "2026-12-23T19:20:28-05:00",
+      "2026-12-23T19:21:16-05:00"
+    ],
+    "seconds": 48.1,
+    "gpu": {
+      "energy_wh": 0.337,
+      "samples": 49,
+      "peak_power_w": 44.87,
+      "mean_power_w": 25.3,
+      "peak_mem_mib": 272.0,
+      "peak_util_pct": 1.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 14,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T19:20:31-05:00",
+        "2026-12-23T19:21:14-05:00"
+      ],
+      "seconds": 43.0,
+      "gpu": {
+        "energy_wh": 0.287,
+        "samples": 43,
+        "peak_power_w": 44.86,
+        "mean_power_w": 24.7,
+        "peak_mem_mib": 272.0,
+        "peak_util_pct": 1.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 11,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s7_letgo7.sh"
+    }
+  ]
+}
