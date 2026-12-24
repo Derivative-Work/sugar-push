@@ -1,0 +1,386 @@
+{
+ "shot": "S5.8a",
+ "variant": null,
+ "year": "2019-2025",
+ "frames": [
+  2919,
+  2998
+ ],
+ "ltx_window": [
+  2919,
+  2999
+ ],
+ "n_frames": 81,
+ "lens_mm": 99.3,
+ "camera_first": [
+  0.052,
+  -0.028,
+  1.1
+ ],
+ "camera_last": [
+  0.515,
+  -0.052,
+  1.1
+ ],
+ "camera_path_m": 0.534,
+ "main_couple": [
+  "follow3",
+  "lead2"
+ ],
+ "hidden": [
+  "follow4",
+  "lead3"
+ ],
+ "keys": {
+  "first": {
+   "frame": 2919,
+   "rig_frame": 2919.0,
+   "people": {
+    "follow1": {
+     "view": "head",
+     "facing": "front",
+     "px": [
+      791.6,
+      95.8
+     ],
+     "r": 62.3,
+     "face_deg": 28.4,
+     "dist": 7.39,
+     "vis_frac": 0.51
+    },
+    "follow2": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      619.7,
+      -10.8
+     ],
+     "r": 102.3,
+     "face_deg": 69.4,
+     "dist": 4.51,
+     "vis_frac": 0.73
+    },
+    "follow3": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      -15.8,
+      -236.8
+     ],
+     "r": 187.5,
+     "face_deg": 76.5,
+     "dist": 2.52,
+     "vis_frac": 1.0
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      463.5,
+      -149.2
+     ],
+     "r": 93.7,
+     "face_deg": 108.0,
+     "dist": 4.96,
+     "vis_frac": 0.37
+    },
+    "lead2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1104.9,
+      -367.4
+     ],
+     "r": 190.8,
+     "face_deg": 83.7,
+     "dist": 2.48,
+     "vis_frac": 1.0
+    }
+   }
+  },
+  "mid": {
+   "frame": 2958,
+   "rig_frame": 2958.0,
+   "people": {
+    "follow1": {
+     "view": "part",
+     "facing": "three-quarter",
+     "px": [
+      305.0,
+      103.4
+     ],
+     "r": 62.6,
+     "face_deg": 74.3,
+     "dist": 7.38,
+     "vis_frac": 0.17
+    },
+    "follow2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      230.5,
+      19.9
+     ],
+     "r": 98.3,
+     "face_deg": 94.3,
+     "dist": 4.72,
+     "vis_frac": 0.26
+    },
+    "follow3": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      41.6,
+      -254.7
+     ],
+     "r": 194.2,
+     "face_deg": 84.5,
+     "dist": 2.43,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "part",
+     "facing": "profile",
+     "px": [
+      770.7,
+      38.0
+     ],
+     "r": 64.1,
+     "face_deg": 96.8,
+     "dist": 7.19,
+     "vis_frac": 0.21
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      808.6,
+      -147.7
+     ],
+     "r": 95.7,
+     "face_deg": 74.5,
+     "dist": 4.85,
+     "vis_frac": 0.61
+    },
+    "lead2": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      1077.3,
+      -361.8
+     ],
+     "r": 190.3,
+     "face_deg": 77.4,
+     "dist": 2.48,
+     "vis_frac": 1.0
+    }
+   }
+  },
+  "last": {
+   "frame": 2999,
+   "rig_frame": 2999.0,
+   "people": {
+    "follow1": {
+     "view": "part",
+     "facing": "profile",
+     "px": [
+      248.0,
+      94.7
+     ],
+     "r": 64.7,
+     "face_deg": 86.9,
+     "dist": 7.16,
+     "vis_frac": 0.07
+    },
+    "follow2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      207.2,
+      17.1
+     ],
+     "r": 93.5,
+     "face_deg": 83.4,
+     "dist": 4.97,
+     "vis_frac": 0.37
+    },
+    "follow3": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      -68.7,
+      -198.9
+     ],
+     "r": 181.6,
+     "face_deg": 84.4,
+     "dist": 2.61,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      883.7,
+      36.0
+     ],
+     "r": 64.1,
+     "face_deg": 81.9,
+     "dist": 7.21,
+     "vis_frac": 0.29
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      932.7,
+      -150.0
+     ],
+     "r": 96.1,
+     "face_deg": 90.0,
+     "dist": 4.84,
+     "vis_frac": 1.0
+    },
+    "lead2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1467.5,
+      -373.1
+     ],
+     "r": 194.1,
+     "face_deg": 83.5,
+     "dist": 2.48,
+     "vis_frac": 1.0
+    }
+   }
+  }
+ },
+ "checks": {
+  "1_follow": {
+   "mode": "part",
+   "share": 1.0,
+   "keys": [
+    "body/three-quarter/188px",
+    "body/profile/182px"
+   ],
+   "pass": true,
+   "keys_face_deg": [
+    76.5,
+    84.4
+   ],
+   "hidden": false
+  },
+  "2_dark": {
+   "share": 1.0,
+   "keys": [
+    [
+     "follow1",
+     "follow2",
+     "lead1"
+    ],
+    [
+     "follow1",
+     "follow2",
+     "lead1"
+    ]
+   ],
+   "pass": true,
+   "hidden_dark": [
+    "follow4"
+   ]
+  },
+  "3_behind": {
+   "pass": true,
+   "behind": [],
+   "behind_small": [],
+   "above": []
+  },
+  "4_q19": {
+   "rows": [
+    {
+     "who": "follow1",
+     "dark": true,
+     "mixed": false,
+     "r_1280": 62.3,
+     "r_1920": 93.4,
+     "keys": {
+      "first": 62.3
+     },
+     "min_in_shot": 61.8,
+     "flag": false
+    },
+    {
+     "who": "follow2",
+     "dark": true,
+     "mixed": false,
+     "r_1280": 93.5,
+     "r_1920": 140.2,
+     "keys": {
+      "first": 102.3,
+      "last": 93.5
+     },
+     "min_in_shot": 94.7,
+     "flag": false
+    },
+    {
+     "who": "lead1",
+     "dark": true,
+     "mixed": false,
+     "r_1280": 93.7,
+     "r_1920": 140.6,
+     "keys": {
+      "first": 93.7,
+      "last": 96.1
+     },
+     "min_in_shot": 93.5,
+     "flag": false
+    }
+   ],
+   "flagged": []
+  },
+  "5_crew": {
+   "min_m": 2.18,
+   "who": "follow5",
+   "pass": true,
+   "hidden_within_2m": [
+    "follow4 0.02 m",
+    "lead3 0.07 m"
+   ]
+  },
+  "6_cut": {
+   "beat": 146.0,
+   "count8": 3,
+   "lands": "off",
+   "item": "SP 144: beat 2.00 in"
+  },
+  "7_needs": [
+   {
+    "check": "push",
+    "what": "she settles back into the push",
+    "plan": "covered",
+    "measure": "the couple in view 100%",
+    "ok": true
+   },
+   {
+    "check": "hands_joined",
+    "what": "their hands, close",
+    "plan": "covered",
+    "measure": "both pairs of hands in frame 90%, a hand of each 98%",
+    "ok": true
+   }
+  ],
+  "landmarks": {},
+  "landmarks_pass": true,
+  "banned_figs": [],
+  "hands": {
+   "max_px": 285.1,
+   "couples_12px": [
+    "lead0+follow1",
+    "lead1+follow2",
+    "lead2+follow3"
+   ]
+  },
+  "required": {},
+  "required_pass": true
+ }
+}

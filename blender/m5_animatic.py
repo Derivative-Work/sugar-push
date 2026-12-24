@@ -46,6 +46,86 @@ AN = json.loads((ROOT / "config" / "m5_animatic.json").read_text())
 # (the rig: the pinned copy, or, for a sweep of a solve that isn't installed, another root laid out the same way: M5_RIG_ROOT, with
 # GRIP_JSON for its grip; scripts/m5/skin_bake.py --rig. Never for a render)
 PIN = Path(os.environ["M5_RIG_ROOT"]) if os.environ.get("M5_RIG_ROOT") else ROOT / AN["rig_pin"]["dir"]
+
+
+# (decisions 238: a shot in one of config class_replay's windows (round 42's, frames 322-4466) replays the installed round 42 poses
+# on their own pin (blender/pins/r42_G13: replay only), the class never solved fresh there; every other window keeps rig_pin as
+# before. Chosen here, before the rig is imported, from the shot's song frames; do_shot checks the scene's window agrees. Anything
+# missing or not matching its sha256 stops the render: there is no fallback to a solve.)
+CR = AN.get("class_replay")
+
+
+def _cr_args():
+    av = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    o = {}
+    for i, x in enumerate(av):
+        for k in ("--shot", "--what", "--window"):
+            if x == k and i + 1 < len(av):
+                o[k] = av[i + 1]
+            elif x.startswith(k + "="):
+                o[k] = x.split("=", 1)[1]
+    return o
+
+
+def _cr_window():
+    """The class_replay window a shot render (or a check of a window) is in, or None."""
+    if not CR:
+        return None
+    a_ = _cr_args()
+    wins = set(CR["windows"])
+    if a_.get("--what") in ("classcheck", "poses") and a_.get("--window") in wins:
+        if a_.get("--what") == "classcheck":
+            raise SystemExit(f"class_replay: {a_['--window']}'s class is the installed replay (decisions 238), not a solve to check")
+        return None          # (the crowd's poses: the class isn't solved there)
+    sid = a_.get("--shot")
+    if a_.get("--what") != "shot" or not sid:
+        return None
+    cr_ = ROOT / AN["cameras_snapshot"]["dir"] if AN.get("cameras_snapshot") else ROOT
+    C_ = json.loads((cr_ / "config" / "m5_cameras.json").read_text())["shots"][sid]
+    f0_, f1_ = C_["frames"]
+    ws = {k for k, v in AN["spans"].items() if not k.startswith("_") and v["frames"][0] <= f1_ and f0_ <= v["frames"][1]}
+    if ws & wins and not ws <= wins:
+        raise SystemExit(f"class_replay: {sid} ({f0_}-{f1_}) crosses into windows {sorted(ws - wins)} outside the replay's")
+    return sorted(ws)[0] if ws & wins else None
+
+
+def _sha(p):
+    import hashlib
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+REPLAY_WIN = _cr_window()
+if REPLAY_WIN:
+    if os.environ.get("M5_RIG_ROOT"):
+        raise SystemExit("class_replay: M5_RIG_ROOT is set on a shot the installed replay renders")
+    PIN = ROOT / CR["pin"]["dir"]
+    PJ_ = json.loads((PIN / "PIN.json").read_text())
+    if PJ_.get("commit") != CR["pin"]["commit"]:
+        raise SystemExit(f"class_replay: {PIN}/PIN.json is {PJ_.get('commit')}, the config wants {CR['pin']['commit']}")
+    for rel_, e_ in PJ_["files"].items():
+        if _sha(PIN / rel_) != e_["sha256"]:
+            raise SystemExit(f"class_replay: {PIN / rel_} doesn't match its sha256 in PIN.json")
+    for f_ in CR["pin"]["files"]:
+        want_ = (ROOT / CR["pin"]["from"] / (Path(f_).name + ".sha256")).read_text().split()[0]
+        if _sha(PIN / f_) != want_ or PJ_["files"][f_]["sha256"] != want_:
+            raise SystemExit(f"class_replay: {PIN / f_} isn't {CR['pin']['from']}'s")
+    RD_ = ROOT / CR["replay_dir"]
+    RJ_ = json.loads((RD_ / "REPLAY.json").read_text())
+    for w_ in CR["windows"]:
+        b_ = AN["spans"][w_]["class"]
+        for p_ in (RD_ / f"{b_[0]}_{b_[1]}" / "rec15.pkl", ROOT / "renders" / "m3" / "dance" / w_ / "joints.npz"):
+            if not p_.exists():
+                raise SystemExit(f"class_replay: {p_} is missing")
+    b_ = AN["spans"][REPLAY_WIN]["class"]
+    for nm_ in ("rec15.pkl", "joints.npz"):
+        p_ = RD_ / f"{b_[0]}_{b_[1]}" / nm_
+        if _sha(p_) != RJ_["windows"][REPLAY_WIN][nm_]:
+            raise SystemExit(f"class_replay: {p_} doesn't match its sha256 in {RD_}/REPLAY.json")
+    os.environ["CAND_REPLAY"] = str(RD_)            # (the pinned dance.py's add_dancers replays <bar0>_<bar1>/rec15.pkl, or stops)
+    os.environ["M5_NO_THUMB_TUCK"] = "1"            # (round 42 holds the thumb itself: the tuck stays off, as the candidates rendered)
+    print(f"M5ANIM class_replay {REPLAY_WIN}: pin {PIN} ({CR['pin']['commit']}), replay {RD_}", flush=True)
+elif os.environ.get("CAND_REPLAY"):
+    raise SystemExit("CAND_REPLAY is set outside class_replay's windows")
 if not (PIN / "blender" / "dance.py").exists():
     raise SystemExit(f"no rig pin at {PIN}: run scripts/m5/animatic.py pin")
 sys.path.insert(0, str(HERE))
@@ -2121,6 +2201,8 @@ def do_shot(a):
     if window_of(int(math.ceil(t_hi))) != win:
         raise SystemExit(f"{sid}: scene times {t_lo}-{t_hi} cross span windows")
     W = AN["spans"][win]
+    if CR and (win in CR["windows"]) != bool(REPLAY_WIN):
+        raise SystemExit(f"class_replay: {sid}'s scene is in {win}, its song frames chose {REPLAY_WIN or 'the rig pin'}")
     sd = OUT / sid if a.variant is None else OUT / sid / f"variant_k{a.variant}"
     if a.out:                # (stills and tests: their own folder, the shot's own frames untouched)
         sd = ROOT / a.out / sid
@@ -2135,7 +2217,9 @@ def do_shot(a):
     cp_ = CAM_ROOT / C["path"] if C.get("path") and not paper and not OV else None
     log["camera_file"] = ({"path": C.get("path"), "sha256_16": hashlib.sha256(cp_.read_bytes()).hexdigest()[:16],
                            "from": str(CAM_ROOT.relative_to(ROOT)) if CAM_ROOT != ROOT else "live"} if cp_ and cp_.exists() else None)
-    log["rig_pin"] = AN["rig_pin"]["commit"]
+    log["rig_pin"] = CR["pin"]["commit"] if REPLAY_WIN else AN["rig_pin"]["commit"]
+    if REPLAY_WIN:
+        log["class_replay"] = {"window": REPLAY_WIN, "replay_dir": CR["replay_dir"], "pin": CR["pin"]["dir"], "thumb_tuck": "off"}
     pid_dir = PID_DIR
     pid_dir.mkdir(parents=True, exist_ok=True)
     (pid_dir / f"{os.getpid()}.pid").write_text(sid)

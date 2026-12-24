@@ -22,6 +22,31 @@
   "dir": "scratch/m5_animatic/pinroot",
   "_what": "the accepted rig (round 31 as committed; dance.py, dance_steps.py and dance.json last changed at round 30, 96f411b) pinned while round 32 edits the working copies: these files from the commit into dir/<path>, every other top-level entry of the repo symlinked into dir (so the pinned modules' ROOT is dir, their footwork caches hit cache/dance_plan/ as committed, and the rest of config/ is the working one). blender/m5_animatic.py imports dance and dance_steps from dir/blender before anything else. M5_PIN=scratch (blender/m5_crowd.py) is the precedent"
  },
+ "class_replay": {
+  "_doc": "decisions 238: the third candidate's class poses installed (round 42, spans_G13; renders/m3/dance/<window>/joints.npz and rec15.pkl). A shot in these windows replays them on round 42's frozen rig (blender/pins/r42_G13, replay only: its hold table keeps decisions 237's feedback fault, so never a new solve), with the thumb tuck off, as the candidates rendered. blender/m5_animatic.py chooses this pin from the shot's song frames, checks PIN.json's and REPLAY.json's sha256, and stops if anything is missing or differs; there is no fallback to a solve. Every other window keeps rig_pin.",
+  "windows": [
+   "verse1",
+   "rotation1",
+   "chorus1",
+   "chorus1_tail",
+   "verse2",
+   "rotation2",
+   "chorus2",
+   "verse3"
+  ],
+  "pin": {
+   "commit": "r42_G13",
+   "dir": "scratch/m5_animatic/pinroot_r42",
+   "from": "blender/pins/r42_G13",
+   "files": [
+    "blender/dance.py",
+    "blender/dance_steps.py",
+    "config/grip_rig.json"
+   ]
+  },
+  "replay_dir": "renders/m3/dance/replay_G13",
+  "thumb_tuck": "off"
+ },
  "out": "renders/m5/animatic",
  "size": [
   960,

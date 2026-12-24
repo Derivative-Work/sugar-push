@@ -48042,3 +48042,36 @@ Reads only, in numpy, single processes (the longest about 17 minutes); no Blende
 - **Power, step 17 on kepler, all 84 runs** (their 1 s samples together, each second counted once; GPU only, no UPS): 29,865 s with a run going, 456.2 Wh, mean 55.0 W, peak 145.94 W.
 - **Sent to the human** at about 04:50: `renders/m5/candidate2_r42/m5_candidate3_whole_small.mp4` (4:25, sound), with the list above and production log 219's two questions, still open: S3.2's spin or their hold back, and whether to put this version's dance shots into the current video.
 - **Next:** the human's answers. Before the real re-render: the hold table's feedback (decisions 237), and S7.3-S7.6's right/left pair.
+
+## 221. 2026-12-24 — M5: the third candidate installed (human interventions 106): the 54 class shots, round 42's poses with a replay of their own, two cameras, the slices and a whole video; the old ones archived, every move listed (built by a subagent, reviewed by the agent; decisions 238)
+
+2026-12-24 05:18 to 06:20, step 18 part A. Scripts and outputs in `scratch/m3_dance/r42/s18/` (install18.py, proof18.py, install18_run.txt, proof18_out.txt); my checks in `scratch/m5_review/r42_s10/` (instchk.py, mansplice.py, review221_notes.md). Command: `install18.py LOCK=1`, 06:10:33-06:10:43 on this machine.
+
+- **What went in:**
+  - **Shots:** all 54 in `renders/m5/animatic/`, 4,205 frames, hard links to the frames the third candidate was cut from (production log 220). Five of them (S2.6, S7.4, S4.7d, S6.9a, S7.2a) are still the first candidate's renders, as the human saw them; no class dancer is in frame there.
+  - **Poses:** spans_G13 in `renders/m3/dance/<window>/` for the eight windows from verse 1 to verse 3 (322-4466), the recorded keys (`rec15.pkl`) beside the joints. The M3 review's guides and previews there are still round 41's; a PROVENANCE.json in each window says so.
+  - **A replay:** a shot in those windows now plays the recorded poses on round 42's own rig (`blender/pins/r42_G13`, config `class_replay`) and never solves the class again. It checks every file's sha256 and stops if one is missing or different. That rig still has the hold table's feedback fault (decisions 237), so it is for replay only. Every other window keeps pin 61ff588.
+  - **Cameras:** S5.8a and S6.4 as re-aimed in step 16. The other 79 are unchanged.
+  - **The four slices,** their review sheets, and a whole video, `renders/m5/animatic/m5_animatic_whole.mp4`, the same file as `m5_candidate3_whole.mp4` (sha256 5233aef7…).
+- **What came out:** the old shots, slices, cameras and configs to `archive/m5_animatic_superseded/*_before_decisions238/`, the old joints to `archive/m3_dance_round42/`. Nothing deleted. Every move and link is one line of `install_d238.tsv` (8,647 lines; a copy is tracked in `archive/m5_animatic_superseded/`), so it can be undone.
+- **Tested before anything moved,** on `kepler`, through the installed path:
+  - S6.4 3479: pixel for pixel the candidate's frame;
+  - S2.2 570: at most 3 levels off, as much as the candidate's own rerun;
+  - S8.3 4728 and S11.1 6310, outside the windows: the new script against the old one, at most 3 and 4 levels, no pixel over 8.
+
+#### Lead agent's review
+- **The plan:** I compared all 81 cameras' contents; only S5.8a and S6.4 differ, as the rig said. The four other rig modules are identical. I read the renderer's change and the install script in full before saying yes.
+- **After the install:**
+  - 400 random lines of the list re-hashed: all right. No target missing, no broken link, 54 old folders in the archive.
+  - Every installed edit frame (4,145) against the video the human approved: the differences are the overlays, which go on later. The largest is S5.6's pop-up, looked at.
+  - The installed joints equal G13's in the four windows I compared.
+- **A slip of the rig's, put right:** locking its new rig folder, it ran `chmod a-w` on a glob that followed the folder's links, and 41 of the project's own scripts and configs went read-only. It took that for a guard, stopped and asked. I found the command in its record, read the old modes (664, all 41) from `kepler`'s copy and restored them. No contents changed.
+- **Two slips of mine:** my first camera count (30) included an old trial folder; my first picture check numbered the edit frames wrongly.
+- **Noted:**
+  - S11.1's installed frames can't be reproduced by today's script: they were rendered before the thumb tuck. It is re-rendered in step 18 anyway.
+  - S4.1's line along the joined hands (0:49) was drawn for round 41's hands. It now runs 5-10 px (at 960x540) above them. It reads; redraw it with the next overlay layer.
+  - The installed frames, videos, joints and recorded poses are read-only, because they share their bytes with the candidate's files.
+- **Manifest:** the moved files have their new paths, the new ones are added, and ten stale lines are gone (files archived on 2026-12-01).
+- **Disk:** 39 GiB free here after it. The third edit's folder was copied from `kepler` (2.4 GB).
+- **Power:** the test renders' lines come with the rig's part 45, in the next entry.
+- **Next:** step 18 parts B and C, the hands at the end of the song. Stills go to the human first.
