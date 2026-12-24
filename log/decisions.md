@@ -5079,3 +5079,21 @@ Decisions 236; human interventions 54-56, 105.
 - **Before the real re-render,** the solver's hold table must be fixed (its slope feedback, `gain_m_per_deg` 0.004, overshoots and swings at the frame rate). The wrist pass only repairs the saved poses; a new solve would bring the shake back.
 - **From here on,** every pose set gets the finger and wrist movement scans (`fingerjit.py`, `fingodd.py`, `wristjit.py`) before any render, and every rendered hand shot is measured in the pictures (`pixshake.py`). Still pictures can't show a shake.
 - **Nothing is installed.**
+
+## 238. 2026-12-24 — The third candidate goes in; the last part of the song gets the hold too, then a closer one that can merge, and the freeze a camera that shows the hands (agent, from human interventions 106; for M5)
+
+Decisions 40, 42, 235-237; human interventions 54-59, 106.
+
+**Why the end is wrong** (`endgap.py`, `scratch/m5_review/r42_s10/`):
+- Round 42's hold covers 322-4466 (S1.4 to S7.6). The clone floor (4467-5346, S8.1 to S9.8) and the last section (6270-7343, S11.1 to S12.3) still have round 41's grip: his fist, her fingers hanging over it.
+- There, at most one or two of her fingers come within 1.6 cm of his hand, bone to bone, and on many frames none. In chorus 2 as fixed, two or three do on each hand.
+- The merged clasp of decisions 38-40 joins the hands' own meshes where they touch. With one touching point it can only make a thin bridge.
+- **S12.3 doesn't show the hands at all:** her back covers them, for the 8.8 s that are meant to show "her hand fused to whoever is there". Decisions 40 asked for a frame where the hands read.
+
+**Rulings:**
+- **Installed:** the third candidate's class shots and its poses (spans_G13), S3.2's spin with them. What they replace goes to `archive/`. Decisions 235's "D29 is kept to go back in" ends.
+- **Step 18, part one:** the main couple and the clone couple get the open hold of human interventions 54-56 in both windows, from chorus 2's own hold where it fits, on the saved poses, under decisions 236-237's rules (one movement per let-go, no shake, no arm through an arm).
+- **Step 18, part two, the merge:** where the cut list fuses the hands (S9.8, S11.1-S11.3, S12.2a, S12.3) her hand settles further into his: her fingers lie along his fingers and palm, so the two meshes meet over an area and can be grown together. It grows from S9.8 to S12.3, the peak. Never a grab, and never her hand between two parts of his (human interventions 56): the merge is in the skin, not the grip. Nothing that reads as a wound.
+- **The merged clasp is shown before the shots are made:** stills of S9.8, S11.3, S12.2a and S12.3 with and without the merged skin go to the human first.
+- **S12.3 gets a camera that shows the hands,** with the lit window across the street still in the frame.
+- **On `kepler`,** under decisions 233's limits. Whether the generator keeps the merge can only be tested on this machine's GPU; one or two stills, when it is free.

@@ -1489,3 +1489,15 @@ Append-only. Every human action: when, what, and why.
 - **Shown before:** the second candidate of the whole video (`renders/m5/candidate2_r42/m5_candidate2_whole_small.mp4`, sent at about 18:00) with the list of what's still wrong, and two questions: S3.2's spin or their hold back, and whether to put this version's dance shots into the current video.
 - **What** (verbatim): "It's much better - potentially good enough before the generated look layer in most of them, but look into the jitter in the hands around 2:10"
 - **Read as:** find what jitters in S6.8a (2:08-2:11), fix it, and look for the same fault in the other shots. The two questions aren't answered: "potentially good enough" isn't a yes to installing, so nothing is installed.
+
+## 106. 2026-12-24 — The third candidate: keep S3.2's spin, put its dance shots into the current video; near the end, where the hands should merge, they are far too far apart
+
+- **Shown before:** the third candidate of the whole video (`renders/m5/candidate2_r42/m5_candidate3_whole_small.mp4`, sent at about 04:50) with the list of what's still wrong, and three questions: do the hands look right now; S3.2's spin or the earlier hold back; replace the current video's dance shots with this version's?
+- **What** (verbatim): "1. the only problems I see with the hands are towards the end, where the generator is supposed to try to merge them together -- they are extremely far apart (they were likely out of scope for the previous hand work) and may not merge the way that's intended
+  2. the spin in this video is much better now; keep it
+  3. yes the dance shots are much better"
+- **Read as:**
+  - The hands are accepted in the shots round 42 covered (S1.4 to S7.6). The end's hands need the same work, and a hold that can merge.
+  - S3.2 keeps the installed spin. D29 (human interventions 87) is dropped.
+  - Yes to installing the third candidate's dance shots and their poses.
+- **Done by the agent:** decisions 238. Measured first: the human is right about the scope. Round 42 never touched the last two dance windows.
