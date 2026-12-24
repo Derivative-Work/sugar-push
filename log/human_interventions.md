@@ -1501,3 +1501,10 @@ Append-only. Every human action: when, what, and why.
   - S3.2 keeps the installed spin. D29 (human interventions 87) is dropped.
   - Yes to installing the third candidate's dance shots and their poses.
 - **Done by the agent:** decisions 238. Measured first: the human is right about the scope. Round 42 never touched the last two dance windows.
+
+## 107. 2026-12-24 — The go for the ending: render its shots in full on kepler with the hands, merges and camera shown in stills
+
+- **Shown before:** stills and drafts from production log 222: the new hold at 4:04, the merge in three strengths, S9.8 and S11.3 before and after, three of the final chorus's partners, three moments of the freeze and its camera drafts; the list of what gets rendered again and the time, 4 h 52 min on `kepler`. The question: start the render of the ending shots on `kepler`? The human first asked what was running then (only the script being written).
+- **What** (verbatim): "yes you can go ahead"
+- **Read as:** yes to rendering the 25 shot runs of production log 222 on `kepler`. Not a yes to installing them: the human sees a new full video first.
+- **Done by the agent:** the queue started on `kepler` (`scratch/m3_dance/r42/s18/go18.sh run a`), into a new folder, `renders/m5/candidate4_r42`. The current video is untouched.
