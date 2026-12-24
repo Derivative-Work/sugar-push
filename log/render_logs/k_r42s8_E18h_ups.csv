@@ -1,0 +1,29 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-12-24T09:57:50.411-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:57:50.422-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:57:51.494-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:57:56.499-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:01.505-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:06.505-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:11.510-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:12.556-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:13.586-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:18.588-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:18.602-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:19.655-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:20.680-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:22.742-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:24.852-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:29.856-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:34.859-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:39.864-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:39.873-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:40.901-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:41.926-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:58:46.931-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:51.937-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:58:56.942-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:59:01.947-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:59:06.054-05:00,,,,,,,,,,OSError: [Errno 113] No route to host
+2026-12-24T09:59:11.060-05:00,,,,,,,,,,TimeoutError: timed out
+2026-12-24T09:59:16.065-05:00,,,,,,,,,,TimeoutError: timed out

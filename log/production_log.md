@@ -48075,3 +48075,585 @@ Reads only, in numpy, single processes (the longest about 17 minutes); no Blende
 - **Disk:** 39 GiB free here after it. The third edit's folder was copied from `kepler` (2.4 GB).
 - **Power:** the test renders' lines come with the rig's part 45, in the next entry.
 - **Next:** step 18 parts B and C, the hands at the end of the song. Stills go to the human first.
+
+## 222. 2026-12-24 — M5: the hands at the end of the song (human interventions 106), stills and drafts: round 42's hold on the clone floor and the last section, a new merged skin, the freeze's camera, the crowd copies checked; the list of 25 shot runs to render again, 4 h 52 min, waits for the human (built by a subagent, reviewed by the agent; decisions 239)
+
+### Round 42, stage 6, parts 45-49: step 18, the end's hands
+
+2026-12-24 05:28 to 15:40, on `kepler` (human interventions 103, decisions 233), in `scratch/m3_dance/r42/s18`, output in `renders/m5/candidate2_r42/end18` and `scratch/m5_candidate/end18` (on `kepler`), after production log 221 (commit f767b66) and decisions 238. Part 45 is step 18 part A, whose entry is production log 221. Nothing of parts 46-49 is installed, and no whole shot is rendered.
+
+#### 45. Stage 6 step 18: part A, the third candidate installed (decisions 238, human interventions 106)
+- **The task** (the coordinator): install the third candidate's dance shots as the human approved them (E29 for the five reused shots, S3.2 with its spin), plan first, moves and hard links only, nothing deleted, stop at 35 GB free; proofs after the coordinator's yes. The install itself is in production log 221 (commit f767b66).
+- **The pin by window** (blender/m5_animatic.py; the old script kept as s18/old_m5_animatic_pre_d238.py):
+  - config/m5_animatic.json gets a "class_replay" block: the 8 round 42 windows, the pin r42_G13 (scratch/m5_animatic/pinroot_r42, built from 61ff588's pin plus blender/pins/r42_G13/'s dance.py, dance_steps.py and grip_rig.json, each with its sha256 and a README saying the hold table's feedback fault is still in that dance.py: replay only, never a new solve), the replay folder renders/m3/dance/replay_G13 and the thumb tuck off there.
+  - A shot in those windows replays G13's saved poses on that pin; a shot outside them keeps 61ff588's live solve. A missing replay, pin or joints file, a sha256 that doesn't match PIN.json or REPLAY.json, a shot that crosses into other windows, or a classcheck in a replay window stops the render. There is no fallback to a fresh solve.
+- **Tested on kepler first** (stagek18.sh staged the install's layout in kepler's copy; test18.sh rendered through the installed path):
+  - S6.4 3479 (chorus2, the new camera): pixel-identical to the candidate's frame.
+  - S2.2 570 (verse1): 1-3 levels on 7,566 px (1.5 %), none over 8. The candidate's own script differs from its own piece by as much (ctl18.sh: max 3 on 7,763 px), so S2.2 doesn't re-render byte for byte on kepler by either script.
+  - S8.3 4728 and S11.1 6310 (outside the windows, pin 61ff588): 19 and 97 levels from the installed frames (rendered on this machine). Against the pre-change script on kepler (ctl18b.sh): at most 3 and 4 levels, none over 8. So the new code changes nothing outside the windows beyond render noise.
+  - **Found:** today's script doesn't reproduce S11.1's installed frame. The installed S11.1 predates the thumb tuck and rings code (97 levels on kepler; the old script gives the same).
+  - The coordinator accepted these as the match its condition asked for.
+- **Condition 6, the overlay tracks and the slot line** (measure18.py, from the installed round 42 joints; it reproduces the installed json first):
+  - S2.2's REC dot and tracking frame 0.00 px; the slot line 0 px (S4.4 and S6.6 keep their lanes; S1.2, S8.2 and S11.4 are outside the windows).
+  - **S4.1's arrow** (drawn on the frozen frame from 1473) would move: through the hands 11.1 px, control point 20.9 px, end 2.8 px at 1920x1080. The joined pairs change (round 41: both pairs at 0.187-0.189 m; G13: one pair at 0.199 m, the other just over the 0.2 m line), because her wrists moved 9.9-10.0 cm. The installed layer is kept. The coordinator looked at 1480 and 1495: it now runs just over the joined hands and still reads. **Listed for the next redraw of the overlay layer.**
+- **The five reused shots** (S2.6, S7.4, S4.7d, S6.9a, S7.2a) go in as the human saw them, "poses": "E29" in shot.json. No class dancer's 25 body points project into the frame on any of their frames (G13 joints through each camera.npz; the same test finds the dancers in S6.4 and S2.5), so class_dancer_in_frame is empty in all five.
+- **The install** (s18/install18.py v2, 06:10:33-06:10:43 on 2026-12-24):
+  - 8,647 operations: 95 moves, 8,482 hard links, 62 new files, 8 symlinks. Every link's sha256 was checked against kepler's hashes of the sources (ksha18.sh, 8,482 lines) before anything moved: 0 differ.
+  - The record for undoing it, line by line: renders/m5/animatic/install_d238.tsv (a tracked copy in archive/m5_animatic_superseded/).
+  - Old shot folders to archive/m5_animatic_superseded/<shot>_before_decisions238/ (54); the old slices, picture slices and review sheets to .../slices_before_decisions238/; the old configs and S5.8a's and S6.4's cameras to .../config_before_decisions238/ and .../cameras_before_decisions238/; the old windows to archive/m3_dance_round42/<w>_before_decisions238/ (8).
+  - Locked read-only (condition 3): 8,486 real files (frames, frames_edit, the shot mp4s, slices, picture slices, the whole video, the 8 joints.npz, rec15.pkl and r42_G13/*). Every other name of each was listed first; all lie inside renders/m5/animatic, renders/m3/dance, the two candidate folders and spans_G13{f,g,h}.
+- **The proofs** (s18/proof18.py v3; all pass):
+  1. All 8,482 links share their source's inode, every sha256 equals kepler's, and one frame per shot (54) was re-hashed here.
+  2. 54 shots, 4,205 frames and 4,145 frames_edit files; each shot's frames are its camera range and edit3's.
+  3. 0 broken links under renders/m5/animatic and renders/m3/dance; replay_G13's 8 links each resolve to their window.
+  4. m5_animatic_whole.mp4 is m5_candidate3_whole.mp4 (one inode, sha256 5233aef709556fcc..., as kepler's).
+  5. All 95 moves have their target in place and their source gone or re-made; 8,486 of 8,486 locked files read-only.
+  - The layout here equals the one tested on kepler: 23 files (both configs, the two cameras, REPLAY.json, the 8 joints.npz and 8 rec15.pkl) have the same sha256 on both machines, as do blender/m5_animatic.py and PIN.json.
+- **Power** (kepler, GPU only; kepler has no UPS):
+  - k_r42s8_ksha18, the source hashes: "Power, whole run: 71 s; GPU 0.553 Wh, mean 27.8 W, peak 149.02 W".
+  - k_r42s8_test18, the four test frames: "Power, whole run: 1082 s; GPU 8.375 Wh, mean 27.9 W, peak 159.15 W".
+  - k_r42s8_ctl18, the S2.2 controls: "Power, whole run: 1094 s; GPU 11.334 Wh, mean 37.2 W, peak 159.15 W".
+  - k_r42s8_ctl18b, the old script on S8.3 and S11.1: "Power, whole run: 1669 s; GPU 15.432 Wh, mean 33.2 W, peak 161.4 W".
+  - These overlap part B's solves on the same machine, so their figures include the solves' draw and the solves' include theirs. The install here was light file work (10 s).
+- **Slips:**
+  - At 05:25:20 I ran `chmod a-w` with globs on scratch/m5_animatic/pinroot_r42's blender/*.py and config/*.json. chmod follows symlinks, and most of that folder is links into config/ and blender/, so 41 of the project's own files went read-only. I then told the coordinator I hadn't changed any file's mode, which was wrong. The coordinator put the 41 back to 664 (kepler's copy showed their modes); the pin's own real files stay 444. Since then modes change only on regular files, never through a glob in a folder with links.
+  - measure18.py v1 crashed on the prelude window, which isn't staged (v1 and its output kept as old_measure18_v1*).
+  - proof18.py v1 left rec15.pkl and r42_G13/* out of the read-only proof; v2 counted the shot folders that the install moves and makes again as "source still there". v3 checks that a re-made folder is another inode with the install's files inside. Both earlier versions are kept.
+  - Comparing the layouts, my first sha256 command for kepler carried line breaks, so kepler's shell tried to run seven joints.npz files as commands. They aren't executable, so nothing ran ("Permission denied"); the second command was the real comparison.
+
+#### 46. Stage 6 step 18 part C: S9.8's notch, merge and speck, and S12.3's move (stills and a draft only, on kepler)
+- **The task** (the coordinator, 12-24): S9.8's notch at his thumb base reads as a severed thumb, which the brief forbids; find the cause, then a wider lamp or one nearer the camera's line, keeping the sliver's shape and strength; pass line: no black gap on either hand at 3x. The merge has to read ("Close: fused hands in the dark"): dial 0.8 at k 10 and k 15. The pair placed where the installed shot has it. S12.3: S2 accepted (the matched start, the crane, the lens and exposure easing, the end raised 6 cm, the 6 W face fill); a draft of the move before any full render, with its speed, turn rate and the hands' place in the frame.
+- **S9.8's notch:**
+  - Cause: both. The installed sliver (spot, 8 deg cone, blend 0.5, radius 0, 12 W, from the camera 1.2, 0.7, 0.35 m) casts the thumb's own hard shadow across its base, and the low-poly hand's facets make that shadow's edge jagged.
+  - Fix: the sliver from 1.2, 0.35, 0.15 m (nearer the camera's line), radius 8 cm, 9.4 W, and the patch's Phong step at 1.0 (skin18 v19, scratch/m3_dance/r42/s18/cfg/skin18v19_S9.8_k*.json).
+  - Measured at 5600 in the hands' box (368-595 x 183-336 of 960 x 540):
+
+    | Still | p95 | Mean | His palm |
+    |---|---|---|---|
+    | Installed | 127.0 | 39.0 | 85.2 |
+    | Unfixed candidate | 131.9 | 47.1 | 117.5 |
+    | Fixed, B's hold | 134.8 | 49.6 | 126.4 |
+    | Fixed, C at dial 0.8 | 134.3-134.6 | 49.5-50.1 | 125.6-127.4 |
+
+  - At 6x the thumb's crease is at least 50 levels, against 100-130 around it and 5 for the background: no black gap.
+  - The merge against k 0: k 10 changes 1,091 px, k 15 1,798 px. The coordinator took k 15 ("the first one that looks fused at the shot's own size").
+  - The framing: cam18_S9.8_aim2.json puts the pair where the installed shot has it and keeps the shot's own focus rule.
+- **S9.8's speck** (k 15: a 3 px brown speck on his index, about 105 levels against 135 around, at 456, 289):
+  - Rays through it (hooks/speck18.py) hit the low-poly lead's original faces 2428 and 2763 (clone_lead1_Human.325) just past the patch's edge; the patch's faces there sit 0.3-0.9 mm above them.
+  - skin18 v21's floor under the patch (1,978 vertices pushed) and v22's Phong step faded over the band's last 4 mm changed nothing.
+  - speck18's variants, measured as the speck box's minimum against its median:
+
+    | Variant | Minimum under the median |
+    |---|---|
+    | As rendered | 27 levels |
+    | The patch casts no shadow | 5 |
+    | The sliver casts no shadow | 5 |
+    | The patch hidden | 82 |
+
+    So the speck is the patch's own shadow on the kept face past its edge.
+  - The fix: skin18 v23, "patch_shadow": false (cfg/skin18v23_S9.8_k15.json, with the sliver as above). Nothing else in the frame moves by more than 4 levels but 310 px around the join (the speck, and the crease along the lower join a little lighter).
+  - The speckled shadow below the join: scene shadow rays 4 and steps 16 (from N18d's test of rays, filter, softness, samples and jitter), its high-frequency noise 2.12 before, 1.68 now.
+  - The coordinator closed S9.8 on skin v23, dial 0.8, k 15, 9.4 W.
+  - Checked as asked: patch_shadow off would change S12.2a (7342) by up to 44 levels on 216 px and S12.3 by up to 42 levels on 222 px (7343) and 26 on 27 px (7607): the thin contact shadows along the fingers. So it stays for S9.8 only.
+- **S12.3's move** (path18.py v4-v6; clearance by camprobe18b/c on every frame, at least 8 cm from every body and hair):
+  - The crane-then-swing shapes (RISE and AZ_DELAY) kept 13.3 cm (h1, h4-h6), 12.7 (h7) and 12.8 (h8), or failed (h2 3.9, h3 7.3). All of them showed a corner in the speed and a notch in the turn rate where the rise hands over to the swing.
+  - One smooth bump instead (BUMP, AZ_POW).
+  - Passed:
+
+    | Path (ARC_BUMP_AZPOW) | Clearance |
+    |---|---|
+    | 26_0.45_1.3 | 10.7 cm |
+    | 24_0.5_1.5 | 11.8 cm |
+    | 22_0.5_1.5 | 10.6 cm |
+    | 26_0.5_1.4 | 10.3 cm |
+    | 26_0.55_1.5 | 9.9 cm |
+    | 18_0.38_1.3 | 9.7 cm |
+    | 24_0.55_1.5 | 8.6 cm |
+    | 22_0.3_1.0 | 8.4 cm |
+    | 22_0.45_1.3 | 8.0 cm |
+
+  - Failed: 18_0.38_1.0, 18_0.45_1.0 and 22_0.45_1.0 (blocked), 18_0.3_1.0 (4.3 cm), 18_0.45_1.3 (3.6), 26_0.38_1.0 (3.5), 26_0.55_1.4 (6.7).
+  - Chosen: cam18_S12.3_S2m_22_0.5_1.5.json (arc 22, bump at 0.5, swing power 1.5, REPARAM, LENS_TIME; the start and end views as accepted).
+  - Its draft (draft18.sh): every 3rd frame from 7343 to 7607, 480 x 270, 6 samples, skin k 15, Phong 1.0, the fill fading in to 6 W; renders/m5/candidate2_r42/end18/S12.3_draft_S2m_22_0.5_1.5.mp4 and S12.3_draft_S2m_curves.jpg.
+    - 196 s for 89 frames, about 1.0 s a frame after loading.
+    - Speed one hump, 0.88 m/s at 7450.
+    - Turn rate at most 23.7 deg/s at 7489, with a shoulder at 7430-7450.
+    - The hands from the left 0.55, down to 0.24 at 7455, then 0.76.
+  - The coordinator: the path, the start, the end and the clearance are right. But from about 7427 to 7496 her head is cut at the mouth or above while her chest sits mid-frame, and the hands slide out to 0.24.
+  - The new rules: only the aim and the lens's timing change; the hands within 0.33-0.76 of the width; her head wholly in or out past her chin, crossing in under half a second; no new bump in the turn rate.
+  - Her head's points (hooks/head18.py, nothing rendered): every vertex of her meshes weighted 0.5 or more on her head bone, with her brows, lashes and eyes. On S2m her head was partly in the frame from 7400 to 7496 (97 frames), and his from 7505 to 7526 (22).
+  - aim18.py (numpy, on kepler) keeps the camera's place on every frame and re-makes only the aim and the lens keys:
+    - The hands follow an image track from the start's place to the end's, each axis by its own smootherstep window, and the view is solved per frame with no roll (closed form), so the start frame and the end view are kept exactly.
+    - The lens eases from 96.7 to 28 mm by a smootherstep window, in mm or in log mm.
+    - A seeded random search (seed 41) over the windows kept the draws that pass every rule (hands, her head, the turn rate rising and falling once without a shoulder on a 4-frame Gaussian smoothing).
+    - In v2, 20,000 draws crossed in 15 frames at best. In v3, wider windows gave 113 of 40,000 that pass; every one of them widens the lens over about 2 s.
+    - Chosen: cam18_S12.3_A4z.json, the slowest lens of the 113.
+  - A4z:
+    - The lens widens 7398-7454 in log mm, at most 1.26 e-folds a second (about 6 times S2m's fastest).
+    - The hands go from 0.55 to 0.761 from the left (0.761 is the accepted end view's own place, so the top of the range was read as 0.765).
+    - Her head is out to 7412, crosses 7413-7425 (13 frames), then stays in; his crosses 7425-7436 (12 frames).
+    - The turn rate is one hump, peak 25.4 deg/s at 7459, no shoulder.
+  - Its draft (D18d, same format): renders/m5/candidate2_r42/end18/S12.3_draft_A4z.mp4 and S12.3_draft_A4z_curves.jpg (the curves now draw her head's top and her chin, and shade the frames where she is partly in), 208 s for 89 frames. The other pick, A3w1 (the lowest turn peak, 21.7 deg/s, but flat-topped from 7440 to 7500), wasn't drafted.
+- **Power** (kepler, GPU only, no UPS readings; many of these overlap each other and part B's solves, so their figures include each other's draw):
+  - S18t "Power, whole run: 407 s; GPU 5.164 Wh"; S18u 327 s, 3.592.
+  - N18d 158 s, 1.716; N18e 119 s, 0.905; N18f 709 s, 6.17; N18h 742 s, 8.24; N18i 705 s, 6.294; P18a (the patch-shadow check) 527 s, 5.313.
+  - X18probeH 308 s, 4.064; X18probeK 86 s, 0.736; X18probeM 129 s, 1.515.
+  - D18b 307 s, 3.586 (stopped at its probe); D18c (the draft) 1133 s, 11.386, including its wait.
+  - H18head 40 s, 0.31; H18head2 464 s, 5.282 (mostly waiting for the render slot); A18a 102 s, 0.679; A18b 105 s, 0.69; A18c 216 s, 1.47; A18d 211 s, 1.497; D18d 214 s, 4.485.
+- **Slips:**
+  - head18 v1 left her face out: her body's modifiers change its vertex count, so its head weights weren't read. v2 reads them from the evaluated mesh.
+  - aim18 v1's turn-rate test, on a 5-frame box smoothing, counted the path's 0.1 mm rounding as dozens of shoulders. v2 smooths with a Gaussian and counts only dips over 15 %.
+  - S18t's stills were soft. cam18_S9.8_aim.json focused on the named hands, which put the focus on the hidden original rig 37 cm behind; re-rendered as S18u with aim2.
+  - S2g (a straight swing) passed 0.2 cm from a clone's hair at 7421, and D18b's probe stopped the draft before it rendered. My first smoothness numbers for the paths were mostly the path's 0.1 mm rounding.
+  - I queued N18g and V18i in the wrong order and stopped them before either rendered; they ran as N18h and V18j.
+  - A command of mine carried a stray `rm -f /dev/null`; the auto-mode check blocked it and I ran it again without.
+
+#### 47. Stage 6 step 18: his index over her hand (human interventions 54-56) measured, the coordinator's rule, and S11.3's hold
+- **The task** (the coordinator, 12-24): S11.3 is accepted only if the hold passes the human's two rules, measured. His index never goes over her hand, and her hand is never between two parts of his. Do it per finger at 6471 against a chorus 2 frame of G13, with close views, then over every frame of the end windows and the montage. Then, before anyone calls installed hands faulty: prove the measure on G13. No changes to G13, spans_G13 or anything installed.
+- **The measure** (rules18.py, imeas18.py; numpy, read-only):
+  - Her plane passes through her wrist, index knuckle and little knuckle keypoints. These are bone centres, not skin. The normal points toward her palm, the left hand's reversed; the sign was checked by hand.
+  - Her outline is the convex hull of her 21 hand keypoints projected on that plane.
+  - s: a point's signed distance from the plane, in cm (+ her palm side, - her back side). Her hand is about 2-2.5 cm thick, so her back skin is at about s -1 to -1.2.
+  - d: the projection's signed distance to her outline, in cm (- inside).
+  - Held: one of his finger points within 3 cm of one of hers.
+  - rules18's rule 55 as it ran: any of his index's knuckle, joints or tip at d < 0.8 (the outline grown 8 mm) and s < -1.0. Rule 56: his parts over her outline on both sides of her hand.
+- **G13, all 8 spans, every class pair** (imeas18_G13.json on kepler):
+  - 33,011 held hand-frames.
+  - rules18 fails 16,246.
+  - The coordinator's first reading (a point of the middle or end bone more than 5 mm inside and above her back): 14,695 at s < 0, 14,553 at s < -1, 14,477 at s < -1.5.
+  - Shown in an installed shot at 2.5 px/cm or more: 3,614 held, 1,129 failing. In focus (every class shot focuses follow3), in frame, at 4 px/cm or more: 1,574 held, 304 failing.
+  - 14,125 of the 14,553 have only the tip inside.
+
+  | Reading | All held | Shown | In focus |
+  |---|---|---|---|
+  | A bone's middle inside | 418 | 114 | 6 |
+  | The whole end bone inside | 135 | 15 | 0 |
+  | The whole index inside | 75 | 11 | 0 |
+
+  - Sheets (imsheet18.py; each row has the shot's frame at 3x and a close view from above at 35 cm, clean and measured, with the numbers):
+    - renders/m5/candidate2_r42/end18/G13_index_measure.jpg (the worst overall: W1 S2.5 782, W2 S6.4 3489, W3 S3.2a 1330; B1 S5.8a 2961 borderline; P1 S5.8a 2975 passes);
+    - G13_index_measure_focus.jpg (the worst in focus: F1 S5.8a 2964, F2 S5.1 2449, F3 S2.3 620; F4 S5.8a 2971 borderline; F5 S6.4 3490 passes, under her hand).
+    - F1-F3 fail on the tip only, 1.3-2.0 cm inside her outline and 1-2 cm above her back skin at its edge. W1 has joint 1 to the tip 3.4-4.4 cm inside.
+  - The shot frames for S6.4 3489/3490, S5.8a 2961/2964/2971/2975, S5.1 2449 and S2.3 620 were copied (read-only, no change) into scratch/m5_candidate/end18/shotframes/, because kepler's mirror of renders/m5/animatic has no frames folder for some shots.
+- **The coordinator's rule** (12-24, for the end windows and the montage): a hand fails when both the end bone's middle and the tip are more than 5 mm inside her outline with s under -1; the tip alone doesn't count. In F1-F3 his fingertip rests along the edge of her hand and reads as beside from the shot's camera.
+  - G13 stays as it is: no fix now.
+  - For the real re-render list:
+    - W1, S2.5 780-878 (lead4 and follow4, behind the focus: 98 frames with a bone's middle in, 14 with the whole end bone);
+    - W2, S6.4 3489 (lead0 and follow2);
+    - W3, S3.2a 1330-1353;
+    - the single frames: S5.8a 2963-2967, S4.6 1878-1880, S3.2a 1334, S2.1 401 and S2.5 870-871 (lead6).
+- **Chorus 2's two-hand hold** (G13 S6.4 3450-3490, lead1 and follow3):
+  - All four of his fingers lie on her palm side (s +2.0 to +10.2), under her hand, and her fingertips hook over them (+4.6 to +6.9).
+  - His thumb is on her back side (s -3 to -6) but 8-9 cm outside her outline.
+  - Rules 55 and 56 pass.
+- **S11.3 at 6471, C's hold before** (C_k3P3_s5):
+  - His thumbs are outside her outline. His middle, ring and little fingers are on her palm side.
+  - Index, left: s +1.7/-0.5/-1.9/-3.0, d +2.8/+1.2/-0.5/-0.3. Right: s +1.5/-0.6/-2.2/-3.8, d +2.5/+1.2/-0.6/-2.2.
+  - Both fail rules 55 and 56. The close view from above shows his right index lying across the back of her fingers. By the coordinator's rule the right fails (567 frames, 6274-6840) and the left passes.
+- **index18.py** (v1-v4, numpy, on kepler) turns his index (Index1 about its x and z, Index2 and Index3 together about x) on keyed frames, then holds and smooths the turn so it comes on with its catch as one movement.
+  - v1-v3, "beside": the index stood up beside her hand, pointing, from the shot's camera (V113Cafter). That's worse, so it isn't used. It also couldn't reach the catch frames within 30 deg.
+  - v4, MODE=under, as chorus 2 (T 1.8, CLEAR 0.3, LAM 0.0005, PAD 12, EDGE 15). Right: Index1 45 deg (the grid's limit), 3 deg sideways, 28 deg at the finger joints. Left: 45, 18 and 10.
+  - At 6471, joint 1 sits 1.2 and 1.4 cm on her palm side, 2-3 mm outside her outline; joint 2 and the tip sit 2.1-3.8 cm under her hand, as deep as his middle finger.
+  - Rules 55, 56 and the coordinator's pass on every held frame of both hands (733 and 578). The right turns in once over 6264-6277, at the catch, then holds still; the left holds still through the window.
+  - From the shot's camera, with only the right changed (C_k3P3uR_s5), the two hands differ. With both (C_k3P3uB_s5) they read as one clasp without an index crossing. Sheet: renders/m5/candidate2_r42/end18/S11.3_6471_index_under.jpg.
+  - An earlier under run (I18d, T 1.0, LAM 0.002) stopped at 30-35 deg with the index 0.7-0.8 cm into her palm's thickness. Not used.
+- **Every end window and montage variant** (rules18.py v2, "over_main" beside rules 55 and 56):
+  - Pass on every held frame: the installed pins (clones, final, final_k0 to k6), C_clonesP3d8_s5, C_finalP3_s5, B_k3m3_s5, C_k3P3uR_s5 and C_k3P3uB_s5.
+  - C_k3P3_s5's right hand fails (567 frames).
+  - Round 42's raw solves (sources only) fail in runs:
+
+    | Solve | Frames failing |
+    |---|---|
+    | k0 | 52 and 47 |
+    | k2 | 3 |
+    | k3 | 40 and 16 |
+    | k4 | 70 and 106 |
+    | k5 | none |
+    | k6 | 65 and 22 |
+    | The clone couple, clones floor | 9 and 10 |
+    | The clone couple, final floor | 20 and 39 |
+
+  - These go through pipeB18 (runB18e.sh).
+- **Power** (kepler, GPU only, no UPS readings; overlapping):
+
+  | Job | Wall | GPU |
+  |---|---|---|
+  | H18r (the first scan) | 677 s | 7.667 Wh |
+  | H18g2 | 602 s | 6.817 Wh |
+  | M18a (imeas18) | 328 s | 3.239 Wh |
+  | V18b | 127 s | 1.436 Wh |
+  | V18c | 555 s | 7.21 Wh |
+  | V18g | 646 s | 6.053 Wh |
+  | V18h | 1124 s | 9.307 Wh |
+  | V18j | 1420 s | 14.636 Wh |
+  | V18k | 698 s | 8.679 Wh |
+  | I18a | 812 s | 8.154 Wh |
+  | I18b | 825 s | 6.648 Wh |
+  | I18c | 1118 s | 12.423 Wh |
+  | I18d | 1462 s | 14.874 Wh |
+  | I18e | 1122 s | 8.659 Wh |
+  | H18s | 265 s | 4.61 Wh |
+  | B18k3i | 752 s | 8.462 Wh |
+
+  - Round 42's last solves, runB18d (final_r42c, final_r42_k0, k5 and k6), ran 19,084 s: GPU 170.157 Wh.
+- **Slips:**
+  - imsheet18 crashed on S6.4, which has no frames folder on either machine; fixed with copied frames and a per-case frame path.
+  - The first sheet's worst cases were out of focus or in the dark in their own shots, so a second sheet took the worst in focus.
+  - index18 v1 eased the turn in over the catch itself, so 6275-6277 and 6417 still failed; v2 and v3 key the hold's edges.
+  - H18s's summary used a wrong key name and crashed after the scans, which were read again.
+
+#### 48. Stage 6 step 18: S11.3's look and S12.3's move closed, the rest of part B (the montage's leads and the clone couple), and the re-render list
+
+- **S11.3, closed by the coordinator:**
+  - The hold is C_k3P3uB_s5 (both index fingers under her hand), with skin dial 0.8 and k 10 on both held pairs; the log has "SKIN18 6471 ... k_mm 10.0" for each.
+  - Final still: renders/m5/candidate2_r42/end18/S11.3_6471_final_uB_k10.jpg (full frame and the hands at 3x, as rendered).
+- **S12.3's move, closed by the coordinator: A6b** (scratch/m3_dance/r42/s18/cfg/cam18_S12.3_A6b.json).
+  - The coordinator's last limits (12-24), after A4z read as a snap zoom (96.7 to 28 mm in 1.9 s):
+    - the lens widens over at least 4 s, at no more than half of A4z's fastest rate (1.26 e-folds/s);
+    - her head may take up to 1.2 s to cross the frame edge;
+    - the hands stay at 0.50 or more from the left;
+    - the turn rate has one hump, peak 26 deg/s or less;
+    - path, start and end are unchanged.
+  - **aim18.py v5** (v4 kept): LENSMIN (s), ZOOMMAX (e-folds/s) and PEAKMAX (deg/s) limits; OBJ=cross; NEAR=1 prints the closest failing draws. **v6** (v5 kept): P= builds one listed draw.
+  - **The searches:**
+    - A18e: crashed at once on the first pick (v5's comparison read `best` before it was set). Fixed.
+    - A18f: head test with a 1 % margin; 84 of 40,001 draws pass.
+    - curves18 counts her head as crossing on any frame the frame edge cuts it. By that count A18f's pick crossed for 38 frames, not 36.
+    - A18g: aim18 with MARGIN=0 (the frame edge itself) and CROSS=34; 70 of 60,001 pass. The head crossing fails most of the rest.
+  - **Three picks that pass every limit:**
+
+    | Pick | Fastest zoom (e-folds/s) | Lens moves 0.5 mm+ (s) | Her head cut (frames) | His head cut (frames) | Turn peak (deg/s) |
+    |---|---|---|---|---|---|
+    | A6zoom | 0.43 | 4.3 | 31 (7400-7430) | 22 | 24.27, a kink at 7430-7440 |
+    | **A6b** | **0.45** | **4.1** (4.6 above 5 % of its top rate) | **34 (7420-7453)** | **30 (7453-7482)** | **20.97, a smooth hump flat at 21 from 7450 to 7495** |
+    | A6c | 0.47 | 4.0 | 36 | 32 | 22.2 |
+
+    - All three keep the hands between 0.55 and 0.761 from the left and between 0.353 and 0.786 from the top.
+  - **The draft:**
+    - D18e: every 3rd frame at 6 samples, 196 s for 89 frames.
+    - Files in renders/m5/candidate2_r42/end18/: S12.3_draft_A6b.mp4 and S12.3_draft_A6b_curves.jpg.
+  - The coordinator accepted A6b with skin k 15, Phong 1.0 and the patch's shadow on, exposure +1.0 EV easing to 0 by 7560, and the face fill rising to 6 W (cfg/skin18v18_S12.3_k15_ph100_fill.json).
+- **Part B, the montage's leads and the clone couple** (runB18e.sh; splice, set, wrist, let-go and scan on round 42's own solves):
+  - **set18 was skipped where her hand would move more than 4 cm** (MAXMOVE) to chorus 2's hold. The coordinator agreed that the skip is right. These couples keep round 42's own table grip:
+
+    | Couple | Median move to chorus 2's hold (cm) |
+    |---|---|
+    | k0: lead0 and her | 6.5 |
+    | k2: lead2 and her | 9.4-9.8 |
+    | k4: lead4 and her | 6.1-7.0 |
+    | k6: lead6 and her | 4.1-6.9 |
+    | The clone couple, clones floor | 6.4-6.8 |
+    | The clone couple, final floor | 6.0-8.6 |
+
+  - Set as planned: k5 (576 and 733 frames; moves up to 4.34 and 2.74 cm) and every lane-1 couple (733 frames, 1.71 cm).
+  - **splice18.py v2** (v1 kept): part C's floors keep report15.json. v1 crashed after saving, so the two half-made outputs were set aside as old_C_clonesCC_s6_noreport and old_C_finalCC_s6_noreport. The re-run (B18f) made **C_clonesCC_s6 and C_finalCC_s6**: part C's floors with the clone couple's round-42 arms.
+  - **Shown failures of the coordinator's index rule** (onscreen18.py, new; the coordinator fixes only frames at 2.5 px/cm or more):
+
+    | Lead | Hand | Shot | Frames | px/cm |
+    |---|---|---|---|---|
+    | k0 | right | S11.1 | 6291-6296 (6) | 4.08 |
+    | k4 | right | S11.2 | 6398-6428 (31) | 4.05 |
+    | k6 | left | S11.6a | 6796-6814 (4) | 3.96 |
+    | k6 | right | S11.1 | 6323-6324 | 3.94 |
+    | k6 | right | S11.6a | 6796 | 3.71 |
+
+    - None for k2.
+    - None for the clone couple, which is never larger than 0.14 px/cm.
+  - **index18 MODE=under** (I18f; T 1.8, CLEAR 0.3, LAM 0.0005, PAD 12, EDGE 15) on k0 right, k4 right and k6 both hands: every held frame then passes the coordinator's rule.
+  - **Jitter against the installed** (scan18), all new with round 42's solves:
+
+    | Lead | Shot | Fault | New | Installed |
+    |---|---|---|---|---|
+    | k0 | S11.1 | her right wrist | 10 px | 0 |
+    | k0 | S11.1 | her right fingers | 18 px | 7 |
+    | k0 | S11.1 | her left fingers | 17 px | 0 |
+    | k0 | S11.1 | two finger snaps | 5 px | 0 |
+    | k2 | S11.6a | lead2's left fingers | 7 px | 0 |
+    | k6 | S11.6a | her right wrist, at 6796 | 12 px | 0 |
+
+    - k2's right index also sits 60 deg off its neighbours at 6794 (installed 47).
+    - events18 made no finger jobs, because set18 set no runs for these couples.
+  - **The jitter passes** (J18a-c; wrist18 with a wider Gaussian, letgo18's FING jobs as one movement):
+    - k0: wrist SIG 6 / RAD 12 on 6262-6320, then her right fingers 6266-6292 and her left 6268-6290 as one movement each (B_k0p5uw2_s5). One finding is left: her right wrist, 5 px.
+    - k2: lead2's left fingers 6784-6793 as one movement (B_k2p5j_s5). The fingers' finding is gone; the index finding stays.
+    - k6: no change. Round 42's own solve (final_r42_k6) has her right wrist step 3.1 cm against his left hand between 6796 and 6797, one frame after the cut into k6.
+      - wrist18 moves held hands together, so it keeps the slip by design.
+      - letgo18's TURN job only turns the hand, and this is a step in place.
+  - **through18.py (new): his fingers through her hand.** A point counts when it is inside her outline (d < -0.5) and within 1 cm of her hand's plane.
+    - Only k4's left hand fails, on all 39 shown frames of S11.2: his index tip is at s -0.3, d -1.9. In the still it shows as a dark slit across her hand.
+    - The clones floor fails at S8.4 4850-4851 (2 frames at the cut, 2.6 px/cm; index joint 2 at s -0.1).
+    - The installed pins are clean except clones_pin at S8.4 4902 (a thumb).
+  - **k4's left index, two more tries** (index18 v5 adds MODE=back; v4 kept):
+    - B_k4p5ub_s5 (back: T 1.5, CLEAR 0.3) lays the index along her back. Nothing goes through her hand, but the coordinator's rule fails on 123 frames, 6 of them shown (6392-6397).
+    - B_k4p5ue_s5 (either) lifts the index about 4 cm off her back, its end past her outline. Nothing goes through and no shown frame fails the rule.
+    - **Stills** (R18k4, S11.2 at 6425 and 6395, with the merged skin): renders/m5/candidate2_r42/end18/partB_k4_S11.2_6425_three.jpg and partB_k4_S11.2_6395_three.jpg.
+      - u: the dark slit across her hand.
+      - ub and ue look alike from the shot's camera, and neither shows his index.
+    - **ue is chosen:** no point through her hand, and no shown frame fails the coordinator's rule. The replay folder for the re-render, **rp_C9ue**, holds:
+      - clones C_clonesCC_s6, final C_finalCC_s6;
+      - k0 B_k0p5uw2_s5, k2 B_k2p5j_s5, k3 C_k3P3uB_s5, k4 B_k4p5ue_s5, k5 B_k5p5_s5 and k6 B_k6p5u_s5.
+  - **skin18.py v24** (v23 kept): "pairs_by_variant" picks a montage shot's pairs by the run's --variant. cfg/skin18v24_S11_k10.json holds S11.1, S11.2 and S11.3 at dial 0.8 and k 10, the variants' leads with her. Decisions 238 merges S11.1-S11.3, and S11.3's settings are proposed for S11.1-S11.2.
+  - **Stills** (stB18.sh, rp_C9), beside the installed frames, JPEG q95, in renders/m5/candidate2_r42/end18/partB_*.jpg:
+    - k0, S11.1 6293: B_k0p5uw2_s5.
+    - k6, S11.1 6323: B_k6p5u_s5.
+    - k5, S11.2 6386: B_k5p5_s5.
+    - k4, S11.2 6425: B_k4p5u_s5.
+    - k2, S11.6a 6767: B_k2p5j_s5, no skin.
+    - The clone couple, S11.7 6815 (C_finalCC_s6). There the "Sponsored" banner covers them.
+- **Which shots change** (shots18.py, new, v2):
+  - For every shot of both windows, each held pair is placed as rendered and projected through the shot's camera. Each shot gets the largest px/cm at the hands and the largest move of a hand point between the installed and the new poses, in px.
+  - A shot "can stay" when its hands stay under 1 px/cm: an 8 cm hand under 8 px, so the hold can't be read.
+- **The re-render list**, measured on kepler (hooks/time18.py and time18.sh, new; list18.py, new):
+  - Each shot or montage variant runs in its own Blender, 4 test frames each, the first a warm-up.
+  - Total = setup + first + (rendered - 1) x rest, where setup is the run's wall less its frames' own times.
+  - Replay folder rp_C9ue; logs copied to scratch/m5_candidate/end18/st18/ST18a_time_logs/ (list18.json).
+
+  | Shot | Frames shown | Rendered | Skin (dial, k) | First / rest (s) | Setup (s) | Total (s) |
+  |---|---|---|---|---|---|---|
+  | S8.3 | 4689-4768 | 80 | - | 4.7 / 2.5 | 34 | 240 |
+  | S8.4 | 4850-4971 | 122 | - | 4.9 / 2.8 | 34 | 382 |
+  | S9.5 | 5295-5355 | 52 (9 frozen copied) | - | 6.4 / 4.2 | 34 | 256 |
+  | S9.8 | 5538-5614 | 1 (76 copied) | 0.8, k 15 (v23, patch shadow off) | 69.1 | 34 | 103 |
+  | S11.1 k0 | 6270-6310 | 41 | 0.8, k 10 | 32.9 / 29.6 | 50 | 1266 |
+  | S11.1 k6 | 6311-6350 | 40 | 0.8, k 10 | 33.5 / 31.3 | 52 | 1305 |
+  | S11.2 k5 | 6351-6391 | 41 | 0.8, k 10 | 47.6 / 43.9 | 55 | 1859 |
+  | S11.2 k4 | 6392-6430 | 39 | 0.8, k 10 | 25.8 / 24.6 | 52 | 1010 |
+  | S11.3 k4 | 6431 | 1 | 0.8, k 10 | 30.0 | 54 | 84 |
+  | S11.3 k3 | 6432-6511 | 80 | 0.8, k 10 | 47.4 / 45.9 | 51 | 3724 |
+  | S11.6a final floor | 6754 | 1 | - | 5.7 | 33 | 39 |
+  | S11.6a k2 | 6755-6794 | 40 | - | 6.3 / 3.9 | 49 | 207 |
+  | S12.1 | 7079-7159 | 81 | - | 4.8 / 2.8 | 34 | 260 |
+  | S12.2 | 7160-7260 | 101 | - | 5.0 / 2.8 | 33 | 321 |
+  | S12.2a | 7261-7342 | 82 | 1, k 15, Phong 1.0, +1.0 EV | 43.1 / 40.8 | 34 | 3384 |
+  | S12.3 | 7343-7607 | 265 (the camera moves; the frozen pose reuses its skin) | 1, k 15, Phong 1.0, fill to 6 W, A6b | 43.0 / 1.8 | 37 | 557 |
+  | **Total** | | | | | | **14,996 s, 4 h 10 min** |
+
+  - **Open: S11.6a k6** (6795-6814, 20 frames): 107 s if re-rendered. It can stay as installed because of round 42's 3.1 cm slip at 6796-6797.
+  - **Can stay** (the hands under 1 px/cm), 2,365 s (39 min) if wanted:
+
+    | Shot | Largest size | Largest move | Total |
+    |---|---|---|---|
+    | S8.1 | 0.57 px/cm | 8.7 px | 401 s |
+    | S8.2 | 0.72 px/cm | 10.8 px | 465 s |
+    | S9.2 | 0.41 px/cm | 6.3 px | 371 s |
+    | S11.4 | 0.84 px/cm | 13.5 px | 272 s |
+    | S11.7 | 0.85 px/cm | 13.6 px | 421 s |
+    | S11.7a | 0.90 px/cm | 14.7 px | 434 s |
+
+  - **Unchanged on screen:**
+    - S8.3a, S9.7 and S9.9: no held hands in frame.
+    - S9.1, S9.6, S11.5 and S11.6: paper shots and the clone floor's freeze.
+    - S11.8 and S11.8a: the whispers, kept as installed.
+  - S11.1-S11.3's final-floor passes are not counted, because the edit shows only their variants.
+  - S11.1-S11.3 take hooks/skin18.py v24 with cfg/skin18v24_S11_k10.json.
+  - While the S11.x runs were timed, single-thread solves (I18g, I18h) ran at nice 19 on kepler. The first timing run, T18a, overlapped the aim searches and part B's scans, so it was stopped and redone; its numbers are not used.
+- **Power** (kepler, GPU only, no UPS readings):
+
+  | Job | Wall | GPU | Notes |
+  |---|---|---|---|
+  | A18e | 9 s | 0.115 Wh | |
+  | A18f | 228 s | 1.547 Wh | |
+  | A18g | 336 s | 4.314 Wh | overlapping T18a |
+  | D18e | 202 s | 4.349 Wh | |
+  | B18e | 1158 s | 13.375 Wh | |
+  | B18f | 304 s | 5.016 Wh | |
+  | I18f | 1096 s | 7.477 Wh | |
+  | J18a | 122 s | 0.828 Wh | |
+  | J18b | 105 s | 0.738 Wh | |
+  | J18c | 62 s | 0.406 Wh | |
+  | ST18a (stills and timing) | 2564 s | 34.637 Wh | |
+  | I18g | 409 s | 4.767 Wh | inside ST18a |
+  | I18h | 316 s | 3.821 Wh | inside ST18a |
+  | R18k4 | 1462 s | 22.814 Wh | waited 20 min on ST18a |
+  | T18c | 1496 s | 23.17 Wh | waited on R18k4 |
+
+  - These overlap: the GPU readings are the whole card's, so the overlapping lines count the same watts more than once.
+  - T18a was stopped and has no power line.
+- **Slips:**
+  - aim18 v5's first pick compared with an unset best and crashed (A18e).
+  - aim18's head test kept a 1 % margin, so its crossing counts ran short of curves18's by 2 frames. A18g used the frame edge itself.
+  - splice18 v1 needed report18.json, which part C's floors don't have. Two half-made outputs were set aside under old_ names.
+  - The first timing run overlapped CPU jobs and was redone.
+  - stB18's output passed through `cut`, so it came out only at the end; progress was read from the logs.
+  - The k4 sheet for 6395 had no earlier still; it was made separately.
+
+#### 49. Stage 6 step 18 part B, the coordinator's second list (12-24): the crowd copies, S9.7 and S9.9, k2's patch, k4's smudge, k6's slip, and the timed list
+
+Nothing installed and no whole shot rendered; the go-ahead is still the human's. Everything heavy ran on kepler (k.sh), stills came back as JPEG.
+
+- **The crowd copies (item 4).**
+  - Every copy takes its hands from its floor's clone couple: the clones floor (C_clonesCC_s6) for S8.x, S9.x and S11.6, and solve D (C_finalCC_s6) for the final window. That includes the montage variants: a variant's run instances D's clone couple, not its own.
+  - **hooks/crowd18.py** (new; v2, v1 kept) renders nothing. On every frame it projects each copy's held pairs and, in v2, each of its four hands through the shot's camera, as px/cm. A scene ray-cast decides whether each is seen. crowd18.sh (v2, v1 kept; v1's edit was made before its old_ copy, so old_crowd18_v1.sh was rebuilt by the reverse edit and diffed) covers the 29 shot runs (Wc18).
+  - Largest copy per shot, in px/cm (held pair / single hand):
+    - **Clones floor:** S8.1 1.80/1.99, S8.2 0.92, S8.3 2.48, S8.3a none seen, S8.4 2.09/2.13, S9.2 1.89 (E13b, the front right), S9.5 2.12, S9.7 2.63, S9.8 5.55, S9.9 hands only 3.97 (dark), S11.6 none.
+    - **Final floor:** S11.1 k0 1.65/2.11, k6 1.83; S11.2 k5 2.44, k4 2.44; S11.3 k4 4.64 (one frame), k3 2.46; S11.4 0.84; S11.6a 6754 2.31/3.61, k2 2.35, k6 1.74; S11.7 0.86; S11.7a 1.19/1.26; S11.8 and S11.8a none; S12.1 1.99/2.35; S12.2 1.55; S12.2a hands only 5.84; S12.3 5.30/5.84.
+  - **crowdchk18.py** (new) ran the index rule and through18 over the frames where a copy shows at 1.5 px/cm or more. **scan18.py v2** (v1 kept; KCROWD) ran wristjit and fingerjit/fingodd on the clone couple at the copies' own px/cm.
+  - Failures and their fixes (crowdfix18.sh, v2, v1 kept):
+
+    | Check | Floor | Frames | Shot (px/cm) | Fix |
+    |---|---|---|---|---|
+    | Index rule (tips 2-3 cm over her back) | clones | L 5072-5073 | S9.2 (1.82) | index18 v7, one turn (5, 5, 0) |
+    | Index rule | clones | R 4726-4731 | S8.3 (2.42) | index18 v7 (5, -5, 5) |
+    | Index rule | final | L 6359-6360 | S11.2 k5 slot (2.43) | index18 v7 (5, 5, 0) |
+    | Index rule | final | L 6393-6405 | S11.2 k4 slot (2.42) | index18 v7 (15, 15, 15) |
+    | Wristjit 12 px: her right hand 2.6 cm out of his left and back | clones | 4487-4496 | S8.1 | carry18 v2, REF 4486 to REF2 4497 |
+    | Wristjit 23 px | final | 6355-6363 | S11.2 | wrist18 6345-6375, SIG 6, RAD 12 |
+    | Fingerjit 13 px (installed 6), the catch | clones | 4935-4939 | S8.4 | letgo18 SPREAD 4923-4941, peak step 1.05 cm |
+
+    - Left as it is: S12.1 7082 fingerjit 6 px, the same as the installed. through18 found nothing on any shown frame.
+    - **index18 v6** (v5 kept) keyed every frame of a window. That snapped the index 8.6 cm, put 102 px of finger jitter into S11.2 and an index 65 deg off its neighbours into S8.3. **v7** (v6 kept) makes one turn per window, eased over 12 frames. Its POINTS=rule asks only what the rule asks: the end bone's middle or the tip outside her outline.
+    - Results: **X2_clones_cs** and **X2_final_w**. Both pass the index rule, through18, wristjit and fingerjit on every frame shown at 1.5 px/cm or more.
+  - **Against part C's sets** (every class pair's joints, X2 against C_clonesCC_s6 and C_finalCC_s6):
+    - lead1, follow3 and the instructor are identical on every frame (0.0 cm).
+    - The clone couple moves only inside the fixed windows (up to 6.12 cm for his hands, 3.71 for hers on the clones floor; 4.25 and 1.52 on the final floor). Outside them the largest difference is 0.000381 cm: index18 and wrist18 re-make his keypoints on every frame, in float32.
+    - At 5346 (S9.5, S9.7-S9.9) the largest difference is 0.000024 cm; over 7261-7343 (S12.2a, S12.3) it is 0.000381 cm.
+  - The coordinator accepted the fixes on the numbers and asked for two of them as strips of consecutive frames (seq18.py, new; v2 centres on chosen hand points, v1 kept):
+    - partB2_S11.2_6355-6363_crowd_E10a_prefix.jpg (before the fix above, fixed below): copy E10a's hands drift before the fix and hold still after it.
+    - partB2_S11.2_6355-6363_crowd_E10a.jpg: the same strip with the installed frames above. There the copy sits behind another dancer.
+    - partB2_S8.4_4935-4939_crowd_W04a.jpg: the catch, installed against fixed.
+  - S9.2 at 5093, installed against new: partB2_S9.2_5093_crowd.jpg. No fix window touches 5093. The coordinator accepted it ("the hands meet now"; the open left hand is fine at 1.9 px/cm).
+- **S9.9 and S9.7 (item 6).**
+  - S9.9: the installed frames hold exactly two pictures, phone off for 85 frames (5615-5699) and on for 82 (5700-5781); md5 over frames and frames_edit.
+    - In the new freeze all four held hands project below the frame (v 635-730 of 540). The installed lit hand, her right in his left, is gone. Skin on or off and the patch shadow either way give pixel-identical frames.
+    - So S9.9 renders with no skin, 2 frames (5698 and 5700), the rest copied. The coordinator accepted it as it comes out, camera unchanged: partB2_S9.9_5700.jpg.
+  - S9.7: the couple is off frame, but the copies' silhouettes change (3,916 px over 12 levels against the installed). The coordinator accepted 1 frame, no skin, the rest copied: partB2_S9.7_5450.jpg.
+- **Shots that stay as installed** (one test frame each on rp_X3 against the installed frame, R18x5; partB2_test_S8.3a_S11.8_S11.6.jpg):
+  - S8.3a 4810: 4 px over 12 levels (max 21), scattered on background heads. That is noise.
+  - S11.8 7050: 2 px over 12 (max 17), on one edge. S11.8a 7058: max 1 level. The whispering pair (lead1, follow3) is identical in the joints.
+  - S11.6 6710: everything differs, because the camera differs. The installed S11.6 is the 11-29 paper stand-in (window clones, scene 5346, framing close). The current config would render the final-window insert with renders/m5/cameras/S11.6/camera.npz. Neither frame shows a dancer (the coat rack and the door), so the hold can't change it. The camera question is outside step 18.
+- **Item 1, k2's patch (S11.6a 6767).**
+  - Named: with lead2's right hand hidden (hooks/hide18.py v4, v1-v3 kept, R18k2hide) the patch goes. It is his fingertips in shadow, seen through her thumb web; the pale digit pointing up is his thumb.
+  - **thumb18.py** (new; v2, v1 kept). v1 copied k0's or k6's thumb and changed nothing, because her thumb's local turns are the same in every variant. v2 searches one closed shape for a target place in her hand's frame.
+  - **B_k2p5jtc_s5**: TARGET 5.5, 3.6, 1.0, turn (15, 15, 0), one shape over 6755-6794, eased off screen. The tip moves from (5.7, 5.9, 3.1) to (6.6, 3.9, 1.2) cm; it stays 2.65 cm from her index and 5.34 cm from his hand.
+    - Checks: through18 0, no index-rule failure on a shown frame. scan18 has one finding, known from part B: lead2's right index 60 deg off its neighbours at 6794 (installed 47).
+  - **All 40 frames** (Q18k2old and Q18k2new, part B against the closed thumb): partB2_k2_S11.6a_6755-6794_web.jpg, and partB2_k2_S11.6a_1to1.jpg in the real grade.
+    - 6755-6784: the patch is gone.
+    - 6785-6794: a smaller dark patch shows below her hand, between it and her sleeve. With his hand hidden (R18k2h5, 6789) it goes, so it is his fingertips again; a grey piece of cuff stays.
+  - Three more thumb shapes (A 4.5, 3.0, 1.5; B 5.5, 2.8, 2.0; C 5.0, 3.6, 2.5) don't reach it: partB2_k2_S11.6a_6787-6791_thumbs.jpg.
+  - **lift18.py** (new; v3, v1 and v2 kept) curled and uncurled his right fingers by (10, 0, 15) and (-10, 0, -15) deg. Both put his fingers through her hand on all 41 shown frames, so both are set aside (B_k2p5jtcfP_s5, B_k2p5jtcfN_s5).
+  - Same patch elsewhere: none in the stills of k0 (6293), k5 (6386), k6 (6323), S11.3 k3 (6471), S9.8 (5600) or S12.2a (7330).
+- **Item 2, k4's smudge (S11.2 6425).**
+  - Named (R18h4):
+    - present with the skin off, so not skin18's blend;
+    - gone with his body casting no shadow, and gone with his left hand hidden;
+    - so it is a real shadow from lead4's left hand on the back of her hand.
+  - Things that did not change it, measured as the mean level over the shadow's 196 px (part B 24.1, no shadow 40.1):
+
+    | Try | Record | Level | Notes |
+    |---|---|---|---|
+    | Shadow 4 rays, 16 steps (S9.8's) | cfg/skin18v24_S11_k10_sh.json | 23.4 | high-pass 2.54 against 2.45: no smoother |
+    | His index 0.8 cm further off (lift18, turn 6, 2, 0) | B_k4p5uetcl_s5 | 24.6 | the index is 5.6 cm from her hand's lines |
+    | His middle and ring 0.5-0.8 cm further off (lift18 v2) | B_k4p5uetcmr_s5 | 24.5 | the middle is 1.2 cm and the ring 2.0 cm from her hand's lines; they cast it |
+
+    - index18 v7 with CLEAR 0.85 and 1.1 hit its grid limit, 3.8 cm at the tip (B_k4p5uetci5_s5, set aside).
+    - The speckle is the frame's own noise. In his shadow and in the same place without it, the high-pass is the same (2.3-2.5 levels). At x2.2 brightening it reads speckled; at 1:1 in the real grade it is a soft darker edge: partB2_k4_S11.2_6425_1to1.jpg and partB2_k4_S11.2_6425_6x.jpg.
+  - Her near thumb, laid down (thumb18 v2, TARGET 5.5, -3.6, 1.0, turn (25, -5, -10), 6392-6431): **B_k4p5uetc_s5**. Its tip moves from (5.9, -5.3, 2.9) to (6.3, -3.8, 1.0) cm and no longer crosses his thumb. It stays 2.53 cm from her index and 4.49 cm from his hand.
+    - Checks: through18 0, no index-rule failure on a shown frame, scan18 0 findings.
+- **Item 3, k6 (S11.6a).**
+  - B_k6p5uc2_s5 (carry18 v1): 6797's hold is carried over 6794-6796. Carrying 6795-6796 alone left a 2.04 cm step at 6794-6795 (off screen).
+  - Her wrist moves 2.65-2.88 cm and her elbow 1.0-1.3 cm; nothing misses. Her right wrist's second difference over 6795-6798 drops from 3.07 and 2.87 cm to 0.03-0.38 cm, and the wrist-to-wrist gap holds at 20.62 cm.
+  - scan18, the index rule and through18 are clean.
+  - Strip: partB2_S11.6a_6795-6800_k6.jpg (installed above, new below). The new hold is the same on every frame, with the closest hand points 8.9 cm apart.
+- **The replay folder for the re-render, rp_X3** (scratch/m5_candidate/end18/rp_X3; rec15.pkl and joints.npz sha256, first 16):
+
+  | Link | Record | rec15 | joints | Made by |
+  |---|---|---|---|---|
+  | clones | X2_clones_cs | 50bbc904f4fc477d | b2d92b215bc08abe | C_clonesCC_s6, index18 v7 twice, carry18 v2, letgo18 SPREAD |
+  | final | X2_final_w | ff6dba7fa0964e7a | 9e2bd02c13e3d207 | C_finalCC_s6, index18 v7 twice, wrist18 |
+  | final_k0 | B_k0p5uw2_s5 | a81017501bfd7223 | b1c6419281b57ec4 | part B (accepted) |
+  | final_k2 | B_k2p5jtc_s5 | 565557d3671f5111 | f22c3e27e45c1c24 | B_k2p5j_s5 and thumb18 v2 |
+  | final_k3 | C_k3P3uB_s5 | 1803b46337c04a75 | fc7674e07b122d8a | part C (accepted) |
+  | final_k4 | B_k4p5uetc_s5 | d712f035ed272e69 | e907b2aea70b2d09 | B_k4p5ue_s5 and thumb18 v2 |
+  | final_k5 | B_k5p5_s5 | f47b6e9679100195 | 8fff714a23c8eb2a | part B (accepted) |
+  | final_k6 | B_k6p5uc2_s5 | 10fb961252dddd86 | 30d67e90595abd38 | B_k6p5u_s5 and carry18 v1 |
+
+  - X2_final_w and X2_clones_cs had no rec18.pkl link at first, so R18x3 and R18x4 failed at once (set aside as old_R18x3_norec and the like). The links were added.
+  - rp_X4 and rp_X5 differ only in k4 (B_k4p5uetcl_s5 and B_k4p5uetcmr_s5, the two lifts that did not help).
+- **The re-render list** (list18.py v2, v1 kept; logs in scratch/m5_candidate/end18/st18/ST18b_time_logs/, list18.json). S9.7 and S9.9 were timed like the others (T18d, nothing else running on kepler):
+
+  | Shot | Frames shown | Rendered | Skin (dial, k) | First / rest (s) | Setup (s) | Total (s) |
+  |---|---|---|---|---|---|---|
+  | S8.1 | 4467-4567 | 101 | - | 5.8 / 3.6 | 34 | 401 |
+  | S8.2 | 4568-4688 | 121 | - | 5.9 / 3.5 | 34 | 465 |
+  | S8.3 | 4689-4768 | 80 | - | 4.7 / 2.5 | 34 | 240 |
+  | S8.4 | 4850-4971 | 122 | - | 4.9 / 2.8 | 34 | 382 |
+  | S9.2 | 5053-5132 | 80 | - | 6.7 / 4.2 | 33 | 371 |
+  | S9.5 | 5295-5355 | 52 (9 frozen copied) | - | 6.4 / 4.2 | 34 | 256 |
+  | S9.7 | 5416-5537 | 1 (121 copied) | - | 5.7 | 33 | 39 |
+  | S9.8 | 5538-5614 | 1 (76 copied) | 0.8, k 15 (v23, patch shadow off) | 69.1 | 34 | 103 |
+  | S9.9 | 5615-5781 | 2 (165 copied) | - | 3.8 / 1.2 | 34 | 39 |
+  | S11.1 k0 | 6270-6310 | 41 | 0.8, k 10 | 32.9 / 29.6 | 50 | 1266 |
+  | S11.1 k6 | 6311-6350 | 40 | 0.8, k 10 | 33.5 / 31.3 | 52 | 1305 |
+  | S11.2 k5 | 6351-6391 | 41 | 0.8, k 10 | 47.6 / 43.9 | 55 | 1859 |
+  | S11.2 k4 | 6392-6430 | 39 | 0.8, k 10 | 25.8 / 24.6 | 52 | 1010 |
+  | S11.3 k4 | 6431 | 1 | 0.8, k 10 | 30.0 | 54 | 84 |
+  | S11.3 k3 | 6432-6511 | 80 | 0.8, k 10 | 47.4 / 45.9 | 51 | 3724 |
+  | S11.4 | 6512-6592 | 81 | - | 5.0 / 2.9 | 34 | 272 |
+  | S11.6a final floor | 6754 | 1 | - | 5.7 | 33 | 39 |
+  | S11.6a k2 | 6755-6794 | 40 | - | 6.3 / 3.9 | 49 | 207 |
+  | S11.6a k6 | 6795-6814 | 20 | - | 5.0 / 2.7 | 50 | 107 |
+  | S11.7 | 6815-6915 | 101 | - | 6.2 / 3.8 | 34 | 421 |
+  | S11.7a | 6916-7017 | 102 | - | 6.3 / 3.9 | 34 | 434 |
+  | S12.1 | 7079-7159 | 81 | - | 4.8 / 2.8 | 34 | 260 |
+  | S12.2 | 7160-7260 | 101 | - | 5.0 / 2.8 | 33 | 321 |
+  | S12.2a | 7261-7342 | 82 | 1, k 15, Phong 1.0, +1.0 EV | 43.1 / 40.8 | 34 | 3384 |
+  | S12.3 | 7343-7607 | 265 | 1, k 15, Phong 1.0, fill to 6 W, A6b | 43.0 / 1.8 | 37 | 557 |
+  | **Total** | | | | | | **17,545 s, 4 h 52 min** |
+
+  - These stay as installed: S8.3a, S11.6, S11.8 and S11.8a (their test frames, above).
+  - S11.1-S11.3 keep cfg/skin18v24_S11_k10.json. The 4-ray, 16-step shadow costs about 0-2 s a frame (R18x5sh 73 and 70 s a still against 71) but did not smooth the smudge, so it is not used.
+- **Power** (kepler, GPU only; the UPS readings fail there). Overlapping jobs count the same watts more than once:
+
+  | Job | Wall | GPU | What |
+  |---|---|---|---|
+  | W18a | 39 s | 0.227 Wh | crowd18 v1 test |
+  | W18b | - | - | stopped (v1 measured held pairs only); no power line |
+  | R18s99 | 438 s | 4.375 Wh | S9.9 and S9.7 stills |
+  | K18c / K18d / K18e | 6 / 20 / 13 s | 0.025 / 0.134 / 0.109 Wh | k6 carry and checks |
+  | Wc18 | 1725 s | 13.477 Wh | crowd scan, 29 runs |
+  | Wc18chk | 22 s | 0.212 Wh | crowdchk |
+  | R18s92 | 1751 s | 13.773 Wh | S9.2 still (waited on Wc18) |
+  | R18t12 | 1098 s | 8.924 Wh | k2 and k4 test stills |
+  | R18k2h2 / R18k2h3 | 62 / 63 s | 0.578 / 0.533 Wh | hide18 v2, v3 (no vertices found) |
+  | Xc18a-e | 218 / 216 / 22 / 68 / 59 s | 2.472 / 2.048 / 0.383 / 0.936 / 0.399 Wh | crowd fixes |
+  | R18h4 | 178 s | 2.225 Wh | hide18 v4: k2 and k4 named |
+  | Th18a / Th18b | 8 / 21 s | 0.034 / 0.089 Wh | thumb18 v1, v2 |
+  | R18x3 / R18x4 | 90 / 176 s | 0.91 / 1.792 Wh | failed at once (no rec18.pkl link) |
+  | R18x5 | 664 s | 8.254 Wh | k4, k2, k6 stills; the four test frames |
+  | Q18a / Q18b | 335 / 91 s | 5.742 / 1.443 Wh | consecutive frames: crowd fixes, k6; before the fix |
+  | I18k4 | 150 s | 1.222 Wh | index18 v7 CLEAR 0.85 and 1.1 |
+  | Q18c | 471 s | 13.027 Wh | k2's 40 frames, part B and closed thumb |
+  | I18k4L | 551 s | 12.351 Wh | lift18 (index) and k4 stills (R18x6) |
+  | Th18c | 333 s | 4.618 Wh | thumb shapes A-C and 6787-6791 |
+  | I18k4M | 393 s | 5.593 Wh | lift18 v2 (middle, ring) and k4 stills (R18x7) |
+  | T18d | 454 s | 6.355 Wh | S9.7 and S9.9 timing (waited for I18k4M) |
+  | R18k2h5 | 341 s | 4.603 Wh | hide test at 6789 (waited for T18d) |
+  | I18k2F | 176 s | 2.385 Wh | his right fingers curled (set aside) |
+  | C18tc | 37 s | 0.885 Wh | checks on k2 tc and k4 tc |
+
+- **Slips:**
+  - crowd18.sh was edited before its old_ copy existed; the copy was rebuilt from the edit and diffed.
+  - The job names W18c, X18a and T18a were already taken; those jobs ran as Wc18, Xc18a and Th18a.
+  - hide18 found no vertices three times (v1 found no meshes; v2 and v3 counted a non-bone group). v4 counts the rig's bones only.
+  - The first S9.2 and k-thumb stills waited behind the crowd scan, because the renders' pgrep check let the scan through every time.
+  - The first k sheets centred on the wrong couple (lead1 instead of the variant's lead), and the first k2 strip jumped to her other hand at 6775-6779. Both were redone; the jumped strip is kept as old_partB2_k2_S11.6a_6755-6794_pairjump.jpg.
+  - X2's two records lacked the rec18.pkl link, so two render jobs failed at once.
+
+
+#### Lead agent's review
+- **Looked at,** each beside the installed frame, at the shot's size and enlarged: S12.2a's hold and skin (k 6, 10, 15, and a 50 mm close view), S9.8, S11.3, three moments and 20 frames of S12.3's two last drafts, the montage's five other leads, the crowd couple in S9.2, S9.7, S9.9, and strips of consecutive frames for S11.6a, S11.2 and S8.4.
+- **Sent back by me:** the first skin (pits like stitches); the light on the hands alone (they glowed); S12.3's first start (her hand covered the join) and its fast zoom; S9.8's black gap at his thumb base and a brown speck; S11.3's index over her hand; k2's red-brown patch, k4's smudge and k6's slip.
+- **Two misses in the rig's list, found by looking:**
+  - It measured the class pairs only and wanted six wide shots left alone. In S9.2 a crowd couple at the front has its hold in plain view. All crowd copies are now measured, seven spots in them fixed, and the wides are on the list.
+  - S9.9 was listed as having no hands in frame. Her phone lit one, in the old freeze, straight after S9.8's new one.
+- **Checked by me:** the list's sum (it adds up) and its coverage against `config/m5_sequence.json`: every shot from S8.1 to S12.3 is either on it or named as staying.
+- **Mistakes of mine:**
+  - my brief asked for both faces in S12.3, which can't be had with the window;
+  - my limit on background change made S12.2a's hand light look pasted on;
+  - my half-second limit on her cut head forced the fast zoom;
+  - I first compared S11.3 with the wrong installed folder. The edit uses `variant_k<k>/frames` there, not `frames`.
+- **Left as it is:** a dark shape under her hand on S11.6a's last 10 frames of k2 (his fingers, below her hand, not on it); k0's 5 px wrist movement; S8.4 4850-4851; S12.1 7082, the same as the installed.
+- **Sent to the human:** `end_hands_hold_before_after.png`, `merged_hands_4m04_closeup.png`, `final_freeze_three_moments.png`, `nobody_let_go_before_after.png`, `final_chorus_hands_before_after.png`, `final_chorus_partners_before_after.png` (copies in `scratch/m5_review/r42_s10/`) and S12.3's two drafts, the first with its fault named. The go for the full render is asked for and not yet given.
+- **Manifest:** the new stills and drafts in `renders/m5/candidate2_r42/end18/` are added.
+- **Power:** 168 logged runs on `kepler` (`log/render_logs/k_r42s8_*`, GPU only: no UPS there). Many overlap; counted once per second they cover 9.9 h and 349.6 Wh, mean 35.4 W, peak 171.3 W.
+- **Next:** on the human's yes, the 25 runs on `kepler` from `scratch/m5_candidate/end18/rp_X3`, the arm, finger, wrist and picture checks, a new edit, and the human's look at the whole video before anything is installed.

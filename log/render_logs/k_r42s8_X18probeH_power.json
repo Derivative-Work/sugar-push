@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s8_X18probeH",
+  "run": {
+    "window": [
+      "2026-12-24T10:41:36-05:00",
+      "2026-12-24T10:46:44-05:00"
+    ],
+    "seconds": 307.7,
+    "gpu": {
+      "energy_wh": 4.064,
+      "samples": 308,
+      "peak_power_w": 162.04,
+      "mean_power_w": 47.5,
+      "peak_mem_mib": 3044.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 77,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T10:41:39-05:00",
+        "2026-12-24T10:46:41-05:00"
+      ],
+      "seconds": 302.0,
+      "gpu": {
+        "energy_wh": 3.967,
+        "samples": 301,
+        "peak_power_w": 162.04,
+        "mean_power_w": 47.6,
+        "peak_mem_mib": 3044.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 75,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s8_X18probeH.sh"
+    }
+  ]
+}

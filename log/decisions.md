@@ -5097,3 +5097,33 @@ Decisions 40, 42, 235-237; human interventions 54-59, 106.
 - **The merged clasp is shown before the shots are made:** stills of S9.8, S11.3, S12.2a and S12.3 with and without the merged skin go to the human first.
 - **S12.3 gets a camera that shows the hands,** with the lit window across the street still in the frame.
 - **On `kepler`,** under decisions 233's limits. Whether the generator keeps the merge can only be tested on this machine's GPU; one or two stills, when it is free.
+
+## 239. 2026-12-24 — The end's hands: one hold for both windows, a merged skin that grows to the last shot, S12.2a brighter, a new camera for the freeze, and which shots are rendered again (agent, from human interventions 106; for M5)
+
+Decisions 38-42, 97, 238; human interventions 54-56, 106. Stills and drafts only: nothing whole is rendered, nothing is installed, and the human's go is asked for.
+
+**Why the merged skin had to be rebuilt:** `m4_stage.py`'s fuse_group puts one ball on every mesh vertex. On a palm the vertices are further apart than the balls are wide, so the join came out as rows of pits that read as stitches, on a mitten of one pale tone.
+
+**Rulings:**
+- **The merge** (`skin18.py`): each hand becomes a distance field on a 0.75 mm grid; his and hers are joined by a smooth minimum of width k, and nothing else is touched. Each hand keeps its own texture, and colours mix only across the web. `m4_stage.py` stays as it is.
+- **How strong, by shot.** "Dial" is how far her hand settles into his (0 the plain hold, 1 the closest):
+
+  | Shot | Dial | k (mm) | Also |
+  |---|---|---|---|
+  | S9.8, "nobody let go" | 0.8 | 15 | the sliver light moved with the pair, softer; no patch shadow |
+  | S11.1-S11.3 | 0.8 | 10 | |
+  | S12.2a | 1 | 15 | smoothed shading, the whole shot +1.0 EV |
+  | S12.3 | 1 | 15 | smoothed shading, a 6 W fill on his face |
+
+  S9.8 was planned fainter (k 6), but from its side nothing below 15 shows as a merge.
+- **S12.2a is one stop brighter.** It was the darkest shot of the section (mean 9.5 of 255, its neighbours 15 to 25), and the merge couldn't be seen. A light on the hands alone was tried and made them glow against black cuffs.
+- **S12.3's camera** (`cam18_S12.3_A6b.json`) starts exactly on S12.2a's last frame, rises and swings round while the lens opens from 96.7 to 28 mm over about four seconds, and ends on his face, the joined hands and about 40 % of the lit window. Her face and the whole window can't both be had with the hands; her face isn't needed at the end.
+- **The index finger** (human interventions 55-56): it counts as over her hand when both the middle of its last bone and its tip are more than 5 mm inside her hand's outline on the back side. The tip alone, along her hand's edge, is beside it, not over it. By that rule spans_G13 stays, except a blurred couple behind the focus in S2.5 (780-878) and six short spots, listed below.
+- **His index goes under her hand** where it failed (S11.3, and k0, k4 and k6 in the montage).
+- **Nothing on a hand may read as a mark.** Two did, and both were shadow, not damage: the lead's fingertips seen through her thumb web in S11.6a (her thumb closed), and his fingers' shadow on the back of her hand in S11.2 (kept: in the real grade it is a soft edge; her thumb no longer crosses his).
+- **S9.9 loses her lit hand.** The new hold is below the frame. The cut list asks for darkness and the phone's glow on her face, and the old hand read as a claw. The camera stays.
+- **Crowd copies count.** They take their hands from the clone couple, and some are close (S11.3 4.6 px/cm on one frame, S9.7 2.6, S8.3 2.5, S9.2 1.9). From here on the hand checks cover them wherever one shows at 1.5 px/cm or more.
+- **Rendered again: 25 runs, 17,545 s, 4 h 52 min on `kepler`** (production log 222, part 49), the wide shots included, so the whole ending has one hold. As installed: S8.3a, S11.6, S11.8, S11.8a, and the shots without dancers.
+
+**For the real re-render,** beside decisions 237's hold table: S2.5 780-878 (lead4/follow4) and 870-871, S2.1 401, S3.2a 1330-1353, S4.6 1878-1880, S5.8a 2963-2967, S6.4 3489 (lead0/follow2), S8.4 4850-4851; S7.3-S7.6's right/left pair; S4.1's drawn line. S11.6 is still the 11-29 paper stand-in while the config names a newer camera.
+**Still to test:** whether the generator keeps the merge, on one or two stills, when this machine's GPU is free.

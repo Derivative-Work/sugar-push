@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s8_X18i",
+  "run": {
+    "window": [
+      "2026-12-24T09:45:11-05:00",
+      "2026-12-24T09:51:28-05:00"
+    ],
+    "seconds": 376.8,
+    "gpu": {
+      "energy_wh": 3.305,
+      "samples": 377,
+      "peak_power_w": 157.62,
+      "mean_power_w": 31.6,
+      "peak_mem_mib": 2925.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 111,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T09:45:14-05:00",
+        "2026-12-24T09:51:25-05:00"
+      ],
+      "seconds": 371.0,
+      "gpu": {
+        "energy_wh": 3.25,
+        "samples": 370,
+        "peak_power_w": 157.62,
+        "mean_power_w": 31.6,
+        "peak_mem_mib": 2925.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 110,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s8_X18i.sh"
+    }
+  ]
+}
