@@ -48889,3 +48889,28 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 **Power:** `kepler`, GPU only (no UPS there):
 - `k_r43_shot`: "Power, whole run: 4889 s; GPU 121.865 Wh, mean 89.7 W, peak 147.54 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings"
 - the 17 trials together 2,082 s, each under 5 Wh (`k_r43_base`, `v1` to `v13`, `v1b`, `f1`, `f2`).
+
+## 227. 2026-12-25 — M5: the look test again on S12.2a with the finer hands: eight stills, the merge kept in 5 of the 6 where the hands are held, the skin's colour and creases now carried from the render; stills only (by the agent; human interventions 111; FLUX.2 [dev])
+
+2026-12-25 08:32 to 08:40, after production log 226 (commit 312df29). The test waited for Ignore All: `scratch/m5_review/r42_s7/waitidle_ia.sh 900 43200`, run from `/`, reported idle at 08:32:13 (last busy 08:16:52).
+
+**Command:** `scripts/power_run.sh m5_handstest 'bash scratch/m5_review/r43_hands/handstest_run.sh'` (ComfyUI up, `scripts/m5/handstest.py keys`, `sheet`, ComfyUI down).
+
+**Method:** production log 225's test unchanged: the same prompt, FLUX.2 [dev] at 0.6 from the Blender frame (7300, 1280 x 704), the same four arms and masks, seeds 134 and 135 (`config/seeds.json` m5_mergetest). Only the input's hands differ (`renders/m5/hands43/in/7300.png`). Prompts verbatim in `log/prompts/m5_handstest.md`.
+
+| Arm | Old hands (production log 225) | New hands, seed 134 | New hands, seed 135 |
+|---|---|---|---|
+| held (0.5) | kept in both; a ghost of a second wrist on 134 | kept, the same ghost wrist | kept, clean |
+| mid65 (0.65, cuffs held too) | kept (134 only was tried) | **kept, clean** | **kept, clean** |
+| mid80 (0.8, cuffs held too) | going: a separate light hand with pale streaks (134 only) | her fingers pale again, but sinking into his palm, no streaks | **kept, clean, the most detail in the skin** |
+| plain | two separate hands | two separate hands | an ordinary clasp |
+
+- **What the new hands change:** his palm comes out brown and even instead of grey with a pale patch; her fingers run into his without glassy outlines; the palm lines and the finger creases stay where the render has them.
+- **What they don't:** the skin is still smoother than a photograph's, and without a hold the generator still draws an ordinary pair of hands.
+- **Wounds:** nothing reads as one. One small dark speck on a knuckle in mid80 134, which isn't used.
+- **Setting:** decisions 242's 0.65 stays for S12.2a. 0.8 now works on one seed of two, so it can be tried again when the look is made.
+- **Not shown by this:** video, and the clones behind them (women in red dresses again on 134; on 135 closer to the render's clothes).
+
+**Output:** `assets/gen/m5/handstest/` (8 stills), `renders/m5/handstest/` (`S12.2a_before_after_s134.png`, `_s135.png`, `look_before_after.png`, `takes.jsonl`). **Sent to the human:** `look_before_after.png` and `S12.2a_mid65_s134.png`.
+
+**Power:** `m5_handstest`: "Power, whole run: 460 s; GPU 62.163 Wh, mean 485.4 W, peak 580.0 W, peak 31316.0 MiB; UPS 85.793 Wh, mean 652.7 W, peak 783.0 W, ONLINE, 13 failed".

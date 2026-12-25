@@ -1,0 +1,56 @@
+{
+  "name": "m5_handstest",
+  "run": {
+    "window": [
+      "2026-12-25T08:32:24-05:00",
+      "2026-12-25T08:40:04-05:00"
+    ],
+    "seconds": 460.1,
+    "gpu": {
+      "energy_wh": 62.163,
+      "samples": 461,
+      "peak_power_w": 580.0,
+      "mean_power_w": 485.4,
+      "peak_mem_mib": 31316.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 85.793,
+      "samples": 211,
+      "failed_samples": 13,
+      "peak_power_w": 783.0,
+      "mean_power_w": 652.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T08:32:27-05:00",
+        "2026-12-25T08:40:02-05:00"
+      ],
+      "seconds": 455.0,
+      "gpu": {
+        "energy_wh": 62.105,
+        "samples": 455,
+        "peak_power_w": 580.0,
+        "mean_power_w": 491.3,
+        "peak_mem_mib": 31316.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 85.585,
+        "samples": 207,
+        "failed_samples": 13,
+        "peak_power_w": 783.0,
+        "mean_power_w": 662.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r43_hands/handstest_run.sh"
+    }
+  ]
+}
