@@ -1,0 +1,56 @@
+{
+  "name": "m5_vidtest_s2",
+  "run": {
+    "window": [
+      "2026-12-25T11:38:05-05:00",
+      "2026-12-25T11:47:50-05:00"
+    ],
+    "seconds": 585.2,
+    "gpu": {
+      "energy_wh": 88.697,
+      "samples": 586,
+      "peak_power_w": 582.09,
+      "mean_power_w": 544.8,
+      "peak_mem_mib": 27524.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 118.286,
+      "samples": 573,
+      "failed_samples": 2,
+      "peak_power_w": 873.0,
+      "mean_power_w": 739.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T11:38:08-05:00",
+        "2026-12-25T11:47:47-05:00"
+      ],
+      "seconds": 579.0,
+      "gpu": {
+        "energy_wh": 88.61,
+        "samples": 579,
+        "peak_power_w": 582.09,
+        "mean_power_w": 550.9,
+        "peak_mem_mib": 27524.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 118.072,
+        "samples": 571,
+        "failed_samples": 2,
+        "peak_power_w": 873.0,
+        "mean_power_w": 741.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r46_vid/vidtest_run.sh wan_80h,ltx_725 137"
+    }
+  ]
+}

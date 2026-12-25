@@ -48956,3 +48956,41 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - `k_r44_shots1`: "Power, whole run: 6137 s; GPU 120.023 Wh, mean 70.3 W, peak 147.54 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 1766 failed"
 - `k_r44_shots2`: "Power, whole run: 2746 s; GPU 45.464 Wh, mean 59.4 W, peak 127.19 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 801 failed"
 - the 16 short tests together 1,566 s and 26.1 Wh, none over 4.8 Wh (`k_r44_cop1` to `cop3`, `coat1`, `step1` to `step10`, `door1`, `door2`; `step1` and `step2` stopped on my own errors).
+
+## 229. 2026-12-25 — M5: three routes to real skin on the joined hands, tested on S12.2a's 81 frames: Wan 2.2 with the hands held keeps the merge, one carried still is what the human wants; the push in mocked up (by the agent; decisions 246; human interventions 113 to 116; LTX-2.3, Wan 2.2, Blender 5.2)
+
+2026-12-25 09:00 to 13:00, on this machine (after the human's job and 15 idle minutes) and `kepler`. Research first: `docs/research/video_models_hands.md`.
+
+**Downloaded** (human interventions 114): 3DREAL-light for LTX-2.3 (sha256 7b9fcafe...) and Wan 2.2's low-noise 14B model (14.29 GB, sha256 e71b96d7...), both into ComfyUI's model store. `cache/comfy_schema.json` made again; the old one is kept beside it.
+
+**The takes** (seed 136, frames 7261-7341, the same words):
+
+| Take | The hands | The skin | Time |
+|---|---|---|---|
+| LTX + 3DREAL-light from noise | separated | pale, red lines like scratches: over the line | under 2 min |
+| the same, one accepted still held | separated | - | under 2 min |
+| LTX + 3DREAL-light from the render, sigma 0.909 | separated | - | under 1 min |
+| the same, sigma 0.725 | joined, steady | a little more real | 18 s |
+| Wan 2.2 low-noise from the render, sigma 0.56 | joined | a yellow stain | 9 min |
+| the same, 0.68 | partly separated | a faint stain | 9 min |
+| the same, 0.80 | separated | filmed | 9 min |
+| **0.80, the hands held at 0.56** | **joined in all 24 frames looked at** | **filmed, over the whole picture** | 9 min |
+| one generated still carried by the render's surface points | joined (it is the still's own skin) | the still's | seconds a frame |
+
+- Wan with the hands held did as well on seed 137 (2 of 2). Its faults: the first few frames a little bright, a mottled wall. The second seed of LTX at 0.725 wasn't run: Ignore All started, and the batch gave the machine up as it should.
+- **The human's word on the carried still** (human interventions 115): what they were going for, and the fallback. The other takes were sent afterwards; no answer on them yet.
+
+**The carried still** (`scratch/m5_review/r46_vid/carry.py`): the ratio of the still to the render at one frame, looked up for every other frame by the skin's own rest position (`pass46.py` renders it as an EXR), so highlights follow the light and the skin follows the hand.
+
+**The push in** (human interventions 116): `pushin.py`, a mock-up enlarged from the finished frames beside the planned framing, with the song. The answer was human interventions 117 (no freeze) and then 118 (the order).
+
+**Commands:** `scripts/m5/vidtest.py prep`, `run`, `sheet` (through `scratch/m5_review/r46_vid/vidtest_run.sh`); on `kepler` `pass46.py` through `run45.py --rp`; `clip46.py`, `close.py`, `pushin.py` for what was sent.
+
+**Slips:** the first surface-point pass lost its precision (large offsets in half floats); the first carried frames had a dotted seam at the hold's edge. Both fixed before anything was sent.
+
+**Output:** `assets/gen/m5/vidtest/`, `renders/m5/vidtest/` (`clips/best.mp4`, `clips/all.mp4`, `carried_7320.png`: sent), `renders/m5/pushin/` (`side.mp4`, `wan.mp4`: sent). Prompts: `log/prompts/m5_vidtest.md`.
+
+**Power:**
+- `m5_vidtest`: "Power, whole run: 2381 s; GPU 372.446 Wh, mean 563.0 W, peak 582.43 W, peak 31878.0 MiB; UPS 486.028 Wh, mean 741.6 W, peak 810.0 W, ONLINE, 9 failed"
+- `m5_vidtest_s2` (stopped for Ignore All): "Power, whole run: 585 s; GPU 88.697 Wh, mean 544.8 W, peak 582.09 W, peak 27524.0 MiB; UPS 118.286 Wh, mean 739.2 W, peak 873.0 W, ONLINE, 2 failed"
+- `kepler`, GPU only: `k_r46_rp1` (the surface points): "Power, whole run: 267 s; GPU 5.473 Wh, mean 73.9 W, peak 110.96 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 69 failed"

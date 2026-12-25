@@ -1,0 +1,52 @@
+{
+  "name": "k_r46_rp1",
+  "run": {
+    "window": [
+      "2026-12-25T09:18:20-05:00",
+      "2026-12-25T09:22:47-05:00"
+    ],
+    "seconds": 267.1,
+    "gpu": {
+      "energy_wh": 5.473,
+      "samples": 267,
+      "peak_power_w": 110.96,
+      "mean_power_w": 73.9,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 69,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T09:18:23-05:00",
+        "2026-12-25T09:22:45-05:00"
+      ],
+      "seconds": 262.0,
+      "gpu": {
+        "energy_wh": 5.327,
+        "samples": 261,
+        "peak_power_w": 105.39,
+        "mean_power_w": 73.5,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 69,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r46_rp1.sh"
+    }
+  ]
+}

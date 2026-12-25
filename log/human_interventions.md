@@ -1567,21 +1567,21 @@ Append-only. Every human action: when, what, and why.
 - **Shown before:** the renders on `kepler` under way and the model research (`docs/research/video_models_hands.md`), with the question: "Shall I download 3DREAL-light and the Wan 2.2 file (about 14.5 GB in total, leaving about 42 GB free here) and test all three on the 4:02 shot once your job is finished?" Before that, while human interventions 113 was being worked on, the human wrote (verbatim): "(use kepler; I'm about to start another job here)".
 - **What** (verbatim): "yes, queue it up"
 - **Read as:** yes to those two downloads and to testing the three routes (3DREAL-light on LTX-2.3; Wan 2.2's low-noise model started from the render; one still carried through by the render's motion) on S12.2a, on this machine, but only after the human's job has run and the machine has then been idle for 15 minutes. Nothing else is downloaded without asking.
-- **Done by the agent:** (open)
+- **Done by the agent:** both models downloaded and the three routes run after the human's job had finished (production log 229). Wan 2.2 with the hands held kept the merge on two seeds; the takes were sent (`renders/m5/vidtest/clips/best.mp4`, `all.mp4`). The second seed of LTX at 0.725 is still to run.
 
 ## 115. 2026-12-25 — The carried still's joined hands are what the human was after: the fallback for the look, the other takes still to come
 
 - **Shown before:** the first test of the third route (one generated still, `S12.2a_mid80_s135.png`, carried from frame 7300 to 7320 by the render's own surface points; `scratch/m5_review/r46_vid/carry.py`), described with its two limits.
 - **What** (verbatim): "Oh that's *horrifying*. I still want to see the other takes, but that's exactly what I was going for and will be a great fallback."
 - **Read as:** the look of these hands is right: one skin, natural enough to be believed, and unsettling. If neither 3DREAL-light nor Wan 2.2 does as well, this route is the one. The two video models' takes are still wanted. The guardrail stays: uncanny, never a wound.
-- **Done by the agent:** (open)
+- **Done by the agent:** the route is kept as the fallback; the other takes were sent the same day (production log 229). The carried skin on the final camera is still to be made.
 
 ## 116. 2026-12-25 — Mock up a slow push in on the joined hands at 4:02 to 4:07
 
 - **Shown before:** how large the hands are in the real framing (about 22 % of the picture's width at 4:02, 5 % at the end), and the question: "Do you want me to mock up that push-in as a rough clip, or keep the framing as it is?" The human had asked (verbatim): "How close is it planned to actually be shown in the video".
 - **What** (verbatim): "Yes mock up the push in"
 - **Read as:** a rough clip first, beside the planned framing and with the song, made from the frames there are. No new camera, no render and no change to the plan until the human has seen it.
-- **Done by the agent:** (open)
+- **Done by the agent:** `renders/m5/pushin/side.mp4` and `wan.mp4`, with the song, sent (production log 229). The answer was human interventions 117.
 
 ## 117. 2026-12-25 — The dancers slow down instead of freezing; a cut to the wide shot afterwards
 
@@ -1591,4 +1591,11 @@ Append-only. Every human action: when, what, and why.
   - Yes to the push in. The freeze of the brief (S12.3, "Freeze") goes: the dancers move less and less from 4:02 on and are nearly still at the end, never stopped like a paused video.
   - The wide shot stays, but reached by a cut instead of a pull-back. There is time: "the hands" ends at 4:08.0, the picture runs to 4:13.6, so the wide gets about five and a half seconds, "Rotate." (4:11.2) included.
   - A rough moving preview first, then the real render.
+- **Done by the agent:** the new ending of decisions 247; a rough preview sent (`renders/m5/ending47/preview1.mp4`) and the full render started. It was stopped after 35 frames for human interventions 118, which turns the order round.
+
+## 118. 2026-12-25 — The ending in the lyrics' order: the faces first, then the hands
+
+- **Shown before:** the rough moving preview of decisions 247 (`renders/m5/ending47/preview1.mp4`): the push in on the joined hands from 4:02, the cut on "don't..." (4:08.1) to the wide, the dancers slowing all the way; with the request to say so if the slowdown or the cut's timing feels wrong.
+- **What** (verbatim): "hm actually flip the order so it matches the lyrics (so you can see the faces on "the faces change", then the hands on "the hands don't")"
+- **Read as:** the wide shot comes first, over both "The faces change" (4:02.0 and 4:04.6), and it has to show faces well enough to see them. The cut goes to the joined hands on "the hands" (4:07.3), and the push in runs through "don't..." to the end of the picture (4:13.6). The slowdown stays. A rough preview again before the full render.
 - **Done by the agent:** (open)

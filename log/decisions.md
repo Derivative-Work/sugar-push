@@ -5209,3 +5209,14 @@ Human interventions 116 and 117. This replaces the freeze of S12.3 (the brief's 
 - **The cut** is on "don't..." (4:08.1, frame 7444), to the old wide view with the lit window: the old move's last stretch, a slow drift that ends on its old last frame without coming to rest (in the preview both the camera and the dancers had stopped by 4:12, which is a freeze again). "Rotate." (4:11.2) comes three seconds into it.
 - **S12.2a and S12.3** keep their IDs and their frames; the cut is inside S12.3.
 - **Made by** `scratch/m5_review/r47/cam47.py` (camera files with the scene time in `rig_frames`, `end47.json`) and `run47.py`, on the installed renderer. A candidate until the human has seen it.
+
+## 248. The ending in the lyrics' order: faces, then hands (2026-12-25)
+
+Human interventions 118. This replaces decisions 247's order of shots; its clock, the push in and the end look of the hands stay.
+- **The wide first, 4:02.0 to 4:07.2** (frames 7261-7417, S12.2a and the first 2.5 s of S12.3), over both "The faces change": the old pull-back's view walked the other way, from its last frame (both lit windows across the street in the picture) slowly in to the old frame 7524. His face looks into the camera over her shoulder. For the face to be seen: half a stop brighter than the old wide and his face's light doubled (6 to 12 W).
+- **The cut is on "the hands"** (4:07.27, frame 7418) to the joined hands, and the push runs through "don't..." to the last frame: 23 to 43 % of the picture's width, slower and slower but never still. "Rotate." (4:11.2) is now over the hands.
+- **The clock is unchanged,** so the slowing is seen on the whole room: full speed at 4:02, about 15 % at the cut, 5 % at the end.
+- **His face changes in the wide, on every beat:** the cut list's own line for S12.2a ("his face changes on every beat above it"), never made because the shot had no faces in it. Lane 1's lead is dressed as each of the other partners in turn (`stage_cast`: Partners 1, 2, 4 and 5 and the two of S11's montage), on the same dance and the same hold, so only the person changes. He is himself again for the last half second, because the hands in the close shot are his. Shown to the human beside the plain version, as a choice.
+- **What it costs:** the video no longer ends on the lit window across the street. It is lit in the whole wide, and is never seen dark, so the guardrail holds; but the last picture is the hands. The human is told.
+- **S12.2a and S12.3** keep their IDs and frames; the cut is inside S12.3, 75 frames in.
+- **Made by** `scratch/m5_review/r48/cam48.py` and `run48.py`. A candidate until the human has seen it.
