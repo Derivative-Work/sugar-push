@@ -1,0 +1,52 @@
+{
+  "name": "k_r44_coat1",
+  "run": {
+    "window": [
+      "2026-12-25T05:48:40-05:00",
+      "2026-12-25T05:51:48-05:00"
+    ],
+    "seconds": 188.0,
+    "gpu": {
+      "energy_wh": 4.719,
+      "samples": 187,
+      "peak_power_w": 118.53,
+      "mean_power_w": 90.5,
+      "peak_mem_mib": 4026.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 56,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T05:48:43-05:00",
+        "2026-12-25T05:51:45-05:00"
+      ],
+      "seconds": 182.0,
+      "gpu": {
+        "energy_wh": 4.52,
+        "samples": 180,
+        "peak_power_w": 118.53,
+        "mean_power_w": 90.3,
+        "peak_mem_mib": 4026.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 53,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r44_coat1.sh"
+    }
+  ]
+}

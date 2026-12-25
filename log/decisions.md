@@ -5177,3 +5177,12 @@ Human interventions 112. Measured first, on the installed frames and the hall as
   - **Fix:** each moved 4 mm or more off the other; the stage's walls and lid start inside the stage wall.
 - **The coats:** the two others on the stand went through hers and into the wall. They now hang from hooks turned 20 degrees to the wall, narrow and in folds as a coat hangs from its loop, 2.3 cm or more from hers and 4.8 cm from the wall. Hers keeps its front, pocket and envelope; only its back is shallower.
 - **A candidate** (`scratch/m5_review/r44_geo/cand/ballroom.py`, `run44.py`) until the human has seen the shots. Then `blender/ballroom.py` and the pinned copies change together, and every shot that sees these surfaces is on the list for the real re-render.
+
+## 245. Her place at the coat stand, and how she holds the coat: S1.3 and S5.2-S5.5 (2026-12-25)
+
+Human interventions 112. With the coats apart (decisions 244), what was left at the stand was the Follow herself. Round 32 put her 42 cm from the pole with her palm on the hook, 18 cm behind the middle of her own coat, so her sleeve and shoulder were in the coat by 3 to 8 cm for as long as she touched it (S1.3 frames 243-285, S5.3-S5.4 frames 2538-2628), and letting go took her forearm down through it.
+- **Her place:** 59 cm from the pole instead of 42 (the mark 17 cm further into the room). The door and the walk's other marks stay.
+- **Her hold:** by the collar's front, her fingers hooked over the edge (flexed after the solve), in S1.3 and S5.3-S5.4. In S5.3 she holds the coat 27 cm in front of her shoulder, and it hangs clear of her.
+- **Letting go:** her hand first comes back in front of her own shoulder, then goes down (S1.3) or on to the door's handle (S5.5). Top speed 1.6 m/s in S1.3 (1.55 as installed) and 2.0 as she steps to the door (the installed scene's fastest hand is 1.85, at frame 2830, where she turns back). Round 32's own limit was 1.3.
+- **What still touches:** her fingers in the collar by up to 2 cm (that is the hold), and her sleeve brushing the coat by 1 to 2.5 cm for three or four frames as she steps off.
+- **A candidate** (`scratch/m5_review/r44_geo/s13fix.py`, `s13_v6.json` and `door_v4.json`, variant k). If the human takes it, it goes into `config/scenes_rig.json` and `blender/dance_scenes.py`, their pinned copies, and the rig's exports for these two scenes (`renders/m3/dance/door`, `door_s13`).

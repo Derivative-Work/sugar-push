@@ -1,0 +1,52 @@
+{
+  "name": "k_r44_step7",
+  "run": {
+    "window": [
+      "2026-12-25T07:49:28-05:00",
+      "2026-12-25T07:50:51-05:00"
+    ],
+    "seconds": 83.2,
+    "gpu": {
+      "energy_wh": 1.449,
+      "samples": 84,
+      "peak_power_w": 129.88,
+      "mean_power_w": 63.0,
+      "peak_mem_mib": 2333.0,
+      "peak_util_pct": 97.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 26,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T07:49:31-05:00",
+        "2026-12-25T07:50:49-05:00"
+      ],
+      "seconds": 78.0,
+      "gpu": {
+        "energy_wh": 1.292,
+        "samples": 78,
+        "peak_power_w": 129.88,
+        "mean_power_w": 60.8,
+        "peak_mem_mib": 2333.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 25,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r44_step7.sh"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "k_r44_shots1",
+  "run": {
+    "window": [
+      "2026-12-25T05:52:50-05:00",
+      "2026-12-25T07:35:07-05:00"
+    ],
+    "seconds": 6136.8,
+    "gpu": {
+      "energy_wh": 120.023,
+      "samples": 6063,
+      "peak_power_w": 147.54,
+      "mean_power_w": 70.3,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 1766,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T05:52:53-05:00",
+        "2026-12-25T07:35:05-05:00"
+      ],
+      "seconds": 6132.0,
+      "gpu": {
+        "energy_wh": 119.892,
+        "samples": 6057,
+        "peak_power_w": 147.54,
+        "mean_power_w": 70.3,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 1765,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r44_shots1.sh"
+    }
+  ]
+}

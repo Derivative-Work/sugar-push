@@ -48914,3 +48914,45 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 **Output:** `assets/gen/m5/handstest/` (8 stills), `renders/m5/handstest/` (`S12.2a_before_after_s134.png`, `_s135.png`, `look_before_after.png`, `takes.jsonl`). **Sent to the human:** `look_before_after.png` and `S12.2a_mid65_s134.png`.
 
 **Power:** `m5_handstest`: "Power, whole run: 460 s; GPU 62.163 Wh, mean 485.4 W, peak 580.0 W, peak 31316.0 MiB; UPS 85.793 Wh, mean 652.7 W, peak 783.0 W, ONLINE, 13 failed".
+
+## 228. 2026-12-25 — M5: the sinking dancers at 0:05, the coats and the flicker beside the stage: causes found over the whole video, fixes rendered as candidates (S1.2, S1.3, S5.2-S5.5, S6.2) and sent to the human; nothing installed (by the agent; decisions 244 and 245; Blender 5.2)
+
+2026-12-25 05:41 to 08:49, after human interventions 112, on `kepler`. The code is in `scratch/m5_review/r44_geo/` (git-ignored until the human takes the fixes).
+
+**Found:**
+
+| What the human saw | Cause | How far it goes |
+|---|---|---|
+| Dancers sinking (S1.2) | the class's intro solve drops 5 of its 7 follows, hips to 0.10-0.30 m, frames 172-321 | that one group; no hip under 0.77 of its height and no foot under its own floor in any other window, the crowd's 114 included |
+| Flicker beside the stage | the stage's side walls end on the stage wall's face | 15 shots, 5 of them with a moving camera (S2.1, S2.2, S2.3, S3.2, S6.2) |
+| Coats | the two others go through hers and the wall; and she stood in hers (3 to 8 cm), reaching through it to the hook | S1.3, S5.2-S5.6 near; S11.5, S11.6 and wide shots small |
+
+- **Also overlapping, fixed in the trial hall:** the raised floor's edge (34 shots; no flicker seen in the enlarged frames of six moving shots), blinds, upper glass, stage steps, the arch's gilt.
+- **Everything else in the scene checked for running through each other** (S1.3: 336 pairs, S6.2: 287, S5.3's own list for the stand). Left as they are: seated people's clothes in the tablecloths by up to 10 cm (they sit against the table; nothing seen in the enlarged stills), stacked chairs, soles 1 to 2 cm in the carpet, mounts and mouldings.
+
+**Commands** (through `scripts/power_run.sh` on `kepler`):
+- overlaps: `blender -b --factory-startup --python coplanar.py -- 2015,2025,2026 cop.json [cand]`; coats: `coats.py`; feet and hips: `feet.py`
+- her place and hold, tried alone with the coats: `coatstep.py -- [--door] <variants.json> <out> <names> <frames>` (`k_r44_step1` to `step10`, `k_r44_door1`, `door2`)
+- the shots: `run44.py -- [--coatfix <variants.json>:k] [--collide <json>] --what shot --shot <S> --out renders/m5/geo44/new` (S1.2, S1.3, S6.2: `k_r44_shots1`) and `new2` (S5.3, S5.4, S1.3, S5.2, S5.5: `k_r44_shots2`)
+- clips: `clip44.py`, `clip45.py`
+
+**Checked:** S1.2 79, S1.3 79, S6.2 80, S5.2 60, S5.3 40, S5.4 40 and S5.5 80 frames, as many as installed.
+- S1.2 changes only at the class and the stage wall (0.2 to 0.3 levels over the frame), S6.2 only at the wall.
+- The rig's own scenes are reproduced to 0.1 mm before the change, so her new place and hold are the only difference in S1.3 and S5.2-S5.5. Frame-to-frame change there stays as it was (S5.5's worst 2.2 against 1.8, her arm going to the door).
+- In S5.5 her right hand now goes straight to the handle; before, it went down behind the phone first.
+
+**If taken:** `blender/ballroom.py`, `blender/dance_scenes.py`, `config/scenes_rig.json`, the class's hold, their pinned copies and the two scenes' rig exports change together. Still to render then: S2.1, S2.2, S2.3, S3.2, S3.2b, S4.7a, S4.7c, S6.2b, S6.8, S7.1, S8.1, S8.2, S11.7 (the wall) and S5.6, S5.7, S11.5, S11.6 (the coats): 17 shots, 1,579 frames. The floor's edge can wait for the real re-render.
+
+**Slips:**
+- The first overlap list was cut off by the helper's 40-line tail, and I told the human the stage wall's overlap was hidden; the full list showed it in 15 shots, and I said so.
+- The first check of what runs through what recorded nothing (the renderer clears the handler); it ran in S1.3, S6.2 and S5.3 after a fix, not in S1.2.
+- The first depth measure in `coatstep.py` counted points outside the open coat; replaced by a front-and-back test before any number was used.
+- The first clip still had her arm through the coat at 0:09; it was named when the clip was sent.
+- Decisions 141 (12-01) had looked at S1.2 and missed the sinking.
+
+**Output:** `renders/m5/geo44/` (`new/`, `new2/`, `clips/`). **Sent to the human:** `clips/hall_before_after_v1.mp4`, `clips/coats_before_after.mp4`. No answer yet.
+
+**Power:** `kepler`, GPU only (no UPS there):
+- `k_r44_shots1`: "Power, whole run: 6137 s; GPU 120.023 Wh, mean 70.3 W, peak 147.54 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 1766 failed"
+- `k_r44_shots2`: "Power, whole run: 2746 s; GPU 45.464 Wh, mean 59.4 W, peak 127.19 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 801 failed"
+- the 16 short tests together 1,566 s and 26.1 Wh, none over 4.8 Wh (`k_r44_cop1` to `cop3`, `coat1`, `step1` to `step10`, `door1`, `door2`; `step1` and `step2` stopped on my own errors).

@@ -1,0 +1,52 @@
+{
+  "name": "k_r44_door1",
+  "run": {
+    "window": [
+      "2026-12-25T07:47:27-05:00",
+      "2026-12-25T07:49:39-05:00"
+    ],
+    "seconds": 132.3,
+    "gpu": {
+      "energy_wh": 1.584,
+      "samples": 133,
+      "peak_power_w": 123.83,
+      "mean_power_w": 43.1,
+      "peak_mem_mib": 2205.0,
+      "peak_util_pct": 96.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 44,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T07:47:30-05:00",
+        "2026-12-25T07:49:36-05:00"
+      ],
+      "seconds": 126.0,
+      "gpu": {
+        "energy_wh": 1.501,
+        "samples": 126,
+        "peak_power_w": 123.83,
+        "mean_power_w": 43.1,
+        "peak_mem_mib": 2205.0,
+        "peak_util_pct": 96.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 43,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r44_door1.sh"
+    }
+  ]
+}

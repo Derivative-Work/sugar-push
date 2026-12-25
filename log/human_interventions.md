@@ -1551,3 +1551,4 @@ Append-only. Every human action: when, what, and why.
   * look into the very first shot of the dance floor, where it seems lots of dancers are sinking into the floor
   * look into the non-dancing geometry for collisions that could affect the generation layer: particularly, coats clipping into each other, and flicker (z-fighting?) on the walls next to the stage"
 - **Read as:** find the cause of each by measuring, say how far each goes over the whole video, and fix what can be fixed. Fixed shots are shown before anything is installed.
+- **Done by the agent:** production log 228, decisions 244 and 245.

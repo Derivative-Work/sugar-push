@@ -1,0 +1,52 @@
+{
+  "name": "k_r44_cop2",
+  "run": {
+    "window": [
+      "2026-12-25T05:43:22-05:00",
+      "2026-12-25T05:45:53-05:00"
+    ],
+    "seconds": 150.6,
+    "gpu": {
+      "energy_wh": 4.022,
+      "samples": 151,
+      "peak_power_w": 110.34,
+      "mean_power_w": 96.2,
+      "peak_mem_mib": 4026.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 41,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T05:43:25-05:00",
+        "2026-12-25T05:45:50-05:00"
+      ],
+      "seconds": 145.0,
+      "gpu": {
+        "energy_wh": 3.831,
+        "samples": 144,
+        "peak_power_w": 109.98,
+        "mean_power_w": 96.1,
+        "peak_mem_mib": 4026.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 40,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r44_cop2.sh"
+    }
+  ]
+}
