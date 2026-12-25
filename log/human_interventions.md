@@ -1598,4 +1598,13 @@ Append-only. Every human action: when, what, and why.
 - **Shown before:** the rough moving preview of decisions 247 (`renders/m5/ending47/preview1.mp4`): the push in on the joined hands from 4:02, the cut on "don't..." (4:08.1) to the wide, the dancers slowing all the way; with the request to say so if the slowdown or the cut's timing feels wrong.
 - **What** (verbatim): "hm actually flip the order so it matches the lyrics (so you can see the faces on "the faces change", then the hands on "the hands don't")"
 - **Read as:** the wide shot comes first, over both "The faces change" (4:02.0 and 4:04.6), and it has to show faces well enough to see them. The cut goes to the joined hands on "the hands" (4:07.3), and the push in runs through "don't..." to the end of the picture (4:13.6). The slowdown stays. A rough preview again before the full render.
+- **Done by the agent:** decisions 248; two rough previews with the song sent (`renders/m5/ending48/order.mp4`, his own face; `order_faces.mp4`, another partner on every beat). The answer is human interventions 119.
+
+## 119. 2026-12-25 — The changing faces for the ending, rendered in full; a morph between them in the generated layer
+
+- **Shown before:** the two rough previews of decisions 248 (`renders/m5/ending48/order.mp4`, `order_faces.mp4`), what is not final in them (hands not joined, rough edges, "Rotate." over the hands, the last picture no longer the lit window), and the question: "Shall I render the full-quality ending on `kepler` from the second version, with the changing faces?"
+- **What** (verbatim): "Yes go with the second. Once it's time for the generated layer, let's have it morph between them. Will it need to be guided for that to be smooth?"
+- **Read as:**
+  - The new ending, with another partner on every beat of the wide, is taken; the full render starts on `kepler`.
+  - In the generated layer one partner turns into the next instead of a hard change. Not now: when that layer is made. The question asks how; what the render must give it is worth doing now, while it renders.
 - **Done by the agent:** (open)
