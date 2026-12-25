@@ -1582,3 +1582,13 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Yes mock up the push in"
 - **Read as:** a rough clip first, beside the planned framing and with the song, made from the frames there are. No new camera, no render and no change to the plan until the human has seen it.
 - **Done by the agent:** (open)
+
+## 117. 2026-12-25 — The dancers slow down instead of freezing; a cut to the wide shot afterwards
+
+- **Shown before:** the push-in mock-up (`renders/m5/pushin/side.mp4`, `wan.mp4`), in which the push closes on "the hands" at 4:08.0 over the hard freeze of 4:04.8 and then pulls back, with the question: "Shall I render the push-in for real on `kepler` and use it in the full video?"
+- **What** (verbatim): "Don't freeze-frame the video at that moment; instead have the dancers gradually reduce their motions. I still want the wide shot afterwards -- cut to it if there is time in the video."
+- **Read as:**
+  - Yes to the push in. The freeze of the brief (S12.3, "Freeze") goes: the dancers move less and less from 4:02 on and are nearly still at the end, never stopped like a paused video.
+  - The wide shot stays, but reached by a cut instead of a pull-back. There is time: "the hands" ends at 4:08.0, the picture runs to 4:13.6, so the wide gets about five and a half seconds, "Rotate." (4:11.2) included.
+  - A rough moving preview first, then the real render.
+- **Done by the agent:** (open)

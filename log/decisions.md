@@ -5200,3 +5200,12 @@ Human interventions 113 and 114.
   3. one accepted still carried through the shot by the render's exact surface points, as a ratio over the render, so highlights move with the light and not with the skin.
 - **What counts:** the hands still joined in every frame, no wound-like mark, real skin, steady from frame to frame, in that order.
 - **Licences:** Wan 2.2 is Apache 2.0. 3DREAL's page says only "other", so a take from it stays a test until its terms are clear.
+
+## 247. The ending again: a real push in, dancers who run down instead of freezing, and a cut to the wide (2026-12-25)
+
+Human interventions 116 and 117. This replaces the freeze of S12.3 (the brief's "Freeze", decisions 90) and its pull-back (decisions 239).
+- **The clock:** from the cut to S12.2a (4:02.0) the dancers slow down along an exponential: about 70 % of their speed after a second, 35 % at 4:04.8 (the old freeze), 12 % on "the hands" (4:08.0), 5 % at the end. They never stop. It spends exactly the 82 frames of solved dancing there are before the old freeze, so no new solve is needed. Everybody slows together, the clones too; the lights and the room don't.
+- **The push** (7261-7443, one move over S12.2a and S12.3's first part): the camera itself moves 42 % of the way to the joined hands (2.6 to 1.5 m) and the lens goes from 96.7 to 112 mm, so the hands grow from 22 % of the picture's width to 43 %. It comes to rest on "the hands". It starts exactly on S12.2a's old camera. The f-number goes from 2.8 to 6.3 on the way, or half of the hand would be out of focus that close (9 in the preview: the dancers behind came out too sharp).
+- **The cut** is on "don't..." (4:08.1, frame 7444), to the old wide view with the lit window: the old move's last stretch, a slow drift that ends on its old last frame without coming to rest (in the preview both the camera and the dancers had stopped by 4:12, which is a freeze again). "Rotate." (4:11.2) comes three seconds into it.
+- **S12.2a and S12.3** keep their IDs and their frames; the cut is inside S12.3.
+- **Made by** `scratch/m5_review/r47/cam47.py` (camera files with the scene time in `rig_frames`, `end47.json`) and `run47.py`, on the installed renderer. A candidate until the human has seen it.
