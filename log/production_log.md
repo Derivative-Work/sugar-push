@@ -48657,3 +48657,40 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - **Manifest:** the new stills and drafts in `renders/m5/candidate2_r42/end18/` are added.
 - **Power:** 168 logged runs on `kepler` (`log/render_logs/k_r42s8_*`, GPU only: no UPS there). Many overlap; counted once per second they cover 9.9 h and 349.6 Wh, mean 35.4 W, peak 171.3 W.
 - **Next:** on the human's yes, the 25 runs on `kepler` from `scratch/m5_candidate/end18/rp_X3`, the arm, finger, wrist and picture checks, a new edit, and the human's look at the whole video before anything is installed.
+
+## 223. 2026-12-24 — M5: the end of the song rendered with the hands that can merge (human interventions 107): 25 shot runs and one more on kepler, the fourth candidate of the whole animatic cut and sent to the human with two cameras for S12.1; nothing installed (rendered and checked by the agent, on the rig subagent's scripts; decisions 240)
+
+2026-12-24 16:01 to 21:20, after production log 222 (commit a36a699) and the human's go (human interventions 107, commit 9c70aa6). Rendered on `kepler` from the accepted replay `scratch/m5_candidate/end18/rp_X3`; output in `renders/m5/candidate4_r42/` (gitignored, in the manifest except the frames).
+
+**Commands** (this machine starts them; the work runs on `kepler` through `scripts/power_run.sh`):
+- `bash scratch/m3_dance/r42/s18/go18.sh run a` (16:01-20:25, runs 1-18), `run b` (20:27-21:01, runs 19-25), `run c` (21:03-21:09, run 24 again through the installed camera). The runs are listed in `runs18.txt`.
+- `scratch/m5_review/r42_s8/k.sh run k_r42s8_edit18 <<< 'bash scratch/m3_dance/r42/s18/edit18.sh'` (21:10-21:14).
+
+**Output:**
+- `render/<run>/<shot>/frames`: the 20 shots, plus the second S12.1.
+- `edit/m5_candidate4_slice3.mp4` and `_slice4.mp4`, with a contact sheet each.
+- `m5_candidate4_whole.mp4` (7,968 frames, 960x540, 30 fps) and `m5_candidate4_whole_small.mp4` (28.8 MiB, the copy sent).
+- `s12_1_cameras.mp4`: 7048-7220 with S12.1 through both cameras, side by side, under the draft.
+
+**What went wrong:**
+- **The queue stopped at S9.5, on a false alarm** (20:25). `badframes.py` flags any sudden change of brightness, and S9.5 has the blackout at 5346; the installed shot drops the same (24.8 to 3.1). `chk18r.py` now drops a flag only if the installed shot is flagged at the same frame and the new frame is within 0.6 of its brightness and 2 levels of its picture. Tested on two copies spoiled by 25 %, one at the jump and one mid-shot: both still refused. About two minutes lost.
+- **S12.1 was rendered through a camera the human has never seen.** The live `renders/m5/cameras/S12.1/camera.npz` is candidate A of decisions 143 (12-01), installed in the camera plan after the animatic's S12.1 was rendered, and never rendered into a video since. The run list called every camera "as installed", and I had not compared the camera files. Found by brightness: 24-25 against the installed 16. All 25 runs' camera files are now compared with the installed shots': S12.1 is the only one that differs.
+  - Rendered again through the installed video's camera (`archive/m5_cameras_superseded/pass9b/S12.1/camera.npz`, rebuilt frame for frame as `cfg/cam18_S12.1_installed.json`, largest matrix error 3e-17). That one (`render/S12.1_inst`) is in the edit; the other stays in `render/S12.1`. The table before the change is `old_runs18_v1.txt`.
+
+**Checked:**
+- **Every frame:** there, whole, 960x540, no odd one out (`chk18r.py`), 25 of 25 runs and the extra one.
+- **Arms** (`scratch/m5_review/r42_s8/armend.py`, new: `armscan.py`'s measure on the clone floor, the last section and the six montage floors, every couple, installed against new, sleeves without a measurement taken at their role's widest): the main couple and all six partners are the same as installed (33 frames over 1 cm in the whisper's lean, 7039-7084, up to 2.0 cm, unchanged). One new: the clone couple in S8.4, 4887-4895, 1.4 cm at that widest sleeve; looked at, the same picture as installed, forearm resting on forearm.
+- **Movement in the pictures** (`tilestep.py`, new: one-frame jumps per 30 px tile that the installed shot doesn't have): none in 15 of the 20 runs compared (the other six are held stills or one frame). S8.3's are at its second and last two frames, where the camera follows her, and one tile at 4739; all looked at; S8.4's (4938) was accepted in production log 222; S9.5's is the blackout; S12.2a's are the same small camera moves as installed on a picture twice as bright (hands 0.10 px uneven, installed 0.12, `pixshake.py`); S12.3's come from its new camera, whose step never changes by more than 0.32 level from one frame to the next.
+- **Looked at,** old beside new: every rendered shot at one to eight frames; S8.3's, S12.1's and S12.2a's hands enlarged and brightened; S12.3 at 16 frames (the hands stay joined all the way out, the window lit to the end); and the finished small video at the first, middle and last frame of every changed shot.
+- **The edit** (`vid18.py`): 5,921 frames outside the 20 shots differ from the third candidate by 0.52 level at most (encoding), none newly flat. The sound is identical to the installed video's.
+
+**Faults named to the human:**
+- "Rotate." (4:11) now crosses his collar: S12.3's new camera puts him mid-frame, where the word stands. It is in the text layer, so it isn't moved before the camera is approved.
+- Her head is cut by the frame for about a second as S12.3 pulls back (known, decisions 239).
+- S9.9 has no lit hand (told on 12-24, no objection).
+
+**Sent to the human:** the small whole video and `s12_1_cameras.mp4`. Nothing is installed.
+
+**Power** (`log/render_logs/k_r42s8_R18*_*`, `k_r42s8_edit18_*`; `kepler` has no UPS, so GPU only): the 26 shot runs one after another, 17,738 s, 348.1 Wh, mean 70.6 W, peak 172.4 W (estimate for the 25: 17,545 s). The edit's line: "Power, whole run: 280 s; GPU 1.896 Wh, mean 24.4 W, peak 46.1 W, peak 274.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 84 failed". Each run's own line is in `scratch/m5_candidate/end18/go18_{a,b,c}.txt`.
+
+**Next:** the human's look at the whole video and the S12.1 choice; then the install, "Rotate." moved, and the test of whether the generator keeps the merge.

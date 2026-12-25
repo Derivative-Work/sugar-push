@@ -5127,3 +5127,10 @@ Decisions 38-42, 97, 238; human interventions 54-56, 106. Stills and drafts only
 
 **For the real re-render,** beside decisions 237's hold table: S2.5 780-878 (lead4/follow4) and 870-871, S2.1 401, S3.2a 1330-1353, S4.6 1878-1880, S5.8a 2963-2967, S6.4 3489 (lead0/follow2), S8.4 4850-4851; S7.3-S7.6's right/left pair; S4.1's drawn line. S11.6 is still the 11-29 paper stand-in while the config names a newer camera.
 **Still to test:** whether the generator keeps the merge, on one or two stills, when this machine's GPU is free.
+
+## 240. S12.1's camera goes to the human; a shot's camera file is compared before it is called "as installed" (2026-12-24)
+
+- **S12.1:** decisions 143 chose a new camera (candidate A) because the old one reads as a kiss on the head and then his back hides her. The animatic was never rendered through it, so the human has only seen the old view. The end's re-render picked it up by itself. The yes in human interventions 107 was for the hands, not for a camera, so the fourth candidate keeps the old view, and the human gets both side by side. **My recommendation: the new one.** Her figure is clear from the first frame, and his face is in the picture; the hands are smaller in it, but S12.2 and S12.2a show them right after.
+- **Rule:** a re-render lists a shot's camera as unchanged only if its file's sha256 matches the one in the installed `shot.json`. Of this render's 20 shots, only S12.1's differed. S11.6 has the same gap (decisions 239) and stays as it is.
+- **Planned jumps:** the frame check accepts a jump only where the installed shot has the same one at the same frame (S9.5's blackout).
+- **"Rotate." in S12.3** is to be moved off him once the camera is approved, in the kit's text layer.
