@@ -55,5 +55,7 @@
   "m5_looktest2_keys": [127, 128, 129, 130],
   "m5_looktest2_takes": [131, 132, 133],
   "_m5_mergetest": "M5 merge test (human interventions 109; scripts/m5/mergetest.py): whether FLUX.2's restyle keeps the merged hands of decisions 239 in S9.8 and S12.2a: every shot and both arms (plain, hands held) on the same two seeds",
-  "m5_mergetest": [134, 135]
+  "m5_mergetest": [134, 135],
+  "_m5_vidtest": "M5 video test (human interventions 114; scripts/m5/vidtest.py): which local video model keeps the merged hands of S12.2a and gives them real skin: every arm (LTX-2.3 with 3DREAL-light, Wan 2.2's low-noise model from the render) on the first seed, the best arms again on the second",
+  "m5_vidtest": [136, 137]
 }

@@ -1552,3 +1552,19 @@ Append-only. Every human action: when, what, and why.
   * look into the non-dancing geometry for collisions that could affect the generation layer: particularly, coats clipping into each other, and flicker (z-fighting?) on the walls next to the stage"
 - **Read as:** find the cause of each by measuring, say how far each goes over the whole video, and fix what can be fixed. Fixed shots are shown before anything is installed.
 - **Done by the agent:** production log 228, decisions 244 and 245.
+
+## 113. 2026-12-25 — Yes to the new hands, the fixed hall and the coat changes: render the 22 shots, then a full video; meanwhile look for local video models that keep the hands photographic and joined
+
+- **Shown before:** the new hands' clip (production log 226), the look test's stills (227), the clips of the opening floor, the wall and the two coat scenes (228), and the question: "Shall I render those 22 shots on `kepler` and send you a full video with the new hands, the fixed hall and the coat changes?"
+- **What** (verbatim): "Much better. Yes, go ahead. While it's going, investigate other (potentially older) options for local video models that can keep more photorealism on the hands without separating them"
+- **Read as:**
+  - Yes to the 17 shots with the fixed hall and coats, and to the new hands in S12.3, S9.8 and S11.1-S11.3, on `kepler`; then a full candidate video. Nothing is installed before the human has seen it.
+  - "Investigate" is research first: which open video models run on this machine's 24 or 32 GB cards, how they can be tied to the render (depth, edges, video-to-video, masks), what their licences allow, and which are worth a test on S12.2a. No big downloads and no use of this machine's GPU without a word first.
+- **Done by the agent:** (open)
+
+## 114. 2026-12-25 — Test the video models on the 4:02 shot once the human's own job here is done
+
+- **Shown before:** the renders on `kepler` under way and the model research (`docs/research/video_models_hands.md`), with the question: "Shall I download 3DREAL-light and the Wan 2.2 file (about 14.5 GB in total, leaving about 42 GB free here) and test all three on the 4:02 shot once your job is finished?" Before that, while human interventions 113 was being worked on, the human wrote (verbatim): "(use kepler; I'm about to start another job here)".
+- **What** (verbatim): "yes, queue it up"
+- **Read as:** yes to those two downloads and to testing the three routes (3DREAL-light on LTX-2.3; Wan 2.2's low-noise model started from the render; one still carried through by the render's motion) on S12.2a, on this machine, but only after the human's job has run and the machine has then been idle for 15 minutes. Nothing else is downloaded without asking.
+- **Done by the agent:** (open)

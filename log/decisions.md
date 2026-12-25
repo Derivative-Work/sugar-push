@@ -5186,3 +5186,17 @@ Human interventions 112. With the coats apart (decisions 244), what was left at 
 - **Letting go:** her hand first comes back in front of her own shoulder, then goes down (S1.3) or on to the door's handle (S5.5). Top speed 1.6 m/s in S1.3 (1.55 as installed) and 2.0 as she steps to the door (the installed scene's fastest hand is 1.85, at frame 2830, where she turns back). Round 32's own limit was 1.3.
 - **What still touches:** her fingers in the collar by up to 2 cm (that is the hold), and her sleeve brushing the coat by 1 to 2.5 cm for three or four frames as she steps off.
 - **A candidate** (`scratch/m5_review/r44_geo/s13fix.py`, `s13_v6.json` and `door_v4.json`, variant k). If the human takes it, it goes into `config/scenes_rig.json` and `blender/dance_scenes.py`, their pinned copies, and the rig's exports for these two scenes (`renders/m3/dance/door`, `door_s13`).
+
+## 246. The fifth candidate's renders, and the video models tested on S12.2a (2026-12-25)
+
+Human interventions 113 and 114.
+- **The renders** (`renders/m5/candidate5/`, on `kepler`): the trial hall of decisions 244 in every one; S5.6 and S5.7 also with decisions 245's place and hold, because the door scene is solved as one. The poses, cameras and lights are the installed ones: every shot's camera file has the same sha256 as in its installed `shot.json`.
+  - **S11.5 and S11.6** are still stand-ins. S11.6 is rendered through the view the human has seen; the plan's newer camera (decisions 114 A30, never rendered) goes beside it as a question.
+  - **The hands** in S12.3, S9.8 and S11.1-S11.3 are decisions 243's (`scratch/m5_review/r45/hands44.py`), each partner with their own skin tone; the installed skin's lights (S12.3's face fill, S9.8's sliver) stay as they are. In S11.1-S11.3 the hands are about 45 px, so the surface is a step coarser. The sixth partner has bare forearms: the hands take the body's own skin settings, or a seam shows at mid-forearm.
+  - S12.2a stays as rendered in production log 226: the cut to S12.3 steps by 0.06 levels.
+- **The video models** (`docs/research/video_models_hands.md`): no open model is known to keep hands joined in an impossible way, so three routes are tested on S12.2a's 81 frames with the same words (`scripts/m5/vidtest.py`):
+  1. LTX-2.3 with 3DREAL-light: from noise, from the render at sigma 0.909 and 0.725, and with one accepted still held;
+  2. Wan 2.2's low-noise model alone from the render at sigma 0.56, 0.68 and 0.80, and 0.80 with the hands held at 0.56. Without the speed LoRA the research names: it wasn't among the downloads the human said yes to;
+  3. one accepted still carried through the shot by the render's exact surface points, as a ratio over the render, so highlights move with the light and not with the skin.
+- **What counts:** the hands still joined in every frame, no wound-like mark, real skin, steady from frame to frame, in that order.
+- **Licences:** Wan 2.2 is Apache 2.0. 3DREAL's page says only "other", so a take from it stays a test until its terms are clear.
