@@ -1,0 +1,56 @@
+{
+  "name": "m5_mergetest",
+  "run": {
+    "window": [
+      "2026-12-24T23:09:00-05:00",
+      "2026-12-24T23:14:19-05:00"
+    ],
+    "seconds": 319.2,
+    "gpu": {
+      "energy_wh": 39.69,
+      "samples": 320,
+      "peak_power_w": 579.38,
+      "mean_power_w": 446.4,
+      "peak_mem_mib": 31540.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 55.997,
+      "samples": 167,
+      "failed_samples": 8,
+      "peak_power_w": 774.0,
+      "mean_power_w": 590.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T23:09:03-05:00",
+        "2026-12-24T23:14:17-05:00"
+      ],
+      "seconds": 314.0,
+      "gpu": {
+        "energy_wh": 39.638,
+        "samples": 314,
+        "peak_power_w": 579.38,
+        "mean_power_w": 454.3,
+        "peak_mem_mib": 31540.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 55.705,
+        "samples": 163,
+        "failed_samples": 8,
+        "peak_power_w": 774.0,
+        "mean_power_w": 601.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r42_s10/mergetest_run.sh"
+    }
+  ]
+}

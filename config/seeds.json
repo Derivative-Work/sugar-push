@@ -53,5 +53,7 @@
   "m5_looktest_passes": [125, 126],
   "_m5_looktest2": "M5 look test, the second round on the rig's cupped grip (decisions 107, 118, 140; scripts/m5/looktest.py --round r2, config/m5_looktest2.json): m5_looktest2_keys: route (b)'s first, mid and last keys of S4.2 and S3.2 (each seed every key of both shots; the hands arm on the same seeds, so only the hold map moves); m5_looktest2_takes: the LTX-2.3 takes (the same three on both shots)",
   "m5_looktest2_keys": [127, 128, 129, 130],
-  "m5_looktest2_takes": [131, 132, 133]
+  "m5_looktest2_takes": [131, 132, 133],
+  "_m5_mergetest": "M5 merge test (human interventions 109; scripts/m5/mergetest.py): whether FLUX.2's restyle keeps the merged hands of decisions 239 in S9.8 and S12.2a: every shot and both arms (plain, hands held) on the same two seeds",
+  "m5_mergetest": [134, 135]
 }

@@ -1,0 +1,52 @@
+{
+  "name": "k_r42s8_merge_in",
+  "run": {
+    "window": [
+      "2026-12-24T22:25:37-05:00",
+      "2026-12-24T22:27:01-05:00"
+    ],
+    "seconds": 84.3,
+    "gpu": {
+      "energy_wh": 0.657,
+      "samples": 85,
+      "peak_power_w": 157.77,
+      "mean_power_w": 28.2,
+      "peak_mem_mib": 3067.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 20,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T22:25:40-05:00",
+        "2026-12-24T22:26:59-05:00"
+      ],
+      "seconds": 79.0,
+      "gpu": {
+        "energy_wh": 0.595,
+        "samples": 79,
+        "peak_power_w": 157.77,
+        "mean_power_w": 27.5,
+        "peak_mem_mib": 3067.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 19,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r42s8_merge_in.sh"
+    }
+  ]
+}

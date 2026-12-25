@@ -48813,3 +48813,43 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - **Six labels left as they were:** clones.json and place.json name round 41's working configs, which differ from config/ only in the output folder. Agreed.
 - **Manifest:** the moved files have their new paths and the new ones are added.
 - **Next:** on this machine's GPU, whether the generator keeps the merge, on one or two stills; decisions 237's and 239's list before the real re-render.
+
+## 225. 2026-12-24 — M5: does the generated look keep the merged hands? Twelve stills of S9.8 and S12.2a: not by itself (0 of 4), yes where the hands are held near the render (7 of 8); stills only (by the agent; decisions 242; FLUX.2 [dev], Blender 5.2)
+
+2026-12-24 22:25 to 23:20, after production log 224 (commit e5a1183) and human interventions 109. The test waited for Ignore All: `scratch/m5_review/r42_s7/waitidle_ia.sh 900 43200`, run from `/`, reported idle at 23:08:51 (last busy 22:53:30).
+
+**Commands:**
+- Inputs, on `kepler` through the installed renderer at 1280 x 704, 24 samples: `blender -b --factory-startup -t 6 --python blender/m5_mergetest.py -- --what shot --shot S9.8 --frames 5538-5538 --samples 24 --out renders/m5/mergetest/in/S9.8`, and S12.2a 7300 the same (`k_r42s8_merge_in`, `_in2`).
+- `.venv/bin/python -I scripts/m5/mergetest.py mask`
+- `scripts/power_run.sh m5_mergetest 'bash scratch/m5_review/r42_s10/mergetest_run.sh'` (ComfyUI up, `mergetest.py keys`, the sheets, ComfyUI down; stops by itself if another project starts), then `m5_mergetest_r2b` with `keys --round2`.
+
+**Method:** route (b)'s key step: FLUX.2 [dev] from the Blender frame at 0.6, seeds 134 and 135 (`config/seeds.json` m5_mergetest). The prompt asks for the merge in words in every arm. Prompts verbatim in `log/prompts/m5_mergetest.md`.
+
+| Arm | The joined hands | S9.8 (3:04) | S12.2a (4:02) |
+|---|---|---|---|
+| plain, 134 and 135 | redrawn freely | an ordinary clasp, twice; 134 with a reddened knuckle | two separate hands, once not even touching |
+| held, 134 | local denoise 0.5 | merge kept; a second cuff and extra fingers outside the hold | merge kept; a ghost of a second wrist behind hers |
+| held, 135 | 0.5 | merge kept, clean | merge kept, clean |
+| mid65, 134 | 0.65, cuffs held too | merge kept, clean | **merge kept, clean** (best) |
+| mid80, 134 | 0.8, cuffs held too | **merge kept, clean, skin nearest a photograph** (best) | merge going: her fingers come back as a separate light hand, with pale streaks over his |
+
+- **The words don't make the merge; the render's hands do.** The same as the second look test found for the grip (production log 128).
+- **What holding costs:** the skin stays smoother than a photograph's, less so at 0.8.
+- **The hold has to take in both cuffs.** With the hands alone held, the generator put its own arm beside them on seed 134.
+- **Around the hands** in S12.2a the clones come out as women in sleeveless dark red dresses, not the T-shirts and trousers of the render; in one seed one is a man; her free wrist gets a bracelet. That is the crowd's own question, for the real look.
+- **Wounds:** nothing in the kept merges reads as one. S9.8 plain 134's knuckle and S12.2a mid80's streaks come close, and neither is used.
+- **Not shown by this:** video. LTX-2.3 has to carry the merge between keys; one seed per middle setting.
+
+**Output:** `assets/gen/m5/mergetest/` (12 stills), `renders/m5/mergetest/` (inputs, masks, `S9.8_sheet.png`, `S12.2a_sheet.png`, `_x2`, and `merge_kept_or_lost.png`). **Sent to the human:** `merge_kept_or_lost.png` and `S12.2a_mid65_s134.png`.
+
+**Slips:**
+- The first render of S9.8 had no folder for its log and was run again.
+- My edit for the second round failed on a line break and the run went on without it: ComfyUI was up for 28 s and made nothing (`m5_mergetest_r2`).
+- S12.2a's first sheet was cropped beside the hands; made again.
+- I told the human about eight stills; it became twelve, inside the 15 minutes named (ComfyUI was up for about 9 in all).
+
+**Power:** this machine:
+- `m5_mergetest`: "Power, whole run: 319 s; GPU 39.69 Wh, mean 446.4 W, peak 579.38 W, peak 31540.0 MiB; UPS 55.997 Wh, mean 590.7 W, peak 774.0 W, ONLINE, 8 failed"
+- `m5_mergetest_r2`: "Power, whole run: 34 s; GPU 0.507 Wh, mean 52.9 W, peak 77.94 W, peak 780.0 MiB; UPS 1.684 Wh, mean 190.3 W, peak 243.0 W, ONLINE, 3 failed"
+- `m5_mergetest_r2b`: "Power, whole run: 192 s; GPU 20.661 Wh, mean 385.4 W, peak 577.95 W, peak 32052.0 MiB; UPS 29.243 Wh, mean 544.7 W, peak 765.0 W, ONLINE, 1 failed"
+- `kepler`, GPU only: `k_r42s8_merge_in` 84 s, 0.657 Wh, peak 157.77 W; `k_r42s8_merge_in2` 109 s, 0.963 Wh, peak 151.21 W.

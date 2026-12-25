@@ -5143,3 +5143,11 @@ Decisions 38-42, 97, 238; human interventions 54-56, 106. Stills and drafts only
 - **The placed poses** (what the camera plan and the checks read in `renders/m3/dance`) are written again from the recorded poses, and so are the eight solve folders they came from. Otherwise a later re-run would quietly bring the old arms back.
 - **The window across the street** (guardrail: lit to the end) is out of frame while S12.3 is close on the hands and comes in during the pull-back. It is lit whenever it is in the picture, the last frame included.
 - **"Rotate."** in S12.3 stands at the lower left, on the year stamp's baseline. Four places were tried on frames 7540, 7565 and 7607: the centre crosses his collar, low centre crosses his arm, the upper left covers the lit window while the camera still moves, the left at mid height runs over a clone's back. The other "ROTATE" calls stay centred.
+
+## 242. The merged hands in the generated look: held near the render, cuffs included (2026-12-24)
+
+Production log 225.
+- **In every shot with merged hands** (S9.8, S11.1-S11.3, S12.2a, S12.3) the look's keys hold the joined hands near the render. The hold takes in a third of each forearm, so both cuffs are inside it.
+- **How near:** S9.8 at local denoise 0.8, with everything outside the hold kept as rendered (black). S12.2a at 0.65; at 0.8 her fingers come back as a separate hand. S11.1-S11.3 and S12.3 start from 0.65 and are tested when the look is made.
+- **Smooth skin is accepted there for now.** It suits "generated-video artifacts" (the brief), and the merge matters more than pores. The human may want it more photographic: then a finer pass on the skin alone.
+- **Still open:** whether LTX-2.3 carries the merge between keys (video), and the clones' clothes behind them, which the generator changes.

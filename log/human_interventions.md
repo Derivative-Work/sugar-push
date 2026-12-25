@@ -1518,3 +1518,10 @@ Append-only. Every human action: when, what, and why.
   - S12.1 goes in through camera B. The clip's B is "candidate A" in decisions 143 and in `scratch/m5_s12_1_candidates/`.
   - "Rotate." is moved off him, as the agent said it would be once the shot was approved.
 - **Done by the agent:** decisions 241.
+
+## 109. 2026-12-24 — The generator test of the merged hands: after Ignore All goes idle
+
+- **Shown before:** the current whole video with the new ending in it (production log 224), and the next step: whether the merge survives the generated look, on stills of S9.8 (3:04) and S12.2a (4:02), about eight pictures, about 15 minutes on this machine's graphics card. The question: can the test use this machine's graphics card now?
+- **What** (verbatim): "Wait until Ignore All is idle, then do the test"
+- **Read as:** yes to the test on this machine, but only once Ignore All is idle; stop if it starts again.
+- **Done by the agent:** production log 225, decisions 242.
