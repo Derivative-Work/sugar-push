@@ -1508,3 +1508,13 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "yes you can go ahead"
 - **Read as:** yes to rendering the 25 shot runs of production log 222 on `kepler`. Not a yes to installing them: the human sees a new full video first.
 - **Done by the agent:** the queue started on `kepler` (`scratch/m3_dance/r42/s18/go18.sh run a`), into a new folder, `renders/m5/candidate4_r42`. The current video is untouched.
+
+## 108. 2026-12-24 — The new ending goes in, with the other camera at 3:56
+
+- **Shown before:** the fourth candidate of the whole video (`renders/m5/candidate4_r42/m5_candidate4_whole_small.mp4`, sent at about 21:17) with its small faults named ("Rotate." across his collar at 4:11, her head cut by the frame at about 4:07), and `s12_1_cameras.mp4`: S12.1 at 3:56 through camera A (the view the human had always seen, the one in the video) and camera B (decisions 143's, never rendered into a video before). The agent recommended B and asked: replace the current ending with this one, and camera A or B?
+- **What** (verbatim): "Yes, replace the ending, and use camera B"
+- **Read as:**
+  - Yes to installing the 20 shots of production log 223, their poses, the merged skin and the freeze's camera.
+  - S12.1 goes in through camera B. The clip's B is "candidate A" in decisions 143 and in `scratch/m5_s12_1_candidates/`.
+  - "Rotate." is moved off him, as the agent said it would be once the shot was approved.
+- **Done by the agent:** decisions 241.

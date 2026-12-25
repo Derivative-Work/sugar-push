@@ -5134,3 +5134,10 @@ Decisions 38-42, 97, 238; human interventions 54-56, 106. Stills and drafts only
 - **Rule:** a re-render lists a shot's camera as unchanged only if its file's sha256 matches the one in the installed `shot.json`. Of this render's 20 shots, only S12.1's differed. S11.6 has the same gap (decisions 239) and stays as it is.
 - **Planned jumps:** the frame check accepts a jump only where the installed shot has the same one at the same frame (S9.5's blackout).
 - **"Rotate." in S12.3** is to be moved off him once the camera is approved, in the kit's text layer.
+
+## 241. The new ending installed, S12.1 through decisions 143's camera, "Rotate." at the lower left (2026-12-24)
+
+- **The human's yes** (human interventions 108) covers the 20 shots of production log 223, with S12.1 from `render/S12.1` (the clip's B) in place of `render/S12.1_inst`, which stays where it is.
+- **What is installed:** the frames, the edit's files, slices 3 and 4 and the whole video; and what makes them, so that the installed script gives the same picture again: the poses of `rp_X3` for the clone floor, the last section and the montage, the merged skin's settings by shot (decisions 239), S12.2a's exposure, S12.3's camera, light and exposure. As in decisions 238: a replay of the recorded poses, never a new solve; hard links; the old files to `archive/`; every move one line of a list; tested on `kepler` through the installed path before anything moves.
+- **The camera plan** needs no change for S12.1: its live file is the one now approved. S12.3's entry gets the new move.
+- **"Rotate."** in S12.3 stands at the lower left, on the year stamp's baseline. Four places were tried on frames 7540, 7565 and 7607: the centre crosses his collar, low centre crosses his arm, the upper left covers the lit window while the camera still moves, the left at mid height runs over a clone's back. The other "ROTATE" calls stay centred.
