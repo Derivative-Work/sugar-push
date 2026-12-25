@@ -89,7 +89,7 @@ export const Root: React.FC = () => (
     {/* 3. ROTATE on the instructor's call; the final "Rotate." on the freeze */}
     {shot('Rotate', 'S3.1', Rotate, {at: mark('S3.1'), hold: 54})}
     {shot('Rotate', 'S6.1', Rotate, {at: mark('S6.1'), hold: 54})}
-    {shot('Rotate', 'S12.3', Rotate, {variant: 'final', at: mark('S12.3')})}
+    {shot('Rotate', 'S12.3', Rotate, {variant: 'final', at: mark('S12.3'), place: 'lowerLeft'})}
 
     {/* 4. stat lines */}
     {shot('Stat', 'S2.4', Stat, {text: '71 / 100', at: mark('S2.4')})}

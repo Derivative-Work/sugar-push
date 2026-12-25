@@ -1,0 +1,150 @@
+{
+ "frames": 2186,
+ "layers": [
+  {
+   "kind": "YearStamp",
+   "from": 488,
+   "frames": 1338,
+   "props": {
+    "year": 2026
+   },
+   "shot": "S11.1"
+  },
+  {
+   "kind": "Counts",
+   "from": 488,
+   "frames": 81,
+   "props": {
+    "tokens": [
+     {
+      "text": "1",
+      "at": 5,
+      "word": "One,",
+      "song_t": 209.151
+     },
+     {
+      "text": "2",
+      "at": 20,
+      "word": "two,",
+      "song_t": 209.653
+     }
+    ],
+    "pips": [
+     {
+      "at": 0,
+      "count": 1
+     },
+     {
+      "at": 20,
+      "count": 2
+     },
+     {
+      "at": 40,
+      "count": 3
+     },
+     {
+      "at": 61,
+      "count": 4
+     }
+    ]
+   },
+   "shot": "S11.1"
+  },
+  {
+   "kind": "Counts",
+   "from": 569,
+   "frames": 80,
+   "props": {
+    "tokens": [
+     {
+      "text": "SUGAR on 3",
+      "at": 0,
+      "word": "Sugar",
+      "song_t": 211.621
+     },
+     {
+      "text": "PUSH on 4",
+      "at": 40,
+      "word": "push",
+      "song_t": 213.031
+     }
+    ],
+    "pips": [
+     {
+      "at": 0,
+      "count": 5
+     },
+     {
+      "at": 20,
+      "count": 6
+     },
+     {
+      "at": 40,
+      "count": 7
+     },
+     {
+      "at": 60,
+      "count": 8
+     }
+    ]
+   },
+   "shot": "S11.2"
+  },
+  {
+   "kind": "Counts",
+   "from": 649,
+   "frames": 81,
+   "props": {
+    "tokens": [
+     {
+      "text": "5",
+      "at": 0,
+      "word": "Five",
+      "song_t": 214.342
+     },
+     {
+      "text": "5&",
+      "at": 13,
+      "word": "and",
+      "song_t": 214.805
+     },
+     {
+      "text": "5&6",
+      "at": 19,
+      "word": "six,",
+      "song_t": 215.006
+     }
+    ],
+    "pips": [
+     {
+      "at": 0,
+      "count": 1
+     },
+     {
+      "at": 21,
+      "count": 2
+     },
+     {
+      "at": 41,
+      "count": 3
+     },
+     {
+      "at": 61,
+      "count": 4
+     }
+    ]
+   },
+   "shot": "S11.3"
+  },
+  {
+   "kind": "Rotate",
+   "from": 1561,
+   "frames": 265,
+   "props": {
+    "variant": "final",
+    "at": 194
+   },
+   "shot": "S12.3"
+  }
+ ]
+}

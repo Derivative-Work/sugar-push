@@ -1,0 +1,56 @@
+{
+  "name": "m5_overlay_slice4_d241",
+  "run": {
+    "window": [
+      "2026-12-24T21:25:33-05:00",
+      "2026-12-24T21:26:16-05:00"
+    ],
+    "seconds": 43.5,
+    "gpu": {
+      "energy_wh": 0.373,
+      "samples": 44,
+      "peak_power_w": 35.22,
+      "mean_power_w": 31.2,
+      "peak_mem_mib": 274.0,
+      "peak_util_pct": 37.0
+    },
+    "ups": {
+      "energy_wh": 2.389,
+      "samples": 44,
+      "failed_samples": 0,
+      "peak_power_w": 243.0,
+      "mean_power_w": 197.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T21:25:36-05:00",
+        "2026-12-24T21:26:14-05:00"
+      ],
+      "seconds": 38.0,
+      "gpu": {
+        "energy_wh": 0.322,
+        "samples": 38,
+        "peak_power_w": 35.22,
+        "mean_power_w": 31.3,
+        "peak_mem_mib": 274.0,
+        "peak_util_pct": 37.0
+      },
+      "ups": {
+        "energy_wh": 2.101,
+        "samples": 38,
+        "failed_samples": 0,
+        "peak_power_w": 243.0,
+        "mean_power_w": 203.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "nice -n 10 node remotion/animatic_render.mjs renders/m5/candidate4_r42/overlays_b/slice4.json renders/m5/candidate4_r42/overlays_b/slice4_overlay.mov 0.5"
+    }
+  ]
+}

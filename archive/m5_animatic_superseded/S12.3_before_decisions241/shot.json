@@ -1,0 +1,1638 @@
+{
+ "shot": "S12.3",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  7343,
+  7607
+ ],
+ "window": "final",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  7343.0,
+  7343.0
+ ],
+ "framing": "medium",
+ "camera_file": {
+  "path": "renders/m5/cameras/S12.3/camera.npz",
+  "sha256_16": "68ba609eba2036ff",
+  "from": "live"
+ },
+ "rig_pin": "61ff588",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "skin_inset": {
+  "clones": {
+   "lead1": {
+    "covered_verts": 360,
+    "pushed_full": 0,
+    "mean_w": 0.592
+   },
+   "follow3": {
+    "covered_verts": 372,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_lead": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_follow": {
+    "covered_verts": 232,
+    "pushed_full": 0,
+    "mean_w": 0.545
+   },
+   "instructor": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   }
+  }
+ },
+ "hair_clear": {
+  "follow3": {
+   "garment": "Human.male_casualsuit01.028",
+   "verts": 171,
+   "amp_mm": 12.0
+  }
+ },
+ "clones": {
+  "span": [
+   304,
+   365.25
+  ],
+  "solve_frames": [
+   6108,
+   7347
+  ],
+  "freeze_frame": 7343,
+  "vs_rig_solve_m": {
+   "lead1": 0.0,
+   "follow3": 0.0,
+   "clone_lead": 0.0,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.2859,
+   -0.0013
+  ],
+  "dressed": [
+   "clone_lead",
+   "clone_follow",
+   "instructor",
+   "lead1 (own look)"
+  ],
+  "instances": 121,
+  "hidden_slots": [
+   "clone_lead_W04a",
+   "clone_follow_W04a",
+   "clone_follow_W04b",
+   "clone_lead_W05a",
+   "clone_follow_W05b"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 153.8
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 20,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 1240,
+  "max_abs_m": 0.0
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "fixed_m": null,
+  "rig": "clone_follow3_rig",
+  "aim": null,
+  "dist_m": {
+   "7343": 3.286
+  }
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    7340,
+    7341
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3,
+   "emission_grouped_to_hall": {
+    "sockets": 1,
+    "state": "lit",
+    "hall": 1.0
+   }
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.7,
+  "class": 153.8,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "texture_bleed": {
+  "female_casualsuit01_diffuse.png.001": 1733220
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 1,
+  "copied": 264,
+  "s_per_frame": [
+   1.92
+  ],
+  "mean_s": 1.92,
+  "total_s": 1.9
+ },
+ "camera_check": {
+  "7343": {
+   "max_abs_dev": 9.536743172944284e-08,
+   "frozen": false,
+   "lens": 45.0,
+   "plan_lens": 45.0
+  },
+  "7475": {
+   "max_abs_dev": 9.536743172944284e-08,
+   "frozen": false,
+   "lens": 45.0,
+   "plan_lens": 45.0
+  },
+  "7607": {
+   "max_abs_dev": 9.536743172944284e-08,
+   "frozen": false,
+   "lens": 45.0,
+   "plan_lens": 45.0
+  }
+ },
+ "rig_vs_joints_cm": {
+  "max_cm": 0.004,
+  "compared": 18,
+  "over_0.5": {}
+ },
+ "dark_in_frame": {
+  "7343": [
+   "lead1"
+  ],
+  "7475": [
+   "lead1"
+  ],
+  "7607": [
+   "lead1"
+  ]
+ },
+ "window_across": {
+  "7343": {
+   "in_frame": 9,
+   "seen": 6,
+   "state": "lit"
+  },
+  "7475": {
+   "in_frame": 9,
+   "seen": 6,
+   "state": "lit"
+  },
+  "7607": {
+   "in_frame": 9,
+   "seen": 6,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   7343,
+   7343.0,
+   false
+  ],
+  [
+   7344,
+   7343.0,
+   false
+  ],
+  [
+   7345,
+   7343.0,
+   false
+  ],
+  [
+   7346,
+   7343.0,
+   false
+  ],
+  [
+   7347,
+   7343.0,
+   false
+  ],
+  [
+   7348,
+   7343.0,
+   false
+  ],
+  [
+   7349,
+   7343.0,
+   false
+  ],
+  [
+   7350,
+   7343.0,
+   false
+  ],
+  [
+   7351,
+   7343.0,
+   false
+  ],
+  [
+   7352,
+   7343.0,
+   false
+  ],
+  [
+   7353,
+   7343.0,
+   false
+  ],
+  [
+   7354,
+   7343.0,
+   false
+  ],
+  [
+   7355,
+   7343.0,
+   false
+  ],
+  [
+   7356,
+   7343.0,
+   false
+  ],
+  [
+   7357,
+   7343.0,
+   false
+  ],
+  [
+   7358,
+   7343.0,
+   false
+  ],
+  [
+   7359,
+   7343.0,
+   false
+  ],
+  [
+   7360,
+   7343.0,
+   false
+  ],
+  [
+   7361,
+   7343.0,
+   false
+  ],
+  [
+   7362,
+   7343.0,
+   false
+  ],
+  [
+   7363,
+   7343.0,
+   false
+  ],
+  [
+   7364,
+   7343.0,
+   false
+  ],
+  [
+   7365,
+   7343.0,
+   false
+  ],
+  [
+   7366,
+   7343.0,
+   false
+  ],
+  [
+   7367,
+   7343.0,
+   false
+  ],
+  [
+   7368,
+   7343.0,
+   false
+  ],
+  [
+   7369,
+   7343.0,
+   false
+  ],
+  [
+   7370,
+   7343.0,
+   false
+  ],
+  [
+   7371,
+   7343.0,
+   false
+  ],
+  [
+   7372,
+   7343.0,
+   false
+  ],
+  [
+   7373,
+   7343.0,
+   false
+  ],
+  [
+   7374,
+   7343.0,
+   false
+  ],
+  [
+   7375,
+   7343.0,
+   false
+  ],
+  [
+   7376,
+   7343.0,
+   false
+  ],
+  [
+   7377,
+   7343.0,
+   false
+  ],
+  [
+   7378,
+   7343.0,
+   false
+  ],
+  [
+   7379,
+   7343.0,
+   false
+  ],
+  [
+   7380,
+   7343.0,
+   false
+  ],
+  [
+   7381,
+   7343.0,
+   false
+  ],
+  [
+   7382,
+   7343.0,
+   false
+  ],
+  [
+   7383,
+   7343.0,
+   false
+  ],
+  [
+   7384,
+   7343.0,
+   false
+  ],
+  [
+   7385,
+   7343.0,
+   false
+  ],
+  [
+   7386,
+   7343.0,
+   false
+  ],
+  [
+   7387,
+   7343.0,
+   false
+  ],
+  [
+   7388,
+   7343.0,
+   false
+  ],
+  [
+   7389,
+   7343.0,
+   false
+  ],
+  [
+   7390,
+   7343.0,
+   false
+  ],
+  [
+   7391,
+   7343.0,
+   false
+  ],
+  [
+   7392,
+   7343.0,
+   false
+  ],
+  [
+   7393,
+   7343.0,
+   false
+  ],
+  [
+   7394,
+   7343.0,
+   false
+  ],
+  [
+   7395,
+   7343.0,
+   false
+  ],
+  [
+   7396,
+   7343.0,
+   false
+  ],
+  [
+   7397,
+   7343.0,
+   false
+  ],
+  [
+   7398,
+   7343.0,
+   false
+  ],
+  [
+   7399,
+   7343.0,
+   false
+  ],
+  [
+   7400,
+   7343.0,
+   false
+  ],
+  [
+   7401,
+   7343.0,
+   false
+  ],
+  [
+   7402,
+   7343.0,
+   false
+  ],
+  [
+   7403,
+   7343.0,
+   false
+  ],
+  [
+   7404,
+   7343.0,
+   false
+  ],
+  [
+   7405,
+   7343.0,
+   false
+  ],
+  [
+   7406,
+   7343.0,
+   false
+  ],
+  [
+   7407,
+   7343.0,
+   false
+  ],
+  [
+   7408,
+   7343.0,
+   false
+  ],
+  [
+   7409,
+   7343.0,
+   false
+  ],
+  [
+   7410,
+   7343.0,
+   false
+  ],
+  [
+   7411,
+   7343.0,
+   false
+  ],
+  [
+   7412,
+   7343.0,
+   false
+  ],
+  [
+   7413,
+   7343.0,
+   false
+  ],
+  [
+   7414,
+   7343.0,
+   false
+  ],
+  [
+   7415,
+   7343.0,
+   false
+  ],
+  [
+   7416,
+   7343.0,
+   false
+  ],
+  [
+   7417,
+   7343.0,
+   false
+  ],
+  [
+   7418,
+   7343.0,
+   false
+  ],
+  [
+   7419,
+   7343.0,
+   false
+  ],
+  [
+   7420,
+   7343.0,
+   false
+  ],
+  [
+   7421,
+   7343.0,
+   false
+  ],
+  [
+   7422,
+   7343.0,
+   false
+  ],
+  [
+   7423,
+   7343.0,
+   false
+  ],
+  [
+   7424,
+   7343.0,
+   false
+  ],
+  [
+   7425,
+   7343.0,
+   false
+  ],
+  [
+   7426,
+   7343.0,
+   false
+  ],
+  [
+   7427,
+   7343.0,
+   false
+  ],
+  [
+   7428,
+   7343.0,
+   false
+  ],
+  [
+   7429,
+   7343.0,
+   false
+  ],
+  [
+   7430,
+   7343.0,
+   false
+  ],
+  [
+   7431,
+   7343.0,
+   false
+  ],
+  [
+   7432,
+   7343.0,
+   false
+  ],
+  [
+   7433,
+   7343.0,
+   false
+  ],
+  [
+   7434,
+   7343.0,
+   false
+  ],
+  [
+   7435,
+   7343.0,
+   false
+  ],
+  [
+   7436,
+   7343.0,
+   false
+  ],
+  [
+   7437,
+   7343.0,
+   false
+  ],
+  [
+   7438,
+   7343.0,
+   false
+  ],
+  [
+   7439,
+   7343.0,
+   false
+  ],
+  [
+   7440,
+   7343.0,
+   false
+  ],
+  [
+   7441,
+   7343.0,
+   false
+  ],
+  [
+   7442,
+   7343.0,
+   false
+  ],
+  [
+   7443,
+   7343.0,
+   false
+  ],
+  [
+   7444,
+   7343.0,
+   false
+  ],
+  [
+   7445,
+   7343.0,
+   false
+  ],
+  [
+   7446,
+   7343.0,
+   false
+  ],
+  [
+   7447,
+   7343.0,
+   false
+  ],
+  [
+   7448,
+   7343.0,
+   false
+  ],
+  [
+   7449,
+   7343.0,
+   false
+  ],
+  [
+   7450,
+   7343.0,
+   false
+  ],
+  [
+   7451,
+   7343.0,
+   false
+  ],
+  [
+   7452,
+   7343.0,
+   false
+  ],
+  [
+   7453,
+   7343.0,
+   false
+  ],
+  [
+   7454,
+   7343.0,
+   false
+  ],
+  [
+   7455,
+   7343.0,
+   false
+  ],
+  [
+   7456,
+   7343.0,
+   false
+  ],
+  [
+   7457,
+   7343.0,
+   false
+  ],
+  [
+   7458,
+   7343.0,
+   false
+  ],
+  [
+   7459,
+   7343.0,
+   false
+  ],
+  [
+   7460,
+   7343.0,
+   false
+  ],
+  [
+   7461,
+   7343.0,
+   false
+  ],
+  [
+   7462,
+   7343.0,
+   false
+  ],
+  [
+   7463,
+   7343.0,
+   false
+  ],
+  [
+   7464,
+   7343.0,
+   false
+  ],
+  [
+   7465,
+   7343.0,
+   false
+  ],
+  [
+   7466,
+   7343.0,
+   false
+  ],
+  [
+   7467,
+   7343.0,
+   false
+  ],
+  [
+   7468,
+   7343.0,
+   false
+  ],
+  [
+   7469,
+   7343.0,
+   false
+  ],
+  [
+   7470,
+   7343.0,
+   false
+  ],
+  [
+   7471,
+   7343.0,
+   false
+  ],
+  [
+   7472,
+   7343.0,
+   false
+  ],
+  [
+   7473,
+   7343.0,
+   false
+  ],
+  [
+   7474,
+   7343.0,
+   false
+  ],
+  [
+   7475,
+   7343.0,
+   false
+  ],
+  [
+   7476,
+   7343.0,
+   false
+  ],
+  [
+   7477,
+   7343.0,
+   false
+  ],
+  [
+   7478,
+   7343.0,
+   false
+  ],
+  [
+   7479,
+   7343.0,
+   false
+  ],
+  [
+   7480,
+   7343.0,
+   false
+  ],
+  [
+   7481,
+   7343.0,
+   false
+  ],
+  [
+   7482,
+   7343.0,
+   false
+  ],
+  [
+   7483,
+   7343.0,
+   false
+  ],
+  [
+   7484,
+   7343.0,
+   false
+  ],
+  [
+   7485,
+   7343.0,
+   false
+  ],
+  [
+   7486,
+   7343.0,
+   false
+  ],
+  [
+   7487,
+   7343.0,
+   false
+  ],
+  [
+   7488,
+   7343.0,
+   false
+  ],
+  [
+   7489,
+   7343.0,
+   false
+  ],
+  [
+   7490,
+   7343.0,
+   false
+  ],
+  [
+   7491,
+   7343.0,
+   false
+  ],
+  [
+   7492,
+   7343.0,
+   false
+  ],
+  [
+   7493,
+   7343.0,
+   false
+  ],
+  [
+   7494,
+   7343.0,
+   false
+  ],
+  [
+   7495,
+   7343.0,
+   false
+  ],
+  [
+   7496,
+   7343.0,
+   false
+  ],
+  [
+   7497,
+   7343.0,
+   false
+  ],
+  [
+   7498,
+   7343.0,
+   false
+  ],
+  [
+   7499,
+   7343.0,
+   false
+  ],
+  [
+   7500,
+   7343.0,
+   false
+  ],
+  [
+   7501,
+   7343.0,
+   false
+  ],
+  [
+   7502,
+   7343.0,
+   false
+  ],
+  [
+   7503,
+   7343.0,
+   false
+  ],
+  [
+   7504,
+   7343.0,
+   false
+  ],
+  [
+   7505,
+   7343.0,
+   false
+  ],
+  [
+   7506,
+   7343.0,
+   false
+  ],
+  [
+   7507,
+   7343.0,
+   false
+  ],
+  [
+   7508,
+   7343.0,
+   false
+  ],
+  [
+   7509,
+   7343.0,
+   false
+  ],
+  [
+   7510,
+   7343.0,
+   false
+  ],
+  [
+   7511,
+   7343.0,
+   false
+  ],
+  [
+   7512,
+   7343.0,
+   false
+  ],
+  [
+   7513,
+   7343.0,
+   false
+  ],
+  [
+   7514,
+   7343.0,
+   false
+  ],
+  [
+   7515,
+   7343.0,
+   false
+  ],
+  [
+   7516,
+   7343.0,
+   false
+  ],
+  [
+   7517,
+   7343.0,
+   false
+  ],
+  [
+   7518,
+   7343.0,
+   false
+  ],
+  [
+   7519,
+   7343.0,
+   false
+  ],
+  [
+   7520,
+   7343.0,
+   false
+  ],
+  [
+   7521,
+   7343.0,
+   false
+  ],
+  [
+   7522,
+   7343.0,
+   false
+  ],
+  [
+   7523,
+   7343.0,
+   false
+  ],
+  [
+   7524,
+   7343.0,
+   false
+  ],
+  [
+   7525,
+   7343.0,
+   false
+  ],
+  [
+   7526,
+   7343.0,
+   false
+  ],
+  [
+   7527,
+   7343.0,
+   false
+  ],
+  [
+   7528,
+   7343.0,
+   false
+  ],
+  [
+   7529,
+   7343.0,
+   false
+  ],
+  [
+   7530,
+   7343.0,
+   false
+  ],
+  [
+   7531,
+   7343.0,
+   false
+  ],
+  [
+   7532,
+   7343.0,
+   false
+  ],
+  [
+   7533,
+   7343.0,
+   false
+  ],
+  [
+   7534,
+   7343.0,
+   false
+  ],
+  [
+   7535,
+   7343.0,
+   false
+  ],
+  [
+   7536,
+   7343.0,
+   false
+  ],
+  [
+   7537,
+   7343.0,
+   false
+  ],
+  [
+   7538,
+   7343.0,
+   false
+  ],
+  [
+   7539,
+   7343.0,
+   false
+  ],
+  [
+   7540,
+   7343.0,
+   false
+  ],
+  [
+   7541,
+   7343.0,
+   false
+  ],
+  [
+   7542,
+   7343.0,
+   false
+  ],
+  [
+   7543,
+   7343.0,
+   false
+  ],
+  [
+   7544,
+   7343.0,
+   false
+  ],
+  [
+   7545,
+   7343.0,
+   false
+  ],
+  [
+   7546,
+   7343.0,
+   false
+  ],
+  [
+   7547,
+   7343.0,
+   false
+  ],
+  [
+   7548,
+   7343.0,
+   false
+  ],
+  [
+   7549,
+   7343.0,
+   false
+  ],
+  [
+   7550,
+   7343.0,
+   false
+  ],
+  [
+   7551,
+   7343.0,
+   false
+  ],
+  [
+   7552,
+   7343.0,
+   false
+  ],
+  [
+   7553,
+   7343.0,
+   false
+  ],
+  [
+   7554,
+   7343.0,
+   false
+  ],
+  [
+   7555,
+   7343.0,
+   false
+  ],
+  [
+   7556,
+   7343.0,
+   false
+  ],
+  [
+   7557,
+   7343.0,
+   false
+  ],
+  [
+   7558,
+   7343.0,
+   false
+  ],
+  [
+   7559,
+   7343.0,
+   false
+  ],
+  [
+   7560,
+   7343.0,
+   false
+  ],
+  [
+   7561,
+   7343.0,
+   false
+  ],
+  [
+   7562,
+   7343.0,
+   false
+  ],
+  [
+   7563,
+   7343.0,
+   false
+  ],
+  [
+   7564,
+   7343.0,
+   false
+  ],
+  [
+   7565,
+   7343.0,
+   false
+  ],
+  [
+   7566,
+   7343.0,
+   false
+  ],
+  [
+   7567,
+   7343.0,
+   false
+  ],
+  [
+   7568,
+   7343.0,
+   false
+  ],
+  [
+   7569,
+   7343.0,
+   false
+  ],
+  [
+   7570,
+   7343.0,
+   false
+  ],
+  [
+   7571,
+   7343.0,
+   false
+  ],
+  [
+   7572,
+   7343.0,
+   false
+  ],
+  [
+   7573,
+   7343.0,
+   false
+  ],
+  [
+   7574,
+   7343.0,
+   false
+  ],
+  [
+   7575,
+   7343.0,
+   false
+  ],
+  [
+   7576,
+   7343.0,
+   false
+  ],
+  [
+   7577,
+   7343.0,
+   false
+  ],
+  [
+   7578,
+   7343.0,
+   false
+  ],
+  [
+   7579,
+   7343.0,
+   false
+  ],
+  [
+   7580,
+   7343.0,
+   false
+  ],
+  [
+   7581,
+   7343.0,
+   false
+  ],
+  [
+   7582,
+   7343.0,
+   false
+  ],
+  [
+   7583,
+   7343.0,
+   false
+  ],
+  [
+   7584,
+   7343.0,
+   false
+  ],
+  [
+   7585,
+   7343.0,
+   false
+  ],
+  [
+   7586,
+   7343.0,
+   false
+  ],
+  [
+   7587,
+   7343.0,
+   false
+  ],
+  [
+   7588,
+   7343.0,
+   false
+  ],
+  [
+   7589,
+   7343.0,
+   false
+  ],
+  [
+   7590,
+   7343.0,
+   false
+  ],
+  [
+   7591,
+   7343.0,
+   false
+  ],
+  [
+   7592,
+   7343.0,
+   false
+  ],
+  [
+   7593,
+   7343.0,
+   false
+  ],
+  [
+   7594,
+   7343.0,
+   false
+  ],
+  [
+   7595,
+   7343.0,
+   false
+  ],
+  [
+   7596,
+   7343.0,
+   false
+  ],
+  [
+   7597,
+   7343.0,
+   false
+  ],
+  [
+   7598,
+   7343.0,
+   false
+  ],
+  [
+   7599,
+   7343.0,
+   false
+  ],
+  [
+   7600,
+   7343.0,
+   false
+  ],
+  [
+   7601,
+   7343.0,
+   false
+  ],
+  [
+   7602,
+   7343.0,
+   false
+  ],
+  [
+   7603,
+   7343.0,
+   false
+  ],
+  [
+   7604,
+   7343.0,
+   false
+  ],
+  [
+   7605,
+   7343.0,
+   false
+  ],
+  [
+   7606,
+   7343.0,
+   false
+  ],
+  [
+   7607,
+   7343.0,
+   false
+  ]
+ ],
+ "wall_s": 161.5
+}

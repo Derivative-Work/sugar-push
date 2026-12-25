@@ -48694,3 +48694,122 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 **Power** (`log/render_logs/k_r42s8_R18*_*`, `k_r42s8_edit18_*`; `kepler` has no UPS, so GPU only): the 26 shot runs one after another, 17,738 s, 348.1 Wh, mean 70.6 W, peak 172.4 W (estimate for the 25: 17,545 s). The edit's line: "Power, whole run: 280 s; GPU 1.896 Wh, mean 24.4 W, peak 46.1 W, peak 274.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 84 failed". Each run's own line is in `scratch/m5_candidate/end18/go18_{a,b,c}.txt`.
 
 **Next:** the human's look at the whole video and the S12.1 choice; then the install, "Rotate." moved, and the test of whether the generator keeps the merge.
+
+## 224. 2026-12-24 — M5: the new ending installed (human interventions 108): 20 shots with hands that can merge, S12.1 through the other camera, "Rotate." at the lower left; its poses, merged skin and cameras now in the project's own renderer; the old ending archived, every move listed (built by a subagent, reviewed by the agent; decisions 241)
+
+2026-12-24 21:23 to 22:25, after production log 223 (commit 42d0111) and the human's yes (human interventions 108, commit 7c74281).
+
+**The re-cut (by the agent, before the install):**
+- **"Rotate."**: `remotion/src/components/Floor.tsx` gets `place: 'lowerLeft'` (on the left margin, its foot level with the year stamp's, both at 983 of 1080), used by `Root.tsx` and `scripts/m5/animatic.py` for S12.3 only. Four places tried on stills (decisions 241).
+- **Slice 4's text layer:** `scripts/power_run.sh m5_overlay_slice4_d241 "node remotion/animatic_render.mjs renders/m5/candidate4_r42/overlays_b/slice4.json …/slice4_overlay.mov 0.5"` on this machine, 2,186 frames. Of its five layers only "Rotate." changed.
+- **The edit:** `scratch/m3_dance/r42/s18/edit18b.sh` on `kepler` (edit18.sh with its own output, `edit_b`, S12.1 from `render/S12.1`, and the new layer), 21:27-21:32. Output: `renders/m5/candidate4_r42/edit_b/` and `m5_candidate4b_whole.mp4`.
+- **Checked:** against the video the human approved, only S12.1 and S12.3's caption differ (every other frame within 0.36 level, encoding); 7,968 frames; the sound is identical; looked at 12 frames of the small copy round both changes.
+- **Power:** the text layer, this machine: "Power, whole run: 44 s; GPU 0.373 Wh, mean 31.2 W, peak 35.22 W, peak 274.0 MiB; UPS 2.389 Wh, mean 197.0 W, peak 243.0 W, ONLINE". The edit, `kepler`: "Power, whole run: 286 s; GPU 1.908 Wh, mean 24.1 W, peak 45.23 W, peak 274.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 92 failed".
+
+### Round 42, stage 6, part 50: step 19, the install
+
+2026-12-24, brief `scratch/m5_review/r42_s10/brief_step19.md`; output below.
+
+#### 50. Stage 6 step 19: the new ending installed (human interventions 108, decisions 241), option A
+
+2026-12-24: the plan (read-only) until about 21:50, then the tests and the install 21:50 to 22:20. Work was in `scratch/m3_dance/r42/s19` (here and on kepler), with output in `scratch/m5_candidate/end19` (on kepler; the parts pulled here). The plan was handed back read-only. The coordinator then said yes to option A, with ten conditions, after reading the four diffs, camnpz19.py and the staged configs. Every test and proof passed, so the install went ahead here. Nothing is committed; scripts/manifest.sh was not run.
+
+- **The renderer, from config** (mk19.py, v3; v1 and v2 kept as old_mk19_v1.py and old_mk19_v2.py, their stagings as old_v1_* and old_v2_*). `blender/m5_animatic.py` now does what `s18/m5_animatic_end18c.py` did, driven by `config/m5_animatic.json` instead of environment variables (+151 lines, -4):
+  - **end_replay:** both solve calls replay rp_X3's record. The floor comes from the clone rig, with `_k<var>` for a variant. Each file's sha256 is checked, then the rigs against the record (over 1e-4 stops). A missing or different file, or a floor not in the config, stops the render; there is no fallback to a solve.
+  - **S9.8's sliver light** aims at the record's hands at the freeze, placed by clones_solve/place.json, with the wrist pair pinned at [7, 4].
+  - **end_skin:** the merged skin by shot, from `blender/m5_skin18.py`. That is hooks/skin18.py v24 with only setup() changed: it takes the config entry and the run's --variant (+5 -4).
+  - **end_look:** exposure, focus and f-stop by shot, plus a camera_sha256 for S9.8, S12.1, S12.2a and S12.3. A different camera file stops the render right after the time map.
+  - **lens_frames:** a camera file may carry a lens for every frame (S12.3). camera_check's plan_lens reads it at that frame.
+  - **Dropped:** FUSE18, the CAM18 rows and crowd log, and the --out and END_REPLAY guards.
+- **The camera files** (camnpz19.py, in Blender on kepler): S9.8 dcb22d6107ba8af1 and S12.3 1a7f79ca18e68219, filled into end_look. The placeholder version is kept as s19/neg/m5_animatic_FILL.json.
+  - **ramp19.py** (no rendering) checked S12.3 at 7343, 7400, 7475, 7532, 7560 and 7607:
+    - The matrix is within 1.9e-7 to 3.4e-7 of an independent numpy look-at of the A6b path.
+    - Lens and EV equal the candidate's cam18_lens_ev, and the f-stop its cam18_dof. 7607 was a copy of 7604 in the candidate; its matrix equals 7604's exactly.
+  - S9.8 is aim2's look-at to 3.3e-7, 0.0000 cm from the old file and turned 2.561 degrees.
+  - **The camera plan's entries** (camcfg19.py): S12.3 is a path with hidden [], lens 96.7 falling to 28, and the old values under before_d241. S9.8 gets the re-aimed target. Both entries carry an installed_d241 block.
+- **Option A, the placed copies made again** (export19.py v2; v1 kept). The first run's export stopped on `CL["bridge"]`, which only clone_rig_D.json has; that output is kept on kepler as `end19/old_exp_v1`.
+  - **Control:** blender/dance_clones.py's place, bridge and place_variants on the installed solves gave all 16 installed joints.npz files exactly (11 class, 5 crowd: arrays and dtypes equal, max 0.0). montage.json and people.json came out equal too.
+    - clones.json ×4 and place.json ×2 differ in one field: the rig config's path. The installed copies name round 41's working configs (scratch/m3_dance/r41i/cfg/clone_rig*_final.json), which differ from config/ only in solve_dir.
+    - rp's versions of these six files equal the control's, so they stay as installed.
+  - **From rp_X3's joints:**
+    - Hips, head, legs and feet are equal to the bit in all 16 files. Shoulders move up to 0.3 mm, arms up to 22.9 cm and hands up to 23.7 cm.
+    - montage.json is equal except her_jump_m (all 9 cuts changed). Her offsets are unchanged.
+  - Before that I compared rp_X3 with the installed solves on all 8 floors: hips, head, legs and feet 0, shoulders up to 0.29 mm.
+- **Tested on kepler before anything moved** (install19.py PART=inputs laid out kepler's copy; 138 lines in end19/kepler_install_d241.tsv).
+  - **Loud failures** (test19.sh):
+    - With the FILL_ config, S12.3 and S9.8 stopped on the placeholder, rc 1 and no frame.
+    - With a wrong record sha256, S8.3 stopped on renders/m3/dance/clones/rec15.pkl, rc 1 and no frame.
+    - Every config swap was a move, listed in t19/neg_swaps.tsv; the tested config went back with its sha256 checked.
+  - **12 frames through the installed path** (cmp19.py: pixels, plus shot.json's replay, skin, lens, EV, focus, camera_check and camera_file):
+
+    | Frame | Against | Max level | Pixels changed (of 518,400) | Logs |
+    |---|---|---|---|---|
+    | S9.8 5538 | candidate | 0 | 0 | replay 8.9e-6; skin; new camera file |
+    | S11.3 k3 6471 | candidate | 1 | 406 | replay 9.1e-6 / 1.3e-6; skin |
+    | S11.6a k2 6770 | candidate | 2 | 1,387 | replay 9.1e-6 / 1.4e-6 |
+    | S12.1 7140 | candidate | 1 | 25 | replay |
+    | S12.2a 7300 | candidate | 0 | 0 | [96.7, 2.0] as the candidate; skin |
+    | S12.3 7343 | candidate | 1 | 2 | lens, EV, focus, f-stop as the candidate; plan_lens 96.7 |
+    | S12.3 7475 | candidate | 2 | 130 | 39.279 mm, EV 1.303, focus 2.278 as the candidate |
+    | S12.3 7607 | candidate (its 7604) | 3 | 971 | 28.0 mm, EV 1.0, focus 1.881 as the candidate |
+    | S8.3 4728 | candidate | 2 | 155 | replay |
+    | S9.9 5700 | candidate | 0 | 0 | replay (the phone's point from the floor) |
+    | S11.8 7050 | installed / part 49's rp_X3 frame | 17 (2 px over 12) / 0 | 24,470 / 0 | as part 49 measured |
+    | S6.4 3479 | installed | 0 | 0 | exact |
+
+    - No frame has a pixel over 4 levels against its reference, except S11.8 against the installed frame (2 px over 12, max 17), which is part 49's known difference. 859 s for the negatives and the 12 frames.
+- **Installed here** (install19.py PART=all, v2; v1 kept). The list is renders/m5/animatic/install_d241.tsv, hard-linked as archive/m5_animatic_superseded/install_d241.tsv.
+  - **4,621 operations:** 69 moves, 4,500 hard links and 52 new files.
+    - Before anything moved, all 4,500 links' sha256 were checked against kepler's hashes of the same sources (ksha19): 0 differ.
+    - Free 76.2 GB before; the three files matched the stage's base (23ebc2e0, 4ea8e98b, 19fae0ea); the config holds no FILL_.
+  - **Shots (20):**
+    - The old folders went to archive/m5_animatic_superseded/<shot>_before_decisions241/.
+    - 2,047 frames (1,745 new; 302 montage main frames linked back from the moved folders), 302 variant frames, 2,047 frames_edit and 20 mp4s.
+    - 16 new shot.json files and 8 new variant json files, each with an install_d241 block; S11.6a's shot_6754-6754.json is new too.
+    - S9.8's and S12.3's camera_file now name the new files, and S12.3's plan_lens its per-frame lens; the values as rendered are kept in install_d241.as_rendered.
+    - Read the way the edit reads them, all 20 shots show camera_file ok and lens equal to plan_lens.
+  - **Slices, overlay and whole video:** slices 3 and 4 (mp4, picture, review sheet), slice 4's overlay (json, mov) and the whole video (m5_candidate4b_whole.mp4, ca32bda6ae14c26c).
+  - **Poses:**
+    - 16 joints.npz, the 8 joints_solved.npz and montage.json (new, with the installed variant paths).
+    - 8 rec15.pkl and r42_X3/ (joints_rec.npz and the reports), with a PROVENANCE.json in each of the 24 folders. The solve folders' files say they are recorded poses, not a solve.
+    - The old files went to archive/m3_dance_round42/*_before_decisions241/.
+  - **Code, config and cameras:** blender/m5_animatic.py, blender/m5_skin18.py (new), config/m5_animatic.json and config/m5_cameras.json.
+    - S9.8's and S12.3's camera.npz, framing.json, hidden.json and still.png went to cameras_before_decisions241/.
+    - The new camera.npz files are in place, with aim_d241.json and path_d241.json beside them and a new hidden.json.
+  - **The lock:** s19/lock19_list.txt was written before the lock. It names 4,501 files: every hard link and montage.json, none under blender/, config/ or scripts/. `install19.py LOCK=1` made exactly those read-only, after checking every other name of each.
+- **Proofs** (proof19.py, ALL OK):
+  1. 4,500 links share their source's inode, and each sha256 equals kepler's; one frame per shot was re-hashed here.
+  2. Counts: 20 shots, 2,047 frames, 302 variant frames and 2,047 frames_edit, each folder's names equal to edit_b's and the archived folder's.
+  3. No broken links.
+  4. The whole video is m5_candidate4b_whole.mp4 (one inode).
+  5. Every move's target is there and its source gone; 4,501 of the 4,501 listed files are read-only.
+  6. Kepler's 138 tested lines equal the first 138 lines here (op, paths, sha256).
+- **Undo test** (undo19.py, 20 lines drawn with seed 41): all 20 can be reversed. The draw gave 19 links and 1 move.
+- **git status:**
+  - Modified: blender/m5_animatic.py, config/m5_animatic.json and config/m5_cameras.json; blender/m5_skin18.py is new.
+  - Also changed by the install: review/m5_animatic_slice3.jpg and slice4.jpg, which are tracked, and 40 archived files git sees (the moved shot.json, variant json, configs, camera jsons, montage.json, the two old sheets, the overlay json and install_d241.tsv). Part A's archive files are in git the same way.
+  - Otherwise only what was there before: MANIFEST.sha256, log/decisions.md, the two drafts, Floor.tsx, Root.tsx, scripts/m5/animatic.py, _kepler/ and the render logs.
+- **Power** (kepler, GPU only; the UPS readings fail there):
+  - k_r42s8_prep19, the camera files (the export stopped): "Power, whole run: 12 s; GPU 0.05 Wh, mean 15.0 W, peak 15.09 W".
+  - k_r42s8_exp19, the export and its check: "Power, whole run: 40 s; GPU 0.306 Wh, mean 27.1 W, peak 45.25 W".
+  - k_r42s8_ksha19, the sources' hashes: "Power, whole run: 38 s; GPU 0.296 Wh, mean 27.9 W, peak 45.13 W".
+  - k_r42s8_test19, the failure checks and the 12 frames: "Power, whole run: 866 s; GPU 9.734 Wh, mean 40.4 W, peak 166.19 W".
+- **Slips:**
+  - export19 v1 called the bridge in the first rig's step, and clone_rig.json has no bridge. It stopped after the control's place(); its output is set aside as old_exp_v1 and everything ran again.
+  - The export's check first stopped on three installed clones.json files missing from kepler's copy. I pushed them from here (they hash equal) and ran the check again (check19b.txt).
+  - install19 v1 looked up kepler's hashes by the montage main frames' archived paths. v2 uses their place before the moves, so those 306 sources are checked too.
+
+#### Lead agent's review
+- **The plan:** I read the renderer's diff, the skin module's, both configs' and the camera builder in full before saying yes, with ten conditions. Two things in it I hadn't known: S9.8 was rendered with its camera turned 2.56 degrees (so decisions 240's comparison of camera files missed it, because a candidate camera overrides the file), and the recorded joints are in another format than the folders that were to receive them.
+- **Added by me:** the shot records of S9.8 and S12.3 had to name the new camera files, or the edit's own check would have called both stale; two more test frames; S12.3's lens, exposure and focus compared by number along the ramps.
+- **After the install, checked by me** (`scratch/m5_review/r42_s10/instchk241.py` and by hand):
+  - 4,621 lines in the list; 400 random ones re-hashed, none wrong; no target missing, no broken link, 20 old shot folders in the archive.
+  - The installed whole video is the re-cut one (sha256 ca32bda6…), and its frames equal the 2,047 installed edit frames but for the text laid over them.
+  - The installed renderer is line for line the one I read; the config differs only by the two camera hashes filled in.
+  - In all eight floors the placed poses equal the recorded ones plus one constant shift per couple, to 0.000 mm; hips and legs didn't move, arms and hands did.
+  - Four of the test frames, rendered through the installed path, against the installed frames: at most 2 levels, on at most 155 pixels.
+  - All 16 shots with a whole-shot record agree with their camera files.
+  - No file under blender/, config/, scripts/, remotion/, timing/ or log/ is read-only (production log 221's slip).
+- **Six labels left as they were:** clones.json and place.json name round 41's working configs, which differ from config/ only in the output folder. Agreed.
+- **Manifest:** the moved files have their new paths and the new ones are added.
+- **Next:** on this machine's GPU, whether the generator keeps the merge, on one or two stills; decisions 237's and 239's list before the real re-render.

@@ -1,6 +1,7 @@
 // What is said on the floor, in Jost: the counts, ROTATE, the stat lines, the lower thirds and the captions. Ivory with
 // the kit's halo, no boxes. Counts sit lower left with the lower thirds and captions (one type column, never at the same
-// time); stats top right; ROTATE alone in the centre.
+// time); stats top right; ROTATE alone in the centre; the final "Rotate." lower left, clear of the freeze's couple
+// (decisions 241).
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Pip, Token} from '../config';
@@ -78,16 +79,24 @@ export type RotateProps = BgProps & {
   at?: number;
   /** Frames held after `at` before it fades (default: to the end of the composition). */
   hold?: number;
+  /** 'lowerLeft': on the left margin, its baseline level with the year stamp's foot (S12.3, decisions 241). */
+  place?: 'center' | 'lowerLeft';
 };
 
-export const Rotate: React.FC<RotateProps> = ({bg, text, variant = 'call', at = 0, hold}) => {
+/** Jost at line height 1: the baseline's height above the line box's bottom, in em (measured on a still). */
+const JOST_FOOT = 0.152;
+
+export const Rotate: React.FC<RotateProps> = ({bg, text, variant = 'call', at = 0, hold, place = 'center'}) => {
   const call = variant === 'call';
   const o = useFade(at, hold === undefined ? undefined : at + hold, call ? 3 : 10);
   const size = call ? 128 : 104;
   const track = call ? 0.32 : 0.01;
+  const box: React.CSSProperties = place === 'lowerLeft'
+    ? {position: 'absolute', left: M.x, bottom: M.y - JOST_FOOT * size, opacity: o}
+    : {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o};
   return (
     <Frame bg={bg}>
-      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o}}>
+      <div style={box}>
         <div style={{fontFamily: FLOOR, fontSize: size, fontWeight: call ? 500 : 400, letterSpacing: `${track}em`,
           paddingLeft: `${track}em`, color: T.ivory, textShadow: HALO_BIG, lineHeight: 1}}>
           {text ?? (call ? 'ROTATE' : 'Rotate.')}

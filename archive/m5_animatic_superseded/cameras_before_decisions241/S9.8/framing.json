@@ -1,0 +1,374 @@
+{
+ "shot": "S9.8",
+ "variant": null,
+ "year": "2026",
+ "frames": [
+  5538,
+  5614
+ ],
+ "ltx_window": [
+  5538,
+  5618
+ ],
+ "n_frames": 81,
+ "lens_mm": 96.2,
+ "camera_first": [
+  0.129,
+  -2.4,
+  1.1
+ ],
+ "camera_last": [
+  0.129,
+  -2.4,
+  1.1
+ ],
+ "camera_path_m": 0.0,
+ "main_couple": [
+  "follow3",
+  "lead1"
+ ],
+ "hidden": [
+  "follow4",
+  "lead2"
+ ],
+ "keys": {
+  "first": {
+   "frame": 5538,
+   "rig_frame": 5538.0,
+   "people": {
+    "follow2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1060.9,
+      123.8
+     ],
+     "r": 94.4,
+     "face_deg": 88.6,
+     "dist": 4.76,
+     "vis_frac": 0.26
+    },
+    "follow3": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1295.6,
+      -102.3
+     ],
+     "r": 191.0,
+     "face_deg": 86.3,
+     "dist": 2.39,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      534.7,
+      -9.3
+     ],
+     "r": 93.2,
+     "face_deg": 81.9,
+     "dist": 4.8,
+     "vis_frac": 0.72
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      232.7,
+      -390.6
+     ],
+     "r": 186.4,
+     "face_deg": 75.0,
+     "dist": 2.46,
+     "vis_frac": 1.0
+    },
+    "clone_follow_C0": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      700.5,
+      188.0
+     ],
+     "r": 70.1,
+     "face_deg": 84.6,
+     "dist": 6.35,
+     "vis_frac": 0.63
+    },
+    "clone_follow_C1": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      791.8,
+      228.7
+     ],
+     "r": 54.7,
+     "face_deg": 93.6,
+     "dist": 8.15,
+     "vis_frac": 0.41
+    },
+    "clone_lead_C0": {
+     "view": "part",
+     "facing": "profile",
+     "px": [
+      305.8,
+      82.6
+     ],
+     "r": 70.8,
+     "face_deg": 88.0,
+     "dist": 6.33,
+     "vis_frac": 0.02
+    }
+   }
+  },
+  "mid": {
+   "frame": 5576,
+   "rig_frame": 5576.0,
+   "people": {
+    "follow2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1060.9,
+      123.8
+     ],
+     "r": 94.4,
+     "face_deg": 88.6,
+     "dist": 4.76,
+     "vis_frac": 0.26
+    },
+    "follow3": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1295.6,
+      -102.3
+     ],
+     "r": 191.0,
+     "face_deg": 86.3,
+     "dist": 2.39,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      534.7,
+      -9.3
+     ],
+     "r": 93.2,
+     "face_deg": 81.9,
+     "dist": 4.8,
+     "vis_frac": 0.72
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      232.7,
+      -390.6
+     ],
+     "r": 186.4,
+     "face_deg": 75.0,
+     "dist": 2.46,
+     "vis_frac": 1.0
+    },
+    "clone_follow_C0": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      700.5,
+      188.0
+     ],
+     "r": 70.1,
+     "face_deg": 84.6,
+     "dist": 6.35,
+     "vis_frac": 0.63
+    },
+    "clone_follow_C1": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      791.8,
+      228.7
+     ],
+     "r": 54.7,
+     "face_deg": 93.6,
+     "dist": 8.15,
+     "vis_frac": 0.41
+    },
+    "clone_lead_C0": {
+     "view": "part",
+     "facing": "profile",
+     "px": [
+      305.8,
+      82.6
+     ],
+     "r": 70.8,
+     "face_deg": 88.0,
+     "dist": 6.33,
+     "vis_frac": 0.02
+    }
+   }
+  },
+  "last": {
+   "frame": 5618,
+   "rig_frame": 5618.0,
+   "people": {
+    "follow2": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1060.9,
+      123.8
+     ],
+     "r": 94.4,
+     "face_deg": 88.6,
+     "dist": 4.76,
+     "vis_frac": 0.26
+    },
+    "follow3": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      1295.6,
+      -102.3
+     ],
+     "r": 191.0,
+     "face_deg": 86.3,
+     "dist": 2.39,
+     "vis_frac": 1.0
+    },
+    "lead0": {
+     "view": "body",
+     "facing": "profile",
+     "px": [
+      534.7,
+      -9.3
+     ],
+     "r": 93.2,
+     "face_deg": 81.9,
+     "dist": 4.8,
+     "vis_frac": 0.72
+    },
+    "lead1": {
+     "view": "body",
+     "facing": "three-quarter",
+     "px": [
+      232.7,
+      -390.6
+     ],
+     "r": 186.4,
+     "face_deg": 75.0,
+     "dist": 2.46,
+     "vis_frac": 1.0
+    },
+    "clone_follow_C0": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      700.5,
+      188.0
+     ],
+     "r": 70.1,
+     "face_deg": 84.6,
+     "dist": 6.35,
+     "vis_frac": 0.63
+    },
+    "clone_follow_C1": {
+     "view": "head",
+     "facing": "profile",
+     "px": [
+      791.8,
+      228.7
+     ],
+     "r": 54.7,
+     "face_deg": 93.6,
+     "dist": 8.15,
+     "vis_frac": 0.41
+    },
+    "clone_lead_C0": {
+     "view": "part",
+     "facing": "profile",
+     "px": [
+      305.8,
+      82.6
+     ],
+     "r": 70.8,
+     "face_deg": 88.0,
+     "dist": 6.33,
+     "vis_frac": 0.02
+    }
+   }
+  }
+ },
+ "checks": {
+  "1_follow": {
+   "mode": "part",
+   "share": 1.0,
+   "keys": [
+    "body/profile/191px",
+    "body/profile/191px"
+   ],
+   "pass": true,
+   "keys_face_deg": [
+    86.3,
+    86.3
+   ],
+   "hidden": false
+  },
+  "2_dark": {
+   "pass": true,
+   "exempt": "the clones: everyone but the Follow is a clone (decisions 69)"
+  },
+  "3_behind": {
+   "pass": true,
+   "behind": [],
+   "behind_small": [],
+   "above": []
+  },
+  "4_q19": {
+   "rows": [],
+   "flagged": []
+  },
+  "5_crew": {
+   "min_m": 2.27,
+   "who": "follow3",
+   "pass": true,
+   "hidden_within_2m": [
+    "follow4 0.08 m",
+    "lead2 0.35 m"
+   ]
+  },
+  "6_cut": {
+   "beat": 276.0,
+   "count8": 5,
+   "lands": "off",
+   "item": "freeze 266.5: beat 9.50 in"
+  },
+  "7_needs": [
+   {
+    "check": "frozen",
+    "what": "close: fused hands in the dark",
+    "plan": "covered",
+    "measure": "by eye",
+    "ok": null
+   }
+  ],
+  "landmarks": {},
+  "landmarks_pass": true,
+  "banned_figs": [],
+  "hands": {
+   "max_px": 280.4,
+   "couples_12px": [
+    "clone_lead_C0+clone_follow_C0",
+    "clone_lead_C1+clone_follow_C1",
+    "lead0+follow2",
+    "lead1+follow3"
+   ]
+  },
+  "required": {},
+  "required_pass": true
+ }
+}

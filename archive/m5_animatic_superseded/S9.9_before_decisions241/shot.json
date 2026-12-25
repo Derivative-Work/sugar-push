@@ -1,0 +1,1158 @@
+{
+ "shot": "S9.9",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  5615,
+  5781
+ ],
+ "window": "clones",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  5346.0,
+  5346.0
+ ],
+ "framing": "close",
+ "camera_file": {
+  "path": "renders/m5/cameras/S9.9/camera.npz",
+  "sha256_16": "807d8cdf96e7e430",
+  "from": "live"
+ },
+ "rig_pin": "61ff588",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {
+  "state": "dark_phone",
+  "exposure": 1.0,
+  "phone": true,
+  "phone_on_frame": 5700,
+  "_phone": "her phone lights at the M2 mark 'her phone buzzes' (event:phone_on, 190.0 s, S9.9's frame 85); darkness before it",
+  "phone_at": {
+   "phone_at": [
+    -0.417,
+    -4.717,
+    0.911
+   ],
+   "face_at": [
+    -0.189,
+    -4.738,
+    1.453
+   ]
+  }
+ },
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "skin_inset": {
+  "clones": {
+   "lead1": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "follow3": {
+    "covered_verts": 372,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_lead": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_follow": {
+    "covered_verts": 232,
+    "pushed_full": 0,
+    "mean_w": 0.545
+   },
+   "instructor": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   }
+  }
+ },
+ "hair_clear": {
+  "follow3": {
+   "garment": "Human.male_casualsuit01.028",
+   "verts": 171,
+   "amp_mm": 12.0
+  }
+ },
+ "clones": {
+  "span": [
+   223,
+   266.75
+  ],
+  "solve_frames": [
+   4467,
+   5350
+  ],
+  "freeze_frame": 5346,
+  "vs_rig_solve_m": {
+   "lead1": 0.0,
+   "follow3": 0.0,
+   "clone_lead": 0.0,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.315,
+   0.0105
+  ],
+  "dressed": [
+   "lead1",
+   "clone_lead",
+   "clone_follow",
+   "instructor"
+  ],
+  "instances": 124,
+  "hidden_slots": [
+   "lead2",
+   "follow4"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 110.1
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 24,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 884,
+  "max_abs_m": 0.0
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 2.0
+ },
+ "focus": {
+  "rule": "follow",
+  "fixed_m": null,
+  "rig": "clone_follow3_rig",
+  "aim": null,
+  "dist_m": {
+   "5615": 2.395
+  }
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    5343,
+    5344
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3,
+   "emission_grouped_to_hall": {
+    "sockets": 1,
+    "state": "dark_phone",
+    "hall": 0.0
+   }
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.2,
+  "class": 110.1,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "texture_bleed": {
+  "female_casualsuit01_diffuse.png.001": 1733220
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 2,
+  "copied": 165,
+  "s_per_frame": [
+   1.46,
+   0.31
+  ],
+  "mean_s": 0.89,
+  "total_s": 1.8
+ },
+ "camera_check": {
+  "5615": {
+   "max_abs_dev": 1.4359062827651314e-07,
+   "frozen": false,
+   "lens": 85.0,
+   "plan_lens": 85.0
+  },
+  "5698": {
+   "max_abs_dev": 1.4359062827651314e-07,
+   "frozen": false,
+   "lens": 85.0,
+   "plan_lens": 85.0
+  },
+  "5781": {
+   "max_abs_dev": 1.4359062827651314e-07,
+   "frozen": false,
+   "lens": 85.0,
+   "plan_lens": 85.0
+  }
+ },
+ "rig_vs_joints_cm": {
+  "max_cm": 0.006,
+  "compared": 18,
+  "over_0.5": {}
+ },
+ "dark_in_frame": {
+  "5615": [],
+  "5698": [],
+  "5781": []
+ },
+ "window_across": {
+  "5615": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "5698": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "5781": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   5615,
+   5346.0,
+   false
+  ],
+  [
+   5616,
+   5346.0,
+   false
+  ],
+  [
+   5617,
+   5346.0,
+   false
+  ],
+  [
+   5618,
+   5346.0,
+   false
+  ],
+  [
+   5619,
+   5346.0,
+   false
+  ],
+  [
+   5620,
+   5346.0,
+   false
+  ],
+  [
+   5621,
+   5346.0,
+   false
+  ],
+  [
+   5622,
+   5346.0,
+   false
+  ],
+  [
+   5623,
+   5346.0,
+   false
+  ],
+  [
+   5624,
+   5346.0,
+   false
+  ],
+  [
+   5625,
+   5346.0,
+   false
+  ],
+  [
+   5626,
+   5346.0,
+   false
+  ],
+  [
+   5627,
+   5346.0,
+   false
+  ],
+  [
+   5628,
+   5346.0,
+   false
+  ],
+  [
+   5629,
+   5346.0,
+   false
+  ],
+  [
+   5630,
+   5346.0,
+   false
+  ],
+  [
+   5631,
+   5346.0,
+   false
+  ],
+  [
+   5632,
+   5346.0,
+   false
+  ],
+  [
+   5633,
+   5346.0,
+   false
+  ],
+  [
+   5634,
+   5346.0,
+   false
+  ],
+  [
+   5635,
+   5346.0,
+   false
+  ],
+  [
+   5636,
+   5346.0,
+   false
+  ],
+  [
+   5637,
+   5346.0,
+   false
+  ],
+  [
+   5638,
+   5346.0,
+   false
+  ],
+  [
+   5639,
+   5346.0,
+   false
+  ],
+  [
+   5640,
+   5346.0,
+   false
+  ],
+  [
+   5641,
+   5346.0,
+   false
+  ],
+  [
+   5642,
+   5346.0,
+   false
+  ],
+  [
+   5643,
+   5346.0,
+   false
+  ],
+  [
+   5644,
+   5346.0,
+   false
+  ],
+  [
+   5645,
+   5346.0,
+   false
+  ],
+  [
+   5646,
+   5346.0,
+   false
+  ],
+  [
+   5647,
+   5346.0,
+   false
+  ],
+  [
+   5648,
+   5346.0,
+   false
+  ],
+  [
+   5649,
+   5346.0,
+   false
+  ],
+  [
+   5650,
+   5346.0,
+   false
+  ],
+  [
+   5651,
+   5346.0,
+   false
+  ],
+  [
+   5652,
+   5346.0,
+   false
+  ],
+  [
+   5653,
+   5346.0,
+   false
+  ],
+  [
+   5654,
+   5346.0,
+   false
+  ],
+  [
+   5655,
+   5346.0,
+   false
+  ],
+  [
+   5656,
+   5346.0,
+   false
+  ],
+  [
+   5657,
+   5346.0,
+   false
+  ],
+  [
+   5658,
+   5346.0,
+   false
+  ],
+  [
+   5659,
+   5346.0,
+   false
+  ],
+  [
+   5660,
+   5346.0,
+   false
+  ],
+  [
+   5661,
+   5346.0,
+   false
+  ],
+  [
+   5662,
+   5346.0,
+   false
+  ],
+  [
+   5663,
+   5346.0,
+   false
+  ],
+  [
+   5664,
+   5346.0,
+   false
+  ],
+  [
+   5665,
+   5346.0,
+   false
+  ],
+  [
+   5666,
+   5346.0,
+   false
+  ],
+  [
+   5667,
+   5346.0,
+   false
+  ],
+  [
+   5668,
+   5346.0,
+   false
+  ],
+  [
+   5669,
+   5346.0,
+   false
+  ],
+  [
+   5670,
+   5346.0,
+   false
+  ],
+  [
+   5671,
+   5346.0,
+   false
+  ],
+  [
+   5672,
+   5346.0,
+   false
+  ],
+  [
+   5673,
+   5346.0,
+   false
+  ],
+  [
+   5674,
+   5346.0,
+   false
+  ],
+  [
+   5675,
+   5346.0,
+   false
+  ],
+  [
+   5676,
+   5346.0,
+   false
+  ],
+  [
+   5677,
+   5346.0,
+   false
+  ],
+  [
+   5678,
+   5346.0,
+   false
+  ],
+  [
+   5679,
+   5346.0,
+   false
+  ],
+  [
+   5680,
+   5346.0,
+   false
+  ],
+  [
+   5681,
+   5346.0,
+   false
+  ],
+  [
+   5682,
+   5346.0,
+   false
+  ],
+  [
+   5683,
+   5346.0,
+   false
+  ],
+  [
+   5684,
+   5346.0,
+   false
+  ],
+  [
+   5685,
+   5346.0,
+   false
+  ],
+  [
+   5686,
+   5346.0,
+   false
+  ],
+  [
+   5687,
+   5346.0,
+   false
+  ],
+  [
+   5688,
+   5346.0,
+   false
+  ],
+  [
+   5689,
+   5346.0,
+   false
+  ],
+  [
+   5690,
+   5346.0,
+   false
+  ],
+  [
+   5691,
+   5346.0,
+   false
+  ],
+  [
+   5692,
+   5346.0,
+   false
+  ],
+  [
+   5693,
+   5346.0,
+   false
+  ],
+  [
+   5694,
+   5346.0,
+   false
+  ],
+  [
+   5695,
+   5346.0,
+   false
+  ],
+  [
+   5696,
+   5346.0,
+   false
+  ],
+  [
+   5697,
+   5346.0,
+   false
+  ],
+  [
+   5698,
+   5346.0,
+   false
+  ],
+  [
+   5699,
+   5346.0,
+   false
+  ],
+  [
+   5700,
+   5346.0,
+   false
+  ],
+  [
+   5701,
+   5346.0,
+   false
+  ],
+  [
+   5702,
+   5346.0,
+   false
+  ],
+  [
+   5703,
+   5346.0,
+   false
+  ],
+  [
+   5704,
+   5346.0,
+   false
+  ],
+  [
+   5705,
+   5346.0,
+   false
+  ],
+  [
+   5706,
+   5346.0,
+   false
+  ],
+  [
+   5707,
+   5346.0,
+   false
+  ],
+  [
+   5708,
+   5346.0,
+   false
+  ],
+  [
+   5709,
+   5346.0,
+   false
+  ],
+  [
+   5710,
+   5346.0,
+   false
+  ],
+  [
+   5711,
+   5346.0,
+   false
+  ],
+  [
+   5712,
+   5346.0,
+   false
+  ],
+  [
+   5713,
+   5346.0,
+   false
+  ],
+  [
+   5714,
+   5346.0,
+   false
+  ],
+  [
+   5715,
+   5346.0,
+   false
+  ],
+  [
+   5716,
+   5346.0,
+   false
+  ],
+  [
+   5717,
+   5346.0,
+   false
+  ],
+  [
+   5718,
+   5346.0,
+   false
+  ],
+  [
+   5719,
+   5346.0,
+   false
+  ],
+  [
+   5720,
+   5346.0,
+   false
+  ],
+  [
+   5721,
+   5346.0,
+   false
+  ],
+  [
+   5722,
+   5346.0,
+   false
+  ],
+  [
+   5723,
+   5346.0,
+   false
+  ],
+  [
+   5724,
+   5346.0,
+   false
+  ],
+  [
+   5725,
+   5346.0,
+   false
+  ],
+  [
+   5726,
+   5346.0,
+   false
+  ],
+  [
+   5727,
+   5346.0,
+   false
+  ],
+  [
+   5728,
+   5346.0,
+   false
+  ],
+  [
+   5729,
+   5346.0,
+   false
+  ],
+  [
+   5730,
+   5346.0,
+   false
+  ],
+  [
+   5731,
+   5346.0,
+   false
+  ],
+  [
+   5732,
+   5346.0,
+   false
+  ],
+  [
+   5733,
+   5346.0,
+   false
+  ],
+  [
+   5734,
+   5346.0,
+   false
+  ],
+  [
+   5735,
+   5346.0,
+   false
+  ],
+  [
+   5736,
+   5346.0,
+   false
+  ],
+  [
+   5737,
+   5346.0,
+   false
+  ],
+  [
+   5738,
+   5346.0,
+   false
+  ],
+  [
+   5739,
+   5346.0,
+   false
+  ],
+  [
+   5740,
+   5346.0,
+   false
+  ],
+  [
+   5741,
+   5346.0,
+   false
+  ],
+  [
+   5742,
+   5346.0,
+   false
+  ],
+  [
+   5743,
+   5346.0,
+   false
+  ],
+  [
+   5744,
+   5346.0,
+   false
+  ],
+  [
+   5745,
+   5346.0,
+   false
+  ],
+  [
+   5746,
+   5346.0,
+   false
+  ],
+  [
+   5747,
+   5346.0,
+   false
+  ],
+  [
+   5748,
+   5346.0,
+   false
+  ],
+  [
+   5749,
+   5346.0,
+   false
+  ],
+  [
+   5750,
+   5346.0,
+   false
+  ],
+  [
+   5751,
+   5346.0,
+   false
+  ],
+  [
+   5752,
+   5346.0,
+   false
+  ],
+  [
+   5753,
+   5346.0,
+   false
+  ],
+  [
+   5754,
+   5346.0,
+   false
+  ],
+  [
+   5755,
+   5346.0,
+   false
+  ],
+  [
+   5756,
+   5346.0,
+   false
+  ],
+  [
+   5757,
+   5346.0,
+   false
+  ],
+  [
+   5758,
+   5346.0,
+   false
+  ],
+  [
+   5759,
+   5346.0,
+   false
+  ],
+  [
+   5760,
+   5346.0,
+   false
+  ],
+  [
+   5761,
+   5346.0,
+   false
+  ],
+  [
+   5762,
+   5346.0,
+   false
+  ],
+  [
+   5763,
+   5346.0,
+   false
+  ],
+  [
+   5764,
+   5346.0,
+   false
+  ],
+  [
+   5765,
+   5346.0,
+   false
+  ],
+  [
+   5766,
+   5346.0,
+   false
+  ],
+  [
+   5767,
+   5346.0,
+   false
+  ],
+  [
+   5768,
+   5346.0,
+   false
+  ],
+  [
+   5769,
+   5346.0,
+   false
+  ],
+  [
+   5770,
+   5346.0,
+   false
+  ],
+  [
+   5771,
+   5346.0,
+   false
+  ],
+  [
+   5772,
+   5346.0,
+   false
+  ],
+  [
+   5773,
+   5346.0,
+   false
+  ],
+  [
+   5774,
+   5346.0,
+   false
+  ],
+  [
+   5775,
+   5346.0,
+   false
+  ],
+  [
+   5776,
+   5346.0,
+   false
+  ],
+  [
+   5777,
+   5346.0,
+   false
+  ],
+  [
+   5778,
+   5346.0,
+   false
+  ],
+  [
+   5779,
+   5346.0,
+   false
+  ],
+  [
+   5780,
+   5346.0,
+   false
+  ],
+  [
+   5781,
+   5346.0,
+   false
+  ]
+ ],
+ "wall_s": 116.9
+}

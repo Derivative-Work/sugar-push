@@ -40,6 +40,10 @@ import sys
 import time
 from pathlib import Path
 
+# (decisions 241, the new ending installed: what scratch/m3_dance/r42/s18/m5_animatic_end18c.py rendered the fourth candidate with,
+# from config instead of environment variables: config end_replay (the clone floors' recorded poses replayed, sha256 checked, never a
+# solve), end_skin (the merged skin by shot, blender/m5_skin18.py) and end_look (exposure and depth of field by shot); a camera file's
+# own lens per frame (camera.npz lens_frames))
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 AN = json.loads((ROOT / "config" / "m5_animatic.json").read_text())
@@ -341,6 +345,14 @@ def sliver(Sv, cam_M=None):
     Z = np.load(ROOT / "renders" / "m3" / "dance" / "freeze" / "joints.npz")
     a_, b_ = Z["kp_follow3"][0], Z["kp_lead1"][0]
     best = min(((i, j, float(np.linalg.norm(a_[i] - b_[j]))) for i in (4, 7) for j in (4, 7)), key=lambda x: x[2])
+    SL_ = (AN.get("end_replay") or {}).get("sliver")
+    if SL_:              # (decisions 241: the replayed floor's own hands at the freeze, placed as the rigs are; the wrist pair pinned)
+        Zr = np.load(_end_file(SL_["joints"], SL_["joints_sha256"]))
+        k_ = [int(x) for x in Zr["frames"]].index(int(Z["frames"][0]))
+        mv_ = json.loads((ROOT / SL_["placed_by"]).read_text())["main_moved_m"]
+        off_ = np.array([mv_[0], mv_[1], 0.0])
+        a_, b_ = Zr["kp_follow3"][k_] + off_, Zr["kp_lead1"][k_] + off_
+        best = (int(SL_["pair"][0]), int(SL_["pair"][1]), float(np.linalg.norm(a_[SL_["pair"][0]] - b_[SL_["pair"][1]])))
     hands = Vector(((a_[best[0]] + b_[best[1]]) / 2).tolist())
     if Sv.get("from_camera") and cam_M is not None:
         # from the camera's side (what the close sees is what's lit), a little above and to the street's side
@@ -1711,6 +1723,106 @@ def phone_points():
     return {"phone_at": [round(float(x), 3) for x in phone], "face_at": [round(float(x), 3) for x in face]}
 
 
+def _end_file(rel, want):
+    """(decisions 241) a file the end replay reads: there, and its sha256 the config's; anything else stops the render"""
+    import hashlib
+    p = ROOT / rel
+    if not p.exists():
+        raise SystemExit(f"end_replay: {rel} is missing")
+    h = hashlib.sha256(p.read_bytes()).hexdigest()
+    if h != want:
+        raise SystemExit(f"end_replay: {rel} is {h[:16]}, the config wants {want[:16]}")
+    return p
+
+
+def _end_replay(fl, name):
+    """(decisions 241; step 18's end replay) a clone floor's recorded poses written to its rigs instead of its solve: config
+    end_replay.floors[name] (rp_X3's record, renders/m3/dance/<floor>/rec15.pkl), checked as the class's replay is: the file's
+    sha256, frames, dancers, keyed bones, figures, then the rigs as built against the record's own matrices at its check frames (over
+    1e-4 stops). Never a solve."""
+    import pickle
+    E_ = (AN.get("end_replay") or {}).get("floors", {}).get(name)
+    if not E_:
+        raise SystemExit(f"end_replay: no floor {name} in the config; nothing is solved instead")
+    pth = _end_file(E_["rec"], E_["sha256"])
+    Z = pickle.load(open(pth, "rb"))
+    if [int(x) for x in Z["frames"]] != [int(x) for x in fl.frames]:
+        raise SystemExit(f"end_replay {name}: frames {Z['frames'][0]}-{Z['frames'][-1]} against {fl.frames[0]}-{fl.frames[-1]}")
+    if sorted(Z["dancers"]) != sorted(fl.dancers):
+        raise SystemExit(f"end_replay {name}: dancers {sorted(Z['dancers'])} against {sorted(fl.dancers)}")
+    for nm, d in fl.dancers.items():
+        e = Z["dancers"][nm]
+        if list(e["bones"]) != list(d.rec.bones) or list(e["loc"]) != list(d.rec.loc):
+            raise SystemExit(f"end_replay {name}: {nm}'s keyed bones differ")
+        if e["person"] != d.track.person:
+            raise SystemExit(f"end_replay {name}: {nm} is fig {d.track.person} here, {e['person']} in the replay")
+        q = np.asarray(e["q"], float)
+        l_ = np.asarray(e["l"], float)
+        d.rec.q = {b: [tuple(q[i, j]) for i in range(q.shape[0])] for j, b in enumerate(e["bones"])}
+        d.rec.l = {b: [tuple(l_[i, j]) for i in range(l_.shape[0])] for j, b in enumerate(e["loc"])}
+        for b, (mode, m) in e["static"].items():
+            pb = d.rig.pose.bones[b]
+            pb.rotation_mode = mode
+            pb.matrix_basis = Matrix(m)
+        d.rec.write(fl.frames)
+    fl.kp = {n: np.asarray(v, np.float32) for n, v in Z["kp"].items()}
+    sc = bpy.context.scene
+    f_was = sc.frame_current
+    worst = 0.0
+    for f, per in Z.get("check", {}).items():
+        sc.frame_set(int(f))
+        for nm, bm in per.items():
+            rig = fl.dancers[nm].rig
+            for b, m in bm.items():
+                M = rig.pose.bones[b].matrix
+                worst = max(worst, max(abs(M[r][c] - m[r][c]) for r in range(4) for c in range(4)))
+    sc.frame_set(f_was)
+    print(f"END_REPLAY {name} from {E_['rec']}: {len(fl.frames)} frames, {len(fl.dancers)} dancers; rig against the record at "
+          f"{sorted(int(f) for f in Z.get('check', {}))}: max {worst:.7f}", flush=True)
+    if worst > 1e-4:
+        raise SystemExit(f"end_replay {name}: the rig as built is {worst} off the record's")
+    return {"file": E_["rec"], "sha256_16": E_["sha256"][:16], "check_max_abs": round(worst, 7), "made": Z.get("made"),
+            "code": Z.get("code"), "pass": Z.get("pass18")}
+
+
+def _key18(keys, f):
+    """(decisions 241; step 18's) a value keyed by song frame, a smootherstep between keys, held outside"""
+    if f <= keys[0][0]:
+        return float(keys[0][1])
+    if f >= keys[-1][0]:
+        return float(keys[-1][1])
+    for (a, ma), (b, mb) in zip(keys, keys[1:]):
+        if a <= f <= b:
+            u = (f - a) / max(1, b - a)
+            u = u * u * u * (u * (6 * u - 15) + 10)
+            return float(ma + (mb - ma) * u)
+    return float(keys[-1][1])
+
+
+def _end_le(LF, EL, f):
+    """(decisions 241) the lens (LF: the camera file's lens_frames by song frame, where it has them) and the exposure offset (config
+    end_look) at song frame f, rounded as the candidate rendered them; None where there is none"""
+    ln = None if LF is None else round(float(LF[f]), 4)
+    ev = (EL or {}).get("exposure")
+    ev = None if ev is None else round(_key18(ev, f) if isinstance(ev, list) else float(ev), 4)
+    return (ln, ev)
+
+
+def _hand_body(coll, side):
+    """the dancer's mesh with the most vertices on that hand (weight over 0.5): the body, not a sleeve (the merged skin's)"""
+    best = None
+    for o in coll.all_objects:
+        if o.type != "MESH" or o.hide_render:
+            continue
+        gi = {vg.index for vg in o.vertex_groups if vg.name.startswith(f"mixamorig:{side}Hand")}
+        if not gi:
+            continue
+        n = sum(1 for v in o.data.vertices if any(g.group in gi and g.weight > 0.5 for g in v.groups))
+        if best is None or n > best[0]:
+            best = (n, o)
+    return best
+
+
 def setup_clones(sid, C, log, BR, STG):
     """The clone floor (round 30, blender/dance_clones.py; decisions 86, 87): its solve over the exported span exactly
     (223 to just past the freeze, contacts on, as dance_clones.solve), the main couple moved as placed, every dancer but the
@@ -1726,7 +1838,10 @@ def setup_clones(sid, C, log, BR, STG):
     b1 = CLc["freeze"]["b"] + 0.25
     t0 = time.time()
     fl = DCL.CloneFloor(cfg, b0, b1)
-    fl.solve(checks=False, contacts=True)
+    if AN.get("end_replay"):         # (decisions 241: the recorded poses, never a solve; a floor the config lacks stops the render)
+        log["end_replay"] = {"main": _end_replay(fl, AN["end_replay"]["rig_floor"][DCL.CL_PATH])}
+    else:
+        fl.solve(checks=False, contacts=True)
     SD_ = ROOT / CLc.get("solve_dir", "renders/m3/clones_solve")
     pl = json.loads((SD_ / "place.json").read_text())
     geo = json.loads((SD_ / "geometry.json").read_text())["geo"]
@@ -1771,7 +1886,10 @@ def setup_clones(sid, C, log, BR, STG):
         DCL.VARIANT = str(var)
         vf = DCL.CloneFloor(cfg, b0, CLc["montage"]["b"][1] + 0.25)
         DCL.VARIANT = None
-        vf.solve(checks=False, contacts=True)
+        if AN.get("end_replay"):
+            log["end_replay"]["variant"] = _end_replay(vf, f"{AN['end_replay']['rig_floor'][DCL.CL_PATH]}_k{var}")
+        else:
+            vf.solve(checks=False, contacts=True)
         # (the variant's own floor: the focus is on its Follow, not D's hidden main couple, which sits at D's lane 1)
         global VARIANT_FL
         VARIANT_FL = vf
@@ -2188,6 +2306,9 @@ def do_shot(a):
         C = dict(C, stand_in_camera=PHc)
     paper = C["status"] == "paper"
     rows, cam, (f0, f1) = time_map(sid, C)
+    _EL0 = (AN.get("end_look") or {}).get(sid) or {}
+    if _EL0.get("camera_sha256"):       # (decisions 241: the camera file this shot's end look was made with; any other stops the render)
+        _end_file(CAM_ROOT / C["path"], _EL0["camera_sha256"])
     global RING_F0
     RING_F0 = int(rows[0][0])
     W0 = AN["spans"][window_of(int(rows[0][1]))]
@@ -2636,16 +2757,27 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         mw = np.array(camo.matrix_world)
         ref = np.asarray(cam["npz"]["matrix_world"][[int(x) for x in cam["npz"]["frames"]].index(f)]) if cam["npz"] is not None else np.asarray(dict((r_[0], r_[2]) for r_ in rows)[f])
         cam_check[f] = {"max_abs_dev": float(np.abs(mw - ref).max()), "frozen": bool(frozen),
-                        "lens": cd.lens, "plan_lens": float(cam["npz"]["lens"]) if cam["npz"] is not None else cam["lens"]}
+                        "lens": cd.lens, "plan_lens": (float(cam["npz"]["lens_frames"][[int(x) for x in cam["npz"]["frames"]].index(f)]) if "lens_frames" in cam["npz"] else float(cam["npz"]["lens"])) if cam["npz"] is not None else cam["lens"]}
         dark_seen[f] = dark_in_frame(fl, dd, dark, class_hidden, camo, cam, size)
         win_seen[f] = dict(zip(("in_frame", "seen"), window_seen(camo, cam, size, BR)), state=window_state(BR))
 
+    # (decisions 241) the end's look by config: the merged skin (end_skin, blender/m5_skin18.py), exposure and depth of field
+    # (end_look); a camera file's own lens per frame (lens_frames)
+    EL = (AN.get("end_look") or {}).get(sid)
+    SK = None
+    _EXP0 = bpy.context.scene.view_settings.exposure
+    _Zc = cam.get("npz")
+    LF = dict(zip((int(x) for x in _Zc["frames"]), (float(x) for x in _Zc["lens_frames"]))) if _Zc is not None and "lens_frames" in _Zc else None
+    if (AN.get("end_skin") or {}).get("shots", {}).get(sid):
+        import m5_skin18 as SK
+        SK.setup(dict(sid=sid, cfg=AN["end_skin"]["shots"][sid], variant=a.variant, fl=fl, VFL=VARIANT_FL, log=log, STG=STG, camo=camo,
+                      cd=cd, rows=rows, todo=todo, sd=sd, ROOT=ROOT, fuse_body=_hand_body, key18=_key18))
     for (f, t, M, frozen) in todo:
         out = sd / "frames" / f"{f:04d}.png"
         if s11 and f < s11["black_until"]:
             continue                 # (black: made by the edit, scripts/m5/animatic.py)
         ph_on = (f >= ST_["phone_on_frame"]) if ST_.get("phone_on_frame") is not None else None
-        key = (round(t, 4), tuple(np.round(np.asarray(M).ravel(), 6)), ph_on)
+        key = (round(t, 4), tuple(np.round(np.asarray(M).ravel(), 6)), ph_on, SK.key(f) if SK is not None else None, _end_le(LF, EL, f))
         if prev is not None and prev[0] == key and not a.test:
             shutil.copyfile(prev[1], out)
             copied += 1
@@ -2699,6 +2831,29 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
             cd.dof.focus_distance = float((camo.matrix_world.translation - hd).length)
         elif aim is not None:
             cd.dof.focus_distance = float((camo.matrix_world.translation - aim).length)
+        if EL and EL.get("focus"):        # (decisions 241: focus on the named hands, along the view axis)
+            _fl18 = VARIANT_FL if EL.get("focus_floor") == "variant" else fl
+            _p18 = [_fl18.dancers[n_].rig.matrix_world @ _fl18.dancers[n_].rig.pose.bones[f"mixamorig:{s_}HandMiddle1"].head for n_, s_ in EL["focus"]]
+            _c18p = sum(_p18, Vector()) / len(_p18)
+            _fw18 = -(camo.matrix_world.to_3x3() @ Vector((0.0, 0.0, 1.0)))
+            cd.dof.focus_distance = float((_c18p - camo.matrix_world.translation).dot(_fw18.normalized()))
+            if EL.get("focus_from"):          # (a held focus eased to the hands)
+                _m18, _a18, _b18 = EL["focus_from"]
+                _w18 = _key18([[_a18, 0.0], [_b18, 1.0]], f)
+                cd.dof.focus_distance = float(_m18 + (cd.dof.focus_distance - _m18) * _w18)
+        if EL and EL.get("fstop"):
+            cd.dof.aperture_fstop = _key18(EL["fstop"], f)
+        if EL and (EL.get("focus") or EL.get("fstop")):
+            log.setdefault("end_dof", {})[str(f)] = [round(float(cd.dof.focus_distance), 3), round(float(cd.dof.aperture_fstop), 2)]
+        _le18 = _end_le(LF, EL, f)
+        if _le18[0] is not None:
+            cd.lens = _le18[0]
+        if _le18[1] is not None:
+            bpy.context.scene.view_settings.exposure = _EXP0 + _le18[1]
+        if _le18 != (None, None):
+            log.setdefault("end_lens_ev", {})[str(f)] = [round(float(cd.lens), 3), round(float(bpy.context.scene.view_settings.exposure), 3)]
+        if SK is not None and SK.frame(f, t) == "skip":
+            continue
         tr = time.time()
         sc.render.filepath = str(out)
         bpy.ops.render.render(write_still=True)
@@ -2711,6 +2866,8 @@ def _do_shot(a, sid, C, paper, rows, cam, f0, f1, t_lo, t_hi, win, W, sd, log, T
         if f in check_at or a.test:
             check_frame(f, frozen)
             log["focus"].setdefault("dist_m", {})[str(f)] = round(float(cd.dof.focus_distance), 3)
+    if SK is not None:
+        SK.done()
     log["render"] = {"rendered": rendered, "copied": copied, "s_per_frame": per_frame,
                      "mean_s": round(float(np.mean(per_frame)), 2) if per_frame else None,
                      "total_s": round(float(np.sum(per_frame)), 1)}

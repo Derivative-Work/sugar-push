@@ -541,7 +541,7 @@ def cue_layers(name):
             c = CUE["counts"][s]
             layers.append(L("Counts", s, dict({"tokens": c["tokens"]}, **({"pips": c["pips"]} if c.get("pips") else {}))))
     if "S12.3" in want:
-        layers.append(L("Rotate", "S12.3", {"variant": "final", "at": mark("S12.3")}))
+        layers.append(L("Rotate", "S12.3", {"variant": "final", "at": mark("S12.3"), "place": "lowerLeft"}))
     # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
 
     if "S8.3" in want:

@@ -24437,7 +24437,18 @@
     "exempt": "the clones: everyone but the Follow is a clone (decisions 69)",
     "side_along_slot": 1,
     "dist_spec": 2.45,
-    "lens_spec": 100
+    "lens_spec": 100,
+    "loc": [
+     0.129115,
+     -2.399936,
+     1.1
+    ],
+    "target": [
+     0.082047,
+     -4.933223,
+     1.012612
+    ],
+    "_d241": "re-aimed (pan +1.06, tilt -2.33 degrees; location and lens as before) so the replayed hands sit where the installed pair did"
    },
    "must_show": [],
    "main_couple": [
@@ -24564,7 +24575,41 @@
      "slot": "C1"
     }
    },
-   "crowd_cleared_for_crew": null
+   "crowd_cleared_for_crew": null,
+   "before_d241": {
+    "camera": {
+     "kind": "orbit",
+     "track": "hands",
+     "yside": 1,
+     "favour": "both",
+     "az": 0,
+     "dist": 2.356,
+     "height": 1.1,
+     "aim_z": "hands",
+     "aim_dz": 0.0,
+     "lens": 96.2,
+     "move": "static",
+     "framing": "insert",
+     "follow": "part",
+     "subject": "fused hands in the dark",
+     "side": "-Y side of lane 1 (in lane 0)",
+     "hide_also": [
+      "follow4",
+      "lead2"
+     ],
+     "hide": "auto",
+     "exempt": "the clones: everyone but the Follow is a clone (decisions 69)",
+     "side_along_slot": 1,
+     "dist_spec": 2.45,
+     "lens_spec": 100
+    }
+   },
+   "checks_for": "the camera before decisions 241 (2.56 degrees off); not re-run",
+   "installed_d241": {
+    "from": "scratch/m5_candidate/end18/cam18/cam18_S9.8_aim2.json (kepler; archived beside the file as aim_d241.json)",
+    "file": "renders/m5/cameras/S9.8/camera.npz (scratch/m3_dance/r42/s19/camnpz19.py)",
+    "why": "decisions 239 and 241: the replayed hands held where the installed pair was"
+   }
   },
   "S9.9": {
    "status": "computed",
@@ -27981,36 +28026,44 @@
    "undercurrent": "Through the window, the blue light across the street is still on",
    "subject": "the freeze: her hand fused to whoever is there; the blue window across the street still lit",
    "framing": "medium",
-   "lens_mm": 45.0,
-   "height_m": 1.6,
-   "distance_m": 3.27,
+   "lens_mm": 96.7,
+   "height_m": 1.15,
+   "distance_m": 2.57,
    "side": "lane 1's -X end, through the couple to the street window",
-   "move": "static",
+   "move": "pull-back",
    "why": "the frozen couple in the foreground and, through the +X street window, the apartment's blue light still on (the guardrail: lit to the end)",
    "camera": {
-    "kind": "fixed",
+    "kind": "path",
+    "from": "renders/m5/cameras/S12.3/path_d241.json",
+    "keys": 265,
     "loc": [
-     -4.0,
-     -3.6,
-     1.6
+     0.0849,
+     -2.3997,
+     1.15
     ],
     "target": [
-     6.0,
-     -4.72,
+     -0.3611,
+     -4.9292,
+     1.0795
+    ],
+    "loc_last": [
+     -1.9,
+     -3.6,
      1.5
     ],
-    "lens": 45.0,
-    "move": "static",
+    "target_last": [
+     -0.0408,
+     -4.3921,
+     1.5506
+    ],
+    "lens": 96.7,
+    "lens_last": 28.0,
+    "move": "pull-back",
     "framing": "medium",
     "follow": "figure",
-    "aim_search": false,
-    "req": {
-     "apartment_window": "in"
-    },
     "subject": "the freeze: her hand fused to whoever is there; the blue window across the street still lit",
-    "side": "lane 1's -X end, through the couple to the street window",
-    "hide": "auto",
-    "exempt": "the clones: everyone but the Follow is a clone (decisions 69)"
+    "hide": [],
+    "_doc": "step 18 part C's A6b pull-back (decisions 239): from the held hands at 96.7 mm, back along the slot to 28 mm by 7532; camera.npz holds every frame's matrix and lens (lens_frames); scripts/m5/camera_plan.py can't make this kind, so a re-run of the plan would put back the static camera"
    },
    "must_show": [
     "hall_window",
@@ -28021,22 +28074,16 @@
     "lead1"
    ],
    "path": "renders/m5/cameras/S12.3/camera.npz",
-   "hidden": [
-    "clone_follow_W04a",
-    "clone_follow_W04b",
-    "clone_follow_W05b",
-    "clone_lead_W04a",
-    "clone_lead_W05a"
-   ],
+   "hidden": [],
    "camera_first": [
-    -4.0,
-    -3.6,
-    1.6
+    0.085,
+    -2.4,
+    1.15
    ],
    "camera_last": [
-    -4.0,
+    -1.9,
     -3.6,
-    1.6
+    1.5
    ],
    "checks": {
     "1_follow": {
@@ -28148,7 +28195,61 @@
    ],
    "class_covered_by_crowd": [],
    "crowd_seen_40px": {},
-   "crowd_cleared_for_crew": null
+   "crowd_cleared_for_crew": null,
+   "before_d241": {
+    "lens_mm": 45.0,
+    "height_m": 1.6,
+    "distance_m": 3.27,
+    "move": "static",
+    "camera": {
+     "kind": "fixed",
+     "loc": [
+      -4.0,
+      -3.6,
+      1.6
+     ],
+     "target": [
+      6.0,
+      -4.72,
+      1.5
+     ],
+     "lens": 45.0,
+     "move": "static",
+     "framing": "medium",
+     "follow": "figure",
+     "aim_search": false,
+     "req": {
+      "apartment_window": "in"
+     },
+     "subject": "the freeze: her hand fused to whoever is there; the blue window across the street still lit",
+     "side": "lane 1's -X end, through the couple to the street window",
+     "hide": "auto",
+     "exempt": "the clones: everyone but the Follow is a clone (decisions 69)"
+    },
+    "camera_first": [
+     -4.0,
+     -3.6,
+     1.6
+    ],
+    "camera_last": [
+     -4.0,
+     -3.6,
+     1.6
+    ],
+    "hidden": [
+     "clone_follow_W04a",
+     "clone_follow_W04b",
+     "clone_follow_W05b",
+     "clone_lead_W04a",
+     "clone_lead_W05a"
+    ]
+   },
+   "checks_for": "the static camera before decisions 241 (before_d241); not re-run for the path",
+   "installed_d241": {
+    "from": "scratch/m3_dance/r42/s18/cfg/cam18_S12.3_A6b.json (archived beside the file as path_d241.json)",
+    "file": "renders/m5/cameras/S12.3/camera.npz (scratch/m3_dance/r42/s19/camnpz19.py)",
+    "why": "decisions 239 and 241, human interventions 107 and 108: the new ending's camera"
+   }
   },
   "S12.4": {
    "framing": "insert",
