@@ -1568,3 +1568,10 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "yes, queue it up"
 - **Read as:** yes to those two downloads and to testing the three routes (3DREAL-light on LTX-2.3; Wan 2.2's low-noise model started from the render; one still carried through by the render's motion) on S12.2a, on this machine, but only after the human's job has run and the machine has then been idle for 15 minutes. Nothing else is downloaded without asking.
 - **Done by the agent:** (open)
+
+## 115. 2026-12-25 — The carried still's joined hands are what the human was after: the fallback for the look, the other takes still to come
+
+- **Shown before:** the first test of the third route (one generated still, `S12.2a_mid80_s135.png`, carried from frame 7300 to 7320 by the render's own surface points; `scratch/m5_review/r46_vid/carry.py`), described with its two limits.
+- **What** (verbatim): "Oh that's *horrifying*. I still want to see the other takes, but that's exactly what I was going for and will be a great fallback."
+- **Read as:** the look of these hands is right: one skin, natural enough to be believed, and unsettling. If neither 3DREAL-light nor Wan 2.2 does as well, this route is the one. The two video models' takes are still wanted. The guardrail stays: uncanny, never a wound.
+- **Done by the agent:** (open)
