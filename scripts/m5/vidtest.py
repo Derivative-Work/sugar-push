@@ -8,7 +8,10 @@ Arms (config/seeds.json m5_vidtest):
 - wan_56, wan_68, wan_80: Wan 2.2 T2V 14B's low-noise expert alone, no LoRA, started from the encoded render at that sigma (shift 5,
   KSampler denoise 0.203, 0.298, 0.444; 10 steps, CFG 3.5);
 - wan_80h: wan_80 with the joined hands and both cuffs let in only from sigma 0.56 on (a grey latent noise mask and Differential Diffusion).
-Usage: .venv/bin/python -I scripts/m5/vidtest.py prep | run [arm,...] [--seed n] [--dry-run] | sheet
+Round 2 (human interventions 115: the carried still is the fallback):
+- wan_80c: wan_80h started from the carried version (scratch/m5_review/r46_vid/carry.py: one still's skin on the render's surface) instead of the render;
+- wan_80p, wan_80cp: wan_80h and wan_80c with four frames ahead of the shot (its first ones mirrored) that are thrown away: Wan's first frames come out bright.
+Usage: .venv/bin/python -I scripts/m5/vidtest.py prep | prep2 <carried frames> | run [arm,...] [--seed n] [--dry-run] | sheet
 Prompts verbatim in log/prompts/m5_vidtest.md; takes in assets/gen/m5/vidtest/; sheets and clips in renders/m5/vidtest/."""
 import json
 import subprocess
@@ -35,6 +38,7 @@ SEEDS = LK.SEEDS["m5_vidtest"]
 SIG = [1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0]
 ARMS = {"ltx_n": {"start": 0}, "ltx_909": {"start": 5}, "ltx_725": {"start": 6}, "ltx_nk": {"start": 0, "key": True},
         "wan_56": {"sigma": .56}, "wan_68": {"sigma": .68}, "wan_80": {"sigma": .80}, "wan_80h": {"sigma": .80, "hold": .56}}
+ARMS2 = {"wan_80c": {"sigma": .80, "hold": .56, "src": "carried"}, "wan_80p": {"sigma": .80, "hold": .56, "pad": 4}, "wan_80cp": {"sigma": .80, "hold": .56, "src": "carried", "pad": 4}}
 SHIFT, STEPS, CFG_W = 5.0, 10, 3.5
 SCENE = ("A close shot at chest height of a dancing couple's joined hands in a real, faded old ballroom at night, dark, 100 mm lens, shallow focus, "
          "their heads out of frame above. On the left a Black man with dark brown skin, in a black shirt with thin dark green stripes, his arm reaching "
@@ -84,6 +88,17 @@ def prep():
     print("PREP", IN.relative_to(ROOT), IN.stat().st_size, "mask box", xs.min(), ys.min(), xs.max(), ys.max(), "hands' grey", round(lo, 3))
 
 
+def prep2(d):
+    """the inputs of round 2: the carried frames (folder d), and both sources with four mirrored frames ahead"""
+    for name, src in (("carried", Path(d)), ("carried_pad", Path(d)), ("render_pad", SRC)):
+        fs = ([F0 + 4 - i for i in range(4)] if name.endswith("pad") else []) + list(range(F0, F0 + N))
+        lst = OUT / f"in/{name}.txt"
+        lst.write_text("".join(f"file '{(src if src.is_absolute() else ROOT / src) / f'{f:04d}.png'}'\nduration 0.0333333333\n" for f in fs))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-vsync", "0", "-r", "30", "-c:v", "libx264", "-crf", "4", "-preset", "slow", "-pix_fmt", "yuv444p",
+                        str(OUT / f"in/{name}.mp4")], check=True)
+        print("PREP2", name, len(fs), "wanted,", len(frames(OUT / f"in/{name}.mp4", 999)), "in the file")
+
+
 def ltx(arm, seed, vid, still):
     A, M = ARMS[arm], LK.CFG["models"]["ltx"]
     g = G()
@@ -110,7 +125,7 @@ def ltx(arm, seed, vid, still):
 
 
 def wan(arm, seed, vid, mask):
-    A = ARMS[arm]
+    A = {**ARMS, **ARMS2}[arm]
     g = G()
     m = o(g.add("ModelSamplingSD3", model=o(g.add("UNETLoader", unet_name="wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors", weight_dtype="default")), shift=SHIFT))
     te = o(g.add("CLIPLoader", clip_name="umt5_xxl_fp16.safetensors", type="wan", device="default"))
@@ -123,6 +138,8 @@ def wan(arm, seed, vid, mask):
     k = g.add("KSampler", model=m, seed=seed, steps=STEPS, cfg=CFG_W, sampler_name="euler", scheduler="simple", positive=o(g.add("CLIPTextEncode", text=PROMPT["wan"], clip=te)),
               negative=o(g.add("CLIPTextEncode", text=NEG, clip=te)), latent_image=lat, denoise=round(t_of(A["sigma"]), 3))
     dec = g.add("VAEDecodeTiled", samples=o(k), vae=vae, tile_size=768, overlap=64, temporal_size=4096, temporal_overlap=64)
+    if A.get("pad"):
+        dec = g.add("ImageFromBatch", image=o(dec), batch_index=A["pad"], length=N)
     g.add("SaveVideo", video=o(g.add("CreateVideo", images=o(dec), fps=30.0)), filename_prefix=f"m5/vidtest_{arm}", format="auto", codec="auto")
     return g.g
 
@@ -142,8 +159,13 @@ def run(arms, seed, dry):
         if fam and f != fam and not dry:
             LK.free()
         fam = f
-        LK.take("m5vt", ltx(arm, seed, vid, still) if f == "ltx" else wan(arm, seed, vid, mask), path(arm, seed),
-                {"seed": seed, "prompt": PROMPT[f], "negative": NEG, "shot": "S12.2a", "frames": [F0, F0 + N - 1], "arm": arm, **ARMS[arm]}, dry)
+        A = {**ARMS, **ARMS2}[arm]
+        v = vid
+        if A.get("src") or A.get("pad"):
+            nm = f"{A.get('src', 'render')}{'_pad' if A.get('pad') else ''}.mp4"
+            v = LK.up(OUT / "in" / nm, f"m5vt_{nm}", dry)
+        LK.take("m5vt", ltx(arm, seed, vid, still) if f == "ltx" else wan(arm, seed, v, mask), path(arm, seed),
+                {"seed": seed, "prompt": PROMPT[f], "negative": NEG, "shot": "S12.2a", "frames": [F0, F0 + N - 1], "arm": arm, **A}, dry)
 
 
 def frames(p, n=N):
@@ -179,4 +201,4 @@ if __name__ == "__main__":
     av = [a for a in sys.argv[1:] if not a.startswith("--")]
     sd = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else SEEDS[0]
     av = [a for a in av if a != str(sd)]
-    {"prep": prep, "run": lambda: run(av[1].split(",") if len(av) > 1 else list(ARMS), sd, "--dry-run" in sys.argv), "sheet": sheet}[av[0]]()
+    {"prep": prep, "prep2": lambda: prep2(av[1]), "run": lambda: run(av[1].split(",") if len(av) > 1 else list(ARMS), sd, "--dry-run" in sys.argv), "sheet": sheet}[av[0]]()

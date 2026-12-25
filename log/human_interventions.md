@@ -1575,3 +1575,10 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Oh that's *horrifying*. I still want to see the other takes, but that's exactly what I was going for and will be a great fallback."
 - **Read as:** the look of these hands is right: one skin, natural enough to be believed, and unsettling. If neither 3DREAL-light nor Wan 2.2 does as well, this route is the one. The two video models' takes are still wanted. The guardrail stays: uncanny, never a wound.
 - **Done by the agent:** (open)
+
+## 116. 2026-12-25 — Mock up a slow push in on the joined hands at 4:02 to 4:07
+
+- **Shown before:** how large the hands are in the real framing (about 22 % of the picture's width at 4:02, 5 % at the end), and the question: "Do you want me to mock up that push-in as a rough clip, or keep the framing as it is?" The human had asked (verbatim): "How close is it planned to actually be shown in the video".
+- **What** (verbatim): "Yes mock up the push in"
+- **Read as:** a rough clip first, beside the planned framing and with the song, made from the frames there are. No new camera, no render and no change to the plan until the human has seen it.
+- **Done by the agent:** (open)
