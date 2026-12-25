@@ -1,0 +1,52 @@
+{
+  "name": "k_r43_f2",
+  "run": {
+    "window": [
+      "2026-12-25T04:37:12-05:00",
+      "2026-12-25T04:40:37-05:00"
+    ],
+    "seconds": 204.8,
+    "gpu": {
+      "energy_wh": 3.346,
+      "samples": 205,
+      "peak_power_w": 132.99,
+      "mean_power_w": 58.8,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 59,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T04:37:15-05:00",
+        "2026-12-25T04:40:35-05:00"
+      ],
+      "seconds": 200.0,
+      "gpu": {
+        "energy_wh": 3.251,
+        "samples": 199,
+        "peak_power_w": 132.99,
+        "mean_power_w": 58.9,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 56,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r43_f2.sh"
+    }
+  ]
+}

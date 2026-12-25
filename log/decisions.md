@@ -5151,3 +5151,29 @@ Production log 225.
 - **How near:** S9.8 at local denoise 0.8, with everything outside the hold kept as rendered (black). S12.2a at 0.65; at 0.8 her fingers come back as a separate hand. S11.1-S11.3 and S12.3 start from 0.65 and are tested when the look is made.
 - **Smooth skin is accepted there for now.** It suits "generated-video artifacts" (the brief), and the merge matters more than pores. The human may want it more photographic: then a finer pass on the skin alone.
 - **Still open:** whether LTX-2.3 carries the merge between keys (video), and the clones' clothes behind them, which the generator changes.
+
+## 243. Fine hands for the close shots, S12.2a first, after the generated still (2026-12-25)
+
+Human interventions 110. The reference is `assets/gen/m5/mergetest/S12.2a_mid65_s134.png` (the still sent to the human).
+- **What was wrong in the render:** the bodies are MakeHuman's bare control mesh (faces of 6 to 8 mm on a finger, never subdivided), painted matte with a 2048 px whole-body texture and no light under the skin; and the join's colour changed by distance alone, which left her fingers looking like glass over his.
+- **What replaces the merged skin of decisions 239 in this shot** (`scratch/m5_review/r43_hands/hands43.py`, a candidate, not installed):
+  - each hand and wrist subdivided three times, the control mesh moved so the smooth surface keeps the fingers' thickness; the body's own hand faces left out under it;
+  - the two hands joined as one closed surface from two distance fields (blend 12 mm), the small pits round the join filled (3 mm), never a web to a thumb;
+  - creases placed from the skeleton (finger joints, knuckles, three palm lines), shallow and only a little darker. Drawn stronger or wavier they read as ink or as cracks;
+  - her colour runs out along her own fingers into his, between her knuckle and the middle joint, as in the reference;
+  - skin with light under it, less grey: his palm's red to green ratio 1.57 before, 2.06 now, 1.95 in the reference; a faint fill so that skin facing no light isn't black;
+  - the sleeves subdivided at render; their other two hands made the same way.
+- **What stays:** the pose, the camera, the lights, everything else in the frame (0.1 to 0.2 levels elsewhere).
+- **Not matched to the reference on purpose:** it is up to twice as bright on the hands, which is the generator lighting the scene again. That belongs to the look.
+- **If the human takes it:** S12.3 starts on this shot's last frame and must follow, then S9.8 and S11.1-S11.3. S12.2a alone would jump at the cut.
+
+## 244. The hall's surfaces and coats, and the class in the intro (2026-12-25)
+
+Human interventions 112. Measured first, on the installed frames and the hall as built for each year (`scratch/m5_review/r44_geo/`).
+- **The sinking dancers:** the class only, 5 of its 7 follows, frames 172 to 321, hips from 0.80 m down to 0.10-0.30 m. By its curves (not traced in the solver), the class's intro solve (rig round 32) heads for a reach it can't make at about 250, the first count, and its hip plan spreads the drop over the seconds before. The crowd's 114 and every other window are clean (no hip under 0.77 of its height). Decisions 141 looked at S1.2 and called the class "small" in it: that was wrong, the drop was there to see.
+  - **Fix:** the class holds its waiting pose from frame 170 (nobody has moved by then). It is what round 32 meant: "the class stands at its start pose".
+- **The flicker beside the stage:** the stage's side walls ended on the face of the plum stage wall (y 16.0, 6.2 m2), so the two showed through each other in 15 shots, S2.1-S2.3, S3.2 and S6.2 with a moving camera. The stage's lid also stood 0.3 m out into the hall, a dark band over the arch.
+  - **Also in the same place, and seen:** the raised floor's edge and the carpet's side (34 shots), the upper blinds and their frames, the upper glass and the wall, the stage steps' edges, the arch's gilt and the wall's edge.
+  - **Fix:** each moved 4 mm or more off the other; the stage's walls and lid start inside the stage wall.
+- **The coats:** the two others on the stand went through hers and into the wall. They now hang from hooks turned 20 degrees to the wall, narrow and in folds as a coat hangs from its loop, 2.3 cm or more from hers and 4.8 cm from the wall. Hers keeps its front, pocket and envelope; only its back is shallower.
+- **A candidate** (`scratch/m5_review/r44_geo/cand/ballroom.py`, `run44.py`) until the human has seen the shots. Then `blender/ballroom.py` and the pinned copies change together, and every shot that sees these surfaces is on the list for the real re-render.

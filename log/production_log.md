@@ -48853,3 +48853,39 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - `m5_mergetest_r2`: "Power, whole run: 34 s; GPU 0.507 Wh, mean 52.9 W, peak 77.94 W, peak 780.0 MiB; UPS 1.684 Wh, mean 190.3 W, peak 243.0 W, ONLINE, 3 failed"
 - `m5_mergetest_r2b`: "Power, whole run: 192 s; GPU 20.661 Wh, mean 385.4 W, peak 577.95 W, peak 32052.0 MiB; UPS 29.243 Wh, mean 544.7 W, peak 765.0 W, ONLINE, 1 failed"
 - `kepler`, GPU only: `k_r42s8_merge_in` 84 s, 0.657 Wh, peak 157.77 W; `k_r42s8_merge_in2` 109 s, 0.963 Wh, peak 151.21 W.
+
+## 226. 2026-12-25 — M5: finer hands for S12.2a (4:02), made after the generated still; the whole shot rendered as a candidate and sent to the human; nothing installed (by the agent; decisions 243; Blender 5.2)
+
+2026-12-25 04:08 to 06:18, on `kepler`, after production log 225 (commit d6bafa3) and human interventions 110. The reference is `assets/gen/m5/mergetest/S12.2a_mid65_s134.png`, looked at and measured, never pasted or projected.
+
+**Commands** (all through `scripts/power_run.sh` on `kepler`; the code is in `scratch/m5_review/r43_hands/`, git-ignored until the human takes it):
+- The shot's frame 7300 as installed, and its scene saved for the trials: `blender -b --factory-startup -t 6 --python base.py -- --what shot --shot S12.2a --frames 7300-7300 --samples 24 --out renders/m5/hands43/base` (`k_r43_base`)
+- Fourteen trials on that frame: `blender -b scene/S12.2a_7300.blend -t 6 --python dev.py -- v<n>.json renders/m5/hands43/v<n>` (`k_r43_v1` to `v13`, `v1b`)
+- The same hands inside the installed renderer: `blender -b --factory-startup --python run43.py -- cfg_S12.2a.json --what shot --shot S12.2a --frames <a-b> --out <dir>` (`k_r43_f1`, `f2` single frames; `k_r43_shot` the shot in three parts at once)
+- `clip.py renders/m5/hands43/clips/hands_before_after.mp4`
+
+**What was made:** decisions 243. `hands43.py` sha256 593c86389160b514, `cfg_S12.2a.json` 31aaf99ccac1ceb8.
+
+| Check | Installed | New |
+|---|---|---|
+| His palm, red to green (reference 1.95) | 1.57 | 2.06 |
+| Frame-to-frame change on the hands, median / worst | 6.77 / 25.2 | 6.99 / 28.2 (both at 7287-7288, where the hands move most) |
+| The rest of the frame | | 0.07 to 0.23 levels different |
+| Frames | 82 | 82, all sizes right, at 960 x 540 and 1280 x 704 |
+
+- The base frame repeats production log 225's input exactly (difference 0.0), so the hands are the only change.
+- The hands' surface keeps between 482,608 and 484,422 points through the shot, one closed edge at each wrist: nothing opens or pops.
+- Looked at: twelve frames across the shot, enlarged and brightened. No nails lost, no web to a thumb, nothing that reads as a wound.
+
+**Known:**
+- The new hands are sharp, while the sleeves carry 1 to 2 px of motion blur. The installed merged hands have the same difference.
+- They stay darker than the reference, by up to two times: that brightness is the generator lighting the scene again.
+- S12.3 (4:04) starts on this shot's last frame with the old hands. If these are taken it must follow, then S9.8 and S11.1-S11.3.
+
+**Slips:** the filled join first webbed her thumb to his finger, then left a nub on his index tip; palm lines drawn too wavy read as cracks; too much light under the skin gave speckles. Each was seen on enlarged stills and changed before the shot was rendered.
+
+**Output:** `renders/m5/hands43/` (trials, `S12.2a/`, `clips/`). **Sent to the human:** `clips/hands_before_after.mp4`, with S12.3 named as still to follow. No answer yet.
+
+**Power:** `kepler`, GPU only (no UPS there):
+- `k_r43_shot`: "Power, whole run: 4889 s; GPU 121.865 Wh, mean 89.7 W, peak 147.54 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings"
+- the 17 trials together 2,082 s, each under 5 Wh (`k_r43_base`, `v1` to `v13`, `v1b`, `f1`, `f2`).

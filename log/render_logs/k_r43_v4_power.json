@@ -1,0 +1,52 @@
+{
+  "name": "k_r43_v4",
+  "run": {
+    "window": [
+      "2026-12-25T04:22:20-05:00",
+      "2026-12-25T04:23:45-05:00"
+    ],
+    "seconds": 84.2,
+    "gpu": {
+      "energy_wh": 1.117,
+      "samples": 85,
+      "peak_power_w": 135.04,
+      "mean_power_w": 47.6,
+      "peak_mem_mib": 3562.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 21,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T04:22:23-05:00",
+        "2026-12-25T04:23:42-05:00"
+      ],
+      "seconds": 79.0,
+      "gpu": {
+        "energy_wh": 1.025,
+        "samples": 78,
+        "peak_power_w": 135.04,
+        "mean_power_w": 48.1,
+        "peak_mem_mib": 3562.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 21,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r43_v4.sh"
+    }
+  ]
+}

@@ -1525,3 +1525,29 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Wait until Ignore All is idle, then do the test"
 - **Read as:** yes to the test on this machine, but only once Ignore All is idle; stop if it starts again.
 - **Done by the agent:** production log 225, decisions 242.
+
+## 110. 2026-12-25 — Improve the hands in the render, S12.2a first, after the generated still
+
+- **Shown before:** the generator test (production log 225): `merge_kept_or_lost.png` and one full generated frame, `S12.2a_mid65_s134.png` (4:02), with the question whether the cut is approved as the version to build the final look on.
+- **What** (verbatim): "See about improving the hands in the render, first for this shot only. Use the generated shot as your reference"
+- **Read as:**
+  - "This shot" is S12.2a (4:02), the one full frame sent. "The generated shot" is that frame; the generator's freer stills of the same shot (`plain`) are looked at for creases only.
+  - Better hands in Blender's own picture: outlines, skin, creases, the join. The pose, the camera and the light stay.
+  - The cut isn't approved by this: the question is still open.
+  - Nothing is installed before the human has seen it.
+- **Done by the agent:** decisions 243, production log 226.
+
+## 111. 2026-12-25 — Then the look test again, for this shot, once Ignore All is idle
+
+- **Shown before:** nothing new; the human wrote while human interventions 110 was being worked on.
+- **What** (verbatim): "once you're done, again wait for Ignore All, then do the look test again for this shot"
+- **Read as:** when the new hands are rendered, wait until Ignore All is idle (the same wait as human interventions 109), then the same stills test on S12.2a with the new hands as input: the same prompt, seeds and holds, so the hands are the only difference. Stop if Ignore All starts again.
+- **Done by the agent:** production log 227.
+
+## 112. 2026-12-25 — Dancers sinking into the floor in the first dance floor shot; coats clipping into each other; flicker on the walls beside the stage
+
+- **Shown before:** the current whole video (production log 224). The human wrote while human interventions 110 was being worked on.
+- **What** (verbatim): "while/before the updated hands look test runs:
+  * look into the very first shot of the dance floor, where it seems lots of dancers are sinking into the floor
+  * look into the non-dancing geometry for collisions that could affect the generation layer: particularly, coats clipping into each other, and flicker (z-fighting?) on the walls next to the stage"
+- **Read as:** find the cause of each by measuring, say how far each goes over the whole video, and fix what can be fixed. Fixed shots are shown before anything is installed.
