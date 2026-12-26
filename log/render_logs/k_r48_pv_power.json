@@ -1,0 +1,52 @@
+{
+  "name": "k_r48_pv",
+  "run": {
+    "window": [
+      "2026-12-25T14:35:41-05:00",
+      "2026-12-25T14:57:34-05:00"
+    ],
+    "seconds": 1313.0,
+    "gpu": {
+      "energy_wh": 34.922,
+      "samples": 1311,
+      "peak_power_w": 168.82,
+      "mean_power_w": 95.7,
+      "peak_mem_mib": 2998.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 405,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T14:35:44-05:00",
+        "2026-12-25T14:57:32-05:00"
+      ],
+      "seconds": 1308.0,
+      "gpu": {
+        "energy_wh": 34.837,
+        "samples": 1305,
+        "peak_power_w": 168.82,
+        "mean_power_w": 95.9,
+        "peak_mem_mib": 2998.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 404,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r48_pv.sh"
+    }
+  ]
+}

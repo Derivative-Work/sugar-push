@@ -1560,7 +1560,7 @@ Append-only. Every human action: when, what, and why.
 - **Read as:**
   - Yes to the 17 shots with the fixed hall and coats, and to the new hands in S12.3, S9.8 and S11.1-S11.3, on `kepler`; then a full candidate video. Nothing is installed before the human has seen it.
   - "Investigate" is research first: which open video models run on this machine's 24 or 32 GB cards, how they can be tied to the render (depth, edges, video-to-video, masks), what their licences allow, and which are worth a test on S12.2a. No big downloads and no use of this machine's GPU without a word first.
-- **Done by the agent:** (open)
+- **Done by the agent:** all 22 shots rendered on `kepler` and cut into a full video, which was sent (production log 230; the ending in it is the one of human interventions 119). The research is `docs/research/video_models_hands.md`; the tests are human interventions 114 and production log 229.
 
 ## 114. 2026-12-25 — Test the video models on the 4:02 shot once the human's own job here is done
 
@@ -1607,4 +1607,4 @@ Append-only. Every human action: when, what, and why.
 - **Read as:**
   - The new ending, with another partner on every beat of the wide, is taken; the full render starts on `kepler`.
   - In the generated layer one partner turns into the next instead of a hard change. Not now: when that layer is made. The question asks how; what the render must give it is worth doing now, while it renders.
-- **Done by the agent:** (open)
+- **Done by the agent:** answered yes, it needs a guide, and how (decisions 249). The ending rendered in full on `kepler`, every partner 6 frames past both ends of his beat where the shot has them, and sent by itself and in the full video (production log 230). The two morph tests come before the generated layer.

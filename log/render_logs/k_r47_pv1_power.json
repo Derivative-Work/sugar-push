@@ -1,0 +1,52 @@
+{
+  "name": "k_r47_pv1",
+  "run": {
+    "window": [
+      "2026-12-25T12:51:45-05:00",
+      "2026-12-25T13:18:59-05:00"
+    ],
+    "seconds": 1634.4,
+    "gpu": {
+      "energy_wh": 37.319,
+      "samples": 1575,
+      "peak_power_w": 158.38,
+      "mean_power_w": 82.5,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 500,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T12:51:48-05:00",
+        "2026-12-25T13:18:57-05:00"
+      ],
+      "seconds": 1629.0,
+      "gpu": {
+        "energy_wh": 37.183,
+        "samples": 1569,
+        "peak_power_w": 158.38,
+        "mean_power_w": 82.5,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 499,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r47_pv1.sh"
+    }
+  ]
+}

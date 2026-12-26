@@ -86,7 +86,11 @@ def _cr_window():
         return None
     cr_ = ROOT / AN["cameras_snapshot"]["dir"] if AN.get("cameras_snapshot") else ROOT
     C_ = json.loads((cr_ / "config" / "m5_cameras.json").read_text())["shots"][sid]
-    f0_, f1_ = C_["frames"]
+    if "frames" in C_:
+        f0_, f1_ = C_["frames"]
+    else:                   # (a placeholder shot, S11.5: the camera plan has no frames for it, the shot list has)
+        t_ = json.loads((ROOT / "timing/shot_times.json").read_text())["shots"][sid]
+        f0_, f1_ = t_["start_frame"], t_["end_frame"] - 1
     ws = {k for k, v in AN["spans"].items() if not k.startswith("_") and v["frames"][0] <= f1_ and f0_ <= v["frames"][1]}
     if ws & wins and not ws <= wins:
         raise SystemExit(f"class_replay: {sid} ({f0_}-{f1_}) crosses into windows {sorted(ws - wins)} outside the replay's")

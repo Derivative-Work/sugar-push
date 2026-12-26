@@ -48994,3 +48994,50 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - `m5_vidtest`: "Power, whole run: 2381 s; GPU 372.446 Wh, mean 563.0 W, peak 582.43 W, peak 31878.0 MiB; UPS 486.028 Wh, mean 741.6 W, peak 810.0 W, ONLINE, 9 failed"
 - `m5_vidtest_s2` (stopped for Ignore All): "Power, whole run: 585 s; GPU 88.697 Wh, mean 544.8 W, peak 582.09 W, peak 27524.0 MiB; UPS 118.286 Wh, mean 739.2 W, peak 873.0 W, ONLINE, 2 failed"
 - `kepler`, GPU only: `k_r46_rp1` (the surface points): "Power, whole run: 267 s; GPU 5.473 Wh, mean 73.9 W, peak 110.96 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 69 failed"
+
+## 230. 2026-12-26 — M5: the fifth candidate, a full video with the fixed hall and coats, the new hands and the new ending (by the agent; decisions 243 to 245, 248 and 249; human interventions 113, 118 and 119; Blender 5.2, ffmpeg)
+
+2026-12-25 09:00 to 2026-12-26 01:15, all on `kepler`, one or two renders at a time. Nothing is installed: the human sees the full video first.
+
+**Changed: 30 shots, 2,703 of the video's 7,968 frames.** Every other shot is the installed file.
+
+| Shots | What is new |
+|---|---|
+| S1.2, S1.3, S5.2 to S5.5, S6.2 | from production log 228: the class off the floor's edge, the stage wall, the coat |
+| S2.1, S2.2, S2.3, S3.2, S3.2b, S4.7a, S4.7c, S6.2b, S6.8, S7.1, S8.1, S8.2, S11.7 | the stage wall (decisions 244) |
+| S5.6, S5.7, S11.5, S11.6 | the coat on its stand (decisions 245) |
+| S9.8, S11.1 to S11.3 | the fine hands (decisions 243). Partner 5's piece of S11.1 keeps the installed skin (decisions 249) |
+| S12.2a, S12.3 | the ending in the lyrics' order, another partner on every beat of the wide, the push in on the joined hands (decisions 248 and 249), rendered at 1280x720 with the skin's surface points for the push |
+
+**Checked, every shot** (`check45.py`, `steps.py`, then by eye, old beside new, the hands enlarged and brightened):
+- No missing frame and none flagged against the installed ones, in the hall, coat and hand shots.
+- S11.6 was rendered from two cameras. The one the installed shot uses is kept; the camera plan's own is out of focus and cuts the stand's top.
+- The ending: the wide's steps are even (1.2 to 2.4 levels a frame) and the push slows without a jump (0.89 to 0.07). The only large steps are the cuts at 7261, 7418 and 7608. The hands are joined in all seven looks, and nothing on them reads as a mark.
+- The whole video against the installed one (`vid5.py`): 7,968 frames in both, the unchanged shots within 0.6 levels, no frame flat that wasn't.
+
+**The skin of the liked still, carried onto the push** (`carry48.py`; human interventions 115): the still is from S12.2a's old framing, the push is another shot and closer. The surface points of both runs are matched by object, with each run's own middle taken back out: 99 % of the visible hands is found, within 0.4 mm. It stays in place through all 190 frames. At three to four times enlargement there are hard edges and dark fingertips, because the still was made from further away. A sharper still from the push's closest frame is prepared (`scripts/m5/endkey.py`), and Wan 2.2 over the push (`scripts/m5/endvid.py`). Both are dry-run only: they need this machine's card, which Ignore All is using. The full video has the plain render.
+
+**A fault in the installed renderer, fixed:** `blender/m5_animatic.py` failed on S11.5 (`KeyError: 'frames'`), a placeholder with no frames in the camera plan. It now takes them from the shot list. No other shot is affected.
+
+**For the fix list** (all small, all in the installed version too): the foreground woman's shirt comes through her long hair in S3.2b (from 0:46.9); a teal patch at the waist of the dancer in red, between shirt and trousers (S11.1 and S11.3); pale patches at a background dancer's trouser hems in the ending's wide. The yellow working labels on S12.2a and S12.3 still say placeholder.
+
+**Slips:**
+- The first queue of hand renders was stopped and started again several times, for the video tests and for human interventions 117 and 118. The 35 frames of decisions 247's ending are kept, unused.
+- Two pieces of the push failed once while the card was shared (one of them out of graphics memory); the queue rendered them again. S11.5 failed twice on the fault above before it was fixed.
+- `edit5.py` stopped after cutting all four parts, on a note in the shot list; the join and the check ran as a second job. A dry run before it turned into an unlogged edit when the last shot arrived; stopped after a minute (`edit_dry2`, on `kepler` only).
+
+**Commands** (through `k.sh run`, so `scripts/power_run.sh` on `kepler`): `run44.py` (hall and coats), `run45.py --hands` (the hands), `run48.py --hd --hands --face` (the ending), `scratch/m5_review/r49/edit5.py renders/m5/candidate5/edit1`, `vid5.py`, `small5.sh`. Here: `carry48.py`, `pushclip.py`, `endclip.py`.
+
+**Output:** `renders/m5/candidate5/` (`edit1/m5_candidate5_whole.mp4`; `m5_candidate5_small.mp4`: sent), `renders/m5/ending48/` (`clips/push_carried_v1.mp4`, `clips/ending_full_v1.mp4`: sent). No answer yet.
+
+**Power:** `kepler`, GPU only (no UPS there):
+- `k_r45_hall1`: "Power, whole run: 37578 s; GPU 846.388 Wh, mean 81.2 W, peak 168.82 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 10965 failed"
+- `k_r45_hall3`: "Power, whole run: 11819 s; GPU 252.302 Wh, mean 76.9 W, peak 136.37 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 3501 failed" (part of it is waiting)
+- `k_r48_fullb`: "Power, whole run: 31850 s; GPU 573.44 Wh, mean 64.8 W, peak 170.55 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 9346 failed"
+- `k_r48_pv`: "Power, whole run: 1313 s; GPU 34.922 Wh, mean 95.7 W, peak 168.82 W, peak 2998.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 405 failed"
+- `k_r47_pv1`: "Power, whole run: 1634 s; GPU 37.319 Wh, mean 82.5 W, peak 158.38 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 500 failed"
+- `k_r47_pv2`: "Power, whole run: 2109 s; GPU 47.463 Wh, mean 81.3 W, peak 158.38 W, peak 4027.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 660 failed"
+- `k_r49_edit`: "Power, whole run: 283 s; GPU 1.897 Wh, mean 24.2 W, peak 46.01 W, peak 271.0 MiB; UPS 0.0 Wh, mean None W, peak None W, no readings, 80 failed"
+- short tests and the join (`k_r45_hs1`, `k_r45_hs2`, `k_r48_t1`, `k_r48_t2`, `k_r49_edit2`): 2,685 s and 58.8 Wh together.
+- Stopped jobs have no summary; from their GPU logs, 22,432 s and 521.2 Wh together (`k_r45_hall2`, `k_r45_hands1` to `hands9c`, `k_r48_full`).
+- Jobs that ran side by side (`k_r45_hall1` and the hand jobs) each count the whole card, so these figures don't add up to a total.

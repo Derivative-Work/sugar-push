@@ -1,0 +1,52 @@
+{
+  "name": "k_r45_hs2",
+  "run": {
+    "window": [
+      "2026-12-25T09:10:47-05:00",
+      "2026-12-25T09:20:50-05:00"
+    ],
+    "seconds": 602.5,
+    "gpu": {
+      "energy_wh": 12.94,
+      "samples": 594,
+      "peak_power_w": 105.39,
+      "mean_power_w": 77.4,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 213,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T09:10:50-05:00",
+        "2026-12-25T09:20:47-05:00"
+      ],
+      "seconds": 597.0,
+      "gpu": {
+        "energy_wh": 12.83,
+        "samples": 588,
+        "peak_power_w": 105.39,
+        "mean_power_w": 77.5,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 212,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r45_hs2.sh"
+    }
+  ]
+}

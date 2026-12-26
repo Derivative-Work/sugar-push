@@ -1,0 +1,52 @@
+{
+  "name": "k_r49_edit2",
+  "run": {
+    "window": [
+      "2026-12-26T01:13:35-05:00",
+      "2026-12-26T01:14:57-05:00"
+    ],
+    "seconds": 81.3,
+    "gpu": {
+      "energy_wh": 0.485,
+      "samples": 82,
+      "peak_power_w": 45.41,
+      "mean_power_w": 21.4,
+      "peak_mem_mib": 271.0,
+      "peak_util_pct": 1.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 24,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T01:13:38-05:00",
+        "2026-12-26T01:14:54-05:00"
+      ],
+      "seconds": 76.0,
+      "gpu": {
+        "energy_wh": 0.459,
+        "samples": 76,
+        "peak_power_w": 45.41,
+        "mean_power_w": 21.9,
+        "peak_mem_mib": 271.0,
+        "peak_util_pct": 1.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 22,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r49_edit2.sh"
+    }
+  ]
+}

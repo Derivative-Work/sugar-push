@@ -1,0 +1,52 @@
+{
+  "name": "k_r45_hall1",
+  "run": {
+    "window": [
+      "2026-12-25T08:58:05-05:00",
+      "2026-12-25T19:24:23-05:00"
+    ],
+    "seconds": 37578.4,
+    "gpu": {
+      "energy_wh": 846.388,
+      "samples": 37083,
+      "peak_power_w": 168.82,
+      "mean_power_w": 81.2,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 10965,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T08:58:08-05:00",
+        "2026-12-25T19:24:21-05:00"
+      ],
+      "seconds": 37573.0,
+      "gpu": {
+        "energy_wh": 846.295,
+        "samples": 37077,
+        "peak_power_w": 168.82,
+        "mean_power_w": 81.2,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 10964,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r45_hall1.sh"
+    }
+  ]
+}

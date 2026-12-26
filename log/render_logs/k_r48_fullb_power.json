@@ -1,0 +1,52 @@
+{
+  "name": "k_r48_fullb",
+  "run": {
+    "window": [
+      "2026-12-25T16:16:19-05:00",
+      "2026-12-26T01:07:09-05:00"
+    ],
+    "seconds": 31849.8,
+    "gpu": {
+      "energy_wh": 573.44,
+      "samples": 31642,
+      "peak_power_w": 170.55,
+      "mean_power_w": 64.8,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 9346,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T16:16:22-05:00",
+        "2026-12-26T01:07:07-05:00"
+      ],
+      "seconds": 31845.0,
+      "gpu": {
+        "energy_wh": 573.335,
+        "samples": 31637,
+        "peak_power_w": 170.55,
+        "mean_power_w": 64.8,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 9345,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r48_fullb.sh"
+    }
+  ]
+}
