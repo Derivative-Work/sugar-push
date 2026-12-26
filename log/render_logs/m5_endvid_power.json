@@ -1,0 +1,56 @@
+{
+  "name": "m5_endvid",
+  "run": {
+    "window": [
+      "2026-12-26T07:43:29-05:00",
+      "2026-12-26T08:13:35-05:00"
+    ],
+    "seconds": 1806.4,
+    "gpu": {
+      "energy_wh": 281.092,
+      "samples": 1807,
+      "peak_power_w": 583.22,
+      "mean_power_w": 559.9,
+      "peak_mem_mib": 26529.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 371.633,
+      "samples": 1775,
+      "failed_samples": 11,
+      "peak_power_w": 792.0,
+      "mean_power_w": 748.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T07:43:32-05:00",
+        "2026-12-26T08:13:33-05:00"
+      ],
+      "seconds": 1801.0,
+      "gpu": {
+        "energy_wh": 281.022,
+        "samples": 1801,
+        "peak_power_w": 583.22,
+        "mean_power_w": 561.6,
+        "peak_mem_mib": 26529.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 371.375,
+        "samples": 1772,
+        "failed_samples": 11,
+        "peak_power_w": 792.0,
+        "mean_power_w": 749.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r48/endvid_run.sh"
+    }
+  ]
+}

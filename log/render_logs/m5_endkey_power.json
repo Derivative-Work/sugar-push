@@ -1,0 +1,56 @@
+{
+  "name": "m5_endkey",
+  "run": {
+    "window": [
+      "2026-12-26T07:37:35-05:00",
+      "2026-12-26T07:41:36-05:00"
+    ],
+    "seconds": 240.2,
+    "gpu": {
+      "energy_wh": 30.169,
+      "samples": 241,
+      "peak_power_w": 580.02,
+      "mean_power_w": 450.6,
+      "peak_mem_mib": 31345.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 42.489,
+      "samples": 159,
+      "failed_samples": 0,
+      "peak_power_w": 783.0,
+      "mean_power_w": 624.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T07:37:38-05:00",
+        "2026-12-26T07:41:33-05:00"
+      ],
+      "seconds": 235.0,
+      "gpu": {
+        "energy_wh": 30.075,
+        "samples": 234,
+        "peak_power_w": 580.02,
+        "mean_power_w": 462.7,
+        "peak_mem_mib": 31345.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 42.402,
+        "samples": 157,
+        "failed_samples": 0,
+        "peak_power_w": 783.0,
+        "mean_power_w": 630.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r48/endkey_run.sh"
+    }
+  ]
+}

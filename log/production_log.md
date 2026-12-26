@@ -49041,3 +49041,35 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - short tests and the join (`k_r45_hs1`, `k_r45_hs2`, `k_r48_t1`, `k_r48_t2`, `k_r49_edit2`): 2,685 s and 58.8 Wh together.
 - Stopped jobs have no summary; from their GPU logs, 22,432 s and 521.2 Wh together (`k_r45_hall2`, `k_r45_hands1` to `hands9c`, `k_r48_full`).
 - Jobs that ran side by side (`k_r45_hall1` and the hand jobs) each count the whole card, so these figures don't add up to a total.
+
+## 231. 2026-12-26 — M5: a sharper still for the joined hands, carried over the push in, and the filmed look over it: Wan 2.2 with every hand and sleeve held keeps the merge through all 190 frames (by the agent; decisions 246 and 248; human interventions 113 to 118; FLUX.2 [dev], Wan 2.2)
+
+2026-12-26 07:37 to 09:08, on this machine, after 15 idle minutes each time. Nothing is installed.
+
+**The still** (`scripts/m5/endkey.py`): the push's closest frame, 7607, two strengths on the hands (0.65 and 0.8), seeds 134 and 135. All four keep the merge and nothing on them reads as a mark. Taken: 0.65, seed 135. The others: seed 134 is orange and smooth, and 0.8 draws a ring-shaped hollow under her fingers. All are smoother than the still the human liked.
+
+**Carried over the push** (`carry48.py`, `key_7607_mid65.json`, 190 frames in `renders/m5/ending48/carry_new/`): 99.8 % of the visible hands found, within 0.3 mm. No hard edges or dark fingertips. Steps 0.89 falling to 0.08.
+
+**The filmed look** (`scripts/m5/endvid.py`: from the picture at sigma 0.80, the hold at 0.56, three windows cross-faded, seed 136):
+
+| Take | The hands | Faults |
+|---|---|---|
+| first: the joined pair and its cuffs held | joined throughout, natural colour | a dancer behind gets a beard, his free hand is glassy, his striped sleeve turns to checks (first second and a half) |
+| **second (`--v2`): every hand and both sleeves held, the dancers behind said to be women** | **joined throughout** | a dark patch on a background dancer's forearm in the first two seconds; his sleeve's stripes still cross a little |
+
+- The first four frames of both came out brighter (up to 9 %), in spite of the four mirrored frames ahead of them; `level` scales them to the frames after.
+- No jump where the windows join (steps 0.4 to 0.8 there, as around them).
+- The wide shot before it is still the plain render, so the look changes at the cut.
+- The second seed of LTX with 3DREAL-light (production log 229) isn't run: Wan does better on the same hands.
+
+**Slips:** `prep` failed once on an ffmpeg option and was rewritten. The second take's first run was stopped after six minutes by our own check, for a file copy out of Ignore All (no render); it waited for 15 quiet minutes and ran again.
+
+**Commands:** `scripts/power_run.sh m5_endkey 'bash scratch/m5_review/r48/endkey_run.sh'`; `carry48.py`; `endvid.py prep renders/m5/ending48/carry_new [--v2]`; `scripts/power_run.sh m5_endvid 'bash scratch/m5_review/r48/endvid_run.sh'`; `scripts/power_run.sh m5_endvid2b 'bash scratch/m5_review/r48/endvid_run2.sh --v2 && .venv/bin/python -I scripts/m5/endvid.py level --v2'`; `pushclip.py`, `endclip.py` for what was sent.
+
+**Output:** `assets/gen/m5/endkey/`, `assets/gen/m5/endvid/`, `renders/m5/endvid/s136_level/` and `s136_v2_level/`, `renders/m5/ending48/clips/` (`push_three_v1.mp4`, `ending_filmed_v2.mp4`: sent). Prompts: `log/prompts/m5_endkey.md`, `log/prompts/m5_endvid.md`. No answer yet.
+
+**Power:**
+- `m5_endkey`: "Power, whole run: 240 s; GPU 30.169 Wh, mean 450.6 W, peak 580.02 W, peak 31345.0 MiB; UPS 42.489 Wh, mean 624.0 W, peak 783.0 W, ONLINE"
+- `m5_endvid`: "Power, whole run: 1806 s; GPU 281.092 Wh, mean 559.9 W, peak 583.22 W, peak 26529.0 MiB; UPS 371.633 Wh, mean 748.2 W, peak 792.0 W, ONLINE, 11 failed"
+- `m5_endvid2` (stopped): "Power, whole run: 380 s; GPU 57.655 Wh, mean 544.7 W, peak 582.35 W, peak 26433.0 MiB; UPS 75.972 Wh, mean 734.2 W, peak 792.0 W, ONLINE, 2 failed"
+- `m5_endvid2b`: "Power, whole run: 1800 s; GPU 280.908 Wh, mean 561.4 W, peak 581.22 W, peak 26593.0 MiB; UPS 370.898 Wh, mean 747.9 W, peak 792.0 W, ONLINE, 8 failed"

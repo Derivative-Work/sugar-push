@@ -1,0 +1,56 @@
+{
+  "name": "m5_endvid2",
+  "run": {
+    "window": [
+      "2026-12-26T08:15:20-05:00",
+      "2026-12-26T08:21:40-05:00"
+    ],
+    "seconds": 380.1,
+    "gpu": {
+      "energy_wh": 57.655,
+      "samples": 381,
+      "peak_power_w": 582.35,
+      "mean_power_w": 544.7,
+      "peak_mem_mib": 26433.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 75.972,
+      "samples": 373,
+      "failed_samples": 2,
+      "peak_power_w": 792.0,
+      "mean_power_w": 734.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T08:15:23-05:00",
+        "2026-12-26T08:21:37-05:00"
+      ],
+      "seconds": 374.0,
+      "gpu": {
+        "energy_wh": 57.567,
+        "samples": 374,
+        "peak_power_w": 582.35,
+        "mean_power_w": 554.1,
+        "peak_mem_mib": 26433.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 75.855,
+        "samples": 370,
+        "failed_samples": 1,
+        "peak_power_w": 792.0,
+        "mean_power_w": 738.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r48/endvid_run2.sh --v2 && .venv/bin/python -I scripts/m5/endvid.py level --v2"
+    }
+  ]
+}
