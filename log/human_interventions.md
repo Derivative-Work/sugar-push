@@ -1631,3 +1631,10 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "go ahead; all Ignore All is doing now is coming up with title and thumbnail options -- all light CPU-only work"
 - **Read as:** the look test starts now, without the wait of 121, and light CPU work in Ignore All doesn't stop it.
 - **Done by the agent:** the wait stopped and the test started at once. It still stops by itself if another project starts heavy work: a Blender, a ComfyUI, a program on the GPU, or a Remotion render longer than two minutes.
+
+## 123. 2026-12-27 — Wan's cuts still look computer-made
+
+- **Shown before:** all six cuts of the look test in one reel (`renders/m5/looktest3/reel/looktest_wan_all.mp4` and beside our render, production log 232), with Wan 2.2 recommended for the whole video, and two questions: whether to use that look, and whether the full video of 2026-12-26 replaces the current one.
+- **What** (verbatim): "While Wan seems to be adding some photorealism to these, they still look pretty CG. Suggest options to resolve this"
+- **Read as:** the look isn't taken. Production log 232's judgement that Wan alone "didn't look too rendered" was wrong by the human's eye. Options are asked for, not work. The full video's approval is still open.
+- **Done by the agent:** the taken frames looked at again at their true brightness: in five of the six cuts, 99 % of the picture is darker than about half of full brightness (99th percentile 96 to 134 of 255; 191 in the wide), so the light is flat and dim, and at sigma 0.80 Wan keeps our light, folds and outlines. A mock-up on four stills of what light and film finishing alone would do (`scratch/m5_review/r50/grade_mock.py`, `renders/m5/looktest3/reel/grade_mock.jpg`), sent with the options and a recommendation.
