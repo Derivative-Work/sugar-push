@@ -1,0 +1,82 @@
+{
+  "name": "m5_look3_c",
+  "run": {
+    "window": [
+      "2026-12-27T16:54:52-05:00",
+      "2026-12-27T17:10:36-05:00"
+    ],
+    "seconds": 944.3,
+    "gpu": {
+      "energy_wh": 137.804,
+      "samples": 945,
+      "peak_power_w": 581.93,
+      "mean_power_w": 524.9,
+      "peak_mem_mib": 31451.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 189.163,
+      "samples": 931,
+      "failed_samples": 3,
+      "peak_power_w": 837.0,
+      "mean_power_w": 734.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T16:54:55-05:00",
+        "2026-12-27T16:59:51-05:00"
+      ],
+      "seconds": 296.0,
+      "gpu": {
+        "energy_wh": 39.223,
+        "samples": 296,
+        "peak_power_w": 580.15,
+        "mean_power_w": 477.1,
+        "peak_mem_mib": 31451.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 56.063,
+        "samples": 215,
+        "failed_samples": 0,
+        "peak_power_w": 783.0,
+        "mean_power_w": 682.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/look3_ltx.py bash scratch/m5_review/r50/look3_run.sh \"holes S3.2,S2.2,S6.3 --seed 138\""
+    },
+    {
+      "window": [
+        "2026-12-27T16:59:51-05:00",
+        "2026-12-27T17:10:34-05:00"
+      ],
+      "seconds": 643.0,
+      "gpu": {
+        "energy_wh": 98.505,
+        "samples": 643,
+        "peak_power_w": 581.93,
+        "mean_power_w": 551.5,
+        "peak_mem_mib": 27403.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 132.632,
+        "samples": 712,
+        "failed_samples": 3,
+        "peak_power_w": 837.0,
+        "mean_power_w": 752.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/look3_run.sh \"run S1.2 --rev b\""
+    }
+  ]
+}

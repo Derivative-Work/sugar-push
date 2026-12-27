@@ -49073,3 +49073,54 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - `m5_endvid`: "Power, whole run: 1806 s; GPU 281.092 Wh, mean 559.9 W, peak 583.22 W, peak 26529.0 MiB; UPS 371.633 Wh, mean 748.2 W, peak 792.0 W, ONLINE, 11 failed"
 - `m5_endvid2` (stopped): "Power, whole run: 380 s; GPU 57.655 Wh, mean 544.7 W, peak 582.35 W, peak 26433.0 MiB; UPS 75.972 Wh, mean 734.2 W, peak 792.0 W, ONLINE, 2 failed"
 - `m5_endvid2b`: "Power, whole run: 1800 s; GPU 280.908 Wh, mean 561.4 W, peak 581.22 W, peak 26593.0 MiB; UPS 370.898 Wh, mean 747.9 W, peak 792.0 W, ONLINE, 8 failed"
+
+## 232. 2026-12-27 — M5: the look test for the rest of the video: six cuts, moving, through Wan 2.2 from our render and through FLUX.2 with LTX-2.3; Wan is recommended, and the suits get real cloth in the render (by the agent; decisions 250; human interventions 120 to 122; Wan 2.2, FLUX.2 [dev], LTX-2.3)
+
+2026-12-27 02:51 to 18:10, on this machine beside light CPU work in Ignore All (human interventions 122); inputs and suit tests on `kepler`. Nothing is installed.
+
+**The cuts** (from the fifth candidate): S1.2 (frames 164 to 242), S2.2 (521 to 619), S3.2's second part (1216 to 1296), S5.5 (2618 to 2697), S6.3 (3360 to 3439), S8.4 (4850 to 4971).
+
+**Read first:** Ignore All's production log 91 to 107, for method only. Pieces of one cut must start from the same picture; the light must stay the render's; a wrong key picture is what every take turns into.
+
+**Inputs** (`scratch/m5_review/r50/run50.py`): each cut again at 1280 x 720, with depth, who is where, and where on its own surface each pixel sits. The first frame moved to the last by those surfaces lands with an error of 0.7 to 3.3 levels where it is shown; 10 to 34 % of the last frame isn't shown by the first.
+
+**Route W, Wan 2.2 low-noise** (`scripts/m5/look3.py`): from the render at sigma 0.80, the main couple's hands let in from 0.56, S5.5's sign as rendered. Cuts over 85 frames in two windows, the second going on from the first.
+
+| Cut | Tries | What was wrong, and what fixed it |
+|---|---|---|
+| S6.3 | 1 | taken |
+| S5.5 | 2 | a blotchy red pattern on the blurred wall; the wall and door frame held to 0.56 and described. **Taken: b** |
+| S8.4 | 3 | the clones became an ordinary crowd in jeans; held to 0.68 and described as copies. Then suits like knitwear; new cloth. **Taken: d** |
+| S2.2 | 3 | a white patch on a dancer's trousers, a jump in the crowd's arms at the second window; seed 139 and a hand-over over three latent frames. Then a see-through suit; new cloth. **Taken: d, seed 139** |
+| S3.2 | 3 | a suit like thin stretch cloth and a tiled screen; words alone (b) didn't help; new cloth and the screen held to 0.56. **Taken: d** (c was prepared, not run) |
+| S1.2 | 2 | the Follow in a maroon top with shorter hair; the couple held (0.60, 0.66) and described. **Taken: b** |
+
+- **Steadiness**, the largest colour change at the same surface points over the render, in the takes chosen: the room 1 to 3 %, and 7 % in S3.2; the Follow 4 to 17 %; her partners up to 10 %, small background dancers up to 49 %. S8.4's Follow reads 87 %: she turns through shadow there, and I put it down to that without testing it. Nothing of it was seen in stills; no clip was watched in motion by the agent.
+- **Takes are saved at crf 4** from S8.4's first try on (ComfyUI's 18 may leave blocks in the dark). S6.3's is still the 18.
+- Wan's first frames come out up to 13 % bright, as in production log 231; `join` scales them.
+
+**The suits** (`suit50.py`): our suit is one smooth, slightly shiny surface, and Wan reads it as thin cloth. Ridged creases as a bump in the undeformed mesh's coordinates (60 mm, 7 a metre), a woven unevenness in the colour, less gloss. The geometry is the same, so masks and passes stay valid. In S8.4 the suits also come out darker.
+
+**Route L, FLUX.2 [dev] and LTX-2.3** (`scripts/m5/look3_ltx.py`):
+- First pictures on all six. Three aren't used: S5.5 (a second handle, an ice figure), S8.4 (the clones recast), S1.2 (the blue line runs the wrong way).
+- Later pictures, the first one carried by the surfaces and only the rest drawn: all four have scraps of people in them, because FLUX.2 had moved the people off our geometry. Not used.
+- LTX from the first picture and the depth alone (`--first`), three cuts of about half a minute each. S2.2: the partner and the crowd are other people, a bare strip between cuff and sleeve; sent for comparison. S3.2: the shirt turns violet and the hands melt together. S6.3: two small figures at the back that could pass for children. These two aren't sent.
+
+**Not tried:** the two routes combined. Wan alone didn't look too rendered.
+
+**Known faults in what was sent:** S1.2's partner wears a jumper, and some of its crowd other clothes; small earrings on the Follow in S3.2; one clone in S8.4 with longer red-brown hair; S8.4's partner looks young, as in our render, though he was described as in his sixties; S2.2's yellow-shirted dancer has a fuller bob.
+
+**Whole video on this route:** 89 shots in `timing/shot_times.json`, 142 windows of about 9.5 minutes: some 22 hours of this machine for one pass, before second tries.
+
+**Slips:** the first start was stopped after a minute, because it had a time limit on it (its power files are in `archive/render_logs/`, as `m5_look3_wan1_*`). `run50.py`'s first room pass was wrong and was made again. `suit50.py`'s first test changed only some of the suits.
+
+**Commands:** `kin.sh`; `look3.py prep | run | join | drift [--rev b|d] [--seed n]`; `look3_ltx.py keys | carry | holes | take --first | join --first`; `suits_in.sh S2.2 S8.4`; all heavy ones through `scripts/power_run.sh` with `look3_run.sh` or `guard.sh`; `reel.py` for what was sent.
+
+**Output:** `assets/gen/m5/looktest3/`, `renders/m5/looktest3/` (`out/`, `checks/`, `reel/`), `renders/m5/look50/suit3/`. Prompts: `log/prompts/m5_looktest3.md`. No answer yet.
+
+**Power:**
+- `m5_look3_wan2`: "Power, whole run: 4830 s; GPU 754.067 Wh, mean 561.9 W, peak 583.42 W, peak 32045.0 MiB; UPS 980.189 Wh, mean 736.5 W, peak 900.0 W, ONLINE, 10 failed"
+- `m5_look3_b`: "Power, whole run: 3909 s; GPU 601.056 Wh, mean 553.4 W, peak 582.28 W, peak 32045.0 MiB; UPS 790.486 Wh, mean 739.1 W, peak 864.0 W, ONLINE, 17 failed"
+- `m5_look3_c`: "Power, whole run: 944 s; GPU 137.804 Wh, mean 524.9 W, peak 581.93 W, peak 31451.0 MiB; UPS 189.163 Wh, mean 734.3 W, peak 837.0 W, ONLINE, 3 failed"
+- `m5_look3_d`: "Power, whole run: 3414 s; GPU 482.559 Wh, mean 508.8 W, peak 582.59 W, peak 32045.0 MiB; UPS 662.96 Wh, mean 720.4 W, peak 837.0 W, ONLINE, 6 failed"
+- On `kepler` (GPU only, no UPS there): `k_r50_t1` "178 s; GPU 1.886 Wh"; `k_r50_in2` "2743 s; GPU 63.011 Wh"; `k_r50_in3` "12774 s; GPU 251.48 Wh, mean 70.9 W, peak 104.93 W"; `k_r50_suit1` "511 s; GPU 5.024 Wh"; `k_r50_suit2` "468 s; GPU 4.699 Wh". `k_r50_in1` and `k_r50_suit3` were stopped and have no sum.

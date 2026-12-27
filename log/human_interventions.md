@@ -1608,3 +1608,26 @@ Append-only. Every human action: when, what, and why.
   - The new ending, with another partner on every beat of the wide, is taken; the full render starts on `kepler`.
   - In the generated layer one partner turns into the next instead of a hard change. Not now: when that layer is made. The question asks how; what the render must give it is worth doing now, while it renders.
 - **Done by the agent:** answered yes, it needs a guide, and how (decisions 249). The ending rendered in full on `kepler`, every partner 6 frames past both ends of his beat where the shot has them, and sent by itself and in the full video (production log 230). The two morph tests come before the generated layer.
+
+## 120. 2026-12-27 — The hands at the end later; now the look test for the rest of the video, once Ignore All is idle, with the look kept steady through each cut
+
+- **Shown before:** the push in with the corrected filmed look, in place in the ending (`renders/m5/ending48/clips/ending_filmed_v2.mp4`, production log 231), and two questions: which of the three looks for the hands at the end, and "Do you approve the full video I sent last night as the version to build the final look on, replacing the current one?"
+- **What** (verbatim): "Let's come back to the hands at the end later. For now, once Ignore All goes idle, start the look test for the rest of the video, which should be much more straightforward. You may want to look into how Ignore All handled motion in its generations to keep the look consistent throughout individual cuts."
+- **Read as:**
+  - The push's look stays open. Nothing more is made for it now.
+  - The look test is moving clips of a few shots that stand for the rest of the video, not every shot, on this machine once Ignore All has been idle for 15 minutes (the wait of human interventions 109 and 111), stopping if it starts again.
+  - Ignore All's own records are read first, for method only: how a cut keeps one look from its first frame to its last.
+  - The test starts from the fifth candidate's shots. The question whether that video replaces the current one isn't answered by this, so nothing is installed.
+- **Done by the agent:** six cuts through two routes (production log 232, decisions 250). Wan 2.2 from our render is recommended. Clips of each cut were sent as they passed, then all six in one reel. In between, the human asked which models would be tried; the answer named Wan 2.2, LTX-2.3 with FLUX.2, and the two combined if Wan alone looked too rendered.
+
+## 121. 2026-12-27 — The wait for Ignore All set up again
+
+- **What:** the human stopped the wait, then wrote (verbatim): "Set up the wait again, I had to do more work in Ignore All that needed more than 15 minutes of my attention"
+- **Read as:** the same wait, still 15 quiet minutes. The old one only counted running programs, so 15 minutes of work by hand in Ignore All could have passed for idle and started the look test in the middle of it.
+- **Done by the agent:** the wait runs again (`scratch/m5_review/r50/waitidle_ia3.sh 900 86400`). Quiet now also means that no file of Ignore All or Twelve Months has changed and no Claude session of theirs has written anything in that time. Only the files' times are read.
+
+## 122. 2026-12-27 — The look test goes ahead beside light work in Ignore All
+
+- **What** (verbatim): "go ahead; all Ignore All is doing now is coming up with title and thumbnail options -- all light CPU-only work"
+- **Read as:** the look test starts now, without the wait of 121, and light CPU work in Ignore All doesn't stop it.
+- **Done by the agent:** the wait stopped and the test started at once. It still stops by itself if another project starts heavy work: a Blender, a ComfyUI, a program on the GPU, or a Remotion render longer than two minutes.

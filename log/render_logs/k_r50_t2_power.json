@@ -1,0 +1,52 @@
+{
+  "name": "k_r50_t2",
+  "run": {
+    "window": [
+      "2026-12-27T02:52:12-05:00",
+      "2026-12-27T02:54:41-05:00"
+    ],
+    "seconds": 148.5,
+    "gpu": {
+      "energy_wh": 1.28,
+      "samples": 149,
+      "peak_power_w": 96.21,
+      "mean_power_w": 31.2,
+      "peak_mem_mib": 4026.0,
+      "peak_util_pct": 68.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 44,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T02:52:15-05:00",
+        "2026-12-27T02:54:38-05:00"
+      ],
+      "seconds": 143.0,
+      "gpu": {
+        "energy_wh": 1.175,
+        "samples": 142,
+        "peak_power_w": 96.21,
+        "mean_power_w": 30.0,
+        "peak_mem_mib": 4026.0,
+        "peak_util_pct": 68.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 42,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r50_t2.sh"
+    }
+  ]
+}

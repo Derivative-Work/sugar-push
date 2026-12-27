@@ -1,0 +1,82 @@
+{
+  "name": "m5_look3_b",
+  "run": {
+    "window": [
+      "2026-12-27T15:49:31-05:00",
+      "2026-12-27T16:54:40-05:00"
+    ],
+    "seconds": 3909.1,
+    "gpu": {
+      "energy_wh": 601.056,
+      "samples": 3909,
+      "peak_power_w": 582.28,
+      "mean_power_w": 553.4,
+      "peak_mem_mib": 32045.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 790.486,
+      "samples": 3885,
+      "failed_samples": 17,
+      "peak_power_w": 864.0,
+      "mean_power_w": 739.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T15:49:34-05:00",
+        "2026-12-27T15:55:00-05:00"
+      ],
+      "seconds": 326.0,
+      "gpu": {
+        "energy_wh": 42.17,
+        "samples": 326,
+        "peak_power_w": 579.32,
+        "mean_power_w": 465.6,
+        "peak_mem_mib": 31835.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 58.016,
+        "samples": 177,
+        "failed_samples": 1,
+        "peak_power_w": 774.0,
+        "mean_power_w": 633.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/look3_ltx.py bash scratch/m5_review/r50/look3_run.sh \"keys S6.3,S2.2,S3.2,S5.5,S8.4,S1.2 --seed 138\""
+    },
+    {
+      "window": [
+        "2026-12-27T15:55:00-05:00",
+        "2026-12-27T16:54:38-05:00"
+      ],
+      "seconds": 3578.0,
+      "gpu": {
+        "energy_wh": 558.808,
+        "samples": 3577,
+        "peak_power_w": 582.28,
+        "mean_power_w": 562.3,
+        "peak_mem_mib": 32045.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 731.885,
+        "samples": 3703,
+        "failed_samples": 16,
+        "peak_power_w": 864.0,
+        "mean_power_w": 744.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/look3_run.sh \"run S3.2 --rev b\" \"run S5.5 --rev b\" \"run S8.4 --rev b\" \"run S2.2 --rev b --seed 139\""
+    }
+  ]
+}

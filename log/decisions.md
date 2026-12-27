@@ -5234,3 +5234,17 @@ Human interventions 119. The second version of decisions 248 is the ending. Late
 - **For now:** each partner is rendered 6 frames past both ends of his beat, on the same camera and pose, so a cross-fade can be tried without another render. The animatic itself keeps the hard change on the beat.
 - **Partner 5** has bare forearms, and the fine hands leave a thin line across them (seen in S11.1's test frame), so his beat and S11.1's sixth variant keep the installed merged skin.
 - **To test before the look is made:** one change (Partner 1 to 2, then 2 to 4, the harder one) with the cross-fade and with the point-by-point morph.
+
+## 250. The look for the rest of the video: Wan 2.2 started from our own render, recommended (2026-12-27)
+
+Human interventions 120; the test is production log 232. The human hasn't answered yet.
+- **Recommended: Wan 2.2's low-noise model from the render at sigma 0.80**, the main couple's hands let in from 0.56. It keeps the cast, the light, the hands and the moves, because every frame has the render under it.
+- **Not FLUX.2 with LTX-2.3:** a crisper, brighter picture, but it recasts people and changes clothes, its light wanders, and hands melt in fast moves. It failed the same way in M4 and M5 before.
+- **What each cut needs before it is run:**
+  - every person who matters described truthfully, in wides too;
+  - text and signs kept as rendered;
+  - large blurred flat areas held to 0.56, or a pattern grows on them;
+  - people who must match one another (the clones) held to 0.68.
+- **A cut in two pieces** goes on from the piece before, and the hand-over is let go over three latent frames, not at once.
+- **Faults in the render show up as faults in the look.** The smooth suits became see-through cloth and knitwear. The new suit cloth (`suit50.py`) should go into the shots when they are rendered for the final look.
+- **Open:** whether the human takes this look; whether the picture should be brighter overall (a grade, no new run); the push in at the end, put off by the human; the morph tests (decisions 249).

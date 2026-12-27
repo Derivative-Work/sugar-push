@@ -1,0 +1,52 @@
+{
+  "name": "k_r50_suit2",
+  "run": {
+    "window": [
+      "2026-12-27T16:46:15-05:00",
+      "2026-12-27T16:54:04-05:00"
+    ],
+    "seconds": 468.5,
+    "gpu": {
+      "energy_wh": 4.699,
+      "samples": 468,
+      "peak_power_w": 100.06,
+      "mean_power_w": 36.1,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 142,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T16:46:18-05:00",
+        "2026-12-27T16:54:01-05:00"
+      ],
+      "seconds": 463.0,
+      "gpu": {
+        "energy_wh": 4.6,
+        "samples": 461,
+        "peak_power_w": 100.06,
+        "mean_power_w": 35.9,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 138,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r50_suit2.sh"
+    }
+  ]
+}

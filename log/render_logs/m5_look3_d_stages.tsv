@@ -1,0 +1,4 @@
+start	end	stage
+2026-12-27T17:10:57-05:00	2026-12-27T17:12:53-05:00	HEAVY=1 LOOK3=scripts/m5/look3_ltx.py bash scratch/m5_review/r50/look3_run.sh "take S6.3,S2.2,S3.2 --first --seed 138"
+2026-12-27T17:12:53-05:00	2026-12-27T17:18:55-05:00	HEAVY=1 bash scratch/m5_review/r50/guard.sh "bash scratch/m5_review/r50/suits_in.sh S2.2 S8.4"
+2026-12-27T17:18:55-05:00	2026-12-27T18:07:45-05:00	HEAVY=1 bash scratch/m5_review/r50/look3_run.sh "run S2.2 --rev d --seed 139" "run S8.4 --rev d" "run S3.2 --rev d"
