@@ -59,5 +59,6 @@
   "_m5_vidtest": "M5 video test (human interventions 114; scripts/m5/vidtest.py): which local video model keeps the merged hands of S12.2a and gives them real skin: every arm (LTX-2.3 with 3DREAL-light, Wan 2.2's low-noise model from the render) on the first seed, the best arms again on the second",
   "m5_vidtest": [136, 137],
  "_m5_looktest3": "M5 look test 3 (human interventions 120; scripts/m5/look3.py): the takes, the same seeds on every cut, and the key stills",
- "m5_looktest3": [138, 139]
+ "m5_looktest3": [138, 139],
+  "m5_finish": 140
 }

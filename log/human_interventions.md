@@ -1638,3 +1638,38 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "While Wan seems to be adding some photorealism to these, they still look pretty CG. Suggest options to resolve this"
 - **Read as:** the look isn't taken. Production log 232's judgement that Wan alone "didn't look too rendered" was wrong by the human's eye. Options are asked for, not work. The full video's approval is still open.
 - **Done by the agent:** the taken frames looked at again at their true brightness: in five of the six cuts, 99 % of the picture is darker than about half of full brightness (99th percentile 96 to 134 of 255; 191 in the wide), so the light is flat and dim, and at sigma 0.80 Wan keeps our light, folds and outlines. A mock-up on four stills of what light and film finishing alone would do (`scratch/m5_review/r50/grade_mock.py`, `renders/m5/looktest3/reel/grade_mock.jpg`), sent with the options and a recommendation.
+
+## 124. 2026-12-27 — Do options 1 to 5; 1 to 3 first on one cut; the clothes, the hair and the floor still give it away; the Follow's heels; Codex beside us for the better clothes and hair; the later years should look like an early AI model, not like CG
+
+- **Shown before:** the film finish mocked up on four stills (`renders/m5/looktest3/reel/grade_mock.jpg`) and seven options: 1 film finish, 2 relight our render, 3 more freedom for Wan, 4 Wan steered by depth and a realistic still per cut (a 17 GB download and some disk space cleared), 5 better clothes, hair and bodies in our render, 6 use the CG look in the story, 7 a paid online model.
+- **What** (verbatim): "Your finishes on the right helped a lot. There's still some tells though:
+
+  * The people are carrying some of look from the people kit forward, particularly in the unnatural smoothness of clothing, hair movement (or rather, the lack thereof), etc.
+  * The floor does not look like a dance floor. It's too uniform to read like the age of the building, and a true dance floor would have the gaps filled in.
+
+  Other notes:
+
+  * I just noticed this now: the main follow is wearing heels. That's very atypical for this dance.
+
+  Do all of 1-5. Let's try 1-3 first on one cut. Once you get to 5, I want to see what you come up with, but also what Codex comes up with (see Ignore All for how to drive it)
+
+  (6 is out: I want later years to look like "early AI model" in intentional ways, not CG)"
+- **Read as:**
+  - 1 to 3 together on one cut, shown, then 4 and 5. The download for 4 is approved. Nothing is deleted to make room without asking.
+  - The floor is part of 2: old, uneven, and the gaps between the boards filled, as on a real dance floor.
+  - Flat dance shoes on the Follow in every shot.
+  - For 5, two versions of the same brief, ours and Codex's, both shown. What Codex needs of the project may go to it; the private photos never do.
+  - The later years' look is a wish for the generated layer: early-AI faults, made on purpose. No CG look in any year.
+- **Done by the agent:** in work.
+
+## 125. 2026-12-27 — kepler goes to another project; the work stays on this machine
+
+- **What** (verbatim): "Do your work here from here on out and let me know when you're done with `kepler` -- I'm going to use it for a different project"
+- **Read as:** nothing more runs on kepler. This machine is used now, without the 15-minute wait, but never beside another project's heavy work.
+- **Done by the agent:** kepler had nothing of ours running; its logs and pictures were brought here, and the human was told it is free. Our folder there stays as it is.
+
+## 126. 2026-12-27 — kepler's space given back
+
+- **What** (verbatim): "Have you already copied everything you need from it? I need the space back"
+- **Read as:** our project folder on kepler can go, once everything in it is safe here.
+- **Done by the agent:** not everything had been copied: 11,054 files (12 GB, mostly older test renders and solves) were missing or different here. They are now in `scratch/kepler_copy_20261227/`, laid out as they were. All 85,269 files there (without Blender and the Python environment, which can be installed again) were compared by sha256 with what is here: 74,215 are in place, 11,054 in the copy, none missing. The list of its 28,459 links is kept beside them. Then `~/Projects/sugar-push` was removed on kepler, and nothing else; free space there went from 61 to 115 GB.

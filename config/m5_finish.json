@@ -1,0 +1,6 @@
+{"_doc": "the film finish (scripts/m5/finish.py; human interventions 124). ev: stops up; black: what is taken off the floor of the light; balance: B, G, R; glow_from: where the bulbs start to glow.",
+ "looks": {
+  "base": {"ev": 1.0, "black": 0.001, "balance": [1.35, 1.03, 0.92], "glow_from": 0.8, "halation": 0.9, "bloom": 0.55, "saturation": 0.86, "shadows": [0.05, 0.0, -0.03], "lift": 0.0025, "vignette": 0.12, "soft": 0.0, "grain": 0.02},
+  "2015": {},
+  "2015_dim": {"ev": 1.9, "balance": [1.6, 1.07, 0.88]}
+ }}
