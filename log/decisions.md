@@ -5293,3 +5293,10 @@ Human interventions 137; production log 237.
 - **The recordings before the back step stay in the project** (`replay_G13`), because the step is an edit on them: any change to it starts there.
 - **The crowd's solve isn't overwritten by the edited poses:** `renders/m5/animatic/poses` is what is drawn, `renders/m5/crowd_solved` what it was made from.
 - **`blender/m5_shot.py` renders every shot.** Fixes for single shots go into `config/m5_shotfix.json`, not into scratch runners.
+
+## 256. The photoreal look keeps the render's light (2026-12-28)
+
+Human interventions 137; production log 238. Open: which of the four versions.
+- **The brightness to aim for is our render's,** not a photographed scene's: the real hall is about that dark while people dance. This takes back decisions 251's lift and the relit scene as the picture's light. `finish.py`'s "2015" look isn't used any more.
+- **The light comes from the render as light,** place by place, not only as a grade: a grade alone darkens the picture but leaves the light even.
+- **Proposed for the next cuts:** version D, the generator given the dim hall from the start, then the light matched to the render. New cuts are generated in any case, so it costs nothing more; the two takes there are would be made again.

@@ -49385,3 +49385,43 @@ The human: "Yes go ahead" (human interventions 137), to installing the new dance
 - `m5_look56_proof`: "Power, whole run: 367 s; GPU 3.28 Wh, mean 32.1 W, peak 183.63 W, peak 8411.0 MiB; UPS 18.685 Wh, mean 182.4 W, peak 423.0 W, 0 failed"
 - `m5_look56_proof2`: "Power, whole run: 51 s; GPU 0.537 Wh, mean 37.6 W, peak 284.15 W, peak 4855.0 MiB; UPS 1.815 Wh, mean 195.9 W, peak 414.0 W, 3 failed"
 - One more proof frame (figure 32) wasn't power-logged.
+
+## 238. 2026-12-28 — M5: the renders' mood back in the photoreal takes: four versions to judge (decisions 256; human interventions 137; Blender 5.2, LTX-2.5)
+
+The human: the takes lose the moodiness of the renders, mostly lighting or grading; the real hall was about as bright as the renders during actual dances.
+
+**What was lost, and where** (mean light, linear, frame 560)
+
+| | Push | Wide |
+|---|---|---|
+| Our render, hall's own light | 0.024 | 0.020 |
+| The relit render the generator was given | 0.079 | 0.060 |
+| The take, ungraded | 0.073 | 0.089 |
+| The take as sent | 0.113 | 0.149 |
+
+Three steps, all the agent's: the scene relit for the generator (production log 233), the generator making the amber neutral, and `finish.py` lifting 0.75 and 0.85 of a stop.
+
+**The hall's own light** rendered on both takes' cameras (`r56/look56.json`, `r56.sh`; preview engine, 97 and 151 frames): the target, and the source of the light.
+
+**`scripts/m5/mood.py`** (new, looks in `config/m5_mood.json`): the take and the render show the same picture, so the broad light (wider than 60 px at 1920) and its colour come from the render and the detail stays the take's. What is pinker than the render there is held back; the lamps keep their brightness in tungsten.
+
+| Version | How | Push: light, wobble | Wide: light, wobble |
+|---|---|---|---|
+| A | one brightness and colour for the whole cut | 0.025, 2.8 | 0.021, 1.8 |
+| B | the render's own light | 0.026, 1.8 | 0.022, 0.9 |
+| C | B, 0.7 of a stop up | 0.041, 1.6 | 0.034, 0.9 |
+| D | the generator's own layout and stills under the hall's light, a prompt for a dim hall, then a light pass of B | 0.023, 1.9 | 0.019, 1.5 |
+
+(Wobble: how unevenly the whole picture's brightness goes from frame to frame, in thousandths of it; our render 1.6 and 0.5, the takes 2.7 and 1.7.)
+- Movement (`motion53.py`): kept 0.91 in every version of the push, 0.84 to 0.85 in the wide, as in production log 235.
+- **D** (`PUSH6` arm p7, `LONG6` arm q6, seed 139): the wide in two pieces, 521 to 617 and on to 665; the second came out 3.5 % darker and was evened. A small step at 617 is left.
+
+**Sent:** `renders/m5/look56/reel/light_versions_wide.mp4` (4.8 s each), `light_versions_close.mp4` (3.2 s each), and both as stills. Recommended: D.
+
+**Slips:** `mood.py` hung for six minutes at first (OpenCV's threads before the fork; fixed). Two test renders at the same time pulled the pose folder from under each other once (`t56.sh`; the frame wasn't needed).
+
+**Power:**
+- `m5_look56_t1`: "Power, whole run: 201 s; GPU 2.143 Wh, mean 38.3 W, peak 352.44 W, peak 13812.0 MiB; UPS 11.769 Wh, mean 208.5 W, peak 531.0 W, 0 failed"
+- `m5_look56_ref`: "Power, whole run: 984 s; GPU 40.493 Wh, mean 148.0 W, peak 352.03 W, peak 9349.0 MiB; UPS 94.343 Wh, mean 337.3 W, peak 576.0 W, 0 failed"
+- `m5_look56_dark1`: "Power, whole run: 298 s; GPU 24.235 Wh, mean 291.8 W, peak 579.78 W, peak 32030.0 MiB; UPS 39.722 Wh, mean 465.3 W, peak 765.0 W, 8 failed"
+- `m5_look56_dark2`: "Power, whole run: 76 s; GPU 5.195 Wh, mean 243.3 W, peak 578.62 W, peak 32030.0 MiB; UPS 8.235 Wh, mean 465.4 W, peak 765.0 W, 1 failed"
