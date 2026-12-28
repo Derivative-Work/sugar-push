@@ -97,10 +97,10 @@ def big(im):
     return cv2.copyMakeBorder(cv2.resize(im[:, :, :3], (1920, 1080), interpolation=cv2.INTER_CUBIC), 4, 4, 0, 0, cv2.BORDER_REPLICATE)
 
 
-def layout_frame(s, f, kind):
+def layout_frame(s, f, kind, src=None):
     if kind == "clay":
         return L3.rd(L3.ROOT / C["shots"][s]["clay_from"] / f"{f:04d}.png")
-    y = cv2.cvtColor(L3.frame(s, f), cv2.COLOR_BGR2GRAY)
+    y = cv2.cvtColor(L3.rd(L3.ROOT / src / s / f"{f:04d}.png")[:, :, :3] if src else L3.frame(s, f), cv2.COLOR_BGR2GRAY)     # (src: the layout under the hall's own light, human interventions 137)
     return cv2.cvtColor(np.clip((y / 255.) ** .75 * 255, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
 
 
@@ -112,11 +112,11 @@ def run_l2r(s, a, b, arm, seed):
     if "half" in K:
         z = C["shots"][s]["frames"]
         hv, whole = OUT / f"in/{s}_{a}-{b}_{L3.REV}{arm}_half.mp4", tk(s, z[0], z[1], K["half"], seed)
-    st = [(-1 if f == "first" else int(f) - a, OUT / f"in/{s}_{a}-{b}_{L3.REV}{arm}_still{f}.png", a if f == "first" else int(f)) for f in K["stills"]]
+    st = [(-1 if f == "first" else int(f) - a, OUT / f"in/{s}_{a}-{b}_{L3.REV}{arm}_still{f}.png", a if f == "first" else int(f)) for f in C["shots"][s].get("stills", K["stills"]) if f == "first" or a < int(f) <= b]
     if not DRY and not tk(s, a, b, arm, seed).exists():
         pr = L3.subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1088", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "6", "-preset", "fast", "-pix_fmt", "yuv420p", str(v)], stdin=L3.subprocess.PIPE)
         for f in F:
-            pr.stdin.write(big(layout_frame(s, f, K["layout"])).tobytes())
+            pr.stdin.write(big(layout_frame(s, f, K["layout"], K.get("layout_from"))).tobytes())
         pr.stdin.close()
         assert pr.wait() == 0
         if hv:                                                                              # these frames of the half-size take, 960 x 544
@@ -134,7 +134,7 @@ def run_l2r(s, a, b, arm, seed):
                     continue
                 cv2.imwrite(str(q), big(LV.level(im[4:1084], L3.bgr(hv)[0][2:542])) if K.get("level") else im)       # its light and colour from the half-size take, so that nothing adds up from piece to piece
                 continue
-            cv2.imwrite(str(q), big(L3.rd((L3.ROOT / K["look_from"] if "look_from" in K else OUT / "out" / K["look"]) / f"{f:04d}.png")))
+            cv2.imwrite(str(q), big(L3.rd((L3.ROOT / K["look_from"] if "look_from" in K else OUT / "out" / K["look"].format(s=s)) / f"{f:04d}.png")))
     prompt = C["shots"][s].get("l2r_prompt") or L3.words(s)
     neg = C["negative"] + C["shots"][s].get("negative_add", "")
     LK.take("m5l5r", l2r(K, seed, LK.up(v, "m5l5_" + v.name, DRY), [(i, LK.up(q, "m5l5_" + q.name, DRY)) for i, q, _ in st], prompt, neg, len(F), LK.up(hv, "m5l5_" + hv.name, DRY) if hv else None), tk(s, a, b, arm, seed), {"seed": seed, "prompt": prompt, "negative": neg, "shot": s, "song_frames": [a, b], "arm": arm, **K}, DRY)

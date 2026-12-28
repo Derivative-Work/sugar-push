@@ -5300,3 +5300,10 @@ Human interventions 137; production log 238. Open: which of the four versions.
 - **The brightness to aim for is our render's,** not a photographed scene's: the real hall is about that dark while people dance. This takes back decisions 251's lift and the relit scene as the picture's light. `finish.py`'s "2015" look isn't used any more.
 - **The light comes from the render as light,** place by place, not only as a grade: a grade alone darkens the picture but leaves the light even.
 - **Proposed for the next cuts:** version D, the generator given the dim hall from the start, then the light matched to the render. New cuts are generated in any case, so it costs nothing more; the two takes there are would be made again.
+
+## 257. The look goes on cut by cut, version D (2026-12-28)
+
+Human interventions 138; production log 239. Closes the open question of decisions 256.
+- **Version D for every cut,** with the light taken from the installed video's own frames.
+- **As few stills as the cut allows:** each one more is a chance for somebody to change. One for a still camera, one more after a turn or where a face comes back into view.
+- **Codex's clothes and hair only on the main couple.** S1.4 has none, and its people came out real: for people who aren't in close-up, the kit's clothes under the guided stills are enough.

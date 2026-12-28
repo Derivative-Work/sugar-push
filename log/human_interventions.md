@@ -1756,3 +1756,10 @@ Append-only. Every human action: when, what, and why.
   - The photoreal takes so far (verse 1's wide and the sugar push) are too bright and too even beside our own renders. The renders' brightness is the right one: the real hall is about that dark while people dance. This changes the agent's reading of 123 and 124, which had the finish lift the light.
   - Several versions of the same take, for the human to choose from, before the look goes on to other cuts.
 - **Done by the agent:** installed, every step listed and reversible (decisions 255, production log 237). Four versions of the light on both takes, sent as two clips and two sheets of stills, D recommended (decisions 256, production log 238); the look waits for the choice.
+
+## 138. 2026-12-28 — The light: version D
+
+- **Shown before:** four versions of the light on the wide and the push (`renders/m5/look56/reel/light_versions_wide.mp4`, `light_versions_close.mp4`, two sheets of stills); asked which to use for the photoreal look on the remaining cuts.
+- **What** (verbatim): "Go ahead with D"
+- **Read as:** the generator gets the dim hall from the start and the light is then matched to our render, on every remaining cut. The look goes on now, verse 1 first.
+- **Done by the agent:** verse 1 made so, eight cuts, and sent with the music (`renders/m5/look/reel/verse1_look.mp4`); decisions 257, production log 239. The rest of the video follows cut by cut.

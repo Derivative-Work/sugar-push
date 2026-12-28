@@ -49425,3 +49425,60 @@ Three steps, all the agent's: the scene relit for the generator (production log 
 - `m5_look56_ref`: "Power, whole run: 984 s; GPU 40.493 Wh, mean 148.0 W, peak 352.03 W, peak 9349.0 MiB; UPS 94.343 Wh, mean 337.3 W, peak 576.0 W, 0 failed"
 - `m5_look56_dark1`: "Power, whole run: 298 s; GPU 24.235 Wh, mean 291.8 W, peak 579.78 W, peak 32030.0 MiB; UPS 39.722 Wh, mean 465.3 W, peak 765.0 W, 8 failed"
 - `m5_look56_dark2`: "Power, whole run: 76 s; GPU 5.195 Wh, mean 243.3 W, peak 578.62 W, peak 32030.0 MiB; UPS 8.235 Wh, mean 465.4 W, peak 765.0 W, 1 failed"
+
+## 239. 2026-12-28 — M5: the photoreal look on verse 1, light version D: eight cuts, 0:11 to 0:36, sent with the music (decisions 257; human interventions 138; Blender 5.2, Wan 2.2, LTX-2.5)
+
+The human: "Go ahead with D" (human interventions 138). 14:17 to 16:40.
+
+**One recipe for every cut** (`scripts/m5/look.py`, `look.sh`; settings `config/m5_look.json`, written by `look_cuts.py`; everything in `renders/m5/look/`)
+1. **Render:** the look's scene on the installed dance and camera, path traced, 64 samples (3.5 s a frame, or two cuts at once at 2.9), with Codex's clothes and hair on the main couple, built again for frames 356 to 1079 (`scratch/codex/look55/v1/`, 113 s, in its closed folder; the exported couple 0.0 mm off the scene).
+2. **Prep:** the layout under the hall's own light. The light now comes from the installed video's own frames, so no extra render is needed.
+3. **Stills:** guided Wan (arm st), 17 frames at a time, about 95 s each, one to three stills a cut; then `roomcolour.py`, and the hall's light on them.
+4. **Take:** LTX-2.5's Layout to Render, the whole cut in one piece at 1080p. 121 frames fit, so no cut has a join.
+5. **Finish:** the installed frames' light over the take (`mood.py`, look D). New in it: the bulbs as bright and white as the render's, and a tenth of the hall's haze in the blacks.
+- The couple are described once for all cuts, so that they stay the same two people.
+
+| Cut | Dance kept | Off | Mean light: installed, look (before the last change to the light pass) |
+|---|---|---|---|
+| S1.4 | 0.88 | 0.29 | 0.0175, 0.0162 |
+| S2.1 | 0.81 | 0.29 | 0.0471, 0.0427 |
+| S2.2 | 0.89 | 0.17 | 0.0297, 0.0284 |
+| S2.3 | 0.92 | 0.14 | 0.0321, 0.0298 |
+| S2.4 | 0.88 | 0.29 | 0.0064, 0.0058 |
+| S2.5 | 0.87 | 0.21 | 0.0492, 0.0422 |
+| S2.7 | 0.88 | 0.16 | not measured |
+| S2.8 | 0.81 | 0.33 | not measured |
+
+(`motion53.py` against the dark layout. S2.1 and S2.8 are the two cuts with fast turns.)
+
+**Made again**
+- **S2.1:** at 465 his face came out from behind the arm smeared, with dark lines across it. With a still at that frame it holds. A red smear on cheek and lip in 463 to 469 was taken back to the colour of his skin ("calm" in `look.py`): nothing on a face may read as a wound.
+- **S2.7, S2.8:** seed 139 changed the follow's skin and features from still to still and made his jacket shiny, once teal. Seed 138, "the same white woman with fair skin from first to last" and a matte wool suit put it right. S2.8 again without the still at 1051, in which a background dancer went bald.
+- **S2.4:** the new floor is nearly black from above. Rendered again with the hall's own floor (`r56/look56_over.json`), for this and the later overheads.
+- **S1.4:** the camcorder's red light came out as a glowing ball; that piece of the still is our render's.
+
+**Sent:** `renders/m5/look/reel/verse1_look.mp4` (0:10.7 to 0:35.9, 1080p, music and on-screen text; `look_edit.py`).
+
+**Faults left:** his tie changes from burgundy to black within S2.1; background dancers' clothes differ from cut to cut; the overhead is dim, as in the installed video; the on-screen text is still the 960-pixel version, enlarged.
+
+**Not in it:** S2.6, the window. The shot list wants her fingertips on the fogged glass, and our render has no hand there.
+
+**Slips:** the first still of S2.1 failed because a folder was missing; two renders refused to start because the agent's own test frames were in the way (moved aside). Tries that were replaced are in `renders/m5/look/old/`.
+
+**Power:**
+- `m5_look_render_S2-1_t1`: "Power, whole run: 81 s; GPU 1.68 Wh, mean 74.3 W, peak 368.71 W, peak 8380.0 MiB; UPS 6.536 Wh, mean 269.5 W, peak 585.0 W, 0 failed"
+- `m5_look_render_S2-5_t1`: "Power, whole run: 81 s; GPU 1.112 Wh, mean 49.5 W, peak 359.81 W, peak 8190.0 MiB; UPS 5.418 Wh, mean 252.4 W, peak 549.0 W, 1 failed"
+- `m5_look_render_v1`: "Power, whole run: 1105 s; GPU 86.656 Wh, mean 282.0 W, peak 402.32 W, peak 16246.0 MiB; UPS 161.978 Wh, mean 487.9 W, peak 702.0 W, 3 failed"
+- `m5_look_render_v1b`: "Power, whole run: 1270 s; GPU 95.82 Wh, mean 271.4 W, peak 422.87 W, peak 16339.0 MiB; UPS 182.64 Wh, mean 571.4 W, peak 720.0 W, 4 failed"
+- `m5_look_stills_S2-1_S2-2_S2-3_S2-5_S2-7_S2-8_S2-4_S1-4`: "Power, whole run: 2470 s; GPU 298.546 Wh, mean 435.0 W, peak 582.33 W, peak 32058.0 MiB; UPS 411.522 Wh, mean 699.1 W, peak 837.0 W, 61 failed"
+- `m5_look_stills_S2-1_w401`: "Power, whole run: 121 s; GPU 13.198 Wh, mean 389.7 W, peak 577.02 W, peak 31132.0 MiB; UPS 18.44 Wh, mean 634.8 W, peak 747.0 W, 1 failed"
+- `m5_look_stills_S2-7_S2-8_s138`: "Power, whole run: 541 s; GPU 64.865 Wh, mean 430.8 W, peak 579.33 W, peak 31016.0 MiB; UPS 89.4 Wh, mean 694.2 W, peak 855.0 W, 11 failed"
+- `m5_look_stills_S2-7_S2-8_s140`: "Power, whole run: 542 s; GPU 64.412 Wh, mean 427.0 W, peak 578.04 W, peak 30856.0 MiB; UPS 88.948 Wh, mean 704.9 W, peak 792.0 W, 19 failed"
+- `m5_look_take_S2-1_S2-2_S2-3_S2-5_S1-4`: "Power, whole run: 587 s; GPU 59.906 Wh, mean 366.7 W, peak 582.94 W, peak 32024.0 MiB; UPS 87.482 Wh, mean 643.6 W, peak 774.0 W, 17 failed"
+- `m5_look_render_S2-4`: "Power, whole run: 321 s; GPU 14.823 Wh, mean 165.8 W, peak 369.82 W, peak 8251.0 MiB; UPS 31.715 Wh, mean 319.2 W, peak 531.0 W, 3 failed"
+- `m5_look_stills_S2-4`: "Power, whole run: 122 s; GPU 13.601 Wh, mean 398.1 W, peak 579.1 W, peak 29436.0 MiB; UPS 18.297 Wh, mean 538.6 W, peak 765.0 W, 5 failed"
+- `m5_look_take_S2-4`: "Power, whole run: 106 s; GPU 9.048 Wh, mean 304.5 W, peak 581.53 W, peak 31840.0 MiB; UPS 13.731 Wh, mean 503.2 W, peak 774.0 W, 2 failed"
+- `m5_look_take_S2-7_S2-8`: "Power, whole run: 242 s; GPU 17.951 Wh, mean 265.9 W, peak 578.42 W, peak 31836.0 MiB; UPS 31.137 Wh, mean 475.5 W, peak 855.0 W, 2 failed"
+- `m5_look_take_S2-1_b`: "Power, whole run: 205 s; GPU 17.502 Wh, mean 307.3 W, peak 579.54 W, peak 32024.0 MiB; UPS 30.122 Wh, mean 490.0 W, peak 846.0 W, 2 failed"
+- `m5_look_take_S2-8_b`: "Power, whole run: 99 s; GPU 7.355 Wh, mean 265.0 W, peak 578.15 W, peak 31528.0 MiB; UPS 12.275 Wh, mean 390.7 W, peak 765.0 W, 1 failed"
+- The export, Codex's rebuild, `mood.py` and the edit ran on the processor and weren't power-logged.

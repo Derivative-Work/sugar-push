@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_render_S2-1_t1",
+  "run": {
+    "window": [
+      "2026-12-28T14:21:47-05:00",
+      "2026-12-28T14:23:08-05:00"
+    ],
+    "seconds": 81.0,
+    "gpu": {
+      "energy_wh": 1.68,
+      "samples": 82,
+      "peak_power_w": 368.71,
+      "mean_power_w": 74.3,
+      "peak_mem_mib": 8380.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 6.536,
+      "samples": 75,
+      "failed_samples": 0,
+      "peak_power_w": 585.0,
+      "mean_power_w": 269.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T14:21:50-05:00",
+        "2026-12-28T14:23:05-05:00"
+      ],
+      "seconds": 75.0,
+      "gpu": {
+        "energy_wh": 1.555,
+        "samples": 75,
+        "peak_power_w": 368.71,
+        "mean_power_w": 76.1,
+        "peak_mem_mib": 8380.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 5.973,
+        "samples": 70,
+        "failed_samples": 0,
+        "peak_power_w": 585.0,
+        "mean_power_w": 273.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r50/guard.sh 'blender -b --factory-startup -t 12 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 scratch/m5_review/r50/look51_S2.2_codex.json --wear codex:scratch/codex/look55/v1/couple_codex.blend --traced 96 --what shot --shot S2.1 --frames 401-403 --out renders/m5/look/render/S2.1 2>&1 | grep --line-buffered \"LOOK51\\|rror\\|File\"'"
+    }
+  ]
+}

@@ -40,7 +40,7 @@ def mood(im, ref, L, n):
         a, b = (wide(np.minimum(v, .6), L["radius"] * k) + e for v in (T, R))
         ca, cb = (wide(np.minimum(v, .6), L["tint_radius"] * k) + e for v in (T, R))
     ya, yb = a @ Y, b @ Y
-    light = np.clip(yb / ya, .02, 2.5) ** L["light"]                                      # how bright, at each place
+    light = np.clip(yb / ya, .02, L.get("most", 2.5)) ** L["light"]                                      # how bright, at each place
     tint = ((cb / (cb @ Y)[..., None]) / (ca / (ca @ Y)[..., None])) ** L["colour"]       # and which colour the light has there
     x = T * light[..., None] * np.clip(tint, .2, 3)
     if L["pink"] < 1 and "_grade" not in L:                                              # the generator's pink rims and plum walls: no bluer against green than the render is there (a little room left)
@@ -55,7 +55,13 @@ def mood(im, ref, L, n):
         x *= np.clip(q, .4, 1.6)[..., None]
         y = x @ Y
     x = np.maximum(y[..., None] + (x - y[..., None]) * L["saturation"], 0)
-    x = x * (1 - lamp[..., None]) + np.maximum(x * .5, yT[..., None] * np.array(L["lamps"], np.float32)) * lamp[..., None]
+    if L.get("haze"):                                                                   # the hall's haze: a little of the broad light lies over everything, so that the dark isn't empty
+        x = x * (1 - L["haze"]) + b * L["haze"]
+    c, w = np.array(L["lamps"], np.float32), yT
+    if L.get("core"):                                                                   # the bulbs themselves as bright and as white as the render's
+        k_ = ss(yR, .6, .92)[..., None] * L["core"]
+        c, w = c * (1 - k_) + np.array([.74, .92, 1.0], np.float32) * k_, np.maximum(yT, yR * (1 + .5 * k_[..., 0]))
+    x = x * (1 - lamp[..., None]) + np.maximum(x * .5, w[..., None] * c) * lamp[..., None]
     g = np.maximum(x - .35, 0)                                                          # the glow round the lamps
     x += cv2.GaussianBlur(g, (0, 0), 9 * k) * np.array([.06, .2, .5], np.float32) * L["glow"] + wide(g, 60 * k) * np.array([.05, .16, .34], np.float32) * L["glow"]
     s = L["shoulder"]
@@ -85,6 +91,8 @@ if __name__ == "__main__":
     cv2.setNumThreads(1)                                                                # (before the fork: the workers would wait for its threads for ever)
     src, ren, out = (Path(x) for x in sys.argv[1:4])
     L = {**C["looks"]["base"], **C["looks"][sys.argv[sys.argv.index("--look") + 1]]}
+    if "--most" in sys.argv:                                                            # how many times brighter a place may get (a floor that came out black from above)
+        L["most"] = float(sys.argv[sys.argv.index("--most") + 1])
     out.mkdir(parents=True, exist_ok=False)
     J = [(p, ren, out, L) for p in sorted(src.glob("*.png")) if (ren / p.name).exists()]
     if L.get("grade_only"):

@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S2-1_S2-2_S2-3_S2-5_S2-7_S2-8_S2-4_S1-4",
+  "run": {
+    "window": [
+      "2026-12-28T15:04:50-05:00",
+      "2026-12-28T15:45:59-05:00"
+    ],
+    "seconds": 2469.6,
+    "gpu": {
+      "energy_wh": 298.546,
+      "samples": 2470,
+      "peak_power_w": 582.33,
+      "mean_power_w": 435.0,
+      "peak_mem_mib": 32058.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 411.522,
+      "samples": 2388,
+      "failed_samples": 61,
+      "peak_power_w": 837.0,
+      "mean_power_w": 699.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T15:04:53-05:00",
+        "2026-12-28T15:45:57-05:00"
+      ],
+      "seconds": 2464.0,
+      "gpu": {
+        "energy_wh": 298.485,
+        "samples": 2464,
+        "peak_power_w": 582.33,
+        "mean_power_w": 436.0,
+        "peak_mem_mib": 32058.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 411.202,
+        "samples": 2385,
+        "failed_samples": 61,
+        "peak_power_w": 837.0,
+        "mean_power_w": 699.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S2.1 --span 401-417 --arms st --seed 139\" \"join S2.1 --span 401-417 --arms st --seed 139 --more\" \"run S2.1 --span 457-473 --arms st --seed 139\" \"join S2.1 --span 457-473 --arms st --seed 139 --more\" \"run S2.1 --span 505-521 --arms st --seed 139\" \"join S2.1 --span 505-521 --arms st --seed 139 --more\" \"run S2.2 --span 521-537 --arms st --seed 139\" \"join S2.2 --span 521-537 --arms st --seed 139 --more\" \"run S2.2 --span 577-593 --arms st --seed 139\" \"join S2.2 --span 577-593 --arms st --seed 139 --more\" \"run S2.2 --span 609-625 --arms st --seed 139\" \"join S2.2 --span 609-625 --arms st --seed 139 --more\" \"run S2.3 --span 620-636 --arms st --seed 139\" \"join S2.3 --span 620-636 --arms st --seed 139 --more\" \"run S2.3 --span 660-676 --arms st --seed 139\" \"join S2.3 --span 660-676 --arms st --seed 139 --more\" \"run S2.3 --span 684-700 --arms st --seed 139\" \"join S2.3 --span 684-700 --arms st --seed 139 --more\" \"run S2.5 --span 780-796 --arms st --seed 139\" \"join S2.5 --span 780-796 --arms st --seed 139 --more\" \"run S2.5 --span 821-837 --arms st --seed 139\" \"join S2.5 --span 821-837 --arms st --seed 139 --more\" \"run S2.5 --span 868-884 --arms st --seed 139\" \"join S2.5 --span 868-884 --arms st --seed 139 --more\" \"run S2.7 --span 939-955 --arms st --seed 139\" \"join S2.7 --span 939-955 --arms st --seed 139 --more\" \"run S2.7 --span 979-995 --arms st --seed 139\" \"join S2.7 --span 979-995 --arms st --seed 139 --more\" \"run S2.7 --span 1003-1019 --arms st --seed 139\" \"join S2.7 --span 1003-1019 --arms st --seed 139 --more\" \"run S2.8 --span 1019-1035 --arms st --seed 139\" \"join S2.8 --span 1019-1035 --arms st --seed 139 --more\" \"run S2.8 --span 1043-1059 --arms st --seed 139\" \"join S2.8 --span 1043-1059 --arms st --seed 139 --more\" \"run S2.8 --span 1061-1077 --arms st --seed 139\" \"join S2.8 --span 1061-1077 --arms st --seed 139 --more\" \"run S2.4 --span 700-716 --arms st --seed 139\" \"join S2.4 --span 700-716 --arms st --seed 139 --more\" \"run S2.4 --span 732-748 --arms st --seed 139\" \"join S2.4 --span 732-748 --arms st --seed 139 --more\" \"run S2.4 --span 764-780 --arms st --seed 139\" \"join S2.4 --span 764-780 --arms st --seed 139 --more\" \"run S1.4 --span 322-338 --arms st --seed 139\" \"join S1.4 --span 322-338 --arms st --seed 139 --more\" \"run S1.4 --span 346-362 --arms st --seed 139\" \"join S1.4 --span 346-362 --arms st --seed 139 --more\" \"run S1.4 --span 378-394 --arms st --seed 139\" \"join S1.4 --span 378-394 --arms st --seed 139 --more\""
+    }
+  ]
+}

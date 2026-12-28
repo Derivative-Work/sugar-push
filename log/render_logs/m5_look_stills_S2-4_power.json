@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S2-4",
+  "run": {
+    "window": [
+      "2026-12-28T16:21:48-05:00",
+      "2026-12-28T16:23:50-05:00"
+    ],
+    "seconds": 122.1,
+    "gpu": {
+      "energy_wh": 13.601,
+      "samples": 123,
+      "peak_power_w": 579.1,
+      "mean_power_w": 398.1,
+      "peak_mem_mib": 29436.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 18.297,
+      "samples": 39,
+      "failed_samples": 5,
+      "peak_power_w": 765.0,
+      "mean_power_w": 538.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T16:21:51-05:00",
+        "2026-12-28T16:23:47-05:00"
+      ],
+      "seconds": 116.0,
+      "gpu": {
+        "energy_wh": 13.542,
+        "samples": 116,
+        "peak_power_w": 579.1,
+        "mean_power_w": 420.5,
+        "peak_mem_mib": 29436.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 18.203,
+        "samples": 38,
+        "failed_samples": 5,
+        "peak_power_w": 765.0,
+        "mean_power_w": 547.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S2.4 --span 700-716 --arms st --seed 139\" \"join S2.4 --span 700-716 --arms st --seed 139 --more\""
+    }
+  ]
+}

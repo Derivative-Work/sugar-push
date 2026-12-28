@@ -23,9 +23,9 @@ sys.path[:0] = [str(ROOT / "scripts/m5"), str(ROOT / "scripts")]
 import vidtest as VT  # noqa: E402
 
 LK, G, o = VT.LK, VT.G, VT.o
-C = json.loads((ROOT / "config/m5_looktest3.json").read_text())
-OUT, GEN = ROOT / "renders/m5/looktest3", ROOT / "assets/gen/m5/looktest3"
-LK.OUT, LK.PROMPT_LOG = OUT, ROOT / "log/prompts/m5_looktest3.md"
+C = json.loads((ROOT / os.environ.get("M5_LOOK", "config/m5_looktest3.json")).read_text())        # (the video itself: config/m5_look.json, through scripts/m5/look.py)
+OUT, GEN = ROOT / C.get("out", "renders/m5/looktest3"), ROOT / C.get("gen", "assets/gen/m5/looktest3")
+LK.OUT, LK.PROMPT_LOG = OUT, ROOT / C.get("prompts", "log/prompts/m5_looktest3.md")
 A = C["wan"]
 W, H = 1280, 720
 ARM = "wan80"
