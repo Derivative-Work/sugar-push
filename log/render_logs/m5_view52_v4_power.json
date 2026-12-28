@@ -1,0 +1,56 @@
+{
+  "name": "m5_view52_v4",
+  "run": {
+    "window": [
+      "2026-12-27T21:37:33-05:00",
+      "2026-12-27T21:38:09-05:00"
+    ],
+    "seconds": 36.0,
+    "gpu": {
+      "energy_wh": 0.669,
+      "samples": 37,
+      "peak_power_w": 215.77,
+      "mean_power_w": 65.7,
+      "peak_mem_mib": 4081.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 2.012,
+      "samples": 27,
+      "failed_samples": 1,
+      "peak_power_w": 432.0,
+      "mean_power_w": 234.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T21:37:36-05:00",
+        "2026-12-27T21:38:06-05:00"
+      ],
+      "seconds": 30.0,
+      "gpu": {
+        "energy_wh": 0.623,
+        "samples": 30,
+        "peak_power_w": 215.77,
+        "mean_power_w": 75.5,
+        "peak_mem_mib": 4081.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 1.8,
+        "samples": 23,
+        "failed_samples": 1,
+        "peak_power_w": 432.0,
+        "mean_power_w": 251.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh \"blender -b renders/m5/look55/kit/S2.2_couple.blend --python-exit-code 1 --python scratch/m5_review/r52/view52.py -- renders/m5/look55/view/v4 1280 96 521 560 590 619 --ver v4 2>&1 | grep \\\"VIEW\\\\|WEAR\\\"\""
+    }
+  ]
+}

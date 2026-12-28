@@ -1,0 +1,56 @@
+{
+  "name": "m5_look3_ef",
+  "run": {
+    "window": [
+      "2026-12-27T19:25:35-05:00",
+      "2026-12-27T20:19:05-05:00"
+    ],
+    "seconds": 3210.0,
+    "gpu": {
+      "energy_wh": 503.472,
+      "samples": 3210,
+      "peak_power_w": 584.39,
+      "mean_power_w": 564.5,
+      "peak_mem_mib": 26795.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 701.139,
+      "samples": 3198,
+      "failed_samples": 1,
+      "peak_power_w": 945.0,
+      "mean_power_w": 789.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T19:25:38-05:00",
+        "2026-12-27T20:19:02-05:00"
+      ],
+      "seconds": 3204.0,
+      "gpu": {
+        "energy_wh": 503.411,
+        "samples": 3203,
+        "peak_power_w": 584.39,
+        "mean_power_w": 565.6,
+        "peak_mem_mib": 26795.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 700.648,
+        "samples": 3193,
+        "failed_samples": 1,
+        "peak_power_w": 945.0,
+        "mean_power_w": 790.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/look3_run.sh \"run S2.2 --rev e --seed 139\" \"run S2.2 --rev f --seed 139\""
+    }
+  ]
+}

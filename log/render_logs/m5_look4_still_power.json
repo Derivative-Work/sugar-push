@@ -1,0 +1,56 @@
+{
+  "name": "m5_look4_still",
+  "run": {
+    "window": [
+      "2026-12-27T20:19:57-05:00",
+      "2026-12-27T20:21:13-05:00"
+    ],
+    "seconds": 76.1,
+    "gpu": {
+      "energy_wh": 5.981,
+      "samples": 77,
+      "peak_power_w": 579.34,
+      "mean_power_w": 279.9,
+      "peak_mem_mib": 29947.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 10.022,
+      "samples": 39,
+      "failed_samples": 1,
+      "peak_power_w": 927.0,
+      "mean_power_w": 529.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T20:20:00-05:00",
+        "2026-12-27T20:21:11-05:00"
+      ],
+      "seconds": 71.0,
+      "gpu": {
+        "energy_wh": 5.928,
+        "samples": 71,
+        "peak_power_w": 579.34,
+        "mean_power_w": 301.0,
+        "peak_mem_mib": 29947.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 9.648,
+        "samples": 36,
+        "failed_samples": 1,
+        "peak_power_w": 927.0,
+        "mean_power_w": 551.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/look4.py bash scratch/m5_review/r50/look3_run.sh \"still S2.2 --rev f --seed 139 --from renders/m5/looktest3/out/S2.2_wan80f_s139\""
+    }
+  ]
+}

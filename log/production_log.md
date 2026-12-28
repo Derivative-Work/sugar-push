@@ -49124,3 +49124,64 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - `m5_look3_c`: "Power, whole run: 944 s; GPU 137.804 Wh, mean 524.9 W, peak 581.93 W, peak 31451.0 MiB; UPS 189.163 Wh, mean 734.3 W, peak 837.0 W, ONLINE, 3 failed"
 - `m5_look3_d`: "Power, whole run: 3414 s; GPU 482.559 Wh, mean 508.8 W, peak 582.59 W, peak 32045.0 MiB; UPS 662.96 Wh, mean 720.4 W, peak 837.0 W, ONLINE, 6 failed"
 - On `kepler` (GPU only, no UPS there): `k_r50_t1` "178 s; GPU 1.886 Wh"; `k_r50_in2` "2743 s; GPU 63.011 Wh"; `k_r50_in3` "12774 s; GPU 251.48 Wh, mean 70.9 W, peak 104.93 W"; `k_r50_suit1` "511 s; GPU 5.024 Wh"; `k_r50_suit2` "468 s; GPU 4.699 Wh". `k_r50_in1` and `k_r50_suit3` were stopped and have no sum.
+
+## 233. 2026-12-27 — M5: real light, a real dance floor, real clothes and hair on the main couple's cut, and the dance kept under the look (by the agent and Codex; decisions 251; human interventions 123 to 129; Blender 5.2, Wan 2.2, FLUX.2 [dev], LTX-2.3, LTX-2.5, GPT-6.3 Astra in Codex)
+
+2026-12-27 18:30 to 22:50. All on S2.2 (521 to 619). Nothing is installed. kepler was given back in the middle (human interventions 125, 126).
+
+**1 to 3, the finish, the light and the floor, Wan freer:**
+- **Floor** (`scratch/m5_review/r50/floor51.py`): strip maple, 57 mm, random lengths, laid tight with the seams filled, worn along the slots, scratched, an uneven finish. The old one was 90 mm planks with dark 3.5 mm gaps.
+- **Light** (`look51.py`, `look51_S2.2*.json`): the hall's lights down to 28 to 50 %, haze to a fifth or a third, the arch up, and three lamps of our own on the couple (both sides and behind).
+- **Finish** (`scripts/m5/finish.py`, `config/m5_finish.json`): exposure, black point, balance, a film curve, glow, soft edges, grain. The same for every frame of a cut.
+- **Wan:** e (clothes and hair at sigma 0.90, the rest 0.80) and f (all at 0.90), hands held at 0.56. Both sent. f jumps at 596, where its second window starts.
+
+**4, depth and a still** (`scripts/m5/look4.py`, the VACE low-noise model, 17.35 GB, sha256 ca55a5cc...): FLUX.2 over f's first frame, then VACE at 0.90 under our depth. A good picture, but it leaves the still at once (a jump at the second frame). Sent with that frame replaced.
+
+**5, clothes and hair, twice from one brief** (`log/prompts/codex/m5_01_clothes_hair.md`; the couple alone in a file, `export55.py`, 0.0 mm off the scene at three frames):
+- **Codex** (`scratch/codex/run_codex.sh`; 19:53 to 20:49): shut in its own folder by a permission profile, tested first: the private photos, the other projects, its own sign-in file and the network were all out of reach. Report and scripts in `log/codex/`. It says no garment touches skin or shoes on any of 146 frames; the agent has not checked that itself. Its folds are made from the pose, not simulated.
+- **Ours** (`scratch/m5_review/r52/`): hair as 900 guides under a small solver and 52,000 strands; clothes in Blender's cloth solver, four tries (his trousers fell off in the second). Taken: her fourth, his third. Behind Codex's: thin sleeves, a pinched jacket.
+- **Path tracing** (`look51.py --traced 160`): 5 to 8 s a frame at 1280 x 720 against about 2 with EEVEE, and hair needs it.
+
+**Wan on Codex's version** (g: people 0.90, room 0.85): the human's word is that the photorealism is there, but the lead's head shakes and the crowd no longer dances (human interventions 127). No still showed it.
+
+**The movement, measured from now on:** `motion51.py` (optical flow per person against the render) and `headlock51.py` (how the head sits on the render's from frame to frame). Two clean renders of the same dance against each other: crowd kept 0.79, off 0.24; his head 0.36 px, 0.40 degrees.
+
+| 545 to 593 | Crowd kept | Off | His head, px / degrees | Seconds |
+|---|---|---|---|---|
+| g, the last version | 0.66 | 0.61 | 1.21 / 0.96 | - |
+| Wan from the render, sigma 0.65 | 0.84 | 0.23 | 0.77 / 0.61 | - |
+| Wan, 0.75 | 0.82 | 0.29 | 1.05 / 0.91 | - |
+| VACE, the render's grey over it, 0.85 | 0.90 | 0.20 | 0.51 / 0.39 | - |
+| VACE, its edges, 0.85 | 0.85 | 0.26 | 0.48 / 0.39 | - |
+| **VACE, grey at 0.7, sigma 0.90** | **0.89** | **0.21** | **0.66 / 0.58** | - |
+| LTX-2.3, 3DREAL, a still, from noise | 0.89 | 0.34 | 0.47 / 0.29 | 50 |
+| the same without the still | 0.87 | 0.27 | 0.30 / 0.19 | 34 |
+| 3DREAL, a still, from the render at 0.909 | 0.91 | 0.35 | 0.29 / 0.17 | 17 |
+| 3DREAL, from the render at 0.725 | 0.93 | 0.18 | 0.24 / 0.16 | 12 |
+| **LTX-2.3, our edges and a still** | **0.83** | **0.41** | **0.36 / 0.40** | 31 |
+| LTX-2.5, 3DREAL, a still, from noise | 0.91 | 0.29 | 0.49 / 0.19 | 28 |
+| LTX-2.5, 3DREAL, a still, from 0.909 | 0.92 | 0.25 | 0.39 / 0.25 | 9 |
+| **LTX-2.5, our edges and a still** | **0.80** | **0.40** | **0.47 / 0.53** | 19 |
+| LTX-2.5, 3DREAL, from 0.725 | 0.90 | 0.17 | 0.26 / 0.14 | 15 |
+
+- **By eye, on stills:** the two LTX versions with our edges look the most like film, because the still (g's own frame 545) carries the look. Their hands close into a grip, and the crowd is g's people, not ours. The 3DREAL ones keep the kit's faces. The guided Wan keeps our cast and the open hands, and looks a little less real than g.
+- **LTX-2.5 runs here:** 21.5 GB model and 15.4 GB encoder, both int8, in ComfyUI 0.42.1. 40 GB downloaded (human interventions 129). Layout to Render, the add-on made for this, is still behind terms on its own page.
+
+**The heels** the human saw were Wan's: our render has flat trainers, and she is up on the balls of her feet. To be held to the render on S8.4. The trainers in the people kit also carry brand-like stripes; Codex covered them on the couple, the crowd's are still there.
+
+**Slips:** a render was skipped because an earlier one's frames were in its folder; a run of our own version was stopped, because it had g's fault; `motion51.py` came only after the human had seen the fault.
+
+**Output:** `renders/m5/look51/`, `renders/m5/look55/`, `renders/m5/looktest3/out/` and `reel/`, `assets/gen/m5/looktest3/`. Prompts: `log/prompts/m5_looktest3.md`, `log/prompts/codex/`. Codex's processor time wasn't power-logged, nor were our cloth and hair solves.
+
+**Power:**
+- `m5_look51_S22`: "Power, whole run: 277 s; GPU 7.996 Wh, mean 104.0 W, peak 179.28 W, peak 7783.0 MiB; UPS 23.17 Wh, mean 294.0 W, peak 432.0 W, ONLINE, 1 failed"
+- `m5_look3_ef`: "Power, whole run: 3210 s; GPU 503.472 Wh, mean 564.5 W, peak 584.39 W, peak 26795.0 MiB; UPS 701.139 Wh, mean 789.7 W, peak 945.0 W, ONLINE, 1 failed"
+- `m5_look4_still`: "Power, whole run: 76 s; GPU 5.981 Wh, mean 279.9 W, peak 579.34 W, peak 29947.0 MiB; UPS 10.022 Wh, mean 529.4 W, peak 927.0 W, ONLINE, 1 failed"
+- `m5_look4_vace1`: "Power, whole run: 1450 s; GPU 223.62 Wh, mean 554.9 W, peak 585.36 W, peak 27581.0 MiB; UPS 344.995 Wh, mean 863.8 W, peak 945.0 W, ONLINE, 0 failed"
+- `m5_look51_codex2`: "Power, whole run: 684 s; GPU 50.108 Wh, mean 263.7 W, peak 402.18 W, peak 8138.0 MiB; UPS 95.088 Wh, mean 489.2 W, peak 648.0 W, ONLINE, 0 failed"
+- `m5_look3_g`: "Power, whole run: 1614 s; GPU 251.72 Wh, mean 561.3 W, peak 581.99 W, peak 27147.0 MiB; UPS 358.868 Wh, mean 814.2 W, peak 909.0 W, ONLINE, 5 failed"
+- `m5_look51_ours`: "Power, whole run: 908 s; GPU 60.435 Wh, mean 239.3 W, peak 368.36 W, peak 8152.0 MiB; UPS 97.346 Wh, mean 373.6 W, peak 621.0 W, ONLINE, 31 failed"
+- `m5_look5_a`: "Power, whole run: 1747 s; GPU 269.261 Wh, mean 554.4 W, peak 580.95 W, peak 29195.0 MiB; UPS 368.004 Wh, mean 765.8 W, peak 936.0 W, ONLINE, 7 failed"
+- `m5_look5_ltx`: "Power, whole run: 183 s; GPU 19.909 Wh, mean 391.7 W, peak 583.71 W, peak 31965.0 MiB; UPS 31.752 Wh, mean 610.4 W, peak 900.0 W, ONLINE, 1 failed"
+- `m5_look5_ltx25`: "Power, whole run: 106 s; GPU 7.605 Wh, mean 256.0 W, peak 579.93 W, peak 32061.0 MiB; UPS 14.06 Wh, mean 472.5 W, peak 819.0 W, ONLINE, 0 failed"
+- Short tests of a frame or two (`m5_look51_c` to `_cy3`, `m5_view52_*`) and those on kepler before it was given back (`k_r51_a`, `k_r51_b`) are in `log/render_logs/`.

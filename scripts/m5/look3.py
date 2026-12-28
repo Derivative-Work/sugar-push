@@ -92,6 +92,8 @@ def hold(s, f, ps):
     k, who = ids(s, f)
     m = np.full((H, W), BASE, np.float32)
     q = np.isin(k, [i for i, x in ps["objects"].items() if any(n in x["name"].lower() and p in ps["people"].get(x["person"], {"rig": ""})["rig"] for n, p in C["shots"][s].get("loose_objects", []))])
+    if C["shots"][s].get("loose_people"):                                                    # everybody, whole (and a little around them: new hair and clothes reach past the old outlines)
+        q = cv2.dilate((who > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
     if q.any():
         m += (1 - BASE) * cv2.GaussianBlur(q.astype(np.float32), (0, 0), 1.5)
     for name, sg in C["shots"][s].get("soft_people", {}).items():                            # let in only from their own sigma on (the clones: one face, one haircut, one set of clothes)
@@ -105,8 +107,8 @@ def hold(s, f, ps):
     return m
 
 
-def video(path, it):
-    q = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "4", "-preset",
+def video(path, it, h=None):
+    q = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{h or H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "4", "-preset",
                           "fast", "-pix_fmt", "yuv444p", str(path)], stdin=subprocess.PIPE)
     for im in it:
         q.stdin.write(im.astype(np.uint8).tobytes())

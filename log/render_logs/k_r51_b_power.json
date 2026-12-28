@@ -1,0 +1,52 @@
+{
+  "name": "k_r51_b",
+  "run": {
+    "window": [
+      "2026-12-27T18:58:46-05:00",
+      "2026-12-27T19:02:50-05:00"
+    ],
+    "seconds": 243.9,
+    "gpu": {
+      "energy_wh": 3.017,
+      "samples": 244,
+      "peak_power_w": 95.82,
+      "mean_power_w": 44.4,
+      "peak_mem_mib": 4027.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "failed_samples": 70,
+      "peak_power_w": null,
+      "mean_power_w": null,
+      "statuses": []
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T18:58:49-05:00",
+        "2026-12-27T19:02:48-05:00"
+      ],
+      "seconds": 239.0,
+      "gpu": {
+        "energy_wh": 2.959,
+        "samples": 238,
+        "peak_power_w": 95.82,
+        "mean_power_w": 44.8,
+        "peak_mem_mib": 4027.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 0,
+        "failed_samples": 69,
+        "peak_power_w": null,
+        "mean_power_w": null,
+        "statuses": []
+      },
+      "stage": "bash _kepler/jobs/k_r51_b.sh"
+    }
+  ]
+}

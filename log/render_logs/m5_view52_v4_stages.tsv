@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-27T21:37:36-05:00	2026-12-27T21:38:06-05:00	HEAVY=1 bash scratch/m5_review/r50/guard.sh "blender -b renders/m5/look55/kit/S2.2_couple.blend --python-exit-code 1 --python scratch/m5_review/r52/view52.py -- renders/m5/look55/view/v4 1280 96 521 560 590 619 --ver v4 2>&1 | grep \"VIEW\\|WEAR\""

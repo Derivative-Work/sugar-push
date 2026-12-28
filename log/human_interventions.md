@@ -1660,7 +1660,7 @@ Append-only. Every human action: when, what, and why.
   - Flat dance shoes on the Follow in every shot.
   - For 5, two versions of the same brief, ours and Codex's, both shown. What Codex needs of the project may go to it; the private photos never do.
   - The later years' look is a wish for the generated layer: early-AI faults, made on purpose. No CG look in any year.
-- **Done by the agent:** in work.
+- **Done by the agent:** options 1 to 5 on the main couple's cut, each sent as it was ready (production log 233, decisions 251). The flat shoes and the other cuts are still to do.
 
 ## 125. 2026-12-27 — kepler goes to another project; the work stays on this machine
 
@@ -1673,3 +1673,23 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Have you already copied everything you need from it? I need the space back"
 - **Read as:** our project folder on kepler can go, once everything in it is safe here.
 - **Done by the agent:** not everything had been copied: 11,054 files (12 GB, mostly older test renders and solves) were missing or different here. They are now in `scratch/kepler_copy_20261227/`, laid out as they were. All 85,269 files there (without Blender and the Python environment, which can be installed again) were compared by sha256 with what is here: 74,215 are in place, 11,054 in the copy, none missing. The list of its 28,459 links is kept beside them. Then `~/Projects/sugar-push` was removed on kepler, and nothing else; free space there went from 61 to 115 GB.
+
+## 127. 2026-12-27 — The photorealism is there; the lead's head shakes and the crowd no longer dances West Coast Swing
+
+- **Shown before:** the main couple's cut with Codex's clothes and hair, path traced, Wan at sigma 0.85 to 0.90 and the film finish (`renders/m5/looktest3/reel/couple_codex_wan.mp4`), and four stages of it together (`couple_codex_steps.mp4`).
+- **What** (verbatim): "The photorealism is there, but the lead's head is shaking in that video and the background dancers are not doing WCS anymore"
+- **Read as:** the look of that version is the target; the movement has to be the recorded dance again, for everybody in the picture.
+- **Done by the agent:** measured (`scratch/m5_review/r50/motion51.py`, optical flow per person against the render): his head turns 6 times as unsteadily as in the render, and the crowd keeps 70 % of the dance's movement, with 65 % as much again that isn't in it. The run of our own version at the same strength was stopped. In work: a strength or a steering that keeps this look and the dance.
+
+## 128. 2026-12-27 — LTX on this too, and is LTX-2.5 viable
+
+- **What** (verbatim): "Afterwards, also see what the currently-installed LTX can pull off with this. Let's also see if LTX-2.5 is viable"
+- **Read as:** after the five Wan tests of 127, the same piece of the cut through the installed LTX-2.3, judged on the look and the dance alike. For LTX-2.5: whether it can run here at all (size, memory, licence, support in ComfyUI, controls), found out first; nothing is downloaded before the human has seen the answer.
+- **Done by the agent:** LTX-2.3 five ways and LTX-2.5 four ways on the same second and a half (production log 233). LTX-2.5 runs here.
+
+## 129. 2026-12-27 — LTX-2.5 may be downloaded
+
+- **Shown before:** LTX-2.5 looks viable here; its Layout to Render add-on takes a 3D animation for the movement and a still for the look; about 41 GB; the files are behind terms on Hugging Face that share contact details with Lightricks.
+- **What** (verbatim): "Yes, go ahead. `hf` is authenticated"
+- **Read as:** the terms are accepted by the human, with their own account; the LTX-2.5 files named (about 41 GB) may be downloaded and tested.
+- **Done by the agent:** the LTX-2.5 model, its encoder, decoders and upscaler downloaded (40 GB). Layout to Render refused: its own page still wants the terms accepted, and the human was told.

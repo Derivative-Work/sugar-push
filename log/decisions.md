@@ -5248,3 +5248,12 @@ Human interventions 120; the test is production log 232. The human hasn't answer
 - **A cut in two pieces** goes on from the piece before, and the hand-over is let go over three latent frames, not at once.
 - **Faults in the render show up as faults in the look.** The smooth suits became see-through cloth and knitwear. The new suit cloth (`suit50.py`) should go into the shots when they are rendered for the final look.
 - **Open:** whether the human takes this look; whether the picture should be brighter overall (a grade, no new run); the push in at the end, put off by the human; the morph tests (decisions 249).
+
+## 251. The look after human interventions 123 to 129: what it is made of, and the dance comes first (2026-12-27)
+
+Replaces decisions 250's recommendation. The look the human wants is version g's (production log 233); the movement has to be the recorded dance for everybody in the picture.
+- **No CG look in any year.** Later years are to look like an early AI model, with its faults made on purpose (human interventions 124). The generated artifacts of the brief stay; the kit's look doesn't stand for them.
+- **The render carries more of it:** path traced, with an old maple dance floor with filled seams, lamps that shape the people, and clothes and hair of their own. Codex's version of the couple is ahead of ours.
+- **Movement is measured before anything is sent** (`motion51.py`, `headlock51.py`), against what two clean renders of one dance score. Stills can't show it: the human found it, not the agent.
+- **A model that starts from the render at a high sigma makes up its own dance.** It has to be guided by the render on every frame: its grey picture (Wan's VACE model) or its edges (LTX's union control).
+- **Open:** Wan guided (our cast, open hands, about 10 minutes a second and a half) or LTX with a still (more real, about 20 seconds, but the hands close and the crowd is the still's); LTX-2.5's Layout to Render; clothes and hair for the crowd; the hands held in LTX; flat shoes on S8.4; whether the full video of 2026-12-26 replaces the current one.
