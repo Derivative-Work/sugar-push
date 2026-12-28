@@ -5307,3 +5307,11 @@ Human interventions 138; production log 239. Closes the open question of decisio
 - **Version D for every cut,** with the light taken from the installed video's own frames.
 - **As few stills as the cut allows:** each one more is a chance for somebody to change. One for a still camera, one more after a turn or where a face comes back into view.
 - **Codex's clothes and hair only on the main couple.** S1.4 has none, and its people came out real: for people who aren't in close-up, the kit's clothes under the guided stills are enough.
+
+## 258. No flicker, and nothing redder than our render (2026-12-28)
+
+Human interventions 139; production log 240.
+- **Steadied over time, not rendered finer:** averaging along the movement does more than twelve times the samples, and costs no render time. The guides stay at 64 samples.
+- **People aren't steadied** beyond what already agrees from frame to frame: their detail is what makes them real.
+- **Little grain:** the hall is dark, and grain in the dark reads as flicker.
+- **A guard against red on skin** in every cut, because the generator paints it in fast movement and nothing on anybody may read as a wound.

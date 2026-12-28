@@ -1,0 +1,56 @@
+{
+  "name": "m5_look56_samples",
+  "run": {
+    "window": [
+      "2026-12-28T16:46:44-05:00",
+      "2026-12-28T16:55:06-05:00"
+    ],
+    "seconds": 502.1,
+    "gpu": {
+      "energy_wh": 32.753,
+      "samples": 503,
+      "peak_power_w": 390.07,
+      "mean_power_w": 234.4,
+      "peak_mem_mib": 8364.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 62.197,
+      "samples": 307,
+      "failed_samples": 2,
+      "peak_power_w": 621.0,
+      "mean_power_w": 424.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T16:46:47-05:00",
+        "2026-12-28T16:55:04-05:00"
+      ],
+      "seconds": 497.0,
+      "gpu": {
+        "energy_wh": 32.691,
+        "samples": 497,
+        "peak_power_w": 390.07,
+        "mean_power_w": 236.8,
+        "peak_mem_mib": 8364.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 61.836,
+        "samples": 303,
+        "failed_samples": 2,
+        "peak_power_w": 621.0,
+        "mean_power_w": 427.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r56/s56.sh"
+    }
+  ]
+}

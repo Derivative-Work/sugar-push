@@ -49482,3 +49482,44 @@ The human: "Go ahead with D" (human interventions 138). 14:17 to 16:40.
 - `m5_look_take_S2-1_b`: "Power, whole run: 205 s; GPU 17.502 Wh, mean 307.3 W, peak 579.54 W, peak 32024.0 MiB; UPS 30.122 Wh, mean 490.0 W, peak 846.0 W, 2 failed"
 - `m5_look_take_S2-8_b`: "Power, whole run: 99 s; GPU 7.355 Wh, mean 265.0 W, peak 578.15 W, peak 31528.0 MiB; UPS 12.275 Wh, mean 390.7 W, peak 765.0 W, 1 failed"
 - The export, Codex's rebuild, `mood.py` and the edit ran on the processor and weren't power-logged.
+
+## 240. 2026-12-28 — M5: the flicker in the floor: found in three places and taken out; verse 1 made again (decisions 258; human interventions 139; Blender 5.2, LTX-2.5)
+
+The human: "These are great, keep going", and flickering in the floor at the end, perhaps sparkle from too few samples in the render.
+
+**Measured on the floor alone** (`r56/ffloor.py`: each frame against its two neighbours, carried to it along the movement of our installed video; thousandths of the light there. Sparkle: share of the floor that jumps by over 12 %)
+
+| | S2.7 | S2.8 |
+|---|---|---|
+| Installed video | 3.4, 0.08 % | 4.0, 0.15 % |
+| Guide render, 64 samples | 12.7, 0.54 % | 11.2, 0.37 % |
+| Take, before the light pass | 10.3, 1.14 % | 10.6, 1.89 % |
+| As sent | 13.6, 2.14 % | 14.4, 3.02 % |
+| **Now** | **6.0, 0.23 %** | **5.4, 0.16 %** |
+
+**Three causes**
+1. **The guide render,** as the human thought. More samples help little: over the lower part of the picture 11.7 at 64, 9.0 at 256, 8.2 at 768 (frames 1040 to 1055 of S2.8).
+2. **The generator** shimmers on the shiny boards by itself: on a steady guide S2.7 was as before (9.9), S2.8 better (7.6).
+3. **The agent's film grain** in the light pass: on a floor this dark it doubled what was left (S2.7 from 4.9 to 10.5).
+
+**What was done**
+- `scripts/m5/steady.py` (new): averages a place over the frames around, found by the movement of our installed video, only where that video agrees with itself. The guide: 4 frames each way. The finished take: 5 frames each way where it nearly agrees with itself, so that faces, hair, hands and folds keep their own; the floor, known by moving as one flat plane, 9 frames each way.
+- Grain in look D halved, and to less than half in black (`config/m5_mood.json`).
+- Both steps are in `look.py` for every cut to come. All eight cuts of verse 1 generated again on steadied guides.
+- Others now, as sent before, installed: S1.4 6.7, 18.3, 3.2; S2.1 6.7, 13.7, 2.5; S2.2 5.4, 11.6, 4.3; S2.4 4.7, 14.9, 1.9. S2.3 and S2.5 show hardly any floor.
+
+**A red smear on her fingertips** in S2.5 at 832, which could read as blood. It was faintly in the version sent before, and the agent hadn't seen it. The light pass now lets nothing be more than a third redder than our render is in that place ("red" in `mood.py`), in every cut.
+
+**Sent:** `renders/m5/look/reel/verse1_look3.mp4`.
+
+**Corrected on the way:** the agent first took the generator to be copying the guide's flicker, and its first measure counted moving people as flicker.
+
+**Slip:** a stray call of `look.sh` for S9.9, which isn't in the list yet, made an empty power log; moved to `renders/m5/look/old/mistaken_run/`.
+
+**Begun:** the rotation and chorus 1: Codex's clothes built for 1033 to 2398 (`scratch/codex/look55/r1`, `c1`, `c1t`), 15 cuts described in `look_cuts.py`, their guides rendering (`look_render.sh`).
+
+**Power:**
+- `m5_look56_samples`: "Power, whole run: 502 s; GPU 32.753 Wh, mean 234.4 W, peak 390.07 W, peak 8364.0 MiB; UPS 62.197 Wh, mean 424.6 W, peak 621.0 W, 2 failed"
+- `m5_look_take_S2-7_S2-8_steady`: "Power, whole run: 227 s; GPU 17.252 Wh, mean 272.4 W, peak 578.65 W, peak 31969.0 MiB; UPS 34.717 Wh, mean 568.0 W, peak 945.0 W, 0 failed"
+- `m5_look_take_S2-1_S2-2_S2-3_S2-5_S1-4_S2-4_steady`: "Power, whole run: 663 s; GPU 69.848 Wh, mean 378.6 W, peak 584.25 W, peak 32062.0 MiB; UPS 111.979 Wh, mean 665.5 W, peak 846.0 W, 9 failed"
+- `steady.py`, `mood.py`, the measuring and Codex's builds ran on the processor and weren't power-logged.

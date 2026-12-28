@@ -80,6 +80,7 @@
     401,
     520
    ],
+   "end": 520,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -183,6 +184,7 @@
     521,
     619
    ],
+   "end": 619,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -211,6 +213,7 @@
     620,
     699
    ],
+   "end": 699,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -239,6 +242,7 @@
     780,
     878
    ],
+   "end": 878,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -269,6 +273,7 @@
     939,
     1018
    ],
+   "end": 1018,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -301,6 +306,7 @@
     1019,
     1077
    ],
+   "end": 1077,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -333,6 +339,7 @@
     700,
     779
    ],
+   "end": 779,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -360,6 +367,7 @@
     322,
     400
    ],
+   "end": 400,
    "year": "2015",
    "held_people": [
     "follow3",
@@ -423,6 +431,447 @@
      ]
     ]
    }
+  },
+  "S3.1": {
+   "frames": [
+    1078,
+    1166
+   ],
+   "cut": [
+    1078,
+    1162
+   ],
+   "end": 1162,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A wide shot from a low balcony over the whole dance floor of {look}, the camera turning slowly to the right. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. It is a class: some sixty couples, ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin, stand and walk in lines all over the floor, and the women move on down the line to the next man. In front on the right, seen from behind, the teacher, a woman with a short grey-brown bob in a grey trouser suit, holds one hand high with the palm open and lowers it. On the left in front a man in a black shirt with thin stripes holds hands with a Black woman with long dark hair in a grey top. Pools of light on the boards in the middle of the hall. All round, a gilded plaster balcony with round bulbs, wall lamps, strings of small bulbs overhead, a bar with bottles far at the back.",
+   "frames_from": "renders/m5/look/layout/S3.1",
+   "windows": [
+    1078
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S3.1.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, child, children",
+   "wear": "scratch/codex/look55/r1/couple_codex.blend"
+  },
+  "S3.2": {
+   "frames": [
+    1163,
+    1299
+   ],
+   "cut": [
+    1163,
+    1296
+   ],
+   "end": 1296,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A close shot from the waist up, long lens, shallow focus, the camera tracking slowly sideways, of a West Coast Swing couple in {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. On the left, in profile, his head cut by the top of the frame at first, a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie; on the right {follow}, facing him, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. She comes to him from the partner before; he takes her hand, raises it high and she turns once under his raised arm, her free hand open at her waist, and faces him again; he holds her hand lightly, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping. Out of focus behind them another man in a dark suit with short dark hair stands and dances, and other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, among them a Black woman with tied-back hair in a mauve top. A bright line of bulbs, a blank cream screen and a dark red wall, all blurred.",
+   "frames_from": "renders/m5/look/layout/S3.2",
+   "windows": [
+    1163,
+    1222,
+    1282
+   ],
+   "stills": [
+    "first",
+    "1230",
+    "1290"
+   ],
+   "hold_points": "renders/m5/look/pts/S3.2.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/r1/couple_codex.blend"
+  },
+  "S3.2a": {
+   "frames": [
+    1297,
+    1377
+   ],
+   "cut": [
+    1297,
+    1376
+   ],
+   "end": 1376,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A mid-shot with a long lens, the camera turning slowly along a line of dancers in {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. West Coast Swing couples stand one behind the other down the hall and the women pass on to the next man: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. In front, large and out of focus, a woman with long straight dark hair in a dark plum sports top, and a Black woman with dark hair in a braid in a mauve T-shirt; behind them a Black man with short grey hair in a green-and-white striped shirt and pale trousers, several men in dark suits, and {follow}, her very long dark-brown hair loose down her back to her waist; at the right edge a Black man with very short hair in a white T-shirt. Behind the dancers a dark stage with a blank cream screen, a line of bulbs, a dark red wall.",
+   "frames_from": "renders/m5/look/layout/S3.2a",
+   "windows": [
+    1297,
+    1342
+   ],
+   "stills": [
+    "first",
+    "1350"
+   ],
+   "hold_points": "renders/m5/look/pts/S3.2a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/r1/couple_codex.blend"
+  },
+  "S3.2b": {
+   "frames": [
+    1377,
+    1441
+   ],
+   "cut": [
+    1377,
+    1435
+   ],
+   "end": 1435,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still wide shot at eye level into {look}, the dance floor full of couples dancing West Coast Swing. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. Ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin, every couple taking hands at the same moment. In front on the left a tall Black man with short black hair in a lilac shirt with a Black woman with a ponytail, seen from behind, in a beige top; a woman in a striped blouse and a black skirt with a man in a brown shirt; in the middle, large, a young East Asian man with short black hair in a cream T-shirt and a Black woman with short hair in a dark striped shirt; on the right a man in a pale green tracksuit top with a white stripe. At the back a bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs, dark red drapes.",
+   "frames_from": "renders/m5/look/layout/S3.2b",
+   "windows": [
+    1377
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S3.2b.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, child, children",
+   "wear": "scratch/codex/look55/r1/couple_codex.blend"
+  },
+  "S4.1": {
+   "frames": [
+    1436,
+    1476
+   ],
+   "cut": [
+    1436,
+    1473
+   ],
+   "end": 1515,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A full-length wide shot, the camera tracking slowly sideways, of a West Coast Swing couple in {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. In the middle, against a bright pool of light on the boards, so that both are nearly silhouettes: on the left a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie, in brown leather shoes; on the right, facing him, {follow}, her very long dark-brown hair loose down her back to her waist, in flat dark trainers. They hold both hands at waist height, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; he steps straight back and she comes in toward him. Round them other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last: a man in a green-and-black striped shirt, a tall Black man in a dark brown shirt, a man in a pink long-sleeved sports top, a Black man in a pale yellow-green T-shirt and jeans. At the back a dark wall with wall lamps, a small red EXIT sign, shelves of bottles behind a bar, people at tables.",
+   "frames_from": "renders/m5/look/layout/S4.1",
+   "windows": [
+    1436
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.1.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend",
+   "hold": 1473
+  },
+  "S4.2": {
+   "frames": [
+    1516,
+    1596
+   ],
+   "cut": [
+    1516,
+    1595
+   ],
+   "end": 1595,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A very close shot of the joined hands of a West Coast Swing couple at waist height in {look}, long lens, very shallow focus, no faces in the picture. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. On the left the forearms, waist and hands of a white woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans; on the right the forearms and hands of a white man with light skin in a dark charcoal wool jacket with a white shirt cuff. His hands are sideways, thumbs straight up and clear; her fingers lie lightly over his; then their palms and fingers push softly against each other and let go. Nobody grips. Real skin: pores, fine creases at the knuckles, short plain nails, faint veins. Far out of focus behind them other couples dance before a cream screen.",
+   "frames_from": "renders/m5/look/layout/S4.2",
+   "windows": [
+    1516,
+    1556
+   ],
+   "stills": [
+    "first",
+    "1564"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.2.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, extra fingers, missing fingers, long nails, nail polish, rings, bruises, red marks",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend"
+  },
+  "S4.3": {
+   "frames": [
+    1596,
+    1676
+   ],
+   "cut": [
+    1596,
+    1675
+   ],
+   "end": 1675,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A low close shot at floor level of two dancers' feet and lower legs in {look}, the camera tracking slowly sideways, no faces in the picture. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. On the left a man's legs in dark charcoal wool trousers with brown leather lace-up shoes; on the right a woman's legs in dark blue jeans with flat dark-blue canvas trainers with flat soles. He steps back, she steps in, small quick steps, weight rolling through the feet. Pools of warm light and long shadows on the worn boards. Out of focus behind them other dancers' legs and shoes, red chairs and people sitting at tables.",
+   "frames_from": "renders/m5/look/layout/S4.3",
+   "windows": [
+    1596,
+    1644
+   ],
+   "stills": [
+    "first",
+    "1652"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.3.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, heels, high heels, bare feet, patches on trousers, torn trousers",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend"
+  },
+  "S4.4": {
+   "frames": [
+    1676,
+    1756
+   ],
+   "cut": [
+    1676,
+    1755
+   ],
+   "end": 1755,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still shot from high above, straight down on the dance floor of {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Couples dance West Coast Swing, seen from above: the tops of their heads, shoulders, arms, joined hands and shoes, long soft shadows on the boards. In the middle one couple dances along a thin straight line of pale blue-white light that lies on the boards: a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie, and {follow}. Around them ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin.",
+   "frames_from": "renders/m5/look/layout/S4.4",
+   "windows": [
+    1676
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.4.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend",
+   "scene": "scratch/m5_review/r56/look56_over.json"
+  },
+  "S4.5": {
+   "frames": [
+    1756,
+    1836
+   ],
+   "cut": [
+    1756,
+    1835
+   ],
+   "end": 1835,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still mid-shot at eye level in a corner of {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. In front on the left a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie, facing us, holds the hand of {follow}; she turns once under his raised arm, her very long dark-brown hair loose down her back to her waist, and then stands with her back to us, looking away from him toward the door. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last: a Black woman in a dark jacket with a tall Black man in a striped cardigan; a man in a brown shirt with a Black woman with a long braid in a mauve sports top; at the right edge a man in a pink long-sleeved sports top. At the back a brown door with a small red EXIT sign over it, a pale green coat on a stand, wall lamps, people at tables; above, a gilded plaster balcony with round bulbs, strings of small bulbs.",
+   "frames_from": "renders/m5/look/layout/S4.5",
+   "windows": [
+    1756,
+    1804
+   ],
+   "stills": [
+    "first",
+    "1812"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.5.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend",
+   "keep_sign": true
+  },
+  "S4.6": {
+   "frames": [
+    1836,
+    1916
+   ],
+   "cut": [
+    1836,
+    1915
+   ],
+   "end": 1915,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. In the middle, seen from behind, a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie; facing him, her face toward us over his shoulder, {follow}, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands at waist height, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; they come together, their palms press for a moment, and she is sent back. Behind them other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last: at the left edge a tall Black man in a striped cardigan and brown trousers; a man in a pink sports top, a Black man in a green striped shirt, a man in a mint-green shirt, at the right edge a Black man in a pale yellow-green T-shirt and jeans. At the back a bar with shelves of bottles, red chairs, dark red drapes, wall lamps.",
+   "frames_from": "renders/m5/look/layout/S4.6",
+   "windows": [
+    1836,
+    1884
+   ],
+   "stills": [
+    "first",
+    "1892"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.6.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend"
+  },
+  "S4.6a": {
+   "frames": [
+    1916,
+    2020
+   ],
+   "cut": [
+    1916,
+    2015
+   ],
+   "end": 2015,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A shot from a balcony down onto the dance floor of {look}, the camera turning slowly. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Close in front, a string of large glowing round bulbs runs across the picture from the lower left to the upper right, with a soft glow round each; below it couples dance West Coast Swing on the old boards, seen from above: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. Near us a man in a pink long-sleeved sports top dances with a Black man in a green striped shirt; a Black person in a pale yellow-green T-shirt and jeans; a man in a dark striped shirt; others in white, green, grey and mauve. Across the lower left corner a dark balcony rail, out of focus.",
+   "frames_from": "renders/m5/look/layout/S4.6a",
+   "windows": [
+    1916
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.6a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, child, children",
+   "wear": "none"
+  },
+  "S4.7": {
+   "frames": [
+    2016,
+    2080
+   ],
+   "cut": [
+    2016,
+    2075
+   ],
+   "end": 2075,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still shot from a balcony down onto a few couples on the dance floor of {look}, long lens. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Low in the middle a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie holds {follow} close, her very long dark-brown hair loose down her back to her waist; his face is by her ear, he says something to her, and they turn slowly together. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Around them other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last: a Black man with very short hair in a pale yellow-green T-shirt and jeans, seen from behind; a Black woman with a ponytail in a mauve top and mauve trousers, held by a partner in a dark suit at the right edge; others seen only from the waist down.",
+   "frames_from": "renders/m5/look/layout/S4.7",
+   "windows": [
+    2016,
+    2051
+   ],
+   "stills": [
+    "first",
+    "2059"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.7.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/c1t/couple_codex.blend"
+  },
+  "S4.7a": {
+   "frames": [
+    2076,
+    2196
+   ],
+   "cut": [
+    2076,
+    2196
+   ],
+   "end": 2196,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still wide shot from a balcony over the whole of {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The dance floor full of couples dancing West Coast Swing, all in the same slow push and pull, seen from above and far off: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin, in pink, green, white, black, grey and striped shirts, jeans and dark trousers. Two strings of glowing bulbs hang across the picture with a soft haze round them. At the back on the left a bulb-lit arch round a stage with a blank cream screen; a gilded plaster balcony with round bulbs on both sides; pools of light and thin haze over the old boards.",
+   "frames_from": "renders/m5/look/layout/S4.7a",
+   "windows": [
+    2076
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.7a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, child, children",
+   "wear": "none"
+  },
+  "S4.7b": {
+   "frames": [
+    2197,
+    2317
+   ],
+   "cut": [
+    2197,
+    2316
+   ],
+   "end": 2316,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still shot from a balcony down onto a few couples on the dance floor of {look}, long lens. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. On the right, low, a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of the same cloth, a white shirt and a dark grey-green striped tie holds {follow} close, her very long dark-brown hair loose down her back to her waist; his face is by her ear, he says something to her; they turn, and he is seen from behind while she looks past him. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Around them other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last: on the left a tall Black man with short black hair in a black-and-white striped shirt and brown trousers with a Black woman with a braid in a dark jacket; a man in a pink sports top and jeans; a Black man in a pale yellow-green T-shirt and jeans at the right edge; others seen only from the waist down.",
+   "frames_from": "renders/m5/look/layout/S4.7b",
+   "windows": [
+    2197,
+    2257
+   ],
+   "stills": [
+    "first",
+    "2265"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.7b.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera",
+   "wear": "scratch/codex/look55/c1t/couple_codex.blend"
+  },
+  "S4.7c": {
+   "frames": [
+    2317,
+    2397
+   ],
+   "cut": [
+    2317,
+    2396
+   ],
+   "end": 2396,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still wide shot from a balcony into {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. Above, a coffered plaster ceiling with old fans and a small chandelier; large glowing bulbs on a string near us, more strings behind. At the back a bulb-lit arch round a stage with a blank cream screen; gilded balconies with bulbs on both sides. Low in the picture the dance floor full of couples dancing West Coast Swing, seen from above and far off: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. Thin haze in the light.",
+   "frames_from": "renders/m5/look/layout/S4.7c",
+   "windows": [
+    2317
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.7c.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, child, children",
+   "wear": "none"
   }
  }
 }

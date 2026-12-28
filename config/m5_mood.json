@@ -1,9 +1,9 @@
-{"_doc": "a photoreal take under our render's light (scripts/m5/mood.py; human interventions 137). light, colour: how much of the render's broad light and of its colour is taken (0 to 1); radius, tint_radius: broad means wider than this, px at 1920; pink: how much is left of what is pinker than the render; grade_only: one brightness and one colour for the whole cut instead; ev: stops up from the render's own level; contrast: of the shapes in that light; lamps: B, G, R, of what stays at the lamps; core: how much of the render's bulbs, bright and near white, is put back; haze: share of the broad light laid over everything; shoulder: where the lamps start to roll off.",
+{"_doc": "a photoreal take under our render's light (scripts/m5/mood.py; human interventions 137). light, colour: how much of the render's broad light and of its colour is taken (0 to 1); radius, tint_radius: broad means wider than this, px at 1920; pink: how much is left of what is pinker than the render; grade_only: one brightness and one colour for the whole cut instead; ev: stops up from the render's own level; contrast: of the shapes in that light; lamps: B, G, R, of what stays at the lamps; core: how much of the render's bulbs, bright and near white, is put back; red: how much is left of what is much redder than the render (smears on skin); grain_dark: how much of the grain is left in black (on a dark floor grain reads as sparkle: human interventions 139); haze: share of the broad light laid over everything; shoulder: where the lamps start to roll off.",
  "looks": {
   "base": {"light": 1.0, "colour": 1.0, "radius": 60, "tint_radius": 40, "pink": 0.2, "ev": 0.0, "contrast": 1.1, "saturation": 1.0, "lamps": [0.3, 0.68, 1.0], "glow": 0.5, "shoulder": 0.6, "black": 0.0005, "grain": 0.012},
   "A": {"grade_only": true, "contrast": 1.0},
   "B": {},
   "C": {"ev": 0.7},
-  "D": {"contrast": 1.0, "colour": 0.7, "glow": 0.4, "haze": 0.1, "core": 1.0, "shoulder": 0.7},
+  "D": {"contrast": 1.0, "colour": 0.7, "glow": 0.4, "haze": 0.1, "core": 1.0, "shoulder": 0.7, "grain": 0.006, "grain_dark": 0.15, "red": 0.15},
   "src": {"grain": 0.0, "glow": 0.0, "contrast": 1.0}
  }}

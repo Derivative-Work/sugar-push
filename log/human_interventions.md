@@ -1763,3 +1763,12 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Go ahead with D"
 - **Read as:** the generator gets the dim hall from the start and the light is then matched to our render, on every remaining cut. The look goes on now, verse 1 first.
 - **Done by the agent:** verse 1 made so, eight cuts, and sent with the music (`renders/m5/look/reel/verse1_look.mp4`); decisions 257, production log 239. The rest of the video follows cut by cut.
+
+## 139. 2026-12-28 — Verse 1 is the model for the rest; the floor flickers at the end
+
+- **Shown before:** verse 1 in the photoreal look (`renders/m5/look/reel/verse1_look.mp4`); asked whether it is right as the model for the rest of the video, or what to change first.
+- **What** (verbatim): "These are great, keep going. I'm also noticing some flickering in the floor at the end, potentially due to sparkle from too few samples in the render"
+- **Read as:**
+  - Yes: the rest of the video in this look, cut by cut.
+  - The floor in the last cuts (S2.7, S2.8) flickers. To be found and put right there, and kept out of the cuts to come; the human suspects the guide render's 64 samples.
+- **Done by the agent:** the flicker traced to the guide render, the generator and the agent's own grain, and taken out; verse 1 made again and sent (`renders/m5/look/reel/verse1_look3.mp4`); decisions 258, production log 240. The rotation and chorus 1 are being made.

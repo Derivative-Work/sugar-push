@@ -19,6 +19,10 @@ FLOOR = "The floor is an old maple dance floor of narrow boards laid tight again
 LEAD3 = ("a slim white man of about thirty with light skin, an ordinary, kind face and short dark curly hair, in a black suit of dull, matte wool, its jacket and trousers of the same black cloth, a white shirt and a dark "
          "striped tie")
 WHITE = "The same white woman with fair skin from first to last. "
+LEAD2 = ("a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal suit of dull, matte wool, its jacket and trousers of "
+         "the same cloth, a white shirt and a dark grey-green striped tie")
+HAIR = "her very long dark-brown hair loose down her back to her waist"
+PEOPLE = "ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin"
 CLOTH = (WHITE + "Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting.")
 OPEN = "his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping"
 CROWD = "other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last"
@@ -61,6 +65,58 @@ CUTS = {
              f"striped shirt and dark trousers; to the right a woman with very long straight black hair in a pale yellow long-sleeved top and grey trousers dances with a Black man in a green striped shirt, jeans and white trainers; at the "
              f"right edge a woman with a long dark braid in a dark striped blouse, a black skirt and ankle boots. Behind them the whole floor is full of couples, ordinary men and women of many ages, each with their own skin tone. A gilded "
              f"plaster balcony with round bulbs runs round the hall, dark red drapes, wall lamps, strings of small bulbs.", "negative": ", child, children, small person"},
+    "S3.1": {"wear": "r1", "stills": [1078], "windows": [1078], "prompt": f"A wide shot from a low balcony over the whole dance floor of {{look}}, the camera turning slowly to the right. {DIM} {FLOOR} It is a class: some sixty couples, {PEOPLE}, "
+             f"stand and walk in lines all over the floor, and the women move on down the line to the next man. In front on the right, seen from behind, the teacher, a woman with a short grey-brown bob in a grey trouser suit, holds one hand "
+             f"high with the palm open and lowers it. On the left in front a man in a black shirt with thin stripes holds hands with a Black woman with long dark hair in a grey top. Pools of light on the boards in the middle of the hall. All "
+             f"round, a gilded plaster balcony with round bulbs, wall lamps, strings of small bulbs overhead, a bar with bottles far at the back.", "negative": ", child, children"},
+    "S3.2": {"wear": "r1", "stills": [1163, 1230, 1290], "windows": [1163, 1222, 1282], "prompt": f"A close shot from the waist up, long lens, shallow focus, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM} On "
+             f"the left, in profile, his head cut by the top of the frame at first, {LEAD2}; on the right {{follow}}, facing him, {HAIR}. {CLOTH} She comes to him from the partner before; he takes her hand, raises it high and she turns once under "
+             f"his raised arm, her free hand open at her waist, and faces him again; he holds her hand lightly, {OPEN}. Out of focus behind them another man in a dark suit with short dark hair stands and dances, and {CROWD}, among them a Black "
+             f"woman with tied-back hair in a mauve top. A bright line of bulbs, a blank cream screen and a dark red wall, all blurred."},
+    "S3.2a": {"wear": "r1", "stills": [1297, 1350], "windows": [1297, 1342], "prompt": f"A mid-shot with a long lens, the camera turning slowly along a line of dancers in {{look}}. {DIM} {FLOOR} West Coast Swing couples stand one behind the other "
+              f"down the hall and the women pass on to the next man: {PEOPLE}. In front, large and out of focus, a woman with long straight dark hair in a dark plum sports top, and a Black woman with dark hair in a braid in a mauve T-shirt; "
+              f"behind them a Black man with short grey hair in a green-and-white striped shirt and pale trousers, several men in dark suits, and {{follow}}, {HAIR}; at the right edge a Black man with very short hair in a white T-shirt. "
+              f"Behind the dancers a dark stage with a blank cream screen, a line of bulbs, a dark red wall."},
+    "S3.2b": {"wear": "r1", "stills": [1377], "windows": [1377], "prompt": f"A still wide shot at eye level into {{look}}, the dance floor full of couples dancing West Coast Swing. {DIM} {PEOPLE[:1].upper() + PEOPLE[1:]}, every couple taking hands at the "
+              f"same moment. In front on the left a tall Black man with short black hair in a lilac shirt with a Black woman with a ponytail, seen from behind, in a beige top; a woman in a striped blouse and a black skirt with a man in a brown "
+              f"shirt; in the middle, large, a young East Asian man with short black hair in a cream T-shirt and a Black woman with short hair in a dark striped shirt; on the right a man in a pale green tracksuit top with a white stripe. At "
+              f"the back {ARCH}, gilded balconies with bulbs on both sides, strings of warm bulbs, dark red drapes.", "negative": ", child, children"},
+    "S4.1": {"wear": "c1", "frames": [1436, 1476], "cut": [1436, 1473], "hold": 1473, "stills": [1436], "windows": [1436], "prompt": f"A full-length wide shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM} "
+             f"{FLOOR} In the middle, against a bright pool of light on the boards, so that both are nearly silhouettes: on the left {LEAD2}, in brown leather shoes; on the right, facing him, {{follow}}, {HAIR}, in flat dark trainers. They hold both "
+             f"hands at waist height, {OPEN}; he steps straight back and she comes in toward him. Round them {CROWD}: a man in a green-and-black striped shirt, a tall Black man in a dark brown shirt, a man in a pink long-sleeved sports top, a "
+             f"Black man in a pale yellow-green T-shirt and jeans. At the back a dark wall with wall lamps, a small red EXIT sign, shelves of bottles behind a bar, people at tables."},
+    "S4.2": {"wear": "c1", "stills": [1516, 1564], "windows": [1516, 1556], "prompt": f"A very close shot of the joined hands of a West Coast Swing couple at waist height in {{look}}, long lens, very shallow focus, no faces in the picture. {DIM} On "
+             f"the left the forearms, waist and hands of a white woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans; on the right the forearms and hands of a white man with light skin in a dark charcoal "
+             f"wool jacket with a white shirt cuff. His hands are sideways, thumbs straight up and clear; her fingers lie lightly over his; then their palms and fingers push softly against each other and let go. Nobody grips. Real skin: pores, "
+             f"fine creases at the knuckles, short plain nails, faint veins. Far out of focus behind them other couples dance before a cream screen.", "negative": ", extra fingers, missing fingers, long nails, nail polish, rings, bruises, red marks"},
+    "S4.3": {"wear": "c1", "stills": [1596, 1652], "windows": [1596, 1644], "prompt": f"A low close shot at floor level of two dancers' feet and lower legs in {{look}}, the camera tracking slowly sideways, no faces in the picture. {DIM} {FLOOR} On "
+             f"the left a man's legs in dark charcoal wool trousers with brown leather lace-up shoes; on the right a woman's legs in dark blue jeans with flat dark-blue canvas trainers with flat soles. He steps back, she steps in, small quick "
+             f"steps, weight rolling through the feet. Pools of warm light and long shadows on the worn boards. Out of focus behind them other dancers' legs and shoes, red chairs and people sitting at tables.", "negative": ", heels, high heels, bare feet, patches on trousers, torn trousers"},
+    "S4.4": {"wear": "c1", "scene": "scratch/m5_review/r56/look56_over.json", "stills": [1676], "windows": [1676], "prompt": f"A still shot from high above, straight down on the dance floor of {{look}}. {DIM} {FLOOR} Couples dance West Coast Swing, seen "
+             f"from above: the tops of their heads, shoulders, arms, joined hands and shoes, long soft shadows on the boards. In the middle one couple dances along a thin straight line of pale blue-white light that lies on the boards: "
+             f"{LEAD2}, and {{follow}}. Around them {PEOPLE}."},
+    "S4.5": {"wear": "c1", "stills": [1756, 1812], "windows": [1756, 1804], "keep_sign": True, "prompt": f"A still mid-shot at eye level in a corner of {{look}}. {DIM} {FLOOR} In front on the left {LEAD2}, facing us, holds the hand of {{follow}}; she "
+             f"turns once under his raised arm, {HAIR}, and then stands with her back to us, looking away from him toward the door. {CLOTH} Behind them {CROWD}: a Black woman in a dark jacket with a tall Black man in a striped cardigan; a man in a "
+             f"brown shirt with a Black woman with a long braid in a mauve sports top; at the right edge a man in a pink long-sleeved sports top. At the back a brown door with a small red EXIT sign over it, a pale green coat on a stand, wall "
+             f"lamps, people at tables; above, a gilded plaster balcony with round bulbs, strings of small bulbs."},
+    "S4.6": {"wear": "c1", "stills": [1836, 1892], "windows": [1836, 1884], "prompt": f"A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM} {FLOOR} In the middle, seen from behind, {LEAD2}; "
+             f"facing him, her face toward us over his shoulder, {{follow}}, {HAIR}. {CLOTH} They hold both hands at waist height, {OPEN}; they come together, their palms press for a moment, and she is sent back. Behind them {CROWD}: at the left "
+             f"edge a tall Black man in a striped cardigan and brown trousers; a man in a pink sports top, a Black man in a green striped shirt, a man in a mint-green shirt, at the right edge a Black man in a pale yellow-green T-shirt and jeans. "
+             f"At the back a bar with shelves of bottles, red chairs, dark red drapes, wall lamps."},
+    "S4.6a": {"wear": "none", "stills": [1916], "windows": [1916], "prompt": f"A shot from a balcony down onto the dance floor of {{look}}, the camera turning slowly. {DIM} {FLOOR} Close in front, a string of large glowing round bulbs runs across the "
+              f"picture from the lower left to the upper right, with a soft glow round each; below it couples dance West Coast Swing on the old boards, seen from above: {PEOPLE}. Near us a man in a pink long-sleeved sports top dances with a "
+              f"Black man in a green striped shirt; a Black person in a pale yellow-green T-shirt and jeans; a man in a dark striped shirt; others in white, green, grey and mauve. Across the lower left corner a dark balcony rail, out of focus.", "negative": ", child, children"},
+    "S4.7": {"wear": "c1t", "stills": [2016, 2059], "windows": [2016, 2051], "prompt": f"A still shot from a balcony down onto a few couples on the dance floor of {{look}}, long lens. {DIM} {FLOOR} Low in the middle {LEAD2} holds {{follow}} close, "
+             f"{HAIR}; his face is by her ear, he says something to her, and they turn slowly together. {CLOTH} Around them {CROWD}: a Black man with very short hair in a pale yellow-green T-shirt and jeans, seen from behind; a Black woman with a "
+             f"ponytail in a mauve top and mauve trousers, held by a partner in a dark suit at the right edge; others seen only from the waist down."},
+    "S4.7a": {"wear": "none", "stills": [2076], "windows": [2076], "prompt": f"A still wide shot from a balcony over the whole of {{look}}. {DIM} The dance floor full of couples dancing West Coast Swing, all in the same slow push and pull, seen from "
+              f"above and far off: {PEOPLE}, in pink, green, white, black, grey and striped shirts, jeans and dark trousers. Two strings of glowing bulbs hang across the picture with a soft haze round them. At the back on the left {ARCH}; a "
+              f"gilded plaster balcony with round bulbs on both sides; pools of light and thin haze over the old boards.", "negative": ", child, children"},
+    "S4.7b": {"wear": "c1t", "stills": [2197, 2265], "windows": [2197, 2257], "prompt": f"A still shot from a balcony down onto a few couples on the dance floor of {{look}}, long lens. {DIM} {FLOOR} On the right, low, {LEAD2} holds {{follow}} close, "
+              f"{HAIR}; his face is by her ear, he says something to her; they turn, and he is seen from behind while she looks past him. {CLOTH} Around them {CROWD}: on the left a tall Black man with short black hair in a black-and-white striped "
+              f"shirt and brown trousers with a Black woman with a braid in a dark jacket; a man in a pink sports top and jeans; a Black man in a pale yellow-green T-shirt and jeans at the right edge; others seen only from the waist down."},
+    "S4.7c": {"wear": "none", "stills": [2317], "windows": [2317], "prompt": f"A still wide shot from a balcony into {{look}}. {DIM} Above, a coffered plaster ceiling with old fans and a small chandelier; large glowing bulbs on a string near us, more "
+              f"strings behind. At the back {ARCH}; gilded balconies with bulbs on both sides. Low in the picture the dance floor full of couples dancing West Coast Swing, seen from above and far off: {PEOPLE}. Thin haze in the light.", "negative": ", child, children"},
 }
 
 
@@ -103,14 +159,14 @@ if __name__ == "__main__":
     shots = {}
     for s, c in CUTS.items():
         p = points(s, Z)
-        a, b = CAM[s]["ltx_window"]
+        a, b = c.get("frames", CAM[s]["ltx_window"])
         for f in range(a, b + 1):                                              # (the spare frames after the cut)
             for q in (p["hands"], *p["heads"].values()):
                 if f not in q:
                     q[f] = q[max(k for k in q if k < f)]
         (ROOT / OUT / f"pts/{s}.json").write_text(json.dumps(p))
-        shots[s] = {"frames": [a, b], "cut": CAM[s]["frames"], "year": "2015", "held_people": CAM[s]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
-                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **{k: c[k] for k in ("wear", "fix", "seeds", "mood", "scene", "calm") if k in c}}
+        shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[s]["frames"]), "end": CAM[s]["frames"][1], "year": "2015", "held_people": CAM[s]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
+                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "hold", "keep_sign") if k in c}}
     C = {"_doc": "The photoreal look of the video (human interventions 138, decisions 257). Written by scripts/m5/look_cuts.py: change it there. Used by look3.py and look5.py with M5_LOOK=config/m5_look.json.",
          "out": OUT, "gen": "assets/gen/m5/look", "prompts": "log/prompts/m5_look.md",
          "arms": {"st": T["arms"]["vg90s7"], "d": {"model": "l2r", "layout": "gray", "stills": ["first"], "look": "{s}_set", "layout_from": f"{OUT}/dark"}},

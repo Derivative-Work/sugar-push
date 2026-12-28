@@ -47,6 +47,10 @@ def mood(im, ref, L, n):
         q = wide(np.minimum(R, .6), 12 * k) + e / 4
         cap = np.maximum(q[..., 0] / q[..., 1], .22) * 1.15 * x[..., 1]
         x[..., 0] = np.where(x[..., 0] > cap, cap + (x[..., 0] - cap) * L["pink"], x[..., 0])
+    if L.get("red", 1) < 1 and "_grade" not in L:                                       # no redder against green than the render is there, a third more allowed: the generator paints red smears on hands and faces in fast movement, and nothing on anybody may read as a wound
+        q = wide(np.minimum(R, .6), 10 * k) + e / 4
+        cap = np.maximum(q[..., 2] / q[..., 1], 1.5) * 1.33 * x[..., 1]
+        x[..., 2] = np.where(x[..., 2] > cap, cap + (x[..., 2] - cap) * L["red"], x[..., 2])
     x *= 2 ** L["ev"]
     y = x @ Y
     if L["contrast"] != 1:                                                              # round the broad light, so that the dark sides of people go down and the lit edges stay
@@ -72,7 +76,7 @@ def mood(im, ref, L, n):
     j = W / 1280
     g = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .75 * j) * 1.8 * j
     m = v @ Y
-    return np.clip((v + g[..., None] * L["grain"] * np.clip(.35 + m * 1.6, .35, 1)[..., None]) * 255 + .5, 0, 255).astype(np.uint8)
+    return np.clip((v + g[..., None] * L["grain"] * np.clip(L.get("grain_dark", .35) + m * 1.6, 0, 1)[..., None]) * 255 + .5, 0, 255).astype(np.uint8)
 
 
 def means(src, ren, F):
