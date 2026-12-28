@@ -1,0 +1,56 @@
+{
+  "name": "m5_c6_t1",
+  "run": {
+    "window": [
+      "2026-12-28T10:08:33-05:00",
+      "2026-12-28T10:10:09-05:00"
+    ],
+    "seconds": 96.0,
+    "gpu": {
+      "energy_wh": 0.928,
+      "samples": 97,
+      "peak_power_w": 174.32,
+      "mean_power_w": 34.6,
+      "peak_mem_mib": 6011.0,
+      "peak_util_pct": 48.0
+    },
+    "ups": {
+      "energy_wh": 4.398,
+      "samples": 97,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 161.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T10:08:36-05:00",
+        "2026-12-28T10:10:06-05:00"
+      ],
+      "seconds": 90.0,
+      "gpu": {
+        "energy_wh": 0.89,
+        "samples": 90,
+        "peak_power_w": 174.32,
+        "mean_power_w": 35.8,
+        "peak_mem_mib": 6011.0,
+        "peak_util_pct": 48.0
+      },
+      "ups": {
+        "energy_wh": 4.141,
+        "samples": 83,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 168.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scratch/m5_review/r54/shot55.sh test S4.2 --frames 1516-1519; scratch/m5_review/r54/shot55.sh test S8.3 --frames 4700-4703'"
+    }
+  ]
+}

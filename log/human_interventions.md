@@ -1739,3 +1739,10 @@ Append-only. Every human action: when, what, and why.
   - The hands on 4 push into each other, palms and fingers; no thumb closes on the partner at any time, and either can lift out. This corrects the agent's reading of 131 and 134.
   - The dance reads well enough now to judge the rig. The look is nearly there; the leftmost follow and one or two others need better clothes and faces.
 - **Done by the agent:** both changes made in the recorded dance of the class and the crowd (verse 1 to verse 3), as candidates; the 15 seconds and the sugar push made again on it, with the wide's people generated larger; decisions 253, production log 235. Nothing installed.
+
+## 136. 2026-12-28 — Go on: the new dance goes into the whole song
+
+- **Shown before:** the back step on 1 and the push without thumbs, before and after (`renders/m5/looktest3/reel/step_before_after.mp4`), the 15 seconds and the sugar push on the new dance (`long_take2_hd.mp4`, `push2_hd.mp4`, `push2_hands_slow.mp4`); asked: do the step and the hands look right, and should the new dance go into the installed version for the whole song.
+- **What** (verbatim): "Much better, keep going"
+- **Read as:** yes to both. The last part of the song gets the same two changes, the leftover thumbs are cleared, the dance shots are rendered again and shown as a video; then it is installed. The look goes on from there.
+- **Done by the agent:** both changes in the last part of the song too, the thumbs cleared (46 hand-frames of 31,146 left, none his), every dance shot rendered again; sent as a full video (`renders/m5/candidate6/edit1/sugar_push_full_v6.mp4`) with the question whether to install it; decisions 254, production log 236.

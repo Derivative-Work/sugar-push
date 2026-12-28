@@ -144,23 +144,28 @@ def find(job):
     return dict(x=best[1].tolist(), before=m0, after=best[2], lifts_out_mm=out[0], lifts_out=out[1], lifts_out_before_mm=leaves(H, G, a0, g0, u)[0])
 
 
-def init(src): global W; W = BS.Song(src, ROOT / "renders/m3/dance/skeletons_r42.npz")
+def init(src, sk=None):
+    global W; W = BS.Song([BS.Floor(p, sk) for p in src] if sk else src, ROOT / "renders/m3/dance/skeletons_r42.npz")
 
 
-def main(src, dst, jobs, only):
+def class_skeletons(rep):
+    C = FK.Span(str(next(Path(rep).glob("*/rec15.pkl"))), str(ROOT / "renders/m3/dance/skeletons_r42.npz")); return {e["person"]: C.sk[n] for n, e in C.Z["dancers"].items()}
+
+
+def main(src, dst, jobs, only, sk=None):
     global W
-    srcs = [Path(src) / w / "rec15.pkl" for w in sorted(os.listdir(src)) if (Path(src) / w / "rec15.pkl").exists()]; init(srcs); Q = json.load(open(ROOT / "config/m5_sequence.json")); J, meta = [], []; t0 = time.time()
-    for ln, v in Q["lanes"].items():
-        for it in v["items"]:
-            if it["kind"] != "pattern" or it["name"] not in ("SP", "XSP", "SPH"): continue
-            L = v["lead"]["dancer"]; F = [x["follow"] for x in v["follows"] if x["b0"] <= it["b0"]][-1]; bt = (it["t1"] - it["t0"]) / (it["b1"] - it["b0"]); t4 = (it["t0"] + next(x for x, c in Q["vocabulary"][it["name"]]["count_beats"] if c == "4") * bt) * 30; i = int(round(t4)) - W.F[0]
-            if not 0 <= i < W.n or (only and f"{L}:{it['b0']}" not in only): continue
+    srcs = [Path(src) / "rec15.pkl"] if sk else [Path(src) / w / "rec15.pkl" for w in sorted(os.listdir(src)) if (Path(src) / w / "rec15.pkl").exists()]; init(srcs, sk); Q = json.load(open(ROOT / "config/m5_sequence.json")); J, meta = [], []; t0 = time.time()
+    if 1:
+        for name, b0, L, F, t1, btf in (BS.floor_patterns(Q, W.parts[0]) if sk else BS.class_patterns(Q)):
+            if name not in ("SP", "XSP", "SPH") or (sk and name == "SPH"): continue            # (in the last part the held push's hands merge: human interventions 107, left as they are; SPF is the frozen one)
+            it = dict(name=name, b0=b0); bt = btf / 30; t4 = t1 + next(x for x, c in Q["vocabulary"][name]["count_beats"] if c == "4") * btf; i = int(round(t4)) - W.F[0]
+            if not 0 <= i < W.n or L not in W.kp or F not in W.kp or (only and f"{L}:{b0}" not in only): continue
             u = (W.kp[L][i, [8, 11]].mean(0) - W.kp[F][i, [8, 11]].mean(0)) * [1, 1, 0]; u /= np.linalg.norm(u)
             for sl, sf in (("Left", "Right"), ("Right", "Left")):
                 gp = BS.gaps(W, L, sl, F, sf)[i]
                 if gp > .045: print("PUSHGRIP not joined", L, sl, it["name"], it["b0"], round(100 * gp, 1), "cm", flush=True); continue
                 J.append((L, F, sl, sf, i, u.tolist(), it["b0"] * 2 + (sl == "Left"), t4, bt * 30)); meta.append(dict(lead=L, follow=F, side=sl, name=it["name"], b0=it["b0"], t4=t4, bt=bt * 30))
-    with ProcessPoolExecutor(jobs, initializer=init, initargs=(srcs,)) as ex: R = list(ex.map(find, J))
+    with ProcessPoolExecutor(jobs, initializer=init, initargs=(srcs, sk)) as ex: R = list(ex.map(find, J))
     done = set()
     for (L, F, sl, sf, i4, u, *_), m, r in zip(J, meta, R):
         m.update(r); ax = axes(np.array(u), sl); S0 = W.at[i4][0]; H, G = Hand(S0, L, sl), Hand(S0, F, sf)
@@ -177,13 +182,16 @@ def main(src, dst, jobs, only):
                         k = e["bones"].index(b); q = S.local_q(n, N, b)[0]; e["q"][j, k] = q if q @ e["q"][j, k] >= 0 else -q
                 S.Z["kp"][n][j] = S.arm_hand_kp(n, S.fk(n, j), np.asarray(S.Z["kp"][n][j], float)); done.add((n, i))
     for S, s in zip(W.parts, sorted(srcs, key=lambda p: pickle.load(open(p, "rb"))["frames"][0])):
-        Z = S.Z; o = Path(dst) / Path(s).parent.name
+        Z = S.Z; o = Path(dst) if sk else Path(dst) / Path(s).parent.name
         for f_, per in Z["check"].items():
             for n in per: M = S.fk(n, S.fi[int(f_)]); per[n] = {b: [list(map(float, q)) for q in M[b]] for b in per[n]}
-        Z["made"] = time.strftime("%Y-%m-%d %H:%M:%S"); Z["pushgrip"] = dict(source=str(s)); os.makedirs(o); pickle.dump(Z, open(o / "rec15.pkl", "wb")); D = dict(np.load(Path(s).parent / "joints.npz", allow_pickle=True)); D.update({"kp_" + n: np.asarray(v, np.float32) for n, v in Z["kp"].items()}); np.savez_compressed(o / "joints.npz", **D)
+        Z["made"] = time.strftime("%Y-%m-%d %H:%M:%S"); Z["pushgrip"] = dict(source=str(s)); os.makedirs(o, exist_ok=bool(sk)); pickle.dump(Z, open(o / "rec15.pkl", "wb")); nm = "joints_rec.npz" if sk else "joints.npz"; D = dict(np.load(Path(s).parent / nm, allow_pickle=True)); D.update({"kp_" + n: np.asarray(v, np.float32) for n, v in Z["kp"].items()}); np.savez_compressed(o / nm, **D)
     json.dump(meta, open(Path(dst) / "pushgrip.json", "w"), indent=1); g = lambda k, d: np.array([m[d][k] for m in meta]); med = lambda x: round(float(np.median(x)), 3)
     print(f"PUSHGRIP {len(meta)} pairs of hands, {len(done)} dancer-frames, {time.time() - t0:.0f} s | on the palms: hers {med(g('her_fingers_on_his_palm', 'before'))} > {med(g('her_fingers_on_his_palm', 'after'))}, his {med(g('his_fingers_on_her_palm', 'before'))} > {med(g('his_fingers_on_her_palm', 'after'))} | deepest mm {g('deepest_mm', 'before').max()} > {g('deepest_mm', 'after').max()} | thumbs clear mm least {g('thumb_clear_mm', 'before').min()} > {g('thumb_clear_mm', 'after').min()} | joints past the limit {g('past_joint_limits', 'before').sum()} > {g('past_joint_limits', 'after').sum()} | eased back {sum(m["after"]["scale"] < 1 for m in meta)} | lifting out meets at most {max(m['lifts_out_mm'] for m in meta)} mm (before {max(m['lifts_out_before_mm'] for m in meta)})", flush=True)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("dst"); ap.add_argument("--jobs", type=int, default=12); ap.add_argument("--only"); a = ap.parse_args(); main(a.src, a.dst, a.jobs, a.only.split(",") if a.only else None)
+    ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("dst"); ap.add_argument("--jobs", type=int, default=12); ap.add_argument("--only"); ap.add_argument("--floors", help="the source holds the floors of the last part (<floor>/rec15.pkl); this: a class replay to take the figures' skeletons from"); a = ap.parse_args()
+    if a.floors:
+        for k in sorted(os.listdir(a.src)): print(k, end=": ", flush=True); main(Path(a.src) / k, Path(a.dst) / k, a.jobs, None, class_skeletons(a.floors))
+    else: main(a.src, a.dst, a.jobs, a.only.split(",") if a.only else None)

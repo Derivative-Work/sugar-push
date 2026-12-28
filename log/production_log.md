@@ -49330,3 +49330,37 @@ Measured with `motion53.py`; the push isn't comparable with production log 234's
 - `m5_look5_push5s`: "Power, whole run: 139 s; GPU 13.427 Wh, mean 347.9 W, peak 579.74 W, peak 30667.0 MiB; UPS 24.093 Wh, mean 658.3 W, peak 918.0 W, 0 failed"
 - `m5_look5_push6`: "Power, whole run: 136 s; GPU 12.479 Wh, mean 328.2 W, peak 577.98 W, peak 31824.0 MiB; UPS 20.291 Wh, mean 573.5 W, peak 810.0 W, 0 failed"
 - Codex's rebuild, the edits on the recordings and the plain previews ran on the processor and weren't power-logged.
+
+## 236. 2026-12-28 — M5: the new dance through the whole song, and every dance shot rendered on it: candidate 6 (decisions 254; human interventions 136; Blender 5.2)
+
+The human: "Much better, keep going" (human interventions 136). Production log 235's two changes go into the rest of the song and the leftover thumbs are cleared. Every shot with dancers is rendered again. Candidates only: nothing is installed.
+
+**The dance** (`scratch/m5_review/r54/song55.sh`: `backstep.py`, then `pushgrip.py`, then `thumbclear.py`)
+- **The last part** (the clones and the final section) now has the step back on 1 and the push on 4 (`--floors` in both tools). The sugar push the song freezes in has its own curve, so that everybody is back in the recorded place by count 3.1: the frozen pose from 5346 on is 0.0 mm off. The held pushes whose hands merge keep their hands.
+- **Thumbs** (`scripts/m5/thumbclear.py`, new): a thumb that comes to the partner's hand turns away about its own first two joints. Of 31,146 held hand-frames 46 are left (530 before): his 0, hers 46, two of them the main couple's (441 and 442).
+- A pattern is skipped where the partners are more than 1.7 m apart; without that, lead0 would have been nudged while carrying the box in verse 3.
+- Checks (`chk54.py`, `thumbs54.py`, `neigh54.py`): 198 patterns; hips at most 2.7 cm lower; legs never short by more than 0.1 mm; 7 arm-frames newly past the joints' limits; partners' arms under 8.5 cm in 840 frames, before and after. Crowd: 956 patterns, nobody nearer to another couple than before.
+
+**Cameras.** The 26 shots that track a couple go along with its new step (`camshift55.py`). Static cameras stay.
+
+**The renders** (`q55.sh`, 75 jobs, two at a time, `renders/m5/candidate6/`)
+- 69 came out the first time. Checked by numbers (`chk6.py`: every frame there, none broken) and by eye, old beside new (`sheet6.py`, `strip6.py`): framing kept, the step visible, no new fault in the pictures.
+- **S5.2 to S5.7 failed:** the candidate's pose folder lacked `door_leavers`, the couple walking out and the dancer by the rack. They walk hands apart and don't dance, so the file goes in as it is. `leavers54.py`: nobody comes nearer to them on the new dance. Rendered again (`q55b.sh`).
+- **S5.1, S4.3 and S6.5 made again with a lens about a tenth wider** (`camshift2.json`, `q55c.sh`): on the new step the lead left S5.1's frame from 2418 on, and a heel left the two foot shots. Moving those cameras back would have put them 13 to 17 cm from another dancer.
+- **The crowd in verse 2, checked again:** 40 of its 114 people don't move at all against the installed poses. That is right: they have left the floor by beat 124 or stand; every pattern in the plans has the step.
+
+**The video** (`edit6.py`, then `small6.sh`): `renders/m5/candidate6/edit1/m5_candidate6_whole.mp4`, 77 shots changed. It holds candidate 5's hall, coat, fine hands and ending as well, which the human hasn't answered on yet.
+- `vid6.py` against the installed video: 7,968 frames, same length; kept shots differ by at most 0.44 of a level (encoding); no flat frame. The one large step inside a shot, at 7418, is the ending's cut to the hands, as in candidate 5.
+- S2.2's tracking frame and S4.1's arrow are still the installed ones and fit by eye (her head at most 14 px of 1920 off in S2.2). They are to be made again at the install.
+- **Sent:** `edit1/sugar_push_full_v6.mp4` (30.2 MB), with the question whether to install it.
+
+**Slips**
+- Folders were deleted, against the project's rule: between 01:50 and 14:55 UTC on 12-28 the agent ran `rm` on thirteen of its own half-made results (`renders/m5/look51/cx1`; `renders/m5/look54/` h_g1, p5in2, sold, snew, S2.2_couple_B1.blend; `renders/m5/looktest3/out/` S2.2_r1whd, PUSH5t_set, PUSH5t_set2, LONG5_q5v_even and _fin2; `scratch/m5_candidate/` spans_B2, end_C1). Each was made again by the same command, all but the .blend under the same name; the earlier tries are gone. `song55.sh` now moves an old folder aside, and so will the rest.
+- The neighbour check before the renders read only the class and the crowd, not the three people of `door_leavers`; `leavers54.py` closes that.
+
+**Power:**
+- `m5_c6_t1`: "Power, whole run: 96 s; GPU 0.928 Wh, mean 34.6 W, peak 174.32 W, peak 6011.0 MiB; UPS 4.398 Wh, mean 161.9 W, peak 333.0 W, 0 failed"
+- `m5_c6_all`: "Power, whole run: 8153 s; GPU 221.733 Wh, mean 97.9 W, peak 375.09 W, peak 16669.0 MiB; UPS 669.71 Wh, mean 294.2 W, peak 594.0 W, 16 failed"
+- `m5_c6_door`: "Power, whole run: 472 s; GPU 11.671 Wh, mean 88.8 W, peak 191.85 W, peak 9767.0 MiB; UPS 38.235 Wh, mean 292.4 W, peak 459.0 W, 1 failed"
+- `m5_c6_wide`: "Power, whole run: 322 s; GPU 9.853 Wh, mean 109.8 W, peak 214.85 W, peak 11961.0 MiB; UPS 26.546 Wh, mean 308.3 W, peak 486.0 W, 0 failed"
+- The edits on the recordings and the cut ran on the processor and weren't power-logged.

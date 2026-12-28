@@ -5278,3 +5278,11 @@ Human interventions 135; production log 235. Candidates until the human has seen
 - **On 4 the hands push into each other** and the thumbs stay up and clear, his and hers. Corrects decisions 252, which had them close with the thumbs laid on; `blender/m5_grip4.py` isn't used any more. Her hand can lift straight out.
 - **Stills in pieces** for every wide cut: people too small in the wide are generated larger and set back. The freer setting only for people it is given by outline, because it changes the skin tones of others.
 - **For the install, if the human says yes:** the class's eight windows and the crowd from the candidates; the clone floors and the final section edited the same way, the merged hands at the end checked by eye; the 530 thumb frames cleared; the box in verse 3 moved with the hands; cameras checked where a couple moves in a tight frame; then the class shots rendered again.
+
+## 254. The new dance for the whole song: what keeps its recorded place, and where the camera gives (2026-12-28)
+
+Human interventions 136; production log 236. Candidate 6, not installed.
+- **The frozen sugar push at 2:58 and the hands that merge stay as approved.** The step back is there on 1, but everybody is in the recorded place again before the freeze, and the held pushes with merging hands don't get the new push.
+- **People who only walk** (the couple leaving in verse 2, the dancer by the rack) keep their recording.
+- **Cameras that follow a couple follow its new step;** static cameras stay. Where someone would leave the picture (S5.1, S4.3, S6.5), the lens is a tenth wider and the camera doesn't move, because other dancers stand close behind it.
+- **For the install, if the human says yes:** candidate 5's hall, coat, hands and ending together with the new dance; the class's windows, the crowd's poses, the last part's floors, the cameras with their shift and lens; S2.2's and S4.1's overlays made again; the installed files to `archive/`.

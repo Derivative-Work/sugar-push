@@ -8,6 +8,7 @@ room for the follow, that happens on 2"). An edit on the recorded dance (rec15.p
   - joined hands stay as recorded to each other, the arms bent again from the shoulders; free hands go with their own body.
   backstep.py <in: dir of <bars>/rec15.pkl> <out dir> [--windows 5.1_14.3,...] [--back 0.19]
   backstep.py renders/m5/animatic/poses <out dir> --crowd <class replay dir>              the crowd's couples, by their own plans
+  backstep.py <class replay dir> <out dir> --floors                                       the clone floors and the last section
 No random numbers."""
 import argparse, copy, json, math, os, pickle, sys, time
 from pathlib import Path
@@ -27,6 +28,7 @@ SHAPE = {
     "LSP":  {.38: 0, 1.0: .62, 1.35: 1.0, 1.7: .93, 2.1: .7, 2.5: .35, 3.0: .08, 3.5: 0},
     "XLSP": {.38: 0, 1.0: .62, 1.35: 1.0, 2.0: .95, 2.5: .58, 3.0: .2, 3.8: 0},
     "UAP":  {.38: 0, 1.0: .55, 1.35: .88, 1.7: .82, 2.1: .62, 2.5: .3, 3.0: .06, 3.4: 0},
+    "SPF":  {.38: 0, 1.0: .62, 1.35: 1.0, 1.8: .75, 2.2: .35, 2.6: .12, 3.1: 0},      # the sugar push the song freezes in (count 3.5): everything back in its recorded place by then
     "WHIP": {.38: 0, 1.0: .52, 1.35: .75, 1.7: .62, 2.1: .33, 2.5: .1, 2.8: 0},
 }
 ASIDE = {"LSP": 2.6, "XLSP": 2.8, "UAP": 2.6}      # his way aside: as recorded again from this count
@@ -122,7 +124,10 @@ def plan(W, pats, back):
     for name, b0, L, F, t1, bt in pats:
         if name not in SHAPE: continue
         c = 1 + (W.F - t1) / bt; end = max(SHAPE[name])
-        if L in W.kp and F in W.kp and c[0] < end and c[-1] > .38: todo.append((name, b0, L, F, c, end))
+        if not (L in W.kp and F in W.kp and c[0] < end and c[-1] > .38): continue
+        i = int(np.clip(np.searchsorted(c, .45), 0, W.n - 1))
+        if np.linalg.norm((W.hips(L)[i] - W.hips(F)[i])[:2]) > 1.7: print("BACKSTEP not together:", name, b0, L, F, flush=True); continue      # (one of them has left already)
+        todo.append((name, b0, L, F, c, end))
     for name, b0, L, F, c, end in todo:
         i0 = int(np.clip(np.searchsorted(c, .3), 0, W.n - 1)); hl, hf = W.hips(L), W.hips(F); u = (hf[i0] - hl[i0]) * [1, 1, 0]; u /= np.linalg.norm(u); left = np.array([-u[1], u[0], 0.0])
         leg = np.linalg.norm(W.kp[L][:, 8] - W.kp[L][:, 10], axis=1).max() / .826; B = back * leg; K = SHAPE[name]; g = PchipInterpolator(list(K), list(K.values())); f = lambda x: np.where((x > .38) & (x < end), g(np.clip(x, .38, end)), 0.0)
@@ -136,7 +141,7 @@ def plan(W, pats, back):
                 val = []
                 for a, b in stands(W.kp[n], sd):
                     ca, cb = c[a], c[b]
-                    if cb < .45 or ca > end or (ca < .55 and cb < 1.6): val.append([a, b, np.zeros(3)]); continue       # not in this pattern, or the foot he or she stands on before the step
+                    if cb < .45 or ca > end or (ca < .55 and cb < 1.6) or (name == "SPF" and cb > 3.2): val.append([a, b, np.zeros(3)]); continue       # not in this pattern, or the foot he or she stands on before the step
                     at = np.interp(np.clip(ca + (.42 if ca < 1.6 else .35), .4, end), c, body); v = -at * u
                     if n == L:
                         v = v + np.interp(min(ca + .45, c[-1]), c, side) * left
@@ -189,6 +194,23 @@ class Crowd(FK.Span):
         for n in names:
             m = meta["dancers"][n]; K = copy.copy(sk[m["person"]]); K.scale = dict(m["arm_scale"]); s.sk[n] = K; kp[n] = np.array(npz["kp_" + n], float); D[n] = dict(person=m["person"], bones=m["keyed"], loc=m["loc"], q=np.array(npz["q_" + n], float), l=np.array(npz["l_" + n], float), static={b: [None, x] for b, x in zip(m["static"], npz["s_" + n])}, mw=m["matrix_world"])
         s.Z = {"frames": s.frames, "dancers": D, "kp": kp}
+
+
+class Floor(FK.Span):
+    """a floor of the song's last part (config/m5_animatic.json end_replay): the main couple and the pair every clone copies"""
+    def __init__(s, rec, sk):
+        s.Z = pickle.load(open(rec, "rb")); s.frames = [int(f) for f in s.Z["frames"]]; s.fi = {f: i for i, f in enumerate(s.frames)}; s.sk = {}; f0 = sorted(s.Z["check"])[0]
+        for n, e in s.Z["dancers"].items():
+            K = copy.copy(sk[e["person"]]); K.scale = {P + a + b: float(np.linalg.norm(np.array(s.Z["check"][f0][n][P + a + b])[:3, 1])) for a in HO for b in ("Arm", "ForeArm")}; s.sk[n] = K
+
+
+def floor_patterns(Q, S, freeze=5346):
+    """the patterns of the last part for the couples of a floor: everybody dances the main couple's (one sequence for all)"""
+    main = [p for p in class_patterns(Q) if p[2] == "lead1" and p[4] > 4400]; L = [n for n in S.Z["kp"] if "lead" in n]; F = [n for n in S.Z["kp"] if "follow" in n]; hip = lambda n: np.asarray(S.Z["kp"][n], float)[:, [8, 11]].mean(1)[:, :2]
+    pair = {l: min(F, key=lambda f: float(np.median(np.linalg.norm(hip(l) - hip(f), axis=1)))) for l in L}; assert len(set(pair.values())) == len(L), pair; o = []
+    for name, b0, _, _, t1, bt in main:
+        for l, f in pair.items(): o.append(("SPF" if name == "SP" and t1 < freeze < t1 + 3 * bt else name, b0, l, f, t1, bt))
+    return o
 
 
 def run(srcs, dst, pats, back, dump, save=True):
@@ -309,8 +331,17 @@ def run(srcs, dst, pats, back, dump, save=True):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("dst"); ap.add_argument("--windows"); ap.add_argument("--crowd", help="the source holds the crowd's poses (<window>_g<g>.npz); this: a class replay to take the figures' skeletons from"); ap.add_argument("--back", type=float, default=.19); ap.add_argument("--dump", default=str(ROOT / "renders/m3/dance/skeletons_r42.npz")); a = ap.parse_args(); Q = json.load(open(ROOT / "config/m5_sequence.json"))
+    ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("dst"); ap.add_argument("--windows"); ap.add_argument("--floors", action="store_true", help="the floors of the song's last part (end_replay); the source: a class replay to take the figures' skeletons from"); ap.add_argument("--crowd", help="the source holds the crowd's poses (<window>_g<g>.npz); this: a class replay to take the figures' skeletons from"); ap.add_argument("--back", type=float, default=.19); ap.add_argument("--dump", default=str(ROOT / "renders/m3/dance/skeletons_r42.npz")); a = ap.parse_args(); Q = json.load(open(ROOT / "config/m5_sequence.json"))
     W_ = a.windows.split(",") if a.windows else sorted(os.listdir(a.src)); 
+    if a.floors:
+        A = json.loads((ROOT / "config/m5_animatic.json").read_text())["end_replay"]["floors"]; C = FK.Span(str(next(Path(a.src).glob("*/rec15.pkl"))), a.dump); SK = {e["person"]: C.sk[n] for n, e in C.Z["dancers"].items()}
+        for k, v in A.items():
+            S = Floor(ROOT / v["rec"], SK); off = max(float(np.abs(S.arm_hand_kp(n, S.fk(n, 40), np.asarray(S.Z["kp"][n][40], float)) - np.asarray(S.Z["kp"][n][40], float)).max()) for n in S.Z["kp"]); pats = floor_patterns(Q, S); W, rep = run([S], None, pats, a.back, None, save=False); o = Path(a.dst) / k; os.makedirs(o)
+            for f_, per in S.Z["check"].items():
+                for n in per: M = S.fk(n, S.fi[int(f_)]); per[n] = {b: [list(map(float, r)) for r in M[b]] for b in per[n]}
+            S.Z["backstep"] = dict(back=a.back, lag=LAG, source=v["rec"], patterns=W.log); pickle.dump(S.Z, open(o / "rec15.pkl", "wb")); np.savez_compressed(o / "joints_rec.npz", frames=np.array(S.frames), **{"kp_" + n: np.asarray(x, np.float32) for n, x in S.Z["kp"].items()}); json.dump(rep, open(o / "backstep.json", "w"), indent=1)
+            print("BACKSTEP floor", k, sorted({(p[2], p[3]) for p in pats}), "skeletons off", round(1000 * off, 3), "mm, legs short", rep.get("leg_short_mm"), "mm, hips lowered", max(rep["drop_cm"].values()), "cm", flush=True)
+        sys.exit()
     if not a.crowd: run([Path(a.src) / w / "rec15.pkl" for w in W_ if (Path(a.src) / w / "rec15.pkl").exists()], Path(a.dst), class_patterns(Q), a.back, a.dump); sys.exit()
     C = FK.Span(str(next(Path(a.crowd).glob("*/rec15.pkl"))), a.dump); SK = {e["person"]: C.sk[n] for n, e in C.Z["dancers"].items()}; pats = crowd_patterns(Q, (ROOT / "renders/m5/crowd_solved/groups").glob("*/plan_g*.txt")); src, dst = Path(a.src), Path(a.dst); dst.mkdir(parents=True); T0 = time.time(); worst = [0, 0, 0]; off = 0; N = 0
     G = {}

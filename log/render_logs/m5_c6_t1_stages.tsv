@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-28T10:08:36-05:00	2026-12-28T10:10:06-05:00	HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scratch/m5_review/r54/shot55.sh test S4.2 --frames 1516-1519; scratch/m5_review/r54/shot55.sh test S8.3 --frames 4700-4703'
