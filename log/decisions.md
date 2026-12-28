@@ -5257,3 +5257,14 @@ Replaces decisions 250's recommendation. The look the human wants is version g's
 - **Movement is measured before anything is sent** (`motion51.py`, `headlock51.py`), against what two clean renders of one dance score. Stills can't show it: the human found it, not the agent.
 - **A model that starts from the render at a high sigma makes up its own dance.** It has to be guided by the render on every frame: its grey picture (Wan's VACE model) or its edges (LTX's union control).
 - **Open:** Wan guided (our cast, open hands, about 10 minutes a second and a half) or LTX with a still (more real, about 20 seconds, but the hands close and the crowd is the still's); LTX-2.5's Layout to Render; clothes and hair for the crowd; the hands held in LTX; flat shoes on S8.4; whether the full video of 2026-12-26 replaces the current one.
+- **Corrected by the human** (human interventions 130): the hands closing into a grip in the sugar push is correct in the dance, and then narrowed (human interventions 131): only at the compression, on count 4. Before and after it the hands are open, and a take that keeps them closed has a fault.
+
+## 252. Layout to Render carries the look, and the hands close on 4 (2026-12-28)
+
+Human interventions 130 to 134; production log 234. A candidate until the human has judged the dancing.
+- **The route:** our path-traced render in grey as the layout, stills in our own cast from the guided Wan, LTX-2.5 with Layout to Render at 1080p, then the film finish. It keeps the dance as closely as two clean renders of it agree, and it is the fastest of the routes tried.
+- **Stills where the hands matter:** one still at the start isn't enough for a short change such as the grip. A still at the moment itself is.
+- **Long takes** are made whole at half size, so that people stay the same, then in pieces at 1080p with every frame's light taken from the half-size take. The video's own cuts are mostly short enough for one piece.
+- **The grip:** closed from 0.22 of a count before 4 to 0.22 after, moving from 0.85 before to 0.85 after. "It should not grip otherwise" is read as open at every other count, with the hands on their way in between. The tuck turn keeps its palms, and passes and whips keep the open cup.
+- **The held sugar push** (SPH) closes on its own 4, the push, not over the two held beats before it: the agent's reading, for the human to correct.
+- **Open:** whether the couples read as dancing West Coast Swing; the grip into the installed rig; clothes and hair for the crowd; flat shoes on S8.4; his trousers, which come out as denim in the wide.

@@ -1,0 +1,56 @@
+{
+  "name": "m5_long53_grip",
+  "run": {
+    "window": [
+      "2026-12-28T00:07:19-05:00",
+      "2026-12-28T00:07:40-05:00"
+    ],
+    "seconds": 21.0,
+    "gpu": {
+      "energy_wh": 0.137,
+      "samples": 22,
+      "peak_power_w": 26.09,
+      "mean_power_w": 23.4,
+      "peak_mem_mib": 313.0,
+      "peak_util_pct": 24.0
+    },
+    "ups": {
+      "energy_wh": 0.837,
+      "samples": 21,
+      "failed_samples": 0,
+      "peak_power_w": 261.0,
+      "mean_power_w": 152.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T00:07:22-05:00",
+        "2026-12-28T00:07:37-05:00"
+      ],
+      "seconds": 15.0,
+      "gpu": {
+        "energy_wh": 0.091,
+        "samples": 15,
+        "peak_power_w": 26.09,
+        "mean_power_w": 23.5,
+        "peak_mem_mib": 313.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 0.587,
+        "samples": 15,
+        "failed_samples": 0,
+        "peak_power_w": 162.0,
+        "mean_power_w": 150.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'blender -b --factory-startup -t 12 --python-exit-code 1 --python scratch/m5_review/r50/long53.py -- --long 521-961 --cam 0,-3.0,1.3,17.5,0,-6 --look51 scratch/m5_review/r50/look51_long.json --wear codex:scratch/codex/look55/long/couple_codex.blend --grip4 renders/m5/look55/grip_long.json --changed --what shot --shot S2.2 --out renders/m5/look51/long_grip 2>&1 | grep \"LOOK51\\|LONG53\\|GRIP\\|rror\\|line [0-9]*, in\"'"
+    }
+  ]
+}

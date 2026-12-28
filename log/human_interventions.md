@@ -1693,3 +1693,34 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Yes, go ahead. `hf` is authenticated"
 - **Read as:** the terms are accepted by the human, with their own account; the LTX-2.5 files named (about 41 GB) may be downloaded and tested.
 - **Done by the agent:** the LTX-2.5 model, its encoder, decoders and upscaler downloaded (40 GB). Layout to Render refused: its own page still wants the terms accepted, and the human was told.
+
+## 130. 2026-12-27 — The closed grip in the sugar push is right
+
+- **Shown before:** the same second and a half through the guided Wan, LTX-2.3 and LTX-2.5 (`renders/m5/looktest3/reel/dance_wan_vs_ltx.mp4`), where the agent called it a fault of both LTX versions that the couple's hands close into a grip.
+- **What** (verbatim): "that grip during the sugar push is not a fault -- while it differs from the render, it is correct in the dance"
+- **Read as:** in the sugar push, hands that close on each other are correct dancing, and a take isn't marked down for it, or held to the render's open hands. Said of the sugar push; the rules for the other moves stand as they are.
+- **Done by the agent:** struck from LTX's faults (production log 233's table and decisions 251 called it one). With that, LTX with our outlines and a still leads on the look; what is left is the crowd: it is the still's people, and more of its movement isn't the recorded dance.
+
+## 131. 2026-12-27 — The grip closes on 4 only
+
+- **What** (verbatim): "correction: that's how it should look like during the compression stage (on 4) -- it should not grip otherwise"
+- **Read as:** this narrows 130. In the sugar push the hands close on each other at the compression, on count 4, and at no other time; before and after it they are open, as in the rules so far. A take whose hands stay closed through the other counts has a fault.
+- **Done by the agent:** decisions 251 and the memory of the dance rules corrected. The takes are to be looked at count by count.
+
+## 132. 2026-12-27 — Layout to Render is open
+
+- **What** (verbatim): "I accepted layout to render for you"
+- **Done by the agent:** downloaded (1.31 GB) and put into the same test.
+
+## 133. 2026-12-27 — Longer clips, to judge the dancing
+
+- **What** (verbatim): "I'm going to need longer clips than that to judge whether the couples are actually dancing WCS"
+- **Read as:** clips that show whole patterns, several in a row, with the crowd's couples in view from head to foot; a second and a half says nothing about the dance.
+- **Done by the agent:** the whole sugar push of this cut (`renders/m5/looktest3/reel/push_layout_hd.mp4`), then 15 seconds in one take, a sugar push, an extended side pass and a whip (`long_take_hd.mp4`, and `long_render_vs_take.mp4` with the counts). Production log 234.
+
+## 134. 2026-12-27 — Finish the clip, then the grip
+
+- **Shown before:** the whole sugar push through LTX-2.5 with Layout to Render (`renders/m5/looktest3/reel/push_layout_hd.mp4`), a 15-second take promised, and an offer to close the hands on 4 in the recorded dance itself, in every sugar push.
+- **What** (verbatim): "Finish the clip, then fix the grip"
+- **Read as:** the long clip first; then the recorded dance: the hands close on each other at the sugar push's compression, on 4, and are open at every other time, in every sugar push.
+- **Done by the agent:** the long clip sent. `blender/m5_grip4.py` closes the hands on 4 in every sugar push of the plan; shown on this cut (`push_grip_hd.mp4`, `grip_close_slow.mp4`), not in the installed rig yet. Decisions 252, production log 234.

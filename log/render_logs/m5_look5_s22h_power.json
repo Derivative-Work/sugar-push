@@ -1,0 +1,56 @@
+{
+  "name": "m5_look5_s22h",
+  "run": {
+    "window": [
+      "2026-12-28T01:12:38-05:00",
+      "2026-12-28T01:18:25-05:00"
+    ],
+    "seconds": 347.1,
+    "gpu": {
+      "energy_wh": 38.148,
+      "samples": 348,
+      "peak_power_w": 580.49,
+      "mean_power_w": 394.6,
+      "peak_mem_mib": 31841.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 53.471,
+      "samples": 141,
+      "failed_samples": 12,
+      "peak_power_w": 774.0,
+      "mean_power_w": 558.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T01:12:41-05:00",
+        "2026-12-28T01:18:22-05:00"
+      ],
+      "seconds": 341.0,
+      "gpu": {
+        "energy_wh": 38.075,
+        "samples": 341,
+        "peak_power_w": 580.49,
+        "mean_power_w": 402.0,
+        "peak_mem_mib": 31841.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 53.217,
+        "samples": 137,
+        "failed_samples": 12,
+        "peak_power_w": 774.0,
+        "mean_power_w": 571.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S2.2 --span 521-537 --rev j --arms vg90s7 --seed 139\" \"run S2.2 --span 577-593 --rev j --arms vg90s7 --seed 139\" \"join S2.2 --span 521-537 --rev j --arms vg90s7 --seed 139\" \"join S2.2 --span 577-593 --rev j --arms vg90s7 --seed 139 --more\" \"run S2.2 --rev j --span 521-617 --arms r4 --seed 139\" \"join S2.2 --rev j --span 521-617 --arms r4 --seed 139\""
+    }
+  ]
+}

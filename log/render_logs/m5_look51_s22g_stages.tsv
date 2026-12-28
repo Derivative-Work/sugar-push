@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-28T00:43:35-05:00	2026-12-28T00:56:53-05:00	HEAVY=1 bash scratch/m5_review/r50/guard.sh 'blender -b --factory-startup -t 12 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 scratch/m5_review/r50/look51_S2.2_codex.json --wear codex --traced 160 --grip4 renders/m5/look55/grip_S2.2.json --what shot --shot S2.2 --frames 521-619 --out renders/m5/look51/S2.2g | grep "GRIP4\|GRIP\|LOOK51\|WEAR\|CYCLES\|rror\|File\|CAM\|RIG"'

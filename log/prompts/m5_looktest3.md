@@ -1026,3 +1026,662 @@ A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing co
 ```
 A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gu25c_s139.mp4
+
+- job: m5l5l; seed 139; 2026-12-27T22:38:04
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "u25c"
+- model: "ltx"
+- ref: "edge"
+- start: 0
+- still: 1.0
+- look: "S2.2t_gvg90s7_s139"
+- base: "25"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gluc_s139.mp4
+
+- job: m5l5l; seed 139; 2026-12-27T22:38:29
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "luc"
+- model: "ltx"
+- ref: "edge"
+- start: 0
+- still: 1.0
+- look: "S2.2t_gvg90s7_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gu25h_s139.mp4
+
+- job: m5l5l; seed 139; 2026-12-27T22:39:05
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "u25h"
+- model: "ltx"
+- ref: "edge"
+- start: 5
+- still: 1.0
+- look: "S2.2t_gvg90s7_s139"
+- base: "25"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gu25g_s139.mp4
+
+- job: m5l5l; seed 139; 2026-12-27T22:39:27
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "u25g"
+- model: "ltx"
+- ref: "edge"
+- start: 0
+- still: 1.0
+- look: "S2.2t_gvg90s7_s139"
+- base: "25"
+- guide: 1.0
+- lora: 1.25
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gr1_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T22:41:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "r1"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "S2.2_wan80g_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gr2_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T22:42:06
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "r2"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "S2.2t_gvg90s7_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_545-593_gr3_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T22:42:38
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [545, 593]
+- arm: "r3"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first", "569", "593"]
+- look: "S2.2t_gvg90s7_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_521-617_gr1w_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T22:47:21
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [521, 617]
+- arm: "r1w"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "S2.2_wan80g_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_521-617_gr1v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T22:48:43
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [521, 617]
+- arm: "r1v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "S2.2_wan80g_s139"
+- vae: "ltx-2.5-video-vae-bf16.safetensors"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG1s_521-537_t90_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-27T23:30:33
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "LONG1s"
+- song_frames: [521, 537]
+- arm: "t90"
+- model: "t2v"
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, the lamps breaking up in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: a man in a dark green shirt and jeans on the left, a man in a black-and-white striped shirt and khaki trousers on the right. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG1_521-961_q1_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T23:32:30
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "LONG1"
+- song_frames: [521, 961]
+- arm: "q1"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG1st_t90_s139"
+- stages: 1
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, the lamps breaking up in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: a man in a dark green shirt and jeans on the left, a man in a black-and-white striped shirt and khaki trousers on the right. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG1s_521-537_vg90s7_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-27T23:36:44
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still"
+- shot: "LONG1s"
+- song_frames: [521, 537]
+- arm: "vg90s7"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: a man in a dark green shirt and jeans on the left, a man in a black-and-white striped shirt and khaki trousers on the right. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG1_521-961_q2_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T23:39:08
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still"
+- shot: "LONG1"
+- song_frames: [521, 961]
+- arm: "q2"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG1st_vg90s7_s139"
+- stages: 1
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: a man in a dark green shirt and jeans on the left, a man in a black-and-white striped shirt and khaki trousers on the right. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG1_521-961_q2h_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T23:42:52
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still"
+- shot: "LONG1"
+- song_frames: [521, 961]
+- arm: "q2h"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG1st_vg90s7_s139"
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: a man in a dark green shirt and jeans on the left, a man in a black-and-white striped shirt and khaki trousers on the right. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2s_521-537_vg90s7_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-27T23:54:33
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2s"
+- song_frames: [521, 537]
+- arm: "vg90s7"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_521-961_q3_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T23:56:30
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [521, 961]
+- arm: "q3"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- stages: 1
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_521-617_q3u_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-27T23:59:52
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [521, 617]
+- arm: "q3u"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_617-713_q3u_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:01:06
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [617, 713]
+- arm: "q3u"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_713-809_q3u_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:02:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [713, 809]
+- arm: "q3u"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_809-905_q3u_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:03:37
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [809, 905]
+- arm: "q3u"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_905-961_q3u_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:04:51
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [905, 961]
+- arm: "q3u"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_521-617_q3v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:08:24
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [521, 617]
+- arm: "q3v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_617-713_q3v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:09:41
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [617, 713]
+- arm: "q3v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_713-809_q3v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:10:55
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [713, 809]
+- arm: "q3v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_809-905_q3v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:12:10
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [809, 905]
+- arm: "q3v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG2_905-961_q3v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:13:25
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG2"
+- song_frames: [905, 961]
+- arm: "q3v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q3"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG3_521-961_q4_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:32:44
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG3"
+- song_frames: [521, 961]
+- arm: "q4"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- stages: 1
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG3_521-617_q4v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:36:23
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG3"
+- song_frames: [521, 617]
+- arm: "q4v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q4"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG3_617-713_q4v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:37:38
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG3"
+- song_frames: [617, 713]
+- arm: "q4v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q4"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG3_713-809_q4v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:38:53
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG3"
+- song_frames: [713, 809]
+- arm: "q4v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q4"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG3_809-905_q4v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:40:08
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG3"
+- song_frames: [809, 905]
+- arm: "q4v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q4"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/LONG3_905-961_q4v_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:41:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, white patches on the floor, peeling paint, white paint, mirror-like floor, photographer, camera, onlookers sitting, people standing still, blue jeans on the man in the suit"
+- shot: "LONG3"
+- song_frames: [905, 961]
+- arm: "q4v"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "LONG2st_vg90s7_s139"
+- half: "q4"
+- level: true
+
+```
+A still, full-length wide shot at eye level, one long take, of West Coast Swing couples dancing in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, evenly varnished honey-brown wood, dulled and finely scratched by years of dancing, the lamps soft in it. In the middle a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair falling loose down her back to her waist and swinging, in flat dark-blue trainers with flat soles; she dances with a slim white man with light skin and short dark curly hair, in a black wool suit, its jacket and trousers of the same black cloth, a white shirt and a dark tie. Both look easy and content, a small smile now and then, her hair always long. They dance along one straight line on the floor, holding one hand or both, his palms up and her hands resting in his. On either side and behind them other couples dance the same dance, each in a line of their own, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin: on the left a man in a dark green shirt and jeans with a woman in a grey jumper, a short grey skirt and black boots; on the right a man in a black-and-white striped shirt and khaki trousers with a Black woman with long dark hair in a beige top and blue jeans. A bulb-lit arch round a stage with a blank cream screen, gilded balconies with bulbs on both sides, strings of warm bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_521-617_ir1w_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T00:57:12
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [521, 617]
+- arm: "r1w"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "S2.2_wan80g_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_521-537_jvg90s7_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-28T01:12:49
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [521, 537]
+- arm: "vg90s7"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_577-593_jvg90s7_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-28T01:14:20
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [577, 593]
+- arm: "vg90s7"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_521-617_jr4_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T01:16:23
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [521, 617]
+- arm: "r4"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first", "577", "585"]
+- look: "S2.2t_jvg90s7_s139"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/looktest3/S2.2_521-617_jr5_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-28T01:21:17
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt"
+- shot: "S2.2"
+- song_frames: [521, 617]
+- arm: "r5"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first", "577", "585"]
+- look: "S2.2t_jvg90s7_room"
+
+```
+A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in a faded old ballroom upstairs in a city building at night, a long glossy wooden dance floor, plum walls, a gilded plaster balcony with bulb sconces, warm tungsten string lights, warm and slightly faded colour. The floor is an old maple dance floor of narrow boards laid tight against each other, worn pale and scratched where people dance, its finish patchy, the lamps breaking up in it. Warm light from above and behind catches their hair and shoulders; their shadowed sides stay dark. On the left a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, facing right. Facing her a slim white man with light skin and short dark curly hair, in a black wool suit, matte and opaque, a white shirt and a dark tie. Their clothes are ordinary worn cloth that creases at the elbows, waist and knees and shifts as they move; her very long dark-brown hair falls loose down her back to her waist and swings behind her, single strands lifting. Their hands are joined at waist height, his palms up, her hands resting in his; she comes in toward him, stops softly against his hands and is sent back. Behind them on the floor many other couples dance, ordinary men and women of many ages, each with their own skin tone from first to last: a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers, dancing with a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt; at the far left a man in a grey shirt and long khaki trousers; on the right a man in a black-and-white striped shirt seen from behind, a Black man with dark brown skin in a plum shirt, a woman with a straight black chin-length bob in a yellow striped shirt and blue jeans. A bulb-lit arch round a stage with a blank cream screen. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

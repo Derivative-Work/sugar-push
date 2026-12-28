@@ -1,0 +1,56 @@
+{
+  "name": "m5_look5_long3",
+  "run": {
+    "window": [
+      "2026-12-27T23:54:22-05:00",
+      "2026-12-28T00:06:56-05:00"
+    ],
+    "seconds": 754.2,
+    "gpu": {
+      "energy_wh": 75.558,
+      "samples": 755,
+      "peak_power_w": 580.74,
+      "mean_power_w": 360.2,
+      "peak_mem_mib": 31847.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 109.936,
+      "samples": 742,
+      "failed_samples": 13,
+      "peak_power_w": 810.0,
+      "mean_power_w": 575.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T23:54:25-05:00",
+        "2026-12-28T00:06:53-05:00"
+      ],
+      "seconds": 748.0,
+      "gpu": {
+        "energy_wh": 75.484,
+        "samples": 748,
+        "peak_power_w": 580.74,
+        "mean_power_w": 363.2,
+        "peak_mem_mib": 31847.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 109.644,
+        "samples": 736,
+        "failed_samples": 13,
+        "peak_power_w": 810.0,
+        "mean_power_w": 578.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh  \"run LONG2s --span 521-537 --arms vg90s7 --seed 139\" \"join LONG2s --span 521-537 --arms vg90s7 --seed 139\" \"run LONG2 --span 521-961 --arms q3 --seed 139\" \"join LONG2 --span 521-961 --arms q3 --seed 139\" \"run LONG2 --span 521-617 --arms q3u --seed 139\" \"run LONG2 --span 617-713 --arms q3u --seed 139\" \"run LONG2 --span 713-809 --arms q3u --seed 139\" \"run LONG2 --span 809-905 --arms q3u --seed 139\" \"run LONG2 --span 905-961 --arms q3u --seed 139\" \"join LONG2 --span 521-617 --arms q3u --seed 139\" \"join LONG2 --span 617-713 --arms q3u --seed 139\" \"join LONG2 --span 713-809 --arms q3u --seed 139\" \"join LONG2 --span 809-905 --arms q3u --seed 139\" \"join LONG2 --span 905-961 --arms q3u --seed 139\""
+    }
+  ]
+}

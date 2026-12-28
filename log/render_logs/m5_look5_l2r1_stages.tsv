@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-27T22:41:14-05:00	2026-12-27T22:43:24-05:00	HEAVY=1 LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh "run S2.2 --rev g --span 545-593 --arms r1,r2,r3 --seed 139"

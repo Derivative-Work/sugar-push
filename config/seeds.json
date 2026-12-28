@@ -60,5 +60,6 @@
   "m5_vidtest": [136, 137],
  "_m5_looktest3": "M5 look test 3 (human interventions 120; scripts/m5/look3.py): the takes, the same seeds on every cut, and the key stills",
  "m5_looktest3": [138, 139],
-  "m5_finish": 140
+  "m5_finish": 140,
+  "m5_grip4": 144
 }

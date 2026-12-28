@@ -49185,3 +49185,78 @@ Nothing installed and no whole shot rendered; the go-ahead is still the human's.
 - `m5_look5_ltx`: "Power, whole run: 183 s; GPU 19.909 Wh, mean 391.7 W, peak 583.71 W, peak 31965.0 MiB; UPS 31.752 Wh, mean 610.4 W, peak 900.0 W, ONLINE, 1 failed"
 - `m5_look5_ltx25`: "Power, whole run: 106 s; GPU 7.605 Wh, mean 256.0 W, peak 579.93 W, peak 32061.0 MiB; UPS 14.06 Wh, mean 472.5 W, peak 819.0 W, ONLINE, 0 failed"
 - Short tests of a frame or two (`m5_look51_c` to `_cy3`, `m5_view52_*`) and those on kepler before it was given back (`k_r51_a`, `k_r51_b`) are in `log/render_logs/`.
+
+## 234. 2026-12-27/28 — M5: LTX-2.5's Layout to Render, a 15-second take to judge the dancing, and the grip on 4 (decisions 252; human interventions 130 to 134; Blender 5.2, LTX-2.5, Wan 2.2)
+
+2026-12-27 22:37 to 2026-12-28 01:25. Nothing is installed.
+
+**Layout to Render** (`scripts/m5/look5.py`, model `l2r`; the human accepted its terms, human interventions 132): the grey picture of our path-traced render gives the movement, one still the look. Two stages, 960 x 544 in 8 steps and 1920 x 1088 in 3; 97 frames in about 80 s. On S2.2, 545 to 593, measured as in production log 233:
+
+| | Crowd kept | Off | His head, px / degrees |
+|---|---|---|---|
+| Two clean renders of one dance | 0.79 | 0.24 | 0.36 / 0.40 |
+| LTX-2.5, edges, our cast's still | 0.79 | 0.37 | - |
+| LTX-2.3, edges, our cast's still | 0.85 | 0.35 | - |
+| Layout to Render, g's still | 0.86 | 0.30 | 0.33 / 0.29 |
+| Layout to Render, our cast's still | 0.86 | 0.24 | 0.35 / 0.25 |
+| Layout to Render, three stills | 0.86 | 0.24 | 0.40 / 0.23 |
+
+The whole push (521 to 617, g's still): 0.87 / 0.23, his head 0.40 px. Sent (`reel/push_layout_hd.mp4`).
+
+**The long take** (521 to 961, 14.7 s: sugar push, extended side pass, whip; `scratch/m5_review/r50/long53.py`): one still camera at 0, -3.0, 1.3, 17.5 mm, 6 degrees down; the side couples head to foot.
+- Codex's clothes and hair built again for frames 476 to 962 with its own script, inside its closed folder (`scratch/codex/look55/long/`, 1.66 GB). Its report's claim that no garment touches skin was not checked again here.
+- Render in EEVEE, 3.6 s a frame; it is only the layout. The still: 17 path-traced frames through the guided Wan (vg90s7).
+- **441 frames in one go at half size** (163 to 181 s), then the 1080p stage in five pieces of 97 that meet on a shared frame (59 s each). The 1080p stage over all 441 at once runs out of memory.
+- `scripts/m5/level.py` (new) takes every frame's broad light and colour from the half-size take. Without it each piece was darker and redder than the one before. The hand-over frame is levelled as well (arm q3v).
+- `scratch/m5_review/r53/motion53.py` (new) measures a view with a still camera without person passes. Its numbers can't be compared one to one with the table above. No floor from two clean renders exists for this view: the traced frames meant for it lacked two dancers.
+
+| 521 to 961 | Kept | Off | His head, px |
+|---|---|---|---|
+| q3, half size | 0.83 | 0.29 | 0.49 |
+| q3v, 1080p (sent) | 0.86 | 0.24 | 0.36 |
+| q4v, 1080p, with the grip | 0.86 | 0.24 | 0.37 |
+
+- **Faults left:** the red walls blotch toward the end (each piece still inherits some of the drift in fine detail); tears appear on the knees of her jeans near the end; his trousers come out as dark denim; stripes on one crowd trainer.
+- Sent: `reel/long_take_hd.mp4`, `reel/long_render_vs_take.mp4` (human interventions 133).
+
+**The grip on 4** (`blender/m5_grip4.py`, new; human interventions 130, 131, 134): in every sugar push of the plan (SP, XSP and SPH, not the tuck turn) the joined hands close at count 4 and open again.
+- Each finger bends about its own hinge until its skin meets the other hand, then the thumbs come over. Main couple: his four contacts (two index fingers, two thumbs) and her two thumbs end between 0.3 and 1.1 mm in; nothing of the thumbs deeper than 2.3 mm.
+- Written into the finger keys only. Wrists, arms and bodies stay as solved.
+- First timing: closing from 0.62 of a count before 4, up to 20 degrees a frame. Then from 0.85 before to 0.85 after, closed from 0.22 before to 0.22 after.
+- In the long view: five couples, seven pushes. One lead's thumbs (lead4) were 13 to 16 mm short; the script now tries a wider reach then, not yet rendered. One lead's right hand (lead5) wasn't joined at that 4 and was left alone. lead2's couple isn't in this scene.
+- **In the look.** Wide (LONG3): the model only half follows, the thumbs are up again by 4.4; the hands are about 40 pixels wide there. Not sent. On S2.2, with the closed pose held for a few frames only (`S2.2g`): the far thumb closes, the near one stays half up.
+- **What made it follow** (`S2.2h`): the longer hold, and guided stills (Wan, vg90s7) at 521, 577 and 585, the last two with the hands closed. By eye, count by count: open at 2.6, closed from about 3.7 to 4.4, open by 4.6. His near thumb comes over early, at about 3.2 against 3.6 in the render.
+- **Pink patches** on the walls and between the floorboards came from Wan's stills. `scripts/m5/roomcolour.py` (new) takes the room's colour in the stills back from the render, the people left alone (arm r5).
+
+| S2.2, 521 to 617 | Crowd kept | Off | His head, px / degrees | Hers |
+|---|---|---|---|---|
+| ir1w, one still, short grip | 0.87 | 0.24 | 0.40 / 0.35 | 0.49 / 0.36 |
+| jr4, three stills | 0.87 | 0.22 | 0.32 / 0.23 | 0.54 / 0.37 |
+| **jr5, the same with the room's colour (sent)** | **0.86** | **0.22** | **0.32 / 0.22** | **0.55 / 0.37** |
+
+- Sent: `reel/push_grip_hd.mp4`, `reel/grip_close_slow.mp4`.
+- **Not in the installed rig or animatic yet:** the grip is only in the look's own renders (`look51.py` and `long53.py`, `--grip4`).
+
+**Slips:** the first still came from a render that lacked the partners of two side couples: the scene's build drops people who never come into the shot's planned view, and that depends on the frames asked for (`--only` now keeps the long take's crowd). The first long take came from an unguided still with white patches on the floor and a photographer. The first grip render stopped on an option Blender didn't know (`m5_long53_grip`).
+
+**Output:** `renders/m5/look51/long*`, `S2.2g`, `S2.2h`, `renders/m5/look55/`, `renders/m5/looktest3/out/` (LONG1 to LONG3, S2.2t_*) and `reel/`, `assets/gen/m5/looktest3/`. Prompts: `log/prompts/m5_looktest3.md`. Codex's rebuild and the grip's tests ran on the processor and weren't power-logged.
+
+**Power:**
+- `m5_look5_cast`: "Power, whole run: 121 s; GPU 9.115 Wh, mean 269.1 W, peak 578.09 W, peak 31989.0 MiB; UPS 16.604 Wh, mean 469.6 W, peak 819.0 W, 0 failed"
+- `m5_look5_l2r1`: "Power, whole run: 135 s; GPU 14.03 Wh, mean 371.5 W, peak 580.2 W, peak 31989.0 MiB; UPS 22.568 Wh, mean 611.7 W, peak 846.0 W, 0 failed"
+- `m5_look5_l2r2`: "Power, whole run: 196 s; GPU 22.687 Wh, mean 414.6 W, peak 581.25 W, peak 31901.0 MiB; UPS 35.03 Wh, mean 647.2 W, peak 828.0 W, 1 failed"
+- `m5_long53_still`: "Power, whole run: 1783 s; GPU 88.288 Wh, mean 178.2 W, peak 385.77 W, peak 9240.0 MiB; UPS 195.766 Wh, mean 420.2 W, peak 666.0 W, 4 failed"
+- `m5_long53_still2`: "Power, whole run: 216 s; GPU 9.263 Wh, mean 153.8 W, peak 389.99 W, peak 8156.0 MiB; UPS 20.525 Wh, mean 302.8 W, peak 657.0 W, 1 failed"
+- `m5_look5_long1`: "Power, whole run: 317 s; GPU 35.304 Wh, mean 399.6 W, peak 579.32 W, peak 31847.0 MiB; UPS 49.584 Wh, mean 548.9 W, peak 765.0 W, 4 failed"
+- `m5_look5_long2s`: "Power, whole run: 121 s; GPU 13.648 Wh, mean 403.0 W, peak 578.87 W, peak 29483.0 MiB; UPS 18.846 Wh, mean 574.2 W, peak 756.0 W, 0 failed"
+- `m5_look5_long2`: "Power, whole run: 697 s; GPU 80.679 Wh, mean 416.0 W, peak 583.66 W, peak 32053.0 MiB; UPS 119.842 Wh, mean 666.2 W, peak 918.0 W, 3 failed"
+- `m5_look5_long3`: "Power, whole run: 754 s; GPU 75.558 Wh, mean 360.2 W, peak 580.74 W, peak 31847.0 MiB; UPS 109.936 Wh, mean 575.2 W, peak 810.0 W, 13 failed"
+- `m5_look5_long3v`: "Power, whole run: 437 s; GPU 39.679 Wh, mean 326.1 W, peak 578.29 W, peak 31837.0 MiB; UPS 58.924 Wh, mean 345.8 W, peak 756.0 W, 10 failed"
+- `m5_long53_grip2`: "Power, whole run: 999 s; GPU 35.953 Wh, mean 129.4 W, peak 364.02 W, peak 9240.0 MiB; UPS 92.022 Wh, mean 326.2 W, peak 522.0 W, 0 failed"
+- `m5_look5_long4`: "Power, whole run: 663 s; GPU 62.144 Wh, mean 336.9 W, peak 578.4 W, peak 31845.0 MiB; UPS 92.585 Wh, mean 474.7 W, peak 783.0 W, 16 failed"
+- `m5_look51_s22g`: "Power, whole run: 803 s; GPU 51.399 Wh, mean 230.1 W, peak 401.95 W, peak 8136.0 MiB; UPS 89.519 Wh, mean 359.8 W, peak 567.0 W, 5 failed"
+- `m5_look5_s22g`: "Power, whole run: 121 s; GPU 11.377 Wh, mean 335.9 W, peak 580.19 W, peak 31837.0 MiB; UPS 16.52 Wh, mean 532.4 W, peak 774.0 W, 3 failed"
+- `m5_look51_s22h`: "Power, whole run: 773 s; GPU 51.353 Wh, mean 238.8 W, peak 404.12 W, peak 8136.0 MiB; UPS 86.338 Wh, mean 453.1 W, peak 567.0 W, 14 failed"
+- `m5_look5_s22h`: "Power, whole run: 347 s; GPU 38.148 Wh, mean 394.6 W, peak 580.49 W, peak 31841.0 MiB; UPS 53.471 Wh, mean 558.9 W, peak 774.0 W, 12 failed"
+- `m5_look5_s22r5`: "Power, whole run: 121 s; GPU 12.183 Wh, mean 359.6 W, peak 578.07 W, peak 31837.0 MiB; UPS 17.664 Wh, mean 601.3 W, peak 765.0 W, 1 failed"
+- Short runs of a few frames (`m5_long53_t1`, `m5_long53_t2`) and the failed `m5_long53_grip` are in `log/render_logs/`.
