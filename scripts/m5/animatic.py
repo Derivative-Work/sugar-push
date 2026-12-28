@@ -134,7 +134,7 @@ def cmd_pin(a):
 # ---------------------------------------------------------------- the Blender jobs
 
 def blender_cmd(args, threads=4):
-    return ["blender", "-b", "--factory-startup", "-t", str(threads), "--python", str(ROOT / "blender/m5_animatic.py"), "--"] + args
+    return ["blender", "-b", "--factory-startup", "-t", str(threads), "--python", str(ROOT / ("blender/m5_shot.py" if "shot" in args else "blender/m5_animatic.py")), "--"] + args
 
 
 DETACH_TAIL = False
@@ -158,7 +158,7 @@ def run_pool(jobs, procs):
             except ValueError:
                 pass
         mine = {r[1].pid for r in running}
-        other = [int(x) for x in subprocess.run(["pgrep", "-f", "blender/m5_animatic.py --"], capture_output=True,
+        other = [int(x) for x in subprocess.run(["pgrep", "-f", r"blender/m5_(animatic|shot)\.py --"], capture_output=True,
                                                 text=True).stdout.split() if int(x) not in mine]
         while q and len(running) + len(other) < cap:
             tag, argv, log = q.pop(0)

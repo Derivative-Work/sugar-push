@@ -1,0 +1,1914 @@
+{
+ "shot": "S8.3",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  4689,
+  4768
+ ],
+ "window": "clones",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  4689.0,
+  4768.0
+ ],
+ "framing": "medium",
+ "camera_file": {
+  "path": "renders/m5/cameras/S8.3/camera.npz",
+  "sha256_16": "24b29d98f8e8de0a",
+  "from": "live"
+ },
+ "rig_pin": "61ff588",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "end_replay": {
+  "main": {
+   "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_candidate/end18/rp_X3/clones/rec18.pkl",
+   "check_max_abs": 8.9e-06,
+   "made": "2026-12-24 14:46:56",
+   "code": [
+    "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_animatic/pinroot/blender",
+    "86644217ca0e",
+    "d039b75f590c",
+    "851906132d0f"
+   ],
+   "pass": [
+    {
+     "splice18": {
+      "base": "scratch/m5_candidate/end18/clones_pin",
+      "src": "scratch/m5_candidate/end18/clones_r42b",
+      "dump": "scratch/m5_candidate/end18/dump_clones/dump18_clones.npz",
+      "who": [
+       "lead1",
+       "follow3"
+      ],
+      "keep": [],
+      "ease": 8
+     },
+     "made": "2026-12-24 06:19:51"
+    },
+    {
+     "set18": {
+      "floor": "clones",
+      "in": "scratch/m5_candidate/end18/B_clones_s1",
+      "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+      "refpair": [
+       "lead1",
+       "follow3"
+      ],
+      "ease": 6,
+      "d1": 2.5,
+      "other_bones_max_1_minus_dot": 3.2394906890331754e-07
+     },
+     "made": "2026-12-24 06:32:31"
+    },
+    {
+     "close18": {
+      "floor": "clones",
+      "in": "scratch/m5_candidate/end18/B_clones_s3",
+      "pair": [
+       "lead1",
+       "Left",
+       "follow3",
+       "Right"
+      ],
+      "dial": [
+       [
+        5250,
+        0.0
+       ],
+       [
+        5346,
+        0.8
+       ]
+      ],
+      "pmax_mm": 10.0,
+      "runs": [
+       [
+        4467,
+        4854
+       ],
+       [
+        4866,
+        4879
+       ],
+       [
+        4949,
+        5350
+       ]
+      ],
+      "fit_frame": 5346,
+      "at_fit_before": {
+       "band": 287,
+       "palm_band": 24,
+       "her_in_his_mm": 4.24,
+       "his_in_hers_mm": 3.2,
+       "thumb_mm": 55.6,
+       "side": 0.05499463502496679
+      },
+      "params_from": "scratch/m5_candidate/end18/cpar/P3.json",
+      "params": {
+       "ds": 0.0,
+       "dn": 3.0,
+       "tilt": 0.0,
+       "roll": 0.0,
+       "share": {
+        "mixamorig:RightHandIndex1": 1.0,
+        "mixamorig:RightHandIndex2": 1.0,
+        "mixamorig:RightHandIndex3": 1.0,
+        "mixamorig:RightHandMiddle1": 1.0,
+        "mixamorig:RightHandMiddle2": 1.0,
+        "mixamorig:RightHandMiddle3": 1.0,
+        "mixamorig:RightHandRing1": 1.0,
+        "mixamorig:RightHandRing2": 1.0,
+        "mixamorig:RightHandRing3": 1.0,
+        "mixamorig:RightHandPinky1": 1.0,
+        "mixamorig:RightHandPinky2": 1.0,
+        "mixamorig:RightHandPinky3": 1.0
+       }
+      },
+      "at_fit_by_e": {
+       "0.25": {
+        "band": 516,
+        "palm_band": 21,
+        "her_in_his_mm": 6.22,
+        "his_in_hers_mm": 4.93,
+        "thumb_mm": 51.2,
+        "side": 0.04749462555925629
+       },
+       "0.5": {
+        "band": 727,
+        "palm_band": 20,
+        "her_in_his_mm": 7.64,
+        "his_in_hers_mm": 6.68,
+        "thumb_mm": 46.7,
+        "side": 0.03999462484462474
+       },
+       "0.75": {
+        "band": 872,
+        "palm_band": 14,
+        "her_in_his_mm": 7.73,
+        "his_in_hers_mm": 6.47,
+        "thumb_mm": 42.4,
+        "side": 0.03249462415420007
+       },
+       "1.0": {
+        "band": 970,
+        "palm_band": 9,
+        "her_in_his_mm": 8.41,
+        "his_in_hers_mm": 7.05,
+        "thumb_mm": 39.0,
+        "side": 0.024994623487953782
+       }
+      },
+      "edited": [
+       5253,
+       5350,
+       98
+      ],
+      "arm_fails": 0,
+      "depth_max_mm": [
+       8.33,
+       7.92
+      ],
+      "other_bones_max_1_minus_dot": 9.727924112912234e-07
+     },
+     "made": "2026-12-24 10:19:46"
+    },
+    {
+     "close18": {
+      "floor": "clones",
+      "in": "scratch/m5_candidate/end18/Cp_clones_P3d8L",
+      "pair": [
+       "lead1",
+       "Right",
+       "follow3",
+       "Left"
+      ],
+      "dial": [
+       [
+        5250,
+        0.0
+       ],
+       [
+        5346,
+        0.8
+       ]
+      ],
+      "pmax_mm": 10.0,
+      "runs": [
+       [
+        4467,
+        4825
+       ],
+       [
+        5003,
+        5350
+       ]
+      ],
+      "fit_frame": 5346,
+      "at_fit_before": {
+       "band": 281,
+       "palm_band": 24,
+       "her_in_his_mm": 4.82,
+       "his_in_hers_mm": 2.53,
+       "thumb_mm": 54.0,
+       "side": -0.05888698463733669
+      },
+      "params_from": "scratch/m5_candidate/end18/cpar/P3.json",
+      "params": {
+       "ds": 0.0,
+       "dn": 3.0,
+       "tilt": 0.0,
+       "roll": 0.0,
+       "share": {
+        "mixamorig:RightHandIndex1": 1.0,
+        "mixamorig:RightHandIndex2": 1.0,
+        "mixamorig:RightHandIndex3": 1.0,
+        "mixamorig:RightHandMiddle1": 1.0,
+        "mixamorig:RightHandMiddle2": 1.0,
+        "mixamorig:RightHandMiddle3": 1.0,
+        "mixamorig:RightHandRing1": 1.0,
+        "mixamorig:RightHandRing2": 1.0,
+        "mixamorig:RightHandRing3": 1.0,
+        "mixamorig:RightHandPinky1": 1.0,
+        "mixamorig:RightHandPinky2": 1.0,
+        "mixamorig:RightHandPinky3": 1.0
+       }
+      },
+      "at_fit_by_e": {
+       "0.25": {
+        "band": 451,
+        "palm_band": 20,
+        "her_in_his_mm": 4.68,
+        "his_in_hers_mm": 3.85,
+        "thumb_mm": 49.3,
+        "side": -0.051386949250200945
+       },
+       "0.5": {
+        "band": 655,
+        "palm_band": 18,
+        "her_in_his_mm": 7.72,
+        "his_in_hers_mm": 5.22,
+        "thumb_mm": 44.7,
+        "side": -0.043886949475383644
+       },
+       "0.75": {
+        "band": 813,
+        "palm_band": 15,
+        "her_in_his_mm": 7.76,
+        "his_in_hers_mm": 7.15,
+        "thumb_mm": 40.1,
+        "side": -0.036386949813991286
+       },
+       "1.0": {
+        "band": 890,
+        "palm_band": 9,
+        "her_in_his_mm": 8.76,
+        "his_in_hers_mm": 6.48,
+        "thumb_mm": 35.8,
+        "side": -0.02888695026692805
+       }
+      },
+      "edited": [
+       5253,
+       5350,
+       98
+      ],
+      "arm_fails": 0,
+      "depth_max_mm": [
+       8.41,
+       7.29
+      ],
+      "other_bones_max_1_minus_dot": 9.727924112912234e-07
+     },
+     "made": "2026-12-24 10:19:49"
+    },
+    {
+     "splice18": {
+      "base": "scratch/m5_candidate/end18/C_clonesP3d8_s5",
+      "src": "scratch/m5_candidate/end18/B_clonesCC_s5",
+      "dump": "scratch/m5_candidate/end18/dump_clones/dump18_clones.npz",
+      "who": [
+       "clone_lead",
+       "clone_follow"
+      ],
+      "keep": [],
+      "ease": 12
+     },
+     "made": "2026-12-24 12:36:33"
+    },
+    {
+     "index18": {
+      "in": "scratch/m5_candidate/end18/C_clonesCC_s6",
+      "pair": "clone_lead:clone_follow",
+      "still_failing": {
+       "Left": [
+        [
+         4882,
+         4926
+        ],
+        6
+       ]
+      }
+     },
+     "made": "2026-12-24 14:39:51"
+    },
+    {
+     "index18": {
+      "in": "scratch/m5_candidate/end18/X2_clones_i1",
+      "pair": "clone_lead:clone_follow",
+      "still_failing": {
+       "Right": [
+        [
+         4902,
+         4960
+        ],
+        3
+       ]
+      }
+     },
+     "made": "2026-12-24 14:40:08"
+    },
+    {
+     "carry18": {
+      "in": "scratch/m5_candidate/end18/X2_clones_i2",
+      "who": [
+       "clone_follow",
+       "Right"
+      ],
+      "by": [
+       "clone_lead",
+       "Left"
+      ],
+      "ref": 4486,
+      "frames": [
+       4487,
+       4496
+      ],
+      "wrist_step_cm_before_after": {
+       "4486-4487": [
+        1.74,
+        1.44
+       ],
+       "4487-4488": [
+        1.72,
+        1.65
+       ],
+       "4488-4489": [
+        1.76,
+        1.81
+       ],
+       "4489-4490": [
+        1.89,
+        2.02
+       ],
+       "4490-4491": [
+        2.06,
+        2.07
+       ],
+       "4491-4492": [
+        1.93,
+        1.92
+       ],
+       "4492-4493": [
+        2.21,
+        1.84
+       ],
+       "4493-4494": [
+        1.94,
+        1.72
+       ],
+       "4494-4495": [
+        2.07,
+        1.76
+       ],
+       "4495-4496": [
+        2.0,
+        1.67
+       ],
+       "4496-4497": [
+        3.99,
+        1.62
+       ]
+      }
+     },
+     "made": "2026-12-24 14:46:51"
+    }
+   ]
+  }
+ },
+ "thumb_tuck": {},
+ "skin_inset": {
+  "clones": {
+   "lead1": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "follow3": {
+    "covered_verts": 372,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_lead": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_follow": {
+    "covered_verts": 232,
+    "pushed_full": 0,
+    "mean_w": 0.545
+   },
+   "instructor": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   }
+  }
+ },
+ "hair_clear": {
+  "follow3": {
+   "garment": "Human.male_casualsuit01.028",
+   "verts": 171,
+   "amp_mm": 12.0
+  }
+ },
+ "rings": {},
+ "clones": {
+  "span": [
+   223,
+   266.75
+  ],
+  "solve_frames": [
+   4467,
+   5350
+  ],
+  "freeze_frame": 5346,
+  "vs_rig_solve_m": {
+   "lead1": 0.224989,
+   "follow3": 0.154632,
+   "clone_lead": 0.210709,
+   "clone_follow": 0.178568,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.315,
+   0.0105
+  ],
+  "dressed": [
+   "lead1",
+   "clone_lead",
+   "clone_follow",
+   "instructor"
+  ],
+  "instances": 123,
+  "hidden_slots": [
+   "lead2",
+   "follow4",
+   "clone_follow_W05a"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 18.8
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 24,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 884,
+  "max_abs_m": 0.224989
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "fixed_m": null,
+  "rig": "clone_follow3_rig",
+  "aim": null,
+  "dist_m": {
+   "4689": 2.406,
+   "4729": 2.473,
+   "4768": 2.449
+  }
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    4686,
+    4687
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3,
+   "emission_grouped_to_hall": {
+    "sockets": 1,
+    "state": "lit",
+    "hall": 1.0
+   }
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 2.5,
+  "class": 18.8,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.1
+ },
+ "texture_bleed": {
+  "female_casualsuit01_diffuse.png.001": 1733220
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 80,
+  "copied": 0,
+  "s_per_frame": [
+   4.74,
+   2.61,
+   2.57,
+   2.58,
+   2.65,
+   2.61,
+   2.6,
+   2.61,
+   2.66,
+   2.62,
+   2.61,
+   2.66,
+   2.64,
+   2.66,
+   2.57,
+   2.62,
+   2.59,
+   2.54,
+   2.55,
+   2.53,
+   2.56,
+   2.61,
+   2.52,
+   2.51,
+   2.56,
+   2.53,
+   2.53,
+   2.56,
+   2.52,
+   2.56,
+   2.57,
+   2.57,
+   2.64,
+   2.57,
+   2.52,
+   2.54,
+   2.53,
+   2.53,
+   2.49,
+   2.52,
+   2.53,
+   2.5,
+   2.51,
+   2.47,
+   2.47,
+   2.48,
+   2.46,
+   2.4,
+   2.51,
+   2.54,
+   2.51,
+   2.47,
+   2.47,
+   2.5,
+   2.48,
+   2.58,
+   2.52,
+   2.6,
+   2.62,
+   2.55,
+   2.51,
+   2.48,
+   2.41,
+   2.48,
+   2.53,
+   2.49,
+   2.46,
+   2.46,
+   2.47,
+   2.41,
+   2.46,
+   2.47,
+   2.45,
+   2.49,
+   2.48,
+   2.56,
+   2.4,
+   2.45,
+   2.5,
+   2.5
+  ],
+  "mean_s": 2.56,
+  "total_s": 204.8
+ },
+ "camera_check": {
+  "4689": {
+   "max_abs_dev": 7.142122032677278e-08,
+   "frozen": false,
+   "lens": 42.20000076293945,
+   "plan_lens": 42.2
+  },
+  "4729": {
+   "max_abs_dev": 7.474454433165079e-08,
+   "frozen": false,
+   "lens": 42.20000076293945,
+   "plan_lens": 42.2
+  },
+  "4768": {
+   "max_abs_dev": 7.385881994892429e-08,
+   "frozen": false,
+   "lens": 42.20000076293945,
+   "plan_lens": 42.2
+  }
+ },
+ "rig_vs_joints_cm": {
+  "max_cm": 27.702,
+  "compared": 2898,
+  "over_0.5": {
+   "lead1 RightForeArm": [
+    27.702,
+    4768
+   ],
+   "lead1 LeftForeArm": [
+    27.181,
+    4768
+   ],
+   "follow3 LeftHandRing3": [
+    14.839,
+    4768
+   ],
+   "follow3 LeftHandThumb3 tip": [
+    14.782,
+    4768
+   ],
+   "follow3 LeftHandRing3 tip": [
+    14.771,
+    4768
+   ],
+   "lead1 RightHandPinky3 tip": [
+    14.591,
+    4768
+   ],
+   "follow3 LeftHandRing2": [
+    14.581,
+    4768
+   ],
+   "follow3 LeftHandMiddle3 tip": [
+    14.488,
+    4768
+   ],
+   "follow3 LeftHandMiddle3": [
+    14.486,
+    4768
+   ],
+   "follow3 RightHandRing3 tip": [
+    14.485,
+    4765
+   ],
+   "follow3 RightHandRing3": [
+    14.484,
+    4765
+   ],
+   "follow3 LeftHandMiddle2": [
+    14.34,
+    4768
+   ],
+   "follow3 RightHandMiddle3 tip": [
+    14.327,
+    4768
+   ],
+   "follow3 RightHandMiddle3": [
+    14.277,
+    4765
+   ],
+   "follow3 RightHandThumb3 tip": [
+    14.231,
+    4768
+   ],
+   "follow3 RightHandRing2": [
+    14.109,
+    4765
+   ],
+   "follow3 LeftHandPinky3": [
+    13.999,
+    4768
+   ],
+   "follow3 LeftHandPinky2": [
+    13.962,
+    4768
+   ],
+   "follow3 RightHandMiddle2": [
+    13.939,
+    4765
+   ],
+   "follow3 LeftForeArm": [
+    13.936,
+    4768
+   ],
+   "follow3 LeftHandPinky3 tip": [
+    13.921,
+    4768
+   ],
+   "follow3 LeftHandIndex3 tip": [
+    13.758,
+    4768
+   ],
+   "follow3 LeftHandThumb3": [
+    13.749,
+    4768
+   ],
+   "lead1 RightHandRing3": [
+    13.662,
+    4768
+   ],
+   "follow3 RightHandIndex3 tip": [
+    13.661,
+    4768
+   ],
+   "lead1 RightHandPinky3": [
+    13.647,
+    4768
+   ],
+   "follow3 RightHandPinky2": [
+    13.63,
+    4761
+   ],
+   "follow3 RightHandPinky3": [
+    13.624,
+    4761
+   ],
+   "follow3 RightHandPinky3 tip": [
+    13.587,
+    4761
+   ],
+   "lead1 RightHandRing3 tip": [
+    13.509,
+    4768
+   ],
+   "lead1 LeftHandPinky3 tip": [
+    13.479,
+    4768
+   ],
+   "follow3 LeftHandIndex2": [
+    13.304,
+    4768
+   ],
+   "follow3 RightHandThumb3": [
+    13.301,
+    4768
+   ],
+   "follow3 LeftHandPinky1": [
+    13.279,
+    4768
+   ],
+   "follow3 RightForeArm": [
+    13.239,
+    4768
+   ],
+   "lead1 LeftHandRing3 tip": [
+    13.174,
+    4768
+   ],
+   "follow3 RightHandIndex2": [
+    13.171,
+    4768
+   ],
+   "follow3 LeftHandRing1": [
+    13.073,
+    4768
+   ],
+   "follow3 LeftHandIndex3": [
+    13.038,
+    4768
+   ],
+   "follow3 RightHandPinky1": [
+    13.014,
+    4761
+   ],
+   "lead1 LeftHandRing3": [
+    12.91,
+    4768
+   ],
+   "follow3 RightHandIndex3": [
+    12.903,
+    4768
+   ],
+   "follow3 LeftHandMiddle1": [
+    12.895,
+    4768
+   ],
+   "follow3 LeftHandThumb2": [
+    12.838,
+    4757
+   ],
+   "lead1 RightHandRing2": [
+    12.73,
+    4768
+   ],
+   "follow3 RightHandRing1": [
+    12.691,
+    4761
+   ],
+   "lead1 RightHandPinky2": [
+    12.687,
+    4768
+   ],
+   "follow3 LeftHandIndex1": [
+    12.685,
+    4768
+   ],
+   "follow3 LeftHand": [
+    12.633,
+    4757
+   ],
+   "lead1 LeftHandPinky3": [
+    12.551,
+    4768
+   ],
+   "follow3 RightHandThumb2": [
+    12.386,
+    4768
+   ],
+   "follow3 RightHandMiddle1": [
+    12.386,
+    4761
+   ],
+   "follow3 RightHand": [
+    12.349,
+    4757
+   ],
+   "follow3 LeftHandThumb1": [
+    12.346,
+    4757
+   ],
+   "follow3 RightHandIndex1": [
+    12.107,
+    4768
+   ],
+   "lead1 RightHandMiddle3": [
+    12.022,
+    4768
+   ],
+   "follow3 RightHandThumb1": [
+    11.882,
+    4757
+   ],
+   "lead1 LeftHandRing2": [
+    11.812,
+    4768
+   ],
+   "lead1 RightHandMiddle2": [
+    11.679,
+    4768
+   ],
+   "lead1 RightHandThumb3 tip": [
+    11.673,
+    4765
+   ],
+   "lead1 RightHandMiddle3 tip": [
+    11.652,
+    4768
+   ],
+   "lead1 LeftHandPinky2": [
+    11.641,
+    4768
+   ],
+   "lead1 LeftHandMiddle3 tip": [
+    11.506,
+    4768
+   ],
+   "lead1 LeftHandMiddle3": [
+    11.486,
+    4768
+   ],
+   "lead1 LeftHandThumb3 tip": [
+    11.363,
+    4768
+   ],
+   "lead1 RightHandPinky1": [
+    11.164,
+    4768
+   ],
+   "lead1 LeftHandMiddle2": [
+    10.903,
+    4768
+   ],
+   "lead1 RightHandIndex3 tip": [
+    10.781,
+    4761
+   ],
+   "lead1 RightHand": [
+    10.479,
+    4768
+   ],
+   "lead1 LeftHandIndex3 tip": [
+    10.46,
+    4757
+   ],
+   "lead1 LeftHandPinky1": [
+    10.272,
+    4768
+   ],
+   "lead1 RightHandRing1": [
+    10.23,
+    4768
+   ],
+   "lead1 LeftHand": [
+    10.102,
+    4768
+   ],
+   "lead1 RightHandThumb3": [
+    9.659,
+    4765
+   ],
+   "lead1 RightHandIndex3": [
+    9.65,
+    4768
+   ],
+   "lead1 LeftHandThumb3": [
+    9.535,
+    4768
+   ],
+   "lead1 RightHandMiddle1": [
+    9.469,
+    4768
+   ],
+   "lead1 LeftHandRing1": [
+    9.435,
+    4768
+   ],
+   "lead1 LeftHandIndex3": [
+    9.187,
+    4768
+   ],
+   "lead1 RightHandIndex2": [
+    9.072,
+    4768
+   ],
+   "lead1 LeftHandMiddle1": [
+    8.771,
+    4768
+   ],
+   "lead1 RightHandIndex1": [
+    8.574,
+    4768
+   ],
+   "lead1 RightHandThumb1": [
+    8.561,
+    4768
+   ],
+   "lead1 LeftHandIndex2": [
+    8.495,
+    4768
+   ],
+   "lead1 RightHandThumb2": [
+    8.405,
+    4768
+   ],
+   "lead1 LeftHandThumb1": [
+    8.372,
+    4768
+   ],
+   "lead1 LeftHandThumb2": [
+    8.353,
+    4768
+   ],
+   "lead1 LeftHandIndex1": [
+    8.039,
+    4768
+   ]
+  },
+  "thumb_tuck_skipped": {}
+ },
+ "dark_in_frame": {
+  "4689": [
+   "lead1"
+  ],
+  "4729": [
+   "lead1"
+  ],
+  "4768": [
+   "lead1"
+  ]
+ },
+ "window_across": {
+  "4689": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "4729": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "4768": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   4689,
+   4689.0,
+   false
+  ],
+  [
+   4690,
+   4690.0,
+   false
+  ],
+  [
+   4691,
+   4691.0,
+   false
+  ],
+  [
+   4692,
+   4692.0,
+   false
+  ],
+  [
+   4693,
+   4693.0,
+   false
+  ],
+  [
+   4694,
+   4694.0,
+   false
+  ],
+  [
+   4695,
+   4695.0,
+   false
+  ],
+  [
+   4696,
+   4696.0,
+   false
+  ],
+  [
+   4697,
+   4697.0,
+   false
+  ],
+  [
+   4698,
+   4698.0,
+   false
+  ],
+  [
+   4699,
+   4699.0,
+   false
+  ],
+  [
+   4700,
+   4700.0,
+   false
+  ],
+  [
+   4701,
+   4701.0,
+   false
+  ],
+  [
+   4702,
+   4702.0,
+   false
+  ],
+  [
+   4703,
+   4703.0,
+   false
+  ],
+  [
+   4704,
+   4704.0,
+   false
+  ],
+  [
+   4705,
+   4705.0,
+   false
+  ],
+  [
+   4706,
+   4706.0,
+   false
+  ],
+  [
+   4707,
+   4707.0,
+   false
+  ],
+  [
+   4708,
+   4708.0,
+   false
+  ],
+  [
+   4709,
+   4709.0,
+   false
+  ],
+  [
+   4710,
+   4710.0,
+   false
+  ],
+  [
+   4711,
+   4711.0,
+   false
+  ],
+  [
+   4712,
+   4712.0,
+   false
+  ],
+  [
+   4713,
+   4713.0,
+   false
+  ],
+  [
+   4714,
+   4714.0,
+   false
+  ],
+  [
+   4715,
+   4715.0,
+   false
+  ],
+  [
+   4716,
+   4716.0,
+   false
+  ],
+  [
+   4717,
+   4717.0,
+   false
+  ],
+  [
+   4718,
+   4718.0,
+   false
+  ],
+  [
+   4719,
+   4719.0,
+   false
+  ],
+  [
+   4720,
+   4720.0,
+   false
+  ],
+  [
+   4721,
+   4721.0,
+   false
+  ],
+  [
+   4722,
+   4722.0,
+   false
+  ],
+  [
+   4723,
+   4723.0,
+   false
+  ],
+  [
+   4724,
+   4724.0,
+   false
+  ],
+  [
+   4725,
+   4725.0,
+   false
+  ],
+  [
+   4726,
+   4726.0,
+   false
+  ],
+  [
+   4727,
+   4727.0,
+   false
+  ],
+  [
+   4728,
+   4728.0,
+   false
+  ],
+  [
+   4729,
+   4729.0,
+   false
+  ],
+  [
+   4730,
+   4730.0,
+   false
+  ],
+  [
+   4731,
+   4731.0,
+   false
+  ],
+  [
+   4732,
+   4732.0,
+   false
+  ],
+  [
+   4733,
+   4733.0,
+   false
+  ],
+  [
+   4734,
+   4734.0,
+   false
+  ],
+  [
+   4735,
+   4735.0,
+   false
+  ],
+  [
+   4736,
+   4736.0,
+   false
+  ],
+  [
+   4737,
+   4737.0,
+   false
+  ],
+  [
+   4738,
+   4738.0,
+   false
+  ],
+  [
+   4739,
+   4739.0,
+   false
+  ],
+  [
+   4740,
+   4740.0,
+   false
+  ],
+  [
+   4741,
+   4741.0,
+   false
+  ],
+  [
+   4742,
+   4742.0,
+   false
+  ],
+  [
+   4743,
+   4743.0,
+   false
+  ],
+  [
+   4744,
+   4744.0,
+   false
+  ],
+  [
+   4745,
+   4745.0,
+   false
+  ],
+  [
+   4746,
+   4746.0,
+   false
+  ],
+  [
+   4747,
+   4747.0,
+   false
+  ],
+  [
+   4748,
+   4748.0,
+   false
+  ],
+  [
+   4749,
+   4749.0,
+   false
+  ],
+  [
+   4750,
+   4750.0,
+   false
+  ],
+  [
+   4751,
+   4751.0,
+   false
+  ],
+  [
+   4752,
+   4752.0,
+   false
+  ],
+  [
+   4753,
+   4753.0,
+   false
+  ],
+  [
+   4754,
+   4754.0,
+   false
+  ],
+  [
+   4755,
+   4755.0,
+   false
+  ],
+  [
+   4756,
+   4756.0,
+   false
+  ],
+  [
+   4757,
+   4757.0,
+   false
+  ],
+  [
+   4758,
+   4758.0,
+   false
+  ],
+  [
+   4759,
+   4759.0,
+   false
+  ],
+  [
+   4760,
+   4760.0,
+   false
+  ],
+  [
+   4761,
+   4761.0,
+   false
+  ],
+  [
+   4762,
+   4762.0,
+   false
+  ],
+  [
+   4763,
+   4763.0,
+   false
+  ],
+  [
+   4764,
+   4764.0,
+   false
+  ],
+  [
+   4765,
+   4765.0,
+   false
+  ],
+  [
+   4766,
+   4766.0,
+   false
+  ],
+  [
+   4767,
+   4767.0,
+   false
+  ],
+  [
+   4768,
+   4768.0,
+   false
+  ]
+ ],
+ "wall_s": 241.3,
+ "install_d241": {
+  "_doc": "decisions 241 (human interventions 107, 108): the fourth candidate's end installed (stage 6 step 19, option A); frames hard links to the run's render (edit_b's links resolved), frames_edit and the mp4 renders/m5/candidate4_r42/edit_b's",
+  "run": "S8.3",
+  "from": "renders/m5/candidate4_r42/render/S8.3/S8.3",
+  "edit": "renders/m5/candidate4_r42/edit_b/S8.3",
+  "frame_sources": {
+   "renders/m5/candidate4_r42/render/S8.3/S8.3/frames": 80
+  },
+  "poses": {
+   "main": {
+    "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_candidate/end18/rp_X3/clones/rec18.pkl",
+    "check_max_abs": 8.9e-06,
+    "made": "2026-12-24 14:46:56",
+    "code": [
+     "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_animatic/pinroot/blender",
+     "86644217ca0e",
+     "d039b75f590c",
+     "851906132d0f"
+    ],
+    "pass": [
+     {
+      "splice18": {
+       "base": "scratch/m5_candidate/end18/clones_pin",
+       "src": "scratch/m5_candidate/end18/clones_r42b",
+       "dump": "scratch/m5_candidate/end18/dump_clones/dump18_clones.npz",
+       "who": [
+        "lead1",
+        "follow3"
+       ],
+       "keep": [],
+       "ease": 8
+      },
+      "made": "2026-12-24 06:19:51"
+     },
+     {
+      "set18": {
+       "floor": "clones",
+       "in": "scratch/m5_candidate/end18/B_clones_s1",
+       "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+       "refpair": [
+        "lead1",
+        "follow3"
+       ],
+       "ease": 6,
+       "d1": 2.5,
+       "other_bones_max_1_minus_dot": 3.2394906890331754e-07
+      },
+      "made": "2026-12-24 06:32:31"
+     },
+     {
+      "close18": {
+       "floor": "clones",
+       "in": "scratch/m5_candidate/end18/B_clones_s3",
+       "pair": [
+        "lead1",
+        "Left",
+        "follow3",
+        "Right"
+       ],
+       "dial": [
+        [
+         5250,
+         0.0
+        ],
+        [
+         5346,
+         0.8
+        ]
+       ],
+       "pmax_mm": 10.0,
+       "runs": [
+        [
+         4467,
+         4854
+        ],
+        [
+         4866,
+         4879
+        ],
+        [
+         4949,
+         5350
+        ]
+       ],
+       "fit_frame": 5346,
+       "at_fit_before": {
+        "band": 287,
+        "palm_band": 24,
+        "her_in_his_mm": 4.24,
+        "his_in_hers_mm": 3.2,
+        "thumb_mm": 55.6,
+        "side": 0.05499463502496679
+       },
+       "params_from": "scratch/m5_candidate/end18/cpar/P3.json",
+       "params": {
+        "ds": 0.0,
+        "dn": 3.0,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "share": {
+         "mixamorig:RightHandIndex1": 1.0,
+         "mixamorig:RightHandIndex2": 1.0,
+         "mixamorig:RightHandIndex3": 1.0,
+         "mixamorig:RightHandMiddle1": 1.0,
+         "mixamorig:RightHandMiddle2": 1.0,
+         "mixamorig:RightHandMiddle3": 1.0,
+         "mixamorig:RightHandRing1": 1.0,
+         "mixamorig:RightHandRing2": 1.0,
+         "mixamorig:RightHandRing3": 1.0,
+         "mixamorig:RightHandPinky1": 1.0,
+         "mixamorig:RightHandPinky2": 1.0,
+         "mixamorig:RightHandPinky3": 1.0
+        }
+       },
+       "at_fit_by_e": {
+        "0.25": {
+         "band": 516,
+         "palm_band": 21,
+         "her_in_his_mm": 6.22,
+         "his_in_hers_mm": 4.93,
+         "thumb_mm": 51.2,
+         "side": 0.04749462555925629
+        },
+        "0.5": {
+         "band": 727,
+         "palm_band": 20,
+         "her_in_his_mm": 7.64,
+         "his_in_hers_mm": 6.68,
+         "thumb_mm": 46.7,
+         "side": 0.03999462484462474
+        },
+        "0.75": {
+         "band": 872,
+         "palm_band": 14,
+         "her_in_his_mm": 7.73,
+         "his_in_hers_mm": 6.47,
+         "thumb_mm": 42.4,
+         "side": 0.03249462415420007
+        },
+        "1.0": {
+         "band": 970,
+         "palm_band": 9,
+         "her_in_his_mm": 8.41,
+         "his_in_hers_mm": 7.05,
+         "thumb_mm": 39.0,
+         "side": 0.024994623487953782
+        }
+       },
+       "edited": [
+        5253,
+        5350,
+        98
+       ],
+       "arm_fails": 0,
+       "depth_max_mm": [
+        8.33,
+        7.92
+       ],
+       "other_bones_max_1_minus_dot": 9.727924112912234e-07
+      },
+      "made": "2026-12-24 10:19:46"
+     },
+     {
+      "close18": {
+       "floor": "clones",
+       "in": "scratch/m5_candidate/end18/Cp_clones_P3d8L",
+       "pair": [
+        "lead1",
+        "Right",
+        "follow3",
+        "Left"
+       ],
+       "dial": [
+        [
+         5250,
+         0.0
+        ],
+        [
+         5346,
+         0.8
+        ]
+       ],
+       "pmax_mm": 10.0,
+       "runs": [
+        [
+         4467,
+         4825
+        ],
+        [
+         5003,
+         5350
+        ]
+       ],
+       "fit_frame": 5346,
+       "at_fit_before": {
+        "band": 281,
+        "palm_band": 24,
+        "her_in_his_mm": 4.82,
+        "his_in_hers_mm": 2.53,
+        "thumb_mm": 54.0,
+        "side": -0.05888698463733669
+       },
+       "params_from": "scratch/m5_candidate/end18/cpar/P3.json",
+       "params": {
+        "ds": 0.0,
+        "dn": 3.0,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "share": {
+         "mixamorig:RightHandIndex1": 1.0,
+         "mixamorig:RightHandIndex2": 1.0,
+         "mixamorig:RightHandIndex3": 1.0,
+         "mixamorig:RightHandMiddle1": 1.0,
+         "mixamorig:RightHandMiddle2": 1.0,
+         "mixamorig:RightHandMiddle3": 1.0,
+         "mixamorig:RightHandRing1": 1.0,
+         "mixamorig:RightHandRing2": 1.0,
+         "mixamorig:RightHandRing3": 1.0,
+         "mixamorig:RightHandPinky1": 1.0,
+         "mixamorig:RightHandPinky2": 1.0,
+         "mixamorig:RightHandPinky3": 1.0
+        }
+       },
+       "at_fit_by_e": {
+        "0.25": {
+         "band": 451,
+         "palm_band": 20,
+         "her_in_his_mm": 4.68,
+         "his_in_hers_mm": 3.85,
+         "thumb_mm": 49.3,
+         "side": -0.051386949250200945
+        },
+        "0.5": {
+         "band": 655,
+         "palm_band": 18,
+         "her_in_his_mm": 7.72,
+         "his_in_hers_mm": 5.22,
+         "thumb_mm": 44.7,
+         "side": -0.043886949475383644
+        },
+        "0.75": {
+         "band": 813,
+         "palm_band": 15,
+         "her_in_his_mm": 7.76,
+         "his_in_hers_mm": 7.15,
+         "thumb_mm": 40.1,
+         "side": -0.036386949813991286
+        },
+        "1.0": {
+         "band": 890,
+         "palm_band": 9,
+         "her_in_his_mm": 8.76,
+         "his_in_hers_mm": 6.48,
+         "thumb_mm": 35.8,
+         "side": -0.02888695026692805
+        }
+       },
+       "edited": [
+        5253,
+        5350,
+        98
+       ],
+       "arm_fails": 0,
+       "depth_max_mm": [
+        8.41,
+        7.29
+       ],
+       "other_bones_max_1_minus_dot": 9.727924112912234e-07
+      },
+      "made": "2026-12-24 10:19:49"
+     },
+     {
+      "splice18": {
+       "base": "scratch/m5_candidate/end18/C_clonesP3d8_s5",
+       "src": "scratch/m5_candidate/end18/B_clonesCC_s5",
+       "dump": "scratch/m5_candidate/end18/dump_clones/dump18_clones.npz",
+       "who": [
+        "clone_lead",
+        "clone_follow"
+       ],
+       "keep": [],
+       "ease": 12
+      },
+      "made": "2026-12-24 12:36:33"
+     },
+     {
+      "index18": {
+       "in": "scratch/m5_candidate/end18/C_clonesCC_s6",
+       "pair": "clone_lead:clone_follow",
+       "still_failing": {
+        "Left": [
+         [
+          4882,
+          4926
+         ],
+         6
+        ]
+       }
+      },
+      "made": "2026-12-24 14:39:51"
+     },
+     {
+      "index18": {
+       "in": "scratch/m5_candidate/end18/X2_clones_i1",
+       "pair": "clone_lead:clone_follow",
+       "still_failing": {
+        "Right": [
+         [
+          4902,
+          4960
+         ],
+         3
+        ]
+       }
+      },
+      "made": "2026-12-24 14:40:08"
+     },
+     {
+      "carry18": {
+       "in": "scratch/m5_candidate/end18/X2_clones_i2",
+       "who": [
+        "clone_follow",
+        "Right"
+       ],
+       "by": [
+        "clone_lead",
+        "Left"
+       ],
+       "ref": 4486,
+       "frames": [
+        4487,
+        4496
+       ],
+       "wrist_step_cm_before_after": {
+        "4486-4487": [
+         1.74,
+         1.44
+        ],
+        "4487-4488": [
+         1.72,
+         1.65
+        ],
+        "4488-4489": [
+         1.76,
+         1.81
+        ],
+        "4489-4490": [
+         1.89,
+         2.02
+        ],
+        "4490-4491": [
+         2.06,
+         2.07
+        ],
+        "4491-4492": [
+         1.93,
+         1.92
+        ],
+        "4492-4493": [
+         2.21,
+         1.84
+        ],
+        "4493-4494": [
+         1.94,
+         1.72
+        ],
+        "4494-4495": [
+         2.07,
+         1.76
+        ],
+        "4495-4496": [
+         2.0,
+         1.67
+        ],
+        "4496-4497": [
+         3.99,
+         1.62
+        ]
+       }
+      },
+      "made": "2026-12-24 14:46:51"
+     }
+    ]
+   }
+  },
+  "renderer": "scratch/m3_dance/r42/s18/m5_animatic_end18c.py (END_REPLAY=scratch/m5_candidate/end18/rp_X3, runs18.txt); blender/m5_animatic.py renders the same from config end_replay, end_skin, end_look (decisions 241)",
+  "skin": null,
+  "made": "2026-12-24 22:19"
+ }
+}

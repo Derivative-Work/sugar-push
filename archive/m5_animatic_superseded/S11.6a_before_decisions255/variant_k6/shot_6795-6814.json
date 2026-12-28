@@ -1,0 +1,1704 @@
+{
+ "shot": "S11.6a",
+ "status": "computed",
+ "year": "2026",
+ "frames": [
+  6754,
+  6814
+ ],
+ "window": "final",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  6754.0,
+  6814.0
+ ],
+ "framing": "medium",
+ "camera_file": {
+  "path": "renders/m5/cameras/S11.6a/camera.npz",
+  "sha256_16": "6405f17c49560a13",
+  "from": "live"
+ },
+ "rig_pin": "61ff588",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "end_replay": {
+  "main": {
+   "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_candidate/end18/rp_X3/final/rec18.pkl",
+   "check_max_abs": 9.1e-06,
+   "made": "2026-12-24 14:41:15",
+   "code": [
+    "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_animatic/pinroot/blender",
+    "86644217ca0e",
+    "d039b75f590c",
+    "851906132d0f"
+   ],
+   "pass": [
+    {
+     "splice18": {
+      "base": "scratch/m5_candidate/end18/final_pin",
+      "src": "scratch/m5_candidate/end18/final_r42b",
+      "dump": "scratch/m5_candidate/end18/dump_final/dump18_final.npz",
+      "who": [
+       "lead1",
+       "follow3"
+      ],
+      "keep": [
+       [
+        6997,
+        7119
+       ]
+      ],
+      "ease": 28
+     },
+     "made": "2026-12-24 07:00:15"
+    },
+    {
+     "set18": {
+      "floor": "final",
+      "in": "scratch/m5_candidate/end18/B_finalm3_s1",
+      "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+      "refpair": [
+       "lead1",
+       "follow3"
+      ],
+      "ease": 6,
+      "d1": 2.5,
+      "other_bones_max_1_minus_dot": 3.0306901610543946e-07
+     },
+     "made": "2026-12-24 07:00:45"
+    },
+    {
+     "close18": {
+      "floor": "final",
+      "in": "scratch/m5_candidate/end18/B_finalm3_s3",
+      "pair": [
+       "lead1",
+       "Left",
+       "follow3",
+       "Right"
+      ],
+      "dial": [
+       [
+        7120,
+        0.0
+       ],
+       [
+        7261,
+        1.0
+       ]
+      ],
+      "pmax_mm": 10.0,
+      "runs": [
+       [
+        6108,
+        7017
+       ],
+       [
+        7019,
+        7347
+       ]
+      ],
+      "fit_frame": 7300,
+      "at_fit_before": {
+       "band": 317,
+       "palm_band": 29,
+       "her_in_his_mm": 4.66,
+       "his_in_hers_mm": 3.97,
+       "thumb_mm": 58.7,
+       "side": 0.05465608669698023
+      },
+      "params_from": "scratch/m5_candidate/end18/cpar/P3.json",
+      "params": {
+       "ds": 0.0,
+       "dn": 3.0,
+       "tilt": 0.0,
+       "roll": 0.0,
+       "share": {
+        "mixamorig:RightHandIndex1": 1.0,
+        "mixamorig:RightHandIndex2": 1.0,
+        "mixamorig:RightHandIndex3": 1.0,
+        "mixamorig:RightHandMiddle1": 1.0,
+        "mixamorig:RightHandMiddle2": 1.0,
+        "mixamorig:RightHandMiddle3": 1.0,
+        "mixamorig:RightHandRing1": 1.0,
+        "mixamorig:RightHandRing2": 1.0,
+        "mixamorig:RightHandRing3": 1.0,
+        "mixamorig:RightHandPinky1": 1.0,
+        "mixamorig:RightHandPinky2": 1.0,
+        "mixamorig:RightHandPinky3": 1.0
+       }
+      },
+      "at_fit_by_e": {
+       "0.25": {
+        "band": 519,
+        "palm_band": 28,
+        "her_in_his_mm": 7.31,
+        "his_in_hers_mm": 4.84,
+        "thumb_mm": 54.4,
+        "side": 0.04715609306778296
+       },
+       "0.5": {
+        "band": 738,
+        "palm_band": 23,
+        "her_in_his_mm": 8.32,
+        "his_in_hers_mm": 6.98,
+        "thumb_mm": 50.2,
+        "side": 0.039656092485329746
+       },
+       "0.75": {
+        "band": 849,
+        "palm_band": 18,
+        "her_in_his_mm": 9.23,
+        "his_in_hers_mm": 6.61,
+        "thumb_mm": 46.0,
+        "side": 0.03215609187760368
+       },
+       "1.0": {
+        "band": 968,
+        "palm_band": 15,
+        "her_in_his_mm": 9.67,
+        "his_in_hers_mm": 6.31,
+        "thumb_mm": 42.8,
+        "side": 0.024656091245028468
+       }
+      },
+      "edited": [
+       7124,
+       7347,
+       224
+      ],
+      "arm_fails": 0,
+      "depth_max_mm": [
+       9.83,
+       9.28
+      ],
+      "other_bones_max_1_minus_dot": 9.727924112912234e-07
+     },
+     "made": "2026-12-24 07:24:56"
+    },
+    {
+     "splice18": {
+      "base": "scratch/m5_candidate/end18/C_finalP3_s5",
+      "src": "scratch/m5_candidate/end18/B_finalCC_s5",
+      "dump": "scratch/m5_candidate/end18/dump_final/dump18_final.npz",
+      "who": [
+       "clone_lead",
+       "clone_follow"
+      ],
+      "keep": [],
+      "ease": 12
+     },
+     "made": "2026-12-24 12:37:14"
+    },
+    {
+     "index18": {
+      "in": "scratch/m5_candidate/end18/C_finalCC_s6",
+      "pair": "clone_lead:clone_follow",
+      "still_failing": {
+       "Left": [
+        [
+         6393,
+         7097
+        ],
+        53
+       ]
+      }
+     },
+     "made": "2026-12-24 14:40:28"
+    },
+    {
+     "index18": {
+      "in": "scratch/m5_candidate/end18/X2_final_i1",
+      "pair": "clone_lead:clone_follow",
+      "still_failing": {
+       "Left": [
+        [
+         7015,
+         7097
+        ],
+        40
+       ]
+      }
+     },
+     "made": "2026-12-24 14:41:04"
+    }
+   ]
+  },
+  "variant": {
+   "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_candidate/end18/rp_X3/final_k6/rec18.pkl",
+   "check_max_abs": 1.6e-06,
+   "made": "2026-12-24 14:15:56",
+   "code": [
+    "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_animatic/pinroot/blender",
+    "86644217ca0e",
+    "d039b75f590c",
+    "851906132d0f"
+   ],
+   "pass": [
+    {
+     "splice18": {
+      "base": "scratch/m5_candidate/end18/final_pin_k6",
+      "src": "scratch/m5_candidate/end18/final_r42_k6",
+      "dump": "scratch/m5_candidate/end18/dump_final/dump18_final_k6.npz",
+      "who": [
+       "lead6",
+       "follow3",
+       "lead1",
+       "follow1"
+      ],
+      "keep": [],
+      "ease": 12
+     },
+     "made": "2026-12-24 12:23:01"
+    },
+    {
+     "set18": {
+      "floor": "final_k6",
+      "in": "scratch/m5_candidate/end18/B_k6p5_s1",
+      "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+      "refpair": [
+       "lead1",
+       "follow3"
+      ],
+      "ease": 6,
+      "d1": 2.5,
+      "other_bones_max_1_minus_dot": 9.727924112912234e-07
+     },
+     "made": "2026-12-24 12:23:04"
+    },
+    {
+     "set18": {
+      "floor": "final_k6",
+      "in": "scratch/m5_candidate/end18/B_k6p5_s21",
+      "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+      "refpair": [
+       "lead1",
+       "follow3"
+      ],
+      "ease": 6,
+      "d1": 2.5,
+      "other_bones_max_1_minus_dot": 9.727924112912234e-07
+     },
+     "made": "2026-12-24 12:23:16"
+    },
+    {
+     "index18": {
+      "in": "scratch/m5_candidate/end18/B_k6p5_s5",
+      "pair": "lead6:follow3",
+      "still_failing": {
+       "Left": [
+        [
+         6108,
+         6840
+        ],
+        729
+       ],
+       "Right": [
+        [
+         6335,
+         6834
+        ],
+        129
+       ]
+      }
+     },
+     "made": "2026-12-24 12:56:39"
+    },
+    {
+     "carry18": {
+      "in": "scratch/m5_candidate/end18/B_k6p5u_s5",
+      "who": [
+       "follow3",
+       "Right"
+      ],
+      "by": [
+       "lead6",
+       "Left"
+      ],
+      "ref": 6797,
+      "frames": [
+       6794,
+       6796
+      ],
+      "wrist_step_cm_before_after": {
+       "6793-6794": [
+        1.02,
+        2.08
+       ],
+       "6794-6795": [
+        0.77,
+        0.98
+       ],
+       "6795-6796": [
+        1.08,
+        0.96
+       ],
+       "6796-6797": [
+        2.12,
+        0.93
+       ]
+      }
+     },
+     "made": "2026-12-24 14:15:56"
+    }
+   ]
+  }
+ },
+ "thumb_tuck": {
+  "windows": [
+   {
+    "lead": "clone_lead",
+    "whip_beat": 348,
+    "frames": [
+     7020,
+     7028,
+     7046,
+     7054
+    ],
+    "keys": 99
+   },
+   {
+    "lead": "lead1",
+    "whip_beat": 348,
+    "frames": [
+     7020,
+     7028,
+     7046,
+     7054
+    ],
+    "keys": 99
+   }
+  ],
+  "joints": [
+   "RightHandThumb1",
+   "RightHandThumb2",
+   "RightHandThumb3"
+  ]
+ },
+ "skin_inset": {
+  "clones": {
+   "clone_lead": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "clone_follow": {
+    "covered_verts": 232,
+    "pushed_full": 0,
+    "mean_w": 0.545
+   },
+   "instructor": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   }
+  },
+  "variant": {
+   "lead6": {
+    "covered_verts": 435,
+    "pushed_full": 0,
+    "mean_w": 0.606
+   },
+   "follow3": {
+    "covered_verts": 372,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   },
+   "lead1": {
+    "covered_verts": 360,
+    "pushed_full": 0,
+    "mean_w": 0.592
+   },
+   "follow1": {
+    "covered_verts": 232,
+    "pushed_full": 0,
+    "mean_w": 0.545
+   },
+   "instructor": {
+    "covered_verts": 426,
+    "pushed_full": 0,
+    "mean_w": 0.37
+   }
+  }
+ },
+ "hair_clear": {
+  "follow3": {
+   "garment": "not found"
+  }
+ },
+ "rings": {},
+ "hair_clear_variant": {
+  "follow3": {
+   "garment": "Human.male_casualsuit01.002",
+   "verts": 171,
+   "amp_mm": 12.0
+  }
+ },
+ "rings_variant": {},
+ "clones": {
+  "span": [
+   304,
+   365.25
+  ],
+  "solve_frames": [
+   6108,
+   7347
+  ],
+  "freeze_frame": 7343,
+  "vs_rig_solve_m": {
+   "lead1": 0.219424,
+   "follow3": 0.142507,
+   "clone_lead": 0.237304,
+   "clone_follow": 0.165374,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.2859,
+   -0.0013
+  ],
+  "dressed": [
+   "clone_lead",
+   "clone_follow",
+   "instructor",
+   "lead1 (own look)",
+   "variant:follow1",
+   "variant:instructor",
+   "variant:lead1 (own look)"
+  ],
+  "instances": 107,
+  "hidden_slots": [
+   "lead0",
+   "follow2",
+   "follow4",
+   "lead5",
+   "follow0",
+   "clone_lead_W02a",
+   "clone_follow_W02a",
+   "clone_lead_W03a",
+   "clone_follow_W03a",
+   "clone_lead_W04a",
+   "clone_follow_W04a",
+   "clone_lead_W09a",
+   "clone_follow_W09a",
+   "clone_lead_W10a",
+   "clone_follow_W10a",
+   "clone_lead_C0",
+   "clone_follow_C0"
+  ],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 33.9,
+  "variant": {
+   "variant": 6,
+   "lead": "lead6",
+   "vs_rig_solve_m": {
+    "lead6": 0.175372,
+    "follow3": 0.170509,
+    "lead1": 0.224219,
+    "follow1": 0.133591,
+    "instructor": 0.0
+   },
+   "her_offset_m": [
+    0.2808,
+    -0.0013
+   ]
+  }
+ },
+ "class_hidden": [
+  "lead1"
+ ],
+ "class_people": {
+  "lead1": {
+   "fig": 20,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 1240,
+  "max_abs_m": 0.237304
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "fixed_m": null,
+  "rig": "clone_follow3_rig.001",
+  "aim": null,
+  "dist_m": {
+   "6814": 2.718
+  }
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    6751,
+    6752
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3,
+   "emission_grouped_to_hall": {
+    "sockets": 1,
+    "state": "lit",
+    "hall": 1.0
+   }
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 2.4,
+  "class": 33.9,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.1
+ },
+ "texture_bleed": {
+  "female_casualsuit01_diffuse.png.001": 1733220
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 20,
+  "copied": 0,
+  "s_per_frame": [
+   5.03,
+   2.69,
+   2.68,
+   2.62,
+   2.63,
+   2.66,
+   2.64,
+   2.65,
+   2.65,
+   2.6,
+   2.6,
+   2.63,
+   2.63,
+   2.62,
+   2.63,
+   2.63,
+   2.61,
+   2.63,
+   2.63,
+   2.62
+  ],
+  "mean_s": 2.75,
+  "total_s": 55.1
+ },
+ "camera_check": {
+  "6814": {
+   "max_abs_dev": 8.497305603594185e-08,
+   "frozen": false,
+   "lens": 40.79999923706055,
+   "plan_lens": 40.8
+  }
+ },
+ "rig_vs_joints_cm": {
+  "max_cm": 28.635,
+  "compared": 690,
+  "over_0.5": {
+   "lead1 RightForeArm": [
+    28.635,
+    6814
+   ],
+   "lead1 LeftForeArm": [
+    28.372,
+    6814
+   ],
+   "lead1 RightHandPinky3 tip": [
+    15.308,
+    6814
+   ],
+   "follow3 LeftHandThumb3 tip": [
+    15.024,
+    6814
+   ],
+   "follow3 LeftHandRing3": [
+    14.854,
+    6814
+   ],
+   "follow3 LeftHandRing2": [
+    14.776,
+    6814
+   ],
+   "follow3 LeftHandRing3 tip": [
+    14.694,
+    6814
+   ],
+   "follow3 LeftHandMiddle2": [
+    14.623,
+    6814
+   ],
+   "follow3 LeftForeArm": [
+    14.511,
+    6814
+   ],
+   "follow3 LeftHandMiddle3": [
+    14.475,
+    6814
+   ],
+   "lead1 RightHandRing3": [
+    14.426,
+    6814
+   ],
+   "lead1 RightHandRing3 tip": [
+    14.386,
+    6814
+   ],
+   "follow3 LeftHandMiddle3 tip": [
+    14.359,
+    6814
+   ],
+   "lead1 RightHandPinky3": [
+    14.351,
+    6814
+   ],
+   "follow3 LeftHandPinky3": [
+    14.255,
+    6814
+   ],
+   "follow3 LeftHandPinky2": [
+    14.159,
+    6814
+   ],
+   "follow3 LeftHandPinky3 tip": [
+    14.132,
+    6814
+   ],
+   "follow3 LeftHandThumb3": [
+    14.085,
+    6814
+   ],
+   "follow3 LeftHandIndex2": [
+    13.687,
+    6814
+   ],
+   "follow3 LeftHandIndex3 tip": [
+    13.557,
+    6814
+   ],
+   "lead1 LeftHandPinky3 tip": [
+    13.547,
+    6814
+   ],
+   "follow3 LeftHandPinky1": [
+    13.421,
+    6814
+   ],
+   "lead1 RightHandRing2": [
+    13.351,
+    6814
+   ],
+   "lead1 RightHandPinky2": [
+    13.322,
+    6814
+   ],
+   "follow3 RightHandRing3": [
+    13.306,
+    6814
+   ],
+   "follow3 RightHandRing3 tip": [
+    13.285,
+    6814
+   ],
+   "follow3 LeftHandRing1": [
+    13.27,
+    6814
+   ],
+   "lead1 LeftHandRing3 tip": [
+    13.266,
+    6814
+   ],
+   "follow3 LeftHandThumb2": [
+    13.234,
+    6814
+   ],
+   "follow3 LeftHandIndex3": [
+    13.224,
+    6814
+   ],
+   "follow3 LeftHandMiddle1": [
+    13.172,
+    6814
+   ],
+   "follow3 RightHandMiddle3": [
+    13.12,
+    6814
+   ],
+   "follow3 RightHandMiddle3 tip": [
+    13.12,
+    6814
+   ],
+   "follow3 LeftHandIndex1": [
+    13.087,
+    6814
+   ],
+   "follow3 RightHandThumb3 tip": [
+    13.051,
+    6814
+   ],
+   "follow3 RightHandRing2": [
+    13.03,
+    6814
+   ],
+   "lead1 LeftHandRing3": [
+    12.984,
+    6814
+   ],
+   "follow3 RightHandMiddle2": [
+    12.973,
+    6814
+   ],
+   "follow3 RightForeArm": [
+    12.802,
+    6814
+   ],
+   "lead1 LeftHandPinky3": [
+    12.667,
+    6814
+   ],
+   "follow3 LeftHandThumb1": [
+    12.651,
+    6814
+   ],
+   "follow3 RightHandPinky3": [
+    12.604,
+    6814
+   ],
+   "follow3 RightHandPinky3 tip": [
+    12.52,
+    6814
+   ],
+   "follow3 LeftHand": [
+    12.484,
+    6814
+   ],
+   "follow3 RightHandPinky2": [
+    12.475,
+    6814
+   ],
+   "lead1 LeftHandThumb3 tip": [
+    12.4,
+    6814
+   ],
+   "lead1 RightHandMiddle3": [
+    12.362,
+    6814
+   ],
+   "follow3 RightHandIndex2": [
+    12.281,
+    6814
+   ],
+   "lead1 RightHandThumb3 tip": [
+    12.269,
+    6810
+   ],
+   "follow3 RightHandThumb3": [
+    12.171,
+    6814
+   ],
+   "follow3 RightHandIndex3 tip": [
+    12.111,
+    6814
+   ],
+   "lead1 RightHandMiddle3 tip": [
+    12.068,
+    6814
+   ],
+   "lead1 RightHandMiddle2": [
+    11.978,
+    6814
+   ],
+   "lead1 LeftHandRing2": [
+    11.859,
+    6814
+   ],
+   "follow3 RightHandIndex3": [
+    11.851,
+    6814
+   ],
+   "lead1 LeftHandPinky2": [
+    11.702,
+    6814
+   ],
+   "follow3 RightHandPinky1": [
+    11.676,
+    6814
+   ],
+   "lead1 RightHandPinky1": [
+    11.605,
+    6814
+   ],
+   "follow3 RightHandRing1": [
+    11.464,
+    6814
+   ],
+   "follow3 RightHandThumb2": [
+    11.374,
+    6814
+   ],
+   "follow3 RightHandMiddle1": [
+    11.309,
+    6814
+   ],
+   "follow3 RightHandIndex1": [
+    11.155,
+    6814
+   ],
+   "lead1 LeftHandMiddle3": [
+    10.958,
+    6814
+   ],
+   "lead1 LeftHandMiddle3 tip": [
+    10.942,
+    6814
+   ],
+   "follow3 RightHand": [
+    10.834,
+    6802
+   ],
+   "follow3 RightHandThumb1": [
+    10.794,
+    6814
+   ],
+   "lead1 RightHand": [
+    10.654,
+    6814
+   ],
+   "lead1 LeftHandMiddle2": [
+    10.536,
+    6814
+   ],
+   "lead1 RightHandRing1": [
+    10.433,
+    6814
+   ],
+   "lead1 LeftHandPinky1": [
+    10.056,
+    6814
+   ],
+   "lead1 RightHandIndex3 tip": [
+    9.895,
+    6814
+   ],
+   "lead1 LeftHand": [
+    9.648,
+    6814
+   ],
+   "lead1 RightHandThumb3": [
+    9.606,
+    6810
+   ],
+   "lead1 LeftHandThumb3": [
+    9.59,
+    6810
+   ],
+   "lead1 RightHandMiddle1": [
+    9.445,
+    6814
+   ],
+   "lead1 RightHandIndex3": [
+    9.068,
+    6814
+   ],
+   "lead1 LeftHandRing1": [
+    8.959,
+    6814
+   ],
+   "lead1 RightHandIndex2": [
+    8.697,
+    6814
+   ],
+   "lead1 LeftHandIndex3 tip": [
+    8.519,
+    6806
+   ],
+   "lead1 RightHandIndex1": [
+    8.248,
+    6814
+   ],
+   "lead1 RightHandThumb1": [
+    8.08,
+    6814
+   ],
+   "lead1 LeftHandMiddle1": [
+    8.065,
+    6814
+   ],
+   "lead1 RightHandThumb2": [
+    7.702,
+    6814
+   ],
+   "lead1 LeftHandIndex3": [
+    7.635,
+    6814
+   ],
+   "lead1 LeftHandIndex2": [
+    7.414,
+    6814
+   ],
+   "lead1 LeftHandThumb2": [
+    7.292,
+    6810
+   ],
+   "lead1 LeftHandThumb1": [
+    7.101,
+    6814
+   ],
+   "lead1 LeftHandIndex1": [
+    7.055,
+    6814
+   ]
+  },
+  "thumb_tuck_skipped": {}
+ },
+ "dark_in_frame": {
+  "6814": []
+ },
+ "window_across": {
+  "6814": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   6754,
+   6754.0,
+   false
+  ],
+  [
+   6755,
+   6755.0,
+   false
+  ],
+  [
+   6756,
+   6756.0,
+   false
+  ],
+  [
+   6757,
+   6757.0,
+   false
+  ],
+  [
+   6758,
+   6758.0,
+   false
+  ],
+  [
+   6759,
+   6759.0,
+   false
+  ],
+  [
+   6760,
+   6760.0,
+   false
+  ],
+  [
+   6761,
+   6761.0,
+   false
+  ],
+  [
+   6762,
+   6762.0,
+   false
+  ],
+  [
+   6763,
+   6763.0,
+   false
+  ],
+  [
+   6764,
+   6764.0,
+   false
+  ],
+  [
+   6765,
+   6765.0,
+   false
+  ],
+  [
+   6766,
+   6766.0,
+   false
+  ],
+  [
+   6767,
+   6767.0,
+   false
+  ],
+  [
+   6768,
+   6768.0,
+   false
+  ],
+  [
+   6769,
+   6769.0,
+   false
+  ],
+  [
+   6770,
+   6770.0,
+   false
+  ],
+  [
+   6771,
+   6771.0,
+   false
+  ],
+  [
+   6772,
+   6772.0,
+   false
+  ],
+  [
+   6773,
+   6773.0,
+   false
+  ],
+  [
+   6774,
+   6774.0,
+   false
+  ],
+  [
+   6775,
+   6775.0,
+   false
+  ],
+  [
+   6776,
+   6776.0,
+   false
+  ],
+  [
+   6777,
+   6777.0,
+   false
+  ],
+  [
+   6778,
+   6778.0,
+   false
+  ],
+  [
+   6779,
+   6779.0,
+   false
+  ],
+  [
+   6780,
+   6780.0,
+   false
+  ],
+  [
+   6781,
+   6781.0,
+   false
+  ],
+  [
+   6782,
+   6782.0,
+   false
+  ],
+  [
+   6783,
+   6783.0,
+   false
+  ],
+  [
+   6784,
+   6784.0,
+   false
+  ],
+  [
+   6785,
+   6785.0,
+   false
+  ],
+  [
+   6786,
+   6786.0,
+   false
+  ],
+  [
+   6787,
+   6787.0,
+   false
+  ],
+  [
+   6788,
+   6788.0,
+   false
+  ],
+  [
+   6789,
+   6789.0,
+   false
+  ],
+  [
+   6790,
+   6790.0,
+   false
+  ],
+  [
+   6791,
+   6791.0,
+   false
+  ],
+  [
+   6792,
+   6792.0,
+   false
+  ],
+  [
+   6793,
+   6793.0,
+   false
+  ],
+  [
+   6794,
+   6794.0,
+   false
+  ],
+  [
+   6795,
+   6795.0,
+   false
+  ],
+  [
+   6796,
+   6796.0,
+   false
+  ],
+  [
+   6797,
+   6797.0,
+   false
+  ],
+  [
+   6798,
+   6798.0,
+   false
+  ],
+  [
+   6799,
+   6799.0,
+   false
+  ],
+  [
+   6800,
+   6800.0,
+   false
+  ],
+  [
+   6801,
+   6801.0,
+   false
+  ],
+  [
+   6802,
+   6802.0,
+   false
+  ],
+  [
+   6803,
+   6803.0,
+   false
+  ],
+  [
+   6804,
+   6804.0,
+   false
+  ],
+  [
+   6805,
+   6805.0,
+   false
+  ],
+  [
+   6806,
+   6806.0,
+   false
+  ],
+  [
+   6807,
+   6807.0,
+   false
+  ],
+  [
+   6808,
+   6808.0,
+   false
+  ],
+  [
+   6809,
+   6809.0,
+   false
+  ],
+  [
+   6810,
+   6810.0,
+   false
+  ],
+  [
+   6811,
+   6811.0,
+   false
+  ],
+  [
+   6812,
+   6812.0,
+   false
+  ],
+  [
+   6813,
+   6813.0,
+   false
+  ],
+  [
+   6814,
+   6814.0,
+   false
+  ]
+ ],
+ "wall_s": 103.7,
+ "install_d241": {
+  "_doc": "decisions 241 (human interventions 107, 108): the fourth candidate's end installed (stage 6 step 19, option A); frames hard links to the run's render (edit_b's links resolved), frames_edit and the mp4 renders/m5/candidate4_r42/edit_b's",
+  "run": "S11.6a_k6",
+  "from": "renders/m5/candidate4_r42/render/S11.6a_k6/S11.6a",
+  "edit": "renders/m5/candidate4_r42/edit_b/S11.6a",
+  "frame_sources": null,
+  "poses": {
+   "main": {
+    "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_candidate/end18/rp_X3/final/rec18.pkl",
+    "check_max_abs": 9.1e-06,
+    "made": "2026-12-24 14:41:15",
+    "code": [
+     "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_animatic/pinroot/blender",
+     "86644217ca0e",
+     "d039b75f590c",
+     "851906132d0f"
+    ],
+    "pass": [
+     {
+      "splice18": {
+       "base": "scratch/m5_candidate/end18/final_pin",
+       "src": "scratch/m5_candidate/end18/final_r42b",
+       "dump": "scratch/m5_candidate/end18/dump_final/dump18_final.npz",
+       "who": [
+        "lead1",
+        "follow3"
+       ],
+       "keep": [
+        [
+         6997,
+         7119
+        ]
+       ],
+       "ease": 28
+      },
+      "made": "2026-12-24 07:00:15"
+     },
+     {
+      "set18": {
+       "floor": "final",
+       "in": "scratch/m5_candidate/end18/B_finalm3_s1",
+       "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+       "refpair": [
+        "lead1",
+        "follow3"
+       ],
+       "ease": 6,
+       "d1": 2.5,
+       "other_bones_max_1_minus_dot": 3.0306901610543946e-07
+      },
+      "made": "2026-12-24 07:00:45"
+     },
+     {
+      "close18": {
+       "floor": "final",
+       "in": "scratch/m5_candidate/end18/B_finalm3_s3",
+       "pair": [
+        "lead1",
+        "Left",
+        "follow3",
+        "Right"
+       ],
+       "dial": [
+        [
+         7120,
+         0.0
+        ],
+        [
+         7261,
+         1.0
+        ]
+       ],
+       "pmax_mm": 10.0,
+       "runs": [
+        [
+         6108,
+         7017
+        ],
+        [
+         7019,
+         7347
+        ]
+       ],
+       "fit_frame": 7300,
+       "at_fit_before": {
+        "band": 317,
+        "palm_band": 29,
+        "her_in_his_mm": 4.66,
+        "his_in_hers_mm": 3.97,
+        "thumb_mm": 58.7,
+        "side": 0.05465608669698023
+       },
+       "params_from": "scratch/m5_candidate/end18/cpar/P3.json",
+       "params": {
+        "ds": 0.0,
+        "dn": 3.0,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "share": {
+         "mixamorig:RightHandIndex1": 1.0,
+         "mixamorig:RightHandIndex2": 1.0,
+         "mixamorig:RightHandIndex3": 1.0,
+         "mixamorig:RightHandMiddle1": 1.0,
+         "mixamorig:RightHandMiddle2": 1.0,
+         "mixamorig:RightHandMiddle3": 1.0,
+         "mixamorig:RightHandRing1": 1.0,
+         "mixamorig:RightHandRing2": 1.0,
+         "mixamorig:RightHandRing3": 1.0,
+         "mixamorig:RightHandPinky1": 1.0,
+         "mixamorig:RightHandPinky2": 1.0,
+         "mixamorig:RightHandPinky3": 1.0
+        }
+       },
+       "at_fit_by_e": {
+        "0.25": {
+         "band": 519,
+         "palm_band": 28,
+         "her_in_his_mm": 7.31,
+         "his_in_hers_mm": 4.84,
+         "thumb_mm": 54.4,
+         "side": 0.04715609306778296
+        },
+        "0.5": {
+         "band": 738,
+         "palm_band": 23,
+         "her_in_his_mm": 8.32,
+         "his_in_hers_mm": 6.98,
+         "thumb_mm": 50.2,
+         "side": 0.039656092485329746
+        },
+        "0.75": {
+         "band": 849,
+         "palm_band": 18,
+         "her_in_his_mm": 9.23,
+         "his_in_hers_mm": 6.61,
+         "thumb_mm": 46.0,
+         "side": 0.03215609187760368
+        },
+        "1.0": {
+         "band": 968,
+         "palm_band": 15,
+         "her_in_his_mm": 9.67,
+         "his_in_hers_mm": 6.31,
+         "thumb_mm": 42.8,
+         "side": 0.024656091245028468
+        }
+       },
+       "edited": [
+        7124,
+        7347,
+        224
+       ],
+       "arm_fails": 0,
+       "depth_max_mm": [
+        9.83,
+        9.28
+       ],
+       "other_bones_max_1_minus_dot": 9.727924112912234e-07
+      },
+      "made": "2026-12-24 07:24:56"
+     },
+     {
+      "splice18": {
+       "base": "scratch/m5_candidate/end18/C_finalP3_s5",
+       "src": "scratch/m5_candidate/end18/B_finalCC_s5",
+       "dump": "scratch/m5_candidate/end18/dump_final/dump18_final.npz",
+       "who": [
+        "clone_lead",
+        "clone_follow"
+       ],
+       "keep": [],
+       "ease": 12
+      },
+      "made": "2026-12-24 12:37:14"
+     },
+     {
+      "index18": {
+       "in": "scratch/m5_candidate/end18/C_finalCC_s6",
+       "pair": "clone_lead:clone_follow",
+       "still_failing": {
+        "Left": [
+         [
+          6393,
+          7097
+         ],
+         53
+        ]
+       }
+      },
+      "made": "2026-12-24 14:40:28"
+     },
+     {
+      "index18": {
+       "in": "scratch/m5_candidate/end18/X2_final_i1",
+       "pair": "clone_lead:clone_follow",
+       "still_failing": {
+        "Left": [
+         [
+          7015,
+          7097
+         ],
+         40
+        ]
+       }
+      },
+      "made": "2026-12-24 14:41:04"
+     }
+    ]
+   },
+   "variant": {
+    "file": "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_candidate/end18/rp_X3/final_k6/rec18.pkl",
+    "check_max_abs": 1.6e-06,
+    "made": "2026-12-24 14:15:56",
+    "code": [
+     "/home/antiai-aiclub/Projects/sugar-push/scratch/m5_animatic/pinroot/blender",
+     "86644217ca0e",
+     "d039b75f590c",
+     "851906132d0f"
+    ],
+    "pass": [
+     {
+      "splice18": {
+       "base": "scratch/m5_candidate/end18/final_pin_k6",
+       "src": "scratch/m5_candidate/end18/final_r42_k6",
+       "dump": "scratch/m5_candidate/end18/dump_final/dump18_final_k6.npz",
+       "who": [
+        "lead6",
+        "follow3",
+        "lead1",
+        "follow1"
+       ],
+       "keep": [],
+       "ease": 12
+      },
+      "made": "2026-12-24 12:23:01"
+     },
+     {
+      "set18": {
+       "floor": "final_k6",
+       "in": "scratch/m5_candidate/end18/B_k6p5_s1",
+       "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+       "refpair": [
+        "lead1",
+        "follow3"
+       ],
+       "ease": 6,
+       "d1": 2.5,
+       "other_bones_max_1_minus_dot": 9.727924112912234e-07
+      },
+      "made": "2026-12-24 12:23:04"
+     },
+     {
+      "set18": {
+       "floor": "final_k6",
+       "in": "scratch/m5_candidate/end18/B_k6p5_s21",
+       "ref": "scratch/m5_candidate/spans_G13f/43.1_51.1:3450",
+       "refpair": [
+        "lead1",
+        "follow3"
+       ],
+       "ease": 6,
+       "d1": 2.5,
+       "other_bones_max_1_minus_dot": 9.727924112912234e-07
+      },
+      "made": "2026-12-24 12:23:16"
+     },
+     {
+      "index18": {
+       "in": "scratch/m5_candidate/end18/B_k6p5_s5",
+       "pair": "lead6:follow3",
+       "still_failing": {
+        "Left": [
+         [
+          6108,
+          6840
+         ],
+         729
+        ],
+        "Right": [
+         [
+          6335,
+          6834
+         ],
+         129
+        ]
+       }
+      },
+      "made": "2026-12-24 12:56:39"
+     },
+     {
+      "carry18": {
+       "in": "scratch/m5_candidate/end18/B_k6p5u_s5",
+       "who": [
+        "follow3",
+        "Right"
+       ],
+       "by": [
+        "lead6",
+        "Left"
+       ],
+       "ref": 6797,
+       "frames": [
+        6794,
+        6796
+       ],
+       "wrist_step_cm_before_after": {
+        "6793-6794": [
+         1.02,
+         2.08
+        ],
+        "6794-6795": [
+         0.77,
+         0.98
+        ],
+        "6795-6796": [
+         1.08,
+         0.96
+        ],
+        "6796-6797": [
+         2.12,
+         0.93
+        ]
+       }
+      },
+      "made": "2026-12-24 14:15:56"
+     }
+    ]
+   }
+  },
+  "renderer": "scratch/m3_dance/r42/s18/m5_animatic_end18c.py (END_REPLAY=scratch/m5_candidate/end18/rp_X3, runs18.txt); blender/m5_animatic.py renders the same from config end_replay, end_skin, end_look (decisions 241)",
+  "skin": null,
+  "made": "2026-12-24 22:19"
+ }
+}

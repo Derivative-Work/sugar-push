@@ -1,0 +1,56 @@
+{
+  "name": "m5_look56_proof2",
+  "run": {
+    "window": [
+      "2026-12-28T14:09:16-05:00",
+      "2026-12-28T14:10:07-05:00"
+    ],
+    "seconds": 51.0,
+    "gpu": {
+      "energy_wh": 0.537,
+      "samples": 52,
+      "peak_power_w": 284.15,
+      "mean_power_w": 37.6,
+      "peak_mem_mib": 4855.0,
+      "peak_util_pct": 94.0
+    },
+    "ups": {
+      "energy_wh": 1.815,
+      "samples": 34,
+      "failed_samples": 3,
+      "peak_power_w": 414.0,
+      "mean_power_w": 195.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T14:09:19-05:00",
+        "2026-12-28T14:10:04-05:00"
+      ],
+      "seconds": 45.0,
+      "gpu": {
+        "energy_wh": 0.499,
+        "samples": 45,
+        "peak_power_w": 284.15,
+        "mean_power_w": 40.3,
+        "peak_mem_mib": 4855.0,
+        "peak_util_pct": 94.0
+      },
+      "ups": {
+        "energy_wh": 1.705,
+        "samples": 31,
+        "failed_samples": 2,
+        "peak_power_w": 414.0,
+        "mean_power_w": 202.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh \"blender -b --factory-startup -t 6 --python-exit-code 1 --python blender/m5_shot.py -- --hd --face 18 --what shot --shot S12.2a --frames 7290-7290 --out renders/m5/look56/proof2/f18 > renders/m5/look56/proof2/f18.txt 2>&1 & blender -b --factory-startup -t 6 --python-exit-code 1 --python blender/m5_shot.py -- --hd --face 36 --what shot --shot S12.3 --frames 7393-7393 --out renders/m5/look56/proof2/f36 > renders/m5/look56/proof2/f36.txt 2>&1 & blender -b --factory-startup -t 6 --python-exit-code 1 --python blender/m5_shot.py -- --hd --face 32 --what shot --shot S12.3 --frames 7353-7353 --out renders/m5/look56/proof2/f32 > renders/m5/look56/proof2/f32.txt 2>&1; wait\""
+    }
+  ]
+}

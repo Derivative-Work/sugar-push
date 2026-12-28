@@ -44,7 +44,7 @@
     "config/grip_rig.json"
    ]
   },
-  "replay_dir": "renders/m3/dance/replay_G13",
+  "replay_dir": "renders/m3/dance/replay_C3",
   "thumb_tuck": "off"
  },
  "out": "renders/m5/animatic",
@@ -1054,59 +1054,59 @@
   "floors": {
    "clones": {
     "rec": "renders/m3/dance/clones/rec15.pkl",
-    "sha256": "50bbc904f4fc477d1e2e3d7916a16935bacaf6924867e1e660a48211ad441035",
-    "joints": "renders/m3/dance/clones/r42_X3/joints_rec.npz",
-    "joints_sha256": "b2d92b215bc08abe054ac0671818127cdfce1a8d7e7171e24991b86eb70477ad",
-    "from": "rp_X3/clones = X2_clones_cs"
+    "sha256": "eba7d3f6416135b418e25d166d92929095a0d9f35cb828d0740d2a3522df4e8c",
+    "joints": "renders/m3/dance/clones/r56_C3/joints_rec.npz",
+    "joints_sha256": "72255196ac019153f1c4e0d991be4f07de039e324c9224ef78e804b8e6d793c3",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/clones, made from rp_X3/clones = X2_clones_cs"
    },
    "final": {
     "rec": "renders/m3/dance/final/rec15.pkl",
-    "sha256": "ff6dba7fa0964e7ad99ebf6dcb5009bd7f35b7561d2786aeb66d15ba2c634eba",
-    "joints": "renders/m3/dance/final/r42_X3/joints_rec.npz",
-    "joints_sha256": "9e2bd02c13e3d20772c4dc8ce06be217df913717d4a92ffe71dbe47a6052c4b6",
-    "from": "rp_X3/final = X2_final_w"
+    "sha256": "b0821ba9fb75b0cff17993fd455ed0d054269d7f6e8d32d2d642e9bae01c452f",
+    "joints": "renders/m3/dance/final/r56_C3/joints_rec.npz",
+    "joints_sha256": "aff7099e620a0cc24d02964eaf3a9642ebcbbf1cf9ccc12b47f4c25ba89f4325",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final, made from rp_X3/final = X2_final_w"
    },
    "final_k0": {
     "rec": "renders/m3/dance/montage_k0/rec15.pkl",
-    "sha256": "a81017501bfd722389edb0d643a99e3e5514e47b3add92ebeb3e5e0876787e18",
-    "joints": "renders/m3/dance/montage_k0/r42_X3/joints_rec.npz",
-    "joints_sha256": "b1c6419281b57ec4c9ff70272581c6d1007ceb2909dff0e247def0ba8cdd509e",
-    "from": "rp_X3/final_k0 = B_k0p5uw2_s5"
+    "sha256": "c84069ad20578b992731ab3841666cca392f052d6706eecd8948918bfd4a590f",
+    "joints": "renders/m3/dance/montage_k0/r56_C3/joints_rec.npz",
+    "joints_sha256": "0ee84b7f8904fbec0ddafe64c0bee29d967e8fe92a3e9a2b33a9f89b0cdfb481",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final_k0, made from rp_X3/final_k0 = B_k0p5uw2_s5"
    },
    "final_k2": {
     "rec": "renders/m3/dance/montage_k2/rec15.pkl",
-    "sha256": "565557d3671f5111cc235944b76601364294160b58ab8954a2a5de186269b9cc",
-    "joints": "renders/m3/dance/montage_k2/r42_X3/joints_rec.npz",
-    "joints_sha256": "f22c3e27e45c1c24540ab16db948d497ee22f1ae15178d19a0abc5ee252376ce",
-    "from": "rp_X3/final_k2 = B_k2p5jtc_s5"
+    "sha256": "1a3674774563178eacc275f147c967e7b49a6810514bf4247031bd942d96bc73",
+    "joints": "renders/m3/dance/montage_k2/r56_C3/joints_rec.npz",
+    "joints_sha256": "68fc18e4472e334c88df71deb59f795ca4f81bd45ceebea9c51702c7baf74c2d",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final_k2, made from rp_X3/final_k2 = B_k2p5jtc_s5"
    },
    "final_k3": {
     "rec": "renders/m3/dance/montage_k3/rec15.pkl",
-    "sha256": "1803b46337c04a75f5b5cc1a3adde64aafc902bc3fb9ede294f25626f74c1fc1",
-    "joints": "renders/m3/dance/montage_k3/r42_X3/joints_rec.npz",
-    "joints_sha256": "fc7674e07b122d8ad9e073d9c08a947315d5dffea968980ee6447884bae8042c",
-    "from": "rp_X3/final_k3 = C_k3P3uB_s5"
+    "sha256": "12bc4121343de7db9270791deb3ccb6f3ca7f2dcac8b64fa5873444ec71a7030",
+    "joints": "renders/m3/dance/montage_k3/r56_C3/joints_rec.npz",
+    "joints_sha256": "651d66d52b80235d3461ec4faacd5913405092452d2a43134e235d5b200ea46a",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final_k3, made from rp_X3/final_k3 = C_k3P3uB_s5"
    },
    "final_k4": {
     "rec": "renders/m3/dance/montage_k4/rec15.pkl",
-    "sha256": "d712f035ed272e692173a48873d0d780c2bb5c7b8da0add4d37101a9bb3e356c",
-    "joints": "renders/m3/dance/montage_k4/r42_X3/joints_rec.npz",
-    "joints_sha256": "e907b2aea70b2d09950db2c30ca661b0980a637605cdd9ff48ffd6c4a159e914",
-    "from": "rp_X3/final_k4 = B_k4p5uetc_s5"
+    "sha256": "84831232cd02c86d240c3a9f330280c7554b274d2fff604b5461057410b280dc",
+    "joints": "renders/m3/dance/montage_k4/r56_C3/joints_rec.npz",
+    "joints_sha256": "cd153761ebd84eb192d1e727391c42476eb4a188a587bedbba12650d71b51b38",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final_k4, made from rp_X3/final_k4 = B_k4p5uetc_s5"
    },
    "final_k5": {
     "rec": "renders/m3/dance/montage_k5/rec15.pkl",
-    "sha256": "f47b6e9679100195fc322fd4f233329a0b0a4617b3669ae56873595f4af56c76",
-    "joints": "renders/m3/dance/montage_k5/r42_X3/joints_rec.npz",
-    "joints_sha256": "8fff714a23c8eb2a6f0794d9c1756569b8b64983f628d892e2c373b91a29b80f",
-    "from": "rp_X3/final_k5 = B_k5p5_s5"
+    "sha256": "b197028f17bfb868411c93758b7f6d1d54dc0250e43eb684995c1fb79f7eb75e",
+    "joints": "renders/m3/dance/montage_k5/r56_C3/joints_rec.npz",
+    "joints_sha256": "27519064f8847407883649f94b25822a75307095300d75eef28ada07fd0d5ca0",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final_k5, made from rp_X3/final_k5 = B_k5p5_s5"
    },
    "final_k6": {
     "rec": "renders/m3/dance/montage_k6/rec15.pkl",
-    "sha256": "10fb961252dddd86e74c36612c711b57c5d726514ea7eeaa04d28d9e85a62cdd",
-    "joints": "renders/m3/dance/montage_k6/r42_X3/joints_rec.npz",
-    "joints_sha256": "30d67e90595abd38d110042adff2b41eecf95249a194152dd061149959c33e7e",
-    "from": "rp_X3/final_k6 = B_k6p5uc2_s5"
+    "sha256": "d386e4cf62a04478b31b163e17e597e8a7a464eb5823f31d4bf13f8c13f6e1ef",
+    "joints": "renders/m3/dance/montage_k6/r56_C3/joints_rec.npz",
+    "joints_sha256": "fa9c30a90cbd5d76ae5feff1d850a41c7d81803df597c75aa11441408403f3f8",
+    "from": "decisions 255: scratch/m5_candidate/end_C3/final_k6, made from rp_X3/final_k6 = B_k6p5uc2_s5"
    }
   },
   "sliver": {

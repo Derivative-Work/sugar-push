@@ -192,9 +192,10 @@ def shell():
     b.box(((X0 + fx0) / 2, 0, (PZ - 0.1) / 2), (fx0 - X0, Y1 - Y0, PZ + 0.1))
     b.box(((X1 + fx1) / 2, 0, (PZ - 0.1) / 2), (X1 - fx1, Y1 - Y0, PZ + 0.1))
     b.box((0, (Y0 + fy0) / 2, (PZ - 0.1) / 2), (fx1 - fx0, fy0 - Y0, PZ + 0.1))
-    b.box((fx0 - 0.03, (fy0 + Y1) / 2, PZ / 2), (0.06, Y1 - fy0, PZ + 0.006), 1)
-    b.box((fx1 + 0.03, (fy0 + Y1) / 2, PZ / 2), (0.06, Y1 - fy0, PZ + 0.006), 1)
-    b.box((0, fy0 - 0.03, PZ / 2), (fx1 - fx0 + 0.12, 0.06, PZ + 0.006), 1)
+    # (decisions 244: 4 mm proud of the carpet's side and 6 mm of its top; flush, the two flickered through each other)
+    b.box((fx0 - 0.026, (fy0 + Y1) / 2, PZ / 2), (0.06, Y1 - fy0, PZ + 0.012), 1)
+    b.box((fx1 + 0.026, (fy0 + Y1) / 2, PZ / 2), (0.06, Y1 - fy0, PZ + 0.012), 1)
+    b.box((0, fy0 - 0.026, PZ / 2), (fx1 - fx0 + 0.12, 0.06, PZ + 0.012), 1)
     b.obj("surround")
     OBJ["floor"] = bpy.data.objects[K.PRE + "dance_floor"]
     # walls: near-black under the mezzanine, plum above (faded and stained)
@@ -361,11 +362,12 @@ def stage():
     walls = K.paint_mat("stage_walls", "#1a1416", "#2e2628", 0.3, Y["stain"] * 0.5, z_top=9.0, seed=7.0)
     b = K.B([deck_m, blk, walls])
     b.box((0, (sy0 - 0.05 + sy1) / 2, (dz - 0.1) / 2), (2 * sx, sy1 - sy0 + 0.05, dz + 0.1), 0)
-    b.box((0, sy0 - 0.06, dz / 2), (2 * (sx - 1.2), 0.04, dz), 1)
+    b.box((0, sy0 - 0.06, (dz - 0.004) / 2), (2 * (sx - 1.2), 0.04, dz - 0.004), 1)
     for s in (-1, 1):
-        b.box((s * (sx + 0.15), (sy0 + sy1) / 2 + 0.15, 5.0), (0.3, sy1 - sy0 + 0.3, 10.0), 2)
+        # (decisions 244: from inside the stage wall's thickness; from its face, y 16.0, they flickered through the plum wall)
+        b.box((s * (sx + 0.15), (Y1 + 0.1 + sy1 + 0.3) / 2, 5.0), (0.3, sy1 + 0.2 - Y1, 10.0), 2)
     b.box((0, sy1 + 0.15, 5.0), (2 * sx + 0.6, 0.3, 10.0), 2)
-    b.box((0, (sy0 + sy1) / 2, 9.15), (2 * sx + 0.6, sy1 - sy0 + 0.6, 0.3), 2)
+    b.box((0, (Y1 + 0.1 + sy1 + 0.3) / 2, 9.15), (2 * sx + 0.6, sy1 + 0.2 - Y1, 0.3), 2)      # (it stood 0.3 m out into the hall)
     b.obj("stage")
     velvet_blk = K.fabric_mat("velvet_black", "#141012", "#2a2224", Y["fade"] * 0.4, Y["dust"] * 0.3, sheen=0.6)
     db = K.B([velvet_blk])
@@ -388,7 +390,7 @@ def stage():
     for k in range(1, 4):
         d0 = sy0 - 0.05 - (4 - k) * 0.3
         bs.box((sp[0], (d0 + sy0 - 0.05) / 2, 0.25 * k / 2), (2.0, sy0 - 0.05 - d0, 0.25 * k), 0)
-        bs.box((sp[0], d0 + 0.02, 0.25 * k - 0.01), (2.02, 0.04, 0.02), 1)
+        bs.box((sp[0], d0 + 0.016, 0.25 * k - 0.006), (2.02, 0.04, 0.02), 1)
     bs.obj("stage_steps")
     # the work light on the stage, dim
     K.area("stage_work", (0, 19.0, 8.6), (0, 19.0, 0), 160 * Y["energy"]["stage"], 3.0, YEAR["practical"], shadow=True)
@@ -400,7 +402,7 @@ def stage():
     path = arch_path()
     band = LAY["arch"]["band"]
     yf = Y1 - LAY["arch"]["proud"]
-    prof = [(0.0, Y1 + 0.02), (0.0, yf + 0.02), (0.06, yf - 0.03), (0.14, yf), (0.36, yf), (0.44, yf - 0.07),
+    prof = [(-0.004, Y1 + 0.02), (-0.004, yf + 0.02), (0.06, yf - 0.03), (0.14, yf), (0.36, yf), (0.44, yf - 0.07),
             (0.52, yf - 0.07), (0.58, yf - 0.02), (band - 0.08, yf - 0.05), (band, yf + 0.02), (band, Y1 + 0.02)]
     ga = K.B([gilt, sock, bm["on"], bm["led"], bm["out"]])
     rows = [[(x + nx * d, y_, z + nz * d) for d, y_ in prof] for x, z, nx, nz, s in path]
@@ -576,8 +578,9 @@ def windows():
                 org, u, v = Vector((f, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
                 inward = Vector((-1 if side == "E" else 1, 0, 0))
                 n = -inward
-            outline = [(c - r, us), (c + r, us)] + [(c + r * math.cos(t * math.pi / 12), usp + r * math.sin(t * math.pi / 12))
-                                                    for t in range(13)] + [(c - r, us)]
+            rg = r + 0.01                                   # (let 1 cm into the wall)
+            outline = [(c - rg, us - 0.01), (c + rg, us - 0.01)] + [(c + rg * math.cos(t * math.pi / 12), usp + rg * math.sin(t * math.pi / 12))
+                                                                    for t in range(13)] + [(c - rg, us - 0.01)]
             outline = outline[:-1]
             gu.prism(outline[1:] if False else outline, org + n * (T / 2), u, v, n, 0.01, 0)
 
@@ -596,8 +599,8 @@ def windows():
                 ub.rod(p0, p1, 0.045, 0, segs=6)
             drop = 0.15 + 0.75 * rb.random()
             zb = usp - (usp - us) * drop
-            ub.box(W(c, (zb + usp) / 2, 0.06), tuple(av(u) * (uw - 0.04) + av(inward) * 0.02 + v * (usp - zb)), 1)
-            ub.box(W(c, zb, 0.07), tuple(av(u) * (uw - 0.02) + av(inward) * 0.03 + v * 0.03), 0)
+            ub.box(W(c, (zb + usp) / 2, 0.085), tuple(av(u) * (uw - 0.04) + av(inward) * 0.02 + v * (usp - zb)), 1)
+            ub.box(W(c, zb, 0.09), tuple(av(u) * (uw - 0.02) + av(inward) * 0.03 + v * 0.03), 0)
     g = gu.obj("glass_upper")
     g.visible_shadow = False
     ub.obj("upper_window_frames")
@@ -1137,7 +1140,7 @@ def door_and_coat(door_open=0.0):
     rb.ball((0, 0, 1.84), 0.045, 0)
     hooks = []
     for a in range(4):
-        aa = a * math.pi / 2 + math.pi / 2
+        aa = a * math.pi / 2 + math.pi / 2 + {1: 0.35, 3: -0.35}.get(a, 0.0)      # (decisions 244: the side hooks turned 20 degrees to the wall)
         tip = (0.2 * math.cos(aa), 0.2 * math.sin(aa), 1.66)
         rb.rod((0, 0, 1.56), tip, 0.012, 1)
         rb.ball(tip, 0.018, 1)
@@ -1147,10 +1150,11 @@ def door_and_coat(door_open=0.0):
     cm = K.fabric_mat("coat_wool", "coat", "#5a8a80", Y["fade"] * 0.4, Y["dust"] * 1.6, sheen=0.25, rough=0.95, seed=13.0,
                       dust_up=(0.0, 0.55))
     OBJ["coat"] = coat_mesh("coat", cm, (coat[0], coat[1] - 0.1, coat[2]), (0, 1, 0))
-    others = [("coat_black", "#18161a", (-1, 0, 0)), ("coat_grey", "#5a5650", (1, 0, 0))]
+    ca, sa = math.cos(0.35), math.sin(0.35)
+    others = [("coat_black", "#18161a", (-ca, -sa, 0)), ("coat_grey", "#5a5650", (ca, -sa, 0))]
     for i, (nm, col, f) in enumerate(others[:YEAR["coat_others"]]):
         m = K.fabric_mat(nm, col, col, 0.0, 0.0, sheen=0.2)
-        coat_mesh(nm, m, (cr[0] + f[0] * 0.1, cr[1] + f[1] * 0.1, coat[2] - 0.02), f, length=0.92 + 0.1 * i)
+        coat_mesh(nm, m, (cr[0] + f[0] * 0.105, cr[1] + f[1] * 0.105, coat[2] - 0.02), f, length=0.92 + 0.1 * i, slack=True)
     # the envelope, its top out of the pocket (the hall's left as you face the coat): "...NAL NOTICE"; the flap hides
     # its lower part, so it stands just behind the flap and just in front of the coat's surface
     fl = POINTS["coat_pocket"]
@@ -1172,24 +1176,39 @@ def door_and_coat(door_open=0.0):
     pb.obj("doorman_podium", pod, rot_z=0.25)
 
 
-def coat_mesh(name, m, hook, front, length=1.0):
+def coat_mesh(name, m, hook, front, length=1.0, slack=False):
     """A coat hanging from a hook: a lofted body (neck, sloping shoulders, straight body, a little flare at the
-    hem), sleeves hanging, a collar, pocket flaps and buttons. front: the direction its front faces."""
+    hem), sleeves hanging, a collar, pocket flaps and buttons. front: the direction its front faces.
+    (decisions 244) Three coats on one stand hang clear of each other and of the wall: the back of every coat stays off the pole
+    (its back half 5.5 cm deep, the front as it was), and the others (slack) hang as a coat does from its loop, not from
+    shoulders: narrow, in folds that deepen to the hem, the sleeves fallen forward on the front."""
     f = Vector(front).normalized()
     s = Vector((f.y, -f.x, 0))
     hook = Vector(hook)
     c = hook + f * 0.1
-    prof = [(0.0, 0.07, 0.06), (-0.04, 0.17, 0.085), (-0.1, 0.215, 0.1), (-0.3, 0.21, 0.105), (-0.55, 0.205, 0.105),
-            (-0.8, 0.23, 0.115), (-length, 0.26, 0.13)]
+    if slack:
+        prof = [(0.0, 0.062, 0.055), (-0.04, 0.085, 0.07), (-0.1, 0.108, 0.08), (-0.2, 0.118, 0.085), (-0.35, 0.12, 0.085), (-0.55, 0.118, 0.085),
+                (-0.75, 0.12, 0.088), (-length, 0.124, 0.092)]
+        n = 72
+    else:
+        prof = [(0.0, 0.07, 0.06), (-0.04, 0.17, 0.085), (-0.1, 0.215, 0.1), (-0.3, 0.21, 0.105), (-0.55, 0.205, 0.105),
+                (-0.8, 0.23, 0.115), (-length, 0.26, 0.13)]
+        n = 20
     rows = []
-    n = 20
+    ph = 1.7 if name.endswith("grey") else 0.4
     for dz, hw, hd in prof:
         row = []
         for j in range(n + 1):
             a = 2 * math.pi * j / n
             ca, sa = math.cos(a), math.sin(a)
-            x = hw * math.copysign(abs(ca) ** 0.7, ca)
-            y = hd * math.copysign(abs(sa) ** 0.7, sa)
+            fold = 1.0
+            if slack:
+                deep = min(1.0, max(0.0, -dz - 0.08) / 0.5)
+                fold = 1.0 - deep * (0.07 + 0.07 * math.cos(7 * a + ph) + 0.03 * math.cos(11 * a + 2 * ph))
+            x = hw * math.copysign(abs(ca) ** 0.7, ca) * fold
+            y = hd * math.copysign(abs(sa) ** 0.7, sa) * fold
+            if y < 0:
+                y *= (0.055 / max(hd, 0.055)) if not slack else 0.8
             p = c + s * x + f * y + Vector((0, 0, dz - 0.04))
             row.append(tuple(p))
         rows.append(row)
@@ -1198,20 +1217,27 @@ def coat_mesh(name, m, hook, front, length=1.0):
     b.grid(rows, 0, smooth=True)
     b.quad([rows[-1][j] for j in range(n, -1, -1)][:-1], 1)
     for sg in (-1, 1):
-        sh = c + s * sg * 0.2 + Vector((0, 0, -0.14))
-        cuff = c + s * sg * 0.225 + f * 0.04 + Vector((0, 0, -0.72))
-        b.rod(sh, cuff, 0.062, 0, segs=12)
-        b.ball(tuple(sh), 0.064, 0)
-        b.cyl(tuple(cuff + Vector((0, 0, -0.01))), 0.058, 0.02, 1, segs=12)
-    b.cyl(tuple(c + Vector((0, 0, -0.02))), 0.09, 0.09, 0, r2=0.11, segs=16, caps=False)
-    for sg in (-1, 1):
-        fl = c + s * sg * 0.12 + f * 0.106 + Vector((0, 0, -0.68))
-        b.box(tuple(fl), tuple(av(s) * 0.17 + av(f) * 0.008 + Vector((0, 0, 0.065))), 0)
-        if sg == 1 and name == "coat":
-            POINTS["coat_pocket"] = tuple(fl)
-    for dz in (-0.22, -0.36, -0.5):
+        if slack:                      # (the sleeves fallen forward on the front, inside its width)
+            sh = c + s * sg * 0.07 + f * 0.03 + Vector((0, 0, -0.13))
+            cuff = c + s * sg * 0.072 + f * 0.068 + Vector((0, 0, -0.66 - 0.03 * sg))
+            rs = 0.042
+        else:
+            sh = c + s * sg * 0.2 + Vector((0, 0, -0.14))
+            cuff = c + s * sg * 0.225 + f * 0.04 + Vector((0, 0, -0.72))
+            rs = 0.062
+        b.rod(sh, cuff, rs, 0, segs=12)
+        b.ball(tuple(sh), rs + 0.002, 0)
+        b.cyl(tuple(cuff + Vector((0, 0, -0.01))), rs - 0.004, 0.02, 1, segs=12)
+    b.cyl(tuple(c + Vector((0, 0, -0.02))), 0.075 if slack else 0.09, 0.09, 0, r2=0.085 if slack else 0.11, segs=16, caps=False)
+    if not slack:
         for sg in (-1, 1):
-            b.cyl(tuple(c + s * sg * 0.05 + f * 0.108 + Vector((0, 0, dz))), 0.012, 0.008, 2, axis=tuple(f), segs=10)
+            fl = c + s * sg * 0.12 + f * 0.106 + Vector((0, 0, -0.68))
+            b.box(tuple(fl), tuple(av(s) * 0.17 + av(f) * 0.008 + Vector((0, 0, 0.065))), 0)
+            if sg == 1 and name == "coat":
+                POINTS["coat_pocket"] = tuple(fl)
+        for dz in (-0.22, -0.36, -0.5):
+            for sg in (-1, 1):
+                b.cyl(tuple(c + s * sg * 0.05 + f * 0.108 + Vector((0, 0, dz))), 0.012, 0.008, 2, axis=tuple(f), segs=10)
     return b.obj(name)
 
 

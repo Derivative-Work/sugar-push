@@ -2,21 +2,21 @@
  "_doc": "chorus 1's arrow (decisions 76): Lead 2's pull drawn from her toward him along the joined hands, on S4.1's frozen frame (camera.npz at the pause's first frame, rig frame from rig_frames; renders/m3/dance/chorus1 joints), 1920x1080 px; at: the frame of the sung 'reel' in S4.1 (scripts/m5/animatic.py tracks)",
  "points": [
   [
-   1078.3,
+   1078.7,
    493.8
   ],
   [
-   915.8,
-   527.2
+   925.1,
+   546.1
   ],
   [
-   808.2,
-   477.9
+   810.4,
+   480.1
   ]
  ],
  "through_hands": [
-  929.5,
-  506.5
+  934.8,
+  516.5
  ],
  "at": 41,
  "draw": 24,
@@ -25,14 +25,9 @@
  "rig_frame": 1472.2499999999998,
  "joined": [
   [
-   "follow3 L",
-   "lead2 R",
-   0.187
-  ],
-  [
    "follow3 R",
    "lead2 L",
-   0.189
+   0.199
   ]
  ],
  "reel_t": 49.23

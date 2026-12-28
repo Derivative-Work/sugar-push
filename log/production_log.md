@@ -49364,3 +49364,24 @@ The human: "Much better, keep going" (human interventions 136). Production log 2
 - `m5_c6_door`: "Power, whole run: 472 s; GPU 11.671 Wh, mean 88.8 W, peak 191.85 W, peak 9767.0 MiB; UPS 38.235 Wh, mean 292.4 W, peak 459.0 W, 1 failed"
 - `m5_c6_wide`: "Power, whole run: 322 s; GPU 9.853 Wh, mean 109.8 W, peak 214.85 W, peak 11961.0 MiB; UPS 26.546 Wh, mean 308.3 W, peak 486.0 W, 0 failed"
 - The edits on the recordings and the cut ran on the processor and weren't power-logged.
+
+## 237. 2026-12-28 — M5: candidate 6 installed: the new dance, the reworked hall, coat, hands and ending (decisions 255; human interventions 137; Blender 5.2)
+
+The human: "Yes go ahead" (human interventions 137), to installing the new dance together with candidate 5's changes.
+
+**The install** (`scratch/m5_review/r56/install56.py`, after the ones of decisions 238 and 241): 13,353 steps, all moves and hard links, listed in `renders/m5/animatic/install_d255.tsv`, so it can be undone. Nothing deleted: what it replaced is in `archive/` (`*_before_decisions255`).
+- **Video:** `renders/m5/animatic/m5_animatic_whole.mp4` is the video the human saw, to the byte (before the shrinking for sending); 77 shots' frames and clips.
+- **Class:** `renders/m3/dance/<window>/` holds the new recordings, `replay_C3/` points to them (config `class_replay`). The round 42 recordings, which `backstep.py` starts from, are now real files in `replay_G13/`.
+- **Last part:** new records of the clone floor, the final section and the six variants (config `end_replay`). Their placed joints were made again by `dance_clones.py`; it had centred the clone floor anew by 11.7 cm, which would have put the files beside the dancers as drawn. The offset was taken out: at the freeze they are the old ones exactly.
+- **Crowd:** the poses are the new ones. `renders/m5/crowd_solved/<window>/` stays the original solve, on purpose: the people round the floor in the 2015 shots are picked from it, and would have been dealt out anew.
+- **Cameras:** 26 with the shift along the new step, three lenses a tenth wider (`bakecams.py`).
+
+**The renderer.** `blender/m5_shot.py` (new) is now the way to render a shot; `scripts/m5/animatic.py render` calls it. It is `m5_animatic.py` with what single shots need (`config/m5_shotfix.json`, `blender/shotfix/`): the class's waiting pose, the coat, the fine hands, S11.6's view, the ending's faces, hands and lamps. These lived in untracked scratch files before. `blender/ballroom.py` has the hall's repairs (decisions 244).
+- **Proof:** 14 frames of 12 shots rendered with it against the installed ones. Eleven are the same to 0.03 of a level on average. The ending's three (S12.2a and S12.3, figures 18, 36 and 32) to 0.06, after two things were put right: the lamp on each partner's face, and figure 32's earlier hands.
+
+**Also:** S2.2's tracking frame and S4.1's arrow computed again from the installed dance (at most 19 px of 1920 different). They are drawn at the next cut; the installed video has the old ones.
+
+**Power:**
+- `m5_look56_proof`: "Power, whole run: 367 s; GPU 3.28 Wh, mean 32.1 W, peak 183.63 W, peak 8411.0 MiB; UPS 18.685 Wh, mean 182.4 W, peak 423.0 W, 0 failed"
+- `m5_look56_proof2`: "Power, whole run: 51 s; GPU 0.537 Wh, mean 37.6 W, peak 284.15 W, peak 4855.0 MiB; UPS 1.815 Wh, mean 195.9 W, peak 414.0 W, 3 failed"
+- One more proof frame (figure 32) wasn't power-logged.

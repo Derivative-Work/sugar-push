@@ -1,0 +1,56 @@
+{
+  "name": "m5_look56_proof",
+  "run": {
+    "window": [
+      "2026-12-28T14:02:30-05:00",
+      "2026-12-28T14:08:37-05:00"
+    ],
+    "seconds": 367.1,
+    "gpu": {
+      "energy_wh": 3.28,
+      "samples": 368,
+      "peak_power_w": 183.63,
+      "mean_power_w": 32.1,
+      "peak_mem_mib": 8411.0,
+      "peak_util_pct": 97.0
+    },
+    "ups": {
+      "energy_wh": 18.685,
+      "samples": 368,
+      "failed_samples": 0,
+      "peak_power_w": 423.0,
+      "mean_power_w": 182.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T14:02:33-05:00",
+        "2026-12-28T14:08:34-05:00"
+      ],
+      "seconds": 361.0,
+      "gpu": {
+        "energy_wh": 3.235,
+        "samples": 361,
+        "peak_power_w": 183.63,
+        "mean_power_w": 32.3,
+        "peak_mem_mib": 8411.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 18.394,
+        "samples": 360,
+        "failed_samples": 0,
+        "peak_power_w": 423.0,
+        "mean_power_w": 183.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r56/proof56.sh"
+    }
+  ]
+}

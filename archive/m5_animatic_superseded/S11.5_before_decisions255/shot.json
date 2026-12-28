@@ -1,0 +1,649 @@
+{
+ "shot": "S11.5",
+ "status": "paper",
+ "year": "2026",
+ "frames": [
+  6593,
+  6673
+ ],
+ "window": "clones",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  5346.0,
+  5346.0
+ ],
+ "framing": "medium",
+ "camera_file": null,
+ "rig_pin": "3d23d4b",
+ "hall_people_cloned": [
+  {
+   "name": "table_w1",
+   "was": 31,
+   "now": 25,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_w1b",
+   "was": 38,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "table_e3",
+   "was": 26,
+   "now": 36,
+   "pose": "seated_play"
+  },
+  {
+   "name": "table_s1",
+   "was": 46,
+   "now": 36,
+   "pose": "seated_phone"
+  },
+  {
+   "name": "bar_stand",
+   "was": 35,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_w",
+   "was": 41,
+   "now": 36,
+   "pose": "stand"
+  },
+  {
+   "name": "mezz_e",
+   "was": 29,
+   "now": 36,
+   "pose": "stand"
+  }
+ ],
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "clones": {
+  "span": [
+   223,
+   266.75
+  ],
+  "solve_frames": [
+   4467,
+   5350
+  ],
+  "freeze_frame": 5346,
+  "vs_rig_solve_m": {
+   "lead1": 0.0,
+   "follow3": 0.0,
+   "clone_lead": 0.0,
+   "clone_follow": 0.0,
+   "instructor": 0.0
+  },
+  "main_moved_m": [
+   0.315,
+   0.0105
+  ],
+  "dressed": [
+   "lead1",
+   "clone_lead",
+   "clone_follow",
+   "instructor"
+  ],
+  "instances": 126,
+  "hidden_slots": [],
+  "watchers": null,
+  "follow_face": "own",
+  "solve_s": 30.0
+ },
+ "class_hidden": [],
+ "class_people": {
+  "lead1": {
+   "fig": 24,
+   "donor": 36,
+   "label": "lead1"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "follow3"
+  },
+  "clone_lead": {
+   "fig": 24,
+   "donor": 36,
+   "label": "clone_lead"
+  },
+  "clone_follow": {
+   "fig": 27,
+   "donor": 25,
+   "label": "clone_follow"
+  },
+  "instructor": {
+   "fig": 24,
+   "donor": 36,
+   "label": "instructor"
+  }
+ },
+ "class_vs_accepted_joints": {
+  "span": "clones (the rig's solve)",
+  "frames": 884,
+  "max_abs_m": 0.0
+ },
+ "crowd": {
+  "present": 0,
+  "dressed": [],
+  "culled": [],
+  "note": "the clone floor: the clone couple instanced on every slot"
+ },
+ "crowd_tints": {},
+ "perimeter": [],
+ "look": {
+  "haze": 0.008,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "rig": "clone_follow3_rig",
+  "aim": null
+ },
+ "props_staged": {
+  "banner": {
+   "frames": [
+    5343,
+    5344
+   ],
+   "to": 1.0,
+   "text": "Sponsored",
+   "drop_m": 3.3
+  }
+ },
+ "figures_in_scene": {
+  "2": [
+   "fig_02_seated_phone"
+  ],
+  "25": [
+   "fig_25_seated_play"
+  ],
+  "36": [
+   "fig_36_seated_phone",
+   "fig_36_stand"
+  ]
+ },
+ "timing_s": {
+  "hall": 1.6,
+  "class": 30.0,
+  "crowd_dress": 0.0,
+  "retarget": 0.0,
+  "perimeter_camera": 0.0
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 1,
+  "copied": 80,
+  "s_per_frame": [
+   1.81
+  ],
+  "mean_s": 1.81,
+  "total_s": 1.8
+ },
+ "camera_check": {
+  "6593": {
+   "max_abs_dev": 2.5331974029541016e-07,
+   "frozen": false,
+   "lens": 30.0,
+   "plan_lens": 30.0
+  },
+  "6633": {
+   "max_abs_dev": 2.5331974029541016e-07,
+   "frozen": false,
+   "lens": 30.0,
+   "plan_lens": 30.0
+  },
+  "6673": {
+   "max_abs_dev": 2.5331974029541016e-07,
+   "frozen": false,
+   "lens": 30.0,
+   "plan_lens": 30.0
+  }
+ },
+ "dark_in_frame": {
+  "6593": [],
+  "6633": [],
+  "6673": []
+ },
+ "window_across": {
+  "6593": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "6633": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  },
+  "6673": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "lit"
+  }
+ },
+ "time_map": [
+  [
+   6593,
+   5346.0,
+   false
+  ],
+  [
+   6594,
+   5346.0,
+   false
+  ],
+  [
+   6595,
+   5346.0,
+   false
+  ],
+  [
+   6596,
+   5346.0,
+   false
+  ],
+  [
+   6597,
+   5346.0,
+   false
+  ],
+  [
+   6598,
+   5346.0,
+   false
+  ],
+  [
+   6599,
+   5346.0,
+   false
+  ],
+  [
+   6600,
+   5346.0,
+   false
+  ],
+  [
+   6601,
+   5346.0,
+   false
+  ],
+  [
+   6602,
+   5346.0,
+   false
+  ],
+  [
+   6603,
+   5346.0,
+   false
+  ],
+  [
+   6604,
+   5346.0,
+   false
+  ],
+  [
+   6605,
+   5346.0,
+   false
+  ],
+  [
+   6606,
+   5346.0,
+   false
+  ],
+  [
+   6607,
+   5346.0,
+   false
+  ],
+  [
+   6608,
+   5346.0,
+   false
+  ],
+  [
+   6609,
+   5346.0,
+   false
+  ],
+  [
+   6610,
+   5346.0,
+   false
+  ],
+  [
+   6611,
+   5346.0,
+   false
+  ],
+  [
+   6612,
+   5346.0,
+   false
+  ],
+  [
+   6613,
+   5346.0,
+   false
+  ],
+  [
+   6614,
+   5346.0,
+   false
+  ],
+  [
+   6615,
+   5346.0,
+   false
+  ],
+  [
+   6616,
+   5346.0,
+   false
+  ],
+  [
+   6617,
+   5346.0,
+   false
+  ],
+  [
+   6618,
+   5346.0,
+   false
+  ],
+  [
+   6619,
+   5346.0,
+   false
+  ],
+  [
+   6620,
+   5346.0,
+   false
+  ],
+  [
+   6621,
+   5346.0,
+   false
+  ],
+  [
+   6622,
+   5346.0,
+   false
+  ],
+  [
+   6623,
+   5346.0,
+   false
+  ],
+  [
+   6624,
+   5346.0,
+   false
+  ],
+  [
+   6625,
+   5346.0,
+   false
+  ],
+  [
+   6626,
+   5346.0,
+   false
+  ],
+  [
+   6627,
+   5346.0,
+   false
+  ],
+  [
+   6628,
+   5346.0,
+   false
+  ],
+  [
+   6629,
+   5346.0,
+   false
+  ],
+  [
+   6630,
+   5346.0,
+   false
+  ],
+  [
+   6631,
+   5346.0,
+   false
+  ],
+  [
+   6632,
+   5346.0,
+   false
+  ],
+  [
+   6633,
+   5346.0,
+   false
+  ],
+  [
+   6634,
+   5346.0,
+   false
+  ],
+  [
+   6635,
+   5346.0,
+   false
+  ],
+  [
+   6636,
+   5346.0,
+   false
+  ],
+  [
+   6637,
+   5346.0,
+   false
+  ],
+  [
+   6638,
+   5346.0,
+   false
+  ],
+  [
+   6639,
+   5346.0,
+   false
+  ],
+  [
+   6640,
+   5346.0,
+   false
+  ],
+  [
+   6641,
+   5346.0,
+   false
+  ],
+  [
+   6642,
+   5346.0,
+   false
+  ],
+  [
+   6643,
+   5346.0,
+   false
+  ],
+  [
+   6644,
+   5346.0,
+   false
+  ],
+  [
+   6645,
+   5346.0,
+   false
+  ],
+  [
+   6646,
+   5346.0,
+   false
+  ],
+  [
+   6647,
+   5346.0,
+   false
+  ],
+  [
+   6648,
+   5346.0,
+   false
+  ],
+  [
+   6649,
+   5346.0,
+   false
+  ],
+  [
+   6650,
+   5346.0,
+   false
+  ],
+  [
+   6651,
+   5346.0,
+   false
+  ],
+  [
+   6652,
+   5346.0,
+   false
+  ],
+  [
+   6653,
+   5346.0,
+   false
+  ],
+  [
+   6654,
+   5346.0,
+   false
+  ],
+  [
+   6655,
+   5346.0,
+   false
+  ],
+  [
+   6656,
+   5346.0,
+   false
+  ],
+  [
+   6657,
+   5346.0,
+   false
+  ],
+  [
+   6658,
+   5346.0,
+   false
+  ],
+  [
+   6659,
+   5346.0,
+   false
+  ],
+  [
+   6660,
+   5346.0,
+   false
+  ],
+  [
+   6661,
+   5346.0,
+   false
+  ],
+  [
+   6662,
+   5346.0,
+   false
+  ],
+  [
+   6663,
+   5346.0,
+   false
+  ],
+  [
+   6664,
+   5346.0,
+   false
+  ],
+  [
+   6665,
+   5346.0,
+   false
+  ],
+  [
+   6666,
+   5346.0,
+   false
+  ],
+  [
+   6667,
+   5346.0,
+   false
+  ],
+  [
+   6668,
+   5346.0,
+   false
+  ],
+  [
+   6669,
+   5346.0,
+   false
+  ],
+  [
+   6670,
+   5346.0,
+   false
+  ],
+  [
+   6671,
+   5346.0,
+   false
+  ],
+  [
+   6672,
+   5346.0,
+   false
+  ],
+  [
+   6673,
+   5346.0,
+   false
+  ]
+ ],
+ "wall_s": 33.6
+}

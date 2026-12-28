@@ -1,0 +1,1322 @@
+{
+ "shot": "S6.6",
+ "status": "computed",
+ "year": "2025",
+ "frames": [
+  3601,
+  3680
+ ],
+ "window": "chorus2",
+ "camera_override": null,
+ "camera_reindexed": null,
+ "scene_time": [
+  3601.0,
+  3680.0
+ ],
+ "framing": "wide",
+ "camera_file": {
+  "path": "renders/m5/cameras/S6.6/camera.npz",
+  "sha256_16": "50d5a8a62064656c",
+  "from": "scratch/m5_candidate/cameras_C2"
+ },
+ "rig_pin": "candidate_r42_E29",
+ "state": {},
+ "laptop_page": {
+  "image": "renders/m3/remotion/stills/tex_status_screen_1920x1200.png",
+  "screen": [
+   -2.98,
+   17.027,
+   2.25
+  ]
+ },
+ "skin_inset": {
+  "lead0": {
+   "covered_verts": 367,
+   "pushed_full": 0,
+   "mean_w": 0.381
+  },
+  "lead1": {
+   "covered_verts": 360,
+   "pushed_full": 0,
+   "mean_w": 0.592
+  },
+  "lead2": {
+   "covered_verts": 420,
+   "pushed_full": 0,
+   "mean_w": 0.371
+  },
+  "lead3": {
+   "covered_verts": 430,
+   "pushed_full": 0,
+   "mean_w": 0.365
+  },
+  "lead4": {
+   "covered_verts": 315,
+   "pushed_full": 0,
+   "mean_w": 0.423
+  },
+  "lead5": {
+   "covered_verts": 365,
+   "pushed_full": 0,
+   "mean_w": 0.579
+  },
+  "lead6": {
+   "covered_verts": 435,
+   "pushed_full": 0,
+   "mean_w": 0.606
+  },
+  "follow0": {
+   "covered_verts": 230,
+   "pushed_full": 0,
+   "mean_w": 0.54
+  },
+  "follow1": {
+   "covered_verts": 238,
+   "pushed_full": 0,
+   "mean_w": 0.589
+  },
+  "follow2": {
+   "covered_verts": 577,
+   "pushed_full": 0,
+   "mean_w": 0.429
+  },
+  "follow3": {
+   "covered_verts": 372,
+   "pushed_full": 0,
+   "mean_w": 0.37
+  },
+  "follow4": {
+   "covered_verts": 235,
+   "pushed_full": 0,
+   "mean_w": 0.558
+  },
+  "follow5": {
+   "covered_verts": 387,
+   "pushed_full": 0,
+   "mean_w": 0.355
+  },
+  "follow6": {
+   "covered_verts": 240,
+   "pushed_full": 0,
+   "mean_w": 0.581
+  },
+  "instructor": {
+   "covered_verts": 566,
+   "pushed_full": 0,
+   "mean_w": 0.437
+  }
+ },
+ "hair_clear": {
+  "follow3": {
+   "garment": "Human.male_casualsuit01.028",
+   "verts": 171,
+   "amp_mm": 12.0
+  }
+ },
+ "thumb_tuck": {},
+ "rings": {},
+ "class_vs_accepted_joints": {
+  "span": "chorus2",
+  "frames": 80,
+  "max_abs_m": 0.384614
+ },
+ "class_span": [
+  "43.1",
+  "51.1"
+ ],
+ "class_solve_frames": [
+  3360,
+  4002
+ ],
+ "class_hidden": [],
+ "class_cast": {
+  "lead1": [
+   48,
+   52,
+   1.019,
+   [
+    "male_casualsuit03",
+    "shoes04"
+   ]
+  ],
+  "lead4": [
+   49,
+   52,
+   1.014,
+   [
+    "male_casualsuit01",
+    "shoes05"
+   ]
+  ],
+  "lead5": [
+   50,
+   52,
+   0.979,
+   [
+    "male_casualsuit03",
+    "shoes02"
+   ]
+  ],
+  "follow0": [
+   51,
+   52,
+   1.02,
+   [
+    "female_casualsuit01",
+    "shoes04"
+   ]
+  ],
+  "follow4": [
+   53,
+   52,
+   1.016,
+   [
+    "female_casualsuit01",
+    "shoes05"
+   ]
+  ]
+ },
+ "class_people": {
+  "lead0": {
+   "fig": 24,
+   "donor": null,
+   "label": "lead0"
+  },
+  "lead1": {
+   "fig": 20,
+   "donor": 48,
+   "label": "lead1"
+  },
+  "lead2": {
+   "fig": 44,
+   "donor": null,
+   "label": "Lead 2"
+  },
+  "lead3": {
+   "fig": 18,
+   "donor": null,
+   "label": "Lead 1"
+  },
+  "lead4": {
+   "fig": 11,
+   "donor": 49,
+   "label": "lead4"
+  },
+  "lead5": {
+   "fig": 16,
+   "donor": 50,
+   "label": "lead5"
+  },
+  "lead6": {
+   "fig": 32,
+   "donor": null,
+   "label": "lead6"
+  },
+  "follow0": {
+   "fig": 3,
+   "donor": 51,
+   "label": "follow0"
+  },
+  "follow1": {
+   "fig": 21,
+   "donor": null,
+   "label": "follow1"
+  },
+  "follow2": {
+   "fig": 9,
+   "donor": null,
+   "label": "follow2"
+  },
+  "follow3": {
+   "fig": 17,
+   "donor": null,
+   "label": "Follow"
+  },
+  "follow4": {
+   "fig": 37,
+   "donor": 53,
+   "label": "follow4"
+  },
+  "follow5": {
+   "fig": 27,
+   "donor": null,
+   "label": "follow5"
+  },
+  "follow6": {
+   "fig": 15,
+   "donor": null,
+   "label": "follow6"
+  },
+  "instructor": {
+   "fig": 13,
+   "donor": null,
+   "label": "Instructor"
+  }
+ },
+ "poses_vs_rig_export": {
+  "chorus2_g0": {
+   "chorus2": {
+    "frames": [
+     3360,
+     4002
+    ],
+    "dancers": 8,
+    "max_abs_m": 0.0
+   }
+  }
+ },
+ "crowd": {
+  "present": 8,
+  "absent_in_window": [
+   "follow_C0",
+   "follow_C1",
+   "follow_C3",
+   "follow_E01a",
+   "follow_E01b",
+   "follow_E02a",
+   "follow_E02b",
+   "follow_E03a",
+   "follow_E03b",
+   "follow_E04a",
+   "follow_E04b",
+   "follow_E05a",
+   "follow_E05b",
+   "follow_E06a",
+   "follow_E06b",
+   "follow_E07b",
+   "follow_E08a",
+   "follow_E08b",
+   "follow_E09a",
+   "follow_E09b",
+   "follow_E10a",
+   "follow_E10b",
+   "follow_E11a",
+   "follow_E11b",
+   "follow_E12a",
+   "follow_E12b",
+   "follow_E13a",
+   "follow_E13b",
+   "follow_W00a",
+   "follow_W00b",
+   "follow_W01a",
+   "follow_W01b",
+   "follow_W02a",
+   "follow_W02b",
+   "follow_W03a",
+   "follow_W03b",
+   "follow_W04a",
+   "follow_W04b",
+   "follow_W05b",
+   "follow_W06b",
+   "follow_W07a",
+   "follow_W07b",
+   "follow_W08a",
+   "follow_W08b",
+   "follow_W09b",
+   "follow_W10a",
+   "follow_W10b",
+   "follow_W11a",
+   "follow_W11b",
+   "follow_W12a",
+   "follow_W12b",
+   "follow_W13a",
+   "follow_W13b",
+   "lead_C0",
+   "lead_C1",
+   "lead_C3",
+   "lead_E01a",
+   "lead_E01b",
+   "lead_E02a",
+   "lead_E02b",
+   "lead_E03a",
+   "lead_E03b",
+   "lead_E04a",
+   "lead_E04b",
+   "lead_E05a",
+   "lead_E05b",
+   "lead_E06a",
+   "lead_E06b",
+   "lead_E07b",
+   "lead_E08a",
+   "lead_E08b",
+   "lead_E09a",
+   "lead_E09b",
+   "lead_E10a",
+   "lead_E10b",
+   "lead_E11a",
+   "lead_E11b",
+   "lead_E12a",
+   "lead_E12b",
+   "lead_E13a",
+   "lead_E13b",
+   "lead_W00a",
+   "lead_W00b",
+   "lead_W01a",
+   "lead_W01b",
+   "lead_W02a",
+   "lead_W02b",
+   "lead_W03a",
+   "lead_W03b",
+   "lead_W04a",
+   "lead_W04b",
+   "lead_W05b",
+   "lead_W06b",
+   "lead_W07a",
+   "lead_W07b",
+   "lead_W08a",
+   "lead_W08b",
+   "lead_W09b",
+   "lead_W10a",
+   "lead_W10b",
+   "lead_W11a",
+   "lead_W11b",
+   "lead_W12a",
+   "lead_W12b",
+   "lead_W13a",
+   "lead_W13b"
+  ],
+  "hidden": [],
+  "cleared": [],
+  "culled": [
+   "follow_W09a",
+   "lead_W09a"
+  ],
+  "dressed": [
+   "follow_E07a",
+   "follow_W05a",
+   "follow_W06a",
+   "lead_E07a",
+   "lead_W05a",
+   "lead_W06a"
+  ]
+ },
+ "crowd_tints": {
+  "follow_E07a": [
+   [
+    "female_casualsuit01",
+    [
+     0.1,
+     1.25
+    ],
+    "denim"
+   ]
+  ],
+  "follow_W05a": [
+   [
+    "male_casualsuit04",
+    [
+     0.18,
+     2.4
+    ],
+    "dark denim"
+   ]
+  ],
+  "follow_W06a": [
+   [
+    "male_casualsuit05",
+    [
+     0.45,
+     2.0
+    ],
+    "black"
+   ]
+  ],
+  "lead_E07a": [
+   [
+    "male_casualsuit03",
+    [
+     -0.3,
+     2.0
+    ],
+    "khaki"
+   ]
+  ],
+  "lead_W05a": [
+   [
+    "male_casualsuit03",
+    [
+     0.33,
+     0.85
+    ],
+    "black"
+   ]
+  ],
+  "lead_W06a": [
+   [
+    "male_casualsuit05",
+    [
+     -0.38,
+     0.7
+    ],
+    "grey"
+   ]
+  ]
+ },
+ "rings_crowd_px": {
+  "on": {},
+  "left_out": {}
+ },
+ "perimeter": [
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -9.1,
+    -3.58,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    1.08,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 14,
+   "pose": "seated_play",
+   "loc": [
+    -4.02,
+    -14.77,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 4,
+   "pose": "seated_play",
+   "loc": [
+    -2.78,
+    -14.79,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 42,
+   "pose": "seated_play",
+   "loc": [
+    -0.29,
+    -13.67,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    7.96,
+    4.73,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 34,
+   "pose": "seated_phone",
+   "loc": [
+    8.01,
+    -9.0,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 22,
+   "pose": "seated_play",
+   "loc": [
+    1.07,
+    -13.61,
+    0.18
+   ]
+  },
+  {
+   "kind": "seat",
+   "fig": 46,
+   "pose": "seated_play",
+   "loc": [
+    -7.93,
+    0.52,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 14,
+   "pose": "stand",
+   "loc": [
+    7.4,
+    9.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "edge",
+   "fig": 40,
+   "pose": "stand",
+   "loc": [
+    2.6,
+    -12.6,
+    0.18
+   ]
+  },
+  {
+   "kind": "bar",
+   "fig": 34,
+   "pose": "stand",
+   "loc": [
+    -7.4,
+    -12.8,
+    0.18
+   ]
+  },
+  {
+   "kind": "rail",
+   "fig": 4,
+   "pose": "phone",
+   "loc": [
+    7.55,
+    -9.0,
+    4.2
+   ]
+  }
+ ],
+ "look": {
+  "haze": 0.012,
+  "samples": 12,
+  "fstop": 2.8,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "exposure": 1.0
+ },
+ "focus": {
+  "rule": "follow",
+  "fixed_m": null,
+  "rig": "dance_follow3_fig17_rig",
+  "aim": null,
+  "dist_m": {
+   "3601": 8.231,
+   "3641": 8.166,
+   "3680": 8.161
+  }
+ },
+ "slot_line": {
+  "lane_y": -4.8,
+  "couple_y_mean": -4.801,
+  "moved": [
+   0.0,
+   0.0
+  ],
+  "x": [
+   -2.2,
+   2.2
+  ],
+  "y": -4.8,
+  "width_m": 0.04,
+  "strength": 7.0,
+  "reveal": null,
+  "ends_and_centre_in_frame": {
+   "3601": [
+    true,
+    true,
+    true
+   ],
+   "3641": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "figures_in_scene": {
+  "3": [
+   "dance_follow0_fig03"
+  ],
+  "4": [
+   "fig_04_phone",
+   "fig_04_seated_play"
+  ],
+  "9": [
+   "dance_follow2_fig09"
+  ],
+  "11": [
+   "dance_lead4_fig11"
+  ],
+  "13": [
+   "dance_instructor_fig13"
+  ],
+  "14": [
+   "fig_14_seated_play",
+   "fig_14_stand"
+  ],
+  "15": [
+   "dance_follow6_fig15"
+  ],
+  "16": [
+   "dance_lead5_fig16"
+  ],
+  "17": [
+   "dance_follow3_fig17"
+  ],
+  "18": [
+   "dance_lead3_fig18"
+  ],
+  "19": [
+   "m5c_lead_W05a_own"
+  ],
+  "20": [
+   "dance_lead1_fig20"
+  ],
+  "21": [
+   "dance_follow1_fig21"
+  ],
+  "22": [
+   "fig_22_seated_play"
+  ],
+  "24": [
+   "dance_lead0_fig24"
+  ],
+  "26": [
+   "fig_26_seated_play"
+  ],
+  "27": [
+   "dance_follow5_fig27"
+  ],
+  "30": [
+   "m5c_follow_W05a_own"
+  ],
+  "31": [
+   "fig_31_seated_play"
+  ],
+  "32": [
+   "dance_lead6_fig32"
+  ],
+  "34": [
+   "fig_34_seated_phone",
+   "fig_34_stand"
+  ],
+  "35": [
+   "fig_35_stand"
+  ],
+  "37": [
+   "dance_follow4_fig37"
+  ],
+  "40": [
+   "fig_40_stand"
+  ],
+  "41": [
+   "fig_41_stand"
+  ],
+  "42": [
+   "fig_42_seated_play"
+  ],
+  "44": [
+   "dance_lead2_fig44"
+  ],
+  "46": [
+   "fig_46_seated_phone",
+   "fig_46_seated_play"
+  ],
+  "59": [
+   "m5c_follow_E07a"
+  ],
+  "60": [
+   "m5c_lead_W06a_own"
+  ],
+  "63": [
+   "m5c_follow_W06a"
+  ],
+  "70": [
+   "m5c_lead_E07a"
+  ]
+ },
+ "timing_s": {
+  "hall": 2.5,
+  "class": 57.8,
+  "crowd_dress": 36.7,
+  "retarget": 4.3,
+  "perimeter_camera": 13.5
+ },
+ "texture_bleed": {
+  "female_casualsuit01_diffuse.png.001": 1733220
+ },
+ "gpu_wait_s": 0,
+ "render": {
+  "rendered": 80,
+  "copied": 0,
+  "s_per_frame": [
+   13.7,
+   8.02,
+   7.98,
+   7.96,
+   7.9,
+   7.87,
+   8.0,
+   7.94,
+   7.87,
+   7.81,
+   7.91,
+   7.83,
+   7.92,
+   7.94,
+   7.94,
+   7.86,
+   7.9,
+   8.01,
+   8.11,
+   7.95,
+   7.95,
+   7.92,
+   7.95,
+   7.95,
+   8.13,
+   8.12,
+   7.98,
+   7.86,
+   7.85,
+   7.87,
+   8.0,
+   7.88,
+   7.88,
+   8.03,
+   7.98,
+   7.96,
+   8.0,
+   8.03,
+   7.94,
+   7.99,
+   7.99,
+   8.06,
+   8.02,
+   7.98,
+   8.0,
+   8.06,
+   8.02,
+   8.08,
+   8.04,
+   8.06,
+   7.98,
+   7.91,
+   8.04,
+   8.02,
+   7.96,
+   8.05,
+   7.94,
+   8.06,
+   7.95,
+   8.12,
+   8.0,
+   8.05,
+   7.98,
+   8.02,
+   7.92,
+   7.91,
+   8.02,
+   7.99,
+   7.88,
+   7.99,
+   8.0,
+   7.97,
+   8.02,
+   7.97,
+   8.01,
+   7.9,
+   7.8,
+   7.78,
+   7.91,
+   8.03
+  ],
+  "mean_s": 8.04,
+  "total_s": 643.2
+ },
+ "camera_check": {
+  "3601": {
+   "max_abs_dev": 1.9073486257070726e-07,
+   "frozen": false,
+   "lens": 18.0,
+   "plan_lens": 18.0
+  },
+  "3641": {
+   "max_abs_dev": 1.9073486257070726e-07,
+   "frozen": false,
+   "lens": 18.0,
+   "plan_lens": 18.0
+  },
+  "3680": {
+   "max_abs_dev": 1.9073486257070726e-07,
+   "frozen": false,
+   "lens": 18.0,
+   "plan_lens": 18.0
+  }
+ },
+ "rig_vs_joints_cm": {
+  "max_cm": 0.0,
+  "compared": 14490,
+  "over_0.5": {},
+  "thumb_tuck_skipped": {}
+ },
+ "dark_in_frame": {
+  "3601": [
+   "follow4",
+   "follow_E07a",
+   "follow_W05a",
+   "lead1",
+   "lead_W05a"
+  ],
+  "3641": [
+   "follow4",
+   "follow_E07a",
+   "follow_W05a",
+   "lead1",
+   "lead_W05a"
+  ],
+  "3680": [
+   "follow4",
+   "follow_E07a",
+   "follow_W05a",
+   "lead1",
+   "lead_W05a"
+  ]
+ },
+ "window_across": {
+  "3601": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "glow"
+  },
+  "3641": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "glow"
+  },
+  "3680": {
+   "in_frame": 0,
+   "seen": 0,
+   "state": "glow"
+  }
+ },
+ "time_map": [
+  [
+   3601,
+   3601.0,
+   false
+  ],
+  [
+   3602,
+   3602.0,
+   false
+  ],
+  [
+   3603,
+   3603.0,
+   false
+  ],
+  [
+   3604,
+   3604.0,
+   false
+  ],
+  [
+   3605,
+   3605.0,
+   false
+  ],
+  [
+   3606,
+   3606.0,
+   false
+  ],
+  [
+   3607,
+   3607.0,
+   false
+  ],
+  [
+   3608,
+   3608.0,
+   false
+  ],
+  [
+   3609,
+   3609.0,
+   false
+  ],
+  [
+   3610,
+   3610.0,
+   false
+  ],
+  [
+   3611,
+   3611.0,
+   false
+  ],
+  [
+   3612,
+   3612.0,
+   false
+  ],
+  [
+   3613,
+   3613.0,
+   false
+  ],
+  [
+   3614,
+   3614.0,
+   false
+  ],
+  [
+   3615,
+   3615.0,
+   false
+  ],
+  [
+   3616,
+   3616.0,
+   false
+  ],
+  [
+   3617,
+   3617.0,
+   false
+  ],
+  [
+   3618,
+   3618.0,
+   false
+  ],
+  [
+   3619,
+   3619.0,
+   false
+  ],
+  [
+   3620,
+   3620.0,
+   false
+  ],
+  [
+   3621,
+   3621.0,
+   false
+  ],
+  [
+   3622,
+   3622.0,
+   false
+  ],
+  [
+   3623,
+   3623.0,
+   false
+  ],
+  [
+   3624,
+   3624.0,
+   false
+  ],
+  [
+   3625,
+   3625.0,
+   false
+  ],
+  [
+   3626,
+   3626.0,
+   false
+  ],
+  [
+   3627,
+   3627.0,
+   false
+  ],
+  [
+   3628,
+   3628.0,
+   false
+  ],
+  [
+   3629,
+   3629.0,
+   false
+  ],
+  [
+   3630,
+   3630.0,
+   false
+  ],
+  [
+   3631,
+   3631.0,
+   false
+  ],
+  [
+   3632,
+   3632.0,
+   false
+  ],
+  [
+   3633,
+   3633.0,
+   false
+  ],
+  [
+   3634,
+   3634.0,
+   false
+  ],
+  [
+   3635,
+   3635.0,
+   false
+  ],
+  [
+   3636,
+   3636.0,
+   false
+  ],
+  [
+   3637,
+   3637.0,
+   false
+  ],
+  [
+   3638,
+   3638.0,
+   false
+  ],
+  [
+   3639,
+   3639.0,
+   false
+  ],
+  [
+   3640,
+   3640.0,
+   false
+  ],
+  [
+   3641,
+   3641.0,
+   false
+  ],
+  [
+   3642,
+   3642.0,
+   false
+  ],
+  [
+   3643,
+   3643.0,
+   false
+  ],
+  [
+   3644,
+   3644.0,
+   false
+  ],
+  [
+   3645,
+   3645.0,
+   false
+  ],
+  [
+   3646,
+   3646.0,
+   false
+  ],
+  [
+   3647,
+   3647.0,
+   false
+  ],
+  [
+   3648,
+   3648.0,
+   false
+  ],
+  [
+   3649,
+   3649.0,
+   false
+  ],
+  [
+   3650,
+   3650.0,
+   false
+  ],
+  [
+   3651,
+   3651.0,
+   false
+  ],
+  [
+   3652,
+   3652.0,
+   false
+  ],
+  [
+   3653,
+   3653.0,
+   false
+  ],
+  [
+   3654,
+   3654.0,
+   false
+  ],
+  [
+   3655,
+   3655.0,
+   false
+  ],
+  [
+   3656,
+   3656.0,
+   false
+  ],
+  [
+   3657,
+   3657.0,
+   false
+  ],
+  [
+   3658,
+   3658.0,
+   false
+  ],
+  [
+   3659,
+   3659.0,
+   false
+  ],
+  [
+   3660,
+   3660.0,
+   false
+  ],
+  [
+   3661,
+   3661.0,
+   false
+  ],
+  [
+   3662,
+   3662.0,
+   false
+  ],
+  [
+   3663,
+   3663.0,
+   false
+  ],
+  [
+   3664,
+   3664.0,
+   false
+  ],
+  [
+   3665,
+   3665.0,
+   false
+  ],
+  [
+   3666,
+   3666.0,
+   false
+  ],
+  [
+   3667,
+   3667.0,
+   false
+  ],
+  [
+   3668,
+   3668.0,
+   false
+  ],
+  [
+   3669,
+   3669.0,
+   false
+  ],
+  [
+   3670,
+   3670.0,
+   false
+  ],
+  [
+   3671,
+   3671.0,
+   false
+  ],
+  [
+   3672,
+   3672.0,
+   false
+  ],
+  [
+   3673,
+   3673.0,
+   false
+  ],
+  [
+   3674,
+   3674.0,
+   false
+  ],
+  [
+   3675,
+   3675.0,
+   false
+  ],
+  [
+   3676,
+   3676.0,
+   false
+  ],
+  [
+   3677,
+   3677.0,
+   false
+  ],
+  [
+   3678,
+   3678.0,
+   false
+  ],
+  [
+   3679,
+   3679.0,
+   false
+  ],
+  [
+   3680,
+   3680.0,
+   false
+  ]
+ ],
+ "wall_s": 778.6,
+ "install_d238": {
+  "_doc": "decisions 238 (human interventions 106): the third candidate installed, as main approved (step 18 part A); frames/ hard links to the sources the edit cut from (edit3), frames_edit/ and the mp4 edit3's",
+  "from": "renders/m5/candidate2_r42/edit3/S6.6",
+  "frame_sources": {
+   "renders/m5/candidate2_r42/S6.6/frames": 80
+  },
+  "made": "2026-12-24 06:10",
+  "poses": "round 42 (spans_G13 where the poses changed; the frames that hashed equal kept from the earlier renders)",
+  "class_replay": {
+   "window": "chorus2",
+   "pin": "r42_G13",
+   "replay_dir": "renders/m3/dance/replay_G13"
+  }
+ }
+}

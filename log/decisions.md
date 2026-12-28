@@ -5286,3 +5286,10 @@ Human interventions 136; production log 236. Candidate 6, not installed.
 - **People who only walk** (the couple leaving in verse 2, the dancer by the rack) keep their recording.
 - **Cameras that follow a couple follow its new step;** static cameras stay. Where someone would leave the picture (S5.1, S4.3, S6.5), the lens is a tenth wider and the camera doesn't move, because other dancers stand close behind it.
 - **For the install, if the human says yes:** candidate 5's hall, coat, hands and ending together with the new dance; the class's windows, the crowd's poses, the last part's floors, the cameras with their shift and lens; S2.2's and S4.1's overlays made again; the installed files to `archive/`.
+
+## 255. Candidate 6 is the installed video, and one entry point renders it (2026-12-28)
+
+Human interventions 137; production log 237.
+- **The recordings before the back step stay in the project** (`replay_G13`), because the step is an edit on them: any change to it starts there.
+- **The crowd's solve isn't overwritten by the edited poses:** `renders/m5/animatic/poses` is what is drawn, `renders/m5/crowd_solved` what it was made from.
+- **`blender/m5_shot.py` renders every shot.** Fixes for single shots go into `config/m5_shotfix.json`, not into scratch runners.

@@ -1746,3 +1746,13 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Much better, keep going"
 - **Read as:** yes to both. The last part of the song gets the same two changes, the leftover thumbs are cleared, the dance shots are rendered again and shown as a video; then it is installed. The look goes on from there.
 - **Done by the agent:** both changes in the last part of the song too, the thumbs cleared (46 hand-frames of 31,146 left, none his), every dance shot rendered again; sent as a full video (`renders/m5/candidate6/edit1/sugar_push_full_v6.mp4`) with the question whether to install it; decisions 254, production log 236.
+
+## 137. 2026-12-28 — Candidate 6 may be installed; the photoreal takes have lost the renders' mood
+
+- **Shown before:** the full video on the new dance (`renders/m5/candidate6/edit1/sugar_push_full_v6.mp4`), which also holds candidate 5's hall, coat, hands and ending; asked: install this version, with the new dance and the December 26 changes, as the project's current full video.
+- **What** (verbatim): "Yes go ahead. Before proceeding with the photoreal look, I'm noticing that the other takes are losing the moodiness the renders have. It's likely mostly lighting or color grading. The real hall was about as bright as the renders show during actual dances. Give me some versions to judge"
+- **Read as:**
+  - Yes to the install, the December 26 changes included.
+  - The photoreal takes so far (verse 1's wide and the sugar push) are too bright and too even beside our own renders. The renders' brightness is the right one: the real hall is about that dark while people dance. This changes the agent's reading of 123 and 124, which had the finish lift the light.
+  - Several versions of the same take, for the human to choose from, before the look goes on to other cuts.
+- **Done by the agent:** installed, every step listed and reversible (decisions 255, production log 237). Four versions of the light on both takes, sent as two clips and two sheets of stills, D recommended (decisions 256, production log 238); the look waits for the choice.

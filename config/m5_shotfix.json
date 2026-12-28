@@ -1,0 +1,493 @@
+{
+ "_doc": "What blender/m5_shot.py adds to blender/m5_animatic.py, shot by shot (installed with decisions 255). hold: the class keeps its waiting pose from this frame on (decisions 244). coat: her place at the coat stand and her hand's way (decisions 244; shotfix/s13fix.py). hands: the fine joined hands instead of the merged skin (decisions 243, 249; shotfix/hands43.py, hands44.py). camera: a stand-in view (S11.6, the one the human has seen). ending: the last two shots in the lyrics' order (decisions 249); the partner's face by --face, as each piece needs it: S12.2a own 7261-7281, 18 7282-7301, 44 7302-7322, 24 7323-7342; S12.3 32 7343-7363, 50 7364-7383, 36 7384-7403, own 7404-7417, then the close-up (--push) from 7418.",
+ "hold": {
+  "S1.1": 170,
+  "S1.2": 170,
+  "S1.3": 170
+ },
+ "coat": {
+  "S1.3": {
+   "stand": [
+    4.9,
+    -15.16
+   ],
+   "hold": [
+    -0.02,
+    0.25,
+    -0.085
+   ],
+   "front": [
+    0.27,
+    0.0,
+    -0.16
+   ],
+   "chest": [
+    0.15,
+    0.04,
+    -0.25
+   ],
+   "keys": [
+    [
+     10.6,
+     "free"
+    ],
+    [
+     11.5,
+     "coat"
+    ],
+    [
+     13.0,
+     "hook"
+    ],
+    [
+     13.3,
+     "hook"
+    ],
+    [
+     14.5,
+     "chest"
+    ],
+    [
+     15.7,
+     "free"
+    ]
+   ],
+   "turn": {
+    "b": 14,
+    "n": 3,
+    "to": [
+     4.8,
+     -14.65
+    ]
+   },
+   "curl": [
+    50,
+    70,
+    45
+   ],
+   "curl_thumb": [
+    15,
+    20
+   ]
+  },
+  "door": {
+   "year": "2025",
+   "stand": [
+    4.9,
+    -15.16
+   ],
+   "hold": [
+    -0.02,
+    0.25,
+    -0.085
+   ],
+   "front": [
+    0.27,
+    0.0,
+    -0.16
+   ],
+   "chest": [
+    0.2,
+    -0.1,
+    -0.22
+   ],
+   "one_right": true,
+   "keys": [
+    [
+     125.6,
+     "free"
+    ],
+    [
+     127.95,
+     "hook"
+    ],
+    [
+     128.1,
+     "hook"
+    ],
+    [
+     129.0,
+     "coat"
+    ],
+    [
+     129.15,
+     "coat"
+    ],
+    [
+     130.05,
+     "hook"
+    ],
+    [
+     130.2,
+     "hook"
+    ],
+    [
+     131.4,
+     "chest"
+    ],
+    [
+     133.0,
+     "handle"
+    ],
+    [
+     139.1,
+     "handle"
+    ],
+    [
+     139.95,
+     "free"
+    ]
+   ],
+   "curl": [
+    50,
+    70,
+    45
+   ],
+   "curl_thumb": [
+    15,
+    20
+   ]
+  },
+  "_door": [
+   "S5.2",
+   "S5.3",
+   "S5.4",
+   "S5.5",
+   "S5.6",
+   "S5.7"
+  ]
+ },
+ "hands": {
+  "S9.8": {
+   "samples": 64,
+   "cloth": 2,
+   "fill": 0.0,
+   "blur_px": 0.5,
+   "rough": 0.62,
+   "mottle": 0.09,
+   "who": {
+    "lead1": {
+     "tint": [
+      1.05,
+      1.0,
+      0.95
+     ],
+     "palm_lift": 1.0
+    },
+    "follow3": {
+     "tint": [
+      1.12,
+      1.04,
+      1.0
+     ],
+     "palm_lift": 1.0
+    }
+   }
+  },
+  "S11.1": {
+   "levels": 2,
+   "voxel_mm": 0.8,
+   "who": {
+    "lead0": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    },
+    "lead3": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    },
+    "lead4": {
+     "tint": [
+      1.15,
+      1.06,
+      0.93
+     ],
+     "palm_lift": 1.35
+    },
+    "lead5": {
+     "tint": [
+      1.15,
+      1.06,
+      0.93
+     ],
+     "palm_lift": 1.35
+    },
+    "lead6": {
+     "tint": [
+      1,
+      1,
+      1
+     ],
+     "palm_lift": 1.0,
+     "set": {
+      "rough": 0.7,
+      "spec": 0.5,
+      "sss": 0.0,
+      "fill": 0.0,
+      "taper_mm": 0.0,
+      "mottle": 0.0,
+      "crease_dark": 0.2
+     }
+    }
+   },
+   "cloth": 1
+  },
+  "S11.2": {
+   "levels": 2,
+   "voxel_mm": 0.8,
+   "who": {
+    "lead0": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    },
+    "lead3": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    },
+    "lead4": {
+     "tint": [
+      1.15,
+      1.06,
+      0.93
+     ],
+     "palm_lift": 1.35
+    },
+    "lead5": {
+     "tint": [
+      1.15,
+      1.06,
+      0.93
+     ],
+     "palm_lift": 1.35
+    },
+    "lead6": {
+     "tint": [
+      1,
+      1,
+      1
+     ],
+     "palm_lift": 1.0,
+     "set": {
+      "rough": 0.7,
+      "spec": 0.5,
+      "sss": 0.0,
+      "fill": 0.0,
+      "taper_mm": 0.0,
+      "mottle": 0.0,
+      "crease_dark": 0.2
+     }
+    }
+   },
+   "cloth": 1
+  },
+  "S11.3": {
+   "levels": 2,
+   "voxel_mm": 0.8,
+   "who": {
+    "lead0": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    },
+    "lead3": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    },
+    "lead4": {
+     "tint": [
+      1.15,
+      1.06,
+      0.93
+     ],
+     "palm_lift": 1.35
+    },
+    "lead5": {
+     "tint": [
+      1.15,
+      1.06,
+      0.93
+     ],
+     "palm_lift": 1.35
+    },
+    "lead6": {
+     "tint": [
+      1,
+      1,
+      1
+     ],
+     "palm_lift": 1.0,
+     "set": {
+      "rough": 0.7,
+      "spec": 0.5,
+      "sss": 0.0,
+      "fill": 0.0,
+      "taper_mm": 0.0,
+      "mottle": 0.0,
+      "crease_dark": 0.2
+     }
+    }
+   },
+   "cloth": 1
+  }
+ },
+ "hands_ending": {
+  "S12.2a": {
+   "levels": 2,
+   "voxel_mm": 1.0,
+   "cloth": 1,
+   "samples": 24
+  },
+  "S12.3": {
+   "levels": 2,
+   "voxel_mm": 1.0,
+   "cloth": 1,
+   "samples": 24
+  }
+ },
+ "hands_push": {
+  "S12.3": {
+   "solo": [
+    [
+     "lead1",
+     "Right",
+     "A"
+    ],
+    [
+     "follow3",
+     "Left",
+     "B"
+    ]
+   ],
+   "cloth": 2,
+   "samples": 36
+  }
+ },
+ "camera": {
+  "S11.6": {
+   "loc": [
+    4.2,
+    -13.25,
+    1.45
+   ],
+   "target": [
+    4.55,
+    -15.35,
+    1.2
+   ],
+   "rot_deg": null,
+   "lens": 35
+  }
+ },
+ "ending": {
+  "S12.2a": {
+   "path": "renders/m5/cameras/S12.2a/camera_d255.npz",
+   "sha256": "454328ffb7d1c33370e3c23606f1aeec1b0290d1fe8d1ac1428cb48c6b63403c",
+   "end_look": {
+    "exposure": 0.5,
+    "focus": [
+     [
+      "lead1",
+      "Left"
+     ],
+     [
+      "follow3",
+      "Right"
+     ]
+    ],
+    "fstop": [
+     [
+      7261,
+      4.0
+     ]
+    ]
+   },
+   "light18_energy": 12.0
+  },
+  "S12.3": {
+   "path": "renders/m5/cameras/S12.3/camera_d255.npz",
+   "sha256": "9890c2f64937608d39b58db80e0d60e3ebd66fc826a0cb448f59bf52cf74c8a0",
+   "end_look": {
+    "exposure": [
+     [
+      7417,
+      0.5
+     ],
+     [
+      7418,
+      1.0
+     ]
+    ],
+    "focus": [
+     [
+      "lead1",
+      "Left"
+     ],
+     [
+      "follow3",
+      "Right"
+     ]
+    ],
+    "fstop": [
+     [
+      7417,
+      4.0
+     ],
+     [
+      7418,
+      3.2
+     ],
+     [
+      7607,
+      6.3
+     ]
+    ]
+   },
+   "light18_energy": [
+    [
+     7417,
+     12.0
+    ],
+    [
+     7418,
+     0.0
+    ]
+   ]
+  },
+  "_tau": 70.04037380057771,
+  "_floor": 0.045,
+  "_f0": 7261,
+  "_cut": 7418,
+  "face_light": {
+   "_doc": "his face's lamp (W), by --face; without --face the ending's own (12)",
+   "18": 4,
+   "44": 4,
+   "24": 4,
+   "32": 4,
+   "50": 12,
+   "36": 5
+  }
+ }
+}
