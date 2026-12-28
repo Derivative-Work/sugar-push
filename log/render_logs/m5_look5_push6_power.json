@@ -1,0 +1,56 @@
+{
+  "name": "m5_look5_push6",
+  "run": {
+    "window": [
+      "2026-12-28T09:39:32-05:00",
+      "2026-12-28T09:41:49-05:00"
+    ],
+    "seconds": 136.5,
+    "gpu": {
+      "energy_wh": 12.479,
+      "samples": 137,
+      "peak_power_w": 577.98,
+      "mean_power_w": 328.2,
+      "peak_mem_mib": 31824.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 20.291,
+      "samples": 120,
+      "failed_samples": 0,
+      "peak_power_w": 810.0,
+      "mean_power_w": 573.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T09:39:35-05:00",
+        "2026-12-28T09:41:46-05:00"
+      ],
+      "seconds": 131.0,
+      "gpu": {
+        "energy_wh": 12.405,
+        "samples": 131,
+        "peak_power_w": 577.98,
+        "mean_power_w": 341.2,
+        "peak_mem_mib": 31824.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 19.837,
+        "samples": 115,
+        "failed_samples": 0,
+        "peak_power_w": 810.0,
+        "mean_power_w": 590.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run PUSH5 --span 521-617 --arms p6 --seed 139\" \"join PUSH5 --span 521-617 --arms p6 --seed 139\""
+    }
+  ]
+}

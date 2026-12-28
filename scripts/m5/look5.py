@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import look3 as L3  # noqa: E402
 import look4 as L4  # noqa: E402
+import evenout as EV  # noqa: E402
 import level as LV  # noqa: E402
 
 cv2, np, LK, VT, C, OUT, GEN, H, W = L3.cv2, L3.np, L3.LK, L3.VT, L3.C, L3.OUT, L3.GEN, L3.H, L3.W
@@ -124,6 +125,13 @@ def run_l2r(s, a, b, arm, seed):
             if hv and a > first and f == a:                                                 # a later piece starts from the last finished frame of the piece before it
                 e = next(x for x in GEN.glob(f"{s}_*-{a}_{L3.REV}{arm}_s{seed}.mp4"))
                 im = L3.bgr(e)[-1]
+                if K.get("even"):                                                               # and its contrast from the first piece's frames
+                    Z = C["shots"][s]
+                    one = L3.bgr(next(x for x in GEN.glob(f"{s}_{first}-*_{L3.REV}{arm}_s{seed}.mp4") if x.stem.split("_")[1] != f"{first}-{Z['frames'][1]}"))
+                    lv = LV.level(im[4:1084], L3.bgr(hv)[0][2:542])
+                    im = cv2.copyMakeBorder(EV.one(lv, [one[j][4:1084] for j in range(8, len(one), 16)], EV.still(L3.ROOT / Z["frames_from"], list(range(first, Z["frames"][1] + 1)))), 4, 4, 0, 0, cv2.BORDER_REPLICATE)
+                    cv2.imwrite(str(q), im)
+                    continue
                 cv2.imwrite(str(q), big(LV.level(im[4:1084], L3.bgr(hv)[0][2:542])) if K.get("level") else im)       # its light and colour from the half-size take, so that nothing adds up from piece to piece
                 continue
             cv2.imwrite(str(q), big(L3.rd((L3.ROOT / K["look_from"] if "look_from" in K else OUT / "out" / K["look"]) / f"{f:04d}.png")))
@@ -173,6 +181,13 @@ def run(s, a, b, arm, seed):
             h = L3.hands(s, f, ps).astype(np.uint8)
             h = cv2.GaussianBlur(cv2.dilate(h, np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 5)
             hm.append(np.minimum(m, 1 - h * (1 - lo)))
+        if not ps and "hold_points" in C["shots"][s]:                                              # the hands, from the recorded dance (no passes needed): [[x, y, radius], ..] a frame
+            pt = L3.json.loads((L3.ROOT / C["shots"][s]["hold_points"]).read_text())["hands"]
+            for f in F:
+                h = np.zeros((H, W), np.float32)
+                for x, y, q in pt[str(f)]:
+                    cv2.circle(h, (int(x), int(y)), int(q), 1., -1)
+                hm.append(np.minimum(base, 1 - cv2.GaussianBlur(h, (0, 0), 7) * (1 - lo)))
         hm = hm or [np.full((H, W), base, np.float32)] * len(F)
         L3.video(p["nmask"], [w3(np.min(hm[max(0, j - 2):j + 3], 0)) for j in range(len(F))])
         if K["model"] == "vace":

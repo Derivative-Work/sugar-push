@@ -11,7 +11,17 @@ s, src, ren, out = sys.argv[1], *(Path(x) for x in sys.argv[2:5])
 out.mkdir(parents=True, exist_ok=False)
 for p in sorted(src.glob("*.png")):
     a, b = (cv2.cvtColor(cv2.imread(str(q))[:, :, :3].astype(np.float32) / 255, cv2.COLOR_BGR2LAB) for q in (p, ren / p.name))
-    who = cv2.imread(str(ROOT / "renders/m5/looktest3/in" / s / "id" / p.name), -1)[:, :, 0]
+    q = ROOT / "renders/m5/looktest3/in" / s / "id" / p.name
+    if not q.exists():                                                                       # a cut without a person pass: only what came out pinker than the render, on anybody or anything, goes back to the render's colour
+        g = lambda x, r: cv2.GaussianBlur(x, (0, 0), r)
+        ex = g((a[..., 1] - b[..., 1]) - .8 * (a[..., 2] - b[..., 2]), 3)
+        w = np.clip((ex - 14) / 14, 0, 1)
+        w = g((w * w * (3 - 2 * w)).astype(np.float32), 2)[..., None]
+        n = a.copy()
+        n[..., 1:] = a[..., 1:] * (1 - w) + w * (g(b[..., 1:], 3) + .25 * (a[..., 1:] - g(a[..., 1:], 5)))
+        cv2.imwrite(str(out / p.name), np.clip(cv2.cvtColor(n, cv2.COLOR_LAB2BGR) * 255 + .5, 0, 255).astype(np.uint8))
+        continue
+    who = cv2.imread(str(q), -1)[:, :, 0]
     room = (cv2.dilate((who > 0).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0).astype(np.float32)
     w = cv2.GaussianBlur(room, (0, 0), 1.5) * room
     blur = lambda x, r=5: cv2.GaussianBlur(x * room[..., None], (0, 0), r) / np.maximum(cv2.GaussianBlur(room, (0, 0), r), 1e-3)[..., None]

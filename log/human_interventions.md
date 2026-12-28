@@ -1724,3 +1724,18 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Finish the clip, then fix the grip"
 - **Read as:** the long clip first; then the recorded dance: the hands close on each other at the sugar push's compression, on 4, and are open at every other time, in every sugar push.
 - **Done by the agent:** the long clip sent. `blender/m5_grip4.py` closes the hands on 4 in every sugar push of the plan; shown on this cut (`push_grip_hd.mp4`, `grip_close_slow.mp4`), not in the installed rig yet. Decisions 252, production log 234.
+
+## 135. 2026-12-28 — The dance follows now, and shows two faults in the rig: the leads don't step back on 1, and the grip uses the thumbs
+
+- **Shown before:** 15 seconds in one take (`renders/m5/looktest3/reel/long_take_hd.mp4`, `long_render_vs_take.mp4`), the sugar push with the hands closing on 4 (`push_grip_hd.mp4`) and those hands close up (`grip_close_slow.mp4`).
+- **What** (verbatim): "These seem to be following the renders' motion much more closely now, and the photorealism is mostly there (one or two characters in the crowded cut are still showing some CG looks in clothing and face, particularly the leftmost follow)
+
+  Enough so that it's revealing problems with the dance rig:
+
+  * Leads should always step back on 1 to create the pull the follow feels. (i.e. the pull should not mostly be coming from their arms.) If the move requires them to step aside to make room for the follow, that happens on 2.
+  * The grip should still never use the thumbs, which this seems to be doing now. The hands should just push into each other so either partner can exit if it becomes necessary."
+- **Read as:**
+  - On 1 every lead takes a real step straight back, and his body's movement is the pull; his arms only pass it on. Where he has to leave the slot, that is on 2. In every pattern, for every couple.
+  - The hands on 4 push into each other, palms and fingers; no thumb closes on the partner at any time, and either can lift out. This corrects the agent's reading of 131 and 134.
+  - The dance reads well enough now to judge the rig. The look is nearly there; the leftmost follow and one or two others need better clothes and faces.
+- **Done by the agent:** both changes made in the recorded dance of the class and the crowd (verse 1 to verse 3), as candidates; the 15 seconds and the sugar push made again on it, with the wide's people generated larger; decisions 253, production log 235. Nothing installed.

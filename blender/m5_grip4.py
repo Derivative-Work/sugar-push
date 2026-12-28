@@ -1,4 +1,5 @@
-"""M5: the hands close on 4 (human interventions 130, 131, 134): in every sugar push (SP, XSP and SPH of config/m5_sequence.json, not the tuck turn, whose compression is palm to palm) both joined pairs of hands close on each
+"""NOT USED ANY MORE (human interventions 135, decisions 253: no thumbs, the hands push into each other): scripts/m5/pushgrip.py takes its place.
+M5: the hands close on 4 (human interventions 130, 131, 134): in every sugar push (SP, XSP and SPH of config/m5_sequence.json, not the tuck turn, whose compression is palm to palm) both joined pairs of hands close on each
 other at the compression, on count 4, and are open at every other time. Written into the scene's own finger keys, so it holds for the shutter, exports and every renderer; wrists, arms and everything else stay as solved.
 The closed pose is found once per couple, at the first 4 in the frames asked for: each finger bends about its own hinge until its skin meets the other's hand, then the thumbs come over and are laid on the skin.
 In an open scene that has the class's rigs: import m5_grip4; m5_grip4.stretch(first song frame, last, "<out.json>"). Seed: config/seeds.json "m5_grip4"."""

@@ -49260,3 +49260,73 @@ The whole push (521 to 617, g's still): 0.87 / 0.23, his head 0.40 px. Sent (`re
 - `m5_look5_s22h`: "Power, whole run: 347 s; GPU 38.148 Wh, mean 394.6 W, peak 580.49 W, peak 31841.0 MiB; UPS 53.471 Wh, mean 558.9 W, peak 774.0 W, 12 failed"
 - `m5_look5_s22r5`: "Power, whole run: 121 s; GPU 12.183 Wh, mean 359.6 W, peak 578.07 W, peak 31837.0 MiB; UPS 17.664 Wh, mean 601.3 W, peak 765.0 W, 1 failed"
 - Short runs of a few frames (`m5_long53_t1`, `m5_long53_t2`) and the failed `m5_long53_grip` are in `log/render_logs/`.
+
+## 235. 2026-12-28 — M5: the leads step back on 1 and the hands push without thumbs, in the recorded dance; the look's still made in pieces; two new takes (decisions 253; human interventions 135; Blender 5.2, Wan 2.2, LTX-2.5)
+
+2026-12-28 07:05 to 09:50. Nothing is installed: the new recordings are candidates in `scratch/m5_candidate/`.
+
+**What the recorded dance did on 1** (`scratch/m5_review/r54/leadstep54.py`, 189 patterns of the class, median, cm):
+
+| | His hips back at 1 / 1.3 | His left foot by 1.3: back / aside | Hips aside at 1.6 |
+|---|---|---|---|
+| Sugar push, before | 2 / 5 | 3 / 0 | 5 |
+| now | 14 / 23 | 24 / 0 | 5 |
+| Left side pass, before | 3 / 5 | 3 / 5 | 15 |
+| now | 15 / 23 | 23 / 1 | 2 |
+| Underarm pass, before | 2 / 4 | 4 / 10 | 17 |
+| now | 13 / 20 | 23 / 2 | 7 |
+| Whip, before | 2 / 7 | 18 / 4 | 6 |
+| now | 13 / 22 | 34 / 4 | 6 |
+
+He marked time and she walked in on her own. The plan let him go back only as far as her arms had room (`rock`, 3 to 13 cm).
+
+**The step** (`scripts/m5/backstep.py`, new; an edit on the recordings, not a new solve, so 42 rounds of hold work stay): both are moved back together by about 19 cm over the & before 1 and 1, she 0.08 of a count after him; it is gone again as the pattern takes him forward. His way out of the slot in the passes starts on 2. Feet stay where they land, legs and arms are bent again, a trailing heel lifts before the hips drop.
+- All eight windows as one piece, 199 patterns, 78 s. The crowd's 57 couples from their own plans: 956 patterns, 464 s, skeletons 0.07 mm off their recordings.
+- `chk54.py` against the recording: legs never short; hips at most 2.7 cm lower (class); 7 arm-frames in the song newly past the joints' limits; elbows no straighter than before (154 degrees). First tries with a longer lag straightened his arms to 12 to 17 degrees of bend: refused, the pull is to come from his body.
+- Partners' arms under 8.5 cm apart: 840 frames before and after. Nobody of another couple nearer than before (`neigh54.py`).
+- **Left:** lead4's shins 2.6 cm apart for a few frames in one whip (6.5 before); lead4's hips at 1.05 m/s in his side passes.
+
+**The push on 4** (`scripts/m5/pushgrip.py`, new; replaces `blender/m5_grip4.py`, which laid the thumbs on). In 170 pairs of hands her hand goes 12 to 26 mm further in (less in 12 of them, below), his fingers give a little, her fingers lie over them. Thumbs are never moved.
+- The search knows the skins, both partners' joints, how clear the thumbs are, and whether his index or thumb lies over her hand. 12 pushes were eased back so that no arm passes a limit on the way in or out.
+- Deepest overlap 9.7 mm before, 6.7 after; fingers on fingers 7 % of her finger skin before, 14 % after (median). Lifted out, her hand meets at most 5.8 mm of soft overlap, as before.
+- Main couple at 0:17: thumbs 3 cm clear throughout.
+- Several shapes were tried and refused by eye: his index closing over her hand, his fingers clawed, her hand turning away. The human's own compression photo was looked at by eye again.
+- **Thumbs over the whole song** (`thumbs54.py`): in 31,145 held hand-frames a thumb comes to the partner's hand in 530, 433 + 85 of them in the recording already, mostly turns of background couples; 21 are the main couple's. To clear at the install.
+
+**The look.** The human: photorealism mostly there, but the leftmost follow and one or two others still look computer-made.
+- Cause: about 200 pixels each in the wide, on which the model keeps the kit's helmet hair and painted-on clothes.
+- **Stills in pieces** (`scripts/m5/setin.py`, new): the side couples rendered at 2.4 times the size and the main couple at 1.85, each through the guided Wan twice (vg90s7; vg95s5 freer), and set back into the wide still. The freer pass gives only the named people: elsewhere it made dark-skinned dancers white. The empty room comes from the still of the take the human had seen.
+- **The drift in long takes:** each 1080p piece started from the last frame of the one before and added contrast (floor detail 1.4 to 2.4 over 15 s). `scripts/m5/evenout.py` (new) measures it where the render never moves (29 % of the picture), cleans the frame a piece starts from (arm q5w) and takes the rest out afterwards. Correction needed at the end: 28 % without, 11 % with.
+- `look5.py` holds hands by points from the recording ("hold_points") where a cut has no passes; `roomcolour.py` works without a person pass.
+- Codex's clothes and hair built again on the new steps, in its closed folder (`scratch/codex/look55/long2/`, 75 s).
+
+| | Kept | Off | His head, px |
+|---|---|---|---|
+| LONG5 q5v, 521 to 961 | 0.85 | 0.24 | 0.51 |
+| **LONG5 q5w (sent)** | **0.85** | **0.24** | **0.51** |
+| PUSH5 p5, 521 to 617 | 0.92 | 0.15 | 0.41 |
+| **PUSH5 p6 (sent)** | **0.91** | **0.15** | **0.47** |
+
+Measured with `motion53.py`; the push isn't comparable with production log 234's, which used person masks.
+
+**Sent:** `reel/step_before_after.mp4`, `long_take2_hd.mp4`, `push2_hd.mp4`, `push2_hands_slow.mp4`.
+
+**Faults left:** his black shoes turn pale late in the long take; small steps in brightness at the joins (0.4 of a level); the walls still a little pink late; the right-hand follow's trainers pick up pink.
+
+**Slips:** in the take sent last night a background woman on the left wore a skin-coloured top and read as bare; the agent hadn't seen it. Her clothes are now named in the prompt. In the first still of the push at 577 a man's khaki trousers became bare legs: made again with seed 140 (added to `config/seeds.json`).
+
+**Not done:** the clone floors and the final section (from S8.1) have their own recordings and keep the old step until the install.
+
+**Power:**
+- `m5_long54_t1`: "Power, whole run: 201 s; GPU 1.704 Wh, mean 30.5 W, peak 351.3 W, peak 9131.0 MiB; UPS 10.495 Wh, mean 190.6 W, peak 504.0 W, 0 failed"
+- `m5_ren54a`: "Power, whole run: 2204 s; GPU 104.607 Wh, mean 170.8 W, peak 386.04 W, peak 9350.0 MiB; UPS 222.413 Wh, mean 405.9 W, peak 540.0 W, 16 failed"
+- `m5_look5_still54`: "Power, whole run: 572 s; GPU 70.736 Wh, mean 444.3 W, peak 578.45 W, peak 32061.0 MiB; UPS 96.581 Wh, mean 687.3 W, peak 756.0 W, 12 failed"
+- `m5_look51_s22k`: "Power, whole run: 683 s; GPU 51.597 Wh, mean 271.5 W, peak 402.22 W, peak 8156.0 MiB; UPS 81.911 Wh, mean 406.7 W, peak 576.0 W, 10 failed"
+- `m5_ren54c`: "Power, whole run: 216 s; GPU 9.948 Wh, mean 165.1 W, peak 380.39 W, peak 8168.0 MiB; UPS 19.858 Wh, mean 320.2 W, peak 540.0 W, 4 failed"
+- `m5_look5_still54c`: "Power, whole run: 452 s; GPU 54.853 Wh, mean 435.9 W, peak 580.69 W, peak 32061.0 MiB; UPS 74.455 Wh, mean 608.9 W, peak 765.0 W, 5 failed"
+- `m5_look5_long5`: "Power, whole run: 767 s; GPU 74.933 Wh, mean 351.2 W, peak 579.35 W, peak 31847.0 MiB; UPS 109.501 Wh, mean 562.6 W, peak 783.0 W, 16 failed"
+- `m5_look5_push5`: "Power, whole run: 156 s; GPU 12.727 Wh, mean 293.8 W, peak 577.49 W, peak 31901.0 MiB; UPS 23.208 Wh, mean 565.9 W, peak 864.0 W, 0 failed"
+- `m5_look5_long5w`: "Power, whole run: 394 s; GPU 31.133 Wh, mean 283.7 W, peak 579.07 W, peak 31837.0 MiB; UPS 49.19 Wh, mean 481.3 W, peak 756.0 W, 5 failed"
+- `m5_look5_push5s`: "Power, whole run: 139 s; GPU 13.427 Wh, mean 347.9 W, peak 579.74 W, peak 30667.0 MiB; UPS 24.093 Wh, mean 658.3 W, peak 918.0 W, 0 failed"
+- `m5_look5_push6`: "Power, whole run: 136 s; GPU 12.479 Wh, mean 328.2 W, peak 577.98 W, peak 31824.0 MiB; UPS 20.291 Wh, mean 573.5 W, peak 810.0 W, 0 failed"
+- Codex's rebuild, the edits on the recordings and the plain previews ran on the processor and weren't power-logged.

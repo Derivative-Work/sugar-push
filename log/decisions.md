@@ -5268,3 +5268,13 @@ Human interventions 130 to 134; production log 234. A candidate until the human 
 - **The grip:** closed from 0.22 of a count before 4 to 0.22 after, moving from 0.85 before to 0.85 after. "It should not grip otherwise" is read as open at every other count, with the hands on their way in between. The tuck turn keeps its palms, and passes and whips keep the open cup.
 - **The held sugar push** (SPH) closes on its own 4, the push, not over the two held beats before it: the agent's reading, for the human to correct.
 - **Open:** whether the couples read as dancing West Coast Swing; the grip into the installed rig; clothes and hair for the crowd; flat shoes on S8.4; his trousers, which come out as denim in the wide.
+
+## 253. The leads step back on 1; the push on 4 is a push, never a grip; stills are made in pieces (2026-12-28)
+
+Human interventions 135; production log 235. Candidates until the human has seen them.
+- **On 1 every lead steps straight back,** on a real step of his left foot, and his body's weight starts her. Aside is for 2. It holds for every pattern, the class and the crowd alike.
+- **As an edit on the recordings, not a new solve.** A solve would undo the holds of round 42 and take days. The distance between the partners is the recorded one, except for a small stretch as he goes.
+- **How far:** about 22 cm at the hips, on a step of 24 to 34 cm. The agent's choice; one number (`--back`) changes it everywhere.
+- **On 4 the hands push into each other** and the thumbs stay up and clear, his and hers. Corrects decisions 252, which had them close with the thumbs laid on; `blender/m5_grip4.py` isn't used any more. Her hand can lift straight out.
+- **Stills in pieces** for every wide cut: people too small in the wide are generated larger and set back. The freer setting only for people it is given by outline, because it changes the skin tones of others.
+- **For the install, if the human says yes:** the class's eight windows and the crowd from the candidates; the clone floors and the final section edited the same way, the merged hands at the end checked by eye; the 530 thumb frames cleared; the box in verse 3 moved with the hands; cameras checked where a couple moves in a tight frame; then the class shots rendered again.
