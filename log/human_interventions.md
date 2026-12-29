@@ -1802,3 +1802,17 @@ Append-only. Every human action: when, what, and why.
 
 - **What** (verbatim): "When you have a chance: I have a new master for you with cleaner instructor calls. It still needs the postfilter run on top of it. See ~/Downloads/sugar-push.wav."
 - **Done by the agent:** checked against the draft, post-filtered, used from now on; production log 245.
+
+## 144. 2026-12-29 — Her hand goes through the door; the hands as version B, blockier
+
+- **Shown before:** `verse1_to_verse2_new_master.mp4` (0:11 to 1:40), `hands_A.mp4`, `hands_B.mp4`; asked: A or B, two new inserts (the folded note, the DJ at his monitor), and whether the replaced tries (25 GB) may be deleted.
+- **What** (verbatim):
+  - "her hand is still clipping through the door"
+  - "let's go with hands_B, but I want blockier compression"
+- **Not answered:** the two inserts; the deletion. Neither is done.
+- **Done by the agent:** production log 246, decisions 262.
+
+## 145. 2026-12-29 — The blocks still read as a censor's: glitches from dropped data
+
+- **What** (verbatim, sent while the work on 144 went on): "still reads a censor to me -- try adding glitch artifacts from dropped data (such as a missed P frame)"
+- **Done by the agent:** a real codec with P frames taken out, on S5.8a; production log 246, decisions 262.

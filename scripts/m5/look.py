@@ -36,6 +36,12 @@ def pad(src, dst, cut, ltx):
         os.symlink(src / f"{g:04d}.png", dst / f"{f:04d}.png")
 
 
+def an(n):
+    """the installed picture of a cut; or where it was rendered again since (S5.5 and S5.6 with her hand on the lever: human interventions 144)"""
+    q = C["shots"][n].get("installed_from")
+    return ROOT / q if q else AN / n / "frames"
+
+
 def mask(n, v, f, o):
     """a white-on-black pass of the render ("mask": the see-through dancer; "signs": all writing), at the size o"""
     m = cv2.imread(str(O / f"render/{n}/{v}/{n}/{f:04d}.png"))[:, :, :3].min(2).astype(np.float32) / 255
@@ -48,7 +54,7 @@ def light_one(q):
     s, n, f, him, d = q
     cv2.setNumThreads(1)
     l_ = lambda x: (x.astype(np.float32) / 255) ** 2.2
-    I = l_(cv2.imread(str(AN / n / "frames" / f"{f:04d}.png"))[:, :, :3])
+    I = l_(cv2.imread(str(an(n) / f"{f:04d}.png"))[:, :, :3])
     o = (I.shape[1], I.shape[0])
     P = l_(cv2.resize(cv2.imread(str(O / f"render/{n}/codex/{n}/{f:04d}.png"))[:, :, :3], o, interpolation=cv2.INTER_CUBIC))
     k = o[0] / 1920
@@ -70,7 +76,7 @@ def light_one(q):
 def light(s):
     S = C["shots"][s]
     n = S.get("of", s)
-    src = AN / n / "frames"
+    src = an(n)
     if "of" in S or "over" in S:
         src = O / f"plate/{s}"
         src.mkdir(parents=True, exist_ok=False)
@@ -81,7 +87,7 @@ def light(s):
         src = O / f"plate/{s}"
         src.mkdir(parents=True, exist_ok=False)
         for f in range(S["cut"][0], S["cut"][1] + 1):
-            x = (cv2.imread(str(AN / n / "frames" / f"{f:04d}.png"))[:, :, :3].astype(np.float32) / 255) ** 2.2 * S["lift"]
+            x = (cv2.imread(str(an(n) / f"{f:04d}.png"))[:, :, :3].astype(np.float32) / 255) ** 2.2 * S["lift"]
             cv2.imwrite(str(src / f"{f:04d}.png"), np.clip(255 * (x / (1 + np.maximum(x - .5, 0))) ** (1 / 2.2) + .5, 0, 255).astype(np.uint8))
     pad(src, O / f"light/{s}", S["cut"], S["frames"])
 
@@ -98,7 +104,7 @@ def prep(s):
         t = O / f"render/{s}/codex/{s}"
         t.mkdir(parents=True, exist_ok=False)
         for f in range(S["cut"][0], S["cut"][1] + 1):
-            cv2.imwrite(str(t / f"{f:04d}.png"), cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (1280, 720), interpolation=cv2.INTER_CUBIC))
+            cv2.imwrite(str(t / f"{f:04d}.png"), cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png")), (1280, 720), interpolation=cv2.INTER_CUBIC))
     n = S.get("of", s)                                                                      # ("S5.1g": the see-through dancer of S5.1 as a solid man, its own pass of the render; laid over S5.1 in finish)
     pad(O / f"render/{n}/{S.get('version', 'codex')}/{n}", O / f"raw/{s}", S["cut"], S["frames"])
     light(s)
@@ -367,7 +373,7 @@ def finish(s, seed=SEED):
             if C["shots"][s].get("signs") and not any(q[0] <= f <= q[1] for q in C["shots"][s].get("signs_off", [])):      # (not where our render's envelope hangs in the air while the coat goes down)
                 # all writing as rendered: a generator doesn't spell
                 q = w("signs", f, o) * (1 - k)
-                im = im * (1 - q) + cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), o, interpolation=cv2.INTER_LANCZOS4).astype(np.float32) * q
+                im = im * (1 - q) + cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png")), o, interpolation=cv2.INTER_LANCZOS4).astype(np.float32) * q
             if (O / f"render/{s}/letter/{s}/{f:04d}.png").exists():                         # the envelope's letters, from the look's own render (the coat is Codex's; the installed picture has the old one)
                 import mood
                 q = w("letter", f, o) * (1 - k)
@@ -388,7 +394,7 @@ def finish(s, seed=SEED):
             k = np.zeros(im.shape[:2], np.float32)
             cv2.fillConvexPoly(k, np.round(sign(s, f)).astype(np.int32), 1.0)
             k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
-            n = cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4)
+            n = cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png")), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4)
             cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
     if C["shots"][s].get("hold"):                                                           # the tape's pause: one picture from here to the cut's end
         for f in range(b + 1, C["shots"][s]["end"] + 1):
@@ -426,6 +432,20 @@ def finish(s, seed=SEED):
             cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
+
+def mosh(s):
+    """the video itself fails where the hands grow together: P frames lost (pdrop.py, human interventions 145), or a codec starved of bits (mosh.py, 144): the finished cut without it stays in clean/<cut>"""
+    d = O / f"clean/{s}"
+    d.parent.mkdir(exist_ok=True)
+    assert not d.exists(), d
+    os.rename(O / f"final/{s}", d)
+    z = C["shots"][s]["mosh"]
+    if z.get("tool") == "pdrop":
+        py("scripts/m5/pdrop.py", d, O / f"final/{s}", *z["args"], "--skin", f"{ROOT / z['hers']},{ROOT / z['his']}")
+    else:
+        py("scripts/m5/mosh.py", d, ROOT / z["hers"], ROOT / z["his"], O / f"final/{s}", *z["args"])
+
+
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"mosh": mosh, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

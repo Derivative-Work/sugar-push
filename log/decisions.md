@@ -5339,3 +5339,11 @@ Human interventions 142; production log 244.
 - **Rings:** a plain gold signet on every lead's right index finger; hers on the left ring finger, gone from S5.2 on (the counter's 2025); S6.2 shows the pale band. As rendered, laid over the take: props hold still while bodies drift (brief).
 - **The door coat is Codex's** (`scratch/codex/look55/coat_v2`), also due in S1.3 and S11.6 (thick dust).
 - **Every section is checked against the brief's motif table before it is sent.**
+
+## 262. The first merge is a video that lost data (2026-12-29)
+
+Human interventions 144 and 145; production log 246. Changes 261 for S5.8a.
+- **S5.8a:** the hands grow together under a real codec's dropped P frames, over the whole picture, and part when the next full picture comes. Never squares on the hands alone: that reads as a censor's mosaic.
+- The sculpted hands stay underneath: the glitch is made from them.
+- **Open:** whether the later merges (S6.4, S9.8, S11) glitch too, and more as the years go. The ending (S12) stays sculpted and clean, as approved.
+- **The door's lever** stands 5 cm off the door in every shot from here on.

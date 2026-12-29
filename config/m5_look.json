@@ -1475,6 +1475,59 @@
      {
       "poly": [
        [
+        446,
+        424
+       ],
+       [
+        468,
+        404
+       ],
+       [
+        476,
+        352
+       ],
+       [
+        500,
+        338
+       ],
+       [
+        532,
+        346
+       ],
+       [
+        556,
+        410
+       ],
+       [
+        558,
+        505
+       ],
+       [
+        548,
+        592
+       ],
+       [
+        462,
+        592
+       ],
+       [
+        474,
+        500
+       ],
+       [
+        466,
+        472
+       ],
+       [
+        446,
+        462
+       ]
+      ],
+      "from": "st_s139"
+     },
+     {
+      "poly": [
+       [
         640,
         317
        ],
@@ -1516,6 +1569,27 @@
     "0.002"
    ],
    "scene": "scratch/m5_review/r57/look57_stranger.json",
+   "patch": [
+    {
+     "at": {
+      "2533": [
+       805,
+       560
+      ],
+      "2535": [
+       799,
+       560
+      ],
+      "2537": [
+       789,
+       560
+      ]
+     },
+     "rx": 27,
+     "ry": 760,
+     "soft": 2.0
+    }
+   ],
    "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
@@ -1753,7 +1827,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her an old grey-green wool overcoat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
+   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, lays her right hand from above over the brass lever handle of a dark brown panelled door, her fingers closed loosely round the lever, in front of the door, and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her an old grey-green wool overcoat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
    "frames_from": "renders/m5/look/layout/S5.5",
    "windows": [
     2618,
@@ -1766,6 +1840,31 @@
    "hold_points": "renders/m5/look/pts/S5.5.json",
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
    "wear": "none",
+   "fix": {
+    "2618": [
+     {
+      "poly": [
+       [
+        538,
+        310
+       ],
+       [
+        605,
+        310
+       ],
+       [
+        605,
+        415
+       ],
+       [
+        538,
+        415
+       ]
+      ],
+      "hue": 0.9
+     }
+    ]
+   },
    "scene": "scratch/m5_review/r57/look57_stranger.json",
    "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
@@ -1778,7 +1877,8 @@
     0,
     1920,
     1080
-   ]
+   ],
+   "installed_from": "renders/m5/look59/anim/S5.5/frames"
   },
   "S5.6": {
    "frames": [
@@ -1796,7 +1896,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, parted in the middle and tucked behind her ear, so that her ear, temple and single strands show, her hand on the brass door handle, a dark phone in her other hand; an ordinary, tired face; she listens, then lets go of the handle and turns round toward us. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her a dark wooden coat stand with brass hooks and a black coat. Out of focus behind them a Black man with very short hair in a mint-green T-shirt and khaki trousers and a woman with grey hair in a pink striped blouse walk past; people sit at round tables on red chairs, a dark red drape, wall lamps, two of them cold white. Low in front the blurred corner of a small table with a dark green box.",
+   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, parted in the middle and tucked behind her ear, so that her ear, temple and single strands show, her right hand resting on the brass lever handle of the door, fingers closed loosely round it, a dark phone in her other hand; an ordinary, tired face; she listens, then lets go of the handle and turns round toward us. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her a dark wooden coat stand with brass hooks and a black coat. Out of focus behind them a Black man with very short hair in a mint-green T-shirt and khaki trousers and a woman with grey hair in a pink striped blouse walk past; people sit at round tables on red chairs, a dark red drape, wall lamps, two of them cold white. Low in front the blurred corner of a small table with a dark green box.",
    "frames_from": "renders/m5/look/layout/S5.6",
    "windows": [
     2698,
@@ -1812,6 +1912,54 @@
    "hold_points": "renders/m5/look/pts/S5.6.json",
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, hood, headscarf, veil, nun, shawl, cape, helmet hair",
    "wear": "none",
+   "fix": {
+    "2790": [
+     {
+      "poly": [
+       [
+        190,
+        590
+       ],
+       [
+        256,
+        590
+       ],
+       [
+        256,
+        692
+       ],
+       [
+        190,
+        692
+       ]
+      ],
+      "hue": 0.9
+     }
+    ],
+    "2796": [
+     {
+      "poly": [
+       [
+        190,
+        590
+       ],
+       [
+        256,
+        590
+       ],
+       [
+        256,
+        692
+       ],
+       [
+        190,
+        692
+       ]
+      ],
+      "hue": 0.9
+     }
+    ]
+   },
    "seeds": {
     "2698": 138,
     "2748": 138,
@@ -1830,7 +1978,8 @@
     0,
     800,
     1080
-   ]
+   ],
+   "installed_from": "renders/m5/look59/anim/S5.6/frames"
   },
   "S5.7": {
    "frames": [
@@ -2022,6 +2171,19 @@
       700,
       397
      ]
+    ]
+   },
+   "mosh": {
+    "hers": "renders/m5/look57/skin/S5.8a/hers/S5.8a",
+    "his": "renders/m5/look57/skin/S5.8a/his/S5.8a",
+    "tool": "pdrop",
+    "args": [
+     "--drop",
+     "2923,2924,2925,2932,2933,2941,2942,2943,2952,2953,2961,2962",
+     "--clean",
+     "2975",
+     "--q",
+     "8"
     ]
    }
   },
@@ -2219,7 +2381,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her an old grey-green wool overcoat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
+   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, lays her right hand from above over the brass lever handle of a dark brown panelled door, her fingers closed loosely round the lever, in front of the door, and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her an old grey-green wool overcoat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
    "frames_from": "renders/m5/look/layout/S5.5g",
    "windows": [
     2618,
@@ -2259,7 +2421,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. On the left {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, parted in the middle and tucked behind her ear, so that her ear, temple and single strands show, her hand on the brass door handle, a dark phone in her other hand; an ordinary, tired face; she listens, then lets go of the handle and turns round toward us. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her a dark wooden coat stand with brass hooks and a black coat. Out of focus behind them a Black man with very short hair in a mint-green T-shirt and khaki trousers and a woman with grey hair in a pink striped blouse walk past; people sit at round tables on red chairs, a dark red drape, wall lamps, two of them cold white. Low in front the blurred corner of a small table with a dark green box.",
+   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. On the left {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, parted in the middle and tucked behind her ear, so that her ear, temple and single strands show, her right hand resting on the brass lever handle of the door, fingers closed loosely round it, a dark phone in her other hand; an ordinary, tired face; she listens, then lets go of the handle and turns round toward us. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her a dark wooden coat stand with brass hooks and a black coat. Out of focus behind them a Black man with very short hair in a mint-green T-shirt and khaki trousers and a woman with grey hair in a pink striped blouse walk past; people sit at round tables on red chairs, a dark red drape, wall lamps, two of them cold white. Low in front the blurred corner of a small table with a dark green box.",
    "frames_from": "renders/m5/look/layout/S5.6g",
    "windows": [
     2698,

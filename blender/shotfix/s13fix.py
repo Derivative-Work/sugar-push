@@ -33,6 +33,11 @@ def apply(DSC, v, scene="s13"):
         if name == "hook" and "out" in v:                                 # her hand comes off the hook toward her and out before it goes down: no stop between
             P, y, n, pole = t0(name, d, side, t); b = d.plan.grid.beat_at(t); h = max(k[0] for k in S["hands"][0]["keys"] if k[1] == "hook")
             return P + off * DSC.DS.smooth(min(max((b - h) / v["out"], 0.0), 1.0)), y, n, pole
+        if name == "handle" and "handle" in v:                            # (human interventions 144) her hand over the lever, not in the door: the palm in front of and over it, the fingers going down behind
+            P, y, n, pole = t0(name, d, side, t); h = v["handle"]; u = Vector(h["dir"]).normalized(); tl = h.get("tilt", .25)
+            b = d.plan.grid.beat_at(t); K_ = [k[0] for k in S["hands"][0]["keys"] if k[1] == "handle"]; sm = lambda x: DSC.DS.smooth(min(max(x, 0.0), 1.0))
+            up = max(1 - sm((b - K_[0] + h.get("ease", .5)) / h.get("ease", .5)), sm((b - K_[-1]) / h.get("ease", .5))) if K_ else 0      # (down onto the lever from above, and up off it again: not through it)
+            return Vector(h["at"]) + (Z_ * h.get("lift", .06) - u * h.get("back", .02)) * up, (u - Z_ * tl).normalized(), (-Z_ - u * tl).normalized(), pole
         if name != "off": return t0(name, d, side, t)
         P, y, n, pole = t0("hook", d, side, t); return Vector((D["rack"]["xy"][0], D["rack"]["xy"][1], D["rack"]["hook_z"])) + off, y, n, pole
     DSC._target = target
@@ -50,11 +55,17 @@ def release(DSC, fps):
 
 
 def fingers(DB, d, fs, v, scene, DSC, fps):
+    _fingers(DB, d, fs, v, scene, DSC, fps)
+    if scene == "door" and "handle" in v:                                     # and round the lever while she holds it
+        _fingers(DB, d, fs, {"curl": v["handle"]["curl"], "curl_thumb": v["handle"].get("curl_thumb", [20, 25])}, scene, DSC, fps, ("handle",))
+
+
+def _fingers(DB, d, fs, v, scene, DSC, fps, on=("hook", "coat")):
     """her right fingers hooked over the collar while the coat is in her hand: flexion added on top of the solved fingers"""
     import bpy, dance_steps as DS
     from mathutils import Matrix
     if "curl" not in v: return
-    g = DS.Grid(swing=DS.default_cfg()["swing"]); S = DSC.SC["door_scene"] if scene == "door" else DSC.SC["door_scene"]["s13"]; hb = [k[0] for k in S["hands"][0]["keys"] if k[1] in ("hook", "coat")]
+    g = DS.Grid(swing=DS.default_cfg()["swing"]); S = DSC.SC["door_scene"] if scene == "door" else DSC.SC["door_scene"]["s13"]; hb = [k[0] for k in S["hands"][0]["keys"] if k[1] in on]
     a, b = hb[0], hb[-1]; sm = lambda x: DS.smooth(min(max(x, 0.), 1.)); C = v["curl"]; T = v.get("curl_thumb", [20, 25]); sc = bpy.context.scene; J = []
     for f_ in ("Index", "Middle", "Ring", "Pinky"): J += [(f_, k, C[k - 1]) for k in (1, 2, 3)]
     J += [("Thumb", k, T[k - 2]) for k in (2, 3)]; Q = {}

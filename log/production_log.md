@@ -49729,3 +49729,36 @@ S5.1's and S5.2's movement was measured before their last steadying. S5.2 to S5.
 - `scripts/m5/look_edit.py` and `config/timing.json` (`review_audio`) use the filtered master from here on; `master` there stays the draft, which the timing map was measured on.
 
 **Power:** `m5_master_postfilter`: "Power, whole run: 36 s; GPU 2.055 Wh, mean 200.4 W, peak 551.31 W, peak 4252.0 MiB; UPS 3.443 Wh, mean 390.7 W, peak 720.0 W, 0 failed"
+
+## 246. 2026-12-29 — M5: her hand on the door's lever, and the hands' merge as a video with lost P frames (decisions 262; human interventions 144 and 145; Blender 5.2, Wan 2.2, LTX-2.5, ffmpeg's MPEG-4)
+
+13:50 to 14:55. 0:11 to 1:40 sent again.
+
+**The door (S5.5, S5.6)**
+- **Cause:** the lever stood 1 cm off the door, so no hand fits behind it, and the hand's mark was the lever's own position: her fingers were inside the door leaf.
+- **Fix:** the lever stands 5 cm off on a neck (`blender/ballroom.py`); her palm comes from above and in front, fingers curled round it, and leaves upward (`blender/shotfix/s13fix.py`, `config/m5_shotfix.json` coat.door.handle). Measured every 4th frame 2640-2788 (`scratch/m5_review/r59/hold59.py`): the hand stays 37 mm or more in front of the door; up to 18 skin points press at most 4.2 mm into the lever while she holds it.
+- Both cuts rendered, stilled and generated again; their light is taken from a new plain render (`renders/m5/look59/anim`, "installed_from" in `config/m5_look.json`), so **the installed animatic still has the old hand**.
+- **S5.2, found on the way:** the doorwoman grew a second arm from 2518 on (a freer still); taken from the stricter still, generated again. A blue strip at the door's edge (2533-2537) only partly gone.
+- Movement kept: S5.5 0.80, S5.6 0.92. S5.2 0.44 (0.43 before): the pan over a plain dark wall; the people match the render by eye.
+
+**The hands (S5.8a)**
+- First answer to "blockier compression": `mosh.py --tiles`, coarse squares on the hands, then also round them. The human: "still reads a censor to me".
+- **Now a real loss:** `scripts/m5/pdrop.py` encodes the finished cut with a real codec (MPEG-4, one full picture, then P frames only) at 640 x 360, takes 12 P frames out of the stream (2923-2925, 2932-2933, 2941-2943, 2952-2953, 2961-2962) and decodes the rest. The decoder goes on moving a picture it no longer has; at 2975 the next full picture arrives and the hands are two again. Only wrong blocks are shown (47 % of the picture on average, 71 % at most); the rest keeps its sharpness.
+- On the hands a block that would put a dark or red place on skin is shown as it was sent, and the gap between the fingers is closed first: smeared, it looked like a hole in a hand.
+- The cut without the glitch: `renders/m5/look/clean/S5.8a`.
+
+**Slips:** a settings edit failed on its own check while the queue was already started (corrected before the queue read it); the first tiles came out nearly black (a wrong DCT matrix, which `mosh.py`'s first version also has: version B's residual was cut pixel by pixel).
+
+**Faults left:** the blue strip in S5.2; background dancers still change clothes between shots.
+
+**Sent:** `verse1_to_verse2_b.mp4`, `door_and_hands.mp4` (1:22.6 to 1:40, better quality), both in `renders/m5/look/reel/`.
+
+**Power:**
+- `m5_look59_anim`: "Power, whole run: 216 s; GPU 5.018 Wh, mean 83.3 W, peak 154.71 W, peak 8901.0 MiB; UPS 18.61 Wh, mean 311.2 W, peak 459.0 W, 0 failed"
+- `m5_look_render_v4door`: "Power, whole run: 759 s; GPU 50.546 Wh, mean 239.7 W, peak 382.75 W, peak 12786.0 MiB; UPS 104.22 Wh, mean 474.0 W, peak 684.0 W, 0 failed"
+- `m5_look59_letter`: "Power, whole run: 171 s; GPU 4.054 Wh, mean 85.0 W, peak 183.5 W, peak 6246.0 MiB; UPS 14.44 Wh, mean 313.0 W, peak 414.0 W, 0 failed"
+- `m5_look_stills_S5-5_v6a`: "Power, whole run: 227 s; GPU 26.83 Wh, mean 423.5 W, peak 578.2 W, peak 29486.0 MiB; UPS 37.831 Wh, mean 677.6 W, peak 792.0 W, 14 failed"
+- `m5_look_stills_S5-6_v6b`: "Power, whole run: 332 s; GPU 40.446 Wh, mean 437.2 W, peak 578.51 W, peak 29646.0 MiB; UPS 57.909 Wh, mean 738.6 W, peak 792.0 W, 11 failed"
+- `m5_look_take_S5-2_v6a`: "Power, whole run: 91 s; GPU 7.445 Wh, mean 291.6 W, peak 577.27 W, peak 31848.0 MiB; UPS 11.697 Wh, mean 395.6 W, peak 801.0 W, 2 failed"
+- `m5_look_take_S5-5_S5-6_v6b`: "Power, whole run: 242 s; GPU 23.86 Wh, mean 353.4 W, peak 580.35 W, peak 31840.0 MiB; UPS 37.055 Wh, mean 571.2 W, peak 891.0 W, 3 failed"
+- The probes, `mosh.py`, `pdrop.py`, `finish` and the edits weren't power-logged.
