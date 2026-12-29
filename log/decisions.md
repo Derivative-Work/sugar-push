@@ -5315,3 +5315,10 @@ Human interventions 139; production log 240.
 - **People aren't steadied** beyond what already agrees from frame to frame: their detail is what makes them real.
 - **Little grain:** the hall is dark, and grain in the dark reads as flicker.
 - **A guard against red on skin** in every cut, because the generator paints it in fast movement and nothing on anybody may read as a wound.
+
+## 259. What the look takes from our render, and how a cut is checked before it goes out (2026-12-28)
+
+Production log 242.
+- **Guides are rendered without the haze box.** The haze in the picture comes from the light pass, which takes it from the installed video.
+- **From our own render as it is:** writing (the EXIT sign), and any place where the generator makes something on a person that may read as a wound.
+- **Every cut with people is looked at at full size before it is sent,** two frames at least; sheets of small pictures and the colour search aren't enough.

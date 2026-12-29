@@ -1,0 +1,56 @@
+{
+  "name": "m5_look56_wedge2",
+  "run": {
+    "window": [
+      "2026-12-28T20:09:00-05:00",
+      "2026-12-28T20:11:21-05:00"
+    ],
+    "seconds": 141.0,
+    "gpu": {
+      "energy_wh": 1.526,
+      "samples": 142,
+      "peak_power_w": 317.12,
+      "mean_power_w": 38.9,
+      "peak_mem_mib": 8195.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 6.811,
+      "samples": 77,
+      "failed_samples": 1,
+      "peak_power_w": 396.0,
+      "mean_power_w": 180.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T20:09:03-05:00",
+        "2026-12-28T20:11:18-05:00"
+      ],
+      "seconds": 135.0,
+      "gpu": {
+        "energy_wh": 1.479,
+        "samples": 135,
+        "peak_power_w": 317.12,
+        "mean_power_w": 39.6,
+        "peak_mem_mib": 8195.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 6.545,
+        "samples": 74,
+        "failed_samples": 1,
+        "peak_power_w": 396.0,
+        "mean_power_w": 182.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r56/w56b.sh"
+    }
+  ]
+}

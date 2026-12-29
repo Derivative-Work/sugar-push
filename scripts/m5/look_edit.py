@@ -7,6 +7,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animatic as X  # noqa: E402
@@ -24,6 +25,24 @@ def picture(s, f):
             im = cv2.imread(str(p))[:, :, :3]
             return (im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)), d.is_relative_to(FIN)
     return np.zeros((H, W, 3), np.uint8), False
+
+
+def tape(im, s, f, S):
+    """the paused tape's noise (animatic.py's own, at its size), on the frozen frames of the pause and the first ones after it"""
+    T = X.A["tape"]
+    if s not in (T["pause"]["shot"], T["slowed"]["shot"]):
+        return im
+    V, f0 = T["vhs"], X.shot_range(s)[0]
+    i = f - f0
+    fz = {r[0]: r[2] for r in X.json.loads((INS / s / "shot.json").read_text()).get("time_map", [])}
+    k = 1.0 if s == T["pause"]["shot"] and fz.get(f) else 1.0 - i / V["settle_frames"] if s == T["slowed"]["shot"] and i < V["settle_frames"] else 0
+    if not k:
+        return im
+    seed = X.json.loads((ROOT / "config/seeds.json").read_text())["m5_animatic"] + S["shots"].index(s)
+    r = np.random.default_rng(seed)
+    base = [(r.random() * 540, r.uniform(1.5, 4.0), int(r.integers(V["band_h"][0], V["band_h"][1]))) for _ in range(V["bands"])]
+    p = X.vhs(Image.fromarray(cv2.cvtColor(cv2.resize(im, (960, 540), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)), k, np.random.default_rng([seed, f]), V, i, base)
+    return cv2.resize(cv2.cvtColor(np.asarray(p), cv2.COLOR_RGB2BGR), (W, H), interpolation=cv2.INTER_CUBIC)
 
 
 def main(a, b, out, mbit):
@@ -45,6 +64,7 @@ def main(a, b, out, mbit):
         for f in range(x, y + 1):
             s = over.get(f) or next(s for s, p, q in order if p <= f <= q)
             im, new = picture(s, f)
+            im = tape(im, s, f, S)
             n.setdefault(s, [0, 0])[0 if new else 1] += 1
             o = np.frombuffer(ov.stdout.read(W * H * 4), np.uint8).reshape(H, W, 4).astype(np.float32)
             al = o[:, :, 3:] / 255

@@ -1779,3 +1779,4 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Yes go ahead"
 - **Read as:** those two sets and nothing else: `renders/m5/looktest3/out/`, and in `renders/m5/look/old/` the verse 1 tries that were there when the question was first asked. The test clips, the reels and the chorus's own tries stay.
 - **Done by the agent:** deleted, with a list of every file kept (`log/deleted/2026-12-28_looktest_frames_and_verse1_tries.txt.gz`); production log 241.
+- **Also done** (to 139, "keep going"): the rotation and chorus 1 made and sent with verse 1 in one piece (`renders/m5/look/reel/verse1_to_chorus1.mp4`); decisions 259, production log 242.

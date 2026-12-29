@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S4-7_S4-7b_S4-6a_S4-4_S2-4_c1f",
+  "run": {
+    "window": [
+      "2026-12-28T20:36:23-05:00",
+      "2026-12-28T20:48:57-05:00"
+    ],
+    "seconds": 754.2,
+    "gpu": {
+      "energy_wh": 91.381,
+      "samples": 755,
+      "peak_power_w": 580.08,
+      "mean_power_w": 435.6,
+      "peak_mem_mib": 32055.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 124.558,
+      "samples": 713,
+      "failed_samples": 21,
+      "peak_power_w": 756.0,
+      "mean_power_w": 702.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T20:36:26-05:00",
+        "2026-12-28T20:48:54-05:00"
+      ],
+      "seconds": 748.0,
+      "gpu": {
+        "energy_wh": 91.318,
+        "samples": 748,
+        "peak_power_w": 580.08,
+        "mean_power_w": 439.4,
+        "peak_mem_mib": 32055.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 124.44,
+        "samples": 712,
+        "failed_samples": 21,
+        "peak_power_w": 756.0,
+        "mean_power_w": 703.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S4.7 --span 2016-2032 --arms st --seed 139\" \"join S4.7 --span 2016-2032 --arms st --seed 139 --more\" \"run S4.7 --span 2051-2067 --arms st --seed 139\" \"join S4.7 --span 2051-2067 --arms st --seed 139 --more\" \"run S4.7b --span 2197-2213 --arms st --seed 139\" \"join S4.7b --span 2197-2213 --arms st --seed 139 --more\" \"run S4.7b --span 2257-2273 --arms st --seed 139\" \"join S4.7b --span 2257-2273 --arms st --seed 139 --more\" \"run S4.6a --span 1916-1932 --arms st --seed 139\" \"join S4.6a --span 1916-1932 --arms st --seed 139 --more\" \"run S4.4 --span 1676-1692 --arms st --seed 139\" \"join S4.4 --span 1676-1692 --arms st --seed 139 --more\" \"run S2.4 --span 700-716 --arms st --seed 139\" \"join S2.4 --span 700-716 --arms st --seed 139 --more\""
+    }
+  ]
+}

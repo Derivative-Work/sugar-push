@@ -37,6 +37,11 @@ def pad(src, dst, cut, ltx):
 
 def prep(s):
     S = C["shots"][s]
+    if S.get("source") == "installed":                                                      # (a prop, a window: nobody in it, the installed picture is the guide)
+        t = O / f"render/{s}/codex/{s}"
+        t.mkdir(parents=True, exist_ok=False)
+        for f in range(S["cut"][0], S["cut"][1] + 1):
+            cv2.imwrite(str(t / f"{f:04d}.png"), cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (1280, 720), interpolation=cv2.INTER_CUBIC))
     pad(O / f"render/{s}/codex/{s}", O / f"raw/{s}", S["cut"], S["frames"])
     pad(AN / s / "frames", O / f"light/{s}", S["cut"], S["frames"])
     py("scripts/m5/steady.py", O / f"raw/{s}", O / f"light/{s}", O / f"layout/{s}")
@@ -59,13 +64,28 @@ def sset(s, seed=SEED):
             os.symlink(p, r / p.name)
             continue
         a, b = (cv2.imread(str(q))[:, :, :3].astype(np.float32) for q in (p, O / f"layout/{s}/{p.name}"))
-        k = np.zeros(a.shape[:2], np.float32)
-        for o in S["fix"][str(f)]:
-            cv2.fillPoly(k, [np.array(o, np.int32)], 1.0)
-        k = cv2.GaussianBlur(k, (0, 0), 2)[:, :, None]
-        cv2.imwrite(str(r / p.name), np.clip(a * (1 - k) + b * k + .5, 0, 255).astype(np.uint8))
+        for o in S["fix"][str(f)]:                                                          # an outline from our own render, or {"poly": outline, "shift": [dx, dy]}: from the still itself, so far beside it
+            k = np.zeros(a.shape[:2], np.float32)
+            cv2.fillPoly(k, [np.array(o["poly"] if isinstance(o, dict) else o, np.int32)], 1.0)
+            k = cv2.GaussianBlur(k, (0, 0), 4 if isinstance(o, dict) else 2)[:, :, None]
+            s_ = np.roll(a, (-o["shift"][1], -o["shift"][0]), (0, 1)) if isinstance(o, dict) else b
+            a = a * (1 - k) + s_ * k
+        cv2.imwrite(str(r / p.name), np.clip(a + .5, 0, 255).astype(np.uint8))
     py("scripts/m5/roomcolour.py", f"look_{s}", r, O / f"layout/{s}", m)
     py("scripts/m5/mood.py", m, O / f"light/{s}", O / f"out/{s}_set", "--look", "src", *C["shots"][s].get("mood", []))
+
+
+def sign(s, f):
+    """where the EXIT sign is in the picture (1920 x 1080): its housing's corners through the shot's camera"""
+    x, y, z = json.loads((ROOT / "config/ballroom.json").read_text())["props"]["exit_sign"]["pos"]
+    c = np.load(ROOT / json.loads((ROOT / "config/m5_cameras.json").read_text())["shots"][s]["path"], allow_pickle=True)
+    M = np.linalg.inv(np.asarray(c["matrix_world"][list(c["frames"]).index(f)], float))
+    k = float(c["lens"]) / (float(c["sensor_width"]) / 2)
+    P = []
+    for a, b in ((-.23, -.13), (.23, -.13), (.23, .13), (-.23, .13)):
+        q = M @ [x + a, y + .05, z + b, 1]
+        P.append([(q[0] / -q[2] * k + 1) * 960, (1 - q[1] / -q[2] * k * 16 / 9) * 540])
+    return np.array(P)
 
 
 def finish(s, seed=SEED):
@@ -81,6 +101,51 @@ def finish(s, seed=SEED):
     py("scripts/m5/mood.py", c, O / f"light/{s}", O / f"final/{s}", "--look", "D", *C["shots"][s].get("mood", []))
 
 
+    if C["shots"][s].get("keep_sign"):                                                      # its letters as rendered: a generator doesn't spell
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            k = np.zeros(im.shape[:2], np.float32)
+            cv2.fillConvexPoly(k, np.round(sign(s, f)).astype(np.int32), 1.0)
+            k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
+            n = cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4)
+            cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if C["shots"][s].get("hold"):                                                           # the tape's pause: one picture from here to the cut's end
+        for f in range(b + 1, C["shots"][s]["end"] + 1):
+            os.symlink(O / f"final/{s}/{C['shots'][s]['hold']:04d}.png", O / f"final/{s}/{f:04d}.png")
+    for q in C["shots"][s].get("patch", []):                                                # a place the generator got wrong in a way that may read as a wound: our own render there, in the same light, followed along {frame: [x, y]} (oval, rx by ry)
+        import mood
+        L = {**mood.C["looks"]["base"], **mood.C["looks"]["D"]}
+        K = {int(f): v for f, v in q["at"].items()}
+        for f in range(min(K), max(K) + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            H, W = im.shape[:2]
+            n = mood.mood(cv2.resize(cv2.imread(str(O / f"layout/{s}/{f:04d}.png"))[:, :, :3], (W, H), interpolation=cv2.INTER_CUBIC), cv2.imread(str(O / f"light/{s}/{f:04d}.png")), L, f).astype(np.float32)
+            x, y = (np.interp(f, sorted(K), [K[g][i] for g in sorted(K)]) for i in (0, 1))
+            yy, xx = np.mgrid[:H, :W]
+            k = np.clip((1.25 - np.hypot((xx - x) / q["rx"], (yy - y) / q["ry"])) / .45, 0, 1)[..., None]
+            k = k * k * (3 - 2 * k)
+            if q.get("soft"):                                                               # softer: only shape and colour, no hard detail of the kit's
+                n = cv2.GaussianBlur(n, (0, 0), q["soft"])
+            cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    for q in C["shots"][s].get("speck", []):                                                # a pale spot of the kit's body showing through dark cloth, followed along {frame: [x, y]}: painted over from the cloth round it
+        K = {int(f): v for f, v in q["at"].items()}
+        for f in range(min(K), max(K) + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p))
+            x, y = (int(round(np.interp(f, sorted(K), [K[g][i] for g in sorted(K)]))) for i in (0, 1))
+            r = q["r"]
+            z = im[y - r:y + r, x - r:x + r]
+            g = cv2.cvtColor(z, cv2.COLOR_BGR2GRAY).astype(np.float32)
+            w = np.hypot(*np.mgrid[-r:r, -r:r]) < r - 4
+            m = ((g > np.median(g[w]) + q["over"]) & w).astype(np.uint8)
+            if 60 < m.sum() < q["most"]:
+                m = cv2.dilate(m, np.ones((11, 11), np.uint8))
+                n = cv2.inpaint(z, m, 5, cv2.INPAINT_TELEA).astype(np.float32)
+                k = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2)[..., None]
+                im[y - r:y + r, x - r:x + r] = np.clip(z * (1 - k) + n * k + .5, 0, 255).astype(np.uint8)
+                cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     for q in C["shots"][s].get("calm", []):                                                # a red smear on a face in fast movement: no redder there than the rest of the skin (nothing on anybody may read as a wound)
         x0, y0, x1, y1 = q["box"]
         for f in range(q["frames"][0], q["frames"][1] + 1):

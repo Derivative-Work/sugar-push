@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_render_c1",
+  "run": {
+    "window": [
+      "2026-12-28T17:19:12-05:00",
+      "2026-12-28T18:30:29-05:00"
+    ],
+    "seconds": 4276.8,
+    "gpu": {
+      "energy_wh": 324.377,
+      "samples": 4276,
+      "peak_power_w": 430.47,
+      "mean_power_w": 273.0,
+      "peak_mem_mib": 16582.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 616.293,
+      "samples": 3695,
+      "failed_samples": 11,
+      "peak_power_w": 756.0,
+      "mean_power_w": 523.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-28T17:19:15-05:00",
+        "2026-12-28T18:30:26-05:00"
+      ],
+      "seconds": 4271.0,
+      "gpu": {
+        "energy_wh": 324.282,
+        "samples": 4269,
+        "peak_power_w": 430.47,
+        "mean_power_w": 273.4,
+        "peak_mem_mib": 16582.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 615.875,
+        "samples": 3692,
+        "failed_samples": 11,
+        "peak_power_w": 756.0,
+        "mean_power_w": 523.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh renders/m5/look/render/c1.sh"
+    }
+  ]
+}
