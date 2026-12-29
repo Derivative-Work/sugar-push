@@ -1,0 +1,56 @@
+{
+  "name": "m5_look57_door",
+  "run": {
+    "window": [
+      "2026-12-29T04:01:17-05:00",
+      "2026-12-29T04:08:39-05:00"
+    ],
+    "seconds": 442.2,
+    "gpu": {
+      "energy_wh": 3.654,
+      "samples": 443,
+      "peak_power_w": 273.26,
+      "mean_power_w": 29.7,
+      "peak_mem_mib": 6756.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 20.996,
+      "samples": 429,
+      "failed_samples": 5,
+      "peak_power_w": 603.0,
+      "mean_power_w": 172.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T04:01:20-05:00",
+        "2026-12-29T04:08:37-05:00"
+      ],
+      "seconds": 437.0,
+      "gpu": {
+        "energy_wh": 3.619,
+        "samples": 437,
+        "peak_power_w": 273.26,
+        "mean_power_w": 29.8,
+        "peak_mem_mib": 6756.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 20.877,
+        "samples": 426,
+        "failed_samples": 4,
+        "peak_power_w": 603.0,
+        "mean_power_w": 172.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r56/door57.sh"
+    }
+  ]
+}

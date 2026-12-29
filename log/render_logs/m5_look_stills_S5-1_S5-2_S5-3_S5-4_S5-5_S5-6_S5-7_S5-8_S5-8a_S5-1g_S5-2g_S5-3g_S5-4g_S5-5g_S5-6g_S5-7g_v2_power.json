@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S5-1_S5-2_S5-3_S5-4_S5-5_S5-6_S5-7_S5-8_S5-8a_S5-1g_S5-2g_S5-3g_S5-4g_S5-5g_S5-6g_S5-7g_v2",
+  "run": {
+    "window": [
+      "2026-12-29T05:02:18-05:00",
+      "2026-12-29T06:04:00-05:00"
+    ],
+    "seconds": 3702.5,
+    "gpu": {
+      "energy_wh": 456.7,
+      "samples": 3702,
+      "peak_power_w": 582.6,
+      "mean_power_w": 444.0,
+      "peak_mem_mib": 32061.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 627.033,
+      "samples": 3592,
+      "failed_samples": 91,
+      "peak_power_w": 792.0,
+      "mean_power_w": 701.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T05:02:21-05:00",
+        "2026-12-29T06:03:57-05:00"
+      ],
+      "seconds": 3696.0,
+      "gpu": {
+        "energy_wh": 456.63,
+        "samples": 3695,
+        "peak_power_w": 582.6,
+        "mean_power_w": 444.8,
+        "peak_mem_mib": 32061.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 626.569,
+        "samples": 3589,
+        "failed_samples": 91,
+        "peak_power_w": 792.0,
+        "mean_power_w": 702.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S5.1 --span 2397-2413 --arms st --seed 139\" \"join S5.1 --span 2397-2413 --arms st --seed 139 --more\" \"run S5.1 --span 2461-2477 --arms st --seed 139\" \"join S5.1 --span 2461-2477 --arms st --seed 139 --more\" \"run S5.2 --span 2478-2494 --arms st --seed 139\" \"join S5.2 --span 2478-2494 --arms st --seed 139 --more\" \"run S5.2 --span 2526-2542 --arms st --seed 139\" \"join S5.2 --span 2526-2542 --arms st --seed 139 --more\" \"run S5.3 --span 2538-2554 --arms st --seed 139\" \"join S5.3 --span 2538-2554 --arms st --seed 139 --more\" \"run S5.3 --span 2562-2578 --arms st --seed 139\" \"join S5.3 --span 2562-2578 --arms st --seed 139 --more\" \"run S5.4 --span 2578-2594 --arms st --seed 139\" \"join S5.4 --span 2578-2594 --arms st --seed 139 --more\" \"run S5.4 --span 2602-2618 --arms st --seed 139\" \"join S5.4 --span 2602-2618 --arms st --seed 139 --more\" \"run S5.5 --span 2618-2634 --arms st --seed 139\" \"join S5.5 --span 2618-2634 --arms st --seed 139 --more\" \"run S5.5 --span 2650-2666 --arms st --seed 139\" \"join S5.5 --span 2650-2666 --arms st --seed 139 --more\" \"run S5.6 --span 2698-2714 --arms st --seed 139\" \"join S5.6 --span 2698-2714 --arms st --seed 139 --more\" \"run S5.6 --span 2740-2756 --arms st --seed 139\" \"join S5.6 --span 2740-2756 --arms st --seed 139 --more\" \"run S5.6 --span 2786-2802 --arms st --seed 139\" \"join S5.6 --span 2786-2802 --arms st --seed 139 --more\" \"run S5.7 --span 2798-2814 --arms st --seed 139\" \"join S5.7 --span 2798-2814 --arms st --seed 139 --more\" \"run S5.7 --span 2846-2862 --arms st --seed 139\" \"join S5.7 --span 2846-2862 --arms st --seed 139 --more\" \"run S5.8 --span 2859-2875 --arms st --seed 139\" \"join S5.8 --span 2859-2875 --arms st --seed 139 --more\" \"run S5.8 --span 2907-2923 --arms st --seed 139\" \"join S5.8 --span 2907-2923 --arms st --seed 139 --more\" \"run S5.8a --span 2919-2935 --arms st --seed 139\" \"join S5.8a --span 2919-2935 --arms st --seed 139 --more\" \"run S5.8a --span 2937-2953 --arms st --seed 139\" \"join S5.8a --span 2937-2953 --arms st --seed 139 --more\" \"run S5.8a --span 2970-2986 --arms st --seed 139\" \"join S5.8a --span 2970-2986 --arms st --seed 139 --more\" \"run S5.1g --span 2397-2413 --arms st --seed 139\" \"join S5.1g --span 2397-2413 --arms st --seed 139 --more\" \"run S5.1g --span 2461-2477 --arms st --seed 139\" \"join S5.1g --span 2461-2477 --arms st --seed 139 --more\" \"run S5.2g --span 2478-2494 --arms st --seed 139\" \"join S5.2g --span 2478-2494 --arms st --seed 139 --more\" \"run S5.2g --span 2526-2542 --arms st --seed 139\" \"join S5.2g --span 2526-2542 --arms st --seed 139 --more\" \"run S5.3g --span 2538-2554 --arms st --seed 139\" \"join S5.3g --span 2538-2554 --arms st --seed 139 --more\" \"run S5.3g --span 2562-2578 --arms st --seed 139\" \"join S5.3g --span 2562-2578 --arms st --seed 139 --more\" \"run S5.4g --span 2578-2594 --arms st --seed 139\" \"join S5.4g --span 2578-2594 --arms st --seed 139 --more\" \"run S5.4g --span 2602-2618 --arms st --seed 139\" \"join S5.4g --span 2602-2618 --arms st --seed 139 --more\" \"run S5.5g --span 2618-2634 --arms st --seed 139\" \"join S5.5g --span 2618-2634 --arms st --seed 139 --more\" \"run S5.5g --span 2650-2666 --arms st --seed 139\" \"join S5.5g --span 2650-2666 --arms st --seed 139 --more\" \"run S5.6g --span 2698-2714 --arms st --seed 139\" \"join S5.6g --span 2698-2714 --arms st --seed 139 --more\" \"run S5.6g --span 2740-2756 --arms st --seed 139\" \"join S5.6g --span 2740-2756 --arms st --seed 139 --more\" \"run S5.6g --span 2786-2802 --arms st --seed 139\" \"join S5.6g --span 2786-2802 --arms st --seed 139 --more\" \"run S5.7g --span 2798-2814 --arms st --seed 139\" \"join S5.7g --span 2798-2814 --arms st --seed 139 --more\" \"run S5.7g --span 2846-2862 --arms st --seed 139\" \"join S5.7g --span 2846-2862 --arms st --seed 139 --more\""
+    }
+  ]
+}

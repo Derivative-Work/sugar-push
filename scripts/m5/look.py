@@ -35,6 +35,62 @@ def pad(src, dst, cut, ltx):
         os.symlink(src / f"{g:04d}.png", dst / f"{f:04d}.png")
 
 
+def mask(n, v, f, o):
+    """a white-on-black pass of the render ("mask": the see-through dancer; "signs": all writing), at the size o"""
+    m = cv2.imread(str(O / f"render/{n}/{v}/{n}/{f:04d}.png"))[:, :, :3].min(2).astype(np.float32) / 255
+    return np.clip((cv2.resize(m, o, interpolation=cv2.INTER_CUBIC) - .45) / .5, 0, 1)
+
+
+def light_one(q):
+    """the installed picture as the light to work under, without the milky see-through dancer it shows: where he is, the pass without him, brought to the light of the picture round him (his glow lay on the wall as a pale man
+    otherwise). For the solid man's own take the other way round: his own light alone"""
+    s, n, f, him, d = q
+    cv2.setNumThreads(1)
+    l_ = lambda x: (x.astype(np.float32) / 255) ** 2.2
+    I = l_(cv2.imread(str(AN / n / "frames" / f"{f:04d}.png"))[:, :, :3])
+    o = (I.shape[1], I.shape[0])
+    P = l_(cv2.resize(cv2.imread(str(O / f"render/{n}/codex/{n}/{f:04d}.png"))[:, :, :3], o, interpolation=cv2.INTER_CUBIC))
+    k = o[0] / 1920
+    r = int(9 * k) | 1
+    m = cv2.GaussianBlur(cv2.dilate(mask(n, "mask", f, o), np.ones((r, r), np.uint8)), (0, 0), 3 * k)[..., None]
+    b = lambda x: cv2.GaussianBlur(x, (0, 0), 90 * k)
+    B = P * (b(I * (1 - m)) + 2e-4) / (b(P * (1 - m)) + 2e-4)
+    if him:                                                                                 # even over him, in the colour of the room's light, and never darker than the room round him
+        G = np.clip((I - .5 * B) / .5, 0, 1)
+        e = lambda x, s: cv2.GaussianBlur(x, (0, 0), s * k)
+        y = np.array([.0722, .7152, .2126], np.float32)
+        L = e((G @ y) * m[..., 0], 60) / (e(m[..., 0], 60) + 1e-3)
+        w = (I * (1 - m)).sum((0, 1)) / max(float(((I @ y) * (1 - m[..., 0])).sum()), 1e-6)
+        B = np.maximum(L, 1.4 * e(I @ y, 120))[..., None] * w
+    R = I * (1 - m) + B * m
+    cv2.imwrite(str(d / f"{f:04d}.png"), np.clip(255 * np.clip(R, 0, 1) ** (1 / 2.2) + .5, 0, 255).astype(np.uint8))
+
+
+def light(s):
+    S = C["shots"][s]
+    n = S.get("of", s)
+    src = AN / n / "frames"
+    if "of" in S or "over" in S:
+        src = O / f"plate/{s}"
+        src.mkdir(parents=True, exist_ok=False)
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(12) as ex:
+            list(ex.map(light_one, [(s, n, f, "of" in S, src) for f in range(S["cut"][0], S["cut"][1] + 1)]))
+    if S.get("lift"):                                                                       # (S5.8a: the installed picture of this one shot is nearly black, some fifteen times darker than the shot before it with the same hands; decisions 260)
+        src = O / f"plate/{s}"
+        src.mkdir(parents=True, exist_ok=False)
+        for f in range(S["cut"][0], S["cut"][1] + 1):
+            x = (cv2.imread(str(AN / n / "frames" / f"{f:04d}.png"))[:, :, :3].astype(np.float32) / 255) ** 2.2 * S["lift"]
+            cv2.imwrite(str(src / f"{f:04d}.png"), np.clip(255 * (x / (1 + np.maximum(x - .5, 0))) ** (1 / 2.2) + .5, 0, 255).astype(np.uint8))
+    pad(src, O / f"light/{s}", S["cut"], S["frames"])
+
+
+def relight(s):
+    """the light again, and what was put under it (after a change here); the steadied layout stays"""
+    light(s)
+    py("scripts/m5/mood.py", O / f"layout/{s}", O / f"light/{s}", O / f"dark/{s}", "--look", "src", *C["shots"][s].get("mood", []))
+
+
 def prep(s):
     S = C["shots"][s]
     if S.get("source") == "installed":                                                      # (a prop, a window: nobody in it, the installed picture is the guide)
@@ -42,9 +98,10 @@ def prep(s):
         t.mkdir(parents=True, exist_ok=False)
         for f in range(S["cut"][0], S["cut"][1] + 1):
             cv2.imwrite(str(t / f"{f:04d}.png"), cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (1280, 720), interpolation=cv2.INTER_CUBIC))
-    pad(O / f"render/{s}/codex/{s}", O / f"raw/{s}", S["cut"], S["frames"])
-    pad(AN / s / "frames", O / f"light/{s}", S["cut"], S["frames"])
-    py("scripts/m5/steady.py", O / f"raw/{s}", O / f"light/{s}", O / f"layout/{s}")
+    n = S.get("of", s)                                                                      # ("S5.1g": the see-through dancer of S5.1 as a solid man, its own pass of the render; laid over S5.1 in finish)
+    pad(O / f"render/{n}/{S.get('version', 'codex')}/{n}", O / f"raw/{s}", S["cut"], S["frames"])
+    light(s)
+    py("scripts/m5/steady.py", O / f"raw/{s}", O / f"{'raw' if 'of' in S or 'over' in S else 'light'}/{s}", O / f"layout/{s}")      # (movement followed in the installed picture; where the see-through dancer is in that but not in the pass, in the pass itself)
     py("scripts/m5/mood.py", O / f"layout/{s}", O / f"light/{s}", O / f"dark/{s}", "--look", "src", *C["shots"][s].get("mood", []))
 
 
@@ -58,7 +115,7 @@ def sset(s, seed=SEED):
     r, m = O / f"set/{s}_raw", O / f"set/{s}_room"
     r.mkdir(parents=True, exist_ok=False)
     for f in still_frames(s):
-        p = O / f"out/{s}t_st_s{S.get('seeds', {}).get(str(f), seed)}" / f"{f:04d}.png"
+        p = O / f"out/{s}t_{S.get('arms', {}).get(str(f), 'st')}_s{S.get('seeds', {}).get(str(f), seed)}" / f"{f:04d}.png"
         assert p.exists(), p
         if str(f) not in S.get("fix", {}):
             os.symlink(p, r / p.name)
@@ -68,6 +125,14 @@ def sset(s, seed=SEED):
             k = np.zeros(a.shape[:2], np.float32)
             cv2.fillPoly(k, [np.array(o["poly"] if isinstance(o, dict) else o, np.int32)], 1.0)
             k = cv2.GaussianBlur(k, (0, 0), 4 if isinstance(o, dict) else 2)[:, :, None]
+            if isinstance(o, dict) and "hue" in o:                                          # only the colour from our own render (a coat that must be the same green in every shot), light and cloth from the still
+                n = [cv2.cvtColor(q.astype(np.float32) / 255, cv2.COLOR_BGR2LAB) for q in (a, b)]
+                n[0][..., 1:] = n[0][..., 1:] * (1 - o["hue"]) + cv2.GaussianBlur(n[1][..., 1:], (0, 0), 6) * o["hue"]
+                a = a * (1 - k) + np.clip(cv2.cvtColor(n[0], cv2.COLOR_LAB2BGR), 0, 1) * 255 * k
+                continue
+            if isinstance(o, dict) and "from" in o:                                         # from another still of the same frame (a door that must be the same door all through)
+                a = a * (1 - k) + cv2.imread(str(O / f"out/{s}t_{o['from']}" / p.name))[:, :, :3].astype(np.float32) * k
+                continue
             s_ = np.roll(a, (-o["shift"][1], -o["shift"][0]), (0, 1)) if isinstance(o, dict) else b
             a = a * (1 - k) + s_ * k
         cv2.imwrite(str(r / p.name), np.clip(a + .5, 0, 255).astype(np.uint8))
@@ -93,26 +158,27 @@ def finish(s, seed=SEED):
     t = O / f"steady/{s}_s{seed}"
     c = O / f"cutframes/{s}_s{seed}"
     if not t.exists():
-        py("scripts/m5/steady.py", O / f"out/{s}t_d_s{seed}_hd", O / f"light/{s}", t, "--own", "0.15", "--reach", "9")
+        py("scripts/m5/steady.py", O / f"out/{s}t_d_s{seed}_hd", O / f"{'layout' if 'of' in C['shots'][s] else 'light'}/{s}", t, "--own", "0.15", "--reach", "9")
     if not c.exists():
         c.mkdir(parents=True)
         for f in range(a, b + 1):
             os.symlink(t / f"{f:04d}.png", c / f"{f:04d}.png")
+    z = C["shots"][s].get("fuse")
+    if z:                                                                                   # the hands that grow together, in the take too (it draws single fingers again): the same dissolving as in its guide
+        d = O / f"fused/{s}_s{seed}"
+        if not d.exists():
+            d.mkdir(parents=True)
+            import fuse
+            for f in range(a, b + 1):
+                im = cv2.imread(str(c / f"{f:04d}.png")).astype(np.float32)
+                o = (im.shape[1], im.shape[0])
+                A, B = (np.clip((cv2.resize(cv2.imread(str(ROOT / z[k] / f"{f:04d}.png"))[:, :, :3].min(2).astype(np.float32) / 255, o, interpolation=cv2.INTER_CUBIC) - .45) / .5, 0, 1) for k in ("hers", "his"))
+                w = float(np.clip((f - z["ramp"][0]) / (z["ramp"][1] - z["ramp"][0]), 0, 1))
+                cv2.imwrite(str(d / f"{f:04d}.png"), np.clip(fuse.one(im, A, B, w * w * (3 - 2 * w), z["px"]) + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        c = d
     py("scripts/m5/mood.py", c, O / f"light/{s}", O / f"final/{s}", "--look", "D", *C["shots"][s].get("mood", []))
 
 
-    if C["shots"][s].get("keep_sign"):                                                      # its letters as rendered: a generator doesn't spell
-        for f in range(a, b + 1):
-            p = O / f"final/{s}/{f:04d}.png"
-            im = cv2.imread(str(p)).astype(np.float32)
-            k = np.zeros(im.shape[:2], np.float32)
-            cv2.fillConvexPoly(k, np.round(sign(s, f)).astype(np.int32), 1.0)
-            k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
-            n = cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4)
-            cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
-    if C["shots"][s].get("hold"):                                                           # the tape's pause: one picture from here to the cut's end
-        for f in range(b + 1, C["shots"][s]["end"] + 1):
-            os.symlink(O / f"final/{s}/{C['shots'][s]['hold']:04d}.png", O / f"final/{s}/{f:04d}.png")
     for q in C["shots"][s].get("patch", []):                                                # a place the generator got wrong in a way that may read as a wound: our own render there, in the same light, followed along {frame: [x, y]} (oval, rx by ry)
         import mood
         L = {**mood.C["looks"]["base"], **mood.C["looks"]["D"]}
@@ -126,9 +192,42 @@ def finish(s, seed=SEED):
             yy, xx = np.mgrid[:H, :W]
             k = np.clip((1.25 - np.hypot((xx - x) / q["rx"], (yy - y) / q["ry"])) / .45, 0, 1)[..., None]
             k = k * k * (3 - 2 * k)
+            if q.get("fade"):                                                               # in and out over some frames
+                k = k * min(1, (f - min(K) + 1) / (q["fade"] + 1), (max(K) - f + 1) / (q["fade"] + 1))
             if q.get("soft"):                                                               # softer: only shape and colour, no hard detail of the kit's
                 n = cv2.GaussianBlur(n, (0, 0), q["soft"])
             cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    v = C["shots"][s].get("over")
+    w = lambda n, f, o: mask(s, n, f, o)[..., None]
+    if C["shots"][s].get("signs") or v:
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            o = (im.shape[1], im.shape[0])
+            k = w("mask", f, o) if v else 0
+            if C["shots"][s].get("signs") and not any(q[0] <= f <= q[1] for q in C["shots"][s].get("signs_off", [])):      # (not where our render's envelope hangs in the air while the coat goes down)
+                # all writing as rendered: a generator doesn't spell
+                q = w("signs", f, o) * (1 - k)
+                im = im * (1 - q) + cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), o, interpolation=cv2.INTER_LANCZOS4).astype(np.float32) * q
+            if v:                                                                           # the see-through dancer: the solid man's take laid over this one, as in a double exposure
+                g = cv2.imread(str(O / f"final/{v['cut']}/{f:04d}.png")).astype(np.float32)
+                k = cv2.GaussianBlur(k, (0, 0), 1.5)
+                k = (k[..., None] if k.ndim == 2 else k) * v["alpha"]
+                l_ = lambda x: (x / 255) ** 2.2
+                im = 255 * (l_(im) * (1 - k) + l_(g) * v.get("gain", 1) * k) ** (1 / 2.2)
+            cv2.imwrite(str(p), np.clip(im + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if C["shots"][s].get("keep_sign"):                                                      # its letters as rendered: a generator doesn't spell
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            k = np.zeros(im.shape[:2], np.float32)
+            cv2.fillConvexPoly(k, np.round(sign(s, f)).astype(np.int32), 1.0)
+            k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
+            n = cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4)
+            cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if C["shots"][s].get("hold"):                                                           # the tape's pause: one picture from here to the cut's end
+        for f in range(b + 1, C["shots"][s]["end"] + 1):
+            os.symlink(O / f"final/{s}/{C['shots'][s]['hold']:04d}.png", O / f"final/{s}/{f:04d}.png")
     for q in C["shots"][s].get("speck", []):                                                # a pale spot of the kit's body showing through dark cloth, followed along {frame: [x, y]}: painted over from the cloth round it
         K = {int(f): v for f, v in q["at"].items()}
         for f in range(min(K), max(K) + 1):
@@ -164,4 +263,4 @@ def finish(s, seed=SEED):
 
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"prep": prep, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

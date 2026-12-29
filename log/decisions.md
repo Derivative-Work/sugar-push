@@ -5322,3 +5322,12 @@ Production log 242.
 - **Guides are rendered without the haze box.** The haze in the picture comes from the light pass, which takes it from the installed video.
 - **From our own render as it is:** writing (the EXIT sign), and any place where the generator makes something on a person that may read as a wound.
 - **Every cut with people is looked at at full size before it is sent,** two frames at least; sheets of small pictures and the colour search aren't enough.
+
+## 260. Verse 2: where the early AI model begins, and what stays real (2026-12-29)
+
+Production log 243; human interventions 124, 141.
+- **Two signs only, both on purpose:** the stranger, a real man in grey, half transparent, with a vague and unfinished face; and the hands at the end of the verse, whose skin runs together without a line. Everything else is as real as chorus 1, so that these two are seen.
+- **The stranger is generated solid and laid over** (45 %), as a double exposure on film; never generated see-through.
+- **The hands grow together in the picture itself** (`fuse.py`), not by the generator's own mistakes: smooth skin, no strings, no red.
+- **One exception to the render's brightness:** S5.8a, nine times brighter than installed, because there the installed picture is a hole and the cut's subject can't be seen. To be checked where S6.4 comes (also nearly black).
+- **Shown to the human before chorus 2,** where the leads change on every turn.

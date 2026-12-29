@@ -1,0 +1,56 @@
+{
+  "name": "m5_look57_skin",
+  "run": {
+    "window": [
+      "2026-12-29T06:04:06-05:00",
+      "2026-12-29T06:07:42-05:00"
+    ],
+    "seconds": 216.0,
+    "gpu": {
+      "energy_wh": 7.02,
+      "samples": 217,
+      "peak_power_w": 222.47,
+      "mean_power_w": 116.5,
+      "peak_mem_mib": 6319.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 17.48,
+      "samples": 202,
+      "failed_samples": 1,
+      "peak_power_w": 414.0,
+      "mean_power_w": 298.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T06:04:09-05:00",
+        "2026-12-29T06:07:40-05:00"
+      ],
+      "seconds": 211.0,
+      "gpu": {
+        "energy_wh": 6.98,
+        "samples": 211,
+        "peak_power_w": 222.47,
+        "mean_power_w": 119.2,
+        "peak_mem_mib": 6319.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 17.171,
+        "samples": 198,
+        "failed_samples": 1,
+        "peak_power_w": 414.0,
+        "mean_power_w": 301.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r57/skin57.sh"
+    }
+  ]
+}

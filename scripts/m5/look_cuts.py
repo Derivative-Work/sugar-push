@@ -29,6 +29,17 @@ CROWD = "other couples dance the same dance, ordinary men and women of many ages
 GREEN = "a Black woman of about fifty-five with dark brown skin and short dark hair in a dark green shirt, dancing with a Black woman with dark brown skin and tied-back hair in a mauve top and plain mauve trousers"
 STRIPE = "a man in a black-and-white striped shirt and khaki trousers seen from behind"
 ARCH = "a bulb-lit arch round a stage with a blank cream screen"
+# verse 2 (2019 to 2025): the hall some years on; what an early AI model gets wrong begins here, on purpose and gently (human interventions 124, 137; the brief's table for S5: the stranger half transparent, hands that start to fuse)
+DIM19 = ("The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of "
+         "people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added.")
+MAN = ("a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody "
+       "had got round to the eyes and the mouth")
+DOORW = "a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans"
+COAT = ("a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it")
+SHE = WHITE + "Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting."
+LOOK19 = "a faded old ballroom upstairs in a city building at night, a few years on, a worn wooden dance floor, plum walls, a gilded plaster balcony, amber wall lamps and a few new cold white bulbs"
+DOORARGS = "--coatfix scratch/m5_review/r57/coat.json:door"
+PASSES = "scratch/m5_review/r57/look57_stranger.json"
 NEG = T["shots"]["PUSH6"]["negative_add"] + ", jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans"
 
 # stills: which frames; windows: the first frames of the 17 the image model makes at once; fix: outlines (1280 x 720) taken from our own render in a still; seeds: {frame: seed} where another than the usual was better
@@ -119,11 +130,51 @@ CUTS = {
               f"strings behind. At the back {ARCH}; gilded balconies with bulbs on both sides. Low in the picture the dance floor full of couples dancing West Coast Swing, seen from above and far off: {PEOPLE}. Thin haze in the light.", "negative": ", child, children"},
     "S4.7d": {"source": "installed", "stills": [2026], "windows": [2026], "prompt": f"A still close shot of an old camcorder on a tripod in a dark corner of {{look}}, seen from the side, long lens, shallow focus. {DIM} Worn dark grey "
               f"plastic with scratches and dust, a carrying handle, a round lens in a rubber hood catching warm light, a small red light on its side, glowing. Behind it only darkness. No writing on it.", "negative": ", lettering, brand name, people"},
+    "S5.1": {"year": "2019", "wear": "v2a", "scene": PASSES, "signs": True, "man": True, "him": {"arms": {"2397": "sf"}}, "lay": {"alpha": 0.55, "gain": 2.6}, "mood": ["--grain", "0.002"], "stills": [2397, 2461], "windows": [2397, 2461], "prompt": f"A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM19} {FLOOR} In the "
+             f"middle {{follow}}, in profile, facing right; at the right edge, facing her, {LEAD2}. {SHE} They hold both hands at waist height, {OPEN}; both stand against the light, nearly silhouettes. Behind them {CROWD}: a Black man in a white "
+             f"T-shirt and jeans with a white woman with long dark hair in a grey blouse; a Black woman with short dark hair in a dark jacket with a tall Black man in a dark green striped cardigan. At the back a plum-brown wall with wall "
+             f"lamps, a brown door, red chairs, a gilded plaster balcony above."},
+    "S5.2": {"year": "2019", "wear": "none", "scene": PASSES, "args": DOORARGS, "mood": ["--grain", "0.002"], "signs": True, "man": True, "arms": {"2478": "sf", "2526": "sf"}, "fix": {"2478": [{"poly": [[116, 112], [420, 122], [422, 268], [398, 276], [380, 330], [372, 440], [384, 480], [396, 560], [400, 640], [404, 716], [124, 716]], "from": "st_s139"}, {"poly": [[512, 345], [540, 330], [620, 330], [640, 350], [646, 505], [634, 520], [630, 588], [515, 588], [518, 520], [506, 505]], "hue": 0.85}], "2526": [{"poly": [[612, 345], [640, 330], [690, 330], [698, 345], [690, 500], [690, 560], [684, 588], [615, 588], [610, 500]], "hue": 0.85}]}, "stills": [2478, 2526], "windows": [2478, 2526], "prompt": f"A mid-shot at eye level, the camera turning slowly, of a corner by the exit of {{look}}. {DIM19} "
+             f"A dark brown panelled door in a heavy frame with a brass handle and a brass plate at its foot, a small black sign on it. In front of the door stands {DOORW}, arms folded; then she turns and walks out through the door. Next to the "
+             f"door {COAT}. {{follow}}, seen from behind, walks up to the coat, {HAIR}. {SHE} The wall is old plaster painted plum, uneven, scuffed, stained and rubbed bare in places, hairline cracks, one brass wall lamp throwing a pool of amber light; a worn checked plum carpet, trodden flat."},
+    "S5.3": {"year": "2019", "wear": "none", "scene": PASSES, "args": DOORARGS, "signs": True, "signs_off": [[2562, 2577]], "patch": [{"at": {"2541": [470, 462], "2545": [385, 442], "2548": [304, 446], "2551": [235, 446], "2556": [110, 446]}, "rx": 92, "ry": 98, "soft": 1.5, "fade": 2}], "man": True, "stills": [2538, 2562], "windows": [2538, 2562], "prompt": f"A close shot from slightly above, long lens, of a corner by the exit of {{look}}. {DIM19} In the middle "
+             f"{COAT}. To the right of it {{follow}}, in profile, facing left, {HAIR}; she reaches up, takes the coat by its collar and lifts it off the hook, holding it in front of her. {SHE} On the left {DOORW}, seen from behind, walks away "
+             f"through the open door. Plum-brown wall, a worn checked plum carpet."},
+    "S5.4": {"year": "2019", "wear": "none", "scene": PASSES, "args": DOORARGS, "signs": True, "man": True, "stills": [2578, 2602], "windows": [2578, 2602], "prompt": f"A close shot, long lens, of a corner by the exit of {{look}}. {DIM19} In the middle, seen from behind, "
+             f"{{follow}}, {HAIR}; she lifts {COAT}, and hangs it back on its hook, her hand at its collar; then she steps to the left. {SHE} On the left, through the open door, {DOORW}, seen from behind, walks away down a dim corridor; the "
+             f"brown panelled door swings shut. A bare plum-brown wall."},
+    "S5.5": {"year": "2019", "wear": "none", "scene": PASSES, "args": DOORARGS, "signs": True, "man": True, "him": {"seeds": {"2618": 138, "2658": 138}}, "stills": [2618, 2658], "windows": [2618, 2650], "prompt": f"A close shot, long lens, shallow focus, of a woman at the exit door of {{look}}. {DIM19} {{follow}}, in "
+             f"profile, facing left, {HAIR}, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. {SHE} Real "
+             f"skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her a pale green coat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a "
+             f"small table with a dark green box."},
+    "S5.6": {"year": "2019", "wear": "none", "scene": PASSES, "args": DOORARGS, "signs": True, "man": True, "seeds": {"2698": 138, "2748": 138, "2790": 138, "2796": 138}, "him": {"stills": [2698, 2790]}, "stills": [2698, 2748, 2790, 2796], "windows": [2698, 2740, 2786], "prompt": f"A close shot, long lens, shallow focus, of a woman at the exit door of {{look}}. {DIM19} On the left "
+             f"{{follow}}, in profile, facing left, {HAIR}, parted in the middle and tucked behind her ear, so that her ear, temple and single strands show, her hand on the brass door handle, a dark phone in her other hand; an ordinary, tired face; she listens, then lets go of the handle and turns round toward us. {SHE} Behind her a "
+             f"dark wooden coat stand with brass hooks and a black coat. Out of focus behind them a Black man with very short hair in a mint-green T-shirt and khaki trousers and a woman with grey hair in a pink striped blouse walk past; "
+             f"people sit at round tables on red chairs, a dark red drape, wall lamps, two of them cold white. Low in front the blurred corner of a small table with a dark green box.", "negative": ", hood, headscarf, veil, nun, shawl, cape, helmet hair"},
+    "S5.7": {"year": "2019", "wear": "none", "scene": PASSES, "args": DOORARGS, "patch": [{"at": {"2798": [305, 568], "2815": [205, 590], "2830": [105, 610], "2845": [10, 630], "2858": [-70, 650]}, "rx": 130, "ry": 265, "soft": 1.0}], "signs": True, "man": True, "seeds": {"2798": 138, "2846": 138}, "stills": [2798, 2846], "windows": [2798, 2846], "prompt": f"A wide shot from slightly above, the camera turning slowly to the right, of {{look}}, seen from its exit. {DIM19} On the left "
+             f"{{follow}}, {HAIR}, walks away from the door over a worn checked plum carpet toward the dance floor. {SHE} Behind her, by the door, a dark coat stand with a black coat and a long pale green coat, and a Black man with very short hair in a mint-green T-shirt and khaki trousers; people at round tables on red "
+             f"chairs; a man in an olive T-shirt and khaki trousers stands at the edge of the floor, seen from behind. {FLOOR} Far off a dozen couples dance West Coast Swing: {PEOPLE}. Dark red drapes, wall lamps, some of them cold white, a "
+             f"gilded plaster balcony above. Low in front a small dark table with a dark green box with a cream lid.", "negative": ", child, children, green skirt"},
+    "S5.8": {"year": "2019", "wear": "v2b", "seeds": {"2859": 138, "2907": 138}, "stills": [2859, 2907], "windows": [2859, 2907], "prompt": f"A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM19} {FLOOR} On the left, seen from behind at an angle, "
+             f"{LEAD2}; on the right, facing him, {{follow}}, {HAIR}. {CLOTH} She has come back to him; they reach out and take each other's hands at waist height, {OPEN}, and where their fingers meet the skin runs softly together, whole "
+             f"and smooth, with no line between his and hers. Behind them {CROWD}: a man in a dark suit with short dark hair, a woman in a mauve top; a man in a striped shirt with a Black woman with long dark hair in a brown top and jeans. "
+             f"At the back tall windows with dark red drapes, wall lamps, one of them cold white, a brown door."},
+    "S5.8a": {"year": "2019", "wear": "v2b", "version": "fused", "lift": 9, "mood": ["--grain", "0.001"], "fuse": {"hers": "renders/m5/look57/skin/S5.8a/hers/S5.8a", "his": "renders/m5/look57/skin/S5.8a/his/S5.8a", "ramp": [2916, 2932], "px": 40}, "stills": [2919, 2952, 2978], "windows": [2919, 2937, 2970], "prompt": f"A very close shot of the joined hands of a West Coast Swing couple at waist height in {{look}}, long lens, very shallow focus, no faces in the "
+              f"picture. {DIM19} On the left the forearms, waist and hands of a white woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans; on the right the forearms and hands of a white man with light "
+              f"skin in a dark charcoal wool jacket with a white shirt cuff, his thumb up and clear. Where her fingers lie on his, the fingers have begun to grow together: skin flows softly into skin, whole, smooth and pale, with no line "
+              f"between his and hers, strange and calm; then their hands draw apart. Real skin: pores, fine creases at the knuckles, short plain nails. Far out of focus behind them other couples dance.", "negative": ", long nails, nail polish, rings, bruises, red marks, raw skin, cuts"},
     "S2.6": {"source": "installed", "seeds": {"879": 138}, "stills": [879], "windows": [879], "prompt": "A still photograph at night through a tall old window, looking straight across a narrow city street at the plain brick wall of an old "
              "apartment building with stone window sills. Amber light of a street lamp, from below and out of the picture, falls softly on the bricks and fades upward into darkness. Four of the flat, simple windows opposite are dark glass; "
              "three are lit evenly by a warm white lamp behind a plain pale blind that fills the whole window. Our own window pane is fogged by the warm air inside, soft and milky low down, with a few fine drops; a dark painted window bar "
              "stands out of focus close to us; at the right edge hangs a heavy dark red velvet curtain in shadow. Quiet, empty, dim, nobody in the picture. Shot on fast film at the light that is there, nothing added.", "negative": ", people, signs, lettering, street lamps, lanterns, candles, chandelier, ornaments, statues, wallpaper, ivy, pattern, buildings inside the windows"},
 }
+
+
+for s_ in [k for k, c in CUTS.items() if c.pop("man", None)]:                 # the see-through stranger, made as a solid man in his own take and laid over the cut (decisions 260)
+    c_ = CUTS[s_]
+    c_["over"] = {"cut": s_ + "g", "alpha": .45, **c_.pop("lay", {})}
+    q_ = c_["prompt"].replace(DIM19, DIM19 + " Close to the woman in the navy shirt stands " + MAN + ". He moves with her, a step behind her.")
+    CUTS[s_ + "g"] = {**{k: c_[k] for k in ("year", "stills", "windows", "negative") if k in c_}, "wear": "none", "of": s_, "version": "solid", "mood": ["--tint", "420"], "prompt": q_, **c_.pop("him", {})}
 
 
 def dance():
@@ -132,9 +183,11 @@ def dance():
 
 
 def points(s, Z):
+    if s in ("S5.2", "S5.3", "S5.4", "S5.5", "S5.6", "S5.7"):                              # (the door scene has its own track of her)
+        Z = [np.load(ROOT / "renders/m3/dance/door/joints.npz", allow_pickle=True)]
     z = np.load(ROOT / CAM[s]["path"], allow_pickle=True)
     s_, sw = float(z["lens"]), float(z["sensor_width"])
-    H, E, main = {}, {}, CAM[s]["main_couple"]
+    H, E, main = {}, {}, [n for n in CAM[s]["main_couple"] if "kp_" + n in Z[0]]
 
     def pj(M, P):
         q = np.linalg.inv(M) @ np.append(P, 1.0)
@@ -164,18 +217,19 @@ if __name__ == "__main__":
     (ROOT / OUT / "pts").mkdir(parents=True, exist_ok=True)
     shots = {}
     for s, c in CUTS.items():
-        p = points(s, Z)
-        a, b = c.get("frames", CAM[s]["ltx_window"])
+        n = c.get("of", s)
+        p = points(n, Z)
+        a, b = c.get("frames", CAM[n]["ltx_window"])
         for f in range(a, b + 1):                                              # (the spare frames after the cut)
             for q in (p["hands"], *p["heads"].values()):
                 if f not in q:
                     q[f] = q[max(k for k in q if k < f)]
         (ROOT / OUT / f"pts/{s}.json").write_text(json.dumps(p))
-        shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[s]["frames"]), "end": CAM[s]["frames"][1], "year": "2015", "held_people": CAM[s]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
-                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source") if k in c}}
+        shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[n]["frames"]), "end": CAM[n]["frames"][1], "year": c.get("year", "2015"), "held_people": CAM[n]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
+                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off") if k in c}}
     C = {"_doc": "The photoreal look of the video (human interventions 138, decisions 257). Written by scripts/m5/look_cuts.py: change it there. Used by look3.py and look5.py with M5_LOOK=config/m5_look.json.",
          "out": OUT, "gen": "assets/gen/m5/look", "prompts": "log/prompts/m5_look.md",
-         "arms": {"st": T["arms"]["vg90s7"], "d": {"model": "l2r", "layout": "gray", "stills": ["first"], "look": "{s}_set", "layout_from": f"{OUT}/dark"}},
-         **{k: T[k] for k in ("vace", "wan", "ltx", "photo", "negative", "looks", "people")}, "shots": shots}
+         "arms": {"st": T["arms"]["vg90s7"], "sf": T["arms"]["vg95s5"], "d": {"model": "l2r", "layout": "gray", "stills": ["first"], "look": "{s}_set", "layout_from": f"{OUT}/dark"}},
+         **{k: T[k] for k in ("vace", "wan", "ltx", "photo", "negative", "people")}, "looks": {**T["looks"], "2019": LOOK19}, "shots": shots}
     (ROOT / "config/m5_look.json").write_text(json.dumps(C, indent=1, ensure_ascii=False) + "\n")
     print("LOOK_CUTS", {s: v["frames"] for s, v in shots.items()})

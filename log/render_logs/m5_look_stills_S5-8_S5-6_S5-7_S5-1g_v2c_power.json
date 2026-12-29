@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S5-8_S5-6_S5-7_S5-1g_v2c",
+  "run": {
+    "window": [
+      "2026-12-29T06:14:18-05:00",
+      "2026-12-29T06:30:21-05:00"
+    ],
+    "seconds": 963.3,
+    "gpu": {
+      "energy_wh": 117.23,
+      "samples": 964,
+      "peak_power_w": 582.06,
+      "mean_power_w": 437.7,
+      "peak_mem_mib": 32057.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 160.308,
+      "samples": 897,
+      "failed_samples": 42,
+      "peak_power_w": 792.0,
+      "mean_power_w": 708.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T06:14:21-05:00",
+        "2026-12-29T06:30:19-05:00"
+      ],
+      "seconds": 958.0,
+      "gpu": {
+        "energy_wh": 117.168,
+        "samples": 958,
+        "peak_power_w": 582.06,
+        "mean_power_w": 440.2,
+        "peak_mem_mib": 32057.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 160.308,
+        "samples": 897,
+        "failed_samples": 41,
+        "peak_power_w": 792.0,
+        "mean_power_w": 708.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S5.8 --span 2859-2875 --arms st --seed 138\" \"join S5.8 --span 2859-2875 --arms st --seed 138 --more\" \"run S5.8 --span 2907-2923 --arms st --seed 138\" \"join S5.8 --span 2907-2923 --arms st --seed 138 --more\" \"run S5.6 --span 2698-2714 --arms st --seed 138\" \"join S5.6 --span 2698-2714 --arms st --seed 138 --more\" \"run S5.6 --span 2740-2756 --arms st --seed 138\" \"join S5.6 --span 2740-2756 --arms st --seed 138 --more\" \"run S5.6 --span 2786-2802 --arms st --seed 138\" \"join S5.6 --span 2786-2802 --arms st --seed 138 --more\" \"run S5.7 --span 2798-2814 --arms st --seed 138\" \"join S5.7 --span 2798-2814 --arms st --seed 138 --more\" \"run S5.7 --span 2846-2862 --arms st --seed 138\" \"join S5.7 --span 2846-2862 --arms st --seed 138 --more\" \"run S5.1g --span 2397-2413 --arms st --seed 138\" \"join S5.1g --span 2397-2413 --arms st --seed 138 --more\" \"run S5.1g --span 2461-2477 --arms st --seed 138\" \"join S5.1g --span 2461-2477 --arms st --seed 138 --more\""
+    }
+  ]
+}

@@ -49603,3 +49603,62 @@ S4.3's low number is the moving reflections on the floor: the guide's outlines l
 - `m5_look_take_S4-7b_S4-6a_S4-4_S2-4_c1h`: "Power, whole run: 488 s; GPU 46.549 Wh, mean 342.6 W, peak 580.78 W, peak 32057.0 MiB; UPS 72.258 Wh, mean 581.2 W, peak 873.0 W, 4 failed"
 - `m5_look_take_S4-7_S2-6_c1i`: "Power, whole run: 247 s; GPU 15.523 Wh, mean 225.3 W, peak 578.09 W, peak 31961.0 MiB; UPS 33.791 Wh, mean 483.4 W, peak 900.0 W, 0 failed"
 - `steady.py`, `mood.py`, the probes and the edit ran on the processor and weren't power-logged.
+
+## 243. 2026-12-29 — M5: the photoreal look on verse 2, nine cuts (S5.1 to S5.8a): the see-through stranger as a double exposure, the hands that begin to grow together (decisions 260; human interventions 141; Blender 5.2, Wan 2.2, LTX-2.5, Codex's clothes)
+
+04:00 to 08:02. Frames 2397 to 2998.
+
+**The stranger.** In the installed video he is milky plastic: every layer of the kit shows through. Now four passes of the same frame (`look51.py`, `scratch/m5_review/r57/look57_stranger.json`): the room without him; him solid, in grey clothes; a mask of him; a mask of all writing. Each cut is generated twice, without him and with him solid ("S5.1g" and so on), and he is laid over at 45 % (S5.1: 55 %, 2.6 times his light, because he was hardly seen there).
+- **His glow stayed on the walls** at first: the light pass takes its light from the installed picture, and he is in that. Where he is, it now takes the pass without him ("plate"; `look.py light`). Four takes made again.
+- His own light is one even one in the colour of the room's.
+
+**The hands (S5.8a).** The generator copies two hands that touch. `scripts/m5/fuse.py` dissolves the edge between the two skins, from the masks of each, more with every frame: in the guide (2925 to 2950), and again in the take (2916 to 2932), because the take drew single fingers again.
+- **The shot was nearly black:** its hands are 13 to 40 times darker in the installed video than in the shot before (0.002 to 0.006 against 0.054 to 0.078, linear). Its light is lifted nine times; it stays dimmer than its neighbours. An exception to "brightness is the render's" (decisions 260).
+
+**The rest**
+- **Codex's build hung for six hours** on S5.1: the shot hides lead3, so he wasn't exported; the build stopped at once, and Blender didn't quit. He is exported now, and a build is stopped after 25 minutes. The agent had left it running overnight without a time limit.
+- The door scene keeps the kit's clothes on the follow (she has her own rig there). Her place at the coat stand comes from `m5_shotfix.json` through `--coatfix`.
+- Writing (EXIT, the door sign, the envelope) is ours, by mask; the envelope only until 2561, because in our render it stays in the air while the coat goes down (also in the installed video).
+- S5.2: a freer pass ("sf"), the coat's green from our render, the door from another still. S5.6: her hair had become a hood; her face smeared in the turn (2794 to 2796), held by a fourth still. S5.3: the doorwoman's jaw vanished in the dark while she turned; our render set in, 2541 to 2556. S5.7: the couple behind the coat stand had become a headless figure; our render set in.
+
+| Cut | Dance or acting kept | Off | Floor: installed, look |
+|---|---|---|---|
+| S5.1 | 0.86 (without the stranger) | 0.17 | 3.1, 9.8 |
+| S5.2 | 0.55 (same) | 0.87 | 1.5, 8.1 |
+| S5.3 | 0.65 | 0.60 | 0.9, 7.6 |
+| S5.4 | 0.72 | 0.52 | 1.0, 8.5 |
+| S5.5 | 0.79 | 0.36 | 0.5, 7.1 |
+| S5.6 | 0.93 | 0.13 | 0.7, 6.0 |
+| S5.7 | 0.94 | 0.08 | 4.3, 6.0 |
+| S5.8 | 0.84 | 0.24 | 3.1, 5.8 |
+| S5.8a | 0.74 | 0.35 | 5.6, 15.9 |
+
+S5.1's and S5.2's movement was measured before their last steadying. S5.2 to S5.4 are low: the outlines of the guide lie on the people in nine of nine frames looked at, so the numbers were let pass; why they are low wasn't found. S5.8a's floor number is high; what flickers there is mostly moving edges, and broad changes of light from frame to frame are smaller than in the installed picture (4.1 against 6.0 %).
+
+**Looked at before sending** (decisions 259): 20 frames of the nine cuts, and close up the hands (9 frames), his face at her ear (8), her turn (8), the doorwoman (8).
+
+**Sent:** `renders/m5/look/reel/verse2.mp4` (1:20 to 1:40); 16 Mbit/s: `verse2_full.mp4`.
+
+**Faults left:** the floor and walls shimmer more than in chorus 1; the second lead's jacket still looks a little knitted in S5.8; what stands behind the stranger shows through him (a coat and a striped sleeve at his chest in S5.7); a rope post at the edge of S5.2 isn't in our render; S5.6's red drape at the back is dark in places.
+
+**Power:**
+- `m5_look57_door`: "Power, whole run: 442 s; GPU 3.654 Wh, mean 29.7 W, peak 273.26 W, peak 6756.0 MiB; UPS 20.996 Wh, mean 172.3 W, peak 603.0 W, 5 failed"
+- `m5_look57_pass`: "Power, whole run: 216 s; GPU 2.218 Wh, mean 36.9 W, peak 366.7 W, peak 6957.0 MiB; UPS 10.815 Wh, mean 179.0 W, peak 522.0 W, 1 failed"
+- `m5_look_render_v2r`: "Power, whole run: 2218 s; GPU 160.674 Wh, mean 260.6 W, peak 412.54 W, peak 13263.0 MiB; UPS 285.942 Wh, mean 485.2 W, peak 657.0 W, 5 failed"
+- `m5_look_stills_S5-1_S5-2_S5-3_S5-4_S5-5_S5-6_S5-7_S5-8_S5-8a_S5-1g_S5-2g_S5-3g_S5-4g_S5-5g_S5-6g_S5-7g_v2`: "Power, whole run: 3702 s; GPU 456.7 Wh, mean 444.0 W, peak 582.6 W, peak 32061.0 MiB; UPS 627.033 Wh, mean 701.8 W, peak 792.0 W, 91 failed"
+- `m5_look57_skin`: "Power, whole run: 216 s; GPU 7.02 Wh, mean 116.5 W, peak 222.47 W, peak 6319.0 MiB; UPS 17.48 Wh, mean 298.7 W, peak 414.0 W, 1 failed"
+- `m5_look_stills_S5-8a_v2b`: "Power, whole run: 332 s; GPU 39.933 Wh, mean 431.7 W, peak 579.29 W, peak 30447.0 MiB; UPS 55.122 Wh, mean 706.3 W, peak 756.0 W, 13 failed"
+- `m5_look_stills_S5-8_S5-6_S5-7_S5-1g_v2c`: "Power, whole run: 963 s; GPU 117.23 Wh, mean 437.7 W, peak 582.06 W, peak 32057.0 MiB; UPS 160.308 Wh, mean 708.0 W, peak 792.0 W, 42 failed"
+- `m5_look_stills_S5-2_v2d`: "Power, whole run: 255 s; GPU 29.829 Wh, mean 419.4 W, peak 578.56 W, peak 30743.0 MiB; UPS 40.501 Wh, mean 685.0 W, peak 747.0 W, 7 failed"
+- `m5_look_stills_S5-2_v2e`: "Power, whole run: 256 s; GPU 29.908 Wh, mean 418.9 W, peak 582.88 W, peak 31833.0 MiB; UPS 41.755 Wh, mean 701.2 W, peak 792.0 W, 11 failed"
+- `m5_look_stills_S5-5g_v2f`: "Power, whole run: 225 s; GPU 25.949 Wh, mean 413.4 W, peak 582.92 W, peak 31141.0 MiB; UPS 36.087 Wh, mean 712.0 W, peak 801.0 W, 9 failed"
+- `m5_look_take_S5-1_S5-5_S5-3_S5-4_S5-6g_S5-7g_S5-3g_S5-4g_S5-2g_v2a`: "Power, whole run: 723 s; GPU 63.167 Wh, mean 314.0 W, peak 581.43 W, peak 32055.0 MiB; UPS 99.276 Wh, mean 532.1 W, peak 918.0 W, 23 failed"
+- `m5_look_take_S5-8a_v2b`: "Power, whole run: 107 s; GPU 9.936 Wh, mean 331.4 W, peak 580.05 W, peak 31831.0 MiB; UPS 14.554 Wh, mean 494.0 W, peak 783.0 W, 3 failed"
+- `m5_look_stills_S5-1g_v2g`: "Power, whole run: 143 s; GPU 13.724 Wh, mean 343.2 W, peak 578.76 W, peak 30535.0 MiB; UPS 22.378 Wh, mean 598.8 W, peak 891.0 W, 2 failed"
+- `m5_look_stills_S5-1g_v2h`: "Power, whole run: 136 s; GPU 15.164 Wh, mean 398.6 W, peak 577.72 W, peak 30791.0 MiB; UPS 20.562 Wh, mean 551.6 W, peak 747.0 W, 10 failed"
+- `m5_look_take_S5-2_S5-8_S5-6_S5-7_v2c`: "Power, whole run: 361 s; GPU 34.84 Wh, mean 346.5 W, peak 581.12 W, peak 32057.0 MiB; UPS 51.424 Wh, mean 550.0 W, peak 783.0 W, 10 failed"
+- `m5_look_take_S5-1_S5-3_S5-4_S5-5_S5-5g_v2d`: "Power, whole run: 407 s; GPU 36.312 Wh, mean 320.3 W, peak 580.81 W, peak 32057.0 MiB; UPS 55.019 Wh, mean 519.6 W, peak 783.0 W, 7 failed"
+- `m5_look_take_S5-8a_v2e`: "Power, whole run: 157 s; GPU 10.842 Wh, mean 247.2 W, peak 577.88 W, peak 31831.0 MiB; UPS 22.362 Wh, mean 518.7 W, peak 900.0 W, 0 failed"
+- `m5_look_take_S5-2_S5-1g_v2f`: "Power, whole run: 249 s; GPU 17.484 Wh, mean 252.8 W, peak 578.36 W, peak 31991.0 MiB; UPS 34.328 Wh, mean 466.5 W, peak 882.0 W, 0 failed"
+- `m5_look_take_S5-6_v2g`: "Power, whole run: 159 s; GPU 14.82 Wh, mean 333.5 W, peak 579.73 W, peak 31927.0 MiB; UPS 23.365 Wh, mean 481.9 W, peak 792.0 W, 6 failed"
+- `m5_look_render_v2` was stopped after both its first shots failed; no summary. The clothes builds, two test frames of S5.2, `steady.py`, `mood.py`, `fuse.py` and the edit weren't power-logged.

@@ -1780,3 +1780,10 @@ Append-only. Every human action: when, what, and why.
 - **Read as:** those two sets and nothing else: `renders/m5/looktest3/out/`, and in `renders/m5/look/old/` the verse 1 tries that were there when the question was first asked. The test clips, the reels and the chorus's own tries stay.
 - **Done by the agent:** deleted, with a list of every file kept (`log/deleted/2026-12-28_looktest_frames_and_verse1_tries.txt.gz`); production log 241.
 - **Also done** (to 139, "keep going"): the rotation and chorus 1 made and sent with verse 1 in one piece (`renders/m5/look/reel/verse1_to_chorus1.mp4`); decisions 259, production log 242.
+
+## 141. 2026-12-29 — Verse 1 to chorus 1 in the photoreal look: "This is great, keep going"
+
+- **Shown before:** `renders/m5/look/reel/verse1_to_chorus1.mp4` (0:11 to 1:20, 25 cuts) and the new part with more bits; faults named; verse 2 announced as next, with the "early AI model" look beginning gently there.
+- **What** (verbatim): "This is great, keep going if you haven't already started"
+- **Read as:** the rotation and chorus 1 stand as sent; verse 2 (S5.1 to S5.8a, 1:20 to 1:40) is made the same way and shown before going further.
+- **Done by the agent:** verse 2 made and sent, `renders/m5/look/reel/verse2.mp4`; production log 243, decisions 260.

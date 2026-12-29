@@ -6,7 +6,7 @@ if [ $k = render ]; then
   for s in "$@"; do w=$(f $s "s.get('wear','')"); W="--wear codex:${w:-scratch/codex/look55/v1/couple_codex.blend}"; [ "$w" = none ] && W=""; L=$(f $s "s.get('scene','scratch/m5_review/r56/look56_clear.json')"); q+=("bash scratch/m5_review/r50/guard.sh 'blender -b --factory-startup -t 12 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 $L $W --traced ${SAMPLES:-96} --what shot --shot $s --frames ${FRAMES:-$(f $s "'%d-%d'%tuple(s['cut'])")} --out $O/render/$s 2>&1 | grep --line-buffered \"LOOK51\\|rror\\|File\"'"); done
 else
   a=(); for s in "$@"; do
-    if [ $k = stills ]; then for w in ${WINDOWS:-$(f $s "' '.join('%d-%d'%(x,x+16) for x in s['windows'])")}; do a+=("\"run $s --span $w --arms st --seed ${SEED:-139}\"" "\"join $s --span $w --arms st --seed ${SEED:-139} --more\""); done
+    if [ $k = stills ]; then for w in ${WINDOWS:-$(f $s "' '.join('%d-%d'%(x,x+16) for x in s['windows'])")}; do a+=("\"run $s --span $w --arms ${ARM:-st} --seed ${SEED:-139}\"" "\"join $s --span $w --arms ${ARM:-st} --seed ${SEED:-139} --more\""); done
     else w=$(f $s "'%d-%d'%tuple(s['frames'])"); a+=("\"run $s --span $w --arms d --seed ${SEED:-139}\"" "\"join $s --span $w --arms d --seed ${SEED:-139}\""); fi; done
   q=("LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh ${a[*]}")
 fi
