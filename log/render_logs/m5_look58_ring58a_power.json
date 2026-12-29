@@ -1,0 +1,56 @@
+{
+  "name": "m5_look58_ring58a",
+  "run": {
+    "window": [
+      "2026-12-29T11:38:05-05:00",
+      "2026-12-29T11:38:27-05:00"
+    ],
+    "seconds": 21.0,
+    "gpu": {
+      "energy_wh": 0.161,
+      "samples": 22,
+      "peak_power_w": 35.31,
+      "mean_power_w": 27.7,
+      "peak_mem_mib": 476.0,
+      "peak_util_pct": 17.0
+    },
+    "ups": {
+      "energy_wh": 0.691,
+      "samples": 22,
+      "failed_samples": 0,
+      "peak_power_w": 153.0,
+      "mean_power_w": 145.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T11:38:08-05:00",
+        "2026-12-29T11:38:24-05:00"
+      ],
+      "seconds": 16.0,
+      "gpu": {
+        "energy_wh": 0.116,
+        "samples": 16,
+        "peak_power_w": 35.31,
+        "mean_power_w": 27.7,
+        "peak_mem_mib": 476.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 0.531,
+        "samples": 18,
+        "failed_samples": 0,
+        "peak_power_w": 153.0,
+        "mean_power_w": 146.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r58/ring58a.sh"
+    }
+  ]
+}

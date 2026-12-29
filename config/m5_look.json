@@ -186,7 +186,8 @@
      ],
      "over": 3
     }
-   ]
+   ],
+   "rings": "renders/m5/look58/rings/S2.1"
   },
   "S2.2": {
    "frames": [
@@ -215,7 +216,42 @@
     "585"
    ],
    "hold_points": "renders/m5/look/pts/S2.2.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans"
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "patch": [
+    {
+     "at": {
+      "543": [
+       436,
+       545
+      ],
+      "545": [
+       452,
+       542
+      ],
+      "550": [
+       497,
+       532
+      ],
+      "555": [
+       531,
+       540
+      ],
+      "560": [
+       562,
+       547
+      ],
+      "565": [
+       595,
+       560
+      ]
+     },
+     "rx": 24,
+     "ry": 24,
+     "soft": 1.0,
+     "fade": 2
+    }
+   ],
+   "rings": "renders/m5/look58/rings/S2.2"
   },
   "S2.3": {
    "frames": [
@@ -244,7 +280,8 @@
     "692"
    ],
    "hold_points": "renders/m5/look/pts/S2.3.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans"
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "rings": "renders/m5/look58/rings/S2.3"
   },
   "S2.5": {
    "frames": [
@@ -275,7 +312,8 @@
     "877"
    ],
    "hold_points": "renders/m5/look/pts/S2.5.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans"
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "rings": "renders/m5/look58/rings/S2.5"
   },
   "S2.7": {
    "frames": [
@@ -341,7 +379,16 @@
      "ry": 34,
      "soft": 2.5
     }
-   ]
+   ],
+   "rings": "renders/m5/look58/rings/S2.7",
+   "rings_off": {
+    "lead3": [
+     [
+      939,
+      958
+     ]
+    ]
+   }
   },
   "S2.8": {
    "frames": [
@@ -374,7 +421,30 @@
    "seeds": {
     "1019": 138,
     "1075": 138
-   }
+   },
+   "patch": [
+    {
+     "at": {
+      "1047": [
+       1080,
+       238
+      ],
+      "1050": [
+       1088,
+       282
+      ],
+      "1053": [
+       1045,
+       362
+      ]
+     },
+     "rx": 82,
+     "ry": 66,
+     "soft": 1.0,
+     "fade": 1
+    }
+   ],
+   "rings": "renders/m5/look58/rings/S2.8"
   },
   "S2.4": {
    "frames": [
@@ -565,7 +635,23 @@
       ]
      ]
     ]
-   }
+   },
+   "patch": [
+    {
+     "at": {
+      "322": [
+       1513,
+       71
+      ],
+      "400": [
+       1513,
+       71
+      ]
+     },
+     "rx": 37,
+     "ry": 47
+    }
+   ]
   },
   "S3.1": {
    "frames": [
@@ -625,7 +711,8 @@
    ],
    "hold_points": "renders/m5/look/pts/S3.2.json",
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
-   "wear": "scratch/codex/look55/r1/couple_codex.blend"
+   "wear": "scratch/codex/look55/r1/couple_codex.blend",
+   "rings": "renders/m5/look58/rings/S3.2"
   },
   "S3.2a": {
    "frames": [
@@ -716,7 +803,8 @@
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
    "wear": "scratch/codex/look55/c1/couple_codex.blend",
    "hold": 1473,
-   "keep_sign": true
+   "keep_sign": true,
+   "rings": "renders/m5/look58/rings/S4.1"
   },
   "S4.2": {
    "frames": [
@@ -746,7 +834,8 @@
    ],
    "hold_points": "renders/m5/look/pts/S4.2.json",
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, extra fingers, missing fingers, long nails, nail polish, rings, bruises, red marks",
-   "wear": "scratch/codex/look55/c1/couple_codex.blend"
+   "wear": "scratch/codex/look55/c1/couple_codex.blend",
+   "rings": "renders/m5/look58/rings/S4.2"
   },
   "S4.3": {
    "frames": [
@@ -909,7 +998,8 @@
     "1764": 138,
     "1812": 138
    },
-   "keep_sign": true
+   "keep_sign": true,
+   "rings": "renders/m5/look58/rings/S4.5"
   },
   "S4.6": {
    "frames": [
@@ -947,7 +1037,8 @@
    "mood": [
     "--grain",
     "0.001"
-   ]
+   ],
+   "rings": "renders/m5/look58/rings/S4.6"
   },
   "S4.6a": {
    "frames": [
@@ -1009,7 +1100,11 @@
    "seeds": {
     "2016": 138,
     "2059": 138
-   }
+   },
+   "rings": "renders/m5/look58/rings/S4.7",
+   "rings_who": [
+    "follow3"
+   ]
   },
   "S4.7a": {
    "frames": [
@@ -1067,7 +1162,11 @@
    ],
    "hold_points": "renders/m5/look/pts/S4.7b.json",
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
-   "wear": "scratch/codex/look55/c1t/couple_codex.blend"
+   "wear": "scratch/codex/look55/c1t/couple_codex.blend",
+   "rings": "renders/m5/look58/rings/S4.7b",
+   "rings_who": [
+    "follow3"
+   ]
   },
   "S4.7c": {
    "frames": [
@@ -1159,12 +1258,47 @@
     "0.002"
    ],
    "scene": "scratch/m5_review/r57/look57_stranger.json",
+   "patch": [
+    {
+     "at": {
+      "2399": [
+       1322,
+       764
+      ],
+      "2401": [
+       1300,
+       762
+      ],
+      "2403": [
+       1270,
+       757
+      ],
+      "2406": [
+       1268,
+       752
+      ],
+      "2409": [
+       1276,
+       747
+      ],
+      "2414": [
+       1286,
+       745
+      ]
+     },
+     "rx": 54,
+     "ry": 46,
+     "soft": 1.2,
+     "fade": 2
+    }
+   ],
    "signs": true,
    "over": {
     "cut": "S5.1g",
     "alpha": 0.55,
     "gain": 2.6
-   }
+   },
+   "rings": "renders/m5/look58/rings/S5.1"
   },
   "S5.2": {
    "frames": [
@@ -1182,7 +1316,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A mid-shot at eye level, the camera turning slowly, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A dark brown panelled door in a heavy frame with a brass handle and a brass plate at its foot, a small black sign on it. In front of the door stands a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, arms folded; then she turns and walks out through the door. Next to the door a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it. {follow}, seen from behind, walks up to the coat, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. The wall is old plaster painted plum, uneven, scuffed, stained and rubbed bare in places, hairline cracks, one brass wall lamp throwing a pool of amber light; a worn checked plum carpet, trodden flat.",
+   "prompt": "A mid-shot at eye level, the camera turning slowly, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A dark brown panelled door in a heavy frame with a brass handle and a brass plate at its foot, a small black sign on it. In front of the door stands a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, arms folded; then she turns and walks out through the door. Next to the door a long old double-breasted overcoat of heavy, faded grey-green wool with dark buttons, its collar fallen open, hanging empty and limp by its loop from a brass hook of a dark wooden coat stand, pale dust on its shoulders, a white envelope sticking out of its pocket; a black coat hangs behind it. {follow}, seen from behind, walks up to the coat, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. The wall is old plaster painted plum, uneven, scuffed, stained and rubbed bare in places, hairline cracks, one brass wall lamp throwing a pool of amber light; a worn checked plum carpet, trodden flat.",
    "frames_from": "renders/m5/look/layout/S5.2",
    "windows": [
     2478,
@@ -1249,44 +1383,89 @@
      {
       "poly": [
        [
-        512,
-        345
+        552,
+        300
        ],
        [
-        540,
-        330
+        604,
+        298
        ],
        [
-        620,
-        330
-       ],
-       [
-        640,
-        350
-       ],
-       [
-        646,
-        505
+        622,
+        322
        ],
        [
         634,
-        520
+        360
+       ],
+       [
+        640,
+        540
        ],
        [
         630,
-        588
+        572
        ],
        [
-        515,
-        588
-       ],
-       [
-        518,
-        520
+        512,
+        572
        ],
        [
         506,
-        505
+        540
+       ],
+       [
+        514,
+        400
+       ],
+       [
+        524,
+        330
+       ]
+      ],
+      "from": "st_s139"
+     },
+     {
+      "poly": [
+       [
+        552,
+        300
+       ],
+       [
+        604,
+        298
+       ],
+       [
+        622,
+        322
+       ],
+       [
+        634,
+        360
+       ],
+       [
+        640,
+        540
+       ],
+       [
+        630,
+        572
+       ],
+       [
+        512,
+        572
+       ],
+       [
+        506,
+        540
+       ],
+       [
+        514,
+        400
+       ],
+       [
+        524,
+        330
        ]
       ],
       "hue": 0.85
@@ -1296,40 +1475,36 @@
      {
       "poly": [
        [
-        612,
-        345
-       ],
-       [
         640,
-        330
+        317
        ],
        [
         690,
-        330
+        317
        ],
        [
-        698,
+        704,
         345
        ],
        [
-        690,
-        500
+        692,
+        400
        ],
        [
         690,
-        560
-       ],
-       [
-        684,
-        588
-       ],
-       [
-        615,
-        588
+        562
        ],
        [
         610,
-        500
+        562
+       ],
+       [
+        612,
+        400
+       ],
+       [
+        622,
+        350
        ]
       ],
       "hue": 0.85
@@ -1341,7 +1516,7 @@
     "0.002"
    ],
    "scene": "scratch/m5_review/r57/look57_stranger.json",
-   "args": "--coatfix scratch/m5_review/r57/coat.json:door",
+   "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
     "cut": "S5.2g",
@@ -1350,7 +1525,13 @@
    "arms": {
     "2478": "sf",
     "2526": "sf"
-   }
+   },
+   "degreen": [
+    0,
+    0,
+    1920,
+    1080
+   ]
   },
   "S5.3": {
    "frames": [
@@ -1368,7 +1549,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot from slightly above, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. In the middle a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it. To the right of it {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist; she reaches up, takes the coat by its collar and lifts it off the hook, holding it in front of her. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away through the open door. Plum-brown wall, a worn checked plum carpet.",
+   "prompt": "A close shot from slightly above, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. In the middle a long old double-breasted overcoat of heavy, faded grey-green wool with dark buttons, its collar fallen open, hanging empty and limp by its loop from a brass hook of a dark wooden coat stand, pale dust on its shoulders, a white envelope sticking out of its pocket; a black coat hangs behind it. To the right of it {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist; she reaches up, takes the coat by its collar and lifts it off the hook, holding it in front of her. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away through the open door. Plum-brown wall, a worn checked plum carpet.",
    "frames_from": "renders/m5/look/layout/S5.3",
    "windows": [
     2538,
@@ -1379,8 +1560,92 @@
     "2562"
    ],
    "hold_points": "renders/m5/look/pts/S5.3.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, nail polish, long nails, red fingertips, belt buckle, gold ornament, coat hanger, clothes hanger, letterhead, stamps",
    "wear": "none",
+   "fix": {
+    "2538": [
+     {
+      "poly": [
+       [
+        290,
+        368
+       ],
+       [
+        400,
+        352
+       ],
+       [
+        470,
+        390
+       ],
+       [
+        530,
+        590
+       ],
+       [
+        522,
+        640
+       ],
+       [
+        482,
+        690
+       ],
+       [
+        300,
+        690
+       ],
+       [
+        250,
+        590
+       ],
+       [
+        262,
+        470
+       ]
+      ],
+      "hue": 0.9
+     }
+    ],
+    "2562": [
+     {
+      "poly": [
+       [
+        0,
+        312
+       ],
+       [
+        70,
+        306
+       ],
+       [
+        140,
+        330
+       ],
+       [
+        248,
+        470
+       ],
+       [
+        215,
+        580
+       ],
+       [
+        175,
+        640
+       ],
+       [
+        0,
+        645
+       ]
+      ],
+      "hue": 0.9
+     }
+    ]
+   },
+   "seeds": {
+    "2538": 138,
+    "2562": 138
+   },
    "scene": "scratch/m5_review/r57/look57_stranger.json",
    "patch": [
     {
@@ -1412,17 +1677,17 @@
      "fade": 2
     }
    ],
-   "args": "--coatfix scratch/m5_review/r57/coat.json:door",
+   "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
     "cut": "S5.3g",
     "alpha": 0.45
    },
-   "signs_off": [
-    [
-     2562,
-     2577
-    ]
+   "degreen": [
+    0,
+    0,
+    1920,
+    1080
    ]
   },
   "S5.4": {
@@ -1441,7 +1706,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. In the middle, seen from behind, {follow}, her very long dark-brown hair loose down her back to her waist; she lifts a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it, and hangs it back on its hook, her hand at its collar; then she steps to the left. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left, through the open door, a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away down a dim corridor; the brown panelled door swings shut. A bare plum-brown wall.",
+   "prompt": "A close shot, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. In the middle, seen from behind, {follow}, her very long dark-brown hair loose down her back to her waist; she lifts a long old double-breasted overcoat of heavy, faded grey-green wool with dark buttons, its collar fallen open, hanging empty and limp by its loop from a brass hook of a dark wooden coat stand, pale dust on its shoulders, a white envelope sticking out of its pocket; a black coat hangs behind it, and hangs it back on its hook, her hand at its collar; then she steps to the left. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left, through the open door, a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away down a dim corridor; the brown panelled door swings shut. A bare plum-brown wall.",
    "frames_from": "renders/m5/look/layout/S5.4",
    "windows": [
     2578,
@@ -1452,15 +1717,25 @@
     "2602"
    ],
    "hold_points": "renders/m5/look/pts/S5.4.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, nail polish, long nails, red fingertips, belt buckle, gold ornament, coat hanger, clothes hanger, letterhead, stamps",
    "wear": "none",
+   "seeds": {
+    "2578": 138,
+    "2602": 138
+   },
    "scene": "scratch/m5_review/r57/look57_stranger.json",
-   "args": "--coatfix scratch/m5_review/r57/coat.json:door",
+   "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
     "cut": "S5.4g",
     "alpha": 0.45
-   }
+   },
+   "degreen": [
+    0,
+    0,
+    1920,
+    1080
+   ]
   },
   "S5.5": {
    "frames": [
@@ -1478,7 +1753,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her a pale green coat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
+   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her an old grey-green wool overcoat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
    "frames_from": "renders/m5/look/layout/S5.5",
    "windows": [
     2618,
@@ -1492,12 +1767,18 @@
    "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
    "wear": "none",
    "scene": "scratch/m5_review/r57/look57_stranger.json",
-   "args": "--coatfix scratch/m5_review/r57/coat.json:door",
+   "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
     "cut": "S5.5g",
     "alpha": 0.45
-   }
+   },
+   "degreen": [
+    0,
+    0,
+    1920,
+    1080
+   ]
   },
   "S5.6": {
    "frames": [
@@ -1538,12 +1819,18 @@
     "2796": 138
    },
    "scene": "scratch/m5_review/r57/look57_stranger.json",
-   "args": "--coatfix scratch/m5_review/r57/coat.json:door",
+   "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
     "cut": "S5.6g",
     "alpha": 0.45
-   }
+   },
+   "degreen": [
+    440,
+    0,
+    800,
+    1080
+   ]
   },
   "S5.7": {
    "frames": [
@@ -1561,7 +1848,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A wide shot from slightly above, the camera turning slowly to the right, of {look}, seen from its exit. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left {follow}, her very long dark-brown hair loose down her back to her waist, walks away from the door over a worn checked plum carpet toward the dance floor. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her, by the door, a dark coat stand with a black coat and a long pale green coat, and a Black man with very short hair in a mint-green T-shirt and khaki trousers; people at round tables on red chairs; a man in an olive T-shirt and khaki trousers stands at the edge of the floor, seen from behind. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Far off a dozen couples dance West Coast Swing: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. Dark red drapes, wall lamps, some of them cold white, a gilded plaster balcony above. Low in front a small dark table with a dark green box with a cream lid.",
+   "prompt": "A wide shot from slightly above, the camera turning slowly to the right, of {look}, seen from its exit. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left {follow}, her very long dark-brown hair loose down her back to her waist, walks away from the door over a worn checked plum carpet toward the dance floor. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her, by the door, a dark coat stand with a black coat and a long old grey-green wool overcoat, and a Black man with very short hair in a mint-green T-shirt and khaki trousers; people at round tables on red chairs; a man in an olive T-shirt and khaki trousers stands at the edge of the floor, seen from behind. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Far off a dozen couples dance West Coast Swing: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. Dark red drapes, wall lamps, some of them cold white, a gilded plaster balcony above. Low in front a small dark table with a dark green box with a cream lid.",
    "frames_from": "renders/m5/look/layout/S5.7",
    "windows": [
     2798,
@@ -1608,12 +1895,18 @@
      "soft": 1.0
     }
    ],
-   "args": "--coatfix scratch/m5_review/r57/coat.json:door",
+   "args": "--coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend",
    "signs": true,
    "over": {
     "cut": "S5.7g",
     "alpha": 0.45
-   }
+   },
+   "degreen": [
+    0,
+    380,
+    330,
+    1080
+   ]
   },
   "S5.8": {
    "frames": [
@@ -1647,7 +1940,8 @@
    "seeds": {
     "2859": 138,
     "2907": 138
-   }
+   },
+   "rings": "renders/m5/look58/rings/S5.8"
   },
   "S5.8a": {
    "frames": [
@@ -1665,11 +1959,11 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A very close shot of the joined hands of a West Coast Swing couple at waist height in {look}, long lens, very shallow focus, no faces in the picture. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left the forearms, waist and hands of a white woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans; on the right the forearms and hands of a white man with light skin in a dark charcoal wool jacket with a white shirt cuff, his thumb up and clear. Where her fingers lie on his, the fingers have begun to grow together: skin flows softly into skin, whole, smooth and pale, with no line between his and hers, strange and calm; then their hands draw apart. Real skin: pores, fine creases at the knuckles, short plain nails. Far out of focus behind them other couples dance.",
+   "prompt": "A very close shot of the joined hands of a West Coast Swing couple at waist height in {look}, macro lens, the hands in sharp focus, no faces in the picture. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left the forearms, waist and hands of a white woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans; on the right the forearms and hands of a white man with light skin in a dark charcoal wool jacket with a white shirt cuff, his thumbs up and clear, a plain heavy gold signet ring on the index finger of his right hand. Where her hand lies on his, the two have grown together like the trunks of two old trees: her knuckles and fingers run on into the back of his hand under one unbroken living skin, with the same pores, fine creases, tendons and veins crossing from one to the other; whole, healthy, calm and strange. Then their hands draw apart. Sharp real skin: pores, fine hairs, creases at the knuckles, short plain nails. Far out of focus behind them other couples dance.",
    "frames_from": "renders/m5/look/layout/S5.8a",
    "windows": [
     2919,
-    2937,
+    2940,
     2970
    ],
    "stills": [
@@ -1678,22 +1972,57 @@
     "2978"
    ],
    "hold_points": "renders/m5/look/pts/S5.8a.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, long nails, nail polish, rings, bruises, red marks, raw skin, cuts",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, long nails, nail polish, bruises, red marks, raw skin, cuts, seam, stitches, blurry hands, smooth plastic skin, soft focus on the hands",
    "wear": "scratch/codex/look55/v2b/couple_codex.blend",
+   "seeds": {
+    "2952": 138
+   },
    "mood": [
     "--grain",
     "0.001"
    ],
-   "version": "fused",
+   "version": "sculpt2",
+   "arms": {
+    "2919": "sf",
+    "2952": "sf",
+    "2978": "sf"
+   },
    "lift": 9,
-   "fuse": {
-    "hers": "renders/m5/look57/skin/S5.8a/hers/S5.8a",
-    "his": "renders/m5/look57/skin/S5.8a/his/S5.8a",
-    "ramp": [
-     2916,
-     2932
-    ],
-    "px": 40
+   "rings": "renders/m5/look58/rings/S5.8a",
+   "handkey": {
+    "key": "renders/m5/look58/key",
+    "still": "assets/gen/m5/handkey/2948_e58_s134.png",
+    "frame": 2948,
+    "rest": "renders/m5/look58/rest",
+    "gain": 1.15,
+    "broad": 20,
+    "own": true,
+    "skip": [
+     [
+      380,
+      513
+     ],
+     [
+      470,
+      512
+     ],
+     [
+      527,
+      507
+     ],
+     [
+      587,
+      460
+     ],
+     [
+      667,
+      413
+     ],
+     [
+      700,
+      397
+     ]
+    ]
    }
   },
   "S2.6": {
@@ -1782,7 +2111,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A mid-shot at eye level, the camera turning slowly, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. A dark brown panelled door in a heavy frame with a brass handle and a brass plate at its foot, a small black sign on it. In front of the door stands a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, arms folded; then she turns and walks out through the door. Next to the door a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it. {follow}, seen from behind, walks up to the coat, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. The wall is old plaster painted plum, uneven, scuffed, stained and rubbed bare in places, hairline cracks, one brass wall lamp throwing a pool of amber light; a worn checked plum carpet, trodden flat.",
+   "prompt": "A mid-shot at eye level, the camera turning slowly, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. A dark brown panelled door in a heavy frame with a brass handle and a brass plate at its foot, a small black sign on it. In front of the door stands a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, arms folded; then she turns and walks out through the door. Next to the door a long old double-breasted overcoat of heavy, faded grey-green wool with dark buttons, its collar fallen open, hanging empty and limp by its loop from a brass hook of a dark wooden coat stand, pale dust on its shoulders, a white envelope sticking out of its pocket; a black coat hangs behind it. {follow}, seen from behind, walks up to the coat, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. The wall is old plaster painted plum, uneven, scuffed, stained and rubbed bare in places, hairline cracks, one brass wall lamp throwing a pool of amber light; a worn checked plum carpet, trodden flat.",
    "frames_from": "renders/m5/look/layout/S5.2g",
    "windows": [
     2478,
@@ -1818,7 +2147,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot from slightly above, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. In the middle a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it. To the right of it {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist; she reaches up, takes the coat by its collar and lifts it off the hook, holding it in front of her. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away through the open door. Plum-brown wall, a worn checked plum carpet.",
+   "prompt": "A close shot from slightly above, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. In the middle a long old double-breasted overcoat of heavy, faded grey-green wool with dark buttons, its collar fallen open, hanging empty and limp by its loop from a brass hook of a dark wooden coat stand, pale dust on its shoulders, a white envelope sticking out of its pocket; a black coat hangs behind it. To the right of it {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist; she reaches up, takes the coat by its collar and lifts it off the hook, holding it in front of her. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away through the open door. Plum-brown wall, a worn checked plum carpet.",
    "frames_from": "renders/m5/look/layout/S5.3g",
    "windows": [
     2538,
@@ -1829,7 +2158,7 @@
     "2562"
    ],
    "hold_points": "renders/m5/look/pts/S5.3g.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, nail polish, long nails, red fingertips, belt buckle, gold ornament, coat hanger, clothes hanger, letterhead, stamps",
    "wear": "none",
    "mood": [
     "--tint",
@@ -1854,7 +2183,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. In the middle, seen from behind, {follow}, her very long dark-brown hair loose down her back to her waist; she lifts a long pale green double-breasted wool coat, old, with pale dust on its shoulders and a white envelope sticking out of its pocket, on a dark wooden coat stand with brass hooks, a black coat behind it, and hangs it back on its hook, her hand at its collar; then she steps to the left. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left, through the open door, a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away down a dim corridor; the brown panelled door swings shut. A bare plum-brown wall.",
+   "prompt": "A close shot, long lens, of a corner by the exit of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. In the middle, seen from behind, {follow}, her very long dark-brown hair loose down her back to her waist; she lifts a long old double-breasted overcoat of heavy, faded grey-green wool with dark buttons, its collar fallen open, hanging empty and limp by its loop from a brass hook of a dark wooden coat stand, pale dust on its shoulders, a white envelope sticking out of its pocket; a black coat hangs behind it, and hangs it back on its hook, her hand at its collar; then she steps to the left. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. On the left, through the open door, a Black woman of about forty with dark brown skin and a ponytail, in a cream cotton blouse with thin dark red stripes all over, body and sleeves alike, and blue jeans, seen from behind, walks away down a dim corridor; the brown panelled door swings shut. A bare plum-brown wall.",
    "frames_from": "renders/m5/look/layout/S5.4g",
    "windows": [
     2578,
@@ -1865,7 +2194,7 @@
     "2602"
    ],
    "hold_points": "renders/m5/look/pts/S5.4g.json",
-   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, nail polish, long nails, red fingertips, belt buckle, gold ornament, coat hanger, clothes hanger, letterhead, stamps",
    "wear": "none",
    "mood": [
     "--tint",
@@ -1890,7 +2219,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her a pale green coat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
+   "prompt": "A close shot, long lens, shallow focus, of a woman at the exit door of {look}. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. {follow}, in profile, facing left, her very long dark-brown hair loose down her back to her waist, puts her right hand on the brass handle of a dark brown panelled door and stands still; in her left hand, low, she holds a dark phone face down. An ordinary, tired face, eyes lowered. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Real skin on her hands: pores, fine creases at the knuckles, short plain nails. Behind her an old grey-green wool overcoat and a black coat on a coat stand, red chairs, all out of focus; low in front on the right the blurred corner of a small table with a dark green box.",
    "frames_from": "renders/m5/look/layout/S5.5g",
    "windows": [
     2618,
@@ -1967,7 +2296,7 @@
     "lead2"
    ],
    "keep_objects": [],
-   "prompt": "A wide shot from slightly above, the camera turning slowly to the right, of {look}, seen from its exit. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. On the left {follow}, her very long dark-brown hair loose down her back to her waist, walks away from the door over a worn checked plum carpet toward the dance floor. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her, by the door, a dark coat stand with a black coat and a long pale green coat, and a Black man with very short hair in a mint-green T-shirt and khaki trousers; people at round tables on red chairs; a man in an olive T-shirt and khaki trousers stands at the edge of the floor, seen from behind. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Far off a dozen couples dance West Coast Swing: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. Dark red drapes, wall lamps, some of them cold white, a gilded plaster balcony above. Low in front a small dark table with a dark green box with a cream lid.",
+   "prompt": "A wide shot from slightly above, the camera turning slowly to the right, of {look}, seen from its exit. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Close to the woman in the navy shirt stands a slim man with a shaved head and very pale skin, in a plain pale grey cotton shirt and plain pale grey trousers that crease at the elbows and the waist; his face is calm, vague and unfinished, smooth, as if nobody had got round to the eyes and the mouth. He moves with her, a step behind her. On the left {follow}, her very long dark-brown hair loose down her back to her waist, walks away from the door over a worn checked plum carpet toward the dance floor. The same white woman with fair skin from first to last. Her clothes are ordinary worn cotton that creases at the elbows and the waist; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind her, by the door, a dark coat stand with a black coat and a long old grey-green wool overcoat, and a Black man with very short hair in a mint-green T-shirt and khaki trousers; people at round tables on red chairs; a man in an olive T-shirt and khaki trousers stands at the edge of the floor, seen from behind. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. Far off a dozen couples dance West Coast Swing: ordinary men and women of many ages in everyday clothes, each with their own face, hair and skin tone from first to last, many of them Black with dark brown skin. Dark red drapes, wall lamps, some of them cold white, a gilded plaster balcony above. Low in front a small dark table with a dark green box with a cream lid.",
    "frames_from": "renders/m5/look/layout/S5.7g",
    "windows": [
     2798,

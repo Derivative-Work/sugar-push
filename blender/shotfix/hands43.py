@@ -436,6 +436,30 @@ def material(C, name):
         nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 700.0; nz.inputs["Detail"].default_value = 3.0; L(ra.outputs["Vector"], nz.inputs["Vector"])
         bp = N("ShaderNodeBump"); bp.inputs["Strength"].default_value = C["bump"]; bp.inputs["Distance"].default_value = .0006
         L(nz.outputs[0], bp.inputs["Height"]); L(bp.outputs["Normal"], bs.inputs["Normal"])
+    if C.get("fine"):                             # (S5.8a, human interventions 142: skin that isn't one even tone: blotches of red, fine unevenness, the skin's own small cells and folds; only where a shot's settings ask for it)
+        ra = N("ShaderNodeAttribute"); ra.attribute_name = "rest43"; s = float(C["fine"]); tot = None
+        for sc_, de, am in ((55.0, 3.0, .34), (210.0, 3.0, .20), (900.0, 2.0, .12)):
+            nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = sc_; nz.inputs["Detail"].default_value = de; L(ra.outputs["Vector"], nz.inputs["Vector"])
+            mu = N("ShaderNodeMath"); mu.operation = "MULTIPLY_ADD"; mu.inputs[1].default_value = 2 * am * s; mu.inputs[2].default_value = -am * s; L(nz.outputs[0], mu.inputs[0])
+            if tot is None: tot = mu
+            else: ad = N("ShaderNodeMath"); L(tot.outputs[0], ad.inputs[0]); L(mu.outputs[0], ad.inputs[1]); tot = ad
+        cx = N("ShaderNodeCombineXYZ")
+        for i, w in enumerate((.42, 1.0, 1.0)):    # (red varies least: darker places are redder)
+            mu = N("ShaderNodeMath"); mu.operation = "MULTIPLY_ADD"; mu.inputs[1].default_value = w; mu.inputs[2].default_value = 1.0; L(tot.outputs[0], mu.inputs[0]); L(mu.outputs[0], cx.inputs[i])
+        vm = N("ShaderNodeVectorMath"); vm.operation = "MULTIPLY"; L(ca.outputs["Color"], vm.inputs[0]); L(cx.outputs[0], vm.inputs[1])
+        for q in ("Base Color", "Emission Color"):
+            for l in list(bs.inputs[q].links): nt.links.remove(l)
+            L(vm.outputs[0], bs.inputs[q])
+        prev = None
+        for kind, sc_, st, di in (("V", 620.0, .55, .00022), ("V", 1500.0, .45, .00012), ("N", 130.0, .5, .0009)):
+            if kind == "V": tx = N("ShaderNodeTexVoronoi"); tx.feature = "DISTANCE_TO_EDGE"
+            else: tx = N("ShaderNodeTexNoise"); tx.inputs["Detail"].default_value = 5.0
+            tx.inputs["Scale"].default_value = sc_; L(ra.outputs["Vector"], tx.inputs["Vector"]); bp = N("ShaderNodeBump"); bp.inputs["Strength"].default_value = min(1.0, st * s); bp.inputs["Distance"].default_value = di * s
+            L(tx.outputs[0], bp.inputs["Height"])
+            if prev is not None: L(prev.outputs["Normal"], bp.inputs["Normal"])
+            prev = bp
+        for l in list(bs.inputs["Normal"].links): nt.links.remove(l)
+        L(prev.outputs["Normal"], bs.inputs["Normal"])
     return m
 
 
@@ -471,7 +495,7 @@ def pair(SA, SB, C, name):
     """the two hands as one skin; returns the object and a report"""
     t0 = time.time(); rep = {}; tm = []; tk = lambda n: tm.append([n, round(time.time() - t0, 1)])
     _prep(SA); _prep(SB); tk("prep")
-    h = C["voxel_mm"] / 1000; k = C["k_mm"] / C["voxel_mm"]; band = max(k, 3) + 3
+    h = C["voxel_mm"] / 1000; k = C["k_mm"] / C["voxel_mm"]; band = max(k, 3, C["close_mm"] / C["voxel_mm"] + 3) + 3        # (as wide as the filling reaches, too)
     P = np.vstack([SA["Xc"], SB["Xc"]]); lo = P.min(0) - .004 - k / 4 * h; hi = P.max(0) + .004 + k / 4 * h
     shape = tuple(int(x) for x in np.ceil((hi - lo) / h) + 1); rep["grid"] = shape
     fA, fB = _levelset(SA, lo, h, shape, band), _levelset(SB, lo, h, shape, band)
@@ -484,7 +508,7 @@ def pair(SA, SB, C, name):
         rep["close_sign"] = [float(np.median((a - F)[np.abs(F) < 1]))]
         tk("closed"); w = 1 - _ss(np.maximum(fA, fB), *(x / C["voxel_mm"] for x in C["close_near_mm"]))
         w[np.abs(F) > 8] = 0; tk("near"); ii = np.argwhere(w > 0); pp = lo + ii * h; dt = np.full(len(ii), 1.0)
-        for S_ in (SA, SB):                      # (never a web to a thumb)
+        for S_ in ((SA,) if C.get("thumb_free") == "B" else (SA, SB)):                      # (never a web to a thumb; "thumb_free": "B", but to hers, hidden behind the join)
             for q0, q1 in zip(S_["PJ"]["Thumb"][:-1], S_["PJ"]["Thumb"][1:]):
                 e_ = q1 - q0; u_ = np.clip((pp - q0) @ e_ / (e_ @ e_), 0, 1); dt = np.minimum(dt, np.linalg.norm(pp - q0 - u_[:, None] * e_, axis=1))
         w[tuple(ii.T)] *= _ss(dt * 1000, 20, 30).astype(np.float32); rep["close_vox"] = int((w > .01).sum())

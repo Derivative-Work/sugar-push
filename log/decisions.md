@@ -5331,3 +5331,11 @@ Production log 243; human interventions 124, 141.
 - **The hands grow together in the picture itself** (`fuse.py`), not by the generator's own mistakes: smooth skin, no strings, no red.
 - **One exception to the render's brightness:** S5.8a, nine times brighter than installed, because there the installed picture is a hole and the cut's subject can't be seen. To be checked where S6.4 comes (also nearly black).
 - **Shown to the human before chorus 2,** where the leads change on every turn.
+
+## 261. The hands are ours, their skin is a photograph's; and the undercurrents are checked shot by shot (2026-12-29)
+
+Human interventions 142; production log 244.
+- **Merged hands are never generated and never blurred:** sculpted in the render, one sharp still's skin carried over them. Holds for S6.4, S9.8, S11 and the ending. No red, no dark gaps.
+- **Rings:** a plain gold signet on every lead's right index finger; hers on the left ring finger, gone from S5.2 on (the counter's 2025); S6.2 shows the pale band. As rendered, laid over the take: props hold still while bodies drift (brief).
+- **The door coat is Codex's** (`scratch/codex/look55/coat_v2`), also due in S1.3 and S11.6 (thick dust).
+- **Every section is checked against the brief's motif table before it is sent.**

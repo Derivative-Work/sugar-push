@@ -48,7 +48,7 @@ def tape(im, s, f, S):
 def main(a, b, out, mbit):
     out.parent.mkdir(parents=True, exist_ok=True)
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-ss", f"{a / 30:.4f}", "-t", f"{(b - a + 1) / 30:.4f}", "-i",
-                            str(ROOT / "audio/track/sugar-push-draft.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{mbit}M", "-maxrate", f"{mbit * 1.6}M", "-bufsize", f"{mbit * 2}M", "-vf",
+                            str(ROOT / "audio/postfilter/sugar-push-master-2026-12-29-deslopped.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{mbit}M", "-maxrate", f"{mbit * 1.6}M", "-bufsize", f"{mbit * 2}M", "-vf",
                             "scale=out_color_matrix=bt709", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", "-movflags",
                             "+faststart", str(out)], stdin=subprocess.PIPE)
     n = {}

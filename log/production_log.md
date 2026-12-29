@@ -49662,3 +49662,70 @@ S5.1's and S5.2's movement was measured before their last steadying. S5.2 to S5.
 - `m5_look_take_S5-2_S5-1g_v2f`: "Power, whole run: 249 s; GPU 17.484 Wh, mean 252.8 W, peak 578.36 W, peak 31991.0 MiB; UPS 34.328 Wh, mean 466.5 W, peak 882.0 W, 0 failed"
 - `m5_look_take_S5-6_v2g`: "Power, whole run: 159 s; GPU 14.82 Wh, mean 333.5 W, peak 579.73 W, peak 31927.0 MiB; UPS 23.365 Wh, mean 481.9 W, peak 792.0 W, 6 failed"
 - `m5_look_render_v2` was stopped after both its first shots failed; no summary. The clothes builds, two test frames of S5.2, `steady.py`, `mood.py`, `fuse.py` and the edit weren't power-logged.
+
+## 244. 2026-12-29 — M5: the merged hands sculpted instead of blurred, a tailored coat, the rings and the clock (decisions 261; human interventions 142; Blender 5.2, Codex, Wan 2.2, LTX-2.5, FLUX.2 [dev])
+
+08:38 to 13:46. 0:11 to 1:40 sent again.
+
+**The hands (S5.8a), after the ending's method**
+- The two hands are one sculpted surface (`blender/shotfix/hands44.py`, now with settings keyed over the shot): the skins run together from 2926 to 2946. New in `hands43.py`: a gap can be closed further ("close_mm" beyond the old search band; "thumb_free"), and uneven skin ("fine"). S12's and S9.8's settings don't use either.
+- One sharp still of 2948 by FLUX.2 (`scripts/m5/handkey.py`), third round, strength 0.58, seed 134. The first round was too smooth; the second drew inflamed knuckles and dark veins, and none of it is used.
+- `scripts/m5/handcarry.py` lays that still's fine light and shade on every frame, by the points of the undeformed skin, almost without its colour, and sets the sculpted hands themselves into the generated take: the take had opened dark reddish gaps that read as wounds. Aligned over time: jerk 0.78 px against the render's 0.74 (1.41 before).
+- **Second version, the human's idea:** `scripts/m5/mosh.py`, a video decoder's mistakes on the hands only (stale blocks moved on, corrections lost).
+
+**The coat:** made by Codex in two rounds (briefs: `scratch/codex/look55/coat/BRIEF.md`, `NOTES2.md`; answers in `log/codex/`): lapels, fallen collar, flat sleeves, loop, heavy wool, the envelope in the pocket. It follows her hand; Codex measured no contact with body or stand. S5.2 to S5.7 rendered, stilled and generated again. The light pass takes colour from the installed picture, where the coat is mint; held back ("degreen").
+
+**The rings (brief: the signet; hers and the clock).** Built 2026-12-01, switched off until the hold was chosen (decisions 149), then forgotten. A count of what every camera sees on each finger (`scratch/m5_review/r58/ringcount.py`) chose his right index and her left ring finger. Rendered alone and laid on the generated hands, only where a finger lies under them; hidden at S2.7 939-958, where none was drawn. On 16 cuts. S1.4's clock had four hands; our render's 9:00 is back.
+
+**Audit of the eight motifs to 1:40:** the folded note at S3.1 and the DJ watching his monitor (S2.5, S5.6) were never built; asked. The others are there.
+
+**Faults found in cuts already sent, fixed:** a raw-looking spot on his thumb (S2.2, 543-560), a lump under her hand (S5.1, 2399-2414), her garbled hand (S2.8, 1047-1053). From here on hands are checked close up in every cut.
+
+**Slips:** a command of the agent's contained the deletion of its own ring tests; refused by the permission check, nothing lost.
+
+**Faults left:** her ring is a few pixels wide in most shots; his thumb has a faint second outline at 2921; a pale patch under the coat's pocket at 2562; the coat's sleeve is mottled at 1:25.
+
+**Sent:** `verse1_to_verse2.mp4`, `verse2_better_quality.mp4`, `hands_A.mp4` (in the cut), `hands_B.mp4`, all in `renders/m5/look/reel/`.
+
+**Power:**
+- `m5_look58_hands1`: "Power, whole run: 232 s; GPU 1.535 Wh, mean 23.8 W, peak 364.49 W, peak 6967.0 MiB; UPS 10.254 Wh, mean 157.1 W, peak 522.0 W, 1 failed"
+- `m5_look58_hands2`: "Power, whole run: 187 s; GPU 1.792 Wh, mean 34.4 W, peak 351.02 W, peak 12932.0 MiB; UPS 10.49 Wh, mean 207.2 W, peak 531.0 W, 3 failed"
+- `m5_look58_ringid`: "Power, whole run: 745 s; GPU 9.738 Wh, mean 47.0 W, peak 128.46 W, peak 18949.0 MiB; UPS 54.618 Wh, mean 263.4 W, peak 396.0 W, 0 failed"
+- `m5_look58_ringtest`: "Power, whole run: 202 s; GPU 3.18 Wh, mean 56.8 W, peak 363.27 W, peak 14593.0 MiB; UPS 13.894 Wh, mean 248.4 W, peak 621.0 W, 2 failed"
+- `m5_look58_ringtest2`: "Power, whole run: 247 s; GPU 3.148 Wh, mean 45.8 W, peak 281.45 W, peak 14216.0 MiB; UPS 19.574 Wh, mean 285.8 W, peak 576.0 W, 0 failed"
+- `m5_look58_q1`: "Power, whole run: 4740 s; GPU 129.733 Wh, mean 98.5 W, peak 388.03 W, peak 26684.0 MiB; UPS 449.583 Wh, mean 338.4 W, peak 702.0 W, 1 failed"
+- `m5_look_stills_S5-8a_v3a`: "Power, whole run: 376 s; GPU 41.039 Wh, mean 391.8 W, peak 583.21 W, peak 30204.0 MiB; UPS 65.452 Wh, mean 661.8 W, peak 864.0 W, 2 failed"
+- `m5_look_render_v3door`: "Power, whole run: 1711 s; GPU 115.677 Wh, mean 243.3 W, peak 409.96 W, peak 26147.0 MiB; UPS 225.158 Wh, mean 468.7 W, peak 738.0 W, 1 failed"
+- `m5_look58_hands4`: "Power, whole run: 277 s; GPU 22.029 Wh, mean 286.4 W, peak 385.99 W, peak 25901.0 MiB; UPS 40.035 Wh, mean 518.6 W, peak 693.0 W, 0 failed"
+- `m5_look58_hands5`: "Power, whole run: 247 s; GPU 18.085 Wh, mean 263.3 W, peak 409.96 W, peak 19764.0 MiB; UPS 34.363 Wh, mean 503.1 W, peak 675.0 W, 0 failed"
+- `m5_look58_hands6`: "Power, whole run: 262 s; GPU 20.035 Wh, mean 274.9 W, peak 400.68 W, peak 26149.0 MiB; UPS 37.039 Wh, mean 538.1 W, peak 738.0 W, 0 failed"
+- `m5_look58_hands7`: "Power, whole run: 171 s; GPU 6.375 Wh, mean 136.2 W, peak 577.68 W, peak 31870.0 MiB; UPS 17.335 Wh, mean 350.1 W, peak 747.0 W, 0 failed"
+- `m5_look_stills_S5-2_S5-3_S5-4_S5-5_v3b`: "Power, whole run: 861 s; GPU 106.035 Wh, mean 442.8 W, peak 581.04 W, peak 32040.0 MiB; UPS 147.622 Wh, mean 700.0 W, peak 756.0 W, 28 failed"
+- `m5_look_stills_S5-6_S5-7_v3c`: "Power, whole run: 542 s; GPU 65.857 Wh, mean 436.5 W, peak 582.01 W, peak 31560.0 MiB; UPS 87.79 Wh, mean 715.4 W, peak 774.0 W, 24 failed"
+- `m5_look_stills_S5-2_v3d`: "Power, whole run: 255 s; GPU 29.798 Wh, mean 419.1 W, peak 576.9 W, peak 30752.0 MiB; UPS 40.607 Wh, mean 707.3 W, peak 765.0 W, 9 failed"
+- `m5_look58_ring58a`: "Power, whole run: 21 s; GPU 0.161 Wh, mean 27.7 W, peak 35.31 W, peak 476.0 MiB; UPS 0.691 Wh, mean 145.6 W, peak 153.0 W, 0 failed"
+- `m5_look58_q4`: "Power, whole run: 1740 s; GPU 37.738 Wh, mean 78.1 W, peak 385.13 W, peak 26557.0 MiB; UPS 137.097 Wh, mean 289.8 W, peak 711.0 W, 1 failed"
+- `m5_look_stills_S5-8a_v4a`: "Power, whole run: 348 s; GPU 40.018 Wh, mean 412.8 W, peak 580.36 W, peak 29902.0 MiB; UPS 55.078 Wh, mean 702.1 W, peak 765.0 W, 11 failed"
+- `m5_look_stills_S5-8a_v4b`: "Power, whole run: 377 s; GPU 46.259 Wh, mean 440.5 W, peak 578.38 W, peak 29494.0 MiB; UPS 63.537 Wh, mean 717.0 W, peak 774.0 W, 12 failed"
+- `m5_look_stills_S5-8a_v4c`: "Power, whole run: 135 s; GPU 15.659 Wh, mean 414.6 W, peak 576.67 W, peak 29496.0 MiB; UPS 21.515 Wh, mean 669.2 W, peak 783.0 W, 1 failed"
+- `m5_look58_letter`: "Power, whole run: 337 s; GPU 9.754 Wh, mean 103.9 W, peak 239.5 W, peak 17754.0 MiB; UPS 29.371 Wh, mean 319.2 W, peak 513.0 W, 1 failed"
+- `m5_look_stills_S5-3_S5-4_v4d`: "Power, whole run: 437 s; GPU 53.273 Wh, mean 437.8 W, peak 579.52 W, peak 31344.0 MiB; UPS 72.911 Wh, mean 685.9 W, peak 774.0 W, 11 failed"
+- `m5_look_take_S5-2_S5-5_S5-6_S5-7_v5a`: "Power, whole run: 392 s; GPU 37.793 Wh, mean 346.1 W, peak 579.94 W, peak 32046.0 MiB; UPS 56.827 Wh, mean 618.6 W, peak 801.0 W, 10 failed"
+- `m5_look58_key`: "Power, whole run: 262 s; GPU 2.438 Wh, mean 33.4 W, peak 366.89 W, peak 6850.0 MiB; UPS 18.546 Wh, mean 257.6 W, peak 648.0 W, 0 failed"
+- `m5_handkey`: "Power, whole run: 277 s; GPU 31.028 Wh, mean 401.7 W, peak 579.26 W, peak 32040.0 MiB; UPS 48.754 Wh, mean 628.6 W, peak 900.0 W, 0 failed"
+- `m5_look58_rest`: "Power, whole run: 1183 s; GPU 16.6 Wh, mean 50.5 W, peak 102.91 W, peak 29067.0 MiB; UPS 84.727 Wh, mean 260.6 W, peak 396.0 W, 2 failed"
+- `m5_look_take_S5-3_S5-4_v5b`: "Power, whole run: 137 s; GPU 8.853 Wh, mean 231.1 W, peak 577.18 W, peak 31910.0 MiB; UPS 14.953 Wh, mean 408.5 W, peak 756.0 W, 0 failed"
+- `m5_handkey2`: "Power, whole run: 291 s; GPU 37.349 Wh, mean 460.4 W, peak 580.51 W, peak 31332.0 MiB; UPS 51.931 Wh, mean 661.5 W, peak 765.0 W, 1 failed"
+- `m5_look_take_S5-8a_v5c`: "Power, whole run: 136 s; GPU 10.606 Wh, mean 278.8 W, peak 577.96 W, peak 31850.0 MiB; UPS 19.182 Wh, mean 496.7 W, peak 873.0 W, 0 failed"
+- `m5_handkey3`: "Power, whole run: 247 s; GPU 30.897 Wh, mean 448.4 W, peak 580.83 W, peak 32006.0 MiB; UPS 45.435 Wh, mean 672.9 W, peak 864.0 W, 1 failed"
+- Codex's two runs, the scene probes and exports, `steady.py`, `mood.py`, `handcarry.py`, `mosh.py`, the ring overlays and the edits weren't power-logged.
+
+## 245. 2026-12-29 — The human's new master, post-filtered (human interventions 143; music-deslop at bb374a4, checkpoint m6f_10k)
+
+- **In:** `~/Downloads/sugar-push.wav`, copied to `audio/track/sugar-push-master-2026-12-29.wav` (sha256 `1fa28b98...`; 48 kHz stereo float, 258.0 s, peak -1.04 dBFS). The draft stays.
+- **Against the draft:** 0 samples of lag in 21 windows over the whole song; the extra 2.76 s are silence at the end. The instructor's calls: all five segments within 2 to 6 ms of the draft's by envelope, 5 to 6 dB louder. So the timing map, cuts and counts hold.
+- **Post-filter, full strength** (decisions 7): `postfilter.infer --in audio/track/sugar-push-master-2026-12-29.wav --out audio/postfilter/sugar-push-master-2026-12-29-deslopped.wav --ckpt ../music-deslop-data/release/m6f_10k.safetensors --source suno`. Same length, 0 lag, peak -0.39 dBFS, -14.0 LUFS.
+- **The filter's own fallback:** 0:00.0-0:02.7 at 90 % of its change, 3:53.3-3:58.7 at 85 %, and **1:40.4-1:47.2 passed through unprocessed** (the draft kept 69 % at 1:41.8-1:46.1). Told to the human.
+- `scripts/m5/look_edit.py` and `config/timing.json` (`review_audio`) use the filtered master from here on; `master` there stays the draft, which the timing map was measured on.
+
+**Power:** `m5_master_postfilter`: "Power, whole run: 36 s; GPU 2.055 Wh, mean 200.4 W, peak 551.31 W, peak 4252.0 MiB; UPS 3.443 Wh, mean 390.7 W, peak 720.0 W, 0 failed"

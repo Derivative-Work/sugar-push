@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S5-2_S5-3_S5-4_S5-5_v3b",
+  "run": {
+    "window": [
+      "2026-12-29T11:10:23-05:00",
+      "2026-12-29T11:24:45-05:00"
+    ],
+    "seconds": 861.4,
+    "gpu": {
+      "energy_wh": 106.035,
+      "samples": 862,
+      "peak_power_w": 581.04,
+      "mean_power_w": 442.8,
+      "peak_mem_mib": 32040.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 147.622,
+      "samples": 815,
+      "failed_samples": 28,
+      "peak_power_w": 756.0,
+      "mean_power_w": 700.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T11:10:26-05:00",
+        "2026-12-29T11:24:42-05:00"
+      ],
+      "seconds": 856.0,
+      "gpu": {
+        "energy_wh": 105.921,
+        "samples": 855,
+        "peak_power_w": 581.04,
+        "mean_power_w": 445.9,
+        "peak_mem_mib": 32040.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 147.37,
+        "samples": 813,
+        "failed_samples": 28,
+        "peak_power_w": 756.0,
+        "mean_power_w": 701.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S5.2 --span 2478-2494 --arms st --seed 139\" \"join S5.2 --span 2478-2494 --arms st --seed 139 --more\" \"run S5.2 --span 2526-2542 --arms st --seed 139\" \"join S5.2 --span 2526-2542 --arms st --seed 139 --more\" \"run S5.3 --span 2538-2554 --arms st --seed 139\" \"join S5.3 --span 2538-2554 --arms st --seed 139 --more\" \"run S5.3 --span 2562-2578 --arms st --seed 139\" \"join S5.3 --span 2562-2578 --arms st --seed 139 --more\" \"run S5.4 --span 2578-2594 --arms st --seed 139\" \"join S5.4 --span 2578-2594 --arms st --seed 139 --more\" \"run S5.4 --span 2602-2618 --arms st --seed 139\" \"join S5.4 --span 2602-2618 --arms st --seed 139 --more\" \"run S5.5 --span 2618-2634 --arms st --seed 139\" \"join S5.5 --span 2618-2634 --arms st --seed 139 --more\" \"run S5.5 --span 2650-2666 --arms st --seed 139\" \"join S5.5 --span 2650-2666 --arms st --seed 139 --more\""
+    }
+  ]
+}

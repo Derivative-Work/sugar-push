@@ -15,6 +15,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+cv2.setNumThreads(1)                                                                        # (OpenCV's own threads and the forked workers below hang each other)
 ROOT = Path(__file__).resolve().parents[2]
 C = json.loads((ROOT / "config/m5_look.json").read_text())
 O = ROOT / C["out"]
@@ -153,6 +154,134 @@ def sign(s, f):
     return np.array(P)
 
 
+def ring_masks(s, f, d, B):
+    """each ring's own mask at 1920 x 1080 {whose: (mask, x, y)}: the pass shows them all white, the render's log says where each one is (B: {whose: [x0, x1, y0, y1] of the picture, y from below})"""
+    m = cv2.imread(str(d / f"mask/{s}/{f:04d}.png"))
+    if m is None:
+        return {}
+    k = np.clip((m[:, :, :3].min(2).astype(np.float32) / 255 - .12) / .7, 0, 1)
+    yy, xx = np.mgrid[:1080, :1920]
+    n = sorted(B)
+    c = {w: ((B[w][0] + B[w][1]) * 960, (2 - B[w][2] - B[w][3]) * 540) for w in n}
+    D = np.stack([np.hypot(xx - c[w][0], yy - c[w][1]) / max((B[w][1] - B[w][0]) * 960, (B[w][3] - B[w][2]) * 540, 4) for w in n])
+    who = D.argmin(0)
+    o = {}
+    for i, w in enumerate(n):
+        q = k * (who == i) * (D[i] < 2.2)
+        if (q > .4).sum() >= 9:
+            ys, xs = np.nonzero(q > .4)
+            o[w] = (q, float(xs.mean()), float(ys.mean()))
+    return o
+
+
+def ring_one(q):
+    """for each ring of a frame: where the generated hand is against our render's there (the flow between the two pictures, flattened to their edges, its median), and whether there is a finger under it (skin where our render has it)"""
+    import mood
+    s, f, seed, d, B = q
+    cv2.setNumThreads(1)
+    R = ring_masks(s, f, d, B)
+    if not R:
+        return f, {}
+    t = cv2.imread(str(O / f"steady/{s}_s{seed}/{f:04d}.png"))
+    t = cv2.resize(t, (1920, 1080), interpolation=cv2.INTER_AREA) if t.shape[1] != 1920 else t[:1080]
+    lay = cv2.resize(cv2.imread(str(O / f"layout/{s}/{f:04d}.png"))[:, :, :3], (1920, 1080), interpolation=cv2.INTER_CUBIC)
+    lab = lambda x: cv2.cvtColor(x.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+    ref = cv2.imread(str(O / f"light/{s}/{f:04d}.png"))
+    A = lab(mood.mood(lay, ref, {**mood.C["looks"]["base"], **mood.C["looks"]["D"], "grain": 0.0}, f))
+    T = lab(cv2.imread(str(O / f"final/{s}/{f:04d}.png"))[:1080])
+    o = {}
+    for w, (k, x, y) in R.items():
+        a, b = int(np.clip(x - 80, 0, 1920 - 160)), int(np.clip(y - 80, 0, 1080 - 160))
+        e = []
+        for im in (lay, t):
+            z = np.log(cv2.cvtColor(im[b:b + 160, a:a + 160], cv2.COLOR_BGR2GRAY).astype(np.float32) + 4)
+            z = cv2.GaussianBlur(z, (0, 0), 1.2) - cv2.GaussianBlur(z, (0, 0), 18)
+            e.append(np.clip(z / (np.abs(z).mean() * 5 + 1e-3) * 127 + 128, 0, 255).astype(np.uint8))
+        v = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(e[0], e[1], None)
+        r = np.hypot(*np.mgrid[-80:80, -80:80]) < 45
+        dx, dy = float(np.clip(np.median(v[..., 0][r]), -16, 16)), float(np.clip(np.median(v[..., 1][r]), -16, 16))
+        kk = (k > .3).astype(np.uint8)
+        ann = (cv2.dilate(kk, np.ones((23, 23), np.uint8)) - cv2.dilate(kk, np.ones((5, 5), np.uint8))) > 0
+        hand = ann & (A[..., 0] > np.percentile(A[..., 0][ann], 45))                        # (the brighter part round the ring in our render: the finger)
+        G = cv2.warpAffine(T, np.float32([[1, 0, -dx], [0, 1, -dy]]), (1920, 1080), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        g = np.abs(np.log((G[..., 0] + 4) / (A[..., 0] + 4))) + np.hypot(G[..., 1] - A[..., 1], G[..., 2] - A[..., 2]) / 28
+        o[w] = (dx, dy, float((g[hand] < .55).mean()) if hand.any() else 0.)
+    return f, o
+
+
+def rings(s, seed=SEED):
+    """the rings of the undercurrent (brief; human interventions 142, decisions 261), as rendered (props hold still while bodies drift): lit by the hall, under the same light pass as the take, laid on the generated hand, which
+    lies a few pixels beside our render's; shown only where that hand has a finger there"""
+    import ast
+    from concurrent.futures import ProcessPoolExecutor
+    d = ROOT / C["shots"][s]["rings"]
+    a, b = C["shots"][s]["cut"]
+    B = {}
+    for l in Path(str(d) + ".log").read_text().splitlines():
+        if l.startswith("RINGPASS "):
+            r = l.split(" ", 2)[2]
+        elif l.startswith(f"LOOK51 mask {s} "):                                             # (the song's frame is in this line; the one above has the scene's, another clock while the tape is held)
+            B[int(l.split()[3])] = {n.split("_ring_")[1].split(".")[0]: v for n, v in ast.literal_eval(r)}
+    only = C["shots"][s].get("rings_who")
+    F = [f for f in range(a, b + 1) if f in B]
+    with ProcessPoolExecutor(12) as ex:
+        E = dict(ex.map(ring_one, [(s, f, seed, d, B[f]) for f in F]))
+    J = {f: {} for f in F}
+    X = np.arange(a - 8, b + 9)
+    for w in sorted({w for e in E.values() for w in e}):
+        if only and w not in only:
+            continue
+        v = np.array([E[f][w][2] if f in E and w in E[f] else 0. for f in X])
+        on = (np.convolve(np.pad(v, 3, mode="edge"), np.ones(7) / 7, "valid") > .5).astype(np.uint8)
+        for q in C["shots"][s].get("rings_off", {}).get(w, []):                             # (looked at by eye: the generator drew no finger there, over a floor as brown as skin)
+            on[(X >= q[0]) & (X <= q[1])] = 0
+        on = cv2.morphologyEx(cv2.morphologyEx(on[None], cv2.MORPH_CLOSE, np.ones((1, 7), np.uint8)), cv2.MORPH_OPEN, np.ones((1, 9), np.uint8))[0]
+        sh = np.convolve(np.pad(on.astype(float), 2, mode="edge"), np.ones(5) / 5, "valid")
+        Q = [(f, *E[f][w][:2]) for f in F if w in E[f]]
+        for f, dx, dy in Q:                                                                 # the offset smoothed over the frames beside it, without the wild ones
+            near = [q for q in Q if abs(q[0] - f) <= 6]
+            u = np.array([q[1:] for q in near])
+            g = np.exp(-.5 * ((np.array([q[0] for q in near]) - f) / 2.5) ** 2) * (np.abs(u - np.median(u, 0)).max(1) < 5)
+            J[f][w] = (*((u * g[:, None]).sum(0) / g.sum() if g.sum() > 0 else np.median(u, 0)), float(sh[f - X[0]]))
+        print("RINGS", s, w, "seen in", len(Q), "frames, shown in", int(sum(sh[f - X[0]] > .5 for f, _, _ in Q)), "| offset up to", round(max(float(np.hypot(*J[f][w][:2])) for f, _, _ in Q), 1), "px")
+    with ProcessPoolExecutor(12) as ex:
+        list(ex.map(ring_lay, [(s, f, d, B[f], J[f]) for f in F if any(q[2] > 0 for q in J[f].values())]))
+
+
+def ring_lay(j):
+    import mood
+    s, f, d, B, Q = j
+    cv2.setNumThreads(1)
+    p = O / f"final/{s}/{f:04d}.png"
+    im = cv2.imread(str(p)).astype(np.float32)
+    lit = cv2.imread(str(d / f"lit/{s}/{f:04d}.png"))[:, :, :3]
+    R = ring_masks(s, f, d, B)
+    k = np.clip(sum(q[0] for q in R.values()), 0, 1)
+    G = cv2.resize(cv2.imread(str(O / f"layout/{s}/{f:04d}.png"))[:, :, :3], (1920, 1080), interpolation=cv2.INTER_CUBIC)
+    e = cv2.GaussianBlur(cv2.dilate(k, np.ones((9, 9), np.uint8)), (0, 0), 2)[..., None]
+    n = mood.mood((G * (1 - e) + lit * e).astype(np.uint8), cv2.imread(str(O / f"light/{s}/{f:04d}.png")), {**mood.C["looks"]["base"], **mood.C["looks"]["D"], "grain": 0.0}, f).astype(np.float32)
+    n = cv2.resize(n, (im.shape[1], im.shape[0])) if n.shape != im.shape else n
+    y = cv2.cvtColor(lit, cv2.COLOR_BGR2GRAY).astype(np.float32) + 3                        # the metal's own play of light, which the light pass flattens
+    n = np.clip(n * np.clip((y / cv2.GaussianBlur(y, (0, 0), 5)) ** .9, .35, 2.6)[..., None], 0, 255)
+    for w, (dx, dy, show) in Q.items():
+        if w not in R or show <= 0:
+            continue
+        M = np.float32([[1, 0, dx], [0, 1, dy]])
+        z = show * cv2.warpAffine(R[w][0].astype(np.float32), M, (1920, 1080), flags=cv2.INTER_LINEAR)[..., None]
+        im = im * (1 - z) + cv2.warpAffine(n, M, (1920, 1080), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * z
+    cv2.imwrite(str(p), np.clip(im + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+def hand_one(q):
+    import handcarry
+    s, z, F, c, d, sh = q
+    K = handcarry.load(ROOT / z["key"], ROOT / z["still"], z["frame"], ROOT / z["rest"], z["gain"], z.get("skip", ()), z.get("broad", 17))
+    K["own"] = z.get("own", False)
+    K["shift"], K["mid"] = sh["shift"], sh["mid"]
+    for f in F:
+        cv2.imwrite(str(d / f"{f:04d}.png"), handcarry.carry(f, cv2.imread(str(c / f"{f:04d}.png")), cv2.imread(str(O / f"layout/{s}/{f:04d}.png")), K), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
 def finish(s, seed=SEED):
     a, b = C["shots"][s]["cut"]
     t = O / f"steady/{s}_s{seed}"
@@ -176,9 +305,37 @@ def finish(s, seed=SEED):
                 w = float(np.clip((f - z["ramp"][0]) / (z["ramp"][1] - z["ramp"][0]), 0, 1))
                 cv2.imwrite(str(d / f"{f:04d}.png"), np.clip(fuse.one(im, A, B, w * w * (3 - 2 * w), z["px"]) + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
         c = d
+    z = C["shots"][s].get("handkey")
+    if z:                                                                                   # the skin of one sharp still carried over the hands of the whole take (human interventions 142; handcarry.py)
+        d = O / f"hands/{s}_s{seed}"
+        if not d.exists():
+            import handcarry
+            from concurrent.futures import ProcessPoolExecutor
+            d.mkdir(parents=True)
+            sh = {"rest": ROOT / z["rest"]}
+            handcarry.shifts(list(range(a, b + 1)), c, O / f"layout/{s}", sh)
+            with ProcessPoolExecutor(5) as ex:
+                list(ex.map(hand_one, [(s, z, list(range(a + i, b + 1, 5)), c, d, sh) for i in range(5)]))
+        c = d
     py("scripts/m5/mood.py", c, O / f"light/{s}", O / f"final/{s}", "--look", "D", *C["shots"][s].get("mood", []))
 
 
+    if C["shots"][s].get("degreen"):                                                        # Codex's coat is an old grey-green; the light pass takes its colour from the installed picture, where the coat was mint: the green (and its glow on the wall) held back, inside a box
+        x0, y0, x1, y1 = C["shots"][s]["degreen"]
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p))
+            c = cv2.cvtColor(im[y0:y1, x0:x1].astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+            t = -2.0 - .035 * c[..., 0]
+            g = np.clip((t - c[..., 1]) / 4, 0, 1)                                          # (how far past the old wool's green)
+            c[..., 1] = np.where(c[..., 1] < t, t + (c[..., 1] - t) * .22, c[..., 1])
+            c[..., 2] += 2.2 * g
+            n = np.clip(cv2.cvtColor(c, cv2.COLOR_LAB2BGR) * 255 + .5, 0, 255)
+            k = np.ones(c.shape[:2], np.float32)
+            if x1 < im.shape[1]:
+                k *= np.clip((x1 - x0 - np.arange(x1 - x0)) / 40, 0, 1)[None]
+            im[y0:y1, x0:x1] = (im[y0:y1, x0:x1] * (1 - k[..., None]) + n * k[..., None]).astype(np.uint8)
+            cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     for q in C["shots"][s].get("patch", []):                                                # a place the generator got wrong in a way that may read as a wound: our own render there, in the same light, followed along {frame: [x, y]} (oval, rx by ry)
         import mood
         L = {**mood.C["looks"]["base"], **mood.C["looks"]["D"]}
@@ -197,6 +354,8 @@ def finish(s, seed=SEED):
             if q.get("soft"):                                                               # softer: only shape and colour, no hard detail of the kit's
                 n = cv2.GaussianBlur(n, (0, 0), q["soft"])
             cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if C["shots"][s].get("rings"):
+        rings(s, seed)
     v = C["shots"][s].get("over")
     w = lambda n, f, o: mask(s, n, f, o)[..., None]
     if C["shots"][s].get("signs") or v:
@@ -209,6 +368,12 @@ def finish(s, seed=SEED):
                 # all writing as rendered: a generator doesn't spell
                 q = w("signs", f, o) * (1 - k)
                 im = im * (1 - q) + cv2.resize(cv2.imread(str(AN / s / "frames" / f"{f:04d}.png")), o, interpolation=cv2.INTER_LANCZOS4).astype(np.float32) * q
+            if (O / f"render/{s}/letter/{s}/{f:04d}.png").exists():                         # the envelope's letters, from the look's own render (the coat is Codex's; the installed picture has the old one)
+                import mood
+                q = w("letter", f, o) * (1 - k)
+                if q.max() > .3:
+                    n = mood.mood(cv2.resize(cv2.imread(str(O / f"layout/{s}/{f:04d}.png"))[:, :, :3], o, interpolation=cv2.INTER_LANCZOS4), cv2.imread(str(O / f"light/{s}/{f:04d}.png")), {**mood.C["looks"]["base"], **mood.C["looks"]["D"], "grain": 0.0}, f)
+                    im = im * (1 - q) + n.astype(np.float32) * q
             if v:                                                                           # the see-through dancer: the solid man's take laid over this one, as in a double exposure
                 g = cv2.imread(str(O / f"final/{v['cut']}/{f:04d}.png")).astype(np.float32)
                 k = cv2.GaussianBlur(k, (0, 0), 1.5)

@@ -1787,3 +1787,18 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "This is great, keep going if you haven't already started"
 - **Read as:** the rotation and chorus 1 stand as sent; verse 2 (S5.1 to S5.8a, 1:20 to 1:40) is made the same way and shown before going further.
 - **Done by the agent:** verse 2 made and sent, `renders/m5/look/reel/verse2.mp4`; production log 243, decisions 260.
+
+## 142. 2026-12-29 — Verse 2: the hands blur instead of merging, the coat is CG, and the ring has dropped out of the undercurrents
+
+- **Shown before:** `renders/m5/look/reel/verse2.mp4` (1:20 to 1:40); asked whether the two deliberate signs are right, and whether the replaced tries (12 GB) may be deleted.
+- **What** (verbatim):
+  - "The hands don't look like they're blending together quite right - it's blurry rather than photorealistic. Compare it against what you've shown me for the one at the end. Maybe look into other options - digital video compression artifacts?"
+  - "The coat looks *very* CG. The look got carried through from the render. Let's have Codex have a pass on it to make it look more like a coat before the photoreal pass."
+  - "Look over the brief again, particularly regarding the undercurrents. I think the bit about the ring fell out of context, and needs to be added throughout..."
+- **Not answered:** the deletion; nothing is deleted.
+- **Done by the agent:** hands, coat, rings and clock made and sent; production log 244, decisions 261. Asked back: version A or B of the hands; two new inserts (the folded note, the DJ at his monitor); the deletion.
+
+## 143. 2026-12-29 — A new master with cleaner instructor calls
+
+- **What** (verbatim): "When you have a chance: I have a new master for you with cleaner instructor calls. It still needs the postfilter run on top of it. See ~/Downloads/sugar-push.wav."
+- **Done by the agent:** checked against the draft, post-filtered, used from now on; production log 245.

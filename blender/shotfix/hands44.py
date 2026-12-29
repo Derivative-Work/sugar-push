@@ -74,6 +74,7 @@ def _cfg(a, b=None):
 
 def frame(f, t):
     if not S4.get("on"): return None
+    for q, v in (CFG.get("keyed") or {}).items(): CFG[q] = max(float(G["key18"](v, f)), .4)          # settings that change over the shot (S5.8a: how far the skins run together, k_mm)
     t0 = time.time(); _sliver(); names = {n for p in CFG["pairs"] for n in (p[0], p[2])} | {s[0] for s in CFG.get("solo", [])}
     sig = [np.round(np.array([list(S4["fl"].dancers[n].rig.matrix_world @ b.matrix) for b in S4["fl"].dancers[n].rig.pose.bones], float) * 1e6).astype(np.int64).tobytes() for n in sorted(names)]
     if S4.get("sig") == sig: print("H44", f, "surface of", S4["sig_f"], flush=True)

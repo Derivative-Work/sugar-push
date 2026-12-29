@@ -1,0 +1,56 @@
+{
+  "name": "m5_look58_hands4",
+  "run": {
+    "window": [
+      "2026-12-29T10:54:20-05:00",
+      "2026-12-29T10:58:57-05:00"
+    ],
+    "seconds": 277.1,
+    "gpu": {
+      "energy_wh": 22.029,
+      "samples": 278,
+      "peak_power_w": 385.99,
+      "mean_power_w": 286.4,
+      "peak_mem_mib": 25901.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 40.035,
+      "samples": 211,
+      "failed_samples": 0,
+      "peak_power_w": 693.0,
+      "mean_power_w": 518.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T10:54:23-05:00",
+        "2026-12-29T10:58:54-05:00"
+      ],
+      "seconds": 271.0,
+      "gpu": {
+        "energy_wh": 21.483,
+        "samples": 271,
+        "peak_power_w": 385.99,
+        "mean_power_w": 286.0,
+        "peak_mem_mib": 25901.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 39.235,
+        "samples": 206,
+        "failed_samples": 0,
+        "peak_power_w": 693.0,
+        "mean_power_w": 519.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r58/h4.sh"
+    }
+  ]
+}

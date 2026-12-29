@@ -1,0 +1,56 @@
+{
+  "name": "m5_handkey2",
+  "run": {
+    "window": [
+      "2026-12-29T13:13:22-05:00",
+      "2026-12-29T13:18:13-05:00"
+    ],
+    "seconds": 291.1,
+    "gpu": {
+      "energy_wh": 37.349,
+      "samples": 292,
+      "peak_power_w": 580.51,
+      "mean_power_w": 460.4,
+      "peak_mem_mib": 31332.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 51.931,
+      "samples": 161,
+      "failed_samples": 1,
+      "peak_power_w": 765.0,
+      "mean_power_w": 661.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T13:13:25-05:00",
+        "2026-12-29T13:18:10-05:00"
+      ],
+      "seconds": 285.0,
+      "gpu": {
+        "energy_wh": 37.294,
+        "samples": 285,
+        "peak_power_w": 580.51,
+        "mean_power_w": 471.1,
+        "peak_mem_mib": 31332.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 51.875,
+        "samples": 160,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 664.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r58/handkey2_run.sh"
+    }
+  ]
+}

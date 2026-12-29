@@ -1,0 +1,56 @@
+{
+  "name": "m5_look58_letter",
+  "run": {
+    "window": [
+      "2026-12-29T12:22:39-05:00",
+      "2026-12-29T12:28:16-05:00"
+    ],
+    "seconds": 337.1,
+    "gpu": {
+      "energy_wh": 9.754,
+      "samples": 338,
+      "peak_power_w": 239.5,
+      "mean_power_w": 103.9,
+      "peak_mem_mib": 17754.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 29.371,
+      "samples": 327,
+      "failed_samples": 1,
+      "peak_power_w": 513.0,
+      "mean_power_w": 319.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T12:22:42-05:00",
+        "2026-12-29T12:28:14-05:00"
+      ],
+      "seconds": 332.0,
+      "gpu": {
+        "energy_wh": 9.718,
+        "samples": 332,
+        "peak_power_w": 239.5,
+        "mean_power_w": 105.4,
+        "peak_mem_mib": 17754.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 28.593,
+        "samples": 325,
+        "failed_samples": 1,
+        "peak_power_w": 513.0,
+        "mean_power_w": 320.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r58/letter.sh"
+    }
+  ]
+}
