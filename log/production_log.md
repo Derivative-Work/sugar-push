@@ -49523,3 +49523,11 @@ The human: "These are great, keep going", and flickering in the floor at the end
 - `m5_look_take_S2-7_S2-8_steady`: "Power, whole run: 227 s; GPU 17.252 Wh, mean 272.4 W, peak 578.65 W, peak 31969.0 MiB; UPS 34.717 Wh, mean 568.0 W, peak 945.0 W, 0 failed"
 - `m5_look_take_S2-1_S2-2_S2-3_S2-5_S1-4_S2-4_steady`: "Power, whole run: 663 s; GPU 69.848 Wh, mean 378.6 W, peak 584.25 W, peak 32062.0 MiB; UPS 111.979 Wh, mean 665.5 W, peak 846.0 W, 9 failed"
 - `steady.py`, `mood.py`, the measuring and Codex's builds ran on the processor and weren't power-logged.
+
+## 241. 2026-12-28 — Room on the disk: the old look tests' frames and verse 1's replaced tries deleted, as the human allowed (human interventions 140)
+
+67 GB were free. Asked, and answered "Yes go ahead".
+- **Deleted** (`scratch/m5_review/r56/del140.py`): `renders/m5/looktest3/out/` and twelve folders of `renders/m5/look/old/`, all verse 1 tries from before 17:40. 27,665 files, 43.5 GiB. Every file with its size and sha256: `log/deleted/2026-12-28_looktest_frames_and_verse1_tries.txt.gz`.
+- **Kept:** the tests' 108 clips (`assets/gen/m5/looktest3/`; `look5.py join` makes the frames again), the reels, and the chorus's own replaced tries, which the question hadn't named.
+- `renders/m5/look56/src_long/` (links, a light test) points nowhere now; so do paths in finished scratch scripts (`r54/setin_*.json`, `r56/reel56.py`, `try56.py`, `dark56.sh`).
+- 106 GB free afterwards.

@@ -1772,3 +1772,10 @@ Append-only. Every human action: when, what, and why.
   - Yes: the rest of the video in this look, cut by cut.
   - The floor in the last cuts (S2.7, S2.8) flickers. To be found and put right there, and kept out of the cuts to come; the human suspects the guide render's 64 samples.
 - **Done by the agent:** the flicker traced to the guide render, the generator and the agent's own grain, and taken out; verse 1 made again and sent (`renders/m5/look/reel/verse1_look3.mp4`); decisions 258, production log 240. The rotation and chorus 1 are being made.
+
+## 140. 2026-12-28 — Two sets of old pictures may be deleted
+
+- **Shown before:** 67 GB free, enough for this section but probably not the next; asked whether the 34 GB of single frames from the old look tests and the 10 GB of verse 1 tries that newer ones have replaced may be permanently deleted.
+- **What** (verbatim): "Yes go ahead"
+- **Read as:** those two sets and nothing else: `renders/m5/looktest3/out/`, and in `renders/m5/look/old/` the verse 1 tries that were there when the question was first asked. The test clips, the reels and the chorus's own tries stay.
+- **Done by the agent:** deleted, with a list of every file kept (`log/deleted/2026-12-28_looktest_frames_and_verse1_tries.txt.gz`); production log 241.
