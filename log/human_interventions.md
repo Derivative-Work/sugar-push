@@ -1816,3 +1816,20 @@ Append-only. Every human action: when, what, and why.
 
 - **What** (verbatim, sent while the work on 144 went on): "still reads a censor to me -- try adding glitch artifacts from dropped data (such as a missed P frame)"
 - **Done by the agent:** a real codec with P frames taken out, on S5.8a; production log 246, decisions 262.
+
+## 146. 2026-12-29 — The door and the glitch seen: her neck, bands instead of the whole frame, the later merges, the two shots, the deletion
+
+- **Shown before:** `verse1_to_verse2_b.mp4`, `door_and_hands.mp4`; asked: whether the later merges glitch too, whether to add the two missing shots, and "May I permanently delete all the replaced tries of verse 1, the first chorus and verse 2 (28 GB)?"
+- **What** (verbatim):
+  - "around "hum the old price", the follow snaps her neck up too fast"
+  - "see about accurate ways that the P-frame dropping could be localized to the hands -- isn't it sometimes seen for horizontal bands of video to have this, rather than the entire frame?"
+  - (the later merges) "yes, with the localization caveat from above. the idea is to avoid spoiling the clean merge at the end"
+  - (the folded note, the DJ at his monitor) "yes add the missing shots"
+  - "you may delete the superseded tries"
+- **Done by the agent:** all five; production log 247, decisions 263.
+
+## 147. 2026-12-29 — The agent's renders filled the memory and ended the graphical session
+
+- **What** (verbatim): "you OOM'ed so hard that the graphical session died, keep going"
+- **Cause:** nine Blender processes at once (three in the queue, six helpers the agent added without checking the memory; 38 GB in all). About 16:11.
+- **Done by the agent:** two Blenders at most from here on, in a memory cage of 24 GB (`scratch/m5_review/r60/capped.sh`); the unfinished renders started again. No finished file lost.

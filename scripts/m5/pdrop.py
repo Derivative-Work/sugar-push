@@ -3,7 +3,9 @@ P frames: each block is a piece of the picture before, moved, plus a correction)
 goes on moving and correcting a picture it no longer has. Nothing heals until the next full picture (--clean), where all snaps back. A lost frame itself is a frozen one, as in a player. Some more packets arrive damaged (--hurt).
 Only the macroblocks that come out wrong are shown; where the decoder got it right, the cut stays as sharp as it was.
   .venv/bin/python scripts/m5/pdrop.py <in dir> <out dir> --drop 2922,2923,2931 --clean 2974 [--hurt 2944:3] [--q 9] [--size 640] [--thr 5]
-  --skin <hers dir>,<his dir>: the two skins' masks: on the hands what is wrong may move skin about, but never open a dark or a red place in it"""
+  --skin <hers dir>,<his dir>: the two skins' masks: on the hands what is wrong may move skin about, but never open a dark or a red place in it
+  --bands <n> (human interventions 146: "localized to the hands ... horizontal bands"): H.264 with slices of at most n macroblocks. A slice is a run of blocks along the rows, sent as a packet of its own; at the --drop frames only the
+      slices that carry the hands are taken out (and between them, with --stray, single ones of those). The decoder conceals each from the picture before and its neighbours, so the damage is bands across the hands"""
 import subprocess
 import sys
 from pathlib import Path
@@ -65,6 +67,56 @@ def enc(F, src, w, h, q, tmp, skin=()):
     return head, cuts
 
 
+def bands(F, src, w, h, n, tmp, skin, q, drop, stray, rng, reach, ec="guess_mvs+favor_inter"):
+    """-> the decoded picture with every slice there, and with the hands' slices lost"""
+    p = tmp / "in.264"
+    e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", str(q), "-pix_fmt", "yuv420p", "-x264-params",
+                          f"keyint=infinite:min-keyint=1:scenecut=0:bframes=0:ref=1:weightp=0:rc-lookahead=0:mbtree=0:sliced-threads=0:threads=1:slice-max-mbs={n}:aud=1:repeat-headers=1", "-f", "h264", str(p)], stdin=subprocess.PIPE)
+    for f in F:
+        e.stdin.write(cv2.resize(closed(src, f, skin), (w, h), interpolation=cv2.INTER_AREA).tobytes())
+    e.stdin.close()
+    e.wait()
+    d = p.read_bytes().replace(b"\x00\x00\x00\x01", b"\x00\x00\x01")
+    U = [b"\x00\x00\x01" + x for x in d.split(b"\x00\x00\x01")[1:]]
+
+    def first(u):                                                                          # first_mb_in_slice: the slice header's first number
+        b = "".join(f"{x:08b}" for x in u[4:10])
+        z = b.index("1")
+        return int(b[z:2 * z + 1], 2) - 1
+    mw, mh = w // 16, -(-h // 16)
+    keep, i, lost, memo = [], -1, [], {}
+    fr = []
+    for u in U:
+        if u[3] & 31 == 9:
+            i += 1
+        fr.append(i)
+    for k, u in enumerate(U):
+        f = F[fr[k]]
+        if u[3] & 31 != 1:
+            keep.append(u)
+            continue
+        a = first(u)
+        b = first(U[k + 1]) if k + 1 < len(U) and U[k + 1][3] & 31 == 1 else mw * mh
+        if f not in memo:
+            hers, his = ((cv2.resize(cv2.imread(str(d_ / f"{f:04d}.png"))[:, :, 0], (w, h)) > 120).astype(np.uint8) for d_ in skin)
+            el = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * reach + 1, 2 * reach + 1))
+            near = (hers | his) & cv2.dilate(hers, el) & cv2.dilate(his, el)
+            memo[f] = np.pad(near, ((0, mh * 16 - h), (0, 0))).reshape(mh, 16, mw, 16).mean((1, 3)).ravel() > .08
+        hit = memo[f][a:b].any()
+        if a > 0 and hit and (f in drop or rng.random() < stray and f > min(drop)):
+            lost.append((f, a // mw, a % mw, b - a))
+            continue
+        keep.append(u)
+    out = []
+    for v in (U, keep):
+        p.write_bytes(b"".join(v))
+        o = subprocess.run(["ffmpeg", "-v", "quiet", "-err_detect", "ignore_err", "-flags", "+output_corrupt", "-ec", ec, "-threads", "1", "-f", "h264", "-i", str(p), "-fps_mode", "passthrough", "-f", "rawvideo",
+                            "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        out.append(np.frombuffer(o, np.uint8).reshape(-1, h, w, 3))
+    print("BANDS slices", sum(1 for u in U if u[3] & 31 == 1), "lost", len(lost), "| decoded", len(out[0]), len(out[1]), "| rows lost", sorted({r for _, r, _, _ in lost}))
+    return out
+
+
 def dec(head, vops, w, h, tmp):
     p = tmp / "x.m4v"
     p.write_bytes(head + b"".join(vops))
@@ -88,17 +140,23 @@ def main():
     F = sorted(int(p.stem) for p in src.glob("*.png"))
     tmp = Path(tempfile.mkdtemp())
     A = [f for f in F if f < clean]                                                         # (the full picture at "clean" starts a new stream)
-    head, V = enc(A, src, w, h, arg("--q", 9), tmp, skin)
-    good = dec(head, V, w, h, tmp)
-    keep = [i for i, f in enumerate(A) if f not in drop]
+    nb = arg("--bands", 0)
+    if nb:
+        good, bad = bands(A, src, w, h, nb, tmp, skin, arg("--q", 26), drop, arg("--stray", .15), rng, arg("--reach", 40), arg("--ec", "guess_mvs+favor_inter"))
+        assert len(good) == len(bad) == len(A), (len(good), len(bad), len(A))
+        V, drop = [], set(drop)
+    else:
+        head, V = enc(A, src, w, h, arg("--q", 9), tmp, skin)
+    good = good if nb else dec(head, V, w, h, tmp)
+    keep = [i for i, f in enumerate(A) if nb or f not in drop]
     U = []
-    for i in keep:
+    for i in keep if not nb else []:
         v = bytearray(V[i])
         for _ in range(hurt.get(A[i], 0)):                                                  # a damaged packet: some bytes in its second half
             k = int(rng.integers(len(v) // 3, len(v) - 8))
             v[k:k + 3] = bytes(int(x) for x in rng.integers(1, 255, 3))
         U.append(bytes(v))
-    bad = dec(head, U, w, h, tmp)
+    bad = bad if nb else dec(head, U, w, h, tmp)
     print("PDROP frames", len(A), "decoded clean", len(good), "with loss", len(bad), "of", len(U))
     at = {}
     last = 0
@@ -155,6 +213,9 @@ def main():
                 ex = s_[1] - .5
                 y, cr = o_[..., 0], o_[..., 1]
                 wrong = ((y < .66 * s_[0]) & (y < .85 * t_[..., 0])) | (cr > .5 + 1.12 * ex)
+                if "--loose" in a:                                                          # (at a hand's edge the background may cut into it: only its middle is kept whole, and nothing red)
+                    mid = cv2.erode(sk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45)))
+                    wrong = (((y < .6 * s_[0]) & (y < .8 * t_[..., 0])) & (mid > 0)) | (cr > .5 + 1.15 * ex)
                 hurt_ = (cell(wrong * sk) > .07) & (cell(sk) > .12)
                 U_ = np.kron(hurt_, np.ones((c_, c_), bool))
                 U_ = np.pad(U_, ((0, H - hh), (0, W - ww)), mode="edge")

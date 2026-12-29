@@ -5347,3 +5347,9 @@ Human interventions 144 and 145; production log 246. Changes 261 for S5.8a.
 - The sculpted hands stay underneath: the glitch is made from them.
 - **Open:** whether the later merges (S6.4, S9.8, S11) glitch too, and more as the years go. The ending (S12) stays sculpted and clean, as approved.
 - **The door's lever** stands 5 cm off the door in every shot from here on.
+
+## 263. Lost data stays in bands on the hands, and no merge is shown clean before the end (2026-12-29)
+
+Human interventions 146; production log 247. Changes 261 and 262.
+- **Every merge before the ending** (S5.8a, S6.4, S9.8, S11) happens inside lost slices: bands across the hands, more of them as the years go; two ordinary hands underneath. Only S12's merge is seen clean.
+- **The folded note** is S3.1a; S6.1 gets it again, thicker, and S11.8 the pocketful. **The DJ** is S2.5a and S5.6a, and S9.6 later: one old man, never his face so far.

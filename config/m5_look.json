@@ -1878,7 +1878,7 @@
     1920,
     1080
    ],
-   "installed_from": "renders/m5/look59/anim/S5.5/frames"
+   "installed_from": "renders/m5/look60/anim/S5.5/frames"
   },
   "S5.6": {
    "frames": [
@@ -1979,7 +1979,7 @@
     800,
     1080
    ],
-   "installed_from": "renders/m5/look59/anim/S5.6/frames"
+   "installed_from": "renders/m5/look60/anim/S5.6/frames"
   },
   "S5.7": {
    "frames": [
@@ -2130,7 +2130,7 @@
     "--grain",
     "0.001"
    ],
-   "version": "sculpt2",
+   "version": "open",
    "arms": {
     "2919": "sf",
     "2952": "sf",
@@ -2142,7 +2142,7 @@
     "key": "renders/m5/look58/key",
     "still": "assets/gen/m5/handkey/2948_e58_s134.png",
     "frame": 2948,
-    "rest": "renders/m5/look58/rest",
+    "rest": "renders/m5/look60/rest_open/all",
     "gain": 1.15,
     "broad": 20,
     "own": true,
@@ -2178,12 +2178,19 @@
     "his": "renders/m5/look57/skin/S5.8a/his/S5.8a",
     "tool": "pdrop",
     "args": [
+     "--bands",
+     "17",
      "--drop",
-     "2923,2924,2925,2932,2933,2941,2942,2943,2952,2953,2961,2962",
+     "2923,2924,2925,2926,2927,2931,2932,2933,2934,2938,2939,2940,2941,2945,2946,2947,2952,2953,2954,2955,2960,2961,2962,2967,2968,2969",
+     "--stray",
+     "0.3",
+     "--ec",
+     "favor_inter",
+     "--loose",
+     "--thr",
+     "4",
      "--clean",
-     "2975",
-     "--q",
-     "8"
+     "2975"
     ]
    }
   },
@@ -2477,6 +2484,100 @@
    ],
    "of": "S5.7",
    "version": "solid"
+  },
+  "S2.5a": {
+   "frames": [
+    780,
+    812
+   ],
+   "cut": [
+    780,
+    809
+   ],
+   "end": 809,
+   "year": "2015",
+   "held_people": [],
+   "keep_objects": [],
+   "prompt": "A very close shot past the shoulder of a DJ at a table on the side of the stage of {look}, looking down along the table, long lens, very shallow focus, no face in the picture. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. On the right, soft and large, the arm and chest of an elderly white man in an ordinary worn cotton shirt with thin green and dark stripes, creased at the elbow, a white button placket; his bare right hand, with age spots and fine wrinkles, reaches down to the mixing desk, two fingertips on the cap of one small fader, which he slides slowly away from himself; nothing else moves. The desk is old and scuffed: black metal with dust in the corners, a row of worn knobs, two turntable platters. Behind it stands a small old square monitor with a black plastic bezel, its glass glowing with a dim grey-green surveillance picture; behind it a small black gooseneck lamp with a warm bulb, dark red velvet curtains and a gilded pillar.",
+   "frames_from": "renders/m5/look/layout/S2.5a",
+   "windows": [
+    780
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S2.5a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, face, two monitors, text, captions, letters, logo, laptop logo, ring, watch, young hand, woman's hand",
+   "wear": "none",
+   "installed_from": "renders/m5/look60/plain/S2.5a/frames",
+   "screen": {
+    "corners": "scratch/m5_review/r60/corners_dj_S2.5a.json",
+    "feed": "renders/m5/look60/feed/S2.5a_v2",
+    "gain": 0.5
+   }
+  },
+  "S5.6a": {
+   "frames": [
+    2717,
+    2749
+   ],
+   "cut": [
+    2717,
+    2746
+   ],
+   "end": 2746,
+   "year": "2019",
+   "held_people": [],
+   "keep_objects": [],
+   "prompt": "A very close shot past the shoulder of a DJ at a table on the side of the stage of {look}, looking down along the table, long lens, very shallow focus, no face in the picture. The hall is dim, as it is while people dance at night, and it has aged: a few wall lamps, most of them amber, a few with new cold white bulbs. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the right, soft and large, the arm and chest of an elderly white man in an ordinary worn cotton shirt with thin green and dark stripes, creased at the elbow, a white button placket; his bare right hand, with age spots and fine wrinkles, reaches down to the mixing desk, two fingertips on the cap of one small fader, which he slides slowly away from himself; nothing else moves. The desk is old and scuffed: black metal with dust in the corners, a row of worn knobs, two turntable platters. Behind it stands a small old square monitor with a black plastic bezel, its glass glowing with a dim grey-green surveillance picture; behind it a small black gooseneck lamp with a warm bulb, dark red velvet curtains and a gilded pillar.",
+   "frames_from": "renders/m5/look/layout/S5.6a",
+   "windows": [
+    2717
+   ],
+   "stills": [
+    "first"
+   ],
+   "hold_points": "renders/m5/look/pts/S5.6a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, face, two monitors, text, captions, letters, logo, laptop logo, ring, watch, young hand, woman's hand",
+   "wear": "none",
+   "installed_from": "renders/m5/look60/plain/S5.6a/frames",
+   "screen": {
+    "corners": "scratch/m5_review/r60/corners_dj_S5.6a.json",
+    "feed": "renders/m5/look60/feed/S5.6a_v2",
+    "gain": 0.5
+   }
+  },
+  "S3.1a": {
+   "frames": [
+    1127,
+    1167
+   ],
+   "cut": [
+    1127,
+    1162
+   ],
+   "end": 1162,
+   "year": "2015",
+   "held_people": [],
+   "keep_objects": [],
+   "prompt": "A very close shot at waist height from right behind a woman in {look}, long lens, very shallow focus, no face in the picture. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. In the middle, seen from behind, soft, the back of a woman in a dark blue-violet cotton shirt and washed blue jeans, her very long dark-brown hair hanging loose and straight down her back to her waist, single strands apart. Two men stand close on either side of her, only their arms in the picture: from the left a man's right hand comes out of the sleeve of a dark navy wool suit with a white shirt cuff, a plain gold signet ring on his forefinger, and holds out a small folded piece of cream paper between two fingers, behind her back, where she can't see it; from the right another man's left hand comes out of a dark charcoal wool sleeve with a white cuff, takes the note between thumb and forefinger and draws it away. Ordinary skin with veins, knuckles and fine hairs, worn matte wool; the folded paper is soft and creased, blank.",
+   "frames_from": "renders/m5/look/layout/S3.1a",
+   "windows": [
+    1127,
+    1143
+   ],
+   "stills": [
+    "first",
+    "1145"
+   ],
+   "hold_points": "renders/m5/look/pts/S3.1a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, writing on the paper, letters, banknote, playing card, phone, cigarette, extra fingers, fused fingers, handshake, face, second ring",
+   "wear": "none",
+   "arms": {
+    "1127": "sf",
+    "1145": "sf"
+   },
+   "installed_from": "renders/m5/look60/plain/S3.1a/frames"
   }
  }
 }

@@ -49762,3 +49762,42 @@ S5.1's and S5.2's movement was measured before their last steadying. S5.2 to S5.
 - `m5_look_take_S5-2_v6a`: "Power, whole run: 91 s; GPU 7.445 Wh, mean 291.6 W, peak 577.27 W, peak 31848.0 MiB; UPS 11.697 Wh, mean 395.6 W, peak 801.0 W, 2 failed"
 - `m5_look_take_S5-5_S5-6_v6b`: "Power, whole run: 242 s; GPU 23.86 Wh, mean 353.4 W, peak 580.35 W, peak 31840.0 MiB; UPS 37.055 Wh, mean 571.2 W, peak 891.0 W, 3 failed"
 - The probes, `mosh.py`, `pdrop.py`, `finish` and the edits weren't power-logged.
+
+## 247. 2026-12-29 — M5: her head comes up slowly, the lost data in bands across the hands, the folded note and the DJ (decisions 263; human interventions 146 and 147; Blender 5.2, Wan 2.2, LTX-2.5, ffmpeg's H.264)
+
+15:12 to 17:30. 0:11 to 1:40 sent again.
+
+- **Deleted, as allowed:** `renders/m5/look/old` (28,628 files, 28.56 GiB; list with sha256 in `log/deleted/2026-12-29_look_replaced_tries.txt.gz`).
+- **Her neck (S5.6):** her look switched from the door to straight ahead without an ease: 19.1 degrees in one frame (2719). Now one ease over 2712-2752, at most 0.9 degrees a frame. S5.5's way down also stuttered (up to 6.7 in a frame), now at most 1.7 (`s13fix.py` "neck"). Both shots made again; movement kept 0.79 and 0.92.
+- **The hands (S5.8a):** `pdrop.py --bands 17`: H.264 with slices of at most 17 macroblocks, each a run of blocks along the rows; at 26 frames, and now and then between them, the slices that carry the hands are taken out (289 of 3,025). The decoder repeats the picture before, so the damage is bands across hands and forearms, 27 % of the picture on average (47 % before). The hands underneath no longer merge at all (`hands_S5.8a_open.json`), so nothing gives the ending away.
+- **Three new shots**, staged by `ins60.py` (copies of its files in `blender/shotfix/inserts/`), laid over their shots in the edit (`config/m5_cameras.json` edit_inserts):
+  - **S3.1a** (1127-1162): behind her back the first lead's ringed right hand passes the second lead's left hand a folded note. Her hair as 5,200 single strands: the figure's flat strips came out as pleated cloth.
+  - **S5.6a** (2717-2746, on "hum", where the mallets return): the DJ's hand eases a fader up; his monitor shows her at the door with the stranger.
+  - **S2.5a** (780-809): the same table in 2015; the monitor shows her dancing. The DJ is figure 02, the same man in every year, his face unseen.
+  - The monitor's picture is our own render, laid on the glass afterwards (`look.py screen`).
+
+**Slips**
+- About 16:11 nine Blenders at once filled the 38 GB of memory and the human's graphical session died: six were helpers the agent started beside a running queue without checking the memory. Two at most since then, in a memory cage (`capped.sh`). Nothing finished was lost.
+- The first frame of every new shot came out in its last pose (the scene wasn't set back); made again.
+
+**Faults left:** the blue strip in S5.2; background dancers change clothes between shots; S5.6a covers most of the rise of her head.
+
+**Sent:** `verse1_to_verse2_c.mp4`, `folded_note.mp4`, `dj_verse1.mp4`, `door_dj_hands.mp4` in `renders/m5/look/reel/`.
+
+**Power** (`m5_look60_open` was cut off by the crash and has no summary):
+- `m5_look60_anim`: "Power, whole run: 232 s; GPU 5.049 Wh, mean 78.1 W, peak 154.75 W, peak 8954.0 MiB; UPS 22.591 Wh, mean 349.3 W, peak 495.0 W, 0 failed"
+- `m5_look_render_v5door`: "Power, whole run: 774 s; GPU 50.704 Wh, mean 235.5 W, peak 377.48 W, peak 12849.0 MiB; UPS 107.448 Wh, mean 486.1 W, peak 729.0 W, 0 failed"
+- `m5_look60_letter`: "Power, whole run: 186 s; GPU 4.427 Wh, mean 85.3 W, peak 274.97 W, peak 12958.0 MiB; UPS 14.943 Wh, mean 308.7 W, peak 531.0 W, 1 failed"
+- `m5_look_stills_S5-5_v7a`: "Power, whole run: 228 s; GPU 26.998 Wh, mean 424.4 W, peak 578.61 W, peak 29508.0 MiB; UPS 39.15 Wh, mean 603.1 W, peak 882.0 W, 4 failed"
+- `m5_look_stills_S5-6_v7b`: "Power, whole run: 332 s; GPU 40.569 Wh, mean 438.5 W, peak 580.69 W, peak 29986.0 MiB; UPS 60.653 Wh, mean 703.9 W, peak 891.0 W, 3 failed"
+- `m5_look_take_S5-5_S5-6_v7a`: "Power, whole run: 242 s; GPU 24.049 Wh, mean 356.3 W, peak 580.96 W, peak 32052.0 MiB; UPS 37.837 Wh, mean 576.6 W, peak 891.0 W, 0 failed"
+- `m5_look61_jobs`: "Power, whole run: 1813 s; GPU 42.741 Wh, mean 84.8 W, peak 401.85 W, peak 13432.0 MiB; UPS 131.501 Wh, mean 261.2 W, peak 657.0 W, 5 failed"
+- `m5_look_stills_S3-1a_S5-6a_S2-5a_v1`: "Power, whole run: 438 s; GPU 53.524 Wh, mean 438.8 W, peak 578.64 W, peak 31299.0 MiB; UPS 70.474 Wh, mean 677.5 W, peak 747.0 W, 11 failed"
+- `m5_look62_first`: "Power, whole run: 502 s; GPU 3.889 Wh, mean 27.9 W, peak 352.87 W, peak 6748.0 MiB; UPS 24.599 Wh, mean 175.2 W, peak 522.0 W, 1 failed"
+- `m5_look_stills_S5-6a_S2-5a_v2a`: "Power, whole run: 226 s; GPU 26.728 Wh, mean 423.8 W, peak 579.98 W, peak 31235.0 MiB; UPS 37.127 Wh, mean 669.8 W, peak 765.0 W, 2 failed"
+- `m5_look_stills_S3-1a_v2b`: "Power, whole run: 255 s; GPU 31.076 Wh, mean 436.9 W, peak 578.91 W, peak 29585.0 MiB; UPS 41.942 Wh, mean 680.8 W, peak 765.0 W, 3 failed"
+- `m5_look63_hair`: "Power, whole run: 171 s; GPU 6.772 Wh, mean 141.8 W, peak 413.29 W, peak 13831.0 MiB; UPS 16.92 Wh, mean 328.0 W, peak 675.0 W, 0 failed"
+- `m5_look_stills_S3-1a_v3a`: "Power, whole run: 256 s; GPU 31.0 Wh, mean 434.1 W, peak 577.42 W, peak 29457.0 MiB; UPS 42.145 Wh, mean 674.7 W, peak 774.0 W, 6 failed"
+- `m5_look_take_S5-6a_S2-5a_v3a`: "Power, whole run: 120 s; GPU 7.019 Wh, mean 208.9 W, peak 578.8 W, peak 31779.0 MiB; UPS 11.962 Wh, mean 401.8 W, peak 756.0 W, 2 failed"
+- `m5_look_take_S3-1a_v4a`: "Power, whole run: 76 s; GPU 4.569 Wh, mean 213.9 W, peak 576.2 W, peak 31555.0 MiB; UPS 7.52 Wh, mean 385.6 W, peak 747.0 W, 0 failed"
+- The probes, small tests, `finish`, `pdrop.py` and the edits weren't power-logged.

@@ -56,8 +56,34 @@ def release(DSC, fps):
 
 def fingers(DB, d, fs, v, scene, DSC, fps):
     _fingers(DB, d, fs, v, scene, DSC, fps)
+    if "neck" in v: neck(d, fs, v["neck"])
     if scene == "door" and "handle" in v:                                     # and round the lever while she holds it
         _fingers(DB, d, fs, {"curl": v["handle"]["curl"], "curl_thumb": v["handle"].get("curl_thumb", [20, 25])}, scene, DSC, fps, ("handle",))
+
+
+def neck(d, fs, L):
+    """(human interventions 146) her head's way without the solver's jumps (19 degrees in one frame at 2719): over [a, b] the neck and head go from where they are at a to where they are at b in one ease ("ease"),
+    or keep their way, evened out over s frames ("smooth")"""
+    import bpy, math
+    sc = bpy.context.scene; B = [b.name for b in d.rig.pose.bones if b.name.split(":")[-1] in ("Neck", "Head")]; Q = {}
+    for f in fs.frames:
+        sc.frame_set(f)
+        for n in B: Q[f, n] = d.rig.pose.bones[n].matrix_basis.to_quaternion()
+    for w in L:
+        a, b = w["f"]; old = dict(Q)
+        for f in range(a, b + 1):
+            for n in B:
+                if w["how"] == "ease":
+                    u = (f - a) / (b - a); q = old[a, n].slerp(old[b, n], u * u * u * (u * (6 * u - 15) + 10))
+                else:
+                    s = w["s"]; e = min(1, (f - a) / 6, (b - f) / 6); q0 = old[f, n]; acc = [0.] * 4
+                    for g in range(max(f - 3 * s, fs.frames[0]), min(f + 3 * s, fs.frames[-1]) + 1):
+                        x = old[g, n]; k = math.exp(-.5 * ((g - f) / s) ** 2) * (1 if x.dot(q0) >= 0 else -1); acc = [i + k * j for i, j in zip(acc, x)]
+                    q = q0.slerp(type(q0)(acc).normalized(), e)
+                Q[f, n] = q
+    for f in fs.frames:
+        for n in B:
+            pb = d.rig.pose.bones[n]; pb.rotation_mode = "QUATERNION"; pb.rotation_quaternion = Q[f, n]; pb.keyframe_insert("rotation_quaternion", frame=f)
 
 
 def _fingers(DB, d, fs, v, scene, DSC, fps, on=("hook", "coat")):

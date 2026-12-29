@@ -446,6 +446,30 @@ def mosh(s):
         py("scripts/m5/mosh.py", d, ROOT / z["hers"], ROOT / z["his"], O / f"final/{s}", *z["args"])
 
 
+
+def screen(s):
+    """the DJ's monitor: our own picture of her on its glass (a generator garbles small figures), as bright as the plain render has it, with a little of its glow round it; the finished cut without it stays in noscreen/<cut>"""
+    z = C["shots"][s]["screen"]
+    Q = json.loads((ROOT / z["corners"]).read_text())
+    d = O / f"noscreen/{s}"
+    d.parent.mkdir(exist_ok=True)
+    assert not d.exists(), d
+    os.rename(O / f"final/{s}", d)
+    (O / f"final/{s}").mkdir()
+    for p in sorted(d.glob("*.png")):
+        f = int(p.stem)
+        T = (cv2.imread(str(p)).astype(np.float32) / 255) ** 2.2
+        F = (cv2.imread(str(ROOT / z["feed"] / p.name)).astype(np.float32) / 255) ** 2.2 * z.get("gain", .5)
+        h, w = F.shape[:2]
+        k = Q[str(f)]
+        M = cv2.getPerspectiveTransform(np.float32([[u * w, (1 - v) * h] for u, v, _, _ in k]), np.float32([[x, y] for _, _, x, y in k]))
+        o = (T.shape[1], T.shape[0])
+        W = cv2.GaussianBlur(cv2.warpPerspective(F, M, o, flags=cv2.INTER_AREA), (0, 0), 1.1)
+        a = cv2.GaussianBlur(cv2.warpPerspective(np.ones((h, w), np.float32), M, o), (0, 0), 1.3)[..., None]
+        R = T * (1 - a) + W * a + .10 * cv2.GaussianBlur(W, (0, 0), 22)
+        cv2.imwrite(str(O / f"final/{s}" / p.name), np.clip(np.clip(R, 0, 1) ** (1 / 2.2) * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"mosh": mosh, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"mosh": mosh, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

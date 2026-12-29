@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-29T17:04:59-05:00	2026-12-29T17:09:09-05:00	LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh "run S3.1a --span 1127-1143 --arms sf --seed 139" "join S3.1a --span 1127-1143 --arms sf --seed 139 --more" "run S3.1a --span 1143-1159 --arms sf --seed 139" "join S3.1a --span 1143-1159 --arms sf --seed 139 --more"

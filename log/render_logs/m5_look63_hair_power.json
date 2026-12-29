@@ -1,0 +1,56 @@
+{
+  "name": "m5_look63_hair",
+  "run": {
+    "window": [
+      "2026-12-29T17:11:07-05:00",
+      "2026-12-29T17:13:58-05:00"
+    ],
+    "seconds": 171.1,
+    "gpu": {
+      "energy_wh": 6.772,
+      "samples": 172,
+      "peak_power_w": 413.29,
+      "mean_power_w": 141.8,
+      "peak_mem_mib": 13831.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 16.92,
+      "samples": 134,
+      "failed_samples": 0,
+      "peak_power_w": 675.0,
+      "mean_power_w": 328.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T17:11:10-05:00",
+        "2026-12-29T17:13:55-05:00"
+      ],
+      "seconds": 165.0,
+      "gpu": {
+        "energy_wh": 6.712,
+        "samples": 165,
+        "peak_power_w": 413.29,
+        "mean_power_w": 146.6,
+        "peak_mem_mib": 13831.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 16.694,
+        "samples": 131,
+        "failed_samples": 0,
+        "peak_power_w": 675.0,
+        "mean_power_w": 332.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scratch/m5_review/r60/capped.sh 20 scratch/m5_review/r60/hair63.sh'"
+    }
+  ]
+}

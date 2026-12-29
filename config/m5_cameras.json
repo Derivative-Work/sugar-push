@@ -371,6 +371,39 @@
     "motion": "two or three notes stand up in the pocket at frame 7048; one falls at 7050, 7053, 7056, 7059, 7062 (drop 9.8 m/s2 from the pocket, sideways 0.2 m/s outward); they stay folded; they leave the frame's bottom after about 5 frames"
    },
    "why": "decisions 120: over S11.8's doubtful middle (frames 7054-7066); its undercurrent (the notes), staged"
+  },
+  "S2.5a": {
+   "from": "S2.5",
+   "over": true,
+   "frames": [
+    780,
+    809
+   ],
+   "picture": "The DJ's hand eases a fader up; on his small monitor, her, dancing",
+   "needs_what": "staged by scratch/m5_review/r60/ins60.py",
+   "why": "human interventions 146, decisions 263: in the brief's table of undercurrents and never built"
+  },
+  "S3.1a": {
+   "from": "S3.1",
+   "over": true,
+   "frames": [
+    1127,
+    1162
+   ],
+   "picture": "Behind her back the outgoing lead slips the next one a folded note",
+   "needs_what": "staged by scratch/m5_review/r60/ins60.py",
+   "why": "human interventions 146, decisions 263: in the brief's table of undercurrents and never built"
+  },
+  "S5.6a": {
+   "from": "S5.6",
+   "over": true,
+   "frames": [
+    2717,
+    2746
+   ],
+   "picture": "The DJ's hand eases a fader up; on his small monitor, her, at the door, the stranger behind her",
+   "needs_what": "staged by scratch/m5_review/r60/ins60.py",
+   "why": "human interventions 146, decisions 263: in the brief's table of undercurrents and never built"
   }
  },
  "_pass3": "third pass (decisions 88, 89): the crowd's figure, skin, age and sex from config/m5_crowd_cast.json; C16 (S4.7, S4.7b static long-lens closes), C20 (S4.2 a profile close, crowd cleared), C21 (S3.2b raised until the Follow is in view), S6.9a; figs 8, 23, 43 flagged (banned_figs)",
@@ -28283,6 +28316,63 @@
     "item": "?"
    },
    "dark_rule": "exempt: no picture"
+  },
+  "S2.5a": {
+   "status": "staged",
+   "frames": [
+    780,
+    809
+   ],
+   "ltx_window": [
+    780,
+    812
+   ],
+   "year": "2015",
+   "picture": "The DJ's hand eases a fader up; on his small monitor, her, dancing",
+   "overlay": "\u2014",
+   "undercurrent": "The DJ watches her on a monitor (S2.5, S5.6, S9.6)",
+   "subject": "The DJ's hand eases a fader up; on his small monitor, her, dancing",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
+  },
+  "S3.1a": {
+   "status": "staged",
+   "frames": [
+    1127,
+    1162
+   ],
+   "ltx_window": [
+    1127,
+    1167
+   ],
+   "year": "2015",
+   "picture": "Behind her back the outgoing lead slips the next one a folded note",
+   "overlay": "\u2014",
+   "undercurrent": "The folded note: at every rotation, never opened (S3.1, S6.1, S11.8)",
+   "subject": "Behind her back the outgoing lead slips the next one a folded note",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
+  },
+  "S5.6a": {
+   "status": "staged",
+   "frames": [
+    2717,
+    2746
+   ],
+   "ltx_window": [
+    2717,
+    2749
+   ],
+   "year": "2019",
+   "picture": "The DJ's hand eases a fader up; on his small monitor, her, at the door, the stranger behind her",
+   "overlay": "\u2014",
+   "undercurrent": "The DJ brings back her song when she reaches the door",
+   "subject": "The DJ's hand eases a fader up; on his small monitor, her, at the door, the stranger behind her",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
   }
  }
 }

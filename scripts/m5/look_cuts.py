@@ -159,7 +159,7 @@ CUTS = {
              f"{LEAD2}; on the right, facing him, {{follow}}, {HAIR}. {CLOTH} She has come back to him; they reach out and take each other's hands at waist height, {OPEN}, and where their fingers meet the skin runs softly together, whole "
              f"and smooth, with no line between his and hers. Behind them {CROWD}: a man in a dark suit with short dark hair, a woman in a mauve top; a man in a striped shirt with a Black woman with long dark hair in a brown top and jeans. "
              f"At the back tall windows with dark red drapes, wall lamps, one of them cold white, a brown door."},
-    "S5.8a": {"year": "2019", "wear": "v2b", "version": "sculpt2", "mosh": {"hers": "renders/m5/look57/skin/S5.8a/hers/S5.8a", "his": "renders/m5/look57/skin/S5.8a/his/S5.8a", "tool": "pdrop", "args": ["--drop", "2923,2924,2925,2932,2933,2941,2942,2943,2952,2953,2961,2962", "--clean", "2975", "--q", "8"]}, "handkey": {"key": "renders/m5/look58/key", "still": "assets/gen/m5/handkey/2948_e58_s134.png", "frame": 2948, "rest": "renders/m5/look58/rest", "gain": 1.15, "broad": 20, "own": True, "skip": [[380, 513], [470, 512], [527, 507], [587, 460], [667, 413], [700, 397]]}, "lift": 9, "mood": ["--grain", "0.001"], "rings": "renders/m5/look58/rings/S5.8a", "arms": {"2919": "sf", "2952": "sf", "2978": "sf"}, "seeds": {"2952": 138}, "stills": [2919, 2952, 2978], "windows": [2919, 2940, 2970], "prompt": f"A very close shot of the joined hands of a West Coast Swing couple at waist height in {{look}}, macro lens, the hands in sharp focus, no faces in the "
+    "S5.8a": {"year": "2019", "wear": "v2b", "version": "open", "mosh": {"hers": "renders/m5/look57/skin/S5.8a/hers/S5.8a", "his": "renders/m5/look57/skin/S5.8a/his/S5.8a", "tool": "pdrop", "args": ["--bands", "17", "--drop", "2923,2924,2925,2926,2927,2931,2932,2933,2934,2938,2939,2940,2941,2945,2946,2947,2952,2953,2954,2955,2960,2961,2962,2967,2968,2969", "--stray", "0.3", "--ec", "favor_inter", "--loose", "--thr", "4", "--clean", "2975"]}, "handkey": {"key": "renders/m5/look58/key", "still": "assets/gen/m5/handkey/2948_e58_s134.png", "frame": 2948, "rest": "renders/m5/look60/rest_open/all", "gain": 1.15, "broad": 20, "own": True, "skip": [[380, 513], [470, 512], [527, 507], [587, 460], [667, 413], [700, 397]]}, "lift": 9, "mood": ["--grain", "0.001"], "rings": "renders/m5/look58/rings/S5.8a", "arms": {"2919": "sf", "2952": "sf", "2978": "sf"}, "seeds": {"2952": 138}, "stills": [2919, 2952, 2978], "windows": [2919, 2940, 2970], "prompt": f"A very close shot of the joined hands of a West Coast Swing couple at waist height in {{look}}, macro lens, the hands in sharp focus, no faces in the "
               f"picture. {DIM19} On the left the forearms, waist and hands of a white woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans; on the right the forearms and hands of a white man with light "
               f"skin in a dark charcoal wool jacket with a white shirt cuff, his thumbs up and clear, a plain heavy gold signet ring on the index finger of his right hand. Where her hand lies on his, the two have grown together like the "
               f"trunks of two old trees: her knuckles and fingers run on into the back of his hand under one unbroken living skin, with the same pores, fine creases, tendons and veins crossing from one to the other; whole, healthy, calm "
@@ -184,8 +184,27 @@ for s_, b_ in {"S5.2": [0, 0, 1920, 1080], "S5.3": [0, 0, 1920, 1080], "S5.4": [
     CUTS[s_]["degreen"] = b_
 CUTS["S4.7"]["rings_who"] = CUTS["S4.7b"]["rings_who"] = ["follow3"]
 for s_ in ("S5.5", "S5.6"):                                                   # (her hand on the lever, not in the door: human interventions 144)
-    CUTS[s_]["installed_from"] = f"renders/m5/look59/anim/{s_}/frames"
+    CUTS[s_]["installed_from"] = f"renders/m5/look60/anim/{s_}/frames"
 CUTS["S2.7"]["rings_off"] = {"lead3": [[939, 958]]}
+
+# the three small shots of the undercurrents (human interventions 146): staged by scratch/m5_review/r60/ins60.py, laid over a stretch of their shot in the edit (config/m5_cameras.json edit_inserts); the light is their own plain render's
+DJP = ("A very close shot past the shoulder of a DJ at a table on the side of the stage of {look}, looking down along the table, long lens, very shallow focus, no face in the picture. {dim} On the right, soft and large, the arm and chest of "
+       "an elderly white man in an ordinary worn cotton shirt with thin green and dark stripes, creased at the elbow, a white button placket; his bare right hand, with age spots and fine wrinkles, reaches down to the mixing desk, two fingertips on the "
+       "cap of one small fader, which he slides slowly away from himself; nothing else moves. The desk is old and scuffed: black metal with dust in the corners, a row of worn knobs, two turntable platters. Behind it stands a small old square "
+       "monitor with a black plastic bezel, its glass glowing with a dim grey-green surveillance picture; behind it a small black gooseneck lamp with a warm bulb, dark red velvet curtains and a gilded pillar.")
+for s_, y_, dim_ in (("S2.5a", "2015", DIM), ("S5.6a", "2019", DIM19)):
+    a_ = CAM[s_]["frames"][0]
+    CUTS[s_] = {"year": y_, "wear": "none", "stills": [a_], "windows": [a_], "prompt": DJP.replace("{dim}", dim_), "negative": ", face, two monitors, text, captions, letters, logo, laptop logo, ring, watch, young hand, woman's hand"}
+CUTS["S3.1a"] = {"wear": "none", "arms": {"1127": "sf", "1145": "sf"}, "stills": [1127, 1145], "windows": [1127, 1143], "prompt": f"A very close shot at waist height from right behind a woman in {{look}}, long lens, very shallow focus, no face in the picture. {DIM} In the middle, seen from "
+                 "behind, soft, the back of a woman in a dark blue-violet cotton shirt and washed blue jeans, her very long dark-brown hair hanging loose and straight down her back to her waist, single strands apart. Two men stand close on either side of her, only their arms in the picture: "
+                 "from the left a man's right hand comes out of the sleeve of a dark navy wool suit with a white shirt cuff, a plain gold signet ring on his forefinger, and holds out a small folded piece of cream paper between two fingers, behind her back, where she can't see it; from the right another "
+                 "man's left hand comes out of a dark charcoal wool sleeve with a white cuff, takes the note between thumb and forefinger and draws it away. Ordinary skin with veins, knuckles and fine hairs, worn matte wool; the folded paper is soft and creased, blank.",
+                 "negative": ", writing on the paper, letters, banknote, playing card, phone, cigarette, extra fingers, fused fingers, handshake, face, second ring"}
+for s_ in ("S2.5a", "S3.1a", "S5.6a"):
+    CUTS[s_]["installed_from"] = f"renders/m5/look60/plain/{s_}/frames"
+
+for s_ in ("S2.5a", "S5.6a"):
+    CUTS[s_]["screen"] = {"corners": f"scratch/m5_review/r60/corners_dj_{s_}.json", "feed": f"renders/m5/look60/feed/{s_}_v2", "gain": 0.5}
 
 
 def dance():
@@ -194,6 +213,9 @@ def dance():
 
 
 def points(s, Z):
+    if CAM[s]["status"] == "staged":                                                      # (where the hands are, from the staging itself)
+        p = json.loads((ROOT / f"renders/m5/look60/pts/{s}.json").read_text())
+        return {"hands": {int(f): v for f, v in p["hands"].items()}, "heads": {}}
     if s in ("S5.2", "S5.3", "S5.4", "S5.5", "S5.6", "S5.7"):                              # (the door scene has its own track of her)
         Z = [np.load(ROOT / "renders/m3/dance/door/joints.npz", allow_pickle=True)]
     z = np.load(ROOT / CAM[s]["path"], allow_pickle=True)
@@ -237,7 +259,7 @@ if __name__ == "__main__":
                     q[f] = q[max(k for k in q if k < f)]
         (ROOT / OUT / f"pts/{s}.json").write_text(json.dumps(p))
         shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[n]["frames"]), "end": CAM[n]["frames"][1], "year": c.get("year", "2015"), "held_people": CAM[n]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
-                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh") if k in c}}
+                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen") if k in c}}
     C = {"_doc": "The photoreal look of the video (human interventions 138, decisions 257). Written by scripts/m5/look_cuts.py: change it there. Used by look3.py and look5.py with M5_LOOK=config/m5_look.json.",
          "out": OUT, "gen": "assets/gen/m5/look", "prompts": "log/prompts/m5_look.md",
          "arms": {"st": T["arms"]["vg90s7"], "sf": T["arms"]["vg95s5"], "d": {"model": "l2r", "layout": "gray", "stills": ["first"], "look": "{s}_set", "layout_from": f"{OUT}/dark"}},
