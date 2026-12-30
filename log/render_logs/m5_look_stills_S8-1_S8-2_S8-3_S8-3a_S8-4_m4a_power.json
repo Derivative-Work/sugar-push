@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S8-1_S8-2_S8-3_S8-3a_S8-4_m4a",
+  "run": {
+    "window": [
+      "2026-12-30T00:41:50-05:00",
+      "2026-12-30T01:01:26-05:00"
+    ],
+    "seconds": 1175.3,
+    "gpu": {
+      "energy_wh": 142.465,
+      "samples": 1176,
+      "peak_power_w": 583.04,
+      "mean_power_w": 436.0,
+      "peak_mem_mib": 31907.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 192.881,
+      "samples": 1145,
+      "failed_samples": 10,
+      "peak_power_w": 909.0,
+      "mean_power_w": 679.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T00:41:53-05:00",
+        "2026-12-30T01:01:23-05:00"
+      ],
+      "seconds": 1170.0,
+      "gpu": {
+        "energy_wh": 142.392,
+        "samples": 1169,
+        "peak_power_w": 583.04,
+        "mean_power_w": 438.4,
+        "peak_mem_mib": 31907.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 192.442,
+        "samples": 1141,
+        "failed_samples": 10,
+        "peak_power_w": 909.0,
+        "mean_power_w": 680.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S8.1 --span 4467-4483 --arms st --seed 139\" \"join S8.1 --span 4467-4483 --arms st --seed 139 --more\" \"run S8.1 --span 4534-4550 --arms st --seed 139\" \"join S8.1 --span 4534-4550 --arms st --seed 139 --more\" \"run S8.2 --span 4568-4584 --arms st --seed 139\" \"join S8.2 --span 4568-4584 --arms st --seed 139 --more\" \"run S8.2 --span 4650-4666 --arms st --seed 139\" \"join S8.2 --span 4650-4666 --arms st --seed 139 --more\" \"run S8.3 --span 4689-4705 --arms st --seed 139\" \"join S8.3 --span 4689-4705 --arms st --seed 139 --more\" \"run S8.3 --span 4716-4732 --arms st --seed 139\" \"join S8.3 --span 4716-4732 --arms st --seed 139 --more\" \"run S8.3 --span 4748-4764 --arms st --seed 139\" \"join S8.3 --span 4748-4764 --arms st --seed 139 --more\" \"run S8.3a --span 4769-4785 --arms st --seed 139\" \"join S8.3a --span 4769-4785 --arms st --seed 139 --more\" \"run S8.4 --span 4850-4866 --arms st --seed 139\" \"join S8.4 --span 4850-4866 --arms st --seed 139 --more\" \"run S8.4 --span 4911-4927 --arms st --seed 139\" \"join S8.4 --span 4911-4927 --arms st --seed 139 --more\" \"run S8.4 --span 4955-4971 --arms st --seed 139\" \"join S8.4 --span 4955-4971 --arms st --seed 139 --more\""
+    }
+  ]
+}

@@ -5373,3 +5373,13 @@ Human interventions 148; production log 249.
 - **The drift goes further than in chorus 2:** faces change within a shot, not only on a turn: the man with the box ages by some fifteen years in S7.3's first second, and the lead becomes another man during S7.5's push. S7.2 asks for it too, but his face is mostly turned away. Hers never changes.
 - **The window's blue** is the blue of the phone and of her face in S7.6.
 - **Open, asked of the human:** whether the drift should be subtler or stronger.
+
+## 266. The melt in the look: one couple copied, white as decided, and a floor that bends round a straight line (2026-12-30)
+
+Human interventions 148; production log 250.
+- **The copies stay white**, as the human kept them (human interventions 33), so that one repeated face doesn't play on "they all look alike". The generator had recast them; stills like that are never used.
+- **The copies' hair is brown and wavy**, not black: a change to the installed people, in the look only.
+- **The Follow's face comes from our own render** wherever the generator changed it: she is the only stable figure.
+- **The slot line is ours**, crisp and straight, while the boards and the dancers on them bend.
+- **S8.3 is not lit further:** the three faces read at the render's own brightness (human interventions 137).
+- **Open, asked of the human:** whether the faces in S8.3 should melt more plainly.

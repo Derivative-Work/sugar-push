@@ -1,0 +1,56 @@
+{
+  "name": "m5_look63_hair1",
+  "run": {
+    "window": [
+      "2026-12-30T01:10:15-05:00",
+      "2026-12-30T01:11:14-05:00"
+    ],
+    "seconds": 59.0,
+    "gpu": {
+      "energy_wh": 0.842,
+      "samples": 60,
+      "peak_power_w": 355.53,
+      "mean_power_w": 51.0,
+      "peak_mem_mib": 5492.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 3.137,
+      "samples": 45,
+      "failed_samples": 0,
+      "peak_power_w": 531.0,
+      "mean_power_w": 182.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T01:10:18-05:00",
+        "2026-12-30T01:11:12-05:00"
+      ],
+      "seconds": 54.0,
+      "gpu": {
+        "energy_wh": 0.766,
+        "samples": 54,
+        "peak_power_w": 355.53,
+        "mean_power_w": 52.2,
+        "peak_mem_mib": 5492.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 2.793,
+        "samples": 40,
+        "failed_samples": 0,
+        "peak_power_w": 531.0,
+        "mean_power_w": 187.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 24 bash scratch/m5_review/r63/w1.sh a"
+    }
+  ]
+}

@@ -49885,3 +49885,44 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - `m5_look_take_S7-1_S7-2_S7-5_v3t2`: "Power, whole run: 256 s; GPU 24.115 Wh, mean 337.8 W, peak 579.68 W, peak 31907.0 MiB; UPS 35.83 Wh, mean 541.2 W, peak 774.0 W, 5 failed"
 - `m5_look_take_S7-6_v3t3`: "Power, whole run: 91 s; GPU 7.014 Wh, mean 274.7 W, peak 575.49 W, peak 31483.0 MiB; UPS 10.579 Wh, mean 506.3 W, peak 774.0 W, 1 failed"
 - `m5_look62_ph1` and `m5_look62_ph2` failed (the chair's name) and gave no picture. The probes, `finish` and the edits weren't power-logged.
+
+## 250. 2026-12-30 — M5: the photoreal look on the melt, five cuts (decisions 266; human interventions 148 and 149; Blender 5.2, Wan 2.2, LTX-2.5)
+
+2026-12-29 23:52 to 2026-12-30 02:56. Frames 4467-4971, 2:29 to 2:46, year 2026. Sent: `renders/m5/look/reel/melt_b.mp4` (`melt_a.mp4` has the ring with a black face).
+
+- **Steps:** clothes for the clone floor (`kits63.sh`, `export63.py`), test cameras (`ct.sh`), guides, plain renders and rings (`q1.sh`), guides again (`q1b.sh`), prep and stills (`q2.sh` to `q4.sh`), all in `scratch/m5_review/r63/` and copied to `blender/shotfix/look/r63/`; then `look.py set`, `look.sh take`, `look.py finish`, `look_edit.py 4467-4971`. Prompts in `log/prompts/m5_look.md`; stills and takes seed 139.
+- **Codex's clothes build** (`extract.py`) read the bodies at rest in the world's coordinates and failed on the clone floor, whose rigs stand 31 cm aside; local coordinates now.
+- **Framing:** S8.3 lower in the frame by .14 and S8.4 by .07 (`config/m5_shotfix.json`), for the heads.
+- **The first stills were thrown away** (`renders/m5/look/old/m4a_faces/`): the generator drew nearly everybody as East Asian, the Follow too. Our own guides had a part in it: the copies wore the kit's afro shell, smooth and black. `look51.py --waves clone_` now takes that shell in to the head and lays loose brown waves on it, for every copy alike; the prompts describe the faces. All five guides rendered again.
+- **The crowd shots** S8.1 and S8.2 use a new setting nearer to our render (arm `sc`: sigma 0.80, control 0.85), so that the copies stay copies.
+- **From our own render:** the Follow's shirt in S8.2's first still, her head in two stills of S8.4 and in frames 4911-4921 as she comes round (the take made a mask of it), the clocks of S8.1 and S8.2, the slot line.
+- **The exit sign in S8.3** is dead: its red shone through his hair and read as a wound.
+- **The warping floor** (S8.2): `look.py warp`, slow waves up to 33 px of 1920 that grow until frame 4660; people and the string of bulbs over the floor bend with it, the slot line doesn't.
+- **The signet's flat face** mirrored the dark hall and read as a hole in his finger: kept gold (`rings_gold`).
+
+**The memory cage never held a Blender** (found 01:21): Blender is a snap, and snap moves each one into a scope of its own, outside `capped.sh`'s. Lowest memory available in this run 4.7 GB; nothing was killed. `scripts/m5/cage_watch.sh` now limits those scopes, and `capped.sh` starts it (tested with one Blender: 6.0 GB, as asked).
+
+**Checked** (finished frames at full size, hands and background heads close up): movement kept / off S8.3 .86/.27, S8.4 .88/.22; S8.1, S8.2 and S8.3a not measured. No jumps in brightness in the five shots. The floor's sparkle in S8.3 measures 6.8 % (our render 1.3 %), on a strip that is almost black; not visible in the difference map. Text clear of the faces. Motif: the clock at four, its hands drifting (S8.2).
+
+**Faults left:** in S8.3 his face changes from a young man to an older one to a third, but quietly: a drift more than the cut list's melt; asked of the human. In S8.4, about 4858-4872, raised arms hide the heads of two women behind the couple and the dark sleeve is lost against the wall. His jacket looks like a cardigan in places. The banner's word garbles in S8.1 and is misspelled in S8.2, as in S7.1.
+
+**Power**
+- `m5_look63_kit`: "Power, whole run: 60 s; GPU 0.232 Wh, mean 13.9 W, peak 16.11 W, peak 223.0 MiB; UPS 3.187 Wh, mean 198.8 W, peak 315.0 W, 0 failed"
+- `m5_look63_kitb`: "Power, whole run: 103 s; GPU 0.558 Wh, mean 19.5 W, peak 24.66 W, peak 223.0 MiB; UPS 4.988 Wh, mean 177.7 W, peak 324.0 W, 0 failed"
+- `m5_look63_cam1`: "Power, whole run: 61 s; GPU 0.322 Wh, mean 19.0 W, peak 22.52 W, peak 226.0 MiB; UPS 2.717 Wh, mean 162.1 W, peak 216.0 W, 0 failed"
+- `m5_look63_cam2`: "Power, whole run: 126 s; GPU 2.006 Wh, mean 57.1 W, peak 334.42 W, peak 14950.0 MiB; UPS 7.555 Wh, mean 218.0 W, peak 495.0 W, 1 failed"
+- `m5_look63_render`: "Power, whole run: 2247 s; GPU 110.178 Wh, mean 176.5 W, peak 406.93 W, peak 18206.0 MiB; UPS 236.497 Wh, mean 390.3 W, peak 621.0 W, 0 failed"
+- `m5_look_stills_S8-1_S8-2_S8-3_S8-3a_S8-4_m4a`: "Power, whole run: 1175 s; GPU 142.465 Wh, mean 436.0 W, peak 583.04 W, peak 31907.0 MiB; UPS 192.881 Wh, mean 679.0 W, peak 909.0 W, 10 failed"
+- `m5_look_stills_S8-1_m4b1`: "Power, whole run: 121 s; GPU 13.105 Wh, mean 386.8 W, peak 576.37 W, peak 30417.0 MiB; UPS 18.273 Wh, mean 610.7 W, peak 747.0 W, 1 failed"
+- `m5_look_stills_S8-3_m4b2`: "Power, whole run: 120 s; GPU 13.159 Wh, mean 391.7 W, peak 582.59 W, peak 30449.0 MiB; UPS 17.705 Wh, mean 675.7 W, peak 756.0 W, 3 failed"
+- `m5_look_stills_S8-4_m4b3`: "Power, whole run: 121 s; GPU 13.281 Wh, mean 392.0 W, peak 576.66 W, peak 30659.0 MiB; UPS 18.103 Wh, mean 701.9 W, peak 747.0 W, 3 failed"
+- `m5_look63_hair1`: "Power, whole run: 59 s; GPU 0.842 Wh, mean 51.0 W, peak 355.53 W, peak 5492.0 MiB; UPS 3.137 Wh, mean 182.8 W, peak 531.0 W, 0 failed"
+- `m5_look63_hair2`: "Power, whole run: 50 s; GPU 0.735 Wh, mean 52.7 W, peak 378.38 W, peak 5754.0 MiB; UPS 2.565 Wh, mean 182.4 W, peak 522.0 W, 0 failed"
+- `m5_look63_hair3`: "Power, whole run: 84 s; GPU 1.218 Wh, mean 52.1 W, peak 356.52 W, peak 6736.0 MiB; UPS 4.421 Wh, mean 191.4 W, peak 513.0 W, 1 failed"
+- `m5_look63_waves`: "Power, whole run: 1949 s; GPU 99.593 Wh, mean 183.9 W, peak 407.67 W, peak 14042.0 MiB; UPS 223.337 Wh, mean 402.8 W, peak 657.0 W, 0 failed"
+- `m5_look_stills_S8-1_S8-2_m4c1`: "Power, whole run: 437 s; GPU 51.145 Wh, mean 420.4 W, peak 578.09 W, peak 31299.0 MiB; UPS 68.139 Wh, mean 699.0 W, peak 738.0 W, 28 failed"
+- `m5_look_stills_S8-3_S8-3a_S8-4_m4c2`: "Power, whole run: 752 s; GPU 90.259 Wh, mean 431.4 W, peak 582.32 W, peak 32035.0 MiB; UPS 127.713 Wh, mean 716.9 W, peak 756.0 W, 50 failed"
+- `m5_look_stills_S8-4_m4d`: "Power, whole run: 225 s; GPU 26.034 Wh, mean 414.6 W, peak 580.0 W, peak 30691.0 MiB; UPS 35.386 Wh, mean 649.0 W, peak 747.0 W, 0 failed"
+- `m5_look_take_S8-1_S8-2_S8-3_S8-3a_S8-4_m4t1`: "Power, whole run: 589 s; GPU 64.482 Wh, mean 393.4 W, peak 582.37 W, peak 31907.0 MiB; UPS 92.066 Wh, mean 650.8 W, peak 792.0 W, 11 failed"
+- `m5_look_take_S8-4_m4t2`: "Power, whole run: 46 s; GPU 0.561 Wh, mean 43.5 W, peak 77.9 W, peak 729.0 MiB; UPS 2.053 Wh, mean 145.1 W, peak 207.0 W, 0 failed"
+- `m5_look63_kit` and `m5_look63_cam1` failed and gave no picture. `m5_look_take_S8-1_S8-2_S8-3_S8-3a_S8-4_m4t1` was cut off by a time limit after its last video was saved; its summary was made afterwards from the logs. The probes, `finish` and the edits weren't power-logged.

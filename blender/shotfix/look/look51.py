@@ -2,14 +2,14 @@
 --look51 <json>: {"<version>": {"suit": [crease mm, fine mm, colour +-, creases per m] or null, "floor": {...} or null, "groups": {"<light group>": factor}, "haze": factor, "ev": stops, "lamps": [{"at": "<rig part>",
 "off": [x, y, z], "w": watts, "size": m, "rgb": [...], "to": "<rig part>"}]}}. Each version goes to <out>/<version>/<shot>/<frame>.png; the scene, poses and camera are the installed ones.
 blender ... --python look51.py -- --look51 cfg.json [--versions a,b] [--dump] --what shot --shot S2.2 --frames 560-560 --out <dir>"""
-import sys, json, math, os, time
+import sys, json, math, os, time; import re
 from pathlib import Path
 R = Path(__file__).resolve().parents[3]
 def opt(k, n=1):
     if k not in sys.argv: return None
     i = sys.argv.index(k); v = sys.argv[i + 1:i + 1 + n]; del sys.argv[i:i + 1 + n]; return v[0] if n else True
 exec(compile((R / "scratch/m5_review/r54/replay54.py").read_text(), "replay54", "exec"))                      # --replay <dir>, --crowdposes <dir>: another recording of the dance
-CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUMP = opt("--dump", 0); WEAR = opt("--wear"); CYC = opt("--traced"); GRIP4 = opt("--grip4"); ALLR = opt("--allrings", 0); RINGS = opt("--rings"); RPASS = opt("--ringpass"); COAT = opt("--coat"); ZOOM = opt("--zoom"); COILS = opt("--coils"); VS = VS.split(",") if VS else list(CFG)
+CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUMP = opt("--dump", 0); WEAR = opt("--wear"); CYC = opt("--traced"); GRIP4 = opt("--grip4"); ALLR = opt("--allrings", 0); RINGS = opt("--rings"); RPASS = opt("--ringpass"); COAT = opt("--coat"); ZOOM = opt("--zoom"); COILS = opt("--coils"); WAVES = opt("--waves"); VS = VS.split(",") if VS else list(CFG)
 sys.argv += ["--suit", "0,0,0,1"]; exec(compile((R / "scratch/m5_review/r50/suit50.py").read_text().rsplit("if CR or FI:", 1)[0].replace("Path(__file__)", f"Path({str(R / 'scratch/m5_review/r50/suit50.py')!r})"), "suit50", "exec"))
 import ballroom as BR  # noqa: E402
 after54(M)
@@ -41,7 +41,9 @@ ST = {}; OUT51 = R / sys.argv[sys.argv.index("--out") + 1]
 
 
 def rig(part):
-    n, b = part.split(":"); o = next(o for o in bpy.data.objects if o.type == "ARMATURE" and n in o.name and o.library is None); return o.matrix_world @ o.pose.bones["mixamorig:" + b].head
+    n, b = part.split(":")
+    if n == "lead3" and any(o.name == "clone_lead1_rig" for o in bpy.data.objects): n = "clone_lead1"      # (the clone floor has no lead3: her partner there)
+    o = next(o for o in bpy.data.objects if o.type == "ARMATURE" and n in o.name and o.library is None); return o.matrix_world @ o.pose.bones["mixamorig:" + b].head
 
 
 def base():
@@ -154,6 +156,11 @@ def wear():
     for n in rep:
         for o in bpy.data.objects:
             if o.name == n and any(m.type == "ARMATURE" and m.object and "dance_" in m.object.name and ("follow3" in m.object.name or "lead3" in m.object.name) for m in o.modifiers): o.hide_render = o.hide_viewport = True; print("WEAR hides", n, "library" if o.library else "local", flush=True)
+    if any(o.name == "clone_lead1_rig" for o in bpy.data.objects):             # (the clone floor, r63: her partner is a clone in the leads' suit, other names; her own meshes keep theirs under clone_follow3_rig)
+        for o in bpy.data.objects:
+            if o.library is None and ((o.name in rep and any(m.type == "ARMATURE" and m.object and m.object.name == "clone_follow3_rig" for m in o.modifiers)) or o.name == "clone_lead1_Human.male_elegantsuit01.028"): o.hide_render = o.hide_viewport = True; print("WEAR hides", o.name, "clone floor", flush=True)
+        for o in bpy.data.collections["NEW"].all_objects:                      # (Codex's coils are cut to lead3's scalp: this one gets --coils clone_lead1)
+            if o and o.name.startswith("Lead | Coils"): o.hide_render = o.hide_viewport = True; print("WEAR hides", o.name, flush=True)
     hd_ = M.CAMS["shots"][sid].get("hidden") or []                             # (a dancer the camera plan hides in this shot: the new clothes and hair too)
     for o in [x for x in bpy.data.collections["NEW"].all_objects if x]:
         if (o.name.startswith("Lead |") and "lead3" in hd_) or (o.name.startswith("Follow |") and "follow3" in hd_): o.hide_render = o.hide_viewport = True; print("WEAR hidden in this shot", o.name, flush=True)
@@ -191,6 +198,41 @@ def coils(role):
         e = o.evaluated_get(dg); g = e.evaluated_geometry(); print("COILS made", o.name, "mesh", len(g.mesh.vertices) if g.mesh else 0, "curves", len(g.curves.curves) if g.curves else 0, [w for w in (o.modifiers["coils61"].node_warnings if hasattr(o.modifiers["coils61"], "node_warnings") else [])], [m.show_render for m in o.modifiers], flush=True)
 
 
+def waves(role):
+    """--waves <role>: the clone floor (r63): the copies' hair brown instead of black, and the near copy's thick cap (the kit's afro shell) taken in close to the head and covered in loose waves, 2 cm long"""
+    hair = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render and any(k in o.name for k in ("short0", "afro0", "ponytail0", "bob0", "long0", "braid0"))]
+    rig = lambda o: next((m.object.name for m in o.modifiers if m.type == "ARMATURE" and m.object), o.parent.name if o.parent else "")
+    seen = {}
+    for o in hair: seen.setdefault((re.sub(r"[.]\d+$", "", o.name), bool(o.library), tuple(s_.material.name for s_ in o.material_slots if s_.material)), []).append(rig(o))
+    for k_, v_ in seen.items(): print("WAVES hair", k_, len(v_), v_[:3], flush=True)
+    mats = {s_.material for o in hair if "clone" in o.name + rig(o) and "follow3" not in o.name + rig(o) for s_ in o.material_slots if s_.material}
+    for m in mats:
+        for n in m.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                for q_ in list(n.inputs["Base Color"].links): m.node_tree.links.remove(q_)
+                n.inputs["Base Color"].default_value = (.075, .042, .024, 1); n.inputs["Roughness"].default_value = .55; n.inputs["Specular IOR Level"].default_value = .4
+    print("WAVES brown", sorted(m.name for m in mats), flush=True)
+    hs = [o for o in hair if role in o.name + rig(o) and o.library is None and "follow3" not in o.name + rig(o)]; assert hs, "no hair for " + role      # (role "clone_": all copies alike)
+    mat = bpy.data.materials.new("waves63"); mat.use_nodes = True; b = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Base Color"].default_value = (.095, .053, .030, 1); b.inputs["Roughness"].default_value = .42; b.inputs["Specular IOR Level"].default_value = .5
+    G = bpy.data.node_groups.new("waves63", "GeometryNodeTree"); G.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry"); G.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    N = lambda k, **v: (lambda n: ([setattr(n, a, b) for a, b in v.items()], n)[1])(G.nodes.new(k)); L = G.links.new; on = lambda n: next(x for x in n.outputs if x.enabled)
+    i, o_ = N("NodeGroupInput"), N("NodeGroupOutput"); d = N("GeometryNodeDistributePointsOnFaces", distribute_method="RANDOM"); d.inputs["Density"].default_value = 260000; d.inputs["Seed"].default_value = 41
+    s = N("GeometryNodeCurveSpiral"); s.inputs["Resolution"].default_value = 12; s.inputs["Rotations"].default_value = .9; s.inputs["Start Radius"].default_value = .0026; s.inputs["End Radius"].default_value = .0046; s.inputs["Height"].default_value = .017
+    r = N("FunctionNodeRandomValue", data_type="FLOAT_VECTOR"); r.inputs["Min"].default_value = (1.20, -.30, -3.14); r.inputs["Max"].default_value = (1.55, .30, 3.14); r.inputs["Seed"].default_value = 7
+    rs = N("FunctionNodeRandomValue", data_type="FLOAT"); rs.inputs["Min"].default_value = .6; rs.inputs["Max"].default_value = 1.15; rs.inputs["Seed"].default_value = 11
+    p = N("GeometryNodeInstanceOnPoints"); ro = N("GeometryNodeRotateInstances"); ro.inputs["Local Space"].default_value = True; z = N("GeometryNodeRealizeInstances"); cr = N("GeometryNodeCurveToMesh"); pc = N("GeometryNodeCurvePrimitiveCircle"); pc.inputs["Resolution"].default_value = 3; pc.inputs["Radius"].default_value = .00016; L(pc.outputs[0], cr.inputs["Profile Curve"]); sm = N("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value = mat; j = N("GeometryNodeJoinGeometry")
+    L(i.outputs[0], d.inputs["Mesh"]); L(d.outputs["Points"], p.inputs["Points"]); L(s.outputs["Curve"], p.inputs["Instance"]); L(d.outputs["Rotation"], p.inputs["Rotation"]); L(on(rs), p.inputs["Scale"])
+    L(p.outputs[0], ro.inputs["Instances"]); L(on(r), ro.inputs["Rotation"]); L(ro.outputs[0], z.inputs[0]); L(z.outputs[0], cr.inputs["Curve"]); L(cr.outputs[0], sm.inputs["Geometry"]); L(i.outputs[0], j.inputs[0]); L(sm.outputs[0], j.inputs[0]); L(j.outputs[0], o_.inputs[0])
+    tx = bpy.data.textures.new("waves63", "CLOUDS"); tx.noise_scale = .022
+    for o in hs:
+        m = o.modifiers.new("in63", "DISPLACE"); m.strength = -.024; m.mid_level = 0
+        m = o.modifiers.new("sub63", "SUBSURF"); m.levels = m.render_levels = 2
+        m = o.modifiers.new("tufts63", "DISPLACE"); m.texture = tx; m.texture_coords = "LOCAL"; m.strength = .011; m.mid_level = .5
+        m = o.modifiers.new("waves63", "NODES"); m.node_group = G
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    for o in hs: g = o.evaluated_get(dg).evaluated_geometry(); print("WAVES made", o.name, len(g.mesh.vertices) if g.mesh else 0, flush=True)
+
+
 def coat():
     """--coat <blend>: the coats of the stand by the door as Codex tailored them (human interventions 142): its collection NEW, what it REPLACES hidden"""
     old = set(bpy.data.objects); tx = set(bpy.data.texts)
@@ -207,6 +249,7 @@ def render(**k):
         if COAT: coat()
         if WEAR: wear()
         if COILS: [coils(r_) for r_ in COILS.split(",")]
+        if WAVES: waves(WAVES)
         for im_ in bpy.data.images:                                  # (the trainers without their makers' marks: scripts/m5/shoes.py; the brief: labels, not logos)
             n_ = next((n for n in ("shoes05_diffuse", "shoes06_diffuse") if n in im_.name or n in im_.filepath), None); f_ = R / f"renders/m5/look61/shoes/{n_}.png"
             if n_ and f_.exists():

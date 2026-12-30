@@ -1,0 +1,56 @@
+{
+  "name": "m5_look63_kit",
+  "run": {
+    "window": [
+      "2026-12-29T23:53:46-05:00",
+      "2026-12-29T23:54:46-05:00"
+    ],
+    "seconds": 60.0,
+    "gpu": {
+      "energy_wh": 0.232,
+      "samples": 61,
+      "peak_power_w": 16.11,
+      "mean_power_w": 13.9,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 0.0
+    },
+    "ups": {
+      "energy_wh": 3.187,
+      "samples": 54,
+      "failed_samples": 0,
+      "peak_power_w": 315.0,
+      "mean_power_w": 198.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T23:53:49-05:00",
+        "2026-12-29T23:54:44-05:00"
+      ],
+      "seconds": 55.0,
+      "gpu": {
+        "energy_wh": 0.207,
+        "samples": 55,
+        "peak_power_w": 15.92,
+        "mean_power_w": 13.8,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 0.0
+      },
+      "ups": {
+        "energy_wh": 3.099,
+        "samples": 51,
+        "failed_samples": 0,
+        "peak_power_w": 315.0,
+        "mean_power_w": 204.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 24 bash scratch/m5_review/r63/kits63.sh"
+    }
+  ]
+}

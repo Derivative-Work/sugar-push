@@ -132,6 +132,9 @@ def sset(s, seed=SEED):
             k = np.zeros(a.shape[:2], np.float32)
             cv2.fillPoly(k, [np.array(o["poly"] if isinstance(o, dict) else o, np.int32)], 1.0)
             k = cv2.GaussianBlur(k, (0, 0), 4 if isinstance(o, dict) else 2)[:, :, None]
+            if isinstance(o, dict) and "tint" in o:                                         # its light taken out: the still's own brightness times this colour (an exit sign that glowed red through a man's hair)
+                a = a * (1 - k) + np.clip((a @ np.float32([.11, .59, .30]))[:, :, None] * np.float32(o["tint"]), 0, 255) * k
+                continue
             if isinstance(o, dict) and "hue" in o:                                          # only the colour from our own render (a coat that must be the same green in every shot), light and cloth from the still
                 n = [cv2.cvtColor(q.astype(np.float32) / 255, cv2.COLOR_BGR2LAB) for q in (a, b)]
                 n[0][..., 1:] = n[0][..., 1:] * (1 - o["hue"]) + cv2.GaussianBlur(n[1][..., 1:], (0, 0), 6) * o["hue"]
@@ -269,6 +272,9 @@ def ring_lay(j):
     n = cv2.resize(n, (im.shape[1], im.shape[0])) if n.shape != im.shape else n
     y = cv2.cvtColor(lit, cv2.COLOR_BGR2GRAY).astype(np.float32) + 3                        # the metal's own play of light, which the light pass flattens
     n = np.clip(n * np.clip((y / cv2.GaussianBlur(y, (0, 0), 5)) ** .9, .35, 2.6)[..., None], 0, 255)
+    if C["shots"][s].get("rings_gold"):                                                     # (a flat face that mirrors a black hall read as a hole in the finger: never darker than gold in the light of the hand round it)
+        y = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 14)[..., None] * np.float32([.30, .74, 1.08]) * C["shots"][s]["rings_gold"]
+        n = np.maximum(n, y * (.8 + .2 * np.clip(n.mean(2, keepdims=True) / (y.mean(2, keepdims=True) + 1), 0, 1)))
     for w, (dx, dy, show) in Q.items():
         if w not in R or show <= 0:
             continue
@@ -438,6 +444,7 @@ def finish(s, seed=SEED):
     piece(s)
     tone(s)
     punch(s)
+    warp(s)
 
 
 def smooth(s):
@@ -544,6 +551,51 @@ def punch(s):
             cv2.imwrite(str(p), cv2.resize(x[y0:y0 + h, x0:x0 + w], (1920, 1080), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
+def warp_field(q, f, h=1080, w=1920):
+    """how far each place of the floor is moved in frame f: slow, long waves that grow over the shot, smaller far away, none outside the floor and none at the slot line, which stays straight"""
+    k = np.zeros((h, w), np.float32)
+    cv2.fillPoly(k, [np.int32(q["floor"])], 1)
+    k = cv2.GaussianBlur(k, (0, 0), 38)
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    if "line" in q:
+        a, b = np.float32(q["line"])
+        t = np.clip(((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / float(((b - a) ** 2).sum()), 0, 1)
+        d = np.hypot(x - a[0] - t * (b[0] - a[0]), y - a[1] - t * (b[1] - a[1]))
+        e = np.clip((d - 9) / 60, 0, 1)
+        k *= e * e * (3 - 2 * e)
+    top = min(p[1] for p in q["floor"])
+    z = np.clip((y - top) / (h - top), 0, 1) * .8 + .2                                    # (near: longer and higher)
+    g = np.clip((f - q["from"]) / (q["full"] - q["from"]), 0, 1)
+    g = g * g * (3 - 2 * g)
+    t = (f - q["from"]) / 30
+    u = np.log(.18 + (y - top).clip(0) / (h - top)) * 9                                   # (the waves lie closer together far away)
+    A = k * z * g * q["px"]
+    dy = A * (np.sin(u - 1.9 * t + .0031 * x) + .6 * np.sin(.55 * u + 1.2 * t - .0052 * x + 1.3))
+    dx = A * .8 * (np.sin(.8 * u + 1.4 * t + .0043 * x + .7) + .5 * np.sin(1.3 * u - .9 * t + 2.1))
+    return dx.astype(np.float32), dy.astype(np.float32)
+
+
+def warp(s):
+    """the boards begin to run (S8.2, the brief: "warping floor"), and whoever stands on them with them"""
+    for q in ([C["shots"][s]["warp"]] if "warp" in C["shots"][s] else []):
+        y, x = np.mgrid[0:1080, 0:1920].astype(np.float32)
+        keep = O / f"clean/{s}_flat"
+        keep.mkdir(parents=True, exist_ok=True)
+        for p in sorted((O / f"final/{s}").glob("*.png")):
+            im = cv2.imread(str(p))[:, :, :3]
+            cv2.imwrite(str(keep / p.name), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+            dx, dy = warp_field(q, int(p.stem))
+            im = cv2.remap(im, x + dx, y + dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+            if "line" in q:                                                                 # the slot line itself from our own render, crisp and pale green, behind whoever stands before it
+                n = cv2.resize(cv2.imread(str(an(s) / p.name))[:, :, :3], (1920, 1080), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+                u, v = np.float32(q["line"])
+                t = np.clip(((x - u[0]) * (v[0] - u[0]) + (y - u[1]) * (v[1] - u[1])) / float(((v - u) ** 2).sum()), -.02, 1.02)
+                d = np.hypot(x - u[0] - t * (v[0] - u[0]), y - u[1] - t * (v[1] - u[1]))
+                k = np.clip((22 - d) / 8, 0, 1) * np.clip((n[..., 1] - n[..., 2] - 10) / 25, 0, 1) * np.clip((n[..., 1] - 70) / 60, 0, 1)
+                im = np.clip(im * (1 - k[..., None]) + n * k[..., None] + .5, 0, 255).astype(np.uint8)
+            cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
 def screen(s):
     """the DJ's monitor: our own picture of her on its glass (a generator garbles small figures), as bright as the plain render has it, with a little of its glow round it; the finished cut without it stays in noscreen/<cut>"""
     z = C["shots"][s]["screen"]
@@ -569,4 +621,4 @@ def screen(s):
 
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "warp": warp, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

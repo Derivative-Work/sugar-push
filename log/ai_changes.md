@@ -449,3 +449,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **FLUX.2 [dev], the keys:** clasps in place of the cup (S3.2's plain keys, S4.2's last on 128); a signet ring on her hand where it was named on his; hands drawn where none is in frame; lead3 as an East Asian man (127 and 129), and in lead6's T-shirt with a dark arm (S4.2, 127); follow4 as an older white woman (1207, 130); follow6 white-haired.
 - **LTX-2.3, S4.2:** lead4 (a dark-skinned woman who leads) as a light-skinned young man (131) and a bearded man (132); follow5 in pink shorts (131, 132) or a skin-coloured top that reads undressed (133); a man in blue light in a dark gap (131); a dark-skinned woman of 40 as a fair-haired figure in a smock who could read as a girl (132: failed on the doubt).
 - **LTX-2.3, S3.2:** follow_E08a, lead_E08a, lead_E09a and lead5 drawn light on all three seeds, follow4 light at 1263 (131, 133), follow5 as an older white man at 1207; her back turned at 1239 to 1261 (132, 133) and her face missing at the turn's end (131, 133); fingers fused in the raise; a white patch on her wrist and dark red between the hands (133: the wound rule).
+
+## 31. 2026-12-30 — M5: the melt in the look, S8.1 to S8.4 (production log 250)
+
+- **Wan 2.2, the stills:** nearly everybody as East Asian, the white copies and the Follow alike (first round, not used); the crowd in several colours instead of one couple's clothes (S8.1, first round); the Follow in the copy's red T-shirt (S8.2, 4568, both rounds; mended); clocks at other hours; the exit sign green; suits as cardigans; "Sponsored" as "Sponsered" and as garble.
+- **LTX-2.5, S8.4:** her face as a blotched mask while she comes round (4913-4917; mended).

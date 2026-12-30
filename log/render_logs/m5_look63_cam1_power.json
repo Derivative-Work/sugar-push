@@ -1,0 +1,56 @@
+{
+  "name": "m5_look63_cam1",
+  "run": {
+    "window": [
+      "2026-12-29T23:58:06-05:00",
+      "2026-12-29T23:59:07-05:00"
+    ],
+    "seconds": 61.0,
+    "gpu": {
+      "energy_wh": 0.322,
+      "samples": 62,
+      "peak_power_w": 22.52,
+      "mean_power_w": 19.0,
+      "peak_mem_mib": 226.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 2.717,
+      "samples": 61,
+      "failed_samples": 0,
+      "peak_power_w": 216.0,
+      "mean_power_w": 162.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T23:58:09-05:00",
+        "2026-12-29T23:59:04-05:00"
+      ],
+      "seconds": 55.0,
+      "gpu": {
+        "energy_wh": 0.284,
+        "samples": 55,
+        "peak_power_w": 20.3,
+        "mean_power_w": 18.9,
+        "peak_mem_mib": 226.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 2.491,
+        "samples": 55,
+        "failed_samples": 0,
+        "peak_power_w": 216.0,
+        "mean_power_w": 165.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 26 bash scratch/m5_review/r63/ct.sh scratch/m5_review/r63/ct1.txt"
+    }
+  ]
+}

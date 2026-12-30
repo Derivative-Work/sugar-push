@@ -1,0 +1,56 @@
+{
+  "name": "m5_look63_waves",
+  "run": {
+    "window": [
+      "2026-12-30T01:14:38-05:00",
+      "2026-12-30T01:47:07-05:00"
+    ],
+    "seconds": 1948.9,
+    "gpu": {
+      "energy_wh": 99.593,
+      "samples": 1949,
+      "peak_power_w": 407.67,
+      "mean_power_w": 183.9,
+      "peak_mem_mib": 14042.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 223.337,
+      "samples": 1822,
+      "failed_samples": 0,
+      "peak_power_w": 657.0,
+      "mean_power_w": 402.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T01:14:41-05:00",
+        "2026-12-30T01:47:04-05:00"
+      ],
+      "seconds": 1943.0,
+      "gpu": {
+        "energy_wh": 99.497,
+        "samples": 1942,
+        "peak_power_w": 407.67,
+        "mean_power_w": 184.4,
+        "peak_mem_mib": 14042.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 223.013,
+        "samples": 1818,
+        "failed_samples": 0,
+        "peak_power_w": 657.0,
+        "mean_power_w": 403.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 28 bash scratch/m5_review/r63/q1b.sh"
+    }
+  ]
+}
