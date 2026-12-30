@@ -1,0 +1,56 @@
+{
+  "name": "m5_look65_silverA",
+  "run": {
+    "window": [
+      "2026-12-30T07:53:10-05:00",
+      "2026-12-30T07:56:57-05:00"
+    ],
+    "seconds": 227.2,
+    "gpu": {
+      "energy_wh": 5.03,
+      "samples": 228,
+      "peak_power_w": 136.17,
+      "mean_power_w": 79.5,
+      "peak_mem_mib": 7042.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 18.048,
+      "samples": 228,
+      "failed_samples": 0,
+      "peak_power_w": 414.0,
+      "mean_power_w": 285.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T07:53:13-05:00",
+        "2026-12-30T07:56:54-05:00"
+      ],
+      "seconds": 221.0,
+      "gpu": {
+        "energy_wh": 4.938,
+        "samples": 221,
+        "peak_power_w": 136.17,
+        "mean_power_w": 80.6,
+        "peak_mem_mib": 7042.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 17.734,
+        "samples": 221,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 289.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=1 scripts/m5/capped.sh 22 bash scratch/m5_review/r65/silver.sh 4697 4732"
+    }
+  ]
+}

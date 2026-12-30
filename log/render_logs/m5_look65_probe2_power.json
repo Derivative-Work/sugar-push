@@ -1,0 +1,56 @@
+{
+  "name": "m5_look65_probe2",
+  "run": {
+    "window": [
+      "2026-12-30T07:45:20-05:00",
+      "2026-12-30T07:46:05-05:00"
+    ],
+    "seconds": 45.6,
+    "gpu": {
+      "energy_wh": 0.549,
+      "samples": 46,
+      "peak_power_w": 237.56,
+      "mean_power_w": 43.6,
+      "peak_mem_mib": 6714.0,
+      "peak_util_pct": 89.0
+    },
+    "ups": {
+      "energy_wh": 2.432,
+      "samples": 40,
+      "failed_samples": 0,
+      "peak_power_w": 342.0,
+      "mean_power_w": 185.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T07:45:23-05:00",
+        "2026-12-30T07:46:02-05:00"
+      ],
+      "seconds": 39.0,
+      "gpu": {
+        "energy_wh": 0.465,
+        "samples": 39,
+        "peak_power_w": 237.56,
+        "mean_power_w": 44.0,
+        "peak_mem_mib": 6714.0,
+        "peak_util_pct": 89.0
+      },
+      "ups": {
+        "energy_wh": 2.129,
+        "samples": 35,
+        "failed_samples": 0,
+        "peak_power_w": 342.0,
+        "mean_power_w": 192.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=2 scripts/m5/capped.sh 24 bash scratch/m5_review/r65/probe.sh b 4716"
+    }
+  ]
+}

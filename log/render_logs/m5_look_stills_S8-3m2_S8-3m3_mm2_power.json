@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S8-3m2_S8-3m3_mm2",
+  "run": {
+    "window": [
+      "2026-12-30T08:00:45-05:00",
+      "2026-12-30T08:13:03-05:00"
+    ],
+    "seconds": 738.3,
+    "gpu": {
+      "energy_wh": 89.235,
+      "samples": 739,
+      "peak_power_w": 580.4,
+      "mean_power_w": 434.6,
+      "peak_mem_mib": 31011.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 119.95,
+      "samples": 708,
+      "failed_samples": 9,
+      "peak_power_w": 765.0,
+      "mean_power_w": 682.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T08:00:48-05:00",
+        "2026-12-30T08:13:01-05:00"
+      ],
+      "seconds": 733.0,
+      "gpu": {
+        "energy_wh": 89.176,
+        "samples": 733,
+        "peak_power_w": 580.4,
+        "mean_power_w": 437.9,
+        "peak_mem_mib": 31011.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 119.749,
+        "samples": 707,
+        "failed_samples": 9,
+        "peak_power_w": 765.0,
+        "mean_power_w": 683.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S8.3m2 --span 4689-4705 --arms sf --seed 139\" \"join S8.3m2 --span 4689-4705 --arms sf --seed 139 --more\" \"run S8.3m2 --span 4716-4732 --arms sf --seed 139\" \"join S8.3m2 --span 4716-4732 --arms sf --seed 139 --more\" \"run S8.3m2 --span 4748-4764 --arms sf --seed 139\" \"join S8.3m2 --span 4748-4764 --arms sf --seed 139 --more\" \"run S8.3m3 --span 4689-4705 --arms sf --seed 139\" \"join S8.3m3 --span 4689-4705 --arms sf --seed 139 --more\" \"run S8.3m3 --span 4716-4732 --arms sf --seed 139\" \"join S8.3m3 --span 4716-4732 --arms sf --seed 139 --more\" \"run S8.3m3 --span 4748-4764 --arms sf --seed 139\" \"join S8.3m3 --span 4748-4764 --arms sf --seed 139 --more\""
+    }
+  ]
+}

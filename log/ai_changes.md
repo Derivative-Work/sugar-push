@@ -459,3 +459,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **Wan 2.2, the stills:** no rain (S9.1) and raindrops like snow, also on the drapes (S9.3, first round); the DJ about 45 (S9.6, first round) and about 65 (second); strangers in the far rows of the copies, a red-haired woman, blue jeans, and the man in front some fifteen years older than in the still before (S9.2, 5108; mended); small faces smeared as if with glasses (S9.5; mended); the camcorder's red lamp white (mended); "Sponsored" as "Sponsoned"; the status page as garble (replaced).
 - **LTX-2.5, S9.5:** the lamps still on after the blackout (replaced from 5346).
+
+## 33. 2026-12-30 — M5: S8.3 again, other men's heads (production log 253)
+
+- **Wan 2.2, the stills:** asked in words alone for a silver-bearded, a bald and a long-haired blond man, it kept our render's short dark hair every time (one got a moustache). With the guides changed: the exit sign as a pink spot on the silver man's brow (4689; toned down), green in one still; other people in the far rows, not used.
+- **LTX-2.5:** a thin fitting on the wall that stood on the bald head like a spike (evened out); blue-green boxes under the balcony (mostly outside the part used).

@@ -49979,3 +49979,30 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - **Checked:** 2,783 frames, evenly spaced, no decoding errors; picture and sound both start at 0; the sound matches the master (offset 0 ms); four frames against the finished pictures: 1.5 to 1.6 levels off on average, text included, no colour shift above 1.3 levels.
 - **Deleted, as allowed:** `renders/m5/look/old` (human interventions 150), with `scratch/m5_review/r65/del150.py`, copied to `blender/shotfix/look/r65/`.
 - Not power-logged (encoding only).
+
+## 253. 2026-12-30 — M5: a stronger melt for "Partner 5", S8.3 (decisions 268; human interventions 151; Blender 5.2, Wan 2.2, LTX-2.5)
+
+07:30 to 08:30. Frames 4689-4768. Sent: `renders/m5/look/reel/melt_c.mp4` (2:29 to 2:46, in place of `melt_b.mp4`) and `partner5_phone_before_after.mp4` (the shot before and after at 426 x 240, 150 kbit/s). Full quality: `renders/m5/look/reel/to_review_1m40_to_3m13_b.mp4` (made as in 252, only S8 new).
+
+- **Why it was lost:** the three men had the same dark hair and the same outline; at phone size he was one man throughout.
+- **Only his head is new.** Body, hands, room and the Follow are the take seen before (`clean/S8.3_onehead`). Outside the head's surroundings 0.04 % of the pixels at most differ by more than 3 levels, at the edge of that area.
+- **Three men told apart by outline and hair:** dark and wavy; about sixty-five with silver curls and a full beard; bald. Words alone changed nothing (first stills, arm `sf`: the generator kept our render's dark hair), so the guide itself got other heads: `look51.py --man silver|bald` (a beard grown from the jaw of the lead's own skin mesh; the hair hidden), only the box round the head rendered (`--border`), laid into the guide with the light corrected (`heads.py`). Then stills (`sf`, seed 139), set, take (139), finish, as cuts S8.3m2 and S8.3m3; neither is in the edit by itself.
+- **The melt** (`look.py melt`): the new man comes from behind the old one's face, which is pushed forward and sags, so that two faces share one head, and sinks back into the new profile. 4693-4725 and 4728-4760.
+- **Thrown away on the way** (`renders/m5/look/old/S8.3_melt1` to `melt5`, `m4e_words`): the wall and the lamp bent with the head; the old ear in the new jaw read as a gash; the old head came loose and hung beside him.
+- **The memory cage stopped one Blender** (the silver head: 20 to 22 GB, 12 allowed); rendered again alone in two pieces. A restart into the same folder was refused by the renderer (`silver1`).
+
+**Checked:** on a small screen (`phone.py`), how far his head's picture is from the shot's start, before and now: 9.5 and 13.7 levels at 640 x 360 / 300 kbit/s, 9.0 and 12.8 at 426 x 240 / 150 kbit/s; his suit, which doesn't change, 5.0 and 4.3 in the new one. No jump between two frames (most 2.98, median 2.25). Fourteen frames of the changes close up: nothing that reads as a wound.
+
+**Faults left:** the exit sign's letters are garbled, in the version before too: the step that lays our own letters over them doesn't know that this shot's frame was moved, and works above the picture. A soft dark patch on the wall over the heads from about 4737 to the end. About 4745-4749 a thin dark gap between the bald man's profile and the old one's face. At 4707-4714 a piece of the sign shows through the old man's hair.
+
+**Power**
+- `m5_look_stills_S8-3m2_S8-3m3_S8-3m4_mm1`: "Power, whole run: 378 s; GPU 44.61 Wh, mean 423.7 W, peak 578.77 W, peak 31299.0 MiB; UPS 60.796 Wh, mean 671.2 W, peak 765.0 W, 9 failed"
+- `m5_look65_probe1`: "Power, whole run: 57 s; GPU 0.831 Wh, mean 52.3 W, peak 244.52 W, peak 12790.0 MiB; UPS 3.249 Wh, mean 227.4 W, peak 531.0 W, 1 failed"
+- `m5_look65_probe2`: "Power, whole run: 46 s; GPU 0.549 Wh, mean 43.6 W, peak 237.56 W, peak 6714.0 MiB; UPS 2.432 Wh, mean 185.8 W, peak 342.0 W, 0 failed"
+- `m5_look65_heads`: "Power, whole run: 366 s; GPU 9.01 Wh, mean 88.4 W, peak 178.77 W, peak 12958.0 MiB; UPS 30.164 Wh, mean 297.3 W, peak 414.0 W, 0 failed"
+- `m5_look65_silver1`: "Power, whole run: 10 s; GPU 0.266 Wh, mean 94.6 W, peak 125.1 W, peak 6150.0 MiB; UPS 0.806 Wh, mean 297.8 W, peak 333.0 W, 0 failed"
+- `m5_look65_silverA`: "Power, whole run: 227 s; GPU 5.03 Wh, mean 79.5 W, peak 136.17 W, peak 7042.0 MiB; UPS 18.048 Wh, mean 285.9 W, peak 414.0 W, 0 failed"
+- `m5_look65_silverB`: "Power, whole run: 209 s; GPU 4.813 Wh, mean 82.6 W, peak 219.53 W, peak 7444.0 MiB; UPS 16.36 Wh, mean 284.6 W, peak 351.0 W, 0 failed"
+- `m5_look_stills_S8-3m2_S8-3m3_mm2`: "Power, whole run: 738 s; GPU 89.235 Wh, mean 434.6 W, peak 580.4 W, peak 31011.0 MiB; UPS 119.95 Wh, mean 682.5 W, peak 765.0 W, 9 failed"
+- `m5_look_take_S8-3m2_S8-3m3_mt1`: "Power, whole run: 212 s; GPU 19.591 Wh, mean 332.7 W, peak 580.27 W, peak 32035.0 MiB; UPS 29.22 Wh, mean 582.2 W, peak 774.0 W, 2 failed"
+- `m5_look65_silver1` gave no picture. `finish`, `melt`, the tests and the edits weren't power-logged.

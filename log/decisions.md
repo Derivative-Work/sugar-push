@@ -5393,3 +5393,12 @@ Human interventions 148; production log 251.
 - **S9.8 shows the ring,** also where the cut list doesn't ask for it.
 - **S9.9's darkness is complete** until the phone wakes. The lit window across the street isn't in that camera's view; it is lit in S9.5 and S9.7.
 - **The status page** names our hall's own things (Lights, Music, Floor, Doors), not a company's service.
+
+## 268. "Partner 5" melts through three men told apart by outline, not features (2026-12-30)
+
+Human interventions 151; production log 253.
+- **The outline carries it:** dark hair, then silver curls and a beard, then a bald head. Features alone don't survive a small screen.
+- **All three white,** as the copies are (decisions 266), so that the change is of hair, age and shape, not of race.
+- **He ends as another man** and the next shots go back to the copies' one face: nothing in the hall takes notice.
+- **Two faces share a head, but never a wound:** no torn skin, the old face stays attached and sinks in.
+- **This merge is clean, not hidden in lost data:** the rule of human interventions 146 is about the joined hands. Only S8.3 is changed; chorus 2's and verse 3's quieter drift stays.

@@ -8,6 +8,7 @@
 Everything under renders/m5/look/."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -625,6 +626,97 @@ def warp(s):
             cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
+def melt_uv(shape, c, R):
+    y, x = np.mgrid[0:shape[0], 0:shape[1]].astype(np.float32)
+    return x, y, (x - c[0]) / R, (y - c[1]) / R
+
+
+def melt_ss(a, b, z):
+    k = np.clip((z - a) / (b - a), 0, 1)
+    return k * k * (3 - 2 * k)
+
+
+def melt_lay(o, m, q, c, crown, calm=None):
+    """the head of another man's take (m) on the approved take (o), at rest: a soft outline round skull, face and neck; the wall, the sign and the suit stay the approved take's. crown: how high his hair reaches"""
+    _, _, u, v = melt_uv(o.shape, c, q["head"][2])
+    ss = melt_ss
+    if calm:                                                                              # (a thin fitting on the wall stood on the bald man's head like a spike: the wall over him evened out)
+        n = cv2.medianBlur(np.clip(m + .5, 0, 255).astype(np.uint8), 71).astype(np.float32)
+        k = (1 - ss(calm - .05, calm, v))[..., None]
+        m = m * (1 - k) + n * k
+    k = np.maximum(1 - ss(.90, 1.04, np.hypot((u + .08) / 1.0, (v + .2) / (crown - .2))), 1 - ss(.88, 1.06, np.hypot((u - .13) / .82, (v - .38) / .72)))
+    k = np.maximum(k, 1 - ss(.88, 1.04, np.hypot((u + .08) / 1.0, (v + .02) / .72)))
+    k = np.maximum(k, ss(.4, .6, v) * (1 - ss(.55, .8, np.abs(u + .12)))) * (1 - ss(.86, 1.10, v))
+    return o * (1 - k[..., None]) + m * k[..., None]
+
+
+def melt_mix(P, Q, q, c, s, t):
+    """one frame of one head running into another's (P, Q: the same frame with either man; c: the head's middle; s: 0..1 how far; t: seconds): the new man is there behind the old one's face, which is pushed forward out of the head and sags, so that for a while two
+    faces share one head, and then sinks back into the new one; the head itself grows longer meanwhile. Nothing else in the picture moves"""
+    R = q["head"][2]
+    x, y, u, v = melt_uv(P.shape, c, R)
+    ss = melt_ss
+    e = (1 - ss(1.1, 2.4, np.hypot(np.maximum(u, 0), v * .8))) * ss(-1.05, -.55, u) * ss(-1.10, -.84, v) * (1 - ss(1.35, 2.1, v))      # where the picture gives way: before his face, not at the lamp behind him nor the balcony above
+    b, a = float(np.sin(np.pi * s)) ** .8, q["px"]
+    wob = .10 * np.sin(3.1 * v + 4.2 * t) + .05 * np.sin(5.3 * v - 3.1 * t + 1.7)
+    sag = .55 + .45 * np.sin(2.3 * u + 1.1 * t + .6)                                      # (some places run down more than others)
+    out = float(ss(0, .5, s) * (1 - ss(.60, .95, s)))                                     # pushed out, then drawn in again
+    g = q["long"] * R * b * np.maximum(v + .75, 0)                                        # longer: everything under the top of the head goes down
+    r = .05 * R * b * np.sin(6 * v + 5 * t)
+    px, py_ = e * (a * out * (1 + 2 * wob) + r), e * (a * q["sag"] * out * sag * ss(-.7, .5, v) + g + a * .45 * out * ss(.15, .95, u) * (1 - ss(-.6, .1, v)))      # (his forelock goes down with the face)
+    py_ = np.minimum(py_, np.maximum(v + .93, 0) * R * .85)                               # (never so far that the balcony above comes down with it)
+    n = e * (1 - ss(.95, 1.5, v))                                                         # (the new man's collar stays where it is)
+    qx, qy = n * (-.12 * a * out + r), n * g * .6
+    A, B = (cv2.remap(m, x - i, y - j, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32) for m, i, j in ((P, px, py_), (Q, qx, qy)))
+    us, vs = u - px / R, v - py_ / R                                                      # which place of the old man's picture is seen here: only his head and neck move, the wall, the door and the sign behind him don't
+    own = np.maximum(1 - ss(.90, 1.06, np.hypot((us + .10) / .78, (vs + .15) / .82)), 1 - ss(.88, 1.06, np.hypot((us - .10) / .68, (vs - .34) / .60)))
+    own = np.maximum(own, ss(.45, .65, vs) * (1 - ss(.45, .65, np.abs(us + .15)))) * (1 - ss(.80, .98, vs))
+    f = ss(-.16, .16, float(np.interp(s, [0, .28, .5, .9, 1], [-1.3, -.15, .46, .62, 2.2])) - (u - .16 * np.abs(v) ** 1.3 + wob))      # the line between them: quickly over the back of the head and his ear (in the new man's jaw it read as a gash), then it waits before the new man's profile while the old one sinks back into it
+    k = np.maximum(f, (1 - own) * ss(0, .18, s))[..., None]
+    return A * (1 - k) + B * k
+
+
+def melt(s):
+    """S8.3: his head becomes other men's (the cut list: "Leads' faces melt into each other"), told apart by outline and hair so that it can be seen on a small screen; their heads come from takes of the same guide, everything else stays the approved take"""
+    q = C["shots"][s].get("melt")
+    if not q:
+        return
+    from concurrent.futures import ProcessPoolExecutor
+    keep = O / f"clean/{s}_onehead"
+    keep.mkdir(parents=True, exist_ok=False)
+    F = sorted((O / f"final/{s}").glob("*.png"))
+    for p in F:
+        shutil.copy2(p, keep / p.name)
+    with ProcessPoolExecutor(8) as ex:
+        print("MELT", s, len(list(ex.map(melt_one, [(s, int(p.stem)) for p in F]))), "frames")
+
+
+def melt_head(s, q, f):
+    h = json.loads((O / f"pts/{s.split('m')[0]}_heads.json").read_text())[q["who"]]
+    F = sorted(int(k) for k in h)
+    w = np.exp(-.5 * ((np.array(F) - f) / 2.0) ** 2)
+    x, y = (float((w * np.array([h[str(k)][i] for k in F])).sum() / w.sum()) * 1.5 for i in (2, 3))
+    return x + q["head"][0], y + q["head"][1]
+
+
+def melt_one(j):
+    s, f = j
+    cv2.setNumThreads(1)
+    q = C["shots"][s]["melt"]
+    M = [O / f"clean/{s}_onehead"] + [O / f"final/{m}" for m in q["men"]]
+    n = sum(f > b for _, b in q["at"])                                                    # how many have come and gone
+    im = lambda i: cv2.imread(str(M[i] / f"{f:04d}.png"))[:, :, :3].astype(np.float32)
+    c, t = melt_head(s, q, f), f / 30
+    man = lambda i: im(0) if i == 0 else melt_lay(im(0), im(i), q, c, q["crown"][i - 1], q["calm"][i - 1] and float(np.interp(f, *zip(*q["calm"][i - 1]))))
+    z = man(n)
+    if n < len(q["at"]) and f > q["at"][n][0]:
+        a, b = q["at"][n]
+        k = (f - a) / (b - a)
+        z = melt_mix(z, man(n + 1), q, c, k * k * (3 - 2 * k) * .6 + k * .4, t)
+    cv2.imwrite(str(O / f"final/{s}/{f:04d}.png"), np.clip(z + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    return f
+
+
 def rain(s):
     """rain on a window (S9.1, S9.3: the generator draws none, or snow): drops and streams on the pane as optics, each bends what is behind it and catches a glint; "air": streaks falling through the light in front. The pane's corners frame by
     frame from the shot's camera ("corners": top left, top right, bottom right, bottom left, 1920 x 1080; "size" in metres). The dry picture stays in clean/<cut>_dry"""
@@ -772,4 +864,4 @@ def screen(s):
 
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "warp": warp, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "warp": warp, "melt": melt, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

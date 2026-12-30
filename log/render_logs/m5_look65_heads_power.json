@@ -1,0 +1,56 @@
+{
+  "name": "m5_look65_heads",
+  "run": {
+    "window": [
+      "2026-12-30T07:46:38-05:00",
+      "2026-12-30T07:52:44-05:00"
+    ],
+    "seconds": 366.1,
+    "gpu": {
+      "energy_wh": 9.01,
+      "samples": 367,
+      "peak_power_w": 178.77,
+      "mean_power_w": 88.4,
+      "peak_mem_mib": 12958.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 30.164,
+      "samples": 366,
+      "failed_samples": 0,
+      "peak_power_w": 414.0,
+      "mean_power_w": 297.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T07:46:41-05:00",
+        "2026-12-30T07:52:42-05:00"
+      ],
+      "seconds": 361.0,
+      "gpu": {
+        "energy_wh": 8.937,
+        "samples": 361,
+        "peak_power_w": 178.77,
+        "mean_power_w": 89.2,
+        "peak_mem_mib": 12958.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 29.908,
+        "samples": 361,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 299.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=2 scripts/m5/capped.sh 24 bash scratch/m5_review/r65/heads.sh"
+    }
+  ]
+}

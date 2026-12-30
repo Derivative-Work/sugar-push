@@ -1853,3 +1853,10 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Yes, you may delete the replaced tries. Where do I find the full-quality copies of what needs to be reviewed"
 - **Done by the agent:** the folder deleted, 5,617 files and 2,179 links, 6.59 GiB counted file by file (list with checksums: `log/deleted/2026-12-30_look_replaced_tries_2.txt.gz`). Checked before: every frame from 322 to 5781 has its finished picture, and nothing links into the folder. One full-quality file of the four sections that wait for a word, `renders/m5/look/reel/to_review_1m40_to_3m13.mp4`; production log 252.
 - **Still open:** the word on chorus 2, verse 3, the melt and the breakdown; S8.3's faces.
+
+## 151. 2026-12-30 — A stronger melt for "Partner 5"
+
+- **Asked:** should the faces melt more plainly in S8.3, in that shot only? Shown with it: `to_review_1m40_to_3m13.mp4`.
+- **What** (verbatim): "Yes, let's try a stronger melt there -- it looks great at full resolution and bitrate but it's probably going to be lost at higher compression levels/smaller screens"
+- **Done by the agent:** S8.3 again with three men told apart by outline; checked at phone size; production log 253, decisions 268.
+- **Still open:** the word on the new S8.3, and on chorus 2, verse 3, the rest of the melt and the breakdown.

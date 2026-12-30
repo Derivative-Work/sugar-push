@@ -9,7 +9,7 @@ def opt(k, n=1):
     if k not in sys.argv: return None
     i = sys.argv.index(k); v = sys.argv[i + 1:i + 1 + n]; del sys.argv[i:i + 1 + n]; return v[0] if n else True
 exec(compile((R / "scratch/m5_review/r54/replay54.py").read_text(), "replay54", "exec"))                      # --replay <dir>, --crowdposes <dir>: another recording of the dance
-CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUMP = opt("--dump", 0); WEAR = opt("--wear"); CYC = opt("--traced"); GRIP4 = opt("--grip4"); ALLR = opt("--allrings", 0); RINGS = opt("--rings"); RPASS = opt("--ringpass"); COAT = opt("--coat"); ZOOM = opt("--zoom"); COILS = opt("--coils"); WAVES = opt("--waves"); VS = VS.split(",") if VS else list(CFG)
+CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUMP = opt("--dump", 0); WEAR = opt("--wear"); CYC = opt("--traced"); GRIP4 = opt("--grip4"); ALLR = opt("--allrings", 0); RINGS = opt("--rings"); RPASS = opt("--ringpass"); COAT = opt("--coat"); ZOOM = opt("--zoom"); COILS = opt("--coils"); WAVES = opt("--waves"); VS = VS.split(",") if VS else list(CFG); MAN = opt("--man"); BORDER = opt("--border")
 sys.argv += ["--suit", "0,0,0,1"]; exec(compile((R / "scratch/m5_review/r50/suit50.py").read_text().rsplit("if CR or FI:", 1)[0].replace("Path(__file__)", f"Path({str(R / 'scratch/m5_review/r50/suit50.py')!r})"), "suit50", "exec"))
 import ballroom as BR  # noqa: E402
 after54(M)
@@ -233,6 +233,50 @@ def waves(role):
     for o in hs: g = o.evaluated_get(dg).evaluated_geometry(); print("WAVES made", o.name, len(g.mesh.vertices) if g.mesh else 0, flush=True)
 
 
+def man(kind):
+    """--man silver|bald: S8.3's lead as another man for his head alone (production log 253): silver: his waves white and fuller, and a full beard grown from the jaw of his own skin mesh (it follows the rig); bald: no hair at all"""
+    import numpy as np
+    rig = lambda o: next((m.object.name for m in o.modifiers if m.type == "ARMATURE" and m.object), "")
+    own = [o for o in bpy.data.objects if o.type == "MESH" and o.library is None and "clone_lead1" in o.name + rig(o) and "follow" not in o.name + rig(o)]
+    hair = [o for o in own if "afro0" in o.name]; assert hair, [o.name for o in own]
+    if kind == "bald":
+        for o in hair: o.hide_render = o.hide_viewport = True
+        print("MAN bald", [o.name for o in hair], flush=True); return
+    def silver(m, k):
+        m = m.copy(); m.use_nodes = True
+        for n in m.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                for q_ in list(n.inputs["Base Color"].links): m.node_tree.links.remove(q_)
+                n.inputs["Base Color"].default_value = (.62 * k, .60 * k, .56 * k, 1); n.inputs["Roughness"].default_value = .5
+        return m
+    G = next(m for m in hair[0].modifiers if m.name == "waves63").node_group.copy(); G.name = "waves_silver"
+    for n in G.nodes:
+        if n.type == "SET_MATERIAL": n.inputs["Material"].default_value = silver(n.inputs["Material"].default_value, 1.0)
+    for o in hair:
+        for s_ in o.material_slots: s_.link = "OBJECT"; s_.material = silver(s_.material or bpy.data.materials["waves63"], .8)
+        o.modifiers["in63"].strength = -.008; o.modifiers["waves63"].node_group = G
+    body = max((o for o in own if not o.hide_render and "afro0" not in o.name and any(k in o.name.lower() for k in ("body", "human"))  and not any(k in o.name.lower() for k in ("shoe", "suit", "brow", "lash", "eye", "teeth", "tongue"))), key=lambda o: len(o.data.vertices))
+    b = body.copy(); b.data = body.data.copy(); b.name = "clone_lead1_beard"; body.users_collection[0].objects.link(b)
+    import bmesh
+    hv = np.array([hair[0].matrix_world @ v.co for v in hair[0].data.vertices]); bv = np.array([body.matrix_world @ v.co for v in body.data.vertices]); print("MAN rest", body.name, len(bv), "body z", bv[:, 2].min(), bv[:, 2].max(), "hair", hv.min(0), hv.max(0), flush=True)
+    np.savez(OUT51.parent / "man_rest.npz", body=bv, hair=hv)
+    top = bv[:, 2].max(); H = [v for v in bv if v[2] > top - .16]; mx = float(np.mean([v[0] for v in H])); fy = float(np.min([v[1] for v in H if v[2] < top - .08]))      # (he looks along -y at rest; fy: the tip of his nose)
+    mx = float(np.median([v[0] for v in H])); tip = min((v for v in bv if abs(v[0] - mx) < .01 and top - .185 < v[2] < top - .15), key=lambda v: v[1]); fy, zn = float(tip[1]), float(tip[2]); print("MAN nose z", zn - top, "y", fy, flush=True)
+    def keep(v):                                                                            # chin, jaw, upper lip and the sides up to the ears; not the lips
+        x, y, z = v[0] - mx, v[1] - fy, v[2] - zn
+        lips = abs(x) < .022 and abs(z + .039) < .007 and y < .05
+        return (-.115 < z < -.021 and y < .115 and not lips) or (.060 <= y < .095 and -.1 < z < .035)
+    bm = bmesh.new(); bm.from_mesh(b.data); bm.verts.ensure_lookup_table(); mw = body.matrix_world
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not keep(mw @ v.co)], context="VERTS"); bm.to_mesh(b.data); bm.free()
+    b.data.materials.clear(); b.data.materials.append(silver(bpy.data.materials["waves63"], .8))
+    m = b.modifiers.new("sub", "SUBSURF"); m.levels = m.render_levels = 1
+    m = b.modifiers.new("out", "DISPLACE"); m.strength = .016; m.mid_level = 0
+    m = b.modifiers.new("tufts", "DISPLACE"); m.texture = bpy.data.textures["waves63"]; m.texture_coords = "LOCAL"; m.strength = .012; m.mid_level = .5
+    m = b.modifiers.new("curls", "NODES"); m.node_group = G
+    b.hide_render = b.hide_viewport = False
+    bpy.context.view_layer.update(); g = b.evaluated_get(bpy.context.evaluated_depsgraph_get()).evaluated_geometry(); print("MAN silver", b.name, "beard verts", len(b.data.vertices), "made", len(g.mesh.vertices) if g.mesh else 0, flush=True)
+
+
 def coat():
     """--coat <blend>: the coats of the stand by the door as Codex tailored them (human interventions 142): its collection NEW, what it REPLACES hidden"""
     old = set(bpy.data.objects); tx = set(bpy.data.texts)
@@ -250,6 +294,7 @@ def render(**k):
         if WEAR: wear()
         if COILS: [coils(r_) for r_ in COILS.split(",")]
         if WAVES: waves(WAVES)
+        if MAN: man(MAN)
         for im_ in bpy.data.images:                                  # (the trainers without their makers' marks: scripts/m5/shoes.py; the brief: labels, not logos)
             n_ = next((n for n in ("shoes05_diffuse", "shoes06_diffuse") if n in im_.name or n in im_.filepath), None); f_ = R / f"renders/m5/look61/shoes/{n_}.png"
             if n_ and f_.exists():
@@ -266,6 +311,8 @@ def render(**k):
                 if o.type == "LIGHT" and "ceiling_bounce" in o.name: o.visible_glossy = False
             print("CYCLES", CYC, [d.name for d in pr.devices if d.use], flush=True)
     if ST.get("wear"): ST["wear"](sc.frame_current_final)
+    if BORDER:                                                                              # --border x0,y0,x1,y1 (in 1280 x 720): only this box of the picture, the rest black, the size as ever
+        x0_, y0_, x1_, y1_ = (float(v) for v in BORDER.split(",")); rd = sc.render; rd.use_border, rd.use_crop_to_border = True, False; rd.border_min_x, rd.border_max_x, rd.border_min_y, rd.border_max_y = x0_ / 1280, x1_ / 1280, 1 - y1_ / 720, 1 - y0_ / 720
     if ZOOM:                                                                                # --zoom x0,y0,scale: a piece of the picture (1280/scale wide, from x0, y0 in 1280 x 720), as 1280 x 720, everything sharp
         x0_, y0_, s_ = (float(v) for v in ZOOM.split(",")); rd = sc.render; rd.resolution_x, rd.resolution_y, rd.resolution_percentage = int(1280 * s_), int(720 * s_), 100; rd.use_border = rd.use_crop_to_border = True
         rd.border_min_x, rd.border_max_x = x0_ / 1280, x0_ / 1280 + 1 / s_; rd.border_max_y, rd.border_min_y = 1 - y0_ / 720, 1 - y0_ / 720 - 1 / s_; sc.camera.data.dof.aperture_fstop = 14; rd.use_motion_blur = False

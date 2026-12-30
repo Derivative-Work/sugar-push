@@ -417,6 +417,14 @@ for s_ in ("S8.3", "S8.4"):
     CUTS[s_]["rings"] = f"renders/m5/look63/rings/{s_}"
     CUTS[s_]["rings_gold"] = 1.0
     CUTS[s_]["installed_from"] = f"renders/m5/look63/anim/{s_}/frames"
+# S8.3 again, only for his head (the human, 2026-12-30: "let's try a stronger melt there [...] it's probably going to be lost at higher compression levels/smaller screens"): the same guide, other men, told apart by hair and outline and not by features alone; look.py melt lays their heads into the approved take
+MEN8 = {"m2": "his face is that of a big, heavy white man of about sixty-five, a broad, round, fleshy face with full cheeks, thick, bushy, curly silver-white hair and a full, thick, bushy silver-white beard and moustache",
+        "m3": "his face is that of a lean white man of about fifty, completely bald, a bare, smooth, pale, domed skull with only a shadow of shaved stubble, a long bony face, a big hooked nose and big ears"}
+for m_, w_ in MEN8.items():                                                                                                   # (the words alone changed nothing: the generator keeps the guide's hair; so the guide itself has the other head: look51.py --man, heads.py)
+    c_ = CUTS["S8.3" + m_] = {k: v for k, v in CUTS["S8.3"].items() if k not in ("rings", "rings_gold", "keep_sign")}
+    c_.update({"like": "S8.3", "arms": {str(f): "sf" for f in c_["stills"]}, "installed_from": f"renders/m5/look65/anim/S8.3{m_}", "faces": {str(f): w_ for f in c_["windows"]}, "face": w_ + ", the same man from first to last",
+               "prompt": c_["prompt"].replace("a slim man of middle height, bare-headed", "a man of middle height, bare-headed")})
+CUTS["S8.3"]["melt"] = {"who": "lead3", "men": ["S8.3m2", "S8.3m3"], "at": [[4693, 4725], [4728, 4760]], "head": [-85, 5, 150], "crown": [1.0, 1.14], "calm": [None, [[4733, -0.58], [4745, -0.60], [4753, -0.655], [4757, -0.69], [4761, -0.75], [4768, -0.82]]], "px": 95, "sag": 0.35, "long": 0.13}      # (head: its middle from the brow, and its half height, in px at 1920)
 for s_ in [k for k in SHIFT if k in CUTS and k.startswith("S6")]:                                                              # (the frame moved up so that his face is in it: their light from the plain render made again)
     CUTS[s_]["installed_from"] = f"renders/m5/look61/anim/{s_}/frames"
 
@@ -540,7 +548,7 @@ if __name__ == "__main__":
     (ROOT / OUT / "pts").mkdir(parents=True, exist_ok=True)
     shots = {}
     for s, c in CUTS.items():
-        n = c.get("of", s)
+        n = c.get("of", c.get("like", s))                                          # ("like": its camera and people, but a guide of its own)
         p = points(n, Z)
         a, b = c.get("frames", CAM[n]["ltx_window"])
         for f in range(a, b + 1):                                              # (the spare frames after the cut)
@@ -549,7 +557,7 @@ if __name__ == "__main__":
                     q[f] = q[max(k for k in q if k < f)]
         (ROOT / OUT / f"pts/{s}.json").write_text(json.dumps(p))
         shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[n]["frames"]), "end": CAM[n]["frames"][1], "year": c.get("year", "2015"), "held_people": CAM[n]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
-                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen", "face", "faces", "smooth", "piece", "tone", "punch", "warp", "rings_gold", "pulse", "rain", "wake", "still_from", "erase", "black") if k in c}}
+                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen", "face", "faces", "smooth", "piece", "tone", "punch", "warp", "melt", "rings_gold", "pulse", "rain", "wake", "still_from", "erase", "black") if k in c}}
     C = {"_doc": "The photoreal look of the video (human interventions 138, decisions 257). Written by scripts/m5/look_cuts.py: change it there. Used by look3.py and look5.py with M5_LOOK=config/m5_look.json.",
          "out": OUT, "gen": "assets/gen/m5/look", "prompts": "log/prompts/m5_look.md",
          "arms": {"st": T["arms"]["vg90s7"], "sf": T["arms"]["vg95s5"], "sc": {**T["arms"]["vg90s7"], "sigma": 0.8, "strength": 0.85},                 # (sc: the crowd of copies, nearer to our own render)
