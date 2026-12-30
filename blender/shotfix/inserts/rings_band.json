@@ -1,0 +1,50 @@
+{
+ "_doc": "The rings (the brief's motifs: 'The signet ring', 'Her ring and the clock'), in the animatic's dressing: meshes fitted to each person's own finger at rest (blender/m5_rings.py), moved with the skin under them. Hand and finger are the coordinator's choice (log/drafts/m5_animatic3.md): the brief, the cut list and the plan's fields name neither. Off: enabled false.",
+ "enabled": true,
+ "signet": {
+  "side": "Right",
+  "finger": "Index",
+  "at": 0.5,
+  "band_mm": 3.6,
+  "thick_mm": 1.6,
+  "clear_mm": 0.08,
+  "face_mm": [
+   14.0,
+   12.0
+  ],
+  "face_up_mm": 2.4,
+  "who": "every lead (the instructor and the featureless third dancer left out)",
+  "gold": [
+   0.95,
+   0.6,
+   0.16
+  ],
+  "metallic": 1.0,
+  "roughness": 0.24
+ },
+ "hers": {
+  "side": "Left",
+  "finger": "Ring",
+  "at": 0.56,
+  "band_mm": 2.6,
+  "thick_mm": 1.1,
+  "clear_mm": 0.08,
+  "who": "follow3",
+  "gold": [
+   0.95,
+   0.62,
+   0.2
+  ],
+  "metallic": 1.0,
+  "roughness": 0.3,
+  "gone_from_frame": 2478
+ },
+ "pale_band": {
+  "width_mm": 3.2,
+  "soft_mm": 0.8,
+  "lighten": 1.17,
+  "_lighten": "the skin's own colour times this in the picture's own (sRGB) values: 1.16 doesn't show, 2.2 is white; looked at in S6.2 3160"
+ },
+ "crowd_min_px": 3.0,
+ "_choice": "decisions 261 (2026-12-29): on again. His signet on the right index finger, hers on the left ring finger, from a count of what every camera sees of a ring on each finger (scratch/m5_review/r58/ringcount.py): his right index shows in S2.1, S3.2, S6.2 and S6.4; the left little finger of decisions 145 never in S6.4. Hers is gone from S5.2 on (the counter's 2025)."
+}

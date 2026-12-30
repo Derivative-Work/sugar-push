@@ -1,0 +1,56 @@
+{
+  "name": "m5_look61_sculpt",
+  "run": {
+    "window": [
+      "2026-12-29T20:38:45-05:00",
+      "2026-12-29T21:12:27-05:00"
+    ],
+    "seconds": 2022.9,
+    "gpu": {
+      "energy_wh": 53.366,
+      "samples": 2023,
+      "peak_power_w": 391.82,
+      "mean_power_w": 94.9,
+      "peak_mem_mib": 13690.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 144.217,
+      "samples": 1575,
+      "failed_samples": 8,
+      "peak_power_w": 630.0,
+      "mean_power_w": 330.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T20:38:48-05:00",
+        "2026-12-29T21:12:25-05:00"
+      ],
+      "seconds": 2017.0,
+      "gpu": {
+        "energy_wh": 53.333,
+        "samples": 2017,
+        "peak_power_w": 391.82,
+        "mean_power_w": 95.2,
+        "peak_mem_mib": 13690.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 143.904,
+        "samples": 1571,
+        "failed_samples": 8,
+        "peak_power_w": 630.0,
+        "mean_power_w": 330.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 20 bash scratch/m5_review/r50/guard.sh 'blender -b --factory-startup -t 11 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 scratch/m5_review/r56/look56_clear.json --wear codex:scratch/codex/look55/k2/couple_codex.blend --hands scratch/m5_review/r61/hands_S6.4.json --rings config/m5_rings.json --traced 64 --what shot --shot S6.4 --frames 3440-3519 --out renders/m5/look61/traced/S6.4_hands > renders/m5/look61/traced/S6.4_hands.log 2>&1'"
+    }
+  ]
+}

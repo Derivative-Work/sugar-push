@@ -138,4 +138,16 @@ if sid == "S1.3" or sid in FX["coat"]["_door"]:
         out["coatfix"] = str((s13fix.coat_keys if sub == "door_s13" else s13fix.coat_keys_door)(coat, palms, fs.frames[0], DSC, M.FPS))
         return out
     M.door_props = door_props
+if sid in FX.get("frame_shift", {}):                                        # the frame moved up, the camera as it is (human interventions 148)
+    class _Px:
+        def __init__(s, o, **k):
+            s.__dict__.update(_o=o, **k)
+
+        def __getattr__(s, n):
+            return getattr(s._o, n)
+
+    def _render(**k):
+        bpy.context.scene.camera.data.shift_y = FX["frame_shift"][sid]
+        return bpy.ops.render.render(**k)
+    M.bpy = _Px(bpy, ops=_Px(bpy.ops, render=_Px(bpy.ops.render, render=_render)))
 M.main()

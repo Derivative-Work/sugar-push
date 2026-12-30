@@ -41,9 +41,10 @@ LK.validate = lambda g, label="": _valid({k: {**n, "inputs": {a: b for a, b in n
 rd = lambda p: cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
 
 
-def words(s):
+def words(s, a=None):
+    """the shot's words; {face}: the lead's, another man's in each still ("faces" by the first frame of its window: the identity drift of chorus 2), and what they do together for the take"""
     S, F = C["shots"][s], C["people"]["follow"]
-    return " ".join([S["prompt"].format(look=C["looks"][S["year"]], follow=F, follow_cap=F[:1].upper() + F[1:]), C["photo"], LK.CFG["guardrails"]])
+    return " ".join([S["prompt"].format(face=S.get("faces", {}).get(str(a), S.get("face", "")), look=C["looks"][S["year"]], follow=F, follow_cap=F[:1].upper() + F[1:]), C["photo"], LK.CFG["guardrails"]])
 
 
 def plan(s):

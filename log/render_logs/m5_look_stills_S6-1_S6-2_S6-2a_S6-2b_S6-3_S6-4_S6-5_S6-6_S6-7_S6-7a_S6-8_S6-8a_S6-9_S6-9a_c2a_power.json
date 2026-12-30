@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S6-1_S6-2_S6-2a_S6-2b_S6-3_S6-4_S6-5_S6-6_S6-7_S6-7a_S6-8_S6-8a_S6-9_S6-9a_c2a",
+  "run": {
+    "window": [
+      "2026-12-29T18:42:23-05:00",
+      "2026-12-29T19:25:16-05:00"
+    ],
+    "seconds": 2572.9,
+    "gpu": {
+      "energy_wh": 312.867,
+      "samples": 2573,
+      "peak_power_w": 581.27,
+      "mean_power_w": 437.6,
+      "peak_mem_mib": 32057.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 440.263,
+      "samples": 2410,
+      "failed_samples": 140,
+      "peak_power_w": 756.0,
+      "mean_power_w": 704.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T18:42:26-05:00",
+        "2026-12-29T19:25:14-05:00"
+      ],
+      "seconds": 2568.0,
+      "gpu": {
+        "energy_wh": 312.827,
+        "samples": 2567,
+        "peak_power_w": 581.27,
+        "mean_power_w": 438.6,
+        "peak_mem_mib": 32057.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 440.117,
+        "samples": 2409,
+        "failed_samples": 140,
+        "peak_power_w": 756.0,
+        "mean_power_w": 704.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S6.1 --span 2999-3015 --arms st --seed 139\" \"join S6.1 --span 2999-3015 --arms st --seed 139 --more\" \"run S6.1 --span 3080-3096 --arms st --seed 139\" \"join S6.1 --span 3080-3096 --arms st --seed 139 --more\" \"run S6.2 --span 3140-3156 --arms st --seed 139\" \"join S6.2 --span 3140-3156 --arms st --seed 139 --more\" \"run S6.2 --span 3162-3178 --arms st --seed 139\" \"join S6.2 --span 3162-3178 --arms st --seed 139 --more\" \"run S6.2 --span 3203-3219 --arms st --seed 139\" \"join S6.2 --span 3203-3219 --arms st --seed 139 --more\" \"run S6.2a --span 3220-3236 --arms st --seed 139\" \"join S6.2a --span 3220-3236 --arms st --seed 139 --more\" \"run S6.2a --span 3262-3278 --arms st --seed 139\" \"join S6.2a --span 3262-3278 --arms st --seed 139 --more\" \"run S6.2b --span 3280-3296 --arms st --seed 139\" \"join S6.2b --span 3280-3296 --arms st --seed 139 --more\" \"run S6.3 --span 3360-3376 --arms st --seed 139\" \"join S6.3 --span 3360-3376 --arms st --seed 139 --more\" \"run S6.3 --span 3423-3439 --arms st --seed 139\" \"join S6.3 --span 3423-3439 --arms st --seed 139 --more\" \"run S6.4 --span 3440-3456 --arms st --seed 139\" \"join S6.4 --span 3440-3456 --arms st --seed 139 --more\" \"run S6.4 --span 3503-3519 --arms st --seed 139\" \"join S6.4 --span 3503-3519 --arms st --seed 139 --more\" \"run S6.5 --span 3520-3536 --arms st --seed 139\" \"join S6.5 --span 3520-3536 --arms st --seed 139 --more\" \"run S6.5 --span 3584-3600 --arms st --seed 139\" \"join S6.5 --span 3584-3600 --arms st --seed 139 --more\" \"run S6.6 --span 3601-3617 --arms st --seed 139\" \"join S6.6 --span 3601-3617 --arms st --seed 139 --more\" \"run S6.7 --span 3681-3697 --arms st --seed 139\" \"join S6.7 --span 3681-3697 --arms st --seed 139 --more\" \"run S6.7a --span 3722-3738 --arms st --seed 139\" \"join S6.7a --span 3722-3738 --arms st --seed 139 --more\" \"run S6.8 --span 3762-3778 --arms st --seed 139\" \"join S6.8 --span 3762-3778 --arms st --seed 139 --more\" \"run S6.8 --span 3825-3841 --arms st --seed 139\" \"join S6.8 --span 3825-3841 --arms st --seed 139 --more\" \"run S6.8a --span 3842-3858 --arms st --seed 139\" \"join S6.8a --span 3842-3858 --arms st --seed 139 --more\" \"run S6.8a --span 3898-3914 --arms st --seed 139\" \"join S6.8a --span 3898-3914 --arms st --seed 139 --more\" \"run S6.8a --span 3930-3946 --arms st --seed 139\" \"join S6.8a --span 3930-3946 --arms st --seed 139 --more\" \"run S6.9 --span 3939-3955 --arms st --seed 139\" \"join S6.9 --span 3939-3955 --arms st --seed 139 --more\" \"run S6.9 --span 3974-3990 --arms st --seed 139\" \"join S6.9 --span 3974-3990 --arms st --seed 139 --more\" \"run S6.9a --span 3953-3969 --arms st --seed 139\" \"join S6.9a --span 3953-3969 --arms st --seed 139 --more\""
+    }
+  ]
+}

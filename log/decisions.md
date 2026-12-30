@@ -5353,3 +5353,13 @@ Human interventions 144 and 145; production log 246. Changes 261 for S5.8a.
 Human interventions 146; production log 247. Changes 261 and 262.
 - **Every merge before the ending** (S5.8a, S6.4, S9.8, S11) happens inside lost slices: bands across the hands, more of them as the years go; two ordinary hands underneath. Only S12's merge is seen clean.
 - **The folded note** is S3.1a; S6.1 gets it again, thicker, and S11.8 the pocketful. **The DJ** is S2.5a and S5.6a, and S9.6 later: one old man, never his face so far.
+
+## 264. Chorus 2 in the look: who changes, what moved, and what comes from our own render (2026-12-29)
+
+Human interventions 148; production log 248.
+- **The first drift** is the lead's face and hair only, on every turn; his shirt (its colour taken from our render), build and hands stay, so that it reads as one partner behind many faces.
+- **Moved framing:** S6.3 and S6.8 sit higher in the frame than installed (`config/m5_shotfix.json` frame_shift .115 and .10), for the heads. Told to the human.
+- **Three inserts:** S6.1a, S6.2c, S6.7a, with letter suffixes; the cut list's motifs that no shot showed large enough.
+- **S6.4 is lifted nine times, as S5.8a** (decisions 260), and its hands are sculpted, unmerged, under the lost data (decisions 263). More loss than in S5.8a: 38 frames instead of 26.
+- **Small things that must be read** (signs, notices, the coat by the door) come from our own render at a larger size, never from the generator.
+- **No maker's marks on shoes** from here on (labels, not logos). The earlier feet shots: open.

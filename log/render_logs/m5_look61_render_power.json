@@ -1,0 +1,56 @@
+{
+  "name": "m5_look61_render",
+  "run": {
+    "window": [
+      "2026-12-29T17:44:17-05:00",
+      "2026-12-29T18:39:05-05:00"
+    ],
+    "seconds": 3287.4,
+    "gpu": {
+      "energy_wh": 201.996,
+      "samples": 3287,
+      "peak_power_w": 413.12,
+      "mean_power_w": 221.1,
+      "peak_mem_mib": 13386.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 383.673,
+      "samples": 3250,
+      "failed_samples": 27,
+      "peak_power_w": 684.0,
+      "mean_power_w": 400.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T17:44:20-05:00",
+        "2026-12-29T18:39:02-05:00"
+      ],
+      "seconds": 3282.0,
+      "gpu": {
+        "energy_wh": 201.964,
+        "samples": 3280,
+        "peak_power_w": 413.12,
+        "mean_power_w": 221.6,
+        "peak_mem_mib": 13386.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 383.597,
+        "samples": 3248,
+        "failed_samples": 26,
+        "peak_power_w": 684.0,
+        "mean_power_w": 400.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scripts/m5/capped.sh 24 scratch/m5_review/r61/q1.sh'"
+    }
+  ]
+}

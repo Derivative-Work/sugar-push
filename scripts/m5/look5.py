@@ -197,11 +197,11 @@ def run(s, a, b, arm, seed):
     up = {k: LK.up(v, "m5l5_" + v.name, DRY) for k, v in p.items() if K["model"] == "vace" or k in ("init", "nmask")}
     if K["model"] == "vace":
         L4.V.update(K)
-        g = L4.graph(seed, up["ctl"], up["cmask"], up["init"], up["nmask"], L3.words(s), neg, len(F))
+        g = L4.graph(seed, up["ctl"], up["cmask"], up["init"], up["nmask"], L3.words(s, a), neg, len(F))
     else:
         L3.A.update(K)
-        g = L3.wan(seed, up["init"], up["nmask"], L3.words(s), C["shots"][s].get("negative_add", ""))
-    LK.take("m5l5", g, tk(s, a, b, arm, seed), {"seed": seed, "prompt": L3.words(s), "negative": neg, "shot": s, "song_frames": [a, b], "arm": arm, **K}, DRY)
+        g = L3.wan(seed, up["init"], up["nmask"], L3.words(s, a), C["shots"][s].get("negative_add", ""))
+    LK.take("m5l5", g, tk(s, a, b, arm, seed), {"seed": seed, "prompt": L3.words(s, a), "negative": neg, "shot": s, "song_frames": [a, b], "arm": arm, **K}, DRY)
 
 
 def join(s, a, b, arm, seed):

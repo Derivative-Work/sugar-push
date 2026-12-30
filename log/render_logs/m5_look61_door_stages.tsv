@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-29T20:35:25-05:00	2026-12-29T20:36:41-05:00	scripts/m5/capped.sh 24 bash scratch/m5_review/r50/guard.sh 'blender -b --factory-startup -t 11 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 scratch/m5_review/r56/look56_clear.json --coatfix scratch/m5_review/r57/coat.json:door --coat scratch/codex/look55/coat_v2/coat_door.blend --zoom 220,488,8 --traced 128 --what shot --shot S6.7 --frames 3681-3681 --out renders/m5/look61/door67 > renders/m5/look61/door67.log 2>&1'

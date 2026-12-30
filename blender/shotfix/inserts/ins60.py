@@ -158,7 +158,8 @@ def note():
     her = Man(rig_of("follow3"), O, yaw(D)); a = Man(rig_of(SET["out"]), O - rt * SET["side"][0] + D * SET["side"][2], yaw(D + rt * .25)); b = Man(rig_of(SET["in"]), O + rt * SET["side"][1] + D * SET["side"][2], yaw(D - rt * .25)); P = lambda x, d, z: O + rt * x + D * d + Z * z
     pap = matte("ins60_paper", (.80, .74, .60), .9); w_, h_ = .034, .024                                       # a sheet folded in four, 68 x 48 mm, its leaves a little open
     V = []; F = []
-    for k, (t0, t1) in enumerate(((0, .0012), (.0016, .0045), (.0024, .0080), (.0030, .0105))):
+    for k, (t0, t1) in enumerate(((0, .0012), (.0016, .0045), (.0024, .0080), (.0030, .0105)) if not SET.get("leaves") else [(.0019 * q, .0019 * q + .0012 + .0011 * q) for q in range(SET["leaves"])]):      # (S6.1: thicker)
+        if k == 0: w_, h_ = w_ * SET.get("size", 1), h_ * SET.get("size", 1)
         i = len(V); V += [(-w_, -h_, t0), (w_, -h_, t1 * .6), (w_, h_ - .001 * k, t1), (-w_, h_, t0 + .0004 * k)]; V += [(x, y, z + .00035) for x, y, z in V[i:i + 4]]; F += [(i, i + 1, i + 2, i + 3), (i + 4, i + 7, i + 6, i + 5), (i, i + 4, i + 5, i + 1), (i + 1, i + 5, i + 6, i + 2), (i + 2, i + 6, i + 7, i + 3), (i + 3, i + 7, i + 4, i)]
     pn = mesh("ins60_note", V, F, pap); pn.rotation_mode = "QUATERNION"; hold = SET["take"]; keep = None
     B2 = b.b; best = None                                                   # thumb and forefinger of the taking hand: how far each bends for the tips to meet, 7 mm apart
@@ -196,9 +197,38 @@ def note():
     L = P(*SET["cam_at"]); camera(L, P(*SET["cam_to"]), SET["lens"], (P(-.02, SET["depth"], SET["z"]) - L).length, SET["fstop"], rt * SET.get("drift", 0)); points([(a, "Right"), (b, "Left")])
 
 
+def band():
+    """her left hand comes down over the new lead's right one (sideways, the thumb up, as they hold): the pale band where her ring was, his signet beside it"""
+    O, D = Vector(SET["place"]), Vector((*SET["dir"], 0)).normalized(); rt = D.cross(Z); yaw = lambda v: math.atan2(v.y, v.x); fr = list(range(F0, F1 + 1)); n = len(fr) - 1; z0 = SET["z"]; P = lambda x, d, z: O + rt * x + D * d + Z * z
+    him, her = Man(rig_of(SET["lead"]), O - rt * .50 + D * .16, yaw(rt)), Man(rig_of("follow3"), O + rt * .50 + D * .02, yaw(-rt))
+    for i, f in [(0, None)] * 30 + list(enumerate(fr)):
+        u = sm((i + 5) / 19.); s = math.sin(i / n * 2.6); him.b.reset(); her.b.reset(); him.hang("Left", rt); her.hang("Right", -rt); him.lean("Spine", D, .8 * s); her.lean("Spine", D, -.8 * s)
+        ya = (rt + Z * .04 + D * .10).normalized(); T = P(.030, .0, z0 - .004 * u); w = T - ya * .17
+        for _ in range(6):
+            q = dict(him.b.basis); ra = him.arm("Right", w, P(-.45, -.10, z0 - .35), ya, (D + Z * .10), {"Index": (12 + 6 * u, 14, 8), "Middle": (14 + 6 * u, 16, 9), "Ring": (16 + 6 * u, 18, 10), "Pinky": (18 + 6 * u, 20, 11)}, 4); e = T - him.tip("Right", "Index"); w += clip(e); him.b.reset(q) if _ < 5 else None
+        yb = (-rt - Z * .10 + D * .42).normalized(); T2 = P(SET["on"][0] + .045 * (1 - u), SET["on"][1] - .02 * (1 - u), z0 + SET["on"][2] + .085 * (1 - u)); w = T2 - yb * .17 + Z * .02
+        for _ in range(6):
+            q = dict(her.b.basis); rb = her.arm("Left", w, P(.45, -.10, z0 - .40), yb, (-Z + D * .05), {"Index": (4 + 10 * u, 10 + 12 * u, 6 + 6 * u), "Middle": (5 + 11 * u, 11 + 13 * u, 6 + 6 * u), "Ring": (6 + 12 * u, 12 + 13 * u, 7 + 6 * u), "Pinky": (6 + 13 * u, 13 + 13 * u, 7 + 6 * u)}, 8); e2 = T2 - (her.tip("Left", "Middle") + her.tip("Left", "Ring")) / 2; w += clip(e2); her.b.reset(q) if _ < 5 else None
+        if f is None: continue
+        him.rec.add(); her.rec.add()
+        if i % 6 == 0: print("INS60 band", f, "reach", round(ra, 2), round(rb, 2), "miss", round(e.length * 1000, 1), round(e2.length * 1000, 1), flush=True)
+    for m in (him, her): m.rec.write(fr)
+    L = P(*SET["cam_at"]); camera(L, P(*SET["cam_to"]), SET["lens"], (P(.03, -.03, z0 + .02) - L).length, SET["fstop"], rt * SET.get("drift", 0)); points([(him, "Right"), (her, "Left")])
+
+
+def clock():
+    """the hall's clock, close"""
+    L, T = Vector(SET["cam"][0]), Vector(SET["cam"][1]); camera(L, T, SET["lens"], (T - L).length, SET["fstop"], SET.get("move")); from bpy_extras.object_utils import world_to_camera_view as wcv
+    sc = bpy.context.scene; H = {}
+    for f in range(F0, F1 + 9): sc.frame_set(min(f, F1)); H[f] = []
+    p = R_ / f"renders/m5/look60/pts/{SETF.split('_')[1]}.json"; p.write_text(json.dumps({"hands": H, "heads": {}})); C = {}
+    for f in (F0, F1): sc.frame_set(f); bpy.context.view_layer.update(); c, e = wcv(sc, ST["cam60"], T), wcv(sc, ST["cam60"], T + Z * .62); C[f] = [round(c.x * 1920), round((1 - c.y) * 1080), round((e.y - c.y) * 1080)]
+    print("INS60 clock at", C, flush=True); (R_ / f"scratch/m5_review/r60/clock_{SETF}.json").write_text(json.dumps(C))
+
+
 _base = base
 def base():
-    sc = bpy.context.scene; f = sc.frame_current; _base(); {"feed": feed, "dj": dj, "note": note}[MODE](); sc.frame_set(f); bpy.context.view_layer.update()      # (back to the frame being rendered: the first one came out in the last pose)
+    sc = bpy.context.scene; f = sc.frame_current; _base(); {"feed": feed, "dj": dj, "note": note, "band": band, "clock": clock}[MODE](); sc.frame_set(f); bpy.context.view_layer.update()      # (back to the frame being rendered: the first one came out in the last pose)
 
 
 _render = render

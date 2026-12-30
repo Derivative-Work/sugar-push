@@ -1,0 +1,12 @@
+{
+ "his": {
+  "stranger": "skin:lead1",
+  "nohaze": true,
+  "groups": {
+   "*": 0
+  },
+  "emit": {
+   "*": 0
+  }
+ }
+}

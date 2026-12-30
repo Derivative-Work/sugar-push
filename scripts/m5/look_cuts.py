@@ -207,6 +207,121 @@ for s_ in ("S2.5a", "S5.6a"):
     CUTS[s_]["screen"] = {"corners": f"scratch/m5_review/r60/corners_dj_{s_}.json", "feed": f"renders/m5/look60/feed/{s_}_v2", "gain": 0.5}
 
 
+# chorus 2 (2025): the same push with a lead whose face is another man's after every turn: the brief's identity drift. Same shirt, same build, same hands; only the face goes. (human interventions 148)
+SHIFT = json.loads((ROOT / "config/m5_shotfix.json").read_text()).get("frame_shift", {})
+LOOK25 = ("the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, "
+          "so that warm and cold light mix")
+DIM25 = ("The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film "
+         "at the lamps' own light, nothing added.")
+FLOOR25 = "The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing."
+BLACK = "a slim, tall Black man with dark brown skin"
+FACE = {"A": "bare-headed, his face is that of a man of about thirty, narrow and smooth, with very short black hair",
+        "B": "bare-headed, his face is that of a man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and close-cropped greying hair",
+        "C": "bare-headed, his face is that of a man of about forty, long and bony, with high cheekbones, hollow cheeks and a high hairline with very short hair"}
+DRIFT = "as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same"
+SHIRT = "in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger"
+LEAD1 = f"{BLACK}, {{face}}, {SHIRT}"
+FEW = "a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin"
+NO25 = ", bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+NOHAT = ", hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+CUTS.update({
+    "S6.1": {"wear": "r2", "stills": [2999, 3080], "windows": [2999, 3080], "prompt": f"A wide shot from a raised place at the end of {{look}}, looking up the hall to a bulb-lit arch round a stage with a blank cream screen, the camera turning slowly to the right. {DIM25} {FLOOR25} "
+             f"It is a dance class, only some ten couples left on the large floor, {PEOPLE}: the women leave their partners and walk along the line toward us to the next man. Among them {{follow}}, {HAIR}; men in dark suits; a man in a black shirt with thin green stripes and khaki "
+             f"trousers; a man in a pale yellow T-shirt; a woman in a mauve top. On the right a gilded balcony, plum walls, tall windows with dark red drapes, small tables with red chairs along the wall."},
+    "S6.2": {"wear": "r2", "stills": [3140, 3162, 3203], "windows": [3140, 3162, 3203], "faces": {"3140": FACE["A"], "3162": FACE["A"], "3203": FACE["B"]}, "face": DRIFT, "prompt": f"A close shot from the waist up, long lens, shallow focus, the camera tracking "
+             f"slowly sideways, of a West Coast Swing couple in {{look}}. {DIM25} On the left, in profile, {LEAD1}; on the right {{follow}}, facing him, {HAIR}. {CLOTH} He raises her hand high and she turns once under his arm, her hand turning loosely in his, and comes out facing him "
+             f"again. No rings on her hands. Out of focus behind them {FEW}, a stage with a blank cream screen in a bulb-lit arch, some bulbs cold white."},
+    "S6.2a": {"wear": "r2", "stills": [3220, 3262], "windows": [3220, 3262], "prompt": f"A mid-shot with a long lens, the camera turning slowly along a line of dancers in {{look}}. {DIM25} {FLOOR25} The men of a dance class stand one behind the other down the hall and the women pass on "
+              f"from one to the next: in front, large and out of focus, a Black woman with short dark hair in a plum T-shirt, a Black woman in a pale blue T-shirt; behind them a Black man with short grey hair in a dark green shirt and olive trousers, a man with short dark hair in a dark "
+              f"suit; {PEOPLE}. The men's faces are vague and slowly change into other faces while the women pass. At the back a dark plum wall with a brown exit door, a coat stand with a grey-green coat, wall lamps, one of them cold white, people sitting at small tables with red chairs.", "keep_sign": True},
+    "S6.2b": {"wear": "r2", "stills": [3280], "windows": [3280], "prompt": f"A still wide shot at eye level into {{look}}. {DIM25} {FLOOR25} Only some ten couples are left on the large empty floor, dancing West Coast Swing, every couple taking hands at the same moment, {PEOPLE}: on the "
+              f"right {{follow}}, {HAIR}, with {BLACK} {SHIRT}; on the left a Black person in a pale yellow-green T-shirt and jeans with a Black woman in dark brown; further back men in dark suits, a woman in mauve. At the back a bulb-lit arch round a stage with a blank cream screen, strings of "
+              f"bulbs, some dead, some cold white; folding chairs leaning on the left wall, tall windows with dark red drapes on the right."},
+    "S6.3": {"wear": "k2", "stills": [3360, 3423], "windows": [3360, 3423], "faces": {"3360": FACE["B"], "3423": FACE["C"]}, "face": DRIFT, "prompt": f"A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM25} {FLOOR25} On the left, seen "
+             f"from behind at an angle, {{follow}}, {HAIR}; on the right, facing her and us, {LEAD1}. {CLOTH} They hold both hands low between them, {OPEN}; she steps in toward him in small steps, their elbows bend, and their palms push softly against each other. Behind them {FEW}; dark red "
+             f"drapes, wall lamps, a column of bulbs, small tables."},
+    "S6.4": {"wear": "k2", "lift": 9, "mood": ["--grain", "0.001", "--tint", "420", "--red", "0.85", "--light", "0.6"], "stills": [3440, 3503], "windows": [3440, 3503], "prompt": f"A very close shot of the joined hands of a West Coast Swing couple at waist height in {{look}}, long lens, very shallow focus, no faces in the picture. {DIM25} "
+             f"On the left the forearms, waist and hands of a Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green stripes and khaki trousers, a plain heavy gold signet ring on the forefinger of his right hand; on the right the forearms and hands of a white "
+             f"woman with light skin in a navy long-sleeved cotton shirt with buttoned cuffs and blue jeans, no ring on her hands. His hands are sideways, thumbs straight up and clear; her fingers lie lightly over his; their palms push softly against each other, then she moves away and only "
+             f"one hand still holds. Nobody grips. Real skin: pores, fine creases at the knuckles, short plain nails, faint veins. Far out of focus behind them other couples dance.", "negative": ", extra fingers, missing fingers, long nails, nail polish, bruises, red marks, ring on the woman's hand, wristwatch"},
+    "S6.5": {"wear": "k2", "stills": [3520, 3584], "windows": [3520, 3584], "prompt": f"A low close shot at floor level of two dancers' feet and lower legs in {{look}}, the camera tracking slowly sideways, no faces in the picture. {DIM25} {FLOOR25} On the left a woman's legs in dark blue "
+             f"jeans with flat dark-blue canvas trainers with flat white soles; on the right a man's legs in loose khaki cotton trousers with black leather shoes. They stretch away from each other and settle into the anchor, small quick steps on the spot, weight rolling through the feet. Out of "
+             f"focus behind them other dancers' legs and shoes, a column of bulbs, a dark red wall.", "negative": ", heels, high heels, bare feet, patches on trousers, torn trousers, logo on shoes"},
+    "S6.6": {"wear": "k2", "negative": ", musical instrument, music stand, trumpet, saxophone, lone dancer", "mood": ["--tint", "420", "--own-lamps"], "stills": [3601], "windows": [3601], "prompt": f"A still shot from high above, straight down on the dance floor of {{look}}. {DIM25} {FLOOR25} Only some ten couples dance West Coast Swing on the large dark floor, seen from "
+             f"above: the tops of their heads, shoulders, arms, joined hands and shoes, long soft shadows on the boards; most of them have drifted out of line, at odd angles. Below the middle one couple dances along a thin straight line of pale blue-white light that lies on the boards: a man in a "
+             f"black shirt with thin green stripes and khaki trousers and {{follow}}. Around them {PEOPLE}. At the left and right edges a strip of worn purple carpet with small tables and red chairs."},
+    "S6.7": {"wear": "none", "keep_sign": True, "negative": ", bare midriff, crop top, strapless top, halter top, sleeveless top, backless top", "stills": [3681], "windows": [3681], "prompt": f"A still wide shot from the stage down the whole length of {{look}}, much of the picture the high coffered plaster ceiling with water stains. {DIM25} {FLOOR25} Strings of bulbs hang across, some dead, "
+             f"many cold white; a tarnished gilded balcony runs along the sides. Far away at the end a brown door with a small red exit sign over it, a coat stand with a grey-green coat, a bar with bottles. Low in front a few couples of a dance class, {PEOPLE}; on the right small tables with red "
+             f"chairs, a few people sitting alone, plum walls with dark red drapes, wall lamps."},
+    "S6.8": {"wear": "k2", "stills": [3762, 3825], "windows": [3762, 3825], "faces": {"3762": FACE["C"], "3825": FACE["A"]}, "face": DRIFT, "prompt": f"A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM25} {FLOOR25} On the left, facing us and "
+             f"looking up at him, {{follow}}, {HAIR}, her face tired and empty; on the right, in half profile, {LEAD1}. {CLOTH} They hold both hands low between them, {OPEN}; she comes in, their palms push softly, and she goes back. Behind them {FEW}; a stage with a blank cream screen, a column "
+             f"of bulbs, a plum wall with a cold white lamp."},
+    "S6.8a": {"wear": "k2", "stills": [3842, 3898, 3930], "windows": [3842, 3898, 3922], "faces": {"3842": FACE["A"], "3898": FACE["B"], "3922": FACE["C"]}, "face": DRIFT, "prompt": f"A close shot from the waist up, long lens, shallow focus, the camera tracking slowly, of a West Coast Swing "
+              f"couple in {{look}}. {DIM25} On the left, dark against the light, seen from behind at an angle, {LEAD1}; on the right, facing him, {{follow}}, {HAIR}, her face half in shadow. {CLOTH} They hold hands low between them, {OPEN}; she goes back to the end of his arm, then comes in "
+              f"close, and he turns with her. Behind them, out of focus, a dark bar with rows of bottles and red stools, a man in a blue jacket standing at it, people sitting at small tables, a cold white wall lamp."},
+    "S6.9": {"wear": "k2", "stills": [3939, 3974], "windows": [3939, 3974], "faces": {"3939": FACE["C"], "3974": FACE["B"]}, "face": DRIFT, "prompt": f"A close shot from above, long lens, the camera drifting slowly, of a West Coast Swing couple dancing close in {{look}}. {DIM25} {FLOOR25} {LEAD1}, bends "
+             f"his head down to the ear of {{follow}}, {HAIR}; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. {CLOTH} Then they turn and come apart. Behind them nothing but the dull boards."},
+    "S6.9a": {"source": "installed", "keep_sign": False, "stills": [3953], "windows": [3953], "prompt": f"A still close shot of a dark brown wooden door standing a hand's breadth open in a dark wall of {{look}}. {DIM25} Through the narrow gap, in cold flickering tube light, steel shelves packed with old video "
+              f"tapes with small blank paper labels, row above row. A worn brass door knob, scratched paint, dust.", "negative": ", people, face, hand, window, lamp"},
+})
+CUTS["S6.1a"] = {**CUTS["S3.1a"], "stills": [3104, 3122], "windows": [3104, 3120], "arms": {"3104": "sf", "3122": "sf"}, "prompt": CUTS["S3.1a"]["prompt"].replace(DIM, DIM25).replace("the sleeve of a dark navy wool suit", "the sleeve of a dark charcoal wool suit")
+                 .replace("holds out a small folded piece of cream paper", "holds out a thick wad of cream paper, folded many times").replace("man's left hand comes out of a dark charcoal wool sleeve with a white cuff", "man's left hand, a Black man's with dark brown skin, comes out of the "
+                 "sleeve of a black cotton shirt with thin sea-green stripes")}
+CUTS["S6.2c"] = {"wear": "none", "stills": [3140, 3156], "windows": [3140, 3156], "prompt": f"A very close shot of two hands at waist height in {{look}}, macro lens, seen from slightly above, no faces in the picture. {DIM25} From the left the right hand of a Black man "
+                 "with dark brown skin in the cuff of a black cotton shirt with thin sea-green stripes, held out open and sideways, thumb up, a plain heavy gold signet ring on his forefinger. From the right the left hand of a white woman of about forty with light skin in a navy cotton shirt cuff comes "
+                 "down and lays her fingers lightly over his. Her fingers are bare; round the base of her ring finger runs a narrow band of paler, smoother skin, slightly pressed in, where a ring was worn for years. Nobody grips. Real skin: pores, fine creases at the knuckles, faint veins, short "
+                 "plain nails. Below them, far out of focus, a worn brown wooden dance floor.", "negative": ", ring on the woman's hand, wedding ring, bandage, plaster, tape, tattoo, nail polish, scar, bruises, red marks, extra fingers, fused fingers, building, arches, architecture, embroidery"}
+CUTS["S6.7a"] = {"wear": "none", "stills": [3722], "windows": [3722], "prompt": f"A still close shot of a large old round wall clock on a dark plum wall high up in {{look}}, seen slightly from below. {DIM25} A thick black rim, a yellowed cream dial with a few plain Roman numerals and black hands, one o'clock; "
+                 "dust on the rim, faint water stains and fine cracks in the dial, scratched glass with a dull reflection of a string of bulbs.", "negative": ", people, window, digital clock, second clock",
+                 "patch": [{"at": {"3722": [960, 540], "3761": [960, 540]}, "rx": 395, "ry": 395}]}
+for s_ in ("S6.1a", "S6.2c", "S6.7a"):
+    CUTS[s_]["installed_from"] = f"renders/m5/look61/plain/{s_}/frames"
+for s_ in [s for s in CUTS if s.startswith("S6")]:
+    CUTS[s_]["year"] = "2025"
+    CUTS[s_]["negative"] = NO25 + (NOHAT if "faces" in CUTS[s_] else "") + CUTS[s_].get("negative", "")
+    CUTS[s_].pop("stills_at", None)
+# chorus 2 after its stills (human interventions 148): his shirt the same black with sea-green stripes in every still, whoever wears it (the colour from our own render, the cloth from the still); her shirt blue in S6.1
+HUE = {
+    "S6.2c_3140": [[1140, 0], [1279, 0], [1279, 300], [1170, 200]],
+    "S6.2c_3156": [[825, 230], [890, 130], [1010, 140], [1279, 225], [1279, 719], [1180, 640], [1000, 460], [825, 385]],
+    "S6.1_2999": [[636, 362], [660, 336], [682, 334], [690, 360], [684, 440], [700, 500], [655, 500], [640, 410]],
+    "S6.2_3140": [[0, 205], [40, 150], [80, 132], [130, 136], [190, 170], [240, 290], [420, 325], [580, 350], [588, 410], [430, 452], [255, 425], [262, 565], [290, 622], [245, 692], [245, 719], [0, 719]],
+    "S6.2_3162": [[20, 200], [80, 170], [90, 140], [130, 130], [190, 145], [258, 200], [420, 170], [512, 10], [560, 0], [568, 40], [440, 255], [298, 310], [304, 580], [316, 625], [270, 692], [270, 719], [0, 719], [0, 400]],
+    "S6.2_3203": [[0, 270], [45, 185], [105, 125], [180, 130], [245, 185], [278, 235], [480, 150], [610, 0], [700, 0], [640, 130], [490, 265], [345, 330], [350, 719], [330, 719], [325, 660], [220, 625], [165, 705], [0, 640]],
+    "S6.8a_3842": [[70, 310], [110, 280], [180, 285], [245, 380], [270, 470], [262, 560], [345, 650], [322, 708], [240, 690], [240, 719], [35, 719], [50, 520]],
+    "S6.8a_3898": [[0, 300], [30, 315], [130, 470], [190, 545], [345, 572], [332, 636], [190, 636], [95, 600], [95, 719], [0, 719]],
+    "S6.8a_3930": [[175, 320], [240, 275], [290, 290], [330, 350], [340, 480], [372, 500], [365, 552], [340, 545], [480, 640], [462, 688], [330, 640], [318, 680], [130, 680], [150, 560]],
+    "S6.9_3939": [[235, 345], [380, 300], [430, 285], [555, 385], [600, 440], [640, 470], [860, 640], [900, 595], [945, 640], [925, 719], [245, 719], [230, 560], [150, 680], [0, 690], [0, 600], [180, 380]],
+    "S6.3_3360": [[785, 235], [850, 205], [915, 180], [975, 225], [990, 265], [975, 320], [975, 545], [785, 545], [780, 460], [690, 495], [672, 445], [570, 440], [600, 410], [700, 370]],
+    "S6.3_3423": [[715, 225], [770, 205], [850, 178], [925, 230], [928, 470], [910, 550], [780, 552], [775, 535], [765, 500], [700, 485], [640, 472], [640, 462], [715, 430]],
+    "S6.8_3762": [[815, 235], [900, 185], [938, 215], [975, 300], [985, 590], [960, 605], [790, 575], [780, 480], [660, 520], [578, 522], [575, 465], [700, 430]],
+    "S6.8_3825": [[690, 230], [750, 190], [815, 220], [850, 290], [868, 580], [675, 588], [672, 565], [625, 570], [622, 512], [665, 500]],
+    "S6.9_3974": [[490, 340], [580, 285], [600, 310], [640, 395], [720, 430], [745, 225], [830, 228], [915, 262], [945, 330], [992, 560], [965, 719], [915, 719], [905, 690], [810, 690], [780, 680], [740, 630], [660, 600], [640, 470], [560, 390], [470, 385]],
+    "S6.7_3681": [[305, 672], [340, 660], [372, 672], [386, 700], [386, 719], [288, 719], [292, 695]],
+}
+for k_, v_ in HUE.items():
+    s_, f_ = k_.split("_")
+    CUTS[s_].setdefault("fix", {})[f_] = [{"poly": v_, "hue": 1.0}]
+for s_ in ("S6.2", "S6.3", "S6.4", "S6.8", "S6.8a", "S6.9"):                                              # (his signet; hers is gone)
+    CUTS[s_]["rings"] = f"renders/m5/look61/rings/{s_}"
+CUTS["S6.7"]["patch"] = [{"at": {"3681": [1568, 334], "3761": [1568, 334]}, "rx": 42, "ry": 58}]                  # (the clock at one: a generator doesn't tell the time)
+CUTS["S6.3"]["seeds"] = {"3360": 138, "3423": 138}                                                      # (a cap instead of hair before)
+CUTS["S6.9"]["seeds"] = {"3939": 139, "3974": 139}                                                      # (138 before the guide had his hair as coils)
+CUTS["S6.9"]["faces"] = {"3939": FACE["C"].replace("very short hair", "short, tight natural black curls, soft and matt, each small curl to be seen"), "3974": FACE["B"].replace("close-cropped greying hair", "short, tight natural curls just going grey, each small curl to be seen")}      # (seen from above: a smooth head read as a cap)
+CUTS["S6.4"]["fix"] = {"3440": [{"poly": [[637, 454], [682, 454], [682, 471], [664, 476], [637, 475]], "shift": [-6, 17]}], "3503": [{"poly": [[629, 440], [679, 438], [679, 455], [660, 460], [629, 459]], "shift": [-6, 17]}]}      # (his little finger's nail, a white bead in the dark)
+CUTS["S6.2"]["smooth"] = [{"box": [1640, 0, 1920, 1080], "frames": [3183, 3219]}]
+CUTS["S6.4"]["mosh"] = {"hers": "renders/m5/look61/skin/S6.4/hers/S6.4", "his": "renders/m5/look61/skin2/S6.4/his/S6.4", "tool": "pdrop", "args": ["--bands", "17", "--drop", "3452,3453,3454,3455,3456,3460,3461,3462,3463,3464,3467,3468,3469,3470,3471,3475,3476,3477,3478,3479,3482,3483,3484,3485,3489,3490,3491,3492,3493,3497,3498,3499,3500,3501,3505,3506,3507,3508", "--stray", "0.4", "--ec", "favor_inter", "--loose", "--thr", "4", "--clean", "3513"]}      # (as S5.8a, a little more: 38 frames of 80 instead of 26; two ordinary hands under it)
+CUTS["S6.6"]["seeds"] = {"3601": 138}
+CUTS["S6.6"]["fix"] = {"3601": [{"poly": [[646, 0], [674, 0], [674, 146], [646, 146]], "from": "st_s139"}, {"poly": [[646, 172], [674, 172], [674, 262], [646, 262]], "from": "st_s139"}, [[1200, 545], [1279, 545], [1279, 615], [1200, 615]], [[0, 10], [42, 10], [42, 68], [0, 68]], [[546, 508], [694, 508], [694, 594], [546, 594]]]}      # (a pole over the floor; the couple on the line of light as rendered: her long hair and sleeves)
+CUTS["S6.7"]["seeds"] = {"3681": 138}
+CUTS["S6.7"]["fix"]["3681"] += [{"poly": [[470, 606], [568, 606], [570, 640], [585, 685], [655, 690], [660, 719], [490, 719], [480, 660]], "from": "st_s139"}, [[260, 533], [290, 533], [292, 606], [258, 606]]]      # (white lines on the floor; the coat on its stand)
+CUTS["S6.7"]["piece"] = {"img": "renders/m5/look61/door67/codex/S6.7/3681.png", "zoom": [220, 488, 8], "polys": [[[348, 737], [373, 737], [373, 750], [348, 750]], [[358, 802], [376, 802], [376, 826], [358, 826]], [[393, 786], [432, 786], [432, 866], [393, 866]]], "sign": [348, 737, 373, 750], "deep": 3}      # (EXIT, the notice on the door and Codex's coat)
+CUTS["S6.7"]["keep_sign"] = False
+CUTS["S6.9a"]["patch"] = [{"at": {"3953": [800, 215], "3972": [800, 215]}, "rx": 34, "ry": 130, "own": 7}, {"at": {"3953": [856, 540], "3972": [856, 540]}, "rx": 29, "ry": 1500, "own": 1}]                 # (the tapes behind the gap as rendered, their labels)
+for s_ in [k for k in SHIFT if k in CUTS]:                                                              # (the frame moved up so that his face is in it: their light from the plain render made again)
+    CUTS[s_]["installed_from"] = f"renders/m5/look61/anim/{s_}/frames"
+
+
 def dance():
     rd = ROOT / AN["class_replay"]["replay_dir"]
     return [np.load(rd / "_".join(AN["spans"][w]["class"]) / "joints.npz", allow_pickle=True) for w in AN["class_replay"]["windows"]]
@@ -220,12 +335,13 @@ def points(s, Z):
         Z = [np.load(ROOT / "renders/m3/dance/door/joints.npz", allow_pickle=True)]
     z = np.load(ROOT / CAM[s]["path"], allow_pickle=True)
     s_, sw = float(z["lens"]), float(z["sensor_width"])
+    up = SHIFT.get(s, 0) * 1280                                                              # (the frame moved up: everything lies lower in it)
     H, E, main = {}, {}, [n for n in CAM[s]["main_couple"] if "kp_" + n in Z[0]]
 
     def pj(M, P):
         q = np.linalg.inv(M) @ np.append(P, 1.0)
         k = s_ / (sw / 2)
-        return (q[0] / -q[2] * k + 1) * 640, (1 - q[1] / -q[2] * k * 16 / 9) * 360, -q[2]
+        return (q[0] / -q[2] * k + 1) * 640, (1 - q[1] / -q[2] * k * 16 / 9) * 360 + up, -q[2]
     for f, t, M in zip(z["frames"], z["rig_frames"], np.asarray(z["matrix_world"], float)):
         w = next((w for w in Z if w["frames"][0] <= round(float(t)) <= w["frames"][-1]), None)
         if w is None:
@@ -259,10 +375,10 @@ if __name__ == "__main__":
                     q[f] = q[max(k for k in q if k < f)]
         (ROOT / OUT / f"pts/{s}.json").write_text(json.dumps(p))
         shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[n]["frames"]), "end": CAM[n]["frames"][1], "year": c.get("year", "2015"), "held_people": CAM[n]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
-                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen") if k in c}}
+                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen", "face", "faces", "smooth", "piece") if k in c}}
     C = {"_doc": "The photoreal look of the video (human interventions 138, decisions 257). Written by scripts/m5/look_cuts.py: change it there. Used by look3.py and look5.py with M5_LOOK=config/m5_look.json.",
          "out": OUT, "gen": "assets/gen/m5/look", "prompts": "log/prompts/m5_look.md",
          "arms": {"st": T["arms"]["vg90s7"], "sf": T["arms"]["vg95s5"], "d": {"model": "l2r", "layout": "gray", "stills": ["first"], "look": "{s}_set", "layout_from": f"{OUT}/dark"}},
-         **{k: T[k] for k in ("vace", "wan", "ltx", "photo", "negative", "people")}, "looks": {**T["looks"], "2019": LOOK19}, "shots": shots}
+         **{k: T[k] for k in ("vace", "wan", "ltx", "photo", "negative", "people")}, "looks": {**T["looks"], "2019": LOOK19, "2025": LOOK25}, "shots": shots}
     (ROOT / "config/m5_look.json").write_text(json.dumps(C, indent=1, ensure_ascii=False) + "\n")
     print("LOOK_CUTS", {s: v["frames"] for s, v in shots.items()})

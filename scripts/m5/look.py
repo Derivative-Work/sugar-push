@@ -351,6 +351,9 @@ def finish(s, seed=SEED):
             im = cv2.imread(str(p)).astype(np.float32)
             H, W = im.shape[:2]
             n = mood.mood(cv2.resize(cv2.imread(str(O / f"layout/{s}/{f:04d}.png"))[:, :, :3], (W, H), interpolation=cv2.INTER_CUBIC), cv2.imread(str(O / f"light/{s}/{f:04d}.png")), L, f).astype(np.float32)
+            if q.get("own"):                                                                # (a light of its own behind a door: in the installed picture's very colour, not the room's; "own": n, how far a rough patch of light is evened out)
+                g = [cv2.resize(cv2.imread(str(d / f"{f:04d}.png"))[:, :, :3], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) for d in (an(s), O / f"layout/{s}")]
+                n = g[1] * (cv2.GaussianBlur(g[0], (0, 0), 9) + 2) / (cv2.GaussianBlur(g[1], (0, 0), 9) + 2) if q["own"] == 1 else np.maximum(cv2.GaussianBlur(g[0], (0, 0), q["own"]), im[:, int(K[min(K)][0]) - 75:int(K[min(K)][0]) - 55].mean(1, keepdims=True))      # (never darker than the door beside it)
             x, y = (np.interp(f, sorted(K), [K[g][i] for g in sorted(K)]) for i in (0, 1))
             yy, xx = np.mgrid[:H, :W]
             k = np.clip((1.25 - np.hypot((xx - x) / q["rx"], (yy - y) / q["ry"])) / .45, 0, 1)[..., None]
@@ -431,6 +434,71 @@ def finish(s, seed=SEED):
             im[y0:y1, x0:x1] = (im[y0:y1, x0:x1] * (1 - k) + n * k).astype(np.uint8)
             cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
+    smooth(s)
+    piece(s)
+
+
+def smooth(s):
+    """a lattice of small dots the generator wove into a wall far out of focus: evened out there (small differences only, so edges and lamps stay), never on her blue shirt; "smooth": [{"box", "frames"}]"""
+    for q in C["shots"][s].get("smooth", []):
+        x0, y0, x1, y1 = q["box"]
+        for f in range(q["frames"][0], q["frames"][1] + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p))
+            z = im[y0:y1, x0:x1]
+            n = cv2.bilateralFilter(cv2.bilateralFilter(z, 41, q.get("over", 22), 12), 41, q.get("over", 22), 12)
+            b = cv2.GaussianBlur(cv2.cvtColor(z, cv2.COLOR_BGR2LAB)[..., 2].astype(np.float32) - 128, (0, 0), 6)
+            k = np.clip((b - 1) / 3, 0, 1)
+            k *= np.clip(np.arange(x1 - x0) / 30, 0, 1)[None] if x0 else 1
+            k = cv2.GaussianBlur(k, (0, 0), 3)[..., None]
+            g = np.random.default_rng([SEED, f]).normal(0, 1.1, z.shape[:2])[..., None]                          # (the film's grain again)
+            im[y0:y1, x0:x1] = np.clip(z * (1 - k) + (n + g) * k + .5, 0, 255).astype(np.uint8)
+            cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+
+def piece(s):
+    """a place too small for a generator to draw or spell (a sign of 25 pixels, the coat by the door): our own render of it, made some times as large, at its true size in the cut's own light. For a still camera.
+    "piece": {"img", "zoom": [x0, y0 in 1280 x 720, times], "polys": [in 1920 x 1080], "sign": [x0, y0, x1, y1]: lit as in the installed picture, frame by frame, its dips "deep" times as deep}"""
+    z = C["shots"][s].get("piece")
+    if not z:
+        return
+    import mood
+    L = {**mood.C["looks"]["base"], **mood.C["looks"]["D"], "grain": 0.0}
+    a, b = C["shots"][s]["cut"]
+    F = range(a, C["shots"][s].get("end", b) + 1)
+    x0, y0, k = z["zoom"]
+    q = cv2.imread(str(ROOT / z["img"]))[:, :, :3]
+    q = cv2.resize(q, None, fx=1.5 / k, fy=1.5 / k, interpolation=cv2.INTER_AREA)
+    x0, y0 = round(x0 * 1.5), round(y0 * 1.5)
+    m = np.zeros((1080, 1920), np.float32)
+    for g in z["polys"]:
+        cv2.fillPoly(m, [np.array(g, np.int32)], 1.0)
+    m = cv2.GaussianBlur(m, (0, 0), z.get("soft", 1.2))[..., None]
+    X = z["sign"]
+    pic = lambda f, d: cv2.resize(cv2.imread(str(d / f"{f:04d}.png"))[:, :, :3], (1920, 1080), interpolation=cv2.INTER_CUBIC)
+    li = [pic(f, an(s))[X[1]:X[3], X[0]:X[2], 2].mean() for f in F]
+    n0 = None
+    for f, v in zip(F, li):
+        y = pic(f, O / f"layout/{s}")
+        y[y0:y0 + q.shape[0], x0:x0 + q.shape[1]] = q
+        n = mood.mood(y, cv2.imread(str(O / f"light/{s}/{f:04d}.png")), L, f).astype(np.float32)
+        g = (v / max(li)) ** z.get("deep", 3)
+        n0 = q[X[1] - y0:X[3] - y0, X[0] - x0:X[2] - x0].astype(np.float32)
+        n[X[1]:X[3], X[0]:X[2]] = 255 * (n0 / 255 * g ** (1 / 1.0))                             # (a lamp of its own: not darkened with the room)
+        p = O / f"final/{s}/{f:04d}.png"
+        im = cv2.imread(str(p)).astype(np.float32)
+        for g in z["polys"][1:]:                                                            # (its wall as light as the wall round it)
+            r = np.zeros((1080, 1920), np.uint8)
+            cv2.fillPoly(r, [np.array(g, np.int32)], 1)
+            e = cv2.erode(r, np.ones((7, 7), np.uint8))
+            rg, ro = (r - e) > 0, (cv2.dilate(r, np.ones((9, 9), np.uint8)) - cv2.dilate(r, np.ones((3, 3), np.uint8))) > 0
+            w = np.median(im[ro], 0) / np.maximum(np.median(n[rg], 0), 1)
+            d = cv2.dilate(r, np.ones((9, 9), np.uint8)) > 0
+            if z.get("match", True):
+                n[d] *= np.clip(w, .75, 1.4)
+        gr = np.random.default_rng([SEED, f]).normal(0, 1.1, m.shape[:2])[..., None]
+        cv2.imwrite(str(p), np.clip(im * (1 - m) + (n + gr) * m + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
 def mosh(s):
@@ -472,4 +540,4 @@ def screen(s):
 
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"mosh": mosh, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"mosh": mosh, "smooth": smooth, "piece": piece, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

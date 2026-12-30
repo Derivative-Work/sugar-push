@@ -404,6 +404,39 @@
    "picture": "The DJ's hand eases a fader up; on his small monitor, her, at the door, the stranger behind her",
    "needs_what": "staged by scratch/m5_review/r60/ins60.py",
    "why": "human interventions 146, decisions 263: in the brief's table of undercurrents and never built"
+  },
+  "S6.1a": {
+   "from": "S6.1",
+   "over": true,
+   "frames": [
+    3104,
+    3139
+   ],
+   "picture": "Behind her back the outgoing lead slips the next one a folded note, thicker now",
+   "needs_what": "staged by blender/shotfix/inserts/ins60.py",
+   "why": "decisions 264: the undercurrent couldn't be seen in the shot itself"
+  },
+  "S6.2c": {
+   "from": "S6.2",
+   "over": true,
+   "frames": [
+    3140,
+    3171
+   ],
+   "picture": "Her hand comes to lie on the new lead's: a pale band where her ring was, his signet beside it",
+   "needs_what": "staged by blender/shotfix/inserts/ins60.py",
+   "why": "decisions 264: the undercurrent couldn't be seen in the shot itself"
+  },
+  "S6.7a": {
+   "from": "S6.7",
+   "over": true,
+   "frames": [
+    3722,
+    3761
+   ],
+   "picture": "The hall clock at one in the morning",
+   "needs_what": "staged by blender/shotfix/inserts/ins60.py",
+   "why": "decisions 264: the undercurrent couldn't be seen in the shot itself"
   }
  },
  "_pass3": "third pass (decisions 88, 89): the crowd's figure, skin, age and sex from config/m5_crowd_cast.json; C16 (S4.7, S4.7b static long-lens closes), C20 (S4.2 a profile close, crowd cleared), C21 (S3.2b raised until the Follow is in view), S6.9a; figs 8, 23, 43 flagged (banned_figs)",
@@ -28373,6 +28406,63 @@
    "framing": "insert",
    "main_couple": [],
    "why": "human interventions 146: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
+  },
+  "S6.1a": {
+   "status": "staged",
+   "frames": [
+    3104,
+    3139
+   ],
+   "ltx_window": [
+    3104,
+    3144
+   ],
+   "year": "2025",
+   "picture": "Behind her back the outgoing lead slips the next one a folded note, thicker now",
+   "overlay": "\u2014",
+   "undercurrent": "The folded note, thicker (S3.1, S6.1, S11.8)",
+   "subject": "Behind her back the outgoing lead slips the next one a folded note, thicker now",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146 and 148: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
+  },
+  "S6.2c": {
+   "status": "staged",
+   "frames": [
+    3140,
+    3171
+   ],
+   "ltx_window": [
+    3140,
+    3172
+   ],
+   "year": "2025",
+   "picture": "Her hand comes to lie on the new lead's: a pale band where her ring was, his signet beside it",
+   "overlay": "\u2014",
+   "undercurrent": "Her ring is gone; a pale band where it was",
+   "subject": "Her hand comes to lie on the new lead's: a pale band where her ring was, his signet beside it",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146 and 148: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
+  },
+  "S6.7a": {
+   "status": "staged",
+   "frames": [
+    3722,
+    3761
+   ],
+   "ltx_window": [
+    3722,
+    3762
+   ],
+   "year": "2025",
+   "picture": "The hall clock at one in the morning",
+   "overlay": "\u2014",
+   "undercurrent": "The clock at 1:00 a.m.",
+   "subject": "The hall clock at one in the morning",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146 and 148: added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
   }
  }
 }

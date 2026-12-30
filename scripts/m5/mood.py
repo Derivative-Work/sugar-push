@@ -105,6 +105,9 @@ if __name__ == "__main__":
     if "--tint" in sys.argv:                                                            # how wide the colour of the light is taken (px at 1920): very wide for a floor from above, whose dark 8-bit colours are too coarse place by place
         L["tint_radius"] = float(sys.argv[sys.argv.index("--tint") + 1])
     L["own_lamps"] = "--own-lamps" in sys.argv
+    for o in ("red", "light", "pink"):                                                    # held to the render's redness, or light, less (S6.4: a dark brown hand that is black in the render came out greenish)
+        if "--" + o in sys.argv:
+            L[o] = float(sys.argv[sys.argv.index("--" + o) + 1])
     if "--grain" in sys.argv:                                                           # less grain where the floor is almost black
         L["grain"] = float(sys.argv[sys.argv.index("--grain") + 1])
     out.mkdir(parents=True, exist_ok=False)

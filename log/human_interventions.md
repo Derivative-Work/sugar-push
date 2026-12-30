@@ -1833,3 +1833,9 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "you OOM'ed so hard that the graphical session died, keep going"
 - **Cause:** nine Blender processes at once (three in the queue, six helpers the agent added without checking the memory; 38 GB in all). About 16:11.
 - **Done by the agent:** two Blenders at most from here on, in a memory cage of 24 GB (`scratch/m5_review/r60/capped.sh`); the unfinished renders started again. No finished file lost.
+
+## 148. 2026-12-29 — The bands, the neck, the note and the DJ accepted; on to chorus 2
+
+- **Shown before:** `verse1_to_verse2_c.mp4`, `folded_note.mp4`, `dj_verse1.mp4`, `door_dj_hands.mp4`.
+- **What** (verbatim): "Good, keep going"
+- **Done by the agent:** chorus 2 in the look, sent; production log 248, decisions 264.

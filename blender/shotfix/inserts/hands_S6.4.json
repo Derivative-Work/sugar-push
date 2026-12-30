@@ -1,0 +1,99 @@
+{
+ "shots": {
+  "S6.4": {
+   "pairs": [
+    [
+     "lead1",
+     "Left",
+     "follow3",
+     "Right"
+    ],
+    [
+     "lead1",
+     "Right",
+     "follow3",
+     "Left"
+    ]
+   ],
+   "floor": "main",
+   "levels": 2,
+   "voxel_mm": 0.8,
+   "cloth": 2,
+   "fill": 0.0,
+   "blur_px": 2.5,
+   "rough": 0.55,
+   "mottle": 0.0,
+   "keyed": {
+    "k_mm": [
+     [
+      3440,
+      0.8
+     ],
+     [
+      3519,
+      0.8
+     ]
+    ],
+    "close_mm": [
+     [
+      3440,
+      0.4
+     ],
+     [
+      3519,
+      0.4
+     ]
+    ]
+   },
+   "who": {
+    "lead1": {
+     "tint": [
+      1.05,
+      1.0,
+      0.95
+     ],
+     "palm_lift": 1.0
+    },
+    "follow3": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    }
+   },
+   "fine": 1.0,
+   "crease_dark": 0.5,
+   "crease": 1.4,
+   "spec": 0.35,
+   "close_near_mm": [
+    26.0,
+    38.0
+   ],
+   "thumb_free": "B",
+   "nail_rough": 0.62
+  }
+ },
+ "end_look": {
+  "S6.4": {
+   "camera_sha256": "295542ac367004442ea931b778dd72cd3a7a1758555bef83eefd420a6d148754",
+   "focus": [
+    [
+     "lead1",
+     "Right"
+    ],
+    [
+     "follow3",
+     "Left"
+    ]
+   ],
+   "fstop": [
+    [
+     3440,
+     5.6
+    ]
+   ]
+  }
+ }
+}

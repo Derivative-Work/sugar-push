@@ -531,5 +531,10 @@
    "50": 12,
    "36": 5
   }
+ },
+ "frame_shift": {
+  "_doc": "the picture moved up by this share of its width, camera and lens as they are (human interventions 148): the new lead's face was cut off where it is to drift",
+  "S6.3": 0.115,
+  "S6.8": 0.1
  }
 }

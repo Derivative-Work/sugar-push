@@ -49801,3 +49801,53 @@ S5.1's and S5.2's movement was measured before their last steadying. S5.2 to S5.
 - `m5_look_take_S5-6a_S2-5a_v3a`: "Power, whole run: 120 s; GPU 7.019 Wh, mean 208.9 W, peak 578.8 W, peak 31779.0 MiB; UPS 11.962 Wh, mean 401.8 W, peak 756.0 W, 2 failed"
 - `m5_look_take_S3-1a_v4a`: "Power, whole run: 76 s; GPU 4.569 Wh, mean 213.9 W, peak 576.2 W, peak 31555.0 MiB; UPS 7.52 Wh, mean 385.6 W, peak 747.0 W, 0 failed"
 - The probes, small tests, `finish`, `pdrop.py` and the edits weren't power-logged.
+
+## 248. 2026-12-29 — M5: the photoreal look on chorus 2, sixteen cuts (decisions 264; human interventions 148; Blender 5.2, Wan 2.2, LTX-2.5, ffmpeg's H.264)
+
+17:44 to 21:50. Frames 2999-4002, 1:40 to 2:13, year 2025. Sent: `renders/m5/look/reel/chorus2_a.mp4` (small copy `chorus2_a_small.mp4`).
+
+- **Steps:** guides `scratch/m5_review/r61/q*.sh`, copied to `blender/shotfix/look/r61/` with the look's scene code (`look51.py`, `wear52.py`, until now only in scratch); then `look.sh stills`, `look.py set`, `look.sh take` (seed 139 and the stills' own seeds in `look_cuts.py`), `look.py finish`; prompts in `log/prompts/m5_look.md`; `look_edit.py 2999-4002`.
+- **Identity drift:** the lead is another man after every turn (`{face}` A, B, C in the prompts); shirt, build and hands stay.
+- **Three new close-ups:** the thicker note (S6.1a, 3104-3139), the pale band where her ring was (S6.2c, 3140-3171), the hall clock at 1:00 (S6.7a, 3722-3761).
+- **S6.4, the hands:** both pairs sculpted in the render, not merged (`hands_S6.4.json`), nine times brighter than installed, as S5.8a; his skin keeps its own brown (`mood.py --red .85 --light .6`: held to the black render it came out greenish). Then the lost slices: `pdrop.py --bands 17`, 38 frames of 80 with losses, 458 of 3,960 slices, on average 20 % of the picture and at most 40 %, clean again at 3513.
+- **S6.7, the door's corner:** sign, notice and coat are our own render at eight times the size, set in small (`look.py piece`); the sign flickers as installed.
+- **S6.9:** his short coils are real tubes on the scalp in the guide (`look51.py --coils`): without them the generator drew a cap. **S6.9a:** the tube's light cold and even from our render (`patch own`).
+- **S6.6:** the couple on the line of light from our own render in the still (it had come out with short hair and a T-shirt).
+- **S6.5:** the people kit's shoe textures carry real makers' marks; `scripts/m5/shoes.py` paints them out, and every render from here on uses its copies.
+- **S6.2c:** floor of the guide darkened (`look_floor.py`; it glowed round her hand), her sleeve's colour from our render.
+
+**Checked** (finished frames at full size, hands close up in every shot; the recorded movement kept / off):
+S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69/.49 with the lost data (.84/.24 in the first take, without), S6.5 .91/.19, S6.6 .93/.18, S6.7 .74/.27, S6.8 .91/.14, S6.8a .88/.15, S6.9 .83/.26; S6.2c has no value (the measure found nothing to follow). The brief's motifs for this section are all there: the note, the pale band, the signet, the clock, the tapes.
+
+**Slips**
+- The agent deleted its own first try of S6.7's corner (`rm -r renders/m5/look/final/S6.7`) instead of moving it. It can be made again (`look.py piece S6.7` from `old/s67_sign`). No other file was deleted; the other replaced tries are in `renders/m5/look/old/`.
+- `m5_look61_skin_b` to `m5_look61_sculptb` ran partly at the same time (tests beside the sculpting run) and were logged one by one, not as one run: their UPS figures count the machine more than once and must not be added up.
+
+**Faults left:** background dancers change clothes between shots; the blue strip in S5.2; the old shoes, with small marks, in the feet shots before chorus 2 (S4.1 among them).
+
+**Power**
+- `m5_look61_render`: "Power, whole run: 3287 s; GPU 201.996 Wh, mean 221.1 W, peak 413.12 W, peak 13386.0 MiB; UPS 383.673 Wh, mean 400.4 W, peak 684.0 W, 27 failed"
+- `m5_look_stills_S6-1_S6-2_S6-2a_S6-2b_S6-3_S6-4_S6-5_S6-6_S6-7_S6-7a_S6-8_S6-8a_S6-9_S6-9a_c2a`: "Power, whole run: 2573 s; GPU 312.867 Wh, mean 437.6 W, peak 581.27 W, peak 32057.0 MiB; UPS 440.263 Wh, mean 704.0 W, peak 756.0 W, 140 failed"
+- `m5_look_stills_S6-1a_S6-2c_c2b`: "Power, whole run: 497 s; GPU 61.503 Wh, mean 444.5 W, peak 581.53 W, peak 31107.0 MiB; UPS 84.242 Wh, mean 722.1 W, peak 747.0 W, 25 failed"
+- `m5_look_stills_S6-8a_c2c`: "Power, whole run: 121 s; GPU 13.11 Wh, mean 387.0 W, peak 576.89 W, peak 30609.0 MiB; UPS 18.43 Wh, mean 612.7 W, peak 774.0 W, 1 failed"
+- `m5_look_stills_S6-3_S6-6_S6-7_c2d`: "Power, whole run: 437 s; GPU 52.919 Wh, mean 434.9 W, peak 582.19 W, peak 31299.0 MiB; UPS 72.353 Wh, mean 689.4 W, peak 765.0 W, 5 failed"
+- `m5_look_stills_S6-9_c2e`: "Power, whole run: 121 s; GPU 13.227 Wh, mean 390.5 W, peak 576.32 W, peak 30993.0 MiB; UPS 18.263 Wh, mean 640.2 W, peak 747.0 W, 1 failed"
+- `m5_look_stills_S6-3_c2f`: "Power, whole run: 256 s; GPU 30.137 Wh, mean 422.2 W, peak 578.35 W, peak 30691.0 MiB; UPS 41.082 Wh, mean 663.9 W, peak 792.0 W, 1 failed"
+- `m5_look_stills_S6-9_c2k`: "Power, whole run: 121 s; GPU 13.212 Wh, mean 390.0 W, peak 578.01 W, peak 30705.0 MiB; UPS 18.415 Wh, mean 639.0 W, peak 747.0 W, 1 failed"
+- `m5_look_stills_S6-2c_c2l`: "Power, whole run: 226 s; GPU 27.028 Wh, mean 428.6 W, peak 578.96 W, peak 29489.0 MiB; UPS 36.406 Wh, mean 688.0 W, peak 756.0 W, 1 failed"
+- `m5_look61_skin`: "Power, whole run: 141 s; GPU 4.052 Wh, mean 102.9 W, peak 212.94 W, peak 6091.0 MiB; UPS 10.591 Wh, mean 280.2 W, peak 441.0 W, 0 failed"
+- `m5_look_take_S6-1_S6-1a_S6-2_S6-2c_S6-2a_S6-2b_S6-3_S6-4_S6-5_S6-6_S6-7_S6-7a_S6-8_S6-8a_S6-9_S6-9a_c2a`: "Power, whole run: 1783 s; GPU 141.14 Wh, mean 285.0 W, peak 582.04 W, peak 32035.0 MiB; UPS 258.405 Wh, mean 515.1 W, peak 900.0 W, 7 failed"
+- `m5_look61_skin_b`: "Power, whole run: 156 s; GPU 4.368 Wh, mean 100.4 W, peak 363.77 W, peak 6632.0 MiB; UPS 12.053 Wh, mean 274.4 W, peak 522.0 W, 2 failed"
+- `m5_look61_coils_ta`: "Power, whole run: 141 s; GPU 3.792 Wh, mean 96.7 W, peak 368.13 W, peak 6632.0 MiB; UPS 10.971 Wh, mean 306.1 W, peak 504.0 W, 7 failed"
+- `m5_look61_feet`: "Power, whole run: 261 s; GPU 13.601 Wh, mean 187.1 W, peak 397.07 W, peak 13270.0 MiB; UPS 25.647 Wh, mean 403.3 W, peak 684.0 W, 11 failed"
+- `m5_look61_hands_t`: "Power, whole run: 216 s; GPU 13.397 Wh, mean 222.3 W, peak 397.07 W, peak 13262.0 MiB; UPS 24.608 Wh, mean 420.4 W, peak 684.0 W, 3 failed"
+- `m5_look61_door`: "Power, whole run: 81 s; GPU 1.114 Wh, mean 49.3 W, peak 371.53 W, peak 6630.0 MiB; UPS 3.016 Wh, mean 171.5 W, peak 279.0 W, 3 failed"
+- `m5_look61_coils_tb`: "Power, whole run: 126 s; GPU 1.414 Wh, mean 40.3 W, peak 359.54 W, peak 6630.0 MiB; UPS 5.832 Wh, mean 170.1 W, peak 279.0 W, 4 failed"
+- `m5_look61_sculpt`: "Power, whole run: 2023 s; GPU 53.366 Wh, mean 94.9 W, peak 391.82 W, peak 13690.0 MiB; UPS 144.217 Wh, mean 330.1 W, peak 630.0 W, 8 failed"
+- `m5_look61_coils_tc`: "Power, whole run: 157 s; GPU 4.033 Wh, mean 92.7 W, peak 373.55 W, peak 13640.0 MiB; UPS 11.191 Wh, mean 254.5 W, peak 540.0 W, 0 failed"
+- `m5_look61_coils_td`: "Power, whole run: 156 s; GPU 3.787 Wh, mean 87.1 W, peak 377.39 W, peak 13638.0 MiB; UPS 11.17 Wh, mean 268.7 W, peak 558.0 W, 1 failed"
+- `m5_look61_curls`: "Power, whole run: 322 s; GPU 17.856 Wh, mean 199.2 W, peak 391.82 W, peak 13690.0 MiB; UPS 34.91 Wh, mean 458.2 W, peak 639.0 W, 0 failed"
+- `m5_look61_sculptb`: "Power, whole run: 21 s; GPU 0.504 Wh, mean 85.9 W, peak 334.5 W, peak 6800.0 MiB; UPS 1.545 Wh, mean 299.6 W, peak 342.0 W, 0 failed"
+- `m5_look_stills_S6-2c_S6-4_S6-5_S6-9_c3a`: "Power, whole run: 859 s; GPU 105.975 Wh, mean 443.5 W, peak 580.27 W, peak 32035.0 MiB; UPS 144.582 Wh, mean 683.0 W, peak 774.0 W, 9 failed"
+- `m5_look_take_S6-2c_S6-4_S6-5_S6-6_S6-9_c3b`: "Power, whole run: 422 s; GPU 38.105 Wh, mean 324.2 W, peak 580.2 W, peak 32035.0 MiB; UPS 57.222 Wh, mean 480.6 W, peak 783.0 W, 4 failed"
+- The probes, `finish`, `pdrop.py`, `piece` and the edits weren't power-logged.

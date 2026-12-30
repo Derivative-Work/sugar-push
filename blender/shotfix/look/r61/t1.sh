@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/antiai-aiclub/Projects/sugar-push; export O=renders/m5/look61/t; t() { set -- $1; blender -b --factory-startup -t 11 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 scratch/m5_review/r56/look56_clear.json $([ $3 = - ] || echo --wear codex:scratch/codex/look55/$3/couple_codex.blend) --traced 32 --what shot --shot $1 --frames $2-$2 --out $O/$1_$2 > $O/$1_$2.log 2>&1 && echo "T OK $1" || { echo "T FAIL $1"; grep Error $O/$1_$2.log | tail -2; }; }; export -f t
+printf '%s\n' "S6.3 3420 k2" "S6.8 3820 k2" "S6.2 3190 r2" "S6.8a 3870 k2" "S6.4 3470 k2" "S6.9 3985 k2" | xargs -P 2 -I{} bash -c 't "{}"'

@@ -1,0 +1,22 @@
+{
+ "hers": {
+  "stranger": "skin:follow3",
+  "nohaze": true,
+  "groups": {
+   "*": 0
+  },
+  "emit": {
+   "*": 0
+  }
+ },
+ "his": {
+  "stranger": "skin:lead1",
+  "nohaze": true,
+  "groups": {
+   "*": 0
+  },
+  "emit": {
+   "*": 0
+  }
+ }
+}
