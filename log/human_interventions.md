@@ -1867,3 +1867,9 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "It's reading too intentional rather than an effect of an old model - keep trying but I know the line I'm going for is razor thin"
 - **Done by the agent:** the composite dropped; the generator made to lose him by itself; two versions sent; production log 254, decisions 269.
 - **Still open:** A or B or neither; and the word on chorus 2, verse 3, the rest of the melt and the breakdown.
+
+## 153. 2026-12-30 — "Partner 5" accepted
+
+- **Shown:** `melt_d.mp4` (A), `melt_d_alt.mp4` (B), `partner5_phone_A_B.mp4` (production log 254); asked whether A lands on the right side of the line, or B, or neither.
+- **What** (verbatim): "That's it, keep going"
+- **Taken as:** A stays in the cut; go on with the bridge (S10). Chorus 2, verse 3, the rest of the melt and the breakdown weren't named, so they stay open.

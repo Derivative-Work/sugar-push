@@ -1,0 +1,56 @@
+{
+  "name": "m5_look67_bare",
+  "run": {
+    "window": [
+      "2026-12-30T10:26:29-05:00",
+      "2026-12-30T10:27:54-05:00"
+    ],
+    "seconds": 85.0,
+    "gpu": {
+      "energy_wh": 2.226,
+      "samples": 86,
+      "peak_power_w": 115.46,
+      "mean_power_w": 93.5,
+      "peak_mem_mib": 4421.0,
+      "peak_util_pct": 83.0
+    },
+    "ups": {
+      "energy_wh": 6.643,
+      "samples": 83,
+      "failed_samples": 0,
+      "peak_power_w": 351.0,
+      "mean_power_w": 289.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T10:26:32-05:00",
+        "2026-12-30T10:27:51-05:00"
+      ],
+      "seconds": 79.0,
+      "gpu": {
+        "energy_wh": 2.118,
+        "samples": 79,
+        "peak_power_w": 115.46,
+        "mean_power_w": 97.1,
+        "peak_mem_mib": 4421.0,
+        "peak_util_pct": 83.0
+      },
+      "ups": {
+        "energy_wh": 6.436,
+        "samples": 79,
+        "failed_samples": 0,
+        "peak_power_w": 351.0,
+        "mean_power_w": 295.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=1 CAGE_LOG=renders/m5/look67/cage.log scripts/m5/capped.sh 14 blender -b --factory-startup -t 11 --python-exit-code 1 --python scratch/m5_review/r67/hand.py -- renders/m5/look67/hand_bare 0-60 --w 1280 --samples 96 --noring"
+    }
+  ]
+}

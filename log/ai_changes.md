@@ -469,3 +469,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **LTX-2.5, kept:** the beard and hair coming and going, the wisp on his lip, his collar and lapel changing, a wire edge on his jacket, the exit sign without letters, the poster's picture changing.
 - **Not used:** a grey take (the guide at .55), a green and a pink exit sign, a stranger by the coats (B only).
+
+## 35. 2026-12-30 — M5: the bridge's hand, S10.6 (production log 255)
+
+- **Wan 2.2:** the signet drawn as a black stone at 6225 and as a plain band at 6253 (first round; not used); wool, sleeve buttons, a cuff and arm hair of its own, kept.
+- **LTX-2.5:** the ring changing from one into the other on the way (first take; not used).

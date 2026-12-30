@@ -13,6 +13,7 @@ import {DoorSignOverlay, DoorSignTexture, SIGN_H, SIGN_W} from './components/Doo
 import {EndCard, endCardFrames, EndCardProps, OpeningCard} from './components/Cards';
 import {SlotLine} from './components/SlotLine';
 import {Bridge} from './components/Bridge';
+import {BridgeLook} from './components/BridgeLook';
 
 const full = {fps: FPS, width: W, height: H};
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -138,6 +139,14 @@ export const Root: React.FC = () => (
     {shot('Bridge', 'S10.3', BridgeShot, {answerAt: CUES.bridge.answer.at, caption: 'Sitting out: France’s civil service, off US meeting apps by 2027', captionAt: mark('S10.3')})}
     {shot('Bridge', 'S10.4', BridgeShot, {view: 'shoes'})}
     {shot('Bridge', 'S10.5', BridgeShot, {view: 'shoes', taps: true})}
+
+    {/* the bridge as it goes into the video, with its own caption and counts (the slices' overlays are empty here) */}
+    {shot('BridgeLook', 'S10.1', BridgeLook, {shot: 'S10.1', sitAt: CUES.bridge.sit.at})}
+    {shot('BridgeLook', 'S10.2', BridgeLook, {shot: 'S10.2'})}
+    {shot('BridgeLook', 'S10.3', BridgeLook, {shot: 'S10.3', answerAt: CUES.bridge.answer.at, caption: 'Sitting out: France’s civil service, off US meeting apps by 2027', captionAt: mark('S10.3')})}
+    {shot('BridgeLook', 'S10.4', BridgeLook, {shot: 'S10.4'})}
+    {shot('BridgeLook', 'S10.5', BridgeLook, {shot: 'S10.5', taps: CUES.counts['S10.5'].tokens.map((t) => t.at), tokens: CUES.counts['S10.5'].tokens})}
+    {shot('BridgeLook', 'S10.6', BridgeLook, {shot: 'S10.6'})}
 
     {/* previews */}
     <Composition id="Preview-YearRoll" component={YearRollPreview as Any} durationInFrames={spanFrames('S5.1', 'S5.2')} {...full} defaultProps={{bg: 'busy'}} />

@@ -9101,3 +9101,257 @@ A steady mid-shot from the waist up, long lens, shallow focus, the camera tracki
 ```
 A steady mid-shot from the waist up, long lens, shallow focus, the camera tracking slowly sideways, of a West Coast Swing couple in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. On the left, in profile, a slim man of middle height, bare-headed, a white man with an ordinary face, in a plain black suit jacket of dull wool with lapels, a white shirt and a dark grey tie, a plain gold signet ring on his right forefinger; on the right a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, with fair, faintly freckled skin, deep-set light blue eyes, a long straight nose, facing him, her very long dark-brown hair loose down her back to her waist. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands low between them, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping. Out of focus behind them the same man in the same black suit again and again, each with the same woman in a dark rust-red T-shirt with fair skin and short wavy dark-brown hair, all in the same step. At the back a dark plum wall with a wall lamp, a brown exit door with a dead, unlit sign over it, a grey-green coat on a coat stand, red chairs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+## assets/gen/m5/look/S10.6_6209-6225_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:01:43
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6209, 6225]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6225-6241_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:03:44
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6225, 6241]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6253-6269_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:05:30
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6253, 6269]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6253-6269_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:07:55
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6253, 6269]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6253-6269_s3_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:09:56
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6253, 6269]
+- arm: "s3"
+- model: "vace"
+- control: "gray"
+- strength: 0.32
+- sigma: 0.97
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6209-6225_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:12:23
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6209, 6225]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6225-6241_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:14:24
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6225, 6241]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6_6209-6273_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-30T10:16:51
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6"
+- song_frames: [6209, 6273]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, short plain nails, and a plain gold signet ring on the forefinger. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6b_6209-6225_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:28:20
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, ring, jewellery, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6b"
+- song_frames: [6209, 6225]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, and short plain nails, no ring. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6b_6225-6241_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:30:21
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, ring, jewellery, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6b"
+- song_frames: [6225, 6241]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, and short plain nails, no ring. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6b_6253-6269_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-30T10:32:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, ring, jewellery, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6b"
+- song_frames: [6253, 6269]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, and short plain nails, no ring. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S10.6b_6209-6273_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-30T10:34:50
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, second hand, two hands, extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, ring, jewellery, bracelet, watch, bright background, room, furniture, floor, face, handshake, fist, tattoo, glove, dirt"
+- shot: "S10.6b"
+- song_frames: [6209, 6273]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A close, locked-off shot against a plain, empty, dark plum-grey backdrop, evenly dark, nothing else in the picture. A white man's right arm reaches in from the left edge at waist height: a plain dark black wool suit sleeve with a narrow white shirt cuff, and his bare right hand: ordinary skin with fine lines, knuckles, veins, and short plain nails, no ring. The hand comes in thumb up, slows, and turns palm up, open, held out as an invitation to dance; the fingers once draw in a little, calling, and open again. Warm amber lamp light from above on the skin and the cloth, a thin cold rim from behind. Unhurried, sure of himself. No face, no second person. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

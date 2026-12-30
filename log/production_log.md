@@ -50029,3 +50029,30 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - `m5_look66_t2`: "Power, whole run: 271 s; GPU 18.245 Wh, mean 241.5 W, peak 579.5 W, peak 32035.0 MiB; UPS 30.552 Wh, mean 421.3 W, peak 774.0 W, 1 failed"
 - `m5_look66_t3`: "Power, whole run: 181 s; GPU 18.71 Wh, mean 370.1 W, peak 578.24 W, peak 31843.0 MiB; UPS 26.436 Wh, mean 493.1 W, peak 747.0 W, 5 failed"
 - The finish, the checks and the edits weren't power-logged.
+
+## 255. 2026-12-30 — M5: the bridge, S10.1 to S10.6: the drawn world again with a framing for every shot, and his photographed hand in it (decisions 270; human interventions 153; Remotion, Blender 5.2, Wan 2.2, LTX-2.5)
+
+Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_b.mp4` (5690-6269, from her phone in the dark). `bridge_a.mp4`, not sent, has her hands trembling more than twice as far.
+
+- **S10.1 to S10.5** (`remotion/src/components/BridgeLook.tsx`, rendered at 1920 x 1080 by `remotion/bridge_render.mjs`; the M3 kit's `Bridge.tsx` stays): same colours, chair, bag and slot line; the woman drawn anew with a profile, hands with fingers, laces that cross. She stands and sits down on "sat"; her hands tremble close up; the phone rings on her thigh and she takes it to her ear on "calls"; her laced shoes; the taps with "1" and "2". Caption and counts are in the shots, since the slice's text layer is empty there.
+- **S10.6, his hand** was a placeholder card. The lead's own right arm with his signet (from the couple file of S8.3), posed in `scratch/m5_review/r67/hand.py`: in from the left thumb up, so that the ring faces us, turning palm up, the fingers drawing in once. Guide 61 frames, stills `sf` (seed 139), take (139), finish, as any cut, with a config of its own (`look67.json`), on the bridge's plain wall colour; then laid on the drawing by our render's outline (`comp.py`). Her hands stop trembling as he comes near.
+- **The ring:** with the ring in the guide the generator drew a black stone, then a thin band (first take, `S10.6`); the finger beside it couldn't be mended cleanly. So the hand was made bare (`S10.6b`) and only our own ring is on it, from two passes: the hall's lamps, and a warm room for the gold to mirror.
+- **Arms compared at 6253:** `st` kept a computer-made sleeve and skin; `sf` gave wool, cuff and skin; `s3` (control .32) bent the fingers.
+- All scripts copied to `blender/shotfix/look/r67/`.
+
+**Checked:** at 426 x 240 / 150 kbit/s (looked at): the sitting down, the ringing, the call, the taps, the ring and the caption read. Her hands move over 10 px at 1080p (first version 25). The ring lies within 5.3 px of where the generated hand needs it, seen in 56 of 61 frames (before that the hand is out of the picture). Eight frames of the hand close up: five fingers in the open palm's poses, nothing that reads as a wound. 580 frames, no decoding errors, sound and picture start at 0. Motifs: the ring (S10.6); the phone she picks up and the Follow never does (S10.3).
+
+**Faults left:** his fingertips are a little angular while the hand comes in (6217-6219); the photographed hand is softer than the drawing; the sleeve's buttons shift as the arm turns.
+
+**Power**
+- `m5_look67_hand`: "Power, whole run: 84 s; GPU 2.146 Wh, mean 91.4 W, peak 111.82 W, peak 4421.0 MiB; UPS 6.543 Wh, mean 285.7 W, peak 342.0 W, 0 failed"
+- `m5_look67_stills_g1`: "Power, whole run: 347 s; GPU 40.052 Wh, mean 414.3 W, peak 579.77 W, peak 29489.0 MiB; UPS 54.142 Wh, mean 651.6 W, peak 756.0 W, 4 failed"
+- `m5_look67_stills_g2`: "Power, whole run: 260 s; GPU 31.034 Wh, mean 428.0 W, peak 578.78 W, peak 29489.0 MiB; UPS 43.199 Wh, mean 662.3 W, peak 756.0 W, 2 failed"
+- `m5_look67_stills_g3`: "Power, whole run: 256 s; GPU 31.092 Wh, mean 435.5 W, peak 580.35 W, peak 30257.0 MiB; UPS 42.782 Wh, mean 677.2 W, peak 747.0 W, 5 failed"
+- `m5_look67_take_k1`: "Power, whole run: 106 s; GPU 7.884 Wh, mean 265.5 W, peak 578.34 W, peak 31747.0 MiB; UPS 12.969 Wh, mean 479.0 W, peak 783.0 W, 3 failed"
+- `m5_look67_ring`: "Power, whole run: 152 s; GPU 3.253 Wh, mean 76.8 W, peak 102.71 W, peak 4505.0 MiB; UPS 11.911 Wh, mean 299.6 W, peak 342.0 W, 0 failed"
+- `m5_look67_rinb`: "Power, whole run: 155 s; GPU 2.971 Wh, mean 68.7 W, peak 81.58 W, peak 4571.0 MiB; UPS 11.819 Wh, mean 273.6 W, peak 324.0 W, 0 failed"
+- `m5_look67_bare`: "Power, whole run: 85 s; GPU 2.226 Wh, mean 93.5 W, peak 115.46 W, peak 4421.0 MiB; UPS 6.643 Wh, mean 289.1 W, peak 351.0 W, 0 failed"
+- `m5_look67_stills_g4`: "Power, whole run: 377 s; GPU 46.166 Wh, mean 439.7 W, peak 579.02 W, peak 29777.0 MiB; UPS 61.546 Wh, mean 690.5 W, peak 747.0 W, 7 failed"
+- `m5_look67_take_k2`: "Power, whole run: 91 s; GPU 7.728 Wh, mean 302.6 W, peak 579.07 W, peak 32035.0 MiB; UPS 11.462 Wh, mean 506.4 W, peak 783.0 W, 1 failed"
+- The vector frames, `finish`, the compositing and the edits weren't power-logged.

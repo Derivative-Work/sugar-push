@@ -5409,3 +5409,13 @@ Human interventions 152; production log 254. Replaces 268's way of doing it.
 - **An editor stages a change; a model loses track.** So no layers, no pushed or sagging face, no two faces in one head: contradicting pictures and too small a canvas, and what comes out is used.
 - **A is in the cut:** he slips and comes back nearly right. No row of finished men, no destination; and the next shots have the dark-haired copy again.
 - **The errors aren't only his:** the room's small mistakes stay (coat, poster, sign), as an old model makes them everywhere. The Follow, the hands and the ring stay whole.
+
+## 270. The bridge stays drawn; the only photographed thing in it is his hand (2026-12-30)
+
+Human interventions 153; production log 255.
+- **Not made photoreal:** the brief's "only clean section". No texture, no artifact, no moving camera.
+- **A framing for each shot** instead of one wide view for S10.1 to S10.3: her trembling hands and the call have to read on a phone (human interventions 151).
+- **She has a profile now,** a lowered lid and an ear; the M3 design had a blank head. Still nobody in particular.
+- **She starts standing** at the end of the slot and sits down on "sat", in place of an empty chair that she is suddenly on.
+- **S10.6: the ring first, then the palm.** A signet can't be seen on an open palm, so the hand comes in thumb up and turns. It is bigger than hers and lit by the hall. The fingers call once, on "back"; she doesn't answer, she only stops trembling.
+- **No glitch in the hand:** the cut list asks for none here.
