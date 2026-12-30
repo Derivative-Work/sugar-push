@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_take_S9-1_S9-2_S9-3_S9-4_S9-5_S9-6_S9-7_S9-8_S9-9_a64",
+  "run": {
+    "window": [
+      "2026-12-30T04:25:30-05:00",
+      "2026-12-30T04:41:06-05:00"
+    ],
+    "seconds": 935.6,
+    "gpu": {
+      "energy_wh": 86.468,
+      "samples": 936,
+      "peak_power_w": 581.17,
+      "mean_power_w": 332.4,
+      "peak_mem_mib": 32035.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 143.763,
+      "samples": 698,
+      "failed_samples": 5,
+      "peak_power_w": 900.0,
+      "mean_power_w": 555.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T04:25:33-05:00",
+        "2026-12-30T04:41:03-05:00"
+      ],
+      "seconds": 930.0,
+      "gpu": {
+        "energy_wh": 86.409,
+        "samples": 930,
+        "peak_power_w": 581.17,
+        "mean_power_w": 334.4,
+        "peak_mem_mib": 32035.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 143.268,
+        "samples": 692,
+        "failed_samples": 5,
+        "peak_power_w": 900.0,
+        "mean_power_w": 558.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S9.1 --span 4972-5052 --arms d --seed 139\" \"join S9.1 --span 4972-5052 --arms d --seed 139\" \"run S9.2 --span 5053-5133 --arms d --seed 139\" \"join S9.2 --span 5053-5133 --arms d --seed 139\" \"run S9.3 --span 5133-5213 --arms d --seed 139\" \"join S9.3 --span 5133-5213 --arms d --seed 139\" \"run S9.4 --span 5214-5294 --arms d --seed 139\" \"join S9.4 --span 5214-5294 --arms d --seed 139\" \"run S9.5 --span 5295-5359 --arms d --seed 139\" \"join S9.5 --span 5295-5359 --arms d --seed 139\" \"run S9.6 --span 5356-5420 --arms d --seed 139\" \"join S9.6 --span 5356-5420 --arms d --seed 139\" \"run S9.7 --span 5416-5544 --arms d --seed 139\" \"join S9.7 --span 5416-5544 --arms d --seed 139\" \"run S9.8 --span 5538-5618 --arms d --seed 139\" \"join S9.8 --span 5538-5618 --arms d --seed 139\" \"run S9.9 --span 5700-5788 --arms d --seed 139\" \"join S9.9 --span 5700-5788 --arms d --seed 139\""
+    }
+  ]
+}

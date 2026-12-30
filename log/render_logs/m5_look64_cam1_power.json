@@ -1,0 +1,56 @@
+{
+  "name": "m5_look64_cam1",
+  "run": {
+    "window": [
+      "2026-12-30T03:00:12-05:00",
+      "2026-12-30T03:02:53-05:00"
+    ],
+    "seconds": 161.1,
+    "gpu": {
+      "energy_wh": 1.956,
+      "samples": 162,
+      "peak_power_w": 312.23,
+      "mean_power_w": 43.6,
+      "peak_mem_mib": 6732.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 8.152,
+      "samples": 160,
+      "failed_samples": 1,
+      "peak_power_w": 450.0,
+      "mean_power_w": 175.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T03:00:15-05:00",
+        "2026-12-30T03:02:50-05:00"
+      ],
+      "seconds": 155.0,
+      "gpu": {
+        "energy_wh": 1.815,
+        "samples": 155,
+        "peak_power_w": 312.23,
+        "mean_power_w": 42.8,
+        "peak_mem_mib": 6732.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 7.803,
+        "samples": 154,
+        "failed_samples": 1,
+        "peak_power_w": 450.0,
+        "mean_power_w": 175.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=1 CAGE_LOG=renders/m5/look64/cage.log scripts/m5/capped.sh 22 bash scratch/m5_review/r64/ct.sh"
+    }
+  ]
+}

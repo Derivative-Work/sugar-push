@@ -1,0 +1,99 @@
+{
+ "shots": {
+  "S9.8": {
+   "pairs": [
+    [
+     "lead1",
+     "Left",
+     "follow3",
+     "Right"
+    ],
+    [
+     "lead1",
+     "Right",
+     "follow3",
+     "Left"
+    ]
+   ],
+   "floor": "main",
+   "levels": 2,
+   "voxel_mm": 0.8,
+   "cloth": 2,
+   "fill": 0.0,
+   "blur_px": 2.5,
+   "rough": 0.55,
+   "mottle": 0.0,
+   "keyed": {
+    "k_mm": [
+     [
+      5538,
+      0.8
+     ],
+     [
+      5622,
+      0.8
+     ]
+    ],
+    "close_mm": [
+     [
+      5538,
+      0.4
+     ],
+     [
+      5622,
+      0.4
+     ]
+    ]
+   },
+   "who": {
+    "lead1": {
+     "tint": [
+      1.05,
+      1.0,
+      0.95
+     ],
+     "palm_lift": 1.0
+    },
+    "follow3": {
+     "tint": [
+      1.12,
+      1.05,
+      1.0
+     ],
+     "palm_lift": 1.05
+    }
+   },
+   "fine": 1.0,
+   "crease_dark": 0.5,
+   "crease": 1.4,
+   "spec": 0.35,
+   "close_near_mm": [
+    26.0,
+    38.0
+   ],
+   "thumb_free": "B",
+   "nail_rough": 0.62,
+   "sliver18": {
+    "from_camera": [
+     1.2,
+     0.35,
+     0.15
+    ],
+    "radius_m": 0.08,
+    "energy": 9.4
+   },
+   "phong": 1.0,
+   "eevee": {
+    "shadow_ray_count": 4,
+    "shadow_step_count": 16
+   },
+   "patch_shadow": false
+  }
+ },
+ "end_look": {
+  "S9.8": {
+   "camera_sha256": "dcb22d6107ba8af1a758a1858d1a4e167fd4269f9f7ac1022ddb754b9be4894a",
+   "_from": "scratch/m5_candidate/end18/cam18/cam18_S9.8_aim2.json (kepler)"
+  }
+ }
+}

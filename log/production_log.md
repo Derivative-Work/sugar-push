@@ -49926,3 +49926,46 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - `m5_look_take_S8-1_S8-2_S8-3_S8-3a_S8-4_m4t1`: "Power, whole run: 589 s; GPU 64.482 Wh, mean 393.4 W, peak 582.37 W, peak 31907.0 MiB; UPS 92.066 Wh, mean 650.8 W, peak 792.0 W, 11 failed"
 - `m5_look_take_S8-4_m4t2`: "Power, whole run: 46 s; GPU 0.561 Wh, mean 43.5 W, peak 77.9 W, peak 729.0 MiB; UPS 2.053 Wh, mean 145.1 W, peak 207.0 W, 0 failed"
 - `m5_look63_kit` and `m5_look63_cam1` failed and gave no picture. `m5_look_take_S8-1_S8-2_S8-3_S8-3a_S8-4_m4t1` was cut off by a time limit after its last video was saved; its summary was made afterwards from the logs. The probes, `finish` and the edits weren't power-logged.
+
+## 251. 2026-12-30 — M5: the photoreal look on the breakdown, nine cuts (decisions 267; human interventions 148; Blender 5.2, Wan 2.2, LTX-2.5)
+
+02:58 to 05:23. Frames 4972-5781, 2:46 to 3:13, year 2026. Sent: `renders/m5/look/reel/breakdown_c.mp4`, in place of `breakdown_b.mp4`, sent at 05:14 (its hands break up less). `breakdown_a.mp4` has a stray light in S9.9.
+
+- **Steps:** clothes (`kits64.sh`, `kits64b.sh`), test cameras (`t1.sh` to `t6.sh`), guides and plain renders (`q1.sh`), light (`light2.py`), stills (`q2.sh`, `q3.sh`), all in `scratch/m5_review/r64/` and copied to `blender/shotfix/look/r64/`; then `look.py set`, `look.sh take`, `look.py finish`, `look.py screen` (S9.6), `look.py mosh` (S9.8), `look_edit.py 4972-5781`. Prompts in `log/prompts/m5_look.md`; seed 139, S9.3's still 140.
+- **New sets** for the shots the animatic only had as labelled placeholders (`ins64.py`, `ins64.json`): the hall's window from the street (S9.1), the horizon through a balcony window (S9.3), the building across a wet field (S9.4), the DJ's booth in the dark (S9.6). In S9.2 only a pile of chairs in front of the installed camera is hidden.
+- **Rain** (S9.1, S9.3; `look.py rain`): the generator drew none, or snow. Drops and streams are computed on the pane (its corners from the shot's camera, `panes.py`): each bends what is behind it and catches a glint. S9.1 also has streaks falling in front.
+- **The building's lamps follow the bass** (S9.4; `look.py pulse`, from the bass stem).
+- **The blackout** (S9.5): the take left the lamps on after frame 5346. Everybody stands still from there, so the ten dark frames are the dark start picture itself.
+- **The status page** (S9.6) is ours, laid on the laptop's glass (`page.py`): "All Systems Operational", with Lights, Music, Floor and Doors each "Operational".
+- **The hands** (S9.8): two ordinary hands, open; the damage is real lost H.264 slices. In a still shot a lost slice shows nothing, so the codec is given eleven hidden pictures of the hands moved aside, and the slices that would put them back are lost (`pdrop_still.py`). Full pictures at 5577 and 5611. Moves in whole codec pixels, because others left crumbs; the green that lost colour data still left on the fingers, which could read as sick skin, is held to the skin's colour, in the damaged blocks only. The ring is on his finger whenever the picture is whole.
+- **Measured on the hands alone:** broken in 86 % of S9.8's frames (S6.4, 2025: 76 %), 37 % of the hands off at a time (S6.4: 39 %). The first version sent had 73 % and 34 %, less than in 2025.
+- **Painted out:** the lit edge of his other thumb in S9.8 (read as a claw); in S9.9 a stray blurred light at the left edge, which nothing in the hall's plan explains, and a blown-out blur beside it. Frames 5615-5699 are now black: the installed ones held that light and nothing else.
+- **Her phone** (S9.9) comes on over four frames, from 5700.
+- **From our own render:** the small faces in S9.5's two lit stills; in S9.2's second still the far rows, four faces and the colour of a pair of trousers. The camcorder's lamp tinted red.
+
+**Checked** (finished frames, crowd faces and hands close up): movement kept / off S9.2 .87/.27, S9.5 .86/.25; the others not measured (S9.1's animatic was a placeholder, the rest have no dancing). Floor brightness from frame to frame: S9.2 0.34 % (most 1.95), S9.5 0.21 % (most 0.53). No placeholder label shows. Memory: two Blenders at most, in the cage; lowest available in the guide run 9.1 GB. Motifs: the camera still recording (S9.2), the DJ in the green light (S9.6), her phone's glow and her not moving (S9.9).
+
+**Faults left:** S9.1's bricks are even and new-looking for an old hall. The DJ looks about sixty-five, his hand in S2.5a and S5.6a older; he looks at his laptop, and that he is "still watching her" can't be told from this shot. S9.7 is one still picture for four seconds, as in the animatic. In S9.2 the camcorder is dark and out of focus: its red lamp says what it is. The phone's buzz itself is a matter for the sound.
+
+**Power**
+- `m5_look64_kit`: "Power, whole run: 71 s; GPU 0.261 Wh, mean 13.3 W, peak 19.22 W, peak 223.0 MiB; UPS 3.272 Wh, mean 170.9 W, peak 279.0 W, 1 failed"
+- `m5_look64_cam1`: "Power, whole run: 161 s; GPU 1.956 Wh, mean 43.6 W, peak 312.23 W, peak 6732.0 MiB; UPS 8.152 Wh, mean 175.2 W, peak 450.0 W, 1 failed"
+- `m5_look64_clothes_b`: "Power, whole run: 89 s; GPU 0.494 Wh, mean 20.0 W, peak 24.09 W, peak 223.0 MiB; UPS 4.191 Wh, mean 167.6 W, peak 315.0 W, 0 failed"
+- `m5_look64_try1`: "Power, whole run: 85 s; GPU 0.655 Wh, mean 27.9 W, peak 259.78 W, peak 6430.0 MiB; UPS 3.497 Wh, mean 155.0 W, peak 387.0 W, 0 failed"
+- `m5_look64_try2`: "Power, whole run: 79 s; GPU 1.161 Wh, mean 52.6 W, peak 326.16 W, peak 6734.0 MiB; UPS 4.314 Wh, mean 191.1 W, peak 522.0 W, 0 failed"
+- `m5_look64_try3`: "Power, whole run: 164 s; GPU 2.13 Wh, mean 46.7 W, peak 315.96 W, peak 6632.0 MiB; UPS 8.398 Wh, mean 175.3 W, peak 504.0 W, 0 failed"
+- `m5_look64_try4`: "Power, whole run: 75 s; GPU 1.078 Wh, mean 51.4 W, peak 341.96 W, peak 6614.0 MiB; UPS 3.804 Wh, mean 179.8 W, peak 369.0 W, 0 failed"
+- `m5_look64_try5`: "Power, whole run: 70 s; GPU 0.978 Wh, mean 50.0 W, peak 246.43 W, peak 6524.0 MiB; UPS 3.54 Wh, mean 178.3 W, peak 279.0 W, 0 failed"
+- `m5_look64_try6`: "Power, whole run: 46 s; GPU 0.61 Wh, mean 47.4 W, peak 296.47 W, peak 6614.0 MiB; UPS 2.243 Wh, mean 176.9 W, peak 522.0 W, 0 failed"
+- `m5_look64_guides`: "Power, whole run: 1130 s; GPU 51.346 Wh, mean 163.4 W, peak 403.29 W, peak 13860.0 MiB; UPS 119.952 Wh, mean 379.4 W, peak 639.0 W, 1 failed"
+- `m5_look_stills_S9-1_S9-6_S9-8_S9-9_b5a`: "Power, whole run: 543 s; GPU 66.579 Wh, mean 440.5 W, peak 578.91 W, peak 32035.0 MiB; UPS 85.383 Wh, mean 699.8 W, peak 774.0 W, 54 failed"
+- `m5_look_stills_S9-3_S9-4_b5b`: "Power, whole run: 256 s; GPU 30.933 Wh, mean 433.3 W, peak 578.02 W, peak 32035.0 MiB; UPS 42.386 Wh, mean 717.7 W, peak 765.0 W, 13 failed"
+- `m5_look_stills_S9-2_S9-5_S9-7_b5c`: "Power, whole run: 572 s; GPU 64.771 Wh, mean 406.8 W, peak 580.77 W, peak 32035.0 MiB; UPS 88.807 Wh, mean 661.6 W, peak 747.0 W, 33 failed"
+- `m5_look64_ring98`: "Power, whole run: 58 s; GPU 0.451 Wh, mean 28.1 W, peak 89.51 W, peak 6575.0 MiB; UPS 2.699 Wh, mean 167.0 W, peak 297.0 W, 0 failed"
+- `m5_look_stills_S9-1_S9-6_b6a`: "Power, whole run: 377 s; GPU 46.415 Wh, mean 442.0 W, peak 577.01 W, peak 31651.0 MiB; UPS 63.394 Wh, mean 677.8 W, peak 765.0 W, 3 failed"
+- `m5_look_stills_S9-3_b6b`: "Power, whole run: 136 s; GPU 15.744 Wh, mean 413.9 W, peak 579.97 W, peak 30193.0 MiB; UPS 21.534 Wh, mean 662.0 W, peak 774.0 W, 2 failed"
+- `m5_look_stills_S9-2_b6c`: "Power, whole run: 225 s; GPU 26.062 Wh, mean 415.2 W, peak 583.44 W, peak 30787.0 MiB; UPS 35.69 Wh, mean 676.5 W, peak 774.0 W, 2 failed"
+- `m5_look_stills_S9-5_b6d`: "Power, whole run: 226 s; GPU 26.061 Wh, mean 413.3 W, peak 576.88 W, peak 30787.0 MiB; UPS 35.453 Wh, mean 670.3 W, peak 765.0 W, 5 failed"
+- `m5_look_stills_S9-5_b6e`: "Power, whole run: 120 s; GPU 13.204 Wh, mean 393.1 W, peak 580.22 W, peak 30545.0 MiB; UPS 18.185 Wh, mean 656.1 W, peak 756.0 W, 2 failed"
+- `m5_look_take_S9-1_S9-2_S9-3_S9-4_S9-5_S9-6_S9-7_S9-8_S9-9_a64`: "Power, whole run: 936 s; GPU 86.468 Wh, mean 332.4 W, peak 581.17 W, peak 32035.0 MiB; UPS 143.763 Wh, mean 555.6 W, peak 900.0 W, 5 failed"
+- `m5_look64_try1` gave a picture for one of its five staged shots (frames outside the host shot). `light2.py`, `finish`, `mosh`, the probes and the edits weren't power-logged.

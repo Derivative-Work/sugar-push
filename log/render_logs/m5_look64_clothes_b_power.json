@@ -1,0 +1,56 @@
+{
+  "name": "m5_look64_clothes_b",
+  "run": {
+    "window": [
+      "2026-12-30T03:04:52-05:00",
+      "2026-12-30T03:06:21-05:00"
+    ],
+    "seconds": 89.3,
+    "gpu": {
+      "energy_wh": 0.494,
+      "samples": 90,
+      "peak_power_w": 24.09,
+      "mean_power_w": 20.0,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 4.191,
+      "samples": 90,
+      "failed_samples": 0,
+      "peak_power_w": 315.0,
+      "mean_power_w": 167.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T03:04:55-05:00",
+        "2026-12-30T03:06:18-05:00"
+      ],
+      "seconds": 83.0,
+      "gpu": {
+        "energy_wh": 0.453,
+        "samples": 83,
+        "peak_power_w": 24.09,
+        "mean_power_w": 19.9,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 3.895,
+        "samples": 83,
+        "failed_samples": 0,
+        "peak_power_w": 315.0,
+        "mean_power_w": 169.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=1 CAGE_LOG=renders/m5/look64/cage.log scripts/m5/capped.sh 20 bash scratch/m5_review/r64/kits64b.sh"
+    }
+  ]
+}

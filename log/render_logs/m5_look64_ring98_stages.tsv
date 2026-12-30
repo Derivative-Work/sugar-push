@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-30T04:04:16-05:00	2026-12-30T04:05:09-05:00	LANES=1 CAGE_LOG=renders/m5/look64/cage.log scripts/m5/capped.sh 22 blender -b --factory-startup -t 11 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 scratch/m5_review/r58/look58_ring.json --waves clone_ --wear codex:scratch/codex/look55/s9b/couple_codex.blend --hands scratch/m5_review/r64/hands_S9.8.json --rings config/m5_rings.json --ringpass 1 --traced 64 --what shot --shot S9.8 --frames 5538-5538 --out renders/m5/look64/rings/S9.8_1

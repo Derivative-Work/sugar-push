@@ -454,3 +454,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **Wan 2.2, the stills:** nearly everybody as East Asian, the white copies and the Follow alike (first round, not used); the crowd in several colours instead of one couple's clothes (S8.1, first round); the Follow in the copy's red T-shirt (S8.2, 4568, both rounds; mended); clocks at other hours; the exit sign green; suits as cardigans; "Sponsored" as "Sponsered" and as garble.
 - **LTX-2.5, S8.4:** her face as a blotched mask while she comes round (4913-4917; mended).
+
+## 32. 2026-12-30 — M5: the breakdown in the look, S9.1 to S9.9 (production log 251)
+
+- **Wan 2.2, the stills:** no rain (S9.1) and raindrops like snow, also on the drapes (S9.3, first round); the DJ about 45 (S9.6, first round) and about 65 (second); strangers in the far rows of the copies, a red-haired woman, blue jeans, and the man in front some fifteen years older than in the still before (S9.2, 5108; mended); small faces smeared as if with glasses (S9.5; mended); the camcorder's red lamp white (mended); "Sponsored" as "Sponsoned"; the status page as garble (replaced).
+- **LTX-2.5, S9.5:** the lamps still on after the blackout (replaced from 5346).

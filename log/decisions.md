@@ -5383,3 +5383,13 @@ Human interventions 148; production log 250.
 - **The slot line is ours**, crisp and straight, while the boards and the dancers on them bend.
 - **S8.3 is not lit further:** the three faces read at the render's own brightness (human interventions 137).
 - **Open, asked of the human:** whether the faces in S8.3 should melt more plainly.
+
+## 267. The breakdown in the look: four new sets, rain by optics, and hands that only merge in lost data (2026-12-30)
+
+Human interventions 148; production log 251.
+- **The placeholders are real shots now** (S9.1, S9.3, S9.4, S9.6), each built and filmed in our own scene first, so that the look has a guide.
+- **The same building** stands on the horizon in S9.3 and fills S9.4: windowless, no sign, no logo.
+- **S9.8 follows human interventions 146:** the cut list's "fused hands" merge only inside the lost bands, for longer than in S6.4 (2025), and twice they turn out to be two ordinary hands. The clean merge stays with S12.
+- **S9.8 shows the ring,** also where the cut list doesn't ask for it.
+- **S9.9's darkness is complete** until the phone wakes. The lit window across the street isn't in that camera's view; it is lit in S9.5 and S9.7.
+- **The status page** names our hall's own things (Lights, Music, Floor, Doors), not a company's service.

@@ -420,6 +420,71 @@ for s_ in ("S8.3", "S8.4"):
 for s_ in [k for k in SHIFT if k in CUTS and k.startswith("S6")]:                                                              # (the frame moved up so that his face is in it: their light from the plain render made again)
     CUTS[s_]["installed_from"] = f"renders/m5/look61/anim/{s_}/frames"
 
+# the breakdown (2026): the news from outside, then the lights go and the floor stands still, hands joined. S9.1, S9.3, S9.4 and S9.6 are staged by scratch/m5_review/r64/ins64.py (blender/shotfix/look/r64)
+for s_, a_, b_ in (("S9.1", 4972, 5052), ("S9.3", 5133, 5213), ("S9.4", 5214, 5294), ("S9.6", 5356, 5415)):
+    CAM[s_] = {**CAM[s_], "status": "staged", "frames": [a_, b_], "ltx_window": [a_, a_ + -(-(b_ - a_) // 8) * 8], "main_couple": []}
+NIGHT = "Night, dark, shot on fast film at the light that is there, nothing added; black stays black."
+CUT_ = ("The power has failed: every lamp and bulb in the hall is dead. The only light is the cold white light of the street lamps outside, falling in through the tall windows along the far wall and lying on the boards; everything else sinks into black. "
+        "Shot on fast film, grainy, nothing added.")
+STAND = "Everybody has stopped in the middle of a step and stands quite still, joined hands held between them, like a stopped film; they only breathe"
+CUTS.update({
+    "S9.1": {"wear": "none", "arms": {"4972": "sf", "5036": "sf"}, "stills": [4972, 5036], "windows": [4972, 5036], "prompt": f"A shot from outside, in heavy rain, of one tall old sash window upstairs in a wet dark red brick wall, the camera drifting very slowly closer. {NIGHT} The panes are covered with rain: hundreds of drops that catch the light and crooked running streams that bend and blur what is behind them. Rain falls in fine "
+             f"bright streaks through the cold white street light that grazes the wall; the old bricks are uneven, weathered and sooty, shining wet, with crumbling mortar; water drips from the stone sill. Behind the wet glass, in dim amber light, an old ballroom crowded with couples dancing: the same slim man in a plain black suit and the same woman in a dark rust-red T-shirt, both white, with short wavy dark-brown hair, "
+             f"again and again, all in the same step; behind them plum walls, a wall lamp, a gilded balcony, strings of small bulbs, a dark red drape at the window's side.", "negative": ", smoke, steam, fire, flames, snow, sign, letters, text, broken glass, daylight, blue hour, clean new bricks"},
+    "S9.2": {"wear": "s9", "stills": [5053, 5108], "windows": [5053, 5108], "prompt": f"A still wide shot at eye level from the corner of {{look}}, past an old black video camera with a round lens and a small red recording light, on a tripod close to us, out of focus, filming the dance floor packed with couples dancing West Coast Swing. {DIM25} {FLOOR25} {CLONES}. "
+             f"On the left small round tables with dark red cloths and red chairs on a dark checked carpet, an exit door; over the floor the pale back of a big hanging cloth banner, blank; strings of bulbs, many cold white, a gilded balcony all round, an old round wall clock high up on the right, plum walls, dark red drapes.",
+             "negative": ", cameraman, photographer, person holding the camera, writing on the banner"},
+    "S9.3": {"wear": "none", "stills": [5133], "windows": [5133], "arms": {"5133": "sf"}, "seeds": {"5133": 140}, "prompt": f"A view out of an old tall window upstairs, dark red velvet drapes on both sides, soft and out of focus, a dark wooden frame. {NIGHT} It rains outside; small clear drops of water sit on the outer side of the window pane, and a few thin streams run down it; the room, the frame and the drapes are dry. Outside, below, the dark wet roofs of a small town with a few lit "
+             f"windows; beyond them black flat fields; and on the horizon, alone, very wide and low, one huge building without a single window, grey ribbed metal walls washed by a row of cold white floodlights, rows of cooling units on its flat roof, thin vapour over it, small red warning lights. Low heavy cloud, faintly lit from below by "
+             f"the building. A real place, plain and still, nobody in the picture.", "negative": ", people, person, sign, logo, letters, text, skyscrapers, city skyline, castle, chimney smoke, fire, moon, stars, neon, snow, snowflakes, confetti, dust, floating specks, white blots"},
+    "S9.4": {"wear": "none", "stills": [5214], "windows": [5214], "arms": {"5214": "sf"}, "prompt": f"A still wide shot across a wet ploughed field of one huge, very wide and low building without a single window. {NIGHT} Grey ribbed metal walls washed by a row of cold white floodlights, long rows of big cooling units with fans on its flat roof, "
+             f"thin vapour drifting off them, one small red warning light on a mast, a chain-link fence and a wet service road before it that mirrors the floodlights; in front of us dark wet earth in long furrows with cold light in the puddles. Low heavy cloud, faintly lit from below. Fine rain in the light. A real place, plain, "
+             f"nobody in the picture.", "negative": ", people, person, cars, trucks, sign, logo, letters, text, windows, houses, trees in front, moon, stars, neon, fire, chimney smoke, snow"},
+    "S9.5": {"wear": "s9", "stills": [5295, 5336, 5348], "windows": [5295, 5329, 5343], "faces": {"5295": DIM25 + " All of them dance, in the same step", "5329": DIM25 + " All of them dance, in the same step", "5343": CUT_ + " " + STAND + ": black silhouettes before the pale windows"}, "face": DIM25 + " They dance; then, at the very end, all lamps go out at once, everybody stops in the middle of the step and stands still, black silhouettes before the pale windows",
+             "prompt": f"A still shot at chest height across the dance floor of {{look}}, packed with couples doing West Coast Swing. {{face}}. {FLOOR25} {CLONES}. In front of us backs and profiles of the same man and the same woman. On the upper left hangs a big cream cloth banner with one short printed word; along the far wall tall "
+             f"windows with dark red drapes and a brick house across the street in cold lamplight, a gilded balcony with bulbs along it, wall lamps, red chairs."},
+    "S9.6": {"wear": "none", "arms": {"5356": "sf"}, "stills": [5356], "windows": [5356], "prompt": f"A still mid-shot from the side of an old DJ behind his table on the side of the stage of an old ballroom at night, long lens, shallow focus. The power has failed, the hall is black; the only light is the green glow of the page on his open laptop, falling on his face from below and in front. A very old white "
+             f"man, about eighty, thin and stooped, his face covered in deep wrinkles, loose skin at the throat, age spots, a big straight nose, sunken cheeks, big ears and thin white hair combed back over a balding head, in an ordinary worn cotton shirt with thin stripes, creased at the elbow; both hands resting on the table by an old mixing desk. He stands quite still and looks past the laptop, out into the dark hall, "
+             f"calm, attentive, unsmiling; he only breathes and blinks once. The laptop at the lower left, half turned to us, its screen a plain pale page with a green bar. Behind him a dark velvet curtain rimmed with green light; on the left, almost black, a pillar and a staircase with a white rail.",
+             "negative": ", young man, middle-aged man, dark hair, smooth skin, beard, glasses, headphones, smile, laptop logo, second person, warm light, orange light, hall lights on, blood"},
+    "S9.7": {"wear": "s9", "stills": [5416], "windows": [5416], "arms": {"5416": "sc"}, "prompt": f"A still shot at chest height across the dance floor of {{look}}. {CUT_} {STAND}: near us and far off the black silhouettes of couples before the pale windows, thin rims of cold light on their shoulders, hair and joined hands: the same slim white man in a plain black suit and the same "
+             f"white woman in a dark rust-red T-shirt, both with short wavy dark-brown hair, again and again. On the upper left the corner of a big hanging cloth banner, dark; along the far wall tall windows with dark red drapes, a brick house across the street behind the wet glass, dead wall lamps, a red chair. The light shines on the worn boards.",
+             "negative": ", lamps on, bulbs lit, warm light, moonbeams, fog, walking, dancing, zombies, blood"},
+    "S9.8": {"wear": "s9b", "stills": [5538], "windows": [5538], "prompt": f"A very close still shot of the joined hands of a couple at waist height in a dark hall, long lens, very shallow focus, no faces in the picture. The power has failed; one narrow sliver of cold white street light falls on their hands, everything round them is almost black. On the left a man's arm in a plain "
+             f"black wool suit sleeve with a white shirt cuff, his bare right hand held sideways, the thumb straight up and clear, a plain gold signet ring on the forefinger; on the right a woman's arm in a dark blue-violet cotton shirt, the cuff buttoned, her hand laid lightly over his fingers. Nobody grips. Ordinary skin with fine lines, veins, "
+             f"knuckles and short plain nails, worn cloth. They stand quite still. Behind them, soft and dark, other couples stand still.", "negative": ", extra fingers, fused fingers, claws, long nails, nail polish, wound, cut, scar, blood, bruise, second ring, bracelet, watch, handshake, moving hands"},
+    "S9.9": {"wear": "s9b", "frames": [5700, 5788], "cut": [5700, 5781], "stills": [5700], "windows": [5700], "prompt": f"A close still shot in profile, long lens, very shallow focus, of {{follow}}, {HAIR}, standing in a black hall. The power has failed; the only light is the cold bluish-white glow of a phone screen lying somewhere low in front of her, out of the picture: it lights her face from below and "
+             f"in front, her throat and the front of her shirt; her hair and everything behind her sink into black. She holds her head up, looks straight ahead past us, calm, tired, her mouth closed; she doesn't move, she only breathes. Ordinary skin with fine lines and pores. Far behind, almost invisible, others stand still.",
+             "negative": ", smile, tears, crying, open mouth, phone in the picture, warm light, make-up, earrings, bright background, blood"},
+})
+for s_ in [s for s in CUTS if s.startswith("S9")]:
+    CUTS[s_]["year"] = "2026"
+    CUTS[s_]["prompt"] = CUTS[s_]["prompt"].replace("{follow}", "{follow}, " + EURO)
+    CUTS[s_]["negative"] = ", daylight, studio light, smooth seamless clothing, cardigan, sweater, hat, cap, helmet hair, crowd of different people, colourful clothes" + CUTS[s_].get("negative", "")
+CUTS["S9.5"]["arms"] = {"5348": "sc"}
+OV = lambda x, y, u, v: [[round(x + u * __import__("math").cos(i * .3927)), round(y + v * __import__("math").sin(i * .3927))] for i in range(16)]      # (an oval outline: a face)
+CUTS["S9.5"]["fix"] = {"5295": [OV(*q) for q in ((78, 352, 14, 18), (222, 370, 13, 16), (175, 382, 12, 14), (287, 373, 11, 13), (319, 375, 9, 11), (343, 350, 20, 28), (478, 365, 14, 18), (430, 372, 11, 14), (523, 377, 8, 11), (537, 383, 11, 14),
+                                                 (610, 372, 9, 12), (1182, 343, 22, 30), (1152, 357, 14, 16), (982, 370, 9, 12), (1018, 378, 10, 12))],
+                       "5336": [OV(*q) for q in ((73, 353, 14, 20), (339, 350, 17, 24), (287, 374, 9, 12), (982, 374, 9, 12), (1150, 365, 14, 14))]}      # (faces of the small men and women smeared or another man's: from our own render)
+LAMP = {"tint": [.12, .10, 1.0]}
+CUTS["S9.2"]["fix"] = {"5053": [{"poly": OV(753, 440, 12, 12), **LAMP}],
+                       "5108": [[[745, 300], [875, 300], [862, 350], [835, 375], [800, 388], [760, 378], [742, 350]], [[1250, 315], [1280, 315], [1280, 450], [1255, 450], [1248, 380]], [[1106, 312], [1136, 312], [1136, 352], [1106, 352]],
+                                *(OV(*q) for q in ((1164, 325, 22, 30), (890, 348, 17, 22), (1034, 339, 13, 17), (1228, 341, 16, 20))),
+                                {"poly": [[855, 440], [930, 440], [935, 600], [855, 600]], "hue": 1.0}, {"poly": OV(754, 439, 12, 12), **LAMP}, {"poly": OV(745, 466, 17, 17), "tint": [.45, .38, .42]}]}      # (strangers in the far rows, one man older than before; the camera's recording lamp is red)
+CUTS["S9.8"]["mosh"] = {"hers": "renders/m5/look64/skin2/S9.8/hers", "his": "renders/m5/look64/skin2/S9.8/his", "tool": "pdrop_still", "args": ["--bands", "17", "--tugs", "5541:48:0,5546:-36:0,5551:72:0,5557:-48:0,5563:96:0,5570:-60:0,5581:72:0,5586:-48:0,5591:96:0,5597:-72:0,5603:60:0", "--stray", "0.0", "--ec", "favor_inter", "--loose", "--thr", "4", "--open", "--q", "29", "--clean", "5577,5611"]}
+CUTS["S9.5"]["still_from"] = {"from": 5346, "still": 5348}
+CUTS["S9.8"]["erase"] = {"poly": [[862, 409], [870, 392], [886, 362], [902, 358], [924, 382], [922, 398], [912, 421], [896, 445], [891, 435], [888, 422], [882, 414]], "below": 70, "reach": 14}
+CUTS["S9.9"]["erase"] = {"poly": [[-40, 355], [112, 355], [118, 480], [84, 520], [66, 574], [-40, 574]], "below": 40, "reach": 40}      # (a stray blurred light at the edge of the frame, with nothing in the plan of the hall behind it)
+CUTS["S9.9"]["black"] = [5615, 5699]      # (the darkness before her phone wakes: the installed frames held that light and nothing else)
+CUTS["S9.9"]["wake"] = {"from": 5700, "light": [.10, .34, .66, .88]}
+CUTS["S9.8"]["rings"], CUTS["S9.8"]["rings_gold"] = "renders/m5/look64/rings/S9.8", 1.0
+for s_ in ("S9.1", "S9.2", "S9.3", "S9.4", "S9.6", "S9.9"):
+    CUTS[s_]["installed_from"] = f"renders/m5/look64/{'light' if s_ in ('S9.2', 'S9.4') else 'light2'}/{s_}"
+CUTS["S9.6"]["screen"] = {"corners": "scratch/m5_review/r64/corners_S9.6.json", "feed": "renders/m5/look64/page", "gain": .5, "grow": 1.022}
+CUTS["S9.1"]["rain"] = {"corners": "scratch/m5_review/r64/pane_S9.1.json", "size": [1.3, 2.6], "drops": 2600, "r_mm": 4.2, "runs": 26, "bend": 20, "light": [-.8, -.6], "glint": .10, "bars": [[1, 0, .055], [1, 1, .035], [1, .5, .03], [0, .455, .018], [0, 1, .02]], "air": 420, "air_k": .05}
+CUTS["S9.3"]["rain"] = {"corners": "scratch/m5_review/r64/pane_S9.3.json", "size": [1.3, 2.6], "drops": 1100, "r_mm": 3.4, "runs": 12, "bend": 18, "light": [-.3, .95], "glint": .035, "bars": [[1, 0, .02], [1, 1, .03], [0, 1, .012]]}
+CUTS["S9.4"]["pulse"] = {"stem": "audio/stems/3 Bass.aif", "low": .55, "high": 1.55, "over": .06}
+
 
 def dance():
     rd = ROOT / AN["class_replay"]["replay_dir"]
@@ -450,6 +515,8 @@ def points(s, Z):
         k = s_ / (sw / 2)
         return (q[0] / -q[2] * k + 1) * 640, (1 - q[1] / -q[2] * k * 16 / 9) * 360 + up, -q[2]
     for f, t, M in zip(z["frames"], z["rig_frames"], Ms):
+        if s.startswith("S9."):                                                            # (from the freeze on everybody stands in its first frame)
+            t = min(float(t), float(Z[0]["frames"][-1]))
         w = next((w for w in Z if w["frames"][0] <= round(float(t)) <= w["frames"][-1]), None)
         if w is None:
             continue
@@ -482,7 +549,7 @@ if __name__ == "__main__":
                     q[f] = q[max(k for k in q if k < f)]
         (ROOT / OUT / f"pts/{s}.json").write_text(json.dumps(p))
         shots[s] = {"frames": [a, b], "cut": c.get("cut", CAM[n]["frames"]), "end": CAM[n]["frames"][1], "year": c.get("year", "2015"), "held_people": CAM[n]["main_couple"], "keep_objects": [], "prompt": c["prompt"], "frames_from": f"{OUT}/layout/{s}", "windows": c["windows"],
-                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen", "face", "faces", "smooth", "piece", "tone", "punch", "warp", "rings_gold") if k in c}}
+                    "stills": ["first", *map(str, c["stills"][1:])], "hold_points": f"{OUT}/pts/{s}.json", "negative_add": NEG + c.get("negative", ""), **({"wear": c["wear"] if c["wear"] == "none" else f"scratch/codex/look55/{c['wear']}/couple_codex.blend"} if "wear" in c else {}), **{k: c[k] for k in ("fix", "seeds", "mood", "scene", "calm", "speck", "patch", "hold", "keep_sign", "source", "args", "signs", "over", "of", "version", "arms", "lift", "fuse", "signs_off", "rings", "rings_off", "rings_who", "degreen", "handkey", "installed_from", "mosh", "screen", "face", "faces", "smooth", "piece", "tone", "punch", "warp", "rings_gold", "pulse", "rain", "wake", "still_from", "erase", "black") if k in c}}
     C = {"_doc": "The photoreal look of the video (human interventions 138, decisions 257). Written by scripts/m5/look_cuts.py: change it there. Used by look3.py and look5.py with M5_LOOK=config/m5_look.json.",
          "out": OUT, "gen": "assets/gen/m5/look", "prompts": "log/prompts/m5_look.md",
          "arms": {"st": T["arms"]["vg90s7"], "sf": T["arms"]["vg95s5"], "sc": {**T["arms"]["vg90s7"], "sigma": 0.8, "strength": 0.85},                 # (sc: the crowd of copies, nearer to our own render)

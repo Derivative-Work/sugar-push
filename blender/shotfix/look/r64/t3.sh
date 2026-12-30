@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/antiai-aiclub/Projects/sugar-push; T1=${T1:-t3} bash scratch/m5_review/r64/t1.sh | grep -v "hidden"; K=scratch/m5_review/r64/look64_dark.json; [ -n "$ONLY" ] && exit
+for x in "S9.7 5450" "S9.8 5570" "S9.9 5760"; do set -- $x; o=renders/m5/look64/${T1:-t3}/$1; blender -b --factory-startup -t 11 --python-exit-code 1 --python scratch/m5_review/r50/look51.py -- --look51 $K --wear codex:scratch/codex/look55/s9b/couple_codex.blend --waves clone_ --traced 64 --what shot --shot $1 --frames $2-$2 --out $o > $o.log 2>&1; ls $o/codex/*/*.png > /dev/null && echo "D OK $x" || { echo "D FAIL $x"; grep Error $o.log | tail -2; }; done

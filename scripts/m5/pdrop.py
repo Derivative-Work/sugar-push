@@ -17,7 +17,7 @@ import numpy as np
 def closed(src, f, skin):
     """a frame as the codec gets it: a gap wholly inside the two hands (between the fingers) filled with the skin round it, or its dark would be smeared about as a hole in a hand"""
     T = cv2.imread(str(src / f"{f:04d}.png"))[:, :, :3]
-    if not skin:
+    if not skin or "--open" in sys.argv:                                                   # (--open: the hands lie open, and the dark thing between them is a ring)
         return T
     H, W = T.shape[:2]
     sk = np.zeros((H, W), np.uint8)

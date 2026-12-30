@@ -304,6 +304,32 @@ def finish(s, seed=SEED):
         c.mkdir(parents=True)
         for f in range(a, b + 1):
             os.symlink(t / f"{f:04d}.png", c / f"{f:04d}.png")
+    z = C["shots"][s].get("still_from")
+    if z:                                                                                   # (S9.5: the lamps go out between two frames and everybody stands still from there; the generator left them on: the dark start picture itself)
+        d = O / f"cutframes/{s}_s{seed}_still"
+        if not d.exists():
+            d.mkdir(parents=True)
+            o = cv2.imread(str(c / f"{a:04d}.png")).shape[1::-1]
+            cv2.imwrite(str(d / "still.png"), cv2.resize(cv2.imread(str(O / f"out/{s}_set/{z['still']:04d}.png"))[:, :, :3], o, interpolation=cv2.INTER_LANCZOS4))
+            for f in range(a, b + 1):
+                os.symlink(d / "still.png" if f >= z["from"] else (c / f"{f:04d}.png").resolve(), d / f"{f:04d}.png")
+        c = d
+    z = C["shots"][s].get("erase")
+    if z:                                                                                   # (S9.8: the lit edge of his other thumb, behind the first, read as a claw: the dark behind it instead)
+        d = O / f"cutframes/{s}_s{seed}_erase"
+        if not d.exists():
+            d.mkdir(parents=True)
+            g = np.random.default_rng(41)
+            for f in range(a, b + 1):
+                im = cv2.imread(str(c / f"{f:04d}.png"))[:, :, :3].astype(np.float32)
+                q = im.shape[1] / 1920
+                k = np.zeros(im.shape[:2], np.float32)
+                cv2.fillPoly(k, [np.int32(np.array(z["poly"]) * q)], 1.0)
+                w = (1 - cv2.dilate(k, np.ones((3, 3), np.uint8))) * (im.max(2) < z["below"])
+                n = cv2.GaussianBlur(im * w[..., None], (0, 0), z["reach"] * q) / (cv2.GaussianBlur(w, (0, 0), z["reach"] * q)[..., None] + 1e-4)
+                k = cv2.GaussianBlur(k, (0, 0), 1.6 * q)[..., None]
+                cv2.imwrite(str(d / f"{f:04d}.png"), np.clip(im * (1 - k) + (n + g.normal(0, .8, im.shape[:2])[..., None]) * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        c = d
     z = C["shots"][s].get("fuse")
     if z:                                                                                   # the hands that grow together, in the take too (it draws single fingers again): the same dissolving as in its guide
         d = O / f"fused/{s}_s{seed}"
@@ -445,6 +471,9 @@ def finish(s, seed=SEED):
     tone(s)
     punch(s)
     warp(s)
+    rain(s)
+    pulse(s)
+    wake(s)
 
 
 def smooth(s):
@@ -517,8 +546,8 @@ def mosh(s):
     assert not d.exists(), d
     os.rename(O / f"final/{s}", d)
     z = C["shots"][s]["mosh"]
-    if z.get("tool") == "pdrop":
-        py("scripts/m5/pdrop.py", d, O / f"final/{s}", *z["args"], "--skin", f"{ROOT / z['hers']},{ROOT / z['his']}")
+    if z.get("tool") in ("pdrop", "pdrop_still"):
+        py(f"scripts/m5/{z['tool']}.py", d, O / f"final/{s}", *z["args"], "--skin", f"{ROOT / z['hers']},{ROOT / z['his']}")
     else:
         py("scripts/m5/mosh.py", d, ROOT / z["hers"], ROOT / z["his"], O / f"final/{s}", *z["args"])
 
@@ -596,6 +625,125 @@ def warp(s):
             cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
+def rain(s):
+    """rain on a window (S9.1, S9.3: the generator draws none, or snow): drops and streams on the pane as optics, each bends what is behind it and catches a glint; "air": streaks falling through the light in front. The pane's corners frame by
+    frame from the shot's camera ("corners": top left, top right, bottom right, bottom left, 1920 x 1080; "size" in metres). The dry picture stays in clean/<cut>_dry"""
+    for q in ([C["shots"][s]["rain"]] if "rain" in C["shots"][s] else []):
+        d, e = O / f"final/{s}", O / f"clean/{s}_dry"
+        assert not e.exists(), e
+        os.rename(d, e)
+        d.mkdir()
+        K = json.loads((ROOT / q["corners"]).read_text())
+        g = np.random.default_rng([json.loads((ROOT / "config/seeds.json").read_text()).get("main", 41), int(sorted(K)[0])])
+        U = q.get("res", 900)                                                               # px per metre on the pane
+        w, h = int(q["size"][0] * U), int(q["size"][1] * U)
+        F = sorted(int(p.stem) for p in e.glob("*.png"))
+        n, r0 = q["drops"], q["r_mm"] * U / 1000
+        P = np.stack([g.uniform(0, w, n), g.uniform(0, h, n), r0 * np.exp(g.normal(0, .42, n)).clip(.45, 2.4)], 1)
+        R = [{"x": g.uniform(.04, .96) * w, "y": g.uniform(-.35, .9) * h, "v": g.uniform(.10, .42) * U / 30, "r": r0 * g.uniform(1.3, 1.9), "t": [], "ph": g.uniform(0, 6.3, 3), "go": 1.} for _ in range(q["runs"])]
+        A = np.stack([g.uniform(-100, 2020, q["air"]), g.uniform(0, 1300, q["air"]), g.uniform(.35, 1., q["air"])], 1) if q.get("air") else np.zeros((0, 3))
+
+        def dome(H, x, y, r, k=1.):
+            i = int(np.ceil(r)) + 1
+            x0, y0 = int(x), int(y)
+            if not (i < x0 < H.shape[1] - i - 1 and i < y0 < H.shape[0] - i - 1):
+                return
+            yy, xx = np.mgrid[y0 - i:y0 + i + 1, x0 - i:x0 + i + 1]
+            z = np.clip(1 - ((xx - x) ** 2 + ((yy - y) / 1.15) ** 2) / r ** 2, 0, 1) ** .5 * r * k
+            H[y0 - i:y0 + i + 1, x0 - i:x0 + i + 1] = np.maximum(H[y0 - i:y0 + i + 1, x0 - i:x0 + i + 1], z)
+
+        def step():
+            for c in R:
+                if g.random() < .06:
+                    c["go"] = g.choice([.05, .4, 1., 1.7])                                  # (it sticks, then lets go)
+                c["y"] += c["v"] * c["go"]
+                c["x"] += .35 * c["go"] * np.sin(c["y"] / 31 + c["ph"][0]) + .25 * c["go"] * np.sin(c["y"] / 12 + c["ph"][1])
+                c["t"] = (c["t"] + [(c["x"], c["y"])])[-150:]
+                k = np.hypot(P[:, 0] - c["x"], P[:, 1] - c["y"]) < c["r"] + P[:, 2]         # (what it meets it takes along)
+                P[k, :2] = np.stack([g.uniform(0, w, k.sum()), g.uniform(0, h, k.sum())], 1)
+                P[k, 2] *= .6
+                if c["y"] > h + 10:
+                    c.update(x=g.uniform(.04, .96) * w, y=-5., t=[])
+        for _ in range(110):
+            step()
+        yy, xx = np.mgrid[0:1080, 0:1920].astype(np.float32)
+        for f in F:
+            step()
+            H = np.zeros((h, w), np.float32)
+            for x, y, r in P:
+                dome(H, x, y, r)
+            for c in R:
+                for i, (x, y) in enumerate(c["t"]):
+                    dome(H, x, y, c["r"] * (.22 + .28 * i / len(c["t"])), .6)
+                dome(H, c["x"], c["y"], c["r"])
+            for ax, at_, hw in q.get("bars", []):                                          # (the frame and its bars stay as they are)
+                a_, b_ = int(max(at_ - hw, 0) * (w if ax else h)), int(min(at_ + hw, 1) * (w if ax else h))
+                H[(slice(None), slice(a_, b_)) if ax else (slice(a_, b_), slice(None))] = 0
+            H = cv2.GaussianBlur(H, (0, 0), .8)
+            gx, gy = cv2.Sobel(H, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(H, cv2.CV_32F, 0, 1, scale=.125)
+            gl = np.clip(-(gx * q["light"][0] + gy * q["light"][1]) - .45, 0, 1) ** 2 * (H > .4)
+            on = np.clip(H / 1.2, 0, 1)
+            M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(K[str(f)]))
+            W = [cv2.warpPerspective(z, M, (1920, 1080), flags=cv2.INTER_AREA) for z in (gx, gy, gl, on)]
+            T = (cv2.imread(str(e / f"{f:04d}.png"))[:, :, :3].astype(np.float32) / 255) ** 2.2
+            sc = np.hypot(K[str(f)][1][0] - K[str(f)][0][0], K[str(f)][1][1] - K[str(f)][0][1]) / w
+            b = float(q.get("bend", 16) * sc)
+            X = cv2.remap(T, (xx + W[0] * b).astype(np.float32), (yy + W[1] * b).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            k = np.clip(W[3], 0, 1)[..., None]
+            hole = np.clip(cv2.GaussianBlur(X.max(2), (0, 0), 14), 0, 1)
+            X = T * (1 - k) + X * k * q.get("clear", 1.06) + (W[2] * (q["glint"] + 1.2 * hole))[..., None] * np.float32([1.0, .95, .88])
+            if len(A):
+                L = np.zeros((1080, 1920), np.float32)
+                for x, y, z in A:
+                    l = 26 + 60 * z
+                    cv2.line(L, (int(x * 16), int(y * 16)), (int((x - .055 * l) * 16), int((y + l) * 16)), float(.25 + .75 * z * z), 1, cv2.LINE_AA, 4)
+                A[:, 1] += 58 + 95 * A[:, 2]
+                A[:, 0] -= .055 * (58 + 95 * A[:, 2])
+                k = A[:, 1] > 1110
+                A[k, 1], A[k, 0] = g.uniform(-160, -40, k.sum()), g.uniform(-60, 2040, k.sum())
+                L = cv2.GaussianBlur(L, (0, 0), .9)
+                X = X + L[..., None] * (q["air_k"] * (.25 + cv2.GaussianBlur(T.max(2), (0, 0), 60) / .10).clip(0, 2.2))[..., None] * np.float32([1.0, .94, .88])
+            cv2.imwrite(str(d / f"{f:04d}.png"), np.clip(np.clip(X, 0, 1) ** (1 / 2.2) * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+def wake(s):
+    """a phone's screen comes on over a few frames, not between two (S9.9: out of the dark on the mark "her phone buzzes")"""
+    q = C["shots"][s].get("black")
+    if q:
+        for f in range(q[0], q[1] + 1):
+            cv2.imwrite(str(O / f"final/{s}/{f:04d}.png"), np.zeros((1080, 1920, 3), np.uint8))
+    q = C["shots"][s].get("wake")
+    if q:
+        for i, k in enumerate(q["light"]):
+            p = O / f"final/{s}/{q['from'] + i:04d}.png"
+            x = (cv2.imread(str(p))[:, :, :3].astype(np.float32) / 255) ** 2.2 * k
+            cv2.imwrite(str(p), np.clip(x ** (1 / 2.2) * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+def pulse(s):
+    """S9.4 (the cut list: "the building's lights pulse with the bass"): the stem's level under 160 Hz, frame by frame, turns the building's own light up and down, and what it lights; the dark round it stays. The still-burning picture stays in clean/<cut>_steady"""
+    for q in ([C["shots"][s]["pulse"]] if "pulse" in C["shots"][s] else []):
+        d, e = O / f"final/{s}", O / f"clean/{s}_steady"
+        assert not e.exists(), e
+        os.rename(d, e)
+        d.mkdir()
+        F = sorted(e.glob("*.png"))
+        a, b = int(F[0].stem), int(F[-1].stem)
+        r = 48000
+        w = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{(a - 15) / 30:.4f}", "-t", f"{(b - a + 31) / 30:.4f}", "-i", str(ROOT / q["stem"]), "-af", "lowpass=f=160", "-ac", "1", "-ar", str(r), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+        v = np.array([np.sqrt(np.mean(w[k * 1600:k * 1600 + 1600] ** 2)) for k in range(len(w) // 1600)])
+        for k in range(1, len(v)):                                                          # (up at once, down as a lamp's glow dies)
+            v[k] = max(v[k], v[k - 1] * .82)
+        lo, hi = np.percentile(v, 8), np.percentile(v, 96)
+        g = q["low"] + (q["high"] - q["low"]) * np.clip((v[15:15 + len(F)] - lo) / max(hi - lo, 1e-6), 0, 1)
+        print("PULSE", s, "bass", [round(float(x), 4) for x in (lo, hi)], "gain", [round(float(x), 2) for x in g])
+        for p, k in zip(F, g):
+            x = (cv2.imread(str(p))[:, :, :3].astype(np.float32) / 255) ** 2.2
+            m = cv2.GaussianBlur(x.max(2), (0, 0), 9)
+            m = np.clip(cv2.GaussianBlur(np.clip(m / q["over"], 0, 1), (0, 0), 26), 0, 1)[..., None]
+            cv2.imwrite(str(d / p.name), np.clip(np.clip(x * (1 + (k - 1) * m), 0, 1) ** (1 / 2.2) * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
 def screen(s):
     """the DJ's monitor: our own picture of her on its glass (a generator garbles small figures), as bright as the plain render has it, with a little of its glow round it; the finished cut without it stays in noscreen/<cut>"""
     z = C["shots"][s]["screen"]
@@ -611,6 +759,9 @@ def screen(s):
         F = (cv2.imread(str(ROOT / z["feed"] / p.name)).astype(np.float32) / 255) ** 2.2 * z.get("gain", .5)
         h, w = F.shape[:2]
         k = Q[str(f)]
+        if "grow" in z:                                                                     # (the generated glass is a little larger than ours)
+            m = np.mean([q[2:] for q in k], 0)
+            k = [(u, v, m[0] + (x - m[0]) * z["grow"], m[1] + (y - m[1]) * z["grow"]) for u, v, x, y in k]
         M = cv2.getPerspectiveTransform(np.float32([[u * w, (1 - v) * h] for u, v, _, _ in k]), np.float32([[x, y] for _, _, x, y in k]))
         o = (T.shape[1], T.shape[0])
         W = cv2.GaussianBlur(cv2.warpPerspective(F, M, o, flags=cv2.INTER_AREA), (0, 0), 1.1)
