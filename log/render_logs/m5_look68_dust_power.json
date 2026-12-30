@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_dust",
+  "run": {
+    "window": [
+      "2026-12-30T16:07:04-05:00",
+      "2026-12-30T16:11:40-05:00"
+    ],
+    "seconds": 276.1,
+    "gpu": {
+      "energy_wh": 29.293,
+      "samples": 277,
+      "peak_power_w": 583.89,
+      "mean_power_w": 380.7,
+      "peak_mem_mib": 31905.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 45.986,
+      "samples": 219,
+      "failed_samples": 1,
+      "peak_power_w": 864.0,
+      "mean_power_w": 584.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T16:07:07-05:00",
+        "2026-12-30T16:11:37-05:00"
+      ],
+      "seconds": 270.0,
+      "gpu": {
+        "energy_wh": 29.215,
+        "samples": 270,
+        "peak_power_w": 583.89,
+        "mean_power_w": 389.5,
+        "peak_mem_mib": 31905.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 45.544,
+        "samples": 214,
+        "failed_samples": 1,
+        "peak_power_w": 864.0,
+        "mean_power_w": 592.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r68/dust68.py bash scratch/m5_review/r50/look3_run.sh ''"
+    }
+  ]
+}

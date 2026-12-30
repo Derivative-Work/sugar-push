@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_sliptry",
+  "run": {
+    "window": [
+      "2026-12-30T15:38:09-05:00",
+      "2026-12-30T15:39:55-05:00"
+    ],
+    "seconds": 106.0,
+    "gpu": {
+      "energy_wh": 5.157,
+      "samples": 107,
+      "peak_power_w": 583.69,
+      "mean_power_w": 173.7,
+      "peak_mem_mib": 32035.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 9.798,
+      "samples": 64,
+      "failed_samples": 1,
+      "peak_power_w": 783.0,
+      "mean_power_w": 346.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T15:38:12-05:00",
+        "2026-12-30T15:39:53-05:00"
+      ],
+      "seconds": 101.0,
+      "gpu": {
+        "energy_wh": 5.109,
+        "samples": 101,
+        "peak_power_w": 583.69,
+        "mean_power_w": 182.4,
+        "peak_mem_mib": 32035.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 9.678,
+        "samples": 62,
+        "failed_samples": 1,
+        "peak_power_w": 783.0,
+        "mean_power_w": 352.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S11.3kd --span 6431-6479 --arms lo --seed 138\" \"run S11.3kd --span 6431-6479 --arms lo --seed 139\" \"run S11.3kd --span 6431-6479 --arms lo --seed 140\""
+    }
+  ]
+}

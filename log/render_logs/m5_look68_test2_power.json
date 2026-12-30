@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_test2",
+  "run": {
+    "window": [
+      "2026-12-30T10:45:07-05:00",
+      "2026-12-30T10:47:03-05:00"
+    ],
+    "seconds": 116.0,
+    "gpu": {
+      "energy_wh": 1.723,
+      "samples": 117,
+      "peak_power_w": 292.51,
+      "mean_power_w": 53.3,
+      "peak_mem_mib": 7508.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 6.577,
+      "samples": 99,
+      "failed_samples": 1,
+      "peak_power_w": 477.0,
+      "mean_power_w": 228.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T10:45:10-05:00",
+        "2026-12-30T10:47:01-05:00"
+      ],
+      "seconds": 111.0,
+      "gpu": {
+        "energy_wh": 1.643,
+        "samples": 111,
+        "peak_power_w": 292.51,
+        "mean_power_w": 53.9,
+        "peak_mem_mib": 7508.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 6.368,
+        "samples": 95,
+        "failed_samples": 1,
+        "peak_power_w": 477.0,
+        "mean_power_w": 231.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=2 CAGE_LOG=renders/m5/look68/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r68/t2.sh"
+    }
+  ]
+}

@@ -103,7 +103,7 @@ def bands(F, src, w, h, n, tmp, skin, q, drop, stray, rng, reach, ec="guess_mvs+
             near = (hers | his) & cv2.dilate(hers, el) & cv2.dilate(his, el)
             memo[f] = np.pad(near, ((0, mh * 16 - h), (0, 0))).reshape(mh, 16, mw, 16).mean((1, 3)).ravel() > .08
         hit = memo[f][a:b].any()
-        if a > 0 and hit and (f in drop or rng.random() < stray and f > min(drop)):
+        if a > 0 and hit and (f in drop and (not isinstance(drop, dict) or rng.random() < drop[f]) or rng.random() < stray and f > min(drop)):      # (a dict: the share of them lost)
             lost.append((f, a // mw, a % mw, b - a))
             continue
         keep.append(u)

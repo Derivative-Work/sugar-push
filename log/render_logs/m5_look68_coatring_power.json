@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_coatring",
+  "run": {
+    "window": [
+      "2026-12-30T12:51:38-05:00",
+      "2026-12-30T14:09:20-05:00"
+    ],
+    "seconds": 4661.9,
+    "gpu": {
+      "energy_wh": 111.321,
+      "samples": 4661,
+      "peak_power_w": 391.23,
+      "mean_power_w": 86.0,
+      "peak_mem_mib": 14890.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 385.201,
+      "samples": 4642,
+      "failed_samples": 18,
+      "peak_power_w": 630.0,
+      "mean_power_w": 302.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T12:51:41-05:00",
+        "2026-12-30T14:09:17-05:00"
+      ],
+      "seconds": 4656.0,
+      "gpu": {
+        "energy_wh": 111.239,
+        "samples": 4654,
+        "peak_power_w": 391.23,
+        "mean_power_w": 86.0,
+        "peak_mem_mib": 14890.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 385.038,
+        "samples": 4638,
+        "failed_samples": 18,
+        "peak_power_w": 630.0,
+        "mean_power_w": 303.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=2 CAGE_LOG=renders/m5/look68/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r68/q1c.sh c"
+    }
+  ]
+}

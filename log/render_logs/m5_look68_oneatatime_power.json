@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_oneatatime",
+  "run": {
+    "window": [
+      "2026-12-30T11:15:37-05:00",
+      "2026-12-30T11:17:37-05:00"
+    ],
+    "seconds": 119.1,
+    "gpu": {
+      "energy_wh": 0.61,
+      "samples": 120,
+      "peak_power_w": 25.23,
+      "mean_power_w": 18.5,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 6.012,
+      "samples": 120,
+      "failed_samples": 0,
+      "peak_power_w": 252.0,
+      "mean_power_w": 180.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T11:15:40-05:00",
+        "2026-12-30T11:17:34-05:00"
+      ],
+      "seconds": 114.0,
+      "gpu": {
+        "energy_wh": 0.575,
+        "samples": 113,
+        "peak_power_w": 25.23,
+        "mean_power_w": 18.5,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 5.784,
+        "samples": 114,
+        "failed_samples": 0,
+        "peak_power_w": 252.0,
+        "mean_power_w": 183.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=1 CAGE_LOG=renders/m5/look68/cage.log scripts/m5/capped.sh 20 bash scratch/m5_review/r68/kits68.sh \"f6 S11.1 6311 6351 6\" \"f5 S11.2 6351 6391 5\" \"f4 S11.2 6392 6432 4\" \"f2 S11.6a 6754 6794 2\" \"f6b S11.6a 6795 6819 6\" \"fd4 S11.4 6512 6592\" \"fd8 S11.8 7018 7082\""
+    }
+  ]
+}

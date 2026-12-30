@@ -50056,3 +50056,46 @@ Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_b.mp4` (569
 - `m5_look67_stills_g4`: "Power, whole run: 377 s; GPU 46.166 Wh, mean 439.7 W, peak 579.02 W, peak 29777.0 MiB; UPS 61.546 Wh, mean 690.5 W, peak 747.0 W, 7 failed"
 - `m5_look67_take_k2`: "Power, whole run: 91 s; GPU 7.728 Wh, mean 302.6 W, peak 579.07 W, peak 32035.0 MiB; UPS 11.462 Wh, mean 506.4 W, peak 783.0 W, 1 failed"
 - The vector frames, `finish`, the compositing and the edits weren't power-logged.
+
+## 256. 2026-12-30 — M5: the final chorus, S11.1 to S11.8a, in the photoreal look (decisions 271; Blender 5.2, Wan 2.2, LTX-2.5, FLUX.2 [dev])
+
+Frames 6270-7078, 3:29 to 3:56. Sent: `renders/m5/look/reel/final_chorus_b.mp4` (6246-7078). `final_chorus_a.mp4` was sent first and replaced a few minutes later: in S11.3a the gap between her thumb and her hand looked like a hole in the back of the hand. I found it only after sending, because I had looked at those close-ups small.
+
+- **The montage** (S11.1, S11.2, S11.3, S11.6a) is made in pieces, one for each partner, in the clothes of the Codex pass; `look_edit.py` puts them in the order of `animatic.py`'s variants (`install68.py`).
+- **S11.3, the partner who slips into another man:** the recipe of S8.3 (production log 254): contradicting stills at 6447 and 6463, the guide unchanged, a small first stage (576 x 320), then the second stage alone from 0.725. Seed 139 of 138 to 140. His head is another man's from about 6443 to 6465; when it comes back, the lower half of his jacket is gone and he has jeans on, from about 6463. The first tries with two stills changed him within about 8 frames, like a cut.
+- **S11.3a (new insert, 6472-6511):** four close-ups of the hands, ten frames each, a new partner in each, the same signet at the same place. `S11.3ak0` is lifted (`lift` 4). The gap at her thumb filled in S11.3ak4 (`gap.py`).
+- **Lost data at nine changes of partner** (`scripts/m5/cutdrop.py`, `lost68.py`): at the cut a share (.4 to .65) of the H.264 slices over the hands is dropped, so the old partner's hands lie in bands in the new picture for 4 to 8 frames. The hands under it are ordinary, unmerged hands.
+- **S11.5:** a corridor staged in Blender (`ins68.py`) that grows longer while the camera walks. **S11.6:** her coat as a close shot; the still's dust from a FLUX.2 [dev] edit of it (`dust68.py`), laid in at 72 %, softened; the cover card and the envelope are our render's (`boards` step in `look.py`).
+- **S11.7, S11.7a, S11.8, S11.8a** as any cut. A copy's bright yellow shirt at the left edge of 6270-6280 recoloured (`yellow.py`).
+- All scripts copied to `blender/shotfix/look/r68/`.
+
+**Checked:** movement kept against our render .82 to .95 in the dance cuts and the overhead, .77 in S11.8, .73 in S11.8a. S11.5 measures .20: its walls are nearly black and give the measurement little to hold; by eye the walk and the corridor's growth are there, and its mean light is within 5 % of our render's. S11.6 measures .06 because the push-in is slower than what the measurement counts as movement; tracked from first to last frame it scales by 1.086, our render by 1.082, and the generated price card ends within .3 px of ours laid over it. Floor: 2.7 to 8.1 thousandths between frames, sparkle up to 1.0 % (S11.5's carpet 12.1 and 5.8 %, our render's own 5.8 and 4.5 %). Twelve frames of S11.3a at large size after the mend, and the hands of the medium shots: thumbs clear, nothing that reads as a wound. Looked at in 426 x 240 / 150 kbit/s (version a): the partners, the bands, the ring, the card, the coat and the notes read. 833 frames, no decoding errors, sound and picture start at 0. Motifs: the ring (S11.3, S11.3a), her finger's pale band (S11.3a), the dust and the envelope (S11.6), the clock (S11.7), the notes (S11.8a).
+
+**Faults left:** the exit sign's letters and "Sponsored" are garbled (kept: 2026); the notice on the corridor's door can't be read; his sleeve's stripes turn cream at 7059-7067; a thin straw-like line lies on the corridor's carpet.
+
+**Power**
+- `m5_look68_test1`: "Power, whole run: 222 s; GPU 3.323 Wh, mean 53.8 W, peak 374.91 W, peak 14964.0 MiB; UPS 13.171 Wh, mean 214.9 W, peak 531.0 W, 1 failed"
+- `m5_look68_test2`: "Power, whole run: 116 s; GPU 1.723 Wh, mean 53.3 W, peak 292.51 W, peak 7508.0 MiB; UPS 6.577 Wh, mean 228.5 W, peak 477.0 W, 1 failed"
+- `m5_look68_try3`: "Power, whole run: 17 s; GPU 0.511 Wh, mean 104.5 W, peak 344.47 W, peak 7290.0 MiB; UPS 1.043 Wh, mean 222.9 W, peak 513.0 W, 0 failed"
+- `m5_look68_dist4`: "Power, whole run: 18 s; GPU 0.514 Wh, mean 99.1 W, peak 329.71 W, peak 9117.0 MiB; UPS 0.73 Wh, mean 206.3 W, peak 414.0 W, 0 failed"
+- `m5_look68_kita`: "Power, whole run: 66 s; GPU 0.353 Wh, mean 19.2 W, peak 24.35 W, peak 223.0 MiB; UPS 3.028 Wh, mean 163.9 W, peak 216.0 W, 0 failed"
+- `m5_look68_sets`: "Power, whole run: 629 s; GPU 3.297 Wh, mean 18.9 W, peak 24.93 W, peak 223.0 MiB; UPS 20.746 Wh, mean 118.7 W, peak 225.0 W, 0 failed"
+- `m5_look68_dress`: "Power, whole run: 426 s; GPU 2.244 Wh, mean 19.0 W, peak 24.37 W, peak 223.0 MiB; UPS 13.903 Wh, mean 117.5 W, peak 135.0 W, 0 failed"
+- `m5_look68_wardrobe`: "Power, whole run: 136 s; GPU 0.71 Wh, mean 18.8 W, peak 24.06 W, peak 223.0 MiB; UPS 7.055 Wh, mean 186.6 W, peak 279.0 W, 0 failed"
+- `m5_look68_oneatatime`: "Power, whole run: 119 s; GPU 0.61 Wh, mean 18.5 W, peak 25.23 W, peak 223.0 MiB; UPS 6.012 Wh, mean 180.4 W, peak 252.0 W, 0 failed"
+- `m5_look68_guides`: "Power, whole run: 2781 s; GPU 156.474 Wh, mean 202.5 W, peak 433.17 W, peak 15040.0 MiB; UPS 326.619 Wh, mean 408.7 W, peak 684.0 W, 3 failed"
+- `m5_look68_rest`: "Power, whole run: 2638 s; GPU 37.128 Wh, mean 50.7 W, peak 403.08 W, peak 14572.0 MiB; UPS 146.614 Wh, mean 189.8 W, peak 675.0 W, 12 failed"
+- `m5_look68_coatring`: "Power, whole run: 4662 s; GPU 111.321 Wh, mean 86.0 W, peak 391.23 W, peak 14890.0 MiB; UPS 385.201 Wh, mean 302.9 W, peak 630.0 W, 18 failed"
+- `m5_look68_drift`: "Power, whole run: 66 s; GPU 1.095 Wh, mean 59.4 W, peak 355.86 W, peak 10830.0 MiB; UPS 3.882 Wh, mean 212.4 W, peak 504.0 W, 2 failed"
+- `m5_look_stills_S11-1k0_S11-3ak5_S11-3ak0_S11-3ak4_S11-3ak6_S11-5_S11-6_S11-8a_r68`: "Power, whole run: 1340 s; GPU 168.586 Wh, mean 452.8 W, peak 580.54 W, peak 32035.0 MiB; UPS 229.749 Wh, mean 700.0 W, peak 783.0 W, 26 failed"
+- `m5_look_stills_S11-1k0_S11-1k6_S11-2k5_S11-2k4_S11-3k3_S11-6ak2_S11-6ak6_S11-8_r68`: "Power, whole run: 1806 s; GPU 219.745 Wh, mean 437.9 W, peak 582.87 W, peak 32035.0 MiB; UPS 301.018 Wh, mean 699.8 W, peak 765.0 W, 37 failed"
+- `m5_look_stills_S11-4_S11-7_S11-7a_r68`: "Power, whole run: 542 s; GPU 64.637 Wh, mean 428.5 W, peak 577.47 W, peak 31299.0 MiB; UPS 89.825 Wh, mean 700.2 W, peak 765.0 W, 13 failed"
+- `m5_look68_redo1`: "Power, whole run: 1079 s; GPU 132.912 Wh, mean 443.4 W, peak 578.86 W, peak 31299.0 MiB; UPS 179.496 Wh, mean 697.2 W, peak 846.0 W, 22 failed"
+- `m5_look68_redo2`: "Power, whole run: 226 s; GPU 26.031 Wh, mean 412.8 W, peak 580.07 W, peak 30723.0 MiB; UPS 35.295 Wh, mean 689.0 W, peak 747.0 W, 9 failed"
+- `m5_look68_sliptry`: "Power, whole run: 106 s; GPU 5.157 Wh, mean 173.7 W, peak 583.69 W, peak 32035.0 MiB; UPS 9.798 Wh, mean 346.8 W, peak 783.0 W, 1 failed"
+- `m5_look_take_S11-1k0_S11-1k6_S11-2k5_S11-2k4_S11-3ak5_S11-3ak0_S11-3ak4_S11-3ak6_S11-4_S11-5_S11-6_S11-6ak2_S11-6ak6_S11-7_S11-7a_S11-8_S11-8a_r68`: "Power, whole run: 1404 s; GPU 99.495 Wh, mean 255.0 W, peak 579.16 W, peak 32035.0 MiB; UPS 185.896 Wh, mean 412.3 W, peak 891.0 W, 10 failed"
+- `m5_look68_slip3try`: "Power, whole run: 108 s; GPU 5.307 Wh, mean 175.4 W, peak 578.25 W, peak 31715.0 MiB; UPS 10.604 Wh, mean 345.2 W, peak 774.0 W, 2 failed"
+- `m5_look68_slipfull139`: "Power, whole run: 76 s; GPU 3.759 Wh, mean 176.0 W, peak 573.58 W, peak 31835.0 MiB; UPS 6.579 Wh, mean 318.3 W, peak 747.0 W, 0 failed"
+- `m5_look68_dust`: "Power, whole run: 276 s; GPU 29.293 Wh, mean 380.7 W, peak 583.89 W, peak 31905.0 MiB; UPS 45.986 Wh, mean 584.2 W, peak 864.0 W, 1 failed"
+- `m5_look_take_S11-6_r68dust`: "Power, whole run: 106 s; GPU 8.935 Wh, mean 300.7 W, peak 579.57 W, peak 31491.0 MiB; UPS 15.868 Wh, mean 568.8 W, peak 900.0 W, 0 failed"
+- `finish`, the lost slices, the small mends and the edits weren't power-logged.

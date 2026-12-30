@@ -5419,3 +5419,13 @@ Human interventions 153; production log 255.
 - **She starts standing** at the end of the slot and sits down on "sat", in place of an empty chair that she is suddenly on.
 - **S10.6: the ring first, then the palm.** A signet can't be seen on an open palm, so the hand comes in thumb up and turns. It is bigger than hers and lit by the hall. The fingers call once, on "back"; she doesn't answer, she only stops trembling.
 - **No glitch in the hand:** the cut list asks for none here.
+
+## 271. The final chorus: fused hands as lost data, and a close-up for "Five and six" (2026-12-30)
+
+Production log 256.
+- **"Maximum drift and fused hands" without a merge:** the brief wants the hands at their most fused here, the human wants the clean merge kept for the ending (human interventions 146). So the hands are ordinary and only the data between two partners is lost.
+- **S11.3a added** (a suffix, no new shot number): in the medium shots the ring is a few pixels wide, and "the same ring on every hand" is the point of the line. Over the second half of S11.3.
+- **The changes run faster there:** ten frames a partner, half a beat.
+- **The slip is the model's failure, not a composite** (human interventions 152), and his clothes don't come back right.
+- **S11.6 is a close shot** in place of the rack from afar: dust and an unopened envelope can't be seen from there on a phone.
+- **`S11.3ak0` lifted:** the one exception here to the render's own brightness (human interventions 137); the plum sleeve and the hands were nearly black.

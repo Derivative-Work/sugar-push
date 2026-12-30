@@ -432,6 +432,17 @@ def finish(s, seed=SEED):
             k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
             n = cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png")), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4)
             cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if C["shots"][s].get("boards"):                                                         # printed things as rendered (the cover card, the envelope in the pocket): {frame: [outlines in 1280 x 720]}; soft edges, the take's own grain kept by its fine detail
+        Q = json.loads((ROOT / C["shots"][s]["boards"]).read_text())
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            k = np.zeros(im.shape[:2], np.float32)
+            for q in Q[str(f)]:
+                cv2.fillPoly(k, [np.round(np.array(q) * im.shape[1] / 1280 * 16).astype(np.int32)], 1.0, cv2.LINE_AA, 4)
+            k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
+            n = cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png"))[:, :, :3], (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+            cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
     if C["shots"][s].get("hold"):                                                           # the tape's pause: one picture from here to the cut's end
         for f in range(b + 1, C["shots"][s]["end"] + 1):
             os.symlink(O / f"final/{s}/{C['shots'][s]['hold']:04d}.png", O / f"final/{s}/{f:04d}.png")

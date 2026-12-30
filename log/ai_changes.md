@@ -474,3 +474,9 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **Wan 2.2:** the signet drawn as a black stone at 6225 and as a plain band at 6253 (first round; not used); wool, sleeve buttons, a cuff and arm hair of its own, kept.
 - **LTX-2.5:** the ring changing from one into the other on the way (first take; not used).
+
+## 36. 2026-12-30 — M5: the final chorus (production log 256)
+
+- **LTX-2.5:** S11.3's partner loses the lower half of his jacket and gets jeans while he is the other man, and keeps them (kept); a gap beside her thumb in S11.3ak4 like a hole (filled).
+- **Wan 2.2:** a copy in a bright yellow shirt in S11.1 (recoloured); garbled exit sign, notice and "Sponsored" (kept); looser stills turned the copies into different people and her hair black (not used).
+- **FLUX.2 [dev]:** the dust as a hard crust with cobwebs on the wall (softened, 72 %, only on the coats).

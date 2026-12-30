@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_take_S11-6_r68dust",
+  "run": {
+    "window": [
+      "2026-12-30T16:12:32-05:00",
+      "2026-12-30T16:14:18-05:00"
+    ],
+    "seconds": 106.3,
+    "gpu": {
+      "energy_wh": 8.935,
+      "samples": 107,
+      "peak_power_w": 579.57,
+      "mean_power_w": 300.7,
+      "peak_mem_mib": 31491.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 15.868,
+      "samples": 64,
+      "failed_samples": 0,
+      "peak_power_w": 900.0,
+      "mean_power_w": 568.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T16:12:35-05:00",
+        "2026-12-30T16:14:16-05:00"
+      ],
+      "seconds": 101.0,
+      "gpu": {
+        "energy_wh": 8.876,
+        "samples": 101,
+        "peak_power_w": 579.57,
+        "mean_power_w": 316.6,
+        "peak_mem_mib": 31491.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 15.689,
+        "samples": 62,
+        "failed_samples": 0,
+        "peak_power_w": 900.0,
+        "mean_power_w": 580.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S11.6 --span 6674-6754 --arms d --seed 139\" \"join S11.6 --span 6674-6754 --arms d --seed 139\""
+    }
+  ]
+}

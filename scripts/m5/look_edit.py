@@ -15,10 +15,14 @@ import animatic as X  # noqa: E402
 ROOT = X.ROOT
 FIN, INS = ROOT / "renders/m5/look/final", ROOT / "renders/m5/animatic"
 W, H = 1920, 1080
+LOOK_INS = {"S11.3a": (6472, 6511)}                   # inserts that exist only in the look (decisions 271): over the cut they stand in, once their pictures are there
 
 
-def picture(s, f):
-    v = X.montage_source(f) if X.montage_jobs(s) else None
+def picture(s, f, whole=False):
+    p = FIN / f"lost/{f:04d}.png"                                                            # (a change of partner with the hands' slices lost: cutdrop.py)
+    if p.exists() and not whole:
+        return cv2.imread(str(p))[:, :, :3], True
+    v = X.montage_source(f) if s not in LOOK_INS and X.montage_jobs(s) else None
     for d in ((FIN / s / f"variant_k{v}", INS / s / f"variant_k{v}/frames") if v is not None else (FIN / s, INS / s / "frames")):
         p = d / f"{f:04d}.png"
         if p.exists():
@@ -62,7 +66,7 @@ def main(a, b, out, mbit):
         order = [(s, *X.shot_range(s)) for s in S["shots"]]
         over = {f: i for s, *_ in order for f, i in X.over_inserts(s).items()}
         for f in range(x, y + 1):
-            s = over.get(f) or next(s for s, p, q in order if p <= f <= q)
+            s = next((i for i, (p, q) in LOOK_INS.items() if p <= f <= q and (FIN / i / f"{f:04d}.png").exists()), None) or over.get(f) or next(s for s, p, q in order if p <= f <= q)
             im, new = picture(s, f)
             im = tape(im, s, f, S)
             n.setdefault(s, [0, 0])[0 if new else 1] += 1

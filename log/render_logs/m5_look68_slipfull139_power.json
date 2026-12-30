@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_slipfull139",
+  "run": {
+    "window": [
+      "2026-12-30T16:05:44-05:00",
+      "2026-12-30T16:07:00-05:00"
+    ],
+    "seconds": 76.0,
+    "gpu": {
+      "energy_wh": 3.759,
+      "samples": 77,
+      "peak_power_w": 573.58,
+      "mean_power_w": 176.0,
+      "peak_mem_mib": 31835.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 6.579,
+      "samples": 38,
+      "failed_samples": 0,
+      "peak_power_w": 747.0,
+      "mean_power_w": 318.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T16:05:47-05:00",
+        "2026-12-30T16:06:57-05:00"
+      ],
+      "seconds": 70.0,
+      "gpu": {
+        "energy_wh": 3.691,
+        "samples": 70,
+        "peak_power_w": 573.58,
+        "mean_power_w": 190.4,
+        "peak_mem_mib": 31835.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 6.226,
+        "samples": 34,
+        "failed_samples": 0,
+        "peak_power_w": 747.0,
+        "mean_power_w": 337.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S11.3ke --span 6431-6479 --arms hl --seed 139\" \"join S11.3ke --span 6431-6479 --arms hl --seed 139\""
+    }
+  ]
+}

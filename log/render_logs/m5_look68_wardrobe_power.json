@@ -1,0 +1,56 @@
+{
+  "name": "m5_look68_wardrobe",
+  "run": {
+    "window": [
+      "2026-12-30T11:12:50-05:00",
+      "2026-12-30T11:15:06-05:00"
+    ],
+    "seconds": 136.2,
+    "gpu": {
+      "energy_wh": 0.71,
+      "samples": 137,
+      "peak_power_w": 24.06,
+      "mean_power_w": 18.8,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 19.0
+    },
+    "ups": {
+      "energy_wh": 7.055,
+      "samples": 137,
+      "failed_samples": 0,
+      "peak_power_w": 279.0,
+      "mean_power_w": 186.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T11:12:53-05:00",
+        "2026-12-30T11:15:04-05:00"
+      ],
+      "seconds": 131.0,
+      "gpu": {
+        "energy_wh": 0.68,
+        "samples": 131,
+        "peak_power_w": 24.06,
+        "mean_power_w": 18.8,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 19.0
+      },
+      "ups": {
+        "energy_wh": 6.831,
+        "samples": 131,
+        "failed_samples": 0,
+        "peak_power_w": 279.0,
+        "mean_power_w": 188.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=2 CAGE_LOG=renders/m5/look68/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r68/kits68.sh \"f6 S11.1 6311 6351 6\" \"f5 S11.2 6351 6391 5\" \"f4 S11.2 6392 6432 4\" \"f2 S11.6a 6754 6794 2\" \"f6b S11.6a 6795 6819 6\" \"fd4 S11.4 6512 6592\" \"fd8 S11.8 7018 7082\""
+    }
+  ]
+}
