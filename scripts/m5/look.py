@@ -18,7 +18,7 @@ import numpy as np
 
 cv2.setNumThreads(1)                                                                        # (OpenCV's own threads and the forked workers below hang each other)
 ROOT = Path(__file__).resolve().parents[2]
-C = json.loads((ROOT / "config/m5_look.json").read_text())
+C = json.loads((ROOT / os.environ.get("M5_LOOK", "config/m5_look.json")).read_text())
 O = ROOT / C["out"]
 AN = ROOT / "renders/m5/animatic"
 SEED = json.loads((ROOT / "config/seeds.json").read_text())["m5_looktest3"][1]

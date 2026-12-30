@@ -59,6 +59,7 @@ def ltx(K, seed, vid, still, ctl, prompt, neg, n):
 
 def l2r(K, seed, layout, stills, prompt, neg, n, half=None):
     """LTX-2.5 with Layout to Render, its makers' two stages (960 x 544 in 8 steps, then 1920 x 1088 in 3): the layout clip gives the movement, the stills (each at its own frame, -1 = the first) the look.
+    size, sig, sig2: another size and other noise steps (S8.3, human interventions 152: an old model's failure made by working as small as the old ones did)
     half: a finished half-size clip of the same frames; only the second stage is run, over it (a long take in one go at half size, then in pieces at 1080p)"""
     G, o = L3.G, L3.o
     g = G()
@@ -80,13 +81,13 @@ def l2r(K, seed, layout, stills, prompt, neg, n, half=None):
         s = g.add("SamplerCustomAdvanced", noise=o(g.add("RandomNoise", noise_seed=seed)), guider=o(g.add("CFGGuider", model=o(ic), positive=o(q, 0), negative=o(q, 1), cfg=1.0)), sampler=o(g.add("KSamplerSelect", sampler_name="euler_ancestral")),
                   sigmas=o(g.add("ManualSigmas", sigmas=sig)), latent_image=o(q, 2))
         return o(g.add("LTXVCropGuides", positive=o(q, 0), negative=o(q, 1), latent=o(s)), 2)
-    one = o(g.add("VAEEncode", pixels=o(g.add("GetVideoComponents", video=o(g.add("LoadVideo", file=half)))), vae=vae)) if half else sample(guides(o(g.add("EmptyLTXVLatentVideo", width=960, height=544, length=n, batch_size=1))), ", ".join(str(x) for x in VT.SIG))
+    one = o(g.add("VAEEncode", pixels=o(g.add("GetVideoComponents", video=o(g.add("LoadVideo", file=half)))), vae=vae)) if half else sample(guides(o(g.add("EmptyLTXVLatentVideo", width=K.get("size", [960, 544])[0], height=K.get("size", [960, 544])[1], length=n, batch_size=1))), ", ".join(str(x) for x in K.get("sig", VT.SIG)))
     if K.get("stages", 2) == 1:
         dec = g.add("VAEDecodeTiled", samples=one, vae=vae, tile_size=512, overlap=64, temporal_size=128, temporal_overlap=32)
         g.add("SaveVideo", video=o(g.add("CreateVideo", images=o(dec), fps=30.0)), filename_prefix="m5/look5_l2r", format="mp4", **{"format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": 6.})
         return g.g
     two = o(g.add("LTXVLatentUpsampler", samples=one, upscale_model=o(g.add("LatentUpscaleModelLoader", model_name="ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors")), vae=vae))
-    end = sample(guides(two), "0.909375, 0.725, 0.421875, 0.0")
+    end = sample(guides(two), K.get("sig2", "0.909375, 0.725, 0.421875, 0.0"))
     dec = g.add("VAEDecodeTiled", samples=end, vae=vae, tile_size=512, overlap=64, temporal_size=128, temporal_overlap=32)
     g.add("SaveVideo", video=o(g.add("CreateVideo", images=o(dec), fps=30.0)), filename_prefix="m5/look5_l2r", format="mp4", **{"format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": 6.})
     return g.g

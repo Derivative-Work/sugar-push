@@ -50006,3 +50006,26 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - `m5_look_stills_S8-3m2_S8-3m3_mm2`: "Power, whole run: 738 s; GPU 89.235 Wh, mean 434.6 W, peak 580.4 W, peak 31011.0 MiB; UPS 119.95 Wh, mean 682.5 W, peak 765.0 W, 9 failed"
 - `m5_look_take_S8-3m2_S8-3m3_mt1`: "Power, whole run: 212 s; GPU 19.591 Wh, mean 332.7 W, peak 580.27 W, peak 32035.0 MiB; UPS 29.22 Wh, mean 582.2 W, peak 774.0 W, 2 failed"
 - `m5_look65_silver1` gave no picture. `finish`, `melt`, the tests and the edits weren't power-logged.
+
+## 254. 2026-12-30 — M5: "Partner 5" (S8.3) as the generator's own failure instead of a composite (decisions 269; human interventions 152; LTX-2.5)
+
+08:36 to 09:02. Frames 4689-4768. Sent: `renders/m5/look/reel/melt_d.mp4` (A, in the cut now), `melt_d_alt.mp4` (B), `partner5_phone_A_B.mp4` (both at 426 x 240, 150 kbit/s).
+
+- **Nothing is laid over anything.** The generator gets start pictures that disagree about who he is, our render's movement, which never changes, and a first stage of only 576 x 320 instead of 960 x 544. It has to get from one man to the other by itself.
+- **A (`S8.3nf`):** himself at 4689, the silver-bearded man of 253 at 4716, himself again (the drifted face of the version before) at 4748. The beard starts as a tuft on the chin, the hairline dissolves and grows back, a wisp stays on his lip, and he ends with other hair and another collar.
+- **B (`S8.3na`):** himself, the silver man, the bald man; his hair slides back over his skull and is never quite gone.
+- **Fourteen takes** (`t1`, `t2`; seeds 138 to 140), compared by eye: one still only, at 448 x 256 and 576 x 320, kept him whole (his face alone drifted); a weaker guide lost the colour; three stills at full size worked but tidier; stills of one wrong man only changed him in a few frames, like a cut.
+- **Full detail** (`t3`): the second stage run alone over the small take (scaled to 960 x 544), from 0.725 instead of 0.909, which redraws less and keeps the slow slipping.
+- **Finish** as always (light, the ring). `look.py` now reads its config from `M5_LOOK` if that is set. The first finish missed the ring (its log goes by the shot's name); put on afterwards, in 79 of 80 frames.
+- **Full quality:** `renders/m5/look/reel/to_review_1m40_to_3m13_c.mp4` (as in 252, with A; 2,783 frames, no decoding errors, picture and sound start at 0), in place of `_b`.
+- Scripts: `blender/shotfix/look/r66/` (`setup.py`, `take.sh`, `fin.sh`, `edit_with.py`, sheets).
+
+**Checked:** movement kept / off A .86/.29, B .86/.31 (before 253: .86/.27). Floor sparkle A 7.75 %, B 8.89 % (before 253: 6.80 %). Phone size: his head differs from the shot's start by up to 14.0 levels at 240p where he is the old man (at that moment 11.3 before 253). Six moments of each close up (his head, the hands, her): hands open and whole, nothing that reads as a wound.
+
+**Faults left:** the exit sign is an empty or scribbled plate (our letters are left off here, they landed in the wrong place). B: a woman comes out of nothing by the coats, a second fitting on the balcony. In A the change is over by 4744, the last second is calm.
+
+**Power**
+- `m5_look66_t1`: "Power, whole run: 286 s; GPU 26.061 Wh, mean 326.9 W, peak 582.38 W, peak 32035.0 MiB; UPS 39.361 Wh, mean 477.5 W, peak 774.0 W, 5 failed"
+- `m5_look66_t2`: "Power, whole run: 271 s; GPU 18.245 Wh, mean 241.5 W, peak 579.5 W, peak 32035.0 MiB; UPS 30.552 Wh, mean 421.3 W, peak 774.0 W, 1 failed"
+- `m5_look66_t3`: "Power, whole run: 181 s; GPU 18.71 Wh, mean 370.1 W, peak 578.24 W, peak 31843.0 MiB; UPS 26.436 Wh, mean 493.1 W, peak 747.0 W, 5 failed"
+- The finish, the checks and the edits weren't power-logged.

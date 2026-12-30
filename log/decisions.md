@@ -5402,3 +5402,10 @@ Human interventions 151; production log 253.
 - **He ends as another man** and the next shots go back to the copies' one face: nothing in the hall takes notice.
 - **Two faces share a head, but never a wound:** no torn skin, the old face stays attached and sinks in.
 - **This merge is clean, not hidden in lost data:** the rule of human interventions 146 is about the joined hands. Only S8.3 is changed; chorus 2's and verse 3's quieter drift stays.
+
+## 269. "Partner 5": the melt is a real failure of a real model, not an effect (2026-12-30)
+
+Human interventions 152; production log 254. Replaces 268's way of doing it.
+- **An editor stages a change; a model loses track.** So no layers, no pushed or sagging face, no two faces in one head: contradicting pictures and too small a canvas, and what comes out is used.
+- **A is in the cut:** he slips and comes back nearly right. No row of finished men, no destination; and the next shots have the dark-haired copy again.
+- **The errors aren't only his:** the room's small mistakes stay (coat, poster, sign), as an old model makes them everywhere. The Follow, the hands and the ring stay whole.

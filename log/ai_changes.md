@@ -464,3 +464,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **Wan 2.2, the stills:** asked in words alone for a silver-bearded, a bald and a long-haired blond man, it kept our render's short dark hair every time (one got a moustache). With the guides changed: the exit sign as a pink spot on the silver man's brow (4689; toned down), green in one still; other people in the far rows, not used.
 - **LTX-2.5:** a thin fitting on the wall that stood on the bald head like a spike (evened out); blue-green boxes under the balcony (mostly outside the part used).
+
+## 34. 2026-12-30 — M5: S8.3, mistakes kept on purpose (production log 254)
+
+- **LTX-2.5, kept:** the beard and hair coming and going, the wisp on his lip, his collar and lapel changing, a wire edge on his jacket, the exit sign without letters, the poster's picture changing.
+- **Not used:** a grey take (the guide at .55), a green and a pink exit sign, a stranger by the coats (B only).

@@ -1860,3 +1860,10 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Yes, let's try a stronger melt there -- it looks great at full resolution and bitrate but it's probably going to be lost at higher compression levels/smaller screens"
 - **Done by the agent:** S8.3 again with three men told apart by outline; checked at phone size; production log 253, decisions 268.
 - **Still open:** the word on the new S8.3, and on chorus 2, verse 3, the rest of the melt and the breakdown.
+
+## 152. 2026-12-30 — "Partner 5" reads too intentional
+
+- **Shown:** `melt_c.mp4`, `partner5_phone_before_after.mp4` (production log 253); asked whether the melt is strong enough or goes too far.
+- **What** (verbatim): "It's reading too intentional rather than an effect of an old model - keep trying but I know the line I'm going for is razor thin"
+- **Done by the agent:** the composite dropped; the generator made to lose him by itself; two versions sent; production log 254, decisions 269.
+- **Still open:** A or B or neither; and the word on chorus 2, verse 3, the rest of the melt and the breakdown.

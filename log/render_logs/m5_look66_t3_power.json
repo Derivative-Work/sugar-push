@@ -1,0 +1,56 @@
+{
+  "name": "m5_look66_t3",
+  "run": {
+    "window": [
+      "2026-12-30T08:50:44-05:00",
+      "2026-12-30T08:53:45-05:00"
+    ],
+    "seconds": 181.1,
+    "gpu": {
+      "energy_wh": 18.71,
+      "samples": 182,
+      "peak_power_w": 578.24,
+      "mean_power_w": 370.1,
+      "peak_mem_mib": 31843.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 26.436,
+      "samples": 76,
+      "failed_samples": 5,
+      "peak_power_w": 747.0,
+      "mean_power_w": 493.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T08:50:47-05:00",
+        "2026-12-30T08:53:43-05:00"
+      ],
+      "seconds": 176.0,
+      "gpu": {
+        "energy_wh": 18.655,
+        "samples": 176,
+        "peak_power_w": 578.24,
+        "mean_power_w": 381.7,
+        "peak_mem_mib": 31843.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 26.38,
+        "samples": 75,
+        "failed_samples": 5,
+        "peak_power_w": 747.0,
+        "mean_power_w": 498.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S8.3nf --span 4689-4769 --arms hs --seed 139\" \"run S8.3nf --span 4689-4769 --arms hl --seed 139\" \"run S8.3na --span 4689-4769 --arms hl --seed 139\""
+    }
+  ]
+}
