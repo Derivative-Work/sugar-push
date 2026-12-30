@@ -1846,3 +1846,10 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "Yes you can delete the superseded trires"
 - **Done by the agent:** the folder deleted, 10,027 files, 8.68 GiB (list with checksums: `log/deleted/2026-12-30_look_replaced_tries.txt.gz`). About 3 GB of it was retouches of verse 1 and 2 shots, which the question had not said. All 73 finished shots checked complete before.
 - **Still open:** whether the changing faces should be subtler or stronger.
+
+## 150. 2026-12-30 — The melt's and the breakdown's replaced tries may be deleted; full-quality copies
+
+- **Shown before:** `breakdown_c.mp4`; asked: whether the faces in S8.3 should melt more plainly, and "May I delete the replaced tries in `renders/m5/look/old`?" (6.1 GB, named as the melt's and the breakdown's).
+- **What** (verbatim): "Yes, you may delete the replaced tries. Where do I find the full-quality copies of what needs to be reviewed"
+- **Done by the agent:** the folder deleted, 5,617 files and 2,179 links, 6.59 GiB counted file by file (list with checksums: `log/deleted/2026-12-30_look_replaced_tries_2.txt.gz`). Checked before: every frame from 322 to 5781 has its finished picture, and nothing links into the folder. One full-quality file of the four sections that wait for a word, `renders/m5/look/reel/to_review_1m40_to_3m13.mp4`; production log 252.
+- **Still open:** the word on chorus 2, verse 3, the melt and the breakdown; S8.3's faces.

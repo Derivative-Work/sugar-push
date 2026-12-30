@@ -49969,3 +49969,13 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - `m5_look_stills_S9-5_b6e`: "Power, whole run: 120 s; GPU 13.204 Wh, mean 393.1 W, peak 580.22 W, peak 30545.0 MiB; UPS 18.185 Wh, mean 656.1 W, peak 756.0 W, 2 failed"
 - `m5_look_take_S9-1_S9-2_S9-3_S9-4_S9-5_S9-6_S9-7_S9-8_S9-9_a64`: "Power, whole run: 936 s; GPU 86.468 Wh, mean 332.4 W, peak 581.17 W, peak 32035.0 MiB; UPS 143.763 Wh, mean 555.6 W, peak 900.0 W, 5 failed"
 - `m5_look64_try1` gave a picture for one of its five staged shots (frames outside the host shot). `light2.py`, `finish`, `mosh`, the probes and the edits weren't power-logged.
+
+## 252. 2026-12-30 — M5: one full-quality file of 1:40 to 3:13 for review; the text layer's first frame (human interventions 150; ffmpeg, no generation)
+
+07:03 to 07:15. `renders/m5/look/reel/to_review_1m40_to_3m13.mp4`: frames 2999-5781 (chorus 2, verse 3, the melt, the breakdown), 1920 x 1080, 30 fps, H.264 at 37 Mbit/s, AAC at 320 kbit/s, 433 MB. Too big to send (30 MiB limit); the sections' own files are at 6 to 14 Mbit/s.
+
+- **Steps:** `look_edit.py <part> <out> --mbit 40` for 2999-3500, 3501-4002, 4003-4466, 4467-4971, 4972-5400 and 5401-5781, side by side; joined without encoding again (`ffmpeg -f concat`, pictures only), the sound cut once from the filtered master.
+- **Fault found and mended in `look_edit.py`:** a part whose start rounds up at four decimals (2999) skipped one frame of the text layer, so its text came one frame early, and an edit running on into the next slice stopped with an error. It now seeks half a frame before. `chorus2_a.mp4` and `chorus2_a_small.mp4`, as sent, have the text one frame (33 ms) early; the new file has it right. The other sections' starts round down and weren't touched.
+- **Checked:** 2,783 frames, evenly spaced, no decoding errors; picture and sound both start at 0; the sound matches the master (offset 0 ms); four frames against the finished pictures: 1.5 to 1.6 levels off on average, text included, no colour shift above 1.3 levels.
+- **Deleted, as allowed:** `renders/m5/look/old` (human interventions 150), with `scratch/m5_review/r65/del150.py`, copied to `blender/shotfix/look/r65/`.
+- Not power-logged (encoding only).
