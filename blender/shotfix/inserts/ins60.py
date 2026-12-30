@@ -226,9 +226,32 @@ def clock():
     print("INS60 clock at", C, flush=True); (R_ / f"scratch/m5_review/r60/clock_{SETF}.json").write_text(json.dumps(C))
 
 
+def phone():
+    """her phone on a chair at the floor's edge: somebody calls (the name blurred); it buzzes itself a little across the velvet, the dancing goes on behind it"""
+    sc = bpy.context.scene; CH = [o for o in bpy.data.objects if "chair_" in o.name and o.type == "MESH" and not o.hide_render]
+    if not any(o.name.endswith(SET["chair"]) for o in CH): print("INS60 chairs", [(o.name, [round(v, 2) for v in o.matrix_world.translation], round(math.degrees(o.matrix_world.to_euler().z))) for o in CH], flush=True)
+    c = next(o for o in CH if o.name.endswith(SET["chair"])); W = c.matrix_world.copy(); print("INS60 chair", c.name, [round(v, 2) for v in W.translation], round(math.degrees(W.to_euler().z)), flush=True)
+    a_, h_ = .0735 / 2, .1525 / 2; r_ = .011; t_ = .0082
+    def slab(name, a, h, z0, z1, r, mat):
+        ring = [(sx * (a - r) + r * math.cos(q), sy * (h - r) + r * math.sin(q)) for sx, sy, q0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for q in [math.radians(q0 + k * 11.25) for k in range(9)]]; n = len(ring)
+        return mesh(name, [(x, y, z0) for x, y in ring] + [(x, y, z1) for x, y in ring], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], mat)
+    body = matte("ph_body", (.012, .012, .014), .22); body.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .3; o = slab("ph60", a_, h_, 0, t_, r_, body)
+    m = bpy.data.materials.new("ph_screen"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(str(R_ / "renders/m5/look62/phone/screen.png")); nt.links.new(im.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = SET.get("glow", 2.0); b.inputs["Base Color"].default_value = (.004, .004, .005, 1); b.inputs["Roughness"].default_value = .08
+    a2, h2 = a_ - .0024, h_ - .0024; s = mesh("ph60_screen", [(-a2, -h2, t_ + .0002), (a2, -h2, t_ + .0002), (a2, h2, t_ + .0002), (-a2, h2, t_ + .0002)], [(0, 1, 2, 3)], m); uv = s.data.uv_layers.new(name="uv")
+    for l, q in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))): l.uv = q
+    s.parent = o; L, T = W @ Vector(SET["cam_at"]), W @ Vector(SET["cam_to"]); at = Vector(SET["on"]); d = (W.inverted() @ L - at); yaw = math.atan2(-d.y, -d.x) - math.pi / 2 + math.radians(SET.get("turn", 12)); import random as _r; rr = _r.Random(json.loads((R_ / "config/seeds.json").read_text()).get("main", 41))
+    o.rotation_mode = "XYZ"; run = 0
+    for i, f in enumerate(range(F0, F1 + 9)):
+        on = (i % SET["buzz"][1]) < SET["buzz"][0]; run += on; k = (1 if i % 2 else -1) * on
+        X = W @ Matrix.Translation(at + Vector((.00011 * run + .0006 * k, .00005 * run + .0004 * k * rr.uniform(-1, 1), .0003 * on))) @ Matrix.Rotation(yaw + math.radians(.10 * run + .55 * k), 4, "Z"); o.location = X.translation; o.rotation_euler = X.to_euler(); o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+    F_ = W @ at; camera(L, T, SET["lens"], (F_ - L).length, SET["fstop"], SET.get("move")); from bpy_extras.object_utils import world_to_camera_view as wcv; Q = {}
+    for f in range(F0, F1 + 1): sc.frame_set(f); bpy.context.view_layer.update(); Q[f] = [[round(p_.x * 1920, 1), round((1 - p_.y) * 1080, 1)] for p_ in (wcv(sc, ST["cam60"], s.matrix_world @ v.co) for v in s.data.vertices)]
+    (R_ / f"scratch/m5_review/r62/screen_{SETF}.json").write_text(json.dumps(Q)); (R_ / f"renders/m5/look60/pts/{SETF.split('_')[1]}.json").write_text(json.dumps({"hands": {f: [] for f in range(F0, F1 + 9)}, "heads": {}})); print("INS60 screen at", Q[F0], Q[F1], flush=True)
+
+
 _base = base
 def base():
-    sc = bpy.context.scene; f = sc.frame_current; _base(); {"feed": feed, "dj": dj, "note": note, "band": band, "clock": clock}[MODE](); sc.frame_set(f); bpy.context.view_layer.update()      # (back to the frame being rendered: the first one came out in the last pose)
+    sc = bpy.context.scene; f = sc.frame_current; _base(); {"feed": feed, "dj": dj, "note": note, "band": band, "clock": clock, "phone": phone}[MODE](); sc.frame_set(f); bpy.context.view_layer.update()      # (back to the frame being rendered: the first one came out in the last pose)
 
 
 _render = render

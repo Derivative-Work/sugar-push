@@ -1,0 +1,56 @@
+{
+  "name": "m5_look62_cam2",
+  "run": {
+    "window": [
+      "2026-12-29T22:00:39-05:00",
+      "2026-12-29T22:02:45-05:00"
+    ],
+    "seconds": 126.1,
+    "gpu": {
+      "energy_wh": 1.288,
+      "samples": 127,
+      "peak_power_w": 306.99,
+      "mean_power_w": 36.7,
+      "peak_mem_mib": 12156.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 6.637,
+      "samples": 120,
+      "failed_samples": 1,
+      "peak_power_w": 495.0,
+      "mean_power_w": 180.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-29T22:00:42-05:00",
+        "2026-12-29T22:02:42-05:00"
+      ],
+      "seconds": 120.0,
+      "gpu": {
+        "energy_wh": 1.235,
+        "samples": 120,
+        "peak_power_w": 306.99,
+        "mean_power_w": 37.3,
+        "peak_mem_mib": 12156.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 6.009,
+        "samples": 115,
+        "failed_samples": 1,
+        "peak_power_w": 495.0,
+        "mean_power_w": 183.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scripts/m5/capped.sh 26 bash scratch/m5_review/r62/ct2.sh'"
+    }
+  ]
+}

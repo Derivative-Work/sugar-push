@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-29T21:57:53-05:00	2026-12-29T21:58:54-05:00	HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scripts/m5/capped.sh 24 bash scratch/m5_review/r62/ph.sh 4306,4330 renders/m5/look62/t/ph2 --look51 scratch/m5_review/r56/look56_clear.json --traced 48'

@@ -441,6 +441,34 @@
    ],
    "rot_deg": null,
    "lens": 35
+  },
+  "S7.3": {
+   "loc": [
+    5.4,
+    -12.6,
+    1.5
+   ],
+   "target": [
+    0.9,
+    -9.9,
+    1.15
+   ],
+   "rot_deg": null,
+   "lens": 32
+  },
+  "S7.4": {
+   "loc": [
+    5.9,
+    -2.62,
+    1.75
+   ],
+   "target": [
+    27.0,
+    -0.07,
+    1.6
+   ],
+   "rot_deg": null,
+   "lens": 48
   }
  },
  "ending": {
@@ -535,6 +563,7 @@
  "frame_shift": {
   "_doc": "the picture moved up by this share of its width, camera and lens as they are (human interventions 148): the new lead's face was cut off where it is to drift",
   "S6.3": 0.115,
-  "S6.8": 0.1
+  "S6.8": 0.1,
+  "S7.1": -0.12
  }
 }

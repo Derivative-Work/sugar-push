@@ -6534,3 +6534,735 @@ A still shot from high above, straight down on the dance floor of the same faded
 ```
 A close shot from above, long lens, the camera drifting slowly, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Then they turn and come apart. Behind them nothing but the dull boards. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
 ```
+
+## assets/gen/m5/look/S7.1_4003-4019_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:28:49
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4003, 4019]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with dark brown skin and short dark hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4067-4083_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:30:35
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4067, 4083]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with dark brown skin and short dark hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4084-4100_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:32:20
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+- shot: "S7.2"
+- song_frames: [4084, 4100]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about thirty, narrow and smooth, with very short, tight black curls, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4116-4132_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:34:06
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+- shot: "S7.2"
+- song_frames: [4116, 4132]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short, tight natural curls just going grey, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2a_4114-4130_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:35:50
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, sharp focus, sharp face, text, hat, cap"
+- shot: "S7.2a"
+- song_frames: [4114, 4130]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still shot, completely out of focus, soft round blur over the whole picture, of a man sitting alone at a small round corner table in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A small lamp with a cream shade lights the table's old cloth; he bends over a small notebook and writes in it with a pencil, his face in shadow, short dark hair, a black jumper, on a red velvet chair; behind him darkness and a dark red drape. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.3_4144-4160_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:37:36
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, printed box, logo on the box, text, tape labels"
+- shot: "S7.3"
+- song_frames: [4144, 4160]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still mid-shot at eye level from the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim man of middle height, bare-headed, his face is that of a white man of about thirty-five, narrow, clean-shaven, tired, with short dark hair, in a dark plum cotton shirt open at the collar with long sleeves, plain black trousers and pale canvas shoes, a plain gold signet ring on his right forefinger, walks slowly toward us and off the floor, carrying a plain closed brown cardboard box in front of him in both hands. Behind him in the middle of the empty floor a Black woman of about sixty with dark brown skin and short dark hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone, her arms hanging, and looks after him. Further back on the right a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them. On the left a plain small table; at the back plum walls with dark red drapes, small tables with red chairs, wall lamps, one of them cold white, a tarnished gilded balcony with strings of bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.3_4186-4202_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:39:21
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, printed box, logo on the box, text, tape labels"
+- shot: "S7.3"
+- song_frames: [4186, 4202]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still mid-shot at eye level from the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim man of middle height, bare-headed, his face is that of a white man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short dark hair, in a dark plum cotton shirt open at the collar with long sleeves, plain black trousers and pale canvas shoes, a plain gold signet ring on his right forefinger, walks slowly toward us and off the floor, carrying a plain closed brown cardboard box in front of him in both hands. Behind him in the middle of the empty floor a Black woman of about sixty with dark brown skin and short dark hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone, her arms hanging, and looks after him. Further back on the right a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them. On the left a plain small table; at the back plum walls with dark red drapes, small tables with red chairs, wall lamps, one of them cold white, a tarnished gilded balcony with strings of bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.4_4225-4241_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:41:06
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, people close to us, second lit window, daylight"
+- shot: "S7.4"
+- song_frames: [4225, 4241]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still shot at night from inside the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, through a tall old window, straight across a narrow city street at the plain brick wall of an old apartment building with stone window sills and one stone ledge. The room on our side is almost black: a plum wall, a dark red velvet drape hanging in heavy folds on each side of the window, dark painted window bars out of focus close to us, a worn wooden sill. The flat, simple windows opposite are dark glass; only one, right of the middle, is lit, cold deep blue: in it a man sits quite still at a desk before a bright white screen, a small dark silhouette seen from the side. The low part of our own window pane is fogged by the warm air inside, soft and milky, with a few fine drops; a dull round reflection of a lamp in the glass. Quiet, empty, dim. Shot on fast film at the light that is there, nothing added. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.5_4346-4362_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:42:51
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+- shot: "S7.5"
+- song_frames: [4346, 4362]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A steady full shot, long lens, the camera turning very slowly, of a West Coast Swing couple in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. Nearer to us, seen from behind, a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; behind her, facing her and us, a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short, tight natural curls just going grey, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands low between them, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; she steps in toward him in small steps, their palms push softly, and she goes back toward us. Behind them a plum wall with tall dark windows between dark red drapes, wall lamps, some cold white, small tables with red chairs; through the window on the far left, across the street, one small window lit cold blue. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.5_4386-4402_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:44:36
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+- shot: "S7.5"
+- song_frames: [4386, 4402]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A steady full shot, long lens, the camera turning very slowly, of a West Coast Swing couple in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. Nearer to us, seen from behind, a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; behind her, facing her and us, a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about forty, long and bony, with high cheekbones, hollow cheeks and a high hairline with short, tight natural black curls, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands low between them, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; she steps in toward him in small steps, their palms push softly, and she goes back toward us. Behind them a plum wall with tall dark windows between dark red drapes, wall lamps, some cold white, small tables with red chairs; through the window on the far left, across the street, one small window lit cold blue. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.5a_4306-4322_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:46:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hand, fingers, sharp background, cable, camera lenses, second phone"
+- shot: "S7.5a"
+- song_frames: [4306, 4322]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close shot, macro lens, very shallow focus, of a black mobile phone lying on the seat of an old chair of faded, dusty red velvet at the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Its screen glows deep cold blue, a blurred white name on it, one small round red button and one small round green button; the blue light falls on the nap of the velvet beside it. Far out of focus behind it the shining dance floor and the legs of a dancing couple; on the right the chair's back, a black steel rod and a dark red cushion. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.6_4406-4422_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:48:07
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, smile, blue skin, make-up, earrings, bob haircut, short hair"
+- shot: "S7.6"
+- song_frames: [4406, 4422]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A very close shot with a very long lens, shallow focus, the camera following her slowly, of the face of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, in profile to the left, her very long dark-brown hair loose down her back to her waist, in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A cold deep blue light from below, as from a screen held low out of the picture, lies on her chin, her throat, the underside of her nose and her collar; the rest of her face is dark. She looks up at somebody, tired, awake, her lips closed. Real skin: pores, fine lines round the eyes. Far out of focus behind her a person in a dark jacket, a small table, a tiny bright white light. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.6_4440-4456_st_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T22:49:52
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, smile, blue skin, make-up, earrings, bob haircut, short hair"
+- shot: "S7.6"
+- song_frames: [4440, 4456]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A very close shot with a very long lens, shallow focus, the camera following her slowly, of the face of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, in profile to the left, her very long dark-brown hair loose down her back to her waist, in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A cold deep blue light from below, as from a screen held low out of the picture, lies on her chin, her throat, the underside of her nose and her collar; the rest of her face is dark. She looks up at somebody, tired, awake, her lips closed. Real skin: pores, fine lines round the eyes. Far out of focus behind her a person in a dark jacket, a small table, a tiny bright white light. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4084-4100_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T22:52:32
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4084, 4100]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about thirty, narrow and smooth, with very short, tight black curls, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4116-4132_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T22:54:18
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4116, 4132]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short, tight natural curls just going grey, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.3_4144-4160_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T22:56:03
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, printed box, logo on the box, text, tape labels, light skin on the woman in the black jacket, long hair on the woman in the black jacket"
+- shot: "S7.3"
+- song_frames: [4144, 4160]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still mid-shot at eye level from the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim man of middle height, bare-headed, his face is that of a white man of about thirty-five, narrow, clean-shaven, tired, with short dark hair, in a dark plum cotton shirt open at the collar with long sleeves, plain black trousers and pale canvas shoes, a plain gold signet ring on his right forefinger, walks slowly toward us and off the floor, carrying a plain closed brown cardboard box in front of him in both hands. Behind him in the middle of the empty floor a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone, her arms hanging, and looks after him. Further back on the right a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them. On the left a plain small table; at the back plum walls with dark red drapes, small tables with red chairs, wall lamps, one of them cold white, a tarnished gilded balcony with strings of bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.3_4186-4202_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T22:57:48
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, printed box, logo on the box, text, tape labels, light skin on the woman in the black jacket, long hair on the woman in the black jacket"
+- shot: "S7.3"
+- song_frames: [4186, 4202]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still mid-shot at eye level from the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim man of middle height, bare-headed, his face is that of a white man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short dark hair, in a dark plum cotton shirt open at the collar with long sleeves, plain black trousers and pale canvas shoes, a plain gold signet ring on his right forefinger, walks slowly toward us and off the floor, carrying a plain closed brown cardboard box in front of him in both hands. Behind him in the middle of the empty floor a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone, her arms hanging, and looks after him. Further back on the right a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them. On the left a plain small table; at the back plum walls with dark red drapes, small tables with red chairs, wall lamps, one of them cold white, a tarnished gilded balcony with strings of bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4003-4019_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T22:59:33
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4003, 4019]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4067-4083_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T23:01:19
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4067, 4083]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4084-4100_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T23:03:21
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4084, 4100]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about thirty, narrow and smooth, with very short, tight black curls, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4116-4132_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T23:05:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4116, 4132]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short, tight natural curls just going grey, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4003-4019_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T23:07:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4003, 4019]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4067-4083_sf_s139.mp4
+
+- job: m5l5; seed 139; 2026-12-29T23:09:22
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4067, 4083]
+- arm: "sf"
+- model: "vace"
+- control: "gray"
+- strength: 0.5
+- sigma: 0.95
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 14
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4003-4083_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:12:09
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4003, 4083]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4084-4148_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:13:39
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4084, 4148]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2a_4114-4138_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:14:52
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, sharp focus, sharp face, text, hat, cap"
+- shot: "S7.2a"
+- song_frames: [4114, 4138]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A still shot, completely out of focus, soft round blur over the whole picture, of a man sitting alone at a small round corner table in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A small lamp with a cream shade lights the table's old cloth; he bends over a small notebook and writes in it with a pencil, his face in shadow, short dark hair, a black jumper, on a red velvet chair; behind him darkness and a dark red drape. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.3_4144-4224_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:15:41
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, printed box, logo on the box, text, tape labels, light skin on the woman in the black jacket, long hair on the woman in the black jacket"
+- shot: "S7.3"
+- song_frames: [4144, 4224]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A still mid-shot at eye level from the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim man of middle height, as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same, in a dark plum cotton shirt open at the collar with long sleeves, plain black trousers and pale canvas shoes, a plain gold signet ring on his right forefinger, walks slowly toward us and off the floor, carrying a plain closed brown cardboard box in front of him in both hands. Behind him in the middle of the empty floor a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone, her arms hanging, and looks after him. Further back on the right a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them. On the left a plain small table; at the back plum walls with dark red drapes, small tables with red chairs, wall lamps, one of them cold white, a tarnished gilded balcony with strings of bulbs. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.4_4225-4305_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:17:10
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, people close to us, second lit window, daylight"
+- shot: "S7.4"
+- song_frames: [4225, 4305]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A still shot at night from inside the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, through a tall old window, straight across a narrow city street at the plain brick wall of an old apartment building with stone window sills and one stone ledge. The room on our side is almost black: a plum wall, a dark red velvet drape hanging in heavy folds on each side of the window, dark painted window bars out of focus close to us, a worn wooden sill. The flat, simple windows opposite are dark glass; only one, right of the middle, is lit, cold deep blue: in it a man sits quite still at a desk before a bright white screen, a small dark silhouette seen from the side. The low part of our own window pane is fogged by the warm air inside, soft and milky, with a few fine drops; a dull round reflection of a lamp in the glass. Quiet, empty, dim. Shot on fast film at the light that is there, nothing added. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.5_4346-4410_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:18:39
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+- shot: "S7.5"
+- song_frames: [4346, 4410]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A steady full shot, long lens, the camera turning very slowly, of a West Coast Swing couple in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. Nearer to us, seen from behind, a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; behind her, facing her and us, a slim, tall Black man with dark brown skin, as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands low between them, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; she steps in toward him in small steps, their palms push softly, and she goes back toward us. Behind them a plum wall with tall dark windows between dark red drapes, wall lamps, some cold white, small tables with red chairs; through the window on the far left, across the street, one small window lit cold blue. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.5a_4306-4346_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:19:54
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hand, fingers, sharp background, cable, camera lenses, second phone"
+- shot: "S7.5a"
+- song_frames: [4306, 4346]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A close shot, macro lens, very shallow focus, of a black mobile phone lying on the seat of an old chair of faded, dusty red velvet at the edge of the dance floor of the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. Its screen glows deep cold blue, a blurred white name on it, one small round red button and one small round green button; the blue light falls on the nap of the velvet beside it. Far out of focus behind it the shining dance floor and the legs of a dancing couple; on the right the chair's back, a black steel rod and a dark red cushion. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.6_4406-4470_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:20:55
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, smile, blue skin, make-up, earrings, bob haircut, short hair"
+- shot: "S7.6"
+- song_frames: [4406, 4470]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A very close shot with a very long lens, shallow focus, the camera following her slowly, of the face of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, in profile to the left, her very long dark-brown hair loose down her back to her waist, in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A cold deep blue light from below, as from a screen held low out of the picture, lies on her chin, her throat, the underside of her nose and her collar; the rest of her face is dark. She looks up at somebody, tired, awake, her lips closed. Real skin: pores, fine lines round the eyes. Far out of focus behind her a person in a dark jacket, a small table, a tiny bright white light. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4132-4148_st_s138.mp4
+
+- job: m5l5; seed 138; 2026-12-29T23:31:47
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4132, 4148]
+- arm: "st"
+- model: "vace"
+- control: "gray"
+- strength: 0.7
+- sigma: 0.9
+- hold: 0.56
+- shift: 5.0
+- cfg: 3.5
+- sampler: "euler"
+- scheduler: "simple"
+- steps: 12
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, bare-headed, his face is that of a man of about fifty, broad and heavy, with thick brows, deep lines beside the mouth and short, tight natural curls just going grey, the tight curls catching the light, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.1_4003-4083_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:33:59
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt"
+- shot: "S7.1"
+- song_frames: [4003, 4083]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A still wide shot at eye level into the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix, much of the picture the high coffered plaster ceiling with water stains. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. From a long dark roller under the ceiling a big cream cloth banner comes down over the middle of the dance floor and hangs still, its cloth slightly creased, a few lines of small dark printed words on it. Below it a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist, dances West Coast Swing with a slim, tall Black man with dark brown skin in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, both hands held low between them; in a line behind them a few other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last, many of them Black with dark brown skin. On the left, close to us, a Black woman of about sixty with very dark brown skin and short black hair, in an open black cotton work jacket over a dark green T-shirt and dark brown trousers stands alone and watches. At the back a bulb-lit arch round a stage with a blank cream screen, strings of bulbs, some cold white, gilded balconies on both sides, plum walls, dark red drapes, small tables with red chairs, an old round wall clock. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.2_4084-4148_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:35:30
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes, leaves, twigs, scraps, litter, cobwebs, cracks, splinters, wet floor, paint stains"
+- shot: "S7.2"
+- song_frames: [4084, 4148]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A close shot from above, long lens, the camera quite still, of a West Coast Swing couple dancing close in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. a slim, tall Black man with dark brown skin, as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger, turns her past him, then bends his head down to the ear of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; his lips are at her ear as if he whispered to her, one of her hands lies on his shoulder. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. Behind them nothing but the dull boards, clean, swept, empty. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.5_4346-4410_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:36:44
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, hat, cap, beanie, beret, knitted cap, turban, headscarf, helmet, bright green shirt, yellow stripes"
+- shot: "S7.5"
+- song_frames: [4346, 4410]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A steady full shot, long lens, the camera turning very slowly, of a West Coast Swing couple in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, brown, dull, scratched and scuffed by years of dancing. Nearer to us, seen from behind, a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, her very long dark-brown hair loose down her back to her waist; behind her, facing her and us, a slim, tall Black man with dark brown skin, as he moves his face slowly turns into another man's face, a different nose, brow and mouth, calmly, as if nothing had happened, his clothes and his hands staying the same, in a long-sleeved black cotton shirt with thin sea-green vertical stripes, open at the collar, and loose khaki cotton trousers, a plain gold signet ring on his right forefinger. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands low between them, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; she steps in toward him in small steps, their palms push softly, and she goes back toward us. Behind them a plum wall with tall dark windows between dark red drapes, wall lamps, some cold white, small tables with red chairs; through the window on the far left, across the street, one small window lit cold blue. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```
+
+## assets/gen/m5/look/S7.6_4406-4470_d_s139.mp4
+
+- job: m5l5r; seed 139; 2026-12-29T23:44:05
+- negative: "computer graphics, 3D render, plastic skin, waxy skin, smooth doll skin, mannequin, cartoon, video game, helmet hair, wound, blood, stitches, scar, children, text, watermark, logo, sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, bright room, evenly lit, daylight, studio light, gaps between floorboards, wide planks, smooth seamless clothing, wig, shorts, short hair on the woman in the blue shirt, light skin on the man in the striped shirt, smile, blue skin, make-up, earrings, bob haircut, short hair"
+- shot: "S7.6"
+- song_frames: [4406, 4470]
+- arm: "d"
+- model: "l2r"
+- layout: "gray"
+- stills: ["first"]
+- look: "{s}_set"
+- layout_from: "renders/m5/look/dark"
+
+```
+A very close shot with a very long lens, shallow focus, the camera following her slowly, of the face of a white woman of about forty with light skin and long straight dark-brown hair, in a navy long-sleeved button shirt, a black belt and blue jeans, in profile to the left, her very long dark-brown hair loose down her back to her waist, in the same faded old ballroom upstairs in a city building at night, ten years on: a dull, scuffed wooden dance floor, stained plum walls, a tarnished gilded plaster balcony, strings of bulbs, some dead and many replaced with cold white ones, so that warm and cold light mix. The hall is dim and has aged badly: amber wall lamps, some of them cold white now, some dead. The light falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit. Shot on fast film at the lamps' own light, nothing added. A cold deep blue light from below, as from a screen held low out of the picture, lies on her chin, her throat, the underside of her nose and her collar; the rest of her face is dark. She looks up at somebody, tired, awake, her lips closed. Real skin: pores, fine lines round the eyes. Far out of focus behind her a person in a dark jacket, a small table, a tiny bright white light. Photographed on real film in a real place: real skin with pores, real hair with loose strands, real woven cloth with creases, soft light, natural colour, fine grain. No text, no logos, no signs, no brand marks, no children, no blood, no wounds.
+```

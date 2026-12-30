@@ -49851,3 +49851,37 @@ S6.1 .89/.25, S6.2 .74/.43, S6.2a .77/.31, S6.2b .90/.20, S6.3 .83/.30, S6.4 .69
 - `m5_look_stills_S6-2c_S6-4_S6-5_S6-9_c3a`: "Power, whole run: 859 s; GPU 105.975 Wh, mean 443.5 W, peak 580.27 W, peak 32035.0 MiB; UPS 144.582 Wh, mean 683.0 W, peak 774.0 W, 9 failed"
 - `m5_look_take_S6-2c_S6-4_S6-5_S6-6_S6-9_c3b`: "Power, whole run: 422 s; GPU 38.105 Wh, mean 324.2 W, peak 580.2 W, peak 32035.0 MiB; UPS 57.222 Wh, mean 480.6 W, peak 783.0 W, 4 failed"
 - The probes, `finish`, `pdrop.py`, `piece` and the edits weren't power-logged.
+
+## 249. 2026-12-29 — M5: the photoreal look on verse 3, eight cuts (decisions 265; human interventions 148; Blender 5.2, Wan 2.2, LTX-2.5)
+
+21:49 to 23:52. Frames 4003-4466, 2:13 to 2:29, year 2026. Sent: `renders/m5/look/reel/verse3_a.mp4` (small copy `verse3_a_small.mp4`).
+
+- **Steps:** clothes, test cameras, guides and plain renders with `scratch/m5_review/r62/{kits62,ct,ct2,ph,q1}.sh`; stills, sets, takes and finishes with `q2.sh` to `q6.sh` (all copied to `blender/shotfix/look/r62/`); prompts in `log/prompts/m5_look.md`; takes seed 139, stills 139 or 138 (`look_cuts.py`); `look_edit.py 4003-4466`.
+- **Cameras moved** (`config/m5_shotfix.json`, now read by `look51.py` too): S7.1 lower in the frame, for the floor under the banner; S7.3 from the door's side, with the woman left standing behind the man with the box; S7.4 closer, so that the window's bar no longer covers the silhouette.
+- **New close-up S7.5a** (4306-4345): her phone buzzing on a chair (`ins60.py`, set `phone_S7.5a`), between the window and the push. In S7.5 the phone was too small to see.
+- **S7.4's lit window** was grey in the plain render, through the fogged pane; made blue at the end (`look.py tone`). The phone's green button had come out yellow: the same step.
+- **Made again after viewing** (first tries in `renders/m5/look/old/s7_first/`): S7.1 (her shirt's colour), S7.2 (green shine in his hair, her crown grey; a third still at 4132), S7.5 (pink smears on the drape), S7.6 (the generator had put hollows into the back of the blurred man's head, which read as a skull; that head now from our own render).
+- **S7.2 after the insert** (4134-4143) is framed closer, 1600 px of 1920 (`look.py punch`): his palm, foreshortened, read as a lump, in our own render too.
+- **Seed 138** for the stills of S7.1, S7.2 and S7.3: 139 laid leaves and patches on the floors and drew the woman left standing as somebody else in each shot.
+
+**Checked** (finished frames at full size, hands close up; the recorded movement kept / off): S7.1 .65/.42, S7.2 .85/.21, S7.3 .61/.42, S7.5 .83/.35, S7.6 .82/.27; S7.2a, S7.4 and S7.5a have no dancer to follow. No jumps in brightness in the shots tested before the remakes (S7.2a, S7.3, S7.4, S7.5a, S7.6). S7.1 and S7.3 score lowest; the couple is small in both. Motifs: the window, the phone, the man with the notebook, the window's blue on her face.
+
+**Faults left:** the eyes of the man with the box are smeared in S7.3's first few frames; the "7 in 10" stands on the balcony's lamps, readable; the phone's small text is the generator's garble (no names, no marks).
+
+**Power**
+- `m5_look62_kit`: "Power, whole run: 143 s; GPU 0.566 Wh, mean 14.3 W, peak 20.5 W, peak 223.0 MiB; UPS 6.242 Wh, mean 157.5 W, peak 315.0 W, 0 failed"
+- `m5_look62_cam1`: "Power, whole run: 141 s; GPU 1.326 Wh, mean 33.7 W, peak 301.39 W, peak 12166.0 MiB; UPS 7.015 Wh, mean 174.9 W, peak 477.0 W, 0 failed"
+- `m5_look62_ph1`: "Power, whole run: 66 s; GPU 0.36 Wh, mean 19.6 W, peak 23.91 W, peak 223.0 MiB; UPS 2.514 Wh, mean 136.6 W, peak 225.0 W, 0 failed"
+- `m5_look62_ph2`: "Power, whole run: 66 s; GPU 0.36 Wh, mean 19.6 W, peak 22.25 W, peak 223.0 MiB; UPS 2.52 Wh, mean 137.3 W, peak 171.0 W, 0 failed"
+- `m5_look62_ph3`: "Power, whole run: 66 s; GPU 0.586 Wh, mean 31.7 W, peak 251.12 W, peak 5956.0 MiB; UPS 2.723 Wh, mean 148.1 W, peak 432.0 W, 0 failed"
+- `m5_look62_cam2`: "Power, whole run: 126 s; GPU 1.288 Wh, mean 36.7 W, peak 306.99 W, peak 12156.0 MiB; UPS 6.637 Wh, mean 180.5 W, peak 495.0 W, 1 failed"
+- `m5_look62_cam3`: "Power, whole run: 66 s; GPU 0.61 Wh, mean 33.1 W, peak 257.82 W, peak 12140.0 MiB; UPS 3.096 Wh, mean 179.6 W, peak 486.0 W, 0 failed"
+- `m5_look62_render`: "Power, whole run: 1345 s; GPU 80.117 Wh, mean 214.2 W, peak 427.17 W, peak 13110.0 MiB; UPS 156.525 Wh, mean 407.7 W, peak 657.0 W, 4 failed"
+- `m5_look_stills_S7-1_S7-2_S7-2a_S7-3_S7-4_S7-5_S7-5a_S7-6_v3a`: "Power, whole run: 1386 s; GPU 170.797 Wh, mean 443.5 W, peak 578.27 W, peak 32035.0 MiB; UPS 232.402 Wh, mean 688.6 W, peak 765.0 W, 20 failed"
+- `m5_look_stills_S7-2_S7-3_S7-1_v3k2`: "Power, whole run: 648 s; GPU 77.726 Wh, mean 431.7 W, peak 580.68 W, peak 32035.0 MiB; UPS 105.834 Wh, mean 691.2 W, peak 765.0 W, 16 failed"
+- `m5_look_stills_S7-2_S7-1_v3k3`: "Power, whole run: 497 s; GPU 59.857 Wh, mean 432.6 W, peak 581.87 W, peak 31939.0 MiB; UPS 81.968 Wh, mean 681.4 W, peak 747.0 W, 2 failed"
+- `m5_look_take_S7-1_S7-2_S7-2a_S7-3_S7-4_S7-5_S7-5a_S7-6_v3t1`: "Power, whole run: 617 s; GPU 55.551 Wh, mean 323.5 W, peak 581.51 W, peak 32035.0 MiB; UPS 83.824 Wh, mean 503.1 W, peak 783.0 W, 5 failed"
+- `m5_look_stills_S7-2_v3k5`: "Power, whole run: 122 s; GPU 12.983 Wh, mean 380.1 W, peak 577.6 W, peak 30563.0 MiB; UPS 18.419 Wh, mean 608.1 W, peak 792.0 W, 0 failed"
+- `m5_look_take_S7-1_S7-2_S7-5_v3t2`: "Power, whole run: 256 s; GPU 24.115 Wh, mean 337.8 W, peak 579.68 W, peak 31907.0 MiB; UPS 35.83 Wh, mean 541.2 W, peak 774.0 W, 5 failed"
+- `m5_look_take_S7-6_v3t3`: "Power, whole run: 91 s; GPU 7.014 Wh, mean 274.7 W, peak 575.49 W, peak 31483.0 MiB; UPS 10.579 Wh, mean 506.3 W, peak 774.0 W, 1 failed"
+- `m5_look62_ph1` and `m5_look62_ph2` failed (the chair's name) and gave no picture. The probes, `finish` and the edits weren't power-logged.

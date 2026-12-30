@@ -13,6 +13,8 @@ CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUM
 sys.argv += ["--suit", "0,0,0,1"]; exec(compile((R / "scratch/m5_review/r50/suit50.py").read_text().rsplit("if CR or FI:", 1)[0].replace("Path(__file__)", f"Path({str(R / 'scratch/m5_review/r50/suit50.py')!r})"), "suit50", "exec"))
 import ballroom as BR  # noqa: E402
 after54(M)
+_cs = sys.argv[sys.argv.index("--shot") + 1]; _cf = {**json.loads((R / "config/m5_shotfix.json").read_text())["camera"], **json.loads(os.environ.get("CAMTEST", "{}"))}      # a camera moved since the plan (config/m5_shotfix.json "camera"; CAMTEST='{"S7.3": {...}}' for tries)
+if _cs in _cf: M.CAMS["shots"][_cs].update(status="paper", stand_in_camera=_cf[_cs])
 from mathutils import Vector  # noqa: E402
 exec(compile((R / "scratch/m5_review/r50/floor51.py").read_text(), "floor51", "exec"))
 FING = ("Index", "Middle", "Ring", "Pinky")

@@ -5363,3 +5363,13 @@ Human interventions 148; production log 248.
 - **S6.4 is lifted nine times, as S5.8a** (decisions 260), and its hands are sculpted, unmerged, under the lost data (decisions 263). More loss than in S5.8a: 38 frames instead of 26.
 - **Small things that must be read** (signs, notices, the coat by the door) come from our own render at a larger size, never from the generator.
 - **No maker's marks on shoes** from here on (labels, not logos). The earlier feet shots: open.
+
+## 265. Verse 3 in the look: moved cameras, the phone's own shot, and a banner that can't spell (2026-12-29)
+
+Human interventions 148; production log 249.
+- **Cameras** of S7.1, S7.3 and S7.4 moved from the installed animatic (values in `config/m5_shotfix.json`). Told to the human.
+- **S7.5a**, a new insert: the phone buzzing, the caller's name blurred. It takes the first 40 frames of S7.5.
+- **The banner's word is the generator's** ("Sponeorcd"), under the crisp label "Partner 3: sponsored": the brief asks for generated text that garbles. It is the exception to decisions 264's rule that signs come from our own render.
+- **The drift goes further than in chorus 2:** faces change within a shot, not only on a turn: the man with the box ages by some fifteen years in S7.3's first second, and the lead becomes another man during S7.5's push. S7.2 asks for it too, but his face is mostly turned away. Hers never changes.
+- **The window's blue** is the blue of the phone and of her face in S7.6.
+- **Open, asked of the human:** whether the drift should be subtler or stronger.

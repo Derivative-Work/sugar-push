@@ -436,6 +436,8 @@ def finish(s, seed=SEED):
 
     smooth(s)
     piece(s)
+    tone(s)
+    punch(s)
 
 
 def smooth(s):
@@ -515,6 +517,33 @@ def mosh(s):
 
 
 
+def tone(s):
+    """a place in another colour (S7.4: the window across the street in the blue that her face has from her phone: the plain render has it grey through the fogged pane)"""
+    for q in C["shots"][s].get("tone", []):
+        x0, y0, x1, y1 = q["box"]
+        k = np.zeros((1080, 1920), np.float32)
+        k[y0:y1, x0:x1] = 1
+        k = cv2.GaussianBlur(k, (0, 0), q.get("soft", 5))[..., None]
+        for p in sorted((O / f"final/{s}").glob("*.png")):
+            x = (cv2.imread(str(p))[:, :, :3].astype(np.float32) / 255) ** 2.2
+            y = x * np.float32(q["bgr"])
+            cv2.imwrite(str(p), np.clip((x * (1 - k) + y * k) ** (1 / 2.2) * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+def punch(s):
+    """a tighter framing of part of a shot, cut from the finished picture (S7.2 after the insert: the whisper without the hands, whose foreshortened palm read as a lump)"""
+    for q in C["shots"][s].get("punch", []):
+        x0, y0, w = q["box"]
+        h = w * 1080 // 1920
+        for f in range(q["frames"][0], q["frames"][1] + 1):
+            p = O / f"final/{s}/{f}.png"
+            x = cv2.imread(str(p))[:, :, :3]
+            keep = O / f"noscreen/{s}_wide/{f}.png"
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            cv2.imwrite(str(keep), x, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+            cv2.imwrite(str(p), cv2.resize(x[y0:y0 + h, x0:x0 + w], (1920, 1080), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
 def screen(s):
     """the DJ's monitor: our own picture of her on its glass (a generator garbles small figures), as bright as the plain render has it, with a little of its glow round it; the finished cut without it stays in noscreen/<cut>"""
     z = C["shots"][s]["screen"]
@@ -540,4 +569,4 @@ def screen(s):
 
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"mosh": mosh, "smooth": smooth, "piece": piece, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

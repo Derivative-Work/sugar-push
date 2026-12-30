@@ -437,6 +437,17 @@
    "picture": "The hall clock at one in the morning",
    "needs_what": "staged by blender/shotfix/inserts/ins60.py",
    "why": "decisions 264: the undercurrent couldn't be seen in the shot itself"
+  },
+  "S7.5a": {
+   "from": "S7.5",
+   "over": true,
+   "frames": [
+    4306,
+    4345
+   ],
+   "picture": "Her phone buzzing on a chair at the floor's edge, somebody calling, the name blurred; the dancing goes on behind it",
+   "needs_what": "staged by blender/shotfix/inserts/ins60.py",
+   "why": "decisions 265: the phone couldn't be seen in the shot itself"
   }
  },
  "_pass3": "third pass (decisions 88, 89): the crowd's figure, skin, age and sex from config/m5_crowd_cast.json; C16 (S4.7, S4.7b static long-lens closes), C20 (S4.2 a profile close, crowd cleared), C21 (S3.2b raised until the Follow is in view), S6.9a; figs 8, 23, 43 flagged (banned_figs)",
@@ -22155,6 +22166,25 @@
    "class_covered_by_crowd": [],
    "crowd_seen_40px": {},
    "crowd_cleared_for_crew": null
+  },
+  "S7.5a": {
+   "status": "staged",
+   "frames": [
+    4306,
+    4345
+   ],
+   "ltx_window": [
+    4306,
+    4346
+   ],
+   "year": "2026",
+   "picture": "Her phone buzzing on a chair at the floor's edge, somebody calling, the name blurred; the dancing goes on behind it",
+   "overlay": "\u2014",
+   "undercurrent": "Her phone buzzing on a chair; the caller's name blurred",
+   "subject": "Her phone buzzing on a chair at the floor's edge, somebody calling, the name blurred; the dancing goes on behind it",
+   "framing": "insert",
+   "main_couple": [],
+   "why": "human interventions 146 (missing shots to be added): added by hand, not by camera_plan.py (which would drop it: keep it on a new run)"
   },
   "S7.6": {
    "status": "computed",
