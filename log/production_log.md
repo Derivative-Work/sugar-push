@@ -50290,3 +50290,16 @@ Frames 5782-6269. In `renders/m5/look/final/S10.1` to `S10.6`; the second pass i
 - `m5_look72_roughc2`: "Power, whole run: 83 s; GPU 0.421 Wh, mean 18.2 W, peak 23.31 W, peak 223.0 MiB; UPS 5.86 Wh, mean 255.8 W, peak 333.0 W, ONLINE"
 - `m5_look72_roughc3`: "Power, whole run: 172 s; GPU 0.854 Wh, mean 18.0 W, peak 21.43 W, peak 223.0 MiB; UPS 12.117 Wh, mean 257.1 W, peak 324.0 W, ONLINE"
 - Codex's run wasn't power-logged by itself; the text layers and rough cuts of production log 260 to 262 ran beside it.
+
+## 264. 2026-12-31 — M5: a longer end card, with the series' card (decisions 279; human interventions 162)
+
+- **The end card** (`remotion/src/components/Cards.tsx`, `END_HOLD`): credits 8 s, disclosure 12 s, then "Derivative Work" with its two links for 5 s. Made with `blender/shotfix/look/r71/endcard.sh` into `renders/m5/look/final/S12.4` (frames 7608-8357; the one before is in `renders/m5/look71/old/`).
+- **Timing:** `config/shot_cues.json` `post_roll` 25 s, then `scripts/shot_times.py`: 8,358 frames, 4:38.6; only S12.4 changed length. The slice's text layer again at full size (`m5_look72_text4`).
+- **Cut:** the last piece of the next cut, 6510-8357 (`m5_look72_end`), in `renders/m5/look/reel/rough_parts/rough_d/`. `scripts/m5/rough_cut.sh` now runs to 8357 and pads the sound with silence to the end.
+- **The audit text** has the new length and the series' card.
+
+**Checked:** twelve frames of the card with both changes of page, the series' card at full size, eight frames of the piece at 426 x 240: all readable. The piece has 1,848 frames and decodes. The text layer is empty over the end card and has 2,576 frames.
+
+**Power** (Codex was drawing at the same time):
+- `m5_look72_text4`: "Power, whole run: 48 s; GPU 0.286 Wh, mean 21.4 W, peak 27.84 W, peak 223.0 MiB; UPS 3.124 Wh, mean 236.1 W, peak 288.0 W, ONLINE"
+- `m5_look72_end`: "Power, whole run: 107 s; GPU 0.588 Wh, mean 19.8 W, peak 24.12 W, peak 223.0 MiB; UPS 5.371 Wh, mean 185.3 W, peak 216.0 W, ONLINE"

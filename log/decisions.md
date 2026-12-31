@@ -5488,3 +5488,11 @@ Production log 262.
 ## 278. The bridge is Codex's drawing over film (2026-12-30)
 
 Production log 263. Human interventions 156 asked for frames or video to animate against. The film is generated from our own drawings, so no real person or footage is behind her. It is never shown. Codex's second pass stays for the tapping foot (S10.5), which nobody faulted.
+
+## 279. The end card: 8 s of credits, 12 s of disclosure, 5 s of the series' card (2026-12-31)
+
+- **Context:** human interventions 162.
+- **Held longer:** the credits 8 s and the disclosure 12 s, 20 s for the two instead of 12. "A little longer" was taken as that; the full reading time would be more, and both pages can be paused. The numbers are `END_HOLD` in `remotion/src/components/Cards.tsx` and `post_roll` in `config/shot_cues.json`.
+- **The series' card:** the words of the other videos' cards (read in `../sitting-on-it/config/endcards.json` and `../press-create/config/credits.json`): "DERIVATIVE WORK", youtube.com/@DerivativeWork, github.com/Derivative-Work. In this film's lettering, with the slot line drawing itself under the name. It sits above the middle and lasts 5 s, YouTube's shortest end screen, so that the end screen's elements fit under it.
+- **Length:** the video goes from 7,968 to 8,358 frames (4:25.6 to 4:38.6). No shot moves. The music ends at 4:13.6 as before, so the end card is silent.
+- **Not kept:** the reading-time rule and the count of human interventions in the end card's code; neither was on screen any more.

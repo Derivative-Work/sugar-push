@@ -408,7 +408,7 @@
    ],
    "frames": [
     5782,
-    7967
+    8357
    ],
    "out": "renders/m5/animatic/m5_animatic_slice4.mp4",
    "sheet": "review/m5_animatic_slice4.jpg",
@@ -584,12 +584,9 @@
   "S12.4": {
    "kit": {
     "composition": "EndCard-S12-4",
-    "props": {
-     "seconds": 12.0,
-     "interventions": "[n]"
-    }
+    "props": {}
    },
-   "note": "the M3 kit's end card (its reading-time length set to the shot's 12 s here; M7 sets it)"
+   "note": "the end card: credits, disclosure, the series' card (Cards.tsx END_HOLD = config/shot_cues.json post_roll)"
   }
  },
  "tape": {

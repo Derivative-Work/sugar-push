@@ -3,8 +3,8 @@
  "fps": 30,
  "lead_in_s": 0.0,
  "music_end_song": 253.6,
- "video_length_s": 265.6,
- "video_frames": 7968,
+ "video_length_s": 278.6,
+ "video_frames": 8358,
  "master_sha256": "7517090fd5e48e606b61f996c58b838d77a4e3f417ee7a60eb69a40341209efc",
  "shots": {
   "S1.1": {
@@ -165,7 +165,7 @@
     "cue": "\"All you wanted was the tapes\"",
     "counts": "4",
     "picture": "Clean sugar push, mid-shot",
-    "overlay": "REC dot tracks her",
+    "overlay": "REC dot fixed in the corner (the camcorder's); a tracking frame follows her",
     "undercurrent": "Lead 1's eyes flick to the camera mid-push"
    },
    "marks": [
@@ -420,7 +420,7 @@
    "cut_list": {
     "cue": "\"One, two, reel me in\"",
     "counts": "4",
-    "picture": "Wide: the sugar push begins",
+    "picture": "Wide: the sugar push begins. After \"two\" the picture pauses like a VHS tape; on \"reel me in\" an arrow, drawn from the lead's side, shows Lead 2 drawing her in",
     "overlay": "1, 2",
     "undercurrent": "—"
    },
@@ -458,7 +458,7 @@
    "cut_list": {
     "cue": "\"Sugar on three, push on four\"",
     "counts": "4",
-    "picture": "Close on the connection",
+    "picture": "Close on the connection: the tape plays again on \"Sugar\" (count 3), slowed (proposed) so 4 lands on \"push\"",
     "overlay": "SUGAR on 3, PUSH on 4",
     "undercurrent": "—"
    },
@@ -496,7 +496,7 @@
    "cut_list": {
     "cue": "\"Five and six, I'm anchored, honey\"",
     "counts": "4",
-    "picture": "Feet: the anchor step",
+    "picture": "Feet: the anchor step, on \"Five and six\" (the tape still behind the floor; S4.4's cut rejoins it)",
     "overlay": "5&6",
     "undercurrent": "—"
    },
@@ -2101,7 +2101,7 @@
    "cut_list": {
     "cue": "\"Sugar... push.\"",
     "counts": "4",
-    "picture": "A slow sugar push",
+    "picture": "Her slow way out of the whip",
     "overlay": "—",
     "undercurrent": "—"
    },
@@ -2183,11 +2183,11 @@
   },
   "S12.4": {
    "song_start": 253.6,
-   "song_end": 265.6,
-   "duration": 12.0,
+   "song_end": 278.6,
+   "duration": 25.0,
    "start_frame": 7608,
-   "end_frame": 7968,
-   "frames": 360,
+   "end_frame": 8358,
+   "frames": 750,
    "bar_beat": "95.3",
    "count": 3,
    "year": "2026",

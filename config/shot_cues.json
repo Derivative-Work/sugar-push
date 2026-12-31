@@ -3,8 +3,8 @@
  "fps": 30,
  "lead_in_s": 0.0,
  "post_roll": {
-  "end_card_s": 12.0,
-  "_why": "placeholder; the end card's reading time is set at M7"
+  "end_card_s": 25.0,
+  "_why": "credits 8 s, disclosure 12 s, the series' card 5 s (Cards.tsx END_HOLD; human interventions 162, decisions 279)"
  },
  "max_shot_s": 4.5,
  "min_shot_s": 1.5,

@@ -55,8 +55,8 @@ STILLS = [
     ("StatusPage-S9-6", 0, "S9.6_status_page", "S9.6 status page (callback)", "x", None),
     ("StatusScreen-texture", 0, "tex_status_screen_1920x1200", "S9.6 laptop texture 1920x1200", "t", None),
     ("DoorSign-texture", 0, "tex_door_sign_1600x1200", "S5.2 door sign texture 1600x1200", "t", None),
-    ("EndCard-S12-4", 0, "S12.4_end_card_p1", "S12.4 end card, page 1 (marked wording)", "x", {"page": 0, "interventions": "[n]"}),
-    ("EndCard-S12-4", 0, "S12.4_end_card_p2", "S12.4 end card, page 2 (marked wording)", "x", {"page": 1, "interventions": "[n]"}),
+    ("EndCard-S12-4", 0, "S12.4_end_card_p1", "S12.4 end card, page 1 (marked wording)", "x", {"page": 0}),
+    ("EndCard-S12-4", 0, "S12.4_end_card_p2", "S12.4 end card, page 2 (marked wording)", "x", {"page": 1}),
     # the bridge (its own sheet)
     ("Bridge-S10-1", 0, "S10.1_bridge_empty", "S10.1 the folding chair at the slot's end", "b", None),
     ("Bridge-S10-1", 60, "S10.1_bridge_sits", "S10.1 she sits (on 'sat')", "b", None),

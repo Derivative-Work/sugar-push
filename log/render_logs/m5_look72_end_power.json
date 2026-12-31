@@ -1,0 +1,56 @@
+{
+  "name": "m5_look72_end",
+  "run": {
+    "window": [
+      "2026-12-31T00:15:11-05:00",
+      "2026-12-31T00:16:58-05:00"
+    ],
+    "seconds": 107.0,
+    "gpu": {
+      "energy_wh": 0.588,
+      "samples": 108,
+      "peak_power_w": 24.12,
+      "mean_power_w": 19.8,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 5.371,
+      "samples": 66,
+      "failed_samples": 0,
+      "peak_power_w": 216.0,
+      "mean_power_w": 185.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T00:15:14-05:00",
+        "2026-12-31T00:16:55-05:00"
+      ],
+      "seconds": 101.0,
+      "gpu": {
+        "energy_wh": 0.549,
+        "samples": 101,
+        "peak_power_w": 24.12,
+        "mean_power_w": 19.8,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 5.165,
+        "samples": 64,
+        "failed_samples": 0,
+        "peak_power_w": 216.0,
+        "mean_power_w": 187.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 14 .venv/bin/python scripts/m5/look_edit.py 6510-8357 renders/m5/look/reel/rough_parts/rough_d/6510-8357.mp4 --mbit 14"
+    }
+  ]
+}

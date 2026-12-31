@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-31T00:15:14-05:00	2026-12-31T00:16:55-05:00	scripts/m5/capped.sh 14 .venv/bin/python scripts/m5/look_edit.py 6510-8357 renders/m5/look/reel/rough_parts/rough_d/6510-8357.mp4 --mbit 14

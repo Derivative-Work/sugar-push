@@ -126,7 +126,7 @@ export const Root: React.FC = () => (
     {/* 11-12. the cards */}
     {shot('OpeningCard', 'S1.1', OpeningCard, {})}
     <Composition id="EndCard-S12-4" component={EndCard as Any} durationInFrames={endCardFrames({})} {...full}
-      defaultProps={{seconds: null, interventions: '[n]'} as EndCardProps}
+      defaultProps={{} as EndCardProps}
       calculateMetadata={({props}) => ({durationInFrames: endCardFrames(props as EndCardProps)})} />
 
     {/* 13. the slot line, from per-frame camera endpoints (made-up moves until Blender exports them) */}

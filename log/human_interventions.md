@@ -1930,3 +1930,9 @@ See about generating frames or video for it to animate against -- it seems to be
 - **What** (verbatim, while the agent worked): "the hand holding the phone has its fingers curled really unnaturally"
 - **The agent:** the new drawing has the fault too, and the agent had passed it.
 - **Done by the agent:** a new guide film in which the phone is already in her hand, then S10.3 drawn again.
+
+## 162. 2026-12-31 — A longer end card, and the series' card
+
+- **Shown:** `rough_c.mp4` (the end card was 12 s for both pages).
+- **What** (verbatim): "for the next render: hold the credits and conflicts screen a little longer, and also add the Derivative Work screen at the end"
+- **Done by the agent:** decisions 279; in the next cut, `rough_d.mp4` (production log 264).

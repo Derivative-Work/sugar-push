@@ -1,14 +1,15 @@
-// The opening card (S1.1) and the end card (S12.4). Jost, ivory on the dark; the end card laid out for reading in two
-// pages ("Derived from", then the disclosure), its length a prop (set at M7).
+// The opening card (S1.1) and the end card (S12.4). Jost, ivory on the dark; the end card laid out for reading in three
+// pages: "Derived from", the disclosure, and the series' card; how long each is held is a prop (END_HOLD).
 // Wording: every line marked BRIEF is the brief's (main tab rev 17: "Conflict-of-interest disclosure", "Fit with the
 // series", fact card), verbatim or trimmed as noted; lines marked TASK come from the lead agent's M3 brief; lines
 // marked INVENTED are the kit's own and need the human's OK; PLACEHOLDER lines are filled at M6-M7.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {FPS, REPO_URL, showUrl} from '../config';
+import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {FPS, H, REPO_URL, showUrl, W} from '../config';
 import {FLOOR} from '../Fonts';
 import {HALO, T} from '../theme';
 import {BgProps, clamp, Frame} from './Common';
+import {SlotLineSvg} from './SlotLine';
 
 /* ---------- S1.1: "Every glitch here is intended" + the repo link ---------- */
 
@@ -60,31 +61,25 @@ export const DISCLOSURE: string[] = [
   'Before release, [labs] audited the lyrics and captions ([date]).',
 ];
 
+/** The series' card, as at the end of the series' other videos (human interventions 162): its name and its links. */
+export const SERIES = {title: 'Derivative Work', links: ['youtube.com/@DerivativeWork', 'github.com/Derivative-Work']};
+
+/** Seconds for the credits, the disclosure and the series' card (human interventions 162, decisions 279). The last is the
+ * shortest end screen YouTube allows. */
+export const END_HOLD: [number, number, number] = [8, 12, 5];
+
 export type EndCardProps = BgProps & {
-  /** Length in seconds (set at M7); null: the reading time below. */
-  seconds?: number | null;
+  hold?: [number, number, number];
   credits?: Credit[];
   disclosure?: string[];
-  interventions?: string;
   repoUrl?: string;
-  /** Show one page only (for stills): 0 = Derived from, 1 = disclosure. */
-  page?: 0 | 1;
+  /** Show one page only (for stills): 0 = Derived from, 1 = disclosure, 2 = the series' card. */
+  page?: 0 | 1 | 2;
 };
 
-const NB = ' ';
-const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
-const fill = (v: string, p: EndCardProps) => v.replace('{interventions}', p.interventions ?? '[n]').replace('{repo}', showUrl(p.repoUrl ?? REPO_URL));
-/** Reading times (All Systems Operational's end-card rule, config/end_cards_m7.json: 160 wpm prose, 260 wpm for a
- * scanned credits list, plus 2 s to find the start). */
-export const readSeconds = (p: EndCardProps) => {
-  const c = (p.credits ?? CREDITS).reduce((n, [k, v]) => n + words(k) + words(fill(v, p)), 2);
-  const d = (p.disclosure ?? DISCLOSURE).reduce((n, t) => n + words(t), 3);
-  return {credits: c / 260 * 60 + 2, disclosure: d / 160 * 60 + 2, words: [c, d]};
-};
-export const endCardFrames = (p: EndCardProps) => {
-  const r = readSeconds(p);
-  return Math.ceil((p.seconds ?? r.credits + r.disclosure + 1) * FPS);
-};
+const NB = '\u00a0';
+const fill = (v: string, p: EndCardProps) => v.replace('{repo}', showUrl(p.repoUrl ?? REPO_URL));
+export const endCardFrames = (p: EndCardProps) => Math.round((p.hold ?? END_HOLD).reduce((a, b) => a + b, 0) * FPS);
 
 const Heading: React.FC<{children: React.ReactNode}> = ({children}) => (
   <div style={{fontSize: 28, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: T.slot, marginBottom: 18}}>{children}</div>
@@ -119,20 +114,36 @@ const DisclosurePage: React.FC<EndCardProps> = (p) => (
   </div>
 );
 
+/** Above the middle, so that YouTube's end-screen elements fit under it. The slot line draws itself under the name. */
+const SeriesPage: React.FC<{at: number}> = ({at}) => {
+  const f = useCurrentFrame() - at;
+  const k = interpolate(f, [4, 34], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  return (
+    <>
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><SlotLineSvg a={[W / 2 - 470, 424]} b={[W / 2 + 470, 424]} wa={4} wb={4} k={k} id="series" /></svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 296, textAlign: 'center'}}>
+        <div style={{fontSize: 84, fontWeight: 500, lineHeight: 1, letterSpacing: '0.16em', paddingLeft: '0.16em', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{SERIES.title}</div>
+        <div style={{marginTop: 88, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 40, lineHeight: 1.2, color: T.ivorySoft}}>
+          {SERIES.links.map((s) => <div key={s}>{s}</div>)}
+        </div>
+      </div>
+    </>
+  );
+};
+
 export const EndCard: React.FC<EndCardProps> = (p) => {
   const f = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
-  const r = readSeconds(p);
-  // the credits page gets its share of the length by reading time; 12-frame cross-fade between pages
-  const cut = Math.round(d * r.credits / (r.credits + r.disclosure));
-  const x = 12;
-  const o0 = p.page === 0 ? 1 : p.page === 1 ? 0 : interpolate(f, [0, x, cut - x, cut], [0, 1, 1, 0], clamp);
-  const o1 = p.page === 1 ? 1 : p.page === 0 ? 0 : interpolate(f, [cut - x, cut, d - 18, d], [0, 1, 1, 0], clamp);
+  const [a, b] = p.hold ?? END_HOLD;
+  const c1 = Math.round(a * FPS), c2 = Math.round((a + b) * FPS); // where the disclosure and the series' card start
+  const x = 12; // each page fades out, then the next fades in
+  const o = (i: 0 | 1 | 2, from: number, to: number, out: number) => (p.page === undefined ? interpolate(f, [from, from + x, to - out, to], [0, 1, 1, 0], clamp) : Number(p.page === i));
   return (
     <Frame bg={T.endBg}>
       <AbsoluteFill style={{fontFamily: FLOOR, color: T.ivory}}>
-        <AbsoluteFill style={{opacity: o0}}><CreditsPage {...p} /></AbsoluteFill>
-        <AbsoluteFill style={{opacity: o1}}><DisclosurePage {...p} /></AbsoluteFill>
+        <AbsoluteFill style={{opacity: o(0, 0, c1, x)}}><CreditsPage {...p} /></AbsoluteFill>
+        <AbsoluteFill style={{opacity: o(1, c1, c2, x)}}><DisclosurePage {...p} /></AbsoluteFill>
+        <AbsoluteFill style={{opacity: o(2, c2, d, 18)}}><SeriesPage at={p.page === undefined ? c2 : -999} /></AbsoluteFill>
       </AbsoluteFill>
     </Frame>
   );
