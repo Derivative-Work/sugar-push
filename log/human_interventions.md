@@ -1986,3 +1986,10 @@ See about generating frames or video for it to animate against -- it seems to be
 - **What** (verbatim): "Cut G looks good, including the new sections and captions. License is good. The facts all check out. Let's go with title 3 and thumbnail C1. Shorts: push counted out, at the door, and nobody let go. README changes are good."
 - **Read by the agent as:** approval of the whole cut, the sections still waiting included (the opening, 1:40 to the end), and of the instructor's caption at 0:35. No answer on a second audit by the other labs: not run.
 - **Done by the agent:** decisions 284, production log 269.
+
+## 170. 2026-12-31 — Push, and prepare the release
+
+- **Shown:** a question: push the 193 commits to the private repository and prepare an unpublished draft release with the files in `renders/release/`?
+- **What** (verbatim): "yes, push and prepare the release"
+- **Done by the agent:** production log 270.
+- **Still open:** the upload to YouTube, making the repository public and publishing the release: the human's.
