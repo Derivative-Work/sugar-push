@@ -50177,3 +50177,17 @@ All scripts copied to `blender/shotfix/look/r70/`.
 - `m5_look_take_S11-6ak6_S11-1k6_r70c`: "Power, whole run: 121 s; GPU 6.677 Wh, mean 197.2 W, peak 574.79 W, peak 32035.0 MiB; UPS 12.236 Wh, mean 374.1 W, peak 774.0 W, 2 failed"
 - `m5_look_take_S1-3_S11-1k6_r70d`: "Power, whole run: 167 s; GPU 13.73 Wh, mean 296.0 W, peak 578.45 W, peak 32035.0 MiB; UPS 21.455 Wh, mean 537.6 W, peak 792.0 W, 3 failed"
 - `finish`, `set`, `repack.py`, the lost data and the edits weren't power-logged.
+
+## 259. 2026-12-30 — M5: the bridge, S10.1 to S10.6, with Codex's animation (decisions 274; human interventions 155; Codex, Cairo)
+
+Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_c.mp4` (5690-6330). Replaces the drawing of production log 255; that one's frames are in `renders/m5/look70/old/bridge_mine/`.
+
+- **Two passes by Codex,** shut in `scratch/codex/look55/bridge` without network, in a memory cage, processor only: `scratch/codex/run_codex.sh m5_04_bridge` (21:33 to 21:57) and `m5_05_bridge2` (21:59 to 22:14, the same session resumed; `codex_bridge.sh`, `codex_bridge2.sh` in `blender/shotfix/look/r70/`). Briefs verbatim in `log/prompts/codex/m5_04_bridge.md` and `m5_05_bridge_notes2.md`; answers, reports and drawing scripts in `log/codex/m5_04_*` and `m5_05_*`. It had our version, the frames before and after, the font, and his photographed hand as layers with transparency (`handlayer.py`).
+- **What it made:** the same six framings, drawn anew frame by frame in Cairo from Python. She stands, feels for the seat, drops onto it, breathes out, looks along the line and takes hold of her own wrist (S10.1); the wrist shakes in her grip and a bead of sweat runs down (S10.2); the phone lights up, she looks at it and takes it to her ear (S10.3); **the loose ends of her two laces draw two dancers, who come together on the slot's line, push off from each other's hands and are gone again (S10.4: Codex's idea);** the taps on 6172 and 6188 with "1" and "2" (S10.5); she looks from the palm to him (S10.6).
+- **My notes after the first pass, all seen to in the second:** red strokes on the hands that read as cuts; the far arm far too long while she sits down; loose knuckles behind the phone; an eyebrow run into a curl; a chevron on the toecaps like a car maker's badge; lace dancers that hardly moved; one more small action in the wide.
+
+**Checked:** sixteen frames of the sitting down, sixteen of the lace dancers, and at full size or half size 5910, 5930, 5955, 5985, 5996, 6001, 6020, 6040, 6087, 6140, 6172, 6188, 6215, 6232, 6250 and 6269: five fingers or a hidden thumb, nothing that reads as a wound. His photographed hand is the same picture to the bit as in our layers (6232, 6250, 6269), 138 px lower. No still frames; cuts at 5905, 5966, 6047, 6128 and 6209 only. Caption as before. At 426 x 240 / 150 kbit/s: the sitting down, the call, the lace dancers, the taps, the ring and the caption read. 641 frames, no decoding errors, sound and picture start at 0. Motifs: the ring (S10.6); the phone she picks up and the Follow never does (S10.3).
+
+**Faults left:** the phone comes up fast and hides her face for a few frames; the bead of sweat is hard to see on a phone. The start of `final_chorus_c.mp4` (its first 24 frames) still shows the old drawing of S10.6.
+
+**Power:** Codex's runs, the copying and the edit weren't power-logged.

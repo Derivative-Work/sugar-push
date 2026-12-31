@@ -5446,3 +5446,11 @@ Production log 258.
 - **The opening is clean:** 2015, year 1 of the counter. No failure of the generator is kept here on purpose.
 - **"Melted, not CG" (human interventions 155):** in the late years a face may be another man's, but it has to be a photographed man's. Smooth caps of hair and plastic skin are the render showing through, not an old model failing, so they go.
 - **S11.1k6 changed too,** though only 0:18 was named: the same man with the same fault.
+
+## 274. The bridge is Codex's (2026-12-30)
+
+Production log 259.
+- **Codex's animation replaces mine** in all six shots, as the human asked to see (human interventions 155). Framings, cut points, caption, counts and his hand stay as in decisions 270.
+- **The lace dancers are new to the brief:** in S10.4 the cut list has only her shoes. Kept because they say the bridge's point without a caption: a push needs two who let go. Out again if the human doesn't want them.
+- **She has a face now** with eyes that act, not only a profile. Drawn from nobody.
+- **Credit:** Codex's part in the bridge goes with the other tools in the disclosure.

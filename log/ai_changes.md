@@ -491,3 +491,7 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **Wan 2.2:** another woman and a striped jacket in S1.3's looser stills (not used); bright blue shoes on her (ours put back); a brass coat stand and a black and yellow floor (ours mixed back in); pale arms on brown hands (made one colour).
 - **LTX-2.5:** other people in the hall seen through the door; the envelope bigger than ours (both kept).
 - **Our own finishing:** a couple averaged into a ghost, a dim wall crushed to black (both mended).
+
+## 39. 2026-12-30 — M5: the bridge by Codex (production log 259)
+
+- **Codex:** two dancers drawn by the laces, a wrist held in the other hand, a bead of sweat, dark red nails, curls and hoop earrings, two-tone shoes: its own additions, kept. Red strokes on the hands, an arm too long and a badge-like toecap from its first pass were taken out in the second.
