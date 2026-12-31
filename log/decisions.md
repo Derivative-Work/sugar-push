@@ -5496,3 +5496,48 @@ Production log 263. Human interventions 156 asked for frames or video to animate
 - **The series' card:** the words of the other videos' cards (read in `../sitting-on-it/config/endcards.json` and `../press-create/config/credits.json`): "DERIVATIVE WORK", youtube.com/@DerivativeWork, github.com/Derivative-Work. In this film's lettering, with the slot line drawing itself under the name. It sits above the middle and lasts 5 s, YouTube's shortest end screen, so that the end screen's elements fit under it.
 - **Length:** the video goes from 7,968 to 8,358 frames (4:25.6 to 4:38.6). No shot moves. The music ends at 4:13.6 as before, so the end card is silent.
 - **Not kept:** the reading-time rule and the count of human interventions in the end card's code; neither was on screen any more.
+
+## 280. What the three audits of cut D changed, and what they didn't (2026-12-31)
+
+Human interventions 163, production log 266. Files in `log/audits/`. G = Gemini (the video at one frame every 5 s, with sound; no web), C = Copilot (the text only), O = ChatGPT (the video with sound, and the web). Claude judged findings about its own maker here, so those are listed first.
+
+**About Anthropic, all three: it gets off lightly.** Accepted in full.
+- Partner 5's lower third says "words and fact checks by Claude (Anthropic)". On "Never had a name of its own": "Anthropic has promised Microsoft at least $47 billion for cloud by 2033, used or not · its prospectus, Nov 2026" (read in the filing). It is the same grievance as the song's, lock-in, turned on the song's writer. Not used: the outages (O and G offer both), since they say less about lock-in; they are on the disclosure page.
+- The disclosure page says Claude checked its own facts, and "over $270 billion" for Microsoft, Google and Amazon (47.2 + 121.3 + 110.0, the filing's lowest or approximate amounts).
+- The sources page and the description say that Verse 3 suits Anthropic, which argued against ads five days before OpenAI's test.
+
+**Accepted and changed**
+
+| Finding | Who | Change |
+| --- | --- | --- |
+| The man with the notebook beside OpenAI's promise calls it a lie | G, C, O | Moved to 2:02, in chorus 2, where no company is named within 10 s (the nearest: 27 s before, 11 s after). This was a fault of decisions 277, which only kept them out of the same frame |
+| "Twelve strangers" sounds unanimous | G, C, O | "10–2" and "in one case" on screen; "first" dropped |
+| The ballot count has moved | O, and G asked for a last check | "all but one local vote": true under 40 of 41 and 46 of 47 |
+| 2019's number under a counter at 2022; the stranger of 2025 comes in under 2019 | G, O | The number moved to 1:17 with the counter held at 2019; 2025 is there within a second of the stranger |
+| "tech" is wider than Pew's question | O | "tech companies" |
+| Chats are matched to ads, and the line left it out | O | "matched to the chat"; "OpenAI says advertisers can't see the chats" |
+| The outage: scope and end | C, O | "most users couldn't reach their email for about a day", Microsoft's own words as the source; the timeline on the sources page |
+| Finimize is one opinion | O | "One view:" |
+| France's plan reads as done | O | "the government's goal" |
+| "No video of real dancers" can't speak for the models' training | G, C, O | Credits: what went in, and "what they were trained on, we can't say" |
+| "No melodies ... are taken" can't be proven | O | "none of their recordings, lyrics or images went in" |
+| One license for everything promises too much | O | "our part of the video"; exceptions in `LICENSE-media.md` |
+| Blanks; the page can't be read in time | G, C, O | Filled, shortened, 15 s instead of 12; the audits' limits stated |
+| "Workers may overstate it too" has no source | O | Deleted |
+| Rings, camera, notes could be read as claims | C, O | The sources page and the description say that no shared owner, secret recording or sale of chats is claimed |
+| "Later polls ask different questions" is wrong | O | Pew's online numbers are on the sources page; the brief still has the sentence |
+
+**Rejected or left to the human**
+- **Drop the red REC mark** (G, C): the brief asks for it (S2), and that section is accepted.
+- **DJ's fader away from the pop-up** (C): they are different shots and nothing explains the fader, but it comes directly before the pop-up, and his monitor shows her at the door between two captions about Microsoft (1:27 and 1:32). Left because the brief puts it on this line and the section is accepted; of the rejected findings, this one has the best case.
+- **Equal Yes and No in the pop-up** (O): the lopsided button is the joke, the pop-up names nobody, and the caption gives the documented offer.
+- **Fewer or later undercurrents; no Forrester line over the laces** (O): the human asked for the context lines (158, 160). The line does stay under the lace dancers for their whole shot (2.7 s), so this one is a real choice between the two.
+- **One whole sugar push from the side in chorus 1** (O): worth doing, but the section is accepted.
+- **No beat squares in the final chorus; no numbers on the partners; one place for all the numbers; "Blue light" off her face** (O): matters of taste with no fact at stake. The numbering is the brief's.
+- **The DJ's page: "last checked yesterday"** (O): the page is the hall's (Lights, Music, Floor, Doors) and names no company.
+- **The garbled banner** (G): intended, after the brief.
+- **Credits of three lines; "Derived from" renamed; a shorter channel card** (O, G): the human asked for the names and for the card.
+- **Lyrics** (G, O): "ten of twelve in L.A.", "What I whisper comes back with a price tag / You say they never see my words", "Leave my fingerprints on glass". The take is fixed.
+- **Sound** (O): the instructor covers "it's sweet, it's sweet like that" at 0:35; the last "Cancel anytime" and "Sugar… push" are faint. The human's mix.
+
+**From here on:** the man with the notebook, the camcorder and the tapes don't stand next to a caption that names a company. The DJ's monitor in S5.5 is the exception left, see above.

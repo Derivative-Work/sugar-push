@@ -1938,3 +1938,10 @@ See about generating frames or video for it to animate against -- it seems to be
 - **Shown:** `rough_c.mp4` (the end card was 12 s for both pages).
 - **What** (verbatim): "for the next render: hold the credits and conflicts screen a little longer, and also add the Derivative Work screen at the end"
 - **Done by the agent:** decisions 279; in the next cut, `rough_d.mp4` (production log 264).
+
+## 163. 2026-12-31 — The audits of cut D are in
+
+- **Shown:** nothing new; the human had run `docs/audit_prompt.txt` with `rough_d.mp4` in ChatGPT, Gemini and Copilot.
+- **What** (verbatim): "Audits are in -- see ~/Downloads/sugar-push-*-audit.md"
+- **Done by the agent:** saved verbatim in `log/audits/`, each finding checked, the accepted ones fixed, cut E made: decisions 280, production log 266.
+- **Still open** (the human's to decide; the list went to them with cut E): every finding the agent rejected; the lyric changes, which need a new Suno take or an edit; the mix notes; the brief's rows F1, F9 and F10; whether the changed lines get another audit.

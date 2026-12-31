@@ -1,0 +1,56 @@
+{
+  "name": "m5_look73_roughe",
+  "run": {
+    "window": [
+      "2026-12-31T01:15:16-05:00",
+      "2026-12-31T01:20:57-05:00"
+    ],
+    "seconds": 340.2,
+    "gpu": {
+      "energy_wh": 1.74,
+      "samples": 341,
+      "peak_power_w": 23.2,
+      "mean_power_w": 18.4,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 19.0
+    },
+    "ups": {
+      "energy_wh": 26.226,
+      "samples": 339,
+      "failed_samples": 0,
+      "peak_power_w": 324.0,
+      "mean_power_w": 281.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T01:15:19-05:00",
+        "2026-12-31T01:20:54-05:00"
+      ],
+      "seconds": 335.0,
+      "gpu": {
+        "energy_wh": 1.704,
+        "samples": 334,
+        "peak_power_w": 23.2,
+        "mean_power_w": 18.4,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 19.0
+      },
+      "ups": {
+        "energy_wh": 26.079,
+        "samples": 337,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 281.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 14 bash scratch/m5_review/r71/roughe.sh"
+    }
+  ]
+}

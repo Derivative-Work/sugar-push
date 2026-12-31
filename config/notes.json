@@ -2,11 +2,11 @@
  "_doc": "The small second line under a number or a caption: what it counts, what the caption leaves out, whose figure it is (human interventions 158, decisions 276). By shot. Each traces to docs/sources.md.",
  "notes": {
   "S2.4": {
-   "note": "say tech has a positive effect on the US",
+   "note": "say tech companies have a positive effect on the US",
    "source": "Pew, 2015"
   },
-  "S5.1": {
-   "note": "still say tech has a positive effect",
+  "S4.7c": {
+   "note": "still say tech companies\nhave a positive effect",
    "source": "Pew, 2019"
   },
   "S7.3": {
@@ -15,18 +15,22 @@
    "shade": 0.8
   },
   "S9.1": {
-   "note": "an L.A. jury found Meta and YouTube negligent; both have appealed",
+   "note": "an L.A. jury, 10–2, found Meta and YouTube negligent in one case; both have appealed",
    "source": "AP"
   },
   "S9.3": {
-   "note": "voters favored limits in 40 of 41 local votes",
+   "note": "voters favored limits in all but one local vote",
    "source": "Ballotpedia"
   },
   "S10.3": {
+   "note": "the government’s goal",
    "source": "Euronews, Jan 2026"
   },
   "S7.1": {
-   "note": "Feb 2026: ChatGPT starts testing ads in the US\nOpenAI says chats stay “private from advertisers”"
+   "note": "Feb 2026: ChatGPT starts testing ads in the US, matched to the chat\nOpenAI says advertisers can’t see the chats"
+  },
+  "S8.3": {
+   "note": "words and fact checks by Claude (Anthropic)\nvoice generated with Suno"
   }
  },
  "_lyrics_doc": "The same small lines for what a lyric refers to, on or right after the line (human interventions 160, decisions 277). frames: song frames, first to last. S7.1 is under the partner's name. Each traces to docs/sources.md.",
@@ -68,7 +72,8 @@
     4971
    ],
    "kind": "SourceNote",
-   "note": "Words by Claude (Anthropic), voice generated with Suno"
+   "note": "Anthropic has promised Microsoft at least $47 billion\nfor cloud by 2033, used or not",
+   "source": "its prospectus, Nov 2026"
   },
   {
    "shot": "S9.7",
@@ -78,8 +83,8 @@
    ],
    "kind": "Caption",
    "text": "Nov 12: Microsoft 365 outage",
-   "note": "email down for about a day",
-   "source": "The Register"
+   "note": "most users couldn’t reach their email for about a day",
+   "source": "Microsoft"
   },
   {
    "shot": "S9.8",
@@ -88,7 +93,7 @@
     5614
    ],
    "kind": "SourceNote",
-   "note": "Microsoft’s shares barely moved: “business customers are locked in”",
+   "note": "Microsoft’s shares barely moved. One view: its “business customers are locked in”",
    "source": "Finimize"
   },
   {

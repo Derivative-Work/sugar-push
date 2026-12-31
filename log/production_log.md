@@ -50323,3 +50323,19 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - `m5_look71_masks2`: "Power, whole run: 76 s; GPU 5.918 Wh, mean 276.9 W, peak 577.84 W, peak 4581.0 MiB; UPS 9.161 Wh, mean 433.5 W, peak 774.0 W, ONLINE"
 - `m5_look72_roughd`: "Power, whole run: 78 s; GPU 0.405 Wh, mean 18.7 W, peak 23.08 W, peak 223.0 MiB; UPS 5.202 Wh, mean 241.0 W, peak 324.0 W, ONLINE"
 - Codex's run wasn't power-logged by itself; the runs of production log 264 ran beside it.
+
+## 266. 2026-12-31 — M6: three audits of cut D, and cut E (decisions 280; human interventions 163)
+
+- **The audits:** `log/audits/2026-12-31_cut-d_{chatgpt,gemini,copilot}.md`, verbatim; the table in `log/audits/README.md` says what each could see. Every factual finding was checked at its source (Anthropic's prospectus, Pew, OpenAI, Microsoft's report, Ballotpedia by way of two others, AP, the French government, the share prices); links and dates read are in `docs/sources.md`.
+- **On screen:** ten captions changed (`config/notes.json`, `scripts/m5/animatic.py`), "50 / 100" moved from S5.1 to S4.7c with the year rolls in `config/m5_animatic.json` (`year_rolls`), the man with the notebook moved from S7.2a to S6.6a (frames 3661-3680, the same twenty pictures; `LOOK_INS` in `scripts/m5/look_edit.py`, S7.2a retired in `config/m5_cameras.json` and `scripts/m5/camera_plan.py`), both pages of the end card (`Cards.tsx`; the disclosure 15 s, so the video is 8,448 frames, 4:41.6).
+- **In the texts:** `docs/sources.md`, `docs/youtube_description.txt`, `docs/audit_prompt.txt` (now for cut E, with the lyrics as sung), `LICENSE-media.md`.
+- **Cut E:** `renders/m5/look/reel/rough_e.mp4`; small copy and eight sheets in `renders/m5/look71/audit_e/`. Scripts `blender/shotfix/look/r71/roughe.sh`, `roughe2.sh`, `roughe3.sh`. Made in three goes: the first had the Anthropic line running into the year (S8.4) and the 2019 line over the chandelier, both now on two lines; the second said on the card that the connector failed "for many people", where Anthropic's status page says "many requests". The replaced ones are in `renders/m5/look71/old/rough_e1` and `rough_e2`.
+
+**Checked:** every changed line at 960 x 540 and at 426 x 240; the rolls of the year at 2015, 2017, 2019, 2020, 2023 and 2025; the notebook shot and the shots around both its places; both pages of the card. Against cut D, two frames a second up to 4:13: only the times of the changed lines and of that shot differ. 8,448 frames, sound to the end, decodes.
+
+**Not checked:** certified results for the 3 November measures (none found). Ballotpedia's newer table refuses automated reading; its 46 of 47 is second-hand.
+
+**Power:**
+- `m5_look73_roughe`: "Power, whole run: 340 s; GPU 1.74 Wh, mean 18.4 W, peak 23.2 W, peak 223.0 MiB; UPS 26.226 Wh, mean 281.1 W, peak 324.0 W, ONLINE"
+- `m5_look73_roughf`: "Power, whole run: 188 s; GPU 0.965 Wh, mean 18.5 W, peak 23.76 W, peak 223.0 MiB; UPS 13.575 Wh, mean 263.5 W, peak 324.0 W, ONLINE"
+- `m5_look73_card2`: "Power, whole run: 167 s; GPU 0.841 Wh, mean 18.1 W, peak 22.18 W, peak 223.0 MiB; UPS 9.982 Wh, mean 214.4 W, peak 324.0 W, ONLINE"

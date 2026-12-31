@@ -33,40 +33,36 @@ export const OpeningCard: React.FC<OpeningCardProps> = ({bg, text = 'Every glitc
 
 export type Credit = [string, string];
 export const CREDITS: Credit[] = [
-  ['Influence', 'ZABA-era Glass Animals (2014). No samples, melodies, lyrics or imagery are taken.'], // BRIEF (disclosure, 4th point)
+  ['Influence', 'ZABA-era Glass Animals (2014); none of their recordings, lyrics or images went in'], // BRIEF (disclosure, 4th point), kept to what can be known (decisions 280)
   ['Lyrics', 'Claude (Anthropic)'], // BRIEF ("Claude wrote the lyrics"), as a credit line
   ['Music and whispers', 'Suno v6, post-filtered with music-deslop'], // TASK; the whispers are in the take; one row since human interventions 159
   ['Instructor’s voice', 'the creator'], // TASK
   ['Numbers on screen', 'Pew Research Center, 2015 and 2019; The Harris Poll for INTOO, Nov 2025'], // INVENTED from fact card F1, F7 (F7 verified at M6: fielded Nov 4-6, 2025; decisions 65)
-  ['Dance', 'an original simulation in Blender, built by Claude and corrected by the creator; no video, motion capture or pose tracking of real dancers'], // human interventions 47, decisions 134: draft wording
+  ['Dance', 'an original simulation in Blender, built by Claude and corrected by the creator; no real dancer’s video, motion capture or pose tracking went in'], // decisions 280; human interventions 47, decisions 134: draft wording
   ['Production', 'Claude (Anthropic), in Claude Code, with Blender and Remotion'], // human interventions 159: the tools and their makers by name
-  ['Photographic look', 'Wan 2.2 (Alibaba), LTX-2.5 (Lightricks), FLUX.2 [dev] (Black Forest Labs), over our renders'],
+  ['Photographic look', 'Wan 2.2 (Alibaba), LTX-2.5 (Lightricks), FLUX.2 [dev] (Black Forest Labs), over our renders; what they were trained on, we can’t say'], // decisions 280
   ['Bridge, clothes, hair', 'GPT-6.3 Astra (OpenAI), in Codex; the bridge’s outlines from SAM 3.1 (Meta)'],
   ['Sources and log', '{repo} (every fact: docs/sources.md)'], // the fact card's home (human interventions 158, decisions 276)
-  ['License', 'video and assets CC BY-NC-SA 4.0 · code MIT'], // decisions 2
+  ['License', 'our part of the video CC BY-NC-SA 4.0 · code MIT · exceptions in the repository'], // decisions 2, 280
 ];
 
+/** The brief's points, shorter and harder on Anthropic after the three audits (human interventions 163, decisions 280); in full in docs/sources.md. */
 export const DISCLOSURE: string[] = [
-  // BRIEF, verbatim
-  'Claude wrote the lyrics. Anthropic is one of the AI companies this public mood is about, and Partner 5 says so on screen.',
-  // BRIEF, verbatim
-  'Anthropic’s Microsoft 365 connector broke during the November outage, and Claude had its own outages in 2026.',
-  // BRIEF, trimmed: the brief's "so the All Systems Operational disclosure carries over" is a note to us, not to viewers
-  'The creator worked on Outlook and Word at Microsoft from 2014 to 2017. Microsoft appears in Verse 2 and the breakdown.',
-  // BRIEF (rev 43, decisions 65 and human interventions 33), trimmed for the card
-  'Anthropic has money ties to companies in the song: Microsoft committed up to $5 billion to it in 2025 and offers Claude in Copilot, and Google and Amazon invest in it too.',
-  // human interventions 159: the tools' makers that are in the song
-  'Companies in the song made tools used here. OpenAI (Verse 3’s ads), a competitor of Anthropic, made Codex, which drew the bridge and made clothes, hair and a coat. Meta (the breakdown’s verdict) made SAM 3.1, which traced outlines for the bridge.',
-  // PLACEHOLDER (M6): the cross-lab audit, including Microsoft Copilot, ChatGPT and Meta AI (brief rev 43)
-  'Before release, [labs] audited the lyrics and captions ([date]).',
+  'Claude wrote the lyrics and checked its own facts. Its maker, Anthropic, is Partner 5.',
+  // 47.2 (Microsoft, to 2033) + 121.3 (Google, to 2033) + 110.0 (Amazon, to 2036): Anthropic's prospectus, Nov 2026
+  'Anthropic has promised Microsoft, Google and Amazon over $270 billion for computing. All three own shares in it.',
+  'Its Microsoft 365 connector failed many requests in the November outage, and Claude had its own outages in 2026.',
+  'The creator worked on Outlook and Word at Microsoft from 2014 to 2017.',
+  'OpenAI (Verse 3) made Codex, which drew the bridge and made clothes and hair. Meta (the verdict) made SAM 3.1, which traced outlines.',
+  'ChatGPT, Gemini and Copilot reviewed an earlier cut on Dec 31, 2026 (Copilot read the text only). Their makers haven’t approved it.',
 ];
 
 /** The series' card, as at the end of the series' other videos (human interventions 162): its name and its links. */
 export const SERIES = {title: 'Derivative Work', links: ['youtube.com/@DerivativeWork', 'github.com/Derivative-Work']};
 
-/** Seconds for the credits, the disclosure and the series' card (human interventions 162, decisions 279). The last is the
+/** Seconds for the credits, the disclosure and the series' card (human interventions 162, 163, decisions 279, 280). The last is the
  * shortest end screen YouTube allows. */
-export const END_HOLD: [number, number, number] = [8, 12, 5];
+export const END_HOLD: [number, number, number] = [8, 15, 5];
 
 export type EndCardProps = BgProps & {
   hold?: [number, number, number];

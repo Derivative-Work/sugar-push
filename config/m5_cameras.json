@@ -342,7 +342,8 @@
     205.5,
     206.5
    ],
-   "over": true,
+   "over": false,
+   "retired": "decisions 280: all three audits read him, right after OpenAI's line, as a charge that OpenAI listens in; the same picture is S6.6a now",
    "picture": "A man out of focus at a corner table, writing in a notebook, for one beat",
    "needs_what": "the man writing in a notebook, out of focus",
    "staging": {

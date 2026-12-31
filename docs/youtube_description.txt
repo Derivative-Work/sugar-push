@@ -1,4 +1,4 @@
-AI-generated music video. A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The slot is lock-in, the sugar push is the chorus, and "Rotate!" is switching between the same few partners. Every glitch is intended: they grow with the year on screen, as public opinion of Big Tech falls.
+AI-generated music video. A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The slot is lock-in, the sugar push is the chorus, and "Rotate!" is switching between the same few partners. Every glitch is intended: they grow with the year on screen. The hall, the dancers, the whispers and the pop-ups are fiction; the numbers and captions are not, and each one's source is linked below.
 
 0:00 Intro, 2015
 0:13 Verse 1
@@ -15,23 +15,23 @@ AI-generated music video. A breakup song the singer can't walk out of, set on a 
 4:13 Credits
 
 THE FACTS
-0:23, 1:20 Americans who said tech companies have a positive effect on the country: 71% in 2015, 50% in 2019 (Pew).
+0:23, 1:17 Americans who said tech companies have a positive effect on the country: 71% in 2015, 50% in 2019 (Pew, by phone). Pew's online panel has moved between 49% and 58% since 2019; the melting after that is the song's view, not a poll.
 1:19 Jan 2025: Microsoft added Copilot to consumer Microsoft 365 and raised US prices by $3 a month. Existing subscribers could keep a plan without it at the old price for a limited time; Microsoft's page led there through "Cancel subscription".
-2:13 Feb 2026: ads came to ChatGPT's free and low-cost plans. OpenAI: "Ads do not influence the answers ChatGPT gives you", and it keeps conversations "private from advertisers".
+2:13 Feb 2026: OpenAI began testing ads on ChatGPT's free and low-cost plans in the US, matched to the conversation's topic. OpenAI: "Ads do not influence the answers ChatGPT gives you", and "Advertisers do not have access to your chats". Nothing shows that anyone listens in; that line is a doubt, sung as one.
 2:18 69% of US employees agree "AI layoffs" are just an excuse for cost-cutting (Harris Poll for INTOO, Nov 2025). Employers cited AI more than any other reason for job cuts in March and April 2026 (Challenger, Gray & Christmas).
-2:45 Mar 25, 2026: a Los Angeles jury found Meta and YouTube negligent and that they failed to adequately warn of the danger to minors. Both have appealed. Google calls YouTube "a responsibly built streaming platform, not a social media site"; Meta says teen mental health "cannot be linked to a single app" (AP).
-2:51 Nov 3, 2026: voters favored limiting data centers in 40 of 41 local ballot measures (Ballotpedia).
-2:56 Nov 12-13, 2026: Microsoft 365's email outage, 23 h 50 min.
-3:18 France plans to move its government departments off Teams and Zoom by 2027 (Euronews). Forrester expected no European enterprise to leave US cloud providers entirely in 2026.
+2:45 Mar 25, 2026: a Los Angeles jury, 10-2, found Meta and YouTube negligent in one plaintiff's case, and that they failed to adequately warn of the danger to minors. Both have appealed. Google calls YouTube "a responsibly built streaming platform, not a social media site"; Meta says teen mental health "cannot be linked to a single app" (AP).
+2:51 Nov 3, 2026: voters favored limiting data centers in all but one local ballot measure (Ballotpedia).
+2:56 Nov 12-13, 2026: Microsoft 365's email outage, 23 h 50 min by Microsoft's report. No mail was lost.
+3:18 France's goal: government departments off Teams and Zoom by 2027 (Euronews). Forrester expected no European enterprise to leave US cloud providers entirely in 2026.
 Each line's source, and where the song goes further than it: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
 
-The camera, the notes, the rings and the window are the story's, and claim nothing about any company. The whispers are stock marketing phrases, not quotes. No real dancers, venue or competition routine is shown.
+The camera, the man with the notebook, the notes, the rings and the window are the story's. They don't say that any company records people, sells conversations or works in secret with another. The whispers are stock marketing phrases, not quotes. No real dancers, venue or competition routine is shown.
 
 DISCLOSURE
-Claude (Anthropic) wrote the lyrics, checked the facts and produced the video. Anthropic is one of the AI companies this public mood is about; Partner 5 says so on screen. Its Microsoft 365 connector broke in the November outage, and Claude had its own outages in 2026. Microsoft committed up to $5 billion to Anthropic in 2025 and offers Claude in Copilot; Google and Amazon invest in it too. Companies in the song made tools used here: OpenAI (Verse 3's ads), a competitor of Anthropic, made Codex; Meta (the breakdown's verdict) made SAM 3.1. The creator worked on Outlook and Word at Microsoft from 2014 to 2017. [labs] audited the lyrics and captions ([date]).
+Claude (Anthropic) wrote the lyrics, checked the facts and produced the video. Anthropic is one of the AI companies this public mood is about; Partner 5 says so on screen. The fact checks are therefore not independent. Anthropic has committed to spend at least $47.2 billion with Microsoft, about $121.3 billion with Google and $110 billion with Amazon on computing over the next years, used or not (its prospectus, Nov 2026), and all three own shares in it. Its Microsoft 365 connector failed many requests in the November outage, and Claude had its own outages in 2026. Anthropic has argued publicly against ads in Claude, so Verse 3 suits it. Companies in the song made tools used here: OpenAI (Verse 3's ads), a competitor of Anthropic, made Codex; Meta (the breakdown's verdict) made SAM 3.1. The creator worked on Outlook and Word at Microsoft from 2014 to 2017. ChatGPT, Gemini and Copilot reviewed an earlier cut on Dec 31, 2026 (Copilot read the text only); their makers haven't approved the video. What they wrote, and what was done about it, is in the repository.
 
 MADE WITH
-Music and whispers: Suno v6, post-filtered with music-deslop. Instructor's voice: the creator. Production: Claude, in Claude Code. The dance: an original simulation in Blender, with no video or motion capture of real dancers. The photographic look, over Blender's renders: Wan 2.2 (Alibaba), LTX-2.5 (Lightricks) and FLUX.2 [dev] (Black Forest Labs). The drawn bridge, the couple's clothes and hair and the coat: GPT-6.3 Astra (OpenAI), in Codex; the bridge over film made with LTX-2.5 and FLUX.2, with outlines from SAM 3.1 (Meta). Text on screen: Remotion.
-Influence: ZABA-era Glass Animals (2014). No samples, melodies, lyrics or imagery are taken.
+Music and whispers: Suno v6, post-filtered with music-deslop. Instructor's voice: the creator. Production: Claude, in Claude Code. The dance: an original simulation in Blender; no real dancer's video, motion capture or pose tracking went into it. What the image and video models below were trained on isn't known to us. The photographic look, over Blender's renders: Wan 2.2 (Alibaba), LTX-2.5 (Lightricks) and FLUX.2 [dev] (Black Forest Labs). The drawn bridge, the couple's clothes and hair and the coat: GPT-6.3 Astra (OpenAI), in Codex; the bridge over film made with LTX-2.5 and FLUX.2, with outlines from SAM 3.1 (Meta). Text on screen: Remotion.
+Influence: ZABA-era Glass Animals (2014). None of their recordings, lyrics or images went in.
 
-Video: CC BY-NC-SA 4.0. Code, prompts and logs: https://github.com/Derivative-Work/sugar-push
+Our part of the video: CC BY-NC-SA 4.0 (exceptions in the repository's LICENSE-media.md). Code, prompts and logs: https://github.com/Derivative-Work/sugar-push

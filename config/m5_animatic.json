@@ -408,7 +408,7 @@
    ],
    "frames": [
     5782,
-    8357
+    8447
    ],
    "out": "renders/m5/animatic/m5_animatic_slice4.mp4",
    "sheet": "review/m5_animatic_slice4.jpg",
@@ -794,6 +794,16 @@
   },
   "_strength": "40 blew the strip white and fat under the bloom (S4.4's overhead test); 7 keeps the mint and a few cm",
   "_glow": "the glow onto the boards: a 12 cm area light 2 cm above the strip, 10 W (25 W over 25 cm read as a second, wider band); parented to the strip so S1.2's reveal draws it out too"
+ },
+ "year_rolls": {
+  "S4.7c": {
+   "frames": 80,
+   "ticks": [{"at": 0, "year": 2015}, {"at": 3, "year": 2016}, {"at": 6, "year": 2017}, {"at": 9, "year": 2018}, {"at": 12, "year": 2019}]
+  },
+  "S5.1": {
+   "frames": 141,
+   "ticks": [{"at": 0, "year": 2020}, {"at": 4, "year": 2021}, {"at": 8, "year": 2022}, {"at": 12, "year": 2023}, {"at": 16, "year": 2024}, {"at": 20, "year": 2025}]
+  }
  },
  "year_hall": {
   "_doc": "the hall's build year for a shot's year label (config/ballroom.json has 2015, 2025, 2026): the roll's '2019-2025' is built as 2025, as the camera plan's stills",

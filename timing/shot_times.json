@@ -3,8 +3,8 @@
  "fps": 30,
  "lead_in_s": 0.0,
  "music_end_song": 253.6,
- "video_length_s": 278.6,
- "video_frames": 8358,
+ "video_length_s": 281.6,
+ "video_frames": 8448,
  "master_sha256": "7517090fd5e48e606b61f996c58b838d77a4e3f417ee7a60eb69a40341209efc",
  "shots": {
   "S1.1": {
@@ -2183,11 +2183,11 @@
   },
   "S12.4": {
    "song_start": 253.6,
-   "song_end": 278.6,
-   "duration": 25.0,
+   "song_end": 281.6,
+   "duration": 28.0,
    "start_frame": 7608,
-   "end_frame": 8358,
-   "frames": 750,
+   "end_frame": 8448,
+   "frames": 840,
    "bar_beat": "95.3",
    "count": 3,
    "year": "2026",

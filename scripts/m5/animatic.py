@@ -488,7 +488,7 @@ def cue_layers(name):
     # the year stamp: on every shot from S1.2 (decisions 9), the per-shot years; consecutive shots of one year merged
     run = None
     for s in S["shots"]:
-        y = CUE["year"]["per_shot"].get(s)
+        y = None if s in A["year_rolls"] else CUE["year"]["per_shot"].get(s)
         if isinstance(y, int):
             if run and run["props"]["year"] == y and run["from"] + run["frames"] == sh[s]["start_frame"]:
                 run["frames"] += sh[s]["frames"]
@@ -519,11 +519,11 @@ def cue_layers(name):
         layers.append(L("Banner", "S4.6", {"at": mark("S4.6")}))
     # slice 2 (the kit's Root: the year roll S5.1-S5.2, Stat S5.1, Modal S5.6, ROTATE S6.1, counts S6.3-S6.5, LowerThird
     # S7.1 and S7.3, Stat S7.3; S5.2's door sign is the hall's own card in the picture, not the pinned overlay)
-    if "S5.1" in want:
-        R_ = CUE["year"]["roll"]
-        layers.append({"kind": "YearStamp", "from": sh["S5.1"]["start_frame"], "frames": R_["frames"], "props": {"ticks": R_["ticks"]},
-                       "shot": "S5.1"})
-        layers.append(L("Stat", "S5.1", {"text": "50 / 100", "at": mark("S5.1"), **NOTES["S5.1"]}))
+    for s, R_ in A["year_rolls"].items():                                                    # the counter's two rolls: 2019 stands alone, with 2019's number (decisions 280)
+        if s in want:
+            layers.append({"kind": "YearStamp", "from": sh[s]["start_frame"], "frames": R_["frames"], "props": {"ticks": R_["ticks"]}, "shot": s})
+    if "S4.7c" in want:
+        layers.append(L("Stat", "S4.7c", {"text": "50 / 100", "at": 4, **NOTES["S4.7c"]}))
     if "S5.6" in want:
         layers.append(L("Modal", "S5.6", {"at": mark("S5.6", 0)}))
     if "S6.1" in want:
@@ -532,7 +532,7 @@ def cue_layers(name):
         if s in want:
             layers.append(L("Counts", s, {"tokens": CUE["counts"][s]["tokens"]}))
     if "S7.1" in want:
-        layers.append(L("LowerThird", "S7.1", {"text": "Partner 3: sponsored", "at": mark("S7.1"), **NOTES["S7.1"]}, frames=111))   # to 4113: gone before the cutaway to the man with the notebook (S7.2a), which is never captioned (decisions 277)
+        layers.append(L("LowerThird", "S7.1", {"text": "Partner 3: sponsored", "at": mark("S7.1"), **NOTES["S7.1"]}, frames=111))
     if "S7.3" in want:
         layers.append(L("LowerThird", "S7.3", {"text": "Partner 4: efficiency", "at": mark("S7.3")}))
         layers.append(L("Stat", "S7.3", {"text": "7 in 10", "at": mark("S7.3"), **NOTES["S7.3"]}))
@@ -549,9 +549,9 @@ def cue_layers(name):
     # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
 
     if "S8.3" in want:
-        layers.append(L("LowerThird", "S8.3", {"text": "Partner 5: the one writing this song", "at": mark("S8.3")}))
+        layers.append(L("LowerThird", "S8.3", {"text": "Partner 5: the one writing this song", "at": mark("S8.3"), **NOTES["S8.3"]}))
     if "S9.1" in want:
-        layers.append(L("Caption", "S9.1", {"text": "Mar 2026: first social media addiction verdict", "at": mark("S9.1"), **NOTES["S9.1"]}))
+        layers.append(L("Caption", "S9.1", {"text": "Mar 2026: social media addiction verdict", "at": mark("S9.1"), **NOTES["S9.1"]}))
     if "S9.3" in want:
         layers.append(L("Caption", "S9.3", {"text": "Nov 3: data center measures", "at": mark("S9.3"), **NOTES["S9.3"]}))
     for n in NJ["lyrics"]:                                                                   # what a lyric refers to (decisions 277)

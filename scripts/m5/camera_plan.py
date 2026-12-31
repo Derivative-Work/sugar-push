@@ -375,7 +375,7 @@ EDIT_INSERTS = {
               "needs_what": "the tapes through the door ajar",
               "why": "decisions 120: moved from 199-200 over S6.9's doubtful middle (frames 3960-3972); decisions 88: the "
                      "tapes can't share a frame with the whisper in lane 1"},
-    "S7.2a": {"from": "S7.2", "beat": 205.5, "b": [205.5, 206.5], "over": True,
+    "S7.2a": {"from": "S7.2", "beat": 205.5, "b": [205.5, 206.5], "over": False,
               "picture": "A man out of focus at a corner table, writing in a notebook, for one beat",
               "needs_what": "the man writing in a notebook, out of focus",
               "staging": {"figure": "fig 0 of assets/figures/figures_m5_crowd.blend (light-skinned man, middle-aged, 1.755 m; "

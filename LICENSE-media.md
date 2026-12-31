@@ -33,12 +33,15 @@ before release.
   assets (`assets/mpfb/`, not stored in git), with the MPFB add-on under its own licence.
 - **The reference photos** (`assets/reference/`): photos of a real ballroom, supplied by the human as rough
   inspiration for the set. Not stored in git, not published and not licensed here.
-- **The generative models** (FLUX.2 [dev], LTX-2.3 and any others logged) are used under their own licences and aren't
-  offered here.
+- **The generative models** (FLUX.2 [dev], Wan 2.2, LTX-2.5, SAM 3.1, Suno v6, GPT-6.3 Astra and any others logged) are
+  used under their own licences and terms and aren't offered here. Where those terms limit what can be passed on, or
+  where the law gives generated material no copyright, this licence covers only what is ours to license. The music was
+  made on a paid Suno plan (`docs/suno/clip.json`).
 - **The Suno page records** in `docs/suno/` are Suno's metadata for the take, kept as a record.
+- **Company and product names** in the captions and sources belong to their owners.
 - **The news reports, polls and company statements** behind the fact card are cited, not reproduced.
 
 ## Attribution
 
-Credit "Sugar Push" by Albert Armea, made with Claude Code (Opus 5.5) and Suno v6, licensed CC BY-NC-SA 4.0, with a
+Credit "Sugar Push" by Albert Armea, made with Claude Code (Opus 5.5 and 5.6) and Suno v6, licensed CC BY-NC-SA 4.0, with a
 link to the repository once it is public.
