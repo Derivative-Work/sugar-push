@@ -50303,3 +50303,23 @@ Frames 5782-6269. In `renders/m5/look/final/S10.1` to `S10.6`; the second pass i
 **Power** (Codex was drawing at the same time):
 - `m5_look72_text4`: "Power, whole run: 48 s; GPU 0.286 Wh, mean 21.4 W, peak 27.84 W, peak 223.0 MiB; UPS 3.124 Wh, mean 236.1 W, peak 288.0 W, ONLINE"
 - `m5_look72_end`: "Power, whole run: 107 s; GPU 0.588 Wh, mean 19.8 W, peak 24.12 W, peak 223.0 MiB; UPS 5.371 Wh, mean 185.3 W, peak 216.0 W, ONLINE"
+
+## 265. 2026-12-31 — M5: the phone shot drawn again (human interventions 161; FLUX.2, LTX-2.5, SAM 3.1, Codex), and rough cut D
+
+S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in `renders/m5/look71/old/bridge_v3/`.
+
+- **Why the fingers curled:** in the old guide film the phone turned over within three blurred frames, so Codex had to guess the hand.
+- **The new guide film** (never on screen): two new stills with a relaxed grip (`s3g_s138`, `s3h_s138`), and `f3h_film_s139` between them: the phone is in her hand from the start and she lifts it without changing her grip. Not used: `f3h_film_s138` (the lift starts too early, an odd fingertip), `f3g_film_s138` (two phones). `blender/shotfix/look/r71/ref71.json`, prompts and seeds in `log/prompts/m5_ref71.md`. Sent before drawing: `renders/m5/look71/ref/phone_reference_b.mp4`.
+- **Codex's fourth pass** (00:11 to 00:40, the same shut folder, a 10 GB cage, no network): `blender/shotfix/look/r71/codex_bridge4.sh`, brief `log/prompts/codex/m5_07_bridge_notes4.md`, answer `log/codex/m5_07_bridge4_answer.md`, report in `scratch/codex/look55/bridge/out/`. By its own measurements finger lengths stay within 2.1%.
+- **Rough cut D** (`blender/shotfix/look/r71/roughd.sh`): `renders/m5/look/reel/rough_d.mp4`, two pieces new (the bridge's and the end's, production log 264), five from cut C. Small copy, seven sheets and the texts in `renders/m5/look71/audit_d/`; the bridge alone in `renders/m5/look71/bridge_f.mp4`.
+
+**Checked:** the hand at full size in 5966, 5982, 5988, 6006, 6024 and 6046, every frame of the lift (5987-6004) and every fourth after it at 60%: one grip, three fingers flat and together on the back of the phone, the little finger along its edge, the wrist straight, the other hand at rest. No jumps between frames. The other 407 frames of the bridge are the third pass to the bit. Twelve frames of the small copy at 426 x 240: the grip reads. `rough_d.mp4`: 8,358 frames, sound to the end, decodes; the last sheet of stills looked at.
+
+**Fault left:** the thumb goes behind the phone from one frame to the next (5991-5992), in the fast part of the lift.
+
+**Power:**
+- `m5_look71_phone2`: "Power, whole run: 243 s; GPU 29.495 Wh, mean 436.8 W, peak 584.73 W, peak 31905.0 MiB; UPS 42.795 Wh, mean 618.1 W, peak 765.0 W, ONLINE"
+- `m5_look71_films4`: "Power, whole run: 151 s; GPU 15.648 Wh, mean 370.7 W, peak 578.92 W, peak 31963.0 MiB; UPS 22.388 Wh, mean 542.6 W, peak 747.0 W, ONLINE"
+- `m5_look71_masks2`: "Power, whole run: 76 s; GPU 5.918 Wh, mean 276.9 W, peak 577.84 W, peak 4581.0 MiB; UPS 9.161 Wh, mean 433.5 W, peak 774.0 W, ONLINE"
+- `m5_look72_roughd`: "Power, whole run: 78 s; GPU 0.405 Wh, mean 18.7 W, peak 23.08 W, peak 223.0 MiB; UPS 5.202 Wh, mean 241.0 W, peak 324.0 W, ONLINE"
+- Codex's run wasn't power-logged by itself; the runs of production log 264 ran beside it.

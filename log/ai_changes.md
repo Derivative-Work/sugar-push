@@ -500,3 +500,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **FLUX.2 and LTX-2.5** (the guide film only): a second woman at the left edge of S10.6 (painted out); a sixth nail-like sliver behind the fingers in S10.2 (Codex left it out).
 - **Codex:** the bead of sweat is gone; her second hand lies over the first instead of around its wrist, as in the film.
+
+## 41. 2026-12-31 — M5: the phone shot (production log 265)
+
+- **FLUX.2** (the guide still, so the guide film and the drawing too): she reads the phone with both hands; the prompt had her other arm out of sight. Kept: it is how people hold one, and the letting go helps the lift.
+- **Codex:** her lips part around 6033-6039, as if she answers. Kept.

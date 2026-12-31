@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_phone2",
+  "run": {
+    "window": [
+      "2026-12-31T00:02:37-05:00",
+      "2026-12-31T00:06:40-05:00"
+    ],
+    "seconds": 243.0,
+    "gpu": {
+      "energy_wh": 29.495,
+      "samples": 243,
+      "peak_power_w": 584.73,
+      "mean_power_w": 436.8,
+      "peak_mem_mib": 31905.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 42.795,
+      "samples": 133,
+      "failed_samples": 0,
+      "peak_power_w": 765.0,
+      "mean_power_w": 618.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T00:02:40-05:00",
+        "2026-12-31T00:06:37-05:00"
+      ],
+      "seconds": 237.0,
+      "gpu": {
+        "energy_wh": 29.448,
+        "samples": 237,
+        "peak_power_w": 584.73,
+        "mean_power_w": 447.2,
+        "peak_mem_mib": 31905.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 42.484,
+        "samples": 130,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 629.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r71/ref71.py bash scratch/m5_review/r50/look3_run.sh \"still s3g,s3h\""
+    }
+  ]
+}

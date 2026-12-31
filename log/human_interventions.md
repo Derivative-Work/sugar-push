@@ -1929,7 +1929,9 @@ See about generating frames or video for it to animate against -- it seems to be
 - **Shown:** the bridge (Codex's second pass in the cuts sent so far; its third had just been installed).
 - **What** (verbatim, while the agent worked): "the hand holding the phone has its fingers curled really unnaturally"
 - **The agent:** the new drawing has the fault too, and the agent had passed it.
-- **Done by the agent:** a new guide film in which the phone is already in her hand, then S10.3 drawn again.
+- **Done by the agent:** a new guide film in which the phone is already in her hand, then S10.3 drawn again. Production log 265.
+- **Sent:** `bridge_f.mp4` and `rough_d.mp4` (720p copy) with a new audit package.
+- **Still open:** the human's word on it.
 
 ## 162. 2026-12-31 — A longer end card, and the series' card
 

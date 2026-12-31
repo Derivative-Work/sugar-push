@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_masks2",
+  "run": {
+    "window": [
+      "2026-12-31T00:09:26-05:00",
+      "2026-12-31T00:10:42-05:00"
+    ],
+    "seconds": 76.0,
+    "gpu": {
+      "energy_wh": 5.918,
+      "samples": 77,
+      "peak_power_w": 577.84,
+      "mean_power_w": 276.9,
+      "peak_mem_mib": 4581.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 9.161,
+      "samples": 42,
+      "failed_samples": 0,
+      "peak_power_w": 774.0,
+      "mean_power_w": 433.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T00:09:29-05:00",
+        "2026-12-31T00:10:39-05:00"
+      ],
+      "seconds": 70.0,
+      "gpu": {
+        "energy_wh": 5.865,
+        "samples": 70,
+        "peak_power_w": 577.84,
+        "mean_power_w": 302.0,
+        "peak_mem_mib": 4581.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 8.951,
+        "samples": 39,
+        "failed_samples": 0,
+        "peak_power_w": 774.0,
+        "mean_power_w": 456.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r71/mask71.py bash scratch/m5_review/r50/look3_run.sh \"run f3h_film_s139 hand=2 bare_arm=2 mobile_phone=1 face=1 hair=1 red_top=1 trousers=1 earring=1\""
+    }
+  ]
+}

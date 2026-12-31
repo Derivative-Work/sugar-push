@@ -703,3 +703,149 @@ The same woman, clothes, camera, framing, room and light as in image 1, all in t
 ```
 The same woman, clothes, camera, framing, room and light as in image 1, all in the same places. Only the grip of her near hand changes: she holds the dark mobile phone to her near ear loosely, the way people do on a long call. The back of the phone rests in her palm; the four fingers lie close together, side by side and parallel, gently curved across the back of the phone, their tips just over its front edge beside her cheek; the thumb lies along the other edge, by her neck. No finger points, is spread, hooked or curled tight. The wrist is straight, in line with the forearm, the elbow low. Dark red nail varnish. An unretouched photograph from a film, 50 mm lens, soft clear light from the upper left so that every finger and both hands can be seen, plain dark wall behind. Correct human anatomy: natural hands with five fingers of normal length, relaxed natural wrists, both arms growing from the shoulders. One person, nobody else, no text, no logo.
 ```
+
+## assets/gen/m5/ref71/f3h_film_s138.mp4
+
+- job: m5ref; seed 138; 2026-12-31T00:06:52
+- negative: "drawing, cartoon, illustration, animation, extra fingers, missing fingers, fused fingers, long fingers, bent back wrist, broken wrist, deformed hands, third arm, extra limbs, morphing, melting, flicker, text, caption, logo, camera shake, cut, second person, child"
+- film: "f3h"
+- frames: 97
+- stills: [[0, 1.0, "s3g_s138"], [48, 0.8, "s3h_s138"]]
+
+```
+A medium close shot from the side: a grown woman in her thirties with short dark curly hair, thin gold hoop earrings, a plain sleeveless red top, plum-coloured straight trousers and laced two-tone dance shoes sits and holds a dark mobile phone in her near hand in front of her, looking down at its screen; it buzzes. After half a second she raises it to her near ear in one calm, simple movement. Her hand never lets go and never changes its grip: the phone rests in her palm, the four fingers stay close together, side by side, gently curved, the thumb stays along the edge; the wrist stays straight and the forearm turns with the hand. She holds the phone to her ear, looks ahead, listens and says one short word. Her other arm stays out of sight. An unretouched photograph from a film, 50 mm lens, soft clear light from the upper left so that every finger and both hands can be seen, plain dark wall behind. Correct human anatomy: natural hands with five fingers of normal length, relaxed natural wrists, both arms growing from the shoulders. One person, nobody else, no text, no logo. The camera stands still on a tripod, one unbroken take, natural speed.
+```
+
+## assets/gen/m5/ref71/f3h_film_s139.mp4
+
+- job: m5ref; seed 139; 2026-12-31T00:07:40
+- negative: "drawing, cartoon, illustration, animation, extra fingers, missing fingers, fused fingers, long fingers, bent back wrist, broken wrist, deformed hands, third arm, extra limbs, morphing, melting, flicker, text, caption, logo, camera shake, cut, second person, child"
+- film: "f3h"
+- frames: 97
+- stills: [[0, 1.0, "s3g_s138"], [48, 0.8, "s3h_s138"]]
+
+```
+A medium close shot from the side: a grown woman in her thirties with short dark curly hair, thin gold hoop earrings, a plain sleeveless red top, plum-coloured straight trousers and laced two-tone dance shoes sits and holds a dark mobile phone in her near hand in front of her, looking down at its screen; it buzzes. After half a second she raises it to her near ear in one calm, simple movement. Her hand never lets go and never changes its grip: the phone rests in her palm, the four fingers stay close together, side by side, gently curved, the thumb stays along the edge; the wrist stays straight and the forearm turns with the hand. She holds the phone to her ear, looks ahead, listens and says one short word. Her other arm stays out of sight. An unretouched photograph from a film, 50 mm lens, soft clear light from the upper left so that every finger and both hands can be seen, plain dark wall behind. Correct human anatomy: natural hands with five fingers of normal length, relaxed natural wrists, both arms growing from the shoulders. One person, nobody else, no text, no logo. The camera stands still on a tripod, one unbroken take, natural speed.
+```
+
+## assets/gen/m5/ref71/f3g_film_s138.mp4
+
+- job: m5ref; seed 138; 2026-12-31T00:08:22
+- negative: "drawing, cartoon, illustration, animation, extra fingers, missing fingers, fused fingers, long fingers, bent back wrist, broken wrist, deformed hands, third arm, extra limbs, morphing, melting, flicker, text, caption, logo, camera shake, cut, second person, child"
+- film: "f3g"
+- frames: 97
+- stills: [[0, 1.0, "s3g_s138"]]
+
+```
+A medium close shot from the side: a grown woman in her thirties with short dark curly hair, thin gold hoop earrings, a plain sleeveless red top, plum-coloured straight trousers and laced two-tone dance shoes sits and holds a dark mobile phone in her near hand in front of her, looking down at its screen; it buzzes. After half a second she raises it to her near ear in one calm, simple movement. Her hand never lets go and never changes its grip: the phone rests in her palm, the four fingers stay close together, side by side, gently curved, the thumb stays along the edge; the wrist stays straight and the forearm turns with the hand. She holds the phone to her ear, looks ahead, listens and says one short word. Her other arm stays out of sight. An unretouched photograph from a film, 50 mm lens, soft clear light from the upper left so that every finger and both hands can be seen, plain dark wall behind. Correct human anatomy: natural hands with five fingers of normal length, relaxed natural wrists, both arms growing from the shoulders. One person, nobody else, no text, no logo. The camera stands still on a tripod, one unbroken take, natural speed.
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_hand0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:09:35
+- film: "f3h_film_s139"
+- sam3: "hand"
+- object: 0
+
+```
+hand
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_hand1.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:09:43
+- film: "f3h_film_s139"
+- sam3: "hand"
+- object: 1
+
+```
+hand
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_bare-arm0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:09:44
+- film: "f3h_film_s139"
+- sam3: "bare arm"
+- object: 0
+
+```
+bare arm
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_bare-arm1.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:09:49
+- film: "f3h_film_s139"
+- sam3: "bare arm"
+- object: 1
+
+```
+bare arm
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_mobile-phone0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:09:50
+- film: "f3h_film_s139"
+- sam3: "mobile phone"
+- object: 0
+
+```
+mobile phone
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_face0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:09:55
+- film: "f3h_film_s139"
+- sam3: "face"
+- object: 0
+
+```
+face
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_hair0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:10:00
+- film: "f3h_film_s139"
+- sam3: "hair"
+- object: 0
+
+```
+hair
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_red-top0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:10:05
+- film: "f3h_film_s139"
+- sam3: "red top"
+- object: 0
+
+```
+red top
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_trousers0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:10:10
+- film: "f3h_film_s139"
+- sam3: "trousers"
+- object: 0
+
+```
+trousers
+```
+
+## assets/gen/m5/ref71/masks/f3h_film_s139_earring0.mp4
+
+- job: m5ref; seed None; 2026-12-31T00:10:15
+- film: "f3h_film_s139"
+- sam3: "earring"
+- object: 0
+
+```
+earring
+```
