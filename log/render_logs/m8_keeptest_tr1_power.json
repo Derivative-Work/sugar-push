@@ -1,0 +1,56 @@
+{
+  "name": "m8_keeptest_tr1",
+  "run": {
+    "window": [
+      "2026-12-31T11:51:46-05:00",
+      "2026-12-31T11:55:26-05:00"
+    ],
+    "seconds": 220.1,
+    "gpu": {
+      "energy_wh": 1.578,
+      "samples": 221,
+      "peak_power_w": 198.03,
+      "mean_power_w": 25.9,
+      "peak_mem_mib": 8658.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 19.776,
+      "samples": 147,
+      "failed_samples": 2,
+      "peak_power_w": 495.0,
+      "mean_power_w": 346.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T11:51:49-05:00",
+        "2026-12-31T11:55:24-05:00"
+      ],
+      "seconds": 215.0,
+      "gpu": {
+        "energy_wh": 1.49,
+        "samples": 215,
+        "peak_power_w": 198.03,
+        "mean_power_w": 25.3,
+        "peak_mem_mib": 8658.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 19.553,
+        "samples": 146,
+        "failed_samples": 2,
+        "peak_power_w": 495.0,
+        "mean_power_w": 346.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 26 scratch/m5_review/r77/trace.sh tr1 S8.2=4600 S5.5=2650 S9.1=5000 S7.2=4110 S4.2=1550 S6.2=3180 S6.4=3480 S2.2=570"
+    }
+  ]
+}

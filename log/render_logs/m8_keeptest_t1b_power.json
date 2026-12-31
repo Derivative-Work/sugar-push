@@ -1,0 +1,56 @@
+{
+  "name": "m8_keeptest_t1b",
+  "run": {
+    "window": [
+      "2026-12-31T11:50:41-05:00",
+      "2026-12-31T11:50:50-05:00"
+    ],
+    "seconds": 8.6,
+    "gpu": {
+      "energy_wh": 0.04,
+      "samples": 9,
+      "peak_power_w": 19.08,
+      "mean_power_w": 18.1,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 0.665,
+      "samples": 9,
+      "failed_samples": 0,
+      "peak_power_w": 351.0,
+      "mean_power_w": 278.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T11:50:44-05:00",
+        "2026-12-31T11:50:47-05:00"
+      ],
+      "seconds": 3.0,
+      "gpu": {
+        "energy_wh": 0.01,
+        "samples": 3,
+        "peak_power_w": 19.08,
+        "mean_power_w": 18.5,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 0.084,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 288.0,
+        "mean_power_w": 283.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 26 scratch/m5_review/r77/keeptest.sh t1 S2.2=570 S8.2=4600"
+    }
+  ]
+}

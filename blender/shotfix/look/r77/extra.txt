@@ -1,0 +1,12 @@
+# paths the replay test found missing
+renders/m3/remotion/stills/
+renders/m5/look75/dance_far3/   # S4.5a's recording (human interventions 168)
+renders/m5/look71/dance/
+renders/m3/clones_solve_D/   # the ending
+renders/m3/clones_solve_D_k0/   # the ending
+renders/m3/clones_solve_D_k2/   # the ending
+renders/m3/clones_solve_D_k3/   # the ending
+renders/m3/clones_solve_D_k4/   # the ending
+renders/m3/clones_solve_D_k5/   # the ending
+renders/m3/clones_solve_D_k6/   # the ending
+renders/m5/look61/shoes/   # the couple's shoes in the look

@@ -50450,3 +50450,15 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - **Added,** at the paths the code uses: 48 of them (18 settings, 30 scripts, 2.1 MB) and 7 more that those call in turn. `git add -f`, one by one; the rest of `scratch/` stays ignored.
 - **Checked first** for names, addresses, keys, links and private photos: none. They show this machine's paths, as other tracked files do.
 - **Not added:** 55 tables of the hands and arms (106 MB): input for solving the dance again, not for replaying it.
+
+## 273. 2026-12-31 — M8: what can go from this machine: a list, tested by replaying the dance from the kept files alone (human interventions 173)
+
+- **The list:** `scratch/m5_review/r77/keep.py` (copies of this step's scripts in `blender/shotfix/look/r77/`): 13.9 GB stay, 389.0 GB would go. Nothing is deleted.
+- **The test:** `keeptest.sh` renders one frame of a shot twice, from the whole project and from the kept files alone (a tree of hard links mounted over the project's path with bwrap, writes thrown away); `compare.py` compares pictures and records; `trace.sh` lists every file the whole project opens.
+- **Shots:** S1.1, S1.2, S1.3, S2.2, S3.1, S4.2, S4.7a, S5.5, S6.2, S6.4, S7.2, S8.2, S9.1, S9.8, S11.1 (and variant 6), S11.6, S12.2a, S12.3 through `blender/m5_shot.py`; S4.5a (on `dance_far3`) and S8.2 through the look's renderer, traced at 16 samples, without the per-shot clothes.
+- **Result:** all 21 pairs match: largest difference 6 of 255, mean at most 0.023; the records differ only in timings and waits for the card.
+- **What the first list had wrong,** now kept: the hall's screen pictures (`renders/m3/remotion/stills`), the ending's solves (`renders/m3/clones_solve_D*`), S4.5a's corrected recording (`renders/m5/look75/dance_far3`), the ending's dance data (`renders/m5/look71/dance`), and two shoe textures (`renders/m5/look61/shoes`), whose absence the renderer passed over in silence.
+- **Not tested:** building Codex's clothes for a shot again with its kept builder; solving the dance again.
+- **What needs the backup afterwards:** editing the film again (its frames), and the look's shots with their clothes as rendered.
+- **Slip:** for about 25 seconds two of these runs overlapped, so three Blenders ran at once against the rule of two; the lowest free memory was 23.3 GB.
+- **Power:** seven runs, `log/render_logs/m8_keeptest_*`; the longest: 777 s, GPU 4.588 Wh, UPS 63.164 Wh.

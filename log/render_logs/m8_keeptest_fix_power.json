@@ -1,0 +1,56 @@
+{
+  "name": "m8_keeptest_fix",
+  "run": {
+    "window": [
+      "2026-12-31T12:19:45-05:00",
+      "2026-12-31T12:23:23-05:00"
+    ],
+    "seconds": 218.1,
+    "gpu": {
+      "energy_wh": 1.322,
+      "samples": 219,
+      "peak_power_w": 165.69,
+      "mean_power_w": 21.8,
+      "peak_mem_mib": 8478.0,
+      "peak_util_pct": 59.0
+    },
+    "ups": {
+      "energy_wh": 19.323,
+      "samples": 201,
+      "failed_samples": 3,
+      "peak_power_w": 504.0,
+      "mean_power_w": 315.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T12:19:48-05:00",
+        "2026-12-31T12:23:20-05:00"
+      ],
+      "seconds": 212.0,
+      "gpu": {
+        "energy_wh": 1.212,
+        "samples": 212,
+        "peak_power_w": 165.69,
+        "mean_power_w": 20.8,
+        "peak_mem_mib": 8478.0,
+        "peak_util_pct": 59.0
+      },
+      "ups": {
+        "energy_wh": 19.132,
+        "samples": 198,
+        "failed_samples": 3,
+        "peak_power_w": 504.0,
+        "mean_power_w": 316.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 26 scratch/m5_review/r77/fix.sh"
+    }
+  ]
+}
