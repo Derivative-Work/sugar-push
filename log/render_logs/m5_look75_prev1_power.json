@@ -1,0 +1,56 @@
+{
+  "name": "m5_look75_prev1",
+  "run": {
+    "window": [
+      "2026-12-31T02:18:35-05:00",
+      "2026-12-31T02:19:56-05:00"
+    ],
+    "seconds": 81.1,
+    "gpu": {
+      "energy_wh": 0.75,
+      "samples": 82,
+      "peak_power_w": 158.31,
+      "mean_power_w": 33.1,
+      "peak_mem_mib": 7216.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 3.82,
+      "samples": 75,
+      "failed_samples": 0,
+      "peak_power_w": 360.0,
+      "mean_power_w": 173.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:18:38-05:00",
+        "2026-12-31T02:19:54-05:00"
+      ],
+      "seconds": 76.0,
+      "gpu": {
+        "energy_wh": 0.717,
+        "samples": 76,
+        "peak_power_w": 158.31,
+        "mean_power_w": 34.2,
+        "peak_mem_mib": 7216.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.504,
+        "samples": 71,
+        "failed_samples": 0,
+        "peak_power_w": 360.0,
+        "mean_power_w": 176.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'LANES=1 scripts/m5/capped.sh 16 scratch/m5_review/r75/prev.sh p1 12 1796,1822,1850,1876,1915'"
+    }
+  ]
+}

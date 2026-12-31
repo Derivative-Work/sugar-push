@@ -9,7 +9,7 @@ def opt(k, n=1):
     if k not in sys.argv: return None
     i = sys.argv.index(k); v = sys.argv[i + 1:i + 1 + n]; del sys.argv[i:i + 1 + n]; return v[0] if n else True
 exec(compile((R / "scratch/m5_review/r54/replay54.py").read_text(), "replay54", "exec"))                      # --replay <dir>, --crowdposes <dir>: another recording of the dance
-CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUMP = opt("--dump", 0); WEAR = opt("--wear"); CYC = opt("--traced"); GRIP4 = opt("--grip4"); ALLR = opt("--allrings", 0); RINGS = opt("--rings"); RPASS = opt("--ringpass"); COAT = opt("--coat"); ZOOM = opt("--zoom"); COILS = opt("--coils"); WAVES = opt("--waves"); VS = VS.split(",") if VS else list(CFG); MAN = opt("--man"); BORDER = opt("--border")
+WEARF = opt("--wearf", 0); NOSKIN = opt("--noskin", 0); DUST = opt("--dust"); KEEPH = (opt("--keephair") or "").split(",") if "--keephair" in sys.argv else []; CFG = json.loads((R / opt("--look51")).read_text()); VS = opt("--versions"); DUMP = opt("--dump", 0); WEAR = opt("--wear"); CYC = opt("--traced"); GRIP4 = opt("--grip4"); ALLR = opt("--allrings", 0); RINGS = opt("--rings"); RPASS = opt("--ringpass"); COAT = opt("--coat"); ZOOM = opt("--zoom"); COILS = opt("--coils"); WAVES = opt("--waves"); VS = VS.split(",") if VS else list(CFG); MAN = opt("--man"); BORDER = opt("--border")
 sys.argv += ["--suit", "0,0,0,1"]; exec(compile((R / "scratch/m5_review/r50/suit50.py").read_text().rsplit("if CR or FI:", 1)[0].replace("Path(__file__)", f"Path({str(R / 'scratch/m5_review/r50/suit50.py')!r})"), "suit50", "exec"))
 import ballroom as BR  # noqa: E402
 after54(M)
@@ -117,7 +117,7 @@ def put(name, V):
         if k not in ST["lamps"]:
             d = bpy.data.lights.new(k, "AREA"); d.shape = "DISK"; o = bpy.data.objects.new(k, d); sc.collection.objects.link(o); ST["lamps"][k] = (name, o); o.visible_camera = False
         o = ST["lamps"][k][1]; o.data.energy, o.data.size, o.data.color = L["w"], L["size"], L["rgb"]; a = rig(L["at"]) if L.get("at") else Vector((0, 0, 0))
-        o.location = a + Vector(L["off"]); o.rotation_euler = ((rig(L["to"]) if L.get("to") else a) - o.location).to_track_quat("-Z", "Y").to_euler()
+        o.location = a + Vector(L["off"]); o.rotation_euler = ((rig(L["to"]) if L.get("to") else Vector(L["aim"]) if L.get("aim") else a) - o.location).to_track_quat("-Z", "Y").to_euler()
     for k, (n, o) in ST["lamps"].items(): o.hide_render = n != name
     if V.get("suit") and ST["suit"] != V["suit"]:
         assert ST["suit"] is None, "one kind of suit cloth a run"; ST["suit"] = V["suit"]; globals().update(zip(("CR", "FI", "CV", "CS"), V["suit"])); suits()
@@ -161,6 +161,15 @@ def wear():
             if o.library is None and ((o.name in rep and any(m.type == "ARMATURE" and m.object and m.object.name == "clone_follow3_rig" for m in o.modifiers)) or o.name == "clone_lead1_Human.male_elegantsuit01.028"): o.hide_render = o.hide_viewport = True; print("WEAR hides", o.name, "clone floor", flush=True)
         for o in bpy.data.collections["NEW"].all_objects:                      # (Codex's coils are cut to lead3's scalp: this one gets --coils clone_lead1)
             if o and o.name.startswith("Lead | Coils"): o.hide_render = o.hide_viewport = True; print("WEAR hides", o.name, flush=True)
+    if WEARF:                                                                  # --wearf: the final chorus (r68/export68.py): the Follow who is shown, whichever rig that is; the suit only on lead3 himself, in variant 3
+        own_ = lambda r: [o for o in bpy.data.objects if o.type == "MESH" and any(m.type == "ARMATURE" and m.object is r for m in o.modifiers)]; new_ = set(bpy.data.collections["NEW"].all_objects); rg_ = [o for o in bpy.data.objects if o.type == "ARMATURE" and o.library is None]
+        her_ = max((r for r in rg_ if "follow3" in r.name), key=lambda r: sum(not o.hide_render for o in own_(r))); v3_ = "--variant" in sys.argv and sys.argv[sys.argv.index("--variant") + 1] == "3"
+        kinds = [k for k in ("casualsuit", "long01", "shoes06") if any(k in n for n in rep)]; him_ = next((r for r in rg_ if "lead3" in r.name and any(not o.hide_render for o in own_(r))), None) if v3_ else None
+        for o in own_(her_) + (own_(him_) if him_ else []):
+            if o in new_: continue
+            if any(k in o.name for k in kinds if o in own_(her_)) or (him_ and o in own_(him_) and any(k in o.name for k in ("elegantsuit", "afro01") if any(k in n for n in rep))): o.hide_render = o.hide_viewport = True; print("WEAR hides", o.name, "final", flush=True)
+        for o in new_:
+            if o.name.startswith("Lead |"): o.hide_render = o.hide_viewport = not him_; print("WEAR lead3", o.name, "shown" if him_ else "hidden", flush=True)      # (his own coils too, which the clone floor hides)
     hd_ = M.CAMS["shots"][sid].get("hidden") or []                             # (a dancer the camera plan hides in this shot: the new clothes and hair too)
     for o in [x for x in bpy.data.collections["NEW"].all_objects if x]:
         if (o.name.startswith("Lead |") and "lead3" in hd_) or (o.name.startswith("Follow |") and "follow3" in hd_): o.hide_render = o.hide_viewport = True; print("WEAR hidden in this shot", o.name, flush=True)
@@ -202,6 +211,7 @@ def waves(role):
     """--waves <role>: the clone floor (r63): the copies' hair brown instead of black, and the near copy's thick cap (the kit's afro shell) taken in close to the head and covered in loose waves, 2 cm long"""
     hair = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render and any(k in o.name for k in ("short0", "afro0", "ponytail0", "bob0", "long0", "braid0"))]
     rig = lambda o: next((m.object.name for m in o.modifiers if m.type == "ARMATURE" and m.object), o.parent.name if o.parent else "")
+    hair = [o for o in hair if not any(k_ in rig(o) for k_ in KEEPH)]                        # (--keephair clone_lead0,...: a leading partner's own thin cap, which 24 mm inwards is inside his skull)
     seen = {}
     for o in hair: seen.setdefault((re.sub(r"[.]\d+$", "", o.name), bool(o.library), tuple(s_.material.name for s_ in o.material_slots if s_.material)), []).append(rig(o))
     for k_, v_ in seen.items(): print("WAVES hair", k_, len(v_), v_[:3], flush=True)
@@ -285,6 +295,10 @@ def coat():
     rep = [l.strip() for t in bpy.data.texts if t not in tx for l in t.as_string().splitlines() if l.strip()]
     for o in old:
         if o.name in rep and o.library is None: o.hide_render = o.hide_viewport = True
+    if DUST is not None:                                            # --dust <0..1>: Codex's one dial, the group "Dust | all coats"
+        g_ = [g for g in bpy.data.node_groups if g.name.startswith("Dust")]; v_ = [n_ for g in g_ for n_ in g.nodes if n_.type == "VALUE" and "Dust" in (n_.label or n_.name)]; assert v_, [g.name for g in g_]
+        for n_ in v_: n_.outputs[0].default_value = float(DUST)
+        print("DUST", DUST, len(v_), flush=True)
     ST["coat"] = [o for o in n if o.type in ("MESH", "FONT", "CURVES", "CURVE")]; print("COAT new", [(o.name, o.type) for o in ST["coat"]], "hidden", rep, flush=True)
 def render(**k):
     sc = bpy.context.scene; p = Path(sc.render.filepath)
@@ -311,6 +325,7 @@ def render(**k):
                 if o.type == "LIGHT" and "ceiling_bounce" in o.name: o.visible_glossy = False
             print("CYCLES", CYC, [d.name for d in pr.devices if d.use], flush=True)
     if ST.get("wear"): ST["wear"](sc.frame_current_final)
+    if ST.get("tick"): ST["tick"](int(re.sub(r"\D", "", p.stem))); bpy.context.view_layer.update()      # (a shot whose scene stands still, moved by the picture's own number)
     if BORDER:                                                                              # --border x0,y0,x1,y1 (in 1280 x 720): only this box of the picture, the rest black, the size as ever
         x0_, y0_, x1_, y1_ = (float(v) for v in BORDER.split(",")); rd = sc.render; rd.use_border, rd.use_crop_to_border = True, False; rd.border_min_x, rd.border_max_x, rd.border_min_y, rd.border_max_y = x0_ / 1280, x1_ / 1280, 1 - y1_ / 720, 1 - y0_ / 720
     if ZOOM:                                                                                # --zoom x0,y0,scale: a piece of the picture (1280/scale wide, from x0, y0 in 1280 x 720), as 1280 x 720, everything sharp
@@ -341,4 +356,5 @@ def render(**k):
     if not p.exists(): p.parent.mkdir(parents=True, exist_ok=True); os.link(OUT51 / VS[0] / sid / f"{p.stem}.png", p)      # (the animatic looks for its own file)
     sc.render.filepath = str(p); return {"FINISHED"}
 M.bpy = Px(bpy, ops=Px(bpy.ops, render=Px(bpy.ops.render, render=render)))
+if NOSKIN: print("NOSKIN", bool(M.AN.get("end_skin", {}).get("shots", {}).pop(sys.argv[sys.argv.index("--shot") + 1], None)), flush=True)      # (human interventions 146: no hands grown together before the ending; ordinary ones under the lost data)
 M.main()

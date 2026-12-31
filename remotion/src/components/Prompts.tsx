@@ -20,13 +20,13 @@ const SugarCube: React.FC<{size: number}> = ({size}) => (
   </svg>
 );
 
-export type BannerProps = BgProps & {text?: string; at?: number};
+export type BannerProps = BgProps & {text?: string; at?: number; /** its upper edge, at 1080p */ top?: number};
 
 /** "1 new dance request": an ivory card that drops in from the top centre and holds. */
-export const Banner: React.FC<BannerProps> = ({bg, text = '1 new dance request', at = 0}) => {
+export const Banner: React.FC<BannerProps> = ({bg, text = '1 new dance request', at = 0, top = 64}) => {
   const f = useCurrentFrame();
   const k = easeOut(interpolate(f, [at, at + 9], [0, 1], clamp));
-  const y = Math.round(-170 + (64 + 170) * k);
+  const y = Math.round(-170 + (top + 170) * k);
   return (
     <Frame bg={bg}>
       {f >= at && (

@@ -1,0 +1,15 @@
+{
+ "_doc": "The Shorts, as options for the human to choose from (human interventions 166), in the layout of the series' earlier ones: 1080 x 1920, each one unbroken stretch of the film with its own sound and no end card. Top to bottom, inside the platforms' safe zone (y 140 to 1480): the Short's title; the picture whole at full width, with what belongs to the picture (year, REC, windows) but without its captions; the sung line; the band, where the film's facts are set again at the Short's size (and, with band_counts, the dance's counts); the foot line. frames: song frames, both ends included. scripts/shorts.py; remotion/src/animatic/Short.tsx.",
+ "size": [1080, 1920],
+ "layout": {"title_y": 152, "title_px": 66, "pic_y": 250, "lyric_y": 886, "lyric_px": 54, "band_y": 1000, "band_h": 400, "foot_y": 1436, "foot_px": 25},
+ "in_f": 3, "out_f": 14,
+ "foot": "AI-generated · words by Claude (Anthropic), music by Suno · sources in the description",
+ "shorts": [
+  {"id": "push", "title": "Sugar on Three, Push on Four", "frames": [1436, 2075], "band_counts": true, "what": "The first chorus: the sugar push counted out, then whole from the side, and the whisper."},
+  {"id": "door", "title": "Only When I’m at the Door", "frames": [2350, 3040], "what": "Verse 2: the stranger on the bill, the coat, the old price offered at the door."},
+  {"id": "partner5", "title": "Partner 5", "frames": [4467, 4971], "what": "Verse 4: the clone floor, and the partner who wrote the song."},
+  {"id": "nobody", "title": "Nobody Let Go", "frames": [4972, 5638], "hold": 45, "what": "The breakdown: the verdict, the vote, the outage, hands in the dark."},
+  {"id": "shoes", "title": "Her Shoes Are Still On", "frames": [5782, 6269], "what": "The bridge: the one who sat out, drawn.",
+   "cards": [{"from": 5966, "to": 6046, "text": "Sitting out: France’s civil service, off US meeting apps by 2027", "note": "the government’s goal", "source": "Euronews, Jan 2026"}]}
+ ]
+}

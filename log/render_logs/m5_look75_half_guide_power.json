@@ -1,0 +1,56 @@
+{
+  "name": "m5_look75_half_guide",
+  "run": {
+    "window": [
+      "2026-12-31T02:54:58-05:00",
+      "2026-12-31T02:58:19-05:00"
+    ],
+    "seconds": 201.1,
+    "gpu": {
+      "energy_wh": 10.091,
+      "samples": 202,
+      "peak_power_w": 370.54,
+      "mean_power_w": 179.9,
+      "peak_mem_mib": 14250.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 19.728,
+      "samples": 133,
+      "failed_samples": 1,
+      "peak_power_w": 639.0,
+      "mean_power_w": 334.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:55:01-05:00",
+        "2026-12-31T02:58:16-05:00"
+      ],
+      "seconds": 195.0,
+      "gpu": {
+        "energy_wh": 10.046,
+        "samples": 195,
+        "peak_power_w": 370.54,
+        "mean_power_w": 185.5,
+        "peak_mem_mib": 14250.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 19.623,
+        "samples": 130,
+        "failed_samples": 0,
+        "peak_power_w": 639.0,
+        "mean_power_w": 338.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh 'scratch/m5_review/r75/half2.sh guide'"
+    }
+  ]
+}

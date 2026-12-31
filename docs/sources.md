@@ -9,7 +9,7 @@ The fact card of the song and the video: each number, caption and lyric that res
 | Time | Text on screen | What it rests on | Source |
 |---|---|---|---|
 | 0:23 | **71 / 100** say tech companies have a positive effect on the US. *Pew, 2015* | F1. 71% of Americans saw technology companies as having a positive effect on the country in 2015 | [Pew Research Center, Jul 29, 2019](https://www.pewresearch.org/fact-tank/2019/07/29/americans-have-become-much-less-positive-about-tech-companies-impact-on-the-u-s/) (read Dec 30, 2026) |
-| 0:56 | The sugar push: a West Coast Swing move that ends where it began | F2, below | See F2 |
+| 1:00 | The sugar push: a West Coast Swing move that ends where it began | F2, below | See F2 |
 | 1:17 | **50 / 100** still say tech companies have a positive effect. *Pew, 2019* | F1. "from 71% to 50%" in four years, same phone series. After that, below | The same page |
 | 1:22 | Cover +$3/mo (the sign on the door) | F3. The US price rise of Microsoft 365 Personal and Family, below | See F3 |
 | 1:22 | **Jan 2025:** Copilot added to Microsoft 365 home plans. The US price goes up $3 a month. *BGR* | F3, below | See F3 |
@@ -102,7 +102,7 @@ The camera, the tapes, the notes, the DJ's monitor, the rings, the man with the 
 
 - Claude wrote the lyrics. Anthropic is one of the AI companies this public mood is about, and Partner 5 says so on screen. Claude also did the fact checks, so they aren't independent.
 - **Anthropic is locked in too.** By its [prospectus of November 2026](https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/fc74bbe5-3795-4e9a-84b0-c1a6da5e9e0a.html) it has committed to spend at least $47.2 billion with Microsoft (November 2026 to June 2033), about $121.3 billion with Google (April 2026 to July 2033) and $110 billion with Amazon (May 2026 to April 2036), "regardless of actual usage". Verse 2 and the breakdown are about Microsoft; Google owns YouTube; all three sell the US cloud that Forrester's forecast is about.
-- All three own shares in Anthropic. [Microsoft and Google bought shares in November 2026](https://www.anthropic.com/news/ipo-close); the prospectus gives Amazon 14.6% and Google 13.4% of the stock before the offering.
+- All three own shares in Anthropic. [Microsoft and Google bought shares in November 2026](https://www.anthropic.com/news/ipo-close); by the prospectus Amazon holds 14.6% and Google 13.4% of all its stock after the offering.
 - Anthropic's Microsoft 365 connector ["returned errors for many requests"](https://status.claude.com/incidents/sqn3fg1l96dl) during the November outage, and Claude had its own outages in 2026.
 - Microsoft [committed up to $5 billion to Anthropic in November 2025](https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/) and offers Claude in some Copilot products. Nothing shows that Claude was part of the home plans' Copilot in January 2025, the "stranger" of Verse 2.
 - Companies in the song made tools used here. OpenAI (F5), a competitor of Anthropic, made GPT-6.3 Astra and Codex, which drew the bridge and made the couple's clothes and hair and the coat. Meta (F9) made SAM 3.1, which traced outlines for the bridge.

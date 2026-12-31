@@ -67,3 +67,19 @@ archive/**/*.npz
 archive/**/*.pkl
 # the whisper candidates' full contact sheets (27 MB; the key frames are in review/m5_whisper_key_frames.jpg)
 review/m5_whispers/
+
+# saved source pages (the text beside them is tracked; scripts/fetch_pages.mjs fetches them again)
+docs/sources/*.html
+# news articles and other people's pages: kept here, not republished; docs/fact_check.md quotes them
+docs/sources/ap_abc7_2026-03-26.txt
+docs/sources/ap_clickondetroit_2026-07-15.txt
+docs/sources/bgr_2025-01-17.txt
+docs/sources/maginative_2025-01-16.txt
+docs/sources/cnbc_2026-11-04.txt
+docs/sources/digitaltrends_2026-11-14.txt
+docs/sources/register_2026-11-16.txt
+docs/sources/euronews_2026-01-27.txt
+docs/sources/politifact_2026-12-30.txt
+docs/sources/startbusinessbystate_moratoriums.txt
+docs/sources/ballotpedia_2026-11-06.txt
+docs/sources/rounddancing_wcs.txt

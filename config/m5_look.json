@@ -1013,6 +1013,310 @@
    "keep_sign": true,
    "rings": "renders/m5/look58/rings/S4.5"
   },
+  "S4.5a": {
+   "frames": [
+    1796,
+    1916
+   ],
+   "cut": [
+    1796,
+    1915
+   ],
+   "end": 1915,
+   "year": "2015",
+   "held_people": [
+    "follow3",
+    "lead2"
+   ],
+   "keep_objects": [],
+   "prompt": "A still full-length shot at eye level, seen exactly from the side, of a West Coast Swing couple in {look}. The hall is dim, as it is while people dance at night: the only light is the bulbs of the arch, the strings of small bulbs and a few wall lamps, deep amber. It falls off quickly; the edges of the room and the shadowed sides of people sink into brown darkness, faces are half lit, a soft sheen lies on the floor under the lamps. Shot on fast film at the lamps' own light, nothing added. The floor is an old maple dance floor of narrow boards laid tight against each other, honey-brown, dulled and finely scratched by years of dancing. In the middle, whole from head to shoes: on the left a white man of about forty-five with light skin, short straight brown hair and an ordinary, slightly tired face with fine lines round the eyes, in a dark charcoal business suit of dull, matte wool: a tailored jacket with lapels and a vent at the back, and trousers of the same cloth, a white shirt and a dark grey-green striped tie, in brown leather lace-up shoes, facing right; on the right, facing him, {follow}, her very long dark-brown hair loose down her back to her waist, in blue jeans and flat dark grey-blue canvas sneakers. The same white woman with fair skin from first to last. Their clothes are ordinary worn cloth that creases at the elbows and waist and shifts as they move; her very long dark-brown hair falls loose down her back to her waist, single strands lifting. They hold both hands at waist height, his hands sideways with both thumbs straight up and clear of hers, her fingers hooked lightly over his, nobody gripping; she walks in toward him, their palms press for a moment, and she is sent straight back to where she began, along one line across the boards. Behind them other couples dance the same dance, ordinary men and women of many ages in everyday clothes, each with their own skin tone from first to last: a man in a pink long-sleeved sports top, a Black man in a green striped shirt, a tall Black man with his back to us in a pale yellow-green T-shirt and jeans, a man in a brown knitted T-shirt at the left edge, a woman in a black jacket and brown trousers. At the back a dark plum wall with small wall lamps, a bar with shelves of bottles, people at small red tables; above it a carved gilded balcony front with a row of round bulbs.",
+   "frames_from": "renders/m5/look/layout/S4.5a",
+   "windows": [
+    1796,
+    1842,
+    1884
+   ],
+   "stills": [
+    "first",
+    "1850",
+    "1892"
+   ],
+   "hold_points": "renders/m5/look/pts/S4.5a.json",
+   "negative_add": ", sheer fabric, see-through clothes, white patch on trousers, earrings, gaps between floorboards, wide planks, smooth seamless clothing, spandex, stiff hair, wig, flat lighting, bare legs, shorts, short hair on the woman in the blue shirt, bob on the woman in the blue shirt, handshake, clasped hands, thumbs wrapped round hands, interlaced fingers, fists, bright room, evenly lit, daylight, white light, studio light, overexposed, pink light, magenta walls, jewellery, beard, stubble, glasses, bare back, bare chest, topless, skin-coloured top, satin jacket, leather jacket, shiny jacket, teal jacket, helmet hair, smooth seamless clothing, photographer, camera, cardigan, pullover, knitwear, coloured light spots, disco lights, paint stains, dirty jeans, high heels, bare feet, white shoes, thin legs, tight trousers, green trousers, teal jeans, grey hair, blond man, key chain, belt pouch",
+   "wear": "scratch/codex/look55/c1/couple_codex.blend",
+   "fix": {
+    "1796": [
+     {
+      "poly": [
+       [
+        462,
+        112
+       ],
+       [
+        471,
+        101
+       ],
+       [
+        485,
+        99
+       ],
+       [
+        500,
+        103
+       ],
+       [
+        516,
+        112
+       ],
+       [
+        518,
+        118
+       ],
+       [
+        509,
+        120
+       ],
+       [
+        502,
+        124
+       ],
+       [
+        499,
+        129
+       ],
+       [
+        495,
+        133
+       ],
+       [
+        490,
+        132
+       ],
+       [
+        483,
+        133
+       ],
+       [
+        480,
+        138
+       ],
+       [
+        480,
+        145
+       ],
+       [
+        481,
+        150
+       ],
+       [
+        474,
+        154
+       ],
+       [
+        468,
+        152
+       ],
+       [
+        464,
+        144
+       ],
+       [
+        462,
+        129
+       ]
+      ],
+      "tint": [
+       0.27,
+       0.42,
+       0.66
+      ]
+     },
+     {
+      "poly": [
+       [
+        748,
+        304
+       ],
+       [
+        832,
+        306
+       ],
+       [
+        838,
+        340
+       ],
+       [
+        834,
+        372
+       ],
+       [
+        800,
+        376
+       ],
+       [
+        742,
+        372
+       ],
+       [
+        738,
+        345
+       ]
+      ],
+      "hue": 0.85
+     }
+    ],
+    "1850": [
+     {
+      "poly": [
+       [
+        440,
+        132
+       ],
+       [
+        440,
+        118
+       ],
+       [
+        445,
+        106
+       ],
+       [
+        456,
+        98
+       ],
+       [
+        472,
+        98
+       ],
+       [
+        486,
+        102
+       ],
+       [
+        497,
+        110
+       ],
+       [
+        500,
+        118
+       ],
+       [
+        499,
+        123
+       ],
+       [
+        490,
+        123
+       ],
+       [
+        483,
+        126
+       ],
+       [
+        479,
+        134
+       ],
+       [
+        470,
+        133
+       ],
+       [
+        463,
+        132
+       ],
+       [
+        460,
+        138
+       ],
+       [
+        460,
+        148
+       ],
+       [
+        457,
+        154
+       ],
+       [
+        450,
+        155
+       ],
+       [
+        445,
+        148
+       ]
+      ],
+      "tint": [
+       0.27,
+       0.42,
+       0.66
+      ]
+     },
+     {
+      "poly": [
+       [
+        487,
+        486
+       ],
+       [
+        498,
+        486
+       ],
+       [
+        500,
+        503
+       ],
+       [
+        490,
+        503
+       ]
+      ],
+      "shift": [
+       13,
+       2
+      ]
+     }
+    ],
+    "1892": [
+     [
+      [
+       784,
+       296
+      ],
+      [
+       842,
+       296
+      ],
+      [
+       846,
+       312
+      ],
+      [
+       836,
+       330
+      ],
+      [
+       818,
+       352
+      ],
+      [
+       790,
+       352
+      ],
+      [
+       786,
+       330
+      ]
+     ]
+    ]
+   },
+   "seeds": {
+    "1796": 138,
+    "1850": 138,
+    "1892": 138
+   },
+   "rings": "renders/m5/look75/rings",
+   "installed_from": "renders/m5/look75/light/S4.5a"
+  },
   "S4.6": {
    "frames": [
     1836,

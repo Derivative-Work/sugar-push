@@ -110,6 +110,10 @@ CUTS = {
              f"turns once under his raised arm, {HAIR}, and then stands with her back to us, looking away from him toward the door. {CLOTH} Behind them {CROWD}: a Black woman in a dark jacket with a tall Black man in a striped cardigan; a man in a "
              f"brown shirt with a Black woman with a long braid in a mauve sports top; at the right edge a man in a pink long-sleeved sports top. At the back a brown door with a small red EXIT sign over it, a pale green coat on a stand, wall "
              f"lamps, people at tables; above, a gilded plaster balcony with round bulbs, strings of small bulbs."},
+    "S4.5a": {"wear": "c1", "seeds": {"1796": 138, "1850": 138, "1892": 138}, "stills": [1796, 1850, 1892], "windows": [1796, 1842, 1884], "installed_from": "renders/m5/look75/light/S4.5a", "prompt": f"A still full-length shot at eye level, seen exactly from the side, of a West Coast Swing couple in {{look}}. {DIM} {FLOOR} In the middle, whole from head to shoes: on the left {LEAD2}, in brown leather lace-up shoes, facing right; "
+             f"on the right, facing him, {{follow}}, {HAIR}, in blue jeans and flat dark grey-blue canvas sneakers. {CLOTH} They hold both hands at waist height, {OPEN}; she walks in toward him, their palms press for a moment, and she is sent straight back to where she began, along one line across the boards. Behind them {CROWD}: a man in a pink long-sleeved sports "
+             f"top, a Black man in a green striped shirt, a tall Black man with his back to us in a pale yellow-green T-shirt and jeans, a man in a brown knitted T-shirt at the left edge, a woman in a black jacket and brown trousers. At the back a dark plum wall with small wall lamps, a bar with shelves of bottles, people at small red tables; above it a carved gilded balcony front with a row of round bulbs.",
+             "negative": ", high heels, bare feet, white shoes, thin legs, tight trousers, green trousers, teal jeans, grey hair, blond man, key chain, belt pouch"},      # (the whole sugar push from the side: decisions 283)
     "S4.6": {"mood": ["--grain", "0.001"], "wear": "c1", "seeds": {"1836": 138, "1892": 138}, "stills": [1836, 1892], "windows": [1836, 1884], "prompt": f"A steady mid-shot, the camera tracking slowly sideways, of a West Coast Swing couple in {{look}}. {DIM} {FLOOR} In the middle, seen from behind, {LEAD2}; "
              f"facing him, her face toward us over his shoulder, {{follow}}, {HAIR}. {CLOTH} They hold both hands at waist height, {OPEN}; they come together, their palms press for a moment, and she is sent back. Behind them {CROWD}: at the left "
              f"edge a tall Black man in a striped cardigan and brown trousers; a man in a pink sports top, a Black man in a green striped shirt, a man in a mint-green shirt, at the right edge a Black man in a pale yellow-green T-shirt and jeans. "
@@ -182,6 +186,12 @@ for s_ in ("S2.1", "S2.2", "S2.3", "S2.5", "S2.7", "S2.8", "S3.2", "S4.1", "S4.2
     CUTS[s_]["rings"] = f"renders/m5/look58/rings/{s_}"
 for s_, b_ in {"S5.2": [0, 0, 1920, 1080], "S5.3": [0, 0, 1920, 1080], "S5.4": [0, 0, 1920, 1080], "S5.5": [0, 0, 1920, 1080], "S5.6": [440, 0, 800, 1080], "S5.7": [0, 380, 330, 1080]}.items():
     CUTS[s_]["degreen"] = b_
+CUTS["S4.5a"]["rings"] = "renders/m5/look75/rings"
+CUTS["S4.5a"]["fix"] = {"1796": [{"poly": [[462, 112], [471, 101], [485, 99], [500, 103], [516, 112], [518, 118], [509, 120], [502, 124], [499, 129], [495, 133], [490, 132], [483, 133], [480, 138], [480, 145], [481, 150], [474, 154], [468, 152], [464, 144], [462, 129]], "tint": [.27, .42, .66]},
+                                 {"poly": [[748, 304], [832, 306], [838, 340], [834, 372], [800, 376], [742, 372], [738, 345]], "hue": .85}],
+                        "1850": [{"poly": [[440, 132], [440, 118], [445, 106], [456, 98], [472, 98], [486, 102], [497, 110], [500, 118], [499, 123], [490, 123], [483, 126], [479, 134], [470, 133], [463, 132], [460, 138], [460, 148], [457, 154], [450, 155], [445, 148]], "tint": [.27, .42, .66]},
+                                 {"poly": [[487, 486], [498, 486], [500, 503], [490, 503]], "shift": [13, 2]}],
+                        "1892": [[[784, 296], [842, 296], [846, 312], [836, 330], [818, 352], [790, 352], [786, 330]]]}      # (his hair grey in one still, blond in the next: brown, as in the shots round it; her jeans khaki at the hip; the kit's leg through his trousers; a thing on her belt)
 CUTS["S4.7"]["rings_who"] = CUTS["S4.7b"]["rings_who"] = ["follow3"]
 for s_ in ("S5.5", "S5.6"):                                                   # (her hand on the lever, not in the door: human interventions 144)
     CUTS[s_]["installed_from"] = f"renders/m5/look60/anim/{s_}/frames"

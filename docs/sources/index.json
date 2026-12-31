@@ -1,0 +1,255 @@
+{
+ "anthropic_2026-11-19_prospectus": {
+  "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/fc74bbe5-3795-4e9a-84b0-c1a6da5e9e0a.html",
+  "title": "Anthropic, PBC (Form: 424B4, Received: 11/19/2026)",
+  "final_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/fc74bbe5-3795-4e9a-84b0-c1a6da5e9e0a.html",
+  "status": 200,
+  "read": "2026-12-31T07:20:09.852Z",
+  "chars": 8786
+ },
+ "rounddancing_wcs": {
+  "url": "https://rounddancing.net/dance/articles/guest/eum/westcoastswing.html",
+  "title": "West Coast Swing",
+  "final_url": "https://rounddancing.net/dance/articles/guest/eum/westcoastswing.html",
+  "status": 200,
+  "read": "2026-12-31T07:20:09.981Z",
+  "chars": 9024
+ },
+ "pew_2019-07-29": {
+  "url": "https://www.pewresearch.org/fact-tank/2019/07/29/americans-have-become-much-less-positive-about-tech-companies-impact-on-the-u-s/",
+  "title": "Americans much less positive about tech companies’ impact on U.S. | Pew Research Center",
+  "final_url": "https://www.pewresearch.org/short-reads/2019/07/29/americans-have-become-much-less-positive-about-tech-companies-impact-on-the-u-s/",
+  "status": 200,
+  "read": "2026-12-31T07:20:10.883Z",
+  "chars": 7742
+ },
+ "intoo_2026-01-14": {
+  "url": "https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees",
+  "title": "New INTOO/Harris Poll Report Finds Nearly 30% Increase in U.S. Em",
+  "final_url": "https://natlawreview.com/press-releases/new-intooharris-poll-report-finds-nearly-30-increase-us-employees",
+  "status": 200,
+  "read": "2026-12-31T07:20:12.386Z",
+  "chars": 7591
+ },
+ "wikipedia_wcs": {
+  "url": "https://en.wikipedia.org/wiki/West_Coast_Swing",
+  "title": "West Coast Swing - Wikipedia",
+  "final_url": "https://en.wikipedia.org/wiki/West_Coast_Swing",
+  "status": 200,
+  "read": "2026-12-31T07:20:15.013Z",
+  "chars": 24483
+ },
+ "maginative_2025-01-16": {
+  "url": "https://www.maginative.com/article/microsoft-bundles-copilot-ai-into-consumer-microsoft-365-marks-first-price-increase-in-12-years/",
+  "title": "Microsoft Bundles Copilot AI into Consumer Microsoft 365, Marks First Price Increase in 12 Years",
+  "final_url": "https://www.maginative.com/article/microsoft-bundles-copilot-ai-into-consumer-microsoft-365-marks-first-price-increase-in-12-years/",
+  "status": 200,
+  "read": "2026-12-31T07:20:15.069Z",
+  "chars": 4319
+ },
+ "bgr_2025-01-17": {
+  "url": "https://bgr.com/tech/microsoft-365-price-hike-are-you-forced-to-pay-more-even-if-you-dont-want-ai/",
+  "title": "Microsoft 365 Price Hike Due To Copilot AI, And Everyone Must Pay",
+  "final_url": "https://www.bgr.com/tech/microsoft-365-price-hike-are-you-forced-to-pay-more-even-if-you-dont-want-ai/",
+  "status": 200,
+  "read": "2026-12-31T07:20:16.687Z",
+  "chars": 6157
+ },
+ "microsoft_support_2025-01-22_archived": {
+  "url": "https://web.archive.org/web/20250122095700/https://support.microsoft.com/en-us/office/switching-to-microsoft-365-personal-and-family-classic-plans-58342e83-38e7-4cda-b63b-88604a8fb7ef",
+  "title": "Switching to Microsoft 365 Personal and Family Classic Plans - Microsoft Support",
+  "final_url": "https://web.archive.org/web/20250122095700/https://support.microsoft.com/en-us/office/switching-to-microsoft-365-personal-and-family-classic-plans-58342e83-38e7-4cda-b63b-88604a8fb7ef",
+  "status": 200,
+  "read": "2026-12-31T07:20:30.055Z",
+  "chars": 6474
+ },
+ "microsoft_support_switch_plans": {
+  "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/switch-between-microsoft-365-subscriptions",
+  "title": "Switch between Microsoft 365 subscriptions | Microsoft Support",
+  "final_url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/switch-between-microsoft-365-subscriptions",
+  "status": 200,
+  "read": "2026-12-31T07:20:33.246Z",
+  "chars": 8330
+ },
+ "openai_help_ads": {
+  "url": "https://help.openai.com/en/articles/20001047-ads-in-chatgpt",
+  "title": "Just a moment...",
+  "final_url": "https://help.openai.com/en/articles/20001047-ads-in-chatgpt",
+  "status": 403,
+  "read": "2026-12-31T07:20:34.010Z",
+  "chars": 0,
+  "refused": true
+ },
+ "openai_2026-01-16_ads_approach": {
+  "url": "https://openai.com/index/our-approach-to-advertising-and-expanding-access/",
+  "title": "Just a moment...",
+  "final_url": "https://openai.com/index/our-approach-to-advertising-and-expanding-access/",
+  "status": 403,
+  "read": "2026-12-31T07:20:35.113Z",
+  "chars": 0,
+  "refused": true
+ },
+ "openai_2026-02-09_testing_ads": {
+  "url": "https://openai.com/index/testing-ads-in-chatgpt/",
+  "title": "Just a moment...",
+  "final_url": "https://openai.com/index/testing-ads-in-chatgpt/",
+  "status": 403,
+  "read": "2026-12-31T07:20:35.113Z",
+  "chars": 0,
+  "refused": true
+ },
+ "anthropic_2026-02_space_to_think": {
+  "url": "https://www.anthropic.com/news/claude-is-a-space-to-think",
+  "title": "Claude is a space to think \\ Anthropic",
+  "final_url": "https://www.anthropic.com/news/claude-is-a-space-to-think",
+  "status": 200,
+  "read": "2026-12-31T07:20:38.529Z",
+  "chars": 7706
+ },
+ "challenger_2026-05-07": {
+  "url": "https://www.challengergray.com/blog/challenger-report-april-job-cuts-rise-38-from-march-ytd-cuts-down-50/",
+  "title": "April Job Cuts Rise 38%",
+  "final_url": "https://www.challengergray.com/blog/challenger-report-april-job-cuts-rise-38-from-march-ytd-cuts-down-50/",
+  "status": 200,
+  "read": "2026-12-31T07:20:39.414Z",
+  "chars": 6464
+ },
+ "challenger_2026-04-02": {
+  "url": "https://www.challengergray.com/blog/challenger-report-march-cuts-rise-25-from-february-ai-leads-reasons/",
+  "title": "March Job Cuts Rise 25%",
+  "final_url": "https://www.challengergray.com/blog/challenger-report-march-cuts-rise-25-from-february-ai-leads-reasons/",
+  "status": 200,
+  "read": "2026-12-31T07:20:39.477Z",
+  "chars": 6485
+ },
+ "microsoft_ads_2024-10": {
+  "url": "https://www.about.ads.microsoft.com/en/blog/post/october-2024/transforming-audience-engagement-with-generative-ai",
+  "title": "Transforming audience engagement with generative AI | Microsoft Advertising",
+  "final_url": "https://www.about.ads.microsoft.com/en/blog/post/october-2024/transforming-audience-engagement-with-generative-ai",
+  "status": 200,
+  "read": "2026-12-31T07:20:44.226Z",
+  "chars": 12650
+ },
+ "ballotpedia_2026-11-06": {
+  "url": "https://news.ballotpedia.org/2026/11/06/voters-favored-limiting-data-center-development-in-40-of-41-local-ballot-measures-on-nov-3/",
+  "title": "Voters favored limiting data center development in 40 of 41 local ballot measures on Nov. 3. - Ballotpedia News",
+  "final_url": "https://news.ballotpedia.org/2026/11/06/voters-favored-limiting-data-center-development-in-40-of-41-local-ballot-measures-on-nov-3/",
+  "status": 200,
+  "read": "2026-12-31T07:20:46.594Z",
+  "chars": 21337
+ },
+ "ap_clickondetroit_2026-07-15": {
+  "url": "https://www.clickondetroit.com/tech/2026/07/15/youtube-joins-meta-in-appealing-a-jury-verdict-that-faulted-them-for-users-social-media-addiction/",
+  "title": "YouTube joins Meta in appealing a jury verdict that faulted them for users' social media addiction",
+  "final_url": "https://www.clickondetroit.com/tech/2026/07/15/youtube-joins-meta-in-appealing-a-jury-verdict-that-faulted-them-for-users-social-media-addiction/",
+  "status": 200,
+  "read": "2026-12-31T07:20:49.426Z",
+  "chars": 8300
+ },
+ "cnbc_2026-11-04": {
+  "url": "https://www.cnbc.com/2026/11/04/data-center-ballot-measures-2026-midterm.html",
+  "title": "Voters rebuff data centers in every ballot measure except one",
+  "final_url": "https://www.cnbc.com/2026/11/04/data-center-ballot-measures-2026-midterm.html",
+  "status": 200,
+  "read": "2026-12-31T07:20:50.034Z",
+  "chars": 8670
+ },
+ "ap_abc7_2026-03-26": {
+  "url": "https://abc7.com/post/los-angeles-social-media-addiction-trial-jury-finds-instagram-youtube-liable-landmark-court-case/18771272/",
+  "title": "Los Angeles social media addiction trial: Jury finds Meta and YouTube liable, awards $6 million in damages - ABC7 Los Angeles",
+  "final_url": "https://abc7.com/post/los-angeles-social-media-addiction-trial-jury-finds-instagram-youtube-liable-landmark-court-case/18771272/",
+  "status": 200,
+  "read": "2026-12-31T07:20:50.321Z",
+  "chars": 9807
+ },
+ "startbusinessbystate_moratoriums": {
+  "url": "https://startbusinessbystate.com/data-center-moratoriums-by-state/",
+  "title": "Data Center Moratoriums by State (Nov. 2026 Results)",
+  "final_url": "https://startbusinessbystate.com/data-center-moratoriums-by-state/",
+  "status": 200,
+  "read": "2026-12-31T07:20:53.251Z",
+  "chars": 14741
+ },
+ "politifact_2026-12-30": {
+  "url": "https://politifact.com/article/2026/dec/30/ai-2026-rogue-agents-data-centers-nvidia",
+  "title": "Rogue agents, data centers, the Huang affair: 3 themes that defined AI in 2026 – PolitiFact",
+  "final_url": "http://politifact.com/article/2026/dec/30/ai-2026-rogue-agents-data-centers-nvidia/",
+  "status": 200,
+  "read": "2026-12-31T07:20:53.501Z",
+  "chars": 109249
+ },
+ "digitaltrends_2026-11-14": {
+  "url": "https://www.digitaltrends.com/computing/microsoft-365-outage-resolved/",
+  "title": "Microsoft's longest outage in years is finally over. Here's what went wrong - Digital Trends",
+  "final_url": "https://www.digitaltrends.com/computing/microsoft-365-outage-resolved/",
+  "status": 200,
+  "read": "2026-12-31T07:20:54.135Z",
+  "chars": 6582
+ },
+ "register_2026-11-16": {
+  "url": "https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026",
+  "title": "Microsoft blames monster email outage on software defect introduced in July fix",
+  "final_url": "https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026",
+  "status": 200,
+  "read": "2026-12-31T07:20:54.641Z",
+  "chars": 10001
+ },
+ "finimize_2026-11-13": {
+  "url": "https://finimize.com/content/a-microsoft-disruption-left-businesses-out-of-office-and-out-of-pocket",
+  "title": "Let's confirm you are human",
+  "final_url": "https://finimize.com/content/a-microsoft-disruption-left-businesses-out-of-office-and-out-of-pocket",
+  "status": 405,
+  "read": "2026-12-31T07:20:57.104Z",
+  "chars": 340,
+  "refused": true
+ },
+ "forrester_2025-10-08": {
+  "url": "https://www.forrester.com/press-newsroom/forrester-european-2026-predictions/",
+  "title": "European Predictions: US Tech Dominance Will Prevail In Europe",
+  "final_url": "https://www.forrester.com/press-newsroom/forrester-european-2026-predictions/",
+  "status": 200,
+  "read": "2026-12-31T07:20:58.351Z",
+  "chars": 13047
+ },
+ "stockanalysis_msft": {
+  "url": "https://stockanalysis.com/stocks/msft/history/",
+  "title": "Just a moment...",
+  "final_url": "https://stockanalysis.com/stocks/msft/history/",
+  "status": 403,
+  "read": "2026-12-31T07:20:58.593Z",
+  "chars": 265,
+  "refused": true
+ },
+ "euronews_2026-01-27": {
+  "url": "https://www.euronews.com/2026/01/27/france-to-ditch-us-platforms-microsoft-teams-zoom-for-sovereign-platform-amid-security-con",
+  "title": "France to ditch US platforms Microsoft Teams, Zoom for ‘sovereign platform’ citing security concerns | Euronews",
+  "final_url": "https://www.euronews.com/2026/01/27/france-to-ditch-us-platforms-microsoft-teams-zoom-for-sovereign-platform-amid-security-con",
+  "status": 200,
+  "read": "2026-12-31T07:21:00.125Z",
+  "chars": 2497
+ },
+ "microsoft_2025-11-18_partnerships": {
+  "url": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+  "title": "Microsoft, NVIDIA and Anthropic announce strategic partnerships - The Official Microsoft Blog",
+  "final_url": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+  "status": 200,
+  "read": "2026-12-31T07:21:02.645Z",
+  "chars": 3321
+ },
+ "anthropic_ipo_close": {
+  "url": "https://www.anthropic.com/news/ipo-close",
+  "title": "Anthropic announces closing of initial public offering \\ Anthropic",
+  "final_url": "https://www.anthropic.com/news/ipo-close",
+  "status": 200,
+  "read": "2026-12-31T07:21:02.725Z",
+  "chars": 4089
+ },
+ "claude_status_sqn3fg1l96dl": {
+  "url": "https://status.claude.com/incidents/sqn3fg1l96dl",
+  "title": "Claude Status - Elevated errors affecting the Microsoft 365 connector",
+  "final_url": "https://status.claude.com/incidents/sqn3fg1l96dl",
+  "status": 200,
+  "read": "2026-12-31T07:21:03.596Z",
+  "chars": 2771
+ }
+}

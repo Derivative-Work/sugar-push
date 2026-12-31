@@ -1,0 +1,20 @@
+{
+ "_doc": "Thumbnail options for the human to choose from (human interventions 166), drawn by scripts/thumbnails.py on the film's own frames, without its captions. A: the bare frame. B: the title, calm. C: louder; every word is a line of the song, words on screen in the film or a year it shows ('why'). gain, gamma: brighter than the film where a phone's small picture would be black (the film itself stays as it is). words: size in a 1280 x 720 picture, at [x, y] of the first line's top, anchor l/m/r. Nothing in the lower right corner, where the player puts the length.",
+ "pick": null,
+ "thumbs": {
+  "A1": {"why": "the first turn, 2015", "frame": 420, "gain": 1.15},
+  "A2": {"why": "the last picture: the hands that have grown together", "frame": 7590, "gain": 1.9, "gamma": 0.9},
+  "A3": {"why": "the bridge: the laces that dance", "frame": 6080},
+  "A4": {"why": "the bridge: \"They all come back\"", "frame": 6240},
+  "B1": {"why": "the title", "frame": 420, "gain": 1.15, "words": [{"text": ["SUGAR PUSH"], "size": 150, "at": [640, 545], "anchor": "m"}], "shade": ["bottom", 0.42, 0.8]},
+  "B2": {"why": "the title", "frame": 7590, "gain": 1.9, "gamma": 0.9, "words": [{"text": ["SUGAR PUSH"], "size": 136, "at": [36, 562]}], "shade": ["bottom", 0.3, 0.7]},
+  "B3": {"why": "the title", "frame": 6240, "words": [{"text": ["SUGAR", "PUSH"], "size": 138, "at": [40, 14]}]},
+  "B4": {"why": "the title; \"Sticky fingers on the glass\"", "frame": 905, "gain": 1.25, "crop": [0.12, 0.06, 0.82], "words": [{"text": ["SUGAR", "PUSH"], "size": 150, "at": [42, 340]}], "shade": ["left", 0.5, 0.45]},
+  "C1": {"why": "the partner's whisper (1:07, 2:11, 3:54)", "frame": 7590, "gain": 1.9, "gamma": 0.9, "words": [{"text": ["CANCEL ANYTIME"], "size": 124, "at": [36, 570], "mint": [0]}], "shade": ["bottom", 0.3, 0.7]},
+  "C2": {"why": "the window at the door: \"Wait! Keep your old price?\" (1:31)", "frame": 2690, "gain": 1.7, "gamma": 0.9, "crop": [0.22, 0.0, 0.78], "words": [{"text": ["KEEP YOUR", "OLD PRICE?"], "size": 116, "at": [36, 440], "mint": [1]}], "shade": ["bottom", 0.5, 0.75]},
+  "C3": {"why": "the chorus: \"I don't leave anymore\"", "frame": 3375, "gain": 1.45, "words": [{"text": ["I DON’T LEAVE ANYMORE"], "size": 88, "at": [36, 584]}], "shade": ["bottom", 0.4, 0.85]},
+  "C4": {"why": "the two years the film runs between; 1:00 and 3:31", "split": [[1822, 1.7, [0.28, 0.02, 0.44]], [6330, 1.6, [0.2, 0.06, 0.5]]], "words": [{"text": ["2015"], "size": 130, "at": [36, 560]}, {"text": ["2026"], "size": 130, "at": [676, 560], "mint": [0]}], "shade": ["bottom", 0.4, 0.7]},
+  "C5": {"why": "Partner 5's label: \"the one writing this song\" (2:36)", "frame": 4730, "gain": 2.3, "gamma": 0.9, "crop": [0.14, 0.02, 0.8], "words": [{"text": ["PARTNER 5", "WROTE THIS SONG"], "size": 100, "at": [36, 460], "mint": [0]}], "shade": ["bottom", 0.48, 0.8]},
+  "C6": {"why": "the bridge: \"her shoes are still on\"", "frame": 6080, "words": [{"text": ["HER SHOES ARE STILL ON"], "size": 92, "at": [640, 12], "anchor": "m"}], "shade": ["top", 0.24, 0.8]}
+ }
+}

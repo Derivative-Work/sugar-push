@@ -1,0 +1,82 @@
+{
+  "name": "m6_shorts_two",
+  "run": {
+    "window": [
+      "2026-12-31T02:36:50-05:00",
+      "2026-12-31T02:38:28-05:00"
+    ],
+    "seconds": 98.0,
+    "gpu": {
+      "energy_wh": 12.647,
+      "samples": 99,
+      "peak_power_w": 578.23,
+      "mean_power_w": 465.6,
+      "peak_mem_mib": 30723.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 18.115,
+      "samples": 80,
+      "failed_samples": 0,
+      "peak_power_w": 873.0,
+      "mean_power_w": 706.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:36:53-05:00",
+        "2026-12-31T02:37:33-05:00"
+      ],
+      "seconds": 40.0,
+      "gpu": {
+        "energy_wh": 6.225,
+        "samples": 40,
+        "peak_power_w": 578.23,
+        "mean_power_w": 573.9,
+        "peak_mem_mib": 30211.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 8.499,
+        "samples": 34,
+        "failed_samples": 0,
+        "peak_power_w": 855.0,
+        "mean_power_w": 834.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "for s in partner5 nobody; do .venv/bin/python scripts/shorts.py layers $s; done"
+    },
+    {
+      "window": [
+        "2026-12-31T02:37:33-05:00",
+        "2026-12-31T02:38:25-05:00"
+      ],
+      "seconds": 52.0,
+      "gpu": {
+        "energy_wh": 5.157,
+        "samples": 52,
+        "peak_power_w": 575.59,
+        "mean_power_w": 367.5,
+        "peak_mem_mib": 30723.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 8.132,
+        "samples": 43,
+        "failed_samples": 0,
+        "peak_power_w": 873.0,
+        "mean_power_w": 601.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "nice bash -c 'for s in partner5 nobody; do .venv/bin/python scripts/shorts.py film $s & done; wait'"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "m6_shorts_films",
+  "run": {
+    "window": [
+      "2026-12-31T02:35:45-05:00",
+      "2026-12-31T02:36:51-05:00"
+    ],
+    "seconds": 66.0,
+    "gpu": {
+      "energy_wh": 5.826,
+      "samples": 67,
+      "peak_power_w": 577.18,
+      "mean_power_w": 317.4,
+      "peak_mem_mib": 30481.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 9.658,
+      "samples": 52,
+      "failed_samples": 0,
+      "peak_power_w": 864.0,
+      "mean_power_w": 531.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:35:48-05:00",
+        "2026-12-31T02:36:48-05:00"
+      ],
+      "seconds": 60.0,
+      "gpu": {
+        "energy_wh": 5.171,
+        "samples": 60,
+        "peak_power_w": 577.18,
+        "mean_power_w": 315.1,
+        "peak_mem_mib": 30481.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 8.648,
+        "samples": 47,
+        "failed_samples": 0,
+        "peak_power_w": 864.0,
+        "mean_power_w": 526.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "nice bash -c 'for s in shoes door partner5 nobody; do .venv/bin/python scripts/shorts.py film $s & done; wait'"
+    }
+  ]
+}

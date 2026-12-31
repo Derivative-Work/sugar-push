@@ -1,0 +1,82 @@
+{
+  "name": "m6_shorts_three",
+  "run": {
+    "window": [
+      "2026-12-31T02:38:41-05:00",
+      "2026-12-31T02:40:55-05:00"
+    ],
+    "seconds": 134.0,
+    "gpu": {
+      "energy_wh": 17.526,
+      "samples": 135,
+      "peak_power_w": 577.74,
+      "mean_power_w": 471.4,
+      "peak_mem_mib": 30691.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 26.323,
+      "samples": 110,
+      "failed_samples": 0,
+      "peak_power_w": 864.0,
+      "mean_power_w": 727.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:38:44-05:00",
+        "2026-12-31T02:39:48-05:00"
+      ],
+      "seconds": 64.0,
+      "gpu": {
+        "energy_wh": 6.186,
+        "samples": 64,
+        "peak_power_w": 577.74,
+        "mean_power_w": 356.9,
+        "peak_mem_mib": 30691.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 10.211,
+        "samples": 51,
+        "failed_samples": 0,
+        "peak_power_w": 855.0,
+        "mean_power_w": 591.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "for s in door partner5 nobody; do .venv/bin/python scripts/shorts.py layers $s; done"
+    },
+    {
+      "window": [
+        "2026-12-31T02:39:48-05:00",
+        "2026-12-31T02:40:52-05:00"
+      ],
+      "seconds": 64.0,
+      "gpu": {
+        "energy_wh": 10.065,
+        "samples": 64,
+        "peak_power_w": 577.63,
+        "mean_power_w": 575.0,
+        "peak_mem_mib": 27299.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 14.792,
+        "samples": 56,
+        "failed_samples": 0,
+        "peak_power_w": 864.0,
+        "mean_power_w": 848.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "nice bash -c 'for s in door partner5 nobody; do .venv/bin/python scripts/shorts.py film $s & done; wait'"
+    }
+  ]
+}

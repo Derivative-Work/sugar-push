@@ -11674,6 +11674,87 @@
    },
    "crowd_cleared_for_crew": null
   },
+  "S4.5a": {
+   "status": "computed",
+   "beats": [
+    90.0,
+    96.0
+   ],
+   "t": [
+    59.85,
+    63.861
+   ],
+   "beats_cued": [
+    90.0,
+    96.0
+   ],
+   "frames": [
+    1796,
+    1915
+   ],
+   "ltx_window": [
+    1796,
+    1916
+   ],
+   "year": "2015",
+   "couples_plan": 64,
+   "crowd_now": "the class's 7 couples and the instructor (the plan's crowd comes with the solved crowd)",
+   "picture": "One whole sugar push, from the side",
+   "overlay": "\"1 new dance request\"",
+   "undercurrent": "\u2014",
+   "subject": "the whole push, their feet in the picture: she ends where she began",
+   "framing": "full",
+   "lens_mm": 33.0,
+   "height_m": 1.2,
+   "distance_m": 4.44,
+   "side": "+Y side of lane 2, across lane 3",
+   "move": "static",
+   "why": "decisions 283: ChatGPT's audit and the human (164, 166) want one complete sugar push seen from the side; the couple dances a plain one on beats 90-96. Not in the plan's tables: scratch/m5_review/r75/cam75.py makes it",
+   "camera": {
+    "kind": "fixed",
+    "loc": [
+     0.55,
+     1.95,
+     1.2
+    ],
+    "target": [
+     -0.35,
+     -2.4,
+     0.72
+    ],
+    "lens": 33,
+    "move": "static",
+    "framing": "full",
+    "follow": "figure",
+    "subject": "the whole push",
+    "side": "+Y side of lane 2"
+   },
+   "must_show": [],
+   "main_couple": [
+    "follow3",
+    "lead2"
+   ],
+   "path": "renders/m5/cameras/S4.5a/camera.npz",
+   "hidden": [
+    "follow4",
+    "follow_E06a",
+    "follow_E07a",
+    "lead3",
+    "lead_E06a",
+    "lead_E07a"
+   ],
+   "camera_first": [
+    0.55,
+    1.95,
+    1.2
+   ],
+   "camera_last": [
+    0.55,
+    1.95,
+    1.2
+   ],
+   "crowd_cleared_for_crew": null
+  },
   "S4.6": {
    "status": "computed",
    "beats": [

@@ -14,6 +14,7 @@ import {OpeningCard} from '../components/Cards';
 import {SlotLine} from '../components/SlotLine';
 import {StatusPage} from '../components/StatusPage';
 import {M, T} from '../theme';
+import {Short, SHORT_H, SHORT_W, ShortProps} from './Short';
 
 type V = [number, number];
 type ArrowData = {points: V[]; at: number; draw: number; until: number};
@@ -131,7 +132,12 @@ export const Slice: React.FC<SliceProps> = ({layers}) => (
 );
 
 export const AnimaticRoot: React.FC = () => (
-  <Composition id="AnimaticOverlay" component={Slice as React.FC<any>} durationInFrames={1} fps={FPS} width={W} height={H}
-    defaultProps={{frames: 1, layers: []} as SliceProps}
-    calculateMetadata={({props}) => ({durationInFrames: (props as SliceProps).frames})} />
+  <>
+    <Composition id="AnimaticOverlay" component={Slice as React.FC<any>} durationInFrames={1} fps={FPS} width={W} height={H}
+      defaultProps={{frames: 1, layers: []} as SliceProps}
+      calculateMetadata={({props}) => ({durationInFrames: (props as SliceProps).frames})} />
+    <Composition id="Short" component={Short as React.FC<any>} durationInFrames={1} fps={FPS} width={SHORT_W} height={SHORT_H}
+      defaultProps={{frames: 1, title: '', foot: '', layout: {}, layers: [], lines: [], cards: [], counts: []} as ShortProps}
+      calculateMetadata={({props}) => ({durationInFrames: (props as ShortProps).frames})} />
+  </>
 );

@@ -1,0 +1,56 @@
+{
+  "name": "m6_overlay_g",
+  "run": {
+    "window": [
+      "2026-12-31T02:41:28-05:00",
+      "2026-12-31T02:42:17-05:00"
+    ],
+    "seconds": 49.0,
+    "gpu": {
+      "energy_wh": 4.831,
+      "samples": 50,
+      "peak_power_w": 576.06,
+      "mean_power_w": 353.8,
+      "peak_mem_mib": 30609.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 8.076,
+      "samples": 43,
+      "failed_samples": 0,
+      "peak_power_w": 891.0,
+      "mean_power_w": 651.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:41:31-05:00",
+        "2026-12-31T02:42:15-05:00"
+      ],
+      "seconds": 44.0,
+      "gpu": {
+        "energy_wh": 4.327,
+        "samples": 44,
+        "peak_power_w": 576.06,
+        "mean_power_w": 360.8,
+        "peak_mem_mib": 30609.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 7.371,
+        "samples": 40,
+        "failed_samples": 0,
+        "peak_power_w": 891.0,
+        "mean_power_w": 637.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r71/overlays_full.sh slice1"
+    }
+  ]
+}

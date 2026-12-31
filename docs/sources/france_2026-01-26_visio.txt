@@ -1,0 +1,70 @@
+                                      COMMUNIQUÉ DE PRESSE
+
+                                                                                      Paris, le lundi 26 janvier 2026
+
+
+
+
+Souveraineté numérique : L’État généralise « Visio », sa solution de visioconférence
+sécurisée et souveraine à destination des agents publics
+
+
+
+David Amiel, ministre délégué chargé de la Fonction publique et de la Réforme de l’Etat, annonce la
+généralisation de « Visio », un outil développé par la direction interministérielle du numérique (DINUM), à
+l'ensemble des services de l'État d’ici 2027. L’objectif : mettre fin à l’utilisation de solutions extra-européennes,
+garantir la sécurité et la confidentialité des communications électroniques publiques en s’appuyant sur un
+outil puissant et souverain.
+
+A l’occasion d’un déplacement ce lundi 26 janvier au laboratoire I2BC au sein du Centre national de recherche
+scientifique (CNRS) Ile-de-France à Gif-sur-Yvette, accompagné par Stéphanie Schaer, directrice interministérielle
+du numérique, et Alain Schuhl, directeur général délégué à la science du CNRS, le ministre a présenté la stratégie
+de déploiement de « Visio » afin d’en faire l’outil unique de visioconférence pour les agents de l’État.
+
+Des outils bureautiques harmonisés et souverains
+Nombre d’administrations utilisent aujourd’hui une trop grande variété d'outils (Teams, Zoom, GoTo Meeting ou
+Webex), une situation qui fragilise la sécurité des données en plus de créer des dépendances stratégiques vis-à-
+vis d'infrastructures externes, de représenter des surcoûts financiers et de complexifier les coopérations entre
+les ministères. La généralisation progressive au cours des prochains fois d’une solution unifiée, maitrisée par
+l’Etat et fondée sur des technologies françaises marque une étape importante dans le renforcement de notre
+résilience numérique.
+
+Une expérimentation concluante
+Lancé sous forme expérimentale il y a un an, « Visio » compte d’ores et déjà 40 000 utilisateurs réguliers et est
+en cours de déploiement auprès de 200 000 agents. Le CNRS, l'Assurance Maladie, la Direction Générale des
+Finances publiques (DGFIP) et le ministère des Armées sont parmi les premières administrations à généraliser la
+solution au premier trimestre 2026. Le CNRS va ainsi remplacer d’ici fin mars ses licences Zoom par Visio auprès
+de ses 34 000 agents et des 120 000 chercheurs associés à ses unités de recherche.
+
+
+
+
+Un outil sécurisé et innovant
+Déployé avec l’appui de l'ANSSI, « Visio » offre des garanties de confidentialité adaptées aux besoins des agents
+publics. Sur le plan technique, la solution intègre les standards les plus récents :
+    - Hébergement souverain labellisé SecNumCloud par l’ANSSI chez Outscale, filiale de Dassault Systèmes ;
+    - Transcription des réunions par intelligence artificielle en utilisant les technologies de séparation des
+          locuteurs développées par la startup française Pyannote ;
+    - Et, d’ici l’été 2026, sous-titrage en temps réel grâce aux technologies développées par le laboratoire de
+          recherche en IA français Kyutai.
+Un bénéfice financier
+Par ailleurs, l'arrêt des licences logicielles payantes génère une véritable économie. Celle-ci est estimée à 1
+million d’euros par an, pour chaque tranche de 100 000 nouveaux utilisateurs quittant des solutions sous licence.
+
+« Ce projet est l’illustration concrète de la volonté du Premier ministre et du Gouvernement de reconquérir notre
+indépendance numérique. Nous ne pouvons pas prendre le risque de voir nos échanges scientifiques, nos
+données sensibles, nos innovations stratégiques exposées à des acteurs non-européens. La souveraineté
+numérique c’est à la fois un impératif pour nos services publics, une opportunité pour nos entreprises et une
+assurance contre les menaces futures. » David Amiel, ministre délégué chargé de la Fonction publique et de la
+Réforme de l’État.
+
+
+
+
+                                                     Contact presse :
+
+                            Ministère chargé de la Fonction publique et de la Réforme de l'État
+                                                Cabinet de M. David AMIEL
+                                           Tél : 01 53 18 43 22 / 01 53 18 43 46
+                                        presse@cabinet.fonction-publique.gouv.fr
+

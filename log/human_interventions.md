@@ -1962,3 +1962,20 @@ See about generating frames or video for it to animate against -- it seems to be
 - **Shown:** the first test's frames (S8.3 at 4K beside ours).
 - **What** (verbatim, while the agent worked): "Yeah no, let's skip the upscaling here. It's adding digital sharpening artifacts rather than actually sharpening the image."
 - **Done by the agent:** the other test shots were never run; the video stays at 1920 x 1080. Decisions 282.
+
+## 166. 2026-12-31 — Yes to the whole sugar push and to the brief's corrections; the repository to be prepared for the human's own fact check, title, thumbnail and Shorts
+
+- **Shown:** `rough_f.mp4`, with two questions: remake the shot at 1:00 as one whole sugar push from the side, and correct the brief's rows F1, F9 and F10.
+- **What** (verbatim): "Yes, do both. / While it's rendering and generating, prepare the rest of the repository like the others so I can do my own fact checks and evaluate potential title/thumbnail and shorts options. In the README, put something about the process for how the dance was implemented here"
+- **Done by the agent:** the push from the side is S4.5a, in cut G; the brief's F1, F9 and F10 corrected; `docs/fact_check.md`, `METADATA.md`, thumbnails, five Shorts drafts and "How the dance was made" in the README; production log 268, decisions 283.
+- **Still open:** the human's fact check; the title, the thumbnail and the Shorts; the licence; the word on the sections not yet accepted (the opening, 1:40 to the end).
+
+## 167. 2026-12-31 — A like on the glass instead of a hand
+
+- **What** (verbatim, while the agent worked on 166): "oh we're also missing the "sticky fingers on the glass" -- deviating from the brief, instead of the hand, let's do a "thumbs up"/like emoji"
+- **Done by the agent:** S2.6 (0:29) shows a thumbs-up drawn with a finger in the fog of the window, its drops still running; production log 268, decisions 283. The brief's cut list still says fingertips.
+
+## 168. 2026-12-31 — How the melt was done, in the README
+
+- **What** (verbatim, while the agent worked on 166): "also put how the melt was done in the README"
+- **Done by the agent:** a section "How the melt was made" in `README.md`, after the one on the dance, from production log 246, 247, 250, 254 and 257 and decisions 260 to 273.

@@ -1,0 +1,615 @@
+Skip to content
+Open menu
+Home > Newsroom > Forrester’s 2026 European Predictions: Despite Europe’s Push For Regulatory Simplification And Digital Sovereignty, U.S. Tech Dominance Will Prevail
+Forrester’s 2026 European Predictions: Despite Europe’s Push For Regulatory Simplification And Digital Sovereignty, U.S. Tech Dominance Will Prevail
+OCT 8 2025
+ 
+
+According to Forrester’s (Nasdaq: FORR) 2026 European Predictions, unveiled today at Forrester’s Technology & Innovation Summit EMEA in London, while European firms will intensify the quest to reduce their dependence on global resources and achieve sovereignty over their technology stack and digital platforms, no European enterprise will shift entirely from U.S. hyperscalers  in 2026.
+
+Geopolitical tensions, ongoing volatility, and the impact from new legislative acts like the European Green Deal, and the rollout of the EU AI act will prohibit European enterprises from experimenting with high-risk use cases, resulting in continued reliance on U.S. hyperscalers, including AWS, Microsoft Azure, and Google Cloud.
+
+Key highlights from Forrester’s 2026 European Predictions include:
+
+Consumers’ daily use of generative AI in Europe will double, but enterprise adoption will lag behind the U.S. As AI becomes ubiquitous, consumers’ daily use of AI will double in most European countries in 2026. However, due to tighter European Union regulations, and less mature AI capabilities, European firms will lag their U.S. counterparts on AI adoption. With lighter regulation and fewer language barriers, the UK will buck both trends.
+Defence spending will drive a 20% technology budget uplift for EU critical infrastructure operators. In June 2025, NATO members pledged to raise defence spending to 5% of GDP, with 1.5% earmarked for “enabling” infrastructure. Forrester predicts public-sector bodies and critical infrastructure operators will see tech budgets rise by 20% next year.
+The UK AI strategy will drive public sector productivity but erode government trust. The UK government’s enthusiasm for U.S. AI tech through partnerships with Anthropic and Open AI, refusal to sign international agreements on AI governance, and lack of interest in passing binding AI regulation will erode UK citizen trust in the government.
+
+“The European Union is making a concerted effort to become more competitive and reduce its dependence on global tech infrastructure,” said Dane Anderson, SVP, International Research & Product at Forrester. “However, the reality is that ongoing volatility and operational constraints will compel European businesses to pursue more pragmatic strategies in both the long and short term. Forrester’s predictions are designed to help European leaders analyse the dynamics and emerging trends to watch for in the year ahead. These insights will then prepare them for future challenges and enable them to take advantage of new opportunities to thrive in 2026.”
+
+Resources:
+
+Explore Forrester’s 2026 predictions for Artificial Intelligence, Europe, Cybersecurity and Risk, and Tech Leadership (client access required).
+View the full agenda and speakers for Technology & Innovation Summit EMEA.
+Follow Forrester on Linkedin and #ForrTech for updates.
+
+About Forrester
+Forrester (Nasdaq: FORR) is one of the most influential research and advisory firms in the world. We empower leaders in technology, customer experience, digital, marketing, sales, and product functions to be bold at work and accelerate growth through customer obsession. Our unique research and continuous guidance model helps executives and their teams achieve their initiatives and outcomes faster and with confidence. To learn more, visit Forrester.com.
+
+ 
+
+ 
+
+ 
+
+ 
+
+Categories
+AI Insights Business Technology (BT) EMEA Predictions
+What Makes AI Recommend One Brand Over Another?
+Answer engines are reshaping the ways consumers discover brands. Learn how to increase the likelihood that AI-powered search mentions, cites, and recommends your brand before shoppers ever visit your site.
+DOWNLOAD THE REPORT
+Get The Insights At Work Newsletter
+Business Email Address*
+Country* 
+Country
+United States
+Åland Islands
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia, Plurinational State of
+Bonaire, Sint Eustatius and Saba
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Cook Islands
+Costa Rica
+Côte d'Ivoire
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Republic of
+Kuwait
+Kyrgyzstan
+Lao People's Democratic Republic
+Latvia
+Lesotho
+Liberia
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Madagascar
+Malawi
+Malaysia
+Maldives
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Moldova, Republic of
+Monaco
+Mongolia
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Territory, Occupied
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Réunion
+Romania
+Rwanda
+Saint Barthélemy
+Saint Helena, Ascension and Tristan da Cunha
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten (Dutch part)
+Slovakia
+Slovenia
+Solomon Islands
+South Africa
+South Georgia and the South Sandwich Islands
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Swaziland
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania, United Republic of
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+United States Minor Outlying Islands
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City
+Vietnam
+Virgin Islands, British
+Virgin Islands, U.S.
+Wallis and Futuna
+Western Sahara
+Zambia
+Zimbabwe
+Yes, I’d like to receive Forrester’s Insights At Work newsletter and receive occasional survey invitations and marketing communications.
+Press Release
+Forrester’s 2027 Asia Pacific Predictions: One In Three Large Enterprises Will Face A Shadow AI Agent Governance Problem
+October 21, 2026
+As AI deployments transcend organizational, geopolitical, and human boundaries, APAC leaders must strengthen governance to scale AI responsibly  SINGAPORE, October 22, 2026 — According to Forrester’s (Nasdaq: FORR) 2027 Asia Pacific predictions, one in three large Asia Pacific (APAC) enterprises will uncover at least 10 employee-built shadow AI agents for every officially sanctioned agent. The [...]
+Read More
+Press Release
+Forrester Introduces AI Disruption Model To Assess AI’s Impact On Technology And Service Markets 
+August 19, 2026
+With AI widening the divide across tech products and services, the model helps leaders identify the markets most likely to accelerate, transform, or face disruption  According to Forrester’s (Nasdaq: FORR) AI Disruption Model, unveiled today, advancements in AI are disrupting technology markets at an unprecedented pace — enhancing the value of certain products and services while making others increasingly vulnerable to [...]
+Read More
+Get The Insights At Work Newsletter
+Business Email Address*
+Country* 
+Country
+United States
+Åland Islands
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia, Plurinational State of
+Bonaire, Sint Eustatius and Saba
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Cook Islands
+Costa Rica
+Côte d'Ivoire
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Vatican City
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Republic of
+Kuwait
+Kyrgyzstan
+Lao People's Democratic Republic
+Latvia
+Lesotho
+Liberia
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Madagascar
+Malawi
+Malaysia
+Maldives
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Moldova, Republic of
+Monaco
+Mongolia
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Territory, Occupied
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Réunion
+Romania
+Rwanda
+Saint Barthélemy
+Saint Helena, Ascension and Tristan da Cunha
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten (Dutch part)
+Slovakia
+Slovenia
+Solomon Islands
+South Africa
+South Georgia and the South Sandwich Islands
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Swaziland
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania, United Republic of
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+United States Minor Outlying Islands
+Uruguay
+Uzbekistan
+Vanuatu
+Vietnam
+Virgin Islands, British
+Virgin Islands, U.S.
+Wallis and Futuna
+Western Sahara
+Zambia
+Zimbabwe
+United States
+Yes, I’d like to receive Forrester’s Insights At Work newsletter and receive occasional survey invitations and marketing communications.
+Ask AI About Working With Forrester
+ChatGPT
+Perplexity
+Who We Are
+About Us
+Environmental, Social, and Governance
+Corporate Fact Sheet
+Our Objectivity
+Executive Leadership
+Our Board
+Careers
+Newsroom
+Brand Platform
+Design System
+Investor Information
+Our History
+Contact Us
+Why Forrester
+The ROI Of Forrester Decisions
+What To Look For In A Research And Advisory Partner
+How To Choose An Analyst Firm For Technology Leaders
+How To Choose A Research And Advisory Firm For B2B Marketing
+What We Offer
+Signature Research
+The Forrester Wave™
+Buyer Insights
+Forecasts
+Forrester Decisions
+Forrester AI
+AI Access & AI Access Plus
+Forrester AI Integrations
+Forrester Market Insights
+Reprints
+Planned Research
+Predictions
+Total Experience
+CX Index
+Analyst Briefings
+The Analyst Relations Council
+Certification
+CX Certification
+B2B Marketing Certification
+Technology Certification
+Strategic Leadership Certification
+Strategic Leadership Certification
+Certification Calendar
+Enterprise Programs
+Consulting
+Demand Gen Offerings
+Events
+Event Sponsorship
+Events Calendar
+B2B Events
+B2C Events
+Technology Events
+APAC Events
+Who We Serve
+Roles
+Technology
+Tech Architecture & Delivery
+Security & Risk
+Customer Experience
+B2C Marketing
+B2B Marketing
+Revenue
+Product Management
+Data, AI, And Analytics
+Demand & ABM
+Digital Business & Strategy
+Industries
+Financial Services Industry
+Government
+Healthcare Industry
+High Tech Industry
+Retail & CPG Industry
+How We Think
+Featured Topics
+A New Era For B2B Marketing
+B2B GTM Strategy
+B2C Marketing Transformation
+Developing A Winning Technology Strategy
+Emerging Technology
+Four Examples Of Successful Cross-Functional Alignment That Fueled Growth
+Generative AI
+Support Growth By Creating A Customer-Centric Culture
+The Business Of Zero Trust Security
+The Future Of Risk Management
+The What, Why, And How Of Cross-Functional Alignment
+What Is Customer Obsession And Why Does It Matter?
+Resources
+AI: Insights Into Action
+Blogs
+Client Success Stories
+Complimentary Webinars
+Podcasts
+© 2026 Forrester Research, Inc. and/or its subsidiaries. All rights reserved.
+Terms of use
+Privacy Policy
+Cookie Settings
+LinkedIn
+YouTube

@@ -1,0 +1,56 @@
+{
+  "name": "m5_look75_g3",
+  "run": {
+    "window": [
+      "2026-12-31T03:15:56-05:00",
+      "2026-12-31T03:18:50-05:00"
+    ],
+    "seconds": 174.1,
+    "gpu": {
+      "energy_wh": 0.924,
+      "samples": 175,
+      "peak_power_w": 22.56,
+      "mean_power_w": 19.1,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 10.74,
+      "samples": 173,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 230.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T03:15:59-05:00",
+        "2026-12-31T03:18:48-05:00"
+      ],
+      "seconds": 169.0,
+      "gpu": {
+        "energy_wh": 0.892,
+        "samples": 169,
+        "peak_power_w": 22.56,
+        "mean_power_w": 19.1,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 10.622,
+        "samples": 172,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 231.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scratch/m5_review/r75/pop.sh"
+    }
+  ]
+}

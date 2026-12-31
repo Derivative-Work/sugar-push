@@ -50361,3 +50361,52 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - `m5_look74_last2`: "Power, whole run: 155 s; GPU 0.795 Wh, mean 18.5 W, peak 22.97 W, peak 223.0 MiB; UPS 8.805 Wh, mean 207.5 W, peak 324.0 W, ONLINE"
 - `m5_master3_postfilter`: "Power, whole run: 21 s; GPU 0.107 Wh, mean 18.3 W, peak 19.37 W, peak 223.0 MiB; UPS 0.723 Wh, mean 123.5 W, peak 126.0 W, ONLINE"
 - `m5_filter3`: "Power, whole run: 36 s; GPU 2.09 Wh, mean 204.0 W, peak 550.96 W, peak 4055.0 MiB; UPS 3.345 Wh, mean 392.9 W, peak 711.0 W, ONLINE"
+
+## 268. 2026-12-31 — M5/M6: a whole sugar push from the side, a like on the glass, cut G, and the repository made ready for the human's fact check, title, thumbnail and Shorts (decisions 283; human interventions 166 to 168; Blender 5.2, Wan 2.2, LTX-2.5, Remotion)
+
+**S4.5a, the push from the side** (frames 1796-1915, 0:59.9 to 1:03.8; replaces S4.5's last two beats and S4.6)
+- **Camera:** `config/m5_cameras.json`, still, from the side, head to shoes (`scratch/m5_review/r75/cam75.py`).
+- **Guide** (`guide.sh`), plain render and rings (`plain.sh`), prep and stills (`chain1.sh`, seed 138; the second seed's run was stopped, not needed), set, take (seed 139), finish: `scripts/m5/look.py`, settings in `look_cuts.py`.
+- **Stills:** his hair came out grey in one and blond in the next; brown in both now, as in the shots round it (`fix`, "tint"). A thing on her belt taken out (ours put back). A bit of the kit's leg showed through his trousers in the guide and in the plain render: painted over in both before the take (`despeck.py`, 45 frames).
+- **The first take** kept the dance (measured by `keep.py`: 90 % of the couple's movement, 92 % of the crowd's), and by that showed a fault in the recording: her far elbow at 133 cm for a third of a second. `scripts/m5/fararms.py` (new) corrects both far arms in a copy of the recording; her clothes and hair built again over it by Codex's script in its closed folder (`kit75.sh`); guide, plain render and rings again for 1796-1855 (`half2.sh`), dissolved into the first render over 1846-1855 (`despeck2.py`); the first still again; a new take. The first one is in `renders/m5/look75/old/S4.5a_take1`.
+- **The second take** (`chain4.sh`, seed 139; first still again with seed 138, `chain3.sh`): 89 % of the couple's movement kept, 91 and 92 % of the crowd's (`keep.py`). The new first still had khaki at the hip of her jeans: tinted blue (`fix`, "hue").
+- **After the finish, two repairs.** Her jeans turned green toward the floor, where the amber light is strongest: `scripts/m5/denim.py` (new) finds them in our render and draws their colour, not their light, to the denim's. A man's head behind her shoulder (1885-1907) came out as a pale ball with dark hollows, like a skull: painted over with the dark wall (`ball.py`), so he is missing for those frames. The frames as they were: `renders/m5/look75/old/S4.5a_final_take2`.
+
+**S2.6, the like** (879-938): `scripts/m5/window_like.py` over the finished frames; the old ones in `renders/m5/look75/old/S2.6_before_like`.
+
+**Cut G** (`roughg.sh`): `renders/m5/look/reel/rough_g.mp4`, the first two pieces new, four from cut F; the caption about the sugar push at 1:00 instead of 0:56 (`config/notes.json`, overlay slice 1 again); 720p copy and sheets in `renders/m5/look75/audit_g/`. Made twice: the pop-up "1 new dance request" cut off the top of his head in the new shot and is 42 px higher now (`pop.sh`; the first version in `renders/m5/look75/old/g_first`).
+
+**For the human's own checks**
+- `docs/fact_check.md`, made by `scripts/fact_check.py` from `docs/sources/checks.json`: 29 claims, 52 quotes, each looked up in the saved page: none missing, 7 on six pages that refuse automated reading. Pages saved by `scripts/fetch_pages.mjs`; news texts stay out of git.
+- `METADATA.md` and `subtitles/sugar-push.en.srt` (`scripts/metadata.py`): eight titles, thumbnails, description, tags, five Shorts, a checklist.
+- `renders/thumbnails/` (`scripts/thumbnails.py`, `config/thumbnails.json`): fourteen, with a sheet.
+- `renders/shorts/` (`scripts/shorts.py`, `config/shorts.json`, `remotion/src/animatic/Short.tsx`): five drafts of 16 to 23 s, 1080 x 1920: title, the picture whole, the sung line, the fact with its source, who made it.
+- `README.md`: rewritten, with "How the dance was made" and "How the melt was made". `docs/release_notes.md`: a draft.
+- The brief's rows F1, F9 and F10 corrected in the doc and in `docs/brief.md`. `docs/sources.md`: Amazon's and Google's shares are after the offering, not before.
+
+**Checked:** the new shot at full size and at 426 x 240 with 150 kbit/s: apart, together, apart, both pairs of feet; no jump over the join of the two renders (change from frame to frame 0.9 to 1.0 there, median 1.04); the peak at 1885-1888 is in our render too. The joins at 1795/1796 and 1915/1916, the caption, the pop-up, the like with its captions. Cut G: 8,448 frames, 4:41.6, decodes; its sound is cut F's, sample for sample. All five Shorts by their strips of stills, decoded.
+
+**Faults left:** his dark suit sinks into the dark wall on a small screen, as in the shots round it; his free fingers are open beside hers in the last second; one man in the background is missing for 0.8 s. The Shorts by eye only from stills, not by ear.
+
+**Stopped or not logged:** the second seed's stills, twice (`m5_look_stills_S4-5a_s139`, `..._h139`): stopped by the agent, not needed, no summary (the second one's partial logs in `renders/m5/look75/old/logs_h139`; its prompt stands in `log/prompts/m5_look.md` without a picture). `kit75.sh` and the short test renders of the far arms ran without power logging.
+
+**Power** (`m5_look75_g1`, `m6_overlay_g`, `m6_shorts_films`, `_two` and `_three` ran beside the generator, so their figures include it):
+- `m5_look75_prev1`: "Power, whole run: 81 s; GPU 0.75 Wh, mean 33.1 W, peak 158.31 W, peak 7216.0 MiB; UPS 3.82 Wh, mean 173.5 W, peak 360.0 W, ONLINE"
+- `m5_look75_guide`: "Power, whole run: 307 s; GPU 19.436 Wh, mean 227.2 W, peak 385.91 W, peak 14254.0 MiB; UPS 37.449 Wh, mean 413.2 W, peak 675.0 W, ONLINE"
+- `m5_look75_plain`: "Power, whole run: 533 s; GPU 15.106 Wh, mean 101.8 W, peak 173.17 W, peak 14011.0 MiB; UPS 48.531 Wh, mean 334.6 W, peak 477.0 W, ONLINE"
+- `m5_look_stills_S4-5a_s138`: "Power, whole run: 335 s; GPU 38.804 Wh, mean 415.7 W, peak 578.23 W, peak 31747.0 MiB; UPS 59.892 Wh, mean 665.9 W, peak 900.0 W, ONLINE"
+- `m5_look_take_S4-5a`: "Power, whole run: 151 s; GPU 16.449 Wh, mean 389.6 W, peak 578.93 W, peak 31843.0 MiB; UPS 23.374 Wh, mean 562.4 W, peak 756.0 W, ONLINE"
+- `m5_look75_half_guide`: "Power, whole run: 201 s; GPU 10.091 Wh, mean 179.9 W, peak 370.54 W, peak 14250.0 MiB; UPS 19.728 Wh, mean 334.1 W, peak 639.0 W, ONLINE"
+- `m5_look75_half_plain`: "Power, whole run: 292 s; GPU 7.76 Wh, mean 95.4 W, peak 171.78 W, peak 14011.0 MiB; UPS 24.231 Wh, mean 316.3 W, peak 459.0 W, ONLINE"
+- `m5_look_stills_S4-5a_h138`: "Power, whole run: 122 s; GPU 13.054 Wh, mean 382.2 W, peak 578.89 W, peak 30481.0 MiB; UPS 18.936 Wh, mean 596.2 W, peak 837.0 W, ONLINE"
+- `m5_look_take_S4-5a_t2`: "Power, whole run: 150 s; GPU 16.362 Wh, mean 390.2 W, peak 577.88 W, peak 31827.0 MiB; UPS 23.13 Wh, mean 603.4 W, peak 783.0 W, ONLINE"
+- `m6_overlay_g`: "Power, whole run: 49 s; GPU 4.831 Wh, mean 353.8 W, peak 576.06 W, peak 30609.0 MiB; UPS 8.076 Wh, mean 651.3 W, peak 891.0 W, ONLINE"
+- `m5_look75_g1`: "Power, whole run: 90 s; GPU 6.909 Wh, mean 276.5 W, peak 578.89 W, peak 30705.0 MiB; UPS 12.299 Wh, mean 482.8 W, peak 819.0 W, ONLINE"
+- `m5_look75_g2`: "Power, whole run: 134 s; GPU 0.718 Wh, mean 19.3 W, peak 23.43 W, peak 223.0 MiB; UPS 8.252 Wh, mean 225.1 W, peak 324.0 W, ONLINE"
+- `m5_look75_g3`: "Power, whole run: 174 s; GPU 0.924 Wh, mean 19.1 W, peak 22.56 W, peak 223.0 MiB; UPS 10.74 Wh, mean 230.8 W, peak 333.0 W, ONLINE"
+- `m6_shorts_shoes`: "Power, whole run: 45 s; GPU 1.18 Wh, mean 94.3 W, peak 100.38 W, peak 6997.0 MiB; UPS 3.836 Wh, mean 324.8 W, peak 378.0 W, ONLINE"
+- `m6_shorts_frames2`: "Power, whole run: 59 s; GPU 0.71 Wh, mean 44.3 W, peak 99.38 W, peak 6997.0 MiB; UPS 4.336 Wh, mean 278.4 W, peak 369.0 W, ONLINE"
+- `m6_shorts_films`: "Power, whole run: 66 s; GPU 5.826 Wh, mean 317.4 W, peak 577.18 W, peak 30481.0 MiB; UPS 9.658 Wh, mean 531.3 W, peak 864.0 W, ONLINE"
+- `m6_shorts_two`: "Power, whole run: 98 s; GPU 12.647 Wh, mean 465.6 W, peak 578.23 W, peak 30723.0 MiB; UPS 18.115 Wh, mean 706.6 W, peak 873.0 W, ONLINE"
+- `m6_shorts_three`: "Power, whole run: 134 s; GPU 17.526 Wh, mean 471.4 W, peak 577.74 W, peak 30691.0 MiB; UPS 26.323 Wh, mean 727.6 W, peak 864.0 W, ONLINE"
+- `m6_shorts_push`: "Power, whole run: 68 s; GPU 0.353 Wh, mean 18.7 W, peak 23.65 W, peak 223.0 MiB; UPS 3.556 Wh, mean 200.1 W, peak 279.0 W, ONLINE"

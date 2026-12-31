@@ -1,0 +1,56 @@
+{
+  "name": "m5_look75_g1",
+  "run": {
+    "window": [
+      "2026-12-31T03:03:46-05:00",
+      "2026-12-31T03:05:16-05:00"
+    ],
+    "seconds": 90.0,
+    "gpu": {
+      "energy_wh": 6.909,
+      "samples": 91,
+      "peak_power_w": 578.89,
+      "mean_power_w": 276.5,
+      "peak_mem_mib": 30705.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 12.299,
+      "samples": 62,
+      "failed_samples": 0,
+      "peak_power_w": 819.0,
+      "mean_power_w": 482.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T03:03:49-05:00",
+        "2026-12-31T03:05:14-05:00"
+      ],
+      "seconds": 85.0,
+      "gpu": {
+        "energy_wh": 6.413,
+        "samples": 85,
+        "peak_power_w": 578.89,
+        "mean_power_w": 275.0,
+        "peak_mem_mib": 30705.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 11.777,
+        "samples": 60,
+        "failed_samples": 0,
+        "peak_power_w": 819.0,
+        "mean_power_w": 484.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "nice .venv/bin/python scripts/m5/look_edit.py 0-1077 renders/m5/look/reel/rough_parts/rough_g/part.mp4 --mbit 14 && mv renders/m5/look/reel/rough_parts/rough_g/part.mp4 renders/m5/look/reel/rough_parts/rough_g/0-1077.mp4"
+    }
+  ]
+}

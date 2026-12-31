@@ -16,7 +16,7 @@ import animatic as X  # noqa: E402
 ROOT = X.ROOT
 FIN, INS = ROOT / "renders/m5/look/final", ROOT / "renders/m5/animatic"
 W, H = 1920, 1080
-LOOK_INS = {"S11.3a": (6472, 6511), "S6.6a": (3661, 3680)}   # inserts that exist only in the look (decisions 271, 280): over the cut they stand in, once their pictures are there
+LOOK_INS = {"S11.3a": (6472, 6511), "S6.6a": (3661, 3680), "S4.5a": (1796, 1915)}   # inserts that exist only in the look (decisions 271, 280, 283): over the cut they stand in, once their pictures are there
 
 
 def captions():

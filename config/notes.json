@@ -36,10 +36,10 @@
  "_lyrics_doc": "The same small lines for what a lyric refers to, on or right after the line (human interventions 160, decisions 277). frames: song frames, first to last. S7.1 is under the partner's name. Each traces to docs/sources.md.",
  "lyrics": [
   {
-   "shot": "S4.4",
+   "shot": "S4.5",
    "frames": [
-    1682,
-    1755
+    1802,
+    1911
    ],
    "kind": "SourceNote",
    "note": "The sugar push: a West Coast Swing move that ends where it began"

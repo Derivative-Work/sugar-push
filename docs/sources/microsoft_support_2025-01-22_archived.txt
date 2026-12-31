@@ -1,0 +1,188 @@
+Skip to main content
+Microsoft
+Support 
+Sign in
+Switching to Microsoft 365 Personal and Family Classic Plans
+Applies To
+
+Starting January 16, 2025, Microsoft 365 Personal and Family plans worldwide will include Microsoft Copilot and Microsoft Designer. As an existing Microsoft 365 Personal and Family subscriber, you will automatically get access to Copilot in apps like Word, Excel, PowerPoint, Outlook, and OneNote when you update to the latest version.
+
+Important: You may see varying subscription prices depending on your region. Existing subscribers won't experience price changes until their next renewal. 
+
+Existing subscribers with recurring billing enabled can switch to other plans without Copilot or AI credits like Microsoft 365 Basic, or, for a limited time, to our new Microsoft 365 Personal Classic or Microsoft 365 Family Classic plans. 
+
+Microsoft 365 Personal Classic and Microsoft 365 Family Classic plans include the following benefits at previous plan prices (varies by region):
+
+	
+
+Microsoft 365 Personal Classic
+
+	
+
+Microsoft 365 Family Classic
+
+
+
+
+	
+
+For one person
+
+Use on up to five devices simultaneously
+
+Works on PC, Mac, iPhone, iPad, and Android phones and tablets
+
+1 TB (1000 GB) of secure cloud storage
+
+Word, Excel, PowerPoint, and OneNote with offline access and premium features
+
+Microsoft Defender advanced security for your identity, personal data, and devices
+
+Note: Identity theft monitoring is only available in the United States and US territories
+
+Outlook ad-free secure email
+
+OneDrive ransomware protection for your phone and files
+
+Clipchamp video editor with premium filters and effects
+
+Ongoing support for help when you need it 
+
+	
+
+For one to six people 
+
+Each person can use on up to five devices simultaneously 
+
+Works on PC, Mac, iPhone, iPad, and Android phones and tablets 
+
+Up to 6 TB of secure cloud storage (1 TB per person) 
+
+Word, Excel, PowerPoint, and OneNote with offline access and premium features 
+
+Microsoft Defender advanced security for your identity, personal data, and devices
+
+Note: Identity theft monitoring is only available in the United States and US territories
+
+ Outlook ad-free secure email 
+
+OneDrive ransomware protection for your photos and files 
+
+Clipchamp video editor with premium filters and effects 
+
+Ongoing support for help when you need it 
+
+Downgrade to Microsoft 365 Personal or Microsoft 365 Family Classic
+
+Go to Services & subscriptions. Sign in with the Microsoft account associated with your subscription, if prompted.
+
+Find your current subscription and select Manage > Cancel subscription
+
+To downgrade to another plan with fewer features, select Microsoft 365 Personal Classic or Microsoft 365 Family Classic, or another plan that works for you.
+
+Follow the instructions to complete the switch.
+
+Your existing subscription might not change immediately, but it will automatically switch to the new plan at renewal. You will not be charged for the new plan until it renews. 
+
+Frequently asked questions
+
+I am a Microsoft 365 Personal or Family subscriber. Do I need to do anything to receive the new Copilot and Designer value?  
+
+Existing subscribers will automatically get access to Copilot in their apps once they update to the latest version. Pricing changes will not happen until the next billing renewal period.  
+
+Can I switch to Microsoft 365 Personal or Family Classic and then upgrade to Microsoft 365 Personal or Family later?   
+
+Yes, you can upgrade to Microsoft 365 Personal or Family plans anytime. Note, Microsoft 365 Personal Classic and Microsoft 365 Family Classic plans are limited offers and may not always be offered as a plan option.  
+
+Can I keep the new plan changes and just turn on/off Copilot?  
+
+We know there are times when AI assistance isn’t desired or even permitted (like in some academic scenarios), so we’ve added settings in key apps like Microsoft Word that allow you to disable or enable Copilot as needed. See How to turn off Copilot in Microsoft 365 Family and Personal subscriptions for instructions.  
+
+Can I switch to a one-time purchase of Office?  
+
+Yes, Office 2024 is sold as a one-time purchase for one computer, available for both PCs and Macs. However, there is no upgrade, and you will lose access to Microsoft 365 subscription benefits such as cloud storage, cloud-connected features, advanced security, and Copilot in apps like Word, Excel, PowerPoint, and Outlook. To switch to Office 2024: 
+
+Sign in to  Services & subscriptions with the Microsoft account associated with your subscription. Select  Turn off recurring billing.
+
+When your subscription expires, buy a one-time purchase of Office. See here for prices.
+
+When you complete your purchase, open any app, such as Word, Excel, or PowerPoint and switch your license to begin using Office.
+
+How can I change the email address that's associated with my new plan? 
+
+The best way is to start your new plan using a different email address. To change your email address for a current subscription, contact Account and billing support. 
+
+  
+Need more help?
+Want more options?
+ DiscoverCommunity
+
+Explore subscription benefits, browse training courses, learn how to secure your device, and more.
+
+Microsoft 365 subscription benefits
+
+Microsoft 365 training
+
+Microsoft security
+
+Accessibility center
+
+Was this information helpful? Yes No
+What's new
+Surface Pro
+Surface Laptop
+Surface Laptop Studio 2
+Surface Laptop Go 3
+Microsoft Copilot
+AI in Windows
+Explore Microsoft products
+Windows 11 apps
+Microsoft Store
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Microsoft Store Promise
+Flexible Payments
+Education
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+Azure for students
+Business
+Microsoft Cloud
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft 365 Copilot
+Small Business
+Developer & IT
+Azure
+Microsoft Developer
+Documentation
+Microsoft Learn
+Microsoft Tech Community
+Azure Marketplace
+AppSource
+Visual Studio
+Company
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+English (United States)
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap Contact Microsoft Privacy Terms of use Trademarks Safety & eco Recycling About our ads © Microsoft 2025

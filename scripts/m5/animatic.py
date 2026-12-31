@@ -516,7 +516,7 @@ def cue_layers(name):
         layers.append({"kind": "PauseGlyph", "from": f_p, "frames": st["end_frame"] - f_p, "props": {}, "shot": "S4.1"})
         layers.append(L("TapeArrow", "S4.1", {"src": "data/animatic/arrow_S4.1.json"}))
     if "S4.6" in want:
-        layers.append(L("Banner", "S4.6", {"at": mark("S4.6")}))
+        layers.append(L("Banner", "S4.6", {"at": mark("S4.6"), "top": 22}))
     # slice 2 (the kit's Root: the year roll S5.1-S5.2, Stat S5.1, Modal S5.6, ROTATE S6.1, counts S6.3-S6.5, LowerThird
     # S7.1 and S7.3, Stat S7.3; S5.2's door sign is the hall's own card in the picture, not the pinned overlay)
     for s, R_ in A["year_rolls"].items():                                                    # the counter's two rolls: 2019 stands alone, with 2019's number (decisions 280)

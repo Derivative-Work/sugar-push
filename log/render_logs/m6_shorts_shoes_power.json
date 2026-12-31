@@ -1,0 +1,82 @@
+{
+  "name": "m6_shorts_shoes",
+  "run": {
+    "window": [
+      "2026-12-31T02:33:22-05:00",
+      "2026-12-31T02:34:07-05:00"
+    ],
+    "seconds": 45.0,
+    "gpu": {
+      "energy_wh": 1.18,
+      "samples": 46,
+      "peak_power_w": 100.38,
+      "mean_power_w": 94.3,
+      "peak_mem_mib": 6997.0,
+      "peak_util_pct": 50.0
+    },
+    "ups": {
+      "energy_wh": 3.836,
+      "samples": 35,
+      "failed_samples": 0,
+      "peak_power_w": 378.0,
+      "mean_power_w": 324.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:33:25-05:00",
+        "2026-12-31T02:33:40-05:00"
+      ],
+      "seconds": 15.0,
+      "gpu": {
+        "energy_wh": 0.369,
+        "samples": 15,
+        "peak_power_w": 100.38,
+        "mean_power_w": 94.7,
+        "peak_mem_mib": 6997.0,
+        "peak_util_pct": 50.0
+      },
+      "ups": {
+        "energy_wh": 1.426,
+        "samples": 11,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 342.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python scripts/shorts.py layers shoes"
+    },
+    {
+      "window": [
+        "2026-12-31T02:33:40-05:00",
+        "2026-12-31T02:34:04-05:00"
+      ],
+      "seconds": 24.0,
+      "gpu": {
+        "energy_wh": 0.601,
+        "samples": 24,
+        "peak_power_w": 99.58,
+        "mean_power_w": 94.2,
+        "peak_mem_mib": 6993.0,
+        "peak_util_pct": 49.0
+      },
+      "ups": {
+        "energy_wh": 2.009,
+        "samples": 21,
+        "failed_samples": 0,
+        "peak_power_w": 360.0,
+        "mean_power_w": 318.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python scripts/shorts.py film shoes"
+    }
+  ]
+}

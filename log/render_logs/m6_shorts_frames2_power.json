@@ -1,0 +1,56 @@
+{
+  "name": "m6_shorts_frames2",
+  "run": {
+    "window": [
+      "2026-12-31T02:34:33-05:00",
+      "2026-12-31T02:35:32-05:00"
+    ],
+    "seconds": 58.9,
+    "gpu": {
+      "energy_wh": 0.71,
+      "samples": 59,
+      "peak_power_w": 99.38,
+      "mean_power_w": 44.3,
+      "peak_mem_mib": 6997.0,
+      "peak_util_pct": 51.0
+    },
+    "ups": {
+      "energy_wh": 4.336,
+      "samples": 44,
+      "failed_samples": 0,
+      "peak_power_w": 369.0,
+      "mean_power_w": 278.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:34:36-05:00",
+        "2026-12-31T02:35:29-05:00"
+      ],
+      "seconds": 53.0,
+      "gpu": {
+        "energy_wh": 0.61,
+        "samples": 52,
+        "peak_power_w": 99.38,
+        "mean_power_w": 43.4,
+        "peak_mem_mib": 6997.0,
+        "peak_util_pct": 49.0
+      },
+      "ups": {
+        "energy_wh": 4.017,
+        "samples": 40,
+        "failed_samples": 0,
+        "peak_power_w": 369.0,
+        "mean_power_w": 281.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "for s in shoes door partner5 nobody push; do .venv/bin/python scripts/shorts.py layers $s; done"
+    }
+  ]
+}

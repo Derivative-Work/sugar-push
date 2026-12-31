@@ -505,3 +505,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **FLUX.2** (the guide still, so the guide film and the drawing too): she reads the phone with both hands; the prompt had her other arm out of sight. Kept: it is how people hold one, and the letting go helps the lift.
 - **Codex:** her lips part around 6033-6039, as if she answers. Kept.
+
+## 42. 2026-12-31 — M5: the sugar push from the side (production log 268)
+
+- **Wan 2.2:** his hair grey in one still and blond in another (tinted brown); her jeans khaki at the hip in the new first still (tinted blue); a key chain on her belt (ours put back); the seated people at the back in other clothes than ours (kept).
+- **LTX-2.5:** her blue jeans greenish below the knee in both takes (colour drawn back to blue, `scripts/m5/denim.py`); a man's head in the background as a pale ball with dark hollows, 1885-1907 (painted out; the man is missing there).
