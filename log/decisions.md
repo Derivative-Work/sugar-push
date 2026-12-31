@@ -5566,3 +5566,12 @@ Human interventions 166 and 167.
 - **Brief rows F1, F9 and F10** corrected in the doc and in `docs/brief.md`, as agreed.
 - **Shorts, thumbnails, titles:** options only (`METADATA.md`); the human picks. A Short's facts are set again in the band under the picture, because on a phone the ones in the picture are too small to read.
 - **The pop-up "1 new dance request" (1:01) sits 42 px higher than designed** (`top` in `Banner`, 22 instead of 64): over the new shot it cut off the top of his head.
+
+## 284. The film is approved; what goes up (2026-12-31)
+
+Human interventions 169.
+- **The cut:** cut G, whole. The upload file has the same frames and the same sound at a higher bit rate (`scratch/m5_review/r76/final.sh`), because YouTube encodes it once more.
+- **Title:** "Sugar Push: A West Coast Swing Breakup Song About Big Tech". **Thumbnail:** C1, the joined hands with "CANCEL ANYTIME". **Shorts:** push, door, nobody.
+- **Licence:** MIT for the code and CC BY-NC-SA 4.0 for the video and assets, confirmed; closes the open point of decisions 2.
+- **Facts:** all 29 claims checked by the human; the sheet is ticked on that word. On the day of the upload, two lines are still looked at again: the ballot measures' certified results and the Los Angeles case.
+- **A second audit by the other labs** was offered and not taken up. The changes since the one of cut D are listed in production log 266 to 268.

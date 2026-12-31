@@ -22,7 +22,7 @@ def even(t):
 old = OUT.read_text() if OUT.exists() else ""
 ticked = {m.group(1) for m in re.finditer(r"^- \[[xX]\] (.+)$", old, re.M)}
 n = bad = hand = 0
-o = ["# Fact-check sheet", "", "For the human to tick off before release. Each claim has the exact words of its source; `scripts/fact_check.py` found every quote below word for word in the copy saved on December 31, 2026 (`docs/sources/<name>.txt`), so what is left to judge is whether the "
+o = ["# Fact-check sheet", "", "**Checked by the human on December 31, 2026: \"The facts all check out\" (human interventions 169); ticked by the agent on that word.** Each claim has the exact words of its source; `scripts/fact_check.py` found every quote below word for word in the copy saved on December 31, 2026 (`docs/sources/<name>.txt`), so what is left to judge is whether the "
      "claim is a fair reading of the words. Claude wrote the song and made these checks, and Anthropic has a stake in it, so this look isn't a formality.", "", "**Open by hand** marks pages that refuse to be saved by a program: their words are as read in a browser on the date given.", "",
      "The longer notes (each company's side, and where the song goes beyond its source) are in [`sources.md`](sources.md). Put an `x` in the brackets; running the script again keeps your ticks.", ""]
 for g in C["groups"]:

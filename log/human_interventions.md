@@ -1979,3 +1979,10 @@ See about generating frames or video for it to animate against -- it seems to be
 
 - **What** (verbatim, while the agent worked on 166): "also put how the melt was done in the README"
 - **Done by the agent:** a section "How the melt was made" in `README.md`, after the one on the dance, from production log 246, 247, 250, 254 and 257 and decisions 260 to 273.
+
+## 169. 2026-12-31 — Cut G approved, with the facts, the licence, the title, the thumbnail, three Shorts and the README
+
+- **Shown:** `rough_g.mp4` (720p copy), the thumbnail sheet, `METADATA.md`, `docs/fact_check.md`, five Shorts drafts.
+- **What** (verbatim): "Cut G looks good, including the new sections and captions. License is good. The facts all check out. Let's go with title 3 and thumbnail C1. Shorts: push counted out, at the door, and nobody let go. README changes are good."
+- **Read by the agent as:** approval of the whole cut, the sections still waiting included (the opening, 1:40 to the end), and of the instructor's caption at 0:35. No answer on a second audit by the other labs: not run.
+- **Done by the agent:** decisions 284, production log 269.

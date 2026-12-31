@@ -1,5 +1,6 @@
 {
  "_doc": "The Shorts, as options for the human to choose from (human interventions 166), in the layout of the series' earlier ones: 1080 x 1920, each one unbroken stretch of the film with its own sound and no end card. Top to bottom, inside the platforms' safe zone (y 140 to 1480): the Short's title; the picture whole at full width, with what belongs to the picture (year, REC, windows) but without its captions; the sung line; the band, where the film's facts are set again at the Short's size (and, with band_counts, the dance's counts); the foot line. frames: song frames, both ends included. scripts/shorts.py; remotion/src/animatic/Short.tsx.",
+ "pick": ["push", "door", "nobody"],
  "size": [1080, 1920],
  "layout": {"title_y": 152, "title_px": 66, "pic_y": 250, "lyric_y": 886, "lyric_px": 54, "band_y": 1000, "band_h": 400, "foot_y": 1436, "foot_px": 25},
  "in_f": 3, "out_f": 14,

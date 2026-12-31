@@ -1,6 +1,6 @@
 {
  "_doc": "Thumbnail options for the human to choose from (human interventions 166), drawn by scripts/thumbnails.py on the film's own frames, without its captions. A: the bare frame. B: the title, calm. C: louder; every word is a line of the song, words on screen in the film or a year it shows ('why'). gain, gamma: brighter than the film where a phone's small picture would be black (the film itself stays as it is). words: size in a 1280 x 720 picture, at [x, y] of the first line's top, anchor l/m/r. Nothing in the lower right corner, where the player puts the length.",
- "pick": null,
+ "pick": "C1",
  "thumbs": {
   "A1": {"why": "the first turn, 2015", "frame": 420, "gain": 1.15},
   "A2": {"why": "the last picture: the hands that have grown together", "frame": 7590, "gain": 1.9, "gamma": 0.9},

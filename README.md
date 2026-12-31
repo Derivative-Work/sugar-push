@@ -4,16 +4,16 @@
 
 **Conflict of interest:** Claude, made by Anthropic, wrote the lyrics, checked the facts and produced the video, and Anthropic is one of the AI companies this public mood is about; the video says so on screen (Partner 5, and the last card). Anthropic has promised Microsoft, Google and Amazon more than $270 billion for computing, and all three own shares in it. Its Microsoft 365 connector failed many requests in the November 2026 outage that the breakdown cites. OpenAI and Meta, both in the song, made tools used here (Codex, SAM 3.1). The creator worked on Outlook and Word at Microsoft from 2014 to 2017. ChatGPT, Gemini and Copilot reviewed an earlier cut ([`log/audits/`](log/audits/)); what Claude didn't take from them went to the human.
 
-This repository is the production record. Claude Code produces the video; a human approves each milestone, picks the takes, supplies what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judges the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (168 so far; about half are on the dance or the hands).
+This repository is the production record. Claude Code produces the video; a human approves each milestone, picks the takes, supplies what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judges the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (169 so far; about half are on the dance or the hands).
 
 **The logs and decisions are written by the agent and are a record of the work, not a statement of fact about any company or person.**
 
-**To check it yourself:** [`docs/fact_check.md`](docs/fact_check.md) is a tick-off sheet of every number, caption and fact-bearing lyric with its source's exact words. [`docs/sources.md`](docs/sources.md) has the longer notes, with each company's side and where the song goes beyond its source. [`METADATA.md`](METADATA.md) has the title, thumbnail and Shorts options.
+**To check it yourself:** [`docs/fact_check.md`](docs/fact_check.md) is a tick-off sheet of every number, caption and fact-bearing lyric with its source's exact words. [`docs/sources.md`](docs/sources.md) has the longer notes, with each company's side and where the song goes beyond its source. [`METADATA.md`](METADATA.md) has the title, the description and the Shorts for the upload.
 
 ## Where it stands (December 31, 2026)
 
 - **Done:** the whole film at 1080p with its photographed look, the drawn bridge, captions burned in, the final sound, the sources, and three other labs' reviews.
-- **Waiting for the human:** a last look at the sections not yet accepted (the opening, 1:40 to the end), their own fact check, the title, the thumbnail and which Shorts to use, and the licence.
+- **Approved by the human** (December 31, 2026): the cut, the facts, the licence, the title, the thumbnail and three Shorts ([`METADATA.md`](METADATA.md)).
 - **Before release:** certified results of the November 3 measures, if they are out ([`docs/sources.md`](docs/sources.md), F10).
 
 ## How the dance was made
@@ -139,7 +139,7 @@ Large files (audio, figures, generated assets, renders) are not in git; [`MANIFE
 
 ## Licences
 
-- **Code:** [MIT](LICENSE). **Video and assets:** [CC BY-NC-SA 4.0](LICENSE-media.md), which lists what it covers; to be confirmed by the human before release (decisions 2). [Remotion](https://www.remotion.dev) has its own licence.
+- **Code:** [MIT](LICENSE). **Video and assets:** [CC BY-NC-SA 4.0](LICENSE-media.md), which lists what it covers. [Remotion](https://www.remotion.dev) has its own licence.
 
 ## Credits
 

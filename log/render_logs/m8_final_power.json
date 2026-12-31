@@ -1,0 +1,56 @@
+{
+  "name": "m8_final",
+  "run": {
+    "window": [
+      "2026-12-31T06:57:42-05:00",
+      "2026-12-31T07:04:27-05:00"
+    ],
+    "seconds": 405.1,
+    "gpu": {
+      "energy_wh": 2.085,
+      "samples": 406,
+      "peak_power_w": 22.59,
+      "mean_power_w": 18.5,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 29.0
+    },
+    "ups": {
+      "energy_wh": 26.053,
+      "samples": 406,
+      "failed_samples": 0,
+      "peak_power_w": 324.0,
+      "mean_power_w": 231.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T06:57:45-05:00",
+        "2026-12-31T07:04:25-05:00"
+      ],
+      "seconds": 400.0,
+      "gpu": {
+        "energy_wh": 2.054,
+        "samples": 400,
+        "peak_power_w": 22.59,
+        "mean_power_w": 18.5,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 29.0
+      },
+      "ups": {
+        "energy_wh": 25.866,
+        "samples": 401,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 232.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scratch/m5_review/r76/final.sh"
+    }
+  ]
+}

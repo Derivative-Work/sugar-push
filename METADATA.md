@@ -3,25 +3,35 @@
 YouTube metadata for the video and its Shorts, ready to paste at the upload. Written by `scripts/metadata.py` from the description, the configs and the files; run it again after any change to them. The human picks and uploads; nothing here has been uploaded.
 
 **Before it goes public:**
-- [ ] **Your fact check:** [`docs/fact_check.md`](docs/fact_check.md) (tick-off sheet, each claim with its source's exact words; six pages to open by hand), with the longer notes in [`docs/sources.md`](docs/sources.md).
+- [x] **The human's fact check,** December 31, 2026 (human interventions 169): [`docs/fact_check.md`](docs/fact_check.md) (tick-off sheet, each claim with its source's exact words; six pages to open by hand), with the longer notes in [`docs/sources.md`](docs/sources.md).
 - [ ] **Look again on the day:** certified results of the November 3 measures (F10), and any ruling in the Los Angeles case (F9). Both lines were last checked on December 31, 2026.
-- [ ] **Pick** a title, a thumbnail and the Shorts (options below).
-- [ ] **Confirm the licence** (decisions 2): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
-- [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Before that, a last check that no private photo or note is in it.
+- [x] **Title, thumbnail and Shorts** picked by the human (same).
+- [x] **Licence** confirmed by the human (decisions 2 and 284): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
+- [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
 - [ ] **After the upload:** the video's link into the Shorts' descriptions (`<main video link>`) and the README. The Shorts go up after the video is public.
 
 ---
 
 ## The video (16:9, 1920×1080, 30 fps)
 
-**File:** `renders/m5/look/reel/rough_g.mp4` (4:41, 412 MB). Captions: `subtitles/sugar-push.en.srt` (73 cues).
+**File:** `renders/release/sugar-push_1080p.mp4` (4:41, 1151 MB). Captions: `subtitles/sugar-push.en.srt` (73 cues).
 
-### Title options
+### Title
+
+```
+Sugar Push: A West Coast Swing Breakup Song About Big Tech
+```
+
+### Thumbnail
+
+`renders/thumbnails/C1.jpg` (1280×720): the partner's whisper (1:07, 2:11, 3:54). The frame is brightened for a small picture; the film isn't.
+
+<details><summary>The titles and thumbnails to choose from, for the record</summary>
 
 | # | Title | Characters | Why it's true |
 | --- | --- | --- | --- |
 | 1 | `Sugar Push` | 10 | The song's title. Quiet, and clear only to people who dance. |
-| 2 | `Sugar Push \| A Breakup Song You Can Cancel Anytime` | 50 | The whisper's promise, which the song spends four minutes doubting. **Suggested.** |
+| 2 | `Sugar Push \| A Breakup Song You Can Cancel Anytime` | 50 | The whisper's promise, which the song spends four minutes doubting. |
 | 3 | `Sugar Push: A West Coast Swing Breakup Song About Big Tech` | 58 | What it is, for both audiences. |
 | 4 | `Sugar Push \| AI-Generated Music Video` | 37 | What it is, in the series' plainest form. |
 | 5 | `The Faces Change, the Hands Don't \| Sugar Push` | 46 | The line that opens each chorus, and the film's last picture. |
@@ -30,8 +40,6 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 | 8 | `Cover +$3/mo: A Breakup Song` | 28 | Louder. The sign on the door (1:22); the $3 is Microsoft 365's price rise of January 2025 (F3). |
 
 YouTube shows about the first 60 characters in most lists; every title here fits.
-
-### Thumbnail options
 
 `renders/thumbnails/<id>.jpg` (1280×720), all of them in `renders/thumbnails/sheet.png`, each with itself at the size of a phone's list. A is the bare frame, B has the title, C is louder. Every word on them is a line of the song, on screen in the film, or a year it shows. The night shots are brightened for a small picture; the film isn't changed.
 
@@ -52,7 +60,7 @@ YouTube shows about the first 60 characters in most lists; every title here fits
 | C5 | PARTNER 5 WROTE THIS SONG | Partner 5's label: "the one writing this song" (2:36) |
 | C6 | HER SHOES ARE STILL ON | the bridge: "her shoes are still on" |
 
-**Suggested:** B4 (the like drawn on the wet glass, with the title) or C1 (the joined hands, "Cancel anytime"). C1 goes well with title 2 or 5; B3 or C6 show the drawn bridge, which is the brightest picture but not what most of the film looks like.
+</details>
 
 ### Description
 
@@ -113,12 +121,13 @@ Sugar Push, West Coast Swing, WCS, sugar push, breakup song, Big Tech, lock-in, 
 | --- | --- |
 | Category | Music |
 | Audience | Not made for kids (no children appear) |
-| Altered or synthetic content | **Yes.** The song and the whispers are AI-generated (Suno v6); the instructor's voice is the creator's own. The hall and the dancers are 3D renders with a photographic look by video models (Wan 2.2, LTX-2.5, FLUX.2 [dev]); the bridge was drawn by GPT-6.3 Astra. Nobody in it is a real person, and no real venue is shown. |
+| AI use (in "Attributes"; it was "Altered or synthetic content") | **Yes.** Music made by AI as a video's main focus has to be disclosed ([YouTube Help](https://support.google.com/youtube/answer/14328491), read December 31, 2026). The song and the whispers are AI-generated (Suno v6); the instructor's voice is the creator's own. The hall and the dancers are 3D renders with a photographic look by video models (Wan 2.2, LTX-2.5, FLUX.2 [dev]); the bridge was drawn by GPT-6.3 Astra. Nobody in it is a real person, and no real venue is shown. |
 | Language / caption language | English (US) / English (US) |
 | Captions | Upload `subtitles/sugar-push.en.srt`. The sung lines are burned into the picture; the file adds the instructor's calls, is what a screen reader or a translation needs, and stays off unless a viewer turns it on. |
 | License | Standard YouTube License. YouTube's only Creative Commons option is CC BY, which would drop the NC-SA terms; the description states ours. |
 | Chapters | From the description |
 | End screen | None suggested: the last 5 s are the series' card. If wanted, one element low on the right during the disclosure (from 4:21), clear of its text. |
+| Earning money, if wanted | YouTube's [monetization rules](https://support.google.com/youtube/answer/1311392) (read December 31, 2026) refuse "AI-generated content made with generic or unoriginal templates" and allow "using AI to visualize a unique character and narrative you invented". The published record shows which this is. |
 | Paid promotion | No. The conflicts of interest are in the description and on the last card. |
 | Comments, visibility | The human's choice |
 
@@ -126,7 +135,7 @@ Sugar Push, West Coast Swing, WCS, sugar push, breakup song, Big Tech, lock-in, 
 
 ## Shorts (9:16, 1080×1920, 30 fps)
 
-5 options to choose from. Each is one unbroken stretch of the film with its own sound, laid out as the series' earlier ones: the title, the picture whole, the sung line, the film's facts set again larger, and a foot line that says "AI-generated · words by Claude (Anthropic), music by Suno · sources in the description". A strip of stills of each is `renders/shorts/<id>_strip.png`.
+The human picked 3 of 5 drafts; the others ("Partner 5", "Her Shoes Are Still On") stay in `renders/shorts/`. Each is one unbroken stretch of the film with its own sound, laid out as the series' earlier ones: the title, the picture whole, the sung line, the film's facts set again larger, and a foot line that says "AI-generated · words by Claude (Anthropic), music by Suno · sources in the description". A strip of stills of each is `renders/shorts/<id>_strip.png`.
 
 ### 1. "Sugar on Three, Push on Four" (video 0:47 to 1:09)
 
@@ -166,26 +175,7 @@ The full video: <main video link>
 #Shorts #WestCoastSwing #AIgenerated
 ```
 
-### 3. "Partner 5" (video 2:28 to 2:45)
-
-Verse 4: the clone floor, and the partner who wrote the song.
-
-**File:** `renders/shorts/sugar-push_short_partner5.mp4` (16.8 s, 8 MB). Captions: the `.srt` beside it.
-
-Title: `Partner 5 Wrote This Song | Sugar Push` (38 characters)
-
-```
-"And the sweet voice in your headphones never had a name of its own." Everybody on the floor has become the same two people, and the next partner is the one writing the song.
-
-Claude (Anthropic) wrote the words and checked the facts. Anthropic has committed to spend at least $47.2 billion with Microsoft on cloud computing by June 2033, used or not (its prospectus, November 2026).
-
-AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
-The full video: <main video link>
-
-#Shorts #WestCoastSwing #AIgenerated
-```
-
-### 4. "Nobody Let Go" (video 2:45 to 3:07)
+### 3. "Nobody Let Go" (video 2:45 to 3:07)
 
 The breakdown: the verdict, the vote, the outage, hands in the dark.
 
@@ -197,25 +187,6 @@ Title: `Nobody Let Go | Sugar Push` (26 characters)
 "And we all held hands in the dark. Nobody let go." A verdict in March, a vote on November 3, and nine days later the music stops.
 
 A Los Angeles jury, 10-2, found Meta and YouTube negligent in one plaintiff's case (March 2026); both have appealed, and Google says YouTube is "not a social media site" (AP). Voters favored limiting data centers in all but one local measure on November 3 (Ballotpedia, unofficial results). Microsoft 365's email outage lasted 23 h 50 min by Microsoft's report; no mail was lost.
-
-AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
-The full video: <main video link>
-
-#Shorts #WestCoastSwing #AIgenerated
-```
-
-### 5. "Her Shoes Are Still On" (video 3:12 to 3:29)
-
-The bridge: the one who sat out, drawn.
-
-**File:** `renders/shorts/sugar-push_short_shoes.mp4` (16.3 s, 7 MB). Captions: the `.srt` beside it.
-
-Title: `Her Shoes Are Still On | Sugar Push` (35 characters)
-
-```
-"One sat out on a folding chair, taking all her calls back home. But her shoes, her shoes are still on."
-
-France's government plans to have its departments off Teams and Zoom by 2027 (Euronews, January 2026). Forrester expected no European enterprise to leave US cloud providers entirely in 2026. The bridge was drawn by GPT-6.3 Astra (OpenAI) in Codex.
 
 AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
 The full video: <main video link>

@@ -8,8 +8,7 @@ Copyright 2026 Albert Armea.
 
 The code is under the MIT licence instead: see [LICENSE](LICENSE).
 
-This follows the rest of the series and is a default set at project setup (decisions 2), for the human to confirm
-before release.
+This follows the rest of the series; confirmed by the human on December 31, 2026 (decisions 2 and 284).
 
 ## What this covers
 

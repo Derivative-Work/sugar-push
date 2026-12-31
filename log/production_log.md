@@ -50410,3 +50410,20 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - `m6_shorts_two`: "Power, whole run: 98 s; GPU 12.647 Wh, mean 465.6 W, peak 578.23 W, peak 30723.0 MiB; UPS 18.115 Wh, mean 706.6 W, peak 873.0 W, ONLINE"
 - `m6_shorts_three`: "Power, whole run: 134 s; GPU 17.526 Wh, mean 471.4 W, peak 577.74 W, peak 30691.0 MiB; UPS 26.323 Wh, mean 727.6 W, peak 864.0 W, ONLINE"
 - `m6_shorts_push`: "Power, whole run: 68 s; GPU 0.353 Wh, mean 18.7 W, peak 23.65 W, peak 223.0 MiB; UPS 3.556 Wh, mean 200.1 W, peak 279.0 W, ONLINE"
+
+## 269. 2026-12-31 — M7/M8: the film approved, the upload file, the release's files, and the repository checked before it goes public (decisions 284; human interventions 169)
+
+**The upload file:** `scratch/m5_review/r76/final.sh` (copy in `blender/shotfix/look/r76/`): cut G's frames again from `scripts/m5/look_edit.py` at 40 Mbit/s, two pieces at a time in a 16 GB cage, sound at 320 kbit/s -> `renders/release/sugar-push_1080p.mp4`. 1.2 GB, 8,448 frames, 4:41.6, decodes. Against cut G (`same.py`): 60 frames over the film differ by 0.45 of 255 on average, 0.75 at most; the sound correlates at 0.9998.
+
+**The release's files:** `package.sh` -> `renders/release/`: thumbnail C1, captions, the three Shorts with theirs, the audio without the phone's stem, every generated still and take, Codex's models and drawings, `SHA256SUMS`. 16 files besides the checksums, 9.2 GB; the largest is 1.6 GB, under GitHub's 2 GiB. Its lists were read for private material: none. Nothing is uploaded.
+
+**The papers:** `METADATA.md` with the picks (title 3, thumbnail C1; Shorts push, door, nobody), the options kept folded; `docs/fact_check.md` ticked on the human's word; the licence confirmed in `LICENSE-media.md` and `README.md`; `docs/release_notes.md` with the real file names.
+
+**Looked up on December 31, 2026** (WebSearch, and two web-fetch agents reading the pages):
+- YouTube's setting is now "AI use" under "Attributes", and AI music as a video's main focus has to be disclosed ([14328491](https://support.google.com/youtube/answer/14328491)); its monetization page ([1311392](https://support.google.com/youtube/answer/1311392)) names "AI-generated content made with generic or unoriginal templates". Blogs report a change of early December 2026 for wholly AI-made tracks on YouTube Music (payouts, labels); no page of YouTube's was found that says so.
+- F10: no certified results for all measures; two trackers also have Harwood as the only exception (added to `docs/sources.md`). F9: no ruling on the appeals found.
+
+**Before the repository goes public:** searched the tracked files and the whole history (without the checksum lists) for keys, tokens, e-mail addresses, IP addresses, private photos and links to real dancers. Nothing private. One raw Suno response (`docs/suno/resp_9.json`) holds an IP address; it is git-ignored and was never committed. The commits carry the human's GitHub address as author. All 301 pictures in git looked at on contact sheets: renders, generated stills and charts, none of the private photos.
+
+**Power:**
+- `m8_final`: "Power, whole run: 405 s; GPU 2.085 Wh, mean 18.5 W, peak 22.59 W, peak 223.0 MiB; UPS 26.053 Wh, mean 231.3 W, peak 324.0 W, ONLINE"

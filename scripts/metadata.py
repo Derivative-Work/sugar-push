@@ -13,9 +13,10 @@ D = (R / "docs/youtube_description.txt").read_text().strip()
 TH, SH = json.loads((R / "config/thumbnails.json").read_text()), json.loads((R / "config/shorts.json").read_text())
 REPO = "https://github.com/Derivative-Work/sugar-push"
 
+PICK = 3                                                                                    # the human's choice (human interventions 169); the thumbnail and the Shorts: "pick" in their configs
 TITLES = [
     ("Sugar Push", "The song's title. Quiet, and clear only to people who dance."),
-    ("Sugar Push | A Breakup Song You Can Cancel Anytime", "The whisper's promise, which the song spends four minutes doubting. **Suggested.**"),
+    ("Sugar Push | A Breakup Song You Can Cancel Anytime", "The whisper's promise, which the song spends four minutes doubting."),
     ("Sugar Push: A West Coast Swing Breakup Song About Big Tech", "What it is, for both audiences."),
     ("Sugar Push | AI-Generated Music Video", "What it is, in the series' plainest form."),
     ("The Faces Change, the Hands Don't | Sugar Push", "The line that opens each chorus, and the film's last picture."),
@@ -79,11 +80,11 @@ o = f"""# Upload metadata
 YouTube metadata for the video and its Shorts, ready to paste at the upload. Written by `scripts/metadata.py` from the description, the configs and the files; run it again after any change to them. The human picks and uploads; nothing here has been uploaded.
 
 **Before it goes public:**
-- [ ] **Your fact check:** [`docs/fact_check.md`](docs/fact_check.md) (tick-off sheet, each claim with its source's exact words; six pages to open by hand), with the longer notes in [`docs/sources.md`](docs/sources.md).
+- [x] **The human's fact check,** December 31, 2026 (human interventions 169): [`docs/fact_check.md`](docs/fact_check.md) (tick-off sheet, each claim with its source's exact words; six pages to open by hand), with the longer notes in [`docs/sources.md`](docs/sources.md).
 - [ ] **Look again on the day:** certified results of the November 3 measures (F10), and any ruling in the Los Angeles case (F9). Both lines were last checked on December 31, 2026.
-- [ ] **Pick** a title, a thumbnail and the Shorts (options below).
-- [ ] **Confirm the licence** (decisions 2): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
-- [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Before that, a last check that no private photo or note is in it.
+- [x] **Title, thumbnail and Shorts** picked by the human (same).
+- [x] **Licence** confirmed by the human (decisions 2 and 284): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
+- [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
 - [ ] **After the upload:** the video's link into the Shorts' descriptions (`<main video link>`) and the README. The Shorts go up after the video is public.
 
 ---
@@ -92,7 +93,17 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 
 **File:** `{FILM.as_posix()}` ({clock(dur)}, {size / 2**20:.0f} MB). Captions: `subtitles/sugar-push.en.srt` ({n} cues).
 
-### Title options
+### Title
+
+```
+{TITLES[PICK - 1][0]}
+```
+
+### Thumbnail
+
+`renders/thumbnails/{TH['pick']}.jpg` (1280×720): {TH['thumbs'][TH['pick']]['why']}. The frame is brightened for a small picture; the film isn't.
+
+<details><summary>The titles and thumbnails to choose from, for the record</summary>
 
 | # | Title | Characters | Why it's true |
 | --- | --- | --- | --- |
@@ -100,15 +111,13 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 
 YouTube shows about the first 60 characters in most lists; every title here fits.
 
-### Thumbnail options
-
 `renders/thumbnails/<id>.jpg` (1280×720), all of them in `renders/thumbnails/sheet.png`, each with itself at the size of a phone's list. A is the bare frame, B has the title, C is louder. Every word on them is a line of the song, on screen in the film, or a year it shows. The night shots are brightened for a small picture; the film isn't changed.
 
 | Option | Words | Where it's from |
 | --- | --- | --- |
 """ + "\n".join(f"| {k} | {' / '.join(' '.join(q['text']) for q in t.get('words', [])) or '(none)'} | {t['why']} |" for k, t in TH["thumbs"].items()) + f"""
 
-**Suggested:** B4 (the like drawn on the wet glass, with the title) or C1 (the joined hands, "Cancel anytime"). C1 goes well with title 2 or 5; B3 or C6 show the drawn bridge, which is the brightest picture but not what most of the film looks like.
+</details>
 
 ### Description
 
@@ -132,12 +141,13 @@ YouTube shows about the first 60 characters in most lists; every title here fits
 | --- | --- |
 | Category | Music |
 | Audience | Not made for kids (no children appear) |
-| Altered or synthetic content | **Yes.** The song and the whispers are AI-generated (Suno v6); the instructor's voice is the creator's own. The hall and the dancers are 3D renders with a photographic look by video models (Wan 2.2, LTX-2.5, FLUX.2 [dev]); the bridge was drawn by GPT-6.3 Astra. Nobody in it is a real person, and no real venue is shown. |
+| AI use (in "Attributes"; it was "Altered or synthetic content") | **Yes.** Music made by AI as a video's main focus has to be disclosed ([YouTube Help](https://support.google.com/youtube/answer/14328491), read December 31, 2026). The song and the whispers are AI-generated (Suno v6); the instructor's voice is the creator's own. The hall and the dancers are 3D renders with a photographic look by video models (Wan 2.2, LTX-2.5, FLUX.2 [dev]); the bridge was drawn by GPT-6.3 Astra. Nobody in it is a real person, and no real venue is shown. |
 | Language / caption language | English (US) / English (US) |
 | Captions | Upload `subtitles/sugar-push.en.srt`. The sung lines are burned into the picture; the file adds the instructor's calls, is what a screen reader or a translation needs, and stays off unless a viewer turns it on. |
 | License | Standard YouTube License. YouTube's only Creative Commons option is CC BY, which would drop the NC-SA terms; the description states ours. |
 | Chapters | From the description |
 | End screen | None suggested: the last 5 s are the series' card. If wanted, one element low on the right during the disclosure (from 4:21), clear of its text. |
+| Earning money, if wanted | YouTube's [monetization rules](https://support.google.com/youtube/answer/1311392) (read December 31, 2026) refuse "AI-generated content made with generic or unoriginal templates" and allow "using AI to visualize a unique character and narrative you invented". The published record shows which this is. |
 | Paid promotion | No. The conflicts of interest are in the description and on the last card. |
 | Comments, visibility | The human's choice |
 
@@ -145,9 +155,9 @@ YouTube shows about the first 60 characters in most lists; every title here fits
 
 ## Shorts (9:16, 1080×1920, 30 fps)
 
-{len(SH['shorts'])} options to choose from. Each is one unbroken stretch of the film with its own sound, laid out as the series' earlier ones: the title, the picture whole, the sung line, the film's facts set again larger, and a foot line that says "{SH['foot']}". A strip of stills of each is `renders/shorts/<id>_strip.png`.
+The human picked {len(SH['pick'])} of {len(SH['shorts'])} drafts; the others ({', '.join(chr(34) + s['title'] + chr(34) for s in SH['shorts'] if s['id'] not in SH['pick'])}) stay in `renders/shorts/`. Each is one unbroken stretch of the film with its own sound, laid out as the series' earlier ones: the title, the picture whole, the sung line, the film's facts set again larger, and a foot line that says "{SH['foot']}". A strip of stills of each is `renders/shorts/<id>_strip.png`.
 """
-for i, s in enumerate(SH["shorts"], 1):
+for i, s in enumerate((next(s for s in SH["shorts"] if s["id"] == k) for k in SH["pick"]), 1):
     f = R / f"renders/shorts/sugar-push_short_{s['id']}.mp4"
     t, hook, fact = SHORTS[s["id"]]
     q = probe(f) if f.exists() else None
@@ -170,4 +180,4 @@ Title: `{t}` ({len(t)} characters)
 ```
 """
 (R / "METADATA.md").write_text(o)
-print("METADATA", len(TITLES), "titles,", len(TH["thumbs"]), "thumbnails,", len(SH["shorts"]), "Shorts;", "description", len(D), "characters;", n, "caption cues")
+print("METADATA", len(TITLES), "titles,", len(TH["thumbs"]), "thumbnails,", len(SH["pick"]), "Shorts picked;", "description", len(D), "characters;", n, "caption cues")
