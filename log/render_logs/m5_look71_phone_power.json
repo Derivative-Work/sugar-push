@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_phone",
+  "run": {
+    "window": [
+      "2026-12-30T22:51:50-05:00",
+      "2026-12-30T22:53:44-05:00"
+    ],
+    "seconds": 114.0,
+    "gpu": {
+      "energy_wh": 13.008,
+      "samples": 115,
+      "peak_power_w": 583.76,
+      "mean_power_w": 407.4,
+      "peak_mem_mib": 31361.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 18.695,
+      "samples": 55,
+      "failed_samples": 2,
+      "peak_power_w": 783.0,
+      "mean_power_w": 583.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T22:51:53-05:00",
+        "2026-12-30T22:53:41-05:00"
+      ],
+      "seconds": 108.0,
+      "gpu": {
+        "energy_wh": 12.926,
+        "samples": 108,
+        "peak_power_w": 583.76,
+        "mean_power_w": 431.2,
+        "peak_mem_mib": 31361.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 18.545,
+        "samples": 53,
+        "failed_samples": 1,
+        "peak_power_w": 783.0,
+        "mean_power_w": 600.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r71/ref71.py bash scratch/m5_review/r50/look3_run.sh \"still s3e\" \"still s3f\" \"film f3b,f3c,f3d,f3e --seeds 138\""
+    }
+  ]
+}

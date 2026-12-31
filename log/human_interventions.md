@@ -1923,3 +1923,10 @@ See about generating frames or video for it to animate against -- it seems to be
 - **Done by the agent:** production log 262, decisions 277; the new bridge (156) is in the same cut, production log 263.
 - **Sent:** `rough_c.mp4` as a 720p copy.
 - **Still open:** whether this reading is right (context for the lyrics, not the lyrics as subtitles); the bridge; the audits, which should use this cut.
+
+## 161. 2026-12-31 — The hand with the phone
+
+- **Shown:** the bridge (Codex's second pass in the cuts sent so far; its third had just been installed).
+- **What** (verbatim, while the agent worked): "the hand holding the phone has its fingers curled really unnaturally"
+- **The agent:** the new drawing has the fault too, and the agent had passed it.
+- **Done by the agent:** a new guide film in which the phone is already in her hand, then S10.3 drawn again.

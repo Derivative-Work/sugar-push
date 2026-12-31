@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_films2",
+  "run": {
+    "window": [
+      "2026-12-30T22:37:07-05:00",
+      "2026-12-30T22:44:24-05:00"
+    ],
+    "seconds": 437.2,
+    "gpu": {
+      "energy_wh": 55.516,
+      "samples": 438,
+      "peak_power_w": 584.48,
+      "mean_power_w": 456.2,
+      "peak_mem_mib": 31937.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 79.077,
+      "samples": 374,
+      "failed_samples": 7,
+      "peak_power_w": 756.0,
+      "mean_power_w": 683.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T22:37:10-05:00",
+        "2026-12-30T22:44:21-05:00"
+      ],
+      "seconds": 431.0,
+      "gpu": {
+        "energy_wh": 55.439,
+        "samples": 431,
+        "peak_power_w": 584.48,
+        "mean_power_w": 463.0,
+        "peak_mem_mib": 31937.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 78.824,
+        "samples": 372,
+        "failed_samples": 7,
+        "peak_power_w": 756.0,
+        "mean_power_w": 686.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r71/ref71.py bash scratch/m5_review/r50/look3_run.sh \"film f2a,f2b --seeds 138\" \"still s1c,s3c\" \"still s3d\""
+    }
+  ]
+}

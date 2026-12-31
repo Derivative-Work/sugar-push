@@ -5484,3 +5484,7 @@ Production log 262.
 - **Nothing for Verse 1, the rest of Verse 4, or the whispers:** no fact is behind them.
 - **"Enterprise", not "company",** in Forrester's line: that is what it forecast.
 - **"US", not "U.S.":** the drawn caption has it so.
+
+## 278. The bridge is Codex's drawing over film (2026-12-30)
+
+Production log 263. Human interventions 156 asked for frames or video to animate against. The film is generated from our own drawings, so no real person or footage is behind her. It is never shown. Codex's second pass stays for the tapping foot (S10.5), which nobody faulted.

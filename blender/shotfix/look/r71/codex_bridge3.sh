@@ -1,0 +1,3 @@
+#!/bin/bash
+# r71/codex_bridge3.sh: Codex's third pass, drawing over film at the bridge (human interventions 156), shut in scratch/codex/look55, in a memory cage of 10 GB, for at most four hours
+cd /home/antiai-aiclub/Projects/sugar-push; LANES=1 CAGE_LOG=renders/m5/look71/codex_cage.log scripts/m5/capped.sh 10 timeout -k 30 14400 bash scratch/codex/run_codex.sh m5_06_bridge3 "$PWD/scratch/codex/look55/bridge/NOTES3.md" resume 01a2c9f2-005f-7812-ae75-74648f4927bb; ls scratch/codex/look55/bridge/out | head -20; ls scratch/codex/look55/bridge/out/frames 2>/dev/null | wc -l; tail -3 scratch/codex/m5_06_bridge3_err.txt | cut -c1-300

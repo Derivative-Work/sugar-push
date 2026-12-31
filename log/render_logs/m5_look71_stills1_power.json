@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_stills1",
+  "run": {
+    "window": [
+      "2026-12-30T22:25:44-05:00",
+      "2026-12-30T22:37:02-05:00"
+    ],
+    "seconds": 678.2,
+    "gpu": {
+      "energy_wh": 89.587,
+      "samples": 679,
+      "peak_power_w": 584.75,
+      "mean_power_w": 474.9,
+      "peak_mem_mib": 32033.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 127.883,
+      "samples": 594,
+      "failed_samples": 4,
+      "peak_power_w": 774.0,
+      "mean_power_w": 691.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T22:25:47-05:00",
+        "2026-12-30T22:37:00-05:00"
+      ],
+      "seconds": 673.0,
+      "gpu": {
+        "energy_wh": 89.529,
+        "samples": 673,
+        "peak_power_w": 584.75,
+        "mean_power_w": 478.8,
+        "peak_mem_mib": 32033.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 127.664,
+        "samples": 590,
+        "failed_samples": 4,
+        "peak_power_w": 774.0,
+        "mean_power_w": 695.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r71/ref71.py bash scratch/m5_review/r50/look3_run.sh \"still s1a,s1b,s2a,s3a,s3b,s6a --seeds 138,139\""
+    }
+  ]
+}

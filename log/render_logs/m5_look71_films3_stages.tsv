@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-30T22:44:31-05:00	2026-12-30T22:51:42-05:00	LOOK3=scratch/m5_review/r71/ref71.py bash scratch/m5_review/r50/look3_run.sh "film f2a,f2b,f1a,f1b,f3a,f6a --seeds 138" "film f2a,f1a,f1b,f3a,f6a --seeds 139"

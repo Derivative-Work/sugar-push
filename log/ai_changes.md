@@ -495,3 +495,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 ## 39. 2026-12-30 — M5: the bridge by Codex (production log 259)
 
 - **Codex:** two dancers drawn by the laces, a wrist held in the other hand, a bead of sweat, dark red nails, curls and hoop earrings, two-tone shoes: its own additions, kept. Red strokes on the hands, an arm too long and a badge-like toecap from its first pass were taken out in the second.
+
+## 40. 2026-12-30 — M5: the bridge over film (production log 263)
+
+- **FLUX.2 and LTX-2.5** (the guide film only): a second woman at the left edge of S10.6 (painted out); a sixth nail-like sliver behind the fingers in S10.2 (Codex left it out).
+- **Codex:** the bead of sweat is gone; her second hand lies over the first instead of around its wrist, as in the film.

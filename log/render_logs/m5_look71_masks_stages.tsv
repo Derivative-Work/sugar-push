@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-30T22:53:49-05:00	2026-12-30T22:57:14-05:00	LOOK3=scratch/m5_review/r71/mask71.py bash scratch/m5_review/r50/look3_run.sh "run f2a_film_s138 hand=2 trousers=1 red_top=1" "run f3a_film_s139 hand=2 mobile_phone=1 hair=1 face=1 red_top=1 earring=1 trousers=1 bare_arm=2" "run f1b_film_s139 hand=2 hair=1 face=1 red_top=1 trousers=1 shoe=2 bare_arm=2 folding_chair=1" "run f6a_film_s138 hand=1 hair=1 face=1 red_top=1 earring=1"

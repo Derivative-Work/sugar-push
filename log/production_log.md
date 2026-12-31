@@ -50266,3 +50266,27 @@ Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_c.mp4` (569
 - `m5_look72_text`: "Power, whole run: 67 s; GPU 0.342 Wh, mean 18.3 W, peak 20.28 W, peak 223.0 MiB; UPS 5.019 Wh, mean 277.2 W, peak 297.0 W, ONLINE"
 - `m5_look72_text2`: "Power, whole run: 73 s; GPU 0.376 Wh, mean 18.5 W, peak 21.98 W, peak 223.0 MiB; UPS 5.751 Wh, mean 287.5 W, peak 315.0 W, ONLINE"
 - `m5_look72_text3`: "Power, whole run: 85 s; GPU 0.424 Wh, mean 17.9 W, peak 20.37 W, peak 223.0 MiB; UPS 6.612 Wh, mean 282.2 W, peak 306.0 W, ONLINE"
+
+## 263. 2026-12-30 — M5: the bridge drawn over film (decisions 278; human interventions 156; Codex, FLUX.2, LTX-2.5, SAM 3.1), and the whole film with it
+
+Frames 5782-6269. In `renders/m5/look/final/S10.1` to `S10.6`; the second pass is in `renders/m5/look71/old/bridge_v2/`.
+
+- **The film to draw from** (only a guide, never on screen): photographic stills made from our own drawings with FLUX.2 [dev], moved with LTX-2.5, outlined with SAM 3.1 (`blender/shotfix/look/r71/`: `ref71.py`, `ref71.json`, `mask71.py`, `export71.py`; prompts and seeds in `log/prompts/m5_ref71.md`). Taken: S10.1 `f1b_film_s139`, S10.2 `f2a_film_s138`, S10.3 `f3a_film_s139`, S10.6 `f6a_film_s138` (a second woman at its left edge painted out). The lace dancers trace our own recorded sugar push. Sent before drawing: `renders/m5/look71/ref/bridge_reference_a.mp4`.
+- **Codex's third pass** (22:57 to 23:55, the same shut folder, a 10 GB cage, no network): brief `log/prompts/codex/m5_06_bridge_notes3.md`, answer `log/codex/m5_06_bridge3_answer.md`, its report, sheets and code in `scratch/codex/look55/bridge/out/`. It marked joints, tips and outlines on the film, followed them with optical flow and drew over them.
+- **By its own measurements** (its marks against the film's): finger lengths within 6.6% of the film in every frame, forearms within 6.1%, no wrist bent further than the film's.
+- **The cut:** `rough_c.mp4`, first with the old bridge (`m5_look72_roughc`), then the bridge's piece again (`blender/shotfix/look/r71/roughc2.sh`). Small copy, seven sheets and the audit text in `renders/m5/look71/audit_c/`; the bridge alone in `renders/m5/look71/bridge_e.mp4`.
+
+**Checked:** every second frame of the hands in S10.1 (5860-5904), every fourth of S10.2, S10.3 and S10.6, all of 5977-5988 (the phone turned over), and at full size 5941 (the phone's hand: 5976, 5982, 5984, 5986, 5988, 5992, 5995, 5997, 5999, 6001, 6004, 6008) and 6245: five fingers or a hidden thumb, steady lengths, wrists a person can do, nothing that reads as a wound. S10.5 is the second pass to the bit (81 of 81). No jumps except at the five cuts. `rough_c.mp4`: 7968 frames, decodes; 33 frames of the small copy looked at, with every new line and the five cuts of the bridge.
+
+**Fault, seen by the human and passed by me** (human interventions 161): the hand with the phone. It turns over within three blurred frames of film (5982-5984), so its fingers were guessed: they bunch up in zigzags to about 5999, and at her ear they fan out and end in stubs. To be drawn again over a new film. The tremble is slight on a phone.
+
+**Power:**
+- `m5_look71_stills1`: "Power, whole run: 678 s; GPU 89.587 Wh, mean 474.9 W, peak 584.75 W, peak 32033.0 MiB; UPS 127.883 Wh, mean 691.2 W, peak 774.0 W, ONLINE"
+- `m5_look71_films2`: "Power, whole run: 437 s; GPU 55.516 Wh, mean 456.2 W, peak 584.48 W, peak 31937.0 MiB; UPS 79.077 Wh, mean 683.5 W, peak 756.0 W, ONLINE"
+- `m5_look71_films3`: "Power, whole run: 437 s; GPU 51.951 Wh, mean 426.9 W, peak 577.94 W, peak 31899.0 MiB; UPS 72.751 Wh, mean 573.9 W, peak 846.0 W, ONLINE"
+- `m5_look71_phone`: "Power, whole run: 114 s; GPU 13.008 Wh, mean 407.4 W, peak 583.76 W, peak 31361.0 MiB; UPS 18.695 Wh, mean 583.5 W, peak 783.0 W, ONLINE"
+- `m5_look71_masks`: "Power, whole run: 211 s; GPU 17.847 Wh, mean 303.0 W, peak 583.6 W, peak 5157.0 MiB; UPS 28.61 Wh, mean 447.1 W, peak 810.0 W, ONLINE"
+- `m5_look72_roughc`: "Power, whole run: 163 s; GPU 0.836 Wh, mean 18.5 W, peak 21.19 W, peak 223.0 MiB; UPS 13.459 Wh, mean 300.2 W, peak 333.0 W, ONLINE"
+- `m5_look72_roughc2`: "Power, whole run: 83 s; GPU 0.421 Wh, mean 18.2 W, peak 23.31 W, peak 223.0 MiB; UPS 5.86 Wh, mean 255.8 W, peak 333.0 W, ONLINE"
+- `m5_look72_roughc3`: "Power, whole run: 172 s; GPU 0.854 Wh, mean 18.0 W, peak 21.43 W, peak 223.0 MiB; UPS 12.117 Wh, mean 257.1 W, peak 324.0 W, ONLINE"
+- Codex's run wasn't power-logged by itself; the text layers and rough cuts of production log 260 to 262 ran beside it.

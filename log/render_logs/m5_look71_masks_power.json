@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_masks",
+  "run": {
+    "window": [
+      "2026-12-30T22:53:46-05:00",
+      "2026-12-30T22:57:17-05:00"
+    ],
+    "seconds": 211.1,
+    "gpu": {
+      "energy_wh": 17.847,
+      "samples": 212,
+      "peak_power_w": 583.6,
+      "mean_power_w": 303.0,
+      "peak_mem_mib": 5157.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 28.61,
+      "samples": 113,
+      "failed_samples": 1,
+      "peak_power_w": 810.0,
+      "mean_power_w": 447.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T22:53:49-05:00",
+        "2026-12-30T22:57:14-05:00"
+      ],
+      "seconds": 205.0,
+      "gpu": {
+        "energy_wh": 17.772,
+        "samples": 205,
+        "peak_power_w": 583.6,
+        "mean_power_w": 312.2,
+        "peak_mem_mib": 5157.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 28.432,
+        "samples": 112,
+        "failed_samples": 1,
+        "peak_power_w": 810.0,
+        "mean_power_w": 449.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scratch/m5_review/r71/mask71.py bash scratch/m5_review/r50/look3_run.sh \"run f2a_film_s138 hand=2 trousers=1 red_top=1\" \"run f3a_film_s139 hand=2 mobile_phone=1 hair=1 face=1 red_top=1 earring=1 trousers=1 bare_arm=2\" \"run f1b_film_s139 hand=2 hair=1 face=1 red_top=1 trousers=1 shoe=2 bare_arm=2 folding_chair=1\" \"run f6a_film_s138 hand=1 hair=1 face=1 red_top=1 earring=1\""
+    }
+  ]
+}
