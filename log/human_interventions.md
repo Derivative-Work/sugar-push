@@ -1915,3 +1915,11 @@ See about generating frames or video for it to animate against -- it seems to be
 
 - **What** (verbatim, four messages while the agent worked): "hm the credits seem to still be missing the video models and Codex's involvement (which likely also warrants a conflict-of-interest line)"; "you can remove the "callbacks" line to make space"; "and use US spellings for all onscreen text"; then, on the new card: "still crowded, get rid of the human interventions line"
 - **Done by the agent:** production log 261, decisions 276. "Licence" was the only British spelling on screen.
+
+## 160. 2026-12-30 — The lyrics need their context on screen too
+
+- **Shown:** `rough_b.mp4`, the new end card, the audit package (159).
+- **What** (verbatim): "hm I think the lyrics could use the text context onscreen too"
+- **Done by the agent:** production log 262, decisions 277; the new bridge (156) is in the same cut, production log 263.
+- **Sent:** `rough_c.mp4` as a 720p copy.
+- **Still open:** whether this reading is right (context for the lyrics, not the lyrics as subtitles); the bridge; the audits, which should use this cut.

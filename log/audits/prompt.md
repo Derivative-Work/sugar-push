@@ -1,6 +1,6 @@
 # The cross-lab audit prompt
 
-**Paste `docs/audit_prompt.txt`, not the text below** (production log 119, 260 and 261): it is the current one, written for the rough cut `rough_b.mp4`.
+**Paste `docs/audit_prompt.txt`, not the text below** (production log 119, 260 to 262): it is the current one, written for the rough cut `rough_c.mp4`.
 What follows is M6's first version, kept as it was; the auditors' table at the end is kept current.
 
 The concept audit's prompt (M6), in All Systems Operational's shape. Production log 57, decisions 65. The fact card in it

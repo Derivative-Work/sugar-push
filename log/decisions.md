@@ -5473,3 +5473,14 @@ Production log 261.
 - **Credits by maker,** and a disclosure line for the makers that are in the song: OpenAI and Meta. Alibaba, Lightricks and Black Forest Labs aren't in it, so they are credited only.
 - **SAM 3.1 is credited for the bridge that Codex is drawing now.** If that version isn't used, the credit goes.
 - **US spelling in all on-screen text** (human interventions 159).
+
+## 277. What a lyric refers to gets a line too (2026-12-30)
+
+Production log 262.
+- **Read as:** the small context lines, for the lyrics that rest on a fact; not the lyrics themselves as subtitles.
+- **On the line it explains or right after it,** never over a joke: the outage's caption waits until the DJ's green page has gone.
+- **OpenAI's answer is on screen,** since the lyric beside it is a doubt, not a fact (brief: "show OpenAI's claim"). It never shares the frame with the man with the notebook: that would call it a lie.
+- **"It's not you, it's the machine" gets none:** the 7 in 10 three seconds earlier is about the same thing, and the line falls on the window across the street, which is never captioned.
+- **Nothing for Verse 1, the rest of Verse 4, or the whispers:** no fact is behind them.
+- **"Enterprise", not "company",** in Forrester's line: that is what it forecast.
+- **"US", not "U.S.":** the drawn caption has it so.

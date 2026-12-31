@@ -471,7 +471,8 @@ def cue_layers(name):
     S = A["slices"][name]
     lo, hi = S["frames"]
     CUE = json.loads((ROOT / "remotion/src/data/overlay_cues.json").read_text())
-    NOTES = json.loads((ROOT / "config/notes.json").read_text())["notes"]                    # what each number counts, and whose it is (decisions 276)
+    NJ = json.loads((ROOT / "config/notes.json").read_text())
+    NOTES = NJ["notes"]                                                                      # what each number counts, and whose it is (decisions 276)
     sh = SHOTS["shots"]
 
     def mark(s, i=0):
@@ -531,7 +532,7 @@ def cue_layers(name):
         if s in want:
             layers.append(L("Counts", s, {"tokens": CUE["counts"][s]["tokens"]}))
     if "S7.1" in want:
-        layers.append(L("LowerThird", "S7.1", {"text": "Partner 3: sponsored", "at": mark("S7.1")}))
+        layers.append(L("LowerThird", "S7.1", {"text": "Partner 3: sponsored", "at": mark("S7.1"), **NOTES["S7.1"]}, frames=111))   # to 4113: gone before the cutaway to the man with the notebook (S7.2a), which is never captioned (decisions 277)
     if "S7.3" in want:
         layers.append(L("LowerThird", "S7.3", {"text": "Partner 4: efficiency", "at": mark("S7.3")}))
         layers.append(L("Stat", "S7.3", {"text": "7 in 10", "at": mark("S7.3"), **NOTES["S7.3"]}))
@@ -553,6 +554,10 @@ def cue_layers(name):
         layers.append(L("Caption", "S9.1", {"text": "Mar 2026: first social media addiction verdict", "at": mark("S9.1"), **NOTES["S9.1"]}))
     if "S9.3" in want:
         layers.append(L("Caption", "S9.3", {"text": "Nov 3: data center measures", "at": mark("S9.3"), **NOTES["S9.3"]}))
+    for n in NJ["lyrics"]:                                                                   # what a lyric refers to (decisions 277)
+        if n["shot"] in want:
+            f0, f1 = n["frames"]
+            layers.append(L(n["kind"], n["shot"], {k: v for k, v in n.items() if k not in ("shot", "frames", "kind")}, frm=f0, frames=f1 - f0 + 1))
     # (S9.6's status page is on the DJ laptop's screen in the picture, decisions 97 A11: no full-frame overlay)
     for l_ in layers:
         l_["from"] -= lo

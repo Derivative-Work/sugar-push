@@ -112,18 +112,18 @@ export type StatProps = BgProps & {text: string; at?: number; note?: string; sou
 
 /** What a number counts or what a caption leaves out, and whose figure it is: small, under the text (human interventions 158). */
 const Note: React.FC<{note?: string; source?: string; right?: boolean}> = ({note, source, right}) => (
-  <div style={{marginTop: 14, fontSize: 36, lineHeight: 1.25, fontWeight: 400, letterSpacing: '0.01em', textAlign: right ? 'right' : 'left'}}>
+  <div style={{marginTop: 14, whiteSpace: note?.includes('\n') ? 'pre' : undefined, fontSize: 36, lineHeight: 1.25, fontWeight: 400, letterSpacing: '0.01em', textAlign: right ? 'right' : 'left'}}>
     {right ? <>{note && <div>{note}</div>}{source && <div style={{color: T.ivorySoft}}>{source}</div>}</>
       : <>{note}{note && source && <span style={{color: T.ivorySoft}}>{' · '}</span>}{source && <span style={{color: T.ivorySoft}}>{source}</span>}</>}
   </div>
 );
 
-/** A source line alone, under a caption that is part of the picture (the drawn bridge's). */
-export const SourceNote: React.FC<BgProps & {note?: string; source?: string; at?: number; x: number; y: number}> = ({bg, note, source, at = 0, x, y}) => {
+/** A small line alone: under a caption that is part of the picture (the drawn bridge's), or lower left, for what a lyric refers to. */
+export const SourceNote: React.FC<BgProps & {note?: string; source?: string; at?: number; x?: number; y?: number}> = ({bg, note, source, at = 0, x = M.x, y}) => {
   const o = useFade(at);
   return (
     <Frame bg={bg}>
-      <div style={{position: 'absolute', left: x, top: y - 14, fontFamily: FLOOR, color: T.ivory, textShadow: HALO, opacity: o}}><Note note={note} source={source} /></div>
+      <div style={{position: 'absolute', left: x, ...(y === undefined ? {bottom: M.y + 30} : {top: y - 14}), fontFamily: FLOOR, color: T.ivory, textShadow: HALO, opacity: o}}><Note note={note} source={source} /></div>
     </Frame>
   );
 };
@@ -156,7 +156,7 @@ const splitColon = (text: string): [string, string] => {
 export type LabelProps = BgProps & {text: string; at?: number; position?: 'bottom' | 'top'};
 
 /** A partner named by grievance: "Partner 3:" light, the grievance heavier, a short mint rule above. Lower left. */
-export const LowerThird: React.FC<LabelProps> = ({bg, text, at = 0}) => {
+export const LowerThird: React.FC<LabelProps & {note?: string; source?: string}> = ({bg, text, at = 0, note, source}) => {
   const f = useCurrentFrame();
   const o = useFade(at);
   const [label, rest] = splitColon(text);
@@ -168,6 +168,7 @@ export const LowerThird: React.FC<LabelProps> = ({bg, text, at = 0}) => {
         <div style={{fontSize: 64, lineHeight: 1.1, textShadow: HALO, opacity: o, whiteSpace: 'nowrap'}}>
           <span style={{fontWeight: 300}}>{label}</span>
           <span style={{fontWeight: 600}}>{rest}</span>
+          {(note || source) && <Note note={note} source={source} />}
         </div>
       </div>
     </Frame>
@@ -175,7 +176,7 @@ export const LowerThird: React.FC<LabelProps> = ({bg, text, at = 0}) => {
 };
 
 /** A factual caption: the date or subject before the colon heavier, the claim after; wraps at maxWidth. Lower left. */
-export const Caption: React.FC<LabelProps & {maxWidth?: number; note?: string; source?: string}> = ({bg, text, at = 0, maxWidth = 1240, position = 'bottom', note, source}) => {
+export const Caption: React.FC<LabelProps & {maxWidth?: number; note?: string; source?: string}> = ({bg, text, at = 0, maxWidth = 1420, position = 'bottom', note, source}) => {
   const o = useFade(at);
   const [label, rest] = splitColon(text);
   return (

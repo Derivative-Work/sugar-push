@@ -50237,3 +50237,32 @@ Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_c.mp4` (569
 - `m5_look71_text3`: "Power, whole run: 41 s; GPU 0.205 Wh, mean 18.0 W, peak 19.45 W, peak 223.0 MiB; UPS 2.65 Wh, mean 230.0 W, peak 261.0 W, ONLINE"
 - `m5_look71_roughb`: "Power, whole run: 165 s; GPU 0.861 Wh, mean 18.8 W, peak 22.44 W, peak 223.0 MiB; UPS 13.646 Wh, mean 301.1 W, peak 333.0 W, ONLINE"
 - Codex was drawing at the same time. The end card, the last piece, the small copy and the sheets weren't power-logged.
+
+## 262. 2026-12-30 — M5/M6: what the lyrics refer to, on screen (decisions 277; human interventions 160)
+
+- **Eight more places with small lines** (`config/notes.json`, `lyrics`; `animatic.py` `cue_layers`; `Floor.tsx`: `SourceNote` lower left by default, `LowerThird` with a note), 36 px, the dated ones under a 50 px caption like the breakdown's:
+  - 0:56 "Same slot, same floor": "The sugar push: a West Coast Swing move that ends where it began"
+  - 1:22 "Put his name upon my bill": "Jan 2025: Copilot added to Microsoft 365 home plans" / "the US price goes up $3 a month · BGR"
+  - 1:31 "Then you hum the old price": "The old plan, at the old price: offered under “Cancel subscription” · Microsoft, 2025", from the pop-up until she turns back
+  - 2:13 "Every whisper comes back with a price tag": under "Partner 3: sponsored", "Feb 2026: ChatGPT starts testing ads in the US" and "OpenAI says chats stay “private from advertisers”", to 4113
+  - 2:41 "Never had a name of its own": "Words by Claude (Anthropic), voice generated with Suno"
+  - 3:00 after "A day, a night, no lights": "Nov 12: Microsoft 365 outage" / "email down for about a day · The Register"
+  - 3:04 "Nobody let go": "Microsoft's shares barely moved: “business customers are locked in” · Finimize"
+  - 3:21 "But her shoes are still on": "2026 forecast: no European enterprise fully leaves US cloud giants · Forrester"
+- **Also changed:** the verdict's line starts "an L.A. jury found"; "US" for "U.S." everywhere, as in the bridge's caption.
+- **Text layers:** `scratch/m5_review/r71/overlays_full.sh slice1 slice2 slice3 slice4`; the ones before in `renders/m5/look71/old/overlays_full_v1/`.
+- `docs/sources.md` and `docs/audit_prompt.txt` have all of them.
+
+**Facts read again at their pages today** (two subagents): Maginative, BGR, Microsoft Support, OpenAI's post and help page ("Ad testing started in the United States on February 9, 2026"), Forrester, Euronews, The Register, Digital Trends, Finimize, both Challenger reports. All opened.
+- **The outage's length differs by account:** 23 h 50 min in Microsoft's report, "a day off from email" in The Register, "well over 24 hours" in Digital Trends. The screen says "about a day".
+
+**Checked:** each line over its picture at half size near its start and end, and eight of them at 426 x 240 (the shoes over Codex's old and new drawing).
+
+**Taken out again after a look at the first cut:** OpenAI's line stood alone on S7.2 and so ran over the cutaway to the man with the notebook (4114-4133): with that picture it said OpenAI lies, and it captioned a motif. It is under Partner 3 now and ends before the cutaway. The pop-up's line starts at 2747, after the DJ's hand (S5.6a). No other line stands on a cutaway (checked against every insert's frames).
+
+**Faults left:** 2:13 has much to read in 3.7 seconds.
+
+**Power** (Codex was drawing at the same time):
+- `m5_look72_text`: "Power, whole run: 67 s; GPU 0.342 Wh, mean 18.3 W, peak 20.28 W, peak 223.0 MiB; UPS 5.019 Wh, mean 277.2 W, peak 297.0 W, ONLINE"
+- `m5_look72_text2`: "Power, whole run: 73 s; GPU 0.376 Wh, mean 18.5 W, peak 21.98 W, peak 223.0 MiB; UPS 5.751 Wh, mean 287.5 W, peak 315.0 W, ONLINE"
+- `m5_look72_text3`: "Power, whole run: 85 s; GPU 0.424 Wh, mean 17.9 W, peak 20.37 W, peak 223.0 MiB; UPS 6.612 Wh, mean 282.2 W, peak 306.0 W, ONLINE"
