@@ -1873,3 +1873,9 @@ Append-only. Every human action: when, what, and why.
 - **Shown:** `melt_d.mp4` (A), `melt_d_alt.mp4` (B), `partner5_phone_A_B.mp4` (production log 254); asked whether A lands on the right side of the line, or B, or neither.
 - **What** (verbatim): "That's it, keep going"
 - **Taken as:** A stays in the cut; go on with the bridge (S10). Chorus 2, verse 3, the rest of the melt and the breakdown weren't named, so they stay open.
+
+## 154. 2026-12-30 — What is there to review
+
+- **What** (verbatim): "What's available for me to review at this point since the last time I checked in"
+- **Answered:** three videos wait for their word: chorus 2 to the breakdown (`to_review_1m40_to_3m13_c.mp4`), the bridge (`bridge_b.mp4`) and the final chorus (`final_chorus_b.mp4`); the ending was still being made. It was sent the same evening (`ending_a.mp4`, production log 257).
+- **Taken as:** a question, not an approval of any of them.

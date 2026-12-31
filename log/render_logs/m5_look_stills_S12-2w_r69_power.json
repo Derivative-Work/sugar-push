@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_stills_S12-2w_r69",
+  "run": {
+    "window": [
+      "2026-12-30T17:50:29-05:00",
+      "2026-12-30T18:04:47-05:00"
+    ],
+    "seconds": 858.4,
+    "gpu": {
+      "energy_wh": 102.642,
+      "samples": 859,
+      "peak_power_w": 582.79,
+      "mean_power_w": 430.1,
+      "peak_mem_mib": 32035.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 147.437,
+      "samples": 787,
+      "failed_samples": 48,
+      "peak_power_w": 756.0,
+      "mean_power_w": 711.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T17:50:32-05:00",
+        "2026-12-30T18:04:44-05:00"
+      ],
+      "seconds": 852.0,
+      "gpu": {
+        "energy_wh": 102.573,
+        "samples": 852,
+        "peak_power_w": 582.79,
+        "mean_power_w": 433.4,
+        "peak_mem_mib": 32035.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 143.723,
+        "samples": 784,
+        "failed_samples": 48,
+        "peak_power_w": 756.0,
+        "mean_power_w": 713.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S12.2w --span 7261-7277 --arms sc --seed 139\" \"join S12.2w --span 7261-7277 --arms sc --seed 139 --more\" \"run S12.2w --span 7283-7299 --arms sc --seed 139\" \"join S12.2w --span 7283-7299 --arms sc --seed 139 --more\" \"run S12.2w --span 7304-7320 --arms sc --seed 139\" \"join S12.2w --span 7304-7320 --arms sc --seed 139 --more\" \"run S12.2w --span 7325-7341 --arms sc --seed 139\" \"join S12.2w --span 7325-7341 --arms sc --seed 139 --more\" \"run S12.2w --span 7345-7361 --arms sc --seed 139\" \"join S12.2w --span 7345-7361 --arms sc --seed 139 --more\" \"run S12.2w --span 7366-7382 --arms sc --seed 139\" \"join S12.2w --span 7366-7382 --arms sc --seed 139 --more\" \"run S12.2w --span 7386-7402 --arms sc --seed 139\" \"join S12.2w --span 7386-7402 --arms sc --seed 139 --more\" \"run S12.2w --span 7405-7421 --arms sc --seed 139\" \"join S12.2w --span 7405-7421 --arms sc --seed 139 --more\""
+    }
+  ]
+}

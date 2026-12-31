@@ -50099,3 +50099,43 @@ Frames 6270-7078, 3:29 to 3:56. Sent: `renders/m5/look/reel/final_chorus_b.mp4` 
 - `m5_look68_dust`: "Power, whole run: 276 s; GPU 29.293 Wh, mean 380.7 W, peak 583.89 W, peak 31905.0 MiB; UPS 45.986 Wh, mean 584.2 W, peak 864.0 W, 1 failed"
 - `m5_look_take_S11-6_r68dust`: "Power, whole run: 106 s; GPU 8.935 Wh, mean 300.7 W, peak 579.57 W, peak 31491.0 MiB; UPS 15.868 Wh, mean 568.8 W, peak 900.0 W, 0 failed"
 - `finish`, the lost slices, the small mends and the edits weren't power-logged.
+
+## 257. 2026-12-30 — M5: the ending, S12.1 to S12.3, in the photoreal look (decisions 272; Blender 5.2, Wan 2.2, LTX-2.5)
+
+Frames 7079-7607, 3:56 to 4:14. Sent: `renders/m5/look/reel/ending_a.mp4` (7055-7700, with the start of the installed end card).
+
+- **S12.1, S12.2** as any cut. S12.1 was taken twice: in the first take both hands were one light lump at 7102-7106, and red, wet-looking streaks lay between his arm and his shirt at 7111. New still on the turn (7103), its hands from our render (`fix`), take again. The first take is in `renders/m5/look/old/S12.1_lump/`.
+- **The wide (7261-7417, a partner on every beat):** the recipe of S8.3 and S11.3 (production log 254, 256) over eight beats in one take (`wide_setup.py`, shot S12.2r): the first partner's guide all the way, nine stills that contradict it, a small first stage (576 x 320), then the second stage alone from 0.725 at 960 x 544. Stills just after the beat (7285, 7309, 7325, 7349, 7365, 7389), and two in the middle (7373, 7413) where that held the partner better. Seeds 138, 139, 140 and 41 tried small; 41 taken. A guide that changes on the beat made plain cuts, not melting (S12.2w, S12.2x: not used). The render's light changes with the partner, cross-faded (`wide_light.py`).
+- **The window across the street:** the generator had turned its blue light amber. The lit pane is our render's again (`bluewin.py`, `boards`), 7261-7322, until it leaves the frame.
+- **The joined hands (7418-7607), one take of 193 frames** (S12.3n): skin that is really grown together in the guide (`q3.sh`, 75 minutes for 190 frames; I had estimated 16). Under the guide's even light the palm came out flat, so the light of the filmed hands (`renders/m5/ending48/carry_new`) is carried into the guide (`handlight.py`). In that guide the shadow on his thumb's joint was dark and reddish and could be taken for a bruise: nearly removed, and stills and take made again (S12.3m is the one before).
+- `install69.py` puts the frames under the shots' names. All scripts copied to `blender/shotfix/look/r69/`.
+
+**Checked:** movement kept against our render .84 (S12.1), .90 (S12.2), .90 (the wide), .86 (the hands). Mean light within 5 % of our render's in all four. Floor of the wide 1.45 thousandths between frames (our render 1.25), worst 4.2 (8.2). The push-in on the hands, matched first to last frame: 1.80, our render 1.81; the hands lie within 2 px (of 1280) of the render's at six frames. The hand's brightness flickers by .13 % (our render .20 %). Three frames of the hands at full size (7418, 7540, 7607), twelve of the wide and its hands, twelve crops of S12.1's hands: five fingers each, nothing that reads as a wound. Phone check (426 x 240, 150 kbit/s), nine frames: the partners, the blue window, the merge and "Rotate." read. 646 frames, no decoding errors, sound and picture start at 0. Motifs: the ring (S12.2, the wide), the copies as one couple, the window lit blue.
+
+**Faults left:** the change at 7302 is between two men in dark suits and is easy to miss; the T-shirt has one long and one short sleeve around 7335 and comes a little early; dark hands under a pale man's cuffs at 7283; a bit of tie stays on the last partner at 7417. The still man in the window (brief, undercurrents) can't be seen from this camera, in our render either: our window's frame covers him, only his screen shows.
+
+**Power**
+- `m5_look69_guides`: "Power, whole run: 1711 s; GPU 57.683 Wh, mean 121.3 W, peak 409.14 W, peak 14100.0 MiB; UPS 164.244 Wh, mean 347.8 W, peak 639.0 W, 0 failed"
+- `m5_look_stills_S12-1_S12-2_r69`: "Power, whole run: 542 s; GPU 64.562 Wh, mean 427.9 W, peak 581.22 W, peak 31939.0 MiB; UPS 89.348 Wh, mean 685.2 W, peak 756.0 W, 9 failed"
+- `m5_look69_widetest`: "Power, whole run: 92 s; GPU 1.059 Wh, mean 41.3 W, peak 339.56 W, peak 7292.0 MiB; UPS 5.036 Wh, mean 195.0 W, peak 540.0 W, 3 failed"
+- `m5_look_stills_S12-1_S12-2_tight69`: "Power, whole run: 542 s; GPU 64.72 Wh, mean 429.0 W, peak 577.95 W, peak 32035.0 MiB; UPS 88.287 Wh, mean 690.5 W, peak 774.0 W, 10 failed"
+- `m5_look69_wide`: "Power, whole run: 1044 s; GPU 46.985 Wh, mean 161.8 W, peak 409.41 W, peak 19244.0 MiB; UPS 110.392 Wh, mean 371.4 W, peak 693.0 W, 1 failed"
+- `m5_look_take_S12-1_S12-2_r69`: "Power, whole run: 211 s; GPU 22.011 Wh, mean 373.8 W, peak 580.36 W, peak 31971.0 MiB; UPS 30.493 Wh, mean 656.4 W, peak 765.0 W, 5 failed"
+- `m5_look_stills_S12-2w_r69`: "Power, whole run: 858 s; GPU 102.642 Wh, mean 430.1 W, peak 582.79 W, peak 32035.0 MiB; UPS 147.437 Wh, mean 711.8 W, peak 756.0 W, 48 failed"
+- `m5_look69_handtest`: "Power, whole run: 121 s; GPU 1.314 Wh, mean 39.0 W, peak 356.58 W, peak 14166.0 MiB; UPS 6.277 Wh, mean 189.8 W, peak 513.0 W, 1 failed"
+- `m5_look69_slips1`: "Power, whole run: 322 s; GPU 24.142 Wh, mean 269.0 W, peak 578.32 W, peak 31971.0 MiB; UPS 45.354 Wh, mean 494.5 W, peak 882.0 W, 2 failed"
+- `m5_look69_ownguide`: "Power, whole run: 427 s; GPU 22.566 Wh, mean 189.8 W, peak 413.02 W, peak 14322.0 MiB; UPS 49.372 Wh, mean 459.4 W, peak 657.0 W, 0 failed"
+- `m5_look69_slips2`: "Power, whole run: 182 s; GPU 17.275 Wh, mean 339.8 W, peak 578.97 W, peak 31619.0 MiB; UPS 25.768 Wh, mean 333.1 W, peak 792.0 W, 1 failed"
+- `m5_look69_pushguide`: "Power, whole run: 4546 s; GPU 74.067 Wh, mean 58.6 W, peak 370.62 W, peak 14933.0 MiB; UPS 306.0 Wh, mean 226.4 W, peak 666.0 W, 17 failed"
+- `m5_look69_slips3`: "Power, whole run: 274 s; GPU 23.235 Wh, mean 304.1 W, peak 578.68 W, peak 32024.0 MiB; UPS 41.423 Wh, mean 530.9 W, peak 837.0 W, 1 failed"
+- `m5_look_stills_S12-1_turn69`: "Power, whole run: 121 s; GPU 13.223 Wh, mean 390.4 W, peak 578.11 W, peak 30867.0 MiB; UPS 19.894 Wh, mean 622.4 W, peak 846.0 W, 1 failed"
+- `m5_look_take_S12-1_turn69`: "Power, whole run: 121 s; GPU 10.576 Wh, mean 312.3 W, peak 579.99 W, peak 31837.0 MiB; UPS 17.64 Wh, mean 538.0 W, peak 837.0 W, 0 failed"
+- `m5_look_stills_S12-3h_sf69`: "Power, whole run: 516 s; GPU 62.111 Wh, mean 432.4 W, peak 581.04 W, peak 30387.0 MiB; UPS 88.458 Wh, mean 683.0 W, peak 945.0 W, 3 failed"
+- `m5_look_stills_S12-3h_st69`: "Power, whole run: 226 s; GPU 26.991 Wh, mean 428.1 W, peak 577.16 W, peak 29649.0 MiB; UPS 36.215 Wh, mean 702.2 W, peak 765.0 W, 6 failed"
+- `m5_look69_slips4`: "Power, whole run: 256 s; GPU 23.963 Wh, mean 335.6 W, peak 579.72 W, peak 31587.0 MiB; UPS 36.285 Wh, mean 495.5 W, peak 855.0 W, 4 failed"
+- `m5_look69_full_S12-2r_s41`: "Power, whole run: 197 s; GPU 17.989 Wh, mean 327.1 W, peak 577.7 W, peak 31843.0 MiB; UPS 28.283 Wh, mean 604.6 W, peak 882.0 W, 4 failed"
+- `m5_look_stills_S12-3m_lit69`: "Power, whole run: 257 s; GPU 27.26 Wh, mean 380.3 W, peak 580.03 W, peak 30225.0 MiB; UPS 43.634 Wh, mean 648.4 W, peak 900.0 W, 1 failed"
+- `m5_look_take_S12-3m_lit69`: "Power, whole run: 287 s; GPU 32.33 Wh, mean 404.1 W, peak 578.33 W, peak 31955.0 MiB; UPS 49.207 Wh, mean 612.0 W, peak 855.0 W, 11 failed"
+- `m5_look_stills_S12-3n_lit69b`: "Power, whole run: 246 s; GPU 27.292 Wh, mean 397.7 W, peak 581.16 W, peak 29489.0 MiB; UPS 43.948 Wh, mean 679.4 W, peak 900.0 W, 1 failed"
+- `m5_look_take_S12-3n_lit69b`: "Power, whole run: 271 s; GPU 32.152 Wh, mean 425.6 W, peak 581.02 W, peak 31923.0 MiB; UPS 44.3 Wh, mean 658.5 W, peak 756.0 W, 1 failed"
+- `finish`, `handlight.py`, the small mends and the edit weren't power-logged.

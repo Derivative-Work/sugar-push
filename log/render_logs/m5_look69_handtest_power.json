@@ -1,0 +1,56 @@
+{
+  "name": "m5_look69_handtest",
+  "run": {
+    "window": [
+      "2026-12-30T18:04:56-05:00",
+      "2026-12-30T18:06:57-05:00"
+    ],
+    "seconds": 121.0,
+    "gpu": {
+      "energy_wh": 1.314,
+      "samples": 122,
+      "peak_power_w": 356.58,
+      "mean_power_w": 39.0,
+      "peak_mem_mib": 14166.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 6.277,
+      "samples": 119,
+      "failed_samples": 1,
+      "peak_power_w": 513.0,
+      "mean_power_w": 189.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T18:04:59-05:00",
+        "2026-12-30T18:06:54-05:00"
+      ],
+      "seconds": 115.0,
+      "gpu": {
+        "energy_wh": 1.171,
+        "samples": 115,
+        "peak_power_w": 356.58,
+        "mean_power_w": 38.1,
+        "peak_mem_mib": 14166.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 5.977,
+        "samples": 117,
+        "failed_samples": 1,
+        "peak_power_w": 513.0,
+        "mean_power_w": 188.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=2 CAGE_LOG=renders/m5/look69/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r69/q3.sh 7430-7430 7520-7520 7607-7607"
+    }
+  ]
+}

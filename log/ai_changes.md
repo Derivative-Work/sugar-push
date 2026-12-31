@@ -480,3 +480,8 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 - **LTX-2.5:** S11.3's partner loses the lower half of his jacket and gets jeans while he is the other man, and keeps them (kept); a gap beside her thumb in S11.3ak4 like a hole (filled).
 - **Wan 2.2:** a copy in a bright yellow shirt in S11.1 (recoloured); garbled exit sign, notice and "Sponsored" (kept); looser stills turned the copies into different people and her hair black (not used).
 - **FLUX.2 [dev]:** the dust as a hard crust with cobwebs on the wall (softened, 72 %, only on the coats).
+
+## 37. 2026-12-30 — M5: the ending (production log 257)
+
+- **LTX-2.5:** the partner's hands as one light lump and red streaks beside his sleeve in S12.1's first take (made again); the window's blue light turned amber in the wide (put back); one long and one short sleeve on the T-shirt, dark hands under pale cuffs, a bit of tie on the last partner (kept: 2026).
+- **Wan 2.2:** extra fingers on the joined hands in the looser stills (not used); his palm paler than our render's (hue drawn back towards it).

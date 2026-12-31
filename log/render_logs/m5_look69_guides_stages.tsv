@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-30T16:27:48-05:00	2026-12-30T16:56:13-05:00	LANES=2 CAGE_LOG=renders/m5/look69/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r68/kits68.sh "fd12a S12.1 7079 7159" "fd12b S12.2 7160 7260"; LANES=2 CAGE_LOG=renders/m5/look69/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r69/q1.sh

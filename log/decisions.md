@@ -5429,3 +5429,12 @@ Production log 256.
 - **The slip is the model's failure, not a composite** (human interventions 152), and his clothes don't come back right.
 - **S11.6 is a close shot** in place of the rack from afar: dust and an unopened envelope can't be seen from there on a phone.
 - **`S11.3ak0` lifted:** the one exception here to the render's own brightness (human interventions 137); the plum sleeve and the hands were nearly black.
+
+## 272. The ending: eight partners in one take, and one clean merge (2026-12-30)
+
+Production log 257.
+- **One take for the wide, no cuts between partners:** "Later, in the generated layer, one partner turns into the next" (decisions 247-249) is now the model's own failure (human interventions 152), over eight beats. Changes that fall a few frames beside the beat stay.
+- **The merge is clean only here** (human interventions 146): no lost data in S12, the skins run into each other in full view.
+- **The joined hands keep the light of the filmed hands** the human saw in `ending_filmed_v2.mp4`: from the wrist to the knuckles that light is what makes the merge readable. The question which look the hands get (human interventions 120) is asked again with this version in place.
+- **The window's blue light is our render's,** not the generator's: the motif is its colour.
+- **S12.4 unchanged:** its placeholders are filled at release.

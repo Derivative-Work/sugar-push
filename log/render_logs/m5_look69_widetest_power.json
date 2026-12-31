@@ -1,0 +1,56 @@
+{
+  "name": "m5_look69_widetest",
+  "run": {
+    "window": [
+      "2026-12-30T17:07:56-05:00",
+      "2026-12-30T17:09:28-05:00"
+    ],
+    "seconds": 92.0,
+    "gpu": {
+      "energy_wh": 1.059,
+      "samples": 93,
+      "peak_power_w": 339.56,
+      "mean_power_w": 41.3,
+      "peak_mem_mib": 7292.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 5.036,
+      "samples": 71,
+      "failed_samples": 3,
+      "peak_power_w": 540.0,
+      "mean_power_w": 195.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T17:07:59-05:00",
+        "2026-12-30T17:09:25-05:00"
+      ],
+      "seconds": 86.0,
+      "gpu": {
+        "energy_wh": 0.919,
+        "samples": 86,
+        "peak_power_w": 339.56,
+        "mean_power_w": 40.6,
+        "peak_mem_mib": 7292.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 4.699,
+        "samples": 68,
+        "failed_samples": 3,
+        "peak_power_w": 540.0,
+        "mean_power_w": 195.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LANES=1 CAGE_LOG=renders/m5/look69/cage.log scripts/m5/capped.sh 20 bash scratch/m5_review/r68/kits68.sh \"fd12c S12.2a 7261 7342\"; LANES=2 CAGE_LOG=renders/m5/look69/cage.log scripts/m5/capped.sh 27 bash scratch/m5_review/r69/q2.sh test"
+    }
+  ]
+}
