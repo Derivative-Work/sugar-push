@@ -471,6 +471,7 @@ def cue_layers(name):
     S = A["slices"][name]
     lo, hi = S["frames"]
     CUE = json.loads((ROOT / "remotion/src/data/overlay_cues.json").read_text())
+    NOTES = json.loads((ROOT / "config/notes.json").read_text())["notes"]                    # what each number counts, and whose it is (decisions 276)
     sh = SHOTS["shots"]
 
     def mark(s, i=0):
@@ -501,7 +502,7 @@ def cue_layers(name):
         layers.append(L("Rec", "S2.2"))
         layers.append(L("TrackFrame", "S2.2", {"src": "data/animatic/track_S2.2.json", "at": mark("S2.2")}))
     if "S2.4" in want:
-        layers.append(L("Stat", "S2.4", {"text": "71 / 100", "at": mark("S2.4")}))
+        layers.append(L("Stat", "S2.4", {"text": "71 / 100", "at": mark("S2.4"), **NOTES["S2.4"]}))
     if "S3.1" in want:
         layers.append(L("Rotate", "S3.1", {"at": mark("S3.1"), "hold": 54}))
     for s in ("S4.1", "S4.2", "S4.3"):
@@ -521,7 +522,7 @@ def cue_layers(name):
         R_ = CUE["year"]["roll"]
         layers.append({"kind": "YearStamp", "from": sh["S5.1"]["start_frame"], "frames": R_["frames"], "props": {"ticks": R_["ticks"]},
                        "shot": "S5.1"})
-        layers.append(L("Stat", "S5.1", {"text": "50 / 100", "at": mark("S5.1")}))
+        layers.append(L("Stat", "S5.1", {"text": "50 / 100", "at": mark("S5.1"), **NOTES["S5.1"]}))
     if "S5.6" in want:
         layers.append(L("Modal", "S5.6", {"at": mark("S5.6", 0)}))
     if "S6.1" in want:
@@ -533,7 +534,7 @@ def cue_layers(name):
         layers.append(L("LowerThird", "S7.1", {"text": "Partner 3: sponsored", "at": mark("S7.1")}))
     if "S7.3" in want:
         layers.append(L("LowerThird", "S7.3", {"text": "Partner 4: efficiency", "at": mark("S7.3")}))
-        layers.append(L("Stat", "S7.3", {"text": "7 in 10", "at": mark("S7.3")}))
+        layers.append(L("Stat", "S7.3", {"text": "7 in 10", "at": mark("S7.3"), **NOTES["S7.3"]}))
     # slice 4 (the kit's Root: the counts with their beat pips S11.1-S11.3, the final "Rotate." on the freeze S12.3; the
     # bridge's caption and taps and the end card are in their own kit compositions, the shots' pictures)
     for s in ("S11.1", "S11.2", "S11.3"):
@@ -542,14 +543,16 @@ def cue_layers(name):
             layers.append(L("Counts", s, dict({"tokens": c["tokens"]}, **({"pips": c["pips"]} if c.get("pips") else {}))))
     if "S12.3" in want:
         layers.append(L("Rotate", "S12.3", {"variant": "final", "at": mark("S12.3"), "place": "lowerLeft"}))
+    if "S10.3" in want:                                                                    # under the caption drawn into the bridge's picture (132-874, 126-246), there from the cut on
+        layers.append(L("SourceNote", "S10.3", {"x": 130, "y": 270, "at": -10, **NOTES["S10.3"]}))
     # slice 3 (the kit's Root: SlotLine S8.2, LowerThird S8.3, Caption S9.1 and S9.3, StatusPage S9.6)
 
     if "S8.3" in want:
         layers.append(L("LowerThird", "S8.3", {"text": "Partner 5: the one writing this song", "at": mark("S8.3")}))
     if "S9.1" in want:
-        layers.append(L("Caption", "S9.1", {"text": "Mar 2026: first social media addiction verdict", "at": mark("S9.1")}))
+        layers.append(L("Caption", "S9.1", {"text": "Mar 2026: first social media addiction verdict", "at": mark("S9.1"), **NOTES["S9.1"]}))
     if "S9.3" in want:
-        layers.append(L("Caption", "S9.3", {"text": "Nov 3: data center measures", "at": mark("S9.3")}))
+        layers.append(L("Caption", "S9.3", {"text": "Nov 3: data center measures", "at": mark("S9.3"), **NOTES["S9.3"]}))
     # (S9.6's status page is on the DJ laptop's screen in the picture, decisions 97 A11: no full-frame overlay)
     for l_ in layers:
         l_["from"] -= lo
@@ -557,7 +560,7 @@ def cue_layers(name):
 
 
 def cmd_overlays(a):
-    od = OUT / "overlays"
+    od = OUT / ("overlays_full" if a.full else "overlays")                                   # full: 1920 x 1080, for look_edit.py
     od.mkdir(parents=True, exist_ok=True)
     props = cue_layers(a.slice)
     lj = od / f"{a.slice}.json"
@@ -565,7 +568,7 @@ def cmd_overlays(a):
     for old in (lj, out, LOGS / f"overlays_{a.slice}.log"):
         aside(old)
     lj.write_text(json.dumps(props, indent=1))
-    scale = A["size"][0] / W1
+    scale = 1.0 if a.full else A["size"][0] / W1
     t0 = time.time()
     r = subprocess.run(["nice", "-n", "10", "node", "remotion/animatic_render.mjs", str(lj), str(out), str(scale)], cwd=ROOT,
                        capture_output=True, text=True)
@@ -1192,6 +1195,7 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--preview", default="", help="edit: the shots' frames and mp4s here (scratch) instead of renders/m5/animatic; no slice is cut")
+    ap.add_argument("--full", action="store_true", help="overlays: at 1920 x 1080 in overlays_full, for look_edit.py")
     ap.add_argument("--mux-only", action="store_true", help="edit: the slice from the per-shot mp4s already made")
     ap.add_argument("--detach-tail", action="store_true", help="render/poses: return once the queue is empty (see run_pool)")
     a = ap.parse_args()

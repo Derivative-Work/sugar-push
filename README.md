@@ -74,7 +74,7 @@ Two kinds of check, and neither has been enough alone.
 - **The dance, the couples and the hall** are made up. No real people, faces or resemblance to known dancers; labels, not logos, except in factual captions and the fact card.
 - **Reference photos** of real ballrooms are private inspiration: never a model input, never on screen, not in this repository.
 - **Guardrails:** no children on screen, nothing that reads as a wound or self-harm, uncanny rather than injury, and the undercurrent motifs are never captioned. The window across the street stays lit to the end.
-- **The fact card** (F1–F15) and its sources are in [`docs/brief.md`](docs/brief.md), with the disclosure; it's checked against primary sources before release.
+- **The facts and their sources,** line by line, with each company's side: [`docs/sources.md`](docs/sources.md). The fact card (F1–F15) is in [`docs/brief.md`](docs/brief.md), with the disclosure; it's checked against primary sources before release.
 
 ## Where things are
 

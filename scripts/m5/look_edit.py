@@ -61,7 +61,7 @@ def main(a, b, out, mbit):
         x, y = max(a, s0), min(b, s1)
         if x > y:
             continue
-        ov = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{max(x - s0 - .5, 0) / 30:.4f}", "-i", str(INS / f"overlays/{k}_overlay.mov"), "-frames:v", str(y - x + 1), "-vf", f"scale={W}:{H}:flags=bicubic", "-f", "rawvideo", "-pix_fmt",
+        ov = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{max(x - s0 - .5, 0) / 30:.4f}", "-i", str(next(p for p in (INS / f"overlays_full/{k}_overlay.mov", INS / f"overlays/{k}_overlay.mov") if p.exists())), "-frames:v", str(y - x + 1), "-vf", f"scale={W}:{H}:flags=bicubic", "-f", "rawvideo", "-pix_fmt",
                                "bgra", "-"], stdout=subprocess.PIPE, bufsize=10**8)
         order = [(s, *X.shot_range(s)) for s in S["shots"]]
         over = {f: i for s, *_ in order for f, i in X.over_inserts(s).items()}

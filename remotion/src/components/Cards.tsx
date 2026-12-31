@@ -34,16 +34,15 @@ export type Credit = [string, string];
 export const CREDITS: Credit[] = [
   ['Influence', 'ZABA-era Glass Animals (2014). No samples, melodies, lyrics or imagery are taken.'], // BRIEF (disclosure, 4th point)
   ['Lyrics', 'Claude (Anthropic)'], // BRIEF ("Claude wrote the lyrics"), as a credit line
-  ['Music', 'generated with Suno v6, post-filtered with music-deslop'], // TASK; the post-filter from decisions 7 (INVENTED wording)
+  ['Music and whispers', 'Suno v6, post-filtered with music-deslop'], // TASK; the whispers are in the take; one row since human interventions 159
   ['Instructor’s voice', 'the creator'], // TASK
-  ['Partner’s whispers', 'Suno v6, in the take'], // INVENTED (planning chat: "credit the instructor and whisper voices")
-  ['Callbacks', 'the hum from Nine Hundred Acres, the status page from All Systems Operational, the cloned couples from Ghost in the Machine'], // BRIEF ("Callbacks.")
-  ['Numbers on screen', 'Pew Research Center, 2015 and 2019 (71 / 100, 50 / 100); The Harris Poll for INTOO, Nov 2025 (7 in 10)'], // INVENTED from fact card F1, F7 (F7 verified at M6: fielded Nov 4-6, 2025; decisions 65)
+  ['Numbers on screen', 'Pew Research Center, 2015 and 2019; The Harris Poll for INTOO, Nov 2025'], // INVENTED from fact card F1, F7 (F7 verified at M6: fielded Nov 4-6, 2025; decisions 65)
   ['Dance', 'an original simulation in Blender, built by Claude and corrected by the creator; no video, motion capture or pose tracking of real dancers'], // human interventions 47, decisions 134: draft wording
-  ['Video', 'Claude Code, with Blender and Remotion'], // PLACEHOLDER (the route is chosen at M4)
-  ['Human interventions', '{interventions}, each logged'], // INVENTED, after the series' end cards; the count at M7
-  ['Production log', '{repo}'], // PLACEHOLDER link
-  ['Licence', 'video and assets CC BY-NC-SA 4.0 · code MIT'], // decisions 2
+  ['Production', 'Claude (Anthropic), in Claude Code, with Blender and Remotion'], // human interventions 159: the tools and their makers by name
+  ['Photographic look', 'Wan 2.2 (Alibaba), LTX-2.5 (Lightricks), FLUX.2 [dev] (Black Forest Labs), over our renders'],
+  ['Bridge, clothes, hair', 'GPT-6.3 Astra (OpenAI), in Codex; the bridge’s outlines from SAM 3.1 (Meta)'],
+  ['Sources and log', '{repo} (every fact: docs/sources.md)'], // the fact card's home (human interventions 158, decisions 276)
+  ['License', 'video and assets CC BY-NC-SA 4.0 · code MIT'], // decisions 2
 ];
 
 export const DISCLOSURE: string[] = [
@@ -55,6 +54,8 @@ export const DISCLOSURE: string[] = [
   'The creator worked on Outlook and Word at Microsoft from 2014 to 2017. Microsoft appears in Verse 2 and the breakdown.',
   // BRIEF (rev 43, decisions 65 and human interventions 33), trimmed for the card
   'Anthropic has money ties to companies in the song: Microsoft committed up to $5 billion to it in 2025 and offers Claude in Copilot, and Google and Amazon invest in it too.',
+  // human interventions 159: the tools' makers that are in the song
+  'Companies in the song made tools used here. OpenAI (Verse 3’s ads), a competitor of Anthropic, made Codex, which drew the bridge and made clothes, hair and a coat. Meta (the breakdown’s verdict) made SAM 3.1, which traced outlines for the bridge.',
   // PLACEHOLDER (M6): the cross-lab audit, including Microsoft Copilot, ChatGPT and Meta AI (brief rev 43)
   'Before release, [labs] audited the lyrics and captions ([date]).',
 ];
@@ -93,7 +94,7 @@ const CreditsPage: React.FC<EndCardProps> = (p) => (
   <div style={{position: 'absolute', inset: '96px 160px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
     <div style={{fontSize: 64, fontWeight: 500, letterSpacing: -0.5, marginBottom: 30}}>Sugar Push</div>
     <Heading>Derived from</Heading>
-    <div style={{display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 48, rowGap: 11, fontSize: 31, lineHeight: 1.3}}>
+    <div style={{display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 48, rowGap: 16, fontSize: 31, lineHeight: 1.3}}>
       {(p.credits ?? CREDITS).map(([k, v]) => (
         <React.Fragment key={k}>
           <div style={{color: T.ivorySoft, fontWeight: 400}}>{k}</div>
@@ -107,10 +108,10 @@ const CreditsPage: React.FC<EndCardProps> = (p) => (
 const DisclosurePage: React.FC<EndCardProps> = (p) => (
   <div style={{position: 'absolute', inset: '92px 160px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
     <Heading>Conflict-of-interest disclosure</Heading>
-    <div style={{display: 'flex', flexDirection: 'column', gap: 34, marginTop: 22, fontSize: 46, lineHeight: 1.4, fontWeight: 400, maxWidth: 1500}}>
+    <div style={{display: 'flex', flexDirection: 'column', gap: 24, marginTop: 12, fontSize: 38, lineHeight: 1.36, fontWeight: 400, maxWidth: 1560}}>
       {(p.disclosure ?? DISCLOSURE).map((t) => (
         <div key={t} style={{display: 'flex', gap: 30}}>
-          <div style={{width: 12, height: 12, background: T.slot, marginTop: 27, flexShrink: 0}} />
+          <div style={{width: 12, height: 12, background: T.slot, marginTop: 21, flexShrink: 0}} />
           <div>{t}</div>
         </div>
       ))}

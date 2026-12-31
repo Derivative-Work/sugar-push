@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_roughb",
+  "run": {
+    "window": [
+      "2026-12-30T23:31:09-05:00",
+      "2026-12-30T23:33:54-05:00"
+    ],
+    "seconds": 165.1,
+    "gpu": {
+      "energy_wh": 0.861,
+      "samples": 166,
+      "peak_power_w": 22.44,
+      "mean_power_w": 18.8,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 13.646,
+      "samples": 162,
+      "failed_samples": 0,
+      "peak_power_w": 333.0,
+      "mean_power_w": 301.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T23:31:11-05:00",
+        "2026-12-30T23:33:51-05:00"
+      ],
+      "seconds": 160.0,
+      "gpu": {
+        "energy_wh": 0.831,
+        "samples": 160,
+        "peak_power_w": 22.44,
+        "mean_power_w": 18.8,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 13.399,
+        "samples": 158,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 305.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 14 scripts/m5/rough_cut.sh rough_b 14"
+    }
+  ]
+}

@@ -50207,3 +50207,33 @@ Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_c.mp4` (569
 **Power:**
 - `m5_look71_rough`: "Power, whole run: 155 s; GPU 0.865 Wh, mean 20.1 W, peak 22.9 W, peak 223.0 MiB; UPS 13.019 Wh, mean 305.4 W, peak 333.0 W, ONLINE". Codex was drawing at the same time.
 - The small copy and the sheets weren't power-logged.
+
+## 261. 2026-12-30 — M5/M6: context and sources on screen, the facts' own page, the credits with the tools named (decisions 276; human interventions 158, 159)
+
+- **Six second lines** (`config/notes.json`; `Floor.tsx` `Note`, `SourceNote`; `scripts/m5/animatic.py` `cue_layers`), 36 px under the 64 and 50 px text, for as long as the text above them:
+  - 0:23 "71 / 100": "say tech has a positive effect on the U.S." "Pew, 2015"
+  - 1:20 "50 / 100": "still say tech has a positive effect" "Pew, 2019"
+  - 2:18 "7 in 10": "workers call “AI layoffs” an excuse" "Harris Poll for INTOO, 2025", with a soft dark patch behind it, because string lights run through it
+  - 2:46 the verdict: "Meta and YouTube found negligent; both have appealed · AP"
+  - 2:51 "Nov 3: data center measures": "voters favored limits in 40 of 41 local votes · Ballotpedia"
+  - 3:19 France: "Euronews, Jan 2026" (under the caption that is part of the drawn picture)
+- **All text layers at full size** (1920 x 1080; before, 960 x 540 enlarged): `scratch/m5_review/r71/overlays_full.sh` (`animatic.py overlays --slice <s> --full` -> `renders/m5/animatic/overlays_full/`, which `look_edit.py` now takes first).
+- **`docs/sources.md`:** every fact by its line, with its source, the company's side, and how far the song goes beyond it. **`docs/youtube_description.txt`:** a draft for the upload (3805 characters).
+- **The end card** (`Cards.tsx`, 1080p, `renders/m5/look71/endcard/` -> `renders/m5/look/final/S12.4/`): the makers and models by name (Wan 2.2, LTX-2.5, FLUX.2 [dev], GPT-6.3 Astra in Codex, SAM 3.1), a disclosure line for OpenAI and Meta, "License"; "Callbacks" and "Human interventions" out; whispers with the music, sources with the log; the disclosure's type from 46 to 38 px. Four earlier tries in `renders/m5/look71/old/`. Blank still: "[labs]", "[date]".
+- **The cut:** `scripts/power_run.sh m5_look71_roughb 'scripts/m5/capped.sh 14 scripts/m5/rough_cut.sh rough_b 14'`, then its last piece again with the new card (`scratch/m5_review/r71/roughb2.sh`) -> `renders/m5/look/reel/rough_b.mp4`; the small copy and seven sheets in `renders/m5/look71/audit_b/`. The audit text changed to match. The bridge is still Codex's second version.
+
+**Facts read again at their pages today** (by subagents; the quotes are in `docs/sources.md`): Pew, INTOO's release, Maginative, BGR, Microsoft Support (today's page), OpenAI's post, both Challenger reports, AP's two stories, Ballotpedia (Nov 6 and 15), CNBC, Finimize, Euronews, Forrester.
+- **Changed since the brief:** Meta and YouTube have both filed notices of appeal (AP, Jul 15, 2026); the brief's F9 still says they "said they would".
+- **Not found:** certified results for the 41 measures. Ballotpedia's page doesn't call its count unofficial, so the line doesn't either; `docs/sources.md` says what is missing.
+- **Couldn't be opened:** NPR, New Straits Times, TechRadar's text, the archived Microsoft page, Ballotpedia's running list. Not tried: The Register, Digital Trends, heise.
+
+**Checked:** each of the six at full size over its picture, fading in and at its end, and at 426 x 240; both end card pages at full size.
+
+**Faults left:** the end card's two pages have 12 s together, far less than it takes to read them; its length is set at M7.
+
+**Power:**
+- `m5_look71_text`: "Power, whole run: 67 s; GPU 0.345 Wh, mean 18.5 W, peak 21.84 W, peak 223.0 MiB; UPS 5.08 Wh, mean 273.0 W, peak 306.0 W, ONLINE"
+- `m5_look71_text2`: "Power, whole run: 42 s; GPU 0.218 Wh, mean 18.7 W, peak 21.49 W, peak 223.0 MiB; UPS 2.734 Wh, mean 234.4 W, peak 288.0 W, ONLINE"
+- `m5_look71_text3`: "Power, whole run: 41 s; GPU 0.205 Wh, mean 18.0 W, peak 19.45 W, peak 223.0 MiB; UPS 2.65 Wh, mean 230.0 W, peak 261.0 W, ONLINE"
+- `m5_look71_roughb`: "Power, whole run: 165 s; GPU 0.861 Wh, mean 18.8 W, peak 22.44 W, peak 223.0 MiB; UPS 13.646 Wh, mean 301.1 W, peak 333.0 W, ONLINE"
+- Codex was drawing at the same time. The end card, the last piece, the small copy and the sheets weren't power-logged.

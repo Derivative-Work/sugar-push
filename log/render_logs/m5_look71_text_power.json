@@ -1,0 +1,56 @@
+{
+  "name": "m5_look71_text",
+  "run": {
+    "window": [
+      "2026-12-30T23:26:11-05:00",
+      "2026-12-30T23:27:18-05:00"
+    ],
+    "seconds": 67.1,
+    "gpu": {
+      "energy_wh": 0.345,
+      "samples": 68,
+      "peak_power_w": 21.84,
+      "mean_power_w": 18.5,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 5.08,
+      "samples": 67,
+      "failed_samples": 0,
+      "peak_power_w": 306.0,
+      "mean_power_w": 273.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T23:26:14-05:00",
+        "2026-12-30T23:27:15-05:00"
+      ],
+      "seconds": 61.0,
+      "gpu": {
+        "energy_wh": 0.311,
+        "samples": 61,
+        "peak_power_w": 21.84,
+        "mean_power_w": 18.6,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 4.744,
+        "samples": 61,
+        "failed_samples": 0,
+        "peak_power_w": 306.0,
+        "mean_power_w": 283.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 14 scratch/m5_review/r71/overlays_full.sh slice1 slice2 slice3"
+    }
+  ]
+}

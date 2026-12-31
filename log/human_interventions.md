@@ -1903,3 +1903,15 @@ See about generating frames or video for it to animate against -- it seems to be
 - **"This"** is the bridge, which Codex is drawing over film at the time (156).
 - **Done by the agent:** `rough_a.mp4` (production log 260), sent as a 720p copy with the audit text and seven sheets of stills.
 - **Still open:** the review; the audits in each lab's app (the M6 gate).
+
+## 158. 2026-12-30 — Context and citations on screen; the fact card gets a home
+
+- **Shown:** `rough_a.mp4` and the audit package (157).
+- **What** (verbatim): "hm does the brief call for any more onscreen text with context or citations". The agent answered that all the brief's text is in, but the three numbers and the captions explain nothing and the fact card is published nowhere, and offered six small lines, a sources page and a draft description. **Then:** "yes, these gaps are why I asked"
+- **Done by the agent:** production log 261, decisions 276.
+- **Still open:** the wording changed since the offer (the verdict's line, the second Pew line, "unofficial" left out); the blanks on the end card; whether the end card names the tools' makers; the brief's row F9, which still says both companies "said they would appeal".
+
+## 159. 2026-12-30 — The credits: name the video models and Codex, with a conflict-of-interest line; US spelling
+
+- **What** (verbatim, four messages while the agent worked): "hm the credits seem to still be missing the video models and Codex's involvement (which likely also warrants a conflict-of-interest line)"; "you can remove the "callbacks" line to make space"; "and use US spellings for all onscreen text"; then, on the new card: "still crowded, get rid of the human interventions line"
+- **Done by the agent:** production log 261, decisions 276. "Licence" was the only British spelling on screen.

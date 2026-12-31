@@ -1,0 +1,29 @@
+{
+ "_doc": "The small second line under a number or a caption: what it counts, what the caption leaves out, whose figure it is (human interventions 158, decisions 276). By shot. Each traces to docs/sources.md.",
+ "notes": {
+  "S2.4": {
+   "note": "say tech has a positive effect on the U.S.",
+   "source": "Pew, 2015"
+  },
+  "S5.1": {
+   "note": "still say tech has a positive effect",
+   "source": "Pew, 2019"
+  },
+  "S7.3": {
+   "note": "workers call “AI layoffs” an excuse",
+   "source": "Harris Poll for INTOO, 2025",
+   "shade": 0.8
+  },
+  "S9.1": {
+   "note": "Meta and YouTube found negligent; both have appealed",
+   "source": "AP"
+  },
+  "S9.3": {
+   "note": "voters favored limits in 40 of 41 local votes",
+   "source": "Ballotpedia"
+  },
+  "S10.3": {
+   "source": "Euronews, Jan 2026"
+  }
+ }
+}

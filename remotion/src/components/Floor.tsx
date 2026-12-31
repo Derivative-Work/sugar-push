@@ -108,18 +108,39 @@ export const Rotate: React.FC<RotateProps> = ({bg, text, variant = 'call', at = 
 
 /* ---------- stat lines: small, factual, unexplained ---------- */
 
-export type StatProps = BgProps & {text: string; at?: number};
+export type StatProps = BgProps & {text: string; at?: number; note?: string; source?: string; shade?: number};
+
+/** What a number counts or what a caption leaves out, and whose figure it is: small, under the text (human interventions 158). */
+const Note: React.FC<{note?: string; source?: string; right?: boolean}> = ({note, source, right}) => (
+  <div style={{marginTop: 14, fontSize: 36, lineHeight: 1.25, fontWeight: 400, letterSpacing: '0.01em', textAlign: right ? 'right' : 'left'}}>
+    {right ? <>{note && <div>{note}</div>}{source && <div style={{color: T.ivorySoft}}>{source}</div>}</>
+      : <>{note}{note && source && <span style={{color: T.ivorySoft}}>{' · '}</span>}{source && <span style={{color: T.ivorySoft}}>{source}</span>}</>}
+  </div>
+);
+
+/** A source line alone, under a caption that is part of the picture (the drawn bridge's). */
+export const SourceNote: React.FC<BgProps & {note?: string; source?: string; at?: number; x: number; y: number}> = ({bg, note, source, at = 0, x, y}) => {
+  const o = useFade(at);
+  return (
+    <Frame bg={bg}>
+      <div style={{position: 'absolute', left: x, top: y - 14, fontFamily: FLOOR, color: T.ivory, textShadow: HALO, opacity: o}}><Note note={note} source={source} /></div>
+    </Frame>
+  );
+};
 
 /** "71 / 100", "50 / 100", "7 in 10": the first number set heavier, the rest lighter; top right. */
-export const Stat: React.FC<StatProps> = ({bg, text, at = 0}) => {
+/** shade: a soft dark patch behind the text, where lights run through it (S7.3). */
+export const Stat: React.FC<StatProps> = ({bg, text, at = 0, note, source, shade}) => {
   const o = useFade(at);
   const [head, ...rest] = text.split(' ');
   return (
     <Frame bg={bg}>
+      {shade && <div style={{position: 'absolute', right: M.x - 70, top: M.y - 60, width: 700, height: 290, borderRadius: 120, background: '#0a0806', opacity: o * shade, filter: 'blur(45px)'}} />}
       <div style={{position: 'absolute', right: M.x, top: M.y - 8, fontFamily: FLOOR, fontSize: 64, lineHeight: 1, color: T.ivory,
-        textShadow: HALO, opacity: o, fontFeatureSettings: '"tnum"', whiteSpace: 'nowrap'}}>
+        textShadow: HALO, opacity: o, fontFeatureSettings: '"tnum"', whiteSpace: 'nowrap', textAlign: 'right'}}>
         <span style={{fontWeight: 600}}>{head}</span>
         <span style={{fontWeight: 300}}> {rest.join(' ')}</span>
+        {(note || source) && <Note note={note} source={source} right />}
       </div>
     </Frame>
   );
@@ -154,7 +175,7 @@ export const LowerThird: React.FC<LabelProps> = ({bg, text, at = 0}) => {
 };
 
 /** A factual caption: the date or subject before the colon heavier, the claim after; wraps at maxWidth. Lower left. */
-export const Caption: React.FC<LabelProps & {maxWidth?: number}> = ({bg, text, at = 0, maxWidth = 1240, position = 'bottom'}) => {
+export const Caption: React.FC<LabelProps & {maxWidth?: number; note?: string; source?: string}> = ({bg, text, at = 0, maxWidth = 1240, position = 'bottom', note, source}) => {
   const o = useFade(at);
   const [label, rest] = splitColon(text);
   return (
@@ -163,6 +184,7 @@ export const Caption: React.FC<LabelProps & {maxWidth?: number}> = ({bg, text, a
         color: T.ivory, textShadow: HALO, opacity: o, textWrap: 'balance'} as React.CSSProperties}>
         <span style={{fontWeight: 600}}>{label}</span>
         <span style={{fontWeight: 400}}>{rest}</span>
+        {(note || source) && <Note note={note} source={source} />}
       </div>
     </Frame>
   );

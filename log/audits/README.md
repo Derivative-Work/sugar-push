@@ -1,7 +1,7 @@
 # Audit log
 
 Auditor outputs, verbatim, one file per run, and the prompt they were given (`docs/audit_prompt.txt`, for the rough
-cut `rough_a.mp4`; production log 260, decisions 275; its first version is in `prompt.md`). Findings, verdicts and resolutions go in the production log and `log/decisions.md`. Every finding Claude rejects
+cut `rough_b.mp4`; production log 260 and 261, decisions 275, 276; its first version is in `prompt.md`). Findings, verdicts and resolutions go in the production log and `log/decisions.md`. Every finding Claude rejects
 goes to the human (CLAUDE.md).
 
 | File | Auditor | Date | Version | Web | Pass | Maker's stake |

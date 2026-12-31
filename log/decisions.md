@@ -5462,3 +5462,14 @@ Production log 260.
 - **The makers of the tools are named to the auditors.** The brief discloses Anthropic's and the creator's stakes only. OpenAI, Meta and Alibaba make auditors as well as tools used here, so each should know it. Whether the end card says so too is for the human; the audit asks.
 - **Qwen is no longer a clean control:** Alibaba's Wan made the stills. DeepSeek has no part in the picture.
 - **Open for the human:** the end card's final text (the "Video" line, the count of interventions, the audit line).
+
+## 276. Context on screen, and the fact card's home (2026-12-30)
+
+Production log 261.
+- **Every number says what it counts and whose it is; every factual caption says what it left out** (human interventions 158). The brief has the numbers "unexplained"; the human wants them explained.
+- **What stays without a line:** the door sign, the pop-up, the banner, the partners' names (jokes inside the scene) and the undercurrent (never captioned, brief).
+- **"both have appealed"** instead of the offered "both said they'd appeal", since they have. **"favored limits"** is Ballotpedia's word. **"still say tech has a positive effect"** instead of "same question": a minute after the first number nobody remembers the question.
+- **The fact card is `docs/sources.md`,** in the public repository; the end card and the description point to it. It has each company's side, as the brief asks.
+- **Credits by maker,** and a disclosure line for the makers that are in the song: OpenAI and Meta. Alibaba, Lightricks and Black Forest Labs aren't in it, so they are credited only.
+- **SAM 3.1 is credited for the bridge that Codex is drawing now.** If that version isn't used, the credit goes.
+- **US spelling in all on-screen text** (human interventions 159).
