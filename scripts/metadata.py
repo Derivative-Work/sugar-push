@@ -14,6 +14,7 @@ TH, SH = json.loads((R / "config/thumbnails.json").read_text()), json.loads((R /
 REPO = "https://github.com/Derivative-Work/sugar-push"
 
 PICK = 3                                                                                    # the human's choice (human interventions 169); the thumbnail and the Shorts: "pick" in their configs
+ON_YOUTUBE = "Sugar Push: A West Coast Swing breakup song about Big Tech"                       # title 3 as the human typed it at the upload
 TITLES = [
     ("Sugar Push", "The song's title. Quiet, and clear only to people who dance."),
     ("Sugar Push | A Breakup Song You Can Cancel Anytime", "The whisper's promise, which the song spends four minutes doubting."),
@@ -77,17 +78,17 @@ assert all(len(t) <= 100 for t, _ in TITLES) and all(len(s[0]) <= 100 for s in S
 n = srt()
 o = f"""# Upload metadata
 
-YouTube metadata for the video and its Shorts, ready to paste at the upload. Written by `scripts/metadata.py` from the description, the configs and the files; run it again after any change to them. The human picks and uploads; nothing here has been uploaded.
+YouTube metadata for the video and its Shorts. The video's title and description are as published on December 31, 2026; the rest is as prepared. Written by `scripts/metadata.py` from the description, the configs and the files; run it again after any change to them. The human picks and uploads.
 
-**Before it goes public:**
+**The upload's checklist:**
 - [x] **The human's fact check,** December 31, 2026 (human interventions 169): [`docs/fact_check.md`](docs/fact_check.md) (tick-off sheet, each claim with its source's exact words; six pages to open by hand), with the longer notes in [`docs/sources.md`](docs/sources.md).
-- [ ] **Look again on the day:** certified results of the November 3 measures (F10), and any ruling in the Los Angeles case (F9). Both lines were last checked on December 31, 2026.
+- [x] **Looked at again on the day,** December 31, 2026: no certified results found for all the November 3 measures (F10), and no ruling on the appeals in the Los Angeles case (F9).
 - [x] **Title, thumbnail and Shorts** picked by the human (same).
 - [x] **Licence** confirmed by the human (decisions 2 and 284): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
-- [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
+- [x] **The repository is public,** since December 31, 2026: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
 - [x] **The video's address,** https://youtu.be/eK-1lZz8pKM, is in the Shorts' descriptions, the README and the release's text.
-- [ ] **Publish the draft release** v1.0 on GitHub when the repository is public.
-- [ ] **The Shorts** go up after the video is public.
+- [x] **[Release v1.0](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0)** is published, December 31, 2026.
+- [ ] **The Shorts:** the video is public, so they can go up.
 
 ---
 
@@ -98,7 +99,7 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 ### Title
 
 ```
-{TITLES[PICK - 1][0]}
+{ON_YOUTUBE}
 ```
 
 ### Thumbnail

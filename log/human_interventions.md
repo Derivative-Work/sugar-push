@@ -1999,3 +1999,11 @@ See about generating frames or video for it to animate against -- it seems to be
 - **What** (verbatim, while the release's files were uploading): "it's still uploading, but the URL is https://youtu.be/eK-1lZz8pKM"
 - **Done by the agent:** the address in `README.md`, `docs/release_notes.md`, the draft release and the Shorts' descriptions (`METADATA.md`); production log 270.
 - **Still open:** making the video and the repository public, publishing the draft release, then the Shorts.
+
+## 172. 2026-12-31 — Publish the release, and the README to match
+
+- **Shown:** a question: publish the draft release "Sugar Push v1.0" now?
+- **What** (verbatim): "yes, then make the readme consistent with that"
+- **Also done by the human, seen by the agent:** the repository made public and the video published on YouTube, with one sentence of the description moved up and three hashtags added.
+- **Done by the agent:** production log 271.
+- **Still open:** the Shorts.

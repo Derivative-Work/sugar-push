@@ -1,21 +1,22 @@
 # Sugar Push
 
-**Watch:** [the video](https://youtu.be/eK-1lZz8pKM) · [the release](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0) (the files, the audio and every generated take)
+**Watch:** [the video](https://youtu.be/eK-1lZz8pKM) · [the release](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0) (the files, the audio and the generated takes)
 
 **AI-generated.** A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The dance's own mechanics carry the argument: the slot (the fixed line the couple dances along) is lock-in, the sugar push is the chorus, "Rotate!" is switching between the same few partners, and the generated-video artifacts (drifting faces, fused hands, cloned crowds) grow with a year counter as public opinion of Big Tech falls. Psychedelic indie pop with alt-R&B soul, 4:41 with the credits.
 
 **Conflict of interest:** Claude, made by Anthropic, wrote the lyrics, checked the facts and produced the video, and Anthropic is one of the AI companies this public mood is about; the video says so on screen (Partner 5, and the last card). Anthropic has promised Microsoft, Google and Amazon more than $270 billion for computing, and all three own shares in it. Its Microsoft 365 connector failed many requests in the November 2026 outage that the breakdown cites. OpenAI and Meta, both in the song, made tools used here (Codex, SAM 3.1). The creator worked on Outlook and Word at Microsoft from 2014 to 2017. ChatGPT, Gemini and Copilot reviewed an earlier cut ([`log/audits/`](log/audits/)); what Claude didn't take from them went to the human.
 
-This repository is the production record. Claude Code produces the video; a human approves each milestone, picks the takes, supplies what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judges the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (171 so far; about half are on the dance or the hands).
+This repository is the production record. Claude Code produced the video; a human approved each milestone, picked the takes, supplied what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judged the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (172 entries; about half are on the dance or the hands).
 
 **The logs and decisions are written by the agent and are a record of the work, not a statement of fact about any company or person.**
 
-**To check it yourself:** [`docs/fact_check.md`](docs/fact_check.md) is a tick-off sheet of every number, caption and fact-bearing lyric with its source's exact words. [`docs/sources.md`](docs/sources.md) has the longer notes, with each company's side and where the song goes beyond its source. [`METADATA.md`](METADATA.md) has the title, the description and the Shorts for the upload.
+**To check it yourself:** [`docs/fact_check.md`](docs/fact_check.md) is a tick-off sheet of every number, caption and fact-bearing lyric with its source's exact words. [`docs/sources.md`](docs/sources.md) has the longer notes, with each company's side and where the song goes beyond its source. [`METADATA.md`](METADATA.md) has the title, the description and the Shorts.
 
-## Where it stands (December 31, 2026)
+## Released December 31, 2026
 
-- **Done:** the whole film at 1080p with its photographed look, the drawn bridge, captions burned in, the final sound, the sources, and three other labs' reviews.
-- **Approved by the human** (December 31, 2026): the cut, the facts, the licence, the title, the thumbnail and three Shorts ([`METADATA.md`](METADATA.md)).
+- **[The video](https://youtu.be/eK-1lZz8pKM):** 4:41 at 1080p, with the sung lines burned in and a captions file beside it.
+- **[Release v1.0](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0):** the upload file, the captions, the thumbnail, three Shorts cut from the film, the audio, every generated still and take that was kept, and what Codex made, with checksums.
+- **Approved by the human** the same day: the cut, the facts, the licence, the title, the thumbnail and the Shorts.
 - **Still open in the facts:** certified results of the November 3 measures ([`docs/sources.md`](docs/sources.md), F10); both appeals in the Los Angeles case (F9). Both last looked up on December 31, 2026.
 
 ## How the dance was made
@@ -99,7 +100,7 @@ Two kinds of check, and neither has been enough alone.
 - The people under the look are stylized figures with coarse hands; close hands in the film are a second, sculpted model with photographed skin carried over it.
 - A physical simulation of a lead-follow dance is still a guess at one; a West Coast Swing dancer's review decides.
 
-## How it's being made
+## How it was made
 
 | Stage | What | Tools |
 | --- | --- | --- |
@@ -124,7 +125,7 @@ Two kinds of check, and neither has been enough alone.
 
 ## Where things are
 
-- [`METADATA.md`](METADATA.md): titles, description, tags, chapters, thumbnails, Shorts and the checklist before the upload. [`docs/sources/`](docs/sources/): the text of the official pages cited, as saved (news articles are quoted in the sheet, not republished).
+- [`METADATA.md`](METADATA.md): titles, description, tags, chapters, thumbnails, Shorts and the upload checklist. [`docs/sources/`](docs/sources/): the text of the official pages cited, as saved (news articles are quoted in the sheet, not republished).
 - [`docs/brief.md`](docs/brief.md), [`docs/cut_list.md`](docs/cut_list.md): plain-text mirrors of the brief and the 75-shot cut list. [`docs/plan.md`](docs/plan.md): the milestones.
 - [`log/production_log.md`](log/production_log.md): every generation, analysis and render, with commands and outputs. [`log/decisions.md`](log/decisions.md): every deviation and choice, and why. [`log/human_interventions.md`](log/human_interventions.md), [`log/ai_changes.md`](log/ai_changes.md) (what the generators changed), [`log/prompts/`](log/prompts/) (every prompt and seed, verbatim), [`log/drafts/`](log/drafts/) (subagents' own reports), [`log/audits/`](log/audits/).
 - [`blender/`](blender/): the dance (`dance*.py`), the hall (`ballroom*.py`), the crowd and the people (`m4_*`, `m5_*`), and the animatic (`m5_animatic.py`). [`blender/ep/`](blender/ep/): the people kit, with where it came from.
@@ -132,11 +133,11 @@ Two kinds of check, and neither has been enough alone.
 
 ## Reproducing it
 
-Large files (audio, figures, generated assets, renders) are not in git; [`MANIFEST.sha256`](MANIFEST.sha256) lists them with checksums and [`scripts/manifest.sh`](scripts/manifest.sh) refreshes it. The commands are in the production log.
+Large files (audio, figures, generated assets, renders) are not in git; [`MANIFEST.sha256`](MANIFEST.sha256) lists them with checksums. [The release](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0) has the ones that can't be made again exactly: `inputs-audio.tar` and the `takes-m4` and `takes-m5` tars unpack at the repository's root, `takes-codex.tar` into a folder of its own. The commands for the rest are in the production log.
 
 - **Environment:** `uv sync` (Python, pinned in `uv.lock`), `npm ci` (Remotion and Puppeteer), Blender 5.2, and ComfyUI for the generated steps.
 - **The dance:** `blender -b --factory-startup --python blender/dance.py -- --span chorus1` (spans are named in [`config/dance.json`](config/dance.json)). The whole plan is simulated once and cached; any frame comes out the same from any span.
-- **Seeds:** every random process reads [`config/seeds.json`](config/seeds.json) (main seed 41). The figure library and the audio aren't in git, so a clean checkout can read the code and the method but can't render yet.
+- **Seeds:** every random process reads [`config/seeds.json`](config/seeds.json) (main seed 41). The audio is in the release, but the figure library isn't published, so a clean checkout can read the code and the method but can't render yet.
 - **Not in the repository:** `scratch/` (work in progress and review scripts some log entries cite), the reference photos, and the post-filter model (private for now).
 
 ## Licences

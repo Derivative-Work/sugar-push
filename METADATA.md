@@ -1,16 +1,16 @@
 # Upload metadata
 
-YouTube metadata for the video and its Shorts, ready to paste at the upload. Written by `scripts/metadata.py` from the description, the configs and the files; run it again after any change to them. The human picks and uploads; nothing here has been uploaded.
+YouTube metadata for the video and its Shorts. The video's title and description are as published on December 31, 2026; the rest is as prepared. Written by `scripts/metadata.py` from the description, the configs and the files; run it again after any change to them. The human picks and uploads.
 
-**Before it goes public:**
+**The upload's checklist:**
 - [x] **The human's fact check,** December 31, 2026 (human interventions 169): [`docs/fact_check.md`](docs/fact_check.md) (tick-off sheet, each claim with its source's exact words; six pages to open by hand), with the longer notes in [`docs/sources.md`](docs/sources.md).
-- [ ] **Look again on the day:** certified results of the November 3 measures (F10), and any ruling in the Los Angeles case (F9). Both lines were last checked on December 31, 2026.
+- [x] **Looked at again on the day,** December 31, 2026: no certified results found for all the November 3 measures (F10), and no ruling on the appeals in the Los Angeles case (F9).
 - [x] **Title, thumbnail and Shorts** picked by the human (same).
 - [x] **Licence** confirmed by the human (decisions 2 and 284): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
-- [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
+- [x] **The repository is public,** since December 31, 2026: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
 - [x] **The video's address,** https://youtu.be/eK-1lZz8pKM, is in the Shorts' descriptions, the README and the release's text.
-- [ ] **Publish the draft release** v1.0 on GitHub when the repository is public.
-- [ ] **The Shorts** go up after the video is public.
+- [x] **[Release v1.0](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0)** is published, December 31, 2026.
+- [ ] **The Shorts:** the video is public, so they can go up.
 
 ---
 
@@ -21,7 +21,7 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 ### Title
 
 ```
-Sugar Push: A West Coast Swing Breakup Song About Big Tech
+Sugar Push: A West Coast Swing breakup song about Big Tech
 ```
 
 ### Thumbnail
@@ -67,7 +67,7 @@ YouTube shows about the first 60 characters in most lists; every title here fits
 ### Description
 
 ```
-AI-generated music video. A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The slot is lock-in, the sugar push is the chorus, and "Rotate!" is switching between the same few partners. Every glitch is intended: they grow with the year on screen. The hall, the dancers, the whispers and the pop-ups are fiction; each number and caption has a source, linked below.
+AI-generated music video. Every glitch is intended. A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The slot is lock-in, the sugar push is the chorus, and "Rotate!" is switching between the same few partners. The hall, the dancers, the whispers and the pop-ups are fiction; each number and caption has a source, linked below.
 
 0:00 Intro, 2015
 0:13 Verse 1
@@ -105,9 +105,11 @@ Music and whispers: Suno v6, post-filtered with music-deslop. Instructor's voice
 Influence: ZABA-era Glass Animals (2014). None of their recordings, lyrics or images went in.
 
 Our part of the video: CC BY-NC-SA 4.0 (exceptions in the repository's LICENSE-media.md). Code, prompts and logs: https://github.com/Derivative-Work/sugar-push
+
+#slopcore #bigtech #westcoastswingdance
 ```
 
-4,984 characters (YouTube's limit is 5,000). 13 chapters, each 10 s or longer, the first at 0:00.
+4,990 characters (YouTube's limit is 5,000). 13 chapters, each 10 s or longer, the first at 0:00.
 
 ### Tags
 

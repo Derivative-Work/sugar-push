@@ -50436,3 +50436,10 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - **The video's address** (https://youtu.be/eK-1lZz8pKM, human interventions 171) is in the README, the release's text and the Shorts' descriptions; pushed.
 - **The repository** was private at 07:26 and public at 07:48; the agent didn't change that.
 - **Left for the human:** publish the draft release (the README links to it), and the Shorts.
+
+## 271. 2026-12-31 — M8: release v1.0 published, and the README made to match (human interventions 172)
+
+- **Release:** `gh release edit v1.0 --draft=false --latest`, published 13:03:56 UTC with its 17 files; tag `v1.0` on `733adff`. Its page, the checksums and the thumbnail open without signing in.
+- **README:** written as finished work: what is out and where, what the release's files are and where they unpack, past tense where the work is over, 172 human entries. `LICENSE-media.md` gives the repository's address for the credit.
+- **`METADATA.md`:** the checklist closed but for the Shorts; the title and description as they stand on YouTube, read back from the video's page (public, 282 s, the human's captions file in place). `docs/youtube_description.txt` is that text now.
+- The tag keeps the README from before this entry.

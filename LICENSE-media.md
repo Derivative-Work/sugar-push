@@ -46,4 +46,4 @@ This follows the rest of the series; confirmed by the human on December 31, 2026
 ## Attribution
 
 Credit "Sugar Push" by Albert Armea, made with Claude Code (Opus 5.5 and 5.6) and Suno v6, licensed CC BY-NC-SA 4.0, with a
-link to the repository once it is public.
+link to <https://github.com/Derivative-Work/sugar-push>.
