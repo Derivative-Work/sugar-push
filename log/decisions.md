@@ -5438,3 +5438,11 @@ Production log 257.
 - **The joined hands keep the light of the filmed hands** the human saw in `ending_filmed_v2.mp4`: from the wrist to the knuckles that light is what makes the merge readable. The question which look the hands get (human interventions 120) is asked again with this version in place.
 - **The window's blue light is our render's,** not the generator's: the motif is its colour.
 - **S12.4 unchanged:** its placeholders are filled at release.
+
+## 273. The opening, and one man again (2026-12-30)
+
+Production log 258.
+- **The dark wall in S1.1 stays our render's:** there is nothing in it for the generator to add, and its light pass broke it. The brightness is ours in any case (human interventions 137).
+- **The opening is clean:** 2015, year 1 of the counter. No failure of the generator is kept here on purpose.
+- **"Melted, not CG" (human interventions 155):** in the late years a face may be another man's, but it has to be a photographed man's. Smooth caps of hair and plastic skin are the render showing through, not an old model failing, so they go.
+- **S11.1k6 changed too,** though only 0:18 was named: the same man with the same fault.

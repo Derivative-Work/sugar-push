@@ -141,6 +141,19 @@ def sset(s, seed=SEED):
                 n[0][..., 1:] = n[0][..., 1:] * (1 - o["hue"]) + cv2.GaussianBlur(n[1][..., 1:], (0, 0), 6) * o["hue"]
                 a = a * (1 - k) + np.clip(cv2.cvtColor(n[0], cv2.COLOR_LAB2BGR), 0, 1) * 255 * k
                 continue
+            if isinstance(o, dict) and "mix" in o:                                         # this share of our own render inside the outline but not inside the ones of "but" (a room that must be the same as in the later shots, round people from the still)
+                n = np.zeros(a.shape[:2], np.float32)
+                cv2.fillPoly(n, [np.array(q, np.int32) for q in o["but"]], 1.0)
+                q = k * (1 - np.clip(cv2.GaussianBlur(n, (0, 0), 2) * 1.6, 0, 1)[:, :, None]) * o["mix"]
+                a = a * (1 - q) + b * q
+                continue
+            if isinstance(o, dict) and "skin" in o:                                         # one person's skin one colour, {"poly", "skin": [L, a, b]}: hands, arms and face the generator had drawn from two people; pores and shadows stay the still's
+                lab = cv2.cvtColor(a.astype(np.float32) / 255, cv2.COLOR_BGR2LAB); L_, a_, b_ = cv2.split(lab)
+                w = cv2.GaussianBlur(np.clip((L_ - 24) / 8, 0, 1) if o.get("all") else np.clip((b_ - 5.5) / 3, 0, 1) * np.clip((L_ - 12) / 8, 0, 1) * np.clip((a_ - 2) / 3, 0, 1), (0, 0), 1) * k[..., 0]          # ("all": a face in blue light, whose outline is close: everything but the hair)
+                m_ = lambda q: cv2.GaussianBlur(q * w, (0, 0), 14) / (cv2.GaussianBlur(w, (0, 0), 14) + 1e-3)
+                n = cv2.merge([L_ + .6 * w * (o["skin"][0] - m_(L_)), a_ + .85 * w * (o["skin"][1] - m_(a_)), b_ + .85 * w * (o["skin"][2] - m_(b_))])
+                a = np.where(w[..., None] > .004, np.clip(cv2.cvtColor(n, cv2.COLOR_LAB2BGR), 0, 1) * 255, a)
+                continue
             if isinstance(o, dict) and "from" in o:                                         # from another still of the same frame (a door that must be the same door all through)
                 a = a * (1 - k) + cv2.imread(str(O / f"out/{s}t_{o['from']}" / p.name))[:, :, :3].astype(np.float32) * k
                 continue
@@ -300,7 +313,7 @@ def finish(s, seed=SEED):
     t = O / f"steady/{s}_s{seed}"
     c = O / f"cutframes/{s}_s{seed}"
     if not t.exists():
-        py("scripts/m5/steady.py", O / f"out/{s}t_d_s{seed}_hd", O / f"{'layout' if 'of' in C['shots'][s] else 'light'}/{s}", t, "--own", "0.15", "--reach", "9")
+        py("scripts/m5/steady.py", O / f"out/{s}t_d_s{seed}_hd", O / f"{'layout' if 'of' in C['shots'][s] else 'light'}/{s}", t, "--own", "0.15", "--reach", "9", *(["--still"] if C["shots"][s].get("still_camera") else []))
     if not c.exists():
         c.mkdir(parents=True)
         for f in range(a, b + 1):
@@ -443,6 +456,30 @@ def finish(s, seed=SEED):
             k = cv2.GaussianBlur(k, (0, 0), 1.5)[..., None]
             n = cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png"))[:, :, :3], (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
             cv2.imwrite(str(p), np.clip(im * (1 - k) + n * k + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if C["shots"][s].get("curve"):
+        curve(s)
+    u = C["shots"][s].get("under")                                                          # a doorway in the dark (S1.1): the dim wall and door round the lit hall are our own render's (the light pass had made them black and red patches with a halo); {"over": [a, b]}: from this brightness of our render the look takes over
+    if u:
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            n = cv2.resize(cv2.imread(str(an(s) / f"{f:04d}.png"))[:, :, :3], (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+            q = im.shape[1] / 1920
+            k = cv2.GaussianBlur(cv2.morphologyEx(n.max(2), cv2.MORPH_CLOSE, np.ones((2 * int(round(u["close"] * q)) + 1,) * 2)), (0, 0), 2 * q)
+            k = np.clip((k - u["over"][0]) / (u["over"][1] - u["over"][0]), 0, 1)[..., None]
+            cv2.imwrite(str(p), np.clip(im * k + n * (1 - k) + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    z = C["shots"][s].get("glow")                                                           # the slot's line on the floor (S1.2): the light pass makes it amber like the bulbs; its brightness stays, the colour is our render's
+    if z:
+        for f in range(a, b + 1):
+            p = O / f"final/{s}/{f:04d}.png"
+            im = cv2.imread(str(p)).astype(np.float32)
+            q = im.shape[1] / 1280
+            k = np.zeros(im.shape[:2], np.float32)
+            cv2.line(k, *[tuple(int(round(v * q)) for v in u) for u in z["line"]], 1.0, int(round(z["wide"] * q)))
+            v = cv2.GaussianBlur(im.max(2), (0, 0), .8 * q)
+            w = (cv2.GaussianBlur(k, (0, 0), 1.5 * q) * np.clip((v - z["over"][0]) / (z["over"][1] - z["over"][0]), 0, 1))[..., None]
+            c = np.float32(z["bgr"]) / max(z["bgr"])
+            cv2.imwrite(str(p), np.clip(im * (1 - w) + im.max(2)[..., None] * c * w + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
     if C["shots"][s].get("hold"):                                                           # the tape's pause: one picture from here to the cut's end
         for f in range(b + 1, C["shots"][s]["end"] + 1):
             os.symlink(O / f"final/{s}/{C['shots'][s]['hold']:04d}.png", O / f"final/{s}/{f:04d}.png")
@@ -563,6 +600,29 @@ def mosh(s):
     else:
         py("scripts/m5/mosh.py", d, ROOT / z["hers"], ROOT / z["his"], O / f"final/{s}", *z["args"])
 
+
+
+def curve(s):
+    """a night shot whose dark tiles and walls the generator made black (S1.3): one curve for the whole cut that gives each step of its brightness, dark to middle, the colour our own render has at the same step (share "curve"); the lights keep theirs. Runs once, on the finished pictures"""
+    a, b = C["shots"][s]["cut"]
+    h = C["shots"][s]["curve"]
+    lum = lambda x: x @ np.float32([.11, .59, .30])
+    A, B = [], []
+    for f in range(a, b + 1, 6):
+        for q, P in ((A, O / f"final/{s}/{f:04d}.png"), (B, an(s) / f"{f:04d}.png")):
+            q.append(cv2.resize(cv2.imread(str(P))[:, :, :3], (480, 270), interpolation=cv2.INTER_AREA).astype(np.float32).reshape(-1, 3))
+    A, B = (x[np.argsort(lum(x), kind="stable")] for x in (np.concatenate(A), np.concatenate(B)))
+    n = 48
+    A, B = (np.stack([v.mean(0) for v in np.array_split(x, n)]) for x in (A, B))
+    X = np.maximum.accumulate(lum(A) + np.arange(n) * 1e-3)
+    D = (B - A) * (h * np.clip((n * .97 - np.arange(n)) / (n * .12), 0, 1))[:, None]          # the brightest few hundredths stay
+    for f in range(a, b + 1):
+        p = O / f"final/{s}/{f:04d}.png"
+        im = cv2.imread(str(p)).astype(np.float32)
+        l_ = cv2.GaussianBlur(lum(im), (0, 0), 1.2)
+        im += np.stack([np.interp(l_, X, D[:, c]) for c in range(3)], -1).astype(np.float32)
+        cv2.imwrite(str(p), np.clip(im + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    print("CURVE", s, "black", lum(A)[0].round(1), "ours", lum(B)[0].round(1), "| step 24:", A[24].round(1), "->", B[24].round(1))
 
 
 def tone(s):
@@ -875,4 +935,4 @@ def screen(s):
 
 if __name__ == "__main__":
     for s in sys.argv[2:]:
-        {"mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "warp": warp, "melt": melt, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)
+        {"curve": curve, "mosh": mosh, "smooth": smooth, "piece": piece, "tone": tone, "punch": punch, "warp": warp, "melt": melt, "screen": screen, "prep": prep, "relight": relight, "set": sset, "finish": finish}[sys.argv[1]](s)

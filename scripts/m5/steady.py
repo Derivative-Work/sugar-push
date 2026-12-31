@@ -1,7 +1,7 @@
 """M5: flicker taken out of a floor or wall (human interventions 139: "some flickering in the floor at the end, potentially due to sparkle from too few samples in the render"). The path-traced guide's noise is cleaned frame by
 frame, so what is left of it changes from frame to frame, and the generator follows it. Our installed video of the same cut doesn't flicker: its movement (optical flow) says where every place was in the frames around, and where
 that agrees (its own picture, carried over, is the same), the frames around are averaged in. People and whatever comes into view stay their own frame's.
-  steady.py <frames> <installed frames> <out> [--reach 4] [--own .08] [--band lo,hi]     --own: for a finished take, how far (share of the light) it may differ from itself and still be steadied; --band: only detail between these widths (px at 1920) is steadied, for a finished take whose fine detail and grain should stay. PNG, the same names."""
+  steady.py <frames> <installed frames> <out> [--reach 4] [--own .08] [--band lo,hi] [--still]     --own: for a finished take, how far (share of the light) it may differ from itself and still be steadied; --band: only detail between these widths (px at 1920) is steadied, for a finished take whose fine detail and grain should stay. PNG, the same names."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -73,12 +73,14 @@ def one(a):
         for b, pos, t in chain(I, f, step, reach, F, dis, G):
             p = (cv2.resize(pos, (W, H), interpolation=cv2.INTER_LINEAR) + .5) * k - .5
             y = cv2.remap(cv2.imread(str(src / f"{b:04d}.png"))[:, :, :3].astype(np.float32), p, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            if "--still" in sys.argv:                                                   # a camera that stands still: whoever moves keeps their own frame's (S1.2: a small couple on the big floor was averaged into a ghost)
+                t = t * cv2.GaussianBlur(cv2.erode(np.clip(1.6 - np.hypot(*np.moveaxis(pos - G, 2, 0)), 0, 1), np.ones((9, 9))), (0, 0), 2)
             t0, t = t, cv2.resize(t, (W, H), interpolation=cv2.INTER_LINEAR)
             if own:                                                                     # a finished take: only where it nearly agrees with itself too; faces, hair, hands and folds keep their own frame's
                 yb, xb = (cv2.GaussianBlur(q, (0, 0), 2.5 * W / 1920) for q in (y, x))
                 r = np.abs(yb - xb).max(2) / (xb.max(2) + 6)
                 fl = cv2.resize(plane(pos, t0, G), (W, H), interpolation=cv2.INTER_LINEAR)
-                o_ = own + (.9 - own) * fl                                              # the floor is steadied whatever the generator makes of it; anybody on it isn't floor
+                o_ = own + (.9 - own) * fl if "--still" not in sys.argv else .08                                              # the floor is steadied whatever the generator makes of it; anybody on it isn't floor
                 q = np.clip(2 - r / o_, 0, 1) * (1 if abs(b - f) <= near else fl)
                 t = t * cv2.GaussianBlur(cv2.erode(q, np.ones((9, 9))), (0, 0), 4 * W / 1920)
             t = t[..., None]

@@ -1,0 +1,7 @@
+#!/bin/bash
+# r70/q1.sh: the prelude (S1.1 to S1.3): guides (traced) and, for the shot with the new coat, the plain render (the light); two lanes, two Blenders at most
+cd /home/antiai-aiclub/Projects/sugar-push; export L=renders/m5/look70 X=scratch/m5_review; mkdir -p $L/plain
+g() { o=$1 n=$2 s=$3; shift 3; blender -b --factory-startup -t 11 --python-exit-code 1 --python $X/r50/look51.py -- "$@" --out $o > $o.log 2>&1; c=$(find $o/codex/$s -name '*.png' 2>/dev/null | wc -l); [ $c = $n ] && echo "J OK $o $c $(date +%T)" || { echo "J FAIL $o ($c of $n)"; grep "Error" $o.log | tail -n 2 | cut -c1-200; }; }; export -f g
+R=renders/m5/look/render; C="--coatfix $X/r57/coat.json:s13 --coat scratch/codex/look55/coat_v2/coat_s13.blend --dust 0"; T="--look51 $X/r56/look56_clear.json --traced 64"
+{ g $R/S1.2 79 S1.2 $T --what shot --shot S1.2 --frames 164-242; g $R/S1.1 60 S1.1 $T --what shot --shot S1.1 --frames 104-163; } &
+sleep 5; { g $R/S1.3 79 S1.3 $T $C --rings config/m5_rings.json --what shot --shot S1.3 --frames 243-321; g $L/plain/S1.3 79 S1.3 --look51 $X/r60/look60_plain.json $C --what shot --shot S1.3 --frames 243-321; } & wait; PTS=S1.3 blender -b --factory-startup -t 11 --python-exit-code 1 --python $X/r70/pts70.py -- --look51 $X/r60/look60_plain.json $C --what shot --shot S1.3 --frames 243-321 --out $L/pts_S1.3 > $L/pts_S1.3.log 2>&1 && echo "J OK pts" || echo "J FAIL pts"; echo "Q70 done $(date +%T)"

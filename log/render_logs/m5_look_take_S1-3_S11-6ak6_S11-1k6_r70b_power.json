@@ -1,0 +1,56 @@
+{
+  "name": "m5_look_take_S1-3_S11-6ak6_S11-1k6_r70b",
+  "run": {
+    "window": [
+      "2026-12-30T21:48:33-05:00",
+      "2026-12-30T21:51:19-05:00"
+    ],
+    "seconds": 166.5,
+    "gpu": {
+      "energy_wh": 9.917,
+      "samples": 167,
+      "peak_power_w": 577.27,
+      "mean_power_w": 213.8,
+      "peak_mem_mib": 31907.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 16.618,
+      "samples": 165,
+      "failed_samples": 2,
+      "peak_power_w": 774.0,
+      "mean_power_w": 349.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T21:48:36-05:00",
+        "2026-12-30T21:51:16-05:00"
+      ],
+      "seconds": 160.0,
+      "gpu": {
+        "energy_wh": 9.855,
+        "samples": 160,
+        "peak_power_w": 577.27,
+        "mean_power_w": 221.9,
+        "peak_mem_mib": 31907.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 16.353,
+        "samples": 158,
+        "failed_samples": 2,
+        "peak_power_w": 774.0,
+        "mean_power_w": 358.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "LOOK3=scripts/m5/look5.py bash scratch/m5_review/r50/look3_run.sh \"run S1.3 --span 243-323 --arms d --seed 139\" \"join S1.3 --span 243-323 --arms d --seed 139\" \"run S11.6ak6 --span 6795-6819 --arms d --seed 139\" \"join S11.6ak6 --span 6795-6819 --arms d --seed 139\" \"run S11.1k6 --span 6311-6351 --arms d --seed 139\" \"join S11.1k6 --span 6311-6351 --arms d --seed 139\""
+    }
+  ]
+}

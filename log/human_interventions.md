@@ -1879,3 +1879,11 @@ Append-only. Every human action: when, what, and why.
 - **What** (verbatim): "What's available for me to review at this point since the last time I checked in"
 - **Answered:** three videos wait for their word: chorus 2 to the breakdown (`to_review_1m40_to_3m13_c.mp4`), the bridge (`bridge_b.mp4`) and the final chorus (`final_chorus_b.mp4`); the ending was still being made. It was sent the same evening (`ending_a.mp4`, production log 257).
 - **Taken as:** a question, not an approval of any of them.
+
+## 155. 2026-12-30 — The bridge's animation, and a man who looks computer-made
+
+- **Shown:** `bridge_b.mp4`, `final_chorus_b.mp4` and, the same evening, `ending_a.mp4` (production log 255 to 257).
+- **What** (verbatim): "* I'm not a huge fan of the animation in the bridge. Let's see what Codex can pull off with it.
+* 0:18 in `final_chorus_b` looks CG rather than melted -- it's the lead's skin and helmet hair I think"
+- **Done by the agent:** Codex briefed for a version of its own (production log 259); the man in the T-shirt made again in both his cuts (production log 258), sent as `final_chorus_c.mp4`.
+- **Still open:** the word on the new version, and on the ending, chorus 2, verse 3, the rest of the melt and the breakdown.

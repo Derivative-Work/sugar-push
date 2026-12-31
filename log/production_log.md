@@ -50139,3 +50139,41 @@ Frames 7079-7607, 3:56 to 4:14. Sent: `renders/m5/look/reel/ending_a.mp4` (7055-
 - `m5_look_stills_S12-3n_lit69b`: "Power, whole run: 246 s; GPU 27.292 Wh, mean 397.7 W, peak 581.16 W, peak 29489.0 MiB; UPS 43.948 Wh, mean 679.4 W, peak 900.0 W, 1 failed"
 - `m5_look_take_S12-3n_lit69b`: "Power, whole run: 271 s; GPU 32.152 Wh, mean 425.6 W, peak 581.02 W, peak 31923.0 MiB; UPS 44.3 Wh, mean 658.5 W, peak 756.0 W, 1 failed"
 - `finish`, `handlight.py`, the small mends and the edit weren't power-logged.
+
+## 258. 2026-12-30 — M5: the opening, S1.1 to S1.3, in the photoreal look, and the man in the T-shirt made again (decisions 273; human interventions 155; Blender 5.2, Wan 2.2, LTX-2.5)
+
+Sent: `renders/m5/look/reel/prelude_a.mp4` (0-420, 0:00 to 0:14) and `renders/m5/look/reel/final_chorus_c.mp4` (6246-7078). With the opening, every cut from S1.1 to S12.3 is in the look or drawn (the bridge); S12.4, the end card, has placeholders.
+
+**The opening (104-321)**
+- **S1.1, the door:** the first finish had crushed the dim wall and door to black and red patches with a halo (mean light 2.0 of 255 at frame 106, our render's 7.3). The wall and door are our render's now, the hall seen through the doorway is the take's (new step `under` in `look.py`: the look takes over where our render is bright).
+- **S1.2, the hall from the balcony:** the main couple and their clothes from our render at both stills (arm `sc`); the slot's line keeps our render's blue-green (`glow`). One couple in white was a ghost at 188-208: not the take, but `steady.py`, which averaged them into the floor. With a camera that stands still it now keeps whatever moves (`--still`).
+- **S1.3, her coat:** stills `st` drew another woman and a striped jacket; `sc` kept her and the coat. Wall, floor and stand at 72 to 100 % from our render (`mix`), because the first take had a hard black and yellow floor and a brass stand unlike the door scenes'; dark shoes from our render; the darks matched to our render by one curve for the cut (`curve`).
+
+**The man in the T-shirt (S11.6ak6 at 0:18, S11.1k6 at 0:02 of the clip):** the smooth cap of hair and the mauve skin were already in the first still. New stills with the looser arm (`sf`, seed 139): hair with strands, skin with pores. The generator gave him pale arms and brown hands, so arms, hands and face are drawn to one brown (`skin` in `fix`), and his hair in S11.1k6 is darkened. The lost data at the changes of partner computed again from the new pictures (`lost68.py`).
+
+**Mistakes of mine on the way:** the takes in `go8.sh` weren't new: `look5.py` found the old generated files and joined those, seen only when the pictures were compared; old files moved aside, takes run again (`go9.sh`). Before that the generator had refused twice because the disk was under 32 GB. `repack.py` wrote 8,423 of my own PNGs in `renders/m5/look/steady` again with more compression, every pixel compared (14.6 to 11.98 GB). Most of the room came back from outside this project; nothing was deleted here.
+
+**Checked:** mean light against our render: S1.1 .98, S1.2 1.03, S1.3 .98, S11.6ak6 1.04, S11.1k6 1.03. Movement kept: S1.2 1.07, S1.3 .82, S11.6ak6 .93, S11.1k6 .87. S1.1 measures .26, since most of the picture is dark wall; the people in the doorway move 1.31 px a frame (our render 1.60) and stand in the same places at five frames looked at. Floor of S1.2 2.7 and S1.3 3.8 thousandths between frames (our render .4 in both), sparkle .02 and .15 %. The hands of both T-shirt cuts and the lost data at three changes looked at: five fingers, nothing that reads as a wound. At 426 x 240 / 150 kbit/s: the door, the slot's line, the coat being hung up and the envelope, both faces read. 421 and 833 frames, no decoding errors, sound and picture start at 0. Motifs: the clock at 9:00 (S1.2), the coat by the door (S1.3).
+
+**Faults left:** the envelope is bigger and whiter than in our render and lies on the pocket more than in it; her hair is two-toned when she stands with her back to us (in our render too); the dancers seen through the door are other people than those in the next shot; S11.1k6 and S11.6ak6 are the same partner with two faces (kept: 2026).
+
+All scripts copied to `blender/shotfix/look/r70/`.
+
+**Power**
+- `m5_look70_test1`: "Power, whole run: 289 s; GPU 2.297 Wh, mean 28.7 W, peak 331.66 W, peak 7270.0 MiB; UPS 14.841 Wh, mean 179.8 W, peak 522.0 W, 1 failed"
+- `m5_look70_guides`: "Power, whole run: 253 s; GPU 1.308 Wh, mean 18.6 W, peak 22.82 W, peak 223.0 MiB; UPS 11.557 Wh, mean 164.2 W, peak 279.0 W, 0 failed"
+- `m5_look70_guidesb`: "Power, whole run: 900 s; GPU 35.281 Wh, mean 141.0 W, peak 410.81 W, peak 13768.0 MiB; UPS 84.465 Wh, mean 282.4 W, peak 693.0 W, 4 failed"
+- `m5_look_stills_S1-1_S1-3_r70`: "Power, whole run: 316 s; GPU 27.27 Wh, mean 309.7 W, peak 578.92 W, peak 29489.0 MiB; UPS 41.911 Wh, mean 506.7 W, peak 747.0 W, 5 failed"
+- `m5_look_stills_S1-2_r70`: "Power, whole run: 226 s; GPU 25.889 Wh, mean 410.5 W, peak 578.91 W, peak 30723.0 MiB; UPS 35.7 Wh, mean 643.5 W, peak 747.0 W, 2 failed"
+- `m5_look_stills_S1-3_r70b`: "Power, whole run: 331 s; GPU 38.849 Wh, mean 421.2 W, peak 580.48 W, peak 30659.0 MiB; UPS 53.915 Wh, mean 673.4 W, peak 801.0 W, 2 failed"
+- `m5_look_take_S1-1_r70`: "Power, whole run: 91 s; GPU 7.377 Wh, mean 288.9 W, peak 577.87 W, peak 32035.0 MiB; UPS 11.373 Wh, mean 424.0 W, peak 792.0 W, 2 failed"
+- `m5_look_take_S1-2_r70`: "Power, whole run: 140 s; GPU 10.044 Wh, mean 256.5 W, peak 579.26 W, peak 31835.0 MiB; UPS 17.649 Wh, mean 436.8 W, peak 783.0 W, 1 failed"
+- `m5_look_stills_S1-3_tight70`: "Power, whole run: 351 s; GPU 39.147 Wh, mean 400.3 W, peak 580.29 W, peak 30723.0 MiB; UPS 57.586 Wh, mean 687.2 W, peak 900.0 W, 4 failed"
+- `m5_look_stills_S11-6ak6_S11-1k6_hair139`: "Power, whole run: 381 s; GPU 45.1 Wh, mean 426.1 W, peak 584.52 W, peak 30659.0 MiB; UPS 67.6 Wh, mean 704.5 W, peak 891.0 W, 5 failed"
+- `m5_look_stills_S11-6ak6_hair140`: "Power, whole run: 154 s; GPU 15.553 Wh, mean 361.4 W, peak 582.55 W, peak 30577.0 MiB; UPS 23.575 Wh, mean 611.4 W, peak 864.0 W, 1 failed"
+- `m5_look_take_S1-3_r70`: "Power, whole run: 6 s; GPU 0.04 Wh, mean 24.0 W, peak 29.12 W, peak 223.0 MiB; UPS 0.033 Wh, mean 121.5 W, peak 126.0 W, 0 failed"
+- `m5_look_take_S11-6ak6_S11-1k6_hair`: "Power, whole run: 6 s; GPU 0.035 Wh, mean 21.0 W, peak 22.89 W, peak 223.0 MiB; UPS 0.202 Wh, mean 131.1 W, peak 135.0 W, 0 failed"
+- `m5_look_take_S1-3_S11-6ak6_S11-1k6_r70b`: "Power, whole run: 166 s; GPU 9.917 Wh, mean 213.8 W, peak 577.27 W, peak 31907.0 MiB; UPS 16.618 Wh, mean 349.1 W, peak 774.0 W, 2 failed"
+- `m5_look_take_S11-6ak6_S11-1k6_r70c`: "Power, whole run: 121 s; GPU 6.677 Wh, mean 197.2 W, peak 574.79 W, peak 32035.0 MiB; UPS 12.236 Wh, mean 374.1 W, peak 774.0 W, 2 failed"
+- `m5_look_take_S1-3_S11-1k6_r70d`: "Power, whole run: 167 s; GPU 13.73 Wh, mean 296.0 W, peak 578.45 W, peak 32035.0 MiB; UPS 21.455 Wh, mean 537.6 W, peak 792.0 W, 3 failed"
+- `finish`, `set`, `repack.py`, the lost data and the edits weren't power-logged.

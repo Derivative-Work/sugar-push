@@ -1,0 +1,56 @@
+{
+  "name": "m5_look70_guidesb",
+  "run": {
+    "window": [
+      "2026-12-30T20:51:43-05:00",
+      "2026-12-30T21:06:43-05:00"
+    ],
+    "seconds": 900.3,
+    "gpu": {
+      "energy_wh": 35.281,
+      "samples": 901,
+      "peak_power_w": 410.81,
+      "mean_power_w": 141.0,
+      "peak_mem_mib": 13768.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 84.465,
+      "samples": 757,
+      "failed_samples": 4,
+      "peak_power_w": 693.0,
+      "mean_power_w": 282.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-30T20:51:46-05:00",
+        "2026-12-30T21:06:41-05:00"
+      ],
+      "seconds": 895.0,
+      "gpu": {
+        "energy_wh": 35.248,
+        "samples": 895,
+        "peak_power_w": 410.81,
+        "mean_power_w": 141.8,
+        "peak_mem_mib": 13768.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 84.1,
+        "samples": 753,
+        "failed_samples": 4,
+        "peak_power_w": 693.0,
+        "mean_power_w": 283.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 26 scratch/m5_review/r70/q1.sh"
+    }
+  ]
+}

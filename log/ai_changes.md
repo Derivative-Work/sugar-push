@@ -485,3 +485,9 @@ Lyrics as sung, the whispered lines and the arrangement cues are checked at M1 (
 
 - **LTX-2.5:** the partner's hands as one light lump and red streaks beside his sleeve in S12.1's first take (made again); the window's blue light turned amber in the wide (put back); one long and one short sleeve on the T-shirt, dark hands under pale cuffs, a bit of tie on the last partner (kept: 2026).
 - **Wan 2.2:** extra fingers on the joined hands in the looser stills (not used); his palm paler than our render's (hue drawn back towards it).
+
+## 38. 2026-12-30 — M5: the opening and the man in the T-shirt (production log 258)
+
+- **Wan 2.2:** another woman and a striped jacket in S1.3's looser stills (not used); bright blue shoes on her (ours put back); a brass coat stand and a black and yellow floor (ours mixed back in); pale arms on brown hands (made one colour).
+- **LTX-2.5:** other people in the hall seen through the door; the envelope bigger than ours (both kept).
+- **Our own finishing:** a couple averaged into a ghost, a dim wall crushed to black (both mended).
